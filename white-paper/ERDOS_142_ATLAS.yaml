@@ -248,62 +248,67 @@ sections:
     \ power-law fit (slope ≈ 0.34, R² ≈ 0.87) is the pre-asymptotic shape of `G_3` at `N ≈ 2D ≤ 32`, nothing more.\n4. **Slow-variation\
     \ data**: `β(2D)/β(D)` for D=1..8 is `1, 2/3, 8/9, 1, 9/11, 42/59, 27/38, 27/38` — ≈ 0.711 at D=7,8, far from 1. Slow\
     \ variation is untestable at this scale; the question moves to compiled D≥17 runs or a proof.\n\n**Entropy-bridge data\
-    \ (new).** `I_3(N)` is now exact to N=32 (canonical DFS, cross-checked twice). The ratio `log₂ I_3(N)/r_3(N)` over N=20..32\
-    \ fluctuates in `[1.60, 1.78]` with no trend to 1 — consistent with the log-density-one claim (exceptional scales allowed)\
-    \ and with the all-N sharp ratio being open.\n\n### 3.6 The Roth escape: the D-flow is a local shadow (added 2026-11-30)\n\
-    \nThe D-flow's extremizers are not always globally progression-free. MCode computed the cyclic Roth function `cap_3(Z_p)`\
-    \ (largest 3-AP-free subset of `Z_p`) exactly for `3 ≤ p ≤ 60`, plus `p = 177` (HiGHS MILP; `cap_3(Z_27)=8` matches the\
-    \ Neon period-27 word independently). The comparison gives the sharpest structural fact in the finite-range programme:\n\
-    \n- For **every** cutoff `1 ≤ D ≤ 16` except `D = 12`, the certified extremizer of `β₃(D)` is a genuine 3-AP-free set\
-    \ (its first progression difference equals its period), and its density equals `cap_3(Z_p)/p` at the optimal period.\n\
-    - At **D = 12** it is **not**: the `56/177` word contains a 3-term progression of common difference 13, while the best\
-    \ fully progression-free density at any period `p ≥ 13` is `cap_3(Z_19)/19 = 6/19`. The margin is `56/177 − 6/19 = 2/3363`.\n\
-    \nSo the local density function is a **shadow of `r_k(N)`, not a rescaled copy**: as `D` grows, the local optimum exploits\
-    \ the small-difference restriction instead of Roth-type avoidance. The sandwich still locks the **values** `β_k(D)` and\
-    \ `δ_k(L_D)` up to the constant factor `k/(k−1)`, but the **witnesses** need not be globally AP-free. Consequences:\n\n\
-    1. A D-flow numeric is **not** an independent witness for an N-flow conjecture (Grok GR26; the two are equivalent by the\
-    \ sandwich).\n2. The optimal periods jump: `3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19` for `D=1..16`; any\
-    \ procedure assuming smooth period growth fails at D=12 (MC07).\n3. Three of the 19 recorded higher-density witnesses\
-    \ in `constraint_cores.json` are valid but **not tight** (MC04); the stored verifier checks admissibility, not tightness.\
-    \ A \"verified\" bounded-difference value must split into three checks: density, certificate, witness tightness (MC12).\n\
-    4. O'Bryant's `r_{k,D}` (no k-term **polynomial** D-progression) is a different object from this dossier's difference-bounded\
-    \ `α_{k,D}` (no k-term **arithmetic** progression of difference ≤ D); they coincide only at D=1 (MC09). Reserve `α_{k,D}`\
-    \ for the latter.\n\nSources: `seats/mcode-report.md` MC01–MC12; `mcode-lab/results/roth_escape.json`, `roth_caps_cache.json`;\
-    \ `BOUND_ZOO` MCB05–MCB07.\n\n### 3.7 The Roth escape: the D-flow extremizers are not Roth sets (new, 2026-11-30, MCode\
-    \ seat)\n\nSection 3.3 records that the `D = 12` extremizer's first newly allowed progression has step 13. It did not\
-    \ say what that means, because the comparison object was missing: **the cyclic Roth function**\n\n    cap_3(Z_p) := the\
-    \ largest subset of Z_p containing no 3-term progression at all,\n\ncomputed here exactly for 3 <= p <= 60 (59 periods)\
-    \ by HiGHS integer programming, with p = 177 attempted. It answers the question Section 3.3 left open: **is the bounded-difference\
-    \ extremizer a genuine progression-free set, or only locally free?**\n\n**The dichotomy.** For every cutoff `1 <= D <=\
-    \ 16` **except D = 12**, the certified extremizer of `beta_3(D)` is a genuine 3-term-progression-free set: its first progression\
-    \ difference equals its period, and its density is exactly `cap_3(Z_p)/p` at the optimal period. At **D = 12** it is not.\
-    \ The extremizer has 56 residues in `Z_177` and *contains* a 3-term progression of common difference 13, while the best\
-    \ fully progression-free density at any period `p >= 13` is `cap_3(Z_19)/19 = 6/19`. Hence\n\n    alpha_{3,12} - max_{p\
-    \ >= 13} cap_3(Z_p)/p = 56/177 - 6/19 = 2/3363,\n\nthe same margin as the 56/177 -> 6/19 drop of Section 3.3, reached\
-    \ by a different route.\n\n**Reading.** This is the sharpest available evidence that `beta_k` is a *shadow* of `r_k` and\
-    \ not a rescaled copy. As D grows, the local optimum increasingly exploits the restriction to *small* differences instead\
-    \ of Roth-type avoidance: a set of 56 residues in `Z_177` that is locally 3-AP-free but globally full of progressions.\
-    \ It is a direct, computable instance of the D-flow and the N-flow being different objects - which is exactly what GR26\
-    \ says when it rules out D-flow numerics as independent evidence for an N-flow conjecture.\n\n**Minimal realising periods.**\
-    \ The certified extremizer periods for `D = 1..16` are\n\n    3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19.\n\
-    \nThe jump `12 -> 177 -> 19` breaks any assumption that the period grows smoothly with D, and it is the mechanism behind\
-    \ the 2/3363 drop: a change of value of six parts in ten thousand requires a change of periodic structure.\n\n**Two methodological\
-    \ consequences.**\n\n1. *A bounded-period witness search is a lower-bound device.* A periodic witness of density `c/p`\
-    \ proves only `beta_k(D) >= c/p`; widening the search can never raise a recorded optimum whose exact value is already\
-    \ certified. The earlier short-witness search (periods 1..14) therefore cannot decide the question it was used to decide,\
-    \ and the same holds for the atlas's own D = 19 attempt, whose output `lab/out/beta3_D19.json` is empty while B052 asserts\
-    \ the value from a different engine.\n2. *The optimum's period can exceed any searched bound.* The D = 12 optimum needs\
-    \ period 177, invisible to a search bounded at 40 (or at 14).\n\n**Cross-checks.** `alpha_{3,14..16} = 6/19` agrees with\
-    \ B043, computed by a different route, with the same period-19 word. `cap_3(Z_27) = 8` exactly, and the Neon period-27\
-    \ word has 8 ones - an independent agreement between a HiGHS MILP on the cyclic group and the Rust/C++ route. All 24 pre-existing\
-    \ certificates, both frontier lists (13 minimal families at 4/9, 19 maximal families above 4/9) and all 19 recorded witnesses\
-    \ were reproduced by a separate solver with separate certificate checkers.\n\n**Limits.** The comparison is exact for\
-    \ periods `p <= 60` and for `p = 177` where the solver resolves it. Periods beyond that are not closed here; Roth's theorem\
-    \ makes `cap_3(Z_p)/p -> 0`, but with an ineffective threshold, so no claim is made about the tail. Computing `cap_3(Z_p)`\
-    \ for even `p` requires the degenerate difference `d = p/2` to be included (an arithmetic progression of common difference\
-    \ `p/2` is the genuine integer progression `x, x+p/2, x+p`); omitting it over-counts the cap and would manufacture a spurious\
-    \ escape at every cutoff. Values past the published range: `alpha_{4,7} = alpha_{4,8} = 6/11`, `alpha_{5,6} = 11/17`.\
-    \ Three of the nineteen recorded higher-density witnesses are valid but **not tight** and are superseded in `mcode-lab/results/frontier_classification.json`.\n\
+    \ (new).** `I_3(N)` is now exact to **N=60** (canonical DFS to 32; Neon4's Rust `entropy_sat` for 33..60, run here for\
+    \ 53..60). The ratio `log₂ I_3(N)/r_3(N)` over N=20..60 oscillates in `[1.60, 1.81]` with no trend to 1 — consistent with\
+    \ the log-density-one claim (exceptional scales allowed) and with the all-N sharp ratio being open. Two structural facts\
+    \ from the extension: the number of maximum 3-AP-free sets is 2 at N=58 and 4 at N=59; and the **independence polynomial\
+    \ is not log-concave at N=58 and N=59** (the coefficient sequence fails at index 18: `c_18² < c_17·c_19`), while it is\
+    \ log-concave for N≤56 and at N=60. Any argument that assumes log-concavity of the independence polynomial must therefore\
+    \ be checked case by case; the failure is a new, concrete counterexample to a natural hope.\n\n### 3.6 The Roth escape:\
+    \ the D-flow is a local shadow (added 2026-11-30)\n\nThe D-flow's extremizers are not always globally progression-free.\
+    \ MCode computed the cyclic Roth function `cap_3(Z_p)` (largest 3-AP-free subset of `Z_p`) exactly for `3 ≤ p ≤ 60`, plus\
+    \ `p = 177` (HiGHS MILP; `cap_3(Z_27)=8` matches the Neon period-27 word independently). The comparison gives the sharpest\
+    \ structural fact in the finite-range programme:\n\n- For **every** cutoff `1 ≤ D ≤ 16` except `D = 12`, the certified\
+    \ extremizer of `β₃(D)` is a genuine 3-AP-free set (its first progression difference equals its period), and its density\
+    \ equals `cap_3(Z_p)/p` at the optimal period.\n- At **D = 12** it is **not**: the `56/177` word contains a 3-term progression\
+    \ of common difference 13, while the best fully progression-free density at any period `p ≥ 13` is `cap_3(Z_19)/19 = 6/19`.\
+    \ The margin is `56/177 − 6/19 = 2/3363`.\n\nSo the local density function is a **shadow of `r_k(N)`, not a rescaled copy**:\
+    \ as `D` grows, the local optimum exploits the small-difference restriction instead of Roth-type avoidance. The sandwich\
+    \ still locks the **values** `β_k(D)` and `δ_k(L_D)` up to the constant factor `k/(k−1)`, but the **witnesses** need not\
+    \ be globally AP-free. Consequences:\n\n1. A D-flow numeric is **not** an independent witness for an N-flow conjecture\
+    \ (Grok GR26; the two are equivalent by the sandwich).\n2. The optimal periods jump: `3, 3, 4, 9, 9, 9, 9, 9, 10, 11,\
+    \ 12, 177, 19, 19, 19, 19` for `D=1..16`; any procedure assuming smooth period growth fails at D=12 (MC07).\n3. Three\
+    \ of the 19 recorded higher-density witnesses in `constraint_cores.json` are valid but **not tight** (MC04); the stored\
+    \ verifier checks admissibility, not tightness. A \"verified\" bounded-difference value must split into three checks:\
+    \ density, certificate, witness tightness (MC12).\n4. O'Bryant's `r_{k,D}` (no k-term **polynomial** D-progression) is\
+    \ a different object from this dossier's difference-bounded `α_{k,D}` (no k-term **arithmetic** progression of difference\
+    \ ≤ D); they coincide only at D=1 (MC09). Reserve `α_{k,D}` for the latter.\n\nSources: `seats/mcode-report.md` MC01–MC12;\
+    \ `mcode-lab/results/roth_escape.json`, `roth_caps_cache.json`; `BOUND_ZOO` MCB05–MCB07.\n\n### 3.7 The Roth escape: the\
+    \ D-flow extremizers are not Roth sets (new, 2026-11-30, MCode seat)\n\nSection 3.3 records that the `D = 12` extremizer's\
+    \ first newly allowed progression has step 13. It did not say what that means, because the comparison object was missing:\
+    \ **the cyclic Roth function**\n\n    cap_3(Z_p) := the largest subset of Z_p containing no 3-term progression at all,\n\
+    \ncomputed here exactly for 3 <= p <= 60 (59 periods) by HiGHS integer programming, with p = 177 attempted. It answers\
+    \ the question Section 3.3 left open: **is the bounded-difference extremizer a genuine progression-free set, or only locally\
+    \ free?**\n\n**The dichotomy.** For every cutoff `1 <= D <= 16` **except D = 12**, the certified extremizer of `beta_3(D)`\
+    \ is a genuine 3-term-progression-free set: its first progression difference equals its period, and its density is exactly\
+    \ `cap_3(Z_p)/p` at the optimal period. At **D = 12** it is not. The extremizer has 56 residues in `Z_177` and *contains*\
+    \ a 3-term progression of common difference 13, while the best fully progression-free density at any period `p >= 13`\
+    \ is `cap_3(Z_19)/19 = 6/19`. Hence\n\n    alpha_{3,12} - max_{p >= 13} cap_3(Z_p)/p = 56/177 - 6/19 = 2/3363,\n\nthe\
+    \ same margin as the 56/177 -> 6/19 drop of Section 3.3, reached by a different route.\n\n**Reading.** This is the sharpest\
+    \ available evidence that `beta_k` is a *shadow* of `r_k` and not a rescaled copy. As D grows, the local optimum increasingly\
+    \ exploits the restriction to *small* differences instead of Roth-type avoidance: a set of 56 residues in `Z_177` that\
+    \ is locally 3-AP-free but globally full of progressions. It is a direct, computable instance of the D-flow and the N-flow\
+    \ being different objects - which is exactly what GR26 says when it rules out D-flow numerics as independent evidence\
+    \ for an N-flow conjecture.\n\n**Minimal realising periods.** The certified extremizer periods for `D = 1..16` are\n\n\
+    \    3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19.\n\nThe jump `12 -> 177 -> 19` breaks any assumption that\
+    \ the period grows smoothly with D, and it is the mechanism behind the 2/3363 drop: a change of value of six parts in\
+    \ ten thousand requires a change of periodic structure.\n\n**Two methodological consequences.**\n\n1. *A bounded-period\
+    \ witness search is a lower-bound device.* A periodic witness of density `c/p` proves only `beta_k(D) >= c/p`; widening\
+    \ the search can never raise a recorded optimum whose exact value is already certified. The earlier short-witness search\
+    \ (periods 1..14) therefore cannot decide the question it was used to decide, and the same holds for the atlas's own D\
+    \ = 19 attempt, whose output `lab/out/beta3_D19.json` is empty while B052 asserts the value from a different engine.\n\
+    2. *The optimum's period can exceed any searched bound.* The D = 12 optimum needs period 177, invisible to a search bounded\
+    \ at 40 (or at 14).\n\n**Cross-checks.** `alpha_{3,14..16} = 6/19` agrees with B043, computed by a different route, with\
+    \ the same period-19 word. `cap_3(Z_27) = 8` exactly, and the Neon period-27 word has 8 ones - an independent agreement\
+    \ between a HiGHS MILP on the cyclic group and the Rust/C++ route. All 24 pre-existing certificates, both frontier lists\
+    \ (13 minimal families at 4/9, 19 maximal families above 4/9) and all 19 recorded witnesses were reproduced by a separate\
+    \ solver with separate certificate checkers.\n\n**Limits.** The comparison is exact for periods `p <= 60` and for `p =\
+    \ 177` where the solver resolves it. Periods beyond that are not closed here; Roth's theorem makes `cap_3(Z_p)/p -> 0`,\
+    \ but with an ineffective threshold, so no claim is made about the tail. Computing `cap_3(Z_p)` for even `p` requires\
+    \ the degenerate difference `d = p/2` to be included (an arithmetic progression of common difference `p/2` is the genuine\
+    \ integer progression `x, x+p/2, x+p`); omitting it over-counts the cap and would manufacture a spurious escape at every\
+    \ cutoff. Values past the published range: `alpha_{4,7} = alpha_{4,8} = 6/11`, `alpha_{5,6} = 11/17`. Three of the nineteen\
+    \ recorded higher-density witnesses are valid but **not tight** and are superseded in `mcode-lab/results/frontier_classification.json`.\n\
     \nSeat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOUND_ZOO, `MCC01-MCC03` in seats/CONFLICTS.tsv;\
     \ evidence under `mcode-lab/`. Erdos #142 remains open; nothing here improves a bound on `r_k(N)`.\n\n\n\n## 4. The N-flow:\
     \ the frontier, corrected\n\n### 4.1 The sequence\n\n| Year | Bound | Method |\n|---|---|---|\n| 1953 | `O(N/log log N)`\
@@ -1968,9 +1973,11 @@ sections:
 
     - `HYPOTHESES.md` Q2/Q3.
 
-    - The original findings are GA01–GA18. The first eleven were recovered from the workspace''s original OpenCode write,
-    whose receipt reported eleven appended rows. The final seven were recovered from the JSON export at dc02c5f. The public
-    source table preserves the original eight fields. [Original rows](../google-ai-search/FINDINGS.tsv) · [Historical export](https://github.com/0thernes/erdos-142-atlas/blob/dc02c5f/white-paper/ERDOS_142_ATLAS.json)
+    - The recovered findings run from GA01 through GA21. The first eleven came from the original OpenCode write, whose receipt
+    reported eleven appended rows. GA12 through GA18 came from the JSON export at dc02c5f. GA19 through GA21 came from the
+    later write whose receipt reported 390 rows after appending three. At 2cfc42c both the committed table and the paper still
+    contained 387 findings. The source table preserves all eight original fields. [Original rows](../google-ai-search/FINDINGS.tsv)
+    · [Historical export](https://github.com/0thernes/erdos-142-atlas/blob/dc02c5f/white-paper/ERDOS_142_ATLAS.json)
 
     - A later MCode review independently reconstructed ten findings under overlapping identifiers. The canonical register
     uses MCGA01–MCGA10 for that wording. Its original GA01–GA10 labels correspond in order to those aliases. MC15 records
@@ -2002,9 +2009,10 @@ sections:
     below 2.219 — the asymptotic constant is invisible at computational scales. The mixed-radix search gives per-decade `c`
     1.749 (10³) → 2.328 (10¹²), with the same crossing (2.193 at 10⁹, 2.236 at 10¹⁰) and no asymptotic improvement. Twin sets
     are trivial unless disjoint (disjoint `N=24`: 16 vs 20). The LP + local windows is not tight (gaps +0.67..+1.0); Lasserre
-    is needed. The opposite regime has the clean theorem `r_k(N)=N−1` for `k≥⌈(N+1)/2⌉`. Entropy is now exact to `N=56` (I₃(56)=4,297,261,802;
-    `log₂I₃/r₃`=1.7778, still no trend to 1). `β₃(27)` remains in `[2/7, 384/1321]` (Rust 8 GB allocation failed twice under
-    load). Details: `lab/EXPERIMENTS_2026-11-30.md`.
+    is needed. The opposite regime has the clean theorem `r_k(N)=N−1` for `k≥⌈(N+1)/2⌉`. Entropy is now exact to `N=60` (I₃(60)=14,052,658,778;
+    `log₂I₃/r₃`=1.774, still no trend to 1); **the independence polynomial is not log-concave at N=58,59** (index 18), a concrete
+    counterexample to a natural hope. `β₃(27)` remains in `[2/7, 384/1321]` (Rust 8 GB allocation failed twice under load).
+    Details: `lab/EXPERIMENTS_2026-11-30.md`.
 
 
     **The one-line verdict.** The dump does not solve #142; it is a high-yield quarry of analogies, four of which are concrete
@@ -5236,6 +5244,33 @@ findings:
   next: compute the boundary k~N/2
   status: open
   label: derived
+- id: GA19
+  class: blindspot
+  zone: Creepy
+  finding: 'Entropy extended to N=56 (Neon4 Rust entropy_sat): I3(53)=1,736,651,155; I3(54)=2,353,123,228; I3(55)=3,183,508,708;
+    I3(56)=4,297,261,802. log2 I3/r3 = 1.8055,1.7296,1.7538,1.7778; still no trend to 1.'
+  evidence: lab/out/entropy_53_56.jsonl
+  next: extend to 60; test the all-N ratio
+  status: open
+  label: computer-assisted
+- id: GA20
+  class: concern
+  zone: Uncanny Valley
+  finding: 'Mixed-radix digit search (types 4,6,8,10; d<=12): best c per decade 1.749 (1e3) -> 2.328 (1e12); 2.1933 at 1e9
+    (below 2.219), 2.2355 at 1e10 (above). No asymptotic improvement; the finite-size crossing repeats.'
+  evidence: lab/out/mixed_radix.json; lab/mixed_radix_search.py
+  next: extend types/d; compare to EHPS finite-N
+  status: open
+  label: computer-assisted
+- id: GA21
+  class: problem
+  zone: Unknown
+  finding: 'D=27 exact beta via Neon4 Rust fails again: memory allocation of 8,589,934,592 bytes failed; beta_3(27) stays
+    in [2/7, 384/1321].'
+  evidence: lab/out/beta3_D27_rust.err
+  next: 16-30 GB or a quieter box
+  status: open
+  label: computer-assisted
 - id: NT01
   class: error
   zone: Distorted
