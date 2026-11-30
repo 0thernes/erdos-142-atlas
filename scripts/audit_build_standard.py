@@ -168,6 +168,10 @@ def main() -> None:
 
     out_json = ROOT / "scripts" / ".audit_final.json"
     out_md = ROOT / "docs" / "BUILD_STANDARD_COMPLIANCE.md"
+    if out_md.exists():
+        # the audit appends its markdown table; start clean so the file holds the
+        # final report only
+        out_md.write_text("", encoding="utf-8", newline="")
     p2 = run_audit(out_json, out_md)
     res2 = results_map(p2)
     tally = {}
