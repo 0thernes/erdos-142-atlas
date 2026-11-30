@@ -1,0 +1,20 @@
+{
+ "D": 19,
+ "all_checks_pass": true,
+ "claimed_bound": "29/98",
+ "cycle": {
+  "ap_hits_up_to_maxstep": 0,
+  "density": "8/27",
+  "first_hit": null,
+  "its_start": 0,
+  "maxstep": 19,
+  "ones": 8,
+  "passes": true,
+  "period": 27,
+  "smallest_ap_step_in_cyclic_extension": 27,
+  "word": "101100001101100000000000001"
+ },
+ "density_exceeds_claimed_bound": true,
+ "refutes_claimed_bound": true,
+ "tool": "plateau_check.py cycle"
+}

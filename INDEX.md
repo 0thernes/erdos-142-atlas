@@ -85,4 +85,12 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 - `v0.1.0` — first canonical version.
 - `verified` / `proof-checked` / `computer-assisted` — see `AGENTS.md`.
-- `open` — the finding is not resolved; it stays in `FINDINGS.tsv`.
+- `open` - the finding is not resolved; it stays in `FINDINGS.tsv`.
+
+## Pack and audit
+
+- `white-paper/` — the multi-format pack: `ERDOS_142_ATLAS.{md,html,pdf,txt,csv,json,xml,xsd,yaml,xlsx}` + `INDEX.md` + `MANIFEST.sha256`. Built by `scripts/build_white_paper.py` from the live registers.
+- `AUDIT_INVENTORY.csv` — every file: bytes, lines, chars, SHA-256, tracked flag, TODO/sorry counts.
+- `AUDIT_DOC_MAP.md` — every Markdown/text document with its title line.
+- `AUDIT_REVIEW.md` — folder statistics, duplicate-content groups, largest files, audit findings AU01–AU12.
+- `AUDIT_FINDINGS.tsv` — the audit's own classified findings (separate from the research register).

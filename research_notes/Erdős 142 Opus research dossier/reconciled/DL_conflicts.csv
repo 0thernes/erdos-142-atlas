@@ -1,0 +1,2 @@
+local_id,topic,side_a,side_b,resolution,status,evidence,cluster
+"DL-X-001","Upper bound for beta_3 at cutoff 27","First workflow (cross-cutting item C16, from notes and the earlier BOUND_ZOO row ASB10): beta_3(27) in [2/7, 517/1746].","Codex/Astra commit 5b89380 (2026-11-30 01:25 PT), BOUND_ZOO ASBP2: beta_3([27]) in [2/7, 25/86].","The later certificate supersedes the earlier interval if it holds. Both are computer-assisted and neither has been replayed by us.","moving-target","BOUND_ZOO.csv rows ASB10 and ASBP2; lab/astra_phase_breaks/README.md","post-snapshot-delta"

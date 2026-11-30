@@ -1,0 +1,220 @@
+# Document map — every text document in the repo
+
+Total files: 816
+
+- `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
+- `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
+- `CHANGELOG.md` — Changelog
+- `CLAUDE.md` — @AGENTS.md
+- `CODE_OF_CONDUCT.md` — Code of Conduct
+- `CONTRIBUTING.md` — Contributing
+- `CROSS_MODEL.md` — Cross-model register — Erdős #142
+- `DEDUPE.md` — Corecursive deduplication — Erdős #142
+- `ERDOS_142.md` — The question and the result of this investigation
+- `FORMALIZATION.md` — Formalisation — Erdős #142
+- `FRONTIER.md` — The published frontier and the missing asymptotic
+- `GEMINI.md` — @./AGENTS.md
+- `Google AI Search Ideas.txt` — Erdős Problem #142 is a major open problem in additive combinatorics asking for an asymptotic formula for \(r_k(N)\), th
+- `HARDENING_LOG.md` — Hardening log — Erdős #142
+- `HYPOTHESES.md` — Hypotheses — Erdős #142
+- `INDEX.md` — Index — Erdős #142 Atlas
+- `MYTHS.md` — Myths — Erdős #142
+- `PROGRAMS.md` — Programs — Erdős #142
+- `README.md` — Erdős #142 — The Joint Fixed Point
+- `REPORT FROM ABLITERATED GLM 5.3.txt` — ERDŐS #142 — THE ATLAS FROM OUTSIDE
+- `RESEARCH_ROUTES.md` — Research routes and unresolved questions
+- `ROADMAP.md` — Roadmap
+- `SCALE_COMPARISON.md` — Comparing bounded differences with the unrestricted extremum
+- `SECURITY.md` — Security
+- `SELF_MODEL.md` — Self-model — Erdős #142
+- `SOURCES.md` — Sources — Erdős #142
+- `SUPPORT.md` — Support
+- `docs/architecture.md` — Architecture
+- `docs/glossary.md` — Glossary
+- `docs/methods.md` — Methods
+- `e2e-results.txt` — ERDŐS #142 — e2e results (2026-11-29)
+- `erdos142-codex-computation/README.md` — Finite common differences in Erdős #142
+- `erdos142-opus-computation/README.md` — Erdős #142 — computational experiments (Opus track)
+- `erdos142-opus-computation/cross_model_audit/README.md` — cross_model_audit — Opus audit of the Codex ("Astra 6.2") Erdős #142 computations
+- `erdos142-opus-computation/cross_model_audit/inventory/inventory_diff.txt` — diff inventory_start (48 files) -> inventory_end (295 files; audit folder and .git excluded), taken 2026-11-29T22:33:01.892-08:00
+- `erdos142-opus-computation/cross_model_audit/inventory/inventory_end.txt` — inventory_end taken 2026-11-29T22:33:01.892-08:00 (excludes this audit folder [65 files] and .git internals [338 files])
+- `erdos142-opus-computation/cross_model_audit/inventory/inventory_start.txt` — inventory_start taken 2026-11-29T21:34:03.802-08:00
+- `erdos142-opus-computation/cross_model_audit/literature_downloads/inENDREplus1.txt` — read `ENDREplus.txt`:
+- `erdos142-opus-computation/cross_model_audit/literature_downloads/oENDREplus1.txt` — Definition: A word w in the alphabet {0,1} is a (k,D) Parisi word if w^infin\
+- `erdos142-opus-computation/cross_model_audit/logs/table_half_extension.md` — | k | m | r(m) | r(2m) | Δ=2r(m)−r(2m) | optimal halves | completion histogram (total: count) | PoC | worst loss | # glo
+- `erdos142-opus-computation/cross_model_audit/logs/tables_finite_range.md` — | k | D | Codex δ | R–Z table | Howard | Karp | periodic ≤24 | V = I_k((k-1)D) | E = I_k(L) | C (Codex) | C* exact | qua
+- `erdos142-opus-computation/cross_model_audit/oeis_downloads/b003002.txt` — 0 0
+- `erdos142-opus-computation/cross_model_audit/oeis_downloads/b003003.txt` — 1 1
+- `erdos142-opus-computation/cross_model_audit/oeis_downloads/b003004.txt` — 1 1
+- `erdos142-opus-computation/cross_model_audit/oeis_downloads/b003005.txt` — 1 1
+- `erdos142-opus-computation/cross_model_audit/oeis_downloads/b051013.txt` — 0 1
+- `erdos142-opus-computation/cross_model_audit/oeis_downloads/b066369.txt` — A066369 (b-file synthesized from sequence entry)
+- `erdos142-opus-computation/cross_model_audit/oeis_downloads/b262347.txt` — 0 1
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/timings_b.txt` — sandwich 11.1559882; bruteforce 33.1421375; uniqueness 17.8065735; cores 11.5922805
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/timings.txt` — verify 20.4820229 s; critical_orbit 9.1687704 s; cores 0.8668245 s
+- `erdos142-opus-computation/data/oeis/b003002.txt` — 0 0
+- `erdos142-opus-computation/data/oeis/b003003.txt` — 1 1
+- `erdos142-opus-computation/data/oeis/b003004.txt` — 1 1
+- `erdos142-opus-computation/data/oeis/b003005.txt` — 1 1
+- `erdos142-opus-computation/data/oeis/b262347.txt` — 0 1
+- `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt` — AI-assisted working document, not peer-reviewed.
+- `erdos142-opus-computation/plateau_d19/README.md` — plateau_d19: upper-bound certificate for β₃(19) ≤ 8/27
+- `erdos142-opus-computation/plateau_d19/out/run1/cycle_D18_p8_q27_cap1000.txt` — 0110001101000000001
+- `erdos142-opus-computation/plateau_d19/out/run1/cycle_D19_p29_q98_cap1000.txt` — 101100001101100000000000001
+- `erdos142-opus-computation/plateau_d19/out/run2/cycle_D18_p8_q27_cap1000.txt` — 0110001101000000001
+- `erdos142-opus-computation/plateau_d19/out/run2/cycle_D19_p29_q98_cap1000.txt` — 101100001101100000000000001
+- `erdos142-opus-computation/verify_rerun/data/oeis/b003002.txt` — 0 0
+- `erdos142-opus-computation/verify_rerun/data/oeis/b003003.txt` — 1 1
+- `erdos142-opus-computation/verify_rerun/data/oeis/b003004.txt` — 1 1
+- `erdos142-opus-computation/verify_rerun/data/oeis/b003005.txt` — 1 1
+- `erdos142-opus-computation/verify_rerun/data/oeis/b262347.txt` — 0 1
+- `erdos142-opus-computation/verify_rerun/out/k3_time.txt` — real	3m20.149s
+- `erdos142-opus-computation/verify_rerun/out/k4_time.txt` — real	3m20.125s
+- `erdos142-opus-computation/verify_rerun/out/k5_time.txt` — real	3m20.117s
+- `grok-dossier/CHANGELOG_ENTRY.md` — 2026-11-29 (PT): Grok seat (Grok Bot), round 1
+- `grok-dossier/README.md` — grok-dossier: the Grok seat for Erdős #142
+- `grok-dossier/SOURCES.md` — Grok seat — sources (live sweep)
+- `grok-dossier/WHITE_PAPER.md` — Erdős Problem #142: a hostile audit, live frontier and certificate lab (Grok seat)
+- `grok-dossier/lab/README.md` — Grok seat lab
+- `grok-dossier/lab/bA003002.txt` — 0 0
+- `grok-dossier/lab/bA003003.txt` — 1 1
+- `grok-dossier/lab/bA003004.txt` — 1 1
+- `grok-dossier/lab/bA003005.txt` — 1 1
+- `grok-dossier/tools/report_table.md` — | id | class | finding | evidence | next | label |
+- `lab/astra_phase_breaks/README.md` — A two-step certificate after the period-27 plateau
+- `lab/astra_sparse/README.md` — Fixed-cardinality families of forbidden differences
+- `lab/astra_step27/README.md` — The first step after the $8/27$ plateau
+- `lab/astra_step27_lower/README.md` — Lower bound at step cutoff 27
+- `lab/neon_plateau_replay/README.md` — Independent replay of the cutoff-19 to cutoff-26 plateau
+- `lab/neon_plateau_replay/transcript.txt` — Neon revision e8e976c9fa157e8b7c5eb99f097176b361640400
+- `lab/out/summary.md` — Lab summary — Erdős #142
+- `llms.txt` — Erdős #142 — The Joint Fixed Point
+- `mcode-lab/ERDOS_142_INTEGRATION_CHECKLIST.md` — Integration Checklist - Track B Probe COMB-039 (Erdos #142 Local Density Function)
+- `mcode-lab/HANDOFF.md` — MCode session handoff - Erdos #142 local density (independent track)
+- `mcode-lab/WHITE_PAPER_Erdos142.md` — The Local Density Function of Bounded-Difference Progression-Free Sets
+- `mcode-lab/notes/REVIEW_REQUEST_ISSUE.md` — Finding Class
+- `mcode-lab/notes/pollard_codex_excerpt.txt` — Counting progression-free subsets at almost every logarithmic scale
+- `neon4-dossier/AUDIT_LEDGER_R7.md` — Erdős #142 — Exhaustive R7 10-Class Forensic Audit Ledger
+- `neon4-dossier/CLAIMS.md` — CLAIMS.md — Audited Epistemic Claims Ledger (`neon4-dossier`)
+- `neon4-dossier/NEON4_MASTER_DOSSIER.md` — Erdős Problem #142 — Conceptual-Blockbusting Research Dossier & Trans-Domain Atlas
+- `neon4-dossier/README.md` — Erdős #142 — Gemini 4 Neon Conceptual-Blockbusting Dossier (`neon4-dossier`)
+- `neon4-dossier/upstream-proposal/UPSTREAM_ISSUE_PROPOSAL.md` — Upstream Contribution Proposal for `google-deepmind/formal-conjectures` (`142.lean`)
+- `opus-dossier/DOSSIER.md` — Erdős Problem #142 — Exhaustive Research Dossier (Opus lane)
+- `opus-dossier/DOSSIER_ROUND2.md` — Erdős #142 — Opus lane, Round 2 ("keep going")
+- `opus-dossier/DOSSIER_ROUND3.md` — Erdős #142 — Opus lane, Round 3
+- `opus-dossier/data/b003002.txt` — 0 0
+- `opus-dossier/data/b003003.txt` — 1 1
+- `opus-dossier/data/b003004.txt` — 1 1
+- `opus-dossier/data/b003005.txt` — 1 1
+- `opus-dossier/lab/lab_stdout.txt` — ============================== E1_independent_oracle
+- `opus-dossier/lean/bridge_output.txt` — Command: lake env lean opus-dossier/lean/Opus142Bridge.lean (from formal-conjectures project; Lean v4.33.1 + its Mathlib
+- `opus-dossier/lean/lean_output.txt` — 'Opus142.erdos_142_with_tautological_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+- `opus-dossier/lean/tamper_output.txt` — z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\opus-dossier\lean\TamperMustFail.lean:12:2: err
+- `opus-dossier/lean/variants_output.txt` — 'Opus142R.ParametricAsymptotic.exists_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+- `opus-dossier/round2/SOURCE_AUDIT.md` — SOURCE_AUDIT — Round 2 (2026 preprints relevant to Erdős #142)
+- `opus-dossier/round2/sources/apap_README.md` — Arithmetic Progressions - Almost Periodicity
+- `opus-dossier/round2/sources/apap_blueprint_home.html.txt` — Arithmetic Progressions - Almost Periodicity | A digitisation of the Kelley-Meka bound on Roth numbers
+- `opus-dossier/round2/sources/bls_1605.03172.pdf.txt` — === PAGE 1 ===
+- `opus-dossier/round2/sources/bls_1605.03172_abs.html.txt` — [1605.03172] The number of subsets of integers with no $k$-term arithmetic progression
+- `opus-dossier/round2/sources/kiral_zenodo_24643030.pdf.txt` — === PAGE 1 ===
+- `opus-dossier/round2/sources/mor_2607.17746_abs.html.txt` — [2607.17746] Counting subsets of integers free of arithmetic configurations
+- `opus-dossier/round2/sources/mor_2607.17746v1.pdf.txt` — === PAGE 1 ===
+- `opus-dossier/round2/sources/pollard_codex_diderot.html.txt` — Counting progression-free subsets at almost every logarithmic scale — Diderot Diderot Browse Submit About Browse Submit 
+- `opus-dossier/round2/sources/pollard_codex_manuscript.pdf.txt` — === PAGE 1 ===
+- `opus-dossier/round2/sources/raghavan_2603.27045v3.pdf.txt` — === PAGE 1 ===
+- `opus-dossier/round2/sources/raghavan_2603.27045v3_abs.html.txt` — [2603.27045v3] Improved Bounds for 3-Progressions
+- `opus-dossier/round3_GITHUB_SUPPORT_REQUEST.txt` — GitHub Support request: remove cached views of purged files (sensitive-data removal)
+- `opus-dossier/sources/quasipoly_AP_paper.txt` — Quasipolynomial Bounds for Arithmetic Progressions
+- `reports/Erdős 142 Opus research dossier.md` — Erdős #142 still resists every asymptotic formula
+- `research_notes/Erdős 142 Opus research dossier/00_user_playbook_standards.md` — 00 · User playbook standards for the Erdős #142 dossier
+- `research_notes/Erdős 142 Opus research dossier/01_primary_sources_history.md` — Erdős Problem #142: primary sources, exact wording, prizes, documentary trail, and the history of r_k(N)
+- `research_notes/Erdős 142 Opus research dossier/02_k3_upper_bounds.md` — Erdős #142 dossier, part 02: UPPER bounds for r_3(N): the complete dated ladder, the methods, their barriers, and what reaching exp(-c sqrt(log N)) would take
+- `research_notes/Erdős 142 Opus research dossier/03_k3_lower_bounds_constructions.md` — 03 · k = 3 LOWER bounds and constructions for r_3(N) (Erdős #142 dossier)
+- `research_notes/Erdős 142 Opus research dossier/04_k_ge4_bounds_and_ratio_question.md` — 04 · Bounds for r_k(N) with k ≥ 4, and Erdős's question whether r_k(N)/r_{k+1}(N) → 0
+- `research_notes/Erdős 142 Opus research dossier/05_exact_values_and_computation_literature.md` — 05 — Exact values of r_k(N), computational methods and records, and AI/ML-driven constructions (Erdős #142)
+- `research_notes/Erdős 142 Opus research dossier/06_analogues_comparative_landscape.md` — 06 — Analogues and the comparative landscape for r_k(N) (Erdős #142)
+- `research_notes/Erdős 142 Opus research dossier/07_connections_portal_tunnels.md` — 07 — Portal tunnels: where r_3(N) / r_k(N) and Behrend-type constructions enter or come from other fields (Erdős #142)
+- `research_notes/Erdős 142 Opus research dossier/08a_meaning_wellposedness_logic.md` — 08a · What would a solution of Erdős #142 even be? Meaning, well-posedness, formalization, logic, computability and the hierarchy of versions
+- `research_notes/Erdős 142 Opus research dossier/08b_heuristics_beliefs_abduction_game_theory.md` — 08b: Expert beliefs, heuristics, abduction and game theory for Erdős #142 (is Behrend essentially sharp?)
+- `research_notes/Erdős 142 Opus research dossier/09_structure_counting_inverse_opposite_variants.md` — 09 — Structure of extremal and near-extremal AP-free sets, counting, supersaturation and opposite problems, sparse random analogues, recursive/self-similar structure, and distorted
+- `research_notes/Erdős 142 Opus research dossier/10_formalization_ai_and_database.md` — Scope 10: formalization (Lean / Mathlib / formal-conjectures), the erdosproblems database entry, and AI activity 2023–2026 relevant to Erdős Problem #142 and r_k(N)
+- `research_notes/Erdős 142 Opus research dossier/12_conceptual_blockbusting_divergent.md` — 12: Conceptual blockbusting and divergent, unorthodox thinking about Erdős Problem #142
+- `research_notes/Erdős 142 Opus research dossier/13_adversarial_critique_errors_inconsistencies.md` — Erdős #142 — Adversarial critique of the standard narrative: errors, inconsistencies, misquotations, hidden assumptions, overclaims (scope 13)
+- `research_notes/Erdős 142 Opus research dossier/14_openai_2026_quasipolynomial_preprint.md` — 14 · OpenAI's September 2026 preprint "Quasipolynomial Bounds for Arithmetic Progressions" (openai/math family 159): what it claims, what Lean actually verifies, how it was receive
+- `research_notes/Erdős 142 Opus research dossier/21_frontier_scan_2026.md` — 21 · Frontier scan 2026: r_k(N) bounds, venue status and citation graph (Jan 2024 to 30 Nov 2026)
+- `research_notes/Erdős 142 Opus research dossier/22_asymptotic_existence_regular_variation.md` — 22 · Does an asymptotic for r_k(N) exist at all? Regular variation, existence of θ_k, and subsequence-only behaviour
+- `research_notes/Erdős 142 Opus research dossier/23_ratio_question_and_erdos_sources.md` — 23 · Erdős's question whether r_k(N)/r_{k+1}(N) → 0, and the original Erdős sources for #142
+- `research_notes/Erdős 142 Opus research dossier/24_construction_frontier_compute.md` — 24 · Lower-bound frontier (compute): EHPS-block optimisation and walls, crossover reconciliation, limit theorems, 4-AP comparisons
+- `research_notes/Erdős 142 Opus research dossier/25_formal_variants_fidelity_bridge.md` — 25 · Formal variants, statement fidelity and two bridges to `erdos_142.variants.lower`
+- `research_notes/Erdős 142 Opus research dossier/26a_imported_lower_bound_claims_novelty.md` — 26a · Imported lower-bound claims (555tery, Strjker, EHPS) and the novelty of the dossier's construction-side results
+- `research_notes/Erdős 142 Opus research dossier/26b_imported_upper_structural_claims_novelty.md` — 26b · Imported upper-bound and structural claims (Kıral, Pollard–Codex, Dahia), the ratio threshold (C17), and the novelty of the dossier's derived results
+- `research_notes/Erdős 142 Opus research dossier/27_neon_plateau_certificate.md` — 27 · Independent check of the bounded-difference plateau β₃(D) = 8/27 for 19 ≤ D ≤ 26
+- `research_notes/Erdős 142 Opus research dossier/90_completeness_critique.md` — 90 · Completeness critique of the Erdős #142 Opus research dossier
+- `research_notes/Erdős 142 Opus research dossier/91_subproblems_attack_plans.md` — 91 · Erdős #142: ranked sub-problem catalogue and attack plans
+- `research_notes/Erdős 142 Opus research dossier/92_cross_model_dedup.md` — 92 · Cross-model deduplication: what the other AI teams' files add, get wrong, and share with us
+- `research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md` — 93 · Merged claims ledger of the Erdős #142 dossier
+- `research_notes/Erdős 142 Opus research dossier/94_gaps_registry.md` — 94 · Gap registry of the Erdős #142 dossier (merged and deduplicated)
+- `research_notes/Erdős 142 Opus research dossier/95_conflicts_register.md` — 95 · Conflicts register of the Erdős #142 dossier (merged)
+- `research_notes/Erdős 142 Opus research dossier/96_null_search_register.md` — 96 · Null-search register of the Erdős #142 dossier
+- `research_notes/Erdős 142 Opus research dossier/97_synthesis_reasoning_modes.md` — 97 · Synthesis: reasoning modes, the user's zones, game theory and recursive self-awareness of Erdős #142
+- `research_notes/Erdős 142 Opus research dossier/C1_computation_experiments.md` — C1 — Computational experiments on Erdős #142 (Opus track)
+- `research_notes/Erdős 142 Opus research dossier/C2_cross_model_audit.md` — C2 — Cross-model audit of the Codex ("Astra 6.2") computations for Erdős #142
+- `research_notes/Erdős 142 Opus research dossier/V_analogues.md` — V_analogues: adversarial fact-check ledger for 06_analogues_comparative_landscape.md
+- `research_notes/Erdős 142 Opus research dossier/V_beliefs-games.md` — V_beliefs-games: logic-and-rigour ledger for 08b (beliefs, heuristics, abduction, game theory)
+- `research_notes/Erdős 142 Opus research dossier/V_blockbusting.md` — V_blockbusting: adversarial logic and rigor ledger for `12_conceptual_blockbusting_divergent.md`
+- `research_notes/Erdős 142 Opus research dossier/V_computation-lit.md` — V_computation-lit: fact-check ledger for `05_exact_values_and_computation_literature.md`
+- `research_notes/Erdős 142 Opus research dossier/V_computation.md` — V — Reproducibility ledger for C1 (computational experiments, Opus track)
+- `research_notes/Erdős 142 Opus research dossier/V_connections.md` — V_connections — fact-check ledger for `07_connections_portal_tunnels.md` (Erdős #142)
+- `research_notes/Erdős 142 Opus research dossier/V_critique.md` — V_critique — fact-check ledger for `13_adversarial_critique_errors_inconsistencies.md`
+- `research_notes/Erdős 142 Opus research dossier/V_cross-model-audit.md` — V — Independent verification of C2 (cross-model audit of the Codex computations, Erdős #142)
+- `research_notes/Erdős 142 Opus research dossier/V_extra-asymptotic-existence-regular-variation.md` — V_extra · Fact-check ledger for 22_asymptotic_existence_regular_variation.md
+- `research_notes/Erdős 142 Opus research dossier/V_extra-construction-frontier-compute.md` — V_extra · Verification ledger for `24_construction_frontier_compute.md`
+- `research_notes/Erdős 142 Opus research dossier/V_extra-frontier-scan-2026.md` — V_extra · Fact-check ledger for 21_frontier_scan_2026.md
+- `research_notes/Erdős 142 Opus research dossier/V_extra-ratio-question-and-erdos-sources.md` — V_extra · Fact-check ledger for 23_ratio_question_and_erdos_sources.md
+- `research_notes/Erdős 142 Opus research dossier/V_formal-ai.md` — V_formal-ai: adversarial fact-check ledger for 10_formalization_ai_and_database.md
+- `research_notes/Erdős 142 Opus research dossier/V_k3-lower.md` — V_k3-lower · Fact-check ledger for `03_k3_lower_bounds_constructions.md`
+- `research_notes/Erdős 142 Opus research dossier/V_k3-upper.md` — V_k3-upper: adversarial fact-check ledger for 02_k3_upper_bounds.md
+- `research_notes/Erdős 142 Opus research dossier/V_k4plus.md` — V_k4plus: fact-check ledger for 04_k_ge4_bounds_and_ratio_question.md
+- `research_notes/Erdős 142 Opus research dossier/V_meaning-logic.md` — V_meaning-logic: adversarial logic and rigor ledger for 08a
+- `research_notes/Erdős 142 Opus research dossier/V_openai-2026-preprint.md` — V · Adversarial verification ledger for `14_openai_2026_quasipolynomial_preprint.md` (OpenAI, "Quasipolynomial Bounds for Arithmetic Progressions", family 159)
+- `research_notes/Erdős 142 Opus research dossier/V_sources.md` — V_sources: adversarial fact-check of `01_primary_sources_history.md`
+- `research_notes/Erdős 142 Opus research dossier/V_structure-variants.md` — V_structure-variants — fact-check ledger for `09_structure_counting_inverse_opposite_variants.md`
+- `research_notes/Erdős 142 Opus research dossier/X_codex_astra_top_level.md` — X — Cross-model read of the Codex ("Astra 6.2") top-level corpus for Erdős #142
+- `research_notes/Erdős 142 Opus research dossier/X_glm_5_3_atlas_repo.md` — X — Cross-model reader dossier: the "GLM 5.3 atlas" repository (Erdős #142)
+- `research_notes/Erdős 142 Opus research dossier/X_mcode_lab.md` — X — Cross-model reader dossier: `mcode-lab/` (MiniMax Code, "MCode")
+- `research_notes/Erdős 142 Opus research dossier/X_neon_4_dossier.md` — X — Cross-model reading: the "Neon 4" (Gemini) dossier on Erdős Problem #142
+- `research_notes/Erdős 142 Opus research dossier/X_other_opus_dossier.md` — X · Cross-model read: the other Claude Opus session's dossier (`opus-dossier/`)
+- `research_notes/Erdős 142 Opus research dossier/reconciled/R_analogues-connections_digest.md` — Analogues and connections: reconciled digest (cluster AC)
+- `research_notes/Erdős 142 Opus research dossier/reconciled/R_beliefs-blockbusting_digest.md` — R · Beliefs, heuristics, abduction, games and conceptual blockbusting: reconciled digest (prefix BG)
+- `research_notes/Erdős 142 Opus research dossier/reconciled/R_computation_digest.md` — R · Computation cluster digest (prefix CO)
+- `research_notes/Erdős 142 Opus research dossier/reconciled/R_formal-ai_digest.md` — R · formal-ai digest: formalization, the erdosproblems database, AI activity and OpenAI family 159
+- `research_notes/Erdős 142 Opus research dossier/reconciled/R_k3-lower_digest.md` — Cluster k3-lower: lower bounds and constructions for r_3(N), reconciled
+- `research_notes/Erdős 142 Opus research dossier/reconciled/R_k3-upper_digest.md` — R · k3-upper digest: upper bounds for r_3(N), the 2024–2026 frontier scan, versions and venues
+- `research_notes/Erdős 142 Opus research dossier/reconciled/R_k4plus-ratio-sources_digest.md` — R · k ≥ 4 bounds, the ratio question r_k/r_{k+1}, and the Erdős primary sources — reconciled digest
+- `research_notes/Erdős 142 Opus research dossier/reconciled/R_meaning-asymptotic_digest.md` — R · meaning-asymptotic: reconciled digest (cluster ML)
+- `research_notes/Erdős 142 Opus research dossier/reconciled/R_structure-critique_digest.md` — R · Structure, counting, variants and adversarial critique: reconciled digest
+- `research_notes/Erdős 142 Opus research dossier/reconciled/XM_codex-astra.md` — XM · Codex / Astra 6.2: cross-model map digest
+- `research_notes/Erdős 142 Opus research dossier/reconciled/XM_glm-a.md` — XM · glm-a: the GLM 5.3 atlas against our dossier
+- `research_notes/Erdős 142 Opus research dossier/reconciled/XM_glm-b.md` — XM · glm-b: the GLM 5.3 atlas (hypotheses, myths, programs, meta, seats, portals, zones, findings) against our dossier
+- `research_notes/Erdős 142 Opus research dossier/reconciled/XM_mcode.md` — XM · mcode-lab (MiniMax Code) mapped against our dossier
+- `research_notes/Erdős 142 Opus research dossier/reconciled/XM_neon.md` — XM_neon — the Neon 4 (Gemini) dossier mapped against ours
+- `research_notes/Erdős 142 Opus research dossier/reconciled/XM_other-opus.md` — XM · Merge memo: the other Claude Opus lane (`opus-dossier/`)
+- `research_notes/Erdős 142 Opus research dossier/reconciled/XM_post-snapshot-delta.md` — XM · Post-snapshot delta: other teams' changes after the X_* inventories
+- `seats/MERGE_LOG.md` — Merge log (append-only)
+- `seats/MERGE_PROTOCOL.md` — Merge Protocol — Four Seats
+- `seats/PROVENANCE.md` — Provenance
+- `seats/astra-constant-replay.md` — Independent replay of 555tery’s three-term lower bound
+- `seats/astra-formula-audit.md` — What would count as a formula for Erdős #142?
+- `seats/astra-ledger-repair.md` — Classification repair for the findings ledger
+- `seats/astra-pair-formulas.md` — Exact densities for two prescribed progression differences
+- `seats/astra-periodic-stability.md` — What equality at cutoff 19 forces in an aperiodic word
+- `seats/astra-saturation4.md` — Four-term saturation in small intervals
+- `seats/astra-sparse-differences.md` — How many common differences can force a progression?
+- `seats/astra.md` — Seat: Astra 6.2 (GPT) — Formalisation and Logic
+- `seats/fable.md` — Seat: Fable 5.2 / Opus 5.5 (Claude) — Proof, Analysis, Literature
+- `seats/glm.md` — Seat: GLM 5.3 Abliterated Max (OpenCode Go) — Synthesis, Orchestration, Adversarial
+- `seats/grok-report.md` — Seat report: Grok Bot (Grok seat)
+- `seats/grok.md` — Seat: Grok Bot (Grok seat): hostile audit, live literature, certificates, game theory
+- `seats/neon-report.md` — Seat Report — Neon 4 (Gemini) — Computation, Data, Verification & Hostile Audit
+- `seats/neon.md` — Seat: Neon 4 (Gemini) — Computation, Data, Verification
+- `seats/opus-report.md` — Seat report — Fable/Opus lane (Claude Opus 5.5 via Antigravity)

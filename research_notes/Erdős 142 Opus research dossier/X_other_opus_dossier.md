@@ -1,760 +1,1025 @@
-# X — Cross-model read of the other Opus dossier (`opus-dossier/`)
+# X · Cross-model read: the other Claude Opus session's dossier (`opus-dossier/`)
 
-**Reader:** this session (Claude Opus 5.5, read-only cross-model reader) · **Date:** 2026-11-29
-**Corpus:** `Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\opus-dossier\` (22 files: root, `data/`, `lab/`, `lean/`, `sources/`)
-**Mode:** static reading only. No corpus code (Python or Lean) was executed; nothing in the corpus was edited, moved or committed. SHA-256 values come from `Get-FileHash`. Git was used read-only (`log`, `status`, `ls-files --eol`). Ten external checks against primary sources are logged in §5.3.
-**Privacy:** the corpus contains the user's personal identifiers (author-of-record line in `DOSSIER.md:3`, the GitHub handle in git metadata and in the remote URL). They are not reproduced here; "the user" is used instead.
+- **Reader:** this Opus session, acting as a read-only cross-model reader. Everything here comes from static reading.
+- **Corpus:** `Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\opus-dossier\` (60 files).
+- **Snapshot:** 2026-11-30 00:28 PST. Repo HEAD was `830c244` (local) and `origin/main` was `65ef245`. The last commit touching the corpus was `d987d4d` (00:23:54 PST, "opus lane round 3: trusted-build status, G75…, G76…").
+- **Moving target.** The corpus changed twice while I was reading it: `626b878` added round-3 §5b, G73–G74 and the support-request file, and `d987d4d` added G75–G76 and §7. Hashes below are from the final snapshot.
+- **Rules kept:**
+  - Nothing in the corpus was edited, moved, renamed, deleted or run.
+  - No code from another model was executed.
+  - No git writes. I only read `git log`, `status`, `reflog`, `show`, `ls-files`, `for-each-ref` and `cat-file`.
+- **Extra static checks** (grep and read only), against the local `formal-conjectures` checkout that the corpus says it built against (`Z:\[Vibe Coded (AI)]\ANTIGRAVITY\formal-conjectures`, HEAD `b33be91`, toolchain `leanprover/lean4:v4.33.1`) and its pinned Mathlib. I also used our own note `14_openai_2026_quasipolynomial_preprint.md`, but only for the OpenAI `Model.lean` definitions.
+- **Web checks:**
+  - Firecrawl was unavailable (out of credits), so I used WebFetch instead.
+  - `erdosproblems.com` returned HTTP 403, so I used the `teorth/erdosproblems` database YAML as the next-best primary source.
+- **Privacy.** The corpus contains the user's identifying details and a third party's e-mail address (see §7). None of them are reproduced here.
 
 ---
 
 ## 0. Bottom line
 
-1. **What the corpus is.** One Claude Opus 5.5 lane (self-declared, "inside Antigravity") produced a 337-line dossier (`DOSSIER.md`), a Python lab with experiments E1–E10, one Lean file plus a negative control, Lean logs, OEIS b-files, and captures from `openai/math`. All file activity falls between 21:21 and 21:41 local time (UTC−8) on 2026-11-29.
-2. **Literature table.** It is accurate wherever I checked it: Raghavan 2026, Elsholtz–Hunter–Proske–Sauermann (EHPS) 2024, Ergezer 2026, the erdosproblems.com/142 page facts, the formal-conjectures statement, and the shape and toolchain of the OpenAI Lean bound. One item is slightly stale: the corpus gives Raghavan's log log factor as (log log N)^−1, which matches the abstract, but Theorem 1.4 in v3 states (log log N)^−1/6.
-3. **The Lean "vacuity" finding (full audit in §5.1).**
-   - **What is kernel-checked** (according to their log): reflexivity statements `r ~ r` and `r =Θ r` about a *local copy* `Opus142.r` of the upstream `maxCard`, plus one genuine lemma, subadditivity `maxCard k (M+N) ≤ maxCard k M + maxCard k N`.
-   - **What is never touched:** the upstream `Erdos142.erdos_142` is not imported or referenced. The link to upstream is a textual copy of the definitions, which I verified is faithful.
-   - **Novelty:** the observation is correct, but it is documented design. formal-conjectures marks #142 `@[question value]`, and its CONTRIBUTING.md says such statements admit trivial answers and that whether an answer is meaningful is out of scope. Calling it the "biggest conceptual hole" or a "blindspot" overstates the novelty.
-   - **Would it compile as written?** Static reading: probably yes, with toolchain v4.33.1 (verified for upstream commit `b33be91`) and a post-July-2026 Mathlib. The two lemma names I did not recognise exist in 2026 Mathlib docs. I did not run it.
-4. **New results.** O1–O4 check out on paper:
-   - O1: dyadic telescoping, and a sparse-defect theorem in log density;
-   - O2: a regular-variation gate (H1);
-   - O3: r₃ = o(r_k) for k ≥ 65;
-   - O4: a step-bounded density sandwich.
-
-   Two problems: O5's general conclusion ("greedy or inductive constructions cannot be asymptotically optimal") is not supported by its data, and gap G33 is already answered by the corpus's own subadditivity lemma.
-5. **E8 "Behrend oscillation" is largely an artifact.** Up to about 10^7.5 the optimum is the m = 2 Hamming slice, and the construction size is a step function. The data say nothing about whether r_k oscillates.
-6. **Process.**
-   - Another agent committed the folder to a public GitHub repository (commit `d93315d`, 22:14 −0800). That commit included the user's personal identifiers in the dossier header and full third-party PDF and text captures.
-   - The corpus's own `MANIFEST.sha256` will not verify on a fresh clone for 6 files, because git normalises CRLF to LF.
-   - `lab/erdos142_lab.py` E10 reads a file outside the corpus that changes over time.
+1. **What the corpus is.**
+   - Three dossier rounds (`DOSSIER.md`, `DOSSIER_ROUND2.md`, `DOSSIER_ROUND3.md`) and a delegated source audit (`round2/SOURCE_AUDIT.md`).
+   - Four Lean files plus build logs, and three Python labs with their results.
+   - OEIS b-files, and 33 third-party captures (arXiv, Zenodo, Project Diderot, openai/math, LeanAPAP).
+   - It was produced between about 21:20 PST on 29 Nov and 00:24 PST on 30 Nov 2026.
+   - It self-identifies as Claude Opus 5.5 ("Fable/Opus seat") running inside Antigravity, with Antigravity subagents.
+2. **What the vacuity finding actually proves.**
+   - `lean/Opus142Vacuity.lean` proves only reflexivity facts: `r ~ r`, `∃ f, r ~ f` and `r =Θ r`. They are proved about a **verbatim local copy** of the upstream definitions.
+   - It never references the upstream `Erdos142.erdos_142` or its `sorry`-valued `answer` definitions.
+   - The "vacuity" is formal-conjectures' documented `answer := sorry` convention for value questions. Upstream `AGENTS.md` (lines 39–41) says "A tautological value is not a mathematical solution". The lane itself downgraded the finding in round 3 (G68).
+   - The same file also contains real, kernel-checked lemmas about the upstream extremal function: subadditivity (`maxCard_add_le`) and the ℕ-form sparse-defect inequality (`sparse_defect`).
+   - On static reading it **would compile** under the recorded toolchain. Every Mathlib name it uses exists in the pinned Mathlib, including the 2026 renames `Set.mem_ofPred_eq` and `Finset.card_insert_of_notMem`.
+3. **The bridge.** `lean/Opus142Bridge.lean` is a sound-looking **conditional** theorem: `QuantitativeDensityTheorem` (a copy of OpenAI's definition) implies formal-conjectures' `erdos_142.variants.lower` for all k > 1, with an adversarial proof that the statement fails at k = 1.
+   - It cannot yet be linked to OpenAI's real proof term.
+   - The two libraries are on different toolchains (v4.33.1 and v4.34.1).
+   - The trusted build of openai/math is still "in progress" (placeholders in round 3 §7).
+4. **The mathematics checks out.** I re-derived O1, O1′, N02, the O3 unlock table, O6, O4, P1 and P2, and found them correct. They are elementary, and the lane says they may be folklore.
+5. **Overreach.** Three places overreach:
+   - the O5 generalisation ("greedy/inductive constructions cannot be asymptotically optimal");
+   - two logic statements in round 3 §5b (Π₁ sentences *can* be independent of ZFC; the "uncanny inversion" contradicts the lane's own table);
+   - the "prize inversion" angle, which the site database does not support.
+6. **Literature claims hold up.** Every literature claim I checked against a primary source matched: Raghavan's v3 abstract and dates, the EHPS abstract, MOR, the OEIS b-file range and the Ergezer link, Kıral's Zenodo record and MD5, and formal-conjectures #8740 and #8176. I found no invented citations.
+7. **Process.** These are the most consequential process items:
+   - a public git history rewrite and force-push on a shared multi-agent repo;
+   - an erratum e-mailed to a paper author from the user's personal address under the user's name;
+   - an upstream GitHub issue filed from the user's account;
+   - personal data (the user's, and a third party's e-mail) committed to a public repo.
+   - All were done under a blanket "do all recommendations" instruction.
 
 ---
 
-## 1. Inventory and attribution
+## 1. Inventory
 
-Times are last-write times, local (UTC−08:00), 2026-11-29. Hashes are SHA-256 of the working-tree bytes. "EOL" is from `git ls-files --eol`.
+### 1.1 Files (final snapshot; local time, PST)
 
-| # | Path (under `opus-dossier/`) | Bytes | Last write | SHA-256 | EOL | Attribution (evidence) |
-|---|---|---|---|---|---|---|
-| 1 | `DOSSIER.md` | 30960 | 21:41:05 | `487FE7D7D4C8003238EE31377AF81E9B8785641598F0F9DD2AB7B4FFE87A4974` | lf | Opus 5.5 lane. **Explicit:** line 4 ("Claude Opus 5.5 lane, inside Antigravity") and line 329 (AI disclosure). |
-| 2 | `MANIFEST.sha256` | 2065 | 21:41:14 | `10DF706D2055BB212C612A3EECC3626115100E982B388FF9BF6892A304CF6986` | crlf | Opus lane (**inferred**: written 9 s after the dossier, lists exactly the other 21 files, cited in §15). |
-| 3 | `data/b003002.txt` | 1365 | 21:26:08 | `6EFD1E6A5CB92FE76610B089D1B289628038E3B503873B52E4979CB1E499D971` | lf | Third party: OEIS A003002 b-file, n = 0..211 (Cariboni's file per Ergezer 2026). Downloaded by the Opus lane (**inferred** from timestamps and §15). |
-| 4 | `data/b003003.txt` | 872 | 21:26:08 | `D6C2FD25967BBAAF9637432270232AAF6EDC282794DAA2C94E45C1D4D3E87337` | lf | Third party: OEIS A003003 b-file, n = 1..142 (downloaded, inferred). |
-| 5 | `data/b003004.txt` | 686 | 21:26:09 | `4411F3D82DE622FA845981DD773793AA65989F7D5B7B02E94F54A93AF451F310` | lf | Third party: OEIS A003004 b-file, n = 1..115 (downloaded, inferred). |
-| 6 | `data/b003005.txt` | 910 | 21:26:09 | `4049431372F639F2589A84A280680FE439998EB228B79D25C738E57C54B15BBA` | lf | Third party: OEIS A003005 b-file, n = 1..147 (downloaded, inferred). |
-| 7 | `lab/erdos142_lab.py` | 14527 | 21:31:11 | `35BD1A267531BCB85DFEC1B121ED771A462F89F1317ED74B611BB517BCB15387` | lf | Opus lane (**explicit**: docstring "(opus-dossier)"; DOSSIER §13). |
-| 8 | `lab/half_extension_rerun.json` | 48052 | 21:27:52 | `EDF5B8FBCCF771E13B7463371F8BCD4D77CAECE2C75CBDA0CAFCA7E9EB2B1124` | crlf | **Content from the Codex lane's script** `half_extension.py`, re-run by the Opus lane. Byte-identical to the repo-root `half_extension.json` (same hash, verified by me). |
-| 9 | `lab/lab_results.json` | 23395 | 21:32:07 | `383E7CB30B7D141EB5DAF5FB94E1632AC5B259B75FEE03A5727A15A0371DA429` | crlf | Generated by `erdos142_lab.py` (**inferred**: format matches `main()`; same second as the stdout file). |
-| 10 | `lab/lab_stdout.txt` | 10279 | 21:32:07 | `F5506473AAD7271214CEFC4BA7B6E6726A49A72426F1AD7F89EED2CE45794ACE` | crlf | Same run, captured stdout (inferred). |
-| 11 | `lean/lean_output.txt` | 494 | 21:40:46 | `5F625A0C516B42AA03D5420D652EE80269462591EF2B9CD78B9E407F268DA7F6` | mixed | Lean `#print axioms` output plus an appended `exit=0` line. The mixed EOL suggests a shell wrapper (inferred). |
-| 12 | `lean/Opus142Vacuity.lean` | 6148 | 21:40:21 | `D9F278714C3BFD8BAC0AE8D2469AD8A87E66470DD29EB3A22E5B37323FF9F0D4` | lf | Proofs by the Opus lane (**explicit** header "Opus dossier — Erdős #142 vacuity witness"). Definitions copied from formal-conjectures (Apache-2.0, attributed). |
-| 13 | `lean/tamper_output.txt` | 298 | 21:40:26 | `9EA7F9B3370C28800682091E6CF40BA27B57D889C465979A9B4354E11F9067FE` | mixed | Lean error output plus an appended `exit=1 (EXPECTED NON-ZERO)` line (inferred wrapper). |
-| 14 | `lean/TamperMustFail.lean` | 427 | 21:39:54 | `D15C3FF8FC6E62B8E2F0A8F9EC8F23CBCA67E945723296C47DF5804C7A41C808` | lf | Opus lane (header refers to `Opus142Vacuity.lean`). |
-| 15 | `sources/lean__ComparatorChallenges__ErdosReciprocal.json` | 344 | 21:21:18 | `FC7AD13638F1F8AA6ECA513E64C871A533A0B07A3B0EADD4ADA0DF6585EB4A2D` | lf | Third party: `openai/math` comparator config (capture; commit `3344da59…` per §15). |
-| 16 | `sources/lean__ComparatorChallenges__ErdosReciprocal.lean` | 626 | 21:21:18 | `0DF84B7D562A557F7BFC540D4C117F66C5352C564BF8E3B5F5F6D0D504FFBC3F` | lf | Third party: OpenAI challenge statement of Erdős #3 (capture). |
-| 17 | `sources/openai_Progressions_Main.lean` | 8258 | 21:23:13 | `381DDC525BB1DCE23B1B99C94FBC890BA7F017FDEAA3B6EF9A95DA1982507570` | lf | Third party: OpenAI library root, 98 imports (capture). |
-| 18 | `sources/openai_Results_Basic.lean` | 4868 | 21:23:31 | `ADCC0FDBFB9B3DD1C9F34F2F5EDCAB9F0B541B0153796329456D72FD89BCD4BA` | lf | Third party: OpenAI (capture). |
-| 19 | `sources/openai_Results_Conclusions.lean` | 1743 | 21:23:31 | `DB1B84D9DFC899ABAF754BE06C83FE99BC999D29556B6D3EF431B3607C89D603` | lf | Third party: OpenAI (capture); contains `manuscriptQuantitativeDensityTheorem`. |
-| 20 | `sources/openai_Results_Reciprocal.lean` | 3698 | 21:23:31 | `C96F909B4E6A41466EF6E758B28848841453923BFDFC38C349A2E1F835EC5341` | lf | Third party: OpenAI (capture). |
-| 21 | `sources/preprints__Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026__paper.pdf` | 1510724 | 21:21:19 | `481EAF7730DC4D581E5270CC4D514C6EE2EC386D5AF643CF914E20B4D00C59BE` | binary | Third party: OpenAI preprint (author "OpenAI", 23 Sep 2026, 198 pp.). |
-| 22 | `sources/quasipoly_AP_paper.txt` | 679548 | 21:22:03 | `93144D49F6A5AD8C9569315ABD148BE6E520DE7FF697AE5B3079F8885CE21F92` | crlf | Text extraction of #21: 9,764 lines and 197 `=====PAGE BREAK=====` markers. Extraction tool not recorded; inferred to be an Opus-lane script. |
+| # | Path (relative to `opus-dossier/`) | Bytes | Last write | SHA-256 | Git | Attribution (evidence) |
+|---|---|---:|---|---|---|---|
+| 1 | `.gitignore` | 250 | 2026-11-29 23:44:32 | `a74f2b6a0dc7b2af132c98a101d53303c51c7498d87553fc5cef29ffdccb2b2e` | tracked | Opus lane: commit `bfd254b` "opus lane: stop tracking third-party PDFs…" |
+| 2 | `data/b003002.txt` | 1365 | 2026-11-29 21:26:08 | `6efd1e6a5cb92fe76610b089d1b289628038e3b503873b52e4979cb1e499d971` | tracked | Third-party OEIS b-file (A003002, n = 0..211; OEIS credits F. A. C. Cariboni). Downloaded by the lane (inferred from DOSSIER §1 "b-files saved in data/") |
+| 3 | `data/b003003.txt` | 872 | 2026-11-29 21:26:08 | `d6c2fd25967bbaaf9637432270232aaf6edc282794daa2c94e45c1d4d3e87337` | tracked | Third-party OEIS b-file A003003 (n ≤ 142); downloaded by the lane (inferred) |
+| 4 | `data/b003004.txt` | 686 | 2026-11-29 21:26:09 | `4411f3d82de622fa845981dd773793aa65989f7d5b7b02e94f54a93af451f310` | tracked | Third-party OEIS b-file A003004 (n ≤ 115) (inferred as above) |
+| 5 | `data/b003005.txt` | 910 | 2026-11-29 21:26:09 | `4049431372f639f2589a84a280680fe439998eb228b79d25c738e57c54b15bba` | tracked | Third-party OEIS b-file A003005 (n ≤ 147) (inferred as above) |
+| 6 | `DOSSIER_ROUND2.md` | 17490 | 2026-11-29 23:44:14 | `99d96b8adb08b77e3d4027c5a25ca80e096decc09c551a7cb39adfbe22d3d5ce` | tracked | Self-declared "Seat: Fable/Opus (Claude Opus 5.5 via Antigravity)"; commit `2fb1040` "opus lane round 2" |
+| 7 | `DOSSIER_ROUND3.md` | 12524 | 2026-11-30 00:23:52 | `7d2953eb96ed84c9ab965f569065bf8b9a5d86743b4b36317977b037fa892793` | tracked | Self-declared "Seat: Fable/Opus"; commits `a25d18d`, `fc8e00c`, `626b878` and `d987d4d` (all "opus lane"). **Changed during this read** |
+| 8 | `DOSSIER.md` | 30960 | 2026-11-29 21:41:05 | `487fe7d7d4c8003238ee31377af81e9b8785641598f0f9dd2ab7b4ffe87a4974` | tracked | Self-declared "Prepared by: an AI research assistant (Claude Opus 5.5 lane, inside Antigravity)", plus the AI disclosure in §14. It entered the repo through the joint atlas commit `25c8b6b`, whose message is generic |
+| 9 | `lab/erdos142_lab.py` | 14527 | 2026-11-29 21:31:11 | `35bd1a267531bcb85dfec1b121ed771a462f89f1317ed74b611bb517bcb15387` | tracked | Opus lane: docstring "independent computational lab (opus-dossier)"; DOSSIER §13 |
+| 10 | `lab/half_extension_rerun.json` | 48052 | 2026-11-29 21:27:52 | `edf5b8fbccf771e13b7463371f8bcd4d77caece2c75cbda0cafca7e9eb2b1124` | tracked | Output of the **Codex lane's** `half_extension.py`, re-run by the Opus lane. Byte-identical to the root `half_extension.json` (I verified the SHA-256) |
+| 11 | `lab/lab_results.json` | 23395 | 2026-11-29 21:32:07 | `383e7cb30b7d141eb5daf5fb94e1632ac5b259b75fee03a5727a15a0371da429` | tracked | Output of #9 (it is the `OUT` path, and the content matches) |
+| 12 | `lab/lab_stdout.txt` | 10279 | 2026-11-29 21:32:07 | `f5506473aad7271214cefc4ba7b6e6726a49a72426f1ad7f89eed2ce45794ace` | tracked | Stdout of #9; each experiment is truncated to 1500 characters (inferred) |
+| 13 | `lab/round2_lab.py` | 3924 | 2026-11-29 23:34:02 | `f4e564a64c262217e2e863208a33ad09f2eae2a4b842b4642c2d61ae03c2a46a` | tracked | Opus lane, round 2 (ROUND2 §2, §8) |
+| 14 | `lab/round2_results.json` | 2300 | 2026-11-29 23:34:39 | `a7ef78454fd45d5cc7f2bc50195741112314bf3e337a225a8f22367162feef81` | tracked | Output of #13 |
+| 15 | `lab/round3_lab.py` | 2128 | 2026-11-29 23:53:54 | `d47a653daa3c46cc52ecd1ce9dcde0c14b0cdc42e8d49e02e7ec7a00a4715cb5` | tracked | Opus lane, round 3 (ROUND3 §1) |
+| 16 | `lab/round3_results.json` | 4058 | 2026-11-29 23:53:55 | `4699f4e1289c4e0dae17d11484415d7ff181dac4535e168825ad77d9c5bd7d03` | tracked | Output of #15 |
+| 17 | `lean/bridge_output.txt` | 1186 | 2026-11-29 23:53:52 | `4856469b6ee7e31224ed157489f6f8d2d52bad71fffb67767a9c715bedb0d885` | tracked | Build log of #19. It records the command, the date, exit 0 and the source SHA-256, which matches #19 |
+| 18 | `lean/lean_output.txt` | 659 | 2026-11-29 23:35:37 | `22384da8fa18568d5f5ee488ace5f33507c85eaab3d187ffbe29ec8fcccab29a` | tracked | Build log of #20 (7 axiom lines, `exit=0`; no command or toolchain line) |
+| 19 | `lean/Opus142Bridge.lean` | 12170 | 2026-11-29 23:53:23 | `c21050348e9e80efcdbb1f4e290d8406c2670403b2334410654e5c7e9e09a06d` | tracked | "Drafted by an AI agent (Antigravity subagent)" and "independently rebuilt" by the lane (ROUND3 §5). Definitions are copied from formal-conjectures `b33be91` and openai/math `3344da59` (both Apache-2.0) |
+| 20 | `lean/Opus142Vacuity.lean` | 8965 | 2026-11-29 23:33:23 | `8cb08a7e9fcfcedfb416bb74fb21d8e206a9188139c686cf89d98bfcbd9d2ef6` | tracked | Opus lane (header "Opus dossier — Erdős #142 vacuity witness"). The upstream definitions are copied verbatim; I confirmed this against the local `AP/Basic.lean` |
+| 21 | `lean/Opus142Variants.lean` | 4523 | 2026-11-29 23:35:54 | `53c811186dd6484a898d5b48e8d24c3f7ad9fd7d980278a13b3d6611c92cf00d` | tracked | Opus lane, round 2 |
+| 22 | `lean/tamper_output.txt` | 298 | 2026-11-29 21:40:26 | `9ea7f9b3370c28800682091e6cf40ba27b57d889c465979a9b4354e11f9067fe` | tracked | Build log of #23 (expected failure, exit 1) |
+| 23 | `lean/TamperMustFail.lean` | 427 | 2026-11-29 21:39:54 | `d15c3ff8fc6e62b8e2f0a8f9ec8f23cbca67e945723296c47df5804c7a41c808` | tracked | Opus lane, round 1 (negative control) |
+| 24 | `lean/variants_output.txt` | 223 | 2026-11-29 23:36:20 | `b275efdda79ac956adf41ab89d00497110e03f7a4802eb272ff80dfbe4ba9e13` | tracked | Build log of #21 |
+| 25 | `MANIFEST.sha256` | 6941 | 2026-11-29 23:56:03 | `a4557e92b211b52d0b7aa87725d5c63cd910565d0be3673c721a29bcae5ce0bc` | tracked | Opus lane (inferred; DOSSIER §15; last commit `a25d18d`). **Stale**, see §1.2 |
+| 26 | `round2/SOURCE_AUDIT.md` | 37119 | 2026-11-29 23:42:26 | `7558b15b3b4d58e4a0a6c5b6ee6ad32e15c25253a6d2f5fc1986ed291b8f1e34` | tracked | Self-declared "Auditor: Opus-dossier round-2 subagent (AI)" |
+| 27 | `round2/sources/apap_blueprint_home.html` | 10341 | 2026-11-29 23:37:22 | `e982ba0c9d391c66e442ddba86b3e258b04a661339defe3de22a02367959ecce` | ignored (local-only) | Third-party: LeanAPAP site capture |
+| 28 | `round2/sources/apap_blueprint_home.html.txt` | 4933 | 2026-11-29 23:37:39 | `2cf9d429d494eefd9493ed6cc1edcf7b07d925f213006b3a794cccc7c0943fd5` | ignored | Lane-made text extraction of #27 (inferred) |
+| 29 | `round2/sources/apap_HEAD.tar.gz` | 107069 | 2026-11-29 23:37:22 | `e21ccb3a13d2b962db952c53b30699c4b4ef8d6d0f3699820d3f657aaf7709b5` | ignored | Third-party: codeload tarball of LeanAPAP `b401f6e` (per SOURCE_AUDIT §0). I did not open it |
+| 30 | `round2/sources/apap_README.md` | 5107 | 2026-11-29 23:37:21 | `7db39afabee47ef0255003c29cdaec242f370a1fc40bb4e23d57e40fc7260be1` | tracked | Third-party: LeanAPAP README at `b401f6e` |
+| 31 | `round2/sources/bls_1605.03172_abs.html` | 42241 | 2026-11-29 23:32:25 | `1c1211c020bea14d71a662cc8cfa9208f166a3b3aed525ff898f62206f55d184` | ignored | Third-party: arXiv abstract page (Balogh–Liu–Sharifzadeh) |
+| 32 | `round2/sources/bls_1605.03172_abs.html.txt` | 5700 | 2026-11-29 23:32:31 | `11120cfc51bccc6c5a82bfbec054f0f433e3a220c3f68975d73849c105c001c4` | ignored | Lane extraction of #31 |
+| 33 | `round2/sources/bls_1605.03172.pdf` | 310235 | 2026-11-29 23:32:25 | `dc7a8c002ca3dbfde1b8af22616f2e4339aad90485cfdf9f2c2bd311c0f46310` | ignored | Third-party arXiv PDF (arXiv non-exclusive licence per ROUND3) |
+| 34 | `round2/sources/bls_1605.03172.pdf.txt` | 54415 | 2026-11-29 23:32:32 | `ddc2ae21f7e48cb73fe053aa261283aa444cb34fad90b2be83737a07e2d4508a` | ignored | Lane pypdf extraction of #33 (SOURCE_AUDIT L7) |
+| 35 | `round2/sources/kiral_zenodo_24643030_record.json` | 4956 | 2026-11-29 23:32:23 | `9bfc062b5ce312b5dbb6b39b9db1ec8f2b105d036609f751f87b6f5d8fd3c3e8` | tracked | Third-party: Zenodo API record |
+| 36 | `round2/sources/kiral_zenodo_24643030.pdf` | 464255 | 2026-11-29 23:32:10 | `79ff82a899e22253415159978d0403b7bc501bf7935f60975ebe7fdc7a7b972a` | ignored | Third-party (CC-BY-4.0). Its MD5 `e5b77ae3…1517` matches Zenodo (I recomputed it) |
+| 37 | `round2/sources/kiral_zenodo_24643030.pdf.txt` | 39622 | 2026-11-29 23:32:31 | `1a8dcd2b2dc9d4667f49c544355c05fc2ee2317856c6224a25ce49c7cffcb497` | ignored | Lane extraction of #36 |
+| 38 | `round2/sources/mor_2607.17746_abs.html` | 40365 | 2026-11-29 23:32:25 | `ec0ec5d5c19754f91f4cd10925bbea89df8542f461a650ac63b37066a832e0bf` | ignored | Third-party: arXiv abstract page (Morris–Ortega–Rué) |
+| 39 | `round2/sources/mor_2607.17746_abs.html.txt` | 4983 | 2026-11-29 23:32:31 | `52e112b945c6d86d410fb5dd8f938a789de667129ee90badc2660e22bf258655` | ignored | Lane extraction of #38 |
+| 40 | `round2/sources/mor_2607.17746v1.pdf` | 485179 | 2026-11-29 23:34:52 | `7f4f83283886b8bbf8863922499a02b3c8ff8f4a85881c43e6466301fb121411` | ignored | Third-party arXiv PDF |
+| 41 | `round2/sources/mor_2607.17746v1.pdf.txt` | 96451 | 2026-11-29 23:34:54 | `697775e3b269b329238c246f7dd05f92a06c7a8f00e2d33532a5352189fd9204` | ignored | Lane extraction of #40 |
+| 42 | `round2/sources/pollard_codex_diderot.html` | 35696 | 2026-11-29 23:32:25 | `361586df8eabe1831dbf44e962d0aeb52c2c04a63c7c4c9138c32c37e365e943` | ignored | Third-party: Project Diderot page |
+| 43 | `round2/sources/pollard_codex_diderot.html.txt` | 1515 | 2026-11-29 23:32:31 | `29a02ff9bd0ac71f841ef57704c9a3e4a78cd955f9e090200fb00192c7d0bbbb` | ignored | Lane extraction of #42 |
+| 44 | `round2/sources/pollard_codex_manuscript.pdf` | 208816 | 2026-11-29 23:34:51 | `c456b1affff8b8b682e03998a18ea4f0e33c5d7b1d8738c9badb219ff4051de0` | ignored | Third-party (CC BY 4.0 per the Diderot page) |
+| 45 | `round2/sources/pollard_codex_manuscript.pdf.txt` | 14917 | 2026-11-29 23:34:53 | `ff8aa32bda09dd83583e2b4914adf36ac23dbdbfe2056ddcaf36f295362d0804` | ignored | Lane extraction of #44 |
+| 46 | `round2/sources/pollard_codex_progression-free-counting.tex` | 17879 | 2026-11-29 23:34:51 | `f93ae5c49575c373d90edcf50297627b52f51dfa6363dbbd9e5d67e81eb1618b` | ignored | Third-party: GitHub raw `.tex` file (commit `5ee1cc5`) |
+| 47 | `round2/sources/raghavan_2603.27045v3_abs.html` | 37652 | 2026-11-29 23:32:24 | `e96be325ff5f399704d5d33e5d3771860917d1e6a5b4b34a8e59af1834b9282c` | ignored | Third-party: arXiv abstract page |
+| 48 | `round2/sources/raghavan_2603.27045v3_abs.html.txt` | 4241 | 2026-11-29 23:32:31 | `9b49013bfa35acc4eccfc66cbb5c1eadca960fa391b5f7e7026fecf0c1716deb` | ignored | Lane extraction of #47 |
+| 49 | `round2/sources/raghavan_2603.27045v3.html` | 725232 | 2026-11-29 23:32:24 | `1ffc1cc5028d64fe2f87b8f8cf03203254185dd34d56325d73aa3fc97237c5b5` | ignored | Third-party: arXiv HTML version |
+| 50 | `round2/sources/raghavan_2603.27045v3.pdf` | 433044 | 2026-11-29 23:32:24 | `16831d9941682ed10e2f01ecb3b7448d213a32640e9a12fc2508ba6698337edc` | ignored | Third-party arXiv PDF (arXiv non-exclusive licence per ROUND3) |
+| 51 | `round2/sources/raghavan_2603.27045v3.pdf.txt` | 53538 | 2026-11-29 23:32:31 | `75b2c207d654279f38368c6bc790e9c556c5a95f61b99b6721264c32eb790783` | ignored | Lane extraction of #50 |
+| 52 | `round3_GITHUB_SUPPORT_REQUEST.txt` | 1793 | 2026-11-29 23:57:33 | `a716f667b8f79363295feb2c397d98bec4c1824542351017fff43bdf5180a0a8` | tracked | Opus lane: commit `626b878`; G74. It names the user's account (not reproduced) |
+| 53 | `sources/lean__ComparatorChallenges__ErdosReciprocal.json` | 344 | 2026-11-29 21:21:18 | `fc7ad13638f1f8aa6eca513e64c871a533a0b07a3b0eadd4ada0df6585eb4a2d` | tracked | Third-party openai/math `3344da59` comparator configuration |
+| 54 | `sources/lean__ComparatorChallenges__ErdosReciprocal.lean` | 626 | 2026-11-29 21:21:18 | `0df84b7d562a557f7bfc540d4c117f66c5352c564bf8e3b5f5f6d0d504ffbc3f` | tracked | Third-party openai/math challenge statement |
+| 55 | `sources/openai_Progressions_Main.lean` | 8258 | 2026-11-29 21:23:13 | `381ddc525bb1dce23b1b99c94fbc890ba7f017fdeaa3b6ef9a95da1982507570` | tracked | Third-party openai/math (import list only) |
+| 56 | `sources/openai_Results_Basic.lean` | 4868 | 2026-11-29 21:23:31 | `adcc0fdbfb9b3dd1c9f34f2f5edcab9f0b541b0153796329456d72fd89bcd4ba` | tracked | Third-party openai/math |
+| 57 | `sources/openai_Results_Conclusions.lean` | 1743 | 2026-11-29 21:23:31 | `db1b84d9dfc899abaf754be06c83fe99bc999d29556b6d3ef431b3607c89d603` | tracked | Third-party openai/math (`manuscriptQuantitativeDensityTheorem`) |
+| 58 | `sources/openai_Results_Reciprocal.lean` | 3698 | 2026-11-29 21:23:31 | `c96f909b4e6a41466ef6e758b28848841453923bfdfc38c349a2e1f835ec5341` | tracked | Third-party openai/math |
+| 59 | `sources/preprints__Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026__paper.pdf` | 1510724 | 2026-11-29 21:21:19 | `481eaf7730dc4d581e5270cc4d514c6ee2ec386d5af643cf914e20b4d00c59be` | ignored | Third-party OpenAI preprint. Our note 14 confirms it is byte-identical to the GitHub original |
+| 60 | `sources/quasipoly_AP_paper.txt` | 679548 | 2026-11-29 21:22:03 | `93144d49f6a5ad8c9569315abd148be6e520de7ff697ae5b3079f8885ce21f92` | ignored | Text extraction of #59 (inferred lane-made) |
 
-**Attribution and integrity notes**
+### 1.2 Integrity checks I ran (hashing only)
 
-- **Git.** Every corpus file entered history in a single commit, `d93315d` (2026-11-29 22:14:46 −0800, message "feat: Erdos #142 joint fixed point atlas v0.1.0"). It was authored under the user's handle by the later "joint atlas" agent, not by the Opus lane; I infer this from the commit message and the ~33-minute gap. Three manifest/hardening commits followed, up to 22:19:45. `git status` reports the folder clean. The `origin` remote is a public GitHub repository (URL not reproduced).
-- **Inner manifest.** All 21 entries of `opus-dossier/MANIFEST.sha256` match the working tree.
-- **Root manifest.** The repo-root `MANIFEST.sha256` and `RELEASE_MANIFEST.sha256` hash git-indexed LF content, so they differ for the 7 CRLF/mixed files: #2, #8, #9, #10, #11, #13, #22. No content change is implied, but the inner manifest cannot be verified from a fresh clone.
-- **Missing captures.** `DOSSIER.md` §15 cites as "consulted" several primary sources that were **not captured or hashed**:
-  - erdosproblems.com pages;
-  - formal-conjectures `142.lean` and `AP/Basic.lean`;
-  - OpenAI `Model.lean`, where the quantitative bound is defined;
-  - arXiv abstracts.
+- **`MANIFEST.sha256` is stale.** It lists 58 paths. All but one hash match. The exception is `DOSSIER_ROUND3.md`: the manifest records `4c4d0abf…d6d1`, while the file is now `7d2953eb…2793`. The file was edited after the manifest at 23:57, 00:10 and 00:23. `round3_GITHUB_SUPPORT_REQUEST.txt` is not listed at all.
+- **The half-extension re-run is byte-identical.** `lab/half_extension_rerun.json` has the same SHA-256 as the root `half_extension.json` (`edf5b8fb…`), as the dossier claims.
+- **The bridge log matches its source.** The SHA-256 recorded in `bridge_output.txt` equals the current `Opus142Bridge.lean`.
+- **The Kıral PDF matches Zenodo.** Its MD5 is `E5B77AE3ACD2DEE70B9712ED875C1517`, which equals the Zenodo checksum. The record JSON and the live record show a single file.
+- **The local-only sources really are local-only.** The 25 git-ignored source files are exactly the 25 paths in the support request.
+
+### 1.3 Attribution summary
+
+- **Self-declared author.** "Claude Opus 5.5 lane, inside Antigravity" (DOSSIER L4 and §14), seat "Fable/Opus" (ROUND2 L3, ROUND3 L3).
+- **Delegated agents:**
+  - "Opus-dossier round-2 subagent (AI)" wrote SOURCE_AUDIT (L3).
+  - "Antigravity subagent" drafted the bridge, which the lane then "independently rebuilt" (Bridge header; ROUND3 §5).
+- **Git evidence.** Every commit is authored under the user's own GitHub identity, so git authorship cannot tell the models apart. The round-2 and round-3 commits carry "opus lane" message prefixes. The round-1 files entered through the joint atlas commit `25c8b6b` ("feat: Erdos #142 joint fixed point atlas v0.1.0").
+- **Third-party content.** 37 of the 60 files are third-party material or text extractions of it: 33 captures and extractions (arXiv, Zenodo, Diderot, GitHub/openai/math, LeanAPAP) plus the 4 OEIS b-files.
+- **Inferred, not declared.** The b-file downloads, the extractions and MANIFEST authorship are inferred from context.
+- **Related file outside the corpus** (not inventoried): `seats/opus-report.md`, SHA-256 `4011837d…0341`, last write 23:55. It is the FO-prefixed seat report, "Fable/Opus lane (Claude Opus 5.5 via Antigravity)", and it covers rounds 1–2 only.
 
 ---
 
 ## 2. Claim inventory
 
-**Flags** are my quick plausibility judgments:
-- **looks-right**: consistent with my reading, my derivation, or a verification marked V#.
-- **suspicious**: overstated, imprecise, or internally inconsistent.
-- **likely-wrong**: contradicted by evidence.
-- **can't-tell**: not checkable here.
+**Legend.**
 
-"V#" refers to the verification log in §5.3.
+- **Keys** follow the canonical scheme. Inside tables the pipe separator is escaped as `\|`; unescape it when parsing.
+- **Their label** is the corpus's own evidence tag:
+  - [K] kernel-checked here; [X] exact computation; [N] float64; [P] paper proof here;
+  - [L] literature verified from source; [C] external claim; [R] recalled; [D] derived (audit);
+  - or their status word.
+- **Flags:** looks-right / suspicious / likely-wrong / can't-tell.
+- "DB" means the `teorth/erdosproblems` `problems.yaml`, fetched 2026-11-30.
 
-**Abbreviations.** D = `DOSSIER.md`, V = `lean/Opus142Vacuity.lean`, T = `lean/TamperMustFail.lean`, LAB = `lab/erdos142_lab.py`, LR = `lab/lab_results.json`, LS = `lab/lab_stdout.txt`, HE = `lab/half_extension_rerun.json`, PAP = `sources/quasipoly_AP_paper.txt`.
+### 2.1 `DOSSIER.md` (round 1)
 
-**Corpus labels**: [K] Lean kernel-checked · [X] exact computation · [N] floating-point approximation · [P] paper proof · [L] literature verified · [C] external claim · [R] recalled from memory.
-
-### 2.1 Verdict and front matter
-
-| ID | Claim key | Claim as stated (short) | Corpus label | Source cited | Location | Flag — reason |
+| ID | Key | Claim (short) | Their label | Source they cite | Location | Flag — reason |
 |---|---|---|---|---|---|---|
-| C001 | `STATUS\|Erdős #142\|open` | #142 remains OPEN; "problems retired 0/1" | status line | erdosproblems | D:5 | looks-right — the site lists it open (V5) |
-| C002 | `META\|peer review\|dossier not peer reviewed` | Not peer reviewed | status line | — | D:5 | looks-right — self-description |
-| C003 | `META\|methodology\|seven evidence labels K/X/N/P/L/C/R` | Every claim carries an evidence label | methodology | — | D:8 | looks-right — applied fairly consistently |
-| C004 | `STATUS\|order of magnitude of r_k\|open for every k≥3` | Nobody knows even the order of magnitude, for any k ≥ 3 | verdict | — | D:14 | looks-right — standard status |
-| C005 | `STATUS\|existence of beta_3\|open (1/6 ≤ β₃ ≤ 1/2 if it exists)` | The exponent in r₃ = N·exp(−(log N)^(β₃+o(1))) is not known to exist | verdict | Raghavan; Behrend | D:14 | looks-right — follows from V6 and Behrend |
-| C006 | `STATUS\|OpenAI quasipolynomial theorem (all k)\|paper-only, unrefereed` | Preprint of 23 Sep 2026 claims quasipolynomial upper bounds for every k | [C] | OpenAI preprint | D:14, D:47 | looks-right — matches PAP:147–151 (Thm 1.1) |
-| C007 | `FORMAL\|openai/math Lean\|QuantitativeDensityTheorem\|much weaker than the paper` | The Lean formalization covers only a much weaker bound | [C] | openai/math | D:14, D:48 | looks-right — Model.lean states (log log N)^(1+η) (V9) |
-| C008 | `META\|consequences of OpenAI Lean bound\|settles #3, #140 for all k, and variants.lower if the build is sound` | The weaker Lean bound already settles Erdős #3, #140-for-all-k and `erdos_142.variants.lower` | verdict (conditional) | openai/math | D:14 | suspicious — the implications hold mathematically, but no Lean bridge to `variants.lower` exists (their own F5/G06) and teorth lists #3 as "open (Lean)", i.e. not yet checked by a human |
-| C009 | `META\|well-posedness\|"asymptotic formula" undefined` | "Biggest conceptual hole": no definition of an admissible answer | verdict | — | D:14 | looks-right but not new — formal-conjectures documents this explicitly (V2) |
-| C010 | `FORMAL\|142.lean\|erdos_142\|tautology when answer := r k` | The formal statement becomes a tautology once the `sorry` answer is r k ("we kernel-checked this") | [K] | V | D:14 | looks-right — true but by design (`@[question value]`, V1/V2); what was checked is `IsEquivalent.refl` on a local copy (§5.1) |
-| C011 | `META\|Leng comment\|only comment asks why an asymptotic should exist` | J. Leng (9 Aug 2026) asks why one should expect an asymptotic at all rather than one along a subsequence | [L] | erdosproblems forum | D:14, D:28 | looks-right — V5 (one comment, 20:35 on 09 Aug 2026) |
-| C012 | `META\|dossier scope\|five new results; a 46-item gap ledger` | "five new elementary results, a 46-item gap ledger" | summary | — | D:14 | suspicious — the ledger has 47 items (G01–G47) |
+| C001 | `STATUS\|Erdos142\|open` | #142 is open; the dossier retires 0/1 problems | status | erdosproblems.com/142 | L5; §0 L14 | looks-right — DB: "open" |
+| C002 | `META\|order-of-magnitude\|unknown for every k>=3` | Nobody knows the order of magnitude of r_k for any k ≥ 3 | — | literature | §0 L14 | looks-right — no Θ result exists for any k ≥ 3 |
+| C003 | `STATUS\|exponent beta_3 existence\|open` | Whether β₃ in r₃ = N·exp(−(log N)^{β₃+o(1)}) exists is unknown | L3 ❌ | — | §0 L14; L68 | looks-right |
+| C004 | `META\|beta_3 window\|[1/6,1/2] if it exists` | 1/6 ≤ β₃ ≤ 1/2 | [L] | Raghavan; Behrend | §0 L14; L67 | looks-right |
+| C005 | `BOUND\|k>=3\|upper\|OpenAI2026\|N exp(-c_k (log N)^{eps_k})` | OpenAI preprint (23 Sep 2026, 198 pp.) claims a quasipolynomial bound for every fixed k; "exponent not optimized" | [C] | openai/math preprint | §0 L14; L47 | looks-right as a description — matches Thm 1.1 in `sources/quasipoly_AP_paper.txt` L147–158. Unrefereed |
+| C006 | `FORMAL\|openai/math Results/Conclusions.lean\|manuscriptQuantitativeDensityTheorem\|proves only N exp(-c (loglog N)^{1+eta})` | The Lean formalisation covers only a much weaker bound | [C] (not rebuilt) | openai/math @3344da59 | §0 L14; L48 | looks-right — Conclusions.lean is in the corpus; the `Model.lean` definition matches our note 14 L97–100 |
+| C007 | `STATUS\|Erdos3\|Lean-claimed (not human-reviewed)` | The Lean work "already settles" #3, if the build is sound | [C] | OpenAI Lean | §0 L14; L32 | looks-right — DB: #3 is "open (Lean)", $5000, and the Lean link is "not yet reviewed by a human" |
+| C008 | `STATUS\|Erdos140 all-k analogue\|Lean-claimed via OpenAI` | The Lean bound gives r_k ≪ N/(log N)^C for all C and all k | [C] | OpenAI Lean | §0 L14; L65 | looks-right, conditional on the build. Wording: #140 itself is the k = 3 statement |
+| C009 | `STATUS\|erdos_142.variants.lower\|settled if OpenAI Lean sound` | `variants.lower` follows from OpenAI's formal bound | [C] | — | §0 L14 | looks-right — later realised as a conditional bridge (R019) |
+| C010 | `META\|well-posedness\|"asymptotic formula" undefined` | No definition of an admissible answer exists | [P] | — | §0 L14; §3 L79 | looks-right |
+| C011 | `FORMAL\|formal-conjectures 142.lean\|erdos_142\|tautological once answer:=r` | The statement is a tautology once `answer := r k`; "we kernel-checked this" | [K] | `Opus142Vacuity.lean` | §0 L14; §3 L81; F1 L140 | looks-right but trivial. This is upstream's documented convention (`AGENTS.md` L39–41); the lane downgraded it in G68. See §3.7 |
+| C012 | `META\|Leng comment 9 Aug 2026\|why expect an asymptotic, not a subsequence?` | The only comment on the problem page | [L] | erdosproblems.com/142 | §0 L14; §1 L28 | can't-tell — site 403; DB lists 1 forum post, which is consistent |
+| C013 | `META\|dossier scope\|five new results, 46-item gap ledger` | Self-description | — | — | §0 L14 | suspicious — the ledger in §10 has 47 rows (G01–G47), and §11 says "G01 … G46" |
+| C014 | `META\|#142 statement text` | Quoted statement; page last edited 27 Nov 2026 | [L] | erdosproblems.com/142 | §1 L22 | can't-tell (403); the wording matches the formal-conjectures docstring |
+| C015 | `META\|#142 sources\|Er80 p.92; Er81 p.4; Er97c; Va99 1.27` | Bibliographic sources | [L] | erdosproblems | §1 L23 | can't-tell |
+| C016 | `META\|#142 prize\|$10000 [Er81]; $1000 [Er97c]; #3 $5000` | Prize values | [L] | erdosproblems | §1 L24 | suspicious (partial) — DB confirms #142 at $10000 and #3 at $5000; the $1000 [Er97c] figure is not confirmed |
+| C017 | `META\|Erdos softer asks\|order of magnitude; r_k/r_{k+1}->0 unknown [Er80]` | Erdős quote ("we do not even know whether…") | [L] | Er80, Va99 | §1 L25 | looks-right — the same quote underlies issue #8740 (verified) |
+| C018 | `META\|site remark\|asymptotic far out of reach even for k=3` | Site remark; thanks Zach Hunter | [L] | erdosproblems | §1 L26 | can't-tell (403) |
+| C019 | `META\|community signals\|"looks difficult" from leading researchers; 11 "working on"; comments suspended` | Social signals on the site | [L] | erdosproblems | §1 L27 | can't-tell (403) |
+| C020 | `FORMAL\|formal-conjectures\|ErdosProblems/142.lean @ b33be91` | Location and commit of the formal statement | [L] | local clone | §1 L29 | looks-right — local checkout HEAD is `b33be91`, toolchain v4.33.1 |
+| C021 | `VALUE\|OEIS b-file ranges\|A003002 n<=211; A003003 n<=142; A003004 n<=115; A003005 n<=147` | Data extents | [L] | OEIS | §1 L30 | looks-right — OEIS A003002 lists "n = 0..211" (Cariboni), checked live; the local files match |
+| C022 | `STATUS\|related problems\|#3 claimed 2026; #139 Szemeredi; #140 Kelley-Meka; #201; #219` | Related problems | — | erdosproblems | §1 L32 | looks-right |
+| C023 | `BOUND\|k=3\|upper\|Roth1953\|N/loglog N` | Roth's bound | [L] | Roth 1953 | §2.1 L41 | looks-right |
+| C024 | `BOUND\|k=3\|upper\|HeathBrown1987\|N/(log N)^c` | Also Szemerédi 1990 | [L] | — | L41 | looks-right |
+| C025 | `BOUND\|k=3\|upper\|Bloom2016\|N (loglog N)^4/log N` | The row folds in Bourgain 1999/2008 and Sanders 2011 | [L] | — | L41 | looks-right — compressed history (Sanders had (loglog N)^6) |
+| C026 | `BOUND\|k=3\|upper\|BloomSisask2020\|N/(log N)^{1+c}` | Logarithmic barrier broken | [L] | — | L41 | looks-right |
+| C027 | `BOUND\|k=3\|upper\|KelleyMeka2023\|N exp(-c (log N)^{1/12})` | FOCS 2023 | [L] | — | L42 | looks-right |
+| C028 | `BOUND\|k=3\|upper\|BloomSisask2023\|N exp(-c (log N)^{1/9})` | arXiv:2309.02353 | [L] | — | L43 | looks-right — it is also Thm 1.3 in Raghavan v3 (local text) |
+| C029 | `BOUND\|k=3\|upper\|Raghavan2026\|N exp(-c (log N)^{1/6} (loglog N)^{-1})` | Raghavan v3, 15 May 2026 | [L] (abstract verified) | arXiv:2603.27045v3 | L44 | looks-right — checked live (v3 is current). Thm 1.4 is stronger, with `(loglog N)^{-1/6}`; see D/S rows |
+| C030 | `BOUND\|k=4\|upper\|GreenTao2017\|N/(log N)^c` | Mathematika 2017 | [L] | — | L45 | looks-right |
+| C031 | `BOUND\|k>=5\|upper\|LengSahSawhney2024\|N exp(-(loglog N)^{c_k})` | arXiv:2402.17995 | [L] | — | L46 | looks-right |
+| C032 | `BOUND\|k>=3\|upper\|OpenAI2026Lean\|N exp(-c (loglog N)^{1+eta})` | Not rebuilt; toolchain v4.34.1; `enable_nanoda: false` | [C] | openai/math | L48 | looks-right — the JSON in the corpus shows nanoda off; v4.34.1 per our note 14 |
+| C033 | `BOUND\|k=3\|lower\|Behrend1946\|N exp(-2 sqrt(2 log 2) sqrt(log N)(1+o(1)))` | Behrend | [L] | — | §2.2 L53 | looks-right |
+| C034 | `BOUND\|k=3\|lower\|Elkin2011\|Behrend x (log N)^{1/4}` | Elkin; Green–Wolf | [L] | — | L54 | looks-right — wording is loose. Elkin gains about √(log N) over Behrend's (log N)^{−1/4} form |
+| C035 | `BOUND\|k=3\|lower\|ElsholtzHunterProskeSauermann2024\|first quasipolynomial improvement of Behrend` | Exact constant not re-verified | [L] (abstract) | arXiv:2406.12290 | L55 | looks-right — abstract checked live |
+| C036 | `BOUND\|k>=3\|lower\|Rankin1961/OBryant2011\|N 2^{-n 2^{(n-1)/2} (log N)^{1/n} + (1/2n) loglog N}` | n = ⌈log₂ k⌉ | [L] (secondary) | — | L56 | looks-right — O'Bryant's logs are base 2, which is not stated here |
+| C037 | `FORMAL\|Mathlib\|roth_lower_bound\|N exp(-4 sqrt(log N)) <= rothNumberNat N` | Also `rothNumberNat_isLittleO_id` | [L] | local Mathlib | L57 | looks-right — found in the pinned Mathlib (`Behrend.lean` L481, `Corner/Roth.lean` L196) |
+| C038 | `META\|consequence ladder\|L0..L6 with theta_k = log(N/r_k)` | Rung definitions | framing | — | §2.3 L59–71 | looks-right |
+| C039 | `STATUS\|L0 r_k=o(N)\|proved all k` | Szemerédi | ✅ | — | L64 | looks-right |
+| C040 | `STATUS\|L1 r_k<<N/(log N)^C all C\|k=3 proved; k>=4 only via OpenAI Lean` | — | ✅/[C] | — | L65 | looks-right — the LSS and Green–Tao bound shapes do not give this |
+| C041 | `STATUS\|L1' r_k=o(N/log N)\|k=3 proved; k>=4 only via OpenAI Lean` | That is `variants.lower` | ✅/[C] | — | L66 | looks-right |
+| C042 | `STATUS\|L2 quasipolynomial shape\|k=3 both sides; k>=4 upper side via OpenAI paper only` | — | ✅/[C] | — | L67 | looks-right |
+| C043 | `STATUS\|L3-L6\|open for every k` | Exponent, log-asymptotic, order of magnitude, asymptotic | ❌ | — | L68–71 | looks-right |
+| C044 | `META\|L2->L6 distance k=3\|pin beta, constant, lower-order factors, constant factor; may oscillate` | — | — | — | L73 | looks-right |
+| C045 | `META\|tautology\|r~r; an admissible class is needed` | — | [P] | — | §3 L79 | looks-right |
+| C046 | `META\|computability trap\|r_k computable so an algorithm is no formula; restrict to Hardy/exp-log/regularly varying class` | — | [P] | — | L80 | looks-right |
+| C047 | `FORMAL\|Opus142Vacuity.lean\|tautology theorems\|answer:=r makes erdos_142, isTheta, three one-line refl` | — | [K] | local Lean | L81 | looks-right, but proved only on a local copy (§3.7) |
+| C048 | `HYP\|negative resolution\|for every f in a natural class r_k/f fails to converge` | Leng's angle | [P] framing | — | L82 | can't-tell — open |
+| C049 | `HYP\|periodic-factor answer\|r_3 ~ N exp(-c sqrt(log N)) (log N)^a P(sqrt(log N))` | Trollope–Delange-type; acceptability is a dilemma | dilemma | — | L83 | can't-tell — speculative |
+| C050 | `FORMAL\|Opus142Vacuity.lean\|maxCard_add_le\|r_k(M+N) <= r_k(M)+r_k(N)` | Against the upstream `maxCard` | [K] | local Lean | §4 L92 | looks-right — the proof reads correctly; standard axioms |
+| C051 | `FORMAL\|Opus142Vacuity.lean\|maxCard_two_mul_le\|r_k(2M) <= 2 r_k(M)` | — | [K] | — | L92 | looks-right |
+| C052 | `META\|dyadic identity\|prod_{j<J} 2r(2^j)/r(2^{j+1}) = 2^J/r(2^J), factors >=1 (k>=2)` | — | [P] | — | L94–97 | looks-right (telescoping, with r(1) = 1) |
+| C053 | `COMPUTE\|E4 dyadic identity\|exact for k=3..6 up to 2^7` | — | [X] | lab | L97 | suspicious (minor) — their own output has J = 7 for k = 3, 4, 6 but only J = 6 for k = 5 |
+| C054 | `META\|Theorem O1\|#bad doublings <= 2 theta_k(2^J)/eps << J^{1/ceil(log2 k)}/eps; O(sqrt J/eps) k=3` | Sparse-defect count | [P] | O'Bryant | L98 | looks-right |
+| C055 | `META\|O1 log-density\|B_eps={N: r(2N)<=(2-eps)r(N)} has log density 0; sum 1/N << eps^{-1}(log X)^{1/n}` | Parity folding via r(M) ≥ √M | [P] | Salem–Spencer | L100–102 | looks-right |
+| C056 | `META\|Raghavan forces many defects\|sum_{N<=X} D(N)/N >= c (log X)^{1/6-o(1)}` | — | [P] | Raghavan | L104 | looks-right |
+| C057 | `META\|O2 gate\|r_k~f, f regularly varying (index 1) => r_k(lambda N)/r_k(N)->lambda` | — | [P] | — | L107 | looks-right |
+| C058 | `HYP\|H1 r_k(2N)/r_k(N)->2\|open; "apparently new as a named target"` | Necessary for every natural answer | OPEN | — | L108 | looks-right that it is open; the novelty claim can't-tell |
+| C059 | `META\|refutation route\|liminf r_k(2N)/r_k(N) < 2 refutes all regularly varying formulas` | — | [P] | — | L109 | looks-right |
+| C060 | `COMPUTE\|E3 doubling k=3\|mean 1.60 on N in [53,105], min 1.5; exact doubling only at N=1,3,7,8` | — | [X] | lab | L110; §13 L308 | looks-right (`lab_stdout`) |
+| C061 | `META\|small-N growth\|data look like N^{0.68}` | — | [X]? | — | L110; §8 L191 | can't-tell — no fit appears in the lab outputs |
+| C062 | `META\|Behrend sawtooth in sqrt(log N) compatible with regular variation` | — | [P] | — | L111 | looks-right |
+| C063 | `META\|O3\|r_3 = o(r_k) for all k>=65; k>=513 with Bloom-Sisask only` | — | [P from L] | Raghavan; O'Bryant | L114 | looks-right |
+| C064 | `META\|O3 unlock table\|beta>1/6 => k>=33; >1/5 => 17; >1/4 => 9; >1/3 => 5` | — | [P] | — | L116–122 | looks-right |
+| C065 | `META\|O3 ceiling\|best possible r_3=o(r_5) (needs beta>1/3); beta>1/2 impossible` | — | [P] | Behrend | L122 | looks-right |
+| C066 | `META\|shape barrier\|r_3/r_4->0 not reachable by exponent comparison` | Both lower bounds are exp(−C√log N) | [P] | — | L124 | looks-right |
+| C067 | `META\|power-of-two transitions\|r_k/r_{k+1}->0 via exponents only at k=2^m (4 vs 5: beta_4>1/3; 8 vs 9: beta_8>1/4)` | — | [P] | — | L124 | looks-right — the notation "k = 2^{n−1}" is ambiguous |
+| C068 | `META\|OpenAI eps_k not explicit` | Useless for O3-type comparisons | — | — | L124 | looks-right — paper: "the exponent is not optimized" |
+| C069 | `META\|O4 sandwich\|max_M r_k(M)/(M+D) <= delta_k(D) <= r_k((k-1)D+1)/((k-1)D+1)` | Step-bounded density | [P]+[X] | — | L127–129 | looks-right — I re-derived both directions |
+| C070 | `META\|O4 constant\|delta_k(D) asymp r_k(D)/D within factor 2k/(k-1)` | — | [P] | — | L129 | looks-right |
+| C071 | `META\|step-bounded proxy\|exactly as hard as order of magnitude of r_k` | A faithful proxy, not a shortcut | [P] | — | L129 | looks-right |
+| C072 | `COMPUTE\|O5 non-nesting k=3\|[1,14] unique optimum (8) extends to <=9 in [1,28] (r_3(28)=11); [1,20] optimum 9 -> best 12 vs r_3(40)=15` | From the Codex half-extension data | [X] | Codex `half_extension.py` | L132 | looks-right — the m = 14 and m = 20 rows of the rerun JSON agree |
+| C073 | `META\|O5 inference\|greedy/inductive constructions cannot be asymptotically optimal` | — | — | — | L132 | suspicious — generalises from m ≤ 20 (k = 3). For k = 4, 5 some optimal halves do extend to the optimum (k = 4 m = 14; k = 5 m = 14) |
+| C074 | `FORMAL\|142.lean\|erdos_142.variants.lower\|named "lower" but states upper bound o(N/log N)` | F2 | bug | upstream file | §5 L141 | looks-right — local `142.lean` L49–52 |
+| C075 | `FORMAL\|142.lean\|erdos_142\|no k>=3 guard; maxCard 0 = maxCard 1 = N; r_2 = 1` | F3 | issue | upstream | L142 | looks-right — `erdos_142 (k : ℕ)` is unguarded, and the upstream lemmas `maxCard_zero` and `maxCard_one` exist. Harmless for an answer-type statement |
+| C076 | `FORMAL\|OpenAI extremalNumber vs upstream maxCard\|differ at k in {0,1} (0 vs N); agree for k>=2` | F4 | conflict | both repos | L143 | looks-right — static reading of both definitions (`HasAP A 0` and `HasAP A 1` hold trivially or for nonempty A) |
+| C077 | `FORMAL\|142.lean\|variants.lower\|closable from OpenAI (loglog)^{1+eta} via a bridge` | F5 | gap | — | L144 | looks-right — done conditionally in round 3 |
+| C078 | `FORMAL\|OpenAI paper vs Lean\|paper (log N)^{eps_k}; Lean only (loglog N)^{1+eta}` | F6 | concern | — | L145 | looks-right — consistent with OpenAI's own scope note (our note 14) |
+| C079 | `FORMAL\|142.lean\|ratio question, L3, L4\|not formalized anywhere` | F7 | gap | — | L146 | looks-right for formal-conjectures; "anywhere" can't-tell |
+| C080 | `META\|erdosproblems "Formalised? Yes" for vacuous Lean content` | F8 (= G11) | blindspot | erdosproblems | L147 | suspicious — DB does show formalized "yes", but the statement is the standard answer template, not vacuous. Never retracted after G68 |
+| C081 | `FORMAL\|OpenAI comparator config\|enable_nanoda false; v4.34.1; no multi-kernel replay` | F9 | concern | JSON | L148 | looks-right |
+| C082 | `FORMAL\|142.lean\|TODO(firsching)\|known small-k upper bounds not added` | F10 | gap | upstream | L149 | looks-right — `142.lean` L68 |
+| C083 | `CONSTRUCT\|Salem-Spencer base-3 digits {0,1}\|count/N^{log3 2} = 1 at 3^j; = 2^{1-log3 2} ~ 1.2915 at 2*3^j` | Exact digit DP to 3^30 | [X] | lab E6 | §6 L155 | looks-right — the counts are 2^j and 2^{j+1}; the true limsup is 2^{log₃2} ≈ 1.5486 (grid value 1.542) |
+| C084 | `META\|no C N^{log3 2} asymptotic for that set (log-periodic factor)` | — | [X] | — | L155 | looks-right |
+| C085 | `COMPUTE\|E8 optimized Behrend\|normalised ratio in [2.45,10.97]; 22 local maxima; N<=10^10; 383 (d,m) pairs` | Parameter switching gives a sawtooth in √log N | [N] | lab | L156; §13 L313 | looks-right — float64 FFT counts; numerical only |
+| C086 | `HYP\|Behrend-like extremizers at every scale => r_k/f oscillates for every smooth f` | Implication | — | — | L157 | can't-tell |
+| C087 | `META\|subadditivity forbids only oscillation fast in log N` | — | [P] | — | L157 | can't-tell (imprecise) |
+| C088 | `META\|pre-asymptotic horizon\|N ~ e^{1000} to separate (log N)^{1/2} from (log N)^{1/6} by factor 10` | — | [N] | — | L158 | looks-right — the arithmetic gives (log N)^{1/3} = 10 |
+| C089 | `META\|exact computation can never settle #142` | The frontier is N = 211 | — | — | L158 | looks-right |
+| C090 | `BOUND\|k=3 F_3^n\|upper\|EllenbergGijswijt2017\|2.756^n` | Cap sets | [R] | — | §7 L166 | looks-right |
+| C091 | `BOUND\|k=3 F_p^n\|lower\|ElsholtzHunterProskeSauermann2024\|(cp)^n, c>1/2` | — | [L] | arXiv:2406.12290 | L166 | looks-right — abstract checked live |
+| C092 | `CONSTRUCT\|FunSearch cap-set constructions (Nature 2024)\|AI-found` | — | [R] | — | L166 | looks-right |
+| C093 | `META\|finite-field model lacks an asymptotic; power saving impossible over Z (Behrend)` | — | — | — | L166 | looks-right |
+| C094 | `META\|Z_N <-> [N] transfers lose constants; useless for ~` | — | — | — | L167 | looks-right |
+| C095 | `META\|ergodic/compactness methods structurally blind to L4-L6` | — | — | — | L168 | looks-right |
+| C096 | `META\|higher-order Fourier and OpenAI cells are upper-bound engines only` | — | — | — | L169 | looks-right |
+| C097 | `META\|Cameron-Erdos counting 2^{O(r_k(n))} for infinitely many n (BLS IMRN 2017)` | — | [L] | BLS | L170 | looks-right |
+| C098 | `HYP\|BLS "infinitely many n" reflects irregularity of r_k` | Their reading (G44) | — | — | L170 | looks-right — confirmed in round 2 (BLS Lemma 3.2) |
+| C099 | `META\|discrete-scale-invariance analogy\|log-periodic corrections` | — | — | — | L171 | can't-tell (analogy) |
+| C100 | `META\|Behrend as lattice points on spheres; 2 sqrt(2 log 2) an entropy optimum` | — | — | — | L172 | can't-tell |
+| C101 | `META\|#201\|KSS R_k asymp G_k; is R_3/G_3 -> 1?` | — | — | — | L173 | looks-right (plausible) |
+| C102 | `META\|OpenAI companion vdW paper (W(k) vs r_k)` | — | [C] | — | L174 | can't-tell |
+| C103 | `VALUE\|r_3 exact up to N=211\|Cariboni` | — | [L] | OEIS | L175 | looks-right — OEIS |
+| C104 | `COMPUTE\|Ergezer2026 arXiv:2606.04016\|witness-split refinement` | — | [L] (OEIS citation) | OEIS | L175 | looks-right — it exists (31 May 2026, cs.LO) and works on whether r₃(212) is 43 or 44 |
+| C105 | `META\|logic portal\|"formula" as definability; negative #142: r_k not ~ any exp-log function` | — | — | — | L176 | looks-right (framing) |
+| C106 | `META\|AI ecosystem\|~hundreds of OpenAI 2026 "solutions" (Hadwiger counterexample, VP != VNP, ...)` | — | [C] | — | L177 | can't-tell — the scale fits (hundreds of manuscripts per our note 14); the two named results are unverified and extraordinary |
+| C107 | `HYP\|r_3/r_4 may not -> 0 (equal extremal constants)` | "Opposite" angle | — | — | §8 L186 | can't-tell |
+| C108 | `COMPUTE\|E7 r_3/r_4\|0.75 -> 0.57 for N<=142 (inconclusive)` | — | [X] | lab | L186; §13 L312 | looks-right |
+| C109 | `META\|distorted variants\|only translation/reflection harmless for ~` | — | — | — | L187 | can't-tell |
+| C110 | `META\|prize inversion\|$1000 (#142) vs $5000 (#3): prizes not monotone in difficulty` | — | — | — | L188 | suspicious — DB lists $10000 for #142, which exceeds #3's $5000. The inversion rests on the unconfirmed [Er97c] figure |
+| C111 | `META\|uncanny valley\|N^{0.68}-like data, doubling 1.6; curve fits meaningless` | — | — | — | L191 | looks-right (in spirit) |
+| C112 | `META\|AI swarm\|11 working-on users, suspended comments, mass AI preprints` | — | — | — | L193 | can't-tell |
+| C113 | `META\|self-assessment\|dossier is pre-asymptotic; maps but cannot cross L2->L6` | — | — | — | L194 | looks-right |
+| C114 | `FORMAL\|H0' sparse defect\|Lean next` | Reduction node | [P] | — | §9 L205 | looks-right — done in round 2 (D015) |
+| C115 | `META\|H3 r_3=o(r_65)\|true from literature; Lean would need Raghavan+O'Bryant (heavy)` | — | [P from L] | — | L208 | looks-right |
+| C116 | `GAP\|H5 negative #142\|needs a definition of the admissible class first` | — | OPEN | — | L210 | looks-right |
+| C117 | `META\|reduction protocol\|glue H1->...->Target meaningless; nodes REDUCTION_ONLY` | — | — | — | L200, L212 | looks-right |
+| C118 | `META\|self-correction G36\|2^{1-alpha} misprinted 1.2920, corrected to 1.2915` | error | — | — | §10 L255 | looks-right — the value is 1.29152 |
+| C119 | `META\|self-correction G47\|O3 unlock table off by one column, fixed` | error | — | — | L266 | looks-right — the current table checks out |
+| C120 | `META\|claim IDs\|OPUS142-O1..O5, F1..F10, G01..G46` | Protocol | — | — | §11 L272 | suspicious (minor) — the ledger reaches G47, and the seats file uses FO ids |
+| C121 | `META\|dedup rule\|equal statements after normalising; keep strongest label K>X>P>L>C>R` | Protocol | — | — | L273 | looks-right |
+| C122 | `META\|red flags for other agents\|check vacuity before "solved #142"; OEIS curve fits; paper bound cited as Lean-verified; Z_N transfers` | Protocol | — | — | L274 | looks-right |
+| C123 | `META\|lane split proposal\|Astra novelty/PDF checks; Fable bridge; Neon finite field + #201; OpenCode delta_k(D)` | Protocol | — | — | L275 | n/a — process |
+| C124 | `FORMAL\|Opus142Vacuity.lean\|#print axioms\|[propext, Classical.choice, Quot.sound]; exit 0; zero warnings` | Build result | [K] | `lean_output.txt` | §12 L285–292 | looks-right — the log has no command or toolchain line |
+| C125 | `FORMAL\|Opus142Vacuity.lean\|no sorry/admit/native_decide/axiom in proof code` | — | — | — | L293 | looks-right — static reading ("sorry" appears only inside a comment) |
+| C126 | `FORMAL\|TamperMustFail.lean\|N~2N via IsEquivalent.refl rejected (type mismatch, exit 1)` | Negative control | — | `tamper_output.txt` | L294 | looks-right — a weak control: it only shows that `refl` does not unify |
+| C127 | `FORMAL\|Opus142 Lean stack\|single kernel; Mathlib-based v4.33.1, not the six-kernel zero-Mathlib v4.35.0 standard` | Disclosed deviation | — | — | L295–298 | looks-right |
+| C128 | `COMPUTE\|E1 independent exact solver\|0 mismatches vs OEIS (r3<=58, r4<=40, r5<=34, r6<=30)` | — | [X] | lab | §13 L306 | looks-right (`lab_stdout` L2) |
+| C129 | `COMPUTE\|E2 subadditivity + 1-Lipschitz\|0 violations on all OEIS data` | — | [X] | lab | L307 | looks-right |
+| C130 | `COMPUTE\|E4\|k=3 product 4 = 128/32; k=4 128/53` | — | [X] | lab | L309 | looks-right — r₄(128) = 53 in the b-file |
+| C131 | `COMPUTE\|E5 eps-bad log density\|large in data range (k=3: 0.29, 0.65, 0.69 at eps=1/2, 1/4, 1/10)` | Pre-asymptotic | [X] | lab | L310 | looks-right |
+| C132 | `COMPUTE\|E6 exact witnesses\|count(3^30)=2^30; count(2*3^30)=2^31` | — | [X] | lab | L311 | looks-right |
+| C133 | `COMPUTE\|E7 adjacent ratios\|r4/r5 ~0.69-0.79; r5/r6 ~0.87-0.95` | — | [X] | lab | L312 | suspicious (minor) — their own output gives min r₄/r₅ = 0.656 and min r₅/r₆ = 0.80; the quoted ranges are 20-step samples |
+| C134 | `COMPUTE\|E9 theta_3/sqrt(ln N)\|0.42 -> 0.69 for N<=211; cannot discriminate exponents` | — | [N] | lab | L314 | looks-right |
+| C135 | `COMPUTE\|E10 O4 sandwich\|holds on all 24 Codex certificates` | — | [X] | lab + Codex | L315 | looks-right — all 24 rows hold; the current Codex file is identical (24 rows) |
+| C136 | `COMPUTE\|Codex audit\|finite_range.py verify passes; half_extension.py re-run byte-identical` | — | [X] | Codex scripts | L316 | looks-right — the hash equality was verified |
+| C137 | `META\|epistemic tally\|(A) none; (B) O1, O3, O4 new but maybe folklore; (D) statement-level F1, F2` | — | — | — | §14 L322–328 | looks-right (F1 was later downgraded) |
+| C138 | `META\|AI disclosure\|all drafted by Claude Opus 5.5 via Antigravity under the user's direction; no fabricated DOIs/reviews` | Disclosure | — | — | L329 | looks-right — my checks found no fabricated citation |
+| C139 | `META\|sources consulted\|openai/math @3344da59; formal-conjectures b33be91; arXiv 2603.27045, 2406.12290, 2402.17995; OEIS` | — | — | — | §15 L332–336 | looks-right |
 
-### 2.2 Section 1: statement and provenance
+### 2.2 `DOSSIER_ROUND2.md`
 
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
+| ID | Key | Claim (short) | Their label | Source they cite | Location | Flag — reason |
 |---|---|---|---|---|---|---|
-| C013 | `META\|problem statement\|as on erdosproblems.com/142` | Statement verbatim; page last edited 27 Nov 2026 | [L] | erdosproblems.com/142 | D:22 | looks-right — V5 |
-| C014 | `META\|original sources\|Er80 p.92; Er81 p.4; Er97c; Va99 1.27` | Erdős's original sources | [L] | site | D:23 | looks-right — V5 |
-| C015 | `META\|prize\|$10000 [Er81]; $1000 [Er97c]; $5000 for #3` | Prize values, compared with #3 | [L] | site | D:24 | looks-right — V5; the site itself comments on the odd values |
-| C016 | `META\|Erdős's softer asks\|order of magnitude; whether r_k/r_{k+1}→0 is unknown` | Erdős asked for the order of magnitude; the ratio question is open | [L] | Er80, Va99 via the site | D:25 | looks-right — V5 |
-| C017 | `META\|site remark\|asymptotic far out of reach even for k=3; thanks to Z. Hunter` | Site remark and acknowledgement | [L] | site | D:26 | looks-right — V5 |
-| C018 | `META\|community signals\|"looks difficult" from leading researchers; 11 "currently working on"; comments suspended` | 11 users are working on it, "incl. several apparently AI-assisted accounts" | [L] | site | D:27 | looks-right on the counts (V5: 11 users; posting suspended); suspicious on "apparently AI-assisted" (unverifiable speculation about identifiable users) |
-| C019 | `META\|formal statement location\|formal-conjectures 142.lean @ b33be91` | Location and commit of the formal statement | [L] | formal-conjectures | D:29 | looks-right — V1 |
-| C020 | `VALUE\|OEIS coverage\|A003002 n≤211; A003003 n≤142; A003004 n≤115; A003005 n≤147` | Ranges of the saved b-files | [L] | OEIS | D:30 | looks-right — the saved files have exactly these ranges; the 211 frontier is confirmed by Ergezer (V8) |
-| C021 | `STATUS\|Erdős #3\|claimed solved 2026` | Divergent reciprocal sums imply APs; claimed solved | — | — | D:32 | looks-right — it is the OpenAI claim; teorth records "open (Lean)" |
-| C022 | `STATUS\|Erdős #139\|proved (Szemerédi 1975)` | r_k = o(N) | — | — | D:32 | looks-right |
-| C023 | `STATUS\|Erdős #140\|proved (Kelley–Meka)` | r₃ ≪ N/(log N)^C for every C | — | — | D:32 | looks-right |
-| C024 | `META\|Erdős #201\|G_k versus R_k; does R₃/G₃→1?` | Description of a related problem | — | — | D:32 | can't-tell — not verified |
-| C025 | `STATUS\|Erdős #219\|Green–Tao` | Related problem, solved by Green–Tao | — | — | D:32 | can't-tell — not verified (plausible) |
+| D001 | `META\|dedup O3\|subsumed by atlas FRONTIER (exists j in [3,64], liminf r_j/r_{j+1}=0)` | — | subsumed | ATLAS/FRONTIER | §0 L14 | can't-tell (outside the corpus); consistent with O6 |
+| D002 | `META\|dedup O4\|subsumed by atlas D06 with sharper constant 1+D/L_D` | — | subsumed | ATLAS | L15 | can't-tell |
+| D003 | `META\|G39 closed\|EHPS constant 2 sqrt(log2(24/7))` | Base-2 form | closed | FRONTIER | L17 | looks-right — ≈ 2.667 against Behrend's 2√2 ≈ 2.828 |
+| D004 | `META\|G40 closed\|O'Bryant via FRONTIER primary link` | — | closed | FRONTIER | L18 | can't-tell |
+| D005 | `META\|G44 closed\|MOR (Jul 2026) give 2^{Theta(r_k)} counting for all N` | — | closed | MOR | L19 | looks-right — MOR Thm 1.4 (abstract checked live) |
+| D006 | `META\|O1 credit\|same engine as Pollard-Codex (windowed); additions: uniform-lambda O1', kernel-checked N form` | Credit reassignment | — | SOURCE_AUDIT §3.4 | L20; §9.1 L113 | looks-right |
+| D007 | `META\|Theorem O1'\|monotone, 1-Lipschitz, subadditive s=N^{1-o(1)} => uniform regular variation on compacts off a log-null set` | For every r_k with k ≥ 3, and f_{k,D} | [P] | O'Bryant | §1 L27–38 | looks-right — steps 1–6 check out (it is trivial for f_{k,D}, which is linear) |
+| D008 | `META\|O1' meaning\|H1 true except on a log-negligible set; remaining content = exceptional set` | — | — | — | L40 | looks-right |
+| D009 | `META\|O1' novelty\|two searches found no statement; method classical; likely folklore` | Novelty | partial G38 | web | L42 | looks-right (properly hedged) |
+| D010 | `META\|Theorem N02\|natural-density upgrade impossible from elementary properties (ramp countermodel)` | — | [P]+[N] | atlas N01 | §2 L46–52 | looks-right — U is provably monotone, 1-Lipschitz and subadditive (h(n)/n is nonincreasing and Φ′ ≤ 0.65 < 1). Caveat: the "elementary class" omits the round-3 product inequality |
+| D011 | `COMPUTE\|N02 prediction\|bad-set upper natural density >= 0.648 at X=1.964 e^{2^i}; log density ~1.04 i/2^i -> 0` | — | [P] | — | L48 | looks-right — I recomputed the window [0.692, 1.964] |
+| D012 | `COMPUTE\|round2_lab R1\|monotone, increments <=1 to 4e6; subadditive on all pairs <=2500 and 2e6 random pairs` | — | [N] | lab | L50 | looks-right (`round2_results.json`) |
+| D013 | `COMPUTE\|round2_lab R2\|natural density 0.688 (t=8), 0.665 (t=16); log density 0.43 -> 0.30` | — | [N] | lab | L50 | looks-right |
+| D014 | `META\|log density is the hard ceiling of telescoping (elementary class)` | — | — | — | L52; §6 L74 | looks-right for that class |
+| D015 | `FORMAL\|Opus142Vacuity.lean\|sparse_defect\|b^bad r_k(2^J) <= a^bad 2^J; bad=#{j<J: b r(2^{j+1}) <= 2a r(2^j)}` | ℕ form | [K] | local Lean | §3 L56–58 | looks-right — the induction reads correctly; standard axioms |
+| D016 | `META\|sparse_defect corollary\|bad <= C J^{1/n}/log(b/a) from Rankin/O'Bryant` | — | — | — | L58 | looks-right |
+| D017 | `META\|Theorem O6\|some fixed j in [3,64] has r_j/r_{j+1} -> 0 on a set of upper density >= 1/62` | — | [P from L] | Raghavan; O'Bryant | §4 L62–64 | looks-right — pigeonhole over 62 indices |
+| D018 | `META\|O6 log-density variant\|same with upper log density (j may differ)` | — | — | — | L64 | looks-right |
+| D019 | `HYP\|O6 conditional all-k\|if OpenAI Thm 1.1 holds, each k has j in [k,K(k)) with r_j/r_{j+1}->0 on upper density >=1/(K(k)-k)` | — | [C] | OpenAI | L66 | looks-right (conditional) |
+| D020 | `FORMAL\|Opus142Variants.lean\|7 Prop targets (RatioQuestion..RegularVariation), no sorry` | Non-vacuous library | [K-typechecked] | local Lean | §5 L70 | looks-right — the definitions read correctly |
+| D021 | `FORMAL\|Opus142Variants.lean\|ParametricAsymptotic -> exists f; -> OrderOfMagnitudeBehrendType` | Sanity theorems | [K] | — | L70 | looks-right (trivial) |
+| D022 | `META\|variants library as candidate upstream fix for F1/F7\|not yet filed` | — | — | — | L70 | looks-right — the later #8740 covers only the ratio variant and the rename |
+| D023 | `META\|convergent re-derivation\|three lanes reached log-density-zero exceptional sets` | — | — | other lanes | §6 L74 | can't-tell |
+| D024 | `HYP\|ceiling breakers\|structure theorems; AP-specific superadditivity r(2N)>=2r(N)-o(r(N)); approximant with f(n_{j+1})/f(n_j)->1` | — | — | FRONTIER | L75 | looks-right as open directions |
+| D025 | `META\|self-check\|G39/G40 closed by other lanes; O3/O4 found elsewhere; lane overlap larger than predicted` | — | — | — | L76 | n/a — process |
+| D026 | `META\|lane map\|Codex certificates/half-extension; MiniMax/OpenCode cyclic caps alpha_{k,D}; Neon 4 lattice gas; GLM synthesis; Opus formal audit` | — | — | — | L77 | n/a — process |
+| D027 | `META\|FO06 is the first kernel-checked instance (that we know of)` | Priority | — | — | §9.1 L113 | can't-tell |
+| D028 | `META\|O1' vs Pollard window\|O1' handles bounded lambda; Pollard needs (log n)^{20k}, costing a loglog factor` | — | — | — | L114 | looks-right |
+| D029 | `HYP\|reverse portal\|#142 at L4 (N exp(-(c+o(1))(log N)^beta), beta<1) => all-n Cameron-Erdos counting, via Pollard-Codex` | — | [D] | Pollard–Codex [C] | L115 | looks-right (conditional on Pollard–Codex) |
+| D030 | `META\|Kiral if correct\|upper deficit Theta-shaped; window [1/6,1/2] unchanged` | — | — | — | L116 | looks-right |
 
-### 2.3 Section 2: state of the art
+### 2.3 `round2/SOURCE_AUDIT.md` (delegated subagent)
 
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
+| ID | Key | Claim (short) | Their label | Source they cite | Location | Flag — reason |
 |---|---|---|---|---|---|---|
-| C026 | `BOUND\|k=3\|upper\|Roth1953\|N/log log N` | Start of the k = 3 chain | [L] | Roth 1953 | D:41 | looks-right |
-| C027 | `BOUND\|k=3\|upper\|HeathBrown1987\|N/(log N)^c` | With Szemerédi 1990 | [L] | Heath-Brown; Szemerédi | D:41 | looks-right |
-| C028 | `BOUND\|k=3\|upper\|Bloom2016\|N(log log N)^4/log N` | After Bourgain 1999/2008 and Sanders 2011 | [L] | Bourgain; Sanders; Bloom | D:41 | looks-right — Sanders's intermediate shape is omitted |
-| C029 | `BOUND\|k=3\|upper\|BloomSisask2020\|N/(log N)^(1+c)` | First bound past the logarithmic barrier | [L] | Bloom–Sisask 2020 | D:41 | looks-right — also in the OpenAI references |
-| C030 | `BOUND\|k=3\|upper\|KelleyMeka2023\|N exp(−c(log N)^(1/12))` | Quasipolynomial breakthrough | [L] | FOCS 2023 | D:42 | looks-right — corroborated by the EHPS, Raghavan and OpenAI texts |
-| C031 | `BOUND\|k=3\|upper\|BloomSisask2023\|N exp(−c(log N)^(1/9))` | Improvement of Kelley–Meka | [L] | arXiv:2309.02353 | D:43 | looks-right — arXiv id matches OpenAI reference [7] |
-| C032 | `BOUND\|k=3\|upper\|Raghavan2026\|N exp(−c(log N)^(1/6)(log log N)^(−1))` | Current best upper bound for k = 3 | [L] abstract verified | arXiv:2603.27045v3 (15 May 2026) | D:44 | looks-right — matches the abstract (V6); v3 Thm 1.4 states the sharper (log log N)^(−1/6) |
-| C033 | `BOUND\|k=4\|upper\|GreenTao2017\|N/(log N)^c` | Polylogarithmic bound for k = 4 | [L] | Mathematika 2017 | D:45 | looks-right |
-| C034 | `BOUND\|k≥5\|upper\|LengSahSawhney2024\|N exp(−(log log N)^(c_k))` | Bound for k ≥ 5 | [L] | arXiv:2402.17995 | D:46 | looks-right — matches OpenAI reference [34] |
-| C035 | `BOUND\|k≥3\|upper\|OpenAI2026\|C_k N exp(−c_k(log N)^(ε_k))` | "Exponent not optimized"; 198 pp. | [C] | OpenAI preprint, 23 Sep 2026 | D:47 | looks-right as a description of the claim — PAP:158; 197 page breaks = 198 pages |
-| C036 | `BOUND\|k≥3\|upper\|OpenAI2026-Lean\|C N exp(−c(log log N)^(1+η))` | Via `OAI.Erdos3.manuscriptQuantitativeDensityTheorem`; not rebuilt; toolchain v4.34.1; nanoda disabled | [C] | openai/math | D:48 | looks-right — Model.lean and toolchain confirmed (V9). The comparator challenge certifies only the reciprocal theorem, not this one |
-| C037 | `BOUND\|k=3\|lower\|Behrend1946\|N exp(−2√(2 log 2)·√(log N)·(1+o(1)))` | Behrend's construction | [L] | Behrend | D:53 | looks-right |
-| C038 | `BOUND\|k=3\|lower\|Elkin2011\|extra (log N)^(1/4) factor` | With Green–Wolf | [L] | Elkin; Green–Wolf | D:54 | looks-right |
-| C039 | `BOUND\|k=3\|lower\|ElsholtzHunterProskeSauermann2024\|N exp(−c√(log N)) with c below Behrend's` | First improvement of Behrend's exponent constant ("quasipolynomial improvement"); exact constant not re-verified | [L] abstract verified | arXiv:2406.12290 | D:55 | looks-right — the abstract's wording is confirmed (V7) |
-| C040 | `BOUND\|k=3\|lower\|Hunter2024\|related improvement` | Hunter, arXiv:2401.16106, cited next to EHPS | [L] | arXiv:2401.16106 | D:55 | can't-tell — not verified |
-| C041 | `BOUND\|k≥3\|lower\|Rankin1961\|N·2^(−n·2^((n−1)/2)·(log N)^(1/n) + (1/2n)·log log N), n=⌈log₂ k⌉` | Rankin's bound in O'Bryant's 2011 form | [L] (secondary confirmation) | Rankin; O'Bryant | D:56 | looks-right — the shape is standard; constants come from a secondary source (their own G40) |
-| C042 | `FORMAL\|Mathlib\|roth_lower_bound; rothNumberNat_isLittleO_id\|present in Mathlib` | N exp(−4√(log N)) ≤ rothNumberNat N; Roth's theorem as o(N) | [L] found in local Mathlib | Mathlib | D:57 | looks-right — known Mathlib results (not re-checked) |
-| C043 | `META\|notation\|θ_k(N) := log(N/r_k(N))` | Definition of θ | — | — | D:60 | looks-right |
-| C044 | `STATUS\|L0: r_k=o(N)\|proved for all k` | Szemerédi | — | — | D:64 | looks-right |
-| C045 | `STATUS\|L1: r_k≪N/(log N)^C for every C\|k=3 proved; k≥4 only via OpenAI Lean` | Strong form of #140 | [C] for k ≥ 4 | Kelley–Meka; OpenAI | D:65 | looks-right — the Green–Tao and LSS bounds are too weak for every C |
-| C046 | `STATUS\|L1′: r_k=o(N/log N)\|k=3 proved; k≥4 only via OpenAI Lean` | This is `variants.lower` | [C] for k ≥ 4 | — | D:66 | looks-right |
-| C047 | `STATUS\|L2: θ_k=(log N)^Θ(1)\|k=3 both sides; k≥4 upper side only via OpenAI paper` | Quasipolynomial shape on both sides | [C] | — | D:67 | looks-right |
-| C048 | `STATUS\|L3: β_k exists\|open` | Existence of the limiting exponent | — | — | D:68 | looks-right |
-| C049 | `STATUS\|L4: θ_k ~ c(log N)^β\|open` | Log-asymptotic | — | — | D:69 | looks-right |
-| C050 | `STATUS\|L5: order of magnitude of r_k\|open` | Erdős's "reasonable" version | — | — | D:70 | looks-right |
-| C051 | `STATUS\|L6: r_k ~ f (#142)\|open` | The problem itself | — | — | D:71 | looks-right |
-| C052 | `META\|distance from L2 to L6\|must pin β, then c, lower-order factors and a constant; r_k may oscillate` | What remains to be determined | — | — | D:73 | looks-right — framing |
+| S001 | `META\|Kiral PDF integrity\|MD5 matches Zenodo checksum` | — | [L] | Zenodo API | L29 | looks-right — I recomputed it: match |
+| S002 | `META\|Kiral metadata\|UAEU affiliation; 2026-11-29; CC-BY-4.0; preprint; 16 pp.; single file` | — | [L] | Zenodo | §1.1 L36–39 | looks-right — the live record agrees |
+| S003 | `META\|Kiral AI note\|AI-generated and AI-reviewed; Claude Code made the argument; ChatGPT/Codex assisted; compiler did not verify` | — | [L] | PDF front matter | L40–41 | looks-right — local text L4–6. The Zenodo page itself carries no AI statement |
+| S004 | `BOUND\|k=3\|upper\|Kiral2026\|C N exp(-c (log N)^{1/6})` | Theorem 1.2 | unverified | Zenodo 10.5281/zenodo.24643030 | §1.2 L44–47 | can't-tell — AI-generated, with no human check |
+| S005 | `META\|Kiral improvement\|removes Raghavan's (loglog N)^{-1/6}; rank O(L^5/log L); log(1/density) O(L^6)` | Comparison table | [L] | PDF §7 | §1.3 L50–60 | looks-right (as a description) |
+| S006 | `META\|Kiral new step\|spectral L2-mass split: local Chang at threshold ~K^{-1/2} on sifted set, or L2 increment; O(L/log L) large steps` | — | [L] | PDF Prop 5.1 | §1.4 L63–67 | looks-right (as a description) |
+| S007 | `META\|audit line-by-line\|no error in Lemma 3.2, Prop 5.1 Step 4, §6 constants` | — | [D] | — | §1.5 L70–89 | can't-tell — a single AI reader |
+| S008 | `META\|Remark 4.6\|counterexample to Raghavan Thm 4.9 as printed is correct` | — | [D] | Raghavan v3 | L90–93 | looks-right — re-checked against local v3 p. 19 |
+| S009 | `META\|Lemma 4.4 diagnosis\|u*u should be u∘u (Lemma 4.3 needs f-hat >= 0)` | Typo-level | [D] | Raghavan p. 12 | L94 | looks-right — local v3 text L422 confirms |
+| S010 | `META\|Kiral references exist\|Croot-Sisask GAFA 2010; Kelley-Meka FOCS 2023; Schoen-Sisask FMS 2016; BS 2309.02353` | — | [L] (Crossref) | — | L95–100 | looks-right |
+| S011 | `GAP\|Kiral black boxes\|Raghavan Lemma 4.5; BS Lemma 7; A.7, A.8, A.3, A.4; Schoen-Sisask Thm 5.1 unaudited` | K-u1..u6 | [C] | — | §1.6 L103–110 | looks-right (as a gap) |
+| S012 | `META\|Kiral Remark 4.7\|cites a "repository" PDF not attached to the Zenodo record` | R2-K03 | verified | Zenodo JSON | L107; L133 | looks-right — the record has one file |
+| S013 | `STATUS\|Kiral2026 Thm 1.2\|unverified (not likely-flawed)` | Verdict | unverified | — | §1.8 L121–126 | can't-tell |
+| S014 | `META\|Raghavan history\|v1 27 Mar, v2 1 May, v3 15 May 2026; 24 pp.` | — | [L] | arXiv | §2.1 L141–143 | looks-right — checked live |
+| S015 | `META\|Raghavan abstract vs Thm 1.4\|abstract (loglog)^{-1}, theorem (loglog)^{-1/6}; compatible` | R2-R01 | [L] | v3 | §2.2–2.3 L146–151 | looks-right — both texts are in the corpus |
+| S016 | `META\|downstream citation\|MOR cite the weaker abstract form` | R2-P07 | [L] | MOR p. 3 | L152; L236 | looks-right |
+| S017 | `META\|Raghavan iteration\|N <= exp(O(L^6 log L)) => L >= c (log N/loglog N)^{1/6}` | — | [L]+[D] | v3 p. 11 | L153–155 | looks-right |
+| S018 | `GAP\|Raghavan explicit constant\|no exponent constant; only Bohr constant c=1/(2^13*100)` | R2-R05 | [L] | v3 p. 10 | L156 | looks-right |
+| S019 | `BOUND\|k=3 F_q^n\|upper\|Raghavan2026\|exp(-Omega((log N)^{1/5})) N` | Finite-field companion (not new) | [L] | v3 Thm 1.5 | L157 | looks-right — local text |
+| S020 | `META\|Raghavan Thm 4.9 false as printed\|X subset S with mu_X^{(k)}; fix: T subset S, periods in kT-kT` | R2-R02 | [D] | v3 p. 19 | §2.4 L160 | looks-right — I verified the counterexample myself |
+| S021 | `META\|Raghavan O(L(sigma)) ill-typed for sigma>1 (L(x)=log(2/x) on (0,1])` | R2-R04 | verified | v3 | L162 | looks-right — definition at v3 p. 3 |
+| S022 | `META\|Raghavan minor inconsistencies\|d0 = 0 vs d0 = 1; mismatched parenthesis` | — | [D] | v3 p. 10 | L163 | can't-tell |
+| S023 | `META\|Pollard-Codex metadata\|Diderot, 27 Nov 2026, CC BY 4.0, no certificates; "Jordan Pollard · OpenAI Codex"` | — | [L] | Diderot | §3.1 L179–180 | looks-right (local capture) |
+| S024 | `META\|Pollard-Codex author mismatch\|.tex says "OpenAI Codex with collaborating AI agents"` | R2-P06 | verified | .tex L11 | L181; L235 | can't-tell (local capture only) |
+| S025 | `STATUS\|Pollard-Codex Thm 1\|log2 I_k(n)=(1+o(1)) r_k(n) on a log-density-one set, all k>=3` | Mean excess ≪ loglog X/(log X)^{1−α} | unverified | Diderot | §3.2–3.3 L184–191 | can't-tell — the statement is verified in the local text; the proof is AI-made and unreviewed |
+| S026 | `META\|Pollard-Codex engine\|dyadic telescoping of f(s)=log(2^s/r(2^s)) over ~40k log2 T windows; uses only Behrend-Rankin lower bound` | — | [L]+[D] | .tex §4 | §3.4 L194–201 | looks-right |
+| S027 | `META\|Pollard-Codex sufficient condition\|rho(n/(log n)^{20k})/rho(n)->1 gives sharp counting at all lengths` | — | [L] | .tex | L211 | looks-right |
+| S028 | `META\|Pollard-Codex carries no information on the size of r_k` | R2-P05 | derived | — | L210; L234 | looks-right |
+| S029 | `GAP\|Pollard-Codex unchecked inputs\|Campos-Samotij Thm A cheap-cover form; MOR Thm 5.4 first stage` | R2-P02 | unverified | — | §3.6 L223–225 | looks-right (as a gap) |
+| S030 | `META\|MOR metadata\|v1 20 Jul 2026; 30 pp.; running-head mismatch` | — | [L] | arXiv | §3.5 L214 | looks-right — checked live (v1 only, 30 pages) |
+| S031 | `META\|MOR Thm 1.3\|k>=5: #AP-free subsets = 2^{r_k(n)(1+o(1))} for infinitely many n` | — | [L] | MOR | L216 | looks-right |
+| S032 | `META\|MOR Thm 1.4\|k>=3: at most 2^{O(r_k(n))} for all n` | — | [L] | MOR | L217 | looks-right — live abstract |
+| S033 | `META\|MOR Thm 2.6; Question 7.1 (k=3,4? all n?); k=3 obstacle at r_3 = n exp(-sqrt(log n))` | — | [L] | MOR pp. 20–21 | L218–220 | looks-right (local text) |
+| S034 | `HYP\|Pollard escapes MOR's obstacle by needing only alpha<1` | R2-P03 | derived | — | L232 | can't-tell |
+| S035 | `META\|BLS metadata\|v1 10 May 2016; to appear in IMRN` | — | [L] | arXiv | §4.1 L243–244 | looks-right |
+| S036 | `META\|BLS restriction source\|Lemma 3.2 smoothness C r(n)/n >= r(M(n))/M(n), M(n)=n log^{3k} n (r/n)^{k+2}, along a sequence` | R2-B01 | verified | BLS pp. 11–13 | §4.2 L247–257 | looks-right |
+| S037 | `META\|BLS Thm 1.4 (all n, weaker bound); Cor 1.3 (upper-density statement)` | — | [L] | BLS | L254–255 | looks-right |
+| S038 | `META\|MOR removed BLS restriction for 2^{O(r_k)}; sharp count still sequence-only (k>=5)` | R2-B02 | paper-only | MOR | §4.3 L260–263 | looks-right |
+| S039 | `FORMAL\|LeanAPAP @b401f6e\|integer theorem int is sorry; targets exponent 1/12` | — | [L] | `APAP/Integer.lean` | §5.1 L279–285 | can't-tell — I did not open the tarball; plausible |
+| S040 | `FORMAL\|LeanAPAP README vs Lean\|README promises 1/9; Lean targets 1/12` | R2-L02 | verified | README | L285; L305 | suspicious (one-sided) — the README itself says 1/12 in its "source" paragraph and 1/9 under "Content of this project" |
+| S041 | `FORMAL\|LeanAPAP ff\|finrank <= 2^148 L(dens A)^9; imports DummyPositivity (14 sorry); axiom status unknown` | R2-L03 | unverified | `FiniteField.lean` | L286–291 | can't-tell |
+| S042 | `FORMAL\|LeanAPAP sorry count\|16 (DummyPositivity 14, Bohr/Regular 1, Integer 1)` | — | [D] | tarball | L292 | can't-tell |
+| S043 | `META\|LeanAPAP repo metadata\|redirect to apap; created 2023-03-15; last push 2026-11-23; HEAD b401f6e; v4.37.0-rc1` | — | [L] | GitHub API | L276–277 | can't-tell |
+| S044 | `FORMAL\|Mathlib master 8808f888\|AP/Three only Behrend.lean, Defs.lean; qualitative Roth via corners (tower-type); Behrend lower bound` | R2-L01 | [L] | Mathlib | §5.2 L295–298 | looks-right — the formal-conjectures-pinned Mathlib has the same layout |
+| S045 | `META\|LeanAPAP partly upstreamed (web summary)` | — | [C] | web | L299 | can't-tell |
+| S046 | `GAP\|no kernel-checked quasipolynomial r_3 bound anywhere (LeanAPAP int sorry; Mathlib)` | R2-L01 | verified | — | L304 | looks-right for the places checked |
 
-### 2.4 Section 3: ill-posedness
+### 2.4 `DOSSIER_ROUND3.md` (current version)
 
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
+| ID | Key | Claim (short) | Their label | Source they cite | Location | Flag — reason |
 |---|---|---|---|---|---|---|
-| C053 | `META\|tautology\|r~r; an admissible class of answers is needed and neither Erdős nor the site gives one` | Any formula requirement needs a definition of admissible answers | [P] | — | D:79 | looks-right — formal-conjectures likewise declares meaningfulness out of scope (V2) |
-| C054 | `META\|computability trap\|r_k is computable, so an algorithm is not a formula; restrict to Hardy-field, exp-log or regularly varying classes` | "Formula" needs a function class | [P] | — | D:80 | looks-right |
-| C055 | `FORMAL\|142.lean\|erdos_142, variants.isTheta, variants.three\|vacuous when answer := r` | Replacing the answer by r gives `IsEquivalent.refl`; compiled with v4.33.1 and local Mathlib | [K] | V | D:81 | looks-right — correct, but documented design (V1/V2); see §5.1 |
-| C056 | `HYP\|negative resolution of #142\|an asymptotic might hold only along a subsequence` | Leng's question makes a legitimate negative answer possible | — | Leng comment | D:82 | looks-right — well-posed only once a function class is fixed |
-| C057 | `HYP\|periodic-factor answer\|r₃ ~ N exp(−c√(log N))·(log N)^a·P(√(log N)) with P periodic` | Whether such an answer counts is a "dilemma" | — | analogy with Trollope–Delange | D:83 | can't-tell — speculative |
+| R001 | `META\|history purge\|filter-repo: 25 paths from 10 commits; tip tree identical; force-with-lease push dbc8d68->49e0161; shared working copy soft-reset` | Action log | done | — | §0 L9 | looks-right — the reflog shows `dbc8d68`, then "reset: moving to origin/main" at `49e0161`; the support request lists 25 paths. The old commits still exist in the local object store through the reflog |
+| R002 | `META\|licences\|Raghavan & BLS PDFs arXiv non-exclusive (not redistributable); others CC-BY/CC-BY-SA/Apache` | — | — | — | L9 | can't-tell — plausible (the Kıral record is CC-BY-4.0) |
+| R003 | `META\|erratum e-mailed to the Raghavan v3 author\|Thm 4.9 counterexample; Lemma 4.4 typo; O(L(sigma)); abstract vs Thm 1.4` | Action log, "AI assistance disclosed" | sent | v3 pp. 12, 18, 19 | L10 | can't-tell that it was sent. Points 1–3 are correct against the local v3 text; point 4 is not an error (the abstract states a weaker, implied bound) |
+| R004 | `META\|formal-conjectures #8740 filed\|ratio variant; rename variants.lower; bridge status; #8176 item 1 stale` | Action log | filed | GitHub | L11 | looks-right — checked live: open, AI assistance disclosed, no maintainer reply yet |
+| R005 | `CONSTRUCT\|product (digit) lemma\|r_k((2M-1)N) >= r_k(M) r_k(N), k>=3` | Classical | [P] | Behrend/Salem–Spencer | §1 L16–17 | looks-right |
+| R006 | `META\|Theorem P1\|r_k(floor((lambda+1)/2)) <= r_k(floor(lambda N))/r_k(N) <= ceil(lambda), lambda>=3; both Matuszewska indices 1 uniformly` | — | [P] | O'Bryant | L19–22 | looks-right |
+| R007 | `COMPUTE\|round3_lab T1-T3\|no violations (k=3..6); 28 tight k=3 cases; r_3(3N)=2 r_3(N) occurs` | — | [X] | lab | L24 | looks-right (`round3_results.json`) |
+| R008 | `CONSTRUCT\|gapped superadditivity\|r_k(N+M+max(N,M)-1) >= r_k(N)+r_k(M), k>=3` | — | [P] | — | §2 L28 | looks-right |
+| R009 | `META\|P2 cap\|f((2+t)x) >= f(x)+f(tx) certifies at most x^{alpha_t}, (2+t)^{alpha_t}=1+t^{alpha_t}; max alpha_1=log3 2; alpha_{1/2}~0.562` | — | [P] | — | L30 | looks-right — minor: α_{1/2} ≈ 0.5639, and "forces at most" should read "certifies no more than" |
+| R010 | `META\|fixed-lambda bound\|best pointwise r(2N) >= r(N)` | "Trivial" | [P] | — | L30 | looks-right (the gapped form gives r(2N) ≥ r(N) + 1) |
+| R011 | `META\|precise location of H1\|failure only via bounded-factor oscillation at fixed lambda on log-sparse scales, factor <= lambda/r((lambda+1)/2)` | Synthesis of O1′, N02, P1 | [P] | — | L32 | looks-right as a synthesis; relies on N02, whose class omits the product lemma |
+| R012 | `HYP\|H1 needs AP-specific fixed-ratio superadditivity r(lambda N) >= (lambda-o(1)) r(N)` | — | — | — | L32 | looks-right (equivalent reformulation) |
+| R013 | `HYP\|dimension-budget map\|1/beta = 12 (KM), 9 (BS), 6+log (Raghavan), 6 (Kiral), 2 (Behrend)` | — | speculation | — | §3 L36–44 | can't-tell — the KM/BS splits are "[R-derived]". The Raghavan row (rank L⁵ log L, radius ~L) differs from the audit's split (final rank O(L⁵), log 1/radius O(L log L)) |
+| R014 | `HYP\|"Behrend is sharp" as an accounting identity (1/beta >= 2)` | G66 | speculation | — | L46 | can't-tell |
+| R015 | `HYP\|iterating Kiral's spectral split is the cheapest next k=3 experiment` | G67 | — | — | L46 | can't-tell |
+| R016 | `META\|upstream issues\|#379, #4922, #5628, #7590 closed; #8176 open with item 1 stale at b33be91` | Dedup | — | GitHub | §4 L50 | looks-right for #8176 (open, item 1 = missing k; checked live) and its staleness (the local `142.lean` has `answer (k : ℕ)`). The other issues were not checked |
+| R017 | `META\|upstream policy\|AGENTS.md "A tautological value is not a mathematical solution" => F1 a documented convention` | G68 | — | AGENTS.md | L50 | looks-right — local `AGENTS.md` L39–41 |
+| R018 | `META\|OpenAI formal code implies variants.lower for all k>=3 (Bloom's reading on #3)` | — | — | erdosproblems #3 | L53 | looks-right |
+| R019 | `FORMAL\|Opus142Bridge.lean\|bridge_variants_lower\|QuantitativeDensityTheorem -> variants.lower for all k>1` | — | [K] (conditional) | local Lean | §5 L57–58 | looks-right — static reading; the conclusion matches the upstream statement on a verbatim copy (§3.8) |
+| R020 | `FORMAL\|Opus142Bridge.lean\|maxCard_le_extremalNumber\|k>=2` | Definitional bridge | [K] | — | L60 | looks-right |
+| R021 | `FORMAL\|Opus142Bridge.lean\|maxCard_two_le_one` | k = 2 case | [K] | — | L61 | looks-right |
+| R022 | `FORMAL\|Opus142Bridge.lean\|openai_bound_isLittleO\|C N exp(-c (loglog N)^{1+eta}) = o(N/log N)` | — | [K] | — | L62 | looks-right — the ratio is exp(loglog N − c (loglog N)^{1+η}) → 0 |
+| R023 | `FORMAL\|Opus142Bridge.lean\|not_maxCard_one_isLittleO\|statement false at k=1` | Adversarial | [K] | — | L63 | looks-right |
+| R024 | `FORMAL\|Opus142Bridge.lean\|axioms standard; exit 0; zero warnings; rebuilt by the lane` | — | [K] | `bridge_output.txt` | L65 | looks-right — the log records command, date and SHA |
+| R025 | `GAP\|unconditional variants.lower\|needs trusted build of openai/math manuscriptQuantitativeDensityTheorem` | G71 | gap | — | L67 | looks-right — and the toolchain mismatch (v4.33.1 vs v4.34.1) also blocks linking without a port (my observation) |
+| R026 | `META\|rung complexity table\|explicit bound Pi_1; KM-form Sigma_2; variants.lower Pi_3; L5 Sigma_2; L6 Pi_3; ParametricAsymptotic Sigma_4; L3 Sigma_4` | — | [P] | — | §5b L73–81 | suspicious (minor) — L3 (a limit of a computable sequence exists) is Π₃ by the Cauchy criterion; Σ₄ is only an upper bound |
+| R027 | `META\|no computation can refute a candidate asymptotic formula (Pi_3)` | — | [P] | — | L84 | looks-right |
+| R028 | `META\|independence\|Pi_3/Sigma_4 sentences may be ZFC-independent "unlike the Pi_1 explicit-constant bounds"` | — | [P] | — | L85 | likely-wrong — Π₁ sentences can be independent of ZFC; only *false* Π₁ sentences are refutable |
+| R029 | `META\|uncanny inversion\|only explicit-constant bounds are empirically refutable; AI claims (Kiral, OpenAI, Pollard-Codex) partly sanity-testable` | — | [P] | — | L86 | suspicious — those claims have existential constants (Σ₂) or are density statements, which the lane's own table marks as not finitely refutable |
+| R030 | `META\|G75 shared-machine contention\|parallel Mathlib-scale builds exhausted the commit limit; LeanAPAP OOM; builds now sequential LEAN_NUM_THREADS=6` | — | concern | — | §6 L103 | can't-tell (operational report) |
+| R031 | `META\|G76 openai/math on Windows\|lakefile patches fail under core.autocrlf=true; fix: repo-local autocrlf=false` | — | issue | — | L104 | looks-right (plausible mechanism) |
+| R032 | `STATUS\|trusted build openai/math @3344da59\|in progress (TRUSTED_BUILD_PLACEHOLDER)` | — | pending | — | §7 L107 | can't-tell — pending |
+| R033 | `STATUS\|trusted build LeanAPAP @b401f6e ff\|first attempt OOM; re-queued (APAP_PLACEHOLDER)` | — | pending | — | L108 | can't-tell — pending |
+| R034 | `META\|openai/math size\|sparse lean/ 115k files; Progressions closure 4,774 files; ~25 patched dependencies` | — | — | — | L107 | looks-right — our note 14 independently counts 4,774 files and 27 patches |
 
-### 2.5 Section 4: new results O1–O5
+### 2.5 Lean files: definitions and in-file statements
 
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
+| ID | Key | Claim (short) | Their label | Source they cite | Location | Flag — reason |
 |---|---|---|---|---|---|---|
-| C058 | `META\|novelty of O1–O5\|elementary, possibly folklore; novelty search still owed (G38)` | Honest caveat on novelty | — | — | D:89 | looks-right |
-| C059 | `FORMAL\|Opus142Vacuity.lean\|maxCard_add_le, maxCard_two_mul_le\|subadditivity, standard axioms` | r_k(M+N) ≤ r_k(M) + r_k(N) for the upstream maxCard | [K] | V | D:92; V:103–139 | looks-right — the script is plausible and its identifiers exist in 2026 Mathlib (V4); I did not re-run it |
-| C060 | `STATUS\|dyadic telescoping identity\|paper proof` | ∏_{j<J} 2r(2^j)/r(2^(j+1)) = 2^J/r(2^J); each factor ≥ 1; Σ D_j = θ(2^J) | [P] | — | D:95–96 | looks-right — telescoping plus subadditivity |
-| C061 | `COMPUTE\|E4 dyadic identity check\|exact for k = 3, 4, 5, 6 up to 2^7` | The identity is verified exactly | [X] | LAB E4 | D:96 | suspicious — for k = 5 the check stops at 2^6 (J = 6 in LR); and the identity holds for every positive sequence, so the check cannot fail |
-| C062 | `STATUS\|OPUS142-O1 sparse-defect theorem\|paper proof` | #{j < J : r(2^(j+1)) ≤ (2−ε) r(2^j)} ≤ 2θ(2^J)/ε ≪ J^(1/⌈log₂ k⌉)/ε; O(√J/ε) for k = 3 | [P] | O'Bryant | D:98 | looks-right — each bad j has D_j ≥ −log(1−ε/2) ≥ ε/2 |
-| C063 | `STATUS\|OPUS142-O1 log-density form\|paper proof` | B_ε = {N : r(2N) ≤ (2−ε) r(N)} has logarithmic density 0, with Σ_{N≤X, N∈B_ε} 1/N ≪ ε^(−1)(log X)^(1/⌈log₂ k⌉) | [P] | — | D:100–102 | looks-right — the parity errors are controlled by r(M+1) ≤ r(M)+1 and r(M) ≥ √M |
-| C064 | `META\|lower bound r(M) ≥ √M\|attributed to Salem–Spencer` | Used to absorb the parity errors | [P] | Salem–Spencer | D:100 | suspicious — true, but the elementary base-3 bound M^(log₃ 2) is Erdős–Turán (1936); the attribution is loose |
-| C065 | `STATUS\|Raghavan's bound forces Σ_{N≤X} D(N)/N ≥ c(log X)^(1/6−o(1))\|paper proof` | Imperfect doubling is common enough to matter | [P] | Raghavan | D:104 | looks-right |
-| C066 | `HYP\|O2 regular-variation gate\|if r_k ~ f with f(λN)/f(N) → λ, then r_k(λN)/r_k(N) → λ` | Applies to every proposed formula of the form N·L(N) with L slowly varying | [P] | — | D:107 | looks-right — immediate |
-| C067 | `HYP\|H1: r_k(2N)/r_k(N) → 2\|open; "apparently new as a named target"` | Necessary for every "natural" answer | open | — | D:108 | looks-right that it is open; can't-tell on novelty |
-| C068 | `HYP\|refutation route\|liminf r_k(2N)/r_k(N) < 2 kills every regularly varying formula` | A route to a negative resolution | — | — | D:109 | looks-right |
-| C069 | `COMPUTE\|E3 doubling, k=3\|mean ratio 1.60 on N ∈ [53,105], minimum 1.5; small N looks like N^0.68` | "Uncanny" pre-asymptotic behaviour | [X] | LAB E3 | D:110 | looks-right — matches LR; log₂ 1.60 ≈ 0.68 |
-| C070 | `HYP\|Behrend sawtooth is compatible with regular variation\|H1 does not exclude a factor P(√(log N))` | Oscillation in √(log N) is allowed | — | — | D:111 | looks-right |
-| C071 | `STATUS\|OPUS142-O3: r₃ = o(r_k) for every k ≥ 65\|paper proof from literature` | Raghavan's exponent 1/6 − o(1) beats O'Bryant's 1/n once n ≥ 7 | [P from L] | Raghavan; O'Bryant | D:114 | looks-right — the arithmetic checks (⌈log₂ 65⌉ = 7) |
-| C072 | `STATUS\|O3 using Bloom–Sisask's 1/9 alone\|gives k ≥ 513` | Weaker version of O3 | [P] | Bloom–Sisask | D:114 | looks-right (n ≥ 10 ⇔ k ≥ 513) |
-| C073 | `STATUS\|O3 unlock table\|β > 1/m gives r₃ = o(r_k) for all k ≥ 2^(m−1)+1` | Thresholds 65 / 33 / 17 / 9 / 5 | [P] | — | D:116–122 | looks-right |
-| C074 | `STATUS\|limit of the O3 method\|at best r₃ = o(r₅), which needs β > 1/3; β > 1/2 is impossible` | Behrend caps β at 1/2 | [P] | Behrend | D:122 | looks-right |
-| C075 | `META\|G47 correction\|first-draft unlock table was off by one; fixed` | Self-reported error | error log | — | D:122, D:266 | looks-right |
-| C076 | `HYP\|shape barrier\|r₃/r₄ → 0 needs constant-level control` | Both lower bounds have the shape exp(−C√(log N)) | — | Behrend; Rankin | D:124 | looks-right |
-| C077 | `HYP\|power-of-two transitions\|r_k/r_{k+1} → 0 by exponent comparison only at k = 2^(n−1)` | e.g. 4 vs 5 needs β₄ > 1/3; 8 vs 9 needs β₈ > 1/4 | — | — | D:124 | looks-right — relative to the known lower-bound shapes |
-| C078 | `META\|OpenAI ε_k\|not explicit, so useless for O3-type comparisons` | — | — | OpenAI preprint | D:124 | looks-right — the preprint says the exponent is not optimized |
-| C079 | `STATUS\|OPUS142-O4 step-bounded sandwich\|paper proof plus data` | max_M r(M)/(M+D) ≤ δ_k(D) ≤ r((k−1)D+1)/((k−1)D+1) | [P]+[X] | Codex `finite_range.py` | D:127–128 | looks-right — the window argument and the periodisation argument are both valid |
-| C080 | `STATUS\|O4 corollary\|δ_k(D) ≍ r_k(D)/D within a factor 2k/(k−1)` | Via subadditivity | [P] | — | D:129 | looks-right — valid; the actual ratio is at most 2 + 2/((k−1)r(D)) |
-| C081 | `META\|O4 consequence\|step-bounded asymptotics are exactly as hard as the order of magnitude of r_k` | A faithful proxy, not a shortcut | [P] | — | D:129 | looks-right |
-| C082 | `COMPUTE\|OPUS142-O5 non-nesting\|unique optimal 8-set in [1,14] extends to at most 9 in [1,28] (r₃(28)=11); for [1,20] (optimum 9) best completion is 12 vs r₃(40)=15` | Optimal sets at scale m do not extend optimally to 2m | [X] | Codex `half_extension.py` (re-run) | D:132 | looks-right — HE rows m = 14 (1 optimal half) and m = 20 (2 optimal halves) |
-| C083 | `HYP\|O5 inference\|greedy or inductive constructions cannot be asymptotically optimal` | "Fits the parameter-switching picture" | [X] (implied) | — | D:132 | likely-wrong as stated — unsupported from N ≤ 40; the same data nest optimally at k = 3, m = 18 and 19, and in every k = 5 row |
+| L001 | `FORMAL\|Opus142Vacuity.lean\|IsAPOfLengthWith/IsAPOfLength/IsAPOfLengthFree/maxCard\|verbatim copies of upstream b33be91` | — | header | formal-conjectures `AP/Basic.lean` | `Opus142Vacuity.lean` L4–9, L25–35 | looks-right — compared with local `AP/Basic.lean` L44–45, 122–123, 198–199, 218–219; the only difference is dot notation |
+| L002 | `FORMAL\|Opus142Vacuity.lean\|isAPOfLengthFree_zero\|every set is 0-AP-free (docstring calls it a negative control)` | — | — | — | L54–59 | looks-right as a lemma (it duplicates upstream `Set.isAPOfLengthFree_zero`); the "negative control" framing is misleading |
+| L003 | `FORMAL\|Opus142Vacuity.lean\|free_mono / free_shift\|subsets and downward translates of AP-free sets of naturals stay AP-free` | Helper lemmas | [K] | — | L63–101 | looks-right |
+| L004 | `FORMAL\|Opus142Variants.lean\|RatioQuestion\|exists k>=3, r_k/r_{k+1} -> 0` | OPEN | — | Er80 | `Opus142Variants.lean` L43–44 | looks-right (faithful to [Er80]) |
+| L005 | `FORMAL\|Opus142Variants.lean\|SomeAdjacentLiminfZero\|some j in [3,64]: for all eps, frequently r_j/r_{j+1} < eps` | "TRUE in the literature, NOT formalized" | — | FRONTIER; ROUND2 O6 | L48–49 | looks-right |
+| L006 | `FORMAL\|Opus142Variants.lean\|ExponentExists\|lim loglog(N/r)/loglog N exists` | L3 | — | — | L52–54 | looks-right |
+| L007 | `FORMAL\|Opus142Variants.lean\|LogAsymptotic\|log(N/r) ~ c (log N)^beta, 0<beta<1` | L4 | — | — | L57–59 | looks-right |
+| L008 | `FORMAL\|Opus142Variants.lean\|OrderOfMagnitudeBehrendType / ParametricAsymptotic\|r =Theta / ~ C N exp(-c (log N)^beta)(log N)^a` | L5/L6 in class | — | — | L62–73 | looks-right — the class excludes periodic-factor answers (the lane says ParametricAsymptotic may be false) |
+| L009 | `FORMAL\|Opus142Variants.lean\|RegularVariation\|r(floor(tN))/r(N) -> t for all t>0` | H1 | — | — | L76–77 | looks-right |
+| L010 | `FORMAL\|Opus142Bridge.lean\|OAI defs\|HasAP/APFree/extremalNumber/QuantitativeDensityBound/Theorem verbatim from openai/math Model.lean` | — | header | openai/math `Model.lean` | `Opus142Bridge.lean` L14–17, L61–73 | looks-right — `HasAP` matches the corpus challenge file; the rest matches `Model.lean` as quoted in our note 14. `Model.lean` itself is not in the corpus |
+| L011 | `FORMAL\|Opus142Bridge.lean\|isAPOfLength_range / apFree_of_free\|OpenAI-style AP is an upstream length-k AP; upstream-free => OpenAI-free for k>=2` | — | [K] | — | L77–103 | looks-right |
+| L012 | `FORMAL\|Opus142Bridge.lean\|maxCard_one\|upstream maxCard 1 N = N` | Duplicates upstream `maxCard_one` | [K] | — | L238–243 | looks-right |
 
-### 2.6 Section 5: formal-statement audit F1–F10
+### 2.6 Lab code and result details
 
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
+| ID | Key | Claim (short) | Their label | Source they cite | Location | Flag — reason |
 |---|---|---|---|---|---|---|
-| C084 | `FORMAL\|142.lean\|erdos_142, isTheta, three\|tautological when answer := r (hole)` | F1 | [K] | V | D:140 | looks-right — but documented design (V2) |
-| C085 | `FORMAL\|142.lean\|erdos_142.variants.lower\|misnamed (bug)` | F2: it states an upper bound, o(N/log N) | — | upstream file | D:141 | suspicious — a naming nit; the docstring is explicit, so "bug" overstates it |
-| C086 | `FORMAL\|142.lean\|erdos_142\|no k ≥ 3 guard (issue)` | F3: maxCard 0 N = maxCard 1 N = N, and r₂ = 1 | — | upstream | D:142 | looks-right — V1; upstream itself proves `maxCard_zero` and `maxCard_one` (V3) |
-| C087 | `FORMAL\|OpenAI Model.lean vs AP/Basic.lean\|extremalNumber vs maxCard\|agree only for k ≥ 2 (conflict)` | F4: for k ∈ {0,1} OpenAI gives 0 and upstream gives N | — | both libraries | D:143 | looks-right — at k = 0, HasAP holds vacuously so nothing is AP-free; at k = 1 only ∅ is (V9) |
-| C088 | `FORMAL\|bridge OpenAI → 142.lean\|variants.lower\|closable for k ≥ 3, trivial for k = 2; no bridge yet (gap)` | F5: (log log N)^(1+η) implies o(N/log N) | — | — | D:144 | looks-right |
-| C089 | `FORMAL\|OpenAI paper vs Lean\|fidelity\|Lean proves only the weaker statement (concern)` | F6; erdosproblems #3 phrases this correctly | — | openai/math; site #3 | D:145 | looks-right — V9 |
-| C090 | `FORMAL\|formal-conjectures\|ratio question and rungs L3/L4\|not formalized (gap)` | F7 | — | — | D:146 | looks-right — absent from 142.lean (V1) |
-| C091 | `META\|erdosproblems "Formalised statement? Yes"\|its content is vacuous (blindspot)` | F8 | — | site | D:147 | suspicious — the flag is accurate; the vacuity is the documented `@[question value]` convention, not a hidden flaw |
-| C092 | `FORMAL\|OpenAI comparator config\|nanoda disabled, v4.34.1, no multi-kernel replay (concern)` | F9 | — | ErdosReciprocal.json | D:148 | looks-right — the JSON and V9 |
-| C093 | `FORMAL\|142.lean\|TODO(firsching)\|known small-k upper bounds not yet added (gap)` | F10 | — | upstream | D:149 | looks-right — V1 |
+| X001 | `COMPUTE\|E10 docstring\|sandwich proof "in DOSSIER section 7"` | — | — | — | `erdos142_lab.py` L304–308 | suspicious (minor) — the proof is in DOSSIER §4 (O4) |
+| X002 | `COMPUTE\|E6 docstring\|grid limsup ~1.54 exceeds 2^{1-alpha}` | — | — | — | L223–225 | looks-right — the exact limsup is 2^{α} ≈ 1.5486 |
+| X003 | `COMPUTE\|E1 method\|bitmask branch-and-bound, pruning with r(len) of suffixes (translation invariance)` | — | [X] | — | L58–83 | looks-right (static reading) |
+| X004 | `COMPUTE\|E3 k=4,5,6\|exact-doubling N: k=4 {1,4,5}; k=5 12 values; k=6 7 values; upper-half means 1.72, 1.89, 1.88` | — | [X] | lab | `lab_stdout.txt` L6 | looks-right |
+| X005 | `COMPUTE\|E5 k=4,5,6\|eps=1/2,1/4,1/10 bad counts: k=4 2/55/68; k=5 0/11/36; k=6 0/5/51` | — | [X] | lab | L10 | looks-right |
+| X006 | `COMPUTE\|E9 rows\|theta/sqrt(ln N)=0.416, 0.484, 0.570, 0.629, 0.688 at N=16, 32, 64, 128, 211` | — | [N] | lab | L18 | looks-right |
+| X007 | `COMPUTE\|round3 T3 windows\|e.g. k=3: lambda=2 [1.25,2]; 3 [2,2.5]; 8 [3.625,5], inside the proven windows` | — | [X] | lab | `round3_results.json` | looks-right |
 
-### 2.7 Section 6: oscillation
+### 2.7 Data rows used by the corpus
 
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
+| ID | Key | Claim (short) | Their label | Source they cite | Location | Flag — reason |
 |---|---|---|---|---|---|---|
-| C094 | `CONSTRUCT\|base-3 digits {0,1} set ("Salem–Spencer set")\|count/N^(log₃ 2) is 1 at 3^j and 2^(1−log₃ 2) ≈ 1.2915 at 2·3^j` | So no C gives count ~ C·N^(log₃ 2); a log-periodic factor is unavoidable | [X] exact digit DP up to 3^30 | LAB E6 | D:155 | looks-right — exact. Classically this is the Erdős–Turán/Szekeres set; "Salem–Spencer" is used generically |
-| C095 | `CONSTRUCT\|Behrend optimised over integer (d,m), N ≤ 10^10\|ratio to N exp(−2√(2 log 2)√(ln N)) lies in [2.45, 10.97] with 22 local maxima` | Oscillating normalised Behrend size | [N] | LAB E8 | D:156 | suspicious — the optimum is mostly m = 2 (a Hamming slice of the base-3 set, smaller than the full {0,1}-digit set), and B(N) is a step function, so a sawtooth after smooth normalisation is automatic |
-| C096 | `HYP\|rate of Behrend parameter switching\|set by √(log N), hence a sawtooth in √(log N)` | — | [N] | — | D:156 | can't-tell — heuristic |
-| C097 | `HYP\|oscillation of r_k\|if extremizers are Behrend-like at every scale, r_k/f can oscillate for every smooth f; nothing rules this out` | — | — | — | D:157 | can't-tell — speculative |
-| C098 | `HYP\|subadditivity limits oscillation\|it forbids only oscillation that is fast in log N` | — | — | O1 | D:157 | looks-right — heuristic |
-| C099 | `COMPUTE\|pre-asymptotic horizon\|separating (log N)^(1/2) from (log N)^(1/6) by a factor 10 needs N ≈ e^1000; data up to N = 211 can never settle #142` | — | [N] | E9 | D:158 | looks-right — arithmetic |
+| V001 | `VALUE\|r_3(14)=8\|OEIS A003002` | Used in O5 | [L] | OEIS | `data/b003002.txt` | looks-right — the first 60 OEIS terms (live) match the lab E1 values |
+| V002 | `VALUE\|r_3(16)=8\|OEIS A003002` | E4 | [L] | OEIS | b-file | looks-right |
+| V003 | `VALUE\|r_3(20)=9\|OEIS A003002` | O5 | [L] | OEIS | b-file | looks-right |
+| V004 | `VALUE\|r_3(28)=11\|OEIS A003002` | O5 | [L] | OEIS | b-file | looks-right |
+| V005 | `VALUE\|r_3(32)=13\|OEIS A003002` | E4, E9 | [L] | OEIS | b-file | looks-right |
+| V006 | `VALUE\|r_3(40)=15\|OEIS A003002` | O5 | [L] | OEIS | b-file | looks-right |
+| V007 | `VALUE\|r_3(64)=20\|OEIS A003002` | E4, E9 | [L] | OEIS | b-file | looks-right |
+| V008 | `VALUE\|r_3(104)=28; r_3(208)=42\|OEIS A003002` | E3 minimum ratio 1.5 | [L] | OEIS | b-file | looks-right |
+| V009 | `VALUE\|r_3(128)=32\|OEIS A003002` | E4 | [L] | OEIS | b-file | looks-right |
+| V010 | `VALUE\|r_3(211)=43\|OEIS A003002 (Cariboni b-file)` | Frontier | [L] | OEIS | b-file | looks-right (and r₃(212) is open between 43 and 44, per Ergezer) |
+| V011 | `VALUE\|r_4(128)=53\|OEIS A003003` | E4 | [L] | OEIS | `data/b003003.txt` | looks-right |
+| V012 | `VALUE\|r_4(142)=58\|OEIS A003003` | Frontier | [L] | OEIS | b-file | looks-right |
+| V013 | `VALUE\|r_5(64)=44\|OEIS A003004` | E4 (k = 5, J = 6) | [L] | OEIS | `data/b003004.txt` | looks-right |
+| V014 | `VALUE\|r_5(115)=67\|OEIS A003004` | Frontier | [L] | OEIS | b-file | looks-right |
+| V015 | `VALUE\|r_6(128)=87\|OEIS A003005` | E4 | [L] | OEIS | `data/b003005.txt` | looks-right |
+| V016 | `VALUE\|r_6(147)=95\|OEIS A003005` | Frontier | [L] | OEIS | b-file | looks-right |
+| B301 | `DENSITY\|beta_3(D=1)=2/3` | δ₃(1) | [X] (Codex cert) | Codex `certificates.json` | `lab_results.json` E10 | looks-right — no three consecutive ones gives 2/3 |
+| B302 | `DENSITY\|beta_3(D=2)=2/3` | — | [X] | Codex | E10 | looks-right — the pattern 110 avoids steps 1–2 |
+| B303 | `DENSITY\|beta_3(D=3)=1/2` | — | [X] | Codex | E10 | looks-right — 1100 avoids steps ≤ 3; sandwich-consistent |
+| B304 | `DENSITY\|beta_3(D=4)=4/9` | — | [X] | Codex | E10 | looks-right (sandwich-consistent; Codex-owned) |
+| B305 | `DENSITY\|beta_3(D=5)=4/9` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B306 | `DENSITY\|beta_3(D=6)=4/9` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B307 | `DENSITY\|beta_3(D=7)=4/9` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B308 | `DENSITY\|beta_3(D=8)=4/9` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B309 | `DENSITY\|beta_3(D=9)=2/5` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B310 | `DENSITY\|beta_3(D=10)=4/11` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B311 | `DENSITY\|beta_3(D=11)=1/3` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B312 | `DENSITY\|beta_3(D=12)=56/177` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B313 | `DENSITY\|beta_3(D=13)=6/19` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B314 | `DENSITY\|beta_4(D=1)=3/4` | — | [X] | Codex | E10 | looks-right (trivial) |
+| B315 | `DENSITY\|beta_4(D=2)=2/3` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B316 | `DENSITY\|beta_4(D=3)=2/3` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B317 | `DENSITY\|beta_4(D=4)=3/5` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B318 | `DENSITY\|beta_4(D=5)=4/7` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B319 | `DENSITY\|beta_4(D=6)=4/7` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B320 | `DENSITY\|beta_5(D=1)=4/5` | — | [X] | Codex | E10 | looks-right (trivial) |
+| B321 | `DENSITY\|beta_5(D=2)=4/5` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B322 | `DENSITY\|beta_5(D=3)=4/5` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B323 | `DENSITY\|beta_5(D=4)=4/5` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
+| B324 | `DENSITY\|beta_5(D=5)=2/3` | — | [X] | Codex | E10 | looks-right (sandwich-consistent) |
 
-### 2.8 Section 7: portal tunnels
+(The δ_k(D) values are the Codex lane's certificates, re-used by E10. The current `erdos142-codex-computation/certificates.json` still has the same 24 rows.)
 
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
+### 2.8 Process files
+
+| ID | Key | Claim (short) | Their label | Source they cite | Location | Flag — reason |
 |---|---|---|---|---|---|---|
-| C100 | `BOUND\|F₃ⁿ cap sets\|upper\|EllenbergGijswijt2017\|2.756ⁿ` | Cap-set upper bound | [R] | Ellenberg–Gijswijt | D:166 | looks-right |
-| C101 | `BOUND\|F_pⁿ\|lower\|EHPS2024\|(cp)ⁿ with c > 1/2` | Finite-field lower bound | [L] | EHPS | D:166 | looks-right — V7 abstract |
-| C102 | `META\|FunSearch\|AI-found cap-set constructions (Nature 2024)` | — | [R] | Nature 2024 | D:166 | looks-right |
-| C103 | `META\|finite-field model\|lacks an asymptotic (base unknown); the polynomial method's power saving is impossible in ℤ because of Behrend` | — | — | — | D:166 | looks-right |
-| C104 | `META\|ℤ_N versus [N] transfers\|lose constant factors, so useless for "~"` | — | — | — | D:167 | looks-right |
-| C105 | `META\|ergodic theory\|compactness gives no constants, so it is structurally blind to L4–L6` | — | — | — | D:168 | looks-right — framing |
-| C106 | `META\|higher-order Fourier analysis\|the LSS inverse theorem and OpenAI's "triangular polynomial cells" are upper-bound engines only` | — | — | PAP | D:169 | looks-right — PAP uses "triangular polynomial cells" |
-| C107 | `BOUND\|number of k-AP-free subsets\|BaloghLiuSharifzadeh2017\|2^O(r_k(n)) for infinitely many n` | Cameron–Erdős-type counting | [L] | IMRN 2017 | D:170 | looks-right (from memory) |
-| C108 | `HYP\|"infinitely many n" in BLS reflects irregularity of r_k\|"our reading; verify"` | — | — | — | D:170 | can't-tell |
-| C109 | `META\|discrete scale invariance\|log-periodic corrections, analogous to Behrend's sawtooth in √(log N)` | — | — | — | D:171 | can't-tell — analogy |
-| C110 | `META\|spherical codes and information theory\|2√(2 log 2) is an "entropy optimum"; EHPS beat it; the true constant is unknown` | — | — | — | D:172 | can't-tell — "entropy optimum" is vague; the EHPS part is right |
-| C111 | `META\|#201\|G_k(N), with KSS showing R_k ≍ G_k; does R₃/G₃ → 1?` | Another "~"-type question with the same oscillation risk | — | — | D:173 | can't-tell |
-| C112 | `META\|van der Waerden\|W(k) vs r_k; OpenAI companion vdW paper; uniformity in k is a blindspot (G27)` | — | [C] | PAP ref [37] | D:174 | looks-right — PAP:336 cites the companion paper |
-| C113 | `VALUE\|r₃ exact to N = 211\|Cariboni; Ergezer 2026 arXiv:2606.04016 "witness-split" refinement` | Computation frontier | [L, OEIS citation] | OEIS; arXiv | D:175 | looks-right — V8; Ergezer leaves r₃(212) ∈ {43, 44} |
-| C114 | `META\|logic\|"formula" as definability (Hardy field, o-minimal exp-log); a negative #142 could say r_k is not asymptotic to any exp-log function` | — | — | — | D:176 | looks-right — framing |
-| C115 | `META\|AI ecosystem\|~hundreds of OpenAI 2026 "solutions" (Hadwiger counterexample, VP ≠ VNP, …); AI agents swarm erdosproblems; verification is the bottleneck` | — | [C] | — | D:177 | can't-tell — V10 confirms 730 manuscripts in 375 families; the named examples are unverified |
+| P001 | `META\|MANIFEST.sha256\|hashes for 58 corpus paths incl. local-only sources` | Integrity record | — | — | `MANIFEST.sha256` | suspicious (stale) — the `DOSSIER_ROUND3.md` hash no longer matches, and the support-request file is missing |
+| P002 | `META\|.gitignore\|third-party sources kept locally, not redistributed` | — | — | — | `.gitignore` L1–8 | looks-right — 25 ignored files. Two third-party files stay tracked (the LeanAPAP README and the Zenodo JSON) |
+| P003 | `META\|support request\|ask GitHub to GC dereferenced commits holding purged files; old SHAs and 25 paths listed` | Prepared text | — | — | `round3_GITHUB_SUPPORT_REQUEST.txt` | looks-right — consistent with the reflog. It names the user's account; the purged objects also persist in the shared local clone |
 
-### 2.9 Section 8: lenses
-
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
-|---|---|---|---|---|---|---|
-| C116 | `HYP\|opposite: no asymptotic exists (Leng)\|negative versions are well-posed and equally open` | — | — | — | D:185 | looks-right |
-| C117 | `HYP\|opposite: r₃/r₄ does not tend to 0\|possible if the 3- and 4-AP extremal constants coincide; data drift 0.75 → 0.57 is inconclusive` | — | [X] | E7 | D:186 | looks-right |
-| C118 | `META\|distorted variants\|ℤ_N, step-bounded APs, consecutive-element APs ("false even for k=3, per Bloom on #3"), d < 0, {0..N−1}; only translation and reflection are harmless for "~"` | — | — | Bloom on #3 | D:187 | can't-tell — the Bloom note is unverified and "d < 0 (same)" is unclear |
-| C119 | `META\|prize inversion\|$1000 for #142 vs $5000 for #3; prize is not a difficulty proxy` | — | — | site | D:188 | looks-right — the site makes the same remark |
-| C120 | `FORMAL\|degenerate cases\|k = 0, 1, 2 degenerate; empty set; vacuous Lean` | — | — | F1, F3, F4 | D:189 | looks-right |
-| C121 | `GAP\|uniformity\|one formula uniform in k, or k growing with N, is unexplored (G27)` | — | — | — | D:190 | looks-right as a gap |
-| C122 | `META\|uncanny valley\|small-N data mimic N^0.68 and a doubling ratio of 1.6; any curve fit to OEIS data is meaningless for #142` | — | — | E3 | D:191 | looks-right |
-| C123 | `META\|illogical\|an asymptotic formula with no notion of admissible formula` | Duplicate of C053 | — | — | D:192 | looks-right |
-| C124 | `META\|"psycho/creepy" lens\|the AI swarm (11 working-on users, suspended comments, mass AI preprints) makes provenance discipline mandatory` | — | — | — | D:193 | suspicious — speculative characterisation of identifiable users |
-| C125 | `META\|recursive self-awareness\|the dossier is itself pre-asymptotic: it can map but not cross L2 → L6` | — | — | — | D:194 | looks-right |
-
-### 2.10 Section 9: reduction ladder
-
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
-|---|---|---|---|---|---|---|
-| C126 | `META\|parent target ill-posed\|so a Lean glue theorem H1 → … → Target would be meaningless` | — | — | F1 | D:200 | looks-right |
-| C127 | `FORMAL\|H0 subadditivity\|done` | Same as C059 | [K] | V | D:204 | looks-right |
-| C128 | `GAP\|H0′ dyadic identity and O1 in Lean\|Lean is next; needs Real.log or a multiplicative form` | — | [P] | — | D:205 | looks-right |
-| C129 | `HYP\|H1 regular variation\|OPEN` | Same as C067 | open | — | D:206 | looks-right |
-| C130 | `HYP\|H2: β₃ exists\|OPEN` | — | open | — | D:207 | looks-right |
-| C131 | `STATUS\|H3: r₃ = o(r₆₅)\|true from the literature; formalising it needs Raghavan and O'Bryant in Lean (heavy)` | — | [P from L] | — | D:208 | looks-right |
-| C132 | `GAP\|H4 bridge: OpenAI QuantitativeDensityTheorem ⇒ variants.lower\|feasible once the OpenAI library is built; definitions agree for k ≥ 2` | — | — | — | D:209 | looks-right — note this theorem is outside the comparator challenge |
-| C133 | `HYP\|H5 negative #142: some k has r_k not asymptotic to any Hardy-field function\|OPEN (needs a definition first)` | — | open | — | D:210 | looks-right |
-| C134 | `META\|tagging\|every node tagged REDUCTION_ONLY; the parent problem remains open` | — | — | — | D:212 | looks-right |
-
-### 2.11 Section 10: gap ledger (one row per item; faithful text in §6)
-
-| ID | Claim key | Claim (short) | Their class | Location | Flag — reason |
-|---|---|---|---|---|---|
-| C135 | `GAP\|meaning of "asymptotic formula"\|undefined; tautology r ~ r` | G01 | hole | D:220 | looks-right — duplicate of C053 |
-| C136 | `GAP\|142.lean vacuity\|answer := r trivialises the statement [K]` | G02 | hole | D:221 | looks-right — duplicate of C084 (documented design) |
-| C137 | `GAP\|variants.lower name\|misnamed` | G03 | bug | D:222 | suspicious — duplicate of C085 |
-| C138 | `GAP\|k-guard\|no k ≥ 3 guard in erdos_142` | G04 | issue | D:223 | looks-right — duplicate of C086 |
-| C139 | `GAP\|extremal-function conflict\|OpenAI and upstream disagree at k ≤ 1` | G05 | conflict | D:224 | looks-right — duplicate of C087 |
-| C140 | `GAP\|bridge\|nothing closes variants.lower from the OpenAI Lean` | G06 | gap | D:225 | looks-right |
-| C141 | `GAP\|paper versus Lean fidelity\|mismatch` | G07 | concern | D:226 | looks-right |
-| C142 | `GAP\|OpenAI replay\|no independent multi-kernel replay; nanoda disabled` | G08 | concern | D:227 | looks-right |
-| C143 | `GAP\|OpenAI review\|the 198-page proof is unrefereed; no independent expert check reported` | G09 | concern | D:228 | looks-right as of the corpus date |
-| C144 | `GAP\|ratio question\|not formalised` | G10 | gap | D:229 | looks-right |
-| C145 | `GAP\|site "formalised" flag\|its content is vacuous` | G11 | blindspot | D:230 | suspicious — duplicate of C091 |
-| C146 | `GAP\|order of magnitude\|unknown for every k ≥ 3 (L5)` | G12 | problem | D:231 | looks-right |
-| C147 | `GAP\|existence of β₃\|unknown (L3)` | G13 | problem | D:232 | looks-right |
-| C148 | `GAP\|range of β₃\|1/6 ≤ β₃ ≤ 1/2` | G14 | problem | D:233 | looks-right |
-| C149 | `GAP\|explicit exponent for k ≥ 4\|no Kelley–Meka-type bound with an explicit exponent` | G15 | problem | D:234 | looks-right — OpenAI's ε_k is not explicit |
-| C150 | `GAP\|OpenAI ε_k\|not explicit` | G16 | gap | D:235 | looks-right |
-| C151 | `GAP\|H1 regular variation\|open` | G17 | problem | D:236 | looks-right |
-| C152 | `GAP\|periodic factors\|do P(√(log N)) factors count as a "formula"?` | G18 | dilemma | D:237 | looks-right (meta) |
-| C153 | `GAP\|negative answer\|rarely considered (Leng)` | G19 | blindspot | D:238 | looks-right |
-| C154 | `GAP\|r₃/r₄ → 0\|blocked by the shape barrier` | G20 | problem | D:239 | looks-right |
-| C155 | `GAP\|non-power-of-two ratios\|need constant-level precision` | G21 | problem | D:240 | looks-right |
-| C156 | `GAP\|4-AP versus 3-AP constructions\|is any 4-AP-free construction strictly better than r₃'s?` | G22 | gap | D:241 | looks-right as an open question |
-| C157 | `GAP\|small-N data\|pre-asymptotic: doubling ratio 1.6 instead of 2` | G23 | blindspot | D:242 | looks-right |
-| C158 | `GAP\|computational horizon\|N ≈ e^1000` | G24 | blindspot | D:243 | looks-right |
-| C159 | `GAP\|extremizers do not nest\|so inductive constructions fail` | G25 | issue | D:244 | suspicious — "fail" overreaches (see C083) |
-| C160 | `GAP\|Behrend sawtooth\|possibly present in r_k itself` | G26 | concern | D:245 | can't-tell — see C095 and C097 |
-| C161 | `GAP\|uniformity in k; regime k = k(N)\|unexplored` | G27 | gap | D:246 | looks-right |
-| C162 | `GAP\|[N] ↔ ℤ_N transfer\|no exact-constant transfer theorem` | G28 | gap | D:247 | looks-right |
-| C163 | `GAP\|ergodic and compactness methods\|structurally incapable of L4–L6` | G29 | blindspot | D:248 | looks-right — framing |
-| C164 | `GAP\|finite-field analogue\|no asymptotic; base unknown` | G30 | problem | D:249 | looks-right |
-| C165 | `GAP\|prize values\|$1000 / $5000 / $10000 inconsistent` | G31 | conflict | D:250 | looks-right — the site already notes this |
-| C166 | `GAP\|O1 natural density\|only logarithmic density is proved` | G32 | issue | D:251 | looks-right |
-| C167 | `GAP\|monotonicity of r_k(N)/N\|is it eventually monotone along some explicit sequence? (unknown)` | G33 | gap | D:252 | **likely-wrong** — subadditivity gives r(mN) ≤ m·r(N), so r_k(N)/N is non-increasing along every divisibility chain such as N·2^j. This is exactly their own "each factor ≥ 1" (O1, E4) |
-| C168 | `GAP\|interaction with #201\|no joint analysis exists` | G34 | gap | D:253 | can't-tell |
-| C169 | `GAP\|Kelley–Meka or Raghavan in Lean\|absent from Mathlib (LeanAPAP status not checked)` | G35 | gap | D:254 | can't-tell — LeanAPAP status unchecked |
-| C170 | `GAP\|lab-note constant\|1.2920 corrected to 1.2915` | G36 | error | D:255 | looks-right — 2^(1−log₃ 2) = 1.29152 |
-| C171 | `GAP\|moving targets\|the Codex certificate set changed during the session` | G37 | concern | D:256 | looks-right |
-| C172 | `GAP\|novelty search for O1–O5\|not done` | G38 | gap | D:257 | looks-right |
-| C173 | `GAP\|EHPS exact constant\|not verified from the PDF` | G39 | concern | D:258 | looks-right |
-| C174 | `GAP\|O'Bryant formula\|verified from a secondary summary only` | G40 | concern | D:259 | looks-right |
-| C175 | `GAP\|lower-bound analogue of Raghavan's iteration\|wholly absent` | G41 | gap | D:260 | looks-right |
-| C176 | `GAP\|heuristic model predicting β₃\|none; "Behrend is sharp" is folklore` | G42 | blindspot | D:261 | looks-right |
-| C177 | `GAP\|variants.three\|redundant with erdos_142 3` | G43 | issue | D:262 | looks-right |
-| C178 | `GAP\|BLS reading\|"infinitely many n" ⇒ irregularity is unverified` | G44 | concern | D:263 | looks-right as a concern |
-| C179 | `GAP\|multi-agent overlap\|Astra, Fable, Neon and OpenCode may duplicate O1–O5` | G45 | dilemma | D:264 | looks-right |
-| C180 | `GAP\|fake formal proofs\|the vacuity makes fake "formal proofs" trivial to produce` | G46 | blindspot | D:265 | looks-right |
-| C181 | `GAP\|O3 table\|first draft was off by one; corrected` | G47 | error | D:266 | looks-right |
-
-### 2.12 Sections 11–15: coordination, Lean artifacts, lab table, boundaries, sources
-
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
-|---|---|---|---|---|---|---|
-| C182 | `META\|claim IDs\|OPUS142-O1…O5, F1…F10, G01…G46` | Naming scheme for citation | — | — | D:272 | suspicious — the ledger runs to G47 |
-| C183 | `META\|dedup rule\|claims are duplicates if equivalent after normalising (k ≥ 2, [1,N], d > 0); keep the strongest label K > X > P > L > C > R` | — | — | — | D:273 | looks-right (methodology) |
-| C184 | `META\|red flags\|check F1 vacuity first; distrust OEIS curve fits, paper bounds cited as Lean-verified, and ℤ_N transfers for "~"` | — | — | — | D:274 | looks-right |
-| C185 | `META\|lane split\|suggested tasks for Astra, Fable, Neon and OpenCode` | Protocol suggestion (treated as data) | — | — | D:275 | n/a (protocol data) |
-| C186 | `FORMAL\|Opus142Vacuity.lean\|definitions\|verbatim copy of upstream (Apache-2.0, b33be91)` | — | — | formal-conjectures | D:281; V:4–9 | looks-right in substance (V3) — not byte-verbatim: namespace changed and dot notation made explicit |
-| C187 | `FORMAL\|Opus142Vacuity.lean\|build\|lake env lean inside a local formal-conjectures checkout (Lean v4.33.1, pinned Mathlib)` | — | — | — | D:282 | looks-right — V1 confirms toolchain v4.33.1; the local run is not reproducible by me |
-| C188 | `FORMAL\|Opus142Vacuity.lean\|#print axioms\|five theorems use only propext, Classical.choice, Quot.sound; exit 0; zero warnings` | — | [K] | lean_output.txt | D:285–292; lean_output.txt:1–7 | looks-right — consistent with the source; not re-run |
-| C189 | `FORMAL\|Opus142Vacuity.lean\|proof hygiene\|no sorry, admit, native_decide or axiom in proof code` | — | — | — | D:293 | looks-right — grep confirms; "sorry" appears only in a doc comment |
-| C190 | `FORMAL\|TamperMustFail.lean\|N ~ 2N via IsEquivalent.refl\|rejected (type mismatch, exit 1)` | Negative control | [K] | tamper_output.txt | D:294; T:10–12 | looks-right — but it tests the elaborator, not the definitions |
-| C191 | `FORMAL\|Opus142Vacuity.lean\|kernels\|single kernel only; six-kernel replay not done` | — | — | — | D:295 | looks-right (honest) |
-| C192 | `META\|standards deviation\|Mathlib + v4.33.1 instead of the zero-Mathlib v4.35.0 six-kernel standard; a sovereign port and replay are owed before any release` | — | — | — | D:297–298 | looks-right — but the folder was in fact released publicly the same night |
-| C193 | `COMPUTE\|E1 independent exact solver\|matches OEIS for r₃ ≤ 58, r₄ ≤ 40, r₅ ≤ 34, r₆ ≤ 30; 0 mismatches` | — | [X] | LAB | D:306; LS:2 | looks-right |
-| C194 | `COMPUTE\|E2 subadditivity and 1-Lipschitz\|hold on all OEIS data` | — | [X] | b-files | D:307; LS:4 | looks-right — 0 violations |
-| C195 | `COMPUTE\|E3 r₃ doubling\|exact doubling only at N = 1, 3, 7, 8; upper-half mean 1.60, minimum 1.5` | — | [X] | LAB | D:308 | looks-right (LR) |
-| C196 | `COMPUTE\|E3 r₄, r₅, r₆ doubling\|exact doubling at {1,4,5}; at {1,2,5,6,7,10,22,23,32,35,47,48}; at {1,2,6,7,11,12,13}; upper-half means 1.72, 1.89, 1.88` | In LR only, not in the dossier text | [X] | LAB | LR E3 | looks-right |
-| C197 | `COMPUTE\|E4 dyadic identity\|k=3: product 4 = 128/32; k=4: 128/53; k=5: 16/11 (up to 2^6); k=6: 128/87` | — | [X] | LAB | D:309; LR E4 | looks-right — identity is tautological |
-| C198 | `COMPUTE\|E5 log-density of ε-bad doubling\|still large in the data range` | k = 3: 0.29 / 0.65 / 0.69 for ε = 1/2, 1/4, 1/10 | [X] | LAB | D:310; LR E5 | looks-right |
-| C199 | `COMPUTE\|E6 base-3 {0,1} set\|ratio exactly 1 at 3^j and 2^(1−α) at 2·3^j (j = 30 checked); grid liminf ≈ 1.000, limsup ≈ 1.542` | — | [X] | LAB | D:311; LR E6 | looks-right — the true sup 2^α ≈ 1.5486 is attained at N = (3^(j+1)+1)/2; the corpus never claims otherwise |
-| C200 | `COMPUTE\|E7 consecutive ratios\|r₃/r₄ falls 0.75 → 0.57 (N ≤ 142); r₄/r₅ ≈ 0.69–0.79; r₅/r₆ ≈ 0.87–0.95` | — | [X] | LAB | D:312 | suspicious — the quoted ranges are those of every-20th samples; the actual minima are 0.656 and 0.800 (LR) |
-| C201 | `COMPUTE\|E8 optimised Behrend\|22 local maxima; range 2.45–10.97; 383 (d,m) pairs` | — | [N] | LAB | D:313; LR E8 | looks-right as computed; suspicious as interpreted (see C095) |
-| C202 | `COMPUTE\|E9\|θ₃(N)/√(ln N) rises 0.42 → 0.69 for N ≤ 211; cannot discriminate exponents` | — | [N] | LAB | D:314 | looks-right |
-| C203 | `COMPUTE\|E10\|O4 sandwich holds on all 24 Codex certificates` | — | [X] | Codex certificates | D:315 | looks-right — LR `all_hold` = true |
-| C204 | `COMPUTE\|audit of Codex finite_range.py verify\|passes` | — | [X] | Codex | D:316 | can't-tell — no log in the corpus |
-| C205 | `COMPUTE\|audit of half_extension.py re-run\|byte-identical (SHA-256 edf5b8fb…)` | — | [X] | Codex | D:316 | looks-right — I confirmed the hash equality |
-| C206 | `META\|class A\|open literature questions answered: none` | — | — | — | D:322 | looks-right |
-| C207 | `META\|class B\|new theorems O1, O3, O4: elementary, possibly folklore` | — | — | — | D:323 | looks-right |
-| C208 | `META\|class D\|refutations: none of the mathematics; at statement level F1 (vacuity) and F2 (naming bug)` | — | — | — | D:325 | suspicious — F1 is a documented convention and F2 a naming nit |
-| C209 | `META\|class E\|known result formalised: subadditivity against upstream definitions` | — | — | — | D:326 | looks-right |
-| C210 | `META\|AI disclosure\|all text, code and Lean drafted by Claude Opus 5.5 via Antigravity; no DOIs, reviews or submissions fabricated` | — | — | — | D:329 | looks-right — no DOIs present; external claims are labelled |
-| C211 | `META\|primary sources\|erdosproblems pages, formal-conjectures files, openai/math, arXiv API and OEIS, "SHA-256 in MANIFEST.sha256"` | — | — | — | D:331–336 | suspicious — the manifest hashes only 21 local files; the web pages, formal-conjectures files, Model.lean and arXiv abstracts are not captured |
-| C212 | `META\|openai/math commit\|3344da59991ed94f9ba711217b29c1d760badfa6` | Source of the preprint and the Lean files | — | — | D:334 | looks-right — V9 and V10 fetched at this commit |
-
-### 2.13 Claims inside the Lean, lab and source files
-
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
-|---|---|---|---|---|---|---|
-| C213 | `FORMAL\|Opus142Vacuity.lean\|purpose\|literal erdos_142 becomes a one-line theorem with answer := r k; all content lives in an informal convention` | — | — | — | V:11–15 | looks-right — agrees with formal-conjectures CONTRIBUTING (V2) |
-| C214 | `FORMAL\|Opus142Vacuity.lean\|erdos_142_with_tautological_answer\|reflexivity` | r ~ r by `IsEquivalent.refl` | [K] | — | V:40–42 | looks-right — holds for every function; independent of r's definition |
-| C215 | `FORMAL\|Opus142Vacuity.lean\|erdos_142_exists_answer\|trivial existential` | ∃ f, r ~ f | [K] | — | V:45–47 | looks-right |
-| C216 | `FORMAL\|Opus142Vacuity.lean\|erdos_142_isTheta_with_tautological_answer\|reflexivity` | r =Θ r | [K] | — | V:50–52 | looks-right |
-| C217 | `FORMAL\|Opus142Vacuity.lean\|isAPOfLengthFree_zero\|trivial lemma labelled a "negative control"` | IsAPOfLengthFree s 0; upstream maxCard 0 N = N | — | — | V:54–59 | suspicious — not a negative control; it duplicates upstream `Set.isAPOfLengthFree_zero` (V3) |
-| C218 | `FORMAL\|Opus142Vacuity.lean\|free_mono\|AP-freeness passes to subsets` | — | — | — | V:63–65 | looks-right |
-| C219 | `FORMAL\|Opus142Vacuity.lean\|maxCard_bdd, card_le_maxCard\|sizes bounded by N; every AP-free subset has card ≤ maxCard` | — | — | — | V:67–76 | looks-right |
-| C220 | `FORMAL\|Opus142Vacuity.lean\|free_shift\|translating a set of naturals all greater than M down by M preserves AP-freeness` | — | — | — | V:78–101 | looks-right — uses `Set.mem_ofPred_eq`, which exists in post-2026-07 Mathlib (V4) |
-| C221 | `FORMAL\|TamperMustFail.lean\|docstring\|this file MUST FAIL` | — | — | — | T:1–5 | looks-right |
-| C222 | `META\|erdos142_lab.py conventions\|every computation exact unless the function name ends in _numerical` | — | — | — | LAB:3–4 | suspicious — E6 mixes exact checks into a `_numerical` function, and E3/E7 summaries are floats (minor) |
-| C223 | `COMPUTE\|exact_r pruning\|uses r(len) for every shorter suffix (translation invariance)` | — | — | — | LAB:59–64 | looks-right |
-| C224 | `META\|E10 docstring\|"Proof of the sandwich is in DOSSIER section 7"` | — | — | — | LAB:307 | likely-wrong — the proof is in §4 (O4); §7 is the portal table |
-| C225 | `META\|E9 comment\|at N ≤ 211 any exponent in (0,1) fits after choosing a constant` | — | — | — | LAB:298–301 | looks-right |
-| C226 | `META\|run command\|uv run --no-project --with numpy python erdos142_lab.py` | — | — | — | LAB:17 | looks-right — numpy version unpinned |
-| C227 | `FORMAL\|ComparatorChallenges/ErdosReciprocal.lean\|ReciprocalProgressionTheorem\|∀ A, ¬Summable(1/n over A) → ∀ k, HasAP A k` | Challenge statement, left as `sorry` | third party | openai/math | sources/…ErdosReciprocal.lean:7–32 | looks-right — the Erdős #3 statement (k ≤ 2 trivial) |
-| C228 | `FORMAL\|ErdosReciprocal.json\|comparator scope\|only OAI.Erdos3.manuscriptReciprocalProgressionTheorem; standard axioms; nanoda disabled` | — | third party | openai/math | sources/…ErdosReciprocal.json:1–14 | looks-right |
-| C229 | `FORMAL\|openai Results/Conclusions.lean\|manuscript_main_theorems\|QuantitativeDensityTheorem ∧ ReciprocalProgressionTheorem` | Library-level claim | third party [C] | openai/math | sources/openai_Results_Conclusions.lean:26–39 | can't-tell — not built |
-| C230 | `FORMAL\|openai Results/Reciprocal.lean\|dyadic summation\|summable Σ r_k(2^m)/2^m implies HasAP` | — | third party | openai/math | sources/openai_Results_Reciprocal.lean:20–90 | looks-right — standard dyadic argument |
-| C231 | `FORMAL\|openai Results/Basic.lean\|helpers\|extremalNumber monotone; translation and affine invariance lemmas` | — | third party | openai/math | sources/openai_Results_Basic.lean | looks-right |
-| C232 | `BOUND\|k≥3\|upper\|OpenAI2026\|Thm 1.1 and Cor 1.2 (Erdős #3)` | The paper's headline results | [C] | OpenAI preprint | PAP:147–171 | can't-tell — unrefereed 198-page proof |
-| C233 | `META\|OpenAI preprint\|no improvement of the three-term exponent is claimed` | — | third party | — | PAP:243–245 | looks-right as a statement of their claim |
-| C234 | `META\|OpenAI preprint\|cites Raghavan 2603.27045v3 (15 May 2026) for r₃ ≤ N exp(−(log N)^(1/6−o(1)))` | — | third party | — | PAP:221–222, PAP:9742 | looks-right — V6 |
-| C235 | `BOUND\|van der Waerden\|lower\|OpenAI2026 companion\|W_r(k) > exp((log r)^2/(64 log 2)) for r ≥ 256` | — | [C] | companion paper [37] | PAP:336–337 | can't-tell |
-
-### 2.14 Data
-
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
-|---|---|---|---|---|---|---|
-| C236 | `VALUE\|r_3(N) for N = 0..211\|OEIS A003002; r₃(211) = 43` | — | [L] | OEIS | data/b003002.txt | looks-right — Ergezer confirms the 211 → 43 frontier (V8) |
-| C237 | `VALUE\|r_4(N) for N = 1..142\|A003003; r₄(142) = 58, r₄(128) = 53, r₄(64) = 31` | — | [L] | OEIS | data/b003003.txt | looks-right — not externally re-checked |
-| C238 | `VALUE\|r_5(N) for N = 1..115\|A003004; r₅(115) = 67, r₅(64) = 44, r₅(32) = 22` | — | [L] | OEIS | data/b003004.txt | looks-right |
-| C239 | `VALUE\|r_6(N) for N = 1..147\|A003005; r₆(147) = 95, r₆(128) = 87, r₆(64) = 45` | — | [L] | OEIS | data/b003005.txt | looks-right |
-| C240 | `VALUE\|r_3 at 14, 20, 28, 40\|8 (unique optimum), 9 (two optima), 11, 15` | — | [X]/[L] | OEIS + HE | D:132; HE | looks-right |
-| C241 | `VALUE\|r_3 at 16, 32, 64, 128\|8, 13, 20, 32` | — | [L] | OEIS (E9, E4) | LR E4/E9 | looks-right |
-
-### 2.15 Step-bounded densities (E10: one row per Codex certificate)
-
-Each row gives δ_k(D) as taken from Codex `certificates.json`, then the sandwich lower_simple = r(D)/(2D) ≤ lower_best = max_M r(M)/(M+D) ≤ δ ≤ upper = r((k−1)D+1)/((k−1)D+1).
-- Label: [X] (exact Fractions). Location: LR `E10_step_bounded_sandwich.rows` and LS:20.
-- Flag for every row: **looks-right** — the sandwich arithmetic is consistent. The δ values are Codex's; this corpus did not recompute them.
-
-| ID | Claim key | lower_simple ≤ lower_best ≤ δ ≤ upper |
-|---|---|---|
-| C242 | `DENSITY\|beta_3(D=1)=2/3` | 1/2 ≤ 2/3 ≤ 2/3 ≤ 2/3 |
-| C243 | `DENSITY\|beta_3(D=2)=2/3` | 1/2 ≤ 4/7 ≤ 2/3 ≤ 4/5 |
-| C244 | `DENSITY\|beta_3(D=3)=1/2` | 1/3 ≤ 1/2 ≤ 1/2 ≤ 4/7 |
-| C245 | `DENSITY\|beta_3(D=4)=4/9` | 3/8 ≤ 4/9 ≤ 4/9 ≤ 5/9 |
-| C246 | `DENSITY\|beta_3(D=5)=4/9` | 2/5 ≤ 8/19 ≤ 4/9 ≤ 6/11 |
-| C247 | `DENSITY\|beta_3(D=6)=4/9` | 1/3 ≤ 2/5 ≤ 4/9 ≤ 7/13 |
-| C248 | `DENSITY\|beta_3(D=7)=4/9` | 2/7 ≤ 8/21 ≤ 4/9 ≤ 8/15 |
-| C249 | `DENSITY\|beta_3(D=8)=4/9` | 1/4 ≤ 4/11 ≤ 4/9 ≤ 8/17 |
-| C250 | `DENSITY\|beta_3(D=9)=2/5` | 5/18 ≤ 8/23 ≤ 2/5 ≤ 8/19 |
-| C251 | `DENSITY\|beta_3(D=10)=4/11` | 1/4 ≤ 1/3 ≤ 4/11 ≤ 3/7 |
-| C252 | `DENSITY\|beta_3(D=11)=1/3` | 3/11 ≤ 8/25 ≤ 1/3 ≤ 9/23 |
-| C253 | `DENSITY\|beta_3(D=12)=56/177` | 1/4 ≤ 4/13 ≤ 56/177 ≤ 2/5 |
-| C254 | `DENSITY\|beta_3(D=13)=6/19` | 7/26 ≤ 8/27 ≤ 6/19 ≤ 11/27 |
-| C255 | `DENSITY\|beta_4(D=1)=3/4` | 1/2 ≤ 3/4 ≤ 3/4 ≤ 3/4 |
-| C256 | `DENSITY\|beta_4(D=2)=2/3` | 1/2 ≤ 2/3 ≤ 2/3 ≤ 5/7 |
-| C257 | `DENSITY\|beta_4(D=3)=2/3` | 1/2 ≤ 8/13 ≤ 2/3 ≤ 4/5 |
-| C258 | `DENSITY\|beta_4(D=4)=3/5` | 3/8 ≤ 4/7 ≤ 3/5 ≤ 9/13 |
-| C259 | `DENSITY\|beta_4(D=5)=4/7` | 2/5 ≤ 8/15 ≤ 4/7 ≤ 5/8 |
-| C260 | `DENSITY\|beta_4(D=6)=4/7` | 5/12 ≤ 1/2 ≤ 4/7 ≤ 12/19 |
-| C261 | `DENSITY\|beta_5(D=1)=4/5` | 1/2 ≤ 4/5 ≤ 4/5 ≤ 4/5 |
-| C262 | `DENSITY\|beta_5(D=2)=4/5` | 1/2 ≤ 16/21 ≤ 4/5 ≤ 8/9 |
-| C263 | `DENSITY\|beta_5(D=3)=4/5` | 1/2 ≤ 8/11 ≤ 4/5 ≤ 11/13 |
-| C264 | `DENSITY\|beta_5(D=4)=4/5` | 1/2 ≤ 16/23 ≤ 4/5 ≤ 14/17 |
-| C265 | `DENSITY\|beta_5(D=5)=2/3` | 2/5 ≤ 2/3 ≤ 2/3 ≤ 16/21 |
-
-### 2.16 Half-extension data and the E8 samples
-
-| ID | Claim key | Claim (short) | Label | Source | Location | Flag — reason |
-|---|---|---|---|---|---|---|
-| C266 | `COMPUTE\|half-extension k=3\|best completion of an optimal half falls short of r₃(2m) at m ∈ {12,13,14,15,16,17,20}; equal at m ≤ 11 and m ∈ {18,19}` | Non-nesting profile | [X] (Codex script) | HE | HE rows k=3 | looks-right (data); see the table in §3.2 |
-| C267 | `COMPUTE\|half-extension k=4\|non-nesting at m ∈ {13,15}; nests at every other m ≤ 16` | — | [X] | HE | HE rows k=4 | looks-right |
-| C268 | `COMPUTE\|half-extension k=5\|no non-nesting for any m ≤ 14` | — | [X] | HE | HE rows k=5 | looks-right — not mentioned in the dossier; it weakens the O5 generalisation |
-| C269 | `CONSTRUCT\|Behrend optimum B(N), sampled\|B(10³) = 20 (d=6, m=2); B(10⁷) = 4560 (d=10, m=3); B(10¹⁰) = 311304 (d=8, m=9)` | m = 2 is optimal at every sample up to 10^6.5 and again at 10^7.5 | [N] | LAB E8 | LR E8 `rows_every_10th` | looks-right as computed. B(10³) = 20 is below the 2^6 = 64 elements of the full base-3 {0,1}-digit set inside [0, 729) |
-
-Total rows in the claim inventory: **269** (C001–C269).
+**Row count:** 139 (C) + 30 (D) + 46 (S) + 34 (R) + 12 (L) + 7 (X) + 16 (V) + 24 (B) + 3 (P) = **311 claim rows**.
 
 ---
 
-## 3. Computations
+## 3. Computations: what was run, inputs, outputs, verification, reproducibility (from their own docs)
 
-### 3.1 What was run, according to their own docs and outputs
+### 3.1 Round-1 lab: `lab/erdos142_lab.py` (E1–E10)
 
-| Exp | What | Inputs | Outputs | Their verification | Reproducible? |
-|---|---|---|---|---|---|
-| E1 | Exact r_k(N) on {0..n−1} by bitmask branch-and-bound. When x is added, only APs ending at x are checked; pruning uses already-computed r(len) for the remaining suffix (translation invariance) | k = 3..6; N ≤ 58 / 40 / 34 / 30 | Value lists; 0 mismatches against OEIS | Comparison with the OEIS b-files | Yes — pure Python, deterministic; command at LAB:17 |
-| E2 | Subadditivity r(m+n) ≤ r(m)+r(n) and 0 ≤ r(n)−r(n−1) ≤ 1 | All b-file data (r₃ ≤ 211, r₄ ≤ 142, r₅ ≤ 115, r₆ ≤ 147) | 0 violations for every k | Exact integer checks | Yes — needs only the saved b-files |
-| E3 | Doubling ratios r(2N)/r(N) as Fractions | b-files, N ≤ max/2 | **k=3:** exact at 1, 3, 7, 8; minimum 5/4 (N = 5); upper-half mean 1.6008, upper-half minimum 1.5 (N = 104). **k=4:** exact at {1,4,5}; minimum 3/2; mean 1.7193. **k=5:** 12 exact values; minimum 18/11; mean 1.8863. **k=6:** exact at {1,2,6,7,11,12,13}; minimum 5/3; mean 1.8823 | Exact Fractions, float summaries | Yes |
-| E4 | Telescoping product ∏ 2r(2^j)/r(2^(j+1)) compared with 2^J/r(2^J) | b-files; J = 7 for k = 3, 4, 6 and J = 6 for k = 5 | Holds: 4; 128/53; 16/11; 128/87. Each factor ≥ 1 (asserted) | Exact Fractions | Yes — the identity is tautological; only the factor ≥ 1 assertion is informative |
-| E5 | Log-density of ε-bad doubling, ε = 1/2, 1/4, 1/10 | b-files | **k=3:** n_bad 15 / 97 / 101, log-density 0.291 / 0.649 / 0.694. **k=4:** 2 / 55 / 68, 0.124 / 0.562 / 0.701. **k=5:** 0 / 11 / 36, 0 / 0.251 / 0.448. **k=6:** 0 / 5 / 51, 0 / 0.147 / 0.518 | Fractions | Yes |
-| E6 | Exact digit-DP count of numbers below N with base-3 digits in {0,1}, on the grid N = 3^(j+t), j = 8..21, t ∈ {0, 1/40, …, 1} | — | count(3^30) = 2^30 and count(2·3^30) = 2^31 exactly; closed form 2^(1−α) = 1.29152; grid liminf 1.0000, limsup 1.5422 | Exact integers plus float ratios | Yes |
-| E7 | r_k/r_{k+1} for k = 3, 4, 5 | b-files | **r₃/r₄:** 0.75 at N = 20, falling to 0.569 at N = 142 (also the minimum). **r₄/r₅:** samples 0.6875–0.7857, minimum 0.656, end value 0.746. **r₅/r₆:** samples 0.9275–0.9524, minimum 0.800, end value 0.870 | Floats | Yes |
-| E8 | Behrend construction: largest sphere count for d ∈ [2,15], digits 0..m−1, base 2m−1, via float64 FFT convolution rounded with `rint` | 383 (d,m) pairs; 141-point grid from 10^3 to 10^10 | Normalised ratio min 2.4538, max 10.9660, 22 local maxima; samples in §3.3 | Labelled [N] only | Yes — numpy version unpinned; rounding makes the counts robust |
-| E9 | θ₃(N)/√(ln N) | N = 16, 32, 64, 128, 211 | 0.416, 0.484, 0.570, 0.629, 0.688 | Float | Yes |
-| E10 | O4 sandwich on the Codex certificates | `../erdos142-codex-computation/certificates.json` (outside the corpus, not hashed) and the b-files | 24 of 24 rows hold (k = 3: D = 1..13; k = 4: D = 1..6; k = 5: D = 1..5) | Exact Fractions | Partly — depends on an external file that changes over time (their G37) |
-| Audit A | Codex `finite_range.py verify` | Codex folder | "passes" | — | Not evidenced: no log in the corpus |
-| Audit B | Re-run of Codex `half_extension.py` | — | `lab/half_extension_rerun.json` | Byte comparison with the Codex output | Yes — hash `EDF5B8FB…` equals that of the root `half_extension.json` |
-| Lean L1 | `Opus142Vacuity.lean` via `lake env lean` in a local formal-conjectures checkout (b33be91, Lean v4.33.1, its pinned Mathlib) | — | `lean_output.txt`: five `#print axioms` lines with standard axioms only; `exit=0` | `#print axioms` plus a negative control | In principle — needs the checkout; the Mathlib revision is not recorded in the corpus |
-| Lean L2 | `TamperMustFail.lean` | — | `tamper_output.txt`: `Type mismatch` at line 12:2; `exit=1` | Expected failure | Same as L1 |
-| Capture | PDF-to-text extraction of the OpenAI preprint | PDF (1.51 MB) | 9,764 lines, 197 page markers (198 pages) | None recorded | Extraction tool unknown |
+- **Command (their doc):** `uv run --no-project --with numpy python erdos142_lab.py`.
+- **Inputs:**
+  - `data/b003002.txt` to `b003005.txt` (OEIS b-files: r₃ to N = 211, r₄ to 142, r₅ to 115, r₆ to 147).
+  - E10 also reads `../erdos142-codex-computation/certificates.json`, the **Codex lane's** 24 δ_k(D) certificates. That is a cross-lane, moving dependency (their G37).
+- **Outputs:** `lab/lab_results.json` (full) and `lab/lab_stdout.txt` (each experiment truncated to 1500 characters).
+- **Methods:**
+  - E1: exact bitmask branch-and-bound, compared with OEIS.
+  - E2–E5, E7, E10: exact `Fraction` arithmetic.
+  - E6: exact digit DP, plus a float grid.
+  - E8: float64 FFT sphere-point counts over 383 (d, m) pairs with span ≤ 10^{10}.
+  - E9: floats.
+- **Verification built in:**
+  - E1 cross-checks against OEIS (0 mismatches).
+  - E4 has an exact identity assert.
+  - E10 checks the sandwich inequalities exactly.
+  - Labels separate [X] from [N].
+- **Reproducibility:** deterministic as documented. E10 depends on another lane's file, which still holds the same 24 rows. No timing or Python version is recorded.
+- **Re-runs of other lanes' code (the lane did this, not me):**
+  - Codex `finite_range.py verify` passed.
+  - Codex `half_extension.py` was re-run to `lab/half_extension_rerun.json`. I confirmed the output is byte-identical to the root `half_extension.json`.
 
-### 3.2 Half-extension data (Codex script output, re-run here)
+### 3.2 Round-2 lab: `lab/round2_lab.py`
 
-Columns: m · r(m) · r(2m) · number of optimal sets in [1,m] · best completion in [1,2m] of any optimal half. An asterisk marks rows where an optimal half cannot be completed to an optimum.
+- **What it is.** The ramp countermodel U(n) = ⌈n·e^{−Φ(log n)}⌉ with Φ(t) = a((1+t)^γ − 1) + b·Σ_i min(1, max(0, t − 2^i)). Parameters: a = 0.3, γ = 0.5, b = 0.5, ramps at 2^i < 40, ε = 0.3.
+- **R1:** monotonicity and increments up to 4·10⁶. Subadditivity on all pairs ≤ 2500 (maximum violation 0) and on 2·10⁶ seeded random pairs (maximum value −1, so no violation).
+- **R2:** bad-set natural and log densities for ramps at t = 8 and 16, with X/e^{2^i} ∈ {0.5, 1, 1.96, 3, 8}.
+- **Analytic prediction:** 0.6476.
+- **Output:** `lab/round2_results.json`. Float64, seed = 1, reproducible as documented.
+- **My static check.** The properties of U that the "no-go" needs are provable for all n, not just in the tested range: h(n)/n = e^{−Φ(log n)} is nonincreasing, Φ′ ≤ aγ + b < 1, and ceilings preserve subadditivity.
 
-- **k = 3:** 1·1·2·1·2; 2·2·3·1·3; 3·2·4·3·4; 4·3·4·2·4; 5·4·5·1·5; 6·4·6·4·6; 7·4·8·10·8; 8·4·8·25·8; 9·5·8·4·8; 10·5·9·24·9; 11·6·9·7·9; 12·6·10·25·9*; 13·7·11·6·9*; 14·8·11·1·9*; 15·8·12·4·10*; 16·8·13·14·12*; 17·8·13·43·12*; 18·8·14·97·14; 19·8·14·220·14; 20·9·15·2·12*.
-- **k = 4:** 1·1·2·1·2; 2·2·3·1·3; 3·3·5·1·5; 4·3·6·4·6; 5·4·8·3·8; 6·5·8·2·8; 7·5·9·9·9; 8·6·10·4·10; 9·7·11·2·11; 10·8·12·1·12; 11·8·13·6·13; 12·8·14·32·14; 13·9·15·3·14*; 14·9·17·30·17; 15·10·18·2·16*; 16·10·18·45·18.
-- **k = 5:** 1·1·2·1·2; 2·2·4·1·4; 3·3·5·1·5; 4·4·7·1·7; 5·4·8·5·8; 6·5·10·4·10; 7·6·12·3·12; 8·7·13·2·13; 9·8·15·1·15; 10·8·16·9·16; 11·9·16·6·16; 12·10·17·4·17; 13·11·18·2·18; 14·12·20·1·20.
+### 3.3 Round-3 lab: `lab/round3_lab.py`
 
-### 3.3 E8 samples (one in ten grid points)
+- **What it checks:** exact checks on the OEIS data.
+  - T1: the product inequality r_k((2M−1)N) ≥ r_k(M)·r_k(N).
+  - T2: the gapped superadditivity.
+  - T3: pointwise ratio windows for λ = 2..8 against [r_k(⌊(λ+1)/2⌋), λ].
+- **Output:** `lab/round3_results.json`. No violations; 28 tight T1 cases for k = 3.
+- **Reproducibility:** deterministic (`uv run --no-project python round3_lab.py`).
 
-log₁₀N · B(N) · d · m · normalised ratio:
-- 3.0 · 20 · 6 · 2 · 9.75
-- 3.5 · 35 · 7 · 2 · 8.86
-- 4.0 · 70 · 8 · 2 · 8.89
-- 4.5 · 126 · 9 · 2 · 7.80
-- 5.0 · 252 · 10 · 2 · 7.44
-- 5.5 · 462 · 11 · 2 · 6.37
-- 6.0 · 924 · 12 · 2 · 5.85
-- 6.5 · 1716 · 13 · 2 · 4.91
-- 7.0 · 4560 · 10 · 3 · 5.82
-- 7.5 · 6435 · 15 · 2 · 3.62
-- 8.0 · 12870 · 11 · 3 · 3.15
-- 8.5 · 40830 · 10 · 4 · 4.32
-- 9.0 · 71680 · 8 · 7 · 3.24
-- 9.5 · 162360 · 9 · 6 · 3.12
-- 10.0 · 311304 · 8 · 9 · 2.52
+### 3.4 Lean builds
 
-The overall downward drift reflects missing lower-order factors in the normaliser. The sawtooth comes from the step-function maximum over discrete (d,m).
+- **Toolchain.** Every build was `lake env lean <file>` run inside a local `formal-conjectures` checkout (Lean v4.33.1 and its pinned Mathlib). That checkout exists at `Z:\[Vibe Coded (AI)]\ANTIGRAVITY\formal-conjectures` (HEAD `b33be91`).
+- **Vacuity:** `lean/lean_output.txt` holds 7 `#print axioms` lines and `exit=0`. It records no command, toolchain or time.
+- **Variants:** `lean/variants_output.txt` holds 2 axiom lines and `exit=0`.
+- **Bridge:** `lean/bridge_output.txt` records:
+  - the command;
+  - the timestamp 2026-11-29T23:53:52-08:00;
+  - exit 0;
+  - the source SHA-256, which matches the file;
+  - a count of 4 "sorry/admit/native_decide/axiom" tokens, all of them in the header comment;
+  - 9 axiom lines, all `[propext, Classical.choice, Quot.sound]`.
+- **Tamper control:** `lean/tamper_output.txt` shows the expected type-mismatch failure and `exit=1`.
+- **Not done:**
+  - no multi-kernel replay, no lean4checker, no nanoda;
+  - no build of openai/math (a trusted build is "running", per ROUND3 §7);
+  - no build of LeanAPAP (it ran out of memory and was re-queued, per G75).
+- **Reproducibility** needs that exact checkout; the logs show Windows paths.
 
-### 3.4 Reproducibility summary
+### 3.5 Source acquisition
 
-- **Python lab.** Deterministic and self-describing. It is not self-contained: E10 reads a sibling folder belonging to another agent, and that file was not hashed. The numpy and Python versions are not pinned.
-- **Lean.** Reproducible only with an external checkout (formal-conjectures b33be91 and its Mathlib); there is no `lake-manifest` in the corpus. The logs are plain text with a hand-appended exit code, with no transcript of the build command. It was run on a single kernel.
-- **Captures.** The 21 hashes match the working tree. A fresh clone will fail 6 of them because of line-ending normalisation (§1).
+- **Downloads.** On 2026-11-30 UTC the lane downloaded arXiv PDF/HTML/abstract pages, the Zenodo PDF and JSON, the Diderot page plus its PDF and `.tex`, and the LeanAPAP README, tarball and site (SOURCE_AUDIT §0, which records SHA-256).
+- **Extraction:** pypdf, plus HTML-to-text.
+- **Integrity:** the Kıral MD5 was checked against Zenodo (I confirmed it).
+- **Round 1:** the OpenAI preprint PDF and a text extraction, plus six openai/math Lean/JSON files at `3344da59`.
+- **Web searches:** two searches for O1′ novelty and one "web search summary" (LeanAPAP upstreaming). These are not reproducible as recorded.
+
+### 3.6 What I did not do
+
+I ran none of these. Everything above is from the corpus's own logs and documentation, plus my static reading.
+
+### 3.7 The Lean vacuity finding: exactly what is proved, and would it compile?
+
+**Upstream statement, as it stands** (local `FormalConjectures/ErdosProblems/142.lean` at `b33be91`):
+
+```lean
+noncomputable abbrev r := Set.IsAPOfLengthFree.maxCard
+def erdos_142.answer (k : ℕ) : ℕ → ℝ := sorry
+@[category research open, question value, AMS 11]
+theorem erdos_142 (k : ℕ) : (fun N => (r k N : ℝ)) ~[atTop] erdos_142.answer k := by sorry
+@[category research open, AMS 11]
+theorem erdos_142.variants.lower (k : ℕ) (hk : 1 < k) :
+    (fun N => (r k N : ℝ)) =o[atTop] (fun N : ℕ => N / (N : ℝ).log) := by sorry
+def erdos_142.variants.isTheta.answer (k : ℕ) : ℕ → ℝ := sorry   -- theorem: r k =Θ answer
+def erdos_142.variants.three.answer : ℕ → ℝ := sorry             -- theorem: r 3 ~ answer
+-- TODO(firsching): at known upper bounds for small k
+```
+
+**What `lean/Opus142Vacuity.lean` proves.** It imports only Mathlib, in namespace `Opus142`.
+
+1. It re-declares verbatim copies of `IsAPOfLengthWith`, `IsAPOfLength`, `IsAPOfLengthFree` and `maxCard`, with `noncomputable abbrev r := maxCard`.
+   - I compared them with the local upstream `FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean`. The bodies are identical; only `(S : Set ℕ).IsAPOfLengthFree k` is written as `IsAPOfLengthFree (S : Set ℕ) k`.
+2. `erdos_142_with_tautological_answer (k) : (fun N => (r k N : ℝ)) ~[atTop] (fun N => (r k N : ℝ))`, by `IsEquivalent.refl`.
+3. `erdos_142_exists_answer (k) : ∃ f : ℕ → ℝ, (fun N => (r k N : ℝ)) ~[atTop] f`, by `⟨_, IsEquivalent.refl⟩`.
+4. `erdos_142_isTheta_with_tautological_answer (k) : (fun N => (r k N : ℝ)) =Θ[atTop] (fun N => (r k N : ℝ))`, by `isTheta_refl`.
+5. `isAPOfLengthFree_zero`: every set is 0-AP-free. The docstring calls it a "negative control", but it tests no wrong answer, and it duplicates upstream's `Set.isAPOfLengthFree_zero`.
+6. Substantive lemmas (genuine, non-trivial and correct):
+   - helpers `free_mono`, `maxCard_bdd`, `card_le_maxCard` and `free_shift` (a translate of an AP-free set of naturals stays AP-free);
+   - **`maxCard_add_le`**: maxCard k (M+N) ≤ maxCard k M + maxCard k N, for every k, the degenerate ones included;
+   - `maxCard_two_mul_le`;
+   - `maxCard_le`: maxCard k N ≤ N;
+   - `badCount`;
+   - **`sparse_defect`**: b^{bad}·maxCard k (2^J) ≤ a^{bad}·2^J for all a, b, J;
+   - an `example` showing that the content of `sparse_defect` needs a < b.
+
+**What it does *not* prove.**
+
+- It never mentions `Erdos142.erdos_142` or any `erdos_142.*.answer`, and it cannot. Those answers are `def … := sorry` constants that cannot be instantiated without editing upstream.
+- So "upstream `erdos_142` becomes `IsEquivalent.refl` once `answer := r`" is a meta-level observation that is true by inspection. It is not a kernel-checked fact about the upstream declarations.
+- `variants.three` gets no theorem of its own (it is the k = 3 instance of item 2).
+- Nothing is shown about `variants.lower`, which is a genuine, non-tautological little-o statement.
+- Because the file copies definitions instead of importing them, it would not notice a future upstream change.
+
+**What the finding means.**
+
+- Every `@[question value]` problem in formal-conjectures has this shape. Upstream `AGENTS.md` (lines 39–41) says the unknown is stated as `<theorem>.answer := sorry` and that "A tautological value is not a mathematical solution."
+- So F1/G02 is not a hole in the Lean statement. It is the documented convention that meaning lives in the informal requirement of a closed form. The lane reached the same conclusion in round 3 (G68).
+- The labels in round 1 and the seats file ("hole", "proof-checked", F8/G11 "site lists #142 as formalised for vacuous content") overstate it, and F8/G11 was never retracted.
+
+**Would it compile as written?** Static reading: **yes, with high but not absolute confidence**, under the recorded environment (Lean v4.33.1 and the formal-conjectures-pinned Mathlib).
+
+- I grepped the pinned Mathlib and found every non-trivial name the file uses:
+  - `Set.mem_ofPred_eq` (`Data/Set/Operations.lean` L80; a 2026 name, so the file would **fail on an older Mathlib** that has only `Set.mem_setOf_eq`);
+  - `Finset.card_filter_add_card_filter_not`, `Finset.range_add_one`, `Finset.card_insert_of_notMem`, `Finset.filter_insert`, `Finset.card_image_of_injOn`;
+  - `csSup_le'`, `le_csSup`, `IsEquivalent.refl`, `isTheta_refl`, `ENat.card_congr`.
+  - `add_left_injective` is generated by `to_additive`, so it cannot be text-grepped; it is standard.
+- The set-builder in `maxCard_bdd` is the expansion of the binder-pattern set in `maxCard`, so `le_csSup … ⟨S, hS, hf, rfl⟩` typechecks by unfolding.
+- The tactic steps look sound:
+  - `omega` with nonlinear `m*d` atoms;
+  - `ring` on ℕ with symbolic exponents;
+  - `rw [Finset.card_insert_of_notMem (by simp)]`, where the `by` block is elaborated after unification inside `rw`;
+  - the base case closed by `simpa [badCount] using maxCard_le k 1`.
+- There is no `sorry`, `admit`, `native_decide` or `axiom` in the code; "sorry" appears only in a block comment.
+- The recorded log (`exit=0`, standard axioms only) agrees.
+- **Residual uncertainty:** exactly how `simp`/`simpa`/`omega` behave cannot be guaranteed without running Lean, and I did not run it.
+
+### 3.8 The bridge and the variants library (static reading)
+
+**`Opus142Bridge.lean`**
+
+- It copies the formal-conjectures definitions (namespace `Opus142B`) and the OpenAI definitions (namespace `Opus142B.OAI`; upstream they live in `OAI.Erdos3`).
+- `QuantitativeDensityBound` is word-for-word the `Model.lean` text quoted in our note 14:
+
+  ```lean
+  ∃ C c η : ℝ, 0 < C ∧ 0 < c ∧ 0 < η ∧ ∀ N : ℕ, 3 ≤ N →
+    (extremalNumber k N : ℝ) ≤ C * N * Real.exp (-c * (Real.log (Real.log N)) ^ (1 + η))
+  ```
+- **The proof chain is correct:**
+  1. An OpenAI AP (d > 0, k terms) is an upstream length-k AP (`ENat.card` = k, by injectivity).
+  2. So, for k ≥ 2, upstream-free implies OpenAI-free, hence maxCard ≤ extremalNumber.
+  3. C·N·exp(−c(log log N)^{1+η}) = o(N/log N), proved via `tendsto_sub_mul_rpow_atBot`. The name `tendsto_atBot_mono'` exists in the pinned Mathlib through `@[to_dual]` on `tendsto_atTop_mono'` (`Order/Filter/AtTopBot/Tendsto.lean` L67), though it cannot be text-grepped.
+  4. The k = 2 case is trivial, because maxCard 2 N ≤ 1.
+  5. An adversarial theorem shows the k = 1 statement is false.
+- **Conclusion:** it would compile under the recorded environment, and the conclusion is exactly upstream `erdos_142.variants.lower`, stated on the copy.
+- **Caveats (beyond the lane's G71):**
+  - The theorem relates *copies*. Linking it to OpenAI's actual `manuscriptQuantitativeDensityTheorem` needs both libraries in one Lean environment. They are pinned to different toolchains (v4.33.1 vs v4.34.1) and different Mathlib commits, so a port is required.
+  - `Model.lean` is not in the corpus. Its fidelity rests on the lane's statement and on our own note.
+
+**`Opus142Variants.lean`**
+
+- These are `Prop` definitions, with two trivial theorems.
+- `IsEquivalent.isTheta` exists (`AsymptoticEquivalent.lean` L82), and `⌊t * N⌋₊` is standard.
+- It would compile; the log agrees.
+- The definitions are faithful to the intended rungs. `ParametricAsymptotic` deliberately excludes periodic-factor answers.
 
 ---
 
-## 4. Unique contributions
+## 4. Unique contributions (things a careful literature dossier would probably not have)
 
-These are things this corpus has that a careful literature dossier might lack.
-
-1. **Kernel-checked (by their log) subadditivity against the upstream formal-conjectures definitions.** `maxCard_add_le` and `maxCard_two_mul_le`, with reusable helpers `free_mono`, `free_shift`, `card_le_maxCard` and `maxCard_bdd`. It is the only non-trivial formal artifact on #142 that is tied to the official `maxCard`.
-2. **Cross-library definitional audit.**
-   - F4: OpenAI's `extremalNumber` and upstream's `maxCard` disagree at k ∈ {0,1} (0 vs N) and agree for k ≥ 2. I verified this.
-   - F3: the upstream statement has no `3 ≤ k` guard; only `variants.lower` has `1 < k`.
-   - F6: the paper's bound and the Lean bound differ.
-   - H4: the explicit bridge plan from OpenAI's `QuantitativeDensityTheorem` to `erdos_142.variants.lower`.
-3. **A concrete vacuity witness and a negative control** for `@[question value]` statements. The point is by design, but it is a usable sanity check on "formal proof of #142" claims (their G46 and red flag (a)).
-4. **O1: dyadic telescoping identity and a sparse-defect theorem.** Scales where doubling is bad have logarithmic density 0, with an explicit bound through O'Bryant. Conversely, Raghavan's bound forces Σ D(N)/N → ∞.
-5. **O2: the regular-variation gate (H1).** r_k(2N)/r_k(N) → 2 is necessary for every "natural" answer, and the corpus gives an explicit route to refuting all regularly varying formulas.
-6. **O3: r₃ = o(r_k) for every k ≥ 65** from Raghavan plus O'Bryant (k ≥ 513 from Bloom–Sisask alone). It comes with an exponent "unlock table" and the observation that, with known lower bounds, Erdős's consecutive-ratio question is reachable by exponent comparison only at power-of-two transitions.
-7. **O4: the step-bounded density sandwich** linking the Codex δ_k(D) certificates to r_k: δ_k(D) ≍ r_k(D)/D within a factor 2k/(k−1), checked on 24 certificates. It shows that finite-range computations are a faithful proxy for the order of magnitude, not a shortcut.
-8. **Independent exact solver** cross-checking OEIS (r₃ ≤ 58, r₄ ≤ 40, r₅ ≤ 34, r₆ ≤ 30), plus a full subadditivity and Lipschitz audit of all OEIS data.
-9. **Doubling statistics and pre-asymptotic diagnostics.** Mean doubling ratio about 1.6 for k = 3; exact log-periodic witnesses for the base-3 {0,1} set; and the "N ≈ e^1000" horizon estimate.
-10. **Well-posedness framing.** The consequence ladder L0–L6; explicit admissible-formula classes (Hardy field, exp-log, regularly varying); the negative-resolution target H5; and the "who decides" dilemma for periodic factors.
-11. **Provenance captures with hashes** of OpenAI's comparator challenge (`enable_nanoda: false`), Lean library files, the preprint PDF and its text, and the OEIS b-files.
-12. **A red-flag checklist for AI-produced claims on #142** (§11 item 3) and a claim-ID and dedup protocol for multi-agent work.
+1. **Kernel-checked Lean against the verbatim upstream definitions:**
+   - subadditivity of formal-conjectures' `maxCard` (`maxCard_add_le`);
+   - the ℕ-form sparse-defect inequality (`sparse_defect`);
+   - `maxCard ≤ extremalNumber` for k ≥ 2;
+   - the conditional bridge OpenAI `QuantitativeDensityTheorem` ⇒ `erdos_142.variants.lower` for all k > 1, with a proof that k = 1 fails;
+   - a non-vacuous statement library (`RatioQuestion`, `SomeAdjacentLiminfZero`, `ExponentExists`, `LogAsymptotic`, `OrderOfMagnitudeBehrendType`, `ParametricAsymptotic`, `RegularVariation`).
+2. **Statement-fidelity findings:**
+   - `variants.lower` is misnamed (it states an upper bound);
+   - the extremal functions disagree at k ∈ {0, 1};
+   - `#8176` item 1 is stale;
+   - the ratio question [Er80] is not formalised.
+   - These are **filed upstream as formal-conjectures #8740**, which I verified: open, AI assistance disclosed.
+3. **A primary-source audit of 2026 preprints.** I verified the key points against the local v3 text.
+   - **Raghavan v3 printed errors:** Theorem 4.9 is false as printed (explicit counterexample A = M = L = {0}, S = {s}); Lemma 4.4 has u∗u where it needs u∘u; O(L(σ)) is ill-typed for σ > 1.
+   - **Raghavan abstract and downstream:** the abstract states a weaker (log log N)^{−1} than Theorem 1.4's (log log N)^{−1/6}, and MOR cite the weaker form.
+   - **Kıral:** the Zenodo record and MD5 check out, the manuscript is AI-generated, and Remark 4.7 cites a missing repository.
+   - **Pollard–Codex:** its engine is the dyadic telescoping of O1.
+   - **BLS:** the "infinitely many n" restriction comes from Lemma 3.2.
+   - **LeanAPAP:** the integer theorem is still `sorry`, and the README has a 1/9 vs 1/12 tension.
+4. **Elementary theorems with proofs** (correct on my reading; may be folklore):
+   - O1 (sparse dyadic defects; log-density form);
+   - O1′ (uniform regular variation off a log-null set);
+   - N02 (a provable no-go for natural density within the elementary class, via the ramp countermodel);
+   - O3 and its unlock table (r₃ = o(r_k) for k ≥ 65);
+   - O6 (an adjacent ratio tends to 0 on upper density ≥ 1/62);
+   - O4 (step-bounded sandwich);
+   - P1 (Matuszewska indices both 1, uniformly);
+   - P2 (block-and-gap inequalities cap at log₃2).
+5. **Framings useful for a reconciler:**
+   - the consequence ladder L0–L6;
+   - the regular-variation gate H1 (necessary for every regularly varying answer);
+   - the "computability trap";
+   - the pre-asymptotic horizon N ≈ e^{1000};
+   - the arithmetical-hierarchy map of the rungs (with the errors noted in §5);
+   - a speculative dimension-budget map for 1/β₃;
+   - a reverse portal: an L4 answer to #142 would imply all-n Cameron–Erdős counting via Pollard–Codex.
+6. **Computational artefacts:**
+   - an independent exact solver cross-check against OEIS;
+   - the exact dyadic identity;
+   - exact Salem–Spencer log-periodic constants (1, 1.2915, limsup 1.549);
+   - Behrend parameter-sawtooth numerics (22 local maxima up to 10^{10});
+   - non-nesting of k = 3 extremisers (from the Codex data);
+   - the O4 sandwich checked on all 24 Codex δ certificates;
+   - numerics for the ramp countermodel;
+   - product and gapped inequality checks.
+7. **Operational knowledge:**
+   - openai/math patches fail on Windows with `core.autocrlf=true` (G76);
+   - Mathlib-scale builds in parallel exhaust shared memory (G75);
+   - the precise OpenAI comparator scope (`enable_nanoda: false`; only the reciprocal theorem is comparator-pinned).
 
 ---
 
 ## 5. Suspected errors, overclaims and stale information
 
-### 5.1 The Lean "vacuity" finding: what is proved, and would it compile?
+### 5.1 Findings (most consequential first)
 
-**What the corpus claims** (D:14, D:81, D:140, D:281–295):
-- the formal-conjectures statement becomes a tautology once its `sorry` answer is filled with `r k` ("we kernel-checked this");
-- the definitions are verbatim upstream copies;
-- the build used Lean v4.33.1 with local Mathlib;
-- five `#print axioms` lines show only standard axioms;
-- there is no `sorry` or `axiom`;
-- the tamper control fails as expected;
-- only one kernel was used.
+1. **The vacuity is overclaimed (C011, C047, C080, round-1 F1/F8, the seats file's FO01 "proof-checked hole").**
+   - The [K] label covers only `IsEquivalent.refl` on a local copy; no upstream object is touched (§3.7).
+   - The phenomenon is upstream's documented convention (AGENTS.md L39–41).
+   - The lane downgraded F1 in G68, but F8/G11 ("the site lists #142 as formalised for vacuous content") and the seats file were not updated.
+2. **The Π₁ independence statement is wrong (R028).** "Π₃/Σ₄ sentences can in principle be independent of ZFC, unlike the Π₁ explicit-constant bounds."
+   - Π₁ sentences can be ZFC-independent; Con(ZFC) is the standard example.
+   - What is true is that a *false* Π₁ sentence is refutable.
+3. **The "uncanny inversion" contradicts the lane's own table (R029).**
+   - It claims the Kıral, OpenAI and Pollard–Codex results "can be partly sanity-tested".
+   - But Kıral's Theorem 1.2 and OpenAI's Theorem 1.1 have existential constants (Σ₂), and Pollard–Codex is a density statement. The lane's own table marks both kinds as not finitely refutable.
+4. **The L3 classification is not sharp (R026).** The existence of a limit of a computable real sequence is Π₃ (Cauchy criterion), not Σ₄.
+5. **O5 overgeneralises (C073).**
+   - "Greedy or inductive constructions cannot be asymptotically optimal" is inferred from k = 3 data with m ≤ 20.
+   - In the same file, some optimal halves extend to the full optimum for k = 4 and 5.
+6. **The prize inversion is unsupported (C110, C016, G31).**
+   - The DB lists #142 at **$10000** and #3 at $5000.
+   - The "inversion" uses an unconfirmed "$1000 [Er97c]" figure.
+7. **The dimension-budget table is speculative and internally inconsistent (R013).**
+   - The Raghavan row's split (rank L⁵·log L, radius loss ~L) disagrees with the lane's own audit (final rank O(L⁵), log(1/radius) O(L log L)).
+   - The Kelley–Meka and Bloom–Sisask rows are "[R-derived]". It is labelled speculation, correctly.
+8. **Small misreports of the lane's own data:**
+   - E7 ranges (C133): the minimum of r₄/r₅ is 0.656 and of r₅/r₆ is 0.80, not 0.69 and 0.87.
+   - E4 (C053): k = 5 was checked only to 2^6.
+   - "46-item ledger" (C013, C120): there are 47 items.
+   - The E10 docstring points to "DOSSIER section 7" (X001); the proof is in §4.
+   - α_{1/2} ≈ 0.5639, not 0.562 (R009).
+9. **N02's "elementary class" omits the product (digit) inequality**, which r_k satisfies (round-3 P1 lemma).
+   - The round-3 synthesis (R011) combines N02 with P1 without checking that the ramp countermodel satisfies the product inequality.
+   - Heuristically it nearly does, so the combination is probably fine; it is unproved.
+10. **The erratum mixes errors with a non-error (R003).** It includes "abstract vs Thm 1.4 log log power" as an erratum point. The lane's own audit (S015) calls the two compatible: the abstract states a weaker, implied bound.
+11. **The stale MANIFEST (P001)** does not match the current `DOSSIER_ROUND3.md`, and it omits `round3_GITHUB_SUPPORT_REQUEST.txt`.
+12. **The LeanAPAP README "mismatch" is one-sided (S040).** The README itself says 1/12 in "The source" and 1/9 under "Content of this project". The inconsistency is inside the README as well as between the README and the Lean code.
+13. **Stale or weaker statements in round 1, superseded later (fine, but watch when reconciling):**
+    - Raghavan is given as (log log N)^{−1} (C029), but Theorem 1.4 is (log log N)^{−1/6} (G57).
+    - G39, G40 and G44 were closed in round 2.
+    - F5 was resolved as a conditional bridge in round 3.
+14. **Loose wording:**
+    - "#140-for-all-k" (C008): #140 is the k = 3 problem.
+    - "Elkin: extra (log N)^{1/4} factor" (C034).
+    - O'Bryant's log base is not stated (C036).
+    - Mapping a site handle to a real name (C012) is inference.
+15. **Extraordinary, unverified ecosystem claims (C106):** OpenAI's "Hadwiger counterexample" and "VP ≠ VNP", both labelled [C]. They should not propagate.
+16. **No hallucinated citations.** Every reference I could check exists: Raghavan, EHPS, MOR, Ergezer, Kıral, OEIS and the formal-conjectures issues. The Pollard–Codex and LeanAPAP captures exist locally.
 
-**Upstream facts (V1–V3).**
-- formal-conjectures `ErdosProblems/142.lean` at `b33be91` has:
-  - `noncomputable abbrev r := Set.IsAPOfLengthFree.maxCard` and `def erdos_142.answer (k : ℕ) : ℕ → ℝ := sorry`;
-  - `@[category research open, question value, AMS 11] theorem erdos_142 (k : ℕ) : (fun N => (r k N : ℝ)) ~[atTop] erdos_142.answer k`;
-  - `variants.lower (k : ℕ) (hk : 1 < k)`, stating o(N/log N);
-  - `variants.isTheta (k : ℕ)` and `variants.three`, each with its own `answer := sorry`;
-  - `-- TODO(firsching): at known upper bounds for small k`;
-  - toolchain `leanprover/lean4:v4.33.1`.
-- **CONTRIBUTING.md** (current main) says that for `@[question value]` problems the unknown is a `<theorem>.answer` definition declared with `sorry`. It says one can supply trivial answers that are not mathematically interesting, that proving the statement for a filled-in answer does not by itself mean the problem is solved, and that meaningfulness is outside the repository's scope.
-- **`AP/Basic.lean`** defines the same four objects with the same bodies (in namespace `Set`, written with dot notation). It already proves `Set.isAPOfLengthFree_zero`, `maxCard_zero : maxCard 0 N = N` and `maxCard_one : maxCard 1 N = N`.
+### 5.2 Primary-source verification log (10 checks, 2026-11-30)
 
-**What `Opus142Vacuity.lean` proves, if it compiles.** Everything lives in namespace `Opus142` and concerns *local copies* `IsAPOfLengthWith`, `IsAPOfLength`, `IsAPOfLengthFree`, `maxCard` and `r := maxCard`. Nothing from FormalConjectures is imported.
-
-1. `erdos_142_with_tautological_answer (k) : (fun N => (r k N : ℝ)) ~[atTop] (fun N => (r k N : ℝ))`, proved by `IsEquivalent.refl`. This is reflexivity of `~`: it holds for every function and uses nothing about `r`. It is exactly upstream `erdos_142 k` with `erdos_142.answer k` replaced by `fun N => (r k N : ℝ)`.
-2. `erdos_142_exists_answer (k) : ∃ f, (fun N => (r k N : ℝ)) ~[atTop] f`, with the function itself as witness.
-3. `erdos_142_isTheta_with_tautological_answer (k)`, by `Asymptotics.isTheta_refl`. `variants.three` is not stated separately; it is item 1 at k = 3.
-4. `isAPOfLengthFree_zero (s) : IsAPOfLengthFree s 0`. Its docstring calls it a "negative control", but it is a trivial positive lemma and duplicates an upstream one.
-5. Helpers:
-   - `free_mono`: AP-freeness passes to subsets;
-   - `maxCard_bdd`: sizes are at most N;
-   - `card_le_maxCard`;
-   - `free_shift`: translating a set of naturals, all greater than M, down by M preserves AP-freeness.
-6. `maxCard_add_le (k M N) : maxCard k (M+N) ≤ maxCard k M + maxCard k N` and `maxCard_two_mul_le (k M) : maxCard k (2*M) ≤ 2 * maxCard k M`. This is the only mathematically substantive content: subadditivity for every k, including the degenerate k = 0, 1, 2.
-
-**Not proved:**
-- anything about the upstream constant `Erdos142.erdos_142` itself (only a restatement of it);
-- the dyadic identity and O1–O5, which remain paper or data results;
-- any bridge to OpenAI.
-
-`TamperMustFail.lean` shows only that `IsEquivalent.refl` cannot close `N ~ 2N`. That checks the elaborator, not the definitions.
-
-**Is the vacuity a real finding?** Logically yes: any `@[question value]` statement of the form `f ~ answer` is closed by `answer := f`. But it is a known, documented property of how formal-conjectures encodes "find a formula" problems, which is why the problem carries `question value` and the project disclaims meaningfulness. The kernel check adds nothing beyond `IsEquivalent.refl`. So labelling it F1 "hole", F8/G11 "blindspot", and a "refutation" at statement level (§14 D) overstates it. The genuinely actionable formal points are F3, F4, F5/H4 and F6.
-
-**Would it compile as written? Static reading: probably yes; residual risk moderate to low.**
-- **Structure.** The header is a plain `/- … -/` comment before `import Mathlib`, which is allowed. The definitions are the upstream bodies with explicit application instead of dot notation, so they elaborate the same way. `variable {α} [AddCommMonoid α]` is included only in declarations that mention α.
-- **Known identifiers.** These are standard Mathlib names (from my knowledge or from 2026 docs): `Asymptotics.IsEquivalent.refl`, `Asymptotics.isTheta_refl`, `ENat.card_congr`, `Equiv.Set.image`, `add_left_injective`, `Finset.card_le_card`, `Finset.coe_image`, `Finset.coe_filter`, `Finset.coe_subset`, `Finset.filter_subset`, `Finset.mem_filter`, `Finset.mem_Icc`, `Finset.mem_image`, `Finset.card_image_of_injOn`, `le_csSup`, `csSup_le'`, `Nat.sub_add_cancel`, `Nat.add_right_comm`, `two_mul`, `zero_le_one`.
-- **Two names I did not recognise were checked (V4).** `Set.mem_ofPred_eq` is the rename of `Set.mem_setOf_eq` (the old name is deprecated since 2026-07-09). `Finset.card_filter_add_card_filter_not` is listed in 2026 Mathlib docs, though I did not see its signature. Both are consistent with a Mathlib newer than July 2026 under toolchain v4.33.1.
-- **Fragile steps that static reading cannot settle:**
-  - the exact goal after `simp only [Set.mem_image, Set.mem_ofPred_eq]` in `free_shift`: default simprocs could reshape the existentials before the `rintro ⟨_, ⟨n, hn, rfl⟩, rfl⟩` patterns run;
-  - whether `Finset.card_filter_add_card_filter_not (s := S) (fun x => x ≤ M)` matches the lemma's argument order;
-  - `simp only at hxy` makes progress only on an unreduced β-redex (normal after `intro` on `Set.InjOn`);
-  - `omega` must match the `Finset.filter` atoms of `hsplit`, `hA` and `hB` up to β-reduction and instances.
-- **Logs.** The recorded logs are consistent with success: five `#print axioms` lines giving `[propext, Classical.choice, Quot.sound]`, then `exit=0`; the tamper run ends `exit=1` with the expected `Type mismatch` at `TamperMustFail.lean:12:2`.
-- **Hygiene.** I found no `sorry`, `admit`, `native_decide` or `axiom` in proof code; the word "sorry" appears only in comments.
-- **Verdict.** Probably compiles, but I did not verify it, and it was run on a single kernel only, as the corpus itself says.
-
-### 5.2 Other suspected errors, overclaims and stale items
-
-| # | Item | Evidence | Severity |
+| # | Item checked | Source | Outcome |
 |---|---|---|---|
-| S1 | The vacuity is framed as the "biggest conceptual hole" and a "blindspot", and the [K] label suggests significance | §5.1; V1/V2: `@[question value]` plus CONTRIBUTING's explicit disclaimer | Overclaim (novelty and significance); the mathematics is correct |
-| S2 | "Verbatim" upstream definitions; F3 presented as a new observation | V3: same bodies but a different namespace and explicit application; upstream already proves `maxCard_zero`/`maxCard_one` = N and `isAPOfLengthFree_zero` | Minor precision issue |
-| S3 | O5's conclusion "greedy or inductive constructions cannot be asymptotically optimal" (and G25 "fail") | Rests on N ≤ 40. The same Codex data nest optimally at k = 3, m = 18 and 19, and at every k = 5 row (§3.2) | Overreach; flagged likely-wrong as stated |
-| S4 | G33 says it is unknown whether r_k(N)/N is eventually monotone along some explicit sequence | Subadditivity gives r(mN) ≤ m·r(N), so r_k(N)/N is non-increasing along N·2^j — the corpus's own "each factor ≥ 1" (O1, E4; e.g. r₃(2^j)/2^j = 1, 1, 3/4, 1/2, 1/2, 13/32, 5/16, 1/4) | Self-inconsistency; likely-wrong |
-| S5 | E8 "optimised Behrend" oscillation is used as evidence that r_k may oscillate (§6, G26) | At sampled points up to 10^6.5 (and again at 10^7.5) the optimum is m = 2, the Hamming slice C(d, d/2), which is smaller than the 2^d elements of the {0,1}-digit set (B(10³) = 20 vs 64 inside [0, 729)). B(N) is a step function, so a sawtooth and local maxima after smooth normalisation are automatic, and the ratio drifts 9.7 → 2.5. Neon4's audit flags the same issue | Interpretation error; the [N] label is honest |
-| S6 | Raghavan's bound given as (log log N)^−1 | V6: that is the abstract's form; v3 Theorem 1.4 says (log log N)^−1/6 | Minor staleness; the exponent 1/6 − o(1) is unaffected |
-| S7 | "Verified exactly for k = 3,4,5,6 up to 2^7" (O1/E4) | LR: J = 6 for k = 5, so 2^6. The telescoping identity holds for any positive sequence, so the "verification" is vacuous | Minor |
-| S8 | E7 ranges "r₄/r₅ ≈ 0.69–0.79; r₅/r₆ ≈ 0.87–0.95" | LR minima are 0.656 and 0.800; the quoted ranges are the every-20th samples | Minor misreport |
-| S9 | Counts and IDs: "46-item gap ledger" and IDs "G01 … G46" | The ledger has 47 items (G47 added) | Minor inconsistency |
-| S10 | Cross-reference: LAB:307 says the sandwich proof is in "DOSSIER section 7" | It is §4 (O4) | Minor |
-| S11 | §15 "Primary sources consulted (SHA-256 in MANIFEST.sha256)" | The manifest hashes only 21 local files; the erdosproblems pages, formal-conjectures files, OpenAI `Model.lean` (which defines the quoted bound) and the arXiv abstracts are not captured | Provenance overclaim |
-| S12 | §0 says the OpenAI Lean "already settles … `erdos_142.variants.lower`" | Their own F5/G06 say no bridge exists; teorth lists #3 as "open (Lean)" | Overstatement relative to their own audit |
-| S13 | The OpenAI comparator scope is not discussed | ErdosReciprocal.json certifies only `manuscriptReciprocalProgressionTheorem`. The (log log N)^(1+η) density theorem used for L1, L1′, F5 and H4 is a library theorem outside the comparator challenge; its definitions in `Model.lean` are not in the challenge module | Missed nuance (concern) |
-| S14 | "Salem–Spencer set (base-3 digits {0,1})" and "r(M) ≥ √M (Salem–Spencer)" | That specific set is Erdős–Turán (1936) / Szekeres (also the greedy sequence); Salem–Spencer (1942) is a different, larger construction. "Salem–Spencer set" is common shorthand for "3-AP-free set" | Attribution nit |
-| S15 | F2 "`variants.lower` misnamed (bug)" | The upstream docstring states exactly what is meant; this is a naming quibble | Overclassification |
-| S16 | "11 users … incl. several apparently AI-assisted accounts"; the "psycho/creepy" lens | Speculative characterisation of identifiable public users | Tone and privacy concern |
-| S17 | Docstring of `isAPOfLengthFree_zero` calls it a "negative control" | It proves a trivial positive fact | Mislabel |
-| S18 | "Codex `finite_range.py verify` passes" | No log or hash in the corpus | Unevidenced |
-| S19 | Possible staleness against later preprints | The sibling Neon4 corpus cites late-November 2026 preprints (Kıral; Pollard–Codex; Morris–Ortega–Rué) that this dossier does not mention. Not verified by me | Reconciler should check |
+| V1 | #142 status, prize and formalisation flag; #3 prize and status (C001, C007, C016, C110, C080) | `teorth/erdosproblems` `data/problems.yaml`. `erdosproblems.com/142` returned HTTP 403 | #142: prize "$10000", status "open", formalized "yes" (the DB's own "formal status" says "unformalized", an internal inconsistency in the DB). #3: "$5000", "open (Lean)", with a note that the Lean link is not human-reviewed. **This contradicts the prize-inversion angle**; everything else is consistent |
+| V2 | Raghavan bound and history (C029, S014) | arxiv.org/abs/2603.27045 | Confirmed: abstract with (log log N)^{−1}; v1 27 Mar, v2 1 May, v3 15 May 2026; no v4 |
+| V3 | EHPS (C035, C091) | arxiv.org/abs/2406.12290 | Confirmed: "first improvement upon … Behrend … beyond lower-order factors (… first quasipolynomial improvement)"; (cp)^n with c > 1/2 over F_p^n; it replaces arXiv:2401.12802 and arXiv:2401.16106 |
+| V4 | OEIS ranges and the computational frontier (C021, C103) | oeis.org/A003002 | Confirmed: b-file "n = 0..211" (Cariboni); first 60 terms equal the lab E1 values; the LINKS section cites Ergezer arXiv:2606.04016 |
+| V5 | Ergezer citation (C104) | arxiv.org/abs/2606.04016 | Exists: 31 May 2026, cs.LO, witness-split search at N = 212 (r₃(212) is 43 or 44). Not hallucinated |
+| V6 | Morris–Ortega–Rué (D005, S030–S033) | arxiv.org/abs/2607.17746 | Confirmed: v1 only (20 Jul 2026), 30 pages; the abstract matches Thms 1.3 and 1.4 as quoted |
+| V7 | Kıral preprint (S001–S004, S012) | zenodo.org/records/24643030 | Exists: 29 Nov 2026, CC-BY-4.0, one 464.3 kB PDF; the description matches. The record page carries no AI statement (the PDF does); the local MD5 matches |
+| V8 | Upstream issue filed by the lane (R004) | github.com/google-deepmind/formal-conjectures/issues/8740 | Exists, open, content as described (ratio variant, rename, bridge status, stale #8176 item), AI assistance disclosed; no maintainer reply yet |
+| V9 | `#8176` staleness (R016, G69) | …/formal-conjectures/issues/8176 | Exists, open (22 Nov 2026, label "misformalization"); item 1 is the missing-k `answer` problem. The local `142.lean` at `b33be91` already has `answer (k : ℕ)`, so item 1 is stale, as claimed |
+| V10 | Tautology is documented policy (C011, R017, G68) | formal-conjectures `AGENTS.md` (local clone at `b33be91`) | Confirmed verbatim at L39–41 |
 
-### 5.3 Verification log (10 items, primary sources)
+### 5.3 Static cross-checks (local, read-only; in addition to the 10)
 
-| V | Item checked | Source | Outcome |
-|---|---|---|---|
-| V1 | Upstream 142.lean statement form, guards, attributes, TODO; toolchain | raw.githubusercontent.com/google-deepmind/formal-conjectures/b33be91…/FormalConjectures/ErdosProblems/142.lean and `/lean-toolchain` | **Confirmed.** `erdos_142 (k : ℕ)` has no guard; `variants.lower` has `hk : 1 < k`; `isTheta` and `three` have separate `sorry` answers; the attribute includes `question value`; `TODO(firsching)` is present; toolchain is v4.33.1 |
-| V2 | Whether vacuity is documented upstream | formal-conjectures CONTRIBUTING.md (main) | **Confirmed documented.** Value questions use a `sorry` answer definition; trivial answers are acknowledged as possible; whether an answer is meaningful is out of scope. The README is silent |
-| V3 | "Verbatim" copied definitions | raw …/b33be91…/FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean | **Substantively identical bodies** (namespace and dot-notation changes only). Upstream already has `maxCard_zero`, `maxCard_one` and `isAPOfLengthFree_zero` |
-| V4 | Mathlib names `Set.mem_ofPred_eq` and `Finset.card_filter_add_card_filter_not` | Mathlib API docs mirror (florisvandoorn.com/carleson/docs: `Mathlib/Data/Set/Operations`, `Mathlib/Data/Finset/Card`) | **Both exist in 2026 Mathlib.** `Set.mem_setOf_eq` is deprecated in favour of `Set.mem_ofPred_eq` since 2026-07-09. The signature of the second was not seen |
-| V5 | erdosproblems.com/142 facts | erdosproblems.com/142 and /forum/thread/142, read through Exa and Parallel fetchers (direct fetch returned 403) | **Confirmed:** $10000 (Er81), $1000 (Er97c), the $5000 remark about #3; sources; remark that an asymptotic is far out of reach even for k = 3; thanks to Zach Hunter; 11 "currently working on"; "Formalised statement? Yes"; last edited 27 Nov 2026; 1 comment (jleng01, 09 Aug 2026); posting suspended |
-| V6 | Raghavan bound | arxiv.org/abs/2603.27045 | **Confirmed:** 1/6 exponent, v3 dated 15 May 2026. The abstract has (log log N)^−1; Theorem 1.4 states (log log N)^−1/6 |
-| V7 | EHPS claim | arxiv.org/abs/2406.12290 | **Confirmed:** first improvement of Behrend beyond lower-order factors ("first quasipolynomial improvement"); (cp)ⁿ with c > 1/2 over F_pⁿ |
-| V8 | Ergezer 2026 and the Cariboni frontier | arxiv.org/abs/2606.04016 | **Confirmed:** witness-split and window-cardinality refinement (dated 24 Aug 2026); Cariboni's b-file reaches N = 211 with r₃(211) = 43; r₃(212) ∈ {43, 44} is left open |
-| V9 | OpenAI Lean quantitative bound and toolchain | raw.githubusercontent.com/openai/math/3344da5…/lean/OAI/Combinatorics/Progressions/Model.lean and `/lean/lean-toolchain` | **Confirmed:** `QuantitativeDensityBound k` gives extremalNumber k N ≤ C·N·exp(−c (log log N)^(1+η)) for N ≥ 3 and k ≥ 3; `extremalNumber` is a sup over the powerset filter; `APFree = ¬HasAP` with d > 0; toolchain v4.34.1 |
-| V10 | Scale of the OpenAI "solutions" ecosystem | raw …/openai/math/3344da5…/README.md | **Partly confirmed:** 730 manuscripts in 375 families, produced by an unreleased internal model, about 42% of top-line results formalised; family 159 is this preprint. The named examples (Hadwiger, VP ≠ VNP) were not checked |
-
-Tool note: a Firecrawl scrape attempt failed because credits were exhausted. erdosproblems.com returned HTTP 403 to direct WebFetch, so Exa and Parallel extraction were used instead. No personal data was sent to any service.
+- The local `formal-conjectures` HEAD is `b33be91` with toolchain v4.33.1, matching the corpus.
+- `142.lean` matches the quoted statements, the F2/F3/F10 observations and the `answer (k)` signature.
+- The `AP/Basic.lean` definitions match the corpus's verbatim copies.
+- The pinned Mathlib has every lemma name used by the three Lean files (§3.7–3.8), plus `roth_lower_bound`, `roth_3ap_theorem_nat` and `rothNumberNat_isLittleO_id`. Its `AP/Three` directory contains only `Behrend.lean` and `Defs.lean`.
+- Against the local Raghavan v3 text: Thm 1.4 has (log log N)^{−1/6}; Thm 4.9 reads as quoted; Lemma 4.4 uses ∗ where ∘ is needed; L(α) = log(2/α) is defined only on (0, 1].
+- The local OpenAI text, Thm 1.1 (L147–158), matches C005.
 
 ---
 
-## 6. Their gaps, blindspots and open questions (faithful copy, deduplicated)
+## 6. Their gap / blindspot ledgers and open questions (faithful copy, deduplicated)
 
-**Gap ledger** (D:220–266; text as in the corpus, with dedup notes in brackets):
+Text is copied from the corpus. "Dedup" notes map duplicates; closures and reclassifications are the lane's own.
 
-- G01 (hole) "Asymptotic formula" undefined; tautology r ~ r (§3).
-- G02 (hole) formal-conjectures statement vacuous once answer := r [K] (F1). [= F1]
-- G03 (bug) `variants.lower` misnamed (F2). [= F2]
-- G04 (issue) no k ≥ 3 guard in `erdos_142` (F3). [= F3]
-- G05 (conflict) OpenAI vs upstream extremal function disagree at k ≤ 1 (F4). [= F4]
-- G06 (gap) no bridge closing `variants.lower` from OpenAI Lean (F5). [= F5, H4]
-- G07 (concern) OpenAI paper vs Lean fidelity mismatch (F6). [= F6]
-- G08 (concern) OpenAI Lean not independently multi-kernel replayed; nanoda disabled (F9). [= F9]
-- G09 (concern) OpenAI 198-page proof unrefereed; no independent expert check reported.
-- G10 (gap) ratio question r_k/r_{k+1} → 0 unformalized (F7). [= F7]
-- G11 (blindspot) site lists #142 as "formalised" (F8). [= F8]
-- G12 (problem) order of magnitude unknown for every k ≥ 3 (L5).
-- G13 (problem) existence of exponent β₃ unknown (L3). [= H2]
-- G14 (problem) gap 1/6 ≤ β₃ ≤ 1/2.
-- G15 (problem) no Kelley–Meka-type bound with explicit exponent for any k ≥ 4.
-- G16 (gap) ε_k in OpenAI theorem not explicit, so it is useless for O3-type comparisons.
-- G17 (problem) regular variation H1 open (O2). [= H1]
-- G18 (dilemma) whether periodic factors P(√log N) count as a "formula" (§3 item 5).
-- G19 (blindspot) possible negative answer (no asymptotic) rarely considered (Leng). [related to H5]
-- G20 (problem) r₃/r₄ → 0 blocked by the shape barrier (O3).
-- G21 (problem) r_k/r_{k+1} for non-power-of-two transitions needs constant-level precision (O3).
-- G22 (gap) EHPS constant for 4-AP-free sets vs 3-AP-free: is any 4-AP construction strictly better than r₃'s?
-- G23 (blindspot) small-N data are pre-asymptotic: doubling ratio 1.6 instead of 2 (E3, E9).
-- G24 (blindspot) computational horizon N ≈ e^{1000} needed to discriminate exponents (§6).
-- G25 (issue) extremizers do not nest (O5), so inductive constructions fail. [my flag: overreach, S3]
-- G26 (concern) Behrend-type optimization produces sawtooth oscillation (E8) and possibly in r_k itself. [my flag: artifact, S5]
-- G27 (gap) uniformity in k and the regime k = k(N) are unexplored.
-- G28 (gap) transfer [N] ↔ ℤ_N loses constants; no exact-constant transfer theorem.
-- G29 (blindspot) ergodic and compactness methods are structurally incapable of L4–L6.
-- G30 (problem) finite-field analogue also lacks an asymptotic (base unknown).
-- G31 (conflict) prize values $1000 / $5000 / $10000 inconsistent across sources.
-- G32 (issue) the sparse-defect theorem (O1) gives log density; natural density version not proved.
-- G33 (gap) is r_k(N)/N eventually monotone along some explicit sequence? (unknown; no data trend visible). [my flag: answered by their own subadditivity, S4]
-- G34 (gap) #201 (R₃/G₃ → 1) interacts with #142; no joint analysis exists.
-- G35 (gap) no Lean formalization of Kelley–Meka / Raghavan in Mathlib (LeanAPAP status not checked this session).
-- G36 (error) Lab note in the first draft cited 2^{1−α} ≈ 1.2920; corrected to 1.2915 (logged for transparency).
-- G37 (concern) the Codex certificate set changed during this session (24 rows: k=3 up to D=13); cross-agent files are moving targets.
-- G38 (gap) novelty search for O1–O5 not yet done (likely folklore).
-- G39 (concern) the EHPS exact constant was not verified from the PDF; secondary sources were garbled.
-- G40 (concern) the O'Bryant formula is verified via a secondary summary only, not the PDF.
-- G41 (gap) lower-bound analogue of Raghavan's iteration (any structural reason Behrend is optimal?) is wholly absent.
-- G42 (blindspot) no heuristic or probabilistic model predicts β₃; "Behrend is sharp" is folklore belief, not a conjecture with evidence.
-- G43 (issue) `erdos_142.variants.three` is redundant with `erdos_142 3`.
-- G44 (concern) our reading that Balogh–Liu–Sharifzadeh's "infinitely many n" reflects irregularity of r_k is unverified.
-- G45 (dilemma) multi-agent overlap: Astra / Fable / Neon / OpenCode may duplicate O1–O5; need claim IDs (§11).
-- G46 (blindspot) AI-generated "solutions" to #142 are likely; the vacuity of the Lean statement makes fake "formal proofs" trivial to produce.
-- G47 (error) First-draft O3 unlock table was shifted by one column (corrected before release; logged for transparency).
-- Not in the G-list: **F10** (gap) upstream `TODO(firsching)`: known small-k upper bounds not yet added.
+### 6.1 Round 1 (`DOSSIER.md` §10, plus F10 from §5)
 
-**Open questions and nodes** (D:202–212, D:82–83, D:124, D:275, D:298):
+| ID | Class | Finding (verbatim) | Dedup / later status |
+|---|---|---|---|
+| G01 | hole | "Asymptotic formula" undefined; tautology r ~ r (§3) | Reframed by G68 (convention) |
+| G02 | hole | formal-conjectures statement vacuous once answer := r **[K]** (F1) | = F1 = FO01; **reclassified by G68** to a documented convention |
+| G03 | bug | `variants.lower` misnamed (F2) | = F2; filed in #8740 |
+| G04 | issue | no k ≥ 3 guard in `erdos_142` (F3) | = F3 (also raised in #8176) |
+| G05 | conflict | OpenAI vs upstream extremal function disagree at k ≤ 1 (F4) | = F4 |
+| G06 | gap | no bridge closing `variants.lower` from OpenAI Lean (F5) | = F5; closed *conditionally* by the round-3 bridge, with G71 remaining |
+| G07 | concern | OpenAI paper vs Lean fidelity mismatch (F6) | = F6 |
+| G08 | concern | OpenAI Lean not independently multi-kernel replayed; nanoda disabled (F9) | = F9; see G71, G76 |
+| G09 | concern | OpenAI 198-page proof unrefereed; no independent expert check reported | — |
+| G10 | gap | ratio question r_k/r_{k+1} → 0 unformalized (F7) | = F7; filed in #8740 |
+| G11 | blindspot | site lists #142 as "formalised" (F8) | = F8; not retracted after G68 (see §5.1 item 1) |
+| G12 | problem | order of magnitude unknown for every k ≥ 3 (L5) | — |
+| G13 | problem | existence of exponent β₃ unknown (L3) | — |
+| G14 | problem | gap 1/6 ≤ β₃ ≤ 1/2 | — |
+| G15 | problem | no Kelley–Meka-type bound with explicit exponent for any k ≥ 4 | — |
+| G16 | gap | ε_k in OpenAI theorem not explicit, so it is useless for O3-type comparisons | — |
+| G17 | problem | regular variation H1 open (O2) | Sharpened by G48, G65, G72 |
+| G18 | dilemma | whether periodic factors P(√log N) count as a "formula" (§3 item 5) | — |
+| G19 | blindspot | possible negative answer (no asymptotic) rarely considered (Leng) | — |
+| G20 | problem | r₃/r₄ → 0 blocked by the shape barrier (O3) | — |
+| G21 | problem | r_k/r_{k+1} for non-power-of-two transitions needs constant-level precision (O3) | — |
+| G22 | gap | EHPS constant for 4-AP-free sets vs 3-AP-free: is any 4-AP construction strictly better than r₃'s? | — |
+| G23 | blindspot | small-N data are pre-asymptotic: doubling ratio 1.6 instead of 2 (E3, E9) | — |
+| G24 | blindspot | computational horizon N ≈ e^{1000} needed to discriminate exponents (§6) | — |
+| G25 | issue | extremizers do not nest (O5), so inductive constructions fail | Overgeneralised (§5.1 item 5) |
+| G26 | concern | Behrend-type optimization produces sawtooth oscillation (E8) and possibly in r_k itself | — |
+| G27 | gap | uniformity in k and the regime k = k(N) are unexplored | — |
+| G28 | gap | transfer [N] ↔ ℤ_N loses constants; no exact-constant transfer theorem | — |
+| G29 | blindspot | ergodic and compactness methods are structurally incapable of L4–L6 | — |
+| G30 | problem | finite-field analogue also lacks an asymptotic (base unknown) | — |
+| G31 | conflict | prize values $1000 / $5000 / $10000 inconsistent across sources | DB: #142 $10000, #3 $5000 (§5.2 V1) |
+| G32 | issue | the sparse-defect theorem (O1) gives log density; natural density version not proved | Answered negatively within the elementary class by N02 / G49 |
+| G33 | gap | is r_k(N)/N eventually monotone along some explicit sequence? (unknown; no data trend visible) | — |
+| G34 | gap | #201 (R₃/G₃ → 1) interacts with #142; no joint analysis exists | — |
+| G35 | gap | no Lean formalization of Kelley–Meka / Raghavan in Mathlib (LeanAPAP status not checked this session) | Checked in round 2: G61, R2-L01 |
+| G36 | error | Lab note in the first draft cited 2^{1−α} ≈ 1.2920; corrected to 1.2915 (logged for transparency) | Self-corrected |
+| G37 | concern | the Codex certificate set changed during this session (24 rows: k=3 up to D=13); cross-agent files are moving targets | Still 24 rows at my snapshot |
+| G38 | gap | novelty search for O1–O5 not yet done (likely folklore) | Partly done (D009) |
+| G39 | concern | the EHPS exact constant was not verified from the PDF; secondary sources were garbled | Closed in round 2 (FRONTIER) |
+| G40 | concern | the O'Bryant formula is verified via a secondary summary only, not the PDF | Closed in round 2 (FRONTIER) |
+| G41 | gap | lower-bound analogue of Raghavan's iteration (any structural reason Behrend is optimal?) is wholly absent | Related: G66 |
+| G42 | blindspot | no heuristic or probabilistic model predicts β₃; "Behrend is sharp" is folklore belief, not a conjecture with evidence | Related: G66; "unclaimed" in round 2 |
+| G43 | issue | `erdos_142.variants.three` is redundant with `erdos_142 3` | — |
+| G44 | concern | our reading that Balogh–Liu–Sharifzadeh's "infinitely many n" reflects irregularity of r_k is unverified | Closed or confirmed in round 2 (R2-B01) |
+| G45 | dilemma | multi-agent overlap: Astra / Fable / Neon / OpenCode may duplicate O1–O5; need claim IDs (§11) | Confirmed in round 2 |
+| G46 | blindspot | AI-generated "solutions" to #142 are likely; the vacuity of the Lean statement makes fake "formal proofs" trivial to produce | Tempered by G68 (repo policy rejects tautological answers) |
+| G47 | error | First-draft O3 unlock table was shifted by one column (corrected before release; logged for transparency) | Self-corrected |
+| F10 | gap | Upstream `TODO(firsching)`: known small-k upper bounds not yet added | Confirmed at `142.lean` L68 |
 
-- **H1** — does r_k(2N)/r_k(N) → 2 (regular variation)? OPEN; necessary for every natural answer. Refutation route: show liminf r_k(2N)/r_k(N) < 2.
-- **H2** — does β₃ exist? OPEN. The current window is 1/6 ≤ β₃ ≤ 1/2.
-- **H5** — negative #142: is there a k for which r_k is not asymptotic to any Hardy-field (or exp-log) function? OPEN; a function class must be defined first.
-- **Erdős's ratio question** — does r_k/r_{k+1} → 0 for any k ≥ 3? Exponent comparison can reach it only at power-of-two transitions (it needs β₄ > 1/3 for 4 vs 5, or β₈ > 1/4 for 8 vs 9). r₃/r₄ needs constant-level control.
-- **Owed formal work:**
-  - H0′: the dyadic identity and O1 in Lean;
-  - H3: formalise r₃ = o(r₆₅), which needs Raghavan and O'Bryant in Lean;
-  - H4: the bridge from OpenAI's `QuantitativeDensityTheorem` to `variants.lower`;
-  - a sovereign zero-Mathlib port and a six-kernel replay "before any release".
-- **Owed verification:**
-  - novelty search for O1–O5 (G38);
-  - the EHPS and O'Bryant constants from the PDFs (G39, G40);
-  - LeanAPAP status (G35);
-  - the BLS reading (G44).
-- **Suggested lane split** (protocol data, not instructions):
-  - Astra: novelty search and PDF verification;
-  - Fable: the Lean bridge H4;
-  - Neon: the finite-field / cap-set portal and the #201 interaction;
-  - OpenCode: extend the Codex δ_k(D) certificates and push the O4 sandwich.
-- **Unresolved dilemma** — does a periodic factor P(√log N) count as a "formula", and who decides (G18)?
+### 6.2 Round 2 (`DOSSIER_ROUND2.md` §7 and §9.2)
+
+| ID | Class | Finding (verbatim) | Dedup |
+|---|---|---|---|
+| G48 | gap | Pointwise H1 (regular variation) is exactly O1′'s exceptional set; open | Refines G17 |
+| G49 | blindspot | Natural-density upgrades of any telescoping result are impossible from elementary properties (N02); prior notes did not separate log vs natural density | Answers G32 (negative, within the class) |
+| G50 | gap | No AP-specific superadditivity inequality is known; it is the missing ingredient for upgrading O1′ | Sharpened as G65 |
+| G51 | problem | O6's index j ∈ [3,64] is not identified; even its parity or power-of-two position is unknown | — |
+| G52 | concern | O6's conditional all-k extension depends on the unrefereed OpenAI ε_k (paper-only) | — |
+| G53 | issue | Upstream formal-conjectures has no non-vacuous variant; the Opus142Variants library is a candidate fix, not yet proposed upstream | Partly addressed by #8740 (ratio variant only) |
+| G54 | concern | All Lean here is single-kernel, Mathlib-based, Lean v4.33.1 (upstream toolchain), not the six-kernel zero-Mathlib v4.35.0 standard | Same as the round-1 §12 note |
+| G55 | dilemma | Seat bookkeeping: the merge protocol assigns prefix `F` to the Fable seat, shared by Fable 5.2 and Opus 5.5; this lane uses `FO` ids in `seats/opus-report.md` to avoid collisions | — |
+| G56 | gap | The O1′ framework applies verbatim to f_{k,D} (step-bounded) and to any subadditive N^{1−o(1)} extremal function; not yet cross-checked against SCALE_COMPARISON's proof for constant agreement | — |
+| G57 | conflict | Raghavan v3 abstract vs Theorem 1.4 log log powers (−1 vs −1/6); downstream papers cite the weaker one | = R2-R01 + R2-P07 |
+| G58 | bug | Raghavan v3 Theorem 4.9 false as printed (fixable); Lemma 4.4 u∗u/u∘u typo; ill-typed O(L(σ)) | = R2-R02 + R2-R03 + R2-R04 |
+| G59 | concern | Kıral's proof depends on unaudited Raghavan black boxes, including the very lemma family with the printed errors in G58 | ≈ R2-K02 |
+| G60 | issue | LeanAPAP README (1/9) vs Lean statement (1/12) mismatch; integer theorem still `sorry` | = R2-L02 (+ R2-L01) |
+| G61 | gap | No kernel-checked quasipolynomial upper bound on r₃ exists anywhere (Mathlib, LeanAPAP); the only kernel-checked all-k bound is OpenAI's (log log N)^{1+η} [C] | = R2-L01 |
+| G62 | derived-gap | #142 (L4 or stronger) ⟹ all-n Cameron–Erdős counting, via Pollard–Codex [C]: an unexplored reverse portal | = R2-P04 |
+| G63 | dilemma | Credit and priority among AI-generated 2026 manuscripts (Pollard–Codex, Kıral, OpenAI) and this lane's re-derivations: all unreviewed, all overlapping | — |
+
+### 6.3 Round 3 (`DOSSIER_ROUND3.md` §6, current)
+
+| ID | Class | Finding (verbatim) | Dedup |
+|---|---|---|---|
+| G64 | concern | Purged files may stay reachable on GitHub by old SHA until GitHub GC; full purge needs a Support request; any clone made before 23:51 PST still has them | The shared local clone still holds them through the reflog (my check) |
+| G65 | gap | H1 reduces to a fixed-ratio AP-specific superadditivity r(λN) ≥ (λ−o(1))r(N); block-and-gap inequalities provably cap at log₃2 (P2) | Sharpens G50 |
+| G66 | blindspot | The "Behrend is sharp" belief has no stated accounting argument; the dimension-budget identity (§3) is the first explicit form here, and it is speculation | Related: G41, G42 |
+| G67 | gap | Iterating Kıral's spectral split could lower 1/β below 6; untested | — |
+| G68 | error | Round-1 F1 was presented as a hole; upstream policy already declares tautological values non-solutions. Reclassified as a documented convention; the reports #5628 / #8176 predate ours | Reclassifies G01, G02, F1 |
+| G69 | issue | Upstream #8176 item 1 is stale (already fixed at b33be91) | Verified (V9) |
+| G70 | concern | The erratum was sent on the owner's standing instruction; its correctness rests on our reading of v3 (counterexample re-verified; the other points are typo-level) | See §5.1 item 10 |
+| G71 | gap | `variants.lower` closure is conditional on a trusted build of openai/math (Lean v4.34.1, huge library, `enable_nanoda: false`); no independent rebuild exists | Plus the toolchain mismatch (§3.8) |
+| G72 | gap | P1 gives indices = 1 only as λ → ∞; at fixed λ the pointwise window [r((λ+1)/2), λ] does not shrink; this is the exact quantitative form of the H1 gap | Refines G17, G48 |
+| G73 | blindspot | #142 for a fixed candidate f is a Π₃ sentence (not finitely refutable; independence from ZFC not excluded); no prior note recorded the arithmetical complexity of the rungs | See §5.1 items 2–4 for errors in the accompanying text |
+| G74 | issue | A GitHub Support request to purge cached old SHAs needs the owner's signed-in web session; text prepared in `opus-dossier/round3_GITHUB_SUPPORT_REQUEST.txt` (no API exists) | — |
+| G75 | concern | Shared-machine contention: two parallel Mathlib-scale builds exhausted the commit limit (free virtual 5.8 GB of 71 GB) while other lanes were running. LeanAPAP failed with allocation errors. Builds now run sequentially with LEAN_NUM_THREADS=6. Multi-agent resource governance is a blindspot of the swarm design | — |
+| G76 | issue | openai/math on Windows: the lakefile's compatibility patches fail under Git for Windows' system-wide `core.autocrlf=true` (CRLF-converted .patch files). The fix is repo-local `core.autocrlf=false` plus process-scoped GIT_CONFIG_*. Reproducibility of the OpenAI artifact is platform-sensitive | — |
+
+### 6.4 `round2/SOURCE_AUDIT.md` findings (verbatim, with dedup)
+
+| ID | Class | Finding (verbatim) | Dedup |
+|---|---|---|---|
+| R2-K01 | concern | Kıral Theorem 1.2 claims r₃(N) ≤ CN exp(−c(log N)^{1/6}) via an AI-generated proof that no human has verified | — |
+| R2-K02 | gap | New-step audit (Lemma 3.2, Prop 5.1 Step 4, §6) found no error; black-box inputs from Raghavan v3 (Lemma 4.5, A.7, A.8, BS Lemma 7) not audited | ≈ G59 |
+| R2-K03 | issue | Remark 4.7 cites "the published PDF supplied with this repository", but no repository is attached to the Zenodo record | Verified (V7) |
+| R2-K04 | blindspot | If correct, the k=3 window's lower end is unchanged (still 1/6 for log G₃/loglog N); only the loglog factor goes, so FRONTIER statements about exponents need no change, only the "up to loglog" wording | — |
+| R2-R01 | issue | Abstract states (log log N)^{−1}; Thm 1.4 states (log log N)^{−1/6}. Abstract is weaker and implied; downstream (MOR 2607.17746) cites the weaker form | = G57 |
+| R2-R02 | bug | Thm 4.9 (citing Schoen–Sisask Thm 5.1) as printed ("X ⊆ S", µ_X^{(k)}) admits a trivial counterexample; correct form is T ⊆ S with almost periods kT−kT | ⊂ G58 |
+| R2-R03 | error | Lemma 4.4 proof applies Lemma 4.3 (needs f̂ ≥ 0) to u∗u instead of u◦u | ⊂ G58 |
+| R2-R04 | issue | Notation O(L(σ)) with σ > 1 is ill-typed under L(x)=log(2/x); intended O(1+log σ) | ⊂ G58 |
+| R2-R05 | gap | No explicit exponent constant c; only the technical Bohr constant c = 1/(2¹³·100) is explicit | — |
+| R2-P01 | concern | Pollard–Codex claims log₂I_k(n) = (1+o(1))r_k(n) on a log-density-one set for every k ≥ 3, via AI-generated proof without independent review | — |
+| R2-P02 | gap | Container input (Campos–Samotij Thm A "cheap cover" form) and the uniform first stage from MOR Thm 5.4 proof not checked against sources | — |
+| R2-P03 | concern | MOR §7 report a natural obstacle for k=3 at r₃ = n exp(−√log n) (α = 1/2). Pollard's route avoids MOR's supersaturation hypothesis (9) by needing only α < 1 (polylog n/m ratio + two-stage containers). Not a contradiction, but the precise point where Pollard escapes the obstacle needs expert confirmation | — |
+| R2-P04 | gap | **Bridge to #142** [D]: if r_k(N) = N exp(−(c+o(1))(log N)^β) with β<1 (any #142-type asymptotic with regularly varying defect), then log ρ(n/(log n)^{20k}) − log ρ(n) → 0, so Pollard's stated sufficient condition holds and Cameron–Erdős would follow at **all** n. Conversely, the exceptional shells are exactly sparse jumps of the dyadic defect f(s) = G_k(2^s) | = G62 |
+| R2-P05 | blindspot | The density-one result uses only the Behrend–Rankin lower bound and subadditivity r(2N) ≤ 2r(N). It carries no information on the size of r_k, so it is not evidence for or against any #142 formula | — |
+| R2-P06 | issue | Author metadata mismatch: Diderot/PDF "Jordan Pollard and OpenAI Codex" vs linked .tex `\author{OpenAI Codex with collaborating AI agents}` | — |
+| R2-P07 | issue | MOR (July 2026) cite Raghavan's bound in the weaker abstract form (log log n)^{−1} | ⊂ G57 |
+| R2-B01 | hole | BLS's restriction to infinitely many n is caused by Lemma 3.2 (smoothness C·r(n)/n ≥ r(M(n))/M(n) along a sequence), proven by contradiction with Behrend | Closes G44 |
+| R2-B02 | gap | MOR Thm 1.4 removes the restriction for 2^{O(r_k)} (all n, k ≥ 3); sharp exponent still sequence-only (k ≥ 5), and Pollard–Codex's density-one extension is unreviewed | — |
+| R2-L01 | gap | No kernel-checked quasipolynomial upper bound on r₃(N) exists in LeanAPAP (integer `int` is `sorry`) or in the Mathlib dirs checked; Mathlib has only qualitative Roth and Behrend's N·exp(−4√log N) | = G61 |
+| R2-L02 | issue | LeanAPAP README promises exponent 1/9 for the integer case; the Lean statement targets 1/12 | = G60 (one-sided; §5.1 item 12) |
+| R2-L03 | blindspot | `ff` (finrank ≤ 2¹⁴⁸·𝓛(dens A)⁹) has no local `sorry`, but imports a file with 14 `sorry` dummy positivity lemmas; axiom status unknown without `#print axioms ff` | Build re-queued (ROUND3 §7) |
+
+### 6.5 "Unclaimed", "owed" and "could not verify" lists (verbatim, deduplicated)
+
+- **Unclaimed (ROUND2 §6):** "an AP-specific superadditivity inequality (G50), identifying O6's index, a heuristic model predicting β₃ (round-1 G42), and the reverse portal G62."
+- **Owed (DOSSIER §12):** "A sovereign zero-Mathlib port plus six-kernel replay is owed before any release." (See also G54 and "Single-kernel only: six-kernel replay was not done.")
+- **Owed (DOSSIER §4):** "a novelty search is still owed, see ledger G38."
+- **Could not fetch or verify (SOURCE_AUDIT §6):**
+  - "I did not check the theorem text of Campos–Samotij arXiv:2408.06617 Theorem A (abstract only), nor MOR's eq. (22) / Theorem 5.4 proof in detail. Both are inputs to Pollard–Codex."
+  - "I did not check the internal proofs of Raghavan Lemma 4.5, A.7 or A.8, of Bloom–Sisask Lemma 7, or of Schoen–Sisask Thm 5.1 (black boxes for both Raghavan and Kıral)."
+  - "I did not build LeanAPAP, so there is no `#print axioms` output."
+  - "I did not search the LeanAPAP blueprint PDF or the 'Paper' link on the homepage."
+  - "I did not check the arXiv date of Bloom–Sisask 2309.02353v1."
+- **Pending (ROUND3 §7):** the trusted build of openai/math `3344da59` (TRUSTED_BUILD_PLACEHOLDER), and the LeanAPAP `ff` axioms (APAP_PLACEHOLDER).
+
+### 6.6 Open questions, as posed by the corpus (deduplicated)
+
+1. H1: does r_k(2N)/r_k(N) → 2 (regular variation of index 1)? Equivalently, is there an AP-specific fixed-ratio superadditivity r(λN) ≥ (λ − o(1))r(N) (G17, G48, G50, G65, G72)?
+2. H2/L3: does β₃ exist, and where in [1/6, 1/2] does it lie (G13, G14)? Is there any heuristic model that predicts it (G42, G66)?
+3. Erdős's ratio question: does r_k/r_{k+1} → 0 for some named k ≥ 3? Which j ∈ [3, 64] is the O6 index (G51)? Can r₃/r₄ → 0 be reached at all, given the shape barrier (G20, G21)?
+4. H5: a precise negative form of #142 ("r_k is not asymptotic to any function in class 𝒞"); and is a periodic factor P(√log N) acceptable (G18, G19)?
+5. Kelley–Meka-type bounds with explicit exponents for k ≥ 4 (G15, G16).
+6. Natural-density versions of O1/O1′, using the AP structure beyond the elementary class (G32, G49).
+7. Is any 4-AP-free construction strictly better than the 3-AP ones (G22)? Eventual monotonicity of r_k(N)/N along an explicit sequence (G33)? The interaction with #201, R₃/G₃ → 1 (G34)? Uniformity in k, and the regime k = k(N) (G27)?
+8. Can Kıral's spectral split be iterated to lower 1/β₃ below 6 (G67)? Does Kıral survive expert review (R2-K01, R2-K02, G59)?
+9. Do Pollard–Codex's inputs hold (Campos–Samotij Thm A form; MOR Thm 5.4), and how does it escape MOR's k = 3 obstacle (R2-P02, R2-P03)?
+10. Formal: does openai/math's `manuscriptQuantitativeDensityTheorem` build sorry-free with standard axioms (G71, pending)? Does LeanAPAP `ff` depend on `sorryAx` (R2-L03, pending)? Will the ratio variant and the rename be accepted upstream (#8740)?
+11. Independence: could some rung (Π₃ or higher) be independent of ZFC (G73)?
 
 ---
 
 ## 7. Process and meta observations
 
-**Coordination protocol (described in the corpus, §11).**
-- Claim IDs `OPUS142-O1…O5`, `F1…F10`, `G01…G46` (actually G47).
-- A dedup rule: two claims are duplicates if they are equivalent after normalising definitions to k ≥ 2, [1,N], d > 0; keep the strongest label in the order K > X > P > L > C > R.
-- A red-flag checklist and a lane split naming the Astra, Fable, Neon and OpenCode lanes.
-- An R7 finding taxonomy (hole, bug, issue, conflict, gap, concern, blindspot, problem, dilemma, error), `REDUCTION_ONLY` tags and a "0/1 problems retired" counter.
-- References to the user's internal standards (six-kernel replay; a zero-Mathlib v4.35.0 standard).
+### Coordination protocol (described in the corpus; treated as data)
 
-These are treated here as descriptions of that lane's protocol.
+- **Evidence labels:** [K] [X] [N] [P] [L] [C] [R] [D].
+- **R7 classes:** hole, bug, issue, conflict, gap, concern, blindspot, dilemma, problem, error, derived-gap.
+- **Status lines:** "0/1 problems retired", "REDUCTION_ONLY — open parent problem remains OPEN".
+- **Claim IDs:** OPUS142-O/F/G; FO-prefixed ids in `seats/opus-report.md`, because the `F` prefix is shared by Fable 5.2 and Opus 5.5 (G55).
+- **Dedup rule:** keep the strongest evidence label.
+- **Red-flag list:** given for checking other agents' output.
+- **Lane map:**
+  - Codex: δ certificates and half-extension.
+  - MiniMax / OpenCode: cyclic caps.
+  - Neon 4: lattice gas, Lee–Yang, games.
+  - GLM: synthesis and FINDINGS.
+  - Astra, Grok: other seats, seen in the git log.
+- The lane reads, and depends on, other lanes' files (ATLAS, FRONTIER, FINDINGS, SCALE_COMPARISON, RESEARCH_ROUTES, the Codex certificates), and it re-ran Codex scripts.
 
-**Repository and publishing actions.**
-- The Opus lane wrote files only inside `opus-dossier/`; nothing in the corpus shows it running git.
-- About 33 minutes later a different agent committed the entire folder in `d93315d`, as part of the "joint fixed point atlas v0.1.0", under the user's handle. Three manifest/hardening commits followed (to 22:19:45). The `origin` remote is public GitHub.
-- The root `AGENTS.md` lists `opus-dossier/` as prior evidence that later agents must not overwrite, and `.gitattributes` marks `opus-dossier/sources/*` as documentation.
-- Tension: the dossier itself says a sovereign port and six-kernel replay are owed "before any release", yet it was released the same night.
+### Delegation
 
-**Privacy.**
-- The dossier header carries the user's real name, city and state, and ORCID, and these are now in a public repository. Whether that is intended is the user's decision.
-- Git metadata and the remote URL carry the user's handle.
-- The dossier characterises identifiable forum accounts as "apparently AI-assisted" and frames the community under a "psycho/creepy" lens. That is reputationally sensitive speculation.
-- A grep for tokens, keys, passwords and email addresses found nothing.
+- The source audit was done by an AI subagent; the bridge was drafted by an AI subagent and rebuilt by the lane.
+- Subagent output enters the dossier with the lane's labels, but SOURCE_AUDIT's single-reader checks ([D]) are not independent human verification.
+- The audit says so itself.
 
-**Licensing and safety.**
-- The full OpenAI preprint PDF, a 680 KB full-text extraction and OpenAI Lean files are redistributed publicly; I did not check the `openai/math` licence.
-- The OEIS b-files (OEIS content is CC BY-SA) carry no attribution header inside the files.
-- formal-conjectures code is copied with an Apache-2.0 attribution.
-- The lab script makes no network calls and writes only `lab_results.json`, but it reads another agent's folder.
+### Velocity and moving targets
 
-**Integrity practices.**
-- Good: evidence labels on every claim; self-logged corrections (G36, G47); a negative Lean control; a byte-identical re-run check; SHA-256 manifest; honest single-kernel caveat.
-- Weak:
-  - the inner manifest cannot be verified from a fresh clone;
-  - online sources were not captured;
-  - the Lean build environment was not pinned;
-  - an exit code was hand-appended to the logs;
-  - an unhashed external input is read (E10).
+- The whole corpus was produced in about 3 hours.
+- `DOSSIER_ROUND3.md` changed three times after the manifest was written, two of those during this read.
+- The manifest is stale.
+- Other agents committed to the same repo in parallel (`0bdf2c9`, `65ef245`, `830c244`).
+- Reconcilers should pin to file hashes (§1.1).
 
-**Timeline.** Sources were captured 21:21–21:23, data downloaded 21:26, the Codex re-run done 21:27:52, lab code and run finished 21:31–21:32, Lean runs 21:39–21:40, and the dossier and manifest written 21:41 (all UTC−8). The `accessed 2026-11-30 UTC` stamp in §15 is consistent with this.
+### Public-repo actions (consequential, done under the owner's blanket "do all recommendations")
 
----
+1. **A public git history rewrite** (`git filter-repo`) of a shared multi-agent repo, with a `--force-with-lease` push and a soft reset of the shared working copy while other lanes were active.
+   - The purged commits (for example the one adding the arXiv PDFs) are still present in the local object store through the reflog (`d29c37c`, `dbc8d68`, …; reachable from no ref).
+   - They can also persist in GitHub's cache and in other clones (G64).
+2. **An erratum e-mailed to a third-party author**, from the user's personal address and under the user's name. Its content is mostly correct (§5.1 item 10). It is irreversible.
+3. **An upstream GitHub issue (#8740)** filed from the user's account, with AI assistance disclosed. It is open and has no maintainer response yet.
+4. **A GitHub Support request prepared** for the owner to submit (G74).
+5. **Copyright:** the lane first committed third-party PDFs, including arXiv non-exclusive-licence files, to a public repo, then purged them and added `.gitignore`.
 
-## Appendix A. Cross-corpus notes for the reconciler
+### Privacy (identifiers are not reproduced here)
 
-- **Neon4 on E6.** Neon4 (`neon4-dossier/AUDIT_LEDGER_R7.md`, F05) says Opus E6 "asserts" that 1 and 1.2915 are "the two accumulation extremes". The Opus text says only that these are two distinct subsequential limits, and it reports a grid limsup of about 1.54 (D:155, LR E6). Neon4's exact value, sup = 2^(log₃ 2) ≈ 1.5486 at N = (3^(j+1)+1)/2, is correct (my derivation agrees). But the "error" charge misreads Opus; the only imprecision is the code comment "the two accumulation values" (LAB:213).
-- **Neon4 on E8.** Neon4's F10 (E8 dominated by the m = 2 Hamming slice) agrees with S5.
-- **Other lanes' descriptions of the vacuity file.**
-  - The root `FORMALIZATION.md` (another lane) reproduces the vacuity proof but says it "does not require Mathlib beyond the imported definitions". The file actually does `import Mathlib`.
-  - The root `SOURCES.md` row S38 tags the file "`3≤k`"; the file contains no such hypothesis.
-  - `seats/PROVENANCE.md` correctly says it is "checked by reading, not by a kernel run in this repo".
-- **Upstream guards.** Upstream has `hk : 1 < k` only on `variants.lower`, consistent with this corpus's F3 and F5. The root `FORMALIZATION.md` table, which proposes `3 ≤ k` fixes, is consistent with that.
-- **Canonical keys for alignment.** OPUS142-O3 corresponds to `STATUS|r_3=o(r_k), k≥65|paper-proof from literature`; OPUS142-F4 to `FORMAL|OpenAI Model.lean vs AP/Basic.lean|extremalNumber vs maxCard|k∈{0,1} conflict`. Match other lanes' "vacuity" claims against C010/C055/C084, and their subadditivity claims against C059.
+- `DOSSIER.md` L3 has the user's full name, city and state, ORCID and lab handle, in a public, pushed file.
+- `DOSSIER_ROUND3.md` L10 has the user's e-mail address, a Gmail message ID, and a **third-party paper author's e-mail address**, in a public, pushed file.
+- `round3_GITHUB_SUPPORT_REQUEST.txt` names the user's account.
+- Commit metadata carries the user's e-mail.
+- SOURCE_AUDIT also copies a third party's ORCID from Zenodo metadata.
+- The user may intend the author-of-record line. Publishing a third party's e-mail address and the message ID is a privacy concern worth raising with the user.
+
+### Safety and governance
+
+- G75 reports resource contention on the shared machine: concurrent Mathlib-scale builds by several agents caused out-of-memory failures.
+- The lane is now running heavy builds (openai/math, LeanAPAP) on the shared machine. That is operationally risky for the other agents, and the lane itself calls it a "blindspot of the swarm design".
+- No credentials, keys or tokens appear in the corpus.
+
+### Epistemic hygiene (positive)
+
+- Labels are applied consistently.
+- Self-corrections are logged (G36, G47, G68).
+- Statements about AI provenance are explicit, both for the lane and for the external preprints (Kıral, Pollard–Codex, OpenAI).
+- The lane separates paper claims from Lean-verified claims (F6), which is exactly the failure mode it warns other agents about.
+
+### Tooling notes from this read
+
+- Firecrawl was out of credits; I used WebFetch.
+- `erdosproblems.com` returned HTTP 403 to automated fetches, so its page-level details (comments, "working on" counts, last-edit date, quoted remark) remain unverified.

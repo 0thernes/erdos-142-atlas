@@ -1,0 +1,1 @@
+{"tool":"plateau_gen.c","k":3,"D":18,"W":36,"p":8,"q":27,"vertices":7207773,"edges":10159163,"edges_via_predecessors":10159163,"max_rounds":1000,"rounds":1000,"converged":false,"h_zero_window":286,"h_min":286,"h_max":594,"h_dtype":"u16le","edge_violations_recheck":0,"positive_cycle":{"length":19,"ones":6,"weight":10,"word_file_suffix":".cycle.txt","word":"0110001101000000001"}}

@@ -227,6 +227,42 @@ The single mismatch row is the entire content of Proposition 5.
 
 This is an *independent* route to `r_k(N)`: the previously stored half-extension table was produced by a bespoke branch-and-bound with interval caps, whereas these values come from a general-purpose MIP solver with a different formulation and a different search.
 
+### 3.7 Table 6 - the Roth-escape dichotomy
+
+%%[program-audited]%%. The local function is not a rescaled copy of the global one, and the divergence is now measurable.
+
+Let %%cap_3(Z_p)%% be the **Roth function**: the largest subset of the cyclic group %%Z_p%% containing no 3-term progression at all. Call a cutoff %%D%% **Roth-escaping** when %%alpha_{3,D}%% strictly exceeds every density attainable by a fully 3-term-progression-free residue set at any period %%p >= D+1%%. An escaping extremizer is locally 3-AP-free but not globally: it exploits the restriction to *small* differences rather than evading progressions altogether.
+
+Two structural facts make the comparison computable.
+
+- **(F1)** If %%D >= floor((p-1)/2)%% then forbidding differences %%{1..D}%% inside %%Z_p%% forbids every 3-term progression family of %%Z_p%%, so %%cap_D(Z_p) = cap_3(Z_p)%%. For **even** %%p%% the degenerate difference %%d = p/2%% must be included: it forbids %%x_r = x_{r+p/2} = 1%%. Omitting it over-counts the cap - it reported %%cap_3(Z_14) = 6%% where the truth is %%4%%.
+- **(F2)** Hence %%alpha_{3,D} = max_{p >= D+1} cap_D(Z_p) / p%%, and the %%p = D+1%% term is exactly %%cap_3(Z_{D+1})/(D+1)%%.
+
+| D | alpha_{3,D} | witness period | first progression difference in the witness | best fully-free density at period >= D+1 | verdict |
+|---|---|---|---|---|---|
+| 1 | 2/3 | 3 | 3 | 2/3 (p=3) | Roth-attained |
+| 2 | 2/3 | 3 | 3 | 2/3 (p=3) | Roth-attained |
+| 3 | 1/2 | 4 | 4 | 1/2 (p=4) | Roth-attained |
+| 4 - 8 | 4/9 | 9 | 9 | 4/9 (p=9) | Roth-attained |
+| 9 | 2/5 | 10 | 10 | 2/5 (p=10) | Roth-attained |
+| 10 | 4/11 | 11 | 11 | 4/11 (p=11) | Roth-attained |
+| 11 | 1/3 | 12 | 12 | 1/3 (p=12) | Roth-attained |
+| **12** | **56/177** | **177** | **13** | **6/19 (p=19)** | **ROTH-ESCAPING** |
+| 13 | 6/19 | 19 | 19 | 6/19 (p=19) | Roth-attained |
+| 14 - 16 | 6/19 | 19 | 19 | 6/19 (p=19) | Roth-attained |
+
+**D = 12 is the unique Roth-escaping cutoff in 1 <= D <= 16**, and it escapes by exactly the margin that Proposition 5 measured:
+
+    56/177 - 6/19 = 2/3363.
+
+Its certified extremizer has **56** residues in %%Z_177%% and **contains** a 3-term progression of common difference **13**; the best fully progression-free density at any period %%p >= 13%% is %%cap_3(Z_19)/19 = 6/19%%. Every other cutoff is Roth-attained: its extremizer is a genuine progression-free set (its first progression difference equals its period) and its density is exactly %%cap_3(Z_p)/p%% at the optimal period.
+
+**Interpretation.** At %%D = 12%% the local problem leaves the Roth regime. The extremal set has 56 elements in %%Z_177%% where a progression-free set has at most %%cap_3(Z_177)%% - and the two are qualitatively different objects, not merely different sizes. This is the sharpest available evidence that %%alpha_{k,D}%% is a *shadow* of %%r_k(N)%% and not a rescaled copy: the larger the cutoff, the more the local optimum exploits the restriction instead of Roth-type avoidance. It also explains why Proposition 5 and this comparison fail **at the same cutoff and by the same margin** - both are limited by the same best fully progression-free set at %%Z_19%%, and %%Z_19%% is not visible to a period-<=40 search of the *exact* optimum.
+
+**Methodological corollary (what a bounded-period sweep can and cannot do).** A periodic witness of density `c/p` proves only that `alpha_{k,D} >= c/p`. A bounded-period sweep is therefore a **lower-bound device**: for a cutoff whose exact value is already certified, widening the sweep cannot raise the recorded optimum, because no witness can exceed the certified maximum. The only datum a wider sweep can add for such a cutoff is a *different* witness of the same density. Widening the sweep is informative only for cutoffs whose exact value is unknown - and there the exact route is the one that stops first, because the constraint graph grows by roughly a factor of two per unit of `D` (7 316 300 states at `(k,D) = (5,6)`, 1 794 256 at `(3,16)`). This is the honest reason the sweep in Proposition 5 was not pushed past period 60: for every cutoff in `1 <= D <= 16` the exact value is known, so the extension is mathematically incapable of changing the answer. The probe therefore records the **minimal realising period** of each certified extremizer instead - `3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19` for `D = 1..16` - which is the datum that actually characterises the cutoff.
+
+**Limit.** The comparison is exact for periods %%p <= 60%% (and for %%p = 177%% where the solver resolves it). Periods beyond that are **not** closed here. Roth's theorem makes %%cap_3(Z_p)/p -> 0%%, but with an ineffective threshold, so no claim is made about the tail. A reviewer with a sharper explicit Roth-type bound could close the tail or show that it cannot be closed this way.
+
 ---
 
 ## 4. Verification architecture: why these numbers are not self-certified
@@ -361,6 +397,7 @@ Classified strictly into the repository's ten classes: `bug`, `error`, `issue`, 
 ### 9.1 bug
 
 - **B1.** *Boolean-mask out= view silently discards updates* (`[program-audited]`). In NumPy, `arr[mask]` under boolean indexing returns a **copy**, so `np.maximum(a[mask], b[mask], out=a[mask])` writes into a temporary and loses the result. This bit the tropical iteration used here and produced a silent `alpha = 0` for all 24 test cases rather than an error. It is recorded because it is a *silent* failure mode in exactly the kind of vectorised max-plus code this subject generates, and because an independent certificate check catches it - which is the argument for keeping certificate checks independent.
+- **B3.** *The degenerate half-period constraint in the cyclic Roth function* (%%[program-audited]%%). When computing %%cap_3(Z_p)%% by forbidding the difference families %%d = 1..floor((p-1)/2)%%, the degenerate difference %%d = p/2%% for **even** %%p%% is omitted. In the integer semantics that difference is not degenerate: an arithmetic progression of common difference %%p/2%% is the genuine progression %%x, x+p/2, x+p%%, whose residues are %%r, r+p/2, r%%, so the constraint %%x_r + x_{r+p/2} + x_r <= 2%% forbids %%x_r = x_{r+p/2} = 1%%. The omission over-counted the cap - it reported %%cap_3(Z_14) = 6%% where the truth is %%4%%, and %%cap_3(Z_18) = 8%% where the truth is %%5%% - and would have manufactured a spurious "Roth escape" at every cutoff. It was caught by cross-checking the caps against the certified %%alpha_{3,D}%% values, since a cap larger than the certified optimum is impossible. The fix is recorded in the probe, and the corrected caps are what Table 6 uses. Note that the earlier bounded-difference computations were **not** affected: they forbid actual integer differences %%1..D%%, which include %%p/2%% whenever it is at most %%D%%.
 - **B2.** *Weight-scale omission in the potential recursion* (`[program-audited]`). The potential must accumulate `q * bit(v) - p` per edge, while the cycle-mean iteration accumulates `bit(v)`. Using the same helper for both produces a potential satisfying no valid inequality, and the resulting certificate passes a naive self-check while certifying nothing. Caught by requiring the extracted witness to have density exactly `p/q`.
 
 ### 9.2 error

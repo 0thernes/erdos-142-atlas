@@ -1,0 +1,20 @@
+local_id,query_or_target,where_searched,date_pt,result,implication,cluster
+XG1-N-001,"R(3,k)","our notes 00-24, C1, C2, 90, 91 and all V_*.md ledgers (regex)",2026-11-30,0 hits,no dossier evidence for B035; settled by a primary check (arXiv:2510.19718),adjacent-fields
+XG1-N-002,distinct distances | Guth-Katz,same corpus,2026-11-30,0 hits,B037/B037R stay unverifiable for us,adjacent-fields
+XG1-N-003,Pollard 1974 | popular sums,same corpus,2026-11-30,0 hits,S30 checked via Crossref instead,sources
+XG1-N-004,"7/17, 8/17, 3/17 (Kalai poll)",same corpus,2026-11-30,no relevant hit (one unrelated C2 table cell),S34 checked on Kalai's page,sources
+XG1-N-005,Wang-Zahl | 2502.17655,same corpus,2026-11-30,0 hits,B040 settled by a primary check,adjacent-fields
+XG1-N-006,Yi-Gill | 2610.40694 | lonely runner,same corpus,2026-11-30,0 hits,Astra's sparse-difference results are new to us,D-flow
+XG1-N-007,2510.19718 | Hefty,same corpus,2026-11-30,0 hits,"R(3,k) lower constant 1/2 was new to us",adjacent-fields
+XG1-N-008,Mazzanti | Kalmar | arithmetic term,"same corpus, plus GLM ATLAS, FORMALIZATION, HYPOTHESES, seats/, lab/sparse_formal/, lean/Erdos142Patched.lean",2026-11-30,0 hits (note 10 only discusses 'elementary functions' informally),no team considered that an arithmetic grammar can express r_k itself,formal
+XG1-N-009,A051013,"GLM ATLAS, README, CROSS_MODEL, SOURCES, BOUND_ZOO, FINDINGS, AGENTS, HYPOTHESES",2026-11-30,0 hits,GLM's I_3 data and identity are uncited OEIS data,counting
+XG1-N-010,note 27 (cited by resolution C16),research_notes folder listing,2026-11-30 (~03:20 PT),not present,C16's independent check could not be read; B052 adopted provisionally,D-flow
+XG1-N-011,strings '8/17' and '3/17',Kalai 2009 post and comments,2026-11-30,"not on the page (counts appear only as '7 out of 17', '8 people', '3 even voted')",S34 fractions are GLM's normalization,sources
+XG1-N-012,separate licence statement for OEIS b-files,OEIS End-User License Agreement page,2026-11-30,none found,treat b-files as CC BY-SA 4.0 OEIS content (inference),sources
+XG1-N-013,Wiley landing page for doi:10.1112/jlms/s2-8.3.460,WebFetch,2026-11-30,HTTP 403 (tool failure),Crossref API used instead,sources
+XG1-N-014,Gowers vdW bound via Parallel web_search,Parallel MCP,2026-11-30,free-tier rate limit (tool failure),Tavily search used instead,sources
+XG1-N-015,erdosproblems.com pages S01-S04,not fetched by design (workflow rule on AI crawlers),2026-11-30,not fetched,"statuses rest on notes 01, V_sources, V_formal-ai and the teorth YAML",status-db
+XG1-N-016,local copy of OpenAI Model.lean (B014 source 'lean/OAI/.../Model.lean'),project lean/ folder,2026-11-30,"absent (only Erdos142Patched.lean, VerifyAxioms.lean)",the path refers to openai/math,sources
+XG1-N-017,b33be91 on upstream formal-conjectures main,GitHub API compare main...b33be91,2026-11-30,"not on main: diverged, ahead 2, behind 52",the pin is a non-upstream commit,formal
+XG1-N-018,"corrections of E2, E3, E5, E12, E14 in current GLM files","ATLAS.md, CROSS_MODEL.md, MYTHS.md, PROGRAMS.md (grep)",2026-11-30,none: all five statements still present,the errors remain open on the GLM side,provenance
+XG1-N-019,correction of the Hunter staircase attribution (E8),"BOUND_ZOO.csv, SOURCES.md (current)",2026-11-30,"none: B015 and S16 unchanged, no correction row",E8 stays open as an issue (downgraded after V_k4plus V19),kge4-ratio

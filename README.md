@@ -60,6 +60,10 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 | `ZONES.csv` | 20 zones × 4 lenses = 80 views, with yield and key findings. |
 | `PORTALS.csv` | 60 adjacent domains, distance, type, risk, first experiment. |
 | `CROSS_MODEL.md` | the cross-model register: sibling dossiers dedupe-statused; the state-space identity. |
+| `white-paper/` | the multi-format pack: `.md .html .pdf .txt .csv .json .xml .xsd .yaml .xlsx` + `INDEX.md` + `MANIFEST.sha256`. |
+| `AUDIT_INVENTORY.csv` | every file: bytes, lines, chars, SHA-256, tracked flag, TODO/sorry counts. |
+| `AUDIT_REVIEW.md` | the audit: folder statistics, duplicate groups, largest files, findings. |
+| `AUDIT_DOC_MAP.md` | every Markdown/text document with its title line. |
 | `HYPOTHESES.md` | T1–T5, O-C1, D1/D2, the entropy and saturation conjectures, the no-limit hypothesis. |
 | `PROGRAMS.md` | 15 research programs with first experiments, success/failure, cost, VOI. |
 | `FORMALIZATION.md` | The Lean audit: the vacuity proof, the `3 ≤ k` bug, the `answer` hole, the #3 status conflict. |

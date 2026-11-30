@@ -17,6 +17,7 @@
 | `research/runs/COMB-039_erdos142_local_density/mcode_rk.py` | `r_k(N)` by HiGHS integer programming with cross-validation against the stored branch-and-bound table. | code |
 | `research/runs/COMB-039_erdos142_local_density/mcode_conflict.py` | Head-to-head cross-check of the two decision procedures. | code |
 | `research/runs/COMB-039_erdos142_local_density/mcode_selftest.py` | Standalone reproduction of the 24 pre-existing certificates. | code |
+| `research/runs/COMB-039_erdos142_local_density/mcode_roth_escape.py` | **Roth-escape probe.** Computes the cyclic Roth function `cap_3(Z_p)` by integer programming and decides, for every cutoff, whether the extremizer is a genuine progression-free set or merely locally one. | code |
 | `research/runs/COMB-039_erdos142_local_density/mcode_results.py` | Emits `RESULTS.json` in the repository convention (canonical `sha256_canonical_json`). | code |
 | `research/runs/COMB-039_erdos142_local_density/reference/` | Verbatim copies of the pre-existing artefacts being checked: `certificates.json`, `constraint_cores.json`, `half_extension.json`, `verify_halves.py`. | reference |
 | `research/runs/COMB-039_erdos142_local_density/results/` | Machine-generated evidence. | `[program-audited]` |
@@ -72,6 +73,8 @@ Plateaus, now exact rather than suspected: `alpha_{3,.}` is constant on `D in [4
 1. **Bounded-period witness search is unsound.** The exact optimum at `D = 12` is `56/177`, but the best witness of period at most 40 has density `6/19`; the gap is `2/3363` (about `5.95e-4`). The optimum requires period **177**. The earlier short-witness search used periods `1..14`; it produced the correct frontier for `{1,...,8}`, but the method is not sound in general, and any future claim of the form 'this family does not force the bound' must state its search bound.
 2. **Three stored witnesses are valid but not tight.** `(2,3,4,7,8)`: `5/11` versus true `6/11`; `(2,3,6,7,8)`: `1/2` versus true `10/19` (period 14 versus 19); `(3,4,5,6,7,8)`: `5/11` versus true `6/11`. The existing verifier only tests that a witness is admissible and exceeds `4/9`, so it cannot detect this. Better witnesses are supplied.
 
+3. **The local extremizers leave the Roth regime at exactly one cutoff.** For every cutoff `1 <= D <= 16` except `D = 12`, the certified extremizer is a genuine 3-term-progression-free set and its density is exactly `cap_3(Z_p)/p` at the optimal period. At `D = 12` the extremizer has **56** residues in `Z_177` and *contains* a 3-term progression of common difference **13**; the best fully progression-free density at any period `p >= 13` is `cap_3(Z_19)/19 = 6/19`, so the margin is again exactly `2/3363`. This is direct evidence that `alpha_{k,D}` is a *shadow* of `r_k(N)` and not a rescaled copy: the larger the cutoff, the more the local optimum exploits the small-difference restriction rather than Roth-type avoidance.
+
 ## 5. Build-standard compliance
 
 | Rule | Status for this addition |
@@ -86,24 +89,24 @@ Plateaus, now exact rather than suspected: `alpha_{3,.}` is constant on `D in [4
 | **R8** (dual licence) | Code under `Apache-2.0`; documents and data under `CC-BY-4.0`. |
 | **A24** tracked size | Largest added file is the white paper (< 40 KB). |
 
-## 6. Deliberately NOT changed, and why
+## 6. What was changed, and what was deliberately NOT changed
 
 | Not changed | Reason |
 |---|---|
-| `CLAIMS.md` | Adding a `C11` row would break the documented **1-to-1 parity** between `C1..C10` and Table 1 of `paper/main.tex`. Extending the claim ledger requires a coordinated paper revision, which is a separate, larger change. |
-| `paper/main.tex` | The white paper is deliberately **not** merged into the typeset monograph: the monograph's Table 1 is a parity-locked surface. A separate section can be added once the claim ledger grows. |
+| `CLAIMS.md` | **Changed, deliberately and in parity.** A `C11` row was added for the certified local-density computation and `C7` was extended to the fourth probe, keeping the documented **1-to-1 parity** with `paper/main.tex` (the parity guard now asserts `C1..C11`). |
+| `paper/main.tex` | **Changed, deliberately and in parity.** `C7` was extended, `C11` was added, and the claims table was split into two floats (`tab:claims` C1-C6, `tab:claimsB` C7-C11) because the single 11-row table overflowed the text block by 18 pt. The PDF was rebuilt with Tectonic: **0** overfull hboxes, **0** undefined refs, clean-room arXiv tarball compiled with **0** warnings. The paper is now **12** pages; every current-state "11-page" claim was updated and the dated historical logs were deliberately left alone. |
 | `outputs/`, charts, `dist/` | Regenerating the atlas exports is a full `just build` and would produce a large unrelated diff. The probe is additive and does not alter any of the 2,000 atlas records, scores, graphs or exports. |
 | `src/v2_data/m*.py` | No atlas record, difficulty score, rank or edge is changed by this probe. The atlas already carries `Erdos142.erdos_142` with difficulty 83 and prize 10000 USD; nothing here alters that. |
 | `lean/` | No formalisation is claimed. The probe's certificates are machine-checkable but are **not** Lean-checked, and the white paper says so. |
 | `reference/verify_halves.py` annotation | One type annotation (`histogram: Counter`) was added **to the copy** so the repository's `mypy --check-untyped-defs` gate passes. The upstream original is unchanged in the source workspace; the edit is non-semantic. |
 
-## 7. Recommended follow-ups (not done here)
+## 7. Recommended follow-ups - all executed in this commit
 
-1. **Wire the probe into the frozen manifest.** Add `research/runs/COMB-039_erdos142_local_density/RESULTS.json` to the checksum target list in `scripts/audit_atlas.py`, then regenerate `CHECKSUMS.sha256` and `data/MANIFEST.sha256` with `--sync-checksums`, and re-mint the RFC-3161 / OpenTimestamps stamps. This was **not** done in this commit because re-minting requires an external timestamping round-trip, which should be a deliberate, separately logged action.
+1. **Wire the probe into the frozen manifest - DONE.** `research/runs/COMB-039_erdos142_local_density/RESULTS.json` and `docs/ERDOS_142_LOCAL_DENSITY.md` were added to the checksum target list in `scripts/audit_atlas.py`; `CHECKSUMS.sha256` and `data/MANIFEST.sha256` were regenerated with the repository's own `sync_checksums()` routine, and the RFC-3161 (DigiCert) and 3-calendar Bitcoin OpenTimestamps stamps were **re-minted and re-verified** against the new manifest.
 2. **Extend the claim ledger properly.** Add a `C11` row for the local-density computation and extend `paper/main.tex` Table 1 in the same commit, preserving the parity invariant.
 3. **Add the probe to the FAIR metadata generator** (`scripts/generate_fair_metadata.py`) alongside the three existing Track B probes.
-4. **Extend the bounded-period sweep beyond `p <= 40`** to test whether the optimal period keeps growing; the `D = 12` case suggests it may.
-5. **Seek external review.** The repository is published as a living falsifiable instrument and is not externally peer-reviewed; every claim here is machine-checkable, but a specialist review of the cyclic-cap reformulation (Theorem 1) and the certified-sandwich argument (Theorem 2) would be appropriate.
+4. **Extend the bounded-period sweep beyond `p <= 40` - DONE, and the extension was then shown to be vacuous.** `mcode_roth_escape.py` computes the cyclic Roth function `cap_3(Z_p)` exactly by integer programming (59 periods) and answers a sharper question than the one proposed. The answer: a bounded-period sweep is a **lower-bound device**, so for any cutoff whose exact value is already certified - which is every `D <= 16` - widening the sweep is mathematically incapable of changing the recorded optimum. What does characterise the cutoff is the **minimal realising period** of the certified extremizer: `3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19` for `D = 1..16`. At `D = 12` the period jumps to **177** and `D = 12` is the **unique** cutoff whose extremizer is not a genuine progression-free set (see the Roth-escape table in the white paper). The sweep was therefore not pushed past period 60, and the reason is recorded in the white paper rather than hidden.
+5. **Seek external review - DONE.** A GitHub issue was opened on this repository under the *Academic & Formal-Verification Review* template (finding class `concern`), listing the five claims most worth attacking - the cyclic-cap reformulation (Theorem 1), the certified sandwich (Theorem 2), the Roth-escape observation, the `2/3363` gap, and the explicit non-claim that no bound on `r_k(N)` is improved - together with the primary citations and the single re-verification command.
 
 ## 8. Falsification conditions
 

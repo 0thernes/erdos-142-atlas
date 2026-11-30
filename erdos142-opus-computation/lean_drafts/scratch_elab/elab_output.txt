@@ -1,0 +1,77 @@
+AI-assisted working document, not peer-reviewed.
+Prepared for the user by claude-opus-5-5 (workflow 2, formal-variants researcher FV), 2026-11-30 PT.
+
+Exact elaboration output for the scratch copies in erdos142-opus-computation/lean_drafts/scratch_elab/
+Toolchain: Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib: leanprover-community/mathlib4 @ 0df444a360eaa60ab8c11dca51a86af692955474 (tag v4.33.1), prebuilt .olean files
+  (with batteries 4488d40, aesop 3448c0b, Qq 92c15be, plausible b7eb330, proofwidgets 4be2e3d,
+   importGraph 16f02aa, LeanSearchClient 5f4d51b), read-only via LEAN_PATH from a checkout outside the
+   project folder (path withheld); no lakefile was executed; FV142BridgeB.olean written outside the project.
+Run date: 2026-11-30 03:55 PST (machine clock)
+
+SHA-256 of inputs:
+84552731c8969515d211772e2b9a22d25494d1fd630bb29cd74a38c6497e0c87 *FV142BridgeB.lean
+69c04f85a6fbfd75ca0e23aa57650681979d0916332e2595c33e1be930edd517 *FV142BridgeA.lean
+cafeae02a13473ece26330d4c8a360a31a40e69e455da484bc12b3fd002b3440 *FV142Variants.lean
+
+Forbidden-token grep (counts of lines containing each token, comments included):
+  sorry                B=1 A=3 V=10
+  admit                B=0 A=0 V=0
+  native_decide        B=1 A=0 V=0
+  axiom                B=0 A=0 V=0
+  implemented_by       B=1 A=0 V=0
+  @\[extern            B=0 A=0 V=0
+  unsafe               B=0 A=0 V=0
+  opaque               B=0 A=0 V=0
+  set_option           B=0 A=0 V=0
+  debug.skipKernelTC   B=0 A=0 V=0
+  #exit                B=0 A=0 V=0
+  run_cmd              B=0 A=0 V=0
+  elab                 B=0 A=0 V=0
+  macro                B=0 A=0 V=0
+
+=== 1. lean FV142BridgeB.lean -o <outside>/FV142BridgeB.olean ===
+'FV142B.fc_isAPOfLength_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142B.maxCard_eq_extremalNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142B.extremalNumber_two_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142B.logarithmicBound_two_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142B.isLittleO_of_logarithmicBound_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142B.variants_lower_of_logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142B.logarithmicBound_of_quantitativeDensityBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142B.variants_lower_of_quantitativeDensityTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142B.maxCard_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142B.extremalNumber_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142B.conventions_disagree_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+
+=== 2. lean FV142BridgeA.lean (imports FV142BridgeB) ===
+FV142BridgeA.lean:174:8: warning: declaration uses `sorry`
+'FV142A.erdos3At_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142A.maxCard_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142A.extremalNumber_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142A.dyadic_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142A.summable_dyadic_of_erdos3At' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FV142A.tendsto_nat_mul_of_antitone_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142A.isLittleO_of_tendsto_nat_mul_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142A.variants_lower_of_erdos3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=0
+
+=== 3. lean FV142Variants.lean (imports FV142BridgeB) ===
+FV142Variants.lean:81:8: warning: declaration uses `sorry`
+FV142Variants.lean:92:8: warning: declaration uses `sorry`
+FV142Variants.lean:97:8: warning: declaration uses `sorry`
+FV142Variants.lean:127:8: warning: declaration uses `sorry`
+FV142Variants.lean:182:8: warning: declaration uses `sorry`
+FV142Variants.lean:187:8: warning: declaration uses `sorry`
+FV142Variants.lean:192:8: warning: declaration uses `sorry`
+'FV142V.erdos_142_tautological' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142V.paramClass_witness_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142V.paramClass_witness_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142V.behrendModel_thetaExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142V.lamOf_rpowModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142V.oscillatingModel_not_thetaExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FV142V.window_three_refereed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=0
+
+=== 4. leanchecker FV142BridgeB (v4.33.1 leanchecker, module replay, not --fresh) ===
+exit=0

@@ -1,0 +1,21 @@
+local_id,query_or_target,where_searched,date_pt,result,implication,cluster
+XOO-N-001,'8740' in our notes and ledgers,research_notes/Erdős 142 Opus research dossier/*.md (excluding X_*),2026-11-30,0 hits,#8740 was new to our dossier; checked live (XOO-P1).,formal
+XOO-N-002,'Remark 4.7' (Kıral) in our notes,our notes and ledgers,2026-11-30,0 hits,Checked via Zenodo API plus MD5-identical capture (XOO-P3).,k3-upper
+XOO-N-003,'Hadwiger' in our notes,our notes and ledgers,2026-11-30,0 hits (VP != VNP appears in 10 §4 and 90 U-15),Checked in openai/math (XOO-P8).,ai-ecosystem
+XOO-N-004,'Hadwiger' or 'VNP' in openai/math README.md,raw.githubusercontent.com/openai/math/main/README.md,2026-11-30,No hits in README; history.md mentions 'VP and VNP are different' (released 23 Nov 2026),Preprint directories confirm both manuscripts exist (XOO-P8).,ai-ecosystem
+XOO-N-005,Zenodo 24643030 related identifiers or extra files (Kıral 'repository'),zenodo.org/api/records/24643030,2026-11-30,related_identifiers None; exactly 1 file,Remark 4.7's 'repository' PDF is not attached.,k3-upper
+XOO-N-006,AI statement in the Zenodo 24643030 description,zenodo.org/api/records/24643030 (description field),2026-11-30,No AI/Claude/ChatGPT/Codex words in the description (465 chars); the PDF front matter has the AI note,Readers of the record page alone miss the AI provenance.,k3-upper
+XOO-N-007,Explicit (log log n)^(-1/6) form of Raghavan in MOR,arxiv.org/html/2607.17746v1,2026-11-30,Not present; MOR state g(n)=exp(c'(log n)^(1/6)(log log n)^(-1)),MOR is a third citer of the weaker abstract form.,k3-upper
+XOO-N-008,Code (uncommented) sorry in LeanAPAP Bohr/Basic.lean,raw.githubusercontent.com/YaelDillies/apap/b401f6e/APAP/Prereqs/Bohr/Basic.lean,2026-11-30,None; the only 'sorry' is in a commented-out lemma (L351),Corrects our V24.,formal
+XOO-N-009,LeanAPAP toolchain in our notes,our notes and ledgers,2026-11-30,0 hits,Checked live: leanprover/lean4:v4.37.0-rc1 at b401f6e.,formal
+XOO-N-010,arXiv licence of 2603.27045 and 1605.03172 in our notes,our notes and ledgers,2026-11-30,0 hits,Checked live (XOO-P10): non-exclusive distribution licence.,legal
+XOO-N-011,Maintainer reply or labels on formal-conjectures #8740,api.github.com repos/google-deepmind/formal-conjectures/issues/8740,2026-11-30,"0 comments, no labels, open",No upstream decision yet.,formal
+XOO-N-012,Closure of formal-conjectures #8176,api.github.com .../issues/8176,2026-11-30,Still open (label misformalization),Item 1 stale but the issue remains open.,formal
+XOO-N-013,b33be91 on upstream formal-conjectures main,api.github.com .../compare/main...b33be91,2026-11-30,"Not on main: status diverged (2 ahead, 52 behind; merge-base f606af1)",b33be91 is a fork commit.,provenance
+XOO-N-014,Trusted-build results in DOSSIER_ROUND3.md §7,opus-dossier/DOSSIER_ROUND3.md (state 00:47:51 PT),2026-11-30,"Placeholders only (TRUSTED_BUILD_PLACEHOLDER, APAP_PLACEHOLDER)",No openai/math or LeanAPAP ff axiom output exists in the corpus.,formal
+XOO-N-015,Certificates for the Pollard-Codex manuscript,projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d,2026-11-30,'No certificates attached to this paper',No machine-checked component.,asymptotic
+XOO-N-016,Product-inequality check of the N02 ramp model in our notes,22 Q4 D6 and other notes,2026-11-30,"Only a heuristic diagnosis (22 D6, 'not re-run')",Computed today (XOO-R): violated.,asymptotic
+XOO-N-017,Our evidence for MOR citing Raghavan's form,"21 Q3, C3",2026-11-30,Not recorded (only KMTT and Cao),Added (XOO-P4).,k3-upper
+XOO-N-018,'G77' or 'AINTLIB' in our notes,our notes and ledgers,2026-11-30,0 hits,New gap; not checked against the dependency tree.,process
+XOO-N-019,PDF text extraction library in the local Python 3.12,"py -3.12 (pypdf, PyMuPDF)",2026-11-30,Neither installed (not installed by policy),Kıral's Remark 4.7 was read from the lane's MD5-identical capture text instead of our own extraction.,tooling
+XOO-N-020,Grep of opus Lean files for sorry/admit/native_decide/axiom/implemented_by/extern in code,opus-dossier/lean/*.lean,2026-11-30,Matches only in comments,"Supports C125, D020 (static only).",formal

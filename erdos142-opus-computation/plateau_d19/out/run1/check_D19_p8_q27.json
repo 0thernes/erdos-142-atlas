@@ -1,0 +1,51 @@
+{
+ "A051013_at_2D": 14273328,
+ "A051013_at_2D_plus_1": 19925242,
+ "D": 19,
+ "W": 38,
+ "all_checks_pass": true,
+ "bound": "every word of length L with no 3-AP of step <= 19 has at most (8L + 104)/27 ones",
+ "certificate_sha256_gz": "cfd0f479ba8ddab2dfa16aa7522a67018ba31fe62ce365dc0f680ee92c8a9898",
+ "certificate_valid": true,
+ "edge_inequality_violations": 0,
+ "edges": 19925242,
+ "edges_equal_A051013": true,
+ "first_violation": null,
+ "h_max": 104,
+ "h_min": 0,
+ "h_zero_window": 0,
+ "k": 3,
+ "p": 8,
+ "perturbation_test": {
+  "change": "lower h at head of a tight edge by 1",
+  "rejected": true,
+  "violations_found": 2,
+  "window_index": 1
+ },
+ "prefix_excess_C": 104,
+ "q": 27,
+ "successor_not_in_vertex_set": 0,
+ "tool": "plateau_check.py cert",
+ "vertex_list_matches_generator": true,
+ "vertex_list_sha256_u64le": "371c3221b9237dab75badf7b0f11d125f595797fda074c8dfee2a4840f44be63",
+ "vertices": 14273328,
+ "vertices_equal_A051013": true,
+ "witness_walks": {
+  "000001011010001000010000011": {
+   "admissible": true,
+   "max_slack": 0,
+   "min_slack": 0,
+   "period": 27,
+   "slack_sum": 0,
+   "total_weight": 0
+  },
+  "110110000110110000000000000": {
+   "admissible": true,
+   "max_slack": 0,
+   "min_slack": 0,
+   "period": 27,
+   "slack_sum": 0,
+   "total_weight": 0
+  }
+ }
+}

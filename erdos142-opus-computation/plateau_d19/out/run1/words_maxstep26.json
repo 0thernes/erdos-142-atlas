@@ -1,0 +1,139 @@
+{
+ "all_checks_pass": true,
+ "boundary_control": {
+  "maxstep25_passes": true,
+  "maxstep26_rejected": true,
+  "period": 60,
+  "word_ones": [
+   0,
+   26,
+   52
+  ]
+ },
+ "maxstep": 26,
+ "negative": [
+  {
+   "ap_hits_up_to_maxstep": 12,
+   "density": "1/3",
+   "expected": "reject",
+   "first_hit": [
+    7,
+    1
+   ],
+   "its_start": 7,
+   "maxstep": 26,
+   "ones": 9,
+   "passes": false,
+   "period": 27,
+   "smallest_ap_step_in_cyclic_extension": 1,
+   "word": "000001011110001000010000011"
+  },
+  {
+   "ap_hits_up_to_maxstep": 2,
+   "density": "1/9",
+   "expected": "reject",
+   "first_hit": [
+    0,
+    1
+   ],
+   "its_start": 0,
+   "maxstep": 26,
+   "ones": 3,
+   "passes": false,
+   "period": 27,
+   "smallest_ap_step_in_cyclic_extension": 1,
+   "word": "111000000000000000000000000"
+  },
+  {
+   "ap_hits_up_to_maxstep": 2,
+   "density": "1/9",
+   "expected": "reject",
+   "first_hit": [
+    25,
+    1
+   ],
+   "its_start": 25,
+   "maxstep": 26,
+   "ones": 3,
+   "passes": false,
+   "period": 27,
+   "smallest_ap_step_in_cyclic_extension": 1,
+   "word": "100000000000000000000000011"
+  },
+  {
+   "ap_hits_up_to_maxstep": 702,
+   "density": "1",
+   "expected": "reject",
+   "first_hit": [
+    0,
+    1
+   ],
+   "its_start": 0,
+   "maxstep": 26,
+   "ones": 27,
+   "passes": false,
+   "period": 27,
+   "smallest_ap_step_in_cyclic_extension": 1,
+   "word": "111111111111111111111111111"
+  }
+ ],
+ "positive": [
+  {
+   "ap_hits_up_to_maxstep": 0,
+   "density": "8/27",
+   "expected": "pass",
+   "first_hit": null,
+   "its_start": 5,
+   "maxstep": 26,
+   "ones": 8,
+   "passes": true,
+   "period": 27,
+   "smallest_ap_step_in_cyclic_extension": 27,
+   "word": "000001011010001000010000011"
+  },
+  {
+   "ap_hits_up_to_maxstep": 0,
+   "density": "8/27",
+   "expected": "pass",
+   "first_hit": null,
+   "its_start": 0,
+   "maxstep": 26,
+   "ones": 8,
+   "passes": true,
+   "period": 27,
+   "smallest_ap_step_in_cyclic_extension": 27,
+   "word": "110110000110110000000000000"
+  }
+ ],
+ "structure_mod27": {
+  "000001011010001000010000011": {
+   "affine_images_of_Cantor_C3_mod27": 0,
+   "residues": [
+    5,
+    7,
+    8,
+    10,
+    14,
+    19,
+    25,
+    26
+   ],
+   "ternary_tree_two_of_three_lifts": true
+  },
+  "110110000110110000000000000": {
+   "affine_images_of_Cantor_C3_mod27": 2,
+   "residues": [
+    0,
+    1,
+    3,
+    4,
+    9,
+    10,
+    12,
+    13
+   ],
+   "ternary_tree_two_of_three_lifts": true
+  }
+ },
+ "tool": "plateau_check.py words"
+}

@@ -1,0 +1,817 @@
+path,folder,ext,bytes,lines,chars,sha256,tracked,flags,todo,sorry
+.cursor/rules/build-standard.mdc,.cursor,.mdc,754,18,746,2093aba48ceec98052e9e4e63dac5dbb178563a629e5f9df3bc6edd8477e5174,yes,,0,0
+.editorconfig,(root),(none),355,0,0,3a8b239d28e5a9317594d5a3da3d4b9c1660276375c5d5d67a1f193a25a188f4,yes,binary,0,0
+.gitattributes,(root),(none),561,0,0,f134e70940f816ab61554c9b21e80fa925fa16df230a21d2a95636ee2df1055e,yes,binary,0,0
+.github/ISSUE_TEMPLATE/bug.yml,.github,.yml,1354,58,1353,d124cdd69516566a28bcc9adb95820369d9574a82f6c351cfb30c1e296b18deb,yes,,0,0
+.github/ISSUE_TEMPLATE/config.yml,.github,.yml,327,8,327,f8739d71aeddfec17ccf7a94e369ed7a79016b27220e7607822d55fb5658a12e,yes,,0,0
+.github/ISSUE_TEMPLATE/feature.yml,.github,.yml,769,32,765,378960e43b351c3f5db12e7e1ca24a03b7fb83e85b59930cdf4a5cb6711dd0e7,yes,,0,0
+.github/workflows/ci.yml,.github,.yml,1467,45,1467,4e414c9741b0dddcff62ec107437dc2d437f6d43c168ddc400f1fae7de4a789d,yes,,0,0
+.gitignore,(root),(none),392,0,0,50b0e95bc6300af6ce9f6ab2122ba5c44058f641fb598e39a5b075f7f81766e8,yes,binary,0,0
+AGENTS.md,(root),.md,9138,134,9055,c18247dbbf3990812696c766324f41269818a5fefced254e59956b392feaf313,yes,,0,1
+ATLAS.md,(root),.md,38895,463,38046,e848eea6fd515fa92206894a7e3b103ec2ba3c2fa4dd4317323a80e10fac3ea9,yes,,0,2
+BOUND_ZOO.csv,(root),.csv,12263,72,12257,9cec8618c492cd92e05ac8759067753f9155e4e487c71ebc8df0f20f96440dce,yes,,0,0
+build_report.py,(root),.py,3297,75,3290,e3f4e9a94d218b9ef17a0fe264a796480eb68c7351946879b6565b66e8e73308,yes,,0,0
+CHANGELOG.md,(root),.md,4055,58,3995,03816c4a2254353eb114171965918eff81a3deba09af068ef6e9c7f73f9c5607,yes,,0,0
+CITATION.cff,(root),.cff,871,23,866,a4323c89a6019c9c5e9766b032e1a56ab16aa95b7b161662b8d26b16a342d3fb,yes,,0,0
+CLAUDE.md,(root),.md,11,1,11,336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49,yes,,0,0
+CODE_OF_CONDUCT.md,(root),.md,1583,31,1583,ff73397d07caed222892ac2c554ed14cb2f2fdb386876b01631c948ccf9685a5,yes,,0,0
+CONTRIBUTING.md,(root),.md,1409,39,1409,0fd753eeca026f1bf6f182778178d0443a4ec0db640a12de232745f44bf74902,yes,,0,0
+CROSS_MODEL.md,(root),.md,7735,80,7610,e73777dfe84851da6727e303b8b44506fd137e3748196982801ae3eb88886d54,yes,,0,0
+DEDUPE.md,(root),.md,7233,144,7159,483388a922a2ee12a6a5328ca4ba0725dd2312a46c9501bf37b68aa63635ef20,yes,,0,1
+docs/architecture.md,docs,.md,3145,57,3047,c4acc1a98f84b909b28f04522cefd47505bfe059c74a40b6055a917dc67d8874,yes,,0,0
+docs/glossary.md,docs,.md,2686,36,2544,c90699130b33b66c24704631c1ecb537f5cee26519395c1fca196faf3b8c1c0c,yes,,0,0
+docs/methods.md,docs,.md,3056,52,3035,0a31580805177f181540847c80cf960d31c0c0941d2cb059ddc07eda8db6ec43,yes,,0,0
+e2e-results.txt,(root),.txt,3655,96,3647,1d5a4440eb138064a336b16fd44810d522d4950f8b30b4601a05895660bfa162,yes,,0,0
+Erdos-142-research-packet.zip,(root),.zip,433769,0,0,99fb6111c40332eb09875db21e9d9eac0a8ca90d77c55e49a2aaa86814b70122,yes,binary,0,0
+Erdos-142-research.pdf,(root),.pdf,472197,0,0,bed8afb52ed03b05e7e4e2243d9facd484d83adfed2510ab15a95e0515d4c8de,yes,binary,0,0
+erdos142-codex-computation/certificates.json,erdos142-codex-computation,.json,7398,338,7398,d22686884a5c39f4271dd05ffd52c64c92d25bb6b16bee70fadec74b757c5d28,yes,,0,0
+erdos142-codex-computation/constraint_cores.json,erdos142-codex-computation,.json,9074,498,9074,48d3029b7204ca9740b5b948ce6eadf1673d9cb3353896c509519a3913c76404,yes,,0,0
+erdos142-codex-computation/constraint_cores.py,erdos142-codex-computation,.py,4690,127,4690,459b26be102fbbc0b165bc2e6fc8480ae42fd531c9bd0bbfd754a554bb61ac30,yes,,0,0
+erdos142-codex-computation/critical_orbit.py,erdos142-codex-computation,.py,4993,108,4993,ab482bff27f2d0ad87e4fe36edc4fe066629e4c88814b7edbce35a17bcd73051,yes,,0,0
+erdos142-codex-computation/finite_range.py,erdos142-codex-computation,.py,8640,228,8640,c1c95374f12135125b506f10721e56b21b6a7fdfc21bcfa831ebf00a27892a90,yes,,0,0
+erdos142-codex-computation/README.md,erdos142-codex-computation,.md,8995,71,8980,3de41c1957bc9b278c37125b1645e795778f6ba1fbac9d50e2a0abf02fc18a4a,yes,,0,0
+erdos142-opus-computation/cross_model_audit/constraint_cores_independent.py,erdos142-opus-computation,.py,2817,76,2817,33a350d8a610815f309fe785e7455136a0fd383dfd4d00fe3fc0173348ecde3e,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/codex_generate/certificates.json,erdos142-opus-computation,.json,7398,338,7398,d22686884a5c39f4271dd05ffd52c64c92d25bb6b16bee70fadec74b757c5d28,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/codex_generate/finite_range.py,erdos142-opus-computation,.py,8640,228,8640,c1c95374f12135125b506f10721e56b21b6a7fdfc21bcfa831ebf00a27892a90,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/codex_verify/certificates.json,erdos142-opus-computation,.json,7398,338,7398,d22686884a5c39f4271dd05ffd52c64c92d25bb6b16bee70fadec74b757c5d28,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.json,erdos142-opus-computation,.json,9074,498,9074,48d3029b7204ca9740b5b948ce6eadf1673d9cb3353896c509519a3913c76404,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.py,erdos142-opus-computation,.py,4690,127,4690,459b26be102fbbc0b165bc2e6fc8480ae42fd531c9bd0bbfd754a554bb61ac30,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/codex_verify/critical_orbit.py,erdos142-opus-computation,.py,4993,108,4993,ab482bff27f2d0ad87e4fe36edc4fe066629e4c88814b7edbce35a17bcd73051,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/codex_verify/finite_range.py,erdos142-opus-computation,.py,8640,228,8640,c1c95374f12135125b506f10721e56b21b6a7fdfc21bcfa831ebf00a27892a90,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension.json,erdos142-opus-computation,.json,48052,3378,48052,edf5b8fbccf771e13b7463371f8bcd4d77caece2c75cbda0cafca7e9eb2b1124,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension.py,erdos142-opus-computation,.py,5652,140,5652,d7d11b6bb0fbfbbece42b8f81fee90c7a5478a17b6363b5b3f206016a8dd8232,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regen_timed.json,erdos142-opus-computation,.json,48052,3378,48052,edf5b8fbccf771e13b7463371f8bcd4d77caece2c75cbda0cafca7e9eb2b1124,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regenerated.json,erdos142-opus-computation,.json,48052,3378,48052,edf5b8fbccf771e13b7463371f8bcd4d77caece2c75cbda0cafca7e9eb2b1124,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/half_extension_run/verify_halves.py,erdos142-opus-computation,.py,3362,83,3362,6285238d3db8df95084947e3e4f305e76982f41af6d8b0bfa44e679508ad096b,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/period19_run/half_extension.py,erdos142-opus-computation,.py,5652,140,5652,d7d11b6bb0fbfbbece42b8f81fee90c7a5478a17b6363b5b3f206016a8dd8232,yes,,0,0
+erdos142-opus-computation/cross_model_audit/copies/period19_run/period19.py,erdos142-opus-computation,.py,1989,44,1989,823b34d66c103aa34690ac6fd48dc4f96f1bd24195ef13ed3d1a92e844946f25,yes,,0,0
+erdos142-opus-computation/cross_model_audit/doubling_defects.py,erdos142-opus-computation,.py,1445,42,1445,f5c57acbfd417c4317d513f1627209a23c3b371bc5f4cc1a9c34cc6c55226bf2,yes,,0,0
+erdos142-opus-computation/cross_model_audit/half_extension_independent.py,erdos142-opus-computation,.py,8995,233,8995,30f196ea4852c99f551b5f3b75674972e90eb1ccf3f84cd8633a9b0b98058e7d,yes,,0,0
+erdos142-opus-computation/cross_model_audit/independent_density.py,erdos142-opus-computation,.py,16219,441,16219,300a404eb335476af51cfa1d222f6f0815ee82a8df035a4c685642374922e836,yes,,0,0
+erdos142-opus-computation/cross_model_audit/inventory/inventory_diff.txt,erdos142-opus-computation,.txt,14491,301,14472,f8af468b685696989863ebe52eece9a061373709733ac0ed5f08caa4e1ffd2e1,yes,,0,0
+erdos142-opus-computation/cross_model_audit/inventory/inventory_end.txt,erdos142-opus-computation,.txt,41569,297,41550,fc0aa38b6fb10ce15777a11d95c87d4b27cb12e9cceaa009a01b5b666cb1ab99,yes,,0,0
+erdos142-opus-computation/cross_model_audit/inventory/inventory_start.txt,erdos142-opus-computation,.txt,6452,50,6452,5fbf5e3665e6b6fd030f46a473a57493301199a1f3bfb59d25a0375169953e25,yes,,0,0
+erdos142-opus-computation/cross_model_audit/literature_downloads/inENDREplus1.txt,erdos142-opus-computation,.txt,1321,93,1321,177632ad2b47c6b48ae66137913608bde6e9195f69113ee477ae29a5765ac9a8,yes,,0,0
+erdos142-opus-computation/cross_model_audit/literature_downloads/oENDREplus1.txt,erdos142-opus-computation,.txt,2112,115,2112,d32b579f120ae0bad5accccdd2d700aa79e5c6357ca5926182f7492ad09ebc5c,yes,,0,0
+erdos142-opus-computation/cross_model_audit/logs/constraint_cores_independent.log,erdos142-opus-computation,.log,144,0,0,79fd7f70fa5750ee18b74a6360857050979218e771369cb8c19998096a9416f0,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/constraint_cores_verify.log,erdos142-opus-computation,.log,733,0,0,5410cc0d50a87edf54f4aa3fe27e04974b0835d999a8c83d86a33e420873727a,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/critical_orbit.log,erdos142-opus-computation,.log,466,0,0,1ca8c906714ba92d524371a0eb017a6b52e08847a8b15454a95a0573f428e232,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/doubling_defects.log,erdos142-opus-computation,.log,1028,0,0,f1555fbeda7fbddddc2fa79accf00d726a71ac6588794da5446f2285e6879eab,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/finite_range_generate.log,erdos142-opus-computation,.log,426,0,0,9f6c987894def4afee3d147ab110f6399b36d1f07e2ceaf53db91f57c7d07106,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/finite_range_verify.log,erdos142-opus-computation,.log,121,0,0,d80311392e27a746be586ed38599dd0a95001c349b01f845d7dc125225fe1128,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/finite_range_verify_py39.log,erdos142-opus-computation,.log,81,0,0,ffef0799ccd3108c6a7fd4daab680a6cc0dab71781f3a5497b290436626b6842,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/half_extension_independent.log,erdos142-opus-computation,.log,30713,0,0,6c15db28f82c2c152055257d9b43fe189f0d6c20ad74852cd3ded0c37b9f1f23,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log,erdos142-opus-computation,.log,826,0,0,c4cdd041a9722411ac1cd0556d7b369db00856bc098488f748c138f0138ceb55,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/half_extension_regen.log,erdos142-opus-computation,.log,89,0,0,8f47c26545a63f2130f5ec2f160ba815e78223f277c5c85d2fc67e3fbc190d4c,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/independent_density.log,erdos142-opus-computation,.log,18364,0,0,1c3bf2ae8cd7925de20eada23d9725e55068374b44b98d7f8b77a435c3b7c31b,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/oeis_crosscheck.log,erdos142-opus-computation,.log,366,0,0,83e79a71c608e09363a236c7f2b1631f4423bf9eda8d0ca48ad8adebcf13b14d,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/period19_codex_run.log,erdos142-opus-computation,.log,290,0,0,2cccc5cd4fd31aba50e762336c00021e8ff33907327b4fce7e3a3ef794977ef0,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/period_check_D19.log,erdos142-opus-computation,.log,6877,0,0,51865e90b0aab55d9eec272b1946e16d57acd0e017502d31a54db69a02735fd9,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/prefix_bruteforce_check.log,erdos142-opus-computation,.log,93,0,0,2ec577613eabd287174fab67d9067e2cfe1687adafd4c4dc68e68c66ccad0283,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/sandwich_and_prefix.log,erdos142-opus-computation,.log,16169,0,0,3bcd6afd2011ff532d35db002d331f04fe4270964f2718374c74632209864f83,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/table_half_extension.md,erdos142-opus-computation,.md,4095,52,4092,2d1b553c24d627872a096be57d59fca865ac57d0f0993cebbb0293dce83e96d3,yes,,0,0
+erdos142-opus-computation/cross_model_audit/logs/tables_finite_range.md,erdos142-opus-computation,.md,4199,53,4157,b1c35af865d8e7698a25cc31dee8380173829d7f29fe7dd30c0fffcf8f20f006,yes,,0,0
+erdos142-opus-computation/cross_model_audit/logs/uniqueness_check.log,erdos142-opus-computation,.log,5305,0,0,ce0cbebdab5556382ceff8139a0666e3cc91f573dd2f1307b8c3b1e63368ba8b,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/logs/verify_halves.log,erdos142-opus-computation,.log,121,0,0,42a15650272f30087a8c7c0246076bfce312b3c95c5c720ca1f21517ef26e9de,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/MANIFEST.sha256,erdos142-opus-computation,.sha256,6708,0,0,b9ac9529aeca541d0ff40162ba43d5442a85a8c3f688bfcd662594ca4b10847b,yes,binary,0,0
+erdos142-opus-computation/cross_model_audit/oeis_crosscheck.py,erdos142-opus-computation,.py,4016,101,4016,9ae6c8599052d5e64bf46d93da8fab53c053eb7758d4b4dd0ab5d6fc15317ee9,yes,,0,0
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b003002.txt,erdos142-opus-computation,.txt,1365,227,1365,6efd1e6a5cb92fe76610b089d1b289628038e3b503873b52e4979cb1e499d971,yes,,0,0
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b003003.txt,erdos142-opus-computation,.txt,872,142,872,d6c2fd25967bbaaf9637432270232aaf6edc282794daa2c94e45c1d4d3e87337,yes,,0,0
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b003004.txt,erdos142-opus-computation,.txt,686,115,686,4411f3d82de622fa845981dd773793aa65989f7d5b7b02e94f54a93af451f310,yes,,0,0
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b003005.txt,erdos142-opus-computation,.txt,910,147,910,4049431372f639f2589a84a280680fe439998eb228b79d25c738e57c54b15bba,yes,,0,0
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b051013.txt,erdos142-opus-computation,.txt,933,81,933,a604532bf118e62397ab8321d50d1d0eb3635b5d994597193d1711351485820d,yes,,0,0
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b066369.txt,erdos142-opus-computation,.txt,371,37,371,9e7d4faa69299dc250abc6310f7ee987618150f6442ef81c8ef317c52da2fd76,yes,,0,0
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b262347.txt,erdos142-opus-computation,.txt,945,194,945,27fccd81512bc818f70cad24d80e15276e7471a54c2f341004a27245c81e158d,yes,,0,0
+erdos142-opus-computation/cross_model_audit/period_check_D19.py,erdos142-opus-computation,.py,3733,100,3733,eead833bcec4cec67844e3336680708eb2e0e7d88b0a725687938f7868d9d48c,yes,,0,0
+erdos142-opus-computation/cross_model_audit/prefix_bruteforce_check.py,erdos142-opus-computation,.py,1706,55,1706,708f344cd4d68ad6866aedd5881a3900d860a572aef2be5ddf4dfab9a2baf98f,yes,,0,0
+erdos142-opus-computation/cross_model_audit/README.md,erdos142-opus-computation,.md,4752,60,4732,e491b3585af6104a79f5a04a06e65c8104578125860c81319f78e7cc8a63529f,yes,,0,0
+erdos142-opus-computation/cross_model_audit/results_constraint_cores_independent.json,erdos142-opus-computation,.json,21966,2313,21966,d2fc6f155b21f8455ede6028e154a4d8486cf1517733d3d2b0ed273534155950,yes,,0,0
+erdos142-opus-computation/cross_model_audit/results_doubling_defects.json,erdos142-opus-computation,.json,1832,183,1832,3dac9bf96ef0568c240ae92682e1123893e4b87ff9c55b9a1440cb724f0a5d52,yes,,0,0
+erdos142-opus-computation/cross_model_audit/results_half_extension_independent.json,erdos142-opus-computation,.json,35449,1510,35449,2f6ca73e1847f3657740e180ee638b0263b0c13c8584f68a720102476e4593b0,yes,,0,0
+erdos142-opus-computation/cross_model_audit/results_independent_density.json,erdos142-opus-computation,.json,27639,1182,27639,d6ce2d6b0cb558c30e9fa938d8cb225b00b40709885737982348378deb5d6574,yes,,0,0
+erdos142-opus-computation/cross_model_audit/results_oeis_crosscheck.json,erdos142-opus-computation,.json,317,11,317,fbcb893c30e1823efaf751a003eb0e7a0d7d89a32ff1dda086291111e1d40029,yes,,0,0
+erdos142-opus-computation/cross_model_audit/results_period_check_D19.json,erdos142-opus-computation,.json,8462,546,8462,520ff208e77e338ce5e0b347311b8bf204ff298b42d7ae4618c3fa8208bc40ce,yes,,0,0
+erdos142-opus-computation/cross_model_audit/results_prefix_bruteforce_check.json,erdos142-opus-computation,.json,50,4,50,f09f30854d65f34d926168e53435bd284ca5ccc60bab4c947eee0bc8d075edc5,yes,,0,0
+erdos142-opus-computation/cross_model_audit/results_sandwich_prefix.json,erdos142-opus-computation,.json,26599,1616,26599,bec18a7ad2aaf9d8772a8d212a99e4db7bb4f90d078616e08691c35b5c353ece,yes,,0,0
+erdos142-opus-computation/cross_model_audit/results_uniqueness.json,erdos142-opus-computation,.json,7623,460,7623,d98db6797ff57afc5af82dff434c79fa256900ed3a91c1a25cc3da733d65f126,yes,,0,0
+erdos142-opus-computation/cross_model_audit/sandwich_and_prefix.py,erdos142-opus-computation,.py,7495,181,7495,c80090c9718cc6d64c4caa06f3d265b00f0ccccced57f4a20679e460ac9dd9ee,yes,,0,0
+erdos142-opus-computation/cross_model_audit/uniqueness_check.py,erdos142-opus-computation,.py,4659,134,4659,050b50d5d9985b063b83339806851458f6f5f16baf069b55d23c23b240f009f9,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/constraint_cores_independent.log,erdos142-opus-computation,.log,94,0,0,d39de34d6ffc6306816e0721281bb6645ecf7ebcd4e1156a7a22e495b1463503,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/constraint_cores_independent.py,erdos142-opus-computation,.py,2817,76,2817,33a350d8a610815f309fe785e7455136a0fd383dfd4d00fe3fc0173348ecde3e,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/doubling.log,erdos142-opus-computation,.log,1021,0,0,c3b5500ed1064f1b23b0a003449b064618750928cb2f9dd0d5951a127b50934f,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/doubling_defects.py,erdos142-opus-computation,.py,1445,42,1445,f5c57acbfd417c4317d513f1627209a23c3b371bc5f4cc1a9c34cc6c55226bf2,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/half_extension_independent.py,erdos142-opus-computation,.py,8995,233,8995,30f196ea4852c99f551b5f3b75674972e90eb1ccf3f84cd8633a9b0b98058e7d,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/half_ind.log,erdos142-opus-computation,.log,30664,0,0,600de6e76df64ad7ac9272b46f4fe22ff007c429104957567f55ac81d1851271,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/independent_density.log,erdos142-opus-computation,.log,18355,0,0,35b99c974665df6e76ec67f0828d018008f72483455f448b2b70487d2e5ecb92,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/independent_density.py,erdos142-opus-computation,.py,16219,441,16219,300a404eb335476af51cfa1d222f6f0815ee82a8df035a4c685642374922e836,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/oeis_crosscheck.log,erdos142-opus-computation,.log,317,0,0,fbcb893c30e1823efaf751a003eb0e7a0d7d89a32ff1dda086291111e1d40029,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/oeis_crosscheck.py,erdos142-opus-computation,.py,4016,101,4016,9ae6c8599052d5e64bf46d93da8fab53c053eb7758d4b4dd0ab5d6fc15317ee9,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/p19.log,erdos142-opus-computation,.log,4015,0,0,2204522494f31e02e84bdd7c837eee2b8bb9c1eec7449a5e7849d63738723861,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/period_check_D19.py,erdos142-opus-computation,.py,3733,100,3733,eead833bcec4cec67844e3336680708eb2e0e7d88b0a725687938f7868d9d48c,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/prefix_bruteforce_check.log,erdos142-opus-computation,.log,43,0,0,4d190264db0f31c8387095050827f21950b62698f54e4f707c812c00b92b8307,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/prefix_bruteforce_check.py,erdos142-opus-computation,.py,1706,55,1706,708f344cd4d68ad6866aedd5881a3900d860a572aef2be5ddf4dfab9a2baf98f,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_constraint_cores_independent.json,erdos142-opus-computation,.json,21966,2313,21966,d2fc6f155b21f8455ede6028e154a4d8486cf1517733d3d2b0ed273534155950,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_doubling_defects.json,erdos142-opus-computation,.json,1832,183,1832,3dac9bf96ef0568c240ae92682e1123893e4b87ff9c55b9a1440cb724f0a5d52,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_half_extension_independent.json,erdos142-opus-computation,.json,35449,1510,35449,2f6ca73e1847f3657740e180ee638b0263b0c13c8584f68a720102476e4593b0,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_independent_density.json,erdos142-opus-computation,.json,27638,1182,27638,e5ca7657cd4b9e46de117d20799bfda43ce970dfec565e959deef076ec52edb6,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_oeis_crosscheck.json,erdos142-opus-computation,.json,317,11,317,fbcb893c30e1823efaf751a003eb0e7a0d7d89a32ff1dda086291111e1d40029,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_period_check_D19_p40.json,erdos142-opus-computation,.json,4944,322,4944,6f485ce303c8edf74f9a280e2ed79a78c54420e6a827ec653f9415df5b9d2a90,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_prefix_bruteforce_check.json,erdos142-opus-computation,.json,50,4,50,f09f30854d65f34d926168e53435bd284ca5ccc60bab4c947eee0bc8d075edc5,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_sandwich_prefix.json,erdos142-opus-computation,.json,26599,1616,26599,bec18a7ad2aaf9d8772a8d212a99e4db7bb4f90d078616e08691c35b5c353ece,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_uniqueness.json,erdos142-opus-computation,.json,7623,460,7623,d98db6797ff57afc5af82dff434c79fa256900ed3a91c1a25cc3da733d65f126,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/sandwich_and_prefix.log,erdos142-opus-computation,.log,16119,0,0,5d83bb3104e05c288fc4aa6e59a15ccc7ac88fae2f676ca900c168f73b9c2668,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/sandwich_and_prefix.py,erdos142-opus-computation,.py,7495,181,7495,c80090c9718cc6d64c4caa06f3d265b00f0ccccced57f4a20679e460ac9dd9ee,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/timings_b.txt,erdos142-opus-computation,.txt,85,1,85,761b4ad288652166e4619df3790f61c9c3045fd80bfa1ffcdf33ce3aba68c749,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/uniqueness_check.log,erdos142-opus-computation,.log,5255,0,0,b3a2e8d25ef642f40d4a18a8032390a90280ee0aa0e85b6eb198bd8cb2125c47,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/uniqueness_check.py,erdos142-opus-computation,.py,4659,134,4659,050b50d5d9985b063b83339806851458f6f5f16baf069b55d23c23b240f009f9,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/certificates.json,erdos142-opus-computation,.json,7398,338,7398,d22686884a5c39f4271dd05ffd52c64c92d25bb6b16bee70fadec74b757c5d28,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/finite_range.py,erdos142-opus-computation,.py,8640,228,8640,c1c95374f12135125b506f10721e56b21b6a7fdfc21bcfa831ebf00a27892a90,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/generate.log,erdos142-opus-computation,.log,366,0,0,b84b3942a49324a249f653c6a1bf5f8f3bf81bcb662da5d841ea3ca959a9731d,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension.json,erdos142-opus-computation,.json,48052,3378,48052,edf5b8fbccf771e13b7463371f8bcd4d77caece2c75cbda0cafca7e9eb2b1124,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension.py,erdos142-opus-computation,.py,5652,140,5652,d7d11b6bb0fbfbbece42b8f81fee90c7a5478a17b6363b5b3f206016a8dd8232,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension_regen.json,erdos142-opus-computation,.json,48052,3378,48052,edf5b8fbccf771e13b7463371f8bcd4d77caece2c75cbda0cafca7e9eb2b1124,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log,erdos142-opus-computation,.log,813,0,0,dfeef2471c390a525d54da1fb20951989f4ce2fdf0733640d0c2861e7ccb2710,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_regen.log,erdos142-opus-computation,.log,0,0,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/verify_halves.log,erdos142-opus-computation,.log,71,0,0,c308d5f56401f1564168b5f7da78bb77f5096ca5d80a91b1f7ca884b4d820d4f,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/verify_halves.py,erdos142-opus-computation,.py,3362,83,3362,6285238d3db8df95084947e3e4f305e76982f41af6d8b0bfa44e679508ad096b,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/half_extension.py,erdos142-opus-computation,.py,5652,140,5652,d7d11b6bb0fbfbbece42b8f81fee90c7a5478a17b6363b5b3f206016a8dd8232,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log,erdos142-opus-computation,.log,792,0,0,55970c95d83075cd6dd94fb55c8a319e66ea4dd60588d918d822091cdd7f0fe9,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/period19.log,erdos142-opus-computation,.log,241,0,0,9b30096ed0fec7ab0c8e89b2fd6844f0fcf1bb050550345309fe3551a97fb973,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/period19.py,erdos142-opus-computation,.py,1989,44,1989,823b34d66c103aa34690ac6fd48dc4f96f1bd24195ef13ed3d1a92e844946f25,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/certificates.json,erdos142-opus-computation,.json,7398,338,7398,d22686884a5c39f4271dd05ffd52c64c92d25bb6b16bee70fadec74b757c5d28,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores.json,erdos142-opus-computation,.json,9074,498,9074,48d3029b7204ca9740b5b948ce6eadf1673d9cb3353896c509519a3913c76404,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores.py,erdos142-opus-computation,.py,4690,127,4690,459b26be102fbbc0b165bc2e6fc8480ae42fd531c9bd0bbfd754a554bb61ac30,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores_verify.log,erdos142-opus-computation,.log,684,0,0,3de2d316002f7ecc16d0b30a2db9f855b793d60a0a0cd9cd8994b8821753017e,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/cores_py39.log,erdos142-opus-computation,.log,684,0,0,3de2d316002f7ecc16d0b30a2db9f855b793d60a0a0cd9cd8994b8821753017e,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_orbit.log,erdos142-opus-computation,.log,417,0,0,f8cdbddb8fb916c0bcf3df09631e034e6cf777f79e42b566e5a5f7cc13fcc0dd,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_orbit.py,erdos142-opus-computation,.py,4993,108,4993,ab482bff27f2d0ad87e4fe36edc4fe066629e4c88814b7edbce35a17bcd73051,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_py39.log,erdos142-opus-computation,.log,417,0,0,f8cdbddb8fb916c0bcf3df09631e034e6cf777f79e42b566e5a5f7cc13fcc0dd,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/finite_range.py,erdos142-opus-computation,.py,8640,228,8640,c1c95374f12135125b506f10721e56b21b6a7fdfc21bcfa831ebf00a27892a90,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/timings.txt,erdos142-opus-computation,.txt,68,1,68,86064c2c774b3de1f12ab62bc361649e5520a1be3408b47962cfdfa371106e46,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/verify.log,erdos142-opus-computation,.log,31,0,0,1b018b47411b005432240ebe4d4c1662b67bca3e72fdd3c7e9e8b3222f3815dc,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_cores.json,erdos142-opus-computation,.json,6511,348,6511,93edfe0d1281b3fcb8bb60a9f2669e0adeb3fddfdf4756d4eb376b9dd9a87cb2,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_cores.log,erdos142-opus-computation,.log,944,0,0,48ef8e4d0007ac0cbf96d1f31b9a13f4a25ca8e55c35d4ca12d54cb671f1568c,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_density.json,erdos142-opus-computation,.json,19524,1579,19524,4b8f36e5ce9252aa7693bb7b076ee1ed6748d8469e154aec4133f7de6a458979,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_density.log,erdos142-opus-computation,.log,10933,0,0,3c5d66bf096cdfe7fb2322eb4c052b574c93938139573580ded3b96eae0345c1,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_enum.json,erdos142-opus-computation,.json,2729,298,2729,1b7571aab339297e29e7b3eb62748262094a50a9bbf56f37bc3de433a55a0d61,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_enum.log,erdos142-opus-computation,.log,648,0,0,14839968ec48c74213ab2af7d6789b3039141bb92c40314f9b9748b2a24934c8,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_extras.json,erdos142-opus-computation,.json,4063,223,4063,a545807a90fd4d0c15c5c40b25b08fc154a2c7602106d0b59c94bae6b02f44d5,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_extras.log,erdos142-opus-computation,.log,715,0,0,0fb3ec8fea1b03837b8b4f520b3a70dec27347f196a3c8f1b00e9afbbb5aa1cb,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_half.json,erdos142-opus-computation,.json,24101,1404,24101,9185c4a70faa3105ec47e3afec7182bb942f263f584b105fdf42fda0bfcebb3c,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_half.log,erdos142-opus-computation,.log,18506,0,0,f15b1f7d2182c2f1ba9720c99754945d80292c2dc0c4b6851ee33dd4527a7119,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_manifest.py,erdos142-opus-computation,.py,1435,38,1435,5fd024f6f6f0765ba54170239c4ecef71c5386bff47dbc986ad9c54abc46d9c3,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/V_MANIFEST.sha256,erdos142-opus-computation,.sha256,7465,0,0,20c36cc046e2d022255846a12422a3048c020480bac8f1887506caee8645e468,yes,binary,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_notes_check.json,erdos142-opus-computation,.json,1842,174,1842,3671f3ffc8fddab922f5677f1956fecbf3df76d9d2e617588a0796055547d661,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_notes_check.log,erdos142-opus-computation,.log,1919,0,0,429e862c6229fa1e4aafd7e6d2037c73e92f1c75251dfa6ed8766d3f980c5580,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_notes_check.py,erdos142-opus-computation,.py,6595,142,6577,39e8735d4e72f709e9cb48dc248dd5495c9e865cf5c80b9bdd3a9ed67f9f817d,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_orbits.json,erdos142-opus-computation,.json,2773,219,2773,91efb056427a68f7aa86058da6a608b5287b4f1eea20045a54b538bc8fcf5313,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_orbits.log,erdos142-opus-computation,.log,1200,0,0,64baed6dfb90628a95609294bf70153e0a357bcd0f1ce921fab4d06472600f82,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19.json,erdos142-opus-computation,.json,2515,154,2515,408ab858f3b17d31e406786646457dbfda11b955431839a73deb597757499cb5,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19.log,erdos142-opus-computation,.log,1953,0,0,e4e82e07de004b518e88e475ccc2ed70371851fef8548da4e1203e39d76b4c0f,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19ext.log,erdos142-opus-computation,.log,2637,0,0,386d9bd700ad8f106bf8f5f14b81483ce45548d3d34d69017b681f8fc4b4519e,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19ext_41_68.json,erdos142-opus-computation,.json,3312,198,3312,4faec7a3cf47a765f28d4fe64fb035f21bf1cabda01e9a83fdc3d1df1fef1b84,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19par.log,erdos142-opus-computation,.log,864,0,0,d433b4894bb3f27075c15cbc13488682080c22f53c836c68fcbe8951ce19f431,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19par_60_68.json,erdos142-opus-computation,.json,1083,65,1083,6cab63fc2032c68243a62f8c9ccb04ccc2639713b6cc263819cb1516fba54c4b,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_sandwich.json,erdos142-opus-computation,.json,16135,940,16135,7fa3d7ed4b604821a415e3fcc9d042504e7baa8a5a0f42f5565aab547f69230e,yes,,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_sandwich.log,erdos142-opus-computation,.log,12476,0,0,c3f726192ad6174bc5286850d4230153886d01749ab3955092fcea9e23e5233e,no,binary;generated;untracked,0,0
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_verify.py,erdos142-opus-computation,.py,35835,779,35834,3dacd3d01a65fedbda1eee1480da6df6dec76e7c333cc242d889886abe853246,yes,,0,0
+erdos142-opus-computation/data/oeis/b003002.txt,erdos142-opus-computation,.txt,1350,212,1350,c953337666c33419f854211bb057d6d22995a6fcab038bed594bade3c1b95168,yes,,0,0
+erdos142-opus-computation/data/oeis/b003003.txt,erdos142-opus-computation,.txt,872,142,872,d6c2fd25967bbaaf9637432270232aaf6edc282794daa2c94e45c1d4d3e87337,yes,,0,0
+erdos142-opus-computation/data/oeis/b003004.txt,erdos142-opus-computation,.txt,686,115,686,4411f3d82de622fa845981dd773793aa65989f7d5b7b02e94f54a93af451f310,yes,,0,0
+erdos142-opus-computation/data/oeis/b003005.txt,erdos142-opus-computation,.txt,910,147,910,4049431372f639f2589a84a280680fe439998eb228b79d25c738e57c54b15bba,yes,,0,0
+erdos142-opus-computation/data/oeis/b262347.txt,erdos142-opus-computation,.txt,892,141,892,1fe2fcdbbdcefa9022ff2ab3489d9947f4b18ac338a70dbfcadc1feff1bdda6f,yes,,0,0
+erdos142-opus-computation/lean_drafts/FV142BridgeA.lean,erdos142-opus-computation,.lean,13934,300,13401,69c04f85a6fbfd75ca0e23aa57650681979d0916332e2595c33e1be930edd517,no,untracked,0,3
+erdos142-opus-computation/lean_drafts/FV142BridgeB.lean,erdos142-opus-computation,.lean,17211,377,16559,84552731c8969515d211772e2b9a22d25494d1fd630bb29cd74a38c6497e0c87,no,untracked,0,1
+erdos142-opus-computation/lean_drafts/FV142Variants.lean,erdos142-opus-computation,.lean,17283,340,16581,cafeae02a13473ece26330d4c8a360a31a40e69e455da484bc12b3fd002b3440,no,untracked,0,10
+erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt,erdos142-opus-computation,.txt,4942,77,4942,f08f8044c1e8cf69fa04a8ca20f7adc9491faaa7b2a09378d0e1dc7ab525f057,no,untracked,0,12
+erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean,erdos142-opus-computation,.lean,13934,300,13401,69c04f85a6fbfd75ca0e23aa57650681979d0916332e2595c33e1be930edd517,no,untracked,0,3
+erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean,erdos142-opus-computation,.lean,17211,377,16559,84552731c8969515d211772e2b9a22d25494d1fd630bb29cd74a38c6497e0c87,no,untracked,0,1
+erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean,erdos142-opus-computation,.lean,17283,340,16581,cafeae02a13473ece26330d4c8a360a31a40e69e455da484bc12b3fd002b3440,no,untracked,0,10
+erdos142-opus-computation/logs/constructions.log,erdos142-opus-computation,.log,8889,0,0,3eb11098e10ce8be4ccf0f5a3ff6b4e7ec6a5d7e89ba51fef75ef79f9ceece07,no,binary;generated;untracked,0,0
+erdos142-opus-computation/logs/inductive.log,erdos142-opus-computation,.log,1621,0,0,03442508280c49056ecb5a6bb08640f0335a7283c88bd46b6832b0aa7a8198c6,no,binary;generated;untracked,0,0
+erdos142-opus-computation/logs/k3_exact.log,erdos142-opus-computation,.log,66,0,0,c158d97faddb15289cdf9f86650fe8ee3368ee2f72456a669222cbc25218304d,no,binary;generated;untracked,0,0
+erdos142-opus-computation/logs/k3_maxsets.log,erdos142-opus-computation,.log,66,0,0,7eec5c8dc74789c29013063f89f94afd56cbca812db19bd88ce0774474abe8ab,no,binary;generated;untracked,0,0
+erdos142-opus-computation/logs/k3_maxsets_part2.log,erdos142-opus-computation,.log,65,0,0,510c98b9807fcdcd253f0c0fc153b16df1c7b4ac9fd6f346132ab0e5a3b47c45,no,binary;generated;untracked,0,0
+erdos142-opus-computation/logs/k4_exact.log,erdos142-opus-computation,.log,65,0,0,3043da3611cc7c6832fb668272df335a01722e248e1854bd17d5fd8321f2d29e,no,binary;generated;untracked,0,0
+erdos142-opus-computation/logs/k5_exact.log,erdos142-opus-computation,.log,66,0,0,1d599eb502f6749a7e44eaaabfeed70a28174eceae5380e310adba739bed2b58,no,binary;generated;untracked,0,0
+erdos142-opus-computation/logs/structure.log,erdos142-opus-computation,.log,5429,0,0,f03eccbf1b7392082e69f7ae11ff931397dd9e7d63b63711ae2955244e1704a7,no,binary;generated;untracked,0,0
+erdos142-opus-computation/logs/uncanny.log,erdos142-opus-computation,.log,6170,0,0,36c0549b1ad03d4cea073995f1a2ce526a6d7eee2601aedc7bdd0707dcd1cc8f,no,binary;generated;untracked,0,0
+erdos142-opus-computation/logs/verify_exact.log,erdos142-opus-computation,.log,2137,0,0,c623c9b120f1fc42b40b2bf1638b3bc9731b1e45c3fbf9592a5e1f49c4e907b5,no,binary;generated;untracked,0,0
+erdos142-opus-computation/MANIFEST.sha256,erdos142-opus-computation,.sha256,4062,0,0,62691a0d4517e7a6f6c07e665c191a8e0f145c813dfa5feaf34678e9212cd1ed,yes,binary,0,0
+erdos142-opus-computation/plateau_d19/MANIFEST.sha256,erdos142-opus-computation,.sha256,3911,0,0,25970c5ebbe0f630e9575333bc3aa773cdbec4e6c7401a956d4704feee6af6d3,no,binary;untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/check_D12_p56_q177.json,erdos142-opus-computation,.json,796,27,796,41e1ebe7b709e6acd499f564dfcb501aa9bd878ce74033ea7e7aed8993c41f4a,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/check_D13_p6_q19.json,erdos142-opus-computation,.json,791,27,791,234cd1339cc7e24220fd2939fbd9cff37199ad98b70cb64726d146915d730fcd,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/check_D19_p8_q27.json,erdos142-opus-computation,.json,1286,51,1286,571b79405b651fb2ffe6c46a887eb33ee70b814e9a8f226617a53ad1ec177d93,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/cycle_check_D18_p8_q27_cap1000.json,erdos142-opus-computation,.json,420,20,420,96a34c4da8b8bd04a2f41afa51eb674c7f17bdfecd51b21dd561bab158cfb3ef,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/cycle_check_D19_p29_q98_cap1000.json,erdos142-opus-computation,.json,429,20,429,6beff5f04a4930a832d10d5778a8fbee0964a45f083375899799b3ddc19e78a9,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/cycle_D18_p8_q27_cap1000.txt,erdos142-opus-computation,.txt,19,1,19,8603b9d4f920350e29c125315d896e4fb757f409bee0b091d1184d307f5a431b,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/cycle_D19_p29_q98_cap1000.txt,erdos142-opus-computation,.txt,27,1,27,15b798b2b7cf66b19b015727c1f82808a2f6a9823e1d5d591402099d3838dc77,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/gen_D12_p56_q177.json,erdos142-opus-computation,.json,281,1,281,38a08c65e2d04be4887b4d4750f98af648d5859682b3238ba477185991122550,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/gen_D13_p6_q19.json,erdos142-opus-computation,.json,277,1,277,2f6e959d5ff8f38d32f086f743b0d32f75e38be2d80466cc7c8edcf6b481d8c1,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/gen_D18_p8_q27_cap1000.json,erdos142-opus-computation,.json,381,1,381,da2a00c282a8fa0374b89d808d5a42dde4a283ad56bb541c5e03b1d1c3c981f6,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/gen_D19_p29_q98_cap1000.json,erdos142-opus-computation,.json,386,1,386,1eff18f73aa4814558abf1e0c205467e910dc0fb096bc0297ebc552b98d86bd0,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/gen_D19_p8_q27.json,erdos142-opus-computation,.json,286,1,286,328965b58e503f0498f75b7a2f198dbbbeb399994e1d438bf963848b8877b7e4,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/h_D12_p56_q177.u16le.gz,erdos142-opus-computation,.gz,27841,0,0,09664be90916e53bbea6869460f528b0c6f6ef0554b679f50ca37e7df28611bc,no,binary;untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/h_D13_p6_q19.u8.gz,erdos142-opus-computation,.gz,26010,0,0,740dcf266fe7be0bb7c1864703cb1ddc5e39cb647a30fb4ae04287d41597b531,no,binary;untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/h_D19_p8_q27.u8.gz,erdos142-opus-computation,.gz,1556102,0,0,cfd0f479ba8ddab2dfa16aa7522a67018ba31fe62ce365dc0f680ee92c8a9898,no,binary;>1MB;untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/pipeline_summary.json,erdos142-opus-computation,.json,4811,173,4811,c1102c17fe3e062c0a6da4b0c9eef674b4577f93b95b2e8784fc9676ea5bc279,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/timings_seconds.json,erdos142-opus-computation,.json,337,14,337,5fbc8f369059ad2a37a7fe3ff1ef509546479179b93091343997ab6534e82277,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run1/words_maxstep26.json,erdos142-opus-computation,.json,2456,139,2456,be1412396749b52d3dc994c05bcc164c20c1c7485f78740b59f793c7b9a9129d,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/check_D12_p56_q177.json,erdos142-opus-computation,.json,796,27,796,41e1ebe7b709e6acd499f564dfcb501aa9bd878ce74033ea7e7aed8993c41f4a,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/check_D13_p6_q19.json,erdos142-opus-computation,.json,791,27,791,234cd1339cc7e24220fd2939fbd9cff37199ad98b70cb64726d146915d730fcd,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/check_D19_p8_q27.json,erdos142-opus-computation,.json,1286,51,1286,571b79405b651fb2ffe6c46a887eb33ee70b814e9a8f226617a53ad1ec177d93,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/cycle_check_D18_p8_q27_cap1000.json,erdos142-opus-computation,.json,420,20,420,96a34c4da8b8bd04a2f41afa51eb674c7f17bdfecd51b21dd561bab158cfb3ef,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/cycle_check_D19_p29_q98_cap1000.json,erdos142-opus-computation,.json,429,20,429,6beff5f04a4930a832d10d5778a8fbee0964a45f083375899799b3ddc19e78a9,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/cycle_D18_p8_q27_cap1000.txt,erdos142-opus-computation,.txt,19,1,19,8603b9d4f920350e29c125315d896e4fb757f409bee0b091d1184d307f5a431b,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/cycle_D19_p29_q98_cap1000.txt,erdos142-opus-computation,.txt,27,1,27,15b798b2b7cf66b19b015727c1f82808a2f6a9823e1d5d591402099d3838dc77,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/gen_D12_p56_q177.json,erdos142-opus-computation,.json,281,1,281,38a08c65e2d04be4887b4d4750f98af648d5859682b3238ba477185991122550,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/gen_D13_p6_q19.json,erdos142-opus-computation,.json,277,1,277,2f6e959d5ff8f38d32f086f743b0d32f75e38be2d80466cc7c8edcf6b481d8c1,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/gen_D18_p8_q27_cap1000.json,erdos142-opus-computation,.json,381,1,381,da2a00c282a8fa0374b89d808d5a42dde4a283ad56bb541c5e03b1d1c3c981f6,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/gen_D19_p29_q98_cap1000.json,erdos142-opus-computation,.json,386,1,386,1eff18f73aa4814558abf1e0c205467e910dc0fb096bc0297ebc552b98d86bd0,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/gen_D19_p8_q27.json,erdos142-opus-computation,.json,286,1,286,328965b58e503f0498f75b7a2f198dbbbeb399994e1d438bf963848b8877b7e4,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/h_D12_p56_q177.u16le.gz,erdos142-opus-computation,.gz,27841,0,0,09664be90916e53bbea6869460f528b0c6f6ef0554b679f50ca37e7df28611bc,no,binary;untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/h_D13_p6_q19.u8.gz,erdos142-opus-computation,.gz,26010,0,0,740dcf266fe7be0bb7c1864703cb1ddc5e39cb647a30fb4ae04287d41597b531,no,binary;untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/h_D19_p8_q27.u8.gz,erdos142-opus-computation,.gz,1556102,0,0,cfd0f479ba8ddab2dfa16aa7522a67018ba31fe62ce365dc0f680ee92c8a9898,no,binary;>1MB;untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/pipeline_summary.json,erdos142-opus-computation,.json,4811,173,4811,c67ef39ecf9f48b052d33ec131449bbe801d5ec8252049f4f92a6f4e2425e07f,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/timings_seconds.json,erdos142-opus-computation,.json,338,14,338,7d621976d919b79ddc88592079a08fea4d937cfc7f8a2b62b17a5081c7c81f0e,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/out/run2/words_maxstep26.json,erdos142-opus-computation,.json,2456,139,2456,be1412396749b52d3dc994c05bcc164c20c1c7485f78740b59f793c7b9a9129d,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/plateau_check.py,erdos142-opus-computation,.py,16556,421,16556,a9ae298c53c7b852051fc89b875db818cff659259268fd741ed051b9c9ab590a,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/plateau_gen.c,erdos142-opus-computation,.c,14489,0,0,440385fbca26a5e468e138ab8d77535a63125fa1e755c00ce5edd19b6770c357,no,binary;untracked,0,0
+erdos142-opus-computation/plateau_d19/README.md,erdos142-opus-computation,.md,3797,64,3768,fe506bbfd4da1d949d2abd414d9063a7464064aa3af5d088e6cd2e46ddebc0a2,no,untracked,0,0
+erdos142-opus-computation/plateau_d19/run_pipeline.py,erdos142-opus-computation,.py,7116,155,7116,d0dcd21e0871f2118bce5aa0f8024588f5255522d1bee7924a29073f13e7c0ce,no,untracked,0,0
+erdos142-opus-computation/README.md,erdos142-opus-computation,.md,5904,99,5835,725baa3a13d1c87bdf4757d48736315d35f03918e307f5addc9359f125e36032,yes,,0,0
+erdos142-opus-computation/results/constructions_large.csv,erdos142-opus-computation,.csv,7978,62,7978,ff0f3fc1c5d7aad613937b71df156398d500f1b3008bb832b17236455ee7f89b,yes,,0,0
+erdos142-opus-computation/results/constructions_small.csv,erdos142-opus-computation,.csv,3606,212,3606,c0362e4c26e11a787f3d68f2e1a2a5963aea7c65c35358c905ccd4410d8a356c,yes,,0,0
+erdos142-opus-computation/results/constructions_summary.json,erdos142-opus-computation,.json,8887,426,8887,7f0912497599439ca290726a0f55a2cb93e7c75ac8e2956dc50ddd0d976233f9,yes,,0,0
+erdos142-opus-computation/results/exact_summary.json,erdos142-opus-computation,.json,2135,85,2135,97bd9d2fb792cf4046c8de0484a587a49692c1cf6d75d7b3296ef2dec4cf12b4,yes,,0,0
+erdos142-opus-computation/results/exact_values.csv,erdos142-opus-computation,.csv,22545,369,22545,e25f0dc8c2e1d1a8d845474afe780d8d79fc15eacf560c29623269956468802a,yes,,0,0
+erdos142-opus-computation/results/inductive_fits.json,erdos142-opus-computation,.json,88617,4606,88617,ea06b08d7ff27fca70e58188f0a9c5bca0bd90757957788ae314034be500d891,yes,,0,0
+erdos142-opus-computation/results/k3_exact_raw.csv,erdos142-opus-computation,.csv,6209,154,6209,857d329e56fc715f7270e38b6ab0fbe65283a60daa2cd6f2e1778d51a090a81a,yes,,0,0
+erdos142-opus-computation/results/k3_inductive_table.csv,erdos142-opus-computation,.csv,21403,212,21403,b754092a4a56f1fbf25a26c07781afd41026fc56320a5936940f65d6d31ee430,yes,,0,0
+erdos142-opus-computation/results/k3_maxsets.csv,erdos142-opus-computation,.csv,34532,109,34532,e201149705c07015b1170334f6ecb36282c36b500f50877bdc595391879d5dda,yes,,0,0
+erdos142-opus-computation/results/k3_maxsets_raw.csv,erdos142-opus-computation,.csv,31302,101,31302,55c14f7d05a6aaf5b1d4c401dda90da43456f8b1a64c5bda3bf7a4187e50fba7,yes,,0,0
+erdos142-opus-computation/results/k3_maxsets_raw_part2.csv,erdos142-opus-computation,.csv,3960,10,3960,ecbbbcfd85fad0f4dab83817c0b8d2110d7d70a249a049b25f25d9083afc321e,yes,,0,0
+erdos142-opus-computation/results/k4_exact_raw.csv,erdos142-opus-computation,.csv,6318,111,6318,f40cf7f822e0f5026c307922c9d4d30f6d0d1cc60d91f94fa9311e4ca605dc4a,yes,,0,0
+erdos142-opus-computation/results/k4_inductive_table.csv,erdos142-opus-computation,.csv,14314,143,14314,791aaaa0c62e281bab229519185056c10a20915c36c5a3b6f2160c6d07a2ef8e,yes,,0,0
+erdos142-opus-computation/results/k5_exact_raw.csv,erdos142-opus-computation,.csv,8627,109,8627,958eeefeada60a072301c78863106c2918a6ad823fca0291e1442edd05fc9c17,yes,,0,0
+erdos142-opus-computation/results/k5_inductive_table.csv,erdos142-opus-computation,.csv,11501,116,11501,98604c778fd7ecd87c1e8777a57ffe771f79da7b29e569e2a5694e52462b6d94,yes,,0,0
+erdos142-opus-computation/results/structure_checks.json,erdos142-opus-computation,.json,19234,1670,19234,b9830df2f0c3f2e6bfe4eef7410185dbae18f3515fc859219e42ac9118121da7,yes,,0,0
+erdos142-opus-computation/results/summary_all.json,erdos142-opus-computation,.json,8003,598,8003,116003b219070ef7654a4a29957c1927bba2f0abee31478188475b144370e1cd,yes,,0,0
+erdos142-opus-computation/results/uncanny_bounds.csv,erdos142-opus-computation,.csv,9838,146,9838,52c3ab55fe11a9fa129e5d64e739543e08241105c8de471aba93f5e45f90d0bb,yes,,0,0
+erdos142-opus-computation/results/uncanny_bounds.json,erdos142-opus-computation,.json,33624,969,33624,3bbca22b0a298d81c66e7683de13baeda1f1c9737dad378ed9381105a7fe5890,yes,,0,0
+erdos142-opus-computation/rk_exact.exe,erdos142-opus-computation,.exe,78028,0,0,c581282d9f79ee20c72315b25fb48a8042454ddd3093329dba1d8a8453f174bd,yes,binary,0,0
+erdos142-opus-computation/src/constructions.py,erdos142-opus-computation,.py,12003,330,12003,267f96315746e4c1780e46f8fc62516cd62bd80096877d654529f5d2d061e9a9,yes,,0,0
+erdos142-opus-computation/src/finalize.py,erdos142-opus-computation,.py,3675,85,3673,87a090d685df9777a86734661d023d335bde249f93911a26adb4a1df58fcefb7,yes,,0,0
+erdos142-opus-computation/src/inductive.py,erdos142-opus-computation,.py,10690,243,10690,b5292eb80d52f1ef6a5514a8e267831bc337630b079bae50f79b0cb3f1c9c035,yes,,0,0
+erdos142-opus-computation/src/rk_exact.c,erdos142-opus-computation,.c,18723,0,0,bb4b2fc4de9fab6e65598b27a612d389166d020b76b2b45a5516cc4e4d775c0d,yes,binary,0,0
+erdos142-opus-computation/src/rk_exact.exe,erdos142-opus-computation,.exe,78028,0,0,c581282d9f79ee20c72315b25fb48a8042454ddd3093329dba1d8a8453f174bd,yes,binary,0,0
+erdos142-opus-computation/src/structure.py,erdos142-opus-computation,.py,8741,198,8741,e9e118a4faea02842d2ef40170ec0cb4115f6c12518e1bfd65a922c71a81469a,yes,,0,0
+erdos142-opus-computation/src/uncanny.py,erdos142-opus-computation,.py,14073,295,14073,3d19ea0a721b2ae91c81d23a8981d7df8473fbc400ca36f16c2ee7ee7415aa79,yes,,0,0
+erdos142-opus-computation/src/verify_exact.py,erdos142-opus-computation,.py,6349,145,6349,227c163b9620cea4358f6871b043cad14176cd6859d4f180ffd1882db9d8be8e,yes,,0,0
+erdos142-opus-computation/verify_rerun/data/oeis/b003002.txt,erdos142-opus-computation,.txt,1350,212,1350,c953337666c33419f854211bb057d6d22995a6fcab038bed594bade3c1b95168,yes,,0,0
+erdos142-opus-computation/verify_rerun/data/oeis/b003003.txt,erdos142-opus-computation,.txt,872,142,872,d6c2fd25967bbaaf9637432270232aaf6edc282794daa2c94e45c1d4d3e87337,yes,,0,0
+erdos142-opus-computation/verify_rerun/data/oeis/b003004.txt,erdos142-opus-computation,.txt,686,115,686,4411f3d82de622fa845981dd773793aa65989f7d5b7b02e94f54a93af451f310,yes,,0,0
+erdos142-opus-computation/verify_rerun/data/oeis/b003005.txt,erdos142-opus-computation,.txt,910,147,910,4049431372f639f2589a84a280680fe439998eb228b79d25c738e57c54b15bba,yes,,0,0
+erdos142-opus-computation/verify_rerun/data/oeis/b262347.txt,erdos142-opus-computation,.txt,892,141,892,1fe2fcdbbdcefa9022ff2ab3489d9947f4b18ac338a70dbfcadc1feff1bdda6f,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/brute_k3.csv,erdos142-opus-computation,.csv,824,51,824,d70b402dca7f32e825c92d32e267eeab70725cf3daaf492442b411ac394acc97,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/brute_k3_long.csv,erdos142-opus-computation,.csv,1269,76,1269,57cdf0b02939ec1475190b43309810e1147c1ddb67e48bf890b07f79209908f1,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/brute_k4.csv,erdos142-opus-computation,.csv,1187,71,1187,8baea92cf1385883dd6cf4f7f5c83937ce0bca73886b5a7eb5fdb88af6ac73b8,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/brute_k5.csv,erdos142-opus-computation,.csv,1200,71,1200,0f4c8d5a7fca53d1580951bd824451b4ae2e8b63df262ca0dd26abddd6c534fb,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/compare_exact.json,erdos142-opus-computation,.json,4420,496,4420,1a52cba70496ce236f4ebde0915cbb9e399ca40e7e1a48f39b0aeb4f1588283d,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/k3_count_rerun.csv,erdos142-opus-computation,.csv,24422,89,24422,c961a7a6e7a3acd635454179e6d568754cecf23c5ed7534107ddcdbb99d7b3dd,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/k3_count_rerun.log,erdos142-opus-computation,.log,22,0,0,f233f72d7a0e071d2d9a21df3a7a795578f76bd7a87b27cf4255fb79088f9d4b,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/k3_dec_O2.csv,erdos142-opus-computation,.csv,4583,121,4583,24fa7cac1c4e3c5019e2657c1f1bc47ea2f4834eb394c1b54e87dc008a0abe3a,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/k3_dec_O2.log,erdos142-opus-computation,.log,21,0,0,b2d7962310cfd9641e930e7ff24f9ee970479290f942927d2b9dce7017be5cda,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/k3_dec_rerun.csv,erdos142-opus-computation,.csv,5561,142,5561,4c7c80850d37ec4297af46f85716ed9ea4d831d03aa695cd5a930cdb6ff750f3,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/k3_dec_rerun.log,erdos142-opus-computation,.log,23,0,0,14f4439613e50f07b0cb286176af013f9f0a77c2bbe9969ccaff133347aaa7b8,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/k3_noWa.csv,erdos142-opus-computation,.csv,216,9,216,e878296a09f966e7846b518ee46a9db3545c98b5bc91963336c25740331081d9,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/k3_noWa.log,erdos142-opus-computation,.log,0,0,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/k3_noWa24.csv,erdos142-opus-computation,.csv,0,0,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/k3_time.txt,erdos142-opus-computation,.txt,43,4,43,5aeeec19add24ce182622e5ed475f270b5de1c3844721e1ff75751bbfd55435f,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/k4_dec_rerun.csv,erdos142-opus-computation,.csv,5031,96,5031,1c04a8d72717e3566c90bc629f9bc380570b655a927f26c3b66315f312392ac6,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/k4_dec_rerun.log,erdos142-opus-computation,.log,23,0,0,fe3885ece212f53e4341f27b3e557f53e913dac3a640adbf46b278b49f830227,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/k4_time.txt,erdos142-opus-computation,.txt,43,4,43,b8054605264d0d438e65ddba2e87db2ba4331fbd18e427c417b8042846412a6f,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/k5_dec_O2.csv,erdos142-opus-computation,.csv,8167,101,8167,305d19251410904b3a6029dd0051281c50d8e0817d14c71e29c7eaed43fbc4d2,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/k5_dec_O2.log,erdos142-opus-computation,.log,21,0,0,6516c5506c7a8186bc8f9e5cc1e883b6f488a6f3f365e658f11a7929fabe9544,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/k5_dec_rerun.csv,erdos142-opus-computation,.csv,8592,108,8592,e8afff3785ef397f58e3968a58b41b44d0644942addc2668846f1fdc24b5447b,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/k5_dec_rerun.log,erdos142-opus-computation,.log,23,0,0,e4c7f5dbff0ecc4829e1c0b0cf2f359805d66cbfc93e6a144b04b54bceadd816,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/k5_time.txt,erdos142-opus-computation,.txt,43,4,43,2644a7f2053e5b55bf142c6b5b9eebcda2b30d088f3a421415ad4ab5df661236,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/lead_changes.json,erdos142-opus-computation,.json,1721,122,1721,1fb14c9607e701876d6af8c20cbf71b5c5c9a49580e5bf8ea0c35cf34162047b,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/rerun_constructions.log,erdos142-opus-computation,.log,8889,0,0,799691989d4a81effa3b052117eceb816887b1d82a80c7994823979fa3a52223,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/rerun_inductive.log,erdos142-opus-computation,.log,1621,0,0,03442508280c49056ecb5a6bb08640f0335a7283c88bd46b6832b0aa7a8198c6,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/rerun_structure.log,erdos142-opus-computation,.log,5429,0,0,f03eccbf1b7392082e69f7ae11ff931397dd9e7d63b63711ae2955244e1704a7,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/rerun_uncanny.log,erdos142-opus-computation,.log,6170,0,0,36c0549b1ad03d4cea073995f1a2ce526a6d7eee2601aedc7bdd0707dcd1cc8f,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/rerun_verify_exact.log,erdos142-opus-computation,.log,2137,0,0,c623c9b120f1fc42b40b2bf1638b3bc9731b1e45c3fbf9592a5e1f49c4e907b5,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/verify_constructions.json,erdos142-opus-computation,.json,5506,329,5506,459f29302b37ccd4be7efb427722f56d5d6c788e96ad1473686efbeabffea28b,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/verify_constructions.log,erdos142-opus-computation,.log,5508,0,0,d2d437c564d987bd21564c0d63c382bbe3bec3f8aba929acfa51448c48f7cf63,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/out/verify_misc.json,erdos142-opus-computation,.json,10616,546,10616,792b18f818b80b9591778704575268185d4d420cadbfc6336c5d89cb68fd2cbc,yes,,0,0
+erdos142-opus-computation/verify_rerun/out/verify_misc.log,erdos142-opus-computation,.log,10618,0,0,9ec7f0a61916db8ca819902a7994d183eb5d2afc6c280682cb6d8cc1d9748178,no,binary;generated;untracked,0,0
+erdos142-opus-computation/verify_rerun/results/constructions_large.csv,erdos142-opus-computation,.csv,7978,62,7978,ff0f3fc1c5d7aad613937b71df156398d500f1b3008bb832b17236455ee7f89b,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/constructions_small.csv,erdos142-opus-computation,.csv,3606,212,3606,c0362e4c26e11a787f3d68f2e1a2a5963aea7c65c35358c905ccd4410d8a356c,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/constructions_summary.json,erdos142-opus-computation,.json,8887,426,8887,092f12b7c4f9103a1ccdb884d7f21aa61271002897e59895c40be1f09a7c7ba2,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/exact_summary.json,erdos142-opus-computation,.json,2135,85,2135,97bd9d2fb792cf4046c8de0484a587a49692c1cf6d75d7b3296ef2dec4cf12b4,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/exact_values.csv,erdos142-opus-computation,.csv,22545,369,22545,e25f0dc8c2e1d1a8d845474afe780d8d79fc15eacf560c29623269956468802a,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/inductive_fits.json,erdos142-opus-computation,.json,88617,4606,88617,ea06b08d7ff27fca70e58188f0a9c5bca0bd90757957788ae314034be500d891,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/k3_exact_raw.csv,erdos142-opus-computation,.csv,6209,154,6209,857d329e56fc715f7270e38b6ab0fbe65283a60daa2cd6f2e1778d51a090a81a,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/k3_inductive_table.csv,erdos142-opus-computation,.csv,21403,212,21403,b754092a4a56f1fbf25a26c07781afd41026fc56320a5936940f65d6d31ee430,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/k3_maxsets.csv,erdos142-opus-computation,.csv,34532,109,34532,e201149705c07015b1170334f6ecb36282c36b500f50877bdc595391879d5dda,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/k3_maxsets_raw.csv,erdos142-opus-computation,.csv,31302,101,31302,55c14f7d05a6aaf5b1d4c401dda90da43456f8b1a64c5bda3bf7a4187e50fba7,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/k3_maxsets_raw_part2.csv,erdos142-opus-computation,.csv,3960,10,3960,ecbbbcfd85fad0f4dab83817c0b8d2110d7d70a249a049b25f25d9083afc321e,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/k4_exact_raw.csv,erdos142-opus-computation,.csv,6318,111,6318,f40cf7f822e0f5026c307922c9d4d30f6d0d1cc60d91f94fa9311e4ca605dc4a,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/k4_inductive_table.csv,erdos142-opus-computation,.csv,14314,143,14314,791aaaa0c62e281bab229519185056c10a20915c36c5a3b6f2160c6d07a2ef8e,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/k5_exact_raw.csv,erdos142-opus-computation,.csv,8627,109,8627,958eeefeada60a072301c78863106c2918a6ad823fca0291e1442edd05fc9c17,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/k5_inductive_table.csv,erdos142-opus-computation,.csv,11501,116,11501,98604c778fd7ecd87c1e8777a57ffe771f79da7b29e569e2a5694e52462b6d94,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/structure_checks.json,erdos142-opus-computation,.json,19234,1670,19234,b9830df2f0c3f2e6bfe4eef7410185dbae18f3515fc859219e42ac9118121da7,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/uncanny_bounds.csv,erdos142-opus-computation,.csv,9838,146,9838,52c3ab55fe11a9fa129e5d64e739543e08241105c8de471aba93f5e45f90d0bb,yes,,0,0
+erdos142-opus-computation/verify_rerun/results/uncanny_bounds.json,erdos142-opus-computation,.json,33624,969,33624,3bbca22b0a298d81c66e7683de13baeda1f1c9737dad378ed9381105a7fe5890,yes,,0,0
+erdos142-opus-computation/verify_rerun/src/brute_indep.c,erdos142-opus-computation,.c,2806,0,0,dbb0e9f09796aab795cb071714421075cc2d069ddd0f453865a32a0d7977d459,yes,binary,0,0
+erdos142-opus-computation/verify_rerun/src/brute_indep.exe,erdos142-opus-computation,.exe,62765,0,0,96584ddbf19f4914494d5f2a41f28fddbdf3bf81e112143e545a594633b49e8b,yes,binary,0,0
+erdos142-opus-computation/verify_rerun/src/compare_exact.py,erdos142-opus-computation,.py,5667,133,5667,40484d97c9f135f9a8d4cee01bf23e48de548c2b02aef30c5f808cf8527c5aea,yes,,0,0
+erdos142-opus-computation/verify_rerun/src/constructions.py,erdos142-opus-computation,.py,12003,330,12003,267f96315746e4c1780e46f8fc62516cd62bd80096877d654529f5d2d061e9a9,yes,,0,0
+erdos142-opus-computation/verify_rerun/src/inductive.py,erdos142-opus-computation,.py,10690,243,10690,b5292eb80d52f1ef6a5514a8e267831bc337630b079bae50f79b0cb3f1c9c035,yes,,0,0
+erdos142-opus-computation/verify_rerun/src/lead_changes.py,erdos142-opus-computation,.py,1984,44,1984,094efd4e488cada6334532202bf2f8dbcd2d48194945989ef63b948907cfe2c7,yes,,0,0
+erdos142-opus-computation/verify_rerun/src/rk_exact.c,erdos142-opus-computation,.c,18723,0,0,bb4b2fc4de9fab6e65598b27a612d389166d020b76b2b45a5516cc4e4d775c0d,yes,binary,0,0
+erdos142-opus-computation/verify_rerun/src/rk_exact_noWa.exe,erdos142-opus-computation,.exe,78028,0,0,d7a8d3b5e2f1c82c60b2302410bdf7d630c2709ec38a8c5e1383a35c76a1f0e9,yes,binary,0,0
+erdos142-opus-computation/verify_rerun/src/rk_exact_o2.exe,erdos142-opus-computation,.exe,78614,0,0,3a786a84aa0ba2cc1846c9820d1e408e13788a8b4229c514fb6bfb42087ef314,yes,binary,0,0
+erdos142-opus-computation/verify_rerun/src/rk_exact_v.exe,erdos142-opus-computation,.exe,78028,0,0,7bf3aa2cefd4c79b70d4af7e44dc702e13f56f2e64a0240ad3005e5d4234c732,yes,binary,0,0
+erdos142-opus-computation/verify_rerun/src/structure.py,erdos142-opus-computation,.py,8741,198,8741,e9e118a4faea02842d2ef40170ec0cb4115f6c12518e1bfd65a922c71a81469a,yes,,0,0
+erdos142-opus-computation/verify_rerun/src/uncanny.py,erdos142-opus-computation,.py,14073,295,14073,3d19ea0a721b2ae91c81d23a8981d7df8473fbc400ca36f16c2ee7ee7415aa79,yes,,0,0
+erdos142-opus-computation/verify_rerun/src/verify_constructions.py,erdos142-opus-computation,.py,8316,217,8316,673b9a62d8c14b6e6134f980c1c21ccf71940e08d2d68355a2a14c01f01a5769,yes,,0,0
+erdos142-opus-computation/verify_rerun/src/verify_exact.py,erdos142-opus-computation,.py,6349,145,6349,227c163b9620cea4358f6871b043cad14176cd6859d4f180ffd1882db9d8be8e,yes,,0,0
+erdos142-opus-computation/verify_rerun/src/verify_misc.py,erdos142-opus-computation,.py,9490,222,9490,bb1c3dcf274b7023d7bcf35a84e4b68bcd5e8bd25c6840452b0d47610867ef83,yes,,0,0
+ERDOS_142.md,(root),.md,14620,77,14596,fca22c611138bf77781df34e53e6a8827a967f3841334d980ed94e8dc938a6ef,yes,,0,0
+FINDINGS.tsv,(root),.tsv,55975,258,55973,16da750327e4223622e19f2418a97610afb74f943b69526f3430abe096f4e975,yes,,0,3
+FORMALIZATION.md,(root),.md,9506,162,9289,1f9698db25eff5e0aee47cadb45cdd52d03acaac82c008ecde140d0525ba2431,yes,,0,12
+FRONTIER.md,(root),.md,10761,45,10703,714bb258e65dc0125647151259d489140e9861339d25f87bdd788e876c894c0f,yes,,0,0
+GEMINI.md,(root),.md,13,1,13,42fbbc9d55ee0d149c90e4bf93abe8b7278a5482b232be6f5bfc59cc0465e694,yes,,0,0
+Google AI Search Ideas.txt,(root),.txt,377166,3643,372621,ecc56dd8576a7086a6f00fb099503af9218e951c4853d0f831d0890503f0e579,yes,,1,0
+grok-dossier/CHANGELOG_ENTRY.md,grok-dossier,.md,1321,19,1301,616c14bcbc83c3e3060fc4bc87f62dc97cd4ded5af14b2e2a08bca1b0e1b41d1,yes,,0,0
+grok-dossier/CONFLICTS_PROPOSED.tsv,grok-dossier,.tsv,3501,18,3501,e4976df38c3f222907282f5af7a57af5e152e2041ee6f736e6b7e67112e467ca,yes,,0,0
+grok-dossier/FINDINGS_PROPOSED.tsv,grok-dossier,.tsv,30875,72,30875,1da829cf732f41f6337e52960c6303347ec725250ec8513e84b16c5a5b084172,yes,,0,2
+grok-dossier/lab/bA003002.txt,grok-dossier,.txt,1365,227,1365,6efd1e6a5cb92fe76610b089d1b289628038e3b503873b52e4979cb1e499d971,yes,,0,0
+grok-dossier/lab/bA003003.txt,grok-dossier,.txt,872,142,872,d6c2fd25967bbaaf9637432270232aaf6edc282794daa2c94e45c1d4d3e87337,yes,,0,0
+grok-dossier/lab/bA003004.txt,grok-dossier,.txt,686,115,686,4411f3d82de622fa845981dd773793aa65989f7d5b7b02e94f54a93af451f310,yes,,0,0
+grok-dossier/lab/bA003005.txt,grok-dossier,.txt,910,147,910,4049431372f639f2589a84a280680fe439998eb228b79d25c738e57c54b15bba,yes,,0,0
+grok-dossier/lab/g1_consistency.json,grok-dossier,.json,4660,286,4660,1b64e23e45e0a27523718c372f6c95cb29a3cefe5552dd23461903ef69437fad,yes,,0,0
+grok-dossier/lab/g1_consistency.py,grok-dossier,.py,2411,47,2411,6054a4f3161d8d7e8273e49b54d97662df91166af7986396a595fd028433c28e,yes,,0,0
+grok-dossier/lab/g2_k3.jsonl,grok-dossier,.jsonl,27556,77,27556,f2bed08523e1111ef86ade2c1b3fe0b85b903b97aed3254a829bc847fa9e79b0,yes,,0,0
+grok-dossier/lab/g2_k3.log,grok-dossier,.log,11235,0,0,4ae381d72712acca21cebc3e6e65743a224adb12b464e283477507717f18c769,no,binary;generated;untracked,0,0
+grok-dossier/lab/g2_k4.jsonl,grok-dossier,.jsonl,24849,67,24849,4ade9edd517fffb92e3e0e9af310f9b77098b7cf907da9294cb16b2a8ab47233,yes,,0,0
+grok-dossier/lab/g2_k4.log,grok-dossier,.log,19456,0,0,86609c4a86f7b9b5b9ee0f594acc6e1c431cda1a7d7da50e35dd098830215740,no,binary;generated;untracked,0,0
+grok-dossier/lab/g2_k5.jsonl,grok-dossier,.jsonl,44482,102,44482,f1567a12953fb0a75c23753f57c556e3bcb3f90495c909daa44b7cd17573dc69,yes,,0,0
+grok-dossier/lab/g2_k5.log,grok-dossier,.log,29658,0,0,1a0d675438aaf029d64eb0696fde45d1f84c86b3e8d3f7283a3d0e0900d07b82,no,binary;generated;untracked,0,0
+grok-dossier/lab/g2_k6.jsonl,grok-dossier,.jsonl,32819,80,32819,9cf5b565a2b4983b317a7c0309ca1deb5899240380e44f9d753b1b1d9fc14c64,yes,,0,0
+grok-dossier/lab/g2_k6.log,grok-dossier,.log,22875,0,0,5f47bc719d63ba3415979be7bdc90840367e6af1e6adf9a6c70b6c05881c6dc4,no,binary;generated;untracked,0,0
+grok-dossier/lab/g2_sat_cert.py,grok-dossier,.py,3053,63,3053,b99932c3b206f53092efccb9a6e30d37dbdb1be75c8fc225cadd3c4e7a297ab7,yes,,0,0
+grok-dossier/lab/g3.log,grok-dossier,.log,1088,0,0,2a9aab2ff258413513a11152f7fdcbfa3740c6d502c874d60829d82424cc3840,no,binary;generated;untracked,0,0
+grok-dossier/lab/g3_maker_breaker.json,grok-dossier,.json,121,6,121,fe90066cf0ab7c1dbe2d3126a5a32b03f6c38a20a6999dcdb67bc6803400c24e,yes,,0,0
+grok-dossier/lab/g3_maker_breaker.py,grok-dossier,.py,2683,57,2683,4280efca040ac6b1cc4b098db01f6a5b535b35e02ee1d6b0af36cd0762efa211,yes,,0,0
+grok-dossier/lab/g3_validate.py,grok-dossier,.py,714,15,714,f82518cab773988a63395f37ab68b51fa61c4e8fe8c35e04734473f1bf2b3937,yes,,0,0
+grok-dossier/lab/g3b.log,grok-dossier,.log,402,0,0,da8151ba24243044251beac0b162350f2e0c108bc049766f9430fa7724ca333c,no,binary;generated;untracked,0,0
+grok-dossier/lab/g3b_k5.py,grok-dossier,.py,391,9,391,20f3fc8ce16a6982c337ed899a137d084525da1d9c1d53fd0cf14ec5201d7af5,yes,,0,0
+grok-dossier/lab/g4.log,grok-dossier,.log,4908,0,0,9491602d819fefdcca8923b2a1c12e6a09b35bcafb433cac32da8e06e96e2a70,no,binary;generated;untracked,0,0
+grok-dossier/lab/g4_supersat.py,grok-dossier,.py,1851,31,1851,ae5f65f548bbd54e23d8aeb779f0bcd022639e808a5231963fc89a8ea02ebaab,yes,,0,0
+grok-dossier/lab/g4_supersat_3_80.json,grok-dossier,.json,7856,1,7856,f367427e1b775dc8159a439bc945d581150756f695f6d891dbf4b048ba156abc,yes,,0,0
+grok-dossier/lab/g5_salem_spencer_limitset.json,grok-dossier,.json,681,38,681,4825ffc94df6572508323f3c1212726d314b04e4c22403294f67ccee9e6d16e3,yes,,0,0
+grok-dossier/lab/g5_salem_spencer_limitset.py,grok-dossier,.py,1282,30,1282,2d9847281a8bf9c6b53ea9b8410196d901d2ad4a5abd2f7d21bd72f35265a07b,yes,,0,0
+grok-dossier/lab/g6_formula_screen.json,grok-dossier,.json,2129,116,2129,0a64aeb254fd55269e79b2783886956ca3c3661a727660a6cdcf71e047f46c8e,yes,,0,0
+grok-dossier/lab/g6_formula_screen.py,grok-dossier,.py,2404,31,2404,b700e82c37b8a9a1049c66e2c433b1bd60db9d19dd6a681d1cc3d7955d5ed569,yes,,0,0
+grok-dossier/lab/MANIFEST.sha256,grok-dossier,.sha256,2426,0,0,9557a4a3d529325b6b8eff45634b43d6ae21464a920cb9486453f06b5044f957,yes,binary,0,0
+grok-dossier/lab/README.md,grok-dossier,.md,3740,42,3720,6a14f94edb88039238e25efac629072cce66f269abf534324a3bcb7a1580f598,yes,,0,0
+grok-dossier/lab/watchdog.log,grok-dossier,.log,74,0,0,423aac6e105b649f4fd73da2c8a8a40e6b1da1beb8c423e4728590e7f4aa6800,no,binary;generated;untracked,0,0
+grok-dossier/MANIFEST.sha256,grok-dossier,.sha256,1266,0,0,51181dd067243fde836ff698f3fdadc16eaa4987dee9ffd025f6bf741705e6ec,yes,binary,0,0
+grok-dossier/README.md,grok-dossier,.md,1424,17,1419,b9ad123ace06f8226bf37b32b65f061464acf66fdf95139079d62e8a7062e74b,yes,,0,0
+grok-dossier/SOURCES.md,grok-dossier,.md,5933,42,5839,e7f94ab1818687070ee93c29615d7504b364506894ec8d970abf09df332c1b7f,yes,,0,0
+grok-dossier/tools/assemble_report.py,grok-dossier,.py,740,10,740,c51f7114091b2f0eef6349ddab453afe337d4448bf987514c7c3992fae36fe3a,yes,,0,0
+grok-dossier/tools/build.py,grok-dossier,.py,3563,58,3563,085f821ad85bcb5785e552eccc472db16bd682239af4ace128d12047175079f8,yes,,0,0
+grok-dossier/tools/build_summary.json,grok-dossier,.json,1428,116,1428,1d1ec5ce63f34bfdcf6e820319b83305ee73d5bb266a4c591fe4e3e6c2308a5b,yes,,0,0
+grok-dossier/tools/make_pdf.sh,grok-dossier,.sh,725,0,0,0eea2b5bc87a3e85ef4f8dc4535ab660d7046aa23e6fe1adb0d70f8433327be9,yes,binary,0,0
+grok-dossier/tools/report_table.md,grok-dossier,.md,33428,73,33428,a2ca482c97174546f51f1ded1a8249171ae26a734b50c8da21dd5d306cce85af,yes,,0,2
+grok-dossier/tools/rows.py,grok-dossier,.py,30924,76,30924,f7830a5267c2e852d47075cdd227529d4772e7d020a29e4b625fb06084fcc947,yes,,0,2
+grok-dossier/WHITE_PAPER.md,grok-dossier,.md,20484,254,20089,145ad7e1144963ab5c04f173f526489ca4039773c0416aac3429dfe35bb7ed4b,yes,,0,1
+grok-dossier/WHITE_PAPER.pdf,grok-dossier,.pdf,203276,0,0,b4ef713d37d2a3b4bb6b27a1099607a24cd0d1350e32d00c56770ec11764ad61,yes,binary,0,0
+half-extension.png,(root),.png,84041,0,0,c8f5cf46beff6d47d41fc10c5cc7dcac9614e4937d9104641f85c5adf2427eaa,yes,binary,0,0
+half_extension.json,(root),.json,48052,3378,48052,edf5b8fbccf771e13b7463371f8bcd4d77caece2c75cbda0cafca7e9eb2b1124,yes,,0,0
+half_extension.py,(root),.py,5652,140,5652,d7d11b6bb0fbfbbece42b8f81fee90c7a5478a17b6363b5b3f206016a8dd8232,yes,,0,0
+HARDENING_LOG.md,(root),.md,6537,99,6423,f410ec60a59c32c1697c00e0300598cbfef28ed42f5fb395793ef68b989c8ed5,yes,,0,1
+HYPOTHESES.md,(root),.md,7784,122,7600,7d760ba12745a19885723a85ce8a8550d8d18481fd28c7b825ee43f26afd9edd,yes,,0,2
+INDEX.md,(root),.md,3848,88,3820,7da1a871fbbf843b4fa39a67e4e37a74b8a57099178bb3c18c42ca3144e7b53c,yes,,0,0
+justfile,(root),(none),958,0,0,318eeb106dacda867f298e3a57188258f555a2b51e2c6852bf3c8153ea62e71d,yes,binary,0,0
+lab/analysis.py,lab,.py,14800,349,14792,d5745a58920eeab0cf44f93560cdfcf6c31403796a12537691eeb8c32e9a97fc,yes,,0,0
+lab/astra_phase_breaks/phase.cpp,lab,.cpp,9318,0,0,bbedd9888be7d9f6e706efcc092cb5a5c572394d9b67d9045a0b45450170ced6,yes,binary,0,0
+lab/astra_phase_breaks/README.md,lab,.md,5557,49,5554,a88c6f43ebba4b3a39ff3c9dda94e10ba0ea5de77a9404959771f5aabd30c497,yes,,0,0
+lab/astra_phase_breaks/replay.py,lab,.py,4801,106,4801,fc38bb116c6b07f30ae7cb861e81391bf666c5dc684449a90777724f318ea36c,yes,,0,0
+lab/astra_phase_breaks/result.json,lab,.json,1180,54,1180,d60e0d6b0d769ecfa3d6ae7ad0d24cc29bfcfaf22eda69adc5986f765f6bfadf,yes,,0,0
+lab/astra_saturation4.json,lab,.json,2666,251,2666,ca8c0b9fc3ab9889bc30a9c5c3384eb099a5a707298729153558fc2dd284f81c,yes,,0,0
+lab/astra_saturation4.py,lab,.py,1131,33,1131,8c90e25cc5dc1239760f2d2d7a017a648fa9668d9be99f9524aff5400284a7c0,yes,,0,0
+lab/astra_sparse/census.json,lab,.json,43957,2066,43957,1bd555c33bd7df007907b49410cde05982825b60bfbf80ba70c7d57a2404910f,yes,,0,0
+lab/astra_sparse/census.py,lab,.py,7295,179,7295,1c1dd58757da14d369e0828d6c0486e71d0fc1039d2051cb6d579c34b19033ce,yes,,0,0
+lab/astra_sparse/pair_certificates.json,lab,.json,3116,162,3116,d67f7cb3ae59f3fe543807ec8ed369a4d900cea07e9b293f489362b1a6aed389,yes,,0,0
+lab/astra_sparse/pair_check.py,lab,.py,3146,93,3146,03c59e58b45b80549c8883079d243e3c555320ad26900ad5cb0fbd27ac97e3e5,yes,,0,0
+lab/astra_sparse/README.md,lab,.md,10456,89,10437,1f063f890282efd881d0192a1811bb99406dedc1c1319cd725c5d99758bf941b,yes,,0,0
+lab/astra_sparse/test_sparse.py,lab,.py,3832,91,3828,4cc1b9fa213021cad4622dbe3686880d71e3fcb08548815b5b9b123281a1fc14,yes,,0,0
+lab/astra_step27/README.md,lab,.md,5272,50,5270,953ebf12f7c600f4aac432795390093ab8d76003a18bd1aa1b6ffcad4b3dbca8,yes,,0,0
+lab/astra_step27/replay.py,lab,.py,7167,189,7167,7d1624f5303c3280a40c63447edef2c5b7e5cd8a7591650ba266f597cb29be32,yes,,0,0
+lab/astra_step27/result.json,lab,.json,3871,124,3871,1d7ab12ed195a0746afc2eabf808a5bd6e4de8ac6a1acc1afb3b9ddcfb25212a,yes,,0,0
+lab/astra_step27/tight_core.cpp,lab,.cpp,5336,0,0,1b44813e8320b145016e4904d0581ad79a40547211a4c906688e53b306172091,yes,binary,0,0
+lab/astra_step27_lower/README.md,lab,.md,3377,32,3377,52f43cc1498e8fe4c050702875db0af36f6c764b58659652590a4a84c1465765,yes,,0,0
+lab/astra_step27_lower/search.py,lab,.py,2387,60,2387,b361c6923f5e4c83e916f5db247dfc1e5f5ebc8afd0dd4394ec8287e2f468fae,yes,,0,0
+lab/dedupe.py,lab,.py,37976,818,37968,f028ba01c942ca0282defb816305ffeec884ffc36fd847ef5839c3626d757904,yes,,0,3
+lab/entropy_count.py,lab,.py,5070,140,5070,52291f7a7fc39ad36a42f7a5316ca17ca952d22d089759b466ca76dd98dfb598,yes,,0,0
+lab/neon_plateau_replay/audit.cpp,lab,.cpp,1965,0,0,171047e5969ed210fa53340ad655d4498ba46df66031f6805ed8977e0116a844,yes,binary,0,0
+lab/neon_plateau_replay/README.md,lab,.md,4184,34,4181,a980da7de270056bdde71f711a9f55a2ac70cc65b0ed4036151d7d015f04b6ef,yes,,0,0
+lab/neon_plateau_replay/replay.py,lab,.py,2535,58,2535,6d45438ecf1ba350f1a7e7b371496091272a380a7a0effeebeb0b1ecdce466c4,yes,,0,0
+lab/neon_plateau_replay/transcript.txt,lab,.txt,413,6,413,11ed5c39bd70af8777fa23e0c6ac47d95ee3ae41cb80e642346822ad0fb086d0,yes,,0,0
+lab/out/analysis_run.log,lab,.log,9117,0,0,85b0296a8c468511c81085c4fa8adbbe4a3758eaef70e003c486d49afb389a76,no,binary;generated;untracked,0,0
+lab/out/beta3.csv,lab,.csv,771,19,771,c128fd264ca00c5f335b917a7a780ecba0942b374bdfcdea4987e196ee8296c9,yes,generated,0,0
+lab/out/beta3_D14.err,lab,.err,0,0,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,yes,binary;generated,0,0
+lab/out/beta3_D14.json,lab,.json,291,14,291,d746683c4ad31a1bcfd27d4ec6a4f4bfed38aecd97b133d96927e17cd9d4a353,yes,generated,0,0
+lab/out/beta3_D15.err,lab,.err,0,0,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,yes,binary;generated,0,0
+lab/out/beta3_D15.json,lab,.json,292,14,292,d5513488a05da18280845c7e560fd8343e5bb3c231eb36f84952d83d60e410a8,yes,generated,0,0
+lab/out/beta3_D16.err,lab,.err,0,0,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,yes,binary;generated,0,0
+lab/out/beta3_D16.json,lab,.json,293,14,293,e90c5fe649768d93d07ffe44e18be5de6236536d5cd978b5c7d419986791f096,yes,generated,0,0
+lab/out/beta3_D17.err,lab,.err,0,0,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,yes,binary;generated,0,0
+lab/out/beta3_D17.json,lab,.json,293,14,293,cf52dad7872d9c9e23d3db38c4b3947ecbc7119bb7fb072a19e0fa5348dde87b,yes,generated,0,0
+lab/out/beta3_D18.err,lab,.err,0,0,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,yes,binary;generated,0,0
+lab/out/beta3_D18.json,lab,.json,294,14,294,2958ce036cc02efc799f6672664ffb4a21fc958b0d5e2aea39ec6ff6dc8a1587,yes,generated,0,0
+lab/out/beta3_D19.err,lab,.err,924,0,0,d126981897640bb63f4eb2a07fd19a5112d1825a22cbd4d3b6f5dbd6ac8448dd,yes,binary;generated,0,0
+lab/out/beta3_D19.json,lab,.json,0,0,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,yes,generated,0,0
+lab/out/beta3_D20.err,lab,.err,937,0,0,af662f2454d41b9f945ee4c2140dc982517da790381718fd007953e40d2aa1bf,yes,binary;generated,0,0
+lab/out/beta3_D20.json,lab,.json,0,0,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,yes,generated,0,0
+lab/out/beta_extension.log,lab,.log,145,0,0,782812201e01fdc6759dbac2f056f425a7fd6e60b8f412583c130a5eec948fef,no,binary;generated;untracked,0,0
+lab/out/coverage.csv,lab,.csv,494,21,494,9e19e9ac11518cc2ea5fdd13f7c8593ff4afb31f62039c593cff2a270376bb5e,yes,generated,0,0
+lab/out/dedupe.json,lab,.json,307186,9846,307186,19a5f257bc968a64da3dedc67519d54fa125f86d0b7fa1fd296c6dc1cce80650,yes,generated,0,5
+lab/out/entropy.json,lab,.json,4857,235,4857,a009d5271c62ffe7bce2385a15448e7afccd626e288f129759cb9368880e362f,yes,generated,0,0
+lab/out/entropy_check24.json,lab,.json,3644,179,3644,b5b7edb4c24f6ae305cf05e439395d4a3b541e7fca28ce02dd7ba8ad19c78c16,yes,generated,0,0
+lab/out/entropy_run.log,lab,.log,1813,0,0,cf615ffa6f7e7412c2be399e9a37f133b392ac1c72e1ec8ee16b0b1d9534ff8f,no,binary;generated;untracked,0,0
+lab/out/lean_axioms.log,lab,.log,409,0,0,a04ac4ee85fee37207e1a9daa43fcbbaca18bb01bd48a37b93d945dd88d4e025,no,binary;generated;untracked,0,0
+lab/out/results.json,lab,.json,95291,4269,95291,055820783eec013e9128b14ae12ca6a61ee1d8662f6e8f55644235d7abed2768,yes,generated,0,0
+lab/out/run_log.json,lab,.json,7222,349,7222,9f1b5374083fbd775c4e5d5ce9d47ee7c93783a90a4fdcdbe01337da33f84b9e,yes,generated,0,0
+lab/out/summary.md,lab,.md,3555,70,3548,47d0f46cdc3832881b29e0bfe1da5f3d878cde3e6f83681b47c749b86c165b53,yes,generated,0,0
+lab/sparse_formal/FormulaAudit.lean,lab,.lean,5554,142,5327,0668492196c944af506e4879dabc8c7613203b4fd471cd3bd0e44315a298d54d,yes,,0,0
+lab/sparse_formal/k6_pair_certificates.json,lab,.json,25313,211,25313,8699ca2b3aa72e3295b262e10b1917025eeb701a624c64da6c0627d98afbd036,yes,,0,0
+lab/sparse_formal/LocalWindows.lean,lab,.lean,1618,41,1608,3c8a9e972d343b24f5c2d1fd04d75eb2fcc38b6616be3f9034c5ff03aafd7c63,yes,,0,0
+lab/sparse_formal/replay_constant.py,lab,.py,4160,85,4160,7d20c70e26a0e4b984f65f5ea0bb1c1930b3034c36fb68e98dfc76b0de332ab5,yes,,0,0
+lab/sparse_formal/verify_k6_pairs.py,lab,.py,3671,92,3671,93c7529a11d6b4427e8b4cb95d20721d3bd40f67ecdb582e563131ce4c348dee,yes,,0,0
+lab/tests/test_dedupe.py,lab,.py,9757,184,9757,d1012b6a18ec1d7a726d1f8c8c142d24274791f01dbdb357536b95782bea5ef9,yes,,0,1
+lab/tests/test_lab.py,lab,.py,6699,147,6698,b0068c5d63cb2d20b854087e3ed544f5c16c798d5304d09a0958bb59a92e571e,yes,,0,0
+lab/tests/test_registry_schema.py,lab,.py,1435,37,1435,95b429ba53a94f828a806f4adb6897cbac348b92acdb763e2f85121ebc144959,yes,,0,0
+lab/tests/test_step27_correlations.py,lab,.py,1558,39,1558,81d9c1f5f10b6390476905ba8d6476c000c36902d9654c5291ae52d4e050ff7e,yes,,0,0
+lean/Erdos142Patched.lean,lean,.lean,5533,136,5352,cae66fc1f3b699a887ac4776dc619fb06c7169abc09251b10208810d4235c04a,yes,,0,5
+lean/lake-manifest.json,lean,.json,152,6,150,cde6ecae9bc45b0f978c65608c0b6bd5c849f0c94ab7ad3e507e474eec670928,yes,,0,0
+lean/lakefile.toml,lean,.toml,184,10,184,a675ff63363c32a70e7517330af2b72da47f0b3287e1f65cf522b635513eed46,yes,,0,0
+lean/lean-toolchain,lean,(none),25,0,0,ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c,yes,binary,0,0
+lean/VerifyAxioms.lean,lean,.lean,249,7,249,718d71c482399afe8d9619e4cd7c567b93e2f99ec355c4830fdcd1a903076126,yes,,0,0
+LICENSE,(root),(none),1287,0,0,517792609fc33c5867139deed4dee5cff9f32d07217d6b32582dc782bc4d177a,yes,binary,0,0
+LINK_STATUS.tsv,(root),.tsv,2237,29,2236,3037af345220de1209c6797a1f4b29f060e566e497e0df9c4f6fdc53fadcfdf0,yes,,0,0
+llms.txt,(root),.txt,1777,35,1767,52f80b594fdd4969f04878dac91c2430f4d404f0b65e664bf41c7ae18b56640a,yes,,0,0
+MANIFEST.sha256,(root),.sha256,65947,0,0,5412ab398cedaa653357cb1854d5e5e780955bbd506b67950b491e5cfaa1733e,yes,binary,0,0
+mcode-lab/ERDOS_142_INTEGRATION_CHECKLIST.md,mcode-lab,.md,13322,119,13319,b719847a82aa8cf4b5745eddfee4a81fc061c5916d68afcbb6e8b23adac89deb,yes,modified,0,0
+mcode-lab/HANDOFF.md,mcode-lab,.md,9091,111,9091,d4aec830122f28a422903efaa1f61061650f5b60f5e5a87542f42a2b302b41d1,yes,modified,0,0
+mcode-lab/notes/pollard_codex.pdf,mcode-lab,.pdf,208816,0,0,c456b1affff8b8b682e03998a18ea4f0e33c5d7b1d8738c9badb219ff4051de0,yes,binary,0,0
+mcode-lab/notes/pollard_codex_excerpt.txt,mcode-lab,.txt,14811,203,14293,1a024239b63d10f28c4060203c3529180b5db1ba7eb561caea294de5ea995cae,yes,,0,0
+mcode-lab/notes/REVIEW_REQUEST_ISSUE.md,mcode-lab,.md,8113,71,8113,5a798e68a5ef12cf8e8c8fb088ff55c9b2a3681e82e02062a3b7b9da8e39db3d,no,untracked,0,0
+mcode-lab/probe/_fix_newlines.py,mcode-lab,.py,1184,43,1184,acad8db24f3c0eb12105efe046272f6f99e363e2c51ee688d692e7c2c4a516a5,yes,,0,0
+mcode-lab/probe/_fix_pagecount.py,mcode-lab,.py,1322,42,1322,f0dd54e11b3510b0d156faaade354f73463a049740df25b3ec0564fec2b45d2b,no,untracked,0,0
+mcode-lab/probe/_lf_normalize.py,mcode-lab,.py,590,17,590,b98d4d0190d73223b86fca2da306625c3c4e8842c1012e5f5baf2ab5e6c3aa03,yes,,0,0
+mcode-lab/probe/_patch_ledger.py,mcode-lab,.py,10632,173,10620,449f591679b75ae0b37b16e5f6a7ee226f6469f05cdaca5bdc2e6d10cc571d8d,no,untracked,0,0
+mcode-lab/probe/_patch_paper2.py,mcode-lab,.py,2381,32,2381,13eeb07b843b433f5b0b011dba469eb823fa67983411b15c33cc95ee9ad8ab25,no,untracked,0,0
+mcode-lab/probe/_patch_paper3.py,mcode-lab,.py,3789,74,3789,bebf29a670714916aafa7a6893efeac8f7b4a3ea217abe901cff5f1d99c5ea46,no,untracked,0,0
+mcode-lab/probe/_split_claims_table.py,mcode-lab,.py,2554,60,2554,e2378e76f0f3fc938a75da5eb1e98b86b8d038a68f273eac9510f5cdfe81fcc3,no,untracked,0,0
+mcode-lab/probe/certificates.json,mcode-lab,.json,7060,338,7060,4accc4a03196e620dafcdf35e65f51c605b0dbf34885d622733a162ebf541a66,yes,,0,0
+mcode-lab/probe/constraint_cores.json,mcode-lab,.json,8576,498,8576,5b8ce2eadb65b2d3ddedfc5054a4ad3562d30ef2a969ecc9ce7a5972af14c8bd,yes,,0,0
+mcode-lab/probe/constraint_cores.py,mcode-lab,.py,4690,127,4690,459b26be102fbbc0b165bc2e6fc8480ae42fd531c9bd0bbfd754a554bb61ac30,yes,,0,0
+mcode-lab/probe/diag.py,mcode-lab,.py,545,12,545,4456c276b7e4878ef1449f028b70d53dec6a659ffa582162ad72f439c23b29b7,yes,,0,0
+mcode-lab/probe/diag2.py,mcode-lab,.py,890,27,890,36e46b553aa59450f48dd0b9c445732359e8a14337d682b9a8f5e02863d54464,yes,,0,0
+mcode-lab/probe/finite_range.py,mcode-lab,.py,8640,228,8640,c1c95374f12135125b506f10721e56b21b6a7fdfc21bcfa831ebf00a27892a90,yes,,0,0
+mcode-lab/probe/half_extension.json,mcode-lab,.json,44674,3378,44674,930767a4e29de26c0bedb53d0b816e573d4f7ea787810eeb608e55b40568f0d2,yes,,0,0
+mcode-lab/probe/half_extension.py,mcode-lab,.py,5652,140,5652,d7d11b6bb0fbfbbece42b8f81fee90c7a5478a17b6363b5b3f206016a8dd8232,yes,,0,0
+mcode-lab/probe/mcode_alpha.py,mcode-lab,.py,9892,261,9892,09d5b8c5deca6bd21a478f6aeb1264997b005791994d48ab60e1ed3ea5c1bf39,yes,,0,0
+mcode-lab/probe/mcode_classify.py,mcode-lab,.py,3821,81,3821,53dd4cb938c276fa0cbabe9a6f931332008c2b0696635d4e40402a6bd439c6e6,yes,,0,0
+mcode-lab/probe/mcode_conflict.py,mcode-lab,.py,3085,73,3085,d14ce7474281f7ecb756879af5b9a0508c9a49f7029ddc7d06b62fa75f56dae0,yes,,0,0
+mcode-lab/probe/mcode_frontier.py,mcode-lab,.py,5688,143,5688,946c5c15d3cded1238c3f7d3b93a3e1493c455d8660c8e105306e75d02c106ac,yes,,0,0
+mcode-lab/probe/mcode_rk.py,mcode-lab,.py,2855,81,2855,0079df8b6722f31e32063a2475a952b88d7107e7b3d039b63553dcc03f546449,yes,,0,0
+mcode-lab/probe/mcode_selftest.py,mcode-lab,.py,1601,49,1601,569cf519bcb752b9ca6766098fb78161d629f0b50a547281a1c9ce1b10971156,yes,,0,0
+mcode-lab/probe/mcode_verify.py,mcode-lab,.py,13103,306,13103,ce37461a9c5d423b2c45a7207bec9a39c0789e8da4859db40c365864f0334a0c,yes,,0,0
+mcode-lab/probe/verify_halves.py,mcode-lab,.py,3362,83,3362,6285238d3db8df95084947e3e4f305e76982f41af6d8b0bfa44e679508ad096b,yes,,0,0
+mcode-lab/results/frontier.json,mcode-lab,.json,55929,2194,55929,8ddb034865d264f56500e21e83636eedd47698c19efb2c1ca472c9f46764ef6b,yes,,0,0
+mcode-lab/results/frontier_classification.json,mcode-lab,.json,15450,829,15450,245b696b643e00287c64293eb2639d1d233c188ea624d18c7b443314879aba58,yes,,0,0
+mcode-lab/WHITE_PAPER_Erdos142.md,mcode-lab,.md,48007,471,48006,409702b836ea4ab810f0d19289fcc26171461eda31db06a57aa2ba10ae254afe,yes,modified,0,0
+MYTHS.md,(root),.md,5356,111,5260,cf80e8dc0727c424aa4dafe15af6a4e0abd001d5fea289b77f285950c27c7569,yes,,0,0
+neon4-dossier/.gitignore,neon4-dossier,(none),56,0,0,3675bc77f3f296acfc5d2dba368122b626692aa0f6583e7a90e77d509e6336c8,yes,binary,0,0
+neon4-dossier/AUDIT_LEDGER_R7.md,neon4-dossier,.md,25779,202,25565,013dc6a2df28eb47a6447f9f04ba992429e3d370d23cbd229f40dbd5a05ee0e2,yes,,0,0
+neon4-dossier/CLAIMS.md,neon4-dossier,.md,14617,77,14598,f87e9707fd3d811e4f207b3a73307d850c064f0676df699a140f315f106a0341,yes,,0,1
+neon4-dossier/lab/figures/neon4_leeyang_games_horizon.png,neon4-dossier,.png,309401,0,0,e80424a2ded73633eecf184430a0ccf08b7982fcf97c2bcf93b16f8a921faa5d,yes,binary,0,0
+neon4-dossier/lab/figures/neon4_opposite_and_spinglass.png,neon4-dossier,.png,430055,0,0,b397738795252117c1ea32e8a84a3e59cac570ceb82d70897c88109e1815d472,yes,binary,0,0
+neon4-dossier/lab/figures/neon4_wave2_beta19_entropy_sat.png,neon4-dossier,.png,415512,0,0,4aebe5fc6665b20e7beded262d551499a47fc15bfafc741c1a2edad02e79b5f7,yes,binary,0,0
+neon4-dossier/lab/plot_neon4_visuals.py,neon4-dossier,.py,13447,236,13441,0277dadc72c1e145d0ef35cb6507acd462196f37ab1f6b192c55889e1f2566f9,yes,,0,0
+neon4-dossier/lab/plot_wave2_visuals.py,neon4-dossier,.py,7930,167,7808,9cd36c7a453d04ce5fb8da9dd9265a7a26851d75559a05bacec96ae8b075a0e6,yes,,0,0
+neon4-dossier/lab/probe_behrend_horizon.py,neon4-dossier,.py,16433,382,16429,4cb7324eb521f42e86ec168aac8aca2b8aafb439e188f61743b756d69a157615,yes,,0,0
+neon4-dossier/lab/probe_opposite_duals.py,neon4-dossier,.py,33823,779,33819,d8a6566ab5cd3623be6de466234311414b2d19c9bb90e05ccfab3febc71e94cf,yes,,0,0
+neon4-dossier/lab/probe_spinglass_fourier_games.py,neon4-dossier,.py,29806,776,29802,29d4366307422c688dae231fda3beb3058e7cf426051093b73b60242d880a3a7,yes,,0,0
+neon4-dossier/lab/probe_wave2_flows.py,neon4-dossier,.py,20667,520,20664,62084a1fe814ba8c2ec2d4a7970a113ccf234494e5bc41e9f3e3c04853276c06,yes,,0,0
+neon4-dossier/lab/results/beta_exact_rust.jsonl,neon4-dossier,.jsonl,11872,37,11872,896a1daed012cf97d990f9c618742e39349f6bca9602fdc893a8f8f1e0172a05,yes,,0,0
+neon4-dossier/lab/results/entropy_I3_1_46.jsonl,neon4-dossier,.jsonl,5759,46,5759,5eb77fdfac69730dd418b7aebf3ad3e9434dd57d2589af73254ecc2b2941f872,yes,,0,0
+neon4-dossier/lab/results/entropy_I3_1_52.jsonl,neon4-dossier,.jsonl,6547,52,6547,d40a7d725bdbebb6f0f4a56efc8e028eff74fb70a8eb68ddf5c143dade43b333,yes,,0,0
+neon4-dossier/lab/results/probe_behrend_horizon.json,neon4-dossier,.json,11218,360,11218,bfa98f16b3b26c84fcfd94e651c27ffb39608716dd39e4f3ad6f5eadbca5c8bb,yes,,0,0
+neon4-dossier/lab/results/probe_opposite_duals.json,neon4-dossier,.json,55097,2886,55097,8a3e4120467a24c05b3b1ae18e491e69687cb789843fce3ad76990da6e3a449f,yes,,0,0
+neon4-dossier/lab/results/probe_spinglass_fourier_games.json,neon4-dossier,.json,67162,2908,67162,1e7283eb63111060de60b36b5da48c6111cac57e75485e5d6c41b3fa02c6c177,yes,,0,0
+neon4-dossier/lab/results/probe_wave2_flows.json,neon4-dossier,.json,37962,1478,37962,2e85484d65718ab3b9dbcbee1ee7f6ace76fe2240fb4f4205888b4b25663ab09,yes,,0,0
+neon4-dossier/lab/results/saturation_s3_1_44.jsonl,neon4-dossier,.jsonl,3646,44,3646,60060fada3c461609fc0c96227bb06cb725811a9a640b66ce583820393af7330,yes,,0,0
+neon4-dossier/lab/results/saturation_s3_1_58.jsonl,neon4-dossier,.jsonl,4960,58,4960,04af5c2e50acc1032dec88f9cd0540a247aa9592605a989c1eddb006ad34dbf9,yes,,0,0
+neon4-dossier/lab/results/saturation_s3_1_64.jsonl,neon4-dossier,.jsonl,5530,64,5530,c8c3e7708a71f365b74bcd33788ec8172f5734e35da341ee804fced1fd154273,yes,,0,0
+neon4-dossier/lab/results/saturation_s3_1_65.jsonl,neon4-dossier,.jsonl,5628,65,5628,51f7c616db26802d13082c6594fe060d0b30ab3e72e659edeef88642751acf02,yes,,0,0
+neon4-dossier/lab/results/verify_beta_independent.log,neon4-dossier,.log,2248,0,0,f8ba6de521a45280134e62385d7a253397d9d2d28411ce5205cc4d180dd035aa,yes,binary;generated,0,0
+neon4-dossier/lab/verify_all_probes.py,neon4-dossier,.py,7889,200,7889,ef3f086d56ede535ae9e725077ebe8d0aa1d7c0c43b9a75ac7164b8dd6430b2a,yes,,0,0
+neon4-dossier/lean/lake-manifest.json,neon4-dossier,.json,150,6,148,21254f001600a7d023ed213e46a89c09be82204a37f7a41caa3a812bc0e07b18,yes,,0,0
+neon4-dossier/lean/lakefile.toml,neon4-dossier,.toml,178,10,178,8da29ad5958b77d19f782a5c78b93b5b8d80cff74276e71a9a78ca83b8a015bc,yes,,0,0
+neon4-dossier/lean/lean-toolchain,neon4-dossier,(none),25,0,0,ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c,yes,binary,0,0
+neon4-dossier/lean/NegativeTamperTest.lean,neon4-dossier,.lean,428,12,427,5d42022506a45031654a553bbbac1f7506bdd1f7b883f7cf4dd45a93d1ad04d9,yes,,0,0
+neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean,neon4-dossier,.lean,15982,365,15365,3bab6ca845fbbe41a5772e63bc7511edc6a60480c80a00cbbe913374db77e101,yes,,0,0
+neon4-dossier/lean/Neon4Erdos142/Core.lean,neon4-dossier,.lean,18476,431,17975,505a4557a73c710459db7bfee25751c8d1d6ad0e3aaa020f2984b6664824dd2f,yes,,0,0
+neon4-dossier/lean/Neon4Erdos142/ExactWitnesses.lean,neon4-dossier,.lean,7627,177,7507,89f141b2604eec62e3e361d877f534f3a870c971eb072cc2cf42da0011326221,yes,,0,0
+neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean,neon4-dossier,.lean,5171,110,4955,9524816e00c4712d6d2d84cba94ee30aace1eaeb5f731f6a9c60546d7eb55b13,yes,,0,0
+neon4-dossier/lean/Neon4Erdos142/Reductions.lean,neon4-dossier,.lean,6617,139,6446,0b360d505a27cddfe6aa6f32747042a258d9c1b10662a39b34a25ae8e9d51fb9,yes,,0,0
+neon4-dossier/lean/Neon4Erdos142/Saturation.lean,neon4-dossier,.lean,8454,203,8319,96ed5cb66dfbad05fab9293c22486372ce2598cba22a1f51954e36405800c961,yes,,0,0
+neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean,neon4-dossier,.lean,4626,104,4544,4593ce1401c47e85f1e5c842db50dd5fa4464fd7990398495431589165806436,yes,,0,0
+neon4-dossier/lean/Neon4Erdos142.lean,neon4-dossier,.lean,228,7,228,3fdc8485cc3ec39c4019ad2f673bdbb72476eae105b4e15800a55305a228e718,yes,,0,0
+neon4-dossier/lean/VerifyAxioms.lean,neon4-dossier,.lean,1461,31,1460,9dd206917693301dbb393b37128fd93a79b2532a8445cdde579f859fe9853aa7,yes,,0,1
+neon4-dossier/NEON4_MASTER_DOSSIER.md,neon4-dossier,.md,34419,219,34212,e0584a9f79b195250bc68bb25e40dbf2fc2e73e4b407fe8732d2f69b20e23b31,yes,,0,3
+neon4-dossier/README.md,neon4-dossier,.md,6364,69,6330,07e4021de3d3f5801107ecde15e3a35bef3f58f954266f879cb3926e78827637,yes,,0,0
+neon4-dossier/rust/beta_exact.exe,neon4-dossier,.exe,202752,0,0,ba08e3544257ece49797eadf9e824808a468e16907fa22c7e95c2faac7933609,yes,binary,0,0
+neon4-dossier/rust/beta_exact.pdb,neon4-dossier,.pdb,1470464,0,0,4097141ad4fa0283aa8588335a5388a69c8224ea5af5886f243fe7783e1e8c61,yes,binary;>1MB,0,0
+neon4-dossier/rust/beta_exact.rs,neon4-dossier,.rs,19732,0,0,54162acb829b925dcd74fca95655604336d054b53a9196aedb830a949d46bcb6,yes,binary,0,0
+neon4-dossier/rust/entropy_sat.exe,neon4-dossier,.exe,263168,0,0,03dec754abb20af3cbe90f2af4d21ba90d3e4a0c72dd54402b48ed1cf120d266,yes,binary,0,0
+neon4-dossier/rust/entropy_sat.pdb,neon4-dossier,.pdb,1536000,0,0,12887bdbc98ebec646faa639fdf4b1aa3a98c7683409e4561fe40503bff85522,yes,binary;>1MB,0,0
+neon4-dossier/rust/entropy_sat.rs,neon4-dossier,.rs,14097,0,0,75f31fde86bcefd6a92691f523c35caff86225aadf3856a032dba0b3d99c924e,yes,binary,0,0
+neon4-dossier/rust/verify_beta_independent.exe,neon4-dossier,.exe,192512,0,0,a491f130caffa55b373f577bfd0226ba4780c5d155b86e234a5e20ff84f710d0,yes,binary,0,0
+neon4-dossier/rust/verify_beta_independent.pdb,neon4-dossier,.pdb,1388544,0,0,a033535e63b340d16c5c7c78c70270c3160b5b20af331f0f7070015acdc3d39d,yes,binary;>1MB,0,0
+neon4-dossier/rust/verify_beta_independent.rs,neon4-dossier,.rs,7983,0,0,c68ab8672d06558ad23ec6896c53b74034d5239bf7c1fe7719db781eb2e8f003,yes,binary,0,0
+neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean,neon4-dossier,.lean,4165,93,4010,1be269fe35451c88512f33a011994babfdaef7bf98630e8b1248d3e2c97ba4ad,yes,,0,4
+neon4-dossier/upstream-proposal/UPSTREAM_ISSUE_PROPOSAL.md,neon4-dossier,.md,3722,40,3673,b1a8c55e4ab4719b5b7b0d765cd4eba814c1e881a89178bbd4eef6f6e2f10126,yes,,0,2
+opus-dossier/.gitignore,opus-dossier,(none),250,0,0,a74f2b6a0dc7b2af132c98a101d53303c51c7498d87553fc5cef29ffdccb2b2e,yes,binary,0,0
+opus-dossier/data/b003002.txt,opus-dossier,.txt,1365,227,1365,6efd1e6a5cb92fe76610b089d1b289628038e3b503873b52e4979cb1e499d971,yes,,0,0
+opus-dossier/data/b003003.txt,opus-dossier,.txt,872,142,872,d6c2fd25967bbaaf9637432270232aaf6edc282794daa2c94e45c1d4d3e87337,yes,,0,0
+opus-dossier/data/b003004.txt,opus-dossier,.txt,686,115,686,4411f3d82de622fa845981dd773793aa65989f7d5b7b02e94f54a93af451f310,yes,,0,0
+opus-dossier/data/b003005.txt,opus-dossier,.txt,910,147,910,4049431372f639f2589a84a280680fe439998eb228b79d25c738e57c54b15bba,yes,,0,0
+opus-dossier/DOSSIER.md,opus-dossier,.md,30960,336,30143,487fe7d7d4c8003238ee31377af81e9b8785641598f0f9dd2ab7b4ffe87a4974,yes,,1,3
+opus-dossier/DOSSIER_ROUND2.md,opus-dossier,.md,17490,127,16946,99d96b8adb08b77e3d4027c5a25ca80e096decc09c551a7cb39adfbe22d3d5ce,yes,,0,3
+opus-dossier/DOSSIER_ROUND3.md,opus-dossier,.md,13097,110,12749,681bd6cad549a90409be9087443e3f59d359d05ba80f2d2191db1db05d7da233,yes,,0,0
+opus-dossier/lab/erdos142_lab.py,opus-dossier,.py,14527,347,14527,35bd1a267531bcb85dfec1b121ed771a462f89f1317ed74b611bb517bcb15387,yes,,0,0
+opus-dossier/lab/half_extension_rerun.json,opus-dossier,.json,48052,3378,48052,edf5b8fbccf771e13b7463371f8bcd4d77caece2c75cbda0cafca7e9eb2b1124,yes,,0,0
+opus-dossier/lab/lab_results.json,opus-dossier,.json,23395,1116,23395,383e7cb30b7d141eb5daf5fb94e1632ac5b259b75fee03a5727a15a0371da429,yes,,0,0
+opus-dossier/lab/lab_stdout.txt,opus-dossier,.txt,10279,20,10279,f5506473aad7271214cefc4ba7b6e6726a49a72426f1ad7f89eed2ce45794ace,yes,,0,0
+opus-dossier/lab/round2_lab.py,opus-dossier,.py,3924,102,3924,f4e564a64c262217e2e863208a33ad09f2eae2a4b842b4642c2d61ae03c2a46a,yes,,0,0
+opus-dossier/lab/round2_results.json,opus-dossier,.json,2300,99,2300,a7ef78454fd45d5cc7f2bc50195741112314bf3e337a225a8f22367162feef81,yes,,0,0
+opus-dossier/lab/round3_lab.py,opus-dossier,.py,2128,52,2128,d47a653daa3c46cc52ecd1ce9dcde0c14b0cdc42e8d49e02e7ec7a00a4715cb5,yes,,0,0
+opus-dossier/lab/round3_results.json,opus-dossier,.json,4058,202,4058,4699f4e1289c4e0dae17d11484415d7ff181dac4535e168825ad77d9c5bd7d03,yes,,0,0
+opus-dossier/lean/bridge_output.txt,opus-dossier,.txt,1186,15,1186,4856469b6ee7e31224ed157489f6f8d2d52bad71fffb67767a9c715bedb0d885,yes,,0,1
+opus-dossier/lean/lean_output.txt,opus-dossier,.txt,659,9,659,22384da8fa18568d5f5ee488ace5f33507c85eaab3d187ffbe29ec8fcccab29a,yes,,0,0
+opus-dossier/lean/Opus142Bridge.lean,opus-dossier,.lean,12170,270,11732,c21050348e9e80efcdbb1f4e290d8406c2670403b2334410654e5c7e9e09a06d,yes,,0,2
+opus-dossier/lean/Opus142Vacuity.lean,opus-dossier,.lean,8965,205,8658,8cb08a7e9fcfcedfb416bb74fb21d8e206a9188139c686cf89d98bfcbd9d2ef6,yes,,0,1
+opus-dossier/lean/Opus142Variants.lean,opus-dossier,.lean,4523,94,4291,53c811186dd6484a898d5b48e8d24c3f7ad9fd7d980278a13b3d6611c92cf00d,yes,,0,1
+opus-dossier/lean/tamper_output.txt,opus-dossier,.txt,298,8,294,9ea7f9b3370c28800682091e6cf40ba27b57d889c465979a9b4354e11f9067fe,yes,,0,0
+opus-dossier/lean/TamperMustFail.lean,opus-dossier,.lean,427,12,419,d15c3ff8fc6e62b8e2f0a8f9ec8f23cbca67e945723296c47df5804c7a41c808,yes,,0,0
+opus-dossier/lean/variants_output.txt,opus-dossier,.txt,223,4,223,b275efdda79ac956adf41ab89d00497110e03f7a4802eb272ff80dfbe4ba9e13,yes,,0,0
+opus-dossier/MANIFEST.sha256,opus-dossier,.sha256,6941,0,0,a4557e92b211b52d0b7aa87725d5c63cd910565d0be3673c721a29bcae5ce0bc,yes,binary,0,0
+opus-dossier/round2/SOURCE_AUDIT.md,opus-dossier,.md,37119,315,35753,7558b15b3b4d58e4a0a6c5b6ee6ad32e15c25253a6d2f5fc1986ed291b8f1e34,yes,,0,6
+opus-dossier/round2/sources/apap_blueprint_home.html,opus-dossier,.html,10341,175,10322,e982ba0c9d391c66e442ddba86b3e258b04a661339defe3de22a02367959ecce,no,untracked,0,0
+opus-dossier/round2/sources/apap_blueprint_home.html.txt,opus-dossier,.txt,4933,110,4914,2cf9d429d494eefd9493ed6cc1edcf7b07d925f213006b3a794cccc7c0943fd5,no,untracked,0,0
+opus-dossier/round2/sources/apap_HEAD.tar.gz,opus-dossier,.gz,107069,0,0,e21ccb3a13d2b962db952c53b30699c4b4ef8d6d0f3699820d3f657aaf7709b5,no,binary;untracked,0,0
+opus-dossier/round2/sources/apap_README.md,opus-dossier,.md,5107,92,5096,7db39afabee47ef0255003c29cdaec242f370a1fc40bb4e23d57e40fc7260be1,yes,,0,0
+opus-dossier/round2/sources/bls_1605.03172.pdf,opus-dossier,.pdf,310235,0,0,dc7a8c002ca3dbfde1b8af22616f2e4339aad90485cfdf9f2c2bd311c0f46310,no,binary;untracked,0,0
+opus-dossier/round2/sources/bls_1605.03172.pdf.txt,opus-dossier,.txt,54415,1051,52373,ddc2ae21f7e48cb73fe053aa261283aa444cb34fad90b2be83737a07e2d4508a,no,untracked,0,0
+opus-dossier/round2/sources/bls_1605.03172_abs.html,opus-dossier,.html,42241,602,42230,1c1211c020bea14d71a662cc8cfa9208f166a3b3aed525ff898f62206f55d184,no,untracked,0,0
+opus-dossier/round2/sources/bls_1605.03172_abs.html.txt,opus-dossier,.txt,5700,204,5683,11120cfc51bccc6c5a82bfbec054f0f433e3a220c3f68975d73849c105c001c4,no,untracked,0,0
+opus-dossier/round2/sources/kiral_zenodo_24643030.pdf,opus-dossier,.pdf,464255,0,0,79ff82a899e22253415159978d0403b7bc501bf7935f60975ebe7fdc7a7b972a,no,binary;untracked,0,0
+opus-dossier/round2/sources/kiral_zenodo_24643030.pdf.txt,opus-dossier,.txt,39622,682,35908,1a8dcd2b2dc9d4667f49c544355c05fc2ee2317856c6224a25ce49c7cffcb497,no,untracked,0,0
+opus-dossier/round2/sources/kiral_zenodo_24643030_record.json,opus-dossier,.json,4956,1,4956,9bfc062b5ce312b5dbb6b39b9db1ec8f2b105d036609f751f87b6f5d8fd3c3e8,yes,,0,0
+opus-dossier/round2/sources/mor_2607.17746_abs.html,opus-dossier,.html,40365,598,40356,ec0ec5d5c19754f91f4cd10925bbea89df8542f461a650ac63b37066a832e0bf,no,untracked,0,0
+opus-dossier/round2/sources/mor_2607.17746_abs.html.txt,opus-dossier,.txt,4983,201,4966,52e112b945c6d86d410fb5dd8f938a789de667129ee90badc2660e22bf258655,no,untracked,0,0
+opus-dossier/round2/sources/mor_2607.17746v1.pdf,opus-dossier,.pdf,485179,0,0,7f4f83283886b8bbf8863922499a02b3c8ff8f4a85881c43e6466301fb121411,no,binary;untracked,0,0
+opus-dossier/round2/sources/mor_2607.17746v1.pdf.txt,opus-dossier,.txt,96451,1603,93002,697775e3b269b329238c246f7dd05f92a06c7a8f00e2d33532a5352189fd9204,no,untracked,0,0
+opus-dossier/round2/sources/pollard_codex_diderot.html,opus-dossier,.html,35696,3,35603,361586df8eabe1831dbf44e962d0aeb52c2c04a63c7c4c9138c32c37e365e943,no,untracked,0,0
+opus-dossier/round2/sources/pollard_codex_diderot.html.txt,opus-dossier,.txt,1515,3,1503,29a02ff9bd0ac71f841ef57704c9a3e4a78cd955f9e090200fb00192c7d0bbbb,no,untracked,0,0
+opus-dossier/round2/sources/pollard_codex_manuscript.pdf,opus-dossier,.pdf,208816,0,0,c456b1affff8b8b682e03998a18ea4f0e33c5d7b1d8738c9badb219ff4051de0,no,binary;untracked,0,0
+opus-dossier/round2/sources/pollard_codex_manuscript.pdf.txt,opus-dossier,.txt,14917,212,14381,ff8aa32bda09dd83583e2b4914adf36ac23dbdbfe2056ddcaf36f295362d0804,no,untracked,0,0
+opus-dossier/round2/sources/pollard_codex_progression-free-counting.tex,opus-dossier,.tex,17879,162,17865,f93ae5c49575c373d90edcf50297627b52f51dfa6363dbbd9e5d67e81eb1618b,no,untracked,0,0
+opus-dossier/round2/sources/raghavan_2603.27045v3.html,opus-dossier,.html,725232,2226,716132,1ffc1cc5028d64fe2f87b8f8cf03203254185dd34d56325d73aa3fc97237c5b5,no,untracked,0,0
+opus-dossier/round2/sources/raghavan_2603.27045v3.pdf,opus-dossier,.pdf,433044,0,0,16831d9941682ed10e2f01ecb3b7448d213a32640e9a12fc2508ba6698337edc,no,binary;untracked,0,0
+opus-dossier/round2/sources/raghavan_2603.27045v3.pdf.txt,opus-dossier,.txt,53538,888,47481,75b2c207d654279f38368c6bc790e9c556c5a95f61b99b6721264c32eb790783,no,untracked,0,0
+opus-dossier/round2/sources/raghavan_2603.27045v3_abs.html,opus-dossier,.html,37652,597,37652,e96be325ff5f399704d5d33e5d3771860917d1e6a5b4b34a8e59af1834b9282c,no,untracked,0,0
+opus-dossier/round2/sources/raghavan_2603.27045v3_abs.html.txt,opus-dossier,.txt,4241,204,4228,9b49013bfa35acc4eccfc66cbb5c1eadca960fa391b5f7e7026fecf0c1716deb,no,untracked,0,0
+opus-dossier/round3_GITHUB_SUPPORT_REQUEST.txt,opus-dossier,.txt,1793,18,1791,a716f667b8f79363295feb2c397d98bec4c1824542351017fff43bdf5180a0a8,yes,,0,0
+opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.json,opus-dossier,.json,344,14,344,fc7ad13638f1f8aa6eca513e64c871a533a0b07a3b0eadd4ada0df6585eb4a2d,yes,,0,0
+opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean,opus-dossier,.lean,626,36,588,0df84b7d562a557f7bfc540d4c117f66c5352c564bf8e3b5f5f6d0d504ffbc3f,yes,,0,1
+opus-dossier/sources/openai_Progressions_Main.lean,opus-dossier,.lean,8258,98,8258,381ddc525bb1dce23b1b99c94fbc890ba7f017fdeaa3b6ef9a95da1982507570,yes,,0,0
+opus-dossier/sources/openai_Results_Basic.lean,opus-dossier,.lean,4868,128,4651,adcc0fdbfb9b3dd1c9f34f2f5edcab9f0b541b0153796329456d72fd89bcd4ba,yes,,0,0
+opus-dossier/sources/openai_Results_Conclusions.lean,opus-dossier,.lean,1743,45,1713,db1b84d9dfc899abaf754be06c83fe99bc999d29556b6d3ef431b3607c89d603,yes,,0,0
+opus-dossier/sources/openai_Results_Reciprocal.lean,opus-dossier,.lean,3698,96,3469,c96f909b4e6a41466ef6e758b28848841453923bfdfc38c349a2e1f835ec5341,yes,,0,0
+opus-dossier/sources/preprints__Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026__paper.pdf,opus-dossier,.pdf,1510724,0,0,481eaf7730dc4d581e5270cc4d514c6ee2ec386d5af643cf914e20b4d00c59be,no,binary;>1MB;untracked,0,0
+opus-dossier/sources/quasipoly_AP_paper.txt,opus-dossier,.txt,679548,9764,666497,93144d49f6a5ad8c9569315abd148be6e520de7ff697ae5b3079f8885ce21f92,no,untracked,0,0
+period19.py,(root),.py,1989,44,1989,823b34d66c103aa34690ac6fd48dc4f96f1bd24195ef13ed3d1a92e844946f25,yes,,0,0
+plot_halves.py,(root),.py,2266,43,2264,c8eef3a110797e10bc92963b77318285e7d2302923098913e71677b9e12d3801,yes,,0,0
+PORTALS.csv,(root),.csv,4959,61,4959,41868855882a9a8aa00b52f2c1fbf1c51115db776f8a028cb2f322bceea08340,yes,,0,0
+PROGRAMS.md,(root),.md,8814,152,8719,e8e75e26756333299df3734588bda9e87faf423d3a5d3f173cd13832cf10b94f,yes,,0,0
+README.md,(root),.md,8101,122,8030,f4f9115b72b2828b319346c2fce1b1dd0fd7ea81240e911fda58a308de829bbe,yes,,0,0
+RELEASE_MANIFEST.sha256,(root),.sha256,66111,0,0,e2f1727b5177bf8ff98f3afd124a41b6d5eb1f5b8038820e384c2de3cf056cb5,yes,binary,0,0
+REPORT FROM ABLITERATED GLM 5.3.txt,(root),.txt,54097,533,53412,1efba5afe1d1be92c4d8c77f81a1796488c2466d9cdb2cf38c9d43e46016d447,yes,,0,8
+reports/Erdős 142 Opus research dossier.md,reports,.md,63398,291,62120,f913e09216e981e8c8b9dcc00f522e02a3386a1569283fe0bed9ea8abdf4d905,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/00_user_playbook_standards.md,research_notes,.md,30067,281,29950,aa8779dc5e71a118271191545987e9c287f0783dd845eb5ca834c43dbd161040,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/01_primary_sources_history.md,research_notes,.md,64758,498,63819,7d0e59e5592732e1b653ed2331f27fa1d3ad5654226db378c82e4d3e18a4f326,no,untracked,0,5
+research_notes/Erdős 142 Opus research dossier/02_k3_upper_bounds.md,research_notes,.md,57455,320,56817,a7e97261bc9e950ac957a2f947e4c46200df7fc75db307fe4f5ba247e349abcc,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/03_k3_lower_bounds_constructions.md,research_notes,.md,67455,514,65252,328297dcdebcec5c626454473f643511344a150b6be7c22b8753c1afbf49cff5,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/04_k_ge4_bounds_and_ratio_question.md,research_notes,.md,57579,306,56122,240fc19ea26ae7c1c1bb5b98ffca96865ab12883d77a7ee98eaa4ad67b001cf6,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/05_exact_values_and_computation_literature.md,research_notes,.md,61831,247,60707,f42b7565b33b4bc188492a5a5c97b2e2fc7333e30590a5c161380a8797913ea0,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/06_analogues_comparative_landscape.md,research_notes,.md,82270,564,80708,65843641df0e7fd69976712e9908dd34323c1e251f780784e9d19b95c2ec17f7,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/07_connections_portal_tunnels.md,research_notes,.md,88728,514,86249,b33a8a74e3db5d3f6ba58f931c8c9aadbd3b4ffdf5124fd075ac277dd135399a,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/08a_meaning_wellposedness_logic.md,research_notes,.md,68633,481,67145,43813591d485cc7b8bc5f0b52be8cac3905b3312e23d58fe990fae7efc062644,no,untracked,1,9
+research_notes/Erdős 142 Opus research dossier/08b_heuristics_beliefs_abduction_game_theory.md,research_notes,.md,75771,619,74179,611b117ee367bec2a55256f1fcd9e2efb4fd20f29123b1d919c31eaafd58a90e,no,untracked,2,0
+research_notes/Erdős 142 Opus research dossier/09_structure_counting_inverse_opposite_variants.md,research_notes,.md,74740,519,72799,8502a282b5468a04f92b0bc9dd0c8aa6dc46d762bb5a075f7e51aafb96c44317,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/10_formalization_ai_and_database.md,research_notes,.md,86015,906,85048,e5699a7e15bf2a0f02bb1be7fd931e3460ec9df413a108a4c077c227b22c2067,no,untracked,4,27
+research_notes/Erdős 142 Opus research dossier/12_conceptual_blockbusting_divergent.md,research_notes,.md,87055,850,85468,7c04aba4362cfe621f88eba8877732e647e0e92f736f23aae5e1c80bb8c304da,no,untracked,1,4
+research_notes/Erdős 142 Opus research dossier/13_adversarial_critique_errors_inconsistencies.md,research_notes,.md,66923,416,65666,f8783b6f54069446b39b68f487075a1d709c98b6fa7606d809807b19a56a5048,no,untracked,0,4
+research_notes/Erdős 142 Opus research dossier/14_openai_2026_quasipolynomial_preprint.md,research_notes,.md,64175,411,63174,90aa263e03c5bd847311eb084518e46ff6d1b61e2bac8911c5111c498af88ddf,no,untracked,3,4
+research_notes/Erdős 142 Opus research dossier/21_frontier_scan_2026.md,research_notes,.md,63214,573,62221,dcb17990269ecb2c01145d30b642cf6101eeca386f6c213d01ba825939023ed8,no,untracked,1,0
+research_notes/Erdős 142 Opus research dossier/22_asymptotic_existence_regular_variation.md,research_notes,.md,57604,503,55895,6aa7fa65b5eb750bbb90318b5075977d526c1efbbdfb540e12d98dd5feb7cd26,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/23_ratio_question_and_erdos_sources.md,research_notes,.md,64182,448,62206,a420178d4eb6427bca9781eed7c59ca0da912c0fdb8b9d8cc4c2082a158355e9,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/24_construction_frontier_compute.md,research_notes,.md,52234,454,50481,a4d23592a2eacaa1fefbe37fd0830856876be962e8bc428a48c2f17462e0aaa5,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/25_formal_variants_fidelity_bridge.md,research_notes,.md,66145,520,64909,da80fdd91c1c383d12336afe1fe25034ab3eaebc38eeb632e73dcf5abc960870,no,untracked,2,48
+research_notes/Erdős 142 Opus research dossier/26a_imported_lower_bound_claims_novelty.md,research_notes,.md,51227,506,50312,386288cfded5f1c7044a5f33072f0ec69697b07ecb5f9b9a28a44768697c6549,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/26b_imported_upper_structural_claims_novelty.md,research_notes,.md,56810,561,54759,fe13f109423780692de4c4a8256f58f7eeea4c2eee491c2346c32cc5259ce934,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/27_neon_plateau_certificate.md,research_notes,.md,28066,285,27722,19be7415e8f02c25bd6463e04de58f9dcef6282388ee6da37c9af33aeb4ef05b,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/90_completeness_critique.md,research_notes,.md,60443,756,59465,9bbca38eaebbdfc28799bd21e05fe450e0a9a4136bec4a2b2781e666bf0d93bb,no,untracked,4,0
+research_notes/Erdős 142 Opus research dossier/91_subproblems_attack_plans.md,research_notes,.md,115868,1744,113529,77bd3deb843ad52a5946db06406fd23b8d96c46645d71ba607e2e3c62af8cc17,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/92_cross_model_dedup.md,research_notes,.md,101473,486,101080,9030e63169b0cd33572c1bad27f9cdd13adcc31013614056a9e521a183058728,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/92_merge_log.csv,research_notes,.csv,960533,2007,959337,d89c077d97b610462f314326835050368fb05566b293f575d11d382fcd0c426f,no,untracked,3,22
+research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md,research_notes,.md,716774,2016,713066,65454db81e5997ed83669a8b85090dadd3c12961f34cdbdf917b3a834f59d3b3,no,untracked,2,33
+research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv,research_notes,.csv,1471901,1772,1466595,9f214fb048255e32252f37eec783e3775392fc46d29d82ae2a5fee560dbf0c74,no,>1MB;untracked,3,33
+research_notes/Erdős 142 Opus research dossier/94_gaps_registry.csv,research_notes,.csv,818222,1763,816465,8d8542d061f50fef62301b3662d910339dad38240821998e507b539b89d7b7e1,no,untracked,10,23
+research_notes/Erdős 142 Opus research dossier/94_gaps_registry.md,research_notes,.md,392834,2679,392317,967c562e2be45bafd1ae30a1df6124911b9a4aa3c9bbc000b61f5b19de96ec29,no,untracked,6,7
+research_notes/Erdős 142 Opus research dossier/95_conflicts_register.csv,research_notes,.csv,262272,570,261518,58bd7edee9b67b0bc01323d07b759e41430f3ac38133636bda9e7bd982748b8e,no,untracked,0,7
+research_notes/Erdős 142 Opus research dossier/95_conflicts_register.md,research_notes,.md,323227,5190,321891,1b8359a9ef01fb9648e50c17efdefac8d98bd0c8aa60307bc0d427efaa75b023,no,untracked,0,13
+research_notes/Erdős 142 Opus research dossier/96_null_search_register.md,research_notes,.md,141002,703,140730,01753c99228e842886f905937b2f1c80cb36ddde30e633b91eb676d382b2ee19,no,untracked,3,4
+research_notes/Erdős 142 Opus research dossier/97_synthesis_reasoning_modes.md,research_notes,.md,105855,820,103745,108535efbc1fcb0214823b2c5cbd72209868b30b08a2f8ddec7200576480e460,no,untracked,0,4
+research_notes/Erdős 142 Opus research dossier/C1_computation_experiments.md,research_notes,.md,36774,617,36129,d032d7d4725612a8feb2619a3081e046f8b6855f8aa1dd59a77d1f4c4e2a6146,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/C2_cross_model_audit.md,research_notes,.md,58978,513,58020,3eab62f65bb5fa87414acaf66a26e69cad319428fda13461423bb5b31721bbb6,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/AC_claims.csv,research_notes,.csv,150212,220,149829,0b9de06e76d2c9e6d192e5abdd770b7072eda4a7ac060bed08f7dd656a82a02c,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/AC_conflicts.csv,research_notes,.csv,23296,52,23240,89e4e63b7fe47f01b8b76b6a667913a6000e8b9041aa05b8820b3f91148d5b3e,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/AC_gaps.csv,research_notes,.csv,35972,119,35863,f8eede6e29e40abded8ab03a32f8e3c74e41aade6e6097e6f7892ce9dc046127,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/AC_nulls.csv,research_notes,.csv,10307,46,10303,a4b5b789082f818363efd1f10ee2bdb0d778e5cdd488664711120bba82670d17,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/BG_claims.csv,research_notes,.csv,167086,207,166883,091021e3300a39d49660068e67f393168e3dbf3d1502c8bd88524c57fa15ebd0,no,untracked,3,2
+research_notes/Erdős 142 Opus research dossier/reconciled/BG_conflicts.csv,research_notes,.csv,28943,54,28927,e2cc4e5c7f7d89f74fd9c4deb6784a47ee290895a1712d6601efe149d1fd6b53,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/BG_gaps.csv,research_notes,.csv,55606,147,55539,2ee3ea57215de8cdcf043d06ce19b819e74d1b0ad74d47545d94954b5c61aaa6,no,untracked,1,0
+research_notes/Erdős 142 Opus research dossier/reconciled/BG_nulls.csv,research_notes,.csv,9047,25,9043,3af4ea22dc5c3445d054bd7ab8e8cd93647ad9ce15541dd2b8aa797aa1e639e8,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/CO_claims.csv,research_notes,.csv,192130,215,191901,e4dbf68bfd249bd94e098cf9cddfe2cdd383b351c0891f00612969e9641d7b09,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/CO_conflicts.csv,research_notes,.csv,22366,51,22342,8c002dea1be8700f80e1f7ff43abf25d1b5c662ef2c7ad02e19e9de2b30d1780,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/CO_gaps.csv,research_notes,.csv,47972,99,47949,6fa64a5cea9273445018871d022c77f6bd29529c5751cf5d3ca5958221f78dbe,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/CO_nulls.csv,research_notes,.csv,8583,34,8582,fac34706db0c3da34ec9f2276e408324799adecfb1f0379f6aebd272a4368b76,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/DL_claims.csv,research_notes,.csv,4292,7,4292,00104ba7a9399612bbc4603f8e1b0a74e359bc606b3f04f62c5d13fda12723b2,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/DL_conflicts.csv,research_notes,.csv,576,2,576,cf049009a4a203e274447efd79506a2721cdca661239820de891b5d3a1f9380a,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/DL_gaps.csv,research_notes,.csv,3507,7,3506,bd8f82a47e0ac8a7613e6b7ab1ba8fb356f8d913f04fd86a6e7295c623a9175d,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/DL_nulls.csv,research_notes,.csv,75,1,75,1984ff1534274fb83ec7aa44eb10aedd3605672776fa621608e600d81c78d2a5,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/FA_claims.csv,research_notes,.csv,164245,155,163046,bfc4c0ede35531e3e603ce9e1367b1855c8f831b43fa1239a9ec60865e095799,no,untracked,3,11
+research_notes/Erdős 142 Opus research dossier/reconciled/FA_conflicts.csv,research_notes,.csv,18324,55,18217,148790fb4cf1a8dfe24183b0481aa69709ef25162a03f730db99085ab7daa9aa,no,untracked,0,3
+research_notes/Erdős 142 Opus research dossier/reconciled/FA_gaps.csv,research_notes,.csv,35221,106,35042,4430c02e88f038122aec9112020e705011d9ccf5226f70cb06449dac1a392554,no,untracked,4,3
+research_notes/Erdős 142 Opus research dossier/reconciled/FA_nulls.csv,research_notes,.csv,10002,45,9971,adbe0b9afc6b6b3e0ff7b894e73dd2e815e62ab814cbf21e541dfbbf6c3da1a7,no,untracked,1,2
+research_notes/Erdős 142 Opus research dossier/reconciled/FV_claims.csv,research_notes,.csv,38675,44,38192,18a5a1b50e637dd86f7c049dadc5832607a54752124e1cfb10ef3e189a3c130e,no,untracked,1,8
+research_notes/Erdős 142 Opus research dossier/reconciled/FV_conflicts.csv,research_notes,.csv,4843,13,4808,ee55d196aa0533a7e5ac883e9c42954e481ae0d2dd51dfeedf032862fee383dd,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/FV_gaps.csv,research_notes,.csv,10136,29,10050,12967bd63a85f6a9af48ab9c1caf3386c585d8e0821cfe5ae646b35817f69251,no,untracked,2,2
+research_notes/Erdős 142 Opus research dossier/reconciled/FV_nulls.csv,research_notes,.csv,2569,10,2562,e90e92628dbab84b91d20bebe15d800491b1eb7add0e2ef75247254a7f210db8,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/IL_claims.csv,research_notes,.csv,40565,40,40565,32af648f72c5c07ac5b927b2519935dc268aae58032067b13bac8c24f17737b1,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/IL_conflicts.csv,research_notes,.csv,5637,17,5637,a62dd1ca0af4e7e9570acd0e33accb9610763d266299bd83a32ba9e8df877389,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/IL_gaps.csv,research_notes,.csv,8340,31,8340,df92423e4eb717276136e0fe5fa903719576984a24f352d001090cc00bdec476,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/IL_nulls.csv,research_notes,.csv,7412,36,7412,2a6570dc01eaea52e3da49da9001cf6947d4ce52aa7b935c46683c1bab943331,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/IU_claims.csv,research_notes,.csv,54224,117,52600,474a27d62bea564258d47b866c285b0607bb4a226b5949e1daa735f99c069e97,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/IU_conflicts.csv,research_notes,.csv,6257,17,6146,06625825f5b1ad8a399bf572e6c52a803a439b283b24044ef5e483e1a649bafd,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/IU_gaps.csv,research_notes,.csv,10731,29,10534,d044f6a657fdd801a6555e60c1855dcd63f6eb2395fa3062a0b513c2ad23a448,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/IU_nulls.csv,research_notes,.csv,9415,28,9332,76eded4da45d7f72bfa6d9e396f0abd424b5e68d32f391d4c7565d796f19dfe9,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/KR_claims.csv,research_notes,.csv,130622,162,130508,93fcc4d8a3246c3fa52bef1b75cb6e7133ae495ce0b2550e4a1ddfada19e70c6,no,untracked,0,4
+research_notes/Erdős 142 Opus research dossier/reconciled/KR_conflicts.csv,research_notes,.csv,27836,57,27794,4d62710cf83906da022e07015e40704ec4606aee63305da483027d209891f7d4,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/KR_gaps.csv,research_notes,.csv,39454,137,39421,38750649fe81ad022788abbef19ef110c67f3f4995e3e24b16f362e303ff9d10,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/KR_nulls.csv,research_notes,.csv,9340,34,9327,7d748490c7d7b44893be0c227bf02ee512b34c31ba8a7084ba67301044256270,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/LO_claims.csv,research_notes,.csv,116436,154,116385,b00a3e9d6d1cadc4e23010113bd5f045a23a324b5cfddb1d7001e0bf33dee241,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/LO_conflicts.csv,research_notes,.csv,25919,68,25907,6c748fe1472e1d516f8e94a60c10d27af098d3d165ad29e347a84ea896a4d005,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/LO_gaps.csv,research_notes,.csv,35219,122,35207,35de65106c05d117bbd7851595a4877d3590e95af51cce8ddd2016fcf9ad829d,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/LO_nulls.csv,research_notes,.csv,5948,23,5946,f8bcba8698060f58c552c9a8ec1c6e5e728ae327eaa9efbbb5818e62d5162bde,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/merge_decisions.csv,research_notes,.csv,422966,1227,422868,c06a891c285951ded5ad0ebf2d9b8c29e964f5b61a36851c61f102558bd00bbb,no,untracked,4,28
+research_notes/Erdős 142 Opus research dossier/reconciled/ML_claims.csv,research_notes,.csv,144992,165,144992,80517921b5b9e764c637c0df823122c40f5788927700bc68188029a7e1f57dcb,no,untracked,1,4
+research_notes/Erdős 142 Opus research dossier/reconciled/ML_conflicts.csv,research_notes,.csv,24733,52,24733,d1b475b23bbbbf8a26bd7f5428d04f18ceabc49fc9116885fbbd3a4542259b5c,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/ML_gaps.csv,research_notes,.csv,46203,116,46203,38e6fc357e2355ad942a5d363511a8ea571eb36835c40c006db8c16c94cd5087,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/ML_nulls.csv,research_notes,.csv,7524,28,7524,37f9b4dbb244729c4c0e6223e4b385d0246c440b453102c94ec0f4492a709744,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/PL_claims.csv,research_notes,.csv,19353,26,19303,a5f81e777b8da7908cd6dfd3ccb5ab909891f7e6565da0dbcc09324923f605b5,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/PL_conflicts.csv,research_notes,.csv,3856,9,3851,cee29396efc8dd2e276036b42b7faf41a8887f16621e50ab175c5115641cd5dd,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/PL_gaps.csv,research_notes,.csv,5981,19,5957,6d3b60d09db1ee31c0f2bfbed8452f8c6787dfe3492ebc3da3678c80edf518cb,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/PL_nulls.csv,research_notes,.csv,3094,14,3094,c4618a8b915ea1c0610e10804fef09164110753645cab7e9897fbc551f726726,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/R_analogues-connections_digest.md,research_notes,.md,26361,291,25767,4fbb25e25a6270758756ece5d216f5eff6d125924572eee985e8ebe84b7d4a66,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/R_beliefs-blockbusting_digest.md,research_notes,.md,24533,228,24040,5b0bc037413fac9bf884badd7ce66f3b1eea5e5149b7f86e2a9de1a3094d224b,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/R_computation_digest.md,research_notes,.md,25490,257,25182,b3fbc9b83dbe623d60e329c11b0e6651885f3d937267ab89688ca46e4530695c,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/R_formal-ai_digest.md,research_notes,.md,28380,293,28117,ab7fb05a21016d6c50722da6bf334e60faf1469ca59f03649f2c3655321bcb9b,no,untracked,0,8
+research_notes/Erdős 142 Opus research dossier/reconciled/R_k3-lower_digest.md,research_notes,.md,25240,284,24716,d96b44b9a3977346fdf0c7bf1a2b97db6cbfa4b366b1cf49345854b1a1124a54,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/R_k3-upper_digest.md,research_notes,.md,23304,260,22897,03d2d06d9fc59858f5539083403badab76fd2813ffe63af1bec02686f018104e,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/R_k4plus-ratio-sources_digest.md,research_notes,.md,26333,269,25762,7ea51d91e09617dc641ce2d1006508933a9fbaf0dcbc1d3ca83bd61e37418e36,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/reconciled/R_meaning-asymptotic_digest.md,research_notes,.md,28752,286,28285,69cc02a9449dc526ad8e0c0d15def947e5527f6b735cf9859f431b21127829ab,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/reconciled/R_structure-critique_digest.md,research_notes,.md,26314,385,25803,8c3b2afa754aa90f3aef3e1e6ccaffddceb36cee9ee3a874ea00917711a6a1b4,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/SC_claims.csv,research_notes,.csv,148328,219,148322,e806bb8ba569ba08a19e310a811192e50ec54e65edaedd49fef29bbbbd0f2370,no,untracked,0,3
+research_notes/Erdős 142 Opus research dossier/reconciled/SC_conflicts.csv,research_notes,.csv,24958,62,24956,4ed4e56d62409f96ae5a2c702c26bd931dc37ca0dd6324b7e1fe52e118aa024e,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/SC_gaps.csv,research_notes,.csv,45527,119,45513,8ce132981dbfdf27cef68815211405eb7d7fd71fa7388252ec13446c8874a7b9,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/reconciled/SC_nulls.csv,research_notes,.csv,8959,36,8958,14e25e26ea9da818e3b37aec4b27c25340bee075ec45030374d8c38bbccf8c39,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/SY_claims.csv,research_notes,.csv,25828,25,25828,9e86af204506795f7359ca14ce3fe75abe0705765a33ad7c3dc0382b35a48856,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/SY_conflicts.csv,research_notes,.csv,6264,12,6264,a3af4bb863f9f03ebe0aec9877cb7f14ab2851a0e0bf7e56b636919a78be9a96,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/SY_gaps.csv,research_notes,.csv,14096,37,14096,e5d58ac031b664fd8a0e6a70040b27a50f0cbd4b4d6728a49c803c9f77a2fd80,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/SY_nulls.csv,research_notes,.csv,3033,10,3033,db1466d2939020ae364dac0eb3d5e4342b6bbb9d9fb8b6493bb0ce6c25970077,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/merge_claims.py,research_notes,.py,95961,1739,95823,003afa1f3b81767ea2fcdaa659bce9c0322b9a78468d136af2f27f55614e19cb,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/merge_gaps.py,research_notes,.py,110794,1696,110690,09b1b04cc13ce219a6d031df5528e9da360524f5b927a5ff0fc12e1c39dda55c,no,untracked,4,4
+research_notes/Erdős 142 Opus research dossier/reconciled/UP_claims.csv,research_notes,.csv,119028,183,117528,c55b25a163f752ca383585b162485a4565efd099d2355e8fa47eaa497017a73e,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/reconciled/UP_conflicts.csv,research_notes,.csv,18066,51,17859,249099d16e157e3aad994004f6f44e46d8d4fda0fc939cf3b89820a4667f3d2a,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/UP_gaps.csv,research_notes,.csv,27896,105,27682,d88215d9cd4a0a9699d72f89dc5183314ea9f4b94a38a3fd08dd77d8ef103c18,no,untracked,1,2
+research_notes/Erdős 142 Opus research dossier/reconciled/UP_nulls.csv,research_notes,.csv,8102,34,8041,bc7ecc78da5ee8f146c07fc5c61359784453b648c7b46375b5752fed64c936aa,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XCA_conflicts.csv,research_notes,.csv,9822,25,9806,2435fd6da6f44c57c4a937786f8ffa2db5d5357dd02cec193d13897a89003ba2,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XCA_gaps.csv,research_notes,.csv,32227,90,32158,1c5a2616c5c9a77a3a49f505ceeec3aced31df0c7eba69cb44d0abe4732cb40e,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/XCA_map.csv,research_notes,.csv,135667,311,135559,679a2ca57811afb8606d6ae09d1ca819b6f5a97cfb7905c9e74cc7a3303128ce,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/XCA_nulls.csv,research_notes,.csv,4486,15,4484,1b3b70da5a3490576a12eba7505f175ef6405f79cf9c70cc89b1295df6e3af04,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XG1_conflicts.csv,research_notes,.csv,9821,29,9789,2b9684e93ddef3f0d4a2e6c3c4ae2582dae3b60161a7c06fe9bb0e4f24d4e321,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XG1_gaps.csv,research_notes,.csv,34653,115,34534,18f203d554c555ab6b7c6c7857494a7b7ce6847aafbffd972931f40d4af0470d,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/XG1_map.csv,research_notes,.csv,88108,221,87846,802eb6e452296f2b611db0b66487435e70de44eb3c808806ce1553470d3ff15f,no,untracked,0,4
+research_notes/Erdős 142 Opus research dossier/reconciled/XG1_nulls.csv,research_notes,.csv,3419,20,3419,48a31350923b6ae4fcc91fb2e603ce0b8754eb4872d0f720b2032eac297d4f1d,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XG2_conflicts.csv,research_notes,.csv,14101,48,14087,c01b34a26a00cdd59cb478af947f1a170dfb3932547c823b4e68c237b1d4a2c9,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XG2_gaps.csv,research_notes,.csv,78100,199,78035,1f73da773678cbfcfcb43181a9c034192e82cf21aff0b5d934e235713ab88168,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/XG2_map.csv,research_notes,.csv,222045,518,221939,ac4229b65700c740b1878c8ebc7bf069a952518db25ea2631b9ca1ed4d8c4d88,no,untracked,0,5
+research_notes/Erdős 142 Opus research dossier/reconciled/XG2_nulls.csv,research_notes,.csv,3985,20,3985,a38329159b91cb360e4ec9ca8ff48c6d73d27732db3abb7f913afda5c135783c,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_codex-astra.md,research_notes,.md,14214,127,14067,78067a580debfeadaf8016c067ddfb9b1503a3195e46f1376e1b6defa9c3b7ab,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_glm-a.md,research_notes,.md,14579,98,14380,40015c3dddcf5eb5cdf89bc91b5826024c9f2ba4af044ae91ef0408c8b72c77c,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_glm-b.md,research_notes,.md,15568,152,15351,24302d1585165f47959da88dddc42623f96d937603d0b379cb172ae4a15b93c7,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_glm_findings_idmap.csv,research_notes,.csv,49048,258,49029,4a065cfe0d4670df61dce13af541b56bb6d9953861409fe7cbdcd6af554cc2ea,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_mcode.md,research_notes,.md,14180,165,14008,d9600e9eff30c321699e9195ae3a60d767b70999cb9381f8e33e864358168ef5,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_neon.md,research_notes,.md,15021,155,14714,e004284228307232373c26958ab6cb23628506e061f56134a15b50f58b4d867a,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_other-opus.md,research_notes,.md,14108,202,13923,0dde736a47ea6ea6be8e3dabad14b2a32275fea7595e0ae191670cdda46c4a65,no,untracked,0,3
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_post-snapshot-delta.md,research_notes,.md,6073,37,6020,a103c7c9ed6ac6f2db8e6dfde59322469abd356d63b3544f4be41dbee21de4ef,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XMC_conflicts.csv,research_notes,.csv,10040,39,10021,06710519d76383124986d9963bee4d7eb58420c3b97e75cade82df37c2cb5246,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XMC_gaps.csv,research_notes,.csv,25583,83,25496,f5a26218088815c233570e55717392a7e0e955123cf26053c7d5daa2365ff0fb,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XMC_map.csv,research_notes,.csv,207440,394,207146,df516c744e99c4fe0fc935c25b26d8867a5f7543b683920d3a9df596c7a3c896,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XMC_nulls.csv,research_notes,.csv,3125,14,3124,23fcb0e5febf78975cf524d0379960f2ae5e762431d48fefd75cc3c0b4f789a7,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XNE_conflicts.csv,research_notes,.csv,9941,34,9921,20df309863332b4a1e5a9100396ca1e90244bb1076d1d6c7e4805fa2e7bbd5db,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XNE_gaps.csv,research_notes,.csv,33815,97,33772,550929eb70d7bf2ac6d03d0cd511ad626c94f25bc45c9289a87d2338b88adf31,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/reconciled/XNE_map.csv,research_notes,.csv,109936,254,109849,b421502e8fd30d2fac6a9b70473d0a1b2a36251c417aa4db5bb78f9ffad8ebd9,no,untracked,0,5
+research_notes/Erdős 142 Opus research dossier/reconciled/XNE_nulls.csv,research_notes,.csv,4875,25,4871,6702bfaf7f552f99b4e7e5becd2def1f94a9c417a683b78ae984e3cba74c41e4,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/reconciled/XOO_conflicts.csv,research_notes,.csv,10532,31,10503,0d7e657847f5d8992ab78873ded2e11599b7aee89f4ff7d50b44ea152ea0048f,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/reconciled/XOO_gaps.csv,research_notes,.csv,48030,158,47632,05ac846c8e315866556bb0037f01da00e6bf11ac500eee4fc2a0458bf41c6675,no,untracked,2,5
+research_notes/Erdős 142 Opus research dossier/reconciled/XOO_map.csv,research_notes,.csv,136322,314,135983,0caaa0d7f59822d2003383011ae17eefac0f511158281efc9ae8a9a13dd1a0db,no,untracked,3,7
+research_notes/Erdős 142 Opus research dossier/reconciled/XOO_nulls.csv,research_notes,.csv,4177,21,4171,46d6040fc8578c9506a36a422f4d34a113f9af78f99d63a2598a9cc2aae97667,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/V_analogues.md,research_notes,.md,44735,171,43703,ede8550b0643fdd3f5221d19c1be71bfadfa148bb14c0e07e058a27868293bb5,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/V_beliefs-games.md,research_notes,.md,49106,207,47744,572610d56c9c523bbf77629404cc872822a09b37516cdaac632c50ceeb9556cf,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/V_blockbusting.md,research_notes,.md,50243,224,48869,b058da23dc14b9b572944e1eee667bf45a1c053341cb88930588e61fbd38f282,no,untracked,3,3
+research_notes/Erdős 142 Opus research dossier/V_computation-lit.md,research_notes,.md,29988,83,29516,81c6200f41e8203c39064902619d54308c6de7c9607c299c3400302f4c17e6f1,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/V_computation.md,research_notes,.md,28247,161,27862,d22904dbadc36b1e6d67a4d9ff025dcd8e236c980ac9f6071eb4c2f45f63f663,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/V_connections.md,research_notes,.md,34886,161,33908,603ba6dc154323e440d5cdaa49891fb1e2f3fc7a1d636c1e17d60c147432928e,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/V_critique.md,research_notes,.md,31665,88,31117,814cf527f58249625cce29d5f40367c0c2b917c600222b63d2fcc9ce3d9aede5,no,untracked,0,5
+research_notes/Erdős 142 Opus research dossier/V_cross-model-audit.md,research_notes,.md,27286,227,26955,257ee22969da8c1626194c756b38a31d0bc8f3e3a0cfe7d6a33fb913d2f6e5e0,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/V_extra-asymptotic-existence-regular-variation.md,research_notes,.md,23515,78,22997,d26258c4c5b36c3da376b177e67ae09496360f2ca06e0cff6f1542ec0303119a,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/V_extra-construction-frontier-compute.md,research_notes,.md,32070,116,31123,d715469b220594a9011fdc0068a2004b13eb8fac02c5b23e492a1017f6631d26,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/V_extra-frontier-scan-2026.md,research_notes,.md,37424,156,36767,fdcde92c29d5014e76081e8d2651ccd29d2a4b2761889c239f86df5ee615efaa,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/V_extra-ratio-question-and-erdos-sources.md,research_notes,.md,31664,106,30764,cec1fa8b574bc35e9716fcb63ba480661d18364b48c8a400874d6af837d3c975,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/V_formal-ai.md,research_notes,.md,40167,142,39892,37cfea05b34375d64fcdf843f26c439005c2c6b3dd6a29fa1b126e72cf2cd2c2,no,untracked,1,7
+research_notes/Erdős 142 Opus research dossier/V_k3-lower.md,research_notes,.md,32813,129,31813,e74af91ff8f5cd92035a5cb3570f8dad599d7f66d385c84d4e1d2b5d9cda3716,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/V_k3-upper.md,research_notes,.md,27560,85,27496,8b8912b981df0c6c4c54a27d4e4bd6d101627f670c97746fb7224a10bcdb6a7a,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/V_k4plus.md,research_notes,.md,31991,119,31392,4c6460890f60c60ef297ca400b2863335a77b709224d84824dc3a3b65ce1bb5d,no,untracked,0,1
+research_notes/Erdős 142 Opus research dossier/V_meaning-logic.md,research_notes,.md,54673,299,53048,9b2fabc1b5ec3213379e54d70c3ee496b124e26f54ac481c71ccfc725494c5b7,no,untracked,1,4
+research_notes/Erdős 142 Opus research dossier/V_openai-2026-preprint.md,research_notes,.md,63355,265,62405,006754aa91b4774c38cbebf5d648acb4eeb2db4579e88035d39fc6fbeb0458d5,no,untracked,1,2
+research_notes/Erdős 142 Opus research dossier/V_sources.md,research_notes,.md,27114,101,26785,ceebbe99efad67b33e8db0f1de0235d4fcaea2e544edb97b60394c628e1d9402,no,untracked,0,2
+research_notes/Erdős 142 Opus research dossier/V_structure-variants.md,research_notes,.md,31180,124,30193,8abd8c44c5db272e9f8f1c9499bc1f18d3130168a8decd83afd8e4dc8a291739,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/X_codex_astra_top_level.md,research_notes,.md,97579,668,95887,7d195aa1405925a5d27fb80d89de40b6af18879ac9d53d68cadd8e57665a8626,no,untracked,0,3
+research_notes/Erdős 142 Opus research dossier/X_glm_5_3_atlas_repo.md,research_notes,.md,218042,1266,214175,e2ded11677bc7a14c3fad34fe92dee9be7d5e564cc3ec8c7853f5d90911652f5,no,untracked,0,13
+research_notes/Erdős 142 Opus research dossier/X_mcode_lab.md,research_notes,.md,163176,818,162660,4f76011e16be4172c61d9ce6b7e17e72ec8bd2fc9feeb1137a35df860207bae8,no,untracked,0,0
+research_notes/Erdős 142 Opus research dossier/X_neon_4_dossier.md,research_notes,.md,111264,779,109254,185146409fbfb960203c7a06cb551c5ea5706ae1c2bfe4ba8268698ff86a294e,no,untracked,0,6
+research_notes/Erdős 142 Opus research dossier/X_other_opus_dossier.md,research_notes,.md,123320,1025,121071,b63d74f7ea19af58609349ff656893ca8f6f6a80592e741709f152cef3f3b33f,no,untracked,3,22
+RESEARCH_ROUTES.md,(root),.md,18183,84,18155,c4008cb6f4186bf4ac25e8abf216c20620a342bb3ff6261a3426c8a78dad5dd4,yes,,0,0
+ROADMAP.md,(root),.md,1234,36,1219,12b3139cfacf472e62fe01667e453f51f8fddf3e88d9d262f2171771eca7ff74,yes,,0,0
+SCALE_COMPARISON.md,(root),.md,10428,62,10421,76410e083e353f28d680b7a0f4ef7b0bb5acdb8f174b392ca278dbd494b27003,yes,,0,0
+scripts/audit_inventory.py,scripts,.py,14205,271,14193,b81874905708055aee7dfb42ddb7a84512a5602dcc55258f4652f42d0275e506,no,untracked,27,13
+scripts/gen_tables.py,scripts,.py,88443,527,88434,2280ccfcc8ded8f9f6177a3dc75a3d089ad4d855467bcdba7ffdbdcfb9f143d7,yes,,0,3
+scripts/make_manifest.py,scripts,.py,1613,46,1610,847a3a225d73be07526aabdc15f9dc4bfa6d43dec2477dc8c862b11f2b7c77c0,yes,,0,0
+seats/astra-constant-replay.md,seats,.md,5223,26,5206,b1c4dfb054d28b3d5a44ca6cd5f6087bcf62bf7cb61ded66c75428eb5198e5e2,yes,,0,0
+seats/astra-formula-audit.md,seats,.md,6151,33,6136,f82daa6b047733e959ef55f27532695c86bd8b00a890260bdba61908b65b894a,yes,,0,0
+seats/astra-ledger-repair.md,seats,.md,9006,59,8995,208db21f6992b381fd9c2bc2f1bc3a57208453f4c1a82648e58a85f71925b2fc,yes,,0,0
+seats/astra-pair-formulas.md,seats,.md,18939,181,18936,1d4d3602e5ab144e9c93a9679b6f8abb5342394d4afc2413bc7ecb1b93072c6d,yes,,0,0
+seats/astra-periodic-stability.md,seats,.md,14083,84,14077,c73ca67a4e3836858ec083b61c3eff93e4795d74ef5514bd30761e8b8fbfbb3b,yes,,0,0
+seats/astra-saturation4.md,seats,.md,1504,11,1504,4f109895860999a23137957518bbc578472c38b7ea7ff699514dd6d7bf1c64a2,yes,,0,0
+seats/astra-sparse-differences.md,seats,.md,15748,64,15679,b20bc72f131ebe9d7fec1ad844ce46f66cfca74ec89559f1938bf64f13746581,yes,,0,0
+seats/astra.md,seats,.md,2339,45,2308,c67555c023ba01b11eb0da98806915f7107b381bf769d17081d1fddc41babe06,yes,,0,1
+seats/CONFLICTS.tsv,seats,.tsv,5323,29,5323,887ca1e97c79ec5ad58c12ef6d29c3f01bf8dcdfa73384b9993ba7b001005382,yes,,0,1
+seats/fable.md,seats,.md,2290,45,2258,bbb573c1ebdb655b90b9f10dec45e509771e1f7295be2c47ab1178484283f76e,yes,,0,0
+seats/glm.md,seats,.md,2069,46,2053,6e206657e24ee32770627addf49c5d0b24b6a9fe1ce3abfa10e0b5777dfc644d,yes,,0,0
+seats/grok-report.md,seats,.md,37504,112,37475,581be939552c16aaa512f8dd1bfe0f3925fb74746f0112b639934314df7e8479,yes,,0,2
+seats/grok.md,seats,.md,3197,38,3185,80c6efac7c704e9813313bce2e9f67af09847436c4d777833972671d7c4be718,yes,,0,0
+seats/MERGE_LOG.md,seats,.md,6669,64,6482,1594dbfc5b6168644827499f50c1c60e57fd5ad208ec90f6f7676c509944bc30,yes,,0,0
+seats/MERGE_PROTOCOL.md,seats,.md,3214,65,3156,993fbcac3b66447c3ec3df611c7508e5376cf26835300ae2bfdcbc5b7df92ea5,yes,,0,0
+seats/neon-report.md,seats,.md,12097,72,12079,21d1cea42da82b6a7e88b38fed327fb76031df194db5f8f0ffec741d07d3758a,yes,,0,0
+seats/neon.md,seats,.md,2105,46,2075,fa4cdb1a4fcecf602900e483086cc8feefd6c83c327d5d4ce481ec1b059a219c,yes,,0,1
+seats/opus-report.md,seats,.md,6488,38,6336,4011837d8f2b9c584bb967f8ec09dbb1f7894062232b2ac7bbcfa5b381430341,yes,,0,1
+seats/PROVENANCE.md,seats,.md,2278,51,2273,489aa7deb6483539ef0a12039e80e195d59b4aab0253d6fbe672af63137b7f2a,yes,,0,0
+SECURITY.md,(root),.md,694,17,694,932fc82c6d1564cbb1ca6b44080d235fc2db0d5c232bbf0758c4e262e4fa4ad2,yes,,0,0
+SELF_MODEL.md,(root),.md,6038,119,6014,a03f3a1f9ba3311be319b9fe66ab80c3eccd99e6d4efabba9dbdca5b2f36d284,yes,,0,0
+SOURCES.md,(root),.md,8241,70,8164,2ea2a60d142eabd3db7f22287e90cf62add8d7c9cec16bb185bdefeb0085ebd2,yes,,0,1
+SUPPORT.md,(root),.md,987,25,985,2a2f33d756c3c8e44f24d5e281b5a4146b72e37ede0776f423376fdd07da6abd,yes,,0,0
+verify_halves.py,(root),.py,3362,83,3362,6285238d3db8df95084947e3e4f305e76982f41af6d8b0bfa44e679508ad096b,yes,,0,0
+VERSION,(root),(none),6,0,0,e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67,yes,binary,0,0
+ZONES.csv,(root),.csv,10043,81,10043,ea5c7eafd982d10b408e55a870577a6755bda276c20541fb27bb544494bed079,yes,,0,0

@@ -1,0 +1,1 @@
+{"tool":"plateau_gen.c","k":3,"D":19,"W":38,"p":8,"q":27,"vertices":14273328,"edges":19925242,"edges_via_predecessors":19925242,"max_rounds":14273329,"rounds":136,"converged":true,"h_zero_window":0,"h_min":0,"h_max":104,"h_dtype":"u8","edge_violations_recheck":0,"positive_cycle":null}

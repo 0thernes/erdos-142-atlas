@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="erdos142atlas">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="meta" type="xs:anyType"/>
+        <xs:element name="sections">
+          <xs:complexType><xs:sequence>
+            <xs:element name="section" maxOccurs="unbounded">
+              <xs:complexType><xs:sequence>
+                <xs:element name="heading" type="xs:string"/>
+                <xs:element name="body" type="xs:string"/>
+              </xs:sequence></xs:complexType>
+            </xs:element>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="findings">
+          <xs:complexType><xs:sequence>
+            <xs:element name="finding" maxOccurs="unbounded">
+              <xs:complexType mixed="true">
+                <xs:sequence>
+                  <xs:element name="text" type="xs:string"/>
+                  <xs:element name="evidence" type="xs:string"/>
+                </xs:sequence>
+                <xs:attribute name="id" type="xs:string" use="required"/>
+                <xs:attribute name="class" type="xs:string"/>
+                <xs:attribute name="status" type="xs:string"/>
+                <xs:attribute name="label" type="xs:string"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="bounds">
+          <xs:complexType><xs:sequence>
+            <xs:element name="bound" maxOccurs="unbounded">
+              <xs:complexType mixed="true">
+                <xs:sequence>
+                  <xs:element name="object" type="xs:string"/>
+                  <xs:element name="statement" type="xs:string"/>
+                </xs:sequence>
+                <xs:attribute name="id" type="xs:string" use="required"/>
+                <xs:attribute name="type" type="xs:string"/>
+                <xs:attribute name="label" type="xs:string"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string"/>
+      <xs:attribute name="date" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

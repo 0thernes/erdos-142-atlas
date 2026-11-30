@@ -74,3 +74,38 @@ another agent was modified.
   and is complementary, not conflicting. It also starves the machine of virtual memory
   (about 1.4 GB free), which makes the repository's MCP server tests intermittently
   fail with `MemoryError`; those failures are environmental and unrelated to this work.
+## Second pass (same session) - follow-ups executed, one new result
+
+- **All five follow-ups from the first pass are now done**, not merely recommended:
+  the probe is wired into the frozen checksum manifest (RFC-3161 + OpenTimestamps
+  stamps re-minted); `CLAIMS.md` gained a `C11` row and `C7` was extended, with
+  `paper/main.tex` Table 1 split into two floats (`tab:claims` C1-C6,
+  `tab:claimsB` C7-C11) because the 11-row table overflowed the text block by 18 pt;
+  the paper was rebuilt with Tectonic (0 overfull hboxes, 0 undefined refs, clean-room
+  arXiv tarball, 15/15 citations live) and is now **12** pages; the FAIR metadata
+  generator lists the probe; the bounded-period sweep was extended and then shown to be
+  vacuous (see below); and an external-review issue was opened as
+  `0thernes/unsolved-problems-mega-atlas#1`.
+- **NEW RESULT - the Roth-escape dichotomy.** For every cutoff `1 <= D <= 16` except
+  `D = 12`, the certified extremizer is a genuine 3-term-progression-free set. At
+  `D = 12` it is **not**: the extremizer has 56 residues in `Z_177` and contains a
+  3-term progression of difference **13**, while the best fully progression-free
+  density at any period `>= 13` is `cap_3(Z_19)/19 = 6/19`. The margin is again
+  exactly `2/3363`. New probe: `mcode_roth_escape.py`; it computes the cyclic Roth
+  function `cap_3(Z_p)` exactly by HiGHS MILP for 59 periods.
+- **METHODOLOGICAL FINDING.** A bounded-period sweep is a *lower-bound device*: it can
+  never raise a recorded optimum whose exact value is already certified, so widening it
+  is mathematically incapable of changing the answer for `D <= 16`. The probe instead
+  records the minimal realising period per cutoff:
+  `3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19`.
+- **BUG FOUND IN THIS WORK (finding B3).** The cyclic Roth function must include the
+  degenerate difference `d = p/2` for **even** `p`; omitting it over-counted
+  `cap_3(Z_14)` as 6 (truth 4) and `cap_3(Z_18)` as 8 (truth 5), which would have
+  manufactured a spurious Roth escape at every cutoff. Caught by cross-checking against
+  the certified `alpha_{3,D}` values. The earlier bounded-difference computations were
+  **not** affected.
+- **Commits:** `8f70926` (probe + white paper + integration) and `deb2ae8` (Roth-escape
+  probe, C11, split claims table, 12-page paper, FAIR wiring), both on `main`.
+- **Verification after the second pass:** 118/118 pytest, ruff clean, strict mypy clean,
+  `mcode_verify.py --all` exits 0, `CHECKSUMS.sha256` and the dual timestamps
+  regenerated and verified.
