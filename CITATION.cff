@@ -7,7 +7,7 @@ authors:
     given-names: "Alexander S."
     alias: "0thernes"
     affiliation: "Independent researcher"
-version: "0.3.4"
+version: "0.3.5"
 date-released: "2026-12-01"
 license: "MIT"
 repository-code: "https://github.com/0thernes/erdos-142-atlas"

@@ -2,6 +2,14 @@
 
 All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioning: SemVer.
 
+## 0.3.5 — 2026-12-01 (Manila)
+
+- Integrated Grok’s expanded 30-repository inventory and thirteen donor-experiment register entries. The new 23-site linear relaxation certificate improves the limiting upper bound to 109452849/230000000. Closure of 22–26 yields strictness at all lengths from 17 onward.
+- Incorporated the independent Grok round-seven report, including the no-power-law consequence for cutoff densities. Closed the remaining C13 constant attribution and C18 decimal gloss in the current paper sources.
+- Applied Edel and Landjev's projective multiple-cap theorem to the affine modulus-five problem. Two of their 44-caps have a plane with exactly two points, giving the 42-point affine lower bound in prior work. The independent elementary upper certificate of 49 remains available.
+- Independently verified the Z/8 × Z/8 optimum of 28 by integer exhaustion. Two abelian groups of order 64 have maxima on opposite sides of the Heisenberg value of 32.
+- Corrected the repository-wide seed declaration. Eight full-budget reruns of the original annealer attained 14 in three of four trials at length 36 and all four trials at length 37. An independent exact search checked both benchmarks.
+
 ## 0.3.4 — 2026-12-01 (Manila)
 
 - Integrated Neon Wave 6 at c2e9592. The three-term cutoff-52 certificate strictly separates the 3/13 plateau from the new interval [14/65,11/48]. The four-term exact ladder reaches 21.

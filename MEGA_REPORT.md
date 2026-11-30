@@ -1,7 +1,7 @@
 # ERDŐS #142 — THE MEGA REPORT
 ### For Abliterated Uncensored Heretic OpenCode Go
 
-**Edition 0.3.4.** See the [source and donor review](seats/astra-research-synthesis.md) and [finite upper and lower proofs](lab/astra_prefix_crosscheck/cutoff39.md). Numerical validation below is attributed to the snapshot and checker identified with each result.
+**Edition 0.3.5.** See the [source and donor review](seats/astra-research-synthesis.md) and [finite upper and lower proofs](lab/astra_prefix_crosscheck/cutoff39.md). Numerical validation below is attributed to the snapshot and checker identified with each result.
 **Problem:** Erdős #142 — prove an asymptotic formula for `r_k(N)`, the largest `k`-AP-free subset of `[N]`. Prize $10,000. **Open.**
 **Date:** 2026-12-01 (second pass, Manila).
 

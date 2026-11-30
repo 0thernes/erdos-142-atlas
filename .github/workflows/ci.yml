@@ -74,8 +74,13 @@ jobs:
           python -B lab/astra_lasserre2/check.py --check-threshold
           python -B lab/astra_heisenberg/controls.py
           python -B lab/astra_heisenberg/five.py
+          python -B lab/astra_heisenberg/planar_orbits.py
+          python -B lab/astra_heisenberg/projective.py
+          python -B lab/astra_heisenberg/published_spectra.py
           g++ -O3 -std=c++20 lab/astra_heisenberg/check.cpp -o "$RUNNER_TEMP/heisenberg"
           "$RUNNER_TEMP/heisenberg"
+          g++ -O3 -std=c++20 lab/astra_heisenberg/z8_square.cpp -o "$RUNNER_TEMP/z8-square"
+          "$RUNNER_TEMP/z8-square"
           python -B lab/astra_donor_replay/verify.py
           g++ -O3 -std=c++17 lab/astra_prefix_crosscheck/layers39.cpp -o "$RUNNER_TEMP/layers39"
           "$RUNNER_TEMP/layers39" > "$RUNNER_TEMP/layers39.tsv"
@@ -86,7 +91,9 @@ jobs:
           python -B lab/astra_cyclic27/orbits.py
           python -B lab/astra_audit/verify_grok_encoding.py
       - name: Verify Round-2 Sherali-Adams certificates (zero-float)
-        run: python -B neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half
+        run: |
+          python -B neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half
+          python -B neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N*.json
       - name: Lean sorry/axiom/native_decide fence audit
         run: python -B scripts/lean_sorry_fence_audit.py
       - name: Prior-art novelty gate (informational)

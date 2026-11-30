@@ -8,6 +8,8 @@
 
 ---
 
+The modulus-five Heisenberg example leads to a problem about affine lines. A 2010 projective-cap theorem gives the interval 42–44, and the atlas's 42-site example has a different projective extension property from the sections of both published examples. [Proof, prior art and checks](lab/astra_heisenberg/five.md)
+
 ## 0. What changed on 2026-11-29
 
 The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The [two-step formulas](seats/astra-pair-formulas.md) cover every prime progression length. The [555tery replay](seats/astra-constant-replay.md) sharpens the recorded three-term construction coefficient to `2√ln(250/73)`. EHPS values below identify their historical construction.

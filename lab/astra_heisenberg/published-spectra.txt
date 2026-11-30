@@ -1,0 +1,5 @@
+PG(3,5) points=156 planes=156 lines=806
+cap=1 size=44 largest_line=3 spectrum=2:8,4:8,7:14,8:12,9:40,10:52,11:22
+cap=1 best_affine_sections=8 size=42 affine_extensions=0 both_deleted_points_restore_projectively=true
+cap=2 size=44 largest_line=3 spectrum=2:6,3:5,4:2,5:4,6:5,7:6,8:12,9:36,10:63,11:17
+cap=2 best_affine_sections=6 size=42 affine_extensions=0 both_deleted_points_restore_projectively=true

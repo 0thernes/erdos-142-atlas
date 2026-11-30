@@ -50,7 +50,7 @@ MANUAL_DONE = {
 MANUAL_PARTIAL = {
     "A02": "no badge ribbon (no CI badge image published for this atlas)",
     "B24": "the formula class has a kernel-checked Lean patch; the numeric lab is machine-checked but not formally verified",
-    "B28": "controls are the three independent D-flow implementations and the Rust/C++/DRAT cross-checks; this repository uses no random seeds, so the seed half does not apply",
+    "B28": "Exact D-flow computations have independent controls. The annealing baseline uses seed 20261201. Four separately seeded, full-budget trials per length at N=36 and 37 are in lab/tsotchke_fit/seed_control.json. Sensitivity over the full length range remains unmeasured.",
     "A05": "no demo media; the white-paper PDF is the only rendered artefact",
     "A21": "no ADR directory; decisions live in ATLAS.md and seats/MERGE_LOG.md",
     "B42": "verification is machine-checked; no external reviewer has signed off",
@@ -58,8 +58,8 @@ MANUAL_PARTIAL = {
 
 
 MANUAL_NA = {
-    "B29": "no statistical hypothesis is tested here; every quantitative claim is an exact rational or a machine-checked certificate, so significance testing does not apply",
-    "B30": "no statistical effect sizes are claimed; densities are exact rationals with no sampling uncertainty",
+    "B29": "The mathematical certificates establish exact finite claims. The annealing and spectral studies report descriptive measurements without hypothesis tests.",
+    "B30": "The finite optimum certificates have exact rational values. The exploratory experiments report observations on explicit seeds or finite matrices; their generalization uncertainty is unresolved.",
     "B31": "no multiple comparisons are performed; the atlas reports exact values and recorded conflicts rather than a family of tests",
 }
 

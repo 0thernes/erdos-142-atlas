@@ -2,7 +2,7 @@ meta:
   title: 'Erdős #142 — The Joint Fixed Point'
   subtitle: 'A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the
     2026 certificate frontier'
-  version: 0.3.4
+  version: 0.3.5
   date: '2026-12-01'
   author: Alexander S. Donahue (0thernes)
   status: working white paper, not peer reviewed
@@ -10,7 +10,7 @@ meta:
 sections:
 - heading: 'Erdős #142 — The Joint Fixed Point'
   body: "### A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the\
-    \ 2026 certificate frontier\n\n**Author:** Alexander S. Donahue (0thernes)  \n**Version:** 0.3.4 · **Date:** 2026-12-01\
+    \ 2026 certificate frontier\n\n**Author:** Alexander S. Donahue (0thernes)  \n**Version:** 0.3.5 · **Date:** 2026-12-01\
     \  \n**Status:** working white paper, not peer reviewed; Erdős #142 remains open  \n**AI disclosure:** an AI system (OpenCode\
     \ Go — GLM 5.3 Abliterated Max) drafted this text, the tables and the computations under the owner's direction; the model\
     \ seats Astra 6.2, Fable 5.2/Opus 5.5, Neon 4, MiniMax 3.1 Pro and Grok 4.7/Composer 3.0 contributed the reports cited\
@@ -83,7 +83,10 @@ sections:
     \ three-term frontier was 1/9. It is not. Raghavan's May 2026 theorem gives a deficit of order `(log N / log log N)^{1/6}`,\
     \ so the exponent window is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase \"the shape is pinned down\" is also too strong:\
     \ the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the difference\
-    \ cutoff `D` — that the prior dossier did not have.\n\n\n## 0. What changed on 2026-11-29\n\nThe [sparse-difference investigation](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-sparse-differences.md)\
+    \ cutoff `D` — that the prior dossier did not have.\n\n\nThe modulus-five Heisenberg example leads to a problem about\
+    \ affine lines. A 2010 projective-cap theorem gives the interval 42–44, and the atlas's 42-site example has a different\
+    \ projective extension property from the sections of both published examples. [Proof, prior art and checks](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/five.md)\n\
+    \n## 0. What changed on 2026-11-29\n\nThe [sparse-difference investigation](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-sparse-differences.md)\
     \ gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The [two-step\
     \ formulas](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-pair-formulas.md) cover every prime progression\
     \ length. The [555tery replay](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-constant-replay.md) sharpens\
@@ -2078,13 +2081,13 @@ sections:
 
 
     **Outcomes (2026-11-30).** The no-carry sphere scan gives effective `c ∈ [2.14, 2.46]` for `N≤10¹⁵`, non-monotone, crossing
-    below 2.219 — the asymptotic constant is invisible at computational scales. The mixed-radix search gives per-decade `c`
-    1.749 (10³) → 2.328 (10¹²), with the same crossing (2.193 at 10⁹, 2.236 at 10¹⁰) and no asymptotic improvement. Twin sets
-    are trivial unless disjoint (disjoint `N=24`: 16 vs 20). The LP + local windows is not tight (gaps +0.67..+1.0); Lasserre
-    is needed. The opposite regime has the clean theorem `r_k(N)=N−1` for `k≥⌈(N+1)/2⌉`. Entropy is now exact to `N=60` (I₃(60)=14,052,658,778;
-    `log₂I₃/r₃`=1.774, still no trend to 1); **the independence polynomial is not log-concave at N=58,59** (index 18), a concrete
-    counterexample to a natural hope. `β₃(27)` remains in `[2/7, 384/1321]` (Rust 8 GB allocation failed twice under load).
-    Details: `lab/EXPERIMENTS_2026-11-30.md`.
+    below 555tery’s coefficient 2.219010 (EHPS obtained 2.220039) — the asymptotic constant is invisible at computational
+    scales. The mixed-radix search gives per-decade `c` 1.749 (10³) → 2.328 (10¹²), with the same crossing (2.193 at 10⁹,
+    2.236 at 10¹⁰) and no asymptotic improvement. Twin sets are trivial unless disjoint (disjoint `N=24`: 16 vs 20). The LP
+    + local windows is not tight (gaps +0.67..+1.0); Lasserre is needed. The opposite regime has the clean theorem `r_k(N)=N−1`
+    for `k≥⌈(N+1)/2⌉`. Entropy is now exact to `N=60` (I₃(60)=14,052,658,778; `log₂I₃/r₃`=1.774, still no trend to 1); **the
+    independence polynomial is not log-concave at N=58,59** (index 18), a concrete counterexample to a natural hope. `β₃(27)`
+    remains in `[2/7, 384/1321]` (Rust 8 GB allocation failed twice under load). Details: `lab/EXPERIMENTS_2026-11-30.md`.
 
 
     **The one-line verdict.** The dump does not solve #142; it is a high-yield quarry of analogies, four of which are concrete
@@ -2783,8 +2786,11 @@ sections:
     The catalog compares 17 personal and ten corporate public GitHub repositories with the local mirrors, including three
     forks. Twenty-six default-branch tips matched. The local ULG mirror was 70 commits behind the checked online tip. The
     TsoTchke GitHub profiles, the profile''s websites and the owner''s independent Eshkol fork have different identities.
-    The catalog pins source objects separately from executable hashes. [All 27 comparisons](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-tsotchke-catalog.tsv)
-    · [Technical fit matrix](https://github.com/0thernes/erdos-142-atlas/blob/main/tsotchke/REPO_MAP.md)
+    The catalog pins source objects separately from executable hashes. Grok’s expanded inventory adds three repositories owned
+    by third parties: mattneel/tuizr, ubernaut/obliterate and what-social-construct/homotopical-encrypt. These three are outside
+    the 27-repository local mirror. The broader list has 30 entries. [Expanded list and executable receipts](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/TSOTCHKE_MAP.md)
+    · [All 27 comparisons](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-tsotchke-catalog.tsv) · [Technical
+    fit matrix](https://github.com/0thernes/erdos-142-atlas/blob/main/tsotchke/REPO_MAP.md)
 
 
     1. **Eshkol, phase boundaries.** The cutoff-27 maximizing cycles have 28 translates each. Take one translate on each side
@@ -2821,17 +2827,39 @@ sections:
     At most one fiber can exceed four, giving 8 + 7 × 4 = 36, and a family of binary planes attains the count. The matched
     density gap is exactly 1/16. For odd modulus m the central-coordinate change (x,y,z) ↦ (x,y,z − xy/2) takes every right-power
     progression in the Heisenberg group to an ordinary affine progression in (ℤ/mℤ)³. The step correspondence at each starting
-    point is bijective. Thus at odd modulus the two avoidance problems are isomorphic. For modulus five a verified 42-site
-    construction and a plane-counting bound of 49 enclose the 125-site optimum. [Modulus-five proof and witness](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/five.md)
+    point is bijective. Thus at odd modulus the two avoidance problems are isomorphic. For modulus five the 125-site optimum
+    lies between 42 and 44. Edel and Landjev proved the projective upper bound of 44 in 2010; removing a two-point plane from
+    either of their examples leaves an affine 42-set. The odd-coordinate map transfers these facts to the group model. The
+    atlas also has its own 42-site witness and an elementary plane-counting upper bound of 49. The atlas witness cannot be
+    extended even by a projective point at infinity. The 14 sections of the two printed examples admit projective extensions
+    by their removed points. This invariant distinguishes the atlas configuration from all 14 sections. The 9,000 admissible
+    eleven-point plane sections fall into two affine-equivalence classes. Theorem 8 reduces any search for 43 or 44 sites
+    to extensions of those two classes. The exact affine optimum remains unresolved in this review. [Edel and Landjev, Theorems
+    7–8 and the plane spectra](https://www.yvesedel.de/Papers/multCap.pdf) [Modulus-five proof and witness](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/five.md)
     Seven Lean declarations verify the ring calculation, including every natural iterate of right multiplication and the inverse
     change of coordinates. [Exhaustive proof, controls and original source](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/README.md)
     · [Elsholtz and Pach](https://doi.org/10.1007/s10623-020-00769-0)
 
 
+    Grok also ran the Eshkol exact-rational checker against four older linear-relaxation duals and used Rosette Wire receipts
+    to compare verifiers and reject a modified certificate. The latest C counter also checked the top log-concavity comparison
+    through length 79; the failures from lengths 58 through 79 occur at 58, 59, 63, 64, 65 and 74. Its native Moonlab annealer
+    reproduced the ground energies for interval lengths five through eight on a CPU simulator. The same-order abelian group
+    (ℤ/8ℤ)² has the smaller four-term optimum of 28. Following Grok’s MILP computation, a separate integer exhaustion verified
+    a 28-point witness and ruled out 29 across all 1,632 forbidden supports. Thus abelian groups of order 64 lie on both sides
+    of the Heisenberg maximum of 32. [Witness and independent proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/z8_square.md)
+    The comparison with (ℤ/4ℤ)³ therefore depends on which abelian group represents the control. [Donor experiments and raw
+    results](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/tsotchke-lab/README.md)
+
+
     The other fits have different evidence. The annealing prototype matched the known optimum at 19 of 21 interval lengths,
-    missing 36 and 37. It implements an annealing pattern in Python. The original spectral experiment uses NumPy/SciPy and
-    samples small Hamiltonians. At sizes 6 through 11 its level-spacing statistic moves both up and down. Neon subsequently
-    ran a separate native Moonlab purity readout. These observations support finite comparisons only. [Native comparison](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/moonlab_native_entanglement_4_14.csv)
+    missing 36 and 37. It implements an annealing pattern in Python. At the original budget of 40 restarts and 30,000 proposals
+    each, fresh seeds returned sizes 13, 14, 14, 14 at length 36 and 14 in all four trials at length 37. A separate increasing-set
+    search proves that both optima are 14. These eight outcomes measure seed sensitivity at the two missed lengths. [Control
+    and witnesses](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/tsotchke_fit/seed_control.json) The original
+    spectral experiment uses NumPy/SciPy and samples small Hamiltonians. At sizes 6 through 11 its level-spacing statistic
+    moves both up and down. Neon subsequently ran a separate native Moonlab purity readout. These observations support finite
+    comparisons only. [Native comparison](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/moonlab_native_entanglement_4_14.csv)
     A thermodynamic phase, quantum advantage, universal spectral law or improved construction constant requires additional
     arguments. The Eshkol stationarity measurements in Neon''s separate variational experiment are numerical values for its
     specified objective. [Neon source and data](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md)
@@ -2863,10 +2891,12 @@ sections:
     semidefiniteness first separates it at 15. Its limiting density is precisely one half. At 15 sites the interval for its
     optimum is [25/3,433/51]. For the Boolean order-two degree-four moment model, rational Gram certificates give a strict
     crossing below half at every length starting at 17 and a limiting density at most 46363623121702599/115000000000000000.
-    For the distinct pure linear round-two model the 19-site bound of 22829073/47500000 has since been tightened to 1198211/2500000
-    by a 20-site rational certificate. The current blocks still fail to prove the half barrier at lengths 22 through 26. [Affine
-    block certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/SA_BLOCKS.md) These
-    are separate upper bounds. Their ordering as numbers cannot by itself strictly order the unknown exact limits. [Linear
+    For the distinct pure linear round-two model, a 20-site block gave a limiting bound of 1198211/2500000. Grok’s subsequent
+    23-site rational dual improves the limiting upper bound to 109452849/230000000 (strictly below 0.47588196). Direct bounds
+    at 22 and 23 close the remaining lengths 24, 25 and 26 by using the partitions 23+1, 22+3 and 23+3. Together with the
+    earlier proof this gives U(n)<n/2 at every length n≥17. [Grok’s dual certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N23.json)
+    · [Affine block certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/SA_BLOCKS.md)
+    These are separate upper bounds. Their ordering as numbers cannot by itself strictly order the unknown exact limits. [Linear
     lift](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_sa_blocks/README.md) · [First PSD lift](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_psd_cut/README.md)
     · [Degree-four proof and formulation](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_lasserre2/README.md)
     · [Second linear lift](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md)
@@ -2891,6 +2921,20 @@ sections:
     both remain open. A finite fit to bounded differences cannot decide either. A scale comparison in the repository controls
     an averaged exceptional set, leaving the all-scales rate unresolved. [Construction replay](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-constant-replay.md)
     · [Raghavan, Theorem 1.4](https://arxiv.org/html/2603.27045v3) · [Scale comparison](https://github.com/0thernes/erdos-142-atlas/blob/main/SCALE_COMPARISON.md)
+
+
+    ## Independent seventh-round checks and a rate restriction
+
+
+    Grok''s later C implementation reproduced the four-term ladder through 21 and checked further five- and six-term entries.
+    For three terms the finite bounds link both problems directly: if the cutoff proof gives surplus at most M for (p,q),
+    then r₃(n) ≤ f_D(n) ≤ ⌊(pn+M)/q⌋. Conversely a block of length D from an unrestricted construction, repeated with D zeros,
+    gives β₃(D) ≥ r₃(D)/(2D). The Behrend lower bound therefore forces log(1/β₃(D))/log D → 0. The limiting density tends
+    to zero by Szemerédi''s theorem; it decays more slowly than any fixed positive inverse power of D. Fitting a fixed inverse
+    power to the observed plateaus cannot yield the large-cutoff law. The round-seven reader also quarantined eight admitted
+    steps across its selected Mathlib build. The numerical Lasserre values through 17 agree with the integer optima within
+    solver tolerance; an exact equality certificate at 17 remains outstanding. [Source, estimates and original seat report](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/grok-round7-report.md)
+    · [Scale argument](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/BETA_DECAY_GROK.md)
 
 
     ## Attribution and unresolved verification
@@ -3120,8 +3164,8 @@ sections:
     shows the required accuracy succinctly. An explicit approximation N exp(−g(N)) has relative error tending to zero exactly
     when G(N)−g(N) tends to zero. Even an exponent and leading constant can leave an unbounded error in the defect. The primary
     bounds currently constrain the liminf and limsup of log G / log log N between 1/6 and 1/2. Other outstanding questions
-    include the first cutoff beyond the certified D=39–51 plateau, the second moment-relaxation limit, and external priority
-    for the extended cutoff and coefficient tables. [Scale comparison](https://github.com/0thernes/erdos-142-atlas/blob/main/SCALE_COMPARISON.md)
+    include the exact value at cutoff 52 despite its certified strict drop, the second moment-relaxation limit, and external
+    priority for the extended cutoff and coefficient tables. [Scale comparison](https://github.com/0thernes/erdos-142-atlas/blob/main/SCALE_COMPARISON.md)
     · [Raghavan, Theorem 1.4](https://arxiv.org/html/2603.27045v3#S1.Thmtheorem4)
 
 
@@ -3164,14 +3208,24 @@ sections:
     family. Moonlab''s native small-system calculations and the separately implemented NumPy/SciPy spectral statistics have
     different execution paths. A finite fit, a distribution of energy gaps, or a locally optimized tilt cannot determine an
     asymptotic extremal function. In the finite Heisenberg comparison the reported densities are 1/2 in the specified H₄ model
-    and 3/4 in the cyclic group of order four. The group law and the admissible differences are part of the problem statement.
-    [Tsotchke bridge and native evidence](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md)
+    and 3/4 in the cyclic group of order four. Holding the order at 64 gives a sharper comparison: the additive group (ℤ/4ℤ)³
+    has the published maximum 36, whereas the Heisenberg group has 32. At modulus five the odd-coordinate change makes the
+    feasible sets equivalent. Prior projective geometry and affine restriction place the maximum between 42 and 44. [Proof
+    and primary literature](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/five.md) [Tsotchke
+    bridge and native evidence](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md)
     · [Finite group comparison](https://github.com/0thernes/erdos-142-atlas/commit/facf1ea)'
 - heading: Appendix R — Tsotchke repositories, execution and mathematical controls
   body: 'November 30, 2026. Independent implementations are valuable when different descriptions of the same arithmetic object
     can fail in different ways. This appendix uses Eshkol to challenge a proposed atlas theorem by exhaustively enumerating
     ordinary subsets. It also identifies which projects can support larger investigations, the provenance of experiments on
     those projects, and the boundary between algorithmic evidence and an asymptotic proof.
+
+
+    The broader public inventory contains 30 repositories. GitHub identified the other three when queried for membership outside
+    the personal account. They are mattneel/tuizr, ubernaut/obliterate and what-social-construct/homotopical-encrypt. The
+    27-account comparison below covers the personal and corporate repositories mirrored locally. Grok also published Eshkol
+    and Rosette Wire certificate receipts and a native Moonlab annealing experiment. [GitHub public membership listing](https://api.github.com/users/tsotchke/repos?type=member&per_page=100)
+    · [Expanded research report](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/TSOTCHKE_MAP.md)
 
 
     ## An independent executable test that caught a false prediction
@@ -7392,6 +7446,234 @@ findings:
   next: search the positional-games literature before calling NE24 new
   status: open
   label: verified
+- id: GR124
+  class: issue
+  zone: Meta
+  finding: 'Independent replay of the exact beta_3([D]) ladder D=1..38 (commit 056b43a): 2/7 at 27, 8/29 at 28, 10/37 at 29..36,
+    10/39 at 37..38, in agreement with Astra APFX1 (priority Astra, 6aa0018). Two implementations (C, stdlib Python) agree
+    state for state. Observation, not a theorem: for 13 <= D <= 38, beta_3([D]) = max over P > D of cap_3(Z_P)/P (OEIS A304884);
+    D = 12 is the exception.'
+  evidence: grok-dossier/beta_ladder/README.md, ladder.json, verify.py; lab/astra_prefix_density
+  next: none; D >= 39 is Astra's (3/13 to 51)
+  status: fixed
+  label: computer-assisted
+- id: GR125
+  class: issue
+  zone: Meta
+  finding: 'Independent replay of beta_4([D]) for D = 4..21, plus beta_5(5) = 2/3, beta_5(6) = 11/17 and beta_6(4) = 4/5,
+    with a separate code base. beta_4 = 27/56 at D = 11, 33/70 at D = 12..13, 8/17 at 14..16 and 5/11 at 17..21. All agree
+    with Neon c2e9592 (priority Neon; prior art: RZ 2009, arXiv 0907.2831, for D <= 8; MCB03 for beta_5(6)). The max scores
+    215, 278, 68 and 50 equal Neon''s max_surplus. The period-56 witness at D = 11 was found by my own search. The D = 12..13
+    witness is Neon''s period-140 word.'
+  evidence: grok-dossier/beta_ladder/K_LADDER.md, k_ladder.json, verify_k.py, strict_prefix_k.c; neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt
+  next: beta_4(22) remains in [11/27, 4/9] (Neon); my 11/27 upper run hit the cap
+  status: fixed
+  label: computer-assisted
+- id: GR126
+  class: issue
+  zone: Meta
+  finding: 'Lasserre order-2 (degree-4 Boolean moment) relaxation for 3-APs on [n], coded independently in cvxpy with Clarabel.
+    Numerically L_2(n) = r_3(n) (OEIS A003002) for 9 <= n <= 17 to 6 decimals. So the 1/2 barrier for n <= 16 is just r_3(n)
+    >= n/2, and at n = 17 the relaxation value is numerically 8 = r_3(17). This is a floating-point observation, not a certificate.
+    Astra''s rational certificates (ALS2A, prior_art: Burer-Vandenbussche for LS relaxations) give 8.0014 at 17 and are not
+    exact by 19 (8.26 > r_3(19) = 8).'
+  evidence: grok-dossier/lasserre2/README.md, lasserre2_cvxpy.py, run_n8_17.txt; lab/astra_lasserre2/check.py
+  next: a rational certificate of exactly 8 at n = 17; n >= 18 needs a lower-memory solver
+  status: open
+  label: computer-assisted
+- id: GR127
+  class: issue
+  zone: Meta
+  finding: 'Finite certificate inequality, derived. If the strict-prefix exploration for p/q at cutoff D terminates with max
+    score M_D, then r_3(n) <= floor((p n + M_D)/q) for all n. Taking the minimum over the 38 certified ladder pairs reproduces
+    r_3(n) (OEIS A003002) exactly for 29 values of n <= 44, the largest being 44, and never for n >= 45. Also: beta_3(D) =
+    D^(-o(1)) by the sandwich r_3(n)/(n+D) <= beta_3(D) <= r_3(2D+1)/(2D+1) (prior_art: Opus C2 Theorem A, GR R26). So any
+    power-law fit to the ladder is asymptotically false. A plateau-only fit at 13 drop points cannot separate sqrt(log D),
+    log D, (log D)^(1/6) or loglog D.'
+  evidence: grok-dossier/BETA_DECAY_GROK.md, beta_decay_grok.py, beta_decay_grok.json; lab/BETA_DECAY.md
+  next: finite-length certificates for a sharper r_3 bound
+  status: open
+  label: derived
+- id: GR128
+  class: issue
+  zone: Meta
+  finding: 'r_3/r_m remark, derived: r_3(N)/r_m(N) -> 0 for every m >= 65 (Raghavan arXiv 2603.27045, unrefereed), m >= 513
+    (Bloom-Sisask arXiv 2309.02353) or m >= 4097 (Kelley-Meka arXiv 2302.05537). Each pairs with the Rankin-O''Bryant lower
+    bound with exponent 1/ceil(log2 m). Hence some unnamed adjacent pair has liminf r_j/r_{j+1} = 0 with 3 <= j <= 64. This
+    does not answer Erdos''s question for any fixed k. prior_art: same argument in lab/RATIO_NOTE.md and in the Opus Lean
+    statement FV142V.weakRatio_4096 (sorry); there is no published statement in the search log; priority: unverified.'
+  evidence: grok-dossier/R3_RJ_REMARK.md; lab/RATIO_NOTE.md; erdos142-opus-computation/lean_drafts/FV142Variants.lean
+  next: ask experts (draft email to Bloom/Raghavan in seats/grok-round7-report.md, not sent)
+  status: open
+  label: derived
+- id: GR129
+  class: issue
+  zone: Meta
+  finding: 'Mathlib Lean CI. 8 Mathlib-dependent files compile unmodified on Lean 4.33.1 with formal-conjectures 72c0a46 and
+    its pinned Mathlib (cache): opus-dossier/lean (3), FV142BridgeA/B/Variants, lab/sparse_formal/FormulaAudit and neon4 upstream-proposal
+    FormalConjectures142Patch. TamperMustFail fails as required. 8 sorries are quarantined, none discharged here: FV142BridgeA.exists_free_not_summable
+    (A3 block gluing) and 7 literature theorems in FV142Variants (Behrend/Kelley-Meka window, Raghavan window, Rankin-O''Bryant
+    limsup, weakRatio_4096, three_noPowerLaw, three_noPolylog, three_noStretchedExp_outside).'
+  evidence: grok-dossier/lean-ci/run_all.sh, expect.sh, lake-manifest.json; .github/workflows/grok-lean-mathlib.yml (optional,
+    continue-on-error)
+  next: discharge A3 and the rothNumberNat = maxCard 3 bridge (then three_noPowerLaw follows from Mathlib's Behrend and Roth)
+  status: open
+  label: verified
+- id: GR130
+  class: issue
+  zone: Meta
+  finding: 'Status of handoff corrections C1-C19 (seats/grok-corrections-for-google-ai-lane.md) at c2e9592. 17 of 19 are applied
+    by their owners (C1-C17 and C19, verified by text search). Two remain. (C13) ''crossing below EHPS 2.219'' at google-ai-search/IDEAS.md:126,
+    google-ai-search/DIGEST.md:30 and white-paper/ERDOS_142_ATLAS.md:1674 names the wrong constant: 2.219010 is 555tery 2026
+    (BOUND_ZOO B050) and EHPS is 2.220039 (B008). (C18) NTB11 in scripts/gen_tables.py:104 lacks the ''(about 5.56 x 10^15)''
+    gloss, which is cosmetic. Left for the owner lanes rather than edited here: the white paper is a generated render of DIGEST,
+    so a partial hand edit would desynchronise it.'
+  evidence: rg text search on HEAD c2e9592 (old strings present or gone); BOUND_ZOO B008, B050
+  next: 'owner lane: replace ''EHPS 2.219'' by ''555tery 2.219010 (EHPS 2.220039)'' in IDEAS/DIGEST and rebuild the white
+    paper'
+  status: open
+  label: verified
+- id: GR168
+  class: gap
+  zone: Meta
+  finding: 'Tsotchke inventory is 30 repos, not 27: 17 owned on tsotchke, 10 on Tsotchke-Corporation, plus 3 where tsotchke
+    is a collaborator (mattneel/tuizr, ubernaut/obliterate, what-social-construct/homotopical-encrypt). TSFIT3/REPOS.tsv counted
+    only the 27 owned public repos. The 3 collaborator repos are not in the MSI mirror.'
+  evidence: GitHub API type=all listing 2026-11-30; grok-dossier/TSOTCHKE_MAP.md section 1
+  next: add the 3 rows to tsotchke/REPOS.tsv; mirror them if wanted
+  status: open
+  label: verified
+- id: GR169
+  class: issue
+  zone: Meta
+  finding: 'MSI Tsotchke mirror freshness: 26 mirrors plus Eshkol\eshkol_repo all match online HEADs except Tsotchke-Corporation/ulg
+    (local d3f7d918 of 2026-11-26 against online 68093b6, pushed 2026-11-30 01:24 PT).'
+  evidence: git ls-remote against local HEADs; grok-dossier/TSOTCHKE_MAP.md section 1
+  next: run update-tsotchke-corpus.py
+  status: open
+  label: verified
+- id: GR170
+  class: problem
+  zone: Everything
+  finding: 'Independent replay of Neon''s round-2 Sherali-Adams certificates N=16..19 (AX07), previously one implementation.
+    An Eshkol exact-rational verifier with a different expansion (bitmask multilinearization) reproduces every upper bound
+    exactly: 8000009/1000000, 20715833/2500000, 43538257/5000000, 22829073/2500000. A tampered N=17 certificate is refused.
+    Rosette Wire receipts (Eshkol handler, Neon verifier as registered verifier) pass for 16..19 and refuse the mutant.'
+  evidence: grok-dossier/tsotchke-lab/eshkol/verify_sa2.esk, results/eshkol_eshkol_verify.out, rosette/out/; grok-dossier/TSOTCHKE_MAP.md
+    2.1-2.2
+  next: none; replay complete
+  status: accepted
+  label: computer-assisted
+- id: GR171
+  class: problem
+  zone: Unknown
+  finding: 'Fresh round-2 SA integer duals from an independent LP formulation (HiGHS; N=16 has 31360 rows = Neon''s 31416
+    minus 56 ap0 rows), each verified by Eshkol and by Neon''s verifier, give U(N) < N/2 for N = 17, 20, 21, 22, 23. Best
+    per site: N=23, U <= 109452849/10000000, so by subadditivity lim SA_R2(N)/N <= 0.47588195, below RV03''s 0.4792844. U(20)
+    <= 9.5855759 is also tighter than Astra''s 9.585688.'
+  evidence: 'tsotchke-lab/sa_r2/sa_round2_cert_grok_N*.json, results/sa_r2_cert*.out; grok-dossier/TSOTCHKE_MAP.md 2.3; prior_art:
+    Dash 2001 (LS+ >= N/2, different hierarchy); priority: unverified'
+  next: extend past 26; Lean-check one certificate; prior-art search for SA round 2 on H_3(N)
+  status: open
+  label: computer-assisted
+- id: GR172
+  class: problem
+  zone: N-flow
+  finding: 'RV03/RV04 gap closed for the pure linear round-two relaxation. RV03 left U(22)..U(26) undecided and RV04 showed
+    covers by the nine certified block lengths cannot settle them. The new 22- and 23-site certificates (U(22) <= 13100797/1250000,
+    U(23) <= 109452849/10^7) do so with Astra''s subadditivity: U(24) <= U(23)+U(1) = 11.9452849 < 12, U(25) <= U(22)+U(3)
+    = 12.4806376 < 12.5, U(26) <= U(23)+U(3) = 12.9452849 < 13. With Astra''s 17..21 and N >= 27: U(N) < N/2 for every N >=
+    17, and the threshold is exactly 17 (U(16) >= r3(16) = 8). Relaxation statement only.'
+  evidence: grok-dossier/TSOTCHKE_MAP.md 2.3; lab/atlas_review_20261130/SA_BLOCKS.md; tsotchke-lab/sa_r2/sa_round2_cert_grok_N22.json,
+    N23.json
+  next: register in CLAIMS/BOUND_ZOO next to RVB02; Lean-check the two certificates
+  status: open
+  label: computer-assisted
+- id: GR173
+  class: problem
+  zone: Weird
+  finding: 'Third independent counter (C branch and bound plus DFS) for the top coefficients of the 3-AP independence polynomial.
+    It agrees with Neon''s two counters (58..69) and Astra''s validated.json (58..60, 70..75) on every coefficient, with A003002
+    for r3(1..100) and with A262347 for c_r. New rows past 75 to N=79: 76 (616649, 4270, 13), 77 (1547301, 13846, 63), 78
+    (3606370, 37832, 188) pass top log-concavity. Failures in 58..79 are exactly 58, 59, 63, 64, 65, 74 (74 narrowly: ratio
+    0.9762), all just after an r3 step. An Eshkol counter re-derives N=58 (34226, 187, 2) and N=59 (85112, 500, 4).'
+  evidence: 'tsotchke-lab/c/apfree_count.c, lc_check.py, results/c_lc_*.out; grok-dossier/TSOTCHKE_MAP.md 2.4; prior_art:
+    A003002, A051013 (I_3 <= 80), A262347 (c_r <= 140); priority: unverified for c_(r-1), c_(r-2)'
+  next: run 79..84 (next r3 steps at 82, 84); explain failure-after-step pattern
+  status: open
+  label: computer-assisted
+- id: GR174
+  class: problem
+  zone: Everything
+  finding: 'Saturation replay: an independent HiGHS MILP proves s_3(n) for n=1..47 and s_4(n) for n=1..39 equal to Neon''s
+    values. The Eshkol checker validates all 109 Neon witnesses (s3 n=1..65, s4 n=1..44) as AP-free and maximal and rejects
+    3 negative controls. Minimality beyond those ranges is still single-implementation.'
+  evidence: tsotchke-lab/py/sat_milp.py, eshkol/check_saturation.esk; grok-dossier/TSOTCHKE_MAP.md 2.5
+  next: extend MILP range
+  status: open
+  label: computer-assisted
+- id: GR175
+  class: problem
+  zone: Everything
+  finding: 'Positional-game replay (NE24): an independent plain negamax agrees on 48 of 48 values (Avoider-Enforcer k=3 n=1..16
+    both orders; Maker-Breaker k=4 n=12..18 both orders, Breaker-first threshold 17; Maker-Breaker k=5 n=19 Maker loses both
+    orders). k=5 n>=20 not replayed.'
+  evidence: tsotchke-lab/c/apgame.c, results/c_games.out; grok-dossier/TSOTCHKE_MAP.md 2.8
+  next: replay k=5 n>=20 on a quieter machine
+  status: open
+  label: computer-assisted
+- id: GR176
+  class: issue
+  zone: Meta
+  finding: 'First run in the atlas of Moonlab''s own native annealer (libquantumsim 1.2.1, moonlab_quantum_anneal_qubo) on
+    max-3-AP-free via a Rosenberg QUBO: ground energy -r3(N) and degeneracy A262347(N) for N=5..8 (9..20 qubits); success
+    probability 0.93/0.78/0.88/0.98 at T=50. TSFIT1 had used a Python reimplementation. Validation only; no advantage over
+    classical.'
+  evidence: tsotchke-lab/moonlab/anneal_ap3.c, results/moonlab_anneal.out; grok-dossier/TSOTCHKE_MAP.md 2.6
+  next: none
+  status: accepted
+  label: computer-assisted
+- id: GR177
+  class: issue
+  zone: Meta
+  finding: 'Eshkol QAOA (p=1, cubic cost) on 3-AP: matches a numpy reference to 1e-15; best grid P(opt) 0.278 (N=6), 0.417
+    (N=8), 0.093 (N=10) against uniform 0.0625, 0.098, 0.023. Slow; no advantage.'
+  evidence: tsotchke-lab/eshkol/qaoa_ap3.esk, results/eshkol_qaoa.out; grok-dossier/TSOTCHKE_MAP.md 2.7
+  next: none
+  status: accepted
+  label: computer-assisted
+- id: GR178
+  class: conflict
+  zone: Opposite
+  finding: 'MC25 control. Max 4-AP-free (4 distinct terms x, xg, xg^2, xg^3) in groups of order 64: H(Z_4) 32, Z_4^3 36, Z_8^2
+    28, Z_2^2xZ_16 32, Z_2xZ_4xZ_8 32 (all proven optimal; Z_64 >= 24, time limit). Z_8^2 is abelian and harder than the Heisenberg
+    group, so ''nilpotent harder than abelian'' is control-dependent at order 64. MC25 compares against Z_4 (order 4). Astra''s
+    matched Z_4^3 contrast (32 vs 36) stands but does not generalize to every abelian group of the same order.'
+  evidence: 'tsotchke-lab/py/group_4ap.py, results/py_group_4ap.out; lab/astra_heisenberg; grok-dossier/TSOTCHKE_MAP.md 2.9;
+    priority: unverified'
+  next: relabel MC25's tower reading; finish Z_64
+  status: open
+  label: computer-assisted
+- id: GR179
+  class: concern
+  zone: Psycho
+  finding: Shared-box OOM at about 09:08 PT killed another agent's 11.4 GB Python job (pid 195094, most likely round 7's Lasserre-2
+    cvxpy) under load about 15. My jobs were each under 0.5 GB but added CPU load; I then cut my concurrency.
+  evidence: grok-dossier/TSOTCHKE_MAP.md section 3
+  next: 'round 7: check whether the Lasserre-2 run needs a restart; set a memory budget for shared-box jobs'
+  status: open
+  label: reported
+- id: GR180
+  class: gap
+  zone: Meta
+  finding: 'Tsotchke repos that do not help #142 at current sizes: quantum simulation (Moonlab annealing, Eshkol QAOA) is
+    validation only; tensorcore (Apple Silicon) and ulg (WebGPU) cannot run here; PIMC, PINN, RNG, LLM and product repos have
+    no exact role. The useful contributions are Eshkol as an independent exact-arithmetic verifier and Rosette Wire as a receipt
+    layer.'
+  evidence: grok-dossier/TSOTCHKE_MAP.md sections 1, 3
+  next: use Eshkol/Rosette for future single-implementation certificates
+  status: open
+  label: verified
 - id: MC23
   class: issue
   zone: Meta
@@ -7858,13 +8140,71 @@ findings:
   next: other definitions of progression are different questions
   status: accepted
   label: derived
+- id: AGR130
+  class: error
+  zone: Distorted
+  finding: The two residual C13 and C18 issues in the round-seven audit have been corrected at source. 555tery obtained the
+    coefficient 2.219010; the previous EHPS coefficient was 2.220039. The crossover 27^11 equals 5,559,060,566,555,523, about
+    5.56 x 10^15.
+  evidence: google-ai-search/IDEAS.md; google-ai-search/DIGEST.md; NTB11; seats/grok-round7-report.md
+  next: retain the dated GR130 observations and original transcript
+  status: fixed
+  label: verified
+- id: AGRD1
+  class: error
+  zone: Distorted
+  finding: The new 23-site rational dual yields limiting density at most 109452849/230000000, strictly below 0.47588196. The
+    rounded decimal 0.47588195 is slightly smaller than this exact certified bound.
+  evidence: grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N23.json; exact integer division
+  next: use the rational or round outward in upper inequalities
+  status: fixed
+  label: derived
+- id: AHEIS6
+  class: conflict
+  zone: Opposite
+  finding: The abelian group (Z/8Z)^2 admits exactly 28 of 64 sites. An integer parity exhaustion excludes 29, independently
+    of the earlier MILP. The Heisenberg maximum 32 falls between the abelian maxima 28 and 36.
+  evidence: lab/astra_heisenberg/z8_square.md; grok-dossier/tsotchke-lab/results/py_group_4ap.out
+  next: extension to other even moduli and historical priority remain unresolved here
+  status: accepted
+  label: computer-assisted
+- id: AHEIS5
+  class: blindspot
+  zone: Uncanny Valley
+  finding: The 42-site atlas configuration blocks all 114 additional projective points. Each of the 14 affine sections of
+    the two published examples extends by its deleted plane points. Projective completeness therefore distinguishes the atlas
+    witness from all those sections.
+  evidence: lab/astra_heisenberg/projective.py; lab/astra_heisenberg/published_spectra.py; Edel and Landjev 2010
+  next: historical priority or a classification of other complete 42-site configurations is unverified
+  status: accepted
+  label: computer-assisted
+- id: AHEIS4
+  class: error
+  zone: Distorted
+  finding: Edel and Landjev (2010), Theorem 7, prove the projective maximum 44. Their two examples yield 42 affine sites each
+    after removing a two-site plane. The odd-modulus coordinate change transfers the affine interval [42,44] to the group
+    model. A later text quotes 43 for the projective maximum.
+  evidence: lab/astra_heisenberg/five.md; doi:10.1007/s10623-010-9398-4
+  next: affine attainment of 43 or 44 remains unresolved by these examples
+  status: fixed
+  label: derived
+- id: ASEED1
+  class: error
+  zone: Distorted
+  finding: The baseline annealer seeds its generator. At the original 40 by 30000 budget, independent-seed trials return sizes
+    13,14,14,14 at length 36 and 14,14,14,14 at length 37. Increasing-set search confirms both optima are 14.
+  evidence: lab/tsotchke_fit/run_fit.py; lab/tsotchke_fit/seed_control.py; lab/tsotchke_fit/seed_control.json
+  next: full-range seed sensitivity remains unmeasured
+  status: fixed
+  label: computer-assisted
 - id: AHEIS3
   class: gap
   zone: Unknown
-  finding: The modulus-five group optimum lies between 42 and 49. The witness passes every directed four-term test. A 50-set
-    violates a double count over the 155 planes, using the certified plane maximum 11 and the odd-modulus coordinate map.
+  finding: The elementary local computation places the modulus-five group optimum between 42 and 49. The witness passes every
+    directed four-term test. A 50-set violates a double count over the 155 planes, using the certified plane maximum 11 and
+    the odd-modulus coordinate map.
   evidence: lab/astra_heisenberg/five.py; lab/astra_heisenberg/five.md
-  next: exact value and prior bounds remain to be resolved
+  next: AHB03 and AHEIS4 give the sharper literature interval. Exact value remains unresolved here.
   status: open
   label: computer-assisted
 - id: NW6F1
@@ -8426,6 +8766,30 @@ bounds:
   shape: 20-site exact dual and restriction
   label: computer-assisted
   source: lab/atlas_review_20261130/SA_BLOCKS.md
+- id: AHB04
+  object: Four distinct sites in a four-term progression of (Z/8Z)^2
+  bound: maximum 28 of 64
+  author_year: Grok MILP and independent Atlas integer exhaustion 2026
+  type: exact
+  shape: parity split excludes 29; explicit 28-site witness
+  label: computer-assisted
+  source: lab/astra_heisenberg/z8_square.md; grok-dossier/tsotchke-lab/results/py_group_4ap.out
+- id: AGRB1
+  object: Pure linear round-two Sherali-Adams on interval 3-APs
+  bound: U(n)<n/2 for every n>=17; limiting density <=109452849/230000000
+  author_year: Grok and atlas block certificates 2026
+  type: upper
+  shape: rational dual at 23 and block subadditivity
+  label: computer-assisted
+  source: grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N23.json; lab/atlas_review_20261130/SA_BLOCKS.md
+- id: AHB03
+  object: H_5, four distinct sites on right progressions
+  bound: 42 <= maximum <= 44
+  author_year: Edel and Landjev 2010, affine restriction and odd-coordinate transfer
+  type: two-sided
+  shape: projective maximum 44 and exhibited planes with two selected points
+  label: derived
+  source: doi:10.1007/s10623-010-9398-4, Theorem 7 and spectra; lab/astra_heisenberg/five.md
 - id: AHB02
   object: H_5, equivalent to affine (Z/5Z)^3 for right powers
   bound: 42 <= maximum <= 49
@@ -8557,7 +8921,8 @@ bounds:
   source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (midpoint_erosion_one_step_collapse)
 - id: NTB11
   object: k=3, Cantor-to-Behrend crossover
-  bound: the first Behrend sphere slice (d, m) = (11, 14) beats Salem-Spencer at N = 27^11 = 5,559,060,566,555,523
+  bound: the first Behrend sphere slice (d, m) = (11, 14) beats Salem-Spencer at N = 27^11 = 5,559,060,566,555,523 (about
+    5.56 x 10^15)
   author_year: Neon 4 Wave 4 2026-11-30 (exact integer Kronecker DP)
   type: exact
   shape: the transcript's 4.7 x 10^22 crossover is inflated by seven orders of magnitude; the exact integer is 27^11

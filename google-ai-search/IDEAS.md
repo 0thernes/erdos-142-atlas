@@ -123,7 +123,7 @@ The dump's best synthetic proposal: **Lasserre/SoS relaxation + sliding-window l
 | E1 opposite regime | **Theorem:** `r_k(N)=N−1` for `k≥⌈(N+1)/2⌉`; `r_k(N)=N` for `k>N`. ILP confirms `N≤20`. The page's "mod-2/mod-6 casework" is not visible at the top. | derived |
 | E2 twin sets | Trivial as stated (`A=B` → `2r₃`); **disjoint** version nontrivial: `N=24` gives 16 vs 20. | computer-assisted |
 | E3 monster hybrid | LP + all local windows (full interval excluded) is **not tight** at many `N≤30` (gaps +0.67..+1.0); Lasserre/SoS needed. | computer-assisted |
-| E4 sphere scan | No-carry digits `0..⌊m/2⌋−1`: effective `c` in **[2.14, 2.46]** for `N≤10¹⁵`, non-monotone, crossing below EHPS 2.219. The asymptotic constant is invisible at computational scales. | computer-assisted |
+| E4 sphere scan | No-carry digits `0..⌊m/2⌋−1`: effective `c` in **[2.14, 2.46]** for `N≤10¹⁵`, non-monotone, crossing below 555tery’s construction coefficient 2.219010. The earlier EHPS coefficient is 2.220039. The asymptotic constant is invisible at computational scales. | computer-assisted |
 | E5 D=27 | Rust solver failed on an 8 GB allocation under load (twice); `β₃(27) ∈ [2/7, 384/1321]` stands. | problem |
 | E6 entropy | **Exact to N=60** (Neon4 Rust run here for 53..60): I₃(60)=14,052,658,778; `log₂I₃/r₃` = 1.80, 1.73, 1.75, 1.77 for N=57..60 — still no trend to 1. **Log-concavity of the independence polynomial fails at N=58,59 (index 18).** | computer-assisted |
 | E7 mixed radix | Per-decade best `c`: 1.749 (10³) → 2.328 (10¹²); 2.1933 at 10⁹ (below 2.219), 2.2355 at 10¹⁰ (above); no asymptotic improvement, the finite-size crossing repeats. | computer-assisted |
