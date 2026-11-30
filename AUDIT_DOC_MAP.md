@@ -1,6 +1,6 @@
 # Document map — every text document in the repo
 
-Total files: 948
+Total files: 960
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -103,6 +103,7 @@ Total files: 948
 - `grok-dossier/lab/bA003004.txt` — 1 1
 - `grok-dossier/lab/bA003005.txt` — 1 1
 - `grok-dossier/tools/report_table.md` — | id | class | finding | evidence | next | label |
+- `lab/EXPERIMENTS_2026-11-30.md` — Experiments 2026-11-30 — synthesis
 - `lab/astra_audit/README.md` — Whole-workspace evidence review, November 30, 2026
 - `lab/astra_audit/encoding-proof.md` — What the 312 finite Grok formulas assert
 - `lab/astra_audit/figures/README.md` — Figure errata for Neon's numerical dossier
@@ -115,6 +116,8 @@ Total files: 948
 - `lab/astra_step27_lower/README.md` — Lower bound at step cutoff 27
 - `lab/neon_plateau_replay/README.md` — Independent replay of the cutoff-19 to cutoff-26 plateau
 - `lab/neon_plateau_replay/transcript.txt` — Neon revision e8e976c9fa157e8b7c5eb99f097176b361640400
+- `lab/out/experiments.md` — Experiments 2026-11-30
+- `lab/out/experiments_b.md` — Experiments 2026-11-30 — batch B
 - `lab/out/summary.md` — Lab summary — Erdős #142
 - `llms.txt` — Erdős #142 — The Joint Fixed Point
 - `mcode-lab/ERDOS_142_INTEGRATION_CHECKLIST.md` — Integration Checklist - Track B Probe COMB-039 (Erdos #142 Local Density Function)

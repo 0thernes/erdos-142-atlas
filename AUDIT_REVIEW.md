@@ -1,24 +1,24 @@
 # Audit review — every folder, every file
 
-Generated 2026-11-30. Files: **948**, bytes: **48.54 MB**, text lines: **269,002**, tracked: **653**, untracked: **295**.
+Generated 2026-11-30. Files: **960**, bytes: **48.79 MB**, text lines: **273,846**, tracked: **669**, untracked: **291**.
 
 ## Folder statistics
 
 | Folder | Files | MB | Text lines | TODO | sorry | Binary | Untracked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `neon4-dossier` | 71 | 13.74 | 22,161 | 246 | 22 | 20 | 2 |
+| `neon4-dossier` | 73 | 13.80 | 22,475 | 246 | 22 | 21 | 4 |
 | `research_notes` | 166 | 13.01 | 56,151 | 84 | 471 | 0 | 166 |
 | `erdos142-opus-computation` | 309 | 6.04 | 78,814 | 0 | 40 | 93 | 73 |
 | `opus-dossier` | 60 | 5.67 | 27,265 | 1 | 18 | 9 | 25 |
-| `white-paper` | 12 | 3.60 | 19,844 | 0 | 111 | 3 | 0 |
-| `(root)` | 66 | 2.36 | 13,635 | 15 | 42 | 12 | 0 |
-| `lab` | 92 | 1.33 | 27,136 | 3 | 13 | 18 | 11 |
-| `seats` | 31 | 0.76 | 2,903 | 0 | 10 | 2 | 1 |
+| `white-paper` | 12 | 3.67 | 20,070 | 0 | 111 | 3 | 0 |
+| `(root)` | 66 | 2.37 | 13,770 | 15 | 42 | 12 | 0 |
+| `lab` | 102 | 1.43 | 31,292 | 3 | 13 | 19 | 14 |
+| `seats` | 31 | 0.76 | 2,903 | 0 | 10 | 2 | 0 |
 | `grok-dossier` | 45 | 0.60 | 2,484 | 0 | 7 | 12 | 8 |
 | `mcode-lab` | 43 | 0.56 | 10,547 | 0 | 0 | 1 | 0 |
-| `scripts` | 12 | 0.26 | 2,731 | 32 | 17 | 2 | 1 |
+| `scripts` | 12 | 0.26 | 2,731 | 32 | 17 | 2 | 0 |
 | `reports` | 1 | 0.26 | 1,188 | 2 | 9 | 0 | 1 |
-| `google-ai-search` | 7 | 0.19 | 930 | 0 | 0 | 0 | 7 |
+| `google-ai-search` | 7 | 0.19 | 943 | 0 | 0 | 0 | 0 |
 | `docs` | 14 | 0.11 | 1,327 | 0 | 0 | 1 | 0 |
 | `erdos142-codex-computation` | 6 | 0.04 | 1,370 | 0 | 0 | 0 | 0 |
 | `.github` | 5 | 0.01 | 264 | 0 | 0 | 0 | 0 |
@@ -107,7 +107,7 @@ Total redundant bytes: **2.95 MB** in **62** groups.
 |---:|---:|---|
 | 2.45 | 0 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` |
 | 2.16 | 618 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html` |
-| 1.80 | 0 | `white-paper/ERDOS_142_ATLAS.pdf` |
+| 1.84 | 0 | `white-paper/ERDOS_142_ATLAS.pdf` |
 | 1.56 | 0 | `erdos142-opus-computation/plateau_d19/out/run1/h_D19_p8_q27.u8.gz` |
 | 1.56 | 0 | `erdos142-opus-computation/plateau_d19/out/run2/h_D19_p8_q27.u8.gz` |
 | 1.54 | 0 | `neon4-dossier/rust/entropy_sat.pdb` |
@@ -124,7 +124,7 @@ Total redundant bytes: **2.95 MB** in **62** groups.
 | 0.49 | 0 | `opus-dossier/round2/sources/mor_2607.17746v1.pdf` |
 | 0.47 | 0 | `Erdos-142-research.pdf` |
 | 0.46 | 0 | `opus-dossier/round2/sources/kiral_zenodo_24643030.pdf` |
-| 0.45 | 0 | `white-paper/ERDOS_142_ATLAS.xlsx` |
+| 0.46 | 0 | `white-paper/ERDOS_142_ATLAS.xlsx` |
 
 ## TODO/FIXME hotspots
 
@@ -156,11 +156,11 @@ Total redundant bytes: **2.95 MB** in **62** groups.
 
 | ID | Class | Finding | Next |
 |---|---|---|---|
-| AU01 | issue | 108 generated artifacts (lab/out, *.err, *.log) are tracked; they can go stale against the generators | add a regeneration check or ignore list |
-| AU02 | gap | 295 files untracked in the working tree | commit or ignore deliberately |
+| AU01 | issue | 114 generated artifacts (lab/out, *.err, *.log) are tracked; they can go stale against the generators | add a regeneration check or ignore list |
+| AU02 | gap | 291 files untracked in the working tree | commit or ignore deliberately |
 | AU03 | issue | 62 duplicate-content groups; 2.95 MB of redundant copies | keep one canonical copy; point the rest |
 | AU04 | concern | several dossiers duplicate the same source PDFs/texts (opus-dossier/sources vs research_notes) | single source cache |
-| AU06 | blindspot | 194 Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place | triage by dossier; keep the map current |
+| AU06 | blindspot | 197 Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place | triage by dossier; keep the map current |
 | AU07 | issue | largest files are research_notes chapters (up to 2.45 MB); navigation cost is high | index research_notes with a chapter map |
 | AU08 | hole | 765 'sorry' occurrences across 10 files; distinguish intentional conjectures from unfinished proofs | label each sorry as open-problem vs gap |
 | AU09 | gap | 383 TODO/FIXME/XXX markers across 46 files | triage; do not delete |

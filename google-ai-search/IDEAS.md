@@ -116,7 +116,18 @@ The dump's best synthetic proposal: **Lasserre/SoS relaxation + sliding-window l
 
 ---
 
-## F. What the dump changes in the atlas
+## G. First-experiment outcomes (2026-11-30)
+
+| Experiment | Outcome | Status |
+|---|---|---|
+| E1 opposite regime | **Theorem:** `r_k(N)=N−1` for `k≥⌈(N+1)/2⌉`; `r_k(N)=N` for `k>N`. ILP confirms `N≤20`. The page's "mod-2/mod-6 casework" is not visible at the top. | derived |
+| E2 twin sets | Trivial as stated (`A=B` → `2r₃`); **disjoint** version nontrivial: `N=24` gives 16 vs 20. | computer-assisted |
+| E3 monster hybrid | LP + all local windows (full interval excluded) is **not tight** at many `N≤30` (gaps +0.67..+1.0); Lasserre/SoS needed. | computer-assisted |
+| E4 sphere scan | No-carry digits `0..⌊m/2⌋−1`: effective `c` in **[2.14, 2.46]** for `N≤10¹⁵`, non-monotone, crossing below EHPS 2.219. The asymptotic constant is invisible at computational scales. | computer-assisted |
+| E5 D=27 | Rust solver failed on an 8 GB allocation under load; `β₃(27) ∈ [2/7, 384/1321]` stands. | problem |
+
+Details: `lab/EXPERIMENTS_2026-11-30.md`; raw: `lab/out/experiments*.json`.
+
 
 1. It **confirms** the formula-class and Lean-loophole analysis (already canonical).
 2. It **adds** four leads: the ripple `ψ(√log N)`, the variational constant, the Gaussian/annulus construction search, and the monster hybrid.

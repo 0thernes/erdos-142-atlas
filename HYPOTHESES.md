@@ -62,6 +62,8 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 **Evidence.** White-whale page; two independent models. The exact regime is not progress on #142, but it is a cautionary data point.
 **Status.** Derived side-result; label reported. **First experiment.** Compute exact `r_k(N)` for `N ≤ 20`, `k ≥ N`; classify the casework.
 
+**Theorem (derived 2026-11-30).** For `N ≥ 3` and `k ≥ ⌈(N+1)/2⌉`, `r_k(N) = N−1`; for `k > N`, `r_k(N) = N`. Proof: no `d≥2` k-AP fits; the `d=1` intervals intersect in `[N−k+1, k]`; deleting the midpoint hits all of them (and the single `d=2, a=1` AP at equality). The ILP table confirms `N ≤ 20`. The page's "mod-2/mod-6 casework" is **not reproduced at the top**; if it exists it is at `k ≈ N/2`. **Label.** Derived; ILP computer-assisted.
+
 ---
 
 ## O-C1 — The Digital Exponent Conjecture (our synthesis)

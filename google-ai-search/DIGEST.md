@@ -26,4 +26,6 @@
 4. Twin sets (#6): compute the new extremal pair for `N ≤ 30`.
 5. Monster hybrid: level-2/3 Lasserre with sliding-window constraints for `N ≤ 20`.
 
+**Outcomes (2026-11-30).** The no-carry sphere scan gives effective `c ∈ [2.14, 2.46]` for `N≤10¹⁵`, non-monotone, crossing below 2.219 — the asymptotic constant is invisible at computational scales. Twin sets are trivial unless disjoint (disjoint `N=24`: 16 vs 20). The LP + local windows is not tight (gaps +0.67..+1.0); Lasserre is needed. The opposite regime has the clean theorem `r_k(N)=N−1` for `k≥⌈(N+1)/2⌉`. `β₃(27)` remains in `[2/7, 384/1321]` (Rust 8 GB allocation failed under load). Details: `lab/EXPERIMENTS_2026-11-30.md`.
+
 **The one-line verdict.** The dump does not solve #142; it is a high-yield quarry of analogies, four of which are concrete enough to test, and six of which are wrong enough to teach.

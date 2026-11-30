@@ -1,9 +1,9 @@
 id	class	finding	evidence	next	status	label
-AU01	issue	108 generated artifacts (lab/out, *.err, *.log) are tracked; they can go stale against the generators	AUDIT_INVENTORY.csv flags=generated	add a regeneration check or ignore list	open	computer-assisted
-AU02	gap	295 files untracked in the working tree	git status --porcelain	commit or ignore deliberately	open	computer-assisted
+AU01	issue	114 generated artifacts (lab/out, *.err, *.log) are tracked; they can go stale against the generators	AUDIT_INVENTORY.csv flags=generated	add a regeneration check or ignore list	open	computer-assisted
+AU02	gap	291 files untracked in the working tree	git status --porcelain	commit or ignore deliberately	open	computer-assisted
 AU03	issue	62 duplicate-content groups; 2.95 MB of redundant copies	AUDIT_REVIEW.md duplicate section	keep one canonical copy; point the rest	open	computer-assisted
 AU04	concern	several dossiers duplicate the same source PDFs/texts (opus-dossier/sources vs research_notes)	duplicate groups	single source cache	open	computer-assisted
-AU06	blindspot	194 Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place	AUDIT_DOC_MAP.md	triage by dossier; keep the map current	open	computer-assisted
+AU06	blindspot	197 Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place	AUDIT_DOC_MAP.md	triage by dossier; keep the map current	open	computer-assisted
 AU07	issue	largest files are research_notes chapters (up to 2.45 MB); navigation cost is high	AUDIT_INVENTORY.csv	index research_notes with a chapter map	open	computer-assisted
 AU08	hole	765 'sorry' occurrences across 10 files; distinguish intentional conjectures from unfinished proofs	research_notes/Erdős 142 Opus research dossier/25_formal_variants_fidelity_bridge.md, research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md, research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv, research_notes/Erdős 142 Opus research dossier/reconciled/merge_decisions.csv, research_notes/Erdős 142 Opus research dossier/10_formalization_ai_and_database.md	label each sorry as open-problem vs gap	open	computer-assisted
 AU09	gap	383 TODO/FIXME/XXX markers across 46 files	neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html, scripts/audit_inventory.py, research_notes/Erdős 142 Opus research dossier/94_gaps_registry.csv, AUDIT_REVIEW.md, research_notes/Erdős 142 Opus research dossier/94_gaps_registry.md	triage; do not delete	open	computer-assisted

@@ -167,6 +167,8 @@ The white-whale page (erdosproblemaday.com/day/142-white-whale, 26 Jul 2026) rep
 
 The Google AI dump (Google AI Search Ideas.txt, 59 blocks) supplies the wide analogy set; its fidelity audit is in google-ai-search/FIDELITY.md. Four leads are carried forward: the integer-dimension ripple ψ(√log N), the variational-constant measure optimization, the Gaussian/annulus construction search, and the Lasserre + window + shell hybrid (google-ai-search/IDEAS.md).
 
+First experiments (2026-11-30). *(i)* Opposite-regime theorem (derived): for N ≥ 3 and k ≥ ⌈(N+1)/2⌉, r_k(N) = N−1; for k > N, r_k(N) = N. The proof is a midpoint deletion (the d=1 intervals intersect in [N−k+1, k], and no d≥2 AP fits except the single d=2, a=1 AP at equality, which contains the midpoint). The ILP table confirms it for N ≤ 20; the page's "mod-2/mod-6 casework" is *not* visible at the top — if it exists it is at the boundary k ≈ N/2. *(ii)* Twin sets are trivial as stated (A=B gives 2r_3); the *disjoint* version is nontrivial (N=24: 16 vs 2r_3=20). *(iii)* LP + local windows (full interval excluded) is *not* tight at level 1: gaps +0.67..+1.0 at many N ≤ 30; the Lasserre/SoS lift is needed. *(iv)* No-carry sphere scan (digits 0..⌊m/2⌋−1, exact DP): the effective c = log(N/size)/√log N ranges ≈2.14–2.46 for N ≤ 10^15, non-monotone and crossing below the EHPS 2.219010; the asymptotic constant is invisible at computational scales. *(v)* β_3(27) via the Rust solver failed on an 8 GB allocation under load; the sandwich 2/7 ≤ β_3(27) ≤ 384/1321 stands. Details: lab/EXPERIMENTS_2026-11-30.md.
+
 ---
 
 3. The D-flow in detail
@@ -643,6 +645,8 @@ Q3 — The opposite regime (N bounded in terms of k)
 Statement. For N bounded in terms of k, r_k(N) has exact formulas, but they fracture into arithmetic casework (mod 2, mod 6, …) rather than staying smooth.
 Evidence. White-whale page; two independent models. The exact regime is not progress on #142, but it is a cautionary data point.
 Status. Derived side-result; label reported. First experiment. Compute exact r_k(N) for N ≤ 20, k ≥ N; classify the casework.
+
+Theorem (derived 2026-11-30). For N ≥ 3 and k ≥ ⌈(N+1)/2⌉, r_k(N) = N−1; for k > N, r_k(N) = N. Proof: no d≥2 k-AP fits; the d=1 intervals intersect in [N−k+1, k]; deleting the midpoint hits all of them (and the single d=2, a=1 AP at equality). The ILP table confirms N ≤ 20. The page's "mod-2/mod-6 casework" is not reproduced at the top; if it exists it is at k ≈ N/2. Label. Derived; ILP computer-assisted.
 
 ---
 
@@ -1605,6 +1609,8 @@ The five first experiments.
 3. Gaussian/annulus digit search for d ≤ 8, M ≤ 64; compare to the uniform sphere.
 4. Twin sets (#6): compute the new extremal pair for N ≤ 30.
 5. Monster hybrid: level-2/3 Lasserre with sliding-window constraints for N ≤ 20.
+
+Outcomes (2026-11-30). The no-carry sphere scan gives effective c ∈ [2.14, 2.46] for N≤10¹⁵, non-monotone, crossing below 2.219 — the asymptotic constant is invisible at computational scales. Twin sets are trivial unless disjoint (disjoint N=24: 16 vs 20). The LP + local windows is not tight (gaps +0.67..+1.0); Lasserre is needed. The opposite regime has the clean theorem r_k(N)=N−1 for k≥⌈(N+1)/2⌉. β₃(27) remains in [2/7, 384/1321] (Rust 8 GB allocation failed under load). Details: lab/EXPERIMENTS_2026-11-30.md.
 
 The one-line verdict. The dump does not solve #142; it is a high-yield quarry of analogies, four of which are concrete enough to test, and six of which are wrong enough to teach.
 

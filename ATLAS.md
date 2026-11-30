@@ -133,6 +133,8 @@ The white-whale page (`erdosproblemaday.com/day/142-white-whale`, 26 Jul 2026) r
 
 The Google AI dump (`Google AI Search Ideas.txt`, 59 blocks) supplies the wide analogy set; its fidelity audit is in `google-ai-search/FIDELITY.md`. Four leads are carried forward: the integer-dimension ripple `ψ(√log N)`, the variational-constant measure optimization, the Gaussian/annulus construction search, and the Lasserre + window + shell hybrid (`google-ai-search/IDEAS.md`).
 
+**First experiments (2026-11-30).** *(i)* **Opposite-regime theorem** (derived): for `N ≥ 3` and `k ≥ ⌈(N+1)/2⌉`, `r_k(N) = N−1`; for `k > N`, `r_k(N) = N`. The proof is a midpoint deletion (the `d=1` intervals intersect in `[N−k+1, k]`, and no `d≥2` AP fits except the single `d=2, a=1` AP at equality, which contains the midpoint). The ILP table confirms it for `N ≤ 20`; the page's "mod-2/mod-6 casework" is *not* visible at the top — if it exists it is at the boundary `k ≈ N/2`. *(ii)* **Twin sets** are trivial as stated (`A=B` gives `2r_3`); the *disjoint* version is nontrivial (`N=24`: 16 vs `2r_3=20`). *(iii)* **LP + local windows** (full interval excluded) is *not* tight at level 1: gaps `+0.67..+1.0` at many `N ≤ 30`; the Lasserre/SoS lift is needed. *(iv)* **No-carry sphere scan** (`digits 0..⌊m/2⌋−1`, exact DP): the effective `c = log(N/size)/√log N` ranges `≈2.14–2.46` for `N ≤ 10^15`, non-monotone and crossing below the EHPS `2.219010`; the asymptotic constant is invisible at computational scales. *(v)* `β_3(27)` via the Rust solver failed on an 8 GB allocation under load; the sandwich `2/7 ≤ β_3(27) ≤ 384/1321` stands. Details: `lab/EXPERIMENTS_2026-11-30.md`.
+
 ---
 
 ## 3. The D-flow in detail
