@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
 """Self-test: independent M1 route against the existing certificates.json."""
 
 import json
@@ -9,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import mcode_alpha as M
 
-records = json.loads(Path(__file__).with_name("reference") / "certificates.json".read_text())
+records = json.loads((Path(__file__).with_name("reference") / "certificates.json").read_text())
 ok = 0
 bad = []
 for rec in records:

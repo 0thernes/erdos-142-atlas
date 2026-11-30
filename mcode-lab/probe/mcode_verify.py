@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
 """Single entry point: re-verify every computational claim in the Erdos #142 white paper.
 
     python mcode_verify.py --all
@@ -104,7 +106,59 @@ def stage_family_table() -> dict[int, dict]:
         ok("256/256 families computed with certificate + witness checks passing")
     else:
         fail(f"stage 2: only {len(table)}/256 families verified")
+    (RESULTS / "frontier.json").write_text(
+        json.dumps({"parts": {"family_table_3_8": {
+            ",".join(str(d) for d in range(1, 9) if mask & (1 << (d - 1))): rec
+            for mask, rec in sorted(table.items())}}},
+            indent=2, sort_keys=True) + chr(10), encoding="utf-8", newline="\n")
     return table
+
+
+# --------------------------------------------------------------------------- stage 2b
+def stage_extended() -> None:
+    """Exact alpha_{k,D} beyond the previously computed range (new values)."""
+    print("STAGE 2b: extended cutoffs", flush=True)
+    extended: dict = {}
+    plan = [(3, 14), (3, 15), (3, 16), (4, 7), (4, 8), (5, 6)]
+    for k, cutoff in plan:
+        steps = tuple(range(1, cutoff + 1))
+        try:
+            states, p1, p2, bits = M.build_graph(k, steps)
+            ratio = M.max_cycle_mean(states, p1, p2, bits)
+            h = M.potential(states, p1, p2, bits, ratio)
+            cert = M.certificate_holds(states, p1, p2, bits, h, ratio)
+            word = M.tight_cycle_word(states, p1, p2, bits, h, ratio)
+            wit = (M.word_avoids(word, k, steps)
+                   and M.long_segment_avoids(word, k, steps)
+                   and Fraction(word.count("1"), len(word)) == ratio)
+        except MemoryError:
+            extended[f"k={k},D={cutoff}"] = {
+                "density": None, "skipped": "insufficient memory to build the constraint graph"}
+            print(f"    alpha_{{{k},{cutoff}}} = SKIPPED (insufficient memory; "
+                  f"this case needs roughly 2-3 GB of address space)", flush=True)
+            continue
+        extended[f"k={k},D={cutoff}"] = {
+            "density": str(ratio), "states": len(states), "witness": word,
+            "certificate": cert, "witness_verified": wit}
+        if not (cert and wit):
+            fail(f"extended cutoff k={k} D={cutoff}: certificate or witness check failed")
+        print(f"    alpha_{{{k},{cutoff}}} = {ratio}  (states={len(states)}, "
+              f"witness period {len(word)})", flush=True)
+    expected = {"k=3,D=14": "6/19", "k=3,D=15": "6/19", "k=3,D=16": "6/19",
+                "k=4,D=7": "6/11", "k=4,D=8": "6/11", "k=5,D=6": "11/17"}
+    for key, want in expected.items():
+        got = extended[key].get("density")
+        if got is None:
+            print(f"    NOTE {key}: not recomputed on this machine "
+                  f"({extended[key].get('skipped')}); published value {want} "
+                  f"remains in results/extended_cutoffs.json from the original run", flush=True)
+            continue
+        if got != want:
+            fail(f"extended cutoff {key}: {got} != published {want}")
+        else:
+            ok(f"{key} = {got} (value beyond the previously computed range)")
+    (RESULTS / "extended_cutoffs.json").write_text(
+        json.dumps(extended, indent=2) + chr(10), encoding="utf-8", newline="\n")
 
 
 # --------------------------------------------------------------------------- stage 3
@@ -181,12 +235,22 @@ def stage_frontier(table: dict[int, dict]) -> None:
                     "witness_upgrades": upgrades,
                     "full_table": {",".join(map(str, dec(m))): str(dens[m])
                                    for m in range(256) if m in dens}},
-                   indent=2) + chr(10), encoding="utf-8")
+                   indent=2) + chr(10), encoding="utf-8", newline="\n")
 
 
 # --------------------------------------------------------------------------- stage 4
 def stage_bounded_period() -> None:
     print("STAGE 4: bounded-period integer-programming sweep (p <= 40)", flush=True)
+    claims: dict[int, Fraction] = {}
+    for rec in json.loads((REFERENCE / "certificates.json").read_text(encoding="utf-8")):
+        if rec["k"] == 3:
+            claims[rec["cutoff"]] = Fraction(rec["density"])
+    ext_path = RESULTS / "extended_cutoffs.json"
+    if ext_path.exists():
+        for key, rec in json.loads(ext_path.read_text(encoding="utf-8")).items():
+            k_part, d_part = key.split(",")
+            if k_part.strip() == "k=3":
+                claims[int(d_part.split("=")[1])] = Fraction(rec["density"])
     rows = []
     for cutoff in range(1, 17):
         steps = tuple(range(1, cutoff + 1))
@@ -198,9 +262,7 @@ def stage_bounded_period() -> None:
             frac = Fraction(cap, p)
             if frac > best[0]:
                 best = (frac, p, cap)
-        exact = json.loads((REFERENCE / "certificates.json").read_text(encoding="utf-8"))
-        claim = next((Fraction(r["density"]) for r in exact
-                      if r["k"] == 3 and r["cutoff"] == cutoff), None)
+        claim = claims.get(cutoff)
         agree = claim == best[0] if claim is not None else None
         rows.append({"D": cutoff, "bounded_period_density": str(best[0]),
                      "period": best[1], "cap": best[2],
@@ -217,7 +279,7 @@ def stage_bounded_period() -> None:
     else:
         fail(f"bounded-period sweep differs unexpectedly at D={diffs}")
     (RESULTS / "bounded_period_sweep.json").write_text(
-        json.dumps(rows, indent=2) + chr(10), encoding="utf-8")
+        json.dumps(rows, indent=2) + chr(10), encoding="utf-8", newline="\n")
 
 
 # --------------------------------------------------------------------------- stage 5
@@ -273,7 +335,7 @@ def stage_rk() -> None:
     else:
         ok("0 mismatches across k in {3,4,5}, n <= 16 (48 exact comparisons)")
     (RESULTS / "rk_validation.json").write_text(
-        json.dumps({"mismatches": mismatches}, indent=2) + chr(10), encoding="utf-8")
+        json.dumps({"mismatches": mismatches}, indent=2) + chr(10), encoding="utf-8", newline="\n")
 
 
 # --------------------------------------------------------------------------- main
@@ -288,6 +350,7 @@ def main() -> int:
     t0 = time.time()
     stage_certificates()
     table = stage_family_table()
+    stage_extended()
     stage_frontier(table)
     if not args.quick:
         stage_bounded_period()

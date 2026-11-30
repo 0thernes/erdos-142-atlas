@@ -1,5 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
 """Corrected frontier classification + witness-improvement analysis."""
-import json, sys
+import json
+import sys
 from fractions import Fraction
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -67,15 +70,15 @@ for r in CODEX["maximal_higher_density_families"]:
 
 (HERE / "results" / "frontier_classification.json").write_text(
     json.dumps({"target": str(TARGET),
-                "counts": {"at_target": sum(1 for v in dens.values() if v == TARGET),
-                           "above": sum(1 for v in dens.values() if v > TARGET),
-                           "below": sum(1 for v in dens.values() if v < TARGET)},
+                "counts": {"at_4_9": sum(1 for v in dens.values() if v == TARGET),
+                           "above_4_9": sum(1 for v in dens.values() if v > TARGET),
+                           "below_4_9": sum(1 for v in dens.values() if v < TARGET)},
                 "minimal_at_4_9": [list(x) for x in mine_min],
                 "maximal_above_4_9": [list(x) for x in mine_max],
                 "agrees_with_existing": {"minimal": mine_min == theirs_min,
                                          "maximal": mine_max == theirs_max},
                 "witness_upgrades": rows,
                 "full_table": {",".join(map(str, dec(m))): str(dens[m]) for m in range(256)}},
-               indent=2) + chr(10), encoding="utf-8")
+               indent=2) + chr(10), encoding="utf-8", newline="\n")
 print()
 print("wrote results/frontier_classification.json")

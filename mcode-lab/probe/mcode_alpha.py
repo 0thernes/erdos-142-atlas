@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
 """Independent machinery for the bounded-difference density function.
 
 DEFINITION
@@ -156,8 +158,8 @@ def tight_cycle_word(states, p1, p2, bits, h, ratio: Fraction):
     start = next((v for v in range(n) if live[v] > 0), None)
     if start is None:
         raise RuntimeError("no tight cycle")
-    seen_at = {}
-    path = []
+    seen_at: dict[int, int] = {}
+    path: list[int] = []
     cur = start
     while cur not in seen_at:
         seen_at[cur] = len(path)

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
 """Frontier computation: complete difference-family classification + extended range.
 
 Outputs mcode-lab/results/frontier.json
@@ -135,7 +137,7 @@ def main() -> None:
         print(f"  D={D}: best {best[0]} at period {best[1]} (cap {best[2]})", flush=True)
     result["parts"]["cyclic_cap_period_table"] = caps
 
-    OUT.write_text(json.dumps(result, indent=2, default=str) + chr(10), encoding="utf-8")
+    OUT.write_text(json.dumps(result, indent=2, default=str) + chr(10), encoding="utf-8", newline="\n")
     print("wrote", OUT, flush=True)
 
 

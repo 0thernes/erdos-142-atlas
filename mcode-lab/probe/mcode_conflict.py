@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
 """Head-to-head: exact alpha_{3,F} vs the existing bounded-period classification.
 
 Question: is the existing list of "maximal higher-density families" (families for which a
@@ -5,12 +7,14 @@ period <= 14 witness of density > 4/9 exists) also the list of families whose EX
 limiting density exceeds 4/9?  The two notions coincide only if every family with
 alpha > 4/9 admits a witness of period <= 14.
 """
-import json, sys
+import json
+import sys
 from fractions import Fraction
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-import mcode_alpha as M
-import finite_range as FR   # the existing implementation, imported for comparison
+sys.path.insert(0, str(Path(__file__).parent / "reference"))
+# the pre-existing implementation, vendored under reference/ for side-by-side comparison
+import finite_range as FR
 
 HERE = Path(__file__).resolve().parent
 TABLE = json.loads((HERE / "results" / "frontier.json").read_text())["parts"]["family_table_3_8"]
@@ -57,11 +61,11 @@ for s in [(1, 2, 4, 5, 6), (1, 2, 4, 5, 6, 7), (1, 2, 4, 5, 6, 8), (1, 2, 4, 6, 
     mine = dens[m]
     try:
         rec = FR.compute(3, max(s), tuple(s))
-        theirs = Fraction(rec["density"])
-        cross = "AGREE" if mine == theirs else "DISAGREE"
+        theirs_val: Fraction | str = Fraction(rec["density"])
+        cross = "AGREE" if mine == theirs_val else "DISAGREE"
     except Exception as exc:
-        theirs, cross = str(exc), "ERROR"
-    print(f"  F={str(s):26s} independent={str(mine):>8s}  finite_range={theirs}  {cross}")
+        theirs_val, cross = str(exc), "ERROR"
+    print(f"  F={str(s):26s} independent={str(mine):>8s}  finite_range={theirs_val}  {cross}")
 
 print()
 print("== the 13 minimal families: independent vs existing ==")
@@ -69,5 +73,5 @@ mine_min = sorted(dec(m) for m in range(256)
                   if dens[m] == TARGET
                   and all(dens[m & ~(1 << (j - 1))] != TARGET
                           for j in range(1, 9) if m & (1 << (j - 1))))
-theirs = sorted(tuple(r["steps"]) for r in CODEX["minimal_upper_bound_families"])
-print("  identical:", mine_min == theirs)
+theirs_min = sorted(tuple(r["steps"]) for r in CODEX["minimal_upper_bound_families"])
+print("  identical:", mine_min == theirs_min)

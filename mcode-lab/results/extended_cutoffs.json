@@ -1,0 +1,44 @@
+{
+  "k=3,D=14": {
+    "density": "6/19",
+    "states": 425859,
+    "witness": "0000000101001100101",
+    "certificate": true,
+    "witness_verified": true
+  },
+  "k=3,D=15": {
+    "density": "6/19",
+    "states": 880288,
+    "witness": "0000000101001100101",
+    "certificate": true,
+    "witness_verified": true
+  },
+  "k=3,D=16": {
+    "density": "6/19",
+    "states": 1794256,
+    "witness": "0000000101001100101",
+    "certificate": true,
+    "witness_verified": true
+  },
+  "k=4,D=7": {
+    "density": "6/11",
+    "states": 386543,
+    "witness": "00010110111",
+    "certificate": true,
+    "witness_verified": true
+  },
+  "k=4,D=8": {
+    "density": "6/11",
+    "states": 2021678,
+    "witness": "00010110111",
+    "certificate": true,
+    "witness_verified": true
+  },
+  "k=5,D=6": {
+    "density": "11/17",
+    "states": 7316300,
+    "witness": "0001011101101110100011110111101111",
+    "certificate": true,
+    "witness_verified": true
+  }
+}
