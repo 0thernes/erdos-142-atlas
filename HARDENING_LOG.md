@@ -44,6 +44,12 @@ Dated record of verification runs, failures, and fixes. Every entry has a comman
 **Observation:** D=13 takes ~31 s CPU; D=1..13 takes ~1–2 min. The 204,380-vertex graph is the bottleneck.
 **Status:** accepted; P1 needs a faster max-plus implementation for D≥14.
 
+### H09 — Manifest fix (fresh-clone verifiability)
+**Issue:** the first manifest hashed the working tree (CRLF) and included untracked `*.log` files; a fresh clone failed with 57 bad and 23 missing.
+**Fix:** `scripts/make_manifest.py` now hashes `git cat-file blob :0:<path>` (git-indexed, LF) over `git ls-files` (tracked only).
+**Result:** fresh-clone verification: 272/272 ok, 0 bad, 0 missing.
+**Status:** fixed.
+
 ## Known issues (open)
 
 | ID | Issue | Severity | Next |
