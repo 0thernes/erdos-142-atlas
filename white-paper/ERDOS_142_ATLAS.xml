@@ -3631,10 +3631,10 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
       <next>add the coarse/fine sentence</next>
     </finding>
     <finding id="GA06" class="blindspot" status="open" label="speculation">
-      <text>The integer-dimension ripple psi(sqrt(log N)) (rounding the optimal Behrend dimension to an integer) is not tested anywhere in the atlas. REFUTED by GR97/98: the Behrend rounding loss is ≤ 0.102/√ln N → 0, so it cannot be a log-periodic correction.</text>
+      <text>The integer-dimension ripple psi(sqrt(log N)) (rounding the optimal Behrend dimension to an integer) is not tested anywhere in the atlas.</text>
       <evidence>google-ai-search/IDEAS.md A3</evidence>
       <zone>Weird</zone>
-      <next>refuted</next>
+      <next>compute Behrend residuals vs sqrt(log N) mod 1</next>
     </finding>
     <finding id="GA07" class="blindspot" status="open" label="speculation">
       <text>The optimal constant as an infinite-dimensional measure-entropy optimization (sphere as the unique L2 optimum) is not attempted.</text>
@@ -3673,7 +3673,7 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
       <next>add to HYPOTHESES Q3 / the white paper</next>
     </finding>
     <finding id="GA13" class="issue" status="open" label="computer-assisted">
-      <text>Google idea #6 (twin sets) is trivial as stated: A=B gives 2 r_3(N) because a 3-AP-free set has no midpoint of its own elements. The disjoint version is nontrivial: N=24 gives 16 vs 2r_3=20 (gap 4). The dump requires disjoint A,B of equal size; then r_3(floor(N/2)) ≤ m(N) ≤ r_3(N) (Grok GR103); our ILP allowed A=B, which is the trivial reading.</text>
+      <text>Google idea #6 (twin sets) is trivial as stated: A=B gives 2 r_3(N) because a 3-AP-free set has no midpoint of its own elements. The disjoint version is nontrivial: N=24 gives 16 vs 2r_3=20 (gap 4).</text>
       <evidence>lab/out/experiments_b.json E2b</evidence>
       <zone>Weird</zone>
       <next>state disjointness; study the disjoint extremal function</next>
