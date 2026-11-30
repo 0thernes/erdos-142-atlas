@@ -134,7 +134,7 @@ jobs:
     name: docs site
     runs-on: ubuntu-latest
     continue-on-error: true
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event.repository.has_pages == true
     permissions:
       contents: read
       pages: write
