@@ -71,3 +71,11 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - New objects: the cyclic Roth function `cap_3(Z_p)` for 59 periods; the Roth-escape dichotomy (D = 12 unique among 1 <= D <= 16); minimal realising periods for D = 1..16; alpha_{4,7}, alpha_{4,8}, alpha_{5,6}; three improved witnesses.
 - Cross-checks against other seats: alpha_{3,14..16} = 6/19 agrees with B043; cap_3(Z_27) = 8 agrees with the Neon period-27 witness; the 13 + 19 frontier lists agree exactly.
 - No other seat's file was rewritten.
+
+## 2026-11-30 — Grok round-4 full-tree audit (snapshot e403bc5; rechecked and committed on de70a2e)
+- **Scope:** the whole Z: worktree: 897 files, of which 845 are text (237,420 lines). This includes untracked and ignored files. The report is in seats/grok-audit.md and the per-file manifest is in seats/grok-audit-manifest.tsv.
+- **FINDINGS:** 25 rows appended to the GR block of scripts/gen_tables.py (GR72–GR96), and the tables were regenerated. BOUND_ZOO, ZONES and PORTALS are unchanged.
+- **CONFLICTS:** 7 rows appended (CP18–CP24).
+- **Not edited:** lab/dedupe.py (the GR attribution bug is already fixed in 5b89380; GR74 and GR75 are owner decisions), and every other seat's file, including uncommitted and untracked work.
+- **Tests:** unittest 31 OK after regeneration; gen_tables is idempotent.
+- **Manifests:** MANIFEST.sha256 and RELEASE_MANIFEST.sha256 were refreshed with scripts/make_manifest.py so that they cover the new and changed files.
