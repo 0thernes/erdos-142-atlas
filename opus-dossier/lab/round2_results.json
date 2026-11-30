@@ -1,0 +1,99 @@
+{
+  "params": {
+    "a": 0.3,
+    "gamma": 0.5,
+    "b": 0.5,
+    "eps": 0.3
+  },
+  "R1_elementary_properties": {
+    "monotone_and_increments_le_1": true,
+    "n_checked": 4000000,
+    "max_subadditivity_violation_all_pairs<=2500": 0,
+    "max_subadditivity_violation_random_pairs": -1
+  },
+  "R2_bad_set_densities": [
+    {
+      "ramp_t": 8,
+      "X": 1490,
+      "X/e^{2^i}": 0.5,
+      "natural_density_of_bad": 0.0664,
+      "log_density_of_bad": 0.3672
+    },
+    {
+      "ramp_t": 8,
+      "X": 2980,
+      "X/e^{2^i}": 1.0,
+      "natural_density_of_bad": 0.3879,
+      "log_density_of_bad": 0.3886
+    },
+    {
+      "ramp_t": 8,
+      "X": 5842,
+      "X/e^{2^i}": 1.96,
+      "natural_density_of_bad": 0.6878,
+      "log_density_of_bad": 0.4331
+    },
+    {
+      "ramp_t": 8,
+      "X": 8942,
+      "X/e^{2^i}": 3.0,
+      "natural_density_of_bad": 0.4952,
+      "log_density_of_bad": 0.421
+    },
+    {
+      "ramp_t": 8,
+      "X": 23847,
+      "X/e^{2^i}": 8.0,
+      "natural_density_of_bad": 0.1857,
+      "log_density_of_bad": 0.3823
+    },
+    {
+      "ramp_t": 16,
+      "X": 4443055,
+      "X/e^{2^i}": 0.5,
+      "natural_density_of_bad": 0.001,
+      "log_density_of_bad": 0.2565
+    },
+    {
+      "ramp_t": 16,
+      "X": 8886110,
+      "X/e^{2^i}": 1.0,
+      "natural_density_of_bad": 0.3426,
+      "log_density_of_bad": 0.271
+    },
+    {
+      "ramp_t": 16,
+      "X": 17416776,
+      "X/e^{2^i}": 1.96,
+      "natural_density_of_bad": 0.6646,
+      "log_density_of_bad": 0.2994
+    },
+    {
+      "ramp_t": 16,
+      "X": 26658331,
+      "X/e^{2^i}": 3.0,
+      "natural_density_of_bad": 0.4683,
+      "log_density_of_bad": 0.2951
+    },
+    {
+      "ramp_t": 16,
+      "X": 71088884,
+      "X/e^{2^i}": 8.0,
+      "natural_density_of_bad": 0.1756,
+      "log_density_of_bad": 0.2796
+    }
+  ],
+  "R2_prediction": {
+    "overlap_needed": 0.3250378589955499,
+    "t_window_rel": [
+      -0.3681093215643954,
+      0.6749621410044502
+    ],
+    "n_window_rel": [
+      0.6920415224913495,
+      1.9639586210616602
+    ],
+    "upper_natural_density_pred": 0.6476292753473332
+  },
+  "label": "numerical_approximation (float64); analytic prediction in DOSSIER_ROUND2 N02"
+}

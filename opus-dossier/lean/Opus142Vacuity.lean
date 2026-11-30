@@ -138,6 +138,62 @@ theorem maxCard_two_mul_le (k M : ℕ) : maxCard k (2 * M) ≤ 2 * maxCard k M :
   rw [two_mul, two_mul]
   exact h
 
+/-! ## Sparse-defect theorem (DOSSIER Observation O1), exact natural-number form -/
+
+theorem maxCard_le (k N : ℕ) : maxCard k N ≤ N :=
+  csSup_le' (by
+    rintro x ⟨S, hS, -, rfl⟩
+    simpa using Finset.card_le_card hS)
+
+/-- Number of dyadic scales `j < J` whose doubling ratio is at most `2a/b`, i.e.
+`b · r(2^{j+1}) ≤ a · 2 r(2^j)`. -/
+noncomputable def badCount (k a b J : ℕ) : ℕ :=
+  ((Finset.range J).filter
+    (fun j => b * maxCard k (2 ^ (j + 1)) ≤ a * (2 * maxCard k (2 ^ j)))).card
+
+/-- **Sparse-defect theorem (ℕ form).** For all `a b J`,
+`b ^ bad · r(2^J) ≤ a ^ bad · 2^J`, where `bad` counts the `(a/b)`-defective doublings.
+With `a < b` and a Behrend/Rankin lower bound `r(2^J) ≥ 2^J e^{-C J^{1/n}}`, this gives
+`bad ≤ C J^{1/n} / log(b/a)`. -/
+theorem sparse_defect (k a b : ℕ) : ∀ J : ℕ,
+    b ^ badCount k a b J * maxCard k (2 ^ J) ≤ a ^ badCount k a b J * 2 ^ J := by
+  intro J
+  induction J with
+  | zero =>
+    simpa [badCount] using maxCard_le k 1
+  | succ J ih =>
+    classical
+    have hpow : 2 ^ (J + 1) = 2 * 2 ^ J := by ring
+    have hsub : maxCard k (2 ^ (J + 1)) ≤ 2 * maxCard k (2 ^ J) := by
+      rw [hpow]
+      exact maxCard_two_mul_le k (2 ^ J)
+    by_cases hbad : b * maxCard k (2 ^ (J + 1)) ≤ a * (2 * maxCard k (2 ^ J))
+    · have hc : badCount k a b (J + 1) = badCount k a b J + 1 := by
+        unfold badCount
+        rw [Finset.range_add_one, Finset.filter_insert, if_pos hbad,
+          Finset.card_insert_of_notMem (by simp)]
+      rw [hc]
+      calc b ^ (badCount k a b J + 1) * maxCard k (2 ^ (J + 1))
+          = b ^ badCount k a b J * (b * maxCard k (2 ^ (J + 1))) := by ring
+        _ ≤ b ^ badCount k a b J * (a * (2 * maxCard k (2 ^ J))) :=
+          Nat.mul_le_mul_left _ hbad
+        _ = (2 * a) * (b ^ badCount k a b J * maxCard k (2 ^ J)) := by ring
+        _ ≤ (2 * a) * (a ^ badCount k a b J * 2 ^ J) := Nat.mul_le_mul_left _ ih
+        _ = a ^ (badCount k a b J + 1) * 2 ^ (J + 1) := by ring
+    · have hc : badCount k a b (J + 1) = badCount k a b J := by
+        unfold badCount
+        rw [Finset.range_add_one, Finset.filter_insert, if_neg hbad]
+      rw [hc]
+      calc b ^ badCount k a b J * maxCard k (2 ^ (J + 1))
+          ≤ b ^ badCount k a b J * (2 * maxCard k (2 ^ J)) := Nat.mul_le_mul_left _ hsub
+        _ = 2 * (b ^ badCount k a b J * maxCard k (2 ^ J)) := by ring
+        _ ≤ 2 * (a ^ badCount k a b J * 2 ^ J) := Nat.mul_le_mul_left _ ih
+        _ = a ^ badCount k a b J * 2 ^ (J + 1) := by ring
+
+/-- Adversarial sanity check: with `a = b` every scale may be "bad", and the theorem
+degenerates to the trivial `r(2^J) ≤ 2^J`; the content needs `a < b`. -/
+example (k J : ℕ) : maxCard k (2 ^ J) ≤ 2 ^ J := maxCard_le k _
+
 end Opus142
 
 #print axioms Opus142.erdos_142_with_tautological_answer
@@ -145,3 +201,5 @@ end Opus142
 #print axioms Opus142.erdos_142_isTheta_with_tautological_answer
 #print axioms Opus142.maxCard_add_le
 #print axioms Opus142.maxCard_two_mul_le
+#print axioms Opus142.maxCard_le
+#print axioms Opus142.sparse_defect

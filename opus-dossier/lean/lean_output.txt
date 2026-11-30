@@ -3,5 +3,7 @@
 'Opus142.erdos_142_isTheta_with_tautological_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Opus142.maxCard_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Opus142.maxCard_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus142.maxCard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus142.sparse_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 exit=0

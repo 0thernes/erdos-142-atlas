@@ -1,0 +1,4 @@
+'Opus142R.ParametricAsymptotic.exists_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus142R.ParametricAsymptotic.orderOfMagnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0
