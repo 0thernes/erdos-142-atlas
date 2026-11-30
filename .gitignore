@@ -36,3 +36,8 @@ node_modules/
 # pack/
 
 # Keep lab/out: it is evidence.
+
+# Evidence logs are kept (v0.3.6, Grok, MERGE_LOG): result and audit logs are part of the record.
+!**/results/*.log
+!**/logs/*.log
+!lab/out/**

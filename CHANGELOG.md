@@ -2,6 +2,14 @@
 
 All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioning: SemVer.
 
+## 0.3.6 — 2026-11-30 (US Pacific; 2026-12-01 Manila)
+
+- Grok white paper edition 2.0 (`grok-dossier/WHITE_PAPER.md`, 22-page PDF). It has a claims ledger, a state of the art whose references were resolved against Crossref and arXiv, theorems with status lines, computational records, a novelty assessment, errata E01–E27, reproducibility, cross-seat attribution, open questions, risks and gaps, and AI/CRediT/COI statements. Edition 1 is kept as `WHITE_PAPER_edition1.*`.
+- Register GR181–GR192. OEIS A334187 already contains the top-coefficient rows N ≤ 70 (E16). Bloom–Sisask's 1/9 is an unrefereed preprint, so refereed inputs alone give r₃/r_m → 0 only for m ≥ 4097 (E26). The primary source for 5/41 is that same note (E27). The opposite-regime statement fails at N = 2k−1 for even k (E19). The status of E01–E15 was re-checked. Eshkol recounted N = 65. Five white papers overlap.
+- Repaired the CI "Register fixed point" step that 3649ea1 broke (E17). `CLAIMS.md` now shows the real version (E18; `scripts/make_standard_docs.py` reads `VERSION`).
+- Repository hygiene (minimal edits, logged in `seats/MERGE_LOG.md`): `just clean` no longer deletes evidence or the committed registers; `.gitignore` keeps result and audit logs; `.gitattributes` pins LF for checksum files and `CITATION.cff`. Added `seats/grok-claims.md` and `docs/GROK_COMPLIANCE_REPORT.md`.
+- Tags: `v0.3.5` (annotated, at Astra's attested release commit d671df9) and `v0.3.6`.
+
 ## 0.3.5 — 2026-12-01 (Manila)
 
 - Integrated Grok’s expanded 30-repository inventory and thirteen donor-experiment register entries. The new 23-site linear relaxation certificate improves the limiting upper bound to 109452849/230000000. Closure of 22–26 yields strictness at all lengths from 17 onward.

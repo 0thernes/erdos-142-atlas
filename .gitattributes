@@ -17,6 +17,9 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.lean text eol=lf
+*.sha256 text eol=lf
+SHA256SUMS text eol=lf
+*.cff text eol=lf
 
 FINDINGS.tsv linguist-generated=true
 BOUND_ZOO.csv linguist-generated=true

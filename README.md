@@ -6,7 +6,7 @@
 
 This repository is a research dossier, a findings register, a computational lab, and a build plan. It is not a claimed solution. It corrects the 2026 frontier, adds the missing difference-cutoff scale, and keeps every gap, hole, and blindspot it finds.
 
-- **Status:** working atlas, v0.3.5, 2026-12-01
+- **Status:** working atlas, v0.3.6, 2026-11-30 (US Pacific)
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max

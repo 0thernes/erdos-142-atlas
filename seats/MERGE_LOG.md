@@ -140,3 +140,12 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - **Registers:** regenerated `FINDINGS.tsv` (483 rows). This also repairs the CI "Register fixed point" failure that my commit 3649ea1 caused (GR182, E17).
 - **Shared file, minimal edit:** `scripts/make_standard_docs.py` now reads `VERSION` for the CLAIMS.md header instead of the hard-coded `0.1.0` (GR183, E18). The change is three lines. Regenerated `CLAIMS.md` and `data/MANIFEST.sha256`.
 - **Handoffs (not edited, owners' files):** E07/E08/E10/E11 residual sentences (GR189), `lab/EXPERIMENTS_2026-11-30.md:9` (GR184), Neon C18 wording (GR185), the 1/9 refereed status in ATLAS.md:17 and FRONTIER.md:23 (GR187), ATLAS.md:136 on 5/41 (GR188).
+
+## 2026-11-30 PT: Grok v0.3.6 release hygiene (shared files, minimal edits)
+- `justfile` `clean`: it no longer deletes `lab/out` (evidence, per the file's own comment) or the four committed registers; it now removes `__pycache__` and `.pytest_cache` only. `just tables` regenerates the registers.
+- `.gitignore`: appended `!**/results/*.log`, `!**/logs/*.log`, `!lab/out/**` so evidence logs are not ignored (`neon4-dossier/lab/results/verify_beta_independent.log` was tracked but matched `*.log`).
+- `.gitattributes`: three lines pinning LF for `*.sha256`, `SHA256SUMS` and `*.cff`.
+- `VERSION` 0.3.6, `CITATION.cff` version and date, `README.md:9` status line, `CHANGELOG.md` 0.3.6 entry (prepended; no existing entry changed).
+- New, mine: `seats/grok-claims.md`, `docs/GROK_COMPLIANCE_REPORT.md`.
+- Tags: annotated `v0.3.5` at d671df9 (Astra's attested 0.3.5 release; the tag adds a name only and changes no file) and `v0.3.6`.
+- **Not touched:** tracked binaries in `neon4-dossier/rust/` and `neon4-dossier/lean/.lake/`, the root zip and PDF, and the A24 false-positive source in Neon's HTML. Reasons are in the compliance report.
