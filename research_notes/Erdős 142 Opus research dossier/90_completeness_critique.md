@@ -648,7 +648,7 @@ Each brief needs **new research**, not synthesis. The synthesis tasks (merging l
    - Turán numbers ex(n,F), including #765's ex(n;C₄);
    - van der Waerden numbers.
 4. Is the result "bad doubling scales have logarithmic density 0" known (08a P4 = opus O1 = C2 Prop G)? Can it be upgraded to natural density, or does a counterexample model exist?
-5. What do Bloom (17 Jul 2026) and Leng (forum, 9 Aug 2026) say about the existence of the asymptotic, and has any expert expectation been published?
+5. What do Bloom (17 Jul 2026) and the forum user jleng01 (forum, 9 Aug 2026; inferred name redacted 2026-11-30) say about the existence of the asymptotic, and has any expert expectation been published?
 
 **Sources.**
 - alphaXiv full-text search.

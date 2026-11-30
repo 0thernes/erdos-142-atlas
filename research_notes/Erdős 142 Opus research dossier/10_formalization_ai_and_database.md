@@ -717,7 +717,7 @@ The wider 2023–2026 story:
   - literature retrieval (models surfacing Raghavan and Elsholtz–Hunter–Proske–Sauermann);
   - audits of formal statements (the LLM audits and Claude's table).
 
-  It has contributed nothing toward an asymptotic formula. This matches expert expectation: Bloom; "Looks difficult" from Tao, Sawhney and Leng.
+  It has contributed nothing toward an asymptotic formula. This matches expert expectation: Bloom; "Looks difficult" from Tao, Sawhney and the forum user jleng01 (inferred name redacted 2026-11-30).
 
 ### Gaps
 

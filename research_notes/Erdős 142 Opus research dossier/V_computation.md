@@ -152,7 +152,7 @@
   * Ergezer arXiv:2606.04016 confirmed: r_3(212) ∈ {43, 44} still open as of that preprint. One web search found no later resolution.
   * Raghavan arXiv:2603.27045 and the EHPS Theorem 1.1 constant ≈ 2.667 confirmed.
   * The other constants were not re-checked (V52).
-* **Files.** All under `Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\erdos142-opus-computation\verify_rerun\`:
+* **Files.** All under `<project root>/erdos142-opus-computation/verify_rerun/`:
   * `out\compare_exact.json`: solver reruns, brute force and witness checks;
   * `out\verify_constructions.json`: base-3 and Behrend DP tests, the meet-in-the-middle counter, the table, the bracket and the rigorous no-earlier-win check;
   * `out\lead_changes.json`: the lead-change pattern;

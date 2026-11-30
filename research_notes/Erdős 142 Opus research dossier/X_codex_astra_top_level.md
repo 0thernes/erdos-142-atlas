@@ -180,7 +180,7 @@ Columns: # · claim key · the claim as stated (short) · the corpus's own label
 |---|---|---|---|---|---|---|
 | F01 | `META\|vacuity\|naming r_k as its own equivalent gives no information` | One needs an independently specified f_k | stated | — | :3 | looks-right — the same hazard as the formal-conjectures `sorry` |
 | F02 | `STATUS\|Erdős #142\|registry edited 27 Nov 2026, still open even for k=3` | Registry status | stated | erdosproblems forum/thread/142 | :3 | looks-right — V2 ("last edited 27 November 2026") |
-| F03 | `META\|forum\|August discussion: James Leng asks whether a full-sequence asymptotic should be expected` | Leng's question | stated | forum thread | :3 | looks-right — the comment exists (account `jleng01`, 9 Aug 2026, per 01 dossier); the identity is inferred |
+| F03 | `META\|forum\|August discussion: [name] asks whether a full-sequence asymptotic should be expected` | [name]'s question (inferred name redacted 2026-11-30) | stated | forum thread | :3 | looks-right — the comment exists (account `jleng01`, 9 Aug 2026, per 01 dossier); the identity is inferred |
 | F04 | `META\|intermediate target\|identify the exponent governing log(N/r_k(N))` | A useful intermediate goal | stated | — | :3 | looks-right |
 | F05 | `META\|convention\|Er80 uses the smallest cardinality forcing an AP (off by one)` | Convention differs by one | stated | Er80 pp. 91–93 | :7 | looks-right — 01 dossier, from the scan |
 | F06 | `META\|history\|Er80 p.92 asks for an asymptotic and welcomes good upper and lower bounds` | Historical wording | stated | Er80 | :7 | can't-tell — not re-read; consistent with 01 dossier |
@@ -529,7 +529,7 @@ Reproducibility notes:
 | X5 | low | **Statements are understated.** The 8/27 witness is valid for all D ≤ 26, but only D = 19 is stated. The prefix constant C is optimal in 24/24 cases, but the README only warns that it "can exceed the best possible one". | C2 #2, #7; the digit argument checked here |
 | X6 | low | **Reduced fractions drop quasi-period information** that R–Z's unreduced fractions encode (4/8, 8/12, 4/10, 8/24, 16/24). | C2 #3 |
 | X7 | low | **The formal statement is cited without its defect.** `ERDOS_142.md:9` cites DeepMind's 142.lean as "statement and distinct variants". It does not say that the headline statement (`answer := sorry`, `r k N ~ answer k`) is satisfiable by `answer := r k`, or that `variants.lower` is tagged open although the OpenAI Lean bound implies it. | 01 dossier formal-conjectures row; Neon AUDIT_LEDGER_R7 F07. The corpus does state the general principle (FRONTIER:3, ROUTES:82) |
-| X8 | low | **An identity is stated as fact.** "James Leng asks…" — the comment is by forum account `jleng01` (9 Aug 2026). Identifying it with James Leng is plausible but unverified. | 01 dossier lines 130–131 |
+| X8 | low | **An identity is stated as fact.** "[name] asks…" (inferred name redacted 2026-11-30) — the comment is by forum account `jleng01` (9 Aug 2026). Identifying it with a named researcher is plausible but unverified. | 01 dossier lines 130–131 |
 | X9 | info (stale) | **The open interval for β₃(19) has been overtaken.** The corpus leaves the exact value "undetermined". At 2026-11-30 00:05 (commit `e8e976c`) Neon 4 reported β₃(19..26) = 8/27 exactly (V(19) = 14,273,328, E = 19,925,242, a Rust solver plus an independent verifier), and `CHANGELOG.md` records an independent C++ replay. If correct, the corpus's 875/2774 upper bound was far from tight and the lower witness is optimal. **Not re-verified here.** A Python run of the corpus's own `finite_range.py` at D = 19 and 20 failed with `MemoryError`. | `seats/neon-report.md:34`; `BOUND_ZOO.csv` ASB09; `FINDINGS.tsv` D03; `lab/out/beta3_D19.err` |
 | X10 | low (can't-tell) | **PDF text layer.** `pdftotext` drops every inline math glyph and the letters ő and Ő (giving "Erds #142" and "ERD S"), and extracts the table columns out of line. I could not render the pages to see whether only the text layer is affected. At minimum the PDF is not searchable or accessible for its mathematics. | `research.txt` in the scratchpad |
 | X11 | low | **Packet reproducibility.** The PDF and zip bytes are not reproducible: fonts and tool versions vary, and no script builds the zip. `SHA256SUMS.txt` was not opened, so its claims are unverified. The figure and PDF steps are missing from the reproduction block. | `build_report.py:20`; `ERDOS_142.md:71-75` |
@@ -577,7 +577,7 @@ Quotation marks mark verbatim wording; the rest is close paraphrase. Duplicates 
 - G05. Uniqueness concerns periodic optimizers only: "Nonperiodic maximizing configurations can still differ on zero-density sets." (ERDOS_142:56; README:25)
 - G06. "The graph can grow exponentially with D." / "State counts grow rapidly with (k−1)D." (ERDOS_142:50; README:71)
 - G07. "The long external proofs were not independently certified in this investigation. … The named outside model teams have supplied no review verdict for this packet." (ERDOS_142:77)
-- G08. Leng's question: is there reason to expect a full-sequence asymptotic, rather than one along a subsequence? (FRONTIER:3)
+- G08. The question of the forum user jleng01 (inferred name redacted 2026-11-30): is there reason to expect a full-sequence asymptotic, rather than one along a subsequence? (FRONTIER:3)
 - G09. "A useful intermediate target is to identify even the exponent governing log(N/r_k(N))." (FRONTIER:3)
 - G10. Kıral's removal of the loglog loss: "Independent verification remains outstanding here." (FRONTIER:23)
 - G11. OpenAI: "The manuscript's stronger inequality lies outside the selected formal statement. We inspected the statements and did not rerun the formalization." (FRONTIER:25)
@@ -665,4 +665,4 @@ Their closing assessment (ROUTES:84): "The remaining opportunities lie in contro
     - The zip was listed but not opened, so `SHA256SUMS.txt` is unverified.
     - The PDF was read as extracted text only, without visual rendering (X10).
     - Neon 4's β₃(19..26) = 8/27 and the C++ replay were not re-verified.
-    - Scratch output from this read: `E:\Temp\claude\0172d9c51aac2f3f\70dfd4ed-4e1f-4327-9287-24c0f417adf2\scratchpad\codex_pdf\research.txt` (the PDF text) and `…\scratchpad\crc_check.py` (the CRC32 comparison).
+    - Scratch output from this read: `<session scratchpad>/codex_pdf/research.txt` (the PDF text) and `<session scratchpad>/crc_check.py` (the CRC32 comparison).

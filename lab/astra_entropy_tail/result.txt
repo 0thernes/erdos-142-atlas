@@ -1,0 +1,4 @@
+Small exhaustive cross-check: n=1..18, two thresholds each
+N,c17,c18,c19,c20_or_larger,c18_squared,c17_times_c19
+58,34226,187,2,0,34969,68452
+59,85112,500,4,0,250000,340448

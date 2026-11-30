@@ -4,7 +4,7 @@
 
 **Method**
 - I re-derived by hand every step the notes mark "own derivation" and every claimed implication or equivalence.
-- I recomputed every number with Python 3.12. The scripts are `check.py` and `brute.py` in the checker's scratchpad (`E:\Temp\claude\0172d9c51aac2f3f\70dfd4ed-4e1f-4327-9287-24c0f417adf2\scratchpad\v12\`). The outputs are quoted in the table below.
+- I recomputed every number with Python 3.12. The scripts are `check.py` and `brute.py` in the checker's scratchpad (`<session scratchpad>/v12/`). The outputs are quoted in the table below.
 - I opened 25+ primary sources today. erdosproblems.com was read through Tavily extract because Firecrawl's credits ran out mid-check. The Lean library was read through `gh api`.
 
 **Primary sources opened today (tier: primary unless marked)**
@@ -36,7 +36,7 @@ Notation in the table: `#A` is the size of A, and `L = ln N`. Absolute-value bar
 | ID | Claim as stated | Verdict | Correct version or fix | Evidence or reasoning (brief) |
 |---|---|---|---|---|
 | C01 | Problem page: $10000 prize; Erdős called it "probably unattackable at present"; $1000 in [Er97c], $10000 in [Er81], and $5000 for (essentially) #3; an asymptotic formula is far out of reach even for k=3; Erdős asked for the order of magnitude [Er80, Va99]; nobody knew whether r_k/r_{k+1} → 0; see also #3 and #139; last edited 27 Nov 2026; links to OEIS A003002–5 and to the Lean file | CORRECT | Nuance: the site only says the $1000 "seems odd". It does not call all three valuations inconsistent, which is how I-52 paraphrases it. The 27 Nov 2026 edit replaced the sentence naming the best upper bounds (KM for k=3, Green–Tao for k=4, LSS for k≥5) with "For the current upper bounds on r_k(N), see [3]". | Live thread view (citation line "accessed 2026-11-30") matches word for word. A cached copy of the main page (accessed 2026-11-23) still said "last edited 04 April 2026" and carried the old sentence. |
-| C02 | The only forum comment is by jleng01 (09 Aug 2026), asking whether an asymptotic should exist at all rather than along a subsequence. It has one thumbs-up, and posting is suspended. "Looks difficult" has 9 users (as listed), "Looks tractable" has 4, two users marked both, and there are 0 proof claims | CORRECT | The note calls this "Leng's question", which assumes the handle jleng01 belongs to James Leng (see U01). | Live thread: posted "20:35 on 09 Aug 2026". Both reaction lists match exactly; RaziqStark and satsun93 appear in both. |
+| C02 | The only forum comment is by jleng01 (09 Aug 2026), asking whether an asymptotic should exist at all rather than along a subsequence. It has one thumbs-up, and posting is suspended. "Looks difficult" has 9 users (as listed), "Looks tractable" has 4, two users marked both, and there are 0 proof claims | CORRECT | The note calls this "[name]'s question", which assumes the handle jleng01 belongs to a named researcher (see U01; inferred name redacted 2026-11-30). | Live thread: posted "20:35 on 09 Aug 2026". Both reaction lists match exactly; RaziqStark and satsun93 appear in both. |
 | C03 | Lean: `r := Set.IsAPOfLengthFree.maxCard`; `erdos_142.answer` is `def … := sorry`; the main theorem is `~[atTop]` with no hypothesis on k; variants `isTheta`, `three`, and `lower` (hypothesis `1 < k`, stating `=o[atTop] N/log N`); a TODO about small k | CORRECT | Addition: `erdos_142`, `isTheta` and `three` carry `@[category research open, question value, AMS 11]`, while `lower` has no `question value` tag. The TODO reads "TODO(firsching): at known upper bounds for small k". | Raw file, read verbatim. |
 | C04 | Kelley–Meka 2023: #A ≤ exp(−c(log N)^(1/12))N | CORRECT | The arXiv abstract states only "some constant β > 0". The exponent 1/12 appears in the introduction of Bloom–Sisask 2309.02353 and in Raghavan's Thm 1.2. | 2302.05537 abstract (v6, 28 Oct 2024); 2309.02353 full text; 2603.27045 full text. |
 | C05 | Bloom–Sisask exposition: exponent 1/11 in the v1 abstract | CORRECTED | True for v1 (14 Feb 2023) and v2 (1 Apr 2025, journal ref Ess. Number Th. 2 (2023) 15–44). **But the current v3 abstract (13 May 2025) states exp(−c(log N)^(1/12))N.** Treat 1/11 as withdrawn and drop it from every exponent chain (see M44). | Abstract pages for v1, v2 and v3. |
@@ -128,7 +128,7 @@ Notation in the table: `#A` is the size of A, and `L = ln N`. Absolute-value bar
 
 | ID | Claim as stated | Verdict | Correct version or fix | Evidence or reasoning (brief) |
 |---|---|---|---|---|
-| U01 | The forum comment is "Leng's question" (I-01, B3) | UNVERIFIED | Write "the forum user jleng01" unless the identity is confirmed. | Only the handle is visible. |
+| U01 | The forum comment is "[name]'s question" (I-01, B3; inferred name redacted 2026-11-30) | UNVERIFIED | Write "the forum user jleng01" unless the identity is confirmed. | Only the handle is visible. |
 | U02 | JLLOS ingredients: Kelley–Meka, almost-periodicity, Conlon–Fox–Zhao densification | UNVERIFIED | — | Not in the abstract; the full text was not opened. |
 | U03 | Fox–Hunter "interval lemma" (k ≥ e^(36/ε), N ≤ 2.5^k) | UNVERIFIED | Already tagged in the notes. | Not in the abstract. |
 | U04 | AlphaEvolve ran on 67 problems (2511.02864); whether progression-free sets were among them | UNVERIFIED | — | Not opened. |
@@ -161,7 +161,7 @@ Notation in the table: `#A` is the size of A, and `L = ln N`. Absolute-value bar
 14. **Reverse-engineered confirmation (Q4.2, I-09).** The (c, θ) model and the diagonal-group optimization "reproduce constants exactly" because they encode the same construction. That is a consistency check, not independent support for the "diagonal-group in disguise" thesis (M26, M30).
 15. **Unlabelled speculation (Q5 Takeaway).** "A systematic computer sweep plausibly could have found" the EHPS block carries no tag (M45).
 16. **Wrong citation for a game-theory fact.** arXiv 2309.09145 is about Rado games for equations with radicals and does not contain Beck's W*(k) bound (C28).
-17. **Identity inference.** "Leng's question" assumes who the handle jleng01 belongs to (U01).
+17. **Identity inference.** "[name]'s question" (inferred name redacted 2026-11-30) assumes who the handle jleng01 belongs to (U01).
 18. **Minor slips.** "r_3 is provably exp(−Θ(√ln#G))" is missing the division by #G (M29). The OEIS b-file is given a 2018 date that belongs to a different file (C24). "For all k" for LSS should be k ≥ 5 (C31).
 19. **No complexity-theoretic (Mahaney), arithmetical-hierarchy or formal game-theoretic arguments appear in this file.** The game-theory content is one Maker–Breaker citation bullet (checked in C28 and C29) and I-52's informal "rational allocation" remark. I-52 is an opinion about incentives, not a game-theoretic result, and should not be cited as one.
 

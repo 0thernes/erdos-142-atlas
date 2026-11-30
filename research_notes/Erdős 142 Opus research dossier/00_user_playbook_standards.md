@@ -8,15 +8,15 @@ Prepared for the user by Claude Opus 5.5 (model ID `claude-opus-5-5`, running as
 
 | Tag | File (read-only) | Version | SHA-256 |
 |---|---|---|---|
-| D | `I:\White Papers\DEFENSIBLE_INDEPENDENT_AI_RESEARCH_PLAYBOOK.md` | v1.3 merged, 2026-11-24 PT | `3249b8873f17c4ee06be09040ace6f17e029ec074438945ed954c0f6a9b00254` |
-| G | `I:\White Papers\Gemini Verification Playbook\GEMINI_INDEPENDENT_SCIENTIST_VERIFICATION_PLAYBOOK.txt` | original plus added sections, 2026-11-24 PT | `71566e6b2a8a529cb927671b8b085f326eefbe0732cf06922d0e903011d13dac` |
-| HL | `I:\White Papers\HARDENING_LOG.md` | v1.3 | `926f2b039790df84070edd784e76007522c184f7b42a4890a86cd23787cbf49d` |
-| WP-INDEX | `I:\White Papers\INDEX.md` | v1.3 | `a3bdbad73f624ab3dddde4aae874bd507f6e6ed6cef401f07626ee5ba39f3906` |
-| BS | `I:\All GH Repos\Repo Checklist\build-standard\build-standard-prompt.md` | Build Standard 1.2.0, 2026-11-24 | `751b5db7da9570f56d0159466b92e7fa09f1a69c8e86093748188266eb79745a` |
+| D | `<user's white-papers folder>/DEFENSIBLE_INDEPENDENT_AI_RESEARCH_PLAYBOOK.md` | v1.3 merged, 2026-11-24 PT | `3249b8873f17c4ee06be09040ace6f17e029ec074438945ed954c0f6a9b00254` |
+| G | `<user's white-papers folder>/Gemini Verification Playbook/GEMINI_INDEPENDENT_SCIENTIST_VERIFICATION_PLAYBOOK.txt` | original plus added sections, 2026-11-24 PT | `71566e6b2a8a529cb927671b8b085f326eefbe0732cf06922d0e903011d13dac` |
+| HL | `<user's white-papers folder>/HARDENING_LOG.md` | v1.3 | `926f2b039790df84070edd784e76007522c184f7b42a4890a86cd23787cbf49d` |
+| WP-INDEX | `<user's white-papers folder>/INDEX.md` | v1.3 | `a3bdbad73f624ab3dddde4aae874bd507f6e6ed6cef401f07626ee5ba39f3906` |
+| BS | `<user's repo-checklist folder>/build-standard/build-standard-prompt.md` | Build Standard 1.2.0, 2026-11-24 | `751b5db7da9570f56d0159466b92e7fa09f1a69c8e86093748188266eb79745a` |
 | BS | `...\build-standard\build-standard.md` (items B03–B45, A22–A45 read) | 1.2.0 | `0596a0cdb31f9c33f84604ab48828a2a22d881188cdbfc6de36965747940f6df` |
 | BS | `...\build-standard\README.md`, `...\build-standard\INDEX.md` | 1.2.0 | `4e19934e…c986`, `8adeaca3…a8f7` |
 
-The four White Papers hashes match `I:\White Papers\RELEASE_MANIFEST.sha256` (checked 2026-11-29 PT).
+The four White Papers hashes match `<user's white-papers folder>/RELEASE_MANIFEST.sha256` (checked 2026-11-29 PT).
 
 IDs used below:
 - `D§n`: Defensible playbook section n. `DF-n`: its "Audit findings, classified" row n. `DC-n`: its Gold Standard Release Checklist item n (§8). `DP-n`: its review pass n (§9). `D-RT`: §7 red team. `D-SF`: "Statement-fidelity audit". `D-SRC`: "Source credibility" table.

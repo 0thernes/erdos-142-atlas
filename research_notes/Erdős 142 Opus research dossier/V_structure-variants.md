@@ -10,7 +10,7 @@
 >   - Raw OEIS entries and b-files.
 >   - erdosproblems.com pages and one edit history. These were read through Tavily, because WebFetch received HTTP 403 and Firecrawl credits were exhausted.
 >   - Journal and DOI landing pages.
-> - Independent Python 3.12 recomputation. The scripts were written for this check and do not reuse the dossier author's scripts. They are in `E:\Temp\claude\0172d9c51aac2f3f\70dfd4ed-4e1f-4327-9287-24c0f417adf2\scratchpad\factcheck09\`:
+> - Independent Python 3.12 recomputation. The scripts were written for this check and do not reuse the dossier author's scripts. They are in `<session scratchpad>/factcheck09/`:
 >   - `oeis_checks.py` (A003002/A262347/A051013 arithmetic);
 >   - `zn_check.py` (r_3(Z_N) by branch-and-bound and brute force; maximum-set enumeration in [N]);
 >   - `submult_count.py`.

@@ -7,7 +7,7 @@
 > - [PROVEN-comp] means an exact-arithmetic computation of my own that I re-checked independently (brute force, explicit set, or a second algorithm). It is correct only if the code is correct, and the code has not been audited by anyone else.
 > - [CONSENSUS], [HEURISTIC], [SPECULATION] and [UNVERIFIED] have their usual meanings.
 >
-> **Code and outputs** (ephemeral session scratchpad, *not* in the project folder): `E:\Temp\claude\0172d9c51aac2f3f\70dfd4ed-4e1f-4327-9287-24c0f417adf2\scratchpad\e142_24\`
+> **Code and outputs** (ephemeral session scratchpad, *not* in the project folder): `<session scratchpad>/e142_24/`
 > - `spheres.py`: digit-DP counting library.
 > - `validate_ggk.py` and `validate_ggk.json`: brute-force checks and the GGK reproduction.
 > - `certify.py` and `certify_<family>.json`: certified crossovers.

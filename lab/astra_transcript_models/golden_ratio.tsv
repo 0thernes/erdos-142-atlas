@@ -1,0 +1,65 @@
+N	model	forbidden_triples	maximum	maximizers	example
+1	floor_offsets	0	1	1	1
+1	successive_gap_tolerance	0	1	1	1
+2	floor_offsets	0	2	1	1 2
+2	successive_gap_tolerance	0	2	1	1 2
+3	floor_offsets	1	2	3	1 2
+3	successive_gap_tolerance	1	2	3	1 2
+4	floor_offsets	4	2	6	1 2
+4	successive_gap_tolerance	3	3	1	1 3 4
+5	floor_offsets	9	3	1	1 2 5
+5	successive_gap_tolerance	5	3	5	1 2 5
+6	floor_offsets	15	3	5	1 2 5
+6	successive_gap_tolerance	8	4	1	1 2 5 6
+7	floor_offsets	23	4	1	1 2 6 7
+7	successive_gap_tolerance	12	4	5	1 2 5 6
+8	floor_offsets	32	4	4	1 2 6 7
+8	successive_gap_tolerance	17	5	1	1 2 5 7 8
+9	floor_offsets	43	4	11	1 2 6 7
+9	successive_gap_tolerance	23	5	3	1 2 5 7 8
+10	floor_offsets	56	4	24	1 2 5 10
+10	successive_gap_tolerance	29	5	10	1 2 5 7 8
+11	floor_offsets	70	5	1	1 2 5 10 11
+11	successive_gap_tolerance	36	6	1	1 2 6 7 10 11
+12	floor_offsets	86	5	7	1 2 5 10 11
+12	successive_gap_tolerance	44	6	3	1 2 6 7 10 11
+13	floor_offsets	104	5	22	1 2 5 10 11
+13	successive_gap_tolerance	52	6	12	1 2 6 7 10 11
+14	floor_offsets	123	6	1	1 2 6 7 13 14
+14	successive_gap_tolerance	61	7	1	1 2 7 8 11 13 14
+15	floor_offsets	144	6	6	1 2 6 7 13 14
+15	successive_gap_tolerance	71	7	5	1 2 7 8 11 13 14
+16	floor_offsets	166	6	17	1 2 6 7 13 14
+16	successive_gap_tolerance	82	7	18	1 2 7 8 11 13 14
+17	floor_offsets	190	6	40	1 2 6 7 13 14
+17	successive_gap_tolerance	94	8	1	1 3 4 10 11 14 16 17
+18	floor_offsets	216	6	81	1 2 5 14 15 18
+18	successive_gap_tolerance	106	8	4	1 3 4 10 11 14 16 17
+19	floor_offsets	243	6	154	1 2 5 10 11 19
+19	successive_gap_tolerance	119	8	12	1 2 5 7 13 14 18 19
+20	floor_offsets	272	7	2	1 2 5 10 11 19 20
+20	successive_gap_tolerance	133	8	35	1 2 5 7 13 14 18 19
+21	floor_offsets	302	7	9	1 2 5 10 11 19 20
+21	successive_gap_tolerance	148	9	2	1 2 5 7 13 14 18 20 21
+22	floor_offsets	334	7	36	1 2 5 10 11 19 20
+22	successive_gap_tolerance	164	9	5	1 2 5 7 13 14 18 20 21
+23	floor_offsets	368	7	103	1 2 5 10 11 19 20
+23	successive_gap_tolerance	180	9	15	1 2 5 6 16 17 20 22 23
+24	floor_offsets	403	8	1	1 2 5 10 11 20 21 24
+24	successive_gap_tolerance	197	9	46	1 2 5 6 16 17 20 22 23
+25	floor_offsets	440	8	10	1 2 5 10 11 20 21 24
+25	successive_gap_tolerance	215	9	118	1 2 5 6 16 17 20 22 23
+26	floor_offsets	479	8	33	1 2 5 10 11 20 21 24
+26	successive_gap_tolerance	233	10	4	1 2 5 6 16 17 21 22 25 26
+27	floor_offsets	519	8	106	1 2 5 10 11 20 21 24
+27	successive_gap_tolerance	252	10	18	1 2 5 6 16 17 21 22 25 26
+28	floor_offsets	561	9	1	1 2 6 7 13 14 24 25 28
+28	successive_gap_tolerance	272	10	68	1 2 5 6 16 17 21 22 25 26
+29	floor_offsets	604	9	7	1 2 5 10 11 23 24 28 29
+29	successive_gap_tolerance	293	11	1	1 2 5 6 16 17 22 23 26 28 29
+30	floor_offsets	649	9	27	1 2 5 10 11 23 24 28 29
+30	successive_gap_tolerance	315	11	7	1 2 5 6 16 17 22 23 26 28 29
+31	floor_offsets	696	9	90	1 2 5 10 11 23 24 28 29
+31	successive_gap_tolerance	337	11	45	1 2 5 6 16 17 22 23 26 28 29
+32	floor_offsets	744	10	1	1 2 6 7 13 14 26 27 31 32
+32	successive_gap_tolerance	360	11	133	1 2 5 6 16 17 22 23 26 28 29

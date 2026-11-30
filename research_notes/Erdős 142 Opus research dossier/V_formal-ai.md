@@ -94,7 +94,7 @@ The count is above the 12-25 target because the brief also required every claim 
 4. **"formal-conjectures disables the Palomar linter for exactly these links"** (#3, #139, #140). PR #7631 applied opt-outs to all 1,096 pre-existing non-Palomar annotations, on 1,070 declarations across 734 files. #140 has no formal-conjectures file at all.
 5. **"Benchmark fossils … any leaderboard using bench-v1 can award 'progress on Erdős 142' for proving O(N)."** This holds only for a leaderboard that scores the whole snapshot. #142 is absent from bench-v1's FC100 evaluation subsets.
 6. **"The teorth DB is now the main public source still saying 'open' for #142."** erdosproblems.ai (Status: Open) and erdosproblemaday's board (Community database OPEN) also display it as open.
-7. **"Looks difficult from Tao, Sawhney and Leng"** treats the usernames TerenceTao, msawhney and jleng01 as identities. That is plausible but unverified; tag it [HEURISTIC].
+7. **"Looks difficult from Tao, Sawhney and [name]" (inferred name redacted 2026-11-30)** treats the usernames TerenceTao, msawhney and jleng01 as identities. That is plausible but unverified; tag it [HEURISTIC].
 8. **"Claude's table found 11+ real parameter bugs"** and "nine other files": see V06. "Real" rests on the maintainers' later fixes, and the tracker effort that followed also produced a false positive.
 9. **"142.lean changed 7 times semantically"**: see V07.
 10. **The [PROVEN] tag on "Conclusions.lean … proves `manuscript_main_theorems`".** The file contains a proof term, but kernel acceptance is a third-party report. "Proves" under a [PROVEN] tag reads as first-hand verification. Suggest "contains a claimed proof; kernel replay reported by third parties".

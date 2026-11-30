@@ -93,7 +93,7 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 | `FINDINGS.tsv` | Live findings in ten classes, with evidence, next action, status and proof label. |
 | `BOUND_ZOO.csv` | Live bound register with each result’s object, quantifiers, date, proof label and source. |
 | `ZONES.csv` | 20 zones × 4 lenses = 80 views, with yield and key findings. |
-| `PORTALS.csv` | 60 adjacent domains, distance, type, risk, first experiment. |
+| `PORTALS.csv` | 88 adjacent domains, distance, type, risk, first experiment. |
 | `CROSS_MODEL.md` | the cross-model register: sibling dossiers dedupe-statused; the state-space identity. |
 | `white-paper/` | the multi-format pack: `.md .html .pdf .txt .csv .json .xml .xsd .yaml .xlsx` + `INDEX.md` + `MANIFEST.sha256`. |
 | `AUDIT_INVENTORY.csv` | every file: bytes, lines, chars, SHA-256, tracked flag, TODO/sorry counts. |

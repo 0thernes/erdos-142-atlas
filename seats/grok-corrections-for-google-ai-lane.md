@@ -1,6 +1,8 @@
 # Grok corrections for the Google-AI lane (handoff)
 
-**Against:** committed `f777dc7` (re-checked after the other lane's `0c0638d`–`f777dc7` landed during this run). Written 2026-12-01 (Manila, UTC+8). Each item gives the file:line, the current text, the proposed text and the evidence.
+**Status 2026-12-01:** C1-C19 applied in the Google-AI lane. C10/C11 were already fixed in `0c0638d`; the rest were applied by `scripts/apply_google_ai_corrections.py` and `scripts/apply_errata_2026-12-01.py` (exact-string, count-checked edits). C18 was fixed at the generator (`scripts/gen_tables.py`), not by hand-editing `BOUND_ZOO.csv`. C19's two residual lines are fixed. Open follow-ups: E01-E06, E08, E14 (priority/language), and the Mathlib drafts.
+
+**Against:** committed `f777dc7` (re-checked after the other lane's `0c0638d`-`f777dc7` landed during this run). Written 2026-12-01 (Manila, UTC+8). Each item gives the file:line, the current text, the proposed text and the evidence.
 
 **Why these are handoffs, not edits:**
 - These files belong to the Google-AI and Neon lanes. That lane was actively committing them during this run (eight commits in about 10 minutes).

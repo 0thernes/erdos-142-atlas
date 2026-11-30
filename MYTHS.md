@@ -101,8 +101,8 @@ Twenty misreadings, each with the correction and the source. This file is the an
 
 ## M20 — "The order of magnitude is unknown."
 
-**Correction.** In the coarse sense, `r_k(N)=N^{1-o(1)}` is known (Behrend); the *fine* order (the log-power) is unknown. The phrase conflates two meanings.
-**Source.** `ATLAS.md` §1; `FINDINGS.tsv` B18.
+**Status: TRUE.** No function `f` with `r_k(N) ≍ f(N)` is known for any `k ≥ 3`; the coarse `N^{1-o(1)}` (Behrend) is not an order of magnitude, and the fine log-power is open. Erdős asked for the order of magnitude [Er80, Va99]; erdosproblems.com/142 calls a formula "far out of reach".
+**Source.** `BOUND_ZOO.csv` B042 (unknown for any k); erdosproblems.com/142 (fetched 2026-11-30); Grok E06.
 
 ---
 

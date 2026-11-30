@@ -8,7 +8,7 @@
 >
 > **Evidence format.** To stay within quotation limits, the Evidence column gives the URL, an exact locator (page, section or table) and a short paraphrase, not verbatim quotes.
 >
-> **Verifier scripts** (ephemeral session scratchpad, not in the project folder): `E:\Temp\claude\0172d9c51aac2f3f\70dfd4ed-4e1f-4327-9287-24c0f417adf2\scratchpad\vf24_ledger\`. They are `ggk_repro.py`, `ggk_repro_hi.py`, `ggk_t8.py`, `first_win_check.py`, `nmp_z5.py`, `nmp_search.py`, `nmp_search2.py`, `verify_blocks.py`, `centred_family.py`, `corner_check.py`, `constants_check.py`, `misc_checks.py`, `ehps_grid.py`, `ehps_grid_float.py` and `ehps_lp.py`.
+> **Verifier scripts** (ephemeral session scratchpad, not in the project folder): `<session scratchpad>/vf24_ledger/`. They are `ggk_repro.py`, `ggk_repro_hi.py`, `ggk_t8.py`, `first_win_check.py`, `nmp_z5.py`, `nmp_search.py`, `nmp_search2.py`, `verify_blocks.py`, `centred_family.py`, `corner_check.py`, `constants_check.py`, `misc_checks.py`, `ehps_grid.py`, `ehps_grid_float.py` and `ehps_lp.py`.
 >
 > **Tally:** 25 claims checked. 20 CONFIRMED, 3 CORRECTED, 0 REFUTED, 2 UNVERIFIED.
 

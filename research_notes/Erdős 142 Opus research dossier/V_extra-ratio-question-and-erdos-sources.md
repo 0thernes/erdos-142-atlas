@@ -16,7 +16,7 @@
   - erdosproblems.com.
 - **erdosproblems.com.** I sent about ten `curl` requests with a generic user agent, as a one-off verification read: eight distinct pages (/142, /latex/142, /latex/201, /latex/1178, /latex/1186, /bibs/Er76g, /history/142 and the forum thread, which /forum/discuss/142 duplicates) plus robots.txt. Its robots.txt sets `User-agent: *` to `Content-Signal: search=yes,ai-train=no,use=reference` with `Allow: /`, and names AI crawlers, including ClaudeBot, as `Disallow: /`. I crawled nothing beyond those pages, and nothing was used for training. A stricter reading of that file would have used search snapshots only. The sibling ledger V_extra-asymptotic-existence-regular-variation.md did that.
 - **Copyright.** I give one verbatim prose quote (V23-15, under 15 words). The other Evidence cells hold a URL, a locator and paraphrased facts: formulas, dates, numbers and metadata. They contain no copied prose. This departs from the requested "quote per row", because my copyright constraint allows at most one short quote.
-- **Scripts and downloads.** These are in the session scratchpad (`E:\Temp\claude\0172d9c51aac2f3f\70dfd4ed-4e1f-4327-9287-24c0f417adf2\scratchpad\v23\`), not in this folder.
+- **Scripts and downloads.** These are in the session scratchpad (`<session scratchpad>/v23/`), not in this folder.
 
 **Tally.** 25 claims checked: 17 CONFIRMED, 5 CORRECTED, 2 REFUTED, 1 UNVERIFIED.
 

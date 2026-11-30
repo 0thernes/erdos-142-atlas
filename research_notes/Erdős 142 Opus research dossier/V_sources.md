@@ -98,4 +98,4 @@
   - The arXiv API returned HTTP 429, so I used the abs and HTML pages instead.
   - renyi.hu and pmf.unizg.hr were very slow, and the Va99 scan has no text layer.
   - Wiley full text returned 403; I used the ORA copy instead.
-- **Still unverified** (nothing found either way): the handle identities (jleng01 as James Leng), the first counterexample to Szekeres's conjecture, r_3(365), and whether any Combinatorics Foundation rule covers conflicting offers.
+- **Still unverified** (nothing found either way): the handle identities (jleng01 as a named researcher; inferred name redacted 2026-11-30), the first counterexample to Szekeres's conjecture, r_3(365), and whether any Combinatorics Foundation rule covers conflicting offers.

@@ -592,7 +592,7 @@ Impact:
     - note 03: 10^13.5 to 10^17;
     - leading terms: 10^15.7 to 10^17.7.
   - X_other G26 and E8 note a sawtooth in optimized constructions, possibly an artifact.
-- **Why it matters.** Leng's question, whether a full-sequence asymptotic is plausible at all, has a constructive shadow. If even optimized constructions oscillate in normalized deficit, a "formula" may need periodic factors (the dilemma X_other G18).
+- **Why it matters.** The question of the forum user jleng01 (inferred name redacted 2026-11-30), whether a full-sequence asymptotic is plausible at all, has a constructive shadow. If even optimized constructions oscillate in normalized deficit, a "formula" may need periodic factors (the dilemma X_other G18).
 - **Tractability** 4 · **Impact** L–M · **Class** conflict.
 - **Prerequisites.** One count convention for all families (90 R4 Q3), and big-integer arithmetic.
 - **Attack ideas.**
@@ -1412,7 +1412,7 @@ Impact:
 - **Statement.** For a fixed function class 𝓕 (for example exp-log functions, or a fixed Hardy field), prove that r₃ is not asymptotic to any f ∈ 𝓕. One route is to prove that λ₃ oscillates.
 - **Status.** Open.
   - The possibility is "rarely considered" (X_other G19).
-  - The erdosproblems forum asks whether an asymptotic should be expected at all, not only along a subsequence (I-01; X_codex V2). That post is from account jleng01; X_codex X8 notes that identifying it with James Leng is unverified.
+  - The erdosproblems forum asks whether an asymptotic should be expected at all, not only along a subsequence (I-01; X_codex V2). That post is from account jleng01; X_codex X8 notes that identifying it with a named researcher (inferred name redacted 2026-11-30) is unverified.
 - **Why it matters.** It would answer #142 negatively and explain why no formula has been found.
 - **Tractability** 1 · **Impact** H · **Class** blindspot.
 - **Prerequisites.** SP-04 (e) to fix 𝓕; trap T-24.
@@ -1713,7 +1713,7 @@ Each item carries one of the ten classes from 00.
   - the r_k/r_{k+1} remark in [Er80] is Szemerédi's;
   - Er76g is the earliest request for an asymptotic (90 E2);
   - the Er80 off-by-one convention (X_codex §4 item 12);
-  - "James Leng" for the forum account jleng01 is plausible but unverified (X_codex X8).
+  - "[name]" for the forum account jleng01 is plausible but unverified (X_codex X8; inferred name redacted 2026-11-30).
 - **T-24 [error]** A Hardy field is not an o-minimal structure. H5 (SP-56) needs its class fixed first.
 - **T-25 [error]** Logic strength. Over RCA₀, the finite and density forms of Szemerédi are equivalent (V_meaning-logic E-12). Keep the finite statement and the density statement apart when quoting proof-theoretic facts.
 - **T-26 [hole]** Finite data without witnesses or certificates:

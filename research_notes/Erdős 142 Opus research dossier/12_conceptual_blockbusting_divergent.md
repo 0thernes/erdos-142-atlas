@@ -111,7 +111,7 @@ Each block below is labelled with its Adams category. All moves are my own; the 
 |---|---|---|---|---|
 | B1 | "Density increment is the only route" (intellectual: one strategy) | Every quantitative upper bound from Roth to Raghavan 2026 is increment-based (KM, BS, Raghavan, cited above) | Prove Behrend-shape in a model where a non-increment method works (the polynomial method in the "diagonal" groups Z_p^n with ln p ≍ n); then try entropy, tensor, protocol and SDP routes | I-08, I-20, I-21, I-22, I-23 |
 | B2 | "Spheres are the only good constructions" (perceptual: stereotyping) | 78 years without a constant improvement (1946 to 2024) | Already broken by EHPS. Next, optimize the low-dimensional building block numerically; general windows; non-quadratic convexity moduli; degeneration certificates | I-06, I-44, I-45, I-22 |
-| B3 | "An asymptotic formula must exist and be closed-form" (intellectual/emotional: intolerance of ambiguity) | Leng's forum question; the Lean `answer := sorry` loophole | Precision ladder; aim for a *variational* formula (a geometric "capacity") rather than a closed form; seriously entertain non-existence | I-01, I-02, I-03, I-06 |
+| B3 | "An asymptotic formula must exist and be closed-form" (intellectual/emotional: intolerance of ambiguity) | the question of the forum user jleng01 (inferred name redacted 2026-11-30); the Lean `answer := sorry` loophole | Precision ladder; aim for a *variational* formula (a geometric "capacity") rather than a closed form; seriously entertain non-existence | I-01, I-02, I-03, I-06 |
 | B4 | "Do k=3 first" (cultural: tradition) | The literature is overwhelmingly about fixed small k | For k/ln N → ∞ the first-order asymptotic r_k ~ N is trivial; the square-root scale is almost exact; the threshold k_{1/2}(N) is a clean new question | I-36, I-37, I-38, I-40 |
 | B5 | "Integers behave like F_3^n" (perceptual: wrong model) | F_3^n has power savings, but [N] cannot (Behrend) | The right finite model is Z_p^n with ln p ≍ n. There the problem is *provably* of Behrend shape, and optimized constructions reproduce Behrend's and EHPS's integer constants exactly | I-08, I-09, I-10 |
 | B6 | "Computation is useless for asymptotics" (cultural) | At accessible N, √L varies by about 0.17 | Computation cannot *tell asymptotic forms apart*, but it is decisive for *finite certificates inside* asymptotic constructions (EHPS's 2D block, FunSearch's admissible sets, Hametner–Solymosi's certificates) | I-06, I-17, I-22, I-50 |
@@ -495,7 +495,7 @@ Grounding sources for the catalogue are cited inline in Q1 to Q5. No new sources
 ### Inferences
 Each entry gives: **Idea**. *Block / method.* Grounding. *Status.* *Plausibility.* **Test / falsifier.**
 
-**I-01. Does an asymptotic exist at all? (Leng's question)**
+**I-01. Does an asymptotic exist at all? (the question of the forum user jleng01; inferred name redacted 2026-11-30)**
 - *Block:* perceptual/intellectual (assumes regular variation). *Method:* inversion.
 - *Grounding:* forum comment of 09 Aug 2026; subadditivity and the product construction (Q5).
 - *Status:* posed and unanswered; framing novel as far as I can tell. *Plausibility:* medium that the strict r_3 ~ G(N) version is unreachable; low that non-existence can be proved.
@@ -811,7 +811,7 @@ Each entry gives: **Idea**. *Block / method.* Grounding. *Status.* *Plausibility
   Most likely the survey writes 2√log(24/7) with natural log, ≈ 2.220. The ≈ 2.218 versus 2.2200 difference is either rounding or rendering. [UNVERIFIED; the survey was not opened]
 - **Quasipolynomial corners exponent:** 1/178 (a corollary in arXiv 2504.07006) against 1/1200 (as cited by a later paper, per search summary).
 - **Cap-set capacity baseline before FunSearch:** 2.2180 (X-evolve paper) against about 2.217 (Edel 2002, on a FunSearch talk slide). These are probably different historical baselines, not a real conflict.
-- **Reaction lists:** the task brief names four "Looks difficult" reactors (Tao, Sawhney, Bloom, Leng). The live page lists nine, and two users marked both "Looks difficult" and "Looks tractable".
+- **Reaction lists:** the task brief names four "Looks difficult" reactors (Tao, Sawhney, Bloom, [name] for the forum user jleng01; inferred name redacted 2026-11-30). The live page lists nine, and two users marked both "Looks difficult" and "Looks tractable".
 - **Prize amounts:** $1000 [Er97c], $10000 [Er81] and $5000 for the weaker #3. The site itself calls the $1000 odd.
 - **Lean naming:** the variant called `lower` states an upper bound (o(N/log N)), and the main theorem includes the degenerate k ≤ 2.
 - **"Uncanny valley" in the task brief:** the brief places the valley between L^(1/9) and L^(1/2). Since March 2026 the upper end is L^(1/6)/ln L (Raghavan, preprint).

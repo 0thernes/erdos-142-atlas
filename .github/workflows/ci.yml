@@ -33,6 +33,8 @@ jobs:
           python-version: "3.12"
       - name: Generate tables
         run: python scripts/gen_tables.py
+      - name: Register fixed point
+        run: git diff --exit-code -- FINDINGS.tsv BOUND_ZOO.csv ZONES.csv PORTALS.csv
       - name: Run lab
         run: python lab/analysis.py
       - name: Rebuild the claim graph from the generated registers

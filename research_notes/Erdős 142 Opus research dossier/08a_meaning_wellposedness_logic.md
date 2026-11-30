@@ -342,7 +342,7 @@ A theorem that *no Hardy-field function* is asymptotic to r_k would be a genuine
 
 ### Cited Findings
 - [PROVEN] **Mathlib:** subadditivity `rothNumberNat_add_le` plus the Fekete remark; translation invariance `addRothNumber_Ico`; monotonicity (`rothNumberNat : ℕ →o ℕ` is a bundled monotone map); product lemma `le_mulRothNumber_product`, additively `le_addRothNumber_product` — [Defs.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Combinatorics/Additive/AP/Three/Defs.lean).
-- [PROVEN] **The forum question** on erdosproblems (09 Aug 2026), by jleng01, presumably James Leng, a Leng–Sah–Sawhney author: "Is there a good reason why we should expect an asymptotic at all…?" The full comment adds "and not merely one on a subsequence of N's". It is the only comment, and posting is now suspended — [forum/discuss/142](https://www.erdosproblems.com/forum/discuss/142).
+- [PROVEN] **The forum question** on erdosproblems (09 Aug 2026), by jleng01, presumably a named researcher (inference unverified; inferred name redacted 2026-11-30): "Is there a good reason why we should expect an asymptotic at all…?" The full comment adds "and not merely one on a subsequence of N's". It is the only comment, and posting is now suspended — [forum/discuss/142](https://www.erdosproblems.com/forum/discuss/142).
 - [PROVEN] **OEIS:** A003002(n) equals the k with A065825(k) ≤ n < A065825(k+1) — [A003002](https://oeis.org/A003002). So r_3 is the counting function of the "record positions" sequence A065825.
 
 ### Inferences

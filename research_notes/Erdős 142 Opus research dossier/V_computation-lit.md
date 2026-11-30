@@ -6,7 +6,7 @@ Prepared on 2026-11-29 (local time; several servers already showed 2026-11-30 UT
 
 **Method.** Each row was checked against primary pages fetched live: arXiv abstract and HTML pages, OEIS entries, b-files and revision histories, J. Wroblewski's record site (BEST.TXT, DATABASE.TXT, news page), EJC, Nature, Discrete Analysis, Leaps in Bounds, erdosproblems.com, GitHub raw files and API, the Zenodo API and Crossref. Firecrawl had run out of credits, so fetches used curl, WebFetch and WebSearch.
 
-All numerical "own checks" in the notes were re-run independently with Python 3.12. The scripts are in `E:\Temp\claude\0172d9c51aac2f3f\70dfd4ed-4e1f-4327-9287-24c0f417adf2\scratchpad\vfscripts\` (`apcheck.py`, `wrcheck.py`, `misc_checks.py`, `cyc.py`, `kapcheck.py`, `arxmeta.py`), and the downloaded pages are in `...\scratchpad\vf\`.
+All numerical "own checks" in the notes were re-run independently with Python 3.12. The scripts are in `<session scratchpad>/vfscripts/` (`apcheck.py`, `wrcheck.py`, `misc_checks.py`, `cyc.py`, `kapcheck.py`, `arxmeta.py`), and the downloaded pages are in `<session scratchpad>/vf/`.
 
 Quotes are kept to at most 15 words. Numbers and labels are quoted as data.
 

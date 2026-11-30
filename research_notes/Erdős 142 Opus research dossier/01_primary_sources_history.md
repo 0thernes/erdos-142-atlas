@@ -128,7 +128,7 @@ What Zach Hunter contributed is not documented anywhere I could find.
 
 **Forum.**
 - The only comment is by **jleng01**, at 20:35 on 09 Aug 2026 (post 8408), with one thumbs-up. It asks whether there is good reason to expect an asymptotic formula at all, as opposed to one that holds only along a subsequence of N. The thread now says posting is suspended. [PROVEN, P] — [forum/discuss/142](https://www.erdosproblems.com/forum/discuss/142)
-- jleng01 is presumably James Leng, co-author of [LSS24]. [UNVERIFIED]
+- jleng01 is presumably a named researcher (inference unverified; inferred name redacted 2026-11-30). [UNVERIFIED]
 - Proof-claims thread: none submitted. [PROVEN, P] — [proof claims](https://www.erdosproblems.com/forum/thread/142/proof-claims)
 - Reaction counts:
   - Likes 11.

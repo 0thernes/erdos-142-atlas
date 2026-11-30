@@ -1,0 +1,5 @@
+all k=3..5, N=1..16: 3667 maximizer/window combinations, two extensions each
+k=3 N=16 max_red=8 optimal_red_sets=14 least_best_blue=5 two_color_max_union=14
+k=4 N=16 max_red=10 optimal_red_sets=45 least_best_blue=5 two_color_max_union=16
+k=5 N=16 max_red=13 optimal_red_sets=4 least_best_blue=3 two_color_max_union=16
+balanced maxima (#24, #6), N=1..9: [(0, 0), (1, 1), (1, 1), (2, 2), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4)]; first difference N=6

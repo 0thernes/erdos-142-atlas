@@ -28,7 +28,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [FINDINGS.tsv](FINDINGS.tsv) | live | findings, ten classes, evidence, next, status, label |
 | [BOUND_ZOO.csv](BOUND_ZOO.csv) | live | bounds, 1953–2026, with source and proof status |
 | `ZONES.csv` | 80 | 20 zones × 4 lenses |
-| `PORTALS.csv` | 60 | adjacent domains, distance, risk |
+| `PORTALS.csv` | 88 | adjacent domains, distance, risk |
 | `CROSS_MODEL.md` | — | sibling dossiers, dedupe status, state-space identity |
 | `HYPOTHESES.md` | — | T1–T5, O-C1, D1/D2, E1, S1, N1/N2 |
 | `PROGRAMS.md` | 15 | programs, first experiments, VOI |

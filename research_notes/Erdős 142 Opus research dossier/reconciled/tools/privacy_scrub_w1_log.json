@@ -1,0 +1,1226 @@
+{
+ "banner": "AI-assisted working document, not peer-reviewed.",
+ "author": "Prepared for the user by claude-opus-5-5 (finalize pass, privacy scrubber), 2026-11-30 PT.",
+ "date_pt": "2026-11-30",
+ "script": "research_notes/Erdős 142 Opus research dossier/reconciled/tools/privacy_scrub_w1.py",
+ "script_sha256": "0f7587a9c6a2dada86153693e5ae6d84327b6b954621d01065637b7a6f13f399",
+ "mode": "apply",
+ "rules": {
+  "task_A": 23,
+  "task_B": 35
+ },
+ "replacements": {
+  "task_A": 23,
+  "task_B": 35
+ },
+ "lines_changed": 53,
+ "files_changed": 27,
+ "files": [
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/00_user_playbook_standards.md",
+   "line_count": 282,
+   "sha256_before": "aa8779dc5e71a118271191545987e9c287f0783dd845eb5ca834c43dbd161040",
+   "sha256_after": "e7de9f82d4813fe754754b125ae437cb1ab6681eb3403519e9db3ef2d2413d48",
+   "changed_lines": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    19
+   ],
+   "rules_applied": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 6,
+   "replacements_task_B": 0
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/01_primary_sources_history.md",
+   "line_count": 499,
+   "sha256_before": "7d0e59e5592732e1b653ed2331f27fa1d3ad5654226db378c82e4d3e18a4f326",
+   "sha256_after": "373f59c7f0fb8abc08b45eda92abd3b49c011dc4f333a79f6a78d8b846a01224",
+   "changed_lines": [
+    131
+   ],
+   "rules_applied": [
+    "B01"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 1
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/04_k_ge4_bounds_and_ratio_question.md",
+   "line_count": 307,
+   "sha256_before": "240fc19ea26ae7c1c1bb5b98ffca96865ab12883d77a7ee98eaa4ad67b001cf6",
+   "sha256_after": "8bcceb6c6807aa8da445ebdb34d504f321bcf418a5d6b4ef00c6c581caf21963",
+   "changed_lines": [
+    203,
+    289
+   ],
+   "rules_applied": [
+    "B02",
+    "B03"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 2
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/05_exact_values_and_computation_literature.md",
+   "line_count": 248,
+   "sha256_before": "f42b7565b33b4bc188492a5a5c97b2e2fc7333e30590a5c161380a8797913ea0",
+   "sha256_after": "67f2c112f8415c8e2aba751f5784c8fc35dff1ca08a762052c11e081f9d73ec1",
+   "changed_lines": [
+    3
+   ],
+   "rules_applied": [
+    "A07"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 1,
+   "replacements_task_B": 0
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/08a_meaning_wellposedness_logic.md",
+   "line_count": 482,
+   "sha256_before": "43813591d485cc7b8bc5f0b52be8cac3905b3312e23d58fe990fae7efc062644",
+   "sha256_after": "7209df3aedceed114203cd408b98bd71c8001ad03aa79342f8815dabef67c922",
+   "changed_lines": [
+    345
+   ],
+   "rules_applied": [
+    "B04"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 1
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/09_structure_counting_inverse_opposite_variants.md",
+   "line_count": 520,
+   "sha256_before": "8502a282b5468a04f92b0bc9dd0c8aa6dc46d762bb5a075f7e51aafb96c44317",
+   "sha256_after": "664231fbccc894ef66c71b4cd9dded2f7f51501b195b16ef98e698609503fd8f",
+   "changed_lines": [
+    7
+   ],
+   "rules_applied": [
+    "A08"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 1,
+   "replacements_task_B": 0
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/10_formalization_ai_and_database.md",
+   "line_count": 907,
+   "sha256_before": "e5699a7e15bf2a0f02bb1be7fd931e3460ec9df413a108a4c077c227b22c2067",
+   "sha256_after": "8f726b2486a7dcfe681501b8057aba04c99c3ff09d2bc1611fbcdba5f3b21c3a",
+   "changed_lines": [
+    720
+   ],
+   "rules_applied": [
+    "B05"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 1
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/12_conceptual_blockbusting_divergent.md",
+   "line_count": 851,
+   "sha256_before": "7c04aba4362cfe621f88eba8877732e647e0e92f736f23aae5e1c80bb8c304da",
+   "sha256_after": "c2d43d167923e01664072153db00365bcedccf4e53e965b68ab2905fedca0350",
+   "changed_lines": [
+    114,
+    498,
+    814
+   ],
+   "rules_applied": [
+    "B06",
+    "B07",
+    "B08"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 3
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/13_adversarial_critique_errors_inconsistencies.md",
+   "line_count": 417,
+   "sha256_before": "f8783b6f54069446b39b68f487075a1d709c98b6fa7606d809807b19a56a5048",
+   "sha256_after": "cfd02df63d04d2a461fb428f98dfe044d971ae68ce12fddc02da6791eac096ee",
+   "changed_lines": [
+    394
+   ],
+   "rules_applied": [
+    "B09"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 1
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/14_openai_2026_quasipolynomial_preprint.md",
+   "line_count": 412,
+   "sha256_before": "90aa263e03c5bd847311eb084518e46ff6d1b61e2bac8911c5111c498af88ddf",
+   "sha256_after": "4e2357a5d7ef3449cd80788d8190ed96328ef35c312efe03ccf0904c1714da3e",
+   "changed_lines": [
+    214,
+    231
+   ],
+   "rules_applied": [
+    "B10",
+    "B11"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 2
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/22_asymptotic_existence_regular_variation.md",
+   "line_count": 504,
+   "sha256_before": "6aa7fa65b5eb750bbb90318b5075977d526c1efbbdfb540e12d98dd5feb7cd26",
+   "sha256_after": "a625a23e8a4864920a0002e92ae1cd828aab60315340822cc066b45167ba62a9",
+   "changed_lines": [
+    392
+   ],
+   "rules_applied": [
+    "B12"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 1
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/24_construction_frontier_compute.md",
+   "line_count": 455,
+   "sha256_before": "a4d23592a2eacaa1fefbe37fd0830856876be962e8bc428a48c2f17462e0aaa5",
+   "sha256_after": "fdeb9c631e35397bfaf130b8e3116349f79e469c76d0db2d834dfa8990ee16af",
+   "changed_lines": [
+    10
+   ],
+   "rules_applied": [
+    "A09"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 1,
+   "replacements_task_B": 0
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/90_completeness_critique.md",
+   "line_count": 757,
+   "sha256_before": "9bbca38eaebbdfc28799bd21e05fe450e0a9a4136bec4a2b2781e666bf0d93bb",
+   "sha256_after": "9da0b4280d133981fc948141ce15f383ff7bdd2337824b0dbaff040123cc8ebb",
+   "changed_lines": [
+    651
+   ],
+   "rules_applied": [
+    "B13"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 1
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/91_subproblems_attack_plans.md",
+   "line_count": 1745,
+   "sha256_before": "77bd3deb843ad52a5946db06406fd23b8d96c46645d71ba607e2e3c62af8cc17",
+   "sha256_after": "e2f3ca29d86d4781618edc1acce3ac497b15cb82da3b95bab5a1763126a27c15",
+   "changed_lines": [
+    595,
+    1415,
+    1716
+   ],
+   "rules_applied": [
+    "B14",
+    "B15",
+    "B16"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 3
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/V_beliefs-games.md",
+   "line_count": 208,
+   "sha256_before": "572610d56c9c523bbf77629404cc872822a09b37516cdaac632c50ceeb9556cf",
+   "sha256_after": "ce8aa473a5fc39429c4d7aadac7d1a717ae2875536577f537b1ce9d38af496dd",
+   "changed_lines": [
+    4
+   ],
+   "rules_applied": [
+    "A10"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 1,
+   "replacements_task_B": 0
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/V_blockbusting.md",
+   "line_count": 225,
+   "sha256_before": "b058da23dc14b9b572944e1eee667bf45a1c053341cb88930588e61fbd38f282",
+   "sha256_after": "55ff8bf8c4bff0c0970012a106b7c773d124626fc7377773ac7876e2ca896d44",
+   "changed_lines": [
+    7,
+    39,
+    131,
+    164
+   ],
+   "rules_applied": [
+    "A11",
+    "B17",
+    "B18",
+    "B19"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 1,
+   "replacements_task_B": 3
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/V_computation-lit.md",
+   "line_count": 84,
+   "sha256_before": "81c6200f41e8203c39064902619d54308c6de7c9607c299c3400302f4c17e6f1",
+   "sha256_after": "4ad923bf55062b2d2938c3644dc35db9420276d405f8ba8d831c134cc028f37e",
+   "changed_lines": [
+    9
+   ],
+   "rules_applied": [
+    "A12",
+    "A13"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 2,
+   "replacements_task_B": 0
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/V_computation.md",
+   "line_count": 162,
+   "sha256_before": "d22904dbadc36b1e6d67a4d9ff025dcd8e236c980ac9f6071eb4c2f45f63f663",
+   "sha256_after": "77fce7eeb6899339f37b83a6d8158ccb03adb8a0782d7cc2e6f4f88d56269b7f",
+   "changed_lines": [
+    155
+   ],
+   "rules_applied": [
+    "A14"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 1,
+   "replacements_task_B": 0
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/V_critique.md",
+   "line_count": 89,
+   "sha256_before": "814cf527f58249625cce29d5f40367c0c2b917c600222b63d2fcc9ce3d9aede5",
+   "sha256_after": "8cfe45347b1c3088dab1ae8a5447fb68f55065daa1ec8e942c0688eb8a6dd167",
+   "changed_lines": [
+    28,
+    68,
+    88
+   ],
+   "rules_applied": [
+    "B20",
+    "B21",
+    "A15"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 1,
+   "replacements_task_B": 2
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/V_extra-construction-frontier-compute.md",
+   "line_count": 117,
+   "sha256_before": "d715469b220594a9011fdc0068a2004b13eb8fac02c5b23e492a1017f6631d26",
+   "sha256_after": "09f22ca5507f01ddbdaa5aec8187b5ffa2e8912989eddc00401165c45041d680",
+   "changed_lines": [
+    11
+   ],
+   "rules_applied": [
+    "A16"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 1,
+   "replacements_task_B": 0
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/V_extra-ratio-question-and-erdos-sources.md",
+   "line_count": 107,
+   "sha256_before": "cec1fa8b574bc35e9716fcb63ba480661d18364b48c8a400874d6af837d3c975",
+   "sha256_after": "a363b4baf94b803e3e9353c1a9110280d3971dc3186750bec0828f4b1e3e8b46",
+   "changed_lines": [
+    19
+   ],
+   "rules_applied": [
+    "A17"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 1,
+   "replacements_task_B": 0
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/V_formal-ai.md",
+   "line_count": 143,
+   "sha256_before": "37cfea05b34375d64fcdf843f26c439005c2c6b3dd6a29fa1b126e72cf2cd2c2",
+   "sha256_after": "267225203a6bf243175ec1d8b66a89c9f69cf8457d077e11653a3de8c642856e",
+   "changed_lines": [
+    97
+   ],
+   "rules_applied": [
+    "B22"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 1
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/V_openai-2026-preprint.md",
+   "line_count": 266,
+   "sha256_before": "006754aa91b4774c38cbebf5d648acb4eeb2db4579e88035d39fc6fbeb0458d5",
+   "sha256_after": "6509acecf128f57975694fd88e65ccfe9e6f77e25bb64d6bf68b519db6770ab8",
+   "changed_lines": [
+    109,
+    110,
+    215
+   ],
+   "rules_applied": [
+    "B23",
+    "B24",
+    "B25",
+    "B26"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 4
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/V_sources.md",
+   "line_count": 102,
+   "sha256_before": "ceebbe99efad67b33e8db0f1de0235d4fcaea2e544edb97b60394c628e1d9402",
+   "sha256_after": "b939b984fa872c79d40a084d3b6f9a8f7406ecb08071e42e0d7b790e9d8cac06",
+   "changed_lines": [
+    101
+   ],
+   "rules_applied": [
+    "B27"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 0,
+   "replacements_task_B": 1
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/V_structure-variants.md",
+   "line_count": 125,
+   "sha256_before": "8abd8c44c5db272e9f8f1c9499bc1f18d3130168a8decd83afd8e4dc8a291739",
+   "sha256_after": "716759d264a0e841bb61e63126e6b762974b706eac6e8cac6cee5afd0f8940e2",
+   "changed_lines": [
+    13
+   ],
+   "rules_applied": [
+    "A18"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 1,
+   "replacements_task_B": 0
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/X_codex_astra_top_level.md",
+   "line_count": 669,
+   "sha256_before": "7d195aa1405925a5d27fb80d89de40b6af18879ac9d53d68cadd8e57665a8626",
+   "sha256_after": "8a15f6445c8672155e982e1a38ba8f08c4026c10bf7fa9376a9c3761531f5bcf",
+   "changed_lines": [
+    183,
+    532,
+    580,
+    668
+   ],
+   "rules_applied": [
+    "B28",
+    "B29",
+    "B30",
+    "B31",
+    "B32",
+    "A19",
+    "A20"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 2,
+   "replacements_task_B": 5
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/X_other_opus_dossier.md",
+   "line_count": 1026,
+   "sha256_before": "b63d74f7ea19af58609349ff656893ca8f6f6a80592e741709f152cef3f3b33f",
+   "sha256_after": "22c241f3fd45c26872c8ed868cd9f4370f7c28ab69be67c718e79d71ce9f7979",
+   "changed_lines": [
+    4,
+    11,
+    167,
+    203,
+    554,
+    833
+   ],
+   "rules_applied": [
+    "A21",
+    "A22",
+    "B33",
+    "B34",
+    "A23",
+    "B35"
+   ],
+   "rules_already_applied": [],
+   "replacements_task_A": 3,
+   "replacements_task_B": 3
+  }
+ ],
+ "left_unchanged": [
+  {
+   "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+   "sha256": "c4cdd041a9722411ac1cd0556d7b369db00856bc098488f748c138f0138ceb55",
+   "manifest": "erdos142-opus-computation/cross_model_audit/MANIFEST.sha256",
+   "manifest_sha256": "c4cdd041a9722411ac1cd0556d7b369db00856bc098488f748c138f0138ceb55",
+   "matches": true
+  },
+  {
+   "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+   "sha256": "dfeef2471c390a525d54da1fb20951989f4ce2fdf0733640d0c2861e7ccb2710",
+   "manifest": "erdos142-opus-computation/cross_model_audit/verify_rerun/V_MANIFEST.sha256",
+   "manifest_sha256": "dfeef2471c390a525d54da1fb20951989f4ce2fdf0733640d0c2861e7ccb2710",
+   "matches": true
+  },
+  {
+   "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+   "sha256": "55970c95d83075cd6dd94fb55c8a319e66ea4dd60588d918d822091cdd7f0fe9",
+   "manifest": "erdos142-opus-computation/cross_model_audit/verify_rerun/V_MANIFEST.sha256",
+   "manifest_sha256": "55970c95d83075cd6dd94fb55c8a319e66ea4dd60588d918d822091cdd7f0fe9",
+   "matches": true
+  }
+ ],
+ "scan_after_apply": {
+  "text_files_scanned": 466,
+  "decode_errors": [],
+  "counts": {
+   "inferred_identity_surname": {
+    "citation of the LSS paper (author list)": 161,
+    "citation of the mathematician's published work": 19,
+    "citation of the mathematician's published work (no forum context)": 5
+   },
+   "user_profile_path": {
+    "false positive: public university URL (third party)": 13,
+    "REVIEW: elided user-profile path, no user name": 1
+   },
+   "os_user_name": {
+    "false positive: third-party GitHub handle in citation URLs": 17,
+    "false positive: third-party given name (an arXiv author)": 4,
+    "false positive: third-party surname (a mathematician)": 5
+   },
+   "inferred_identity_first_name": {
+    "false positive: author of Conceptual Blockbusting": 1
+   },
+   "email_address": {
+    "false positive: third-party public address quoted from a published survey": 1
+   },
+   "drive_letter_path": {
+    "expected: raw evidence log, left unchanged": 9
+   },
+   "workspace_folder_name": {
+    "expected: raw evidence log, left unchanged": 18
+   }
+  },
+  "hits": [
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/02_k3_upper_bounds.md",
+    "line": 52,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/04_k_ge4_bounds_and_ratio_question.md",
+    "line": 40,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/04_k_ge4_bounds_and_ratio_question.md",
+    "line": 106,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/04_k_ge4_bounds_and_ratio_question.md",
+    "line": 109,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/04_k_ge4_bounds_and_ratio_question.md",
+    "line": 114,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/06_analogues_comparative_landscape.md",
+    "line": 45,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/06_analogues_comparative_landscape.md",
+    "line": 241,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/09_structure_counting_inverse_opposite_variants.md",
+    "line": 75,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/09_structure_counting_inverse_opposite_variants.md",
+    "line": 79,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/09_structure_counting_inverse_opposite_variants.md",
+    "line": 280,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/12_conceptual_blockbusting_divergent.md",
+    "line": 3,
+    "category": "inferred_identity_first_name",
+    "class": "false positive: author of Conceptual Blockbusting"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/12_conceptual_blockbusting_divergent.md",
+    "line": 93,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/14_openai_2026_quasipolynomial_preprint.md",
+    "line": 275,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/21_frontier_scan_2026.md",
+    "line": 91,
+    "category": "os_user_name",
+    "class": "false positive: third-party given name (an arXiv author)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/21_frontier_scan_2026.md",
+    "line": 91,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/21_frontier_scan_2026.md",
+    "line": 444,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/21_frontier_scan_2026.md",
+    "line": 444,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/24_construction_frontier_compute.md",
+    "line": 148,
+    "category": "os_user_name",
+    "class": "false positive: third-party surname (a mathematician)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/24_construction_frontier_compute.md",
+    "line": 187,
+    "category": "os_user_name",
+    "class": "false positive: third-party surname (a mathematician)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md",
+    "line": 225,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md",
+    "line": 248,
+    "category": "os_user_name",
+    "class": "false positive: third-party given name (an arXiv author)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md",
+    "line": 449,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md",
+    "line": 506,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md",
+    "line": 1590,
+    "category": "os_user_name",
+    "class": "false positive: third-party surname (a mathematician)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md",
+    "line": 1669,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 11,
+    "category": "os_user_name",
+    "class": "false positive: third-party given name (an arXiv author)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 29,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 46,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 139,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 157,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 214,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 272,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 926,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 1327,
+    "category": "os_user_name",
+    "class": "false positive: third-party surname (a mathematician)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 1422,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work (no forum context)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 1422,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+    "line": 1621,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/AC_claims.csv",
+    "line": 5,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/AC_claims.csv",
+    "line": 80,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/FA_claims.csv",
+    "line": 141,
+    "category": "os_user_name",
+    "class": "false positive: third-party given name (an arXiv author)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/KR_claims.csv",
+    "line": 10,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/KR_claims.csv",
+    "line": 149,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work (no forum context)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/KR_claims.csv",
+    "line": 149,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/LO_claims.csv",
+    "line": 60,
+    "category": "os_user_name",
+    "class": "false positive: third-party surname (a mathematician)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/LO_claims.csv",
+    "line": 129,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/merge_decisions.csv",
+    "line": 161,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work (no forum context)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/tools/merge_claims.py",
+    "line": 675,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work (no forum context)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/UP_claims.csv",
+    "line": 5,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/UP_claims.csv",
+    "line": 6,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/UP_claims.csv",
+    "line": 23,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/UP_claims.csv",
+    "line": 144,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/UP_claims.csv",
+    "line": 144,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/reconciled/UP_claims.csv",
+    "line": 158,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/V_analogues.md",
+    "line": 20,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/V_analogues.md",
+    "line": 66,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/V_analogues.md",
+    "line": 66,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/V_extra-frontier-scan-2026.md",
+    "line": 57,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/V_k3-upper.md",
+    "line": 26,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/V_k3-upper.md",
+    "line": 26,
+    "category": "user_profile_path",
+    "class": "false positive: public university URL (third party)"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/V_k4plus.md",
+    "line": 32,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/V_k4plus.md",
+    "line": 32,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/V_meaning-logic.md",
+    "line": 64,
+    "category": "user_profile_path",
+    "class": "REVIEW: elided user-profile path, no user name"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/V_structure-variants.md",
+    "line": 33,
+    "category": "email_address",
+    "class": "false positive: third-party public address quoted from a published survey"
+   },
+   {
+    "file": "research_notes/Erdős 142 Opus research dossier/X_codex_astra_top_level.md",
+    "line": 199,
+    "category": "inferred_identity_surname",
+    "class": "citation of the mathematician's published work (no forum context)"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+    "line": 2,
+    "category": "drive_letter_path",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+    "line": 2,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+    "line": 2,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+    "line": 4,
+    "category": "drive_letter_path",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+    "line": 4,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+    "line": 4,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+    "line": 6,
+    "category": "drive_letter_path",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+    "line": 6,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+    "line": 6,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+    "line": 2,
+    "category": "drive_letter_path",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+    "line": 2,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+    "line": 2,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+    "line": 4,
+    "category": "drive_letter_path",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+    "line": 4,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+    "line": 4,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+    "line": 6,
+    "category": "drive_letter_path",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+    "line": 6,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+    "line": 6,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+    "line": 2,
+    "category": "drive_letter_path",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+    "line": 2,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+    "line": 2,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+    "line": 4,
+    "category": "drive_letter_path",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+    "line": 4,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+    "line": 4,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+    "line": 6,
+    "category": "drive_letter_path",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+    "line": 6,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+    "line": 6,
+    "category": "workspace_folder_name",
+    "class": "expected: raw evidence log, left unchanged"
+   },
+   {
+    "file": "reports/Erdős 142 Opus research dossier.md",
+    "line": 194,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   },
+   {
+    "file": "reports/Erdős 142 Opus research dossier.md",
+    "line": 1178,
+    "category": "os_user_name",
+    "class": "false positive: third-party GitHub handle in citation URLs"
+   }
+  ],
+  "binary_files": [
+   {
+    "file": "erdos142-opus-computation/plateau_d19/out/run1/h_D12_p56_q177.u16le.gz",
+    "drive_letter_strings": 0,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 0,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/plateau_d19/out/run1/h_D13_p6_q19.u8.gz",
+    "drive_letter_strings": 0,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 0,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/plateau_d19/out/run1/h_D19_p8_q27.u8.gz",
+    "drive_letter_strings": 0,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 0,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/plateau_d19/out/run2/h_D12_p56_q177.u16le.gz",
+    "drive_letter_strings": 0,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 0,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/plateau_d19/out/run2/h_D13_p6_q19.u8.gz",
+    "drive_letter_strings": 0,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 0,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/plateau_d19/out/run2/h_D19_p8_q27.u8.gz",
+    "drive_letter_strings": 0,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 0,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/rk_exact.exe",
+    "drive_letter_strings": 4,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 4,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/src/rk_exact.exe",
+    "drive_letter_strings": 4,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 4,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/verify_rerun/src/__pycache__/constructions.cpython-312.pyc",
+    "drive_letter_strings": 1,
+    "with_project_root": 1,
+    "compiler_toolchain_build_paths": 0,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/verify_rerun/src/brute_indep.exe",
+    "drive_letter_strings": 4,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 4,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/verify_rerun/src/rk_exact_noWa.exe",
+    "drive_letter_strings": 4,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 4,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/verify_rerun/src/rk_exact_o2.exe",
+    "drive_letter_strings": 6,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 6,
+    "other": 0,
+    "os_user_name": 0
+   },
+   {
+    "file": "erdos142-opus-computation/verify_rerun/src/rk_exact_v.exe",
+    "drive_letter_strings": 4,
+    "with_project_root": 0,
+    "compiler_toolchain_build_paths": 4,
+    "other": 0,
+    "os_user_name": 0
+   }
+  ],
+  "raw_logs": [
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+    "sha256": "c4cdd041a9722411ac1cd0556d7b369db00856bc098488f748c138f0138ceb55",
+    "manifest": "erdos142-opus-computation/cross_model_audit/MANIFEST.sha256",
+    "manifest_sha256": "c4cdd041a9722411ac1cd0556d7b369db00856bc098488f748c138f0138ceb55",
+    "matches": true
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+    "sha256": "dfeef2471c390a525d54da1fb20951989f4ce2fdf0733640d0c2861e7ccb2710",
+    "manifest": "erdos142-opus-computation/cross_model_audit/verify_rerun/V_MANIFEST.sha256",
+    "manifest_sha256": "dfeef2471c390a525d54da1fb20951989f4ce2fdf0733640d0c2861e7ccb2710",
+    "matches": true
+   },
+   {
+    "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+    "sha256": "55970c95d83075cd6dd94fb55c8a319e66ea4dd60588d918d822091cdd7f0fe9",
+    "manifest": "erdos142-opus-computation/cross_model_audit/verify_rerun/V_MANIFEST.sha256",
+    "manifest_sha256": "55970c95d83075cd6dd94fb55c8a319e66ea4dd60588d918d822091cdd7f0fe9",
+    "matches": true
+   }
+  ]
+ }
+}

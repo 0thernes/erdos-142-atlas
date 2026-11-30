@@ -4,7 +4,7 @@
 >
 > Tags: **[PROVEN]** (with citation) · **[PROVEN-comp]** (exhaustive computer search: published data, or my own enumeration with method stated) · **[CONSENSUS]** · **[HEURISTIC]** · **[SPECULATION]** · **[UNVERIFIED]**. "Derived here" = an elementary argument written out in this note that I did not find in the literature; it is checkable but has not been refereed.
 >
-> Own computations: Python 3.12 scripts in the session scratchpad `E:\Temp\claude\0172d9c51aac2f3f\70dfd4ed-4e1f-4327-9287-24c0f417adf2\scratchpad\comp\` (maxsets.py, maxsets2.py, zn.py, zn_brute.py, ce_ratio.py, plateaus.py). They are NOT in the project folder (I write only this file). All numbers needed are reproduced below. Where they overlap OEIS, they agree with OEIS exactly.
+> Own computations: Python 3.12 scripts in the session scratchpad `<session scratchpad>/comp/` (maxsets.py, maxsets2.py, zn.py, zn_brute.py, ce_ratio.py, plateaus.py). They are NOT in the project folder (I write only this file). All numbers needed are reproduced below. Where they overlap OEIS, they agree with OEIS exactly.
 >
 > Cross-links: (02) k=3 upper bounds; (03) constructions; (04) k≥4; (05) exact values/computation; (06) analogues; (08a) meaning of "asymptotic formula"; (08b) beliefs; (10) formalization; (12) blockbusting; (13) critique.
 >

@@ -211,7 +211,7 @@ None of ε_k, c_k, C_k is explicit. ε_k = 1/A_k, where A_k comes from a composi
 ### Takeaway
 - **Lean status.** The reciprocal-sum statement is treated as formally proved: erdosproblems.com/3 links the Lean as a formalised proof of the original conjecture, Formal Conjectures marks it solved, and the community database lists it "open (Lean)".
 - **Paper status.** The quantitative 198-page paper is unrefereed. No human expert has published a check of it, and no errata, disputes of correctness, journal submission or human expositions have appeared.
-- **Expert verdicts.** The few on record (Bloom; a forum user `jleng01`, whom Bloom addresses as "James") describe it as a synthesis of existing techniques and suggest looking for a simpler proof.
+- **Expert verdicts.** The few on record (Bloom; a forum user `jleng01`, whom Bloom addresses by a first name; name redacted 2026-11-30) describe it as a synthesis of existing techniques and suggest looking for a simpler proof.
 
 ### Cited Findings
 - **erdosproblems.com/3.** Last edited 16 Oct 2026; tool cache from 21 Nov — [erdosproblems.com/3](https://www.erdosproblems.com/3). [PROVEN]
@@ -228,7 +228,7 @@ None of ε_k, c_k, C_k is explicit. ε_k = 1/A_k, where A_k comes from a composi
   - `MalekZ` (8 Oct) found overloaded notation and much back-tracking after about an hour of reading. He mislabels it the "157'th" paper.
   - `jleng01` (9 Oct) dismissed the ~200 pages as mainly useful for another AI to explain to a human. On 12 Oct he suggested waiting for a simpler proof, calling the proof largely a synthesis of previous work.
   - Bloom (12 Oct) agreed. In his words the AI proof shows the statement is true and that existing techniques "pushed sufficiently far" can prove it, so a simpler alternative proof is more appealing than digesting this one.
-  - [PROVEN that these comments exist; `jleng01` = James Leng is UNVERIFIED]
+  - [PROVEN that these comments exist; `jleng01` = a named researcher is UNVERIFIED; inferred name redacted 2026-11-30]
 - **Expert sentiment on the release in general.**
   - Terence Tao's reaction (8 Oct) was mixed. He welcomed new ideas, but was frustrated that no human is available to take questions, give talks or submit to journals. This was not specific to #159 — [Proofs and Prompts, "100+ reactions"](https://proofsandprompts.com/2026/10/08/100-reactions-to-100-solutions/). [PROVEN]
   - Other reactions on the same page criticize the unnamed authorship, the absence of journal submission, and being asked to referee for free. [PROVEN]

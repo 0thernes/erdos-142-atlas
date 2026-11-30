@@ -1,14 +1,14 @@
 # X · Cross-model read: the other Claude Opus session's dossier (`opus-dossier/`)
 
 - **Reader:** this Opus session, acting as a read-only cross-model reader. Everything here comes from static reading.
-- **Corpus:** `Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\opus-dossier\` (60 files).
+- **Corpus:** `<project root>/opus-dossier/` (60 files).
 - **Snapshot:** 2026-11-30 00:28 PST. Repo HEAD was `830c244` (local) and `origin/main` was `65ef245`. The last commit touching the corpus was `d987d4d` (00:23:54 PST, "opus lane round 3: trusted-build status, G75…, G76…").
 - **Moving target.** The corpus changed twice while I was reading it: `626b878` added round-3 §5b, G73–G74 and the support-request file, and `d987d4d` added G75–G76 and §7. Hashes below are from the final snapshot.
 - **Rules kept:**
   - Nothing in the corpus was edited, moved, renamed, deleted or run.
   - No code from another model was executed.
   - No git writes. I only read `git log`, `status`, `reflog`, `show`, `ls-files`, `for-each-ref` and `cat-file`.
-- **Extra static checks** (grep and read only), against the local `formal-conjectures` checkout that the corpus says it built against (`Z:\[Vibe Coded (AI)]\ANTIGRAVITY\formal-conjectures`, HEAD `b33be91`, toolchain `leanprover/lean4:v4.33.1`) and its pinned Mathlib. I also used our own note `14_openai_2026_quasipolynomial_preprint.md`, but only for the OpenAI `Model.lean` definitions.
+- **Extra static checks** (grep and read only), against the local `formal-conjectures` checkout that the corpus says it built against (`<project root>/../../ANTIGRAVITY/formal-conjectures`, HEAD `b33be91`, toolchain `leanprover/lean4:v4.33.1`) and its pinned Mathlib. I also used our own note `14_openai_2026_quasipolynomial_preprint.md`, but only for the OpenAI `Model.lean` definitions.
 - **Web checks:**
   - Firecrawl was unavailable (out of credits), so I used WebFetch instead.
   - `erdosproblems.com` returned HTTP 403, so I used the `teorth/erdosproblems` database YAML as the next-best primary source.
@@ -164,7 +164,7 @@
 | C009 | `STATUS\|erdos_142.variants.lower\|settled if OpenAI Lean sound` | `variants.lower` follows from OpenAI's formal bound | [C] | — | §0 L14 | looks-right — later realised as a conditional bridge (R019) |
 | C010 | `META\|well-posedness\|"asymptotic formula" undefined` | No definition of an admissible answer exists | [P] | — | §0 L14; §3 L79 | looks-right |
 | C011 | `FORMAL\|formal-conjectures 142.lean\|erdos_142\|tautological once answer:=r` | The statement is a tautology once `answer := r k`; "we kernel-checked this" | [K] | `Opus142Vacuity.lean` | §0 L14; §3 L81; F1 L140 | looks-right but trivial. This is upstream's documented convention (`AGENTS.md` L39–41); the lane downgraded it in G68. See §3.7 |
-| C012 | `META\|Leng comment 9 Aug 2026\|why expect an asymptotic, not a subsequence?` | The only comment on the problem page | [L] | erdosproblems.com/142 | §0 L14; §1 L28 | can't-tell — site 403; DB lists 1 forum post, which is consistent |
+| C012 | `META\|[name] comment 9 Aug 2026\|why expect an asymptotic, not a subsequence?` (the forum user jleng01; inferred name redacted 2026-11-30) | The only comment on the problem page | [L] | erdosproblems.com/142 | §0 L14; §1 L28 | can't-tell — site 403; DB lists 1 forum post, which is consistent |
 | C013 | `META\|dossier scope\|five new results, 46-item gap ledger` | Self-description | — | — | §0 L14 | suspicious — the ledger in §10 has 47 rows (G01–G47), and §11 says "G01 … G46" |
 | C014 | `META\|#142 statement text` | Quoted statement; page last edited 27 Nov 2026 | [L] | erdosproblems.com/142 | §1 L22 | can't-tell (403); the wording matches the formal-conjectures docstring |
 | C015 | `META\|#142 sources\|Er80 p.92; Er81 p.4; Er97c; Va99 1.27` | Bibliographic sources | [L] | erdosproblems | §1 L23 | can't-tell |
@@ -200,7 +200,7 @@
 | C045 | `META\|tautology\|r~r; an admissible class is needed` | — | [P] | — | §3 L79 | looks-right |
 | C046 | `META\|computability trap\|r_k computable so an algorithm is no formula; restrict to Hardy/exp-log/regularly varying class` | — | [P] | — | L80 | looks-right |
 | C047 | `FORMAL\|Opus142Vacuity.lean\|tautology theorems\|answer:=r makes erdos_142, isTheta, three one-line refl` | — | [K] | local Lean | L81 | looks-right, but proved only on a local copy (§3.7) |
-| C048 | `HYP\|negative resolution\|for every f in a natural class r_k/f fails to converge` | Leng's angle | [P] framing | — | L82 | can't-tell — open |
+| C048 | `HYP\|negative resolution\|for every f in a natural class r_k/f fails to converge` | the forum user jleng01's angle (inferred name redacted 2026-11-30) | [P] framing | — | L82 | can't-tell — open |
 | C049 | `HYP\|periodic-factor answer\|r_3 ~ N exp(-c sqrt(log N)) (log N)^a P(sqrt(log N))` | Trollope–Delange-type; acceptability is a dilemma | dilemma | — | L83 | can't-tell — speculative |
 | C050 | `FORMAL\|Opus142Vacuity.lean\|maxCard_add_le\|r_k(M+N) <= r_k(M)+r_k(N)` | Against the upstream `maxCard` | [K] | local Lean | §4 L92 | looks-right — the proof reads correctly; standard axioms |
 | C051 | `FORMAL\|Opus142Vacuity.lean\|maxCard_two_mul_le\|r_k(2M) <= 2 r_k(M)` | — | [K] | — | L92 | looks-right |
@@ -551,7 +551,7 @@
 
 ### 3.4 Lean builds
 
-- **Toolchain.** Every build was `lake env lean <file>` run inside a local `formal-conjectures` checkout (Lean v4.33.1 and its pinned Mathlib). That checkout exists at `Z:\[Vibe Coded (AI)]\ANTIGRAVITY\formal-conjectures` (HEAD `b33be91`).
+- **Toolchain.** Every build was `lake env lean <file>` run inside a local `formal-conjectures` checkout (Lean v4.33.1 and its pinned Mathlib). That checkout exists at `<project root>/../../ANTIGRAVITY/formal-conjectures` (HEAD `b33be91`).
 - **Vacuity:** `lean/lean_output.txt` holds 7 `#print axioms` lines and `exit=0`. It records no command, toolchain or time.
 - **Variants:** `lean/variants_output.txt` holds 2 axiom lines and `exit=0`.
 - **Bridge:** `lean/bridge_output.txt` records:
@@ -830,7 +830,7 @@ Text is copied from the corpus. "Dedup" notes map duplicates; closures and recla
 | G16 | gap | ε_k in OpenAI theorem not explicit, so it is useless for O3-type comparisons | — |
 | G17 | problem | regular variation H1 open (O2) | Sharpened by G48, G65, G72 |
 | G18 | dilemma | whether periodic factors P(√log N) count as a "formula" (§3 item 5) | — |
-| G19 | blindspot | possible negative answer (no asymptotic) rarely considered (Leng) | — |
+| G19 | blindspot | possible negative answer (no asymptotic) rarely considered (the forum user jleng01; inferred name redacted 2026-11-30) | — |
 | G20 | problem | r₃/r₄ → 0 blocked by the shape barrier (O3) | — |
 | G21 | problem | r_k/r_{k+1} for non-power-of-two transitions needs constant-level precision (O3) | — |
 | G22 | gap | EHPS constant for 4-AP-free sets vs 3-AP-free: is any 4-AP construction strictly better than r₃'s? | — |
