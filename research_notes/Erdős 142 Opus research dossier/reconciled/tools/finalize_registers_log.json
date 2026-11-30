@@ -1,0 +1,1573 @@
+{
+ "banner": "AI-assisted working document, not peer-reviewed.",
+ "author": "Prepared for the user by claude-opus-5-5 (finalize pass, register, digest and report synchronizer), 2026-11-30 PT.",
+ "date_pt": "2026-11-30",
+ "script": "research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_registers.py",
+ "script_sha256": "649aeaff3c1ccd65c84a7e8bbc23ee6857a663a63006703ee396bfe37592d967",
+ "run_at_pt": "2026-11-30 09:01:44",
+ "files": [
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/94_gaps_registry.csv",
+   "sha256_before": "ac083c483114a35833682ee58a8e73f25aeb0569ebf11db37bef35eff67ae5db",
+   "sha256_after": "2b807f976b82cfbf3ad345de0dbfd9581c8e30ad963b674488d6e2304f31be46",
+   "rows_before": 1762,
+   "rows_after": 1764,
+   "rows_changed": 16,
+   "rows_added": 2,
+   "events": [
+    {
+     "key": "E142-G-0001",
+     "column": "class",
+     "op": "set",
+     "result": "applied",
+     "before": "bug",
+     "after": "error",
+     "why": "QA-A-21, QA-B-25"
+    },
+    {
+     "key": "E142-G-0001",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Raghavan v3 Theorem 4.9 false as printed (fixable); Lemma 4.4 u∗u/u∘u typo; ill-typed O(L(σ)) [See also E142-G-0013 (XOO-G-085): G58 umbrella and one of its parts.]",
+     "after": "Raghavan v3 Theorem 4.9 false as printed (fixable); Lemma 4.4 u∗u/u∘u typo; ill-typed O(L(σ)) [See also E142-G-0013 (XOO-G-085): G58 umbrella and one of its parts.] [Finalize pass 2026-11-30 PT: class bug -> error (QA-A-21, QA-B-25): printed errors in a preprint are errors, not code defects; under the user's definition a bug is code that runs but does something other than its spec. The origin row XOO-G-059 keeps class bug in its cluster file.]",
+     "why": "QA-A-21, QA-B-25"
+    },
+    {
+     "key": "E142-G-0005",
+     "column": "class",
+     "op": "set",
+     "result": "applied",
+     "before": "bug",
+     "after": "error",
+     "why": "QA-A-21, QA-B-25"
+    },
+    {
+     "key": "E142-G-0005",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "GLM F01. Since #7990 (2026-11-23) the answer depends on k, so the omission is harmless for provability but still unfaithful. || XG1-G-020: GLM F04. || XNE-G-002: Neon: the main theorem and isTheta quantify over all k while maxCard 0 N = N, maxCard 1 N = N, maxCard 2 N = 1. XNE: confirmed on main 2026-11-30 (C12). FC issue #8176 proposes hk : 2 < k but also asserts r_1 = 0, which is wrong. || Merged titles: XG1-G-020 'variants.isTheta lacks 3 <= k'; XNE-G-002 'F02 Missing 3 <= k guard in FormalConjectures/ErdosProblems/142.lean (erdos_142, erdos_142.variants.isTheta)'.",
+     "after": "GLM F01. Since #7990 (2026-11-23) the answer depends on k, so the omission is harmless for provability but still unfaithful. || XG1-G-020: GLM F04. || XNE-G-002: Neon: the main theorem and isTheta quantify over all k while maxCard 0 N = N, maxCard 1 N = N, maxCard 2 N = 1. XNE: confirmed on main 2026-11-30 (C12). FC issue #8176 proposes hk : 2 < k but also asserts r_1 = 0, which is wrong. || Merged titles: XG1-G-020 'variants.isTheta lacks 3 <= k'; XNE-G-002 'F02 Missing 3 <= k guard in FormalConjectures/ErdosProblems/142.lean (erdos_142, erdos_142.variants.isTheta)'. [Finalize pass 2026-11-30 PT: class bug -> error (QA-A-21, QA-B-25): a missing 3 <= k hypothesis in a formal statement is an error in the statement, not a code defect; under the user's definition a bug is code that runs but does something other than its spec. The origin rows XG1-G-017, XG1-G-020 and XNE-G-002 keep class bug in their cluster files.]",
+     "why": "QA-A-21, QA-B-25"
+    },
+    {
+     "key": "E142-G-0013",
+     "column": "class",
+     "op": "set",
+     "result": "applied",
+     "before": "bug",
+     "after": "error",
+     "why": "QA-A-21, QA-B-25"
+    },
+    {
+     "key": "E142-G-0013",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Thm 4.9 (citing Schoen–Sisask Thm 5.1) as printed (\"X ⊆ S\", µ_X^{(k)}) admits a trivial counterexample; correct form is T ⊆ S with almost periods kT−kT [See also E142-G-0118 (IU-G-005): Raghavan Thm 4.9 false as printed (class and status differ).] [See also E142-G-0001 (XOO-G-059): G58 umbrella and one of its parts.]",
+     "after": "Thm 4.9 (citing Schoen–Sisask Thm 5.1) as printed (\"X ⊆ S\", µ_X^{(k)}) admits a trivial counterexample; correct form is T ⊆ S with almost periods kT−kT [See also E142-G-0118 (IU-G-005): Raghavan Thm 4.9 false as printed (class and status differ).] [See also E142-G-0001 (XOO-G-059): G58 umbrella and one of its parts.] [Finalize pass 2026-11-30 PT: class bug -> error (QA-A-21, QA-B-25): a theorem printed false in a preprint is an error, not a code defect; under the user's definition a bug is code that runs but does something other than its spec. The origin row XOO-G-085 keeps class bug in its cluster file.]",
+     "why": "QA-A-21, QA-B-25"
+    },
+    {
+     "key": "E142-G-0012",
+     "column": "class",
+     "op": "set",
+     "result": "applied",
+     "before": "bug",
+     "after": "issue",
+     "why": "QA-A-21, QA-B-25"
+    },
+    {
+     "key": "E142-G-0012",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "`variants.lower` misnamed (F2)",
+     "after": "`variants.lower` misnamed (F2) [Finalize pass 2026-11-30 PT: class bug -> issue (QA-A-21, QA-B-25): a misnamed formal variant is a naming issue, not a code defect; under the user's definition a bug is code that runs but does something other than its spec. The origin row XOO-G-003 keeps class bug in its cluster file.]",
+     "why": "QA-A-21, QA-B-25"
+    },
+    {
+     "key": "E142-G-0012",
+     "column": "severity",
+     "op": "set",
+     "result": "already applied"
+    },
+    {
+     "key": "E142-G-0012",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Open error in another model's files; it matters wherever the report cites them.",
+     "after": "Open; linked to a 91 sub-problem.",
+     "why": "severity rule for the new class"
+    },
+    {
+     "key": "E142-G-0015",
+     "column": "class",
+     "op": "set",
+     "result": "applied",
+     "before": "bug",
+     "after": "issue",
+     "why": "QA-A-21, QA-B-25"
+    },
+    {
+     "key": "E142-G-0015",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Neon: Def A and Def B maxima differ at 12 of the 17 even N <= 34. XNE: reproduced for N <= 26.",
+     "after": "Neon: Def A and Def B maxima differ at 12 of the 17 even N <= 34. XNE: reproduced for N <= 26. [Finalize pass 2026-11-30 PT: class bug -> issue (QA-A-21, QA-B-25): a definitional degeneracy of Z/NZ (two conventions that disagree for even N) is an issue, not a code defect; under the user's definition a bug is code that runs but does something other than its spec. The origin row XNE-G-003 keeps class bug in its cluster file.]",
+     "why": "QA-A-21, QA-B-25"
+    },
+    {
+     "key": "E142-G-0862",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "status open -> fixed (QA-A-16)"
+    },
+    {
+     "key": "E142-G-0862",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "high",
+     "after": "low",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0862",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Bears on how the k = 3 upper record (Raghavan 1/6, Kiral) may be stated; the report must label it.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0862",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Kiral (Zenodo, 29 Nov 2026, AI-generated) claims r_3(N) <= C N exp(-c (log N)^(1/6)); only his Theorem 4.9 counterexample to Raghavan was checked (note 21). || XCA-G-010: 'Independent verification remains outstanding here.' AI-generated argument and review (C4). || XG1-G-031: GLM B27. || XG2-G-004: Model: 'the Kiral verification'; I03 (medium); Neon 'human verification of Kiral 2026 log-log removal'; open question 7 (and whether Raghavan v3's Thm 4.9 is fixable); Opus lane next 'expert review of Raghavan Lemma 4.5 and Kiral Lemma 3.2'. Our 21 checked only Kiral's Thm 4.9 counterexample (C4). The manuscript header says it is AI-generated and AI-reviewed. || Merged titles: XCA-G-010 'Kıral's loss removal unverified'; XG1-G-031 'Kiral claim unverified; AI-generated'; XG2-G-004 'Verification of Kiral's removal of the log log loss'. [M2 note 2026-11-30: Note 26b (2026-11-30) confirmed Kiral's three errata to Raghavan v3 on a re-read of the primary text and re-derived Kiral's repaired steps on one Claude-family reading; Raghavan's sifting Lemmas 4.5-4.8 remain unchecked black boxes (IU-G-001).] [See also E142-G-0861 (IU-G-001): Kiral: black boxes versus the claim as a whole.]",
+     "after": "Kiral (Zenodo, 29 Nov 2026, AI-generated) claims r_3(N) <= C N exp(-c (log N)^(1/6)); only his Theorem 4.9 counterexample to Raghavan was checked (note 21). || XCA-G-010: 'Independent verification remains outstanding here.' AI-generated argument and review (C4). || XG1-G-031: GLM B27. || XG2-G-004: Model: 'the Kiral verification'; I03 (medium); Neon 'human verification of Kiral 2026 log-log removal'; open question 7 (and whether Raghavan v3's Thm 4.9 is fixable); Opus lane next 'expert review of Raghavan Lemma 4.5 and Kiral Lemma 3.2'. Our 21 checked only Kiral's Thm 4.9 counterexample (C4). The manuscript header says it is AI-generated and AI-reviewed. || Merged titles: XCA-G-010 'Kıral's loss removal unverified'; XG1-G-031 'Kiral claim unverified; AI-generated'; XG2-G-004 'Verification of Kiral's removal of the log log loss'. [M2 note 2026-11-30: Note 26b (2026-11-30) confirmed Kiral's three errata to Raghavan v3 on a re-read of the primary text and re-derived Kiral's repaired steps on one Claude-family reading; Raghavan's sifting Lemmas 4.5-4.8 remain unchecked black boxes (IU-G-001).] [See also E142-G-0861 (IU-G-001): Kiral: black boxes versus the claim as a whole.] [Finalize pass 2026-11-30 PT: status open -> fixed (QA-A-16). The gap as titled is closed by note 26b §1.4-§1.6: Kiral's three errata to Raghavan v3 were confirmed on the primary text, his Example 3.1 was checked, and his repaired Lemma 4.4 inequalities and new steps (Lemma 3.2, Prop 5.1 Step 4, §6 bookkeeping) were re-derived on one same-family reading with no error found. This does not verify Kiral's claim (grade Partly, label unverified; 26b §1.6). What remains open is carried by E142-G-0674 (no human or non-Claude check of the claim) and E142-G-0861 (Raghavan's black-box lemmas).]",
+     "why": "status open -> fixed (QA-A-16)"
+    },
+    {
+     "key": "E142-G-0674",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Zenodo 24643030 claims C N exp(−c(log N)^{1/6}). Claude Code produced the argument; ChatGPT and Codex reviewed it; only the Theorem 4.9 counterexample has been checked. Example 3.1 (regularity mismatch) and the repaired Hölder lifting are unchecked; this reconciler is the same model family as the generator. || XOO-G-080: Kıral Theorem 1.2 claims r₃(N) ≤ CN exp(−c(log N)^{1/6}) via an AI-generated proof that no human has verified || Merged titles: XOO-G-080 '[R2-K01] Kıral Thm 1.2 unverified AI proof'. [M2 note 2026-11-30: Note 26b (2026-11-30) confirmed Kiral's three errata to Raghavan v3 on a re-read of the primary text and re-derived Kiral's repaired steps on one Claude-family reading; Raghavan's sifting Lemmas 4.5-4.8 remain unchecked black boxes (IU-G-001).]",
+     "after": "Zenodo 24643030 claims C N exp(−c(log N)^{1/6}). Claude Code produced the argument; ChatGPT and Codex reviewed it; only the Theorem 4.9 counterexample has been checked. Example 3.1 (regularity mismatch) and the repaired Hölder lifting are unchecked; this reconciler is the same model family as the generator. || XOO-G-080: Kıral Theorem 1.2 claims r₃(N) ≤ CN exp(−c(log N)^{1/6}) via an AI-generated proof that no human has verified || Merged titles: XOO-G-080 '[R2-K01] Kıral Thm 1.2 unverified AI proof'. [M2 note 2026-11-30: Note 26b (2026-11-30) confirmed Kiral's three errata to Raghavan v3 on a re-read of the primary text and re-derived Kiral's repaired steps on one Claude-family reading; Raghavan's sifting Lemmas 4.5-4.8 remain unchecked black boxes (IU-G-001).] [Finalize pass 2026-11-30 PT: status reviewed (QA-A-16) and kept open. Partly superseded by note 26b §1.4-§1.6: Example 3.1 was checked (26b E2), the repaired Lemma 4.4 and its Hölder step were re-derived (26b E3), and Kiral's new steps were checked on one same-family reading with no error found, so the sentences above saying that only the Theorem 4.9 counterexample was checked and that Example 3.1 and the repaired Hölder lifting are unchecked are out of date. Still open: no human or non-Claude check of the argument, and the black-box lemmas (E142-G-0861); grade Partly, label unverified (26b §1.6).]",
+     "why": "status reviewed (QA-A-16) and kept open"
+    },
+    {
+     "key": "E142-G-0024",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "status open -> fixed"
+    },
+    {
+     "key": "E142-G-0024",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "high",
+     "after": "low",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0024",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Note 23 still states the refereed-only threshold as j <= 2048; the correct value is 4096.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0024",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "It takes 1/11 for the ENT version from an MSP search snippet; the published ENT abstract says 1/12, so the refereed answer is j ≤ 4096 (k ≥ 4097).",
+     "after": "It takes 1/11 for the ENT version from an MSP search snippet; the published ENT abstract says 1/12, so the refereed answer is j ≤ 4096 (k ≥ 4097). [Finalize pass 2026-11-30 PT: status open -> fixed. Note 23 now carries a dated inline correction next to each statement of j <= 2048, and the original sentences are kept: the refereed-only answer is j <= 4096 (k >= 4097), because 1/11 appears only in the arXiv v1 and v2 abstracts of the Bloom-Sisask exposition and the published version states 1/12 (E142-X-212, resolved; E142-C-0783).]",
+     "why": "status open -> fixed"
+    },
+    {
+     "key": "E142-G-0023",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "status open -> fixed"
+    },
+    {
+     "key": "E142-G-0023",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "high",
+     "after": "low",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0023",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "A cross-cutting resolution quotes a superseded threshold that the report writer is likely to reuse.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0023",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "C19 says a centred sphere first beats base-3 at N = 52,406; ledger V_extra-construction-frontier-compute V20 corrected this to 51,219 (arbitrary translates).",
+     "after": "C19 says a centred sphere first beats base-3 at N = 52,406; ledger V_extra-construction-frontier-compute V20 corrected this to 51,219 (arbitrary translates). [Finalize pass 2026-11-30 PT: status open -> fixed. Every register statement of 52,406 as the first win of the centred even-m sphere now carries the window qualifier: 52,406 holds for bottom or symmetric windows, and with an arbitrary translate the first win is 51,219 (E142-X-103). The report uses 51,219 with that caveat. Cross-cutting resolution C19 itself is text in the workflow-2 task, not a project file, so it is unchanged.]",
+     "why": "status open -> fixed"
+    },
+    {
+     "key": "E142-G-0349",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "status open -> fixed"
+    },
+    {
+     "key": "E142-G-0349",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "medium",
+     "after": "low",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0349",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Open; linked to a 91 sub-problem.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0349",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "FV-C-036 (conjecture, unverified), FV-G-026 (concern, open) and FV-X-012 (open) say the N-valued grammar of lean/Erdos142Patched.lean may be unable to express Behrend-shaped answers, so the patched statement may be false. The grammar contains Mazzanti's basis, so it expresses r_k itself and the statement is vacuous (SY-C-001).",
+     "after": "FV-C-036 (conjecture, unverified), FV-G-026 (concern, open) and FV-X-012 (open) say the N-valued grammar of lean/Erdos142Patched.lean may be unable to express Behrend-shaped answers, so the patched statement may be false. The grammar contains Mazzanti's basis, so it expresses r_k itself and the statement is vacuous (SY-C-001). [Finalize pass 2026-11-30 PT: status open -> fixed. FV-C-036 (ledger E142-C-0647) is marked refuted, FV-G-026 (E142-G-0713) refuted and FV-X-012 resolved (E142-X-216 was already resolved), each with the date and SY-C-001 (E142-C-0644); note 25's text carries dated inline corrections; every row is kept.]",
+     "why": "status open -> fixed"
+    },
+    {
+     "key": "E142-G-0713",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "refuted",
+     "why": "status open -> refuted (SY-G-001): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and erdos_142_patched holds by relOne_refl: the patched statement is vacuous, not too weak or unsatisfiable (SY-C-001 = E142-C-0644; E142-X-216)"
+    },
+    {
+     "key": "E142-G-0713",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "medium",
+     "after": "low",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0713",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Open concern; affects secondary claims or process rather than a headline statement.",
+     "after": "Closed (refuted); kept for the record.",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0713",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "lean/Erdos142Patched.lean (another model) uses an ℕ-valued formula grammar with floors and no exp; see FV-X-012. [See also E142-G-0056 (XG1-G-087): grammar-patched statement: possibly unsatisfiable (FV) versus vacuous (XG1); open disagreement.]",
+     "after": "lean/Erdos142Patched.lean (another model) uses an ℕ-valued formula grammar with floors and no exp; see FV-X-012. [See also E142-G-0056 (XG1-G-087): grammar-patched statement: possibly unsatisfiable (FV) versus vacuous (XG1); open disagreement.] [Finalize pass 2026-11-30 PT: status open -> refuted (SY-G-001): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and erdos_142_patched holds by relOne_refl: the patched statement is vacuous, not too weak or unsatisfiable (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked.]",
+     "why": "status open -> refuted (SY-G-001): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and erdos_142_patched holds by relOne_refl: the patched statement is vacuous, not too weak or unsatisfiable (SY-C-001 = E142-C-0644; E142-X-216)"
+    },
+    {
+     "key": "E142-G-0032",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "status open -> fixed"
+    },
+    {
+     "key": "E142-G-0032",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "medium",
+     "after": "low",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0032",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Open error in another model's files; it matters wherever the report cites them.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0032",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "No formal proof of Kelley-Meka exists (LeanAPAP's integer theorem is sorry; R_formal-ai digest s2.3); under the refereed mapping the label is 'verified'.",
+     "after": "No formal proof of Kelley-Meka exists (LeanAPAP's integer theorem is sorry; R_formal-ai digest s2.3); under the refereed mapping the label is 'verified'. [Finalize pass 2026-11-30 PT: status open -> fixed. AC-C-021 in reconciled/AC_claims.csv and its ledger row E142-C-0141 now carry glm_label verified instead of proof-checked, with a dated note (refereed and confirmed maps to verified, as in UP-C-024, LO-C-098 and IU-C-036).]",
+     "why": "status open -> fixed"
+    },
+    {
+     "key": "E142-G-0350",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "status open -> fixed"
+    },
+    {
+     "key": "E142-G-0350",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "medium",
+     "after": "low",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0350",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Open; linked to a 91 sub-problem.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0350",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "The 8/27 plateau, the structure of the D = 19 optimum and beta_5(6) = 11/17 stay open or moving-target in CO, SC, XG1, XG2, XCA and XNE rows (listed in SY-X-004, SY-X-009 and SY-X-010). [M2 note 2026-11-30: M2 applied the note-27 status updates to CO-G-051, XG2-G-002, CO-G-093, XNE-G-096, XG2-G-192 and XNE-G-082 (94 §6.2).]",
+     "after": "The 8/27 plateau, the structure of the D = 19 optimum and beta_5(6) = 11/17 stay open or moving-target in CO, SC, XG1, XG2, XCA and XNE rows (listed in SY-X-004, SY-X-009 and SY-X-010). [M2 note 2026-11-30: M2 applied the note-27 status updates to CO-G-051, XG2-G-002, CO-G-093, XNE-G-096, XG2-G-192 and XNE-G-082 (94 §6.2).] [Finalize pass 2026-11-30 PT: status open -> fixed. The stale cluster rows now carry dated statuses: conflicts CO-X-035, SC-X-022, XG1-X-009, XG2-X-020, XCA-X-010 and XNE-X-001 are resolved (as E142-X-001); CO-X-037 and XG1-X-011 are equivocations (as E142-X-539); gaps CO-G-051, XG2-G-002, CO-G-093, XNE-G-096, XG2-G-192 and XNE-G-082 are fixed in their cluster files too (M2 had fixed them in this registry); XNE-G-042 (E142-G-1334) is fixed and XCA-G-047 (E142-G-0361) accepted. beta_5(6) = 11/17 now has ledger row E142-C-1718.]",
+     "why": "status open -> fixed"
+    },
+    {
+     "key": "E142-G-1334",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "status open -> fixed (SY-G-033, SY-X-010)"
+    },
+    {
+     "key": "E142-G-1334",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "medium",
+     "after": "low",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-1334",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Open; linked to a 91 sub-problem.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-1334",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Neon's falsifiers. XNE: lower bounds checked; the upper certificates for beta_3(19) and beta_5(6) were not replayed outside the Gemini lane by us (lead: lab/neon_plateau_replay, another model's C++ replay, not run). [M2 note 2026-11-30: beta_3(19) upper certificate: replayed by note 27 with its own generator and checker (numerical); beta_5(6) is still not replayed here.]",
+     "after": "Neon's falsifiers. XNE: lower bounds checked; the upper certificates for beta_3(19) and beta_5(6) were not replayed outside the Gemini lane by us (lead: lab/neon_plateau_replay, another model's C++ replay, not run). [M2 note 2026-11-30: beta_3(19) upper certificate: replayed by note 27 with its own generator and checker (numerical); beta_5(6) is still not replayed here.] [Finalize pass 2026-11-30 PT: status open -> fixed (SY-G-033, SY-X-010). The values now have this dossier's own exact checks: beta_3(19..26) = 8/27 (note 27; E142-C-0458), beta_5(6) = 11/17 (XMC check A; E142-X-045; ledger row E142-C-1718), beta_4(7) and beta_4(8) = 6/11 (XMC check K4; reconciled/XM_mcode.md §2), with beta_4(9..10) = 6/11 derived (reconciled/XM_neon.md §2). All are Claude-family code; a third-family replay is still missing (report §14.3).]",
+     "why": "status open -> fixed (SY-G-033, SY-X-010)"
+    },
+    {
+     "key": "E142-G-0361",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "accepted",
+     "why": "status open -> accepted (SY-G-033, SY-X-004)"
+    },
+    {
+     "key": "E142-G-0361",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "medium",
+     "after": "low",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0361",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Open; linked to a 91 sub-problem.",
+     "after": "Accepted limitation; nothing pending.",
+     "why": "severity rule for the new status"
+    },
+    {
+     "key": "E142-G-0361",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "The corpus leaves beta_3(19) open in [8/27, 875/2774]; Neon 4 reports 8/27 exactly for 19 <= D <= 26 (2026-11-30 00:05 PT). [M2 note 2026-11-30: Our side now has note 27 (8/27 for 19 <= D <= 26, numerical); the Codex corpus files themselves are unchanged.]",
+     "after": "The corpus leaves beta_3(19) open in [8/27, 875/2774]; Neon 4 reports 8/27 exactly for 19 <= D <= 26 (2026-11-30 00:05 PT). [M2 note 2026-11-30: Our side now has note 27 (8/27 for 19 <= D <= 26, numerical); the Codex corpus files themselves are unchanged.] [Finalize pass 2026-11-30 PT: status open -> accepted (SY-G-033, SY-X-004). Our records are settled by note 27 (E142-C-0458; E142-X-001). The Codex corpus files keep the interval [8/27, 875/2774], which contains the value and is therefore stale but not wrong; they are another model's files and are not edited here.]",
+     "why": "status open -> accepted (SY-G-033, SY-X-004)"
+    },
+    {
+     "key": "E142-G-1759",
+     "column": "detail",
+     "op": "replace",
+     "result": "applied",
+     "before": "XNE: family-specific (full-box corner spheres); C1 corner spheres win from 1.741e14 and centred even-m spheres from 52,406 (51,219), note 24; the comparison is with the base-3 set, not r_3.",
+     "after": "XNE: family-specific (full-box corner spheres); C1 corner spheres win from 1.741e14 and centred even-m spheres from 52,406 (51,219) [Finalize pass 2026-11-30 PT: 52,406 holds for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)], note 24; the comparison is with the base-3 set, not r_3.",
+     "why": "E142-G-0023"
+    },
+    {
+     "key": "E142-G-1763",
+     "op": "add_row",
+     "result": "applied",
+     "row": {
+      "class": "concern",
+      "title": "Absolute local paths in out-of-scope files that the report links (QA-B-12)",
+      "detail": "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the report links, and no registry row listed them (QA-B-12; 99_qa_audit.md §4). The finalize privacy pass of 2026-11-30 PT replaced 23 such path strings in 14 files with placeholders (reconciled/tools/privacy_scrub_w1.py; its log is privacy_scrub_w1_log.json in the same folder). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root path, erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log, erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log and erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log; their SHA-256 values are pinned in manifests that still match, and editing them would break that evidence. The pre-scrub text also remains in the shared repository's history, and an untracked Python bytecode cache in the computation folder embeds the project-root path.",
+      "origins": "QA-B-12 (99_qa_audit.md §2, §4); finalize privacy pass 2026-11-30 (reconciled/tools/privacy_scrub_w1_log.json)",
+      "status": "accepted",
+      "next_step": "User decision: keep the three raw logs as pinned evidence, or regenerate them on a path-neutral machine and update their manifests; and whether to rewrite the repository history (report §18.1).",
+      "linked_subproblems": "",
+      "glm_finding_ids": "",
+      "clusters": "finalize-pass",
+      "global_id": "E142-G-1763",
+      "severity": "medium",
+      "severity_reason": "Accepted, but it touches privacy, licensing or public files; the user may still decide."
+     },
+     "why": "QA-B-12"
+    },
+    {
+     "key": "E142-G-1764",
+     "op": "add_row",
+     "result": "applied",
+     "row": {
+      "class": "concern",
+      "title": "Inferred real identity of a forum account in older files (redacted 2026-11-30)",
+      "detail": "Workflow-1 notes, ledgers and inventories repeated an inferred real identity for the forum account jleng01 (the workflow-2 files were redacted under QA-B-11; 99_qa_audit.md §4 listed the older files). The finalize privacy pass of 2026-11-30 PT replaced 35 such strings in 17 files with 'the forum user jleng01', 'a named researcher' or '[name]', each followed by a dated redaction mark; citations of the mathematician's own published work and of the LSS paper were kept. The redaction is reversible from the repository history, which still holds the earlier versions; keeping or reversing it is the user's decision (report §18.1).",
+      "origins": "99_qa_audit.md §4 (older files); finalize privacy pass 2026-11-30 (reconciled/tools/privacy_scrub_w1_log.json)",
+      "status": "fixed",
+      "next_step": "User decision: keep or reverse the redaction, and whether to purge the earlier versions from the repository history (report §18.1).",
+      "linked_subproblems": "",
+      "glm_finding_ids": "",
+      "clusters": "finalize-pass",
+      "global_id": "E142-G-1764",
+      "severity": "low",
+      "severity_reason": "Closed (fixed); kept for the record."
+     },
+     "why": "identity redaction"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/95_conflicts_register.csv",
+   "sha256_before": "ac60aece0f24ed78989ae57dff7d2c46cd53a3f36915b3ac41b2f71256721634",
+   "sha256_after": "8bbffdb49a7534ffd38abc3d30d4689b10a82223e31851b48efc7e7c1e5fa53c",
+   "rows_before": 569,
+   "rows_after": 569,
+   "rows_changed": 8,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "E142-X-419",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "resolved",
+     "why": "QA-A-16"
+    },
+    {
+     "key": "E142-X-419",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Unresolved here: the ledger wording is itself ambiguous (its claim text also mentions a finite-field 1/9 -> 1/7). Needs a read of arXiv:2302.07211v3 pp. 5-6.",
+     "after": "Unresolved here: the ledger wording is itself ambiguous (its claim text also mentions a finite-field 1/9 -> 1/7). Needs a read of arXiv:2302.07211v3 pp. 5-6. [Finalize pass 2026-11-30 PT (QA-A-16): settled for side B by ledger row E142-C-1471 (UP-C-044, confirmed against arXiv:2302.07211v3 pp. 5-6), which reads the 1/7 that Bloom and Sisask call the natural limit of these methods as the integer exponent of their Theorem 1, so Raghavan's 1/6 - o(1) exceeds it; QA reviewer A judged the open status stale on this basis. Status open -> resolved.]",
+     "why": "QA-A-16"
+    },
+    {
+     "key": "E142-X-419",
+     "column": "evidence",
+     "op": "append",
+     "result": "applied",
+     "before": "91 SP-39; V_k3-upper V12; V_extra-ratio-question",
+     "after": "91 SP-39; V_k3-upper V12; V_extra-ratio-question; E142-C-1471 (UP-C-044)",
+     "why": "QA-A-16"
+    },
+    {
+     "key": "E142-X-460",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "resolved",
+     "why": "QA-A-16"
+    },
+    {
+     "key": "E142-X-460",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Not reconciled by this lane. The frameworks and normalisations differ, and an exponent-3/4 barrier is above the Behrend exponent 1/2, so it must concern a different setting or normalisation.",
+     "after": "Not reconciled by this lane. The frameworks and normalisations differ, and an exponent-3/4 barrier is above the Behrend exponent 1/2, so it must concern a different setting or normalisation. [Finalize pass 2026-11-30 PT (QA-A-16): settled by E142-X-100. Green-Sawhney's exponent-3/4 barrier (arXiv:2411.17448v2 §9, Prop 9.1) concerns square-difference-free sets and density increment on long progressions, while Bloom-Sisask's 1/3 (or perhaps 1/4) is a heuristic ceiling for Bohr-set increments for 3-APs; the two sides describe different settings and do not conflict. The open question of the Bohr-set ceiling itself stays in E142-X-444. Status open -> resolved.]",
+     "why": "QA-A-16"
+    },
+    {
+     "key": "E142-X-460",
+     "column": "evidence",
+     "op": "append",
+     "result": "applied",
+     "before": "ENT PDF; cross-cutting C6; IU-G-026",
+     "after": "ENT PDF; cross-cutting C6; IU-G-026; E142-X-100",
+     "why": "QA-A-16"
+    },
+    {
+     "key": "E142-X-470",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "resolved",
+     "why": "duplicate of E142-X-286"
+    },
+    {
+     "key": "E142-X-470",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Unresolved; a primary journal check is owed.",
+     "after": "Unresolved; a primary journal check is owed. [Finalize pass 2026-11-30 PT: same subject as E142-X-286, which is resolved: Proc. Roy. Soc. Edinburgh Sect. A 65(4) (1961), per the Cambridge article page re-checked 2026-11-30 (DOI 10.1017/S0080454100017726); nothing supports 1962. Kept as a separate row; status open -> resolved.]",
+     "why": "duplicate of E142-X-286"
+    },
+    {
+     "key": "E142-X-470",
+     "column": "evidence",
+     "op": "append",
+     "result": "applied",
+     "before": "V_critique V29; 13 gaps",
+     "after": "V_critique V29; 13 gaps; E142-X-286",
+     "why": "duplicate of E142-X-286"
+    },
+    {
+     "key": "E142-X-286",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "1961 issue date (the 1960/61 session); nothing supports 1962.",
+     "after": "1961 issue date (the 1960/61 session); nothing supports 1962. [Finalize pass 2026-11-30 PT: the duplicate row E142-X-470 (origin SC-X-035, 1961 or 1962) is now closed as resolved by this row.]",
+     "why": "cross-reference"
+    },
+    {
+     "key": "E142-X-001",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Settled by checking (note 27): 8/27 exactly. The sides never conflicted (the interval contains 8/27); its upper end exceeds the value by 1433/74898. (Status in other origins: CO-X-035 open; SC-X-022 open; XCA-X-010 moving-target; XG1-X-009 moving-target; XG2-X-020 open; XNE-X-001 open; 90-C-31 open.) M1 decision: Note 27 (exact recomputation from its own code; two runs byte-identical; numerical, not certificate-checked, because generator and checker share an author) settles beta_3(D) = 8/27 for 19 <= D <= 26. The 'open' and 'moving-target' statuses of other origins were written before note 27 existed.",
+     "after": "Settled by checking (note 27): 8/27 exactly. The sides never conflicted (the interval contains 8/27); its upper end exceeds the value by 1433/74898. (Status in other origins: CO-X-035 open; SC-X-022 open; XCA-X-010 moving-target; XG1-X-009 moving-target; XG2-X-020 open; XNE-X-001 open; 90-C-31 open.) M1 decision: Note 27 (exact recomputation from its own code; two runs byte-identical; numerical, not certificate-checked, because generator and checker share an author) settles beta_3(D) = 8/27 for 19 <= D <= 26. The 'open' and 'moving-target' statuses of other origins were written before note 27 existed. [Finalize pass 2026-11-30 PT: the origin rows CO-X-035, SC-X-022, XG1-X-009, XG2-X-020, XCA-X-010 and XNE-X-001 are now closed as resolved in their cluster files, with the date (SY-G-033).]",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "E142-X-539",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Both true: Neon's set has 0 affine images of C3 (of 486 maps) but is a two-of-three-lifts set; 'ternary' names that family (3^7 = 2187 sets), not the affine class of C3 (243 sets; stabilizer {x, 13 - x}). (Status in other origins: CO-X-037 open; XG1-X-011 open.)",
+     "after": "Both true: Neon's set has 0 affine images of C3 (of 486 maps) but is a two-of-three-lifts set; 'ternary' names that family (3^7 = 2187 sets), not the affine class of C3 (243 sets; stabilizer {x, 13 - x}). (Status in other origins: CO-X-037 open; XG1-X-011 open.) [Finalize pass 2026-11-30 PT: the origin rows CO-X-037 and XG1-X-011 are now closed as equivocations in their cluster files, with the date (SY-G-033).]",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "E142-X-216",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Needs a human ruling on the answer class; the objection is derived, not proved (Status in other origins: SY-X-001 resolved; XG1-X-004 resolved; XG2-X-001 resolved.) M1 decision: M1 read lean/Erdos142Patched.lean (another model's file, lines 91-110): Formula has var, const, add, truncated sub, mul, floor div, pow and Nat.log2, evaluated over the naturals. That contains Mazzanti's basis {x+y, truncated x-y, xy, floor(x/y), x^y}, which generates every Kalmar-elementary function (Mazzanti 2002, via secondary statements). For fixed k, N -> r_k(N) is elementary (exhaustive search in 2^N poly(N) steps), so some Formula equals r k and erdos_142_patched holds by relOne_refl: the patch is vacuous, not too weak. Note 25's worry is answered; the argument is derived, not kernel-checked.",
+     "after": "Needs a human ruling on the answer class; the objection is derived, not proved (Status in other origins: SY-X-001 resolved; XG1-X-004 resolved; XG2-X-001 resolved.) M1 decision: M1 read lean/Erdos142Patched.lean (another model's file, lines 91-110): Formula has var, const, add, truncated sub, mul, floor div, pow and Nat.log2, evaluated over the naturals. That contains Mazzanti's basis {x+y, truncated x-y, xy, floor(x/y), x^y}, which generates every Kalmar-elementary function (Mazzanti 2002, via secondary statements). For fixed k, N -> r_k(N) is elementary (exhaustive search in 2^N poly(N) steps), so some Formula equals r k and erdos_142_patched holds by relOne_refl: the patch is vacuous, not too weak. Note 25's worry is answered; the argument is derived, not kernel-checked. [Finalize pass 2026-11-30 PT: the origin row FV-X-012 in reconciled/FV_conflicts.csv is now closed as resolved, with the date (SY-G-001).]",
+     "why": "SY-G-001"
+    },
+    {
+     "key": "E142-X-102",
+     "column": "side_b",
+     "op": "replace",
+     "result": "applied",
+     "before": "GGK: the sphere method is best for 10^9 <= n <= 10^65 (V_beliefs-games M08); note 24: 52,406 for an even-m centred sphere.",
+     "after": "GGK: the sphere method is best for 10^9 <= n <= 10^65 (V_beliefs-games M08); note 24: 52,406 for an even-m centred sphere [Finalize pass 2026-11-30 PT: 52,406 holds for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)].",
+     "why": "E142-G-0023"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv",
+   "sha256_before": "4db0650f6cc837d7054a1220e2c6e201e1ac56f360a0e889e01ed35f9c92a62a",
+   "sha256_after": "e6745c6f39ecabbd0bc16653e8fa9c59f4d9401ddb090f9216191031d3393f8f",
+   "rows_before": 1717,
+   "rows_after": 1719,
+   "rows_changed": 3,
+   "rows_added": 2,
+   "events": [
+    {
+     "key": "E142-C-0141",
+     "column": "glm_label",
+     "op": "set",
+     "result": "applied",
+     "before": "proof-checked",
+     "after": "verified",
+     "why": "SY-G-003"
+    },
+    {
+     "key": "E142-C-0141",
+     "column": "correction_note",
+     "op": "append",
+     "result": "applied",
+     "before": "[AC-C-021] V_analogues V16 corrected 06's explanation (not arXiv v1 vs FOCS). C1 applied: V16 names only v1, but v2 also says 1/11 (90 C-01). C2 applied for the refereed record.",
+     "after": "[AC-C-021] V_analogues V16 corrected 06's explanation (not arXiv v1 vs FOCS). C1 applied: V16 names only v1, but v2 also says 1/11 (90 C-01). C2 applied for the refereed record. [Finalize pass 2026-11-30 PT (SY-G-003, SY-C-010): glm_label proof-checked -> verified. No formal proof of Kelley-Meka exists (LeanAPAP's integer theorem is sorry); under the ledger's mapping a refereed, confirmed result is 'verified', as in UP-C-024, LO-C-098 and IU-C-036.]",
+     "why": "SY-G-003"
+    },
+    {
+     "key": "E142-C-0647",
+     "column": "verify_status",
+     "op": "set",
+     "result": "applied",
+     "before": "unverified",
+     "after": "refuted",
+     "why": "SY-G-001"
+    },
+    {
+     "key": "E142-C-0647",
+     "column": "correction_note",
+     "op": "append",
+     "result": "applied",
+     "before": "[FV-C-036] Not proved that √(log N) is inexpressible in the grammar; needs a human ruling on the answer class (FV-X-012).",
+     "after": "[FV-C-036] Not proved that √(log N) is inexpressible in the grammar; needs a human ruling on the answer class (FV-X-012). [Finalize pass 2026-11-30 PT (SY-G-001): unverified -> refuted. the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and erdos_142_patched holds by relOne_refl: the patched statement is vacuous, not too weak or unsatisfiable (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked. Statement kept as written.]",
+     "why": "SY-G-001"
+    },
+    {
+     "key": "E142-C-0848",
+     "column": "statement",
+     "op": "replace",
+     "result": "applied",
+     "before": "C1's 'opposite crossover' - the asymptotically superior Behrend construction is numerically inferior at every sampled N below 1.7e14 - holds only for the corner-sphere family; centred even-m spheres already win at N = 51,219-52,406 and at every N above about 2.5e8 (to 10^18). The upper-bound half of the angle (Kelley-Meka, Bloom-Sisask and Raghavan weaker than a (ln N)^(-1-c) bound until log10 log10 N ~ 13-35 at equal placeholder constants) is also form-dependent: with Raghavan's v3 Theorem 1.4 the crossover against the (ln N)^(-1)-type bound at c = 1 is at log10 log10 N ~ 8.96.",
+     "after": "C1's 'opposite crossover' - the asymptotically superior Behrend construction is numerically inferior at every sampled N below 1.7e14 - holds only for the corner-sphere family; centred even-m spheres already win at N = 51,219-52,406 [Finalize pass 2026-11-30 PT: 52,406 holds for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)] and at every N above about 2.5e8 (to 10^18). The upper-bound half of the angle (Kelley-Meka, Bloom-Sisask and Raghavan weaker than a (ln N)^(-1-c) bound until log10 log10 N ~ 13-35 at equal placeholder constants) is also form-dependent: with Raghavan's v3 Theorem 1.4 the crossover against the (ln N)^(-1)-type bound at c = 1 is at log10 log10 N ~ 8.96.",
+     "why": "E142-G-0023"
+    },
+    {
+     "key": "E142-C-1718",
+     "op": "add_row",
+     "result": "applied",
+     "row": {
+      "global_id": "E142-C-1718",
+      "dedup_key": "DENSITY|k=5|beta_5(D=6)|MCode2026+XMCcheckA|11/17",
+      "statement": "beta_5(6) = 11/17: the largest density of an infinite 0/1 word with no five ones at positions x, x+d, ..., x+4d for any 1 <= d <= 6 is exactly 11/17. Upper bound: XMC check A (this dossier's own exact code), Bellman-Ford on the window graph, converges at 11/17 in 78 iterations on 7,316,300 states and 13,606,518 edges, while the control 16/25 does not converge in 1500 iterations. Lower bound: a period-34 witness with 22 ones avoids every 5-AP of step <= 6. Reported first by MiniMax Code (mcode-lab) and by Neon 4; absent from the Raff-Zeilberger table (its k = 5 column stops at D = 5), Raff's 2009 thesis and Zeilberger's 2024 addendum.",
+      "claim_tag": "numerical",
+      "qualifier": "exact (own exact code, Claude family; producers in two other families, MiniMax Code and Neon 4); not certificate-checked by a second author",
+      "glm_label": "computer-assisted",
+      "verify_status": "confirmed",
+      "correction_note": "[Finalize pass 2026-11-30 PT] Added because the report states the value as fact (QA-A-05). Source rows: merge-log row XMC-C-046 (adopted, new-to-us) and conflict E142-X-045 (resolved). New to our knowledge only.",
+      "sources": "reconciled/XMC_map.csv XMC-C-046; reconciled/XM_mcode.md §2; arXiv:0907.2831v2",
+      "where_in_dossier": "92_merge_log.csv XMC-C-046; 95 E142-X-045; report §3.7, §14.1, §14.2",
+      "falsifier": "A 0/1 word with no 5-AP of step at most 6 and density above 11/17, or a 5-AP of step at most 6 in the period-34 witness.",
+      "merged_from": "",
+      "clusters": "finalize-pass",
+      "other_models": "mcode:new-to-us"
+     },
+     "why": "QA-A-05"
+    },
+    {
+     "key": "E142-C-1719",
+     "op": "add_row",
+     "result": "applied",
+     "row": {
+      "global_id": "E142-C-1719",
+      "dedup_key": "SOURCE|k=-|licence|OEIS-EULA|CC BY-SA 4.0",
+      "statement": "The OEIS (sequence data and b-files, for example A003002-A003005) is made available under the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0), per the OEIS End-User License Agreement (wiki revision approved 24 Feb 2023); reuse credits the OEIS with a link, and non-share-alike uses need an arrangement with the OEIS Foundation. The GLM atlas's 'OEIS data is CC-BY-NC 4.0' (AGENTS.md known traps; FINDINGS C13) is an error in another model's file (E142-X-383).",
+      "claim_tag": "documentary",
+      "qualifier": "primary (oeis.org/wiki/The_OEIS_End-User_License_Agreement, read 2026-11-30 by the XG1 and XG2 mappers and re-read by QA reviewer A)",
+      "glm_label": "verified",
+      "verify_status": "confirmed",
+      "correction_note": "[Finalize pass 2026-11-30 PT] Added because the report states the licence as fact (QA-A-05). Source rows: merge-log rows XG1-C-218 and XG2-C-063 (error-in-model) and XG2-C-372; conflict E142-X-383 (resolved); gap E142-G-0575 (refuted model issue).",
+      "sources": "https://oeis.org/wiki/The_OEIS_End-User_License_Agreement",
+      "where_in_dossier": "92_merge_log.csv XG1-C-218, XG2-C-063, XG2-C-372; 95 E142-X-383; report §14.1, §14.2, §17.5, §18.1",
+      "falsifier": "An OEIS licence page naming a different licence for the sequence data.",
+      "merged_from": "",
+      "clusters": "finalize-pass",
+      "other_models": "GLM:error-in-model"
+     },
+     "why": "QA-A-05"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/92_merge_log.csv",
+   "sha256_before": "851a78cbf6011500eb01ef937703a374ebf25a18410c24cb3687bb1d91944de3",
+   "sha256_after": "ff1feb8381e22cac0654fa0ea1c261ac46ee5702aa7fa1ce22281f4e49e61a69",
+   "rows_before": 2006,
+   "rows_after": 2006,
+   "rows_changed": 2,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "XG2-C-155",
+     "column": "reason",
+     "op": "replace",
+     "result": "applied",
+     "before": "not adopted as 'the' crossover; open: reproduce Neon's family. Evidence: Family-dependent: note 24 certifies other crossovers (corner sphere first win at N=174,104,654,246,676; centred even-digit sphere first beats base 3 at N=52,406 and wins on (249,794,167, 10^18]). Each number is right only for its own family.. Our reference: C19; 24",
+     "after": "not adopted as 'the' crossover; open: reproduce Neon's family. Evidence: Family-dependent: note 24 certifies other crossovers (corner sphere first win at N=174,104,654,246,676; centred even-digit sphere first beats base 3 at N=52,406 [Finalize pass 2026-11-30 PT: for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)] and wins on (249,794,167, 10^18]). Each number is right only for its own family.. Our reference: C19; 24",
+     "why": "E142-G-0023"
+    },
+    {
+     "key": "XNE-C-167",
+     "column": "reason",
+     "op": "replace",
+     "result": "applied",
+     "before": "not adopted: contradicted by 24. Evidence: Behrend-type sets beat the base-3 set from about 5e4 in better families, and exact optima are not Cantor-like (r_3(211) = 43 vs base-3 count 32).. Our reference: 24 (centred spheres beat base-3 from 52,406); V_extra-construction-frontier-compute V20 (51,219); XNE check C. Finding class: error",
+     "after": "not adopted: contradicted by 24. Evidence: Behrend-type sets beat the base-3 set from about 5e4 in better families, and exact optima are not Cantor-like (r_3(211) = 43 vs base-3 count 32).. Our reference: 24 (centred spheres beat base-3 from 52,406 [Finalize pass 2026-11-30 PT: for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)]); V_extra-construction-frontier-compute V20 (51,219); XNE check C. Finding class: error",
+     "why": "E142-G-0023"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/CO_conflicts.csv",
+   "sha256_before": "8c002dea1be8700f80e1f7ff43abf25d1b5c662ef2c7ad02e19e9de2b30d1780",
+   "sha256_after": "65c285490e8339fa7b0a84c1752fa92caee788661bd4fa082c695f6e12f76666",
+   "rows_before": 50,
+   "rows_after": 50,
+   "rows_changed": 2,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "CO-X-035",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "resolved",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "CO-X-035",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Open for this cluster: note 27 was not in the folder when CO read the inputs; another model's file is a lead, not a source. Keep the interval as the CO-verified statement and 8/27 as reported.",
+     "after": "Open for this cluster: note 27 was not in the folder when CO read the inputs; another model's file is a lead, not a source. Keep the interval as the CO-verified statement and 8/27 as reported. [Finalize pass 2026-11-30 PT: status open -> resolved (SY-G-033, SY-X-004). Note 27 settles beta_3(D) = 8/27 exactly for 19 <= D <= 26 (numerical, exact over the D = 19 window graph; not certificate-checked, because one author wrote generator and checker); merged register row E142-X-001.]",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "CO-X-037",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "equivocation",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "CO-X-037",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Unresolved between other models; the optimum is not unique. No CO check.",
+     "after": "Unresolved between other models; the optimum is not unique. No CO check. [Finalize pass 2026-11-30 PT: status open -> equivocation (SY-G-033, SY-X-009). Note 27 (PL-X-002): Neon's word has no affine image of the Cantor set mod 27 among 486 maps and is a two-of-three-lifts set, which is what Astra's 'ternary' names, so both sides are true; merged register row E142-X-539.]",
+     "why": "SY-G-033"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/SC_conflicts.csv",
+   "sha256_before": "4ed4e56d62409f96ae5a2c702c26bd931dc37ca0dd6324b7e1fe52e118aa024e",
+   "sha256_after": "53400a6ad0620be9b75b93e983e5454dfc89733951d5dfb677cb1093b28c74b3",
+   "rows_before": 61,
+   "rows_after": 61,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "SC-X-022",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "resolved",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "SC-X-022",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Handled by the bounded-differences cluster (C16 says checked independently in this workflow, note 27). Note 09's sandwich is consistent with both sides.",
+     "after": "Handled by the bounded-differences cluster (C16 says checked independently in this workflow, note 27). Note 09's sandwich is consistent with both sides. [Finalize pass 2026-11-30 PT: status open -> resolved (SY-G-033, SY-X-004). Note 27 settles beta_3(D) = 8/27 exactly for 19 <= D <= 26 (numerical, exact over the D = 19 window graph; not certificate-checked, because one author wrote generator and checker); merged register row E142-X-001.]",
+     "why": "SY-G-033"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/XG1_conflicts.csv",
+   "sha256_before": "2b9684e93ddef3f0d4a2e6c3c4ae2582dae3b60161a7c06fe9bb0e4f24d4e321",
+   "sha256_after": "9d1b2a7fda9cbf94f5a7297e05e1b7aa419acf8c0df6b147fe87abbb3220f4d0",
+   "rows_before": 28,
+   "rows_after": 28,
+   "rows_changed": 2,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "XG1-X-009",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "moving-target",
+     "after": "resolved",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XG1-X-009",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Adopted provisionally per C16; note 27 was not in the notes folder at my read.",
+     "after": "Adopted provisionally per C16; note 27 was not in the notes folder at my read. [Finalize pass 2026-11-30 PT: status moving-target -> resolved (SY-G-033, SY-X-004). Note 27 settles beta_3(D) = 8/27 exactly for 19 <= D <= 26 (numerical, exact over the D = 19 window graph; not certificate-checked, because one author wrote generator and checker); merged register row E142-X-001.]",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XG1-X-011",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "equivocation",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XG1-X-011",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Unresolved; our V51 shows the ternary Cantor set mod 27 attains 8/27, so the optimum is not unique and at least one optimum is Cantor-type.",
+     "after": "Unresolved; our V51 shows the ternary Cantor set mod 27 attains 8/27, so the optimum is not unique and at least one optimum is Cantor-type. [Finalize pass 2026-11-30 PT: status open -> equivocation (SY-G-033, SY-X-009). Note 27 (PL-X-002): Neon's word has no affine image of the Cantor set mod 27 among 486 maps and is a two-of-three-lifts set, which is what Astra's 'ternary' names, so both sides are true; merged register row E142-X-539.]",
+     "why": "SY-G-033"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/XG2_conflicts.csv",
+   "sha256_before": "c01b34a26a00cdd59cb478af947f1a170dfb3932547c823b4e68c237b1d4a2c9",
+   "sha256_after": "e0fa1ce765510053d12d634333f788c7b5ba76772f529244edbf7d1ee22c000b",
+   "rows_before": 47,
+   "rows_after": 47,
+   "rows_changed": 2,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "XG2-X-020",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "resolved",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XG2-X-020",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Open until our note 27 (workflow 2) confirms; three other-model implementations agree; lower witness verified.",
+     "after": "Open until our note 27 (workflow 2) confirms; three other-model implementations agree; lower witness verified. [Finalize pass 2026-11-30 PT: status open -> resolved (SY-G-033, SY-X-004). Note 27 settles beta_3(D) = 8/27 exactly for 19 <= D <= 26 (numerical, exact over the D = 19 window graph; not certificate-checked, because one author wrote generator and checker); merged register row E142-X-001.]",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XG2-X-046",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Each number is right for its own family (C19); Neon's family not reproduced.",
+     "after": "Each number is right for its own family (C19); Neon's family not reproduced. [Finalize pass 2026-11-30 PT: the centred even-digit sphere's 52,406 holds for bottom or symmetric windows; with an arbitrary translate its first win is 51,219 (E142-X-103, E142-G-0023).]",
+     "why": "E142-G-0023"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/XCA_conflicts.csv",
+   "sha256_before": "2435fd6da6f44c57c4a937786f8ffa2db5d5357dd02cec193d13897a89003ba2",
+   "sha256_after": "7098e820d5335007ad9a1b49716e423fde7e1c00dd15c523d55a37eb62162eda",
+   "rows_before": 24,
+   "rows_after": 24,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "XCA-X-010",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "moving-target",
+     "after": "resolved",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XCA-X-010",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Compatible (the interval contains 8/27); the exact value is another model's computer-assisted result, independently checked in workflow-2 note 27 (not on disk when this map was written).",
+     "after": "Compatible (the interval contains 8/27); the exact value is another model's computer-assisted result, independently checked in workflow-2 note 27 (not on disk when this map was written). [Finalize pass 2026-11-30 PT: status moving-target -> resolved (SY-G-033, SY-X-004). Note 27 settles beta_3(D) = 8/27 exactly for 19 <= D <= 26 (numerical, exact over the D = 19 window graph; not certificate-checked, because one author wrote generator and checker); merged register row E142-X-001.]",
+     "why": "SY-G-033"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/XNE_conflicts.csv",
+   "sha256_before": "20df309863332b4a1e5a9100396ca1e90244bb1076d1d6c7e4805fa2e7bbd5db",
+   "sha256_after": "26bc28c24686ca9b3999c51036203af0c920f295c3ed3235bedf577dc46b3b7f",
+   "rows_before": 33,
+   "rows_after": 33,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "XNE-X-001",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "resolved",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XNE-X-001",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Lower bound agreed by all (V51; XNE check A). The upper certificate has not been replayed by a lane we can check; lab/neon_plateau_replay (another model) is a lead only.",
+     "after": "Lower bound agreed by all (V51; XNE check A). The upper certificate has not been replayed by a lane we can check; lab/neon_plateau_replay (another model) is a lead only. [Finalize pass 2026-11-30 PT: status open -> resolved (SY-G-033, SY-X-004). Note 27 settles beta_3(D) = 8/27 exactly for 19 <= D <= 26 (numerical, exact over the D = 19 window graph; not certificate-checked, because one author wrote generator and checker); merged register row E142-X-001.]",
+     "why": "SY-G-033"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/CO_gaps.csv",
+   "sha256_before": "6fa64a5cea9273445018871d022c77f6bd29529c5751cf5d3ca5958221f78dbe",
+   "sha256_after": "05a9c69ef2644f24f952d10132533ef2484aecc1ec93c6edb7d4d2b0800d553f",
+   "rows_before": 98,
+   "rows_after": 98,
+   "rows_changed": 2,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "CO-G-051",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "CO-G-051",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "C2's periodic search stopped at period 68; the exact value of delta_3(19) is open in the Opus record. Other teams claim exactly 8/27 (three implementations); cross-cutting C16 says note 27 checks it, but note 27 was not present when this file was written.",
+     "after": "C2's periodic search stopped at period 68; the exact value of delta_3(19) is open in the Opus record. Other teams claim exactly 8/27 (three implementations); cross-cutting C16 says note 27 checks it, but note 27 was not present when this file was written. [Finalize pass 2026-11-30 PT: status open -> fixed, matching registry row E142-G-1459, which M2 fixed on 2026-11-30: note 27 recomputed beta_3(D) = 8/27 for 19 <= D <= 26 (numerical, exact; not certificate-checked) (SY-G-033).]",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "CO-G-093",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "CO-G-093",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Cross-cutting C16 and the XM delta say note 27 independently checks delta_3(19..26) = 8/27, but no note 27 was in the folder when this cluster was reconciled (2026-11-30, about 03:30-04:30 PT); the CO record keeps the C2 interval as its own verified statement.",
+     "after": "Cross-cutting C16 and the XM delta say note 27 independently checks delta_3(19..26) = 8/27, but no note 27 was in the folder when this cluster was reconciled (2026-11-30, about 03:30-04:30 PT); the CO record keeps the C2 interval as its own verified statement. [Finalize pass 2026-11-30 PT: status open -> fixed, matching registry row E142-G-0518, which M2 fixed on 2026-11-30: note 27 has been on disk since 2026-11-30 04:40 PT and its verdict is in ledger row E142-C-0458 (SY-G-033).]",
+     "why": "SY-G-033"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/XG2_gaps.csv",
+   "sha256_before": "1f73da773678cbfcfcb43181a9c034192e82cf21aff0b5d934e235713ab88168",
+   "sha256_after": "976c195fbfe88c1f53b08292fe5801e6c04a29778118fb32c008845dbacb01a2",
+   "rows_before": 198,
+   "rows_after": 198,
+   "rows_changed": 2,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "XG2-G-002",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XG2-G-002",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Model: closed at 0bdf2c9 (8/27 for 19<=D<=26, Neon Rust + Astra C++ replay). Neon dedupe.json still lists 'exact alpha_{3,19} in [8/27, 875/2774]'. Our C16 keeps the interval [8/27, 875/2774] until our note 27 (workflow 2) confirms; the lower witness is verified (XG2-K1).",
+     "after": "Model: closed at 0bdf2c9 (8/27 for 19<=D<=26, Neon Rust + Astra C++ replay). Neon dedupe.json still lists 'exact alpha_{3,19} in [8/27, 875/2774]'. Our C16 keeps the interval [8/27, 875/2774] until our note 27 (workflow 2) confirms; the lower witness is verified (XG2-K1). [Finalize pass 2026-11-30 PT: status open -> fixed, matching registry row E142-G-1459, which M2 fixed on 2026-11-30: note 27 recomputed beta_3(D) = 8/27 for 19 <= D <= 26 (numerical, exact; not certificate-checked) (SY-G-033).]",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XG2-G-192",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XG2-G-192",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Three implementations (Neon Rust x2, Astra C++) on the same shared machine agree; none is ours; C16 keeps the interval until note 27.",
+     "after": "Three implementations (Neon Rust x2, Astra C++) on the same shared machine agree; none is ours; C16 keeps the interval until note 27. [Finalize pass 2026-11-30 PT: status open -> fixed, matching registry row E142-G-0798, which M2 fixed on 2026-11-30: note 27 adds this dossier's own exact recomputation of 8/27 (numerical, not certificate-checked) (SY-G-033).]",
+     "why": "SY-G-033"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/XNE_gaps.csv",
+   "sha256_before": "550929eb70d7bf2ac6d03d0cd511ad626c94f25bc45c9289a87d2338b88adf31",
+   "sha256_after": "c334f90797c2d0f3f2ed73bc7c67e706bcfb8ad5ab6b1645c4d2f4d9cb77a451",
+   "rows_before": 96,
+   "rows_after": 96,
+   "rows_changed": 4,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "XNE-G-096",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XNE-G-096",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Research-notes folder listing 2026-11-30.",
+     "after": "Research-notes folder listing 2026-11-30. [Finalize pass 2026-11-30 PT: status open -> fixed, matching registry row E142-G-1524, which M2 fixed on 2026-11-30: note 27 has been on disk since 2026-11-30 04:40 PT and its verdict is in ledger row E142-C-0458 (SY-G-033).]",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XNE-G-082",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XNE-G-082",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Ratios for D >= 10 use the open cells.",
+     "after": "Ratios for D >= 10 use the open cells. [Finalize pass 2026-11-30 PT: status open -> fixed, matching registry row E142-G-0572, which M2 fixed on 2026-11-30: beta_3(20..26) = 8/27 is recomputed in note 27 (numerical, exact; not certificate-checked) (SY-G-033).]",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XNE-G-042",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XNE-G-042",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Neon's falsifiers. XNE: lower bounds checked; the upper certificates for beta_3(19) and beta_5(6) were not replayed outside the Gemini lane by us (lead: lab/neon_plateau_replay, another model's C++ replay, not run).",
+     "after": "Neon's falsifiers. XNE: lower bounds checked; the upper certificates for beta_3(19) and beta_5(6) were not replayed outside the Gemini lane by us (lead: lab/neon_plateau_replay, another model's C++ replay, not run). [Finalize pass 2026-11-30 PT: status open -> fixed (SY-G-033, SY-X-010). The values now have this dossier's own exact checks: beta_3(19..26) = 8/27 (note 27; E142-C-0458), beta_5(6) = 11/17 (XMC check A; E142-X-045; ledger row E142-C-1718), beta_4(7) and beta_4(8) = 6/11 (XMC check K4; reconciled/XM_mcode.md §2), with beta_4(9..10) = 6/11 derived (reconciled/XM_neon.md §2). All are Claude-family code; a third-family replay is still missing (report §14.3).]",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XNE-G-036",
+     "column": "detail",
+     "op": "replace",
+     "result": "applied",
+     "before": "XNE: family-specific (full-box corner spheres); C1 corner spheres win from 1.741e14 and centred even-m spheres from 52,406 (51,219), note 24; the comparison is with the base-3 set, not r_3.",
+     "after": "XNE: family-specific (full-box corner spheres); C1 corner spheres win from 1.741e14 and centred even-m spheres from 52,406 (51,219) [Finalize pass 2026-11-30 PT: 52,406 holds for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)], note 24; the comparison is with the base-3 set, not r_3.",
+     "why": "E142-G-0023"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/XCA_gaps.csv",
+   "sha256_before": "1c76a18da8c17c05f2cc70b44aba53af81a59c3be6703688444b73c945f6162c",
+   "sha256_after": "a91136e3915037089df734bbef5ed867e3d7fe2348011a8553fa23bc4c4a80b7",
+   "rows_before": 89,
+   "rows_after": 89,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "XCA-G-047",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "accepted",
+     "why": "SY-G-033"
+    },
+    {
+     "key": "XCA-G-047",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "The corpus leaves beta_3(19) open in [8/27, 875/2774]; Neon 4 reports 8/27 exactly for 19 <= D <= 26 (2026-11-30 00:05 PT).",
+     "after": "The corpus leaves beta_3(19) open in [8/27, 875/2774]; Neon 4 reports 8/27 exactly for 19 <= D <= 26 (2026-11-30 00:05 PT). [Finalize pass 2026-11-30 PT: status open -> accepted (SY-G-033, SY-X-004). Our records are settled by note 27 (E142-C-0458; E142-X-001). The Codex corpus files keep the interval [8/27, 875/2774], which contains the value and is therefore stale but not wrong; they are another model's files and are not edited here.]",
+     "why": "SY-G-033"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/FV_claims.csv",
+   "sha256_before": "18a5a1b50e637dd86f7c049dadc5832607a54752124e1cfb10ef3e189a3c130e",
+   "sha256_after": "c366c78d1d8c5c3dfb52a82bdd6bfbcc2c5bcf921b42d5c34aafacf4a1ffb9d4",
+   "rows_before": 43,
+   "rows_after": 43,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "FV-C-036",
+     "column": "verify_status",
+     "op": "set",
+     "result": "applied",
+     "before": "unverified",
+     "after": "refuted",
+     "why": "SY-G-001"
+    },
+    {
+     "key": "FV-C-036",
+     "column": "correction_note",
+     "op": "append",
+     "result": "applied",
+     "before": "Not proved that √(log N) is inexpressible in the grammar; needs a human ruling on the answer class (FV-X-012).",
+     "after": "Not proved that √(log N) is inexpressible in the grammar; needs a human ruling on the answer class (FV-X-012). [Finalize pass 2026-11-30 PT (SY-G-001): unverified -> refuted. the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and erdos_142_patched holds by relOne_refl: the patched statement is vacuous, not too weak or unsatisfiable (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked. Statement kept as written.]",
+     "why": "SY-G-001"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/FV_gaps.csv",
+   "sha256_before": "12967bd63a85f6a9af48ab9c1caf3386c585d8e0821cfe5ae646b35817f69251",
+   "sha256_after": "01c554a4e9db23d0549dbe2fe74463f8d506e8837b8568f43e4253b13825d03f",
+   "rows_before": 28,
+   "rows_after": 28,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "FV-G-026",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "refuted",
+     "why": "SY-G-001"
+    },
+    {
+     "key": "FV-G-026",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "lean/Erdos142Patched.lean (another model) uses an ℕ-valued formula grammar with floors and no exp; see FV-X-012.",
+     "after": "lean/Erdos142Patched.lean (another model) uses an ℕ-valued formula grammar with floors and no exp; see FV-X-012. [Finalize pass 2026-11-30 PT: status open -> refuted (SY-G-001): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and erdos_142_patched holds by relOne_refl: the patched statement is vacuous, not too weak or unsatisfiable (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked.]",
+     "why": "SY-G-001"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/FV_conflicts.csv",
+   "sha256_before": "ee55d196aa0533a7e5ac883e9c42954e481ae0d2dd51dfeedf032862fee383dd",
+   "sha256_after": "7e4219194a0ca9c47e401aae358a84692d75761d5f720343987834ad84dd550f",
+   "rows_before": 12,
+   "rows_after": 12,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "FV-X-012",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "resolved",
+     "why": "SY-G-001"
+    },
+    {
+     "key": "FV-X-012",
+     "column": "resolution",
+     "op": "append",
+     "result": "applied",
+     "before": "Needs a human ruling on the answer class; the objection is derived, not proved",
+     "after": "Needs a human ruling on the answer class; the objection is derived, not proved [Finalize pass 2026-11-30 PT: status open -> resolved (SY-G-001): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and erdos_142_patched holds by relOne_refl: the patched statement is vacuous, not too weak or unsatisfiable (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked.]",
+     "why": "SY-G-001"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/AC_claims.csv",
+   "sha256_before": "0b9de06e76d2c9e6d192e5abdd770b7072eda4a7ac060bed08f7dd656a82a02c",
+   "sha256_after": "8736a4daaa750c85f2ec48b249c87997df8969e5578a614f95a12099f8a3d1ee",
+   "rows_before": 219,
+   "rows_after": 219,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "AC-C-021",
+     "column": "glm_label",
+     "op": "set",
+     "result": "applied",
+     "before": "proof-checked",
+     "after": "verified",
+     "why": "SY-G-003"
+    },
+    {
+     "key": "AC-C-021",
+     "column": "correction_note",
+     "op": "append",
+     "result": "applied",
+     "before": "V_analogues V16 corrected 06's explanation (not arXiv v1 vs FOCS). C1 applied: V16 names only v1, but v2 also says 1/11 (90 C-01). C2 applied for the refereed record.",
+     "after": "V_analogues V16 corrected 06's explanation (not arXiv v1 vs FOCS). C1 applied: V16 names only v1, but v2 also says 1/11 (90 C-01). C2 applied for the refereed record. [Finalize pass 2026-11-30 PT (SY-G-003, SY-C-010): glm_label proof-checked -> verified. No formal proof of Kelley-Meka exists (LeanAPAP's integer theorem is sorry); under the ledger's mapping a refereed, confirmed result is 'verified', as in UP-C-024, LO-C-098 and IU-C-036.]",
+     "why": "SY-G-003"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/SY_gaps.csv",
+   "sha256_before": "e5d58ac031b664fd8a0e6a70040b27a50f0cbd4b4d6728a49c803c9f77a2fd80",
+   "sha256_after": "31e041e78e6e77296db73ac61f3419173fe3d3af383f31a9f93bc50ba1228fc5",
+   "rows_before": 36,
+   "rows_after": 36,
+   "rows_changed": 3,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "SY-G-001",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "E142-G-0349"
+    },
+    {
+     "key": "SY-G-001",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "FV-C-036 (conjecture, unverified), FV-G-026 (concern, open) and FV-X-012 (open) say the N-valued grammar of lean/Erdos142Patched.lean may be unable to express Behrend-shaped answers, so the patched statement may be false. The grammar contains Mazzanti's basis, so it expresses r_k itself and the statement is vacuous (SY-C-001).",
+     "after": "FV-C-036 (conjecture, unverified), FV-G-026 (concern, open) and FV-X-012 (open) say the N-valued grammar of lean/Erdos142Patched.lean may be unable to express Behrend-shaped answers, so the patched statement may be false. The grammar contains Mazzanti's basis, so it expresses r_k itself and the statement is vacuous (SY-C-001). [Finalize pass 2026-11-30 PT: status open -> fixed. FV-C-036 (ledger E142-C-0647) is marked refuted, FV-G-026 (E142-G-0713) refuted and FV-X-012 resolved (E142-X-216 was already resolved), each with the date and SY-C-001 (E142-C-0644); note 25's text carries dated inline corrections; every row is kept.]",
+     "why": "E142-G-0349"
+    },
+    {
+     "key": "SY-G-003",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "E142-G-0032"
+    },
+    {
+     "key": "SY-G-003",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "No formal proof of Kelley-Meka exists (LeanAPAP's integer theorem is sorry; R_formal-ai digest s2.3); under the refereed mapping the label is 'verified'.",
+     "after": "No formal proof of Kelley-Meka exists (LeanAPAP's integer theorem is sorry; R_formal-ai digest s2.3); under the refereed mapping the label is 'verified'. [Finalize pass 2026-11-30 PT: status open -> fixed. AC-C-021 in reconciled/AC_claims.csv and its ledger row E142-C-0141 now carry glm_label verified instead of proof-checked, with a dated note (refereed and confirmed maps to verified, as in UP-C-024, LO-C-098 and IU-C-036).]",
+     "why": "E142-G-0032"
+    },
+    {
+     "key": "SY-G-033",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "E142-G-0350"
+    },
+    {
+     "key": "SY-G-033",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "The 8/27 plateau, the structure of the D = 19 optimum and beta_5(6) = 11/17 stay open or moving-target in CO, SC, XG1, XG2, XCA and XNE rows (listed in SY-X-004, SY-X-009 and SY-X-010).",
+     "after": "The 8/27 plateau, the structure of the D = 19 optimum and beta_5(6) = 11/17 stay open or moving-target in CO, SC, XG1, XG2, XCA and XNE rows (listed in SY-X-004, SY-X-009 and SY-X-010). [Finalize pass 2026-11-30 PT: status open -> fixed. The stale cluster rows now carry dated statuses: conflicts CO-X-035, SC-X-022, XG1-X-009, XG2-X-020, XCA-X-010 and XNE-X-001 are resolved (as E142-X-001); CO-X-037 and XG1-X-011 are equivocations (as E142-X-539); gaps CO-G-051, XG2-G-002, CO-G-093, XNE-G-096, XG2-G-192 and XNE-G-082 are fixed in their cluster files too (M2 had fixed them in this registry); XNE-G-042 (E142-G-1334) is fixed and XCA-G-047 (E142-G-0361) accepted. beta_5(6) = 11/17 now has ledger row E142-C-1718.]",
+     "why": "E142-G-0350"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/UP_gaps.csv",
+   "sha256_before": "d88215d9cd4a0a9699d72f89dc5183314ea9f4b94a38a3fd08dd77d8ef103c18",
+   "sha256_after": "a33032414a5187dc134098c0abf4e656912e5d41125c59fa5db8e48736f26ef6",
+   "rows_before": 104,
+   "rows_after": 104,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "UP-G-042",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "E142-G-0024"
+    },
+    {
+     "key": "UP-G-042",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "It takes 1/11 for the ENT version from an MSP search snippet; the published ENT abstract says 1/12, so the refereed answer is j ≤ 4096 (k ≥ 4097).",
+     "after": "It takes 1/11 for the ENT version from an MSP search snippet; the published ENT abstract says 1/12, so the refereed answer is j ≤ 4096 (k ≥ 4097). [Finalize pass 2026-11-30 PT: status open -> fixed. Note 23 now carries a dated inline correction next to each statement of j <= 2048, and the original sentences are kept: the refereed-only answer is j <= 4096 (k >= 4097), because 1/11 appears only in the arXiv v1 and v2 abstracts of the Bloom-Sisask exposition and the published version states 1/12 (E142-X-212, resolved; E142-C-0783).]",
+     "why": "E142-G-0024"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/SC_gaps.csv",
+   "sha256_before": "8ce132981dbfdf27cef68815211405eb7d7fd71fa7388252ec13446c8874a7b9",
+   "sha256_after": "1e428be3fab638232fca98b6f01dd18fc5a3ddda0939298922f0a25be28a78c5",
+   "rows_before": 118,
+   "rows_after": 118,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "SC-G-109",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "E142-G-0023"
+    },
+    {
+     "key": "SC-G-109",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "C19 says a centred sphere first beats base-3 at N = 52,406; ledger V_extra-construction-frontier-compute V20 corrected this to 51,219 (arbitrary translates).",
+     "after": "C19 says a centred sphere first beats base-3 at N = 52,406; ledger V_extra-construction-frontier-compute V20 corrected this to 51,219 (arbitrary translates). [Finalize pass 2026-11-30 PT: status open -> fixed. Every register statement of 52,406 as the first win of the centred even-m sphere now carries the window qualifier: 52,406 holds for bottom or symmetric windows, and with an arbitrary translate the first win is 51,219 (E142-X-103). The report uses 51,219 with that caveat. Cross-cutting resolution C19 itself is text in the workflow-2 task, not a project file, so it is unchanged.]",
+     "why": "E142-G-0023"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/CO_claims.csv",
+   "sha256_before": "e4dbf68bfd249bd94e098cf9cddfe2cdd383b351c0891f00612969e9641d7b09",
+   "sha256_after": "908bc94226c064b1cd3503d4a000af93b5f02491d3d894eb9e94f39c0f0817f7",
+   "rows_before": 214,
+   "rows_after": 214,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "CO-C-108",
+     "column": "statement",
+     "op": "replace",
+     "result": "applied",
+     "before": "C1's 'opposite crossover' - the asymptotically superior Behrend construction is numerically inferior at every sampled N below 1.7e14 - holds only for the corner-sphere family; centred even-m spheres already win at N = 51,219-52,406 and at every N above about 2.5e8 (to 10^18). The upper-bound half of the angle (Kelley-Meka, Bloom-Sisask and Raghavan weaker than a (ln N)^(-1-c) bound until log10 log10 N ~ 13-35 at equal placeholder constants) is also form-dependent: with Raghavan's v3 Theorem 1.4 the crossover against the (ln N)^(-1)-type bound at c = 1 is at log10 log10 N ~ 8.96.",
+     "after": "C1's 'opposite crossover' - the asymptotically superior Behrend construction is numerically inferior at every sampled N below 1.7e14 - holds only for the corner-sphere family; centred even-m spheres already win at N = 51,219-52,406 [Finalize pass 2026-11-30 PT: 52,406 holds for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)] and at every N above about 2.5e8 (to 10^18). The upper-bound half of the angle (Kelley-Meka, Bloom-Sisask and Raghavan weaker than a (ln N)^(-1-c) bound until log10 log10 N ~ 13-35 at equal placeholder constants) is also form-dependent: with Raghavan's v3 Theorem 1.4 the crossover against the (ln N)^(-1)-type bound at c = 1 is at log10 log10 N ~ 8.96.",
+     "why": "E142-G-0023"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/BG_conflicts.csv",
+   "sha256_before": "9af33d2dec543004dfd6735366bf2b3a40394c53a95f791960d423d0d593a25c",
+   "sha256_after": "42544334913a31530226aff01e81f29af9ab416431e0e0142450b4426f9142d3",
+   "rows_before": 53,
+   "rows_after": 53,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "BG-X-025",
+     "column": "side_b",
+     "op": "replace",
+     "result": "applied",
+     "before": "GGK: the sphere method is best for 10^9 <= n <= 10^65 (V_beliefs-games M08); note 24: 52,406 for an even-m centred sphere.",
+     "after": "GGK: the sphere method is best for 10^9 <= n <= 10^65 (V_beliefs-games M08); note 24: 52,406 for an even-m centred sphere [Finalize pass 2026-11-30 PT: 52,406 holds for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)].",
+     "why": "E142-G-0023"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/XG2_map.csv",
+   "sha256_before": "ac4229b65700c740b1878c8ebc7bf069a952518db25ea2631b9ca1ed4d8c4d88",
+   "sha256_after": "937ee7217e505cb9a9059b7fc46f8a4173867cab9f12102de27ca2396a730f90",
+   "rows_before": 517,
+   "rows_after": 517,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "XG2-C-155",
+     "column": "evidence",
+     "op": "replace",
+     "result": "applied",
+     "before": "Family-dependent: note 24 certifies other crossovers (corner sphere first win at N=174,104,654,246,676; centred even-digit sphere first beats base 3 at N=52,406 and wins on (249,794,167, 10^18]). Each number is right only for its own family.",
+     "after": "Family-dependent: note 24 certifies other crossovers (corner sphere first win at N=174,104,654,246,676; centred even-digit sphere first beats base 3 at N=52,406 [Finalize pass 2026-11-30 PT: for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)] and wins on (249,794,167, 10^18]). Each number is right only for its own family.",
+     "why": "E142-G-0023"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/reconciled/XNE_map.csv",
+   "sha256_before": "b421502e8fd30d2fac6a9b70473d0a1b2a36251c417aa4db5bb78f9ffad8ebd9",
+   "sha256_after": "b96a6f91e2e58acfb403a121c80a23f9ce63c030f145a6f4b781f9f706365a18",
+   "rows_before": 253,
+   "rows_after": 253,
+   "rows_changed": 1,
+   "rows_added": 0,
+   "events": [
+    {
+     "key": "XNE-C-167",
+     "column": "our_reference",
+     "op": "replace",
+     "result": "applied",
+     "before": "24 (centred spheres beat base-3 from 52,406); V_extra-construction-frontier-compute V20 (51,219); XNE check C",
+     "after": "24 (centred spheres beat base-3 from 52,406 [Finalize pass 2026-11-30 PT: for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)]); V_extra-construction-frontier-compute V20 (51,219); XNE check C",
+     "why": "E142-G-0023"
+    }
+   ]
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/94_gaps_registry.md",
+   "sha256_before": "967c562e2be45bafd1ae30a1df6124911b9a4aa3c9bbc000b61f5b19de96ec29",
+   "sha256_after": "e5a5bfe049374e7819bbcde63c424eb884503440c1d84b3d628d8a751070e280",
+   "line_ending": "CRLF",
+   "regenerated": "counts and tables from the CSV; finalize section"
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/95_conflicts_register.md",
+   "sha256_before": "583f89efbd01258af60af1526edda1a88fa3cb5046910568d08a50961411f436",
+   "sha256_after": "3b49aeac93d0f213748038e83d9c398ea2815c5d13b097e1e26c1f5ce6570773",
+   "line_ending": "CRLF",
+   "regenerated": "counts and tables from the CSV; finalize section"
+  },
+  {
+   "file": "research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md",
+   "sha256_before": "2ec6f8efde742199a5f9c0c6e6d20170b9934ebca2c993a73c827f779e1f3744",
+   "sha256_after": "03166f6bf35edc1fe8baf42db2a8243368ae6076461ae70f6a5a1b4489b3c7b7",
+   "line_ending": "CRLF",
+   "regenerated": "counts and tables from the CSV; finalize section"
+  }
+ ],
+ "summary": {
+  "claims": {
+   "not-checked": 269,
+   "confirmed": 1031,
+   "corrected": 300,
+   "unverified": 90,
+   "refuted": 29
+  },
+  "claims_total": 1719,
+  "gaps_total": 1764,
+  "gaps_status": {
+   "open": 1228,
+   "accepted": 114,
+   "fixed": 375,
+   "refuted": 34,
+   "unknown": 13
+  },
+  "gaps_class": {
+   "error": 268,
+   "bug": 16,
+   "issue": 295,
+   "problem": 75,
+   "concern": 152,
+   "dilemma": 32,
+   "conflict": 19,
+   "gap": 680,
+   "hole": 82,
+   "blindspot": 145
+  },
+  "gaps_severity": {
+   "high": 82,
+   "medium": 1027,
+   "low": 655
+  },
+  "conflicts_total": 569,
+  "conflicts_status": {
+   "resolved": 413,
+   "open": 62,
+   "source-dependent": 41,
+   "moving-target": 22,
+   "equivocation": 31
+  }
+ }
+}

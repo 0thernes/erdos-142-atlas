@@ -304,6 +304,10 @@ The constant is not known to be optimal. The EHPS torus building block has area 
 - If the collapse holds with a single `c_k` per step, O-C1 is supported.
 - If the exponent changes continuously with k, the staircase is false; the k-flow is not the right coordinate.
 
+### 5.4 The nilmanifold tower: a first finite rung (2026-12-01)
+
+The atlas's informal obstruction tower (Fourier → Bohr → Heisenberg → k-step nilmanifold) had never been tested. MCode COMB-041, using tsotchke's prebuilt `libirrep.dll`, computes the maximum density of 4-AP-free subsets of the finite Heisenberg quotient `H_m`: at `m=4` it is exactly `1/2` (32 of 64, 1,664 distinct 4-APs), against `3/4` for the cyclic group `Z_4`; at `m=3` the quotient has no 4-APs at all (every element has order dividing 3). This is a finite first rung, not a theorem about the genuine nilmanifold, and it improves no bound on `r_k(N)`; but it is the first numerical evidence in the direction the tower predicts (MC25, MCB12, MCB13). [`mega-atlas COMB-041`](https://github.com/0thernes/unsolved-problems-mega-atlas)
+
 ---
 
 ## 6. The local-maximum game

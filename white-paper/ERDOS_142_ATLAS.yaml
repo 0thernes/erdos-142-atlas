@@ -379,15 +379,22 @@ sections:
     \ is a separate, tractable research lane.\n\n### 5.3 The staircase tests\n\n- Compute the best known construction size\
     \ for k=3..16; fit `−log(r/N)` vs `(log N)^{1/⌈log₂ k⌉}`; test data collapse.\n- If the collapse holds with a single `c_k`\
     \ per step, O-C1 is supported.\n- If the exponent changes continuously with k, the staircase is false; the k-flow is not\
-    \ the right coordinate.\n\n\n## 6. The local-maximum game\n\n### 6.1 The commitment experiment\n\nSplit `[2m]` into adjacent\
-    \ halves. Player 1 chooses a maximum admissible subset `A` of the left half; Player 2 keeps `A` and adds as many points\
-    \ of the right half as possible. `T(A)` is the best total. The difference `r_k(2m) − max_A T(A)` measures the cost of\
-    \ committing to a local maximum.\n\n| k | m | r_k(m) | Optimal left halves | Best completed totals | r_k(2m) |\n|---|---:|---:|---:|---|---:|\n\
-    | 3 | 7 | 4 | 10 | 6 (5 moves), 7 (4), 8 (1) | 8 |\n| 3 | 12 | 6 | 25 | 8 (16), 9 (9) | 10 |\n| 3 | 14 | 8 | 1 | 9 (unique)\
-    \ | 11 |\n| 3 | 18 | 8 | 97 | 9 (3), 10 (17), 11 (28), 12 (44), 13 (4), 14 (1) | 14 |\n| 3 | 20 | 9 | 2 | 12 (both) |\
-    \ 15 |\n| 4 | 15 | 10 | 2 | 16 (both) | 18 |\n\nNine of fifty exhaustive cases rule out **every** optimal left half as\
-    \ the start of a globally optimal solution. At `(k,m)=(3,12)`, the best union of **subsets of two local maxima** is 9\
-    \ while `r_3(24)=10`; at `(5,8)`, 12 vs 13.\n\n### 6.2 The ternary obstruction\n\nLet `C_t` be the `t`-digit ternary integers\
+    \ the right coordinate.\n\n### 5.4 The nilmanifold tower: a first finite rung (2026-12-01)\n\nThe atlas's informal obstruction\
+    \ tower (Fourier → Bohr → Heisenberg → k-step nilmanifold) had never been tested. MCode COMB-041, using tsotchke's prebuilt\
+    \ `libirrep.dll`, computes the maximum density of 4-AP-free subsets of the finite Heisenberg quotient `H_m`: at `m=4`\
+    \ it is exactly `1/2` (32 of 64, 1,664 distinct 4-APs), against `3/4` for the cyclic group `Z_4`; at `m=3` the quotient\
+    \ has no 4-APs at all (every element has order dividing 3). This is a finite first rung, not a theorem about the genuine\
+    \ nilmanifold, and it improves no bound on `r_k(N)`; but it is the first numerical evidence in the direction the tower\
+    \ predicts (MC25, MCB12, MCB13). [`mega-atlas COMB-041`](https://github.com/0thernes/unsolved-problems-mega-atlas)\n\n\
+    \n## 6. The local-maximum game\n\n### 6.1 The commitment experiment\n\nSplit `[2m]` into adjacent halves. Player 1 chooses\
+    \ a maximum admissible subset `A` of the left half; Player 2 keeps `A` and adds as many points of the right half as possible.\
+    \ `T(A)` is the best total. The difference `r_k(2m) − max_A T(A)` measures the cost of committing to a local maximum.\n\
+    \n| k | m | r_k(m) | Optimal left halves | Best completed totals | r_k(2m) |\n|---|---:|---:|---:|---|---:|\n| 3 | 7 |\
+    \ 4 | 10 | 6 (5 moves), 7 (4), 8 (1) | 8 |\n| 3 | 12 | 6 | 25 | 8 (16), 9 (9) | 10 |\n| 3 | 14 | 8 | 1 | 9 (unique) |\
+    \ 11 |\n| 3 | 18 | 8 | 97 | 9 (3), 10 (17), 11 (28), 12 (44), 13 (4), 14 (1) | 14 |\n| 3 | 20 | 9 | 2 | 12 (both) | 15\
+    \ |\n| 4 | 15 | 10 | 2 | 16 (both) | 18 |\n\nNine of fifty exhaustive cases rule out **every** optimal left half as the\
+    \ start of a globally optimal solution. At `(k,m)=(3,12)`, the best union of **subsets of two local maxima** is 9 while\
+    \ `r_3(24)=10`; at `(5,8)`, 12 vs 13.\n\n### 6.2 The ternary obstruction\n\nLet `C_t` be the `t`-digit ternary integers\
     \ using only digits 0 and 1 (leading zeros allowed). There is no carry in `a+c=2b` for `a,b,c∈C_t`; each digit equation\
     \ forces all three digits equal, so `C_t` is 3-AP-free. For every `x∈[0,3^t−1]\\C_t`, write `x=2b−a` digit by digit: for\
     \ digits `0,1,2` take `(a_i,b_i)=(0,0),(1,1),(0,1)`. At least one digit is 2, so `a<b<x`; hence every missing point in\

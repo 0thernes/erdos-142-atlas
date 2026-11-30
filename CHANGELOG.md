@@ -8,7 +8,7 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 - Round-2 Sherali-Adams breaks `1/2` at N=17 and its limit is at most `0.480612`; the five-tier hierarchy is LP1 > SA_R1 > SoS2 > SA_R2 > SoS4 >> r3.
 - Opposite-regime boundary correction: at N=7,k=4 two deletions are needed; exact counts for 1 <= N <= 2k. Complement-triple census; r3/r65 positive-density form (1/62 at Raghavan 1/6).
 - Tsotchke stack audit: 27 public repos mapped to #142 gaps; 3-body annealer baseline matches r3(N) at 19/21 lengths; Lee-Yang zero fit N^-0.627 (R^2 0.9988).
-- Google-AI corrections C1-C19 applied; 426 findings / 104 bounds; white paper 0.3.0 with Appendices J-P.
+- Google-AI corrections C1-C19 applied; 427 findings / 104 bounds; white paper 0.3.0 with Appendices J-P.
 
 ## Unreleased
 

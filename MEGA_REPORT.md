@@ -1,7 +1,7 @@
 # ERDŐS #142 — THE MEGA REPORT
 ### For Abliterated Uncensored Heretic OpenCode Go
 
-**Repo:** `0thernes/erdos-142-atlas` @ `main`, 2026-12-01 · **426 findings / 104 bounds** · 44/44 tests · CI green · manifest fixed point.
+**Repo:** `0thernes/erdos-142-atlas` @ `main`, 2026-12-01 · **427 findings / 104 bounds** · 44/44 tests · CI green · manifest fixed point.
 **Problem:** Erdős #142 — prove an asymptotic formula for `r_k(N)`, the largest `k`-AP-free subset of `[N]`. Prize $10,000. **Open.**
 **Date:** 2026-12-01 (second pass, Manila).
 
@@ -202,7 +202,7 @@ The three flows: N (density increment), D (bounded differences), k (digital stai
 
 1. `seats/grok-state-of-atlas.md` — the best bird's-eye (53 results, 15 errata, novelty).
 2. `ATLAS.md` — the canonical synthesis (defect exponent, three flows, D-flow, Roth escape, entropy, countermodel, formal audit).
-3. `FINDINGS.tsv` — 426 rows, ten classes, 90+ error/bug rows.
+3. `FINDINGS.tsv` — 427 rows, ten classes, 90+ error/bug rows.
 4. `lab/EXPERIMENTS_2026-11-30.md` — E1–E8, including the negatives; `lab/BETA_DECAY.md` (the decay fit) and `lab/RATIO_NOTE.md` (the separation and its astronomical crossover).
 5. `CROSS_MODEL.md`, `FORMALIZATION.md`, `DEDUPE.md`, `SELF_MODEL.md`.
 6. `white-paper/ERDOS_142_ATLAS.pdf` — the readable paper (Appendices I–O: Google AI mine, Tsotchke fit, decay ladder, ratio density, SA_R2, opposite-regime boundary, complement census).
@@ -226,4 +226,4 @@ Two experiments were run:
 - **Annealer baseline (Moonlab/quantum-quake pattern).** A 3-body simulated annealer plus greedy repair, independently reimplemented in Python, matches the exact `r₃(N)` at **19 of 21** lengths N=20..40; it misses N=36 and N=37 (finds 13, exact 14). Every output is AP-free. It is a heuristic baseline, not an exact solver.
 - **Lee–Yang scaling (spin-NQS pattern).** Over Neon's exact partition-function rows N=4..24, the closest zero distance to the positive real axis fits `min_dist ≈ 1.127 N^{−0.627}`, R² = 0.9988. The zeros approach the positive real axis; this is a finite power-law fit, not a phase-transition proof.
 
-**Five next experiments:** Eshkol/QGTL natural-gradient variational constant; Moonlab/quantum-quake at N=41..60; spin-NQS/PIMC at N>60; libirrep spherical decomposition of the Behrend sphere; rosette-wire/llm-arbitrator provenance for the certificate pipeline. Details: `tsotchke/REPO_MAP.md`; `lab/tsotchke_fit/run_fit.py`; `lab/out/tsotchke_fit.json`.
+**Five next experiments:** Eshkol/QGTL natural-gradient variational constant; Moonlab/quantum-quake at N=41..60; spin-NQS/PIMC at N>60; libirrep spherical decomposition of the Behrend sphere; rosette-wire/llm-arbitrator provenance for the certificate pipeline. The first finite test of the nilmanifold tower (MCode COMB-041, via tsotchke libirrep) gives H₄ density 1/2 against Z₄ 3/4, with H₃ trivial: a first rung, not a bound. Details: `tsotchke/REPO_MAP.md`; `lab/tsotchke_fit/run_fit.py`; `lab/out/tsotchke_fit.json`.
