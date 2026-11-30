@@ -1,0 +1,92 @@
+[
+  {
+    "first_cutoff": 28,
+    "last_cutoff": 28,
+    "numerator": 8,
+    "denominator": 29,
+    "states": 285000,
+    "max_surplus": 136,
+    "positive_transitions": 285068,
+    "period": 29,
+    "occupied": [
+      0,
+      1,
+      17,
+      18,
+      20,
+      21,
+      26,
+      27
+    ]
+  },
+  {
+    "first_cutoff": 29,
+    "last_cutoff": 36,
+    "numerator": 10,
+    "denominator": 37,
+    "states": 549103,
+    "max_surplus": 182,
+    "positive_transitions": 549131,
+    "period": 37,
+    "occupied": [
+      1,
+      5,
+      15,
+      22,
+      23,
+      26,
+      27,
+      33,
+      35,
+      36
+    ]
+  },
+  {
+    "first_cutoff": 37,
+    "last_cutoff": 38,
+    "numerator": 10,
+    "denominator": 39,
+    "states": 2978184,
+    "max_surplus": 214,
+    "positive_transitions": 2978191,
+    "period": 39,
+    "occupied": [
+      3,
+      11,
+      12,
+      15,
+      16,
+      23,
+      25,
+      26,
+      28,
+      32
+    ]
+  },
+  {
+    "first_cutoff": 39,
+    "numerator": 1,
+    "denominator": 4,
+    "states": 4350322,
+    "max_surplus": 23,
+    "positive_transitions": 4350329,
+    "kind": "upper bound",
+    "lower_numerator": 3,
+    "lower_denominator": 13,
+    "lower_period": 52,
+    "occupied": [
+      0,
+      1,
+      3,
+      7,
+      8,
+      10,
+      18,
+      32,
+      37,
+      38,
+      41,
+      43
+    ]
+  }
+]
