@@ -21,17 +21,18 @@
    - **Action:** Either update the status/cross-reference on `erdos_142.variants.lower` with a documented bridge note (keeping human-review caveats transparent), or document explicitly why `3.lean` and `142.lean` carry conflicting tags. Note also the misnomer: `variants.lower` states an **upper** bound on $r_k(N)$ (`=o[atTop]`), not a lower bound.
 
 2. **Missing `3 ≤ k` guard on `erdos_142` (line 42) and `erdos_142.variants.isTheta` (line 63):**
-   - For `k = 0`, `Set.IsAPOfLengthFree s 0` holds vacuously so `r 0 N = N`; for `k = 1`, `r 1 N = 0`; for `k = 2`, `r 2 N = 1`.
-   - Furthermore, `OAI.Erdos3.APFree` (`openai/math`) and `FormalConjectures.IsAPOfLengthFree` **diverge at `k ∈ {0, 1}`** (`0` vs `N`, machine-proved in `Neon4Erdos142/FormalAudit.lean` without `Classical.choice`) and coincide for all `k ≥ 2`.
+   - In `FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean` (lines 198–231), `Set.IsAPOfLengthFree s l` requires `l ≤ 1` to hold vacuously, so `maxCard 0 N = N` AND `maxCard 1 N = N`, while `maxCard 2 N = 1`.
+   - Furthermore, `OAI.Erdos3.APFree` (`openai/math`) gives `0` at `k ∈ {0, 1}`, so the two definitions **diverge at `k ∈ {0, 1}`** (`0` vs `N`, machine-proved in `Neon4Erdos142/FormalAudit.lean` without `Classical.choice`) and coincide for all `k ≥ 2`.
    - **Action:** Add `(hk : 3 ≤ k)` uniformly to `erdos_142` and `erdos_142.variants.isTheta`.
 
 3. **Tautological vacuity of `erdos_142.answer := sorry` (lines 34, 55, 70):**
-   - Setting `def erdos_142.answer (k : ℕ) : ℕ → ℝ := fun N => (r k N : ℝ)` proves `erdos_142`, `erdos_142.variants.isTheta`, and `erdos_142.variants.three` in one line (`Asymptotics.IsEquivalent.refl`, machine-audited in both `Neon4Erdos142/FormalAudit.lean` and `Opus142Vacuity.lean`).
+   - Setting `def erdos_142.answer (k : ℕ) : ℕ → ℝ := fun N => (r k N : ℝ)` proves `erdos_142`, `erdos_142.variants.isTheta`, and `erdos_142.variants.three` in one line (`Asymptotics.IsEquivalent.refl`, machine-audited in `Neon4Erdos142/FormalAudit.lean` and `Opus142Vacuity.lean`; note upstream `AGENTS.md` documents this as policy while still accepting syntactic-class proposals).
    - Adding a custom `axiom erdos_142.answer_pos` (as suggested in `FORMALIZATION.md` §6) or a non-inductive `structure FormulaClass` (`eval : ℕ → ℝ`) does **NOT** cure vacuity and introduces an unsound custom axiom.
-   - **Action:** Restrict candidate answers via an **inductive syntactic AST** (`HardyLETerm`, class $\mathcal{F}_1$: closed-form Hardy logarithmico-exponential terms built from constants, `N`, `+`, `-`, `*`, `/`, `exp`, `log`, real powers) — OR via an explicit polylog-time computable specification ($\mathcal{F}_3$) — bundled with eventual positivity as a **theorem hypothesis / structure field** (never an `axiom`).
+   - **Action:** Restrict candidate answers via an **inductive syntactic AST** (`HardyLETerm`, class $\mathcal{F}_1$: closed-form Hardy logarithmico-exponential terms built from constants, `N`, `+`, `-`, `*`, `/`, `exp`, `log`, real powers — cf. Astra's `FormulaAudit.lean` countable rational/log/exp grammar with Cantor diagonalization) — OR via an explicit polylog-time computable specification ($\mathcal{F}_3$).
 
-4. **Missing eventual-nonzero condition on `~[atTop]`:**
-   - The docstring states $r_k(N) / f_k(N) \to 1$, whereas Mathlib's `f ~[atTop] g` allows `0 ~ 0` unless `∀ᶠ N in atTop, g N ≠ 0` (or `0 < g N`) is asserted.
+4. **Note on eventual nonzeroness of `~[atTop]` (Self-Correction crediting Grok `R30` & Astra `FormulaAudit.lean`):**
+   - Earlier drafts flagged missing `∀ᶠ N in atTop, f N ≠ 0` as a defect on `erdos_142`. As shown by Grok `R30` and formally proved in Astra's `FormulaAudit.lean` (`maxCard_candidate_nonzero`), because `r k N ≥ 1` for all `N ≥ 1`, Mathlib's `r ~[atTop] f` (`(r - f) =o[atTop] f`) **already implies** `∀ᶠ N in atTop, 0 < f N` (and `f N ≠ 0`). Thus `0 ~ 0` cannot trigger on `r`; bundling `0 < e.eval N` remains harmless clarity, not a missing soundness fix.
+   - *Tracking note:* Fable/Opus subsequently filed `google-deepmind/formal-conjectures#8740` covering `variants.lower` and `[Er80]`.
 
 ---
 

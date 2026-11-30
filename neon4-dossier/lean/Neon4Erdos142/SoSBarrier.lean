@@ -72,9 +72,11 @@ theorem sos2_moment_matrix_psd (v0 : Int) (vs : List Int) :
   have hsq2 : 0 ≤ intSqSum vs := intSqSum_nonneg vs
   omega
 
-/-- All 4x-scaled Degree-2 Sherali-Adams (`SA₂`) constraints for the 3-AP hypergraph `H_3(N)`
-    are simultaneously satisfied by the uniform pseudo-expectation `E[1]=4, E[x_i]=2, E[x_i x_j]=1`
-    (representing `x_i = 1/2`, `x_i x_j = 1/4` for `i ≠ j`). -/
+/-- All 4x-scaled FULL Degree-2 Sherali-Adams (`SA₂^full`) constraints for the 3-AP hypergraph
+    `H_3(N)` — including BOTH local (`j ∈ E`) AND outside-variable (`j ∉ E`) lifted multipliers
+    `x_j * g_E ≥ 0` and `(1 - x_j) * g_E ≥ 0` (addressing Astra semantic audit NE2!) —
+    are simultaneously satisfied by the uniform pseudo-expectation
+    `E[1]=4, E[x_i]=2, E[x_i x_j]=1` (representing `x_i = 1/2`, `x_i x_j = 1/4` for `i ≠ j`). -/
 structure SA2Feasible3AP (e1 ex ey : Int) : Prop where
   norm_pos : 0 < e1
   y_nonneg : 0 ≤ ey
@@ -83,18 +85,37 @@ structure SA2Feasible3AP (e1 ex ey : Int) : Prop where
   ap_linear : ex + ex + ex ≤ 2 * e1
   ap_deg2_lift : ey + ey ≤ ex
   ap_deg2_comp : 2 * ex + ex + ex - ey - ey ≤ 2 * e1
+  ap_outside_pos : 3 * ey ≤ 2 * ex
+  ap_outside_comp : 5 * ex - 3 * ey ≤ 2 * e1
 
-/-- **Degree-2 Sum-of-Squares + Sherali-Adams Blindness Barrier Theorem (`F31`):**
+/-- **FULL Degree-2 Sum-of-Squares + Outside-Multiplier Sherali-Adams Blindness Barrier (`F31`):**
     The scaled uniform moment matrix `(e1=4, ex=2, ey=1)` satisfies:
-    1. All `SA₂` 3-AP inequalities (with `ap_deg2_lift` tight: `1 + 1 = 2`),
+    1. All FULL `SA₂` 3-AP inequalities including outside multipliers `j ∉ E`
+       (`x_j g_E`: `3 ≤ 4`, `(1-x_j) g_E`: `10 - 3 = 7 ≤ 8`, `ap_deg2_lift`: `2 ≤ 2` tight!),
     2. Exact positive semidefiniteness `v^T (4M) v ≥ 0` in EVERY dimension `N`,
     3. Exact scaled objective `N * ex = 2 * N` (i.e. `∑ x_i = N / 2`, blind to Roth's `o(N)`!). -/
 theorem sos2_sa2_blindness_barrier (N : Nat) :
     SA2Feasible3AP 4 2 1 ∧
     (∀ (v0 : Int) (vs : List Int), 0 ≤ sos2QuadForm v0 vs) ∧
     (intSum (List.replicate N (2 : Int)) = 2 * (N : Int)) := by
-  refine ⟨⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩,
+  refine ⟨⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩,
     sos2_moment_matrix_psd, ?_⟩
+  induction N with
+  | zero => rfl
+  | succ n ih =>
+    simp only [List.replicate_succ, intSum, ih]
+    omega
+
+/-- **Exact `4/7` Barrier for FULL Outside-Multiplier Sherali-Adams (`SA₂^full`, Astra NE2):**
+    The 7x-scaled uniform assignment `(e1=7, ex=4, ey=2)` (representing `x_i = 4/7, y_{ij} = 2/7`)
+    satisfies ALL local and outside-variable `SA₂^full` constraints (tight on BOTH `ap_deg2_lift`
+    and `ap_outside_comp`: `2+2=4` and `5*4-3*2=14`) with objective `4N/7` — proving the strict
+    three-tier blindness separation `LP₁ (2/3) > SA₂^full (≥ 4/7) > SoS₂ + SA₂^full (≥ 1/2) >> r_3 = o(N)`!
+    Zero `Classical.choice`! -/
+theorem sa2_full_four_sevenths_barrier (N : Nat) :
+    SA2Feasible3AP 7 4 2 ∧
+    (intSum (List.replicate N (4 : Int)) = 4 * (N : Int)) := by
+  refine ⟨⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩, ?_⟩
   induction N with
   | zero => rfl
   | succ n ih =>

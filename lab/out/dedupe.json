@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 355,
-    "merged_claims": 355,
+    "input_claims": 356,
+    "merged_claims": 356,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -17,7 +17,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 343,
+      "in": 344,
       "out": 10,
       "unknown": 0,
       "conflict": 2
@@ -52,7 +52,7 @@
     "counts": {
       "object": 165,
       "construction": 26,
-      "asymptotic": 69,
+      "asymptotic": 70,
       "meta": 95
     },
     "reflection_edges": []
@@ -10987,6 +10987,41 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "a0e2b651eec9b563a0ea72499c67cc6866a8713c6ad3febb3aba1d99c1866774",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "APS1",
+      "seat": "Astra",
+      "zone": "Opposite",
+      "cls": "problem",
+      "statement": "Adding positive semidefiniteness to the full first lift changes the limiting optimum density to 1/2. For every N,L>=1 the window upper bound is (N+L-1)(L+1)/(2L), and Dash gave the half-density witness.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "derived",
+      "evidence": [
+        "Dash 2001 chapter 6 equation (6.5)",
+        "seats/astra-psd-windows.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:APS1",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "asymptotic",
+      "fingerprint_hash": "171606c4f394a9ca58ceade7c535906eb0dc5e7e077a33b590a068e5807e839b",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

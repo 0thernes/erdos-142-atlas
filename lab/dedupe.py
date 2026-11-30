@@ -612,7 +612,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
                     id=cid,
                     seat={
                         "AS": "Astra", "ASPB": "Astra", "ADL": "Astra", "AML": "Astra",
-                        "AAR": "Astra", "ASA": "Astra", "GR": "Grok", "MC": "MCode",
+                        "AAR": "Astra", "ASA": "Astra", "APS": "Astra", "GR": "Grok", "MC": "MCode",
                     }.get(cid.rstrip("0123456789"), "GLM"),
                     zone=(row.get("zone") or "Meta").strip(),
                     cls=(row.get("class") or "").strip(),

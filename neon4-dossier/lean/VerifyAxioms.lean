@@ -29,3 +29,8 @@ import Neon4Erdos142
 #print axioms Neon4Erdos142.opposite_erdos_142_theta_sqrt_all_N
 #print axioms Neon4Erdos142.sos2_moment_matrix_psd
 #print axioms Neon4Erdos142.sos2_sa2_blindness_barrier
+#print axioms Neon4Erdos142.sa2_full_four_sevenths_barrier
+#print axioms Neon4Erdos142.saturation4_quadratic_lower_bound
+#print axioms Neon4Erdos142.base5Sat4_isMaximal
+#print axioms Neon4Erdos142.opposite_erdos_142_k4_pow5_sandwich
+#print axioms Neon4Erdos142.nat_log2_truncation_not_harmless_for_relOne

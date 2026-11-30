@@ -1,0 +1,186 @@
+{
+  "note": "Exact FULL Round-1 Sherali-Adams SA_2^full(H_3(N)) with ALL local + outside-variable multipliers (fixes Wave 2 local-only omission NE1/NE2).",
+  "lean_floor": "SoSBarrier.lean proves x_i=1/2, y_{ij}=1/4 satisfies ALL local + outside-multiplier SA_2^full constraints + PSD => SA_2^full(H_3(N)) >= SoS_2(H_3(N)) >= N/2 for all N >= 1.",
+  "rows_N3_20": [
+    {
+      "n": 3,
+      "ap_count": 1,
+      "constraints": 16,
+      "sa2_full_val": 2.0,
+      "sa2_full_density": 0.666667,
+      "sos2_full_proven_lb": 1.5,
+      "r3_exact": 2,
+      "gap_ratio": 1.0
+    },
+    {
+      "n": 4,
+      "ap_count": 2,
+      "constraints": 36,
+      "sa2_full_val": 3.0,
+      "sa2_full_density": 0.75,
+      "sos2_full_proven_lb": 2.0,
+      "r3_exact": 3,
+      "gap_ratio": 1.0
+    },
+    {
+      "n": 5,
+      "ap_count": 4,
+      "constraints": 74,
+      "sa2_full_val": 4.0,
+      "sa2_full_density": 0.8,
+      "sos2_full_proven_lb": 2.5,
+      "r3_exact": 4,
+      "gap_ratio": 1.0
+    },
+    {
+      "n": 6,
+      "ap_count": 6,
+      "constraints": 123,
+      "sa2_full_val": 4.0,
+      "sa2_full_density": 0.666667,
+      "sos2_full_proven_lb": 3.0,
+      "r3_exact": 4,
+      "gap_ratio": 1.0
+    },
+    {
+      "n": 7,
+      "ap_count": 9,
+      "constraints": 198,
+      "sa2_full_val": 4.0,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 3.5,
+      "r3_exact": 4,
+      "gap_ratio": 1.0
+    },
+    {
+      "n": 8,
+      "ap_count": 12,
+      "constraints": 288,
+      "sa2_full_val": 4.615385,
+      "sa2_full_density": 0.576923,
+      "sos2_full_proven_lb": 4.0,
+      "r3_exact": 4,
+      "gap_ratio": 1.153846
+    },
+    {
+      "n": 9,
+      "ap_count": 16,
+      "constraints": 412,
+      "sa2_full_val": 5.142857,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 4.5,
+      "r3_exact": 5,
+      "gap_ratio": 1.028571
+    },
+    {
+      "n": 10,
+      "ap_count": 20,
+      "constraints": 555,
+      "sa2_full_val": 5.724138,
+      "sa2_full_density": 0.572414,
+      "sos2_full_proven_lb": 5.0,
+      "r3_exact": 5,
+      "gap_ratio": 1.144828
+    },
+    {
+      "n": 11,
+      "ap_count": 25,
+      "constraints": 740,
+      "sa2_full_val": 6.285714,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 5.5,
+      "r3_exact": 6,
+      "gap_ratio": 1.047619
+    },
+    {
+      "n": 12,
+      "ap_count": 30,
+      "constraints": 948,
+      "sa2_full_val": 6.857143,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 6.0,
+      "r3_exact": 6,
+      "gap_ratio": 1.142857
+    },
+    {
+      "n": 13,
+      "ap_count": 36,
+      "constraints": 1206,
+      "sa2_full_val": 7.428571,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 6.5,
+      "r3_exact": 7,
+      "gap_ratio": 1.061224
+    },
+    {
+      "n": 14,
+      "ap_count": 42,
+      "constraints": 1491,
+      "sa2_full_val": 8.0,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 7.0,
+      "r3_exact": 8,
+      "gap_ratio": 1.0
+    },
+    {
+      "n": 15,
+      "ap_count": 49,
+      "constraints": 1834,
+      "sa2_full_val": 8.571429,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 7.5,
+      "r3_exact": 8,
+      "gap_ratio": 1.071429
+    },
+    {
+      "n": 16,
+      "ap_count": 56,
+      "constraints": 2208,
+      "sa2_full_val": 9.142857,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 8.0,
+      "r3_exact": 8,
+      "gap_ratio": 1.142857
+    },
+    {
+      "n": 17,
+      "ap_count": 64,
+      "constraints": 2648,
+      "sa2_full_val": 9.714286,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 8.5,
+      "r3_exact": 8,
+      "gap_ratio": 1.214286
+    },
+    {
+      "n": 18,
+      "ap_count": 72,
+      "constraints": 3123,
+      "sa2_full_val": 10.285714,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 9.0,
+      "r3_exact": 8,
+      "gap_ratio": 1.285714
+    },
+    {
+      "n": 19,
+      "ap_count": 81,
+      "constraints": 3672,
+      "sa2_full_val": 10.857143,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 9.5,
+      "r3_exact": 8,
+      "gap_ratio": 1.357143
+    },
+    {
+      "n": 20,
+      "ap_count": 90,
+      "constraints": 4260,
+      "sa2_full_val": 11.428571,
+      "sa2_full_density": 0.571429,
+      "sos2_full_proven_lb": 10.0,
+      "r3_exact": 9,
+      "gap_ratio": 1.269841
+    }
+  ]
+}
