@@ -21,7 +21,9 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tempfile
 import time
+from contextlib import nullcontext
 from fractions import Fraction
 from pathlib import Path
 
@@ -30,9 +32,9 @@ sys.path.insert(0, str(HERE))
 
 import mcode_alpha as M  # noqa: E402
 
-RESULTS = HERE / "results"
-REFERENCE = HERE / "reference"
-RESULTS.mkdir(parents=True, exist_ok=True)
+# This repository vendors the two reference JSON files beside the script.
+# The original standalone probe keeps the same files in reference/.
+REFERENCE = HERE if (HERE / "certificates.json").is_file() else HERE / "reference"
 
 FAILURES: list[str] = []
 
@@ -77,7 +79,7 @@ def stage_certificates() -> None:
 
 
 # --------------------------------------------------------------------------- stage 2
-def stage_family_table() -> dict[int, dict]:
+def stage_family_table(results: Path) -> dict[int, dict]:
     print("STAGE 2: alpha_{3,F} for all 256 families F subset {1,...,8}", flush=True)
     from itertools import combinations
 
@@ -106,7 +108,7 @@ def stage_family_table() -> dict[int, dict]:
         ok("256/256 families computed with certificate + witness checks passing")
     else:
         fail(f"stage 2: only {len(table)}/256 families verified")
-    (RESULTS / "frontier.json").write_text(
+    (results / "frontier.json").write_text(
         json.dumps({"parts": {"family_table_3_8": {
             ",".join(str(d) for d in range(1, 9) if mask & (1 << (d - 1))): rec
             for mask, rec in sorted(table.items())}}},
@@ -115,13 +117,102 @@ def stage_family_table() -> dict[int, dict]:
 
 
 # --------------------------------------------------------------------------- stage 2b
-def stage_extended() -> None:
+def verify_large_cutoff(k: int, cutoff: int, word: str) -> tuple[Fraction, int]:
+    """Certify the witness density using a compact potential on all legal windows."""
+    import numpy as np
+
+    steps = range(1, cutoff + 1)
+    if not word or set(word) - {"0", "1"} or not M.word_avoids(word, k, steps):
+        raise ValueError("Invalid periodic witness")
+    ratio = Fraction(word.count("1"), len(word))
+    width = (k - 1) * cutoff
+    domain = 1 << width
+    # The large archived instance has width 24. Split the mask scan to keep
+    # temporary arrays bounded, and store graph indices in four bytes.
+    if width > 24:
+        raise ValueError("Dense window lookup is limited to width 24")
+    chunk_size = 1 << 18
+    chunks = []
+    for lo in range(0, domain, chunk_size):
+        masks = np.arange(lo, min(lo + chunk_size, domain), dtype=np.uint32)
+        valid = np.ones(len(masks), dtype=bool)
+        for d in steps:
+            runs = masks.copy()
+            for j in range(1, k):
+                runs &= masks >> (j * d)
+            valid &= runs == 0
+        chunks.append(masks[valid])
+    states = np.concatenate(chunks)
+    del chunks
+    index = np.full(domain, -1, dtype=np.int32)
+    index[states] = np.arange(len(states), dtype=np.int32)
+
+    # The predecessor with leading zero is always legal. A legal predecessor
+    # with leading one can create a new progression across both window ends
+    # only at the largest common difference.
+    low = index[states >> 1]
+    high = index[(states >> 1) | (domain >> 1)]
+    crossing = sum(1 << (j * cutoff) for j in range(k - 1))
+    available = (high >= 0) & ((states & crossing) != crossing)
+    if np.any(low < 0):
+        raise AssertionError("Missing zero-padded predecessor")
+    edge_count = len(states) + int(available.sum())
+    high = np.where(available, high, low)
+    del available
+
+    p, q = ratio.numerator, ratio.denominator
+    weights = (states & 1).astype(np.int64) * q - p
+    height = np.zeros(len(states), dtype=np.int64)
+    for _ in range(len(states) + 1):
+        updated = np.maximum(height[low], height[high]) + weights
+        np.maximum(updated, 0, out=updated)
+        if np.array_equal(updated, height):
+            break
+        height = updated
+    else:
+        raise ValueError("No potential for the supplied density")
+    del low, high, weights
+
+    # Independent check in the opposite direction, with every forbidden step
+    # generated from its definition. This also checks the incoming edge count.
+    verified = 0
+    forbids = [sum(1 << (j * d - 1) for j in range(1, k)) for d in steps]
+    for lo in range(0, len(states), chunk_size):
+        src = states[lo:lo + chunk_size]
+        score = height[lo:lo + chunk_size]
+        next_zero = (src << 1) & (domain - 1)
+        ones = np.ones(len(src), dtype=bool)
+        for f in forbids:
+            ones &= (src & f) != f
+        zero_ids = index[next_zero]
+        one_ids = index[next_zero[ones] | 1]
+        if (np.any(zero_ids < 0) or np.any(one_ids < 0)
+                or np.any(height[zero_ids] < score - p)
+                or np.any(height[one_ids] < score[ones] + q - p)):
+            raise ValueError("Potential fails an admissible forward edge")
+        verified += len(src) + len(one_ids)
+    if verified != edge_count:
+        raise ValueError("Forward and reverse graphs disagree")
+    print(f"    compact replay: {len(states)} legal windows, {verified} forward inequalities; "
+          "lower word supplied by the archived computation", flush=True)
+    return ratio, len(states)
+
+
+def stage_extended(results: Path) -> None:
     """Exact alpha_{k,D} beyond the previously computed range (new values)."""
     print("STAGE 2b: extended cutoffs", flush=True)
     extended: dict = {}
     plan = [(3, 14), (3, 15), (3, 16), (4, 7), (4, 8), (5, 6)]
     for k, cutoff in plan:
         steps = tuple(range(1, cutoff + 1))
+        if (k, cutoff) == (5, 6):
+            archive = HERE.parent / "results" / "extended_cutoffs.json"
+            word = json.loads(archive.read_text(encoding="utf-8"))["k=5,D=6"]["witness"]
+            ratio, count = verify_large_cutoff(k, cutoff, word)
+            extended["k=5,D=6"] = {
+                "density": str(ratio), "states": count, "witness": word, "certificate": True,
+                "witness_verified": True}
+            continue
         try:
             states, p1, p2, bits = M.build_graph(k, steps)
             ratio = M.max_cycle_mean(states, p1, p2, bits)
@@ -149,20 +240,18 @@ def stage_extended() -> None:
     for key, want in expected.items():
         got = extended[key].get("density")
         if got is None:
-            print(f"    NOTE {key}: not recomputed on this machine "
-                  f"({extended[key].get('skipped')}); published value {want} "
-                  f"remains in results/extended_cutoffs.json from the original run", flush=True)
+            fail(f"{key}: not recomputed ({extended[key]['skipped']}); published value {want}")
             continue
         if got != want:
             fail(f"extended cutoff {key}: {got} != published {want}")
         else:
             ok(f"{key} = {got} (value beyond the previously computed range)")
-    (RESULTS / "extended_cutoffs.json").write_text(
+    (results / "extended_cutoffs.json").write_text(
         json.dumps(extended, indent=2) + chr(10), encoding="utf-8", newline="\n")
 
 
 # --------------------------------------------------------------------------- stage 3
-def stage_frontier(table: dict[int, dict]) -> None:
+def stage_frontier(table: dict[int, dict], results: Path) -> None:
     print("STAGE 3: minimal / maximal frontier vs stored lists", flush=True)
     target = Fraction(4, 9)
     dens = {m: Fraction(rec["density"]) for m, rec in table.items()}
@@ -226,7 +315,7 @@ def stage_frontier(table: dict[int, dict]) -> None:
     for u in upgrades:
         print("      upgrade:", u["steps"], u["stored_density"], "->", u["optimal_density"], flush=True)
 
-    (RESULTS / "frontier_classification.json").write_text(
+    (results / "frontier_classification.json").write_text(
         json.dumps({"target": str(target), "counts": counts,
                     "minimal_at_4_9": [list(x) for x in mine_min],
                     "maximal_above_4_9": [list(x) for x in mine_max],
@@ -239,25 +328,26 @@ def stage_frontier(table: dict[int, dict]) -> None:
 
 
 # --------------------------------------------------------------------------- stage 4
-def stage_bounded_period() -> None:
+def stage_bounded_period(results: Path) -> None:
     print("STAGE 4: bounded-period integer-programming sweep (p <= 40)", flush=True)
     claims: dict[int, Fraction] = {}
     for rec in json.loads((REFERENCE / "certificates.json").read_text(encoding="utf-8")):
         if rec["k"] == 3:
             claims[rec["cutoff"]] = Fraction(rec["density"])
-    ext_path = RESULTS / "extended_cutoffs.json"
+    ext_path = results / "extended_cutoffs.json"
     if ext_path.exists():
         for key, rec in json.loads(ext_path.read_text(encoding="utf-8")).items():
             k_part, d_part = key.split(",")
-            if k_part.strip() == "k=3":
+            if k_part.strip() == "k=3" and rec["density"] is not None:
                 claims[int(d_part.split("=")[1])] = Fraction(rec["density"])
     rows = []
     for cutoff in range(1, 17):
         steps = tuple(range(1, cutoff + 1))
         best = (Fraction(0), 0, 0)
         for p in range(1, 41):
-            cap, _msg = M.cyclic_cap_milp(3, steps, p)
+            cap, message = M.cyclic_cap_milp(3, steps, p)
             if cap is None:
+                fail(f"bounded-period optimum missing for D={cutoff}, p={p}: {message}")
                 continue
             frac = Fraction(cap, p)
             if frac > best[0]:
@@ -272,18 +362,16 @@ def stage_bounded_period() -> None:
               f"  exact={claim}  {'OK' if agree else ('DIFF (expected only at D=12)' if cutoff == 12 else 'UNEXPECTED')}",
               flush=True)
     diffs = [r["D"] for r in rows if r["agrees"] is False]
-    if diffs == [12]:
+    if diffs == [12] and claims[12] - Fraction(rows[11]["bounded_period_density"]) == Fraction(2, 3363):
         ok("bounded-period sweep differs from exact only at D=12, as published (gap 2/3363)")
-    elif not diffs:
-        ok("bounded-period sweep agrees with every exact value in range")
     else:
-        fail(f"bounded-period sweep differs unexpectedly at D={diffs}")
-    (RESULTS / "bounded_period_sweep.json").write_text(
+        fail(f"bounded-period sweep did not reproduce the published D=12 gap (mismatches {diffs})")
+    (results / "bounded_period_sweep.json").write_text(
         json.dumps(rows, indent=2) + chr(10), encoding="utf-8", newline="\n")
 
 
 # --------------------------------------------------------------------------- stage 5
-def stage_rk() -> None:
+def stage_rk(results: Path) -> None:
     print("STAGE 5: r_k(N) brute force versus integer programming (n <= 16)", flush=True)
     import numpy as np
     from scipy.optimize import Bounds, LinearConstraint, milp
@@ -334,7 +422,7 @@ def stage_rk() -> None:
         fail(f"stage 5: brute force versus MILP mismatches {mismatches}")
     else:
         ok("0 mismatches across k in {3,4,5}, n <= 16 (48 exact comparisons)")
-    (RESULTS / "rk_validation.json").write_text(
+    (results / "rk_validation.json").write_text(
         json.dumps({"mismatches": mismatches}, indent=2) + chr(10), encoding="utf-8", newline="\n")
 
 
@@ -344,17 +432,25 @@ def main() -> int:
     parser.add_argument("--all", action="store_true", help="run every stage")
     parser.add_argument("--quick", action="store_true",
                         help="skip the slow bounded-period sweep")
+    parser.add_argument("--output-dir", type=Path,
+                        help="retain this run's JSON files in a separate directory (default: temporary)")
     args = parser.parse_args()
     if not args.all and not args.quick:
         parser.error("choose --all or --quick")
     t0 = time.time()
-    stage_certificates()
-    table = stage_family_table()
-    stage_extended()
-    stage_frontier(table)
-    if not args.quick:
-        stage_bounded_period()
-    stage_rk()
+    if args.output_dir and args.output_dir.resolve() == (HERE.parent / "results").resolve():
+        parser.error("choose an output directory separate from the archived MCode results")
+    with (nullcontext(args.output_dir) if args.output_dir else
+          tempfile.TemporaryDirectory(prefix="mcode-verify-")) as directory:
+        results = Path(directory)
+        results.mkdir(parents=True, exist_ok=True)
+        stage_certificates()
+        table = stage_family_table(results)
+        stage_extended(results)
+        stage_frontier(table, results)
+        if not args.quick:
+            stage_bounded_period(results)
+        stage_rk(results)
     print()
     if FAILURES:
         print(f"VERIFICATION FAILED: {len(FAILURES)} problem(s) in {time.time()-t0:.1f}s")

@@ -64,7 +64,9 @@ jobs:
           python -B lab/astra_psd_onset/verify.py
           python -B lab/astra_audit/verify_grok_encoding.py
       - name: Independent cross-check (MCode seat)
-        run: python mcode-lab/probe/mcode_verify.py --all
+        run: |
+          python -m pip install -r mcode-lab/probe/requirements.txt
+          python -B mcode-lab/probe/mcode_verify.py --all
       - name: Citation-integrity eval
         run: python evals/citation_integrity.py
       - name: Build Standard audit (report only)
