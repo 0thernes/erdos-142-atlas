@@ -8,16 +8,16 @@ Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
-| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 183,172 | `ed0958ec5564d2f7` |
+| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 183,164 | `ee746b66ac41093d` |
 | [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 330,146 | `17fd1f68746a2254` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 559,771 | `d944c5cff5e32621` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 559,763 | `22250dde1697a63f` |
 | [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 251,759 | `9a3023d28de3d131` |
 | [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 2,852,269 | `f2d72da7893b3f3c` |
 | [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 246,712 | `2e9e84af2f9a285e` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 805,990 | `1f2adb332f65ad8a` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 554,672 | `29af6327b5d7ffa0` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 805,982 | `f32839d77e214218` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 554,664 | `7a40bfc0ac062971` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 524,668 | `7ef9dccf171ef815` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 524,660 | `afa1933373cd91d9` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 

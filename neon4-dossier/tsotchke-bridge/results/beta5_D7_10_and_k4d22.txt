@@ -1,2 +1,13 @@
 === 1. SELF-CHECK k = 5 EXACT REPLAY (D = 1..6) ===
 k=5 D=1 upper=4/5 PROVED states=4 max_surplus=4 verified_edges=3
+k=5 D=2 upper=4/5 PROVED states=4 max_surplus=4 verified_edges=3
+k=5 D=3 upper=4/5 PROVED states=4 max_surplus=4 verified_edges=3
+k=5 D=4 upper=4/5 PROVED states=4 max_surplus=4 verified_edges=3
+k=5 D=5 upper=2/3 PROVED states=354 max_surplus=10 verified_edges=365
+k=5 D=6 upper=11/17 PROVED states=3659 max_surplus=63 verified_edges=3917
+
+=== 2. WORLD-RECORD k = 5 FRONTIER (D = 7..10) ===
+k=5 D=7 | best_lower=1/2 (P=2, first_ap=2) | upper_test=1/2 -> NOT_CLOSED states=23488102 max_surplus=13 verified_edges=0
+  k=5 D=7 upper_test 11/17 (0.647059) -> PROVED! states=1672 max_surplus=63 verified_edges=1681
+  k=5 D=7 upper_test 9/14 (0.642857) -> PROVED! states=2181 max_surplus=53 verified_edges=2200
+  k=5 D=7 upper_test 7/11 (0.636364) -> LIMIT states=7831494 max_surplus=74 verified_edges=0
