@@ -21,6 +21,8 @@
                 <xs:sequence>
                   <xs:element name="text" type="xs:string"/>
                   <xs:element name="evidence" type="xs:string"/>
+                  <xs:element name="zone" type="xs:string"/>
+                  <xs:element name="next" type="xs:string"/>
                 </xs:sequence>
                 <xs:attribute name="id" type="xs:string" use="required"/>
                 <xs:attribute name="class" type="xs:string"/>
@@ -37,6 +39,9 @@
                 <xs:sequence>
                   <xs:element name="object" type="xs:string"/>
                   <xs:element name="statement" type="xs:string"/>
+                  <xs:element name="author_year" type="xs:string"/>
+                  <xs:element name="shape" type="xs:string"/>
+                  <xs:element name="source" type="xs:string"/>
                 </xs:sequence>
                 <xs:attribute name="id" type="xs:string" use="required"/>
                 <xs:attribute name="type" type="xs:string"/>

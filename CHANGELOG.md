@@ -4,6 +4,9 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Determined the full first-round Sherali–Adams optimum for the interval triple-AP hypergraph at every length. The value is 4N/7 for N≥11, with an exact exception at N=10. Fifteen finite primal/dual certificates use rational arithmetic. The notes credit earlier numerical results, the uniform moment witness and the source of the relaxation.
+- Rebuilt the ten-format atlas with full register-field exports and checks for mathematical symbols, citation targets and reproducibility.
+
 - Audited physical workspace files, Git blobs, archive members, PDF pages and the two local reference libraries. Added an offline reading index with lossless token and Unicode checks and explicit limits on semantic verification.
 - Corrected the fixed-length question in the atlas and white paper. Opposite orders of the length and interval limits give zero and one. A monotone growing-length schedule realizes every subsequential density between them.
 - Classified all scalar run-count relaxations on the cutoff-19 graph and tightened the cutoff-27 upper bound to 384/1321 using neighbor-conditioned marker counts. Recorded the proof and remaining gap.

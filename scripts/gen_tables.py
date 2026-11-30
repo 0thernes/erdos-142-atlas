@@ -108,6 +108,9 @@ BOUNDS.extend([
 BOUNDS.append(("AML2B", "k=3, steps [19] union {21,27}", "beta <= 384/1321",
                "Codex atlas 2026", "upper", "neighbor-conditioned run counts, all 19,925,242 edges",
                "computer-assisted", "lab/astra_multilag/local_result.json; lab/astra_multilag/README.md"))
+BOUNDS.append(("ASA1B", "full first-round SA, 3-AP hypergraph of [N]", "LP optimum = 4N/7 for all N >= 11",
+               "Codex audit and Neon moment witness 2026", "exact relaxation", "finite rational duals plus block restriction",
+               "computer-assisted", "seats/astra-full-sa.md; lab/astra_sa_blocks/certificates.json"))
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
@@ -583,6 +586,9 @@ add("AAR6", "bug", "Distorted", "The reduced denominator of a density need not b
 
 add("AAR7", "bug", "Meta", "Pre-audit graph code could infer logical implication between unrelated formulas from accuracy ranks alone and could miss a two-edge support chain.", "seats/astra-claim-review.md; lab/tests/test_dedupe.py", "test target identity and grounded reachability", "fixed", "verified")
 add("AAR8", "error", "Distorted", "The original research figures clipped six partition roots, misplaced the N=211 arrow, and labeled separate raw series with a spurious equality.", "lab/astra_audit/figures/README.md", "preserve original data and publish the attributed redraws", "fixed", "verified")
+
+add("ASA1", "problem", "Opposite", "The full first-round Sherali-Adams optimum for the interval triple-AP hypergraph equals 4N/7 for every N>=11. At N=10 it is 166/29, so the threshold is sharp.", "seats/astra-full-sa.md; lab/astra_sa_blocks/check.py; Neon wave-3 full-SA model", "the true integer optimum and higher relaxations remain distinct targets", "accepted", "computer-assisted")
+add("ASA2", "blindspot", "Weird", "At N=11,12,13 no fractional exact vertex-cover by nonnegative sums of the five-row seven-site tiles exists. Every tile has nonnegative price but the total vertex price is negative.", "lab/astra_sa_blocks/tile_obstruction.py", "use general SA inequalities for the base-block certificates", "accepted", "computer-assisted")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t")

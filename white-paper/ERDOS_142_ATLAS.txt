@@ -10,11 +10,11 @@ Abstract
 
 Erdős #142 asks for an explicit asymptotic formula for r_k(N), the largest size of a subset of [1,N] containing no nonconstant k-term arithmetic progression; the prize is $10,000 and the problem is open. This paper records the 2026 state of the art, corrects it, and adds a working certificate frontier.
 
-The clean coordinate is the defect G_k(N) = log(N/r_k(N)), with r_k(N) = N exp(-G_k(N)). For k = 3 the published bounds give 1/6 <= liminf log G_3/loglog N <= limsup log G_3/loglog N <= 1/2: Raghavan's preprint supplies the lower bound on the defect exponent and the construction supplies the upper bound, now improved by 555tery's kernel-checked coefficient 2 sqrt(ln(250/73)) = 2.219010.... The 1/9 frontier of Bloom–Sisask 2023 is superseded. Astra's kernel-checked audit refutes the fixed-log-power shape (T2) as a ratio-one formula for k = 3.
+The clean coordinate is the defect G_k(N) = log(N/r_k(N)), with r_k(N) = N exp(-G_k(N)). For k = 3 the stated preprint and construction bounds give 1/6 <= liminf log G_3/loglog N <= limsup log G_3/loglog N <= 1/2: Raghavan's preprint supplies the lower bound on the defect exponent and the construction supplies the upper bound, now improved by 555tery's kernel-checked coefficient 2 sqrt(ln(250/73)) = 2.219010.... The 1/9 frontier of Bloom–Sisask 2023 is superseded. Kelley–Meka's bound already rules out the fixed-log-power shape (T2) for k = 3. The local Lean audit checks the general little-o exclusion. [Proof and inputs](../seats/astra-formula-audit.md)
 
-The paper organises three different parameters: N (density increment), D (bounded common differences, Raff–Zeilberger), and k (the digital staircase 1/ceil(log_2 k)). The D-flow is computable. We report exact certificates beta_3(D) = 6/19 for D = 13..18, and the Neon 4 Rust/C++ result beta_3(D) = 8/27 exactly for D = 19..26, which settles the previously open D = 19 value. We prove and verify the state-space identity |states(beta_k(D))| = I_k(2D) (the number of k-AP-free subsets of [2D]) for k = 3, D = 1..19, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. At cutoff 27 a conditioned certificate gives 2/7 <= beta_3(27) <= 384/1321. In the unrestricted problem the iterated density limits in N,k are 0 and 1 in opposite orders. The D-flow is a local shadow, not a rescaled copy: at D = 12 the 56/177 extremizer contains a step-13 triple, while the best AP-free density at any period p >= 13 is 6/19; the margin 2/3363 is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to k/(k-1).
+The paper organises three different parameters: N (density increment), D (bounded common differences, Raff–Zeilberger), and k (the digital staircase 1/ceil(log_2 k)). The D-flow is computable. We report exact certificates beta_3(D) = 6/19 for D = 13..18, and the Neon 4 Rust/C++ result beta_3(D) = 8/27 exactly for D = 19..26, which settles the previously open D = 19 value. We prove and verify the state-space identity |states(beta_3(D))| = I_3(2D) (the number of three-term-progression-free subsets of [2D]) for triples, D = 1..19, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. At cutoff 27 a conditioned certificate gives 2/7 <= beta_3(27) <= 384/1321. In the unrestricted problem the iterated density limits in N,k are 0 and 1 in opposite orders. [Cutoff-27 certificate](../lab/astra_multilag/README.md) · [Order of limits](../seats/astra-diagonal-limits.md) The D-flow is a local shadow, not a rescaled copy: at D = 12 the 56/177 extremizer contains a step-13 triple, while the best AP-free density at any period p >= 13 is 6/19; the margin 2/3363 is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to k/(k-1).
 
-The paper also records: the local-maximum game (committing to a locally optimal half can permanently exclude the global optimum; 9 of 50 cases), the entropy bridge (log_2 I_k(N) = Theta(r_k(N)); sharp on a log-density-one set), the saturation dual, the naive-LP no-go, the elementary-properties countermodel, the vacuous-formal-statement theorem, and a kernel-checked 3 <= k-aware patch (lean/Erdos142Patched.lean) with an axiom audit. The appendices and companion register files preserve bounds, findings, research lenses, portals, and programs. Nothing here is a solution; the atlas is the map of the answer's absence.
+The paper also records: the local-maximum game (committing to a locally optimal half can permanently exclude the global optimum; 9 of 50 cases), the entropy bridge (log_2 I_k(N) = Theta(r_k(N)); a Pollard–Codex manuscript claims sharpness on a set of logarithmic density one), the saturation dual, the naive-LP no-go, the elementary-properties countermodel, the vacuous-formal-statement theorem, and a kernel-checked 3 <= k-aware patch (lean/Erdos142Patched.lean) with an axiom audit. The appendices and companion register files preserve bounds, findings, research lenses, portals, and programs. Nothing here is a solution; the atlas is the map of the answer's absence.
 
 
 Contents
@@ -57,6 +57,12 @@ The [sparse-difference investigation](../seats/astra-sparse-differences.md) give
 ---
 
 1. The defect exponent: the clean formulation
+
+An exact answer for the first Sherali–Adams relaxation
+
+Burer and Vandenbussche studied the same first lift in 2006. Their Table 2 reports 34.2857 at 60 sites and 40.0000 at 70 sites, both agreeing with the formula below at the reported precision. Historical priority for the uniform formula and its sharp threshold remains unestablished. [Original numerical results, Table 2](https://sburer.github.io/papers/012-liftproject.pdf#page=17)
+
+On the interval hypergraph whose edges are nonconstant three-term progressions, the full first-round Sherali–Adams upper relaxation has optimum exactly 4N/7 for every N≥11. The first ten lengths include exceptions, and at N=10 the exact optimum is 166/29. Neon supplied the uniform feasible moments and finite numerical observations. Exact rational primal and dual certificates plus partition into blocks establish the eventual equality. Thus this relaxation has a positive limiting density even though the integer optimum has density tending to zero. [Proof and sources](../seats/astra-full-sa.md) · [Independent exact checker](../lab/astra_sa_blocks/check.py)
 
 1.1 Four targets, not one
 
@@ -494,7 +500,7 @@ Signposts. A new upper bound with exponent >1/6; a construction with constant <2
 14.1 Three fixed points
 
 1. Truth: the asymptotic formula.
-2. Method: the fixed point of the N-flow at 1/6 (or whatever the next bound is).
+2. Method: the current lower endpoint 1/6 for the defect-exponent window, supplied by an upper bound on set size. A future proof can change the endpoint.
 3. Collaboration: the fixed point of the multi-model claim graph.
 
 The atlas maps the differences. The D-flow is the bridge between truth and method: it is computable, exact, and (conjecturally) slowly varying. The entropy bridge is the second bridge. The local-maxima game is the obstruction to naive recursion. The countermodel is the obstruction to naive inference.
@@ -1237,14 +1243,14 @@ The loop answer → r → answer is the problem's self-reference. The "gauge fre
 
 1. Ingest — claims only; no prose-only claims. Each claim has a source or a test.
 2. Normalize — notation, quantifiers, "eventually", O/Ω/Θ/~, d>0 vs d≠0, non-trivial conventions, base-2 vs natural logs, r_k vs r(k,N).
-3. Fingerprint — semantic hash (canonical AST + embedding); exact duplicates merge.
+3. Fingerprint — hash the normalized statement and typed scope and assessment fields. Preserve explicitly contested identities. The implementation uses a deterministic text normalization.
 4. Subsume — stronger ⇒ weaker; keep the weaker in the strength lattice (T-exponent > T-constant > T-multiplicative > T-relative? No: relative is strongest; the lattice is relative ⇒ multiplicative ⇒ constant ⇒ exponent).
 5. Contradict — create conflict nodes; never delete. A conflict is a finding, not an error.
 6. Cycle detection — strongly connected components; classify definitional / corecursive / vicious / benign.
 7. Stratify — object (sets, numbers) / construction (digit systems, forbidding families) / asymptotic (formulas, exponents) / meta (claims about claims). Edges go upward or are marked "reflection"; this avoids Russell-style paradox in the self-model.
-8. Fixed point — the greatest set of claims that are not refuted and have at least one evidence path; conflicts and gaps remain as layers.
+8. Evidence closure — propagate from direct evidence and definitional seeds along outgoing support edges. Exclude refutations and rejected cycles. Preserve conflicts and ungrounded claims in the output.
 9. Self-audit — coverage matrix (zones × sources); empty cells = unknown unknowns; the self-model is the graph's meta-node.
-10. Re-dedupe — the algorithm's own claims are in the graph; iterate until stable. The "dedupe of the dedupe" is the proof that the fixed point exists (finite graph + monotone operator ⇒ Knaster–Tarski).
+10. Re-dedupe — re-ingest the emitted claims. Compare claims, evidence closure, conflicts and cycles across both runs.
 
 ---
 
@@ -1261,9 +1267,9 @@ The answer := r loop is corecursive and trivial; the trivial fill is a "zero mod
 
 ---
 
-5. Fixed-point theorem (sketch)
+5. Evidence reachable in the claim graph
 
-Let C be a finite set of claims. Let S: 2^C → 2^C be monotone: adding claims cannot remove support. By Knaster–Tarski, S has a greatest fixed point. The "keep all gaps" rule uses the product lattice {in, out, unknown, conflict}; the greatest fixed point is the consensus; the conflicts are the non-monotone layer. The self-model is the greatest fixed point of the "claims about claims" operator, stratified to avoid self-reference paradox.
+After excluding refuted and disallowed cyclic entries, start with the direct-evidence and definitional seeds. Repeatedly add eligible targets of outgoing support edges from reached entries. This computes the least closed set containing the seeds. A finite graph guarantees termination. A path records the submitted support relationship. The truth of the mathematical claim still depends on its evidence. Conflict and unknown states remain visible.
 
 Idempotence. The dedupe of the dedupe is the same fixed point. The test dedupe(dedupe(C)) == dedupe(C) is the convergence criterion.
 
@@ -1347,7 +1353,7 @@ This file is the atlas looking at itself. It records the three fixed points, the
 |---|---|---|---|
 | Truth | the asymptotic formula r_k(N) = (1+o(1))F_k(N) | open; window [1/6,1/2] | ATLAS.md §1 |
 | Method | the fixed point of the N-flow (density increment) | 1/6 (Raghavan); 1/2 is the construction side | ATLAS.md §4 |
-| Collaboration | the fixed point of the multi-model claim graph | 154 findings; 4 seats; conflicts kept | DEDUPE.md, FINDINGS.tsv |
+| Collaboration | the fixed point of the multi-model claim graph | counts in the live claim graph; conflicts kept | DEDUPE.md, FINDINGS.tsv |
 
 The tragedy: the three may differ. The method's exponent 1/6 is not the truth; the collaboration's consensus is not the truth; the truth is the limit of neither. The atlas maps the differences.
 
@@ -1355,7 +1361,7 @@ The tragedy: the three may differ. The method's exponent 1/6 is not the truth; t
 
 2. The strange loop
 
-The dossier contains a model of the dossier; the model contains a model of the model. The self-model is the greatest fixed point of the "claims about claims" operator, stratified:
+The dossier contains a model of the dossier; the model contains a model of the model. The implementation computes reachability from evidence, with a separate classification for conflicts. The following levels describe the records:
 
     object level:        sets, numbers, APs
     construction level:  digit systems, forbidden families, witnesses

@@ -610,7 +610,10 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
                 ev = [e.strip() for e in (row.get("evidence") or "").split(";") if e.strip()]
                 claims.append(Claim(
                     id=cid,
-                    seat={"AS": "Astra", "ASPB": "Astra", "GR": "Grok"}.get(cid.rstrip("0123456789"), "GLM"),
+                    seat={
+                        "AS": "Astra", "ASPB": "Astra", "ADL": "Astra", "AML": "Astra",
+                        "AAR": "Astra", "ASA": "Astra", "GR": "Grok", "MC": "MCode",
+                    }.get(cid.rstrip("0123456789"), "GLM"),
                     zone=(row.get("zone") or "Meta").strip(),
                     cls=(row.get("class") or "").strip(),
                     statement=(row.get("finding") or "").strip(),
@@ -719,9 +722,9 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
         ),
         Claim(
             id="N08", seat="Neon", zone="Distorted", cls="problem",
-            statement="Three-tier polytope/SDP blindness separation on H_3(N) (repairing N06 per Astra NE1/NE2): zero-Classical.choice Lean 4.35.0 proves BOTH SA_2^full(H_3(N)) >= 4N/7 via (7,4,2) AND SoS_2+SA_2^full(H_3(N)) >= N/2 via (4,2,1) for ALL N >= 1 (strict separation LP_1 2/3 > SA_2^full >= 4/7 > SoS_2 >= 1/2 >> o(N)); exact HiGHS SA_2^full(3..20) hits 4N/7 identically at N=7,9,11..20 (confirming Astra NE2 N=7 -> 4.0)",
+            statement="Neon checked uniform feasible moments giving full first-round SA >= 4N/7 and its PSD strengthening >= N/2. Its floating-point experiment explored N=3..20. ASA1 gives exact rational LP evidence. At N=7 the two lifted optima both equal 4, refuting the earlier reading of these lower bounds as strict separation for every N.",
             proof_status="proof-checked",
-            evidence=["neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean", "neon4-dossier/lab/results/probe_wave3_full_sa2.json"],
+            evidence=["neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean", "neon4-dossier/lab/results/probe_wave3_full_sa2.json", "seats/astra-full-sa.md"],
             status="accepted", host_group="Z", length_regime="k=3", forbidden_steps="all",
             normalization="size", error_guarantee="constant", witness_dep="lean:sos2_sa2_full_barrier",
         ),

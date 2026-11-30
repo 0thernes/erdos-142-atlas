@@ -24,6 +24,12 @@ The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a
 
 ## 1. The defect exponent: the clean formulation
 
+### An exact answer for the first Sherali–Adams relaxation
+
+Burer and Vandenbussche studied the same first lift in 2006. Their Table 2 reports 34.2857 at 60 sites and 40.0000 at 70 sites, both agreeing with the formula below at the reported precision. Historical priority for the uniform formula and its sharp threshold remains unestablished. [Original numerical results, Table 2](https://sburer.github.io/papers/012-liftproject.pdf#page=17)
+
+On the interval hypergraph whose edges are nonconstant three-term progressions, the full first-round Sherali–Adams upper relaxation has optimum exactly `4N/7` for every `N≥11`. The first ten lengths include exceptions, and at `N=10` the exact optimum is `166/29`. Neon supplied the uniform feasible moments and finite numerical observations. Exact rational primal and dual certificates plus partition into blocks establish the eventual equality. Thus this relaxation has a positive limiting density even though the integer optimum has density tending to zero. [Proof and sources](seats/astra-full-sa.md) · [Independent exact checker](lab/astra_sa_blocks/check.py)
+
 ### 1.1 Four targets, not one
 
 Write `G_k(N) = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. For fixed `k≥3`, `r_k(N) ≤ N` gives `G_k(N) ≥ 0`, and Szemerédi’s theorem `r_k(N)/N → 0` gives `G_k(N) → ∞`; the constructions give `G_k(N) = o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N → 0` simultaneously.

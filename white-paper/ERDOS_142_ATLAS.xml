@@ -23,11 +23,11 @@
 
 Erdős #142 asks for an explicit asymptotic formula for `r_k(N)`, the largest size of a subset of `[1,N]` containing no nonconstant `k`-term arithmetic progression; the prize is $10,000 and the problem is open. This paper records the 2026 state of the art, corrects it, and adds a working certificate frontier.
 
-The clean coordinate is the defect `G_k(N) = log(N/r_k(N))`, with `r_k(N) = N exp(-G_k(N))`. For `k = 3` the published bounds give `1/6 &lt;= liminf log G_3/loglog N &lt;= limsup log G_3/loglog N &lt;= 1/2`: Raghavan's preprint supplies the lower bound on the defect exponent and the construction supplies the upper bound, now improved by 555tery's kernel-checked coefficient `2 sqrt(ln(250/73)) = 2.219010...`. The 1/9 frontier of Bloom–Sisask 2023 is superseded. Astra's kernel-checked audit refutes the fixed-log-power shape (T2) as a ratio-one formula for `k = 3`.
+The clean coordinate is the defect `G_k(N) = log(N/r_k(N))`, with `r_k(N) = N exp(-G_k(N))`. For `k = 3` the stated preprint and construction bounds give `1/6 &lt;= liminf log G_3/loglog N &lt;= limsup log G_3/loglog N &lt;= 1/2`: Raghavan's preprint supplies the lower bound on the defect exponent and the construction supplies the upper bound, now improved by 555tery's kernel-checked coefficient `2 sqrt(ln(250/73)) = 2.219010...`. The 1/9 frontier of Bloom–Sisask 2023 is superseded. Kelley–Meka's bound already rules out the fixed-log-power shape (T2) for `k = 3`. The local Lean audit checks the general little-o exclusion. [Proof and inputs](../seats/astra-formula-audit.md)
 
-The paper organises three different parameters: `N` (density increment), `D` (bounded common differences, Raff–Zeilberger), and `k` (the digital staircase `1/ceil(log_2 k)`). The `D`-flow is computable. We report exact certificates `beta_3(D) = 6/19` for `D = 13..18`, and the Neon 4 Rust/C++ result `beta_3(D) = 8/27` exactly for `D = 19..26`, which settles the previously open `D = 19` value. We prove and verify the state-space identity `|states(beta_k(D))| = I_k(2D)` (the number of `k`-AP-free subsets of `[2D]`) for `k = 3`, `D = 1..19`, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. At cutoff 27 a conditioned certificate gives `2/7 &lt;= beta_3(27) &lt;= 384/1321`. In the unrestricted problem the iterated density limits in `N,k` are 0 and 1 in opposite orders. The D-flow is a **local shadow**, not a rescaled copy: at `D = 12` the `56/177` extremizer contains a step-13 triple, while the best AP-free density at any period `p &gt;= 13` is `6/19`; the margin `2/3363` is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to `k/(k-1)`.
+The paper organises three different parameters: `N` (density increment), `D` (bounded common differences, Raff–Zeilberger), and `k` (the digital staircase `1/ceil(log_2 k)`). The `D`-flow is computable. We report exact certificates `beta_3(D) = 6/19` for `D = 13..18`, and the Neon 4 Rust/C++ result `beta_3(D) = 8/27` exactly for `D = 19..26`, which settles the previously open `D = 19` value. We prove and verify the state-space identity `|states(beta_3(D))| = I_3(2D)` (the number of three-term-progression-free subsets of `[2D]`) for triples, `D = 1..19`, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. At cutoff 27 a conditioned certificate gives `2/7 &lt;= beta_3(27) &lt;= 384/1321`. In the unrestricted problem the iterated density limits in `N,k` are 0 and 1 in opposite orders. [Cutoff-27 certificate](../lab/astra_multilag/README.md) · [Order of limits](../seats/astra-diagonal-limits.md) The D-flow is a **local shadow**, not a rescaled copy: at `D = 12` the `56/177` extremizer contains a step-13 triple, while the best AP-free density at any period `p &gt;= 13` is `6/19`; the margin `2/3363` is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to `k/(k-1)`.
 
-The paper also records: the local-maximum game (committing to a locally optimal half can permanently exclude the global optimum; 9 of 50 cases), the entropy bridge (`log_2 I_k(N) = Theta(r_k(N))`; sharp on a log-density-one set), the saturation dual, the naive-LP no-go, the elementary-properties countermodel, the vacuous-formal-statement theorem, and a kernel-checked `3 &lt;= k`-aware patch (`lean/Erdos142Patched.lean`) with an axiom audit. The appendices and companion register files preserve bounds, findings, research lenses, portals, and programs. Nothing here is a solution; the atlas is the map of the answer's absence.
+The paper also records: the local-maximum game (committing to a locally optimal half can permanently exclude the global optimum; 9 of 50 cases), the entropy bridge (`log_2 I_k(N) = Theta(r_k(N))`; a Pollard–Codex manuscript claims sharpness on a set of logarithmic density one), the saturation dual, the naive-LP no-go, the elementary-properties countermodel, the vacuous-formal-statement theorem, and a kernel-checked `3 &lt;= k`-aware patch (`lean/Erdos142Patched.lean`) with an axiom audit. The appendices and companion register files preserve bounds, findings, research lenses, portals, and programs. Nothing here is a solution; the atlas is the map of the answer's absence.
 
 
 ## Contents
@@ -67,6 +67,12 @@ The [sparse-difference investigation](../seats/astra-sparse-differences.md) give
 
 
 ## 1. The defect exponent: the clean formulation
+
+### An exact answer for the first Sherali–Adams relaxation
+
+Burer and Vandenbussche studied the same first lift in 2006. Their Table 2 reports 34.2857 at 60 sites and 40.0000 at 70 sites, both agreeing with the formula below at the reported precision. Historical priority for the uniform formula and its sharp threshold remains unestablished. [Original numerical results, Table 2](https://sburer.github.io/papers/012-liftproject.pdf#page=17)
+
+On the interval hypergraph whose edges are nonconstant three-term progressions, the full first-round Sherali–Adams upper relaxation has optimum exactly `4N/7` for every `N≥11`. The first ten lengths include exceptions, and at `N=10` the exact optimum is `166/29`. Neon supplied the uniform feasible moments and finite numerical observations. Exact rational primal and dual certificates plus partition into blocks establish the eventual equality. Thus this relaxation has a positive limiting density even though the integer optimum has density tending to zero. [Proof and sources](../seats/astra-full-sa.md) · [Independent exact checker](../lab/astra_sa_blocks/check.py)
 
 ### 1.1 Four targets, not one
 
@@ -501,7 +507,7 @@ The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings o
 ### 14.1 Three fixed points
 
 1. **Truth:** the asymptotic formula.
-2. **Method:** the fixed point of the N-flow at 1/6 (or whatever the next bound is).
+2. **Method:** the current lower endpoint 1/6 for the defect-exponent window, supplied by an upper bound on set size. A future proof can change the endpoint.
 3. **Collaboration:** the fixed point of the multi-model claim graph.
 
 The atlas maps the differences. The D-flow is the bridge between truth and method: it is computable, exact, and (conjecturally) slowly varying. The entropy bridge is the second bridge. The local-maxima game is the obstruction to naive recursion. The countermodel is the obstruction to naive inference.
@@ -1224,14 +1230,14 @@ The loop `answer → r → answer` is the problem's self-reference. The "gauge f
 
 1. **Ingest** — claims only; no prose-only claims. Each claim has a source or a test.
 2. **Normalize** — notation, quantifiers, "eventually", `O/Ω/Θ/~`, `d&gt;0` vs `d≠0`, non-trivial conventions, base-2 vs natural logs, `r_k` vs `r(k,N)`.
-3. **Fingerprint** — semantic hash (canonical AST + embedding); exact duplicates merge.
+3. **Fingerprint** — hash the normalized statement and typed scope and assessment fields. Preserve explicitly contested identities. The implementation uses a deterministic text normalization.
 4. **Subsume** — stronger ⇒ weaker; keep the weaker in the strength lattice (T-exponent &gt; T-constant &gt; T-multiplicative &gt; T-relative? No: relative is strongest; the lattice is `relative ⇒ multiplicative ⇒ constant ⇒ exponent`).
 5. **Contradict** — create conflict nodes; never delete. A conflict is a finding, not an error.
 6. **Cycle detection** — strongly connected components; classify definitional / corecursive / vicious / benign.
 7. **Stratify** — object (sets, numbers) / construction (digit systems, forbidding families) / asymptotic (formulas, exponents) / meta (claims about claims). Edges go upward or are marked "reflection"; this avoids Russell-style paradox in the self-model.
-8. **Fixed point** — the greatest set of claims that are not refuted and have at least one evidence path; conflicts and gaps remain as layers.
+8. **Evidence closure** — propagate from direct evidence and definitional seeds along outgoing support edges. Exclude refutations and rejected cycles. Preserve conflicts and ungrounded claims in the output.
 9. **Self-audit** — coverage matrix (zones × sources); empty cells = unknown unknowns; the self-model is the graph's meta-node.
-10. **Re-dedupe** — the algorithm's own claims are in the graph; iterate until stable. The "dedupe of the dedupe" is the proof that the fixed point exists (finite graph + monotone operator ⇒ Knaster–Tarski).
+10. **Re-dedupe** — re-ingest the emitted claims. Compare claims, evidence closure, conflicts and cycles across both runs.
 
 
 ## 4. Cycle taxonomy
@@ -1246,9 +1252,9 @@ The loop `answer → r → answer` is the problem's self-reference. The "gauge f
 The `answer := r` loop is corecursive and **trivial**; the trivial fill is a "zero mode" that must be excluded by the formula class.
 
 
-## 5. Fixed-point theorem (sketch)
+## 5. Evidence reachable in the claim graph
 
-Let `C` be a finite set of claims. Let `S: 2^C → 2^C` be monotone: adding claims cannot remove support. By Knaster–Tarski, `S` has a greatest fixed point. The "keep all gaps" rule uses the product lattice `{in, out, unknown, conflict}`; the greatest fixed point is the consensus; the conflicts are the non-monotone layer. The self-model is the greatest fixed point of the "claims about claims" operator, stratified to avoid self-reference paradox.
+After excluding refuted and disallowed cyclic entries, start with the direct-evidence and definitional seeds. Repeatedly add eligible targets of outgoing support edges from reached entries. This computes the least closed set containing the seeds. A finite graph guarantees termination. A path records the submitted support relationship. The truth of the mathematical claim still depends on its evidence. Conflict and unknown states remain visible.
 
 **Idempotence.** The dedupe of the dedupe is the same fixed point. The test `dedupe(dedupe(C)) == dedupe(C)` is the convergence criterion.
 
@@ -1329,14 +1335,14 @@ The self-portrait is the heatmap of these cells. The atlas is judged by the qual
 |---|---|---|---|
 | **Truth** | the asymptotic formula `r_k(N) = (1+o(1))F_k(N)` | open; window `[1/6,1/2]` | `ATLAS.md` §1 |
 | **Method** | the fixed point of the N-flow (density increment) | 1/6 (Raghavan); 1/2 is the construction side | `ATLAS.md` §4 |
-| **Collaboration** | the fixed point of the multi-model claim graph | 154 findings; 4 seats; conflicts kept | `DEDUPE.md`, `FINDINGS.tsv` |
+| **Collaboration** | the fixed point of the multi-model claim graph | counts in the live claim graph; conflicts kept | `DEDUPE.md`, `FINDINGS.tsv` |
 
 The tragedy: the three may differ. The method's exponent 1/6 is not the truth; the collaboration's consensus is not the truth; the truth is the limit of neither. The atlas maps the differences.
 
 
 ## 2. The strange loop
 
-The dossier contains a model of the dossier; the model contains a model of the model. The self-model is the greatest fixed point of the "claims about claims" operator, stratified:
+The dossier contains a model of the dossier; the model contains a model of the model. The implementation computes reachability from evidence, with a separate classification for conflicts. The following levels describe the records:
 
 ```
 object level:        sets, numbers, APs
@@ -1507,1436 +1513,2430 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
     <finding id="S01" class="bug" status="open" label="verified">
       <text>erdos_142 (k : Nat) lacks 3 &lt;= k; k=0,1,2 degenerate.</text>
       <evidence>FormalConjectures 142.lean</evidence>
+      <zone>Illogical</zone>
+      <next>add 3 &lt;= k</next>
     </finding>
     <finding id="S02" class="hole" status="open" label="proof-checked">
       <text>answer is sorry; theorem satisfiable by answer := r; template not proposition.</text>
       <evidence>Opus142Vacuity.lean</evidence>
+      <zone>Illogical</zone>
+      <next>formula-class constraint</next>
     </finding>
     <finding id="S03" class="hole" status="open" label="verified">
       <text>~[atTop] needs answer eventually nonzero; not asserted.</text>
       <evidence>142.lean</evidence>
+      <zone>Illogical</zone>
+      <next>add forall^f N, answer k N != 0</next>
     </finding>
     <finding id="S04" class="issue" status="open" label="verified">
       <text>teorth formal_status unformalized vs formalized yes are distinct but visually contradictory.</text>
       <evidence>data/problems.yaml</evidence>
+      <zone>Illogical</zone>
+      <next>document schema</next>
     </finding>
     <finding id="S05" class="gap" status="open" label="verified">
       <text>No formula class; explicit function undefined; tautology or ill-posed.</text>
       <evidence>erdosproblems/142; SciNet</evidence>
+      <zone>Illogical</zone>
+      <next>define class</next>
     </finding>
     <finding id="S06" class="issue" status="open" label="verified">
       <text>Non-trivial (d!=0) vs nonconstant (d&gt;0) conventions differ for sets with 0/negatives.</text>
       <evidence>142.lean; OpenAI paper</evidence>
+      <zone>Illogical</zone>
+      <next>state convention</next>
     </finding>
     <finding id="S07" class="error" status="open" label="verified">
       <text>Prize inconsistency: $1000 (Er97c) vs $10000 (Er81).</text>
       <evidence>erdosproblems/142</evidence>
+      <zone>Illogical</zone>
+      <next>cite $10000 + note</next>
     </finding>
     <finding id="S08" class="conflict" status="open" label="verified">
       <text>'asymptotic far out of reach' vs the ask; order-of-magnitude called 'much more reasonable'.</text>
       <evidence>erdosproblems/142</evidence>
+      <zone>Illogical</zone>
+      <next>tier T1-T4</next>
     </finding>
     <finding id="S09" class="gap" status="open" label="reported">
       <text>No candidate asymptotic formula published.</text>
       <evidence>Prove2Me; SciNet</evidence>
+      <zone>Illogical</zone>
+      <next>state DEC and log-power</next>
     </finding>
     <finding id="S10" class="blindspot" status="open" label="reported">
       <text>'Common belief 1/2' is folklore, no published derivation.</text>
       <evidence>Kalai 2024</evidence>
+      <zone>Illogical</zone>
+      <next>formalise/test</next>
     </finding>
     <finding id="S11" class="gap" status="open" label="verified">
       <text>variants.isTheta lacks 3 &lt;= k.</text>
       <evidence>142.lean</evidence>
+      <zone>Illogical</zone>
+      <next>patch</next>
     </finding>
     <finding id="S12" class="issue" status="open" label="verified">
       <text>variants.lower uses 1 &lt; k; main uses none.</text>
       <evidence>142.lean</evidence>
+      <zone>Illogical</zone>
+      <next>unify</next>
     </finding>
     <finding id="S13" class="issue" status="open" label="verified">
       <text>answer codomain Nat -&gt; Real, not nonnegative.</text>
       <evidence>142.lean</evidence>
+      <zone>Illogical</zone>
+      <next>check</next>
     </finding>
     <finding id="S14" class="gap" status="open" label="verified">
       <text>'explicit' not defined.</text>
       <evidence>SciNet</evidence>
+      <zone>Illogical</zone>
+      <next>define</next>
     </finding>
     <finding id="S15" class="gap" status="open" label="verified">
       <text>Fixed k vs uniform k not distinguished.</text>
       <evidence>statement</evidence>
+      <zone>Illogical</zone>
+      <next>tier</next>
     </finding>
     <finding id="S16" class="gap" status="open" label="verified">
       <text>All N vs subsequence not distinguished.</text>
       <evidence>jleng01</evidence>
+      <zone>Illogical</zone>
+      <next>define</next>
     </finding>
     <finding id="S17" class="issue" status="open" label="verified">
       <text>Set vs multiset not stated.</text>
       <evidence>statement</evidence>
+      <zone>Illogical</zone>
+      <next>define</next>
     </finding>
     <finding id="S18" class="gap" status="open" label="verified">
       <text>Asymptotic formula vs order of magnitude conflated.</text>
       <evidence>statement</evidence>
+      <zone>Illogical</zone>
+      <next>tier</next>
     </finding>
     <finding id="S19" class="hole" status="open" label="reported">
       <text>r definition d&gt;0 vs d!=0 needs audit.</text>
       <evidence>FormalConjecturesUtil</evidence>
+      <zone>Illogical</zone>
+      <next>audit</next>
     </finding>
     <finding id="S20" class="blindspot" status="open" label="verified">
       <text>No formal definition of non-trivial.</text>
       <evidence>formal</evidence>
+      <zone>Illogical</zone>
+      <next>define</next>
     </finding>
     <finding id="S21" class="bug" status="open" label="proof-checked">
       <text>maxCard 0 N = N; IsAPOfLengthFree s 0 always true; degenerate k.</text>
       <evidence>Opus142Vacuity.lean</evidence>
+      <zone>Illogical</zone>
+      <next>add 3&lt;=k</next>
     </finding>
     <finding id="S22" class="issue" status="open" label="proof-checked">
       <text>Existential reading is trivially true: exists f, r ~ f.</text>
       <evidence>Opus142Vacuity.lean</evidence>
+      <zone>Illogical</zone>
+      <next>non-triviality</next>
     </finding>
     <finding id="B01" class="error" status="open" label="verified">
       <text>'r_3 ~ N/log N' not known; upper vs lower conflated.</text>
       <evidence>bound zoo</evidence>
+      <zone>Everything</zone>
+      <next>correct statement</next>
     </finding>
     <finding id="B02" class="gap" status="open" label="reported">
       <text>No explicit constants in Raghavan/KM/BS/LSS/OpenAI.</text>
       <evidence>papers</evidence>
+      <zone>Everything</zone>
+      <next>extract</next>
     </finding>
     <finding id="B03" class="issue" status="open" label="verified">
       <text>1/9 frontier outdated; Raghavan 1/6.</text>
       <evidence>FRONTIER</evidence>
+      <zone>Everything</zone>
+      <next>update</next>
     </finding>
     <finding id="B04" class="conflict" status="open" label="reported">
       <text>OpenAI paper's all-k claim vs Lean weaker bound.</text>
       <evidence>OpenAI docs 159; audit</evidence>
+      <zone>Psycho</zone>
+      <next>statement fidelity</next>
     </finding>
     <finding id="B05" class="gap" status="open" label="verified">
       <text>k=4 gap; k&gt;=5 gap; no uniform-in-k bound.</text>
       <evidence>bound zoo</evidence>
+      <zone>Everything</zone>
+      <next>shapes</next>
     </finding>
     <finding id="B06" class="concern" status="open" label="reported">
       <text>198-page AI paper unreviewed; seven seats no fatal gap but ~40 notes.</text>
       <evidence>erdosproblemaday/day/3</evidence>
+      <zone>Psycho</zone>
+      <next>referee</next>
     </finding>
     <finding id="B07" class="blindspot" status="open" label="reported">
       <text>Lower-bound constant 2.667 not optimal; no systematic optimization.</text>
       <evidence>Kalai 2024</evidence>
+      <zone>Weird</zone>
+      <next>search</next>
     </finding>
     <finding id="B08" class="gap" status="open" label="conjecture">
       <text>Staircase not stated as conjecture.</text>
       <evidence>Hunter comment</evidence>
+      <zone>All</zone>
+      <next>state O-C1</next>
     </finding>
     <finding id="B09" class="dilemma" status="open" label="reported">
       <text>Behrend-optimal vs log-power vs intermediate; field split.</text>
       <evidence>2009 poll; Kalai 2024</evidence>
+      <zone>Irrational</zone>
+      <next>belief market</next>
     </finding>
     <finding id="B10" class="issue" status="open" label="verified">
       <text>Exact values stop at 211/142/115/147; hard pocket 212.</text>
       <evidence>OEIS</evidence>
+      <zone>Creepy</zone>
+      <next>extend</next>
     </finding>
     <finding id="B11" class="gap" status="open" label="reported">
       <text>No uniform-in-k bound.</text>
       <evidence>LSS/OpenAI</evidence>
+      <zone>All</zone>
+      <next>check</next>
     </finding>
     <finding id="B12" class="gap" status="open" label="reported">
       <text>Raghavan constant not explicit.</text>
       <evidence>arXiv 2603.27045</evidence>
+      <zone>Everything</zone>
+      <next>extract</next>
     </finding>
     <finding id="B13" class="issue" status="open" label="reported">
       <text>LSS c_k range unclear.</text>
       <evidence>LSS24</evidence>
+      <zone>Everything</zone>
+      <next>check</next>
     </finding>
     <finding id="B14" class="gap" status="open" label="reported">
       <text>Green-Tao c not explicit.</text>
       <evidence>GT17</evidence>
+      <zone>Everything</zone>
+      <next>check</next>
     </finding>
     <finding id="B15" class="gap" status="open" label="reported">
       <text>Gowers c_k not explicit.</text>
       <evidence>Gowers 2001</evidence>
+      <zone>Everything</zone>
+      <next>check</next>
     </finding>
     <finding id="B16" class="issue" status="open" label="reported">
       <text>Roth/Szemeredi constants historical.</text>
       <evidence>history</evidence>
+      <zone>Everything</zone>
+      <next>check</next>
     </finding>
     <finding id="B17" class="gap" status="open" label="verified">
       <text>r_k/r_{k+1}-&gt;0 open.</text>
       <evidence>erdosproblems</evidence>
+      <zone>Opposite</zone>
+      <next>program</next>
     </finding>
     <finding id="B18" class="gap" status="open" label="verified">
       <text>Order of magnitude open.</text>
       <evidence>erdosproblems</evidence>
+      <zone>Everything</zone>
+      <next>tier</next>
     </finding>
     <finding id="B19" class="concern" status="open" label="reported">
       <text>Bound zoo may be stale; 2026 moves fast.</text>
       <evidence>sources</evidence>
+      <zone>Unknown</zone>
+      <next>living survey</next>
     </finding>
     <finding id="B20" class="blindspot" status="open" label="reported">
       <text>No k&gt;=4 lower bound beating r_3.</text>
       <evidence>literature</evidence>
+      <zone>Everything</zone>
+      <next>search</next>
     </finding>
     <finding id="B21" class="issue" status="open" label="reported">
       <text>Behrend constant normalization base-2 vs natural.</text>
       <evidence>Kalai</evidence>
+      <zone>Irrational</zone>
+      <next>standardize</next>
     </finding>
     <finding id="B22" class="gap" status="fixed" label="derived">
       <text>No conversion table.</text>
       <evidence>atlas</evidence>
+      <zone>Everything</zone>
+      <next>add</next>
     </finding>
     <finding id="B23" class="error" status="open" label="verified">
       <text>'Behrend is N^{1-o(1)}' misread as density.</text>
       <evidence>myths</evidence>
+      <zone>Nonsense</zone>
+      <next>clarify</next>
     </finding>
     <finding id="B24" class="gap" status="open" label="conjecture">
       <text>No asymptotic for constant c_k.</text>
       <evidence>O-C1</evidence>
+      <zone>Everything</zone>
+      <next>program</next>
     </finding>
     <finding id="B25" class="blindspot" status="fixed" label="derived">
       <text>No comparison to cap set exponent.</text>
       <evidence>portal</evidence>
+      <zone>Anything</zone>
+      <next>table</next>
     </finding>
     <finding id="B26" class="error" status="fixed" label="verified">
       <text>Prior dossier's 1/9 is superseded by Raghavan 1/6.</text>
       <evidence>FRONTIER</evidence>
+      <zone>Everything</zone>
+      <next>correct</next>
     </finding>
     <finding id="B27" class="gap" status="open" label="unverified">
       <text>Kıral claim unverified; AI-generated.</text>
       <evidence>Zenodo 24643030</evidence>
+      <zone>Everything</zone>
+      <next>verify</next>
     </finding>
     <finding id="B28" class="conflict" status="open" label="reported">
       <text>OpenAI k=3 exponent not improved; paper claims all k.</text>
       <evidence>FRONTIER</evidence>
+      <zone>Psycho</zone>
+      <next>scope</next>
     </finding>
     <finding id="B29" class="gap" status="open" label="derived">
       <text>G_3 window: 1/6 &lt;= liminf &lt;= limsup &lt;= 1/2.</text>
       <evidence>ATLAS s1</evidence>
+      <zone>Illogical</zone>
+      <next>formalize</next>
     </finding>
     <finding id="B30" class="issue" status="open" label="derived">
       <text>Four targets conflated: exponent, constant, multiplicative, relative.</text>
       <evidence>ATLAS s1</evidence>
+      <zone>Everything</zone>
+      <next>discipline</next>
     </finding>
     <finding id="D01" class="gap" status="fixed" label="verified">
       <text>Raff-Zeilberger historical table ended at D=13 (k=3), D=6 (k=4), D=5 (k=5).</text>
       <evidence>Raff-Zeilberger; ASB09</evidence>
+      <zone>Distorted</zone>
+      <next>retain historical coverage</next>
     </finding>
     <finding id="D02" class="blindspot" status="open" label="verified">
       <text>beta_3(12)=56/177; 177-cycle unique; period 19 reoptimization; 2/3363 drop.</text>
       <evidence>finite_range</evidence>
+      <zone>Weird</zone>
+      <next>analyze</next>
     </finding>
     <finding id="D03" class="gap" status="fixed" label="computer-assisted">
       <text>Historical D=19 gap 8/27 &lt;= alpha &lt;= 875/2774 closed at the lower endpoint.</text>
       <evidence>codex README; neon4-dossier/lab/results/beta_exact_rust.jsonl; lab/neon_plateau_replay/README.md</evidence>
+      <zone>Unknown</zone>
+      <next>exact plateau through D=26</next>
     </finding>
     <finding id="D04" class="blindspot" status="open" label="verified">
       <text>54/202 lattice; 13 minimal sufficient; 19 maximal insufficient; same density, different constraints.</text>
       <evidence>constraint_cores</evidence>
+      <zone>Weird</zone>
+      <next>dedupe case</next>
     </finding>
     <finding id="D05" class="gap" status="open" label="derived">
       <text>Slow variation of beta or delta open; cleanest route.</text>
       <evidence>SCALE_COMPARISON</evidence>
+      <zone>Unknown</zone>
+      <next>prove/test</next>
     </finding>
     <finding id="D06" class="gap" status="open" label="derived">
       <text>Sandwich 1 &lt;= delta(L_D)/beta(D) &lt;= 1+D/L_D &lt; k/(k-1).</text>
       <evidence>SCALE_COMPARISON</evidence>
+      <zone>Distorted</zone>
+      <next>use</next>
     </finding>
     <finding id="D07" class="gap" status="open" label="derived">
       <text>delta(L_D)/beta(D)-&gt;1 outside log-density-zero set.</text>
       <evidence>SCALE_COMPARISON</evidence>
+      <zone>Distorted</zone>
+      <next>control exceptions</next>
     </finding>
     <finding id="D08" class="gap" status="open" label="derived">
       <text>Pointwise control of exceptional cutoffs open.</text>
       <evidence>SCALE_COMPARISON</evidence>
+      <zone>Unknown</zone>
+      <next>program</next>
     </finding>
     <finding id="D09" class="blindspot" status="open" label="verified">
       <text>Density 4/9 plateau D=4..8; 56/177 at 12; 6/19 at 13; period jumps.</text>
       <evidence>Raff-Zeilberger</evidence>
+      <zone>Weird</zone>
+      <next>explain</next>
     </finding>
     <finding id="D10" class="problem" status="open" label="conjecture">
       <text>Conjecture D1: log(1/beta_k(D)) = (c_k+o(1))(log D)^{1/ceil(log2 k)}.</text>
       <evidence>ATLAS s3</evidence>
+      <zone>All</zone>
+      <next>test</next>
     </finding>
     <finding id="D11" class="gap" status="fixed" label="computer-assisted">
       <text>Finite-range table stopped at D=13; now beta_3(14)=beta_3(15)=beta_3(16)=6/19 with full certificates (period-19 word 0000000101001100101, first new step 19).</text>
       <evidence>lab/out/beta3_D14..16.json</evidence>
+      <zone>Distorted</zone>
+      <next>extend to D=17..20</next>
     </finding>
     <finding id="D12" class="blindspot" status="fixed" label="computer-assisted">
       <text>State-space identity |states(beta_3(D))| = I_3(2D) verified for D=1..16 by two independent implementations (codex automaton vs DFS counting; Neon4 matches at N&lt;=24).</text>
       <evidence>lab/out/results.json state_identity</evidence>
+      <zone>Meta</zone>
+      <next>state as a theorem in Lean</next>
     </finding>
     <finding id="D13" class="hole" status="open" label="computer-assisted">
       <text>Entropy bridge ratio log2 I_3/r_3 fluctuates 1.60-1.78 over N=20..32 with no trend to 1; the all-N sharp ratio is open.</text>
       <evidence>lab/out/entropy.json</evidence>
+      <zone>Unknown</zone>
+      <next>extend to N=60</next>
     </finding>
     <finding id="D14" class="concern" status="open" label="computer-assisted">
       <text>Slow-variation ratios beta(2D)/beta(D) ~ 27/38 = 0.711 at D=7,8; far from 1; slow variation untestable at this scale.</text>
       <evidence>lab/out/results.json slow_variation</evidence>
+      <zone>Distorted</zone>
+      <next>larger D or a proof</next>
     </finding>
     <finding id="D15" class="concern" status="open" label="derived">
       <text>Automaton state growth ~1.44x per D (I_3(2D) growth); D=17..20 needs ~3.6M-10M states; pure Python infeasible beyond ~D=18.</text>
       <evidence>CROSS_MODEL R5</evidence>
+      <zone>Distorted</zone>
+      <next>compiled max-plus</next>
     </finding>
     <finding id="D16" class="issue" status="accepted" label="computer-assisted">
       <text>D=19 bounded-period check found no improvement through period 68. Neon later obtained the unrestricted upper bound.</text>
       <evidence>period19.py; cross_model_audit; ASB09</evidence>
+      <zone>Unknown</zone>
+      <next>preserve both scopes</next>
     </finding>
     <finding id="D17" class="blindspot" status="open" label="derived">
       <text>Corollary: the D-flow decay rate is locked to the N-flow (|log(1/beta(D)) - G_3(L_D)| &lt;= log(k/(k-1))); the D-flow's independent value is the certificate structure, not the exponent.</text>
       <evidence>ATLAS s3.5</evidence>
+      <zone>Meta</zone>
+      <next>state precisely</next>
     </finding>
     <finding id="M01" class="gap" status="open" label="reported">
       <text>Polynomial method fails over Z; carry obstruction.</text>
       <evidence>cap set</evidence>
+      <zone>Weird</zone>
+      <next>digital method</next>
     </finding>
     <finding id="M02" class="blindspot" status="open" label="reported">
       <text>No finite-field -&gt; integer transfer theorem.</text>
       <evidence>Kalai</evidence>
+      <zone>Anything</zone>
+      <next>compression</next>
     </finding>
     <finding id="M03" class="blindspot" status="open" label="derived">
       <text>Convex geometry underexplored; midpoint-free.</text>
       <evidence>Behrend</evidence>
+      <zone>Opposite</zone>
+      <next>Brunn-Minkowski</next>
     </finding>
     <finding id="M04" class="error" status="open" label="verified">
       <text>Random heuristic N^{-2/k} wrong.</text>
       <evidence>folklore</evidence>
+      <zone>Nonsense</zone>
+      <next>structured models</next>
     </finding>
     <finding id="M05" class="dilemma" status="open" label="reported">
       <text>Structure vs randomness unresolved.</text>
       <evidence>KM/BS</evidence>
+      <zone>Weird</zone>
+      <next>inverse theorem</next>
     </finding>
     <finding id="M06" class="gap" status="open" label="derived">
       <text>Density-increment loss not optimized; RG beta function unknown.</text>
       <evidence>ATLAS</evidence>
+      <zone>Unreasonable</zone>
+      <next>compute</next>
     </finding>
     <finding id="M07" class="concern" status="open" label="derived">
       <text>RG fixed point not computed.</text>
       <evidence>ATLAS</evidence>
+      <zone>Unreasonable</zone>
+      <next>numerics</next>
     </finding>
     <finding id="M08" class="hole" status="open" label="reported">
       <text>LSS constants enormous; no effective finite-N.</text>
       <evidence>LSS24</evidence>
+      <zone>Unknown</zone>
+      <next>explicit</next>
     </finding>
     <finding id="M09" class="gap" status="open" label="derived">
       <text>Naive LP linear; strong hierarchy unexplored.</text>
       <evidence>RESEARCH_ROUTES</evidence>
+      <zone>Opposite</zone>
+      <next>Lasserre</next>
     </finding>
     <finding id="M10" class="blindspot" status="open" label="derived">
       <text>Coding/Delsarte unexplored; AP association scheme.</text>
       <evidence>Behrend</evidence>
+      <zone>Bizarre</zone>
+      <next>scheme</next>
     </finding>
     <finding id="M11" class="gap" status="open" label="conjecture">
       <text>No discrete Brunn-Minkowski for midpoint.</text>
       <evidence>ATLAS</evidence>
+      <zone>Opposite</zone>
+      <next>theorem</next>
     </finding>
     <finding id="M12" class="gap" status="open" label="derived">
       <text>No SoS degree analysis.</text>
       <evidence>KM</evidence>
+      <zone>Weird</zone>
+      <next>SoS</next>
     </finding>
     <finding id="M13" class="issue" status="open" label="derived">
       <text>Containers/flag algebras not tried.</text>
       <evidence>methods</evidence>
+      <zone>Anything</zone>
+      <next>pilot</next>
     </finding>
     <finding id="M14" class="gap" status="open" label="derived">
       <text>No quantitative entropy decrement.</text>
       <evidence>ergodic</evidence>
+      <zone>Anything</zone>
+      <next>program</next>
     </finding>
     <finding id="M15" class="blindspot" status="open" label="derived">
       <text>No higher-order obstruction search.</text>
       <evidence>U^{s+1}</evidence>
+      <zone>Weird</zone>
+      <next>search</next>
     </finding>
     <finding id="M16" class="gap" status="open" label="conjecture">
       <text>Quadratic vs cubic level sets untested.</text>
       <evidence>Behrend</evidence>
+      <zone>Weird</zone>
+      <next>search</next>
     </finding>
     <finding id="M17" class="gap" status="open" label="derived">
       <text>No construction search beyond EHPS.</text>
       <evidence>EHPS</evidence>
+      <zone>Weird</zone>
+      <next>optimize</next>
     </finding>
     <finding id="M18" class="gap" status="open" label="derived">
       <text>No constant optimization.</text>
       <evidence>2.667</evidence>
+      <zone>Irrational</zone>
+      <next>search</next>
     </finding>
     <finding id="M19" class="concern" status="open" label="reported">
       <text>AI proof search unverified.</text>
       <evidence>OpenAI</evidence>
+      <zone>Psycho</zone>
+      <next>audit</next>
     </finding>
     <finding id="M20" class="issue" status="open" label="derived">
       <text>Proof assistants not used for KM.</text>
       <evidence>Lean</evidence>
+      <zone>Illogical</zone>
+      <next>formalize</next>
     </finding>
     <finding id="M21" class="gap" status="open" label="reported">
       <text>No certified exact-value pipeline.</text>
       <evidence>Ergezer</evidence>
+      <zone>Creepy</zone>
+      <next>DRAT</next>
     </finding>
     <finding id="M22" class="issue" status="open" label="derived">
       <text>SAT hardness not mapped.</text>
       <evidence>hard pocket</evidence>
+      <zone>Creepy</zone>
+      <next>map</next>
     </finding>
     <finding id="M23" class="gap" status="open" label="derived">
       <text>No finite-size scaling of data.</text>
       <evidence>lab</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>fit</next>
     </finding>
     <finding id="M24" class="blindspot" status="open" label="derived">
       <text>No span asymptotic.</text>
       <evidence>adjunction</evidence>
+      <zone>Opposite</zone>
+      <next>S(K)</next>
     </finding>
     <finding id="M25" class="gap" status="open" label="reported">
       <text>Greedy/Stanley densities unknown.</text>
       <evidence>OEIS</evidence>
+      <zone>Weird</zone>
+      <next>compute</next>
     </finding>
     <finding id="M26" class="hole" status="open" label="derived">
       <text>Countermodel: elementary properties do not force asymptotic.</text>
       <evidence>RESEARCH_ROUTES</evidence>
+      <zone>Unreasonable</zone>
+      <next>no-go</next>
     </finding>
     <finding id="M27" class="gap" status="open" label="derived">
       <text>Saturation dual: smallest saturated &gt;= c sqrt N; ternary N^{log_3 2}.</text>
       <evidence>RESEARCH_ROUTES</evidence>
+      <zone>Opposite</zone>
+      <next>bound</next>
     </finding>
     <finding id="M28" class="gap" status="open" label="derived">
       <text>Entropy bridge: log I_k = Theta(r_k); sharp ratio log-density-one.</text>
       <evidence>MOR; Pollard-Codex</evidence>
+      <zone>Anything</zone>
+      <next>all-N</next>
     </finding>
     <finding id="M29" class="issue" status="open" label="derived">
       <text>Four targets: exponent, constant, multiplicative, relative.</text>
       <evidence>ATLAS</evidence>
+      <zone>Illogical</zone>
+      <next>discipline</next>
     </finding>
     <finding id="M30" class="concern" status="open" label="derived">
       <text>Scale-change cost delta(L_D)/beta(D).</text>
       <evidence>SCALE_COMPARISON</evidence>
+      <zone>Distorted</zone>
+      <next>control</next>
     </finding>
     <finding id="C01" class="blindspot" status="open" label="verified">
       <text>20-term plateau N=174..193/40.</text>
       <evidence>b-file</evidence>
+      <zone>Creepy</zone>
+      <next>analyze</next>
     </finding>
     <finding id="C02" class="concern" status="open" label="computer-assisted">
       <text>Exact density 0.204 at 211 vs Behrend 0.006.</text>
       <evidence>lab</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>scaling</next>
     </finding>
     <finding id="C03" class="gap" status="open" label="derived">
       <text>S(K) not tabulated.</text>
       <evidence>A003002</evidence>
+      <zone>Opposite</zone>
+      <next>compute</next>
     </finding>
     <finding id="C04" class="hole" status="open" label="reported">
       <text>Certificates not archived.</text>
       <evidence>Ergezer</evidence>
+      <zone>Creepy</zone>
+      <next>DRAT/LRAT</next>
     </finding>
     <finding id="C05" class="concern" status="open" label="reported">
       <text>Hard pocket 20/45, 2 T1c.</text>
       <evidence>arXiv 2606.04016</evidence>
+      <zone>Creepy</zone>
+      <next>replicate</next>
     </finding>
     <finding id="C06" class="gap" status="open" label="derived">
       <text>No benchmark.</text>
       <evidence>atlas</evidence>
+      <zone>Everything</zone>
+      <next>build</next>
     </finding>
     <finding id="C07" class="concern" status="open" label="reported">
       <text>Hard pocket may be solver artifact.</text>
       <evidence>Ergezer</evidence>
+      <zone>Creepy</zone>
+      <next>map</next>
     </finding>
     <finding id="C08" class="blindspot" status="open" label="reported">
       <text>Exact lane not asymptotic.</text>
       <evidence>SciNet</evidence>
+      <zone>Creepy</zone>
+      <next>tiers</next>
     </finding>
     <finding id="C09" class="gap" status="open" label="verified">
       <text>r_4/r_5/r_6 shallower.</text>
       <evidence>OEIS</evidence>
+      <zone>Creepy</zone>
+      <next>extend</next>
     </finding>
     <finding id="C10" class="gap" status="open" label="reported">
       <text>Forest fire density unknown.</text>
       <evidence>A229037</evidence>
+      <zone>Weird</zone>
+      <next>compute</next>
     </finding>
     <finding id="C11" class="gap" status="open" label="verified">
       <text>No data for N&gt;211.</text>
       <evidence>OEIS</evidence>
+      <zone>Creepy</zone>
+      <next>extend</next>
     </finding>
     <finding id="C12" class="gap" status="open" label="derived">
       <text>No certificates for A003003-A003005.</text>
       <evidence>OEIS</evidence>
+      <zone>Creepy</zone>
+      <next>build</next>
     </finding>
     <finding id="C13" class="issue" status="open" label="verified">
       <text>b-file CC-BY-NC.</text>
       <evidence>OEIS</evidence>
+      <zone>Everything</zone>
+      <next>attribute</next>
     </finding>
     <finding id="C14" class="gap" status="open" label="derived">
       <text>No visualization of extremal sets.</text>
       <evidence>atlas</evidence>
+      <zone>Weird</zone>
+      <next>figures</next>
     </finding>
     <finding id="C15" class="gap" status="open" label="derived">
       <text>No phase diagram.</text>
       <evidence>atlas</evidence>
+      <zone>Bizarre</zone>
+      <next>plot</next>
     </finding>
     <finding id="C16" class="gap" status="open" label="derived">
       <text>No hardness map.</text>
       <evidence>SAT</evidence>
+      <zone>Creepy</zone>
+      <next>measure</next>
     </finding>
     <finding id="C17" class="gap" status="open" label="derived">
       <text>No LP dual computation.</text>
       <evidence>lab</evidence>
+      <zone>Opposite</zone>
+      <next>solve</next>
     </finding>
     <finding id="C18" class="gap" status="open" label="derived">
       <text>No RG iteration.</text>
       <evidence>lab</evidence>
+      <zone>Unreasonable</zone>
+      <next>compute</next>
     </finding>
     <finding id="C19" class="gap" status="open" label="derived">
       <text>No data collapse.</text>
       <evidence>lab</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>fit</next>
     </finding>
     <finding id="C20" class="gap" status="open" label="derived">
       <text>No benchmark leaderboard.</text>
       <evidence>atlas</evidence>
+      <zone>Everything</zone>
+      <next>build</next>
     </finding>
     <finding id="C21" class="issue" status="open" label="reported">
       <text>43-witness not rechecked.</text>
       <evidence>arXiv</evidence>
+      <zone>Creepy</zone>
+      <next>replicate</next>
     </finding>
     <finding id="C22" class="concern" status="open" label="derived">
       <text>44-set may exist at 213+.</text>
       <evidence>SAT</evidence>
+      <zone>Creepy</zone>
+      <next>search</next>
     </finding>
     <finding id="C23" class="gap" status="open" label="derived">
       <text>No Lean proof of S(44).</text>
       <evidence>Lean</evidence>
+      <zone>Illogical</zone>
+      <next>encode</next>
     </finding>
     <finding id="C24" class="blindspot" status="open" label="reported">
       <text>Non-unique extremal sets.</text>
       <evidence>OEIS</evidence>
+      <zone>Weird</zone>
+      <next>enumerate</next>
     </finding>
     <finding id="C25" class="gap" status="open" label="derived">
       <text>No count of extremal sets.</text>
       <evidence>lab</evidence>
+      <zone>Creepy</zone>
+      <next>enumerate</next>
     </finding>
     <finding id="C26" class="concern" status="open" label="computer-assisted">
       <text>Two-limit Salem-Spencer count: 1 vs 1.2915 at 3^j and 2*3^j.</text>
       <evidence>lab E6</evidence>
+      <zone>Creepy</zone>
+      <next>no-constant</next>
     </finding>
     <finding id="C27" class="concern" status="open" label="computer-assisted">
       <text>Behrend normalized constant 2.45-10.97; 22 local maxima.</text>
       <evidence>lab E8</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>fit</next>
     </finding>
     <finding id="C28" class="gap" status="open" label="computer-assisted">
       <text>r3/r4 0.569 at 142; r4/r5 0.746; r5/r6 0.870.</text>
       <evidence>lab E7</evidence>
+      <zone>Creepy</zone>
+      <next>asymptotic?</next>
     </finding>
     <finding id="X01" class="concern" status="open" label="reported">
       <text>AI-proof ecosystem trust crisis.</text>
       <evidence>Bloom</evidence>
+      <zone>Psycho</zone>
+      <next>provenance</next>
     </finding>
     <finding id="X02" class="conflict" status="open" label="verified">
       <text>#3 open/Lean.</text>
       <evidence>teorth</evidence>
+      <zone>Psycho</zone>
+      <next>split</next>
     </finding>
     <finding id="X03" class="blindspot" status="open" label="reported">
       <text>Hostile seats not peer review.</text>
       <evidence>audit</evidence>
+      <zone>Psycho</zone>
+      <next>calibrate</next>
     </finding>
     <finding id="X04" class="issue" status="open" label="reported">
       <text>Lean weaker than paper.</text>
       <evidence>docs 159</evidence>
+      <zone>Psycho</zone>
+      <next>audit</next>
     </finding>
     <finding id="X05" class="dilemma" status="open" label="derived">
       <text>Prize mismatch.</text>
       <evidence>prize</evidence>
+      <zone>Irrational</zone>
+      <next>tiers</next>
     </finding>
     <finding id="X06" class="concern" status="open" label="derived">
       <text>Public myths.</text>
       <evidence>atlas</evidence>
+      <zone>Nonsense</zone>
+      <next>myth-busting</next>
     </finding>
     <finding id="X07" class="blindspot" status="open" label="reported">
       <text>Method monoculture.</text>
       <evidence>literature</evidence>
+      <zone>Unreasonable</zone>
+      <next>portfolio</next>
     </finding>
     <finding id="X08" class="concern" status="open" label="reported">
       <text>AI slop.</text>
       <evidence>OpenAI</evidence>
+      <zone>Psycho</zone>
+      <next>ladder</next>
     </finding>
     <finding id="X09" class="issue" status="open" label="verified">
       <text>0thernes standards.</text>
       <evidence>build-standard</evidence>
+      <zone>Everything</zone>
+      <next>ledger</next>
     </finding>
     <finding id="X10" class="dilemma" status="open" label="derived">
       <text>Multi-model duplication.</text>
       <evidence>atlas</evidence>
+      <zone>Meta</zone>
+      <next>seats</next>
     </finding>
     <finding id="X11" class="concern" status="open" label="verified">
       <text>teorth freeze hides status.</text>
       <evidence>README</evidence>
+      <zone>Psycho</zone>
+      <next>date</next>
     </finding>
     <finding id="X12" class="concern" status="open" label="reported">
       <text>Palomar not peer review.</text>
       <evidence>Tao</evidence>
+      <zone>Psycho</zone>
+      <next>label</next>
     </finding>
     <finding id="X13" class="issue" status="open" label="reported">
       <text>ai.viXra weak venue.</text>
       <evidence>playbook</evidence>
+      <zone>Psycho</zone>
+      <next>label</next>
     </finding>
     <finding id="X14" class="conflict" status="open" label="derived">
       <text>Formal vs informal credit.</text>
       <evidence>sociology</evidence>
+      <zone>Psycho</zone>
+      <next>rules</next>
     </finding>
     <finding id="X15" class="dilemma" status="open" label="derived">
       <text>Open science vs priority.</text>
       <evidence>game</evidence>
+      <zone>Meta</zone>
+      <next>mechanism</next>
     </finding>
     <finding id="X16" class="concern" status="open" label="reported">
       <text>198 pages not human-read.</text>
       <evidence>audit</evidence>
+      <zone>Psycho</zone>
+      <next>referee</next>
     </finding>
     <finding id="X17" class="issue" status="open" label="reported">
       <text>1.1M lines not human-read.</text>
       <evidence>audit</evidence>
+      <zone>Psycho</zone>
+      <next>review</next>
     </finding>
     <finding id="X18" class="blindspot" status="open" label="derived">
       <text>AI error rate unknown.</text>
       <evidence>audit</evidence>
+      <zone>Psycho</zone>
+      <next>measure</next>
     </finding>
     <finding id="X19" class="concern" status="open" label="reported">
       <text>Proof-claim economy.</text>
       <evidence>Bloom</evidence>
+      <zone>Psycho</zone>
+      <next>mechanism</next>
     </finding>
     <finding id="X20" class="issue" status="open" label="reported">
       <text>0thernes LLC not formed.</text>
       <evidence>playbook</evidence>
+      <zone>Strange</zone>
+      <next>name</next>
     </finding>
     <finding id="X21" class="issue" status="open" label="derived">
       <text>License choice.</text>
       <evidence>build-standard</evidence>
+      <zone>Everything</zone>
+      <next>MIT/CC</next>
     </finding>
     <finding id="X22" class="gap" status="open" label="derived">
       <text>No living survey.</text>
       <evidence>atlas</evidence>
+      <zone>Everything</zone>
+      <next>build</next>
     </finding>
     <finding id="X23" class="gap" status="open" label="derived">
       <text>No replication protocol.</text>
       <evidence>build</evidence>
+      <zone>Everything</zone>
+      <next>add</next>
     </finding>
     <finding id="X24" class="concern" status="open" label="derived">
       <text>Source staleness.</text>
       <evidence>sources</evidence>
+      <zone>Unknown</zone>
+      <next>dates</next>
     </finding>
     <finding id="X25" class="issue" status="open" label="derived">
       <text>Model version drift.</text>
       <evidence>seats</evidence>
+      <zone>Meta</zone>
+      <next>pin</next>
     </finding>
     <finding id="X26" class="dilemma" status="open" label="derived">
       <text>Speed vs 10-pass.</text>
       <evidence>build</evidence>
+      <zone>Unreasonable</zone>
+      <next>phases</next>
     </finding>
     <finding id="X27" class="concern" status="open" label="derived">
       <text>AI disclosure.</text>
       <evidence>playbook</evidence>
+      <zone>Psycho</zone>
+      <next>label</next>
     </finding>
     <finding id="X28" class="gap" status="open" label="derived">
       <text>No calibration.</text>
       <evidence>market</evidence>
+      <zone>Irrational</zone>
+      <next>run</next>
     </finding>
     <finding id="X29" class="gap" status="open" label="derived">
       <text>No Shapley credit.</text>
       <evidence>seats</evidence>
+      <zone>Meta</zone>
+      <next>implement</next>
     </finding>
     <finding id="X30" class="blindspot" status="open" label="derived">
       <text>Team's own blindspots.</text>
       <evidence>self-audit</evidence>
+      <zone>Meta</zone>
+      <next>matrix</next>
     </finding>
     <finding id="X31" class="error" status="fixed" label="verified">
       <text>Prior dossier's arXiv ID for Bloom-Sisask 1/9 was wrong.</text>
       <evidence>FRONTIER</evidence>
+      <zone>Strange</zone>
+      <next>correct</next>
     </finding>
     <finding id="X32" class="error" status="fixed" label="verified">
       <text>'Shape pinned down' too strong; window allows no limit.</text>
       <evidence>FRONTIER</evidence>
+      <zone>Nonsense</zone>
+      <next>correct</next>
     </finding>
     <finding id="X33" class="concern" status="open" label="reported">
       <text>2026 velocity: Raghavan, Kiral, Pollard-Codex, MOR in months.</text>
       <evidence>FRONTIER</evidence>
+      <zone>Strange</zone>
+      <next>living survey</next>
     </finding>
     <finding id="X34" class="issue" status="open" label="verified">
       <text>Kıral aiXiv 2611.03316 collides with arXiv graphene ID.</text>
       <evidence>FRONTIER</evidence>
+      <zone>Psycho</zone>
+      <next>cite Zenodo</next>
     </finding>
     <finding id="X35" class="blindspot" status="fixed" label="verified">
       <text>Cross-model register created: sibling dossiers dedupe-statused (Opus exact to N=152 + A262347; Neon4 I3&lt;=24, nimbers, OGP, LP-nonmonotonic, zero-Mathlib Lean; mcode frontier).</text>
       <evidence>CROSS_MODEL.md</evidence>
+      <zone>Meta</zone>
+      <next>merge audits P14</next>
     </finding>
     <finding id="X36" class="concern" status="open" label="reported">
       <text>Neon4 LP dual hierarchy is non-monotonic at N=40: a finer relaxation can give a worse bound; naive dual bounds can mislead.</text>
       <evidence>neon4-dossier lab probe_opposite_duals</evidence>
+      <zone>Opposite</zone>
+      <next>hierarchy theory</next>
     </finding>
     <finding id="X37" class="issue" status="open" label="reported">
       <text>MiniMax 3.1 Pro joined the seat roster; mcode-lab white paper and frontier classification pending canonical merge.</text>
       <evidence>seats/PROVENANCE.md</evidence>
+      <zone>Psycho</zone>
+      <next>P14 merge</next>
     </finding>
     <finding id="AS01" class="problem" status="accepted" label="derived">
       <text>Every prime k has exact two-step densities and a unique primitive minimizing pair {1,k}.</text>
       <evidence>seats/astra-pair-formulas.md</evidence>
+      <zone>Opposite</zone>
+      <next>composite case split</next>
     </finding>
     <finding id="AS02" class="conflict" status="refuted" label="derived">
       <text>Consecutive steps always minimize at fixed cardinality is false already for triples and two steps.</text>
       <evidence>seats/astra-pair-formulas.md</evidence>
+      <zone>Weird</zone>
+      <next>retain counterexample {1,3}</next>
     </finding>
     <finding id="AS03" class="gap" status="accepted" label="derived">
       <text>For arbitrary s forbidden steps the worst density is within a factor 4-2/s of r_k(s)/s.</text>
       <evidence>seats/astra-sparse-differences.md A1</evidence>
+      <zone>Everything</zone>
+      <next>relative ratio unknown</next>
     </finding>
     <finding id="AS04" class="problem" status="accepted" label="derived">
       <text>Constant-factor sparse forcing for triples requires log(s) at least of order (log N/log log N)^(1/3).</text>
       <evidence>seats/astra-sparse-differences.md A2</evidence>
+      <zone>Distorted</zone>
+      <next>upper construction for minimal core size</next>
     </finding>
     <finding id="AS05" class="issue" status="accepted" label="derived">
       <text>Three-step minimax is 1/2, uniquely attained by dilations of {1,2,3}.</text>
       <evidence>seats/astra-sparse-differences.md A4; Kravitz Corollary 5.3</evidence>
+      <zone>Opposite</zone>
+      <next>source-matched transfer</next>
     </finding>
     <finding id="AS06" class="concern" status="accepted" label="paper-only">
       <text>Four-step minimax and uniqueness use Yi-Gill-Bu's external spectrum classification.</text>
       <evidence>seats/astra-sparse-differences.md A5; arXiv:2610.40694v1</evidence>
+      <zone>Unknown</zone>
+      <next>external computation not locally replayed</next>
     </finding>
     <finding id="AS07" class="blindspot" status="open" label="derived">
       <text>Five-step global minimax remains between 1/3 and 16/37.</text>
       <evidence>seats/astra-sparse-differences.md A6</evidence>
+      <zone>Unknown</zone>
+      <next>unbounded step lists</next>
     </finding>
     <finding id="AS08" class="issue" status="accepted" label="computer-assisted">
       <text>All cardinality minima and ties in [9] certified; unique size-five minimizer {1,2,3,4,9}.</text>
       <evidence>lab/astra_sparse/README.md; census.json</evidence>
+      <zone>All</zone>
+      <next>retain finite scope</next>
     </finding>
     <finding id="AS09" class="error" status="refuted" label="derived">
       <text>The historical k=3 finite log-power hypothesis contradicts Raghavan Theorem 1.4.</text>
       <evidence>seats/astra-formula-audit.md; HYPOTHESES.md T2</evidence>
+      <zone>Illogical</zone>
+      <next>keep refuted hypothesis</next>
     </finding>
     <finding id="AS10" class="error" status="fixed" label="derived">
       <text>Bounded multiplicative error needs additive O(1) in the deficit; ratio one needs additive o(1).</text>
       <evidence>seats/astra-formula-audit.md</evidence>
+      <zone>Distorted</zone>
+      <next>correct target tables</next>
     </finding>
     <finding id="AS11" class="error" status="fixed" label="proof-checked">
       <text>Equivalence itself permits eventual zeros. A positive target forces an equivalent candidate to be eventually positive.</text>
       <evidence>seats/astra-formula-audit.md; lab/sparse_formal/FormulaAudit.lean</evidence>
+      <zone>Illogical</zone>
+      <next>distinguish quotient test</next>
     </finding>
     <finding id="AS12" class="conflict" status="accepted" label="proof-checked">
       <text>A later source revision of 555tery's three-term coefficient improvement passes the local Lean replay.</text>
       <evidence>seats/astra-constant-replay.md FC1-FC2</evidence>
+      <zone>Unknown</zone>
+      <next>retain historical failed upload</next>
     </finding>
     <finding id="AS13" class="bug" status="refuted" label="proof-checked">
       <text>The proposed mask {0,1,4,5} mod 7 contains the step-three triple (1,4,0).</text>
       <evidence>lab/sparse_formal/LocalWindows.lean: rejectedMask</evidence>
+      <zone>Creepy</zone>
+      <next>use {0,2,3,5}</next>
     </finding>
     <finding id="AS14" class="dilemma" status="accepted" label="derived">
       <text>Prime and composite progression lengths have different worst two-step families already at k=4.</text>
       <evidence>seats/astra-pair-formulas.md</evidence>
+      <zone>Strange</zone>
+      <next>general composite formula open</next>
     </finding>
     <finding id="AS15" class="hole" status="unknown" label="unverified">
       <text>The literature search did not establish historical priority for the exact pair and minimax formulations.</text>
       <evidence>seats/astra-sparse-differences.md; Landman 1999</evidence>
+      <zone>All</zone>
+      <next>credit proved inputs and existing finite computations</next>
     </finding>
     <finding id="AS16" class="problem" status="accepted" label="derived">
       <text>Every odd prime p gives a composite length p+1 with two-step minimum (p-1)/p.</text>
       <evidence>seats/astra-pair-formulas.md</evidence>
+      <zone>Opposite</zone>
+      <next>remaining composite lengths</next>
     </finding>
     <finding id="AS17" class="issue" status="accepted" label="computer-assisted">
       <text>Exactly {1,2}, {1,3}, {1,4} up to dilation attain the six-term two-step minimum 4/5.</text>
       <evidence>lab/sparse_formal/verify_k6_pairs.py; seats/astra-pair-formulas.md</evidence>
+      <zone>Strange</zone>
+      <next>179 primitive pairs plus the large-step proof</next>
     </finding>
     <finding id="AS18" class="issue" status="accepted" label="computer-assisted">
       <text>Cutoff 19 has exactly 81 maximizing periodic orbits up to shift, all of least period 27 and all ternary.</text>
       <evidence>lab/astra_step27/README.md</evidence>
+      <zone>Weird</zone>
+      <next>retain all maximizing witnesses</next>
     </finding>
     <finding id="AS19" class="gap" status="open" label="computer-assisted">
       <text>Cutoff 27 has 2/7 &lt;= beta_3([27]) &lt;= 517/1746, strictly below the 8/27 plateau.</text>
       <evidence>seats/astra-sparse-differences.md A7; lab/astra_step27/README.md</evidence>
+      <zone>Unknown</zone>
+      <next>exact value undetermined</next>
     </finding>
     <finding id="GR01" class="error" status="refuted" label="verified">
       <text>HYPOTHESES T2 (r_3 is log-power, theta~1 / N/(log N)^theta) is refuted for k=3: Kelley-Meka gives r_3 = o(N/(log N)^C) for every C (erdosproblems #140 marked proved, Lean). It is also refuted for every k&gt;=4 by the kernel-checked OpenAI QuantitativeDensityBound exp(-c(loglog N)^{1+eta}), which beats every power of log (k&gt;=4 part: reported - the Lean artifact was read for statement fidelity but not rebuilt here; the row label 'verified' covers the k=3 part only). T2 must be status=refuted, never deleted.</text>
       <evidence>seat R01 (seats/grok-report.md); HYPOTHESES.md T2; fetch/problems.yaml (#140); fetch/oai_model.lean; lab/g6_formula_screen.json (N/log N, N/(log N)^100 refuted) (overlaps B09, B28); main AS09 and seats/CONFLICTS.tsv C05 already refute T2 via Raghavan Thm 1.4 (unrefereed); this row adds the unconditional Kelley-Meka refutation and the k&gt;=4 Lean refutation</evidence>
+      <zone>Unknown</zone>
+      <next>mark T2 refuted in HYPOTHESES/FINDINGS; keep the row</next>
     </finding>
     <finding id="GR02" class="error" status="open" label="verified">
       <text>B09 / the 'expert poll 2009' framing (log-power vs Behrend) is stale: half of that dichotomy (log-power) was eliminated in 2023 (Kelley-Meka). Presenting it as a live two-horse race misleads.</text>
       <evidence>seat R02 (seats/grok-report.md); FINDINGS.tsv B09; arXiv 2302.05537 abstract; problems.yaml #140 (overlaps B09)</evidence>
+      <zone>Unknown</zone>
+      <next>rewrite B09 as historical</next>
     </finding>
     <finding id="GR03" class="error" status="open" label="derived">
       <text>The atlas/AGENTS/CONFLICTS C01 call the OpenAI Lean bound 'weaker' without saying weaker than what. exp(-c(loglog N)^{1+eta}) is weaker than the paper's exp(-c(log N)^eps) but STRONGER than Green-Tao k=4 ((log N)^{-c} = exp(-c loglog N)) and than Leng-Sah-Sawhney k&gt;=5 (exp(-(loglog N)^{c_k}), c_k&lt;1). If the Lean artifact is sound, it is the best kernel-checked k&gt;=4 bound and improves the human-refereed k&gt;=4 frontier in strength class.</text>
       <evidence>seat R03 (seats/grok-report.md); fetch/oai_model.lean (sha256 35a9de98..101e); BOUND_ZOO B011-B014; seats/CONFLICTS.tsv C01 (overlaps B04, B28, FO04, CONFLICTS C01)</evidence>
+      <zone>Distorted</zone>
+      <next>state the strength lattice explicitly: paper-only &gt; Lean(kernel) &gt; LSS &gt; GT</next>
     </finding>
     <finding id="GR04" class="error" status="open" label="verified">
       <text>Sanders' 3-AP bound is N (loglog N)^6/log N (exponent 6 on loglog), not ^5 as in BOUND_ZOO B006 / ATLAS 4.1. Kelley-Meka's own introduction quotes Sanders as (loglog N)^6; Bloom 2016 gives (loglog N)^4.</text>
       <evidence>seat R04 (seats/grok-report.md); BOUND_ZOO.csv B006; arXiv 2302.05537 intro; arXiv 1405.5800 abstract (overlaps B006; rn/02)</evidence>
+      <zone>Everything</zone>
+      <next>fix B006 exponent; already noted in research notes rn/02</next>
     </finding>
     <finding id="GR05" class="error" status="open" label="verified">
       <text>PORTALS/BOUND_ZOO B035 write R(3,k) ~ k^2/log k as if the constant were known. Current: (1/2+o(1)) k^2/log k &lt;= R(3,k) &lt;= (1+o(1)) k^2/log k (Hefty-Horn-King-Pfender 2025 lower; Shearer upper). The constant is open within factor 2.</text>
       <evidence>seat R05 (seats/grok-report.md); arXiv 2510.19718 abstract; BOUND_ZOO B035 (overlaps B035)</evidence>
+      <zone>Distorted</zone>
+      <next>replace ~ by Theta with both constants</next>
     </finding>
     <finding id="GR06" class="error" status="open" label="reported">
       <text>B038 says W(2,k) has 'exponential bounds' (label verified, source 'classical'). The best general upper bound is Gowers' W(r,k) &lt;= 2^2^(r^2^2^(k+9)) (tower-type, no exponential upper bound known); lower bounds are of order 2^k/k (Berlekamp W(2,p+1) &gt;= p 2^p). Calling both 'exponential' hides a tower gap; 'verified' with source 'classical' violates the provenance rule.</text>
       <evidence>seat R06 (seats/grok-report.md); BOUND_ZOO.csv B038; fetch/vdw.pdf (OpenAI vdW manuscript intro cites Gowers) (overlaps B038)</evidence>
+      <zone>Distorted</zone>
+      <next>fix B038 shape</next>
     </finding>
     <finding id="GR07" class="error" status="open" label="reported">
       <text>Cap-set record '2.2^n' (B032) is stale: Tao's optimization-problems page lists 2.2202 (Romera-Paredes et al. 2024 FunSearch), then later records 2.2292 (Lu, arXiv 2611.30110) and 2.2296 (LaVerdi, starred/unrefereed). 'Edell' should be 'Edel'.</text>
       <evidence>seat R07 (seats/grok-report.md); BOUND_ZOO B032; MYTHS M10; fetch/optprob.html (fetched 2026-11-29 PT) (overlaps B032, M10)</evidence>
+      <zone>Distorted</zone>
+      <next>update B032; flag 2.2296 as reported</next>
     </finding>
     <finding id="GR08" class="error" status="open" label="verified">
       <text>B040 lists Kakeya as open. Kakeya in R^3 was resolved by Wang-Zahl (arXiv 2502.17655, 2025: every Kakeya set in R^3 has Minkowski and Hausdorff dimension 3). Open only for n&gt;=4.</text>
       <evidence>seat R08 (seats/grok-report.md); arXiv 2502.17655 abstract; BOUND_ZOO B040 (overlaps B040)</evidence>
+      <zone>Distorted</zone>
+      <next>restrict B040 to n&gt;=4</next>
     </finding>
     <finding id="GR09" class="error" status="open" label="reported">
       <text>B039 credits density Hales-Jewett to 'Polymath 2016, Annals 2017'. DHJ was proved by Furstenberg-Katznelson (1991, ergodic); the Polymath combinatorial proof is Annals of Math. 175 (2012). Both date fields are wrong.</text>
       <evidence>seat R09 (seats/grok-report.md); BOUND_ZOO B039 (overlaps B039)</evidence>
+      <zone>Distorted</zone>
+      <next>fix attribution</next>
     </finding>
     <finding id="GR10" class="issue" status="open" label="reported">
       <text>B037 says 'exponent open' for planar distinct distances, while its own bounds Omega(N/log N) &lt;= D(N) &lt;= O(N/sqrt(log N)) show the exponent is 1 (Guth-Katz, Annals 2015); only the log power is open.</text>
       <evidence>seat R10 (seats/grok-report.md); BOUND_ZOO B037 (overlaps B037)</evidence>
+      <zone>Distorted</zone>
+      <next>fix status</next>
     </finding>
     <finding id="GR11" class="error" status="open" label="verified">
       <text>Raghavan's 1/6 bound is dated May 2026 in parts of the atlas. arXiv 2603.27045 v1 is 27 Mar 2026 and already contains exponent 1/6; v2 1 May, v3 15 May. Date by v1.</text>
       <evidence>seat R11 (seats/grok-report.md); fetch/raghavan_abs.html (submission history) (overlaps B03, B001)</evidence>
+      <zone>Everything</zone>
+      <next>use 'Mar 2026 (v1); v3 May 2026'</next>
     </finding>
     <finding id="GR12" class="concern" status="open" label="derived">
       <text>Kiral's AI-generated note (Zenodo, record created 2026-11-29 05:31 UTC = 2026-11-28 21:31 PT) asserts Raghavan v3 Theorem 4.9 is literally false as printed. I checked its counterexample by hand against the v3 text: A=M=L={0}, S={s}, k=1 gives g=1_{0}, and the translate-difference norm is 1, not small. This is a statement-level defect (likely a missing hypothesis), not evidence that the 1/6 exponent fails; Kiral also proposes a repaired Holder lifting lemma (Raghavan Lemma 4.4).</text>
       <evidence>seat R12 (seats/grok-report.md); fetch/kiral.pdf (sha256 79ff82a8..a972a) Remark 4.6; arXiv 2603.27045v3 Thm 4.9 (overlaps S28, B03)</evidence>
+      <zone>Unknown</zone>
+      <next>ask Raghavan / referee; keep Thm 1.4 at 'reported' until a human digest</next>
     </finding>
     <finding id="GR13" class="conflict" status="open" label="verified">
       <text>Status conflict: Raghavan's 1/6 is 'verified' in FINDINGS B03 but 'reported' in BOUND_ZOO B001. Unrefereed arXiv, with an alleged statement-level defect (R12): the lower label wins (MERGE_PROTOCOL 3).</text>
       <evidence>seat R13 (seats/grok-report.md); FINDINGS.tsv B03; BOUND_ZOO.csv B001 (overlaps B03, B001)</evidence>
+      <zone>Meta</zone>
+      <next>set both to reported (or paper-only); conflict row CP01</next>
     </finding>
     <finding id="GR14" class="gap" status="open" label="reported">
       <text>Missing source: Sabatini, arXiv 2611.14464 (finite groups / 3-AP-free analogues) which quotes the 'common belief' that Behrend's construction is the right order. Relevant to the 'belief vs evidence' audit and MYTHS.</text>
       <evidence>seat R14 (seats/grok-report.md); arXiv 2611.14464 abstract (fetched 2026-11-29 PT)</evidence>
+      <zone>Distorted</zone>
+      <next>add to SOURCES as tier P, label reported</next>
     </finding>
     <finding id="GR15" class="gap" status="open" label="reported">
       <text>Raghavan Theorem 1.5 gives the F_q^n analogue with exponent 1/5; the atlas only tracks the integer 1/6. The integer/finite-field exponent gap (1/6 vs 1/5) is a real data point for the 'distorted' lens.</text>
       <evidence>seat R15 (seats/grok-report.md); arXiv 2603.27045 Thm 1.5 (overlaps rn/02)</evidence>
+      <zone>Distorted</zone>
+      <next>add BOUND_ZOO row</next>
     </finding>
     <finding id="GR16" class="issue" status="open" label="reported">
       <text>Cao (arXiv 2609.31798) w(3,k) &gt;= k^{Omega(log k)}; the abstract-level upper bound exp(O((log k)^6 (loglog k)^6)) is weaker than the paper's Theorem 1.4, exp(O((log k)^6 loglog k)). Research notes rn/07 copy the abstract form.</text>
       <evidence>seat R16 (seats/grok-report.md); arXiv 2609.31798 abstract and Thm 1.4 (overlaps rn/07)</evidence>
+      <zone>Distorted</zone>
+      <next>cite theorem form</next>
     </finding>
     <finding id="GR17" class="gap" status="open" label="derived">
       <text>vdW duality is a true theorem-level mirror, not a metaphor: the 3-AP density window log G/loglog N in [1/6,1/2] corresponds to log w(3,k)/log k between 2 (Cao lower, k^{Omega(log k)}) and 6 (+loglog), and multicolour log W_r(3) lies between (log r)^2 and (log r)^6 loglog r. A sharper r_3 bound transfers directly; the atlas does not track this dual window.</text>
       <evidence>seat R17 (seats/grok-report.md); arXiv 2609.31798; arXiv 2603.27045; rn/07 (overlaps rn/07, PORTALS vdW row)</evidence>
+      <zone>Opposite</zone>
+      <next>add a DUAL row to ZONES/PORTALS with type=theorem</next>
     </finding>
     <finding id="GR18" class="gap" status="open" label="reported">
       <text>Corners (2D analogue) quantitative frontier missing: Jaber-Liu-Lovett-Ostuni-Sawhney arXiv 2504.07006 quasipolynomial corner bounds. Relevant as the nearest 'multidimensional Kelley-Meka' analogue.</text>
       <evidence>seat R18 (seats/grok-report.md); arXiv 2504.07006 abstract</evidence>
+      <zone>Distorted</zone>
+      <next>add PORTALS/BOUND_ZOO row</next>
     </finding>
     <finding id="GR19" class="gap" status="open" label="verified">
       <text>#139 is marked proved (Lean) 2026-08-23 and #140 proved (Lean) 2026-08-24 on teorth/erdosproblems, but #140 carries formalized: no; the LeanGenius version is axiomatized, the plby/lean-proofs version is the cited one. The atlas treats '#140 proved' as one fact. Update: formalized: no is correct by teorth's schema (see GR20, refuted); the Lean proof is plby/lean-proofs src/latest/ErdosProblems/Erdos140.lean theorem erdos_140 (commit 8822f7dd), with no formal_status url recorded in problems.yaml.</text>
       <evidence>seat R19 (seats/grok-report.md); fetch/problems.yaml (overlaps S04)</evidence>
+      <zone>Meta</zone>
+      <next>record which artifact, axioms used</next>
     </finding>
     <finding id="GR20" class="issue" status="refuted" label="verified">
       <text>SELF-REFUTED (kept): seat claim that teorth problems.yaml #140 (formal_status Lean, formalized no) is a data inconsistency. Per teorth CONTRIBUTING.md the fields are independent: formal_status tracks a formalized SOLUTION, formalized tracks whether the STATEMENT is in google-deepmind/formal-conjectures (autogenerated), and FC has no ErdosProblems/140.lean (404 on 2026-11-30 PT). 18 problems share this combination. S04 already records the distinction.</text>
       <evidence>seat R20 (seats/grok-report.md); fetch/problems.yaml #140 entry (overlaps S04); teorth/erdosproblems@9ccd48d CONTRIBUTING.md formal_status/formalized definitions; /workspace/erdos142/upstream_teorth140.md</evidence>
+      <zone>Meta</zone>
+      <next>none upstream; optional url PR only</next>
     </finding>
     <finding id="GR21" class="bug" status="open" label="verified">
       <text>Id namespace collision: 'C01..C08' are used simultaneously by seats/CONFLICTS.tsv, by FINDINGS.tsv (C01..C28, computation rows) and by neon4-dossier/CLAIMS.md (C01..C15). 'C04' means three different things. Breaks the fingerprint dedupe pass.</text>
       <evidence>seat R21 (seats/grok-report.md); seats/CONFLICTS.tsv; FINDINGS.tsv; neon4-dossier/CLAIMS.md</evidence>
+      <zone>Meta</zone>
+      <next>prefix conflicts as K or X-CONF; this seat uses CP for proposals</next>
     </finding>
     <finding id="GR22" class="error" status="open" label="verified">
       <text>mcode-lab/WHITE_PAPER_Erdos142.md layer table: L2 credits 'r_k = o(N/log N), all k' to Bloom-Sisask (they did k=3 only; k=4 is Green-Tao, k&gt;=5 Leng-Sah-Sawhney); L3 (line 65) claims 'r_k &lt;= N exp(-c (log N)^{1/9})-type bounds, all k: Proved - Kelley-Meka, Bloom-Sisask, Leng-Sah-Sawhney' - false for every k&gt;=4 (no human-refereed stretched-exponential bound exists; only the paper-only OpenAI claim) and stale for k=3 (1/6).</text>
       <evidence>seat R22 (seats/grok-report.md); mcode-lab/WHITE_PAPER_Erdos142.md lines 64-65; BOUND_ZOO B011-B014 (overlaps B03, R03)</evidence>
+      <zone>Everything</zone>
+      <next>correct the rows</next>
     </finding>
     <finding id="GR24" class="error" status="open" label="computer-assisted">
       <text>'Two-limit Salem-Spencer count: 1 vs 1.2915 at 3^j and 2*3^j' (FINDINGS C26; FO12 'two exact subsequential limits', label verified; repo test test_salem_spencer_two_limits) reads correct subsequence values as the whole picture. For the base-3 {0,1}-digit set, the limit points of A(N)/N^{log_3 2} fill the WHOLE interval [1, 2^{log_3 2}] = [1, 1.548563]. The limsup 1.548563 is attained along N=(3^{j+1}+1)/2 (Neon C14 is right; 16.6% above 1.2915). 1.2915 = 2^{1-log_3 2} is one interior limit point. G5 computation: min ratio 1, max 1.5485624 at N=(3^14+1)/2, consecutive-N step &lt;= 1.2e-4, so every point of the interval is approached.</text>
       <evidence>seat R24 (seats/grok-report.md); lab/g5_salem_spencer_limitset.json; repo lab/tests/test_lab.py lines 84-89; neon4 CLAIMS C14; opus-report FO12 (overlaps C26, N1, FO12, neon C14)</evidence>
+      <zone>Strange</zone>
+      <next>rename to 'subsequence values'; add limsup and limit-set test; FO12 label to computer-assisted</next>
     </finding>
     <finding id="GR25" class="error" status="open" label="computer-assisted">
       <text>The 'random heuristic ~0.003 at N=211' figure (AGENTS.md line 124) matches no formula. First-moment alteration for 3-APs gives density of order N^{-1/2} (generally N^{-1/(k-1)}); at N=211 it gives 0.0489 (p=0.0978, 11025 APs); N^{-1/2}=0.0688; N^{-2/3}=0.0282; the Behrend formula 0.00588; exact r_3(211)/211=0.2038. M04 already records that N^{-2/k} is wrong; this row supplies the correct exponent and replaces the number.</text>
       <evidence>seat R25 (seats/grok-report.md); lab/g1_consistency.json (heuristic block); AGENTS.md; MYTHS M04, M11 (overlaps M04, M11)</evidence>
+      <zone>Nothing</zone>
+      <next>replace 0.003 and the exponent</next>
     </finding>
     <finding id="GR26" class="error" status="open" label="derived">
       <text>D1 (D-flow asymptotics) and O-C1 (N-flow asymptotics) are logically equivalent by the sandwich beta_k(D) &lt;= delta(L_D) &lt;= (1+D/L_D) beta_k(D), L_D=(k-1)D+1, alone; the extra hypothesis D2 is not needed. So D-flow numerics cannot be independent evidence for an N-flow conjecture: the 'evidence' is circular (rn/09:427 notes the sandwich but not the equivalence consequence).</text>
       <evidence>seat R26 (seats/grok-report.md); ATLAS 3.x; FINDINGS D05, D10; lab/g1_consistency.json (all 24 beta entries satisfy the sandwich) (overlaps D05, D10, rn/09)</evidence>
+      <zone>Illogical</zone>
+      <next>merge D1 into O-C1 as a reformulation</next>
     </finding>
     <finding id="GR27" class="gap" status="open" label="derived">
       <text>Consequence of R26: the D-flow inherits the window: theta_D := liminf/limsup of log log(1/beta_3(D))/log log D lies in [1/6,1/2] (Raghavan/EHPS transfer through the sandwich since L_D ~ 2D). The ATLAS 3.4 scenario 'D-flow log-power (T2)' is impossible.</text>
       <evidence>seat R27 (seats/grok-report.md); sandwich + R01 (overlaps D05, R01)</evidence>
+      <zone>Illogical</zone>
+      <next>delete the T2 scenario or mark refuted</next>
     </finding>
     <finding id="GR28" class="error" status="fixed" label="verified">
       <text>25 FINDINGS rows use classes outside the ten-class whitelist: B29(derived) D02(weird) D04(insight) D06(derived) D07(derived) D09(weird) D10(conjecture) M03(weird) M04(nonsense) M10(weird) M16(weird) M25(weird) M26(derived) M27(derived) M28(derived) M29(derived) M30(derived) C01(creepy) C02(creepy) C10(weird) C24(weird) C26(creepy) C27(creepy) C28(creepy) X06(nonsense). Zones were written into the class column.</text>
       <evidence>seat R28 (seats/grok-report.md); FINDINGS.tsv column 2 (awk scan); AGENTS.md hard rule; resolved in main by 830c244 (all 25 rows reclassified); kept for provenance</evidence>
+      <zone>Meta</zone>
+      <next>fix at the source (scripts/gen_tables.py), not by hand</next>
     </finding>
     <finding id="GR29" class="error" status="fixed" label="verified">
       <text>Labels outside the nine: 'computed' in FINDINGS C02, C26, C27, C28 and BOUND_ZOO B025-B027; 'mixed' in BOUND_ZOO B029. Should be computer-assisted (or verified if certificate-checked).</text>
       <evidence>seat R29 (seats/grok-report.md); FINDINGS.tsv; BOUND_ZOO.csv; resolved in main by 830c244 (computer-assisted; B029 relabelled); kept for provenance</evidence>
+      <zone>Meta</zone>
+      <next>relabel</next>
     </finding>
     <finding id="GR30" class="error" status="open" label="derived">
       <text>S03/F03 propose adding 'eventually nonzero' to the formal statement. Redundant: Mathlib IsEquivalent u~v means (u-v)=o(v); since r_k(N)&gt;=1 for N&gt;=1, u~v already forces v eventually nonzero (if v=0 frequently then u-v=u&gt;=1 is not o(0)). This also disposes of S13.</text>
       <evidence>seat R30 (seats/grok-report.md); fetch/fc142.lean; Mathlib Asymptotics.IsEquivalent definition (overlaps S03, F03, S13); main AS11 (proof-checked, lab/sparse_formal/FormulaAudit.lean) proves the positive-target fact; this row adds the consequence that S03 and S13 can be closed</evidence>
+      <zone>Nothing</zone>
+      <next>confirm with a 5-line Lean lemma (no Lean on box)</next>
     </finding>
     <finding id="GR31" class="issue" status="open" label="derived">
       <text>S06/S19/F07 treat d&gt;0 vs d!=0 in IsAPOfLengthWith as substantive. For subsets of N or Z the AP set is symmetric under d -&gt; -d (reverse the progression), so the extremal numbers coincide; the distinction only matters in torsion/cyclic groups (Neon C08).</text>
       <evidence>seat R31 (seats/grok-report.md); fetch/apbasic.lean (d : N, card = l); neon4 C08 (overlaps S06, S19, F07, neon C08)</evidence>
+      <zone>Distorted</zone>
+      <next>downgrade to convention note</next>
     </finding>
     <finding id="GR32" class="error" status="open" label="verified">
       <text>S01/F01 flag a statement bug that is now harmless; the real formal bug was historical: from ~#7327 (2026-10-14) to c55b4a3 (2026-11-23, PR #7990) erdos_142 was a FOR-ALL-k statement with ONE answer function, which is false (no single F works for all k). FORMALIZATION.md does not date this window.</text>
       <evidence>seat R32 (seats/grok-report.md); fetch/fc142.lean history; rn/08a (issue #7590) (overlaps S01, F01, rn/08a)</evidence>
+      <zone>Meta</zone>
+      <next>add dated history to FORMALIZATION</next>
     </finding>
     <finding id="GR33" class="issue" status="open" label="verified">
       <text>The atlas pins upstream at b33be91, which is a 0thernes FORK commit (touches CatalyticRegisterPrograms.lean; 2 ahead / 52 behind upstream; merge-base f606af1 2026-11-27). Upstream main was d0fda09 on 2026-11-29. Pinning to a fork commit silently mixes unrelated changes.</text>
       <evidence>seat R33 (seats/grok-report.md); GitHub compare (fetched 2026-11-29 PT) (overlaps FO02)</evidence>
+      <zone>Meta</zone>
+      <next>pin to upstream SHA</next>
     </finding>
     <finding id="GR34" class="blindspot" status="accepted" label="verified">
       <text>Checked the classic fake-formalization trap in OpenAI Model.lean (Real.rpow of negative base / log log N &lt;= 0 for small N): the predicate requires d&gt;0, N&gt;=3 and log log N &gt; 0, so the rpow is applied to positive arguments. Clean on this axis (negative result, kept).</text>
       <evidence>seat R34 (seats/grok-report.md); fetch/oai_model.lean</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>none; record as checked</next>
     </finding>
     <finding id="GR35" class="conflict" status="open" label="verified">
       <text>SOURCES tier vs AI provenance: AI-generated items are labelled (SOURCES line 57) but tiers are inconsistent: OpenAI S21/S22 tier P (primary), Pollard-Codex S26 tier S, Kiral S28 tier W. Same provenance class, three tiers; the criterion is undocumented.</text>
       <evidence>seat R35 (seats/grok-report.md); SOURCES.md rows S21, S22, S26, S28 and line 57; MERGE_PROTOCOL 5</evidence>
+      <zone>Meta</zone>
+      <next>apply tier rule</next>
     </finding>
     <finding id="GR36" class="conflict" status="open" label="verified">
       <text>Standards conflict: the DEFENSIBLE playbook (sec 8-9) uses a six-class taxonomy and tags kernel-checked/certificate-checked/paper proof/numerical/conjecture; AGENTS mandates ten classes and nine labels. No crosswalk exists.</text>
       <evidence>seat R36 (seats/grok-report.md); standards/DEFENSIBLE...PLAYBOOK.md sec 8-9; AGENTS.md</evidence>
+      <zone>Meta</zone>
+      <next>add crosswalk table (this dossier WHITE_PAPER sec 2)</next>
     </finding>
     <finding id="GR37" class="issue" status="open" label="verified">
       <text>MERGE_PROTOCOL says 'ten passes' but lists nine; says 'Four Seats' while seven+ seats exist; has no R prefix; and its conflict column order (claim_a, claim_b, type, resolution, status) differs from the actual CONFLICTS.tsv header (id, claim_a, claim_b, type, status, resolution).</text>
       <evidence>seat R37 (seats/grok-report.md); seats/MERGE_PROTOCOL.md; seats/CONFLICTS.tsv header</evidence>
+      <zone>Meta</zone>
+      <next>fix protocol text</next>
     </finding>
     <finding id="GR38" class="concern" status="open" label="derived">
       <text>Incentive conflict: per-seat point schemes (astra/fable/glm: +3 per bug/hole found, 0 for 'I don't know') reward splitting one defect into several thin rows and disfavour merging, while MERGE_PROTOCOL sec 4 promises Shapley-style marginal credit. Under per-row points the dominant strategy is duplication; dedupe then fights the scoring.</text>
       <evidence>seat R38 (seats/grok-report.md); seats/astra.md, fable.md, glm.md Scoring; MERGE_PROTOCOL 4</evidence>
+      <zone>Psycho</zone>
+      <next>score only post-dedupe canonical claims</next>
     </finding>
     <finding id="GR39" class="gap" status="open" label="computer-assisted">
       <text>Certificates: the atlas's exact r_k values (OEIS-sourced and Opus B&amp;B to N=152) had no independent UNSAT certificates. This seat produced DRUP proofs checked by drat-trim: k=3: every N&lt;=77 (SAT witness at r_k(N) re-checked + DRUP UNSAT at r_k(N)+1 VERIFIED by drat-trim, values agree with OEIS A003002); k=4: every N&lt;=67 (SAT witness at r_k(N) re-checked + DRUP UNSAT at r_k(N)+1 VERIFIED by drat-trim, values agree with OEIS A003003); k=5: every N&lt;=102 (SAT witness at r_k(N) re-checked + DRUP UNSAT at r_k(N)+1 VERIFIED by drat-trim, values agree with OEIS A003004); k=6: every N&lt;=80 (SAT witness at r_k(N) re-checked + DRUP UNSAT at r_k(N)+1 VERIFIED by drat-trim, values agree with OEIS A003005). Remaining N are uncertified in-repo (Ergezer releases DRAT/LRAT externally).</text>
       <evidence>seat R39 (seats/grok-report.md); lab/g2_k*.jsonl (cnf and proof sha256) (overlaps C04, C12, M21)</evidence>
+      <zone>Unknown</zone>
+      <next>extend runs on bigger hardware</next>
     </finding>
     <finding id="GR40" class="blindspot" status="open" label="computer-assisted">
       <text>Supersaturation 'locking' lens (opposite of extremal): m(N,t) = min number of 3-APs in a subset of [N] of size r_3(N)+t. Exact CP-SAT values N=3..36: m(N,1) for N=3..36: 3:1, 4:2, 5:4, 6:2, 7:1, 8:1, 9:2, 10:1, 11:2, 12:1, 13:2, 14:4, 15:3, 16:2, 17:2, 18:1, 19:1, 20:2, 21:1, 22:1, 23:1, 24:2, 25:1, 26:2, 27:1, 28:1, 29:1, 30:3, 31:2, 32:3, 33:3, 34:2, 35:1, 36:3; m(N,2) for N=6..35: 6:6, 7:4, 8:2, 9:4, 10:3, 11:4, 12:3, 13:6, 14:8, 15:7, 16:5, 17:4, 18:4, 19:3, 20:5, 21:4, 22:3, 23:2, 24:4, 25:4, 26:5, 27:4, 28:4, 29:3, 30:5, 31:4, 32:6, 33:5, 34:4, 35:4. N with m(N,1)=1 (some extremal set + one point creates exactly one AP): 3,7,8,10,12,18,19,21,22,23,25,27,28,29,35. Theorem-level reformulation (derived): m(N,1) = min over maximum AP-free S and x not in S of the number of 3-APs through x in S+{x}; so m(N,1)&gt;=2 iff every extremal set is '2-saturated'.</text>
       <evidence>seat R40 (seats/grok-report.md); lab/g4_supersat_3_80.json</evidence>
+      <zone>Opposite</zone>
+      <next>extend; compare with Croot-type supersaturation</next>
     </finding>
     <finding id="GR41" class="gap" status="open" label="computer-assisted">
       <text>Maker-Breaker k-AP game on [N] (Maker wins by claiming a k-AP): thresholds k=3: Maker-first 5, Breaker-first 10 (reproduces Neon C13); k=4: Maker-first 13 (validated by naive minimax), Breaker-first 17 (not independently validated); k=5: Maker-first threshold &gt; 19 (Maker loses N=16..19; N=20 search killed at 1.6 GB). Thresholds are monotone in N (extra cells never hurt Maker). Positional-game thresholds grow far slower than vdW numbers (W(4)=35, W(5)=178), a Maker advantage the atlas does not track.</text>
       <evidence>seat R41 (seats/grok-report.md); lab/g3_maker_breaker.json; lab/g3b.log; neon4 C13 (overlaps neon C13, rn/08b)</evidence>
+      <zone>Bizarre</zone>
+      <next>validate 17; push k=5</next>
     </finding>
     <finding id="GR42" class="hole" status="open" label="verified">
       <text>No regression test for table consistency: repo lab/tests has no subadditivity, increment-in-{0,1}, k-monotonicity or sandwich test, and does have a test (test_salem_spencer_two_limits) encoding an error (R24). This seat's g1 checks found 0 violations across OEIS A003002-A003005 and all 24 beta entries.</text>
       <evidence>seat R42 (seats/grok-report.md); repo lab/tests/test_lab.py; lab/g1_consistency.json (overlaps R24)</evidence>
+      <zone>Meta</zone>
+      <next>add g1 checks to CI</next>
     </finding>
     <finding id="GR43" class="blindspot" status="open" label="verified">
       <text>Tao's crowdsourced optimization-constants page has entries for cap sets etc. but no 'Behrend constant' (best c in r_3(N) &gt;= N exp(-c sqrt(log N)), currently 2.220039 natural). Proposing an entry upstream is an owner decision only. Update: the best proved coefficient is now 2 sqrt(ln(250/73)) = 2.219010 (555tery, Lean, B050; unrefereed), improving EHPS 2.220039. Draft upstream text: /workspace/erdos142/upstream_tao.md (owner decision).</text>
       <evidence>seat R43 (seats/grok-report.md); fetch/optprob.html</evidence>
+      <zone>Unusual</zone>
+      <next>owner decides</next>
     </finding>
     <finding id="GR44" class="issue" status="open" label="derived">
       <text>PORTALS 'game theory' row is about strategic/economic games, not positional (Maker-Breaker/Hales-Jewett-Erdos-Selfridge) games, which are the actually load-bearing combinatorial-game portal (R41).</text>
       <evidence>seat R44 (seats/grok-report.md); PORTALS.csv (overlaps R41)</evidence>
+      <zone>Bizarre</zone>
+      <next>add positional-games row type=theorem</next>
     </finding>
     <finding id="GR45" class="issue" status="open" label="derived">
       <text>FINDINGS S07 is classed error but describes two defensible conventions (a disagreement); by AGENTS definitions it is a conflict.</text>
       <evidence>seat R45 (seats/grok-report.md); FINDINGS S07 (overlaps S07)</evidence>
+      <zone>Meta</zone>
+      <next>reclass</next>
     </finding>
     <finding id="GR46" class="concern" status="open" label="verified">
       <text>Base-rate calibration: the OpenAI preprint listing has 761 entries; at that volume, per-paper human verification is impossible and a single headline claim (exp(-c(log N)^eps) for all k) should stay paper-only until digested. The atlas sometimes cites the headline without the label.</text>
       <evidence>seat R46 (seats/grok-report.md); fetch/openai_preprints.txt (761 entries); fetch/oai_paper.pdf (198 pp, sha256 481eaf77..c59be) (overlaps B04, B28)</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>label every mention</next>
     </finding>
     <finding id="GR47" class="error" status="open" label="derived">
       <text>Behrend's 1946 construction shape N exp(-2.3548 sqrt(log N)) (constant 2 sqrt(2 ln 2)) is already REFUTED as an asymptotic formula for r_3: EHPS gives r_3 &gt;= N exp(-(2.220039+o(1)) sqrt(log N)), which is larger by exp(0.13 sqrt(log N)) -&gt; infinity. So 'Behrend is the answer' cannot mean Behrend's formula; at most the exponent 1/2. Since B050 (555tery, proof-checked replay) the best lower-bound coefficient is 2.219010, so the margin is even larger.</text>
       <evidence>seat R47 (seats/grok-report.md); lab/g6_formula_screen.json; BOUND_ZOO B008</evidence>
+      <zone>Unreasonable</zone>
+      <next>fix wording in ATLAS 'Behrend optimal' passages</next>
     </finding>
     <finding id="GR48" class="bug" status="fixed" label="derived">
       <text>Fake-proof screen built (g6): candidate F = N exp(-(a L^theta + b log L)), L=log N, is refuted unless theta&gt;=1/6 (Raghavan, if correct), theta&gt;0 (Kelley-Meka), and theta&lt;1/2 or (theta=1/2, a&lt;=2.220039) (EHPS). An earlier draft of the screen used finite-N numerics and wrongly rejected N exp(-(log N)^0.1) under Kelley-Meka: logged as a self-caught bug, fixed by exact asymptotic rules.</text>
       <evidence>seat R48 (seats/grok-report.md); lab/g6_formula_screen.py docstring; json</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>use as gate for any 'proof' submission</next>
     </finding>
     <finding id="GR49" class="problem" status="open" label="verified">
       <text>Tooling limits on the box: no Lean toolchain (no kernel checks of R30/R31); no make/g++ (CaDiCaL not built natively; pysat bindings used); OEIS b-file fetch flaky (needed a user-agent); no pandoc/weasyprint (PDF via headless Chrome instead); ~2 GB RAM (k=5 Maker-Breaker killed at N=20).</text>
       <evidence>seat R49 (seats/grok-report.md); lab/watchdog.log; lab/README.md</evidence>
+      <zone>Meta</zone>
+      <next>rerun on bigger machine with Lean</next>
     </finding>
     <finding id="GR50" class="issue" status="open" label="derived">
       <text>FORMALIZATION.md (line 121) proposes 'axiom erdos_142.answer_pos : forall k N, 3 &lt;= k -&gt; 0 &lt; erdos_142.answer k N'. Adding a custom axiom about a sorry-defined constant pollutes #print axioms for every downstream proof, and by R30 positivity is already forced eventually by IsEquivalent; the axiom is unnecessary.</text>
       <evidence>seat R50 (seats/grok-report.md); FORMALIZATION.md line 121; R30 (overlaps S03, S13, R30)</evidence>
+      <zone>Meta</zone>
+      <next>drop the axiom</next>
     </finding>
     <finding id="GR51" class="hole" status="open" label="derived">
       <text>The formula class is undefined everywhere (Erdos's text, FC 142.lean, atlas): 'asymptotic formula' is vacuous without it (answer := r is a valid filler). FO01 shows this formally; the atlas still lacks ANY proposed class with a test that the known shapes (Behrend-type N exp(-c sqrt log N)) are inside and r itself is outside.</text>
       <evidence>seat R51 (seats/grok-report.md); fetch/fc142.lean (answer := sorry); FO01 (overlaps FO01, S-rows)</evidence>
+      <zone>Nothing</zone>
+      <next>define a class (e.g. Hardy L-functions / exp-log terms) and test membership</next>
     </finding>
     <finding id="GR52" class="hole" status="open" label="derived">
       <text>The k&gt;=65 separation (r_3 = o(r_k), i.e. r_3/r_k -&gt; 0, via Rankin r_k &gt;= N exp(-c (log N)^{1/s}), s = ceil(log2 k)) depends on unrefereed Raghavan. General rule (derived): with an r_3 upper exponent theta, separation holds for k &gt;= 2^{floor(1/theta)}+1. Robust fallbacks: theta=1/9 (Bloom-Sisask) -&gt; k&gt;=513; theta=1/12 (Kelley-Meka) -&gt; k&gt;=4097. If Behrend's exponent 1/2 were also the upper truth, k&gt;=5 would suffice.</text>
       <evidence>seat R52 (seats/grok-report.md); Rankin/O'Bryant BOUND_ZOO; arXiv 2603.27045; arXiv 2302.05537 (overlaps FO09)</evidence>
+      <zone>Strange</zone>
+      <next>state dependency in FINDINGS/FO09</next>
     </finding>
     <finding id="GR53" class="gap" status="open" label="reported">
       <text>Continuous analogue is degenerate in measure (positive Lebesgue measure forces 3-APs, Lebesgue density) but NOT in dimension: Keleti constructed compact sets of Hausdorff dimension 1 in R with no 3-term AP. So 'density' and 'dimension' versions of #142 diverge completely; Laba-Pramanik show Fourier-dimension hypotheses force APs. Present only in research notes (rn/12, Neon master dossier), not in PORTALS/FINDINGS.</text>
       <evidence>seat R53 (seats/grok-report.md); keletita.web.elte.hu/papers/triples.pdf; arXiv 0712.3882; rn/12 (overlaps rn/12)</evidence>
+      <zone>Weird</zone>
+      <next>promote to PORTALS with type=theorem</next>
     </finding>
     <finding id="GR54" class="issue" status="fixed" label="derived">
       <text>Metaphor upgrade: 'the three flows (N, D, k) commute' is stated as a definition/fact in ATLAS and AGENTS. Only the N/D link is a theorem (sandwich, R26); the N/k link is a set of inequalities with no commuting-square content; 'commute' has no defined meaning.</text>
       <evidence>seat R54 (seats/grok-report.md); ATLAS.md flows section; AGENTS.md (overlaps D-rows)</evidence>
+      <zone>Weird</zone>
+      <next>framing corrected; see ADL1 and the two iterated density limits</next>
     </finding>
     <finding id="GR55" class="error" status="open" label="derived">
       <text>ATLAS falsifier 'A construction with constant &lt; 2.220 -&gt; Behrend is not optimal' is mis-stated twice: (i) Behrend's own constant 2.3548 is already beaten (EHPS), so 'Behrend' must mean 'EHPS'; (ii) a constant change cannot move the exponent 1/2, so it is not a falsifier for exponent-level programs (O-C1 / T1), only for constant-level ones. Update against main: the signpost 'a construction with constant &lt; 2.220' (ATLAS line 399; P12 target c&lt;2.220) has already been met by B050 (2.219010), yet ATLAS still lists it as a future signpost, and ATLAS line 188 still gives c_3 &lt;= 2.220.</text>
       <evidence>seat R55 (seats/grok-report.md); ATLAS.md lines 375, 380, 431, 438 (overlaps R47)</evidence>
+      <zone>Illogical</zone>
+      <next>rewrite falsifiers by strength level</next>
     </finding>
     <finding id="GR56" class="error" status="open" label="verified">
       <text>FINDINGS C04 ('Certificates not archived', hole, evidence 'Ergezer') is half-true: Ergezer (arXiv 2606.04016, 2026-08-24) DOES release verified DRAT/LRAT proofs - for 18 CDCL-closed chunks of the r_3(212) search - so certificates exist externally; what is missing is in-repo certificates for the tabulated r_k(N) (now partly supplied by R39).</text>
       <evidence>seat R56 (seats/grok-report.md); arXiv 2606.04016 abstract (fetched 2026-11-29 PT); FINDINGS C04 (overlaps C04, B017)</evidence>
+      <zone>Meta</zone>
+      <next>restrict C04 to in-repo; cite 2606.04016</next>
     </finding>
     <finding id="GR57" class="issue" status="open" label="verified">
       <text>Timezone drift: Zenodo/arXiv/GitHub timestamps are UTC; the Kiral record (05:31 UTC 29 Nov) is 28 Nov in PT. Several rows mix dates without zone.</text>
       <evidence>seat R57 (seats/grok-report.md); fetch/kiral metadata (overlaps S28)</evidence>
+      <zone>Meta</zone>
+      <next>store UTC + local</next>
     </finding>
     <finding id="GR58" class="concern" status="open" label="speculation">
       <text>Groupthink risk: all seats inherit the same SOURCES list and atlas framing (fixed 20 zones, three flows). No seat is assigned to argue that the problem has NO answer in any reasonable formula class (e.g. r_3/N oscillating at scale exp(sqrt log N)). The 'no-limit theorem' signpost exists but no seat owns it.</text>
       <evidence>seat R58 (seats/grok-report.md); seat charters; ATLAS signposts</evidence>
+      <zone>Psycho</zone>
+      <next>assign a rotating hostile seat (MERGE_PROTOCOL 6 suggests it but nobody holds it)</next>
     </finding>
     <finding id="GR59" class="dilemma" status="open" label="derived">
       <text>Label-discipline dilemma: AI-generated claims (OpenAI, Kiral, Pollard-Codex) may be correct and load-bearing (the OpenAI Lean bound is kernel-checked), yet the tier rule downgrades all AI sources. Kernel-checked AI artifacts should be labelled by the check (verified for the Lean statement, after statement-fidelity review), not by authorship; prose by authorship.</text>
       <evidence>seat R59 (seats/grok-report.md); R34, R35, R46</evidence>
+      <zone>Irrational</zone>
+      <next>split label by artifact type</next>
     </finding>
     <finding id="GR60" class="blindspot" status="open" label="derived">
       <text>Complexity lens: the tally language {(1^N,1^m): r_3(N) &gt;= m} is in NP and sparse, so by Mahaney's theorem it is not NP-complete unless P=NP (rn/05:174). Hence 'r_3 is hard to compute' cannot be shown by NP-completeness, and the binary-input complexity of N -&gt; r_3(N) is unknown. Not in FINDINGS.</text>
       <evidence>seat R60 (seats/grok-report.md); rn/05:174 (overlaps rn/05)</evidence>
+      <zone>Unknown</zone>
+      <next>promote to FINDINGS as gap</next>
     </finding>
     <finding id="GR61" class="gap" status="open" label="derived">
       <text>Saturation dual (maximal-but-not-maximum AP-free sets) and the 'minimum size of a maximal 3-AP-free set' are tracked in rn but no computed values in repo; the G4 locking data (R40) is the first exact supersaturation data in repo.</text>
       <evidence>seat R61 (seats/grok-report.md); lab/g4 results; rn search (overlaps R40)</evidence>
+      <zone>Opposite</zone>
+      <next>add saturation table</next>
     </finding>
     <finding id="GR62" class="dilemma" status="fixed" label="verified">
       <text>Merge dilemma: this seat cannot edit shared tables (by brief), yet many rows are mechanical corrections (R28, R29, R04). Leaving them as proposals preserves provenance but keeps known-wrong data live in the canonical tables until the owner merges.</text>
       <evidence>seat R62 (seats/grok-report.md); brief; FINDINGS_PROPOSED.tsv; superseded by this merge</evidence>
+      <zone>Meta</zone>
+      <next>owner merges mechanical rows first</next>
     </finding>
     <finding id="GR63" class="concern" status="open" label="derived">
       <text>Fabrication-shaped artifacts: several repo rows cite 'verified' for statements whose only source is an AI model's summary of a paper (e.g. Raghavan B03). This is exactly the hallucination failure mode the playbook warns about; I found no outright fabricated citation, but status inflation is present.</text>
       <evidence>seat R63 (seats/grok-report.md); R13; FINDINGS B03 (overlaps B03)</evidence>
+      <zone>Creepy</zone>
+      <next>enforce lower-label-wins</next>
     </finding>
     <finding id="GR64" class="issue" status="refuted" label="derived">
       <text>SELF-REFUTED (kept per AGENTS rule): seat claim 'the atlas never lists Behrend's original constant' is false - BOUND_ZOO B010 lists Behrend 1946 as 2^(-(2.828+o(1)) sqrt(log_2 N)), i.e. 2 sqrt(2) in base 2 = 2 sqrt(2 ln 2) = 2.354820 in natural logs. The exact natural EHPS value 2 sqrt(ln(24/7)) = 2.220039 is now also in B008.</text>
       <evidence>seat R64 (seats/grok-report.md); lab/g6_formula_screen.py (overlaps B008, B009)</evidence>
+      <zone>Everything</zone>
+      <next>add Behrend constant row</next>
     </finding>
     <finding id="GR65" class="gap" status="open" label="derived">
       <text>Higher-k lower-bound shape: Rankin/O'Bryant give r_k &gt;= N exp(-c_k (log N)^{1/s}), s=ceil(log2 k); for k=4 this is exponent 1/2 (same as k=3), so the separation r_3 vs r_4 is NOT implied by any known bounds; it is purely a constant/lower-order question. The atlas presents k=4 alongside k&gt;=5 without this caveat.</text>
       <evidence>seat R65 (seats/grok-report.md); BOUND_ZOO Rankin rows (overlaps FO09)</evidence>
+      <zone>Anything</zone>
+      <next>add caveat</next>
     </finding>
     <finding id="GR66" class="problem" status="fixed" label="verified">
       <text>No PDF tool in the toolchain specified by the brief (pandoc, weasyprint absent); the white paper PDF was produced via headless Chrome from HTML instead. Layout may differ from a pandoc build.</text>
       <evidence>seat R66 (seats/grok-report.md); grok-dossier/WHITE_PAPER.pdf (overlaps R49)</evidence>
+      <zone>Meta</zone>
+      <next>accept or rebuild with pandoc</next>
     </finding>
     <finding id="GR67" class="hole" status="open" label="derived">
       <text>Exact r_3(N) is known only to N=211 (OEIS/Cariboni); r_3(212) in {43,44} is a unit-gap open case (Ergezer 2606.04016, BOUND_ZOO B017, MYTHS M17); any claimed trend in G_3(N) at N&lt;=211 says nothing about asymptotics (log log 211 = 1.68). The atlas fits to beta/periods (lab/tests beta3 fits) must be labelled numerical-only, never evidence for 1/6 vs 1/2.</text>
       <evidence>seat R67 (seats/grok-report.md); repo lab/tests beta3_fits; AGENTS 'never fit asymptotics to small N' (overlaps D-rows)</evidence>
+      <zone>Unknown</zone>
+      <next>label fits speculation</next>
     </finding>
     <finding id="GR68" class="conflict" status="open" label="computer-assisted">
       <text>Range conflict: neon4 C13 reports Maker-Breaker k=3 thresholds (5, 10) for one move-order convention; the atlas cites one number. This seat confirms both and adds k=4 (13, 17).</text>
       <evidence>seat R68 (seats/grok-report.md); neon4-dossier/CLAIMS.md C13; lab/g3_maker_breaker.json (overlaps neon C13, R41)</evidence>
+      <zone>Meta</zone>
+      <next>keep both conventions</next>
     </finding>
     <finding id="GR69" class="gap" status="open" label="verified">
       <text>Provenance gap: BOUND_ZOO B017 cites arXiv 2606.04016 (Ergezer) but SOURCES.md has no entry for it; it is the only arXiv id in BOUND_ZOO/FINDINGS/PORTALS absent from SOURCES (scripted scan).</text>
       <evidence>seat R69 (seats/grok-report.md); grep scan of arXiv ids in BOUND_ZOO.csv, FINDINGS.tsv, PORTALS.csv vs SOURCES.md (overlaps B017)</evidence>
+      <zone>Meta</zone>
+      <next>add SOURCES row (tier P, 2026-08-24)</next>
     </finding>
     <finding id="GR70" class="concern" status="open" label="derived">
       <text>Trust boundary of this seat's own certificates: drat-trim verifies that the CNF (hash recorded) is UNSAT, and witnesses are re-checked in plain Python, but faithfulness of the CNF to 'AP-free subset of [N] of size &gt;= r+1' rests on the 3-clause-per-AP encoding plus pysat CardEnc (sequential counter). That encoder is unverified code. A certificate is only as good as its encoding audit.</text>
       <evidence>seat R70 (seats/grok-report.md); lab/g2_sat_cert.py; lab/README.md (overlaps R39)</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>second independent encoder (e.g. totalizer vs seqcounter) and compare CNF-level results</next>
     </finding>
     <finding id="GR71" class="issue" status="open" label="derived">
       <text>Neon C13 and this seat's G3 both compute the Maker-Breaker game with Maker needing a k-AP; neither handles the Avoider-Enforcer or Waiter-Client versions, which are the 'opposite' games relevant to forcing APs. Uncomputed.</text>
       <evidence>seat R71 (seats/grok-report.md); lab/g3_maker_breaker.py (overlaps neon C13, R41)</evidence>
+      <zone>Anything</zone>
+      <next>compute Avoider-Enforcer thresholds</next>
+    </finding>
+    <finding id="GR72" class="gap" status="fixed" label="verified">
+      <text>At e403bc5 the largest body of work was uncommitted on the owner's Z: drive: the Opus research dossier (132 untracked files, about 11 MB, roughly 4,100 register rows), reports/, lean_drafts, plateau_d19, mcode probe and notes files, and the Google AI paste. This was a single-disk loss risk, and canonical FINDINGS was stale against it. Commits cffba7a..de70a2e (2026-11-30 06:21-06:38 PT) committed most of it (overlaps AU02). At de70a2e, in-progress untracked work remains: the Neon wave3 lab, Lean files Base5Saturation4 and PatchedGrammarRefutation, repo.yaml, docs/BUILD_STANDARD_COMPLIANCE.md, and scripts/audit_* files.</text>
+      <evidence>git status at e403bc5 and at de70a2e; seats/grok-audit.md s2</evidence>
+      <zone>Meta</zone>
+      <next>owner: commit or discard the remaining in-progress files deliberately</next>
+    </finding>
+    <finding id="GR73" class="error" status="open" label="derived">
+      <text>BOUND_ZOO B046 (label computer-assisted), README.md:101 and FINDINGS D12 still state |states(beta_3(D))| = I_3(2D) 'for D=1..16'. ATLAS.md:138 already states it as a Theorem with proof; lab/out/dedupe.json verifies D=1..19 (V(19)=14,273,328). Edge count also has a closed form E(D) = I_3(2D+1): a 3-AP inside a window of length 2D+1 has step &lt;= D, so edges = 3-AP-free windows of length 2D+1; matches OEIS A051013 for D=1..19 incl. B052's 19,925,242 edges. Same result as Opus Theorem D (E142-C-0447, E142-C-1688).</text>
+      <evidence>BOUND_ZOO.csv:49; README.md:101; FINDINGS D12; ATLAS.md:138-142; lab/out/dedupe.json state_identity_V_eq_I3_2D_D1_19</evidence>
+      <zone>Distorted</zone>
+      <next>relabel B046 derived (proof) and add the edge identity</next>
+    </finding>
+    <finding id="GR74" class="bug" status="open" label="verified">
+      <text>lab/dedupe.py can never merge two FINDINGS rows. The fingerprint key includes witness_dep (dedupe.py:158-178 at de70a2e; the key also now includes status and proof_status), and ingestion sets witness_dep to f'FINDINGS:{cid}' (dedupe.py:620) or f'OPUS:{cid}' (:642), which is unique per row. Result: duplicates_merged=0 and subsumption_edges=0 by construction over 323 claims at de70a2e, while near-verbatim pairs B30/M29 ('Four targets ... exponent, constant, multiplicative, relative', Jaccard 0.86) and B03/B26 (1/9 superseded by Raghavan 1/6) stay separate. The idempotence test passes vacuously.</text>
+      <evidence>lab/dedupe.py:158-178,620,642; lab/out/dedupe.json counts; FINDINGS B30,M29,B03,B26,B05,B11</evidence>
+      <zone>Nothing</zone>
+      <next>owner: derive witness_dep from evidence, not the row id; re-run tests (not edited here: changes outputs)</next>
+    </finding>
+    <finding id="GR75" class="bug" status="open" label="verified">
+      <text>lab/dedupe.py docstring (line 6) says pass 1 ingests seats/CONFLICTS.tsv; no code reads that file (line 6 is the only mention). conflicts_retained = 1 (internal FO12 vs N05) against 31 CONFLICTS rows at de70a2e. Related to AU10.</text>
+      <evidence>lab/dedupe.py:6; lab/out/dedupe.json counts.conflicts_retained</evidence>
+      <zone>Illogical</zone>
+      <next>implement CONFLICTS ingestion or fix the docstring</next>
+    </finding>
+    <finding id="GR76" class="issue" status="open" label="verified">
+      <text>dedupe.py seat inference: the GR-&gt;GLM misattribution reported in round 2 is fixed in 5b89380 (dedupe.py:613 at de70a2e maps GR to Grok), but every prefix other than AS/GR still defaults to GLM, so 166 claims incl. S/D/X/B rows written by other seats are attributed to GLM.</text>
+      <evidence>lab/dedupe.py:613; git show 5b89380</evidence>
+      <zone>Meta</zone>
+      <next>map prefixes to seats from seats/PROVENANCE.md</next>
+    </finding>
+    <finding id="GR77" class="problem" status="open" label="verified">
+      <text>lab/out/beta3_D19.json and lab/out/beta3_D20.json are tracked 0-byte files; the matching .err files hold Python MemoryError traces. An empty JSON in the evidence folder looks like a result. The true values (8/27) exist only via B052 (Neon Rust + C++ replay). Opus E142-G-0628 notes the MemoryError only.</text>
+      <evidence>lab/out/beta3_D19.json (0 B); lab/out/beta3_D20.json (0 B); lab/out/beta3_D19.err; beta3_D20.err</evidence>
+      <zone>Creepy</zone>
+      <next>replace with a stub saying 'run failed, see B052' or remove from the index (owner)</next>
+    </finding>
+    <finding id="GR78" class="conflict" status="open" label="verified">
+      <text>.gitignore:22 '*.log' contradicts .gitignore:38 'Keep lab/out: it is evidence': 85 of 86 .log files on disk are ignored, incl. 49 in erdos142-opus-computation/cross_model_audit/logs and lab/out/analysis_run.log, entropy_run.log, beta_extension.log, lean_axioms.log. 55 tracked files also match ignore rules (neon4 .lake build tree, rust).</text>
+      <evidence>.gitignore:22,38; git ls-files -i -c --exclude-standard (55); git status --ignored</evidence>
+      <zone>Meta</zone>
+      <next>un-ignore lab/out/*.log and cross_model_audit/logs or move logs to .txt</next>
+    </finding>
+    <finding id="GR79" class="conflict" status="open" label="verified">
+      <text>justfile:35-37 'clean' runs rm -rf lab/out and deletes BOUND_ZOO.csv, ZONES.csv, PORTALS.csv, FINDINGS.tsv. This contradicts AGENTS never-delete and the evidence rule; rm also fails in PowerShell, the owner's shell.</text>
+      <evidence>justfile:35-37; AGENTS.md rules</evidence>
+      <zone>Meta</zone>
+      <next>make clean remove only caches; or drop it</next>
+    </finding>
+    <finding id="GR80" class="issue" status="open" label="verified">
+      <text>26 build binaries are tracked (6 .exe, 3 .pdb &gt;1 MB, 9 .olean, plus .ilean/.hash/.trace/.c in lean/.lake and neon4-dossier/lean/.lake despite neon4's own .gitignore). With tracked .lake, 'lake build' is a 0.16 s no-op replay, so a stale or tampered olean would pass. Rebuilt from empty .lake on the box (Lean v4.35.0): lean/ and neon4-dossier/lean build; leanchecker --fresh exits 0 for both (58 s, 61 s); axioms as logged.</text>
+      <evidence>git ls-files '*.exe' '*.pdb' '*.olean'; neon4-dossier/lean/.gitignore; box replay 2026-11-30</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>untrack .lake, .exe, .pdb; keep hashes in a manifest instead</next>
+    </finding>
+    <finding id="GR81" class="gap" status="open" label="verified">
+      <text>Build-standard compliance (I:/All GH Repos/Repo Checklist/build-standard/audit-checks.tsv, mechanical rules): core 14 pass / 12 FAIL / 8 manual / 4 n/a; recommended 10/18/4/5; advanced 2/5/3/5. At de70a2e there is no tracked repo.yaml and no audit entry in HARDENING_LOG; a concurrent lane has untracked repo.yaml, docs/BUILD_STANDARD_COMPLIANCE.md and scripts/audit_build_standard.py in progress. Core FAILs: A04 usage heading, A08 tags, A24 binaries, A33 config doc, A40 docs/ai.md budget, B01 justfile reproduce, B04 CLAIMS.md, B16 sanitizers, B34 evals/, B37 SHA256SUMS in CI, B42 falsifiers in CLAIMS.md, B43 REPLICATION.md. B37 and B42 have substance elsewhere (MANIFEST.sha256; ATLAS falsifiers) but not where the standard looks.</text>
+      <evidence>seats/grok-audit.md s7; audit-checks.tsv</evidence>
+      <zone>Meta</zone>
+      <next>owner chooses which checks to adopt</next>
+    </finding>
+    <finding id="GR82" class="issue" status="open" label="verified">
+      <text>Version drift: VERSION, README and the RELEASE_MANIFEST header (hard-coded in scripts/make_manifest.py:37) say v0.1.0 2026-11-29, but content changed through 2026-11-30 06:38 PT (de70a2e) and the repo has no git tags. 'sha256sum -c RELEASE_MANIFEST.sha256' fails on the Windows worktree (288 CRLF files under core.autocrlf=true; 30 mixed-EOL); it passes on a fresh LF clone (all 572 entries match HEAD blobs).</text>
+      <evidence>VERSION; scripts/make_manifest.py:37; RELEASE_MANIFEST.sha256:1; git tag (empty)</evidence>
+      <zone>Weird</zone>
+      <next>bump version or tag; document LF-clone verification</next>
+    </finding>
+    <finding id="GR83" class="error" status="open" label="verified">
+      <text>seats/opus-report.md puts labels in the class column: FO05, FO06, FO07, FO09, FO21, FO25, FO26 ('derived') and FO28 ('speculation'). Same defect type as GR28.</text>
+      <evidence>seats/opus-report.md:11,12,13,15,27,31,32,34</evidence>
+      <zone>Meta</zone>
+      <next>map to a ten-class value; keep the label in its own column</next>
+    </finding>
+    <finding id="GR84" class="error" status="open" label="verified">
+      <text>ATLAS.md:263 (de70a2e) dates Elkin's construction 2008; the paper is Israel J. Math. 184 (2011) (DOI 10.1007/s11856-011-0061-1; SODA 2010 version). ATLAS.md:262-263 print Behrend's natural-log constant 2*sqrt(2 ln 2) = 2.354820 as 2.354 (truncated; rounds to 2.355).</text>
+      <evidence>ATLAS.md:262-263; Crossref 10.1007/s11856-011-0061-1</evidence>
+      <zone>Distorted</zone>
+      <next>Elkin 2011; 2.3548</next>
+    </finding>
+    <finding id="GR85" class="gap" status="open" label="verified">
+      <text>CI (.github/workflows/ci.yml) runs gen_tables, analysis, dedupe, unittest, verify_halves and a few lab checks, but not astra_saturation4.py, neon_plateau_replay, sparse_formal/replay_constant.py, or any Lean build, #print axioms, or leanchecker. Formal claims are never re-checked in CI.</text>
+      <evidence>.github/workflows/ci.yml:20-49</evidence>
+      <zone>Meta</zone>
+      <next>add report-only Lean and replay jobs</next>
+    </finding>
+    <finding id="GR86" class="error" status="open" label="verified">
+      <text>'hexagon:2610.00151v1' (Opus 06_analogues_comparative_landscape.md:261; 93_claims_ledger.csv:310, row E142-C-0309) collides with an unrelated arXiv id: 2610.00151 is 'Intrusion Detection for Agentic Processes'. Same pattern as X34. All 279 arXiv ids elsewhere resolve.</text>
+      <evidence>research_notes/.../06_analogues_comparative_landscape.md:261; 93_claims_ledger.csv:310; arXiv API 2026-11-30</evidence>
+      <zone>Bizarre</zone>
+      <next>rename the local tag so it cannot parse as an arXiv id</next>
+    </finding>
+    <finding id="GR87" class="issue" status="open" label="verified">
+      <text>mcode-lab/notes/pollard_codex_excerpt.txt contains NUL and other control characters (lines 10, 137, 138, 152, 173, 175, 181, 182, 185), so git treats it as binary: it is not diffable or greppable on GitHub.</text>
+      <evidence>mcode-lab/notes/pollard_codex_excerpt.txt:10,137,138,152,173,175,181,182,185</evidence>
+      <zone>Unusual</zone>
+      <next>strip control chars (owner/mcode lane)</next>
+    </finding>
+    <finding id="GR88" class="error" status="open" label="verified">
+      <text>'Google AI Search Ideas.txt' (a 3,644-line paste of AI answers, committed unlabelled in cffba7a) contains factual errors: L3625 'Kushal Raghavan' (the author is Rushil Raghavan); L223 and L1083 put the base-2 constant 2.667 inside N exp(-c sqrt(log N)) (natural-log value is 2.220); L294 says the finite-field model is 'where #142 was solved' (#142 is open; teorth problems.yaml); L389 'Lower bound alpha_4 = 1/3' contradicts Rankin's 1/ceil(log2 k) = 1/2 for k=4, given in its own next column.</text>
+      <evidence>Google AI Search Ideas.txt:223,294,389,1083,3625</evidence>
+      <zone>Nonsense</zone>
+      <next>label the file as unverified AI output; do not cite it</next>
+    </finding>
+    <finding id="GR89" class="issue" status="open" label="verified">
+      <text>Link and citation check: 1261 URLs (1077 unique non-capture), about 1008 return HTTP 200. Dead: old.renyi.hu/~szemered/pub.html and the www2.math.ethz.ch EJC mirror v13i1r99.pdf (both in Opus dossier files, committed in cffba7a). The rest are 403 bot blocks or plain http:// (HTTP 500 from box egress) and stay unverified. 279/279 arXiv ids resolve; all 149 DOI strings resolve or are regex artifacts (Crossref 404s for real DOIs such as 10.19086/da.91076 were confirmed on the publisher site).</text>
+      <evidence>research_notes/.../12_conceptual_blockbusting_divergent.md:170; .../07_connections_portal_tunnels.md:340; seats/grok-audit.md s5</evidence>
+      <zone>Unknown</zone>
+      <next>replace dead mirrors (EJC canonical URL)</next>
+    </finding>
+    <finding id="GR90" class="problem" status="open" label="derived">
+      <text>mcode's open 'Roth-escape tail p &gt; 60' closes effectively. With mcode's own convention (step p/2 forbidden for even p), a 3-AP-free A in Z_p lifts to a p-periodic integer set avoiding every step not divisible by p, in particular steps 1..p-1, so cap_3(Z_p)/p &lt;= beta_3(p-1) &lt;= beta_3(19) = 8/27 &lt; 6/19 for every p &gt;= 20 (beta_3 non-increasing; B052). The D=12 Roth-escape verdict therefore holds over all periods p &gt;= 13, and 'Roth is ineffective' is not the obstacle. FINDINGS MC03 records the dichotomy for 1&lt;=D&lt;=16 but not the tail. Overlaps Opus E142-X-339.</text>
+      <evidence>mcode-lab/WHITE_PAPER_Erdos142.md:264; FINDINGS MC03; mcode-lab/notes/REVIEW_REQUEST_ISSUE.md:43; BOUND_ZOO B052</evidence>
+      <zone>Opposite</zone>
+      <next>mcode lane: cite the bound and drop the tail caveat</next>
+    </finding>
+    <finding id="GR91" class="blindspot" status="open" label="derived">
+      <text>arXiv 2611.20408 (Cheong, Pham, Quang-Ham; equilateral-triangle-free sets in F_p^2), Prop 1.2: F(p) &gt;= 6^{-2 log_3|C|} p^{2 log_3|C|/n} for any cap set C in F_3^n. The FunSearch capacity 2.2202 gives exponents 1.452008666 and 1.726004333 (reproduced). Since cap sets are supermultiplicative, Lu's capacity 2.2292 (unrefereed) would give 1.4593734 - eps and 1.7296867 - eps. This is a finite-field Roth cousin, not #142 itself. It is absent from the atlas and the Opus registers.</text>
+      <evidence>arXiv:2611.20408 Prop 1.2; local recomputation</evidence>
+      <zone>Strange</zone>
+      <next>add to the adjacent-problem portal; conditional on Lu</next>
+    </finding>
+    <finding id="GR92" class="issue" status="open" label="reported">
+      <text>Strjker (Zenodo 10.5281/zenodo.24664164, 29 Nov 2026): mu = 44111015246018168349116613089/518400000000000000000000000000 ~ 0.08509069 exceeds EHPS 49/576 by 2.12e-5 (below the one-cell resolution 1/41472 = 2.41e-5), giving C = sqrt(2 ln(1/mu)) = 2.2199269 (base 2: 2.666404). It is weaker than 555tery ((73/250)^2 = 0.085264 &gt; mu). It appears in 73 Opus dossier rows but not in canonical BOUND_ZOO/FINDINGS. Candidate history row for teorth PR #483 (owner's call).</text>
+      <evidence>Zenodo 24664164; exact rational arithmetic</evidence>
+      <zone>Unknown</zone>
+      <next>owner: add a history row to BOUND_ZOO and PR #483 or not</next>
+    </finding>
+    <finding id="GR93" class="error" status="open" label="derived">
+      <text>lean/Erdos142Patched.lean:15 says 'The single sorry', but the file has two (lines 128 and 133: erdos_142_patched and erdos_142_patched_three). Line 101 says floor truncation 'is harmless for asymptotics'. That is false: pow(const 2, log var) evaluates to 2^floor(log2 N), which ranges over [N/2, N] and is not RelOne-related to N. An untracked, in-progress Neon file (neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean, seen at 06:4x PT) formalizes the same 2^log2 counterexample. Opus E142-G-0056 / E142-X-216 also record (reported, not checked here) that the grammar {+, monus, floor-div, x^y} expresses every Kalmar-elementary function (Mazzanti 2002). That would make r_k itself expressible and reopen the vacuity.</text>
+      <evidence>lean/Erdos142Patched.lean:15,101,128,133; E142-G-0056</evidence>
+      <zone>Distorted</zone>
+      <next>fix the comments; decide the grammar question before upstreaming</next>
+    </finding>
+    <finding id="GR94" class="gap" status="open" label="verified">
+      <text>White-paper playbook s8 (43 items): met or verified on the box are #2 (forbidden-token grep: only the documented sorries in lean/; the neon hit is a comment), #3 axioms, #6 clean build from empty .lake, and s1 step 4 leanchecker --fresh. Not met: #4 axioms pasted in README and regenerated in CI, #5 lint, #7 lake check --paranoid (could not run on the box: bwrap cannot create /run/user), #9 comparator, #11 blueprint, #13 cake_lpr, #26 timestamps, #27 tag, #28 attestation, #29 DOI/SWHID, #41 outside reproduction, #42 10-pass log. The s9 six-class taxonomy conflict is GR36.</text>
+      <evidence>I:/White Papers/DEFENSIBLE_INDEPENDENT_AI_RESEARCH_PLAYBOOK.md s1,s8,s9; box logs</evidence>
+      <zone>Meta</zone>
+      <next>owner: pick release-gate items</next>
+    </finding>
+    <finding id="GR95" class="gap" status="open" label="verified">
+      <text>Not executed or verified in this audit (kept as gaps): Mathlib/FormalConjectures Lean (opus-dossier/lab/sparse_formal, erdos142-opus-computation/lean_drafts); sparse_formal/replay_constant.py (needs a checkout argument); lake check --paranoid; 403 and http:// links; the EHPS 'Duke Math. J., to appear' status. The Opus registers (~4,100 rows) were machine-scanned and keyword-deduplicated, not hand-read. GR49 (no Lean toolchain) is resolved for the two core-only projects. The delta e403bc5..de70a2e (288 files, +88,300/-3,942 lines: AUDIT_*, white-paper/ pack, MCode seat merge, dedupe.py rewrite) landed during this audit. It was checked only against these rows and was not audited line by line.</text>
+      <evidence>seats/grok-audit.md s10</evidence>
+      <zone>Meta</zone>
+      <next>future seat</next>
+    </finding>
+    <finding id="GR96" class="issue" status="open" label="verified">
+      <text>README.md:75 lists seats for 'Astra, Fable, Neon, GLM' only; seats/ also has grok.md, grok-report.md, opus-report.md, mcode.md and mcode-report.md, and the Grok, Opus and MCode lanes have rows in FINDINGS.</text>
+      <evidence>README.md:75; seats/</evidence>
+      <zone>Meta</zone>
+      <next>update the README seat list</next>
     </finding>
     <finding id="AS20" class="problem" status="accepted" label="computer-assisted">
       <text>Minimum saturated four-term-free size is 7 throughout [12,16] and 8 throughout [17,20], with three minimizers at 20.</text>
       <evidence>seats/astra-saturation4.md</evidence>
+      <zone>Opposite</zone>
+      <next>larger intervals and growth rate open</next>
     </finding>
     <finding id="ASPB1" class="problem" status="accepted" label="computer-assisted">
       <text>For steps 1..19 forbidden, T27 &gt;= 55|A|-16N-224 for an N-site word. Forbidding step 27 gives limiting density &lt;=16/55.</text>
       <evidence>lab/astra_phase_breaks/README.md; seats/astra-sparse-differences.md A8</evidence>
+      <zone>Distorted</zone>
+      <next>exact cutoff-27 optimum open</next>
     </finding>
     <finding id="ASPB2" class="blindspot" status="accepted" label="derived">
       <text>Density-maximizing infinite words can switch between maximizing orbits with zero-density phase breaks.</text>
       <evidence>seats/astra-periodic-stability.md</evidence>
+      <zone>Strange</zone>
+      <next>retain invariant measures and interval quantifiers</next>
     </finding>
     <finding id="ASPB3" class="gap" status="open" label="computer-assisted">
-      <text>Two cyclic run counts force beta_3([27]) &lt;= 25/86; the remaining certified interval has width 3/602.</text>
+      <text>Two unconditioned run counts gave beta_3([27]) &lt;= 25/86 and interval width 3/602. AML2 improves the upper bound using adjacent-site information.</text>
       <evidence>lab/astra_phase_breaks/README.md; seats/astra-sparse-differences.md A9</evidence>
+      <zone>Weird</zone>
+      <next>exact value open</next>
     </finding>
     <finding id="MC01" class="error" status="fixed" label="computer-assisted">
       <text>The cyclic Roth function cap_3(Z_p) is OVER-counted for even p unless the degenerate difference d = p/2 is included: for even p the family d = p/2 is the genuine integer progression x, x+p/2, x+p with residues r, r+p/2, r, so the constraint x_r + x_{r+p/2} + x_r &lt;= 2 forbids x_r = x_{r+p/2} = 1. Forbidding only d &lt;= floor((p-1)/2) reported cap_3(Z_14) = 6 (truth 4) and cap_3(Z_18) = 8 (truth 5), and would have manufactured a spurious Roth escape at every cutoff. Caught by cross-checking the caps against the certified beta_3(D) values, since a cap larger than a certified optimum is impossible. The earlier bounded-difference computations are NOT affected: they forbid actual integer differences 1..D, which include p/2 whenever p/2 &lt;= D.</text>
       <evidence>seat MC01 (seats/mcode-report.md); mcode-lab/probe/mcode_roth_escape.py cap3_of_zp; mcode-lab/results/roth_caps_cache.json</evidence>
+      <zone>Illogical</zone>
+      <next>keep the fix; add a cap-vs-certified-optimum assertion to the probe's self-test</next>
     </finding>
     <finding id="MC02" class="gap" status="open" label="computer-assisted">
       <text>No exact value of the cyclic Roth function cap_3(Z_p) existed in the atlas, so there was no way to ask whether the D-flow extremizers are genuine 3-term-progression-free sets or only locally free. Now computed exactly for 3 &lt;= p &lt;= 60 (59 periods) by HiGHS MILP, with p=177 attempted.</text>
       <evidence>seat MC02 (seats/mcode-report.md); mcode-lab/results/roth_caps_cache.json</evidence>
+      <zone>Distorted</zone>
+      <next>extend past p=60; the p=177 solve did not close in the available time</next>
     </finding>
     <finding id="MC03" class="gap" status="open" label="computer-assisted">
       <text>ROTH ESCAPE: for every cutoff 1 &lt;= D &lt;= 16 except D = 12 the certified extremizer of beta_3(D) is a genuine 3-term-progression-free set (its first progression difference equals its period) and its density is exactly cap_3(Z_p)/p at the optimal period. At D = 12 it is NOT: the extremizer has 56 residues in Z_177 and CONTAINS a 3-term progression of common difference 13, while the best fully progression-free density at any period p &gt;= 13 is cap_3(Z_19)/19 = 6/19. Margin 56/177 - 6/19 = 2/3363, the same quantity as the known micro-drop. So the local density function is a SHADOW of r_k(N), not a rescaled copy: as D grows the local optimum exploits the small-difference restriction instead of Roth-type avoidance.</text>
       <evidence>seat MC03 (seats/mcode-report.md); mcode-lab/results/roth_escape.json; BOUND_ZOO MCB05, MCB06; ATLAS.md sec 3.3 (the step-13 fact was already visible there, but never quantified against the Roth function)</evidence>
+      <zone>Distorted</zone>
+      <next>state the dichotomy in ATLAS.md 3.3; it is the sharpest available evidence that the D-flow and the N-flow are different objects</next>
     </finding>
     <finding id="MC04" class="issue" status="open" label="computer-assisted">
       <text>Three of the nineteen recorded higher-density witnesses in erdos142-codex-computation/constraint_cores.json are VALID but NOT TIGHT: family (2,3,4,7,8) has a witness of density 5/11 while the true density is 6/11; family (2,3,6,7,8) has a witness of density 1/2 (period 14) while the true density is 10/19 (period 19); family (3,4,5,6,7,8) has a witness of density 5/11 while the true density is 6/11. The stored verifier only checks that a witness is admissible and exceeds 4/9, so it cannot detect this. Better witnesses are supplied.</text>
       <evidence>seat MC04 (seats/mcode-report.md); mcode-lab/results/frontier_classification.json; erdos142-codex-computation/constraint_cores.json</evidence>
+      <zone>Distorted</zone>
+      <next>add a tightness check to the constraint_cores verifier and refresh the three witnesses</next>
     </finding>
     <finding id="MC05" class="blindspot" status="open" label="derived">
       <text>A bounded-period witness search is a LOWER-BOUND DEVICE: a periodic witness of density c/p proves only beta_k(D) &gt;= c/p, so widening the search can never raise a recorded optimum whose exact value is already certified. The earlier short-witness search (periods 1..14) therefore cannot decide the question it was used to decide, and the same holds for the atlas's own period-bounded D=19 attempt, whose output lab/out/beta3_D19.json is empty while BOUND_ZOO B052 asserts the exact value 8/27 for D=19..26 from a different engine (Neon4 Rust solver). Two routes, one of which fails in-repo.</text>
       <evidence>seat MC05 (seats/mcode-report.md); mcode-lab/results/roth_escape.json; lab/out/beta3_D19.json (empty) and lab/out/beta3_D19.err; BOUND_ZOO B044, B052</evidence>
+      <zone>Unknown</zone>
+      <next>say 'lower-bound device' wherever a bounded search is cited as a decision procedure</next>
     </finding>
     <finding id="MC06" class="gap" status="open" label="computer-assisted">
       <text>The published bounded-difference table stops at k=4, D=6 and k=5, D=5, so alpha_4(7), alpha_4(8) and alpha_5(6) were simply absent. Now: alpha_4(7) = alpha_4(8) = 6/11 and alpha_5(6) = 11/17, each with a potential certificate and a brute-force re-checked witness.</text>
       <evidence>seat MC06 (seats/mcode-report.md); BOUND_ZOO MCB01, MCB02, MCB03</evidence>
+      <zone>Distorted</zone>
+      <next>extend k=4 to D=9 and k=5 to D=7 when memory allows</next>
     </finding>
     <finding id="MC07" class="blindspot" status="open" label="computer-assisted">
       <text>The optimal period can JUMP by an order of magnitude: the certified extremizer periods are 3,3,4,9,9,9,9,9,10,11,12,177,19,19,19,19 for D=1..16. Any procedure that assumes the period grows smoothly with D will fail at D=12, where the optimum period is 177 and the next one is 19.</text>
       <evidence>seat MC07 (seats/mcode-report.md); BOUND_ZOO MCB07; ATLAS.md sec 3.3</evidence>
+      <zone>Distorted</zone>
+      <next>add the period-jump to the ATLAS period table; it bears on Program D (slow variation of beta_k)</next>
     </finding>
     <finding id="MC08" class="conflict" status="open" label="derived">
       <text>ATLAS.md sec 3.3 says 'The exact value at D=19 is open' while BOUND_ZOO B052 asserts beta_3(D) = 8/27 exactly for 19 &lt;= D &lt;= 26 (Neon4 Rust solver + independent Rust verifier + C++ replay). Not a contradiction in the mathematics: the canonical lab's OWN D=19 attempt failed (lab/out/beta3_D19.json is 0 bytes with lab/out/beta3_D19.err) and the value comes from a different engine. The wording should say 'not computed by the canonical lab' rather than 'open'.</text>
       <evidence>seat MC08 (seats/mcode-report.md); ATLAS.md sec 3.3; BOUND_ZOO B044, B052; lab/out/beta3_D19.json, lab/out/beta3_D19.err; seats/CONFLICTS.tsv MCC01</evidence>
+      <zone>Meta</zone>
+      <next>reword ATLAS sec 3.3 to separate 'not computed in-repo' from 'open'</next>
     </finding>
     <finding id="MC09" class="conflict" status="open" label="verified">
       <text>TERMINOLOGY COLLISION: O'Bryant's r_{k,D}(N) (arXiv:0811.3057) counts subsets with no k-term D-PROGRESSION, i.e. no k values lying on a polynomial of degree at most D. The atlas's bounded-difference quantity forbids k-term ARITHMETIC progressions whose common difference is at most D. The two objects are described in the same words and coincide only at D = 1 (a degree-at-most-1 polynomial progression is an arithmetic progression). Any statement of the form 'r_{k,D}' in this dossier must say which one is meant.</text>
       <evidence>seat MC09 (seats/mcode-report.md); arXiv:0811.3057 (O'Bryant); ATLAS.md sec 3.1; SCALE_COMPARISON.md</evidence>
+      <zone>Illogical</zone>
+      <next>add a crosswalk row; reserve alpha_{k,D} for the difference-bounded quantity</next>
     </finding>
     <finding id="MC10" class="error" status="open" label="verified">
       <text>The concurrent workspace dossier cites arXiv:2402.17995 under the title 'Quasipolynomial bounds on the inverse theorem for the Gowers U^{s+1}[N]-norm'. The arXiv record for that identifier is 'Improved Bounds for Szemeredi's Theorem' (Leng, Sah, Sawhney), and its theorem is stated for k &gt;= 5: r_k(N) &lt;&lt; N exp(-(log log N)^{c_k}). The bound itself was quoted correctly; only the title and the k-range were wrong. Every arXiv identifier cited in the COMB-039 white paper was re-fetched and checked against the arXiv record.</text>
       <evidence>seat MC10 (seats/mcode-report.md); arXiv:2402.17995; mcode-lab/WHITE_PAPER_Erdos142.md sec 8</evidence>
+      <zone>Strange</zone>
+      <next>correct the title and add the k&gt;=5 qualifier wherever that bound is quoted</next>
     </finding>
     <finding id="MC11" class="hole" status="open" label="verified">
       <text>No test in lab/tests checks the bounded-difference table against an independent implementation, and none checks witness tightness. The table beta_3.csv is therefore pinned only to the codex certificates it was derived from. A cross-implementation check (tropical max-plus versus cyclic MILP) plus a tightness assertion would close the gap.</text>
       <evidence>seat MC11 (seats/mcode-report.md); lab/tests/test_lab.py; lab/out/beta3.csv</evidence>
+      <zone>Meta</zone>
+      <next>add the cross-implementation and tightness checks to lab/tests</next>
     </finding>
     <finding id="MC12" class="concern" status="open" label="derived">
       <text>A 'verified' label on a bounded-difference value means three independent things at once: the density is right, the certificate is sound, and the witness is tight. In this dossier the third is not checked anywhere, and three of nineteen witnesses fail it (MC04). Any downstream argument that uses a witness rather than the value inherits the weakness.</text>
       <evidence>seat MC12 (seats/mcode-report.md); MC04; constraint_cores.json</evidence>
+      <zone>Creepy</zone>
+      <next>split the label: density, certificate, tightness</next>
     </finding>
     <finding id="ADL1" class="error" status="accepted" label="derived">
       <text>Taking N then k to infinity in r_k(N)/N gives 0; reversing those limits gives 1.</text>
       <evidence>seats/astra-diagonal-limits.md; S48; GR54</evidence>
+      <zone>All</zone>
+      <next>ordinary limit-order interpretation refuted</next>
     </finding>
     <finding id="ADL2" class="blindspot" status="accepted" label="derived">
       <text>For a prime p&lt;=k, excluding one digit per active valuation gives r_k(N)&gt;=ceil(N(1-1/p)^m), p^m&gt;floor((N-1)/(k-1)) with m minimal nonnegative.</text>
       <evidence>seats/astra-diagonal-limits.md; lab/astra_audit/check_diagonal.py; S48</evidence>
+      <zone>Unknown</zone>
+      <next>historical priority of finite formulation unknown</next>
     </finding>
     <finding id="ADL3" class="problem" status="accepted" label="derived">
       <text>One nondecreasing k(N) tending to infinity and o(log N) realizes every density in [0,1] along subsequences.</text>
       <evidence>seats/astra-diagonal-limits.md; S48</evidence>
+      <zone>Strange</zone>
+      <next>applies to growing k</next>
     </finding>
     <finding id="AML1" class="blindspot" status="accepted" label="computer-assisted">
       <text>The exact optimum of all 27 scalar run-count inequalities on the cutoff-19 graph is 25/86.</text>
       <evidence>lab/astra_multilag/README.md; lab/astra_multilag/replay.py</evidence>
+      <zone>Opposite</zone>
+      <next>keep the relaxation distinct from the true optimum</next>
     </finding>
     <finding id="AML2" class="gap" status="open" label="computer-assisted">
       <text>Conditioned markers give beta_3([19] union {21,27}) &lt;= 384/1321. The exact consecutive cutoff-27 density stays between 2/7 and 384/1321.</text>
       <evidence>lab/astra_multilag/README.md</evidence>
+      <zone>Weird</zone>
+      <next>gap 46/9247</next>
     </finding>
     <finding id="AAR1" class="error" status="refuted" label="derived">
-      <text>The interval maximum can exceed N times the limiting cutoff density. For k=3,D=1,N=2 it is 2 rather than 4/3.</text>
+      <text>Historical claim: the finite interval maximum is always at most N times the limiting cutoff density. At k=3,D=1,N=2 the witness has size 2 and the proposed upper bound is 4/3.</text>
       <evidence>seats/astra-claim-review.md</evidence>
+      <zone>Distorted</zone>
+      <next>preserve original claim with explicit counterexample</next>
     </finding>
     <finding id="AAR2" class="error" status="accepted" label="derived">
       <text>The restricted pairwise LP omits Sherali-Adams rows. On seven sites full one-round SA has optimum 4; the restricted LP reports 14/3.</text>
       <evidence>seats/astra-claim-review.md</evidence>
+      <zone>Unreasonable</zone>
+      <next>retain exact five-inequality certificate</next>
     </finding>
     <finding id="AAR3" class="issue" status="accepted" label="verified">
       <text>The surviving uniform half-density moment construction is a feasibility lower bound. The old compound N06 additionally claimed an invalid all-N SA equality.</text>
       <evidence>neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean; seats/astra-claim-review.md</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>preserve provenance and keep the two claims separate</next>
     </finding>
     <finding id="AAR4" class="bug" status="fixed" label="verified">
       <text>The old merge key could equate claims with different quantifiers, conditions, or evidence statuses and erase a refutation.</text>
       <evidence>lab/dedupe.py; lab/tests/test_audit_dedupe.py</evidence>
+      <zone>Meta</zone>
+      <next>preserve metadata and mathematical case distinctions</next>
     </finding>
     <finding id="AAR5" class="issue" status="accepted" label="verified">
       <text>Two zero-byte legacy JSON outputs are failed memory-limited runs; later exact certificates resolve the density at cutoffs 19 and 20.</text>
       <evidence>lab/out/beta3_D19.err; lab/out/beta3_D20.err; lab/astra_audit/README.md</evidence>
+      <zone>Creepy</zone>
+      <next>retain logs and distinguish failure from a zero result</next>
     </finding>
     <finding id="MC13" class="gap" status="open" label="verified">
       <text>requirements.txt in this atlas is EMPTY, yet scripts/build_white_paper.py imports 'markdown' and 'yaml' and lab/analysis.py re-runs the verified certificates. The white-paper pack therefore cannot be rebuilt from a clean environment: this seat hit ModuleNotFoundError and had to fall back on a system interpreter that happened to have markdown 3.11.3. The build standard's B01/B02 (reproducible build, pinned toolchains) is not satisfiable as written. Declaring the two dependencies and pinning them is a two-line fix.</text>
       <evidence>seat MC13 (seats/mcode-report.md); requirements.txt (0 bytes); scripts/build_white_paper.py imports; build attempt 2026-11-30</evidence>
+      <zone>Meta</zone>
+      <next>write the dependencies into requirements.txt with pins</next>
+    </finding>
+    <finding id="ADL4" class="conflict" status="accepted" label="derived">
+      <text>All six iterated limits of the three-parameter occupied fraction can be evaluated: zero in the two orders with k outermost, one in the other four.</text>
+      <evidence>seats/astra-diagonal-limits.md</evidence>
+      <zone>All</zone>
+      <next>fixed-k relative rates remain open</next>
+    </finding>
+    <finding id="AAR6" class="bug" status="fixed" label="verified">
+      <text>The reduced denominator of a density need not be an attaining period. For D=3,9,11 the witness words have lengths 4,10,12.</text>
+      <evidence>lab/analysis.py; seats/astra-claim-review.md</evidence>
+      <zone>Distorted</zone>
+      <next>read the saved witness length</next>
+    </finding>
+    <finding id="AAR7" class="bug" status="fixed" label="verified">
+      <text>Pre-audit graph code could infer logical implication between unrelated formulas from accuracy ranks alone and could miss a two-edge support chain.</text>
+      <evidence>seats/astra-claim-review.md; lab/tests/test_dedupe.py</evidence>
+      <zone>Meta</zone>
+      <next>test target identity and grounded reachability</next>
+    </finding>
+    <finding id="AAR8" class="error" status="fixed" label="verified">
+      <text>The original research figures clipped six partition roots, misplaced the N=211 arrow, and labeled separate raw series with a spurious equality.</text>
+      <evidence>lab/astra_audit/figures/README.md</evidence>
+      <zone>Distorted</zone>
+      <next>preserve original data and publish the attributed redraws</next>
+    </finding>
+    <finding id="ASA1" class="problem" status="accepted" label="computer-assisted">
+      <text>The full first-round Sherali-Adams optimum for the interval triple-AP hypergraph equals 4N/7 for every N&gt;=11. At N=10 it is 166/29, so the threshold is sharp.</text>
+      <evidence>seats/astra-full-sa.md; lab/astra_sa_blocks/check.py; Neon wave-3 full-SA model</evidence>
+      <zone>Opposite</zone>
+      <next>the true integer optimum and higher relaxations remain distinct targets</next>
+    </finding>
+    <finding id="ASA2" class="blindspot" status="accepted" label="computer-assisted">
+      <text>At N=11,12,13 no fractional exact vertex-cover by nonnegative sums of the five-row seven-site tiles exists. Every tile has nonnegative price but the total vertex price is negative.</text>
+      <evidence>lab/astra_sa_blocks/tile_obstruction.py</evidence>
+      <zone>Weird</zone>
+      <next>use general SA inequalities for the base-block certificates</next>
     </finding>
   </findings>
   <bounds>
     <bound id="B001" type="upper" label="reported">
       <object>k=3</object>
       <statement>r_3(N) &lt;= N exp(-c (log N / log log N)^(1/6))</statement>
+      <author_year>Raghavan 2026</author_year>
+      <shape>stretched-exponential in log N / log log N</shape>
+      <source>arXiv 2603.27045v3 Thm 1.4</source>
     </bound>
     <bound id="B002" type="upper" label="unverified">
       <object>k=3</object>
       <statement>r_3(N) &lt;= N exp(-c (log N)^(1/6))</statement>
+      <author_year>Kıral 2026</author_year>
+      <shape>claimed removal of log log loss</shape>
+      <source>Zenodo 24643030</source>
     </bound>
     <bound id="B003" type="upper" label="verified">
       <object>k=3</object>
       <statement>r_3(N) &lt;= N exp(-c (log N)^(1/9))</statement>
+      <author_year>Bloom-Sisask 2023</author_year>
+      <shape>superseded by Raghavan</shape>
+      <source>arXiv 2309.02353</source>
     </bound>
     <bound id="B004" type="upper" label="verified">
       <object>k=3</object>
       <statement>r_3(N) &lt;= N exp(-c (log N)^(1/12))</statement>
+      <author_year>Kelley-Meka 2023</author_year>
+      <shape>first quasipolynomial</shape>
+      <source>arXiv 2302.05537</source>
     </bound>
     <bound id="B005" type="upper" label="verified">
       <object>k=3</object>
       <statement>r_3(N) &lt;= N / (log N)^(1+c)</statement>
+      <author_year>Bloom-Sisask 2020</author_year>
+      <shape>broke log barrier</shape>
+      <source>arXiv 2007.03528</source>
     </bound>
     <bound id="B006" type="upper" label="verified">
       <object>k=3</object>
       <statement>r_3(N) &lt;= N (log log N)^5 / log N</statement>
+      <author_year>Sanders 2011</author_year>
+      <shape>log barrier</shape>
+      <source>Ann. Math. 174</source>
     </bound>
     <bound id="B007" type="upper" label="verified">
       <object>k=3</object>
       <statement>r_3(N) = O(N / log log N)</statement>
+      <author_year>Roth 1953</author_year>
+      <shape>first nontrivial</shape>
+      <source>J. London Math. Soc. 28</source>
     </bound>
     <bound id="B008" type="lower" label="reported">
       <object>k=3</object>
       <statement>r_3(N) &gt;= N exp(-(2 sqrt(ln(24/7))+o(1)) sqrt(ln N))</statement>
+      <author_year>EHPS 2024</author_year>
+      <shape>EHPS construction, natural logs</shape>
+      <source>arXiv 2406.12290</source>
     </bound>
     <bound id="B009" type="lower" label="reported">
       <object>k=3</object>
       <statement>r_3(N) &gt;= N 2^(-(2 sqrt(log_2(24/7))+o(1)) sqrt(log_2 N))</statement>
+      <author_year>EHPS 2024</author_year>
+      <shape>base-2 form of B008</shape>
+      <source>arXiv 2406.12290</source>
     </bound>
     <bound id="B010" type="lower" label="verified">
       <object>k=3</object>
       <statement>r_3(N) &gt;= N 2^(-(2.828+o(1)) sqrt(log_2 N))</statement>
+      <author_year>Behrend 1946</author_year>
+      <shape>classical sphere</shape>
+      <source>PNAS 32</source>
     </bound>
     <bound id="B011" type="upper" label="verified">
       <object>k=4</object>
       <statement>r_4(N) &lt;= N / (log N)^c</statement>
+      <author_year>Green-Tao 2017</author_year>
+      <shape>some c&gt;0</shape>
+      <source>Mathematika 63</source>
     </bound>
     <bound id="B012" type="upper" label="verified">
       <object>k&gt;=5</object>
       <statement>r_k(N) &lt;= N / exp((log log N)^(c_k))</statement>
+      <author_year>Leng-Sah-Sawhney 2024</author_year>
+      <shape>c_k&gt;0, not summable</shape>
+      <source>arXiv 2402.17995</source>
     </bound>
     <bound id="B013" type="upper" label="paper-only">
       <object>k&gt;=3</object>
       <statement>r_k(N) &lt;= C_k N exp(-c_k (log N)^(eps_k))</statement>
+      <author_year>OpenAI 2026</author_year>
+      <shape>paper-only; all k</shape>
+      <source>OpenAI Math family 159</source>
     </bound>
     <bound id="B014" type="upper" label="proof-checked">
       <object>k&gt;=3</object>
       <statement>r_k(N) &lt;= C N exp(-c (log log N)^(1+eta))</statement>
+      <author_year>OpenAI 2026 Lean</author_year>
+      <shape>kernel-checked weaker bound</shape>
+      <source>lean/OAI/.../Model.lean</source>
     </bound>
     <bound id="B015" type="lower" label="reported">
       <object>k&gt;=3</object>
       <statement>r_k(N) &gt;= N exp(-C_k (log N)^(1/ceil(log2 k)))</statement>
+      <author_year>Rankin/O'Bryant/Hunter</author_year>
+      <shape>digital staircase</shape>
+      <source>Rankin 1961; O'Bryant 2011; Hunter 2024</source>
     </bound>
     <bound id="B016" type="exact" label="verified">
       <object>k=3</object>
       <statement>r_3(211)=43</statement>
+      <author_year>OEIS A003002</author_year>
+      <shape>last tabulated</shape>
+      <source>OEIS b-file</source>
     </bound>
     <bound id="B017" type="exact-partial" label="reported">
       <object>k=3</object>
       <statement>r_3(212) in {43,44}</statement>
+      <author_year>Ergezer 2026</author_year>
+      <shape>hard pocket</shape>
+      <source>arXiv 2606.04016</source>
     </bound>
     <bound id="B018" type="exact" label="verified">
       <object>k=4</object>
       <statement>r_4(142)=58</statement>
+      <author_year>OEIS A003003</author_year>
+      <shape>last tabulated</shape>
+      <source>OEIS b-file</source>
     </bound>
     <bound id="B019" type="exact" label="verified">
       <object>k=5</object>
       <statement>r_5(115)=67</statement>
+      <author_year>OEIS A003004</author_year>
+      <shape>last tabulated</shape>
+      <source>OEIS b-file</source>
     </bound>
     <bound id="B020" type="exact" label="verified">
       <object>k=6</object>
       <statement>r_6(147)=95</statement>
+      <author_year>OEIS A003005</author_year>
+      <shape>last tabulated</shape>
+      <source>OEIS b-file</source>
     </bound>
     <bound id="B021" type="bounded-difference" label="verified">
       <object>k=3,D=12</object>
       <statement>beta_3(12)=56/177</statement>
+      <author_year>Raff-Zeilberger; verified</author_year>
+      <shape>period 177</shape>
+      <source>finite_range.json</source>
     </bound>
     <bound id="B022" type="bounded-difference" label="verified">
       <object>k=3,D=13</object>
       <statement>beta_3(13)=6/19</statement>
+      <author_year>Raff-Zeilberger; verified</author_year>
+      <shape>period 19</shape>
+      <source>finite_range.json</source>
     </bound>
     <bound id="B023" type="bounded-difference" label="reported">
       <object>k=3,D=19</object>
       <statement>8/27 &lt;= alpha_{3,19} &lt;= 875/2774 &lt; 6/19</statement>
+      <author_year>codex computation</author_year>
+      <shape>historical enclosure; ASB09 gives the exact value</shape>
+      <source>erdos142-codex-computation</source>
     </bound>
     <bound id="B024" type="window" label="derived">
       <object>k=3</object>
       <statement>G_3 = log(N/r_3); 1/6 &lt;= liminf log G_3/loglog N &lt;= limsup &lt;= 1/2</statement>
+      <author_year>synthesis</author_year>
+      <shape>defect exponent</shape>
+      <source>ATLAS section 1</source>
     </bound>
     <bound id="B025" type="finite ratio" label="computer-assisted">
       <object>k=3</object>
       <statement>r_3/r_4 at N=142 is 0.568965...</statement>
+      <author_year>opus lab</author_year>
+      <shape>decreasing in N?</shape>
+      <source>lab_results.json E7</source>
     </bound>
     <bound id="B026" type="finite ratio" label="computer-assisted">
       <object>k=4</object>
       <statement>r_4/r_5 at N=115 is 0.746268...</statement>
+      <author_year>opus lab</author_year>
+      <shape>decreasing in N?</shape>
+      <source>lab_results.json E7</source>
     </bound>
     <bound id="B027" type="finite ratio" label="computer-assisted">
       <object>k=5</object>
       <statement>r_5/r_6 at N=115 is 0.870129...</statement>
+      <author_year>opus lab</author_year>
+      <shape>increasing in k at fixed N</shape>
+      <source>lab_results.json E7</source>
     </bound>
     <bound id="B028" type="derived" label="derived">
       <object>3 &lt;= j &lt;= 64</object>
       <statement>There exists a fixed j in {3,...,64} with liminf_{N-&gt;infinity} r_j(N)/r_{j+1}(N) = 0</statement>
+      <author_year>FRONTIER</author_year>
+      <shape>subsequence conclusion with the index unspecified</shape>
+      <source>FRONTIER.md section 3</source>
     </bound>
     <bound id="B029" type="theorem" label="verified">
       <object>#3, k=3</object>
       <statement>A set of positive integers with divergent reciprocal sum contains a nontrivial 3-AP</statement>
+      <author_year>Bloom-Sisask 2020</author_year>
+      <shape>consequence of r_3(N) &lt;&lt; N/(log N)^(1+c) for some c&gt;0</shape>
+      <source>arXiv:2007.03528</source>
     </bound>
     <bound id="B029H" type="theorem" label="reported">
       <object>#3, fixed k&gt;=4</object>
       <statement>A set of positive integers with divergent reciprocal sum contains a k-AP of positive common difference for every fixed k&gt;=4</statement>
+      <author_year>OpenAI 2026, family 159</author_year>
+      <shape>upstream Lean reciprocal-sum conclusion using the weaker quantitative input B014; the stronger B013 bound is paper-only</shape>
+      <source>openai/math@adc7f124, lean/docs/159.md and lean/ComparatorChallenges/ErdosReciprocal.lean</source>
     </bound>
     <bound id="B030" type="theorem" label="verified">
       <object>#140</object>
       <statement>r_3(N) &lt;&lt; N/(log N)^C for all C</statement>
+      <author_year>Kelley-Meka 2023</author_year>
+      <shape>k=3</shape>
+      <source>erdosproblems.com/140</source>
     </bound>
     <bound id="B031" type="theorem" label="verified">
       <object>#139</object>
       <statement>r_k(N)=o(N)</statement>
+      <author_year>Szemerédi 1975</author_year>
+      <shape>all fixed k</shape>
+      <source>Acta Arith. 27</source>
     </bound>
     <bound id="B032" type="bounds" label="reported">
       <object>cap set F_3^n</object>
       <statement>2.2^n &lt;= r_3(F_3^n) &lt;= 2.756^n</statement>
+      <author_year>Edell; Ellenberg-Gijswijt</author_year>
+      <shape>exact base open</shape>
+      <source>Annals 2017</source>
     </bound>
     <bound id="B033" type="exact" label="verified">
       <object>sum-free</object>
       <statement>max = ceil(N/2)</statement>
+      <author_year>classical</author_year>
+      <shape>top half / odds</shape>
+      <source>folklore</source>
     </bound>
     <bound id="B034" type="exact asymptotic" label="verified">
       <object>Sidon</object>
       <statement>F_2(N) ~ sqrt(N)</statement>
+      <author_year>Erdős-Turán</author_year>
+      <shape>constant 1</shape>
+      <source>classical</source>
     </bound>
     <bound id="B035" type="exact asymptotic" label="verified">
       <object>R(3,k)</object>
       <statement>R(3,k) ~ k^2/log k</statement>
+      <author_year>Ajtai-Komlós-Szemerédi</author_year>
+      <shape>constant 1</shape>
+      <source>classical</source>
     </bound>
     <bound id="B036" type="bounds" label="verified">
       <object>no-three-in-line</object>
       <statement>n &lt;= max &lt;= 2n</statement>
+      <author_year>classical</author_year>
+      <shape>exact open</shape>
+      <source>classical</source>
     </bound>
     <bound id="B037" type="bounds" label="reported">
       <object>distinct distances</object>
       <statement>Omega(N/log N) &lt;= D(N) &lt;= O(N/sqrt(log N))</statement>
+      <author_year>Guth-Katz etc.</author_year>
+      <shape>exponent open</shape>
+      <source>Annals 2015</source>
     </bound>
     <bound id="B038" type="bounds" label="verified">
       <object>van der Waerden W(2,k)</object>
       <statement>exponential bounds</statement>
+      <author_year>classical</author_year>
+      <shape>exact open</shape>
+      <source>classical</source>
     </bound>
     <bound id="B039" type="theorem" label="verified">
       <object>Hales-Jewett density</object>
       <statement>solved (qualitative)</statement>
+      <author_year>Polymath 2016</author_year>
+      <shape>exact open</shape>
+      <source>Annals 2017</source>
     </bound>
     <bound id="B040" type="theorem" label="verified">
       <object>Kakeya finite field</object>
       <statement>solved</statement>
+      <author_year>Dvir 2009</author_year>
+      <shape>real case open</shape>
+      <source>JAMS 2009</source>
     </bound>
     <bound id="B041" type="conjecture" label="reported">
       <object>Ruzsa translation-invariant</object>
       <statement>generic power-law</statement>
+      <author_year>Ruzsa</author_year>
+      <shape>AP equation degenerate</shape>
+      <source>Ruzsa 1993</source>
     </bound>
     <bound id="B042" type="open" label="verified">
       <object>order of magnitude</object>
       <statement>unknown for any k</statement>
+      <author_year>open</author_year>
+      <shape>fine log-power open</shape>
+      <source>erdosproblems.com/142</source>
     </bound>
     <bound id="B043" type="bounded-difference" label="computer-assisted">
       <object>k=3,D=14..18</object>
       <statement>beta_3(14)=beta_3(15)=beta_3(16)=beta_3(17)=beta_3(18)=6/19</statement>
+      <author_year>canonical lab 2026-11-29/30</author_year>
+      <shape>new exact certificates; 6/19 plateau D=13..18; D=18 graph has 7,207,773 states = I_3(36)</shape>
+      <source>lab/out/beta3_D14..18.json</source>
     </bound>
     <bound id="B044" type="bounded-difference" label="computer-assisted">
       <object>k=3,D=19</object>
       <statement>maximum density over words of period 1 through 68 is 8/27, attained at period 27</statement>
+      <author_year>cross_model_audit + period19.py</author_year>
+      <shape>period-bounded optimum; the period-27 witness gives the unrestricted lower bound 8/27</shape>
+      <source>erdos142-opus-computation/cross_model_audit/results_period_check_D19.json and period19.py</source>
     </bound>
     <bound id="B052" type="bounded-difference" label="computer-assisted">
       <object>k=3,D=19..26</object>
       <statement>beta_3(D) = 8/27 exactly for 19 &lt;= D &lt;= 26</statement>
+      <author_year>Neon4 Rust solver + independent Rust verifier + C++ replay</author_year>
+      <shape>the 6/19 -&gt; 8/27 drop at D=19 is 10/513 ~ 0.0195; C++ verifier 14,273,328 vertices, 19,925,242 edges, 129 rounds; period-27 word 000001011010001000010000011, first progression at step 27</shape>
+      <source>lab/neon_plateau_replay/README.md</source>
     </bound>
     <bound id="B045" type="entropy" label="computer-assisted">
       <object>k=3</object>
       <statement>I_3(N) exact to N=32; log2 I_3/r_3 in [1.60,1.78] at N=20..32</statement>
+      <author_year>canonical lab + Neon4</author_year>
+      <shape>counting bridge data</shape>
+      <source>lab/out/entropy.json</source>
     </bound>
     <bound id="B046" type="identity" label="computer-assisted">
       <object>k=3</object>
       <statement>|states(beta_3(D))| = I_3(2D) for D=1..16</statement>
+      <author_year>canonical lab (two implementations)</author_year>
+      <shape>state-space identity</shape>
+      <source>lab/out/results.json state_identity</source>
     </bound>
     <bound id="B047" type="exact" label="reported">
       <object>k=3</object>
       <statement>r_3 exact to N=152 (C solver); max-set counts = OEIS A262347 to N=108</statement>
+      <author_year>opus track</author_year>
+      <shape>extends OEIS 211? no: 152 &lt; 211; counts extend A262347</shape>
+      <source>erdos142-opus-computation/results</source>
     </bound>
     <bound id="B050" type="lower" label="proof-checked">
       <object>k=3</object>
       <statement>r_3(N) &gt;= N exp(-C sqrt(log N)) eventually, for every C &gt; 2 sqrt(ln(250/73)) = 2.219010118...</statement>
+      <author_year>555tery (Lean, Cairn C-58); replayed by Astra</author_year>
+      <shape>improves EHPS 2.220039; exponent stays 1/2; kernel-checked [propext, Classical.choice, Quot.sound]</shape>
+      <source>seats/astra-constant-replay.md; github.com/555tery/quandle-orbit-series b5741cbf</source>
     </bound>
     <bound id="B049" type="deduction" label="derived">
       <object>k=3</object>
       <statement>r_3(N) / (C N/(log N)^A) -&gt; 0 for fixed real A and C&gt;0</statement>
+      <author_year>Raghavan 2026; Codex deduction</author_year>
+      <shape>Raghavan supplies the bound; Lean checks the generic exclusion lemma</shape>
+      <source>arXiv 2603.27045v3 Thm 1.4; seats/astra-formula-audit.md</source>
     </bound>
     <bound id="ASB01" type="lower" label="derived">
       <object>size s_N of a constant-factor three-term sparse core</object>
       <statement>s_N &gt;= exp(c_K (log N/log log N)^(1/3)) eventually for fixed K</statement>
+      <author_year>Codex atlas using Raghavan and Behrend</author_year>
+      <shape>uniform over the chosen lists of steps</shape>
+      <source>seats/astra-sparse-differences.md A2</source>
     </bound>
     <bound id="ASB02" type="two-sided" label="derived">
       <object>gamma_k(s), k&gt;=3</object>
       <statement>r_k(s)/(4s-2) &lt;= gamma_k(s) &lt;= r_k(s)/s</statement>
+      <author_year>Codex atlas 2026</author_year>
+      <shape>uniform in k and s</shape>
+      <source>seats/astra-sparse-differences.md A1</source>
     </bound>
     <bound id="ASB03" type="exact" label="derived">
       <object>gamma_k(2), prime k&gt;=3</object>
       <statement>(k-1)^2/(k^2-k+1), unique primitive pair {1,k}</statement>
+      <author_year>Codex atlas 2026</author_year>
+      <shape>minimum over arbitrary step magnitudes</shape>
+      <source>seats/astra-pair-formulas.md</source>
     </bound>
     <bound id="ASB04" type="exact" label="derived">
       <object>gamma_4(2)</object>
       <statement>2/3, unique primitive pair {1,2}</statement>
+      <author_year>Codex atlas 2026</author_year>
+      <shape>composite length</shape>
+      <source>seats/astra-pair-formulas.md</source>
     </bound>
     <bound id="ASB05" type="exact" label="derived">
       <object>gamma_3(3)</object>
       <statement>1/2, unique primitive triple {1,2,3}</statement>
+      <author_year>Codex atlas using Kravitz</author_year>
+      <shape>three-step minimax</shape>
+      <source>seats/astra-sparse-differences.md A4</source>
     </bound>
     <bound id="ASB06" type="exact" label="paper-only">
       <object>gamma_3(4)</object>
       <statement>4/9, unique primitive quadruple {1,2,3,4} using Yi-Gill-Bu</statement>
+      <author_year>Codex atlas using Yi-Gill-Bu 2026</author_year>
+      <shape>depends on external spectrum classification</shape>
+      <source>seats/astra-sparse-differences.md A5</source>
     </bound>
     <bound id="ASB07" type="two-sided" label="derived">
       <object>gamma_3(5)</object>
       <statement>1/3 &lt;= gamma_3(5) &lt;= 16/37</statement>
+      <author_year>Codex atlas 2026; five-speed runner bound</author_year>
+      <shape>unbounded step magnitudes</shape>
+      <source>seats/astra-sparse-differences.md A6</source>
     </bound>
     <bound id="ASB09" type="exact" label="computer-assisted">
       <object>beta_3([D]), 19&lt;=D&lt;=26</object>
       <statement>8/27</statement>
+      <author_year>Neon 4, independently replayed in C++</author_year>
+      <shape>all sequences, length-three APs</shape>
+      <source>neon4-dossier/lab/results/beta_exact_rust.jsonl; lab/neon_plateau_replay/README.md</source>
     </bound>
     <bound id="ASBP2" type="two-sided" label="computer-assisted">
       <object>beta_3([19] union {21,27}); beta_3([27])</object>
       <statement>both &lt;= 25/86, and beta_3([27]) &gt;= 2/7</statement>
+      <author_year>Codex atlas 2026</author_year>
+      <shape>two-gap potential; full-cutoff interval width 3/602</shape>
+      <source>lab/astra_phase_breaks/README.md</source>
     </bound>
     <bound id="ASBP1" type="two-sided" label="computer-assisted">
       <object>beta_3([19] union {27}); beta_3([27])</object>
       <statement>both &lt;= 16/55, and beta_3([27]) &gt;= 2/7</statement>
+      <author_year>Codex atlas 2026</author_year>
+      <shape>weighted density certificate; no extra steps needed for the upper bound</shape>
+      <source>lab/astra_phase_breaks/README.md; lab/astra_step27_lower/README.md</source>
     </bound>
     <bound id="ASB10" type="two-sided" label="computer-assisted">
       <object>beta_3([27])</object>
       <statement>2/7 &lt;= beta_3([27]) &lt;= 517/1746 &lt; 8/27</statement>
+      <author_year>Codex atlas 2026</author_year>
+      <shape>all sequences; quantitative strict drop</shape>
+      <source>lab/astra_step27/README.md; lab/astra_step27_lower/README.md</source>
     </bound>
     <bound id="ASB08" type="exact" label="derived">
       <object>gamma_(p+1)(2), p odd prime</object>
       <statement>(p-1)/p, attained at {1,2}</statement>
+      <author_year>Codex atlas 2026</author_year>
+      <shape>prime-successor progression lengths</shape>
+      <source>seats/astra-pair-formulas.md</source>
     </bound>
     <bound id="B006R" type="upper" label="reported">
       <object>k=3</object>
       <statement>r_3(N) &lt;= N (log log N)^6 / log N</statement>
+      <author_year>Sanders 2011</author_year>
+      <shape>correction row for B006 (B006 prints exponent 5 on log log; Sanders' bound has exponent 6); seat R04, FINDINGS GR04</shape>
+      <source>Ann. Math. 174 (2011) 619-636; quoted with (log log N)^6 in arXiv 2302.05537 introduction</source>
     </bound>
     <bound id="B014N" type="strength-note" label="derived">
       <object>k&gt;=4</object>
       <statement>strength position of B014: exp(-c (log log N)^(1+eta)) is stronger than B011 (Green-Tao, (log N)^(-c) = exp(-c log log N)) and B012 (Leng-Sah-Sawhney, exp(-(log log N)^(c_k)), c_k&lt;1); weaker than the paper-only B013</statement>
+      <author_year>synthesis (Grok seat)</author_year>
+      <shape>annotation row for B014 'kernel-checked weaker bound': weaker only than B013; seat R03, FINDINGS GR03</shape>
+      <source>B011, B012, B013, B014</source>
     </bound>
     <bound id="B032R" type="bounds" label="reported">
       <object>cap set F_3^n</object>
       <statement>2.2292^n &lt;= r_3(F_3^n) &lt;= 2.756^n (2.2296^n starred, LaVerdi 2026)</statement>
+      <author_year>Lu 2026; Ellenberg-Gijswijt 2017</author_year>
+      <shape>correction row for B032: lower base 2.2 is stale (Edel 2004 2.2173, FunSearch 2.2202, Lu 2026 2.2292); 'Edell' is Edel; seat R07, FINDINGS GR07</shape>
+      <source>arXiv 2611.30110; teorth/optimizationproblems constants/4a.md</source>
     </bound>
     <bound id="B035R" type="bounds" label="reported">
       <object>R(3,k)</object>
       <statement>(1/2+o(1)) k^2/log k &lt;= R(3,k) &lt;= (1+o(1)) k^2/log k</statement>
+      <author_year>Hefty-Horn-King-Pfender 2025 (lower); Shearer 1983 (upper)</author_year>
+      <shape>correction row for B035: order k^2/log k known (Ajtai-Komlos-Szemeredi; Kim) but the constant is not; '~ with constant 1' is wrong; seat R05, FINDINGS GR05</shape>
+      <source>arXiv 2510.19718</source>
     </bound>
     <bound id="B037R" type="bounds" label="reported">
       <object>distinct distances</object>
       <statement>Omega(N/log N) &lt;= D(N) &lt;= O(N/sqrt(log N))</statement>
+      <author_year>Guth-Katz 2015; Erdos grid</author_year>
+      <shape>correction row for B037: exponent 1 is settled in the plane; only the power of log N is open; seat R10, FINDINGS GR10</shape>
+      <source>Ann. Math. 181 (2015)</source>
     </bound>
     <bound id="B038R" type="bounds" label="reported">
       <object>van der Waerden W(2,k)</object>
       <statement>lower of order 2^k/k (Berlekamp: W(2,p+1) &gt;= p 2^p for prime p); upper tower-type, W(r,k) &lt;= 2^2^(r^2^2^(k+9)) (Gowers)</statement>
+      <author_year>Berlekamp 1968; Gowers 2001</author_year>
+      <shape>correction row for B038: the upper bound is not exponential; label 'verified' with source 'classical' lacks provenance; seat R06, FINDINGS GR06</shape>
+      <source>Gowers, GAFA 11 (2001)</source>
     </bound>
     <bound id="B039R" type="theorem" label="reported">
       <object>Hales-Jewett density</object>
       <statement>solved (qualitative)</statement>
+      <author_year>Furstenberg-Katznelson 1991 (ergodic); Polymath 2012 (combinatorial)</author_year>
+      <shape>correction row for B039: author/year fields 'Polymath 2016' and 'Annals 2017' are wrong; seat R09, FINDINGS GR09</shape>
+      <source>J. Anal. Math. 57 (1991); Ann. Math. 175 (2012)</source>
     </bound>
     <bound id="B040R" type="theorem" label="reported">
       <object>Kakeya in R^3</object>
       <statement>every Kakeya set in R^3 has Minkowski and Hausdorff dimension 3</statement>
+      <author_year>Wang-Zahl 2025</author_year>
+      <shape>correction row for B040 comment 'real case open': R^3 is solved; open for n&gt;=4; seat R08, FINDINGS GR08</shape>
+      <source>arXiv 2502.17655</source>
     </bound>
     <bound id="MCB01" type="bounded-difference" label="computer-assisted">
       <object>k=4,D=7</object>
       <statement>beta_4(7) = 6/11</statement>
+      <author_year>MCode 2026-11-30</author_year>
+      <shape>first value past the published k=4 range (was D&lt;=6); witness period 11, first progression at step 11</shape>
+      <source>mcode-lab/results/frontier.json; mcode-lab/results/extended_cutoffs.json</source>
     </bound>
     <bound id="MCB02" type="bounded-difference" label="computer-assisted">
       <object>k=4,D=8</object>
       <statement>beta_4(8) = 6/11</statement>
+      <author_year>MCode 2026-11-30</author_year>
+      <shape>k=4 plateau 6/11 at D=7..8; independent confirmation of MCB01</shape>
+      <source>mcode-lab/results/frontier.json; mcode-lab/results/extended_cutoffs.json</source>
     </bound>
     <bound id="MCB03" type="bounded-difference" label="computer-assisted">
       <object>k=5,D=6</object>
       <statement>beta_5(6) = 11/17</statement>
+      <author_year>MCode 2026-11-30</author_year>
+      <shape>first value past the published k=5 range (was D&lt;=5); witness period 34</shape>
+      <source>mcode-lab/results/frontier.json; mcode-lab/results/extended_cutoffs.json</source>
     </bound>
     <bound id="MCB04" type="bounded-difference" label="computer-assisted">
       <object>k=3,D=14..16</object>
       <statement>beta_3(14) = beta_3(15) = beta_3(16) = 6/19 (independent confirmation of B043)</statement>
+      <author_year>MCode 2026-11-30 (third implementation)</author_year>
+      <shape>tropical max-plus cycle mean with potential certificate plus HiGHS cyclic MILP; agrees with B043 and with the period-19 word 0000000101001100101</shape>
+      <source>mcode-lab/results/frontier.json; mcode-lab/results/extended_cutoffs.json</source>
     </bound>
     <bound id="MCB05" type="exact" label="computer-assisted">
       <object>cyclic Roth function cap_3(Z_p)</object>
       <statement>cap_3(Z_p) computed exactly for 3 &lt;= p &lt;= 60 (59 periods) by HiGHS MILP, plus p=177</statement>
+      <author_year>MCode 2026-11-30</author_year>
+      <shape>the Roth function of the cyclic group; needed to decide whether a bounded-difference extremizer is progression-free; cap_3(Z_27) = 8 matches the Neon period-27 witness (8 ones) independently</shape>
+      <source>mcode-lab/results/roth_escape.json; mcode-lab/results/roth_caps_cache.json</source>
     </bound>
     <bound id="MCB06" type="bounded-difference" label="computer-assisted">
       <object>k=3,D=12</object>
       <statement>the extremizer of beta_3(12) = 56/177 is NOT 3-term-progression-free: it contains a step-13 triple; the best fully progression-free density at any period p &gt;= 13 is cap_3(Z_19)/19 = 6/19; margin 56/177 - 6/19 = 2/3363</statement>
+      <author_year>MCode 2026-11-30</author_year>
+      <shape>Roth escape at D=12; the only cutoff in 1 &lt;= D &lt;= 16 whose extremizer is not progression-free</shape>
+      <source>mcode-lab/results/roth_escape.json</source>
     </bound>
     <bound id="MCB07" type="bounded-difference" label="computer-assisted">
       <object>k=3,D=1..16</object>
       <statement>minimal realising period of the certified extremizer: 3,3,4,9,9,9,9,9,10,11,12,177,19,19,19,19</statement>
+      <author_year>MCode 2026-11-30</author_year>
+      <shape>the period can jump 9 -&gt; 177 -&gt; 19; a witness search bounded at 40 cannot see the D=12 optimum</shape>
+      <source>mcode-lab/results/roth_escape.json</source>
+    </bound>
+    <bound id="AML2B" type="upper" label="computer-assisted">
+      <object>k=3, steps [19] union {21,27}</object>
+      <statement>beta &lt;= 384/1321</statement>
+      <author_year>Codex atlas 2026</author_year>
+      <shape>neighbor-conditioned run counts, all 19,925,242 edges</shape>
+      <source>lab/astra_multilag/local_result.json; lab/astra_multilag/README.md</source>
+    </bound>
+    <bound id="ASA1B" type="exact relaxation" label="computer-assisted">
+      <object>full first-round SA, 3-AP hypergraph of [N]</object>
+      <statement>LP optimum = 4N/7 for all N &gt;= 11</statement>
+      <author_year>Codex audit and Neon moment witness 2026</author_year>
+      <shape>finite rational duals plus block restriction</shape>
+      <source>seats/astra-full-sa.md; lab/astra_sa_blocks/certificates.json</source>
     </bound>
   </bounds>
 </erdos142atlas>
