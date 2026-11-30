@@ -37,6 +37,7 @@ The sibling dossiers produced by the other model seats, with the dedupe status o
 | Item | Sibling claim | Canonical status | Dedupe |
 |---|---|---|---|
 | **I₃(N) for N≤24** (partition function Z_N(1), exact) | `probe_spinglass_fourier_games.json` P2A | canonical lab now extends to N=32 via DFS | **merged** — canonical `entropy.json` matches Neon4 at N≤24 exactly (`neon4_match: true`) |
+| **I₃(N) extended to N=46/52** (`entropy_I3_1_46/52.jsonl`) | later Neon4 run | canonical DFS covers N≤32 | **triple-verified** — Neon4's extended table matches the canonical DFS on all 32 overlapping values, 0 mismatches |
 | **State-space identity** (implicit in their counts) | their I₃ table equals the codex automaton vertex counts | canonical now states and proves `|states(β₃(D))| = I₃(2D)`, verified D=1..16 by two implementations | **discovered by dedupe** — see below |
 | Sprague–Grundy nimbers of the 3-AP-free game, N≤21; maker–breaker; online greedy matches r₃ to N=136 | P2D | new lens (game theory) | **new** — add as portal/game finding |
 | Lee–Yang zeros of Z_N(z); spin-glass shattering (1-swap/2-swap), overlap-gap property at N=15,27 | P2A/P2B | new lens (statistical mechanics) | **new** |
@@ -60,9 +61,12 @@ The sibling dossiers produced by the other model seats, with the dedupe status o
 (⇒) A reachable window (the last 2D bits of a legal infinite word) contains no 3-AP of difference ≤ D: any 3-AP inside the window was completed when its largest element was appended, with the other two already present — contradicting legality. (Every 3-AP inside `[2D]` has difference ≤ D−1 < D, so it is inside the forbidden range.)
 (⇐) Any 3-AP-free subset of `[2D]` is reachable: build it left to right; when appending position n ≤ 2D, every new 3-AP ends at n and has difference ≤ (n−1)/2 < D, hence ≤ D; the prefix is 3-AP-free by induction, so the append is legal. ∎
 
-**Verification.** Two independent implementations agree for D=1..16:
+**Verification.** Three independent implementations agree:
 - automaton states (codex `finite_range.py`, verified 24/24): 4, 13, 40, 106, 278, 705, 1760, 4151, 9526, 20944, 45589, 96847, 204380, 425859, 880288, 1794256;
-- DFS counts of 3-AP-free subsets (canonical `lab/entropy_count.py`, matched against Neon4 for N≤24): identical at 2D = 2,4,…,32.
+- DFS counts of 3-AP-free subsets (canonical `lab/entropy_count.py`, matched against Neon4 for N≤24): identical at 2D = 2,4,…,32;
+- Neon4's partition-function table (N≤24, later extended to N=52 in `entropy_I3_1_46/52.jsonl`): identical on all 32 overlapping values with the canonical DFS, 0 mismatches.
+
+This is corecursive deduplication in action: three seats computed the same sequence under different descriptions, and the merge *discovered* the identity.
 
 **Consequence.** The state explosion of the D-flow **is** the entropy growth: `|states(D)| = I_3(2D) ≈ exp(Θ(r_3(2D)))` (Morris–Ortega–Rué). The computational cost of the finite-range certificates is therefore governed by the counting function — a precise bridge between the entropy results and the D-flow program (P1/P4).
 
