@@ -99,13 +99,15 @@ Duals: `python sa_r2_cert.py N...`, then `bash eshkol/check_grok_cert.sh N`.
 
 | N | SA rows | LP value (HiGHS) | active dual terms | certified upper bound (exact) | decimal | per site | < 1/2 | Eshkol | Neon verifier |
 |---:|---:|---:|---:|---|---:|---:|---|---|---|
-| 17 | 40256 | 8.2863237 | 500 | 2071583/250000 | 8.2863320 | 0.48743129 | yes | pass | pass |
+| 17 | 40256 | 8.2863237 | 500 | 2071583/250000 | 8.2863320 | 0.48743130 | yes | pass | pass |
 | 20 | 77520 | 9.5855649 | 670 | 95855759/10000000 | 9.5855759 | 0.47927880 | yes | pass | pass |
 | 21 | 94640 | 10.0402539 | 681 | 100402677/10000000 | 10.0402677 | 0.47810799 | yes | pass | pass |
 | 22 | 113960 | 10.4806264 | 693 | 13100797/1250000 | 10.4806376 | 0.47639262 | yes | pass | pass |
-| 23 | 136620 | 10.9452688 | 753 | 109452849/10000000 | 10.9452849 | 0.47588195 | yes | pass | pass |
+| 23 | 136620 | 10.9452688 | 753 | 109452849/10000000 | 10.9452849 | 0.47588196 | yes | pass | pass |
+| 24 | 161920 | 11.4089686 | 860 | 57044927/5000000 | 11.4089854 | 0.47537440 | yes | pass | pass |
+| 25 | 191200 | 11.8697137 | 950 | 118697327/10000000 | 11.8697327 | 0.47478931 | yes | pass | pass |
 
-Best per-site bound: N=23, **lim SA_R2(N)/N ≤ 109452849/(10000000·23) = 0.47588195**.
+Best per-site bound: N=25, **lim SA_R2(N)/N ≤ 118697327/250000000 < 0.47478931**. Decimals in this table are rounded upward, because they quote upper bounds; an earlier version rounded 0.4758819522 down to 0.47588195, which is the error Astra flagged as AGRD1.
 
 **Closing 22..26.** Astra's SA_BLOCKS uses U(1) ≤ 1, U(3) ≤ 2 and U(a+b) ≤ U(a)+U(b) (restriction to disjoint blocks). With the new 22- and 23-site certificates, exact rational arithmetic gives:
 - U(24) ≤ U(23)+U(1) = 119452849/10⁷ = 11.9452849 < 12
@@ -113,7 +115,7 @@ Best per-site bound: N=23, **lim SA_R2(N)/N ≤ 109452849/(10000000·23) = 0.475
 - U(26) ≤ U(23)+U(3) = 129452849/10⁷ = 12.9452849 < 13
 
 Together with U(22), U(23) < N/2 here and Astra's 17..21 and N ≥ 27, **U(N) < N/2 for every N ≥ 17**. The threshold is exactly 17, since U(16) ≥ r₃(16) = 8 (every 3-AP-free set is a feasible integral point; the LP value is 8.0000000). This settles the RV03/RV04 gap for the pure linear round-two relaxation only. It says nothing new about r₃ itself.
-Direct certificates for N = 24, 25, 26 did not finish in this round. They are not needed for the statement above and would only tighten those individual values.
+Direct certificates for N = 26 did not finish in this round. They are not needed for the statement above and would only tighten those individual values.
 
 **Consequences.**
 - Subadditivity of SA_R2 with Fekete gives lim SA_R2(N)/N ≤ U(n)/n for every certified n. That lowers RV03's limit bound of **0.4792844** to the best per-site entry above.
@@ -155,18 +157,20 @@ Top-index test: c_{r−1}² ≥ c_r·c_{r−2}. "ratio" = c_{r−1}²/(c_r·c_{r
 | 77 (new) | 22 | 1547301 | 13846 | 63 | yes | 1.9667 | PASS |
 | 78 (new) | 22 | 3606370 | 37832 | 188 | yes | 2.1110 | PASS |
 | 79 (new) | 22 | 8831534 | 112578 | 635 | yes | 2.2599 | PASS |
+| 80 (new) | 22 | 20544097 | 319372 | 2148 | yes | 2.3114 | PASS |
+| 82 (new) | 23 | 1878828 | 14856 | 10 | yes | 11.7467 | PASS |
 
-My C counter covers 58..79 and the Eshkol counter re-counts the rows listed in `results/eshkol_top_coeffs.out`.
+My C counter covers 58..82 and the Eshkol counter re-counts the rows listed in `results/eshkol_top_coeffs.out`.
 
 - The top-index failures occur only just after r₃ steps up: 58, 59 (r₃ = 19), 63..65 (r₃ = 20) and 74 (r₃ = 22).
-- There was no failure after the 71 step (r₃ = 21) or at 75..79.
+- There was no failure after the 71 step (r₃ = 21) or at 75..82.
 - N = 74 fails narrowly: ratio 0.9762, with a single maximum set.
 - Prior-art boundary: A051013 stops at N ≤ 80 and A262347 at N ≤ 140, so the c_r values are known. The c_{r−1} and c_{r−2} counts and the log-concavity verdicts are coefficient-level data the novelty checklist lists as not covered. Wider literature was not searched.
 
 ### 2.5 Saturation numbers s₃, s₄ (Neon, single implementation beyond Astra's s₄ ≤ 20)
 
 `python sat_milp.py k n1 n2`: HiGHS MILP with z-linearized saturation constraints, a different method from Neon's Rust search.
-- **s₃(n) for n = 1..47 and s₄(n) for n = 1..39** agree with Neon's values, every one solved to proven optimality.
+- **s₃(n) for n = 1..49 and s₄(n) for n = 1..39** agree with Neon's values, every one solved to proven optimality.
 - Larger n hit the time budget.
 - The Eshkol checker (`SAT_FILE=sat_witnesses.sexp check_saturation.esk`) accepts all 109 of Neon's witnesses as 3-AP-free (or 4-AP-free) and maximal, for s₃ n = 1..65 and s₄ n = 1..44. It rejects all 3 negative controls.
 

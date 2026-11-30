@@ -26,4 +26,6 @@ Certificate sha256 (as committed):
     9a305ed5dbff536c53a38e21fa5f89e5aa52ed67c2a675f0886e1141c7b591eb  sa_round2_cert_grok_N21.json
     256c2e99c5a54545e64b2d8a6bf63afc1cdaac9dbdd7a45c34256670d774e623  sa_round2_cert_grok_N22.json
     ac9415ad8090ea76145d9ec59e32071b24a856ed93ec8fb8ac282e606cc96693  sa_round2_cert_grok_N23.json
+    1b4525deaa7156c32aa624ae43b53ecdc9f290d19fb067c9d20881a8d809e6c7  sa_round2_cert_grok_N24.json
+    b8796ad8e0029c1bc2b2d5d5275f8e0b90f817a96efd202d1ce01e80fe2cf2b7  sa_round2_cert_grok_N25.json
 ```
