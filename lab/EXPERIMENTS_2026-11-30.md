@@ -47,7 +47,38 @@ This is a finite-size/ripple effect: it does not contradict the asymptotic const
 
 ## E5 — The D=27 attempt
 
-`beta_exact.exe 3 27` (Neon4 Rust) failed with *"memory allocation of 8,589,934,592 bytes failed"* under concurrent agent load. `D=27` needs ≥8 GB for a single array; the box was saturated. The exact `β_3(27)` remains open; the sandwich `2/7 ≤ β_3(27) ≤ 384/1321` stands.
+`beta_exact.exe 3 27` (Neon4 Rust) failed with *"memory allocation of 8,589,934,592 bytes failed"* under concurrent agent load; a second attempt failed identically. `D=27` needs ≥8 GB for a single array; the box was saturated. The exact `β_3(27)` remains open; the sandwich `2/7 ≤ β_3(27) ≤ 384/1321` stands.
+
+---
+
+## E6 — Entropy to N=60 (new exact values)
+
+Neon4's Rust `entropy_sat` was run here for N=53..60:
+
+| N | I₃(N) | log₂ I₃ / r₃ |
+|---:|---:|---:|
+| 53 | 1,736,651,155 | 1.8055 |
+| 54 | 2,353,123,228 | 1.7296 |
+| 55 | 3,183,508,708 | 1.7538 |
+| 56 | 4,297,261,802 | 1.7778 |
+| 57 | 5,786,237,222 | 1.8017 |
+| 58 | 7,797,127,824 | 1.7295 |
+| 59 | 10,479,056,060 | 1.7519 |
+| 60 | 14,052,658,778 | 1.7742 |
+
+The ratio still oscillates in `[1.73, 1.81]` with no trend to 1. **Log-concavity of the independence polynomial fails at N=58 and N=59** (index 18: `c₁₈² < c₁₇·c₁₉`); it holds for N≤56 and at N=60. Extremizer counts: 2 at N=58, 4 at N=59, 6 at N=60.
+
+---
+
+## E7 — Mixed-radix search (Google lead #3)
+
+Types `(4,2),(6,3),(8,4),(10,5)`, `d ≤ 12`, exact digit DP. Best `c` per decade: 1.749 (10³), 2.032 (10⁶), 2.193 (10⁹, **below** EHPS 2.219), 2.236 (10¹⁰, **above**), 2.328 (10¹²). No asymptotic improvement; the finite-size crossing repeats.
+
+---
+
+## E8 — r₃(212) MILP (inconclusive)
+
+HiGHS with all 3-AP constraints plus all window constraints (`N=212`), 600 s cap: dual bound 44, incumbent 37, gap ≈ 18.9 %. The MILP only re-derived the trivial upper bound `r₃(212) ≤ 44` and found a 37-set; it does not decide 43 vs 44. The exact value stays `{43, 44}`; a warm start from the known 43-witness plus Ergezer's witness-splitting/endpoint forcing is required.
 
 ---
 

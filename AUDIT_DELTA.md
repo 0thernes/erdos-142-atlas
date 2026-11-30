@@ -2,30 +2,14 @@
 
 | Metric | First audit (committed) | Second audit (now) | Delta |
 |---|---:|---:|---:|
-| Files | 960 | 981 | +21 |
-| MB | 48.79 | 51.83 | +3.04 |
-| Text lines | 273,846 | 282,307 | +8,461 |
-| Added paths | — | 188 | |
-| Removed paths | — | 167 | |
+| Files | 981 | 981 | +0 |
+| MB | 51.83 | 51.85 | +0.02 |
+| Text lines | 282,307 | 282,355 | +48 |
+| Added paths | — | 168 | |
+| Removed paths | — | 168 | |
 
 ## Added paths (first 80)
 
-- `google-ai-search/FINDINGS.tsv`
-- `lab/astra_audit/trace-replay.tsv`
-- `lab/mixed_radix_search.py`
-- `lab/out/entropy_53_56.err`
-- `lab/out/entropy_53_56.jsonl`
-- `lab/out/entropy_57_60.err`
-- `lab/out/entropy_57_60.jsonl`
-- `lab/out/mixed_radix.json`
-- `lab/out/mixed_radix.md`
-- `lab/out/r3_212_milp.log`
-- `lab/r3_212_milp.py`
-- `mcode-lab/probe/requirements.txt`
-- `neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md`
-- `neon4-dossier/lab/figures/neon4_wave4_transcript_audit_25.png`
-- `neon4-dossier/lab/plot_wave4_visuals.py`
-- `neon4-dossier/lean/Neon4Erdos142/TranscriptUnstudiedAudits.lean`
 - `reports/Erdős 142 Opus research dossier.md`
 - `research_notes/Erdős 142 Opus research dossier/00_user_playbook_standards.md`
 - `research_notes/Erdős 142 Opus research dossier/01_primary_sources_history.md`
@@ -90,6 +74,22 @@
 - `research_notes/Erdős 142 Opus research dossier/X_mcode_lab.md`
 - `research_notes/Erdős 142 Opus research dossier/X_neon_4_dossier.md`
 - `research_notes/Erdős 142 Opus research dossier/X_other_opus_dossier.md`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/AC_claims.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/AC_conflicts.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/AC_gaps.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/AC_nulls.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/BG_claims.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/BG_conflicts.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/BG_gaps.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/BG_nulls.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/CO_claims.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/CO_conflicts.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/CO_gaps.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/CO_nulls.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/DL_claims.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/DL_conflicts.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/DL_gaps.csv`
+- `research_notes/Erdős 142 Opus research dossier/reconciled/DL_nulls.csv`
 
 ## Removed paths
 
@@ -129,10 +129,10 @@
 - `research_notes/ErdÅ‘s 142 Opus research dossier/95_conflicts_register.md`
 - `research_notes/ErdÅ‘s 142 Opus research dossier/96_null_search_register.md`
 - `research_notes/ErdÅ‘s 142 Opus research dossier/97_synthesis_reasoning_modes.md`
+- `research_notes/ErdÅ‘s 142 Opus research dossier/99_qa_audit.md`
 - `research_notes/ErdÅ‘s 142 Opus research dossier/C1_computation_experiments.md`
 - `research_notes/ErdÅ‘s 142 Opus research dossier/C2_cross_model_audit.md`
 - `research_notes/ErdÅ‘s 142 Opus research dossier/V_analogues.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/V_beliefs-games.md`
 
 ## Folder deltas
 
@@ -146,17 +146,17 @@
 | `erdos142-codex-computation` | 6 | 6 | +0 |
 | `erdos142-opus-computation` | 309 | 309 | +0 |
 | `evals` | 1 | 1 | +0 |
-| `google-ai-search` | 7 | 8 | +1 |
+| `google-ai-search` | 8 | 8 | +0 |
 | `grok-dossier` | 45 | 45 | +0 |
-| `lab` | 102 | 112 | +10 |
+| `lab` | 112 | 112 | +0 |
 | `lean` | 5 | 5 | +0 |
-| `mcode-lab` | 43 | 44 | +1 |
-| `neon4-dossier` | 73 | 77 | +4 |
+| `mcode-lab` | 44 | 44 | +0 |
+| `neon4-dossier` | 77 | 77 | +0 |
 | `opus-dossier` | 60 | 60 | +0 |
 | `reports` | 1 | 1 | +0 |
-| `research_notes` | 166 | 167 | +1 |
+| `research_notes` | 167 | 167 | +0 |
 | `scripts` | 12 | 12 | +0 |
-| `seats` | 31 | 35 | +4 |
+| `seats` | 35 | 35 | +0 |
 | `white-paper` | 12 | 12 | +0 |
 
 ## Registry delta

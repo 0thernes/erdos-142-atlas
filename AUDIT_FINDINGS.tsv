@@ -1,6 +1,6 @@
 id	class	finding	evidence	next	status	label
 AU01	issue	121 generated artifacts (lab/out, *.err, *.log) are tracked; they can go stale against the generators	AUDIT_INVENTORY.csv flags=generated	add a regeneration check or ignore list	open	computer-assisted
-AU02	gap	293 files untracked in the working tree	git status --porcelain	commit or ignore deliberately	open	computer-assisted
+AU02	gap	281 files untracked in the working tree	git status --porcelain	commit or ignore deliberately	open	computer-assisted
 AU03	issue	62 duplicate-content groups; 2.95 MB of redundant copies	AUDIT_REVIEW.md duplicate section	keep one canonical copy; point the rest	open	computer-assisted
 AU04	concern	several dossiers duplicate the same source PDFs/texts (opus-dossier/sources vs research_notes)	duplicate groups	single source cache	open	computer-assisted
 AU06	blindspot	201 Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place	AUDIT_DOC_MAP.md	triage by dossier; keep the map current	open	computer-assisted

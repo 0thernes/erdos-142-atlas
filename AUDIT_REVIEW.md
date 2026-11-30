@@ -1,24 +1,24 @@
 # Audit review — every folder, every file
 
-Generated 2026-11-30. Files: **981**, bytes: **51.83 MB**, text lines: **282,307**, tracked: **688**, untracked: **293**.
+Generated 2026-11-30. Files: **981**, bytes: **51.85 MB**, text lines: **282,355**, tracked: **700**, untracked: **281**.
 
 ## Folder statistics
 
 | Folder | Files | MB | Text lines | TODO | sorry | Binary | Untracked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `neon4-dossier` | 77 | 16.01 | 23,705 | 309 | 29 | 22 | 6 |
+| `neon4-dossier` | 77 | 16.01 | 23,705 | 309 | 29 | 22 | 2 |
 | `research_notes` | 167 | 13.05 | 56,449 | 84 | 473 | 0 | 167 |
 | `erdos142-opus-computation` | 309 | 6.04 | 78,814 | 0 | 40 | 93 | 73 |
 | `opus-dossier` | 60 | 5.67 | 27,265 | 1 | 18 | 9 | 25 |
-| `white-paper` | 12 | 3.99 | 22,363 | 0 | 122 | 3 | 0 |
-| `(root)` | 66 | 2.48 | 13,992 | 15 | 47 | 12 | 0 |
-| `lab` | 112 | 1.65 | 34,867 | 3 | 15 | 22 | 13 |
+| `white-paper` | 12 | 4.00 | 22,345 | 0 | 122 | 3 | 0 |
+| `(root)` | 66 | 2.48 | 14,020 | 15 | 47 | 12 | 0 |
+| `lab` | 112 | 1.65 | 34,902 | 3 | 15 | 22 | 5 |
 | `seats` | 35 | 0.84 | 3,441 | 0 | 14 | 2 | 0 |
 | `grok-dossier` | 45 | 0.60 | 2,484 | 0 | 7 | 12 | 8 |
 | `mcode-lab` | 44 | 0.56 | 10,647 | 0 | 0 | 1 | 0 |
 | `scripts` | 12 | 0.29 | 2,829 | 32 | 19 | 2 | 0 |
 | `reports` | 1 | 0.27 | 1,239 | 2 | 10 | 0 | 1 |
-| `google-ai-search` | 8 | 0.20 | 997 | 0 | 1 | 0 | 0 |
+| `google-ai-search` | 8 | 0.20 | 1,000 | 0 | 1 | 0 | 0 |
 | `docs` | 14 | 0.11 | 1,327 | 0 | 0 | 1 | 0 |
 | `erdos142-codex-computation` | 6 | 0.04 | 1,370 | 0 | 0 | 0 | 0 |
 | `.github` | 5 | 0.01 | 266 | 0 | 0 | 0 | 0 |
@@ -32,15 +32,15 @@ Generated 2026-11-30. Files: **981**, bytes: **51.83 MB**, text lines: **282,307
 ```json
 {
   "findings": {
-    "rows": 387,
+    "rows": 389,
     "classes": {
       "bug": 14,
       "hole": 13,
       "issue": 59,
       "gap": 97,
-      "error": 76,
+      "error": 77,
       "conflict": 22,
-      "blindspot": 41,
+      "blindspot": 42,
       "concern": 37,
       "dilemma": 9,
       "problem": 19
@@ -52,12 +52,12 @@ Generated 2026-11-30. Files: **981**, bytes: **51.83 MB**, text lines: **282,307
       "conjecture": 5,
       "derived": 122,
       "unverified": 2,
-      "computer-assisted": 47,
+      "computer-assisted": 49,
       "paper-only": 1,
       "speculation": 7
     },
     "status": {
-      "open": 317,
+      "open": 319,
       "fixed": 31,
       "accepted": 29,
       "refuted": 9,
@@ -157,7 +157,7 @@ Total redundant bytes: **2.95 MB** in **62** groups.
 | ID | Class | Finding | Next |
 |---|---|---|---|
 | AU01 | issue | 121 generated artifacts (lab/out, *.err, *.log) are tracked; they can go stale against the generators | add a regeneration check or ignore list |
-| AU02 | gap | 293 files untracked in the working tree | commit or ignore deliberately |
+| AU02 | gap | 281 files untracked in the working tree | commit or ignore deliberately |
 | AU03 | issue | 62 duplicate-content groups; 2.95 MB of redundant copies | keep one canonical copy; point the rest |
 | AU04 | concern | several dossiers duplicate the same source PDFs/texts (opus-dossier/sources vs research_notes) | single source cache |
 | AU06 | blindspot | 201 Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place | triage by dossier; keep the map current |
