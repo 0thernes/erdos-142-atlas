@@ -123,3 +123,13 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
   - GR123: wording of GR61 and NE24
   - No other seat's row was edited.
 - **Coexists with** another lane's informational `scripts/novelty_check.py`, run in ci.yml.
+
+## 2026-11-30 PT: Grok round-7 items 1, 3–8 (k-ladder replay, decay theorems, r₃/r_m remark, Lasserre-2 replay, Lean CI, GR124–GR130)
+- **New paths, all mine:**
+  - `grok-dossier/beta_ladder/{K_LADDER.md, k_ladder.json, verify_k.py, strict_prefix_k.c, periodic_search_k.c}`
+  - `grok-dossier/{BETA_DECAY_GROK.md, beta_decay_grok.py, beta_decay_grok.json, R3_RJ_REMARK.md}`
+  - `grok-dossier/lasserre2/`, `grok-dossier/lean-ci/`
+  - `.github/workflows/grok-lean-mathlib.yml` (optional), `seats/grok-round7-report.md`
+- **Registers:** GR124–GR130 via `seats/grok-google-ai-findings.tsv` (regenerated FINDINGS.tsv). The novelty gate passes with 0 hits.
+- **Priority credited:** Astra (β₃ ladder, Lasserre-2 certificates); Neon c2e9592 (β₄ to 21, the 33/70 witness); lab/RATIO_NOTE.md and Opus FV142V.weakRatio_4096 (ratio remark).
+- **No other lane's file was edited.** The C13/C18 residuals are handed off in GR130.

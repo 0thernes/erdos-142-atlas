@@ -1,0 +1,10 @@
+n=8 order=37 L2=4.009389 L2/n=0.501174 >=1/2 (numerically)
+n=9 order=46 L2=5.000000 L2/n=0.555556 >=1/2 (numerically)
+n=10 order=56 L2=5.000000 L2/n=0.500000 >=1/2 (numerically)
+n=11 order=67 L2=5.999998 L2/n=0.545454 >=1/2 (numerically)
+n=12 order=79 L2=6.000000 L2/n=0.500000 >=1/2 (numerically)
+n=13 order=92 L2=7.000000 L2/n=0.538462 >=1/2 (numerically)
+n=14 order=106 L2=8.000000 L2/n=0.571429 >=1/2 (numerically)
+n=15 order=121 L2=7.999990 L2/n=0.533333 >=1/2 (numerically)
+n=16 order=137 L2=7.999999 L2/n=0.500000 >=1/2 (numerically)
+n=17 order=154 L2=7.999999 L2/n=0.470588 <1/2

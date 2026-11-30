@@ -1,0 +1,32 @@
+name: grok-lean-mathlib (optional)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["opus-dossier/lean/**", "erdos142-opus-computation/lean_drafts/**", "lab/sparse_formal/**",
+            "neon4-dossier/upstream-proposal/**", "grok-dossier/lean-ci/**"]
+jobs:
+  lean-mathlib:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: grok-dossier/lean-ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: grok-dossier/lean-ci/.lake
+          key: grok-lean-${{ hashFiles('grok-dossier/lean-ci/lake-manifest.json', 'grok-dossier/lean-ci/lean-toolchain') }}
+      - name: Fetch dependencies and the Mathlib cache
+        run: lake exe cache get
+      - name: Compile the Mathlib-dependent Lean files (unmodified copies)
+        run: ./run_all.sh ../.. | tee results.txt
+      - name: Check expected outcomes (tamper test must fail, all others compile)
+        run: ./expect.sh < results.txt
+      - name: Quarantined sorries (report only)
+        run: grep -h "declaration uses .sorry.\|sorryAx" work/*.log || true

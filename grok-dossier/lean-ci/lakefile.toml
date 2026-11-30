@@ -1,0 +1,7 @@
+name = "grok_lean_ci"
+defaultTargets = []
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "72c0a4648ab62d881b1d133312509813a348d6fd"
