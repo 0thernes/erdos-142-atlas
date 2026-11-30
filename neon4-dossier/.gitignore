@@ -1,0 +1,5 @@
+lean/.lake/
+rust/*.exe
+rust/*.pdb
+**/__pycache__/
+*.pyc

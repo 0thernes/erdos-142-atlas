@@ -1,5 +1,7 @@
 import Neon4Erdos142.Core
 import Neon4Erdos142.Saturation
+import Neon4Erdos142.Base4Saturation
+import Neon4Erdos142.SoSBarrier
 import Neon4Erdos142.FormalAudit
 import Neon4Erdos142.Reductions
 import Neon4Erdos142.ExactWitnesses

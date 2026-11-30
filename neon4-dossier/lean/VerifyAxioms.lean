@@ -23,3 +23,9 @@ import Neon4Erdos142
 #print axioms Neon4Erdos142.cantorCrystal14_valid
 #print axioms Neon4Erdos142.cantorCrystal14_blocks_all_27
 #print axioms Neon4Erdos142.carryFree_cantor_squared
+#print axioms Neon4Erdos142.base4SatAt_isMaximal
+#print axioms Neon4Erdos142.base4Bridge_isMaximal
+#print axioms Neon4Erdos142.opposite_erdos_142_pow4_exact
+#print axioms Neon4Erdos142.opposite_erdos_142_theta_sqrt_all_N
+#print axioms Neon4Erdos142.sos2_moment_matrix_psd
+#print axioms Neon4Erdos142.sos2_sa2_blindness_barrier

@@ -13,8 +13,10 @@ Independent, corecursively deduplicated mathematical, computational, and zero-Ma
 - **[`NEON4_MASTER_DOSSIER.md`](NEON4_MASTER_DOSSIER.md)** — Full 7-portal conceptual-blockbusting treatise, corecursive deduplication table (vs Codex/Astra 6.2, Claude Opus 5.5, MiniMax/OpenCode), 6-tier definability hierarchy, 10-domain indirect portal tunnel atlas, and exact derivations.
 - **[`AUDIT_LEDGER_R7.md`](AUDIT_LEDGER_R7.md)** — Complete 41-finding forensic audit classified across all 10 R7 classes (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`), auditing `FormalConjectures/142.lean`, `openai/math`, 2026 preprints, `0thernes/unsolved-mathematics`, sibling dossiers, and Neon 4's own caught-and-fixed defects.
 - **[`CLAIMS.md`](CLAIMS.md)** — Playbook v1.3 / `B04` epistemic claims ledger (Classes `A`–`F`, falsification criteria `B42`, verbatim `#print axioms` output).
-- **`lean/`** — Zero-Mathlib Lean 4.35.0 formalization library (`Neon4Erdos142`: `Core.lean`, `Saturation.lean`, `FormalAudit.lean`, `Reductions.lean`, `ExactWitnesses.lean`, `VerifyAxioms.lean`, `NegativeTamperTest.lean`).
-- **`lab/`** — Independent exact computational probes (`probe_opposite_duals.py`, `probe_spinglass_fourier_games.py`, `probe_behrend_horizon.py`), independent $2^N$ differential + negative verifier (`verify_all_probes.py`), JSON certificates (`lab/results/`), and visually audited figures (`lab/figures/`).
+- **`lean/`** — Zero-Mathlib Lean 4.35.0 formalization library (`Neon4Erdos142`, 23 audited theorems, `leanchecker` verified): `Core.lean`, `Saturation.lean`, `Base4Saturation.lean` (all-$N$ $\Theta(\sqrt{N})$ Opposite Erdős #142 proof), `SoSBarrier.lean` (zero-`Classical.choice` $\mathrm{SoS}_2 \ge N/2$ blindness proof), `FormalAudit.lean`, `Reductions.lean`, `ExactWitnesses.lean`, `VerifyAxioms.lean`, `NegativeTamperTest.lean`.
+- **`rust/`** — Zero-`unsafe` Rust 1.94.1 exact engines: `beta_exact.rs` (hybrid Howard + zero-float `i64` backward Bellman-Ford; solves $\beta_3(19..26)=8/27$, $\beta_4(7..10)=6/11$, $\beta_5(6)=11/17$, $\beta_6(1..4)$), `verify_beta_independent.rs` (opposite-bit-order HashMap-BFS forward Bellman-Ford independent verifier + `--expect-fail` tamper suite), `entropy_sat.rs` (`u128` bit-reversal exact $I_3(1..52)$ and $s_3(1..65)$).
+- **`lab/`** — Independent exact computational probes (`probe_opposite_duals.py`, `probe_spinglass_fourier_games.py`, `probe_behrend_horizon.py`, `probe_wave2_flows.py`), independent $2^N$ differential + negative verifier (`verify_all_probes.py`), JSON/JSONL certificates (`lab/results/`), and visually audited figures (`lab/figures/`).
+- **`upstream-proposal/`** — Ready-to-apply proposal package for `google-deepmind/formal-conjectures` (`UPSTREAM_ISSUE_PROPOSAL.md`, `FormalConjectures142Patch.lean`).
 
 ---
 
@@ -56,6 +58,7 @@ lake env lean NegativeTamperTest.lean
 
 1. **[`neon4_opposite_and_spinglass.png`](lab/figures/neon4_opposite_and_spinglass.png)** — (A) Opposite saturation $s_3(N)$ vs Lean lower bound vs cyclic sawtooth; (B) Spin-glass crystal/glass breathing, 2-swap shattering & Overlap Gap Property; (C) Spatial inversion duality at $N=36$; (D) Pre-asymptotic Fourier & additive-energy inversion paradox.
 2. **[`neon4_leeyang_games_horizon.png`](lab/figures/neon4_leeyang_games_horizon.png)** — (A) Complex Lee-Yang zeros of $Z_N(z)$; (B) Impartial 3-AP-free Sprague-Grundy Nimbers $\mathcal{G}_3(1..21)$ & the $N=17$ illusion shatter; (C) Exact integer Behrend Horizon ($N = 27^{11} \approx 5.56 \times 10^{15}$); (D) Non-monotonic certified dual LP hierarchy at $N=40$.
+3. **[`neon4_wave2_beta19_entropy_sat.png`](lab/figures/neon4_wave2_beta19_entropy_sat.png)** — (A) Dual-certified extended $\beta_3(1..26)$ (`8/27` at `D=19..26`), $\beta_4(1..10)$, $\beta_5(1..6)$, $\beta_6(1..4)$; (B) Exact entropy ratio $\log_2 I_3(N)/r_3(N)$ for $N=1..52$ (`0/52` log-concavity failures); (C) Exact monotone $s_3(1..65)$ & Lean $\Theta(\sqrt{N})$ sandwich with exact $4^t$ hits; (D) Polytope/SDP blindness hierarchy ($\mathrm{SA}_2 \equiv 2N/3$, $\mathrm{SoS}_2 \ge N/2$ vs $r_3(N)$).
 
 ---
 

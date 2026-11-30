@@ -1,0 +1,29 @@
+[WORD PASS] k=3 D=14 density=6/19 len=19 first_step=19
+[CERT PASS] k=3 D=14 p/q=6/19 V=425859 E=613446 fwd_iters=80 prefix_excess=68 t=0.213s
+[WORD PASS] k=3 D=15 density=6/19 len=19 first_step=19
+[CERT PASS] k=3 D=15 p/q=6/19 V=880288 E=1258349 fwd_iters=80 prefix_excess=68 t=0.733s
+[WORD PASS] k=3 D=16 density=6/19 len=19 first_step=19
+[CERT PASS] k=3 D=16 p/q=6/19 V=1794256 E=2545965 fwd_iters=80 prefix_excess=68 t=1.619s
+[WORD PASS] k=3 D=17 density=6/19 len=19 first_step=19
+[CERT PASS] k=3 D=17 p/q=6/19 V=3623774 E=5123746 fwd_iters=64 prefix_excess=68 t=2.973s
+[WORD PASS] k=3 D=18 density=6/19 len=19 first_step=19
+[CERT PASS] k=3 D=18 p/q=6/19 V=7207773 E=10159163 fwd_iters=51 prefix_excess=68 t=4.182s
+[WORD PASS] k=3 D=19 density=8/27 len=27 first_step=27
+[CERT PASS] k=3 D=19 p/q=8/27 V=14273328 E=19925242 fwd_iters=136 prefix_excess=104 t=20.807s
+[WORD PASS] k=4 D=7 density=6/11 len=11 first_step=11
+[CERT PASS] k=4 D=7 p/q=6/11 V=386543 E=670989 fwd_iters=32 prefix_excess=28 t=0.079s
+[WORD PASS] k=4 D=8 density=6/11 len=11 first_step=11
+[CERT PASS] k=4 D=8 p/q=6/11 V=2021678 E=3462265 fwd_iters=26 prefix_excess=28 t=0.624s
+[WORD PASS] k=5 D=6 density=11/17 len=34 first_step=7
+[CERT PASS] k=5 D=6 p/q=11/17 V=7316300 E=13606518 fwd_iters=78 prefix_excess=63 t=4.956s
+[WORD PASS] k=6 D=1 density=5/6 len=6 first_step=2
+[CERT PASS] k=6 D=1 p/q=5/6 V=32 E=63 fwd_iters=6 prefix_excess=5 t=0.000s
+[WORD PASS] k=6 D=2 density=4/5 len=5 first_step=5
+[CERT PASS] k=6 D=2 p/q=4/5 V=976 E=1912 fwd_iters=18 prefix_excess=6 t=0.000s
+[WORD PASS] k=6 D=3 density=4/5 len=5 first_step=5
+[CERT PASS] k=6 D=3 p/q=4/5 V=28821 E=56163 fwd_iters=23 prefix_excess=6 t=0.003s
+[WORD PASS] k=6 D=4 density=4/5 len=5 first_step=5
+[CERT PASS] k=6 D=4 p/q=4/5 V=823579 E=1600662 fwd_iters=28 prefix_excess=6 t=0.139s
+[NEGATIVE TEST PASS] k=3 D=19 p/q=29/98 correctly rejected: DID NOT CONVERGE in 300 iters (possible positive cycle > 29/98) (t=24.786s)
+[NEGATIVE TEST PASS] k=4 D=7 p/q=1/2 correctly rejected: DID NOT CONVERGE in 300 iters (possible positive cycle > 1/2) (t=0.361s)
+[NEGATIVE TEST PASS] k=5 D=6 p/q=10/16 correctly rejected: DID NOT CONVERGE in 300 iters (possible positive cycle > 10/16) (t=11.510s)

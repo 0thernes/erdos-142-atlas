@@ -1,0 +1,157 @@
+"""Regression tests for the corecursive claim-graph deduplication engine (lab/dedupe.py)."""
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from lab.dedupe import (
+    Claim,
+    check_idempotence,
+    run_54_202_demo,
+    run_dedupe_pipeline,
+)
+
+
+class CorecursiveDedupeTests(unittest.TestCase):
+    def test_duplicate_merge_and_6key_separation(self) -> None:
+        c1 = Claim(
+            id="C1", seat="Astra", zone="Everything", cls="gap",
+            statement="r(3, N) <= N exp(-c (log N)^{1/6})",
+            proof_status="verified", evidence=["src:S1"],
+            host_group="Z", length_regime="k=3", forbidden_steps="all",
+            normalization="natural", error_guarantee="exponent", witness_dep="Raghavan",
+        )
+        c2 = Claim(
+            id="C2", seat="Neon", zone="Everything", cls="gap",
+            statement="r_3(N) <= N exp(-c (log N)^{1/6})",
+            proof_status="verified", evidence=["src:S2"],
+            host_group="Z", length_regime="k=3", forbidden_steps="all",
+            normalization="natural", error_guarantee="exponent", witness_dep="Raghavan",
+        )
+        # Same text, DIFFERENT host group -> MUST NOT MERGE!
+        c3 = Claim(
+            id="C3", seat="Neon", zone="Opposite", cls="gap",
+            statement="r_3(N) <= N exp(-c (log N)^{1/6})",
+            proof_status="verified", evidence=["src:S3"],
+            host_group="Z/NZ", length_regime="k=3", forbidden_steps="all",
+            normalization="natural", error_guarantee="exponent", witness_dep="Raghavan",
+        )
+        res = run_dedupe_pipeline([c1, c2, c3])
+        self.assertEqual(res["counts"]["merged_claims"], 2)
+        self.assertEqual(res["counts"]["duplicates_merged"], 1)
+        kept_ids = {c["id"] for c in res["claims"]}
+        self.assertEqual(kept_ids, {"C1", "C3"})
+        c1_out = [c for c in res["claims"] if c["id"] == "C1"][0]
+        self.assertEqual(c1_out["merged_from"], ["C2"])
+        self.assertEqual(c1_out["evidence"], ["src:S1", "src:S2"])
+
+    def test_subsumption_strength_lattice(self) -> None:
+        c_rel = Claim(
+            id="S_REL", seat="Neon", zone="Everything", cls="gap",
+            statement="relative asymptotic r_3(N) ~ f(N)",
+            proof_status="conjecture", evidence=["src:E1"],
+            error_guarantee="relative", witness_dep="w1",
+        )
+        c_exp = Claim(
+            id="S_EXP", seat="Neon", zone="Everything", cls="gap",
+            statement="exponent limit exists",
+            proof_status="conjecture", evidence=["src:E1"],
+            error_guarantee="exponent", witness_dep="w2",
+        )
+        res = run_dedupe_pipeline([c_rel, c_exp])
+        self.assertEqual(res["counts"]["merged_claims"], 2)  # weaker kept!
+        subs = {(e["stronger"], e["weaker"]) for e in res["subsumptions"]}
+        self.assertIn(("S_REL", "S_EXP"), subs)
+
+    def test_conflict_retention(self) -> None:
+        a = Claim(
+            id="A1", seat="Fable", zone="Uncanny Valley", cls="error",
+            statement="Salem-Spencer limsup is 1.2915",
+            proof_status="verified", evidence=["E6"], contradicts=["N1"], witness_dep="wA",
+        )
+        b = Claim(
+            id="N1", seat="Neon", zone="Uncanny Valley", cls="error",
+            statement="Salem-Spencer limsup is 1.5486",
+            proof_status="verified", evidence=["probe"], contradicts=["A1"], witness_dep="wN",
+        )
+        res = run_dedupe_pipeline([a, b])
+        self.assertEqual(res["counts"]["merged_claims"], 2)
+        self.assertEqual(res["counts"]["conflicts_retained"], 1)
+        self.assertEqual(res["fixed_point"]["lattice_counts"]["conflict"], 2)
+
+    def test_cycle_taxonomy_and_trivial_fill_gauge(self) -> None:
+        claims = [
+            # Definitional self-loop
+            Claim(id="D1", seat="GLM", zone="Meta", cls="issue", statement="r_k def",
+                  proof_status="verified", evidence=[], supports=["D1"], cycle_hint="definitional", witness_dep="d1"),
+            # Corecursive unguarded trivial fill (answer <-> r)
+            Claim(id="G1", seat="GLM", zone="Meta", cls="hole", statement="answer := sorry",
+                  proof_status="verified", evidence=["142.lean"], supports=["G2"],
+                  cycle_hint="corecursive", formula_class_guarded=False, witness_dep="g1"),
+            Claim(id="G2", seat="GLM", zone="Meta", cls="hole", statement="r ~ answer",
+                  proof_status="verified", evidence=["142.lean"], supports=["G1"],
+                  cycle_hint="corecursive", formula_class_guarded=False, witness_dep="g2"),
+            # Vicious cycle (zero external evidence)
+            Claim(id="V1", seat="GLM", zone="Psycho", cls="error", statement="A assumes B",
+                  proof_status="unverified", evidence=[], supports=["V2"], witness_dep="v1"),
+            Claim(id="V2", seat="GLM", zone="Psycho", cls="error", statement="B assumes A",
+                  proof_status="unverified", evidence=[], supports=["V1"], witness_dep="v2"),
+            # Benign cycle (externally grounded)
+            Claim(id="B1", seat="Neon", zone="Distorted", cls="gap", statement="Flow A",
+                  proof_status="verified", evidence=["certA"], supports=["B2"], witness_dep="b1"),
+            Claim(id="B2", seat="Neon", zone="Distorted", cls="gap", statement="Flow B",
+                  proof_status="verified", evidence=["certB"], supports=["B1"], witness_dep="b2"),
+        ]
+        res = run_dedupe_pipeline(claims)
+        by_type = {c["cycle_type"]: c for c in res["cycles"]}
+        self.assertIn("definitional", by_type)
+        self.assertIn("corecursive", by_type)
+        self.assertIn("vicious", by_type)
+        self.assertIn("benign", by_type)
+        self.assertTrue(by_type["corecursive"]["trivial_fill_alert"])
+        # Vicious & unguarded trivial-fill nodes must be excluded (`out`) from fixed point!
+        out_ids = set(res["fixed_point"]["out_ids"])
+        self.assertTrue({"G1", "G2", "V1", "V2"}.issubset(out_ids))
+        in_ids = set(res["fixed_point"]["in_ids"])
+        self.assertTrue({"D1", "B1", "B2"}.issubset(in_ids))
+
+    def test_idempotence(self) -> None:
+        claims = [
+            Claim(id="X1", seat="Neon", zone="Opposite", cls="gap", statement="s_3(4^t) <= 2^t",
+                  proof_status="proof-checked", evidence=["Base4Saturation.lean"], witness_dep="x1"),
+            Claim(id="X2", seat="Neon", zone="Opposite", cls="gap", statement="s_3(4^t) <= 2^t",
+                  proof_status="proof-checked", evidence=["Base4Saturation.lean"], witness_dep="x1"),
+        ]
+        ok, _, _ = check_idempotence(claims)
+        self.assertTrue(ok)
+
+    def test_54_202_lattice_merge(self) -> None:
+        demo = run_54_202_demo(ROOT / "erdos142-codex-computation" / "constraint_cores.json")
+        self.assertEqual(demo["naive_value_merge_minimal_count"], 1)
+        self.assertEqual(demo["corecursive_6key_minimal_count"], 13)
+        self.assertEqual(demo["corecursive_6key_maximal_count"], 19)
+        self.assertEqual(len(demo["dilate_dual_links"]), 2)
+
+    def test_live_outputs_exist_and_pass_audits(self) -> None:
+        p = ROOT / "lab" / "out" / "dedupe.json"
+        if not p.exists():
+            self.skipTest("run python lab/dedupe.py first")
+        data = json.loads(p.read_text(encoding="utf-8"))
+        self.assertTrue(data["meta"]["idempotent"])
+        self.assertEqual(data["state_identity_V_eq_I3_2D_D1_19"]["verified_count"], 19)
+        self.assertEqual(data["state_identity_V_eq_I3_2D_D1_19"]["max_V_equals_I3_38"], 14273328)
+        self.assertEqual(data["state_identity_V_eq_I3_2D_D1_19"]["predicted_V_D26_equals_I3_52"], 1278115032)
+        # Confirm real schema violations & B028 error were automatically caught
+        bz_ids = {r["id"] for r in data["schema_violations_bound_zoo"]}
+        self.assertIn("B028", bz_ids)
+        self.assertGreater(len(data["schema_violations_claims"]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
