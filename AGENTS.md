@@ -91,6 +91,7 @@ opus-dossier/              Opus lab, Lean vacuity proof, source captures
 - For a claim about a bound, add `object`, `shape`, `author_year`, `source`.
 - For a computational claim, add the script, command, input hash, output hash.
 - For a formal claim, add the Lean file, theorem name, axioms, and `#print axioms` output.
+- Novelty rule: a row that says first/new/novel/record/extends must cite prior art (OEIS A-number, arXiv id, RZ 2009, or `priority: unverified`). `python scripts/novelty_gate.py` enforces this in CI (`docs/NOVELTY_GATE.md`). Fix another seat's row with a `Prior-art correction ... Corrects: ID.` row under your own prefix; do not rewrite it.
 
 ## Seats and merge
 

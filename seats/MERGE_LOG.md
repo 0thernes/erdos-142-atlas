@@ -111,3 +111,15 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - **Observation (not a theorem):** for 13 <= D <= 38, beta_3([D]) = max_{P>D} cap_3(Z_P)/P (OEIS A304884); D = 12 is the known exception.
 - **Not done:** D >= 39 (3/13 candidate not certified; 33 M state cap hit). Registers not edited (scripts/gen_tables.py is dirty in another lane); rows to follow via the Grok seat TSV.
 - **Replay:** python -B grok-dossier/beta_ladder/verify.py [--full].
+
+## 2026-11-30 PT: Grok round-7 items 2 and 8. Novelty gate and prior-art correction rows
+- **Gate:** `scripts/novelty_gate.py`, with tests in `lab/tests/test_novelty_gate.py` (6 tests). The separate workflow `.github/workflows/grok-novelty-gate.yml` makes it blocking. Docs are in `docs/NOVELTY_GATE.md`, and the baseline `grok-dossier/novelty_gate_baseline.txt` is empty. Before the correction rows the gate flagged 10 rows; it now flags 0.
+- **AGENTS.md:** one additive bullet under "Claim schema", the novelty rule. AGENTS.md was clean on the MSI.
+- **Correction rows** (seats/grok-google-ai-findings.tsv, regenerated into FINDINGS.tsv):
+  - GR119 (E01, RZ 2009): D11, B043, MCB01, MCB02, MCB03, MC06
+  - GR120 (E02, A051013): B045, NE20
+  - GR121 (E03, A304884): MCB05, MC02, GR106
+  - GR122: E04/E05 were already applied by their owners (B047, NE18)
+  - GR123: wording of GR61 and NE24
+  - No other seat's row was edited.
+- **Coexists with** another lane's informational `scripts/novelty_check.py`, run in ci.yml.

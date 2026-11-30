@@ -1,0 +1,18 @@
+name: grok-novelty-gate
+on: [push, pull_request]
+jobs:
+  novelty-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate registers
+        run: python scripts/gen_tables.py
+      - name: Novelty gate (fails on new uncited novelty claims)
+        run: python scripts/novelty_gate.py
+      - name: Novelty gate, strict (report only)
+        run: python scripts/novelty_gate.py --strict || true
+      - name: Grok beta ladder replay
+        run: python -B grok-dossier/beta_ladder/verify.py
