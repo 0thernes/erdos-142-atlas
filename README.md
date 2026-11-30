@@ -24,6 +24,8 @@ Neon’s `8/27` plateau ends at step 27. The critical graph has 81 periodic maxi
 
 The audit also determined the exact optimum of the full first Sherali–Adams relaxation for triples. It is `4N/7` for every `N≥11`, with exact rational certificates for the small blocks. Szemerédi’s theorem gives a limiting density of zero for the underlying integer problem. [Relaxation theorem](seats/astra-full-sa.md) · [Certificates](lab/astra_sa_blocks/check.py)
 
+When the same first lift also requires a positive semidefinite moment matrix, its limiting optimum density is exactly one half. A sum over overlapping windows gives the upper bound, and Dash furnished the half-density construction in 2001. [Window proof and boundary cases](seats/astra-psd-windows.md)
+
 The prior dossier said the three-term frontier was `1/9`. It is not. Raghavan's May 2026 theorem gives `r_3(N) ≤ N exp(−c (log N / log log N)^{1/6})`, so the unconditional window for the defect exponent is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the forbidden-difference cutoff `D` — that the prior dossier did not have. Erdős asks for a formula at each fixed `k`. The three parameters are research lenses. Exchanging `N` and `k` in the ordinary density already gives unequal iterated limits, 0 and 1. [Diagonal-limit proof](seats/astra-diagonal-limits.md) · [File audit](lab/astra_audit/README.md) · [Research errata](seats/astra-claim-review.md) · [Audit white paper](seats/astra-audit-white-paper/white-paper.pdf)
 
 ---

@@ -4,6 +4,8 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Adding a positive semidefinite moment constraint to the first lift gives limiting optimum density exactly 1/2. The window proof gives a finite upper bound and credits Dash's earlier construction.
+
 - Determined the full first-round Sherali–Adams optimum for the interval triple-AP hypergraph at every length. The value is 4N/7 for N≥11, with an exact exception at N=10. Fifteen finite primal/dual certificates use rational arithmetic. The notes credit earlier numerical results, the uniform moment witness and the source of the relaxation.
 - Rebuilt the ten-format atlas with full register-field exports and checks for mathematical symbols, citation targets and reproducibility.
 

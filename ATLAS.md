@@ -30,6 +30,8 @@ Burer and Vandenbussche studied the same first lift in 2006. Their Table 2 repor
 
 On the interval hypergraph whose edges are nonconstant three-term progressions, the full first-round Sherali–Adams upper relaxation has optimum exactly `4N/7` for every `N≥11`. The first ten lengths include exceptions, and at `N=10` the exact optimum is `166/29`. Neon supplied the uniform feasible moments and finite numerical observations. Exact rational primal and dual certificates plus partition into blocks establish the eventual equality. Thus this relaxation has a positive limiting density even though the integer optimum has density tending to zero. [Proof and sources](seats/astra-full-sa.md) · [Independent exact checker](lab/astra_sa_blocks/check.py)
 
+When the same first lift also requires a positive semidefinite moment matrix, its limiting optimum density is exactly one half. A sum over overlapping windows gives the upper bound, and Dash furnished the half-density construction in 2001. [Window proof and boundary cases](seats/astra-psd-windows.md)
+
 ### 1.1 Four targets, not one
 
 Write `G_k(N) = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. For fixed `k≥3`, `r_k(N) ≤ N` gives `G_k(N) ≥ 0`, and Szemerédi’s theorem `r_k(N)/N → 0` gives `G_k(N) → ∞`; the constructions give `G_k(N) = o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N → 0` simultaneously.

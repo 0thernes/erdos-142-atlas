@@ -590,6 +590,8 @@ add("AAR8", "error", "Distorted", "The original research figures clipped six par
 add("ASA1", "problem", "Opposite", "The full first-round Sherali-Adams optimum for the interval triple-AP hypergraph equals 4N/7 for every N>=11. At N=10 it is 166/29, so the threshold is sharp.", "seats/astra-full-sa.md; lab/astra_sa_blocks/check.py; Neon wave-3 full-SA model", "the true integer optimum and higher relaxations remain distinct targets", "accepted", "computer-assisted")
 add("ASA2", "blindspot", "Weird", "At N=11,12,13 no fractional exact vertex-cover by nonnegative sums of the five-row seven-site tiles exists. Every tile has nonnegative price but the total vertex price is negative.", "lab/astra_sa_blocks/tile_obstruction.py", "use general SA inequalities for the base-block certificates", "accepted", "computer-assisted")
 
+add("APS1", "problem", "Opposite", "Adding positive semidefiniteness to the full first lift changes the limiting optimum density to 1/2. For every N,L>=1 the window upper bound is (N+L-1)(L+1)/(2L), and Dash gave the half-density witness.", "seats/astra-psd-windows.md; Dash 2001 chapter 6 equation (6.5)", "the finite nonuniform PSD optimum remains unknown in general", "accepted", "derived")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

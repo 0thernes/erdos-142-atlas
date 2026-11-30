@@ -34,16 +34,23 @@ sections:
     \ of limits](../seats/astra-diagonal-limits.md) The D-flow is a **local shadow**, not a rescaled copy: at `D = 12` the\
     \ `56/177` extremizer contains a step-13 triple, while the best AP-free density at any period `p >= 13` is `6/19`; the\
     \ margin `2/3363` is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even\
-    \ though the sandwich locks the values up to `k/(k-1)`.\n\nThe paper also records: the local-maximum game (committing\
-    \ to a locally optimal half can permanently exclude the global optimum; 9 of 50 cases), the entropy bridge (`log_2 I_k(N)\
-    \ = Theta(r_k(N))`; a Pollard–Codex manuscript claims sharpness on a set of logarithmic density one), the saturation dual,\
-    \ the naive-LP no-go, the elementary-properties countermodel, the vacuous-formal-statement theorem, and a kernel-checked\
-    \ `3 <= k`-aware patch (`lean/Erdos142Patched.lean`) with an axiom audit. The appendices and companion register files\
-    \ preserve bounds, findings, research lenses, portals, and programs. Nothing here is a solution; the atlas is the map\
-    \ of the answer's absence.\n\n\n## Contents\n\n- Part I — The atlas (sections 0–16)\n- Appendix A — Hypotheses\n- Appendix\
-    \ B — Programs\n- Appendix C — Cross-model register and the state-space identity\n- Appendix D — Formalisation audit and\
-    \ the P10 Lean artifact\n- Appendix E — Myths and corrections\n- Appendix F — Corecursive deduplication\n- Appendix G\
-    \ — The self-model\n- Appendix H — Source spine\n\n\n## Part I — The atlas\n\n### Atlas v2: three renormalisation flows,\
+    \ though the sandwich locks the values up to `k/(k-1)`.\n\nFor the interval problem with three-term progressions, the\
+    \ full first Sherali–Adams lift has optimum `4N/7` for every `N >= 11`. Requiring its augmented moment matrix to be positive\
+    \ semidefinite gives a relaxation with optimum `W(N)` and limiting density `lim W(N)/N = 1/2`. Dash gave the feasible\
+    \ value `N/2` in 2001. The present window argument proves `W(N) <= (N+L-1)(L+1)/(2L)` for all positive integers `N,L`.\
+    \ Taking `L` near the square root of `N` yields `W(N) <= N/2 + O(sqrt(N))`. A separate constant-moment construction gives\
+    \ `W(N) >= (N+1)/2` for `N >= 7`. The exact finite optimum over nonuniform moments remains open in general. [Exact linear-lift\
+    \ certificates](../lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87)\
+    \ · [Window proof and finite witness](../seats/astra-psd-windows.md)\n\nThe paper also records: the local-maximum game\
+    \ (committing to a locally optimal half can permanently exclude the global optimum; 9 of 50 cases), the entropy bridge\
+    \ (`log_2 I_k(N) = Theta(r_k(N))`; a Pollard–Codex manuscript claims sharpness on a set of logarithmic density one), the\
+    \ saturation dual, the naive-LP no-go, the elementary-properties countermodel, the vacuous-formal-statement theorem, and\
+    \ a kernel-checked `3 <= k`-aware patch (`lean/Erdos142Patched.lean`) with an axiom audit. The appendices and companion\
+    \ register files preserve bounds, findings, research lenses, portals, and programs. Nothing here is a solution; the atlas\
+    \ is the map of the answer's absence.\n\n\n## Contents\n\n- Part I — The atlas (sections 0–16)\n- Appendix A — Hypotheses\n\
+    - Appendix B — Programs\n- Appendix C — Cross-model register and the state-space identity\n- Appendix D — Formalisation\
+    \ audit and the P10 Lean artifact\n- Appendix E — Myths and corrections\n- Appendix F — Corecursive deduplication\n- Appendix\
+    \ G — The self-model\n- Appendix H — Source spine\n\n\n## Part I — The atlas\n\n### Atlas v2: three renormalisation flows,\
     \ the defect exponent, and the 2026 correction\n\n**Owner:** Alex Donahue (0thernes) · **Agent:** OpenCode Go — GLM 5.3\
     \ Abliterated Max\n**Date:** 2026-11-29 · **Status:** working dossier, post-correction · **Prior work:** `ERDOS_142.md`,\
     \ `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT\
@@ -85,33 +92,36 @@ sections:
     \ the uniform feasible moments and finite numerical observations. Exact rational primal and dual certificates plus partition\
     \ into blocks establish the eventual equality. Thus this relaxation has a positive limiting density even though the integer\
     \ optimum has density tending to zero. [Proof and sources](../seats/astra-full-sa.md) · [Independent exact checker](../lab/astra_sa_blocks/check.py)\n\
-    \n### 1.1 Four targets, not one\n\nWrite `G_k(N) = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. For fixed `k≥3`, `r_k(N)\
-    \ ≤ N` gives `G_k(N) ≥ 0`, and Szemerédi’s theorem `r_k(N)/N → 0` gives `G_k(N) → ∞`; the constructions give `G_k(N) =\
-    \ o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N → 0` simultaneously.\n\n| Target | Statement | What it fixes |\n\
-    |---|---|---|\n| T-exponent | `log G_k(N)/log log N → θ_k` | the power of log N in the deficit |\n| T-constant | `G_k(N)/(log\
-    \ N)^{θ_k} → c_k` | the leading constant |\n| T-multiplicative | `G_k(N) = c_k(log N)^{θ_k} + O(1)` | bounded multiplicative\
-    \ error against that specified expression |\n| T-relative | `r_k(N) = (1+o(1))F_k(N)` | the #142 requirement |\n\nThe\
-    \ differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exponent and leading constant but divides the\
-    \ predicted size by an unbounded factor. Adding a constant to the deficit changes the ratio by a fixed factor. A proof\
-    \ that reaches T-exponent has not reached #142.\n\n### 1.2 The unconditional window (k=3)\n\n- **Lower bound on the deficit\
-    \ (upper bound on r):** Raghavan, Theorem 1.4: `G_3(N) ≥ c (log N/log log N)^{1/6}`. Hence `log G_3/log log N ≥ 1/6 −\
-    \ o(1)`.\n- **Upper bound on the deficit (lower bound on r):** EHPS/Behrend: `G_3(N) ≤ C (log N)^{1/2}`. Hence `log G_3/log\
-    \ log N ≤ 1/2 + o(1)`.\n- **Therefore:** `1/6 ≤ liminf log G_3/log log N ≤ limsup log G_3/log log N ≤ 1/2`.\n- The interval\
-    \ is genuine: even the exponent limit is open. The 1/9 figure was the exponent in `exp(−c(log N)^{1/9})`; Raghavan's `(log\
-    \ N/log log N)^{1/6}` has exponent 1/6 (the log log factor is lower order). The prior dossier's 1/9 is a dated snapshot.\n\
-    \n### 1.3 The k≥4 window\n\n- k=4: upper `N/(log N)^c` (Green–Tao 2017), lower at least the k=3 construction. The exponent\
-    \ window is wide.\n- k≥5: upper `N/exp((log log N)^{c_k})` (LSS 2024); OpenAI 2026 claims `N exp(−c_k(log N)^{ε_k})` for\
-    \ all k≥3, paper-only; the Lean proves the weaker `exp(−c(log log N)^{1+η})`. Lower `N exp(−C_k(log N)^{1/⌈log₂ k⌉})`\
-    \ (Rankin/O'Bryant/Hunter).\n- The k=3 1/6 improvement does **not** automatically transfer to k≥4; moving to longer progressions\
-    \ needs a separate argument.\n\n\n## 2. Three renormalisation flows\n\n### 2.1 The three scales\n\n```\nN-flow:  r_k(N)\
-    \ ──density increment──▶ α(N) ──inverse theorem──▶ α(1+η) at scale N'\nD-flow:  β_k(D) ──max-plus cycle mean──▶ rational\
-    \ density ──D→∞──▶ ?\nk-flow:  p_k = 1/⌈log₂ k⌉ ──Rankin/EHPS──▶ lower bound ──k→∞──▶ ?\n```\n\n- **N-flow.** Roth → Gowers\
-    \ → Sanders → Bloom–Sisask → Kelley–Meka → Raghavan. The state is density; the step is a density increment on a Bohr set/subprogression;\
-    \ the loss is the inverse theorem. The flow's fixed point is the method's exponent; the truth's exponent is a different\
-    \ fixed point.\n- **D-flow.** Fix `D`; forbid differences `1..D`; the extremal density `β_k(D)` exists, is rational, and\
-    \ is attained by a periodic word. The state is a finite history of length `(k−1)D`; the step is the max-plus cycle mean;\
-    \ the loss is the period. The D-flow is **computable**. The full problem is the `D→∞` limit.\n- **k-flow.** Fix the construction\
-    \ family; increase `k`; the exponent is `1/⌈log₂ k⌉`; the constant is the sphere-packing constant. The k-flow is **constructive**.\
+    \nWhen the same first lift also requires a positive semidefinite moment matrix, its limiting optimum density is exactly\
+    \ one half. A sum over overlapping windows gives the upper bound, and Dash furnished the half-density construction in\
+    \ 2001. [Window proof and boundary cases](../seats/astra-psd-windows.md)\n\n### 1.1 Four targets, not one\n\nWrite `G_k(N)\
+    \ = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. For fixed `k≥3`, `r_k(N) ≤ N` gives `G_k(N) ≥ 0`, and Szemerédi’s theorem\
+    \ `r_k(N)/N → 0` gives `G_k(N) → ∞`; the constructions give `G_k(N) = o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N\
+    \ → 0` simultaneously.\n\n| Target | Statement | What it fixes |\n|---|---|---|\n| T-exponent | `log G_k(N)/log log N\
+    \ → θ_k` | the power of log N in the deficit |\n| T-constant | `G_k(N)/(log N)^{θ_k} → c_k` | the leading constant |\n\
+    | T-multiplicative | `G_k(N) = c_k(log N)^{θ_k} + O(1)` | bounded multiplicative error against that specified expression\
+    \ |\n| T-relative | `r_k(N) = (1+o(1))F_k(N)` | the #142 requirement |\n\nThe differences matter. Adding `(log N)^{1/4}`\
+    \ to `c√log N` preserves both exponent and leading constant but divides the predicted size by an unbounded factor. Adding\
+    \ a constant to the deficit changes the ratio by a fixed factor. A proof that reaches T-exponent has not reached #142.\n\
+    \n### 1.2 The unconditional window (k=3)\n\n- **Lower bound on the deficit (upper bound on r):** Raghavan, Theorem 1.4:\
+    \ `G_3(N) ≥ c (log N/log log N)^{1/6}`. Hence `log G_3/log log N ≥ 1/6 − o(1)`.\n- **Upper bound on the deficit (lower\
+    \ bound on r):** EHPS/Behrend: `G_3(N) ≤ C (log N)^{1/2}`. Hence `log G_3/log log N ≤ 1/2 + o(1)`.\n- **Therefore:** `1/6\
+    \ ≤ liminf log G_3/log log N ≤ limsup log G_3/log log N ≤ 1/2`.\n- The interval is genuine: even the exponent limit is\
+    \ open. The 1/9 figure was the exponent in `exp(−c(log N)^{1/9})`; Raghavan's `(log N/log log N)^{1/6}` has exponent 1/6\
+    \ (the log log factor is lower order). The prior dossier's 1/9 is a dated snapshot.\n\n### 1.3 The k≥4 window\n\n- k=4:\
+    \ upper `N/(log N)^c` (Green–Tao 2017), lower at least the k=3 construction. The exponent window is wide.\n- k≥5: upper\
+    \ `N/exp((log log N)^{c_k})` (LSS 2024); OpenAI 2026 claims `N exp(−c_k(log N)^{ε_k})` for all k≥3, paper-only; the Lean\
+    \ proves the weaker `exp(−c(log log N)^{1+η})`. Lower `N exp(−C_k(log N)^{1/⌈log₂ k⌉})` (Rankin/O'Bryant/Hunter).\n- The\
+    \ k=3 1/6 improvement does **not** automatically transfer to k≥4; moving to longer progressions needs a separate argument.\n\
+    \n\n## 2. Three renormalisation flows\n\n### 2.1 The three scales\n\n```\nN-flow:  r_k(N) ──density increment──▶ α(N)\
+    \ ──inverse theorem──▶ α(1+η) at scale N'\nD-flow:  β_k(D) ──max-plus cycle mean──▶ rational density ──D→∞──▶ ?\nk-flow:\
+    \  p_k = 1/⌈log₂ k⌉ ──Rankin/EHPS──▶ lower bound ──k→∞──▶ ?\n```\n\n- **N-flow.** Roth → Gowers → Sanders → Bloom–Sisask\
+    \ → Kelley–Meka → Raghavan. The state is density; the step is a density increment on a Bohr set/subprogression; the loss\
+    \ is the inverse theorem. The flow's fixed point is the method's exponent; the truth's exponent is a different fixed point.\n\
+    - **D-flow.** Fix `D`; forbid differences `1..D`; the extremal density `β_k(D)` exists, is rational, and is attained by\
+    \ a periodic word. The state is a finite history of length `(k−1)D`; the step is the max-plus cycle mean; the loss is\
+    \ the period. The D-flow is **computable**. The full problem is the `D→∞` limit.\n- **k-flow.** Fix the construction family;\
+    \ increase `k`; the exponent is `1/⌈log₂ k⌉`; the constant is the sphere-packing constant. The k-flow is **constructive**.\
     \ The upper bound is the N-flow at fixed k.\n\n### 2.2 What the cutoff comparison proves\n\nFor each fixed progression\
     \ length the requested accuracy is\n```\nlim_{N→∞} r_k(N)/F_k(N) = 1\n```\nfor an explicit `F_k`. No composition of three\
     \ limits has been established. For the density `r_k(N)/N` the two orders in `k,N` give 0 and 1. Grok R54 flagged the framing,\
@@ -4642,6 +4652,15 @@ findings:
   next: use general SA inequalities for the base-block certificates
   status: accepted
   label: computer-assisted
+- id: APS1
+  class: problem
+  zone: Opposite
+  finding: Adding positive semidefiniteness to the full first lift changes the limiting optimum density to 1/2. For every
+    N,L>=1 the window upper bound is (N+L-1)(L+1)/(2L), and Dash gave the half-density witness.
+  evidence: seats/astra-psd-windows.md; Dash 2001 chapter 6 equation (6.5)
+  next: the finite nonuniform PSD optimum remains unknown in general
+  status: accepted
+  label: derived
 bounds:
 - id: B001
   object: k=3
