@@ -1,6 +1,6 @@
 # The beta_3(D) ladder: decay measurement (#3)
 
-Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7 (Astra strict prefix, 2026-12-01).
+Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7, D=28 = 8/29, D=29..36 = 10/37, D=37..38 = 10/39, and D=39 in [3/13, 4/17] (Astra strict prefix, 2026-12-01).
 
 | D | beta | G=log(1/beta) | G/sqrt(log D) | G/log D |
 |---:|---:|---:|---:|---:|
@@ -31,14 +31,26 @@ Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=
 | 25 | 8/27 | 1.2164 | 0.6780 | 0.3779 |
 | 26 | 8/27 | 1.2164 | 0.6739 | 0.3733 |
 | 27 | 2/7 | 1.2528 | 0.6901 | 0.3801 |
+| 28 | 8/29 | 1.2879 | 0.7055 | 0.3865 |
+| 29 | 10/37 | 1.3083 | 0.7130 | 0.3885 |
+| 30 | 10/37 | 1.3083 | 0.7094 | 0.3847 |
+| 31 | 10/37 | 1.3083 | 0.7060 | 0.3810 |
+| 32 | 10/37 | 1.3083 | 0.7028 | 0.3775 |
+| 33 | 10/37 | 1.3083 | 0.6997 | 0.3742 |
+| 34 | 10/37 | 1.3083 | 0.6967 | 0.3710 |
+| 35 | 10/37 | 1.3083 | 0.6939 | 0.3680 |
+| 36 | 10/37 | 1.3083 | 0.6911 | 0.3651 |
+| 37 | 10/39 | 1.3610 | 0.7162 | 0.3769 |
+| 38 | 10/39 | 1.3610 | 0.7136 | 0.3741 |
+| 39 | ≤ 4/17 | 1.4469 | 0.7559 | 0.3949 |
 
-## Fits over D=2..27
+## Fits over D=2..38
 
 | model | slope | intercept | R^2 | n |
 |---|---:|---:|---:|---:|
-| G_vs_sqrt_logD | 0.8385 | -0.2576 | 0.9369 | 26 |
-| G_vs_logD | 0.2970 | 0.3098 | 0.9272 | 26 |
-| G_vs_loglogD | 0.5584 | 0.5703 | 0.9245 | 26 |
+| G_vs_sqrt_logD | 0.8450 | -0.2663 | 0.9555 | 37 |
+| G_vs_logD | 0.2846 | 0.3353 | 0.9459 | 37 |
+| G_vs_loglogD | 0.5893 | 0.5545 | 0.9399 | 37 |
 
 ## Drops
 
@@ -53,6 +65,10 @@ Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=
 | 13 | 0.316384 | 0.315789 | 0.000595 | 0.0019 |
 | 19 | 0.315789 | 0.296296 | 0.019493 | 0.0617 |
 | 27 | 0.296296 | 0.285714 | 0.010582 | 0.0357 |
+| 28 | 0.285714 | 0.275862 | 0.009852 | 0.0345 |
+| 29 | 0.275862 | 0.270270 | 0.005592 | 0.0203 |
+| 37 | 0.270270 | 0.256410 | 0.013860 | 0.0513 |
+| 39 | 0.256410 | 0.235294 | 0.021116 | 0.0824 |
 
 ## Plateaus
 
@@ -68,13 +84,17 @@ Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=
 | 13 | 18 | 6/19 | 6 |
 | 19 | 26 | 8/27 | 8 |
 | 27 | 27 | 2/7 | 1 |
+| 28 | 28 | 8/29 | 1 |
+| 29 | 36 | 10/37 | 8 |
+| 37 | 38 | 10/39 | 2 |
+| 39 | 39 | 4/17 | 1 |
 
 ## Reading
 
-The certified ladder is too short to distinguish the candidate shapes. Three one-parameter fits on D=2..27 — `G ~ c sqrt(log D)`, `G ~ c log D`, `G ~ c loglog D` — all give R^2 between 0.92 and 0.93; the data cannot separate them. Along the 8/27 plateau the effective `G/sqrt(log D)` drifts down from 0.709 at D=19 to 0.674 at D=26 (and 0.730 at D=12), then rises to 0.690 at D=27: a slow, non-monotone drift consistent with a lower-order correction, not with convergence to a constant.
+The ladder is still too short to distinguish the candidate shapes. Three one-parameter fits on D=2..38 — `G ~ c sqrt(log D)`, `G ~ c log D`, `G ~ c loglog D` — all give R^2 between 0.94 and 0.956; the data cannot separate them. The effective `G/sqrt(log D)` does not settle: it is 0.730 at D=12, 0.674 at D=26, 0.690 at D=27, and continues to drift as the ladder extends. The drift is non-monotone and consistent with a lower-order correction, not with convergence to a constant.
 
 The comparison with 2.219010 is only heuristic. That constant is the certified coefficient of the **N-flow** defect `log(N/r_3(N)) ~ 2.219010 sqrt(log N)`; the state identity `|states(β_3(D))| = I_3(2D)` links the two flows' *objects*, not their constants. Nothing here proves `log(1/β_3(D)) ~ 2.219010 sqrt(log D)`.
 
-Drops are not monotone. The largest relative drop is D=3 (2/3 to 1/2, 25%), then D=4 (11.1%); the plateau transitions at D=13 (6/19 from 56/177, 0.19%), D=19 (8/27 from 6/19, 6.2%) and D=27 (2/7 from 8/27, 3.7%) are much smaller. There are 9 strict drops and 10 plateaus in D=1..27, including four long plateaus (length >= 2): 2/3 at D=1..2, 4/9 at D=4..8, 6/19 at D=13..18, 8/27 at D=19..26.
+Drops are not monotone. The largest relative drop is D=3 (2/3 to 1/2, 25%), then D=4 (11.1%); the plateau transitions are much smaller. There are 13 strict drops and 14 plateaus in D=1..39, including the long plateaus 2/3 (D=1..2), 4/9 (D=4..8), 6/19 (D=13..18), 8/27 (D=19..26), 10/37 (D=29..36) and 10/39 (D=37..38); D=28 and D=39 are singletons.
 
-**Honest summary:** the ladder is consistent with a stretched-exponential (Behrend-type) decay, but it does not measure the exponent; D=27 is now exact (2/7), which closes the last rung but does not by itself measure the rate; D substantially beyond 27 is still the prerequisite.
+**Honest summary:** the ladder is consistent with a stretched-exponential (Behrend-type) decay, but it does not measure the exponent. The exact ladder now reaches D=38 (D=39 has a two-sided interval of width 1/221), which is a much longer baseline than D=27; the strict-prefix method bypasses the raw De Bruijn memory wall. A decay exponent still needs D substantially beyond 39 or a lower bound of comparable quality.

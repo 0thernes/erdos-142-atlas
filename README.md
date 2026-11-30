@@ -6,7 +6,7 @@
 
 This repository is a research dossier, a findings register, a computational lab, and a build plan. It is not a claimed solution. It corrects the 2026 frontier, adds the missing difference-cutoff scale, and keeps every gap, hole, and blindspot it finds.
 
-- **Status:** working atlas, v0.1.0, 2026-11-29
+- **Status:** working atlas, v0.3.0, 2026-12-01
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
@@ -20,7 +20,7 @@ This repository is a research dossier, a findings register, a computational lab,
 
 The worst two forbidden steps for triples are dilates of `{1,3}`, with exact density `4/7`. The proof gives the density for every pair and extends to every prime progression length. A separate transfer theorem bounds the cost of replacing all differences by a sparse list. An independent Lean replay confirms 555tery’s lower-bound coefficient `2√ln(250/73)` while the exponent window remains `[1/6,1/2]`. [Sparse differences](seats/astra-sparse-differences.md) · [Pair formulas](seats/astra-pair-formulas.md) · [Constant replay](seats/astra-constant-replay.md)
 
-Neon’s `8/27` plateau ends at step 27. The critical graph has 81 periodic maximizers up to rotation. The cutoff-27 density lies between `2/7` and `384/1321`. All 27 unconditioned run-count inequalities together stop at `25/86`. Conditioning on a neighboring site gives the improvement. The single-gap certificate also gives `16/55` when steps 20 through 26 are allowed. [Orbit classification](lab/astra_step27/README.md) · [Scalar certificate](lab/astra_phase_breaks/README.md) · [Conditioned certificate and its obstruction](lab/astra_multilag/README.md)
+Neon’s `8/27` plateau ends at step 27. The strict-prefix method gives exact `β₃(27)=2/7`, `β₃(28)=8/29`, `β₃(29..36)=10/37`, `β₃(37..38)=10/39`, and `3/13 ≤ β₃(39) ≤ 4/17`; the D=27 graph has two maximizing period-28 orbits. The cutoff ladder is now exact through 38, with D=39 the open rung. [Cutoff-27 orbits](lab/astra_cyclic27/README.md) · [Prefix ladder](lab/astra_prefix_density/README.md) · [Orbit classification](lab/astra_step27/README.md) · [Scalar certificate](lab/astra_phase_breaks/README.md) · [Conditioned certificate](lab/astra_multilag/README.md)
 
 ## Usage
 

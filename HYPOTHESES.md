@@ -62,7 +62,7 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 **Evidence.** White-whale page; two independent models. The exact regime is not progress on #142, but it is a cautionary data point.
 **Status.** Derived side-result; label reported. **First experiment.** Compute exact `r_k(N)` for `N ≤ 20`, `k ≥ N`; classify the casework.
 
-**Theorem (derived 2026-11-30).** For `N ≥ 3` and `k ≥ ⌈(N+1)/2⌉`, `r_k(N) = N−1`; for `k > N`, `r_k(N) = N`. Proof: no `d≥2` k-AP fits; the `d=1` intervals intersect in `[N−k+1, k]`; deleting the midpoint hits all of them (and the single `d=2, a=1` AP at equality). The ILP table confirms `N ≤ 20`. The page's "mod-2/mod-6 casework" is **not reproduced at the top**; if it exists it is at `k ≈ N/2`. **Label.** Derived; ILP computer-assisted.
+**Theorem (derived 2026-11-30; boundary corrected 2026-12-01).** For `1 ≤ N ≤ 2k`: `r_k(N)=N` for `N<k`; `r_k(N)=N−1` for `k≤N≤2k−2` (`2k−N` maximizers); `N−1` for `N=2k−1` with `k` odd (1 maximizer); `N−2` for `N=2k−1` with `k=2m` (`3m(m+1)/2` maximizers); `N−2` for `N=2k` (`⌈k/2⌉²` maximizers). The earlier one-deletion claim `k≥⌈(N+1)/2⌉ ⇒ N−1` is false at the boundary: at `N=7,k=4`, the step-one intervals share site 4, but `1,3,5,7` misses it, so two deletions are needed. The checker covers 2,544 pairs (`lab/astra_boundary/check.py`; ABDY1). **Label.** Derived + computer-assisted; counts priority unverified.
 
 ---
 
