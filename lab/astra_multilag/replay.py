@@ -14,6 +14,7 @@ WORDS = (
     "100110000001010000001",
     "0100101000001000110001000001",
 )
+ALTERNATE_27 = "000000000000101101000101101"
 
 
 def require(condition, message):
@@ -82,6 +83,11 @@ def verify():
     require([m["negative_lags"] for m in mixes] == [[27],[21],[]], "unexpected feasibility")
     require(mixes[-1]["tight_lags"] == [21,27], "sharp multipliers may have further support")
     require(mixes[-1]["adjacent_context_slack"] == -6, "localized separation mismatch")
+    require(ALTERNATE_27 in p27["maximizing_necklaces"], "alternate word source mismatch")
+    alternate = mixture([statistics(ALTERNATE_27), *stats[1:]], [3,3,1])
+    require(alternate["density"] == "25/86" and not alternate["negative_lags"]
+            and alternate["tight_lags"] == [21,27] and alternate["adjacent_context_slack"] == 0,
+            "alternate nearest-neighbor circulation failed")
     # Solve the equality conditions on the first two orbits by Cramer's rule.
     density = Fraction(mixes[-1]["density"])
     rows = [[s["surpluses"][20], s["surpluses"][26], density*s["period"]-s["ones"]] for s in stats]
@@ -97,6 +103,7 @@ def verify():
     return {"source_sha256_lf": {str(p.relative_to(LAB).as_posix()): lf_hash(p) for p in (p27_file, phase_file)},
             "lag_order": list(range(1,28)), "words": [dict(word=w, **s) for w,s in zip(WORDS,stats)],
             "cases": dict(zip(("without_27","with_27_without_21","with_21_and_27"), mixes)),
+            "alternative_period_27_word": ALTERNATE_27, "alternative_circulation": alternate,
             "sharp_prices_for_21_and_27": list(map(str, prices)), "tight_orbit_determinant": determinant}
 
 

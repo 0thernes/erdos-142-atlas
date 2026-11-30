@@ -114,6 +114,8 @@ Merge two claims only if:
 5. the error guarantee is the same (exponent, constant, multiplicative, relative);
 6. the witness/proof dependencies are compatible.
 
+The implementation also checks normalized quantifiers and hypotheses, assessment and proof status, formula guards, cycle hints, and case-sensitive mathematical symbols. Incompatible assessments remain separate rows even when the words match. The audit regression reverses the input order and checks that the refutation survives both passes.
+
 If any differs, keep both and link with `dual_of`, `subsumes`, or `contradicts`.
 
 ---

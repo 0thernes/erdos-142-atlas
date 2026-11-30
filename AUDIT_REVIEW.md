@@ -1,22 +1,23 @@
 # Audit review — every folder, every file
 
-Generated 2026-11-30. Files: **816**, bytes: **35.58 MB**, text lines: **224,415**, tracked: **484**, untracked: **332**.
+Generated 2026-11-30. Files: **855**, bytes: **38.04 MB**, text lines: **252,970**, tracked: **567**, untracked: **288**.
 
 ## Folder statistics
 
 | Folder | Files | MB | Text lines | TODO | sorry | Binary | Untracked |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `research_notes` | 166 | 13.01 | 56,151 | 84 | 471 | 0 | 166 |
-| `neon4-dossier` | 51 | 6.76 | 13,353 | 0 | 11 | 15 | 0 |
-| `erdos142-opus-computation` | 309 | 6.04 | 78,814 | 0 | 40 | 93 | 121 |
+| `neon4-dossier` | 52 | 6.91 | 19,421 | 0 | 11 | 15 | 1 |
+| `erdos142-opus-computation` | 309 | 6.04 | 78,814 | 0 | 40 | 93 | 73 |
 | `opus-dossier` | 60 | 5.67 | 27,265 | 1 | 18 | 9 | 25 |
-| `(root)` | 52 | 1.90 | 10,936 | 1 | 31 | 11 | 0 |
-| `lab` | 60 | 0.69 | 21,069 | 0 | 9 | 14 | 4 |
+| `(root)` | 56 | 2.17 | 12,287 | 14 | 37 | 11 | 0 |
+| `white-paper` | 12 | 1.37 | 17,446 | 0 | 107 | 3 | 0 |
+| `lab` | 71 | 0.74 | 22,442 | 2 | 10 | 15 | 8 |
 | `grok-dossier` | 45 | 0.60 | 2,484 | 0 | 7 | 12 | 8 |
-| `mcode-lab` | 31 | 0.52 | 10,264 | 0 | 0 | 1 | 6 |
-| `seats` | 19 | 0.16 | 1,109 | 0 | 6 | 0 | 0 |
-| `scripts` | 3 | 0.10 | 844 | 27 | 16 | 0 | 1 |
-| `reports` | 1 | 0.06 | 291 | 0 | 2 | 0 | 1 |
+| `mcode-lab` | 34 | 0.56 | 10,753 | 0 | 0 | 1 | 3 |
+| `seats` | 26 | 0.52 | 1,537 | 0 | 5 | 2 | 3 |
+| `reports` | 1 | 0.25 | 1,184 | 2 | 9 | 0 | 1 |
+| `scripts` | 4 | 0.14 | 1,351 | 27 | 16 | 0 | 0 |
 | `erdos142-codex-computation` | 6 | 0.04 | 1,370 | 0 | 0 | 0 | 0 |
 | `docs` | 3 | 0.01 | 145 | 0 | 0 | 0 | 0 |
 | `lean` | 5 | 0.01 | 159 | 0 | 5 | 1 | 0 |
@@ -28,35 +29,35 @@ Generated 2026-11-30. Files: **816**, bytes: **35.58 MB**, text lines: **224,415
 ```json
 {
   "findings": {
-    "rows": 257,
+    "rows": 280,
     "classes": {
-      "bug": 5,
-      "hole": 12,
-      "issue": 45,
-      "gap": 76,
-      "error": 31,
-      "conflict": 11,
-      "blindspot": 29,
-      "concern": 31,
+      "bug": 6,
+      "hole": 13,
+      "issue": 48,
+      "gap": 81,
+      "error": 36,
+      "conflict": 13,
+      "blindspot": 33,
+      "concern": 32,
       "dilemma": 9,
-      "problem": 8
+      "problem": 9
     },
     "labels": {
-      "verified": 68,
+      "verified": 75,
       "proof-checked": 6,
       "reported": 55,
       "conjecture": 5,
-      "derived": 96,
+      "derived": 104,
       "unverified": 2,
-      "computer-assisted": 23,
+      "computer-assisted": 31,
       "paper-only": 1,
       "speculation": 1
     },
     "status": {
-      "open": 217,
-      "fixed": 17,
-      "accepted": 16,
-      "refuted": 6,
+      "open": 229,
+      "fixed": 20,
+      "accepted": 23,
+      "refuted": 7,
       "unknown": 1
     },
     "bad_class": 0,
@@ -64,7 +65,7 @@ Generated 2026-11-30. Files: **816**, bytes: **35.58 MB**, text lines: **224,415
     "bad_status": 0
   },
   "bounds": {
-    "rows": 71,
+    "rows": 78,
     "bad_label": 0
   }
 }
@@ -126,14 +127,14 @@ Total redundant bytes: **2.95 MB** in **62** groups.
 
 - `scripts/audit_inventory.py` — 27 markers
 - `research_notes/Erdős 142 Opus research dossier/94_gaps_registry.csv` — 10 markers
+- `AUDIT_REVIEW.md` — 7 markers
 - `research_notes/Erdős 142 Opus research dossier/94_gaps_registry.md` — 6 markers
 - `research_notes/Erdős 142 Opus research dossier/10_formalization_ai_and_database.md` — 4 markers
 - `research_notes/Erdős 142 Opus research dossier/90_completeness_critique.md` — 4 markers
 - `research_notes/Erdős 142 Opus research dossier/reconciled/FA_gaps.csv` — 4 markers
 - `research_notes/Erdős 142 Opus research dossier/reconciled/merge_decisions.csv` — 4 markers
 - `research_notes/Erdős 142 Opus research dossier/reconciled/tools/merge_gaps.py` — 4 markers
-- `research_notes/Erdős 142 Opus research dossier/14_openai_2026_quasipolynomial_preprint.md` — 3 markers
-- `research_notes/Erdős 142 Opus research dossier/92_merge_log.csv` — 3 markers
+- `AUDIT_FINDINGS.tsv` — 3 markers
 
 ## Sorry hotspots
 
@@ -145,21 +146,21 @@ Total redundant bytes: **2.95 MB** in **62** groups.
 - `research_notes/Erdős 142 Opus research dossier/94_gaps_registry.csv` — 23 lines
 - `research_notes/Erdős 142 Opus research dossier/92_merge_log.csv` — 22 lines
 - `research_notes/Erdős 142 Opus research dossier/X_other_opus_dossier.md` — 22 lines
-- `research_notes/Erdős 142 Opus research dossier/95_conflicts_register.md` — 13 lines
-- `research_notes/Erdős 142 Opus research dossier/X_glm_5_3_atlas_repo.md` — 13 lines
+- `white-paper/ERDOS_142_ATLAS.xml` — 21 lines
+- `white-paper/ERDOS_142_ATLAS.yaml` — 21 lines
 
 ## Audit findings
 
 | ID | Class | Finding | Next |
 |---|---|---|---|
 | AU01 | issue | 108 generated artifacts (lab/out, *.err, *.log) are tracked; they can go stale against the generators | add a regeneration check or ignore list |
-| AU02 | gap | 332 files untracked in the working tree | commit or ignore deliberately |
+| AU02 | gap | 288 files untracked in the working tree | commit or ignore deliberately |
 | AU03 | issue | 62 duplicate-content groups; 2.95 MB of redundant copies | keep one canonical copy; point the rest |
 | AU04 | concern | several dossiers duplicate the same source PDFs/texts (opus-dossier/sources vs research_notes) | single source cache |
-| AU06 | blindspot | 153 Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place | triage by dossier; keep the map current |
+| AU06 | blindspot | 163 Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place | triage by dossier; keep the map current |
 | AU07 | issue | largest files are research_notes chapters (up to 1.56 MB); navigation cost is high | index research_notes with a chapter map |
-| AU08 | hole | 616 'sorry' occurrences across 10 files; distinguish intentional conjectures from unfinished proofs | label each sorry as open-problem vs gap |
-| AU09 | gap | 113 TODO/FIXME/XXX markers across 35 files | triage; do not delete |
+| AU08 | hole | 736 'sorry' occurrences across 10 files; distinguish intentional conjectures from unfinished proofs | label each sorry as open-problem vs gap |
+| AU09 | gap | 130 TODO/FIXME/XXX markers across 42 files | triage; do not delete |
 | AU10 | dilemma | the user's canonical repo and the seats' parallel dossiers both claim 'canonical'; the merge rule is in DEDUPE.md but the live tree has 8 schema violations | enforce six-key merge; regenerate live outputs |
 | AU11 | concern | white-paper pack not yet built in the I:/White Papers multi-format standard (md/html/pdf/csv/json/xlsx/xml/xsd/yaml) | build white-paper/ pack |
 | AU12 | issue | AGENTS.md/README/INDEX counts drift as the registers grow (live counts should be generated, not hand-written) | generate counts in README/AGENTS from the tables |

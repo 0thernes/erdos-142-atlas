@@ -4,6 +4,11 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Audited physical workspace files, Git blobs, archive members, PDF pages and the two local reference libraries. Added an offline reading index with lossless token and Unicode checks and explicit limits on semantic verification.
+- Corrected the fixed-length question in the atlas and white paper. Opposite orders of the length and interval limits give zero and one. A monotone growing-length schedule realizes every subsequential density between them.
+- Classified all scalar run-count relaxations on the cutoff-19 graph and tightened the cutoff-27 upper bound to 384/1321 using neighbor-conditioned marker counts. Recorded the proof and remaining gap.
+- Preserved the finite-boundary, cyclic-convention and Sherali–Adams counterexamples in an attributed errata note. Strengthened the claim merge to preserve hypotheses, proof labels and refutations.
+
 - AS20 (computer-assisted, problem) records minimum saturated four-term-free sets for interval lengths 1 through 20, including multiplicities and witnesses.
 
 - Added exact two-step density formulas, the general sparse-difference comparison, the certified fixed-cardinality census through nine steps, and kernel-checked finite windows. At six-term progression length, classified all three minimizing two-step families. The sparse atlas records equality cases and open cardinalities.

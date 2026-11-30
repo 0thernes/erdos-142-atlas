@@ -62,3 +62,12 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - The `GR` seat-inference line in `lab/dedupe.py` (see pass 8).
 - Text corrections in ATLAS, AGENTS, FORMALIZATION and MERGE_PROTOCOL that the GR rows point to: GR11, GR25, GR33, GR37, GR50, GR54, GR55. They are recorded as findings, not applied.
 - The `grok-dossier/` copies of R20 and R64 still show them as open. The canonical status is in FINDINGS.
+
+## 2026-11-30 - MCode seat merged (MC01-MC12 findings, MCB01-MCB07 bounds, MCC01-MCC03 conflicts)
+
+- Ten passes run over `seats/mcode-report.md`.
+- 12 FINDINGS rows (MC01-MC12) and 7 BOUND_ZOO rows (MCB01-MCB07) added **at the generator** (`scripts/gen_tables.py`), not by hand, so a regeneration reproduces them.
+- 3 conflict rows (MCC01-MCC03) opened; MCC02 closed in-seat.
+- New objects: the cyclic Roth function `cap_3(Z_p)` for 59 periods; the Roth-escape dichotomy (D = 12 unique among 1 <= D <= 16); minimal realising periods for D = 1..16; alpha_{4,7}, alpha_{4,8}, alpha_{5,6}; three improved witnesses.
+- Cross-checks against other seats: alpha_{3,14..16} = 6/19 agrees with B043; cap_3(Z_27) = 8 agrees with the Neon period-27 witness; the 13 + 19 frontier lists agree exactly.
+- No other seat's file was rewritten.

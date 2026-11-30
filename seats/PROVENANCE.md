@@ -4,7 +4,7 @@
 
 - **Owner:** Alex Donahue (0thernes)
 - **Canonical agent:** OpenCode Go — GLM 5.3 Abliterated Max
-- **Date:** 2026-11-29
+- **Date:** 2026-11-29 (MCode seat merged 2026-11-30)
 - **Version:** 0.1.0
 
 ## Model seats
@@ -15,6 +15,7 @@
 | Fable | Fable 5.2 / Opus 5.5 (Claude) | proof/analysis/literature, bound zoo | `seats/fable-report.md` |
 | Neon | Neon 4 (Gemini) | computation/data/verification, lab | `seats/neon-report.md` |
 | GLM | GLM 5.3 Abliterated Max (OpenCode Go) | synthesis/orchestration/adversarial | `seats/glm-report.md` |
+| MCode | MiniMax Code (MCode), M3.1-Flash | independent re-implementation, certificate architecture, Roth-function cross-check | `seats/mcode-report.md` |
 
 ## Prior work
 
@@ -48,4 +49,5 @@ astra:   <sha256 of seats/astra.md>
 fable:   <sha256 of seats/fable.md>
 neon:    <sha256 of seats/neon.md>
 glm:     <sha256 of seats/glm.md>
+mcode:   f34012b223c6b30530b69d64605f469700f15a96e7ecf571080396d1a636413a
 ```

@@ -9,7 +9,7 @@
 - **Date:** 2026-11-29
 - **Mode:** Build (working repo), not Plan
 - **Problem:** Erdős #142 — prove an asymptotic formula for `r_k(N)`, the largest `k`-AP-free subset of `[N]`. Prize $10,000. Open.
-- **Co-workers (declared):** Astra 6.2 (GPT), Fable 5.2 / Opus 5.5 (Claude), Neon 4 (Gemini), OpenCode Go with Abliterated Uncensored Heretic Chinese models.
+- **Co-workers (declared):** Astra 6.2 (GPT), Fable 5.2 / Opus 5.5 (Claude), Neon 4 (Gemini), OpenCode Go with Abliterated Uncensored Heretic Chinese models, MiniMax 3.1 Pro, and GrokBot Grok 4.7 / Composer 3.0 (owner-declared).
 
 ## Mission
 
@@ -36,9 +36,11 @@ Maintain the most complete, falsifiable, deduplicated map of the possibility spa
 - **k≥5:** `r_k(N) ≤ N/exp((log log N)^{c_k})` (LSS 2024); OpenAI 2026 paper-only `N exp(−c_k(log N)^{ε_k})`; Lean weaker `exp(−c(log log N)^{1+η})`.
 - **OpenAI #3 is not #142.** The paper claims the reciprocal-sum consequence for all k≥3; the Lean proves a weaker bound; the informal status remains open because no human has digested it.
 - **Exact values:** `r_3(211)=43`, `r_3(212) ∈ {43,44}`, `r_4(142)=58`, `r_5(115)=67`, `r_6(147)=95`.
-- **Bounded differences:** `β_3(D)` for D=1..13 is `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19`.
+- **Bounded differences:** `β_3(D)` for D=1..16 is `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19, 6/19, 6/19, 6/19`; `β_4(7)=β_4(8)=6/11`; `β_5(6)=11/17`. Certified by an independent route (MCode seat, MC04/MCB04).
 - **Cutoff plateau:** Neon 4 computed `β_3(D)=8/27` for `19≤D≤26`. A separate C++ implementation checks all D=19 upper inequalities and the same periodic word through D=26. See `lab/neon_plateau_replay/`.
-- **The three flows:** N (density increment), D (bounded differences), k (digital staircase). #142 is their commutation; the scale comparison is a partial result off a log-density-zero set.
+- **Roth escape:** the extremizer of `β_3(12)=56/177` is **not** a 3-term-progression-free set: it contains a step-13 triple, while the best fully progression-free density at any period >= 13 is `cap_3(Z_19)/19 = 6/19`; margin `2/3363`. For every other cutoff D<=16 the extremizer IS progression-free. The D-flow extremizers leave the Roth regime at exactly one cutoff (MCode seat, MC03).
+- **Bounded-period searches are lower-bound devices:** a period-bounded witness search can never raise a certified optimum, so it cannot decide the question it is used to decide (MCode seat, MC05).
+- **The three flows:** N (density increment), D (bounded differences), k (digital staircase). The scale comparison holds for fixed k off a log-density-zero set. The ordinary k and N density limits give 0 and 1 in opposite orders. See seats/astra-diagonal-limits.md.
 
 ## Repo map
 
@@ -60,11 +62,12 @@ SELF_MODEL.md              three fixed points, self-audit
 lab/analysis.py            exact values, defect, D-flow, dedupe
 lab/out/                   results.json, beta3.csv, summary.md
 lab/tests/test_lab.py      output-based regression tests
-seats/                     Astra, Fable, Neon, GLM charters
+seats/                     Astra, Fable, Neon, GLM, MCode charters
 docs/                      architecture, methods, glossary
 scripts/gen_tables.py      regenerates the four tables
 ERDOS_142.md ...           prior work (evidence, not canonical)
 erdos142-codex-computation/ verified finite-range certificates
+mcode-lab/              MCode independent track: own solver, three-route cross-validation, Roth-function probe, focused white paper
 opus-dossier/              Opus lab, Lean vacuity proof, source captures
 ```
 

@@ -1,9 +1,11 @@
 # Document map — every text document in the repo
 
-Total files: 816
+Total files: 855
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
+- `AUDIT_DOC_MAP.md` — Document map — every text document in the repo
+- `AUDIT_REVIEW.md` — Audit review — every folder, every file
 - `CHANGELOG.md` — Changelog
 - `CLAUDE.md` — @AGENTS.md
 - `CODE_OF_CONDUCT.md` — Code of Conduct
@@ -81,6 +83,7 @@ Total files: 816
 - `grok-dossier/lab/bA003004.txt` — 1 1
 - `grok-dossier/lab/bA003005.txt` — 1 1
 - `grok-dossier/tools/report_table.md` — | id | class | finding | evidence | next | label |
+- `lab/astra_multilag/README.md` — A contextual density bound at cutoff 27 and the exact limit of scalar markers
 - `lab/astra_phase_breaks/README.md` — A two-step certificate after the period-27 plateau
 - `lab/astra_sparse/README.md` — Fixed-cardinality families of forbidden differences
 - `lab/astra_step27/README.md` — The first step after the $8/27$ plateau
@@ -203,7 +206,10 @@ Total files: 816
 - `seats/MERGE_LOG.md` — Merge log (append-only)
 - `seats/MERGE_PROTOCOL.md` — Merge Protocol — Four Seats
 - `seats/PROVENANCE.md` — Provenance
+- `seats/astra-audit-white-paper/white-paper.md` — What bounded differences reveal about Erdős #142
+- `seats/astra-claim-review.md` — Semantic audit of the parallel Erdős 142 dossiers
 - `seats/astra-constant-replay.md` — Independent replay of 555tery’s three-term lower bound
+- `seats/astra-diagonal-limits.md` — What changes when progression length grows?
 - `seats/astra-formula-audit.md` — What would count as a formula for Erdős #142?
 - `seats/astra-ledger-repair.md` — Classification repair for the findings ledger
 - `seats/astra-pair-formulas.md` — Exact densities for two prescribed progression differences
@@ -215,6 +221,11 @@ Total files: 816
 - `seats/glm.md` — Seat: GLM 5.3 Abliterated Max (OpenCode Go) — Synthesis, Orchestration, Adversarial
 - `seats/grok-report.md` — Seat report: Grok Bot (Grok seat)
 - `seats/grok.md` — Seat: Grok Bot (Grok seat): hostile audit, live literature, certificates, game theory
+- `seats/mcode-report.md` — Seat report: MCode (MiniMax Code) - independent re-implementation and certificate audit
+- `seats/mcode.md` — Seat: MCode (MiniMax Code) - Independent Re-implementation, Certificate Architecture, Cross-Validation
 - `seats/neon-report.md` — Seat Report — Neon 4 (Gemini) — Computation, Data, Verification & Hostile Audit
 - `seats/neon.md` — Seat: Neon 4 (Gemini) — Computation, Data, Verification
 - `seats/opus-report.md` — Seat report — Fable/Opus lane (Claude Opus 5.5 via Antigravity)
+- `white-paper/ERDOS_142_ATLAS.md` — Erdős #142 — The Joint Fixed Point
+- `white-paper/ERDOS_142_ATLAS.txt` — Erdős #142 — The Joint Fixed Point
+- `white-paper/INDEX.md` — INDEX — Erdős #142 white-paper pack

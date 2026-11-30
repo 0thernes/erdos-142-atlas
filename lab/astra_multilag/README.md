@@ -1,6 +1,13 @@
-# The exact limit of scalar marker bounds at cutoff 27
+# A contextual density bound at cutoff 27 and the exact limit of scalar markers
 
-Starting from the shift that forbids three-term progressions with steps $1,\ldots,19$, there are only **three distinct density optima** when one adds any subset of the 27 scalar run-count inequalities. Adding all 27 gives $25/86$, exactly the upper bound already certified with steps 21 and 27 alone. The actual density $\beta_3([27])$ remains in $[2/7,25/86]$. [Earlier upper certificates](../astra_phase_breaks/README.md) · [Lower construction](../astra_step27_lower/README.md)
+Counting run starts conditional on an adjacent occupied site gives the computer-assisted upper bound
+
+$$
+\beta_3([27])\le\beta_3([19]\cup\{21,27\})\le\frac{384}{1321}
+=\frac{25}{86}-\frac1{113606}.
+$$
+
+The period-28 lower bound $2/7$ leaves an interval of width $46/9247$. Starting from the shift that forbids three-term progressions with steps $1,\ldots,19$, there are only **three distinct density optima** when one adds subsets of the 27 uniform scalar run-count inequalities. All 27 give $25/86$. This proves why the adjacent-site information adds strength. [Original marker bounds](../astra_phase_breaks/README.md) · [Lower construction](../astra_step27_lower/README.md)
 
 ## Relaxation and exact optima
 
@@ -46,18 +53,45 @@ $$
 
 An arbitrary graph potential telescopes in this inequality. At $\mu=25/86$, the three-orbit circulation has $O-\mu P=0$ and all 25 surpluses outside lags 21 and 27 are positive. Thus their 25 multipliers vanish. Each of the three orbit inequalities must be an equality, since the weights in their cancelling sum are positive. The first two rows have multiplier coefficient vectors $(4,-8)$ and $(-6,6)$, with determinant $-24$. Solving, and checking the third row, gives the unique normalized prices $\lambda_{21}=1/344$ and $\lambda_{27}=7/344$.
 
-The obstruction applies to uniform scalar marker counts. For example, a genuine cutoff-27 sequence obeys the stronger pointwise inequality
+The obstruction applies to uniform scalar marker counts. A genuine cutoff-27 sequence obeys the stronger pointwise inequality
 
 $$
 b_{i-1} b_i(1-b_{i-27}-b_{i+27})\ge0.
 $$
 
-The three words have cyclic sums $-4,2,0$, respectively, for this adjacent-site statistic. The $3{:}3{:}1$ circulation has sum $-6$, so the statistic separates this particular maximizer from all cutoff-27 distributions. Other maximizing flows may satisfy this statistic. Establishing a smaller density bound using it requires a further upper certificate.
+The three words have cyclic sums $-4,2,0$, respectively, for this adjacent-site statistic. The $3{:}3{:}1$ circulation has sum $-6$, so the statistic separates this particular maximizer from all cutoff-27 distributions. A second circulation replaces the period-27 orbit with `000000000000101101000101101`. Its three sums are $-2,2,0$, giving aggregate zero while preserving density $25/86$ and every scalar constraint. This explains why imposing just this extra lag-27 statistic still leaves the relaxed optimum unchanged.
+
+## Integer certificate with adjacent-site information at both lags
+
+For $d=21,27$ put $L_d=\sum_i b_{i-1}b_i(1-b_{i-d}-b_{i+d})$. If step $d$ is forbidden, every summand is nonnegative. On a periodic word, reindex the forward term to express the same sum using only the current bit and its 38-bit history. The per-edge contribution becomes
+
+$$
+\ell_d(i)=b_i\big[b_{i-1}(1-b_{i-d})-b_{i-d}b_{i-d-1}\big].
+$$
+
+For every edge in the cutoff-19 graph, the verifier constructs a nonnegative integer height $H$ satisfying $w(u,v)\le H(u)-H(v)$, where
+
+$$
+w=3873b-1152+19m_{21}+161m_{27}+12\ell_{21}+6\ell_{27}.
+$$
+
+Starting from zero, the heights stabilized in 217 in-place sweeps including the last unchanged sweep. The direct check of all 19,925,242 original edges had minimum residual zero and maximum height 16,368. Summing twice the edge score over a period gives
+
+$$
+7926O-2304P+19S_{21}+161S_{27}+24L_{21}+12L_{27}\le0.
+$$
+
+All four extra terms are nonnegative when steps 21 and 27 are forbidden. Hence $O/P\le2304/7926=384/1321$. On any consecutive interval, heights telescope to a bounded boundary term, and shifting the forward product in $L_d$ changes the sum by at most $2d$ end terms. Also $S_d\ge-2d$ uniformly on such intervals. The same bound follows for upper density without assuming periodicity. [All-edge verifier](local_test.cpp) · [Exact replay record](local_result.json)
+
+The search started from $B=168O-50P+7M_{27}+M_{21}$. In the direction $T B+C$ with $C=12P-695S_{21}-49S_{27}+2064(L_{27}+2L_{21})$, the recorded 97-cycle is legal through step 19 and has $B=-2$, $C=15{,}852$. It excludes every $T<7926$. At $T=7926$ this score is $344\sum_i w_i$, so the all-edge certificate proves the exact threshold for this direction. Other context weights and the exact cutoff-27 density remain open. [97-cycle and counts](local_result.json)
 
 ## Replay
 
 ```text
 python -B lab/astra_multilag/replay.py
+python -B lab/astra_multilag/replay_local.py
 ```
 
-The verifier uses only Python's standard library. It recomputes the cyclic triples and markers at all 27 lags, all three circulation densities and slack vectors, the exact multipliers, the localized separation and nine finite buffered examples. It checks the recorded upper-certificate metadata. To reconstruct the two larger all-edge certificates, run `python -B lab/astra_phase_breaks/replay.py`. The LF-normalized SHA-256 of the multilag result is `ceccb7d7e4bb403d2bb598d2121e5143fc0f02e928613fdbf12d031cca346018`. [Verifier](replay.py) · [Complete integer record](result.json)
+The first command uses Python's standard library. It recomputes the cyclic triples and markers at all 27 lags, the circulation densities and slack vectors, the exact multipliers, the localized separation and nine finite buffered examples. It checks the recorded upper-certificate metadata. To reconstruct the earlier two all-edge certificates, run `python -B lab/astra_phase_breaks/replay.py`. The LF-normalized SHA-256 of the scalar result is `07e74d77ae565d72e8f94e825b96dcd1971463787851930971d5ec02088d8edd`. [Scalar verifier](replay.py) · [Scalar integer record](result.json)
+
+The second command checks the hash of the earlier graph implementation, extracts its graph definitions into a temporary build directory, compiles the contextual C++17 verifier with `g++`, and checks the 97-cycle independently in Python. The LF-normalized SHA-256 of its result is `ef1068cf8a80c8cea089da5b35657b77b75464b19ffa61b6dbf7096ab7f600b0`. [Contextual replay](replay_local.py) · [Contextual integer record](local_result.json)

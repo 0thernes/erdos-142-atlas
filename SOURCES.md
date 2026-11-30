@@ -50,6 +50,7 @@ The source spine. Tiers: **P** primary (the actor's own record / the paper / the
 | S44 | Yi, Gill and Bu | 2026-11-30 accessed | P | [Four runners that are barely lonely](https://arxiv.org/html/2610.40694v1) | Preprint classification used for four-step equality |
 | S45 | Kevin O’Bryant | 2026-11-30 accessed | P | [Thick subsets that do not contain arithmetic progressions](https://math.colgate.edu/~integers/n18/n18.pdf) | Earlier affine torus argument and AP-type counting |
 | S46 | Neon 4 and the independent atlas replay | 2026-11-30 | P (local) | [Neon’s source and the separate verifier](lab/neon_plateau_replay/README.md) | All edges at cutoff 19 and an attaining word through 26 |
+| S48 | T. C. Brown and A. R. Freedman | 1989 | P | [Small sets which meet every long progression, Theorems 1–3](https://www.sfu.ca/~vjungic/tbrown/tom-38.pdf) | Growing progression length, hitting bound and earlier diagonal examples |
 | S47 | Codex sparse-difference investigation | 2026-11-30 | P (local) | [Pair proofs](seats/astra-pair-formulas.md) · [Cutoff-27 certificate](lab/astra_step27/README.md) | Quantifiers, exact sparse values and the first post-plateau upper bound |
 
 ---

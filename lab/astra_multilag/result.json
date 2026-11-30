@@ -457,6 +457,52 @@
       "adjacent_context_slack": -6
     }
   },
+  "alternative_period_27_word": "000000000000101101000101101",
+  "alternative_circulation": {
+    "multiplicities": [
+      3,
+      3,
+      1
+    ],
+    "length": 172,
+    "ones": 50,
+    "density": "25/86",
+    "surpluses_by_lag_1_to_27": [
+      24,
+      16,
+      18,
+      28,
+      24,
+      34,
+      24,
+      28,
+      12,
+      28,
+      18,
+      22,
+      24,
+      32,
+      30,
+      28,
+      24,
+      16,
+      36,
+      22,
+      0,
+      22,
+      30,
+      16,
+      12,
+      28,
+      0
+    ],
+    "negative_lags": [],
+    "tight_lags": [
+      21,
+      27
+    ],
+    "adjacent_context_slack": 0
+  },
   "sharp_prices_for_21_and_27": [
     "1/344",
     "7/344"

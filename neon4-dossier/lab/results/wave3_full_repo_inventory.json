@@ -1,0 +1,6068 @@
+{
+  "totals": {
+    "files": 848,
+    "bytes": 37592844,
+    "lines": 250316,
+    "tokens": 2703374,
+    "chars": 21565160
+  },
+  "by_top_dir": {
+    "<ROOT>": {
+      "files": 56,
+      "bytes": 2153342,
+      "lines": 12296,
+      "tokens": 113795,
+      "chars": 954941
+    },
+    ".cursor": {
+      "files": 1,
+      "bytes": 754,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    ".github": {
+      "files": 4,
+      "bytes": 3917,
+      "lines": 143,
+      "tokens": 423,
+      "chars": 3912
+    },
+    "docs": {
+      "files": 3,
+      "bytes": 8887,
+      "lines": 145,
+      "tokens": 1337,
+      "chars": 8626
+    },
+    "erdos142-codex-computation": {
+      "files": 6,
+      "bytes": 43790,
+      "lines": 1370,
+      "tokens": 4756,
+      "chars": 42938
+    },
+    "erdos142-opus-computation": {
+      "files": 309,
+      "bytes": 6042318,
+      "lines": 84771,
+      "tokens": 276786,
+      "chars": 2272786
+    },
+    "grok-dossier": {
+      "files": 45,
+      "bytes": 598525,
+      "lines": 2864,
+      "tokens": 46516,
+      "chars": 390951
+    },
+    "lab": {
+      "files": 70,
+      "bytes": 737307,
+      "lines": 23336,
+      "tokens": 63811,
+      "chars": 719488
+    },
+    "lean": {
+      "files": 5,
+      "bytes": 6143,
+      "lines": 159,
+      "tokens": 1151,
+      "chars": 5934
+    },
+    "mcode-lab": {
+      "files": 32,
+      "bytes": 533613,
+      "lines": 10409,
+      "tokens": 37337,
+      "chars": 321038
+    },
+    "neon4-dossier": {
+      "files": 51,
+      "bytes": 6756389,
+      "lines": 14516,
+      "tokens": 59753,
+      "chars": 537262
+    },
+    "opus-dossier": {
+      "files": 60,
+      "bytes": 5666788,
+      "lines": 27273,
+      "tokens": 236662,
+      "chars": 2078008
+    },
+    "reports": {
+      "files": 1,
+      "bytes": 201319,
+      "lines": 756,
+      "tokens": 30426,
+      "chars": 197749
+    },
+    "research_notes": {
+      "files": 166,
+      "bytes": 13012786,
+      "lines": 56151,
+      "tokens": 1683140,
+      "chars": 12890904
+    },
+    "scripts": {
+      "files": 4,
+      "bytes": 138370,
+      "lines": 1338,
+      "tokens": 14258,
+      "chars": 138216
+    },
+    "seats": {
+      "files": 23,
+      "bytes": 466369,
+      "lines": 1278,
+      "tokens": 26301,
+      "chars": 185456
+    },
+    "white-paper": {
+      "files": 12,
+      "bytes": 1222227,
+      "lines": 13511,
+      "tokens": 106922,
+      "chars": 816951
+    }
+  },
+  "files": [
+    {
+      "path": ".editorconfig",
+      "bytes": 355,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 561,
+      "lines": 27,
+      "tokens": 57,
+      "chars": 561
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 392,
+      "lines": 38,
+      "tokens": 59,
+      "chars": 392
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 9138,
+      "lines": 134,
+      "tokens": 1247,
+      "chars": 9055
+    },
+    {
+      "path": "ATLAS.md",
+      "bytes": 38895,
+      "lines": 463,
+      "tokens": 6078,
+      "chars": 38046
+    },
+    {
+      "path": "AUDIT_DOC_MAP.md",
+      "bytes": 25883,
+      "lines": 220,
+      "tokens": 2717,
+      "chars": 24903
+    },
+    {
+      "path": "AUDIT_FINDINGS.tsv",
+      "bytes": 2741,
+      "lines": 12,
+      "tokens": 316,
+      "chars": 2720
+    },
+    {
+      "path": "AUDIT_INVENTORY.csv",
+      "bytes": 139682,
+      "lines": 817,
+      "tokens": 1492,
+      "chars": 138698
+    },
+    {
+      "path": "AUDIT_REVIEW.md",
+      "bytes": 11666,
+      "lines": 173,
+      "tokens": 1272,
+      "chars": 11419
+    },
+    {
+      "path": "BOUND_ZOO.csv",
+      "bytes": 14532,
+      "lines": 79,
+      "tokens": 1361,
+      "chars": 14447
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 4055,
+      "lines": 58,
+      "tokens": 570,
+      "chars": 3995
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 871,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 11,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 11
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "bytes": 1583,
+      "lines": 31,
+      "tokens": 209,
+      "chars": 1583
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 1409,
+      "lines": 39,
+      "tokens": 222,
+      "chars": 1409
+    },
+    {
+      "path": "CROSS_MODEL.md",
+      "bytes": 7735,
+      "lines": 80,
+      "tokens": 1130,
+      "chars": 7610
+    },
+    {
+      "path": "DEDUPE.md",
+      "bytes": 7233,
+      "lines": 144,
+      "tokens": 1047,
+      "chars": 7159
+    },
+    {
+      "path": "ERDOS_142.md",
+      "bytes": 14620,
+      "lines": 77,
+      "tokens": 2062,
+      "chars": 14596
+    },
+    {
+      "path": "Erdos-142-research-packet.zip",
+      "bytes": 433769,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "Erdos-142-research.pdf",
+      "bytes": 472197,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "FINDINGS.tsv",
+      "bytes": 64285,
+      "lines": 270,
+      "tokens": 8904,
+      "chars": 64013
+    },
+    {
+      "path": "FORMALIZATION.md",
+      "bytes": 9506,
+      "lines": 162,
+      "tokens": 1503,
+      "chars": 9289
+    },
+    {
+      "path": "FRONTIER.md",
+      "bytes": 10761,
+      "lines": 45,
+      "tokens": 1272,
+      "chars": 10658
+    },
+    {
+      "path": "GEMINI.md",
+      "bytes": 13,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 13
+    },
+    {
+      "path": "Google AI Search Ideas.txt",
+      "bytes": 377166,
+      "lines": 3643,
+      "tokens": 52744,
+      "chars": 368978
+    },
+    {
+      "path": "HARDENING_LOG.md",
+      "bytes": 6537,
+      "lines": 99,
+      "tokens": 906,
+      "chars": 6423
+    },
+    {
+      "path": "HYPOTHESES.md",
+      "bytes": 7784,
+      "lines": 122,
+      "tokens": 1118,
+      "chars": 7600
+    },
+    {
+      "path": "INDEX.md",
+      "bytes": 4464,
+      "lines": 96,
+      "tokens": 665,
+      "chars": 4426
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1287,
+      "lines": 27,
+      "tokens": 201,
+      "chars": 1287
+    },
+    {
+      "path": "LINK_STATUS.tsv",
+      "bytes": 2237,
+      "lines": 29,
+      "tokens": 144,
+      "chars": 2236
+    },
+    {
+      "path": "MANIFEST.sha256",
+      "bytes": 94586,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "MYTHS.md",
+      "bytes": 5356,
+      "lines": 111,
+      "tokens": 772,
+      "chars": 5260
+    },
+    {
+      "path": "PORTALS.csv",
+      "bytes": 4959,
+      "lines": 61,
+      "tokens": 325,
+      "chars": 4898
+    },
+    {
+      "path": "PROGRAMS.md",
+      "bytes": 8814,
+      "lines": 152,
+      "tokens": 1279,
+      "chars": 8719
+    },
+    {
+      "path": "README.md",
+      "bytes": 8509,
+      "lines": 126,
+      "tokens": 1256,
+      "chars": 8438
+    },
+    {
+      "path": "RELEASE_MANIFEST.sha256",
+      "bytes": 94750,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "REPORT FROM ABLITERATED GLM 5.3.txt",
+      "bytes": 54097,
+      "lines": 533,
+      "tokens": 8281,
+      "chars": 52879
+    },
+    {
+      "path": "RESEARCH_ROUTES.md",
+      "bytes": 18183,
+      "lines": 84,
+      "tokens": 2493,
+      "chars": 18155
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 1234,
+      "lines": 36,
+      "tokens": 223,
+      "chars": 1219
+    },
+    {
+      "path": "SCALE_COMPARISON.md",
+      "bytes": 10428,
+      "lines": 62,
+      "tokens": 1423,
+      "chars": 10421
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 694,
+      "lines": 17,
+      "tokens": 110,
+      "chars": 694
+    },
+    {
+      "path": "SELF_MODEL.md",
+      "bytes": 6038,
+      "lines": 119,
+      "tokens": 1087,
+      "chars": 6014
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 8241,
+      "lines": 70,
+      "tokens": 1155,
+      "chars": 8164
+    },
+    {
+      "path": "SUPPORT.md",
+      "bytes": 987,
+      "lines": 25,
+      "tokens": 160,
+      "chars": 985
+    },
+    {
+      "path": "VERSION",
+      "bytes": 6,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 6
+    },
+    {
+      "path": "ZONES.csv",
+      "bytes": 10043,
+      "lines": 81,
+      "tokens": 1030,
+      "chars": 9962
+    },
+    {
+      "path": "build_report.py",
+      "bytes": 3297,
+      "lines": 75,
+      "tokens": 342,
+      "chars": 3290
+    },
+    {
+      "path": "e2e-results.txt",
+      "bytes": 3655,
+      "lines": 96,
+      "tokens": 455,
+      "chars": 3647
+    },
+    {
+      "path": "half-extension.png",
+      "bytes": 84041,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "half_extension.json",
+      "bytes": 48052,
+      "lines": 3378,
+      "tokens": 4156,
+      "chars": 44674
+    },
+    {
+      "path": "half_extension.py",
+      "bytes": 5652,
+      "lines": 140,
+      "tokens": 688,
+      "chars": 5652
+    },
+    {
+      "path": "justfile",
+      "bytes": 958,
+      "lines": 37,
+      "tokens": 124,
+      "chars": 955
+    },
+    {
+      "path": "llms.txt",
+      "bytes": 1777,
+      "lines": 35,
+      "tokens": 194,
+      "chars": 1767
+    },
+    {
+      "path": "period19.py",
+      "bytes": 1989,
+      "lines": 44,
+      "tokens": 282,
+      "chars": 1989
+    },
+    {
+      "path": "plot_halves.py",
+      "bytes": 2266,
+      "lines": 43,
+      "tokens": 231,
+      "chars": 2264
+    },
+    {
+      "path": "verify_halves.py",
+      "bytes": 3362,
+      "lines": 83,
+      "tokens": 430,
+      "chars": 3362
+    },
+    {
+      "path": ".cursor/rules/build-standard.mdc",
+      "bytes": 754,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug.yml",
+      "bytes": 1354,
+      "lines": 58,
+      "tokens": 162,
+      "chars": 1353
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "bytes": 327,
+      "lines": 8,
+      "tokens": 27,
+      "chars": 327
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature.yml",
+      "bytes": 769,
+      "lines": 32,
+      "tokens": 89,
+      "chars": 765
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 1467,
+      "lines": 45,
+      "tokens": 145,
+      "chars": 1467
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 3145,
+      "lines": 57,
+      "tokens": 420,
+      "chars": 3047
+    },
+    {
+      "path": "docs/glossary.md",
+      "bytes": 2686,
+      "lines": 36,
+      "tokens": 396,
+      "chars": 2544
+    },
+    {
+      "path": "docs/methods.md",
+      "bytes": 3056,
+      "lines": 52,
+      "tokens": 521,
+      "chars": 3035
+    },
+    {
+      "path": "erdos142-codex-computation/README.md",
+      "bytes": 8995,
+      "lines": 71,
+      "tokens": 1303,
+      "chars": 8979
+    },
+    {
+      "path": "erdos142-codex-computation/certificates.json",
+      "bytes": 7398,
+      "lines": 338,
+      "tokens": 602,
+      "chars": 7060
+    },
+    {
+      "path": "erdos142-codex-computation/constraint_cores.json",
+      "bytes": 9074,
+      "lines": 498,
+      "tokens": 708,
+      "chars": 8576
+    },
+    {
+      "path": "erdos142-codex-computation/constraint_cores.py",
+      "bytes": 4690,
+      "lines": 127,
+      "tokens": 519,
+      "chars": 4690
+    },
+    {
+      "path": "erdos142-codex-computation/critical_orbit.py",
+      "bytes": 4993,
+      "lines": 108,
+      "tokens": 615,
+      "chars": 4993
+    },
+    {
+      "path": "erdos142-codex-computation/finite_range.py",
+      "bytes": 8640,
+      "lines": 228,
+      "tokens": 1009,
+      "chars": 8640
+    },
+    {
+      "path": "erdos142-opus-computation/MANIFEST.sha256",
+      "bytes": 4062,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/README.md",
+      "bytes": 5904,
+      "lines": 99,
+      "tokens": 829,
+      "chars": 5835
+    },
+    {
+      "path": "erdos142-opus-computation/rk_exact.exe",
+      "bytes": 78028,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/MANIFEST.sha256",
+      "bytes": 6708,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/README.md",
+      "bytes": 4752,
+      "lines": 60,
+      "tokens": 585,
+      "chars": 4732
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/constraint_cores_independent.py",
+      "bytes": 2817,
+      "lines": 76,
+      "tokens": 377,
+      "chars": 2817
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/doubling_defects.py",
+      "bytes": 1445,
+      "lines": 42,
+      "tokens": 204,
+      "chars": 1445
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/half_extension_independent.py",
+      "bytes": 8995,
+      "lines": 233,
+      "tokens": 1148,
+      "chars": 8995
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/independent_density.py",
+      "bytes": 16219,
+      "lines": 441,
+      "tokens": 2109,
+      "chars": 16219
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/oeis_crosscheck.py",
+      "bytes": 4016,
+      "lines": 101,
+      "tokens": 406,
+      "chars": 4016
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/period_check_D19.py",
+      "bytes": 3733,
+      "lines": 100,
+      "tokens": 575,
+      "chars": 3733
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/prefix_bruteforce_check.py",
+      "bytes": 1706,
+      "lines": 55,
+      "tokens": 230,
+      "chars": 1706
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/results_constraint_cores_independent.json",
+      "bytes": 21966,
+      "lines": 2313,
+      "tokens": 2831,
+      "chars": 19653
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/results_doubling_defects.json",
+      "bytes": 1832,
+      "lines": 183,
+      "tokens": 211,
+      "chars": 1650
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/results_half_extension_independent.json",
+      "bytes": 35449,
+      "lines": 1510,
+      "tokens": 2768,
+      "chars": 33939
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/results_independent_density.json",
+      "bytes": 27639,
+      "lines": 1182,
+      "tokens": 2297,
+      "chars": 26457
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/results_oeis_crosscheck.json",
+      "bytes": 317,
+      "lines": 11,
+      "tokens": 27,
+      "chars": 306
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/results_period_check_D19.json",
+      "bytes": 8462,
+      "lines": 546,
+      "tokens": 954,
+      "chars": 7916
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/results_prefix_bruteforce_check.json",
+      "bytes": 50,
+      "lines": 4,
+      "tokens": 6,
+      "chars": 46
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/results_sandwich_prefix.json",
+      "bytes": 26599,
+      "lines": 1616,
+      "tokens": 2315,
+      "chars": 24983
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/results_uniqueness.json",
+      "bytes": 7623,
+      "lines": 460,
+      "tokens": 676,
+      "chars": 7163
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/sandwich_and_prefix.py",
+      "bytes": 7495,
+      "lines": 181,
+      "tokens": 1004,
+      "chars": 7495
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/uniqueness_check.py",
+      "bytes": 4659,
+      "lines": 134,
+      "tokens": 535,
+      "chars": 4659
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/codex_generate/certificates.json",
+      "bytes": 7398,
+      "lines": 338,
+      "tokens": 602,
+      "chars": 7060
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/codex_generate/finite_range.py",
+      "bytes": 8640,
+      "lines": 228,
+      "tokens": 1009,
+      "chars": 8640
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/codex_verify/certificates.json",
+      "bytes": 7398,
+      "lines": 338,
+      "tokens": 602,
+      "chars": 7060
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.json",
+      "bytes": 9074,
+      "lines": 498,
+      "tokens": 708,
+      "chars": 8576
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.py",
+      "bytes": 4690,
+      "lines": 127,
+      "tokens": 519,
+      "chars": 4690
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/codex_verify/critical_orbit.py",
+      "bytes": 4993,
+      "lines": 108,
+      "tokens": 615,
+      "chars": 4993
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/codex_verify/finite_range.py",
+      "bytes": 8640,
+      "lines": 228,
+      "tokens": 1009,
+      "chars": 8640
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension.json",
+      "bytes": 48052,
+      "lines": 3378,
+      "tokens": 4156,
+      "chars": 44674
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension.py",
+      "bytes": 5652,
+      "lines": 140,
+      "tokens": 688,
+      "chars": 5652
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regen_timed.json",
+      "bytes": 48052,
+      "lines": 3378,
+      "tokens": 4156,
+      "chars": 44674
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regenerated.json",
+      "bytes": 48052,
+      "lines": 3378,
+      "tokens": 4156,
+      "chars": 44674
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/half_extension_run/verify_halves.py",
+      "bytes": 3362,
+      "lines": 83,
+      "tokens": 430,
+      "chars": 3362
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/period19_run/half_extension.py",
+      "bytes": 5652,
+      "lines": 140,
+      "tokens": 688,
+      "chars": 5652
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/copies/period19_run/period19.py",
+      "bytes": 1989,
+      "lines": 44,
+      "tokens": 282,
+      "chars": 1989
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/inventory/inventory_diff.txt",
+      "bytes": 14491,
+      "lines": 301,
+      "tokens": 453,
+      "chars": 14171
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/inventory/inventory_end.txt",
+      "bytes": 41569,
+      "lines": 297,
+      "tokens": 392,
+      "chars": 41253
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/inventory/inventory_start.txt",
+      "bytes": 6452,
+      "lines": 50,
+      "tokens": 58,
+      "chars": 6402
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/literature_downloads/inENDREplus1.txt",
+      "bytes": 1321,
+      "lines": 93,
+      "tokens": 98,
+      "chars": 1321
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/literature_downloads/oENDREplus1.txt",
+      "bytes": 2112,
+      "lines": 115,
+      "tokens": 409,
+      "chars": 2112
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/constraint_cores_independent.log",
+      "bytes": 144,
+      "lines": 6,
+      "tokens": 15,
+      "chars": 143
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/constraint_cores_verify.log",
+      "bytes": 733,
+      "lines": 8,
+      "tokens": 183,
+      "chars": 730
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/critical_orbit.log",
+      "bytes": 466,
+      "lines": 12,
+      "tokens": 76,
+      "chars": 459
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/doubling_defects.log",
+      "bytes": 1028,
+      "lines": 5,
+      "tokens": 138,
+      "chars": 1024
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/finite_range_generate.log",
+      "bytes": 426,
+      "lines": 31,
+      "tokens": 105,
+      "chars": 402
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/finite_range_verify.log",
+      "bytes": 121,
+      "lines": 8,
+      "tokens": 13,
+      "chars": 120
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/finite_range_verify_py39.log",
+      "bytes": 81,
+      "lines": 6,
+      "tokens": 11,
+      "chars": 80
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/half_extension_independent.log",
+      "bytes": 30713,
+      "lines": 58,
+      "tokens": 2494,
+      "chars": 30660
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+      "bytes": 826,
+      "lines": 9,
+      "tokens": 63,
+      "chars": 818
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/half_extension_regen.log",
+      "bytes": 89,
+      "lines": 7,
+      "tokens": 9,
+      "chars": 89
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/independent_density.log",
+      "bytes": 18364,
+      "lines": 29,
+      "tokens": 1339,
+      "chars": 18340
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/oeis_crosscheck.log",
+      "bytes": 366,
+      "lines": 16,
+      "tokens": 34,
+      "chars": 355
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/period19_codex_run.log",
+      "bytes": 290,
+      "lines": 8,
+      "tokens": 59,
+      "chars": 287
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/period_check_D19.log",
+      "bytes": 6877,
+      "lines": 73,
+      "tokens": 823,
+      "chars": 6809
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/prefix_bruteforce_check.log",
+      "bytes": 93,
+      "lines": 6,
+      "tokens": 11,
+      "chars": 92
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/sandwich_and_prefix.log",
+      "bytes": 16169,
+      "lines": 30,
+      "tokens": 1397,
+      "chars": 16144
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/table_half_extension.md",
+      "bytes": 4095,
+      "lines": 52,
+      "tokens": 1601,
+      "chars": 4040
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/tables_finite_range.md",
+      "bytes": 4199,
+      "lines": 53,
+      "tokens": 1333,
+      "chars": 4104
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/uniqueness_check.log",
+      "bytes": 5305,
+      "lines": 29,
+      "tokens": 517,
+      "chars": 5281
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/logs/verify_halves.log",
+      "bytes": 121,
+      "lines": 6,
+      "tokens": 16,
+      "chars": 120
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/oeis_downloads/b003002.txt",
+      "bytes": 1365,
+      "lines": 227,
+      "tokens": 424,
+      "chars": 1365
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/oeis_downloads/b003003.txt",
+      "bytes": 872,
+      "lines": 142,
+      "tokens": 284,
+      "chars": 872
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/oeis_downloads/b003004.txt",
+      "bytes": 686,
+      "lines": 115,
+      "tokens": 230,
+      "chars": 686
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/oeis_downloads/b003005.txt",
+      "bytes": 910,
+      "lines": 147,
+      "tokens": 294,
+      "chars": 910
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/oeis_downloads/b051013.txt",
+      "bytes": 933,
+      "lines": 81,
+      "tokens": 162,
+      "chars": 933
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/oeis_downloads/b066369.txt",
+      "bytes": 371,
+      "lines": 37,
+      "tokens": 79,
+      "chars": 371
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/oeis_downloads/b262347.txt",
+      "bytes": 945,
+      "lines": 194,
+      "tokens": 282,
+      "chars": 945
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/V_MANIFEST.sha256",
+      "bytes": 7465,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_cores.json",
+      "bytes": 6511,
+      "lines": 348,
+      "tokens": 618,
+      "chars": 6164
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_cores.log",
+      "bytes": 944,
+      "lines": 88,
+      "tokens": 100,
+      "chars": 856
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_density.json",
+      "bytes": 19524,
+      "lines": 1579,
+      "tokens": 2207,
+      "chars": 17946
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_density.log",
+      "bytes": 10933,
+      "lines": 25,
+      "tokens": 1272,
+      "chars": 10908
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_enum.json",
+      "bytes": 2729,
+      "lines": 298,
+      "tokens": 332,
+      "chars": 2432
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_enum.log",
+      "bytes": 648,
+      "lines": 42,
+      "tokens": 74,
+      "chars": 606
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_extras.json",
+      "bytes": 4063,
+      "lines": 223,
+      "tokens": 303,
+      "chars": 3841
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_extras.log",
+      "bytes": 715,
+      "lines": 33,
+      "tokens": 99,
+      "chars": 682
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_half.json",
+      "bytes": 24101,
+      "lines": 1404,
+      "tokens": 2481,
+      "chars": 22698
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_half.log",
+      "bytes": 18506,
+      "lines": 196,
+      "tokens": 2175,
+      "chars": 18310
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_manifest.py",
+      "bytes": 1435,
+      "lines": 38,
+      "tokens": 156,
+      "chars": 1435
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_notes_check.json",
+      "bytes": 1842,
+      "lines": 174,
+      "tokens": 228,
+      "chars": 1669
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_notes_check.log",
+      "bytes": 1919,
+      "lines": 177,
+      "tokens": 243,
+      "chars": 1742
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_notes_check.py",
+      "bytes": 6595,
+      "lines": 142,
+      "tokens": 772,
+      "chars": 6577
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_orbits.json",
+      "bytes": 2773,
+      "lines": 219,
+      "tokens": 310,
+      "chars": 2555
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_orbits.log",
+      "bytes": 1200,
+      "lines": 12,
+      "tokens": 163,
+      "chars": 1188
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19.json",
+      "bytes": 2515,
+      "lines": 154,
+      "tokens": 248,
+      "chars": 2362
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19.log",
+      "bytes": 1953,
+      "lines": 66,
+      "tokens": 200,
+      "chars": 1887
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19ext.log",
+      "bytes": 2637,
+      "lines": 28,
+      "tokens": 402,
+      "chars": 2609
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19ext_41_68.json",
+      "bytes": 3312,
+      "lines": 198,
+      "tokens": 460,
+      "chars": 3115
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19par.log",
+      "bytes": 864,
+      "lines": 9,
+      "tokens": 135,
+      "chars": 855
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19par_60_68.json",
+      "bytes": 1083,
+      "lines": 65,
+      "tokens": 155,
+      "chars": 1019
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_sandwich.json",
+      "bytes": 16135,
+      "lines": 940,
+      "tokens": 1510,
+      "chars": 15196
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_sandwich.log",
+      "bytes": 12476,
+      "lines": 167,
+      "tokens": 1264,
+      "chars": 12309
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/v_verify.py",
+      "bytes": 35835,
+      "lines": 779,
+      "tokens": 4429,
+      "chars": 35834
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/constraint_cores_independent.log",
+      "bytes": 94,
+      "lines": 1,
+      "tokens": 8,
+      "chars": 93
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/constraint_cores_independent.py",
+      "bytes": 2817,
+      "lines": 76,
+      "tokens": 377,
+      "chars": 2817
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/doubling.log",
+      "bytes": 1021,
+      "lines": 4,
+      "tokens": 137,
+      "chars": 1017
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/doubling_defects.py",
+      "bytes": 1445,
+      "lines": 42,
+      "tokens": 204,
+      "chars": 1445
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/half_extension_independent.py",
+      "bytes": 8995,
+      "lines": 233,
+      "tokens": 1148,
+      "chars": 8995
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/half_ind.log",
+      "bytes": 30664,
+      "lines": 53,
+      "tokens": 2487,
+      "chars": 30611
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/independent_density.log",
+      "bytes": 18355,
+      "lines": 25,
+      "tokens": 1335,
+      "chars": 18330
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/independent_density.py",
+      "bytes": 16219,
+      "lines": 441,
+      "tokens": 2109,
+      "chars": 16219
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/oeis_crosscheck.log",
+      "bytes": 317,
+      "lines": 11,
+      "tokens": 27,
+      "chars": 306
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/oeis_crosscheck.py",
+      "bytes": 4016,
+      "lines": 101,
+      "tokens": 406,
+      "chars": 4016
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/p19.log",
+      "bytes": 4015,
+      "lines": 41,
+      "tokens": 487,
+      "chars": 3974
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/period_check_D19.py",
+      "bytes": 3733,
+      "lines": 100,
+      "tokens": 575,
+      "chars": 3733
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/prefix_bruteforce_check.log",
+      "bytes": 43,
+      "lines": 1,
+      "tokens": 4,
+      "chars": 42
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/prefix_bruteforce_check.py",
+      "bytes": 1706,
+      "lines": 55,
+      "tokens": 230,
+      "chars": 1706
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_constraint_cores_independent.json",
+      "bytes": 21966,
+      "lines": 2313,
+      "tokens": 2831,
+      "chars": 19653
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_doubling_defects.json",
+      "bytes": 1832,
+      "lines": 183,
+      "tokens": 211,
+      "chars": 1650
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_half_extension_independent.json",
+      "bytes": 35449,
+      "lines": 1510,
+      "tokens": 2768,
+      "chars": 33939
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_independent_density.json",
+      "bytes": 27638,
+      "lines": 1182,
+      "tokens": 2297,
+      "chars": 26456
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_oeis_crosscheck.json",
+      "bytes": 317,
+      "lines": 11,
+      "tokens": 27,
+      "chars": 306
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_period_check_D19_p40.json",
+      "bytes": 4944,
+      "lines": 322,
+      "tokens": 562,
+      "chars": 4622
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_prefix_bruteforce_check.json",
+      "bytes": 50,
+      "lines": 4,
+      "tokens": 6,
+      "chars": 46
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_sandwich_prefix.json",
+      "bytes": 26599,
+      "lines": 1616,
+      "tokens": 2315,
+      "chars": 24983
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_uniqueness.json",
+      "bytes": 7623,
+      "lines": 460,
+      "tokens": 676,
+      "chars": 7163
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/sandwich_and_prefix.log",
+      "bytes": 16119,
+      "lines": 25,
+      "tokens": 1390,
+      "chars": 16094
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/sandwich_and_prefix.py",
+      "bytes": 7495,
+      "lines": 181,
+      "tokens": 1004,
+      "chars": 7495
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/timings_b.txt",
+      "bytes": 85,
+      "lines": 1,
+      "tokens": 8,
+      "chars": 84
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/uniqueness_check.log",
+      "bytes": 5255,
+      "lines": 24,
+      "tokens": 510,
+      "chars": 5231
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/uniqueness_check.py",
+      "bytes": 4659,
+      "lines": 134,
+      "tokens": 535,
+      "chars": 4659
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/certificates.json",
+      "bytes": 7398,
+      "lines": 338,
+      "tokens": 602,
+      "chars": 7060
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/finite_range.py",
+      "bytes": 8640,
+      "lines": 228,
+      "tokens": 1009,
+      "chars": 8640
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/generate.log",
+      "bytes": 366,
+      "lines": 25,
+      "tokens": 99,
+      "chars": 341
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension.json",
+      "bytes": 48052,
+      "lines": 3378,
+      "tokens": 4156,
+      "chars": 44674
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension.py",
+      "bytes": 5652,
+      "lines": 140,
+      "tokens": 688,
+      "chars": 5652
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension_regen.json",
+      "bytes": 48052,
+      "lines": 3378,
+      "tokens": 4156,
+      "chars": 44674
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+      "bytes": 813,
+      "lines": 8,
+      "tokens": 62,
+      "chars": 805
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_regen.log",
+      "bytes": 0,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/verify_halves.log",
+      "bytes": 71,
+      "lines": 1,
+      "tokens": 9,
+      "chars": 70
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/verify_halves.py",
+      "bytes": 3362,
+      "lines": 83,
+      "tokens": 430,
+      "chars": 3362
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/half_extension.py",
+      "bytes": 5652,
+      "lines": 140,
+      "tokens": 688,
+      "chars": 5652
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+      "bytes": 792,
+      "lines": 8,
+      "tokens": 62,
+      "chars": 784
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/period19.log",
+      "bytes": 241,
+      "lines": 3,
+      "tokens": 52,
+      "chars": 238
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/period19.py",
+      "bytes": 1989,
+      "lines": 44,
+      "tokens": 282,
+      "chars": 1989
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/certificates.json",
+      "bytes": 7398,
+      "lines": 338,
+      "tokens": 602,
+      "chars": 7060
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores.json",
+      "bytes": 9074,
+      "lines": 498,
+      "tokens": 708,
+      "chars": 8576
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores.py",
+      "bytes": 4690,
+      "lines": 127,
+      "tokens": 519,
+      "chars": 4690
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores_verify.log",
+      "bytes": 684,
+      "lines": 3,
+      "tokens": 176,
+      "chars": 681
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/cores_py39.log",
+      "bytes": 684,
+      "lines": 3,
+      "tokens": 176,
+      "chars": 681
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_orbit.log",
+      "bytes": 417,
+      "lines": 7,
+      "tokens": 69,
+      "chars": 410
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_orbit.py",
+      "bytes": 4993,
+      "lines": 108,
+      "tokens": 615,
+      "chars": 4993
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_py39.log",
+      "bytes": 417,
+      "lines": 7,
+      "tokens": 69,
+      "chars": 410
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/finite_range.py",
+      "bytes": 8640,
+      "lines": 228,
+      "tokens": 1009,
+      "chars": 8640
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/timings.txt",
+      "bytes": 68,
+      "lines": 1,
+      "tokens": 9,
+      "chars": 67
+    },
+    {
+      "path": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/verify.log",
+      "bytes": 31,
+      "lines": 1,
+      "tokens": 4,
+      "chars": 30
+    },
+    {
+      "path": "erdos142-opus-computation/data/oeis/b003002.txt",
+      "bytes": 1350,
+      "lines": 212,
+      "tokens": 424,
+      "chars": 1350
+    },
+    {
+      "path": "erdos142-opus-computation/data/oeis/b003003.txt",
+      "bytes": 872,
+      "lines": 142,
+      "tokens": 284,
+      "chars": 872
+    },
+    {
+      "path": "erdos142-opus-computation/data/oeis/b003004.txt",
+      "bytes": 686,
+      "lines": 115,
+      "tokens": 230,
+      "chars": 686
+    },
+    {
+      "path": "erdos142-opus-computation/data/oeis/b003005.txt",
+      "bytes": 910,
+      "lines": 147,
+      "tokens": 294,
+      "chars": 910
+    },
+    {
+      "path": "erdos142-opus-computation/data/oeis/b262347.txt",
+      "bytes": 892,
+      "lines": 141,
+      "tokens": 282,
+      "chars": 892
+    },
+    {
+      "path": "erdos142-opus-computation/lean_drafts/FV142BridgeA.lean",
+      "bytes": 13934,
+      "lines": 300,
+      "tokens": 2446,
+      "chars": 13101
+    },
+    {
+      "path": "erdos142-opus-computation/lean_drafts/FV142BridgeB.lean",
+      "bytes": 17211,
+      "lines": 377,
+      "tokens": 2787,
+      "chars": 16182
+    },
+    {
+      "path": "erdos142-opus-computation/lean_drafts/FV142Variants.lean",
+      "bytes": 17283,
+      "lines": 340,
+      "tokens": 3191,
+      "chars": 16241
+    },
+    {
+      "path": "erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean",
+      "bytes": 13934,
+      "lines": 300,
+      "tokens": 2446,
+      "chars": 13101
+    },
+    {
+      "path": "erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean",
+      "bytes": 17211,
+      "lines": 377,
+      "tokens": 2787,
+      "chars": 16182
+    },
+    {
+      "path": "erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean",
+      "bytes": 17283,
+      "lines": 340,
+      "tokens": 3191,
+      "chars": 16241
+    },
+    {
+      "path": "erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt",
+      "bytes": 4942,
+      "lines": 77,
+      "tokens": 423,
+      "chars": 4942
+    },
+    {
+      "path": "erdos142-opus-computation/logs/constructions.log",
+      "bytes": 8889,
+      "lines": 426,
+      "tokens": 766,
+      "chars": 8463
+    },
+    {
+      "path": "erdos142-opus-computation/logs/inductive.log",
+      "bytes": 1621,
+      "lines": 24,
+      "tokens": 159,
+      "chars": 1597
+    },
+    {
+      "path": "erdos142-opus-computation/logs/k3_exact.log",
+      "bytes": 66,
+      "lines": 5,
+      "tokens": 9,
+      "chars": 65
+    },
+    {
+      "path": "erdos142-opus-computation/logs/k3_maxsets.log",
+      "bytes": 66,
+      "lines": 5,
+      "tokens": 9,
+      "chars": 65
+    },
+    {
+      "path": "erdos142-opus-computation/logs/k3_maxsets_part2.log",
+      "bytes": 65,
+      "lines": 5,
+      "tokens": 9,
+      "chars": 64
+    },
+    {
+      "path": "erdos142-opus-computation/logs/k4_exact.log",
+      "bytes": 65,
+      "lines": 5,
+      "tokens": 9,
+      "chars": 64
+    },
+    {
+      "path": "erdos142-opus-computation/logs/k5_exact.log",
+      "bytes": 66,
+      "lines": 5,
+      "tokens": 9,
+      "chars": 65
+    },
+    {
+      "path": "erdos142-opus-computation/logs/structure.log",
+      "bytes": 5429,
+      "lines": 428,
+      "tokens": 601,
+      "chars": 5001
+    },
+    {
+      "path": "erdos142-opus-computation/logs/uncanny.log",
+      "bytes": 6170,
+      "lines": 169,
+      "tokens": 318,
+      "chars": 6001
+    },
+    {
+      "path": "erdos142-opus-computation/logs/verify_exact.log",
+      "bytes": 2137,
+      "lines": 85,
+      "tokens": 157,
+      "chars": 2052
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/MANIFEST.sha256",
+      "bytes": 3911,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/README.md",
+      "bytes": 3797,
+      "lines": 64,
+      "tokens": 554,
+      "chars": 3768
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/plateau_check.py",
+      "bytes": 16556,
+      "lines": 421,
+      "tokens": 2056,
+      "chars": 16556
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/plateau_gen.c",
+      "bytes": 14489,
+      "lines": 375,
+      "tokens": 2167,
+      "chars": 14489
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/run_pipeline.py",
+      "bytes": 7116,
+      "lines": 155,
+      "tokens": 671,
+      "chars": 7116
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/check_D12_p56_q177.json",
+      "bytes": 796,
+      "lines": 27,
+      "tokens": 71,
+      "chars": 796
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/check_D13_p6_q19.json",
+      "bytes": 791,
+      "lines": 27,
+      "tokens": 71,
+      "chars": 791
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/check_D19_p8_q27.json",
+      "bytes": 1286,
+      "lines": 51,
+      "tokens": 124,
+      "chars": 1286
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/cycle_D18_p8_q27_cap1000.txt",
+      "bytes": 19,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 19
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/cycle_D19_p29_q98_cap1000.txt",
+      "bytes": 27,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 27
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/cycle_check_D18_p8_q27_cap1000.json",
+      "bytes": 420,
+      "lines": 20,
+      "tokens": 38,
+      "chars": 420
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/cycle_check_D19_p29_q98_cap1000.json",
+      "bytes": 429,
+      "lines": 20,
+      "tokens": 38,
+      "chars": 429
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/gen_D12_p56_q177.json",
+      "bytes": 281,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 281
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/gen_D13_p6_q19.json",
+      "bytes": 277,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 277
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/gen_D18_p8_q27_cap1000.json",
+      "bytes": 381,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 381
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/gen_D19_p29_q98_cap1000.json",
+      "bytes": 386,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 386
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/gen_D19_p8_q27.json",
+      "bytes": 286,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 286
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/h_D12_p56_q177.u16le.gz",
+      "bytes": 27841,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/h_D13_p6_q19.u8.gz",
+      "bytes": 26010,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/h_D19_p8_q27.u8.gz",
+      "bytes": 1556102,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/pipeline_summary.json",
+      "bytes": 4811,
+      "lines": 173,
+      "tokens": 335,
+      "chars": 4811
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/timings_seconds.json",
+      "bytes": 337,
+      "lines": 14,
+      "tokens": 26,
+      "chars": 337
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run1/words_maxstep26.json",
+      "bytes": 2456,
+      "lines": 139,
+      "tokens": 225,
+      "chars": 2456
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/check_D12_p56_q177.json",
+      "bytes": 796,
+      "lines": 27,
+      "tokens": 71,
+      "chars": 796
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/check_D13_p6_q19.json",
+      "bytes": 791,
+      "lines": 27,
+      "tokens": 71,
+      "chars": 791
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/check_D19_p8_q27.json",
+      "bytes": 1286,
+      "lines": 51,
+      "tokens": 124,
+      "chars": 1286
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/cycle_D18_p8_q27_cap1000.txt",
+      "bytes": 19,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 19
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/cycle_D19_p29_q98_cap1000.txt",
+      "bytes": 27,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 27
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/cycle_check_D18_p8_q27_cap1000.json",
+      "bytes": 420,
+      "lines": 20,
+      "tokens": 38,
+      "chars": 420
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/cycle_check_D19_p29_q98_cap1000.json",
+      "bytes": 429,
+      "lines": 20,
+      "tokens": 38,
+      "chars": 429
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/gen_D12_p56_q177.json",
+      "bytes": 281,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 281
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/gen_D13_p6_q19.json",
+      "bytes": 277,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 277
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/gen_D18_p8_q27_cap1000.json",
+      "bytes": 381,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 381
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/gen_D19_p29_q98_cap1000.json",
+      "bytes": 386,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 386
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/gen_D19_p8_q27.json",
+      "bytes": 286,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 286
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/h_D12_p56_q177.u16le.gz",
+      "bytes": 27841,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/h_D13_p6_q19.u8.gz",
+      "bytes": 26010,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/h_D19_p8_q27.u8.gz",
+      "bytes": 1556102,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/pipeline_summary.json",
+      "bytes": 4811,
+      "lines": 173,
+      "tokens": 335,
+      "chars": 4811
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/timings_seconds.json",
+      "bytes": 338,
+      "lines": 14,
+      "tokens": 26,
+      "chars": 338
+    },
+    {
+      "path": "erdos142-opus-computation/plateau_d19/out/run2/words_maxstep26.json",
+      "bytes": 2456,
+      "lines": 139,
+      "tokens": 225,
+      "chars": 2456
+    },
+    {
+      "path": "erdos142-opus-computation/results/constructions_large.csv",
+      "bytes": 7978,
+      "lines": 62,
+      "tokens": 62,
+      "chars": 7916
+    },
+    {
+      "path": "erdos142-opus-computation/results/constructions_small.csv",
+      "bytes": 3606,
+      "lines": 212,
+      "tokens": 212,
+      "chars": 3394
+    },
+    {
+      "path": "erdos142-opus-computation/results/constructions_summary.json",
+      "bytes": 8887,
+      "lines": 426,
+      "tokens": 766,
+      "chars": 8462
+    },
+    {
+      "path": "erdos142-opus-computation/results/exact_summary.json",
+      "bytes": 2135,
+      "lines": 85,
+      "tokens": 157,
+      "chars": 2051
+    },
+    {
+      "path": "erdos142-opus-computation/results/exact_values.csv",
+      "bytes": 22545,
+      "lines": 369,
+      "tokens": 4162,
+      "chars": 22176
+    },
+    {
+      "path": "erdos142-opus-computation/results/inductive_fits.json",
+      "bytes": 88617,
+      "lines": 4606,
+      "tokens": 7490,
+      "chars": 84012
+    },
+    {
+      "path": "erdos142-opus-computation/results/k3_exact_raw.csv",
+      "bytes": 6209,
+      "lines": 154,
+      "tokens": 748,
+      "chars": 6055
+    },
+    {
+      "path": "erdos142-opus-computation/results/k3_inductive_table.csv",
+      "bytes": 21403,
+      "lines": 212,
+      "tokens": 212,
+      "chars": 21191
+    },
+    {
+      "path": "erdos142-opus-computation/results/k3_maxsets.csv",
+      "bytes": 34532,
+      "lines": 109,
+      "tokens": 11235,
+      "chars": 34423
+    },
+    {
+      "path": "erdos142-opus-computation/results/k3_maxsets_raw.csv",
+      "bytes": 31302,
+      "lines": 101,
+      "tokens": 10039,
+      "chars": 31201
+    },
+    {
+      "path": "erdos142-opus-computation/results/k3_maxsets_raw_part2.csv",
+      "bytes": 3960,
+      "lines": 10,
+      "tokens": 1198,
+      "chars": 3950
+    },
+    {
+      "path": "erdos142-opus-computation/results/k4_exact_raw.csv",
+      "bytes": 6318,
+      "lines": 111,
+      "tokens": 1236,
+      "chars": 6207
+    },
+    {
+      "path": "erdos142-opus-computation/results/k4_inductive_table.csv",
+      "bytes": 14314,
+      "lines": 143,
+      "tokens": 143,
+      "chars": 14171
+    },
+    {
+      "path": "erdos142-opus-computation/results/k5_exact_raw.csv",
+      "bytes": 8627,
+      "lines": 109,
+      "tokens": 2183,
+      "chars": 8518
+    },
+    {
+      "path": "erdos142-opus-computation/results/k5_inductive_table.csv",
+      "bytes": 11501,
+      "lines": 116,
+      "tokens": 116,
+      "chars": 11385
+    },
+    {
+      "path": "erdos142-opus-computation/results/structure_checks.json",
+      "bytes": 19234,
+      "lines": 1670,
+      "tokens": 2135,
+      "chars": 17565
+    },
+    {
+      "path": "erdos142-opus-computation/results/summary_all.json",
+      "bytes": 8003,
+      "lines": 598,
+      "tokens": 805,
+      "chars": 7406
+    },
+    {
+      "path": "erdos142-opus-computation/results/uncanny_bounds.csv",
+      "bytes": 9838,
+      "lines": 146,
+      "tokens": 146,
+      "chars": 9692
+    },
+    {
+      "path": "erdos142-opus-computation/results/uncanny_bounds.json",
+      "bytes": 33624,
+      "lines": 969,
+      "tokens": 1829,
+      "chars": 32656
+    },
+    {
+      "path": "erdos142-opus-computation/src/constructions.py",
+      "bytes": 12003,
+      "lines": 330,
+      "tokens": 1640,
+      "chars": 12003
+    },
+    {
+      "path": "erdos142-opus-computation/src/finalize.py",
+      "bytes": 3675,
+      "lines": 85,
+      "tokens": 310,
+      "chars": 3673
+    },
+    {
+      "path": "erdos142-opus-computation/src/inductive.py",
+      "bytes": 10690,
+      "lines": 243,
+      "tokens": 1273,
+      "chars": 10690
+    },
+    {
+      "path": "erdos142-opus-computation/src/rk_exact.c",
+      "bytes": 18723,
+      "lines": 446,
+      "tokens": 3002,
+      "chars": 18723
+    },
+    {
+      "path": "erdos142-opus-computation/src/rk_exact.exe",
+      "bytes": 78028,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/src/structure.py",
+      "bytes": 8741,
+      "lines": 198,
+      "tokens": 1132,
+      "chars": 8741
+    },
+    {
+      "path": "erdos142-opus-computation/src/uncanny.py",
+      "bytes": 14073,
+      "lines": 295,
+      "tokens": 1901,
+      "chars": 14073
+    },
+    {
+      "path": "erdos142-opus-computation/src/verify_exact.py",
+      "bytes": 6349,
+      "lines": 145,
+      "tokens": 765,
+      "chars": 6349
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/data/oeis/b003002.txt",
+      "bytes": 1350,
+      "lines": 212,
+      "tokens": 424,
+      "chars": 1350
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/data/oeis/b003003.txt",
+      "bytes": 872,
+      "lines": 142,
+      "tokens": 284,
+      "chars": 872
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/data/oeis/b003004.txt",
+      "bytes": 686,
+      "lines": 115,
+      "tokens": 230,
+      "chars": 686
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/data/oeis/b003005.txt",
+      "bytes": 910,
+      "lines": 147,
+      "tokens": 294,
+      "chars": 910
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/data/oeis/b262347.txt",
+      "bytes": 892,
+      "lines": 141,
+      "tokens": 282,
+      "chars": 892
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/brute_k3.csv",
+      "bytes": 824,
+      "lines": 51,
+      "tokens": 51,
+      "chars": 773
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/brute_k3_long.csv",
+      "bytes": 1269,
+      "lines": 76,
+      "tokens": 76,
+      "chars": 1193
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/brute_k4.csv",
+      "bytes": 1187,
+      "lines": 71,
+      "tokens": 71,
+      "chars": 1116
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/brute_k5.csv",
+      "bytes": 1200,
+      "lines": 71,
+      "tokens": 71,
+      "chars": 1129
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/compare_exact.json",
+      "bytes": 4420,
+      "lines": 496,
+      "tokens": 555,
+      "chars": 3925
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k3_count_rerun.csv",
+      "bytes": 24422,
+      "lines": 89,
+      "tokens": 7781,
+      "chars": 24333
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k3_count_rerun.log",
+      "bytes": 22,
+      "lines": 1,
+      "tokens": 3,
+      "chars": 21
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k3_dec_O2.csv",
+      "bytes": 4583,
+      "lines": 121,
+      "tokens": 555,
+      "chars": 4462
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k3_dec_O2.log",
+      "bytes": 21,
+      "lines": 1,
+      "tokens": 3,
+      "chars": 20
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k3_dec_rerun.csv",
+      "bytes": 5561,
+      "lines": 142,
+      "tokens": 669,
+      "chars": 5419
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k3_dec_rerun.log",
+      "bytes": 23,
+      "lines": 1,
+      "tokens": 3,
+      "chars": 22
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k3_noWa.csv",
+      "bytes": 216,
+      "lines": 9,
+      "tokens": 14,
+      "chars": 207
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k3_noWa.log",
+      "bytes": 0,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k3_noWa24.csv",
+      "bytes": 0,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k3_time.txt",
+      "bytes": 43,
+      "lines": 4,
+      "tokens": 6,
+      "chars": 43
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k4_dec_rerun.csv",
+      "bytes": 5031,
+      "lines": 96,
+      "tokens": 954,
+      "chars": 4935
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k4_dec_rerun.log",
+      "bytes": 23,
+      "lines": 1,
+      "tokens": 3,
+      "chars": 22
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k4_time.txt",
+      "bytes": 43,
+      "lines": 4,
+      "tokens": 6,
+      "chars": 43
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k5_dec_O2.csv",
+      "bytes": 8167,
+      "lines": 101,
+      "tokens": 2111,
+      "chars": 8066
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k5_dec_O2.log",
+      "bytes": 21,
+      "lines": 1,
+      "tokens": 3,
+      "chars": 20
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k5_dec_rerun.csv",
+      "bytes": 8592,
+      "lines": 108,
+      "tokens": 2182,
+      "chars": 8484
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k5_dec_rerun.log",
+      "bytes": 23,
+      "lines": 1,
+      "tokens": 3,
+      "chars": 22
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/k5_time.txt",
+      "bytes": 43,
+      "lines": 4,
+      "tokens": 6,
+      "chars": 43
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/lead_changes.json",
+      "bytes": 1721,
+      "lines": 122,
+      "tokens": 148,
+      "chars": 1600
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/rerun_constructions.log",
+      "bytes": 8889,
+      "lines": 426,
+      "tokens": 766,
+      "chars": 8463
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/rerun_inductive.log",
+      "bytes": 1621,
+      "lines": 24,
+      "tokens": 159,
+      "chars": 1597
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/rerun_structure.log",
+      "bytes": 5429,
+      "lines": 428,
+      "tokens": 601,
+      "chars": 5001
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/rerun_uncanny.log",
+      "bytes": 6170,
+      "lines": 169,
+      "tokens": 318,
+      "chars": 6001
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/rerun_verify_exact.log",
+      "bytes": 2137,
+      "lines": 85,
+      "tokens": 157,
+      "chars": 2052
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/verify_constructions.json",
+      "bytes": 5506,
+      "lines": 329,
+      "tokens": 521,
+      "chars": 5178
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/verify_constructions.log",
+      "bytes": 5508,
+      "lines": 329,
+      "tokens": 521,
+      "chars": 5179
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/verify_misc.json",
+      "bytes": 10616,
+      "lines": 546,
+      "tokens": 890,
+      "chars": 10071
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/out/verify_misc.log",
+      "bytes": 10618,
+      "lines": 546,
+      "tokens": 890,
+      "chars": 10072
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/constructions_large.csv",
+      "bytes": 7978,
+      "lines": 62,
+      "tokens": 62,
+      "chars": 7916
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/constructions_small.csv",
+      "bytes": 3606,
+      "lines": 212,
+      "tokens": 212,
+      "chars": 3394
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/constructions_summary.json",
+      "bytes": 8887,
+      "lines": 426,
+      "tokens": 766,
+      "chars": 8462
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/exact_summary.json",
+      "bytes": 2135,
+      "lines": 85,
+      "tokens": 157,
+      "chars": 2051
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/exact_values.csv",
+      "bytes": 22545,
+      "lines": 369,
+      "tokens": 4162,
+      "chars": 22176
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/inductive_fits.json",
+      "bytes": 88617,
+      "lines": 4606,
+      "tokens": 7490,
+      "chars": 84012
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/k3_exact_raw.csv",
+      "bytes": 6209,
+      "lines": 154,
+      "tokens": 748,
+      "chars": 6055
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/k3_inductive_table.csv",
+      "bytes": 21403,
+      "lines": 212,
+      "tokens": 212,
+      "chars": 21191
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/k3_maxsets.csv",
+      "bytes": 34532,
+      "lines": 109,
+      "tokens": 11235,
+      "chars": 34423
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/k3_maxsets_raw.csv",
+      "bytes": 31302,
+      "lines": 101,
+      "tokens": 10039,
+      "chars": 31201
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/k3_maxsets_raw_part2.csv",
+      "bytes": 3960,
+      "lines": 10,
+      "tokens": 1198,
+      "chars": 3950
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/k4_exact_raw.csv",
+      "bytes": 6318,
+      "lines": 111,
+      "tokens": 1236,
+      "chars": 6207
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/k4_inductive_table.csv",
+      "bytes": 14314,
+      "lines": 143,
+      "tokens": 143,
+      "chars": 14171
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/k5_exact_raw.csv",
+      "bytes": 8627,
+      "lines": 109,
+      "tokens": 2183,
+      "chars": 8518
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/k5_inductive_table.csv",
+      "bytes": 11501,
+      "lines": 116,
+      "tokens": 116,
+      "chars": 11385
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/structure_checks.json",
+      "bytes": 19234,
+      "lines": 1670,
+      "tokens": 2135,
+      "chars": 17565
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/uncanny_bounds.csv",
+      "bytes": 9838,
+      "lines": 146,
+      "tokens": 146,
+      "chars": 9692
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/results/uncanny_bounds.json",
+      "bytes": 33624,
+      "lines": 969,
+      "tokens": 1829,
+      "chars": 32656
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/brute_indep.c",
+      "bytes": 2806,
+      "lines": 79,
+      "tokens": 475,
+      "chars": 2806
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/brute_indep.exe",
+      "bytes": 62765,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/compare_exact.py",
+      "bytes": 5667,
+      "lines": 133,
+      "tokens": 657,
+      "chars": 5667
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/constructions.py",
+      "bytes": 12003,
+      "lines": 330,
+      "tokens": 1640,
+      "chars": 12003
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/inductive.py",
+      "bytes": 10690,
+      "lines": 243,
+      "tokens": 1273,
+      "chars": 10690
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/lead_changes.py",
+      "bytes": 1984,
+      "lines": 44,
+      "tokens": 283,
+      "chars": 1984
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/rk_exact.c",
+      "bytes": 18723,
+      "lines": 446,
+      "tokens": 3002,
+      "chars": 18723
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/rk_exact_noWa.exe",
+      "bytes": 78028,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/rk_exact_o2.exe",
+      "bytes": 78614,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/rk_exact_v.exe",
+      "bytes": 78028,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/structure.py",
+      "bytes": 8741,
+      "lines": 198,
+      "tokens": 1132,
+      "chars": 8741
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/uncanny.py",
+      "bytes": 14073,
+      "lines": 295,
+      "tokens": 1901,
+      "chars": 14073
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/verify_constructions.py",
+      "bytes": 8316,
+      "lines": 217,
+      "tokens": 1190,
+      "chars": 8099
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/verify_exact.py",
+      "bytes": 6349,
+      "lines": 145,
+      "tokens": 765,
+      "chars": 6349
+    },
+    {
+      "path": "erdos142-opus-computation/verify_rerun/src/verify_misc.py",
+      "bytes": 9490,
+      "lines": 222,
+      "tokens": 1372,
+      "chars": 9490
+    },
+    {
+      "path": "grok-dossier/CHANGELOG_ENTRY.md",
+      "bytes": 1321,
+      "lines": 19,
+      "tokens": 193,
+      "chars": 1301
+    },
+    {
+      "path": "grok-dossier/CONFLICTS_PROPOSED.tsv",
+      "bytes": 3501,
+      "lines": 18,
+      "tokens": 495,
+      "chars": 3501
+    },
+    {
+      "path": "grok-dossier/FINDINGS_PROPOSED.tsv",
+      "bytes": 30875,
+      "lines": 72,
+      "tokens": 4460,
+      "chars": 30803
+    },
+    {
+      "path": "grok-dossier/MANIFEST.sha256",
+      "bytes": 1266,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "grok-dossier/README.md",
+      "bytes": 1424,
+      "lines": 17,
+      "tokens": 209,
+      "chars": 1419
+    },
+    {
+      "path": "grok-dossier/SOURCES.md",
+      "bytes": 5933,
+      "lines": 42,
+      "tokens": 884,
+      "chars": 5839
+    },
+    {
+      "path": "grok-dossier/WHITE_PAPER.md",
+      "bytes": 20484,
+      "lines": 254,
+      "tokens": 3406,
+      "chars": 20089
+    },
+    {
+      "path": "grok-dossier/WHITE_PAPER.pdf",
+      "bytes": 203276,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "grok-dossier/lab/MANIFEST.sha256",
+      "bytes": 2426,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "grok-dossier/lab/README.md",
+      "bytes": 3740,
+      "lines": 42,
+      "tokens": 559,
+      "chars": 3720
+    },
+    {
+      "path": "grok-dossier/lab/bA003002.txt",
+      "bytes": 1365,
+      "lines": 227,
+      "tokens": 424,
+      "chars": 1365
+    },
+    {
+      "path": "grok-dossier/lab/bA003003.txt",
+      "bytes": 872,
+      "lines": 142,
+      "tokens": 284,
+      "chars": 872
+    },
+    {
+      "path": "grok-dossier/lab/bA003004.txt",
+      "bytes": 686,
+      "lines": 115,
+      "tokens": 230,
+      "chars": 686
+    },
+    {
+      "path": "grok-dossier/lab/bA003005.txt",
+      "bytes": 910,
+      "lines": 147,
+      "tokens": 294,
+      "chars": 910
+    },
+    {
+      "path": "grok-dossier/lab/g1_consistency.json",
+      "bytes": 4660,
+      "lines": 286,
+      "tokens": 525,
+      "chars": 4660
+    },
+    {
+      "path": "grok-dossier/lab/g1_consistency.py",
+      "bytes": 2411,
+      "lines": 47,
+      "tokens": 190,
+      "chars": 2411
+    },
+    {
+      "path": "grok-dossier/lab/g2_k3.jsonl",
+      "bytes": 27556,
+      "lines": 77,
+      "tokens": 2636,
+      "chars": 27556
+    },
+    {
+      "path": "grok-dossier/lab/g2_k3.log",
+      "bytes": 11235,
+      "lines": 37,
+      "tokens": 740,
+      "chars": 11235
+    },
+    {
+      "path": "grok-dossier/lab/g2_k4.jsonl",
+      "bytes": 24849,
+      "lines": 67,
+      "tokens": 2609,
+      "chars": 24849
+    },
+    {
+      "path": "grok-dossier/lab/g2_k4.log",
+      "bytes": 19456,
+      "lines": 67,
+      "tokens": 1313,
+      "chars": 19456
+    },
+    {
+      "path": "grok-dossier/lab/g2_k5.jsonl",
+      "bytes": 44482,
+      "lines": 102,
+      "tokens": 5671,
+      "chars": 44482
+    },
+    {
+      "path": "grok-dossier/lab/g2_k5.log",
+      "bytes": 29658,
+      "lines": 102,
+      "tokens": 2004,
+      "chars": 29658
+    },
+    {
+      "path": "grok-dossier/lab/g2_k6.jsonl",
+      "bytes": 32819,
+      "lines": 80,
+      "tokens": 4006,
+      "chars": 32819
+    },
+    {
+      "path": "grok-dossier/lab/g2_k6.log",
+      "bytes": 22875,
+      "lines": 80,
+      "tokens": 1555,
+      "chars": 22875
+    },
+    {
+      "path": "grok-dossier/lab/g2_sat_cert.py",
+      "bytes": 3053,
+      "lines": 63,
+      "tokens": 279,
+      "chars": 3053
+    },
+    {
+      "path": "grok-dossier/lab/g3.log",
+      "bytes": 1088,
+      "lines": 36,
+      "tokens": 183,
+      "chars": 1088
+    },
+    {
+      "path": "grok-dossier/lab/g3_maker_breaker.json",
+      "bytes": 121,
+      "lines": 6,
+      "tokens": 10,
+      "chars": 121
+    },
+    {
+      "path": "grok-dossier/lab/g3_maker_breaker.py",
+      "bytes": 2683,
+      "lines": 57,
+      "tokens": 314,
+      "chars": 2683
+    },
+    {
+      "path": "grok-dossier/lab/g3_validate.py",
+      "bytes": 714,
+      "lines": 15,
+      "tokens": 71,
+      "chars": 714
+    },
+    {
+      "path": "grok-dossier/lab/g3b.log",
+      "bytes": 402,
+      "lines": 15,
+      "tokens": 75,
+      "chars": 402
+    },
+    {
+      "path": "grok-dossier/lab/g3b_k5.py",
+      "bytes": 391,
+      "lines": 9,
+      "tokens": 36,
+      "chars": 391
+    },
+    {
+      "path": "grok-dossier/lab/g4.log",
+      "bytes": 4908,
+      "lines": 34,
+      "tokens": 721,
+      "chars": 4908
+    },
+    {
+      "path": "grok-dossier/lab/g4_supersat.py",
+      "bytes": 1851,
+      "lines": 31,
+      "tokens": 191,
+      "chars": 1851
+    },
+    {
+      "path": "grok-dossier/lab/g4_supersat_3_80.json",
+      "bytes": 7856,
+      "lines": 1,
+      "tokens": 1449,
+      "chars": 7856
+    },
+    {
+      "path": "grok-dossier/lab/g5_salem_spencer_limitset.json",
+      "bytes": 681,
+      "lines": 38,
+      "tokens": 64,
+      "chars": 681
+    },
+    {
+      "path": "grok-dossier/lab/g5_salem_spencer_limitset.py",
+      "bytes": 1282,
+      "lines": 30,
+      "tokens": 143,
+      "chars": 1282
+    },
+    {
+      "path": "grok-dossier/lab/g6_formula_screen.json",
+      "bytes": 2129,
+      "lines": 116,
+      "tokens": 283,
+      "chars": 2129
+    },
+    {
+      "path": "grok-dossier/lab/g6_formula_screen.py",
+      "bytes": 2404,
+      "lines": 31,
+      "tokens": 299,
+      "chars": 2404
+    },
+    {
+      "path": "grok-dossier/lab/watchdog.log",
+      "bytes": 74,
+      "lines": 1,
+      "tokens": 11,
+      "chars": 74
+    },
+    {
+      "path": "grok-dossier/tools/assemble_report.py",
+      "bytes": 740,
+      "lines": 10,
+      "tokens": 101,
+      "chars": 740
+    },
+    {
+      "path": "grok-dossier/tools/build.py",
+      "bytes": 3563,
+      "lines": 58,
+      "tokens": 455,
+      "chars": 3563
+    },
+    {
+      "path": "grok-dossier/tools/build_summary.json",
+      "bytes": 1428,
+      "lines": 116,
+      "tokens": 221,
+      "chars": 1428
+    },
+    {
+      "path": "grok-dossier/tools/make_pdf.sh",
+      "bytes": 725,
+      "lines": 8,
+      "tokens": 43,
+      "chars": 725
+    },
+    {
+      "path": "grok-dossier/tools/report_table.md",
+      "bytes": 33428,
+      "lines": 73,
+      "tokens": 5159,
+      "chars": 33428
+    },
+    {
+      "path": "grok-dossier/tools/rows.py",
+      "bytes": 30924,
+      "lines": 76,
+      "tokens": 3721,
+      "chars": 30924
+    },
+    {
+      "path": "lab/analysis.py",
+      "bytes": 14800,
+      "lines": 349,
+      "tokens": 1704,
+      "chars": 14792
+    },
+    {
+      "path": "lab/astra_saturation4.json",
+      "bytes": 2666,
+      "lines": 251,
+      "tokens": 331,
+      "chars": 2666
+    },
+    {
+      "path": "lab/astra_saturation4.py",
+      "bytes": 1131,
+      "lines": 33,
+      "tokens": 158,
+      "chars": 1131
+    },
+    {
+      "path": "lab/dedupe.py",
+      "bytes": 37976,
+      "lines": 818,
+      "tokens": 3347,
+      "chars": 37968
+    },
+    {
+      "path": "lab/entropy_count.py",
+      "bytes": 5070,
+      "lines": 140,
+      "tokens": 635,
+      "chars": 5070
+    },
+    {
+      "path": "lab/astra_audit/capture.py",
+      "bytes": 4268,
+      "lines": 106,
+      "tokens": 372,
+      "chars": 4268
+    },
+    {
+      "path": "lab/astra_audit/catalog.py",
+      "bytes": 5087,
+      "lines": 105,
+      "tokens": 453,
+      "chars": 5087
+    },
+    {
+      "path": "lab/astra_audit/check_diagonal.py",
+      "bytes": 2463,
+      "lines": 72,
+      "tokens": 323,
+      "chars": 2463
+    },
+    {
+      "path": "lab/astra_audit/index_snapshot.py",
+      "bytes": 10122,
+      "lines": 223,
+      "tokens": 882,
+      "chars": 10122
+    },
+    {
+      "path": "lab/astra_multilag/README.md",
+      "bytes": 6211,
+      "lines": 63,
+      "tokens": 909,
+      "chars": 6203
+    },
+    {
+      "path": "lab/astra_multilag/local_result.json",
+      "bytes": 729,
+      "lines": 23,
+      "tokens": 43,
+      "chars": 729
+    },
+    {
+      "path": "lab/astra_multilag/local_test.cpp",
+      "bytes": 3108,
+      "lines": 71,
+      "tokens": 371,
+      "chars": 3108
+    },
+    {
+      "path": "lab/astra_multilag/replay.py",
+      "bytes": 6393,
+      "lines": 122,
+      "tokens": 626,
+      "chars": 6393
+    },
+    {
+      "path": "lab/astra_multilag/replay_local.py",
+      "bytes": 4021,
+      "lines": 78,
+      "tokens": 301,
+      "chars": 4021
+    },
+    {
+      "path": "lab/astra_multilag/result.json",
+      "bytes": 6504,
+      "lines": 511,
+      "tokens": 577,
+      "chars": 6504
+    },
+    {
+      "path": "lab/astra_phase_breaks/README.md",
+      "bytes": 5557,
+      "lines": 49,
+      "tokens": 768,
+      "chars": 5554
+    },
+    {
+      "path": "lab/astra_phase_breaks/phase.cpp",
+      "bytes": 9318,
+      "lines": 213,
+      "tokens": 1135,
+      "chars": 9318
+    },
+    {
+      "path": "lab/astra_phase_breaks/replay.py",
+      "bytes": 4801,
+      "lines": 106,
+      "tokens": 431,
+      "chars": 4801
+    },
+    {
+      "path": "lab/astra_phase_breaks/result.json",
+      "bytes": 1180,
+      "lines": 54,
+      "tokens": 94,
+      "chars": 1180
+    },
+    {
+      "path": "lab/astra_sparse/README.md",
+      "bytes": 10456,
+      "lines": 89,
+      "tokens": 1465,
+      "chars": 10437
+    },
+    {
+      "path": "lab/astra_sparse/census.json",
+      "bytes": 43957,
+      "lines": 2066,
+      "tokens": 3152,
+      "chars": 43957
+    },
+    {
+      "path": "lab/astra_sparse/census.py",
+      "bytes": 7295,
+      "lines": 179,
+      "tokens": 789,
+      "chars": 7295
+    },
+    {
+      "path": "lab/astra_sparse/pair_certificates.json",
+      "bytes": 3116,
+      "lines": 162,
+      "tokens": 266,
+      "chars": 3116
+    },
+    {
+      "path": "lab/astra_sparse/pair_check.py",
+      "bytes": 3146,
+      "lines": 93,
+      "tokens": 340,
+      "chars": 3146
+    },
+    {
+      "path": "lab/astra_sparse/test_sparse.py",
+      "bytes": 3832,
+      "lines": 91,
+      "tokens": 294,
+      "chars": 3828
+    },
+    {
+      "path": "lab/astra_step27/README.md",
+      "bytes": 5272,
+      "lines": 50,
+      "tokens": 788,
+      "chars": 5270
+    },
+    {
+      "path": "lab/astra_step27/replay.py",
+      "bytes": 7167,
+      "lines": 189,
+      "tokens": 784,
+      "chars": 7167
+    },
+    {
+      "path": "lab/astra_step27/result.json",
+      "bytes": 3871,
+      "lines": 124,
+      "tokens": 148,
+      "chars": 3747
+    },
+    {
+      "path": "lab/astra_step27/tight_core.cpp",
+      "bytes": 5336,
+      "lines": 143,
+      "tokens": 683,
+      "chars": 5336
+    },
+    {
+      "path": "lab/astra_step27_lower/README.md",
+      "bytes": 3377,
+      "lines": 32,
+      "tokens": 468,
+      "chars": 3377
+    },
+    {
+      "path": "lab/astra_step27_lower/search.py",
+      "bytes": 2387,
+      "lines": 60,
+      "tokens": 281,
+      "chars": 2387
+    },
+    {
+      "path": "lab/neon_plateau_replay/README.md",
+      "bytes": 4184,
+      "lines": 34,
+      "tokens": 502,
+      "chars": 4181
+    },
+    {
+      "path": "lab/neon_plateau_replay/audit.cpp",
+      "bytes": 1965,
+      "lines": 58,
+      "tokens": 154,
+      "chars": 1965
+    },
+    {
+      "path": "lab/neon_plateau_replay/replay.py",
+      "bytes": 2535,
+      "lines": 58,
+      "tokens": 259,
+      "chars": 2535
+    },
+    {
+      "path": "lab/neon_plateau_replay/transcript.txt",
+      "bytes": 413,
+      "lines": 6,
+      "tokens": 48,
+      "chars": 413
+    },
+    {
+      "path": "lab/out/analysis_run.log",
+      "bytes": 9117,
+      "lines": 420,
+      "tokens": 761,
+      "chars": 8697
+    },
+    {
+      "path": "lab/out/beta3.csv",
+      "bytes": 771,
+      "lines": 19,
+      "tokens": 19,
+      "chars": 752
+    },
+    {
+      "path": "lab/out/beta3_D14.err",
+      "bytes": 0,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "lab/out/beta3_D14.json",
+      "bytes": 291,
+      "lines": 14,
+      "tokens": 25,
+      "chars": 277
+    },
+    {
+      "path": "lab/out/beta3_D15.err",
+      "bytes": 0,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "lab/out/beta3_D15.json",
+      "bytes": 292,
+      "lines": 14,
+      "tokens": 25,
+      "chars": 278
+    },
+    {
+      "path": "lab/out/beta3_D16.err",
+      "bytes": 0,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "lab/out/beta3_D16.json",
+      "bytes": 293,
+      "lines": 14,
+      "tokens": 25,
+      "chars": 279
+    },
+    {
+      "path": "lab/out/beta3_D17.err",
+      "bytes": 0,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "lab/out/beta3_D17.json",
+      "bytes": 293,
+      "lines": 14,
+      "tokens": 25,
+      "chars": 279
+    },
+    {
+      "path": "lab/out/beta3_D18.err",
+      "bytes": 0,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "lab/out/beta3_D18.json",
+      "bytes": 294,
+      "lines": 14,
+      "tokens": 25,
+      "chars": 280
+    },
+    {
+      "path": "lab/out/beta3_D19.err",
+      "bytes": 924,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "lab/out/beta3_D19.json",
+      "bytes": 0,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "lab/out/beta3_D20.err",
+      "bytes": 937,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "lab/out/beta3_D20.json",
+      "bytes": 0,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "lab/out/beta_extension.log",
+      "bytes": 145,
+      "lines": 7,
+      "tokens": 31,
+      "chars": 138
+    },
+    {
+      "path": "lab/out/coverage.csv",
+      "bytes": 494,
+      "lines": 21,
+      "tokens": 22,
+      "chars": 473
+    },
+    {
+      "path": "lab/out/dedupe.json",
+      "bytes": 307186,
+      "lines": 9846,
+      "tokens": 24067,
+      "chars": 297340
+    },
+    {
+      "path": "lab/out/entropy.json",
+      "bytes": 4857,
+      "lines": 235,
+      "tokens": 402,
+      "chars": 4623
+    },
+    {
+      "path": "lab/out/entropy_check24.json",
+      "bytes": 3644,
+      "lines": 179,
+      "tokens": 306,
+      "chars": 3466
+    },
+    {
+      "path": "lab/out/entropy_run.log",
+      "bytes": 1813,
+      "lines": 47,
+      "tokens": 186,
+      "chars": 1766
+    },
+    {
+      "path": "lab/out/lean_axioms.log",
+      "bytes": 409,
+      "lines": 5,
+      "tokens": 34,
+      "chars": 404
+    },
+    {
+      "path": "lab/out/results.json",
+      "bytes": 95291,
+      "lines": 4269,
+      "tokens": 7042,
+      "chars": 91023
+    },
+    {
+      "path": "lab/out/run_log.json",
+      "bytes": 7222,
+      "lines": 349,
+      "tokens": 607,
+      "chars": 6873
+    },
+    {
+      "path": "lab/out/summary.md",
+      "bytes": 3555,
+      "lines": 70,
+      "tokens": 664,
+      "chars": 3478
+    },
+    {
+      "path": "lab/sparse_formal/FormulaAudit.lean",
+      "bytes": 5554,
+      "lines": 142,
+      "tokens": 875,
+      "chars": 5327
+    },
+    {
+      "path": "lab/sparse_formal/LocalWindows.lean",
+      "bytes": 1618,
+      "lines": 41,
+      "tokens": 280,
+      "chars": 1608
+    },
+    {
+      "path": "lab/sparse_formal/k6_pair_certificates.json",
+      "bytes": 25313,
+      "lines": 211,
+      "tokens": 2266,
+      "chars": 25313
+    },
+    {
+      "path": "lab/sparse_formal/replay_constant.py",
+      "bytes": 4160,
+      "lines": 85,
+      "tokens": 334,
+      "chars": 4160
+    },
+    {
+      "path": "lab/sparse_formal/verify_k6_pairs.py",
+      "bytes": 3671,
+      "lines": 92,
+      "tokens": 459,
+      "chars": 3671
+    },
+    {
+      "path": "lab/tests/test_dedupe.py",
+      "bytes": 9757,
+      "lines": 184,
+      "tokens": 643,
+      "chars": 9757
+    },
+    {
+      "path": "lab/tests/test_lab.py",
+      "bytes": 6699,
+      "lines": 147,
+      "tokens": 517,
+      "chars": 6698
+    },
+    {
+      "path": "lab/tests/test_registry_schema.py",
+      "bytes": 1435,
+      "lines": 37,
+      "tokens": 111,
+      "chars": 1435
+    },
+    {
+      "path": "lab/tests/test_step27_correlations.py",
+      "bytes": 1558,
+      "lines": 39,
+      "tokens": 179,
+      "chars": 1558
+    },
+    {
+      "path": "lean/Erdos142Patched.lean",
+      "bytes": 5533,
+      "lines": 136,
+      "tokens": 1102,
+      "chars": 5351
+    },
+    {
+      "path": "lean/VerifyAxioms.lean",
+      "bytes": 249,
+      "lines": 7,
+      "tokens": 17,
+      "chars": 249
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 152,
+      "lines": 6,
+      "tokens": 12,
+      "chars": 150
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 184,
+      "lines": 10,
+      "tokens": 20,
+      "chars": 184
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "mcode-lab/ERDOS_142_INTEGRATION_CHECKLIST.md",
+      "bytes": 13322,
+      "lines": 119,
+      "tokens": 1865,
+      "chars": 13319
+    },
+    {
+      "path": "mcode-lab/HANDOFF.md",
+      "bytes": 9091,
+      "lines": 111,
+      "tokens": 1270,
+      "chars": 9091
+    },
+    {
+      "path": "mcode-lab/WHITE_PAPER_Erdos142.md",
+      "bytes": 48007,
+      "lines": 471,
+      "tokens": 7580,
+      "chars": 48006
+    },
+    {
+      "path": "mcode-lab/notes/REVIEW_REQUEST_ISSUE.md",
+      "bytes": 8113,
+      "lines": 71,
+      "tokens": 1195,
+      "chars": 8113
+    },
+    {
+      "path": "mcode-lab/notes/pollard_codex.pdf",
+      "bytes": 208816,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "mcode-lab/notes/pollard_codex_excerpt.txt",
+      "bytes": 14811,
+      "lines": 203,
+      "tokens": 2811,
+      "chars": 14091
+    },
+    {
+      "path": "mcode-lab/probe/_fix_newlines.py",
+      "bytes": 1184,
+      "lines": 43,
+      "tokens": 131,
+      "chars": 1184
+    },
+    {
+      "path": "mcode-lab/probe/_fix_pagecount.py",
+      "bytes": 1322,
+      "lines": 42,
+      "tokens": 131,
+      "chars": 1322
+    },
+    {
+      "path": "mcode-lab/probe/_lf_normalize.py",
+      "bytes": 590,
+      "lines": 17,
+      "tokens": 62,
+      "chars": 590
+    },
+    {
+      "path": "mcode-lab/probe/_patch_ledger.py",
+      "bytes": 10632,
+      "lines": 173,
+      "tokens": 1116,
+      "chars": 10620
+    },
+    {
+      "path": "mcode-lab/probe/_patch_paper2.py",
+      "bytes": 2381,
+      "lines": 32,
+      "tokens": 271,
+      "chars": 2381
+    },
+    {
+      "path": "mcode-lab/probe/_patch_paper3.py",
+      "bytes": 3789,
+      "lines": 74,
+      "tokens": 429,
+      "chars": 3789
+    },
+    {
+      "path": "mcode-lab/probe/_split_claims_table.py",
+      "bytes": 2554,
+      "lines": 60,
+      "tokens": 378,
+      "chars": 2554
+    },
+    {
+      "path": "mcode-lab/probe/certificates.json",
+      "bytes": 7060,
+      "lines": 338,
+      "tokens": 602,
+      "chars": 7060
+    },
+    {
+      "path": "mcode-lab/probe/constraint_cores.json",
+      "bytes": 8576,
+      "lines": 498,
+      "tokens": 708,
+      "chars": 8576
+    },
+    {
+      "path": "mcode-lab/probe/constraint_cores.py",
+      "bytes": 4690,
+      "lines": 127,
+      "tokens": 519,
+      "chars": 4690
+    },
+    {
+      "path": "mcode-lab/probe/diag.py",
+      "bytes": 545,
+      "lines": 12,
+      "tokens": 40,
+      "chars": 545
+    },
+    {
+      "path": "mcode-lab/probe/diag2.py",
+      "bytes": 890,
+      "lines": 27,
+      "tokens": 94,
+      "chars": 890
+    },
+    {
+      "path": "mcode-lab/probe/finite_range.py",
+      "bytes": 8640,
+      "lines": 228,
+      "tokens": 1009,
+      "chars": 8640
+    },
+    {
+      "path": "mcode-lab/probe/half_extension.json",
+      "bytes": 44674,
+      "lines": 3378,
+      "tokens": 4156,
+      "chars": 44674
+    },
+    {
+      "path": "mcode-lab/probe/half_extension.py",
+      "bytes": 5652,
+      "lines": 140,
+      "tokens": 688,
+      "chars": 5652
+    },
+    {
+      "path": "mcode-lab/probe/mcode_alpha.py",
+      "bytes": 9892,
+      "lines": 261,
+      "tokens": 1274,
+      "chars": 9892
+    },
+    {
+      "path": "mcode-lab/probe/mcode_classify.py",
+      "bytes": 3821,
+      "lines": 81,
+      "tokens": 456,
+      "chars": 3821
+    },
+    {
+      "path": "mcode-lab/probe/mcode_conflict.py",
+      "bytes": 3085,
+      "lines": 73,
+      "tokens": 426,
+      "chars": 3085
+    },
+    {
+      "path": "mcode-lab/probe/mcode_frontier.py",
+      "bytes": 5688,
+      "lines": 143,
+      "tokens": 651,
+      "chars": 5688
+    },
+    {
+      "path": "mcode-lab/probe/mcode_integrate.py",
+      "bytes": 13488,
+      "lines": 145,
+      "tokens": 1715,
+      "chars": 13488
+    },
+    {
+      "path": "mcode-lab/probe/mcode_rk.py",
+      "bytes": 2855,
+      "lines": 81,
+      "tokens": 386,
+      "chars": 2855
+    },
+    {
+      "path": "mcode-lab/probe/mcode_selftest.py",
+      "bytes": 1601,
+      "lines": 49,
+      "tokens": 178,
+      "chars": 1601
+    },
+    {
+      "path": "mcode-lab/probe/mcode_verify.py",
+      "bytes": 13103,
+      "lines": 306,
+      "tokens": 1395,
+      "chars": 13103
+    },
+    {
+      "path": "mcode-lab/probe/verify_halves.py",
+      "bytes": 3362,
+      "lines": 83,
+      "tokens": 430,
+      "chars": 3362
+    },
+    {
+      "path": "mcode-lab/results/frontier.json",
+      "bytes": 55929,
+      "lines": 2194,
+      "tokens": 4103,
+      "chars": 53735
+    },
+    {
+      "path": "mcode-lab/results/frontier_classification.json",
+      "bytes": 15450,
+      "lines": 829,
+      "tokens": 1268,
+      "chars": 14621
+    },
+    {
+      "path": "neon4-dossier/.gitignore",
+      "bytes": 56,
+      "lines": 5,
+      "tokens": 5,
+      "chars": 56
+    },
+    {
+      "path": "neon4-dossier/AUDIT_LEDGER_R7.md",
+      "bytes": 25779,
+      "lines": 202,
+      "tokens": 3354,
+      "chars": 25565
+    },
+    {
+      "path": "neon4-dossier/CLAIMS.md",
+      "bytes": 14617,
+      "lines": 77,
+      "tokens": 1751,
+      "chars": 14598
+    },
+    {
+      "path": "neon4-dossier/NEON4_MASTER_DOSSIER.md",
+      "bytes": 34419,
+      "lines": 219,
+      "tokens": 4640,
+      "chars": 34212
+    },
+    {
+      "path": "neon4-dossier/README.md",
+      "bytes": 6364,
+      "lines": 69,
+      "tokens": 668,
+      "chars": 6330
+    },
+    {
+      "path": "neon4-dossier/lab/plot_neon4_visuals.py",
+      "bytes": 13447,
+      "lines": 236,
+      "tokens": 1265,
+      "chars": 13441
+    },
+    {
+      "path": "neon4-dossier/lab/plot_wave2_visuals.py",
+      "bytes": 7930,
+      "lines": 167,
+      "tokens": 775,
+      "chars": 7808
+    },
+    {
+      "path": "neon4-dossier/lab/probe_behrend_horizon.py",
+      "bytes": 16433,
+      "lines": 382,
+      "tokens": 2084,
+      "chars": 16429
+    },
+    {
+      "path": "neon4-dossier/lab/probe_opposite_duals.py",
+      "bytes": 33823,
+      "lines": 779,
+      "tokens": 4550,
+      "chars": 33819
+    },
+    {
+      "path": "neon4-dossier/lab/probe_spinglass_fourier_games.py",
+      "bytes": 29806,
+      "lines": 776,
+      "tokens": 3408,
+      "chars": 29802
+    },
+    {
+      "path": "neon4-dossier/lab/probe_wave2_flows.py",
+      "bytes": 20667,
+      "lines": 520,
+      "tokens": 2175,
+      "chars": 20664
+    },
+    {
+      "path": "neon4-dossier/lab/verify_all_probes.py",
+      "bytes": 7889,
+      "lines": 200,
+      "tokens": 1091,
+      "chars": 7889
+    },
+    {
+      "path": "neon4-dossier/lab/figures/neon4_leeyang_games_horizon.png",
+      "bytes": 309401,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "neon4-dossier/lab/figures/neon4_opposite_and_spinglass.png",
+      "bytes": 430055,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "neon4-dossier/lab/figures/neon4_wave2_beta19_entropy_sat.png",
+      "bytes": 415512,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "neon4-dossier/lab/results/beta_exact_rust.jsonl",
+      "bytes": 11872,
+      "lines": 37,
+      "tokens": 37,
+      "chars": 11835
+    },
+    {
+      "path": "neon4-dossier/lab/results/entropy_I3_1_46.jsonl",
+      "bytes": 5759,
+      "lines": 46,
+      "tokens": 46,
+      "chars": 5713
+    },
+    {
+      "path": "neon4-dossier/lab/results/entropy_I3_1_52.jsonl",
+      "bytes": 6547,
+      "lines": 52,
+      "tokens": 52,
+      "chars": 6495
+    },
+    {
+      "path": "neon4-dossier/lab/results/probe_behrend_horizon.json",
+      "bytes": 11218,
+      "lines": 360,
+      "tokens": 709,
+      "chars": 10858
+    },
+    {
+      "path": "neon4-dossier/lab/results/probe_opposite_duals.json",
+      "bytes": 55097,
+      "lines": 2886,
+      "tokens": 4222,
+      "chars": 52211
+    },
+    {
+      "path": "neon4-dossier/lab/results/probe_spinglass_fourier_games.json",
+      "bytes": 67162,
+      "lines": 2908,
+      "tokens": 4585,
+      "chars": 64254
+    },
+    {
+      "path": "neon4-dossier/lab/results/probe_wave2_flows.json",
+      "bytes": 37962,
+      "lines": 1478,
+      "tokens": 2728,
+      "chars": 36484
+    },
+    {
+      "path": "neon4-dossier/lab/results/saturation_s3_1_44.jsonl",
+      "bytes": 3646,
+      "lines": 44,
+      "tokens": 251,
+      "chars": 3602
+    },
+    {
+      "path": "neon4-dossier/lab/results/saturation_s3_1_58.jsonl",
+      "bytes": 4960,
+      "lines": 58,
+      "tokens": 363,
+      "chars": 4902
+    },
+    {
+      "path": "neon4-dossier/lab/results/saturation_s3_1_64.jsonl",
+      "bytes": 5530,
+      "lines": 64,
+      "tokens": 411,
+      "chars": 5466
+    },
+    {
+      "path": "neon4-dossier/lab/results/saturation_s3_1_65.jsonl",
+      "bytes": 5628,
+      "lines": 65,
+      "tokens": 420,
+      "chars": 5563
+    },
+    {
+      "path": "neon4-dossier/lab/results/verify_beta_independent.log",
+      "bytes": 2248,
+      "lines": 29,
+      "tokens": 281,
+      "chars": 2219
+    },
+    {
+      "path": "neon4-dossier/lean/NegativeTamperTest.lean",
+      "bytes": 428,
+      "lines": 12,
+      "tokens": 55,
+      "chars": 427
+    },
+    {
+      "path": "neon4-dossier/lean/Neon4Erdos142.lean",
+      "bytes": 228,
+      "lines": 7,
+      "tokens": 14,
+      "chars": 228
+    },
+    {
+      "path": "neon4-dossier/lean/VerifyAxioms.lean",
+      "bytes": 1461,
+      "lines": 31,
+      "tokens": 97,
+      "chars": 1460
+    },
+    {
+      "path": "neon4-dossier/lean/lake-manifest.json",
+      "bytes": 150,
+      "lines": 6,
+      "tokens": 12,
+      "chars": 148
+    },
+    {
+      "path": "neon4-dossier/lean/lakefile.toml",
+      "bytes": 178,
+      "lines": 10,
+      "tokens": 20,
+      "chars": 178
+    },
+    {
+      "path": "neon4-dossier/lean/lean-toolchain",
+      "bytes": 25,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean",
+      "bytes": 15982,
+      "lines": 365,
+      "tokens": 3016,
+      "chars": 15365
+    },
+    {
+      "path": "neon4-dossier/lean/Neon4Erdos142/Core.lean",
+      "bytes": 18476,
+      "lines": 431,
+      "tokens": 3752,
+      "chars": 17975
+    },
+    {
+      "path": "neon4-dossier/lean/Neon4Erdos142/ExactWitnesses.lean",
+      "bytes": 7627,
+      "lines": 177,
+      "tokens": 1423,
+      "chars": 7507
+    },
+    {
+      "path": "neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean",
+      "bytes": 5171,
+      "lines": 110,
+      "tokens": 957,
+      "chars": 4955
+    },
+    {
+      "path": "neon4-dossier/lean/Neon4Erdos142/Reductions.lean",
+      "bytes": 6617,
+      "lines": 139,
+      "tokens": 1498,
+      "chars": 6446
+    },
+    {
+      "path": "neon4-dossier/lean/Neon4Erdos142/Saturation.lean",
+      "bytes": 8454,
+      "lines": 203,
+      "tokens": 1475,
+      "chars": 8319
+    },
+    {
+      "path": "neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean",
+      "bytes": 4626,
+      "lines": 104,
+      "tokens": 918,
+      "chars": 4544
+    },
+    {
+      "path": "neon4-dossier/rust/beta_exact.exe",
+      "bytes": 202752,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "neon4-dossier/rust/beta_exact.pdb",
+      "bytes": 1470464,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "neon4-dossier/rust/beta_exact.rs",
+      "bytes": 19732,
+      "lines": 533,
+      "tokens": 2588,
+      "chars": 19732
+    },
+    {
+      "path": "neon4-dossier/rust/entropy_sat.exe",
+      "bytes": 263168,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "neon4-dossier/rust/entropy_sat.pdb",
+      "bytes": 1536000,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "neon4-dossier/rust/entropy_sat.rs",
+      "bytes": 14097,
+      "lines": 367,
+      "tokens": 1848,
+      "chars": 14097
+    },
+    {
+      "path": "neon4-dossier/rust/verify_beta_independent.exe",
+      "bytes": 192512,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "neon4-dossier/rust/verify_beta_independent.pdb",
+      "bytes": 1388544,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "neon4-dossier/rust/verify_beta_independent.rs",
+      "bytes": 7983,
+      "lines": 229,
+      "tokens": 1066,
+      "chars": 7983
+    },
+    {
+      "path": "neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean",
+      "bytes": 4165,
+      "lines": 93,
+      "tokens": 661,
+      "chars": 4010
+    },
+    {
+      "path": "neon4-dossier/upstream-proposal/UPSTREAM_ISSUE_PROPOSAL.md",
+      "bytes": 3722,
+      "lines": 40,
+      "tokens": 482,
+      "chars": 3673
+    },
+    {
+      "path": "opus-dossier/.gitignore",
+      "bytes": 250,
+      "lines": 8,
+      "tokens": 21,
+      "chars": 250
+    },
+    {
+      "path": "opus-dossier/DOSSIER.md",
+      "bytes": 30960,
+      "lines": 336,
+      "tokens": 4997,
+      "chars": 30143
+    },
+    {
+      "path": "opus-dossier/DOSSIER_ROUND2.md",
+      "bytes": 17490,
+      "lines": 127,
+      "tokens": 2654,
+      "chars": 16946
+    },
+    {
+      "path": "opus-dossier/DOSSIER_ROUND3.md",
+      "bytes": 13097,
+      "lines": 110,
+      "tokens": 2053,
+      "chars": 12749
+    },
+    {
+      "path": "opus-dossier/MANIFEST.sha256",
+      "bytes": 6941,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "opus-dossier/round3_GITHUB_SUPPORT_REQUEST.txt",
+      "bytes": 1793,
+      "lines": 18,
+      "tokens": 163,
+      "chars": 1791
+    },
+    {
+      "path": "opus-dossier/data/b003002.txt",
+      "bytes": 1365,
+      "lines": 227,
+      "tokens": 424,
+      "chars": 1365
+    },
+    {
+      "path": "opus-dossier/data/b003003.txt",
+      "bytes": 872,
+      "lines": 142,
+      "tokens": 284,
+      "chars": 872
+    },
+    {
+      "path": "opus-dossier/data/b003004.txt",
+      "bytes": 686,
+      "lines": 115,
+      "tokens": 230,
+      "chars": 686
+    },
+    {
+      "path": "opus-dossier/data/b003005.txt",
+      "bytes": 910,
+      "lines": 147,
+      "tokens": 294,
+      "chars": 910
+    },
+    {
+      "path": "opus-dossier/lab/erdos142_lab.py",
+      "bytes": 14527,
+      "lines": 347,
+      "tokens": 1701,
+      "chars": 14527
+    },
+    {
+      "path": "opus-dossier/lab/half_extension_rerun.json",
+      "bytes": 48052,
+      "lines": 3378,
+      "tokens": 4156,
+      "chars": 44674
+    },
+    {
+      "path": "opus-dossier/lab/lab_results.json",
+      "bytes": 23395,
+      "lines": 1116,
+      "tokens": 1856,
+      "chars": 22279
+    },
+    {
+      "path": "opus-dossier/lab/lab_stdout.txt",
+      "bytes": 10279,
+      "lines": 20,
+      "tokens": 1143,
+      "chars": 10259
+    },
+    {
+      "path": "opus-dossier/lab/round2_lab.py",
+      "bytes": 3924,
+      "lines": 102,
+      "tokens": 536,
+      "chars": 3924
+    },
+    {
+      "path": "opus-dossier/lab/round2_results.json",
+      "bytes": 2300,
+      "lines": 99,
+      "tokens": 172,
+      "chars": 2201
+    },
+    {
+      "path": "opus-dossier/lab/round3_lab.py",
+      "bytes": 2128,
+      "lines": 52,
+      "tokens": 332,
+      "chars": 2128
+    },
+    {
+      "path": "opus-dossier/lab/round3_results.json",
+      "bytes": 4058,
+      "lines": 202,
+      "tokens": 366,
+      "chars": 3856
+    },
+    {
+      "path": "opus-dossier/lean/Opus142Bridge.lean",
+      "bytes": 12170,
+      "lines": 270,
+      "tokens": 2032,
+      "chars": 11732
+    },
+    {
+      "path": "opus-dossier/lean/Opus142Vacuity.lean",
+      "bytes": 8965,
+      "lines": 205,
+      "tokens": 1608,
+      "chars": 8658
+    },
+    {
+      "path": "opus-dossier/lean/Opus142Variants.lean",
+      "bytes": 4523,
+      "lines": 94,
+      "tokens": 823,
+      "chars": 4291
+    },
+    {
+      "path": "opus-dossier/lean/TamperMustFail.lean",
+      "bytes": 427,
+      "lines": 12,
+      "tokens": 69,
+      "chars": 419
+    },
+    {
+      "path": "opus-dossier/lean/bridge_output.txt",
+      "bytes": 1186,
+      "lines": 15,
+      "tokens": 93,
+      "chars": 1177
+    },
+    {
+      "path": "opus-dossier/lean/lean_output.txt",
+      "bytes": 659,
+      "lines": 9,
+      "tokens": 50,
+      "chars": 652
+    },
+    {
+      "path": "opus-dossier/lean/tamper_output.txt",
+      "bytes": 298,
+      "lines": 8,
+      "tokens": 37,
+      "chars": 288
+    },
+    {
+      "path": "opus-dossier/lean/variants_output.txt",
+      "bytes": 223,
+      "lines": 4,
+      "tokens": 15,
+      "chars": 221
+    },
+    {
+      "path": "opus-dossier/round2/SOURCE_AUDIT.md",
+      "bytes": 37119,
+      "lines": 315,
+      "tokens": 5747,
+      "chars": 35753
+    },
+    {
+      "path": "opus-dossier/round2/sources/apap_HEAD.tar.gz",
+      "bytes": 107069,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "opus-dossier/round2/sources/apap_README.md",
+      "bytes": 5107,
+      "lines": 92,
+      "tokens": 697,
+      "chars": 5096
+    },
+    {
+      "path": "opus-dossier/round2/sources/apap_blueprint_home.html",
+      "bytes": 10341,
+      "lines": 175,
+      "tokens": 1032,
+      "chars": 10322
+    },
+    {
+      "path": "opus-dossier/round2/sources/apap_blueprint_home.html.txt",
+      "bytes": 4933,
+      "lines": 110,
+      "tokens": 755,
+      "chars": 4804
+    },
+    {
+      "path": "opus-dossier/round2/sources/bls_1605.03172.pdf",
+      "bytes": 310235,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "opus-dossier/round2/sources/bls_1605.03172.pdf.txt",
+      "bytes": 54415,
+      "lines": 1051,
+      "tokens": 10377,
+      "chars": 51323
+    },
+    {
+      "path": "opus-dossier/round2/sources/bls_1605.03172_abs.html",
+      "bytes": 42241,
+      "lines": 602,
+      "tokens": 2952,
+      "chars": 42230
+    },
+    {
+      "path": "opus-dossier/round2/sources/bls_1605.03172_abs.html.txt",
+      "bytes": 5700,
+      "lines": 204,
+      "tokens": 801,
+      "chars": 5480
+    },
+    {
+      "path": "opus-dossier/round2/sources/kiral_zenodo_24643030.pdf",
+      "bytes": 464255,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "opus-dossier/round2/sources/kiral_zenodo_24643030.pdf.txt",
+      "bytes": 39622,
+      "lines": 682,
+      "tokens": 7034,
+      "chars": 35227
+    },
+    {
+      "path": "opus-dossier/round2/sources/kiral_zenodo_24643030_record.json",
+      "bytes": 4956,
+      "lines": 1,
+      "tokens": 261,
+      "chars": 4956
+    },
+    {
+      "path": "opus-dossier/round2/sources/mor_2607.17746_abs.html",
+      "bytes": 40365,
+      "lines": 598,
+      "tokens": 2690,
+      "chars": 40356
+    },
+    {
+      "path": "opus-dossier/round2/sources/mor_2607.17746_abs.html.txt",
+      "bytes": 4983,
+      "lines": 201,
+      "tokens": 694,
+      "chars": 4766
+    },
+    {
+      "path": "opus-dossier/round2/sources/mor_2607.17746v1.pdf",
+      "bytes": 485179,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "opus-dossier/round2/sources/mor_2607.17746v1.pdf.txt",
+      "bytes": 96451,
+      "lines": 1603,
+      "tokens": 18752,
+      "chars": 91400
+    },
+    {
+      "path": "opus-dossier/round2/sources/pollard_codex_diderot.html",
+      "bytes": 35696,
+      "lines": 3,
+      "tokens": 1680,
+      "chars": 35601
+    },
+    {
+      "path": "opus-dossier/round2/sources/pollard_codex_diderot.html.txt",
+      "bytes": 1515,
+      "lines": 3,
+      "tokens": 235,
+      "chars": 1501
+    },
+    {
+      "path": "opus-dossier/round2/sources/pollard_codex_manuscript.pdf",
+      "bytes": 208816,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "opus-dossier/round2/sources/pollard_codex_manuscript.pdf.txt",
+      "bytes": 14917,
+      "lines": 212,
+      "tokens": 2831,
+      "chars": 14170
+    },
+    {
+      "path": "opus-dossier/round2/sources/pollard_codex_progression-free-counting.tex",
+      "bytes": 17879,
+      "lines": 162,
+      "tokens": 2345,
+      "chars": 17865
+    },
+    {
+      "path": "opus-dossier/round2/sources/raghavan_2603.27045v3.html",
+      "bytes": 725232,
+      "lines": 2226,
+      "tokens": 27851,
+      "chars": 716132
+    },
+    {
+      "path": "opus-dossier/round2/sources/raghavan_2603.27045v3.pdf",
+      "bytes": 433044,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "opus-dossier/round2/sources/raghavan_2603.27045v3.pdf.txt",
+      "bytes": 53538,
+      "lines": 888,
+      "tokens": 10015,
+      "chars": 46594
+    },
+    {
+      "path": "opus-dossier/round2/sources/raghavan_2603.27045v3_abs.html",
+      "bytes": 37652,
+      "lines": 597,
+      "tokens": 2252,
+      "chars": 37652
+    },
+    {
+      "path": "opus-dossier/round2/sources/raghavan_2603.27045v3_abs.html.txt",
+      "bytes": 4241,
+      "lines": 204,
+      "tokens": 571,
+      "chars": 4025
+    },
+    {
+      "path": "opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.json",
+      "bytes": 344,
+      "lines": 14,
+      "tokens": 20,
+      "chars": 344
+    },
+    {
+      "path": "opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean",
+      "bytes": 626,
+      "lines": 36,
+      "tokens": 112,
+      "chars": 588
+    },
+    {
+      "path": "opus-dossier/sources/openai_Progressions_Main.lean",
+      "bytes": 8258,
+      "lines": 98,
+      "tokens": 196,
+      "chars": 8258
+    },
+    {
+      "path": "opus-dossier/sources/openai_Results_Basic.lean",
+      "bytes": 4868,
+      "lines": 128,
+      "tokens": 851,
+      "chars": 4651
+    },
+    {
+      "path": "opus-dossier/sources/openai_Results_Conclusions.lean",
+      "bytes": 1743,
+      "lines": 45,
+      "tokens": 151,
+      "chars": 1713
+    },
+    {
+      "path": "opus-dossier/sources/openai_Results_Reciprocal.lean",
+      "bytes": 3698,
+      "lines": 96,
+      "tokens": 667,
+      "chars": 3469
+    },
+    {
+      "path": "opus-dossier/sources/preprints__Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026__paper.pdf",
+      "bytes": 1510724,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "opus-dossier/sources/quasipoly_AP_paper.txt",
+      "bytes": 679548,
+      "lines": 9764,
+      "tokens": 108984,
+      "chars": 656734
+    },
+    {
+      "path": "reports/Erd\u0151s 142 Opus research dossier.md",
+      "bytes": 201319,
+      "lines": 756,
+      "tokens": 30426,
+      "chars": 197749
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/00_user_playbook_standards.md",
+      "bytes": 30067,
+      "lines": 281,
+      "tokens": 4682,
+      "chars": 29950
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/01_primary_sources_history.md",
+      "bytes": 64758,
+      "lines": 498,
+      "tokens": 9903,
+      "chars": 63819
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/02_k3_upper_bounds.md",
+      "bytes": 57455,
+      "lines": 320,
+      "tokens": 7920,
+      "chars": 56817
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/03_k3_lower_bounds_constructions.md",
+      "bytes": 67455,
+      "lines": 514,
+      "tokens": 9741,
+      "chars": 65252
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/04_k_ge4_bounds_and_ratio_question.md",
+      "bytes": 57579,
+      "lines": 306,
+      "tokens": 8449,
+      "chars": 56122
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/05_exact_values_and_computation_literature.md",
+      "bytes": 61831,
+      "lines": 247,
+      "tokens": 8708,
+      "chars": 60707
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/06_analogues_comparative_landscape.md",
+      "bytes": 82270,
+      "lines": 564,
+      "tokens": 11411,
+      "chars": 80708
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/07_connections_portal_tunnels.md",
+      "bytes": 88728,
+      "lines": 514,
+      "tokens": 11300,
+      "chars": 86249
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/08a_meaning_wellposedness_logic.md",
+      "bytes": 68633,
+      "lines": 481,
+      "tokens": 10003,
+      "chars": 67145
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/08b_heuristics_beliefs_abduction_game_theory.md",
+      "bytes": 75771,
+      "lines": 619,
+      "tokens": 10641,
+      "chars": 74179
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/09_structure_counting_inverse_opposite_variants.md",
+      "bytes": 74740,
+      "lines": 519,
+      "tokens": 11187,
+      "chars": 72799
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/10_formalization_ai_and_database.md",
+      "bytes": 86015,
+      "lines": 906,
+      "tokens": 11336,
+      "chars": 85048
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/12_conceptual_blockbusting_divergent.md",
+      "bytes": 87055,
+      "lines": 850,
+      "tokens": 12800,
+      "chars": 85468
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/13_adversarial_critique_errors_inconsistencies.md",
+      "bytes": 66923,
+      "lines": 416,
+      "tokens": 9460,
+      "chars": 65666
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/14_openai_2026_quasipolynomial_preprint.md",
+      "bytes": 64175,
+      "lines": 411,
+      "tokens": 8580,
+      "chars": 63174
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/21_frontier_scan_2026.md",
+      "bytes": 63214,
+      "lines": 573,
+      "tokens": 9018,
+      "chars": 62221
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/22_asymptotic_existence_regular_variation.md",
+      "bytes": 57604,
+      "lines": 503,
+      "tokens": 8854,
+      "chars": 55895
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/23_ratio_question_and_erdos_sources.md",
+      "bytes": 64182,
+      "lines": 448,
+      "tokens": 9628,
+      "chars": 62206
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/24_construction_frontier_compute.md",
+      "bytes": 52234,
+      "lines": 454,
+      "tokens": 8425,
+      "chars": 50481
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/25_formal_variants_fidelity_bridge.md",
+      "bytes": 66145,
+      "lines": 520,
+      "tokens": 9648,
+      "chars": 64909
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/26a_imported_lower_bound_claims_novelty.md",
+      "bytes": 51227,
+      "lines": 506,
+      "tokens": 7843,
+      "chars": 50312
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/26b_imported_upper_structural_claims_novelty.md",
+      "bytes": 56810,
+      "lines": 561,
+      "tokens": 9235,
+      "chars": 54759
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/27_neon_plateau_certificate.md",
+      "bytes": 28066,
+      "lines": 285,
+      "tokens": 4481,
+      "chars": 27722
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/90_completeness_critique.md",
+      "bytes": 60443,
+      "lines": 756,
+      "tokens": 9697,
+      "chars": 59465
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/91_subproblems_attack_plans.md",
+      "bytes": 115868,
+      "lines": 1744,
+      "tokens": 18909,
+      "chars": 113529
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/92_cross_model_dedup.md",
+      "bytes": 101473,
+      "lines": 486,
+      "tokens": 15089,
+      "chars": 100594
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/92_merge_log.csv",
+      "bytes": 960533,
+      "lines": 2007,
+      "tokens": 103994,
+      "chars": 957330
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/93_CLAIMS.md",
+      "bytes": 716774,
+      "lines": 2016,
+      "tokens": 114947,
+      "chars": 711050
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/93_claims_ledger.csv",
+      "bytes": 1471901,
+      "lines": 1772,
+      "tokens": 168341,
+      "chars": 1464877
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv",
+      "bytes": 818222,
+      "lines": 1763,
+      "tokens": 100355,
+      "chars": 814702
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.md",
+      "bytes": 392834,
+      "lines": 2679,
+      "tokens": 67189,
+      "chars": 389638
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/95_conflicts_register.csv",
+      "bytes": 262272,
+      "lines": 570,
+      "tokens": 32274,
+      "chars": 260948
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/95_conflicts_register.md",
+      "bytes": 323227,
+      "lines": 5190,
+      "tokens": 46473,
+      "chars": 316701
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/96_null_search_register.md",
+      "bytes": 141002,
+      "lines": 703,
+      "tokens": 23132,
+      "chars": 140027
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/97_synthesis_reasoning_modes.md",
+      "bytes": 105855,
+      "lines": 820,
+      "tokens": 17009,
+      "chars": 103745
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/C1_computation_experiments.md",
+      "bytes": 36774,
+      "lines": 617,
+      "tokens": 6479,
+      "chars": 36129
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/C2_cross_model_audit.md",
+      "bytes": 58978,
+      "lines": 513,
+      "tokens": 10700,
+      "chars": 58020
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_analogues.md",
+      "bytes": 44735,
+      "lines": 171,
+      "tokens": 6612,
+      "chars": 43703
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_beliefs-games.md",
+      "bytes": 49106,
+      "lines": 207,
+      "tokens": 8103,
+      "chars": 47744
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_blockbusting.md",
+      "bytes": 50243,
+      "lines": 224,
+      "tokens": 8313,
+      "chars": 48869
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_computation-lit.md",
+      "bytes": 29988,
+      "lines": 83,
+      "tokens": 4653,
+      "chars": 29516
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_computation.md",
+      "bytes": 28247,
+      "lines": 161,
+      "tokens": 4700,
+      "chars": 27862
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_connections.md",
+      "bytes": 34886,
+      "lines": 161,
+      "tokens": 5161,
+      "chars": 33908
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_critique.md",
+      "bytes": 31665,
+      "lines": 88,
+      "tokens": 4659,
+      "chars": 31117
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_cross-model-audit.md",
+      "bytes": 27286,
+      "lines": 227,
+      "tokens": 4706,
+      "chars": 26955
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_extra-asymptotic-existence-regular-variation.md",
+      "bytes": 23515,
+      "lines": 78,
+      "tokens": 3729,
+      "chars": 22997
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_extra-construction-frontier-compute.md",
+      "bytes": 32070,
+      "lines": 116,
+      "tokens": 5023,
+      "chars": 31123
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_extra-frontier-scan-2026.md",
+      "bytes": 37424,
+      "lines": 156,
+      "tokens": 5650,
+      "chars": 36767
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_extra-ratio-question-and-erdos-sources.md",
+      "bytes": 31664,
+      "lines": 106,
+      "tokens": 4798,
+      "chars": 30764
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_formal-ai.md",
+      "bytes": 40167,
+      "lines": 142,
+      "tokens": 5776,
+      "chars": 39892
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_k3-lower.md",
+      "bytes": 32813,
+      "lines": 129,
+      "tokens": 4799,
+      "chars": 31813
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_k3-upper.md",
+      "bytes": 27560,
+      "lines": 85,
+      "tokens": 4249,
+      "chars": 27496
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_k4plus.md",
+      "bytes": 31991,
+      "lines": 119,
+      "tokens": 4513,
+      "chars": 31392
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_meaning-logic.md",
+      "bytes": 54673,
+      "lines": 299,
+      "tokens": 8988,
+      "chars": 53048
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_openai-2026-preprint.md",
+      "bytes": 63355,
+      "lines": 265,
+      "tokens": 9226,
+      "chars": 62405
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_sources.md",
+      "bytes": 27114,
+      "lines": 101,
+      "tokens": 4145,
+      "chars": 26785
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/V_structure-variants.md",
+      "bytes": 31180,
+      "lines": 124,
+      "tokens": 4769,
+      "chars": 30193
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/X_codex_astra_top_level.md",
+      "bytes": 97579,
+      "lines": 668,
+      "tokens": 15570,
+      "chars": 95887
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/X_glm_5_3_atlas_repo.md",
+      "bytes": 218042,
+      "lines": 1266,
+      "tokens": 31775,
+      "chars": 214175
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/X_mcode_lab.md",
+      "bytes": 163176,
+      "lines": 818,
+      "tokens": 23689,
+      "chars": 162660
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/X_neon_4_dossier.md",
+      "bytes": 111264,
+      "lines": 779,
+      "tokens": 15394,
+      "chars": 109254
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/X_other_opus_dossier.md",
+      "bytes": 123320,
+      "lines": 1025,
+      "tokens": 19190,
+      "chars": 121071
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/AC_claims.csv",
+      "bytes": 150212,
+      "lines": 220,
+      "tokens": 16142,
+      "chars": 149609
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/AC_conflicts.csv",
+      "bytes": 23296,
+      "lines": 52,
+      "tokens": 2940,
+      "chars": 23188
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/AC_gaps.csv",
+      "bytes": 35972,
+      "lines": 119,
+      "tokens": 4115,
+      "chars": 35744
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/AC_nulls.csv",
+      "bytes": 10307,
+      "lines": 46,
+      "tokens": 1046,
+      "chars": 10257
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/BG_claims.csv",
+      "bytes": 167086,
+      "lines": 207,
+      "tokens": 18803,
+      "chars": 166676
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/BG_conflicts.csv",
+      "bytes": 28943,
+      "lines": 54,
+      "tokens": 3691,
+      "chars": 28873
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/BG_gaps.csv",
+      "bytes": 55606,
+      "lines": 147,
+      "tokens": 6319,
+      "chars": 55392
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/BG_nulls.csv",
+      "bytes": 9047,
+      "lines": 25,
+      "tokens": 1062,
+      "chars": 9018
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/CO_claims.csv",
+      "bytes": 192130,
+      "lines": 215,
+      "tokens": 22828,
+      "chars": 191686
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/CO_conflicts.csv",
+      "bytes": 22366,
+      "lines": 51,
+      "tokens": 2861,
+      "chars": 22291
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/CO_gaps.csv",
+      "bytes": 47972,
+      "lines": 99,
+      "tokens": 6126,
+      "chars": 47850
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/CO_nulls.csv",
+      "bytes": 8583,
+      "lines": 34,
+      "tokens": 942,
+      "chars": 8548
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/DL_claims.csv",
+      "bytes": 4292,
+      "lines": 7,
+      "tokens": 425,
+      "chars": 4292
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/DL_conflicts.csv",
+      "bytes": 576,
+      "lines": 2,
+      "tokens": 59,
+      "chars": 576
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/DL_gaps.csv",
+      "bytes": 3507,
+      "lines": 7,
+      "tokens": 415,
+      "chars": 3506
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/DL_nulls.csv",
+      "bytes": 75,
+      "lines": 1,
+      "tokens": 1,
+      "chars": 75
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/FA_claims.csv",
+      "bytes": 164245,
+      "lines": 155,
+      "tokens": 17931,
+      "chars": 162891
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/FA_conflicts.csv",
+      "bytes": 18324,
+      "lines": 55,
+      "tokens": 2118,
+      "chars": 18162
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/FA_gaps.csv",
+      "bytes": 35221,
+      "lines": 106,
+      "tokens": 4119,
+      "chars": 34936
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/FA_nulls.csv",
+      "bytes": 10002,
+      "lines": 45,
+      "tokens": 1016,
+      "chars": 9926
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/FV_claims.csv",
+      "bytes": 38675,
+      "lines": 44,
+      "tokens": 3856,
+      "chars": 38192
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/FV_conflicts.csv",
+      "bytes": 4843,
+      "lines": 13,
+      "tokens": 556,
+      "chars": 4808
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/FV_gaps.csv",
+      "bytes": 10136,
+      "lines": 29,
+      "tokens": 1145,
+      "chars": 10050
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/FV_nulls.csv",
+      "bytes": 2569,
+      "lines": 10,
+      "tokens": 226,
+      "chars": 2562
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/IL_claims.csv",
+      "bytes": 40565,
+      "lines": 40,
+      "tokens": 4397,
+      "chars": 40525
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/IL_conflicts.csv",
+      "bytes": 5637,
+      "lines": 17,
+      "tokens": 655,
+      "chars": 5620
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/IL_gaps.csv",
+      "bytes": 8340,
+      "lines": 31,
+      "tokens": 985,
+      "chars": 8309
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/IL_nulls.csv",
+      "bytes": 7412,
+      "lines": 36,
+      "tokens": 753,
+      "chars": 7376
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/IU_claims.csv",
+      "bytes": 54224,
+      "lines": 117,
+      "tokens": 6841,
+      "chars": 52537
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/IU_conflicts.csv",
+      "bytes": 6257,
+      "lines": 17,
+      "tokens": 770,
+      "chars": 6129
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/IU_gaps.csv",
+      "bytes": 10731,
+      "lines": 29,
+      "tokens": 1394,
+      "chars": 10505
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/IU_nulls.csv",
+      "bytes": 9415,
+      "lines": 28,
+      "tokens": 1075,
+      "chars": 9304
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/KR_claims.csv",
+      "bytes": 130622,
+      "lines": 162,
+      "tokens": 14880,
+      "chars": 130346
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/KR_conflicts.csv",
+      "bytes": 27836,
+      "lines": 57,
+      "tokens": 3667,
+      "chars": 27737
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/KR_gaps.csv",
+      "bytes": 39454,
+      "lines": 137,
+      "tokens": 4359,
+      "chars": 39284
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/KR_nulls.csv",
+      "bytes": 9340,
+      "lines": 34,
+      "tokens": 1076,
+      "chars": 9293
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/LO_claims.csv",
+      "bytes": 116436,
+      "lines": 154,
+      "tokens": 14186,
+      "chars": 116231
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/LO_conflicts.csv",
+      "bytes": 25919,
+      "lines": 68,
+      "tokens": 3340,
+      "chars": 25839
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/LO_gaps.csv",
+      "bytes": 35219,
+      "lines": 122,
+      "tokens": 4244,
+      "chars": 35085
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/LO_nulls.csv",
+      "bytes": 5948,
+      "lines": 23,
+      "tokens": 713,
+      "chars": 5923
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/ML_claims.csv",
+      "bytes": 144992,
+      "lines": 165,
+      "tokens": 16733,
+      "chars": 144992
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/ML_conflicts.csv",
+      "bytes": 24733,
+      "lines": 52,
+      "tokens": 3059,
+      "chars": 24733
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/ML_gaps.csv",
+      "bytes": 46203,
+      "lines": 116,
+      "tokens": 5465,
+      "chars": 46203
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/ML_nulls.csv",
+      "bytes": 7524,
+      "lines": 28,
+      "tokens": 787,
+      "chars": 7524
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/PL_claims.csv",
+      "bytes": 19353,
+      "lines": 26,
+      "tokens": 2286,
+      "chars": 19303
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/PL_conflicts.csv",
+      "bytes": 3856,
+      "lines": 9,
+      "tokens": 422,
+      "chars": 3851
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/PL_gaps.csv",
+      "bytes": 5981,
+      "lines": 19,
+      "tokens": 772,
+      "chars": 5957
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/PL_nulls.csv",
+      "bytes": 3094,
+      "lines": 14,
+      "tokens": 358,
+      "chars": 3094
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_analogues-connections_digest.md",
+      "bytes": 26361,
+      "lines": 291,
+      "tokens": 4101,
+      "chars": 25767
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_beliefs-blockbusting_digest.md",
+      "bytes": 24533,
+      "lines": 228,
+      "tokens": 3867,
+      "chars": 24040
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_computation_digest.md",
+      "bytes": 25490,
+      "lines": 257,
+      "tokens": 4063,
+      "chars": 25182
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_formal-ai_digest.md",
+      "bytes": 28380,
+      "lines": 293,
+      "tokens": 4545,
+      "chars": 28117
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_k3-lower_digest.md",
+      "bytes": 25240,
+      "lines": 284,
+      "tokens": 4052,
+      "chars": 24716
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_k3-upper_digest.md",
+      "bytes": 23304,
+      "lines": 260,
+      "tokens": 3749,
+      "chars": 22897
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_k4plus-ratio-sources_digest.md",
+      "bytes": 26333,
+      "lines": 269,
+      "tokens": 4293,
+      "chars": 25762
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_meaning-asymptotic_digest.md",
+      "bytes": 28752,
+      "lines": 286,
+      "tokens": 4654,
+      "chars": 28285
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_structure-critique_digest.md",
+      "bytes": 26314,
+      "lines": 385,
+      "tokens": 4393,
+      "chars": 25803
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SC_claims.csv",
+      "bytes": 148328,
+      "lines": 219,
+      "tokens": 17016,
+      "chars": 148103
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SC_conflicts.csv",
+      "bytes": 24958,
+      "lines": 62,
+      "tokens": 3055,
+      "chars": 24894
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SC_gaps.csv",
+      "bytes": 45527,
+      "lines": 119,
+      "tokens": 5522,
+      "chars": 45394
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SC_nulls.csv",
+      "bytes": 8959,
+      "lines": 36,
+      "tokens": 984,
+      "chars": 8922
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SY_claims.csv",
+      "bytes": 25828,
+      "lines": 25,
+      "tokens": 3209,
+      "chars": 25803
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SY_conflicts.csv",
+      "bytes": 6264,
+      "lines": 12,
+      "tokens": 771,
+      "chars": 6252
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SY_gaps.csv",
+      "bytes": 14096,
+      "lines": 37,
+      "tokens": 1760,
+      "chars": 14059
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SY_nulls.csv",
+      "bytes": 3033,
+      "lines": 10,
+      "tokens": 345,
+      "chars": 3023
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/UP_claims.csv",
+      "bytes": 119028,
+      "lines": 183,
+      "tokens": 13265,
+      "chars": 117345
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/UP_conflicts.csv",
+      "bytes": 18066,
+      "lines": 51,
+      "tokens": 2153,
+      "chars": 17808
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/UP_gaps.csv",
+      "bytes": 27896,
+      "lines": 105,
+      "tokens": 3278,
+      "chars": 27577
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/UP_nulls.csv",
+      "bytes": 8102,
+      "lines": 34,
+      "tokens": 957,
+      "chars": 8007
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XCA_conflicts.csv",
+      "bytes": 9822,
+      "lines": 25,
+      "tokens": 1293,
+      "chars": 9781
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XCA_gaps.csv",
+      "bytes": 32227,
+      "lines": 90,
+      "tokens": 3496,
+      "chars": 32068
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XCA_map.csv",
+      "bytes": 135667,
+      "lines": 311,
+      "tokens": 14611,
+      "chars": 135248
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XCA_nulls.csv",
+      "bytes": 4486,
+      "lines": 15,
+      "tokens": 528,
+      "chars": 4469
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XG1_conflicts.csv",
+      "bytes": 9821,
+      "lines": 29,
+      "tokens": 1227,
+      "chars": 9760
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XG1_gaps.csv",
+      "bytes": 34653,
+      "lines": 115,
+      "tokens": 4284,
+      "chars": 34419
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XG1_map.csv",
+      "bytes": 88108,
+      "lines": 221,
+      "tokens": 9508,
+      "chars": 87625
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XG1_nulls.csv",
+      "bytes": 3419,
+      "lines": 20,
+      "tokens": 352,
+      "chars": 3399
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XG2_conflicts.csv",
+      "bytes": 14101,
+      "lines": 48,
+      "tokens": 1602,
+      "chars": 14087
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XG2_gaps.csv",
+      "bytes": 78100,
+      "lines": 199,
+      "tokens": 8647,
+      "chars": 78035
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XG2_map.csv",
+      "bytes": 222045,
+      "lines": 518,
+      "tokens": 23088,
+      "chars": 221939
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XG2_nulls.csv",
+      "bytes": 3985,
+      "lines": 20,
+      "tokens": 373,
+      "chars": 3985
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XMC_conflicts.csv",
+      "bytes": 10040,
+      "lines": 39,
+      "tokens": 1054,
+      "chars": 10021
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XMC_gaps.csv",
+      "bytes": 25583,
+      "lines": 83,
+      "tokens": 2829,
+      "chars": 25496
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XMC_map.csv",
+      "bytes": 207440,
+      "lines": 394,
+      "tokens": 20758,
+      "chars": 207146
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XMC_nulls.csv",
+      "bytes": 3125,
+      "lines": 14,
+      "tokens": 327,
+      "chars": 3124
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XM_codex-astra.md",
+      "bytes": 14214,
+      "lines": 127,
+      "tokens": 2194,
+      "chars": 14067
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XM_glm-a.md",
+      "bytes": 14579,
+      "lines": 98,
+      "tokens": 2277,
+      "chars": 14380
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XM_glm-b.md",
+      "bytes": 15568,
+      "lines": 152,
+      "tokens": 2399,
+      "chars": 15351
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XM_glm_findings_idmap.csv",
+      "bytes": 49048,
+      "lines": 258,
+      "tokens": 4252,
+      "chars": 49029
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XM_mcode.md",
+      "bytes": 14180,
+      "lines": 165,
+      "tokens": 2287,
+      "chars": 14008
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XM_neon.md",
+      "bytes": 15021,
+      "lines": 155,
+      "tokens": 2426,
+      "chars": 14714
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XM_other-opus.md",
+      "bytes": 14108,
+      "lines": 202,
+      "tokens": 2237,
+      "chars": 13923
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XM_post-snapshot-delta.md",
+      "bytes": 6073,
+      "lines": 37,
+      "tokens": 877,
+      "chars": 6020
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XNE_conflicts.csv",
+      "bytes": 9941,
+      "lines": 34,
+      "tokens": 1225,
+      "chars": 9887
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XNE_gaps.csv",
+      "bytes": 33815,
+      "lines": 97,
+      "tokens": 3989,
+      "chars": 33675
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XNE_map.csv",
+      "bytes": 109936,
+      "lines": 254,
+      "tokens": 11533,
+      "chars": 109595
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XNE_nulls.csv",
+      "bytes": 4875,
+      "lines": 25,
+      "tokens": 497,
+      "chars": 4846
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XOO_conflicts.csv",
+      "bytes": 10532,
+      "lines": 31,
+      "tokens": 1340,
+      "chars": 10472
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XOO_gaps.csv",
+      "bytes": 48030,
+      "lines": 158,
+      "tokens": 5592,
+      "chars": 47474
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XOO_map.csv",
+      "bytes": 136322,
+      "lines": 314,
+      "tokens": 13136,
+      "chars": 135669
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XOO_nulls.csv",
+      "bytes": 4177,
+      "lines": 21,
+      "tokens": 399,
+      "chars": 4150
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/merge_decisions.csv",
+      "bytes": 422966,
+      "lines": 1227,
+      "tokens": 40919,
+      "chars": 421641
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/merge_claims.py",
+      "bytes": 95961,
+      "lines": 1739,
+      "tokens": 10843,
+      "chars": 94084
+    },
+    {
+      "path": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/merge_gaps.py",
+      "bytes": 110794,
+      "lines": 1696,
+      "tokens": 12719,
+      "chars": 108994
+    },
+    {
+      "path": "scripts/audit_inventory.py",
+      "bytes": 14205,
+      "lines": 271,
+      "tokens": 1507,
+      "chars": 14193
+    },
+    {
+      "path": "scripts/build_white_paper.py",
+      "bytes": 23021,
+      "lines": 475,
+      "tokens": 2206,
+      "chars": 22891
+    },
+    {
+      "path": "scripts/gen_tables.py",
+      "bytes": 99531,
+      "lines": 546,
+      "tokens": 10375,
+      "chars": 99522
+    },
+    {
+      "path": "scripts/make_manifest.py",
+      "bytes": 1613,
+      "lines": 46,
+      "tokens": 170,
+      "chars": 1610
+    },
+    {
+      "path": "seats/CONFLICTS.tsv",
+      "bytes": 5323,
+      "lines": 29,
+      "tokens": 773,
+      "chars": 5323
+    },
+    {
+      "path": "seats/MERGE_LOG.md",
+      "bytes": 6669,
+      "lines": 64,
+      "tokens": 966,
+      "chars": 6482
+    },
+    {
+      "path": "seats/MERGE_PROTOCOL.md",
+      "bytes": 3214,
+      "lines": 65,
+      "tokens": 509,
+      "chars": 3156
+    },
+    {
+      "path": "seats/PROVENANCE.md",
+      "bytes": 2278,
+      "lines": 51,
+      "tokens": 341,
+      "chars": 2273
+    },
+    {
+      "path": "seats/astra-constant-replay.md",
+      "bytes": 5223,
+      "lines": 26,
+      "tokens": 557,
+      "chars": 5206
+    },
+    {
+      "path": "seats/astra-diagonal-limits.md",
+      "bytes": 5346,
+      "lines": 39,
+      "tokens": 702,
+      "chars": 5327
+    },
+    {
+      "path": "seats/astra-formula-audit.md",
+      "bytes": 6151,
+      "lines": 33,
+      "tokens": 709,
+      "chars": 6136
+    },
+    {
+      "path": "seats/astra-ledger-repair.md",
+      "bytes": 9006,
+      "lines": 59,
+      "tokens": 1322,
+      "chars": 8995
+    },
+    {
+      "path": "seats/astra-pair-formulas.md",
+      "bytes": 18939,
+      "lines": 181,
+      "tokens": 2858,
+      "chars": 18936
+    },
+    {
+      "path": "seats/astra-periodic-stability.md",
+      "bytes": 14083,
+      "lines": 84,
+      "tokens": 2018,
+      "chars": 13993
+    },
+    {
+      "path": "seats/astra-saturation4.md",
+      "bytes": 1504,
+      "lines": 11,
+      "tokens": 208,
+      "chars": 1504
+    },
+    {
+      "path": "seats/astra-sparse-differences.md",
+      "bytes": 15748,
+      "lines": 64,
+      "tokens": 2126,
+      "chars": 15679
+    },
+    {
+      "path": "seats/astra.md",
+      "bytes": 2339,
+      "lines": 45,
+      "tokens": 365,
+      "chars": 2308
+    },
+    {
+      "path": "seats/fable.md",
+      "bytes": 2290,
+      "lines": 45,
+      "tokens": 364,
+      "chars": 2258
+    },
+    {
+      "path": "seats/glm.md",
+      "bytes": 2069,
+      "lines": 46,
+      "tokens": 323,
+      "chars": 2053
+    },
+    {
+      "path": "seats/grok-report.md",
+      "bytes": 37504,
+      "lines": 112,
+      "tokens": 5841,
+      "chars": 37475
+    },
+    {
+      "path": "seats/grok.md",
+      "bytes": 3197,
+      "lines": 38,
+      "tokens": 483,
+      "chars": 3185
+    },
+    {
+      "path": "seats/neon-report.md",
+      "bytes": 12097,
+      "lines": 72,
+      "tokens": 1320,
+      "chars": 12079
+    },
+    {
+      "path": "seats/neon.md",
+      "bytes": 2105,
+      "lines": 46,
+      "tokens": 328,
+      "chars": 2075
+    },
+    {
+      "path": "seats/opus-report.md",
+      "bytes": 6488,
+      "lines": 38,
+      "tokens": 1003,
+      "chars": 6336
+    },
+    {
+      "path": "seats/astra-audit-white-paper/phase-patterns.png",
+      "bytes": 21686,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "seats/astra-audit-white-paper/white-paper.md",
+      "bytes": 24725,
+      "lines": 130,
+      "tokens": 3185,
+      "chars": 24677
+    },
+    {
+      "path": "seats/astra-audit-white-paper/white-paper.pdf",
+      "bytes": 258385,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "white-paper/ERDOS_142_ATLAS.csv",
+      "bytes": 56213,
+      "lines": 258,
+      "tokens": 5899,
+      "chars": 55953
+    },
+    {
+      "path": "white-paper/ERDOS_142_ATLAS.html",
+      "bytes": 140150,
+      "lines": 2428,
+      "tokens": 15294,
+      "chars": 135951
+    },
+    {
+      "path": "white-paper/ERDOS_142_ATLAS.json",
+      "bytes": 228107,
+      "lines": 3333,
+      "tokens": 27434,
+      "chars": 222996
+    },
+    {
+      "path": "white-paper/ERDOS_142_ATLAS.md",
+      "bytes": 104611,
+      "lines": 1483,
+      "tokens": 15717,
+      "chars": 101360
+    },
+    {
+      "path": "white-paper/ERDOS_142_ATLAS.pdf",
+      "bytes": 146581,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "white-paper/ERDOS_142_ATLAS.txt",
+      "bytes": 101255,
+      "lines": 1453,
+      "tokens": 14416,
+      "chars": 98034
+    },
+    {
+      "path": "white-paper/ERDOS_142_ATLAS.xlsx",
+      "bytes": 37186,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "white-paper/ERDOS_142_ATLAS.xml",
+      "bytes": 195812,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "white-paper/ERDOS_142_ATLAS.xsd",
+      "bytes": 2366,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    },
+    {
+      "path": "white-paper/ERDOS_142_ATLAS.yaml",
+      "bytes": 207976,
+      "lines": 4535,
+      "tokens": 28027,
+      "chars": 201662
+    },
+    {
+      "path": "white-paper/INDEX.md",
+      "bytes": 1021,
+      "lines": 21,
+      "tokens": 135,
+      "chars": 995
+    },
+    {
+      "path": "white-paper/MANIFEST.sha256",
+      "bytes": 949,
+      "lines": 0,
+      "tokens": 0,
+      "chars": 0
+    }
+  ]
+}

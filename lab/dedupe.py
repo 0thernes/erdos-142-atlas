@@ -151,9 +151,16 @@ def normalize_claim(c: Claim) -> Claim:
 # ---------------------------------------------------------------------------
 # Pass 3: Fingerprint & Safe Deduplication (DEDUPE.md §7)
 # ---------------------------------------------------------------------------
-def compute_fingerprint(c: Claim) -> str:
+def compute_fingerprint(c: Claim, contested: bool = False) -> str:
     key = {
-        "statement": c.statement.lower(),
+        "statement": c.statement,
+        "quantifiers": c.quantifiers,
+        "conditions": c.conditions,
+        "status": c.status,
+        "proof_status": c.proof_status,
+        "formula_class_guarded": c.formula_class_guarded,
+        "cycle_hint": c.cycle_hint,
+        "contested_id": c.id if contested else None,
         "host_group": c.host_group,
         "length_regime": c.length_regime,
         "forbidden_steps": c.forbidden_steps,
@@ -162,7 +169,7 @@ def compute_fingerprint(c: Claim) -> str:
         "witness_dep": c.witness_dep,
     }
     blob = json.dumps(key, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    return hashlib.sha256(blob).hexdigest()[:16]
+    return hashlib.sha256(blob).hexdigest()
 
 
 def deduplicate_by_fingerprint(claims: Sequence[Claim]) -> Tuple[List[Claim], Dict[str, str]]:
@@ -170,10 +177,12 @@ def deduplicate_by_fingerprint(claims: Sequence[Claim]) -> Tuple[List[Claim], Di
     by_fp: Dict[str, Claim] = {}
     id_remap: Dict[str, str] = {}
     ordered_fps: List[str] = []
+    contested = {target for c in claims for target in c.contradicts}
+    contested.update(c.id for c in claims if c.contradicts)
 
     for raw in claims:
         c = normalize_claim(raw)
-        fp = compute_fingerprint(c)
+        fp = compute_fingerprint(c, c.id in contested)
         c.fingerprint_hash = fp
         if fp not in by_fp:
             by_fp[fp] = c
@@ -195,7 +204,7 @@ def deduplicate_by_fingerprint(claims: Sequence[Claim]) -> Tuple[List[Claim], Di
     # Rewrite edge targets through id_remap
     for c in merged:
         c.supports = sorted({id_remap.get(x, x) for x in c.supports if id_remap.get(x, x) != c.id or c.cycle_hint})
-        c.contradicts = sorted({id_remap.get(x, x) for x in c.contradicts if id_remap.get(x, x) != c.id})
+        c.contradicts = sorted({id_remap.get(x, x) for x in c.contradicts})
         c.subsumes = sorted({id_remap.get(x, x) for x in c.subsumes if id_remap.get(x, x) != c.id})
         if c.dual_of:
             c.dual_of = id_remap.get(c.dual_of, c.dual_of)
@@ -683,10 +692,10 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
         ),
         Claim(
             id="N06", seat="Neon", zone="Distorted", cls="problem",
-            statement="Degree-2 Sherali-Adams LP collapses to trivial SA_2(H_3(N)) = 2N/3 identically; Degree-2 Sum-of-Squares SDP cuts to N/2 + O(1) yet SoS_2(H_3(N)) >= N/2 for ALL N >= 1 (zero-Classical.choice Lean 4.35.0 proof), proving SoS_2 is blind to Roth's theorem",
-            proof_status="proof-checked",
-            evidence=["neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean", "neon4-dossier/lab/results/probe_wave2_flows.json"],
-            status="accepted", host_group="Z", length_regime="k=3", forbidden_steps="all",
+            statement="Historical compound N06 asserted exact SA_2(H_3(N)) = 2N/3 for every N. At N=4 an integral AP-free witness already has size 3. The separate Lean moment construction is recorded in AAR3.",
+            proof_status="derived",
+            evidence=["seats/astra-claim-review.md", "neon4-dossier/lab/results/probe_wave2_flows.json"],
+            status="refuted", host_group="Z", length_regime="k=3", forbidden_steps="all",
             normalization="size", error_guarantee="constant", witness_dep="lean:sos2_sa2_blindness_barrier",
         ),
         Claim(

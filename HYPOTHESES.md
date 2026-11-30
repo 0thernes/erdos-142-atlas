@@ -41,6 +41,15 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 
 ---
 
+## Q1 — The quantifier order (diagonal limits)
+
+**Statement.** The density `a(k,N)=r_k(N)/N` does not have a commuting double limit: `lim_k lim_N a = 0` (Szemerédi at fixed k) while `lim_N lim_k a = 1` (for `k>N` the whole interval qualifies). Moreover, there is a single nondecreasing schedule `k(N)→∞` with `k(N)=o(log N)` whose subsequential density limit set is all of `[0,1]`.
+**Evidence.** ADL1–ADL3 in `seats/astra-diagonal-limits.md`; finite check `lab/astra_audit/check_diagonal.py`; Brown–Freedman 1989 for the growing-length comparison (no priority claimed). The digit-deletion bound `r_k(N) ≥ ceil(N(1−1/p)^m)` is elementary and finite.
+**Consequences.** (i) "The three flows commute" is a fixed-k statement, not a bare density statement. (ii) The order of limits is part of the problem specification. (iii) A formula depending on growing k is an additional theorem.
+**Status.** Derived (the two iterated limits and the schedule). **Label.** Derived; finite check computer-assisted.
+
+---
+
 ## O-C1 — The Digital Exponent Conjecture (our synthesis)
 
 **Statement.** For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with `c_k>0`.

@@ -43,6 +43,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | File | Role |
 |---|---|
 | `lab/analysis.py` | exact values, defect, D-flow, dedupe; writes `lab/out/` |
+| `mcode-lab/` | MCode independent track: own solver, three-route cross-validation, Roth-function probe, focused white paper |
 | `lab/out/results.json` | full results (exact, defect, dyadic, ratios, β, fits, dedupe) |
 | `lab/out/beta3.csv` | β_3(D), D=1..13 |
 | `lab/out/summary.md` | human-readable summary |
@@ -57,6 +58,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `seats/fable.md` | Fable 5.2/Opus 5.5 charter: proof/analysis/literature |
 | `seats/neon.md` | Neon 4 charter: computation/data/verification |
 | `seats/glm.md` | GLM 5.3 Abliterated Max charter: synthesis/adversarial |
+| `seats/mcode.md` | MCode (MiniMax Code) charter: independent re-implementation, certificate architecture, Roth-function cross-check |
 | `seats/MERGE_PROTOCOL.md` | claim graph merge, conflicts, credit |
 
 ## Docs

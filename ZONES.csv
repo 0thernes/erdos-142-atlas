@@ -7,10 +7,10 @@ Anything,cap sets,What adjacent result can be imported?,H,mapped,entropy bridge;
 Anything,sum-free/Sidon,What adjacent result can be imported?,H,mapped,entropy bridge; saturation dual; bounded-difference model; countermodel
 Anything,Ramsey/no-three-in-line,What adjacent result can be imported?,H,mapped,entropy bridge; saturation dual; bounded-difference model; countermodel
 Anything,Kakeya/Ruzsa,What adjacent result can be imported?,H,mapped,entropy bridge; saturation dual; bounded-difference model; countermodel
-All,uniformity in k,"What is true for all k, all N, all D?",H,mapped,"three flows N,D,k; commutation is #142"
-All,diagonal k~log N,"What is true for all k, all N, all D?",H,mapped,"three flows N,D,k; commutation is #142"
-All,universality,"What is true for all k, all N, all D?",H,mapped,"three flows N,D,k; commutation is #142"
-All,phase diagram,"What is true for all k, all N, all D?",H,mapped,"three flows N,D,k; commutation is #142"
+All,uniformity in k,"What is true for all k, all N, all D?",H,mapped,"three scales N,D,k; unequal iterated density limits in N and k"
+All,diagonal k~log N,"What is true for all k, all N, all D?",H,mapped,"three scales N,D,k; unequal iterated density limits in N and k"
+All,universality,"What is true for all k, all N, all D?",H,mapped,"three scales N,D,k; unequal iterated density limits in N and k"
+All,phase diagram,"What is true for all k, all N, all D?",H,mapped,"three scales N,D,k; unequal iterated density limits in N and k"
 Nothing,non-convergence,"What if there is no formula, no limit, no construction?",H,mapped,countermodel; Salem-Spencer two limits; naive LP linearity
 Nothing,incomputability/independence,"What if there is no formula, no limit, no construction?",H,mapped,countermodel; Salem-Spencer two limits; naive LP linearity
 Nothing,no matching bound,"What if there is no formula, no limit, no construction?",H,mapped,countermodel; Salem-Spencer two limits; naive LP linearity

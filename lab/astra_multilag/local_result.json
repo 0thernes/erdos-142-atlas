@@ -1,0 +1,23 @@
+{
+  "graph_cpp_sha256_lf": "bbedd9888be7d9f6e706efcc092cb5a5c572394d9b67d9045a0b45450170ced6",
+  "local_cpp_sha256_lf": "503c642d43704c999e8d853eb8b4d53b1cfa029662e8735046e3634ba257ab1b",
+  "vertices": 14273328,
+  "original_edges_checked": 19925242,
+  "integer_weighted_sweeps": 217,
+  "minimum_residual": 0,
+  "maximum_potential": 16368,
+  "sharp_scale_in_search_direction": 7926,
+  "density_bound": "384/1321",
+  "improvement_over_25_86": "1/113606",
+  "witness": {
+    "word": "0010110100010110000000000101100011010000000000110100010110100000000000001101100001101100000000000",
+    "period": 97,
+    "ones": 28,
+    "births21": 18,
+    "births27": 18,
+    "L21": 4,
+    "L27": 2,
+    "base": -2,
+    "correction": 15852
+  }
+}

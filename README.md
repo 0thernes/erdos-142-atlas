@@ -8,7 +8,7 @@ This repository is a research dossier, a findings register, a computational lab,
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
-- **Co-workers:** Astra 6.2 (GPT), Fable 5.2 / Opus 5.5 (Claude), Neon 4 (Gemini)
+- **Co-workers:** Owner-declared collaborators include Astra 6.2, Fable 5.2 / Opus 5.5, Neon 4, OpenCode Go with GLM and other models, MiniMax 3.1 Pro, and GrokBot Grok 4.7 / Composer 3.0. Individual artifacts record their own provenance.
 - **Problem:** [erdosproblems.com/142](https://www.erdosproblems.com/142) — $10,000, open
 - **Prior work:** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt`
 
@@ -18,11 +18,11 @@ This repository is a research dossier, a findings register, a computational lab,
 
 The worst two forbidden steps for triples are dilates of `{1,3}`, with exact density `4/7`. The proof gives the density for every pair and extends to every prime progression length. A separate transfer theorem bounds the cost of replacing all differences by a sparse list. An independent Lean replay confirms 555tery’s lower-bound coefficient `2√ln(250/73)` while the exponent window remains `[1/6,1/2]`. [Sparse differences](seats/astra-sparse-differences.md) · [Pair formulas](seats/astra-pair-formulas.md) · [Constant replay](seats/astra-constant-replay.md)
 
-Neon’s `8/27` plateau ends at step 27. The critical graph has 81 periodic maximizers up to rotation. Counting runs at gaps 27 and 21 bounds the next density between `2/7` and `25/86`. The single-gap certificate also gives `16/55` when steps 20 through 26 are allowed. [Orbit classification](lab/astra_step27/README.md) · [Stronger bound](lab/astra_phase_breaks/README.md)
+Neon’s `8/27` plateau ends at step 27. The critical graph has 81 periodic maximizers up to rotation. The cutoff-27 density lies between `2/7` and `384/1321`. All 27 unconditioned run-count inequalities together stop at `25/86`. Conditioning on a neighboring site gives the improvement. The single-gap certificate also gives `16/55` when steps 20 through 26 are allowed. [Orbit classification](lab/astra_step27/README.md) · [Scalar certificate](lab/astra_phase_breaks/README.md) · [Conditioned certificate and its obstruction](lab/astra_multilag/README.md)
 
 ## The one-paragraph correction
 
-The prior dossier said the three-term frontier was `1/9`. It is not. Raghavan's May 2026 theorem gives `r_3(N) ≤ N exp(−c (log N / log log N)^{1/6})`, so the unconditional window for the defect exponent is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the forbidden-difference cutoff `D` — that the prior dossier did not have. The problem is the **commutation of three renormalisation flows**: `N` (density increment), `D` (bounded differences), `k` (the digital staircase).
+The prior dossier said the three-term frontier was `1/9`. It is not. Raghavan's May 2026 theorem gives `r_3(N) ≤ N exp(−c (log N / log log N)^{1/6})`, so the unconditional window for the defect exponent is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the forbidden-difference cutoff `D` — that the prior dossier did not have. Erdős asks for a formula at each fixed `k`. The three parameters are research lenses. Exchanging `N` and `k` in the ordinary density already gives unequal iterated limits, 0 and 1. [Diagonal-limit proof](seats/astra-diagonal-limits.md) · [File audit](lab/astra_audit/README.md) · [Research errata](seats/astra-claim-review.md) · [Audit white paper](seats/astra-audit-white-paper/white-paper.pdf)
 
 ---
 
