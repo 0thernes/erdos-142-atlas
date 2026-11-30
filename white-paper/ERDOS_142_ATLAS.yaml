@@ -2,7 +2,7 @@ meta:
   title: 'Erdős #142 — The Joint Fixed Point'
   subtitle: 'A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the
     2026 certificate frontier'
-  version: 0.3.2
+  version: 0.3.3
   date: '2026-12-01'
   author: Alexander S. Donahue (0thernes)
   status: working white paper, not peer reviewed
@@ -10,7 +10,7 @@ meta:
 sections:
 - heading: 'Erdős #142 — The Joint Fixed Point'
   body: "### A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the\
-    \ 2026 certificate frontier\n\n**Author:** Alexander S. Donahue (0thernes)  \n**Version:** 0.3.2 · **Date:** 2026-12-01\
+    \ 2026 certificate frontier\n\n**Author:** Alexander S. Donahue (0thernes)  \n**Version:** 0.3.3 · **Date:** 2026-12-01\
     \  \n**Status:** working white paper, not peer reviewed; Erdős #142 remains open  \n**AI disclosure:** an AI system (OpenCode\
     \ Go — GLM 5.3 Abliterated Max) drafted this text, the tables and the computations under the owner's direction; the model\
     \ seats Astra 6.2, Fable 5.2/Opus 5.5, Neon 4, MiniMax 3.1 Pro and Grok 4.7/Composer 3.0 contributed the reports cited\
@@ -391,46 +391,45 @@ sections:
     \ for k=3..16; fit `−log(r/N)` vs `(log N)^{1/⌈log₂ k⌉}`; test data collapse.\n- If the collapse holds with a single `c_k`\
     \ per step, O-C1 is supported.\n- If the exponent changes continuously with k, the staircase is false; the k-flow is not\
     \ the right coordinate.\n\n### 5.4 The nilmanifold tower: a first finite rung (2026-12-01)\n\nThe atlas's informal obstruction\
-    \ tower (Fourier → Bohr → Heisenberg → k-step nilmanifold) had never been tested. MCode COMB-041, using tsotchke's prebuilt\
-    \ `libirrep.dll`, computes the maximum density of 4-AP-free subsets of the finite Heisenberg quotient `H_m`: at `m=4`\
-    \ it is exactly `1/2` (32 of 64, 1,664 rotation classes, 832 distinct four-site supports), against `3/4` for the cyclic\
-    \ group `Z_4`; at `m=3` the quotient has no 4-APs at all (every element has order dividing 3). This is a finite first\
-    \ rung, not a theorem about the genuine nilmanifold, and it improves no bound on `r_k(N)`; but it is the first numerical\
-    \ evidence in the direction the tower predicts (MC25, MCB12, MCB13). [`mega-atlas COMB-041`](https://github.com/0thernes/unsolved-problems-mega-atlas)\n\
-    \n\n## 6. The local-maximum game\n\n### 6.1 The commitment experiment\n\nSplit `[2m]` into adjacent halves. Player 1 chooses\
-    \ a maximum admissible subset `A` of the left half; Player 2 keeps `A` and adds as many points of the right half as possible.\
-    \ `T(A)` is the best total. The difference `r_k(2m) − max_A T(A)` measures the cost of committing to a local maximum.\n\
-    \n| k | m | r_k(m) | Optimal left halves | Best completed totals | r_k(2m) |\n|---|---:|---:|---:|---|---:|\n| 3 | 7 |\
-    \ 4 | 10 | 6 (5 moves), 7 (4), 8 (1) | 8 |\n| 3 | 12 | 6 | 25 | 8 (16), 9 (9) | 10 |\n| 3 | 14 | 8 | 1 | 9 (unique) |\
-    \ 11 |\n| 3 | 18 | 8 | 97 | 9 (3), 10 (17), 11 (28), 12 (44), 13 (4), 14 (1) | 14 |\n| 3 | 20 | 9 | 2 | 12 (both) | 15\
-    \ |\n| 4 | 15 | 10 | 2 | 16 (both) | 18 |\n\nNine of fifty exhaustive cases rule out **every** optimal left half as the\
-    \ start of a globally optimal solution. At `(k,m)=(3,12)`, the best union of **subsets of two local maxima** is 9 while\
-    \ `r_3(24)=10`; at `(5,8)`, 12 vs 13.\n\n### 6.2 The ternary obstruction\n\nLet `C_t` be the `t`-digit ternary integers\
-    \ using only digits 0 and 1 (leading zeros allowed). There is no carry in `a+c=2b` for `a,b,c∈C_t`; each digit equation\
-    \ forces all three digits equal, so `C_t` is 3-AP-free. For every `x∈[0,3^t−1]\\C_t`, write `x=2b−a` digit by digit: for\
-    \ digits `0,1,2` take `(a_i,b_i)=(0,0),(1,1),(0,1)`. At least one digit is 2, so `a<b<x`; hence every missing point in\
-    \ the whole interval is the completion of a triple from `C_t`. At `t=3`, points 15..27 are blocked, and 28 is addable.\
-    \ The construction has `2^t` points on scale `3^t`, density `(2/3)^t = N^{log_3 2−1} = N^{−0.369}`, far too sparse to\
-    \ be extremal.\n\n### 6.3 The lesson\n\nThe AP-free problem has **non-optimal substructure**: a globally optimal set need\
-    \ not contain a locally optimal half. Dynamic programming / recursive search must retain a boundary description of which\
-    \ cross-boundary progressions a candidate completes, not just the local optimum. This is a *structural* obstruction to\
-    \ a large class of algorithms and proof strategies. It also explains why the ternary construction is a local trap: it\
-    \ is saturated (every outside point completes a triple) but exponentially smaller than the maximum.\n\n\n## 7. The entropy\
-    \ bridge\n\n### 7.1 The counting function\n\nLet `I_k(N)` be the number of `k`-AP-free subsets of `[N]`. Every subset\
-    \ of an extremizer is legal, so `log_2 I_k(N) ≥ r_k(N)`. Balogh–Liu–Sharifzadeh proved the reverse inequality up to a\
-    \ constant along infinitely many N. Morris–Ortega–Rué (July 2026) proved `log_2 I_k(N) = Θ_k(r_k(N))` for all N and k≥3,\
-    \ with ratio `1+o(1)` on an infinite sequence for k≥5. Pollard–Codex (Nov 2026) proved `log_2 I_k(N)/r_k(N) → 1` on a\
-    \ set of logarithmic density one.\n\n### 7.2 Why it matters\n\n- The counting function is an **alternative order parameter**.\
-    \ If `log I_k(N)` has a clean asymptotic, it may be easier than `r_k(N)`; the bridge transfers it back, at the cost of\
-    \ the all-N quantifier.\n- The bridge is a **statistical-mechanical** statement: the partition function at `z=1` vs the\
-    \ ground state. Finite-temperature estimates can lose up to `N log 2 / log z` when used to infer the maximum; the counting\
-    \ theorems control that loss.\n- The **Salem–Spencer numerical model** has **limit-point set the whole interval** `[1,\
-    \ 2^{log₃ 2}] = [1, 1.548563…]`: the values 1 (at `3^j`) and `2^{1−α}=1.2915` (at `2·3^j`) are just two points, not the\
-    \ whole story (Grok G5; `seats/CONFLICTS.tsv` CP02). Hence no constant `C` gives `count(N) ~ C N^α`. This is a concrete\
-    \ \"no constant\" phenomenon in an adjacent self-similar family. It supports T4 (the limit may fail) as a serious possibility.\n\
-    \n- **Log-concavity fails.** At `N=58`, `c17=34,226`, `c18=187`, `c19=2`, so `c18²=34,969 < c17c19=68,452`; at `N=59`,\
-    \ `250,000 < 340,448`. Two implementations agree (Neon's Rust and Astra's C++); universal log-concavity of the 3-AP-free\
-    \ independence polynomial is refuted. Unimodality is not decided. [Replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_entropy_tail/README.md)\n\
+    \ tower (Fourier → Bohr → Heisenberg → k-step nilmanifold) had never been tested. MCode COMB-041 reports 32 of 64 at modulus\
+    \ four for right-power progressions. An independent parity exhaustion verifies the optimum. The equally large abelian\
+    \ group has known maximum 36. Their density difference is exactly 1/16. At odd modulus, a change of the central coordinate\
+    \ identifies the two progression hypergraphs. The SU(2) numerical checks performed by libirrep are separate from both\
+    \ the finite maximum and the algebraic identity. [Matched controls](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/README.md)\
+    \ · [Published abelian value](https://doi.org/10.1007/s10623-020-00769-0)\n\n\n## 6. The local-maximum game\n\n### 6.1\
+    \ The commitment experiment\n\nSplit `[2m]` into adjacent halves. Player 1 chooses a maximum admissible subset `A` of\
+    \ the left half; Player 2 keeps `A` and adds as many points of the right half as possible. `T(A)` is the best total. The\
+    \ difference `r_k(2m) − max_A T(A)` measures the cost of committing to a local maximum.\n\n| k | m | r_k(m) | Optimal\
+    \ left halves | Best completed totals | r_k(2m) |\n|---|---:|---:|---:|---|---:|\n| 3 | 7 | 4 | 10 | 6 (5 moves), 7 (4),\
+    \ 8 (1) | 8 |\n| 3 | 12 | 6 | 25 | 8 (16), 9 (9) | 10 |\n| 3 | 14 | 8 | 1 | 9 (unique) | 11 |\n| 3 | 18 | 8 | 97 | 9 (3),\
+    \ 10 (17), 11 (28), 12 (44), 13 (4), 14 (1) | 14 |\n| 3 | 20 | 9 | 2 | 12 (both) | 15 |\n| 4 | 15 | 10 | 2 | 16 (both)\
+    \ | 18 |\n\nNine of fifty exhaustive cases rule out **every** optimal left half as the start of a globally optimal solution.\
+    \ At `(k,m)=(3,12)`, the best union of **subsets of two local maxima** is 9 while `r_3(24)=10`; at `(5,8)`, 12 vs 13.\n\
+    \n### 6.2 The ternary obstruction\n\nLet `C_t` be the `t`-digit ternary integers using only digits 0 and 1 (leading zeros\
+    \ allowed). There is no carry in `a+c=2b` for `a,b,c∈C_t`; each digit equation forces all three digits equal, so `C_t`\
+    \ is 3-AP-free. For every `x∈[0,3^t−1]\\C_t`, write `x=2b−a` digit by digit: for digits `0,1,2` take `(a_i,b_i)=(0,0),(1,1),(0,1)`.\
+    \ At least one digit is 2, so `a<b<x`; hence every missing point in the whole interval is the completion of a triple from\
+    \ `C_t`. At `t=3`, points 15..27 are blocked, and 28 is addable. The construction has `2^t` points on scale `3^t`, density\
+    \ `(2/3)^t = N^{log_3 2−1} = N^{−0.369}`, far too sparse to be extremal.\n\n### 6.3 The lesson\n\nThe AP-free problem\
+    \ has **non-optimal substructure**: a globally optimal set need not contain a locally optimal half. Dynamic programming\
+    \ / recursive search must retain a boundary description of which cross-boundary progressions a candidate completes, not\
+    \ just the local optimum. This is a *structural* obstruction to a large class of algorithms and proof strategies. It also\
+    \ explains why the ternary construction is a local trap: it is saturated (every outside point completes a triple) but\
+    \ exponentially smaller than the maximum.\n\n\n## 7. The entropy bridge\n\n### 7.1 The counting function\n\nLet `I_k(N)`\
+    \ be the number of `k`-AP-free subsets of `[N]`. Every subset of an extremizer is legal, so `log_2 I_k(N) ≥ r_k(N)`. Balogh–Liu–Sharifzadeh\
+    \ proved the reverse inequality up to a constant along infinitely many N. Morris–Ortega–Rué (July 2026) proved `log_2\
+    \ I_k(N) = Θ_k(r_k(N))` for all N and k≥3, with ratio `1+o(1)` on an infinite sequence for k≥5. Pollard–Codex (Nov 2026)\
+    \ proved `log_2 I_k(N)/r_k(N) → 1` on a set of logarithmic density one.\n\n### 7.2 Why it matters\n\n- The counting function\
+    \ is an **alternative order parameter**. If `log I_k(N)` has a clean asymptotic, it may be easier than `r_k(N)`; the bridge\
+    \ transfers it back, at the cost of the all-N quantifier.\n- The bridge is a **statistical-mechanical** statement: the\
+    \ partition function at `z=1` vs the ground state. Finite-temperature estimates can lose up to `N log 2 / log z` when\
+    \ used to infer the maximum; the counting theorems control that loss.\n- The **Salem–Spencer numerical model** has **limit-point\
+    \ set the whole interval** `[1, 2^{log₃ 2}] = [1, 1.548563…]`: the values 1 (at `3^j`) and `2^{1−α}=1.2915` (at `2·3^j`)\
+    \ are just two points, not the whole story (Grok G5; `seats/CONFLICTS.tsv` CP02). Hence no constant `C` gives `count(N)\
+    \ ~ C N^α`. This is a concrete \"no constant\" phenomenon in an adjacent self-similar family. It supports T4 (the limit\
+    \ may fail) as a serious possibility.\n\n- **Log-concavity fails.** At `N=58`, `c17=34,226`, `c18=187`, `c19=2`, so `c18²=34,969\
+    \ < c17c19=68,452`; at `N=59`, `250,000 < 340,448`. Two implementations agree (Neon's Rust and Astra's C++); universal\
+    \ log-concavity of the 3-AP-free independence polynomial is refuted. Unimodality is not decided. [Replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_entropy_tail/README.md)\n\
     \n### 7.3 The quantifier gap\n\n`log I_k(N) = (1+o(1)) r_k(N)` at almost every log scale does not give an all-N formula;\
     \ the exceptional lengths can be infinite. The Pollard–Codex log-density-one result and the Morris–Ortega–Rué all-N Θ\
     \ result are different strengths. The #142 formula needs the all-N (or all-large-N) relative error.\n\n\n## 8. The saturation\
@@ -2789,11 +2788,25 @@ sections:
     ran on a classical CPU. [Readout and truth table](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_moonlab/README.md)
 
 
-    MCode also reports a finite Heisenberg group of order 64 with four-term-free maximum 32, compared with three of four sites
-    for the cyclic group of order four. Under its progression convention the order-64 group has 832 distinct four-point supports.
-    The previously quoted 1,664 counts ordered words up to rotations. Its separate native libirrep checks computed sample
-    Wigner and Clebsch–Gordan values in floating point. Those sample identities carry no certificate of maximum independent-set
-    size. [MCode register entries](https://github.com/0thernes/erdos-142-atlas/blob/main/BOUND_ZOO.csv)
+    **A matched test of the noncommutative model.** MCode reported a maximum of 32 in the 64-element Heisenberg group at modulus
+    four. We independently verified the 32-point witness and ruled out 33 using the two parity classes. The 832 distinct four-point
+    supports split into 96 inside each half and 640 crossing the two halves. Of the even-half subsets that could be the larger
+    half of a 33-point set, 212,992 had size 17, 8,192 had size 18, and none were larger. The opposite half cannot complete
+    a 33-point set in any case. MCode''s count of 1,664 uses ordered words modulo cyclic rotations. Its separate libirrep
+    samples check numerical representation identities.
+
+
+    The abelian control on the **same 64 sites**, the additive group (ℤ/4ℤ)³, has maximum 36. Elsholtz and Pach published
+    this abelian value. In a direct proof, if two distinct parity fibers each contain more than four of their eight sites,
+    both have an occupied pair in the direction of the difference of their parities. Those four points form a forbidden progression.
+    At most one fiber can exceed four, giving 8 + 7 × 4 = 36, and a family of binary planes attains the count. The matched
+    density gap is exactly 1/16. For odd modulus m the central-coordinate change (x,y,z) ↦ (x,y,z − xy/2) takes every right-power
+    progression in the Heisenberg group to an ordinary affine progression in (ℤ/mℤ)³. The step correspondence at each starting
+    point is bijective. Thus at odd modulus the two avoidance problems are isomorphic. For modulus five a verified 42-site
+    construction and a plane-counting bound of 49 enclose the 125-site optimum. [Modulus-five proof and witness](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/five.md)
+    Seven Lean declarations verify the ring calculation, including every natural iterate of right multiplication and the inverse
+    change of coordinates. [Exhaustive proof, controls and original source](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/README.md)
+    · [Elsholtz and Pach](https://doi.org/10.1007/s10623-020-00769-0)
 
 
     The other fits have different evidence. The annealing prototype matched the known optimum at 19 of 21 interval lengths,
@@ -7806,6 +7819,35 @@ findings:
   next: Determine the exact density at cutoff 52.
   status: open
   label: computer-assisted
+- id: AHEIS1
+  class: conflict
+  zone: Strange
+  finding: The H4 optimum is 32 of 64, with 832 distinct supports, 1664 rotation classes and 1792 reversal classes. An independent
+    parity search excludes every 33-set. The equal-size abelian control has known maximum 36, giving an exact difference of
+    four sites.
+  evidence: lab/astra_heisenberg/README.md; lab/astra_heisenberg/check.cpp; Elsholtz-Pach 2020
+  next: priority of the nonabelian optimum and matched interpretation remains unverified
+  status: fixed
+  label: computer-assisted
+- id: AHEIS2
+  class: blindspot
+  zone: Opposite
+  finding: For odd modulus, subtracting xy/2 from the central coordinate turns right-power progression hypergraphs into the
+    abelian affine ones with the same number of sites. The modulus-four separation does not extend to odd moduli under this
+    progression convention.
+  evidence: lab/astra_heisenberg/README.md; lab/astra_heisenberg/OddCoordinates.lean
+  next: other definitions of progression are different questions
+  status: accepted
+  label: derived
+- id: AHEIS3
+  class: gap
+  zone: Unknown
+  finding: The modulus-five group optimum lies between 42 and 49. The witness passes every directed four-term test. A 50-set
+    violates a double count over the 155 planes, using the certified plane maximum 11 and the odd-modulus coordinate map.
+  evidence: lab/astra_heisenberg/five.py; lab/astra_heisenberg/five.md
+  next: exact value and prior bounds remain to be resolved
+  status: open
+  label: computer-assisted
 bounds:
 - id: B001
   object: k=3
@@ -8346,6 +8388,22 @@ bounds:
   shape: 20-site exact dual and restriction
   label: computer-assisted
   source: lab/atlas_review_20261130/SA_BLOCKS.md
+- id: AHB02
+  object: H_5, equivalent to affine (Z/5Z)^3 for right powers
+  bound: 42 <= maximum <= 49
+  author_year: Atlas 2026
+  type: two-sided
+  shape: 42-site witness and plane-incidence upper bound
+  label: computer-assisted
+  source: lab/astra_heisenberg/five.md
+- id: AHB01
+  object: H_4 and (Z/4Z)^3, four distinct right-power progression sites
+  bound: 32/64 versus 36/64, gap 1/16
+  author_year: MCode and independent atlas replay; abelian value Elsholtz-Pach 2020
+  type: exact
+  shape: right powers on 64 sites vs the equal-order abelian model
+  label: computer-assisted
+  source: lab/astra_heisenberg/README.md; doi:10.1007/s10623-020-00769-0
 - id: ASB14
   object: beta_3(39..51)
   bound: beta_3(D) = 3/13 exactly for every 39 <= D <= 51; D=52 is the first unresolved cutoff

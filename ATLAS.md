@@ -306,7 +306,7 @@ The constant is not known to be optimal. The EHPS torus building block has area 
 
 ### 5.4 The nilmanifold tower: a first finite rung (2026-12-01)
 
-The atlas's informal obstruction tower (Fourier → Bohr → Heisenberg → k-step nilmanifold) had never been tested. MCode COMB-041, using tsotchke's prebuilt `libirrep.dll`, computes the maximum density of 4-AP-free subsets of the finite Heisenberg quotient `H_m`: at `m=4` it is exactly `1/2` (32 of 64, 1,664 rotation classes, 832 distinct four-site supports), against `3/4` for the cyclic group `Z_4`; at `m=3` the quotient has no 4-APs at all (every element has order dividing 3). This is a finite first rung, not a theorem about the genuine nilmanifold, and it improves no bound on `r_k(N)`; but it is the first numerical evidence in the direction the tower predicts (MC25, MCB12, MCB13). [`mega-atlas COMB-041`](https://github.com/0thernes/unsolved-problems-mega-atlas)
+The atlas's informal obstruction tower (Fourier → Bohr → Heisenberg → k-step nilmanifold) had never been tested. MCode COMB-041 reports 32 of 64 at modulus four for right-power progressions. An independent parity exhaustion verifies the optimum. The equally large abelian group has known maximum 36. Their density difference is exactly 1/16. At odd modulus, a change of the central coordinate identifies the two progression hypergraphs. The SU(2) numerical checks performed by libirrep are separate from both the finite maximum and the algebraic identity. [Matched controls](lab/astra_heisenberg/README.md) · [Published abelian value](https://doi.org/10.1007/s10623-020-00769-0)
 
 ---
 

@@ -1,6 +1,6 @@
 # Erdős #142 white-paper pack
 
-Version 0.3.2 · 2026-12-01 · 440 findings and 108 bounds.
+Version 0.3.3 · 2026-12-01 · 443 findings and 110 bounds.
 
 The prose combines the current atlas and 20 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_multilag/README.md)
 
@@ -8,16 +8,16 @@ Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
-| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 157,097 | `281487c41cf392af` |
-| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 319,090 | `fd1626f03e2a1706` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 512,962 | `0c1eb04ddea1abfd` |
-| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 241,119 | `175cb4b7bae0f2b3` |
-| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 2,826,593 | `aa305331e2b22871` |
-| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 236,074 | `7aff936c7958b5c0` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 738,457 | `51f6999a21a18db9` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 508,175 | `e8293f4ed2a1df74` |
+| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 158,381 | `4476b277fc6794f0` |
+| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 320,500 | `5c4b7d9c194fa6a4` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 516,982 | `b01058e1df2db9bd` |
+| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 242,563 | `26db9f213fa9bb8a` |
+| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 2,826,276 | `44ed569157744054` |
+| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 237,528 | `4daf75a6430af0bb` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 744,425 | `e2d51f09dd3319cf` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 512,185 | `8ef16628537fb6dc` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 481,238 | `d666d6127bab6f69` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 484,901 | `37e8314aa81feb10` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 

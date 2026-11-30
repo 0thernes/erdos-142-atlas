@@ -2,6 +2,11 @@
 
 All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioning: SemVer.
 
+## 0.3.3 — 2026-12-01 (Manila)
+
+- Independently verified MCode's 32-point Heisenberg optimum, corrected the progression counting convention, and compared with the published 36-point abelian optimum on the same 64 sites.
+- Proved the odd-modulus change of coordinates, with seven checked Lean declarations and a verified 42 through 49 enclosure at modulus five.
+
 ## 0.3.2 - 2026-12-01 (Manila)
 
 - Certified the 3/13 plateau from cutoff 39 through 51 and updated the descriptive decay fits.

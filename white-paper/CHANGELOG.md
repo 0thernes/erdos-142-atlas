@@ -1,9 +1,9 @@
 # Changelog
 
-## 0.3.2 - 2026-12-01
+## 0.3.3 - 2026-12-01
 
-- Rebuilt the current edition from 440 findings and 108 bounds.
-- Integrated independent evidence, Eshkol experiments, review of scientific claims and contributor provenance in Appendices Q, R and S. Appendix P distinguishes native execution and inherited methods. Appendix T contains the new independent finite-length proof.
+- Rebuilt the current edition from 443 findings and 110 bounds.
+- Added exact matched Heisenberg and abelian controls, the modulus-five enclosure, native donor experiments and the seven-declaration Lean coordinate proof to the edition. Preserved the scientific review and contributor provenance in Appendices Q, R and S. Appendix P distinguishes native execution and inherited methods. Appendix T contains the new independent finite-length proof.
 
 ## 0.3.0 - 2026-12-01
 

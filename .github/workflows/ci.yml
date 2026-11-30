@@ -72,6 +72,10 @@ jobs:
           python -B lab/astra_lasserre2/check.py --require-below-half
           python -B lab/astra_lasserre2/check.py lab/astra_lasserre2/block19.json --require-below-half
           python -B lab/astra_lasserre2/check.py --check-threshold
+          python -B lab/astra_heisenberg/controls.py
+          python -B lab/astra_heisenberg/five.py
+          g++ -O3 -std=c++20 lab/astra_heisenberg/check.cpp -o "$RUNNER_TEMP/heisenberg"
+          "$RUNNER_TEMP/heisenberg"
           python -B lab/astra_donor_replay/verify.py
           g++ -O3 -std=c++17 lab/astra_prefix_crosscheck/layers39.cpp -o "$RUNNER_TEMP/layers39"
           "$RUNNER_TEMP/layers39" > "$RUNNER_TEMP/layers39.tsv"
