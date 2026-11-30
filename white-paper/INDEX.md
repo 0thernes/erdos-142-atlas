@@ -14,7 +14,7 @@ Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280
 | [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 117,181 | `43732c8179fd838d` |
 | [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 1,712,254 | `096b8f15704ce94e` |
 | [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 113,614 | `5285a293797035ce` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 101,726 | `065ed5949eaf5897` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 101,866 | `e7767ce44960410d` |
 | [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 276,437 | `58c7f09aa6f40283` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
 | [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 254,611 | `81f7b8281f4ee53e` |

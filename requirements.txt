@@ -1,0 +1,12 @@
+# Build and audit dependencies for the Erdos #142 atlas.
+#
+# The lab, the regression tests, the table generation and the SHA-256 manifests need
+# only the Python standard library.  These four are needed by the white-paper pack
+# builder and by the citation-integrity eval.  They are declared here because an
+# empty requirements.txt made the pack unreproducible from a clean environment
+# (FINDINGS MC13).
+
+markdown==3.11.3    # HTML rendering for the white-paper pack
+PyYAML==6.0.4       # YAML reading/writing for the pack and the audit manifests
+openpyxl==3.1.5     # XLSX export of the white-paper pack
+pypdf==7.1.1         # PDF text-coverage check inside the pack builder

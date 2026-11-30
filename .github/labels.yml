@@ -1,0 +1,32 @@
+# Finding classes from Build Standard v1.2.0 (R7) and AGENTS.md.
+# One label per class so a finding can be filed without retyping its class.
+- name: bug
+  color: d73a4a
+  description: A defect in program logic - the code runs but does something different from its specification.
+- name: error
+  color: b60205
+  description: A wrong artefact or failed execution outside program logic - an incorrect number, claim, doc, config, version, build or command.
+- name: issue
+  color: fbca04
+  description: A weakness in something that exists - it works but is unclear, inconsistent, fragile or hard to maintain.
+- name: problem
+  color: e99695
+  description: An external obstacle that blocks progress and is not caused by the project's own code or artefacts.
+- name: concern
+  color: 1d76db
+  description: A risk that has not caused harm yet - it could fail, mislead, cost money or create exposure later.
+- name: dilemma
+  color: 5319e7
+  description: A trade-off between two or more valid options where the right choice depends on the owner's priorities.
+- name: conflict
+  color: c2e0c6
+  description: Two requirements, sources or rules contradict each other, so satisfying one violates the other.
+- name: gap
+  color: 0075ca
+  description: Something required or expected is missing - a file, feature, doc or item this standard calls for does not exist yet.
+- name: hole
+  color: 0e8a16
+  description: A missing check or safeguard - a path that nothing verifies or protects.
+- name: blindspot
+  color: 7057ff
+  description: Something outside current attention - a user, platform, failure mode or assumption nobody has examined.

@@ -34,3 +34,16 @@
 - **Four targets** — exponent, constant, multiplicative, relative.
 - **VOI** — value of information; the ranking of programs.
 - **Corecursive dedupe** — the fixed point of the claim graph; `dedupe(dedupe(C)) = dedupe(C)`.
+
+## Additions (MCode seat, 2026-11-30)
+
+- **`f_{k,D}(n)`** — finite-interval analogue: largest size of a subset of `[n]` with no `k`-term AP of difference at most `D`; `beta_k(D) = lim f_{k,D}(n)/n`.
+- **`cap_3(Z_p)`** — the Roth function of the cyclic group: the largest subset of `Z_p` containing no 3-term progression at all. Computed exactly for 59 periods by the MCode seat.
+- **Roth escape** — a cutoff whose extremizer is locally but not globally progression-free. `D = 12` is the only one found for `k = 3`, `D <= 16`: its extremizer has 56 residues in `Z_177` and contains a step-13 triple.
+- **Tight cycle** — the cycle in the constraint graph on which the potential certificate is exactly tight; it carries the extremal periodic word.
+- **Potential certificate** — an integer-valued function `h` on the constraint graph with `h[v] >= h[u] + q*bit(v) - p` on every edge; summing around a cycle bounds the density by `p/q`.
+- **Commutation** — the proposed formulation of #142 as the commutation of the three flows. A metaphor, not a theorem (FINDINGS GR54).
+- **O'Bryant `r_{k,D}`** — no `k`-term *polynomial* progression of degree at most `D`. **Not** the same object as `beta_k(D)`; the two coincide only at `D = 1` (FINDINGS MC09).
+- **Seat** — one model lane with a charter, a report and a claim table. The merge is by claim graph, not by text merge.
+- **Tier** — `verified`, `computer-assisted`, `proof-checked`, `reported`, `derived`, `conjecture`, `speculation`, `paper-only`, `unverified`.
+- **Class** — one of the ten finding classes: bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot.

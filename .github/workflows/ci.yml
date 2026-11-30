@@ -1,15 +1,28 @@
+# ci - informational only. A red run is a finding to fix, never a barrier (R3).
 name: ci
 
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lab:
+    name: lab (ubuntu, python 3.12)
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
@@ -47,5 +60,72 @@ jobs:
           python -B lab/astra_audit/check_review.py
           python -B lab/astra_sa_blocks/check.py
           python -B lab/astra_sa_blocks/tile_obstruction.py
+      - name: Independent cross-check (MCode seat)
+        run: python mcode-lab/probe/mcode_verify.py --all
+      - name: Citation-integrity eval
+        run: python evals/citation_integrity.py
+      - name: Build Standard audit (report only)
+        shell: pwsh
+        run: pwsh scripts/Audit-Repo.ps1 -Path . -Json audit.json
       - name: Informational
         run: echo "CI is informational; a red run is a finding, not a barrier."
+
+  cross-platform:
+    name: cross-platform (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate tables and run the tests
+        run: |
+          python scripts/gen_tables.py
+          python -m unittest discover -s lab/tests
+
+  pages:
+    name: docs site
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: white-paper
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  release:
+    name: release hashes and attestation
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    if: github.event_name == 'release'
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write SHA256SUMS for the release assets
+        run: |
+          find white-paper -maxdepth 1 -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - name: Attest build provenance
+        run: |
+          gh attestation verify SHA256SUMS --repo ${{ github.repository }}
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: SHA256SUMS
