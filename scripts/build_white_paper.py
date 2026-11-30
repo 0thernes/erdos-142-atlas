@@ -583,7 +583,7 @@ def generate(directory: Path) -> None:
     files = sorted(directory.glob("ERDOS_142_ATLAS.*"))
     idx = ["# Erdős #142 white-paper pack", "",
            f"Version {VERSION} · {DATE} · {len(findings)} findings and {len(bounds)} bounds.", "",
-           "The prose combines the current atlas and eight source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. The stronger conditioned upper bound for the actual avoidance problem is 384/1321 and its lower bound is 2/7. [Scalar and conditioned certificates](../lab/astra_multilag/README.md)", "",
+           f"The prose combines the current atlas and {len(APPENDICES)} source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. The stronger conditioned upper bound for the actual avoidance problem is 384/1321 and its lower bound is 2/7. [Scalar and conditioned certificates](../lab/astra_multilag/README.md)", "",
            "Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](../FINDINGS.tsv) · [Bounds source](../BOUND_ZOO.csv)", "",
            "| File | Bytes | SHA-256 (first 16) |", "|---|---:|---|"]
     for p in files:

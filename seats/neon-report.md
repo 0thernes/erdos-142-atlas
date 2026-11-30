@@ -1,12 +1,12 @@
 # Seat Report — Neon 4 (Gemini) — Computation, Data, Verification & Hostile Audit
 
 - **Seat:** Neon 4 (Gemini) · **Author:** Alexander Stephen Donahue (`0thernes`, Spokane, WA, USA; ORCID `0009-0006-8168-9648`)
-- **Date:** 2026-11-30 (Wave 3) · **Status:** Erdős #142 remains **OPEN**; not peer reviewed.
-- **Scope:** Full `seats/neon.md` Deliverables 1–5 + Wave 2–3 Lean 4.35.0 (`28` audited theorems) & Rust extensions + Hostile Review of Astra (`FORMALIZATION.md` §6, `LocalWindows.lean`, `142.lean`) & GLM (`lean/Erdos142Patched.lean`) + Cross-Seat 848-File Forensic Audit. Full dossier in `neon4-dossier/`.
+- **Date:** 2026-11-30 (Wave 4) · **Status:** Erdős #142 remains **OPEN**; not peer reviewed.
+- **Scope:** Deliverables 1–5 + Wave 2–4 Lean 4.35.0 (`40` theorems, `29/40` zero-`Classical.choice`) & Rust engines + Hostile Review of Astra, GLM, & 3,643-line transcript (`12` errors corrected; `12/25` variants resolved). Dossier: `neon4-dossier/`.
 
 ---
 
-## 1. Canonical Claim Table (`N01`–`N20`)
+## 1. Canonical Claim Table (`N01`–`N24`)
 
 | id | class | finding | evidence | next | label |
 |---|---|---|---|---|---|
@@ -25,11 +25,15 @@
 | N13 | error | **Cross-seat refutation of Opus `FO12` & GLM `HYPOTHESES.md`/`lab/analysis.py`:** True `limsup` of Salem-Spencer `S(N)/N^{log_3 2}` is `2^{log_3 2} = 1.54856265` at `N=(3^{t+1}+1)/2`, NOT `2^{1-log_3 2} = 1.29152023` at `2*3^t` (16.60% understatement); subsequential limits form the full continuum `[1, 2^{log_3 2}]`, not two points (`N=14` gives `1.5150 > 1.2915`). | `neon4-dossier/lab/results/probe_behrend_horizon.json`; `probe_wave2_flows.json` | correct `FO12`, `HYPOTHESES.md`, `analysis.py` | verified |
 | N14 | error | **Cross-seat audit (`BOUND_ZOO.csv` `B028` & schema violations):** `B028` misstates `liminf r_j/r_{j+1} = 0` as `r_3/r_4 -> 0 for some fixed j in {3,...,64}`; `lab/dedupe.py` flags 34 claim schema violations across `FINDINGS.tsv` (`derived, weird, insight, creepy, nonsense, computed`) and `seats/opus-report.md` (`FO05-07, FO09, FO21` use label `derived` as class), plus 4 illegal labels in `BOUND_ZOO.csv` (`B025-27, B029`), and `conditional` in `lab/astra_sparse/README.md`. | `lab/out/dedupe.json`; `BOUND_ZOO.csv`; `FINDINGS.tsv`; `seats/opus-report.md` | normalize illegal classes/labels in canonical tables | verified |
 | N15 | blindspot | Behrend Horizon located exactly via Kronecker integer sphere-count arithmetic: true Behrend (`m >= 3`) first overtakes Salem-Spencer at `(d,m)=(11,14)`, `N = 27^{11} ~ 5.56e15`; Opus `FO13`/`E8` oscillation (`10^3..10^{10}`, 22 local maxima) is an `m=2` binary Hamming slice artifact. | `neon4-dossier/lab/results/probe_behrend_horizon.json` | compare exact `m>=3` vs Elkin/Green-Wolf | verified |
-| N16 | issue | Implemented `lab/dedupe.py` (stdlib-only, all 10 `DEDUPE.md` passes, Knaster-Tarski fixed point, idempotent `dedupe(dedupe(C))==dedupe(C)`, 54/202 lattice 6-key preservation); Wave 3 run ingests 353 claims across 6 seats (`341 in / 10 out / 2 conflict`, 31/31 tests pass). | `lab/dedupe.py`; `lab/tests/test_dedupe.py`; `lab/out/dedupe.json`; `lab/out/coverage.csv` | keep synced with new seat rows | verified |
+| N16 | issue | Implemented `lab/dedupe.py` (stdlib-only, 10 `DEDUPE.md` passes, idempotent fixed point, 54/202 6-key lattice); Wave 4 ingests 434 claims across 6 seats (`420 in / 12 out / 2 conflict`, 44/44 tests pass). | `lab/dedupe.py`; `lab/tests/test_dedupe.py`; `lab/out/dedupe.json`; `lab/out/coverage.csv` | keep synced | verified |
 | N17 | gap | **Opposite Erdős #142 for `k = 4` (Wave 3):** Zero-Mathlib Lean 4.35.0 (`Base5Saturation4.lean`, `leanchecker` exit 0) proves universal `N <= |A|^2` (`s_4(N) >= ceil(sqrt(N))`) AND infinite shifted base-5 `{0,1,2}` Cantor upper bound `s_4(5^t) <= 3^t = (5^t)^{log_5 3}`; exact Rust `s_4(1..44)` (`20/20` match vs Astra `AS20`, 100% monotone) hits `s_4(1)=1, s_4(5)=3, s_4(25)=9` with immediate jumps at `N=2, 6, 26`. | `neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean`; `saturation_s4_1_44.jsonl` | close `[1/2, log_5 3]` exponent gap for `k=4` | proof-checked |
 | N18 | bug | **Formal Refutation of GLM `lean/Erdos142Patched.lean` (`P10`):** Zero-`Classical.choice` Lean 4.35.0 (`PatchedGrammarRefutation.lean`) proves `¬ PatchedRelOne (fun N => N) (fun N => 2 ^ Nat.log2 N)` (factor-of-2 sawtooth at `2^{k+1}-1`), refuting line 101 (`truncation is harmless`); moreover its `Nat` grammar `{+,-,*,/,^,log2}` excludes every stretched-exponential `N exp(-c (log N)^alpha)` for `alpha in (0,1)`. | `neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean`; `lean/Erdos142Patched.lean` | replace with real-valued Hardy AST (`FormulaAudit.lean` / `F1`) | proof-checked |
 | N19 | gap | **Positional `k`-AP Games (resolving Grok `R41` & `R71`):** Independent Rust verification confirms Maker-Breaker `k=4` Breaker-first=`17` (`0.012s`) and pushes `k=5` Maker-first `> 23` past Grok's `N=20` OOM; first exact **Avoider-Enforcer `k=3`** reveals bizarre odd-parity non-monotonicity (`N=5->6->7`, stabilizing at `N=8 < W(3,2)=9`); first exact **Waiter-Client `k=3`** gives threshold `N=8` (Beck discard-odd & Waiter-Maker) and parity oscillation `5->6->7` (take-odd). | `neon4-dossier/rust/wave3_sat4_games.rs`; `wave3_positional_games.jsonl` | compute Avoider-Enforcer `k=4` & `k=5` MB threshold | computer-assisted |
 | N20 | error | **Wave 3 848-File Forensic Audit (`250,316` lines, `2.70M` tokens):** Catches (1) `scripts/build_white_paper.py` line 66 falsely writes `|states(beta_k(D))|=I_k(2D)` instead of true universal `I_k((k-1)D)`; (2) `lab/out/beta3_D19.json` & `beta3_D20.json` are 0-byte invalid JSONs; (3) `opus-dossier/DOSSIER_ROUND3.md` commits `TRUSTED_BUILD_PLACEHOLDER`/`APAP_PLACEHOLDER`; (4) Grok `GR61` misses repo `s_3(1..65)` & `s_4(1..44)`; (5) self-corrections on `UPSTREAM_ISSUE_PROPOSAL.md` (`maxCard 1 N = N`; `R30` eventual positivity). | `neon4-dossier/WAVE3_EXHAUSTIVE_FORENSIC_AUDIT.md`; `wave3_full_repo_inventory.json` | fix `build_white_paper.py` formula & clear 0-byte JSONs | verified |
+| N21 | error | **Wave 4 Transcript Forensic Audit (`T01`–`T12`):** Audits 3,643-line external transcript, correcting 12 errors: base-2 vs nat-log constants (`2.828/2.667` vs `2.3548/2.2200/2.2190`), 7-order Behrend crossover inflation (`4.7e22` vs `5.56e15`), false `r_3(100)=30` (`27`) & wall `100-123` (`r_3(211)=43`), spurious `d` in ripple, broken `d/dp(p/2)=0` `L^p` proof, Klein-bottle `N=20` bug & Cantor survival, `142.lean`/`AC^0`/forcing bugs, missed 1977 lit on `#20`. | `neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md` | preserve remaining 13/25 open gaps | verified |
+| N22 | gap | **Wave 4 Exact Lean Resolutions (`#3, #5, #20`, zero `Classical.choice`):** `TranscriptUnstudiedAudits.lean` proves Holographic Membrane `r_3^partial(N) = 4` for ALL `N >= 5` (unique `{0,1,N-2,N-1}` for `N >= 8`), Simultaneous Midpoint Erosion 1-step collapse to `{0,N-1}` (`T(N)=1`), and Monotone Permutations `r_k^perm(N) = N` (crediting Davis-Entringer-Graham-Simmons 1977). | `neon4-dossier/lean/Neon4Erdos142/TranscriptUnstudiedAudits.lean` | none (completely settled) | proof-checked |
+| N23 | error | **Wave 4 Option B Refutation (`#18`) & Linear Parity-Locked (`#9`):** Lean proves `r_3^xor(N) >= floor(N/2) = Theta(N)` (odd popcount) and `r_3^alt(N) >= 2*floor(N/4) = Theta(N)` (`mod 4 in {0,1}`), completely refuting Option B (`O(N^{1-delta})`/Behrend); exact Rust `1..40` hits `r_3^xor(31)=17` (`0.5484 > 1/2`) and balanced `m(30..32)=8`. | `TranscriptUnstudiedAudits.lean`; `wave4_transcript_objects.jsonl` | determine sharp `r_3^xor(N)/N` limsup | proof-checked |
+| N24 | gap | **Wave 4 Sandwiches & 314 Rust Records (`#1, #12, #15, #21, #24, #25`, Opt D):** Lean proves `r_3(floor(N/2)) <= r_3^KB <= r_3` (`N=41` Cantor crystal survives `16=16`), `r_3^Braid = o(N)`, `r_3^Omega <= (log_2 N + 1) r_3 = o(N)` (exposing `24/34=0.706` pre-asymptotic trap), and `N <= tau(|L|+1)` refuting `O(log N)` syndetic gaps; Rust gives `W(3,2)=9` break on `#24` and Option D greedy (`N=5000: 259 vs 256`, no Behrend). | `wave4_transcript_probes.rs`; `wave4_transcript_objects.jsonl` | close exact constants on `#1, #12, #21, #24, #25` | proof-checked |
 
 ---
 
@@ -51,10 +55,10 @@ rustc -C opt-level=3 -C target-cpu=native neon4-dossier/rust/beta_exact.rs -o ne
 rustc -C opt-level=3 -C target-cpu=native neon4-dossier/rust/verify_beta_independent.rs -o neon4-dossier/rust/verify_beta_independent.exe
 rustc -C opt-level=3 -C target-cpu=native neon4-dossier/rust/entropy_sat.rs -o neon4-dossier/rust/entropy_sat.exe
 rustc -C opt-level=3 -C target-cpu=native neon4-dossier/rust/wave3_sat4_games.rs -o neon4-dossier/rust/wave3_sat4_games.exe
-# 2. Run Lean 4.35.0 build (--wfail), axiom audit (28 theorems), leanchecker, and negative tamper test
+# 2. Run Lean 4.35.0 build (--wfail), axiom audit (40 theorems), leanchecker, and negative tamper test
 cd neon4-dossier/lean && lake build --wfail && lake env lean VerifyAxioms.lean && lake env leanchecker Neon4Erdos142
-# 3. Run Wave 2–3 probes, 6-seat corecursive dedupe, and all 31 lab tests
-python neon4-dossier/lab/probe_wave2_flows.py && python neon4-dossier/lab/probe_wave3_full_sa2.py
+# 3. Run Wave 2–4 probes, 6-seat corecursive dedupe, and all 44 lab tests
+rustc -C opt-level=3 neon4-dossier/rust/wave4_transcript_probes.rs -o wave4_transcript_probes.exe
 python lab/dedupe.py && python -m unittest discover -s lab/tests -v
 ```
 
@@ -76,6 +80,10 @@ python lab/dedupe.py && python -m unittest discover -s lab/tests -v
 | `neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean` (proof) | `5d1e9355c5db8116a7d1820bc1eea2ee74e0e738fd81b56d24608f212da09b22` |
 | `neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean` (proof) | `0bc2eb8df4cd938741f3183305109b7f4d03ea5efa40e30c282dbd0a4ca4fec2` |
 | `neon4-dossier/WAVE3_EXHAUSTIVE_FORENSIC_AUDIT.md` (audit) | `1ae5d4f74fedfdd74aca8250bbb398c954a46e940e753c298de7b26cbfe0b1c1` |
-| `lab/dedupe.py` (engine) | `72d85c61193223b26b17860c4d096c8ce0fb304735824c2b47fc96c59957a9b5` |
-| `lab/out/dedupe.json` (output) | `c94651ea05aa5d1975e41cd1f705a7928f1357d4c30aa4612186ef69a08f6c6c` |
-| `lab/out/coverage.csv` (output) | `35b538ff78c3f1ce9ce16a839cb001a9dc5feb8818629ee3d31e0fbf253ae1cb` |
+| `neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md` (audit) | `22dc9145dd78e31224b42895db14a43a385ce267312862591bcebf6d89dffa7c` |
+| `neon4-dossier/lean/Neon4Erdos142/TranscriptUnstudiedAudits.lean` (proof) | `d0d97aa8fd14c39c5a72c7d52ba017dbea6e986e357e2fe943bb0028d5a2e055` |
+| `neon4-dossier/rust/wave4_transcript_probes.rs` (input) | `74ef906b96c50510897cadff617deef8759adc92366bd193448223ff2ad8ff45` |
+| `neon4-dossier/lab/results/wave4_transcript_objects.jsonl` (output) | `44548aee99ccfcf88ee0115c83dbc17dc2b58dfd9f33d0a512594e525973d41e` |
+| `lab/dedupe.py` (engine) | `69bfc08682d743f6f00d4c38c470f1c1c742a60c9d3b28e10f73922e6d9e50f4` |
+| `lab/out/dedupe.json` (output) | `ed8418784dbb901c089df653f230eddc5b2b9c6a5b7e470a85a0a54e0d441e81` |
+| `lab/out/coverage.csv` (output) | `e959fc3581eb4bdc7e67954863882133779bb7eeb72b82c81ad1367dbdd16de1` |

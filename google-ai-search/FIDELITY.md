@@ -48,3 +48,35 @@ Every row is a claim from `Google AI Search Ideas.txt` (block/line), a verdict, 
 5. The **monster hybrid** (SoS/Lasserre + sliding-window density + shell symmetry) — testable at N≤20.
 
 *All rows are kept; the dump is a mine, not a monument.*
+
+## Extension: second-pass audit and the Neon 4 Wave 4 cross-check (2026-11-30)
+
+This file was built from the 59-block map. A deeper and independent audit of the same
+transcript exists in `neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md`
+(Neon 4, Gemini): 12 numbered errors `T01`-`T12`, 12 Lean 4.35.0 theorems (zero `sorryAx`,
+zero `Classical.choice`) and 314 exact Rust records over 9 of the 25 proposed variants.
+**That audit was in no register.** It is now: `FINDINGS` `NT01`-`NT12` and `BOUND_ZOO`
+`NTB01`-`NTB14`.
+
+| this file | Neon row | relation |
+|---|---|---|
+| row 3, row 11 (1/12 as the current bound) | NT06 | extended: the stale frontier is worse than the exponent |
+| row 6 (2.667, 2 sqrt 2) | NT01 | extended: same constants, with the base-2 / natural-log split |
+| row 12 (r_3(100) = 30) | NT03 | confirmed and extended (r_3(123) = 32, r_3(211) = 43) |
+| row 13 (nobody knows r_3(150)) | NT03 | confirmed |
+| row 18 (the integer-dimension ripple) | NT04 | corrected: the rounding wobble vanishes asymptotically |
+| - | NT02 | new: the 4.7 x 10^22 crossover is inflated by seven orders of magnitude |
+| - | NT05, NT07-NT12 | new: six further errors, including the Klein-bottle witness bug and the missed 1977 literature |
+
+Rows 27-31 below are this seat's own second pass. Each was **executed**, not read.
+
+| # | Claim in the dump | Verdict | Repo / primary source |
+|---|---|---|---|
+| 27 | Behrend constant 2 sqrt 2 = 2.828 and the EHPS constant 2.667 | **conflict (both sides correct, different log base)** | These are BASE-2 coefficients; the atlas's 2.3548 / 2.220039 / 2.219010 are NATURAL-LOG coefficients. The conversion is exact: 2 sqrt(2 ln 2) = 2.3548200450309493 (natural) and 2 sqrt(2 ln 2)/sqrt(ln 2) = 2 sqrt(2) = 2.8284271247461903 (base 2); 2.667 * sqrt(ln 2) = 2.220423, which is EHPS 2.220039 to the dump's rounding. Reading 2.667 against 2.219010 suggests a 20 percent gain where the real gain is 0.001. `MC17`, `MCC04`, `NT01` |
+| 28 | r_3(20) = 9 with witness {1, 2, 4, 5, 10, 11, 13, 14, 20} | **value right, witness invalid** | The set contains (2, 11, 20): 2 + 20 = 22 = 2*11. The other 12 printed witnesses (N = 14, 26, 27, 28, 29, 30, 31, 32, 36, 40, 41, 42) were re-checked and are each 3-AP-free, each of the claimed size, and each matching the OEIS b-file. `MC21`, `NT07` |
+| 29 | r_3^KB(20) = 8 because adding 20 creates the twisted progression (10, 14, 20) | **error (method)** | The rule is defined as (2N+2) - (a+c) = 2b but computed with 2(N+2) = 44 instead of 42. Under 42 the reflected pair (10, 14) becomes (11, 7) with midpoint 9, absent from the set; under 44 the equation returns the degenerate triple whose midpoint is an endpoint. The witness IS Klein-bottle-invalid under 42, but through (2, 10, 20), (4, 14, 10), (5, 13, 11), (1, 14, 13) and (14, 4, 20). The value 8 is not established by the dump's argument. `MC22`, `MCC12`, `NT07` |
+| 30 | SAT solvers hit a computational wall around N = 123; the range 10^2 <= N <= 10^22 is blind | **error** | r_3 is tabulated exactly to N = 211 and verified DRAT and LRAT proofs are released for the r_3(212) search, so the certified wall is at least 212. `MC19`, `MCC11`, `NT03` |
+| 31 | 25 brand-new formalizable open problems, and 25 radical probes | **concern** | Formalizable is not proved. 12 of the 25 are now resolved or sandwiched by the Neon 4 Wave 4 audit (objects 1, 3, 5, 9, 18, 20, 21, 25 fully; 12 and 24 sandwiched) and 13 gaps remain open and preserved. `GA10`, `MC20`, `NT01`-`NT12`, `NTB01`-`NTB14` |
+
+*The dump is a quarry; the atlas is the building. A quarry that is audited twice, by two
+seats, must be audited once in the registers.*

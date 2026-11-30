@@ -1,6 +1,6 @@
 // Lean compiler output
 // Module: Neon4Erdos142
-// Imports: public import Init public meta import Init public import Neon4Erdos142.Core public import Neon4Erdos142.Saturation public import Neon4Erdos142.Base4Saturation public import Neon4Erdos142.Base5Saturation4 public import Neon4Erdos142.SoSBarrier public import Neon4Erdos142.PatchedGrammarRefutation public import Neon4Erdos142.FormalAudit public import Neon4Erdos142.Reductions public import Neon4Erdos142.ExactWitnesses
+// Imports: public import Init public meta import Init public import Neon4Erdos142.Core public import Neon4Erdos142.Saturation public import Neon4Erdos142.Base4Saturation public import Neon4Erdos142.Base5Saturation4 public import Neon4Erdos142.SoSBarrier public import Neon4Erdos142.PatchedGrammarRefutation public import Neon4Erdos142.FormalAudit public import Neon4Erdos142.Reductions public import Neon4Erdos142.ExactWitnesses public import Neon4Erdos142.TranscriptUnstudiedAudits
 #include <lean/lean.h>
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wunused-parameter"
@@ -24,6 +24,7 @@ lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_PatchedGrammarRefutation
 lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_FormalAudit(uint8_t builtin);
 lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_Reductions(uint8_t builtin);
 lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_ExactWitnesses(uint8_t builtin);
+lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_TranscriptUnstudiedAudits(uint8_t builtin);
 void lean_initialize_runtime_module();
 static bool _G_initialized = false;
 LEAN_EXPORT lean_object* initialize_neon4_x2derdos142_Neon4Erdos142(uint8_t builtin) {
@@ -62,6 +63,9 @@ res = initialize_neon4_x2derdos142_Neon4Erdos142_Reductions(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 res = initialize_neon4_x2derdos142_Neon4Erdos142_ExactWitnesses(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_neon4_x2derdos142_Neon4Erdos142_TranscriptUnstudiedAudits(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 return lean_io_result_mk_ok(lean_box(0));

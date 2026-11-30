@@ -3879,7 +3879,7 @@ Every disagreement recorded by the cluster reconcilers, the workflow-2 research 
 
 ### E142-X-425 · Identity behind the forum handle jleng01
 
-- **Side A:** 12 and other files: 'Leng's question' (James Leng).
+- **Side A:** 12 and other files: '[name]'s question' (an inferred name; redacted 2026-11-30).
 - **Side B:** Only the handle is visible on the forum.
 - **Resolution:** Unconfirmed; write 'the forum user jleng01'. A human check is needed. (Status in other origins: M1-S-BG-C-195 resolved.)
 - **Evidence:** V_blockbusting U01; 90 E3, U-12; 91 T-23.; research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv; research_notes/Erdős 142 Opus research dossier/reconciled/merge_decisions.csv; V_critique V16, overclaim 7; 91 T-23

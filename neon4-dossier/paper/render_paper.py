@@ -2,7 +2,7 @@
 """Render NEON4_ERDOS142_WHITE_PAPER.md to self-contained publication HTML + PDF.
 
 Zero external CDN dependencies: converts LaTeX math notation cleanly to Unicode/HTML
-subscripts/superscripts and embeds all 4 visually audited PNG figures as base64.
+subscripts/superscripts and embeds all 5 visually audited PNG figures as base64.
 """
 
 from __future__ import annotations
@@ -43,9 +43,9 @@ def _tex_to_html(expr: str) -> str:
     # Remove sizing / spacing commands
     for tok in [
         r"\left", r"\right", r"\bigl", r"\bigr", r"\Bigl", r"\Bigr",
-        r"\!", r"\,", r"\;", r"\:", r"\quad", r"\qquad",
+        r"\!", r"\,", r"\;", r"\:", r"\quad", r"\qquad", r"\ ",
     ]:
-        s = s.replace(tok, " " if tok in (r"\;", r"\quad", r"\qquad") else "")
+        s = s.replace(tok, " " if tok in (r"\;", r"\quad", r"\qquad", r"\ ") else "")
 
     # Text / operator wrappers
     s = re.sub(r"\\pmod\{([^{}]*)\}", r"(mod \1)", s)
@@ -54,6 +54,7 @@ def _tex_to_html(expr: str) -> str:
     s = re.sub(r"\\tilde\{\\mathbb\{E\}\}", "Ẽ", s)
     s = re.sub(r"\\mathbb\{N\}", "ℕ", s)
     s = re.sub(r"\\mathbb\{Z\}", "ℤ", s)
+    s = re.sub(r"\\mathbb\{Q\}", "ℚ", s)
     s = re.sub(r"\\mathbb\{R\}", "ℝ", s)
     s = re.sub(r"\\mathcal\{E\}", "ℰ", s)
     s = re.sub(r"\\mathcal\{F\}", "ℱ", s)
@@ -74,6 +75,9 @@ def _tex_to_html(expr: str) -> str:
         (r"\approx", "≈"), (r"\succeq", "⪰"), (r"\mapsto", "↦"),
         (r"\lfloor", "⌊"), (r"\rfloor", "⌋"), (r"\lceil", "⌈"), (r"\rceil", "⌉"),
         (r"\forall", "∀"), (r"\exists", "∃"), (r"\notin", "∉"),
+        (r"\leftrightarrow", "↔"), (r"\partial", "∂"), (r"\oplus", "⊕"),
+        (r"\varphi", "φ"), (r"\Omega", "Ω"), (r"\delta", "δ"), (r"\tau", "τ"),
+        (r"\land", "∧"), (r"\lor", "∨"),
         (r"\equiv", "≡"), (r"\times", "×"), (r"\Theta", "Θ"),
         (r"\Delta", "Δ"), (r"\alpha", "α"), (r"\beta", "β"), (r"\dots", "…"),
         (r"\cdot", "·"), (r"\text", ""), (r"\max", "max"), (r"\min", "min"),
@@ -81,8 +85,8 @@ def _tex_to_html(expr: str) -> str:
         (r"\lim", "lim"), (r"\ln", "ln"), (r"\eta", "η"), (r"\top", "ᵀ"),
         (r"\sum", "∑"), (r"\leq", "≤"), (r"\geq", "≥"), (r"\neq", "≠"),
         (r"\neg", "¬"), (r"\sim", "~"), (r"\le", "≤"), (r"\ge", "≥"),
-        (r"\in", "∈"), (r"\to", "→"), (r"\gg", "≫"), (r"\ll", "≪"),
-        (r"\pm", "±"), (r"\infty", "∞"), (r"\pi", "π"), (r"\{", "{"), (r"\}", "}"),
+        (r"\infty", "∞"), (r"\in", "∈"), (r"\to", "→"), (r"\gg", "≫"), (r"\ll", "≪"),
+        (r"\pm", "±"), (r"\pi", "π"), (r"\{", "{"), (r"\}", "}"),
     ]
     for old, new in repls:
         s = s.replace(old, new)
@@ -91,9 +95,9 @@ def _tex_to_html(expr: str) -> str:
     for _ in range(3):
         s = re.sub(r"\^\{([^{}]+)\}", r"<sup>\1</sup>", s)
         s = re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", s)
-    # Single-char superscripts / subscripts (including Greek)
-    s = re.sub(r"\^([A-Za-z0-9\*'αβεηΔ])", r"<sup>\1</sup>", s)
-    s = re.sub(r"_([A-Za-z0-9αβεη])", r"<sub>\1</sub>", s)
+    # Single-char superscripts / subscripts (including Greek & operators)
+    s = re.sub(r"\^([A-Za-z0-9\*'αβεηΔ⊕∂τΩφδ∞])", r"<sup>\1</sup>", s)
+    s = re.sub(r"_([A-Za-z0-9αβεητΩφδ∞])", r"<sub>\1</sub>", s)
     # Clean grouping braces for thousands separators like 14{,}273
     s = s.replace("{,}", ",")
     s = re.sub(r"\s+", " ", s).strip()

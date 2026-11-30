@@ -34,3 +34,15 @@ import Neon4Erdos142
 #print axioms Neon4Erdos142.base5Sat4_isMaximal
 #print axioms Neon4Erdos142.opposite_erdos_142_k4_pow5_sandwich
 #print axioms Neon4Erdos142.nat_log2_truncation_not_harmless_for_relOne
+#print axioms Neon4Erdos142.holographic_membrane_no_interior_ge4
+#print axioms Neon4Erdos142.holographic_membrane_only_boundary_four
+#print axioms Neon4Erdos142.holographic_membrane_four_achievable
+#print axioms Neon4Erdos142.midpoint_erosion_one_step_collapse
+#print axioms Neon4Erdos142.xor_shift_odd_popcount_valid
+#print axioms Neon4Erdos142.odd_popcount_count_even
+#print axioms Neon4Erdos142.parity_split_perm_monotone_3ap_free
+#print axioms Neon4Erdos142.parity_locked_mod4_valid
+#print axioms Neon4Erdos142.klein_bottle_half_interval_valid
+#print axioms Neon4Erdos142.braid_step_ge2_parity_split
+#print axioms Neon4Erdos142.omega_dual_fiber_3ap_free
+#print axioms Neon4Erdos142.syndetic_gap_size_lb

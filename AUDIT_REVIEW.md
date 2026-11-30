@@ -1,27 +1,27 @@
 # Audit review — every folder, every file
 
-Generated 2026-11-30. Files: **960**, bytes: **48.79 MB**, text lines: **273,846**, tracked: **669**, untracked: **291**.
+Generated 2026-11-30. Files: **981**, bytes: **51.83 MB**, text lines: **282,307**, tracked: **688**, untracked: **293**.
 
 ## Folder statistics
 
 | Folder | Files | MB | Text lines | TODO | sorry | Binary | Untracked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `neon4-dossier` | 73 | 13.80 | 22,475 | 246 | 22 | 21 | 4 |
-| `research_notes` | 166 | 13.01 | 56,151 | 84 | 471 | 0 | 166 |
+| `neon4-dossier` | 77 | 16.01 | 23,705 | 309 | 29 | 22 | 6 |
+| `research_notes` | 167 | 13.05 | 56,449 | 84 | 473 | 0 | 167 |
 | `erdos142-opus-computation` | 309 | 6.04 | 78,814 | 0 | 40 | 93 | 73 |
 | `opus-dossier` | 60 | 5.67 | 27,265 | 1 | 18 | 9 | 25 |
-| `white-paper` | 12 | 3.67 | 20,070 | 0 | 111 | 3 | 0 |
-| `(root)` | 66 | 2.37 | 13,770 | 15 | 42 | 12 | 0 |
-| `lab` | 102 | 1.43 | 31,292 | 3 | 13 | 19 | 14 |
-| `seats` | 31 | 0.76 | 2,903 | 0 | 10 | 2 | 0 |
+| `white-paper` | 12 | 3.99 | 22,363 | 0 | 122 | 3 | 0 |
+| `(root)` | 66 | 2.48 | 13,992 | 15 | 47 | 12 | 0 |
+| `lab` | 112 | 1.65 | 34,867 | 3 | 15 | 22 | 13 |
+| `seats` | 35 | 0.84 | 3,441 | 0 | 14 | 2 | 0 |
 | `grok-dossier` | 45 | 0.60 | 2,484 | 0 | 7 | 12 | 8 |
-| `mcode-lab` | 43 | 0.56 | 10,547 | 0 | 0 | 1 | 0 |
-| `scripts` | 12 | 0.26 | 2,731 | 32 | 17 | 2 | 0 |
-| `reports` | 1 | 0.26 | 1,188 | 2 | 9 | 0 | 1 |
-| `google-ai-search` | 7 | 0.19 | 943 | 0 | 0 | 0 | 0 |
+| `mcode-lab` | 44 | 0.56 | 10,647 | 0 | 0 | 1 | 0 |
+| `scripts` | 12 | 0.29 | 2,829 | 32 | 19 | 2 | 0 |
+| `reports` | 1 | 0.27 | 1,239 | 2 | 10 | 0 | 1 |
+| `google-ai-search` | 8 | 0.20 | 997 | 0 | 1 | 0 | 0 |
 | `docs` | 14 | 0.11 | 1,327 | 0 | 0 | 1 | 0 |
 | `erdos142-codex-computation` | 6 | 0.04 | 1,370 | 0 | 0 | 0 | 0 |
-| `.github` | 5 | 0.01 | 264 | 0 | 0 | 0 | 0 |
+| `.github` | 5 | 0.01 | 266 | 0 | 0 | 0 | 0 |
 | `lean` | 5 | 0.01 | 159 | 0 | 5 | 1 | 0 |
 | `evals` | 1 | 0.00 | 75 | 0 | 0 | 0 | 0 |
 | `data` | 1 | 0.00 | 0 | 0 | 0 | 1 | 0 |
@@ -32,35 +32,35 @@ Generated 2026-11-30. Files: **960**, bytes: **48.79 MB**, text lines: **273,846
 ```json
 {
   "findings": {
-    "rows": 315,
+    "rows": 387,
     "classes": {
-      "bug": 11,
+      "bug": 14,
       "hole": 13,
-      "issue": 55,
-      "gap": 86,
-      "error": 43,
-      "conflict": 16,
-      "blindspot": 35,
-      "concern": 33,
+      "issue": 59,
+      "gap": 97,
+      "error": 76,
+      "conflict": 22,
+      "blindspot": 41,
+      "concern": 37,
       "dilemma": 9,
-      "problem": 14
+      "problem": 19
     },
     "labels": {
-      "verified": 99,
+      "verified": 137,
       "proof-checked": 6,
-      "reported": 56,
+      "reported": 60,
       "conjecture": 5,
-      "derived": 110,
+      "derived": 122,
       "unverified": 2,
-      "computer-assisted": 35,
+      "computer-assisted": 47,
       "paper-only": 1,
-      "speculation": 1
+      "speculation": 7
     },
     "status": {
-      "open": 253,
-      "fixed": 25,
+      "open": 317,
+      "fixed": 31,
       "accepted": 29,
-      "refuted": 7,
+      "refuted": 9,
       "unknown": 1
     },
     "bad_class": 0,
@@ -68,7 +68,7 @@ Generated 2026-11-30. Files: **960**, bytes: **48.79 MB**, text lines: **273,846
     "bad_status": 0
   },
   "bounds": {
-    "rows": 82,
+    "rows": 96,
     "bad_label": 0
   }
 }
@@ -105,9 +105,9 @@ Total redundant bytes: **2.95 MB** in **62** groups.
 
 | MB | Lines | Path |
 |---:|---:|---|
-| 2.45 | 0 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` |
-| 2.16 | 618 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html` |
-| 1.84 | 0 | `white-paper/ERDOS_142_ATLAS.pdf` |
+| 3.17 | 0 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` |
+| 2.96 | 734 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html` |
+| 1.85 | 0 | `white-paper/ERDOS_142_ATLAS.pdf` |
 | 1.56 | 0 | `erdos142-opus-computation/plateau_d19/out/run1/h_D19_p8_q27.u8.gz` |
 | 1.56 | 0 | `erdos142-opus-computation/plateau_d19/out/run2/h_D19_p8_q27.u8.gz` |
 | 1.54 | 0 | `neon4-dossier/rust/entropy_sat.pdb` |
@@ -121,14 +121,14 @@ Total redundant bytes: **2.95 MB** in **62** groups.
 | 0.73 | 2,226 | `opus-dossier/round2/sources/raghavan_2603.27045v3.html` |
 | 0.72 | 2,016 | `research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md` |
 | 0.68 | 9,764 | `opus-dossier/sources/quasipoly_AP_paper.txt` |
+| 0.59 | 0 | `neon4-dossier/lab/figures/neon4_wave4_transcript_audit_25.png` |
+| 0.57 | 15,776 | `lab/out/dedupe.json` |
+| 0.55 | 0 | `white-paper/ERDOS_142_ATLAS.xlsx` |
 | 0.49 | 0 | `opus-dossier/round2/sources/mor_2607.17746v1.pdf` |
-| 0.47 | 0 | `Erdos-142-research.pdf` |
-| 0.46 | 0 | `opus-dossier/round2/sources/kiral_zenodo_24643030.pdf` |
-| 0.46 | 0 | `white-paper/ERDOS_142_ATLAS.xlsx` |
 
 ## TODO/FIXME hotspots
 
-- `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html` — 246 markers
+- `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html` — 309 markers
 - `scripts/audit_inventory.py` — 27 markers
 - `research_notes/Erdős 142 Opus research dossier/94_gaps_registry.csv` — 10 markers
 - `AUDIT_REVIEW.md` — 7 markers
@@ -146,24 +146,24 @@ Total redundant bytes: **2.95 MB** in **62** groups.
 - `research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv` — 33 lines
 - `research_notes/Erdős 142 Opus research dossier/reconciled/merge_decisions.csv` — 28 lines
 - `research_notes/Erdős 142 Opus research dossier/10_formalization_ai_and_database.md` — 27 lines
+- `white-paper/ERDOS_142_ATLAS.xml` — 25 lines
+- `white-paper/ERDOS_142_ATLAS.yaml` — 25 lines
 - `research_notes/Erdős 142 Opus research dossier/94_gaps_registry.csv` — 23 lines
 - `research_notes/Erdős 142 Opus research dossier/92_merge_log.csv` — 22 lines
 - `research_notes/Erdős 142 Opus research dossier/X_other_opus_dossier.md` — 22 lines
-- `white-paper/ERDOS_142_ATLAS.xml` — 22 lines
-- `white-paper/ERDOS_142_ATLAS.yaml` — 22 lines
 
 ## Audit findings
 
 | ID | Class | Finding | Next |
 |---|---|---|---|
-| AU01 | issue | 114 generated artifacts (lab/out, *.err, *.log) are tracked; they can go stale against the generators | add a regeneration check or ignore list |
-| AU02 | gap | 291 files untracked in the working tree | commit or ignore deliberately |
+| AU01 | issue | 121 generated artifacts (lab/out, *.err, *.log) are tracked; they can go stale against the generators | add a regeneration check or ignore list |
+| AU02 | gap | 293 files untracked in the working tree | commit or ignore deliberately |
 | AU03 | issue | 62 duplicate-content groups; 2.95 MB of redundant copies | keep one canonical copy; point the rest |
 | AU04 | concern | several dossiers duplicate the same source PDFs/texts (opus-dossier/sources vs research_notes) | single source cache |
-| AU06 | blindspot | 197 Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place | triage by dossier; keep the map current |
-| AU07 | issue | largest files are research_notes chapters (up to 2.45 MB); navigation cost is high | index research_notes with a chapter map |
-| AU08 | hole | 765 'sorry' occurrences across 10 files; distinguish intentional conjectures from unfinished proofs | label each sorry as open-problem vs gap |
-| AU09 | gap | 383 TODO/FIXME/XXX markers across 46 files | triage; do not delete |
+| AU06 | blindspot | 201 Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place | triage by dossier; keep the map current |
+| AU07 | issue | largest files are research_notes chapters (up to 3.17 MB); navigation cost is high | index research_notes with a chapter map |
+| AU08 | hole | 800 'sorry' occurrences across 10 files; distinguish intentional conjectures from unfinished proofs | label each sorry as open-problem vs gap |
+| AU09 | gap | 446 TODO/FIXME/XXX markers across 46 files | triage; do not delete |
 | AU10 | dilemma | the user's canonical repo and the seats' parallel dossiers both claim 'canonical'; the merge rule is in DEDUPE.md but the live tree has 8 schema violations | enforce six-key merge; regenerate live outputs |
 | AU11 | concern | white-paper pack not yet built in the I:/White Papers multi-format standard (md/html/pdf/csv/json/xlsx/xml/xsd/yaml) | build white-paper/ pack |
 | AU12 | issue | AGENTS.md/README/INDEX counts drift as the registers grow (live counts should be generated, not hand-written) | generate counts in README/AGENTS from the tables |

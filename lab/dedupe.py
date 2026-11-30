@@ -801,6 +801,30 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
             status="open", host_group="Z", length_regime="all_k", forbidden_steps="all",
             normalization="meta", error_guarantee="exact", witness_dep="audit:wave3_848_files",
         ),
+        Claim(
+            id="N13", seat="Neon", zone="Nonsense", cls="error",
+            statement="Wave 4 forensic audit of 3,643-line external transcript (Google_AI_Search_Ideas.txt) refutes 12 mathematical/computational errors: base-2 vs nat-log constant confusion (2.828/2.667 vs 2.3548/2.2200/2.2190), 7-order Behrend crossover inflation (4.7e22 vs 5.56e15), false r_3(100)=30 (OEIS exact 27) & false N~100-123 wall (exact r_3(211)=43), spurious factor d in ripple damping, invalid d/dp(p/2)=0 Lp proof, Klein-bottle N=20 bug & false Cantor self-destruction, 142.lean encoding, AC^0 polarity, forcing vs absoluteness, and missed 1977 literature (Davis-Entringer-Graham-Simmons) on #20",
+            proof_status="verified",
+            evidence=["neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md", "opus-dossier/data/b003002.txt"],
+            status="fixed", host_group="Z", length_regime="k=3", forbidden_steps="all",
+            normalization="meta", error_guarantee="exact", witness_dep="audit:wave4_transcript_12_errors",
+        ),
+        Claim(
+            id="N14", seat="Neon", zone="Weird", cls="gap",
+            statement="Wave 4 zero-Classical.choice Lean 4.35.0 resolutions (TranscriptUnstudiedAudits.lean, 12/12 [propext, Quot.sound]): Holographic Membrane r_3^partial(N) = 4 for ALL N >= 5 (unique {0,1,N-2,N-1} for N >= 8); Simultaneous Midpoint Erosion collapses [0,N) to {0,N-1} in 1 step (T(N)=1) for all N >= 3; Carryless Binary XOR Option B refuted with r_3^xor(N) >= floor(N/2) = Theta(N) (exact Rust hits 17/31=0.5484 at N=31); Monotone Permutations r_k^perm(N)=N for all k >= 3; Parity-Locked r_3^alt(N) >= 2*floor(N/4) = Theta(N)",
+            proof_status="proof-checked",
+            evidence=["neon4-dossier/lean/Neon4Erdos142/TranscriptUnstudiedAudits.lean", "neon4-dossier/lab/results/wave4_transcript_objects.jsonl"],
+            status="fixed", host_group="Z", length_regime="k=3", forbidden_steps="deformed",
+            normalization="size", error_guarantee="exact", witness_dep="lean:TranscriptUnstudiedAudits_exact",
+        ),
+        Claim(
+            id="N15", seat="Neon", zone="Strange", cls="gap",
+            statement="Wave 4 exact sandwiches & 314-record Rust probes: Klein-bottle r_3(floor(N/2)) <= r_3^KB(N) <= r_3(N) with N=41 Cantor crystal survival (16=16); Braid r_3^Braid(N) <= r_3(floor(N/2))+r_3(ceil(N/2)) = o(N); Prime-Omega r_3^Omega(N) <= (floor(log_2 N)+1)*r_3(N) = o(N) despite 24/34=0.706 pre-asymptotic trap; AM-GM (6/pi^2 - o(1))*r_3(floor(N/2)) <= r_3^{AM-GM}(N) <= r_3(N); Syndetic N <= tau*(|L|+1) refuting O(log N) gaps; 2-color disjoint break at W(3,2)=9; Option D greedy oscillates 0.81x-1.28x vs Cantor through N=5000 with zero Behrend emergence",
+            proof_status="proof-checked",
+            evidence=["neon4-dossier/lean/Neon4Erdos142/TranscriptUnstudiedAudits.lean", "neon4-dossier/rust/wave4_transcript_probes.rs", "neon4-dossier/lab/results/wave4_transcript_objects.jsonl"],
+            status="accepted", host_group="Z", length_regime="k=3", forbidden_steps="deformed",
+            normalization="size", error_guarantee="constant", witness_dep="lean:TranscriptUnstudiedAudits_sandwiches",
+        ),
         # Explicit corecursive gauge zero-mode loop (answer <-> r) to demonstrate Pass 6 detection
         Claim(
             id="GAUGE_ANSWER", seat="GLM", zone="Meta", cls="hole",

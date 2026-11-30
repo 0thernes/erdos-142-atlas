@@ -6,10 +6,14 @@ cf52dad7872d9c9e23d3db38c4b3947ecbc7119bb7fb072a19e0fa5348dde87b  ../lab/out/bet
 2958ce036cc02efc799f6672664ffb4a21fc958b0d5e2aea39ec6ff6dc8a1587  ../lab/out/beta3_D18.json
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/beta3_D19.json
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/beta3_D20.json
-c70a77b859e3d23fd7323f18ae83ab114fb860fb6dc4dd15158eec979a9d17e1  ../lab/out/coverage.csv
-60e0899c1c8dbd4096c612cf906003345b714b23b396b30df51485f95965216f  ../lab/out/dedupe.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/beta3_D27_rust.json
+e959fc3581eb4bdc7e67954863882133779bb7eeb72b82c81ad1367dbdd16de1  ../lab/out/coverage.csv
+ed8418784dbb901c089df653f230eddc5b2b9c6a5b7e470a85a0a54e0d441e81  ../lab/out/dedupe.json
 a009d5271c62ffe7bce2385a15448e7afccd626e288f129759cb9368880e362f  ../lab/out/entropy.json
 b5b7edb4c24f6ae305cf05e439395d4a3b541e7fca28ce02dd7ba8ad19c78c16  ../lab/out/entropy_check24.json
+cbe3dcc1e344526156af44e84bd01948f899ba07e9528ed9ff34991f2fd5341d  ../lab/out/experiments.json
+54f1d059a31091860d4e9d5eb83d2911ae243d70479bc10c8c4baaa517ce9fde  ../lab/out/experiments_b.json
+bb785ae5e2adf49d7c1f84bc084c71ec0cf8459f0c055aa4053a00a9672dfba9  ../lab/out/mixed_radix.json
 151236e150b5af02df57bb8ca7746200256f921be5ed46bebfb24a9f684ccea3  ../lab/out/results.json
 9f1b5374083fbd775c4e5d5ce9d47ee7c93783a90a4fdcdbe01337da33f84b9e  ../lab/out/run_log.json
 359d5ef325562f6d1fcd08ef4ad6df9a8fa15ac86e46ad9620d48ba4a8749edf  ../mcode-lab/results/bounded_period_sweep.json

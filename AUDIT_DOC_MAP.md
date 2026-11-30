@@ -1,6 +1,6 @@
 # Document map — every text document in the repo
 
-Total files: 960
+Total files: 981
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -118,6 +118,7 @@ Total files: 960
 - `lab/neon_plateau_replay/transcript.txt` — Neon revision e8e976c9fa157e8b7c5eb99f097176b361640400
 - `lab/out/experiments.md` — Experiments 2026-11-30
 - `lab/out/experiments_b.md` — Experiments 2026-11-30 — batch B
+- `lab/out/mixed_radix.md` — Mixed-radix digit search
 - `lab/out/summary.md` — Lab summary — Erdős #142
 - `llms.txt` — Erdős #142 — The Joint Fixed Point
 - `mcode-lab/ERDOS_142_INTEGRATION_CHECKLIST.md` — Integration Checklist - Track B Probe COMB-039 (Erdos #142 Local Density Function)
@@ -125,11 +126,13 @@ Total files: 960
 - `mcode-lab/WHITE_PAPER_Erdos142.md` — The Local Density Function of Bounded-Difference Progression-Free Sets
 - `mcode-lab/notes/REVIEW_REQUEST_ISSUE.md` — Finding Class
 - `mcode-lab/notes/pollard_codex_excerpt.txt` — Counting progression-free subsets at almost every logarithmic scale
+- `mcode-lab/probe/requirements.txt` — Numerical dependencies for mcode_verify.py on Python 3.12.
 - `neon4-dossier/AUDIT_LEDGER_R7.md` — Erdős #142 — Exhaustive R7 10-Class Forensic Audit Ledger
 - `neon4-dossier/CLAIMS.md` — CLAIMS.md — Audited Epistemic Claims Ledger (`neon4-dossier`)
 - `neon4-dossier/NEON4_MASTER_DOSSIER.md` — Erdős Problem #142 — Conceptual-Blockbusting Research Dossier & Trans-Domain Atlas
 - `neon4-dossier/README.md` — Erdős #142 — Gemini 4 Neon Conceptual-Blockbusting Dossier (`neon4-dossier`)
 - `neon4-dossier/WAVE3_EXHAUSTIVE_FORENSIC_AUDIT.md` — Wave 3 Exhaustive Forensic Audit — Every Folder, File, Line, Token & Character (`Erdos 142`)
+- `neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md` — Wave 4 Forensic Audit: External Multi-Layer Transcript Fact-Check & Exact Resolution of the 25 "Unstudied" Erdős #142 Variants
 - `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md` — Structural Boundaries, Dual-Certified Automaton Flows, Opposite Saturation Laws, and Polytope Blindness Around Erdős Problem #142
 - `neon4-dossier/upstream-proposal/UPSTREAM_ISSUE_PROPOSAL.md` — Upstream Contribution Proposal for `google-deepmind/formal-conjectures` (`142.lean`)
 - `opus-dossier/DOSSIER.md` — Erdős Problem #142 — Exhaustive Research Dossier (Opus lane)
@@ -158,7 +161,7 @@ Total files: 960
 - `opus-dossier/round2/sources/raghavan_2603.27045v3_abs.html.txt` — [2603.27045v3] Improved Bounds for 3-Progressions
 - `opus-dossier/round3_GITHUB_SUPPORT_REQUEST.txt` — GitHub Support request: remove cached views of purged files (sensitive-data removal)
 - `opus-dossier/sources/quasipoly_AP_paper.txt` — Quasipolynomial Bounds for Arithmetic Progressions
-- `reports/Erdős 142 Opus research dossier.md` — Erdős #142 still resists every asymptotic formula
+- `reports/Erdős 142 Opus research dossier.md` — Erdős #142 remains open: no asymptotic formula for r_k(N) is known
 - `requirements.txt` — Build and audit dependencies for the Erdos #142 atlas.
 - `research_notes/Erdős 142 Opus research dossier/00_user_playbook_standards.md` — 00 · User playbook standards for the Erdős #142 dossier
 - `research_notes/Erdős 142 Opus research dossier/01_primary_sources_history.md` — Erdős Problem #142: primary sources, exact wording, prizes, documentary trail, and the history of r_k(N)
@@ -191,6 +194,7 @@ Total files: 960
 - `research_notes/Erdős 142 Opus research dossier/95_conflicts_register.md` — 95 · Conflicts register of the Erdős #142 dossier (merged)
 - `research_notes/Erdős 142 Opus research dossier/96_null_search_register.md` — 96 · Null-search register of the Erdős #142 dossier
 - `research_notes/Erdős 142 Opus research dossier/97_synthesis_reasoning_modes.md` — 97 · Synthesis: reasoning modes, the user's zones, game theory and recursive self-awareness of Erdős #142
+- `research_notes/Erdős 142 Opus research dossier/99_qa_audit.md` — 99 · QA audit of the Erdős #142 report
 - `research_notes/Erdős 142 Opus research dossier/C1_computation_experiments.md` — C1 — Computational experiments on Erdős #142 (Opus track)
 - `research_notes/Erdős 142 Opus research dossier/C2_cross_model_audit.md` — C2 — Cross-model audit of the Codex ("Astra 6.2") computations for Erdős #142
 - `research_notes/Erdős 142 Opus research dossier/V_analogues.md` — V_analogues: adversarial fact-check ledger for 06_analogues_comparative_landscape.md
@@ -254,6 +258,7 @@ Total files: 960
 - `seats/fable.md` — Seat: Fable 5.2 / Opus 5.5 (Claude) — Proof, Analysis, Literature
 - `seats/glm.md` — Seat: GLM 5.3 Abliterated Max (OpenCode Go) — Synthesis, Orchestration, Adversarial
 - `seats/grok-audit.md` — Grok seat: full-tree audit of the Erdős #142 atlas (round 4)
+- `seats/grok-google-ai-study.md` — Grok seat, round 5: a deep study of `Google AI Search Ideas.txt`
 - `seats/grok-report.md` — Seat report: Grok Bot (Grok seat)
 - `seats/grok.md` — Seat: Grok Bot (Grok seat): hostile audit, live literature, certificates, game theory
 - `seats/mcode-report.md` — Seat report: MCode (MiniMax Code) - independent re-implementation and certificate audit

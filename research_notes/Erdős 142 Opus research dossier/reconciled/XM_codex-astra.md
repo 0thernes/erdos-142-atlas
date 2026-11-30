@@ -33,7 +33,7 @@ This digest covers four files in this folder, which carry no banner of their own
 - **Understatements.** The 8/27 witness holds for every D ≤ 26, not only D = 19. The prefix constant is optimal in 24 of 24 cases. Reduced fractions drop the quasi-period information (XCA-G-043, XCA-G-044).
 - **One substantive caveat is incomplete.** "Nonperiodic maximizers can differ on zero-density sets" (E49, G05) understates the case. Maximizers can switch phase with breaks of density zero, so their disagreement with every periodic maximizer can have positive density. At cutoff 19 it is at least 7/27. I checked the two witness patterns exactly (see below). See XCA-G-069 and XCA-X-022.
 - **Weaker than available.** The Φ/U countermodel satisfies only an approximate product inequality. Note 22's counter-model also satisfies the exact digit product (XCA-G-073).
-- **Unverified identity.** "James Leng asks…" names the person behind the forum account jleng01, which no one has verified (XCA-G-046).
+- **Unverified identity.** "[name] asks…" (inferred name redacted 2026-11-30) names the person behind the forum account jleng01, which no one has verified (XCA-G-046).
 - **Stale.** The β₃(19) interval [8/27, 875/2774] was overtaken by Neon 4's exact 8/27, reported at 00:05 PT (XCA-G-047, XCA-X-010). The 875/2774 argument itself was only ever read-checked (XCA-G-053).
 - **Process.**
   - The model's verification is common-mode: generator and "independent" verifier come from the same author. C2 has since fixed this.

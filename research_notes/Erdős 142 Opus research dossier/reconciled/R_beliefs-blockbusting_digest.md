@@ -146,7 +146,7 @@ Write L(N) = log(N/r₃(N)) and θ(N) = log L / log log N.
 | 12: lim J(p) recalled; Green's list unopened | J∞ = 0.8414343723; list opened by 06/08b | V_blockbusting C14; 90 C-29 |
 | 12: Beck's W*(k) from arXiv:2309.09145 | Beck 1981 (via 1711.07251) | V_blockbusting C28 |
 | 12: LSS for all k | k ≥ 5 | V_blockbusting C31 |
-| 12: "Leng's question" | forum user jleng01 (identity unverified) | V_blockbusting U01 |
+| 12: "[name]'s question" (an inferred name; redacted 2026-11-30) | forum user jleng01 (identity unverified) | V_blockbusting U01 |
 | Note 23: refereed-only ratio answer j ≤ 2048 | j ≤ 4096 (refereed exponent 1/12) | SC2; cross-cutting C17 |
 | Cross-cutting C19: first win at N = 52,406 | 51,219 (translates allowed) | V_extra V20 |
 

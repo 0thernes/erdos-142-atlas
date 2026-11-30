@@ -9,13 +9,13 @@ Illogical,2,0,31,5,8,2,48
 Insane,0,0,1,0,0,0,1
 Irrational,0,0,5,2,0,0,7
 Meta,3,4,10,35,6,1,59
-Nonsense,0,0,4,1,0,0,5
+Nonsense,0,0,4,1,0,1,6
 Nothing,0,0,0,5,0,0,5
 Opposite,8,0,9,5,2,2,26
 Psycho,0,0,20,3,0,0,23
-Strange,4,0,3,4,1,0,12
+Strange,4,0,3,4,1,1,13
 Uncanny Valley,3,0,5,6,0,1,15
 Unknown,5,0,11,8,1,0,25
 Unreasonable,1,0,6,2,0,0,9
 Unusual,0,0,0,3,0,0,3
-Weird,5,0,18,5,2,0,30
+Weird,5,0,18,5,2,1,31
