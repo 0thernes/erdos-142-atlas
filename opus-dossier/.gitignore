@@ -1,0 +1,8 @@
+# Third-party sources are kept locally for audit (SHA-256 in MANIFEST.sha256) but NOT redistributed.
+**/sources/*.pdf
+**/sources/*.html
+**/sources/*.tar.gz
+**/sources/*.pdf.txt
+**/sources/*.html.txt
+**/sources/*.tex
+**/sources/quasipoly_AP_paper.txt
