@@ -9,9 +9,10 @@ Prepared for the user by claude-opus-5-5 (workflow 2, merger M2 (gap registry an
 - 1943 phase-1 gap rows from 21 files became 1735 rows: 348 rows merged into 140 groups (hand-reviewed near-duplicates; 0 exact-duplicate groups found). Every merged row keeps every member's text and origin.
 - 25 rows of GLM's FINDINGS.tsv that no phase-1 row lists were imported, marked 'imported from GLM (unverified)'; one more (X16) maps to an existing row.
 - 2 rows were added from critique 90 (§4 F11 and §7 item 7), the only 90 items no phase-1 row registered.
-- Total: **1762 rows**, of which 1250 are open or unknown and **85 are high severity**. All ten classes are present.
+- Total: **1764 rows** (1762 from the M2 merge and 2 added in the finalize pass, §8), of which 1241 are open or unknown and **82 are high severity**. All ten classes are present.
 - Sub-problems of 91 without a linked row: none.
 - 14 statuses were updated from later evidence (notes 25, 27 and 97); disagreements between same-subject rows were kept as separate rows with 'See also' links (88 links).
+- Finalize pass (2026-11-30 PT): 5 rows reclassified, 9 statuses updated and 2 rows added, each with a dated note in the row (§8).
 
 ## 1. How it was built
 
@@ -66,50 +67,50 @@ Severity rules, in order (fixed and refuted rows are low; accepted rows are low 
 
 | Class | Rows | Open or unknown | High |
 |---|---|---|---|
-| bug | 21 | 13 | 1 |
-| error | 265 | 96 | 3 |
-| issue | 293 | 176 | 3 |
+| bug | 16 | 9 | 0 |
+| error | 268 | 96 | 2 |
+| issue | 295 | 174 | 3 |
 | problem | 75 | 58 | 6 |
-| concern | 150 | 128 | 38 |
+| concern | 152 | 127 | 38 |
 | dilemma | 32 | 24 | 10 |
 | conflict | 19 | 8 | 2 |
-| gap | 680 | 559 | 8 |
+| gap | 680 | 557 | 7 |
 | hole | 82 | 69 | 13 |
 | blindspot | 145 | 119 | 1 |
-| **total** | 1762 | 1250 | 85 |
+| **total** | 1764 | 1241 | 82 |
 
 ### 2.2 By status
 
 | Status | Rows |
 |---|---|
-| open | 1237 |
+| open | 1228 |
 | unknown | 13 |
-| accepted | 112 |
-| fixed | 367 |
-| refuted | 33 |
-| **total** | 1762 |
+| accepted | 114 |
+| fixed | 375 |
+| refuted | 34 |
+| **total** | 1764 |
 
 ### 2.3 By severity
 
 | Severity | Rows |
 |---|---|
-| high | 85 |
-| medium | 1032 |
-| low | 645 |
-| **total** | 1762 |
+| high | 82 |
+| medium | 1027 |
+| low | 655 |
+| **total** | 1764 |
 
 ### 2.4 Class by status
 
 | Class | open | unknown | accepted | fixed | refuted |
 |---|---|---|---|---|---|
-| bug | 13 | 0 | 2 | 6 | 0 |
-| error | 96 | 0 | 4 | 164 | 1 |
-| issue | 174 | 2 | 34 | 77 | 6 |
+| bug | 9 | 0 | 1 | 6 | 0 |
+| error | 96 | 0 | 4 | 167 | 1 |
+| issue | 172 | 2 | 36 | 79 | 6 |
 | problem | 57 | 1 | 16 | 1 | 0 |
-| concern | 127 | 1 | 14 | 5 | 3 |
+| concern | 126 | 1 | 15 | 6 | 4 |
 | dilemma | 24 | 0 | 8 | 0 | 0 |
 | conflict | 8 | 0 | 6 | 1 | 4 |
-| gap | 553 | 6 | 7 | 105 | 9 |
+| gap | 551 | 6 | 7 | 107 | 9 |
 | hole | 68 | 1 | 7 | 4 | 2 |
 | blindspot | 117 | 2 | 14 | 4 | 8 |
 
@@ -139,6 +140,7 @@ Severity rules, in order (fixed and refuted rows are low; accepted rows are low 
 | XNE | 96 |
 | XOO | 154 |
 | critique-90 | 2 |
+| finalize-pass | 2 |
 | glm-import | 25 |
 
 Phase-1 rows by file (before merging): AC 118, BG 146, CO 98, DL 6, FA 105, FV 28, IL 30, IU 28, KR 136, LO 121, ML 115, PL 18, SC 118, SY 36, UP 104, XCA 89, XG1 114, XG2 198, XMC 82, XNE 96, XOO 157.
@@ -469,18 +471,16 @@ Imported rows (marked '[Imported from GLM (unverified)]'):
 
 ### 3.10 The ten classes
 
-bug: 21, error: 265, issue: 293, problem: 75, concern: 150, dilemma: 32, conflict: 19, gap: 680, hole: 82, blindspot: 145. No class is empty, so no blindspot row was needed for an empty class.
+bug: 16, error: 268, issue: 295, problem: 75, concern: 152, dilemma: 32, conflict: 19, gap: 680, hole: 82, blindspot: 145. No class is empty, so no blindspot row was needed for an empty class.
 
 ## 4. High-severity rows with next steps
 
-85 rows, ordered by class. The reason column gives the rule that fired.
+82 rows, ordered by class. The reason column gives the rule that fired.
 
 | ID | Class | Status | Title | Next step | Reason |
 |---|---|---|---|---|---|
-| E142-G-0001 | bug | open | [G58] Raghavan v3 printed errors | All three confirmed (21 Q1; XOO-P5); v3 unchanged; erratum sent (R003). | Bears on how the k = 3 upper record (Raghavan 1/6, Kiral) may be stated; the report must label it. |
+| E142-G-0001 | error | open | [G58] Raghavan v3 printed errors | All three confirmed (21 Q1; XOO-P5); v3 unchanged; erratum sent (R003). | Bears on how the k = 3 upper record (Raghavan 1/6, Kiral) may be stated; the report must label it. |
 | E142-G-0022 | error | open | Raghavan v3 Lemma 4.4: the written proof does not support its error terms | Note it in any write-up that cites Raghavan. Outreach to the author is the user's decision, and the user writes it (00 §(c)). | Bears on how the k = 3 upper record (Raghavan 1/6, Kiral) may be stated; the report must label it. |
-| E142-G-0023 | error | open | Cross-cutting C19 quotes a superseded first-win threshold | Report writer: use 51,219 with the window caveat. | A cross-cutting resolution quotes a superseded threshold that the report writer is likely to reuse. |
-| E142-G-0024 | error | open | Note 23 D2 gives the refereed-only ratio answer as j ≤ 2048 | The ratio cluster's reconciliation must correct note 23's D1/D2 rows (this cluster records the fix). | Note 23 still states the refereed-only threshold as j <= 2048; the correct value is 4096. |
 | E142-G-0287 | issue | open | Identity behind the account jleng01 is asserted without evidence | Refer to 'account jleng01' only. \\|\\| FA-G-061: Write 'the account jleng01'; no identity claims. \\|\\| SC-G-108: Refer to the account name only. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0288 | issue | open | Forum account named as a person without verification | Write 'the forum user jleng01'. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0289 | issue | open | [XOO finding] Forum handle mapped to a real name by inference | Keep [UNVERIFIED]. | Privacy or security matter in files that are or may become public; needs the user's decision. |
@@ -546,7 +546,6 @@ bug: 21, error: 265, issue: 293, problem: 75, concern: 150, dilemma: 32, conflic
 | E142-G-0859 | gap | open | OpenAI Theorem 1.1 unread by any human | SP-49: dependency map, chapter verdicts by different model families, final human pass. \\|\\| KR-G-001: Dependency map of the 198-page paper; extract eps_3, eps_4 (human plus AI-assisted reading). \\|\\| KR-G-014: Chapter-by-chapter verification with different model… | Bears on how OpenAI family 159 (paper claim versus kernel-checked Lean) may be cited. |
 | E142-G-0860 | gap | open | Statement-fidelity sign-off pending | User reviews the fidelity rows. | Statement fidelity of the formal #142: claims of formal progress must be checked against it. |
 | E142-G-0861 | gap | open | Kıral's black-box dependencies unverified | A line-by-line check of Raghavan Lemma 4.5 and of Kıral §5–§6 by a non-Claude family or a human (SP-14). \\|\\| XOO-G-081: Audit the black boxes. | Bears on how the k = 3 upper record (Raghavan 1/6, Kiral) may be stated; the report must label it. |
-| E142-G-0862 | gap | open | Kiral's claim not checked beyond one counterexample | Human or non-Claude check of the argument. \\|\\| XCA-G-010: Line-by-line check (91 SP-14). \\|\\| XG1-G-031: line-by-line check (SP-14) \\|\\| XG2-G-004: Specialist line-by-line review (human). | Bears on how the k = 3 upper record (Raghavan 1/6, Kiral) may be stated; the report must label it. |
 | E142-G-0863 | gap | open | Raghavan's 1/6 is unrefereed and not verified line by line | Check line by line (Theorem 1.5 in F_q^n first), then a human specialist (00 pass P10); re-check the venue periodically. | Bears on how the k = 3 upper record (Raghavan 1/6, Kiral) may be stated; the report must label it. |
 | E142-G-1536 | hole | open | Raghavan and OpenAI claims used as frontier without verification | Line-by-line verification (91 SP-14) and human reading of OpenAI 159 (SP-49) by other clusters. | Bears on how the k = 3 upper record (Raghavan 1/6, Kiral) may be stated; the report must label it. |
 | E142-G-1537 | hole | open | No certificates for any exact value above N = 186 | Certified recomputation (incremental SAT with symmetry breaking, DRAT -> LRAT -> cake_lpr), first N <= 190, then 187..211; a second lane re-checks with a different solver. \\|\\| UP-G-099: Certified recomputation (SP-09). | The exact-value frontier (N above 186, r_3(212)) rests on uncertified or single-source data. |
@@ -567,25 +566,20 @@ bug: 21, error: 265, issue: 293, problem: 75, concern: 150, dilemma: 32, conflic
 
 Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the import or critique source); next step (shortened; the CSV has the full text); linked sub-problems.
 
-### 5.1 bug (21 rows)
+### 5.1 bug (16 rows)
 
 | ID | Sev | Status | Title | Members | Next step | SP |
 |---|---|---|---|---|---|---|
-| E142-G-0001 | high | open | [G58] Raghavan v3 printed errors | XOO-G-059 | All three confirmed (21 Q1; XOO-P5); v3 unchanged; erratum sent (R003). | SP-14 |
 | E142-G-0002 | medium | open | rk_exact.c does not flush BASE rows | CO-G-029 | Add fflush after BASE rows (code owner); not done here (write scope). |  |
 | E142-G-0003 | medium | open | C2 sandwich code computes Lcyc with N <= D instead of N <= D+1 | CO-G-061 | Change the range to D+2 and rerun (code owner); claims already corrected 2026-11-30 in CO claims. |  |
 | E142-G-0004 | medium | open | C2's prefix brute-force check covers less than stated and its docstring claims a check it does not do | CO-G-062 | Fix the docstring and the stated range (code owner); claims corrected 2026-11-30. |  |
-| E142-G-0005 | medium | open | erdos_142 lacks 3 <= k; k = 0, 1, 2 are degenerate | XG1-G-017, XG1-G-020, XNE-G-002 | upstream patch (user's call); see GR32 \\|\\| XG1-G-020: upstream patch \\|\\| XNE-G-002: upstream fix by the FC maintainers; any outreach is the user's decision | SP-04 |
 | E142-G-0006 | medium | open | E19: run log reports 'done' for crashed runs | XG1-G-067, XG2-G-160 | log exit status | SP-13 |
 | E142-G-0007 | medium | open | Dedupe engine misattributes seats | XG2-G-191 | Add the GR prefix rule. |  |
 | E142-G-0008 | medium | open | frontier.json ships empty frontier lists | XMC-G-057 | Fix the loops or drop the lists. |  |
 | E142-G-0009 | medium | open | mcode_selftest.py cannot run | XMC-G-058 | Fix the call. |  |
 | E142-G-0010 | medium | open | _fix_newlines.py is self-mangled | XMC-G-059 | Delete or fix; never rewrite copies of other lanes' code. |  |
 | E142-G-0011 | medium | open | witness_211_audit never verifies a witness (found_in_repo never set; substring match on '211,') | XNE-G-067 | none |  |
-| E142-G-0012 | medium | open | [G03] variants.lower misnamed | XOO-G-003 | Await maintainer response on formal-conjectures #8740 item 2. | SP-02; SP-04 |
-| E142-G-0013 | medium | open | [R2-R02] Raghavan Thm 4.9 false as printed | XOO-G-085 | Confirmed (21 Q1); fix not yet in the arXiv record. | SP-14 |
 | E142-G-0014 | low | accepted | rk_exact.c crashes under -O3 -march=native without -Wa,-muse-unaligned-vector-move | CO-G-028 | Keep the -Wa flag and the -O2 cross-check in the README; diagnose only if results ever differ. |  |
-| E142-G-0015 | low | accepted | F03 Cyclic Z/NZ even-modulus wraparound degeneracy (Def A: d != 0 vs Def B: 3 distinct elements) | XNE-G-003 | state the convention whenever Z/NZ values are quoted | SP-32 |
 | E142-G-0016 | low | fixed | E21: pushed Lean file with a false decide theorem | XG1-G-070 | none |  |
 | E142-G-0017 | low | fixed | B1: NumPy boolean-mask out= writes to a copy | XMC-G-027 | None (fixed by MCode before the snapshot). |  |
 | E142-G-0018 | low | fixed | B2: weight-scale omission in the potential recursion | XMC-G-028 | None (fixed by MCode). |  |
@@ -593,13 +587,16 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-0020 | low | fixed | F01 End-site unblocked filter omission in DFS maximal-set enumerator (probe_opposite_duals.py) | XNE-G-001 | none |  |
 | E142-G-0021 | low | fixed | F04 Uninitialized root capacity in enumerate_all_extremizers_3 (probe_spinglass_fourier_games.py) | XNE-G-004 | none |  |
 
-### 5.2 error (265 rows)
+### 5.2 error (268 rows)
 
 | ID | Sev | Status | Title | Members | Next step | SP |
 |---|---|---|---|---|---|---|
+| E142-G-0001 | high | open | [G58] Raghavan v3 printed errors | XOO-G-059 | All three confirmed (21 Q1; XOO-P5); v3 unchanged; erratum sent (R003). | SP-14 |
+| E142-G-0005 | medium | open | erdos_142 lacks 3 <= k; k = 0, 1, 2 are degenerate | XG1-G-017, XG1-G-020, XNE-G-002 | upstream patch (user's call); see GR32 \\|\\| XG1-G-020: upstream patch \\|\\| XNE-G-002: upstream fix by the FC maintainers; any outreach is the user's decision | SP-04 |
+| E142-G-0013 | medium | open | [R2-R02] Raghavan Thm 4.9 false as printed | XOO-G-085 | Confirmed (21 Q1); fix not yet in the arXiv record. | SP-14 |
 | E142-G-0022 | high | open | Raghavan v3 Lemma 4.4: the written proof does not support its error terms | IU-G-003 | Note it in any write-up that cites Raghavan. Outreach to the author is the user's decision, and the user writes it (00 §(c)). | SP-14 |
-| E142-G-0023 | high | open | Cross-cutting C19 quotes a superseded first-win threshold | SC-G-109 | Report writer: use 51,219 with the window caveat. | SP-15 |
-| E142-G-0024 | high | open | Note 23 D2 gives the refereed-only ratio answer as j ≤ 2048 | UP-G-042 | The ratio cluster's reconciliation must correct note 23's D1/D2 rows (this cluster records the fix). | SP-05 |
+| E142-G-0023 | low | fixed | Cross-cutting C19 quotes a superseded first-win threshold | SC-G-109 | Report writer: use 51,219 with the window caveat. | SP-15 |
+| E142-G-0024 | low | fixed | Note 23 D2 gives the refereed-only ratio answer as j ≤ 2048 | UP-G-042 | The ratio cluster's reconciliation must correct note 23's D1/D2 rows (this cluster records the fix). | SP-05 |
 | E142-G-0025 | medium | open | 08b's Bayesian section is structurally flawed | BG-G-056 | A non-Claude lane rebuilds the table as a partition over (theta_lo, theta_hi) with a stated prior and only discriminating evidence. | SP-52 |
 | E142-G-0026 | medium | open | GLM's 'state growth ~1.44x per D' is wrong | CO-G-078, XG1-G-051, XG2-G-155 | Flag to the GLM lane through the report; do not edit its files. \\|\\| XG1-G-051: correct the forecast \\|\\| XG2-G-155: Fix D15. | SP-13 |
 | E142-G-0027 | medium | open | plby Erdos140 header names 'Zachary Kelley' | FA-G-017 | The user may report upstream; cite the correct name in all our text. |  |
@@ -607,7 +604,7 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-0029 | medium | open | ATLAS.md mislabels 555tery's constant base | LO-G-101 | Report to the user. |  |
 | E142-G-0030 | medium | open | 91 SP-34 gloss: liminf r_3(2N)/r_3(N) > 1 called 'a positive lower Matuszewska index' | ML-G-111 | Rename SP-34's gloss in the final report; independent check of the index claim. | SP-34 |
 | E142-G-0031 | medium | open | Note 09 inference: regular variation would upgrade counting to all n | SC-G-048 | Have a non-Claude lane check the derivation; correct the report wording. | SP-43; SP-48 |
-| E142-G-0032 | medium | open | AC-C-021 labels Kelley-Meka proof-checked | SY-G-003 | Relabel at merge | SP-45 |
+| E142-G-0032 | low | fixed | AC-C-021 labels Kelley-Meka proof-checked | SY-G-003 | Relabel at merge | SP-45 |
 | E142-G-0033 | medium | open | FINDINGS D01 misstates the extent of the R-Z table | XCA-G-065, XG1-G-092 | Owning lane corrects D01. \\|\\| XG1-G-092: correct D01; re-scope B043 and Neon's beta_4 claims | SP-13 |
 | E142-G-0034 | medium | open | lab/out/beta3.csv 'period' column holds reduced denominators | XCA-G-066 | Do not take periods from that CSV. |  |
 | E142-G-0035 | medium | open | E1: beta_3(14..18) = 6/19 presented as new exact certificates | XG1-G-049 | relabel as replication; drop 'new' | SP-13 |
@@ -863,10 +860,12 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-0285 | low | fixed | [Imported from GLM (unverified)] 'Shape pinned down' too strong; window allows no limit. | GLM FINDINGS X32 | correct |  |
 | E142-G-0286 | low | refuted | F05 16.60% analytical understatement of the 'Salem-Spencer' base-3 limsup (sibling audit of Opus E6) | XNE-G-005 | keep as a refuted cross-model claim |  |
 
-### 5.3 issue (293 rows)
+### 5.3 issue (295 rows)
 
 | ID | Sev | Status | Title | Members | Next step | SP |
 |---|---|---|---|---|---|---|
+| E142-G-0012 | medium | open | [G03] variants.lower misnamed | XOO-G-003 | Await maintainer response on formal-conjectures #8740 item 2. | SP-02; SP-04 |
+| E142-G-0015 | low | accepted | F03 Cyclic Z/NZ even-modulus wraparound degeneracy (Def A: d != 0 vs Def B: 3 distinct elements) | XNE-G-003 | state the convention whenever Z/NZ values are quoted | SP-32 |
 | E142-G-0287 | high | open | Identity behind the account jleng01 is asserted without evidence | ML-G-030, FA-G-061, SC-G-108 | Refer to 'account jleng01' only. \\|\\| FA-G-061: Write 'the account jleng01'; no identity claims. \\|\\| SC-G-108: Refer to the account name only. | SP-56 |
 | E142-G-0288 | high | open | Forum account named as a person without verification | XCA-G-046 | Write 'the forum user jleng01'. |  |
 | E142-G-0289 | high | open | [XOO finding] Forum handle mapped to a real name by inference | XOO-G-127 | Keep [UNVERIFIED]. |  |
@@ -929,8 +928,8 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-0346 | medium | open | The 'echo' of plateau counts is overstated and unexplained | SC-G-008 | Test at the next Szekeres point (N = 365) once counts are computable; otherwise retire the claim. | SP-24; SP-10 |
 | E142-G-0347 | medium | open | 'Every provable recursion' overgeneralises beta-blindness | SC-G-049 | Reword as 'every recursion listed here'. |  |
 | E142-G-0348 | medium | open | Headline 4 ('every neighbour function is a shadow of r_k') overstates equivalence | SC-G-050 | Reword item by item with the proved relation. |  |
-| E142-G-0349 | medium | open | Note 25 rows still say the GLM grammar may be too weak | SY-G-001 | At merge: mark FV-C-036 refuted, FV-G-026 refuted with the date and SY-C-001, FV-X-012 resolved; keep the rows | SP-04 |
-| E142-G-0350 | medium | open | Stale rows after note 27 and the XMC check | SY-G-033 | Close at merge with the date and the settling evidence | SP-13 |
+| E142-G-0349 | low | fixed | Note 25 rows still say the GLM grammar may be too weak | SY-G-001 | At merge: mark FV-C-036 refuted, FV-G-026 refuted with the date and SY-C-001, FV-X-012 resolved; keep the rows | SP-04 |
+| E142-G-0350 | low | fixed | Stale rows after note 27 and the XMC check | SY-G-033 | Close at merge with the date and the settling evidence | SP-13 |
 | E142-G-0351 | medium | open | Raghavan v3 statement-level defects | UP-G-003 | Specialist confirmation that the repairs (almost-periods in kT − kT; additive codimension) leave Theorem 1.4 intact. | SP-14 |
 | E142-G-0352 | medium | open | Finite-field normalisations differ in q-uniformity | UP-G-017 | Tabulate the q-dependence of each statement. | SP-39 |
 | E142-G-0353 | medium | open | erdosproblems.com lags the literature | UP-G-025 | Cite the teorth YAML for status; any note to the maintainers is the user's to write. |  |
@@ -941,7 +940,7 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-0358 | medium | open | Unrefereed preprint called a theorem; conditional results not tabulated | XCA-G-039 | Owning lane relabels; our dossier cites 'Raghavan v3 (15 May 2026), Theorem 1.4, unrefereed' and keeps a conditional-results table. | SP-14 |
 | E142-G-0359 | medium | open | Robustness of the separation not stated by source status | XCA-G-040 | Report all three tiers. | SP-05 |
 | E142-G-0360 | medium | open | Statements weaker than the evidence | XCA-G-043 | Our dossier uses the stronger wording; the owning lane may update. | SP-13 |
-| E142-G-0361 | medium | open | D=19 interval stale after Neon's exact value | XCA-G-047 | Owning lane adds a dated note; our dossier records 8/27 as another model's result pending note 27. | SP-13 |
+| E142-G-0361 | low | accepted | D=19 interval stale after Neon's exact value | XCA-G-047 | Owning lane adds a dated note; our dossier records 8/27 as another model's result pending note 27. | SP-13 |
 | E142-G-0362 | medium | open | Half-extension table mixes PoC = 0 and PoC > 0 rows | XCA-G-051 | List the 9 failing cases explicitly. | SP-24 |
 | E142-G-0363 | medium | open | Model attribution unreliable | XCA-G-057, CO-G-072 | One-line provenance header per file (model ID, date). \\|\\| CO-G-072: Record attribution as 'inferred' in the report. |  |
 | E142-G-0364 | medium | open | Window-theorem engine credited only to Pollard-Codex | XCA-G-062 | Credit BLS and MOR. | SP-33 |
@@ -1241,7 +1240,7 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-0653 | low | accepted | [Imported from GLM (unverified)] Every odd prime p gives a composite length p+1 with two-step minimum (p-1)/p. | GLM FINDINGS AS16 | remaining composite lengths |  |
 | E142-G-0654 | low | fixed | Forum blocked for 08b (HTTP 403) | BG-G-005 | Future reads of erdosproblems.com by a human only. |  |
 
-### 5.5 concern (150 rows)
+### 5.5 concern (152 rows)
 
 | ID | Sev | Status | Title | Members | Next step | SP |
 |---|---|---|---|---|---|---|
@@ -1303,7 +1302,7 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-0710 | medium | open | Trophy incentives around Erdős problems | FA-G-100 | Model in the R6 game-theory work (speculative). |  |
 | E142-G-0711 | medium | open | Lean soundness incidents of 2026 | FA-G-102 | Note the toolchain version with every formal citation. | SP-03 |
 | E142-G-0712 | medium | open | Correlated verification environment | FV-G-004 | Rebuild Mathlib from source, or replay on another machine with a different model family | SP-03 |
-| E142-G-0713 | medium | open | The grammar-patched statement may be unsatisfiable for grammar reasons | FV-G-026 | A human ruling on the answer class; try to express N·2^(−c·√log₂ N) in the grammar | SP-04 |
+| E142-G-0713 | low | refuted | The grammar-patched statement may be unsatisfiable for grammar reasons | FV-G-026 | A human ruling on the answer class; try to express N·2^(−c·√log₂ N) in the grammar | SP-04 |
 | E142-G-0714 | medium | open | Correlated AI verification of imported claims | IL-G-007, LO-G-100 | Seek a human or a different model family for replays and review. \\|\\| LO-G-100: Seek a human or a different model family for replays. |  |
 | E142-G-0715 | medium | open | '555tery's constant' is not a block property | IL-G-024 | Always quote it as the theorem's constant, not the block's. |  |
 | E142-G-0716 | medium | open | Moving targets | IL-G-028 | Pin commits and dates in every citation. |  |
@@ -1395,6 +1394,8 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-0802 | low | refuted | Salem-Spencer 'two-limit' count (GLM framing) | XG1-G-010 | rename to 'subsequence values'; keep 'no constant C' |  |
 | E142-G-0803 | low | refuted | E20b: the inventory's concern that the P10 grammar is too weak (patched statement possibly stronger than #142) | XG1-G-069 | none | SP-04 |
 | E142-G-0804 | low | refuted | C1: the local function is a shadow with no converse | XMC-G-013 | Cite C2 Theorem A. | SP-48 |
+| E142-G-1763 | medium | accepted | Absolute local paths in out-of-scope files that the report links (QA-B-12) | QA-B-12 | User decision: keep the three raw logs as pinned evidence, or regenerate them on a path-neutral machine and update their manifests; and whether to rewrite the repository history (report §18.1). |  |
+| E142-G-1764 | low | fixed | Inferred real identity of a forum account in older files (redacted 2026-11-30) | 99_qa_audit.md §4 | User decision: keep or reverse the redaction, and whether to purge the earlier versions from the repository history (report §18.1). |  |
 
 ### 5.6 dilemma (32 rows)
 
@@ -1467,7 +1468,7 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-0859 | high | open | OpenAI Theorem 1.1 unread by any human | FA-G-023, KR-G-001, KR-G-014, ML-G-038, UP-G-011, XOO-G-016 | SP-49: dependency map, chapter verdicts by different model families, final human pass. \\|\\| KR-G-001: Dependency map of the 198-page paper; extract eps_3, eps_4 (human plus AI-assisted reading). \\|\\| KR-… | SP-49; SP-29 |
 | E142-G-0860 | high | open | Statement-fidelity sign-off pending | FA-G-030 | User reviews the fidelity rows. |  |
 | E142-G-0861 | high | open | Kıral's black-box dependencies unverified | IU-G-001, XOO-G-081 | A line-by-line check of Raghavan Lemma 4.5 and of Kıral §5–§6 by a non-Claude family or a human (SP-14). \\|\\| XOO-G-081: Audit the black boxes. | SP-14 |
-| E142-G-0862 | high | open | Kiral's claim not checked beyond one counterexample | SC-G-118, XCA-G-010, XG1-G-031, XG2-G-004 | Human or non-Claude check of the argument. \\|\\| XCA-G-010: Line-by-line check (91 SP-14). \\|\\| XG1-G-031: line-by-line check (SP-14) \\|\\| XG2-G-004: Specialist line-by-line review (human). | SP-14 |
+| E142-G-0862 | low | fixed | Kiral's claim not checked beyond one counterexample | SC-G-118, XCA-G-010, XG1-G-031, XG2-G-004 | Human or non-Claude check of the argument. \\|\\| XCA-G-010: Line-by-line check (91 SP-14). \\|\\| XG1-G-031: line-by-line check (SP-14) \\|\\| XG2-G-004: Specialist line-by-line review (human). | SP-14 |
 | E142-G-0863 | high | open | Raghavan's 1/6 is unrefereed and not verified line by line | UP-G-001 | Check line by line (Theorem 1.5 in F_q^n first), then a human specialist (00 pass P10); re-check the venue periodically. | SP-14 |
 | E142-G-0864 | medium | open | X-evolve 2.2203 has no independent check | AC-G-002, CO-G-080 | Verify the published witness sets for line-freeness. \\|\\| CO-G-080: Replay the late-November certificates (SP-12). | SP-12 |
 | E142-G-0865 | medium | open | Naslund 2.2208 manuscript unlocated | AC-G-003, LO-G-084 | Search author pages and arXiv for the manuscript; until found, do not cite 2.2208 as a record. \\|\\| LO-G-084: Search Naslund's homepage and arXiv. |  |
@@ -1939,7 +1940,7 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-1331 | medium | open | Does the doubling deficit tend to infinity? | XMC-G-076 | Test with the OEIS b-files to n=211 and look for a structural argument. | SP-34; SP-48 |
 | E142-G-1332 | medium | open | F28 Zero Lean 4 formalization of the full k=3 Behrend / EHPS lower bound or Raghavan 1/6 upper bound | XNE-G-028 | SP-45; bridge maxCard 3 = rothNumberNat (08a) | SP-45; SP-31 |
 | E142-G-1333 | medium | open | F31 No known Sherali-Adams / Sum-of-Squares degree lower bound for certifying r_3(N) = o(N) | XNE-G-031 | none (open problem) | SP-30; SP-16 |
-| E142-G-1334 | medium | open | Neon falsifiers C16/C17: a higher-density periodic witness would refute beta_3(19..26) = 8/27, beta_4(7..10) = 6/11, beta_5(6) = 11/17 | XNE-G-042 | SP-13 (a) replay; note 27 | SP-13 |
+| E142-G-1334 | low | fixed | Neon falsifiers C16/C17: a higher-density periodic witness would refute beta_3(19..26) = 8/27, beta_4(7..10) = 6/11, beta_5(6) = 11/17 | XNE-G-042 | SP-13 (a) replay; note 27 | SP-13 |
 | E142-G-1335 | medium | open | Whether r_k admits an F3 (polylog-time relative) approximation | XNE-G-043 | none | SP-04 |
 | E142-G-1336 | medium | open | Proposed open formal statement erdos_142_nonvacuous_F1 (Hardy LE-term answer, k >= 3), not compiled | XNE-G-044 | compile in a Mathlib project; upstream filing is the user's decision | SP-04 |
 | E142-G-1337 | medium | open | Proposed open formal statement erdos_142_isTheta_nonvacuous_F1, not compiled | XNE-G-045 | as above | SP-04 |
@@ -2676,4 +2677,41 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 - **Moving folder.** Other workflow-2 agents may write into `reconciled/` after this run; the input hashes in §1 pin what was merged. Rerunning the script rebuilds the registry from the current files; hand decisions refer to local IDs and fail loudly if a referenced row disappears.
 - **Late input.** The SY files (note 97) appeared at 05:47 PT while this merge was running; their 36 gap rows were checked for duplicates by title and subject only, not through the similarity scan.
 - **Not done here:** no primary source was re-read for any row's substance beyond notes 25-27 and 97; the phase-1 rows' origin references (ledger row IDs, note sections) were not re-resolved.
+
+## 8. Finalize pass (2026-11-30 PT)
+
+Section 8 was added by claude-opus-5-5 (finalize pass, register, digest and report synchronizer), 2026-11-30 PT. The QA pass (99_qa_audit.md §4) left these registry edits for the next pass, and the synthesis rows SY-G-001, SY-G-003 and SY-G-033 prescribed closures that the merge had not made. The edits were made by `research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_registers.py`, which also regenerated §2, §3.10, §4 and §5 above from the CSV (its log is `finalize_registers_log.json` in the same folder). Nothing was deleted: each changed row keeps its text and carries a dated note beginning '[Finalize pass 2026-11-30 PT'; reclassified rows keep the origin's class in the cluster files. Severity was recomputed with M2's own `severity_for()` for every row whose class or status changed. merge_gaps.py was not re-run, because it would rebuild the registry from the phase-1 files and drop the QA redaction notes and these edits; after any re-run of it, re-run finalize_registers.py.
+
+| Registry row | Field | Old | New | Reason |
+|---|---|---|---|---|
+| E142-G-0001 | class | bug | error | printed errors in a preprint are errors, not code defects (QA-A-21, QA-B-25) |
+| E142-G-0005 | class | bug | error | a missing 3 <= k hypothesis in a formal statement is an error in the statement, not a code defect (QA-A-21, QA-B-25) |
+| E142-G-0013 | class | bug | error | a theorem printed false in a preprint is an error, not a code defect (QA-A-21, QA-B-25) |
+| E142-G-0012 | class | bug | issue | a misnamed formal variant is a naming issue, not a code defect (QA-A-21, QA-B-25) |
+| E142-G-0012 | severity_reason | Open error in another model's files; it matters wherever the report cites them. | Open; linked to a 91 sub-problem. | severity rule for the new class |
+| E142-G-0015 | class | bug | issue | a definitional degeneracy of Z/NZ (two conventions that disagree for even N) is an issue, not a code defect (QA-A-21, QA-B-25) |
+| E142-G-0862 | status | open | fixed | status open -> fixed (QA-A-16). The gap as titled is closed by note 26b §1.4-§1.6: Kiral's three errata to Raghavan v3 were confirmed on the primary text, his Example 3.1 was checked, and his repaired Lemma 4.4 inequalities and new steps (Lemma 3.2, Prop 5.1 Step 4, §6 bookkeeping) were re-derived… |
+| E142-G-0862 | severity | high | low | severity rule for the new status |
+| E142-G-0674 | detail (note) |  |  | status reviewed (QA-A-16) and kept open. Partly superseded by note 26b §1.4-§1.6: Example 3.1 was checked (26b E2), the repaired Lemma 4.4 and its Hölder step were re-derived (26b E3), and Kiral's new steps were checked on one same-family reading with no error found, so the sentences above saying t… |
+| E142-G-0024 | status | open | fixed | status open -> fixed. Note 23 now carries a dated inline correction next to each statement of j <= 2048, and the original sentences are kept: the refereed-only answer is j <= 4096 (k >= 4097), because 1/11 appears only in the arXiv v1 and v2 abstracts of the Bloom-Sisask exposition and the publishe… |
+| E142-G-0024 | severity | high | low | severity rule for the new status |
+| E142-G-0023 | status | open | fixed | status open -> fixed. Every register statement of 52,406 as the first win of the centred even-m sphere now carries the window qualifier: 52,406 holds for bottom or symmetric windows, and with an arbitrary translate the first win is 51,219 (E142-X-103). The report uses 51,219 with that caveat. Cross… |
+| E142-G-0023 | severity | high | low | severity rule for the new status |
+| E142-G-0349 | status | open | fixed | status open -> fixed. FV-C-036 (ledger E142-C-0647) is marked refuted, FV-G-026 (E142-G-0713) refuted and FV-X-012 resolved (E142-X-216 was already resolved), each with the date and SY-C-001 (E142-C-0644); note 25's text carries dated inline corrections; every row is kept. |
+| E142-G-0349 | severity | medium | low | severity rule for the new status |
+| E142-G-0713 | status | open | refuted | status open -> refuted (SY-G-001): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and erdos_142_patched holds by relOne_refl: the patched statement is vacuous, not too weak or unsatisfiable (SY-C-001… |
+| E142-G-0713 | severity | medium | low | severity rule for the new status |
+| E142-G-0032 | status | open | fixed | status open -> fixed. AC-C-021 in reconciled/AC_claims.csv and its ledger row E142-C-0141 now carry glm_label verified instead of proof-checked, with a dated note (refereed and confirmed maps to verified, as in UP-C-024, LO-C-098 and IU-C-036). |
+| E142-G-0032 | severity | medium | low | severity rule for the new status |
+| E142-G-0350 | status | open | fixed | status open -> fixed. The stale cluster rows now carry dated statuses: conflicts CO-X-035, SC-X-022, XG1-X-009, XG2-X-020, XCA-X-010 and XNE-X-001 are resolved (as E142-X-001); CO-X-037 and XG1-X-011 are equivocations (as E142-X-539); gaps CO-G-051, XG2-G-002, CO-G-093, XNE-G-096, XG2-G-192 and XNE… |
+| E142-G-0350 | severity | medium | low | severity rule for the new status |
+| E142-G-1334 | status | open | fixed | status open -> fixed (SY-G-033, SY-X-010). The values now have this dossier's own exact checks: beta_3(19..26) = 8/27 (note 27; E142-C-0458), beta_5(6) = 11/17 (XMC check A; E142-X-045; ledger row E142-C-1718), beta_4(7) and beta_4(8) = 6/11 (XMC check K4; reconciled/XM_mcode.md §2), with beta_4(9.… |
+| E142-G-1334 | severity | medium | low | severity rule for the new status |
+| E142-G-0361 | status | open | accepted | status open -> accepted (SY-G-033, SY-X-004). Our records are settled by note 27 (E142-C-0458; E142-X-001). The Codex corpus files keep the interval [8/27, 875/2774], which contains the value and is therefore stale but not wrong; they are another model's files and are not edited here. |
+| E142-G-0361 | severity | medium | low | severity rule for the new status |
+| E142-G-1759 | detail (note) |  |  | 52,406 window qualifier added (E142-G-0023) |
+| E142-G-1763 | new row |  | concern, accepted, medium | Absolute local paths in out-of-scope files that the report links (QA-B-12) |
+| E142-G-1764 | new row |  | concern, fixed, low | Inferred real identity of a forum account in older files (redacted 2026-11-30) |
+
+Rows now: 1764 (1762 from the M2 merge, 2 added here).
 
