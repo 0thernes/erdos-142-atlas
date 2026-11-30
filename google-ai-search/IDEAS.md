@@ -15,15 +15,15 @@ The dump separates "shape", "constant", "sub-leading correction", "1+o(1)" in bl
 **First experiment.** For each published bound, tag the target it reaches; no row may claim more than it proves.
 
 ### A3. The integer-dimension ripple `ψ(√log N)` [refuted by GR97/98 — kept as a lesson]
-The dump's most original idea: the optimal Behrend dimension `d*(N)` is real, but the construction uses an integer `d`; rounding creates a bounded log-periodic correction `ψ(√log N)`. If `ψ` has no limit, no smooth formula exists (T4).
+The dump's most original idea: the optimal Behrend dimension `d*(N)` is real, but the construction uses an integer `d`; rounding creates a bounded log-periodic correction `ψ(√log N)`. If `ψ` has no limit, no smooth formula exists (T4). **Refuted (GR97/98):** the rounding loss is ≤ 0.102/√ln N → 0, so no log-periodic `ψ` survives. **Refuted (GR97/98):** the rounding loss is ≤ 0.102/√ln N → 0, so no log-periodic `ψ` survives.
 **First experiment.** Compute the Behrend/annulus construction size for all integer `(d, M)` with `M^d ≤ N` for `N ≤ 10^9`; plot `log(size) − (−c√log N)` vs `√log N mod 1`; look for periodic structure. Use `lab/behrend.py` or Neon4's exact sphere counts.
 
 ### A4. The variational constant [new]
 The dump frames the optimal Behrend constant as an infinite-dimensional convex optimization over probability measures (maximize entropy for fixed second moment; the sphere is the unique `L²` optimum). This is a *constructive* route to the constant, not just a bound.
 **First experiment.** Solve the finite-dimensional version: optimize a probability vector on `{0,…,M−1}^d` with fixed `∑x_i²` and maximize entropy; compare the resulting constant with 2.219010. This is a convex program (or a Bregman projection) at small `d`.
 
-### A5. Gaussian tilt / annuli / asymmetric mixed-radix [new]
-The dump's reading of EHPS: truncated-Gaussian digit weights, thickened shells, asymmetric carry control. Whether or not it is exactly what EHPS did, it is a **search space** for better constants.
+### A5. Gaussian tilt / annuli / asymmetric mixed-radix [speculation]
+Not EHPS's mechanism: they use a random torus embedding with a 2-D block of measure 7/24 (arXiv 2406.12290; GR99). Keep as an independent search space, labelled speculation: truncated-Gaussian digit weights, thickened shells, asymmetric carry control.
 **First experiment.** For `d ≤ 8`, `M ≤ 64`, search digit-weight vectors (Gaussian tilt, two-block asymmetry) and compute the AP-free size; compare to the uniform sphere.
 
 ### A6. Slice rank is a finite-field phenomenon [load-bearing]
@@ -80,7 +80,7 @@ The dump's "25 genuinely unstudied objects" are mostly **metaphors with a formal
 | 24 | Asymmetric hypergraph Ramsey | `r_3^{asym}(N,p)` | formalizable |
 | 25 | Gödel prime-exponent APs | `Ω(n)` dual progressions | formalizable |
 
-**Recommended first three:** #6 (twin sets — a genuinely new extremal pair, cheap to compute), #10 (LP gap — already in the lab), #24 (asymmetric Ramsey — connects to the Maker–Breaker game).
+**Recommended first three:** #6 (twin sets: the dump requires disjoint `A, B` of equal size `m`; `A ⊆ [1,⌊N/2⌋]` and `B = A + ⌈N/2⌉` give `r₃(⌊N/2⌋) ≤ m(N) ≤ r₃(N)`, so the Behrend-growth question is answered and only exact finite values remain), #10 (LP gap — already in the lab), #24 (asymmetric Ramsey — connects to the Maker–Breaker game).
 
 ---
 

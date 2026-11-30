@@ -200,7 +200,7 @@ k-flow:  p_k = 1/⌈log₂ k⌉ ──Rankin/EHPS──▶ lower bound ──k�
 <li><strong>Szekeres 1936 (reported).</strong> A conjectured formula for this problem was disproven six years later; nobody has proposed a candidate formula in print since. This is the historical warning behind T5.</li>
 <li><strong>5/41 (reported).</strong> Bloom–Sisask are said to have announced a 5/41 exponent before the 1/9 paper (between 1/9 and 1/6). Needs a primary source; do not cite as a bound.</li>
 </ul>
-<p>The Google AI dump (<code>Google AI Search Ideas.txt</code>, 59 blocks) supplies the wide analogy set; its fidelity audit is in <code>google-ai-search/FIDELITY.md</code>. Three leads are carried forward (the integer-dimension ripple is refuted by GR97/98: its rounding loss is ≤ 0.102/√ln N → 0, so it cannot be a log-periodic correction): the variational-constant measure optimization, the Gaussian/annulus construction search, and the Lasserre + window + shell hybrid (<code>google-ai-search/IDEAS.md</code>).</p>
+<p>The Google AI dump (<code>Google AI Search Ideas.txt</code>, 59 blocks) supplies the wide analogy set; its fidelity audit is in <code>google-ai-search/FIDELITY.md</code>. Three leads are carried forward (the integer-dimension ripple is refuted by GR97/98: its rounding loss is ≤ 0.102/√ln N → 0, so it cannot be a log-periodic correction): the variational-constant measure optimization, the digit-weight construction search (not EHPS's mechanism), and the Lasserre + window + shell hybrid (<code>google-ai-search/IDEAS.md</code>).</p>
 <p><strong>First experiments (2026-11-30).</strong> <em>(i)</em> <strong>Opposite-regime theorem</strong> (derived): for <code>N ≥ 3</code> and <code>k ≥ ⌈(N+1)/2⌉</code>, <code>r_k(N) = N−1</code>; for <code>k &gt; N</code>, <code>r_k(N) = N</code>. The proof is a midpoint deletion (the <code>d=1</code> intervals intersect in <code>[N−k+1, k]</code>, and no <code>d≥2</code> AP fits except the single <code>d=2, a=1</code> AP at equality, which contains the midpoint). The ILP table confirms it for <code>N ≤ 20</code>; the page's "mod-2/mod-6 casework" is <em>not</em> visible at the top — if it exists it is at the boundary <code>k ≈ N/2</code>. <em>(ii)</em> <strong>Twin sets</strong> are trivial as stated (<code>A=B</code> gives <code>2r_3</code>); the <em>disjoint</em> version is nontrivial (<code>N=24</code>: 16 vs <code>2r_3=20</code>). <em>(iii)</em> <strong>LP + local windows</strong> (full interval excluded) is <em>not</em> tight at level 1: gaps <code>+0.67..+1.0</code> at many <code>N ≤ 30</code>; the Lasserre/SoS lift is needed. <em>(iv)</em> <strong>No-carry sphere scan</strong> (<code>digits 0..⌊m/2⌋−1</code>, exact DP): the effective <code>c = log(N/size)/√log N</code> ranges <code>≈2.14–2.46</code> for <code>N ≤ 10^15</code>, non-monotone and crossing below 555tery's <code>2.219010</code> (EHPS <code>2.220039</code>); the asymptotic constant is invisible at computational scales. <em>(v)</em> <code>β_3(27)</code> via the Rust solver failed on an 8 GB allocation under load; the sandwich <code>2/7 ≤ β_3(27) ≤ 384/1321</code> stands. Details: <code>lab/EXPERIMENTS_2026-11-30.md</code>.</p>
 <hr />
 <h2 id="3-the-d-flow-in-detail">3. The D-flow in detail</h2>
@@ -660,7 +660,7 @@ theorem erdos_142_isTheta_with_tautological_answer (k : ℕ) :
 <li><strong>L02 [weird]</strong> The ternary Cantor <code>C_t</code> is saturated but exponentially smaller than the maximum; the classical construction is a local trap.</li>
 <li><strong>L03 [insight]</strong> The AP-free problem has non-optimal substructure; recursive search needs boundary descriptions.</li>
 <li><strong>E01 [gap]</strong> <code>log I_k(N) = Θ(r_k(N))</code> all-N is known; the sharp ratio is only log-density-one; the all-N asymptotic is open.</li>
-<li><strong>E02 [weird]</strong> The Salem–Spencer counting model has two subsequential limits (1 and 1.2915); no constant C.</li>
+<li><strong>E02 [weird]</strong> The Salem–Spencer counting model has limit-point set the interval <code>[1, 1.5486]</code>; 1 and 1.2915 are two of its points; no constant C.</li>
 <li><strong>H01 [gap]</strong> The naive LP relaxation is linear; strong upper certificates need interaction constraints.</li>
 <li><strong>H02 [insight]</strong> <code>τ=N−r</code>; the additive error in τ must be <code>o(r)</code>, not <code>o(N)</code>.</li>
 <li><strong>N01 [no-go]</strong> The elementary properties (monotone, subadditive, almost multiplicative, accurate deficit) do not force an asymptotic; the ramp countermodel.</li>
@@ -936,7 +936,7 @@ This is the concrete implementation of the "keep all gaps" rule: same value, dif
 <strong>Status.</strong> Open. <strong>Label.</strong> Conjecture (ours).</p>
 <h2 id="n1-no-limit-model">N1 — No-limit model</h2>
 <p><strong>Statement.</strong> There is an adjacent self-similar counting function with limit-point set the interval [1, 1.5486] and no constant; this is a model for the failure of an asymptotic formula.
-<strong>Evidence.</strong> Salem–Spencer: <code>count(N)/N^α</code> = 1 at <code>N=3^t</code>, <code>2^{1−α}=1.2915</code> at <code>N=2·3^t</code>; <code>α=log_3 2</code>.
+<strong>Evidence.</strong> Salem–Spencer: <code>count(N)/N^α</code> has limit-point set the interval <code>[1, 2^{log₃2}] = [1, 1.5486]</code>; the values <code>1</code> (at <code>N=3^t</code>) and <code>1.2915</code> (at <code>N=2·3^t</code>) are two of its points; <code>α=log_3 2</code>.
 <strong>Falsification.</strong> A proof that the AP extremal function is slowly varying despite the model.
 <strong>Status.</strong> Verified model; not a theorem about <code>r_k</code>. <strong>Label.</strong> Computer-assisted.</p>
 <h2 id="n2-countermodel-no-go">N2 — Countermodel (no-go)</h2>
@@ -1638,8 +1638,8 @@ structure FormulaClass where
 <p><strong>Correction.</strong> That is Erdős's 1980 quote, not a theorem. The 2026 progress (1/12 → 1/9 → 1/6, the D-flow, the entropy bridge, the AI proofs) shows it is attackable, if not solved.
 <strong>Source.</strong> erdosproblems.com/142; <code>ATLAS.md</code> §4.</p>
 <h2 id="m20-the-order-of-magnitude-is-unknown">M20 — "The order of magnitude is unknown."</h2>
-<p><strong>Correction.</strong> In the coarse sense, <code>r_k(N)=N^{1-o(1)}</code> is known (Behrend); the <em>fine</em> order (the log-power) is unknown. The phrase conflates two meanings.
-<strong>Source.</strong> <code>ATLAS.md</code> §1; <code>FINDINGS.tsv</code> B18.</p>
+<p><strong>Status: TRUE.</strong> No function <code>f</code> with <code>r_k(N) ≍ f(N)</code> is known for any <code>k ≥ 3</code>; the coarse <code>N^{1-o(1)}</code> (Behrend) is not an order of magnitude, and the fine log-power is open. Erdős asked for the order of magnitude [Er80, Va99]; erdosproblems.com/142 calls a formula "far out of reach".
+<strong>Source.</strong> <code>BOUND_ZOO.csv</code> B042 (unknown for any k); erdosproblems.com/142 (fetched 2026-11-30); Grok E06.</p>
 <hr />
 <h2 id="the-meta-myth">The meta-myth</h2>
 <p><strong>"A dossier is a solution."</strong> It is not. The atlas maps the absence; the solution is still open. The value is the map, the dedupe, the programs, and the honesty about the gaps.</p>
@@ -2602,7 +2602,7 @@ meta level:          claims about claims, seats, sources, gaps
 <hr />
 <h1 id="appendix-i-the-google-ai-search-mine-fidelity-leads-cautions">Appendix I — The Google AI search mine (fidelity, leads, cautions)</h1>
 <p><strong>What it is.</strong> A 59-block Google AI research session on Erdős #142 (368,978 chars, 30 URLs), supplied by the owner. It spans the statement, Behrend/KM, the Lean loophole, higher-order obstructions, Hardy fields, the integer-dimension ripple (refuted: GR97/98), mixed-radix grids, slice rank, reverse mathematics, statistical mechanics, ultraproducts, tropical geometry, optimal transport, topos/HoTT/ZFC, small-N computations, and 25 unorthodox variants.</p>
-<p><strong>What it is worth.</strong> Three things: (1) a correct map of the <em>formalization</em> problem; (2) four genuinely new leads — the ripple <code>ψ(√log N)</code>, the variational-constant measure optimization, the Gaussian/annulus construction search, and the Lasserre+window+shell hybrid; (3) a cautionary list of stale numbers that the fidelity audit now blocks.</p>
+<p><strong>What it is worth.</strong> Three things: (1) a correct map of the <em>formalization</em> problem; (2) three live leads — the variational-constant measure optimization, the digit-weight construction search (not EHPS's mechanism), and the Lasserre+window+shell hybrid; the ripple is refuted (GR97/98); (3) a cautionary list of stale numbers that the fidelity audit now blocks.</p>
 <p><strong>What it gets wrong (keep as cautions).</strong>
 - <code>r_3(100)=30</code> → true value <strong>27</strong>.
 - "Nobody knows <code>r_3(150)</code>" → true value <strong>35</strong> (OEIS to 211; Opus solver to 152).

@@ -166,7 +166,7 @@ The white-whale page (erdosproblemaday.com/day/142-white-whale, 26 Jul 2026) rep
 - Szekeres 1936 (reported). A conjectured formula for this problem was disproven six years later; nobody has proposed a candidate formula in print since. This is the historical warning behind T5.
 - 5/41 (reported). Bloom–Sisask are said to have announced a 5/41 exponent before the 1/9 paper (between 1/9 and 1/6). Needs a primary source; do not cite as a bound.
 
-The Google AI dump (Google AI Search Ideas.txt, 59 blocks) supplies the wide analogy set; its fidelity audit is in google-ai-search/FIDELITY.md. Three leads are carried forward (the integer-dimension ripple is refuted by GR97/98: its rounding loss is ≤ 0.102/√ln N → 0, so it cannot be a log-periodic correction): the variational-constant measure optimization, the Gaussian/annulus construction search, and the Lasserre + window + shell hybrid (google-ai-search/IDEAS.md).
+The Google AI dump (Google AI Search Ideas.txt, 59 blocks) supplies the wide analogy set; its fidelity audit is in google-ai-search/FIDELITY.md. Three leads are carried forward (the integer-dimension ripple is refuted by GR97/98: its rounding loss is ≤ 0.102/√ln N → 0, so it cannot be a log-periodic correction): the variational-constant measure optimization, the digit-weight construction search (not EHPS's mechanism), and the Lasserre + window + shell hybrid (google-ai-search/IDEAS.md).
 
 First experiments (2026-11-30). *(i)* Opposite-regime theorem (derived): for N ≥ 3 and k ≥ ⌈(N+1)/2⌉, r_k(N) = N−1; for k > N, r_k(N) = N. The proof is a midpoint deletion (the d=1 intervals intersect in [N−k+1, k], and no d≥2 AP fits except the single d=2, a=1 AP at equality, which contains the midpoint). The ILP table confirms it for N ≤ 20; the page's "mod-2/mod-6 casework" is *not* visible at the top — if it exists it is at the boundary k ≈ N/2. *(ii)* Twin sets are trivial as stated (A=B gives 2r_3); the *disjoint* version is nontrivial (N=24: 16 vs 2r_3=20). *(iii)* LP + local windows (full interval excluded) is *not* tight at level 1: gaps +0.67..+1.0 at many N ≤ 30; the Lasserre/SoS lift is needed. *(iv)* No-carry sphere scan (digits 0..⌊m/2⌋−1, exact DP): the effective c = log(N/size)/√log N ranges ≈2.14–2.46 for N ≤ 10^15, non-monotone and crossing below 555tery's 2.219010 (EHPS 2.220039); the asymptotic constant is invisible at computational scales. *(v)* β_3(27) via the Rust solver failed on an 8 GB allocation under load; the sandwich 2/7 ≤ β_3(27) ≤ 384/1321 stands. Details: lab/EXPERIMENTS_2026-11-30.md.
 
@@ -483,7 +483,7 @@ The full register is FINDINGS.tsv (100+ rows, all classes). The new findings of 
 - L02 [weird] The ternary Cantor C_t is saturated but exponentially smaller than the maximum; the classical construction is a local trap.
 - L03 [insight] The AP-free problem has non-optimal substructure; recursive search needs boundary descriptions.
 - E01 [gap] log I_k(N) = Θ(r_k(N)) all-N is known; the sharp ratio is only log-density-one; the all-N asymptotic is open.
-- E02 [weird] The Salem–Spencer counting model has two subsequential limits (1 and 1.2915); no constant C.
+- E02 [weird] The Salem–Spencer counting model has limit-point set the interval [1, 1.5486]; 1 and 1.2915 are two of its points; no constant C.
 - H01 [gap] The naive LP relaxation is linear; strong upper certificates need interaction constraints.
 - H02 [insight] τ=N−r; the additive error in τ must be o(r), not o(N).
 - N01 [no-go] The elementary properties (monotone, subadditive, almost multiplicative, accurate deficit) do not force an asymptotic; the ramp countermodel.
@@ -692,7 +692,7 @@ Status. Open. Label. Conjecture (ours).
 N1 — No-limit model
 
 Statement. There is an adjacent self-similar counting function with limit-point set the interval [1, 1.5486] and no constant; this is a model for the failure of an asymptotic formula.
-Evidence. Salem–Spencer: count(N)/N^α = 1 at N=3^t, 2^{1−α}=1.2915 at N=2·3^t; α=log_3 2.
+Evidence. Salem–Spencer: count(N)/N^α has limit-point set the interval [1, 2^{log₃2}] = [1, 1.5486]; the values 1 (at N=3^t) and 1.2915 (at N=2·3^t) are two of its points; α=log_3 2.
 Falsification. A proof that the AP extremal function is slowly varying despite the model.
 Status. Verified model; not a theorem about r_k. Label. Computer-assisted.
 
@@ -1229,8 +1229,8 @@ Source. erdosproblems.com/142; ATLAS.md §4.
 
 M20 — "The order of magnitude is unknown."
 
-Correction. In the coarse sense, r_k(N)=N^{1-o(1)} is known (Behrend); the *fine* order (the log-power) is unknown. The phrase conflates two meanings.
-Source. ATLAS.md §1; FINDINGS.tsv B18.
+Status: TRUE. No function f with r_k(N) ≍ f(N) is known for any k ≥ 3; the coarse N^{1-o(1)} (Behrend) is not an order of magnitude, and the fine log-power is open. Erdős asked for the order of magnitude [Er80, Va99]; erdosproblems.com/142 calls a formula "far out of reach".
+Source. BOUND_ZOO.csv B042 (unknown for any k); erdosproblems.com/142 (fetched 2026-11-30); Grok E06.
 
 ---
 
@@ -1587,7 +1587,7 @@ Appendix I — The Google AI search mine (fidelity, leads, cautions)
 
 What it is. A 59-block Google AI research session on Erdős #142 (368,978 chars, 30 URLs), supplied by the owner. It spans the statement, Behrend/KM, the Lean loophole, higher-order obstructions, Hardy fields, the integer-dimension ripple (refuted: GR97/98), mixed-radix grids, slice rank, reverse mathematics, statistical mechanics, ultraproducts, tropical geometry, optimal transport, topos/HoTT/ZFC, small-N computations, and 25 unorthodox variants.
 
-What it is worth. Three things: (1) a correct map of the *formalization* problem; (2) four genuinely new leads — the ripple ψ(√log N), the variational-constant measure optimization, the Gaussian/annulus construction search, and the Lasserre+window+shell hybrid; (3) a cautionary list of stale numbers that the fidelity audit now blocks.
+What it is worth. Three things: (1) a correct map of the *formalization* problem; (2) three live leads — the variational-constant measure optimization, the digit-weight construction search (not EHPS's mechanism), and the Lasserre+window+shell hybrid; the ripple is refuted (GR97/98); (3) a cautionary list of stale numbers that the fidelity audit now blocks.
 
 What it gets wrong (keep as cautions).
 - r_3(100)=30 → true value 27.

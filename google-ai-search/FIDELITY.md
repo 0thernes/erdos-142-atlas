@@ -5,7 +5,7 @@ Every row is a claim from `Google AI Search Ideas.txt` (block/line), a verdict, 
 | # | Claim in the dump | Verdict | Repo / primary source |
 |---|---|---|---|
 | 1 | #142 asks for `f_k` with `r_k/f_k → 1`; $10,000; open | correct | erdosproblems.com/142; `ATLAS.md` §1 |
-| 2 | "We do not even know the exact order of magnitude for any k ≥ 3" | **partly misleading** (the Θ-level order is open; Grok E06) | coarse order `N^{1-o(1)}` is known (Behrend); the *fine* log-power is open. The dump conflates coarse and fine. `ATLAS.md` §1.1 |
+| 2 | "We do not even know the exact order of magnitude for any k ≥ 3" | **correct** (the Θ-level order is open; Grok E06/C4) | no Θ-order is known for any `k ≥ 3`; the coarse `N^{1-o(1)}` is not an order of magnitude, and the fine log-power is open. `ATLAS.md` §1.1; `BOUND_ZOO.csv` B042 |
 | 3 | Best k=3 upper bound is `N exp(-c(log N)^{1/12})` (Kelley–Meka) | **outdated** | 1/12 → 1/9 (BS 2023) → 1/6 up to log-log (Raghavan 2026). `BOUND_ZOO` B001–B004 |
 | 4 | "Raghavan improved the exponent toward 1/6" | correct shape, **weak** | Raghavan gives the `(log N/loglog N)^{1/6}` shape; the 1/6 exponent is the current frontier, not an aspiration. `ATLAS.md` §1.2 |
 | 5 | k=4 lower bound `N exp(-c(log N)^{1/3})` (Rankin) | **error** | Rankin/O'Bryant exponent for k=4 is 1/⌈log₂4⌉ = **1/2**, not 1/3 (1/3 is the k=5..8 step). `ATLAS.md` §5.1 |
@@ -17,7 +17,7 @@ Every row is a claim from `Google AI Search Ideas.txt` (block/line), a verdict, 
 | 11 | KM iteration yields `exp(-c(log N)^{1/12})` | correct historical | superseded (row 3) |
 | 12 | `r_3(100) = 30` (block 21 table) | **error** | `r_3(100)=27` (OEIS A003002; `opus-dossier/data/b003002.txt`) |
 | 13 | "Nobody on Earth knows r_3(150)" (block 22) | **error** | `r_3(150)=35`; OEIS tabulates to 211; Opus solver exact to 152. The dump's own blocks 23/25 compute 26..42, so it contradicts itself |
-| 14 | r_3(26..42) values (11,11,11,11,12,12,13,14,15,16,16) | correct | OEIS b-file matches; `lab/` / `opus-dossier` |
+| 14 | r_3(26..42) values (11,11,11,11,12,12,13,14,15,16,16) | correct (a selection) | full list: 11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16; OEIS A003002 b-file and `lab/out/results.json` agree |
 | 15 | Cap set `F_3^n`: slice rank `2.756^n`, `|A| ≤ N^{0.921}` | correct for the finite field | Ellenberg–Gijswijt; `PORTALS.csv` cap sets |
 | 16 | k≥4 needs higher-order obstructions; nilsequence tower | broadly correct | `ATLAS.md` §5; LSS 2024; `BOUND_ZOO` B012 |
 | 17 | LSS: `r_k(N) ≤ N exp(-(loglog N)^{c_k})` | correct | `BOUND_ZOO` B012 (k≥5; the dump sometimes omits the k≥5 qualifier — see MC10) |
@@ -39,11 +39,11 @@ Every row is a claim from `Google AI Search Ideas.txt` (block/line), a verdict, 
 4. **"Nobody knows r_3(150)"** (row 13) — false; 35.
 5. **"Order of magnitude unknown" unqualified** (row 2) — coarse vs fine.
 
-## The five leads worth carrying forward
+## The leads worth carrying forward (four live, one cautionary)
 
-1. The **integer-dimension ripple** `ψ(√log N)` — a log-periodic correction at the dimension-rounding scale; testable against the exact values and the Behrend construction.
+1. ~~The **integer-dimension ripple** `ψ(√log N)`~~ — **refuted** (GR97/98: the rounding loss is ≤ 0.102/√ln N → 0); keep only as a cautionary example.
 2. The **variational constant** as an infinite-dimensional measure optimization; possible route to the optimal `c_3`.
-3. **Gaussian-tilted / annulus digit constructions** (the dump's reading of EHPS) — test numerically.
+3. **Digit-weight search** — not EHPS's mechanism: EHPS (arXiv 2406.12290) use a random torus embedding with a 2-D block of measure 7/24 (GR99, CP26); test numerically.
 4. **Asymmetric mixed-radix grids** — a concrete construction family to search.
 5. The **monster hybrid** (SoS/Lasserre + sliding-window density + shell symmetry) — testable at N≤20.
 
