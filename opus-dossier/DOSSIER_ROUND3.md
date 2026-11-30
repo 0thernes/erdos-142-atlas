@@ -8,7 +8,7 @@
 |---|---|
 | Purge third-party PDFs/HTML/extracts from **public** git history | Done with `git filter-repo` in an isolated clone. 25 paths removed from all 10 commits; tip tree byte-identical (`f8b4d44…`). `--force-with-lease` push `dbc8d68 → 49e0161`; the shared working copy was soft-reset with other lanes' uncommitted work intact. Raghavan and BLS PDFs carry arXiv's *non-exclusive distribution* licence (not redistributable); the others were CC-BY / CC-BY-SA / Apache, purged anyway on request. **Residual:** GitHub may serve old commit SHAs from cache until its GC; full purge needs a GitHub Support request (G64) |
 | Erratum to R. Raghavan (rushil@ucla.edu) under A. S. Donahue | **Sent** from 0_0@0thernes.art (Gmail ID `1a22b7208d0c8b66`). Contents: Thm 4.9 counterexample (A=M=L={0}, S={s}, ks≠0) and the Schoen–Sisask fix; Lemma 4.4 ∗/∘ typo; O(L(σ)) for σ>1; abstract vs Thm 1.4 log log power. AI assistance disclosed. Each point was re-verified by me against the v3 text (pp. 12, 18, 19) before sending |
-| formal-conjectures issue | Filed after the dedup check below (§4) |
+| formal-conjectures issue | **Filed: [google-deepmind/formal-conjectures#8740](https://github.com/google-deepmind/formal-conjectures/issues/8740)** after the dedup check below (§4). Contents: the [Er80] ratio variant, the `variants.lower` rename, its status via the Lean bridge, and the note that #8176 item 1 is stale. AI assistance disclosed |
 | Lean bridge OpenAI ⇒ `variants.lower` | Delegated; status in §5 |
 
 ## 1. P1 — Pointwise index theorem (both Matuszewska indices equal 1)  [P] + [X]
