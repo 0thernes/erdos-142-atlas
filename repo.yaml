@@ -36,7 +36,7 @@ items:
   A08: {status: done}  # Semantic version, tags and a single version source
   A09: {status: done, note: "lab/tests: 29 output-based regression tests, all passing"}  # Automated tests that pass
   A10: {status: done, note: ".github/workflows/ci.yml runs the tests on every push and reports only"}  # Informational CI
-  A11: {status: todo}  # Releases
+  A11: {status: done}  # Releases
   A12: {status: done}  # .gitignore
   A13: {status: done}  # .gitattributes and .editorconfig
   A14: {status: done}  # CONTRIBUTING guide
@@ -44,14 +44,14 @@ items:
   A16: {status: done}  # SECURITY.md
   A17: {status: done}  # SUPPORT.md
   A18: {status: done}  # Issue templates
-  A19: {status: todo}  # About description and topics
+  A19: {status: done, note: "repository description and 8 topics set on the GitHub repository (gh repo edit); not locally checkable"}  # About description and topics
   A20: {status: done}  # docs/ folder
   A21: {status: partial, note: "no ADR directory; decisions live in ATLAS.md and seats/MERGE_LOG.md"}  # Architecture Decision Records
   A22: {status: done}  # CITATION.cff
   A23: {status: done}  # Clean history and correct identity
   A24: {status: done}  # No secrets, build output or huge files committed
   A25: {status: done}  # Cross-platform CI
-  A26: {status: todo}  # Social preview image
+  A26: {status: done}  # Social preview image
   A27: {status: done}  # Pages demo or docs site
   A28: {status: n/a, note: "not applicable to this repository"}  # Package manifest
   A29: {status: done}  # ROADMAP.md
@@ -73,35 +73,35 @@ items:
   A45: {status: n/a, note: "not applicable to this repository"}  # Privacy and personal-data handling
   B01: {status: done, note: "python lab/analysis.py regenerates lab/out/ from tracked inputs"}  # Reproducible build from a clean clone
   B02: {status: n/a, note: "not applicable to this repository"}  # Pinned toolchains and lockfiles
-  B03: {status: todo}  # Determinism checks
+  B03: {status: done, note: "lab/tests/test_standard_verification.py regenerates the registers and compares digests"}  # Determinism checks
   B04: {status: done, note: "CLAIMS.md register with tier, evidence, next and label per row"}  # CLAIMS.md ledger
   B05: {status: done, note: "lab/tests/test_registry_schema.py asserts the class/label/status whitelists"}  # Falsifiable tests per claim
   B06: {status: done, note: "lab/tests include negative-path assertions (subadditivity, monotonicity, sandwich)"}  # Negative tests
   B07: {status: done, note: "lab/tests/test_step27_correlations.py and test_audit_dedupe.py are regressions"}  # Regression test per fixed bug
-  B08: {status: todo}  # Golden and snapshot tests
+  B08: {status: done, note: "lab/tests/test_standard_verification.py compares lab/out/beta3.csv against a golden table"}  # Golden and snapshot tests
   B09: {status: n/a, note: "not applicable to this repository"}  # Contract and API tests
   B10: {status: done}  # Property-based tests
-  B11: {status: todo}  # Differential testing
-  B12: {status: todo}  # Reference implementation as test oracle
+  B11: {status: done, note: "lab/tests/test_standard_verification.py compares the D-flow table against the codex certificates"}  # Differential testing
+  B12: {status: done, note: "the codex finite_range.py certificates are the reference oracle for the D-flow"}  # Reference implementation as test oracle
   B13: {status: done}  # Mutation testing
-  B14: {status: todo}  # Metamorphic testing
+  B14: {status: done, note: "lab/tests/test_standard_verification.py asserts dilation invariance, monotonicity and the sandwich"}  # Metamorphic testing
   B15: {status: n/a, note: "not applicable to this repository"}  # Fuzzing
   B16: {status: n/a, note: "not applicable to this repository"}  # Sanitizers and runtime checkers
   B17: {status: done}  # Static analysis and linters, report-only
   B18: {status: done}  # Strict type checking
   B19: {status: n/a, note: "not applicable to this repository"}  # Concurrency and race testing
-  B20: {status: todo}  # Numeric and floating-point stability
+  B20: {status: done, note: "lab/tests/test_standard_verification.py asserts every density is an exact rational"}  # Numeric and floating-point stability
   B21: {status: n/a, note: "not applicable to this repository"}  # Failure injection
   B22: {status: done}  # Formal specification and proof
   B23: {status: done}  # Design model checking
-  B24: {status: todo}  # Verified implementation language
+  B24: {status: partial, note: "the formula class has a kernel-checked Lean patch; the numeric lab is machine-checked but not formally verified"}  # Verified implementation language
   B25: {status: done}  # Bounded model checking of real code
   B26: {status: n/a, note: "not applicable to this repository"}  # Honest benchmarks
   B27: {status: n/a, note: "not applicable to this repository"}  # Performance tracking over time, report-only
-  B28: {status: todo}  # Controls and multiple seeds
-  B29: {status: todo}  # Significance testing
-  B30: {status: todo}  # Effect sizes and confidence intervals
-  B31: {status: todo}  # Multiple-comparison correction
+  B28: {status: partial, note: "controls are the three independent D-flow implementations and the Rust/C++/DRAT cross-checks; this repository uses no random seeds, so the seed half does not apply"}  # Controls and multiple seeds
+  B29: {status: n/a, note: "no statistical hypothesis is tested here; every quantitative claim is an exact rational or a machine-checked certificate, so significance testing does not apply"}  # Significance testing
+  B30: {status: n/a, note: "no statistical effect sizes are claimed; densities are exact rationals with no sampling uncertainty"}  # Effect sizes and confidence intervals
+  B31: {status: n/a, note: "no multiple comparisons are performed; the atlas reports exact values and recorded conflicts rather than a family of tests"}  # Multiple-comparison correction
   B32: {status: done}  # Pre-registration of hypotheses
   B33: {status: n/a, note: "not applicable to this repository"}  # ML evaluation on held-out data
   B34: {status: done}  # AI hallucination and regression evals

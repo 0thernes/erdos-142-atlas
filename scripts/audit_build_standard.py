@@ -30,6 +30,13 @@ FLAGS = {
 # Items that are inherently manual, attested here from what is in the tree.
 MANUAL_DONE = {
     "A03": "README Quickstart: python lab/analysis.py; python -m unittest discover -s lab/tests",
+    "A19": "repository description and 8 topics set on the GitHub repository (gh repo edit); not locally checkable",
+    "B03": "lab/tests/test_standard_verification.py regenerates the registers and compares digests",
+    "B08": "lab/tests/test_standard_verification.py compares lab/out/beta3.csv against a golden table",
+    "B11": "lab/tests/test_standard_verification.py compares the D-flow table against the codex certificates",
+    "B12": "the codex finite_range.py certificates are the reference oracle for the D-flow",
+    "B14": "lab/tests/test_standard_verification.py asserts dilation invariance, monotonicity and the sandwich",
+    "B20": "lab/tests/test_standard_verification.py asserts every density is an exact rational",
     "A09": "lab/tests: 29 output-based regression tests, all passing",
     "A10": ".github/workflows/ci.yml runs the tests on every push and reports only",
     "B01": "python lab/analysis.py regenerates lab/out/ from tracked inputs",
@@ -42,9 +49,18 @@ MANUAL_DONE = {
 }
 MANUAL_PARTIAL = {
     "A02": "no badge ribbon (no CI badge image published for this atlas)",
+    "B24": "the formula class has a kernel-checked Lean patch; the numeric lab is machine-checked but not formally verified",
+    "B28": "controls are the three independent D-flow implementations and the Rust/C++/DRAT cross-checks; this repository uses no random seeds, so the seed half does not apply",
     "A05": "no demo media; the white-paper PDF is the only rendered artefact",
     "A21": "no ADR directory; decisions live in ATLAS.md and seats/MERGE_LOG.md",
     "B42": "verification is machine-checked; no external reviewer has signed off",
+}
+
+
+MANUAL_NA = {
+    "B29": "no statistical hypothesis is tested here; every quantitative claim is an exact rational or a machine-checked certificate, so significance testing does not apply",
+    "B30": "no statistical effect sizes are claimed; densities are exact rationals with no sampling uncertainty",
+    "B31": "no multiple comparisons are performed; the atlas reports exact values and recorded conflicts rather than a family of tests",
 }
 
 
@@ -133,6 +149,9 @@ def main() -> None:
             continue
         if i in MANUAL_PARTIAL:
             statuses[i] = ("partial", MANUAL_PARTIAL[i])
+            continue
+        if i in MANUAL_NA:
+            statuses[i] = ("n/a", MANUAL_NA[i])
             continue
         r = res1.get(i, "")
         if r == "pass":
