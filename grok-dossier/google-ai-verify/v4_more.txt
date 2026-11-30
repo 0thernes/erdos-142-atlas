@@ -1,0 +1,2 @@
+59 (12.000000000000083, 0, 'Optimization terminated successfully. (HiGHS Status 7: Optimal)') 39.6
+61 (13.000000000000028, 0, 'Optimization terminated successfully. (HiGHS Status 7: Optimal)') 33.1

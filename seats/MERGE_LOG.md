@@ -86,3 +86,21 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - **CONFLICTS:** 6 rows, CP25–CP30, are in seats/grok-google-ai-conflicts.tsv (CONFLICTS format). Appending them to seats/CONFLICTS.tsv would also need lab/out/dedupe.json regenerated, and that run would read other lanes' uncommitted files.
 - **Not edited:** google-ai-search/*, ATLAS.md, white-paper/*, lab/EXPERIMENTS_2026-11-30.md, and every other seat's file, including uncommitted and untracked work. Corrections there are proposals only.
 - **Manifests:** refreshed with scripts/make_manifest.py (which hashes committed blobs).
+
+## 2026-12-01 (Manila) — Grok round-6 state of the atlas (against f777dc7)
+- **Scope:** I re-inventoried the registers, ATLAS, FRONTIER, MYTHS, the seat reports and the Neon4/MCode/Opus/Codex dossiers. I reran the whole CI sequence on the box (all steps exit 0; mcode_verify --all PASSED) and rebuilt the zero-Mathlib Lean (no sorry). I also checked prior art against Raff–Zeilberger 0907.2831 v2, OEIS A003002/A051013/A262347/A304884, Csajbók–Nagy 2401.06283 and 2606.30186, Dash 2001, Burer–Vandenbussche 2006, erdosproblems.com/142 and its forum.
+- **New files:**
+  - seats/grok-state-of-atlas.md (the picture, novelty, errata E01–E15, gaps, ranked next moves)
+  - seats/grok-results-ledger.tsv (53 results with status, seat, file:line, verification, rerun and novelty class)
+  - seats/grok-corrections-for-google-ai-lane.md (19 handoff corrections C1–C19, of which 2 are already fixed)
+  - grok-dossier/google-ai-verify/ (the v1–v4 scripts with their outputs, maker_breaker_3ap.py and a README; no venv)
+- **Main errata found:**
+  - Priority claims for β₃(13..17), β₄(7..8) and β₆(1..4) are wrong: they are in the RZ 2009 table.
+  - cap₃(Z_n), I₃(N) and the maximum-set counts are OEIS sequences A304884, A051013 and A262347. B047's "extend A262347" is false.
+  - The s₃ = Θ(√N) saturation result is Csajbók–Nagy 2024/25.
+  - Calling "order of magnitude unknown" a myth is itself wrong.
+  - "EHPS 2.219010" should be 555tery.
+  - The NTB11 integer is wrong (27^11 = 5,559,060,566,555,523).
+- **Steering (1):** GR97–GR118 and CP25–CP30 were already merged by the other lane in 0c0638d (gen_tables.py:695 reads seats/grok-google-ai-findings.tsv). I verified it: the rows are identical, regeneration is idempotent and 44 tests are OK. No edit was needed.
+- **Not edited:** scripts/gen_tables.py, FINDINGS.tsv, BOUND_ZOO.csv, seats/CONFLICTS.tsv, ATLAS.md, MYTHS.md, HYPOTHESES.md, google-ai-search/*, white-paper/*, lab/*, and every other seat's file. The uncommitted docs/BUILD_STANDARD_COMPLIANCE.md and repo.yaml were left alone.
+- **Manifests:** refreshed with scripts/make_manifest.py.
