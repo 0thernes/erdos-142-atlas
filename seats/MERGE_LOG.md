@@ -104,3 +104,10 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - **Steering (1):** GR97–GR118 and CP25–CP30 were already merged by the other lane in 0c0638d (gen_tables.py:695 reads seats/grok-google-ai-findings.tsv). I verified it: the rows are identical, regeneration is idempotent and 44 tests are OK. No edit was needed.
 - **Not edited:** scripts/gen_tables.py, FINDINGS.tsv, BOUND_ZOO.csv, seats/CONFLICTS.tsv, ATLAS.md, MYTHS.md, HYPOTHESES.md, google-ai-search/*, white-paper/*, lab/*, and every other seat's file. The uncommitted docs/BUILD_STANDARD_COMPLIANCE.md and repo.yaml were left alone.
 - **Manifests:** refreshed with scripts/make_manifest.py.
+
+## 2026-11-30 08:50 PT — Grok round-7 item 1: independent exact beta_3([D]) ladder to D=38 (grok-dossier/beta_ladder/)
+- **Result (computer-assisted, two implementations):** beta_3([27]) = 2/7 (independent replay of Astra's lab/astra_cyclic27 value: 79,685 states, max score 30); beta_3([28]) = 8/29, beta_3([D]) = 10/37 for D = 29..36, beta_3([D]) = 10/39 for D = 37, 38. These agree exactly with Astra APFX1 (6aa0018, 08:37 PT), which has priority; they were computed concurrently with independent code and agree on every maximum score (136, 182, 214). D = 1..26 re-certified in seconds (max scores equal MCode prefix_excess for D <= 13 and Neon's 104 at D = 19).
+- **Method:** strict-prefix positive-language exploration with state merging (last 2D bits, length, score); upper bound p/q holds when the exploration terminates; periodic witnesses (period P > D) give the lower bound. No 8 GB graph is built.
+- **Observation (not a theorem):** for 13 <= D <= 38, beta_3([D]) = max_{P>D} cap_3(Z_P)/P (OEIS A304884); D = 12 is the known exception.
+- **Not done:** D >= 39 (3/13 candidate not certified; 33 M state cap hit). Registers not edited (scripts/gen_tables.py is dirty in another lane); rows to follow via the Grok seat TSV.
+- **Replay:** python -B grok-dossier/beta_ladder/verify.py [--full].
