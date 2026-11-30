@@ -64,7 +64,20 @@ jobs:
           python -B lab/astra_sa_blocks/check.py
           python -B lab/astra_sa_blocks/tile_obstruction.py
           python -B lab/astra_psd_onset/verify.py
+          python -B lab/astra_psd_cut/verify.py
+          python -B lab/astra_lasserre2/check.py --require-below-half
+          python -B lab/astra_lasserre2/check.py lab/astra_lasserre2/block19.json --require-below-half
+          python -B lab/astra_packing/check.py --verify
+          python -B lab/astra_transcript_models/check.py
+          python -B lab/astra_cyclic27/strict_prefix.py
+          python -B lab/astra_cyclic27/orbits.py
           python -B lab/astra_audit/verify_grok_encoding.py
+      - name: Verify Round-2 Sherali-Adams certificates (zero-float)
+        run: python -B neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half
+      - name: Lean sorry/axiom/native_decide fence audit
+        run: python -B scripts/lean_sorry_fence_audit.py
+      - name: Prior-art novelty gate (informational)
+        run: python -B scripts/novelty_check.py
       - name: Independent cross-check (MCode seat)
         run: |
           python -m pip install -r mcode-lab/probe/requirements.txt
@@ -94,6 +107,24 @@ jobs:
         run: |
           python scripts/gen_tables.py
           python -m unittest discover -s lab/tests
+
+  lean-neon4:
+    name: lean 4.35.0 kernel audit (neon4-dossier)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build, leanchecker, axiom audit, and negative tamper test
+        working-directory: neon4-dossier/lean
+        run: |
+          lake build --wfail
+          lake env leanchecker Neon4Erdos142
+          lake env lean VerifyAxioms.lean
+          if lake env lean NegativeTamperTest.lean; then echo "ERROR: tamper test unexpectedly passed"; exit 1; else echo "OK: NegativeTamperTest rejected as required"; fi
 
   pages:
     name: docs site

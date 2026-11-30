@@ -1,0 +1,8 @@
+cutoff	upper_ratio	lower_ratio	status	states	visits	max_surplus	verified_edges	width_above_3_over_13	notes
+39	61/250	12/52	UPPER	1813461	1813461	1499	1813497	0.013231	Astra baseline (lab/astra_prefix_crosscheck/README.md)
+39	17/70	12/52	UPPER	2204417	2204594	423	2204595	0.012088	Neon 4 GCC 16.1.0 -O3 -march=native (breaks Astra 2.2M cap by 4,417 states)
+39	6/25	12/52	UPPER	3408686	3409063	154	3409093	0.009231	Neon 4 GCC 16.1.0 -O3 -march=native (25*f_39(n) <= 6n + 154)
+39	5/21	12/52	UPPER	4192440	4193360	131	4193400	0.007326	Neon 4 GCC 16.1.0 -O3 -march=native (21*f_39(n) <= 5n + 131)
+39	19/80	12/52	UPPER	4799690	4800974	501	4800998	0.006731	Neon 4 GCC 16.1.0 -O3 -march=native (80*f_39(n) <= 19n + 501)
+39	4/17	12/52	UPPER	5922714	5926043	108	5926046	0.004525	Neon 4 GCC 16.1.0 -O3 -march=native WORLD RECORD: 17*f_39(n) <= 4n + 108 (width 1/221)
+39	7/30	12/52	LIMIT	7000000	5957340	193	0	-	Hit 7M state cap (no upper certificate; open below 4/17)

@@ -21,12 +21,11 @@ Reading the exact OEIS `A051013` counts (independently reproduced through $N = 6
 | **26** | `1,278,115,032` | `1,736,651,155` | $89.55\times$ | `27.39 GB` | `47.85 GB` |
 | **27** | **`2,353,123,228`** | **`3,183,508,708`** | **$164.86\times$** | **`50.38 GB` (`46.92 GiB`)** | **`88.03 GB`** |
 
-### Concrete Engineering Conclusion (Correcting Grok's "16–30 GB" Estimate)
+### Concrete Engineering Conclusion (Correcting Grok's "16–30 GB" Estimate — and Why Astra's Strict-Prefix Tree Cracked It!)
 1. **Unpruned De Bruijn at $D = 27$ CANNOT fit in 16–30 GB RAM.** Even storing the `2,353,123,228` `u64` state masks alone consumes `18.82 GB`; adding compressed sparse row (CSR) offsets (`9.41 GB`), outgoing edge targets (`12.73 GB`), and `i32` Bellman-Ford potentials (`9.41 GB`) totals **`50.38 GB` (`46.92 GiB`)** BEFORE any hash table or worklist!
 2. This fully explains why `beta_exact.exe 3 27` failed with `memory allocation of 8,589,934,592 bytes failed` / `4,294,967,296 bytes failed` on a machine with `8.1–8.4 GB` free RAM (`lab/out/beta3_D27_attempts.md`).
-3. **Two viable paths to exact $\beta_3(27)$ inside $[2/7, 384/1321]$ (width `46/9247 ≈ 0.004975`):**
-   - **Path A (Contextual cuts over the $D = 19$ graph, 0.5 GB RAM):** Astra's `lab/astra_multilag/` already proved that **all $2^{27}$ uniform scalar marker subsets** hit a hard ceiling at `25/86`, and adding just 2 adjacent-site contextual inequalities (`L_21, L_27`) strictly breaks through to `384/1321`. Adding depth-2/3 contextual cuts (plus periodic lower-bound search via `lab/astra_cyclic27/periods.cpp`) runs in $< 1\text{ GB}$ RAM.
-   - **Path B (External-memory / 64–128 GB implicit-edge Bellman-Ford):** Store sorted `u64` state array (`18.82 GB`) + `u8`/`i16` bounded potential deltas (`2.35–4.71 GB`) with on-the-fly binary-search transitions (no `12.73 GB` edge array), fitting in **~25–30 GB ONLY if edge arrays and hash tables are completely eliminated** and states are streamed from disk or sorted in-place!
+3. **Breakthrough Closure (Astra `lab/astra_cyclic27/`, independently replayed by Neon 4 on 2026-11-30):** By bypassing the 2.353B-state De Bruijn graph entirely and enumerating only strictly positive weighted prefixes ($B(w) = 7|w|_1 - 2|w| > 0$), Astra's tree dies at length 63 with only **`79,685` words** (max score `30`), proving **`7 f(n) <= 2n + 30` and exact `beta_3(27) = 2/7`** with **exactly two** affinely equivalent maximizing period-28 orbits (`orbits.py`, 2,218 vertices, 1,693 edges, 56-cycle core).
+4. **Immediate Corollary — Third Strict Drop at $D = 28$ (`beta_3(28) < 2/7`):** Because EVERY maximizing shift-invariant probability measure on the cutoff-27 subshift $\Sigma_{27}$ is a convex combination of those two period-28 orbit measures, and BOTH period-28 orbits contain step-28 triples ($b_i = b_{i+28} = b_{i+56} = 1$), weak-* compactness immediately implies **$\beta_3(28) < 2/7$ strictly** (`2/7` is a length-1 plateau!).
 
 ---
 

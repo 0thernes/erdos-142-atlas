@@ -1,0 +1,390 @@
+{
+  "extremizer_entanglement": [
+    {
+      "N": 4,
+      "r3": 3,
+      "deg": 2,
+      "log2_deg": 1.0,
+      "schmidt_rank": 2,
+      "S_vN_bits": 1.0,
+      "S_over_halfN": 0.5,
+      "S_over_log2_deg": 1.0
+    },
+    {
+      "N": 5,
+      "r3": 4,
+      "deg": 1,
+      "log2_deg": 0.0,
+      "schmidt_rank": 1,
+      "S_vN_bits": -0.0,
+      "S_over_halfN": -0.0,
+      "S_over_log2_deg": 0.0
+    },
+    {
+      "N": 6,
+      "r3": 4,
+      "deg": 4,
+      "log2_deg": 2.0,
+      "schmidt_rank": 3,
+      "S_vN_bits": 1.223814,
+      "S_over_halfN": 0.407938,
+      "S_over_log2_deg": 0.611907
+    },
+    {
+      "N": 7,
+      "r3": 4,
+      "deg": 10,
+      "log2_deg": 3.321928,
+      "schmidt_rank": 5,
+      "S_vN_bits": 1.803883,
+      "S_over_halfN": 0.601294,
+      "S_over_log2_deg": 0.543023
+    },
+    {
+      "N": 8,
+      "r3": 4,
+      "deg": 25,
+      "log2_deg": 4.643856,
+      "schmidt_rank": 10,
+      "S_vN_bits": 2.383517,
+      "S_over_halfN": 0.595879,
+      "S_over_log2_deg": 0.513262
+    },
+    {
+      "N": 9,
+      "r3": 5,
+      "deg": 4,
+      "log2_deg": 2.0,
+      "schmidt_rank": 2,
+      "S_vN_bits": 1.0,
+      "S_over_halfN": 0.25,
+      "S_over_log2_deg": 0.5
+    },
+    {
+      "N": 10,
+      "r3": 5,
+      "deg": 24,
+      "log2_deg": 4.584963,
+      "schmidt_rank": 12,
+      "S_vN_bits": 2.743983,
+      "S_over_halfN": 0.548797,
+      "S_over_log2_deg": 0.598475
+    },
+    {
+      "N": 11,
+      "r3": 6,
+      "deg": 7,
+      "log2_deg": 2.807355,
+      "schmidt_rank": 4,
+      "S_vN_bits": 1.664498,
+      "S_over_halfN": 0.3329,
+      "S_over_log2_deg": 0.592906
+    },
+    {
+      "N": 12,
+      "r3": 6,
+      "deg": 25,
+      "log2_deg": 4.643856,
+      "schmidt_rank": 11,
+      "S_vN_bits": 2.660562,
+      "S_over_halfN": 0.443427,
+      "S_over_log2_deg": 0.572921
+    },
+    {
+      "N": 13,
+      "r3": 7,
+      "deg": 6,
+      "log2_deg": 2.584963,
+      "schmidt_rank": 4,
+      "S_vN_bits": 1.550048,
+      "S_over_halfN": 0.258341,
+      "S_over_log2_deg": 0.59964
+    },
+    {
+      "N": 14,
+      "r3": 8,
+      "deg": 1,
+      "log2_deg": 0.0,
+      "schmidt_rank": 1,
+      "S_vN_bits": -0.0,
+      "S_over_halfN": -0.0,
+      "S_over_log2_deg": 0.0
+    },
+    {
+      "N": 15,
+      "r3": 8,
+      "deg": 4,
+      "log2_deg": 2.0,
+      "schmidt_rank": 3,
+      "S_vN_bits": 1.223814,
+      "S_over_halfN": 0.174831,
+      "S_over_log2_deg": 0.611907
+    },
+    {
+      "N": 16,
+      "r3": 8,
+      "deg": 14,
+      "log2_deg": 3.807355,
+      "schmidt_rank": 7,
+      "S_vN_bits": 2.073918,
+      "S_over_halfN": 0.25924,
+      "S_over_log2_deg": 0.544714
+    },
+    {
+      "N": 17,
+      "r3": 8,
+      "deg": 43,
+      "log2_deg": 5.426265,
+      "schmidt_rank": 16,
+      "S_vN_bits": 2.662525,
+      "S_over_halfN": 0.332816,
+      "S_over_log2_deg": 0.490674
+    },
+    {
+      "N": 18,
+      "r3": 8,
+      "deg": 97,
+      "log2_deg": 6.599913,
+      "schmidt_rank": 31,
+      "S_vN_bits": 3.274589,
+      "S_over_halfN": 0.363843,
+      "S_over_log2_deg": 0.496156
+    },
+    {
+      "N": 19,
+      "r3": 8,
+      "deg": 220,
+      "log2_deg": 7.78136,
+      "schmidt_rank": 57,
+      "S_vN_bits": 3.878839,
+      "S_over_halfN": 0.430982,
+      "S_over_log2_deg": 0.498478
+    },
+    {
+      "N": 20,
+      "r3": 9,
+      "deg": 2,
+      "log2_deg": 1.0,
+      "schmidt_rank": 2,
+      "S_vN_bits": 1.0,
+      "S_over_halfN": 0.1,
+      "S_over_log2_deg": 1.0
+    },
+    {
+      "N": 21,
+      "r3": 9,
+      "deg": 18,
+      "log2_deg": 4.169925,
+      "schmidt_rank": 12,
+      "S_vN_bits": 3.352459,
+      "S_over_halfN": 0.335246,
+      "S_over_log2_deg": 0.803962
+    },
+    {
+      "N": 22,
+      "r3": 9,
+      "deg": 62,
+      "log2_deg": 5.954196,
+      "schmidt_rank": 28,
+      "S_vN_bits": 4.30168,
+      "S_over_halfN": 0.391062,
+      "S_over_log2_deg": 0.722462
+    },
+    {
+      "N": 23,
+      "r3": 9,
+      "deg": 232,
+      "log2_deg": 7.857981,
+      "schmidt_rank": 65,
+      "S_vN_bits": 5.069831,
+      "S_over_halfN": 0.460894,
+      "S_over_log2_deg": 0.645182
+    },
+    {
+      "N": 24,
+      "r3": 10,
+      "deg": 2,
+      "log2_deg": 1.0,
+      "schmidt_rank": 2,
+      "S_vN_bits": 1.0,
+      "S_over_halfN": 0.083333,
+      "S_over_log2_deg": 1.0
+    },
+    {
+      "N": 25,
+      "r3": 10,
+      "deg": 33,
+      "log2_deg": 5.044394,
+      "schmidt_rank": 21,
+      "S_vN_bits": 4.204416,
+      "S_over_halfN": 0.350368,
+      "S_over_log2_deg": 0.833483
+    },
+    {
+      "N": 26,
+      "r3": 11,
+      "deg": 2,
+      "log2_deg": 1.0,
+      "schmidt_rank": 2,
+      "S_vN_bits": 1.0,
+      "S_over_halfN": 0.076923,
+      "S_over_log2_deg": 1.0
+    },
+    {
+      "N": 27,
+      "r3": 11,
+      "deg": 12,
+      "log2_deg": 3.584963,
+      "schmidt_rank": 8,
+      "S_vN_bits": 2.792481,
+      "S_over_halfN": 0.214806,
+      "S_over_log2_deg": 0.778943
+    },
+    {
+      "N": 28,
+      "r3": 11,
+      "deg": 36,
+      "log2_deg": 5.169925,
+      "schmidt_rank": 16,
+      "S_vN_bits": 3.70818,
+      "S_over_halfN": 0.26487,
+      "S_over_log2_deg": 0.71726
+    }
+  ],
+  "adiabatic_qgt": [
+    {
+      "N": 4,
+      "dim": 16,
+      "min_gap": 0.006287,
+      "s_at_min_gap": 0.95,
+      "max_FubiniStudy_g_ss": 5.9538,
+      "s_at_max_g_ss": 0.8038,
+      "max_adiabatic_S_vN_bits": 0.988677,
+      "s_at_max_S_vN": 0.95
+    },
+    {
+      "N": 5,
+      "dim": 32,
+      "min_gap": 0.642365,
+      "s_at_min_gap": 0.6125,
+      "max_FubiniStudy_g_ss": 8.6123,
+      "s_at_max_g_ss": 0.6462,
+      "max_adiabatic_S_vN_bits": 0.190681,
+      "s_at_max_S_vN": 0.5
+    },
+    {
+      "N": 6,
+      "dim": 64,
+      "min_gap": 0.004602,
+      "s_at_min_gap": 0.95,
+      "max_FubiniStudy_g_ss": 12.4359,
+      "s_at_max_g_ss": 0.7812,
+      "max_adiabatic_S_vN_bits": 0.588936,
+      "s_at_max_S_vN": 0.7025
+    },
+    {
+      "N": 7,
+      "dim": 128,
+      "min_gap": 0.003523,
+      "s_at_min_gap": 0.95,
+      "max_FubiniStudy_g_ss": 10.2444,
+      "s_at_max_g_ss": 0.8938,
+      "max_adiabatic_S_vN_bits": 1.211027,
+      "s_at_max_S_vN": 0.95
+    },
+    {
+      "N": 8,
+      "dim": 256,
+      "min_gap": 0.008278,
+      "s_at_min_gap": 0.95,
+      "max_FubiniStudy_g_ss": 13.4641,
+      "s_at_max_g_ss": 0.9387,
+      "max_adiabatic_S_vN_bits": 1.772272,
+      "s_at_max_S_vN": 0.95
+    },
+    {
+      "N": 9,
+      "dim": 512,
+      "min_gap": 0.003258,
+      "s_at_min_gap": 0.95,
+      "max_FubiniStudy_g_ss": 28.8266,
+      "s_at_max_g_ss": 0.7363,
+      "max_adiabatic_S_vN_bits": 0.991695,
+      "s_at_max_S_vN": 0.95
+    },
+    {
+      "N": 10,
+      "dim": 1024,
+      "min_gap": 0.005148,
+      "s_at_min_gap": 0.95,
+      "max_FubiniStudy_g_ss": 14.1268,
+      "s_at_max_g_ss": 0.8263,
+      "max_adiabatic_S_vN_bits": 2.277704,
+      "s_at_max_S_vN": 0.95
+    },
+    {
+      "N": 11,
+      "dim": 2048,
+      "min_gap": 0.003422,
+      "s_at_min_gap": 0.95,
+      "max_FubiniStudy_g_ss": 22.6658,
+      "s_at_max_g_ss": 0.6913,
+      "max_adiabatic_S_vN_bits": 1.430787,
+      "s_at_max_S_vN": 0.95
+    },
+    {
+      "N": 12,
+      "dim": 4096,
+      "min_gap": 0.003488,
+      "s_at_min_gap": 0.95,
+      "max_FubiniStudy_g_ss": 21.3966,
+      "s_at_max_g_ss": 0.7363,
+      "max_adiabatic_S_vN_bits": 1.615905,
+      "s_at_max_S_vN": 0.95
+    }
+  ],
+  "mbl_level_statistics": [
+    {
+      "N": 6,
+      "even_sector_dim": 36,
+      "n_spacings": 19,
+      "mean_r": 0.45832,
+      "regime": "intermediate"
+    },
+    {
+      "N": 7,
+      "even_sector_dim": 72,
+      "n_spacings": 41,
+      "mean_r": 0.41016,
+      "regime": "Poisson/MBL (~0.386)"
+    },
+    {
+      "N": 8,
+      "even_sector_dim": 136,
+      "n_spacings": 79,
+      "mean_r": 0.49533,
+      "regime": "GOE/ergodic (~0.531)"
+    },
+    {
+      "N": 9,
+      "even_sector_dim": 272,
+      "n_spacings": 161,
+      "mean_r": 0.53325,
+      "regime": "GOE/ergodic (~0.531)"
+    },
+    {
+      "N": 10,
+      "even_sector_dim": 528,
+      "n_spacings": 315,
+      "mean_r": 0.51834,
+      "regime": "GOE/ergodic (~0.531)"
+    },
+    {
+      "N": 11,
+      "even_sector_dim": 1056,
+      "n_spacings": 631,
+      "mean_r": 0.53656,
+      "regime": "GOE/ergodic (~0.531)"
+    }
+  ]
+}
