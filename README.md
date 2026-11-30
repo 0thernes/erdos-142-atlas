@@ -16,7 +16,7 @@ This repository is a research dossier, a findings register, a computational lab,
 
 ---
 
-Read the [current academic edition](white-paper/INDEX.md), the [review of certified results](docs/research/SCIENTIFIC_REVIEW.md), the [27-repository Tsotchke inventory](docs/research/ECOSYSTEM.md) and the [contributor evidence record](docs/research/RESEARCH_PROVENANCE.md).
+Read the [current academic edition](white-paper/INDEX.md), the [review of certified results](docs/research/SCIENTIFIC_REVIEW.md), the [27-repository Tsotchke inventory](docs/research/ECOSYSTEM.md) and the [contributor evidence record](docs/research/RESEARCH_PROVENANCE.md), and the [edition verification record](docs/research/EDITION_CHECKS.md).
 
 ## Sparse differences and a stronger three-term construction
 

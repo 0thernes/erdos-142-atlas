@@ -1,0 +1,23 @@
+# Verification of academic edition 0.3.1
+
+The scientific review, Tsotchke inventory and contributor record appear as Appendices Q, R and S. To verify the release, use the committed Git revision and its manifests. Local copies of the November 30 checklist and the repository's audit-checks.tsv matched SHA-256 90f402c3206aec03a2cc32a98af265a8379b07f53316d84432e7e2d28d722677. The checklist comprises 45 repository criteria and 45 verification criteria.
+
+| Check | Scope |
+|---|---|
+| Repository standard v1.2.0 on a main checkout | 66 pass, two partial, one fail, 21 inapplicable. The structure score is 98.6%, completion 95.7%, and core completion 93.3%. The A24 pattern match is documented in finding MC23. A credential-shaped substring occurs inside an embedded PNG and is quoted by the research register. B24 and B28 are declared partial. |
+| Mathematical inputs | The cutoff proofs distinguish rational upper bounds, explicit periodic witnesses and ranges where equality has been established. The interval Lean theorem lists its two bounded computational premises explicitly. |
+| Paper formats | The verifier compares findings to CSV and both registers to JSON, YAML, XML and XLSX. It validates XML against its schema, reconstructs workbook text and probes HTML, PDF and TXT. It also compares the three complete scientific source chapters to the paper and checks ZIP entries and inner hashes. |
+| Historical evidence | The contributor appendix pins the scope of the test, SAT and Lean replays. A hash check and a fresh satisfiability-proof replay are counted separately. |
+
+From the repository root run the following. The paper verifier uses PyYAML, pypdf and lxml. The mathematical certificate replays below need only Python's standard library. The standalone Lean file uses Lean 4.35.0.
+
+```sh
+python -B scripts/verify_academic_pack.py . --require-zip
+python -B lab/atlas_review_20261130/verify_cutoff28_bits.py
+python -B lab/atlas_review_20261130/verify_witnesses.py
+python -B lab/atlas_review_20261130/verify_sa_blocks.py .
+python -B lab/atlas_review_20261130/verify_cover22_26.py
+lean +leanprover/lean4:v4.35.0 lab/atlas_review_20261130/StrictPrefix28.lean
+```
+
+[Academic publication](../../white-paper/INDEX.md) · [Repository audit](../BUILD_STANDARD_COMPLIANCE.md) · [Machine verification](../../scripts/verify_academic_pack.py)

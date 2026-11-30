@@ -27,7 +27,7 @@ The clean coordinate is the defect `G_k(N) = log(N/r_k(N))`, with `r_k(N) = N ex
 
 The paper organises three different parameters: `N` (density increment), `D` (bounded common differences, Raff–Zeilberger), and `k` (the digital staircase `1/ceil(log_2 k)`). The `D`-flow is computable. We report exact certificates `beta_3(D) = 6/19` for `D = 13..18`, and the Neon 4 Rust/C++ result `beta_3(D) = 8/27` exactly for `D = 19..26`, which settles the previously open `D = 19` value. We prove and verify the state-space identity `|states(beta_3(D))| = I_3(2D)` (the number of three-term-progression-free subsets of `[2D]`) for triples, `D = 1..19`, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. The strict-prefix method now gives exact `beta_3(D)` for `D = 27..38` (`2/7`, `8/29`, `10/37`, `10/39`) and `3/13` at every cutoff 39–51. The finite certificate gives `13 f_39(n) &lt;= 3n+85` and the period-52 word passes all 2,652 tests through 51. In the unrestricted problem the iterated density limits in `N,k` are 0 and 1 in opposite orders. [Cutoff-27 prefix certificate](../lab/astra_cyclic27/README.md) · [Order of limits](../seats/astra-diagonal-limits.md) The D-flow is a **local shadow**, not a rescaled copy: at `D = 12` the `56/177` extremizer contains a step-13 triple, while the best AP-free density at any period `p &gt;= 13` is `6/19`; the margin `2/3363` is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to `k/(k-1)`.
 
-For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum `4N/7` for every `N &gt;= 11`. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum `W(N)` and limiting density `lim W(N)/N = 1/2`. Dash gave the feasible value `N/2` in 2001. The present window argument proves `W(N) &lt;= (N+L-1)(L+1)/(2L)` for all positive integers `N,L`. Taking `L` near the square root of `N` yields `W(N) &lt;= N/2 + O(sqrt(N))`. A separate constant-moment construction gives `W(N) &gt;= N/2 + N/(2q)` for `N &gt;= 7` (`q` the least odd integer above `(N-1)/2`), hence `liminf (W(N)-N/2) &gt;= 1`; the 15-site interval is `25/3 &lt;= W(15) &lt;= 433/51`. The exact finite optimum over nonuniform moments remains open in general. Pure linear round-2 Sherali-Adams crosses below half density at N=17. The limiting per-site upper bounds are 22829073/47500000 for this linear model and 46363623121702599/115000000000000000 for the order-two Boolean moment model. Comparing those two upper bounds alone leaves the distance between the actual optima undetermined. [Exact linear-lift certificates](../lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87) · [Window proof and finite witness](../seats/astra-psd-windows.md)
+For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum `4N/7` for every `N &gt;= 11`. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum `W(N)` and limiting density `lim W(N)/N = 1/2`. Dash gave the feasible value `N/2` in 2001. The present window argument proves `W(N) &lt;= (N+L-1)(L+1)/(2L)` for all positive integers `N,L`. Taking `L` near the square root of `N` yields `W(N) &lt;= N/2 + O(sqrt(N))`. A separate constant-moment construction gives `W(N) &gt;= N/2 + N/(2q)` for `N &gt;= 7` (`q` the least odd integer above `(N-1)/2`), hence `liminf (W(N)-N/2) &gt;= 1`; the 15-site interval is `25/3 &lt;= W(15) &lt;= 433/51`. The exact finite optimum over nonuniform moments remains open in general. Pure linear round-2 Sherali-Adams crosses below half density at N=17. The limiting per-site upper bounds are 1198211/2500000 = 0.4792844 for this linear model and 46363623121702599/115000000000000000 for the order-two Boolean moment model. Comparing those two upper bounds alone leaves the distance between the actual optima undetermined. [Exact linear-lift certificates](../lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87) · [Window proof and finite witness](../seats/astra-psd-windows.md)
 
 The two first lifts have equal optima at exactly the interval lengths 1 through 14. At 15 sites a rational certificate gives a semidefinite optimum at most 433/51, while the linear optimum is 60/7. Seven consecutive upper certificates propagate strict separation to every larger interval. [Finite separation certificates](../lab/astra_psd_onset/README.md)
 
@@ -2064,7 +2064,11 @@ A saturated set is AP-free and cannot accept another site. Its minimum size s_k(
 
 ## An all-length improvement for a linear relaxation
 
-**Theorem (computer-assisted).** In the pure linear second-round model with moments of degree at most three, the optimum is strictly smaller than N/2 for every N ≥ 33 and also for 27 ≤ N ≤ 31. The earlier sufficient all-length threshold in the Neon report was 57. New nonnegative rational dual multipliers give objective upper bounds of 137/27 at N=10 and 6,083,753/1,000,000 at N=12. Restricting any feasible solution to disjoint contiguous blocks preserves feasibility on each block. Its objective is the sum over those blocks, so bounds may be added. The new certificates combined with the existing four blocks at lengths 16–19 give positive margins throughout the 17 consecutive lengths 33–49. The smallest certified margin in this base interval is 624,213/5,000,000 at 42, using 12+12+18. Adding a length-17 block preserves strictness. Induction proves the all-length assertion. The same calculation at 32 gives an upper bound of 16.000018 and leaves the comparison there unresolved by this argument. Priority outside the checked atlas and cited literature is unverified. [Short proof](../lab/atlas_review_20261130/SA_BLOCKS.md) · [Exact arithmetic replay](../lab/atlas_review_20261130/verify_sa_blocks.py)
+**Theorem (computer-assisted).** In the pure linear second-round model with moments of degree at most three, the optimum is strictly smaller than N/2 for every N ≥ 27 and for 17 ≤ N ≤ 21. A new 20-site nonnegative rational dual with 674 positive multipliers gives U(20) ≤ 1,198,211/125,000. Subadditivity implies a limiting density upper bound of 1,198,211/2,500,000 = 0.4792844. Earlier atlas evidence gave the sufficient uniform threshold 57 and the limiting upper bound 22,829,073/47,500,000.
+
+Two other rational duals give U(10) ≤ 137/27 and U(12) ≤ 6,083,753/1,000,000. Restriction to disjoint contiguous blocks preserves each local inequality and adds the objective. Combining these bounds with the 16–20 site certificates gives strict margins throughout 27–43, with the smallest certified base margin 9,422,509/67,500,000 at 27. Adding a 17-site block preserves strictness, proving the result for every larger size by induction. For 21 sites a three-fold cover gives U(21) ≤ 52,851,697/5,062,500 &lt; 21/2. The limitation of this proof at lengths 22–26 and the exact limiting value are separate questions. [Proof with block decompositions](../lab/atlas_review_20261130/SA_BLOCKS.md) · [Standard-library exact replay](../lab/atlas_review_20261130/verify_sa_blocks.py) · [20-site rational multipliers](../lab/atlas_review_20261130/sa_N20.json)
+
+**Obstruction for lengths 22–26.** Try covering each site at least once with nonnegative fractional weights on affine copies of the nine certified block lengths 1, 3, 10, 12, 16, 17, 18, 19, 20. A cover gives an upper bound by multiplying each block cost by its weight. For all five lengths, rational feasible covers and their dual solutions have equal objectives. The exact optimal cover costs are approximately 11.106508, 11.585688, 12.167506, 12.834173 and 13.074083 respectively. Every cost exceeds half the corresponding length. Improving the choice of coefficients on these same blocks cannot prove the desired inequality. Additional block information or a different certificate is required. The actual relaxation optimum at those sizes remains a separate question. [Primal and dual certificates](../lab/atlas_review_20261130/cover22_26.json) · [Exact verifier](../lab/atlas_review_20261130/verify_cover22_26.py)
 
 ## Errata and open questions
 
@@ -4592,6 +4596,36 @@ After the source pin, the later Neon revision sharpened the cutoff-39 upper boun
       <zone>Meta</zone>
       <next>close in a later round</next>
     </finding>
+    <finding id="GR119" class="issue" status="fixed" label="verified">
+      <text>Prior-art correction (E01). Corrects: D11, B043, MCB01, MCB02, MCB03, MC06. Raff and Zeilberger 2009 (arXiv 0907.2831, RZ 2009) already tabulate beta_3(D) for D &lt;= 17 and beta_4(D) for D &lt;= 8. So beta_3(14..17) = 6/19 (D11, B043) and beta_4(7) = beta_4(8) = 6/11 (MCB01, MCB02, MC06) are independent re-derivations, not new values. Only beta_3(18) = 6/19 in B043 and beta_5(6) = 11/17 (MCB03, past RZ's k=5, D&lt;=5) lie past the published table, priority: unverified. B043's mention of I_3(36) is a state count, not a novelty claim.</text>
+      <evidence>arXiv 0907.2831 tables; seats/grok-corrections-for-google-ai-lane.md; scripts/novelty_gate.py hits on D11/B043/MCB01/MCB02/MC06</evidence>
+      <zone>Meta</zone>
+      <next>owner seats may reword their rows; this row is the sanctioned generator correction and does not rewrite them</next>
+    </finding>
+    <finding id="GR120" class="issue" status="fixed" label="verified">
+      <text>Prior-art correction (E02). Corrects: B045, NE20. I_3(N), the number of 3-AP-free subsets of [N], is OEIS A051013 and is published to N = 80. The exact values to N = 32 in B045 and Neon C20 are independent re-computations inside the published range.</text>
+      <evidence>OEIS A051013 b-file; BOUND_ZOO B045; neon4-dossier/CLAIMS.md C20</evidence>
+      <zone>Meta</zone>
+      <next>cite A051013 wherever I_3 values are quoted</next>
+    </finding>
+    <finding id="GR121" class="issue" status="fixed" label="verified">
+      <text>Prior-art correction (E03). Corrects: MCB05, MC02, GR106. The cyclic Roth function cap_3(Z_n) is OEIS A304884, published for n &lt;= 79. So the exact values for p &lt;= 60 (MCB05, MC02) and cap_3(Z_53) = 11, cap_3(Z_59) = 12, cap_3(Z_61) = 13 (GR106, my own row) re-derive published values. They are new to the atlas only, not new values. Only p = 177 (MCB05) lies past A304884, priority: unverified.</text>
+      <evidence>OEIS A304884; BOUND_ZOO MCB05; FINDINGS MC02 and GR106</evidence>
+      <zone>Meta</zone>
+      <next>quote A304884 beside every cap_3(Z_n) value</next>
+    </finding>
+    <finding id="GR122" class="issue" status="fixed" label="verified">
+      <text>Prior-art correction (E04, E05), status check. Corrects: B047, NE18. B047 already carries the A262347 credit (E04) in its own text, and Neon C18 already credits Csajbok-Nagy (arXiv 2401.06283, JCTA 215, Thm 4.13) for the Theta(sqrt N) saturation theorem (E05). No further change is needed. This row records that the two corrections were applied by their owner seats.</text>
+      <evidence>BOUND_ZOO B047; neon4-dossier/CLAIMS.md C18</evidence>
+      <zone>Meta</zone>
+      <next>none</next>
+    </finding>
+    <finding id="GR123" class="issue" status="open" label="verified">
+      <text>Prior-art wording correction. Corrects: GR61, NE24. GR61 (my own row) says 'first exact supersaturation data'. It means first in the repository; prior art is unchecked (priority: unverified). Likewise the 'first exact' Avoider-Enforcer and Waiter-Client thresholds in NE24 / Neon C24 are first in the atlas, priority: unverified. A literature search for positional 3-AP game thresholds on [N] (Beck's book, Hefetz-Krivelevich-Stojakovic-Szabo) was not done.</text>
+      <evidence>FINDINGS GR61, NE24; scripts/novelty_gate.py</evidence>
+      <zone>Meta</zone>
+      <next>search the positional-games literature before calling NE24 new</next>
+    </finding>
     <finding id="MC23" class="issue" status="open" label="verified">
       <text>The Build Standard's A24 hygiene item now reports 'possible secret found' on the tracked file neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html line 671, at the 20-character substring AKIACX8AAAAAAAAAAAAA. This is a FALSE POSITIVE: the surrounding text is a base64 data URI (the paper deliberately embeds its five PNG figures inline, render_paper.py line 133), and the AWS-key regex matches a random run inside the encoded payload. No credential exists in the repository. The check is deliberately left untouched rather than weakened, so the failure stays visible with its cause instead of being hidden by an exclusion.</text>
       <evidence>neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html line 671 (inside a data:image/png;base64 payload); neon4-dossier/paper/render_paper.py lines 133-144; scripts/Audit-Repo.ps1 lines 125-130 (the vendored standard's secret regex) and scripts/audit-repo.sh line 97; docs/BUILD_STANDARD_COMPLIANCE.md A24 row</evidence>
@@ -4803,10 +4837,22 @@ After the source pin, the later Neon revision sharpened the cutoff-39 upper boun
       <next>extend to m = 5 and m = 7 with a stronger solver, then test the k = 5 rung (3-step nilmanifold)</next>
     </finding>
     <finding id="RV03" class="problem" status="accepted" label="computer-assisted">
-      <text>In the pure linear round-two model the objective is below N/2 for N=27 through 31 and for every N&gt;=33. Six rational dual block certificates and interval restriction establish the bound.</text>
+      <text>In the pure linear round-two model the objective is below N/2 for N=17 through 21 and every N&gt;=27. Seven rational duals and interval restrictions give a limiting upper density of 0.4792844.</text>
       <evidence>lab/atlas_review_20261130/SA_BLOCKS.md; lab/atlas_review_20261130/verify_sa_blocks.py</evidence>
       <zone>N-flow</zone>
-      <next>Determine the finite status at 32 or improve the uniform threshold.</next>
+      <next>Determine the finite status at 22 through 26 or improve the limiting upper bound.</next>
+    </finding>
+    <finding id="RV04" class="problem" status="accepted" label="computer-assisted">
+      <text>All fractional covers by affine copies of block lengths 1,3,10,12,16,17,18,19,20 fail to certify below half density at lengths 22 to 26. Exact matching primal and dual values certify the obstruction.</text>
+      <evidence>lab/atlas_review_20261130/verify_cover22_26.py; lab/atlas_review_20261130/cover22_26.json</evidence>
+      <zone>N-flow</zone>
+      <next>Check direct degree-three certificates on the remaining five lengths.</next>
+    </finding>
+    <finding id="RV05" class="gap" status="open" label="computer-assisted">
+      <text>The period-65 14-site witness survives through cutoff 64. Together with the cutoff-39 upper bound it gives 14/65 &lt;= beta_3(52) &lt;= 3/13.</text>
+      <evidence>lab/atlas_review_20261130/verify_witnesses.py; lab/astra_prefix_crosscheck/cutoff39.md</evidence>
+      <zone>D-flow</zone>
+      <next>Determine the exact density at cutoff 52.</next>
     </finding>
   </findings>
   <bounds>
@@ -5264,6 +5310,20 @@ After the source pin, the later Neon revision sharpened the cutoff-39 upper boun
       <author_year>Astra 2026-12-01 (strict prefix)</author_year>
       <shape>periodic witness of period 39; 426,213 states, 426,212 inequalities</shape>
       <source>lab/astra_prefix_crosscheck/README.md; receipt.tsv</source>
+    </bound>
+    <bound id="RVB01" type="two-sided" label="computer-assisted">
+      <object>beta_3(52..64)</object>
+      <statement>14/65 &lt;= beta_3(D) &lt;= 3/13 for 52 &lt;= D &lt;= 64</statement>
+      <author_year>Atlas review, 2026</author_year>
+      <shape>period-65 lower and monotone upper</shape>
+      <source>lab/atlas_review_20261130/verify_witnesses.py</source>
+    </bound>
+    <bound id="RVB02" type="upper" label="computer-assisted">
+      <object>pure linear round-two limiting density</object>
+      <statement>lim U(N)/N &lt;= 1198211/2500000 = 0.4792844</statement>
+      <author_year>Atlas review, 2026</author_year>
+      <shape>20-site exact dual and restriction</shape>
+      <source>lab/atlas_review_20261130/SA_BLOCKS.md</source>
     </bound>
     <bound id="ASB14" type="exact" label="computer-assisted">
       <object>beta_3(39..51)</object>

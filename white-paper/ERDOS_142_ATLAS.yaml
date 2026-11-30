@@ -43,7 +43,7 @@ sections:
     \ N/2 + O(sqrt(N))`. A separate constant-moment construction gives `W(N) >= N/2 + N/(2q)` for `N >= 7` (`q` the least\
     \ odd integer above `(N-1)/2`), hence `liminf (W(N)-N/2) >= 1`; the 15-site interval is `25/3 <= W(15) <= 433/51`. The\
     \ exact finite optimum over nonuniform moments remains open in general. Pure linear round-2 Sherali-Adams crosses below\
-    \ half density at N=17. The limiting per-site upper bounds are 22829073/47500000 for this linear model and 46363623121702599/115000000000000000\
+    \ half density at N=17. The limiting per-site upper bounds are 1198211/2500000 = 0.4792844 for this linear model and 46363623121702599/115000000000000000\
     \ for the order-two Boolean moment model. Comparing those two upper bounds alone leaves the distance between the actual\
     \ optima undetermined. [Exact linear-lift certificates](../lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation\
     \ (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87) · [Window proof\
@@ -2913,15 +2913,28 @@ sections:
 
 
     **Theorem (computer-assisted).** In the pure linear second-round model with moments of degree at most three, the optimum
-    is strictly smaller than N/2 for every N ≥ 33 and also for 27 ≤ N ≤ 31. The earlier sufficient all-length threshold in
-    the Neon report was 57. New nonnegative rational dual multipliers give objective upper bounds of 137/27 at N=10 and 6,083,753/1,000,000
-    at N=12. Restricting any feasible solution to disjoint contiguous blocks preserves feasibility on each block. Its objective
-    is the sum over those blocks, so bounds may be added. The new certificates combined with the existing four blocks at lengths
-    16–19 give positive margins throughout the 17 consecutive lengths 33–49. The smallest certified margin in this base interval
-    is 624,213/5,000,000 at 42, using 12+12+18. Adding a length-17 block preserves strictness. Induction proves the all-length
-    assertion. The same calculation at 32 gives an upper bound of 16.000018 and leaves the comparison there unresolved by
-    this argument. Priority outside the checked atlas and cited literature is unverified. [Short proof](../lab/atlas_review_20261130/SA_BLOCKS.md)
-    · [Exact arithmetic replay](../lab/atlas_review_20261130/verify_sa_blocks.py)
+    is strictly smaller than N/2 for every N ≥ 27 and for 17 ≤ N ≤ 21. A new 20-site nonnegative rational dual with 674 positive
+    multipliers gives U(20) ≤ 1,198,211/125,000. Subadditivity implies a limiting density upper bound of 1,198,211/2,500,000
+    = 0.4792844. Earlier atlas evidence gave the sufficient uniform threshold 57 and the limiting upper bound 22,829,073/47,500,000.
+
+
+    Two other rational duals give U(10) ≤ 137/27 and U(12) ≤ 6,083,753/1,000,000. Restriction to disjoint contiguous blocks
+    preserves each local inequality and adds the objective. Combining these bounds with the 16–20 site certificates gives
+    strict margins throughout 27–43, with the smallest certified base margin 9,422,509/67,500,000 at 27. Adding a 17-site
+    block preserves strictness, proving the result for every larger size by induction. For 21 sites a three-fold cover gives
+    U(21) ≤ 52,851,697/5,062,500 < 21/2. The limitation of this proof at lengths 22–26 and the exact limiting value are separate
+    questions. [Proof with block decompositions](../lab/atlas_review_20261130/SA_BLOCKS.md) · [Standard-library exact replay](../lab/atlas_review_20261130/verify_sa_blocks.py)
+    · [20-site rational multipliers](../lab/atlas_review_20261130/sa_N20.json)
+
+
+    **Obstruction for lengths 22–26.** Try covering each site at least once with nonnegative fractional weights on affine
+    copies of the nine certified block lengths 1, 3, 10, 12, 16, 17, 18, 19, 20. A cover gives an upper bound by multiplying
+    each block cost by its weight. For all five lengths, rational feasible covers and their dual solutions have equal objectives.
+    The exact optimal cover costs are approximately 11.106508, 11.585688, 12.167506, 12.834173 and 13.074083 respectively.
+    Every cost exceeds half the corresponding length. Improving the choice of coefficients on these same blocks cannot prove
+    the desired inequality. Additional block information or a different certificate is required. The actual relaxation optimum
+    at those sizes remains a separate question. [Primal and dual certificates](../lab/atlas_review_20261130/cover22_26.json)
+    · [Exact verifier](../lab/atlas_review_20261130/verify_cover22_26.py)
 
 
     ## Errata and open questions
@@ -7146,6 +7159,61 @@ findings:
   next: close in a later round
   status: open
   label: verified
+- id: GR119
+  class: issue
+  zone: Meta
+  finding: 'Prior-art correction (E01). Corrects: D11, B043, MCB01, MCB02, MCB03, MC06. Raff and Zeilberger 2009 (arXiv 0907.2831,
+    RZ 2009) already tabulate beta_3(D) for D <= 17 and beta_4(D) for D <= 8. So beta_3(14..17) = 6/19 (D11, B043) and beta_4(7)
+    = beta_4(8) = 6/11 (MCB01, MCB02, MC06) are independent re-derivations, not new values. Only beta_3(18) = 6/19 in B043
+    and beta_5(6) = 11/17 (MCB03, past RZ''s k=5, D<=5) lie past the published table, priority: unverified. B043''s mention
+    of I_3(36) is a state count, not a novelty claim.'
+  evidence: arXiv 0907.2831 tables; seats/grok-corrections-for-google-ai-lane.md; scripts/novelty_gate.py hits on D11/B043/MCB01/MCB02/MC06
+  next: owner seats may reword their rows; this row is the sanctioned generator correction and does not rewrite them
+  status: fixed
+  label: verified
+- id: GR120
+  class: issue
+  zone: Meta
+  finding: 'Prior-art correction (E02). Corrects: B045, NE20. I_3(N), the number of 3-AP-free subsets of [N], is OEIS A051013
+    and is published to N = 80. The exact values to N = 32 in B045 and Neon C20 are independent re-computations inside the
+    published range.'
+  evidence: OEIS A051013 b-file; BOUND_ZOO B045; neon4-dossier/CLAIMS.md C20
+  next: cite A051013 wherever I_3 values are quoted
+  status: fixed
+  label: verified
+- id: GR121
+  class: issue
+  zone: Meta
+  finding: 'Prior-art correction (E03). Corrects: MCB05, MC02, GR106. The cyclic Roth function cap_3(Z_n) is OEIS A304884,
+    published for n <= 79. So the exact values for p <= 60 (MCB05, MC02) and cap_3(Z_53) = 11, cap_3(Z_59) = 12, cap_3(Z_61)
+    = 13 (GR106, my own row) re-derive published values. They are new to the atlas only, not new values. Only p = 177 (MCB05)
+    lies past A304884, priority: unverified.'
+  evidence: OEIS A304884; BOUND_ZOO MCB05; FINDINGS MC02 and GR106
+  next: quote A304884 beside every cap_3(Z_n) value
+  status: fixed
+  label: verified
+- id: GR122
+  class: issue
+  zone: Meta
+  finding: 'Prior-art correction (E04, E05), status check. Corrects: B047, NE18. B047 already carries the A262347 credit (E04)
+    in its own text, and Neon C18 already credits Csajbok-Nagy (arXiv 2401.06283, JCTA 215, Thm 4.13) for the Theta(sqrt N)
+    saturation theorem (E05). No further change is needed. This row records that the two corrections were applied by their
+    owner seats.'
+  evidence: BOUND_ZOO B047; neon4-dossier/CLAIMS.md C18
+  next: none
+  status: fixed
+  label: verified
+- id: GR123
+  class: issue
+  zone: Meta
+  finding: 'Prior-art wording correction. Corrects: GR61, NE24. GR61 (my own row) says ''first exact supersaturation data''.
+    It means first in the repository; prior art is unchecked (priority: unverified). Likewise the ''first exact'' Avoider-Enforcer
+    and Waiter-Client thresholds in NE24 / Neon C24 are first in the atlas, priority: unverified. A literature search for
+    positional 3-AP game thresholds on [N] (Beck''s book, Hefetz-Krivelevich-Stojakovic-Szabo) was not done.'
+  evidence: FINDINGS GR61, NE24; scripts/novelty_gate.py
+  next: search the positional-games literature before calling NE24 new
+  status: open
+  label: verified
 - id: MC23
   class: issue
   zone: Meta
@@ -7540,11 +7608,29 @@ findings:
 - id: RV03
   class: problem
   zone: N-flow
-  finding: In the pure linear round-two model the objective is below N/2 for N=27 through 31 and for every N>=33. Six rational
-    dual block certificates and interval restriction establish the bound.
+  finding: In the pure linear round-two model the objective is below N/2 for N=17 through 21 and every N>=27. Seven rational
+    duals and interval restrictions give a limiting upper density of 0.4792844.
   evidence: lab/atlas_review_20261130/SA_BLOCKS.md; lab/atlas_review_20261130/verify_sa_blocks.py
-  next: Determine the finite status at 32 or improve the uniform threshold.
+  next: Determine the finite status at 22 through 26 or improve the limiting upper bound.
   status: accepted
+  label: computer-assisted
+- id: RV04
+  class: problem
+  zone: N-flow
+  finding: All fractional covers by affine copies of block lengths 1,3,10,12,16,17,18,19,20 fail to certify below half density
+    at lengths 22 to 26. Exact matching primal and dual values certify the obstruction.
+  evidence: lab/atlas_review_20261130/verify_cover22_26.py; lab/atlas_review_20261130/cover22_26.json
+  next: Check direct degree-three certificates on the remaining five lengths.
+  status: accepted
+  label: computer-assisted
+- id: RV05
+  class: gap
+  zone: D-flow
+  finding: The period-65 14-site witness survives through cutoff 64. Together with the cutoff-39 upper bound it gives 14/65
+    <= beta_3(52) <= 3/13.
+  evidence: lab/atlas_review_20261130/verify_witnesses.py; lab/astra_prefix_crosscheck/cutoff39.md
+  next: Determine the exact density at cutoff 52.
+  status: open
   label: computer-assisted
 bounds:
 - id: B001
@@ -8070,6 +8156,22 @@ bounds:
   shape: periodic witness of period 39; 426,213 states, 426,212 inequalities
   label: computer-assisted
   source: lab/astra_prefix_crosscheck/README.md; receipt.tsv
+- id: RVB01
+  object: beta_3(52..64)
+  bound: 14/65 <= beta_3(D) <= 3/13 for 52 <= D <= 64
+  author_year: Atlas review, 2026
+  type: two-sided
+  shape: period-65 lower and monotone upper
+  label: computer-assisted
+  source: lab/atlas_review_20261130/verify_witnesses.py
+- id: RVB02
+  object: pure linear round-two limiting density
+  bound: lim U(N)/N <= 1198211/2500000 = 0.4792844
+  author_year: Atlas review, 2026
+  type: upper
+  shape: 20-site exact dual and restriction
+  label: computer-assisted
+  source: lab/atlas_review_20261130/SA_BLOCKS.md
 - id: ASB14
   object: beta_3(39..51)
   bound: beta_3(D) = 3/13 exactly for every 39 <= D <= 51; D=52 is the first unresolved cutoff

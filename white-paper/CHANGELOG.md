@@ -2,7 +2,7 @@
 
 ## 0.3.1 - 2026-12-01
 
-- Rebuilt the current edition from 430 findings and 106 bounds.
+- Rebuilt the current edition from 437 findings and 108 bounds.
 - Integrated independent evidence, Eshkol experiments, review of scientific claims and contributor provenance in Appendices Q, R and S.
 
 ## 0.3.0 - 2026-12-01
