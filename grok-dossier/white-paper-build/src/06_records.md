@@ -94,7 +94,7 @@ Table 5. Second-round SA certificates (exact upper bounds; all pass `verify_sa_r
 
 Saturation (Neon C07, C18, C22; Grok GR174): $s_3(16)=4$, $s_3(36)=8$, $s_3(4^t)=2^t$ and $s_3(4^t+1)=2^t+1$ for $t\le3$; $s_4(5)=3$, $s_4(25)=9$ with jumps at $N=2,6,26$; $s_3$ is monotone on $n\le65$ and $s_4$ on $n\le44$.
 
-Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence polynomial, $r=r_3(N)$, and the ratio $\rho=T(N,r-1)^2/(T(N,r-2)T(N,r))$; failure of log-concavity means $\rho<1$. Rows $N\le70$ are in OEIS A334187 (Cariboni) and were recomputed by the Grok C counter for $65\le N\le70$ with exact agreement; rows 58–69 were also computed by two Neon C++ counters and 58–60, 70–75 by Astra; the failing rows 58, 59, 63, 64, 65 were recomputed a further time in Eshkol (`results/eshkol_top_coeffs.out`, exact agreement); rows 76–84 are single implementation (Grok, `grok-dossier/tsotchke-lab/results/c_lc_*.out`).
+Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence polynomial, $r=r_3(N)$, and the ratio $\rho=T(N,r-1)^2/(T(N,r-2)T(N,r))$; failure of log-concavity means $\rho<1$. Rows $N\le70$ are in OEIS A334187 (Cariboni) and were recomputed by the Grok C counter for $65\le N\le70$ with exact agreement; rows 58–69 were also computed by two Neon C++ counters and 58–60, 70–75 by Astra; the failing rows 58, 59, 63, 64, 65 were recomputed a further time in Eshkol (`results/eshkol_top_coeffs.out`, exact agreement); rows 76–86 are single implementation (re-run once by the same program for 65–86 with identical output, `results/c_lc_rerun_65_86.out`; $N=85$ not done) (Grok, `grok-dossier/tsotchke-lab/results/c_lc_*.out`).
 
 | $N$ | $r$ | $T(N,r-2)$ | $T(N,r-1)$ | $T(N,r)$ | $\rho$ | |
 |---|---|---|---|---|---|---|
@@ -123,9 +123,11 @@ Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence po
 | 80 | 22 | 20,544,097 | 319,372 | 2148 | 2.3114 |  |
 | 81 | 22 | 43,181,667 | 737,418 | 5196 | 2.4236 |  |
 | 82 | 23 | 1,878,828 | 14,856 | 10 | 11.7467 |  |
+| 83 | 23 | 4,510,784 | 40,610 | 84 | 4.3525 |  |
 | 84 | 24 | 110,811 | 416 | 1 | 1.5617 |  |
+| 86 | 24 | 693,489 | 3,292 | 7 | 2.2325 |  |
 
-Across all indices, not just the top, the full polynomials for $N\le70$ (from A334187) are log-concave except at the top index for $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every failure lies just after an increase of $r_3$, but the increases at $N=71$, $82$ and $84$ are followed by passes, so "failure after a step" is not a rule. $N=83$ is reported in §9.3.
+Across all indices, not just the top, the full polynomials for $N\le70$ (from A334187) are log-concave except at the top index for $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every failure lies just after an increase of $r_3$, but the increases at $N=71$, $82$ and $84$ are followed by passes, so "failure after a step" is not a rule. $N=83$ (no increase of $r_3$) and $N=86$ also pass.
 
 Table 7. Maximum 4-AP-free subsets (four distinct right-progression terms) in groups of order 64 (Prop. 5.21; `grok-dossier/tsotchke-lab/results/py_group_4ap.out`, `lab/astra_heisenberg/`).
 

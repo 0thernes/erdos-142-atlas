@@ -14,7 +14,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 | Q6 | $\lim U(N)/N$ for second-round SA | $\le118697327/250000000$; no positive lower bound beyond the trivial one is proved | Thm 5.13 |
 | Q7 | Does any fixed level of SA or Lasserre give $o(N)$ on $H_3(N)$? | unknown; a "no" would be an integrality-gap theorem and would explain why relaxations cannot reach #142 | §5 |
 | Q8 | $L_2(n)$ for $n\ge18$; a rational certificate for $L_2(17)=8$ | numerical equality $9\le n\le17$; memory limit at 18 | Prop. 5.14 |
-| Q9 | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 among $N\le84$ ($N=83$ pending) | Table 6 |
+| Q9 | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 among $N\le84$ and $N=86$ | Table 6 |
 | Q10 | $\lim s_3(N)/\sqrt N$, if it exists; the order of $s_4(N)$ | $\Theta(\sqrt N)$ for $k=3$; base-5 sandwich for $k=4$ | Thm 5.17 |
 | Q11 | $r_3(N)/r_4(N)\to0$? | believed; would need a lower bound for $r_4$ beating the best upper bound for $r_3$; Cor. 5.9 gives only some $j\le64$ | Prop. 5.8 |
 | Q12 | $r_3(212)\in\{43,44\}$ | Ergezer's hard pocket | [@ergezer2026] |
@@ -32,7 +32,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 ## Errors, bugs and holes (open at this edition)
 
 * **B1.** Residual errata E07, E08, E10, E11, E19 (§8), in other seats' files.
-* **B2.** Eight quarantined `sorry`s in the Mathlib-dependent drafts (`grok-dossier/lean-ci/README.md`). The patched statement depends on `sorryAx` (Prop. 5.20).
+* **B2.** Eight quarantined `sorry`s in the Mathlib-dependent drafts (`grok-dossier/lean-ci/README.md`). The repository-wide fence audit (`scripts/lean_sorry_fence_audit.py`, box run 30 Nov) counts 22 `sorry`s in 7 fenced draft files and none in the 24 proved-tier files (209 theorems; no axioms, admits or `native_decide`). The patched statement depends on `sorryAx` (Prop. 5.20).
 * **B3.** SAT acceptance rests on unverified `drat-trim`; `cake_lpr` has not been run.
 * **B4.** The Build Standard audit's one failure (A24) is a false positive on other lanes' files. Two partial checks (B24, B28) remain (`docs/GROK_COMPLIANCE_REPORT.md`).
 * **B5.** Tracked build artefacts under `.lake/` and large binaries (`Erdos-142-research-packet.zip`, `Erdos-142-research.pdf`) are in the tree and the manifest. Removing them would change digests other seats cite, so they are documented, not deleted.

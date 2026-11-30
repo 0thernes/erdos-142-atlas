@@ -42,7 +42,7 @@ checked by only one program.
 | 13  | Rounding Behrend’s dimension costs exactly $\ln2\,\delta^2/(d^*+\delta)\le\ln2/(4(d^*-1/2))\sim0.1020/\sqrt{\ln N}$; the “integer-dimension ripple” is false.                                                                                        | P + N                           | new as a refutation                         | Prop. 5.15           |
 | 14  | $s_3(N)=\Theta(\sqrt N)$ (Csajbók–Nagy), Lean-formalized; $\sqrt N\le s_4(N)$ and $s_4(5^t)\le3^t$.                                                                                                                                                  | K                               | first known; second unclear                 | Thm 5.17             |
 | 15  | Two Lean libraries’ AP-free predicates agree for $k\ge2$ and differ at $k\in\{0,1\}$; the unconstrained “exists $f$” statement is tautological.                                                                                                      | K                               | formal bridge new; math trivial             | Thm 5.18, Prop. 5.19 |
-| 16  | Top-coefficient log-concavity of the 3-AP independence polynomial fails for $N\in\{58,59,63,64,65,74\}$ among $N\le82$ and $N=84$; row data for $N\le70$ were already in OEIS A334187.                                                               | C (three counters)              | data $\le70$ known; $71$–$84$ new           | Tab. 6, E16          |
+| 16  | Top-coefficient log-concavity of the 3-AP independence polynomial fails for $N\in\{58,59,63,64,65,74\}$ among $N\le84$ and $N=86$; row data for $N\le70$ were already in OEIS A334187.                                                               | C (three counters)              | data $\le70$ known; $71$–$86$ new           | Tab. 6, E16          |
 | 17  | Maximum 4-AP-free (right progressions) set in the Heisenberg group $H_4$ is 32 of 64, against 36 for $(\mathbb Z/4)^3$, 28 for $(\mathbb Z/8)^2$ and 32 for $\mathbb Z_2^2\times\mathbb Z_{16}$ and $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$. | C                               | unclear                                     | Prop. 5.21, Tab. 7   |
 | 18  | Maker–Breaker 3-AP game on $[N]$: Maker first wins iff $N\ge5$; Maker second iff $N\ge10$.                                                                                                                                                           | C (two solvers)                 | unclear (folklore-level)                    | Prop. 5.22, Tab. 8   |
 
@@ -730,7 +730,9 @@ recomputed by the Grok C counter for $65\le N\le70$ with exact
 agreement; rows 58–69 were also computed by two Neon C++ counters and
 58–60, 70–75 by Astra; the failing rows 58, 59, 63, 64, 65 were
 recomputed a further time in Eshkol (`results/eshkol_top_coeffs.out`,
-exact agreement); rows 76–84 are single implementation (Grok,
+exact agreement); rows 76–86 are single implementation (re-run once by
+the same program for 65–86 with identical output,
+`results/c_lc_rerun_65_86.out`; $N=85$ not done) (Grok,
 `grok-dossier/tsotchke-lab/results/c_lc_*.out`).
 
 | $N$ | $r$ | $T(N,r-2)$ | $T(N,r-1)$ | $T(N,r)$ | $\rho$  |          |
@@ -760,14 +762,16 @@ exact agreement); rows 76–84 are single implementation (Grok,
 | 80  | 22  | 20,544,097 | 319,372    | 2148     | 2.3114  |          |
 | 81  | 22  | 43,181,667 | 737,418    | 5196     | 2.4236  |          |
 | 82  | 23  | 1,878,828  | 14,856     | 10       | 11.7467 |          |
+| 83  | 23  | 4,510,784  | 40,610     | 84       | 4.3525  |          |
 | 84  | 24  | 110,811    | 416        | 1        | 1.5617  |          |
+| 86  | 24  | 693,489    | 3,292      | 7        | 2.2325  |          |
 
 Across all indices, not just the top, the full polynomials for $N\le70$
 (from A334187) are log-concave except at the top index for
 $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every failure lies
 just after an increase of $r_3$, but the increases at $N=71$, $82$ and
 $84$ are followed by passes, so “failure after a step” is not a rule.
-$N=83$ is reported in §9.3.
+$N=83$ (no increase of $r_3$) and $N=86$ also pass.
 
 Table 7. Maximum 4-AP-free subsets (four distinct right-progression
 terms) in groups of order 64 (Prop. 5.21;
@@ -978,10 +982,11 @@ verified checker) has **not** been run, so SAT acceptance rests on
 the Mathlib-dependent drafts are not discharged
 (`grok-dossier/lean-ci/README.md`).
 
-**Box jobs at writing time (30 Nov 2026, about 10:50 PST).** Three jobs
-were still running: the $N=26$ second-round SA certificate (started
-09:30 PST) and the top-coefficient counts for $N=83$ and $N=86$ (3000 s
-time-outs). This paper does not use them. A completed job will be
+**Box jobs at writing time (30 Nov 2026, about 10:50 PST).** The $N=26$
+second-round SA certificate (started 09:30 PST) was still running and is
+not used. The top-coefficient counts for $N=83$ and $N=86$ finished
+during the release (both pass; Table 6). $N=85$ and $N=88$ were still
+running (3000 s time-outs) and are not used. A completed job will be
 recorded in `grok-dossier/tsotchke-lab/results/` and in the changelog.
 It will not be added to Table 5 or 6 without notice.
 
@@ -1034,7 +1039,7 @@ has an identifier so that later editions can mark it closed.
 | Q6  | $\lim U(N)/N$ for second-round SA                                                                                                  | $\le118697327/250000000$; no positive lower bound beyond the trivial one is proved                                                                                                      | Thm 5.13                             |
 | Q7  | Does any fixed level of SA or Lasserre give $o(N)$ on $H_3(N)$?                                                                    | unknown; a “no” would be an integrality-gap theorem and would explain why relaxations cannot reach \#142                                                                                | §5                                   |
 | Q8  | $L_2(n)$ for $n\ge18$; a rational certificate for $L_2(17)=8$                                                                      | numerical equality $9\le n\le17$; memory limit at 18                                                                                                                                    | Prop. 5.14                           |
-| Q9  | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 among $N\le84$ ($N=83$ pending)                                                                                                                      | Table 6                              |
+| Q9  | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 among $N\le84$ and $N=86$                                                                                                                            | Table 6                              |
 | Q10 | $\lim s_3(N)/\sqrt N$, if it exists; the order of $s_4(N)$                                                                         | $\Theta(\sqrt N)$ for $k=3$; base-5 sandwich for $k=4$                                                                                                                                  | Thm 5.17                             |
 | Q11 | $r_3(N)/r_4(N)\to0$?                                                                                                               | believed; would need a lower bound for $r_4$ beating the best upper bound for $r_3$; Cor. 5.9 gives only some $j\le64$                                                                  | Prop. 5.8                            |
 | Q12 | $r_3(212)\in\{43,44\}$                                                                                                             | Ergezer’s hard pocket                                                                                                                                                                   | (Ergezer 2026)                       |
@@ -1063,8 +1068,11 @@ has an identifier so that later editions can mark it closed.
 - **B1.** Residual errata E07, E08, E10, E11, E19 (§8), in other seats’
   files.
 - **B2.** Eight quarantined `sorry`s in the Mathlib-dependent drafts
-  (`grok-dossier/lean-ci/README.md`). The patched statement depends on
-  `sorryAx` (Prop. 5.20).
+  (`grok-dossier/lean-ci/README.md`). The repository-wide fence audit
+  (`scripts/lean_sorry_fence_audit.py`, box run 30 Nov) counts 22
+  `sorry`s in 7 fenced draft files and none in the 24 proved-tier files
+  (209 theorems; no axioms, admits or `native_decide`). The patched
+  statement depends on `sorryAx` (Prop. 5.20).
 - **B3.** SAT acceptance rests on unverified `drat-trim`; `cake_lpr` has
   not been run.
 - **B4.** The Build Standard audit’s one failure (A24) is a false

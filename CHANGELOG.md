@@ -9,6 +9,7 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 - Repaired the CI "Register fixed point" step that 3649ea1 broke (E17). `CLAIMS.md` now shows the real version (E18; `scripts/make_standard_docs.py` reads `VERSION`).
 - Repository hygiene (minimal edits, logged in `seats/MERGE_LOG.md`): `just clean` no longer deletes evidence or the committed registers; `.gitignore` keeps result and audit logs; `.gitattributes` pins LF for checksum files and `CITATION.cff`. Added `seats/grok-claims.md` and `docs/GROK_COMPLIANCE_REPORT.md`.
 - Tags: `v0.3.5` (annotated, at Astra's attested release commit d671df9) and `v0.3.6`.
+- Post-tag addendum (same day, after `v0.3.6`): top-coefficient rows N = 83 and 86 (both pass; GR193), white paper Table 6 updated, fence-audit sorry counts in §11. The tag was not moved.
 
 ## 0.3.5 — 2026-12-01 (Manila)
 

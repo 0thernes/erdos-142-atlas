@@ -117,7 +117,7 @@ All items:
 | # | item | status | note |
 |---|---|---|---|
 | 1 | Claims ledger with tags | partial | yes for the Grok paper: front-matter ledger (18 claims, K/C/P/N/R/X tags) and `seats/grok-claims.md` (GC01–GC11); the atlas `CLAIMS.md` is generated from the registers |
-| 2 | Zero sorry/admit/native_decide | no | no change: 8 quarantined sorries in Mathlib drafts (`grok-dossier/lean-ci/README.md`); the patched #142 statement uses `sorryAx`. CI fence audit reports them |
+| 2 | Zero sorry/admit/native_decide | no | no change: the fence audit counts 22 sorries in 7 fenced draft files and 0 in the 24 proved-tier files (209 theorems); 8 of them are the quarantined Mathlib-draft sorries (`grok-dossier/lean-ci/README.md`); the patched #142 statement uses `sorryAx`. CI fence audit reports them |
 | 3 | `#print axioms` within the standard three | yes (Neon project) | unchanged; Neon CI job |
 | 4 | Exact axiom lines in README, regenerated in CI | partial | unchanged; Neon's CI regenerates them, the root README does not paste them |
 | 5 | Lean linters clean | unknown | not run this edition |

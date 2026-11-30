@@ -34,7 +34,7 @@ Every headline claim of this paper is listed here with its evidential tag, follo
 | 13 | Rounding Behrend's dimension costs exactly $\ln2\,\delta^2/(d^*+\delta)\le\ln2/(4(d^*-1/2))\sim0.1020/\sqrt{\ln N}$; the "integer-dimension ripple" is false. | P + N | new as a refutation | Prop. 5.15 |
 | 14 | $s_3(N)=\Theta(\sqrt N)$ (Csajbók–Nagy), Lean-formalized; $\sqrt N\le s_4(N)$ and $s_4(5^t)\le3^t$. | K | first known; second unclear | Thm 5.17 |
 | 15 | Two Lean libraries' AP-free predicates agree for $k\ge2$ and differ at $k\in\{0,1\}$; the unconstrained "exists $f$" statement is tautological. | K | formal bridge new; math trivial | Thm 5.18, Prop. 5.19 |
-| 16 | Top-coefficient log-concavity of the 3-AP independence polynomial fails for $N\in\{58,59,63,64,65,74\}$ among $N\le82$ and $N=84$; row data for $N\le70$ were already in OEIS A334187. | C (three counters) | data $\le70$ known; $71$–$84$ new | Tab. 6, E16 |
+| 16 | Top-coefficient log-concavity of the 3-AP independence polynomial fails for $N\in\{58,59,63,64,65,74\}$ among $N\le84$ and $N=86$; row data for $N\le70$ were already in OEIS A334187. | C (three counters) | data $\le70$ known; $71$–$86$ new | Tab. 6, E16 |
 | 17 | Maximum 4-AP-free (right progressions) set in the Heisenberg group $H_4$ is 32 of 64, against 36 for $(\mathbb Z/4)^3$, 28 for $(\mathbb Z/8)^2$ and 32 for $\mathbb Z_2^2\times\mathbb Z_{16}$ and $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$. | C | unclear | Prop. 5.21, Tab. 7 |
 | 18 | Maker–Breaker 3-AP game on $[N]$: Maker first wins iff $N\ge5$; Maker second iff $N\ge10$. | C (two solvers) | unclear (folklore-level) | Prop. 5.22, Tab. 8 |
 
