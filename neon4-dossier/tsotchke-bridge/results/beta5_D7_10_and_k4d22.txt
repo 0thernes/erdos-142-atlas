@@ -1,0 +1,2 @@
+=== 1. SELF-CHECK k = 5 EXACT REPLAY (D = 1..6) ===
+k=5 D=1 upper=4/5 PROVED states=4 max_surplus=4 verified_edges=3

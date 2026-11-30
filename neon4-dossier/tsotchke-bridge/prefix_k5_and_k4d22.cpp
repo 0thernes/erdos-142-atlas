@@ -255,10 +255,10 @@ std::string find_positive_cycle(int k, int D, int p, int q, std::size_t max_stat
 int main() {
     std::cout << std::fixed << std::setprecision(6);
 
-    // 1. Self-check k = 5 D = 1..6 against known exact values (RZ 2009 D=1..5 + Neon Rust D=6 = 11/17)
+    // 1. Self-check k = 5 D = 1..6 against known exact values (RZ 2009 D=1..5: 4/5,4/5,4/5,4/5,2/3 + Neon Rust D=6 = 11/17)
     std::cout << "=== 1. SELF-CHECK k = 5 EXACT REPLAY (D = 1..6) ===\n";
     struct K5Check { int D; int p; int q; };
-    for (auto c : std::vector<K5Check>{{1,4,5},{2,3,4},{3,3,4},{4,2,3},{5,2,3},{6,11,17}}) {
+    for (auto c : std::vector<K5Check>{{1,4,5},{2,4,5},{3,4,5},{4,4,5},{5,2,3},{6,11,17}}) {
         auto up = check_upper_flat(5, c.D, c.p, c.q, 1ULL << 20);
         if (!up.proved) throw std::runtime_error("k=5 self-check failed at D=" + std::to_string(c.D));
         std::cout << "k=5 D=" << c.D << " upper=" << c.p << "/" << c.q

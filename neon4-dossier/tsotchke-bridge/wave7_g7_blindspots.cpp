@@ -11,8 +11,10 @@
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
+#include <numeric>
 #include <queue>
 #include <string>
+#include <tuple>
 #include <vector>
 
 using u64 = std::uint64_t;
@@ -41,9 +43,9 @@ struct SubsetSolver {
                         bad = (diff <= eps * double(vals[k] - vals[i]) + 1e-12);
                     }
                     if (bad) {
-                        pair_forb[i][j] |= (u64{1} << k);
-                        pair_forb[i][k] |= (u64{1} << j);
-                        pair_forb[j][k] |= (u64{1} << i);
+                        pair_forb[i][j] |= (u64{1} << k); pair_forb[j][i] |= (u64{1} << k);
+                        pair_forb[i][k] |= (u64{1} << j); pair_forb[k][i] |= (u64{1} << j);
+                        pair_forb[j][k] |= (u64{1} << i); pair_forb[k][j] |= (u64{1} << i);
                     }
                 }
     }
@@ -84,9 +86,9 @@ struct ExactExt3 {
         for (int a = 0; a < n; ++a)
             for (int d = 1; a + 2 * d < n; ++d) {
                 int b = a + d, c = a + 2 * d;
-                pair_forb[a][b] |= u64{1} << c;
-                pair_forb[a][c] |= u64{1} << b;
-                pair_forb[b][c] |= u64{1} << a;
+                pair_forb[a][b] |= u64{1} << c; pair_forb[b][a] |= u64{1} << c;
+                pair_forb[a][c] |= u64{1} << b; pair_forb[c][a] |= u64{1} << b;
+                pair_forb[b][c] |= u64{1} << a; pair_forb[c][b] |= u64{1} << a;
             }
     }
 
@@ -204,9 +206,9 @@ int main() {
                     int s[3] = {a, b, c};
                     std::sort(s, s + 3);
                     if (s[0] < s[1] && s[0] + s[2] == 2 * s[1]) {
-                        pf[i][j] |= u64{1} << k;
-                        pf[i][k] |= u64{1} << j;
-                        pf[j][k] |= u64{1} << i;
+                        pf[i][j] |= u64{1} << k; pf[j][i] |= u64{1} << k;
+                        pf[i][k] |= u64{1} << j; pf[k][i] |= u64{1} << j;
+                        pf[j][k] |= u64{1} << i; pf[k][j] |= u64{1} << i;
                     }
                 }
         int best = 0;
