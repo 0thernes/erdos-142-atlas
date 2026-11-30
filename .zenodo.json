@@ -1,0 +1,19 @@
+{
+  "title": "Erdős #142 — The Joint Fixed Point: Atlas, Findings Register, and Lab",
+  "upload_type": "software",
+  "description": "A working atlas of Erdős #142: the asymptotic formula for r_k(N), the largest k-AP-free subset of [N]. A research dossier, findings register and computational lab; not a claimed solution. Records every gap, conflict and erratum it finds. Contributions by AI agent seats are recorded per artifact (see docs/research/RESEARCH_PROVENANCE.md).",
+  "creators": [
+    {
+      "name": "Donahue, Alexander S.",
+      "affiliation": "Independent researcher",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["Erdős problems", "arithmetic progressions", "additive combinatorics", "Roth's theorem", "Szemerédi's theorem", "bounded differences", "Sherali-Adams", "Lean 4"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/0thernes/erdos-142-atlas", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "https://www.erdosproblems.com/142", "relation": "references", "scheme": "url"}
+  ],
+  "notes": "Metadata only. No Zenodo deposit has been made; the owner decides whether to enable the GitHub integration (open issue AX01)."
+}

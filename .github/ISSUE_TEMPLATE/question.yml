@@ -1,0 +1,34 @@
+name: question
+description: Ask about a claim, a number, a label or a source in the atlas.
+title: "[question] "
+labels: ["question"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File and line, or register id (for example FINDINGS GR171, CLAIMS C07, BOUND_ZOO B001).
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - a number looks wrong
+        - a label looks too strong or too weak
+        - a source or citation is missing or wrong
+        - prior art (novelty)
+        - how to reproduce something
+        - other
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence you have
+      description: Links, OEIS ids, arXiv ids, commands you ran.

@@ -127,7 +127,7 @@
   1046,
   3.2439743719200975,
   "pass",
-  "OEIS A334187; Grok C counter agrees"
+  "OEIS A334187; Grok C counter and Neon OpenMP counter agree"
  ],
  [
   71,
@@ -137,7 +137,7 @@
   4,
   4.877421976332688,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   72,
@@ -147,7 +147,7 @@
   26,
   2.8706865057065447,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   73,
@@ -157,7 +157,7 @@
   82,
   3.0380169132219623,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   74,
@@ -167,7 +167,7 @@
   1,
   0.9762271682287851,
   "FAIL",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   75,
@@ -177,7 +177,7 @@
   2,
   2.0571501964627195,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   76,
@@ -187,7 +187,7 @@
   13,
   2.2744393799888902,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   77,
@@ -197,7 +197,7 @@
   63,
   1.9666781777502316,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   78,
@@ -207,7 +207,7 @@
   188,
   2.1110108773842784,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   79,
@@ -217,7 +217,7 @@
   635,
   2.259941448290034,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   80,
@@ -227,7 +227,7 @@
   2148,
   2.3113852738340666,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   81,
@@ -237,7 +237,7 @@
   5196,
   2.4235887184749765,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   82,
@@ -247,7 +247,7 @@
   10,
   11.746723808672215,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   83,
@@ -257,7 +257,7 @@
   84,
   4.352458727901001,
   "pass",
-  "Grok C counter (single implementation)"
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   84,
@@ -267,7 +267,17 @@
   1,
   1.561722211693785,
   "pass",
-  "Grok C counter"
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  85,
+  24,
+  280417,
+  1306,
+  4,
+  1.5206246411594162,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
  ],
  [
   86,
@@ -277,6 +287,66 @@
   7,
   2.232451518954982,
   "pass",
-  "Grok C counter (single implementation)"
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  87,
+  24,
+  1644695,
+  8656,
+  18,
+  2.5309095134491333,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
+ ],
+ [
+  88,
+  24,
+  4130982,
+  27106,
+  58,
+  3.066546621735879,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
+ ],
+ [
+  89,
+  24,
+  9659800,
+  79140,
+  300,
+  2.161238534959316,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
+ ],
+ [
+  90,
+  24,
+  22143581,
+  218566,
+  893,
+  2.4158273545605278,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
+ ],
+ [
+  91,
+  24,
+  53401799,
+  634842,
+  2879,
+  2.62140274386341,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
+ ],
+ [
+  92,
+  25,
+  1786292,
+  9476,
+  14,
+  3.590621402163972,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
  ]
 ]

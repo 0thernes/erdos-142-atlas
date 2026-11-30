@@ -155,6 +155,15 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 - Never fabricate. The lab recomputes the exact values, the D-flow, the dedupe case, and the tests.
 - The atlas is not the answer. It is the map of the answer's absence.
 
+## Documentation, errata and open issues
+
+- [docs/index.md](docs/index.md) — documentation index
+- [docs/verification.md](docs/verification.md) — every verification rung with its command and status
+- [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — tables, columns and generators
+- [docs/ERRATA.md](docs/ERRATA.md) — versioned errata and every `Corrects:` row
+- [grok-dossier/OPEN_ISSUES_REGISTER.md](grok-dossier/OPEN_ISSUES_REGISTER.md) — every open bug, error, conflict, gap and Alex-only action, with owner and next step
+- Cite with [CITATION.cff](CITATION.cff). No DOI has been minted yet.
+
 ---
 
 ## License and provenance

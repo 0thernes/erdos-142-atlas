@@ -1,0 +1,21 @@
+# gitleaks configuration (report-only; CI does not run gitleaks).
+# Extends the default rules and allowlists one documented false positive.
+#
+# Until 7a6707f the Build Standard A24 grep and gitleaks' AWS rule both matched a
+# 20-character run inside a base64 PNG data URI in Neon's single-line HTML paper,
+# quoted verbatim in register row MC23 and its generated copies. It is image data,
+# not a credential (FINDINGS MC23, GR194; open issue OI01). The owners removed both
+# occurrences; this allowlist keeps the history scan (gitleaks git) quiet on the
+# old commits. The repo's audit scripts do not read this file.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "base64 image data and register rows quoting it (MC23, GR194)"
+paths = [
+  '''neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER\.html''',
+]
+regexes = [
+  '''AKIACX8A{15}''',
+]

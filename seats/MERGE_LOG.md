@@ -149,3 +149,11 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - New, mine: `seats/grok-claims.md`, `docs/GROK_COMPLIANCE_REPORT.md`.
 - Tags: annotated `v0.3.5` at d671df9 (Astra's attested 0.3.5 release; the tag adds a name only and changes no file) and `v0.3.6`.
 - **Not touched:** tracked binaries in `neon4-dossier/rust/` and `neon4-dossier/lean/.lake/`, the root zip and PDF, and the A24 false-positive source in Neon's HTML. Reasons are in the compliance report.
+
+## 2026-11-30 PT: Grok v0.3.7 sweep, part 1 (shared files, minimal edits)
+- `repo.yaml`: not edited. It is written by `scripts/audit_build_standard.py`, whose MANUAL_PARTIAL table still says A02 'no badge ribbon' and A21 'no ADR directory' (both false) and whose B02 n/a ignores the pins; handoff GR195 / OI02. Built on top of the owners' 15:14–15:24 PST commits (a71ded0..9ca97a0), which already fixed A24, B24 and B28 and added Neon's independent tail counter (rows 70–92), which agrees with every Grok row 70–86.
+- `CITATION.cff`: ORCID, `type`, `url` and three `references` (Kelley–Meka FOCS 2023, Bloom–Sisask ENT 2023, Raghavan arXiv preprint marked not refereed). Validated with cffconvert (schema 1.2.0).
+- `README.md`: one new section, "Documentation, errata and open issues" (links only).
+- New repo-wide files: `.github/ISSUE_TEMPLATE/question.yml`, `.gitleaks.toml` (documents the MC23 false positive; the repo's audit scripts do not read it), `.python-version`, `requirements.lock` (hashes; `uv pip compile --generate-hashes`), `.zenodo.json` (metadata only, no deposit), `docs/index.md`, `docs/verification.md`, `docs/DATA_DICTIONARY.md`, `docs/ERRATA.md` (generated), `examples/README.md`.
+- New, mine: `grok-dossier/OPEN_ISSUES_REGISTER.md` (generated), its inputs `grok-dossier/open_issues_sweep.tsv`, `errata_status.tsv`, `alex_only.tsv`, and `grok-dossier/tools/make_open_issues.py`. Seat rows GR194–GR198.
+- **Handoffs (not edited):** MC23 token quote and line number (MCode, GR194), Neon HTML data URI (Neon, GR194), Astra white-paper exports with the old decimal (Astra, GR196), errata residuals (GR198). The other lanes' untracked logs and dirty files on Z: were not staged.

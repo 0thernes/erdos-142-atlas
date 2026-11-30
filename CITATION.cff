@@ -7,6 +7,7 @@ authors:
     given-names: "Alexander S."
     alias: "0thernes"
     affiliation: "Independent researcher"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
 version: "0.3.6"
 date-released: "2026-11-30"
 license: "MIT"
@@ -21,3 +22,39 @@ keywords:
   - "Raghavan"
   - "bounded differences"
   - "corecursive deduplication"
+type: software
+url: "https://github.com/0thernes/erdos-142-atlas"
+references:
+  - type: conference-paper
+    title: "Strong Bounds for 3-Progressions"
+    authors:
+      - family-names: "Kelley"
+        given-names: "Zander"
+      - family-names: "Meka"
+        given-names: "Raghu"
+    collection-title: "2023 IEEE 64th Annual Symposium on Foundations of Computer Science (FOCS)"
+    year: 2023
+    start: 933
+    end: 973
+    doi: "10.1109/FOCS57990.2023.00059"
+  - type: article
+    title: "The Kelley–Meka bounds for sets free of three-term arithmetic progressions"
+    authors:
+      - family-names: "Bloom"
+        given-names: "Thomas F."
+      - family-names: "Sisask"
+        given-names: "Olof"
+    journal: "Essential Number Theory"
+    volume: 2
+    year: 2023
+    start: 15
+    end: 44
+    doi: "10.2140/ent.2023.2.15"
+  - type: unpublished
+    title: "Improved Bounds for 3-Progressions"
+    authors:
+      - family-names: "Raghavan"
+        given-names: "Rushil"
+    year: 2026
+    notes: "arXiv:2603.27045 (preprint, not refereed)"
+    url: "https://arxiv.org/abs/2603.27045"
