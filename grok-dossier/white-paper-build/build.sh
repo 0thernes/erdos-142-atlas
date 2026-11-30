@@ -1,6 +1,7 @@
 set -e
 cd "$(dirname "$0")"
-FILES="src/00_front.md src/01_intro.md src/03_defs.md src/05_thm.md src/06_records.md src/07_novelty.md src/08_errata.md src/09_repro.md src/10_attr.md src/11_open.md src/12_statements.md src/13_refs.md"
+python3 appendix.py
+FILES="src/00_front.md src/01_intro.md src/03_defs.md src/05_thm.md src/06_records.md src/07_novelty.md src/08_errata.md src/09_repro.md src/10_attr.md src/11_open.md src/12_statements.md src/13_refs.md src/14_appendix.md"
 pandoc $FILES --citeproc --bibliography=src/refs.bib --number-sections -t gfm -o body.md.tmp
 python3 - <<'PY'
 import re
@@ -17,7 +18,7 @@ body=open('body.md.tmp',encoding='utf-8').read().split('\n')
 a=b=0;fence=False;out=[]
 for l in body:
     if l.startswith('```'): fence=not fence
-    if not fence and l.startswith('# ') and l[2:].strip() not in ('Claims ledger','References'):
+    if not fence and l.startswith('# ') and l[2:].strip() not in ('Claims ledger','References') and not l[2:].startswith('Appendix'):
         a+=1;b=0;l='# '+str(a)+' '+l[2:]
     elif not fence and l.startswith('## ') and a>0:
         b+=1;l='## '+str(a)+'.'+str(b)+' '+l[3:]

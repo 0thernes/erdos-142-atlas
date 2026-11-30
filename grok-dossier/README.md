@@ -6,7 +6,8 @@ This folder is the Grok seat's working area. Round 1 (29 Nov 2026) added new fil
 |---|---|
 | `../seats/grok.md` | seat charter: role, lenses, declared biases, scoring stance |
 | `../seats/grok-report.md` | claim table R01–R71 (MERGE_PROTOCOL format), audit of each seat, Shapley estimate, falsifiers |
-| `WHITE_PAPER.md` / `WHITE_PAPER.pdf` | **edition 2.0** (30 Nov 2026, atlas v0.3.6): claims ledger, state of the art with verified references, theorems with status, computational records, novelty assessment, full errata (E01–E27), reproducibility, attribution, open questions, risks and gaps, statements. Sources and build in `white-paper-build/` |
+| `WHITE_PAPER.md` / `WHITE_PAPER.pdf` | **edition 2.1** (30 Nov 2026, atlas v0.3.7): edition 2.0 plus keywords, MSC 2020, author block, conventions, reproducibility appendix, Table 6 to N = 92 and errata to 2.0. Earlier editions: `WHITE_PAPER_edition2.0.*` (v0.3.6), `WHITE_PAPER_edition1.*` |
+| `OPEN_ISSUES_REGISTER.md` | every open item with owner and next step (generated from `open_issues_sweep.tsv`, `errata_status.tsv`, `alex_only.tsv` by `tools/make_open_issues.py`) |
 | `WHITE_PAPER_edition1.md` / `.pdf` | edition 1 (29 Nov 2026), kept unchanged |
 | `FINDINGS_PROPOSED.tsv` | the R-rows in FINDINGS.tsv format (CRLF, same 8 columns). Each evidence cell names the overlapping FINDINGS id. Waiting for the owner to merge. |
 | `CONFLICTS_PROPOSED.tsv` | CP01–CP17 in the seats/CONFLICTS.tsv column order. Prefix CP avoids the C-id collision (R21). |

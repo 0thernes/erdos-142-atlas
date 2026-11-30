@@ -1,9 +1,12 @@
 # Erdős Problem #142 at the Finite Frontier: Certified Bounded-Difference Densities, Relaxation Thresholds, a Ratio Remark, and a Complete Error Register
 
-*Grok-seat white paper, edition 2.0 (atlas release v0.3.6)*
+*Grok-seat white paper, edition 2.1 (atlas release v0.3.7)*
 
-Maintainer: Alexander S. Donahue (0thernes), independent researcher, ORCID 0009-0006-8168-9648  
-Drafted by the Grok seat (an AI system) of the multi-seat Erdős #142 atlas. Not yet reviewed line by line by the maintainer or by any outside mathematician.
+Alexander S. Donahue (0thernes), maintainer  
+Independent researcher (no institution); ORCID 0009-0006-8168-9648  
+Drafted by the Grok seat (an AI system) of the multi-seat Erdős #142 atlas  
+Not yet reviewed line by line by the maintainer or by an outside mathematician  
+Contact: issues at github.com/0thernes/erdos-142-atlas
 
 30 November 2026 (US Pacific)
 
@@ -11,7 +14,11 @@ Drafted by the Grok seat (an AI system) of the multi-seat Erdős #142 atlas. Not
 
 Erdős Problem #142 asks for an asymptotic formula for $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ with no $k$-term arithmetic progression. **The problem remains open, and nothing in this paper or in the atlas it describes proves an asymptotic formula, or even the order of magnitude, of $r_k(N)$ for any $k\ge 3$.** For $k=3$ the best published bounds are $N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$, with $C=2\sqrt{\log(24/7)}\approx2.2200$ from Elsholtz–Hunter–Proske–Sauermann (2024), a further Lean-checked improvement to $2.219010$ by the external author 555tery, and the upper bound from Raghavan's unrefereed 2026 preprint.
 
-This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` up to commit `3649ea1` and the release commits of 30 November 2026. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density below $0.47478931$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 12 new ones found while preparing this edition (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, and that our own release had broken the repository's register fixed-point check), and every open gap, risk, conflict and blindspot we know of.
+This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` up to commit `3649ea1` and the release commits of 30 November 2026. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density below $0.47478931$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
+
+**Keywords:** Erdős problems; arithmetic progressions; Roth's theorem; Szemerédi's theorem; bounded differences; Sherali–Adams hierarchy; Lasserre hierarchy; independence polynomial; Lean 4; AI-assisted mathematics; research integrity.
+
+**MSC 2020:** 11B25 (primary); 11B30, 05D10, 11Y55, 90C05, 90C22, 91A46, 68V15 (secondary).
 
 # Claims ledger
 
@@ -25,26 +32,26 @@ cited source; **N** = numerical (floating point, not a certificate);
 = conjecture or open. A result marked “single implementation” has been
 checked by only one program.
 
-| \#  | Claim                                                                                                                                                                                                                                                | Tag                             | Novelty (§7)                                | Where                |
-|-----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------|---------------------------------------------|----------------------|
-| 1   | Erdős \#142 is open; no asymptotic formula and no order of magnitude is known for any $k\ge3$.                                                                                                                                                       | R                               | —                                           | §2                   |
-| 2   | $\beta_3(D)=8/27$ for $19\le D\le26$; drop from $6/19$ at $D=19$.                                                                                                                                                                                    | C                               | new as far as we can tell                   | Thm 5.6, Tab. 1      |
-| 3   | Exact $\beta_3(D)$ for $27\le D\le51$; $14/65\le\beta_3(52)\le11/48$.                                                                                                                                                                                | C                               | new as far as we can tell                   | Tab. 1               |
-| 4   | Exact $\beta_4(D)$ for $1\le D\le21$; $11/27\le\beta_4(22)\le7/16$; Roth escapes at $D=11,12,13$.                                                                                                                                                    | C                               | new beyond $D=8$ as far as we can tell      | Tab. 2               |
-| 5   | Sandwich $\max_n r_3(n)/(n+D)\le\beta_3(D)\le\min_{m\le2D+1}r_3(m)/m$.                                                                                                                                                                               | P                               | elementary; likely folklore                 | Thm 5.3              |
-| 6   | Finite certificate $r_3(n)\le\lfloor(pn+M_D)/q\rfloor$, exact for 29 values $n\le44$.                                                                                                                                                                | P + C                           | new as a bookkeeping device                 | Thm 5.4              |
-| 7   | $\beta_3(D)=D^{-o(1)}$: no power law fits asymptotically.                                                                                                                                                                                            | P                               | probably folklore                           | Thm 5.5              |
-| 8   | $r_3(N)/r_m(N)\to0$ for $m\ge65$ (Raghavan), $m\ge513$ (Bloom–Sisask), $m\ge4097$ (Kelley–Meka); hence $\liminf r_j/r_{j+1}=0$ for some $3\le j\le64$.                                                                                               | P (conditional on cited bounds) | unclear; probably folklore                  | Prop. 5.8            |
-| 9   | First-round Sherali–Adams optimum on interval 3-APs is exactly $4N/7$ for $N\ge11$.                                                                                                                                                                  | C + K (lower bound)             | new as far as we can tell                   | Thm 5.10             |
-| 10  | First PSD lift equals the LP for $N\le14$ and is strictly smaller for every $N\ge15$.                                                                                                                                                                | C                               | new as far as we can tell                   | Thm 5.11             |
-| 11  | Pure linear second-round SA: $U(N)<N/2$ for every $N\ge17$, threshold exactly 17; $\lim U(N)/N\le118697327/250000000<0.47478931$.                                                                                                                    | C + P                           | new as far as we can tell (relaxation only) | Thm 5.13             |
-| 12  | Order-two Lasserre value $L_2(17)<17/2$ (certificate); numerically $L_2(n)=r_3(n)$ for $9\le n\le17$.                                                                                                                                                | C (17, 19, 23) + N              | unclear                                     | Prop. 5.14           |
-| 13  | Rounding Behrend’s dimension costs exactly $\ln2\,\delta^2/(d^*+\delta)\le\ln2/(4(d^*-1/2))\sim0.1020/\sqrt{\ln N}$; the “integer-dimension ripple” is false.                                                                                        | P + N                           | new as a refutation                         | Prop. 5.15           |
-| 14  | $s_3(N)=\Theta(\sqrt N)$ (Csajbók–Nagy), Lean-formalized; $\sqrt N\le s_4(N)$ and $s_4(5^t)\le3^t$.                                                                                                                                                  | K                               | first known; second unclear                 | Thm 5.17             |
-| 15  | Two Lean libraries’ AP-free predicates agree for $k\ge2$ and differ at $k\in\{0,1\}$; the unconstrained “exists $f$” statement is tautological.                                                                                                      | K                               | formal bridge new; math trivial             | Thm 5.18, Prop. 5.19 |
-| 16  | Top-coefficient log-concavity of the 3-AP independence polynomial fails for $N\in\{58,59,63,64,65,74\}$ among $N\le84$ and $N=86$; row data for $N\le70$ were already in OEIS A334187.                                                               | C (three counters)              | data $\le70$ known; $71$–$86$ new           | Tab. 6, E16          |
-| 17  | Maximum 4-AP-free (right progressions) set in the Heisenberg group $H_4$ is 32 of 64, against 36 for $(\mathbb Z/4)^3$, 28 for $(\mathbb Z/8)^2$ and 32 for $\mathbb Z_2^2\times\mathbb Z_{16}$ and $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$. | C                               | unclear                                     | Prop. 5.21, Tab. 7   |
-| 18  | Maker–Breaker 3-AP game on $[N]$: Maker first wins iff $N\ge5$; Maker second iff $N\ge10$.                                                                                                                                                           | C (two solvers)                 | unclear (folklore-level)                    | Prop. 5.22, Tab. 8   |
+| \#  | Claim                                                                                                                                                                                                                                                | Tag                                                          | Novelty (§7)                                      | Where                |
+|-----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------|---------------------------------------------------|----------------------|
+| 1   | Erdős \#142 is open; no asymptotic formula and no order of magnitude is known for any $k\ge3$.                                                                                                                                                       | R                                                            | —                                                 | §2                   |
+| 2   | $\beta_3(D)=8/27$ for $19\le D\le26$; drop from $6/19$ at $D=19$.                                                                                                                                                                                    | C                                                            | new as far as we can tell                         | Thm 5.6, Tab. 1      |
+| 3   | Exact $\beta_3(D)$ for $27\le D\le51$; $14/65\le\beta_3(52)\le11/48$.                                                                                                                                                                                | C                                                            | new as far as we can tell                         | Tab. 1               |
+| 4   | Exact $\beta_4(D)$ for $1\le D\le21$; $11/27\le\beta_4(22)\le7/16$; Roth escapes at $D=11,12,13$.                                                                                                                                                    | C                                                            | new beyond $D=8$ as far as we can tell            | Tab. 2               |
+| 5   | Sandwich $\max_n r_3(n)/(n+D)\le\beta_3(D)\le\min_{m\le2D+1}r_3(m)/m$.                                                                                                                                                                               | P                                                            | elementary; likely folklore                       | Thm 5.3              |
+| 6   | Finite certificate $r_3(n)\le\lfloor(pn+M_D)/q\rfloor$, exact for 29 values $n\le44$.                                                                                                                                                                | P + C                                                        | new as a bookkeeping device                       | Thm 5.4              |
+| 7   | $\beta_3(D)=D^{-o(1)}$: no power law fits asymptotically.                                                                                                                                                                                            | P                                                            | probably folklore                                 | Thm 5.5              |
+| 8   | $r_3(N)/r_m(N)\to0$ for $m\ge65$ (Raghavan), $m\ge513$ (Bloom–Sisask), $m\ge4097$ (Kelley–Meka); hence $\liminf r_j/r_{j+1}=0$ for some $3\le j\le64$.                                                                                               | P (conditional on cited bounds)                              | unclear; probably folklore                        | Prop. 5.8            |
+| 9   | First-round Sherali–Adams optimum on interval 3-APs is exactly $4N/7$ for $N\ge11$.                                                                                                                                                                  | C + K (lower bound)                                          | new as far as we can tell                         | Thm 5.10             |
+| 10  | First PSD lift equals the LP for $N\le14$ and is strictly smaller for every $N\ge15$.                                                                                                                                                                | C                                                            | new as far as we can tell                         | Thm 5.11             |
+| 11  | Pure linear second-round SA: $U(N)<N/2$ for every $N\ge17$, threshold exactly 17; $\lim U(N)/N\le118697327/250000000<0.47478931$.                                                                                                                    | C + P                                                        | new as far as we can tell (relaxation only)       | Thm 5.13             |
+| 12  | Order-two Lasserre value $L_2(17)<17/2$ (certificate); numerically $L_2(n)=r_3(n)$ for $9\le n\le17$.                                                                                                                                                | C (17, 19, 23) + N                                           | unclear                                           | Prop. 5.14           |
+| 13  | Rounding Behrend’s dimension costs exactly $\ln2\,\delta^2/(d^*+\delta)\le\ln2/(4(d^*-1/2))\sim0.1020/\sqrt{\ln N}$; the “integer-dimension ripple” is false.                                                                                        | P + N                                                        | new as a refutation                               | Prop. 5.15           |
+| 14  | $s_3(N)=\Theta(\sqrt N)$ (Csajbók–Nagy), Lean-formalized; $\sqrt N\le s_4(N)$ and $s_4(5^t)\le3^t$.                                                                                                                                                  | K                                                            | first known; second unclear                       | Thm 5.17             |
+| 15  | Two Lean libraries’ AP-free predicates agree for $k\ge2$ and differ at $k\in\{0,1\}$; the unconstrained “exists $f$” statement is tautological.                                                                                                      | K                                                            | formal bridge new; math trivial                   | Thm 5.18, Prop. 5.19 |
+| 16  | Top-coefficient log-concavity of the 3-AP independence polynomial fails for $N\in\{58,59,63,64,65,74\}$ and holds for every other $N\le92$; row data for $N\le70$ were already in OEIS A334187.                                                      | C (two independent counters for $N\le86$; one for $87$–$92$) | data $\le70$ known; $71$–$92$ priority unverified | Tab. 6, E16          |
+| 17  | Maximum 4-AP-free (right progressions) set in the Heisenberg group $H_4$ is 32 of 64, against 36 for $(\mathbb Z/4)^3$, 28 for $(\mathbb Z/8)^2$ and 32 for $\mathbb Z_2^2\times\mathbb Z_{16}$ and $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$. | C                                                            | unclear                                           | Prop. 5.21, Tab. 7   |
+| 18  | Maker–Breaker 3-AP game on $[N]$: Maker first wins iff $N\ge5$; Maker second iff $N\ge10$.                                                                                                                                                           | C (two solvers)                                              | unclear (folklore-level)                          | Prop. 5.22, Tab. 8   |
 
 # 1 Introduction
 
@@ -699,21 +706,23 @@ $^{a}$ Lemma 5.12’s restriction argument applies to $L_2$ (principal
 submatrices of a PSD matrix are PSD), so $L_2$ is subadditive and its
 limit is at most $L_2(23)/23$.
 
-Table 5. Second-round SA certificates (exact upper bounds; all pass
+Table 5. Second-round SA certificates (exact upper bounds; “per site” is
+$U(N)/N$ rounded upward to six places, so each printed decimal is itself
+an upper bound; all pass
 `verify_sa_round2_certs.py --require-below-half`; CI runs both sets).
 
 | $N$ | $U(N)\le$          | per site | producer                       |
 |-----|--------------------|----------|--------------------------------|
 | 16  | $8000009/10^6$     | 0.500001 | Neon                           |
-| 17  | $20715833/2500000$ | 0.487431 | Neon; Grok ($2071583/250000$)  |
-| 18  | $43538257/5000000$ | 0.483758 | Neon                           |
-| 19  | $22829073/2500000$ | 0.480612 | Neon                           |
+| 17  | $20715833/2500000$ | 0.487432 | Neon; Grok ($2071583/250000$)  |
+| 18  | $43538257/5000000$ | 0.483759 | Neon                           |
+| 19  | $22829073/2500000$ | 0.480613 | Neon                           |
 | 20  | $95855759/10^7$    | 0.479279 | Grok (Astra: $1198211/125000$) |
 | 21  | $100402677/10^7$   | 0.478108 | Grok                           |
 | 22  | $13100797/1250000$ | 0.476393 | Grok                           |
 | 23  | $109452849/10^7$   | 0.475882 | Grok                           |
-| 24  | $57044927/5000000$ | 0.475374 | Grok                           |
-| 25  | $118697327/10^7$   | 0.474789 | Grok                           |
+| 24  | $57044927/5000000$ | 0.475375 | Grok                           |
+| 25  | $118697327/10^7$   | 0.474790 | Grok                           |
 
 ## 6.4 Saturation, log-concavity, groups and games
 
@@ -725,53 +734,61 @@ $s_4$ on $n\le44$.
 Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP
 independence polynomial, $r=r_3(N)$, and the ratio
 $\rho=T(N,r-1)^2/(T(N,r-2)T(N,r))$; failure of log-concavity means
-$\rho<1$. Rows $N\le70$ are in OEIS A334187 (Cariboni) and were
-recomputed by the Grok C counter for $65\le N\le70$ with exact
-agreement; rows 58–69 were also computed by two Neon C++ counters and
-58–60, 70–75 by Astra; the failing rows 58, 59, 63, 64, 65 were
-recomputed a further time in Eshkol (`results/eshkol_top_coeffs.out`,
-exact agreement); rows 76–86 are single implementation (re-run once by
-the same program for 65–86 with identical output,
-`results/c_lc_rerun_65_86.out`; $N=85$ not done) (Grok,
-`grok-dossier/tsotchke-lab/results/c_lc_*.out`).
+$\rho<1$. Rows $N\le70$ are in OEIS A334187 (Cariboni). Rows 70–86 were
+computed by two independent programs, the Grok C counter `apfree_count`
+(`grok-dossier/tsotchke-lab/results/c_lc_*.out`) and Neon’s OpenMP
+counter
+(`neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv`),
+with exact agreement on all 17 rows; rows 58–69 were also computed by
+two Neon C++ counters and 58–60, 70–75 by Astra; the failing rows 58,
+59, 63, 64, 65 were recomputed in Eshkol
+(`results/eshkol_top_coeffs.out`). Rows marked † (87–92) come from
+Neon’s counter alone. Commas group digits in every cell.
 
-| $N$ | $r$ | $T(N,r-2)$ | $T(N,r-1)$ | $T(N,r)$ | $\rho$  |          |
-|-----|-----|------------|------------|----------|---------|----------|
-| 58  | 19  | 34,226     | 187        | 2        | 0.5109  | **fail** |
-| 59  | 19  | 85,112     | 500        | 4        | 0.7343  | **fail** |
-| 60  | 19  | 200,848    | 1,535      | 6        | 1.9552  |          |
-| 61  | 19  | 479,538    | 4,600      | 14       | 3.1518  |          |
-| 62  | 19  | 1,076,266  | 13,024     | 48       | 3.2834  |          |
-| 63  | 20  | 33,485     | 162        | 2        | 0.3919  | **fail** |
-| 64  | 20  | 86,719     | 408        | 4        | 0.4799  | **fail** |
-| 65  | 20  | 205,033    | 1,096      | 8        | 0.7323  | **fail** |
-| 66  | 20  | 474,641    | 3,192      | 16       | 1.3417  |          |
-| 67  | 20  | 1,160,483  | 9,938      | 28       | 3.0395  |          |
-| 68  | 20  | 2,723,107  | 31,144     | 108      | 3.2981  |          |
-| 69  | 20  | 5,841,940  | 77,972     | 319      | 3.2623  |          |
-| 70  | 20  | 12,518,830 | 206,104    | 1046     | 3.2440  |          |
-| 71  | 21  | 499,592    | 3,122      | 4        | 4.8774  |          |
-| 72  | 21  | 1,208,154  | 9,496      | 26       | 2.8707  |          |
-| 73  | 21  | 2,943,046  | 27,077     | 82       | 3.0380  |          |
-| 74  | 22  | 79,166     | 278        | 1        | 0.9762  | **fail** |
-| 75  | 22  | 210,218    | 930        | 2        | 2.0572  |          |
-| 76  | 22  | 616,649    | 4,270      | 13       | 2.2744  |          |
-| 77  | 22  | 1,547,301  | 13,846     | 63       | 1.9667  |          |
-| 78  | 22  | 3,606,370  | 37,832     | 188      | 2.1110  |          |
-| 79  | 22  | 8,831,534  | 112,578    | 635      | 2.2599  |          |
-| 80  | 22  | 20,544,097 | 319,372    | 2148     | 2.3114  |          |
-| 81  | 22  | 43,181,667 | 737,418    | 5196     | 2.4236  |          |
-| 82  | 23  | 1,878,828  | 14,856     | 10       | 11.7467 |          |
-| 83  | 23  | 4,510,784  | 40,610     | 84       | 4.3525  |          |
-| 84  | 24  | 110,811    | 416        | 1        | 1.5617  |          |
-| 86  | 24  | 693,489    | 3,292      | 7        | 2.2325  |          |
+| $N$  | $r$ | $T(N,r-2)$ | $T(N,r-1)$ | $T(N,r)$ | $\rho$  |          |
+|------|-----|------------|------------|----------|---------|----------|
+| 58   | 19  | 34,226     | 187        | 2        | 0.5109  | **fail** |
+| 59   | 19  | 85,112     | 500        | 4        | 0.7343  | **fail** |
+| 60   | 19  | 200,848    | 1,535      | 6        | 1.9552  |          |
+| 61   | 19  | 479,538    | 4,600      | 14       | 3.1518  |          |
+| 62   | 19  | 1,076,266  | 13,024     | 48       | 3.2834  |          |
+| 63   | 20  | 33,485     | 162        | 2        | 0.3919  | **fail** |
+| 64   | 20  | 86,719     | 408        | 4        | 0.4799  | **fail** |
+| 65   | 20  | 205,033    | 1,096      | 8        | 0.7323  | **fail** |
+| 66   | 20  | 474,641    | 3,192      | 16       | 1.3417  |          |
+| 67   | 20  | 1,160,483  | 9,938      | 28       | 3.0395  |          |
+| 68   | 20  | 2,723,107  | 31,144     | 108      | 3.2981  |          |
+| 69   | 20  | 5,841,940  | 77,972     | 319      | 3.2623  |          |
+| 70   | 20  | 12,518,830 | 206,104    | 1,046    | 3.2440  |          |
+| 71   | 21  | 499,592    | 3,122      | 4        | 4.8774  |          |
+| 72   | 21  | 1,208,154  | 9,496      | 26       | 2.8707  |          |
+| 73   | 21  | 2,943,046  | 27,077     | 82       | 3.0380  |          |
+| 74   | 22  | 79,166     | 278        | 1        | 0.9762  | **fail** |
+| 75   | 22  | 210,218    | 930        | 2        | 2.0572  |          |
+| 76   | 22  | 616,649    | 4,270      | 13       | 2.2744  |          |
+| 77   | 22  | 1,547,301  | 13,846     | 63       | 1.9667  |          |
+| 78   | 22  | 3,606,370  | 37,832     | 188      | 2.1110  |          |
+| 79   | 22  | 8,831,534  | 112,578    | 635      | 2.2599  |          |
+| 80   | 22  | 20,544,097 | 319,372    | 2,148    | 2.3114  |          |
+| 81   | 22  | 43,181,667 | 737,418    | 5,196    | 2.4236  |          |
+| 82   | 23  | 1,878,828  | 14,856     | 10       | 11.7467 |          |
+| 83   | 23  | 4,510,784  | 40,610     | 84       | 4.3525  |          |
+| 84   | 24  | 110,811    | 416        | 1        | 1.5617  |          |
+| 85   | 24  | 280,417    | 1,306      | 4        | 1.5206  |          |
+| 86   | 24  | 693,489    | 3,292      | 7        | 2.2325  |          |
+| 87 † | 24  | 1,644,695  | 8,656      | 18       | 2.5309  |          |
+| 88 † | 24  | 4,130,982  | 27,106     | 58       | 3.0665  |          |
+| 89 † | 24  | 9,659,800  | 79,140     | 300      | 2.1612  |          |
+| 90 † | 24  | 22,143,581 | 218,566    | 893      | 2.4158  |          |
+| 91 † | 24  | 53,401,799 | 634,842    | 2,879    | 2.6214  |          |
+| 92 † | 25  | 1,786,292  | 9,476      | 14       | 3.5906  |          |
 
 Across all indices, not just the top, the full polynomials for $N\le70$
 (from A334187) are log-concave except at the top index for
 $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every failure lies
-just after an increase of $r_3$, but the increases at $N=71$, $82$ and
-$84$ are followed by passes, so “failure after a step” is not a rule.
-$N=83$ (no increase of $r_3$) and $N=86$ also pass.
+just after an increase of $r_3$, but the increases at $N=71$, $82$, $84$
+and $92$ are followed by passes, so “failure after a step” is not a
+rule. The plateau $r_3=24$ for $84\le N\le91$ passes throughout.
 
 Table 7. Maximum 4-AP-free subsets (four distinct right-progression
 terms) in groups of order 64 (Prop. 5.21;
@@ -920,6 +937,19 @@ E11 have residual sentences).
 | E25 | earlier drafts of this paper (Kelley–Meka)                                                                    | a guessed FOCS DOI resolved to an unrelated paper during reference checking for this edition                                                                         | correct DOI 10.1109/FOCS57990.2023.00059 (Crossref)                                                                                                                                             | caught before publication; recorded as a near miss                                                                |
 | E26 | ATLAS.md:17, FRONTIER.md:23, earlier drafts of Prop. 5.8 (this seat)                                          | Bloom–Sisask’s $1/9$ (arXiv 2309.02353) treated as refereed                                                                                                          | the note is an arXiv preprint with no journal record (authors’ pages; Crossref); the refereed frontier is Kelley–Meka $1/12$; Cor. 5.9 with refereed inputs only needs $m\ge4097$               | fixed here; handoff to atlas owners                                                                               |
 | E27 | ATLAS.md:136                                                                                                  | “5/41 … announced before the 1/9 paper … needs a primary source”                                                                                                     | the primary source is the $1/9$ note itself: its remark after Lemma 6 says a more elaborate version gives $5/41$                                                                                | handoff                                                                                                           |
+| E28 | `AGENTS.md:128`, `README.md:173`, `INDEX.md:16`, `SECURITY.md:15`, register row C13, Neon paper               | OEIS data called “CC-BY-NC 4.0”                                                                                                                                      | the OEIS End-User Licence Agreement says CC BY-SA 4.0 (oeis.org wiki, fetched 30 Nov 2026)                                                                                                      | handoff (GR199)                                                                                                   |
+| E29 | `scripts/update_wp_builder.py:31`, `white-paper/ERDOS_142_ATLAS.md` (SA hierarchy line)                       | “limiting density at most 0.480612”: $22829073/47500000=0.48061206\ldots$ rounded *down* and stated as an upper bound                                                | 0.480613 if rounded; superseded by $0.47478931$                                                                                                                                                 | handoff (GR199)                                                                                                   |
+| E30 | `repo.yaml`, written from `scripts/audit_build_standard.py`                                                   | A02 “no badge ribbon”, A21 “no ADR directory”; B02 n/a                                                                                                               | both exist; B02 has pins and, since v0.3.7, a hash lockfile                                                                                                                                     | handoff (GR195)                                                                                                   |
+| E31 | `scripts/redact_akia_literal.py`                                                                              | redaction script: its old and new strings are identical and its root is `scripts/`                                                                                   | a no-op; the tree was already clean (A24 passes)                                                                                                                                                | handoff (GR194)                                                                                                   |
+| E32 | register row WAVE7                                                                                            | tail run said to cover $N=70..90$                                                                                                                                    | committed output covers $70..92$                                                                                                                                                                | handoff (OI30)                                                                                                    |
+
+## 8.4 Errata to edition 2.0 of this paper
+
+| id  | where                                        | error                                                                                                                              | correction in 2.1                                                                                                   |
+|-----|----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
+| P-1 | claims ledger row 16                         | tagged “C (three counters)” and “71–86 new”, although rows 76–86 then had one implementation and no priority search beyond A334187 | two independent counters for 70–86 (Grok C, Neon OpenMP; 17 of 17 rows agree), one for 87–92; “priority unverified” |
+| P-2 | Table 5, per-site column, $N=17,18,19,24,25$ | decimals of upper bounds rounded to nearest, so five printed values were slightly *below* the certified bound (same class as E24)  | rounded upward; caption states the rule                                                                             |
+| P-3 | §9, box jobs                                 | $N=85$ reported as not done                                                                                                        | done; passes (Table 6)                                                                                              |
 
 E25 is recorded because the playbook’s red-team table lists hallucinated
 references as an error class; the only defence was mechanical resolution
@@ -928,10 +958,11 @@ of every identifier (References).
 # 9 Reproducibility
 
 **Repository.** `github.com/0thernes/erdos-142-atlas`, branch `main`.
-This edition is tagged `v0.3.6`. The previous attested release (Astra,
-`RELEASE_AUDIT.md`, source commit `d671df9`) is tagged `v0.3.5`.
-`MANIFEST.sha256` and `MANIFEST.json` (`scripts/make_manifest.py`, which
-hashes the `HEAD` tree) give a digest for every tracked file.
+This edition (2.1) is tagged `v0.3.7`; edition 2.0 is tagged `v0.3.6`.
+The previous attested release (Astra, `RELEASE_AUDIT.md`, source commit
+`d671df9`) is tagged `v0.3.5`. `MANIFEST.sha256` and `MANIFEST.json`
+(`scripts/make_manifest.py`, which hashes the `HEAD` tree) give a digest
+for every tracked file.
 
 **One command.** `just reproduce` runs the recipes
 `tables standard lab test verify halves crosscheck pack manifest`.
@@ -969,7 +1000,9 @@ pinned formal-conjectures commit `72c0a46`.
 | finite $r_k$ proofs                    | `just verify` (Codex `finite_range.py verify`, `constraint_cores.py verify`)                                                             | pass                                                                        |
 | 312 SAT proofs                         | Astra’s replay (CHANGELOG, Unreleased; `docs/research/SCIENTIFIC_REVIEW.md:67`)                                                          | 312 hashes match; `drat-trim` accepts                                       |
 | Lean (Mathlib files)                   | `grok-dossier/lean-ci/run_all.sh`                                                                                                        | 8 files compile; `TamperMustFail.lean` fails (`results_box_2026-11-30.txt`) |
-| LC rows                                | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` (calls `apfree_count`)                                                                         | `results/c_lc_*.out`                                                        |
+| LC rows (Grok)                         | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` (calls `apfree_count`)                                                                         | `results/c_lc_*.out`                                                        |
+| LC rows (Neon, independent)            | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` (OpenMP; self-check against A334187 rows 58–63)                          | `results/tail_logconcavity_70_92_omp.csv`                                   |
+| open issues and errata                 | `python grok-dossier/tools/make_open_issues.py --check`                                                                                  | no stale file                                                               |
 
 **What the repository alone cannot reproduce.** (i) The Eshkol and
 Moonlab runs need the Tsotchke toolchains
@@ -982,13 +1015,17 @@ verified checker) has **not** been run, so SAT acceptance rests on
 the Mathlib-dependent drafts are not discharged
 (`grok-dossier/lean-ci/README.md`).
 
-**Box jobs at writing time (30 Nov 2026, about 10:50 PST).** The $N=26$
-second-round SA certificate (started 09:30 PST) was still running and is
-not used. The top-coefficient counts for $N=83$ and $N=86$ finished
-during the release (both pass; Table 6). $N=85$ and $N=88$ were still
-running (3000 s time-outs) and are not used. A completed job will be
-recorded in `grok-dossier/tsotchke-lab/results/` and in the changelog.
-It will not be added to Table 5 or 6 without notice.
+**Box jobs at writing time (edition 2.1, 30 Nov 2026, about 16:00
+PST).** Grok’s $N=26$ second-round SA run (started about 13:17 PST) was
+still running and is not used. Another seat committed a separate $N=26$
+certificate (`lab/atlas_review_20261130/sa_N26.json`, upper bound
+$12353687/10^6$, i.e. $U(26)/26\le0.4751418$); it does not improve the
+$N=25$ limit bound and is not re-verified here. The $N=85$ count
+finished (passes; Table 6). Grok’s $N=87$ and $N=88$ counts were still
+running; Table 6’s rows 87–92 come from Neon’s counter. Completed jobs
+are recorded in `grok-dossier/tsotchke-lab/results/`,
+`grok-dossier/OPEN_ISSUES_REGISTER.md` (OI17, OI29) and the changelog,
+never silently.
 
 # 10 Cross-seat attribution
 
@@ -1039,7 +1076,7 @@ has an identifier so that later editions can mark it closed.
 | Q6  | $\lim U(N)/N$ for second-round SA                                                                                                  | $\le118697327/250000000$; no positive lower bound beyond the trivial one is proved                                                                                                      | Thm 5.13                             |
 | Q7  | Does any fixed level of SA or Lasserre give $o(N)$ on $H_3(N)$?                                                                    | unknown; a “no” would be an integrality-gap theorem and would explain why relaxations cannot reach \#142                                                                                | §5                                   |
 | Q8  | $L_2(n)$ for $n\ge18$; a rational certificate for $L_2(17)=8$                                                                      | numerical equality $9\le n\le17$; memory limit at 18                                                                                                                                    | Prop. 5.14                           |
-| Q9  | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 among $N\le84$ and $N=86$                                                                                                                            | Table 6                              |
+| Q9  | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 and none elsewhere among $N\le92$                                                                                                                    | Table 6                              |
 | Q10 | $\lim s_3(N)/\sqrt N$, if it exists; the order of $s_4(N)$                                                                         | $\Theta(\sqrt N)$ for $k=3$; base-5 sandwich for $k=4$                                                                                                                                  | Thm 5.17                             |
 | Q11 | $r_3(N)/r_4(N)\to0$?                                                                                                               | believed; would need a lower bound for $r_4$ beating the best upper bound for $r_3$; Cor. 5.9 gives only some $j\le64$                                                                  | Prop. 5.8                            |
 | Q12 | $r_3(212)\in\{43,44\}$                                                                                                             | Ergezer’s hard pocket                                                                                                                                                                   | (Ergezer 2026)                       |
@@ -1102,9 +1139,9 @@ has an identifier so that later editions can mark it closed.
   work.
 - **K4. Social sources.** The Bloom post is an X post. It is cited only
   for a public remark, not as mathematics.
-- **K5. Single implementations.** LC rows 76–84, the abelian controls
-  except $(\mathbb Z/8)^2$, and the $D=18$ value from the lab pipeline
-  each come from one implementation.
+- **K5. Single implementations.** LC rows 87–92 (Neon only), the abelian
+  controls except $(\mathbb Z/8)^2$, and the $D=18$ value from the lab
+  pipeline each come from one implementation.
 - **K6. Shared-repository hazards.** Seats edit shared generated files,
   and an edit to a seat table without regeneration breaks CI (E17).
   Overwrites are prevented only by protocol.
@@ -1215,9 +1252,11 @@ mathematics, and this statement does not claim he did.
 entity.
 
 **Data and code availability.** Everything is in
-`github.com/0thernes/erdos-142-atlas` at tag `v0.3.6` under the MIT
-licence (`LICENSE`). Third-party data and code keep their licences
-(`THIRD_PARTY_NOTICES.md`). OEIS data are CC BY-SA 4.0.
+`github.com/0thernes/erdos-142-atlas` at tag `v0.3.7` under the MIT
+licence (`LICENSE`; the README also names CC BY 4.0 for text, a
+disagreement left to the maintainer, OI25). Third-party data and code
+keep their licences (`THIRD_PARTY_NOTICES.md`). OEIS data are CC BY-SA
+4.0.
 
 **Prompts and logs.** The seats’ working logs are in `seats/`,
 `opus-dossier/cross_model_audit/logs/`,
@@ -1231,9 +1270,27 @@ Where it says “new”, it means one of the four classes of §7.
 **How to cite.** Use `CITATION.cff`. To cite a specific claim, give the
 register identifier (e.g. GR171) and the tag.
 
-**Corrections.** Report an error by opening an issue. Errata are kept in
-§8 of each edition and in the register (`type = error`), and are never
-deleted.
+**Corrections.** Report an error by opening an issue (the repository has
+a `question` issue form for this). Errata are kept in §8 of each
+edition, in `docs/ERRATA.md` (versioned, generated) and in the register
+(`class = error`), and are never deleted. Every open item, with its
+owner and next step, is in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
+
+**Figure and table conventions.** Every table has a numbered caption
+that states its source files and how many independent implementations
+stand behind each row. Exact values are printed as fractions or
+integers; decimals are rounded to the stated number of places and, for
+upper bounds, rounded upward (E24). Large integers carry thousands
+separators. A row computed by only one implementation is marked. The
+paper has no figures: every quantity it reports is a finite exact value
+or a certified bound, and is printed in a table that can be checked line
+by line against the cited file.
+
+**References style.** Author–date (Chicago, via pandoc citeproc). Every
+entry was resolved mechanically (DOI through Crossref, arXiv identifier
+through its abstract page) on 30 November 2026; preprints are labelled
+as such in the text and are never described as refereed (E26). OEIS
+sequences and register rows are cited inline by identifier.
 
 # References
 
@@ -1433,3 +1490,81 @@ Arithmetic Progression.” *Acta Arithmetica* 27: 199–245.
 </div>
 
 </div>
+
+# Appendix A. Reproducibility checklist
+
+Each artifact behind a table, with its SHA-256 digest at the build of
+this edition. Check with `sha256sum <path>` from the repository root at
+tag `v0.3.7`; the repository-wide list is `MANIFEST.sha256`.
+
+**Table 5 (Grok certificates).**
+
+- `grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N17.json`  
+  `013f4ab5f57e82a12f470085f78fd52d0fee7e3c3374b547cc55a55321425c56`
+- `grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N20.json`  
+  `caddcef46bf89d1a64f236f926764d6d3af5c64b91439b5fdd4ebb83c5f4e99d`
+- `grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N21.json`  
+  `9a305ed5dbff536c53a38e21fa5f89e5aa52ed67c2a675f0886e1141c7b591eb`
+- `grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N22.json`  
+  `256c2e99c5a54545e64b2d8a6bf63afc1cdaac9dbdd7a45c34256670d774e623`
+- `grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N23.json`  
+  `ac9415ad8090ea76145d9ec59e32071b24a856ed93ec8fb8ac282e606cc96693`
+- `grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N24.json`  
+  `1b4525deaa7156c32aa624ae43b53ecdc9f290d19fb067c9d20881a8d809e6c7`
+- `grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N25.json`  
+  `b8796ad8e0029c1bc2b2d5d5275f8e0b90f817a96efd202d1ce01e80fe2cf2b7`
+
+**Table 5 verifier.**
+
+- `neon4-dossier/lab/verify_sa_round2_certs.py`  
+  `b1276f341a5bddf32dcbcefc569acdf0116148de06498a94026b3ade77be7f2a`
+
+**Tables 1-2 (beta ladders).**
+
+- `grok-dossier/beta_ladder/ladder.json`  
+  `b51f740d10218a8cd5d734bc49dae55e7b457021ed861ca2bc8c188359f4697a`
+- `grok-dossier/beta_ladder/k_ladder.json`  
+  `26b37ccb54df04c54227842073ab17fae8f73880e7065eea08f28fccb88ce3fb`
+
+**Table 6 (top coefficients).**
+
+- `grok-dossier/white-paper-build/lc_table.json`  
+  `496d1f41f1f7de09a6a2b0f9994cb40209941912c3af24f5baa48174b0876c28`
+- `grok-dossier/tsotchke-lab/results/c_lc_a.out`  
+  `ad5e600f3dfecec5a63e23425a852200d03153221413328d3b25d5cfafaa922b`
+- `grok-dossier/tsotchke-lab/results/c_lc_b.out`  
+  `24dbb02bf9ff92e90c6ba72e4ff06a8bd415cf00645d8b93e112c0cf92e7fc67`
+- `grok-dossier/tsotchke-lab/results/c_lc_rerun_65_86.out`  
+  `451514cc24d2cb27eb5ac2e4c2a2a095c98cb6034647ff0fb587ae5e7b66f270`
+- `neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv`  
+  `6dfff11721b86db4a622d99745108f145b3f06b9820fd31b9c6b38348c628244`
+
+**References.**
+
+- `grok-dossier/white-paper-build/refs_verified.json`  
+  `4f65f568e983af3e294904296b472b4b08a5359e10f2b3aae226c8fd08f23198`
+- `grok-dossier/white-paper-build/src/refs.bib`  
+  `fed05e395814fb5baa881428cb57666aee25747d6ab0c711c7f517aac4aa5c65`
+
+**Open issues and errata inputs.**
+
+- `grok-dossier/open_issues_sweep.tsv`  
+  `cc65a3ee87802112820ab338021a45a2cf3f956fbef023522237cab2ff4da69a`
+- `grok-dossier/errata_status.tsv`  
+  `397ebf83d7416d24455ec1e86373c84b58fd6e5292d18842f1ec880c89388f80`
+- `grok-dossier/alex_only.tsv`  
+  `af6047d9adfb7195e26228278d2712d494ebac25a249b72265754a2217976bc1`
+
+The same digests appear in `MANIFEST.sha256`.
+
+**Build environment of this edition.** pandoc 3.1.11.1; XeTeX
+3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian); Python 3.13.5. The
+build is `grok-dossier/white-paper-build/build.sh` (pandoc + citeproc to
+Markdown and to PDF through XeLaTeX with TeX Gyre Pagella).
+
+**Steps a reader can take without trusting any seat.** (1) Re-run each
+verifier in the §9 table and compare with the expected output. (2)
+Recompute two or three Table 6 rows with any independent counter (they
+take seconds to minutes for $N\le86$). (3) Resolve every reference
+identifier again. (4) Read `grok-dossier/OPEN_ISSUES_REGISTER.md` for
+every known residual error before relying on a number.

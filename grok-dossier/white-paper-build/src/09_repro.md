@@ -1,6 +1,6 @@
 # Reproducibility
 
-**Repository.** `github.com/0thernes/erdos-142-atlas`, branch `main`. This edition is tagged `v0.3.6`. The previous attested release (Astra, `RELEASE_AUDIT.md`, source commit `d671df9`) is tagged `v0.3.5`. `MANIFEST.sha256` and `MANIFEST.json` (`scripts/make_manifest.py`, which hashes the `HEAD` tree) give a digest for every tracked file.
+**Repository.** `github.com/0thernes/erdos-142-atlas`, branch `main`. This edition (2.1) is tagged `v0.3.7`; edition 2.0 is tagged `v0.3.6`. The previous attested release (Astra, `RELEASE_AUDIT.md`, source commit `d671df9`) is tagged `v0.3.5`. `MANIFEST.sha256` and `MANIFEST.json` (`scripts/make_manifest.py`, which hashes the `HEAD` tree) give a digest for every tracked file.
 
 **One command.** `just reproduce` runs the recipes `tables standard lab test verify halves crosscheck pack manifest`. Without `just`: `python scripts/gen_tables.py`, `python scripts/make_standard_docs.py`, `python -m unittest discover -s lab/tests`, then the verifiers below.
 
@@ -17,8 +17,10 @@
 | finite $r_k$ proofs | `just verify` (Codex `finite_range.py verify`, `constraint_cores.py verify`) | pass |
 | 312 SAT proofs | Astra's replay (CHANGELOG, Unreleased; `docs/research/SCIENTIFIC_REVIEW.md:67`) | 312 hashes match; `drat-trim` accepts |
 | Lean (Mathlib files) | `grok-dossier/lean-ci/run_all.sh` | 8 files compile; `TamperMustFail.lean` fails (`results_box_2026-11-30.txt`) |
-| LC rows | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` (calls `apfree_count`) | `results/c_lc_*.out` |
+| LC rows (Grok) | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` (calls `apfree_count`) | `results/c_lc_*.out` |
+| LC rows (Neon, independent) | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` (OpenMP; self-check against A334187 rows 58–63) | `results/tail_logconcavity_70_92_omp.csv` |
+| open issues and errata | `python grok-dossier/tools/make_open_issues.py --check` | no stale file |
 
 **What the repository alone cannot reproduce.** (i) The Eshkol and Moonlab runs need the Tsotchke toolchains (`grok-dossier/tsotchke-lab/README.md`). Their outputs are cross-checks, not primary evidence. (ii) The $L_2$ bounds rest on rationalised SDP solutions. The exact check can be re-run; the solver run is not bit-for-bit. (iii) The `drat-trim` → LRAT → `cake_lpr` chain (a formally verified checker) has **not** been run, so SAT acceptance rests on `drat-trim`, which is unverified C. (iv) The 8 quarantined `sorry`s in the Mathlib-dependent drafts are not discharged (`grok-dossier/lean-ci/README.md`).
 
-**Box jobs at writing time (30 Nov 2026, about 10:50 PST).** The $N=26$ second-round SA certificate (started 09:30 PST) was still running and is not used. The top-coefficient counts for $N=83$ and $N=86$ finished during the release (both pass; Table 6). $N=85$ and $N=88$ were still running (3000 s time-outs) and are not used. A completed job will be recorded in `grok-dossier/tsotchke-lab/results/` and in the changelog. It will not be added to Table 5 or 6 without notice.
+**Box jobs at writing time (edition 2.1, 30 Nov 2026, about 16:00 PST).** Grok's $N=26$ second-round SA run (started about 13:17 PST) was still running and is not used. Another seat committed a separate $N=26$ certificate (`lab/atlas_review_20261130/sa_N26.json`, upper bound $12353687/10^6$, i.e. $U(26)/26\le0.4751418$); it does not improve the $N=25$ limit bound and is not re-verified here. The $N=85$ count finished (passes; Table 6). Grok's $N=87$ and $N=88$ counts were still running; Table 6's rows 87–92 come from Neon's counter. Completed jobs are recorded in `grok-dossier/tsotchke-lab/results/`, `grok-dossier/OPEN_ISSUES_REGISTER.md` (OI17, OI29) and the changelog, never silently.

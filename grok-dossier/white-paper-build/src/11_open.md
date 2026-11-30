@@ -14,7 +14,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 | Q6 | $\lim U(N)/N$ for second-round SA | $\le118697327/250000000$; no positive lower bound beyond the trivial one is proved | Thm 5.13 |
 | Q7 | Does any fixed level of SA or Lasserre give $o(N)$ on $H_3(N)$? | unknown; a "no" would be an integrality-gap theorem and would explain why relaxations cannot reach #142 | §5 |
 | Q8 | $L_2(n)$ for $n\ge18$; a rational certificate for $L_2(17)=8$ | numerical equality $9\le n\le17$; memory limit at 18 | Prop. 5.14 |
-| Q9 | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 among $N\le84$ and $N=86$ | Table 6 |
+| Q9 | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 and none elsewhere among $N\le92$ | Table 6 |
 | Q10 | $\lim s_3(N)/\sqrt N$, if it exists; the order of $s_4(N)$ | $\Theta(\sqrt N)$ for $k=3$; base-5 sandwich for $k=4$ | Thm 5.17 |
 | Q11 | $r_3(N)/r_4(N)\to0$? | believed; would need a lower bound for $r_4$ beating the best upper bound for $r_3$; Cor. 5.9 gives only some $j\le64$ | Prop. 5.8 |
 | Q12 | $r_3(212)\in\{43,44\}$ | Ergezer's hard pocket | [@ergezer2026] |
@@ -44,7 +44,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 * **K2. False novelty.** Six priority claims were wrong before this edition (E01–E05, E16). Each time a public table already held the data. The base rate says some "new as far as we can tell" items in §7 are known. MathSciNet and zbMATH were not searched.
 * **K3. Unrefereed inputs.** Raghavan's $1/6$ exponent, Bloom–Sisask's $1/9$ and Ergezer's $r_3(212)$ are preprints. Cor. 5.9's $m\ge65$ and $m\ge513$ depend on the first two; only $m\ge4097$ rests on refereed work.
 * **K4. Social sources.** The Bloom post is an X post. It is cited only for a public remark, not as mathematics.
-* **K5. Single implementations.** LC rows 76–84, the abelian controls except $(\mathbb Z/8)^2$, and the $D=18$ value from the lab pipeline each come from one implementation.
+* **K5. Single implementations.** LC rows 87–92 (Neon only), the abelian controls except $(\mathbb Z/8)^2$, and the $D=18$ value from the lab pipeline each come from one implementation.
 * **K6. Shared-repository hazards.** Seats edit shared generated files, and an edit to a seat table without regeneration breaks CI (E17). Overwrites are prevented only by protocol.
 * **K7. Timestamp drift.** Commits are in US Pacific time; one changelog heading reads "2026-12-01 (Manila)". Ordering by date across seats is unreliable, so ordering uses commit hashes.
 

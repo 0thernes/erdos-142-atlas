@@ -26,3 +26,8 @@ E24	0.3.6	partly fixed	Grok; Astra lane	fixed in Grok files; Astra exports still
 E25	0.3.6	fixed	Grok	guessed Kelley-Meka DOI caught before publication; Crossref DOI used	b959f32
 E26	0.3.6	open	Atlas owners	ATLAS.md:17 and FRONTIER.md:23 treat Bloom-Sisask 1/9 as refereed (OI08)	b959f32
 E27	0.3.6	open	Atlas owners	ATLAS.md:136 5/41 source is the 1/9 note's remark after Lemma 6 (OI08)	b959f32
+E28	0.3.7	open	Atlas owners; Neon lane	OEIS data called CC-BY-NC 4.0; the OEIS licence is CC BY-SA 4.0 (OI31, GR199)	9ca97a0
+E29	0.3.7	open	Astra lane	'limiting density at most 0.480612' rounds 0.48061206... down (OI32, GR199)	9ca97a0
+E30	0.3.7	open	Owner of scripts/audit_build_standard.py	repo.yaml A02/A21 'missing' although present; B02 n/a despite pins (OI02, GR195)	9ca97a0
+E31	0.3.7	open	Owner of scripts/redact_akia_literal.py	redaction script is a no-op (OLD equals NEW; ROOT is scripts/) (OI28, GR194)	9ca97a0
+E32	0.3.7	open	Neon lane	WAVE7 row says 70..90; committed output covers 70..92 (OI30)	9ca97a0

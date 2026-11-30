@@ -15,7 +15,7 @@
 
 **Competing interests.** None. No funding, no employer, no commercial entity.
 
-**Data and code availability.** Everything is in `github.com/0thernes/erdos-142-atlas` at tag `v0.3.6` under the MIT licence (`LICENSE`). Third-party data and code keep their licences (`THIRD_PARTY_NOTICES.md`). OEIS data are CC BY-SA 4.0.
+**Data and code availability.** Everything is in `github.com/0thernes/erdos-142-atlas` at tag `v0.3.7` under the MIT licence (`LICENSE`; the README also names CC BY 4.0 for text, a disagreement left to the maintainer, OI25). Third-party data and code keep their licences (`THIRD_PARTY_NOTICES.md`). OEIS data are CC BY-SA 4.0.
 
 **Prompts and logs.** The seats' working logs are in `seats/`, `opus-dossier/cross_model_audit/logs/`, `grok-dossier/tsotchke-lab/results/` and the commit history. No archival DOI or Software Heritage identifier has been minted yet (open item; see `docs/GROK_COMPLIANCE_REPORT.md`).
 
@@ -23,4 +23,8 @@
 
 **How to cite.** Use `CITATION.cff`. To cite a specific claim, give the register identifier (e.g. GR171) and the tag.
 
-**Corrections.** Report an error by opening an issue. Errata are kept in §8 of each edition and in the register (`type = error`), and are never deleted.
+**Corrections.** Report an error by opening an issue (the repository has a `question` issue form for this). Errata are kept in §8 of each edition, in `docs/ERRATA.md` (versioned, generated) and in the register (`class = error`), and are never deleted. Every open item, with its owner and next step, is in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
+
+**Figure and table conventions.** Every table has a numbered caption that states its source files and how many independent implementations stand behind each row. Exact values are printed as fractions or integers; decimals are rounded to the stated number of places and, for upper bounds, rounded upward (E24). Large integers carry thousands separators. A row computed by only one implementation is marked. The paper has no figures: every quantity it reports is a finite exact value or a certified bound, and is printed in a table that can be checked line by line against the cited file.
+
+**References style.** Author–date (Chicago, via pandoc citeproc). Every entry was resolved mechanically (DOI through Crossref, arXiv identifier through its abstract page) on 30 November 2026; preprints are labelled as such in the text and are never described as refereed (E26). OEIS sequences and register rows are cited inline by identifier.

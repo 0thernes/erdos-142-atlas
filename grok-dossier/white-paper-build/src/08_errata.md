@@ -55,5 +55,18 @@ Net: 11 of 15 fixed, 4 partly fixed, none wholly open (E07, E08, E10, E11 have r
 | E25 | earlier drafts of this paper (Kelley–Meka) | a guessed FOCS DOI resolved to an unrelated paper during reference checking for this edition | correct DOI 10.1109/FOCS57990.2023.00059 (Crossref) | caught before publication; recorded as a near miss |
 | E26 | ATLAS.md:17, FRONTIER.md:23, earlier drafts of Prop. 5.8 (this seat) | Bloom–Sisask's $1/9$ (arXiv 2309.02353) treated as refereed | the note is an arXiv preprint with no journal record (authors' pages; Crossref); the refereed frontier is Kelley–Meka $1/12$; Cor. 5.9 with refereed inputs only needs $m\ge4097$ | fixed here; handoff to atlas owners |
 | E27 | ATLAS.md:136 | "5/41 … announced before the 1/9 paper … needs a primary source" | the primary source is the $1/9$ note itself: its remark after Lemma 6 says a more elaborate version gives $5/41$ | handoff |
+| E28 | `AGENTS.md:128`, `README.md:173`, `INDEX.md:16`, `SECURITY.md:15`, register row C13, Neon paper | OEIS data called "CC-BY-NC 4.0" | the OEIS End-User Licence Agreement says CC BY-SA 4.0 (oeis.org wiki, fetched 30 Nov 2026) | handoff (GR199) |
+| E29 | `scripts/update_wp_builder.py:31`, `white-paper/ERDOS_142_ATLAS.md` (SA hierarchy line) | "limiting density at most 0.480612": $22829073/47500000=0.48061206\ldots$ rounded *down* and stated as an upper bound | 0.480613 if rounded; superseded by $0.47478931$ | handoff (GR199) |
+| E30 | `repo.yaml`, written from `scripts/audit_build_standard.py` | A02 "no badge ribbon", A21 "no ADR directory"; B02 n/a | both exist; B02 has pins and, since v0.3.7, a hash lockfile | handoff (GR195) |
+| E31 | `scripts/redact_akia_literal.py` | redaction script: its old and new strings are identical and its root is `scripts/` | a no-op; the tree was already clean (A24 passes) | handoff (GR194) |
+| E32 | register row WAVE7 | tail run said to cover $N=70..90$ | committed output covers $70..92$ | handoff (OI30) |
+
+## Errata to edition 2.0 of this paper
+
+| id | where | error | correction in 2.1 |
+|---|---|---|---|
+| P-1 | claims ledger row 16 | tagged "C (three counters)" and "71–86 new", although rows 76–86 then had one implementation and no priority search beyond A334187 | two independent counters for 70–86 (Grok C, Neon OpenMP; 17 of 17 rows agree), one for 87–92; "priority unverified" |
+| P-2 | Table 5, per-site column, $N=17,18,19,24,25$ | decimals of upper bounds rounded to nearest, so five printed values were slightly *below* the certified bound (same class as E24) | rounded upward; caption states the rule |
+| P-3 | §9, box jobs | $N=85$ reported as not done | done; passes (Table 6) |
 
 E25 is recorded because the playbook's red-team table lists hallucinated references as an error class; the only defence was mechanical resolution of every identifier (References).
