@@ -106,7 +106,7 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 
 ## N1 — No-limit model
 
-**Statement.** There is an adjacent self-similar counting function with two subsequential limits and no constant; this is a model for the failure of an asymptotic formula.
+**Statement.** There is an adjacent self-similar counting function with limit-point set the interval [1, 1.5486] and no constant; this is a model for the failure of an asymptotic formula.
 **Evidence.** Salem–Spencer: `count(N)/N^α` = 1 at `N=3^t`, `2^{1−α}=1.2915` at `N=2·3^t`; `α=log_3 2`.
 **Falsification.** A proof that the AP extremal function is slowly varying despite the model.
 **Status.** Verified model; not a theorem about `r_k`. **Label.** Computer-assisted.

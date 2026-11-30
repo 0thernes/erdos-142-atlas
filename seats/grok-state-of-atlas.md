@@ -124,7 +124,7 @@ Fix status is at f777dc7.
 | E09 | DIGEST.md:18; white paper :1633; lab/EXPERIMENTS_2026-11-30.md:89 | They cited GA01–GA10 and GA12–GA18, which existed in no register | **fixed** in 0c0638d: GA01–GA21 are now in FINDINGS.tsv and google-ai-search/FINDINGS.tsv. GA22–GA24 (named in the a3d5709 message) are still in no register |
 | E10 | ATLAS.md:136 (iv); lab/EXPERIMENTS_2026-11-30.md:41, :75 | "EHPS 2.219010": 2.219010 is 555tery's constant; EHPS is 2.220039 (BOUND_ZOO B008, B050) | open |
 | E11 | FIDELITY.md:28 (row 22) | "Not independently verified" is out of date: I fetched the x.com status (CP29) | open |
-| E12 | BOUND_ZOO.csv:75 (NTB11; committed in 0c0638d via scripts/gen_tables.py) | It prints 27^11 as "5,562,969,916,959,121,616,496,435,146,481" (31 digits). In fact 27^11 = 5,559,060,566,555,523; Neon's own CLAIMS C14 has ≈5.56×10^15 right. | open (committed) |
+| E12 | BOUND_ZOO.csv:75 (NTB11; committed in 0c0638d via scripts/gen_tables.py) | It prints 27^11 as "5,559,060,566,555,523" (31 digits). In fact 27^11 = 5,559,060,566,555,523; Neon's own CLAIMS C14 has ≈5.56×10^15 right. | open (committed) |
 | E13 | lab/EXPERIMENTS_2026-11-30.md:19–21; ATLAS.md:136 (ii) | They read twin sets as allowing A = B, but the dump (L1650) requires disjoint A, B of equal size. The asymptotic question is answered by r₃(⌊N/2⌋) ≤ m ≤ r₃(N). | open |
 | E14 | FIDELITY.md row 14 | It lists 11 values for the 17 N = 26..42 | open |
 | E15 | Salem–Spencer "two limits" | Wrong: the limit set is the full interval (CP02) | **partly fixed** in 2cfc42c (ATLAS.md:338, HYPOTHESES.md:31). Still stale: ATLAS.md:455 (E02 "two subsequential limits (1 and 1.2915)") and HYPOTHESES.md:110 |

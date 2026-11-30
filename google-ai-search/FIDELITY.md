@@ -5,7 +5,7 @@ Every row is a claim from `Google AI Search Ideas.txt` (block/line), a verdict, 
 | # | Claim in the dump | Verdict | Repo / primary source |
 |---|---|---|---|
 | 1 | #142 asks for `f_k` with `r_k/f_k → 1`; $10,000; open | correct | erdosproblems.com/142; `ATLAS.md` §1 |
-| 2 | "We do not even know the exact order of magnitude for any k ≥ 3" | **misleading** | coarse order `N^{1-o(1)}` is known (Behrend); the *fine* log-power is open. The dump conflates coarse and fine. `ATLAS.md` §1.1 |
+| 2 | "We do not even know the exact order of magnitude for any k ≥ 3" | **partly misleading** (the Θ-level order is open; Grok E06) | coarse order `N^{1-o(1)}` is known (Behrend); the *fine* log-power is open. The dump conflates coarse and fine. `ATLAS.md` §1.1 |
 | 3 | Best k=3 upper bound is `N exp(-c(log N)^{1/12})` (Kelley–Meka) | **outdated** | 1/12 → 1/9 (BS 2023) → 1/6 up to log-log (Raghavan 2026). `BOUND_ZOO` B001–B004 |
 | 4 | "Raghavan improved the exponent toward 1/6" | correct shape, **weak** | Raghavan gives the `(log N/loglog N)^{1/6}` shape; the 1/6 exponent is the current frontier, not an aspiration. `ATLAS.md` §1.2 |
 | 5 | k=4 lower bound `N exp(-c(log N)^{1/3})` (Rankin) | **error** | Rankin/O'Bryant exponent for k=4 is 1/⌈log₂4⌉ = **1/2**, not 1/3 (1/3 is the k=5..8 step). `ATLAS.md` §5.1 |
@@ -21,11 +21,11 @@ Every row is a claim from `Google AI Search Ideas.txt` (block/line), a verdict, 
 | 15 | Cap set `F_3^n`: slice rank `2.756^n`, `|A| ≤ N^{0.921}` | correct for the finite field | Ellenberg–Gijswijt; `PORTALS.csv` cap sets |
 | 16 | k≥4 needs higher-order obstructions; nilsequence tower | broadly correct | `ATLAS.md` §5; LSS 2024; `BOUND_ZOO` B012 |
 | 17 | LSS: `r_k(N) ≤ N exp(-(loglog N)^{c_k})` | correct | `BOUND_ZOO` B012 (k≥5; the dump sometimes omits the k≥5 qualifier — see MC10) |
-| 18 | "Integer-dimension ripple": `ψ(√log N)` oscillation from rounding the optimal dimension | **speculative but coherent** | new lead; matches T4/no-limit and the jleng01 question; not established. `HYPOTHESES.md` T4/Q1 |
+| 18 | "Integer-dimension ripple": `ψ(√log N)` oscillation from rounding the optimal dimension | **refuted** (GR97/98: rounding loss ≤ 0.102/√ln N → 0) | lead; matches T4/no-limit and the jleng01 question; not established. `HYPOTHESES.md` T4/Q1 |
 | 19 | The optimal constant is an infinite-dimensional convex optimization over probability measures | **speculative but coherent** | new lead; the variational/measure-optimization lens; first experiment in `IDEAS.md` |
 | 20 | Hardy-field `L`-functions (exp/log closure) as the formula class | correct framework | matches Astra's grammar; `FORMALIZATION.md` §8 |
 | 21 | "ZFC independence / Gödelian uncomputability / Layer 17 Void" | **speculation** | no evidence; label speculation. The `Π₂` arithmetical form is noted correctly in block 19 |
-| 22 | "Left to Solve 24-hour AI challenge; Bloom flagged the trivial loophole" | **reported** (social single-source) | x.com/thomasfbloom; explainx.ai; mlq.ai. Not independently verified here |
+| 22 | "Left to Solve 24-hour AI challenge; Bloom flagged the trivial loophole" | **verified** (X post fetched; still social) | x.com/thomasfbloom; explainx.ai; mlq.ai. Not independently verified here |
 | 23 | "Bloom–Sisask announced 5/41" | **reported** | from the white-whale page; between 1/9 and 1/6; needs a primary source. Do not cite as a bound |
 | 24 | "Szekeres 1936 conjectured a formula; disproven six years later" | **reported** | white-whale page; historical caution; no primary check yet |
 | 25 | "Fekete subadditivity is provably useless at the √log N scale" | **reported/derived** | white-whale page (Opus 5); add as Q2; this is a statement about the tool, not about `r_k` |

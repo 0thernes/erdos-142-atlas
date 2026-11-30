@@ -178,17 +178,18 @@ sections:
     \ is the historical warning behind T5.\n- **5/41 (reported).** Bloom–Sisask are said to have announced a 5/41 exponent\
     \ before the 1/9 paper (between 1/9 and 1/6). Needs a primary source; do not cite as a bound.\n\nThe Google AI dump (`Google\
     \ AI Search Ideas.txt`, 59 blocks) supplies the wide analogy set; its fidelity audit is in `google-ai-search/FIDELITY.md`.\
-    \ Four leads are carried forward: the integer-dimension ripple `ψ(√log N)`, the variational-constant measure optimization,\
-    \ the Gaussian/annulus construction search, and the Lasserre + window + shell hybrid (`google-ai-search/IDEAS.md`).\n\n\
-    **First experiments (2026-11-30).** *(i)* **Opposite-regime theorem** (derived): for `N ≥ 3` and `k ≥ ⌈(N+1)/2⌉`, `r_k(N)\
-    \ = N−1`; for `k > N`, `r_k(N) = N`. The proof is a midpoint deletion (the `d=1` intervals intersect in `[N−k+1, k]`,\
-    \ and no `d≥2` AP fits except the single `d=2, a=1` AP at equality, which contains the midpoint). The ILP table confirms\
-    \ it for `N ≤ 20`; the page's \"mod-2/mod-6 casework\" is *not* visible at the top — if it exists it is at the boundary\
-    \ `k ≈ N/2`. *(ii)* **Twin sets** are trivial as stated (`A=B` gives `2r_3`); the *disjoint* version is nontrivial (`N=24`:\
-    \ 16 vs `2r_3=20`). *(iii)* **LP + local windows** (full interval excluded) is *not* tight at level 1: gaps `+0.67..+1.0`\
-    \ at many `N ≤ 30`; the Lasserre/SoS lift is needed. *(iv)* **No-carry sphere scan** (`digits 0..⌊m/2⌋−1`, exact DP):\
-    \ the effective `c = log(N/size)/√log N` ranges `≈2.14–2.46` for `N ≤ 10^15`, non-monotone and crossing below the EHPS\
-    \ `2.219010`; the asymptotic constant is invisible at computational scales. *(v)* `β_3(27)` via the Rust solver failed\
+    \ Three leads are carried forward (the integer-dimension ripple is refuted by GR97/98: its rounding loss is ≤ 0.102/√ln\
+    \ N → 0, so it cannot be a log-periodic correction): the variational-constant measure optimization, the Gaussian/annulus\
+    \ construction search, and the Lasserre + window + shell hybrid (`google-ai-search/IDEAS.md`).\n\n**First experiments\
+    \ (2026-11-30).** *(i)* **Opposite-regime theorem** (derived): for `N ≥ 3` and `k ≥ ⌈(N+1)/2⌉`, `r_k(N) = N−1`; for `k\
+    \ > N`, `r_k(N) = N`. The proof is a midpoint deletion (the `d=1` intervals intersect in `[N−k+1, k]`, and no `d≥2` AP\
+    \ fits except the single `d=2, a=1` AP at equality, which contains the midpoint). The ILP table confirms it for `N ≤ 20`;\
+    \ the page's \"mod-2/mod-6 casework\" is *not* visible at the top — if it exists it is at the boundary `k ≈ N/2`. *(ii)*\
+    \ **Twin sets** are trivial as stated (`A=B` gives `2r_3`); the *disjoint* version is nontrivial (`N=24`: 16 vs `2r_3=20`).\
+    \ *(iii)* **LP + local windows** (full interval excluded) is *not* tight at level 1: gaps `+0.67..+1.0` at many `N ≤ 30`;\
+    \ the Lasserre/SoS lift is needed. *(iv)* **No-carry sphere scan** (`digits 0..⌊m/2⌋−1`, exact DP): the effective `c =\
+    \ log(N/size)/√log N` ranges `≈2.14–2.46` for `N ≤ 10^15`, non-monotone and crossing below 555tery's `2.219010` (EHPS\
+    \ `2.220039`); the asymptotic constant is invisible at computational scales. *(v)* `β_3(27)` via the Rust solver failed\
     \ on an 8 GB allocation under load; the sandwich `2/7 ≤ β_3(27) ≤ 384/1321` stands. Details: `lab/EXPERIMENTS_2026-11-30.md`.\n\
     \n\n## 3. The D-flow in detail\n\n### 3.1 Definitions and the sandwich\n\nFix `k≥3`, `D≥1`. Let `f_{k,D}(n)` be the largest\
     \ size of `A⊆[n]` with no nonconstant `k`-AP of common difference `≤D`. Subadditivity gives `β_k(D)=lim f_{k,D}(n)/n`.\
@@ -702,8 +703,8 @@ sections:
     ## N1 — No-limit model
 
 
-    **Statement.** There is an adjacent self-similar counting function with two subsequential limits and no constant; this
-    is a model for the failure of an asymptotic formula.
+    **Statement.** There is an adjacent self-similar counting function with limit-point set the interval [1, 1.5486] and no
+    constant; this is a model for the failure of an asymptotic formula.
 
     **Evidence.** Salem–Spencer: `count(N)/N^α` = 1 at `N=3^t`, `2^{1−α}=1.2915` at `N=2·3^t`; `α=log_3 2`.
 
@@ -1943,8 +1944,8 @@ sections:
 - heading: Appendix I — The Google AI search mine (fidelity, leads, cautions)
   body: '**What it is.** A 59-block Google AI research session on Erdős #142 (368,978 chars, 30 URLs), supplied by the owner.
     It spans the statement, Behrend/KM, the Lean loophole, higher-order obstructions, Hardy fields, the integer-dimension
-    ripple, mixed-radix grids, slice rank, reverse mathematics, statistical mechanics, ultraproducts, tropical geometry, optimal
-    transport, topos/HoTT/ZFC, small-N computations, and 25 unorthodox variants.
+    ripple (refuted: GR97/98), mixed-radix grids, slice rank, reverse mathematics, statistical mechanics, ultraproducts, tropical
+    geometry, optimal transport, topos/HoTT/ZFC, small-N computations, and 25 unorthodox variants.
 
 
     **What it is worth.** Three things: (1) a correct map of the *formalization* problem; (2) four genuinely new leads — the
@@ -5132,10 +5133,11 @@ findings:
 - id: GA06
   class: blindspot
   zone: Weird
-  finding: The integer-dimension ripple psi(sqrt(log N)) (rounding the optimal Behrend dimension to an integer) is not tested
-    anywhere in the atlas.
+  finding: 'The integer-dimension ripple psi(sqrt(log N)) (rounding the optimal Behrend dimension to an integer) is not tested
+    anywhere in the atlas. REFUTED by GR97/98: the Behrend rounding loss is ≤ 0.102/√ln N → 0, so it cannot be a log-periodic
+    correction.'
   evidence: google-ai-search/IDEAS.md A3
-  next: compute Behrend residuals vs sqrt(log N) mod 1
+  next: refuted
   status: open
   label: speculation
 - id: GA07
@@ -5194,7 +5196,8 @@ findings:
   class: issue
   zone: Weird
   finding: 'Google idea #6 (twin sets) is trivial as stated: A=B gives 2 r_3(N) because a 3-AP-free set has no midpoint of
-    its own elements. The disjoint version is nontrivial: N=24 gives 16 vs 2r_3=20 (gap 4).'
+    its own elements. The disjoint version is nontrivial: N=24 gives 16 vs 2r_3=20 (gap 4). The dump requires disjoint A,B
+    of equal size; then r_3(floor(N/2)) ≤ m(N) ≤ r_3(N) (Grok GR103); our ILP allowed A=B, which is the trivial reading.'
   evidence: lab/out/experiments_b.json E2b
   next: state disjointness; study the disjoint extremal function
   status: open
@@ -6293,7 +6296,7 @@ bounds:
   source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (midpoint_erosion_one_step_collapse)
 - id: NTB11
   object: k=3, Cantor-to-Behrend crossover
-  bound: the first Behrend sphere slice (d, m) = (11, 14) beats Salem-Spencer at N = 27^11 = 5,562,969,916,959,121,616,496,435,146,481
+  bound: the first Behrend sphere slice (d, m) = (11, 14) beats Salem-Spencer at N = 27^11 = 5,559,060,566,555,523
   author_year: Neon 4 Wave 4 2026-11-30 (exact integer Kronecker DP)
   type: exact
   shape: the transcript's 4.7 x 10^22 crossover is inflated by seven orders of magnitude; the exact integer is 27^11

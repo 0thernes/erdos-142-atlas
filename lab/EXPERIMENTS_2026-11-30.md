@@ -38,7 +38,7 @@ So **local window inequalities alone do not close the LP gap**; the SoS/Lasserre
 The first scan used digits `0..m−1`; that is **invalid** as a Behrend construction because carries in `a+c=2b` can break the sphere argument. The valid scan uses digits `0..⌊m/2⌋−1` (no carries), fixed sum of squares, and exact digit DP.
 
 - Effective `c = log(N/size) / √log N` at `N ≤ 10^15` ranges **≈ 2.14 to 2.46**.
-- The minimum (`c ≈ 2.1445` at `m=24, d=6, N≈1.9×10^8`) is **below the EHPS asymptotic constant 2.219010**; the maximum at the largest `N` (`m=10, d=15, N=10^15`) is **2.458**, above it.
+- The minimum (`c ≈ 2.1445` at `m=24, d=6, N≈1.9×10^8`) is **below 555tery's 2.219010 (EHPS 2.220039)**; the maximum at the largest `N` (`m=10, d=15, N=10^15`) is **2.458**, above it.
 - The approach to 2.219 is **non-monotone**: the effective constant oscillates with `(d, m)` and is not yet at its asymptotic value even at `N = 10^15`.
 
 This is a finite-size/ripple effect: it does not contradict the asymptotic constant (which is a limit, not a bound at finite `N`), but it shows that **the constant 2.219 is invisible at computational scales** — the "uncanny valley" between the exact small-N values (density ~0.2) and the asymptotic regime (density ~10^-6 at N=10^15). The ripple hypothesis (`ψ(√log N)`) remains untested at the scale where `d*` is large.

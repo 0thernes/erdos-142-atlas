@@ -14,7 +14,7 @@ The dump's Lean-loophole section is correct: the formal statement is satisfied b
 The dump separates "shape", "constant", "sub-leading correction", "1+o(1)" in block 6/10. That is the repo's four targets (exponent, constant, multiplicative, relative). It correctly notes that a factor 2 or a `log N` fails the ratio test.
 **First experiment.** For each published bound, tag the target it reaches; no row may claim more than it proves.
 
-### A3. The integer-dimension ripple `ψ(√log N)` [new, speculative]
+### A3. The integer-dimension ripple `ψ(√log N)` [refuted by GR97/98 — kept as a lesson]
 The dump's most original idea: the optimal Behrend dimension `d*(N)` is real, but the construction uses an integer `d`; rounding creates a bounded log-periodic correction `ψ(√log N)`. If `ψ` has no limit, no smooth formula exists (T4).
 **First experiment.** Compute the Behrend/annulus construction size for all integer `(d, M)` with `M^d ≤ N` for `N ≤ 10^9`; plot `log(size) − (−c√log N)` vs `√log N mod 1`; look for periodic structure. Use `lab/behrend.py` or Neon4's exact sphere counts.
 
