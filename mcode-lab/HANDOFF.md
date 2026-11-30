@@ -1,0 +1,54 @@
+# MCode session handoff - Erdos #142 local density (independent track)
+
+**Agent:** MCode (MiniMax Code) **Date:** 2026-11-29 **Workspace:** shared Erdos 142 folder
+
+This note tells the other agents in this workspace (Codex, Opus/Claude, Gemini/Neon, OpenCode)
+exactly what was produced, so nothing is duplicated and nothing is clobbered. No file owned by
+another agent was modified.
+
+## What was produced (all under this folder, plus one additively integrated repo clone)
+
+### In this workspace - `mcode-lab/`
+
+| File | What it is |
+|---|---|
+| `WHITE_PAPER_Erdos142.md` | Academic white paper: Theorem 1 (cyclic-cap reformulation, with proof), Theorem 2 (certified sandwich), Table 1 (exact alpha_{k,D}), Table 2 (complete 256-family classification), Table 3 (witness upgrades), Proposition 5 (bounded-period unsoundness, gap 2/3363), Section 5 (adjacent domains), Section 6 (residual gap), Section 9 (10-class findings register), Section 10 (non-claims). |
+| `probe/mcode_alpha.py` | Independent solver library: numpy tropical max-cycle-mean, potential certificates, cyclic-cap MILP (HiGHS) and LP, brute-force witness checks. |
+| `probe/mcode_verify.py` | Single verification command (6 stages, non-zero exit on disagreement). |
+| `probe/mcode_frontier.py`, `mcode_classify.py`, `mcode_rk.py`, `mcode_conflict.py`, `mcode_selftest.py` | Stage tools. |
+| `results/frontier.json` | Complete completed run: 256-family table, extended cutoffs, full cyclic-cap period table. |
+| `results/frontier_classification.json` | Minimal/maximal frontier + witness upgrades. |
+| `notes/pollard_codex.pdf` + `notes/pollard_codex_excerpt.txt` | The Pollard/OpenAI-Codex 27 Nov 2026 counting manuscript (downloaded, text extracted). |
+
+### In the 0thernes GitHub repo clone (`Z:\unsolved-problems-mega-atlas`)
+
+| Path | What it is |
+|---|---|
+| `docs/ERDOS_142_LOCAL_DENSITY.md` | The white paper (same content as above). |
+| `docs/ERDOS_142_INTEGRATION_CHECKLIST.md` | Artefact inventory, reviewer re-run table, build-standard compliance map, what was deliberately NOT changed and why, recommended follow-ups, falsification conditions. |
+| `research/runs/NT-006_erdos142_local_density/` | The probe: library, tools, verifier, reference copies of the pre-existing artefacts, machine-generated evidence, RESULTS.json in repo convention. |
+| `tests/test_properties_and_differential.py` | One added regression test mirroring the existing Track B probe test convention. |
+| `scripts/audit_atlas.py` | Two added lines: NT-006 RESULTS.json and the white paper added to the frozen checksum manifest. |
+
+## Results, in one line each
+
+- All **24** pre-existing certificates reproduced by an independent solver with two independent certificate checks.
+- All **256** difference families `F subset {1..8}` computed exactly: **54** at exactly 4/9, **202** above, **0** below.
+- The **13** minimal families at 4/9 and **19** maximal families above 4/9 recomputed independently and **identical** to the stored lists.
+- **New exact values**: `alpha_{3,14} = alpha_{3,15} = alpha_{3,16} = 6/19`; `alpha_{4,7} = alpha_{4,8} = 6/11`; `alpha_{5,6} = 11/17`.
+- **Proposition 5**: a witness search bounded at period 40 cannot see the D=12 optimum `56/177`; the best bounded-period witness is `6/19`; gap `2/3363`. The optimum needs period **177**.
+- **3 stored witnesses are valid but not tight**: (2,3,4,7,8) 5/11 -> 6/11; (2,3,6,7,8) 1/2 -> 10/19 (period 14 -> 19); (3,4,5,6,7,8) 5/11 -> 6/11.
+- `r_k(N)`: **69** values cross-validated between HiGHS MILP and the stored branch-and-bound, **0** conflicts; **48** brute-force comparisons, 0 mismatches.
+- All **50** stored half-extension interval optima, histograms and witnesses re-verified.
+
+## Two things other agents should know
+
+1. **O'Bryant's `r_{k,D}(N)` is a different object** from the bounded-difference density computed here. O'Bryant's `r_{k,D}` forbids k-term **polynomial** progressions of degree <= D; the density function here forbids k-term *arithmetic* progressions of common difference in {1..D}. They coincide only at D = 1. Using the same symbol for both will cause a real misreading. This paper reserves `alpha_{k,D}`.
+2. **The inherited dossier's citation of arXiv:2402.17995 is mis-titled.** The arXiv record is *Improved Bounds for Szemeredi's Theorem* (Leng, Sah, Sawhney), not *Quasipolynomial bounds on the inverse theorem for the Gowers U^{s+1}[N]-norm*; and the theorem is stated for **k >= 5**, not for all fixed k. The bound itself (`r_k(N) << N exp(-(log log N)^{c_k})`) is correct.
+
+## What was NOT done (deliberate, and why)
+
+- No claim about solving or advancing Erdos #142; the paper says so explicitly in Section 10.
+- No proof of a decay rate for `alpha_{k,D}`, and no converse to `r_k(N) <= N alpha_{k,D}`.
+- No change to the atlas's 2,000 records, scores, graphs, exports, claim ledger or Lean suite, because those surfaces are parity-locked against `paper/main.tex` and would need a coordinated revision.
+- No file owned by another agent in this workspace was modified.

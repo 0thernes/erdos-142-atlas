@@ -23,9 +23,23 @@ For a finite set $S$ of positive integers, let $\beta_3(S)$ be the limiting maxi
 | 8 | 4/9 | 1 | 2/5 | 6 | 4/9 |
 | 9 | — | — | 2/5 | 1 | 2/5 |
 
-The only minimizing five-step family in $[9]$ is $\{1,2,3,4,9\}$. Its period-37 witness is **0001011000101100010110100011010001101**. In $[9]$ the initial segments fail at sizes 2, 5, 6, 7 and 8. Every size-nine family in this ambient set is tautologically $[9]$. The values for five through nine steps give upper bounds on the corresponding unrestricted minima. A global equality claim at those sizes would require arguments outside this finite census.
+For two, three and four steps in $[9]$, the minimizing families are exactly the dilates of $\{1,3\},[3],[4]$, respectively, that fit. The only minimizing five-step family in $[9]$ is $\{1,2,3,4,9\}$. Its period-37 witness is **0001011000101100010110100011010001101**. For the larger proper subsets the full list is most easily read by specifying which steps to remove from $[9]$.
+
+| Family size | Omit one of these sets from $[9]$ |
+|---:|---|
+| 6 | $\{5,6,8\},\ \{2,6,8\},\ \{2,5,8\},\ \{2,3,8\},\ \{4,5,6\},\ \{1,3,4\}$ |
+| 7 | $\{4,6\},\ \{3,4\},\ \{1,4\},\ \{2,3\}$ |
+| 8 | Any single step from 1 through 6 |
+
+In $[9]$ the initial segments fail at sizes 2, 5, 6, 7 and 8. Every size-nine family in this ambient set is tautologically $[9]$. The values for five through nine steps give upper bounds on the corresponding unrestricted minima. A global equality claim at those sizes would require arguments outside this finite census.
 
 Earlier work in this repository already contained all 256 exact densities on $[8]$, computed independently by Opus using Howard policy iteration, and the Codex minimal constraint families for reaching $4/9$. This run independently certifies the fixed-cardinality equality cases, explicitly compares all $[8]$ groups to Opus's exact table, and extends the minimizer census to $[9]$. Earlier formalization and tabulation of the contiguous-difference model belong to Raff and Zeilberger. No priority claim is made for the sparse family results. [Opus's original table](../../erdos142-opus-computation/cross_model_audit/results_constraint_cores_independent.json) · [Previous constraint-core analysis](../../erdos142-codex-computation/README.md) · [Raff and Zeilberger](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/szemeredi.pdf)
+
+## Check of the general pair formula
+
+**Computer-assisted · blindspot · verified on $[10]$.** The parent investigation proposed an exact formula for any unordered pair. Divide by the gcd. When neither normalized step is a multiple of 3, the formula gives $2/3$. Otherwise write $v$ for the normalized step divisible by 3 and $u$ for the other. For $u\equiv2\bmod3$, the prediction is $\lfloor2(u+v)/3\rfloor/(u+v)$. For $u\equiv1\bmod3$, it is $2(u+2v-1)/(3(u+2v))$.
+
+All 45 pairs of distinct steps in $[10]$ agreed. This check used Opus's 28 exact values on $[8]$, a direct potential and periodic word for eight new primitive families, dilation, and the two-nonzero-residue construction modulo 3 for the remaining pairs. The eight new direct values are $(1,9):12/19$, $(2,9):7/11$, $(3,10):5/8$, $(4,9):7/11$, $(5,9):9/14$, $(7,9):16/25$, $(8,9):11/17$ and $(9,10):9/14$. The check tests the predictions on a finite domain. [Pair certificates](pair_certificates.json)
 
 ## Global three-step minimum
 
@@ -59,8 +73,10 @@ Run these commands from the repository root with Python 3.9 or later. They use o
 
 ~~~text
 python -B lab/astra_sparse/census.py verify
+python -B lab/astra_sparse/pair_check.py verify
 python -B lab/astra_sparse/test_sparse.py
 python -B lab/astra_sparse/census.py generate
+python -B lab/astra_sparse/pair_check.py generate
 ~~~
 
 | Evidence file | SHA-256 with LF line endings |
@@ -68,5 +84,6 @@ python -B lab/astra_sparse/census.py generate
 | Canonical finite-range solver and verifier | c1c95374f12135125b506f10721e56b21b6a7fdfc21bcfa831ebf00a27892a90 |
 | Opus's independent 256-family table | c533b7a437db6dc4cd959d164a0a5d18ddf8fe71ed8960be0be67b7382b40ffb |
 | Generated census | 1bd555c33bd7df007907b49410cde05982825b60bfbf80ba70c7d57a2404910f |
+| Additional pair certificates | d67f7cb3ae59f3fe543807ec8ed369a4d900cea07e9b293f489362b1a6aed389 |
 
 The two input hashes match the repository's Git blobs after LF normalization. The existing Windows worktree's CRLF copy of the Opus table has raw hash d2fc6f155b21f8455ede6028e154a4d8486cf1517733d3d2b0ed273534155950. The tests check the canonical digests. [Finite-range solver and verifier](../../erdos142-codex-computation/finite_range.py) · [Independent Opus computation](../../erdos142-opus-computation/cross_model_audit/constraint_cores_independent.py)

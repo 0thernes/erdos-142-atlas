@@ -49,41 +49,41 @@ B25	blindspot	Anything	No comparison to cap set exponent.	portal	table	fixed	der
 B26	error	Everything	Prior dossier's 1/9 is superseded by Raghavan 1/6.	FRONTIER	correct	fixed	verified
 B27	gap	Everything	Kıral claim unverified; AI-generated.	Zenodo 24643030	verify	open	unverified
 B28	conflict	Psycho	OpenAI k=3 exponent not improved; paper claims all k.	FRONTIER	scope	open	reported
-B29	derived	Illogical	G_3 window: 1/6 <= liminf <= limsup <= 1/2.	ATLAS s1	formalize	open	derived
+B29	gap	Illogical	G_3 window: 1/6 <= liminf <= limsup <= 1/2.	ATLAS s1	formalize	open	derived
 B30	issue	Everything	Four targets conflated: exponent, constant, multiplicative, relative.	ATLAS s1	discipline	open	derived
-D01	gap	Distorted	beta_k(D) computed only D<=13 (k=3), D<=6 (k=4), D<=5 (k=5).	Raff-Zeilberger	extend	open	verified
-D02	weird	Weird	beta_3(12)=56/177; 177-cycle unique; period 19 reoptimization; 2/3363 drop.	finite_range	analyze	open	verified
-D03	gap	Unknown	Exact alpha_{3,19} open: 8/27 <= alpha <= 875/2774.	codex README	compute	open	reported
-D04	insight	Weird	54/202 lattice; 13 minimal sufficient; 19 maximal insufficient; same density, different constraints.	constraint_cores	dedupe case	open	verified
+D01	gap	Distorted	Raff-Zeilberger historical table ended at D=13 (k=3), D=6 (k=4), D=5 (k=5).	Raff-Zeilberger; ASB09	retain historical coverage	fixed	verified
+D02	blindspot	Weird	beta_3(12)=56/177; 177-cycle unique; period 19 reoptimization; 2/3363 drop.	finite_range	analyze	open	verified
+D03	gap	Unknown	Historical D=19 gap 8/27 <= alpha <= 875/2774 closed at the lower endpoint.	codex README; neon4-dossier/lab/results/beta_exact_rust.jsonl; lab/neon_plateau_replay/README.md	exact plateau through D=26	fixed	computer-assisted
+D04	blindspot	Weird	54/202 lattice; 13 minimal sufficient; 19 maximal insufficient; same density, different constraints.	constraint_cores	dedupe case	open	verified
 D05	gap	Unknown	Slow variation of beta or delta open; cleanest route.	SCALE_COMPARISON	prove/test	open	derived
-D06	derived	Distorted	Sandwich 1 <= delta(L_D)/beta(D) <= 1+D/L_D < k/(k-1).	SCALE_COMPARISON	use	open	derived
-D07	derived	Distorted	delta(L_D)/beta(D)->1 outside log-density-zero set.	SCALE_COMPARISON	control exceptions	open	derived
+D06	gap	Distorted	Sandwich 1 <= delta(L_D)/beta(D) <= 1+D/L_D < k/(k-1).	SCALE_COMPARISON	use	open	derived
+D07	gap	Distorted	delta(L_D)/beta(D)->1 outside log-density-zero set.	SCALE_COMPARISON	control exceptions	open	derived
 D08	gap	Unknown	Pointwise control of exceptional cutoffs open.	SCALE_COMPARISON	program	open	derived
-D09	weird	Weird	Density 4/9 plateau D=4..8; 56/177 at 12; 6/19 at 13; period jumps.	Raff-Zeilberger	explain	open	verified
-D10	conjecture	All	Conjecture D1: log(1/beta_k(D)) = (c_k+o(1))(log D)^{1/ceil(log2 k)}.	ATLAS s3	test	open	conjecture
+D09	blindspot	Weird	Density 4/9 plateau D=4..8; 56/177 at 12; 6/19 at 13; period jumps.	Raff-Zeilberger	explain	open	verified
+D10	problem	All	Conjecture D1: log(1/beta_k(D)) = (c_k+o(1))(log D)^{1/ceil(log2 k)}.	ATLAS s3	test	open	conjecture
 D11	gap	Distorted	Finite-range table stopped at D=13; now beta_3(14)=beta_3(15)=beta_3(16)=6/19 with full certificates (period-19 word 0000000101001100101, first new step 19).	lab/out/beta3_D14..16.json	extend to D=17..20	fixed	computer-assisted
 D12	blindspot	Meta	State-space identity |states(beta_3(D))| = I_3(2D) verified for D=1..16 by two independent implementations (codex automaton vs DFS counting; Neon4 matches at N<=24).	lab/out/results.json state_identity	state as a theorem in Lean	fixed	computer-assisted
 D13	hole	Unknown	Entropy bridge ratio log2 I_3/r_3 fluctuates 1.60-1.78 over N=20..32 with no trend to 1; the all-N sharp ratio is open.	lab/out/entropy.json	extend to N=60	open	computer-assisted
 D14	concern	Distorted	Slow-variation ratios beta(2D)/beta(D) ~ 27/38 = 0.711 at D=7,8; far from 1; slow variation untestable at this scale.	lab/out/results.json slow_variation	larger D or a proof	open	computer-assisted
 D15	concern	Distorted	Automaton state growth ~1.44x per D (I_3(2D) growth); D=17..20 needs ~3.6M-10M states; pure Python infeasible beyond ~D=18.	CROSS_MODEL R5	compiled max-plus	open	derived
-D16	issue	Unknown	D=19 periodic witness: no period<=68 word beats 8/27; 8/27 attained at period 27 (cross-model audit); exact alpha_{3,19} still open.	period19.py; cross_model_audit	larger period search	open	computer-assisted
-D17	insight	Meta	Corollary: the D-flow decay rate is locked to the N-flow (|log(1/beta(D)) - G_3(L_D)| <= log(k/(k-1))); the D-flow's independent value is the certificate structure, not the exponent.	ATLAS s3.5	state precisely	open	derived
+D16	issue	Unknown	D=19 bounded-period check found no improvement through period 68. Neon later obtained the unrestricted upper bound.	period19.py; cross_model_audit; ASB09	preserve both scopes	accepted	computer-assisted
+D17	blindspot	Meta	Corollary: the D-flow decay rate is locked to the N-flow (|log(1/beta(D)) - G_3(L_D)| <= log(k/(k-1))); the D-flow's independent value is the certificate structure, not the exponent.	ATLAS s3.5	state precisely	open	derived
 M01	gap	Weird	Polynomial method fails over Z; carry obstruction.	cap set	digital method	open	reported
 M02	blindspot	Anything	No finite-field -> integer transfer theorem.	Kalai	compression	open	reported
-M03	weird	Opposite	Convex geometry underexplored; midpoint-free.	Behrend	Brunn-Minkowski	open	derived
-M04	nonsense	Nonsense	Random heuristic N^{-2/k} wrong.	folklore	structured models	open	verified
+M03	blindspot	Opposite	Convex geometry underexplored; midpoint-free.	Behrend	Brunn-Minkowski	open	derived
+M04	error	Nonsense	Random heuristic N^{-2/k} wrong.	folklore	structured models	open	verified
 M05	dilemma	Weird	Structure vs randomness unresolved.	KM/BS	inverse theorem	open	reported
 M06	gap	Unreasonable	Density-increment loss not optimized; RG beta function unknown.	ATLAS	compute	open	derived
 M07	concern	Unreasonable	RG fixed point not computed.	ATLAS	numerics	open	derived
 M08	hole	Unknown	LSS constants enormous; no effective finite-N.	LSS24	explicit	open	reported
 M09	gap	Opposite	Naive LP linear; strong hierarchy unexplored.	RESEARCH_ROUTES	Lasserre	open	derived
-M10	weird	Bizarre	Coding/Delsarte unexplored; AP association scheme.	Behrend	scheme	open	derived
+M10	blindspot	Bizarre	Coding/Delsarte unexplored; AP association scheme.	Behrend	scheme	open	derived
 M11	gap	Opposite	No discrete Brunn-Minkowski for midpoint.	ATLAS	theorem	open	conjecture
 M12	gap	Weird	No SoS degree analysis.	KM	SoS	open	derived
 M13	issue	Anything	Containers/flag algebras not tried.	methods	pilot	open	derived
 M14	gap	Anything	No quantitative entropy decrement.	ergodic	program	open	derived
 M15	blindspot	Weird	No higher-order obstruction search.	U^{s+1}	search	open	derived
-M16	weird	Weird	Quadratic vs cubic level sets untested.	Behrend	search	open	conjecture
+M16	gap	Weird	Quadratic vs cubic level sets untested.	Behrend	search	open	conjecture
 M17	gap	Weird	No construction search beyond EHPS.	EHPS	optimize	open	derived
 M18	gap	Irrational	No constant optimization.	2.667	search	open	derived
 M19	concern	Psycho	AI proof search unverified.	OpenAI	audit	open	reported
@@ -92,14 +92,14 @@ M21	gap	Creepy	No certified exact-value pipeline.	Ergezer	DRAT	open	reported
 M22	issue	Creepy	SAT hardness not mapped.	hard pocket	map	open	derived
 M23	gap	Uncanny Valley	No finite-size scaling of data.	lab	fit	open	derived
 M24	blindspot	Opposite	No span asymptotic.	adjunction	S(K)	open	derived
-M25	weird	Weird	Greedy/Stanley densities unknown.	OEIS	compute	open	reported
-M26	derived	Unreasonable	Countermodel: elementary properties do not force asymptotic.	RESEARCH_ROUTES	no-go	open	derived
-M27	derived	Opposite	Saturation dual: smallest saturated >= c sqrt N; ternary N^{log_3 2}.	RESEARCH_ROUTES	bound	open	derived
-M28	derived	Anything	Entropy bridge: log I_k = Theta(r_k); sharp ratio log-density-one.	MOR; Pollard-Codex	all-N	open	derived
-M29	derived	Illogical	Four targets: exponent, constant, multiplicative, relative.	ATLAS	discipline	open	derived
-M30	derived	Distorted	Scale-change cost delta(L_D)/beta(D).	SCALE_COMPARISON	control	open	derived
-C01	creepy	Creepy	20-term plateau N=174..193/40.	b-file	analyze	open	verified
-C02	creepy	Uncanny Valley	Exact density 0.204 at 211 vs Behrend 0.006.	lab	scaling	open	computed
+M25	gap	Weird	Greedy/Stanley densities unknown.	OEIS	compute	open	reported
+M26	hole	Unreasonable	Countermodel: elementary properties do not force asymptotic.	RESEARCH_ROUTES	no-go	open	derived
+M27	gap	Opposite	Saturation dual: smallest saturated >= c sqrt N; ternary N^{log_3 2}.	RESEARCH_ROUTES	bound	open	derived
+M28	gap	Anything	Entropy bridge: log I_k = Theta(r_k); sharp ratio log-density-one.	MOR; Pollard-Codex	all-N	open	derived
+M29	issue	Illogical	Four targets: exponent, constant, multiplicative, relative.	ATLAS	discipline	open	derived
+M30	concern	Distorted	Scale-change cost delta(L_D)/beta(D).	SCALE_COMPARISON	control	open	derived
+C01	blindspot	Creepy	20-term plateau N=174..193/40.	b-file	analyze	open	verified
+C02	concern	Uncanny Valley	Exact density 0.204 at 211 vs Behrend 0.006.	lab	scaling	open	computer-assisted
 C03	gap	Opposite	S(K) not tabulated.	A003002	compute	open	derived
 C04	hole	Creepy	Certificates not archived.	Ergezer	DRAT/LRAT	open	reported
 C05	concern	Creepy	Hard pocket 20/45, 2 T1c.	arXiv 2606.04016	replicate	open	reported
@@ -107,7 +107,7 @@ C06	gap	Everything	No benchmark.	atlas	build	open	derived
 C07	concern	Creepy	Hard pocket may be solver artifact.	Ergezer	map	open	reported
 C08	blindspot	Creepy	Exact lane not asymptotic.	SciNet	tiers	open	reported
 C09	gap	Creepy	r_4/r_5/r_6 shallower.	OEIS	extend	open	verified
-C10	weird	Weird	Forest fire density unknown.	A229037	compute	open	reported
+C10	gap	Weird	Forest fire density unknown.	A229037	compute	open	reported
 C11	gap	Creepy	No data for N>211.	OEIS	extend	open	verified
 C12	gap	Creepy	No certificates for A003003-A003005.	OEIS	build	open	derived
 C13	issue	Everything	b-file CC-BY-NC.	OEIS	attribute	open	verified
@@ -121,17 +121,17 @@ C20	gap	Everything	No benchmark leaderboard.	atlas	build	open	derived
 C21	issue	Creepy	43-witness not rechecked.	arXiv	replicate	open	reported
 C22	concern	Creepy	44-set may exist at 213+.	SAT	search	open	derived
 C23	gap	Illogical	No Lean proof of S(44).	Lean	encode	open	derived
-C24	weird	Weird	Non-unique extremal sets.	OEIS	enumerate	open	reported
+C24	blindspot	Weird	Non-unique extremal sets.	OEIS	enumerate	open	reported
 C25	gap	Creepy	No count of extremal sets.	lab	enumerate	open	derived
-C26	creepy	Creepy	Two-limit Salem-Spencer count: 1 vs 1.2915 at 3^j and 2*3^j.	lab E6	no-constant	open	computed
-C27	creepy	Uncanny Valley	Behrend normalized constant 2.45-10.97; 22 local maxima.	lab E8	fit	open	computed
-C28	creepy	Creepy	r3/r4 0.569 at 142; r4/r5 0.746; r5/r6 0.870.	lab E7	asymptotic?	open	computed
+C26	concern	Creepy	Two-limit Salem-Spencer count: 1 vs 1.2915 at 3^j and 2*3^j.	lab E6	no-constant	open	computer-assisted
+C27	concern	Uncanny Valley	Behrend normalized constant 2.45-10.97; 22 local maxima.	lab E8	fit	open	computer-assisted
+C28	gap	Creepy	r3/r4 0.569 at 142; r4/r5 0.746; r5/r6 0.870.	lab E7	asymptotic?	open	computer-assisted
 X01	concern	Psycho	AI-proof ecosystem trust crisis.	Bloom	provenance	open	reported
 X02	conflict	Psycho	#3 open/Lean.	teorth	split	open	verified
 X03	blindspot	Psycho	Hostile seats not peer review.	audit	calibrate	open	reported
 X04	issue	Psycho	Lean weaker than paper.	docs 159	audit	open	reported
 X05	dilemma	Irrational	Prize mismatch.	prize	tiers	open	derived
-X06	nonsense	Nonsense	Public myths.	atlas	myth-busting	open	derived
+X06	concern	Nonsense	Public myths.	atlas	myth-busting	open	derived
 X07	blindspot	Unreasonable	Method monoculture.	literature	portfolio	open	reported
 X08	concern	Psycho	AI slop.	OpenAI	ladder	open	reported
 X09	issue	Everything	0thernes standards.	build-standard	ledger	open	verified
@@ -163,3 +163,20 @@ X34	issue	Psycho	Kıral aiXiv 2611.03316 collides with arXiv graphene ID.	FRONTI
 X35	blindspot	Meta	Cross-model register created: sibling dossiers dedupe-statused (Opus exact to N=152 + A262347; Neon4 I3<=24, nimbers, OGP, LP-nonmonotonic, zero-Mathlib Lean; mcode frontier).	CROSS_MODEL.md	merge audits P14	fixed	verified
 X36	concern	Opposite	Neon4 LP dual hierarchy is non-monotonic at N=40: a finer relaxation can give a worse bound; naive dual bounds can mislead.	neon4-dossier lab probe_opposite_duals	hierarchy theory	open	reported
 X37	issue	Psycho	MiniMax 3.1 Pro joined the seat roster; mcode-lab white paper and frontier classification pending canonical merge.	seats/PROVENANCE.md	P14 merge	open	reported
+AS01	problem	Opposite	Every prime k has exact two-step densities and a unique primitive minimizing pair {1,k}.	seats/astra-pair-formulas.md	composite case split	accepted	derived
+AS02	conflict	Weird	Consecutive steps always minimize at fixed cardinality is false already for triples and two steps.	seats/astra-pair-formulas.md	retain counterexample {1,3}	refuted	derived
+AS03	gap	Everything	For arbitrary s forbidden steps the worst density is within a factor 4-2/s of r_k(s)/s.	seats/astra-sparse-differences.md A1	relative ratio unknown	accepted	derived
+AS04	problem	Distorted	Constant-factor sparse forcing for triples requires log(s) at least of order (log N/log log N)^(1/3).	seats/astra-sparse-differences.md A2	upper construction for minimal core size	accepted	derived
+AS05	issue	Opposite	Three-step minimax is 1/2, uniquely attained by dilations of {1,2,3}.	seats/astra-sparse-differences.md A4; Kravitz Corollary 5.3	source-matched transfer	accepted	derived
+AS06	concern	Unknown	Four-step minimax and uniqueness use Yi-Gill-Bu's external spectrum classification.	seats/astra-sparse-differences.md A5; arXiv:2610.40694v1	external computation not locally replayed	accepted	paper-only
+AS07	blindspot	Unknown	Five-step global minimax remains between 1/3 and 16/37.	seats/astra-sparse-differences.md A6	unbounded step lists	open	derived
+AS08	issue	All	All cardinality minima and ties in [9] certified; unique size-five minimizer {1,2,3,4,9}.	lab/astra_sparse/README.md; census.json	retain finite scope	accepted	computer-assisted
+AS09	error	Illogical	The historical k=3 finite log-power hypothesis contradicts Raghavan Theorem 1.4.	seats/astra-formula-audit.md; HYPOTHESES.md T2	keep refuted hypothesis	refuted	derived
+AS10	error	Distorted	Bounded multiplicative error needs additive O(1) in the deficit; ratio one needs additive o(1).	seats/astra-formula-audit.md	correct target tables	fixed	derived
+AS11	error	Illogical	Equivalence itself permits eventual zeros. A positive target forces an equivalent candidate to be eventually positive.	seats/astra-formula-audit.md; lab/sparse_formal/FormulaAudit.lean	distinguish quotient test	fixed	proof-checked
+AS12	conflict	Unknown	A later source revision of 555tery's three-term coefficient improvement passes the local Lean replay.	seats/astra-constant-replay.md FC1-FC2	retain historical failed upload	accepted	proof-checked
+AS13	bug	Creepy	The proposed mask {0,1,4,5} mod 7 contains the step-three triple (1,4,0).	lab/sparse_formal/LocalWindows.lean: rejectedMask	use {0,2,3,5}	refuted	proof-checked
+AS14	dilemma	Strange	Prime and composite progression lengths have different worst two-step families already at k=4.	seats/astra-pair-formulas.md	general composite formula open	accepted	derived
+AS15	hole	All	The literature search did not establish historical priority for the exact pair and minimax formulations.	seats/astra-sparse-differences.md; Landman 1999	credit proved inputs and existing finite computations	unknown	unverified
+AS16	problem	Opposite	Every odd prime p gives a composite length p+1 with two-step minimum (p-1)/p.	seats/astra-pair-formulas.md	remaining composite lengths	accepted	derived
+AS17	issue	Strange	Exactly {1,2}, {1,3}, {1,4} up to dilation attain the six-term two-step minimum 4/5.	lab/sparse_formal/verify_k6_pairs.py; seats/astra-pair-formulas.md	179 primitive pairs plus the large-step proof	accepted	computer-assisted

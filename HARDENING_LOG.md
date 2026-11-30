@@ -64,6 +64,18 @@ Dated record of verification runs, failures, and fixes. Every entry has a comman
 **Finding:** `|states(β₃(D))| = I₃(2D)` for D=1..16 (proved in `ATLAS.md` §3.5; consequence: the D-flow cost is governed by the counting function; the D-flow decay is locked to the N-flow up to an additive constant).
 **Status:** recorded; `CROSS_MODEL.md` R5.
 
+### H13 — Lean P10 patch green (2026-11-30)
+**Artifact:** `lean/` — standalone zero-Mathlib Lean 4.35.0 project; `lake build` exits clean.
+**Kernel-checked:** `r_three_one : r 3 1 = 1`; `relOne_refl`; `zero_answer_fails : ¬ RelOne (fun _ => 1) (fun _ => 0)`; `class_nonempty` (no axioms).
+**Statement:** `erdos_142_patched (k) (hk : 3 ≤ k) : ∃ g : Formula, RelOne (fun N => r k N) (fun N => g.eval N)` — `sorry` on purpose (the open problem).
+**Axioms** (`lab/out/lean_axioms.log`): `r_three_one` = [propext, Classical.choice, Quot.sound]; `relOne_refl`, `zero_answer_fails` = [propext, Quot.sound]; `class_nonempty` = none.
+**Dedupe:** Astra's `seats/astra-formula-audit.md` (Mathlib) supersedes the grammar motivation and refutes the T2 formula shape for k=3; this artifact contributes the `3 ≤ k` hypothesis and zero-Mathlib portability. See `FORMALIZATION.md` §8.
+
+### H14 — Frontier updates absorbed from the seats (2026-11-30)
+- **555tery/Astra:** k=3 lower-bound constant improved to `2√ln(250/73) ≈ 2.219010` (kernel-checked replay; EHPS was `2√ln(24/7) ≈ 2.220039`). `BOUND_ZOO.csv` B048.
+- **Astra:** T2 (fixed log-power) refuted as a ratio-1 formula for k=3. `BOUND_ZOO.csv` B049; `HYPOTHESES.md` T2.
+- **MiniMax 3.1 Pro** joined the roster (`seats/PROVENANCE.md`); mcode-lab white paper pending canonical merge (P14).
+
 
 ## Known issues (open)
 

@@ -66,7 +66,7 @@ theorem isAPOfLengthFree_zero (s : Set α) : IsAPOfLengthFree s 0 := by
 |---|---|---|---|
 | F01 | bug | `erdos_142 (k : ℕ)` lacks `3 ≤ k`; k=0,1,2 degenerate | add `3 ≤ k` (or `2 < k`) |
 | F02 | hole | `answer` is `sorry`; `answer := r` trivialises | formula-class constraint |
-| F03 | hole | `~[atTop]` needs `answer` eventually nonzero | add `∀ᶠ N, answer k N ≠ 0` |
+| F03 | hole | The quotient characterization uses eventual nonvanishing. Eventual positivity of the target transfers under equivalence. | [Checked distinction](seats/astra-formula-audit.md) |
 | F04 | bug | `variants.isTheta` lacks `3 ≤ k` | add `3 ≤ k` |
 | F05 | issue | `variants.lower` uses `1 < k`; main uses none | unify the hypothesis |
 | F06 | issue | `answer` codomain `ℕ → ℝ`, not `ℝ≥0` | check/document |
@@ -137,3 +137,26 @@ The minimal fix: add `3 ≤ k`, add `∀ᶠ N, answer k N ≠ 0`, and document t
 - It uses `IsEquivalent.refl`, `Asymptotics.isTheta_refl`, and `zero_le_one`; no `sorry`.
 - It does not require Mathlib beyond the imported definitions; the copied definitions are from upstream (Apache-2.0).
 - The upstream `142.lean` is not modified in this repo; the patch is a proposal.
+
+## 8. The P10 artifact: `lean/Erdos142Patched.lean` (2026-11-29/30)
+
+A standalone zero-Mathlib Lean 4.35.0 project (`lean/`) containing the patched statement:
+
+- `APFreeList`, `r` (the extremal function on `[0, N)`, classical), `RelOne` (core-only `f/g → 1` for ℕ-valued functions: `∀ m ≥ 2, eventually (1−1/m)·g ≤ f ≤ (1+1/m)·g`), `Formula` grammar (`var, const, add, sub, mul, div, pow, log₂`) with `eval`, `candLogPow` (`N / log₂ᶜ N`), `class_nonempty`.
+- **Kernel-checked theorems** (`lake build`, Lean 4.35.0, zero Mathlib):
+  - `r_three_one : r 3 1 = 1`;
+  - `relOne_refl : RelOne f f`;
+  - `zero_answer_fails : ¬ RelOne (fun _ => 1) (fun _ => 0)` — the F03 hole closed *constructively*: the patched statement cannot be satisfied by a vanishing answer;
+  - `erdos_142_patched (k) (hk : 3 ≤ k) : ∃ g : Formula, RelOne (fun N => r k N) (fun N => g.eval N)` — the open problem, `sorry` on purpose.
+- **Axiom audit** (`lab/out/lean_axioms.log`): `r_three_one` = [propext, Classical.choice, Quot.sound]; `relOne_refl`, `zero_answer_fails` = [propext, Quot.sound]; `class_nonempty` = none; the conjectures add `sorryAx`.
+
+### Relation to Astra's `FormulaAudit` (dedupe)
+
+Astra's seat report `seats/astra-formula-audit.md` (Mathlib, against the host formal-conjectures checkout) goes further on the class question and **supersedes part of P10's motivation**:
+
+1. **Eventual positivity transfers through `~`** (since `r_k(N) > 0` for `N ≥ 1` and equivalence transfers it to the candidate): a separate eventual-nonzero requirement "adds no information" in the Mathlib `~` setting. Our `RelOne` version *does* exclude the zero fill (proved), because `RelOne` is ratio-based rather than little-o-based — the two formulations differ exactly at zero. Both are recorded; the canonical statement should fix one.
+2. **A countable grammar can always be escaped**: for every enumerated family `(g_j)` of real sequences there is a `{1,2}`-valued sequence asymptotically incomparable to every member (kernel-checked diagonalization). So "explicit formula" is inherently language-dependent; the grammar must be *chosen*, not derived.
+3. **No fixed log-power works for k=3**: `r_3(N) / (C·N/(log N)^A) → 0` for every `A, C` (from Kelley–Meka/Raghavan already). So the **T2 shape is refuted as a ratio-1 formula for k=3** — the deficit exponent must be positive (`θ > 0`), i.e. the truth is of stretched-exponential-deficit type or the limit fails.
+4. **Defect precision**: `N·exp(−E)` is ratio-1 for `r` iff `D_k(N) − E_k(N) → 0` with *additive* `o(1)`; an `O(1)` error leaves a constant factor (kernel-checked, with the `D≡1, E≡0` counterexample).
+
+The `3 ≤ k` hypothesis is (as of this artifact) present only here; the upstream template and Astra's grammar file do not add it. Proposed upstream patch: `hk : 3 ≤ k` + a chosen grammar + the Astra positivity observation.

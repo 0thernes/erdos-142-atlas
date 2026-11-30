@@ -2,6 +2,13 @@
 
 All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioning: SemVer.
 
+## Unreleased
+
+- Added exact two-step density formulas, the general sparse-difference comparison, the certified fixed-cardinality census through nine steps, and kernel-checked finite windows. At six-term progression length, classified all three minimizing two-step families. The sparse atlas records equality cases and open cardinalities.
+- Independently replayed Neon 4’s exact `8/27` cutoff plateau from 19 through 26, including all 19,925,242 transitions in the upper certificate.
+- Independently replayed 555tery’s stronger three-term lower-bound coefficient. Updated the bound register with the checked theorem and its provenance.
+- Corrected the log-power hypothesis for triples, the bounded-factor criterion, and the distinction between Lean equivalence and division. Historical refutations and the failed period-seven witness remain in the ledger.
+
 ## [0.1.0] — 2026-11-29
 
 ### Added

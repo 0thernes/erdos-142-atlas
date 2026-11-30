@@ -7,7 +7,8 @@ import unittest
 from fractions import Fraction
 from math import gcd
 
-from census import HERE, OUTPUT, REFERENCE, ROOT, density, mask_of, steps, transfers, verify
+from census import OUTPUT, REFERENCE, ROOT, density, mask_of, steps, transfers, verify
+from pair_check import OUTPUT as PAIR_OUTPUT
 
 
 def cyclic_avoidance(word, family):
@@ -26,6 +27,7 @@ class SparseFamilies(unittest.TestCase):
                 "c1c95374f12135125b506f10721e56b21b6a7fdfc21bcfa831ebf00a27892a90",
             REFERENCE: "c533b7a437db6dc4cd959d164a0a5d18ddf8fe71ed8960be0be67b7382b40ffb",
             OUTPUT: "1bd555c33bd7df007907b49410cde05982825b60bfbf80ba70c7d57a2404910f",
+            PAIR_OUTPUT: "d67f7cb3ae59f3fe543807ec8ed369a4d900cea07e9b293f489362b1a6aed389",
         }
         for path, digest in expected.items():
             raw = path.read_bytes().replace(b"\r\n", b"\n")

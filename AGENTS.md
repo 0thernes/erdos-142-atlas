@@ -30,13 +30,14 @@ Maintain the most complete, falsifiable, deduplicated map of the possibility spa
 
 - **Defect:** `G_k(N) = log(N/r_k(N))`. For k=3, `1/6 ≤ liminf log G_3/loglog N ≤ limsup ≤ 1/2`.
 - **Upper bound (r):** Raghavan 2026, `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. Kıral 2026 claims removal of the log log loss (AI-generated, unverified).
-- **Lower bound (r):** EHPS/Behrend, `r_3(N) ≥ N exp(−(2.220+o(1))√log N)` in natural logs (base-2 constant 2.667).
+- **Lower bound (r):** 555tery’s locally replayed construction gives `r_3(N) ≥ N exp(−C√log N)` eventually for every `C > 2√ln(250/73) ≈ 2.219010`. EHPS previously gave `2√ln(24/7) ≈ 2.220039`. [Source, toolchain and axioms](seats/astra-constant-replay.md)
 - **The 1/9 of Bloom–Sisask 2023 is superseded for k=3.** The prior dossier's 1/9 is a dated snapshot; correct it in any new text.
 - **k=4:** `r_4(N) ≤ N/(log N)^c` (Green–Tao 2017).
 - **k≥5:** `r_k(N) ≤ N/exp((log log N)^{c_k})` (LSS 2024); OpenAI 2026 paper-only `N exp(−c_k(log N)^{ε_k})`; Lean weaker `exp(−c(log log N)^{1+η})`.
 - **OpenAI #3 is not #142.** The paper claims the reciprocal-sum consequence for all k≥3; the Lean proves a weaker bound; the informal status remains open because no human has digested it.
 - **Exact values:** `r_3(211)=43`, `r_3(212) ∈ {43,44}`, `r_4(142)=58`, `r_5(115)=67`, `r_6(147)=95`.
 - **Bounded differences:** `β_3(D)` for D=1..13 is `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19`.
+- **Cutoff plateau:** Neon 4 computed `β_3(D)=8/27` for `19≤D≤26`. A separate C++ implementation checks all D=19 upper inequalities and the same periodic word through D=26. See `lab/neon_plateau_replay/`.
 - **The three flows:** N (density increment), D (bounded differences), k (digital staircase). #142 is their commutation; the scale comparison is a partial result off a log-density-zero set.
 
 ## Repo map
@@ -116,7 +117,7 @@ CI runs `python scripts/gen_tables.py`, `python lab/analysis.py`, and the tests.
 - **"Shape pinned down" is too strong.** The window allows no exponent limit; say "window", not "shape".
 - **`erdos_142.answer` is `sorry`.** The literal theorem is `IsEquivalent.refl` with `answer := r`; the mathematical content is the informal formula-class convention.
 - **The main Lean theorem lacks `3 ≤ k`.** k=0,1,2 are degenerate; patch before formalising.
-- **`~` needs eventual nonzero.** Add `∀ᶠ N, answer k N ≠ 0` or use a nonzero condition.
+- **Ratio and equivalence.** The quotient criterion uses eventual nonvanishing. An equivalent candidate inherits the eventual positivity of `r_k`. See [the formal audit](seats/astra-formula-audit.md).
 - **The OpenAI paper's headline is paper-only.** The Lean proves a weaker `(log log N)^{1+η}` bound; do not cite the paper's `(log N)^{ε}` as kernel-checked.
 - **The teorth `formal_status` vs `formalized` fields are different.** `formal_status` is proof status; `formalized` is statement status.
 - **OEIS data is CC-BY-NC 4.0.** Attribute; do not relicense.

@@ -3,7 +3,10 @@ C01	OpenAI paper: r_k <= N exp(-c (log N)^eps) for all k	OpenAI Lean: r_k <= N e
 C02	#3 informal status open	#3 formal status Lean	status	open	teorth note: not human-digested; keep both
 C03	Prior dossier: frontier 1/9	Raghavan 2026: frontier 1/6	value	closed	1/6 wins for k=3; keep 1/9 as dated snapshot
 C04	"Shape pinned down"	Window [1/6,1/2] allows no exponent limit	strength	closed	use "window", not "shape"
-C05	T1 Behrend-optimal (1/2)	T2 log-power (0)	value	open	belief market; signposts
+C05	T1 Behrend-optimal (1/2)	T2 log-power (0)	value	refuted	The k=3 log-power side contradicts Raghavan Theorem 1.4. T1 remains open.
 C06	D-flow fit at D<=13: all exponents fit	Claim of a D-flow exponent	strength	open	do not overfit; extend D
 C07	Formal answer := sorry	Informal problem meaningful	logic	open	formula class; vacuity proof
 C08	Naive LP relaxation linear	Integrality gap small	value	closed	LP is linear; need hierarchy
+AS-C1	Initial segments minimize for every step cardinality	4/7 for {1,3} is less than 2/3 for {1,2}	value	refuted	The unrestricted diameter counterexample and the positive sharp pair theorem are both retained in seats/astra-pair-formulas.md.
+AS-C2	Cairn's original C-58 upload failed in its pinned environment	555tery's revised commit passes the local Lean and kernel replay	revision	fixed	Two different revisions. See seats/astra-constant-replay.md.
+AS-C3	0,1,4,5 mod 7 is a valid four-site witness	1,4,0 is an occupied step-three triple	witness	refuted	SparseSteps.rejectedMask records the failed mask. SparseSteps.sevenPeriodic checks 0,2,3,5.

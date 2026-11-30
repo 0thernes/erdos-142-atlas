@@ -1,0 +1,162 @@
+[
+  {
+    "steps": [
+      1,
+      9
+    ],
+    "proof": {
+      "k": 3,
+      "cutoff": 9,
+      "vertices": 66012,
+      "edges": 111759,
+      "density": "12/19",
+      "periodic_word": "0101101101011011011",
+      "first_progression": {
+        "start_mod_period": 7,
+        "positive_step": 2
+      },
+      "potential_iterations": 18,
+      "prefix_excess_numerator": 24
+    }
+  },
+  {
+    "steps": [
+      2,
+      9
+    ],
+    "proof": {
+      "k": 3,
+      "cutoff": 9,
+      "vertices": 75076,
+      "edges": 127071,
+      "density": "7/11",
+      "periodic_word": "00111001111",
+      "first_progression": {
+        "start_mod_period": 2,
+        "positive_step": 1
+      },
+      "potential_iterations": 18,
+      "prefix_excess_numerator": 20
+    }
+  },
+  {
+    "steps": [
+      3,
+      10
+    ],
+    "proof": {
+      "k": 3,
+      "cutoff": 10,
+      "vertices": 288684,
+      "edges": 487633,
+      "density": "5/8",
+      "periodic_word": "0101011010101111",
+      "first_progression": {
+        "start_mod_period": 12,
+        "positive_step": 1
+      },
+      "potential_iterations": 34,
+      "prefix_excess_numerator": 21
+    }
+  },
+  {
+    "steps": [
+      4,
+      9
+    ],
+    "proof": {
+      "k": 3,
+      "cutoff": 9,
+      "vertices": 97344,
+      "edges": 167128,
+      "density": "7/11",
+      "periodic_word": "0101101011010110101111",
+      "first_progression": {
+        "start_mod_period": 18,
+        "positive_step": 1
+      },
+      "potential_iterations": 37,
+      "prefix_excess_numerator": 36
+    }
+  },
+  {
+    "steps": [
+      5,
+      9
+    ],
+    "proof": {
+      "k": 3,
+      "cutoff": 9,
+      "vertices": 107653,
+      "edges": 181675,
+      "density": "9/14",
+      "periodic_word": "00000111111111",
+      "first_progression": {
+        "start_mod_period": 5,
+        "positive_step": 1
+      },
+      "potential_iterations": 27,
+      "prefix_excess_numerator": 50
+    }
+  },
+  {
+    "steps": [
+      7,
+      9
+    ],
+    "proof": {
+      "k": 3,
+      "cutoff": 9,
+      "vertices": 153664,
+      "edges": 247744,
+      "density": "16/25",
+      "periodic_word": "0101010101010101011111111",
+      "first_progression": {
+        "start_mod_period": 17,
+        "positive_step": 1
+      },
+      "potential_iterations": 43,
+      "prefix_excess_numerator": 126
+    }
+  },
+  {
+    "steps": [
+      8,
+      9
+    ],
+    "proof": {
+      "k": 3,
+      "cutoff": 9,
+      "vertices": 200704,
+      "edges": 323584,
+      "density": "11/17",
+      "periodic_word": "00110110111011011",
+      "first_progression": {
+        "start_mod_period": 8,
+        "positive_step": 1
+      },
+      "potential_iterations": 24,
+      "prefix_excess_numerator": 96
+    }
+  },
+  {
+    "steps": [
+      9,
+      10
+    ],
+    "proof": {
+      "k": 3,
+      "cutoff": 10,
+      "vertices": 802816,
+      "edges": 1294336,
+      "density": "9/14",
+      "periodic_word": "0000000000111111111111111111",
+      "first_progression": {
+        "start_mod_period": 10,
+        "positive_step": 1
+      },
+      "potential_iterations": 27,
+      "prefix_excess_numerator": 90
+    }
+  }
+]

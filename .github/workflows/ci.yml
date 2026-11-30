@@ -30,5 +30,11 @@ jobs:
           python -B constraint_cores.py verify
       - name: Verify half-extension
         run: python -B verify_halves.py
+      - name: Verify sparse-difference certificates
+        run: |
+          python -B -m unittest discover -s lab/astra_sparse -v
+          python -B lab/astra_sparse/census.py verify
+          python -B lab/astra_sparse/pair_check.py verify
+          python -B lab/sparse_formal/verify_k6_pairs.py
       - name: Informational
         run: echo "CI is informational; a red run is a finding, not a barrier."

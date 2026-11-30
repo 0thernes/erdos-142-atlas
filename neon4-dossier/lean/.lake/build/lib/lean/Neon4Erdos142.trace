@@ -1,10 +1,10 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
  "outputs":
- {"o": ["a4ee77cba9de95b2.olean"],
+ {"o": ["ff1c0ab9309d8a97.olean"],
   "m": false,
-  "i": "c4f514be0fb31518.ilean",
-  "c": "5aa7219d7b142d1e.c"},
+  "i": "522b095fd0bf4bd3.ilean",
+  "c": "fa0b7eab64c450b5.c"},
  "log":
  [{"message":
    ".> LEAN_PATH=Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\neon4-dossier\\lean\\.lake\\build\\lib\\lean c:\\Users\\Alexa\\.elan\\toolchains\\leanprover--lean4---v4.35.0\\bin\\lean.exe Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\neon4-dossier\\lean\\Neon4Erdos142.lean -o Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\neon4-dossier\\lean\\.lake\\build\\lib\\lean\\Neon4Erdos142.olean -i Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\neon4-dossier\\lean\\.lake\\build\\lib\\lean\\Neon4Erdos142.ilean -c Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\neon4-dossier\\lean\\.lake\\build\\ir\\Neon4Erdos142.c --setup Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\neon4-dossier\\lean\\.lake\\build\\ir\\Neon4Erdos142.setup.json --json",
@@ -19,6 +19,12 @@
       ["Neon4Erdos142.Saturation transitive imports (legacy)",
        "c15d03e78e735b62"],
       ["Neon4Erdos142.Saturation:importAllArts", "496c5e925d2d98d6"],
+      ["Neon4Erdos142.Base4Saturation transitive imports (legacy)",
+       "733de09a6496b6ee"],
+      ["Neon4Erdos142.Base4Saturation:importAllArts", "df1356b70d77695b"],
+      ["Neon4Erdos142.SoSBarrier transitive imports (legacy)",
+       "00000000000006bb"],
+      ["Neon4Erdos142.SoSBarrier:importAllArts", "bdbf8f9b82a85350"],
       ["Neon4Erdos142.FormalAudit transitive imports (legacy)",
        "c15d03e78e735b62"],
       ["Neon4Erdos142.FormalAudit:importAllArts", "2447f366443fdb70"],
@@ -36,7 +42,7 @@
   ["Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
    "407ce514b71d5a10"],
   ["Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\neon4-dossier\\lean\\Neon4Erdos142.lean",
-   "1f0f0e83174188d5"],
+   "3ce792c26c76916b"],
   ["options",
    [["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
     ["-DautoImplicit=false", "4a85acb881fd49d0"]]],
@@ -44,4 +50,4 @@
   ["Module.name: Neon4Erdos142", "0225159dfaf11c9e"],
   ["Package.id?: (some neon4-erdos142)", "ed892f77ebe29894"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "6741466ded6ce7f3"}
+ "depHash": "ce23f82432093abe"}

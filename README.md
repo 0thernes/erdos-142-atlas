@@ -14,6 +14,10 @@ This repository is a research dossier, a findings register, a computational lab,
 
 ---
 
+## Sparse differences and a stronger three-term construction
+
+The worst two forbidden steps for triples are dilates of `{1,3}`, with exact density `4/7`. The proof gives the density for every pair and extends to every prime progression length. A separate transfer theorem bounds the cost of replacing all differences by a sparse list. An independent Lean replay confirms 555tery’s lower-bound coefficient `2√ln(250/73)` while the exponent window remains `[1/6,1/2]`. [Sparse differences](seats/astra-sparse-differences.md) · [Pair formulas](seats/astra-pair-formulas.md) · [Constant replay](seats/astra-constant-replay.md)
+
 ## The one-paragraph correction
 
 The prior dossier said the three-term frontier was `1/9`. It is not. Raghavan's May 2026 theorem gives `r_3(N) ≤ N exp(−c (log N / log log N)^{1/6})`, so the unconditional window for the defect exponent is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the forbidden-difference cutoff `D` — that the prior dossier did not have. The problem is the **commutation of three renormalisation flows**: `N` (density increment), `D` (bounded differences), `k` (the digital staircase).
@@ -71,13 +75,13 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 
 ---
 
-## The five candidate truths
+## Five historical hypotheses and their current status
 
 | ID | Shape | Exponent | Evidence | Signpost |
 |---|---|---|---|---|
-| T1 | `N exp(−(c_k+o(1))(log N)^{p_k})` | `p_3=1/2` | Behrend/EHPS; Kalai 2024 "common belief 1/2"; O-C1 | matching 1/2 upper bound; constant < 2.220 |
-| T2 | `N/(log N)^{θ_k+o(1)}` | `θ_3≈1` | Erdős #3 threshold; 2009 poll 8/17 | upper bound θ>1; construction θ>0 |
-| T3 | intermediate | `α∈(0,1/2)` | method-limited | new method α>1/6; construction α<1/2 |
+| T1 | `N exp(−(c_k+o(1))(log N)^{p_k})` | `p_3=1/2` | Behrend/EHPS; Kalai 2024 "common belief 1/2"; O-C1 | matching 1/2 exponent upper bound remains open |
+| T2 | `N/(log N)^{θ_k+o(1)}` | finite `θ_3` | historical poll hypothesis | refuted for `k=3` by Raghavan’s Theorem 1.4 |
+| T3 | intermediate | `1/6 ≤ α < 1/2` at `k=3` | current defect window | a matching upper and lower exponent would identify `α` |
 | T4 | no limit | — | jleng01's question; Salem–Spencer two limits | non-convergence proof; subsequence formula |
 | T5 | ill-posed | — | formula class unspecified; `answer` hole | formal definition of formula class |
 

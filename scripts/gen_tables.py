@@ -23,8 +23,8 @@ BOUNDS = [
     ("B005", "k=3", "r_3(N) <= N / (log N)^(1+c)", "Bloom-Sisask 2020", "upper", "broke log barrier", "verified", "arXiv 2007.03528"),
     ("B006", "k=3", "r_3(N) <= N (log log N)^5 / log N", "Sanders 2011", "upper", "log barrier", "verified", "Ann. Math. 174"),
     ("B007", "k=3", "r_3(N) = O(N / log log N)", "Roth 1953", "upper", "first nontrivial", "verified", "J. London Math. Soc. 28"),
-    ("B008", "k=3", "r_3(N) >= N exp(-(2.220+o(1)) sqrt(log N))", "EHPS 2024", "lower", "best known constant (natural log)", "reported", "arXiv 2406.12290"),
-    ("B009", "k=3", "r_3(N) >= N 2^(-(2.667+o(1)) sqrt(log_2 N))", "EHPS 2024", "lower", "base-2 form of B008", "reported", "arXiv 2406.12290"),
+    ("B008", "k=3", "r_3(N) >= N exp(-(2 sqrt(ln(24/7))+o(1)) sqrt(ln N))", "EHPS 2024", "lower", "EHPS construction, natural logs", "reported", "arXiv 2406.12290"),
+    ("B009", "k=3", "r_3(N) >= N 2^(-(2 sqrt(log_2(24/7))+o(1)) sqrt(log_2 N))", "EHPS 2024", "lower", "base-2 form of B008", "reported", "arXiv 2406.12290"),
     ("B010", "k=3", "r_3(N) >= N 2^(-(2.828+o(1)) sqrt(log_2 N))", "Behrend 1946", "lower", "classical sphere", "verified", "PNAS 32"),
     ("B011", "k=4", "r_4(N) <= N / (log N)^c", "Green-Tao 2017", "upper", "some c>0", "verified", "Mathematika 63"),
     ("B012", "k>=5", "r_k(N) <= N / exp((log log N)^(c_k))", "Leng-Sah-Sawhney 2024", "upper", "c_k>0, not summable", "verified", "arXiv 2402.17995"),
@@ -38,13 +38,14 @@ BOUNDS = [
     ("B020", "k=6", "r_6(147)=95", "OEIS A003005", "exact", "last tabulated", "verified", "OEIS b-file"),
     ("B021", "k=3,D=12", "beta_3(12)=56/177", "Raff-Zeilberger; verified", "bounded-difference", "period 177", "verified", "finite_range.json"),
     ("B022", "k=3,D=13", "beta_3(13)=6/19", "Raff-Zeilberger; verified", "bounded-difference", "period 19", "verified", "finite_range.json"),
-    ("B023", "k=3,D=19", "8/27 <= alpha_{3,19} <= 875/2774 < 6/19", "codex computation", "bounded-difference", "exact value open", "reported", "erdos142-codex-computation"),
+    ("B023", "k=3,D=19", "8/27 <= alpha_{3,19} <= 875/2774 < 6/19", "codex computation", "bounded-difference", "historical enclosure; ASB09 gives the exact value", "reported", "erdos142-codex-computation"),
     ("B024", "k=3", "G_3 = log(N/r_3); 1/6 <= liminf log G_3/loglog N <= limsup <= 1/2", "synthesis", "window", "defect exponent", "derived", "ATLAS section 1"),
-    ("B025", "k=3", "r_3/r_4 at N=142 is 0.568965...", "opus lab", "finite ratio", "decreasing in N?", "computed", "lab_results.json E7"),
-    ("B026", "k=4", "r_4/r_5 at N=115 is 0.746268...", "opus lab", "finite ratio", "decreasing in N?", "computed", "lab_results.json E7"),
-    ("B027", "k=5", "r_5/r_6 at N=115 is 0.870129...", "opus lab", "finite ratio", "increasing in k at fixed N", "computed", "lab_results.json E7"),
-    ("B028", "k=3", "r_3/r_4 -> 0 for some fixed j in {3,...,64}", "FRONTIER", "derived", "some adjacent ratio has liminf 0", "derived", "FRONTIER section 3"),
-    ("B029", "#3", "divergent reciprocal sum => arbitrarily long APs", "OpenAI 2026 / Bloom-Sisask k=3", "theorem", "k=3 verified; k>=4 paper-only", "mixed", "erdosproblems.com/3"),
+    ("B025", "k=3", "r_3/r_4 at N=142 is 0.568965...", "opus lab", "finite ratio", "decreasing in N?", "computer-assisted", "lab_results.json E7"),
+    ("B026", "k=4", "r_4/r_5 at N=115 is 0.746268...", "opus lab", "finite ratio", "decreasing in N?", "computer-assisted", "lab_results.json E7"),
+    ("B027", "k=5", "r_5/r_6 at N=115 is 0.870129...", "opus lab", "finite ratio", "increasing in k at fixed N", "computer-assisted", "lab_results.json E7"),
+    ("B028", "3 <= j <= 64", "There exists a fixed j in {3,...,64} with liminf_{N->infinity} r_j(N)/r_{j+1}(N) = 0", "FRONTIER", "derived", "subsequence conclusion with the index unspecified", "derived", "FRONTIER.md section 3"),
+    ("B029", "#3, k=3", "A set of positive integers with divergent reciprocal sum contains a nontrivial 3-AP", "Bloom-Sisask 2020", "theorem", "consequence of r_3(N) << N/(log N)^(1+c) for some c>0", "verified", "arXiv:2007.03528"),
+    ("B029H", "#3, fixed k>=4", "A set of positive integers with divergent reciprocal sum contains a k-AP of positive common difference for every fixed k>=4", "OpenAI 2026, family 159", "theorem", "upstream Lean reciprocal-sum conclusion using the weaker quantitative input B014; the stronger B013 bound is paper-only", "reported", "openai/math@adc7f124, lean/docs/159.md and lean/ComparatorChallenges/ErdosReciprocal.lean"),
     ("B030", "#140", "r_3(N) << N/(log N)^C for all C", "Kelley-Meka 2023", "theorem", "k=3", "verified", "erdosproblems.com/140"),
     ("B031", "#139", "r_k(N)=o(N)", "Szemerédi 1975", "theorem", "all fixed k", "verified", "Acta Arith. 27"),
     ("B032", "cap set F_3^n", "2.2^n <= r_3(F_3^n) <= 2.756^n", "Edell; Ellenberg-Gijswijt", "bounds", "exact base open", "reported", "Annals 2017"),
@@ -59,11 +60,25 @@ BOUNDS = [
     ("B041", "Ruzsa translation-invariant", "generic power-law", "Ruzsa", "conjecture", "AP equation degenerate", "reported", "Ruzsa 1993"),
     ("B042", "order of magnitude", "unknown for any k", "open", "open", "fine log-power open", "verified", "erdosproblems.com/142"),
     ("B043", "k=3,D=14..16", "beta_3(14)=beta_3(15)=beta_3(16)=6/19", "canonical lab 2026-11-29", "bounded-difference", "new exact certificates; 6/19 plateau D=13..16", "computer-assisted", "lab/out/beta3_D14..16.json"),
-    ("B044", "k=3,D=19", "no periodic word of period <= 68 beats 8/27; 8/27 at period 27", "cross_model_audit + period19.py", "bounded-difference", "strengthens the D=19 lower bound", "computer-assisted", "results_period_check_D19.json"),
+    ("B044", "k=3,D=19", "maximum density over words of period 1 through 68 is 8/27, attained at period 27", "cross_model_audit + period19.py", "bounded-difference", "period-bounded optimum; the period-27 witness gives the unrestricted lower bound 8/27", "computer-assisted", "erdos142-opus-computation/cross_model_audit/results_period_check_D19.json and period19.py"),
     ("B045", "k=3", "I_3(N) exact to N=32; log2 I_3/r_3 in [1.60,1.78] at N=20..32", "canonical lab + Neon4", "entropy", "counting bridge data", "computer-assisted", "lab/out/entropy.json"),
     ("B046", "k=3", "|states(beta_3(D))| = I_3(2D) for D=1..16", "canonical lab (two implementations)", "identity", "state-space identity", "computer-assisted", "lab/out/results.json state_identity"),
     ("B047", "k=3", "r_3 exact to N=152 (C solver); max-set counts = OEIS A262347 to N=108", "opus track", "exact", "extends OEIS 211? no: 152 < 211; counts extend A262347", "reported", "erdos142-opus-computation/results"),
+    ("B050", "k=3", "r_3(N) >= N exp(-C sqrt(log N)) eventually, for every C > 2 sqrt(ln(250/73)) = 2.219010118...", "555tery (Lean, Cairn C-58); replayed by Astra", "lower", "improves EHPS 2.220039; exponent stays 1/2; kernel-checked [propext, Classical.choice, Quot.sound]", "proof-checked", "seats/astra-constant-replay.md; github.com/555tery/quandle-orbit-series b5741cbf"),
+    ("B049", "k=3", "r_3(N) / (C N/(log N)^A) -> 0 for fixed real A and C>0", "Raghavan 2026; Codex deduction", "deduction", "Raghavan supplies the bound; Lean checks the generic exclusion lemma", "derived", "arXiv 2603.27045v3 Thm 1.4; seats/astra-formula-audit.md"),
 ]
+
+BOUNDS.extend([
+    ("ASB01", "size s_N of a constant-factor three-term sparse core", "s_N >= exp(c_K (log N/log log N)^(1/3)) eventually for fixed K", "Codex atlas using Raghavan and Behrend", "lower", "uniform over the chosen lists of steps", "derived", "seats/astra-sparse-differences.md A2"),
+    ("ASB02", "gamma_k(s), k>=3", "r_k(s)/(4s-2) <= gamma_k(s) <= r_k(s)/s", "Codex atlas 2026", "two-sided", "uniform in k and s", "derived", "seats/astra-sparse-differences.md A1"),
+    ("ASB03", "gamma_k(2), prime k>=3", "(k-1)^2/(k^2-k+1), unique primitive pair {1,k}", "Codex atlas 2026", "exact", "minimum over arbitrary step magnitudes", "derived", "seats/astra-pair-formulas.md"),
+    ("ASB04", "gamma_4(2)", "2/3, unique primitive pair {1,2}", "Codex atlas 2026", "exact", "composite length", "derived", "seats/astra-pair-formulas.md"),
+    ("ASB05", "gamma_3(3)", "1/2, unique primitive triple {1,2,3}", "Codex atlas using Kravitz", "exact", "three-step minimax", "derived", "seats/astra-sparse-differences.md A4"),
+    ("ASB06", "gamma_3(4)", "4/9, unique primitive quadruple {1,2,3,4} using Yi-Gill-Bu", "Codex atlas using Yi-Gill-Bu 2026", "exact", "depends on external spectrum classification", "paper-only", "seats/astra-sparse-differences.md A5"),
+    ("ASB07", "gamma_3(5)", "1/3 <= gamma_3(5) <= 16/37", "Codex atlas 2026; five-speed runner bound", "two-sided", "unbounded step magnitudes", "derived", "seats/astra-sparse-differences.md A6"),
+    ("ASB09", "beta_3([D]), 19<=D<=26", "8/27", "Neon 4, independently replayed in C++", "exact", "all sequences, length-three APs", "computer-assisted", "neon4-dossier/lab/results/beta_exact_rust.jsonl; lab/neon_plateau_replay/README.md"),
+    ("ASB08", "gamma_(p+1)(2), p odd prime", "(p-1)/p, attained at {1,2}", "Codex atlas 2026", "exact", "prime-successor progression lengths", "derived", "seats/astra-pair-formulas.md"),
+])
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
@@ -254,45 +269,45 @@ add("B25","blindspot","Anything","No comparison to cap set exponent.","portal","
 add("B26","error","Everything","Prior dossier's 1/9 is superseded by Raghavan 1/6.","FRONTIER","correct","fixed","verified")
 add("B27","gap","Everything","Kıral claim unverified; AI-generated.","Zenodo 24643030","verify","open","unverified")
 add("B28","conflict","Psycho","OpenAI k=3 exponent not improved; paper claims all k.","FRONTIER","scope","open","reported")
-add("B29","derived","Illogical","G_3 window: 1/6 <= liminf <= limsup <= 1/2.","ATLAS s1","formalize","open","derived")
+add("B29","gap","Illogical","G_3 window: 1/6 <= liminf <= limsup <= 1/2.","ATLAS s1","formalize","open","derived")
 add("B30","issue","Everything","Four targets conflated: exponent, constant, multiplicative, relative.","ATLAS s1","discipline","open","derived")
 
 # D-flow
-add("D01","gap","Distorted","beta_k(D) computed only D<=13 (k=3), D<=6 (k=4), D<=5 (k=5).","Raff-Zeilberger","extend","open","verified")
-add("D02","weird","Weird","beta_3(12)=56/177; 177-cycle unique; period 19 reoptimization; 2/3363 drop.","finite_range","analyze","open","verified")
-add("D03","gap","Unknown","Exact alpha_{3,19} open: 8/27 <= alpha <= 875/2774.","codex README","compute","open","reported")
-add("D04","insight","Weird","54/202 lattice; 13 minimal sufficient; 19 maximal insufficient; same density, different constraints.","constraint_cores","dedupe case","open","verified")
+add("D01","gap","Distorted","Raff-Zeilberger historical table ended at D=13 (k=3), D=6 (k=4), D=5 (k=5).","Raff-Zeilberger; ASB09","retain historical coverage","fixed","verified")
+add("D02","blindspot","Weird","beta_3(12)=56/177; 177-cycle unique; period 19 reoptimization; 2/3363 drop.","finite_range","analyze","open","verified")
+add("D03","gap","Unknown","Historical D=19 gap 8/27 <= alpha <= 875/2774 closed at the lower endpoint.","codex README; neon4-dossier/lab/results/beta_exact_rust.jsonl; lab/neon_plateau_replay/README.md","exact plateau through D=26","fixed","computer-assisted")
+add("D04","blindspot","Weird","54/202 lattice; 13 minimal sufficient; 19 maximal insufficient; same density, different constraints.","constraint_cores","dedupe case","open","verified")
 add("D05","gap","Unknown","Slow variation of beta or delta open; cleanest route.","SCALE_COMPARISON","prove/test","open","derived")
-add("D06","derived","Distorted","Sandwich 1 <= delta(L_D)/beta(D) <= 1+D/L_D < k/(k-1).","SCALE_COMPARISON","use","open","derived")
-add("D07","derived","Distorted","delta(L_D)/beta(D)->1 outside log-density-zero set.","SCALE_COMPARISON","control exceptions","open","derived")
+add("D06","gap","Distorted","Sandwich 1 <= delta(L_D)/beta(D) <= 1+D/L_D < k/(k-1).","SCALE_COMPARISON","use","open","derived")
+add("D07","gap","Distorted","delta(L_D)/beta(D)->1 outside log-density-zero set.","SCALE_COMPARISON","control exceptions","open","derived")
 add("D08","gap","Unknown","Pointwise control of exceptional cutoffs open.","SCALE_COMPARISON","program","open","derived")
-add("D09","weird","Weird","Density 4/9 plateau D=4..8; 56/177 at 12; 6/19 at 13; period jumps.","Raff-Zeilberger","explain","open","verified")
-add("D10","conjecture","All","Conjecture D1: log(1/beta_k(D)) = (c_k+o(1))(log D)^{1/ceil(log2 k)}.","ATLAS s3","test","open","conjecture")
+add("D09","blindspot","Weird","Density 4/9 plateau D=4..8; 56/177 at 12; 6/19 at 13; period jumps.","Raff-Zeilberger","explain","open","verified")
+add("D10","problem","All","Conjecture D1: log(1/beta_k(D)) = (c_k+o(1))(log D)^{1/ceil(log2 k)}.","ATLAS s3","test","open","conjecture")
 add("D11","gap","Distorted","Finite-range table stopped at D=13; now beta_3(14)=beta_3(15)=beta_3(16)=6/19 with full certificates (period-19 word 0000000101001100101, first new step 19).","lab/out/beta3_D14..16.json","extend to D=17..20","fixed","computer-assisted")
 add("D12","blindspot","Meta","State-space identity |states(beta_3(D))| = I_3(2D) verified for D=1..16 by two independent implementations (codex automaton vs DFS counting; Neon4 matches at N<=24).","lab/out/results.json state_identity","state as a theorem in Lean","fixed","computer-assisted")
 add("D13","hole","Unknown","Entropy bridge ratio log2 I_3/r_3 fluctuates 1.60-1.78 over N=20..32 with no trend to 1; the all-N sharp ratio is open.","lab/out/entropy.json","extend to N=60","open","computer-assisted")
 add("D14","concern","Distorted","Slow-variation ratios beta(2D)/beta(D) ~ 27/38 = 0.711 at D=7,8; far from 1; slow variation untestable at this scale.","lab/out/results.json slow_variation","larger D or a proof","open","computer-assisted")
 add("D15","concern","Distorted","Automaton state growth ~1.44x per D (I_3(2D) growth); D=17..20 needs ~3.6M-10M states; pure Python infeasible beyond ~D=18.","CROSS_MODEL R5","compiled max-plus","open","derived")
-add("D16","issue","Unknown","D=19 periodic witness: no period<=68 word beats 8/27; 8/27 attained at period 27 (cross-model audit); exact alpha_{3,19} still open.","period19.py; cross_model_audit","larger period search","open","computer-assisted")
-add("D17","insight","Meta","Corollary: the D-flow decay rate is locked to the N-flow (|log(1/beta(D)) - G_3(L_D)| <= log(k/(k-1))); the D-flow's independent value is the certificate structure, not the exponent.","ATLAS s3.5","state precisely","open","derived")
+add("D16","issue","Unknown","D=19 bounded-period check found no improvement through period 68. Neon later obtained the unrestricted upper bound.","period19.py; cross_model_audit; ASB09","preserve both scopes","accepted","computer-assisted")
+add("D17","blindspot","Meta","Corollary: the D-flow decay rate is locked to the N-flow (|log(1/beta(D)) - G_3(L_D)| <= log(k/(k-1))); the D-flow's independent value is the certificate structure, not the exponent.","ATLAS s3.5","state precisely","open","derived")
 
 # Methods
 add("M01","gap","Weird","Polynomial method fails over Z; carry obstruction.","cap set","digital method","open","reported")
 add("M02","blindspot","Anything","No finite-field -> integer transfer theorem.","Kalai","compression","open","reported")
-add("M03","weird","Opposite","Convex geometry underexplored; midpoint-free.","Behrend","Brunn-Minkowski","open","derived")
-add("M04","nonsense","Nonsense","Random heuristic N^{-2/k} wrong.","folklore","structured models","open","verified")
+add("M03","blindspot","Opposite","Convex geometry underexplored; midpoint-free.","Behrend","Brunn-Minkowski","open","derived")
+add("M04","error","Nonsense","Random heuristic N^{-2/k} wrong.","folklore","structured models","open","verified")
 add("M05","dilemma","Weird","Structure vs randomness unresolved.","KM/BS","inverse theorem","open","reported")
 add("M06","gap","Unreasonable","Density-increment loss not optimized; RG beta function unknown.","ATLAS","compute","open","derived")
 add("M07","concern","Unreasonable","RG fixed point not computed.","ATLAS","numerics","open","derived")
 add("M08","hole","Unknown","LSS constants enormous; no effective finite-N.","LSS24","explicit","open","reported")
 add("M09","gap","Opposite","Naive LP linear; strong hierarchy unexplored.","RESEARCH_ROUTES","Lasserre","open","derived")
-add("M10","weird","Bizarre","Coding/Delsarte unexplored; AP association scheme.","Behrend","scheme","open","derived")
+add("M10","blindspot","Bizarre","Coding/Delsarte unexplored; AP association scheme.","Behrend","scheme","open","derived")
 add("M11","gap","Opposite","No discrete Brunn-Minkowski for midpoint.","ATLAS","theorem","open","conjecture")
 add("M12","gap","Weird","No SoS degree analysis.","KM","SoS","open","derived")
 add("M13","issue","Anything","Containers/flag algebras not tried.","methods","pilot","open","derived")
 add("M14","gap","Anything","No quantitative entropy decrement.","ergodic","program","open","derived")
 add("M15","blindspot","Weird","No higher-order obstruction search.","U^{s+1}","search","open","derived")
-add("M16","weird","Weird","Quadratic vs cubic level sets untested.","Behrend","search","open","conjecture")
+add("M16","gap","Weird","Quadratic vs cubic level sets untested.","Behrend","search","open","conjecture")
 add("M17","gap","Weird","No construction search beyond EHPS.","EHPS","optimize","open","derived")
 add("M18","gap","Irrational","No constant optimization.","2.667","search","open","derived")
 add("M19","concern","Psycho","AI proof search unverified.","OpenAI","audit","open","reported")
@@ -301,16 +316,16 @@ add("M21","gap","Creepy","No certified exact-value pipeline.","Ergezer","DRAT","
 add("M22","issue","Creepy","SAT hardness not mapped.","hard pocket","map","open","derived")
 add("M23","gap","Uncanny Valley","No finite-size scaling of data.","lab","fit","open","derived")
 add("M24","blindspot","Opposite","No span asymptotic.","adjunction","S(K)","open","derived")
-add("M25","weird","Weird","Greedy/Stanley densities unknown.","OEIS","compute","open","reported")
-add("M26","derived","Unreasonable","Countermodel: elementary properties do not force asymptotic.","RESEARCH_ROUTES","no-go","open","derived")
-add("M27","derived","Opposite","Saturation dual: smallest saturated >= c sqrt N; ternary N^{log_3 2}.","RESEARCH_ROUTES","bound","open","derived")
-add("M28","derived","Anything","Entropy bridge: log I_k = Theta(r_k); sharp ratio log-density-one.","MOR; Pollard-Codex","all-N","open","derived")
-add("M29","derived","Illogical","Four targets: exponent, constant, multiplicative, relative.","ATLAS","discipline","open","derived")
-add("M30","derived","Distorted","Scale-change cost delta(L_D)/beta(D).","SCALE_COMPARISON","control","open","derived")
+add("M25","gap","Weird","Greedy/Stanley densities unknown.","OEIS","compute","open","reported")
+add("M26","hole","Unreasonable","Countermodel: elementary properties do not force asymptotic.","RESEARCH_ROUTES","no-go","open","derived")
+add("M27","gap","Opposite","Saturation dual: smallest saturated >= c sqrt N; ternary N^{log_3 2}.","RESEARCH_ROUTES","bound","open","derived")
+add("M28","gap","Anything","Entropy bridge: log I_k = Theta(r_k); sharp ratio log-density-one.","MOR; Pollard-Codex","all-N","open","derived")
+add("M29","issue","Illogical","Four targets: exponent, constant, multiplicative, relative.","ATLAS","discipline","open","derived")
+add("M30","concern","Distorted","Scale-change cost delta(L_D)/beta(D).","SCALE_COMPARISON","control","open","derived")
 
 # Computation
-add("C01","creepy","Creepy","20-term plateau N=174..193/40.","b-file","analyze","open","verified")
-add("C02","creepy","Uncanny Valley","Exact density 0.204 at 211 vs Behrend 0.006.","lab","scaling","open","computed")
+add("C01","blindspot","Creepy","20-term plateau N=174..193/40.","b-file","analyze","open","verified")
+add("C02","concern","Uncanny Valley","Exact density 0.204 at 211 vs Behrend 0.006.","lab","scaling","open","computer-assisted")
 add("C03","gap","Opposite","S(K) not tabulated.","A003002","compute","open","derived")
 add("C04","hole","Creepy","Certificates not archived.","Ergezer","DRAT/LRAT","open","reported")
 add("C05","concern","Creepy","Hard pocket 20/45, 2 T1c.","arXiv 2606.04016","replicate","open","reported")
@@ -318,7 +333,7 @@ add("C06","gap","Everything","No benchmark.","atlas","build","open","derived")
 add("C07","concern","Creepy","Hard pocket may be solver artifact.","Ergezer","map","open","reported")
 add("C08","blindspot","Creepy","Exact lane not asymptotic.","SciNet","tiers","open","reported")
 add("C09","gap","Creepy","r_4/r_5/r_6 shallower.","OEIS","extend","open","verified")
-add("C10","weird","Weird","Forest fire density unknown.","A229037","compute","open","reported")
+add("C10","gap","Weird","Forest fire density unknown.","A229037","compute","open","reported")
 add("C11","gap","Creepy","No data for N>211.","OEIS","extend","open","verified")
 add("C12","gap","Creepy","No certificates for A003003-A003005.","OEIS","build","open","derived")
 add("C13","issue","Everything","b-file CC-BY-NC.","OEIS","attribute","open","verified")
@@ -332,11 +347,11 @@ add("C20","gap","Everything","No benchmark leaderboard.","atlas","build","open",
 add("C21","issue","Creepy","43-witness not rechecked.","arXiv","replicate","open","reported")
 add("C22","concern","Creepy","44-set may exist at 213+.","SAT","search","open","derived")
 add("C23","gap","Illogical","No Lean proof of S(44).","Lean","encode","open","derived")
-add("C24","weird","Weird","Non-unique extremal sets.","OEIS","enumerate","open","reported")
+add("C24","blindspot","Weird","Non-unique extremal sets.","OEIS","enumerate","open","reported")
 add("C25","gap","Creepy","No count of extremal sets.","lab","enumerate","open","derived")
-add("C26","creepy","Creepy","Two-limit Salem-Spencer count: 1 vs 1.2915 at 3^j and 2*3^j.","lab E6","no-constant","open","computed")
-add("C27","creepy","Uncanny Valley","Behrend normalized constant 2.45-10.97; 22 local maxima.","lab E8","fit","open","computed")
-add("C28","creepy","Creepy","r3/r4 0.569 at 142; r4/r5 0.746; r5/r6 0.870.","lab E7","asymptotic?","open","computed")
+add("C26","concern","Creepy","Two-limit Salem-Spencer count: 1 vs 1.2915 at 3^j and 2*3^j.","lab E6","no-constant","open","computer-assisted")
+add("C27","concern","Uncanny Valley","Behrend normalized constant 2.45-10.97; 22 local maxima.","lab E8","fit","open","computer-assisted")
+add("C28","gap","Creepy","r3/r4 0.569 at 142; r4/r5 0.746; r5/r6 0.870.","lab E7","asymptotic?","open","computer-assisted")
 
 # Meta / sociology
 add("X01","concern","Psycho","AI-proof ecosystem trust crisis.","Bloom","provenance","open","reported")
@@ -344,7 +359,7 @@ add("X02","conflict","Psycho","#3 open/Lean.","teorth","split","open","verified"
 add("X03","blindspot","Psycho","Hostile seats not peer review.","audit","calibrate","open","reported")
 add("X04","issue","Psycho","Lean weaker than paper.","docs 159","audit","open","reported")
 add("X05","dilemma","Irrational","Prize mismatch.","prize","tiers","open","derived")
-add("X06","nonsense","Nonsense","Public myths.","atlas","myth-busting","open","derived")
+add("X06","concern","Nonsense","Public myths.","atlas","myth-busting","open","derived")
 add("X07","blindspot","Unreasonable","Method monoculture.","literature","portfolio","open","reported")
 add("X08","concern","Psycho","AI slop.","OpenAI","ladder","open","reported")
 add("X09","issue","Everything","0thernes standards.","build-standard","ledger","open","verified")
@@ -376,6 +391,29 @@ add("X34","issue","Psycho","Kıral aiXiv 2611.03316 collides with arXiv graphene
 add("X35","blindspot","Meta","Cross-model register created: sibling dossiers dedupe-statused (Opus exact to N=152 + A262347; Neon4 I3<=24, nimbers, OGP, LP-nonmonotonic, zero-Mathlib Lean; mcode frontier).","CROSS_MODEL.md","merge audits P14","fixed","verified")
 add("X36","concern","Opposite","Neon4 LP dual hierarchy is non-monotonic at N=40: a finer relaxation can give a worse bound; naive dual bounds can mislead.","neon4-dossier lab probe_opposite_duals","hierarchy theory","open","reported")
 add("X37","issue","Psycho","MiniMax 3.1 Pro joined the seat roster; mcode-lab white paper and frontier classification pending canonical merge.","seats/PROVENANCE.md","P14 merge","open","reported")
+
+pair_note = "seats/astra-pair-formulas.md"
+sparse_note = "seats/astra-sparse-differences.md"
+formal_note = "seats/astra-formula-audit.md"
+replay_note = "seats/astra-constant-replay.md"
+census_note = "lab/astra_sparse/README.md"
+add("AS01","problem","Opposite","Every prime k has exact two-step densities and a unique primitive minimizing pair {1,k}.",pair_note,"composite case split","accepted","derived")
+add("AS02","conflict","Weird","Consecutive steps always minimize at fixed cardinality is false already for triples and two steps.",pair_note,"retain counterexample {1,3}","refuted","derived")
+add("AS03","gap","Everything","For arbitrary s forbidden steps the worst density is within a factor 4-2/s of r_k(s)/s.",sparse_note+" A1","relative ratio unknown","accepted","derived")
+add("AS04","problem","Distorted","Constant-factor sparse forcing for triples requires log(s) at least of order (log N/log log N)^(1/3).",sparse_note+" A2","upper construction for minimal core size","accepted","derived")
+add("AS05","issue","Opposite","Three-step minimax is 1/2, uniquely attained by dilations of {1,2,3}.",sparse_note+" A4; Kravitz Corollary 5.3","source-matched transfer","accepted","derived")
+add("AS06","concern","Unknown","Four-step minimax and uniqueness use Yi-Gill-Bu's external spectrum classification.",sparse_note+" A5; arXiv:2610.40694v1","external computation not locally replayed","accepted","paper-only")
+add("AS07","blindspot","Unknown","Five-step global minimax remains between 1/3 and 16/37.",sparse_note+" A6","unbounded step lists","open","derived")
+add("AS08","issue","All","All cardinality minima and ties in [9] certified; unique size-five minimizer {1,2,3,4,9}.",census_note+"; census.json","retain finite scope","accepted","computer-assisted")
+add("AS09","error","Illogical","The historical k=3 finite log-power hypothesis contradicts Raghavan Theorem 1.4.",formal_note+"; HYPOTHESES.md T2","keep refuted hypothesis","refuted","derived")
+add("AS10","error","Distorted","Bounded multiplicative error needs additive O(1) in the deficit; ratio one needs additive o(1).",formal_note,"correct target tables","fixed","derived")
+add("AS11","error","Illogical","Equivalence itself permits eventual zeros. A positive target forces an equivalent candidate to be eventually positive.",formal_note+"; lab/sparse_formal/FormulaAudit.lean","distinguish quotient test","fixed","proof-checked")
+add("AS12","conflict","Unknown","A later source revision of 555tery's three-term coefficient improvement passes the local Lean replay.",replay_note+" FC1-FC2","retain historical failed upload","accepted","proof-checked")
+add("AS13","bug","Creepy","The proposed mask {0,1,4,5} mod 7 contains the step-three triple (1,4,0).","lab/sparse_formal/LocalWindows.lean: rejectedMask","use {0,2,3,5}","refuted","proof-checked")
+add("AS14","dilemma","Strange","Prime and composite progression lengths have different worst two-step families already at k=4.",pair_note,"general composite formula open","accepted","derived")
+add("AS15","hole","All","The literature search did not establish historical priority for the exact pair and minimax formulations.",sparse_note+"; Landman 1999","credit proved inputs and existing finite computations","unknown","unverified")
+add("AS16","problem","Opposite","Every odd prime p gives a composite length p+1 with two-step minimum (p-1)/p.",pair_note,"remaining composite lengths","accepted","derived")
+add("AS17","issue","Strange","Exactly {1,2}, {1,3}, {1,4} up to dilation attain the six-term two-step minimum 4/5.","lab/sparse_formal/verify_k6_pairs.py; "+pair_note,"179 primitive pairs plus the large-step proof","accepted","computer-assisted")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t")

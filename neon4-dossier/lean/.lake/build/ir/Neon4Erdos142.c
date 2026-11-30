@@ -1,6 +1,6 @@
 // Lean compiler output
 // Module: Neon4Erdos142
-// Imports: public import Init public meta import Init public import Neon4Erdos142.Core public import Neon4Erdos142.Saturation public import Neon4Erdos142.FormalAudit public import Neon4Erdos142.Reductions public import Neon4Erdos142.ExactWitnesses
+// Imports: public import Init public meta import Init public import Neon4Erdos142.Core public import Neon4Erdos142.Saturation public import Neon4Erdos142.Base4Saturation public import Neon4Erdos142.SoSBarrier public import Neon4Erdos142.FormalAudit public import Neon4Erdos142.Reductions public import Neon4Erdos142.ExactWitnesses
 #include <lean/lean.h>
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wunused-parameter"
@@ -17,6 +17,8 @@ lean_object* initialize_Init(uint8_t builtin);
 lean_object* initialize_Init(uint8_t builtin);
 lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_Core(uint8_t builtin);
 lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_Saturation(uint8_t builtin);
+lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_Base4Saturation(uint8_t builtin);
+lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_SoSBarrier(uint8_t builtin);
 lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_FormalAudit(uint8_t builtin);
 lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_Reductions(uint8_t builtin);
 lean_object* initialize_neon4_x2derdos142_Neon4Erdos142_ExactWitnesses(uint8_t builtin);
@@ -37,6 +39,12 @@ res = initialize_neon4_x2derdos142_Neon4Erdos142_Core(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 res = initialize_neon4_x2derdos142_Neon4Erdos142_Saturation(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_neon4_x2derdos142_Neon4Erdos142_Base4Saturation(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_neon4_x2derdos142_Neon4Erdos142_SoSBarrier(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 res = initialize_neon4_x2derdos142_Neon4Erdos142_FormalAudit(builtin);

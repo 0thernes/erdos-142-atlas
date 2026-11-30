@@ -1,0 +1,7 @@
+{"plugins": [],
+ "package": "erdos142-patched",
+ "options": {"relaxedAutoImplicit": false, "autoImplicit": false},
+ "name": "Erdos142Patched",
+ "isModule": false,
+ "importArts": {},
+ "dynlibs": []}

@@ -1,0 +1,10 @@
+name = "erdos142-patched"
+version = "0.1.0"
+defaultTargets = ["Erdos142Patched"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Erdos142Patched"

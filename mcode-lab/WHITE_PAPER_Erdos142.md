@@ -4,7 +4,7 @@
 
 - **Principal Author & Responsible Human-in-the-Loop:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`; ORCID `0009-0006-8168-9648`)
 - **AI Assistance (disclosed, non-author):** MiniMax Code (MCode) - research execution, independent re-implementation, three-route cross-validation, and drafting under human supervision and accountability.
-- **Atlas Problem ID:** `Erdos142.erdos_142` (prize `10000 USD`, difficulty 83, status `open`)
+- **Atlas Problem ID:** `COMB-039` (*Sharp Quantitative Density Bounds for Szemerédi's Theorem (k >= 4 Arithmetic Progressions)*) - the atlas master record that the curated Left to Solve crosswalk maps to the registry entry `Erdos142.erdos_142` (*Erdos Problem 142*; prize `10000 USD`; difficulty 83; status `open`) with relation `primary` (`curated-override + normalized-title`).
 - **Epistemic Status of THIS document:** `[program-audited]` for every number marked *certified*; `[registry-indexed]` for historical and frontier claims; `[inherited-unverified]` for claims carried over from concurrent dossiers and not re-derived here; `[conjectural]` for proposed directions.
 - **Dual License:** Data/Documents `CC-BY-4.0`; Code/Tests `Apache-2.0`.
 
@@ -223,7 +223,7 @@ The single mismatch row is the entire content of Proposition 5.
 
 ### 3.6 Table 5 - the exact extremal function r_k(N) by integer programming
 
-`[program-audited]`. `r_k(N)` computed as an integer program (maximise the sum of binary variables subject to `sum_{j=0}^{k-1} x_{a+jd} <= k-1` for every arithmetic progression), solved by HiGHS through `scipy.optimize.milp`. The program was validated against exhaustive enumeration of all `2^n` subsets for every `k in {3,4,5}` and every `n <= 16`: **zero mismatches**. Full tables are in `research/runs/NT-006_erdos142_local_density/results/rk_tables.json`.
+`[program-audited]`. `r_k(N)` computed as an integer program (maximise the sum of binary variables subject to `sum_{j=0}^{k-1} x_{a+jd} <= k-1` for every arithmetic progression), solved by HiGHS through `scipy.optimize.milp`. The program was validated against exhaustive enumeration of all `2^n` subsets for every `k in {3,4,5}` and every `n <= 16`: **zero mismatches**. Full tables are in `research/runs/COMB-039_erdos142_local_density/results/rk_tables.json`.
 
 This is an *independent* route to `r_k(N)`: the previously stored half-extension table was produced by a bespoke branch-and-bound with interval caps, whereas these values come from a general-purpose MIP solver with a different formulation and a different search.
 
@@ -306,7 +306,7 @@ This section exists to prevent the paper from being misread as progress toward #
 ### 7.1 Layout
 
 ~~~
-research/runs/NT-006_erdos142_local_density/
+research/runs/COMB-039_erdos142_local_density/
   mcode_alpha.py        # independent solver library (M1/M2/M3 + certificate checks)
   mcode_selftest.py     # reproduces the 24 pre-existing certificates from scratch
   mcode_frontier.py     # 256-family table, extended cutoffs, bounded-period cap table
@@ -324,7 +324,7 @@ research/runs/NT-006_erdos142_local_density/
 ### 7.2 Command
 
 ~~~bash
-python research/runs/NT-006_erdos142_local_density/mcode_verify.py --all
+python research/runs/COMB-039_erdos142_local_density/mcode_verify.py --all
 ~~~
 
 ### 7.3 What the single verification command does

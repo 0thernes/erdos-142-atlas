@@ -165,21 +165,24 @@ salem = {
 # ---------------------------------------------------------------------------
 codex = ROOT / "erdos142-codex-computation" / "finite_range.py"
 beta_rows = []
-for D in range(1, 17):
+for D in range(1, 21):
     cached = OUT / f"beta3_D{D}.json"
     if cached.exists():
-        obj = json.loads(cached.read_text(encoding="utf-8"))
-        if obj.get("k") == 3 and obj.get("cutoff") == D:
-            frac = Fraction(obj["density"])
-            beta_rows.append({
-                "D": D, "beta": str(frac), "beta_float": float(frac),
-                "period": frac.denominator, "vertices": obj.get("vertices"),
-                "edges": obj.get("edges"),
-                "first_progression_step": obj.get("first_progression", {}).get("positive_step"),
-                "source": "cached certificate",
-            })
-            continue
-    if codex.exists():
+        try:
+            obj = json.loads(cached.read_text(encoding="utf-8"))
+            if obj.get("k") == 3 and obj.get("cutoff") == D:
+                frac = Fraction(obj["density"])
+                beta_rows.append({
+                    "D": D, "beta": str(frac), "beta_float": float(frac),
+                    "period": frac.denominator, "vertices": obj.get("vertices"),
+                    "edges": obj.get("edges"),
+                    "first_progression_step": obj.get("first_progression", {}).get("positive_step"),
+                    "source": "cached certificate",
+                })
+                continue
+        except Exception:
+            pass
+    if D <= 13 and codex.exists():
         cp = subprocess.run(
             [sys.executable, "-B", str(codex), "case", "--k", "3", "--cutoff", str(D)],
             cwd=str(codex.parent), capture_output=True, text=True, timeout=300,
@@ -197,7 +200,7 @@ for D in range(1, 17):
             "source": "fresh certificate",
         })
     else:
-        beta_rows.append({"D": D, "error": "finite_range.py not found"})
+        beta_rows.append({"D": D, "error": "pending or failed (see beta_extension.log)"})
 
 # slow-variation ratios beta(2D)/beta(D)
 by_D = {row["D"]: row for row in beta_rows if "beta" in row}
@@ -228,10 +231,11 @@ for row in beta_rows:
 
 # fits of log(1/beta) vs (log D)^p
 fits = {}
-if all("beta_float" in row for row in beta_rows):
+fit_rows = [row for row in beta_rows if "beta_float" in row]
+if len(fit_rows) >= 2:
     for p, label in [(1.0, "logD"), (0.5, "sqrt_logD"), (1/3, "logD_1_3"), (1/6, "logD_1_6")]:
-        xs = [(math.log(row["D"])) ** p for row in beta_rows if row["D"] >= 2]
-        ys = [math.log(1 / row["beta_float"]) for row in beta_rows if row["D"] >= 2]
+        xs = [(math.log(row["D"])) ** p for row in fit_rows if row["D"] >= 2]
+        ys = [math.log(1 / row["beta_float"]) for row in fit_rows if row["D"] >= 2]
         fits[label] = linfit(xs, ys)
 
 # ---------------------------------------------------------------------------

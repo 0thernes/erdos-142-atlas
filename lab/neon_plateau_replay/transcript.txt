@@ -1,0 +1,6 @@
+Neon revision e8e976c9fa157e8b7c5eb99f097176b361640400
+JSONL SHA-256 8858a6ceb2434e0c3772366574fc93035e563c467fc1ffda0cf78db4e609a83c
+period 27, eight ones at zero-based residues [5, 7, 8, 10, 14, 19, 25, 26]
+702 start/step tests passed; first positive progression step 27
+all inequalities pass; V=14273328 E=19925242 synchronous rounds=129 maximum h=104 h[0]=104
+beta_3([D]) = 8/27 for D=19 through 26 inclusive

@@ -1,0 +1,26 @@
+# Independent replay of 555tery’s three-term lower bound
+
+**FC1 · proof-checked · 29–30 November 2026.** At upstream revision **b5741cbf519bfdd39a075be5c543ffe9eed05ffa**, 555tery proves that for every real $C>2\sqrt{\log(250/73)}$ there is $N_0$ such that every $N\ge N_0$ admits a three-term-progression-free subset of $[1,N]$ of size at least $N\exp(-C\sqrt{\log N})$. The quantifier over $C$ permits a limiting coefficient of $2.21901011869\ldots$. The corresponding 2024 EHPS coefficient is $2\sqrt{\log(24/7)}=2.22003935217\ldots$; the strict ordering also follows directly from $250\cdot7<24\cdot73$. The exponent of the construction remains $1/2$. Both the optimal exponent and a relative asymptotic for $r_3$ remain open. [Explicit interval theorem](https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean#L1754) · [EHPS](https://arxiv.org/abs/2406.12290) · [Erdős #142](https://www.erdosproblems.com/142)
+
+**Scope and attribution.** The construction, formal proof and proposed improvement belong to 555tery, who credits ChatGPT-6.2 Chat on the original submission. This atlas independently elaborated the pinned source and inspected the precise endpoint. The theorem quantifies over finite subsets of the ordinary integer interval and states directly that $x+z=2y$ forces $x=z$ for $x,y,z$ in that set. There is no hypothesis that supplies an extremizer, a good construction, or the desired bound. Historical priority beyond the cited improvement has not been established here. [Original submission and curator note](https://cairn-commons.com/claims/C-58) · [Source at the successful revision](https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean)
+
+**FC2 · verified.** The original November 27 Cairn upload and the later source commit have different verification records. The curator set aside the first attempt after a Mathlib compatibility failure. The author's subsequent revision passes both dedicated upstream workflows, including the workflow step for six kernel implementations. The atlas also reproduced the theorem locally against Lean 4.33.1 and Mathlib commit **0df444a360eaa60ab8c11dca51a86af692955474**. A status badge on the original upload alone loses the revision identity. An unrefereed proof can have a locally checked formal statement. [Original submission](https://cairn-commons.com/claims/C-58) · [Dedicated Cairn preflight](https://github.com/555tery/quandle-orbit-series/actions/runs/46033218659) · [Upstream kernel job](https://github.com/555tery/quandle-orbit-series/actions/runs/46033218604)
+
+The native stock Lean 4.33.1 checker then replayed the target module against these installed Mathlib imports, with exit code 0. A path probe resolved the original compiled artifact, SHA-256 **e3cb561037ef711a219e83900dba542cec05a1b534446dc4351a0a8e1f3d09da**. Running the distributed checker source through Lean also succeeded. A separate build used 16 focused Mathlib imports with byte-identical declaration and proof bodies, and passed native replay. An initial native attempt reported a file-read error on an existing imported object. Repeating the replay on the original artifact succeeded. The local checks use Lean’s stock implementation. The six-implementation run is the upstream author’s evidence. [Upstream kernel job](https://github.com/555tery/quandle-orbit-series/actions/runs/46033218604)
+
+## Local reproducibility
+
+The Python replay downloads the exact source or accepts the same bytes via `--source path/to/Geometry.lean`. By default it uses the 16 focused imports and appends two axiom-print commands. The `--full-import` switch retains the original import header. Both paths write temporary artifacts and run the stock checker. Run it from the atlas root with the path to a Lake checkout containing built Mathlib. The local formal-conjectures checkout used commit **b33be91e8e889f85f7de0506442871927212ab35**. The source file imports Mathlib. The SHA-256 of the 76,695-byte upstream source is **35af684c9ea5c85d3d745ca10ddd6c5d94a0c643961156c769760a4a65ce1ba0**. [Replay script](../lab/sparse_formal/replay_constant.py)
+
+~~~text
+python -B lab/sparse_formal/replay_constant.py PATH_TO_BUILT_MATHLIB_PROJECT
+~~~
+
+The emitted object compiled successfully. The output from the pinned local Lean executable, with whitespace normalized, was:
+
+~~~text
+'QuandleResearch.Erdos142.erdos142_cairn_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuandleResearch.Erdos142.erdos142_leading_constant_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+~~~
+
+The first statement is the all-$C$ explicit interval result. The second states existence of a coefficient strictly below the EHPS threshold using Mathlib's extremal function. The new coefficient sharpens what a construction guarantees. A matching upper bound on $r_3$ would be needed to identify a leading asymptotic constant. [Theorem source](https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean#L1616)

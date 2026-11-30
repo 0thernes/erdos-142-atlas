@@ -6,7 +6,7 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 
 ## T1 — Behrend-optimal (the folklore)
 
-**Statement.** For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`; for k=3, exponent 1/2; `c_3 ≤ 2.220` (best known construction).
+**Statement.** For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`; for k=3, exponent 1/2; `c_3 ≤ 2√ln(250/73)` under the leading-constant hypothesis. [Replayed construction](seats/astra-constant-replay.md)
 **Evidence.** Behrend 1946; Elkin 2008; EHPS 2024; Kalai 2024: "common belief is 1/2"; the k-flow constructions have exactly this staircase.
 **Falsification.** A construction with exponent < 1/2 for k=3; an upper bound with exponent > 1/2; a proof that the constant is 0.
 **Status.** Open. **Label.** Conjecture (ours for the general staircase; folklore for k=3).
@@ -14,15 +14,15 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 ## T2 — Log-power
 
 **Statement.** `r_k(N) = N/(log N)^{θ_k+o(1)}` with `θ_k>0`; for k=3, θ≈1.
-**Evidence.** Erdős #3 threshold; 2009 poll 8/17 for `n/(log n)^c`; the KM/BS/Raghavan bounds are all of log-power type (with a stretched exponent).
-**Falsification.** A construction with density larger than any `N/(log N)^θ`; a proof that the exponent is 0.
-**Status.** Open. **Label.** Conjecture (folklore).
+**Historical evidence.** The 2009 poll included this possibility. For triples, Raghavan’s defect lower bound grows faster than every fixed multiple of `log log N`. [Theorem 1.4](https://arxiv.org/html/2603.27045v3)
+**Falsification for triples.** T2 requires `G_3(N)=(θ_3+o(1))log log N`, contradicting Theorem 1.4.
+**Status for the displayed universal statement and its `k=3` instance.** `refuted`. **Label.** `derived`. Historical poll provenance is retained.
 
 ## T3 — Intermediate
 
 **Statement.** `r_k(N) = N exp(−(c+o(1))(log N)^α)` with `0<α<1/2`; the truth is between Behrend and log-power.
 **Evidence.** The method's exponent has moved 1/12 → 1/9 → 1/6; the method may converge to an intermediate fixed point.
-**Falsification.** A construction at 1/2; a proof of 1/2; a no-limit theorem.
+**Falsification for triples.** Either a proof of exponent 1/2 or a proof that the exponent limit fails would refute T3. A construction at exponent 1/2 is compatible with T3. Raghavan already rules out `α<1/6`.
 **Status.** Open. **Label.** Conjecture.
 
 ## T4 — No limit
@@ -44,7 +44,7 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 ## O-C1 — The Digital Exponent Conjecture (our synthesis)
 
 **Statement.** For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with `c_k>0`.
-- k=3: exponent 1/2; `c_3 ≤ 2.220`.
+- At `k=3` the conjectured exponent is 1/2 and the checked construction gives `c_3 ≤ 2√ln(250/73)` if this constant exists.
 - k=4: 1/2; k=5..8: 1/3; k=9..16: 1/4; a devil's staircase.
 - The exponent is the binary information content of k; the constant is a sphere-packing constant.
 **Evidence.** Rankin/O'Bryant/Hunter lower bounds; EHPS constant; the k-flow's dimension `⌈log₂ k⌉`.
@@ -101,7 +101,7 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 |---|---|---|
 | T-exponent | `log G_k/log log N → θ_k` | the power of log N |
 | T-constant | `G_k/(log N)^{θ_k} → c_k` | the leading constant |
-| T-multiplicative | `r_k = N exp(−(c_k+o(1))(log N)^{θ_k})` | bounded multiplicative |
+| T-multiplicative | `G_k = c_k(log N)^{θ_k} + O(1)` | bounded multiplicative error against the displayed model |
 | T-relative | `r_k = (1+o(1))F_k` | #142 |
 
 A proof of T-exponent with θ=1/6 is not a proof of #142. A proof of T-relative with `F=N exp(−c(log N)^{1/2})` is.
@@ -110,13 +110,13 @@ A proof of T-exponent with θ=1/6 is not a proof of #142. A proof of T-relative 
 
 | Observation | Effect |
 |---|---|
-| construction constant < 2.220 | T1 constant drops; Behrend not optimal |
-| β_3(D) decay exponent < 1/2 | T1 false; T2/T3 |
+| 555tery’s construction gives `2√ln(250/73)` | improved upper limit on the possible leading deficit coefficient |
+| β_3(D) decay exponent < 1/2 | T1 exponent refuted at `k=3`. Raghavan excludes T2. |
 | persistent dip in β(2D)/β(D) | D2 false; T4 gains |
 | all-N entropy ratio | E1 bridge; new route |
 | no-limit theorem | T5; problem ill-posed |
 | formal proof of 1/2 | T1 true; method's 1/6 is not truth |
 | verified Kıral claim | 1/6 sharpened; window tightens |
-| new k=3 lower bound < 2.220 | k-flow constant moves |
+| further construction coefficient below `2√ln(250/73)` | improves the coefficient again |
 | accepted `3≤k` fix | formal statement meaningful |
 | human-readable OpenAI proof | k≥4 upper bound trusted |

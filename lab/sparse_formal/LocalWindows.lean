@@ -22,9 +22,12 @@ def cyclicFree (mask period : Nat) (steps : List Nat) : Bool :=
 theorem sevenWindow :
     ∀ m : Fin 128, freeInWindow m.val 7 [1, 3] = true → weight m.val 7 ≤ 4 := by decide
 
-/-- The four occupied residues 0,1,4,5 modulo seven match the window bound. -/
+/-- The four occupied residues 0,2,3,5 modulo seven match the window bound. -/
 theorem sevenPeriodic :
-    cyclicFree 51 7 [1, 3] = true ∧ weight 51 7 = 4 := by decide
+    cyclicFree 45 7 [1, 3] = true ∧ weight 45 7 = 4 := by decide
+
+/-- An initially proposed four-site mask contains the wrapped triple 1,4,0. -/
+theorem rejectedMask : cyclicFree 51 7 [1, 3] = false := by decide
 
 /-- Residues 0,1,3,4 modulo nine avoid every nonzero step modulo nine. -/
 theorem ninePeriodic :
@@ -32,6 +35,7 @@ theorem ninePeriodic :
 
 #print axioms sevenWindow
 #print axioms sevenPeriodic
+#print axioms rejectedMask
 #print axioms ninePeriodic
 
 end SparseSteps

@@ -10,6 +10,8 @@
 
 ## 0. What changed on 2026-11-29
 
+The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The [two-step formulas](seats/astra-pair-formulas.md) cover every prime progression length. The [555tery replay](seats/astra-constant-replay.md) sharpens the recorded three-term construction coefficient to `2√ln(250/73)`. EHPS values below identify their historical construction.
+
 1. **The frontier moved from 1/9 to 1/6.** Raghavan (arXiv 2603.27045v3, Theorem 1.4): `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. The 1/9 of Bloom–Sisask 2023 is superseded. A Zenodo manuscript by Berke Can Kıral (2026-11-29, AI-generated, unverified) claims to remove the remaining `log log` loss; if true it sharpens the constant/lower-order term, not the exponent 1/6.
 2. **The defect exponent is the right coordinate.** Write `G_k(N) = log(N/r_k(N))`. The four different targets — exponent limit, leading constant, bounded multiplicative estimate, relative asymptotic — are now separated. For k=3 the unconditional window is `1/6 ≤ liminf log G_3/log log N ≤ limsup ≤ 1/2`.
 3. **The third scale.** The problem has three scale parameters: `N` (ambient), `D` (forbidden-difference cutoff), `k` (progression length). The density increment is the N-flow; Raff–Zeilberger's bounded-difference model is the D-flow; the Rankin/Behrend/EHPS constructions are the k-flow. #142 is the **commutation** of the three flows. The bounded-difference scale comparison (prior work, `SCALE_COMPARISON.md`) is a partial commutation theorem: `δ(L_D)/β_k(D) → 1` outside a set of cutoffs of logarithmic density zero.
@@ -24,13 +26,13 @@
 
 ### 1.1 Four targets, not one
 
-Write `G_k(N) = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. Since `r_k(N) ≤ N` and `r_k(N) → ∞`, `G_k(N) ≥ 0` and `G_k(N) → ∞`; the constructions give `G_k(N) = o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N → 0` simultaneously.
+Write `G_k(N) = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. For fixed `k≥3`, `r_k(N) ≤ N` gives `G_k(N) ≥ 0`, and Szemerédi’s theorem `r_k(N)/N → 0` gives `G_k(N) → ∞`; the constructions give `G_k(N) = o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N → 0` simultaneously.
 
 | Target | Statement | What it fixes |
 |---|---|---|
 | T-exponent | `log G_k(N)/log log N → θ_k` | the power of log N in the deficit |
 | T-constant | `G_k(N)/(log N)^{θ_k} → c_k` | the leading constant |
-| T-multiplicative | `r_k(N) = N exp(−(c_k+o(1))(log N)^{θ_k})` | bounded multiplicative error |
+| T-multiplicative | `G_k(N) = c_k(log N)^{θ_k} + O(1)` | bounded multiplicative error against that specified expression |
 | T-relative | `r_k(N) = (1+o(1))F_k(N)` | the #142 requirement |
 
 The differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exponent and leading constant but divides the predicted size by an unbounded factor. Adding a constant to the deficit changes the ratio by a fixed factor. A proof that reaches T-exponent has not reached #142.
@@ -124,7 +126,7 @@ At `k=3, D=12`, `β=56/177≈0.316384`. The certificate graph has **96,847 state
 ### 3.4 What the D-flow says about #142
 
 - If `β_3(D)` decays like `exp(−c(log D)^{1/2})`, then the D-flow is Behrend-compatible (T1).
-- If `β_3(D)` decays like `exp(−c(log D)^{θ})` with θ<1/2, then the truth is denser than Behrend (T2/T3).
+- A cutoff exponent strictly below 1/2 would transfer to the leading defect scale. Raghavan already forces any such exponent to be at least 1/6.
 - If `β_3(D)` has no smooth decay (plateaus, jumps, period reorganisations), then the N-limit may fail to exist (T4).
 - The finite-range model is a **laboratory**: it is exact, rational, and computable; it can distinguish the candidate truths at small D, even if the asymptotic D→∞ is hard.
 
@@ -194,7 +196,8 @@ For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with
 |---|---|---|
 | Behrend 1946 | 2√2 ≈ 2.828 | 2.354 |
 | Elkin 2008 | 2√2 (improves log factor) | 2.354 |
-| EHPS 2024 | 2√(log₂(24/7)) ≈ 2.667 | 2.220 |
+| EHPS 2024 | 2√(log₂(24/7)) ≈ 2.667 | 2.220039… |
+| 555tery 2026 | 2√(log₂(250/73)) | 2.219010… |
 | Lower bound on c_3 | — | ≥ ? |
 
 The constant is not known to be optimal. The EHPS torus building block has area approaching 7/24; the finite search is not the asymptotic. The "constant problem" is a separate, tractable research lane.
@@ -306,7 +309,7 @@ The literal upstream statement is a **template**: replacing the `sorry`-valued `
 
 - `erdos_142 (k : ℕ)` lacks `3 ≤ k`; k=0,1,2 are degenerate (`maxCard 0 N = N`; `IsAPOfLengthFree s 0` always true).
 - `erdos_142.answer` is `sorry`; the theorem is satisfiable by `answer := r`.
-- `~[atTop]` needs `answer` eventually nonzero; not asserted.
+- The division formulation uses an eventually nonzero denominator. For an eventually positive target, equivalence itself forces the candidate to be eventually positive.
 - `erdos_142.variants.isTheta` lacks `3 ≤ k`; `variants.lower` uses `1 < k` while the main theorem uses none.
 - The teorth `formal_status: unformalized` and `formalized: yes` are semantically distinct (proof vs statement) but visually contradictory; document the schema.
 
@@ -354,7 +357,7 @@ The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings o
 - **B28 [conflict]** OpenAI paper's all-k claim vs Lean's weaker bound; the k=3 exponent is not improved by the paper.
 - **D01 [gap]** `β_k(D)` is computed only for D≤13 (k=3), D≤6 (k=4), D≤5 (k=5); the large-D decay is unknown.
 - **D02 [weird]** `β_3(12)=56/177`; the 177-cycle is unique; the period-19 reoptimisation; the 2/3363 drop.
-- **D03 [gap]** The exact value at D=19 is open (`8/27 ≤ α ≤ 875/2774`).
+- **D03 [gap, fixed]** The older interval `8/27 ≤ α ≤ 875/2774` is preserved. Neon’s all-edges calculation gives the exact plateau `β_3(D)=8/27` for `19≤D≤26`. [Independent replay](lab/neon_plateau_replay/README.md)
 - **D04 [insight]** The 54/202 lattice: 13 minimal sufficient families, 19 maximal insufficient; same density, different constraints.
 - **D05 [gap]** Slow variation of β or δ is open; it is the cleanest route to the asymptotic.
 - **L01 [weird]** 9/50 half-extension cases rule out every optimal left half; local maxima are not sufficient.
@@ -366,7 +369,7 @@ The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings o
 - **H02 [insight]** `τ=N−r`; the additive error in τ must be `o(r)`, not `o(N)`.
 - **N01 [no-go]** The elementary properties (monotone, subadditive, almost multiplicative, accurate deficit) do not force an asymptotic; the ramp countermodel.
 - **F01 [bug]** The Lean `erdos_142` lacks `3≤k`; `answer := r` makes it `IsEquivalent.refl` (formalised in `Opus142Vacuity.lean`).
-- **F02 [hole]** `~` needs `answer` eventually nonzero; not asserted.
+- **F02 [hole, historical]** The denominator condition belongs to the ratio formulation. See [the formal audit](seats/astra-formula-audit.md).
 - **F03 [issue]** The teorth `formal_status` vs `formalized` schema is ambiguous; #3 is `open (Lean)` with a human-digestion caveat.
 - **M01 [myth]** "The shape is pinned down" is too strong; the window allows no exponent limit.
 - **M02 [myth]** "AI solved #142" is false; the OpenAI result is #3, paper-only, and weaker in Lean.
@@ -419,7 +422,7 @@ This is the concrete implementation of the "keep all gaps" rule: same value, dif
 
 ### 14.3 The self-audit
 
-The coverage matrix (zones × sources) is the self-portrait. The empty cells are the unknown unknowns. The meta-claim "this atlas is complete relative to the source set" is itself a claim; its falsification is a missing zone/source. The current empty cells: large-D β; the exact D=19 value; the all-N entropy ratio; the Kıral verification; the Raghavan constant; the k≥4 1/6 transfer; the no-limit theorem.
+The coverage matrix (zones × sources) is the self-portrait. The empty cells are the unknown unknowns. The meta-claim "this atlas is complete relative to the source set" is itself a claim; its falsification is a missing zone/source. The current empty cells: large-D β beyond the certified plateau; the all-N entropy ratio; the Kıral verification; the Raghavan constant; the k≥4 1/6 transfer; the no-limit theorem.
 
 ---
 
@@ -444,14 +447,14 @@ The coverage matrix (zones × sources) is the self-portrait. The empty cells are
 
 ## 16. What would change our mind
 
-- A construction with constant < 2.220 → Behrend is not optimal; T1's constant drops.
-- A proof of `β_3(D)` decay with exponent < 1/2 → T1 is false; T2/T3.
+- The checked 555tery construction improves the admissible coefficient to `2√ln(250/73)`. The optimal coefficient is open.
+- A cutoff exponent in `[1/6,1/2)` would rule out the exponent in T1. The log-power T2 for triples has already been refuted.
 - A persistent dip in `β(2D)/β(D)` → slow variation fails; T4 gains.
 - An all-N entropy ratio → the counting bridge gives a new route.
 - A no-limit theorem → #142 is ill-posed in its current form; T5.
 - A formal proof of the 1/2 exponent → the truth is Behrend-optimal; the method's 1/6 is not the truth.
 - A verified Kıral claim → the 1/6 exponent is sharpened; the window tightens.
-- A new k=3 lower bound with constant < 2.220 → the k-flow constant moves.
+- A construction with coefficient below `2√ln(250/73)` would improve the documented constant further.
 - A `3≤k` fix accepted in Formal Conjectures → the formal statement becomes meaningful.
 - A human-readable proof of the OpenAI paper → the k≥4 upper bound becomes trusted.
 
