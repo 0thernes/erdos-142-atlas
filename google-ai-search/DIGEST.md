@@ -15,7 +15,8 @@
 **What it adds to the atlas.**
 - `ATLAS.md` §2.5: the Fekete obstruction and the opposite regime (N bounded by k).
 - `HYPOTHESES.md` Q2/Q3.
-- `FINDINGS` GA01–GA10 (the audit rows).
+- The original findings are GA01–GA18. The first eleven were recovered from the workspace's original OpenCode write, whose receipt reported eleven appended rows. The final seven were recovered from the JSON export at dc02c5f. The public source table preserves the original eight fields. [Original rows](FINDINGS.tsv) · [Historical export](https://github.com/0thernes/erdos-142-atlas/blob/dc02c5f/white-paper/ERDOS_142_ATLAS.json)
+- A later MCode review independently reconstructed ten findings under overlapping identifiers. The canonical register uses MCGA01–MCGA10 for that wording. Its original GA01–GA10 labels correspond in order to those aliases. MC15 records the later absence from the register; the recovered write receipt establishes their earlier creation. To meet the canonical classification vocabulary, GA11 is a blindspot and GA12 is a problem. Their original class fields were “speculation” and “derived” respectively; both original evidence labels remain in place. [Canonical register](../FINDINGS.tsv)
 - This folder: `INDEX.md` (59 blocks), `URLS.tsv`, `MARKERS.tsv` (367 idea lines), `FIDELITY.md` (26 claims), `IDEAS.md` (10 load-bearing leads, 25 variants, monster hybrid, new portals).
 - White-paper Appendix I.
 

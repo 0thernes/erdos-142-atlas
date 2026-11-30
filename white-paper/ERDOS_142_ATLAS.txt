@@ -18,7 +18,7 @@ For the interval problem with three-term progressions, the full first Sherali–
 
 The two first lifts have equal optima at exactly the interval lengths 1 through 14. At 15 sites a rational certificate gives a semidefinite optimum at most 17/2, while the linear optimum is 60/7. Seven consecutive upper certificates propagate strict separation to every larger interval. [Finite separation certificates](../lab/astra_psd_onset/README.md)
 
-The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. [Encoding proof and checker](../lab/astra_audit/encoding-proof.md)
+The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. All 312 historical proof traces were independently regenerated, hash-matched and verified, and the 326 lower witnesses passed direct checks. The four finite ranges end at 77, 67, 102 and 80 sites for progression lengths three through six. [Per-case trace register](../lab/astra_audit/trace-replay.tsv) · [Encoding proof and checker](../lab/astra_audit/encoding-proof.md)
 
 The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines log_2 I_k(N) = Theta(r_k(N)) and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The axiom audit covers the kernel-checked patch in lean/Erdos142Patched.lean with the hypothesis 3 <= k. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open.
 
@@ -26,14 +26,15 @@ The paper also records the local-maximum game, in which committing to a locally 
 Contents
 
 - Part I — The atlas (sections 0–16)
-- Appendix A — Hypotheses
-- Appendix B — Programs
+- Appendix A — Hypotheses (T1–T5, O-C1, D1/D2, E1, S1, N1/N2)
+- Appendix B — Programs and value of information
 - Appendix C — Cross-model register and the state-space identity
 - Appendix D — Formalisation audit and the P10 Lean artifact
 - Appendix E — Myths and corrections
 - Appendix F — Corecursive deduplication
 - Appendix G — The self-model
 - Appendix H — Source spine
+- Appendix I — The Google AI search mine (fidelity, leads, cautions)
 
 ---
 
@@ -369,7 +370,7 @@ Let I_k(N) be the number of k-AP-free subsets of [N]. Every subset of an extremi
 
 - The counting function is an alternative order parameter. If log I_k(N) has a clean asymptotic, it may be easier than r_k(N); the bridge transfers it back, at the cost of the all-N quantifier.
 - The bridge is a statistical-mechanical statement: the partition function at z=1 vs the ground state. Finite-temperature estimates can lose up to N log 2 / log z when used to infer the maximum; the counting theorems control that loss.
-- The Salem–Spencer numerical model shows a counting function with two subsequential limits: count(N)/N^α is 1 at N=3^j and 2^{1−α}≈1.2915 at N=2·3^j, with α=log_3 2; no constant C gives count(N) ~ C N^α. This is a concrete "no asymptotic" phenomenon in an adjacent self-similar family. It supports T4 (the limit may fail) as a serious possibility.
+- The Salem–Spencer numerical model has limit-point set the whole interval [1, 2^{log₃ 2}] = [1, 1.548563…]: the values 1 (at 3^j) and 2^{1−α}=1.2915 (at 2·3^j) are just two points, not the whole story (Grok G5; seats/CONFLICTS.tsv CP02). Hence no constant C gives count(N) ~ C N^α. This is a concrete "no constant" phenomenon in an adjacent self-similar family. It supports T4 (the limit may fail) as a serious possibility.
 
 7.3 The quantifier gap
 
@@ -612,7 +613,7 @@ Status. Open. Label. Conjecture.
 T4 — No limit
 
 Statement. There is no function F in the formula class with r_k(N)/F(N)→1; the ratio oscillates; at most a subsequence formula holds.
-Evidence. jleng01's question; the Salem–Spencer counting model has two subsequential limits (1 and 1.2915); the countermodel has sporadic losses; the bounds allow it.
+Evidence. jleng01's question; the Salem–Spencer counting model has limit-point set the interval [1, 2^{log₃ 2}] = [1, 1.5486] (liminf 1, limsup 1.5486; the values 1 and 1.2915 are two points, not the whole set; Grok G5); the countermodel has sporadic losses; the bounds allow it.
 Falsification. A proof of any T1–T3 relative formula; a proof that the dyadic defect F(j) is slowly varying.
 Status. Open. Label. Hypothesis (underrated).
 
@@ -1546,22 +1547,22 @@ The source spine. Tiers: P primary (the actor's own record / the paper / the dat
 | S38 | opus-dossier/lean/Opus142Vacuity.lean | 2026-11-29 | P (local) | local | vacuity proof; 3≤k |
 | S39 | opus-dossier/lab/lab_results.json | 2026-11-29 | P (local) | local | E1–E10 computations |
 | S40 | REPORT FROM ABLITERATED GLM 5.3.txt | 2026-11-29 | P (local) | local | prior atlas sweep |
-| S41 | Google AI Search Ideas.txt | 2026-11-30 | W (AI dump) | local | 59-block AI research session; idea mine, not authority; audit in google-ai-search/FIDELITY.md |
-| S42 | erdosproblemaday #142 "white whale" | 2026-07-26 | S | <https://erdosproblemaday.com/day/142-white-whale> | Fekete obstruction, opposite regime, Szekeres 1936, 5/41 report; confirms Raghavan 1/6 |
-| S43 | mlq.ai — "AI agents on Left to Solve" | 2026-11 | W | <https://mlq.ai/news/ai-agents-on-left-to-solve-settle-1941-open-problems-mostly-oeis/> | AI event / OEIS context (reported) |
-| S44 | explainx.ai — Left to Solve Erdős November 2026 | 2026-11 | W | <https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026> | AI benchmark context (reported) |
-| S45 | Bloom, X post on the Lean loophole | 2026-11 | W (social) | <https://x.com/thomasfbloom/status/2126710496212435171> | trivial f=r loophole (reported) |
-| S46 | grandchallenge/MATH-PROGRAMME issue 1411 | 2026 | W | <https://github.com/grandchallenge/MATH-PROGRAMME/issues/1411> | #142 status thread (reported) |
-| S47 | botnet topic page | 2026 | W | <https://botnet.com/topics/b6433205-a4d6-40c9-9d9d-045b41022fa0> | #142 summary (weak) |
-| S48 | valyu.ai newsletter 17 | 2026 | W | <https://www.valyu.ai/newsletter/issues/17-ai-assisted-formal-mathematics> | AI-assisted formal math context (weak) |
 | S41 | 555tery, revised three-term construction | 2026-11-30 replay | P | [Exact theorem at b5741cb](https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean#L1754) | Stronger construction coefficient, with local kernel replay |
 | S42 | Bienia, Goddyn, Gvozdjak, Sebő and Tarsi | 2026-11-30 accessed | P | [Flows, View Obstructions, and the Lonely Runner](https://pagesperso.g-scop.grenoble-inp.fr/~seboa/sebo_files/papers/jctb98runner.pdf) | Three-speed proof used in the semicircle argument |
 | S43 | Noah Kravitz | 2026-11-30 accessed | P | [Barely lonely runners and very lonely runners](https://escholarship.org/uc/item/3wx931fh) | Corollary 5.3 identifies the tight three-speed case |
 | S44 | Yi, Gill and Bu | 2026-11-30 accessed | P | [Four runners that are barely lonely](https://arxiv.org/html/2610.40694v1) | Preprint classification used for four-step equality |
 | S45 | Kevin O’Bryant | 2026-11-30 accessed | P | [Thick subsets that do not contain arithmetic progressions](https://math.colgate.edu/~integers/n18/n18.pdf) | Earlier affine torus argument and AP-type counting |
 | S46 | Neon 4 and the independent atlas replay | 2026-11-30 | P (local) | [Neon’s source and the separate verifier](../lab/neon_plateau_replay/README.md) | All edges at cutoff 19 and an attaining word through 26 |
-| S48 | T. C. Brown and A. R. Freedman | 1989 | P | [Small sets which meet every long progression, Theorems 1–3](https://www.sfu.ca/~vjungic/tbrown/tom-38.pdf) | Growing progression length, hitting bound and earlier diagonal examples |
 | S47 | Codex sparse-difference investigation | 2026-11-30 | P (local) | [Pair proofs](../seats/astra-pair-formulas.md) · [Cutoff-27 certificate](../lab/astra_step27/README.md) | Quantifiers, exact sparse values and the first post-plateau upper bound |
+| S48 | T. C. Brown and A. R. Freedman | 1989 | P | [Small sets which meet every long progression, Theorems 1–3](https://www.sfu.ca/~vjungic/tbrown/tom-38.pdf) | Growing progression length, hitting bound and earlier diagonal examples |
+| S49 | Google AI Search Ideas.txt | 2026-11-30 | W (AI dump) | local | 59-block AI research session; idea mine, not authority; audit in google-ai-search/FIDELITY.md |
+| S50 | erdosproblemaday #142 "white whale" | 2026-07-26 | S | <https://erdosproblemaday.com/day/142-white-whale> | Fekete obstruction, opposite regime, Szekeres 1936, 5/41 report; confirms Raghavan 1/6 |
+| S51 | mlq.ai — "AI agents on Left to Solve" | 2026-11 | W | <https://mlq.ai/news/ai-agents-on-left-to-solve-settle-1941-open-problems-mostly-oeis/> | AI event / OEIS context (reported) |
+| S52 | explainx.ai — Left to Solve Erdős November 2026 | 2026-11 | W | <https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026> | AI benchmark context (reported) |
+| S53 | Bloom, X post on the Lean loophole | 2026-11 | W (social) | <https://x.com/thomasfbloom/status/2126710496212435171> | trivial f=r loophole (reported) |
+| S54 | grandchallenge/MATH-PROGRAMME issue 1411 | 2026 | W | <https://github.com/grandchallenge/MATH-PROGRAMME/issues/1411> | #142 status thread (reported) |
+| S55 | botnet topic page | 2026 | W | <https://botnet.com/topics/b6433205-a4d6-40c9-9d9d-045b41022fa0> | #142 summary (weak) |
+| S56 | valyu.ai newsletter 17 | 2026 | W | <https://www.valyu.ai/newsletter/issues/17-ai-assisted-formal-mathematics> | AI-assisted formal math context (weak) |
 
 ---
 
@@ -1599,7 +1600,8 @@ What it gets wrong (keep as cautions).
 What it adds to the atlas.
 - ATLAS.md §2.5: the Fekete obstruction and the opposite regime (N bounded by k).
 - HYPOTHESES.md Q2/Q3.
-- FINDINGS GA01–GA10 (the audit rows).
+- The original findings are GA01–GA18. The first eleven were recovered from the workspace's original OpenCode write, whose receipt reported eleven appended rows. The final seven were recovered from the JSON export at dc02c5f. The public source table preserves the original eight fields. [Original rows](../google-ai-search/FINDINGS.tsv) · [Historical export](https://github.com/0thernes/erdos-142-atlas/blob/dc02c5f/white-paper/ERDOS_142_ATLAS.json)
+- A later MCode review independently reconstructed ten findings under overlapping identifiers. The canonical register uses MCGA01–MCGA10 for that wording. Its original GA01–GA10 labels correspond in order to those aliases. MC15 records the later absence from the register; the recovered write receipt establishes their earlier creation. To meet the canonical classification vocabulary, GA11 is a blindspot and GA12 is a problem. Their original class fields were “speculation” and “derived” respectively; both original evidence labels remain in place. [Canonical register](../FINDINGS.tsv)
 - This folder: INDEX.md (59 blocks), URLS.tsv, MARKERS.tsv (367 idea lines), FIDELITY.md (26 claims), IDEAS.md (10 load-bearing leads, 25 variants, monster hybrid, new portals).
 - White-paper Appendix I.
 

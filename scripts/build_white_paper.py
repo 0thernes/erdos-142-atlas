@@ -16,6 +16,7 @@ import hashlib
 import html
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -68,8 +69,8 @@ def load(path: str) -> str:
     return (ROOT / path).read_text(encoding="utf-8")
 
 
-def source_links(text: str) -> str:
-    """The chapter inputs live in the repo root, while the exports live one level below."""
+def source_links(text: str, parent: str = ".") -> str:
+    """Resolve each chapter's relative links before moving it into the export."""
     parts = re.split(r"(^```[^\n]*\n[\s\S]*?^```[ \t]*$|`[^`\n]+`)", text, flags=re.M)
     def inline(match):
         link, target, bare = match.groups()
@@ -78,9 +79,12 @@ def source_links(text: str) -> str:
         dest = target.strip("<>")
         if dest.startswith(("#", "/")) or urlsplit(dest).scheme:
             return match.group(0)
-        if not (ROOT / unquote(dest.split("#")[0])).exists():
+        parsed = urlsplit(dest)
+        path = posixpath.normpath(posixpath.join(parent, unquote(parsed.path)))
+        if not (ROOT / path).exists():
             raise ValueError(f"Broken local source link: {dest}")
-        return link + "(../" + quote(dest, safe="/#:%?&=~") + ")"
+        suffix = ("?" + parsed.query if parsed.query else "") + ("#" + parsed.fragment if parsed.fragment else "")
+        return link + "(../" + quote(path, safe="/:@~") + suffix + ")"
     pattern = r"(\[[^\]\n]+\])\((<[^>\n]+>|[^()\s]+)\)|(?<![<(])\b(https?://[^\s<>|)]+(?<![.,;:]))"
     parts[::2] = [re.sub(pattern, inline, part) for part in parts[::2]]
     return "".join(parts)
@@ -96,7 +100,7 @@ For the interval problem with three-term progressions, the full first Sherali–
 
 The two first lifts have equal optima at exactly the interval lengths 1 through 14. At 15 sites a rational certificate gives a semidefinite optimum at most 17/2, while the linear optimum is 60/7. Seven consecutive upper certificates propagate strict separation to every larger interval. [Finite separation certificates](lab/astra_psd_onset/README.md)
 
-The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. [Encoding proof and checker](lab/astra_audit/encoding-proof.md)
+The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. All 312 historical proof traces were independently regenerated, hash-matched and verified, and the 326 lower witnesses passed direct checks. The four finite ranges end at 77, 67, 102 and 80 sites for progression lengths three through six. [Per-case trace register](lab/astra_audit/trace-replay.tsv) · [Encoding proof and checker](lab/astra_audit/encoding-proof.md)
 
 The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines `log_2 I_k(N) = Theta(r_k(N))` and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The axiom audit covers the kernel-checked patch in `lean/Erdos142Patched.lean` with the hypothesis `3 <= k`. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open.
 """
@@ -120,14 +124,7 @@ def build_text() -> str:
         "## Contents",
         "",
         "- Part I — The atlas (sections 0–16)",
-        "- Appendix A — Hypotheses",
-        "- Appendix B — Programs",
-        "- Appendix C — Cross-model register and the state-space identity",
-        "- Appendix D — Formalisation audit and the P10 Lean artifact",
-        "- Appendix E — Myths and corrections",
-        "- Appendix F — Corecursive deduplication",
-        "- Appendix G — The self-model",
-        "- Appendix H — Source spine",
+        *[f"- {heading}" for _, heading in APPENDICES],
         "",
         "---",
         "",
@@ -138,16 +135,17 @@ def build_text() -> str:
         "---",
         "",
     ]
+    parts = [source_links("\n".join(parts))]
     for path, heading in APPENDICES:
         body = load(path)
         body = re.sub(r"^# .*\n", "", body, count=1)
         parts.append(f"# {heading}")
         parts.append("")
-        parts.append(body.strip())
+        parts.append(source_links(body.strip(), posixpath.dirname(path)))
         parts.append("")
         parts.append("---")
         parts.append("")
-    return source_links("\n".join(parts))
+    return "\n".join(parts)
 
 
 def md_to_html(text: str) -> str:

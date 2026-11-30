@@ -335,7 +335,7 @@ Let `I_k(N)` be the number of `k`-AP-free subsets of `[N]`. Every subset of an e
 
 - The counting function is an **alternative order parameter**. If `log I_k(N)` has a clean asymptotic, it may be easier than `r_k(N)`; the bridge transfers it back, at the cost of the all-N quantifier.
 - The bridge is a **statistical-mechanical** statement: the partition function at `z=1` vs the ground state. Finite-temperature estimates can lose up to `N log 2 / log z` when used to infer the maximum; the counting theorems control that loss.
-- The **Salem–Spencer numerical model** shows a counting function with two subsequential limits: `count(N)/N^α` is 1 at `N=3^j` and `2^{1−α}≈1.2915` at `N=2·3^j`, with `α=log_3 2`; no constant C gives `count(N) ~ C N^α`. This is a concrete "no asymptotic" phenomenon in an adjacent self-similar family. It supports T4 (the limit may fail) as a serious possibility.
+- The **Salem–Spencer numerical model** has **limit-point set the whole interval** `[1, 2^{log₃ 2}] = [1, 1.548563…]`: the values 1 (at `3^j`) and `2^{1−α}=1.2915` (at `2·3^j`) are just two points, not the whole story (Grok G5; `seats/CONFLICTS.tsv` CP02). Hence no constant `C` gives `count(N) ~ C N^α`. This is a concrete "no constant" phenomenon in an adjacent self-similar family. It supports T4 (the limit may fail) as a serious possibility.
 
 ### 7.3 The quantifier gap
 

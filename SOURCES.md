@@ -44,22 +44,22 @@ The source spine. Tiers: **P** primary (the actor's own record / the paper / the
 | S38 | `opus-dossier/lean/Opus142Vacuity.lean` | 2026-11-29 | P (local) | local | vacuity proof; `3≤k` |
 | S39 | `opus-dossier/lab/lab_results.json` | 2026-11-29 | P (local) | local | E1–E10 computations |
 | S40 | `REPORT FROM ABLITERATED GLM 5.3.txt` | 2026-11-29 | P (local) | local | prior atlas sweep |
-| S41 | `Google AI Search Ideas.txt` | 2026-11-30 | W (AI dump) | local | 59-block AI research session; idea mine, not authority; audit in `google-ai-search/FIDELITY.md` |
-| S42 | erdosproblemaday #142 "white whale" | 2026-07-26 | S | https://erdosproblemaday.com/day/142-white-whale | Fekete obstruction, opposite regime, Szekeres 1936, 5/41 report; confirms Raghavan 1/6 |
-| S43 | mlq.ai — "AI agents on Left to Solve" | 2026-11 | W | https://mlq.ai/news/ai-agents-on-left-to-solve-settle-1941-open-problems-mostly-oeis/ | AI event / OEIS context (reported) |
-| S44 | explainx.ai — Left to Solve Erdős November 2026 | 2026-11 | W | https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026 | AI benchmark context (reported) |
-| S45 | Bloom, X post on the Lean loophole | 2026-11 | W (social) | https://x.com/thomasfbloom/status/2126710496212435171 | trivial `f=r` loophole (reported) |
-| S46 | grandchallenge/MATH-PROGRAMME issue 1411 | 2026 | W | https://github.com/grandchallenge/MATH-PROGRAMME/issues/1411 | #142 status thread (reported) |
-| S47 | botnet topic page | 2026 | W | https://botnet.com/topics/b6433205-a4d6-40c9-9d9d-045b41022fa0 | #142 summary (weak) |
-| S48 | valyu.ai newsletter 17 | 2026 | W | https://www.valyu.ai/newsletter/issues/17-ai-assisted-formal-mathematics | AI-assisted formal math context (weak) |
 | S41 | 555tery, revised three-term construction | 2026-11-30 replay | P | [Exact theorem at b5741cb](https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean#L1754) | Stronger construction coefficient, with local kernel replay |
 | S42 | Bienia, Goddyn, Gvozdjak, Sebő and Tarsi | 2026-11-30 accessed | P | [Flows, View Obstructions, and the Lonely Runner](https://pagesperso.g-scop.grenoble-inp.fr/~seboa/sebo_files/papers/jctb98runner.pdf) | Three-speed proof used in the semicircle argument |
 | S43 | Noah Kravitz | 2026-11-30 accessed | P | [Barely lonely runners and very lonely runners](https://escholarship.org/uc/item/3wx931fh) | Corollary 5.3 identifies the tight three-speed case |
 | S44 | Yi, Gill and Bu | 2026-11-30 accessed | P | [Four runners that are barely lonely](https://arxiv.org/html/2610.40694v1) | Preprint classification used for four-step equality |
 | S45 | Kevin O’Bryant | 2026-11-30 accessed | P | [Thick subsets that do not contain arithmetic progressions](https://math.colgate.edu/~integers/n18/n18.pdf) | Earlier affine torus argument and AP-type counting |
 | S46 | Neon 4 and the independent atlas replay | 2026-11-30 | P (local) | [Neon’s source and the separate verifier](lab/neon_plateau_replay/README.md) | All edges at cutoff 19 and an attaining word through 26 |
-| S48 | T. C. Brown and A. R. Freedman | 1989 | P | [Small sets which meet every long progression, Theorems 1–3](https://www.sfu.ca/~vjungic/tbrown/tom-38.pdf) | Growing progression length, hitting bound and earlier diagonal examples |
 | S47 | Codex sparse-difference investigation | 2026-11-30 | P (local) | [Pair proofs](seats/astra-pair-formulas.md) · [Cutoff-27 certificate](lab/astra_step27/README.md) | Quantifiers, exact sparse values and the first post-plateau upper bound |
+| S48 | T. C. Brown and A. R. Freedman | 1989 | P | [Small sets which meet every long progression, Theorems 1–3](https://www.sfu.ca/~vjungic/tbrown/tom-38.pdf) | Growing progression length, hitting bound and earlier diagonal examples |
+| S49 | `Google AI Search Ideas.txt` | 2026-11-30 | W (AI dump) | local | 59-block AI research session; idea mine, not authority; audit in `google-ai-search/FIDELITY.md` |
+| S50 | erdosproblemaday #142 "white whale" | 2026-07-26 | S | https://erdosproblemaday.com/day/142-white-whale | Fekete obstruction, opposite regime, Szekeres 1936, 5/41 report; confirms Raghavan 1/6 |
+| S51 | mlq.ai — "AI agents on Left to Solve" | 2026-11 | W | https://mlq.ai/news/ai-agents-on-left-to-solve-settle-1941-open-problems-mostly-oeis/ | AI event / OEIS context (reported) |
+| S52 | explainx.ai — Left to Solve Erdős November 2026 | 2026-11 | W | https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026 | AI benchmark context (reported) |
+| S53 | Bloom, X post on the Lean loophole | 2026-11 | W (social) | https://x.com/thomasfbloom/status/2126710496212435171 | trivial `f=r` loophole (reported) |
+| S54 | grandchallenge/MATH-PROGRAMME issue 1411 | 2026 | W | https://github.com/grandchallenge/MATH-PROGRAMME/issues/1411 | #142 status thread (reported) |
+| S55 | botnet topic page | 2026 | W | https://botnet.com/topics/b6433205-a4d6-40c9-9d9d-045b41022fa0 | #142 summary (weak) |
+| S56 | valyu.ai newsletter 17 | 2026 | W | https://www.valyu.ai/newsletter/issues/17-ai-assisted-formal-mathematics | AI-assisted formal math context (weak) |
 
 ---
 

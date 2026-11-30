@@ -28,7 +28,7 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 ## T4 — No limit
 
 **Statement.** There is no function `F` in the formula class with `r_k(N)/F(N)→1`; the ratio oscillates; at most a subsequence formula holds.
-**Evidence.** jleng01's question; the Salem–Spencer counting model has two subsequential limits (1 and 1.2915); the countermodel has sporadic losses; the bounds allow it.
+**Evidence.** jleng01's question; the Salem–Spencer counting model has limit-point set the interval `[1, 2^{log₃ 2}] = [1, 1.5486]` (liminf 1, limsup 1.5486; the values 1 and 1.2915 are two points, not the whole set; Grok G5); the countermodel has sporadic losses; the bounds allow it.
 **Falsification.** A proof of any T1–T3 relative formula; a proof that the dyadic defect `F(j)` is slowly varying.
 **Status.** Open. **Label.** Hypothesis (underrated).
 

@@ -35,6 +35,7 @@ import mcode_alpha as M  # noqa: E402
 # This repository vendors the two reference JSON files beside the script.
 # The original standalone probe keeps the same files in reference/.
 REFERENCE = HERE if (HERE / "certificates.json").is_file() else HERE / "reference"
+ARCHIVED_RESULTS = HERE.parent / "results" if REFERENCE == HERE else HERE / "results"
 
 FAILURES: list[str] = []
 
@@ -205,8 +206,8 @@ def stage_extended(results: Path) -> None:
     plan = [(3, 14), (3, 15), (3, 16), (4, 7), (4, 8), (5, 6)]
     for k, cutoff in plan:
         steps = tuple(range(1, cutoff + 1))
-        if (k, cutoff) == (5, 6):
-            archive = HERE.parent / "results" / "extended_cutoffs.json"
+        archive = ARCHIVED_RESULTS / "extended_cutoffs.json"
+        if (k, cutoff) == (5, 6) and archive.is_file():
             word = json.loads(archive.read_text(encoding="utf-8"))["k=5,D=6"]["witness"]
             ratio, count = verify_large_cutoff(k, cutoff, word)
             extended["k=5,D=6"] = {
@@ -438,7 +439,7 @@ def main() -> int:
     if not args.all and not args.quick:
         parser.error("choose --all or --quick")
     t0 = time.time()
-    if args.output_dir and args.output_dir.resolve() == (HERE.parent / "results").resolve():
+    if args.output_dir and args.output_dir.resolve() == ARCHIVED_RESULTS.resolve():
         parser.error("choose an output directory separate from the archived MCode results")
     with (nullcontext(args.output_dir) if args.output_dir else
           tempfile.TemporaryDirectory(prefix="mcode-verify-")) as directory:

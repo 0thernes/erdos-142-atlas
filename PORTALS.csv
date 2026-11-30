@@ -59,3 +59,31 @@ architecture,anti-repetition; facade rhythm,far,metaphor,high,pattern
 law,equal protection; strict scrutiny,far,metaphor,high,equally spaced
 medicine,dose-response; space-filling design,far,metaphor,high,design
 climate,teleconnections; periodicities,far,metaphor,high,cycles
+positional games Maker-Breaker,k-AP Maker-Breaker thresholds; Hales-Jewett-Erdos-Selfridge,near,theorem,low,compare Maker thresholds with W(k)
+Fekete subadditivity,liminf f(m+n)/f(m); when a limit constant exists,near,heuristic,low,state exactly which limit Fekete gives and which it does not
+opposite regime N versus k,exact r_k(N) when k is bounded in terms of N; mod-2 and mod-6 casework,near,theorem,low,compute r_k(N) for k >= ceil((N+1)/2)
+Hardy-field LE functions,exp and log closure: the candidate formula class for f_k,near,method,low,test membership of N/log N and N exp(-c sqrt(log N))
+non-orientable quotients,Klein-bottle reflection wrapping of the midpoint relation,medium,heuristic,medium,compute the Klein-bottle optimum for N <= 60
+Zeckendorf numeration,Fibonacci base; bidirectional carries; golden-ratio spheres,medium,heuristic,medium,construct and size a Fibonacci-digit sphere
+Hurwitz quaternions,four-square theorem; non-commutative order; 4D lattices,medium,heuristic,medium,count lattice points on a 4D shell
+Stern-Brocot and continued fractions,Farey mediants as projective midpoints,medium,heuristic,medium,define the mediant progression and compute small depth
+Collatz dynamics,3x+1 preimage progressions; skewed weighted means,medium,heuristic,medium,compute the Collatz-twisted optimum for N <= 200
+topological persistence,Vietoris-Rips barcodes; bounded-gap syndetic sets,medium,method,medium,compute the optimum under a cap on the maximum gap
+descriptive set theory,Borel combinatorics; Hjorth turbulence on the space of extremal sets,far,heuristic,high,characterise definability of the extremal growth profile
+ultraproducts and Loeb measure,nonstandard integers; Loeb averages over finite subsets,far,heuristic,high,state the internal ratio inside a nonstandard model
+non-commutative geometry,quantum Bohr sets; Dixmier traces; the Type III_1 boundary,far,metaphor,high,define the quantum analogue of Bohr clumping
+condensed mathematics,Clausen-Scholze; sheaves on profinite spaces,far,metaphor,high,state the analogue of the density increment
+homotopy type theory,univalence; synthetic additive combinatorics,far,metaphor,high,formalise a tiny fragment of the D-flow
+set-theoretic geology,Hamkins; the multiverse of arithmetic; independence,far,metaphor,high,state the independence hypothesis precisely
+Bekenstein and Lloyd bounds,cosmological information and operation limits versus the 10^4343 horizon,far,metaphor,high,compute the horizon comparison explicitly
+hyperbolic embeddings,Gromov hyperbolic spaces; Bruhat-Tits trees; negative curvature,medium,heuristic,medium,test whether hyperbolic midpoints forbid more
+acoustic diffraction,autocorrelation spectral sets; Fabry-Perot; Bragg gratings,medium,heuristic,medium,compute the autocorrelation of a Behrend shell
+p-adic carry inversion,carry-free digit coding in base p; p-adic valuations,medium,heuristic,medium,test carry-free constraints at p = 3 and p = 5
+game-theoretic poisoning,adversarial deletion; Nash equilibria of maximal sets,near,method,low,compute the deletion threshold on a small board
+steganographic capacity,axis-permutation invariance of a Behrend shell; hidden messages,far,metaphor,high,count the orbit of a shell under digit permutations
+oracle relativization,noisy addition; does any proof of #142 relativize?,far,heuristic,high,define the noisy oracle and compute its optimum
+integer programming,MILP branch and bound; cutting planes; the NP-hard wall,near,method,low,certify r_3(N) to N = 100 with HiGHS
+simplex and Caratheodory,the LP dual certificate read as a combinatorial witness,near,method,low,read the dual certificate as a density decrement
+quasigroup and Moufang loops,non-associative midpoints; relativistic velocity addition,far,metaphor,high,define the loop-progression relation
+group growth and Grigorchuk,amenable versus non-amenable; groups of intermediate growth,medium,heuristic,medium,state the density threshold across the growth ladder
+IP-sets and Stone-Cech,Hindman; syndetic and piecewise-syndetic dualities,medium,theorem,medium,state the chromatic saturation analogue

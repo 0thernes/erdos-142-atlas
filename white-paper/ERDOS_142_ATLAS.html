@@ -53,19 +53,20 @@ table { table-layout:fixed; }
 <p>The paper organises three different parameters: <code>N</code> (density increment), <code>D</code> (bounded common differences, Raff–Zeilberger), and <code>k</code> (the digital staircase <code>1/ceil(log_2 k)</code>). The <code>D</code>-flow is computable. We report exact certificates <code>beta_3(D) = 6/19</code> for <code>D = 13..18</code>, and the Neon 4 Rust/C++ result <code>beta_3(D) = 8/27</code> exactly for <code>D = 19..26</code>, which settles the previously open <code>D = 19</code> value. We prove and verify the state-space identity <code>|states(beta_3(D))| = I_3(2D)</code> (the number of three-term-progression-free subsets of <code>[2D]</code>) for triples, <code>D = 1..19</code>, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. At cutoff 27 a conditioned certificate gives <code>2/7 &lt;= beta_3(27) &lt;= 384/1321</code>. In the unrestricted problem the iterated density limits in <code>N,k</code> are 0 and 1 in opposite orders. <a href="../lab/astra_multilag/README.md">Cutoff-27 certificate</a> · <a href="../seats/astra-diagonal-limits.md">Order of limits</a> The D-flow is a <strong>local shadow</strong>, not a rescaled copy: at <code>D = 12</code> the <code>56/177</code> extremizer contains a step-13 triple, while the best AP-free density at any period <code>p &gt;= 13</code> is <code>6/19</code>; the margin <code>2/3363</code> is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to <code>k/(k-1)</code>.</p>
 <p>For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum <code>4N/7</code> for every <code>N &gt;= 11</code>. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum <code>W(N)</code> and limiting density <code>lim W(N)/N = 1/2</code>. Dash gave the feasible value <code>N/2</code> in 2001. The present window argument proves <code>W(N) &lt;= (N+L-1)(L+1)/(2L)</code> for all positive integers <code>N,L</code>. Taking <code>L</code> near the square root of <code>N</code> yields <code>W(N) &lt;= N/2 + O(sqrt(N))</code>. A separate constant-moment construction gives <code>W(N) &gt;= (N+1)/2</code> for <code>N &gt;= 7</code>. The exact finite optimum over nonuniform moments remains open in general. <a href="../lab/astra_sa_blocks/README.md">Exact linear-lift certificates</a> · <a href="https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87">Dash, Chapter 6, equation (6.5)</a> · <a href="../seats/astra-psd-windows.md">Window proof and finite witness</a></p>
 <p>The two first lifts have equal optima at exactly the interval lengths 1 through 14. At 15 sites a rational certificate gives a semidefinite optimum at most 17/2, while the linear optimum is 60/7. Seven consecutive upper certificates propagate strict separation to every larger interval. <a href="../lab/astra_psd_onset/README.md">Finite separation certificates</a></p>
-<p>The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. <a href="../lab/astra_audit/encoding-proof.md">Encoding proof and checker</a></p>
+<p>The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. All 312 historical proof traces were independently regenerated, hash-matched and verified, and the 326 lower witnesses passed direct checks. The four finite ranges end at 77, 67, 102 and 80 sites for progression lengths three through six. <a href="../lab/astra_audit/trace-replay.tsv">Per-case trace register</a> · <a href="../lab/astra_audit/encoding-proof.md">Encoding proof and checker</a></p>
 <p>The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines <code>log_2 I_k(N) = Theta(r_k(N))</code> and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The axiom audit covers the kernel-checked patch in <code>lean/Erdos142Patched.lean</code> with the hypothesis <code>3 &lt;= k</code>. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open.</p>
 <h2 id="contents">Contents</h2>
 <ul>
 <li>Part I — The atlas (sections 0–16)</li>
-<li>Appendix A — Hypotheses</li>
-<li>Appendix B — Programs</li>
+<li>Appendix A — Hypotheses (T1–T5, O-C1, D1/D2, E1, S1, N1/N2)</li>
+<li>Appendix B — Programs and value of information</li>
 <li>Appendix C — Cross-model register and the state-space identity</li>
 <li>Appendix D — Formalisation audit and the P10 Lean artifact</li>
 <li>Appendix E — Myths and corrections</li>
 <li>Appendix F — Corecursive deduplication</li>
 <li>Appendix G — The self-model</li>
 <li>Appendix H — Source spine</li>
+<li>Appendix I — The Google AI search mine (fidelity, leads, cautions)</li>
 </ul>
 <hr />
 <h2 id="part-i-the-atlas">Part I — The atlas</h2>
@@ -480,7 +481,7 @@ The sandwich is exact at the endpoints; the ratio is the <strong>scale-change co
 <ul>
 <li>The counting function is an <strong>alternative order parameter</strong>. If <code>log I_k(N)</code> has a clean asymptotic, it may be easier than <code>r_k(N)</code>; the bridge transfers it back, at the cost of the all-N quantifier.</li>
 <li>The bridge is a <strong>statistical-mechanical</strong> statement: the partition function at <code>z=1</code> vs the ground state. Finite-temperature estimates can lose up to <code>N log 2 / log z</code> when used to infer the maximum; the counting theorems control that loss.</li>
-<li>The <strong>Salem–Spencer numerical model</strong> shows a counting function with two subsequential limits: <code>count(N)/N^α</code> is 1 at <code>N=3^j</code> and <code>2^{1−α}≈1.2915</code> at <code>N=2·3^j</code>, with <code>α=log_3 2</code>; no constant C gives <code>count(N) ~ C N^α</code>. This is a concrete "no asymptotic" phenomenon in an adjacent self-similar family. It supports T4 (the limit may fail) as a serious possibility.</li>
+<li>The <strong>Salem–Spencer numerical model</strong> has <strong>limit-point set the whole interval</strong> <code>[1, 2^{log₃ 2}] = [1, 1.548563…]</code>: the values 1 (at <code>3^j</code>) and <code>2^{1−α}=1.2915</code> (at <code>2·3^j</code>) are just two points, not the whole story (Grok G5; <code>seats/CONFLICTS.tsv</code> CP02). Hence no constant <code>C</code> gives <code>count(N) ~ C N^α</code>. This is a concrete "no constant" phenomenon in an adjacent self-similar family. It supports T4 (the limit may fail) as a serious possibility.</li>
 </ul>
 <h3 id="73-the-quantifier-gap">7.3 The quantifier gap</h3>
 <p><code>log I_k(N) = (1+o(1)) r_k(N)</code> at almost every log scale does not give an all-N formula; the exceptional lengths can be infinite. The Pollard–Codex log-density-one result and the Morris–Ortega–Rué all-N Θ result are different strengths. The #142 formula needs the all-N (or all-large-N) relative error.</p>
@@ -880,7 +881,7 @@ This is the concrete implementation of the "keep all gaps" rule: same value, dif
 <strong>Status.</strong> Open. <strong>Label.</strong> Conjecture.</p>
 <h2 id="t4-no-limit">T4 — No limit</h2>
 <p><strong>Statement.</strong> There is no function <code>F</code> in the formula class with <code>r_k(N)/F(N)→1</code>; the ratio oscillates; at most a subsequence formula holds.
-<strong>Evidence.</strong> jleng01's question; the Salem–Spencer counting model has two subsequential limits (1 and 1.2915); the countermodel has sporadic losses; the bounds allow it.
+<strong>Evidence.</strong> jleng01's question; the Salem–Spencer counting model has limit-point set the interval <code>[1, 2^{log₃ 2}] = [1, 1.5486]</code> (liminf 1, limsup 1.5486; the values 1 and 1.2915 are two points, not the whole set; Grok G5); the countermodel has sporadic losses; the bounds allow it.
 <strong>Falsification.</strong> A proof of any T1–T3 relative formula; a proof that the dyadic defect <code>F(j)</code> is slowly varying.
 <strong>Status.</strong> Open. <strong>Label.</strong> Hypothesis (underrated).</p>
 <h2 id="t5-ill-posed">T5 — Ill-posed</h2>
@@ -2457,70 +2458,6 @@ meta level:          claims about claims, seats, sources, gaps
 </tr>
 <tr>
 <td>S41</td>
-<td><code>Google AI Search Ideas.txt</code></td>
-<td>2026-11-30</td>
-<td>W (AI dump)</td>
-<td>local</td>
-<td>59-block AI research session; idea mine, not authority; audit in <code>google-ai-search/FIDELITY.md</code></td>
-</tr>
-<tr>
-<td>S42</td>
-<td>erdosproblemaday #142 "white whale"</td>
-<td>2026-07-26</td>
-<td>S</td>
-<td><a href="https://erdosproblemaday.com/day/142-white-whale">https://erdosproblemaday.com/day/142-white-whale</a></td>
-<td>Fekete obstruction, opposite regime, Szekeres 1936, 5/41 report; confirms Raghavan 1/6</td>
-</tr>
-<tr>
-<td>S43</td>
-<td>mlq.ai — "AI agents on Left to Solve"</td>
-<td>2026-11</td>
-<td>W</td>
-<td><a href="https://mlq.ai/news/ai-agents-on-left-to-solve-settle-1941-open-problems-mostly-oeis/">https://mlq.ai/news/ai-agents-on-left-to-solve-settle-1941-open-problems-mostly-oeis/</a></td>
-<td>AI event / OEIS context (reported)</td>
-</tr>
-<tr>
-<td>S44</td>
-<td>explainx.ai — Left to Solve Erdős November 2026</td>
-<td>2026-11</td>
-<td>W</td>
-<td><a href="https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026">https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026</a></td>
-<td>AI benchmark context (reported)</td>
-</tr>
-<tr>
-<td>S45</td>
-<td>Bloom, X post on the Lean loophole</td>
-<td>2026-11</td>
-<td>W (social)</td>
-<td><a href="https://x.com/thomasfbloom/status/2126710496212435171">https://x.com/thomasfbloom/status/2126710496212435171</a></td>
-<td>trivial <code>f=r</code> loophole (reported)</td>
-</tr>
-<tr>
-<td>S46</td>
-<td>grandchallenge/MATH-PROGRAMME issue 1411</td>
-<td>2026</td>
-<td>W</td>
-<td><a href="https://github.com/grandchallenge/MATH-PROGRAMME/issues/1411">https://github.com/grandchallenge/MATH-PROGRAMME/issues/1411</a></td>
-<td>#142 status thread (reported)</td>
-</tr>
-<tr>
-<td>S47</td>
-<td>botnet topic page</td>
-<td>2026</td>
-<td>W</td>
-<td><a href="https://botnet.com/topics/b6433205-a4d6-40c9-9d9d-045b41022fa0">https://botnet.com/topics/b6433205-a4d6-40c9-9d9d-045b41022fa0</a></td>
-<td>#142 summary (weak)</td>
-</tr>
-<tr>
-<td>S48</td>
-<td>valyu.ai newsletter 17</td>
-<td>2026</td>
-<td>W</td>
-<td><a href="https://www.valyu.ai/newsletter/issues/17-ai-assisted-formal-mathematics">https://www.valyu.ai/newsletter/issues/17-ai-assisted-formal-mathematics</a></td>
-<td>AI-assisted formal math context (weak)</td>
-</tr>
-<tr>
-<td>S41</td>
 <td>555tery, revised three-term construction</td>
 <td>2026-11-30 replay</td>
 <td>P</td>
@@ -2568,6 +2505,14 @@ meta level:          claims about claims, seats, sources, gaps
 <td>All edges at cutoff 19 and an attaining word through 26</td>
 </tr>
 <tr>
+<td>S47</td>
+<td>Codex sparse-difference investigation</td>
+<td>2026-11-30</td>
+<td>P (local)</td>
+<td><a href="../seats/astra-pair-formulas.md">Pair proofs</a> · <a href="../lab/astra_step27/README.md">Cutoff-27 certificate</a></td>
+<td>Quantifiers, exact sparse values and the first post-plateau upper bound</td>
+</tr>
+<tr>
 <td>S48</td>
 <td>T. C. Brown and A. R. Freedman</td>
 <td>1989</td>
@@ -2576,12 +2521,68 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Growing progression length, hitting bound and earlier diagonal examples</td>
 </tr>
 <tr>
-<td>S47</td>
-<td>Codex sparse-difference investigation</td>
+<td>S49</td>
+<td><code>Google AI Search Ideas.txt</code></td>
 <td>2026-11-30</td>
-<td>P (local)</td>
-<td><a href="../seats/astra-pair-formulas.md">Pair proofs</a> · <a href="../lab/astra_step27/README.md">Cutoff-27 certificate</a></td>
-<td>Quantifiers, exact sparse values and the first post-plateau upper bound</td>
+<td>W (AI dump)</td>
+<td>local</td>
+<td>59-block AI research session; idea mine, not authority; audit in <code>google-ai-search/FIDELITY.md</code></td>
+</tr>
+<tr>
+<td>S50</td>
+<td>erdosproblemaday #142 "white whale"</td>
+<td>2026-07-26</td>
+<td>S</td>
+<td><a href="https://erdosproblemaday.com/day/142-white-whale">https://erdosproblemaday.com/day/142-white-whale</a></td>
+<td>Fekete obstruction, opposite regime, Szekeres 1936, 5/41 report; confirms Raghavan 1/6</td>
+</tr>
+<tr>
+<td>S51</td>
+<td>mlq.ai — "AI agents on Left to Solve"</td>
+<td>2026-11</td>
+<td>W</td>
+<td><a href="https://mlq.ai/news/ai-agents-on-left-to-solve-settle-1941-open-problems-mostly-oeis/">https://mlq.ai/news/ai-agents-on-left-to-solve-settle-1941-open-problems-mostly-oeis/</a></td>
+<td>AI event / OEIS context (reported)</td>
+</tr>
+<tr>
+<td>S52</td>
+<td>explainx.ai — Left to Solve Erdős November 2026</td>
+<td>2026-11</td>
+<td>W</td>
+<td><a href="https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026">https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026</a></td>
+<td>AI benchmark context (reported)</td>
+</tr>
+<tr>
+<td>S53</td>
+<td>Bloom, X post on the Lean loophole</td>
+<td>2026-11</td>
+<td>W (social)</td>
+<td><a href="https://x.com/thomasfbloom/status/2126710496212435171">https://x.com/thomasfbloom/status/2126710496212435171</a></td>
+<td>trivial <code>f=r</code> loophole (reported)</td>
+</tr>
+<tr>
+<td>S54</td>
+<td>grandchallenge/MATH-PROGRAMME issue 1411</td>
+<td>2026</td>
+<td>W</td>
+<td><a href="https://github.com/grandchallenge/MATH-PROGRAMME/issues/1411">https://github.com/grandchallenge/MATH-PROGRAMME/issues/1411</a></td>
+<td>#142 status thread (reported)</td>
+</tr>
+<tr>
+<td>S55</td>
+<td>botnet topic page</td>
+<td>2026</td>
+<td>W</td>
+<td><a href="https://botnet.com/topics/b6433205-a4d6-40c9-9d9d-045b41022fa0">https://botnet.com/topics/b6433205-a4d6-40c9-9d9d-045b41022fa0</a></td>
+<td>#142 summary (weak)</td>
+</tr>
+<tr>
+<td>S56</td>
+<td>valyu.ai newsletter 17</td>
+<td>2026</td>
+<td>W</td>
+<td><a href="https://www.valyu.ai/newsletter/issues/17-ai-assisted-formal-mathematics">https://www.valyu.ai/newsletter/issues/17-ai-assisted-formal-mathematics</a></td>
+<td>AI-assisted formal math context (weak)</td>
 </tr>
 </tbody>
 </table>
@@ -2612,7 +2613,8 @@ meta level:          claims about claims, seats, sources, gaps
 <p><strong>What it adds to the atlas.</strong>
 - <code>ATLAS.md</code> §2.5: the Fekete obstruction and the opposite regime (N bounded by k).
 - <code>HYPOTHESES.md</code> Q2/Q3.
-- <code>FINDINGS</code> GA01–GA10 (the audit rows).
+- The original findings are GA01–GA18. The first eleven were recovered from the workspace's original OpenCode write, whose receipt reported eleven appended rows. The final seven were recovered from the JSON export at dc02c5f. The public source table preserves the original eight fields. <a href="../google-ai-search/FINDINGS.tsv">Original rows</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/dc02c5f/white-paper/ERDOS_142_ATLAS.json">Historical export</a>
+- A later MCode review independently reconstructed ten findings under overlapping identifiers. The canonical register uses MCGA01–MCGA10 for that wording. Its original GA01–GA10 labels correspond in order to those aliases. MC15 records the later absence from the register; the recovered write receipt establishes their earlier creation. To meet the canonical classification vocabulary, GA11 is a blindspot and GA12 is a problem. Their original class fields were “speculation” and “derived” respectively; both original evidence labels remain in place. <a href="../FINDINGS.tsv">Canonical register</a>
 - This folder: <code>INDEX.md</code> (59 blocks), <code>URLS.tsv</code>, <code>MARKERS.tsv</code> (367 idea lines), <code>FIDELITY.md</code> (26 claims), <code>IDEAS.md</code> (10 load-bearing leads, 25 variants, monster hybrid, new portals).
 - White-paper Appendix I.</p>
 <p><strong>The five first experiments.</strong>
