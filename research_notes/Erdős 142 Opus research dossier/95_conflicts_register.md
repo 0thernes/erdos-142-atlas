@@ -50,20 +50,20 @@ Every disagreement recorded by the cluster reconcilers, the workflow-2 research 
 
 | status | Rows |
 |---|---:|
-| resolved | 410 |
-| open | 65 |
+| resolved | 413 |
+| open | 62 |
 | source-dependent | 41 |
 | moving-target | 22 |
 | equivocation | 31 |
 | **total** | **569** |
 
-## 2. Resolved (410)
+## 2. Resolved (413)
 
 ### E142-X-001 · Exact value of beta_3(D) for 19 <= D <= 26
 
 - **Side A:** Codex corpus and C2: interval [8/27, 875/2774], exact value undetermined (90 C-31 OPEN; XCA-X-010).
 - **Side B:** Neon 4 (commit e8e976c) and the lab replay: exactly 8/27.
-- **Resolution:** Settled by checking (note 27): 8/27 exactly. The sides never conflicted (the interval contains 8/27); its upper end exceeds the value by 1433/74898. (Status in other origins: CO-X-035 open; SC-X-022 open; XCA-X-010 moving-target; XG1-X-009 moving-target; XG2-X-020 open; XNE-X-001 open; 90-C-31 open.) M1 decision: Note 27 (exact recomputation from its own code; two runs byte-identical; numerical, not certificate-checked, because generator and checker share an author) settles beta_3(D) = 8/27 for 19 <= D <= 26. The 'open' and 'moving-target' statuses of other origins were written before note 27 existed.
+- **Resolution:** Settled by checking (note 27): 8/27 exactly. The sides never conflicted (the interval contains 8/27); its upper end exceeds the value by 1433/74898. (Status in other origins: CO-X-035 open; SC-X-022 open; XCA-X-010 moving-target; XG1-X-009 moving-target; XG2-X-020 open; XNE-X-001 open; 90-C-31 open.) M1 decision: Note 27 (exact recomputation from its own code; two runs byte-identical; numerical, not certificate-checked, because generator and checker share an author) settles beta_3(D) = 8/27 for 19 <= D <= 26. The 'open' and 'moving-target' statuses of other origins were written before note 27 existed. [Finalize pass 2026-11-30 PT: the origin rows CO-X-035, SC-X-022, XG1-X-009, XG2-X-020, XCA-X-010 and XNE-X-001 are now closed as resolved in their cluster files, with the date (SY-G-033).]
 - **Evidence:** erdos142-opus-computation/plateau_d19/out/run1/check_D19_p8_q27.json; words_maxstep26.json; C2 §4.7; V_cross-model-audit V51; V_cross-model-audit V53; X_neon_4_dossier N039; X_glm_5_3_atlas_repo D03; 90 C-31; 90 U-08; cross-cutting C16; C16; reconciled/XM_post-snapshot-delta.md; reconciler sandwich check 2026-11-30; 27 s0, s4; reconciled/PL_conflicts.csv PL-X-001; FINDINGS D03; DL-C-003; resolution C16; V_cross-model-audit V51, V53; XG2-K1; XNE check A; V51, V53; 91 SP-13 (a); note 27 pending; 90 §5 C-31: δ₃(19). C2 and the Codex corpus give the interval [8/27, 875/2774]; Neon 4 claims exactly 8/27 for 19 ≤ D ≤ 26.
 - **Withdrawn by:** not stated
 - **Origins:** 90-C-31; CO-X-035; PL-X-001; SC-X-022; SY-X-004; XCA-X-010; XG1-X-009; XG2-X-020; XNE-X-001
@@ -971,7 +971,7 @@ Every disagreement recorded by the cluster reconcilers, the workflow-2 research 
 ### E142-X-102 · Crossover: when do Behrend-type sets beat the base-3 set?
 
 - **Side A:** 08b and 13: 10^16-10^18 from leading terms, and 'the best construction is the worst at every humanly reachable N'; note 03: 10^13.5-10^17; C1: 1.741e14 (corner family).
-- **Side B:** GGK: the sphere method is best for 10^9 <= n <= 10^65 (V_beliefs-games M08); note 24: 52,406 for an even-m centred sphere.
+- **Side B:** GGK: the sphere method is best for 10^9 <= n <= 10^65 (V_beliefs-games M08); note 24: 52,406 for an even-m centred sphere [Finalize pass 2026-11-30 PT: 52,406 holds for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)].
 - **Resolution:** Every number is right for its own family and count convention; leading-term estimates are irrelevant. GGK's tabulated SPHERE-NZ/SP sets are not 3-AP-free, but GGK's valid version still wins at 10^9; the even-m centred sphere first wins at N = 51,219 (V_extra V20, using translates) and at every N in (249,794,167, 10^18]; the corner sphere first wins at 174,104,654,246,676. The base-3 set is the m = 2 member of the centred-sphere family. (Status in other origins: CO-X-021 source-dependent; LO-X-006 source-dependent; XG2-X-046 source-dependent; XNE-X-003 source-dependent; 90-C-09 open.)
 - **Evidence:** Note 24 Q3; V_extra-construction-frontier-compute V14-V22; V_beliefs-games M07, M08; 90 C-09; 91 SP-15, T-13; cross-cutting C19.; 90 C4; 91 SP-15; 91 T-13; C1 §3; 05 Q5; 24 Q3; V_computation V35; V_extra-construction-frontier-compute V19; V_extra-construction-frontier-compute V21; cross-cutting C19; V_extra-construction V14-V22; 03 Q5 (L378), Contradictions (L471); C19; V_critique V06; 24; V20; Neon P3B JSON; 90 §5 C-09: Crossover at which Behrend-type sets beat the base-3 set. Estimates: • GGK: the sphere method is best for 10⁹ ≤ n ≤ 10⁶⁵ (V_beliefs-games M08); • C1 and V_computation: N* ≈ 1.741e14, "rigorous", for one base-(2m−1) family; • 03's own counts: 10^{13.5}–10^{17}; • leading terms: 10^{15.7}–10^{17.7} (08b, 13).
 - **Withdrawn by:** not stated
@@ -1998,7 +1998,7 @@ Every disagreement recorded by the cluster reconcilers, the workflow-2 research 
 
 - **Side A:** lean/Erdos142Patched.lean: 'a faithful formalization of prove an asymptotic formula'
 - **Side B:** Note 25: an ℕ-valued grammar with floors and no exp likely cannot express Behrend-shaped answers to ratio 1 + o(1)
-- **Resolution:** Needs a human ruling on the answer class; the objection is derived, not proved (Status in other origins: SY-X-001 resolved; XG1-X-004 resolved; XG2-X-001 resolved.) M1 decision: M1 read lean/Erdos142Patched.lean (another model's file, lines 91-110): Formula has var, const, add, truncated sub, mul, floor div, pow and Nat.log2, evaluated over the naturals. That contains Mazzanti's basis {x+y, truncated x-y, xy, floor(x/y), x^y}, which generates every Kalmar-elementary function (Mazzanti 2002, via secondary statements). For fixed k, N -> r_k(N) is elementary (exhaustive search in 2^N poly(N) steps), so some Formula equals r k and erdos_142_patched holds by relOne_refl: the patch is vacuous, not too weak. Note 25's worry is answered; the argument is derived, not kernel-checked.
+- **Resolution:** Needs a human ruling on the answer class; the objection is derived, not proved (Status in other origins: SY-X-001 resolved; XG1-X-004 resolved; XG2-X-001 resolved.) M1 decision: M1 read lean/Erdos142Patched.lean (another model's file, lines 91-110): Formula has var, const, add, truncated sub, mul, floor div, pow and Nat.log2, evaluated over the naturals. That contains Mazzanti's basis {x+y, truncated x-y, xy, floor(x/y), x^y}, which generates every Kalmar-elementary function (Mazzanti 2002, via secondary statements). For fixed k, N -> r_k(N) is elementary (exhaustive search in 2^N poly(N) steps), so some Formula equals r k and erdos_142_patched holds by relOne_refl: the patch is vacuous, not too weak. Note 25's worry is answered; the argument is derived, not kernel-checked. [Finalize pass 2026-11-30 PT: the origin row FV-X-012 in reconciled/FV_conflicts.csv is now closed as resolved, with the date (SY-G-001).]
 - **Evidence:** lean/Erdos142Patched.lean; 25 F35; lean/Erdos142Patched.lean (read 2026-11-30); arXiv:2505.23787v5; SY-C-001; Shunia arXiv:2610.09975v1 (statement of Mazzanti 2002); MathWorld 'Elementary Recursive Function'; reconciled/XM_glm-a.md §3.1
 - **Withdrawn by:** Our inventory's opposite worry (too weak) is withdrawn by our side [XG1-X-004] \| our reader's worry is withdrawn by our side [XG2-X-001]
 - **Origins:** FV-X-012; SY-X-001; XG1-X-004; XG2-X-001
@@ -2628,7 +2628,7 @@ Every disagreement recorded by the cluster reconcilers, the workflow-2 research 
 
 - **Side A:** Note 04: 1960/61 (most citers) versus 1962 (at least one citer), 'unresolved'; citers vary: Er73 '[1962]', ErGr79 '(60)', Hunter 2401.16106 '(1960)', Fox-Pohoata '(1961)', Fox-Hunter '(1960/61)', O'Bryant 1961.
 - **Side B:** V_k4plus V16: the publisher record gives Proc. Roy. Soc. Edinburgh Sect. A 65(4) (1961) 332-344, DOI 10.1017/S0080454100017726.
-- **Resolution:** 1961 issue date (the 1960/61 session); nothing supports 1962.
+- **Resolution:** 1961 issue date (the 1960/61 session); nothing supports 1962. [Finalize pass 2026-11-30 PT: the duplicate row E142-X-470 (origin SC-X-035, 1961 or 1962) is now closed as resolved by this row.]
 - **Evidence:** Re-checked 2026-11-30 on the Cambridge article page: Volume 65, Issue 4, 1961; pp. 332-344; published online 14 Feb 2012.
 - **Withdrawn by:** not stated
 - **Origins:** KR-X-008
@@ -3749,7 +3749,34 @@ Every disagreement recorded by the cluster reconcilers, the workflow-2 research 
 - **Withdrawn by:** not stated
 - **Origins:** XG2-X-036
 
-## 3. Open (65)
+### E142-X-419 · Bloom-Sisask's '1/7 is the natural limit of these methods': integers or F_q^n?
+
+- **Side A:** 91 SP-39: 1/7 is the natural limit 'there' (F_q^n).
+- **Side B:** V_k3-upper V12 clarification: the 1/7 is the integer exponent ('in the statement of Theorem 1'), so Raghavan's 1/6 - o(1) exceeds it (also V_extra-ratio-question).
+- **Resolution:** Unresolved here: the ledger wording is itself ambiguous (its claim text also mentions a finite-field 1/9 -> 1/7). Needs a read of arXiv:2302.07211v3 pp. 5-6. [Finalize pass 2026-11-30 PT (QA-A-16): settled for side B by ledger row E142-C-1471 (UP-C-044, confirmed against arXiv:2302.07211v3 pp. 5-6), which reads the 1/7 that Bloom and Sisask call the natural limit of these methods as the integer exponent of their Theorem 1, so Raghavan's 1/6 - o(1) exceeds it; QA reviewer A judged the open status stale on this basis. Status open -> resolved.]
+- **Evidence:** 91 SP-39; V_k3-upper V12; V_extra-ratio-question; E142-C-1471 (UP-C-044)
+- **Withdrawn by:** not stated
+- **Origins:** AC-X-045
+
+### E142-X-460 · Where density-increment methods stop
+
+- **Side A:** Bloom–Sisask ENT 2023: 1/3 (or perhaps 1/4) is the limit of Bohr-set density-increment arguments (heuristic).
+- **Side B:** Green–Sawhney arXiv:2411.17448v2 Prop 9.1 (C6): a barrier at exponent 3/4 within the long-progression density-increment framework.
+- **Resolution:** Not reconciled by this lane. The frameworks and normalisations differ, and an exponent-3/4 barrier is above the Behrend exponent 1/2, so it must concern a different setting or normalisation. [Finalize pass 2026-11-30 PT (QA-A-16): settled by E142-X-100. Green-Sawhney's exponent-3/4 barrier (arXiv:2411.17448v2 §9, Prop 9.1) concerns square-difference-free sets and density increment on long progressions, while Bloom-Sisask's 1/3 (or perhaps 1/4) is a heuristic ceiling for Bohr-set increments for 3-APs; the two sides describe different settings and do not conflict. The open question of the Bohr-set ceiling itself stays in E142-X-444. Status open -> resolved.]
+- **Evidence:** ENT PDF; cross-cutting C6; IU-G-026; E142-X-100
+- **Withdrawn by:** not stated
+- **Origins:** IU-X-016
+
+### E142-X-470 · Rankin's date
+
+- **Side A:** 1961 (O'Bryant).
+- **Side B:** 1962 (Wikipedia).
+- **Resolution:** Unresolved; a primary journal check is owed. [Finalize pass 2026-11-30 PT: same subject as E142-X-286, which is resolved: Proc. Roy. Soc. Edinburgh Sect. A 65(4) (1961), per the Cambridge article page re-checked 2026-11-30 (DOI 10.1017/S0080454100017726); nothing supports 1962. Kept as a separate row; status open -> resolved.]
+- **Evidence:** V_critique V29; 13 gaps; E142-X-286
+- **Withdrawn by:** not stated
+- **Origins:** SC-X-035
+
+## 3. Open (62)
 
 ### E142-X-411 · Who wrote lab/neon_plateau_replay
 
@@ -3822,15 +3849,6 @@ Every disagreement recorded by the cluster reconcilers, the workflow-2 research 
 - **Evidence:** V_analogues V13, V76
 - **Withdrawn by:** not stated
 - **Origins:** AC-X-044
-
-### E142-X-419 · Bloom-Sisask's '1/7 is the natural limit of these methods': integers or F_q^n?
-
-- **Side A:** 91 SP-39: 1/7 is the natural limit 'there' (F_q^n).
-- **Side B:** V_k3-upper V12 clarification: the 1/7 is the integer exponent ('in the statement of Theorem 1'), so Raghavan's 1/6 - o(1) exceeds it (also V_extra-ratio-question).
-- **Resolution:** Unresolved here: the ledger wording is itself ambiguous (its claim text also mentions a finite-field 1/9 -> 1/7). Needs a read of arXiv:2302.07211v3 pp. 5-6.
-- **Evidence:** 91 SP-39; V_k3-upper V12; V_extra-ratio-question
-- **Withdrawn by:** not stated
-- **Origins:** AC-X-045
 
 ### E142-X-420 · AI-written GEWU digest: Bloom-Sisask's target (exponent 1/2) presented as the prevailing expectation
 
@@ -4192,15 +4210,6 @@ Every disagreement recorded by the cluster reconcilers, the workflow-2 research 
 - **Withdrawn by:** not stated
 - **Origins:** IU-X-013
 
-### E142-X-460 · Where density-increment methods stop
-
-- **Side A:** Bloom–Sisask ENT 2023: 1/3 (or perhaps 1/4) is the limit of Bohr-set density-increment arguments (heuristic).
-- **Side B:** Green–Sawhney arXiv:2411.17448v2 Prop 9.1 (C6): a barrier at exponent 3/4 within the long-progression density-increment framework.
-- **Resolution:** Not reconciled by this lane. The frameworks and normalisations differ, and an exponent-3/4 barrier is above the Behrend exponent 1/2, so it must concern a different setting or normalisation.
-- **Evidence:** ENT PDF; cross-cutting C6; IU-G-026
-- **Withdrawn by:** not stated
-- **Origins:** IU-X-016
-
 ### E142-X-461 · General-N saturation upper bound
 
 - **Side A:** Neon C18: s_3(N) <= 2 sqrt(N) for all N (Lean)
@@ -4281,15 +4290,6 @@ Every disagreement recorded by the cluster reconcilers, the workflow-2 research 
 - **Evidence:** 09 Q2 Inferences; 91 E142-SP-43; SC claims 'smoothness-subproblem'
 - **Withdrawn by:** not stated
 - **Origins:** SC-X-024
-
-### E142-X-470 · Rankin's date
-
-- **Side A:** 1961 (O'Bryant).
-- **Side B:** 1962 (Wikipedia).
-- **Resolution:** Unresolved; a primary journal check is owed.
-- **Evidence:** V_critique V29; 13 gaps
-- **Withdrawn by:** not stated
-- **Origins:** SC-X-035
 
 ### E142-X-471 · Heath-Brown versus Szemeredi ordering
 
@@ -4913,7 +4913,7 @@ Every disagreement recorded by the cluster reconcilers, the workflow-2 research 
 
 - **Side A:** Neon N03: the witness is 'non-Cantor', with 0 affine equivalences a*C3 + b mod 27.
 - **Side B:** Astra AS18: all 81 maximizing orbits are 'ternary'.
-- **Resolution:** Both true: Neon's set has 0 affine images of C3 (of 486 maps) but is a two-of-three-lifts set; 'ternary' names that family (3^7 = 2187 sets), not the affine class of C3 (243 sets; stabilizer {x, 13 - x}). (Status in other origins: CO-X-037 open; XG1-X-011 open.)
+- **Resolution:** Both true: Neon's set has 0 affine images of C3 (of 486 maps) but is a two-of-three-lifts set; 'ternary' names that family (3^7 = 2187 sets), not the affine class of C3 (243 sets; stabilizer {x, 13 - x}). (Status in other origins: CO-X-037 open; XG1-X-011 open.) [Finalize pass 2026-11-30 PT: the origin rows CO-X-037 and XG1-X-011 are now closed as equivocations in their cluster files, with the date (SY-G-033).]
 - **Evidence:** erdos142-opus-computation/plateau_d19/out/run1/words_maxstep26.json; seats/neon-report.md N03; lab/astra_step27/README.md; XG1-X-011; XG1-G-085; X_neon_4_dossier N041; X_glm_5_3_atlas_repo (E29); 27 s4; reconciled/PL_conflicts.csv PL-X-002; X_glm §5.2 E29; V_cross-model-audit V51; XG2-K2; seats/astra-periodic-stability.md
 - **Withdrawn by:** not stated
 - **Origins:** CO-X-037; PL-X-002; SY-X-009; XG1-X-011; XG2-X-010
@@ -5187,4 +5187,22 @@ Every disagreement recorded by the cluster reconcilers, the workflow-2 research 
 - **Evidence:** reconciled/R_k4plus-ratio-sources_digest.md s1; 00 s(d)
 - **Withdrawn by:** not stated
 - **Origins:** SY-X-006
+
+## 7. Finalize pass (2026-11-30 PT)
+
+Section 7 was added by claude-opus-5-5 (finalize pass, register, digest and report synchronizer), 2026-11-30 PT. The QA pass found E142-X-419 and E142-X-460 settled elsewhere and E142-X-470 a duplicate of the resolved E142-X-286 (QA-A-16; 99_qa_audit.md §4); the finalize pass closed them and added cross-references, with `research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_registers.py`, which also regenerated the counts and §2 to §6 above from the CSV. Every row is kept, and each changed row carries a dated note beginning '[Finalize pass 2026-11-30 PT'. The OEIS licence conflict asked for by the finalize task already exists as E142-X-383 (resolved), so no conflict row was added. merge_claims.py was not re-run; after any re-run of it, re-run finalize_registers.py.
+
+| Register row | Field | Old | New | Reason or note |
+|---|---|---|---|---|
+| E142-X-419 | status | open | resolved | QA-A-16 |
+| E142-X-419 | resolution (note) |  |  | [Finalize pass 2026-11-30 PT (QA-A-16): settled for side B by ledger row E142-C-1471 (UP-C-044, confirmed against arXiv:2302.07211v3 pp. 5-6), which reads the 1/7 that Bloom and Sisask call the natural limit of these methods as the integer exponent of their Theorem 1, so Raghavan's 1/6 - o(1) exceeds it; QA reviewer A judged the open status stale on this basis. Status open -> resolved.] |
+| E142-X-460 | status | open | resolved | QA-A-16 |
+| E142-X-460 | resolution (note) |  |  | [Finalize pass 2026-11-30 PT (QA-A-16): settled by E142-X-100. Green-Sawhney's exponent-3/4 barrier (arXiv:2411.17448v2 §9, Prop 9.1) concerns square-difference-free sets and density increment on long progressions, while Bloom-Sisask's 1/3 (or perhaps 1/4) is a heuristic ceiling for Bohr-set increments for 3-APs; the two sides describe different settings and do not conflict. The open question of… |
+| E142-X-470 | status | open | resolved | duplicate of E142-X-286 |
+| E142-X-470 | resolution (note) |  |  | [Finalize pass 2026-11-30 PT: same subject as E142-X-286, which is resolved: Proc. Roy. Soc. Edinburgh Sect. A 65(4) (1961), per the Cambridge article page re-checked 2026-11-30 (DOI 10.1017/S0080454100017726); nothing supports 1962. Kept as a separate row; status open -> resolved.] |
+| E142-X-286 | resolution (note) |  |  | [Finalize pass 2026-11-30 PT: the duplicate row E142-X-470 (origin SC-X-035, 1961 or 1962) is now closed as resolved by this row.] |
+| E142-X-001 | resolution (note) |  |  | [Finalize pass 2026-11-30 PT: the origin rows CO-X-035, SC-X-022, XG1-X-009, XG2-X-020, XCA-X-010 and XNE-X-001 are now closed as resolved in their cluster files, with the date (SY-G-033).] |
+| E142-X-539 | resolution (note) |  |  | [Finalize pass 2026-11-30 PT: the origin rows CO-X-037 and XG1-X-011 are now closed as equivocations in their cluster files, with the date (SY-G-033).] |
+| E142-X-216 | resolution (note) |  |  | [Finalize pass 2026-11-30 PT: the origin row FV-X-012 in reconciled/FV_conflicts.csv is now closed as resolved, with the date (SY-G-001).] |
+| E142-X-102 | side_b (qualifier) |  |  | note 24: 52,406 for an even-m centred sphere [Finalize pass 2026-11-30 PT: 52,406 holds for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)]. |
 

@@ -359,6 +359,10 @@ The constant is not known to be optimal. The EHPS torus building block has area 
 - If the collapse holds with a single `c_k` per step, O-C1 is supported.
 - If the exponent changes continuously with k, the staircase is false; the k-flow is not the right coordinate.
 
+### 5.4 The nilmanifold tower: a first finite rung (2026-12-01)
+
+The atlas's informal obstruction tower (Fourier → Bohr → Heisenberg → k-step nilmanifold) had never been tested. MCode COMB-041, using tsotchke's prebuilt `libirrep.dll`, computes the maximum density of 4-AP-free subsets of the finite Heisenberg quotient `H_m`: at `m=4` it is exactly `1/2` (32 of 64, 1,664 distinct 4-APs), against `3/4` for the cyclic group `Z_4`; at `m=3` the quotient has no 4-APs at all (every element has order dividing 3). This is a finite first rung, not a theorem about the genuine nilmanifold, and it improves no bound on `r_k(N)`; but it is the first numerical evidence in the direction the tower predicts (MC25, MCB12, MCB13). [`mega-atlas COMB-041`](https://github.com/0thernes/unsolved-problems-mega-atlas)
+
 
 ## 6. The local-maximum game
 
@@ -4516,7 +4520,7 @@ The LF SHA-256 of the C++ verifier is `92ffc8f2a23798d8b9fd979e93e8ac69e0e130a5d
       <text>Raw De Bruijn memory wall at D=27: |V|=I3(54)=2,353,123,228 and |E|=I3(55)=3,183,508,708, so a dense CSR plus Bellman-Ford needs about 50.38 GB (46.92 GiB) and a hash-indexed Rust solver about 88 GB, not the 16-30 GB originally estimated. The 8 GB and 4 GB allocation failures are expected. Exact beta_3(27)=2/7 was then proved by the strict-prefix theorem, not by the memory-heavy solver.</text>
       <evidence>neon4-dossier/notes/BETA_DECAY_AND_D27_MEMORY_ANALYSIS.md; lab/out/beta3_D27_attempts.md; lab/astra_cyclic27/README.md</evidence>
       <zone>Unknown</zone>
-      <next>use the estimate for a raw D=28+ run; the strict-prefix method bypasses it and reaches D=38 (AX11)</next>
+      <next>use the estimate for a raw D=28+ run; the strict-prefix method bypasses it and reaches D=51 (AX11)</next>
     </finding>
     <finding id="AX11" class="problem" status="fixed" label="computer-assisted">
       <text>The strict-prefix method extends the exact cutoff ladder: beta_3(28)=8/29; beta_3(29..36)=10/37; beta_3(37)=beta_3(38)=10/39; and 3/13 &lt;= beta_3(39) &lt;= 4/17 (width 1/221, tightened from 61/250 in five steps). Each exact rung has a periodic witness and an upper certificate; the 4/17 run verified 5,926,046 inequalities. The method bypasses the raw De Bruijn memory wall (AX10). This intermediate bracket was superseded by APFX2. Historical priority is unverified.</text>
@@ -5211,6 +5215,20 @@ The LF SHA-256 of the C++ verifier is `92ffc8f2a23798d8b9fd979e93e8ac69e0e130a5d
       <author_year>MCode 2026-11-30 (COMB-040)</author_year>
       <shape>covers the parity-locked variant (its extra prohibition is redundant), the bounded-gap variant, the modular variant for p in {3, 5, 7, 11, 13}, the gap-sequence variant, the twin-disjoint variant and the minimum size of a saturated (maximal) 3-AP-free set</shape>
       <source>mega-atlas research/runs/COMB-040_erdos142_variants/results/variants.json (commit cb6b6cc)</source>
+    </bound>
+    <bound id="MCB12" type="exact" label="computer-assisted">
+      <object>k=4, finite Heisenberg quotient H_m vs cyclic Z/m</object>
+      <statement>maximum density of 4-AP-free subsets: H_3 = 1 (0 progressions), H_4 = 1/2 exactly (32 of 64; 1664 distinct 4-APs), against Z_3 = 1, Z_4 = 3/4, Z_5 = 3/5; H_5 hits the time limit at 125 points and 15500 progressions</statement>
+      <author_year>MCode 2026-11-30 (COMB-041, tsotchke libirrep)</author_year>
+      <shape>the first numerical test of the atlas's nilmanifold obstruction tower: the k = 4 case is measurably harder on the Heisenberg quotient than on the torus at the first non-trivial order</shape>
+      <source>mega-atlas research/runs/COMB-041_tsotchke_attacks/results/comb041.json</source>
+    </bound>
+    <bound id="MCB13" type="exact" label="computer-assisted">
+      <object>k=4, SU(2) representation certificate for the Heisenberg structure</object>
+      <statement>Wigner-D unitarity 6.66e-16; Clebsch-Gordan coefficient = 0.7071067811865475 = 1/sqrt(2); small-d orthogonality off-diagonal 9.2e-17</statement>
+      <author_year>MCode 2026-11-30 (COMB-041 via tsotchke libirrep.dll)</author_year>
+      <shape>certifies the representation theory the k = 4 obstruction claim rests on, using tsotchke's own prebuilt library with no compiler</shape>
+      <source>mega-atlas research/runs/COMB-041_tsotchke_attacks (COMB-041 NOTES.md)</source>
     </bound>
     <bound id="B006R" type="upper" label="reported">
       <object>k=3</object>

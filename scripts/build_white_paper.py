@@ -92,7 +92,8 @@ def source_links(text: str, parent: str = ".") -> str:
         if not (ROOT / path).exists():
             raise ValueError(f"Broken local source link: {dest}")
         suffix = ("?" + parsed.query if parsed.query else "") + ("#" + parsed.fragment if parsed.fragment else "")
-        return link + "(../" + quote(path, safe="/:@~") + suffix + ")"
+        kind = "tree" if (ROOT / path).is_dir() else "blob"
+        return link + f"(https://github.com/0thernes/erdos-142-atlas/{kind}/main/" + quote(path, safe="/:@~") + suffix + ")"
     pattern = r"(\[[^\]\n]+\])\((<[^>\n]+>|[^()\s]+)\)|(?<![<(])\b(https?://[^\s<>|)]+(?<![.,;:]))"
     parts[::2] = [re.sub(pattern, inline, part) for part in parts[::2]]
     return "".join(parts)
@@ -591,12 +592,12 @@ def generate(directory: Path) -> None:
     files = sorted(directory.glob("ERDOS_142_ATLAS.*"))
     idx = ["# Erdős #142 white-paper pack", "",
            f"Version {VERSION} · {DATE} · {len(findings)} findings and {len(bounds)} bounds.", "",
-           f"The prose combines the current atlas and {len(APPENDICES)} source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](../lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](../lab/astra_multilag/README.md)", "",
-           "Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](../FINDINGS.tsv) · [Bounds source](../BOUND_ZOO.csv)", "",
+           f"The prose combines the current atlas and {len(APPENDICES)} source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_multilag/README.md)", "",
+           "Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/main/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/main/BOUND_ZOO.csv)", "",
            "| File | Bytes | SHA-256 (first 16) |", "|---|---:|---|"]
     for p in files:
         idx.append(f"| [{p.name}]({p.name}) | {p.stat().st_size:,} | `{sha256(p)[:16]}` |")
-    idx += ["", "Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Relative source links resolve within a checkout.", "",
+    idx += ["", "Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.", "",
             "JSON, YAML and XML contain the meta record, section text, and every column of both registers. The XSD validates the XML structure. CSV mirrors the findings register. The workbook contains both full registers, metadata, a section index and chunked section text.", "",
             "The verified build used Python 3.14, Markdown 3.10.2, PyYAML 6.0.3, pypdf 6.13.2 and Chrome 158.0.8127.37. Install the Python packages with `python -m pip install Markdown==3.10.2 PyYAML==6.0.3 pypdf==6.13.2`. Set `CHROME_BIN` if the browser is not on a standard path. Run `python scripts/build_white_paper.py` from the repository root. A rendering failure exits with an error before replacing the previous pack."]
     (directory / "INDEX.md").write_text("\n".join(idx) + "\n", encoding="utf-8", newline="\n")
