@@ -1,7 +1,7 @@
 # ERDŐS #142 — THE MEGA REPORT
 ### For Abliterated Uncensored Heretic OpenCode Go
 
-**Repo:** `0thernes/erdos-142-atlas` @ `main`, 2026-12-01 · **425 findings / 104 bounds** · 44/44 tests · CI green · manifest fixed point.
+**Repo:** `0thernes/erdos-142-atlas` @ `main`, 2026-12-01 · **427 findings / 104 bounds**. The verification and publication records are revision-specific. [Scientific review](docs/research/SCIENTIFIC_REVIEW.md).
 **Problem:** Erdős #142 — prove an asymptotic formula for `r_k(N)`, the largest `k`-AP-free subset of `[N]`. Prize $10,000. **Open.**
 **Date:** 2026-12-01 (second pass, Manila).
 
@@ -40,7 +40,7 @@ The four targets, which the literature routinely conflates: exponent → constan
 | `google-ai-search` | 8 | 0.19 MB | the Google AI dump mine (59 blocks, 30 URLs, 26 claims audited) |
 | root + docs + lean + scripts | ~120 | ~1.0 MB | registers, audit, Lean patch, CI, manifests |
 
-At the last audit snapshot: **981 files, 51.85 MB, 282,355 text lines**; 1063 tracked after the latest commit. The four registers are generated: `FINDINGS.tsv` (408), `BOUND_ZOO.csv` (100), `ZONES.csv` (80), `PORTALS.csv` (88). Tests: 44. CI: `gen_tables → register fixed point → analysis → dedupe → tests → finite_range (24 certificates) → constraint_cores (54/202) → verify_halves (50) → astra labs → mcode_verify → citation_integrity`.
+At the last audit snapshot: **981 files, 51.85 MB, 282,355 text lines**; 1,063 tracked at the earlier 0.3.0 release. The current four registers are generated: `FINDINGS.tsv` (427), `BOUND_ZOO.csv` (104), `ZONES.csv` (80), `PORTALS.csv` (88). Tests: 44. CI: `gen_tables → register fixed point → analysis → dedupe → tests → finite_range (24 certificates) → constraint_cores (54/202) → verify_halves (50) → astra labs → mcode_verify → citation_integrity`.
 
 **New in this pass (2026-12-01).** Five Astra lab folders landed and are registered: `lab/astra_entropy_tail` (independent C++ replay of the log-concavity failure), `lab/astra_psd_cut` (25/3 ≤ G(15) ≤ 433/51; modular lower bound), `lab/astra_lasserre2` (degree-four moment bounds at N=17,19), `lab/astra_packing` (balanced two-colour census), and `lab/astra_transcript_models` (the two golden-ratio predicates are inequivalent).
 

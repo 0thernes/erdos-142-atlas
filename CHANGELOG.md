@@ -2,6 +2,11 @@
 
 All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioning: SemVer.
 
+## 0.3.1 — 2026-12-01 (Manila)
+
+- Integrated the cutoff proofs, the N=74 log-concavity failure, the contributor record and the checked 27-repository Tsotchke inventory into academic Appendices Q–S. Added executable Eshkol and independent Python boundary checks, two coefficient counters and a standalone Lean proof with finite hypotheses.
+- Corrected the rounding and relaxation claims in the scientific review, the pack index, and the order of release attestation and verification. The original unrestricted problem remains open.
+
 ## 0.3.0 - 2026-12-01
 
 - Exact `beta_3(D)` for `D = 27..38` by the strict-prefix method: `2/7`, `8/29`, `10/37`, `10/39`; `3/13 <= beta_3(39) <= 61/250` (width 43/3250). The D=27 theorem has two maximizing period-28 orbits; the method bypasses the raw De Bruijn memory wall.

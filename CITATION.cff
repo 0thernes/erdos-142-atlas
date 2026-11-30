@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this atlas, cite it as below."
 title: "Erdős #142 — The Joint Fixed Point: Atlas, Findings Register, and Lab"
-abstract: "A working atlas of Erdős #142: the asymptotic formula for r_k(N), the largest k-AP-free subset of [N]. Corrects the 2026 frontier to the Raghavan 1/6 exponent, adds the bounded-difference scale, and records 425 findings across ten classes."
+abstract: "A working atlas of Erdős #142: the asymptotic formula for r_k(N), the largest k-AP-free subset of [N]. Corrects the 2026 frontier to the Raghavan 1/6 exponent, adds the bounded-difference scale, and records a reproducible findings register across ten classes."
 authors:
   - family-names: "Donahue"
     given-names: "Alexander S."
     alias: "0thernes"
     affiliation: "Independent researcher"
-version: "0.3.0"
+version: "0.3.1"
 date-released: "2026-12-01"
 license: "MIT"
 repository-code: "https://github.com/0thernes/erdos-142-atlas"
