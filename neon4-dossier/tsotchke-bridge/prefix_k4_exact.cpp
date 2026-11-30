@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <deque>
 #include <iostream>
+#include <numeric>
 #include <stdexcept>
 #include <string>
 #include <unordered_map>

@@ -1,0 +1,32 @@
+=== FULL INDEPENDENT CERTIFICATION OF k = 4 BOUNDED-DIFFERENCE LADDER (D = 1..22) ===
+D= 1 | lower=3/4 (4p=0.750000) first_ap= 2 | upper_test=3/4 -> EXACT states=3 max_surplus=3 verified_edges=2 word=1110
+D= 2 | lower=2/3 (3p=0.666667) first_ap= 3 | upper_test=2/3 -> EXACT states=8 max_surplus=4 verified_edges=8 word=110
+D= 3 | lower=2/3 (12p=0.666667) first_ap= 4 | upper_test=2/3 -> EXACT states=8 max_surplus=4 verified_edges=7 word=111011011100
+D= 4 | lower=3/5 (5p=0.600000) first_ap= 5 | upper_test=3/5 -> EXACT states=32 max_surplus=10 verified_edges=32 word=11100
+D= 5 | lower=4/7 (7p=0.571429) first_ap= 7 | upper_test=4/7 -> EXACT states=55 max_surplus=16 verified_edges=54 word=1110100
+D= 6 | lower=4/7 (7p=0.571429) first_ap= 7 | upper_test=4/7 -> EXACT states=55 max_surplus=16 verified_edges=54 word=1110100
+D= 7 | lower=6/11 (11p=0.545455) first_ap=11 | upper_test=6/11 -> EXACT states=165 max_surplus=28 verified_edges=164 word=11101101000
+D= 8 | lower=6/11 (11p=0.545455) first_ap=11 | upper_test=6/11 -> EXACT states=162 max_surplus=28 verified_edges=161 word=11101101000
+D= 9 | lower=6/11 (11p=0.545455) first_ap=11 | upper_test=6/11 -> EXACT states=162 max_surplus=28 verified_edges=161 word=11101101000
+D=10 | lower=6/11 (11p=0.545455) first_ap=11 | upper_test=6/11 -> EXACT states=162 max_surplus=28 verified_edges=161 word=11101101000
+D=11 | lower=27/56 (27/56=0.482143) first_ap=12 | upper_test=27/56 -> EXACT states=52140 max_surplus=215 verified_edges=55983
+D=12 | lower=33/70 (66/140=0.471429) first_ap=14 | upper_test=33/70 -> EXACT states=302645 max_surplus=278 verified_edges=345301
+D=13 | lower=33/70 (66/140=0.471429) first_ap=14 | upper_test=33/70 -> EXACT states=93383 max_surplus=278 verified_edges=95979
+D=14 | lower=8/17 (8/17=0.470588) first_ap=17 | upper_test=8/17 -> EXACT states=63752 max_surplus=68 verified_edges=64097
+D=15 | lower=8/17 (8/17=0.470588) first_ap=17 | upper_test=8/17 -> EXACT states=63080 max_surplus=68 verified_edges=63181
+D=16 | lower=8/17 (8/17=0.470588) first_ap=17 | upper_test=8/17 -> EXACT states=62866 max_surplus=68 verified_edges=62876
+D=17 | lower=5/11 (10/22=0.454545) first_ap=22 | upper_test=5/11 -> EXACT states=423725 max_surplus=50 verified_edges=424194
+D=18 | lower=5/11 (10/22=0.454545) first_ap=22 | upper_test=5/11 -> EXACT states=423608 max_surplus=50 verified_edges=423692
+D=19 | lower=5/11 (10/22=0.454545) first_ap=22 | upper_test=5/11 -> EXACT states=423531 max_surplus=50 verified_edges=423538
+D=20 | lower=5/11 (10/22=0.454545) first_ap=22 | upper_test=5/11 -> EXACT states=423526 max_surplus=50 verified_edges=423529
+D=21 | lower=5/11 (10/22=0.454545) first_ap=22 | upper_test=5/11 -> EXACT states=423530 max_surplus=50 verified_edges=423531
+D=22 | lower=11/27 (11/27=0.407407) first_ap=27 | upper_test=4/9 -> UPPER_PROVED states=1382089 max_surplus=44 verified_edges=1382091
+
+=== D=22 TIGHTENING PROBE (between 11/27 = 0.407407 and 4/9 = 0.444444) ===
+D=22 upper test 3/7 (0.428571): NOT_CLOSED states=6000000 max_surplus=38 verified_edges=0
+D=22 upper test 7/16 (0.437500): PROVED states=3740792 max_surplus=82 verified_edges=3740928
+D=22 upper test 3/7 (0.428571): NOT_CLOSED states=6000000 max_surplus=38 verified_edges=0
+D=22 upper test 13/30 (0.433333): NOT_CLOSED states=6000001 max_surplus=158 verified_edges=0
+D=22 upper test 11/26 (0.423077): NOT_CLOSED states=6000000 max_surplus=138 verified_edges=0
+D=22 upper test 8/19 (0.421053): NOT_CLOSED states=6000000 max_surplus=102 verified_edges=0
+D=22 upper test 5/12 (0.416667): NOT_CLOSED states=6000001 max_surplus=66 verified_edges=0
