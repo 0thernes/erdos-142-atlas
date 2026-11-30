@@ -6,6 +6,15 @@
 
 The positive-prefix verifier at cutoff 39 completed with 11,481,450 histories, 11,504,656 queue visits and 11,503,082 checked transition inequalities. Its greatest label was 85. Removing nonpositive prefixes reduces verification of the global bound to the strictly positive words. For each reachable history ending in one, the labels dominate the change in surplus along every legal jump to the next one. Every admissible word thus has surplus at most 85. Division by $13n$ gives the upper density $3/13$. [Induction and transition rule](README.md) · [Integer verifier](check.cpp) · [Replay output](cutoff39.tsv)
 
+## Independent upper proof by length
+
+A second C++ implementation groups words by their exact length and final 78 bits. It appends a single bit, explicitly tests every possible prior pair at distances $d,2d$, and keeps the greatest positive surplus at each history. At a fixed length every continuation of a lower-scoring word is also possible from the higher-scoring representative if it keeps its score positive. Induction on length therefore preserves the maximum and the existence of every legal strictly positive continuation. The run attained surplus 85, and the entire frontier was empty at length 243. No later length can contain a positive-prefix word. This proves the same uniform bound by a different state enumeration and establishes sharpness of the additive constant. Both replays use the displayed mathematics and separate implementations. [All 243 levels](layers39.tsv) · [Bit-by-bit verifier](layers39.cpp)
+
+~~~sh
+g++ -O3 -std=c++17 layers39.cpp -o layers39
+./layers39
+~~~
+
 ## Periodic construction
 
 Repeat the 12 residues $0,1,3,7,8,10,18,32,37,38,41,43$ modulo 52. Checking every cyclic start and every step from 1 through 51 gives zero forbidden triples in all 2,652 comparisons. At step 52 every occupied start completes a triple. For $39\le D\le51$ monotonicity now gives $3/13\le\beta_3(D)\le\beta_3(39)\le3/13$. Failure of this particular word at 52 leaves open what another word can attain there.

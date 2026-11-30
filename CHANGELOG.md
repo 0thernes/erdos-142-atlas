@@ -2,6 +2,12 @@
 
 All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioning: SemVer.
 
+## 0.3.1 - 2026-12-01 (Manila)
+
+- Certified the 3/13 plateau from cutoff 39 through 51 and updated the descriptive decay fits.
+- Included the native Moonlab complement readout, the two-account TsoTchke inventory and the mathematical scope of the donor experiments.
+- Clarified the different moment relaxations, the construction coefficient, and the admitted answer in the patched Lean statement.
+
 ## 0.3.0 - 2026-12-01
 
 - Exact `beta_3(D)` for `D = 27..38` by the strict-prefix method: `2/7`, `8/29`, `10/37`, `10/39`; `3/13 <= beta_3(39) <= 61/250` (width 43/3250). The D=27 theorem has two maximizing period-28 orbits; the method bypasses the raw De Bruijn memory wall.

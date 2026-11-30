@@ -1,0 +1,27 @@
+;; Count APs straddling x=0 when two cutoff-27 maximizing phases are joined.
+(define a (vector 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 1 1 0 0 0 0 1 1 0 1 1))
+(define b (vector 0 0 0 0 0 1 0 0 0 1 1 0 0 0 1 0 0 0 0 0 1 0 1 0 0 1 0 1))
+(define (value p x)
+  (let ((i (modulo (+ 112 x p) 28)))
+    (if (< p 28) (vector-ref a i) (vector-ref b i))))
+(define (seam left right)
+  (let steps ((d 1) (total 0))
+    (if (> d 27) total
+        (let starts ((x (- 0 (* 2 d))) (t total))
+          (if (= x 0) (steps (+ d 1) t)
+              (let ((middle (+ x d)))
+                (starts (+ x 1)
+                  (+ t (* (value left x)
+                          (if (< middle 0) (value left middle) (value right middle))
+                          (value right (+ x (* 2 d))))))))))))
+(define (rows p)
+  (if (< p 56)
+      (begin
+        (let cols ((q 0))
+          (if (< q 56)
+              (begin
+                (display (seam p q))
+                (if (< q 55) (display ",") (newline))
+                (cols (+ q 1)))))
+        (rows (+ p 1)))))
+(rows 0)

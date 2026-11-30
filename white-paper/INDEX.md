@@ -1,23 +1,23 @@
 # Erdős #142 white-paper pack
 
-Version 0.3.0 · 2026-12-01 · 425 findings and 104 bounds.
+Version 0.3.1 · 2026-12-01 · 429 findings and 105 bounds.
 
-The prose combines the current atlas and 16 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. The stronger conditioned upper bound for the actual avoidance problem is 384/1321 and its lower bound is 2/7. [Scalar and conditioned certificates](../lab/astra_multilag/README.md)
+The prose combines the current atlas and 17 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](../lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](../lab/astra_multilag/README.md)
 
 Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](../FINDINGS.tsv) · [Bounds source](../BOUND_ZOO.csv)
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
-| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 149,549 | `3c4fb152140ea90a` |
-| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 249,647 | `89b5845728838a5a` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 435,239 | `50795d0b1c407080` |
-| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 175,880 | `486b37d9a3068c72` |
-| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 2,622,497 | `a97a75af22cf6f35` |
-| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 170,399 | `b71db7acd649ab92` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 651,906 | `455ccf7669b57de5` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 430,754 | `08b54e019539991b` |
+| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 151,051 | `7d1b3f826b3f6968` |
+| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 253,236 | `d34d1e2fd8e6ec7a` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 444,237 | `aa780ef8cd34adfe` |
+| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 182,390 | `d55d68f5d09f94e7` |
+| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 2,494,495 | `1f3be228f4f64f13` |
+| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 177,543 | `1da04c3b0c51db9a` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 663,078 | `5c57c362dea75a32` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 439,662 | `78b1e8069b6e2317` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 402,925 | `f4623b61d704118f` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 411,619 | `4e20f3e8e9b06dff` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Relative source links resolve within a checkout.
 
@@ -36,6 +36,6 @@ The verified build used Python 3.14, Markdown 3.10.2, PyYAML 6.0.3, pypdf 6.13.2
 | `ERDOS_142_ATLAS.zip` | the whole pack as one archive |
 | `MANIFEST.sha256` | SHA-256 of every pack file except itself |
 
-**Appendices I-O:** Google AI mine (I), Tsotchke fit matrix (J), beta_3(D) ladder (K),
+**Appendices I–Q:** Google AI mine (I), Tsotchke fit matrix (J), beta_3(D) ladder (K),
 r_3/r_j separation (L), round-2 SA hierarchy (M), opposite-regime boundary (N),
-complement triples (O).
+complement triples (O), multi-seat scientific review (P), cutoff-39 certificate (Q).

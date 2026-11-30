@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 - 2026-12-01 (Manila)
+
+- Exact bounded-difference densities through cutoff 51. Two separate cutoff-39 verifiers agree.
+- Audited 27 public donor repositories. Included native Eshkol, TensorCore and Moonlab experiments.
+- Added the degree-four certificate, coefficient priority correction and remaining gaps.
+
 ## 0.3.0 - 2026-12-01
 
 - Rebuilt from 421 findings / 104 bounds.

@@ -1,4 +1,4 @@
-# Hardening log - Erdos #142 atlas white paper 0.3.0
+# Hardening log - Erdos #142 atlas white paper 0.3.1
 
 **Build:** 2026-12-01, from the live registers (`FINDINGS.tsv`, `BOUND_ZOO.csv`,
 `ZONES.csv`, `PORTALS.csv`) and the canonical Markdown sources.
@@ -17,7 +17,7 @@
 - Not peer reviewed. No human has checked every argument.
 - Erdős #142 remains open: no asymptotic formula, order of magnitude, or exponent
   limit is proved.
-- The D=39 value is a two-sided interval, not exact.
+- The last exact cutoff here is 51. Cutoff 52 remains open.
 - The r_3/r_65 density form depends on Raghavan's unrefereed 1/6 preprint.
 - The Lee-Yang fit is a finite power law over N<=24, not a phase-transition proof.
 - The annealer baseline is a heuristic and misses N=36,37.

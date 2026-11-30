@@ -30,6 +30,12 @@ LINKS = [
 
 CHANGELOG = """# Changelog
 
+## 0.3.1 - 2026-12-01 (Manila)
+
+- Exact bounded-difference densities through cutoff 51. Two separate cutoff-39 verifiers agree.
+- Audited 27 public donor repositories. Included native Eshkol, TensorCore and Moonlab experiments.
+- Added the degree-four certificate, coefficient priority correction and remaining gaps.
+
 ## 0.3.0 - 2026-12-01
 
 - Rebuilt from 421 findings / 104 bounds.
@@ -50,7 +56,7 @@ CHANGELOG = """# Changelog
 - First ten-format pack.
 """
 
-HARDENING = """# Hardening log - Erdos #142 atlas white paper 0.3.0
+HARDENING = """# Hardening log - Erdos #142 atlas white paper 0.3.1
 
 **Build:** 2026-12-01, from the live registers (`FINDINGS.tsv`, `BOUND_ZOO.csv`,
 `ZONES.csv`, `PORTALS.csv`) and the canonical Markdown sources.
@@ -69,7 +75,7 @@ HARDENING = """# Hardening log - Erdos #142 atlas white paper 0.3.0
 - Not peer reviewed. No human has checked every argument.
 - Erdős #142 remains open: no asymptotic formula, order of magnitude, or exponent
   limit is proved.
-- The D=39 value is a two-sided interval, not exact.
+- The last exact cutoff here is 51. Cutoff 52 remains open.
 - The r_3/r_65 density form depends on Raghavan's unrefereed 1/6 preprint.
 - The Lee-Yang fit is a finite power law over N<=24, not a phase-transition proof.
 - The annealer baseline is a heuristic and misses N=36,37.
@@ -98,9 +104,9 @@ def link_status() -> str:
 
 
 def main() -> None:
-    (WP / "CHANGELOG.md").write_text(CHANGELOG, encoding="utf-8")
-    (WP / "HARDENING_LOG.md").write_text(HARDENING, encoding="utf-8")
-    (WP / "LINK_STATUS.tsv").write_text(link_status(), encoding="utf-8")
+    (WP / "CHANGELOG.md").write_text(CHANGELOG, encoding="utf-8", newline="\n")
+    (WP / "HARDENING_LOG.md").write_text(HARDENING, encoding="utf-8", newline="\n")
+    (WP / "LINK_STATUS.tsv").write_text(link_status(), encoding="utf-8", newline="\n")
 
     idx = WP / "INDEX.md"
     text = idx.read_text(encoding="utf-8")
@@ -117,23 +123,26 @@ def main() -> None:
 | `ERDOS_142_ATLAS.zip` | the whole pack as one archive |
 | `MANIFEST.sha256` | SHA-256 of every pack file except itself |
 
-**Appendices I-O:** Google AI mine (I), Tsotchke fit matrix (J), beta_3(D) ladder (K),
+**Appendices I–Q:** Google AI mine (I), Tsotchke fit matrix (J), beta_3(D) ladder (K),
 r_3/r_j separation (L), round-2 SA hierarchy (M), opposite-regime boundary (N),
-complement triples (O).
+complement triples (O), multi-seat scientific review (P), cutoff-39 certificate (Q).
 """
-        idx.write_text(text, encoding="utf-8")
+        idx.write_text(text, encoding="utf-8", newline="\n")
 
     zip_path = WP / "ERDOS_142_ATLAS.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(WP.iterdir()):
             if p.is_file() and p.name not in {"ERDOS_142_ATLAS.zip", "MANIFEST.sha256"}:
-                z.write(p, p.name)
+                info = zipfile.ZipInfo(p.name, (2026, 12, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o100644 << 16
+                z.writestr(info, p.read_bytes())
 
     manifest = []
     for p in sorted(WP.iterdir()):
         if p.is_file() and p.name != "MANIFEST.sha256":
             manifest.append(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}")
-    (WP / "MANIFEST.sha256").write_text("\n".join(manifest) + "\n", encoding="utf-8")
+    (WP / "MANIFEST.sha256").write_text("\n".join(manifest) + "\n", encoding="utf-8", newline="\n")
     print(f"finalized {len(manifest)} pack files; zip {zip_path.stat().st_size:,} bytes")
 
 

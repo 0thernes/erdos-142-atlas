@@ -2,7 +2,7 @@
 ### A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the 2026 certificate frontier
 
 **Author:** Alexander S. Donahue (0thernes)  
-**Version:** 0.3.0 · **Date:** 2026-12-01  
+**Version:** 0.3.1 · **Date:** 2026-12-01  
 **Status:** working white paper, not peer reviewed; Erdős #142 remains open  
 **AI disclosure:** an AI system (OpenCode Go — GLM 5.3 Abliterated Max) drafted this text, the tables and the computations under the owner's direction; the model seats Astra 6.2, Fable 5.2/Opus 5.5, Neon 4, MiniMax 3.1 Pro and Grok 4.7/Composer 3.0 contributed the reports cited in Appendix C. No human has checked every argument.
 
@@ -12,15 +12,15 @@ Erdős #142 asks for an explicit asymptotic formula for `r_k(N)`, the largest si
 
 The clean coordinate is the defect `G_k(N) = log(N/r_k(N))`, with `r_k(N) = N exp(-G_k(N))`. For `k = 3` the stated preprint and construction bounds give `1/6 <= liminf log G_3/loglog N <= limsup log G_3/loglog N <= 1/2`: Raghavan's preprint supplies the lower bound on the defect exponent and the construction supplies the upper bound, now improved by 555tery's kernel-checked coefficient `2 sqrt(ln(250/73)) = 2.219010...`. The 1/9 frontier of Bloom–Sisask 2023 is superseded. Kelley–Meka's bound already rules out the fixed-log-power shape (T2) for `k = 3`. The local Lean audit checks the general little-o exclusion. [Proof and inputs](../seats/astra-formula-audit.md)
 
-The paper organises three different parameters: `N` (density increment), `D` (bounded common differences, Raff–Zeilberger), and `k` (the digital staircase `1/ceil(log_2 k)`). The `D`-flow is computable. We report exact certificates `beta_3(D) = 6/19` for `D = 13..18`, and the Neon 4 Rust/C++ result `beta_3(D) = 8/27` exactly for `D = 19..26`, which settles the previously open `D = 19` value. We prove and verify the state-space identity `|states(beta_3(D))| = I_3(2D)` (the number of three-term-progression-free subsets of `[2D]`) for triples, `D = 1..19`, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. The strict-prefix method now gives exact `beta_3(D)` for `D = 27..38` (`2/7`, `8/29`, `10/37`, `10/39`) and the two-sided interval `3/13 <= beta_3(39) <= 4/17`. In the unrestricted problem the iterated density limits in `N,k` are 0 and 1 in opposite orders. [Cutoff-27 certificate](../lab/astra_multilag/README.md) · [Order of limits](../seats/astra-diagonal-limits.md) The D-flow is a **local shadow**, not a rescaled copy: at `D = 12` the `56/177` extremizer contains a step-13 triple, while the best AP-free density at any period `p >= 13` is `6/19`; the margin `2/3363` is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to `k/(k-1)`.
+The paper organises three different parameters: `N` (density increment), `D` (bounded common differences, Raff–Zeilberger), and `k` (the digital staircase `1/ceil(log_2 k)`). The `D`-flow is computable. We report exact certificates `beta_3(D) = 6/19` for `D = 13..18`, and the Neon 4 Rust/C++ result `beta_3(D) = 8/27` exactly for `D = 19..26`, which settles the previously open `D = 19` value. We prove and verify the state-space identity `|states(beta_3(D))| = I_3(2D)` (the number of three-term-progression-free subsets of `[2D]`) for triples, `D = 1..19`, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. The strict-prefix method now gives exact `beta_3(D)` for `D = 27..38` (`2/7`, `8/29`, `10/37`, `10/39`) and exact density `3/13` for every cutoff from 39 through 51. In the unrestricted problem the iterated density limits in `N,k` are 0 and 1 in opposite orders. [Cutoff-27 certificate](../lab/astra_cyclic27/README.md) · [Order of limits](../seats/astra-diagonal-limits.md) The D-flow is a **local shadow**, not a rescaled copy: at `D = 12` the `56/177` extremizer contains a step-13 triple, while the best AP-free density at any period `p >= 13` is `6/19`; the margin `2/3363` is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to `k/(k-1)`.
 
-For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum `4N/7` for every `N >= 11`. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum `W(N)` and limiting density `lim W(N)/N = 1/2`. Dash gave the feasible value `N/2` in 2001. The present window argument proves `W(N) <= (N+L-1)(L+1)/(2L)` for all positive integers `N,L`. Taking `L` near the square root of `N` yields `W(N) <= N/2 + O(sqrt(N))`. A separate constant-moment construction gives `W(N) >= N/2 + N/(2q)` for `N >= 7` (`q` the least odd integer above `(N-1)/2`), hence `liminf (W(N)-N/2) >= 1`; the 15-site interval is `25/3 <= W(15) <= 433/51`. The exact finite optimum over nonuniform moments remains open in general. Pure linear round-2 Sherali-Adams breaks `1/2` at `N = 17` and has limiting density at most `0.480612`; the five-tier hierarchy is `LP1=2/3 > SA_R1=4/7 > SoS2=1/2 > SA_R2<=0.480612 > SoS4<=0.434860 >> r_3=o(N)`. [Exact linear-lift certificates](../lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87) · [Window proof and finite witness](../seats/astra-psd-windows.md)
+For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum `4N/7` for every `N >= 11`. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum `W(N)` and limiting density `lim W(N)/N = 1/2`. Dash gave the feasible value `N/2` in 2001. The present window argument proves `W(N) <= (N+L-1)(L+1)/(2L)` for all positive integers `N,L`. Taking `L` near the square root of `N` yields `W(N) <= N/2 + O(sqrt(N))`. A separate constant-moment construction gives `W(N) >= N/2 + N/(2q)` for `N >= 7` (`q` the least odd integer above `(N-1)/2`), hence `liminf (W(N)-N/2) >= 1`; the 15-site interval is `25/3 <= W(15) <= 433/51`. The exact finite optimum over nonuniform moments remains open in general. The linear round-two relaxation has a 19-site upper bound of 22829073/47500000 per site. The Boolean order-two moment model has a 23-site rational upper bound below 0.403162 per site and crosses below one half exactly at interval lengths 17 and above. The exact two limiting optima are open. [Degree-four proof](../lab/astra_lasserre2/README.md) · [Exact linear-lift certificates](../lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87) · [Window proof and finite witness](../seats/astra-psd-windows.md)
 
 The two first lifts have equal optima at exactly the interval lengths 1 through 14. At 15 sites a rational certificate gives a semidefinite optimum at most 17/2, while the linear optimum is 60/7. Seven consecutive upper certificates propagate strict separation to every larger interval. [Finite separation certificates](../lab/astra_psd_onset/README.md)
 
 The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. All 312 historical proof traces were independently regenerated, hash-matched and verified, and the 326 lower witnesses passed direct checks. The four finite ranges end at 77, 67, 102 and 80 sites for progression lengths three through six. [Per-case trace register](../lab/astra_audit/trace-replay.tsv) · [Encoding proof and checker](../lab/astra_audit/encoding-proof.md)
 
-The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines `log_2 I_k(N) = Theta(r_k(N))` and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The axiom audit covers the kernel-checked patch in `lean/Erdos142Patched.lean` with the hypothesis `3 <= k`. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open. Appendix J maps 27 Tsotchke repos to the gaps: the annealer baseline matches exact `r_3(N)` at 19 of 21 lengths, and the closest Lee-Yang zero fits `N^-0.627` over the exact rows.
+The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines `log_2 I_k(N) = Theta(r_k(N))` and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The explicit patch in `lean/Erdos142Patched.lean` restricts the question to `3 <= k`; its answer is admitted. The accompanying Lean core checks named auxiliary theorems. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open. Appendix J maps 27 Tsotchke repos to the gaps: the annealer baseline matches exact `r_3(N)` at 19 of 21 lengths, and the closest Lee-Yang zero fits `N^-0.627` over the exact rows.
 
 
 ## Contents
@@ -36,12 +36,13 @@ The paper also records the local-maximum game, in which committing to a locally 
 - Appendix H — Source spine
 - Appendix I — The Google AI search mine (fidelity, leads, cautions)
 - Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix
-- Appendix K — The beta_3(D) ladder: exact to 38, interval at 39
+- Appendix K — The beta_3(D) ladder: exact cutoffs through 51
 - Appendix L — The r_3/r_j separation and the 1/62 density
 - Appendix M — Round-2 SA and the five-tier hierarchy
 - Appendix N — The opposite-regime boundary table
 - Appendix O — Complement triples at maximum sets
-- Appendix P — The Tsotchke bridge: five live results
+- Appendix P — The new certificate, donor experiments and open questions
+- Appendix Q — Proof of the thirteen-cutoff plateau
 
 ---
 
@@ -82,7 +83,7 @@ When the same first lift also requires a positive semidefinite moment matrix, it
 
 The first strict separation occurs at 15 sites and persists at every larger size. At 15 the semidefinite optimum is at most 17/2 and the linear optimum is 60/7. Positive semidefinite witnesses establish equality at every smaller positive length. A center-weighted cut tightens the 15-site interval to `25/3 ≤ G(15) ≤ 433/51` (width 8/51, from 1/2), and a modular construction gives `G(N) ≥ N/2 + N/(2q)` with `q` the least odd integer `> ⌊(N−1)/2⌋`, hence `liminf (G(N)−N/2) ≥ 1`; the upper window is still `N/2+O(√N)` and the density still 1/2. Priority of the refinements is unverified. [Exact separation proof and certificates](../lab/astra_psd_onset/README.md) · [Center-weighted cut](../lab/astra_psd_cut/README.md)
 
-Round-2 Sherali–Adams is the first **linear** relaxation to break the `1/2` density barrier. At 16 sites the exact integer certificate gives `SA_R2(16) ≤ 8.000009` (per site 0.50000056, still ≥1/2); at 17 sites it gives `SA_R2(17) ≤ 8.2863332` (0.48743136/site), at 18 sites `8.7076514` (0.48375841/site), and at 19 sites `9.1316292` (0.48061206/site). Subadditivity plus Fekete gives `lim SA_R2(N)/N ≤ 22829073/47500000 = 0.4806121 < 1/2`, and the 19-block saving makes `SA_R2(N) < N/2` for every `N ≥ 57`. The five-tier hierarchy is `LP1=2/3 > SA_R1=4/7 > SoS2=1/2 > SA_R2≤0.480612 > SoS4≤0.434860 >> r3=o(N)`. The verifier is zero-float integer arithmetic. The **r3** density is still open; the relaxation's limit is strictly below 1/2. [`neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half`](neon4-dossier/lab/verify_sa_round2_certs.py) · [`neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md`](neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md)
+Round-2 Sherali–Adams is the first **linear** relaxation to break the `1/2` density barrier. At 16 sites the exact integer certificate gives `SA_R2(16) ≤ 8.000009` (per site 0.50000056, still ≥1/2); at 17 sites it gives `SA_R2(17) ≤ 8.2863332` (0.48743136/site), at 18 sites `8.7076514` (0.48375841/site), and at 19 sites `9.1316292` (0.48061206/site). Subadditivity plus Fekete gives `lim SA_R2(N)/N ≤ 22829073/47500000 = 0.4806121 < 1/2`, and the 19-block saving makes `SA_R2(N) < N/2` for every `N ≥ 57`. The Boolean degree-four moment relaxation has limiting density at most 0.403162. Two distinct upper bounds alone do not order the two relaxation optima. Szemerédi's theorem gives the true limiting density zero, while the decay rate of that density remains open. [Linear certificates](../neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md) · [Degree-four certificates and model](../lab/astra_lasserre2/README.md)
 
 ### 1.1 Four targets, not one
 
@@ -181,7 +182,7 @@ The white-whale page (`erdosproblemaday.com/day/142-white-whale`, 26 Jul 2026) r
 - **Szekeres 1936 (reported).** A conjectured formula for this problem was disproven six years later; nobody has proposed a candidate formula in print since. This is the historical warning behind T5.
 - **5/41 (reported).** Bloom–Sisask are said to have announced a 5/41 exponent before the 1/9 paper (between 1/9 and 1/6). Needs a primary source; do not cite as a bound.
 
-The Google AI dump (`Google AI Search Ideas.txt`, 59 blocks) supplies the wide analogy set; its fidelity audit is in `google-ai-search/FIDELITY.md`. Three leads are carried forward (the integer-dimension ripple is refuted by GR97/98: its rounding loss is ≤ 0.102/√ln N → 0, so it cannot be a log-periodic correction): the variational-constant measure optimization, the digit-weight construction search (not EHPS's mechanism), and the Lasserre + window + shell hybrid (`google-ai-search/IDEAS.md`).
+The Google AI dump (`Google AI Search Ideas.txt`, 59 blocks) supplies the wide analogy set; its fidelity audit is in `google-ai-search/FIDELITY.md`. Three leads are carried forward (the integer-dimension ripple is refuted by GR97/98: its rounding loss is O(1/√ln N) → 0, so it cannot be a log-periodic correction): the variational-constant measure optimization, the digit-weight construction search (not EHPS's mechanism), and the Lasserre + window + shell hybrid (`google-ai-search/IDEAS.md`).
 
 **First experiments (2026-11-30).** *(i)* **Opposite-regime table** (derived/computer-assisted; corrected 2026-12-01). For `1 ≤ N ≤ 2k`: `r_k(N)=N` for `N<k`; `N−1` for `k≤N≤2k−2` (`2k−N` maximizers); `N−1` for `N=2k−1` with `k` odd (1 maximizer); `N−2` for `N=2k−1` with `k=2m` (`3m(m+1)/2` maximizers); `N−2` for `N=2k` (`⌈k/2⌉²` maximizers). The earlier one-deletion theorem was false at `N=7, k=4`: the step-one intervals share site 4, but `1,3,5,7` misses it, so two deletions are needed. The checker covers 2,544 pairs (ABDY1). *(ii)* **Twin sets**: the dump requires disjoint `A, B` of equal size `m`; then `r_3(⌊N/2⌋) ≤ m(N) ≤ r_3(N)`, so its Behrend-growth question is answered. The `A=B` reading gives `2r_3` and is not the dump's definition; the computed `N=24` value 16 vs `2r_3=20` stands. *(iii)* **LP + local windows** (full interval excluded) is *not* tight at level 1: gaps `+0.67..+1.0` at many `N ≤ 30`; the Lasserre/SoS lift is needed. *(iv)* **No-carry sphere scan** (`digits 0..⌊m/2⌋−1`, exact DP): the effective `c = log(N/size)/√log N` ranges `≈2.14–2.46` for `N ≤ 10^15`, non-monotone and crossing below 555tery's `2.219010` (EHPS `2.220039`); the asymptotic constant is invisible at computational scales. *(v)* `β_3(27)` via the Rust solver failed three times (two 8 GB allocations, one 4 GB allocation at 8.1 GB free), but the exact value was then proved by Astra's strict-prefix theorem: `β_3(27)=2/7`, with two maximizing period-28 orbits. The interval `2/7 ≤ β_3(27) ≤ 384/1321` is closed. Details: `lab/EXPERIMENTS_2026-11-30.md`; `lab/astra_cyclic27/`.
 
@@ -215,7 +216,7 @@ At `k=3, D=12`, `β=56/177≈0.316384`. The certificate graph has **96,847 state
 
 **Cutoff 27 is exact (2026-12-01).** `β₃(27)=2/7`, not merely `2/7 ≤ β ≤ 384/1321`. The proof is a strict-prefix weight argument: give each 1 weight 5 and each 0 weight −2; every legal word on steps 1..27 has `7|w|₁ − 2|w| ≤ 30`, and the period-28 word with occupied residues `{0,1,3,4,9,10,12,13}` attains equality and density 2/7. The level enumeration has 79,685 words and dies at length 63; the independent C++ checker agrees. The two maximizing period-28 orbits are `0000000000000011011000011011` and `0000010001100010000010100101`; multiplication by 23 mod 28 relates them, and every maximizing shift-invariant measure is a convex combination of their uniform measures. Priority of the cutoff value and the orbit classification is unverified. This closes the D=27 rung; it does not measure the decay. [`lab/astra_cyclic27`](lab/astra_cyclic27/README.md)
 
-**The ladder now reaches 38 (2026-12-01).** The same strict-prefix method gives `β₃(28)=8/29`, `β₃(29..36)=10/37`, and `β₃(37)=β₃(38)=10/39`, with `3/13 ≤ β₃(39) ≤ 4/17` (width `1/221`). Each exact rung has a periodic witness and an upper certificate; the D=39 run checked 1,813,497 inequalities on 1,813,461 histories. Two implementations agree: the Python closure (`lab/astra_prefix_density/check.py --verify`) and the independent C++ replay (`lab/astra_prefix_crosscheck/check.cpp`). The method bypasses the raw De Bruijn memory wall. Priority is unverified; D=39 is the new open finite cutoff. [`lab/astra_prefix_density`](lab/astra_prefix_density/README.md)
+**The exact ladder reaches 51.** Cutoff 28 has density 8/29, cutoffs 29–36 have density 10/37, and cutoffs 37–38 have density 10/39. At cutoff 39 the integer verifier checks 11,503,082 transition inequalities and gives $13f_{39}(n)\le3n+85$ for every interval length. A twelve-point subset of the cyclic group of order 52 avoids every nonzero step. Consequently every cutoff from 39 through 51 has density exactly 3/13. Global priority is unverified. [Exact certificate and construction](../lab/astra_prefix_crosscheck/cutoff39.md) · [Earlier ladder](../lab/astra_prefix_density/README.md)
 
 ### 3.4 What the D-flow says about #142
 
@@ -224,7 +225,7 @@ At `k=3, D=12`, `β=56/177≈0.316384`. The certificate graph has **96,847 state
 - If `β_3(D)` has no smooth decay (plateaus, jumps, period reorganisations), then the N-limit may fail to exist (T4).
 - The finite-range model is a **laboratory**: it is exact, rational, and computable; it can distinguish the candidate truths at small D, even if the asymptotic D→∞ is hard.
 
-**Conjecture D1 (bounded-difference decay).** For every fixed k≥3, `log(1/β_k(D)) = (c_k+o(1))(log D)^{1/⌈log₂ k⌉}`. This is the D-flow analogue of O-C1. It is now tested through D=38 (D=39 has a two-sided interval), with max-plus and strict-prefix methods.
+**Conjecture D1 (bounded-difference decay).** For every fixed k≥3, `log(1/β_k(D)) = (c_k+o(1))(log D)^{1/⌈log₂ k⌉}`. This is the D-flow analogue of O-C1. Finite data are now available through D=51, with max-plus and strict-prefix methods.
 **Conjecture D2 (slow variation).** `β_k(⌊cD⌋)/β_k(D) → 1` for every fixed c>0. If D1 and D2 hold, the scale comparison gives the N-flow asymptotic `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})` — i.e., O-C1. This is the cleanest route from the computable model to #142.
 
 ### 3.5 The state-space identity and the cost of the D-flow (new, 2026-11-29)
@@ -1671,28 +1672,25 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
 
 # Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix
 
-**Audit date:** 2026-12-01. **Source:** GitHub API (`tsotchke`, 17 public repos; `Tsotchke-Corporation`, 10 public repos), plus local copies in `C:\Users\Alexa\black-hole-simulation-lab` (quantum_rng), `C:\Users\Alexa\OneDrive\Pictures\[Coding Exercises]\Eshkol`, and the local mega-atlas. The owner says 30; 27 public repos are visible (the other 3 may be private, archived, or forks not listed). READMEs are saved under `tsotchke/readmes/`; the inventory is `tsotchke/REPOS.tsv`.
+The November 30, 2026 Pacific audit matched 17 public repositories from the personal account and 10 from the organization against the local corpus. Each GitHub repository ID occurs once. Three are forks and 24 are original repositories under the GitHub fork classification. The corpus holds 27 Git checkouts and four separate website captures. Of the checkouts, 26 matched their public default-branch heads. Universal Law Graph's remote branch was 70 commits ahead of its local checkout. The checked inventory records both revisions, technical source blobs, repository IDs and the scope of each assessment. [Pinned catalog](../seats/astra-tsotchke-catalog.tsv) · [ULG comparison](https://github.com/Tsotchke-Corporation/ulg/compare/d3f7d9180...68093b69)
 
-**Rule:** a repo is a *fit* only if it supplies a method, a kernel, or a verification pattern that attacks a named gap in `ATLAS.md`, `PROGRAMS.md`, `HYPOTHESES.md`, or `FINDINGS.tsv`. Otherwise it is listed with fit `none`, not inflated.
+## Executed experiments and mathematical evidence
 
-## Live results from the bridge (Neon 4, 2026-11-30)
-
-- **β₃(39) tightened to `[3/13, 4/17]`** (width `1/221`), five steps beyond `61/250`; the `4/17` run verified 5,926,046 inequalities.
-- **Log-concavity failures recur at N=63–65** (ratios 0.3919, 0.4799, 0.7323), at the next crystalline jump.
-- **40/40 `Neon4Erdos142` theorems pass five Lean kernels / six runs**; 0 sorry, 0 custom axioms, tamper rejected.
-- **Eshkol exact-AD variational audit:** the uniform 1D measure is a strict local minimum (Hessian +357); the ripple coefficient `0.1020148/√ln N → 0`; beating Behrend needs 2D/4D blocks.
-- **Moonlab/QGTL/MBL:** extremizer entanglement oscillates 0→5.07 bits; the Pal–Huse ratio approaches the GOE value 0.5307; Fubini–Study peaks at N=9,11,12.
-
-Full report: `neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md`.
+- **Bounded differences.** At cutoff 39 Neon obtained the intermediate upper bound 4/17 from 5,926,046 inequalities. The subsequent exact certificate gives $\beta_3(D)=3/13$ for $39\le D\le51$. Its integer verifier and modular lower witness supply the mathematical evidence. [Intermediate receipt](../neon4-dossier/tsotchke-bridge/results/beta3_D39_4_over_17_receipt.tsv) · [Exact theorem and replay](../lab/astra_prefix_crosscheck/cutoff39.md)
+- **Independence polynomial.** Neon's C++ enumeration found log-concavity failures in the last three coefficients at $N=63,64,65$. Their respective ratios are approximately 0.3919, 0.4799 and 0.7323. The finite table leaves recurrence at other jumps open. [Coefficient rows](../neon4-dossier/tsotchke-bridge/results/tail_logconcavity_58_66.csv)
+- **Lean verification.** Neon reports six verification runs across five checkers for 40 named theorems. The report includes the tamper test and axiom audit. [Run transcript](../neon4-dossier/tsotchke-bridge/results/neon4_six_kernel_audit.txt)
+- **Eshkol.** With native automatic differentiation, the recorded gradient for the chosen one-parameter asymptotic digit tilt is zero at the uniform measure and the second derivative is 357. This gives a strict local minimum along that family. At finite dimension 20 the measured derivative at zero is -0.84. The difference matters for interpreting numerical optima. [Program](../neon4-dossier/tsotchke-bridge/eshkol_behrend_variational.esk) · [Numerical receipt](../neon4-dossier/tsotchke-bridge/results/eshkol_behrend_variational.txt)
+- **Moonlab.** The compiled CPU library's partial trace reproduces the exact complement-triple statistics of the ten largest 3-AP-free subsets of $[7]$. Among the 21 pairs of sites, precisely the pair $\{3,5\}$ determines the complement-triple count from the two membership bits. [Native readout](../lab/astra_moonlab/README.md)
+- **Geometric observables.** Neon's separate spin calculation uses NumPy and SciPy to measure finite-system entanglement, level spacings and fidelity susceptibility. A relation between these observables and extremal density is open. [Numerical implementation](../neon4-dossier/tsotchke-bridge/moonlab_qgt_mbl_3ap.py)
 
 ## The one-screen verdict
 
 | Rank | Repo | Machinery | #142 gap it attacks | Concrete experiment | Verdict |
 |---:|---|---|---|---|---|
-| 1 | **eshkol** | native AD, optimization, tensors, LLVM | the variational-constant measure optimization; digit-weight search | maximize entropy with fixed second moment under AD; compare the implied constant to 2.219010 | high; proposed |
-| 2 | **moonlab** | Ising/QUBO annealer, statevector, tensor networks | max AP-free set as a 3-body Ising/QUBO; large-N heuristic | classical SA baseline vs exact `r₃(N)`, N=20..40 | high; **tested** (19/21) |
+| 1 | **eshkol** | native AD, optimization, tensors, LLVM | the variational-constant measure optimization; digit-weight search | differentiate the discrete digit-tilt model | executed for one family |
+| 2 | **moonlab** | Ising/QUBO annealer, statevector, tensor networks | max AP-free set as a 3-body Ising/QUBO; large-N heuristic | classical SA baseline vs exact `r₃(N)`, N=20..40 | 19/21 with independent Python code; native partial trace reported above |
 | 3 | **quantum_geometric_tensor** | QGT, Fubini–Study, Fisher, natural gradient | the optimal measure on the sphere; natural-gradient flow | natural-gradient solve of the entropy functional; finite-d correction | high; proposed |
-| 4 | **spin_based_neural_network** | NQS/RBM, VMC, Ising, partition functions | entropy bridge `I₃(N)` vs `r₃(N)`; Lee–Yang zeros | fit the closest-zero scaling from exact rows; VMC at N>60 | high; **partially tested** |
+| 4 | **spin_based_neural_network** | NQS/RBM, VMC, Ising, partition functions | entropy bridge `I₃(N)` vs `r₃(N)`; Lee–Yang zeros | fit the closest-zero scaling from exact rows; VMC at N>60 | finite roots fitted in Python; donor RBM untested |
 | 5 | **libirrep** | SO(3)/SU(2), spherical harmonics, Wigner-D, CG | Fourier/spherical decomposition of Behrend spheres; spherical designs | irrep content / design strength of the sphere indicator | medium; proposed |
 | 6 | **PIMC** | path-integral Monte Carlo | free energy of the hard-core model on the 3-AP hypergraph | imaginary-time estimate of `log I₃(N)` | medium; proposed |
 | 7 | **PINN** | PDE residual, inverse problems | Euler–Lagrange equation for the optimal measure | solve the continuum variational PDE | medium; proposed |
@@ -1700,14 +1698,14 @@ Full report: `neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md`.
 | 9 | **rosette-wire** | verifiable execution, replay | certificate provenance and replay | wrap the atlas certificate pipeline | high; engineering |
 | 10 | **llm-arbitrator** | multi-model MCP orchestration | seat merge/adversarial review | automate the claim-graph merge | high; engineering |
 | 11 | **classical_rng** | fast RNG | randomized construction search (Behrend torus, Salem–Spencer) | variance of random digit-set samples | medium |
-| 12 | **quantum-quake** | quantum-inspired engine | independent annealing/QUBO check | cross-check Moonlab baseline | medium |
-| 13 | **ulg** | Universal Law Graph | invariant/law mining from the registers | mine plateau/period invariants | medium; speculative |
+| 12 | **Tsotchke-Corporation/quantum-quake** | quantum-inspired engine | independent annealing/QUBO check | cross-check Moonlab baseline | medium |
+| 13 | **ulg** | Universal Law Graph browser simulator | numerical run comparisons | inspect its offline scientific calibration framework | method review |
 | 14 | **GeoRefine** | bit-exact codec, compression | compressibility of extremal sets; algorithmic information | measure the code length of extremizers | low–medium |
 | 15 | **bonsai-fidelity-study** | low-bit fidelity | fidelity of finite approximations to the asymptotic | error analysis of fits | low |
 | 16 | **gpt2-basic** | DOS/486 fixed-point inference | low-precision certificate replay | fixed-point replay of a bound | low |
 | 17 | **simple_mnist** | minimal C NN | low-memory solver template | none direct | low |
 | 18 | **asteroids** | C game loop | engineering template | none direct | none |
-| 19 | **quantum_rng** | Bell-verified RNG | reproducible random seeds | seed provenance | low |
+| 19 | **quantum_rng** | software RNG and system entropy | randomized search provenance | record inputs and full witnesses | low |
 | 20 | **Quantum-RNG-API** | REST randomness | reproducibility | seed provenance | low |
 | 21 | **SolanaQuantumFlux** | randomness service | attestation | none direct | low |
 | 22 | **pq-consensus-bandwidth** | post-quantum sizes | none | none | none |
@@ -1729,25 +1727,25 @@ Neon's exact partition-function rows (`P2A`, N≤24) give the closest zero dista
 
 `min_dist(N) ≈ 1.127 · N^(−0.627)`, R² = 0.9988 over N=4..24.
 
-This is a finite power-law fit, not a phase-transition proof. It is consistent with the zeros approaching the positive real axis, which would make the hard-core model singular at a positive fugacity; the all-N limit is open. The raw rows are in `neon4-dossier/lab/results/probe_spinglass_fourier_games.json`; the fit is in `lab/out/tsotchke_fit.json`.
+The fitted distance decreases on these 21 finite observations. A thermodynamic singularity at positive fugacity would require information about the limiting zero locations and their contribution to normalized free energy. The reported distance alone does not identify a positive limiting point. [Finite data](../lab/out/tsotchke_fit.json)
 
-## The five experiments worth doing next
+## Remaining transfer questions
 
-1. **Eshkol / QGTL natural-gradient variational constant.** Solve the finite-dimensional entropy maximization under a fixed second moment; measure the gap to 2.219010 as `d` grows. This is the cleanest constructive route to the constant.
-2. **Moonlab / quantum-quake annealing at N=41..60.** The Python baseline already matches 19/21; test whether the annealer's failure at N=36,37 is a schedule artifact or a ruggedness signal. A QUBO quadratization is required for the literal Moonlab API.
-3. **Spin-NQS / PIMC at N>60.** Exact `I₃(N)` stops at 60; a VMC/RBM estimate of `log I₃(N)/r₃(N)` would extend the entropy bridge beyond the exact wall.
-4. **libirrep spherical decomposition.** Compute the SO(3) irrep content of the Behrend sphere indicator. If the sphere is concentrated in low irreps, that is a structural reason for its AP-free property; if not, the Fourier route is dead.
-5. **Rosette-wire / llm-arbitrator provenance.** Wrap the certificate pipeline and the seat merge in a verifiable replay; this is engineering, but it is what keeps the atlas self-correcting at scale.
+| Idea | Established scope | Open mathematical or engineering dependency |
+|---|---|---|
+| Optimize digit measures | Native AD evaluated one one-dimensional family and dimension 20. | An improved construction requires a valid progression-free support and a proved count. |
+| Anneal the finite extremal problem | A Python three-body model produced legal witnesses at all 21 lengths tested. | Moonlab's pairwise QUBO interface needs a verified quadratization before a binary comparison. |
+| Sample the independence polynomial | The atlas imported finite polynomial rows and fitted numerical zeros. Published AP-free set totals reach at least 80. | Calibrating tail estimates requires known coefficients or independently bounded errors at the same length. [OEIS A051013](https://oeis.org/A051013) |
+| Decompose an indicator into spherical harmonics | The donor has spherical-harmonic kernels. | A three-dimensional angular diagnostic requires a justified connection to the growing-dimensional digit construction. |
+| Attach replay receipts to findings | The catalog identifies Rosette Wire's verified-program example and the arbitrator's decision flow. | A provenance record identifies an execution. Mathematical verification requires the statement, input and checking invariant. |
 
-## What this stack does **not** do
-
-No repo in the 27 proves an asymptotic, a limit, or a constant for `r_k(N)`. The stack is a set of numerical, geometric, and verification instruments. The fit is real, but the mathematical content still has to be proved; the annealer and the Lee–Yang fit are finite experiments.
+The unrestricted extremal function $r_k(N)$ requires an asymptotic formula across all positive differences in an interval. Finite witnesses, spectra, stationary points and replayable bounded-difference inequalities answer different mathematical questions. The relation of the experimental observables to the unrestricted asymptotic remains open.
 
 ---
 
-# Appendix K — The beta_3(D) ladder: exact to 38, interval at 39
+# Appendix K — The beta_3(D) ladder: exact cutoffs through 51
 
-Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7, D=28 = 8/29, D=29..36 = 10/37, D=37..38 = 10/39, and D=39 in [3/13, 4/17] (Astra strict prefix, 2026-12-01).
+Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7, D=28 = 8/29, D=29..36 = 10/37, D=37..38 = 10/39, and D=39..51 = 3/13. [Upper and lower proofs](../lab/astra_prefix_crosscheck/cutoff39.md)
 
 | D | beta | G=log(1/beta) | G/sqrt(log D) | G/log D |
 |---:|---:|---:|---:|---:|
@@ -1789,15 +1787,27 @@ Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=
 | 36 | 10/37 | 1.3083 | 0.6911 | 0.3651 |
 | 37 | 10/39 | 1.3610 | 0.7162 | 0.3769 |
 | 38 | 10/39 | 1.3610 | 0.7136 | 0.3741 |
-| 39 | ≤ 4/17 | 1.4469 | 0.7559 | 0.3949 |
+| 39 | 3/13 | 1.4663 | 0.7661 | 0.4002 |
+| 40 | 3/13 | 1.4663 | 0.7635 | 0.3975 |
+| 41 | 3/13 | 1.4663 | 0.7609 | 0.3949 |
+| 42 | 3/13 | 1.4663 | 0.7585 | 0.3923 |
+| 43 | 3/13 | 1.4663 | 0.7561 | 0.3899 |
+| 44 | 3/13 | 1.4663 | 0.7538 | 0.3875 |
+| 45 | 3/13 | 1.4663 | 0.7516 | 0.3852 |
+| 46 | 3/13 | 1.4663 | 0.7494 | 0.3830 |
+| 47 | 3/13 | 1.4663 | 0.7473 | 0.3809 |
+| 48 | 3/13 | 1.4663 | 0.7453 | 0.3788 |
+| 49 | 3/13 | 1.4663 | 0.7433 | 0.3768 |
+| 50 | 3/13 | 1.4663 | 0.7414 | 0.3748 |
+| 51 | 3/13 | 1.4663 | 0.7395 | 0.3729 |
 
-## Fits over D=2..38
+## Descriptive fits over D=2..51
 
 | model | slope | intercept | R^2 | n |
 |---|---:|---:|---:|---:|
-| G_vs_sqrt_logD | 0.8450 | -0.2663 | 0.9555 | 37 |
-| G_vs_logD | 0.2846 | 0.3353 | 0.9459 | 37 |
-| G_vs_loglogD | 0.5893 | 0.5545 | 0.9399 | 37 |
+| G_vs_sqrt_logD | 0.9198 | -0.3734 | 0.9533 | 50 |
+| G_vs_logD | 0.2994 | 0.3027 | 0.9586 | 50 |
+| G_vs_loglogD | 0.6613 | 0.5102 | 0.9209 | 50 |
 
 ## Drops
 
@@ -1815,7 +1825,7 @@ Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=
 | 28 | 0.285714 | 0.275862 | 0.009852 | 0.0345 |
 | 29 | 0.275862 | 0.270270 | 0.005592 | 0.0203 |
 | 37 | 0.270270 | 0.256410 | 0.013860 | 0.0513 |
-| 39 | 0.256410 | 0.235294 | 0.021116 | 0.0824 |
+| 39 | 0.256410 | 0.230769 | 0.025641 | 0.1000 |
 
 ## Plateaus
 
@@ -1834,17 +1844,15 @@ Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=
 | 28 | 28 | 8/29 | 1 |
 | 29 | 36 | 10/37 | 8 |
 | 37 | 38 | 10/39 | 2 |
-| 39 | 39 | 4/17 | 1 |
+| 39 | 51 | 3/13 | 13 |
 
-## Reading
+## Interpretation
 
-The ladder is still too short to distinguish the candidate shapes. Three one-parameter fits on D=2..38 — `G ~ c sqrt(log D)`, `G ~ c log D`, `G ~ c loglog D` — all give R^2 between 0.94 and 0.956; the data cannot separate them. The effective `G/sqrt(log D)` does not settle: it is 0.730 at D=12, 0.674 at D=26, 0.690 at D=27, and continues to drift as the ladder extends. The drift is non-monotone and consistent with a lower-order correction, not with convergence to a constant.
+The fits above have a free slope and intercept, with one observation per cutoff. Several consecutive cutoffs represent the very same extremal value. They are deterministic, strongly dependent data. The table measures the historical ladder and supplies no estimate of an asymptotic exponent or uncertainty interval.
 
-The comparison with 2.219010 is only heuristic. That constant is the certified coefficient of the **N-flow** defect `log(N/r_3(N)) ~ 2.219010 sqrt(log N)`; the state identity `|states(β_3(D))| = I_3(2D)` links the two flows' *objects*, not their constants. Nothing here proves `log(1/β_3(D)) ~ 2.219010 sqrt(log D)`.
+The number 2 sqrt(log(250/73)) occurs in a construction for the unrestricted interval problem. It bounds the upper asymptotic size of the unrestricted defect after normalization by sqrt(log N). Equality of that defect with the construction coefficient remains open.
 
-Drops are not monotone. The largest relative drop is D=3 (2/3 to 1/2, 25%), then D=4 (11.1%); the plateau transitions are much smaller. There are 13 strict drops and 14 plateaus in D=1..39, including the long plateaus 2/3 (D=1..2), 4/9 (D=4..8), 6/19 (D=13..18), 8/27 (D=19..26), 10/37 (D=29..36) and 10/39 (D=37..38); D=28 and D=39 are singletons.
-
-**Honest summary:** the ladder is consistent with a stretched-exponential (Behrend-type) decay, but it does not measure the exponent. The exact ladder now reaches D=38 (D=39 has a two-sided interval of width 1/221), which is a much longer baseline than D=27; the strict-prefix method bypasses the raw De Bruijn memory wall. A decay exponent still needs D substantially beyond 39 or a lower bound of comparable quality.
+The exact range 1 through 51 has 13 strict decreases and 14 constant runs. The last observed run begins at 39. Its right endpoint beyond 51 is undetermined.
 
 ---
 
@@ -1860,11 +1868,13 @@ some fixed `j ∈ {3, …, 64}` satisfies `liminf_{N→∞} r_j(N)/r_{j+1}(N) = 
 
 ## Proof
 
-1. **Upper bound for r₃ (Raghavan 2026).** `r₃(N) ≤ N exp(−c (log N / log log N)^{1/6})` for some `c>0` and all large `N`. Hence `log r₃(N)/N ≤ −c (log N/loglog N)^{1/6}`.
+1. **Upper bound for r₃ (Raghavan 2026).** `r₃(N) ≤ N exp(−c (log N / log log N)^{1/6})` for some `c>0` and all large `N`. Hence `log(r₃(N)/N) ≤ −c (log N/loglog N)^{1/6}`.
 2. **Lower bound for r_m (Rankin/O'Bryant).** For `m ≥ 3`, `r_m(N) ≥ N exp(−C_m (log N)^{1/⌈log₂ m⌉})`. At `m=65`, `⌈log₂ 65⌉ = 7`, so `r₆₅(N) ≥ N exp(−C (log N)^{1/7})`.
 3. **Ratio.** `log(r₃/r₆₅) ≤ −c(log N/loglog N)^{1/6} + C(log N)^{1/7} → −∞`, since `1/7 < 1/6` (the `loglog` denominator is lower order). Hence `r₃/r₆₅ → 0`.
 4. For `m ≥ 65`, `r_m ≥ r₆₅`, so `r₃/r_m ≤ r₃/r₆₅ → 0`.
 5. **Product.** If every `r_j/r_{j+1}` had `liminf > 0` for `j=3..64`, the product `r₃/r₆₅` would have `liminf > 0`, contradiction. So some fixed `j` has `liminf 0`.
+
+**One index works at every threshold.** For each positive integer $t$, some index has upper natural density at least $1/62$ at threshold $1/t$. One index occurs for unboundedly many $t$. For any $\varepsilon>0$, choose such a $t$ with $1/t<\varepsilon$. Inclusion of the two level sets gives the same density lower bound at $\varepsilon$ for that single index. The argument gives existence, with no identification of the index.
 
 ## The crossover is astronomical
 
@@ -2003,78 +2013,100 @@ Run `python -B lab/astra_complement/count.py --verify`. SHA-256 of the self-cont
 
 ---
 
-# Appendix P — The Tsotchke bridge: five live results
+# Appendix P — The new certificate, donor experiments and open questions
 
-**Seat:** Neon 4 (Gemini) · **Date:** 2026-11-30 PT  
-**Local Corpus:** `Z:\[Vibe Coded (AI)]\(Tsotchke)` (v2.0.0 audited 2026-11-27: 27 public repos — 17 `tsotchke` + 10 `Tsotchke-Corporation`, `3,612,029` first-party LOC)  
-**Grand Conjecture Status:** Erdős #142 remains **OPEN**. None of the Tsotchke-powered breakthroughs below claims an asymptotic formula for $r_k(N)$; every result is strictly verified, falsifiable, and tagged by evidential class.
+**Edition date:** November 30, 2026 in California and December 1 in Manila. This review uses the owner's Google research transcript, the six named research seats, the public source repositories, and replayable local computations. Erdős asks for a relative asymptotic for the largest subset of an interval avoiding nonconstant progressions of a fixed length. That question remains open. [Original problem and references](https://www.erdosproblems.com/142)
 
----
+## The finite theorem
 
-## 1. Five Live Tsotchke-Powered Breakthroughs Executed on Erdős #142 (2026-11-30)
+For an integer cutoff $D$, call a binary word legal if it has no three occupied sites at a common step between 1 and $D$. Let $f_D(n)$ be the largest legal weight in an interval of length $n$. Splitting intervals shows that $f_D$ is subadditive, so $f_D(n)/n$ has a limit $\beta_3(D)$. A periodic construction proves a lower bound. A bound on the surplus $q|A|-pn$ for every legal interval proves an upper bound of $p/q$.
 
-### TS-1: Recurring Crystalline-Jump Log-Concavity Failure of $Z_N(z)$ at $N = 63, 64, 65$ (`GCC 16.1.0 -O3 -std=c++20 -march=native`)
-- **Tooling unlocked from `(Tsotchke)`:** WinLibs MinGW-w64 GCC 16.1.0 (`-O3 -std=c++20 -march=native`) + `__uint128_t` bitmask architecture ([tail_logconcavity_probe.cpp](../neon4-dossier/tsotchke-bridge/tail_logconcavity_probe.cpp), [results/tail_logconcavity_58_66.csv](../neon4-dossier/tsotchke-bridge/results/tail_logconcavity_58_66.csv)).
-- **Exhaustive validation:** 100% agreement with brute force on $N = 1..18$, and bit-for-bit reproduction of Astra's $N = 58, 59$ break (`34226, 187, 2` and `85112, 500, 4`).
-- **World-First Discovery (`N = 58..66`):** Log-concavity failure is **NOT** a one-off anomaly at $N = 58, 59$ — it **recurs even more violently and across a wider 3-step band at the very next crystalline jump $N = 63$ ($r_3: 19 \to 20$)**!
+| Cutoffs | Exact density | Witness period | Evidence |
+|---|---:|---:|---|
+| 12 | 56/177 | 177 | Raff–Zeilberger table |
+| 13–18 | 6/19 | 19 | Published through 17, extended by the same admissible period |
+| 19–26 | 8/27 | 27 | Two checks of the 19,925,242 upper inequalities at 19 |
+| 27 | 2/7 | 28 | Sharp finite bound $7 f_{27}(n)\le 2n+30$ |
+| 28 | 8/29 | 29 | Upper surplus at most 136 |
+| 29–36 | 10/37 | 37 | Upper surplus at most 182 |
+| 37–38 | 10/39 | 39 | Upper surplus at most 214 |
+| **39–51** | **3/13** | **52** | **$13 f_{39}(n)\le 3n+85$** |
 
-| $N$ | $r_3(N)$ | $c_{N, r-2}$ | $c_{N, r-1}$ | $c_{N, r}$ | $c_{r-1}^2$ | $c_{r-2}\cdot c_r$ | Ratio $c_{r-1}^2 / (c_{r-2} c_r)$ | Verdict |
-|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 58 | **19** (jump!) | 34,226 | 187 | 2 | 34,969 | 68,452 | **0.5109** | **FAIL** |
-| 59 | 19 | 85,112 | 500 | 4 | 250,000 | 340,448 | **0.7343** | **FAIL** |
-| 60 | 19 | 200,848 | 1,535 | 6 | 2,356,225 | 1,205,088 | 1.9552 | PASS |
-| 61 | 19 | 479,538 | 4,600 | 14 | 21,160,000 | 6,713,532 | 3.1518 | PASS |
-| 62 | 19 | 1,076,266 | 13,024 | 48 | 169,624,576 | 51,660,768 | 3.2834 | PASS |
-| **63** | **20** (jump!) | **33,485** | **162** | **2** | **26,244** | **66,970** | **0.3919** | **FAIL** |
-| **64** | **20** | **86,719** | **408** | **4** | **166,464** | **346,876** | **0.4799** | **FAIL** |
-| **65** | **20** | **205,033** | **1,096** | **8** | **1,201,216** | **1,640,264** | **0.7323** | **FAIL** |
-| 66 | 20 | 474,641 | 3,192 | 16 | 10,188,864 | 7,594,256 | 1.3417 | PASS |
+At 39 the jump-to-next-one verifier closed a graph of 11,481,450 histories. Its final sweep tested 11,503,082 inequalities. A second program, written separately, extends words one bit at a time at each fixed length. The two programs found the same greatest surplus, 85. The second exhausted the entire strict-positive-prefix language at length 243. The period-52 lower construction contains twelve occupied residues and avoids all 51 nonzero modular steps. The construction and monotonicity prove all thirteen equalities. At 52 this word fails. The exact value at that next cutoff and the classification of equality cases on the new plateau remain open here. Global priority beyond the checked publications remains unverified. [Proof, inputs and outputs](../lab/astra_prefix_crosscheck/cutoff39.md) · [Earlier plateaus](../lab/astra_prefix_density/README.md) · [Raff and Zeilberger](https://arxiv.org/abs/0907.2831)
 
-- **Physical Mechanism:** Whenever $r_3(N)$ steps into a rigid 2-crystal ($c_{N, r} = 2$), the sub-extremal shell $c_{N, r-1}$ is pinched ($\sim 160\text{–}190$) while the $(r-2)$-shell retains the glassy plateau ($\sim 3.4 \times 10^4$), forcing $c_{r-1}^2 < c_{r-2} c_r$. The failure window widens from `0` ($N \le 57$) $\to$ `2` ($58..59$) $\to$ `3` ($63..65$). *(Single C++20 implementation for $N=61..66$; independent second-solver replay recommended.)*
+## Three native donor applications
 
----
+The catalog compares 17 personal and ten corporate public GitHub repositories with the local mirrors, including three forks. Twenty-six default-branch tips matched. The local ULG mirror was 70 commits behind the checked online tip. The TsoTchke GitHub profiles, the profile's websites and the owner's independent Eshkol fork have different identities. The catalog pins source objects separately from executable hashes. [All 27 comparisons](../seats/astra-tsotchke-catalog.tsv) · [Technical fit matrix](../tsotchke/REPO_MAP.md)
 
-### TS-2: 5-Independent-Kernel / 6-Run Lean 4.35.0 Nuclear Certification of ALL 40 `Neon4Erdos142` Theorems
-- **Tooling unlocked from `(Tsotchke)`:** `scripts/verify_lean_six_kernels.py` methodology using `lean v4.35.0`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `leanexport` (`18,560,493` bytes), `con-leche --verified` (`3,043` decls), `con-ron --verified` (`3,043` decls), `nanoda_bin` (`3,307` decls), and live `NegativeTamperTest.lean` rejection ([verify_neon4_six_kernels.py](../neon4-dossier/tsotchke-bridge/verify_neon4_six_kernels.py), [results/neon4_six_kernel_audit.txt](../neon4-dossier/tsotchke-bridge/results/neon4_six_kernel_audit.txt)).
-- **Result:** **40/40 audited `Neon4Erdos142` theorems PASSED ALL 5 INDEPENDENT LEAN KERNELS IN 6 RUNS** (`0` `sorry`, `0` custom axioms, `0` `native_decide`, `29/40` zero-`Classical.choice`, tamper rejected cleanly with exit `1`).
+1. **Eshkol, phase boundaries.** The cutoff-27 maximizing cycles have 28 translates each. Take one translate on each side of an abrupt boundary and count just the forbidden triples crossing it. Native Eshkol and a separate integer enumerator agree on all 3,136 ordered joins. Every one of the 1,568 cross-family joins has between three and 32 offending triples. Exactly 68 same-family joins are legal. The earlier Eshkol endpoint check also compared 35,456 finite subsets with an independent enumerator. [Phase-boundary code and receipts](../lab/astra_donor_replay/README.md) · [Endpoint enumeration](../docs/research/execution.json)
+2. **TensorCore, a second representation of the same question.** The native CPU AVX2 matrix product of a 56-by-756 matrix and a 756-by-56 matrix reproduced the crossing counts. The small integer dot products are exactly representable. An integer hitting-set calculation gives the minimum number of occupied sites to delete from each cross-family join. It ranges from two to eight. The numbers of phase pairs in either orientation at costs 2 to 8 are 22, 84, 214, 204, 177, 75, and 8. Allowing new occupied sites or a long transition region defines a different problem. [Construction and exhaustive deletion proof](../lab/astra_donor_replay/README.md)
+3. **Moonlab, a finite observation problem.** There are ten maximum triple-free sets in $[7]$. Among the 21 pairs of observed positions, only sites 3 and 5 determine whether the complement contains a triple. It contains one precisely when the two membership bits agree. Native Moonlab partial traces matched integer counting for all 127 proper sensor masks. The maximum absolute diagonal discrepancy was about $1.11\times10^{-16}$. Exact counting establishes the finite claim. The statevector simulation ran on a classical CPU. [Readout and truth table](../lab/astra_moonlab/README.md)
 
----
+The other fits have different evidence. The annealing prototype matched the known optimum at 19 of 21 interval lengths, missing 36 and 37. It implements an annealing pattern in Python. The spectral experiment uses NumPy/SciPy and samples small Hamiltonians. At sizes 6 through 11 its level-spacing statistic moves both up and down. These observations support finite comparisons only. A thermodynamic phase, quantum advantage, universal spectral law or improved construction constant requires additional arguments. The Eshkol stationarity measurements in Neon's separate variational experiment are numerical values for its specified objective. [Neon source and data](../neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md) · [Annealer and fit records](../lab/tsotchke_fit/run_fit.py)
 
-### TS-3: Live Compiled `tsotchke/eshkol` v1.3.6-evolve Exact-AD Variational Behrend–EHPS Measure Audit (`GA07` / `IDEAS A4`)
-- **Tooling unlocked from `(Tsotchke)`:** Native LLVM-compiled `eshkol-run.exe` (`Z:\Tools\eshkol\current\bin`) with exact forward/higher-order automatic differentiation `(derivative ...)` ([eshkol_behrend_variational.esk](../neon4-dossier/tsotchke-bridge/eshkol_behrend_variational.esk), [results/eshkol_behrend_variational.txt](../neon4-dossier/tsotchke-bridge/results/eshkol_behrend_variational.txt)).
-- **Verified Exact-AD Results:**
-  1. **Behrend optimal dimension stationarity & ripple refutation:** At $L = \ln N = 10{,}000$, $d^* = \sqrt{2L/\ln 2} = 169.86436$, `(derivative behrend-defect) d* = 1.11e-16`, and second-order AD `(derivative (derivative behrend-defect))` recovers exact integer-rounding ripple bound **`0.1020148 / sqrt(ln N) -> 0`**, corroborating `GR97`/`NT04` in compiled Eshkol!
-  2. **1D Gaussian-tilted digit measure optimization (`GA07`/`GA08`):** On discrete digits $\{0..15\}$ with $p_\beta(k) \propto e^{-\beta(k-7.5)^2}$, Eshkol's exact AD proves that the asymptotic 1D KL loss has **`grad(0) = 0`** and **strictly positive Hessian `d^2 L / d beta^2 (0) = +357 > 0`** — proving the uniform measure ($\beta = 0$) is the unique strict local minimum in 1D asymptotic scaling! For finite dimension $d = 20$ (including shell-variance penalty $\frac{1}{d}\ln(d V(\beta))$), Eshkol exact-AD gradient descent converges to machine-zero stationarity (`grad = -6.66e-15`) at tiny tilt $\beta^* = 0.0024525$ (reducing objective `0.99575 -> 0.99473`, an $O(1/d)$ finite-size effect that vanishes as $d \to \infty$), proving why beating Behrend's `2.354820` requires genuine 2D/4D geometric blocks (EHPS `2.220039`, 555tery `2.219010`, continuum `2.212401`), NOT 1D digit tilting!
+## Proofs that address other parts of the owner's transcript
 
----
+**Disjoint colors, derived.** With $R=r_k(N)$ and any specified maximizing red set, a disjoint blue set of size at least $R-2r_k(R)$ always exists. For fixed $m$, disjoint color classes together can cover $(m-o(1))R$ sites. Each unit interval of length $T$ contains at most $r_k(T)$ points of any one class. Averaging overlaps of $T$ translates, paying for the right boundary, and setting $T=R$ gives the bound; Szemerédi's theorem gives the asymptotic ratio. The same reasoning leaves open exact equal-size maximizers in separate colors. The transcript's other twin-set variant also forbids cross-color midpoints and first differs at six sites. [Proof and 3,667 finite checks](../seats/astra-disjoint-packing.md)
 
-### TS-4: Moonlab / QGTL / MBL Quantum Spin-Glass Audit of $H_{\mathrm{3AP}}(N)$ (`GR114` Empirical Resolution)
-- **Tooling & formulas from `(Tsotchke)`:** `mirrors/moonlab/src/algorithms/quantum_geometry/qgt.h` (Fubini–Study susceptibility $g_{ss}$), `mirrors/moonlab/src/algorithms/mbl/mbl.h` (Pal–Huse level-spacing ratio $\langle r \rangle$), and exact bipartite SVD ([moonlab_qgt_mbl_3ap.py](../neon4-dossier/tsotchke-bridge/moonlab_qgt_mbl_3ap.py), [results/moonlab_qgt_mbl_3ap.json](../neon4-dossier/tsotchke-bridge/results/moonlab_qgt_mbl_3ap.json)).
-- **Three Verified Empirical Findings:**
-  1. **Refutes uniform "volume-law entanglement / MPS impossibility" (`Google AI L3194–3195`):** For $N = 4..28$, half-chain Von Neumann entropy $S_{\mathrm{vN}}(N/2)$ of $|\Psi_{\mathrm{ext}}(N)\rangle$ oscillates violently between **`0.0000 bits` ($\chi = 1$, exact product state)** at unique crystals (`N = 5, 14`), **`1.0000 bits` ($\chi = 2$, GHZ/cat state)** at jump doublets (`N = 4, 9, 20, 24, 26`), and **`5.0698 bits` ($\chi = 65$, $S/(N/2) = 0.4609$)** at glassy plateau peaks (`N = 23`, `deg = 232`).
-  2. **Quantum Chaos (GOE, NOT MBL/Poisson) in $H_{\mathrm{3AP}}$:** In the spatial-reflection-even middle spectrum of $H(0.5) = -\frac{1}{2}\sum X_i + \frac{1}{2} H_{\mathrm{3AP}}(N, 3)$, the Pal–Huse ratio $\langle r \rangle$ converges directly to the **GOE quantum-chaotic value `0.5307`**: `0.458` ($N=6$) $\to$ `0.410` ($N=7$) $\to$ `0.495` ($N=8$) $\to$ **`0.5333` ($N=9$)** $\to$ **`0.5183` ($N=10$)** $\to$ **`0.5366` ($N=11$)**.
-  3. **QGTL Fubini–Study Criticality (`N = 4..12`):** Unique crystal $N = 5$ preserves a huge spectral gap `0.64236` (`max S_vN = 0.1907` bits), while glassy $N = 6..12$ collapse to near-degeneracy gaps `0.0033–0.0083` with sharp Fubini–Study peaks (`g_ss = 28.83` at $N=9$, `22.67` at $N=11$, `21.40` at $N=12$) at $s_c \approx 0.69\text{–}0.83$.
+**Complement triples, derived and computer-assisted.** A maximum triple-free set need not have a uniquely determined complement cost. At $N=7$ the range is zero to one. At $N=39$ the 307 maximizers have minimum 102 and maximum 118. For the transcript's golden-ratio triples, using two prescribed floor offsets or bounding the error in successive gaps already gives different maxima at $N=4$. A shared name had concealed two different problems. The corrected short-interval theorem also singles out $N=2k-1$ when $k$ is even. In particular $r_4(7)=5$. [Complement census](../lab/astra_complement/README.md) · [Irrational-step models](../lab/astra_transcript_models/README.md) · [Parity theorem](../seats/astra-short-intervals.md) · [All 25 definitions mapped to source lines](../google-ai-search/DEFINITION_CROSSWALK.tsv)
 
----
+**Moment relaxations, computer-assisted and derived.** The first full linear lift equals $4N/7$ from 11 onward. Adding positive semidefiniteness first separates it at 15. Its limiting density is precisely one half. At 15 sites the interval for its optimum is $[25/3,433/51]$. For the Boolean order-two degree-four moment model, rational Gram certificates give a strict crossing below half at every length starting at 17 and a limiting density at most $46363623121702599/115000000000000000$. Neon's distinct pure linear round-two model has limiting density at most $22829073/47500000$. These are separate upper bounds. Their ordering as numbers cannot by itself strictly order the unknown exact limits. [Linear lift](../lab/astra_sa_blocks/README.md) · [First PSD lift](../lab/astra_psd_cut/README.md) · [Degree-four proof and formulation](../lab/astra_lasserre2/README.md) · [Second linear lift](../neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md)
 
-### TS-5: World-Record Tightening of $\beta_3(39)$ to $[3/13,\, 4/17]$ (`width = 1/221 = 0.004525`, GCC 16.1.0)
-- **Tooling:** Astra's `lab/astra_prefix_crosscheck/check.cpp` compiled with WinLibs GCC 16.1.0 `-O3 -std=c++17 -march=native` ([results/beta3_D39_4_over_17_receipt.tsv](../neon4-dossier/tsotchke-bridge/results/beta3_D39_4_over_17_receipt.tsv)).
-- **Five Consecutive Verified Tightening Steps Beyond Astra's `61/250` (`0.244000`):**
-  - `17/70 = 0.242857` (`2,204,417` states, `2,204,595` edges, max surplus `423`),
-  - `6/25 = 0.240000` (`3,408,686` states, `3,409,093` edges, max surplus `154`),
-  - `5/21 = 0.238095` (`4,192,440` states, `4,193,400` edges, max surplus `131`),
-  - `19/80 = 0.237500` (`4,799,690` states, `4,800,998` edges, max surplus `501`),
-  - **`4/17 = 0.235294`** (`5,922,714` states, **`5,926,046` verified inequalities**, max surplus **`108`** $\implies$ **`17 f_39(n) <= 4n + 108` for EVERY $n \ge 1$**!!), shrinking the open width at $D = 39$ nearly $3\times$ from `43/3250` (`0.01323`) down to **`1/221` (`0.004525`)**! (`7/30` hit 7M-state limit; open below `4/17`.)
+## What changed after checking prior art
+
+The finite-range problem and the three-term table through cutoff 17 belong to Raff and Zeilberger. OEIS A003002 records unrestricted interval maxima, A304884 cyclic maxima, A051013 all triple-free sets, A262347 optimal sets, and A334187 size-refined counts. Their scopes differ. In particular, the log-concavity failures at 58, 59, 63, 64 and 65 can already be read off the published size-refined triangle through 70. An independently checkable later finite example occurs at $N=74$, where $278^2=77{,}284<79{,}166\cdot1$. Priority for this inference at 74 remains unverified. A theorem forcing infinitely many such failures is open here. The three-term saturation theorem previously described as an original solution is due to Csajbók and Nagy. [Coefficient comparison](../docs/research/SCIENTIFIC_REVIEW.md) · [Published triangle](https://oeis.org/A334187) · [Saturation paper](https://arxiv.org/abs/2401.06283)
+
+The construction coefficient $2\sqrt{\ln(250/73)}$ comes from 555tery's checked improvement of the Elsholtz–Hunter–Proske–Sauermann construction. It yields an eventual lower bound for every strictly larger coefficient. The analytic defect exponent window still runs from $1/6$ to $1/2$, using Raghavan's preprint on the upper-bound side. A stable exponent and a relative asymptotic both remain open. A finite fit to bounded differences cannot decide either. A scale comparison in the repository controls an averaged exceptional set, leaving the all-scales rate unresolved. [Construction replay](../seats/astra-constant-replay.md) · [Raghavan, Theorem 1.4](https://arxiv.org/html/2603.27045v3) · [Scale comparison](../SCALE_COMPARISON.md)
+
+## Attribution and unresolved verification
+
+The seat ledger records MCode's cutoff cross-checks and Roth escape, Grok's prior-art audit and independent ladder, Neon's plateau and lift calculations, Astra's proofs and integer replays, Opus/Fable's literature and statement-fidelity work, and GLM's synthesis, registers and experiments. Seats are contributor labels from the project. Claims with the same construction or data have shared provenance even when several seats computed them. [MCode](../seats/mcode-report.md) · [Grok](../seats/grok-state-of-atlas.md) · [Neon](../seats/neon-report.md) · [Astra](../seats/astra.md) · [Opus](../seats/opus-report.md) · [GLM](../seats/glm.md)
+
+The Neon Lean core has 40 audited theorem declarations. Its native and independent checkers have their own receipts. The patched formal statement still admits its answer. The owner transcript's 59 response blocks, 25 numbered variants and citations are indexed separately from generated summaries. Remaining blindspots include historical priority, the unrestricted value at 212, the exact limiting degree-four relaxation, the possible decay rate of the cutoff densities, and the difference between numerical evidence and a theorem about optimal constructions. [Lean status](../FORMALIZATION.md) · [Original transcript](../Google%20AI%20Search%20Ideas.txt) · [Historical error ledger](../seats/grok-results-ledger.tsv)
 
 ---
 
-## 2. Honest Applicability Matrix Across All 27 Tsotchke Repositories
+# Appendix Q — Proof of the thirteen-cutoff plateau
 
-| Tier | Tsotchke Repositories | Concrete Role in Erdős #142 Research |
-|---|---|---|
-| **Direct Execution (Used Live Today)** | `tsotchke/eshkol`, `tsotchke/moonlab`, `tsotchke/quantum_geometric_tensor`, `(Tsotchke)` 6-kernel Lean & GCC 16 / AVX2 suite | **Live results `TS-1`–`TS-5`:** exact-AD variational Behrend (`eshkol-run`), Fubini–Study susceptibility & MBL GOE chaos (`moonlab`/`QGTL`), 5-kernel/6-run Lean certification, GCC 16 $N=63..65$ log-concavity & $\beta_3(39) \le 4/17$. |
-| **High-Value Next Bridges** | `tsotchke/spin_based_neural_network`, `tsotchke/libirrep`, `tsotchke/rosette-wire`, `tsotchke/PIMC`, `tsotchke/tensorcore`, `Tsotchke-Corporation/GeoRefine`, `Tsotchke-Corporation/ulg` | **Next experiments:** RBM/MinSR neural quantum states (`spin_based_neural_network`) for large-$N$ $H_{\mathrm{3AP}}$ ground-state sampling; dihedral/cyclic irrep symmetry reduction (`libirrep`) for $\mathrm{cap}_3(\mathbb{Z}_n)$; verifiable cross-engine receipt contracts (`rosette-wire`); Path Integral Monte Carlo (`PIMC`) for finite-$\beta$ 3-AP spin-glass thermodynamics; GPU tensor cores (`tensorcore`) & WebGPU multiscale UI (`ulg`). |
-| **Infrastructure / Indirect** | `tsotchke/classical_rng`, `tsotchke/quantum_rng`, `Tsotchke-Corporation/Quantum-RNG-API`, `tsotchke/PINN`, `tsotchke/llm-arbitrator`, `Tsotchke-Corporation/OBLITERATUS`, `Tsotchke-Corporation/bonsai-fidelity-study` | Randomized alteration/sampling baselines, multi-seat LLM orchestration patterns (`llm-arbitrator`), and mechanistic interpretability of model errors (not direct math engines for #142). |
-| **Orthogonal / Out of Scope** | `asteroids`, `simple_mnist`, `gpt2-basic`, `homebrew-eshkol`, `homebrew-moonlab`, `pq-consensus-bandwidth`, `quantum-quake`, `logo-lab`, `SolanaQuantumFlux`, `.github` | Honestly marked **not applicable** to Erdős #142 (zero forced connections or hype). |
+**APFX2 · problem · computer-assisted · fixed.** For every integer $39\le D\le51$, the largest limiting density avoiding all arithmetic triples with differences in $[1,D]$ equals $3/13$. At $D=39$ the finite certificate gives $13 f_{39}(n)\le3n+85$ for every interval length. The proof also bounds $f_D(n)$ throughout the plateau. The first unresolved cutoff in this calculation is 52. The result concerns fixed common differences. Priority beyond the checked literature is unverified. [Published finite model](https://arxiv.org/abs/0907.2831)
+
+## Upper certificate
+
+The positive-prefix verifier at cutoff 39 completed with 11,481,450 histories, 11,504,656 queue visits and 11,503,082 checked transition inequalities. Its greatest label was 85. Removing nonpositive prefixes reduces verification of the global bound to the strictly positive words. For each reachable history ending in one, the labels dominate the change in surplus along every legal jump to the next one. Every admissible word thus has surplus at most 85. Division by $13n$ gives the upper density $3/13$. [Induction and transition rule](../lab/astra_prefix_crosscheck/README.md) · [Integer verifier](../lab/astra_prefix_crosscheck/check.cpp) · [Replay output](../lab/astra_prefix_crosscheck/cutoff39.tsv)
+
+## Independent upper proof by length
+
+A second C++ implementation groups words by their exact length and final 78 bits. It appends a single bit, explicitly tests every possible prior pair at distances $d,2d$, and keeps the greatest positive surplus at each history. At a fixed length every continuation of a lower-scoring word is also possible from the higher-scoring representative if it keeps its score positive. Induction on length therefore preserves the maximum and the existence of every legal strictly positive continuation. The run attained surplus 85, and the entire frontier was empty at length 243. No later length can contain a positive-prefix word. This proves the same uniform bound by a different state enumeration and establishes sharpness of the additive constant. Both replays use the displayed mathematics and separate implementations. [All 243 levels](../lab/astra_prefix_crosscheck/layers39.tsv) · [Bit-by-bit verifier](../lab/astra_prefix_crosscheck/layers39.cpp)
+
+~~~sh
+g++ -O3 -std=c++17 layers39.cpp -o layers39
+./layers39
+~~~
+
+## Periodic construction
+
+Repeat the 12 residues $0,1,3,7,8,10,18,32,37,38,41,43$ modulo 52. Checking every cyclic start and every step from 1 through 51 gives zero forbidden triples in all 2,652 comparisons. At step 52 every occupied start completes a triple. For $39\le D\le51$ monotonicity now gives $3/13\le\beta_3(D)\le\beta_3(39)\le3/13$. Failure of this particular word at 52 leaves open what another word can attain there.
+
+## Reproduction
+
+From this directory, run the following two commands. A successful upper replay emits the data row in the receipt. A budget-limited run emits `LIMIT` and supplies no upper inequality.
+
+~~~sh
+g++ -O3 -std=c++17 check.cpp -o check
+./check 39 3 13 16000000 35000000
+~~~
+
+This standard-library Python check independently verifies the lower endpoint across the entire plateau.
+
+~~~python
+A = {0, 1, 3, 7, 8, 10, 18, 32, 37, 38, 41, 43}
+hits = [sum(a in A and (a+d) % 52 in A and (a+2*d) % 52 in A
+            for a in range(52)) for d in range(1, 53)]
+assert hits == [0] * 51 + [12]
+~~~
+
+Neon's earlier input at $4/17$ and its resource-limited $7/30$ run are preserved as intermediate results. [Earlier receipts](../neon4-dossier/tsotchke-bridge/results/beta3_D39_4_over_17_receipt.tsv)
+
+The LF SHA-256 of the C++ verifier is `92ffc8f2a23798d8b9fd979e93e8ac69e0e130a5dad3d67a0134e4b55c66b769`. The LF receipt digest is `f84c0af4d13b6ee38b1351bb6553b7be9a17cac30a5b5bc963166a2ca99bc3a9`.
 
 ---
