@@ -1,0 +1,4 @@
+F5^2 lines=30 maximum=11 nodes=88936
+putative-size=50 plane-min=6 plane-max=11 sum-product=130
+H5 group witness=42 hits=0 indices=[0, 1, 4, 7, 9, 15, 16, 18, 22, 25, 26, 29, 34, 35, 37, 38, 45, 55, 56, 57, 60, 61, 62, 65, 66, 67, 78, 79, 80, 81, 82, 88, 91, 93, 94, 100, 101, 103, 106, 110, 114, 118]
+H5 interval 42..49
