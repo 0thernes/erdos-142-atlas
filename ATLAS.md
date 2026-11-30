@@ -1,0 +1,444 @@
+# ERDŐS #142 — THE JOINT FIXED POINT
+### Atlas v2: three renormalisation flows, the defect exponent, and the 2026 correction
+
+**Owner:** Alex Donahue (0thernes) · **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
+**Date:** 2026-11-29 · **Status:** working dossier, post-correction · **Prior work:** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt`
+
+> The prior dossier said the three-term frontier was 1/9. It is not. Raghavan's May 2026 theorem gives a deficit of order `(log N / log log N)^{1/6}`, so the exponent window is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the difference cutoff `D` — that the prior dossier did not have.
+
+---
+
+## 0. What changed on 2026-11-29
+
+1. **The frontier moved from 1/9 to 1/6.** Raghavan (arXiv 2603.27045v3, Theorem 1.4): `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. The 1/9 of Bloom–Sisask 2023 is superseded. A Zenodo manuscript by Berke Can Kıral (2026-11-29, AI-generated, unverified) claims to remove the remaining `log log` loss; if true it sharpens the constant/lower-order term, not the exponent 1/6.
+2. **The defect exponent is the right coordinate.** Write `G_k(N) = log(N/r_k(N))`. The four different targets — exponent limit, leading constant, bounded multiplicative estimate, relative asymptotic — are now separated. For k=3 the unconditional window is `1/6 ≤ liminf log G_3/log log N ≤ limsup ≤ 1/2`.
+3. **The third scale.** The problem has three scale parameters: `N` (ambient), `D` (forbidden-difference cutoff), `k` (progression length). The density increment is the N-flow; Raff–Zeilberger's bounded-difference model is the D-flow; the Rankin/Behrend/EHPS constructions are the k-flow. #142 is the **commutation** of the three flows. The bounded-difference scale comparison (prior work, `SCALE_COMPARISON.md`) is a partial commutation theorem: `δ(L_D)/β_k(D) → 1` outside a set of cutoffs of logarithmic density zero.
+4. **The local-maximum game.** A new finite obstruction: committing to a locally maximum half can permanently exclude the global optimum; 9 of 50 exhaustive cases rule out every optimal left half. The ternary Cantor set explains one case and shows why the classical construction is asymptotically too sparse.
+5. **The entropy bridge.** `log_2 I_k(N) = Θ_k(r_k(N))` (Morris–Ortega–Rué, July 2026) and `log_2 I_k(N)/r_k(N) → 1` on a log-density-one set (Pollard–Codex, Nov 2026). The counting function is now an alternative order parameter, with its own quantifier gap.
+6. **The no-go countermodel.** A sequence can satisfy monotonicity, subadditivity, almost multiplicative products, and an accurate leading deficit, and still have sporadic losses at `exp(2^i)`. Elementary properties alone cannot prove an asymptotic.
+7. **The formal vacuity proof.** `Opus142Vacuity.lean` formalises that the upstream `erdos_142` becomes `IsEquivalent.refl` when `answer := r`. The problem's mathematical content lives in an informal "formula must be explicit" convention that Lean does not encode.
+
+---
+
+## 1. The defect exponent: the clean formulation
+
+### 1.1 Four targets, not one
+
+Write `G_k(N) = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. Since `r_k(N) ≤ N` and `r_k(N) → ∞`, `G_k(N) ≥ 0` and `G_k(N) → ∞`; the constructions give `G_k(N) = o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N → 0` simultaneously.
+
+| Target | Statement | What it fixes |
+|---|---|---|
+| T-exponent | `log G_k(N)/log log N → θ_k` | the power of log N in the deficit |
+| T-constant | `G_k(N)/(log N)^{θ_k} → c_k` | the leading constant |
+| T-multiplicative | `r_k(N) = N exp(−(c_k+o(1))(log N)^{θ_k})` | bounded multiplicative error |
+| T-relative | `r_k(N) = (1+o(1))F_k(N)` | the #142 requirement |
+
+The differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exponent and leading constant but divides the predicted size by an unbounded factor. Adding a constant to the deficit changes the ratio by a fixed factor. A proof that reaches T-exponent has not reached #142.
+
+### 1.2 The unconditional window (k=3)
+
+- **Lower bound on the deficit (upper bound on r):** Raghavan, Theorem 1.4: `G_3(N) ≥ c (log N/log log N)^{1/6}`. Hence `log G_3/log log N ≥ 1/6 − o(1)`.
+- **Upper bound on the deficit (lower bound on r):** EHPS/Behrend: `G_3(N) ≤ C (log N)^{1/2}`. Hence `log G_3/log log N ≤ 1/2 + o(1)`.
+- **Therefore:** `1/6 ≤ liminf log G_3/log log N ≤ limsup log G_3/log log N ≤ 1/2`.
+- The interval is genuine: even the exponent limit is open. The 1/9 figure was the exponent in `exp(−c(log N)^{1/9})`; Raghavan's `(log N/log log N)^{1/6}` has exponent 1/6 (the log log factor is lower order). The prior dossier's 1/9 is a dated snapshot.
+
+### 1.3 The k≥4 window
+
+- k=4: upper `N/(log N)^c` (Green–Tao 2017), lower at least the k=3 construction. The exponent window is wide.
+- k≥5: upper `N/exp((log log N)^{c_k})` (LSS 2024); OpenAI 2026 claims `N exp(−c_k(log N)^{ε_k})` for all k≥3, paper-only; the Lean proves the weaker `exp(−c(log log N)^{1+η})`. Lower `N exp(−C_k(log N)^{1/⌈log₂ k⌉})` (Rankin/O'Bryant/Hunter).
+- The k=3 1/6 improvement does **not** automatically transfer to k≥4; the k-flow and N-flow do not commute. This is the central open structural question.
+
+---
+
+## 2. Three renormalisation flows
+
+### 2.1 The three scales
+
+```
+N-flow:  r_k(N) ──density increment──▶ α(N) ──inverse theorem──▶ α(1+η) at scale N'
+D-flow:  β_k(D) ──max-plus cycle mean──▶ rational density ──D→∞──▶ ?
+k-flow:  p_k = 1/⌈log₂ k⌉ ──Rankin/EHPS──▶ lower bound ──k→∞──▶ ?
+```
+
+- **N-flow.** Roth → Gowers → Sanders → Bloom–Sisask → Kelley–Meka → Raghavan. The state is density; the step is a density increment on a Bohr set/subprogression; the loss is the inverse theorem. The flow's fixed point is the method's exponent; the truth's exponent is a different fixed point.
+- **D-flow.** Fix `D`; forbid differences `1..D`; the extremal density `β_k(D)` exists, is rational, and is attained by a periodic word. The state is a finite history of length `(k−1)D`; the step is the max-plus cycle mean; the loss is the period. The D-flow is **computable**. The full problem is the `D→∞` limit.
+- **k-flow.** Fix the construction family; increase `k`; the exponent is `1/⌈log₂ k⌉`; the constant is the sphere-packing constant. The k-flow is **constructive**. The upper bound is the N-flow at fixed k.
+
+### 2.2 The commutation problem
+
+#142 is the statement that the three flows commute at the joint fixed point:
+```
+lim_{N→∞} r_k(N)/F_k(N) = 1
+```
+for an explicit `F_k` that is the composition of the three limits. The known partial result is the **scale comparison**:
+
+> For every fixed `k≥3`, `δ(L_D)/β_k(D) → 1` as `D→∞` outside a set of `D` of logarithmic density zero, where `L_D=(k−1)D+1` and `δ(n)=r_k(n)/n`.
+
+The proof (prior work, `SCALE_COMPARISON.md`) uses:
+- `β_k(D) ≤ δ(L_D)` (partition into blocks of length `L_D`);
+- `δ(L_D) ≤ (1+D/L_D) β_k(D)` (pad an extremizer with `D` zeros);
+- the dyadic variation bound `0 ≤ F(b)−F(a) ≤ log 2 + F(b−a−1) ≪_k (1+b−a)^α`, `α=1/⌈log₂ k⌉`;
+- a harmonic-window averaging argument: `(1/H)∑_{Y≤D<2^H Y} E(D)/D ≪_k log(H+2)/H^{1−α}`, uniformly in `Y`.
+
+The **exceptional cutoffs** are the non-commutation: individual `D` at arbitrarily large scales can have `δ(L_D)/β_k(D) > 1+ε`. The log-density-one statement permits them. Removing them requires **slow variation**:
+```
+δ(⌊cn⌋)/δ(n) → 1  for every fixed c>0,
+```
+or the same for `β_k`. If either holds, the sandwich transfers a pointwise asymptotic for one to the other. This is now the most concrete route to #142:
+
+**Program D (the D-flow program).** Prove slow variation of `β_k` (or `δ`), or find a persistent dip that violates it. The finite-range model is computable; the finite-range lattice is a dedupe case study; the `56/177` example shows the density can drop by `2/3363` when the period reorganises.
+
+### 2.3 Why the D-flow is promising
+
+- `β_k(D)` is **rational** and **periodic** at fixed `D`; it can be computed by a finite graph / max-plus cycle mean.
+- The D-flow has a **monotone** structure: increasing `D` adds constraints, so `β_k(D)` is non-increasing. The full density is the limit.
+- The D-flow has **plateaus** (`4/9` for `D=4..8`) and **tiny drops** (`56/177` to `6/19`); the periods can jump (`177` to `19`). The hard part is not the value but the **certificate**: the optimal period may be enormous, and the constraints that force a density may be a large family of steps.
+- The scale comparison turns a D-flow asymptotic into an N-flow asymptotic **off a log-density-zero set**. The remaining task is to control the exceptional set; this is a *pointwise* problem about extremizers, not a new upper-bound method.
+
+---
+
+## 3. The D-flow in detail
+
+### 3.1 Definitions and the sandwich
+
+Fix `k≥3`, `D≥1`. Let `f_{k,D}(n)` be the largest size of `A⊆[n]` with no nonconstant `k`-AP of common difference `≤D`. Subadditivity gives `β_k(D)=lim f_{k,D}(n)/n`. Put `L_D=(k−1)D+1`.
+- Every block of `L_D` integers contains at most `r_k(L_D)` points of a bounded-difference-free set, so `β_k(D) ≤ δ(L_D)`.
+- Repeating an unrestricted extremizer of length `t` with `D` zeros gives `β_k(D) ≥ δ(t)/(1+D/t)`; with `t=L_D`, `δ(L_D) ≤ (1+D/L_D)β_k(D)`.
+- Hence `1 ≤ δ(L_D)/β_k(D) ≤ 1+D/L_D < k/(k−1)`.
+The sandwich is exact at the endpoints; the ratio is the **scale-change cost**.
+
+### 3.2 The published table (Raff–Zeilberger, independently verified)
+
+| k | D=1..13 (k=3), 1..6 (k=4), 1..5 (k=5) |
+|---|---|
+| 3 | 2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19 |
+| 4 | 3/4, 2/3, 2/3, 3/5, 4/7, 4/7 |
+| 5 | 4/5, 4/5, 4/5, 4/5, 2/3 |
+
+The k=3 sequence is **not** a smooth function of D: a plateau at `2/3` (D=1,2), a drop to `1/2` (D=3), a plateau at `4/9` (D=4..8), then `2/5`, `4/11`, `1/3`, `56/177`, `6/19`. The plateau at `4/9` is forced by 54 of the 256 subsets of `{1..8}`; only 13 are inclusion-minimal sufficient families; the two four-step families are `{1,2,3,4}` and its dilate `{2,4,6,8}`. A single density value can represent many different constraint sets.
+
+### 3.3 The 56/177 example
+
+At `k=3, D=12`, `β=56/177≈0.316384`. The certificate graph has **96,847 states** and **140,840 allowed transitions**. The optimal periodic word has **177 positions**, 56 occupied. The first newly allowed progression has step 13; there are 10 step-13 starts; six occupied runs of length 3 and two of length 4; at least **8 deletions** repair the word to `48/177`. Reoptimising at cutoff 13 gives `6/19≈0.315789`; the difference is `2/3363≈0.000595`. A tiny change in value requires a change of periodic structure (177 → 19). The tight graph has a unique directed cycle up to rotation; the period-19 word first fails at step 19; the sandwich at D=19 is `8/27 ≤ α_{3,19} ≤ 875/2774 < 6/19`. The exact value at D=19 is open.
+
+### 3.4 What the D-flow says about #142
+
+- If `β_3(D)` decays like `exp(−c(log D)^{1/2})`, then the D-flow is Behrend-compatible (T1).
+- If `β_3(D)` decays like `exp(−c(log D)^{θ})` with θ<1/2, then the truth is denser than Behrend (T2/T3).
+- If `β_3(D)` has no smooth decay (plateaus, jumps, period reorganisations), then the N-limit may fail to exist (T4).
+- The finite-range model is a **laboratory**: it is exact, rational, and computable; it can distinguish the candidate truths at small D, even if the asymptotic D→∞ is hard.
+
+**Conjecture D1 (bounded-difference decay).** For every fixed k≥3, `log(1/β_k(D)) = (c_k+o(1))(log D)^{1/⌈log₂ k⌉}`. This is the D-flow analogue of O-C1. It is testable for D up to 20–30 with max-plus methods.
+**Conjecture D2 (slow variation).** `β_k(⌊cD⌋)/β_k(D) → 1` for every fixed c>0. If D1 and D2 hold, the scale comparison gives the N-flow asymptotic `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})` — i.e., O-C1. This is the cleanest route from the computable model to #142.
+
+---
+
+## 4. The N-flow: the frontier, corrected
+
+### 4.1 The sequence
+
+| Year | Bound | Method |
+|---|---|---|
+| 1953 | `O(N/log log N)` | Roth density increment |
+| 2011 | `O(N(log log N)^5/log N)` | Sanders |
+| 2020 | `O(N/(log N)^{1+c})` | Bloom–Sisask almost periodicity |
+| 2023 | `N exp(−c(log N)^{1/12})` | Kelley–Meka sifting |
+| 2023 | `N exp(−c(log N)^{1/9})` | Bloom–Sisask modification |
+| 2026 | `N exp(−c(log N/log log N)^{1/6})` | Raghavan |
+| 2026 | `N exp(−c(log N)^{1/6})` (claimed) | Kıral (AI-generated, unverified) |
+
+The exponent window for `G_3` is `[1/6, 1/2]`. The N-flow has improved the upper bound by a factor in the exponent of `log N` from `1/12` to `1/6` in three years; the lower bound has stayed at `1/2` for 80 years. The gap is the method-vs-truth gap.
+
+### 4.2 The OpenAI 2026 scope
+
+- Paper: `r_k(N) ≤ C_k N exp(−c_k(log N)^{ε_k})` for all k≥3, 198 pages, 2026-09-23.
+- Lean: `r_k(N) ≤ C N exp(−c(log log N)^{1+η})`.
+- The Lean proves a weaker bound; the paper's headline is paper-only; the teorth note says "not yet digested by a human reader, so the informal status remains open".
+- For #142: the paper narrows the k≥4 upper bound but does not give an asymptotic formula; the k=3 exponent is not improved by the paper (authors' claim); Raghavan is the k=3 frontier.
+
+### 4.3 The four-target discipline
+
+Every claimed "solution" must state which target it reaches. A proof of `T-exponent` with θ=1/6 is not a proof of #142. A proof of `T-relative` with `F=N exp(−c(log N)^{1/2})` would be. The literature often reports the exponent as if it were the formula; the atlas separates them.
+
+---
+
+## 5. The k-flow: the digital staircase
+
+### 5.1 O-C1
+
+For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with `c_k>0`.
+- k=3: exponent 1/2; `c_3 ≤ 2√(ln 2)·√(log₂(24/7)) ≈ 2.220` (the EHPS constant in natural logs).
+- k=4: exponent 1/2; k=5..8: 1/3; k=9..16: 1/4; a devil's staircase.
+- The exponent is the binary information content of k; the constant is a sphere-packing constant.
+- This is **our synthesis**, not a published theorem. The k=3 case is the folklore "common belief is 1/2" (Kalai 2024); the general staircase extrapolates the Rankin/O'Bryant/Hunter constructions.
+
+### 5.2 The constants
+
+| Construction | Base-2 constant C in `2^{−(C+o(1))√log₂ N}` | Natural-log c |
+|---|---|---|
+| Behrend 1946 | 2√2 ≈ 2.828 | 2.354 |
+| Elkin 2008 | 2√2 (improves log factor) | 2.354 |
+| EHPS 2024 | 2√(log₂(24/7)) ≈ 2.667 | 2.220 |
+| Lower bound on c_3 | — | ≥ ? |
+
+The constant is not known to be optimal. The EHPS torus building block has area approaching 7/24; the finite search is not the asymptotic. The "constant problem" is a separate, tractable research lane.
+
+### 5.3 The staircase tests
+
+- Compute the best known construction size for k=3..16; fit `−log(r/N)` vs `(log N)^{1/⌈log₂ k⌉}`; test data collapse.
+- If the collapse holds with a single `c_k` per step, O-C1 is supported.
+- If the exponent changes continuously with k, the staircase is false; the k-flow is not the right coordinate.
+
+---
+
+## 6. The local-maximum game
+
+### 6.1 The commitment experiment
+
+Split `[2m]` into adjacent halves. Player 1 chooses a maximum admissible subset `A` of the left half; Player 2 keeps `A` and adds as many points of the right half as possible. `T(A)` is the best total. The difference `r_k(2m) − max_A T(A)` measures the cost of committing to a local maximum.
+
+| k | m | r_k(m) | Optimal left halves | Best completed totals | r_k(2m) |
+|---|---:|---:|---:|---|---:|
+| 3 | 7 | 4 | 10 | 6 (5 moves), 7 (4), 8 (1) | 8 |
+| 3 | 12 | 6 | 25 | 8 (16), 9 (9) | 10 |
+| 3 | 14 | 8 | 1 | 9 (unique) | 11 |
+| 3 | 18 | 8 | 97 | 9 (3), 10 (17), 11 (28), 12 (44), 13 (4), 14 (1) | 14 |
+| 3 | 20 | 9 | 2 | 12 (both) | 15 |
+| 4 | 15 | 10 | 2 | 16 (both) | 18 |
+
+Nine of fifty exhaustive cases rule out **every** optimal left half as the start of a globally optimal solution. At `(k,m)=(3,12)`, the best union of **subsets of two local maxima** is 9 while `r_3(24)=10`; at `(5,8)`, 12 vs 13.
+
+### 6.2 The ternary obstruction
+
+Let `C_t` be the `t`-digit ternary integers using only digits 0 and 1 (leading zeros allowed). There is no carry in `a+c=2b` for `a,b,c∈C_t`; each digit equation forces all three digits equal, so `C_t` is 3-AP-free. For every `x∈[0,3^t−1]\C_t`, write `x=2b−a` digit by digit: for digits `0,1,2` take `(a_i,b_i)=(0,0),(1,1),(0,1)`. At least one digit is 2, so `a<b<x`; hence every missing point in the whole interval is the completion of a triple from `C_t`. At `t=3`, points 15..27 are blocked, and 28 is addable. The construction has `2^t` points on scale `3^t`, density `(2/3)^t = N^{log_3 2−1} = N^{−0.369}`, far too sparse to be extremal.
+
+### 6.3 The lesson
+
+The AP-free problem has **non-optimal substructure**: a globally optimal set need not contain a locally optimal half. Dynamic programming / recursive search must retain a boundary description of which cross-boundary progressions a candidate completes, not just the local optimum. This is a *structural* obstruction to a large class of algorithms and proof strategies. It also explains why the ternary construction is a local trap: it is saturated (every outside point completes a triple) but exponentially smaller than the maximum.
+
+---
+
+## 7. The entropy bridge
+
+### 7.1 The counting function
+
+Let `I_k(N)` be the number of `k`-AP-free subsets of `[N]`. Every subset of an extremizer is legal, so `log_2 I_k(N) ≥ r_k(N)`. Balogh–Liu–Sharifzadeh proved the reverse inequality up to a constant along infinitely many N. Morris–Ortega–Rué (July 2026) proved `log_2 I_k(N) = Θ_k(r_k(N))` for all N and k≥3, with ratio `1+o(1)` on an infinite sequence for k≥5. Pollard–Codex (Nov 2026) proved `log_2 I_k(N)/r_k(N) → 1` on a set of logarithmic density one.
+
+### 7.2 Why it matters
+
+- The counting function is an **alternative order parameter**. If `log I_k(N)` has a clean asymptotic, it may be easier than `r_k(N)`; the bridge transfers it back, at the cost of the all-N quantifier.
+- The bridge is a **statistical-mechanical** statement: the partition function at `z=1` vs the ground state. Finite-temperature estimates can lose up to `N log 2 / log z` when used to infer the maximum; the counting theorems control that loss.
+- The **Salem–Spencer numerical model** shows a counting function with two subsequential limits: `count(N)/N^α` is 1 at `N=3^j` and `2^{1−α}≈1.2915` at `N=2·3^j`, with `α=log_3 2`; no constant C gives `count(N) ~ C N^α`. This is a concrete "no asymptotic" phenomenon in an adjacent self-similar family. It supports T4 (the limit may fail) as a serious possibility.
+
+### 7.3 The quantifier gap
+
+`log I_k(N) = (1+o(1)) r_k(N)` at almost every log scale does not give an all-N formula; the exceptional lengths can be infinite. The Pollard–Codex log-density-one result and the Morris–Ortega–Rué all-N Θ result are different strengths. The #142 formula needs the all-N (or all-large-N) relative error.
+
+---
+
+## 8. The saturation dual and the hitting set
+
+### 8.1 Saturation
+
+A legal set `A` is **saturated** if adding any point outside `A` creates a `k`-AP. If `|A|=s`, every outside point is a completion of a pair inside; each pair has at most `k−1` completions, so `N−s ≤ (k−1)C(s,2)`, hence `s ≥ c√N`. The ternary `C_t` at `N=3^t` is saturated with `N^{log_3 2}` points, polynomially smaller than the maximum `N^{1−o(1)}`. A greedy algorithm that stops at saturation has a certificate of saturation, not optimality.
+
+### 8.2 Hitting set
+
+`τ_k(N) = N − r_k(N)` is the minimum number of deletions hitting every `k`-AP. An estimate `τ=(1+o(1))N` proves only the qualitative density theorem; the additive error in `τ` must be `o(r_k(N))` to recover a relative answer. The fractional relaxation `∑_{x∈P}x_x ≤ k−1`, `0≤x≤1`, has the constant feasible point `(k−1)/k`, so its optimum is linear while the integer optimum is sublinear. **The naive LP is useless**; strong upper certificates need constraints expressing interactions among different progressions (Lasserre/theta/higher hierarchies). This corrects the earlier "LP dual" lens: the integrality gap is not a small correction; it is the whole problem at the first level.
+
+---
+
+## 9. The no-go countermodel
+
+The elementary properties of `r_k` are:
+- monotonicity: `r_k(N) ≤ r_k(N+1) ≤ r_k(N)+1`;
+- subadditivity: `r_k(M+N) ≤ r_k(M)+r_k(N)`;
+- monotonicity in k: `r_k(N) ≤ r_{k+1}(N)`;
+- dyadic density decrease: `F(j)=log(2^j/r_k(2^j))` is non-decreasing;
+- the Behrend/Rankin upper bound `F(j) ≪ j^α`;
+- almost multiplicativity from the padded product.
+
+A sequence satisfying all of these can still have **sporadic losses**. The `RESEARCH_ROUTES.md` countermodel:
+```
+Φ(t) = a((1+t)^γ − 1) + b ∑_{i≥1} min(1, max(0, t − 2^i)),   0<γ<1, a,b>0, aγ+b<1,
+U(n) = ⌈ n e^{−Φ(log n)} ⌉.
+```
+`U` is monotone, subadditive, has increments ≤1, is almost multiplicative, and has the leading deficit `Φ(t)=a t^γ+O(log(2+t))`; yet at `n≈exp(2^i)` the new ramp lowers `U(2n)/(2U(n))` to `2^{−b}+o(1)`, while away from the ramps the ratio has subsequences tending to 1. The countermodel is not realized as an extremal AP function; it is a **test of the inference**. It shows that a proof relying only on the elementary properties cannot establish an asymptotic; it must use pointwise information about extremizers or their certificates.
+
+This is a first-class "illogical" finding: the problem's apparent elementary constraints are insufficient; the missing ingredient is **regularity of the extremal sequence across scales** (slow variation), not more inequalities.
+
+---
+
+## 10. The formal audit
+
+### 10.1 The vacuity proof
+
+`opus-dossier/lean/Opus142Vacuity.lean` copies the upstream definitions from `FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean` (commit b33be91) and proves:
+```lean
+theorem erdos_142_with_tautological_answer (k : ℕ) :
+    (fun N => (r k N : ℝ)) ~[atTop] (fun N => (r k N : ℝ)) := IsEquivalent.refl
+
+theorem erdos_142_exists_answer (k : ℕ) :
+    ∃ f : ℕ → ℝ, (fun N => (r k N : ℝ)) ~[atTop] f := ⟨_, IsEquivalent.refl⟩
+
+theorem erdos_142_isTheta_with_tautological_answer (k : ℕ) :
+    (fun N => (r k N : ℝ)) =Θ[atTop] (fun N => (r k N : ℝ)) := Asymptotics.isTheta_refl _ _
+```
+The literal upstream statement is a **template**: replacing the `sorry`-valued `answer` by `r k` makes it a one-line theorem. The mathematical content lives in the informal convention that the answer must be an explicit formula; Lean does not encode it.
+
+### 10.2 The bugs
+
+- `erdos_142 (k : ℕ)` lacks `3 ≤ k`; k=0,1,2 are degenerate (`maxCard 0 N = N`; `IsAPOfLengthFree s 0` always true).
+- `erdos_142.answer` is `sorry`; the theorem is satisfiable by `answer := r`.
+- `~[atTop]` needs `answer` eventually nonzero; not asserted.
+- `erdos_142.variants.isTheta` lacks `3 ≤ k`; `variants.lower` uses `1 < k` while the main theorem uses none.
+- The teorth `formal_status: unformalized` and `formalized: yes` are semantically distinct (proof vs statement) but visually contradictory; document the schema.
+
+### 10.3 The #3 status conflict
+
+The teorth database records #3 as `open (Lean)` with the note: "Linked as the formal proof of erdos_3 in formal-conjectures (#6898). Not yet digested by a human reader, so the informal status remains open." This is the epistemic regime: kernel-checked is not the same as human-digested. #142 should inherit the distinction: a formal proof of a weaker statement is not a solution.
+
+---
+
+## 11. The 20 zones, updated
+
+| # | Zone | New finding from this turn |
+|---|---|---|
+| 1 | Everything | The corrected frontier is 1/6, not 1/9; the D-flow is the missing scale. |
+| 2 | Anything | The entropy bridge, the saturation dual, the bounded-difference model, the countermodel. |
+| 3 | All | Three flows (N, D, k); their commutation is #142. |
+| 4 | Nothing | The countermodel; the Salem–Spencer two-limit model; the naive LP linearity. |
+| 5 | Opposite | Saturation; hitting set; `S_k` adjoint; `β_k(D)` dual. |
+| 6 | Distorted | Bounded differences; short APs; finite-range; period jumps. |
+| 7 | Weird | 56/177; 177-cycle; 96,847 states; period 19; ternary Cantor; half-extension game. |
+| 8 | Unknown | Slow variation; large-D β; exceptional cutoffs; Kıral claim; counting asymptotics. |
+| 9 | Bizarre | RG in three scales; entropy/stat-mech; the 177-cycle as a "crystal". |
+| 10 | Strange | The 2026 AI race: Raghavan, Kıral, Pollard–Codex, Morris–Ortega–Rué, OpenAI. |
+| 11 | Insane | No-limit; new mathematics; the problem retires; the AI solves it. |
+| 12 | Psycho | AI-generated manuscripts; verification crisis; formal/informal split. |
+| 13 | Creepy | Exact values; plateaus; ratios; hard pocket; tiny drops 2/3363. |
+| 14 | Unusual | Salem–Spencer two limits; function fields; finite groups. |
+| 15 | Uncanny Valley | Pre-asymptotic; Behrend normalized constant 2.45–10.97; small-N trap. |
+| 16 | Nonsense | "1/9 frontier" outdated; "shape pinned down" too strong; "AI solved #142" false. |
+| 17 | Illogical | Four targets; gauge; vacuity; countermodel; `3≤k` bug. |
+| 18 | Irrational | Constants; beliefs; 2009 poll; prize; prediction market. |
+| 19 | Unreasonable | 1/6 vs 1/2; method lock-in; 198 pages vs 1.1M lines; the cost of scale change. |
+| 20 | Meta | Three fixed points; corecursive dedupe; the finite-range lattice as a dedupe case study. |
+
+The full 80-lens index is in `ZONES.csv`; the 60 portals in `PORTALS.csv`; the 100+ findings in `FINDINGS.tsv`.
+
+---
+
+## 12. The findings register (summary)
+
+The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings of this turn:
+
+- **B26 [error]** The prior dossier's 1/9 frontier is outdated; Raghavan's 1/6 is the unconditional exponent.
+- **B27 [gap]** No explicit constant in Raghavan's theorem; the Kıral claim is unverified.
+- **B28 [conflict]** OpenAI paper's all-k claim vs Lean's weaker bound; the k=3 exponent is not improved by the paper.
+- **D01 [gap]** `β_k(D)` is computed only for D≤13 (k=3), D≤6 (k=4), D≤5 (k=5); the large-D decay is unknown.
+- **D02 [weird]** `β_3(12)=56/177`; the 177-cycle is unique; the period-19 reoptimisation; the 2/3363 drop.
+- **D03 [gap]** The exact value at D=19 is open (`8/27 ≤ α ≤ 875/2774`).
+- **D04 [insight]** The 54/202 lattice: 13 minimal sufficient families, 19 maximal insufficient; same density, different constraints.
+- **D05 [gap]** Slow variation of β or δ is open; it is the cleanest route to the asymptotic.
+- **L01 [weird]** 9/50 half-extension cases rule out every optimal left half; local maxima are not sufficient.
+- **L02 [weird]** The ternary Cantor `C_t` is saturated but exponentially smaller than the maximum; the classical construction is a local trap.
+- **L03 [insight]** The AP-free problem has non-optimal substructure; recursive search needs boundary descriptions.
+- **E01 [gap]** `log I_k(N) = Θ(r_k(N))` all-N is known; the sharp ratio is only log-density-one; the all-N asymptotic is open.
+- **E02 [weird]** The Salem–Spencer counting model has two subsequential limits (1 and 1.2915); no constant C.
+- **H01 [gap]** The naive LP relaxation is linear; strong upper certificates need interaction constraints.
+- **H02 [insight]** `τ=N−r`; the additive error in τ must be `o(r)`, not `o(N)`.
+- **N01 [no-go]** The elementary properties (monotone, subadditive, almost multiplicative, accurate deficit) do not force an asymptotic; the ramp countermodel.
+- **F01 [bug]** The Lean `erdos_142` lacks `3≤k`; `answer := r` makes it `IsEquivalent.refl` (formalised in `Opus142Vacuity.lean`).
+- **F02 [hole]** `~` needs `answer` eventually nonzero; not asserted.
+- **F03 [issue]** The teorth `formal_status` vs `formalized` schema is ambiguous; #3 is `open (Lean)` with a human-digestion caveat.
+- **M01 [myth]** "The shape is pinned down" is too strong; the window allows no exponent limit.
+- **M02 [myth]** "AI solved #142" is false; the OpenAI result is #3, paper-only, and weaker in Lean.
+
+---
+
+## 13. Programs and signposts
+
+| # | Program | First experiment | Success | Cost | VOI |
+|---|---|---|---|---|---|
+| P1 | D-flow decay | compute β_3(D) for D=14..20; fit log(1/β) vs (log D)^{1/2} | a clean exponent | M | H |
+| P2 | Slow variation | test β(⌊cD⌋)/β(D) on the computed table; search for persistent dips | c→1 or a counterexample | L | H |
+| P3 | Exceptional cutoffs | enumerate bad D at small scale; model the log-density-zero set | a proof or a construction | M | H |
+| P4 | Half-extension game | extend the exhaustive table to more k,m; classify obstructions | a structural theorem | M | M |
+| P5 | Entropy bridge | compute I_3(N) for N≤30; fit log I/r; test the ratio | all-N ratio or a gap | M | H |
+| P6 | Saturation dual | compute the smallest saturated set for N≤100; compare to r_k | a new lower/upper bound | L | M |
+| P7 | LP/hierarchy | Lasserre level 1–3 for N≤30; integrality gap | a new upper bound | M | M |
+| P8 | Countermodel | formalise the Φ/U construction; test which proof strategies it kills | a no-go theorem | L | M |
+| P9 | Raghavan/Kıral audit | statement fidelity; constant extraction; formalisation | verified frontier | M | H |
+| P10 | Formal fix | patch `3≤k`, nonzero, formula class; submit | accepted fix | L | H |
+| P11 | O-C1 staircase | constants k=3..16; data collapse | support/refute | M | H |
+| P12 | Constant search | optimize EHPS/digit systems | c<2.220 | M | M |
+| P13 | Belief market | 2009 poll replication; seats; Brier | calibration | L | M |
+| P14 | Dedupe | finite-range lattice + 100 findings | stable graph | M | H |
+| P15 | Source spine | 100 sources; dates; tiers | living survey | L | H |
+
+**Signposts.** A new upper bound with exponent >1/6; a construction with constant <2.220; a proof of slow variation; a persistent dip in β; an all-N entropy ratio; a no-limit theorem; a formal fix accepted; a verified Kıral claim; a new k=3 lower bound.
+
+---
+
+## 14. Self-model and corecursive dedupe
+
+### 14.1 Three fixed points
+
+1. **Truth:** the asymptotic formula.
+2. **Method:** the fixed point of the N-flow at 1/6 (or whatever the next bound is).
+3. **Collaboration:** the fixed point of the multi-model claim graph.
+
+The atlas maps the differences. The D-flow is the bridge between truth and method: it is computable, exact, and (conjecturally) slowly varying. The entropy bridge is the second bridge. The local-maxima game is the obstruction to naive recursion. The countermodel is the obstruction to naive inference.
+
+### 14.2 The finite-range lattice as a dedupe case study
+
+The 54/202 lattice is a **dedupe test**:
+- 54 subsets of `{1..8}` force density 4/9; 202 admit higher density.
+- 13 inclusion-minimal sufficient families; 19 inclusion-maximal insufficient families.
+- The two four-step sufficient families `{1,2,3,4}` and `{2,4,6,8}` are dilates; they have the same density but different constraint sets.
+- A dedupe that merges on the **number** 4/9 erases the difference; a dedupe that merges on the **witness + validity range** preserves it.
+- The rule: merge claims only after matching host group, length regime, forbidden steps, normalization, error guarantee, and witness/proof dependencies.
+This is the concrete implementation of the "keep all gaps" rule: same value, different constraints, different witnesses.
+
+### 14.3 The self-audit
+
+The coverage matrix (zones × sources) is the self-portrait. The empty cells are the unknown unknowns. The meta-claim "this atlas is complete relative to the source set" is itself a claim; its falsification is a missing zone/source. The current empty cells: large-D β; the exact D=19 value; the all-N entropy ratio; the Kıral verification; the Raghavan constant; the k≥4 1/6 transfer; the no-limit theorem.
+
+---
+
+## 15. Source spine (selected)
+
+- erdosproblems.com/142, /3, /140, /139; teorth `data/problems.yaml`; Formal Conjectures `142.lean`; OEIS A003002–A003005.
+- Raghavan, arXiv 2603.27045v3 (May 2026), Theorem 1.4: `exp(−c(log N/log log N)^{1/6})`.
+- Bloom–Sisask, arXiv 2309.02353: 1/9 (superseded for k=3).
+- Kelley–Meka, arXiv 2302.05537: 1/12.
+- Leng–Sah–Sawhney, arXiv 2402.17995: `(log log N)^{c_k}`.
+- Green–Tao 2017: k=4 `N/(log N)^c`.
+- EHPS, arXiv 2406.12290: constant 2√(log₂(24/7)).
+- Hunter, arXiv 2401.16106; O'Bryant, arXiv 0811.3057.
+- Raff–Zeilberger, arXiv 0907.2831; addendum 2024; `finite_range.py`; `constraint_cores.py`; the 56/177 witness.
+- Morris–Ortega–Rué, arXiv 2607.17746; Pollard–Codex, projectdiderot 4d2b4f71; Balogh–Liu–Sharifzadeh, arXiv 1605.03172.
+- Kıral, Zenodo 24643030 (2026-11-29, AI-generated, unverified).
+- OpenAI, Quasipolynomial Bounds (2026-09-23); Lean docs 159; erdosproblemaday/day/3.
+- Elsholtz–Ruzsa–Wurzinger, Acta Arith. 2025; J. M. Pollard 1974; Dahia arXiv 2610.18859; Korsky arXiv 2606.01780.
+- `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `FRONTIER.md`, `ERDOS_142.md`, `opus-dossier/lean/Opus142Vacuity.lean`, `opus-dossier/lab/lab_results.json`.
+
+---
+
+## 16. What would change our mind
+
+- A construction with constant < 2.220 → Behrend is not optimal; T1's constant drops.
+- A proof of `β_3(D)` decay with exponent < 1/2 → T1 is false; T2/T3.
+- A persistent dip in `β(2D)/β(D)` → slow variation fails; T4 gains.
+- An all-N entropy ratio → the counting bridge gives a new route.
+- A no-limit theorem → #142 is ill-posed in its current form; T5.
+- A formal proof of the 1/2 exponent → the truth is Behrend-optimal; the method's 1/6 is not the truth.
+- A verified Kıral claim → the 1/6 exponent is sharpened; the window tightens.
+- A new k=3 lower bound with constant < 2.220 → the k-flow constant moves.
+- A `3≤k` fix accepted in Formal Conjectures → the formal statement becomes meaningful.
+- A human-readable proof of the OpenAI paper → the k≥4 upper bound becomes trusted.
+
+---
+
+*The atlas is not the answer. It is the map of the answer's absence. The three flows are the terrain; the gaps are the ink.*

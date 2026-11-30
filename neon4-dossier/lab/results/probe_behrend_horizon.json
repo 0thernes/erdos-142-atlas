@@ -1,0 +1,360 @@
+{
+  "P3A_salem_spencer_audit": {
+    "alpha_log3_2": 0.6309297535714574,
+    "exact_liminf": 1.0,
+    "opus_E6_claimed_2_pow_1_minus_alpha": 1.2915202343301952,
+    "true_exact_limsup_2_pow_alpha": 1.548562652630243,
+    "relative_understatement_pct": 16.5988,
+    "exhaustive_peak_in_3^8_to_3^9": {
+      "n": 9842,
+      "formula": "(3^9+1)/2",
+      "ratio": 1.5485130162
+    },
+    "exact_witnesses": [
+      {
+        "j": 5,
+        "S(3^j) == 2^j": true,
+        "S(2*3^j) == 2^{j+1}": true,
+        "S((3^{j+1}+1)/2) == 2^{j+1}": true,
+        "ratio_at_3^j": 1.0,
+        "ratio_at_2*3^j_opus_claim": 1.2915202343,
+        "ratio_at_true_peak": 1.547223911
+      },
+      {
+        "j": 10,
+        "S(3^j) == 2^j": true,
+        "S(2*3^j) == 2^{j+1}": true,
+        "S((3^{j+1}+1)/2) == 2^{j+1}": true,
+        "ratio_at_3^j": 1.0,
+        "ratio_at_2*3^j_opus_claim": 1.2915202343,
+        "ratio_at_true_peak": 1.5485571373
+      },
+      {
+        "j": 20,
+        "S(3^j) == 2^j": true,
+        "S(2*3^j) == 2^{j+1}": true,
+        "S((3^{j+1}+1)/2) == 2^{j+1}": true,
+        "ratio_at_3^j": 1.0,
+        "ratio_at_2*3^j_opus_claim": 1.2915202343,
+        "ratio_at_true_peak": 1.5485626525
+      },
+      {
+        "j": 40,
+        "S(3^j) == 2^j": true,
+        "S(2*3^j) == 2^{j+1}": true,
+        "S((3^{j+1}+1)/2) == 2^{j+1}": true,
+        "ratio_at_3^j": 1.0,
+        "ratio_at_2*3^j_opus_claim": 1.2915202343,
+        "ratio_at_true_peak": 1.5485626526
+      }
+    ]
+  },
+  "P3B_behrend_horizon_exact": {
+    "pairs_computed_exact": 462,
+    "first_m3_beats_m2_in_behrend_envelope": {
+      "log10_N": 7,
+      "d": 10,
+      "m": 3,
+      "behrend_exact": 4560
+    },
+    "first_exact_behrend_beating_salem_spencer": {
+      "d": 11,
+      "m": 14,
+      "ambient_N": 5559060566555523,
+      "log10_N": 15.745,
+      "behrend_exact": 9194279765,
+      "salem_spencer_exact": 8589934592,
+      "beats_salem_spencer": true,
+      "ratio_to_salem_spencer": 1.070355,
+      "best_R_sq": 617
+    },
+    "top_5_earliest_winners": [
+      {
+        "d": 11,
+        "m": 14,
+        "ambient_N": 5559060566555523,
+        "log10_N": 15.745,
+        "behrend_exact": 9194279765,
+        "salem_spencer_exact": 8589934592,
+        "beats_salem_spencer": true,
+        "ratio_to_salem_spencer": 1.070355,
+        "best_R_sq": 617
+      },
+      {
+        "d": 11,
+        "m": 15,
+        "ambient_N": 12200509765705829,
+        "log10_N": 16.0864,
+        "behrend_exact": 17191579988,
+        "salem_spencer_exact": 17179869184,
+        "beats_salem_spencer": true,
+        "ratio_to_salem_spencer": 1.000682,
+        "best_R_sq": 725
+      },
+      {
+        "d": 10,
+        "m": 21,
+        "ambient_N": 13422659310152401,
+        "log10_N": 16.1278,
+        "behrend_exact": 17613748720,
+        "salem_spencer_exact": 17179869184,
+        "beats_salem_spencer": true,
+        "ratio_to_salem_spencer": 1.025255,
+        "best_R_sq": 1321
+      },
+      {
+        "d": 12,
+        "m": 12,
+        "ambient_N": 21914624432020321,
+        "log10_N": 16.3407,
+        "behrend_exact": 26672616564,
+        "salem_spencer_exact": 25769803776,
+        "beats_salem_spencer": true,
+        "ratio_to_salem_spencer": 1.035034,
+        "best_R_sq": 486
+      },
+      {
+        "d": 10,
+        "m": 23,
+        "ambient_N": 34050628916015625,
+        "log10_N": 16.5321,
+        "behrend_exact": 36292479272,
+        "salem_spencer_exact": 34359738368,
+        "beats_salem_spencer": true,
+        "ratio_to_salem_spencer": 1.05625,
+        "best_R_sq": 1585
+      }
+    ],
+    "first_pigeonhole_lb_beating_salem_spencer": {
+      "d": 11,
+      "m": 33,
+      "ambient_N": 87507831740087890625,
+      "log10_N": 19.942,
+      "pigeonhole_lb": 4486649490788,
+      "salem_spencer_exact": 4398046511104
+    },
+    "decade_envelope_10e3_to_10e20": [
+      {
+        "log10_N": 3,
+        "best_behrend_exact": 20,
+        "best_d": 6,
+        "best_m": 2,
+        "salem_spencer_exact_at_N": 105,
+        "behrend_over_salem_spencer": 0.190476
+      },
+      {
+        "log10_N": 4,
+        "best_behrend_exact": 70,
+        "best_d": 8,
+        "best_m": 2,
+        "salem_spencer_exact_at_N": 512,
+        "behrend_over_salem_spencer": 0.136719
+      },
+      {
+        "log10_N": 5,
+        "best_behrend_exact": 252,
+        "best_d": 10,
+        "best_m": 2,
+        "salem_spencer_exact_at_N": 2048,
+        "behrend_over_salem_spencer": 0.123047
+      },
+      {
+        "log10_N": 6,
+        "best_behrend_exact": 924,
+        "best_d": 12,
+        "best_m": 2,
+        "salem_spencer_exact_at_N": 8192,
+        "behrend_over_salem_spencer": 0.112793
+      },
+      {
+        "log10_N": 7,
+        "best_behrend_exact": 4560,
+        "best_d": 10,
+        "best_m": 3,
+        "salem_spencer_exact_at_N": 32768,
+        "behrend_over_salem_spencer": 0.13916
+      },
+      {
+        "log10_N": 8,
+        "best_behrend_exact": 12870,
+        "best_d": 11,
+        "best_m": 3,
+        "salem_spencer_exact_at_N": 131072,
+        "behrend_over_salem_spencer": 0.09819
+      },
+      {
+        "log10_N": 9,
+        "best_behrend_exact": 71680,
+        "best_d": 8,
+        "best_m": 7,
+        "salem_spencer_exact_at_N": 524288,
+        "behrend_over_salem_spencer": 0.136719
+      },
+      {
+        "log10_N": 10,
+        "best_behrend_exact": 311304,
+        "best_d": 8,
+        "best_m": 9,
+        "salem_spencer_exact_at_N": 2097152,
+        "behrend_over_salem_spencer": 0.148441
+      },
+      {
+        "log10_N": 11,
+        "best_behrend_exact": 2181114,
+        "best_d": 13,
+        "best_m": 4,
+        "salem_spencer_exact_at_N": 10485760,
+        "behrend_over_salem_spencer": 0.208007
+      },
+      {
+        "log10_N": 12,
+        "best_behrend_exact": 10319409,
+        "best_d": 9,
+        "best_m": 11,
+        "salem_spencer_exact_at_N": 50331648,
+        "behrend_over_salem_spencer": 0.205028
+      },
+      {
+        "log10_N": 13,
+        "best_behrend_exact": 63794918,
+        "best_d": 11,
+        "best_m": 8,
+        "salem_spencer_exact_at_N": 201326592,
+        "behrend_over_salem_spencer": 0.316873
+      },
+      {
+        "log10_N": 14,
+        "best_behrend_exact": 389209440,
+        "best_d": 10,
+        "best_m": 13,
+        "salem_spencer_exact_at_N": 977272832,
+        "behrend_over_salem_spencer": 0.398261
+      },
+      {
+        "log10_N": 15,
+        "best_behrend_exact": 2328905579,
+        "best_d": 11,
+        "best_m": 12,
+        "salem_spencer_exact_at_N": 4294967296,
+        "behrend_over_salem_spencer": 0.542241
+      },
+      {
+        "log10_N": 16,
+        "best_behrend_exact": 13213123066,
+        "best_d": 13,
+        "best_m": 9,
+        "salem_spencer_exact_at_N": 17179869184,
+        "behrend_over_salem_spencer": 0.769105
+      },
+      {
+        "log10_N": 17,
+        "best_behrend_exact": 86795786209,
+        "best_d": 11,
+        "best_m": 18,
+        "salem_spencer_exact_at_N": 68719476736,
+        "behrend_over_salem_spencer": 1.263045
+      },
+      {
+        "log10_N": 18,
+        "best_behrend_exact": 521708373109,
+        "best_d": 11,
+        "best_m": 22,
+        "salem_spencer_exact_at_N": 274877906944,
+        "behrend_over_salem_spencer": 1.897964
+      },
+      {
+        "log10_N": 19,
+        "best_behrend_exact": 3291254920459,
+        "best_d": 11,
+        "best_m": 27,
+        "salem_spencer_exact_at_N": 1099511627776,
+        "behrend_over_salem_spencer": 2.993379
+      },
+      {
+        "log10_N": 20,
+        "best_behrend_exact": 16998826324260,
+        "best_d": 12,
+        "best_m": 23,
+        "salem_spencer_exact_at_N": 4398046511104,
+        "behrend_over_salem_spencer": 3.865086
+      }
+    ]
+  },
+  "P3C_dimension_jump_damping": {
+    "theorem_note": "For f_d(L) = a*d + 2*L/d (Behrend: a=ln 2; EHPS: a=(1/2)*ln(24/7)), integer dimension crossover occurs at L_d = (1/2)*a*d*(d+1) with exact discrete-vs-continuous deficit excess a/(2d+1+2*sqrt(d^2+d)) ~ a/(4d) = O(1/sqrt(log N)) -> 0. Unlike Salem-Spencer (persistent factor 2^{log_3 2} ~ 1.5486), Behrend/EHPS dimension jumps CANNOT produce persistent O(1) log-periodic oscillation!",
+    "rows": [
+      {
+        "d_jump": "2->3",
+        "log10_N_behrend_crossover": 0.9,
+        "exact_deficit_ripple_behrend": 0.07002208,
+        "asymptotic_ln2_over_4d": 0.0866434,
+        "multiplicative_ripple_behrend": 1.07253187,
+        "log10_N_ehps_crossover": 0.8,
+        "multiplicative_ripple_ehps": 1.06421336
+      },
+      {
+        "d_jump": "5->6",
+        "log10_N_behrend_crossover": 4.52,
+        "exact_deficit_ripple_behrend": 0.03157206,
+        "asymptotic_ln2_over_4d": 0.03465736,
+        "multiplicative_ripple_behrend": 1.03207574,
+        "log10_N_ehps_crossover": 4.01,
+        "multiplicative_ripple_ehps": 1.02845879
+      },
+      {
+        "d_jump": "10->11",
+        "log10_N_behrend_crossover": 16.56,
+        "exact_deficit_ripple_behrend": 0.01651287,
+        "asymptotic_ln2_over_4d": 0.01732868,
+        "multiplicative_ripple_behrend": 1.01664996,
+        "log10_N_ehps_crossover": 14.72,
+        "multiplicative_ripple_ehps": 1.01478493
+      },
+      {
+        "d_jump": "20->21",
+        "log10_N_behrend_crossover": 63.22,
+        "exact_deficit_ripple_behrend": 0.00845427,
+        "asymptotic_ln2_over_4d": 0.00866434,
+        "multiplicative_ripple_behrend": 1.00849011,
+        "log10_N_ehps_crossover": 56.19,
+        "multiplicative_ripple_ehps": 1.00754249
+      },
+      {
+        "d_jump": "50->51",
+        "log10_N_behrend_crossover": 383.81,
+        "exact_deficit_ripple_behrend": 0.00343151,
+        "asymptotic_ln2_over_4d": 0.00346574,
+        "multiplicative_ripple_behrend": 1.0034374,
+        "log10_N_ehps_crossover": 341.13,
+        "multiplicative_ripple_ehps": 1.00305459
+      },
+      {
+        "d_jump": "100->101",
+        "log10_N_behrend_crossover": 1520.2,
+        "exact_deficit_ripple_behrend": 0.00172426,
+        "asymptotic_ln2_over_4d": 0.00173287,
+        "multiplicative_ripple_behrend": 1.00172574,
+        "log10_N_ehps_crossover": 1351.16,
+        "multiplicative_ripple_ehps": 1.0015337
+      },
+      {
+        "d_jump": "500->501",
+        "log10_N_behrend_crossover": 37704.01,
+        "exact_deficit_ripple_behrend": 0.00034623,
+        "asymptotic_ln2_over_4d": 0.00034657,
+        "multiplicative_ripple_behrend": 1.00034629,
+        "log10_N_ehps_crossover": 33511.46,
+        "multiplicative_ripple_ehps": 1.00030778
+      },
+      {
+        "d_jump": "1000->1001",
+        "log10_N_behrend_crossover": 150665.51,
+        "exact_deficit_ripple_behrend": 0.0001732,
+        "asymptotic_ln2_over_4d": 0.00017329,
+        "multiplicative_ripple_behrend": 1.00017322,
+        "log10_N_ehps_crossover": 133912.08,
+        "multiplicative_ripple_ehps": 1.00015395
+      }
+    ]
+  }
+}

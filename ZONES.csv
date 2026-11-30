@@ -1,0 +1,81 @@
+zone,lens,core_question,yield,status,key_findings
+Everything,bound zoo,What is the whole landscape?,H,mapped,corrected frontier 1/6; D-flow missing from prior dossier
+Everything,method zoo,What is the whole landscape?,H,mapped,corrected frontier 1/6; D-flow missing from prior dossier
+Everything,people/citation graph,What is the whole landscape?,H,mapped,corrected frontier 1/6; D-flow missing from prior dossier
+Everything,status/prize map,What is the whole landscape?,H,mapped,corrected frontier 1/6; D-flow missing from prior dossier
+Anything,cap sets,What adjacent result can be imported?,H,mapped,entropy bridge; saturation dual; bounded-difference model; countermodel
+Anything,sum-free/Sidon,What adjacent result can be imported?,H,mapped,entropy bridge; saturation dual; bounded-difference model; countermodel
+Anything,Ramsey/no-three-in-line,What adjacent result can be imported?,H,mapped,entropy bridge; saturation dual; bounded-difference model; countermodel
+Anything,Kakeya/Ruzsa,What adjacent result can be imported?,H,mapped,entropy bridge; saturation dual; bounded-difference model; countermodel
+All,uniformity in k,"What is true for all k, all N, all D?",H,mapped,"three flows N,D,k; commutation is #142"
+All,diagonal k~log N,"What is true for all k, all N, all D?",H,mapped,"three flows N,D,k; commutation is #142"
+All,universality,"What is true for all k, all N, all D?",H,mapped,"three flows N,D,k; commutation is #142"
+All,phase diagram,"What is true for all k, all N, all D?",H,mapped,"three flows N,D,k; commutation is #142"
+Nothing,non-convergence,"What if there is no formula, no limit, no construction?",H,mapped,countermodel; Salem-Spencer two limits; naive LP linearity
+Nothing,incomputability/independence,"What if there is no formula, no limit, no construction?",H,mapped,countermodel; Salem-Spencer two limits; naive LP linearity
+Nothing,no matching bound,"What if there is no formula, no limit, no construction?",H,mapped,countermodel; Salem-Spencer two limits; naive LP linearity
+Nothing,trivial cases,"What if there is no formula, no limit, no construction?",H,mapped,countermodel; Salem-Spencer two limits; naive LP linearity
+Opposite,covering number,What is the dual/complement/inverse?,H,mapped,saturation; hitting set; S_k adjoint; beta_k(D) dual
+Opposite,AP-rich complement,What is the dual/complement/inverse?,H,mapped,saturation; hitting set; S_k adjoint; beta_k(D) dual
+Opposite,minimal span,What is the dual/complement/inverse?,H,mapped,saturation; hitting set; S_k adjoint; beta_k(D) dual
+Opposite,negation/counterexample,What is the dual/complement/inverse?,H,mapped,saturation; hitting set; S_k adjoint; beta_k(D) dual
+Distorted,short APs,How does the answer change under variants?,H,mapped,bounded differences; short APs; period jumps
+Distorted,weighted/polynomial APs,How does the answer change under variants?,H,mapped,bounded differences; short APs; period jumps
+Distorted,cyclic/function-field/p-adic,How does the answer change under variants?,H,mapped,bounded differences; short APs; period jumps
+Distorted,growing k,How does the answer change under variants?,H,mapped,bounded differences; short APs; period jumps
+Weird,Behrend sphere,What strange objects exist?,H,mapped,"56/177; 177-cycle; 96,847 states; period 19; ternary Cantor"
+Weird,greedy/Stanley,What strange objects exist?,H,mapped,"56/177; 177-cycle; 96,847 states; period 19; ternary Cantor"
+Weird,Moser-de Bruijn/Cantor,What strange objects exist?,H,mapped,"56/177; 177-cycle; 96,847 states; period 19; ternary Cantor"
+Weird,plateaus/hard pocket,What strange objects exist?,H,mapped,"56/177; 177-cycle; 96,847 states; period 19; ternary Cantor"
+Unknown,dark literature,What nobody has checked?,H,mapped,slow variation; large-D beta; exceptional cutoffs; Kiral claim
+Unknown,unreplicated proofs,What nobody has checked?,H,mapped,slow variation; large-D beta; exceptional cutoffs; Kiral claim
+Unknown,missing constants,What nobody has checked?,H,mapped,slow variation; large-D beta; exceptional cutoffs; Kiral claim
+Unknown,untested asymptotics,What nobody has checked?,H,mapped,slow variation; large-D beta; exceptional cutoffs; Kiral claim
+Bizarre,RG,What far analogies transfer?,M,mapped,RG in three scales; entropy/stat-mech; 177-cycle as crystal
+Bizarre,spin glass,What far analogies transfer?,M,mapped,RG in three scales; entropy/stat-mech; 177-cycle as crystal
+Bizarre,coding/sphere,What far analogies transfer?,M,mapped,RG in three scales; entropy/stat-mech; 177-cycle as crystal
+Bizarre,music/biology/architecture,What far analogies transfer?,M,mapped,RG in three scales; entropy/stat-mech; 177-cycle as crystal
+Strange,timeline,"Who, when, why?",M,mapped,"2026 AI race: Raghavan, Kiral, Pollard-Codex, MOR, OpenAI"
+Strange,prize economy,"Who, when, why?",M,mapped,"2026 AI race: Raghavan, Kiral, Pollard-Codex, MOR, OpenAI"
+Strange,2009 poll,"Who, when, why?",M,mapped,"2026 AI race: Raghavan, Kiral, Pollard-Codex, MOR, OpenAI"
+Strange,AI disruption,"Who, when, why?",M,mapped,"2026 AI race: Raghavan, Kiral, Pollard-Codex, MOR, OpenAI"
+Insane,new mathematics,What are the wild cards?,M,mapped,no-limit; new mathematics; retirement; AI solves it
+Insane,no-formula,What are the wild cards?,M,mapped,no-limit; new mathematics; retirement; AI solves it
+Insane,AI proof,What are the wild cards?,M,mapped,no-limit; new mathematics; retirement; AI solves it
+Insane,retirement,What are the wild cards?,M,mapped,no-limit; new mathematics; retirement; AI solves it
+Psycho,OpenAI 2026,What is the AI-proof ecosystem doing?,H,mapped,AI-generated manuscripts; verification crisis; formal/informal split
+Psycho,Bloom hiatus/teorth freeze,What is the AI-proof ecosystem doing?,H,mapped,AI-generated manuscripts; verification crisis; formal/informal split
+Psycho,hostile seats,What is the AI-proof ecosystem doing?,H,mapped,AI-generated manuscripts; verification crisis; formal/informal split
+Psycho,trust crisis,What is the AI-proof ecosystem doing?,H,mapped,AI-generated manuscripts; verification crisis; formal/informal split
+Creepy,A003002-A003005,What do the exact values show?,H,mapped,exact values; plateaus; ratios; hard pocket; 2/3363 drop
+Creepy,records/plateaus,What do the exact values show?,H,mapped,exact values; plateaus; ratios; hard pocket; 2/3363 drop
+Creepy,hard pocket,What do the exact values show?,H,mapped,exact values; plateaus; ratios; hard pocket; 2/3363 drop
+Creepy,SAT phase transition,What do the exact values show?,H,mapped,exact values; plateaus; ratios; hard pocket; 2/3363 drop
+Unusual,function fields,What do other number systems say?,M,mapped,Salem-Spencer two limits; function fields; finite groups
+Unusual,p-adics/adeles,What do other number systems say?,M,mapped,Salem-Spencer two limits; function fields; finite groups
+Unusual,finite groups/matrix rings,What do other number systems say?,M,mapped,Salem-Spencer two limits; function fields; finite groups
+Unusual,non-Archimedean,What do other number systems say?,M,mapped,Salem-Spencer two limits; function fields; finite groups
+Uncanny Valley,pre-asymptotic,Where do data and truth diverge?,H,mapped,pre-asymptotic; Behrend constant 2.45-10.97; small-N trap
+Uncanny Valley,false fits,Where do data and truth diverge?,H,mapped,pre-asymptotic; Behrend constant 2.45-10.97; small-N trap
+Uncanny Valley,crossover,Where do data and truth diverge?,H,mapped,pre-asymptotic; Behrend constant 2.45-10.97; small-N trap
+Uncanny Valley,finite-size scaling,Where do data and truth diverge?,H,mapped,pre-asymptotic; Behrend constant 2.45-10.97; small-N trap
+Nonsense,myths,What are the common misreadings?,H,mapped,1/9 outdated; shape-pinned-down too strong; AI-solved myth
+Nonsense,false friends,What are the common misreadings?,H,mapped,1/9 outdated; shape-pinned-down too strong; AI-solved myth
+Nonsense,AI slop,What are the common misreadings?,H,mapped,1/9 outdated; shape-pinned-down too strong; AI-solved myth
+Nonsense,telephone game,What are the common misreadings?,H,mapped,1/9 outdated; shape-pinned-down too strong; AI-solved myth
+Illogical,formula class,What is the logical form?,H,mapped,four targets; gauge; vacuity; countermodel; 3<=k bug
+Illogical,quantifier/gauge,What is the logical form?,H,mapped,four targets; gauge; vacuity; countermodel; 3<=k bug
+Illogical,formalisation bugs,What is the logical form?,H,mapped,four targets; gauge; vacuity; countermodel; 3<=k bug
+Illogical,independence,What is the logical form?,H,mapped,four targets; gauge; vacuity; countermodel; 3<=k bug
+Irrational,constant zoo,What are the constants and beliefs?,M,mapped,constants; beliefs; 2009 poll; prize; prediction market
+Irrational,priors,What are the constants and beliefs?,M,mapped,constants; beliefs; 2009 poll; prize; prediction market
+Irrational,prize inflation,What are the constants and beliefs?,M,mapped,constants; beliefs; 2009 poll; prize; prediction market
+Irrational,prediction market,What are the constants and beliefs?,M,mapped,constants; beliefs; 2009 poll; prize; prediction market
+Unreasonable,method lock-in,Why is it so effective/so hard?,M,mapped,1/6 vs 1/2; method lock-in; 198 pages vs 1.1M lines
+Unreasonable,prize mismatch,Why is it so effective/so hard?,M,mapped,1/6 vs 1/2; method lock-in; 198 pages vs 1.1M lines
+Unreasonable,198 pages vs 1.1M lines,Why is it so effective/so hard?,M,mapped,1/6 vs 1/2; method lock-in; 198 pages vs 1.1M lines
+Unreasonable,hope,Why is it so effective/so hard?,M,mapped,1/6 vs 1/2; method lock-in; 198 pages vs 1.1M lines
+Meta,claim graph,How does the atlas know itself?,H,mapped,three fixed points; dedupe; finite-range lattice as dedupe case
+Meta,corecursive dedupe,How does the atlas know itself?,H,mapped,three fixed points; dedupe; finite-range lattice as dedupe case
+Meta,seats/merge,How does the atlas know itself?,H,mapped,three fixed points; dedupe; finite-range lattice as dedupe case
+Meta,VOI/self-audit,How does the atlas know itself?,H,mapped,three fixed points; dedupe; finite-range lattice as dedupe case

@@ -1,0 +1,8 @@
+z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\opus-dossier\lean\TamperMustFail.lean:12:2: error: Type mismatch
+  IsEquivalent.refl
+has type
+  ?m.16 ~[?m.17] ?m.16
+but is expected to have type
+  (fun N => ↑N) ~[atTop] fun N => 2 * ↑N
+
+exit=1 (EXPECTED NON-ZERO)

@@ -1,0 +1,87 @@
+# Index — Erdős #142 Atlas
+
+A map of every canonical file, its status, and its role. Prior work is listed separately; it is evidence, not canonical.
+
+## Front door
+
+| File | Status | Role |
+|---|---|---|
+| `README.md` | v0.1.0 | one-line purpose, corrected frontier, quickstart, map |
+| `AGENTS.md` | v0.1.0 | canonical agent entry point; identity; rules; traps |
+| `ATLAS.md` | v0.1.0 | master synthesis (the long read) |
+| `INDEX.md` | v0.1.0 | this file |
+| `VERSION` | 0.1.0 | single version source |
+| `CHANGELOG.md` | v0.1.0 | history |
+| `HARDENING_LOG.md` | v0.1.0 | verification runs, issues |
+| `LICENSE` | MIT | code license; docs CC-BY-4.0; OEIS data CC-BY-NC |
+| `CITATION.cff` | v0.1.0 | citation metadata |
+| `SECURITY.md` | v0.1.0 | private reporting |
+| `CONTRIBUTING.md` | v0.1.0 | direct-to-main workflow |
+| `CODE_OF_CONDUCT.md` | v0.1.0 | Contributor Covenant |
+| `SUPPORT.md` | v0.1.0 | where to ask |
+| `ROADMAP.md` | v0.1.0 | now/next/later |
+
+## Research registers
+
+| File | Rows | Role |
+|---|---:|---|
+| `FINDINGS.tsv` | 154 | findings, ten classes, evidence, next, status, label |
+| `BOUND_ZOO.csv` | 42 | bounds, 1953–2026, corrected |
+| `ZONES.csv` | 80 | 20 zones × 4 lenses |
+| `PORTALS.csv` | 60 | adjacent domains, distance, risk |
+| `HYPOTHESES.md` | — | T1–T5, O-C1, D1/D2, E1, S1, N1/N2 |
+| `PROGRAMS.md` | 15 | programs, first experiments, VOI |
+| `FORMALIZATION.md` | — | Lean audit, vacuity, bugs, #3 |
+| `MYTHS.md` | 20 | misreadings |
+| `SOURCES.md` | 40 | source spine, tiers, dates |
+| `DEDUPE.md` | — | corecursive dedupe spec + 54/202 case |
+| `SELF_MODEL.md` | — | three fixed points, self-audit |
+
+## Lab
+
+| File | Role |
+|---|---|
+| `lab/analysis.py` | exact values, defect, D-flow, dedupe; writes `lab/out/` |
+| `lab/out/results.json` | full results (exact, defect, dyadic, ratios, β, fits, dedupe) |
+| `lab/out/beta3.csv` | β_3(D), D=1..13 |
+| `lab/out/summary.md` | human-readable summary |
+| `lab/tests/test_lab.py` | 12 output-based regression tests |
+| `scripts/gen_tables.py` | regenerates the four tables |
+
+## Seats
+
+| File | Role |
+|---|---|
+| `seats/astra.md` | Astra 6.2 charter: formalisation/logic |
+| `seats/fable.md` | Fable 5.2/Opus 5.5 charter: proof/analysis/literature |
+| `seats/neon.md` | Neon 4 charter: computation/data/verification |
+| `seats/glm.md` | GLM 5.3 Abliterated Max charter: synthesis/adversarial |
+| `seats/MERGE_PROTOCOL.md` | claim graph merge, conflicts, credit |
+
+## Docs
+
+| File | Role |
+|---|---|
+| `docs/architecture.md` | repo layout, data flow, provenance |
+| `docs/methods.md` | method zoo, what each method can/cannot do |
+| `docs/glossary.md` | notation and terms |
+
+## Prior work (evidence; do not overwrite)
+
+| Path | What it is |
+|---|---|
+| `ERDOS_142.md` | prior long-form report (Raff–Zeilberger, local maxima, finite-range) |
+| `FRONTIER.md` | prior frontier note (Raghavan 1/6, counting, sumsets) |
+| `SCALE_COMPARISON.md` | bounded-difference vs unrestricted: the window theorem |
+| `RESEARCH_ROUTES.md` | 6 route families and the countermodel |
+| `half_extension.py`, `verify_halves.py`, `half_extension.json`, `half-extension.png` | local-maxima experiment |
+| `erdos142-codex-computation/` | finite-range certificates, 54/202 lattice, 56/177 |
+| `opus-dossier/` | Opus lab, Lean vacuity proof, source captures |
+| `REPORT FROM ABLITERATED GLM 5.3.txt` | prior GLM atlas sweep |
+| `Erdos-142-research.pdf`, `build_report.py`, `plot_halves.py` | prior PDF and figure |
+
+## Status legend
+
+- `v0.1.0` — first canonical version.
+- `verified` / `proof-checked` / `computer-assisted` — see `AGENTS.md`.
+- `open` — the finding is not resolved; it stays in `FINDINGS.tsv`.

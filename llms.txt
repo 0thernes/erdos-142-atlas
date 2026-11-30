@@ -1,0 +1,35 @@
+# Erdős #142 — The Joint Fixed Point
+
+> A working atlas of Erdős #142: the asymptotic formula for r_k(N), the largest k-AP-free subset of [N]. Corrects the 2026 frontier to Raghavan's 1/6 exponent, adds the bounded-difference scale, and records 154 findings across ten classes.
+
+## Canonical
+
+- [README](README.md): front door, corrected frontier, quickstart, map
+- [AGENTS](AGENTS.md): agent entry point, rules, claim schema, seats
+- [ATLAS](ATLAS.md): master synthesis; three flows; D-flow; local maxima; entropy; countermodel; formal audit
+- [FINDINGS](FINDINGS.tsv): 154 findings, ten classes
+- [BOUND_ZOO](BOUND_ZOO.csv): 42 bounds, 1953–2026
+- [ZONES](ZONES.csv): 80 lenses
+- [PORTALS](PORTALS.csv): 60 adjacent domains
+- [HYPOTHESES](HYPOTHESES.md): T1–T5, O-C1, D1/D2, E1, S1, N1/N2
+- [PROGRAMS](PROGRAMS.md): 15 programs, first experiments, VOI
+- [FORMALIZATION](FORMALIZATION.md): Lean vacuity, 3≤k bug, #3 status
+- [MYTHS](MYTHS.md): 20 misreadings
+- [SOURCES](SOURCES.md): source spine, tiers, dates
+- [DEDUPE](DEDUPE.md): corecursive dedupe, 54/202 case
+- [SELF_MODEL](SELF_MODEL.md): three fixed points, self-audit
+
+## Lab
+
+- [lab/analysis.py](lab/analysis.py): exact values, defect, D-flow, dedupe
+- [lab/out/summary.md](lab/out/summary.md): human-readable results
+- [lab/tests/test_lab.py](lab/tests/test_lab.py): 12 regression tests
+
+## Prior work
+
+- [ERDOS_142.md](ERDOS_142.md): prior long-form report
+- [FRONTIER.md](FRONTIER.md): frontier note
+- [SCALE_COMPARISON.md](SCALE_COMPARISON.md): bounded-difference window theorem
+- [RESEARCH_ROUTES.md](RESEARCH_ROUTES.md): routes and countermodel
+- [erdos142-codex-computation/](erdos142-codex-computation/): finite-range certificates
+- [opus-dossier/](opus-dossier/): Opus lab and Lean vacuity proof

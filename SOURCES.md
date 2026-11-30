@@ -1,0 +1,63 @@
+# Sources — Erdős #142
+
+The source spine. Tiers: **P** primary (the actor's own record / the paper / the data), **S** reputable secondary (edited/expert), **W** weak (self-published, aggregator, AI-generated, unreviewed). Dates are fetch/publication dates; all fetched 2026-11-29 unless noted.
+
+| ID | Source | Date | Tier | URL | Supports |
+|---|---|---|---|---|---|
+| S01 | Erdős Problems #142 (T. F. Bloom) | 2026-11-29 | P | https://www.erdosproblems.com/142 | statement, prize, open, comment, "unattackable" |
+| S02 | Erdős Problems #3 | 2026-11-29 | P | https://www.erdosproblems.com/3 | reciprocal sum, OpenAI link, #3 status |
+| S03 | Erdős Problems #140 | 2026-11-29 | P | https://www.erdosproblems.com/140 | KM `N/(log N)^C` |
+| S04 | Erdős Problems #139 | 2026-11-29 | P | https://www.erdosproblems.com/139 | Szemerédi `o(N)` |
+| S05 | teorth/erdosproblems `data/problems.yaml` | 2026-11-29 | P | https://github.com/teorth/erdosproblems | statuses; #3 open/Lean note; #142 open; formalized flags |
+| S06 | Formal Conjectures `142.lean` | 2026-11-29 | P | https://github.com/google-deepmind/formal-conjectures | statement; `answer := sorry`; `3≤k` missing |
+| S07 | OEIS A003002 b-file | 2026-11-29 | P | https://oeis.org/A003002 | r_3 exact values to 211 |
+| S08 | OEIS A003003–A003005 b-files | 2026-11-29 | P | https://oeis.org/A003003 | r_4, r_5, r_6 exact values |
+| S09 | Raghavan, arXiv 2603.27045v3 | 2026-05 | P | https://arxiv.org/html/2603.27045v3 | `exp(−c(log N/log log N)^{1/6})`, Thm 1.4 |
+| S10 | Bloom–Sisask, arXiv 2309.02353 | 2023-09 | P | https://arxiv.org/abs/2309.02353 | 1/9 exponent (superseded for k=3) |
+| S11 | Kelley–Meka, arXiv 2302.05537 | 2023-02 | P | https://arxiv.org/abs/2302.05537 | 1/12 exponent |
+| S12 | Bloom–Sisask, arXiv 2007.03528 | 2020-07 | P | https://arxiv.org/abs/2007.03528 | `1+c` log barrier |
+| S13 | Leng–Sah–Sawhney, arXiv 2402.17995 | 2024-02 | P | https://arxiv.org/abs/2402.17995 | `(log log N)^{c_k}` |
+| S14 | Green–Tao 2017 | 2017 | P | https://doi.org/10.1112/S0025579317000316 | k=4 `N/(log N)^c` |
+| S15 | Elsholtz–Hunter–Proske–Sauermann, arXiv 2406.12290 | 2024-06 | P | https://arxiv.org/html/2406.12290v1 | 2.667 constant; 7/24 blocks |
+| S16 | Hunter, arXiv 2401.16106 | 2024-01 | P | https://arxiv.org/abs/2401.16106 | new lower bounds |
+| S17 | O'Bryant, arXiv 0811.3057 | 2008/2011 | P | https://arxiv.org/abs/0811.3057 | quantitative Rankin construction |
+| S18 | Raff–Zeilberger, arXiv 0907.2831 | 2009/2010 | P | https://arxiv.org/abs/0907.2831 | bounded-difference densities |
+| S19 | Raff–Zeilberger addendum | 2024 | P | https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html | cyclic words; D=12 gap |
+| S20 | `erdos142-codex-computation/` | 2026-11-29 | P | local | 24 certificates; 54/202 lattice; 56/177; period 19 |
+| S21 | OpenAI, "Quasipolynomial Bounds for Arithmetic Progressions" | 2026-09-23 | P | https://github.com/openai/math | Theorem 1.1; 198 pp; family 159 |
+| S22 | OpenAI Lean docs 159 / Model.lean | 2026-10 | P | https://github.com/openai/math | weaker `(log log N)^{1+η}` bound |
+| S23 | erdosproblemaday.com/day/3 | 2026-10-12 | S | https://erdosproblemaday.com/day/3-openai-reciprocal-sum-conjecture-refereed | audit; seven hostile seats; Lean replay |
+| S24 | OpenAI Math Digest, catalog 159 | 2026 | S | https://masataka123.github.io/OpenAI-Math-Digest | proof route; theorem 2.1 |
+| S25 | Morris–Ortega–Rué, arXiv 2607.17746 | 2026-07 | P | https://arxiv.org/abs/2607.17746 | `log I_k = Θ(r_k)`; sharp on infinite sequence |
+| S26 | Pollard + OpenAI Codex, projectdiderot | 2026-11-27 | S | https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d | `log I/r → 1` on log-density-one set |
+| S27 | Balogh–Liu–Sharifzadeh, arXiv 1605.03172 | 2016 | P | https://arxiv.org/abs/1605.03172 | counting upper bound |
+| S28 | Kıral, Zenodo 24643030 | 2026-11-29 | W | https://doi.org/10.5281/zenodo.24643030 | claimed removal of log log loss; AI-generated; unverified |
+| S29 | Elsholtz–Ruzsa–Wurzinger, Acta Arith. | 2025 | P | https://doi.org/10.4064/aa250115-14-7 | sumset expansion under AP avoidance |
+| S30 | J. M. Pollard 1974 | 1974 | P | https://doi.org/10.1112/jlms/s2-8.3.460 | popular sums |
+| S31 | Dahia, arXiv 2610.18859 | 2026 | P | https://arxiv.org/abs/2610.18859 | random differences |
+| S32 | Korsky, arXiv 2606.01780 | 2026 | P | https://arxiv.org/abs/2606.01780 | hitting number for growing k |
+| S33 | Kalai, "Pushing Behrend Around II" | 2024-07-22 | S | https://gilkalai.wordpress.com/2024/07/22/pushing-behrend-around-ii | 2.667; "common belief 1/2" |
+| S34 | Kalai, "Open Discussion and Polls" | 2009-03-25 | S | https://gilkalai.wordpress.com/2009/03/25/an-open-discussion-and-polls-around-roths-theorem | 7/17, 8/17, 3/17 |
+| S35 | Bloom, "Changes to the Erdős Problems Web Site" | 2026-10-06 | P | https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site | hiatus; proof claims by email |
+| S36 | Tao, "Palomar" | 2026-08-18 | P | https://terrytao.wordpress.com/2026/08/18/palomar-a-registry-of-lean-verified-mathematics | registry; not peer review |
+| S37 | `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `ERDOS_142.md` | 2026-11-29 | P (local) | local | prior derivation; corrections |
+| S38 | `opus-dossier/lean/Opus142Vacuity.lean` | 2026-11-29 | P (local) | local | vacuity proof; `3≤k` |
+| S39 | `opus-dossier/lab/lab_results.json` | 2026-11-29 | P (local) | local | E1–E10 computations |
+| S40 | `REPORT FROM ABLITERATED GLM 5.3.txt` | 2026-11-29 | P (local) | local | prior atlas sweep |
+
+---
+
+## Source-tier discipline
+
+- **P** sources can support a `verified` or `proof-checked` label only if the claim is read in the source and, where relevant, recomputed.
+- **S** sources support `reported`; a hostile review can upgrade to `verified`.
+- **W** sources support `unverified`; the Kıral claim is the canonical example.
+- A claim that depends on a **P** source but is not recomputed is `reported`, not `verified`.
+- The atlas's own derivations (the three flows, the defect window, D1/D2) are `derived`, not `verified`.
+- The AI-generated sources are labelled: S21/S22 (OpenAI), S26 (Pollard–Codex), S28 (Kıral), and the local AI work.
+
+---
+
+## The 2026 velocity warning
+
+The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (Sep/Oct), Pollard–Codex (Nov 27), Kıral (Nov 29). Any bound zoo older than a month may be stale. The `SOURCES.md` date is the fetch date; update it, do not trust it.

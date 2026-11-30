@@ -1,0 +1,68 @@
+ERDŐS #142 — e2e results (2026-11-29)
+=====================================
+
+Environment
+-----------
+Python: C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe (3.12)
+OS: Windows (win32), PowerShell
+Repo: Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142
+
+1. Prior half-extension verification
+------------------------------------
+Command: python -B verify_halves.py
+Output:  Verified all 50 interval optima, extension histograms, and witnesses.
+Status:  PASS
+
+2. Prior finite-range certificates
+----------------------------------
+Command: cd erdos142-codex-computation && python -B finite_range.py verify
+Output:  Verified all 24 certificates.
+Status:  PASS
+
+3. Prior constraint lattice
+---------------------------
+Command: cd erdos142-codex-computation && python -B constraint_cores.py verify
+Output:  Verified 54 target-density families and 202 higher-density families.
+         Minimal sufficient families: 13
+         Maximal insufficient families: 19
+Status:  PASS
+
+4. Canonical tables
+-------------------
+Command: python scripts/gen_tables.py
+Output:  BOUND_ZOO.csv: 42 rows
+         ZONES.csv: 80 rows
+         PORTALS.csv: 60 rows
+         FINDINGS.tsv: 154 rows
+Status:  PASS
+
+5. Canonical lab
+----------------
+Command: python lab/analysis.py
+Output:
+  exact: k=3 last N=211 r=43; k=4 last N=142 r=58; k=5 last N=115 r=67; k=6 last N=147 r=95
+  plateau k=3: 174..193 value 40 (20 terms)
+  dyadic identity: J=1..7 holds
+  beta_3(D), D=1..13:
+    2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19
+  fits log(1/beta) vs (log D)^p:
+    logD:      slope 0.3396, R^2 0.8742
+    sqrt_logD: slope 0.8444, R^2 0.8674
+    logD_1_3:  slope 1.3496, R^2 0.8629
+    logD_1_6:  slope 2.8618, R^2 0.8572
+  dedupe: 13 minimal sufficient, 19 maximal insufficient
+Status:  PASS
+
+6. Regression tests
+-------------------
+Command: python -m unittest discover -s lab/tests -v
+Output:  Ran 12 tests in 0.001s — OK
+Status:  PASS
+
+7. Known limits
+---------------
+- beta_3(D) only D<=13; D=13 takes ~31 s CPU.
+- The D-flow fit at D<=13 cannot discriminate the exponent (all R^2 ~0.86).
+- Kıral 2026 is unverified.
+- The Lean patch is proposed, not accepted upstream.
+- The 44-set at N=212 is not excluded.

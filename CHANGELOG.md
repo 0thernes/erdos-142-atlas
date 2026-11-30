@@ -1,0 +1,49 @@
+# Changelog
+
+All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioning: SemVer.
+
+## [0.1.0] — 2026-11-29
+
+### Added
+- `ATLAS.md` — the joint-fixed-point synthesis: defect exponent, three renormalisation flows (N, D, k), the bounded-difference bridge, the local-maximum game, the entropy bridge, the saturation dual, the countermodel, the formal audit, 15 programs.
+- `FINDINGS.tsv` — 154 findings across all ten classes, with evidence, next action, status, label.
+- `BOUND_ZOO.csv` — 42 bounds, corrected to the Raghavan 1/6 frontier.
+- `ZONES.csv` — 80 lenses (20 zones × 4).
+- `PORTALS.csv` — 60 adjacent domains with distance, type, risk, first experiment.
+- `HYPOTHESES.md` — T1–T5, O-C1, D1/D2, E1, S1, N1/N2.
+- `PROGRAMS.md` — 15 programs with first experiments and VOI.
+- `FORMALIZATION.md` — Lean vacuity proof, `3≤k` bug, `answer` hole, #3 status conflict.
+- `MYTHS.md` — 20 misreadings, including the stale 1/9 frontier.
+- `SOURCES.md` — source spine, 40 sources, tiers and dates.
+- `DEDUPE.md` — corecursive dedupe spec and the 54/202 lattice case study.
+- `SELF_MODEL.md` — three fixed points, strange loop, coverage matrix, empty cells.
+- `lab/analysis.py` — exact values, defect, D-flow, dedupe; outputs in `lab/out/`.
+- `lab/tests/test_lab.py` — 12 regression tests, all passing.
+- `scripts/gen_tables.py` — regenerates the four tables.
+- `seats/` — charters for Astra, Fable, Neon, GLM; merge protocol.
+- `docs/` — architecture, methods, glossary.
+- `justfile`, CI, license, citation, contribution files.
+
+### Changed
+- Corrected the three-term frontier from 1/9 (Bloom–Sisask 2023) to 1/6 (Raghavan 2026); the 1/9 remains as a dated snapshot.
+- Corrected the "shape pinned down" phrase: the window `[1/6,1/2]` allows no exponent limit.
+- Corrected the prior dossier's arXiv identifier for the Bloom–Sisask 1/9 improvement.
+- Added the difference-cutoff scale `D`, missing from the prior dossier.
+
+### Verified
+- `verify_halves.py`: 50 interval optima, extension histograms, witnesses.
+- `finite_range.py verify`: 24 certificates.
+- `constraint_cores.py verify`: 54 target-density families, 202 higher-density families; 13 minimal sufficient, 19 maximal insufficient.
+- `lab/analysis.py`: exact values, dyadic identity, D-flow table, dedupe case.
+- `lab/tests`: 12/12 pass.
+
+### Known issues
+- `β_3(D)` computed only to D=13; D=14+ open.
+- The D-flow fit at D≤13 cannot discriminate the exponent (all R² ≈ 0.86).
+- Kıral 2026 is unverified.
+- The formula-class fix is proposed, not accepted upstream.
+- The 44-set at N=212 is not excluded.
+
+## [Unreleased]
+
+- D=14..20 β table; slow-variation test; entropy ratio for N≤30; Lean patch submission; seat merge pilot.

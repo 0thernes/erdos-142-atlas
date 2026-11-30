@@ -1,0 +1,203 @@
+Counting progression-free subsets at almost every logarithmic scale
+Jordan Pollard and OpenAI Codex
+November 27, 2026
+Contributions. Jordan Pollard initiated and directed the project. OpenAI Codex and collaborating AI agents
+developed the proof and wrote the manuscript. For a fixed integer k ≥ 3, let rk(n) be the maximum size of a
+subset of [n] = {1, . . . , n} containing no nonconstant k-term arithmetic progression. Let Ik(n) be the number of
+all such subsets, including the empty set. Every subset of one maximum set is progression-free, so Ik(n) ≥ 2rk (n).
+The question is whether this explains the leading exponent of the count.
+Theorem 1. Write α = 1/⌈log2 k⌉. As X → ∞,
+0 ≤ 1 log X X n≤X 1 n  log2 Ik(n) rk(n) − 1  ≪k log log X (log X)1−α .
+For each fixed k, there is a set of integers Gk of logarithmic density one along which log2 Ik(n) = (1 + o(1))rk(n).
+In particular, this holds for k = 3 and k = 4, in both cases with mean excess O(log log X/√log X).
+Morris, Ortega and Ru´e established the sharp exponent along an infinite sequence for k ≥ 5 and an upper bound
+2Ok (rk (n)) at all lengths for k ≥ 3. Their Question 7.1 asks about k = 3, 4 and separately about all lengths.
+Theorem 1 gives an affirmative answer to the first clause for arithmetic progressions. The all-length counting
+question and the extremal asymptotic in Erd˝os Problem #142 both remain open. The proof has received internal
+AI checks and is available for independent mathematical review. No priority or formal-verification claim is made.
+Morris, Ortega and Ru´e, §§ 1 and 7 · Erd˝os Problem #142
+Two inputs from the literature
+Write r = rk(n) and ρ(m) = rk(m)/m. All unmarked logarithms are natural. Constants may depend on k. The
+Behrend–Rankin lower bound gives a constant Ck with
+rk(m) ≥ m exp{−Ck(log(em))α} (m ≥ 1).
+The AP hypergraph on a set V ⊆ [n] has vertex set V and one edge for each k-term progression in V . Its
+independent sets are precisely the progression-free subsets. Morris, Ortega and Ru´e, equation (2)
+A cover of a hypergraph is a family D such that every hypergraph edge contains some member of D. Theorem A
+of Campos and Samotij, applied to this k-uniform hypergraph on V and 0 < q ≤ 1/(8k2), gives a family of sets
+B ⊆ V with three properties.
+• Every independent set in V lies entirely in some B.
+• Each B is determined by a fingerprint, a subset of V of size at most 8k2q|V |. Thus for small q the logarithm
+of the number of choices is Ok(|V |q log(e/q)). This follows from the binomial sum and includes the case
+where only the empty fingerprint is possible.
+• For each B, the AP hypergraph on B has a cover D of sets of size at least two with P S∈D q|S| ≤ q|B|.
+Discarding any members of size greater than k preserves the cover. We call the remaining cover a cheap
+cover at parameter q.
+The fingerprint bound uses |V |. The weight bound uses |B|. Both features matter when applying the theorem a
+second time inside a smaller set. Campos and Samotij, Theorem A
+1
+1. Stop the first stage early
+For a sufficiently large scale L, the AP-free sets in [n] have a covering family V with
+|V | ≤ 2Lr (V ∈ V), log2 |V| ≪k r/L. (1)
+Here a covering family of sets means every AP-free set lies in a member. The members can contain progressions.
+One route to (1) is the proof of Theorem 5.4 of Morris, Ortega and Ru´e. It starts at size n and halves the scale
+λ at each step. At scale λ its members have size at most λr. The increase in the logarithm of the family size is
+Ok(r/λ) per step, by their equation (22). Stop at the first scale in (L, 2L]. The sum of the costs is a geometric
+series bounded by Ok(r/L). If n ≤ 2Lr, the single set [n] suffices. The scale thresholds depend only on k and
+its fixed extremal lower-bound constants. The appendix supplies a direct, stronger version of (1) specialized to
+progressions. Morris, Ortega and Ru´e, proof of Theorem 5.4
+2. A grid estimate without boundary exceptions
+Suppose B ⊆ [n] admits a cheap cover at q. Let 1 ≤ m ≤ n, let d ≥ 2 be an integer, and let π(d) denote the
+number of primes up to d. Put
+u = m n + dm , θ = q1−k log2 n π(d) .
+Then
+rk(m) ≥ u|B|(1 − θ). (2)
+Choose a prime p ≤ d uniformly, choose an integer b uniformly from 1 − dm, . . . , n, independently, and let
+J = b + p[m]. Allowing the grid to extend outside [n] makes every x ∈ [n] equally likely to occur. For each fixed
+prime there are exactly m admissible starts x − pi, 1 ≤ i ≤ m. Thus Pr(x ∈ J) = u. For distinct x, y ∈ [n], a
+prime step must divide |x − y| for both to occur. The difference has at most log2 n distinct prime divisors, and
+for each such prime there are at most m admissible starts. Hence
+Pr(x, y ∈ J) ≤ u log2 n/π(d).
+Each cover member has size between two and k, so there are at most q1−k|B| members and each is present with
+probability at most the displayed pair bound. From B ∩J delete one point from every fully present cover member,
+counting a shared deletion only once. The remainder contains no progression and maps affinely to a subset of
+[m]. Its size is at most rk(m) in every outcome and its expected size is at least the right side of (2). This proves
+the estimate. The prime-step sampling idea also appears in the proof of Proposition 4.1 of Morris, Ortega and
+Ru´e. The padded range for b gives (2) directly. Morris, Ortega and Ru´e, § 4
+3. Refine inside each first-stage set
+Take T a sufficiently large power of two, T ≤ t < 2T an integer, and 2t ≤ n < 2t+1. Define
+h = ⌈20k log2 T ⌉, m = 2t−h, K = 2t+h, L = T, q = T −3.
+For each V from (1) apply the Campos–Samotij theorem to the induced hypergraph on V . Taken over all V , the
+resulting family B covers all AP-free sets in [n]. Its entropy satisfies
+log2 |B| ≪k r/T + (T r)q log(e/q) ≪k r/T. (3)
+An edge lying in a final member B ⊆ V is precisely an ambient AP lying in B. Its cheap cover from this
+application therefore satisfies (2).
+Use d = ⌊
+p
+n/m⌋. Then d ≍k T 10k, dm/n ≪k T −10k and log n ≪ T . The elementary prime bound π(d) ≫ d/ log d
+gives
+θ ≪k T 3(k−1)T (log T )T −10k = o(T −1).
+Solving (2) for |B| gives, uniformly throughout the shell,
+|B| ≤ nρ(m)(1 + Ok(T −1)). (4)
+The use of the small vertex set V in (3) permits a polynomially small q. Consequently the factor n/m in (4) is
+only a power of log n. Paying the fingerprint cost on all n vertices would lose precisely this advantage.
+2
+4. Count the exceptional lengths
+Put f (s) = log(2s/rk(2s)) for integers s ≥ 0. Splitting an interval into halves proves f is nondecreasing. Behrend–
+Rankin gives 0 ≤ f (s) ≪k (1 + s)α. Let
+Dt = f (t + h) − f (t − h) ≥ 0.
+Tiling [K] by at most ⌈K/n⌉ intervals of length at most n gives
+ρ(m) = eDt ρ(K) ≤ eDt (1 + n/K)ρ(n), n/K ≤ 21−h.
+If Dt ≤ 1, (3)–(4) bound log2 Ik(n) by the maximum member size plus log2 |B|, and give
+Ek(n) := log2 Ik(n) rk(n) − 1 ≪k Dt + T −1. (5)
+If Dt > 1, (1) at a fixed sufficiently large L gives Ek(n) = Ok(1), so (5) still holds. Its nonnegativity follows from
+the subsets of a maximum independent set.
+In the sum of the Dt over T ≤ t < 2T , each nonnegative increment of f occurs at most 2h times. Therefore
+X
+T ≤t<2T
+Dt ≤ 2hf (2T + h) ≪k T α log T.
+Each shell has P 2t ≤n<2t+1 1/n ≤ 1. Sum (5) over shells, then over the powers of two T up to log2 X. The
+last block may be bounded by a complete block since the summands are nonnegative. The geometric sum is
+Ok((log X)α log log X), which proves Theorem 1.
+For an explicit density-one set, keep the shells in each block where Dt ≤ T α−1(log T )3. At most Ok(T /(log T )2)
+shells in that block are omitted. Thus P n≤X, n /∈Gk 1/n = o(log X), and (5) tends to zero on the retained lengths.
+Uniform control on shorter ranges
+The same proof locates good lengths near any sufficiently large starting scale. Let T now be any sufficiently large
+integer and h = ⌈20k log2(2T )⌉. Use these common parameters on T ≤ t < T + H, where h ≤ H ≤ T is an
+integer. The bounds (3)–(5) still apply as t stays between T and 2T .
+For b > a ≥ 0, the digit product proved in the appendix gives rk(2b) ≥ rk(2a)rk(2b−a−1). Consequently f (b) −
+f (a) ≤ log 2 + f (b − a − 1) ≪k (1 + b − a)α. Telescoping on the shorter range now gives
+T +H−1X
+t=T
+Dt ≤ 2h [f (T + H + h) − f (T − h)] ≪k h(H + 2h)α.
+It follows that
+1
+H
+X
+2T ≤n<2T +H
+Ek(n)
+n ≪k
+log T
+H 1−α + 1 T .
+For k = 3, 4 the harmonic mean excess therefore tends to zero in every such range with H/(log T )2 → ∞. These
+ranges can be much shorter on the logarithmic scale than the full interval from 1 to 2T .
+Consequences and the remaining gap
+On Gk, a uniformly chosen AP-free subset has (1/2 + o(1))rk(n) elements in probability. Indeed (3) and (4) give
+2o(r) containers of size at most (1 + o(1))r. For each container, pad it with dummy elements to a common size
+⌈(1 + o(1))r⌉. Subsets with sizes outside [(1/2 − ε)r, (1/2 + ε)r] number at most 2r−Ωε (r) per container by the
+binomial tail bound. The denominator is at least 2r . This gives an exponentially small exceptional probability
+for every fixed ε > 0.
+A sufficient condition for sharp counting at all lengths would be ρ(⌊n/(log n)20k⌋)/ρ(n) → 1. Take this value of
+m in (2)–(4), with T ≍ log n. The same estimates give log2 Ik(n) ≤ (1 + o(1))rk(n) directly. The average estimate
+on Dt allows sparse upward jumps and does not establish that condition.
+3
+Appendix. A count at every interval length when the set size is prescribed
+Let Ik,j (n) count AP-free j-element subsets of [n]. A refinement of the first-stage argument gives, uniformly for
+1 ≤ j ≤ r = rk(n),
+j log(r/j) ≤ log Ik,j (n) ≤ j log(r/j) + Ok
+ 
+j[log(er/j)]α . (6)
+In particular, along any sequence with j/r → 0, the leading term is j log(r/j), with no restriction on interval
+lengths. Here logarithms on both sides are natural. The bound at j comparable to r has additive error of order
+r. It therefore leaves open the all-length leading constant for the total count. The following proof adapts the
+modular grids and iterative containers in § 5 of Morris, Ortega and Ru´e.
+A modular bound on cheap covers. For |B| = λr, let v = (log λ)1/α, P a prime in (2n, 4n), m = ⌊P e−bv ⌋
+and q(λ) = e−bv/(2k). Choose a fixed b = bk > 0 sufficiently small. We claim that for all sufficiently large n and
+λ ≥ λ0(k) the set B cannot have a cheap cover at q(λ).
+To see the parameter ranges uniformly, λ ≤ n/r ≤ exp(Ck(log(en))α) gives bv ≤ (log n)/2 for all large n after
+decreasing b. Thus m grows at least on the order of √n, and P/m ≤ 2ebv . After fixing b, increase λ0 so m ≤ n/4
+and q(λ) ≤ 1/(8k2).
+In FP , choose a uniformly random affine image J = a[m] + c with a ̸= 0. The one-point probability is m/P and
+the conditional inclusion probability of a second specified point is (m − 1)/(P − 1) by double transitivity. A cheap
+cover then gives an expected surviving size at least
+|B| m P  1 − q(λ)1−k m − 1 P − 1  ≥ 1 2 |B|m/P
+for large λ, by the same deletion argument as in (2). The surviving indices in [m] are AP-free. Indeed an AP of
+indices would give a modular AP in [n]. Each successive second difference of its integer entries has absolute value
+at most 2(n − 1) < P and vanishes modulo P , so all vanish as integers. The resulting progression is nonconstant
+since a ̸= 0 and m < P . Hence the surviving size is at most rk(m).
+For s = ⌊n/(2m)⌋, the digit construction gives rk(n) ≥ rk(m)rk(s). Use numbers x + 2my, with the low digits
+drawn from an extremal subset of {0, . . . , m − 1} and the high digits from one of {0, . . . , s − 1}, then translate
+the construction into [n]. In any progression the low-digit second differences are multiples of 2m of absolute value
+less than 2m. Thus the two digits progress separately and both must be constant. Moreover ms/P ≫ 1 and
+log(es) ≤ O(1) + bv. By the extremal lower bound,
+|B|m
+P rk(m) ≥ λ m P rk(s) ≫k λ exp{−C ′ kbα log λ}.
+Decrease b so C ′ kbα < 1/2, then take λ0 sufficiently large. This ratio exceeds 2, contradicting the preceding upper
+bound on the surviving size. This proves the claim.
+Iteration with a variable parameter. Fix Λ ≥ λ0. If n ≤ 2Λr, take [n] alone. Otherwise start at scale n/r
+and halve until the first scale in (Λ, 2Λ]. To go from cap 2λr to λr, apply the container theorem to each parent
+above the target size with q = q(λ). A child B with |B| = µr > λr has a cheap cover at q(λ). The same cover is
+cheap at q(µ) ≤ q(λ), because for s ≥ 2 and q′ ≤ q we have (q′)s ≤ (q′/q)qs. This contradicts the modular bound
+just proved. Parents below the target cap may be carried forward.
+The log number of children of one parent is
+Ok
+ 
+rλq(λ) log(e/q(λ))
+
+≪k r exp{−ck(log λ)1/α}
+for some ck > 0. Here 1/α > 1, so the linear term log λ and the logarithmic terms in the exponent can be absorbed
+by decreasing ck. Summing up the scales λ, 2λ, 4λ, . . . gives a geometric bound, since (x+j log 2)1/α ≥ x1/α +j log 2
+for all sufficiently large x. Consequently there are at most
+exp
+
+Ckr exp{−ck(log Λ)1/α} 
+containers of size at most 2Λr. This also implies (1).
+Finally choose Λ = exp(Ak[log(er/j)]α) with Ak large enough that Λ ≥ λ0 and the log family size is Ok(j). Each
+container contributes at most (2eΛr/j)j sets of size j. The lower bound follows from  r j  ≥ (r/j)j subsets of an
+extremal set. This proves (6).
+4
+Checks
+The hand checks covered restriction of a hypergraph to successive containers, the distinction between the parent
+and child in Theorem A, the grid endpoints, integer rounding, covers at a smaller parameter, and the harmonic
+mass up to a partially completed block.
+For the integer-grid calculation, enumeration used 2 ≤ n ≤ 31, 1 ≤ m ≤ min(n, 8), and 2 ≤ d ≤ 9. Across 1,752
+parameter triples it checked 31,064 single-point incidence counts and 316,432 pair counts. For x < y the exact
+number of pairs (p, b) whose grid contains both is
+X
+p≤d prime
+p|y−x
+max(0, m − (y − x)/p).
+For the modular grid, enumeration checked 6,906 pair counts over P ∈ {5, 7, 11, 13, 17, 19} and 1 ≤ m < P .
+Exhaustive subset enumeration also verified the digit-product inequality in all 216 cases with 2 ≤ n ≤ 17,
+k ∈ {3, 4, 5}, and 1 ≤ m ≤ ⌊n/2⌋. These checks test the finite identities used in the argument. The asymptotic
+conclusions follow from the proof above.
+5

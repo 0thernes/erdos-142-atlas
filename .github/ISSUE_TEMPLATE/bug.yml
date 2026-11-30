@@ -1,0 +1,58 @@
+name: bug
+description: Report a bug, error, gap, or hole in the atlas.
+title: "[finding] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "One finding per issue. Classify it exactly once."
+  - type: dropdown
+    id: class
+    attributes:
+      label: Finding class
+      options:
+        - bug
+        - error
+        - issue
+        - problem
+        - concern
+        - dilemma
+        - conflict
+        - gap
+        - hole
+        - blindspot
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: File and section
+      placeholder: "ATLAS.md §3.3"
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Finding
+      description: What is wrong or missing? Quote the text.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Source ID, command, or test. If unverified, say so.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: "0.1.0 @ <sha>"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I have not deleted any existing finding.
+        - label: I have labelled the claim (verified/reported/conjecture/etc.).

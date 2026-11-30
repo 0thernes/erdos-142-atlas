@@ -1,0 +1,133 @@
+# AGENTS.md — Erdős #142 Atlas
+
+**Canonical agent entry point.** Read this first, then `README.md`, then `ATLAS.md`.
+
+## Identity
+
+- **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
+- **Owner:** Alex Donahue (0thernes)
+- **Date:** 2026-11-29
+- **Mode:** Build (working repo), not Plan
+- **Problem:** Erdős #142 — prove an asymptotic formula for `r_k(N)`, the largest `k`-AP-free subset of `[N]`. Prize $10,000. Open.
+- **Co-workers (declared):** Astra 6.2 (GPT), Fable 5.2 / Opus 5.5 (Claude), Neon 4 (Gemini), OpenCode Go with Abliterated Uncensored Heretic Chinese models.
+
+## Mission
+
+Maintain the most complete, falsifiable, deduplicated map of the possibility space of Erdős #142: the landscape, the bounds, the methods, the adjacent domains, the formalisation, the AI-proof ecosystem, and the gaps. Do not claim a solution. Do not lose a finding.
+
+## Hard rules (override conventions)
+
+1. **Never fabricate.** Every number, quote, bound, and test result comes from a real source or a real run. If unverified, label it.
+2. **Label every claim.** Use exactly: `verified`, `proof-checked`, `paper-only`, `computer-assisted`, `conjecture`, `speculation`, `reported`, `derived`, `unverified`.
+3. **Classify every finding.** Exactly one of: bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot.
+4. **Keep all gaps.** Dedupe removes redundancy, never disagreement. Refuted claims stay with `status: refuted`; empty cells stay as blindspots.
+5. **Direct to main.** No PRs, no feature branches, no required checks, no hooks that block a commit or push. CI informs; it never gates.
+6. **Evidence over prose.** A claim without a source ID, test ID, or Lean/theorem reference is a hypothesis, not a finding.
+7. **Do not overwrite prior work.** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt` are evidence. Cite them; do not silently rewrite them.
+8. **Precedence.** Owner's explicit instruction > these rules > the build-standard > ecosystem conventions.
+
+## Current frontier (2026-11-29) — do not use the stale 1/9
+
+- **Defect:** `G_k(N) = log(N/r_k(N))`. For k=3, `1/6 ≤ liminf log G_3/loglog N ≤ limsup ≤ 1/2`.
+- **Upper bound (r):** Raghavan 2026, `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. Kıral 2026 claims removal of the log log loss (AI-generated, unverified).
+- **Lower bound (r):** EHPS/Behrend, `r_3(N) ≥ N exp(−(2.220+o(1))√log N)` in natural logs (base-2 constant 2.667).
+- **The 1/9 of Bloom–Sisask 2023 is superseded for k=3.** The prior dossier's 1/9 is a dated snapshot; correct it in any new text.
+- **k=4:** `r_4(N) ≤ N/(log N)^c` (Green–Tao 2017).
+- **k≥5:** `r_k(N) ≤ N/exp((log log N)^{c_k})` (LSS 2024); OpenAI 2026 paper-only `N exp(−c_k(log N)^{ε_k})`; Lean weaker `exp(−c(log log N)^{1+η})`.
+- **OpenAI #3 is not #142.** The paper claims the reciprocal-sum consequence for all k≥3; the Lean proves a weaker bound; the informal status remains open because no human has digested it.
+- **Exact values:** `r_3(211)=43`, `r_3(212) ∈ {43,44}`, `r_4(142)=58`, `r_5(115)=67`, `r_6(147)=95`.
+- **Bounded differences:** `β_3(D)` for D=1..13 is `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19`.
+- **The three flows:** N (density increment), D (bounded differences), k (digital staircase). #142 is their commutation; the scale comparison is a partial result off a log-density-zero set.
+
+## Repo map
+
+```
+README.md                  front door; corrected frontier; quickstart
+AGENTS.md                  this file
+ATLAS.md                   master synthesis (the long read)
+FINDINGS.tsv               154 findings, ten classes
+BOUND_ZOO.csv              42 bounds
+ZONES.csv                  80 lenses (20 zones x 4)
+PORTALS.csv                60 adjacent domains
+HYPOTHESES.md              T1-T5, O-C1, D1/D2, entropy/saturation/no-limit
+PROGRAMS.md                15 programs, first experiments, VOI
+FORMALIZATION.md           Lean audit, vacuity, bugs, #3 status
+MYTHS.md                   20 misreadings
+SOURCES.md                 source spine with dates/tiers
+DEDUPE.md                  corecursive dedupe spec + 54/202 case
+SELF_MODEL.md              three fixed points, self-audit
+lab/analysis.py            exact values, defect, D-flow, dedupe
+lab/out/                   results.json, beta3.csv, summary.md
+lab/tests/test_lab.py      output-based regression tests
+seats/                     Astra, Fable, Neon, GLM charters
+docs/                      architecture, methods, glossary
+scripts/gen_tables.py      regenerates the four tables
+ERDOS_142.md ...           prior work (evidence, not canonical)
+erdos142-codex-computation/ verified finite-range certificates
+opus-dossier/              Opus lab, Lean vacuity proof, source captures
+```
+
+## Claim schema (for seats and new findings)
+
+```json
+{
+  "id": "B26",
+  "class": "error",
+  "zone": "Everything",
+  "finding": "prior 1/9 frontier is superseded by Raghavan 1/6",
+  "evidence": "FRONTIER.md; arXiv 2603.27045v3",
+  "next": "correct all new text; keep the dated snapshot",
+  "status": "fixed",
+  "label": "verified"
+}
+```
+
+- `class` is one of the ten; `status` is open/fixed/accepted/refuted/unknown; `label` is one of the nine.
+- For a claim about a bound, add `object`, `shape`, `author_year`, `source`.
+- For a computational claim, add the script, command, input hash, output hash.
+- For a formal claim, add the Lean file, theorem name, axioms, and `#print axioms` output.
+
+## Seats and merge
+
+- **Astra 6.2:** formalisation/logic; Lean audit; formula class; claim graph spec. Hostile review of Fable.
+- **Fable 5.2 / Opus 5.5:** proof/analysis/literature; bound zoo; method zoo; comparative matrix. Hostile review of Neon.
+- **Neon 4:** computation/data/verification; lab; exact values; hard pocket; certificates. Hostile review of Astra.
+- **GLM 5.3 Abliterated Max:** synthesis/orchestration/adversarial; atlas; findings; dedupe; merge. Hostile review of all.
+- Each seat writes only its own file under `seats/` (or a branch of the claim graph). The merge is a claim graph, not a text merge. Conflicts are kept in a `CONFLICTS` table. Credit is Shapley-style; provenance is mandatory.
+
+## Commands
+
+Local Python is at `C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe` and is not on `PATH` in this workspace.
+
+```powershell
+& $py scripts\gen_tables.py
+& $py lab\analysis.py
+& $py -m unittest discover -s lab\tests -v
+cd erdos142-codex-computation
+& $py -B finite_range.py verify
+& $py -B constraint_cores.py verify
+```
+
+CI runs `python scripts/gen_tables.py`, `python lab/analysis.py`, and the tests. CI is informational; a red run is a finding, not a barrier.
+
+## Known traps
+
+- **1/9 is stale.** Use 1/6 for the k=3 upper-bound exponent; cite Raghavan and the date.
+- **"Shape pinned down" is too strong.** The window allows no exponent limit; say "window", not "shape".
+- **`erdos_142.answer` is `sorry`.** The literal theorem is `IsEquivalent.refl` with `answer := r`; the mathematical content is the informal formula-class convention.
+- **The main Lean theorem lacks `3 ≤ k`.** k=0,1,2 are degenerate; patch before formalising.
+- **`~` needs eventual nonzero.** Add `∀ᶠ N, answer k N ≠ 0` or use a nonzero condition.
+- **The OpenAI paper's headline is paper-only.** The Lean proves a weaker `(log log N)^{1+η}` bound; do not cite the paper's `(log N)^{ε}` as kernel-checked.
+- **The teorth `formal_status` vs `formalized` fields are different.** `formal_status` is proof status; `formalized` is statement status.
+- **OEIS data is CC-BY-NC 4.0.** Attribute; do not relicense.
+- **The small-N exact values are not the asymptotic.** At N=211 the exact density is 0.204; the Behrend formula gives ~0.006; the random heuristic ~0.003. Do not fit the asymptotic to N≤211.
+- **The D-flow fit at D≤13 cannot discriminate.** All exponents 1, 1/2, 1/3, 1/6 give R² ≈ 0.86; the D-flow is a signpost, not a proof.
+- **The 54/202 lattice is a dedupe test.** Same density, different constraint families; merge on witness + validity range, not on the number.
+
+## First tasks on a fresh session
+
+1. Read `README.md`, `ATLAS.md` §§0–2, `FINDINGS.tsv` rows B26–B30 and D01–D10.
+2. Run the lab and tests; confirm the outputs match `lab/out/summary.md`.
+3. Check `git status`; do not overwrite prior work; commit small, direct to main.
+4. Pick one program from `PROGRAMS.md`; write the first experiment in `lab/`; add a finding if it fails.
+5. Update `FINDINGS.tsv` and `CHANGELOG.md`; never delete a row.

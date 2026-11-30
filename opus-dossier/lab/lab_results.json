@@ -1,0 +1,1116 @@
+{
+  "E1_independent_oracle": {
+    "3": {
+      "checked_up_to": 58,
+      "mismatches": [],
+      "values": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        9,
+        10,
+        10,
+        11,
+        11,
+        11,
+        11,
+        12,
+        12,
+        13,
+        13,
+        13,
+        13,
+        14,
+        14,
+        14,
+        14,
+        15,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        17,
+        17,
+        17,
+        18,
+        18,
+        18,
+        18,
+        19
+      ]
+    },
+    "4": {
+      "checked_up_to": 40,
+      "mismatches": [],
+      "values": [
+        1,
+        2,
+        3,
+        3,
+        4,
+        5,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8,
+        9,
+        9,
+        10,
+        10,
+        11,
+        11,
+        12,
+        12,
+        13,
+        13,
+        14,
+        14,
+        15,
+        15,
+        16,
+        17,
+        17,
+        18,
+        18,
+        18,
+        19,
+        20,
+        20,
+        20,
+        21,
+        21,
+        21,
+        22
+      ]
+    },
+    "5": {
+      "checked_up_to": 34,
+      "mismatches": [],
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        8,
+        9,
+        10,
+        11,
+        12,
+        12,
+        13,
+        14,
+        15,
+        16,
+        16,
+        16,
+        16,
+        16,
+        17,
+        18,
+        18,
+        19,
+        20,
+        21,
+        21,
+        22,
+        22,
+        23,
+        24
+      ]
+    },
+    "6": {
+      "checked_up_to": 30,
+      "mismatches": [],
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        5,
+        6,
+        7,
+        8,
+        9,
+        9,
+        10,
+        11,
+        12,
+        13,
+        13,
+        14,
+        15,
+        16,
+        17,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        22,
+        22,
+        23,
+        23
+      ]
+    }
+  },
+  "E2_subadditivity": {
+    "3": {
+      "N_max": 211,
+      "subadditivity_violations": [],
+      "n_violations": 0,
+      "lipschitz_violations": []
+    },
+    "4": {
+      "N_max": 142,
+      "subadditivity_violations": [],
+      "n_violations": 0,
+      "lipschitz_violations": []
+    },
+    "5": {
+      "N_max": 115,
+      "subadditivity_violations": [],
+      "n_violations": 0,
+      "lipschitz_violations": []
+    },
+    "6": {
+      "N_max": 147,
+      "subadditivity_violations": [],
+      "n_violations": 0,
+      "lipschitz_violations": []
+    }
+  },
+  "E3_doubling": {
+    "3": {
+      "N_range": [
+        1,
+        105
+      ],
+      "count_exact_doubling": 4,
+      "exact_doubling_N": [
+        1,
+        3,
+        7,
+        8
+      ],
+      "min_ratio": [
+        5,
+        "5/4",
+        1.25
+      ],
+      "min_ratio_upper_half": [
+        104,
+        1.5
+      ],
+      "mean_ratio_upper_half": 1.6007620457328002,
+      "max_ratio_ever": 2.0
+    },
+    "4": {
+      "N_range": [
+        1,
+        71
+      ],
+      "count_exact_doubling": 3,
+      "exact_doubling_N": [
+        1,
+        4,
+        5
+      ],
+      "min_ratio": [
+        2,
+        "3/2",
+        1.5
+      ],
+      "min_ratio_upper_half": [
+        37,
+        1.6666666666666667
+      ],
+      "mean_ratio_upper_half": 1.7193089291531676,
+      "max_ratio_ever": 2.0
+    },
+    "5": {
+      "N_range": [
+        1,
+        57
+      ],
+      "count_exact_doubling": 12,
+      "exact_doubling_N": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        10,
+        22,
+        23,
+        32,
+        35,
+        47,
+        48
+      ],
+      "min_ratio": [
+        13,
+        "18/11",
+        1.6363636363636365
+      ],
+      "min_ratio_upper_half": [
+        57,
+        1.763157894736842
+      ],
+      "mean_ratio_upper_half": 1.8862679936445153,
+      "max_ratio_ever": 2.0
+    },
+    "6": {
+      "N_range": [
+        1,
+        73
+      ],
+      "count_exact_doubling": 7,
+      "exact_doubling_N": [
+        1,
+        2,
+        6,
+        7,
+        11,
+        12,
+        13
+      ],
+      "min_ratio": [
+        3,
+        "5/3",
+        1.6666666666666667
+      ],
+      "min_ratio_upper_half": [
+        41,
+        1.8064516129032258
+      ],
+      "mean_ratio_upper_half": 1.882316181861861,
+      "max_ratio_ever": 2.0
+    }
+  },
+  "E4_dyadic_identity": {
+    "3": {
+      "J": 7,
+      "identity_holds_exactly": true,
+      "product": "4",
+      "rhs_2^J_over_r": "4",
+      "theta=log(2^J/r(2^J))": 1.3862943611198906,
+      "rows": [
+        {
+          "j": 0,
+          "r(2^j)": 1,
+          "r(2^{j+1})": 2,
+          "defect_factor": "1",
+          "defect_log": 0.0
+        },
+        {
+          "j": 1,
+          "r(2^j)": 2,
+          "r(2^{j+1})": 3,
+          "defect_factor": "4/3",
+          "defect_log": 0.28768207245178085
+        },
+        {
+          "j": 2,
+          "r(2^j)": 3,
+          "r(2^{j+1})": 4,
+          "defect_factor": "3/2",
+          "defect_log": 0.4054651081081644
+        },
+        {
+          "j": 3,
+          "r(2^j)": 4,
+          "r(2^{j+1})": 8,
+          "defect_factor": "1",
+          "defect_log": 0.0
+        },
+        {
+          "j": 4,
+          "r(2^j)": 8,
+          "r(2^{j+1})": 13,
+          "defect_factor": "16/13",
+          "defect_log": 0.20763936477824455
+        },
+        {
+          "j": 5,
+          "r(2^j)": 13,
+          "r(2^{j+1})": 20,
+          "defect_factor": "13/10",
+          "defect_log": 0.26236426446749106
+        },
+        {
+          "j": 6,
+          "r(2^j)": 20,
+          "r(2^{j+1})": 32,
+          "defect_factor": "5/4",
+          "defect_log": 0.22314355131420976
+        }
+      ]
+    },
+    "4": {
+      "J": 7,
+      "identity_holds_exactly": true,
+      "product": "128/53",
+      "rhs_2^J_over_r": "128/53",
+      "theta=log(2^J/r(2^J))": 0.8817383503674953,
+      "rows": [
+        {
+          "j": 0,
+          "r(2^j)": 1,
+          "r(2^{j+1})": 2,
+          "defect_factor": "1",
+          "defect_log": 0.0
+        },
+        {
+          "j": 1,
+          "r(2^j)": 2,
+          "r(2^{j+1})": 3,
+          "defect_factor": "4/3",
+          "defect_log": 0.28768207245178085
+        },
+        {
+          "j": 2,
+          "r(2^j)": 3,
+          "r(2^{j+1})": 6,
+          "defect_factor": "1",
+          "defect_log": 0.0
+        },
+        {
+          "j": 3,
+          "r(2^j)": 6,
+          "r(2^{j+1})": 10,
+          "defect_factor": "6/5",
+          "defect_log": 0.1823215567939546
+        },
+        {
+          "j": 4,
+          "r(2^j)": 10,
+          "r(2^{j+1})": 18,
+          "defect_factor": "10/9",
+          "defect_log": 0.10536051565782635
+        },
+        {
+          "j": 5,
+          "r(2^j)": 18,
+          "r(2^{j+1})": 31,
+          "defect_factor": "36/31",
+          "defect_log": 0.14953173397096384
+        },
+        {
+          "j": 6,
+          "r(2^j)": 31,
+          "r(2^{j+1})": 53,
+          "defect_factor": "62/53",
+          "defect_log": 0.15684247149296968
+        }
+      ]
+    },
+    "5": {
+      "J": 6,
+      "identity_holds_exactly": true,
+      "product": "16/11",
+      "rhs_2^J_over_r": "16/11",
+      "theta=log(2^J/r(2^J))": 0.3746934494414107,
+      "rows": [
+        {
+          "j": 0,
+          "r(2^j)": 1,
+          "r(2^{j+1})": 2,
+          "defect_factor": "1",
+          "defect_log": 0.0
+        },
+        {
+          "j": 1,
+          "r(2^j)": 2,
+          "r(2^{j+1})": 4,
+          "defect_factor": "1",
+          "defect_log": 0.0
+        },
+        {
+          "j": 2,
+          "r(2^j)": 4,
+          "r(2^{j+1})": 7,
+          "defect_factor": "8/7",
+          "defect_log": 0.13353139262452257
+        },
+        {
+          "j": 3,
+          "r(2^j)": 7,
+          "r(2^{j+1})": 13,
+          "defect_factor": "14/13",
+          "defect_log": 0.07410797215372183
+        },
+        {
+          "j": 4,
+          "r(2^j)": 13,
+          "r(2^{j+1})": 22,
+          "defect_factor": "13/11",
+          "defect_log": 0.16705408466316624
+        },
+        {
+          "j": 5,
+          "r(2^j)": 22,
+          "r(2^{j+1})": 44,
+          "defect_factor": "1",
+          "defect_log": 0.0
+        }
+      ]
+    },
+    "6": {
+      "J": 7,
+      "identity_holds_exactly": true,
+      "product": "128/87",
+      "rhs_2^J_over_r": "128/87",
+      "theta=log(2^J/r(2^J))": 0.3861221452650334,
+      "rows": [
+        {
+          "j": 0,
+          "r(2^j)": 1,
+          "r(2^{j+1})": 2,
+          "defect_factor": "1",
+          "defect_log": 0.0
+        },
+        {
+          "j": 1,
+          "r(2^j)": 2,
+          "r(2^{j+1})": 4,
+          "defect_factor": "1",
+          "defect_log": 0.0
+        },
+        {
+          "j": 2,
+          "r(2^j)": 4,
+          "r(2^{j+1})": 7,
+          "defect_factor": "8/7",
+          "defect_log": 0.13353139262452257
+        },
+        {
+          "j": 3,
+          "r(2^j)": 7,
+          "r(2^{j+1})": 13,
+          "defect_factor": "14/13",
+          "defect_log": 0.07410797215372183
+        },
+        {
+          "j": 4,
+          "r(2^j)": 13,
+          "r(2^{j+1})": 24,
+          "defect_factor": "13/12",
+          "defect_log": 0.08004270767353636
+        },
+        {
+          "j": 5,
+          "r(2^j)": 24,
+          "r(2^{j+1})": 45,
+          "defect_factor": "16/15",
+          "defect_log": 0.06453852113757116
+        },
+        {
+          "j": 6,
+          "r(2^j)": 45,
+          "r(2^{j+1})": 87,
+          "defect_factor": "30/29",
+          "defect_log": 0.033901551675681416
+        }
+      ]
+    }
+  },
+  "E5_bad_log_density": {
+    "3": {
+      "1/2": {
+        "n_bad": 15,
+        "log_density": 0.2911553686702465,
+        "largest_bad_N": 104
+      },
+      "1/4": {
+        "n_bad": 97,
+        "log_density": 0.649013221468122,
+        "largest_bad_N": 105
+      },
+      "1/10": {
+        "n_bad": 101,
+        "log_density": 0.694191792919548,
+        "largest_bad_N": 105
+      }
+    },
+    "4": {
+      "1/2": {
+        "n_bad": 2,
+        "log_density": 0.1237899209075707,
+        "largest_bad_N": 10
+      },
+      "1/4": {
+        "n_bad": 55,
+        "log_density": 0.5623180714607171,
+        "largest_bad_N": 71
+      },
+      "1/10": {
+        "n_bad": 68,
+        "log_density": 0.7008410244733708,
+        "largest_bad_N": 71
+      }
+    },
+    "5": {
+      "1/2": {
+        "n_bad": 0,
+        "log_density": 0.0,
+        "largest_bad_N": null
+      },
+      "1/4": {
+        "n_bad": 11,
+        "log_density": 0.2508516592649359,
+        "largest_bad_N": 20
+      },
+      "1/10": {
+        "n_bad": 36,
+        "log_density": 0.4482450885359279,
+        "largest_bad_N": 57
+      }
+    },
+    "6": {
+      "1/2": {
+        "n_bad": 0,
+        "log_density": 0.0,
+        "largest_bad_N": null
+      },
+      "1/4": {
+        "n_bad": 5,
+        "log_density": 0.1469056984372577,
+        "largest_bad_N": 26
+      },
+      "1/10": {
+        "n_bad": 51,
+        "log_density": 0.5184422674837078,
+        "largest_bad_N": 73
+      }
+    }
+  },
+  "E6_salem_spencer_numerical": {
+    "alpha=log3(2)": 0.6309297535714574,
+    "liminf_estimate": 1.0000000000000002,
+    "limsup_estimate": 1.5422260578787894,
+    "exact_check_count(3^30)=2^30": true,
+    "exact_check_count(2*3^30)=2^31": true,
+    "closed_form_ratio_at_2*3^j": 1.2915202343301952,
+    "note": "count(N)/N^alpha equals exactly 1 at N=3^j and exactly 2^(1-alpha)~1.2915 at N=2*3^j for every j (two distinct subsequential limits), so no constant C gives count(N) ~ C N^alpha. The grid limsup (~1.54) is larger still."
+  },
+  "E7_k_ratios": {
+    "r3/r4": {
+      "N_max": 142,
+      "value_at_N_max": 0.5689655172413793,
+      "min": 0.5689655172413793,
+      "samples": [
+        [
+          20,
+          0.75
+        ],
+        [
+          40,
+          0.6818
+        ],
+        [
+          60,
+          0.6333
+        ],
+        [
+          80,
+          0.5946
+        ],
+        [
+          100,
+          0.6136
+        ],
+        [
+          120,
+          0.5882
+        ],
+        [
+          140,
+          0.5789
+        ]
+      ]
+    },
+    "r4/r5": {
+      "N_max": 115,
+      "value_at_N_max": 0.746268656716418,
+      "min": 0.65625,
+      "samples": [
+        [
+          20,
+          0.75
+        ],
+        [
+          40,
+          0.7857
+        ],
+        [
+          60,
+          0.75
+        ],
+        [
+          80,
+          0.7115
+        ],
+        [
+          100,
+          0.6875
+        ]
+      ]
+    },
+    "r5/r6": {
+      "N_max": 115,
+      "value_at_N_max": 0.8701298701298701,
+      "min": 0.8,
+      "samples": [
+        [
+          20,
+          0.9412
+        ],
+        [
+          40,
+          0.9333
+        ],
+        [
+          60,
+          0.9524
+        ],
+        [
+          80,
+          0.9455
+        ],
+        [
+          100,
+          0.9275
+        ]
+      ]
+    }
+  },
+  "E8_behrend_numerical": {
+    "label": "numerical_approximation (float64 FFT sphere counts)",
+    "parameter_pairs_scanned": 383,
+    "normalised_min": 2.453765947719449,
+    "normalised_max": 10.966008858984186,
+    "local_maxima_in_normalised_curve": 22,
+    "rows_every_10th": [
+      {
+        "log10N": 3.0,
+        "B(N)": 20.0,
+        "d": 6,
+        "m": 2,
+        "B/N": 0.02,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 9.747963679911472
+      },
+      {
+        "log10N": 3.5,
+        "B(N)": 35.0,
+        "d": 7,
+        "m": 2,
+        "B/N": 0.011067971810589328,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 8.857567735477952
+      },
+      {
+        "log10N": 4.0,
+        "B(N)": 70.0,
+        "d": 8,
+        "m": 2,
+        "B/N": 0.007,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 8.887897433388904
+      },
+      {
+        "log10N": 4.5,
+        "B(N)": 126.0,
+        "d": 9,
+        "m": 2,
+        "B/N": 0.003984469851812158,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 7.804454890544101
+      },
+      {
+        "log10N": 5.0,
+        "B(N)": 252.0,
+        "d": 10,
+        "m": 2,
+        "B/N": 0.00252,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 7.437787104742108
+      },
+      {
+        "log10N": 5.5,
+        "B(N)": 462.0,
+        "d": 11,
+        "m": 2,
+        "B/N": 0.0014609722789977913,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 6.368746897281623
+      },
+      {
+        "log10N": 6.0,
+        "B(N)": 924.0,
+        "d": 12,
+        "m": 2,
+        "B/N": 0.000924,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 5.846740870256014
+      },
+      {
+        "log10N": 6.5,
+        "B(N)": 1716.0,
+        "d": 13,
+        "m": 2,
+        "B/N": 0.0005426468464848938,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 4.908799197431678
+      },
+      {
+        "log10N": 7.0,
+        "B(N)": 4560.0,
+        "d": 10,
+        "m": 3,
+        "B/N": 0.000456,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 5.818021608495913
+      },
+      {
+        "log10N": 7.5,
+        "B(N)": 6435.0,
+        "d": 15,
+        "m": 2,
+        "B/N": 0.0002034925674318352,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 3.617980042651478
+      },
+      {
+        "log10N": 8.0,
+        "B(N)": 12870.0,
+        "d": 11,
+        "m": 3,
+        "B/N": 0.0001287,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 3.154093667053809
+      },
+      {
+        "log10N": 8.5,
+        "B(N)": 40830.0,
+        "d": 10,
+        "m": 4,
+        "B/N": 0.00012911579686467493,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 4.318790905632995
+      },
+      {
+        "log10N": 9.0,
+        "B(N)": 71680.0,
+        "d": 8,
+        "m": 7,
+        "B/N": 7.168e-05,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 3.2430189613152733
+      },
+      {
+        "log10N": 9.5,
+        "B(N)": 162360.0,
+        "d": 9,
+        "m": 6,
+        "B/N": 5.134274009049381e-05,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 3.116043487287911
+      },
+      {
+        "log10N": 10.0,
+        "B(N)": 311304.0,
+        "d": 8,
+        "m": 9,
+        "B/N": 3.11304e-05,
+        "B / (N exp(-2sqrt(2ln2) sqrt(lnN)))": 2.515167194752921
+      }
+    ]
+  },
+  "E9_preasymptotic_numerical": {
+    "rows": [
+      {
+        "N": 16,
+        "r3": 8,
+        "theta=ln(N/r)": 0.6931471805599453,
+        "sqrt(lnN)": 1.6651092223153954,
+        "(lnN)^(1/6)": 1.1852616755083534,
+        "theta/sqrt(lnN)": 0.4162773055788489
+      },
+      {
+        "N": 32,
+        "r3": 13,
+        "theta=ln(N/r)": 0.9007865453381899,
+        "sqrt(lnN)": 1.861648705529517,
+        "(lnN)^(1/6)": 1.230172207040889,
+        "theta/sqrt(lnN)": 0.48386494329604207
+      },
+      {
+        "N": 64,
+        "r3": 20,
+        "theta=ln(N/r)": 1.1631508098056809,
+        "sqrt(lnN)": 2.039333980337618,
+        "(lnN)^(1/6)": 1.268127104890307,
+        "theta/sqrt(lnN)": 0.5703581762576808
+      },
+      {
+        "N": 128,
+        "r3": 32,
+        "theta=ln(N/r)": 1.3862943611198906,
+        "sqrt(lnN)": 2.2027324540033493,
+        "(lnN)^(1/6)": 1.301129679580957,
+        "theta/sqrt(lnN)": 0.6293521297152426
+      },
+      {
+        "N": 211,
+        "r3": 43,
+        "theta=ln(N/r)": 1.590658017782504,
+        "sqrt(lnN)": 2.313408336951362,
+        "(lnN)^(1/6)": 1.322566238360323,
+        "theta/sqrt(lnN)": 0.6875820374533157
+      }
+    ],
+    "comment": "At N<=211, sqrt(lnN) ranges over [1.66, 2.31] and (lnN)^(1/6) over [1.18, 1.32]; any exponent in (0,1) fits after choosing a constant. Exact small-N data cannot discriminate between Behrend-type and Kelley-Meka-type growth."
+  },
+  "E10_step_bounded_sandwich": {
+    "all_hold": true,
+    "rows": [
+      {
+        "k": 3,
+        "D": 1,
+        "delta": "2/3",
+        "lower_simple": "1/2",
+        "lower_best_M": "2/3",
+        "upper": "2/3",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 2,
+        "delta": "2/3",
+        "lower_simple": "1/2",
+        "lower_best_M": "4/7",
+        "upper": "4/5",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 3,
+        "delta": "1/2",
+        "lower_simple": "1/3",
+        "lower_best_M": "1/2",
+        "upper": "4/7",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 4,
+        "delta": "4/9",
+        "lower_simple": "3/8",
+        "lower_best_M": "4/9",
+        "upper": "5/9",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 5,
+        "delta": "4/9",
+        "lower_simple": "2/5",
+        "lower_best_M": "8/19",
+        "upper": "6/11",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 6,
+        "delta": "4/9",
+        "lower_simple": "1/3",
+        "lower_best_M": "2/5",
+        "upper": "7/13",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 7,
+        "delta": "4/9",
+        "lower_simple": "2/7",
+        "lower_best_M": "8/21",
+        "upper": "8/15",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 8,
+        "delta": "4/9",
+        "lower_simple": "1/4",
+        "lower_best_M": "4/11",
+        "upper": "8/17",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 9,
+        "delta": "2/5",
+        "lower_simple": "5/18",
+        "lower_best_M": "8/23",
+        "upper": "8/19",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 10,
+        "delta": "4/11",
+        "lower_simple": "1/4",
+        "lower_best_M": "1/3",
+        "upper": "3/7",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 11,
+        "delta": "1/3",
+        "lower_simple": "3/11",
+        "lower_best_M": "8/25",
+        "upper": "9/23",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 12,
+        "delta": "56/177",
+        "lower_simple": "1/4",
+        "lower_best_M": "4/13",
+        "upper": "2/5",
+        "holds": true
+      },
+      {
+        "k": 3,
+        "D": 13,
+        "delta": "6/19",
+        "lower_simple": "7/26",
+        "lower_best_M": "8/27",
+        "upper": "11/27",
+        "holds": true
+      },
+      {
+        "k": 4,
+        "D": 1,
+        "delta": "3/4",
+        "lower_simple": "1/2",
+        "lower_best_M": "3/4",
+        "upper": "3/4",
+        "holds": true
+      },
+      {
+        "k": 4,
+        "D": 2,
+        "delta": "2/3",
+        "lower_simple": "1/2",
+        "lower_best_M": "2/3",
+        "upper": "5/7",
+        "holds": true
+      },
+      {
+        "k": 4,
+        "D": 3,
+        "delta": "2/3",
+        "lower_simple": "1/2",
+        "lower_best_M": "8/13",
+        "upper": "4/5",
+        "holds": true
+      },
+      {
+        "k": 4,
+        "D": 4,
+        "delta": "3/5",
+        "lower_simple": "3/8",
+        "lower_best_M": "4/7",
+        "upper": "9/13",
+        "holds": true
+      },
+      {
+        "k": 4,
+        "D": 5,
+        "delta": "4/7",
+        "lower_simple": "2/5",
+        "lower_best_M": "8/15",
+        "upper": "5/8",
+        "holds": true
+      },
+      {
+        "k": 4,
+        "D": 6,
+        "delta": "4/7",
+        "lower_simple": "5/12",
+        "lower_best_M": "1/2",
+        "upper": "12/19",
+        "holds": true
+      },
+      {
+        "k": 5,
+        "D": 1,
+        "delta": "4/5",
+        "lower_simple": "1/2",
+        "lower_best_M": "4/5",
+        "upper": "4/5",
+        "holds": true
+      },
+      {
+        "k": 5,
+        "D": 2,
+        "delta": "4/5",
+        "lower_simple": "1/2",
+        "lower_best_M": "16/21",
+        "upper": "8/9",
+        "holds": true
+      },
+      {
+        "k": 5,
+        "D": 3,
+        "delta": "4/5",
+        "lower_simple": "1/2",
+        "lower_best_M": "8/11",
+        "upper": "11/13",
+        "holds": true
+      },
+      {
+        "k": 5,
+        "D": 4,
+        "delta": "4/5",
+        "lower_simple": "1/2",
+        "lower_best_M": "16/23",
+        "upper": "14/17",
+        "holds": true
+      },
+      {
+        "k": 5,
+        "D": 5,
+        "delta": "2/3",
+        "lower_simple": "2/5",
+        "lower_best_M": "2/3",
+        "upper": "16/21",
+        "holds": true
+      }
+    ]
+  }
+}

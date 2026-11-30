@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate tables
+        run: python scripts/gen_tables.py
+      - name: Run lab
+        run: python lab/analysis.py
+      - name: Run tests
+        run: python -m unittest discover -s lab/tests -v
+      - name: Verify prior certificates
+        working-directory: erdos142-codex-computation
+        run: |
+          python -B finite_range.py verify
+          python -B constraint_cores.py verify
+      - name: Verify half-extension
+        run: python -B verify_halves.py
+      - name: Informational
+        run: echo "CI is informational; a red run is a finding, not a barrier."

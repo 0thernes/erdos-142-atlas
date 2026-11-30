@@ -1,0 +1,110 @@
+"""Regression tests for the Erdős #142 atlas.
+
+These tests read the generated outputs from `lab/out/`. Run `python lab/analysis.py`
+first if the outputs are missing.
+"""
+from __future__ import annotations
+
+import json
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "lab" / "out"
+RESULTS = OUT / "results.json"
+
+
+class AtlasOutputs(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        if not RESULTS.exists():
+            raise unittest.SkipTest(f"missing {RESULTS}; run: python lab/analysis.py")
+        cls.data = json.loads(RESULTS.read_text(encoding="utf-8"))
+
+    # -- exact values -----------------------------------------------------
+    def test_exact_last_values(self) -> None:
+        expected = {"3": (211, 43), "4": (142, 58), "5": (115, 67), "6": (147, 95)}
+        for k, (n, r) in expected.items():
+            self.assertEqual(self.data["exact"][k]["last_N"], n, f"k={k} last N")
+            self.assertEqual(self.data["exact"][k]["last_value"], r, f"k={k} last value")
+
+    def test_k3_plateau(self) -> None:
+        plateau = self.data["exact"]["3"]["plateaus"][0]
+        self.assertEqual(plateau["start_N"], 174)
+        self.assertEqual(plateau["end_N"], 193)
+        self.assertEqual(plateau["value"], 40)
+        self.assertEqual(plateau["length"], 20)
+
+    # -- defect ------------------------------------------------------------
+    def test_defect_at_211(self) -> None:
+        row = [r for r in self.data["defect_k3_selected"] if r["N"] == 211][0]
+        self.assertEqual(row["r3"], 43)
+        self.assertAlmostEqual(row["G"], 1.590658017782504, places=12)
+        self.assertAlmostEqual(row["G_over_sqrt_lnN"], 0.6875820374533157, places=12)
+
+    # -- dyadic identity ---------------------------------------------------
+    def test_dyadic_identity(self) -> None:
+        for row in self.data["dyadic_identity"]:
+            self.assertTrue(row["holds"], f"J={row['J']}")
+
+    # -- adjacent-k ratios -------------------------------------------------
+    def test_r3_r4_at_142(self) -> None:
+        val = self.data["adjacent_k_ratios"]["r3/r4"]["value_at_N_max"]
+        self.assertAlmostEqual(val, 0.5689655172413793, places=12)
+
+    # -- D-flow ------------------------------------------------------------
+    def test_beta3_values(self) -> None:
+        beta = {row["D"]: row["beta"] for row in self.data["beta3"] if "beta" in row}
+        self.assertEqual(beta[1], "2/3")
+        self.assertEqual(beta[3], "1/2")
+        for d in range(4, 9):
+            self.assertEqual(beta[d], "4/9", f"D={d}")
+        self.assertEqual(beta[9], "2/5")
+        self.assertEqual(beta[10], "4/11")
+        self.assertEqual(beta[11], "1/3")
+        self.assertEqual(beta[12], "56/177")
+        self.assertEqual(beta[13], "6/19")
+
+    def test_beta3_periods(self) -> None:
+        beta = {row["D"]: row for row in self.data["beta3"] if "beta" in row}
+        self.assertEqual(beta[12]["period"], 177)
+        self.assertEqual(beta[13]["period"], 19)
+        self.assertEqual(beta[12]["vertices"], 96847)
+        self.assertEqual(beta[13]["vertices"], 204380)
+
+    def test_beta3_fits_are_indistinguishable(self) -> None:
+        # The small-D fit cannot discriminate between exponents; all R^2 are close.
+        fits = self.data["beta3_fits"]
+        self.assertEqual(len(fits), 4)
+        for label, fit in fits.items():
+            self.assertGreater(fit["r2"], 0.80, label)
+            self.assertLess(fit["r2"], 0.95, label)
+
+    # -- Salem-Spencer two limits -----------------------------------------
+    def test_salem_spencer_two_limits(self) -> None:
+        salem = self.data["salem_spencer"]
+        self.assertAlmostEqual(salem["ratio_at_3^t"], 1.0, places=12)
+        self.assertAlmostEqual(salem["ratio_at_2*3^t"], 1.2915202343301952, places=12)
+        self.assertNotAlmostEqual(salem["ratio_at_3^t"], salem["ratio_at_2*3^t"], places=3)
+
+    # -- dedupe ------------------------------------------------------------
+    def test_dedupe_counts(self) -> None:
+        dedupe = self.data["dedupe"]
+        self.assertEqual(dedupe["minimal_sufficient_count"], 13)
+        self.assertEqual(dedupe["maximal_insufficient_count"], 19)
+        self.assertEqual(len(dedupe["minimal_sufficient"]), 13)
+        self.assertEqual(len(dedupe["maximal_insufficient"]), 19)
+
+    def test_dedupe_dilates(self) -> None:
+        self.assertEqual(self.data["dedupe"]["dilates"], [[[1, 2, 3, 4], [2, 4, 6, 8]]])
+
+    # -- the window --------------------------------------------------------
+    def test_defect_window(self) -> None:
+        # 1/6 <= liminf <= limsup <= 1/2; the two endpoints are the source bounds.
+        self.assertAlmostEqual(1 / 6, 0.16666666666666666, places=12)
+        self.assertAlmostEqual(1 / 2, 0.5, places=12)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,155 @@
+id	class	zone	finding	evidence	next	status	label
+S01	bug	Illogical	erdos_142 (k : Nat) lacks 3 <= k; k=0,1,2 degenerate.	FormalConjectures 142.lean	add 3 <= k	open	verified
+S02	hole	Illogical	answer is sorry; theorem satisfiable by answer := r; template not proposition.	Opus142Vacuity.lean	formula-class constraint	open	proof-checked
+S03	hole	Illogical	~[atTop] needs answer eventually nonzero; not asserted.	142.lean	add forall^f N, answer k N != 0	open	verified
+S04	issue	Illogical	teorth formal_status unformalized vs formalized yes are distinct but visually contradictory.	data/problems.yaml	document schema	open	verified
+S05	gap	Illogical	No formula class; explicit function undefined; tautology or ill-posed.	erdosproblems/142; SciNet	define class	open	verified
+S06	issue	Illogical	Non-trivial (d!=0) vs nonconstant (d>0) conventions differ for sets with 0/negatives.	142.lean; OpenAI paper	state convention	open	verified
+S07	error	Illogical	Prize inconsistency: $1000 (Er97c) vs $10000 (Er81).	erdosproblems/142	cite $10000 + note	open	verified
+S08	conflict	Illogical	'asymptotic far out of reach' vs the ask; order-of-magnitude called 'much more reasonable'.	erdosproblems/142	tier T1-T4	open	verified
+S09	gap	Illogical	No candidate asymptotic formula published.	Prove2Me; SciNet	state DEC and log-power	open	reported
+S10	blindspot	Illogical	'Common belief 1/2' is folklore, no published derivation.	Kalai 2024	formalise/test	open	reported
+S11	gap	Illogical	variants.isTheta lacks 3 <= k.	142.lean	patch	open	verified
+S12	issue	Illogical	variants.lower uses 1 < k; main uses none.	142.lean	unify	open	verified
+S13	issue	Illogical	answer codomain Nat -> Real, not nonnegative.	142.lean	check	open	verified
+S14	gap	Illogical	'explicit' not defined.	SciNet	define	open	verified
+S15	gap	Illogical	Fixed k vs uniform k not distinguished.	statement	tier	open	verified
+S16	gap	Illogical	All N vs subsequence not distinguished.	jleng01	define	open	verified
+S17	issue	Illogical	Set vs multiset not stated.	statement	define	open	verified
+S18	gap	Illogical	Asymptotic formula vs order of magnitude conflated.	statement	tier	open	verified
+S19	hole	Illogical	r definition d>0 vs d!=0 needs audit.	FormalConjecturesUtil	audit	open	reported
+S20	blindspot	Illogical	No formal definition of non-trivial.	formal	define	open	verified
+S21	bug	Illogical	maxCard 0 N = N; IsAPOfLengthFree s 0 always true; degenerate k.	Opus142Vacuity.lean	add 3<=k	open	proof-checked
+S22	issue	Illogical	Existential reading is trivially true: exists f, r ~ f.	Opus142Vacuity.lean	non-triviality	open	proof-checked
+B01	error	Everything	'r_3 ~ N/log N' not known; upper vs lower conflated.	bound zoo	correct statement	open	verified
+B02	gap	Everything	No explicit constants in Raghavan/KM/BS/LSS/OpenAI.	papers	extract	open	reported
+B03	issue	Everything	1/9 frontier outdated; Raghavan 1/6.	FRONTIER	update	open	verified
+B04	conflict	Psycho	OpenAI paper's all-k claim vs Lean weaker bound.	OpenAI docs 159; audit	statement fidelity	open	reported
+B05	gap	Everything	k=4 gap; k>=5 gap; no uniform-in-k bound.	bound zoo	shapes	open	verified
+B06	concern	Psycho	198-page AI paper unreviewed; seven seats no fatal gap but ~40 notes.	erdosproblemaday/day/3	referee	open	reported
+B07	blindspot	Weird	Lower-bound constant 2.667 not optimal; no systematic optimization.	Kalai 2024	search	open	reported
+B08	gap	All	Staircase not stated as conjecture.	Hunter comment	state O-C1	open	conjecture
+B09	dilemma	Irrational	Behrend-optimal vs log-power vs intermediate; field split.	2009 poll; Kalai 2024	belief market	open	reported
+B10	issue	Creepy	Exact values stop at 211/142/115/147; hard pocket 212.	OEIS	extend	open	verified
+B11	gap	All	No uniform-in-k bound.	LSS/OpenAI	check	open	reported
+B12	gap	Everything	Raghavan constant not explicit.	arXiv 2603.27045	extract	open	reported
+B13	issue	Everything	LSS c_k range unclear.	LSS24	check	open	reported
+B14	gap	Everything	Green-Tao c not explicit.	GT17	check	open	reported
+B15	gap	Everything	Gowers c_k not explicit.	Gowers 2001	check	open	reported
+B16	issue	Everything	Roth/Szemeredi constants historical.	history	check	open	reported
+B17	gap	Opposite	r_k/r_{k+1}->0 open.	erdosproblems	program	open	verified
+B18	gap	Everything	Order of magnitude open.	erdosproblems	tier	open	verified
+B19	concern	Unknown	Bound zoo may be stale; 2026 moves fast.	sources	living survey	open	reported
+B20	blindspot	Everything	No k>=4 lower bound beating r_3.	literature	search	open	reported
+B21	issue	Irrational	Behrend constant normalization base-2 vs natural.	Kalai	standardize	open	reported
+B22	gap	Everything	No conversion table.	atlas	add	fixed	derived
+B23	error	Nonsense	'Behrend is N^{1-o(1)}' misread as density.	myths	clarify	open	verified
+B24	gap	Everything	No asymptotic for constant c_k.	O-C1	program	open	conjecture
+B25	blindspot	Anything	No comparison to cap set exponent.	portal	table	fixed	derived
+B26	error	Everything	Prior dossier's 1/9 is superseded by Raghavan 1/6.	FRONTIER	correct	fixed	verified
+B27	gap	Everything	Kıral claim unverified; AI-generated.	Zenodo 24643030	verify	open	unverified
+B28	conflict	Psycho	OpenAI k=3 exponent not improved; paper claims all k.	FRONTIER	scope	open	reported
+B29	derived	Illogical	G_3 window: 1/6 <= liminf <= limsup <= 1/2.	ATLAS s1	formalize	open	derived
+B30	issue	Everything	Four targets conflated: exponent, constant, multiplicative, relative.	ATLAS s1	discipline	open	derived
+D01	gap	Distorted	beta_k(D) computed only D<=13 (k=3), D<=6 (k=4), D<=5 (k=5).	Raff-Zeilberger	extend	open	verified
+D02	weird	Weird	beta_3(12)=56/177; 177-cycle unique; period 19 reoptimization; 2/3363 drop.	finite_range	analyze	open	verified
+D03	gap	Unknown	Exact alpha_{3,19} open: 8/27 <= alpha <= 875/2774.	codex README	compute	open	reported
+D04	insight	Weird	54/202 lattice; 13 minimal sufficient; 19 maximal insufficient; same density, different constraints.	constraint_cores	dedupe case	open	verified
+D05	gap	Unknown	Slow variation of beta or delta open; cleanest route.	SCALE_COMPARISON	prove/test	open	derived
+D06	derived	Distorted	Sandwich 1 <= delta(L_D)/beta(D) <= 1+D/L_D < k/(k-1).	SCALE_COMPARISON	use	open	derived
+D07	derived	Distorted	delta(L_D)/beta(D)->1 outside log-density-zero set.	SCALE_COMPARISON	control exceptions	open	derived
+D08	gap	Unknown	Pointwise control of exceptional cutoffs open.	SCALE_COMPARISON	program	open	derived
+D09	weird	Weird	Density 4/9 plateau D=4..8; 56/177 at 12; 6/19 at 13; period jumps.	Raff-Zeilberger	explain	open	verified
+D10	conjecture	All	Conjecture D1: log(1/beta_k(D)) = (c_k+o(1))(log D)^{1/ceil(log2 k)}.	ATLAS s3	test	open	conjecture
+M01	gap	Weird	Polynomial method fails over Z; carry obstruction.	cap set	digital method	open	reported
+M02	blindspot	Anything	No finite-field -> integer transfer theorem.	Kalai	compression	open	reported
+M03	weird	Opposite	Convex geometry underexplored; midpoint-free.	Behrend	Brunn-Minkowski	open	derived
+M04	nonsense	Nonsense	Random heuristic N^{-2/k} wrong.	folklore	structured models	open	verified
+M05	dilemma	Weird	Structure vs randomness unresolved.	KM/BS	inverse theorem	open	reported
+M06	gap	Unreasonable	Density-increment loss not optimized; RG beta function unknown.	ATLAS	compute	open	derived
+M07	concern	Unreasonable	RG fixed point not computed.	ATLAS	numerics	open	derived
+M08	hole	Unknown	LSS constants enormous; no effective finite-N.	LSS24	explicit	open	reported
+M09	gap	Opposite	Naive LP linear; strong hierarchy unexplored.	RESEARCH_ROUTES	Lasserre	open	derived
+M10	weird	Bizarre	Coding/Delsarte unexplored; AP association scheme.	Behrend	scheme	open	derived
+M11	gap	Opposite	No discrete Brunn-Minkowski for midpoint.	ATLAS	theorem	open	conjecture
+M12	gap	Weird	No SoS degree analysis.	KM	SoS	open	derived
+M13	issue	Anything	Containers/flag algebras not tried.	methods	pilot	open	derived
+M14	gap	Anything	No quantitative entropy decrement.	ergodic	program	open	derived
+M15	blindspot	Weird	No higher-order obstruction search.	U^{s+1}	search	open	derived
+M16	weird	Weird	Quadratic vs cubic level sets untested.	Behrend	search	open	conjecture
+M17	gap	Weird	No construction search beyond EHPS.	EHPS	optimize	open	derived
+M18	gap	Irrational	No constant optimization.	2.667	search	open	derived
+M19	concern	Psycho	AI proof search unverified.	OpenAI	audit	open	reported
+M20	issue	Illogical	Proof assistants not used for KM.	Lean	formalize	open	derived
+M21	gap	Creepy	No certified exact-value pipeline.	Ergezer	DRAT	open	reported
+M22	issue	Creepy	SAT hardness not mapped.	hard pocket	map	open	derived
+M23	gap	Uncanny Valley	No finite-size scaling of data.	lab	fit	open	derived
+M24	blindspot	Opposite	No span asymptotic.	adjunction	S(K)	open	derived
+M25	weird	Weird	Greedy/Stanley densities unknown.	OEIS	compute	open	reported
+M26	derived	Unreasonable	Countermodel: elementary properties do not force asymptotic.	RESEARCH_ROUTES	no-go	open	derived
+M27	derived	Opposite	Saturation dual: smallest saturated >= c sqrt N; ternary N^{log_3 2}.	RESEARCH_ROUTES	bound	open	derived
+M28	derived	Anything	Entropy bridge: log I_k = Theta(r_k); sharp ratio log-density-one.	MOR; Pollard-Codex	all-N	open	derived
+M29	derived	Illogical	Four targets: exponent, constant, multiplicative, relative.	ATLAS	discipline	open	derived
+M30	derived	Distorted	Scale-change cost delta(L_D)/beta(D).	SCALE_COMPARISON	control	open	derived
+C01	creepy	Creepy	20-term plateau N=174..193/40.	b-file	analyze	open	verified
+C02	creepy	Uncanny Valley	Exact density 0.204 at 211 vs Behrend 0.006.	lab	scaling	open	computed
+C03	gap	Opposite	S(K) not tabulated.	A003002	compute	open	derived
+C04	hole	Creepy	Certificates not archived.	Ergezer	DRAT/LRAT	open	reported
+C05	concern	Creepy	Hard pocket 20/45, 2 T1c.	arXiv 2606.04016	replicate	open	reported
+C06	gap	Everything	No benchmark.	atlas	build	open	derived
+C07	concern	Creepy	Hard pocket may be solver artifact.	Ergezer	map	open	reported
+C08	blindspot	Creepy	Exact lane not asymptotic.	SciNet	tiers	open	reported
+C09	gap	Creepy	r_4/r_5/r_6 shallower.	OEIS	extend	open	verified
+C10	weird	Weird	Forest fire density unknown.	A229037	compute	open	reported
+C11	gap	Creepy	No data for N>211.	OEIS	extend	open	verified
+C12	gap	Creepy	No certificates for A003003-A003005.	OEIS	build	open	derived
+C13	issue	Everything	b-file CC-BY-NC.	OEIS	attribute	open	verified
+C14	gap	Weird	No visualization of extremal sets.	atlas	figures	open	derived
+C15	gap	Bizarre	No phase diagram.	atlas	plot	open	derived
+C16	gap	Creepy	No hardness map.	SAT	measure	open	derived
+C17	gap	Opposite	No LP dual computation.	lab	solve	open	derived
+C18	gap	Unreasonable	No RG iteration.	lab	compute	open	derived
+C19	gap	Uncanny Valley	No data collapse.	lab	fit	open	derived
+C20	gap	Everything	No benchmark leaderboard.	atlas	build	open	derived
+C21	issue	Creepy	43-witness not rechecked.	arXiv	replicate	open	reported
+C22	concern	Creepy	44-set may exist at 213+.	SAT	search	open	derived
+C23	gap	Illogical	No Lean proof of S(44).	Lean	encode	open	derived
+C24	weird	Weird	Non-unique extremal sets.	OEIS	enumerate	open	reported
+C25	gap	Creepy	No count of extremal sets.	lab	enumerate	open	derived
+C26	creepy	Creepy	Two-limit Salem-Spencer count: 1 vs 1.2915 at 3^j and 2*3^j.	lab E6	no-constant	open	computed
+C27	creepy	Uncanny Valley	Behrend normalized constant 2.45-10.97; 22 local maxima.	lab E8	fit	open	computed
+C28	creepy	Creepy	r3/r4 0.569 at 142; r4/r5 0.746; r5/r6 0.870.	lab E7	asymptotic?	open	computed
+X01	concern	Psycho	AI-proof ecosystem trust crisis.	Bloom	provenance	open	reported
+X02	conflict	Psycho	#3 open/Lean.	teorth	split	open	verified
+X03	blindspot	Psycho	Hostile seats not peer review.	audit	calibrate	open	reported
+X04	issue	Psycho	Lean weaker than paper.	docs 159	audit	open	reported
+X05	dilemma	Irrational	Prize mismatch.	prize	tiers	open	derived
+X06	nonsense	Nonsense	Public myths.	atlas	myth-busting	open	derived
+X07	blindspot	Unreasonable	Method monoculture.	literature	portfolio	open	reported
+X08	concern	Psycho	AI slop.	OpenAI	ladder	open	reported
+X09	issue	Everything	0thernes standards.	build-standard	ledger	open	verified
+X10	dilemma	Meta	Multi-model duplication.	atlas	seats	open	derived
+X11	concern	Psycho	teorth freeze hides status.	README	date	open	verified
+X12	concern	Psycho	Palomar not peer review.	Tao	label	open	reported
+X13	issue	Psycho	ai.viXra weak venue.	playbook	label	open	reported
+X14	conflict	Psycho	Formal vs informal credit.	sociology	rules	open	derived
+X15	dilemma	Meta	Open science vs priority.	game	mechanism	open	derived
+X16	concern	Psycho	198 pages not human-read.	audit	referee	open	reported
+X17	issue	Psycho	1.1M lines not human-read.	audit	review	open	reported
+X18	blindspot	Psycho	AI error rate unknown.	audit	measure	open	derived
+X19	concern	Psycho	Proof-claim economy.	Bloom	mechanism	open	reported
+X20	issue	Strange	0thernes LLC not formed.	playbook	name	open	reported
+X21	issue	Everything	License choice.	build-standard	MIT/CC	open	derived
+X22	gap	Everything	No living survey.	atlas	build	open	derived
+X23	gap	Everything	No replication protocol.	build	add	open	derived
+X24	concern	Unknown	Source staleness.	sources	dates	open	derived
+X25	issue	Meta	Model version drift.	seats	pin	open	derived
+X26	dilemma	Unreasonable	Speed vs 10-pass.	build	phases	open	derived
+X27	concern	Psycho	AI disclosure.	playbook	label	open	derived
+X28	gap	Irrational	No calibration.	market	run	open	derived
+X29	gap	Meta	No Shapley credit.	seats	implement	open	derived
+X30	blindspot	Meta	Team's own blindspots.	self-audit	matrix	open	derived
+X31	error	Strange	Prior dossier's arXiv ID for Bloom-Sisask 1/9 was wrong.	FRONTIER	correct	fixed	verified
+X32	error	Nonsense	'Shape pinned down' too strong; window allows no limit.	FRONTIER	correct	fixed	verified
+X33	concern	Strange	2026 velocity: Raghavan, Kiral, Pollard-Codex, MOR in months.	FRONTIER	living survey	open	reported
+X34	issue	Psycho	Kıral aiXiv 2611.03316 collides with arXiv graphene ID.	FRONTIER	cite Zenodo	open	verified

@@ -1,0 +1,2194 @@
+{
+  "generated": "2026-11-29T21:35:43",
+  "parts": {
+    "family_table_3_8": {
+      "": {
+        "density": "1",
+        "witness": "1",
+        "certificate": true,
+        "states": 0,
+        "seconds": 0.0
+      },
+      "1": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4,
+        "seconds": 0.0
+      },
+      "2": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 16,
+        "seconds": 0.001
+      },
+      "3": {
+        "density": "2/3",
+        "witness": "001110111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 64,
+        "seconds": 0.0
+      },
+      "4": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 256,
+        "seconds": 0.001
+      },
+      "5": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1024,
+        "seconds": 0.004
+      },
+      "6": {
+        "density": "2/3",
+        "witness": "001101110110111011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4096,
+        "seconds": 0.028
+      },
+      "7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 16384,
+        "seconds": 0.061
+      },
+      "8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 65536,
+        "seconds": 0.315
+      },
+      "1,2": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 13,
+        "seconds": 0.0
+      },
+      "1,3": {
+        "density": "4/7",
+        "witness": "0101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 44,
+        "seconds": 0.001
+      },
+      "1,4": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 149,
+        "seconds": 0.0
+      },
+      "1,5": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 504,
+        "seconds": 0.003
+      },
+      "1,6": {
+        "density": "8/13",
+        "witness": "0101101011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1705,
+        "seconds": 0.007
+      },
+      "1,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5768,
+        "seconds": 0.02
+      },
+      "1,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 19513,
+        "seconds": 0.077
+      },
+      "2,3": {
+        "density": "3/5",
+        "witness": "00111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 49,
+        "seconds": 0.001
+      },
+      "2,4": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 169,
+        "seconds": 0.0
+      },
+      "2,5": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 576,
+        "seconds": 0.003
+      },
+      "2,6": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1936,
+        "seconds": 0.006
+      },
+      "2,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6561,
+        "seconds": 0.026
+      },
+      "2,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 22201,
+        "seconds": 0.087
+      },
+      "3,4": {
+        "density": "3/5",
+        "witness": "0000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 196,
+        "seconds": 0.001
+      },
+      "3,5": {
+        "density": "5/8",
+        "witness": "00011111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 637,
+        "seconds": 0.004
+      },
+      "3,6": {
+        "density": "2/3",
+        "witness": "001110111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2197,
+        "seconds": 0.007
+      },
+      "3,7": {
+        "density": "8/13",
+        "witness": "0011001110111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7488,
+        "seconds": 0.034
+      },
+      "3,8": {
+        "density": "7/11",
+        "witness": "01010101111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 25344,
+        "seconds": 0.234
+      },
+      "4,5": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 784,
+        "seconds": 0.003
+      },
+      "4,6": {
+        "density": "3/5",
+        "witness": "0000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2401,
+        "seconds": 0.009
+      },
+      "4,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8281,
+        "seconds": 0.036
+      },
+      "4,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 28561,
+        "seconds": 0.095
+      },
+      "5,6": {
+        "density": "7/11",
+        "witness": "00110111011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3136,
+        "seconds": 0.022
+      },
+      "5,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9604,
+        "seconds": 0.042
+      },
+      "5,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 31213,
+        "seconds": 0.112
+      },
+      "6,7": {
+        "density": "12/19",
+        "witness": "0000000111111111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 12544,
+        "seconds": 0.045
+      },
+      "6,8": {
+        "density": "3/5",
+        "witness": "00101010111111010101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 38416,
+        "seconds": 0.171
+      },
+      "7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 50176,
+        "seconds": 0.337
+      },
+      "1,2,3": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 40,
+        "seconds": 0.0
+      },
+      "1,2,4": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 129,
+        "seconds": 0.001
+      },
+      "1,2,5": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 409,
+        "seconds": 0.001
+      },
+      "1,2,6": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1300,
+        "seconds": 0.005
+      },
+      "1,2,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4137,
+        "seconds": 0.014
+      },
+      "1,2,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 13152,
+        "seconds": 0.052
+      },
+      "1,3,4": {
+        "density": "4/7",
+        "witness": "0101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 124,
+        "seconds": 0.0
+      },
+      "1,3,5": {
+        "density": "6/11",
+        "witness": "01010101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 380,
+        "seconds": 0.002
+      },
+      "1,3,6": {
+        "density": "4/7",
+        "witness": "0101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1170,
+        "seconds": 0.003
+      },
+      "1,3,7": {
+        "density": "8/15",
+        "witness": "010101010101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3590,
+        "seconds": 0.013
+      },
+      "1,3,8": {
+        "density": "4/7",
+        "witness": "0101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 10970,
+        "seconds": 0.039
+      },
+      "1,4,5": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 437,
+        "seconds": 0.001
+      },
+      "1,4,6": {
+        "density": "3/5",
+        "witness": "01011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1320,
+        "seconds": 0.006
+      },
+      "1,4,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4177,
+        "seconds": 0.012
+      },
+      "1,4,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 12996,
+        "seconds": 0.049
+      },
+      "1,5,6": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1469,
+        "seconds": 0.005
+      },
+      "1,5,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4441,
+        "seconds": 0.01
+      },
+      "1,5,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 13683,
+        "seconds": 0.033
+      },
+      "1,6,7": {
+        "density": "8/13",
+        "witness": "0101101011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4952,
+        "seconds": 0.012
+      },
+      "1,6,8": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 14953,
+        "seconds": 0.065
+      },
+      "1,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 16796,
+        "seconds": 0.041
+      },
+      "2,3,4": {
+        "density": "4/7",
+        "witness": "0001111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 140,
+        "seconds": 0.002
+      },
+      "2,3,5": {
+        "density": "4/7",
+        "witness": "0001111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 428,
+        "seconds": 0.001
+      },
+      "2,3,6": {
+        "density": "4/7",
+        "witness": "00110011100111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1361,
+        "seconds": 0.004
+      },
+      "2,3,7": {
+        "density": "3/5",
+        "witness": "00111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4180,
+        "seconds": 0.019
+      },
+      "2,3,8": {
+        "density": "3/5",
+        "witness": "00111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 12839,
+        "seconds": 0.031
+      },
+      "2,4,5": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 529,
+        "seconds": 0.001
+      },
+      "2,4,6": {
+        "density": "1/2",
+        "witness": "00101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1600,
+        "seconds": 0.005
+      },
+      "2,4,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5184,
+        "seconds": 0.011
+      },
+      "2,4,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 16641,
+        "seconds": 0.041
+      },
+      "2,5,6": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1657,
+        "seconds": 0.005
+      },
+      "2,5,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4864,
+        "seconds": 0.011
+      },
+      "2,5,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 15200,
+        "seconds": 0.039
+      },
+      "2,6,7": {
+        "density": "5/9",
+        "witness": "001100111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5329,
+        "seconds": 0.015
+      },
+      "2,6,8": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 15376,
+        "seconds": 0.052
+      },
+      "2,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 18774,
+        "seconds": 0.077
+      },
+      "3,4,5": {
+        "density": "4/7",
+        "witness": "0001111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 532,
+        "seconds": 0.003
+      },
+      "3,4,6": {
+        "density": "3/5",
+        "witness": "0000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1581,
+        "seconds": 0.006
+      },
+      "3,4,7": {
+        "density": "3/5",
+        "witness": "0000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5025,
+        "seconds": 0.018
+      },
+      "3,4,8": {
+        "density": "4/7",
+        "witness": "0101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 16048,
+        "seconds": 0.072
+      },
+      "3,5,6": {
+        "density": "10/17",
+        "witness": "00001111100011111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1849,
+        "seconds": 0.008
+      },
+      "3,5,7": {
+        "density": "10/17",
+        "witness": "01010101010101111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5473,
+        "seconds": 0.032
+      },
+      "3,5,8": {
+        "density": "8/13",
+        "witness": "0101010101111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 16552,
+        "seconds": 0.06
+      },
+      "3,6,7": {
+        "density": "8/13",
+        "witness": "0011001110111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6877,
+        "seconds": 0.04
+      },
+      "3,6,8": {
+        "density": "3/5",
+        "witness": "01010101101010101111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 21160,
+        "seconds": 0.113
+      },
+      "3,7,8": {
+        "density": "3/5",
+        "witness": "00111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 21905,
+        "seconds": 0.087
+      },
+      "4,5,6": {
+        "density": "4/7",
+        "witness": "00000011111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2032,
+        "seconds": 0.006
+      },
+      "4,5,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5847,
+        "seconds": 0.014
+      },
+      "4,5,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 18231,
+        "seconds": 0.079
+      },
+      "4,6,7": {
+        "density": "3/5",
+        "witness": "0000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6724,
+        "seconds": 0.038
+      },
+      "4,6,8": {
+        "density": "4/7",
+        "witness": "00001011111101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 19600,
+        "seconds": 0.074
+      },
+      "4,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 24025,
+        "seconds": 0.108
+      },
+      "5,6,7": {
+        "density": "10/17",
+        "witness": "00000001111111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8128,
+        "seconds": 0.028
+      },
+      "5,6,8": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 21925,
+        "seconds": 0.111
+      },
+      "5,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 26164,
+        "seconds": 0.11
+      },
+      "6,7,8": {
+        "density": "3/5",
+        "witness": "00000000111111111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 32512,
+        "seconds": 0.142
+      },
+      "1,2,3,4": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 106,
+        "seconds": 0.0
+      },
+      "1,2,3,5": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 307,
+        "seconds": 0.002
+      },
+      "1,2,3,6": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 906,
+        "seconds": 0.003
+      },
+      "1,2,3,7": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2625,
+        "seconds": 0.009
+      },
+      "1,2,3,8": {
+        "density": "8/17",
+        "witness": "00010110100011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7578,
+        "seconds": 0.03
+      },
+      "1,2,4,5": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 374,
+        "seconds": 0.002
+      },
+      "1,2,4,6": {
+        "density": "1/2",
+        "witness": "00101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1099,
+        "seconds": 0.004
+      },
+      "1,2,4,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3365,
+        "seconds": 0.01
+      },
+      "1,2,4,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 10133,
+        "seconds": 0.043
+      },
+      "1,2,5,6": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1161,
+        "seconds": 0.005
+      },
+      "1,2,5,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3416,
+        "seconds": 0.011
+      },
+      "1,2,5,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 10209,
+        "seconds": 0.032
+      },
+      "1,2,6,7": {
+        "density": "1/2",
+        "witness": "00101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3541,
+        "seconds": 0.012
+      },
+      "1,2,6,8": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 10163,
+        "seconds": 0.031
+      },
+      "1,2,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 11588,
+        "seconds": 0.044
+      },
+      "1,3,4,5": {
+        "density": "6/13",
+        "witness": "00010110001101000110101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 333,
+        "seconds": 0.003
+      },
+      "1,3,4,6": {
+        "density": "4/7",
+        "witness": "0101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 944,
+        "seconds": 0.002
+      },
+      "1,3,4,7": {
+        "density": "8/17",
+        "witness": "00011000110101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2744,
+        "seconds": 0.012
+      },
+      "1,3,4,8": {
+        "density": "4/7",
+        "witness": "0101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8005,
+        "seconds": 0.023
+      },
+      "1,3,5,6": {
+        "density": "6/11",
+        "witness": "01010101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1039,
+        "seconds": 0.003
+      },
+      "1,3,5,7": {
+        "density": "8/15",
+        "witness": "010101010101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2935,
+        "seconds": 0.01
+      },
+      "1,3,5,8": {
+        "density": "6/11",
+        "witness": "01010101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8369,
+        "seconds": 0.031
+      },
+      "1,3,6,7": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3389,
+        "seconds": 0.012
+      },
+      "1,3,6,8": {
+        "density": "4/7",
+        "witness": "0101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9853,
+        "seconds": 0.029
+      },
+      "1,3,7,8": {
+        "density": "8/15",
+        "witness": "010101010101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9730,
+        "seconds": 0.03
+      },
+      "1,4,5,6": {
+        "density": "12/25",
+        "witness": "0001011001101000110101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1156,
+        "seconds": 0.007
+      },
+      "1,4,5,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3314,
+        "seconds": 0.008
+      },
+      "1,4,5,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9619,
+        "seconds": 0.04
+      },
+      "1,4,6,7": {
+        "density": "5/9",
+        "witness": "001011010110101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3593,
+        "seconds": 0.01
+      },
+      "1,4,6,8": {
+        "density": "4/7",
+        "witness": "0101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 10096,
+        "seconds": 0.032
+      },
+      "1,4,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 11532,
+        "seconds": 0.039
+      },
+      "1,5,6,7": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3863,
+        "seconds": 0.017
+      },
+      "1,5,6,8": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 10663,
+        "seconds": 0.038
+      },
+      "1,5,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 12051,
+        "seconds": 0.046
+      },
+      "1,6,7,8": {
+        "density": "20/41",
+        "witness": "00011000110001101101011000110001101011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 13052,
+        "seconds": 0.064
+      },
+      "2,3,4,5": {
+        "density": "4/7",
+        "witness": "0001111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 391,
+        "seconds": 0.001
+      },
+      "2,3,4,6": {
+        "density": "1/2",
+        "witness": "00001111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1144,
+        "seconds": 0.004
+      },
+      "2,3,4,7": {
+        "density": "6/11",
+        "witness": "00011100111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3420,
+        "seconds": 0.011
+      },
+      "2,3,4,8": {
+        "density": "5/9",
+        "witness": "000111001110001111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 10133,
+        "seconds": 0.029
+      },
+      "2,3,5,6": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1189,
+        "seconds": 0.003
+      },
+      "2,3,5,7": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3245,
+        "seconds": 0.009
+      },
+      "2,3,5,8": {
+        "density": "20/43",
+        "witness": "0001011000101100011110001101000110100011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9330,
+        "seconds": 0.065
+      },
+      "2,3,6,7": {
+        "density": "5/9",
+        "witness": "001100111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3809,
+        "seconds": 0.01
+      },
+      "2,3,6,8": {
+        "density": "4/7",
+        "witness": "00110011100111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 10771,
+        "seconds": 0.028
+      },
+      "2,3,7,8": {
+        "density": "3/5",
+        "witness": "00111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 11296,
+        "seconds": 0.032
+      },
+      "2,4,5,6": {
+        "density": "1/2",
+        "witness": "00001111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1408,
+        "seconds": 0.004
+      },
+      "2,4,5,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4004,
+        "seconds": 0.023
+      },
+      "2,4,5,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 12152,
+        "seconds": 0.046
+      },
+      "2,4,6,7": {
+        "density": "1/2",
+        "witness": "00101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4225,
+        "seconds": 0.019
+      },
+      "2,4,6,8": {
+        "density": "4/9",
+        "witness": "000010100101100111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 11236,
+        "seconds": 0.04
+      },
+      "2,4,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 14341,
+        "seconds": 0.06
+      },
+      "2,5,6,7": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4159,
+        "seconds": 0.019
+      },
+      "2,5,6,8": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 11164,
+        "seconds": 0.038
+      },
+      "2,5,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 13072,
+        "seconds": 0.055
+      },
+      "2,6,7,8": {
+        "density": "10/19",
+        "witness": "0001100111001110011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 13577,
+        "seconds": 0.06
+      },
+      "3,4,5,6": {
+        "density": "5/9",
+        "witness": "000011111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1380,
+        "seconds": 0.007
+      },
+      "3,4,5,7": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3875,
+        "seconds": 0.015
+      },
+      "3,4,5,8": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 11477,
+        "seconds": 0.055
+      },
+      "3,4,6,7": {
+        "density": "3/5",
+        "witness": "0000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4618,
+        "seconds": 0.016
+      },
+      "3,4,6,8": {
+        "density": "4/7",
+        "witness": "0101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 13664,
+        "seconds": 0.063
+      },
+      "3,4,7,8": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 14148,
+        "seconds": 0.071
+      },
+      "3,5,6,7": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5137,
+        "seconds": 0.021
+      },
+      "3,5,6,8": {
+        "density": "6/11",
+        "witness": "01010101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 14160,
+        "seconds": 0.054
+      },
+      "3,5,7,8": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 14567,
+        "seconds": 0.089
+      },
+      "3,6,7,8": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 18808,
+        "seconds": 0.085
+      },
+      "4,5,6,7": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4998,
+        "seconds": 0.036
+      },
+      "4,5,6,8": {
+        "density": "4/7",
+        "witness": "00000011111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 13394,
+        "seconds": 0.052
+      },
+      "4,5,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 15951,
+        "seconds": 0.058
+      },
+      "4,6,7,8": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 17325,
+        "seconds": 0.085
+      },
+      "5,6,7,8": {
+        "density": "5/9",
+        "witness": "000000001111111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 19210,
+        "seconds": 0.08
+      },
+      "1,2,3,4,5": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 278,
+        "seconds": 0.001
+      },
+      "1,2,3,4,6": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 774,
+        "seconds": 0.003
+      },
+      "1,2,3,4,7": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2171,
+        "seconds": 0.007
+      },
+      "1,2,3,4,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6060,
+        "seconds": 0.021
+      },
+      "1,2,3,5,6": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 821,
+        "seconds": 0.004
+      },
+      "1,2,3,5,7": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2225,
+        "seconds": 0.008
+      },
+      "1,2,3,5,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6086,
+        "seconds": 0.026
+      },
+      "1,2,3,6,7": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2490,
+        "seconds": 0.009
+      },
+      "1,2,3,6,8": {
+        "density": "8/17",
+        "witness": "00010110100011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6893,
+        "seconds": 0.027
+      },
+      "1,2,3,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6905,
+        "seconds": 0.038
+      },
+      "1,2,4,5,6": {
+        "density": "8/17",
+        "witness": "00000011011011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 994,
+        "seconds": 0.005
+      },
+      "1,2,4,5,7": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2844,
+        "seconds": 0.009
+      },
+      "1,2,4,5,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8181,
+        "seconds": 0.025
+      },
+      "1,2,4,6,7": {
+        "density": "1/2",
+        "witness": "00101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2863,
+        "seconds": 0.013
+      },
+      "1,2,4,6,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7621,
+        "seconds": 0.029
+      },
+      "1,2,4,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9208,
+        "seconds": 0.041
+      },
+      "1,2,5,6,7": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2956,
+        "seconds": 0.011
+      },
+      "1,2,5,6,8": {
+        "density": "4/7",
+        "witness": "0011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7963,
+        "seconds": 0.026
+      },
+      "1,2,5,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9073,
+        "seconds": 0.025
+      },
+      "1,2,6,7,8": {
+        "density": "4/9",
+        "witness": "000000101101101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9025,
+        "seconds": 0.061
+      },
+      "1,3,4,5,6": {
+        "density": "4/9",
+        "witness": "001010101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 841,
+        "seconds": 0.003
+      },
+      "1,3,4,5,7": {
+        "density": "4/9",
+        "witness": "001010011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2251,
+        "seconds": 0.008
+      },
+      "1,3,4,5,8": {
+        "density": "6/13",
+        "witness": "00010110001101000110101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6176,
+        "seconds": 0.026
+      },
+      "1,3,4,6,7": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2591,
+        "seconds": 0.01
+      },
+      "1,3,4,6,8": {
+        "density": "4/7",
+        "witness": "0101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7240,
+        "seconds": 0.021
+      },
+      "1,3,4,7,8": {
+        "density": "8/17",
+        "witness": "00011000110101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7159,
+        "seconds": 0.027
+      },
+      "1,3,5,6,7": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2780,
+        "seconds": 0.011
+      },
+      "1,3,5,6,8": {
+        "density": "6/11",
+        "witness": "01010101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7510,
+        "seconds": 0.037
+      },
+      "1,3,5,7,8": {
+        "density": "8/15",
+        "witness": "010101010101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7517,
+        "seconds": 0.034
+      },
+      "1,3,6,7,8": {
+        "density": "8/17",
+        "witness": "00101010100110011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8799,
+        "seconds": 0.064
+      },
+      "1,4,5,6,7": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2860,
+        "seconds": 0.014
+      },
+      "1,4,5,6,8": {
+        "density": "12/25",
+        "witness": "0001011001101000110101011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7441,
+        "seconds": 0.057
+      },
+      "1,4,5,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8757,
+        "seconds": 0.03
+      },
+      "1,4,6,7,8": {
+        "density": "16/35",
+        "witness": "00001011010110001101011010000110011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9022,
+        "seconds": 0.053
+      },
+      "1,5,6,7,8": {
+        "density": "7/15",
+        "witness": "000101010110011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9425,
+        "seconds": 0.073
+      },
+      "2,3,4,5,6": {
+        "density": "1/2",
+        "witness": "00001111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1025,
+        "seconds": 0.005
+      },
+      "2,3,4,5,7": {
+        "density": "4/9",
+        "witness": "000001111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2741,
+        "seconds": 0.014
+      },
+      "2,3,4,5,8": {
+        "density": "6/13",
+        "witness": "0000111000111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7804,
+        "seconds": 0.066
+      },
+      "2,3,4,6,7": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3097,
+        "seconds": 0.018
+      },
+      "2,3,4,6,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8281,
+        "seconds": 0.037
+      },
+      "2,3,4,7,8": {
+        "density": "6/11",
+        "witness": "00011100111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8914,
+        "seconds": 0.049
+      },
+      "2,3,5,6,7": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3043,
+        "seconds": 0.017
+      },
+      "2,3,5,6,8": {
+        "density": "4/9",
+        "witness": "000011011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8038,
+        "seconds": 0.071
+      },
+      "2,3,5,7,8": {
+        "density": "4/9",
+        "witness": "001010011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8219,
+        "seconds": 0.036
+      },
+      "2,3,6,7,8": {
+        "density": "10/19",
+        "witness": "0001100111001110011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9767,
+        "seconds": 0.048
+      },
+      "2,4,5,6,7": {
+        "density": "8/17",
+        "witness": "00000001111001111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3397,
+        "seconds": 0.013
+      },
+      "2,4,5,6,8": {
+        "density": "4/9",
+        "witness": "001001011010010011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 8678,
+        "seconds": 0.053
+      },
+      "2,4,5,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 10668,
+        "seconds": 0.036
+      },
+      "2,4,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 10196,
+        "seconds": 0.041
+      },
+      "2,5,6,7,8": {
+        "density": "6/13",
+        "witness": "0001001111001",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9881,
+        "seconds": 0.063
+      },
+      "3,4,5,6,7": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 3643,
+        "seconds": 0.014
+      },
+      "3,4,5,6,8": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9981,
+        "seconds": 0.038
+      },
+      "3,4,5,7,8": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 10280,
+        "seconds": 0.044
+      },
+      "3,4,6,7,8": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 12371,
+        "seconds": 0.07
+      },
+      "3,5,6,7,8": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 12765,
+        "seconds": 0.059
+      },
+      "4,5,6,7,8": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 12087,
+        "seconds": 0.081
+      },
+      "1,2,3,4,5,6": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 705,
+        "seconds": 0.003
+      },
+      "1,2,3,4,5,7": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1861,
+        "seconds": 0.007
+      },
+      "1,2,3,4,5,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5004,
+        "seconds": 0.02
+      },
+      "1,2,3,4,6,7": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2046,
+        "seconds": 0.008
+      },
+      "1,2,3,4,6,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5427,
+        "seconds": 0.019
+      },
+      "1,2,3,4,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5565,
+        "seconds": 0.02
+      },
+      "1,2,3,5,6,7": {
+        "density": "1/2",
+        "witness": "0011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2120,
+        "seconds": 0.007
+      },
+      "1,2,3,5,6,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5543,
+        "seconds": 0.024
+      },
+      "1,2,3,5,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5532,
+        "seconds": 0.031
+      },
+      "1,2,3,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6322,
+        "seconds": 0.025
+      },
+      "1,2,4,5,6,7": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2424,
+        "seconds": 0.01
+      },
+      "1,2,4,5,6,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6149,
+        "seconds": 0.024
+      },
+      "1,2,4,5,7,8": {
+        "density": "2/3",
+        "witness": "011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7521,
+        "seconds": 0.026
+      },
+      "1,2,4,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6990,
+        "seconds": 0.028
+      },
+      "1,2,5,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7067,
+        "seconds": 0.038
+      },
+      "1,3,4,5,6,7": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2136,
+        "seconds": 0.009
+      },
+      "1,3,4,5,6,8": {
+        "density": "4/9",
+        "witness": "001010101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5589,
+        "seconds": 0.021
+      },
+      "1,3,4,5,7,8": {
+        "density": "4/9",
+        "witness": "001010011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5616,
+        "seconds": 0.021
+      },
+      "1,3,4,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6516,
+        "seconds": 0.029
+      },
+      "1,3,5,6,7,8": {
+        "density": "6/13",
+        "witness": "0010101010101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6780,
+        "seconds": 0.032
+      },
+      "1,4,5,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6775,
+        "seconds": 0.035
+      },
+      "2,3,4,5,6,7": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2551,
+        "seconds": 0.011
+      },
+      "2,3,4,5,6,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6578,
+        "seconds": 0.028
+      },
+      "2,3,4,5,7,8": {
+        "density": "4/9",
+        "witness": "001010011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6897,
+        "seconds": 0.029
+      },
+      "2,3,4,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7569,
+        "seconds": 0.033
+      },
+      "2,3,5,6,7,8": {
+        "density": "4/9",
+        "witness": "001010011",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7275,
+        "seconds": 0.046
+      },
+      "2,4,5,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7887,
+        "seconds": 0.029
+      },
+      "3,4,5,6,7,8": {
+        "density": "6/11",
+        "witness": "00000111111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 9142,
+        "seconds": 0.036
+      },
+      "1,2,3,4,5,6,7": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1760,
+        "seconds": 0.007
+      },
+      "1,2,3,4,5,6,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4485,
+        "seconds": 0.018
+      },
+      "1,2,3,4,5,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4602,
+        "seconds": 0.016
+      },
+      "1,2,3,4,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5024,
+        "seconds": 0.027
+      },
+      "1,2,3,5,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5063,
+        "seconds": 0.018
+      },
+      "1,2,4,5,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5665,
+        "seconds": 0.02
+      },
+      "1,3,4,5,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 5105,
+        "seconds": 0.019
+      },
+      "2,3,4,5,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 6005,
+        "seconds": 0.026
+      },
+      "1,2,3,4,5,6,7,8": {
+        "density": "4/9",
+        "witness": "000101101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 4151,
+        "seconds": 0.013
+      }
+    },
+    "minimal_families_at_4_9": [],
+    "maximal_families_above_4_9": [],
+    "counts": {
+      "families_total": 256,
+      "families_at_exactly_4_9": 54,
+      "families_above_4_9": 202,
+      "families_below_4_9": 0
+    },
+    "extended_cutoffs": {
+      "k=3,D=14": {
+        "density": "6/19",
+        "witness": "0000000101001100101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 425859,
+        "seconds": 5.86
+      },
+      "k=3,D=15": {
+        "density": "6/19",
+        "witness": "0000000101001100101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 880288,
+        "seconds": 11.07
+      },
+      "k=3,D=16": {
+        "density": "6/19",
+        "witness": "0000000101001100101",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 1794256,
+        "seconds": 21.39
+      },
+      "k=4,D=7": {
+        "density": "6/11",
+        "witness": "00010110111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 386543,
+        "seconds": 2.77
+      },
+      "k=4,D=8": {
+        "density": "6/11",
+        "witness": "00010110111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 2021678,
+        "seconds": 14.78
+      },
+      "k=5,D=6": {
+        "density": "11/17",
+        "witness": "0001011101101110100011110111101111",
+        "certificate": true,
+        "witness_verified": true,
+        "states": 7316300,
+        "seconds": 105.86
+      }
+    },
+    "cyclic_cap_period_table": {
+      "D=1": {
+        "density": "2/3",
+        "period": 3,
+        "cap": 2
+      },
+      "D=2": {
+        "density": "2/3",
+        "period": 3,
+        "cap": 2
+      },
+      "D=3": {
+        "density": "1/2",
+        "period": 4,
+        "cap": 2
+      },
+      "D=4": {
+        "density": "4/9",
+        "period": 9,
+        "cap": 4
+      },
+      "D=5": {
+        "density": "4/9",
+        "period": 9,
+        "cap": 4
+      },
+      "D=6": {
+        "density": "4/9",
+        "period": 9,
+        "cap": 4
+      },
+      "D=7": {
+        "density": "4/9",
+        "period": 9,
+        "cap": 4
+      },
+      "D=8": {
+        "density": "4/9",
+        "period": 9,
+        "cap": 4
+      },
+      "D=9": {
+        "density": "2/5",
+        "period": 10,
+        "cap": 4
+      },
+      "D=10": {
+        "density": "4/11",
+        "period": 11,
+        "cap": 4
+      },
+      "D=11": {
+        "density": "1/3",
+        "period": 12,
+        "cap": 4
+      },
+      "D=12": {
+        "density": "6/19",
+        "period": 19,
+        "cap": 6
+      },
+      "D=13": {
+        "density": "6/19",
+        "period": 19,
+        "cap": 6
+      },
+      "D=14": {
+        "density": "6/19",
+        "period": 19,
+        "cap": 6
+      },
+      "D=15": {
+        "density": "6/19",
+        "period": 19,
+        "cap": 6
+      },
+      "D=16": {
+        "density": "6/19",
+        "period": 19,
+        "cap": 6
+      }
+    }
+  }
+}

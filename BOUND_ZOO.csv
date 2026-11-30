@@ -1,0 +1,43 @@
+id,object,bound,author_year,type,shape,label,source
+B001,k=3,r_3(N) <= N exp(-c (log N / log log N)^(1/6)),Raghavan 2026,upper,stretched-exponential in log N / log log N,reported,arXiv 2603.27045v3 Thm 1.4
+B002,k=3,r_3(N) <= N exp(-c (log N)^(1/6)),Kıral 2026,upper,claimed removal of log log loss,unverified,Zenodo 24643030
+B003,k=3,r_3(N) <= N exp(-c (log N)^(1/9)),Bloom-Sisask 2023,upper,superseded by Raghavan,verified,arXiv 2309.02353
+B004,k=3,r_3(N) <= N exp(-c (log N)^(1/12)),Kelley-Meka 2023,upper,first quasipolynomial,verified,arXiv 2302.05537
+B005,k=3,r_3(N) <= N / (log N)^(1+c),Bloom-Sisask 2020,upper,broke log barrier,verified,arXiv 2007.03528
+B006,k=3,r_3(N) <= N (log log N)^5 / log N,Sanders 2011,upper,log barrier,verified,Ann. Math. 174
+B007,k=3,r_3(N) = O(N / log log N),Roth 1953,upper,first nontrivial,verified,J. London Math. Soc. 28
+B008,k=3,r_3(N) >= N exp(-(2.220+o(1)) sqrt(log N)),EHPS 2024,lower,best known constant (natural log),reported,arXiv 2406.12290
+B009,k=3,r_3(N) >= N 2^(-(2.667+o(1)) sqrt(log_2 N)),EHPS 2024,lower,base-2 form of B008,reported,arXiv 2406.12290
+B010,k=3,r_3(N) >= N 2^(-(2.828+o(1)) sqrt(log_2 N)),Behrend 1946,lower,classical sphere,verified,PNAS 32
+B011,k=4,r_4(N) <= N / (log N)^c,Green-Tao 2017,upper,some c>0,verified,Mathematika 63
+B012,k>=5,r_k(N) <= N / exp((log log N)^(c_k)),Leng-Sah-Sawhney 2024,upper,"c_k>0, not summable",verified,arXiv 2402.17995
+B013,k>=3,r_k(N) <= C_k N exp(-c_k (log N)^(eps_k)),OpenAI 2026,upper,paper-only; all k,paper-only,OpenAI Math family 159
+B014,k>=3,r_k(N) <= C N exp(-c (log log N)^(1+eta)),OpenAI 2026 Lean,upper,kernel-checked weaker bound,proof-checked,lean/OAI/.../Model.lean
+B015,k>=3,r_k(N) >= N exp(-C_k (log N)^(1/ceil(log2 k))),Rankin/O'Bryant/Hunter,lower,digital staircase,reported,Rankin 1961; O'Bryant 2011; Hunter 2024
+B016,k=3,r_3(211)=43,OEIS A003002,exact,last tabulated,verified,OEIS b-file
+B017,k=3,"r_3(212) in {43,44}",Ergezer 2026,exact-partial,hard pocket,reported,arXiv 2606.04016
+B018,k=4,r_4(142)=58,OEIS A003003,exact,last tabulated,verified,OEIS b-file
+B019,k=5,r_5(115)=67,OEIS A003004,exact,last tabulated,verified,OEIS b-file
+B020,k=6,r_6(147)=95,OEIS A003005,exact,last tabulated,verified,OEIS b-file
+B021,"k=3,D=12",beta_3(12)=56/177,Raff-Zeilberger; verified,bounded-difference,period 177,verified,finite_range.json
+B022,"k=3,D=13",beta_3(13)=6/19,Raff-Zeilberger; verified,bounded-difference,period 19,verified,finite_range.json
+B023,"k=3,D=19","8/27 <= alpha_{3,19} <= 875/2774 < 6/19",codex computation,bounded-difference,exact value open,reported,erdos142-codex-computation
+B024,k=3,G_3 = log(N/r_3); 1/6 <= liminf log G_3/loglog N <= limsup <= 1/2,synthesis,window,defect exponent,derived,ATLAS section 1
+B025,k=3,r_3/r_4 at N=142 is 0.568965...,opus lab,finite ratio,decreasing in N?,computed,lab_results.json E7
+B026,k=4,r_4/r_5 at N=115 is 0.746268...,opus lab,finite ratio,decreasing in N?,computed,lab_results.json E7
+B027,k=5,r_5/r_6 at N=115 is 0.870129...,opus lab,finite ratio,increasing in k at fixed N,computed,lab_results.json E7
+B028,k=3,"r_3/r_4 -> 0 for some fixed j in {3,...,64}",FRONTIER,derived,some adjacent ratio has liminf 0,derived,FRONTIER section 3
+B029,#3,divergent reciprocal sum => arbitrarily long APs,OpenAI 2026 / Bloom-Sisask k=3,theorem,k=3 verified; k>=4 paper-only,mixed,erdosproblems.com/3
+B030,#140,r_3(N) << N/(log N)^C for all C,Kelley-Meka 2023,theorem,k=3,verified,erdosproblems.com/140
+B031,#139,r_k(N)=o(N),Szemerédi 1975,theorem,all fixed k,verified,Acta Arith. 27
+B032,cap set F_3^n,2.2^n <= r_3(F_3^n) <= 2.756^n,Edell; Ellenberg-Gijswijt,bounds,exact base open,reported,Annals 2017
+B033,sum-free,max = ceil(N/2),classical,exact,top half / odds,verified,folklore
+B034,Sidon,F_2(N) ~ sqrt(N),Erdős-Turán,exact asymptotic,constant 1,verified,classical
+B035,"R(3,k)","R(3,k) ~ k^2/log k",Ajtai-Komlós-Szemerédi,exact asymptotic,constant 1,verified,classical
+B036,no-three-in-line,n <= max <= 2n,classical,bounds,exact open,verified,classical
+B037,distinct distances,Omega(N/log N) <= D(N) <= O(N/sqrt(log N)),Guth-Katz etc.,bounds,exponent open,reported,Annals 2015
+B038,"van der Waerden W(2,k)",exponential bounds,classical,bounds,exact open,verified,classical
+B039,Hales-Jewett density,solved (qualitative),Polymath 2016,theorem,exact open,verified,Annals 2017
+B040,Kakeya finite field,solved,Dvir 2009,theorem,real case open,verified,JAMS 2009
+B041,Ruzsa translation-invariant,generic power-law,Ruzsa,conjecture,AP equation degenerate,reported,Ruzsa 1993
+B042,order of magnitude,unknown for any k,open,open,fine log-power open,verified,erdosproblems.com/142

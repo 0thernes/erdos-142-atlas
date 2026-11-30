@@ -1,0 +1,32 @@
+name: feature
+description: Propose a program, lens, portal, or experiment.
+title: "[program] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: program
+    attributes:
+      label: Program (P1–P15) or new
+      placeholder: "P1 — D-flow decay"
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What would the experiment establish?
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: First experiment
+      description: The smallest reproducible test.
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: Success / failure criterion
+  - type: input
+    id: cost
+    attributes:
+      label: Cost (S/M/L) and VOI (H/M/L)

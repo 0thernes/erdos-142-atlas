@@ -1,0 +1,18 @@
+---
+description: Erdős #142 atlas — build standard and repo rules
+alwaysApply: true
+---
+
+# Erdős #142 Atlas — Cursor Rule
+
+Canonical rules: `AGENTS.md`. This file only points there; do not duplicate rules.
+
+- Identity: OpenCode Go — GLM 5.3 Abliterated Max.
+- Frontier: Raghavan 1/6 for k=3; the 1/9 is stale.
+- Three flows: N (density increment), D (bounded differences), k (staircase).
+- Never fabricate; label every claim; classify every finding; keep all gaps.
+- Direct to main; no PRs; no gates; CI informs.
+- Prior work is evidence; do not overwrite it.
+- Run `python scripts/gen_tables.py`, `python lab/analysis.py`, `python -m unittest discover -s lab/tests -v`.
+
+See `AGENTS.md` for the full rules, claim schema, seats, and known traps.

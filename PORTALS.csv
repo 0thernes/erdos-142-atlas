@@ -1,0 +1,61 @@
+domain,tunnel,distance,type,risk,first_experiment
+cap sets F_3^n,polynomial method; slice rank; 2.2^n vs 2.756^n,near,theorem,low,compare exponent bases
+sum-free sets,exact N/2; top-half construction,near,theorem,low,Ruzsa comparison
+Sidon sets,sqrt(N); Erdos-Turan; greedy/Singer,near,theorem,low,energy comparison
+difference sets,Singer difference sets; cyclic codes,near,theorem,low,AP code scheme
+dissociated sets,entropy; Freiman dimension,near,theorem,low,rank/entropy bound
+Freiman homomorphisms,small doubling structure,near,theorem,low,inverse theorem test
+Bohr sets,almost periodicity; density increment,near,theorem,low,beta function
+Ruzsa translation-invariant,generic power-law vs AP subpower,medium,heuristic,medium,degeneracy test
+additive energy/BSG,structure vs randomness; U^2 inverse,near,theorem,low,energy of Behrend
+higher-order Fourier,U^{s+1} inverse; nilsequences,near,theorem,low,LSS audit
+ergodic theory,Furstenberg correspondence; multiple recurrence,near,theorem,low,quantitative ergodic
+entropy decrement,qualitative Szemeredi,near,theorem,low,entropy bridge
+hypergraph removal,qualitative; containers,medium,theorem,medium,container bound
+hypergraph containers,independence bounds,medium,method,medium,AP container
+flag algebras,Turan density; AP hypergraph,medium,method,medium,flag bound
+Ramsey theory,"R(3,k) ~ k^2/log k",near,theorem,low,matching-bound lesson
+van der Waerden,"coloring vs density; W(2,k) unknown",near,heuristic,low,coloring dual
+Hales-Jewett,density version solved,near,theorem,low,line structure
+finite geometry,"arcs, ovals, blocking sets",medium,theorem,medium,polarity graph
+no-three-in-line,2D line problem; n-2n,medium,heuristic,medium,dimension heuristic
+Kakeya,finite field solved; real open,medium,heuristic,medium,polynomial method limit
+distinct distances,N/sqrt(log N); geometric gap,medium,heuristic,medium,gap comparison
+convex geometry,Brunn-Minkowski; midpoint-free; isoperimetry,near,method,low,discrete isoperimetry
+geometry of numbers,Minkowski; lattice sphere packing,medium,theorem,medium,lattice construction
+coding theory,constant-weight codes; Delsarte LP; Plotkin,medium,theorem,medium,AP association scheme
+sphere packing,Behrend sphere; Hermite constant,medium,heuristic,medium,constant optimization
+LP/SDP,integrality gap; Lasserre; SoS degree,near,method,low,level-1 gap
+proof complexity,DRAT/LRAT; proof strength,medium,method,medium,certificate size
+model theory,definability; o-minimality,far,heuristic,high,definability of r_k
+reverse mathematics,proof strength of Szemeredi,far,heuristic,high,proof strength
+category theory,adjunction; coalgebra; fixed point,far,metaphor,high,r adjoint S
+information theory,MDL; Kolmogorov; VOI,medium,method,medium,formula compression
+game theory,prize; mechanism design; prediction market,near,method,low,seat scoring
+dynamical systems,RG; beta function; attractor,medium,heuristic,medium,three flows
+harmonic analysis,Fourier; uncertainty; Bohr,near,theorem,low,uncertainty bound
+discrepancy theory,lower bounds; constructions,medium,theorem,medium,discrepancy of Behrend
+extremal graph theory,Turan; independence; containers,near,theorem,low,hypergraph analogy
+matroid theory,independence; rank,far,heuristic,high,matroid AP
+design theory,block designs; constant-weight codes,medium,theorem,medium,design construction
+combinatorial optimization,ILP/SAT/CP; branch-and-bound,near,method,low,hard pocket
+SAT/CP,exact values; hard pocket; DRAT,near,method,low,N=212
+numerical analysis,finite-size scaling; fitting,near,method,low,data collapse
+statistical mechanics,phase transition; RG; spin glass,far,heuristic,high,beta function
+percolation,critical exponents; universality,far,heuristic,high,universality class
+turbulence,intermittency; multifractal,far,metaphor,high,multifractal spectrum
+quantum chaos,random matrices; spectral statistics,far,metaphor,high,spectral form factor
+random matrices,eigenvalue bounds; spectral gap,medium,method,medium,AP operator
+conformal field theory,universality; scaling,far,metaphor,high,scaling limit
+evolution,fitness landscape; neutrality,far,metaphor,high,glassy landscape
+ecology,coexistence; niche,far,metaphor,high,diversity
+neuroscience,neural codes; sparse coding,far,metaphor,high,sparse code
+ML/AI,benchmark; scaling laws; proof search,medium,method,medium,seat protocol
+proof assistants,Lean/Coq; formalisation,near,method,low,vacuity proof
+cryptography,codes; linear relations,medium,heuristic,medium,AP code
+networking,scheduling; anti-synchronisation,far,metaphor,high,jitter
+music,Euclidean rhythms; maximally even sets,far,metaphor,high,rhythm
+architecture,anti-repetition; facade rhythm,far,metaphor,high,pattern
+law,equal protection; strict scrutiny,far,metaphor,high,equally spaced
+medicine,dose-response; space-filling design,far,metaphor,high,design
+climate,teleconnections; periodicities,far,metaphor,high,cycles

@@ -1,0 +1,9 @@
+id	claim_a	claim_b	type	status	resolution
+C01	OpenAI paper: r_k <= N exp(-c (log N)^eps) for all k	OpenAI Lean: r_k <= N exp(-c (log log N)^(1+eta))	range/strength	open	paper-only headline; Lean weaker; label separately
+C02	#3 informal status open	#3 formal status Lean	status	open	teorth note: not human-digested; keep both
+C03	Prior dossier: frontier 1/9	Raghavan 2026: frontier 1/6	value	closed	1/6 wins for k=3; keep 1/9 as dated snapshot
+C04	"Shape pinned down"	Window [1/6,1/2] allows no exponent limit	strength	closed	use "window", not "shape"
+C05	T1 Behrend-optimal (1/2)	T2 log-power (0)	value	open	belief market; signposts
+C06	D-flow fit at D<=13: all exponents fit	Claim of a D-flow exponent	strength	open	do not overfit; extend D
+C07	Formal answer := sorry	Informal problem meaningful	logic	open	formula class; vacuity proof
+C08	Naive LP relaxation linear	Integrality gap small	value	closed	LP is linear; need hierarchy

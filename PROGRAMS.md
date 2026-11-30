@@ -1,0 +1,152 @@
+# Programs — Erdős #142
+
+Fifteen programs. Each has a question, a first experiment, a success criterion, a failure mode, a cost (S/M/L), and a value-of-information (VOI: H/M/L). The ordering is by VOI, not by ease.
+
+---
+
+## P1 — The D-flow decay (VOI H, cost M)
+
+**Question.** Does `log(1/β_k(D))` grow like `(log D)^{1/⌈log₂ k⌉}`?
+**First experiment.** Extend the `β_3(D)` table to D=14..20 using the verified transfer-matrix/max-plus certificates; fit against `(log D)^p` for p=1/2, 1/3, 1/6, 1; compute the local slope `d log(1/β)/d log log D`.
+**Success.** A stable exponent with a small confidence interval; a candidate `c_3`.
+**Failure.** The table grows too fast (state explosion) or the fit is unstable; record the obstruction.
+**Dependencies.** `erdos142-codex-computation/finite_range.py`; a faster max-plus/cycle-mean implementation; memory.
+**Why.** The D-flow is the only computable scale that connects the construction to the upper bound. If D1 holds, O-C1 is within reach via the scale comparison.
+
+## P2 — Slow variation (VOI H, cost L)
+
+**Question.** Is `β_k(⌊cD⌋)/β_k(D) → 1`?
+**First experiment.** On the computed table, test `β(2D)/β(D)`; search for persistent dips; compare to the log-density-one prediction. Extend to D=20 if possible.
+**Success.** Ratios →1 with a controlled error; or a persistent dip.
+**Failure.** The table is too short; the question stays open.
+**Dependencies.** P1.
+**Why.** D2 + the scale comparison gives the N-flow asymptotic. It is the cleanest route from the computable model to #142.
+
+## P3 — Exceptional cutoffs (VOI H, cost M)
+
+**Question.** Can the log-density-zero exceptional set be controlled pointwise?
+**First experiment.** Enumerate the bad D at small scale (`δ(L_D)/β(D) > 1+ε`); model their distribution; test whether they are isolated or form intervals.
+**Success.** A structural description; a proof strategy.
+**Failure.** The bad set is fractal; the pointwise control needs a new idea.
+**Dependencies.** P1, P2.
+**Why.** The scale comparison permits exceptions; #142 needs every scale.
+
+## P4 — The entropy bridge (VOI H, cost M)
+
+**Question.** Is `log_2 I_k(N) = (1+o(1)) r_k(N)` for all N?
+**First experiment.** Compute `I_3(N)` for N≤30 by exact enumeration; fit `log I/r`; test the all-N ratio; compare to the log-density-one claim.
+**Success.** A stable ratio with a proved error; or a separating N.
+**Failure.** The ratio oscillates; the all-N statement is false.
+**Dependencies.** Exact enumeration (2^30 too large; use DP/BDD); the counting literature.
+**Why.** The counting function is an alternative order parameter; a sharp bridge would give a new route.
+
+## P5 — The local-maxima game (VOI M, cost M)
+
+**Question.** How large is the commitment cost `r_k(2m) − max_A T(A)`?
+**First experiment.** Extend the exhaustive half-extension table beyond the 50 cases; classify the obstructions; test the ternary Cantor pattern.
+**Success.** A structural theorem; a lower bound on the cost.
+**Failure.** The cost is irregular; the classification is ad hoc.
+**Dependencies.** `half_extension.py`, `verify_halves.py`.
+**Why.** Non-optimal substructure is a structural obstruction to recursive search and proof strategies.
+
+## P6 — The saturation dual (VOI M, cost L)
+
+**Question.** What is the smallest saturated `k`-AP-free subset of `[N]`?
+**First experiment.** Compute the exact minimum for N≤100 by ILP/SAT; compare to `√N` and `N^{log_3 2}`.
+**Success.** A clean exponent; a construction.
+**Failure.** The minimum is irregular; the SAT instances are hard.
+**Dependencies.** `lab/` ILP/SAT; the greedy/ternary constructions.
+**Why.** The dual gives a new lower/upper bound and a diagnostic for greedy algorithms.
+
+## P7 — LP/SDP hierarchy (VOI M, cost M)
+
+**Question.** What is the integrality gap of the level-1/2/3 Lasserre relaxation?
+**First experiment.** Solve the level-1 LP (linear, useless), then level-2/3 SDP for N≤20; compare to `r_3(N)`.
+**Success.** A new upper bound or a vanishing gap.
+**Failure.** The hierarchy is too large; the gap stays large.
+**Dependencies.** An SDP solver (cvxpy/MOSEK/SCS); small N.
+**Why.** The naive LP is linear; the hierarchy is the natural convex relaxation.
+
+## P8 — The countermodel (VOI M, cost L)
+
+**Question.** Which proof strategies does the `Φ/U` countermodel kill?
+**First experiment.** Formalise the construction; test monotonicity, subadditivity, almost multiplicativity, the leading deficit; identify the minimal extra property that rules it out.
+**Success.** A no-go theorem for a class of proofs.
+**Failure.** The countermodel is too artificial; the extra property is not known for `r_k`.
+**Dependencies.** `RESEARCH_ROUTES.md`.
+**Why.** It explains why the elementary properties are insufficient and what the missing ingredient is.
+
+## P9 — Raghavan/Kıral audit (VOI H, cost M)
+
+**Question.** What exactly does Raghavan prove, with what constants, and is the Kıral claim correct?
+**First experiment.** Statement-fidelity audit of arXiv 2603.27045v3; extract the constant; check the iteration; compare to Kıral's Zenodo manuscript; label the AI-generated portions.
+**Success.** A verified frontier with constants; or a found gap.
+**Failure.** The proof is too technical; the audit is partial.
+**Dependencies.** The papers; a Lean/LaTeX reader.
+**Why.** The frontier is the input to every other program; an error here propagates.
+
+## P10 — Formal fix (VOI H, cost L)
+
+**Question.** Can the Formal Conjectures statement be made meaningful?
+**First experiment.** Patch `3 ≤ k`, the nonzero condition, and a formula-class placeholder; submit; measure acceptance.
+**Success.** An accepted fix; a meaningful formal statement.
+**Failure.** The maintainers reject the formula-class convention; the template stays.
+**Dependencies.** `Opus142Vacuity.lean`; the upstream repo.
+**Why.** The current statement is a template; the fix is cheap and high-value.
+
+## P11 — O-C1 staircase (VOI H, cost M)
+
+**Question.** Do the construction constants follow the `1/⌈log₂ k⌉` staircase?
+**First experiment.** Compute the best known construction size for k=3..16; fit `−log(r/N)` vs `(log N)^{1/⌈log₂ k⌉}`; test data collapse.
+**Success.** A clean staircase; a candidate `c_k`.
+**Failure.** The exponent changes continuously; O-C1 is false.
+**Dependencies.** EHPS/Rankin/O'Bryant; large-N arithmetic.
+**Why.** It is the k-flow counterpart of D1; together they give the three-flow picture.
+
+## P12 — Constant search (VOI M, cost M)
+
+**Question.** Can the EHPS constant 2.667 be lowered?
+**First experiment.** Optimize the torus/digit construction over the building-block area; test the 7/24 inequality; search small perturbations.
+**Success.** A constant < 2.667.
+**Failure.** 2.667 is a local optimum; the search space is too large.
+**Dependencies.** EHPS Propositions 2.1–2.2; a numerical optimizer.
+**Why.** The constant is the k=3 amplitude; a lower constant is a concrete improvement.
+
+## P13 — Belief market (VOI M, cost L)
+
+**Question.** What are the calibrated priors over T1–T5 and the exponent?
+**First experiment.** Replicate the 2009 poll with the four seats and 10 experts; score with Brier/log; plot calibration.
+**Success.** A calibrated posterior; a track record.
+**Failure.** The sample is too small; the beliefs are unstable.
+**Dependencies.** `seats/`; a scoring sheet.
+**Why.** The field's beliefs are folklore; a calibrated market makes them explicit and falsifiable.
+
+## P14 — Dedupe (VOI H, cost M)
+
+**Question.** Can the 154 findings be merged into a stable claim graph without losing conflicts?
+**First experiment.** Implement the ten-pass dedupe on `FINDINGS.tsv`; classify cycles; produce the fixed point; test idempotence.
+**Success.** A stable graph; a self-audit; no lost conflicts.
+**Failure.** The graph has vicious cycles; the schema is insufficient.
+**Dependencies.** `lab/dedupe.py` (to write); the claim schema.
+**Why.** The multi-model collaboration needs a merge protocol; the finite-range lattice is the test case.
+
+## P15 — Source spine (VOI H, cost L)
+
+**Question.** Is the literature complete and dated?
+**First experiment.** Harvest 100 sources; tier them; fetch dates; link status; quote the key claims.
+**Success.** A living survey; a link checker.
+**Failure.** Paywalls; dead links; the 2026 velocity outruns the survey.
+**Dependencies.** Web access; `SOURCES.md`.
+**Why.** Every other program depends on the sources; a stale source is a silent error.
+
+---
+
+## Portfolio
+
+| Tier | Programs |
+|---|---|
+| Now (H VOI, low/medium cost) | P2, P10, P14, P15 |
+| Next (H VOI, medium cost) | P1, P3, P4, P9, P11 |
+| Later (M VOI) | P5, P6, P7, P8, P12, P13 |
+
+The "meta-arm" studies the portfolio itself; the allocation is the fixed point of `results → allocation → results`.

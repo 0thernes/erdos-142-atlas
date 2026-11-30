@@ -1,0 +1,27 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.xlsx binary
+*.docx binary
+*.zip binary
+*.gz binary
+
+*.py text eol=lf
+*.md text eol=lf
+*.tsv text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.lean text eol=lf
+
+FINDINGS.tsv linguist-generated=true
+BOUND_ZOO.csv linguist-generated=true
+ZONES.csv linguist-generated=true
+PORTALS.csv linguist-generated=true
+lab/out/* linguist-generated=true
+opus-dossier/sources/* linguist-documentation=true
+erdos142-codex-computation/*.json linguist-generated=true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security
+    url: https://github.com/0thernes/erdos-142-atlas/security/policy
+    about: Report a vulnerability privately.
+  - name: Sources
+    url: https://github.com/0thernes/erdos-142-atlas/blob/main/SOURCES.md
+    about: Check the source spine before reporting a bound.

@@ -1,0 +1,9 @@
+{"plugins": [],
+ "package": "neon4-erdos142",
+ "options": {"relaxedAutoImplicit": false, "autoImplicit": false},
+ "name": "Neon4Erdos142.Saturation",
+ "isModule": false,
+ "importArts":
+ {"Neon4Erdos142.Core":
+  [["Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\neon4-dossier\\lean\\.lake\\build\\lib\\lean\\Neon4Erdos142\\Core.olean"]]},
+ "dynlibs": []}

@@ -1,0 +1,122 @@
+# Hypotheses — Erdős #142
+
+Every hypothesis has: statement, evidence, falsification, status, label. Status is open unless stated. The five candidate truths T1–T5 are the macro-hypotheses; O-C1, D1/D2, E1, S1, N1/N2 are the local ones.
+
+---
+
+## T1 — Behrend-optimal (the folklore)
+
+**Statement.** For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`; for k=3, exponent 1/2; `c_3 ≤ 2.220` (best known construction).
+**Evidence.** Behrend 1946; Elkin 2008; EHPS 2024; Kalai 2024: "common belief is 1/2"; the k-flow constructions have exactly this staircase.
+**Falsification.** A construction with exponent < 1/2 for k=3; an upper bound with exponent > 1/2; a proof that the constant is 0.
+**Status.** Open. **Label.** Conjecture (ours for the general staircase; folklore for k=3).
+
+## T2 — Log-power
+
+**Statement.** `r_k(N) = N/(log N)^{θ_k+o(1)}` with `θ_k>0`; for k=3, θ≈1.
+**Evidence.** Erdős #3 threshold; 2009 poll 8/17 for `n/(log n)^c`; the KM/BS/Raghavan bounds are all of log-power type (with a stretched exponent).
+**Falsification.** A construction with density larger than any `N/(log N)^θ`; a proof that the exponent is 0.
+**Status.** Open. **Label.** Conjecture (folklore).
+
+## T3 — Intermediate
+
+**Statement.** `r_k(N) = N exp(−(c+o(1))(log N)^α)` with `0<α<1/2`; the truth is between Behrend and log-power.
+**Evidence.** The method's exponent has moved 1/12 → 1/9 → 1/6; the method may converge to an intermediate fixed point.
+**Falsification.** A construction at 1/2; a proof of 1/2; a no-limit theorem.
+**Status.** Open. **Label.** Conjecture.
+
+## T4 — No limit
+
+**Statement.** There is no function `F` in the formula class with `r_k(N)/F(N)→1`; the ratio oscillates; at most a subsequence formula holds.
+**Evidence.** jleng01's question; the Salem–Spencer counting model has two subsequential limits (1 and 1.2915); the countermodel has sporadic losses; the bounds allow it.
+**Falsification.** A proof of any T1–T3 relative formula; a proof that the dyadic defect `F(j)` is slowly varying.
+**Status.** Open. **Label.** Hypothesis (underrated).
+
+## T5 — Ill-posed
+
+**Statement.** The problem is not a proposition until the formula class is fixed; the current formal statement is a template with a `sorry` answer.
+**Evidence.** `erdos_142.answer := sorry`; `answer := r` makes the theorem `IsEquivalent.refl`; no published formula class; "explicit" undefined.
+**Falsification.** A published formula class with a non-trivial theorem.
+**Status.** Open (partially fixed by `Opus142Vacuity.lean`). **Label.** Verified formal fact + conceptual claim.
+
+---
+
+## O-C1 — The Digital Exponent Conjecture (our synthesis)
+
+**Statement.** For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with `c_k>0`.
+- k=3: exponent 1/2; `c_3 ≤ 2.220`.
+- k=4: 1/2; k=5..8: 1/3; k=9..16: 1/4; a devil's staircase.
+- The exponent is the binary information content of k; the constant is a sphere-packing constant.
+**Evidence.** Rankin/O'Bryant/Hunter lower bounds; EHPS constant; the k-flow's dimension `⌈log₂ k⌉`.
+**Falsification.** A construction with exponent < 1/⌈log₂ k⌉; an upper bound with exponent > 1/⌈log₂ k⌉ that is tight; a k=3 construction with constant < 2.220 that changes the exponent.
+**Status.** Open. **Label.** Conjecture (ours).
+
+## D1 — Bounded-difference decay
+
+**Statement.** For every fixed k≥3, `log(1/β_k(D)) = (c_k+o(1))(log D)^{1/⌈log₂ k⌉}`.
+**Evidence.** The D-flow table for k=3: `β` decays from 2/3 to 6/19 over D=1..13; the period grows; the exponent is plausible.
+**Falsification.** A fit at larger D with a different exponent; a proof that `β` has a different shape; a persistent plateau.
+**Status.** Open. **Label.** Conjecture (ours).
+
+## D2 — Slow variation
+
+**Statement.** `β_k(⌊cD⌋)/β_k(D) → 1` for every fixed c>0 (or the same for `δ`).
+**Evidence.** The scale comparison theorem; the sandwich; the log-density-one result; the finite-range table is too short to test.
+**Falsification.** A persistent dip: `β(2D)/β(D) ≤ 1−ε` along an infinite sequence.
+**Status.** Open. **Label.** Conjecture (ours). If D1+D2 hold, the scale comparison gives O-C1.
+
+## E1 — Entropy bridge
+
+**Statement.** `log_2 I_k(N) = (1+o(1)) r_k(N)` for all N (or all large N).
+**Evidence.** Morris–Ortega–Rué: Θ all N; ratio 1+o(1) on an infinite sequence for k≥5; Pollard–Codex: ratio 1 on a log-density-one set.
+**Falsification.** A sequence of N with `log I/r` bounded away from 1; a counting lower bound that separates.
+**Status.** Open at the sharp all-N level. **Label.** Conjecture (ours for the sharp all-N; the Θ is verified).
+
+## S1 — Saturation scale
+
+**Statement.** The smallest saturated `k`-AP-free subset of `[N]` has size `N^{1/2+o(1)}` for k=3.
+**Evidence.** The lower bound `s ≥ c√N`; the ternary construction `N^{log_3 2}≈N^{0.631}`; the greedy output.
+**Falsification.** A saturated set of size `N^{1/2−ε}`; a proof of a larger lower bound.
+**Status.** Open. **Label.** Conjecture (ours).
+
+## N1 — No-limit model
+
+**Statement.** There is an adjacent self-similar counting function with two subsequential limits and no constant; this is a model for the failure of an asymptotic formula.
+**Evidence.** Salem–Spencer: `count(N)/N^α` = 1 at `N=3^t`, `2^{1−α}=1.2915` at `N=2·3^t`; `α=log_3 2`.
+**Falsification.** A proof that the AP extremal function is slowly varying despite the model.
+**Status.** Verified model; not a theorem about `r_k`. **Label.** Computer-assisted.
+
+## N2 — Countermodel (no-go)
+
+**Statement.** Monotonicity, subadditivity, almost multiplicativity, and an accurate leading deficit do not force an asymptotic; sporadic losses are compatible.
+**Evidence.** The `Φ/U` construction in `RESEARCH_ROUTES.md`: ramps at `exp(2^i)`; `U(2n)/(2U(n))→2^{−b}+o(1)` on the ramps, →1 off them.
+**Falsification.** An additional elementary property that rules out the ramps and is known for `r_k`.
+**Status.** Verified construction; not realized as `r_k`. **Label.** Derived.
+
+---
+
+## The four targets (discipline)
+
+| Target | Statement | What it fixes |
+|---|---|---|
+| T-exponent | `log G_k/log log N → θ_k` | the power of log N |
+| T-constant | `G_k/(log N)^{θ_k} → c_k` | the leading constant |
+| T-multiplicative | `r_k = N exp(−(c_k+o(1))(log N)^{θ_k})` | bounded multiplicative |
+| T-relative | `r_k = (1+o(1))F_k` | #142 |
+
+A proof of T-exponent with θ=1/6 is not a proof of #142. A proof of T-relative with `F=N exp(−c(log N)^{1/2})` is.
+
+## What would change our mind
+
+| Observation | Effect |
+|---|---|
+| construction constant < 2.220 | T1 constant drops; Behrend not optimal |
+| β_3(D) decay exponent < 1/2 | T1 false; T2/T3 |
+| persistent dip in β(2D)/β(D) | D2 false; T4 gains |
+| all-N entropy ratio | E1 bridge; new route |
+| no-limit theorem | T5; problem ill-posed |
+| formal proof of 1/2 | T1 true; method's 1/6 is not truth |
+| verified Kıral claim | 1/6 sharpened; window tightens |
+| new k=3 lower bound < 2.220 | k-flow constant moves |
+| accepted `3≤k` fix | formal statement meaningful |
+| human-readable OpenAI proof | k≥4 upper bound trusted |

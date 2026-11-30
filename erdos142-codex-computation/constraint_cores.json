@@ -1,0 +1,498 @@
+{
+  "full_family_periodic_word": "000101101",
+  "minimal_upper_bound_families": [
+    {
+      "steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 4,
+        "vertices": 106,
+        "edges": 169,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 8,
+        "prefix_excess_numerator": 16
+      }
+    },
+    {
+      "steps": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 11236,
+        "edges": 17914,
+        "density": "4/9",
+        "periodic_word": "000010100101100111",
+        "first_progression": {
+          "start_mod_period": 15,
+          "positive_step": 1
+        },
+        "potential_iterations": 41,
+        "prefix_excess_numerator": 32
+      }
+    },
+    {
+      "steps": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 6,
+        "vertices": 841,
+        "edges": 1341,
+        "density": "4/9",
+        "periodic_word": "001010101",
+        "first_progression": {
+          "start_mod_period": 2,
+          "positive_step": 2
+        },
+        "potential_iterations": 23,
+        "prefix_excess_numerator": 18
+      }
+    },
+    {
+      "steps": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 2251,
+        "edges": 3511,
+        "density": "4/9",
+        "periodic_word": "001010011",
+        "first_progression": {
+          "start_mod_period": 2,
+          "positive_step": 9
+        },
+        "potential_iterations": 17,
+        "prefix_excess_numerator": 18
+      }
+    },
+    {
+      "steps": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 2741,
+        "edges": 4320,
+        "density": "4/9",
+        "periodic_word": "000001111",
+        "first_progression": {
+          "start_mod_period": 5,
+          "positive_step": 1
+        },
+        "potential_iterations": 38,
+        "prefix_excess_numerator": 28
+      }
+    },
+    {
+      "steps": [
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 2591,
+        "edges": 4107,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 20,
+        "prefix_excess_numerator": 20
+      }
+    },
+    {
+      "steps": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 3097,
+        "edges": 4850,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 45,
+        "prefix_excess_numerator": 28
+      }
+    },
+    {
+      "steps": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 2860,
+        "edges": 4348,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 29,
+        "prefix_excess_numerator": 28
+      }
+    },
+    {
+      "steps": [
+        1,
+        2,
+        3,
+        5,
+        8
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 6086,
+        "edges": 9668,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 35,
+        "prefix_excess_numerator": 20
+      }
+    },
+    {
+      "steps": [
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 8038,
+        "edges": 12726,
+        "density": "4/9",
+        "periodic_word": "000011011",
+        "first_progression": {
+          "start_mod_period": 4,
+          "positive_step": 9
+        },
+        "potential_iterations": 61,
+        "prefix_excess_numerator": 30
+      }
+    },
+    {
+      "steps": [
+        1,
+        2,
+        3,
+        7,
+        8
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 6905,
+        "edges": 10798,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 33,
+        "prefix_excess_numerator": 20
+      }
+    },
+    {
+      "steps": [
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 8219,
+        "edges": 12726,
+        "density": "4/9",
+        "periodic_word": "001010011",
+        "first_progression": {
+          "start_mod_period": 2,
+          "positive_step": 9
+        },
+        "potential_iterations": 32,
+        "prefix_excess_numerator": 28
+      }
+    },
+    {
+      "steps": [
+        1,
+        2,
+        6,
+        7,
+        8
+      ],
+      "certificate": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 9025,
+        "edges": 13882,
+        "density": "4/9",
+        "periodic_word": "000000101101101101",
+        "first_progression": {
+          "start_mod_period": 6,
+          "positive_step": 3
+        },
+        "potential_iterations": 98,
+        "prefix_excess_numerator": 28
+      }
+    }
+  ],
+  "maximal_higher_density_families": [
+    {
+      "steps": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "periodic_word": "00000011011011011"
+    },
+    {
+      "steps": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "periodic_word": "00001111"
+    },
+    {
+      "steps": [
+        1,
+        2,
+        4,
+        6,
+        7
+      ],
+      "periodic_word": "00101101"
+    },
+    {
+      "steps": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "periodic_word": "00000001111001111"
+    },
+    {
+      "steps": [
+        1,
+        3,
+        4,
+        5,
+        8
+      ],
+      "periodic_word": "00010110001101000110101011"
+    },
+    {
+      "steps": [
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "periodic_word": "0000011100111"
+    },
+    {
+      "steps": [
+        1,
+        2,
+        3,
+        6,
+        8
+      ],
+      "periodic_word": "00010110100011011"
+    },
+    {
+      "steps": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "periodic_word": "0101011"
+    },
+    {
+      "steps": [
+        1,
+        2,
+        5,
+        6,
+        8
+      ],
+      "periodic_word": "0011011"
+    },
+    {
+      "steps": [
+        1,
+        4,
+        5,
+        6,
+        8
+      ],
+      "periodic_word": "0001011001101000110101011"
+    },
+    {
+      "steps": [
+        1,
+        3,
+        4,
+        7,
+        8
+      ],
+      "periodic_word": "00011000110101011"
+    },
+    {
+      "steps": [
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "periodic_word": "00001100111"
+    },
+    {
+      "steps": [
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "periodic_word": "00011001110011"
+    },
+    {
+      "steps": [
+        1,
+        4,
+        6,
+        7,
+        8
+      ],
+      "periodic_word": "00001011010110001101011010000110011"
+    },
+    {
+      "steps": [
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "periodic_word": "0001001111001"
+    },
+    {
+      "steps": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "periodic_word": "0011"
+    },
+    {
+      "steps": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8
+      ],
+      "periodic_word": "011"
+    },
+    {
+      "steps": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "periodic_word": "0001010110101"
+    },
+    {
+      "steps": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "periodic_word": "00000011111"
+    }
+  ]
+}

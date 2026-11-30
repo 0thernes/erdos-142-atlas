@@ -1,0 +1,10 @@
+name = "neon4-erdos142"
+version = "0.1.0"
+defaultTargets = ["Neon4Erdos142"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Neon4Erdos142"

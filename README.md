@@ -1,0 +1,113 @@
+# Erdős #142 — The Joint Fixed Point
+
+**A working atlas of Erdős #142: the asymptotic formula for `r_k(N)`, the largest `k`-AP-free subset of `[N]`.**
+
+This repository is a research dossier, a findings register, a computational lab, and a build plan. It is not a claimed solution. It corrects the 2026 frontier, adds the missing difference-cutoff scale, and keeps every gap, hole, and blindspot it finds.
+
+- **Status:** working atlas, v0.1.0, 2026-11-29
+- **Owner:** Alex Donahue (0thernes)
+- **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
+- **Co-workers:** Astra 6.2 (GPT), Fable 5.2 / Opus 5.5 (Claude), Neon 4 (Gemini)
+- **Problem:** [erdosproblems.com/142](https://www.erdosproblems.com/142) — $10,000, open
+- **Prior work:** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt`
+
+---
+
+## The one-paragraph correction
+
+The prior dossier said the three-term frontier was `1/9`. It is not. Raghavan's May 2026 theorem gives `r_3(N) ≤ N exp(−c (log N / log log N)^{1/6})`, so the unconditional window for the defect exponent is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the forbidden-difference cutoff `D` — that the prior dossier did not have. The problem is the **commutation of three renormalisation flows**: `N` (density increment), `D` (bounded differences), `k` (the digital staircase).
+
+---
+
+## Quickstart
+
+The local Python is at `C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe`; it is not on `PATH` in this workspace.
+
+```powershell
+# regenerate the canonical tables
+& $py scripts\gen_tables.py
+
+# run the lab (exact values, defect, D-flow, dedupe)
+& $py lab\analysis.py
+
+# run the tests
+& $py -m unittest discover -s lab\tests -v
+
+# verify the prior finite-range certificates
+cd erdos142-codex-computation
+& $py -B finite_range.py verify
+& $py -B constraint_cores.py verify
+```
+
+If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `just all`.
+
+---
+
+## Map
+
+| Path | What it is |
+|---|---|
+| `ATLAS.md` | The master synthesis: the defect exponent, three flows, the D-flow, the local-maximum game, the entropy bridge, the countermodel, the formal audit, programs, signposts. |
+| `FINDINGS.tsv` | 154 findings, all ten classes, with evidence, next action, status, label. |
+| `BOUND_ZOO.csv` | 42 bounds from Roth 1953 to Raghavan/Kıral 2026, with type, shape, label, source. |
+| `ZONES.csv` | 20 zones × 4 lenses = 80 views, with yield and key findings. |
+| `PORTALS.csv` | 60 adjacent domains, distance, type, risk, first experiment. |
+| `HYPOTHESES.md` | T1–T5, O-C1, D1/D2, the entropy and saturation conjectures, the no-limit hypothesis. |
+| `PROGRAMS.md` | 15 research programs with first experiments, success/failure, cost, VOI. |
+| `FORMALIZATION.md` | The Lean audit: the vacuity proof, the `3 ≤ k` bug, the `answer` hole, the #3 status conflict. |
+| `MYTHS.md` | 20 misreadings, including the stale 1/9 frontier and "AI solved #142". |
+| `SOURCES.md` | The source spine: 30+ sources, dates, tiers, links. |
+| `DEDUPE.md` | Corecursive deduplication: schema, ten passes, fixed point, the 54/202 lattice case study. |
+| `SELF_MODEL.md` | The three fixed points, the strange loop, the self-audit, the coverage matrix. |
+| `lab/` | Python: exact-value analysis, defect, bounded-difference table, dedupe, tests, outputs. |
+| `seats/` | Seat charters and prompts for Astra, Fable, Neon, GLM. |
+| `docs/` | Architecture, methods, glossary. |
+| `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md` | Prior work, kept as evidence. |
+| `erdos142-codex-computation/` | Verified finite-range certificates and the 54/202 lattice. |
+| `opus-dossier/` | Opus lab, Lean vacuity proof, source captures. |
+| `REPORT FROM ABLITERATED GLM 5.3.txt` | The prior GLM atlas sweep. |
+
+---
+
+## The five candidate truths
+
+| ID | Shape | Exponent | Evidence | Signpost |
+|---|---|---|---|---|
+| T1 | `N exp(−(c_k+o(1))(log N)^{p_k})` | `p_3=1/2` | Behrend/EHPS; Kalai 2024 "common belief 1/2"; O-C1 | matching 1/2 upper bound; constant < 2.220 |
+| T2 | `N/(log N)^{θ_k+o(1)}` | `θ_3≈1` | Erdős #3 threshold; 2009 poll 8/17 | upper bound θ>1; construction θ>0 |
+| T3 | intermediate | `α∈(0,1/2)` | method-limited | new method α>1/6; construction α<1/2 |
+| T4 | no limit | — | jleng01's question; Salem–Spencer two limits | non-convergence proof; subsequence formula |
+| T5 | ill-posed | — | formula class unspecified; `answer` hole | formal definition of formula class |
+
+---
+
+## Key numbers (2026-11-29)
+
+- `r_3(211) = 43`; `r_3(212) ∈ {43,44}`; `r_4(142)=58`; `r_5(115)=67`; `r_6(147)=95`.
+- Longest k=3 plateau: `N=174..193`, value 40, 20 terms.
+- `β_3(D)`: `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19` for `D=1..13`.
+- The 56/177 certificate: 96,847 states, 140,840 edges, unique 177-cycle; reoptimising at cutoff 13 gives 6/19; the drop is `2/3363`.
+- The 4/9 lattice: 54 of 256 subsets force 4/9; 13 inclusion-minimal sufficient families; 19 inclusion-maximal insufficient.
+- Half-extension game: 9 of 50 cases rule out every optimal left half; the ternary Cantor set is a local trap.
+- Defect window: `1/6 ≤ liminf log G_3/loglog N ≤ limsup ≤ 1/2`.
+- Formal vacuity: `answer := r` makes `erdos_142` an `IsEquivalent.refl`; the `3 ≤ k` hypothesis is missing.
+
+---
+
+## Method and honesty
+
+- Every claim has a label: `verified`, `proof-checked`, `paper-only`, `computer-assisted`, `conjecture`, `speculation`, `reported`, `derived`, `unverified`.
+- Every finding is exactly one of: bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot.
+- Nothing is deleted. Refuted claims stay with `status: refuted`; gaps stay open; blindspots stay as empty cells.
+- Never fabricate. The lab recomputes the exact values, the D-flow, the dedupe case, and the tests.
+- The atlas is not the answer. It is the map of the answer's absence.
+
+---
+
+## License and provenance
+
+- Code: MIT (see `LICENSE`).
+- Text/docs: CC-BY-4.0.
+- OEIS data (b-files): CC-BY-NC 4.0; attribute OEIS; do not relicense.
+- Prior work by Codex, Opus, GLM, and the named model teams is kept in place with its provenance. The canonical atlas cites it; it does not overwrite it.
+- AI disclosure: model names, versions, dates, and roles are recorded in `AGENTS.md`, `seats/`, and `SOURCES.md`.
