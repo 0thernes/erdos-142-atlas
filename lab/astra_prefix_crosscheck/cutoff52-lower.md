@@ -38,3 +38,5 @@ assert sha256(data).hexdigest() == "90f6030cd164692d92cd404d1af0754d71443a124572
 ~~~
 
 The previous cutoff-39 finite upper bound \(13 f_{39}(n)\le3n+85\) also has an explicit sharpness witness. On 41 positions take the binary word `11011000011011000000000000011011000011011`, which already occurred among the [cutoff-27 finite witnesses](../astra_cyclic27/strict_prefix.json). A direct scan gives 16 occupied positions and zero integer progressions, with \(13\cdot16-3\cdot41=85\). This establishes sharpness of the additive 85 on finite intervals at cutoff 39.
+
+A trial for the stronger upper ratio 8/35 used bitwise positive-prefix layers with surplus 35 times the weight minus eight times the length. It stopped at the first layer above a 4,500,000-history budget. Length 56 had 5,093,085 histories. This run produced no upper bound.
