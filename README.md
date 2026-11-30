@@ -6,7 +6,7 @@
 
 This repository is a research dossier, a findings register, a computational lab, and a build plan. It is not a claimed solution. It corrects the 2026 frontier, adds the missing difference-cutoff scale, and keeps every gap, hole, and blindspot it finds.
 
-- **Status:** working atlas, v0.3.3, 2026-12-01
+- **Status:** working atlas, v0.3.4, 2026-12-01
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
@@ -22,7 +22,7 @@ Read the [current academic edition](white-paper/INDEX.md), the [review of certif
 
 The worst two forbidden steps for triples are dilates of `{1,3}`, with exact density `4/7`. The proof gives the density for every pair and extends to every prime progression length. A separate transfer theorem bounds the cost of replacing all differences by a sparse list. An independent Lean replay confirms 555tery’s lower-bound coefficient `2√ln(250/73)` while the exponent window remains `[1/6,1/2]`. [Sparse differences](seats/astra-sparse-differences.md) · [Pair formulas](seats/astra-pair-formulas.md) · [Constant replay](seats/astra-constant-replay.md)
 
-The bounded-difference density is exact through cutoff **51**. The successive values from cutoff 19 are 8/27 (19–26), 2/7 (27), 8/29 (28), 10/37 (29–36), 10/39 (37–38), and **3/13 (39–51)**. At 27 exactly two maximizing periodic orbits survive up to rotation. At 39 the upper proof gives a uniform finite inequality, and a period-52 construction supplies all thirteen lower bounds. [Cutoff-27 orbits](lab/astra_cyclic27/README.md) · [Cutoffs 28–38](lab/astra_prefix_density/README.md) · [Cutoffs 39–51](lab/astra_prefix_crosscheck/cutoff39.md) · [Research and donor review](seats/astra-research-synthesis.md)
+The three-term bounded-difference density is exact through cutoff **51**. At cutoff 52 it drops into [14/65, 11/48]. Four-term densities are exact through cutoff 21. The successive values from cutoff 19 are 8/27 (19–26), 2/7 (27), 8/29 (28), 10/37 (29–36), 10/39 (37–38), and **3/13 (39–51)**. At 27 exactly two maximizing periodic orbits survive up to rotation. At 39 the upper proof gives a uniform finite inequality, and a period-52 construction supplies all thirteen lower bounds. [Cutoff-27 orbits](lab/astra_cyclic27/README.md) · [Cutoffs 28–38](lab/astra_prefix_density/README.md) · [Cutoffs 39–51](lab/astra_prefix_crosscheck/cutoff39.md) · [Research and donor review](seats/astra-research-synthesis.md)
 
 ## Usage
 

@@ -39,4 +39,4 @@ assert hits == [0] * 51 + [12]
 
 Neon's earlier input at 4/17 and its resource-limited 7/30 run are preserved as intermediate results. [Earlier receipts](../../neon4-dossier/tsotchke-bridge/results/beta3_D39_4_over_17_receipt.tsv)
 
-The LF SHA-256 of the C++ verifier is `92ffc8f2a23798d8b9fd979e93e8ac69e0e130a5dad3d67a0134e4b55c66b769`. The LF receipt digest is `f84c0af4d13b6ee38b1351bb6553b7be9a17cac30a5b5bc963166a2ca99bc3a9`.
+At the original certificate revision `104dee4`, the LF SHA-256 of the C++ verifier was `92ffc8f2a23798d8b9fd979e93e8ac69e0e130a5dad3d67a0134e4b55c66b769`. The LF receipt digest is `f84c0af4d13b6ee38b1351bb6553b7be9a17cac30a5b5bc963166a2ca99bc3a9`.

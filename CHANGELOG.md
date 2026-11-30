@@ -2,6 +2,11 @@
 
 All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioning: SemVer.
 
+## 0.3.4 — 2026-12-01 (Manila)
+
+- Integrated Neon Wave 6 at c2e9592. The three-term cutoff-52 certificate strictly separates the 3/13 plateau from the new interval [14/65,11/48]. The four-term exact ladder reaches 21.
+- Replayed the independent cutoff-52 verifier and the four-term upper and periodic constructions. Both review editions retain the previous bounds as dated intermediate results.
+
 ## 0.3.3 — 2026-12-01 (Manila)
 
 - Independently verified MCode's 32-point Heisenberg optimum, corrected the progression counting convention, and compared with the published 36-point abelian optimum on the same 64 sites.

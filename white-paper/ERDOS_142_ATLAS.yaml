@@ -2,7 +2,7 @@ meta:
   title: 'Erdős #142 — The Joint Fixed Point'
   subtitle: 'A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the
     2026 certificate frontier'
-  version: 0.3.3
+  version: 0.3.4
   date: '2026-12-01'
   author: Alexander S. Donahue (0thernes)
   status: working white paper, not peer reviewed
@@ -10,7 +10,7 @@ meta:
 sections:
 - heading: 'Erdős #142 — The Joint Fixed Point'
   body: "### A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the\
-    \ 2026 certificate frontier\n\n**Author:** Alexander S. Donahue (0thernes)  \n**Version:** 0.3.3 · **Date:** 2026-12-01\
+    \ 2026 certificate frontier\n\n**Author:** Alexander S. Donahue (0thernes)  \n**Version:** 0.3.4 · **Date:** 2026-12-01\
     \  \n**Status:** working white paper, not peer reviewed; Erdős #142 remains open  \n**AI disclosure:** an AI system (OpenCode\
     \ Go — GLM 5.3 Abliterated Max) drafted this text, the tables and the computations under the owner's direction; the model\
     \ seats Astra 6.2, Fable 5.2/Opus 5.5, Neon 4, MiniMax 3.1 Pro and Grok 4.7/Composer 3.0 contributed the reports cited\
@@ -270,8 +270,9 @@ sections:
     \ integer verifier checks 11,503,082 transition inequalities and gives $13f_{39}(n)\\le3n+85$ for every interval length.\
     \ A twelve-point subset of the cyclic group of order 52 avoids every nonzero step. Consequently every cutoff from 39 through\
     \ 51 has density exactly 3/13. Global priority is unverified. [Exact certificate and construction](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md)\
-    \ · [Earlier ladder](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_density/README.md)\n\n###\
-    \ 3.4 What the D-flow says about #142\n\n- If `β_3(D)` decays like `exp(−c(log D)^{1/2})`, then the D-flow is Behrend-compatible\
+    \ · [Earlier ladder](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_density/README.md) At 52 a\
+    \ strict drop is now certified. For 52 through 64 the current enclosure is 14/65 to 11/48. [Drop and replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff52-lower.md)\n\
+    \n### 3.4 What the D-flow says about #142\n\n- If `β_3(D)` decays like `exp(−c(log D)^{1/2})`, then the D-flow is Behrend-compatible\
     \ (T1).\n- A cutoff exponent strictly below 1/2 would transfer to the leading defect scale. Raghavan already forces any\
     \ such exponent to be at least 1/6.\n- If `β_3(D)` has no smooth decay (plateaus, jumps, period reorganisations), then\
     \ the N-limit may fail to exist (T4).\n- The finite-range model is a **laboratory**: it is exact, rational, and computable;\
@@ -2758,6 +2759,24 @@ sections:
     and Zeilberger](https://arxiv.org/abs/0907.2831)
 
 
+    ## Neon''s subsequent three- and four-term computations
+
+
+    At cutoff 52, the period-65 lower bound is 14/65. Neon''s new upper certificate proves 48 f₅₂(n) ≤ 11n + 317 for every
+    n. A separately compiled replay of the atlas jump verifier reproduced all 16,132,384 transition inequalities and the maximum
+    surplus 317. Thus the preceding 3/13 plateau ends **exactly at 51**. The interval from 14/65 to 11/48 has width 43/3120
+    and applies at cutoffs 52 through 64 by monotonicity. [Updated cutoff-52 result](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff52-lower.md)
+
+
+    For four terms, the newly checked portion of the cutoff ladder is 27/56 at 11, 33/70 at 12–13, 8/17 at 14–16, and 5/11
+    at 17–21. The respective upper replays at the left endpoints checked 55,983, 345,301, 64,097 and 424,194 inequalities.
+    At cutoff 22, 11/27 ≤ β₄(22) ≤ 7/16. Its upper replay checked 3,740,928 inequalities. The maximizing witnesses supplied
+    at cutoffs 11 and 12 have periods 56 and 140. They contain their first prohibited-length progression at steps 12 and 14
+    respectively. These words illustrate exactly how a bounded-difference maximum can evade the unrestricted problem. Classification
+    of all maximizing four-term words would require a separate proof. [Word and upper-bound certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt)
+    · [Verifier](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/k4_roth_escape_cert.cpp)
+
+
     ## Three native donor applications
 
 
@@ -3597,8 +3616,8 @@ sections:
     \ plateau.\n\n~~~python\nA = {0, 1, 3, 7, 8, 10, 18, 32, 37, 38, 41, 43}\nhits = [sum(a in A and (a+d) % 52 in A and (a+2*d)\
     \ % 52 in A\n            for a in range(52)) for d in range(1, 53)]\nassert hits == [0] * 51 + [12]\n~~~\n\nNeon's earlier\
     \ input at 4/17 and its resource-limited 7/30 run are preserved as intermediate results. [Earlier receipts](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta3_D39_4_over_17_receipt.tsv)\n\
-    \nThe LF SHA-256 of the C++ verifier is `92ffc8f2a23798d8b9fd979e93e8ac69e0e130a5dad3d67a0134e4b55c66b769`. The LF receipt\
-    \ digest is `f84c0af4d13b6ee38b1351bb6553b7be9a17cac30a5b5bc963166a2ca99bc3a9`."
+    \nAt the original certificate revision `104dee4`, the LF SHA-256 of the C++ verifier was `92ffc8f2a23798d8b9fd979e93e8ac69e0e130a5dad3d67a0134e4b55c66b769`.\
+    \ The LF receipt digest is `f84c0af4d13b6ee38b1351bb6553b7be9a17cac30a5b5bc963166a2ca99bc3a9`."
 findings:
 - id: S01
   class: bug
@@ -7848,6 +7867,25 @@ findings:
   next: exact value and prior bounds remain to be resolved
   status: open
   label: computer-assisted
+- id: NW6F1
+  class: problem
+  zone: Unknown
+  finding: 'The 3/13 plateau ends exactly at cutoff 51: the uniform finite inequality 48 f_52(n) <= 11n+317 certifies a strict
+    drop. The best documented upper here is 11/48, with a 14/65 period-65 lower through cutoff 64.'
+  evidence: lab/astra_prefix_crosscheck/cutoff52-lower.md; neon4-dossier/tsotchke-bridge/results/beta3_D52_strict_drop.txt
+  next: exact value at 52 remains open
+  status: accepted
+  label: computer-assisted
+- id: NW6F2
+  class: problem
+  zone: Strange
+  finding: Four-term bounded-difference densities are exact through 21. The supplied period-56 and period-140 maximizers at
+    D=11 and D=12..13 acquire their first forbidden four-term progression at gaps 12 and 14. D=22 is bounded between 11/27
+    and 7/16.
+  evidence: neon4-dossier/tsotchke-bridge/k4_roth_escape_cert.cpp; neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt
+  next: global priority and all maximizing configurations remain undetermined
+  status: accepted
+  label: computer-assisted
 bounds:
 - id: B001
   object: k=3
@@ -8396,6 +8434,22 @@ bounds:
   shape: 42-site witness and plane-incidence upper bound
   label: computer-assisted
   source: lab/astra_heisenberg/five.md
+- id: NW6B1
+  object: beta_3(D) for 52<=D<=64
+  bound: 14/65 <= beta_3(D) <= 11/48 < 3/13
+  author_year: Neon upper; Astra and parallel periodic lower witnesses
+  type: two-sided
+  shape: sharp plateau endpoint 51 and certified width 43/3120 at 52
+  label: computer-assisted
+  source: lab/astra_prefix_crosscheck/cutoff52-lower.md
+- id: NW6B2
+  object: beta_4(D), D from 11 to 22
+  bound: 27/56 at 11, 33/70 at 12..13, 8/17 at 14..16, 5/11 at 17..21, and [11/27,7/16] at 22
+  author_year: Neon 2026
+  type: exact and two-sided
+  shape: four-term cutoff words and uniform finite surplus inequalities
+  label: computer-assisted
+  source: neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt
 - id: AHB01
   object: H_4 and (Z/4Z)^3, four distinct right-power progression sites
   bound: 32/64 versus 36/64, gap 1/16

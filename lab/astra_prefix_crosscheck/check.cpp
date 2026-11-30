@@ -121,12 +121,14 @@ void solve(const Instance &in, std::size_t state_limit, std::uint64_t step_limit
 int main(int argc, char **argv) {
     if (argc < 4 || argc > 6) return 2;
     Instance in {std::stoi(argv[1]), std::stoi(argv[2]), std::stoi(argv[3]), ""};
-    if (in.d < 28 || in.d > 39 || in.p <= 0 || in.q <= in.p || in.q > 1000) return 2;
+    if (in.d < 28 || (in.d > 39 && in.d != 52) || in.p <= 0 || in.q <= in.p || in.q > 1000) return 2;
     if (in.d == 28) in.lower = "11000000000000000110110000110";
     else if (in.d <= 36) in.lower = "0100010000000001000000110011000001011";
     else if (in.d <= 38) in.lower = "000100000001100110000001011010001000000";
-    else in.lower = "1101000110100000001000000000000010000110010100000000";
+    else if (in.d == 39) in.lower = "1101000110100000001000000000000010000110010100000000";
+    else in.lower = "11000001100000000110011000000001100000110000000000010100000000000";
     solve(in, argc >= 5 ? std::stoull(argv[4]) : 2500000,
               argc >= 6 ? std::stoull(argv[5]) : 15000000);
+    return 0;
 }
 

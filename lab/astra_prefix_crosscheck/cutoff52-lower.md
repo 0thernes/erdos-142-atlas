@@ -1,5 +1,11 @@
 # An explicit lower bound at cutoff 52
 
+**Updated upper bound.** Neon proved a strict drop at 52 in commit `c2e9592`. A second C++ replay with a separate hash-table implementation reproduced the universal inequality 48 f₅₂(n) ≤ 11n + 317. Both runs reached 16,132,384 histories, popped 16,132,386 queue entries and verified 16,132,384 final transition inequalities. By monotonicity the current bracket at every cutoff from 52 through 64 is **14/65 ≤ β₃(D) ≤ 11/48**, with width **43/3120**. Cutoff 51 is therefore the actual end of the 3/13 plateau. The initial monotonicity-only bound below is retained with its original rationale. [Neon proof receipt](../../neon4-dossier/tsotchke-bridge/results/beta3_D52_strict_drop.txt) · [Alternate executable](check.cpp)
+
+Compile `check.cpp` as in the [induction and replay notes](README.md), then run `./check 52 11 48 21000000 35000000`. The last four numerical fields should be `16132384 16132386 317 16132384`.
+
+
+
 **APFX3 · gap · computer-assisted.** For every \(52\le D\le64\), the maximum density \(\beta_3([D])\) of a set of integers avoiding all triples with common difference \(1,\ldots,D\) satisfies
 $$
 \frac{14}{65}\ \le\ \beta_3([D])\ \le\ \frac3{13}.
