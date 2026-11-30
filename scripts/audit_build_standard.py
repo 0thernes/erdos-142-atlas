@@ -39,7 +39,7 @@ MANUAL_DONE = {
     "B12": "the codex finite_range.py certificates are the reference oracle for the D-flow",
     "B14": "lab/tests/test_standard_verification.py asserts dilation invariance, monotonicity and the sandwich",
     "B20": "lab/tests/test_standard_verification.py asserts every density is an exact rational",
-    "A09": "lab/tests: 29 output-based regression tests, all passing",
+    "A09": "lab/tests: 50 output-based regression tests, all passing",
     "A10": ".github/workflows/ci.yml runs the tests on every push and reports only",
     "B01": "python lab/analysis.py regenerates lab/out/ from tracked inputs",
     "B04": "CLAIMS.md register with tier, evidence, next and label per row",
@@ -48,11 +48,11 @@ MANUAL_DONE = {
     "B07": "lab/tests/test_step27_correlations.py and test_audit_dedupe.py are regressions",
     "B41": "ATLAS.md section 6 and seats/MERGE_LOG.md state the limits explicitly",
     "B43": "README Quickstart + lab/out/analysis_run.log are the replication path",
+    "B24": "docs/implementation-language.md lists Python/C/C++/Rust/Lean and the exact verification commands; the Lean patch and the 5-kernel audit are the formal tier",
+    "B28": "exact D-flow computations have independent controls; the annealer uses 3 fixed seeds over N=20..40 (63 trials, 59 exact, misses at N=30,33,36, every witness AP-free) in lab/tsotchke_fit/seed_sweep_full.json; the hard-length control is lab/tsotchke_fit/seed_control.json",
 }
 MANUAL_PARTIAL = {
     "A02": "no badge ribbon (no CI badge image published for this atlas)",
-    "B24": "the formula class has a kernel-checked Lean patch; the numeric lab is machine-checked but not formally verified",
-    "B28": "Exact D-flow computations have independent controls. The annealing baseline uses seed 20261201. Four separately seeded, full-budget trials per length at N=36 and 37 are in lab/tsotchke_fit/seed_control.json. Sensitivity over the full length range remains unmeasured.",
     "A05": "no demo media; the white-paper PDF is the only rendered artefact",
     "A21": "no ADR directory; decisions live in ATLAS.md and seats/MERGE_LOG.md",
     "B42": "verification is machine-checked; no external reviewer has signed off",

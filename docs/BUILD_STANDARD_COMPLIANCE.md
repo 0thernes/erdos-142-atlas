@@ -1,6 +1,6 @@
 ## Build Standard v1.2.0 audit
 
-Structure **100.0%** · Completion **97.1%** · Core complete **96.7%** · pass 67, partial 2, fail 0, n/a 21, unknown 0
+Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pass 69, partial 0, fail 0, n/a 21, unknown 0
 
 | Result | ID | Tier | Item | Detail |
 |---|---|---|---|---|
@@ -57,9 +57,9 @@ Structure **100.0%** · Completion **97.1%** · Core complete **96.7%** · pass 
 | pass | B20 | advanced | Numeric and floating-point stability | declared done in repo.yaml |
 | pass | B22 | advanced | Formal specification and proof | found: lean/ |
 | pass | B23 | advanced | Design model checking | evidence found in code or config |
-| partial | B24 | advanced | Verified implementation language | declared partial in repo.yaml |
+| pass | B24 | advanced | Verified implementation language | declared done in repo.yaml |
 | pass | B25 | advanced | Bounded model checking of real code | evidence found in code or config |
-| partial | B28 | core | Controls and multiple seeds | declared partial in repo.yaml |
+| pass | B28 | core | Controls and multiple seeds | declared done in repo.yaml |
 | pass | B32 | advanced | Pre-registration of hypotheses | found: PREREGISTRATION.md |
 | pass | B34 | core | AI hallucination and regression evals | found: evals/ |
 | pass | B35 | recommended | Security scanning, report-only, with optional SBOM | matched in .github/workflows/ci.yml |

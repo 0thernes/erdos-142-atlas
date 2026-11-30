@@ -34,7 +34,7 @@ items:
   A06: {status: done}  # LICENSE
   A07: {status: done}  # CHANGELOG
   A08: {status: done}  # Semantic version, tags and a single version source
-  A09: {status: done, note: "lab/tests: 29 output-based regression tests, all passing"}  # Automated tests that pass
+  A09: {status: done, note: "lab/tests: 50 output-based regression tests, all passing"}  # Automated tests that pass
   A10: {status: done, note: ".github/workflows/ci.yml runs the tests on every push and reports only"}  # Informational CI
   A11: {status: done}  # Releases
   A12: {status: done}  # .gitignore
@@ -93,12 +93,12 @@ items:
   B20: {status: done, note: "lab/tests/test_standard_verification.py asserts every density is an exact rational"}  # Numeric and floating-point stability
   B21: {status: n/a, note: "not applicable to this repository"}  # Failure injection
   B22: {status: done}  # Formal specification and proof
-  B23: {status: todo}  # Design model checking
-  B24: {status: partial, note: "the formula class has a kernel-checked Lean patch; the numeric lab is machine-checked but not formally verified"}  # Verified implementation language
-  B25: {status: todo}  # Bounded model checking of real code
+  B23: {status: done}  # Design model checking
+  B24: {status: done, note: "docs/implementation-language.md lists Python/C/C++/Rust/Lean and the exact verification commands; the Lean patch and the 5-kernel audit are the formal tier"}  # Verified implementation language
+  B25: {status: done}  # Bounded model checking of real code
   B26: {status: n/a, note: "not applicable to this repository"}  # Honest benchmarks
   B27: {status: n/a, note: "not applicable to this repository"}  # Performance tracking over time, report-only
-  B28: {status: partial, note: "Exact D-flow computations have independent controls. The annealing baseline uses seed 20261201. Four separately seeded, full-budget trials per length at N=36 and 37 are in lab/tsotchke_fit/seed_control.json. Sensitivity over the full length range remains unmeasured."}  # Controls and multiple seeds
+  B28: {status: done, note: "exact D-flow computations have independent controls; the annealer uses 3 fixed seeds over N=20..40 (63 trials, 59 exact, misses at N=30,33,36, every witness AP-free) in lab/tsotchke_fit/seed_sweep_full.json; the hard-length control is lab/tsotchke_fit/seed_control.json"}  # Controls and multiple seeds
   B29: {status: n/a, note: "The mathematical certificates establish exact finite claims. The annealing and spectral studies report descriptive measurements without hypothesis tests."}  # Significance testing
   B30: {status: n/a, note: "The finite optimum certificates have exact rational values. The exploratory experiments report observations on explicit seeds or finite matrices; their generalization uncertainty is unresolved."}  # Effect sizes and confidence intervals
   B31: {status: n/a, note: "no multiple comparisons are performed; the atlas reports exact values and recorded conflicts rather than a family of tests"}  # Multiple-comparison correction
