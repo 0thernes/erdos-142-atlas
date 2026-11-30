@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.3.5 - 2026-12-01
+## 0.3.6 - 2026-12-01
 
-- Rebuilt the current edition from 471 findings and 115 bounds.
+- Rebuilt the current edition from 484 findings and 115 bounds.
 - Corrected the modulus-five interval to [42,44] using Edel and Landjev (2010), and added eight seeded control trials at the two sizes missed by the baseline annealer.
 - Added exact matched Heisenberg and abelian controls, the modulus-five enclosure, native donor experiments and the seven-declaration Lean coordinate proof to the edition. Preserved the scientific review and contributor provenance in Appendices Q, R and S. Appendix P distinguishes native execution and inherited methods. Appendix T contains the new independent finite-length proof.
 

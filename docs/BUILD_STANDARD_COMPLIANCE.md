@@ -1,6 +1,6 @@
 ## Build Standard v1.2.0 audit
 
-Structure **98.6%** · Completion **95.7%** · Core complete **93.3%** · pass 66, partial 2, fail 1, n/a 21, unknown 0
+Structure **100.0%** · Completion **97.1%** · Core complete **96.7%** · pass 67, partial 2, fail 0, n/a 21, unknown 0
 
 | Result | ID | Tier | Item | Detail |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Structure **98.6%** · Completion **95.7%** · Core complete **93.3%** · pass 6
 | pass | A04 | core | Usage examples | matched in README.md |
 | pass | A06 | core | LICENSE | found: LICENSE |
 | pass | A07 | core | CHANGELOG | matched in CHANGELOG.md |
-| pass | A08 | core | Semantic version, tags and a single version source | VERSION 0.3.5 matches CHANGELOG and CITATION |
+| pass | A08 | core | Semantic version, tags and a single version source | VERSION 0.3.6 matches CHANGELOG and CITATION |
 | pass | A09 | core | Automated tests that pass | test files found |
 | pass | A10 | core | Informational CI | workflow runs on push |
 | pass | A11 | recommended | Releases | matched in .github/workflows/ci.yml |
@@ -26,7 +26,7 @@ Structure **98.6%** · Completion **95.7%** · Core complete **93.3%** · pass 6
 | pass | A21 | recommended | Architecture Decision Records | found: docs/adr/0001-the-d-flow-is-the-computational-laboratory.md |
 | pass | A22 | advanced | CITATION.cff | found: CITATION.cff |
 | pass | A23 | core | Clean history and correct identity | on main; author identities look real |
-| fail | A24 | core | No secrets, build output or huge files committed | possible secret found (run gitleaks for detail) |
+| pass | A24 | core | No secrets, build output or huge files committed | no big files, build output, .env or obvious secrets |
 | pass | A25 | recommended | Cross-platform CI | matched in .github/workflows/ci.yml |
 | pass | A26 | recommended | Social preview image | found: docs/media/social-preview.png |
 | pass | A27 | advanced | Pages demo or docs site | matched in .github/workflows/ci.yml |

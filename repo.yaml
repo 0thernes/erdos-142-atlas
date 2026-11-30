@@ -49,7 +49,7 @@ items:
   A21: {status: partial, note: "no ADR directory; decisions live in ATLAS.md and seats/MERGE_LOG.md"}  # Architecture Decision Records
   A22: {status: done}  # CITATION.cff
   A23: {status: done}  # Clean history and correct identity
-  A24: {status: todo}  # No secrets, build output or huge files committed
+  A24: {status: done}  # No secrets, build output or huge files committed
   A25: {status: done}  # Cross-platform CI
   A26: {status: done}  # Social preview image
   A27: {status: done}  # Pages demo or docs site
@@ -93,9 +93,9 @@ items:
   B20: {status: done, note: "lab/tests/test_standard_verification.py asserts every density is an exact rational"}  # Numeric and floating-point stability
   B21: {status: n/a, note: "not applicable to this repository"}  # Failure injection
   B22: {status: done}  # Formal specification and proof
-  B23: {status: done}  # Design model checking
+  B23: {status: todo}  # Design model checking
   B24: {status: partial, note: "the formula class has a kernel-checked Lean patch; the numeric lab is machine-checked but not formally verified"}  # Verified implementation language
-  B25: {status: done}  # Bounded model checking of real code
+  B25: {status: todo}  # Bounded model checking of real code
   B26: {status: n/a, note: "not applicable to this repository"}  # Honest benchmarks
   B27: {status: n/a, note: "not applicable to this repository"}  # Performance tracking over time, report-only
   B28: {status: partial, note: "Exact D-flow computations have independent controls. The annealing baseline uses seed 20261201. Four separately seeded, full-budget trials per length at N=36 and 37 are in lab/tsotchke_fit/seed_control.json. Sensitivity over the full length range remains unmeasured."}  # Controls and multiple seeds

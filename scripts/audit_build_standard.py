@@ -12,8 +12,10 @@ file and never claims an item is done unless the audit detected it.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -101,7 +103,22 @@ def write_repo_yaml(items, statuses):
                          % (it["id"], status, note.replace('"', "'"), it["name"]))
         else:
             lines.append('  %s: {status: %s}  # %s' % (it["id"], status, it["name"]))
-    (ROOT / "repo.yaml").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
+    # Atomic write: several seats audit this tree concurrently, and a plain
+    # write can collide with a sibling process (OSError 22 on Windows).  Write to a
+    # temporary file in the same directory and rename it into place, with a short
+    # retry, so the manifest is never observed half-written.
+    _target = ROOT / "repo.yaml"
+    _payload = "\n".join(lines) + "\n"
+    _tmp = ROOT / "repo.yaml.tmp"
+    for _attempt in range(8):
+        try:
+            _tmp.write_text(_payload, encoding="utf-8", newline="")
+            os.replace(_tmp, _target)
+            break
+        except OSError:
+            time.sleep(0.25 * (_attempt + 1))
+    else:
+        _target.write_text(_payload, encoding="utf-8", newline="")
     (ROOT / "repo-standard.schema.json").write_bytes(
         (Path(r"I:\All GH Repos\Repo Checklist\build-standard\repo-standard.schema.json")).read_bytes())
     print("wrote repo.yaml (%d items)" % len(items))

@@ -2,7 +2,7 @@ Erdős #142 — The Joint Fixed Point
 A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the 2026 certificate frontier
 
 Author: Alexander S. Donahue (0thernes)  
-Version: 0.3.5 · Date: 2026-12-01  
+Version: 0.3.6 · Date: 2026-12-01  
 Status: working white paper, not peer reviewed; Erdős #142 remains open  
 AI disclosure: an AI system (OpenCode Go — GLM 5.3 Abliterated Max) drafted this text, the tables and the computations under the owner's direction; the model seats Astra 6.2, Fable 5.2/Opus 5.5, Neon 4, MiniMax 3.1 Pro and Grok 4.7/Composer 3.0 contributed the reports cited in Appendix C. No human has checked every argument.
 
