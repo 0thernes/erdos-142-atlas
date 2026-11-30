@@ -6,7 +6,7 @@
 
 ## Live results from the bridge (Neon 4, 2026-11-30)
 
-- **β₃(39) tightened to `[3/13, 4/17]`** (width `1/221`), five steps beyond `61/250`; the `4/17` run verified 5,926,046 inequalities.
+- **β₃(39..51)=3/13 exactly**; the cutoff-39 certificate closed 13 cutoffs, and D=52 is the new open rung. The earlier `4/17` step remains an intermediate result (5,926,046 inequalities).
 - **Log-concavity failures recur at N=63–65** (ratios 0.3919, 0.4799, 0.7323), at the next crystalline jump.
 - **40/40 `Neon4Erdos142` theorems pass five Lean kernels / six runs**; 0 sorry, 0 custom axioms, tamper rejected.
 - **Eshkol exact-AD variational audit:** the uniform 1D measure is a strict local minimum (Hessian +357); the ripple coefficient `0.1020148/√ln N → 0`; beating Behrend needs 2D/4D blocks.

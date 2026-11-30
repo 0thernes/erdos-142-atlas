@@ -1,7 +1,7 @@
 # ERDŐS #142 — THE MEGA REPORT
 ### For Abliterated Uncensored Heretic OpenCode Go
 
-**Repo:** `0thernes/erdos-142-atlas` @ `main`, 2026-12-01 · **425 findings / 104 bounds** · 44/44 tests · CI green · manifest fixed point.
+**Repo:** `0thernes/erdos-142-atlas` @ `main`, 2026-12-01 · **426 findings / 104 bounds** · 44/44 tests · CI green · manifest fixed point.
 **Problem:** Erdős #142 — prove an asymptotic formula for `r_k(N)`, the largest `k`-AP-free subset of `[N]`. Prize $10,000. **Open.**
 **Date:** 2026-12-01 (second pass, Manila).
 
@@ -54,7 +54,7 @@ At the last audit snapshot: **981 files, 51.85 MB, 282,355 text lines**; 989 tra
 |---|---|---|
 | `β₃(D)=6/19` for D=13..18 | certificate | canonical graph/cycle-mean; D=18 has 7,207,773 states = I₃(36) |
 | `β₃(D)=8/27` exactly for D=19..26, with the certified drop 6/19→8/27 at D=19 | certificate | Neon4 Rust (2 solvers) + Astra C++ replay: 14,273,328 vertices, 19,925,242 edges |
-| `β₃(27)=2/7`, `β₃(28)=8/29`, `β₃(29..36)=10/37`, `β₃(37..38)=10/39` exactly; `3/13 ≤ β₃(39) ≤ 4/17` (width 1/221) | certificate | Astra strict-prefix (Python `--verify` + independent C++ replay); D=27 orbit classification + D=39 receipt |
+| `β₃(27)=2/7`, `β₃(28)=8/29`, `β₃(29..36)=10/37`, `β₃(37..38)=10/39` exactly; `β₃(39..51)=3/13` | certificate | Astra strict-prefix (Python `--verify` + independent C++ replay); D=27 orbit classification + D=39..51 certificate |
 | `β₄(9)=β₄(10)=6/11`; `β₅(6)=11/17` | certificate | Neon4 Rust, MCode; beyond RZ 2009 (k=4 to D=8, k=5 to D=5) |
 | `β₃(12)=56/177` extremizer contains a **step-13 triple**; D=12 is the unique Roth escape for D≤16 | certificate | MCode cyclic MILP; margin 56/177−6/19 = 2/3363 |
 | `|states(β₃(D))| = I₃(2D)`, edges `= I₃(2D+1)`, D=1..19 | certificate | three implementations; dedupe reports 19/19 exact |
@@ -86,12 +86,12 @@ The **ripple** `ψ(√log N)` (rounding loss ≤ 0.102/√ln N → 0, so not a l
 
 ### 3.6 Open computations (1)
 
-`r₃(212) ∈ {43,44}` (MILP 600 s: bound 44, incumbent 37, gap 18.9%). `β₃(27)=2/7`, `β₃(28)=8/29`, `β₃(29..36)=10/37`, `β₃(37..38)=10/39` are exact; `β₃(39) ∈ [3/13, 4/17]` is the new open cutoff. The raw D=27 graph has `|V|=I₃(54)=2,353,123,228` and `|E|=I₃(55)=3,183,508,708`, so a dense CSR + Bellman-Ford needs ~50.38 GB and a hash-indexed solver ~88 GB — the 8 GB failures were expected (AX10); the strict-prefix method bypasses this.
+`r₃(212) ∈ {43,44}` (MILP 600 s: bound 44, incumbent 37, gap 18.9%). `β₃(27)=2/7`, `β₃(28)=8/29`, `β₃(29..36)=10/37`, `β₃(37..38)=10/39` and `β₃(39..51)=3/13` are exact; `D=52` is the new open cutoff. The raw D=27 graph has `|V|=I₃(54)=2,353,123,228` and `|E|=I₃(55)=3,183,508,708`, so a dense CSR + Bellman-Ford needs ~50.38 GB and a hash-indexed solver ~88 GB — the 8 GB failures were expected (AX10); the strict-prefix method bypasses this.
 
 ### 3.7 This pass (2026-12-01)
 
-- **#1, β₃(27) and the ladder: closed through 38.** The Rust solver failed three times (8 GB twice, 4 GB once), but Astra's strict-prefix theorem proves `β₃(27)=2/7`, with two maximizing period-28 orbits. The interval `[2/7, 384/1321]` is closed; the proof uses a weight argument (`7|w|₁−2|w| ≤ 30`), a 79,685-word level enumeration that dies at length 63, and an independent C++ checker. The same method gives `β₃(28)=8/29`, `β₃(29..36)=10/37`, `β₃(37..38)=10/39`, and `3/13 ≤ β₃(39) ≤ 4/17`; D=39 is the new open cutoff. Evidence in `lab/astra_cyclic27/` and `lab/astra_prefix_density/`; the orbit classification is AX06, the ladder AX11/ASB11–ASB14.
-- **#3, β₃(D) decay:** `lab/beta_decay.py` → `lab/BETA_DECAY.md`. Three one-parameter fits on D=2..38 (`√log D`, `log D`, `loglog D`) all give R² 0.94–0.956; the ladder cannot distinguish them. The effective `G/√log D` drifts from 0.730 at D=12 to 0.674 at D=26, then rises to 0.690 at D=27 and continues to drift. The comparison to 2.219010 is heuristic: that constant is the N-flow coefficient, not a proven D-flow coefficient.
+- **#1, β₃(27) and the ladder: closed through 51.** The Rust solver failed three times (8 GB twice, 4 GB once), but Astra's strict-prefix theorem proves `β₃(27)=2/7`, with two maximizing period-28 orbits. The interval `[2/7, 384/1321]` is closed; the proof uses a weight argument (`7|w|₁−2|w| ≤ 30`), a 79,685-word level enumeration that dies at length 63, and an independent C++ checker. The same method gives `β₃(28)=8/29`, `β₃(29..36)=10/37`, `β₃(37..38)=10/39`, and `β₃(39..51)=3/13`; D=52 is the new open cutoff. Evidence in `lab/astra_cyclic27/` and `lab/astra_prefix_density/`; the orbit classification is AX06, the ladder AX11/ASB11–ASB14.
+- **#3, β₃(D) decay:** `lab/beta_decay.py` → `lab/BETA_DECAY.md`. Three one-parameter fits on D=2..51 (`√log D`, `log D`, `loglog D`) all give R² 0.921–0.959, log D nominally best; the ladder cannot distinguish them. The effective `G/√log D` drifts from 0.730 at D=12 to 0.674 at D=26, then rises to 0.690 at D=27 and continues to drift. The comparison to 2.219010 is heuristic: that constant is the N-flow coefficient, not a proven D-flow coefficient.
 - **#4, the r₃/r_j separation:** `lab/RATIO_NOTE.md` + `lab/ratio_separation.py`. Thresholds 65/513/4097 for exponents 1/6, 1/9, 1/12. The exponent turns negative only for `log N ≳ 2.0995×10^9` (with c=C=1), i.e. `N ≈ exp(2.1×10^9)`; the separation is asymptotic and cannot be numerically witnessed. The density form is stronger: for every ε>0, some fixed j∈{3..64} has upper density ≥ 1/62 in {N: r_j/r_{j+1} ≤ ε} (Neon note; 1/4094 with Kelley–Meka).
 - **Google-AI correction:** C1–C19 applied; M20 retired as **TRUE**; FIDELITY row 14 now lists all 17 values; the Salem–Spencer limit set is the interval `[1,1.5486]` everywhere; the twin-set definition is disjoint equal size.
 - **Registers:** 10 missing rows added (GA22–GA24, NE07/09–12/17/24) and 10 Astra rows (AX01–AX10), plus NOV01. `BOUND_ZOO.csv` was not a fixed point: regeneration added MCB08–MCB11 (present in the generator, absent from the commit). Fixed, and CI now runs `git diff --exit-code` on the four registers (REG01).
@@ -107,7 +107,7 @@ The **ripple** `ψ(√log N)` (rounding loss ≤ 0.102/√ln N → 0, so not a l
 Grok's prior-art audit classifies the 53 ledger results: **6 new as far as we can tell, 14 new only as computation/formalization, 15 known/rediscovered, 18 unclear**. The six:
 
 1. The `β₃(19..26)=8/27` plateau with the certified 6/19→8/27 drop (RZ 2009 stops at D=17).
-2. `β₃(27)=2/7`, `β₃(28)=8/29`, `β₃(29..36)=10/37`, `β₃(37..38)=10/39` exactly, with two period-28 orbits at D=27 and `3/13 ≤ β₃(39) ≤ 4/17` — the strict-prefix ladder is new past RZ 2009 (which stops at D=17).
+2. `β₃(27)=2/7`, `β₃(28)=8/29`, `β₃(29..36)=10/37`, `β₃(37..38)=10/39` exactly, with two period-28 orbits at D=27 and `β₃(39..51)=3/13` — the strict-prefix ladder is new past RZ 2009 (which stops at D=17).
 3. The **full first-round Sherali–Adams optimum = 4N/7** (N≥11) — Dash 2001 has only the LS N/2 barrier; no closed form found.
 4. The **first PSD lift** equals LP through N=14 and separates strictly at N≥15 — no prior threshold statement found.
 5. The **ripple refutation** (rounding loss ≤ 0.102/√ln N → 0) — a negative result; independently corroborated by Neon NT04.
@@ -192,7 +192,7 @@ Still open: E01 (partly), E02–E03; the 7 Mathlib drafts are fenced but unfinis
 
 ## 8. The big picture
 
-The three flows: N (density increment), D (bounded differences), k (digital staircase). The D-flow is computable and now has the deepest exact ladder anywhere (exact through D=38, D=39 interval). The N-flow has the 1/6 window. The k-flow has the digital staircase. **The commutation is fixed-k only; the bare density limits do not commute.** The bridge from the finite ladder to the asymptotic is still a hole: the ladder has 14 plateaus in D=1..39, but three one-parameter fits on D=2..38 are indistinguishable (R² 0.94–0.956), and the effective `G/√log D` drifts non-monotonically from 0.730 at D=12 to 0.674 at D=26 and 0.690 at D=27. `β₃(D)→0` is Szemerédi; the rate is a separate problem. The closest ratio statement, `r₃/r₆₅→0`, is asymptotic only: with `c=C=1` its exponent turns negative at `log N ≈ 2.1×10^9`.
+The three flows: N (density increment), D (bounded differences), k (digital staircase). The D-flow is computable and now has the deepest exact ladder anywhere (exact through D=51, D=52 open). The N-flow has the 1/6 window. The k-flow has the digital staircase. **The commutation is fixed-k only; the bare density limits do not commute.** The bridge from the finite ladder to the asymptotic is still a hole: the ladder has 14 plateaus in D=1..51, but three one-parameter fits on D=2..51 are indistinguishable (R² 0.921–0.959, log D nominally best), and the effective `G/√log D` drifts non-monotonically from 0.730 at D=12 to 0.674 at D=26 and 0.690 at D=27. `β₃(D)→0` is Szemerédi; the rate is a separate problem. The closest ratio statement, `r₃/r₆₅→0`, is asymptotic only: with `c=C=1` its exponent turns negative at `log N ≈ 2.1×10^9`.
 
 **What would change our mind:** an exact β₃(39) and a D=40+ ladder; a proof that the D-flow coefficient is 2.219010 (or a measured exponent < 1/2); a construction with constant < 2.219010; a proof of slow variation; an all-N entropy ratio; a no-limit theorem; a verified Kıral claim; a formal proof of 1/2; an accepted `3≤k` patch.
 
@@ -202,7 +202,7 @@ The three flows: N (density increment), D (bounded differences), k (digital stai
 
 1. `seats/grok-state-of-atlas.md` — the best bird's-eye (53 results, 15 errata, novelty).
 2. `ATLAS.md` — the canonical synthesis (defect exponent, three flows, D-flow, Roth escape, entropy, countermodel, formal audit).
-3. `FINDINGS.tsv` — 425 rows, ten classes, 90+ error/bug rows.
+3. `FINDINGS.tsv` — 426 rows, ten classes, 90+ error/bug rows.
 4. `lab/EXPERIMENTS_2026-11-30.md` — E1–E8, including the negatives; `lab/BETA_DECAY.md` (the decay fit) and `lab/RATIO_NOTE.md` (the separation and its astronomical crossover).
 5. `CROSS_MODEL.md`, `FORMALIZATION.md`, `DEDUPE.md`, `SELF_MODEL.md`.
 6. `white-paper/ERDOS_142_ATLAS.pdf` — the readable paper (Appendices I–O: Google AI mine, Tsotchke fit, decay ladder, ratio density, SA_R2, opposite-regime boundary, complement census).
@@ -213,7 +213,7 @@ The three flows: N (density increment), D (bounded differences), k (digital stai
 
 ## 10. Bottom line
 
-**Erdős #142 is open.** The atlas does not prove an asymptotic formula, an order of magnitude, or an exponent limit. What it does have: the deepest exact bounded-difference ladder (β₃(D) to 38, D=39 interval), the exact SA optimum 4N/7, the PSD onset at N=15 (now 25/3 ≤ G(15) ≤ 433/51), the round-2 SA limit ≤0.480612, a zero-Mathlib Lean core, a reproducible CI that re-verifies every certificate, and an honest, error-correcting register. **Most of it is consolidation** — 29 of 53 ledger results are rediscoveries, re-verifications or formalizations. The finite frontier is real; the bridge to the asymptotic is the hole. The atlas is the map of the answer's absence — with the errors kept, the priorities checked, and the next move written down.
+**Erdős #142 is open.** The atlas does not prove an asymptotic formula, an order of magnitude, or an exponent limit. What it does have: the deepest exact bounded-difference ladder (β₃(D) to 51, D=52 open), the exact SA optimum 4N/7, the PSD onset at N=15 (now 25/3 ≤ G(15) ≤ 433/51), the round-2 SA limit ≤0.480612, a zero-Mathlib Lean core, a reproducible CI that re-verifies every certificate, and an honest, error-correcting register. **Most of it is consolidation** — 29 of 53 ledger results are rediscoveries, re-verifications or formalizations. The finite frontier is real; the bridge to the asymptotic is the hole. The atlas is the map of the answer's absence — with the errors kept, the priorities checked, and the next move written down.
 
 ---
 

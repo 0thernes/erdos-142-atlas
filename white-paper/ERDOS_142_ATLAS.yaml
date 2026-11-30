@@ -29,9 +29,9 @@ sections:
     \ previously open `D = 19` value. We prove and verify the state-space identity `|states(beta_3(D))| = I_3(2D)` (the number\
     \ of three-term-progression-free subsets of `[2D]`) for triples, `D = 1..19`, by three independent implementations; the\
     \ state count describes computational cost. The density comparison follows separately from the block and padding inequalities.\
-    \ The strict-prefix method now gives exact `beta_3(D)` for `D = 27..38` (`2/7`, `8/29`, `10/37`, `10/39`) and the two-sided\
-    \ interval `3/13 <= beta_3(39) <= 4/17`. In the unrestricted problem the iterated density limits in `N,k` are 0 and 1\
-    \ in opposite orders. [Cutoff-27 certificate](../lab/astra_multilag/README.md) · [Order of limits](../seats/astra-diagonal-limits.md)\
+    \ The strict-prefix method now gives exact `beta_3(D)` for `D = 27..51` (`2/7`, `8/29`, `10/37`, `10/39`, then `3/13`\
+    \ for `D = 39..51`); `D = 52` is the first unresolved cutoff. In the unrestricted problem the iterated density limits\
+    \ in `N,k` are 0 and 1 in opposite orders. [Cutoff-27 certificate](../lab/astra_multilag/README.md) · [Order of limits](../seats/astra-diagonal-limits.md)\
     \ The D-flow is a **local shadow**, not a rescaled copy: at `D = 12` the `56/177` extremizer contains a step-13 triple,\
     \ while the best AP-free density at any period `p >= 13` is `6/19`; the margin `2/3363` is the Roth escape, so a D-flow\
     \ numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to `k/(k-1)`.\n\
@@ -66,8 +66,8 @@ sections:
     \ Appendix D — Formalisation audit and the P10 Lean artifact\n- Appendix E — Myths and corrections\n- Appendix F — Corecursive\
     \ deduplication\n- Appendix G — The self-model\n- Appendix H — Source spine\n- Appendix I — The Google AI search mine\
     \ (fidelity, leads, cautions)\n- Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix\n- Appendix K — The\
-    \ beta_3(D) ladder: exact to 38, interval at 39\n- Appendix L — The r_3/r_j separation and the 1/62 density\n- Appendix\
-    \ M — Round-2 SA and the five-tier hierarchy\n- Appendix N — The opposite-regime boundary table\n- Appendix O — Complement\
+    \ beta_3(D) ladder: exact to 51, D=52 open\n- Appendix L — The r_3/r_j separation and the 1/62 density\n- Appendix M —\
+    \ Round-2 SA and the five-tier hierarchy\n- Appendix N — The opposite-regime boundary table\n- Appendix O — Complement\
     \ triples at maximum sets\n- Appendix P — The Tsotchke bridge: five live results\n\n\n## Part I — The atlas\n\n### Atlas\
     \ v2: three renormalisation flows, the defect exponent, and the 2026 correction\n\n**Owner:** Alex Donahue (0thernes)\
     \ · **Agent:** OpenCode Go — GLM 5.3 Abliterated Max\n**Date:** 2026-11-29 · **Status:** working dossier, post-correction\
@@ -253,12 +253,12 @@ sections:
     \ checker agrees. The two maximizing period-28 orbits are `0000000000000011011000011011` and `0000010001100010000010100101`;\
     \ multiplication by 23 mod 28 relates them, and every maximizing shift-invariant measure is a convex combination of their\
     \ uniform measures. Priority of the cutoff value and the orbit classification is unverified. This closes the D=27 rung;\
-    \ it does not measure the decay. [`lab/astra_cyclic27`](lab/astra_cyclic27/README.md)\n\n**The ladder now reaches 38 (2026-12-01).**\
-    \ The same strict-prefix method gives `β₃(28)=8/29`, `β₃(29..36)=10/37`, and `β₃(37)=β₃(38)=10/39`, with `3/13 ≤ β₃(39)\
-    \ ≤ 4/17` (width `1/221`). Each exact rung has a periodic witness and an upper certificate; the D=39 run checked 1,813,497\
-    \ inequalities on 1,813,461 histories. Two implementations agree: the Python closure (`lab/astra_prefix_density/check.py\
-    \ --verify`) and the independent C++ replay (`lab/astra_prefix_crosscheck/check.cpp`). The method bypasses the raw De\
-    \ Bruijn memory wall. Priority is unverified; D=39 is the new open finite cutoff. [`lab/astra_prefix_density`](lab/astra_prefix_density/README.md)\n\
+    \ it does not measure the decay. [`lab/astra_cyclic27`](lab/astra_cyclic27/README.md)\n\n**The ladder now reaches 51 (2026-12-01).**\
+    \ The same strict-prefix method gives `β₃(28)=8/29`, `β₃(29..36)=10/37`, and `β₃(37)=β₃(38)=10/39`, and `β₃(39..51)=3/13`.\
+    \ Each exact rung has a periodic witness and an upper certificate; the cutoff-39 certificate checked 11,503,082 inequalities\
+    \ on 11,481,450 histories. Two implementations agree: the Python closure (`lab/astra_prefix_density/check.py --verify`)\
+    \ and the independent C++ replay (`lab/astra_prefix_crosscheck/check.cpp`). The method bypasses the raw De Bruijn memory\
+    \ wall. Priority is unverified; D=52 is the new open finite cutoff. [`lab/astra_prefix_density`](lab/astra_prefix_density/README.md)\n\
     \n### 3.4 What the D-flow says about #142\n\n- If `β_3(D)` decays like `exp(−c(log D)^{1/2})`, then the D-flow is Behrend-compatible\
     \ (T1).\n- A cutoff exponent strictly below 1/2 would transfer to the leading defect scale. Raghavan already forces any\
     \ such exponent to be at least 1/6.\n- If `β_3(D)` has no smooth decay (plateaus, jumps, period reorganisations), then\
@@ -2085,8 +2085,8 @@ sections:
     ## Live results from the bridge (Neon 4, 2026-11-30)
 
 
-    - **β₃(39) tightened to `[3/13, 4/17]`** (width `1/221`), five steps beyond `61/250`; the `4/17` run verified 5,926,046
-    inequalities.
+    - **β₃(39..51)=3/13 exactly**; the cutoff-39 certificate closed 13 cutoffs, and D=52 is the new open rung. The earlier
+    `4/17` step remains an intermediate result (5,926,046 inequalities).
 
     - **Log-concavity failures recur at N=63–65** (ratios 0.3919, 0.4799, 0.7323), at the next crystalline jump.
 
@@ -2234,9 +2234,9 @@ sections:
     No repo in the 27 proves an asymptotic, a limit, or a constant for `r_k(N)`. The stack is a set of numerical, geometric,
     and verification instruments. The fit is real, but the mathematical content still has to be proved; the annealer and the
     Lee–Yang fit are finite experiments.'
-- heading: 'Appendix K — The beta_3(D) ladder: exact to 38, interval at 39'
+- heading: 'Appendix K — The beta_3(D) ladder: exact to 51, D=52 open'
   body: 'Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7, D=28 = 8/29, D=29..36 =
-    10/37, D=37..38 = 10/39, and D=39 in [3/13, 4/17] (Astra strict prefix, 2026-12-01).
+    10/37, D=37..38 = 10/39, and D=39..51 = 3/13; D=52 is open (Astra strict prefix, 2026-12-01).
 
 
     | D | beta | G=log(1/beta) | G/sqrt(log D) | G/log D |
@@ -2319,21 +2319,45 @@ sections:
 
     | 38 | 10/39 | 1.3610 | 0.7136 | 0.3741 |
 
-    | 39 | ≤ 4/17 | 1.4469 | 0.7559 | 0.3949 |
+    | 39 | 3/13 | 1.4663 | 0.7661 | 0.4002 |
+
+    | 40 | 3/13 | 1.4663 | 0.7635 | 0.3975 |
+
+    | 41 | 3/13 | 1.4663 | 0.7609 | 0.3949 |
+
+    | 42 | 3/13 | 1.4663 | 0.7585 | 0.3923 |
+
+    | 43 | 3/13 | 1.4663 | 0.7561 | 0.3899 |
+
+    | 44 | 3/13 | 1.4663 | 0.7538 | 0.3875 |
+
+    | 45 | 3/13 | 1.4663 | 0.7516 | 0.3852 |
+
+    | 46 | 3/13 | 1.4663 | 0.7494 | 0.3830 |
+
+    | 47 | 3/13 | 1.4663 | 0.7473 | 0.3809 |
+
+    | 48 | 3/13 | 1.4663 | 0.7453 | 0.3788 |
+
+    | 49 | 3/13 | 1.4663 | 0.7433 | 0.3768 |
+
+    | 50 | 3/13 | 1.4663 | 0.7414 | 0.3748 |
+
+    | 51 | 3/13 | 1.4663 | 0.7395 | 0.3729 |
 
 
-    ## Fits over D=2..38
+    ## Fits over D=2..51
 
 
     | model | slope | intercept | R^2 | n |
 
     |---|---:|---:|---:|---:|
 
-    | G_vs_sqrt_logD | 0.8450 | -0.2663 | 0.9555 | 37 |
+    | G_vs_sqrt_logD | 0.9198 | -0.3734 | 0.9533 | 50 |
 
-    | G_vs_logD | 0.2846 | 0.3353 | 0.9459 | 37 |
+    | G_vs_logD | 0.2994 | 0.3027 | 0.9586 | 50 |
 
-    | G_vs_loglogD | 0.5893 | 0.5545 | 0.9399 | 37 |
+    | G_vs_loglogD | 0.6613 | 0.5102 | 0.9209 | 50 |
 
 
     ## Drops
@@ -2367,7 +2391,7 @@ sections:
 
     | 37 | 0.270270 | 0.256410 | 0.013860 | 0.0513 |
 
-    | 39 | 0.256410 | 0.235294 | 0.021116 | 0.0824 |
+    | 39 | 0.256410 | 0.230769 | 0.025641 | 0.1000 |
 
 
     ## Plateaus
@@ -2403,16 +2427,17 @@ sections:
 
     | 37 | 38 | 10/39 | 2 |
 
-    | 39 | 39 | 4/17 | 1 |
+    | 39 | 51 | 3/13 | 13 |
 
 
     ## Reading
 
 
-    The ladder is still too short to distinguish the candidate shapes. Three one-parameter fits on D=2..38 — `G ~ c sqrt(log
-    D)`, `G ~ c log D`, `G ~ c loglog D` — all give R^2 between 0.94 and 0.956; the data cannot separate them. The effective
-    `G/sqrt(log D)` does not settle: it is 0.730 at D=12, 0.674 at D=26, 0.690 at D=27, and continues to drift as the ladder
-    extends. The drift is non-monotone and consistent with a lower-order correction, not with convergence to a constant.
+    The ladder is still too short to distinguish the candidate shapes. Three one-parameter fits on D=2..51 — `G ~ c sqrt(log
+    D)`, `G ~ c log D`, `G ~ c loglog D` — all give R^2 between 0.921 and 0.959, with log D nominally best (0.9586); sqrt
+    D is 0.9533 and loglog D 0.9209; the ordering is not decisive; the data cannot separate them. The effective `G/sqrt(log
+    D)` does not settle: it is 0.730 at D=12, 0.674 at D=26, 0.690 at D=27, and continues to drift as the ladder extends.
+    The drift is non-monotone and consistent with a lower-order correction, not with convergence to a constant.
 
 
     The comparison with 2.219010 is only heuristic. That constant is the certified coefficient of the **N-flow** defect `log(N/r_3(N))
@@ -2421,14 +2446,15 @@ sections:
 
 
     Drops are not monotone. The largest relative drop is D=3 (2/3 to 1/2, 25%), then D=4 (11.1%); the plateau transitions
-    are much smaller. There are 13 strict drops and 14 plateaus in D=1..39, including the long plateaus 2/3 (D=1..2), 4/9
-    (D=4..8), 6/19 (D=13..18), 8/27 (D=19..26), 10/37 (D=29..36) and 10/39 (D=37..38); D=28 and D=39 are singletons.
+    are much smaller. There are 13 strict drops and 14 plateaus in D=1..51, including the long plateaus 2/3 (D=1..2), 4/9
+    (D=4..8), 6/19 (D=13..18), 8/27 (D=19..26), 10/37 (D=29..36), 10/39 (D=37..38) and 3/13 (D=39..51); D=28 is a singleton,
+    and D=52 is open.
 
 
     **Honest summary:** the ladder is consistent with a stretched-exponential (Behrend-type) decay, but it does not measure
-    the exponent. The exact ladder now reaches D=38 (D=39 has a two-sided interval of width 1/221), which is a much longer
-    baseline than D=27; the strict-prefix method bypasses the raw De Bruijn memory wall. A decay exponent still needs D substantially
-    beyond 39 or a lower bound of comparable quality.'
+    the exponent. The exact ladder now reaches D=51 (D=52 is the first unresolved cutoff), which is a much longer baseline
+    than D=27; the strict-prefix method bypasses the raw De Bruijn memory wall. A decay exponent still needs D substantially
+    beyond 51 or a lower bound of comparable quality.'
 - heading: Appendix L — The r_3/r_j separation and the 1/62 density
   body: '**Status: derived; depends on the unrefereed Raghavan 2026 preprint. Liminf, unnamed j, not a limit.** This is the
     atlas''s closest statement to Erdős''s own ratio question.
@@ -6681,18 +6707,18 @@ findings:
     estimated. The 8 GB and 4 GB allocation failures are expected. Exact beta_3(27)=2/7 was then proved by the strict-prefix
     theorem, not by the memory-heavy solver.'
   evidence: neon4-dossier/notes/BETA_DECAY_AND_D27_MEMORY_ANALYSIS.md; lab/out/beta3_D27_attempts.md; lab/astra_cyclic27/README.md
-  next: use the estimate for a raw D=28+ run; the strict-prefix method bypasses it and reaches D=38 (AX11)
+  next: use the estimate for a raw D=28+ run; the strict-prefix method bypasses it and reaches D=51 (AX11)
   status: fixed
   label: derived
 - id: AX11
   class: problem
   zone: Weird
   finding: 'The strict-prefix method extends the exact cutoff ladder: beta_3(28)=8/29; beta_3(29..36)=10/37; beta_3(37)=beta_3(38)=10/39;
-    and 3/13 <= beta_3(39) <= 4/17 (width 1/221, tightened from 61/250 in five steps). Each exact rung has a periodic witness
-    and an upper certificate; the 4/17 run verified 5,926,046 inequalities. The method bypasses the raw De Bruijn memory wall
-    (AX10). Priority is unverified; D=39 is not exact.'
+    and beta_3(39..51)=3/13 exactly. The cutoff-39 certificate gives 13 f_39(n) <= 3n + 85 (11,481,450 histories; 11,503,082
+    verified inequalities), and the period-52 word attains 3/13. D=52 is the first unresolved cutoff. The method bypasses
+    the raw De Bruijn memory wall (AX10). Priority is unverified.'
   evidence: lab/astra_prefix_density/check.py --verify (Python); lab/astra_prefix_crosscheck/check.cpp (C++); neon4-dossier/tsotchke-bridge/results/beta3_D39_4_over_17_receipt.tsv
-  next: close D=39; push to D=40+; independent replay
+  next: close D=52; push to D=53+; independent replay
   status: open
   label: computer-assisted
 - id: ABDY1
@@ -6808,6 +6834,18 @@ findings:
   evidence: neon4-dossier/tsotchke-bridge/moonlab_qgt_mbl_3ap.py; neon4-dossier/tsotchke-bridge/results/moonlab_qgt_mbl_3ap.json;
     neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md TS-4
   next: extend N; test the GOE ratio and entanglement scaling
+  status: open
+  label: computer-assisted
+- id: AX17
+  class: problem
+  zone: Weird
+  finding: 'The cutoff-39 positive-prefix certificate closes the whole plateau: beta_3(D)=3/13 for every 39 <= D <= 51. The
+    upper bound is 13 f_39(n) <= 3n + 85, verified on 11,481,450 histories and 11,503,082 transition inequalities with maximum
+    label 85; the lower bound is the period-52 word with occupied residues 0,1,3,7,8,10,18,32,37,38,41,43. Every cyclic start
+    and every step 1..51 is checked (2,652 comparisons); at step 52 the word fails, so D=52 is the first unresolved cutoff.
+    Priority unverified.'
+  evidence: lab/astra_prefix_crosscheck/cutoff39.md; lab/astra_prefix_crosscheck/cutoff39.tsv; lab/astra_prefix_crosscheck/check.cpp
+  next: close D=52; push to D=53+; independent replay
   status: open
   label: computer-assisted
 bounds:
@@ -7335,14 +7373,14 @@ bounds:
   label: computer-assisted
   source: lab/astra_prefix_crosscheck/README.md; receipt.tsv
 - id: ASB14
-  object: beta_3(39)
-  bound: 3/13 <= beta_3(39) <= 4/17
-  author_year: Astra strict prefix + Neon tsotchke bridge 2026-12-01
-  type: two-sided
-  shape: width 1/221; five tightening steps 61/250 -> 17/70 -> 6/25 -> 5/21 -> 19/80 -> 4/17; the 4/17 run verified 5,926,046
-    inequalities; 7/30 hit the 7M-state limit
+  object: beta_3(39..51)
+  bound: beta_3(D) = 3/13 exactly for every 39 <= D <= 51; D=52 is the first unresolved cutoff
+  author_year: Astra 2026-12-01 (cutoff-39 positive-prefix certificate + period-52 witness)
+  type: exact
+  shape: 13 f_39(n) <= 3n + 85; 11,481,450 histories, 11,504,656 queue visits, 11,503,082 verified inequalities, max label
+    85; the period-52 word 0,1,3,7,8,10,18,32,37,38,41,43 gives the lower bound and fails at step 52
   label: computer-assisted
-  source: lab/astra_prefix_crosscheck/README.md; neon4-dossier/tsotchke-bridge/results/beta3_D39_4_over_17_receipt.tsv
+  source: lab/astra_prefix_crosscheck/cutoff39.md; lab/astra_prefix_crosscheck/cutoff39.tsv
 - id: ASB08
   object: gamma_(p+1)(2), p odd prime
   bound: (p-1)/p, attained at {1,2}
