@@ -28,5 +28,11 @@ Prefix `FO` (to avoid colliding with Fable 5.2's `F` ids). Evidence paths are re
 | FO22 | gap | #142-type formula (β<1) ⟹ Pollard–Codex sufficient condition ⟹ all-n Cameron–Erdős counting (conditional on Pollard–Codex) | SOURCE_AUDIT R2-P04 | verify Pollard–Codex | unverified |
 | FO23 | hole | BLS "infinitely many n" = smoothness Lemma 3.2 along a sequence (irregularity of r_k across scales); MOR Thm 1.4 removes it for 2^{O(r_k)} | SOURCE_AUDIT §4 | — | verified |
 | FO24 | gap | No kernel-checked quasipolynomial r₃ bound anywhere: LeanAPAP `int` is sorry (and README 1/9 vs code 1/12); Mathlib only qualitative Roth + Behrend | SOURCE_AUDIT §5 | run `#print axioms ff` | verified |
+| FO25 | derived | Conditional bridge: OpenAI `QuantitativeDensityTheorem` ⇒ formal-conjectures `erdos_142.variants.lower` for all k > 1 (with an adversarial k = 1 failure proof) | `opus-dossier/lean/Opus142Bridge.lean` | trusted build of openai/math | proof-checked |
+| FO26 | derived | P1: r_k((2M−1)N) ≥ r_k(M)r_k(N) ⇒ both Matuszewska indices = 1 uniformly in N (all k ≥ 3) | DOSSIER_ROUND3 §1; `lab/round3_results.json` | — | paper-only |
+| FO27 | gap | Block-and-gap superadditivity caps at exponent log₃2; H1 needs a fixed-ratio AP-specific superadditivity | DOSSIER_ROUND3 §2 | find one, or prove impossibility | derived |
+| FO28 | speculation | Dimension-budget map: 1/β ∈ [2,6] for k = 3; "Behrend sharp" ⟺ ~1 dimension per increment | DOSSIER_ROUND3 §3 | iterate Kıral split | speculation |
+| FO29 | error | Round-1 F1 overstated: upstream policy already declares tautological values non-solutions; prior reports #5628/#8176 | DOSSIER_ROUND3 §4 | — | verified |
+| FO30 | issue | Raghavan v3 erratum sent (Thm 4.9, Lemma 4.4, O(L(σ)), abstract); Gmail ID 1a22b7208d0c8b66 | DOSSIER_ROUND3 §0 | await reply | verified |
 
 Subsumed by canonical rows (do not duplicate): FRONTIER k ≥ 65 separation (round-1 O3); D06 sandwich (round-1 O4); S02/S22 vacuity.

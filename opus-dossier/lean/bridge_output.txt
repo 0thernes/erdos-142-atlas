@@ -1,0 +1,15 @@
+Command: lake env lean opus-dossier/lean/Opus142Bridge.lean (from formal-conjectures project; Lean v4.33.1 + its Mathlib)
+Date: 2026-11-29T23:53:52.4540945-08:00
+Exit code: 0
+SHA-256(Opus142Bridge.lean): C21050348E9E80EFCDBB1F4E290D8406C2670403B2334410654E5C7E9E09A06D
+Occurrences of sorry/admit/native_decide/axiom-decl tokens (incl. comments): 4
+--- output ---
+'Opus142B.isAPOfLength_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus142B.apFree_of_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus142B.maxCard_le_extremalNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus142B.maxCard_two_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus142B.openai_bound_isLittleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus142B.maxCard_two_isLittleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus142B.bridge_variants_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus142B.maxCard_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus142B.not_maxCard_one_isLittleO' depends on axioms: [propext, Classical.choice, Quot.sound]
