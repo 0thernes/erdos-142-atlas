@@ -1,6 +1,6 @@
 ## Build Standard v1.2.0 audit
 
-Structure **100.0%** · Completion **97.1%** · Core complete **96.7%** · pass 67, partial 2, fail 0, n/a 21, unknown 0
+Structure **98.6%** · Completion **95.7%** · Core complete **93.3%** · pass 66, partial 2, fail 1, n/a 21, unknown 0
 
 | Result | ID | Tier | Item | Detail |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Structure **100.0%** · Completion **97.1%** · Core complete **96.7%** · pass 
 | pass | A21 | recommended | Architecture Decision Records | found: docs/adr/0001-the-d-flow-is-the-computational-laboratory.md |
 | pass | A22 | advanced | CITATION.cff | found: CITATION.cff |
 | pass | A23 | core | Clean history and correct identity | on main; author identities look real |
-| pass | A24 | core | No secrets, build output or huge files committed | no big files, build output, .env or obvious secrets |
+| fail | A24 | core | No secrets, build output or huge files committed | possible secret found (run gitleaks for detail) |
 | pass | A25 | recommended | Cross-platform CI | matched in .github/workflows/ci.yml |
 | pass | A26 | recommended | Social preview image | found: docs/media/social-preview.png |
 | pass | A27 | advanced | Pages demo or docs site | matched in .github/workflows/ci.yml |

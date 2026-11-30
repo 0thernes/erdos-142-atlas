@@ -1,6 +1,6 @@
 # Erdős #142 white-paper pack
 
-Version 0.2.0 · 2026-11-30 · 390 findings and 96 bounds.
+Version 0.2.0 · 2026-11-30 · 391 findings and 96 bounds.
 
 The prose combines the current atlas and 9 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. The stronger conditioned upper bound for the actual avoidance problem is 384/1321 and its lower bound is 2/7. [Scalar and conditioned certificates](../lab/astra_multilag/README.md)
 
@@ -8,16 +8,16 @@ Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
-| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 127,492 | `f6c6f15a1fb263d2` |
+| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 128,635 | `d11ec40c250ac02f` |
 | [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 172,857 | `f9f5f82c7de9836f` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 356,357 | `fd0dad4035d914a3` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 357,653 | `2515a5c52ef4d9d0` |
 | [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 129,943 | `77d62fffdd848036` |
 | [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 1,851,154 | `604b8622a2cc053b` |
 | [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 126,034 | `99e0bf87da9ff645` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 554,298 | `dbadf275c92d1888` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 352,312 | `9cdcae0547318b7a` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 555,984 | `e31e8bd9ef8f026d` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 353,594 | `430cee8d47dd7f23` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 324,933 | `a3e54ec5fe60577c` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 326,178 | `3ac624e58bb44ad6` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Relative source links resolve within a checkout.
 

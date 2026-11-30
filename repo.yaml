@@ -49,7 +49,7 @@ items:
   A21: {status: partial, note: "no ADR directory; decisions live in ATLAS.md and seats/MERGE_LOG.md"}  # Architecture Decision Records
   A22: {status: done}  # CITATION.cff
   A23: {status: done}  # Clean history and correct identity
-  A24: {status: done}  # No secrets, build output or huge files committed
+  A24: {status: todo}  # No secrets, build output or huge files committed
   A25: {status: done}  # Cross-platform CI
   A26: {status: done}  # Social preview image
   A27: {status: done}  # Pages demo or docs site

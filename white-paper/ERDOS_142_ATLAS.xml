@@ -3930,6 +3930,12 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
       <zone>Meta</zone>
       <next>close in a later round</next>
     </finding>
+    <finding id="MC23" class="issue" status="open" label="verified">
+      <text>The Build Standard's A24 hygiene item now reports 'possible secret found' on the tracked file neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html line 671, at the 20-character substring AKIACX8AAAAAAAAAAAAA. This is a FALSE POSITIVE: the surrounding text is a base64 data URI (the paper deliberately embeds its five PNG figures inline, render_paper.py line 133), and the AWS-key regex matches a random run inside the encoded payload. No credential exists in the repository. The check is deliberately left untouched rather than weakened, so the failure stays visible with its cause instead of being hidden by an exclusion.</text>
+      <evidence>neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html line 671 (inside a data:image/png;base64 payload); neon4-dossier/paper/render_paper.py lines 133-144; scripts/Audit-Repo.ps1 lines 125-130 (the vendored standard's secret regex) and scripts/audit-repo.sh line 97; docs/BUILD_STANDARD_COMPLIANCE.md A24 row</evidence>
+      <zone>Meta</zone>
+      <next>either have the renderer link the figures instead of inlining them, or record the exception in the standard's own audit script upstream; do not add a silent exclusion in this repo</next>
+    </finding>
   </findings>
   <bounds>
     <bound id="B001" type="upper" label="reported">
