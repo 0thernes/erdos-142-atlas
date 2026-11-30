@@ -92,6 +92,18 @@ def brute_force(n: int, edges: set[tuple[int, int, int]]) -> tuple[int, int]:
     return best, count
 
 
+def check_corner_steps() -> None:
+    for length in range(2, 257):
+        denominator, numerator = 1, 1
+        while denominator < length:
+            denominator, numerator = denominator + numerator, denominator + 2 * numerator
+        assert length <= denominator < 3 * length
+        assert denominator < numerator <= 2 * denominator
+        for step in range(1, length + 1):
+            assert floor_phi_times(step * denominator) == step * numerator
+        assert (length - 1) * (2 * denominator + numerator) < 12 * length * length
+
+
 def enumerate_rows():
     for n in range(1, 33):
         for model in ("floor_offsets", "successive_gap_tolerance"):
@@ -107,6 +119,7 @@ def enumerate_rows():
 
 
 def main() -> None:
+    check_corner_steps()
     rows = list(enumerate_rows())
     fields = ("N", "model", "forbidden_triples", "maximum", "maximizers", "example")
     table = Path(__file__).with_name("golden_ratio.tsv")
@@ -122,7 +135,8 @@ def main() -> None:
     assert saved[0] == list(fields)
     assert saved[1:] == [list(map(str, row)) for row in rows]
     print(f"{len(rows)} exact rows verified, two edge encodings through N=32, "
-          "independent all-subset optima and counts through N=15")
+          "independent all-subset optima and counts through N=15, "
+          "corner transfer steps checked for L=2..256")
 
 
 if __name__ == "__main__":
