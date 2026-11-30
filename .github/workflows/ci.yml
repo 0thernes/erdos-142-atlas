@@ -48,6 +48,8 @@ jobs:
           python -B constraint_cores.py verify
       - name: Verify the independent cutoff-28 enumeration
         run: python -B lab/atlas_review_20261130/verify_cutoff28_bits.py
+      - name: Verify the all-length linear relaxation improvement
+        run: python -B lab/atlas_review_20261130/verify_sa_blocks.py .
       - name: Verify half-extension
         run: python -B verify_halves.py
       - name: Verify sparse-difference certificates

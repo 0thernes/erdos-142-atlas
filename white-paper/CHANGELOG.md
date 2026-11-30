@@ -1,13 +1,18 @@
 # Changelog
 
+## 0.3.1 - 2026-12-01
+
+- Rebuilt the current edition from 430 findings and 106 bounds.
+- Integrated independent evidence, Eshkol experiments, review of scientific claims and contributor provenance in Appendices Q, R and S.
+
 ## 0.3.0 - 2026-12-01
 
-- Rebuilt from 426 findings / 104 bounds.
+- The updated 0.3.0 pack exported 426 findings and 104 bounds.
 - Added Appendix J (the Tsotchke 27-repo fit matrix), K (the beta_3(D) ladder to 38),
   L (the r_3/r_j separation and 1/62 density), M (round-2 SA and the five-tier
   hierarchy), N (the opposite-regime boundary table), O (complement triples).
-- Updated the abstract to the D=38 exact ladder, the D=39 interval, the SA_R2 limit
-  0.480612, and the Tsotchke experiments.
+- Updated the abstract to the D=38 exact ladder, the D=39 interval, the SA_R2 limiting upper bound
+  22829073/47500000, and the Tsotchke experiments.
 - 10 formats, INDEX, MANIFEST, LINK_STATUS and ZIP.
 
 ## 0.2.0 - 2026-11-30

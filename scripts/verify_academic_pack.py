@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only audit of the Erdős #142 white-paper publication.
 
-Run python verify_paper_pack.py PATH_TO_CHECKOUT [--pack PATH_TO_SSD_EDITION]
+Run python scripts/verify_academic_pack.py PATH_TO_CHECKOUT [--pack PATH_TO_SSD_EDITION]
 [--require-zip]. Requires Python 3.9+, PyYAML, pypdf, and lxml.
 Every comparison is evaluated without relying on the paper generator.
 An optional --receipt FILE writes JSON outside the inspected pack.
