@@ -22,6 +22,24 @@ th, td { border:1px solid var(--rule); padding:6px 8px; vertical-align:top; }
 hr { border:0; border-top:1px solid var(--rule); margin:2em 0; }
 a { color:var(--accent); }
 .small { color:var(--muted); font-size:14px; }
+main { overflow-wrap:anywhere; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+table { table-layout:fixed; }
+@page { size:A4; margin:16mm 14mm 17mm; }
+@media print {
+  body,main { background:white; margin:0; padding:0; box-shadow:none; }
+  main { max-width:none; }
+  body { font-size:10.5pt; line-height:1.38; }
+  h1 { font-size:20pt; } h2 { font-size:15pt; margin-top:1.15em; }
+  h3,h4 { font-size:12pt; margin-top:1em; }
+  h1:not(:first-child) { break-before:page; }
+  h1,h2,h3,h4 { break-after:avoid; }
+  p { orphans:2; widows:2; }
+  table { font-size:8pt; line-height:1.25; }
+  th,td { padding:3pt; } tr { break-inside:avoid; }
+  code,pre { font-size:0.94em; font-family:Consolas,'DejaVu Sans Mono','Cambria Math',monospace; }
+  pre { color:var(--ink); background:#f4f6f7; }
+}
 </style></head><body><main>
 <h1 id="erdos-142-the-joint-fixed-point">Erdős #142 — The Joint Fixed Point</h1>
 <h3 id="a-white-paper-on-the-asymptotic-formula-for-r_kn-three-renormalisation-flows-the-defect-exponent-and-the-2026-certificate-frontier">A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the 2026 certificate frontier</h3>
@@ -56,11 +74,11 @@ a { color:var(--accent); }
 </blockquote>
 <hr />
 <h2 id="0-what-changed-on-2026-11-29">0. What changed on 2026-11-29</h2>
-<p>The <a href="seats/astra-sparse-differences.md">sparse-difference investigation</a> gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The <a href="seats/astra-pair-formulas.md">two-step formulas</a> cover every prime progression length. The <a href="seats/astra-constant-replay.md">555tery replay</a> sharpens the recorded three-term construction coefficient to <code>2√ln(250/73)</code>. EHPS values below identify their historical construction.</p>
+<p>The <a href="../seats/astra-sparse-differences.md">sparse-difference investigation</a> gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The <a href="../seats/astra-pair-formulas.md">two-step formulas</a> cover every prime progression length. The <a href="../seats/astra-constant-replay.md">555tery replay</a> sharpens the recorded three-term construction coefficient to <code>2√ln(250/73)</code>. EHPS values below identify their historical construction.</p>
 <ol>
 <li><strong>The frontier moved from 1/9 to 1/6.</strong> Raghavan (arXiv 2603.27045v3, Theorem 1.4): <code>r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})</code>. The 1/9 of Bloom–Sisask 2023 is superseded. A Zenodo manuscript by Berke Can Kıral (2026-11-29, AI-generated, unverified) claims to remove the remaining <code>log log</code> loss; if true it sharpens the constant/lower-order term, not the exponent 1/6.</li>
 <li><strong>The defect exponent is the right coordinate.</strong> Write <code>G_k(N) = log(N/r_k(N))</code>. The four different targets — exponent limit, leading constant, bounded multiplicative estimate, relative asymptotic — are now separated. For k=3 the unconditional window is <code>1/6 ≤ liminf log G_3/log log N ≤ limsup ≤ 1/2</code>.</li>
-<li><strong>The third scale.</strong> The problem has three scale parameters: <code>N</code> (ambient), <code>D</code> (forbidden-difference cutoff), <code>k</code> (progression length). The density increment is the N-flow; Raff–Zeilberger's bounded-difference model is the D-flow; the Rankin/Behrend/EHPS constructions are the k-flow. Their interaction motivates experiments. The question fixes k, and the ordinary density limits in k and N disagree. <a href="seats/astra-diagonal-limits.md">Quantifiers and diagonal examples</a> The bounded-difference scale comparison (prior work, <code>SCALE_COMPARISON.md</code>) is a partial commutation theorem: <code>δ(L_D)/β_k(D) → 1</code> outside a set of cutoffs of logarithmic density zero.</li>
+<li><strong>The third scale.</strong> The problem has three scale parameters: <code>N</code> (ambient), <code>D</code> (forbidden-difference cutoff), <code>k</code> (progression length). The density increment is the N-flow; Raff–Zeilberger's bounded-difference model is the D-flow; the Rankin/Behrend/EHPS constructions are the k-flow. Their interaction motivates experiments. The question fixes k, and the ordinary density limits in k and N disagree. <a href="../seats/astra-diagonal-limits.md">Quantifiers and diagonal examples</a> The bounded-difference scale comparison (prior work, <code>SCALE_COMPARISON.md</code>) is a partial commutation theorem: <code>δ(L_D)/β_k(D) → 1</code> outside a set of cutoffs of logarithmic density zero.</li>
 <li><strong>The local-maximum game.</strong> A new finite obstruction: committing to a locally maximum half can permanently exclude the global optimum; 9 of 50 exhaustive cases rule out every optimal left half. The ternary Cantor set explains one case and shows why the classical construction is asymptotically too sparse.</li>
 <li><strong>The entropy bridge.</strong> <code>log_2 I_k(N) = Θ_k(r_k(N))</code> (Morris–Ortega–Rué, July 2026) and <code>log_2 I_k(N)/r_k(N) → 1</code> on a log-density-one set (Pollard–Codex, Nov 2026). The counting function is now an alternative order parameter, with its own quantifier gap.</li>
 <li><strong>The no-go countermodel.</strong> A sequence can satisfy monotonicity, subadditivity, almost multiplicative products, and an accurate leading deficit, and still have sporadic losses at <code>exp(2^i)</code>. Elementary properties alone cannot prove an asymptotic.</li>
@@ -131,7 +149,7 @@ k-flow:  p_k = 1/⌈log₂ k⌉ ──Rankin/EHPS──▶ lower bound ──k�
 <p>For each fixed progression length the requested accuracy is</p>
 <pre><code>lim_{N→∞} r_k(N)/F_k(N) = 1
 </code></pre>
-<p>for an explicit <code>F_k</code>. No composition of three limits has been established. For the density <code>r_k(N)/N</code> the two orders in <code>k,N</code> give 0 and 1. Grok R54 flagged the framing, and the <a href="seats/astra-diagonal-limits.md">diagonal analysis</a> gives a proof and a single growing-length schedule with every density as a subsequential limit. The known partial result is the <strong>scale comparison</strong>:</p>
+<p>for an explicit <code>F_k</code>. No composition of three limits has been established. For the density <code>r_k(N)/N</code> the two orders in <code>k,N</code> give 0 and 1. Grok R54 flagged the framing, and the <a href="../seats/astra-diagonal-limits.md">diagonal analysis</a> gives a proof and a single growing-length schedule with every density as a subsequential limit. The known partial result is the <strong>scale comparison</strong>:</p>
 <blockquote>
 <p>For every fixed <code>k≥3</code>, <code>δ(L_D)/β_k(D) → 1</code> as <code>D→∞</code> outside a set of <code>D</code> of logarithmic density zero, where <code>L_D=(k−1)D+1</code> and <code>δ(n)=r_k(n)/n</code>.</p>
 </blockquote>
@@ -232,7 +250,7 @@ The sandwich is exact at the endpoints; the ratio is the <strong>scale-change co
 <li>O'Bryant's <code>r_{k,D}</code> (no k-term <strong>polynomial</strong> D-progression) is a different object from this dossier's difference-bounded <code>α_{k,D}</code> (no k-term <strong>arithmetic</strong> progression of difference ≤ D); they coincide only at D=1 (MC09). Reserve <code>α_{k,D}</code> for the latter.</li>
 </ol>
 <p>Sources: <code>seats/mcode-report.md</code> MC01–MC12; <code>mcode-lab/results/roth_escape.json</code>, <code>roth_caps_cache.json</code>; <code>BOUND_ZOO</code> MCB05–MCB07.</p>
-<h3 id="36-the-roth-escape-the-d-flow-extremizers-are-not-roth-sets-new-2026-11-30-mcode-seat">3.6 The Roth escape: the D-flow extremizers are not Roth sets (new, 2026-11-30, MCode seat)</h3>
+<h3 id="37-the-roth-escape-the-d-flow-extremizers-are-not-roth-sets-new-2026-11-30-mcode-seat">3.7 The Roth escape: the D-flow extremizers are not Roth sets (new, 2026-11-30, MCode seat)</h3>
 <p>Section 3.3 records that the <code>D = 12</code> extremizer's first newly allowed progression has step 13. It did not say what that means, because the comparison object was missing: <strong>the cyclic Roth function</strong></p>
 <pre><code>cap_3(Z_p) := the largest subset of Z_p containing no 3-term progression at all,
 </code></pre>
@@ -616,7 +634,7 @@ theorem erdos_142_isTheta_with_tautological_answer (k : ℕ) :
 <li><strong>B28 [conflict]</strong> OpenAI paper's all-k claim vs Lean's weaker bound; the k=3 exponent is not improved by the paper.</li>
 <li><strong>D01 [gap]</strong> <code>β_k(D)</code> is computed only for D≤13 (k=3), D≤6 (k=4), D≤5 (k=5); the large-D decay is unknown.</li>
 <li><strong>D02 [weird]</strong> <code>β_3(12)=56/177</code>; the 177-cycle is unique; the period-19 reoptimisation; the 2/3363 drop.</li>
-<li><strong>D03 [gap, fixed]</strong> The older interval <code>8/27 ≤ α ≤ 875/2774</code> is preserved. Neon’s all-edges calculation gives the exact plateau <code>β_3(D)=8/27</code> for <code>19≤D≤26</code>. <a href="lab/neon_plateau_replay/README.md">Independent replay</a></li>
+<li><strong>D03 [gap, fixed]</strong> The older interval <code>8/27 ≤ α ≤ 875/2774</code> is preserved. Neon’s all-edges calculation gives the exact plateau <code>β_3(D)=8/27</code> for <code>19≤D≤26</code>. <a href="../lab/neon_plateau_replay/README.md">Independent replay</a></li>
 <li><strong>D04 [insight]</strong> The 54/202 lattice: 13 minimal sufficient families, 19 maximal insufficient; same density, different constraints.</li>
 <li><strong>D05 [gap]</strong> Slow variation of β or δ is open; it is the cleanest route to the asymptotic.</li>
 <li><strong>L01 [weird]</strong> 9/50 half-extension cases rule out every optimal left half; local maxima are not sufficient.</li>
@@ -628,7 +646,7 @@ theorem erdos_142_isTheta_with_tautological_answer (k : ℕ) :
 <li><strong>H02 [insight]</strong> <code>τ=N−r</code>; the additive error in τ must be <code>o(r)</code>, not <code>o(N)</code>.</li>
 <li><strong>N01 [no-go]</strong> The elementary properties (monotone, subadditive, almost multiplicative, accurate deficit) do not force an asymptotic; the ramp countermodel.</li>
 <li><strong>F01 [bug]</strong> The Lean <code>erdos_142</code> lacks <code>3≤k</code>; <code>answer := r</code> makes it <code>IsEquivalent.refl</code> (formalised in <code>Opus142Vacuity.lean</code>).</li>
-<li><strong>F02 [hole, historical]</strong> The denominator condition belongs to the ratio formulation. See <a href="seats/astra-formula-audit.md">the formal audit</a>.</li>
+<li><strong>F02 [hole, historical]</strong> The denominator condition belongs to the ratio formulation. See <a href="../seats/astra-formula-audit.md">the formal audit</a>.</li>
 <li><strong>F03 [issue]</strong> The teorth <code>formal_status</code> vs <code>formalized</code> schema is ambiguous; #3 is <code>open (Lean)</code> with a human-digestion caveat.</li>
 <li><strong>M01 [myth]</strong> "The shape is pinned down" is too strong; the window allows no exponent limit.</li>
 <li><strong>M02 [myth]</strong> "AI solved #142" is false; the OpenAI result is #3, paper-only, and weaker in Lean.</li>
@@ -828,7 +846,7 @@ This is the concrete implementation of the "keep all gaps" rule: same value, dif
 <p>Every hypothesis has: statement, evidence, falsification, status, label. Status is open unless stated. The five candidate truths T1–T5 are the macro-hypotheses; O-C1, D1/D2, E1, S1, N1/N2 are the local ones.</p>
 <hr />
 <h2 id="t1-behrend-optimal-the-folklore">T1 — Behrend-optimal (the folklore)</h2>
-<p><strong>Statement.</strong> For every k≥3, <code>r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})</code>; for k=3, exponent 1/2; <code>c_3 ≤ 2√ln(250/73)</code> under the leading-constant hypothesis. <a href="seats/astra-constant-replay.md">Replayed construction</a>
+<p><strong>Statement.</strong> For every k≥3, <code>r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})</code>; for k=3, exponent 1/2; <code>c_3 ≤ 2√ln(250/73)</code> under the leading-constant hypothesis. <a href="../seats/astra-constant-replay.md">Replayed construction</a>
 <strong>Evidence.</strong> Behrend 1946; Elkin 2008; EHPS 2024; Kalai 2024: "common belief is 1/2"; the k-flow constructions have exactly this staircase.
 <strong>Falsification.</strong> A construction with exponent &lt; 1/2 for k=3; an upper bound with exponent &gt; 1/2; a proof that the constant is 0.
 <strong>Status.</strong> Open. <strong>Label.</strong> Conjecture (ours for the general staircase; folklore for k=3).</p>
@@ -1425,7 +1443,7 @@ theorem isAPOfLengthFree_zero (s : Set α) : IsAPOfLengthFree s 0 := by
 <td>F03</td>
 <td>hole</td>
 <td>The quotient characterization uses eventual nonvanishing. Eventual positivity of the target transfers under equivalence.</td>
-<td><a href="seats/astra-formula-audit.md">Checked distinction</a></td>
+<td><a href="../seats/astra-formula-audit.md">Checked distinction</a></td>
 </tr>
 <tr>
 <td>F04</td>
@@ -2094,7 +2112,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Erdős Problems #142 (T. F. Bloom)</td>
 <td>2026-11-29</td>
 <td>P</td>
-<td>https://www.erdosproblems.com/142</td>
+<td><a href="https://www.erdosproblems.com/142">https://www.erdosproblems.com/142</a></td>
 <td>statement, prize, open, comment, "unattackable"</td>
 </tr>
 <tr>
@@ -2102,7 +2120,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Erdős Problems #3</td>
 <td>2026-11-29</td>
 <td>P</td>
-<td>https://www.erdosproblems.com/3</td>
+<td><a href="https://www.erdosproblems.com/3">https://www.erdosproblems.com/3</a></td>
 <td>reciprocal sum, OpenAI link, #3 status</td>
 </tr>
 <tr>
@@ -2110,7 +2128,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Erdős Problems #140</td>
 <td>2026-11-29</td>
 <td>P</td>
-<td>https://www.erdosproblems.com/140</td>
+<td><a href="https://www.erdosproblems.com/140">https://www.erdosproblems.com/140</a></td>
 <td>KM <code>N/(log N)^C</code></td>
 </tr>
 <tr>
@@ -2118,7 +2136,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Erdős Problems #139</td>
 <td>2026-11-29</td>
 <td>P</td>
-<td>https://www.erdosproblems.com/139</td>
+<td><a href="https://www.erdosproblems.com/139">https://www.erdosproblems.com/139</a></td>
 <td>Szemerédi <code>o(N)</code></td>
 </tr>
 <tr>
@@ -2126,7 +2144,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>teorth/erdosproblems <code>data/problems.yaml</code></td>
 <td>2026-11-29</td>
 <td>P</td>
-<td>https://github.com/teorth/erdosproblems</td>
+<td><a href="https://github.com/teorth/erdosproblems">https://github.com/teorth/erdosproblems</a></td>
 <td>statuses; #3 open/Lean note; #142 open; formalized flags</td>
 </tr>
 <tr>
@@ -2134,7 +2152,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Formal Conjectures <code>142.lean</code></td>
 <td>2026-11-29</td>
 <td>P</td>
-<td>https://github.com/google-deepmind/formal-conjectures</td>
+<td><a href="https://github.com/google-deepmind/formal-conjectures">https://github.com/google-deepmind/formal-conjectures</a></td>
 <td>statement; <code>answer := sorry</code>; <code>3≤k</code> missing</td>
 </tr>
 <tr>
@@ -2142,7 +2160,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>OEIS A003002 b-file</td>
 <td>2026-11-29</td>
 <td>P</td>
-<td>https://oeis.org/A003002</td>
+<td><a href="https://oeis.org/A003002">https://oeis.org/A003002</a></td>
 <td>r_3 exact values to 211</td>
 </tr>
 <tr>
@@ -2150,7 +2168,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>OEIS A003003–A003005 b-files</td>
 <td>2026-11-29</td>
 <td>P</td>
-<td>https://oeis.org/A003003</td>
+<td><a href="https://oeis.org/A003003">https://oeis.org/A003003</a></td>
 <td>r_4, r_5, r_6 exact values</td>
 </tr>
 <tr>
@@ -2158,7 +2176,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Raghavan, arXiv 2603.27045v3</td>
 <td>2026-05</td>
 <td>P</td>
-<td>https://arxiv.org/html/2603.27045v3</td>
+<td><a href="https://arxiv.org/html/2603.27045v3">https://arxiv.org/html/2603.27045v3</a></td>
 <td><code>exp(−c(log N/log log N)^{1/6})</code>, Thm 1.4</td>
 </tr>
 <tr>
@@ -2166,7 +2184,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Bloom–Sisask, arXiv 2309.02353</td>
 <td>2023-09</td>
 <td>P</td>
-<td>https://arxiv.org/abs/2309.02353</td>
+<td><a href="https://arxiv.org/abs/2309.02353">https://arxiv.org/abs/2309.02353</a></td>
 <td>1/9 exponent (superseded for k=3)</td>
 </tr>
 <tr>
@@ -2174,7 +2192,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Kelley–Meka, arXiv 2302.05537</td>
 <td>2023-02</td>
 <td>P</td>
-<td>https://arxiv.org/abs/2302.05537</td>
+<td><a href="https://arxiv.org/abs/2302.05537">https://arxiv.org/abs/2302.05537</a></td>
 <td>1/12 exponent</td>
 </tr>
 <tr>
@@ -2182,7 +2200,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Bloom–Sisask, arXiv 2007.03528</td>
 <td>2020-07</td>
 <td>P</td>
-<td>https://arxiv.org/abs/2007.03528</td>
+<td><a href="https://arxiv.org/abs/2007.03528">https://arxiv.org/abs/2007.03528</a></td>
 <td><code>1+c</code> log barrier</td>
 </tr>
 <tr>
@@ -2190,7 +2208,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Leng–Sah–Sawhney, arXiv 2402.17995</td>
 <td>2024-02</td>
 <td>P</td>
-<td>https://arxiv.org/abs/2402.17995</td>
+<td><a href="https://arxiv.org/abs/2402.17995">https://arxiv.org/abs/2402.17995</a></td>
 <td><code>(log log N)^{c_k}</code></td>
 </tr>
 <tr>
@@ -2198,7 +2216,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Green–Tao 2017</td>
 <td>2017</td>
 <td>P</td>
-<td>https://doi.org/10.1112/S0025579317000316</td>
+<td><a href="https://doi.org/10.1112/S0025579317000316">https://doi.org/10.1112/S0025579317000316</a></td>
 <td>k=4 <code>N/(log N)^c</code></td>
 </tr>
 <tr>
@@ -2206,7 +2224,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Elsholtz–Hunter–Proske–Sauermann, arXiv 2406.12290</td>
 <td>2024-06</td>
 <td>P</td>
-<td>https://arxiv.org/html/2406.12290v1</td>
+<td><a href="https://arxiv.org/html/2406.12290v1">https://arxiv.org/html/2406.12290v1</a></td>
 <td>2.667 constant; 7/24 blocks</td>
 </tr>
 <tr>
@@ -2214,7 +2232,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Hunter, arXiv 2401.16106</td>
 <td>2024-01</td>
 <td>P</td>
-<td>https://arxiv.org/abs/2401.16106</td>
+<td><a href="https://arxiv.org/abs/2401.16106">https://arxiv.org/abs/2401.16106</a></td>
 <td>new lower bounds</td>
 </tr>
 <tr>
@@ -2222,7 +2240,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>O'Bryant, arXiv 0811.3057</td>
 <td>2008/2011</td>
 <td>P</td>
-<td>https://arxiv.org/abs/0811.3057</td>
+<td><a href="https://arxiv.org/abs/0811.3057">https://arxiv.org/abs/0811.3057</a></td>
 <td>quantitative Rankin construction</td>
 </tr>
 <tr>
@@ -2230,7 +2248,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Raff–Zeilberger, arXiv 0907.2831</td>
 <td>2009/2010</td>
 <td>P</td>
-<td>https://arxiv.org/abs/0907.2831</td>
+<td><a href="https://arxiv.org/abs/0907.2831">https://arxiv.org/abs/0907.2831</a></td>
 <td>bounded-difference densities</td>
 </tr>
 <tr>
@@ -2238,7 +2256,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Raff–Zeilberger addendum</td>
 <td>2024</td>
 <td>P</td>
-<td>https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html</td>
+<td><a href="https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html">https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html</a></td>
 <td>cyclic words; D=12 gap</td>
 </tr>
 <tr>
@@ -2254,7 +2272,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>OpenAI, "Quasipolynomial Bounds for Arithmetic Progressions"</td>
 <td>2026-09-23</td>
 <td>P</td>
-<td>https://github.com/openai/math</td>
+<td><a href="https://github.com/openai/math">https://github.com/openai/math</a></td>
 <td>Theorem 1.1; 198 pp; family 159</td>
 </tr>
 <tr>
@@ -2262,7 +2280,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>OpenAI Lean docs 159 / Model.lean</td>
 <td>2026-10</td>
 <td>P</td>
-<td>https://github.com/openai/math</td>
+<td><a href="https://github.com/openai/math">https://github.com/openai/math</a></td>
 <td>weaker <code>(log log N)^{1+η}</code> bound</td>
 </tr>
 <tr>
@@ -2270,7 +2288,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>erdosproblemaday.com/day/3</td>
 <td>2026-10-12</td>
 <td>S</td>
-<td>https://erdosproblemaday.com/day/3-openai-reciprocal-sum-conjecture-refereed</td>
+<td><a href="https://erdosproblemaday.com/day/3-openai-reciprocal-sum-conjecture-refereed">https://erdosproblemaday.com/day/3-openai-reciprocal-sum-conjecture-refereed</a></td>
 <td>audit; seven hostile seats; Lean replay</td>
 </tr>
 <tr>
@@ -2278,7 +2296,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>OpenAI Math Digest, catalog 159</td>
 <td>2026</td>
 <td>S</td>
-<td>https://masataka123.github.io/OpenAI-Math-Digest</td>
+<td><a href="https://masataka123.github.io/OpenAI-Math-Digest">https://masataka123.github.io/OpenAI-Math-Digest</a></td>
 <td>proof route; theorem 2.1</td>
 </tr>
 <tr>
@@ -2286,7 +2304,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Morris–Ortega–Rué, arXiv 2607.17746</td>
 <td>2026-07</td>
 <td>P</td>
-<td>https://arxiv.org/abs/2607.17746</td>
+<td><a href="https://arxiv.org/abs/2607.17746">https://arxiv.org/abs/2607.17746</a></td>
 <td><code>log I_k = Θ(r_k)</code>; sharp on infinite sequence</td>
 </tr>
 <tr>
@@ -2294,7 +2312,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Pollard + OpenAI Codex, projectdiderot</td>
 <td>2026-11-27</td>
 <td>S</td>
-<td>https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d</td>
+<td><a href="https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d">https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d</a></td>
 <td><code>log I/r → 1</code> on log-density-one set</td>
 </tr>
 <tr>
@@ -2302,7 +2320,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Balogh–Liu–Sharifzadeh, arXiv 1605.03172</td>
 <td>2016</td>
 <td>P</td>
-<td>https://arxiv.org/abs/1605.03172</td>
+<td><a href="https://arxiv.org/abs/1605.03172">https://arxiv.org/abs/1605.03172</a></td>
 <td>counting upper bound</td>
 </tr>
 <tr>
@@ -2310,7 +2328,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Kıral, Zenodo 24643030</td>
 <td>2026-11-29</td>
 <td>W</td>
-<td>https://doi.org/10.5281/zenodo.24643030</td>
+<td><a href="https://doi.org/10.5281/zenodo.24643030">https://doi.org/10.5281/zenodo.24643030</a></td>
 <td>claimed removal of log log loss; AI-generated; unverified</td>
 </tr>
 <tr>
@@ -2318,7 +2336,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Elsholtz–Ruzsa–Wurzinger, Acta Arith.</td>
 <td>2025</td>
 <td>P</td>
-<td>https://doi.org/10.4064/aa250115-14-7</td>
+<td><a href="https://doi.org/10.4064/aa250115-14-7">https://doi.org/10.4064/aa250115-14-7</a></td>
 <td>sumset expansion under AP avoidance</td>
 </tr>
 <tr>
@@ -2326,7 +2344,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>J. M. Pollard 1974</td>
 <td>1974</td>
 <td>P</td>
-<td>https://doi.org/10.1112/jlms/s2-8.3.460</td>
+<td><a href="https://doi.org/10.1112/jlms/s2-8.3.460">https://doi.org/10.1112/jlms/s2-8.3.460</a></td>
 <td>popular sums</td>
 </tr>
 <tr>
@@ -2334,7 +2352,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Dahia, arXiv 2610.18859</td>
 <td>2026</td>
 <td>P</td>
-<td>https://arxiv.org/abs/2610.18859</td>
+<td><a href="https://arxiv.org/abs/2610.18859">https://arxiv.org/abs/2610.18859</a></td>
 <td>random differences</td>
 </tr>
 <tr>
@@ -2342,7 +2360,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Korsky, arXiv 2606.01780</td>
 <td>2026</td>
 <td>P</td>
-<td>https://arxiv.org/abs/2606.01780</td>
+<td><a href="https://arxiv.org/abs/2606.01780">https://arxiv.org/abs/2606.01780</a></td>
 <td>hitting number for growing k</td>
 </tr>
 <tr>
@@ -2350,7 +2368,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Kalai, "Pushing Behrend Around II"</td>
 <td>2024-07-22</td>
 <td>S</td>
-<td>https://gilkalai.wordpress.com/2024/07/22/pushing-behrend-around-ii</td>
+<td><a href="https://gilkalai.wordpress.com/2024/07/22/pushing-behrend-around-ii">https://gilkalai.wordpress.com/2024/07/22/pushing-behrend-around-ii</a></td>
 <td>2.667; "common belief 1/2"</td>
 </tr>
 <tr>
@@ -2358,7 +2376,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Kalai, "Open Discussion and Polls"</td>
 <td>2009-03-25</td>
 <td>S</td>
-<td>https://gilkalai.wordpress.com/2009/03/25/an-open-discussion-and-polls-around-roths-theorem</td>
+<td><a href="https://gilkalai.wordpress.com/2009/03/25/an-open-discussion-and-polls-around-roths-theorem">https://gilkalai.wordpress.com/2009/03/25/an-open-discussion-and-polls-around-roths-theorem</a></td>
 <td>7/17, 8/17, 3/17</td>
 </tr>
 <tr>
@@ -2366,7 +2384,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Bloom, "Changes to the Erdős Problems Web Site"</td>
 <td>2026-10-06</td>
 <td>P</td>
-<td>https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site</td>
+<td><a href="https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site">https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site</a></td>
 <td>hiatus; proof claims by email</td>
 </tr>
 <tr>
@@ -2374,7 +2392,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Tao, "Palomar"</td>
 <td>2026-08-18</td>
 <td>P</td>
-<td>https://terrytao.wordpress.com/2026/08/18/palomar-a-registry-of-lean-verified-mathematics</td>
+<td><a href="https://terrytao.wordpress.com/2026/08/18/palomar-a-registry-of-lean-verified-mathematics">https://terrytao.wordpress.com/2026/08/18/palomar-a-registry-of-lean-verified-mathematics</a></td>
 <td>registry; not peer review</td>
 </tr>
 <tr>
@@ -2454,7 +2472,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Neon 4 and the independent atlas replay</td>
 <td>2026-11-30</td>
 <td>P (local)</td>
-<td><a href="lab/neon_plateau_replay/README.md">Neon’s source and the separate verifier</a></td>
+<td><a href="../lab/neon_plateau_replay/README.md">Neon’s source and the separate verifier</a></td>
 <td>All edges at cutoff 19 and an attaining word through 26</td>
 </tr>
 <tr>
@@ -2470,7 +2488,7 @@ meta level:          claims about claims, seats, sources, gaps
 <td>Codex sparse-difference investigation</td>
 <td>2026-11-30</td>
 <td>P (local)</td>
-<td><a href="seats/astra-pair-formulas.md">Pair proofs</a> · <a href="lab/astra_step27/README.md">Cutoff-27 certificate</a></td>
+<td><a href="../seats/astra-pair-formulas.md">Pair proofs</a> · <a href="../lab/astra_step27/README.md">Cutoff-27 certificate</a></td>
 <td>Quantifiers, exact sparse values and the first post-plateau upper bound</td>
 </tr>
 </tbody>

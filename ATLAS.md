@@ -180,7 +180,7 @@ So the local density function is a **shadow of `r_k(N)`, not a rescaled copy**: 
 
 Sources: `seats/mcode-report.md` MC01–MC12; `mcode-lab/results/roth_escape.json`, `roth_caps_cache.json`; `BOUND_ZOO` MCB05–MCB07.
 
-### 3.6 The Roth escape: the D-flow extremizers are not Roth sets (new, 2026-11-30, MCode seat)
+### 3.7 The Roth escape: the D-flow extremizers are not Roth sets (new, 2026-11-30, MCode seat)
 
 Section 3.3 records that the `D = 12` extremizer's first newly allowed progression has step 13. It did not say what that means, because the comparison object was missing: **the cyclic Roth function**
 
