@@ -34,7 +34,7 @@ CHANGELOG = """# Changelog
 ## {version} - {date}
 
 - Rebuilt the current edition from {finding_count} findings and {bound_count} bounds.
-- Integrated independent evidence, Eshkol experiments, review of scientific claims and contributor provenance in Appendices Q, R and S.
+- Integrated independent evidence, Eshkol experiments, review of scientific claims and contributor provenance in Appendices Q, R and S. Appendix P distinguishes native execution and inherited methods. Appendix T contains the new independent finite-length proof.
 
 ## 0.3.0 - 2026-12-01
 
@@ -126,7 +126,7 @@ def main() -> None:
 | `ERDOS_142_ATLAS.zip` | the whole pack as one archive |
 | `MANIFEST.sha256` | SHA-256 of every pack file except itself |
 
-**Appendices I–S** cover the original idea register, Tsotchke fit and execution, the density ladder, relaxation models, interval and complement results, contributor provenance, and independent proofs and finite checks.
+**Appendices I–T** cover the original idea register, Tsotchke fit and execution, the density ladder, relaxation models, interval and complement results, contributor provenance, and independent proofs and finite checks.
 """
         idx.write_text(text, encoding="utf-8", newline="\n")
 

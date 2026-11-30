@@ -1,4 +1,4 @@
-# Hardening log - Erdos #142 atlas white paper 0.3.1
+# Hardening log - Erdos #142 atlas white paper 0.3.2
 
 **Build:** 2026-12-01, from the live registers (`FINDINGS.tsv`, `BOUND_ZOO.csv`,
 `ZONES.csv`, `PORTALS.csv`) and the canonical Markdown sources.

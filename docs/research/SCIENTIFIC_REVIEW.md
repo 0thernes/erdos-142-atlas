@@ -17,6 +17,8 @@ Write f_D(n) for the largest number of ones in a binary word of length n avoidin
 | All | 1 through D, for 37 ≤ D ≤ 38 | 10/39 | 39 f_D(n) ≤ 10n + 214 |
 | All | 1 through D, for 39 ≤ D ≤ 51 | 3/13 | 13 f_D(n) ≤ 3n + 85 |
 
+**Updated result.** The exact 3/13 plateau now covers cutoffs 39 through 51. The bounds below are dated intermediate certificates. [Upper proof and period-52 witness](../../lab/astra_prefix_crosscheck/cutoff39.md)
+
 Raff and Zeilberger developed the finite-range method and tabulated the three-term case through D=17. The exact later plateaus extend the table we located. Worldwide priority remains undetermined. At D=39 the Astra certificate at revision 6aa0018 proves 3/13 ≤ β₃(39) ≤ 61/250. A 12-site support in a period of 52 supplies the lower endpoint. A run terminated by a resource cap supplies no upper bound. [Primary paper and supplement](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html) · [Plateau replay](../../lab/neon_plateau_replay/README.md) · [Exact ladder and D=39 witnesses](../../lab/astra_prefix_density/README.md)
 
 **Prefix lemma.** For a target density a/b, assign each word the excess b times its number of ones minus a times its length. If every legal word with strictly positive excess on every nonempty prefix has total excess at most H, every legal word has total excess at most H. To prove this, remove any nonempty prefix of nonpositive excess. The suffix remains legal and its excess is at least that of the complete word. Length decreases at each removal. The procedure ends at the empty word or a strict-positive-prefix word. Dividing by length yields a uniform upper density bound. A periodic construction at the target density proves equality.

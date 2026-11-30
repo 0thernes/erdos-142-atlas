@@ -1,9 +1,9 @@
 # Changelog
 
-## 0.3.1 - 2026-12-01
+## 0.3.2 - 2026-12-01
 
-- Rebuilt the current edition from 437 findings and 108 bounds.
-- Integrated independent evidence, Eshkol experiments, review of scientific claims and contributor provenance in Appendices Q, R and S.
+- Rebuilt the current edition from 440 findings and 108 bounds.
+- Integrated independent evidence, Eshkol experiments, review of scientific claims and contributor provenance in Appendices Q, R and S. Appendix P distinguishes native execution and inherited methods. Appendix T contains the new independent finite-length proof.
 
 ## 0.3.0 - 2026-12-01
 

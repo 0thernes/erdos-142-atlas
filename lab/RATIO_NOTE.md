@@ -10,11 +10,13 @@ some fixed `j ∈ {3, …, 64}` satisfies `liminf_{N→∞} r_j(N)/r_{j+1}(N) = 
 
 ## Proof
 
-1. **Upper bound for r₃ (Raghavan 2026).** `r₃(N) ≤ N exp(−c (log N / log log N)^{1/6})` for some `c>0` and all large `N`. Hence `log r₃(N)/N ≤ −c (log N/loglog N)^{1/6}`.
+1. **Upper bound for r₃ (Raghavan 2026).** `r₃(N) ≤ N exp(−c (log N / log log N)^{1/6})` for some `c>0` and all large `N`. Hence `log(r₃(N)/N) ≤ −c (log N/loglog N)^{1/6}`.
 2. **Lower bound for r_m (Rankin/O'Bryant).** For `m ≥ 3`, `r_m(N) ≥ N exp(−C_m (log N)^{1/⌈log₂ m⌉})`. At `m=65`, `⌈log₂ 65⌉ = 7`, so `r₆₅(N) ≥ N exp(−C (log N)^{1/7})`.
 3. **Ratio.** `log(r₃/r₆₅) ≤ −c(log N/loglog N)^{1/6} + C(log N)^{1/7} → −∞`, since `1/7 < 1/6` (the `loglog` denominator is lower order). Hence `r₃/r₆₅ → 0`.
 4. For `m ≥ 65`, `r_m ≥ r₆₅`, so `r₃/r_m ≤ r₃/r₆₅ → 0`.
 5. **Product.** If every `r_j/r_{j+1}` had `liminf > 0` for `j=3..64`, the product `r₃/r₆₅` would have `liminf > 0`, contradiction. So some fixed `j` has `liminf 0`.
+
+**One index works at every threshold.** For each positive integer $t$, some index has upper natural density at least $1/62$ at threshold $1/t$. One index occurs for unboundedly many $t$. For any $\varepsilon>0$, choose such a $t$ with $1/t<\varepsilon$. Inclusion of the two level sets gives the same density lower bound at $\varepsilon$ for that single index. The argument gives existence, with no identification of the index.
 
 ## The crossover is astronomical
 

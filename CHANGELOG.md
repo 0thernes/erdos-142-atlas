@@ -2,6 +2,12 @@
 
 All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioning: SemVer.
 
+## 0.3.2 - 2026-12-01 (Manila)
+
+- Certified the 3/13 plateau from cutoff 39 through 51 and updated the descriptive decay fits.
+- Included the native Moonlab complement readout, the two-account TsoTchke inventory and the mathematical scope of the donor experiments.
+- Clarified the different moment relaxations, the construction coefficient, and the admitted answer in the patched Lean statement.
+
 ## 0.3.1 — 2026-12-01 (Manila)
 
 - Integrated the cutoff proofs, the improved 0.4792844 linear relaxation bound, the N=74 log-concavity failure, the contributor record and the checked 27-repository Tsotchke inventory into academic Appendices Q–S. Added executable Eshkol and independent Python boundary checks, two coefficient counters and a standalone Lean proof with finite hypotheses.
