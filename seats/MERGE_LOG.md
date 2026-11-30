@@ -79,3 +79,10 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - **Not edited:** lab/dedupe.py (the GR attribution bug is already fixed in 5b89380; GR74 and GR75 are owner decisions), and every other seat's file, including uncommitted and untracked work.
 - **Tests:** unittest 31 OK after regeneration; gen_tables is idempotent.
 - **Manifests:** MANIFEST.sha256 and RELEASE_MANIFEST.sha256 were refreshed with scripts/make_manifest.py so that they cover the new and changed files.
+
+## 2026-11-30 — Grok round-5 study of 'Google AI Search Ideas.txt' (against 2040b2e; rechecked on 2e40860)
+- **Scope:** all 3,643 lines read by hand; 235 claims in seats/grok-google-ai-claims.tsv; report in seats/grok-google-ai-study.md.
+- **FINDINGS:** 22 rows, GR97–GR118, are in the seat-only file seats/grok-google-ai-findings.tsv (FINDINGS format). The MSI working copy of scripts/gen_tables.py is dirty from another lane, so it was not edited or committed, and FINDINGS.tsv was not regenerated. Paste the rows after GR96 once that edit lands.
+- **CONFLICTS:** 6 rows, CP25–CP30, are in seats/grok-google-ai-conflicts.tsv (CONFLICTS format). Appending them to seats/CONFLICTS.tsv would also need lab/out/dedupe.json regenerated, and that run would read other lanes' uncommitted files.
+- **Not edited:** google-ai-search/*, ATLAS.md, white-paper/*, lab/EXPERIMENTS_2026-11-30.md, and every other seat's file, including uncommitted and untracked work. Corrections there are proposals only.
+- **Manifests:** refreshed with scripts/make_manifest.py (which hashes committed blobs).
