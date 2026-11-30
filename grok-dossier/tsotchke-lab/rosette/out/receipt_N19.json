@@ -1,0 +1,1 @@
+{"evidence":{"limitEnforcement":{"maxOutputBytes":"enforced","maxSteps":"enforced","maxWallMilliseconds":"cooperative"}},"graph":{"digest":"sha256:0b89735decf61b871afba4554e7769cd3e3425942ea0d04f7b1ebd04b92ae7f0"},"kind":"execution","outputs":{"numerator":91316292},"schema":"urn:rosette-wire:schema:receipt:1","stepOrder":["verify"],"verdict":"pass","violations":[]}

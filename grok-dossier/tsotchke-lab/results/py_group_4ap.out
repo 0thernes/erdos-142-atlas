@@ -1,0 +1,8 @@
+{"group": "Z_4", "order": 4, "distinct_4AP_sets": 1, "max_4AP_free": 3, "density": 0.75, "status": 0}
+{"group": "H(Z_4) Heisenberg", "order": 64, "distinct_4AP_sets": 832, "max_4AP_free": 32, "density": 0.5, "status": 0}
+{"group": "Z_4^3", "order": 64, "distinct_4AP_sets": 448, "max_4AP_free": 36, "density": 0.5625, "status": 0}
+{"group": "Z_8^2", "order": 64, "distinct_4AP_sets": 1632, "max_4AP_free": 28, "density": 0.4375, "status": 0}
+{"group": "Z_2^2xZ_16", "order": 64, "distinct_4AP_sets": 1600, "max_4AP_free": 32, "density": 0.5, "status": 0}
+{"group": "Z_64", "order": 64, "distinct_4AP_sets": 1936, "max_4AP_free": 24, "density": 0.375, "status": 1}
+{"group": "Z_2xZ_4xZ_8", "order": 64, "distinct_4AP_sets": 1216, "max_4AP_free": 32, "density": 0.5, "status": 0}
+{"group": "H(Z_3) Heisenberg", "order": 27, "distinct_4AP_sets": 0, "max_4AP_free": 27, "density": 1.0, "status": 0}

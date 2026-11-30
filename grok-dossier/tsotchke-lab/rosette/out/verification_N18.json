@@ -1,0 +1,1 @@
+{"evidence":[{"name":"neon-python-verifier/v1","result":"pass","value":{"eshkol":87076514,"python":87076514}}],"graph":{"digest":"sha256:8ed3db16ce9b5fbbb519afcc994303b878b0ea72347c15c6b2330a90ec4074f2"},"kind":"verification","outputs":[],"schema":"urn:rosette-wire:schema:receipt:1","stepOrder":[],"verdict":"pass","violations":[]}

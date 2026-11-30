@@ -1,0 +1,1 @@
+(N 17 terms 500 rhs 82863234 slack 86 deg>3-nonzero 0 upper 2071583/250000 recorded 0 match #f per-site<1/2 #t)

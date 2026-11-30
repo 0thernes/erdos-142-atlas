@@ -1,0 +1,7 @@
+{"N":5,"aps":4,"qubits":9,"T":50,"steps":2000,"ground_energy":-4,"ground_degeneracy":1,"best_sample_energy":-4,"expected_energy":-3.934267,"success_probability":0.934274,"uniform_baseline":0.00195,"best_bits_low":27}
+{"N":6,"aps":6,"qubits":12,"T":50,"steps":2000,"ground_energy":-4,"ground_degeneracy":4,"best_sample_energy":-4,"expected_energy":-3.780151,"success_probability":0.780163,"uniform_baseline":0.000977,"best_bits_low":54}
+{"N":7,"aps":9,"qubits":16,"T":50,"steps":2000,"ground_energy":-4,"ground_degeneracy":10,"best_sample_energy":-4,"expected_energy":-3.884541,"success_probability":0.884551,"uniform_baseline":0.000153,"best_bits_low":101}
+{"N":8,"aps":12,"qubits":20,"T":10,"steps":1000,"ground_energy":-4,"ground_degeneracy":25,"best_sample_energy":-4,"expected_energy":-3.199451,"success_probability":0.479459,"uniform_baseline":2.38e-05,"best_bits_low":83}
+secs=184
+{"N":8,"aps":12,"qubits":20,"T":50,"steps":2000,"ground_energy":-4,"ground_degeneracy":25,"best_sample_energy":-4,"expected_energy":-3.975063,"success_probability":0.975072,"uniform_baseline":2.38e-05,"best_bits_low":197}
+secs=320

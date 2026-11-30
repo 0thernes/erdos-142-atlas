@@ -1,0 +1,27 @@
+;; Grok seat (Eshkol): check every Neon saturation witness W in [1,n]:
+;; (1) |W| equals the claimed s_k(n); (2) W has no k-term AP; (3) W is saturated:
+;; every y in [1,n] \ W lies in a k-AP whose other k-1 terms are all in W.
+(define (range a b) (if (> a b) '() (cons a (range (+ a 1) b))))
+(define (ap-in? w a d k) (let loop ((j 0)) (or (= j k) (and (memv (+ a (* j d)) w) (loop (+ j 1))))))
+(define (ap-free? w n k)
+  (let dl ((d 1)) (or (> (* (- k 1) d) (- n 1))
+    (and (let al ((a 1)) (or (> (+ a (* (- k 1) d)) n) (and (not (ap-in? w a d k)) (al (+ a 1)))))
+         (dl (+ d 1))))))
+(define (completes? w y n k)   ; some k-AP through y with all other terms in w
+  (let dl ((d 1)) (and (<= (* (- k 1) d) (- n 1))
+    (or (let jl ((j 0)) (and (< j k)
+          (or (let ((a (- y (* j d))))
+                (and (>= a 1) (<= (+ a (* (- k 1) d)) n)
+                     (let tl ((t 0)) (or (= t k) (and (or (= t j) (memv (+ a (* t d)) w)) (tl (+ t 1)))))))
+              (jl (+ j 1)))))
+        (dl (+ d 1))))))
+(define (saturated? w n k) (let yl ((ys (range 1 n))) (or (null? ys) (and (or (memv (car ys) w) (completes? w (car ys) n k)) (yl (cdr ys))))))
+(define p (open-input-file (getenv "SAT_FILE")))
+(define ok 0) (define bad 0)
+(let loop ((r (read p)))
+  (if (not (eof-object? r))
+      (let ((k (car r)) (n (cadr r)) (s (caddr r)) (w (cadddr r)))
+        (if (and (= (length w) s) (ap-free? w n k) (saturated? w n k)) (set! ok (+ ok 1))
+            (begin (set! bad (+ bad 1)) (display (list 'FAIL k n s w)) (newline)))
+        (loop (read p)))))
+(display (list 'witnesses-ok ok 'failed bad)) (newline)

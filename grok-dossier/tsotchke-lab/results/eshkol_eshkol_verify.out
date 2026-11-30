@@ -1,0 +1,4 @@
+(N 17 terms 508 rhs 82863234 slack 98 deg>3-nonzero 0 upper 20715833/2500000 recorded 20715833/2500000 match #t per-site<1/2 #t)
+(N 18 terms 517 rhs 87076408 slack 106 deg>3-nonzero 0 upper 43538257/5000000 recorded 43538257/5000000 match #t per-site<1/2 #t)
+(N 19 terms 585 rhs 91316182 slack 110 deg>3-nonzero 0 upper 22829073/2500000 recorded 22829073/2500000 match #t per-site<1/2 #t)
+(N 17 terms 508 rhs 82863234 slack 2096 deg>3-nonzero 0 upper 8286533/1000000 recorded 20715833/2500000 match #f per-site<1/2 #t)

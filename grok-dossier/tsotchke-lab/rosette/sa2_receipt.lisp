@@ -1,0 +1,63 @@
+#!/usr/bin/env -S sbcl --script
+;;;; Grok seat: Rosette Wire composition for Neon's round-2 SA certificates.
+;;;; Handler = Grok's Eshkol verifier (bitmask expansion); registered verifier = Neon's
+;;;; Python verifier rerun in a fresh process.  The receipt passes only if both
+;;;; implementations produce the same exact numerator rhs+slack (scaled by the cert denominator).
+(require :asdf) (require :uiop)
+(defparameter *root* #p"/workspace/tsotchke/tsotchke_rosette-wire/")
+(asdf:initialize-output-translations '(:output-translations (t "/tmp/rosette-example-cache/") :ignore-inherited-configuration))
+(asdf:initialize-source-registry `(:source-registry (:tree ,*root*) :ignore-inherited-configuration))
+(let ((*standard-output* *error-output*)) (asdf:load-system :wire-graph))
+(defpackage #:grok-sa2 (:use #:cl) (:local-nicknames (#:wire #:rosette-wire)))
+(in-package #:grok-sa2)
+(defparameter *eshkol* "/workspace/tsotchke/eshkol-bin/eshkol-v1.3.6-evolve-linux-x64-lite/bin/eshkol-run")
+(defparameter *exp* "/workspace/tsotchke/exp/eshkol/")
+(defparameter *certs* "/workspace/erdos142/atlas-r12/neon4-dossier/lab/results/")
+(defun eshkol-numerator (n)
+  (let* ((out (uiop:run-program (list "env" (format nil "SA2_CERT=~AN~D.sexp" *exp* n) *eshkol* "-r" (format nil "~Averify_sa2.esk" *exp*))
+                                :output :string :error-output nil :directory "/workspace/tsotchke/eshkol-bin/eshkol-v1.3.6-evolve-linux-x64-lite/"))
+         (line (find-if (lambda (l) (search "(N " l)) (uiop:split-string out :separator '(#\Newline))))
+         (toks (uiop:split-string (string-trim "()" line) :separator '(#\Space))))
+    (unless (equal (second (member "match" toks :test #'string=)) "#t") (error "eshkol verifier reported match #f"))
+    (+ (parse-integer (second (member "rhs" toks :test #'string=)))
+       (parse-integer (second (member "slack" toks :test #'string=))))))
+(defun python-numerator (n)
+  (let* ((code (format nil "import sys; sys.path.insert(0,'~A/..'); from pathlib import Path; import importlib.util as u; s=u.spec_from_file_location('v','~A/../verify_sa_round2_certs.py'); m=u.module_from_spec(s); s.loader.exec_module(m); import json; c=json.load(open('~Asa_round2_cert_N~D.json')); i=m.verify_cert(Path('~Asa_round2_cert_N~D.json')); a,b=i['upper'].split('/'); from fractions import Fraction as F; print(F(int(a),int(b))*int(c['denominator']))" *certs* *certs* *certs* n *certs* n)))
+    (parse-integer (string-trim '(#\Newline #\Space) (uiop:run-program (list "python3" "-c" code) :output :string)))))
+(defun composition (n)
+  (let ((d (wire:make-component-descriptor
+            :name "org.0thernes/sa2-certificate" :version "1.0.0" :imports nil
+            :exports (list (wire:make-port "cert" (list (wire:make-component-operation "verify" nil (wire:scalar-type :s64)))))
+            :effects '(:pure) :capabilities nil :adapter '(("kind" . "subprocess"))
+            :verifiers '("neon-python-verifier/v1"))))
+    (wire:make-composition
+     :name (format nil "org.0thernes/sa2-N~D" n)
+     :nodes (list (wire:make-component-node "eshkol" d (wire:canonical-id (list (cons "cert" (format nil "N~D" n))))))
+     :services nil :inputs nil
+     :steps (list (wire:make-wire-step :id "verify" :node-id "eshkol" :port "cert" :operation "verify" :bindings nil))
+     :outputs (list (wire:make-wire-output "numerator" "verify"))
+     :capability-grants nil :required-evidence '("neon-python-verifier/v1")
+     :limits '(("maxSteps" . 1) ("maxOutputBytes" . 4096)))))
+(defun runner (n &key mutant)
+  (let ((r (wire:make-composition-runner)))
+    (wire:register-component-handler r "eshkol" "cert" "verify"
+      (lambda (a s c) (declare (ignore a s c)) (let ((v (eshkol-numerator n))) (if mutant (1+ v) v))))
+    (wire:register-component-verifier r "neon-python-verifier/v1"
+      (lambda (graph receipt)
+        (let ((py (python-numerator n))
+              (actual (cdr (assoc "numerator" (wire:wire-receipt-outputs receipt) :test #'string=))))
+          (values (and (string= (wire:composition-id graph) (wire:composition-id (composition n)))
+                       (eq :pass (wire:wire-receipt-verdict receipt)) (eql actual py))
+                  (list (cons "eshkol" actual) (cons "python" py))))))
+    r))
+(defun run1 (n mutant dir)
+  (let* ((g (composition n)) (rc (wire:run-composition g (runner n :mutant mutant) nil))
+         (v (wire:verify-composition-receipt g rc (runner n))))
+    (ensure-directories-exist dir)
+    (with-open-file (o (format nil "~Areceipt_N~D~A.json" dir n (if mutant "_mutant" "")) :direction :output :if-exists :supersede)
+      (write-line (wire:canonical-json (wire:wire-receipt->value rc)) o))
+    (with-open-file (o (format nil "~Averification_N~D~A.json" dir n (if mutant "_mutant" "")) :direction :output :if-exists :supersede)
+      (write-line (wire:canonical-json (wire:wire-receipt->value v)) o))
+    (format t "N=~D mutant=~A verdict=~A~%" n mutant (wire:wire-receipt-verdict v))))
+(dolist (n '(16 17 18 19)) (run1 n nil "/workspace/tsotchke/exp/rosette/out/"))
+(run1 17 t "/workspace/tsotchke/exp/rosette/out/")

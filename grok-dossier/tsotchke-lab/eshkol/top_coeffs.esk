@@ -1,0 +1,26 @@
+;; Grok seat (Eshkol): exact top coefficients c_t(N), t >= TMIN, of the 3-AP-free independence
+;; polynomial of [0,N).  DFS over sites left to right; a site is blocked when it completes a 3-AP
+;; with two chosen sites (counter vector); prune with the suffix bound r_3(N - i) read from TC_R3.
+(define N (string->number (getenv "TC_N")))
+(define TMIN (string->number (getenv "TC_TMIN")))
+(define r3 (list->vector (cons 0 (read (open-input-file (getenv "TC_R3"))))))
+(define blocked (make-vector (+ N 1) 0))
+(define chosen (make-vector (+ N 1) 0))
+(define cnt (make-vector (+ N 2) 0))
+(define (mark! i sz delta)
+  (do ((j 0 (+ j 1))) ((= j sz))
+    (let ((x (- (* 2 i) (vector-ref chosen j))))
+      (if (< x N) (vector-set! blocked x (+ delta (vector-ref blocked x)))))))
+(define (dfs i sz)
+  (cond ((< (+ sz (vector-ref r3 (- N i))) TMIN) #f)
+        ((= i N) (vector-set! cnt sz (+ 1 (vector-ref cnt sz))))
+        (else
+         (if (= 0 (vector-ref blocked i))
+             (begin (mark! i sz 1)
+                    (vector-set! chosen sz i)
+                    (dfs (+ i 1) (+ sz 1))
+                    (mark! i sz -1)))
+         (dfs (+ i 1) sz))))
+(dfs 0 0)
+(do ((t TMIN (+ t 1))) ((> t N))
+  (if (> (vector-ref cnt t) 0) (begin (display (list 'N N 'c t (vector-ref cnt t))) (newline))))
