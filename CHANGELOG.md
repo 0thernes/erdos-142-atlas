@@ -4,7 +4,7 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## 0.3.1 — 2026-12-01 (Manila)
 
-- Integrated the cutoff proofs, the N=74 log-concavity failure, the contributor record and the checked 27-repository Tsotchke inventory into academic Appendices Q–S. Added executable Eshkol and independent Python boundary checks, two coefficient counters and a standalone Lean proof with finite hypotheses.
+- Integrated the cutoff proofs, the improved 0.4792844 linear relaxation bound, the N=74 log-concavity failure, the contributor record and the checked 27-repository Tsotchke inventory into academic Appendices Q–S. Added executable Eshkol and independent Python boundary checks, two coefficient counters and a standalone Lean proof with finite hypotheses.
 - Corrected the rounding and relaxation claims in the scientific review, the pack index, and the order of release attestation and verification. The original unrestricted problem remains open.
 
 ## 0.3.0 - 2026-12-01
