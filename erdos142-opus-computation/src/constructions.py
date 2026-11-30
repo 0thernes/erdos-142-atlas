@@ -296,6 +296,17 @@ def main():
         out["sign_flips_near_crossover_(401_log_samples)"] = flips[:60]
         out["n_sign_flips_near_crossover"] = len(flips)
 
+    # 5b. ratio at the ends of base-3 flat stretches [ (3^j+1)/2, 3^j ] and just before them;
+    #     both counts are non-decreasing in N, base-3 is a self-similar staircase.
+    stair = []
+    for j in range(20, 34):
+        for lab, N in (("3^j (end of flat)", 3 ** j), ("(3^(j+1)+1)/2-1 (base-3 local max)", (3 ** (j + 1) + 1) // 2 - 1)):
+            b3c = base3_count(N)
+            be = behrend_best(N, cache, "2m-1")
+            stair.append({"j": j, "where": lab, "N": N, "base3": b3c, "behrend_2m_1": be[0], "m": be[1],
+                          "ratio": be[0] / b3c})
+    out["staircase_ratios"] = stair
+
     # 6. random greedy
     rng = random.Random(142)
     rg = []

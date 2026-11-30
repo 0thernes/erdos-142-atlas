@@ -4,10 +4,12 @@
    "1e10": {
     "lnN": "23.0258509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "8.469760138",
      "Behrend_form_2sqrt(2ln2)": "11.299665",
      "OBryant_Elkin_explicit": "10.02463841",
      "EHPS_2024_form": "10.65291636",
-     "Behrend_construction_CLT_estimate": "9.804473423"
+     "Behrend_construction_CLT_estimate": "9.804473423",
+     "Behrend_construction_exact_DP": "9.541762581"
     },
     "upper_bound_deficits": {
      "Roth_N/lnlnN_C=1": "1.143145002",
@@ -25,83 +27,93 @@
      "Raghavan2026_c=1.0": "0.5377425244",
      "hypothetical_(lnN)^(1/6)_c=1.0": "1.686692633"
     },
-    "best_lower": "Behrend_construction_CLT_estimate",
+    "explicit_digit_construction_is": "base-3 digits {0,1} (exact count)",
+    "best_lower": "explicit_digit_construction",
     "gap_best_lower_minus_each_upper": {
      "Roth_N/lnlnN_C=1": {
-      "gap_nats": "8.661328421",
-      "gap_decimal_digits": "3.7615671",
-      "upper_over_lower_ratio_log10": "3.7615671"
+      "gap_nats": "7.326615136",
+      "gap_decimal_digits": "3.1819085",
+      "upper_over_lower_ratio_log10": "3.1819085"
      },
      "BloomSisask2020_N/(lnN)^(1+c'),c'->0": {
-      "gap_nats": "6.667855885",
-      "gap_decimal_digits": "2.895813",
-      "upper_over_lower_ratio_log10": "2.895813"
+      "gap_nats": "5.3331426",
+      "gap_decimal_digits": "2.3161544",
+      "upper_over_lower_ratio_log10": "2.3161544"
      },
      "KelleyMeka_c=0.01": {
-      "gap_nats": "9.79148615",
-      "gap_decimal_digits": "4.2523884",
-      "upper_over_lower_ratio_log10": "4.2523884"
+      "gap_nats": "8.456772865",
+      "gap_decimal_digits": "3.6727298",
+      "upper_over_lower_ratio_log10": "3.6727298"
      },
      "BloomSisask2023_c=0.01": {
-      "gap_nats": "9.790303833",
-      "gap_decimal_digits": "4.2518749",
-      "upper_over_lower_ratio_log10": "4.2518749"
+      "gap_nats": "8.455590548",
+      "gap_decimal_digits": "3.6722163",
+      "upper_over_lower_ratio_log10": "3.6722163"
      },
      "Raghavan2026_c=0.01": {
-      "gap_nats": "9.799095998",
-      "gap_decimal_digits": "4.2556933",
-      "upper_over_lower_ratio_log10": "4.2556933"
+      "gap_nats": "8.464382713",
+      "gap_decimal_digits": "3.6760347",
+      "upper_over_lower_ratio_log10": "3.6760347"
      },
      "hypothetical_(lnN)^(1/6)_c=0.01": {
-      "gap_nats": "9.787606497",
-      "gap_decimal_digits": "4.2507035",
-      "upper_over_lower_ratio_log10": "4.2507035"
+      "gap_nats": "8.452893212",
+      "gap_decimal_digits": "3.6710449",
+      "upper_over_lower_ratio_log10": "3.6710449"
      },
      "KelleyMeka_c=0.1": {
-      "gap_nats": "9.674600692",
-      "gap_decimal_digits": "4.2016257",
-      "upper_over_lower_ratio_log10": "4.2016257"
+      "gap_nats": "8.339887407",
+      "gap_decimal_digits": "3.6219671",
+      "upper_over_lower_ratio_log10": "3.6219671"
      },
      "BloomSisask2023_c=0.1": {
-      "gap_nats": "9.662777518",
-      "gap_decimal_digits": "4.196491",
-      "upper_over_lower_ratio_log10": "4.196491"
+      "gap_nats": "8.328064233",
+      "gap_decimal_digits": "3.6168323",
+      "upper_over_lower_ratio_log10": "3.6168323"
      },
      "Raghavan2026_c=0.1": {
-      "gap_nats": "9.750699171",
-      "gap_decimal_digits": "4.2346748",
-      "upper_over_lower_ratio_log10": "4.2346748"
+      "gap_nats": "8.415985886",
+      "gap_decimal_digits": "3.6550162",
+      "upper_over_lower_ratio_log10": "3.6550162"
      },
      "hypothetical_(lnN)^(1/6)_c=0.1": {
-      "gap_nats": "9.63580416",
-      "gap_decimal_digits": "4.1847766",
-      "upper_over_lower_ratio_log10": "4.1847766"
+      "gap_nats": "8.301090875",
+      "gap_decimal_digits": "3.605118",
+      "upper_over_lower_ratio_log10": "3.605118"
      },
      "KelleyMeka_c=1.0": {
-      "gap_nats": "8.50574611",
-      "gap_decimal_digits": "3.6939986",
-      "upper_over_lower_ratio_log10": "3.6939986"
+      "gap_nats": "7.171032825",
+      "gap_decimal_digits": "3.11434",
+      "upper_over_lower_ratio_log10": "3.11434"
      },
      "BloomSisask2023_c=1.0": {
-      "gap_nats": "8.387514375",
-      "gap_decimal_digits": "3.6426512",
-      "upper_over_lower_ratio_log10": "3.6426512"
+      "gap_nats": "7.05280109",
+      "gap_decimal_digits": "3.0629926",
+      "upper_over_lower_ratio_log10": "3.0629926"
      },
      "Raghavan2026_c=1.0": {
-      "gap_nats": "9.266730899",
-      "gap_decimal_digits": "4.0244901",
-      "upper_over_lower_ratio_log10": "4.0244901"
+      "gap_nats": "7.932017614",
+      "gap_decimal_digits": "3.4448315",
+      "upper_over_lower_ratio_log10": "3.4448315"
      },
      "hypothetical_(lnN)^(1/6)_c=1.0": {
-      "gap_nats": "8.11778079",
-      "gap_decimal_digits": "3.5255074",
-      "upper_over_lower_ratio_log10": "3.5255074"
+      "gap_nats": "6.783067505",
+      "gap_decimal_digits": "2.9458488",
+      "upper_over_lower_ratio_log10": "2.9458488"
      }
+    },
+    "headline_gap": {
+     "best_lower": "explicit_digit_construction",
+     "best_lower_deficit": "8.469760138",
+     "best_upper_constants_1": "BloomSisask2020_N/(lnN)^(1+c'),c'->0",
+     "best_upper_deficit": "3.136617538",
+     "gap_nats": "5.3331426",
+     "gap_log10_factor": "2.3161544"
     }
    },
    "1e100": {
     "lnN": "230.258509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "84.69760138",
      "Behrend_form_2sqrt(2ln2)": "35.73267821",
      "OBryant_Elkin_explicit": "33.88200534",
      "EHPS_2024_form": "33.68747941",
@@ -123,6 +135,7 @@
      "Raghavan2026_c=1.0": "0.4551634457",
      "hypothetical_(lnN)^(1/6)_c=1.0": "2.475726212"
     },
+    "explicit_digit_construction_is": "base-3 digits {0,1} (exact count)",
     "best_lower": "EHPS_2024_form",
     "gap_best_lower_minus_each_upper": {
      "Roth_N/lnlnN_C=1": {
@@ -195,11 +208,20 @@
       "gap_decimal_digits": "13.555092",
       "upper_over_lower_ratio_log10": "13.555092"
      }
+    },
+    "headline_gap": {
+     "best_lower": "EHPS_2024_form",
+     "best_lower_deficit": "33.68747941",
+     "best_upper_constants_1": "BloomSisask2020_N/(lnN)^(1+c'),c'->0",
+     "best_upper_deficit": "5.439202631",
+     "gap_nats": "28.248277",
+     "gap_log10_factor": "12.268071"
     }
    },
    "1e1000": {
     "lnN": "2302.58509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "849.7486025",
      "Behrend_form_2sqrt(2ln2)": "112.99665",
      "OBryant_Elkin_explicit": "110.5703309",
      "EHPS_2024_form": "106.5291636",
@@ -221,6 +243,7 @@
      "Raghavan2026_c=1.0": "0.4693837199",
      "hypothetical_(lnN)^(1/6)_c=1.0": "3.63386912"
     },
+    "explicit_digit_construction_is": "base-3 digits {0,1} (exact count)",
     "best_lower": "EHPS_2024_form",
     "gap_best_lower_minus_each_upper": {
      "Roth_N/lnlnN_C=1": {
@@ -293,11 +316,20 @@
       "gap_decimal_digits": "44.686859",
       "upper_over_lower_ratio_log10": "44.686859"
      }
+    },
+    "headline_gap": {
+     "best_lower": "EHPS_2024_form",
+     "best_lower_deficit": "106.5291636",
+     "best_upper_constants_1": "BloomSisask2020_N/(lnN)^(1+c'),c'->0",
+     "best_upper_deficit": "7.741787724",
+     "gap_nats": "98.787376",
+     "gap_log10_factor": "42.902812"
     }
    },
    "1e10000": {
     "lnN": "23025.8509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "8498.06139",
      "Behrend_form_2sqrt(2ln2)": "357.3267821",
      "OBryant_Elkin_explicit": "354.3248167",
      "EHPS_2024_form": "336.8747941",
@@ -319,6 +351,7 @@
      "Raghavan2026_c=1.0": "0.5310227458",
      "hypothetical_(lnN)^(1/6)_c=1.0": "5.333790434"
     },
+    "explicit_digit_construction_is": "base-3 digits {0,1} (exact count)",
     "best_lower": "EHPS_2024_form",
     "gap_best_lower_minus_each_upper": {
      "Roth_N/lnlnN_C=1": {
@@ -391,6 +424,14 @@
       "gap_decimal_digits": "143.98643",
       "upper_over_lower_ratio_log10": "143.98643"
      }
+    },
+    "headline_gap": {
+     "best_lower": "EHPS_2024_form",
+     "best_lower_deficit": "336.8747941",
+     "best_upper_constants_1": "BloomSisask2020_N/(lnN)^(1+c'),c'->0",
+     "best_upper_deficit": "10.04437282",
+     "gap_nats": "326.83042",
+     "gap_log10_factor": "141.94065"
     }
    }
   },
@@ -398,6 +439,7 @@
    "1e10": {
     "lnN": "23.0258509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "7.541046886",
      "OBryant_n2_form_C=1": "10.42388239",
      "inherited_EHPS_from_k3": "10.65291636"
     },
@@ -408,38 +450,48 @@
      "OpenAI2026_claim_c=1_eps=0.01": "1.031863278",
      "OpenAI2026_claim_c=1_eps=0.1": "1.368426793"
     },
-    "best_lower": "OBryant_n2_form_C=1",
+    "explicit_digit_construction_is": "product construction, D extremal in [0,106] (|D|=48, base 213, exponent 0.722065)",
+    "best_lower": "explicit_digit_construction",
     "gap_best_lower_minus_each_upper": {
      "GreenTao_c=0.01": {
-      "gap_nats": "10.39251621",
-      "gap_decimal_digits": "4.5134124",
-      "upper_over_lower_ratio_log10": "4.5134124"
+      "gap_nats": "7.509680711",
+      "gap_decimal_digits": "3.2614129",
+      "upper_over_lower_ratio_log10": "3.2614129"
      },
      "GreenTao_c=0.1": {
-      "gap_nats": "10.11022064",
-      "gap_decimal_digits": "4.390813",
-      "upper_over_lower_ratio_log10": "4.390813"
+      "gap_nats": "7.227385132",
+      "gap_decimal_digits": "3.1388135",
+      "upper_over_lower_ratio_log10": "3.1388135"
      },
      "GreenTao_c=1.0": {
-      "gap_nats": "7.287264852",
-      "gap_decimal_digits": "3.1648189",
-      "upper_over_lower_ratio_log10": "3.1648189"
+      "gap_nats": "4.404429348",
+      "gap_decimal_digits": "1.9128194",
+      "upper_over_lower_ratio_log10": "1.9128194"
      },
      "OpenAI2026_claim_c=1_eps=0.01": {
-      "gap_nats": "9.392019112",
-      "gap_decimal_digits": "4.0789021",
-      "upper_over_lower_ratio_log10": "4.0789021"
+      "gap_nats": "6.509183609",
+      "gap_decimal_digits": "2.8269025",
+      "upper_over_lower_ratio_log10": "2.8269025"
      },
      "OpenAI2026_claim_c=1_eps=0.1": {
-      "gap_nats": "9.055455597",
-      "gap_decimal_digits": "3.9327344",
-      "upper_over_lower_ratio_log10": "3.9327344"
+      "gap_nats": "6.172620093",
+      "gap_decimal_digits": "2.6807348",
+      "upper_over_lower_ratio_log10": "2.6807348"
      }
+    },
+    "headline_gap": {
+     "best_lower": "explicit_digit_construction",
+     "best_lower_deficit": "7.541046886",
+     "best_upper_constants_1": "GreenTao_c=1.0",
+     "best_upper_deficit": "3.136617538",
+     "gap_nats": "4.4044293",
+     "gap_log10_factor": "1.9128194"
     }
    },
    "1e100": {
     "lnN": "230.258509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "63.79686583",
      "OBryant_n2_form_C=1": "34.28124932",
      "inherited_EHPS_from_k3": "33.68747941"
     },
@@ -450,6 +502,7 @@
      "OpenAI2026_claim_c=1_eps=0.01": "1.055898461",
      "OpenAI2026_claim_c=1_eps=0.1": "1.722747264"
     },
+    "explicit_digit_construction_is": "product construction, D extremal in [0,106] (|D|=48, base 213, exponent 0.722065)",
     "best_lower": "inherited_EHPS_from_k3",
     "gap_best_lower_minus_each_upper": {
      "GreenTao_c=0.01": {
@@ -477,11 +530,20 @@
       "gap_decimal_digits": "13.882107",
       "upper_over_lower_ratio_log10": "13.882107"
      }
+    },
+    "headline_gap": {
+     "best_lower": "inherited_EHPS_from_k3",
+     "best_lower_deficit": "33.68747941",
+     "best_upper_constants_1": "GreenTao_c=1.0",
+     "best_upper_deficit": "5.439202631",
+     "gap_nats": "28.248277",
+     "gap_log10_factor": "12.268071"
     }
    },
    "1e1000": {
     "lnN": "2302.58509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "641.8398593",
      "OBryant_n2_form_C=1": "110.9695749",
      "inherited_EHPS_from_k3": "106.5291636"
     },
@@ -492,6 +554,7 @@
      "OpenAI2026_claim_c=1_eps=0.01": "1.080493496",
      "OpenAI2026_claim_c=1_eps=0.1": "2.168810309"
     },
+    "explicit_digit_construction_is": "product construction, D extremal in [0,106] (|D|=48, base 213, exponent 0.722065)",
     "best_lower": "inherited_EHPS_from_k3",
     "gap_best_lower_minus_each_upper": {
      "GreenTao_c=0.01": {
@@ -519,11 +582,20 @@
       "gap_decimal_digits": "45.323126",
       "upper_over_lower_ratio_log10": "45.323126"
      }
+    },
+    "headline_gap": {
+     "best_lower": "inherited_EHPS_from_k3",
+     "best_lower_deficit": "106.5291636",
+     "best_upper_constants_1": "GreenTao_c=1.0",
+     "best_upper_deficit": "7.741787724",
+     "gap_nats": "98.787376",
+     "gap_log10_factor": "42.902812"
     }
    },
    "1e10000": {
     "lnN": "23025.8509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "6402.913789",
      "OBryant_n2_form_C=1": "354.7240607",
      "inherited_EHPS_from_k3": "336.8747941"
     },
@@ -534,6 +606,7 @@
      "OpenAI2026_claim_c=1_eps=0.01": "1.105661422",
      "OpenAI2026_claim_c=1_eps=0.1": "2.730370411"
     },
+    "explicit_digit_construction_is": "product construction, D extremal in [0,106] (|D|=48, base 213, exponent 0.722065)",
     "best_lower": "inherited_EHPS_from_k3",
     "gap_best_lower_minus_each_upper": {
      "GreenTao_c=0.01": {
@@ -561,6 +634,14 @@
       "gap_decimal_digits": "145.11708",
       "upper_over_lower_ratio_log10": "145.11708"
      }
+    },
+    "headline_gap": {
+     "best_lower": "inherited_EHPS_from_k3",
+     "best_lower_deficit": "336.8747941",
+     "best_upper_constants_1": "GreenTao_c=1.0",
+     "best_upper_deficit": "10.04437282",
+     "gap_nats": "326.83042",
+     "gap_log10_factor": "141.94065"
     }
    }
   },
@@ -568,6 +649,7 @@
    "1e10": {
     "lnN": "23.0258509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "3.023022767",
      "OBryant_n3_form_C=1": "12.78538701",
      "inherited_EHPS_from_k3": "10.65291636"
     },
@@ -579,43 +661,53 @@
      "OpenAI2026_claim_c=1_eps=0.01": "1.031863278",
      "OpenAI2026_claim_c=1_eps=0.1": "1.368426793"
     },
-    "best_lower": "inherited_EHPS_from_k3",
+    "explicit_digit_construction_is": "base-5 digits {0,1,2,3} (prime-k construction, exact count)",
+    "best_lower": "explicit_digit_construction",
     "gap_best_lower_minus_each_upper": {
      "Gowers2001_explicit_c=2^-2^14": {
-      "gap_nats": "10.65291636",
-      "gap_decimal_digits": "4.6265028",
-      "upper_over_lower_ratio_log10": "4.6265028"
+      "gap_nats": "3.023022767",
+      "gap_decimal_digits": "1.3128821",
+      "upper_over_lower_ratio_log10": "1.3128821"
      },
      "LengSahSawhney_exponent=0.01": {
-      "gap_nats": "9.641419319",
-      "gap_decimal_digits": "4.1872152",
-      "upper_over_lower_ratio_log10": "4.1872152"
+      "gap_nats": "2.011525728",
+      "gap_decimal_digits": "0.87359452",
+      "upper_over_lower_ratio_log10": "0.87359452"
      },
      "LengSahSawhney_exponent=0.1": {
-      "gap_nats": "9.5318117",
-      "gap_decimal_digits": "4.1396132",
-      "upper_over_lower_ratio_log10": "4.1396132"
+      "gap_nats": "1.901918109",
+      "gap_decimal_digits": "0.82599254",
+      "upper_over_lower_ratio_log10": "0.82599254"
      },
      "LengSahSawhney_exponent=1.0": {
-      "gap_nats": "7.516298819",
-      "gap_decimal_digits": "3.2642871",
-      "upper_over_lower_ratio_log10": "3.2642871"
+      "gap_nats": "-0.1135947717",
+      "gap_decimal_digits": "-0.049333583",
+      "upper_over_lower_ratio_log10": "-0.049333583"
      },
      "OpenAI2026_claim_c=1_eps=0.01": {
-      "gap_nats": "9.62105308",
-      "gap_decimal_digits": "4.1783703",
-      "upper_over_lower_ratio_log10": "4.1783703"
+      "gap_nats": "1.991159489",
+      "gap_decimal_digits": "0.86474958",
+      "upper_over_lower_ratio_log10": "0.86474958"
      },
      "OpenAI2026_claim_c=1_eps=0.1": {
-      "gap_nats": "9.284489564",
-      "gap_decimal_digits": "4.0322026",
-      "upper_over_lower_ratio_log10": "4.0322026"
+      "gap_nats": "1.654595973",
+      "gap_decimal_digits": "0.7185819",
+      "upper_over_lower_ratio_log10": "0.7185819"
      }
+    },
+    "headline_gap": {
+     "best_lower": "explicit_digit_construction",
+     "best_lower_deficit": "3.023022767",
+     "best_upper_constants_1": "LengSahSawhney_exponent=1.0",
+     "best_upper_deficit": "3.136617538",
+     "gap_nats": "-0.11359477",
+     "gap_log10_factor": "-0.049333583"
     }
    },
    "1e100": {
     "lnN": "230.258509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "31.8465654",
      "OBryant_n3_form_C=1": "27.83553966",
      "inherited_EHPS_from_k3": "33.68747941"
     },
@@ -627,6 +719,7 @@
      "OpenAI2026_claim_c=1_eps=0.01": "1.055898461",
      "OpenAI2026_claim_c=1_eps=0.1": "1.722747264"
     },
+    "explicit_digit_construction_is": "base-5 digits {0,1,2,3} (prime-k construction, exact count)",
     "best_lower": "OBryant_n3_form_C=1",
     "gap_best_lower_minus_each_upper": {
      "Gowers2001_explicit_c=2^-2^14": {
@@ -659,11 +752,20 @@
       "gap_decimal_digits": "11.340642",
       "upper_over_lower_ratio_log10": "11.340642"
      }
+    },
+    "headline_gap": {
+     "best_lower": "OBryant_n3_form_C=1",
+     "best_lower_deficit": "27.83553966",
+     "best_upper_constants_1": "LengSahSawhney_exponent=1.0",
+     "best_upper_deficit": "5.439202631",
+     "gap_nats": "22.396337",
+     "gap_log10_factor": "9.7266056"
     }
    },
    "1e1000": {
     "lnN": "2302.58509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "319.0855443",
      "OBryant_n3_form_C=1": "60.70314132",
      "inherited_EHPS_from_k3": "106.5291636"
     },
@@ -675,6 +777,7 @@
      "OpenAI2026_claim_c=1_eps=0.01": "1.080493496",
      "OpenAI2026_claim_c=1_eps=0.1": "2.168810309"
     },
+    "explicit_digit_construction_is": "base-5 digits {0,1,2,3} (prime-k construction, exact count)",
     "best_lower": "OBryant_n3_form_C=1",
     "gap_best_lower_minus_each_upper": {
      "Gowers2001_explicit_c=2^-2^14": {
@@ -707,11 +810,20 @@
       "gap_decimal_digits": "25.421137",
       "upper_over_lower_ratio_log10": "25.421137"
      }
+    },
+    "headline_gap": {
+     "best_lower": "OBryant_n3_form_C=1",
+     "best_lower_deficit": "60.70314132",
+     "best_upper_constants_1": "LengSahSawhney_exponent=1.0",
+     "best_upper_deficit": "7.741787724",
+     "gap_nats": "52.961354",
+     "gap_log10_factor": "23.000824"
     }
    },
    "1e10000": {
     "lnN": "23025.8509299",
     "lower_bound_deficits": {
+     "explicit_digit_construction": "3192.254434",
      "OBryant_n3_form_C=1": "131.9572732",
      "inherited_EHPS_from_k3": "336.8747941"
     },
@@ -723,6 +835,7 @@
      "OpenAI2026_claim_c=1_eps=0.01": "1.105661422",
      "OpenAI2026_claim_c=1_eps=0.1": "2.730370411"
     },
+    "explicit_digit_construction_is": "base-5 digits {0,1,2,3} (prime-k construction, exact count)",
     "best_lower": "OBryant_n3_form_C=1",
     "gap_best_lower_minus_each_upper": {
      "Gowers2001_explicit_c=2^-2^14": {
@@ -755,6 +868,14 @@
       "gap_decimal_digits": "56.122531",
       "upper_over_lower_ratio_log10": "56.122531"
      }
+    },
+    "headline_gap": {
+     "best_lower": "OBryant_n3_form_C=1",
+     "best_lower_deficit": "131.9572732",
+     "best_upper_constants_1": "LengSahSawhney_exponent=1.0",
+     "best_upper_deficit": "10.04437282",
+     "gap_nats": "121.9129",
+     "gap_log10_factor": "52.9461"
     }
    }
   }

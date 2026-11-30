@@ -3566,7 +3566,8 @@
       "period": 3,
       "vertices": 4,
       "edges": 7,
-      "first_progression_step": 3
+      "first_progression_step": 3,
+      "source": "fresh certificate"
     },
     {
       "D": 2,
@@ -3575,7 +3576,8 @@
       "period": 3,
       "vertices": 13,
       "edges": 23,
-      "first_progression_step": 3
+      "first_progression_step": 3,
+      "source": "fresh certificate"
     },
     {
       "D": 3,
@@ -3584,7 +3586,8 @@
       "period": 2,
       "vertices": 40,
       "edges": 65,
-      "first_progression_step": 4
+      "first_progression_step": 4,
+      "source": "fresh certificate"
     },
     {
       "D": 4,
@@ -3593,7 +3596,8 @@
       "period": 9,
       "vertices": 106,
       "edges": 169,
-      "first_progression_step": 9
+      "first_progression_step": 9,
+      "source": "fresh certificate"
     },
     {
       "D": 5,
@@ -3602,7 +3606,8 @@
       "period": 9,
       "vertices": 278,
       "edges": 443,
-      "first_progression_step": 9
+      "first_progression_step": 9,
+      "source": "fresh certificate"
     },
     {
       "D": 6,
@@ -3611,7 +3616,8 @@
       "period": 9,
       "vertices": 705,
       "edges": 1117,
-      "first_progression_step": 9
+      "first_progression_step": 9,
+      "source": "fresh certificate"
     },
     {
       "D": 7,
@@ -3620,7 +3626,8 @@
       "period": 9,
       "vertices": 1760,
       "edges": 2692,
-      "first_progression_step": 9
+      "first_progression_step": 9,
+      "source": "fresh certificate"
     },
     {
       "D": 8,
@@ -3629,7 +3636,8 @@
       "period": 9,
       "vertices": 4151,
       "edges": 6314,
-      "first_progression_step": 9
+      "first_progression_step": 9,
+      "source": "fresh certificate"
     },
     {
       "D": 9,
@@ -3638,7 +3646,8 @@
       "period": 5,
       "vertices": 9526,
       "edges": 14127,
-      "first_progression_step": 10
+      "first_progression_step": 10,
+      "source": "fresh certificate"
     },
     {
       "D": 10,
@@ -3647,7 +3656,8 @@
       "period": 11,
       "vertices": 20944,
       "edges": 30848,
-      "first_progression_step": 11
+      "first_progression_step": 11,
+      "source": "fresh certificate"
     },
     {
       "D": 11,
@@ -3656,7 +3666,8 @@
       "period": 3,
       "vertices": 45589,
       "edges": 66495,
-      "first_progression_step": 12
+      "first_progression_step": 12,
+      "source": "fresh certificate"
     },
     {
       "D": 12,
@@ -3665,7 +3676,8 @@
       "period": 177,
       "vertices": 96847,
       "edges": 140840,
-      "first_progression_step": 13
+      "first_progression_step": 13,
+      "source": "fresh certificate"
     },
     {
       "D": 13,
@@ -3674,35 +3686,238 @@
       "period": 19,
       "vertices": 204380,
       "edges": 293822,
-      "first_progression_step": 19
+      "first_progression_step": 19,
+      "source": "fresh certificate"
+    },
+    {
+      "D": 14,
+      "beta": "6/19",
+      "beta_float": 0.3157894736842105,
+      "period": 19,
+      "vertices": 425859,
+      "edges": 613446,
+      "first_progression_step": 19,
+      "source": "cached certificate"
+    },
+    {
+      "D": 15,
+      "beta": "6/19",
+      "beta_float": 0.3157894736842105,
+      "period": 19,
+      "vertices": 880288,
+      "edges": 1258349,
+      "first_progression_step": 19,
+      "source": "cached certificate"
+    },
+    {
+      "D": 16,
+      "beta": "6/19",
+      "beta_float": 0.3157894736842105,
+      "period": 19,
+      "vertices": 1794256,
+      "edges": 2545965,
+      "first_progression_step": 19,
+      "source": "cached certificate"
     }
   ],
   "beta3_fits": {
     "logD": {
-      "slope": 0.3396430683022565,
-      "intercept": 0.23529656048479053,
-      "r2": 0.8741615246827201,
-      "n": 12
+      "slope": 0.3383947660458919,
+      "intercept": 0.23747243058488166,
+      "r2": 0.9070221150047825,
+      "n": 15
     },
     "sqrt_logD": {
-      "slope": 0.844431108124995,
-      "intercept": -0.2683802137781247,
-      "r2": 0.867422848918906,
-      "n": 12
+      "slope": 0.8711829814155791,
+      "intercept": -0.2997443001126736,
+      "r2": 0.9000482748962695,
+      "n": 15
     },
     "logD_1_3": {
-      "slope": 1.3495650049612795,
-      "intercept": -0.7712406153807839,
-      "r2": 0.8629422597052738,
-      "n": 12
+      "slope": 1.407055580016008,
+      "intercept": -0.8346700881144744,
+      "r2": 0.8946063862461159,
+      "n": 15
     },
     "logD_1_6": {
-      "slope": 2.8618154833329377,
-      "intercept": -2.280184287243487,
-      "r2": 0.8572438143461493,
-      "n": 12
+      "slope": 3.013345848222025,
+      "intercept": -2.4386406048039215,
+      "r2": 0.8874709949949663,
+      "n": 15
     }
   },
+  "slow_variation": [
+    {
+      "D": 1,
+      "beta_D": "2/3",
+      "beta_2D": "2/3",
+      "ratio": "1",
+      "ratio_float": 1.0
+    },
+    {
+      "D": 2,
+      "beta_D": "2/3",
+      "beta_2D": "4/9",
+      "ratio": "2/3",
+      "ratio_float": 0.6666666666666666
+    },
+    {
+      "D": 3,
+      "beta_D": "1/2",
+      "beta_2D": "4/9",
+      "ratio": "8/9",
+      "ratio_float": 0.8888888888888888
+    },
+    {
+      "D": 4,
+      "beta_D": "4/9",
+      "beta_2D": "4/9",
+      "ratio": "1",
+      "ratio_float": 1.0
+    },
+    {
+      "D": 5,
+      "beta_D": "4/9",
+      "beta_2D": "4/11",
+      "ratio": "9/11",
+      "ratio_float": 0.8181818181818182
+    },
+    {
+      "D": 6,
+      "beta_D": "4/9",
+      "beta_2D": "56/177",
+      "ratio": "42/59",
+      "ratio_float": 0.711864406779661
+    },
+    {
+      "D": 7,
+      "beta_D": "4/9",
+      "beta_2D": "6/19",
+      "ratio": "27/38",
+      "ratio_float": 0.7105263157894737
+    },
+    {
+      "D": 8,
+      "beta_D": "4/9",
+      "beta_2D": "6/19",
+      "ratio": "27/38",
+      "ratio_float": 0.7105263157894737
+    }
+  ],
+  "state_identity": [
+    {
+      "D": 1,
+      "automaton_states": 4,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 4,
+      "match": true
+    },
+    {
+      "D": 2,
+      "automaton_states": 13,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 13,
+      "match": true
+    },
+    {
+      "D": 3,
+      "automaton_states": 40,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 40,
+      "match": true
+    },
+    {
+      "D": 4,
+      "automaton_states": 106,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 106,
+      "match": true
+    },
+    {
+      "D": 5,
+      "automaton_states": 278,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 278,
+      "match": true
+    },
+    {
+      "D": 6,
+      "automaton_states": 705,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 705,
+      "match": true
+    },
+    {
+      "D": 7,
+      "automaton_states": 1760,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 1760,
+      "match": true
+    },
+    {
+      "D": 8,
+      "automaton_states": 4151,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 4151,
+      "match": true
+    },
+    {
+      "D": 9,
+      "automaton_states": 9526,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 9526,
+      "match": true
+    },
+    {
+      "D": 10,
+      "automaton_states": 20944,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 20944,
+      "match": true
+    },
+    {
+      "D": 11,
+      "automaton_states": 45589,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 45589,
+      "match": true
+    },
+    {
+      "D": 12,
+      "automaton_states": 96847,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 96847,
+      "match": true
+    },
+    {
+      "D": 13,
+      "automaton_states": 204380,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 204380,
+      "match": true
+    },
+    {
+      "D": 14,
+      "automaton_states": 425859,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 425859,
+      "match": true
+    },
+    {
+      "D": 15,
+      "automaton_states": 880288,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 880288,
+      "match": true
+    },
+    {
+      "D": 16,
+      "automaton_states": 1794256,
+      "I3_of_2D_claim": null,
+      "I3_DFS": 1794256,
+      "match": true
+    }
+  ],
   "dedupe": {
     "value": "4/9",
     "minimal_sufficient_count": 13,

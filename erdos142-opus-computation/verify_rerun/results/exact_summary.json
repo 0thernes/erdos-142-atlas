@@ -1,0 +1,85 @@
+{
+  "oeis_max_n": {
+    "A003002": 211,
+    "A003003": 142,
+    "A003004": 115,
+    "A003005": 147
+  },
+  "per_k": {
+    "3": {
+      "unsat_cost_growth": {
+        "n_from": 76,
+        "n_to": 152,
+        "points": 63,
+        "nodes_growth_factor_per_unit_n": 1.1392808493796296,
+        "nodes_doubling_every_n": 5.315658801801474
+      },
+      "max_n_computed": 152,
+      "status_counts": {
+        "BASE": 2,
+        "PRE": 5,
+        "SAT": 33,
+        "UNSAT": 112,
+        "TIMEOUT": 1
+      },
+      "total_nodes": 139604371376,
+      "total_seconds_reported": 656.493,
+      "hardest_n": 149,
+      "hardest_seconds": 101.228,
+      "oeis_max_n": 211,
+      "n_compared_with_oeis": 152,
+      "discrepancies": [],
+      "other_problems": []
+    },
+    "4": {
+      "unsat_cost_growth": {
+        "n_from": 55,
+        "n_to": 109,
+        "points": 35,
+        "nodes_growth_factor_per_unit_n": 1.1966066720636939,
+        "nodes_doubling_every_n": 3.8617641016600355
+      },
+      "max_n_computed": 109,
+      "status_counts": {
+        "BASE": 3,
+        "PRE": 1,
+        "SAT": 45,
+        "UNSAT": 60,
+        "TIMEOUT": 1
+      },
+      "total_nodes": 25184375016,
+      "total_seconds_reported": 466.441,
+      "hardest_n": 98,
+      "hardest_seconds": 72.872,
+      "oeis_max_n": 142,
+      "n_compared_with_oeis": 109,
+      "discrepancies": [],
+      "other_problems": []
+    },
+    "5": {
+      "unsat_cost_growth": {
+        "n_from": 53,
+        "n_to": 107,
+        "points": 14,
+        "nodes_growth_factor_per_unit_n": 1.1815157623077075,
+        "nodes_doubling_every_n": 4.155604515397752
+      },
+      "max_n_computed": 107,
+      "status_counts": {
+        "BASE": 4,
+        "PRE": 17,
+        "SAT": 61,
+        "UNSAT": 25,
+        "TIMEOUT": 1
+      },
+      "total_nodes": 3657535543,
+      "total_seconds_reported": 169.999,
+      "hardest_n": 107,
+      "hardest_seconds": 104.886,
+      "oeis_max_n": 115,
+      "n_compared_with_oeis": 107,
+      "discrepancies": [],
+      "other_problems": []
+    }
+  }
+}

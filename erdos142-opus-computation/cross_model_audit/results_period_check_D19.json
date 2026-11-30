@@ -462,5 +462,85 @@
   "beats_8_27": false,
   "word": "",
   "seconds": 39.25
+ },
+ {
+  "p": 59,
+  "need_to_beat_8/27": 18,
+  "found": null,
+  "beats_8_27": false,
+  "word": "",
+  "seconds": 66.18
+ },
+ {
+  "p": 60,
+  "need_to_beat_8/27": 18,
+  "found": null,
+  "beats_8_27": false,
+  "word": "",
+  "seconds": 72.03
+ },
+ {
+  "p": 61,
+  "need_to_beat_8/27": 19,
+  "found": null,
+  "beats_8_27": false,
+  "word": "",
+  "seconds": 19.28
+ },
+ {
+  "p": 62,
+  "need_to_beat_8/27": 19,
+  "found": null,
+  "beats_8_27": false,
+  "word": "",
+  "seconds": 39.27
+ },
+ {
+  "p": 63,
+  "need_to_beat_8/27": 19,
+  "found": null,
+  "beats_8_27": false,
+  "word": "",
+  "seconds": 73.81
+ },
+ {
+  "p": 64,
+  "need_to_beat_8/27": 19,
+  "found": null,
+  "beats_8_27": false,
+  "word": "",
+  "seconds": 127.0
+ },
+ {
+  "p": 65,
+  "need_to_beat_8/27": 20,
+  "found": null,
+  "beats_8_27": false,
+  "word": "",
+  "seconds": 44.6
+ },
+ {
+  "p": 66,
+  "need_to_beat_8/27": 20,
+  "found": null,
+  "beats_8_27": false,
+  "word": "",
+  "seconds": 100.56
+ },
+ {
+  "p": 67,
+  "need_to_beat_8/27": 20,
+  "found": null,
+  "beats_8_27": false,
+  "word": "",
+  "seconds": 180.97
+ },
+ {
+  "p": 68,
+  "need_to_beat_8/27": 21,
+  "found": null,
+  "beats_8_27": false,
+  "word": "",
+  "seconds": 92.43
  }
 ]

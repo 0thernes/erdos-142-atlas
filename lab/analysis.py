@@ -165,8 +165,21 @@ salem = {
 # ---------------------------------------------------------------------------
 codex = ROOT / "erdos142-codex-computation" / "finite_range.py"
 beta_rows = []
-if codex.exists():
-    for D in range(1, 14):
+for D in range(1, 17):
+    cached = OUT / f"beta3_D{D}.json"
+    if cached.exists():
+        obj = json.loads(cached.read_text(encoding="utf-8"))
+        if obj.get("k") == 3 and obj.get("cutoff") == D:
+            frac = Fraction(obj["density"])
+            beta_rows.append({
+                "D": D, "beta": str(frac), "beta_float": float(frac),
+                "period": frac.denominator, "vertices": obj.get("vertices"),
+                "edges": obj.get("edges"),
+                "first_progression_step": obj.get("first_progression", {}).get("positive_step"),
+                "source": "cached certificate",
+            })
+            continue
+    if codex.exists():
         cp = subprocess.run(
             [sys.executable, "-B", str(codex), "case", "--k", "3", "--cutoff", str(D)],
             cwd=str(codex.parent), capture_output=True, text=True, timeout=300,
@@ -181,9 +194,37 @@ if codex.exists():
             "period": frac.denominator, "vertices": obj.get("vertices"),
             "edges": obj.get("edges"),
             "first_progression_step": obj.get("first_progression", {}).get("positive_step"),
+            "source": "fresh certificate",
         })
-else:
-    beta_rows.append({"error": "finite_range.py not found"})
+    else:
+        beta_rows.append({"D": D, "error": "finite_range.py not found"})
+
+# slow-variation ratios beta(2D)/beta(D)
+by_D = {row["D"]: row for row in beta_rows if "beta" in row}
+slow_variation = []
+for D in range(1, 9):
+    if D in by_D and 2 * D in by_D:
+        ratio = Fraction(by_D[2 * D]["beta"]) / Fraction(by_D[D]["beta"])
+        slow_variation.append({"D": D, "beta_D": by_D[D]["beta"], "beta_2D": by_D[2 * D]["beta"],
+                               "ratio": str(ratio), "ratio_float": float(ratio)})
+
+# state-space identity: |states(beta_3(D))| = I_3(2D)
+state_identity = []
+entropy_path = OUT / "entropy.json"
+entropy_by_n = {}
+if entropy_path.exists():
+    try:
+        entropy_by_n = {row["n"]: row["I3"] for row in json.loads(entropy_path.read_text(encoding="utf-8"))["rows"]}
+    except Exception:
+        entropy_by_n = {}
+for row in beta_rows:
+    if "beta" not in row:
+        continue
+    entry = {"D": row["D"], "automaton_states": row.get("vertices"), "I3_of_2D_claim": None}
+    if entropy_by_n.get(2 * row["D"]) is not None:
+        entry["I3_DFS"] = entropy_by_n[2 * row["D"]]
+        entry["match"] = entropy_by_n[2 * row["D"]] == row.get("vertices")
+    state_identity.append(entry)
 
 # fits of log(1/beta) vs (log D)^p
 fits = {}
@@ -240,6 +281,8 @@ results = {
     "salem_spencer": salem,
     "beta3": beta_rows,
     "beta3_fits": fits,
+    "slow_variation": slow_variation,
+    "state_identity": state_identity,
     "dedupe": dedupe,
 }
 (OUT / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")

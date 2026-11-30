@@ -48,6 +48,7 @@ rk_exact.exe dec 3 211 300 720 24  > results\k3_exact_raw.csv  2> logs\k3_exact.
 rk_exact.exe dec 4 142 300 480 12  > results\k4_exact_raw.csv  2> logs\k4_exact.log
 rk_exact.exe dec 5 115 300 480 12  > results\k5_exact_raw.csv  2> logs\k5_exact.log
 rk_exact.exe count 3 100 90 270 24 > results\k3_maxsets_raw.csv 2> logs\k3_maxsets.log
+rk_exact.exe count 3 125 150 300 24 101 > results\k3_maxsets_raw_part2.csv 2> logs\k3_maxsets_part2.log
 py -3.12 -I src\verify_exact.py
 py -3.12 -I src\constructions.py
 py -3.12 -I src\inductive.py
@@ -56,13 +57,18 @@ py -3.12 -I src\structure.py
 py -3.12 -I src\finalize.py
 ```
 
-Arguments of `rk_exact.exe`: `mode k nmax per_n_limit_s total_limit_s threads`. The k=4 and
-k=5 decision runs were executed concurrently (12 threads each). A run stops at the first N whose
+Arguments of `rk_exact.exe`: `mode k nmax per_n_limit_s total_limit_s threads [nstart]`
+(`nstart` = first N to count, count mode only; the binary hashed in the manifest is the
+rebuilt one with this option, which reproduced every decision value and every UNSAT node
+count of the first k=3 run for N ≤ 100). The k=4 and k=5 decision runs were executed
+concurrently (12 threads each). A run stops at the first N whose
 search hits a time limit (status `TIMEOUT`); every earlier row is exact.
 
 Measured: k=3 reached N=152 in the 720 s cap (1.40·10^11 nodes; hardest N=149, 101 s);
 k=4 reached N=109 (2.5·10^10 nodes; N=110 stopped by the total cap); k=5 reached N=107
-(3.7·10^9 nodes; N=108 exceeded the 300 s per-N cap). The Python scripts take 2–15 s each.
+(3.7·10^9 nodes; N=108 exceeded the 300 s per-N cap). Maximum-set counting covered
+N = 1–100 in 191 s and N = 101–108 in the next 300 s (N=109 stopped by the cap); all 108
+counts equal OEIS A262347. The Python scripts take 2–15 s each.
 
 ## Method of the exact solver (short)
 
@@ -80,8 +86,9 @@ breaking, re-checks each set, removes nothing, and groups sets into orbits of x 
 * `results/k{3,4,5}_exact_raw.csv` — solver output: k, n, r, status, nodes, seconds, witness.
 * `results/exact_values.csv`, `results/exact_summary.json` — merged values, OEIS comparison,
   status counts, node-growth rate. **No discrepancy with OEIS was found.**
-* `results/k3_maxsets_raw.csv`, `results/k3_maxsets.csv` — number of maximum 3-AP-free sets,
-  reflection orbits, self-symmetric sets, compared with OEIS A262347.
+* `results/k3_maxsets_raw.csv`, `results/k3_maxsets_raw_part2.csv`, `results/k3_maxsets.csv`
+  — number of maximum 3-AP-free sets, reflection orbits, self-symmetric sets, compared with
+  OEIS A262347.
 * `results/k{3,4,5}_inductive_table.csv`, `results/inductive_fits.json` — N, r, r/N, L,
   L/sqrt(lnN), L/(lnN)^(1/9), lnL/lnlnN; fits, out-of-sample and sensitivity results.
 * `results/constructions_small.csv`, `results/constructions_large.csv`,

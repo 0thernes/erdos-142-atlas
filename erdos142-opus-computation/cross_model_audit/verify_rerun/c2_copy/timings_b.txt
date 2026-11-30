@@ -1,0 +1,1 @@
+sandwich 11.1559882; bruteforce 33.1421375; uniqueness 17.8065735; cores 11.5922805

@@ -49,10 +49,11 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 | Path | What it is |
 |---|---|
 | `ATLAS.md` | The master synthesis: the defect exponent, three flows, the D-flow, the local-maximum game, the entropy bridge, the countermodel, the formal audit, programs, signposts. |
-| `FINDINGS.tsv` | 154 findings, all ten classes, with evidence, next action, status, label. |
-| `BOUND_ZOO.csv` | 42 bounds from Roth 1953 to Raghavan/Kıral 2026, with type, shape, label, source. |
+| `FINDINGS.tsv` | 164 findings, all ten classes, with evidence, next action, status, label. |
+| `BOUND_ZOO.csv` | 47 bounds from Roth 1953 to Raghavan/Kıral 2026, with type, shape, label, source. |
 | `ZONES.csv` | 20 zones × 4 lenses = 80 views, with yield and key findings. |
 | `PORTALS.csv` | 60 adjacent domains, distance, type, risk, first experiment. |
+| `CROSS_MODEL.md` | the cross-model register: sibling dossiers dedupe-statused; the state-space identity. |
 | `HYPOTHESES.md` | T1–T5, O-C1, D1/D2, the entropy and saturation conjectures, the no-limit hypothesis. |
 | `PROGRAMS.md` | 15 research programs with first experiments, success/failure, cost, VOI. |
 | `FORMALIZATION.md` | The Lean audit: the vacuity proof, the `3 ≤ k` bug, the `answer` hole, the #3 status conflict. |
@@ -86,7 +87,8 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 
 - `r_3(211) = 43`; `r_3(212) ∈ {43,44}`; `r_4(142)=58`; `r_5(115)=67`; `r_6(147)=95`.
 - Longest k=3 plateau: `N=174..193`, value 40, 20 terms.
-- `β_3(D)`: `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19` for `D=1..13`.
+- `β_3(D)`: `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19, 6/19, 6/19, 6/19` for `D=1..16` (14–16 computed 2026-11-29).
+- **State-space identity**: `|states(β₃(D))| = I₃(2D)` for D=1..16, two independent implementations — the D-flow's cost is the entropy growth.
 - The 56/177 certificate: 96,847 states, 140,840 edges, unique 177-cycle; reoptimising at cutoff 13 gives 6/19; the drop is `2/3363`.
 - The 4/9 lattice: 54 of 256 subsets force 4/9; 13 inclusion-minimal sufficient families; 19 inclusion-maximal insufficient.
 - Half-extension game: 9 of 50 cases rule out every optimal left half; the ternary Cantor set is a local trap.

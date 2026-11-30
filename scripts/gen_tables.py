@@ -58,6 +58,11 @@ BOUNDS = [
     ("B040", "Kakeya finite field", "solved", "Dvir 2009", "theorem", "real case open", "verified", "JAMS 2009"),
     ("B041", "Ruzsa translation-invariant", "generic power-law", "Ruzsa", "conjecture", "AP equation degenerate", "reported", "Ruzsa 1993"),
     ("B042", "order of magnitude", "unknown for any k", "open", "open", "fine log-power open", "verified", "erdosproblems.com/142"),
+    ("B043", "k=3,D=14..16", "beta_3(14)=beta_3(15)=beta_3(16)=6/19", "canonical lab 2026-11-29", "bounded-difference", "new exact certificates; 6/19 plateau D=13..16", "computer-assisted", "lab/out/beta3_D14..16.json"),
+    ("B044", "k=3,D=19", "no periodic word of period <= 68 beats 8/27; 8/27 at period 27", "cross_model_audit + period19.py", "bounded-difference", "strengthens the D=19 lower bound", "computer-assisted", "results_period_check_D19.json"),
+    ("B045", "k=3", "I_3(N) exact to N=32; log2 I_3/r_3 in [1.60,1.78] at N=20..32", "canonical lab + Neon4", "entropy", "counting bridge data", "computer-assisted", "lab/out/entropy.json"),
+    ("B046", "k=3", "|states(beta_3(D))| = I_3(2D) for D=1..16", "canonical lab (two implementations)", "identity", "state-space identity", "computer-assisted", "lab/out/results.json state_identity"),
+    ("B047", "k=3", "r_3 exact to N=152 (C solver); max-set counts = OEIS A262347 to N=108", "opus track", "exact", "extends OEIS 211? no: 152 < 211; counts extend A262347", "reported", "erdos142-opus-computation/results"),
 ]
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
@@ -263,6 +268,13 @@ add("D07","derived","Distorted","delta(L_D)/beta(D)->1 outside log-density-zero 
 add("D08","gap","Unknown","Pointwise control of exceptional cutoffs open.","SCALE_COMPARISON","program","open","derived")
 add("D09","weird","Weird","Density 4/9 plateau D=4..8; 56/177 at 12; 6/19 at 13; period jumps.","Raff-Zeilberger","explain","open","verified")
 add("D10","conjecture","All","Conjecture D1: log(1/beta_k(D)) = (c_k+o(1))(log D)^{1/ceil(log2 k)}.","ATLAS s3","test","open","conjecture")
+add("D11","gap","Distorted","Finite-range table stopped at D=13; now beta_3(14)=beta_3(15)=beta_3(16)=6/19 with full certificates (period-19 word 0000000101001100101, first new step 19).","lab/out/beta3_D14..16.json","extend to D=17..20","fixed","computer-assisted")
+add("D12","blindspot","Meta","State-space identity |states(beta_3(D))| = I_3(2D) verified for D=1..16 by two independent implementations (codex automaton vs DFS counting; Neon4 matches at N<=24).","lab/out/results.json state_identity","state as a theorem in Lean","fixed","computer-assisted")
+add("D13","hole","Unknown","Entropy bridge ratio log2 I_3/r_3 fluctuates 1.60-1.78 over N=20..32 with no trend to 1; the all-N sharp ratio is open.","lab/out/entropy.json","extend to N=60","open","computer-assisted")
+add("D14","concern","Distorted","Slow-variation ratios beta(2D)/beta(D) ~ 27/38 = 0.711 at D=7,8; far from 1; slow variation untestable at this scale.","lab/out/results.json slow_variation","larger D or a proof","open","computer-assisted")
+add("D15","concern","Distorted","Automaton state growth ~1.44x per D (I_3(2D) growth); D=17..20 needs ~3.6M-10M states; pure Python infeasible beyond ~D=18.","CROSS_MODEL R5","compiled max-plus","open","derived")
+add("D16","issue","Unknown","D=19 periodic witness: no period<=68 word beats 8/27; 8/27 attained at period 27 (cross-model audit); exact alpha_{3,19} still open.","period19.py; cross_model_audit","larger period search","open","computer-assisted")
+add("D17","insight","Meta","Corollary: the D-flow decay rate is locked to the N-flow (|log(1/beta(D)) - G_3(L_D)| <= log(k/(k-1))); the D-flow's independent value is the certificate structure, not the exponent.","ATLAS s3.5","state precisely","open","derived")
 
 # Methods
 add("M01","gap","Weird","Polynomial method fails over Z; carry obstruction.","cap set","digital method","open","reported")
@@ -361,6 +373,9 @@ add("X31","error","Strange","Prior dossier's arXiv ID for Bloom-Sisask 1/9 was w
 add("X32","error","Nonsense","'Shape pinned down' too strong; window allows no limit.","FRONTIER","correct","fixed","verified")
 add("X33","concern","Strange","2026 velocity: Raghavan, Kiral, Pollard-Codex, MOR in months.","FRONTIER","living survey","open","reported")
 add("X34","issue","Psycho","Kıral aiXiv 2611.03316 collides with arXiv graphene ID.","FRONTIER","cite Zenodo","open","verified")
+add("X35","blindspot","Meta","Cross-model register created: sibling dossiers dedupe-statused (Opus exact to N=152 + A262347; Neon4 I3<=24, nimbers, OGP, LP-nonmonotonic, zero-Mathlib Lean; mcode frontier).","CROSS_MODEL.md","merge audits P14","fixed","verified")
+add("X36","concern","Opposite","Neon4 LP dual hierarchy is non-monotonic at N=40: a finer relaxation can give a worse bound; naive dual bounds can mislead.","neon4-dossier lab probe_opposite_duals","hierarchy theory","open","reported")
+add("X37","issue","Psycho","MiniMax 3.1 Pro joined the seat roster; mcode-lab white paper and frontier classification pending canonical merge.","seats/PROVENANCE.md","P14 merge","open","reported")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t")

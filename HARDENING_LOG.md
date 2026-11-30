@@ -50,6 +50,21 @@ Dated record of verification runs, failures, and fixes. Every entry has a comman
 **Result:** fresh-clone verification: 272/272 ok, 0 bad, 0 missing.
 **Status:** fixed.
 
+### H10 — β table extension (new exact values)
+**Command:** `finite_range.py case --k 3 --cutoff {14,15,16}` (cached to `lab/out/beta3_D{14,15,16}.json`)
+**Result:** β₃(14) = β₃(15) = β₃(16) = **6/19**; period-19 word `0000000101001100101`; first newly-allowed step 19; states 425,859 / 880,288 / 1,794,256.
+**Status:** pass — the 6/19 plateau extends to D=16 with full upper+lower certificates (previously only monotonicity from D=13).
+
+### H11 — Entropy DFS with double cross-check
+**Command:** `python lab/entropy_count.py --max-n 32`
+**Result:** I₃(N) exact for N=1..32; `neon4_match: true` (N≤24 vs Neon4's independent partition table); `state_identity_match: true` (I₃(2D) = automaton states for D=1..16).
+**Status:** pass — two independent methods agree on 16 overlapping values.
+
+### H12 — State-space identity discovered by dedupe
+**Finding:** `|states(β₃(D))| = I₃(2D)` for D=1..16 (proved in `ATLAS.md` §3.5; consequence: the D-flow cost is governed by the counting function; the D-flow decay is locked to the N-flow up to an additive constant).
+**Status:** recorded; `CROSS_MODEL.md` R5.
+
+
 ## Known issues (open)
 
 | ID | Issue | Severity | Next |

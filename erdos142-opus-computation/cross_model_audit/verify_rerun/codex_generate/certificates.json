@@ -1,0 +1,338 @@
+[
+  {
+    "k": 3,
+    "cutoff": 1,
+    "vertices": 4,
+    "edges": 7,
+    "density": "2/3",
+    "periodic_word": "011",
+    "first_progression": {
+      "start_mod_period": 1,
+      "positive_step": 3
+    },
+    "potential_iterations": 2,
+    "prefix_excess_numerator": 2
+  },
+  {
+    "k": 3,
+    "cutoff": 2,
+    "vertices": 13,
+    "edges": 23,
+    "density": "2/3",
+    "periodic_word": "011",
+    "first_progression": {
+      "start_mod_period": 1,
+      "positive_step": 3
+    },
+    "potential_iterations": 2,
+    "prefix_excess_numerator": 2
+  },
+  {
+    "k": 3,
+    "cutoff": 3,
+    "vertices": 40,
+    "edges": 65,
+    "density": "1/2",
+    "periodic_word": "0011",
+    "first_progression": {
+      "start_mod_period": 2,
+      "positive_step": 4
+    },
+    "potential_iterations": 7,
+    "prefix_excess_numerator": 3
+  },
+  {
+    "k": 3,
+    "cutoff": 4,
+    "vertices": 106,
+    "edges": 169,
+    "density": "4/9",
+    "periodic_word": "000101101",
+    "first_progression": {
+      "start_mod_period": 3,
+      "positive_step": 9
+    },
+    "potential_iterations": 8,
+    "prefix_excess_numerator": 16
+  },
+  {
+    "k": 3,
+    "cutoff": 5,
+    "vertices": 278,
+    "edges": 443,
+    "density": "4/9",
+    "periodic_word": "000101101",
+    "first_progression": {
+      "start_mod_period": 3,
+      "positive_step": 9
+    },
+    "potential_iterations": 8,
+    "prefix_excess_numerator": 16
+  },
+  {
+    "k": 3,
+    "cutoff": 6,
+    "vertices": 705,
+    "edges": 1117,
+    "density": "4/9",
+    "periodic_word": "000101101",
+    "first_progression": {
+      "start_mod_period": 3,
+      "positive_step": 9
+    },
+    "potential_iterations": 8,
+    "prefix_excess_numerator": 16
+  },
+  {
+    "k": 3,
+    "cutoff": 7,
+    "vertices": 1760,
+    "edges": 2692,
+    "density": "4/9",
+    "periodic_word": "000101101",
+    "first_progression": {
+      "start_mod_period": 3,
+      "positive_step": 9
+    },
+    "potential_iterations": 8,
+    "prefix_excess_numerator": 16
+  },
+  {
+    "k": 3,
+    "cutoff": 8,
+    "vertices": 4151,
+    "edges": 6314,
+    "density": "4/9",
+    "periodic_word": "000101101",
+    "first_progression": {
+      "start_mod_period": 3,
+      "positive_step": 9
+    },
+    "potential_iterations": 8,
+    "prefix_excess_numerator": 16
+  },
+  {
+    "k": 3,
+    "cutoff": 9,
+    "vertices": 9526,
+    "edges": 14127,
+    "density": "2/5",
+    "periodic_word": "0000011011",
+    "first_progression": {
+      "start_mod_period": 5,
+      "positive_step": 10
+    },
+    "potential_iterations": 19,
+    "prefix_excess_numerator": 12
+  },
+  {
+    "k": 3,
+    "cutoff": 10,
+    "vertices": 20944,
+    "edges": 30848,
+    "density": "4/11",
+    "periodic_word": "00010100101",
+    "first_progression": {
+      "start_mod_period": 3,
+      "positive_step": 11
+    },
+    "potential_iterations": 44,
+    "prefix_excess_numerator": 32
+  },
+  {
+    "k": 3,
+    "cutoff": 11,
+    "vertices": 45589,
+    "edges": 66495,
+    "density": "1/3",
+    "periodic_word": "000010011001",
+    "first_progression": {
+      "start_mod_period": 4,
+      "positive_step": 12
+    },
+    "potential_iterations": 95,
+    "prefix_excess_numerator": 10
+  },
+  {
+    "k": 3,
+    "cutoff": 12,
+    "vertices": 96847,
+    "edges": 140840,
+    "density": "56/177",
+    "periodic_word": "000000001100011010000110010100000001000101100010000010110001100000010100110010000010000101100011010000100000100110010100000011000110100000100011010001000000010100110000101100011",
+    "first_progression": {
+      "start_mod_period": 9,
+      "positive_step": 13
+    },
+    "potential_iterations": 259,
+    "prefix_excess_numerator": 632
+  },
+  {
+    "k": 3,
+    "cutoff": 13,
+    "vertices": 204380,
+    "edges": 293822,
+    "density": "6/19",
+    "periodic_word": "0000000010110001101",
+    "first_progression": {
+      "start_mod_period": 8,
+      "positive_step": 19
+    },
+    "potential_iterations": 104,
+    "prefix_excess_numerator": 68
+  },
+  {
+    "k": 4,
+    "cutoff": 1,
+    "vertices": 8,
+    "edges": 15,
+    "density": "3/4",
+    "periodic_word": "0111",
+    "first_progression": {
+      "start_mod_period": 1,
+      "positive_step": 2
+    },
+    "potential_iterations": 3,
+    "prefix_excess_numerator": 3
+  },
+  {
+    "k": 4,
+    "cutoff": 2,
+    "vertices": 56,
+    "edges": 103,
+    "density": "2/3",
+    "periodic_word": "011",
+    "first_progression": {
+      "start_mod_period": 1,
+      "positive_step": 3
+    },
+    "potential_iterations": 11,
+    "prefix_excess_numerator": 4
+  },
+  {
+    "k": 4,
+    "cutoff": 3,
+    "vertices": 364,
+    "edges": 668,
+    "density": "2/3",
+    "periodic_word": "001110110111",
+    "first_progression": {
+      "start_mod_period": 2,
+      "positive_step": 4
+    },
+    "potential_iterations": 11,
+    "prefix_excess_numerator": 4
+  },
+  {
+    "k": 4,
+    "cutoff": 4,
+    "vertices": 2233,
+    "edges": 3987,
+    "density": "3/5",
+    "periodic_word": "01011",
+    "first_progression": {
+      "start_mod_period": 1,
+      "positive_step": 5
+    },
+    "potential_iterations": 26,
+    "prefix_excess_numerator": 10
+  },
+  {
+    "k": 4,
+    "cutoff": 5,
+    "vertices": 12903,
+    "edges": 22601,
+    "density": "4/7",
+    "periodic_word": "0010111",
+    "first_progression": {
+      "start_mod_period": 2,
+      "positive_step": 7
+    },
+    "potential_iterations": 17,
+    "prefix_excess_numerator": 16
+  },
+  {
+    "k": 4,
+    "cutoff": 6,
+    "vertices": 71583,
+    "edges": 125184,
+    "density": "4/7",
+    "periodic_word": "0010111",
+    "first_progression": {
+      "start_mod_period": 2,
+      "positive_step": 7
+    },
+    "potential_iterations": 17,
+    "prefix_excess_numerator": 16
+  },
+  {
+    "k": 5,
+    "cutoff": 1,
+    "vertices": 16,
+    "edges": 31,
+    "density": "4/5",
+    "periodic_word": "01111",
+    "first_progression": {
+      "start_mod_period": 1,
+      "positive_step": 5
+    },
+    "potential_iterations": 4,
+    "prefix_excess_numerator": 4
+  },
+  {
+    "k": 5,
+    "cutoff": 2,
+    "vertices": 236,
+    "edges": 456,
+    "density": "4/5",
+    "periodic_word": "01111",
+    "first_progression": {
+      "start_mod_period": 1,
+      "positive_step": 5
+    },
+    "potential_iterations": 4,
+    "prefix_excess_numerator": 4
+  },
+  {
+    "k": 5,
+    "cutoff": 3,
+    "vertices": 3345,
+    "edges": 6389,
+    "density": "4/5",
+    "periodic_word": "01111",
+    "first_progression": {
+      "start_mod_period": 1,
+      "positive_step": 5
+    },
+    "potential_iterations": 4,
+    "prefix_excess_numerator": 4
+  },
+  {
+    "k": 5,
+    "cutoff": 4,
+    "vertices": 45132,
+    "edges": 85903,
+    "density": "4/5",
+    "periodic_word": "01111",
+    "first_progression": {
+      "start_mod_period": 1,
+      "positive_step": 5
+    },
+    "potential_iterations": 4,
+    "prefix_excess_numerator": 4
+  },
+  {
+    "k": 5,
+    "cutoff": 5,
+    "vertices": 590631,
+    "edges": 1106528,
+    "density": "2/3",
+    "periodic_word": "000111101111",
+    "first_progression": {
+      "start_mod_period": 3,
+      "positive_step": 6
+    },
+    "potential_iterations": 50,
+    "prefix_excess_numerator": 10
+  }
+]

@@ -25,10 +25,11 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 | File | Rows | Role |
 |---|---:|---|
-| `FINDINGS.tsv` | 154 | findings, ten classes, evidence, next, status, label |
-| `BOUND_ZOO.csv` | 42 | bounds, 1953–2026, corrected |
+| `FINDINGS.tsv` | 164 | findings, ten classes, evidence, next, status, label |
+| `BOUND_ZOO.csv` | 47 | bounds, 1953–2026, corrected |
 | `ZONES.csv` | 80 | 20 zones × 4 lenses |
 | `PORTALS.csv` | 60 | adjacent domains, distance, risk |
+| `CROSS_MODEL.md` | — | sibling dossiers, dedupe status, state-space identity |
 | `HYPOTHESES.md` | — | T1–T5, O-C1, D1/D2, E1, S1, N1/N2 |
 | `PROGRAMS.md` | 15 | programs, first experiments, VOI |
 | `FORMALIZATION.md` | — | Lean audit, vacuity, bugs, #3 |

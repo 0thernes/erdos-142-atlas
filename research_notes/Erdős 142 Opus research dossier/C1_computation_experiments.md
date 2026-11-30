@@ -2,7 +2,7 @@
 
 *2026-11-29. The code, data, logs and the SHA-256 manifest are in
 `erdos142-opus-computation\` (README.md there gives exact rebuild/rerun commands).
-Compute used: about 27 minutes of wall-clock on a 24-core Core Ultra 9 275HX, shared with
+Compute used: about 29 minutes of wall-clock on a 24-core Core Ultra 9 275HX, shared with
 other agents. Every number below comes from a file in `results\`; file names are given
 in brackets.*
 
@@ -28,10 +28,11 @@ These experiments measure what finite computation can and cannot say about that.
    of N (k=3), 1.20 (k=4) and 1.18 (k=5). At that rate, N = 212 would take on the order
    of 10^2–10^3 machine-hours. That estimate is an extrapolation, not a measurement.
 3. **Maximum sets are rare and often unique.** The program enumerated every maximum
-   3-AP-free set for N ≤ 100 (and some further N; see §5.6), with no symmetry breaking.
-   The counts match OEIS A262347 wherever both exist. The maximum set is unique (one
-   self-symmetric set) at N = 1, 2, 5, 14, 30, 41, 74, 84, 104, …. At many other N, all
-   maximum sets form one reflection pair. [k3_maxsets.csv]
+   3-AP-free set for N ≤ 108, with no symmetry breaking. All 108 counts equal OEIS
+   A262347. The maximum set is unique (one self-symmetric set) at N = 1, 2, 5, 14, 30, 41,
+   74, 84 and 104. All maximum sets lie in a single reflection orbit at
+   N = 1, 2, 4, 5, 14, 20, 24, 26, 30, 32, 36, 41, 54, 58, 63, 74, 75, 84, 100, 104 and 105.
+   The largest number of orbits is 3903, at N = 50. [k3_maxsets.csv]
 4. **Curve fitting cannot tell the asymptotic hypotheses apart.** Over 10 ≤ N ≤ 211,
    √lnN, lnlnN, (lnN)^{1/9} and lnN are pairwise correlated above 0.994. The pair
    lnlnN and (lnN)^{1/9} correlates at 0.99992. (lnN)^{1/9} itself moves only from 1.097
@@ -40,14 +41,22 @@ These experiments measure what finite computation can and cannot say about that.
    N = 10^10000, the same fits predict log10 r anywhere from −1964 (impossible) to 9995.
    The best-fitting "stretched" model, L = 0.223 (lnN)^{1.167}, is already contradicted at
    N = 10^12 by the explicit base-3 construction. [inductive_fits.json]
-5. **Behrend versus base-3: the crossover is a region, not a point.** Counted exactly
-   (digit DP with an exact upper cut-off), Behrend's construction loses to the base-3
-   ({0,1} ternary digits) set for every N < 1.741·10^14. With digits < m in the smallest
-   carry-free base 2m−1, the first N at which it wins lies in
-   [174104643090797, 174104791535814]. The two then trade the lead at least 6 more times
-   up to about 1.07·10^15. In base 2m, as literally stated, the first win on the grid is at
-   about 1.8·10^15. At N = 211 the true value is 43, base-3 gives 32 and Behrend gives
-   10. Greedy = base-3 was re-verified up to 2·10^5.
+5. **Behrend versus base-3: the crossover is a band, not a point.** Both sets were counted
+   exactly, Behrend by a digit DP with an exact upper cut-off.
+   * **First win.** With digits < m in the smallest carry-free base 2m−1, Behrend's
+     construction first beats the base-3 ({0,1} ternary digits) set at
+     N* ∈ [174104643090797, 174104791535814] ≈ 1.741·10^14. That is where Behrend passes
+     2^30 while base-3 is flat on [(3^30+1)/2, 3^30].
+   * **Before N\*.** It loses at every sampled N, including the end of the previous flat
+     stretch, 3^29, where the ratio is 0.907.
+   * **After N\*.** The two trade the lead 6 more times. Base-3 last leads near its local
+     maximum just below (3^32+1)/2 ≈ 9.3·10^14 (ratio 0.88). From the next local maximum,
+     about 2.8·10^15 (ratio 1.07), Behrend leads at every checked point.
+   * **Base 2m.** In base 2m, as literally stated, the first quarter-decade grid win is at
+     about 1.8·10^15.
+   * **At N = 211.** The true value is 43, base-3 gives 32 and Behrend gives 10.
+   * Greedy = base-3 was re-verified up to 2·10^5.
+
    [constructions_summary.json, constructions_large.csv]
 6. **The "uncanny valley".** At N = 10^10000, the best construction (EHPS 2024 form)
    gives r_3 ≥ N·e^{−336.9}. The best proven upper bound in that range, a
@@ -56,7 +65,14 @@ These experiments measure what finite computation can and cannot say about that.
    *unknown* c. The truth is pinned only within a factor of about 10^{142}. With c = 1, the
    1/9-power bound only beats the (lnN)^{−1}-type bound once log10 log10 N > 13.0. With
    c = 0.01 that becomes log10 log10 N > 34.8. Raghavan's 2026 1/6 bound beats the 1/9
-   bound, at equal constants, only once log10 log10 N > 33.75. [uncanny_bounds.json]
+   bound, at equal constants, only once log10 log10 N > 33.75. At N = 10^10 the best lower
+   bounds are elementary digit sets, not asymptotic formulas:
+   * base-3 for k = 3;
+   * for k = 4, a tensor power of the 48-element 4-AP-free set the solver found in [1,107];
+   * base-5 digits {0,…,3} for k = 5.
+
+   For k = 5 that base-5 set refutes the placeholder "c = 1" version of the
+   Leng–Sah–Sawhney bound at N = 10^10. [uncanny_bounds.json]
 7. **Structure.** Zero subadditivity violations were found among 11,130 + 5,041 + 3,306
    pairs (k = 3, 4, 5). The Szekeres values r_3((3^n+1)/2) = 2^n hold for n ≤ 5
    (N = 122); N = 365 is unknown. A prime-k analogue holds for k = 5:
@@ -164,8 +180,8 @@ What the columns show:
 | K: a(lnN)^{1/9} + c | a=10.06, c=−10.58 | 0.0405 | 0.056 / +0.049 | a ∈ [9.0, 12.2] | 96.6 / 9991 |
 | R: a lnlnN + c ⇒ r ≈ 1.9N/(lnN)^{1.30} | a=1.299 | 0.0427 | 0.061 / +0.054 | a ∈ [1.15, 1.59] | 97.2 / 9995 |
 
-The jump-point-only fits (N = first N with each value of r; 39 points) give the same
-picture: A has a = 2.90, b = −1.52; B has θ = 1.24; C has a = 0.340.
+The jump-point-only fits (N = first N with each value of r; 38 points in [10, 211]) give the
+same picture: A has a = 2.90, b = −1.52; B has θ = 1.24; C has a = 0.340.
 
 ### Why these data cannot discriminate (the numbers)
 
@@ -219,8 +235,7 @@ point.
   identical to it for N ≤ 200,000.
 * **Behrend:** digits a_i ∈ [0, m−1] in base B, with all x ≤ N−1 enforced exactly by a
   digit DP with a tight upper cut-off; take the most popular shell Σ a_i² = s. Two bases
-  were used: B = 2m, as in the task and the 1946 paper, and B = 2m−1, the smallest
-  carry-free base. Base 2m−1 is never worse. The best m is searched up to 3× the heuristic
+  were used: B = 2m, as in the task statement, and B = 2m−1, the smallest carry-free base. Base 2m−1 is never worse. The best m is searched up to 3× the heuristic
   optimum. Explicit sets were rebuilt and checked AP-free at N = 100, 211, 1000 and 5000.
 * **Product construction:** an exact optimal set D ⊆ [0, M] used as the digit set in
   base 2M+1. Its exponent is log|D|/log(2M+1).
@@ -251,11 +266,18 @@ point.
 * **First win.** In base 2m−1, Behrend first beats base-3 at
   N* ∈ [174,104,643,090,797, 174,104,791,535,814] ≈ 1.741·10^14, found by bisection.
 * **Interleaving.** A 401-point log-scan of [N*/10, 10N*] found 7 sign changes up to about
-  1.07·10^15. The cause is that base-3 is a staircase: it is flat on [(3^j+1)/2, 3^j] and
-  then catches up.
+  1.07·10^15. The cause is that base-3 is a self-similar staircase: it is flat on
+  [(3^j+1)/2, 3^j] at 2^j and then catches up.
+* **Staircase ratios.** Behrend/base-3 at the ends 3^j of the flat stretches is 0.712, 0.781,
+  0.907, 1.098, 1.269, 1.467 for j = 27–32. Just below the next jump, (3^{j+1}+1)/2 − 1, it is
+  0.473, 0.537, 0.662, 0.747, 0.883, 1.070.
+* **How sure the first win is.** Both counts are non-decreasing in N, but base-3 has flat
+  sub-stretches at every scale. Very short wins earlier than N* are therefore not ruled out
+  rigorously, only by sampling: the quarter-decade grid from 10^3, the 401-point scan and
+  every 3^j. [constructions_summary.json: staircase_ratios]
 * **Base 2m.** The first grid win is at about 1.78·10^15.
 * **The asymptotic formula is pessimistic here.** The actual construction's deficit is
-  1.6–2.8 nats *smaller* than the leading term 2√(2ln2·lnN) throughout 10^3–10^18, because
+  1.3–2.8 nats *smaller* than the leading term 2√(2ln2·lnN) throughout 10^3–10^18, because
   lower-order factors are positive at this scale.
 
 ### Random greedy
@@ -295,18 +317,20 @@ forever, the product construction would never beat it.
 
 All entries are deficits D = ln(N/r), so a set of size N·e^{−D}. Lower bounds come from
 constructions (smaller D is better); upper bounds come from theorems (larger D is better).
-All "o(1)" terms are dropped. **Except for O'Bryant's r_3 constant and Gowers' constant, no
-constant below is explicit in the literature.** Upper bounds are therefore tabulated for
-c ∈ {0.01, 0.1, 1}, with the implied multiplicative constant set to 1.
+All "o(1)" terms are dropped. The leading constants of the lower bounds are explicit:
+Behrend, O'Bryant/Elkin with prefactor √360/(eπ^{3/2}), and EHPS. O'Bryant's constant C_k
+for k ≥ 4 is not explicit. **Among the upper bounds only Gowers' c_5 is explicit.** The
+others are tabulated for c ∈ {0.01, 0.1, 1}, with the implied multiplicative constant set
+to 1.
 
 ### k = 3
 
-| N | Behrend form 2√(2ln2)√lnN | O'Bryant/Elkin explicit | EHPS 2024 form | Behrend construction (exact DP at 10^10; local-CLT beyond) |
-|---|---|---|---|---|
-| 10^10 | 11.30 | 10.02 | 10.65 | **9.54** |
-| 10^100 | 35.73 | 33.88 | **33.69** | 35.06 |
-| 10^1000 | 113.00 | 110.57 | **106.53** | 113.27 |
-| 10^10000 | 357.33 | 354.32 | **336.87** | 359.29 |
+| N | base-3 set (exact integer count) | Behrend form 2√(2ln2)√lnN | O'Bryant/Elkin explicit | EHPS 2024 form | Behrend construction (exact DP at 10^10; local-CLT beyond) |
+|---|---|---|---|---|---|
+| 10^10 | **8.47** | 11.30 | 10.02 | 10.65 | 9.54 |
+| 10^100 | 84.70 | 35.73 | 33.88 | **33.69** | 35.06 |
+| 10^1000 | 849.75 | 113.00 | 110.57 | **106.53** | 113.27 |
+| 10^10000 | 8498.06 | 357.33 | 354.32 | **336.87** | 359.29 |
 
 | N | Roth N/lnlnN | N/(lnN)^{1+c'} (Bloom–Sisask 2020, c'→0) | Kelley–Meka c(lnN)^{1/12}, c = .01 / .1 / 1 | Bloom–Sisask 2023 c(lnN)^{1/9}, c = .01 / .1 / 1 | Raghavan 2026 c(lnN)^{1/6}/lnlnN, c = 1 |
 |---|---|---|---|---|---|
@@ -315,9 +339,18 @@ c ∈ {0.01, 0.1, 1}, with the implied multiplicative constant set to 1.
 | 10^1000 | 2.05 | 7.74 | .019 / .19 / 1.91 | .024 / .24 / 2.36 | 0.47 |
 | 10^10000 | 2.31 | 10.04 | .023 / .23 / 2.31 | .031 / .31 / 3.05 | 0.53 |
 
-**Gap** between the best lower bound and the best upper bound, in nats: 6.4 at 10^10,
-28.2 at 10^100, 98.8 at 10^1000 and 326.8 at 10^10000. At 10^10000 that is a factor of
-about 10^142 between what is constructed and what is excluded.
+**Gap** between the best lower bound and the strongest non-claimed upper bound with all
+unknown constants set to 1:
+
+| N | gap (nats) | factor | best lower bound | best upper bound |
+|---|---|---|---|---|
+| 10^10 | 5.33 | 10^{2.3} | base-3 | N/(lnN)^{1+c'} |
+| 10^100 | 28.25 | 10^{12.3} | EHPS | N/(lnN)^{1+c'} |
+| 10^1000 | 98.79 | 10^{42.9} | EHPS | N/(lnN)^{1+c'} |
+| 10^10000 | 326.83 | **10^{141.9}** | EHPS | N/(lnN)^{1+c'} |
+
+At 10^10000, a factor of about 10^142 separates what is constructed from what is excluded.
+At 10^10 the best lower bound is the classical digit set (Erdős–Turán 1936, credited to Szekeres), not any asymptotic formula.
 
 Crossover scales:
 
@@ -334,28 +367,47 @@ Crossover scales:
 
 ### k = 4
 
-* **Lower bound.** O'Bryant, n = ⌈log2 4⌉ = 2, constant C unknown and set to 1: D = 10.42,
-  34.28, 110.97, 354.72. The inherited bound r_4 ≥ r_3 ≥ EHPS gives 10.65, 33.69, 106.53,
-  336.87. **From 10^100 on, the best known lower bound for 4-APs is the 3-AP construction.**
+* **Lower bound.**
+  * O'Bryant, n = ⌈log2 4⌉ = 2, constant C unknown and set to 1: D = 10.42, 34.28, 110.97,
+    354.72.
+  * The inherited bound r_4 ≥ r_3 ≥ EHPS gives 10.65, 33.69, 106.53, 336.87.
+  * The explicit product construction (§3) uses the exact 4-AP-free witness of size 48 in
+    [0, 106], found by our solver at N = 107, as digits in base 213. Its exponent is 0.7221
+    and its deficits are **7.54** at 10^10, then 63.8, 641.8 and 6402.9.
+  * So the best lower bound at 10^10 is a tensor power of a computer-found set. **From
+    10^100 on, the best known lower bound for 4-APs is the 3-AP construction.**
 * **Upper bounds.**
   * Green–Tao 2017, N/(lnN)^c: D = c·lnlnN, i.e. 3.14c, 5.44c, 7.74c, 10.04c.
   * OpenAI manuscript (2026, claimed for all k ≥ 3, not independently verified), with c = 1:
     D = (lnN)^ε = 1.03–1.11 for ε = 0.01 and 1.37–2.73 for ε = 0.1.
-* **Gap** at 10^10000: at least 326.8 nats.
+* **Gap** with constants set to 1: 4.40 nats at 10^10, then 28.25, 98.79 and 326.83 at
+  10^10000. From 10^100 on these are the same numbers as for k = 3, because
+  Green–Tao (c=1) and Bloom–Sisask 2020 (c'→0) share the lnlnN shape.
 
 ### k = 5
 
-* **Lower bound.** O'Bryant, n = 3, with C = 1: D = 12.79, 27.84, 60.70, 131.96. The
-  inherited EHPS bound gives 10.65, 33.69, 106.53, 336.87.
-  * **Below about 10^39, the best lower bound for r_5 is the 3-AP construction.** Comparing
-    leading terms 6·ln2·(log2 N)^{1/3} against EHPS's C·ln2·√(log2 N), the crossover is at
-    log2 N = 129.8, i.e. N ≈ 10^{39.07}.
+* **Lower bound.**
+  * O'Bryant, n = 3, with C = 1: D = 12.79, 27.84, 60.70, 131.96.
+  * The inherited EHPS bound gives 10.65, 33.69, 106.53, 336.87.
+  * The explicit base-5 set (digits {0,1,2,3}, prime-k construction, exact count) gives
+    **3.02** at 10^10, then 31.85, 319.1 and 3192.3.
+  * Comparing the two *formulas*: 6·ln2·(log2 N)^{1/3} for O'Bryant against EHPS's
+    C·ln2·√(log2 N), the inherited 3-AP bound is better below log2 N = 129.8, i.e.
+    N ≈ 10^{39.07}. In absolute terms, both lose to the elementary base-5 set at 10^10.
+    At 10^100 the base-5 set (31.85) still beats EHPS but not O'Bryant with C = 1 (27.84),
+    and O'Bryant's C is unspecified.
 * **Upper bounds.**
   * Gowers 2001 has the explicit constant c_5 = 2^{−2^{14}} ≈ 10^{−4932.08}. That gives
     D ≈ 10^{−4932} even at N = 10^10000: numerically r_5 ≤ N(1 − 10^{−4932}).
   * Leng–Sah–Sawhney 2024, N·exp(−(lnlnN)^{c_5}): D = 1.01–1.02 (c_5 = .01), 1.12–1.26
     (c_5 = .1), 3.14–10.04 (c_5 = 1).
-* **Gap** at 10^10000: at least 121.9 nats (O'Bryant with C = 1 minus LSS with exponent 1).
+* **Gap**, with LSS exponent 1 as the strongest upper bound: 22.40 nats at 10^100, 52.96 at
+  10^1000 and 121.91 (10^{52.9}) at 10^10000.
+* **At 10^10 the gap is negative (−0.11 nats).** The explicit base-5 set has deficit 3.02,
+  while "LSS with exponent 1 and constant 1" would demand at least 3.14. So the placeholder
+  constants are *refuted* by an elementary construction. Any true LSS constant pair must
+  make the bound weaker than that at N = 10^10. With implied constant 1 this means
+  c_5 < 0.968.
 
 ---
 
@@ -418,18 +470,20 @@ for example r_5 = 64 on N = 94–104.
 
 ### 5.6 Number of maximum 3-AP-free sets and reflection orbits
 
-* Every maximum set was enumerated for N = 1–100, plus the extension run listed in
-  k3_maxsets.csv. The counts match **A262347** wherever both exist.
-* The set is **unique** (one self-symmetric set) at N = 1, 2, 5, 14, 30, 41, 74, 84, 100…
-  and further values (see the CSV).
-* All maximum sets are related by reflection (exactly one orbit) at the N listed under
-  `unique_up_to_reflection_(norbits==1)` in structure_checks.json, for example 4, 9, 20, 24,
-  26.
-* Elsewhere the counts explode: 7,726 sets at N = 50 and 2,879 at N = 91. In the OEIS data,
-  177,355 sets occur at N = 136, at the end of the 122–136 plateau.
-* Plateau ends carry many maximum sets, and plateau starts carry very few.
+Every maximum set was enumerated for N = 1–108: runs 1–100 and 101–108, with N = 109
+stopped by the cap. All 108 counts equal **A262347** (OEIS b-file to N = 140); no mismatch.
 
-(See §5.6 addendum at the end for the exact lists produced by the final run.)
+* The set is **unique** (hence self-symmetric) at N = 1, 2, 5, 14, 30, 41, 74, 84 and 104.
+  OEIS adds 114 and 122 beyond our range. At N = 14 and 41 the unique set is the Szekeres
+  set. At N = 30, 74, 84 and 104 it is not; for example, at N = 84 it is
+  {1,3,4,8,9,16,18,21,22,25,30,37,48,55,60,63,64,67,69,76,77,81,82,84}.
+* All maximum sets form **a single reflection orbit** at N = 1, 2, 4, 5, 14, 20, 24, 26, 30,
+  32, 36, 41, 54, 58, 63, 74, 75, 84, 100, 104 and 105. At every other N ≤ 108 there are
+  several genuinely different extremal sets.
+* The counts explode elsewhere: 7,726 sets in 3,903 orbits at N = 50, and 2,879 at N = 91.
+  OEIS gives 177,355 at N = 136, the end of the 122–136 plateau.
+* Plateau ends carry many maximum sets and plateau starts carry very few. A plateau end is
+  where the extremal size has the most room.
 
 ---
 
@@ -441,8 +495,8 @@ for example r_5 = 64 on N = 94–104.
   exponent 0.631. That is consistent with base-3 being near-optimal in windows around
   (3^n+1)/2.
 * L/√lnN is creeping upward (0.46 → 0.69), still far below the EHPS ceiling of 2.22.
-* At these scales, maximum sets are rigid, often unique, and highly structured. Many are
-  built from Szekeres-type blocks.
+* At these scales, maximum sets are rigid and often unique. Some are Szekeres sets
+  (N = 14, 41, 122); others are not (N = 30, 74, 84, 104).
 
 **Cannot show:**
 
@@ -469,8 +523,10 @@ for example r_5 = 64 on N = 94–104.
   a bug that wrongly prunes could produce a matching-but-wrong pattern. Agreement with an
   independent prior computation (OEIS) is strong evidence, but not a proof. The bounds use
   only self-computed r values, so an early error would propagate. None was seen.
-* **The counting mode has no independent cross-check** apart from A262347, and it relies on
-  the same pruning code.
+* **The counting mode has only one external cross-check.** It agrees with A262347 for all
+  108 N computed, but it relies on the same pruning code as the decision mode. Orbit counts
+  have no external reference at all; OEIS does not list them. Counts for 109 ≤ N ≤ 140 were
+  not recomputed.
 * **Timing is noisy.** Other agents shared the machine, and the k=4 and k=5 runs shared it
   with each other. The node counts are the reliable cost measure.
 * **The "growth factor" is a regression over UNSAT rows in the top half of each range**, and
@@ -492,7 +548,7 @@ for example r_5 = 64 on N = 94–104.
   * From memory, not re-checked today: Kelley–Meka, Bloom–Sisask, Green–Tao, Leng–Sah–Sawhney
     and Gowers.
 * **Fitting choices.** Least squares on L treats each N equally, but plateaus make
-  neighbouring points highly dependent, so the effective sample size is closer to the 39
+  neighbouring points highly dependent, so the effective sample size is closer to the 38
   jump points. Weighted or plateau-collapsed fits are only partly explored (the jump-point
   fits).
 * **The "(lnN)^{1/6} hypothetical" row in Task 4 is a shape, not a theorem.** A Zenodo claim
@@ -501,12 +557,21 @@ for example r_5 = 64 on N = 94–104.
 ## Weird, opposite and distorted angles
 
 * **Opposite crossover.** The asymptotically *superior* lower-bound construction (Behrend)
-  is numerically inferior for every N below 1.7·10^14. The asymptotically *superior* upper
+  is numerically inferior at every sampled N below 1.7·10^14. The asymptotically *superior* upper
   bounds (Kelley–Meka, Bloom–Sisask, Raghavan) are numerically weaker than a 2020-style
   (lnN)^{−1−c} bound until log10 log10 N ≈ 13–35. In both directions the "best" theorem is
   the worst number on any physical scale.
-* **Borrowed bounds win.** For k = 4 beyond about 10^100, and for k = 5 below about 10^39,
-  the best lower bound for longer progressions comes from the 3-AP construction.
+* **Borrowed bounds win.** Among the formulas, for k = 4 beyond about 10^100 and for k = 5
+  below about 10^39, the best lower bound for longer progressions comes from the 3-AP
+  construction. In absolute terms, at N = 10^10 all formulas lose to classical digit sets.
+* **Computer-found sets as building blocks.** For k = 4 at N = 10^10, the best explicit
+  lower bound found here is a tensor power, in base 213, of the 48-element witness the
+  exact solver produced for N = 107. Exact small-N data feed back into large-N bounds,
+  though only with a fixed exponent (0.722 < 1).
+* **Placeholder constants are falsifiable.** With every unknown constant set to 1, the
+  Leng–Sah–Sawhney bound for k = 5 at N = 10^10 contradicts an explicit construction
+  (gap −0.11 nats). Tables that "plug in c = 1" can thus be internally inconsistent, so
+  every table of this kind, including this one, is illustrative only.
 * **Not a point.** The Behrend/base-3 crossover is an interleaved band about a factor 6 wide.
   "Where does Behrend first win" depends on the base convention (2m versus 2m−1) by a factor
   of about 10.
@@ -523,8 +588,9 @@ for example r_5 = 64 on N = 94–104.
 * **Uniqueness islands.** At N = 14, 41 and 122 (Szekeres) the extremal set is unique and
   self-symmetric. At N = 30, 74, 84 and 104 it is unique and *not* a Szekeres set.
   Uniqueness is not a signature of the digit construction.
-* **Density can go up.** r_5(94)/94 = 0.681 > r_5(50)/50 = 0.660. "Density decreases with N"
-  is false for exact maxima at every k checked.
+* **Density can go up.** r(N)/N is a sawtooth, and even the density at plateau starts is
+  non-monotone, e.g. r_5(94)/94 = 0.681 > r_5(50)/50 = 0.660 and r_3(169)/169 > r_3(165)/165.
+  "Density decreases with N" is false at every k checked, even along plateau starts.
 
 ## Leads not followed
 

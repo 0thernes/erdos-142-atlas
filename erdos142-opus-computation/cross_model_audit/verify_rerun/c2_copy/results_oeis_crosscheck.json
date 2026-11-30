@@ -1,0 +1,11 @@
+{
+ "r_values_checked": 100,
+ "r_mismatches": [],
+ "A262347_codex_checked": 20,
+ "A262347_codex_mismatches": [],
+ "A262347_mine_checked": 20,
+ "A262347_mine_mismatches": [],
+ "graph_counts_checked": 24,
+ "graph_count_mismatches": [],
+ "k5_counts_source": "own enumeration (no OEIS entry found by search)"
+}

@@ -66,3 +66,31 @@ Status:  PASS
 - Kıral 2026 is unverified.
 - The Lean patch is proposed, not accepted upstream.
 - The 44-set at N=212 is not excluded.
+
+8. Bounded-difference extension (later on 2026-11-29)
+-----------------------------------------------------
+Command: cd erdos142-codex-computation && python -B finite_range.py case --k 3 --cutoff {14,15,16}
+Output:
+  D=14: density 6/19, period 19, vertices 425859, edges 613446, first new step 19
+  D=15: density 6/19, period 19, vertices 880288, edges 1258349, first new step 19
+  D=16: density 6/19, period 19, vertices 1794256, edges 2545965, first new step 19
+Status: PASS — three new exact values; the 6/19 plateau extends to D=16.
+
+9. Entropy count with double cross-check
+----------------------------------------
+Command: python lab/entropy_count.py --max-n 32
+Output:
+  I_3(N) exact for N=1..32 (e.g. I_3(24)=96847, I_3(28)=425859, I_3(30)=880288, I_3(32)=1794256)
+  checks: neon4_match = True (N<=24 vs Neon4 partition table)
+          state_identity_match = True (I_3(2D) = automaton states, D=1..16)
+  log2 I_3 / r_3 over N=20..32 in [1.60, 1.78]; no trend to 1 yet.
+Status: PASS
+
+10. State-space identity
+------------------------
+|states(beta_3(D))| = I_3(2D) for D=1..16, two independent implementations.
+Consequence: D-flow cost is governed by the counting function; the D-flow decay
+is locked to the N-flow up to an additive constant log(k/(k-1)).
+Slow-variation ratios beta(2D)/beta(D), D=1..8: 1, 2/3, 8/9, 1, 9/11, 42/59, 27/38, 27/38.
+Status: RECORDED (ATLAS s3.5, CROSS_MODEL R5)
+

@@ -142,6 +142,19 @@ The upper-bound half is the classical *potential* (dual feasible function) certi
 | 15 | **6/19 (NEW)** | - | - |
 | 16 | **6/19 (NEW)** | - | - |
 
+**Explicit witnesses for the new values.** Each density below is attained by an explicit periodic word whose density equals the certified rational, and each word was re-checked by brute force on a long finite segment by an independent checker:
+
+| Quantity | Exact value | Explicit periodic witness | Period | Constraint-graph states |
+|---|---|---|---|---|
+| `alpha_{3,14}` | 6/19 | `0000000101001100101` | 19 | 425 859 |
+| `alpha_{3,15}` | 6/19 | `0000000101001100101` | 19 | 880 288 |
+| `alpha_{3,16}` | 6/19 | `0000000101001100101` | 19 | 1 794 256 |
+| `alpha_{4,7}` | 6/11 | `00010110111` | 11 | 386 543 |
+| `alpha_{4,8}` | 6/11 | `00010110111` | 11 | 2 021 678 |
+| `alpha_{5,6}` | 11/17 | `0001011101101110100011110111101111` | 34 | 7 316 300 |
+
+For comparison, the `D = 12` optimum requires a witness of period **177** with 56 ones - which is precisely the point made in Proposition 5.
+
 **Plateau structure.** `alpha_{3,D}` is exactly constant on `D in [4,8]` (value `4/9`) and exactly constant on `D in [13,16]` (value `6/19`). The function is non-increasing in `D` by construction, since forbidding more differences can only lower the optimum. The plateaus are therefore genuine: at those `D` the extra differences are *provably* redundant, not merely apparently so.
 
 **The 4/(D+1) coincidence.** For `D = 8, 9, 10, 11` the value is exactly `4/(D+1)`. This is not a law: it holds because the optimal period happens to be `D+1` with cap `4` at those four values. It breaks at `D = 12`, where `4/13 < 56/177`. Recording the coincidence is useful precisely because it shows how a two-parameter pattern can look like a one-parameter law until the period needed to realise the optimum jumps.
@@ -260,7 +273,7 @@ Jenssen, Perkins, Potukuchi and Simkin (*The replica symmetric solution for hype
 
 ### 5.4 The construction side
 
-`[registry-indexed]` and `[inherited-unverified]`. Behrend (1946) gives `r_3(N) >= N exp(-C sqrt(log N))`; Rankin (1961) generalises to `k` with a Rankin-type exponent; O'Bryant (2008) gives a quantitative form with explicit constants; Elsholtz, Hunter, Proske and Sauermann (2024) improve the leading constant in Behrend's construction. On the upper-bound side: Kelley-Meka and Bloom-Sisask give three-term bounds of the shape `N exp(-c (log N)^{1/9})`, Green-Tao give `r_4(N) << N / (log N)^c`, and Leng-Sah-Sawhney (2024) give `r_k(N) << exp(-(log log N)^{c_k})` for all fixed `k`. The dossier in this workspace additionally records a 2026 manuscript by Raghavan and a Zenodo manuscript by Berke Can Kiral, the latter identifying its own argument and review as AI-generated; **neither was independently verified here**, and no status claim is made about either.
+`[registry-indexed]` and `[inherited-unverified]`. Behrend (1946) gives `r_3(N) >= N exp(-C sqrt(log N))`; Rankin (1961) generalises to `k` with a Rankin-type exponent; O'Bryant (2008) gives a quantitative form with explicit constants; Elsholtz, Hunter, Proske and Sauermann (2024) improve the leading constant in Behrend's construction. On the upper-bound side: Kelley-Meka and Bloom-Sisask give three-term bounds of the shape `N exp(-c (log N)^{1/9})`, Green-Tao give `r_4(N) << N / (log N)^c`, and Leng-Sah-Sawhney (2024) give `r_k(N) << N exp(-(log log N)^{c_k})` for every fixed `k >= 5` (the qualifier `k >= 5` is in the paper's abstract and is stated here because it is easy to drop when the bound is quoted second-hand). The dossier in this workspace additionally records a 2026 manuscript by Raghavan and a Zenodo manuscript by Berke Can Kiral, the latter identifying its own argument and review as AI-generated; **neither was independently verified here**, and no status claim is made about either.
 
 ### 5.5 The shape questions that a local function could in principle attack
 
@@ -333,8 +346,8 @@ python research/runs/NT-006_erdos142_local_density/mcode_verify.py --all
 9. Z. Kelley and R. Meka, *Strong bounds for 3-progressions*, arXiv:2302.05537.
 10. T. Bloom and O. Sisask, *An improvement to the Kelley-Meka bounds on three-term arithmetic progressions*, arXiv:2309.02353.
 11. B. Green and T. Tao, *New bounds for Szemeredi's theorem, I: Progressions of length 4 in finite field geometries*, Proc. London Math. Soc. (2017).
-12. J. Leng, A. Sah and M. Sawhney, *Quasipolynomial bounds on the inverse theorem for the Gowers U^{s+1}[N]-norm*, arXiv:2402.17995.
-13. K. Elsholtz, Z. Hunter, D. Proske and M. Sauermann, arXiv:2406.12290.
+12. J. Leng, A. Sah and M. Sawhney, *Improved Bounds for Szemeredi's Theorem*, arXiv:2402.17995 (2024).
+13. K. Elsholtz, Z. Hunter, D. Proske and M. Sauermann, *Improving Behrend's construction: Sets without arithmetic progressions in integers and over finite fields*, arXiv:2406.12290 (2024).
 14. P. Erdos, *Some old and new problems in various branches of mathematics*, 1980.
 15. P. Erdos, *Problems and results in additive number theory*, 1981.
 16. E. Szemeredi, *On sets of integers containing no k elements in arithmetic progression*, 1975.
@@ -380,7 +393,8 @@ Classified strictly into the repository's ten classes: `bug`, `error`, `issue`, 
 
 - **F1.** *Definitional conflict with O'Bryant's notation* (`[registry-indexed]`). Same phrase, different mathematical object; coincides only at `D = 1`. See Section 5.1.
 - **F2.** *Manuscript versus formalization* (`[inherited-unverified]`). The companion dossier records that the OpenAI quasipolynomial manuscript's Theorem 1.1 claims a bound of the shape `C_k exp(-c_k (log N)^{eps_k})`, while the selected Lean theorem in that project defines a weaker quantitative target of the shape `C_k exp(-c_k (log log N)^{1+eta_k})`; the formalised statement does not match the manuscript's headline inequality. This is an instance of the general failure mode of reading a formalization as a proof of a manuscript's main theorem, and it is exactly why this paper's Theorem 2 insists that the *certificate* and the *claim* are checked against each other rather than against a human reading.
-- **F3.** *Identifier collision* (`[inherited-unverified]`). The dossier records that the digits 2611.03316 identify a graphene paper on arXiv and an unrelated manuscript on the aiXiv index. Identifier hygiene is a prerequisite for the registry claims in this repository to mean anything.
+- **F3.** *Mis-titled and over-generalised inherited citations* (`[program-audited]`). The concurrent dossier in this workspace cites arXiv:2402.17995 under the title *Quasipolynomial bounds on the inverse theorem for the Gowers U^{s+1}[N]-norm*. The arXiv record for that identifier is **Improved Bounds for Szemeredi's Theorem** by Leng, Sah and Sawhney; the quasipolynomial inverse-theorem work is a different paper. The underlying *bound* is real and correctly transcribed - the abstract states `r_k(N) \ll N exp(-(log log N)^{c_k})` - but the dossier states it for *all* fixed `k`, whereas the theorem is for `k >= 5`. Every arXiv identifier cited in Section 8 of this paper was re-fetched and its title, authors and date checked against the arXiv record.
+- **F4.** *Identifier collision* (`[inherited-unverified]`). The dossier records that the digits 2611.03316 identify a graphene paper on arXiv and an unrelated manuscript on the aiXiv index. Identifier hygiene is a prerequisite for the registry claims in this repository to mean anything.
 
 ### 9.8 gap
 

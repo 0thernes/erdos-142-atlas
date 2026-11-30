@@ -3,7 +3,8 @@
  * by bitset branch-and-bound.  Part of the Erdos #142 computational dossier.
  *
  * Build (WinLibs mingw64 gcc 16.1):
- *   gcc -O3 -march=native -fopenmp -o rk_exact.exe rk_exact.c
+ *   gcc -O3 -march=native -fopenmp -Wa,-muse-unaligned-vector-move -o rk_exact.exe rk_exact.c
+ *   (the -Wa flag avoids a MinGW AVX stack-alignment segfault at -O3 -march=native)
  *
  * Modes
  *   rk_exact dec   k nmax per_n_limit_s total_limit_s [threads]

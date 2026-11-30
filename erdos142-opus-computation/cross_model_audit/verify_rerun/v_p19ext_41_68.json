@@ -1,0 +1,198 @@
+{
+ "41": {
+  "need": 13,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 0.9
+ },
+ "42": {
+  "need": 13,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 0.9
+ },
+ "43": {
+  "need": 13,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 1.2
+ },
+ "44": {
+  "need": 14,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 1.1
+ },
+ "45": {
+  "need": 14,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 1.6
+ },
+ "46": {
+  "need": 14,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 2.1
+ },
+ "47": {
+  "need": 14,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 2.7
+ },
+ "48": {
+  "need": 15,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 2.0
+ },
+ "49": {
+  "need": 15,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 3.0
+ },
+ "50": {
+  "need": 15,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 5.8
+ },
+ "51": {
+  "need": 16,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 3.6
+ },
+ "52": {
+  "need": 16,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 4.4
+ },
+ "53": {
+  "need": 16,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 5.4
+ },
+ "54": {
+  "need": 17,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 8.0
+ },
+ "55": {
+  "need": 17,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 6.6
+ },
+ "56": {
+  "need": 17,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 10.8
+ },
+ "57": {
+  "need": 17,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 15.3
+ },
+ "58": {
+  "need": 18,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 11.6
+ },
+ "59": {
+  "need": 18,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 16.8
+ },
+ "60": {
+  "need": 18,
+  "status": 1,
+  "verdict": "undecided (time limit)",
+  "word": "",
+  "sec": 20.0
+ },
+ "61": {
+  "need": 19,
+  "status": 1,
+  "verdict": "undecided (time limit)",
+  "word": "",
+  "sec": 20.0
+ },
+ "62": {
+  "need": 19,
+  "status": 1,
+  "verdict": "undecided (time limit)",
+  "word": "",
+  "sec": 20.0
+ },
+ "63": {
+  "need": 19,
+  "status": 1,
+  "verdict": "undecided (time limit)",
+  "word": "",
+  "sec": 20.0
+ },
+ "64": {
+  "need": 19,
+  "status": 1,
+  "verdict": "undecided (time limit)",
+  "word": "",
+  "sec": 20.0
+ },
+ "65": {
+  "need": 20,
+  "status": 1,
+  "verdict": "undecided (time limit)",
+  "word": "",
+  "sec": 20.0
+ },
+ "66": {
+  "need": 20,
+  "status": 1,
+  "verdict": "undecided (time limit)",
+  "word": "",
+  "sec": 20.0
+ },
+ "67": {
+  "need": 20,
+  "status": 1,
+  "verdict": "undecided (time limit)",
+  "word": "",
+  "sec": 20.0
+ },
+ "68": {
+  "need": 21,
+  "status": 1,
+  "verdict": "undecided (time limit)",
+  "word": "",
+  "sec": 20.0
+ }
+}

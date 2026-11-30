@@ -65,6 +65,41 @@ class AtlasOutputs(unittest.TestCase):
         self.assertEqual(beta[11], "1/3")
         self.assertEqual(beta[12], "56/177")
         self.assertEqual(beta[13], "6/19")
+        for d in (14, 15, 16):
+            self.assertEqual(beta[d], "6/19", f"D={d}")
+
+    def test_beta3_new_certificates(self) -> None:
+        beta = {row["D"]: row for row in self.data["beta3"] if "beta" in row}
+        self.assertEqual(beta[14]["vertices"], 425859)
+        self.assertEqual(beta[15]["vertices"], 880288)
+        self.assertEqual(beta[16]["vertices"], 1794256)
+        for d in (14, 15, 16):
+            self.assertEqual(beta[d]["first_progression_step"], 19)
+
+    def test_slow_variation_ratios(self) -> None:
+        sv = {row["D"]: row for row in self.data["slow_variation"]}
+        self.assertEqual(sv[2]["ratio"], "2/3")
+        self.assertEqual(sv[7]["ratio"], "27/38")
+        self.assertEqual(sv[8]["ratio"], "27/38")
+
+    def test_state_identity_all_match(self) -> None:
+        rows = self.data["state_identity"]
+        matched = [r for r in rows if r.get("I3_DFS") is not None]
+        self.assertGreaterEqual(len(matched), 13)
+        for r in matched:
+            self.assertTrue(r["match"], f"D={r['D']} states={r['automaton_states']} dfs={r['I3_DFS']}")
+
+    def test_entropy_cross_checks(self) -> None:
+        path = OUT / "entropy.json"
+        if not path.exists():
+            self.skipTest("entropy.json missing; run lab/entropy_count.py")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.assertTrue(data["checks"]["neon4_match"])
+        self.assertTrue(data["checks"]["state_identity_match"])
+        by_n = {row["n"]: row["I3"] for row in data["rows"]}
+        self.assertEqual(by_n[28], 425859)
+        self.assertEqual(by_n[30], 880288)
+        self.assertEqual(by_n[32], 1794256)
 
     def test_beta3_periods(self) -> None:
         beta = {row["D"]: row for row in self.data["beta3"] if "beta" in row}

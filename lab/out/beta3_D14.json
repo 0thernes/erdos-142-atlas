@@ -1,0 +1,14 @@
+{
+  "k": 3,
+  "cutoff": 14,
+  "vertices": 425859,
+  "edges": 613446,
+  "density": "6/19",
+  "periodic_word": "0000000101001100101",
+  "first_progression": {
+    "start_mod_period": 7,
+    "positive_step": 19
+  },
+  "potential_iterations": 79,
+  "prefix_excess_numerator": 68
+}

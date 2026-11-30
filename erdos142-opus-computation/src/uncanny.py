@@ -84,9 +84,72 @@ def behrend_clt_deficit(lnN):
     return best
 
 
+def count_digit_set(N, B, allowed):
+    """exact #{0 <= x <= N-1 : every base-B digit of x lies in `allowed`} (Python ints)."""
+    allowed = sorted(set(allowed))
+    if N <= 0:
+        return 0
+    M = N - 1
+    D = []
+    while M:
+        D.append(M % B)
+        M //= B
+    D = D[::-1] or [0]
+    a = len(allowed)
+    total, L = 0, len(D)
+    for i, di in enumerate(D):
+        rem = L - 1 - i
+        total += sum(1 for c in allowed if c < di) * a ** rem
+        if di not in allowed:
+            return total
+    return total + 1
+
+
+def read_b(path):
+    vals = {}
+    with open(path) as fh:
+        for line in fh:
+            if line.strip():
+                x, y = line.split()
+                vals[int(x)] = int(y)
+    return vals
+
+
+def product_exponent_set(k):
+    """best (M+1, r_k(M+1)) for the product construction (digit set in base 2M+1) from OEIS data."""
+    fn = {3: "b003002.txt", 4: "b003003.txt", 5: "b003004.txt"}[k]
+    b = read_b(os.path.join(ROOT, "data", "oeis", fn))
+    best = max(((mp.log(v) / mp.log(2 * n - 1), n, v) for n, v in b.items() if n >= 2), key=lambda t: t[0])
+    return best
+
+
+def explicit_digit_deficit(k, e10):
+    """deficit of the best simple explicit digit construction at N = 10^e10 (exact integer count)."""
+    N = 10 ** e10
+    lnN = e10 * mp.log(10)
+    if k == 3:
+        c = count_digit_set(N, 3, (0, 1))
+        return lnN - mp.log(c), "base-3 digits {0,1} (exact count)"
+    if k == 5:
+        c = count_digit_set(N, 5, (0, 1, 2, 3))
+        return lnN - mp.log(c), "base-5 digits {0,1,2,3} (prime-k construction, exact count)"
+    # k = 4: product construction with an extremal 4-AP-free digit set D of [0,M], base B=2M+1;
+    # every x with d full digits is <= (B^d-1)/2, so size >= |D|^d with d = floor(log_B(2N-1)).
+    e, n1, v = product_exponent_set(4)
+    B = 2 * (n1 - 1) + 1
+    d = 0
+    while (B ** (d + 1) - 1) // 2 <= N - 1:
+        d += 1
+    return lnN - d * mp.log(v), "product construction, D extremal in [0,%d] (|D|=%d, base %d, exponent %s)" % (n1 - 1, v, B, mp.nstr(e, 6))
+
+
 def lower_bounds(k, lnN):
     log2N = lnN / LN2
     out = {}
+    e10 = int(mp.nint(lnN / mp.log(10)))
+    dd, label = explicit_digit_deficit(k, e10)
+    out["explicit_digit_construction"] = dd
+    out["_explicit_label"] = label
     if k == 3:
         out["Behrend_form_2sqrt(2ln2)"] = 2 * mp.sqrt(2 * LN2) * mp.sqrt(lnN)
         out["OBryant_Elkin_explicit"] = 2 * mp.sqrt(2 * LN2 * lnN) - mp.log(OB3) - mp.log(2 * log2N) / 4
@@ -140,12 +203,23 @@ def main():
         for lab, e in Ns.items():
             lnN = e * mp.log(10)
             lo = lower_bounds(k, lnN)
+            explicit_label = lo.pop("_explicit_label")
+            if k == 3 and e <= 18:
+                # exact Behrend DP value from constructions_large.csv (log10N grid point)
+                import csv
+                cpath = os.path.join(RES, "constructions_large.csv")
+                if os.path.exists(cpath):
+                    with open(cpath) as fh:
+                        for crow in csv.DictReader(fh):
+                            if float(crow["log10N"]) == float(e):
+                                lo["Behrend_construction_exact_DP"] = mp.mpf(crow["ln_N_over_behrend"])
             up = upper_bounds(k, lnN)
             best_lo_name = min(lo, key=lambda kk: lo[kk])
             # strongest upper bound for each constant scenario
             row = {"lnN": mp.nstr(lnN, 12),
                    "lower_bound_deficits": {kk: mp.nstr(v, 10) for kk, v in lo.items()},
                    "upper_bound_deficits": {kk: mp.nstr(v, 10) for kk, v in up.items()},
+                   "explicit_digit_construction_is": explicit_label,
                    "best_lower": best_lo_name}
             gaps = {}
             for kk, v in up.items():
@@ -153,6 +227,16 @@ def main():
                 gaps[kk] = {"gap_nats": mp.nstr(g, 10), "gap_decimal_digits": mp.nstr(g / mp.log(10), 8),
                             "upper_over_lower_ratio_log10": mp.nstr(g / mp.log(10), 8)}
             row["gap_best_lower_minus_each_upper"] = gaps
+            # headline: strongest non-claimed upper bound with every unknown constant set to 1
+            cand = {kk: v for kk, v in up.items()
+                    if "OpenAI" not in kk and "hypothetical" not in kk
+                    and ("c=" not in kk or "c=1.0" in kk or "Gowers" in kk)
+                    and ("exponent=" not in kk or "exponent=1.0" in kk)}
+            bu = max(cand, key=lambda kk: cand[kk])
+            g = lo[best_lo_name] - cand[bu]
+            row["headline_gap"] = {"best_lower": best_lo_name, "best_lower_deficit": mp.nstr(lo[best_lo_name], 10),
+                                   "best_upper_constants_1": bu, "best_upper_deficit": mp.nstr(cand[bu], 10),
+                                   "gap_nats": mp.nstr(g, 8), "gap_log10_factor": mp.nstr(g / mp.log(10), 8)}
             table[str(k)][lab] = row
     # crossovers
     cross = {}

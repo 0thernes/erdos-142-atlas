@@ -1,0 +1,65 @@
+{
+ "60": {
+  "need": 18,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 28.0
+ },
+ "61": {
+  "need": 19,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 26.1
+ },
+ "62": {
+  "need": 19,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 29.0
+ },
+ "63": {
+  "need": 19,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 44.7
+ },
+ "64": {
+  "need": 19,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 67.4
+ },
+ "65": {
+  "need": 20,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 62.2
+ },
+ "66": {
+  "need": 20,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 72.6
+ },
+ "67": {
+  "need": 20,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 95.5
+ },
+ "68": {
+  "need": 21,
+  "status": 2,
+  "verdict": "proved: no word beats 8/27",
+  "word": "",
+  "sec": 67.8
+ }
+}

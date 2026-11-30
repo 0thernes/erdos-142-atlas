@@ -1,0 +1,1 @@
+verify 20.4820229 s; critical_orbit 9.1687704 s; cores 0.8668245 s

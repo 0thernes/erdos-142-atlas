@@ -41,3 +41,8 @@ B039,Hales-Jewett density,solved (qualitative),Polymath 2016,theorem,exact open,
 B040,Kakeya finite field,solved,Dvir 2009,theorem,real case open,verified,JAMS 2009
 B041,Ruzsa translation-invariant,generic power-law,Ruzsa,conjecture,AP equation degenerate,reported,Ruzsa 1993
 B042,order of magnitude,unknown for any k,open,open,fine log-power open,verified,erdosproblems.com/142
+B043,"k=3,D=14..16",beta_3(14)=beta_3(15)=beta_3(16)=6/19,canonical lab 2026-11-29,bounded-difference,new exact certificates; 6/19 plateau D=13..16,computer-assisted,lab/out/beta3_D14..16.json
+B044,"k=3,D=19",no periodic word of period <= 68 beats 8/27; 8/27 at period 27,cross_model_audit + period19.py,bounded-difference,strengthens the D=19 lower bound,computer-assisted,results_period_check_D19.json
+B045,k=3,"I_3(N) exact to N=32; log2 I_3/r_3 in [1.60,1.78] at N=20..32",canonical lab + Neon4,entropy,counting bridge data,computer-assisted,lab/out/entropy.json
+B046,k=3,|states(beta_3(D))| = I_3(2D) for D=1..16,canonical lab (two implementations),identity,state-space identity,computer-assisted,lab/out/results.json state_identity
+B047,k=3,r_3 exact to N=152 (C solver); max-set counts = OEIS A262347 to N=108,opus track,exact,extends OEIS 211? no: 152 < 211; counts extend A262347,reported,erdos142-opus-computation/results

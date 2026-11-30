@@ -1,0 +1,2066 @@
+{
+  "mask_convention": "bit d-1 denotes positive step d",
+  "groups": [
+    {
+      "ambient": 8,
+      "size": 0,
+      "minimum": "1",
+      "minimizers": [
+        0
+      ]
+    },
+    {
+      "ambient": 8,
+      "size": 1,
+      "minimum": "2/3",
+      "minimizers": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ]
+    },
+    {
+      "ambient": 8,
+      "size": 2,
+      "minimum": "4/7",
+      "minimizers": [
+        5,
+        34
+      ]
+    },
+    {
+      "ambient": 8,
+      "size": 3,
+      "minimum": "1/2",
+      "minimizers": [
+        7,
+        42
+      ]
+    },
+    {
+      "ambient": 8,
+      "size": 4,
+      "minimum": "4/9",
+      "minimizers": [
+        15,
+        170
+      ]
+    },
+    {
+      "ambient": 8,
+      "size": 5,
+      "minimum": "4/9",
+      "minimizers": [
+        31,
+        47,
+        61,
+        79,
+        93,
+        94,
+        109,
+        110,
+        121,
+        143,
+        151,
+        171,
+        174,
+        182,
+        186,
+        199,
+        214,
+        227,
+        234
+      ]
+    },
+    {
+      "ambient": 8,
+      "size": 6,
+      "minimum": "4/9",
+      "minimizers": [
+        63,
+        95,
+        111,
+        123,
+        125,
+        126,
+        159,
+        175,
+        183,
+        187,
+        189,
+        190,
+        207,
+        215,
+        221,
+        222,
+        231,
+        235,
+        237,
+        238,
+        243,
+        246,
+        249,
+        250
+      ]
+    },
+    {
+      "ambient": 8,
+      "size": 7,
+      "minimum": "4/9",
+      "minimizers": [
+        127,
+        191,
+        223,
+        239,
+        247,
+        251,
+        253,
+        254
+      ]
+    },
+    {
+      "ambient": 8,
+      "size": 8,
+      "minimum": "4/9",
+      "minimizers": [
+        255
+      ]
+    },
+    {
+      "ambient": 9,
+      "size": 0,
+      "minimum": "1",
+      "minimizers": [
+        0
+      ]
+    },
+    {
+      "ambient": 9,
+      "size": 1,
+      "minimum": "2/3",
+      "minimizers": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256
+      ]
+    },
+    {
+      "ambient": 9,
+      "size": 2,
+      "minimum": "4/7",
+      "minimizers": [
+        5,
+        34,
+        260
+      ]
+    },
+    {
+      "ambient": 9,
+      "size": 3,
+      "minimum": "1/2",
+      "minimizers": [
+        7,
+        42,
+        292
+      ]
+    },
+    {
+      "ambient": 9,
+      "size": 4,
+      "minimum": "4/9",
+      "minimizers": [
+        15,
+        170
+      ]
+    },
+    {
+      "ambient": 9,
+      "size": 5,
+      "minimum": "16/37",
+      "minimizers": [
+        271
+      ]
+    },
+    {
+      "ambient": 9,
+      "size": 6,
+      "minimum": "8/19",
+      "minimizers": [
+        335,
+        349,
+        365,
+        377,
+        455,
+        498
+      ]
+    },
+    {
+      "ambient": 9,
+      "size": 7,
+      "minimum": "2/5",
+      "minimizers": [
+        471,
+        499,
+        502,
+        505
+      ]
+    },
+    {
+      "ambient": 9,
+      "size": 8,
+      "minimum": "2/5",
+      "minimizers": [
+        479,
+        495,
+        503,
+        507,
+        509,
+        510
+      ]
+    },
+    {
+      "ambient": 9,
+      "size": 9,
+      "minimum": "2/5",
+      "minimizers": [
+        511
+      ]
+    }
+  ],
+  "lower_witness_by_mask": [
+    "1",
+    "011",
+    "011",
+    "011",
+    "000111111",
+    "0101011",
+    "00111",
+    "0011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "0000111111",
+    "0101011",
+    "0001111",
+    "000011011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "00011111",
+    "01010101011",
+    "0001111",
+    "0011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "0001111",
+    "00010110001101000110101011",
+    "0001111",
+    "000011011",
+    "000111111",
+    "0101101011011",
+    "0011011",
+    "0011011",
+    "000111111",
+    "0101011",
+    "00110011100111",
+    "0011",
+    "01011",
+    "01011",
+    "00001111",
+    "00101101",
+    "0000111111",
+    "0101011",
+    "00001111",
+    "000011011",
+    "00110111011",
+    "0011011",
+    "0011011",
+    "0011011",
+    "000011111",
+    "01010101011",
+    "0011",
+    "0011",
+    "00000011111111",
+    "0001011001101000110101011",
+    "00001111",
+    "00000011011011011",
+    "000011111",
+    "000011011",
+    "00001111",
+    "000011011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "0011001110111",
+    "010101010101011",
+    "00111",
+    "0011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "0000111111",
+    "00011000110101011",
+    "00011100111",
+    "000011011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "00000111111",
+    "010101010101011",
+    "0011",
+    "0011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "00000111111",
+    "000011011",
+    "000001111",
+    "000011011",
+    "0011001110111",
+    "0101101011011",
+    "001100111",
+    "0011",
+    "0011001110111",
+    "0011",
+    "001100111",
+    "0011",
+    "0000111111",
+    "0010110101101",
+    "00101101",
+    "00101101",
+    "0000111111",
+    "000011011",
+    "000001111",
+    "000011011",
+    "0000000111111111",
+    "0011",
+    "0011",
+    "0011",
+    "00000111111",
+    "0011",
+    "0011",
+    "0011",
+    "00000111111",
+    "000011011",
+    "00000001111001111",
+    "000011011",
+    "00000111111",
+    "000011011",
+    "000001111",
+    "000011011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "01010101111",
+    "0101011",
+    "00111",
+    "00010110100011011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "0101011",
+    "0101011",
+    "00011100111",
+    "000011011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "0101010101111",
+    "01010101011",
+    "0000011100111",
+    "000011011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "00000111111",
+    "00010110001101000110101011",
+    "0000011100111",
+    "000011011",
+    "00000000111111111111",
+    "0011011",
+    "0011011",
+    "0011011",
+    "0101011",
+    "0101011",
+    "00110011100111",
+    "00010110100011011",
+    "0101011",
+    "0101011",
+    "000011011",
+    "000011011",
+    "0101011",
+    "0101011",
+    "000011011",
+    "000011011",
+    "0011011",
+    "0011011",
+    "0011011",
+    "0011011",
+    "00000111111",
+    "01010101011",
+    "000011011",
+    "000011011",
+    "00000011111111",
+    "0001011001101000110101011",
+    "000011011",
+    "000011011",
+    "00000111111",
+    "000011011",
+    "000011011",
+    "000011011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "00111",
+    "010101010101011",
+    "00111",
+    "000011011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "00000111111",
+    "00011000110101011",
+    "00011100111",
+    "000011011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "00000111111",
+    "010101010101011",
+    "000011011",
+    "000011011",
+    "011",
+    "011",
+    "011",
+    "011",
+    "00000111111",
+    "000011011",
+    "000011011",
+    "000011011",
+    "00000111111",
+    "000101010110011",
+    "00011001110011",
+    "000011011",
+    "00000111111",
+    "0001010110101",
+    "00011001110011",
+    "000011011",
+    "00000111111",
+    "00001011010110001101011010000110011",
+    "000011011",
+    "000011011",
+    "00000111111",
+    "000011011",
+    "000011011",
+    "000011011",
+    "00000111111",
+    "000101010110011",
+    "0001001111001",
+    "000011011",
+    "00000111111",
+    "0001010110101",
+    "000011011",
+    "000011011",
+    "00000111111",
+    "000011011",
+    "000011011",
+    "000011011",
+    "00000111111",
+    "000011011",
+    "000011011",
+    "000011011",
+    "000000000111111111111111111",
+    "01011011",
+    "00111001111",
+    "0011011011",
+    "0001111",
+    "0101010101010101011",
+    "0001111",
+    "0011",
+    "0000011111111",
+    "01011",
+    "0001111001111",
+    "00101101101",
+    "0001111",
+    "000110101011",
+    "0001111",
+    "0001011000101100010110100011010001101",
+    "00000111111111",
+    "0011011",
+    "0001111",
+    "0011011",
+    "0001111",
+    "01",
+    "0001111",
+    "0011",
+    "0000011111111",
+    "0000011011011",
+    "0001111",
+    "0000011011011",
+    "0001111",
+    "00000011010101100010110001101000110101011",
+    "0001111",
+    "0001011",
+    "01011",
+    "01011",
+    "0011011",
+    "0011011",
+    "0011",
+    "0011",
+    "0011",
+    "0011",
+    "01011",
+    "01011",
+    "00101101",
+    "00101101",
+    "000000111111",
+    "001010110101",
+    "0001010010100111",
+    "0001011",
+    "000000111111111",
+    "0011011",
+    "0011011",
+    "0011011",
+    "0011",
+    "0011",
+    "0011",
+    "0011",
+    "00000011111111",
+    "000101100010110011010001101",
+    "000000111001111",
+    "0001011",
+    "000000111111",
+    "0001011",
+    "0001011",
+    "0001011",
+    "01011011",
+    "01011011",
+    "0011100111001111",
+    "00101101101",
+    "0001110011100111",
+    "01",
+    "0001110011100111",
+    "0011",
+    "00101001111",
+    "00101101101",
+    "00101001111",
+    "00101101101",
+    "00011100111",
+    "00011000110101011",
+    "00011100111",
+    "0000101101000011011",
+    "0000000111111111",
+    "01",
+    "0011",
+    "0011",
+    "01",
+    "01",
+    "0011",
+    "0011",
+    "0000001111111",
+    "0000000101101101101101101",
+    "0000000111001111",
+    "00000101101101",
+    "000000111111",
+    "0000010101011010101",
+    "0001010001110010100010100111",
+    "000010110001101000011011",
+    "0000000111111111",
+    "0010110101101",
+    "0011",
+    "0011",
+    "0011",
+    "0011",
+    "0011",
+    "0011",
+    "0000001111111",
+    "0010110101101",
+    "00101101",
+    "00101101",
+    "000000111111",
+    "0000101101000011011",
+    "0001010010100111",
+    "0000101101000011011",
+    "0000000111111111",
+    "0011",
+    "0011",
+    "0011",
+    "0011",
+    "0011",
+    "0011",
+    "0011",
+    "0000001111111",
+    "0000000101101101101",
+    "0000000111001111",
+    "0000000101101101101",
+    "000000111111",
+    "000010110001101000011011",
+    "000010110001101000011011",
+    "000010110001101000011011",
+    "0000011111111",
+    "0011011011",
+    "0011011011",
+    "0011011011",
+    "00011100111",
+    "000110101011",
+    "00011100111",
+    "00010110100011011",
+    "0000011111111",
+    "000110101011",
+    "00011100111",
+    "0000011011011",
+    "00011100111",
+    "000110101011",
+    "00011100111",
+    "0001011",
+    "0000011111111",
+    "0011011",
+    "0011011",
+    "0011011",
+    "000000111111",
+    "00101010101010101",
+    "0000011100111",
+    "0001011",
+    "0000011111111",
+    "0000011011011",
+    "0000011001111",
+    "0000011011011",
+    "000000111111",
+    "0001011",
+    "0000011100111",
+    "0001011",
+    "0011011",
+    "0011011",
+    "0011011",
+    "0011011",
+    "000000111111",
+    "001010110101",
+    "00010110100011011",
+    "0001011",
+    "00000011111111",
+    "001010110101",
+    "00000011001111000100100011110011",
+    "0001011",
+    "000000111111",
+    "001010110101",
+    "0001011",
+    "0001011",
+    "0011011",
+    "0011011",
+    "0011011",
+    "0011011",
+    "000000111111",
+    "0001011",
+    "0001011",
+    "0001011",
+    "00000011111111",
+    "0001011",
+    "0001011",
+    "0001011",
+    "000000111111",
+    "0001011",
+    "0001011",
+    "0001011",
+    "00011100111",
+    "000101010110011",
+    "00011100111",
+    "0000110010110011",
+    "00011100111",
+    "00101010101010101",
+    "00011100111",
+    "0001100101001010011",
+    "00011100111",
+    "0000110010110011",
+    "00011100111",
+    "0000110010110011",
+    "00011100111",
+    "00011000110101011",
+    "00011100111",
+    "00010110001100011010001100011",
+    "0000001111111",
+    "000101010110011",
+    "00010100111100101",
+    "00000000011011011011011011",
+    "000000111111",
+    "00101010101010101",
+    "0001010001110010100010100111",
+    "0000011011",
+    "0000001111111",
+    "00000000011011011011011011",
+    "00010100111100101",
+    "00000000011011011011011011",
+    "000000111111",
+    "0000010101011010101",
+    "000001100111",
+    "0000011011",
+    "0000001111111",
+    "000101010110011",
+    "000100011001111",
+    "00001011011000100101100100010011010010001101101",
+    "000000111111",
+    "00101010100110011",
+    "000010011100111000100001010011000110011100101000110001010011100100001100111",
+    "0001100101001010011",
+    "0000001111111",
+    "00001000110001011010100001101010010101100001010110100011000100001011010110101101",
+    "000010001110011100010000101101101",
+    "000000110110100001011011",
+    "000000111111",
+    "00010010101100011010100100011",
+    "00010100101000111001010001100010100111",
+    "00011",
+    "0000001111111",
+    "000101010110011",
+    "0000000001111001111",
+    "0000011011",
+    "000000111111",
+    "00010011001010101001100100010101010011001010101",
+    "0000011011",
+    "0000011011",
+    "0000001111111",
+    "0000011011",
+    "0000000001111001111",
+    "0000011011",
+    "000000111111",
+    "0000011011",
+    "0000011011",
+    "0000011011"
+  ],
+  "upper_certificates": [
+    {
+      "basis_mask": 1,
+      "proof": {
+        "k": 3,
+        "cutoff": 1,
+        "vertices": 4,
+        "edges": 7,
+        "density": "2/3",
+        "periodic_word": "011",
+        "first_progression": {
+          "start_mod_period": 1,
+          "positive_step": 3
+        },
+        "potential_iterations": 2,
+        "prefix_excess_numerator": 2
+      }
+    },
+    {
+      "basis_mask": 5,
+      "proof": {
+        "k": 3,
+        "cutoff": 3,
+        "vertices": 44,
+        "edges": 73,
+        "density": "4/7",
+        "periodic_word": "0101011",
+        "first_progression": {
+          "start_mod_period": 1,
+          "positive_step": 2
+        },
+        "potential_iterations": 6,
+        "prefix_excess_numerator": 8
+      }
+    },
+    {
+      "basis_mask": 7,
+      "proof": {
+        "k": 3,
+        "cutoff": 3,
+        "vertices": 40,
+        "edges": 65,
+        "density": "1/2",
+        "periodic_word": "0011",
+        "first_progression": {
+          "start_mod_period": 2,
+          "positive_step": 4
+        },
+        "potential_iterations": 7,
+        "prefix_excess_numerator": 3
+      }
+    },
+    {
+      "basis_mask": 12,
+      "proof": {
+        "k": 3,
+        "cutoff": 4,
+        "vertices": 196,
+        "edges": 316,
+        "density": "3/5",
+        "periodic_word": "0000111111",
+        "first_progression": {
+          "start_mod_period": 4,
+          "positive_step": 1
+        },
+        "potential_iterations": 9,
+        "prefix_excess_numerator": 12
+      }
+    },
+    {
+      "basis_mask": 15,
+      "proof": {
+        "k": 3,
+        "cutoff": 4,
+        "vertices": 106,
+        "edges": 169,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 8,
+        "prefix_excess_numerator": 16
+      }
+    },
+    {
+      "basis_mask": 29,
+      "proof": {
+        "k": 3,
+        "cutoff": 5,
+        "vertices": 333,
+        "edges": 526,
+        "density": "6/13",
+        "periodic_word": "00010110001101000110101011",
+        "first_progression": {
+          "start_mod_period": 18,
+          "positive_step": 2
+        },
+        "potential_iterations": 25,
+        "prefix_excess_numerator": 24
+      }
+    },
+    {
+      "basis_mask": 57,
+      "proof": {
+        "k": 3,
+        "cutoff": 6,
+        "vertices": 1156,
+        "edges": 1816,
+        "density": "12/25",
+        "periodic_word": "0001011001101000110101011",
+        "first_progression": {
+          "start_mod_period": 17,
+          "positive_step": 2
+        },
+        "potential_iterations": 24,
+        "prefix_excess_numerator": 68
+      }
+    },
+    {
+      "basis_mask": 59,
+      "proof": {
+        "k": 3,
+        "cutoff": 6,
+        "vertices": 994,
+        "edges": 1553,
+        "density": "8/17",
+        "periodic_word": "00000011011011011",
+        "first_progression": {
+          "start_mod_period": 6,
+          "positive_step": 3
+        },
+        "potential_iterations": 16,
+        "prefix_excess_numerator": 48
+      }
+    },
+    {
+      "basis_mask": 61,
+      "proof": {
+        "k": 3,
+        "cutoff": 6,
+        "vertices": 841,
+        "edges": 1341,
+        "density": "4/9",
+        "periodic_word": "001010101",
+        "first_progression": {
+          "start_mod_period": 2,
+          "positive_step": 2
+        },
+        "potential_iterations": 23,
+        "prefix_excess_numerator": 18
+      }
+    },
+    {
+      "basis_mask": 77,
+      "proof": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 2744,
+        "edges": 4410,
+        "density": "8/17",
+        "periodic_word": "00011000110101011",
+        "first_progression": {
+          "start_mod_period": 9,
+          "positive_step": 2
+        },
+        "potential_iterations": 16,
+        "prefix_excess_numerator": 32
+      }
+    },
+    {
+      "basis_mask": 93,
+      "proof": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 2251,
+        "edges": 3511,
+        "density": "4/9",
+        "periodic_word": "001010011",
+        "first_progression": {
+          "start_mod_period": 2,
+          "positive_step": 9
+        },
+        "potential_iterations": 17,
+        "prefix_excess_numerator": 18
+      }
+    },
+    {
+      "basis_mask": 94,
+      "proof": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 2741,
+        "edges": 4320,
+        "density": "4/9",
+        "periodic_word": "000001111",
+        "first_progression": {
+          "start_mod_period": 5,
+          "positive_step": 1
+        },
+        "potential_iterations": 38,
+        "prefix_excess_numerator": 28
+      }
+    },
+    {
+      "basis_mask": 109,
+      "proof": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 2591,
+        "edges": 4107,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 20,
+        "prefix_excess_numerator": 20
+      }
+    },
+    {
+      "basis_mask": 110,
+      "proof": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 3097,
+        "edges": 4850,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 45,
+        "prefix_excess_numerator": 28
+      }
+    },
+    {
+      "basis_mask": 121,
+      "proof": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 2860,
+        "edges": 4348,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 29,
+        "prefix_excess_numerator": 28
+      }
+    },
+    {
+      "basis_mask": 122,
+      "proof": {
+        "k": 3,
+        "cutoff": 7,
+        "vertices": 3397,
+        "edges": 5130,
+        "density": "8/17",
+        "periodic_word": "00000001111001111",
+        "first_progression": {
+          "start_mod_period": 7,
+          "positive_step": 1
+        },
+        "potential_iterations": 16,
+        "prefix_excess_numerator": 56
+      }
+    },
+    {
+      "basis_mask": 135,
+      "proof": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 7578,
+        "edges": 12175,
+        "density": "8/17",
+        "periodic_word": "00010110100011011",
+        "first_progression": {
+          "start_mod_period": 8,
+          "positive_step": 4
+        },
+        "potential_iterations": 16,
+        "prefix_excess_numerator": 32
+      }
+    },
+    {
+      "basis_mask": 151,
+      "proof": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 6086,
+        "edges": 9668,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 35,
+        "prefix_excess_numerator": 20
+      }
+    },
+    {
+      "basis_mask": 157,
+      "proof": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 6176,
+        "edges": 10029,
+        "density": "6/13",
+        "periodic_word": "00010110001101000110101011",
+        "first_progression": {
+          "start_mod_period": 18,
+          "positive_step": 2
+        },
+        "potential_iterations": 25,
+        "prefix_excess_numerator": 24
+      }
+    },
+    {
+      "basis_mask": 167,
+      "proof": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 6893,
+        "edges": 10846,
+        "density": "8/17",
+        "periodic_word": "00010110100011011",
+        "first_progression": {
+          "start_mod_period": 8,
+          "positive_step": 4
+        },
+        "potential_iterations": 16,
+        "prefix_excess_numerator": 32
+      }
+    },
+    {
+      "basis_mask": 182,
+      "proof": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 8038,
+        "edges": 12726,
+        "density": "4/9",
+        "periodic_word": "000011011",
+        "first_progression": {
+          "start_mod_period": 4,
+          "positive_step": 9
+        },
+        "potential_iterations": 61,
+        "prefix_excess_numerator": 30
+      }
+    },
+    {
+      "basis_mask": 185,
+      "proof": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 7441,
+        "edges": 11781,
+        "density": "12/25",
+        "periodic_word": "0001011001101000110101011",
+        "first_progression": {
+          "start_mod_period": 17,
+          "positive_step": 2
+        },
+        "potential_iterations": 24,
+        "prefix_excess_numerator": 68
+      }
+    },
+    {
+      "basis_mask": 199,
+      "proof": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 6905,
+        "edges": 10798,
+        "density": "4/9",
+        "periodic_word": "000101101",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 9
+        },
+        "potential_iterations": 33,
+        "prefix_excess_numerator": 20
+      }
+    },
+    {
+      "basis_mask": 205,
+      "proof": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 7159,
+        "edges": 11372,
+        "density": "8/17",
+        "periodic_word": "00011000110101011",
+        "first_progression": {
+          "start_mod_period": 9,
+          "positive_step": 2
+        },
+        "potential_iterations": 16,
+        "prefix_excess_numerator": 32
+      }
+    },
+    {
+      "basis_mask": 214,
+      "proof": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 8219,
+        "edges": 12726,
+        "density": "4/9",
+        "periodic_word": "001010011",
+        "first_progression": {
+          "start_mod_period": 2,
+          "positive_step": 9
+        },
+        "potential_iterations": 32,
+        "prefix_excess_numerator": 28
+      }
+    },
+    {
+      "basis_mask": 227,
+      "proof": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 9025,
+        "edges": 13882,
+        "density": "4/9",
+        "periodic_word": "000000101101101101",
+        "first_progression": {
+          "start_mod_period": 6,
+          "positive_step": 3
+        },
+        "potential_iterations": 98,
+        "prefix_excess_numerator": 28
+      }
+    },
+    {
+      "basis_mask": 233,
+      "proof": {
+        "k": 3,
+        "cutoff": 8,
+        "vertices": 9022,
+        "edges": 13998,
+        "density": "16/35",
+        "periodic_word": "00001011010110001101011010000110011",
+        "first_progression": {
+          "start_mod_period": 7,
+          "positive_step": 2
+        },
+        "potential_iterations": 37,
+        "prefix_excess_numerator": 104
+      }
+    },
+    {
+      "basis_mask": 261,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 33563,
+        "edges": 54587,
+        "density": "10/19",
+        "periodic_word": "0101010101010101011",
+        "first_progression": {
+          "start_mod_period": 1,
+          "positive_step": 2
+        },
+        "potential_iterations": 37,
+        "prefix_excess_numerator": 30
+      }
+    },
+    {
+      "basis_mask": 271,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 16775,
+        "edges": 26475,
+        "density": "16/37",
+        "periodic_word": "0001011000101100010110100011010001101",
+        "first_progression": {
+          "start_mod_period": 12,
+          "positive_step": 5
+        },
+        "potential_iterations": 36,
+        "prefix_excess_numerator": 72
+      }
+    },
+    {
+      "basis_mask": 285,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 17027,
+        "edges": 26792,
+        "density": "18/41",
+        "periodic_word": "00000011010101100010110001101000110101011",
+        "first_progression": {
+          "start_mod_period": 7,
+          "positive_step": 2
+        },
+        "potential_iterations": 50,
+        "prefix_excess_numerator": 108
+      }
+    },
+    {
+      "basis_mask": 313,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 19858,
+        "edges": 31614,
+        "density": "4/9",
+        "periodic_word": "000101100010110011010001101",
+        "first_progression": {
+          "start_mod_period": 10,
+          "positive_step": 3
+        },
+        "potential_iterations": 43,
+        "prefix_excess_numerator": 28
+      }
+    },
+    {
+      "basis_mask": 333,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 18875,
+        "edges": 29304,
+        "density": "8/17",
+        "periodic_word": "00011000110101011",
+        "first_progression": {
+          "start_mod_period": 9,
+          "positive_step": 2
+        },
+        "potential_iterations": 16,
+        "prefix_excess_numerator": 32
+      }
+    },
+    {
+      "basis_mask": 335,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 14441,
+        "edges": 22290,
+        "density": "8/19",
+        "periodic_word": "0000101101000011011",
+        "first_progression": {
+          "start_mod_period": 4,
+          "positive_step": 5
+        },
+        "potential_iterations": 23,
+        "prefix_excess_numerator": 40
+      }
+    },
+    {
+      "basis_mask": 345,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 23696,
+        "edges": 37146,
+        "density": "12/25",
+        "periodic_word": "0000000101101101101101101",
+        "first_progression": {
+          "start_mod_period": 7,
+          "positive_step": 3
+        },
+        "potential_iterations": 29,
+        "prefix_excess_numerator": 96
+      }
+    },
+    {
+      "basis_mask": 349,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 14436,
+        "edges": 22134,
+        "density": "8/19",
+        "periodic_word": "0000010101011010101",
+        "first_progression": {
+          "start_mod_period": 5,
+          "positive_step": 2
+        },
+        "potential_iterations": 23,
+        "prefix_excess_numerator": 42
+      }
+    },
+    {
+      "basis_mask": 350,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 17680,
+        "edges": 27315,
+        "density": "3/7",
+        "periodic_word": "0001010001110010100010100111",
+        "first_progression": {
+          "start_mod_period": 9,
+          "positive_step": 1
+        },
+        "potential_iterations": 59,
+        "prefix_excess_numerator": 23
+      }
+    },
+    {
+      "basis_mask": 351,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 11640,
+        "edges": 17705,
+        "density": "5/12",
+        "periodic_word": "000010110001101000011011",
+        "first_progression": {
+          "start_mod_period": 4,
+          "positive_step": 8
+        },
+        "potential_iterations": 23,
+        "prefix_excess_numerator": 26
+      }
+    },
+    {
+      "basis_mask": 365,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 16354,
+        "edges": 25105,
+        "density": "8/19",
+        "periodic_word": "0000101101000011011",
+        "first_progression": {
+          "start_mod_period": 4,
+          "positive_step": 5
+        },
+        "potential_iterations": 68,
+        "prefix_excess_numerator": 56
+      }
+    },
+    {
+      "basis_mask": 367,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 12424,
+        "edges": 18968,
+        "density": "8/19",
+        "periodic_word": "0000101101000011011",
+        "first_progression": {
+          "start_mod_period": 4,
+          "positive_step": 5
+        },
+        "potential_iterations": 23,
+        "prefix_excess_numerator": 40
+      }
+    },
+    {
+      "basis_mask": 377,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 16762,
+        "edges": 25889,
+        "density": "8/19",
+        "periodic_word": "0000000101101101101",
+        "first_progression": {
+          "start_mod_period": 7,
+          "positive_step": 3
+        },
+        "potential_iterations": 61,
+        "prefix_excess_numerator": 64
+      }
+    },
+    {
+      "basis_mask": 379,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 13817,
+        "edges": 21166,
+        "density": "8/19",
+        "periodic_word": "0000000101101101101",
+        "first_progression": {
+          "start_mod_period": 7,
+          "positive_step": 3
+        },
+        "potential_iterations": 49,
+        "prefix_excess_numerator": 64
+      }
+    },
+    {
+      "basis_mask": 381,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 12566,
+        "edges": 19103,
+        "density": "5/12",
+        "periodic_word": "000010110001101000011011",
+        "first_progression": {
+          "start_mod_period": 4,
+          "positive_step": 8
+        },
+        "potential_iterations": 23,
+        "prefix_excess_numerator": 27
+      }
+    },
+    {
+      "basis_mask": 382,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 14718,
+        "edges": 22555,
+        "density": "5/12",
+        "periodic_word": "000010110001101000011011",
+        "first_progression": {
+          "start_mod_period": 4,
+          "positive_step": 8
+        },
+        "potential_iterations": 26,
+        "prefix_excess_numerator": 41
+      }
+    },
+    {
+      "basis_mask": 383,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 10064,
+        "edges": 15185,
+        "density": "5/12",
+        "periodic_word": "000010110001101000011011",
+        "first_progression": {
+          "start_mod_period": 4,
+          "positive_step": 8
+        },
+        "potential_iterations": 23,
+        "prefix_excess_numerator": 26
+      }
+    },
+    {
+      "basis_mask": 391,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 19682,
+        "edges": 30665,
+        "density": "8/17",
+        "periodic_word": "00010110100011011",
+        "first_progression": {
+          "start_mod_period": 8,
+          "positive_step": 4
+        },
+        "potential_iterations": 16,
+        "prefix_excess_numerator": 32
+      }
+    },
+    {
+      "basis_mask": 405,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 22014,
+        "edges": 34106,
+        "density": "8/17",
+        "periodic_word": "00101010101010101",
+        "first_progression": {
+          "start_mod_period": 2,
+          "positive_step": 2
+        },
+        "potential_iterations": 44,
+        "prefix_excess_numerator": 34
+      }
+    },
+    {
+      "basis_mask": 422,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 27476,
+        "edges": 42309,
+        "density": "8/17",
+        "periodic_word": "00010110100011011",
+        "first_progression": {
+          "start_mod_period": 8,
+          "positive_step": 4
+        },
+        "potential_iterations": 49,
+        "prefix_excess_numerator": 51
+      }
+    },
+    {
+      "basis_mask": 426,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 28561,
+        "edges": 44912,
+        "density": "7/16",
+        "periodic_word": "00000011001111000100100011110011",
+        "first_progression": {
+          "start_mod_period": 10,
+          "positive_step": 1
+        },
+        "potential_iterations": 70,
+        "prefix_excess_numerator": 58
+      }
+    },
+    {
+      "basis_mask": 453,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 24536,
+        "edges": 37361,
+        "density": "8/17",
+        "periodic_word": "00101010101010101",
+        "first_progression": {
+          "start_mod_period": 2,
+          "positive_step": 2
+        },
+        "potential_iterations": 44,
+        "prefix_excess_numerator": 34
+      }
+    },
+    {
+      "basis_mask": 455,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 16916,
+        "edges": 25623,
+        "density": "8/19",
+        "periodic_word": "0001100101001010011",
+        "first_progression": {
+          "start_mod_period": 14,
+          "positive_step": 4
+        },
+        "potential_iterations": 52,
+        "prefix_excess_numerator": 48
+      }
+    },
+    {
+      "basis_mask": 461,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 18040,
+        "edges": 27514,
+        "density": "8/17",
+        "periodic_word": "00011000110101011",
+        "first_progression": {
+          "start_mod_period": 9,
+          "positive_step": 2
+        },
+        "potential_iterations": 16,
+        "prefix_excess_numerator": 32
+      }
+    },
+    {
+      "basis_mask": 463,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 13712,
+        "edges": 20787,
+        "density": "12/29",
+        "periodic_word": "00010110001100011010001100011",
+        "first_progression": {
+          "start_mod_period": 5,
+          "positive_step": 5
+        },
+        "potential_iterations": 47,
+        "prefix_excess_numerator": 64
+      }
+    },
+    {
+      "basis_mask": 466,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 32593,
+        "edges": 49792,
+        "density": "8/17",
+        "periodic_word": "00010100111100101",
+        "first_progression": {
+          "start_mod_period": 8,
+          "positive_step": 1
+        },
+        "potential_iterations": 46,
+        "prefix_excess_numerator": 68
+      }
+    },
+    {
+      "basis_mask": 467,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 22772,
+        "edges": 34701,
+        "density": "6/13",
+        "periodic_word": "00000000011011011011011011",
+        "first_progression": {
+          "start_mod_period": 9,
+          "positive_step": 3
+        },
+        "potential_iterations": 34,
+        "prefix_excess_numerator": 54
+      }
+    },
+    {
+      "basis_mask": 469,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 18513,
+        "edges": 27860,
+        "density": "8/17",
+        "periodic_word": "00101010101010101",
+        "first_progression": {
+          "start_mod_period": 2,
+          "positive_step": 2
+        },
+        "potential_iterations": 41,
+        "prefix_excess_numerator": 34
+      }
+    },
+    {
+      "basis_mask": 470,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 19732,
+        "edges": 29718,
+        "density": "3/7",
+        "periodic_word": "0001010001110010100010100111",
+        "first_progression": {
+          "start_mod_period": 9,
+          "positive_step": 1
+        },
+        "potential_iterations": 27,
+        "prefix_excess_numerator": 23
+      }
+    },
+    {
+      "basis_mask": 471,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 13179,
+        "edges": 19707,
+        "density": "2/5",
+        "periodic_word": "000101000110011",
+        "first_progression": {
+          "start_mod_period": 5,
+          "positive_step": 4
+        },
+        "potential_iterations": 24,
+        "prefix_excess_numerator": 14
+      }
+    },
+    {
+      "basis_mask": 473,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 22626,
+        "edges": 35024,
+        "density": "6/13",
+        "periodic_word": "00000000011011011011011011",
+        "first_progression": {
+          "start_mod_period": 9,
+          "positive_step": 3
+        },
+        "potential_iterations": 25,
+        "prefix_excess_numerator": 54
+      }
+    },
+    {
+      "basis_mask": 474,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 26985,
+        "edges": 41756,
+        "density": "8/17",
+        "periodic_word": "00010100111100101",
+        "first_progression": {
+          "start_mod_period": 8,
+          "positive_step": 1
+        },
+        "potential_iterations": 44,
+        "prefix_excess_numerator": 68
+      }
+    },
+    {
+      "basis_mask": 475,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 19177,
+        "edges": 29471,
+        "density": "6/13",
+        "periodic_word": "00000000011011011011011011",
+        "first_progression": {
+          "start_mod_period": 9,
+          "positive_step": 3
+        },
+        "potential_iterations": 25,
+        "prefix_excess_numerator": 54
+      }
+    },
+    {
+      "basis_mask": 477,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 13816,
+        "edges": 20894,
+        "density": "8/19",
+        "periodic_word": "0000010101011010101",
+        "first_progression": {
+          "start_mod_period": 5,
+          "positive_step": 2
+        },
+        "potential_iterations": 23,
+        "prefix_excess_numerator": 42
+      }
+    },
+    {
+      "basis_mask": 483,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 21266,
+        "edges": 32182,
+        "density": "20/47",
+        "periodic_word": "00001011011000100101100100010011010010001101101",
+        "first_progression": {
+          "start_mod_period": 4,
+          "positive_step": 3
+        },
+        "potential_iterations": 82,
+        "prefix_excess_numerator": 156
+      }
+    },
+    {
+      "basis_mask": 485,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 21029,
+        "edges": 31602,
+        "density": "8/17",
+        "periodic_word": "00101010100110011",
+        "first_progression": {
+          "start_mod_period": 2,
+          "positive_step": 2
+        },
+        "potential_iterations": 25,
+        "prefix_excess_numerator": 32
+      }
+    },
+    {
+      "basis_mask": 486,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 22957,
+        "edges": 34325,
+        "density": "32/75",
+        "periodic_word": "000010011100111000100001010011000110011100101000110001010011100100001100111",
+        "first_progression": {
+          "start_mod_period": 7,
+          "positive_step": 1
+        },
+        "potential_iterations": 113,
+        "prefix_excess_numerator": 248
+      }
+    },
+    {
+      "basis_mask": 487,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 14775,
+        "edges": 22124,
+        "density": "8/19",
+        "periodic_word": "0001100101001010011",
+        "first_progression": {
+          "start_mod_period": 14,
+          "positive_step": 4
+        },
+        "potential_iterations": 26,
+        "prefix_excess_numerator": 48
+      }
+    },
+    {
+      "basis_mask": 489,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 21613,
+        "edges": 33088,
+        "density": "17/40",
+        "periodic_word": "00001000110001011010100001101010010101100001010110100011000100001011010110101101",
+        "first_progression": {
+          "start_mod_period": 16,
+          "positive_step": 2
+        },
+        "potential_iterations": 91,
+        "prefix_excess_numerator": 133
+      }
+    },
+    {
+      "basis_mask": 490,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 23987,
+        "edges": 36667,
+        "density": "14/33",
+        "periodic_word": "000010001110011100010000101101101",
+        "first_progression": {
+          "start_mod_period": 8,
+          "positive_step": 1
+        },
+        "potential_iterations": 84,
+        "prefix_excess_numerator": 124
+      }
+    },
+    {
+      "basis_mask": 491,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 16449,
+        "edges": 25025,
+        "density": "5/12",
+        "periodic_word": "000000110110100001011011",
+        "first_progression": {
+          "start_mod_period": 6,
+          "positive_step": 3
+        },
+        "potential_iterations": 68,
+        "prefix_excess_numerator": 41
+      }
+    },
+    {
+      "basis_mask": 493,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 15579,
+        "edges": 23439,
+        "density": "12/29",
+        "periodic_word": "00010010101100011010100100011",
+        "first_progression": {
+          "start_mod_period": 6,
+          "positive_step": 2
+        },
+        "potential_iterations": 53,
+        "prefix_excess_numerator": 92
+      }
+    },
+    {
+      "basis_mask": 494,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 17727,
+        "edges": 26629,
+        "density": "8/19",
+        "periodic_word": "00010100101000111001010001100010100111",
+        "first_progression": {
+          "start_mod_period": 14,
+          "positive_step": 1
+        },
+        "potential_iterations": 39,
+        "prefix_excess_numerator": 64
+      }
+    },
+    {
+      "basis_mask": 495,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 11749,
+        "edges": 17565,
+        "density": "2/5",
+        "periodic_word": "00011",
+        "first_progression": {
+          "start_mod_period": 3,
+          "positive_step": 5
+        },
+        "potential_iterations": 23,
+        "prefix_excess_numerator": 12
+      }
+    },
+    {
+      "basis_mask": 498,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 22662,
+        "edges": 34060,
+        "density": "8/19",
+        "periodic_word": "0000000001111001111",
+        "first_progression": {
+          "start_mod_period": 9,
+          "positive_step": 1
+        },
+        "potential_iterations": 42,
+        "prefix_excess_numerator": 72
+      }
+    },
+    {
+      "basis_mask": 499,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 16138,
+        "edges": 24148,
+        "density": "2/5",
+        "periodic_word": "000000101101101",
+        "first_progression": {
+          "start_mod_period": 6,
+          "positive_step": 3
+        },
+        "potential_iterations": 72,
+        "prefix_excess_numerator": 18
+      }
+    },
+    {
+      "basis_mask": 501,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 15909,
+        "edges": 23671,
+        "density": "20/47",
+        "periodic_word": "00010011001010101001100100010101010011001010101",
+        "first_progression": {
+          "start_mod_period": 10,
+          "positive_step": 2
+        },
+        "potential_iterations": 49,
+        "prefix_excess_numerator": 124
+      }
+    },
+    {
+      "basis_mask": 502,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 16728,
+        "edges": 24910,
+        "density": "2/5",
+        "periodic_word": "000101000110011",
+        "first_progression": {
+          "start_mod_period": 5,
+          "positive_step": 4
+        },
+        "potential_iterations": 52,
+        "prefix_excess_numerator": 18
+      }
+    },
+    {
+      "basis_mask": 505,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 15868,
+        "edges": 24107,
+        "density": "2/5",
+        "periodic_word": "000001010110101",
+        "first_progression": {
+          "start_mod_period": 5,
+          "positive_step": 2
+        },
+        "potential_iterations": 46,
+        "prefix_excess_numerator": 18
+      }
+    },
+    {
+      "basis_mask": 506,
+      "proof": {
+        "k": 3,
+        "cutoff": 9,
+        "vertices": 18222,
+        "edges": 27692,
+        "density": "8/19",
+        "periodic_word": "0000000001111001111",
+        "first_progression": {
+          "start_mod_period": 9,
+          "positive_step": 1
+        },
+        "potential_iterations": 40,
+        "prefix_excess_numerator": 72
+      }
+    }
+  ]
+}

@@ -109,13 +109,13 @@ The sandwich is exact at the endpoints; the ratio is the **scale-change cost**.
 
 ### 3.2 The published table (Raff–Zeilberger, independently verified)
 
-| k | D=1..13 (k=3), 1..6 (k=4), 1..5 (k=5) |
+| k | D=1..16 (k=3), 1..6 (k=4), 1..5 (k=5) |
 |---|---|
-| 3 | 2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19 |
+| 3 | 2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19, **6/19, 6/19, 6/19** |
 | 4 | 3/4, 2/3, 2/3, 3/5, 4/7, 4/7 |
 | 5 | 4/5, 4/5, 4/5, 4/5, 2/3 |
 
-The k=3 sequence is **not** a smooth function of D: a plateau at `2/3` (D=1,2), a drop to `1/2` (D=3), a plateau at `4/9` (D=4..8), then `2/5`, `4/11`, `1/3`, `56/177`, `6/19`. The plateau at `4/9` is forced by 54 of the 256 subsets of `{1..8}`; only 13 are inclusion-minimal sufficient families; the two four-step families are `{1,2,3,4}` and its dilate `{2,4,6,8}`. A single density value can represent many different constraint sets.
+The k=3 sequence is **not** a smooth function of D: a plateau at `2/3` (D=1,2), a drop to `1/2` (D=3), a plateau at `4/9` (D=4..8), then `2/5`, `4/11`, `1/3`, `56/177`, and a **6/19 plateau at D=13..16** (the last three computed 2026-11-29 with full certificates: period-19 word `0000000101001100101`, first newly-allowed step 19). The 4/9 plateau is forced by 54 of the 256 subsets of `{1..8}`; only 13 are inclusion-minimal sufficient families; the two four-step families are `{1,2,3,4}` and its dilate `{2,4,6,8}`. A single density value can represent many different constraint sets.
 
 ### 3.3 The 56/177 example
 
@@ -130,6 +130,22 @@ At `k=3, D=12`, `β=56/177≈0.316384`. The certificate graph has **96,847 state
 
 **Conjecture D1 (bounded-difference decay).** For every fixed k≥3, `log(1/β_k(D)) = (c_k+o(1))(log D)^{1/⌈log₂ k⌉}`. This is the D-flow analogue of O-C1. It is testable for D up to 20–30 with max-plus methods.
 **Conjecture D2 (slow variation).** `β_k(⌊cD⌋)/β_k(D) → 1` for every fixed c>0. If D1 and D2 hold, the scale comparison gives the N-flow asymptotic `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})` — i.e., O-C1. This is the cleanest route from the computable model to #142.
+
+### 3.5 The state-space identity and the cost of the D-flow (new, 2026-11-29)
+
+**Theorem (state-space identity).** For k=3, the reachable state set of the bounded-difference automaton at cutoff D has exactly `I_3(2D)` elements — the number of 3-AP-free subsets of `[2D]`.
+
+*Proof sketch.* (⇒) A reachable window of the last 2D bits contains no 3-AP of difference ≤ D: any 3-AP inside the window was completed when its largest element was appended, with the other two already present, contradicting legality (and every 3-AP inside `[2D]` has difference ≤ D−1 < D). (⇐) Any 3-AP-free subset of `[2D]` is reachable: build it left to right; when appending position n ≤ 2D, every new 3-AP ends at n and has difference ≤ (n−1)/2 < D; the prefix is 3-AP-free by induction. ∎
+
+**Verification (two independent implementations, D=1..16).** Automaton states (codex certificates, verified 24/24): 4, 13, 40, 106, 278, 705, 1760, 4151, 9526, 20944, 45589, 96847, 204380, 425859, 880288, 1794256 — identical to the DFS counts of 3-AP-free subsets (`lab/entropy_count.py`), which in turn match Neon4's independent partition-function table at N≤24. This is corecursive deduplication in action: two seats computed the same sequence under different descriptions, and the merge *discovered* the identity.
+
+**Consequences.**
+1. **The state explosion of the D-flow IS the entropy growth**: `|states(D)| = I_3(2D) ≈ exp(Θ(r_3(2D)))` (Morris–Ortega–Rué). The cost of the finite-range certificates is governed by the counting function — a precise bridge between the entropy results and P1.
+2. **Cost forecast**: the observed per-D state growth (~1.44×, the per-N growth of I₃) means D=17..20 needs ~3.6M–10M states — feasible compiled, infeasible in pure Python beyond ~D=18.
+3. **The D-flow decay is locked to the N-flow**: the sandwich gives `|log(1/β_k(D)) − G_k(L_D)| ≤ log(k/(k−1))` — an additive constant. So the D-flow cannot independently reveal the exponent; its independent value is the **certificate structure** (periods, unique cycles, exceptional cutoffs), not the decay rate. The small-D power-law fit (slope ≈ 0.34, R² ≈ 0.87) is the pre-asymptotic shape of `G_3` at `N ≈ 2D ≤ 32`, nothing more.
+4. **Slow-variation data**: `β(2D)/β(D)` for D=1..8 is `1, 2/3, 8/9, 1, 9/11, 42/59, 27/38, 27/38` — ≈ 0.711 at D=7,8, far from 1. Slow variation is untestable at this scale; the question moves to compiled D≥17 runs or a proof.
+
+**Entropy-bridge data (new).** `I_3(N)` is now exact to N=32 (canonical DFS, cross-checked twice). The ratio `log₂ I_3(N)/r_3(N)` over N=20..32 fluctuates in `[1.60, 1.78]` with no trend to 1 — consistent with the log-density-one claim (exceptional scales allowed) and with the all-N sharp ratio being open.
 
 ---
 
