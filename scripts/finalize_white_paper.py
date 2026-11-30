@@ -38,7 +38,7 @@ CHANGELOG = """# Changelog
 
 ## 0.3.0 - 2026-12-01
 
-- The completed 0.3.0 pack exported 425 findings and 104 bounds.
+- The updated 0.3.0 pack exported 426 findings and 104 bounds.
 - Added Appendix J (the Tsotchke 27-repo fit matrix), K (the beta_3(D) ladder to 38),
   L (the r_3/r_j separation and 1/62 density), M (round-2 SA and the five-tier
   hierarchy), N (the opposite-regime boundary table), O (complement triples).

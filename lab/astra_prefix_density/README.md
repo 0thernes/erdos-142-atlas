@@ -1,4 +1,7 @@
-# Exact bounded-difference densities through cutoff 38
+# Exact bounded-difference densities and the cutoff-39 extension
+
+**Latest result.** The upper and lower certificates now meet at $3/13$ for every cutoff from 39 through 51. The first-stage bounds below document the earlier replay. [Theorem and exact receipt](../astra_prefix_crosscheck/cutoff39.md)
+
 
 **APFX1 · problem · computer-assisted · accepted.** For an integer step cutoff $D$, let $f_D(n)$ be the maximum size of a subset of an $n$-site interval avoiding triples with step $1,\ldots,D$, and $\beta_3(D)=\lim_{n\to\infty} f_D(n)/n$. Subadditivity gives this limit. The plateau at $D=19,\ldots,26$ had density $8/27$. The [cutoff-27 certificate](../astra_cyclic27/README.md) gives $2/7$. The following are the next values. Each entry has a finite rational upper certificate and an explicit periodic lower certificate. Historical priority beyond the checked literature remains unverified. The authors’ 2024 supplementary output covers three-term periods through cutoff 13, skipping 12. [Supplement and Maple code](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html)
 

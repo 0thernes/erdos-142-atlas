@@ -56,7 +56,7 @@ APPENDICES = [
     ("SOURCES.md", "Appendix H — Source spine"),
     ("google-ai-search/DIGEST.md", "Appendix I — The Google AI search mine (fidelity, leads, cautions)"),
     ("tsotchke/REPO_MAP.md", "Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix"),
-    ("lab/BETA_DECAY.md", "Appendix K — The beta_3(D) ladder: exact to 38, interval at 39"),
+    ("lab/BETA_DECAY.md", "Appendix K — The beta_3(D) ladder: exact to 51, D=52 open"),
     ("lab/RATIO_NOTE.md", "Appendix L — The r_3/r_j separation and the 1/62 density"),
     ("neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md", "Appendix M — Round-2 SA and the five-tier hierarchy"),
     ("seats/astra-short-intervals.md", "Appendix N — The opposite-regime boundary table"),

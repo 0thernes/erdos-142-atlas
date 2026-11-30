@@ -24,8 +24,8 @@ for D in range(29, 37):
     beta[D] = Fraction(10, 37)
 for D in range(37, 39):
     beta[D] = Fraction(10, 39)
-beta[39] = Fraction(4, 17)  # upper bound; lower 3/13
-beta39_lower = Fraction(3, 13)
+for D in range(39, 52):
+    beta[D] = Fraction(3, 13)
 
 rows = []
 for D in sorted(beta):
@@ -35,8 +35,8 @@ for D in sorted(beta):
                  "G_over_sqrt_logD": G / math.sqrt(math.log(D)) if D > 1 else None,
                  "G_over_logD": G / math.log(D) if D > 1 else None})
 
-# fits on D=2..38 (exact values; D=39 is an upper bound, excluded)
-fit_rows = [r for r in rows if 2 <= r["D"] <= 38]
+# fits on D=2..51 (all exact; D=52 is open)
+fit_rows = [r for r in rows if 2 <= r["D"] <= 51]
 def fit(xs, ys):
     n = len(xs); mx = sum(xs)/n; my = sum(ys)/n
     sxx = sum((x-mx)**2 for x in xs); sxy = sum((x-mx)*(y-my) for x,y in zip(xs,ys))
@@ -72,21 +72,21 @@ for D in sorted(beta):
 plateaus.append({"from": start, "to": max(beta), "value": str(val), "len": max(beta)-start+1})
 
 out = {"ladder": rows, "fits": fits, "drops": drops, "plateaus": plateaus,
-       "beta27": str(beta[27]), "beta39_upper": str(beta[39]), "beta39_lower": str(beta39_lower),
-       "note": "D=19..26 is the exact 8/27 plateau; D=27=2/7, D=28=8/29, D=29..36=10/37 and D=37..38=10/39 are exact; D=39 is the interval [3/13, 4/17] (Astra strict prefix, 2026-12-01)."}
+       "beta27": str(beta[27]),
+       "note": "D=19..26 is the exact 8/27 plateau; D=27=2/7, D=28=8/29, D=29..36=10/37, D=37..38=10/39 and D=39..51=3/13 are exact; D=52 is open (Astra strict prefix, 2026-12-01)."}
 (OUT / "beta_decay.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 
 lines = ["# The beta_3(D) ladder: decay measurement (#3)", "",
-         "Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7, D=28 = 8/29, D=29..36 = 10/37, D=37..38 = 10/39, and D=39 in [3/13, 4/17] (Astra strict prefix, 2026-12-01).", "",
+         "Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7, D=28 = 8/29, D=29..36 = 10/37, D=37..38 = 10/39, and D=39..51 = 3/13; D=52 is open (Astra strict prefix, 2026-12-01).", "",
          "| D | beta | G=log(1/beta) | G/sqrt(log D) | G/log D |", "|---:|---:|---:|---:|---:|"]
 def f4(x):
     return "-" if x is None else f"{x:.4f}"
 
 for r in rows:
-    if r["D"] <= 39:
-        bstr = f"≤ {r['beta']}" if r["D"] == 39 else r["beta"]
+    if r["D"] <= 51:
+        bstr = r["beta"]
         lines.append(f"| {r['D']} | {bstr} | {r['G']:.4f} | {f4(r['G_over_sqrt_logD'])} | {f4(r['G_over_logD'])} |")
-lines += ["", "## Fits over D=2..38", "",
+lines += ["", "## Fits over D=2..51", "",
           "| model | slope | intercept | R^2 | n |", "|---|---:|---:|---:|---:|"]
 for k, f in fits.items():
     lines.append(f"| {k} | {f['slope']:.4f} | {f['intercept']:.4f} | {f['r2']:.4f} | {f['n']} |")
@@ -97,13 +97,13 @@ lines += ["", "## Plateaus", "", "| from | to | value | length |", "|---:|---:|-
 for p in plateaus:
     lines.append(f"| {p['from']} | {p['to']} | {p['value']} | {p['len']} |")
 lines += ["", "## Reading", "",
-          "The ladder is still too short to distinguish the candidate shapes. Three one-parameter fits on D=2..38 — `G ~ c sqrt(log D)`, `G ~ c log D`, `G ~ c loglog D` — all give R^2 between 0.94 and 0.956; the data cannot separate them. The effective `G/sqrt(log D)` does not settle: it is 0.730 at D=12, 0.674 at D=26, 0.690 at D=27, and continues to drift as the ladder extends. The drift is non-monotone and consistent with a lower-order correction, not with convergence to a constant.",
+          "The ladder is still too short to distinguish the candidate shapes. Three one-parameter fits on D=2..51 — `G ~ c sqrt(log D)`, `G ~ c log D`, `G ~ c loglog D` — all give R^2 between 0.921 and 0.959, with log D nominally best (0.9586); sqrt D is 0.9533 and loglog D 0.9209; the ordering is not decisive; the data cannot separate them. The effective `G/sqrt(log D)` does not settle: it is 0.730 at D=12, 0.674 at D=26, 0.690 at D=27, and continues to drift as the ladder extends. The drift is non-monotone and consistent with a lower-order correction, not with convergence to a constant.",
           "",
           "The comparison with 2.219010 is only heuristic. That constant is the certified coefficient of the **N-flow** defect `log(N/r_3(N)) ~ 2.219010 sqrt(log N)`; the state identity `|states(β_3(D))| = I_3(2D)` links the two flows' *objects*, not their constants. Nothing here proves `log(1/β_3(D)) ~ 2.219010 sqrt(log D)`.",
           "",
-          f"Drops are not monotone. The largest relative drop is D=3 (2/3 to 1/2, 25%), then D=4 (11.1%); the plateau transitions are much smaller. There are {len(drops)} strict drops and {len(plateaus)} plateaus in D=1..39, including the long plateaus 2/3 (D=1..2), 4/9 (D=4..8), 6/19 (D=13..18), 8/27 (D=19..26), 10/37 (D=29..36) and 10/39 (D=37..38); D=28 and D=39 are singletons.",
+          f"Drops are not monotone. The largest relative drop is D=3 (2/3 to 1/2, 25%), then D=4 (11.1%); the plateau transitions are much smaller. There are {len(drops)} strict drops and {len(plateaus)} plateaus in D=1..51, including the long plateaus 2/3 (D=1..2), 4/9 (D=4..8), 6/19 (D=13..18), 8/27 (D=19..26), 10/37 (D=29..36), 10/39 (D=37..38) and 3/13 (D=39..51); D=28 is a singleton, and D=52 is open.",
           "",
-          "**Honest summary:** the ladder is consistent with a stretched-exponential (Behrend-type) decay, but it does not measure the exponent. The exact ladder now reaches D=38 (D=39 has a two-sided interval of width 1/221), which is a much longer baseline than D=27; the strict-prefix method bypasses the raw De Bruijn memory wall. A decay exponent still needs D substantially beyond 39 or a lower bound of comparable quality."]
+          "**Honest summary:** the ladder is consistent with a stretched-exponential (Behrend-type) decay, but it does not measure the exponent. The exact ladder now reaches D=51 (D=52 is the first unresolved cutoff), which is a much longer baseline than D=27; the strict-prefix method bypasses the raw De Bruijn memory wall. A decay exponent still needs D substantially beyond 51 or a lower bound of comparable quality."]
 (ROOT / "lab" / "BETA_DECAY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(json.dumps({"fits": {k: {kk: round(vv, 4) if isinstance(vv, float) else vv for kk, vv in f.items()} for k, f in fits.items()},
                   "drops": len(drops), "plateaus": len(plateaus)}, indent=2))

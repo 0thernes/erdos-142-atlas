@@ -1,4 +1,7 @@
-# Three exact cutoff densities and the next open cutoff
+# Three cutoff certificates and their independent replay
+
+**Latest result.** The upper and lower certificates now meet at $3/13$ for every cutoff from 39 through 51. The first-stage bounds below document the earlier replay. [Theorem and exact receipt](cutoff39.md)
+
 
 **Finding** `computer-assisted`, class `problem`. Let $f_D(n)$ be the maximum number of ones in a word of length $n$ with no occupied arithmetic triple of positive difference at most $D$. Write $\beta_3(D)=\lim_{n\to\infty} f_D(n)/n$. The limit exists by subadditivity. The independent [C++ certificate replay](check.cpp) and [run receipt](receipt.tsv) give these bounds:
 

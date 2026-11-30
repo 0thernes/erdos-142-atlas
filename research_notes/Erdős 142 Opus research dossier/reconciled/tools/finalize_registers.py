@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # AI-assisted working document, not peer-reviewed.
 # Prepared for the user by claude-opus-5-5 (finalize pass, register, digest and report synchronizer), 2026-11-30 PT.
-"""Finalize pass for the registers of the Erdős #142 dossier (2026-11-30 PT).
+"""Finalize pass for the registers of the Erd┼æs #142 dossier (2026-11-30 PT).
 
 What it does (standard library only; deterministic; idempotent):
 
 1. Applies the registry corrections that the QA pass left for the next pass
-   (99_qa_audit.md §4) and the closures that the synthesis rows SY-G-001,
+   (99_qa_audit.md ┬º4) and the closures that the synthesis rows SY-G-001,
    SY-G-003 and SY-G-033 prescribe. Every edit is declared below with the
    expected old value; nothing is deleted. Changed rows keep their text and get
    a dated note "[Finalize pass 2026-11-30 PT: ...]". New rows are appended
@@ -317,19 +317,19 @@ def gap_status_updates(rt):
     """(registry row, old status, new status, note). A new status equal to the old one records a review."""
     return [
         ("E142-G-0862", "open", "fixed",
-         "status open -> fixed (QA-A-16). The gap as titled is closed by note 26b §1.4-§1.6: Kiral's three "
+         "status open -> fixed (QA-A-16). The gap as titled is closed by note 26b ┬º1.4-┬º1.6: Kiral's three "
          "errata to Raghavan v3 were confirmed on the primary text, his Example 3.1 was checked, and his "
-         "repaired Lemma 4.4 inequalities and new steps (Lemma 3.2, Prop 5.1 Step 4, §6 bookkeeping) were "
+         "repaired Lemma 4.4 inequalities and new steps (Lemma 3.2, Prop 5.1 Step 4, ┬º6 bookkeeping) were "
          "re-derived on one same-family reading with no error found. This does not verify Kiral's claim "
-         "(grade Partly, label unverified; 26b §1.6). What remains open is carried by E142-G-0674 (no human or "
+         "(grade Partly, label unverified; 26b ┬º1.6). What remains open is carried by E142-G-0674 (no human or "
          "non-Claude check of the claim) and E142-G-0861 (Raghavan's black-box lemmas)."),
         ("E142-G-0674", "open", "open",
-         "status reviewed (QA-A-16) and kept open. Partly superseded by note 26b §1.4-§1.6: Example 3.1 was "
-         "checked (26b E2), the repaired Lemma 4.4 and its Hölder step were re-derived (26b E3), and Kiral's "
+         "status reviewed (QA-A-16) and kept open. Partly superseded by note 26b ┬º1.4-┬º1.6: Example 3.1 was "
+         "checked (26b E2), the repaired Lemma 4.4 and its H├╢lder step were re-derived (26b E3), and Kiral's "
          "new steps were checked on one same-family reading with no error found, so the sentences above "
          "saying that only the Theorem 4.9 counterexample was checked and that Example 3.1 and the repaired "
-         "Hölder lifting are unchecked are out of date. Still open: no human or non-Claude check of the "
-         "argument, and the black-box lemmas (E142-G-0861); grade Partly, label unverified (26b §1.6)."),
+         "H├╢lder lifting are unchecked are out of date. Still open: no human or non-Claude check of the "
+         "argument, and the black-box lemmas (E142-G-0861); grade Partly, label unverified (26b ┬º1.6)."),
         ("E142-G-0024", "open", "fixed",
          f"status open -> fixed. Note 23 now carries a dated inline correction next to each statement of "
          f"j <= 2048, and the original sentences are kept: the refereed-only answer is j <= {rt['j']} "
@@ -361,9 +361,9 @@ def gap_status_updates(rt):
         ("E142-G-1334", "open", "fixed",
          "status open -> fixed (SY-G-033, SY-X-010). The values now have this dossier's own exact checks: "
          "beta_3(19..26) = 8/27 (note 27; E142-C-0458), beta_5(6) = 11/17 (XMC check A; E142-X-045; ledger row "
-         "E142-C-1718), beta_4(7) and beta_4(8) = 6/11 (XMC check K4; reconciled/XM_mcode.md §2), with "
-         "beta_4(9..10) = 6/11 derived (reconciled/XM_neon.md §2). All are Claude-family code; a third-family "
-         "replay is still missing (report §14.3)."),
+         "E142-C-1718), beta_4(7) and beta_4(8) = 6/11 (XMC check K4; reconciled/XM_mcode.md ┬º2), with "
+         "beta_4(9..10) = 6/11 derived (reconciled/XM_neon.md ┬º2). All are Claude-family code; a third-family "
+         "replay is still missing (report ┬º14.3)."),
         ("E142-G-0361", "open", "accepted",
          "status open -> accepted (SY-G-033, SY-X-004). Our records are settled by note 27 (E142-C-0458; "
          "E142-X-001). The Codex corpus files keep the interval [8/27, 875/2774], which contains the value and "
@@ -378,7 +378,7 @@ def new_gap_rows(pc):
          "title": "Absolute local paths in out-of-scope files that the report links (QA-B-12)",
          "detail": (
              "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the "
-             "report links, and no registry row listed them (QA-B-12; 99_qa_audit.md §4). The finalize privacy "
+             "report links, and no registry row listed them (QA-B-12; 99_qa_audit.md ┬º4). The finalize privacy "
              f"pass of {DATE} PT replaced {pc['a_rep']} such path strings in {pc['a_files']} files with "
              f"placeholders (script {pc['script']}; its log is the JSON file of the same name with the suffix "
              f"_log). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root "
@@ -386,28 +386,28 @@ def new_gap_rows(pc):
              "editing them would break that evidence. The pre-scrub text also remains in the shared "
              "repository's history, and an untracked Python bytecode cache in the computation folder embeds "
              "the project-root path."),
-         "origins": ("QA-B-12 (99_qa_audit.md §2, §4); finalize privacy pass 2026-11-30 "
+         "origins": ("QA-B-12 (99_qa_audit.md ┬º2, ┬º4); finalize privacy pass 2026-11-30 "
                      "(reconciled/tools/privacy_scrub_w1_log.json)"),
          "status": "accepted",
          "next_step": ("User decision: keep the three raw logs as pinned evidence, or regenerate them on a "
                        "path-neutral machine and update their manifests; and whether to rewrite the repository "
-                       "history (report §18.1)."),
+                       "history (report ┬º18.1)."),
          "linked_subproblems": "", "glm_finding_ids": "", "clusters": FIN_CLUSTER},
         {"class": "concern",
          "title": "Inferred real identity of a forum account in older files (redacted 2026-11-30)",
          "detail": (
              "Workflow-1 notes, ledgers and inventories repeated an inferred real identity for the forum "
-             "account jleng01 (the workflow-2 files were redacted under QA-B-11; 99_qa_audit.md §4 listed the "
+             "account jleng01 (the workflow-2 files were redacted under QA-B-11; 99_qa_audit.md ┬º4 listed the "
              f"older files). The finalize privacy pass of {DATE} PT replaced {pc['b_rep']} such strings in "
              f"{pc['b_files']} files with 'the forum user jleng01', 'a named researcher' or '[name]', each "
              "followed by a dated redaction mark; citations of the mathematician's own published work and of "
              "the LSS paper were kept. The redaction is reversible from the repository history, which still "
-             "holds the earlier versions; keeping or reversing it is the user's decision (report §18.1)."),
-         "origins": ("99_qa_audit.md §4 (older files); finalize privacy pass 2026-11-30 "
+             "holds the earlier versions; keeping or reversing it is the user's decision (report ┬º18.1)."),
+         "origins": ("99_qa_audit.md ┬º4 (older files); finalize privacy pass 2026-11-30 "
                      "(reconciled/tools/privacy_scrub_w1_log.json)"),
          "status": "fixed",
          "next_step": ("User decision: keep or reverse the redaction, and whether to purge the earlier "
-                       "versions from the repository history (report §18.1)."),
+                       "versions from the repository history (report ┬º18.1)."),
          "linked_subproblems": "", "glm_finding_ids": "", "clusters": FIN_CLUSTER},
     ]
 
@@ -425,7 +425,7 @@ def conflict_edits():
         ("E142-X-460", "status", "set", ("open", "resolved"), "QA-A-16"),
         ("E142-X-460", "resolution", "append",
          f" [{TAG} (QA-A-16): settled by E142-X-100. Green-Sawhney's exponent-3/4 barrier (arXiv:2411.17448v2 "
-         "§9, Prop 9.1) concerns square-difference-free sets and density increment on long progressions, while "
+         "┬º9, Prop 9.1) concerns square-difference-free sets and density increment on long progressions, while "
          "Bloom-Sisask's 1/3 (or perhaps 1/4) is a heuristic ceiling for Bohr-set increments for 3-APs; the two "
          "sides describe different settings and do not conflict. The open question of the Bohr-set ceiling "
          "itself stays in E142-X-444. Status open -> resolved.]", "QA-A-16"),
@@ -485,8 +485,8 @@ def claims_new_rows(mlog):
          "correction_note": (f"[{TAG}] Added because the report states the value as fact (QA-A-05). Source rows: "
                              "merge-log row XMC-C-046 (adopted, new-to-us) and conflict E142-X-045 (resolved). "
                              "New to our knowledge only."),
-         "sources": "reconciled/XMC_map.csv XMC-C-046; reconciled/XM_mcode.md §2; arXiv:0907.2831v2",
-         "where_in_dossier": "92_merge_log.csv XMC-C-046; 95 E142-X-045; report §3.7, §14.1, §14.2",
+         "sources": "reconciled/XMC_map.csv XMC-C-046; reconciled/XM_mcode.md ┬º2; arXiv:0907.2831v2",
+         "where_in_dossier": "92_merge_log.csv XMC-C-046; 95 E142-X-045; report ┬º3.7, ┬º14.1, ┬º14.2",
          "falsifier": ("A 0/1 word with no 5-AP of step at most 6 and density above 11/17, or a 5-AP of step at "
                        "most 6 in the period-34 witness."),
          "merged_from": "", "clusters": FIN_CLUSTER, "other_models": "mcode:new-to-us"},
@@ -505,8 +505,8 @@ def claims_new_rows(mlog):
                              "rows: merge-log rows XG1-C-218 and XG2-C-063 (error-in-model) and XG2-C-372; "
                              "conflict E142-X-383 (resolved); gap E142-G-0575 (refuted model issue)."),
          "sources": "https://oeis.org/wiki/The_OEIS_End-User_License_Agreement",
-         "where_in_dossier": ("92_merge_log.csv XG1-C-218, XG2-C-063, XG2-C-372; 95 E142-X-383; report §14.1, "
-                              "§14.2, §17.5, §18.1"),
+         "where_in_dossier": ("92_merge_log.csv XG1-C-218, XG2-C-063, XG2-C-372; 95 E142-X-383; report ┬º14.1, "
+                              "┬º14.2, ┬º17.5, ┬º18.1"),
          "falsifier": "An OEIS licence page naming a different licence for the sequence data.",
          "merged_from": "", "clusters": FIN_CLUSTER, "other_models": "GLM:error-in-model"},
     ]
@@ -675,7 +675,7 @@ def section(text, start, end=None):
 
 
 def gen_94(rows, md, n_merge, fin_rows_spec=None):
-    """Regenerate the counts, §3.10, §4 and §5 of 94_gaps_registry.md from the CSV rows."""
+    """Regenerate the counts, ┬º3.10, ┬º4 and ┬º5 of 94_gaps_registry.md from the CSV rows."""
     CL, ST, SV = MG.CLASSES, list(MG.STATUS_ORDER), list(MG.SEV_ORDER)
     cls_c = collections.Counter(r["class"] for r in rows)
     st_c = collections.Counter(r["status"] for r in rows)
@@ -731,7 +731,7 @@ def gen_94(rows, md, n_merge, fin_rows_spec=None):
                   f"**{sev_c['high']} are high severity**. All ten classes are present.")
     if n != n_merge:
         total_line = (f"- Total: **{n} rows** ({n_merge} from the M2 merge and {n - n_merge} added in the finalize "
-                      f"pass, §8), of which {st_c['open'] + st_c['unknown']} are open or unknown and "
+                      f"pass, ┬º8), of which {st_c['open'] + st_c['unknown']} are open or unknown and "
                       f"**{sev_c['high']} are high severity**. All ten classes are present.")
     out = md
     out = re.sub(r"(?m)^- Total: \*\*.*$", lambda m: total_line, out, count=1)
@@ -747,7 +747,7 @@ def gen_95(rows, md):
     st = collections.Counter(r["status"] for r in rows)
     multi = sum(1 for r in rows if len([o for o in r["origins"].split(";") if o.strip()]) > 1)
     out = re.sub(r"(?m)^\| global conflicts \| \d+ \|$", f"| global conflicts | {len(rows)} |", md, count=1)
-    out = re.sub(r"(?m)^\| … built from 2 or more origins \| \d+ \|$", f"| … built from 2 or more origins | {multi} |",
+    out = re.sub(r"(?m)^\| ΓÇª built from 2 or more origins \| \d+ \|$", f"| ΓÇª built from 2 or more origins | {multi} |",
                  out, count=1)
     i = out.index("| status | Rows |")
     j = out.index("\n\n", i)
@@ -759,7 +759,7 @@ def gen_95(rows, md):
         rs = [c for c in rows if c["status"] == s]
         L += [f"## {MC.CONFLICT_STATUS.index(s) + 2}. {names[s]} ({len(rs)})", ""]
         for c in rs:
-            L += [f"### {c['global_id']} · {MC.md_cell(c['topic'])}", "",
+            L += [f"### {c['global_id']} ┬╖ {MC.md_cell(c['topic'])}", "",
                   f"- **Side A:** {MC.md_cell(c['side_a'])}",
                   f"- **Side B:** {MC.md_cell(c['side_b'])}",
                   f"- **Resolution:** {MC.md_cell(c['resolution'])}",
@@ -783,7 +783,7 @@ def gen_93(rows, md, n_merge):
          "### 1.5 Global claims by glm_label", "", MC.counts_table("glm_label", gl_c, MC.GLM_LABELS), "",
          "### 1.6 Global claims by TYPE", "", MC.counts_table("TYPE", ty_c, MC.TYPE_ORDER), ""]
     cross = collections.Counter((r["claim_tag"], r["verify_status"]) for r in rows)
-    L += ["### 1.7 claim_tag × verify_status", "",
+    L += ["### 1.7 claim_tag ├ù verify_status", "",
           "| claim_tag | " + " | ".join(MC.VERIFY) + " |", "|---|" + "---:|" * len(MC.VERIFY)]
     for t in MC.CLAIM_TAGS:
         L.append(f"| {t} | " + " | ".join(str(cross.get((t, v), 0)) for v in MC.VERIFY) + " |")
@@ -823,13 +823,13 @@ def gen_93(rows, md, n_merge):
     j = m.start() + 1 if m else len(out)
     out = out[:i] + block3 + out[j:]
     if len(rows) != n_merge:
-        add = (f"| ledger rows added after the merge (finalize pass, §4) | {len(rows) - n_merge} |\n"
+        add = (f"| ledger rows added after the merge (finalize pass, ┬º4) | {len(rows) - n_merge} |\n"
                f"| ledger rows now | {len(rows)} |\n")
         if "| ledger rows now |" in out:
-            out = re.sub(r"\| ledger rows added after the merge \(finalize pass, §4\) \| \d+ \|\n\| ledger rows now \| \d+ \|\n",
+            out = re.sub(r"\| ledger rows added after the merge \(finalize pass, ┬º4\) \| \d+ \|\n\| ledger rows now \| \d+ \|\n",
                          lambda m: add, out, count=1)
         else:
-            k = out.index("| … linked by wording |")
+            k = out.index("| ΓÇª linked by wording |")
             k = out.index("\n", k) + 1
             out = out[:k] + add + out[k:]
     return out
@@ -886,7 +886,7 @@ def main():
     assert f"1/{rt['density_indices']}" in C.row("E142-C-0783")["statement"]
 
     # ---- 94: reclassification
-    gap_changes = []  # for §8
+    gap_changes = []  # for ┬º8
     for gid, old, new, origins, why in gap_reclass():
         row = G.row(gid)
         for o in origins:
@@ -928,19 +928,7 @@ def main():
     G.replace(*GAP_1759[:2], *GAP_1759[3], GAP_1759[4])
     gap_changes.append(("E142-G-1759", "detail (note)", "", "", "52,406 window qualifier added (E142-G-0023)"))
 
-    # merge-group consistency: every registry row whose members change status in the cluster files
     cl_edits = cluster_edits(rt)
-    gap_status_by_member = {}
-    for f, key, col, op, payload, why in cl_edits:
-        if f.endswith("_gaps.csv") and col == "status":
-            gap_status_by_member[key] = payload[1]
-    for r in G.dicts():
-        mem = members_of(r["origins"])
-        touched = [m for m in mem if m in gap_status_by_member]
-        if touched:
-            assert len(touched) == len(mem), (r["global_id"], mem, touched)
-            assert len({gap_status_by_member[m] for m in mem}) == 1, r["global_id"]
-            assert G.get(r["global_id"], "status") == gap_status_by_member[mem[0]], r["global_id"]
 
     # ---- 94: new rows
     used = sorted(int(k.split("-")[-1]) for k in G.idx)
@@ -993,7 +981,7 @@ def main():
         claim_changes.append((gid, "new row", "", f"{spec['claim_tag']}, {spec['verify_status']}",
                               spec["statement"].split(":")[0] if spec["dedup_key"].startswith("DENSITY")
                               else "OEIS licence CC BY-SA 4.0"))
-    assert C.row("E142-C-1718")["dedup_key"].startswith("DENSITY|k=5|beta_5"), "β5(6) row must be E142-C-1718"
+    assert C.row("E142-C-1718")["dedup_key"].startswith("DENSITY|k=5|beta_5"), "╬▓5(6) row must be E142-C-1718"
     assert C.row("E142-C-1719")["dedup_key"].startswith("SOURCE|k=-|licence|OEIS"), "OEIS row must be E142-C-1719"
 
     # ---- 92
@@ -1013,6 +1001,25 @@ def main():
         else:
             R.replace(key, col, payload[0], payload[1], why)
 
+    # ---- merge-group consistency: a re-run of merge_gaps.py needs one status inside each merged group,
+    # so every registry row with an edited member must agree with all of its members' cluster statuses.
+    cache = {}
+
+    def member_status(m):
+        f = f"{m.split('-')[0]}_gaps.csv"
+        if f in clusters:
+            return clusters[f].get(m, "status")
+        if f not in cache:
+            cache[f] = {r["local_id"]: r["status"] for r in MG.load_csv(RECON / f)}
+        return cache[f][m]
+
+    touched = {key for f, key, col, op, payload, why in cl_edits if f.endswith("_gaps.csv") and col == "status"}
+    for r in G.dicts():
+        mem = members_of(r["origins"])
+        if any(m in touched for m in mem):
+            sts = {member_status(m) for m in mem}
+            assert sts == {r["status"]}, (r["global_id"], sts, r["status"])
+
     # ---- verify CSVs and regenerate md text
     files = {"94": G, "95": X, "93": C, "92": M}
     files.update({f: R for f, R in clusters.items()})
@@ -1029,7 +1036,7 @@ def main():
     bullet = (f"- Finalize pass ({DATE} PT): {sum(1 for x in gap_changes if x[1] == 'class')} rows reclassified, "
               f"{sum(1 for x in gap_changes if x[1] == 'status')} statuses updated and "
               f"{sum(1 for x in gap_changes if x[1] == 'new row')} rows added, each with a dated note in the row "
-              "(§8).")
+              "(┬º8).")
     if "- Finalize pass (" in new94:
         new94 = re.sub(r"(?m)^- Finalize pass \(.*$", lambda m: bullet, new94, count=1)
     else:
@@ -1039,9 +1046,9 @@ def main():
     new95 = put_tail(new95, "## 7. Finalize pass", fin95)
     fin93 = finalize_section_93(claim_changes, c_rows, n_merge_c)
     new93 = put_tail(new93, "## 4. Finalize pass", fin93)
-    s93 = (" (The finalize pass of 2026-11-30 regenerated §1.3 to §1.8 and §3, and added two rows to the §1.2 table, "
-           "with `research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_registers.py` after adding "
-           "and correcting ledger rows; see §4.)")
+    s93 = (" (The finalize pass of 2026-11-30 regenerated ┬º1.3 to ┬º1.8 and ┬º3, and added two rows to the ┬º1.2 table, "
+           "with `research_notes/Erd┼æs 142 Opus research dossier/reconciled/tools/finalize_registers.py` after adding "
+           "and correcting ledger rows; see ┬º4.)")
     anchor = "none was typed by hand."
     if s93 not in new93:
         new93 = new93.replace(anchor, anchor + s93, 1)
@@ -1100,10 +1107,10 @@ def put_tail(text, heading, block):
 def finalize_section_94(changes, rows, n_merge):
     L = ["## 8. Finalize pass (2026-11-30 PT)", "",
          f"Section 8 was added by claude-opus-5-5 (finalize pass, register, digest and report synchronizer), {DATE} PT. "
-         "The QA pass (99_qa_audit.md §4) left these registry edits for the next pass, and the synthesis rows "
+         "The QA pass (99_qa_audit.md ┬º4) left these registry edits for the next pass, and the synthesis rows "
          "SY-G-001, SY-G-003 and SY-G-033 prescribed closures that the merge had not made. The edits were made by "
-         "`research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_registers.py`, which also "
-         "regenerated §2, §3.10, §4 and §5 above from the CSV (its log is `finalize_registers_log.json` in the same "
+         "`research_notes/Erd┼æs 142 Opus research dossier/reconciled/tools/finalize_registers.py`, which also "
+         "regenerated ┬º2, ┬º3.10, ┬º4 and ┬º5 above from the CSV (its log is `finalize_registers_log.json` in the same "
          "folder). Nothing was deleted: each changed row keeps its text and carries a dated note beginning "
          f"'[{TAG}'; reclassified rows keep the origin's class in the cluster files. Severity was recomputed "
          "with M2's own `severity_for()` for every row whose class or status changed. merge_gaps.py was not "
@@ -1119,9 +1126,9 @@ def finalize_section_95(changes):
     L = ["## 7. Finalize pass (2026-11-30 PT)", "",
          f"Section 7 was added by claude-opus-5-5 (finalize pass, register, digest and report synchronizer), {DATE} PT. "
          "The QA pass found E142-X-419 and E142-X-460 settled elsewhere and E142-X-470 a duplicate of the resolved "
-         "E142-X-286 (QA-A-16; 99_qa_audit.md §4); the finalize pass closed them and added cross-references, with "
-         "`research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_registers.py`, which also "
-         "regenerated the counts and §2 to §6 above from the CSV. Every row is kept, and each changed row carries "
+         "E142-X-286 (QA-A-16; 99_qa_audit.md ┬º4); the finalize pass closed them and added cross-references, with "
+         "`research_notes/Erd┼æs 142 Opus research dossier/reconciled/tools/finalize_registers.py`, which also "
+         "regenerated the counts and ┬º2 to ┬º6 above from the CSV. Every row is kept, and each changed row carries "
          f"a dated note beginning '[{TAG}'. The OEIS licence conflict asked for by the finalize task already "
          "exists as E142-X-383 (resolved), so no conflict row was added. merge_claims.py was not re-run; after any "
          "re-run of it, re-run finalize_registers.py.", ""]
@@ -1138,7 +1145,7 @@ def finalize_section_93(changes, rows, n_merge):
          "with the cluster label 'finalize-pass' and no merged_from rows. The Kelley-Meka row's glm_label is "
          "corrected (SY-G-003) and FV-C-036's row is closed as refuted (SY-G-001). New IDs continue after the "
          "last merge ID in the order added, not in TYPE order. The merge-log rows behind the new rows were not "
-         "re-linked, so the merge statistics in §1.2 are unchanged. merge_claims.py was not re-run; after any "
+         "re-linked, so the merge statistics in ┬º1.2 are unchanged. merge_claims.py was not re-run; after any "
          "re-run of it, re-run `reconciled/tools/finalize_registers.py`.", ""]
     L += table_md(["Ledger row", "Field", "Old", "New", "Reason"],
                   [(a, b, c, d, MG.md_cell(e, 300)) for a, b, c, d, e in changes])
