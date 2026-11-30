@@ -1,0 +1,37 @@
+;; Direct powerset enumeration of four ordinary interval problems.
+;; Enumerate inclusion decisions first; scan each entire subset for its APs.
+(define chosen (make-vector 16 0))
+(define best 0)
+(define total 0)
+(define optima 0)
+(define subsets 0)
+(define (all-occupied? x d left)
+  (if (= left 0) #t
+      (if (= (vector-ref chosen x) 0) #f
+          (all-occupied? (+ x d) d (- left 1)))))
+(define (bad-start? n k d x)
+  (if (> (+ x (* (- k 1) d)) n) #f
+      (if (all-occupied? x d k) #t
+          (bad-start? n k d (+ x 1)))))
+(define (bad-step? n k d)
+  (if (> (+ 1 (* (- k 1) d)) n) #f
+      (if (bad-start? n k d 1) #t (bad-step? n k (+ d 1)))))
+(define (accept! count)
+  (set! total (+ total 1))
+  (if (> count best)
+      (begin (set! best count) (set! optima 1))
+      (if (= count best) (set! optima (+ optima 1)))))
+(define (visit n k x count)
+  (if (> x n)
+      (begin (set! subsets (+ subsets 1))
+             (if (not (bad-step? n k 1)) (accept! count)))
+      (begin (vector-set! chosen x 0) (visit n k (+ x 1) count)
+             (vector-set! chosen x 1) (visit n k (+ x 1) (+ count 1)))))
+(define (check n k)
+  (set! best 0) (set! total 0) (set! optima 0) (set! subsets 0)
+  (visit n k 1 0)
+  (display (list n k subsets total best optima)) (newline))
+(check 7 4)
+(check 9 5)
+(check 11 6)
+(check 15 8)

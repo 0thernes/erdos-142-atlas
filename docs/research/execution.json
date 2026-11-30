@@ -1,0 +1,49 @@
+{
+  "cases": [
+    [
+      7,
+      4,
+      128,
+      103,
+      5,
+      9
+    ],
+    [
+      9,
+      5,
+      512,
+      456,
+      8,
+      1
+    ],
+    [
+      11,
+      6,
+      2048,
+      1912,
+      9,
+      18
+    ],
+    [
+      15,
+      8,
+      32768,
+      32084,
+      13,
+      30
+    ]
+  ],
+  "fields": [
+    "N",
+    "k",
+    "all_subsets",
+    "ap_free_subsets",
+    "maximum_size",
+    "number_of_optimizers"
+  ],
+  "total_subsets": 35456,
+  "program_sha256": "b42d89123a1d6ed2ff55fc7313932172ae0d10a4f9c22e10f4c98536c3ce9150",
+  "compiler_sha256": "5cb026879e9833304b0d8aaf16730f2d121a564c5fead8ab21005d9dd6ad269d",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "stderr_bytes": 0
+}

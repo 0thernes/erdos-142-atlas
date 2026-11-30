@@ -1,0 +1,105 @@
+{
+  "brute_force_coefficients_checked": 152,
+  "full_powersets_through": 16,
+  "matched_second_implementation_through": 75,
+  "rows": {
+    "57": {
+      "highest_degree": 18,
+      "minimum_counted_degree": 17,
+      "coefficients": [
+        13138,
+        56
+      ]
+    },
+    "58": {
+      "highest_degree": 19,
+      "minimum_counted_degree": 17,
+      "coefficients": [
+        34226,
+        187,
+        2
+      ],
+      "middle_square_minus_outer_product": -33483
+    },
+    "59": {
+      "highest_degree": 19,
+      "minimum_counted_degree": 17,
+      "coefficients": [
+        85112,
+        500,
+        4
+      ],
+      "middle_square_minus_outer_product": -90448
+    },
+    "60": {
+      "highest_degree": 19,
+      "minimum_counted_degree": 17,
+      "coefficients": [
+        200848,
+        1535,
+        6
+      ],
+      "middle_square_minus_outer_product": 1151137
+    },
+    "70": {
+      "highest_degree": 20,
+      "minimum_counted_degree": 18,
+      "coefficients": [
+        12518830,
+        206104,
+        1046
+      ],
+      "middle_square_minus_outer_product": 29384162636
+    },
+    "71": {
+      "highest_degree": 21,
+      "minimum_counted_degree": 19,
+      "coefficients": [
+        499592,
+        3122,
+        4
+      ],
+      "middle_square_minus_outer_product": 7748516
+    },
+    "72": {
+      "highest_degree": 21,
+      "minimum_counted_degree": 19,
+      "coefficients": [
+        1208154,
+        9496,
+        26
+      ],
+      "middle_square_minus_outer_product": 58762012
+    },
+    "73": {
+      "highest_degree": 21,
+      "minimum_counted_degree": 19,
+      "coefficients": [
+        2943046,
+        27077,
+        82
+      ],
+      "middle_square_minus_outer_product": 491834157
+    },
+    "74": {
+      "highest_degree": 22,
+      "minimum_counted_degree": 20,
+      "coefficients": [
+        79166,
+        278,
+        1
+      ],
+      "middle_square_minus_outer_product": -1882
+    },
+    "75": {
+      "highest_degree": 22,
+      "minimum_counted_degree": 20,
+      "coefficients": [
+        210218,
+        930,
+        2
+      ],
+      "middle_square_minus_outer_product": 444464
+    }
+  }
+}
