@@ -78,6 +78,19 @@ class AtlasOutputs(unittest.TestCase):
         if "vertices" in beta.get(18, {}):
             self.assertEqual(beta[18]["vertices"], 7207773)
 
+    def test_periods_are_witness_lengths(self) -> None:
+        cases = json.loads((ROOT / "erdos142-codex-computation" / "certificates.json").read_text())
+        records = {c["cutoff"]: c for c in cases if c["k"] == 3}
+        for row in self.data["beta3"]:
+            if "beta" not in row:
+                continue
+            d = row["D"]
+            record = records[d] if d in records else json.loads((OUT / f"beta3_D{d}.json").read_text())
+            word = record["periodic_word"]
+            self.assertEqual(row["period"], len(word), d)
+            self.assertEqual(Fraction(word.count("1"), len(word)), Fraction(row["beta"]), d)
+            self.assertGreater(row["period"], d)
+
     def test_slow_variation_ratios(self) -> None:
         sv = {row["D"]: row for row in self.data["slow_variation"]}
         self.assertEqual(sv[2]["ratio"], "2/3")

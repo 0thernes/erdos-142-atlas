@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+from dataclasses import replace
 import json
 import sys
 import unittest
@@ -58,20 +59,58 @@ class CorecursiveDedupeTests(unittest.TestCase):
     def test_subsumption_strength_lattice(self) -> None:
         c_rel = Claim(
             id="S_REL", seat="Neon", zone="Everything", cls="gap",
-            statement="relative asymptotic r_3(N) ~ f(N)",
+            statement="r_3(N) / F(N) tends to 1",
             proof_status="conjecture", evidence=["src:E1"],
             error_guarantee="relative", witness_dep="w1",
+            comparison_target="r_3(N) versus F(N)=N exp(-sqrt(log N))",
+            bound_direction="two-sided", quantifiers="as N tends to infinity", conditions="none",
         )
         c_exp = Claim(
             id="S_EXP", seat="Neon", zone="Everything", cls="gap",
-            statement="exponent limit exists",
+            statement="the logarithmic defect exponents for r_3(N) and F(N) agree",
             proof_status="conjecture", evidence=["src:E1"],
             error_guarantee="exponent", witness_dep="w2",
+            comparison_target=c_rel.comparison_target, bound_direction=c_rel.bound_direction,
+            quantifiers=c_rel.quantifiers, conditions=c_rel.conditions,
         )
         res = run_dedupe_pipeline([c_rel, c_exp])
         self.assertEqual(res["counts"]["merged_claims"], 2)  # weaker kept!
         subs = {(e["stronger"], e["weaker"]) for e in res["subsumptions"]}
         self.assertIn(("S_REL", "S_EXP"), subs)
+        self.assertTrue(check_idempotence([c_rel, c_exp])[0])
+        for changed in ({"comparison_target": ""}, {"comparison_target": "r_3(N) versus 1"},
+                        {"bound_direction": "upper"}, {"bound_direction": ""},
+                        {"conditions": "N is even"}, {"quantifiers": "along a subsequence"}):
+            with self.subTest(changed=changed):
+                self.assertFalse(run_dedupe_pipeline([c_rel, replace(c_exp, **changed)])["subsumptions"])
+        for field in ("quantifiers", "conditions", "comparison_target"):
+            unstated = [replace(c, **{field: "unspecified"}) for c in (c_rel, c_exp)]
+            self.assertFalse(run_dedupe_pipeline(unstated)["subsumptions"], field)
+
+    def test_directed_grounding_and_blocked_cycles(self) -> None:
+        def node(key, **fields):
+            return Claim(id=key, seat="audit", zone="Meta", cls="gap", statement=key, **fields)
+
+        rows = [
+            node("E", evidence=["cited proof"], supports=["A", "R", "G"]),
+            node("A", supports=["B"]), node("B", supports=["A", "C"]), node("C"),
+            node("reverse", supports=["E"]), node("unrooted", supports=["unrooted"]),
+            node("R", status="refuted", evidence=["old proof"], supports=["after_R"]),
+            node("after_R"), node("G", cycle_hint="corecursive", formula_class_guarded=False,
+                                  evidence=["cited proof"], supports=["G", "after_G"]),
+            node("after_G"), node("D", cycle_hint="definitional", supports=["from_D"]),
+            node("from_D"),
+        ]
+        stable, result, _ = check_idempotence(rows)
+        self.assertTrue(stable)
+        fp = result["fixed_point"]
+        self.assertEqual(set(fp["in_ids"]), {"E", "A", "B", "C", "D", "from_D"})
+        self.assertEqual(set(fp["out_ids"]), {"G", "R", "unrooted"})
+        self.assertEqual(set(fp["unknown_ids"]), {"reverse", "after_R", "after_G"})
+        self.assertEqual(fp["iterations"], 4)
+        cycle = next(c for c in result["cycles"] if c["nodes"] == ["A", "B"])
+        self.assertEqual(cycle["cycle_type"], "benign")
+        self.assertTrue(cycle["has_grounded_support_path"])
 
     def test_conflict_retention(self) -> None:
         a = Claim(

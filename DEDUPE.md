@@ -45,14 +45,14 @@ The loop `answer → r → answer` is the problem's self-reference. The "gauge f
 
 1. **Ingest** — claims only; no prose-only claims. Each claim has a source or a test.
 2. **Normalize** — notation, quantifiers, "eventually", `O/Ω/Θ/~`, `d>0` vs `d≠0`, non-trivial conventions, base-2 vs natural logs, `r_k` vs `r(k,N)`.
-3. **Fingerprint** — semantic hash (canonical AST + embedding); exact duplicates merge.
+3. **Fingerprint** — hash the normalized statement and typed scope and assessment fields. Preserve explicitly contested identities. The implementation uses a deterministic text normalization.
 4. **Subsume** — stronger ⇒ weaker; keep the weaker in the strength lattice (T-exponent > T-constant > T-multiplicative > T-relative? No: relative is strongest; the lattice is `relative ⇒ multiplicative ⇒ constant ⇒ exponent`).
 5. **Contradict** — create conflict nodes; never delete. A conflict is a finding, not an error.
 6. **Cycle detection** — strongly connected components; classify definitional / corecursive / vicious / benign.
 7. **Stratify** — object (sets, numbers) / construction (digit systems, forbidding families) / asymptotic (formulas, exponents) / meta (claims about claims). Edges go upward or are marked "reflection"; this avoids Russell-style paradox in the self-model.
-8. **Fixed point** — the greatest set of claims that are not refuted and have at least one evidence path; conflicts and gaps remain as layers.
+8. **Evidence closure** — propagate from direct evidence and definitional seeds along outgoing support edges. Exclude refutations and rejected cycles. Preserve conflicts and ungrounded claims in the output.
 9. **Self-audit** — coverage matrix (zones × sources); empty cells = unknown unknowns; the self-model is the graph's meta-node.
-10. **Re-dedupe** — the algorithm's own claims are in the graph; iterate until stable. The "dedupe of the dedupe" is the proof that the fixed point exists (finite graph + monotone operator ⇒ Knaster–Tarski).
+10. **Re-dedupe** — re-ingest the emitted claims. Compare claims, evidence closure, conflicts and cycles across both runs.
 
 ---
 
@@ -69,9 +69,9 @@ The `answer := r` loop is corecursive and **trivial**; the trivial fill is a "ze
 
 ---
 
-## 5. Fixed-point theorem (sketch)
+## 5. Evidence reachable in the claim graph
 
-Let `C` be a finite set of claims. Let `S: 2^C → 2^C` be monotone: adding claims cannot remove support. By Knaster–Tarski, `S` has a greatest fixed point. The "keep all gaps" rule uses the product lattice `{in, out, unknown, conflict}`; the greatest fixed point is the consensus; the conflicts are the non-monotone layer. The self-model is the greatest fixed point of the "claims about claims" operator, stratified to avoid self-reference paradox.
+After excluding refuted and disallowed cyclic entries, start with the direct-evidence and definitional seeds. Repeatedly add eligible targets of outgoing support edges from reached entries. This computes the least closed set containing the seeds. A finite graph guarantees termination. A path records the submitted support relationship. The truth of the mathematical claim still depends on its evidence. Conflict and unknown states remain visible.
 
 **Idempotence.** The dedupe of the dedupe is the same fixed point. The test `dedupe(dedupe(C)) == dedupe(C)` is the convergence criterion.
 

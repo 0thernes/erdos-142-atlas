@@ -1,21 +1,21 @@
 zone,Astra,Fable/Opus,GLM,Grok,Neon,total
-All,2,0,3,0,0,5
+All,2,0,5,0,0,7
 Anything,0,0,5,2,0,7
 Bizarre,0,0,2,2,0,4
-Creepy,1,0,17,1,1,20
-Distorted,3,0,7,12,3,25
+Creepy,1,0,19,1,1,22
+Distorted,3,0,15,12,3,33
 Everything,1,26,23,4,0,54
-Illogical,2,0,26,3,1,32
+Illogical,2,0,28,3,1,34
 Insane,0,0,0,0,0,0
 Irrational,0,0,5,1,0,6
-Meta,0,4,10,21,0,35
+Meta,0,4,15,21,0,40
 Nonsense,0,0,4,0,0,4
 Nothing,0,0,0,3,0,3
-Opposite,4,0,9,3,1,17
+Opposite,4,0,10,3,1,18
 Psycho,0,0,20,2,0,22
-Strange,3,0,3,2,0,8
-Uncanny Valley,0,0,4,4,1,9
-Unknown,4,0,8,6,0,18
-Unreasonable,0,0,6,1,0,7
+Strange,3,0,5,2,0,10
+Uncanny Valley,0,0,5,4,1,10
+Unknown,4,0,10,6,0,20
+Unreasonable,0,0,7,1,0,8
 Unusual,0,0,0,1,0,1
-Weird,3,0,14,2,0,19
+Weird,3,0,15,2,0,20

@@ -10,7 +10,7 @@ Standard-library only. Implements the ten passes over the typed claim graph:
   5. conflict      (retains both sides; never erases disagreement)
   6. scc           (Tarjan SCC cycle taxonomy: definitional / corecursive / vicious / benign + trivial-fill gauge check)
   7. stratify      (object / construction / asymptotic / meta; reflection audit)
-  8. fixed_point   (Knaster-Tarski greatest fixed point over {in, out, unknown, conflict})
+  8. fixed_point   (least closure of direct evidence and definitions under support)
   9. self_audit    (zones x seats coverage matrix + schema-violation audit + empty cells)
  10. re_dedupe     (idempotence verification: dedupe(dedupe(C)) == dedupe(C))
 
@@ -71,7 +71,7 @@ class Claim:
     cls: str
     statement: str
     quantifiers: str = "unspecified"
-    conditions: str = "none"
+    conditions: str = "unspecified"
     proof_status: str = "unverified"
     evidence: List[str] = field(default_factory=list)
     confidence: float = 0.5
@@ -86,6 +86,8 @@ class Claim:
     forbidden_steps: str = "all"
     normalization: str = "natural"
     error_guarantee: str = "unspecified"
+    comparison_target: str = ""
+    bound_direction: str = ""
     witness_dep: str = "general"
     # Derived graph metadata
     cycle_hint: str = ""
@@ -128,6 +130,8 @@ def normalize_claim(c: Claim) -> Claim:
     out.statement = normalize_text(out.statement)
     out.quantifiers = normalize_text(out.quantifiers)
     out.conditions = normalize_text(out.conditions)
+    out.comparison_target = normalize_text(out.comparison_target)
+    out.bound_direction = normalize_text(out.bound_direction)
     out.evidence = sorted({e.strip() for e in out.evidence if e and e.strip()})
     out.supports = sorted({x.strip() for x in out.supports if x and x.strip()})
     out.contradicts = sorted({x.strip() for x in out.contradicts if x and x.strip()})
@@ -143,7 +147,7 @@ def normalize_claim(c: Claim) -> Claim:
     if out.status not in VALID_STATUSES:
         errs.append(f"invalid_status:{out.status}")
     if not out.evidence and out.cycle_hint != "definitional":
-        errs.append("missing_evidence")
+        errs.append("missing_direct_evidence")
     out.schema_errors = sorted(set(errs))
     return out
 
@@ -166,6 +170,8 @@ def compute_fingerprint(c: Claim, contested: bool = False) -> str:
         "forbidden_steps": c.forbidden_steps,
         "normalization": c.normalization,
         "error_guarantee": c.error_guarantee,
+        "comparison_target": c.comparison_target,
+        "bound_direction": c.bound_direction,
         "witness_dep": c.witness_dep,
     }
     blob = json.dumps(key, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -203,7 +209,7 @@ def deduplicate_by_fingerprint(claims: Sequence[Claim]) -> Tuple[List[Claim], Di
     merged = [by_fp[fp] for fp in ordered_fps]
     # Rewrite edge targets through id_remap
     for c in merged:
-        c.supports = sorted({id_remap.get(x, x) for x in c.supports if id_remap.get(x, x) != c.id or c.cycle_hint})
+        c.supports = sorted({id_remap.get(x, x) for x in c.supports})
         c.contradicts = sorted({id_remap.get(x, x) for x in c.contradicts})
         c.subsumes = sorted({id_remap.get(x, x) for x in c.subsumes if id_remap.get(x, x) != c.id})
         if c.dual_of:
@@ -217,7 +223,7 @@ def deduplicate_by_fingerprint(claims: Sequence[Claim]) -> Tuple[List[Claim], Di
 def infer_subsumptions(claims: Sequence[Claim]) -> List[Tuple[str, str, str]]:
     """
     Detect strength-lattice subsumption edges: relative > multiplicative > constant > exponent
-    for claims sharing (host_group, length_regime, forbidden_steps, normalization).
+    only for an explicitly shared comparison target, direction and scope.
     Never deletes weaker claims; links stronger -> weaker.
     """
     edges: Set[Tuple[str, str, str]] = set()
@@ -228,10 +234,14 @@ def infer_subsumptions(claims: Sequence[Claim]) -> List[Tuple[str, str, str]]:
                 edges.add((c.id, tgt, "explicit"))
 
     # Group by domain key for automatic strength-lattice links
-    groups: Dict[Tuple[str, str, str, str], List[Claim]] = {}
+    groups: Dict[Tuple[str, ...], List[Claim]] = {}
     for c in claims:
-        if c.error_guarantee in STRENGTH_RANK and c.status != "refuted":
-            gkey = (c.host_group, c.length_regime, c.forbidden_steps, c.normalization)
+        if (c.error_guarantee in STRENGTH_RANK and c.status != "refuted"
+                and c.comparison_target not in {"", "unspecified"}
+                and c.bound_direction in {"upper", "lower", "two-sided"}
+                and c.quantifiers not in {"", "unspecified"} and c.conditions not in {"", "unspecified"}):
+            gkey = (c.host_group, c.length_regime, c.forbidden_steps, c.normalization,
+                    c.comparison_target, c.bound_direction, c.quantifiers, c.conditions)
             groups.setdefault(gkey, []).append(c)
 
     for grp in groups.values():
@@ -240,8 +250,6 @@ def infer_subsumptions(claims: Sequence[Claim]) -> List[Tuple[str, str, str]]:
         for a in grp:
             for b in grp:
                 if a.id != b.id and STRENGTH_RANK[a.error_guarantee] > STRENGTH_RANK[b.error_guarantee]:
-                    if b.id not in a.subsumes:
-                        a.subsumes = sorted(set(a.subsumes) | {b.id})
                     edges.add((a.id, b.id, f"strength_lattice:{a.error_guarantee}>{b.error_guarantee}"))
     return sorted(edges)
 
@@ -314,27 +322,47 @@ def tarjan_scc(nodes: Sequence[str], adj: Dict[str, List[str]]) -> List[List[str
     return sorted(sccs)
 
 
+def grounded_support(claims: Sequence[Claim], blocked: Set[str]) -> Tuple[Set[str], int]:
+    """A.supports contains the conclusions supported by A. Follow those arrows from seeds."""
+    eligible = {c.id: c for c in claims if c.status != "refuted" and c.id not in blocked}
+    frontier = {cid for cid, c in eligible.items() if c.evidence or c.cycle_hint == "definitional"}
+    grounded = set(frontier)
+    rounds = 1
+    while frontier:
+        descendants = {target for cid in frontier for target in eligible[cid].supports
+                       if target in eligible and target not in grounded}
+        if not descendants:
+            break
+        grounded.update(descendants)
+        frontier = descendants
+        rounds += 1
+    return grounded, rounds
+
+
 def analyze_cycles(claims: Sequence[Claim]) -> List[dict]:
     by_id = {c.id: c for c in claims}
-    adj: Dict[str, List[str]] = {c.id: [s for s in c.supports if s in by_id] for c in claims}
-    sccs = tarjan_scc(list(by_id.keys()), adj)
+    eligible = {c.id for c in claims if c.status != "refuted"}
+    adj = {cid: [s for s in by_id[cid].supports if s in eligible] for cid in eligible}
+    sccs = tarjan_scc(sorted(eligible), adj)
     results: List[dict] = []
+    blocked: Set[str] = set()
 
     for comp in sccs:
         is_cycle = len(comp) > 1 or (len(comp) == 1 and comp[0] in adj.get(comp[0], []))
         if not is_cycle:
             continue
-        comp_set = set(comp)
         hints = {by_id[nid].cycle_hint for nid in comp if by_id[nid].cycle_hint}
         has_external_evidence = any(bool(by_id[nid].evidence) for nid in comp)
         unguarded_corec = any(not by_id[nid].formula_class_guarded for nid in comp)
 
-        if "definitional" in hints:
-            ctype = "definitional"
-            action = "keep_no_external_evidence_required"
-        elif "corecursive" in hints or any("answer" in by_id[nid].statement.lower() and "sorry" in by_id[nid].statement.lower() for nid in comp):
+        if "corecursive" in hints or any("answer" in by_id[nid].statement.lower() and "sorry" in by_id[nid].statement.lower() for nid in comp):
             ctype = "corecursive"
             action = "TRIVIAL_FILL_ZERO_MODE_BLOCKED:requires_inductive_formula_class" if unguarded_corec else "gauge_fixed_by_formula_class"
+            if unguarded_corec:
+                blocked.update(comp)
+        elif "definitional" in hints:
+            ctype = "definitional"
+            action = "keep_no_external_evidence_required"
         elif has_external_evidence:
             ctype = "benign"
             action = "keep_externally_grounded"
@@ -350,6 +378,13 @@ def analyze_cycles(claims: Sequence[Claim]) -> List[dict]:
             "trivial_fill_alert": (ctype == "corecursive" and unguarded_corec),
             "action": action,
         })
+    # An ordinary cycle can have a rooted incoming support path even if none
+    # of its members has a direct citation. Unguarded cycles cannot relay it.
+    grounded, _ = grounded_support(claims, blocked)
+    for cycle in results:
+        cycle["has_grounded_support_path"] = any(n in grounded for n in cycle["nodes"])
+        if cycle["cycle_type"] == "vicious" and cycle["has_grounded_support_path"]:
+            cycle.update(cycle_type="benign", action="keep_grounded_by_support_path")
     return results
 
 
@@ -372,15 +407,13 @@ def audit_stratification(claims: Sequence[Claim]) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Pass 8: Knaster-Tarski Greatest Fixed Point on {in, out, unknown, conflict}
+# Pass 8: Reachability from evidence, with a separate conflict layer.
 # ---------------------------------------------------------------------------
 def compute_fixed_point(claims: Sequence[Claim], cycles: Sequence[dict]) -> dict:
     """
-    Monotone greatest fixed point on finite claim set C:
-      - Start with all non-refuted claims having evidence (or definitional) as candidate `in`.
-      - Remove any claim sitting inside a `vicious` cycle or an unguarded `corecursive` trivial-fill cycle.
-      - Iterate until support-closure stabilizes (Knaster-Tarski).
-      - Claims with active `contradicts` edges into `in` are layered as `conflict` (both sides preserved!).
+    Least grounded closure from direct evidence and definitions. Claims may
+    record alternative grounds. One surviving support path suffices, and
+    blocked vertices cannot relay evidence. Citations are source metadata.
     """
     vicious_nodes: Set[str] = set()
     trivial_fill_nodes: Set[str] = set()
@@ -391,30 +424,7 @@ def compute_fixed_point(claims: Sequence[Claim], cycles: Sequence[dict]) -> dict
             trivial_fill_nodes.update(cyc["nodes"])
 
     by_id = {c.id: c for c in claims}
-    in_set: Set[str] = {
-        c.id for c in claims
-        if c.status != "refuted"
-        and (bool(c.evidence) or c.cycle_hint == "definitional")
-        and c.id not in vicious_nodes
-        and c.id not in trivial_fill_nodes
-    }
-
-    # Greatest fixed point pruning: if a claim explicitly requires a support that is `out` (refuted/vicious), prune it.
-    iterations = 0
-    while True:
-        iterations += 1
-        next_in: Set[str] = set()
-        for cid in in_set:
-            c = by_id[cid]
-            if c.supports:
-                # Needs either direct evidence OR at least one surviving support
-                if c.evidence or any(s in in_set for s in c.supports):
-                    next_in.add(cid)
-            else:
-                next_in.add(cid)
-        if next_in == in_set:
-            break
-        in_set = next_in
+    in_set, iterations = grounded_support(claims, vicious_nodes | trivial_fill_nodes)
 
     # Assign 4-valued product lattice states {in, out, unknown, conflict}
     counts = {"in": 0, "out": 0, "unknown": 0, "conflict": 0}
@@ -576,6 +586,7 @@ def check_idempotence(claims: Sequence[Claim]) -> Tuple[bool, dict, dict]:
         and first["fixed_point"] == second["fixed_point"]
         and first["conflicts"] == second["conflicts"]
         and first["cycles"] == second["cycles"]
+        and first["subsumptions"] == second["subsumptions"]
     )
     return ok, first, second
 
@@ -705,6 +716,46 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
             evidence=["neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean", "FORMALIZATION.md", "lab/sparse_formal/LocalWindows.lean"],
             status="open", host_group="Z", length_regime="all_k", forbidden_steps="all",
             normalization="formal", error_guarantee="exact", witness_dep="lean:FormalAudit",
+        ),
+        Claim(
+            id="N08", seat="Neon", zone="Distorted", cls="problem",
+            statement="Three-tier polytope/SDP blindness separation on H_3(N) (repairing N06 per Astra NE1/NE2): zero-Classical.choice Lean 4.35.0 proves BOTH SA_2^full(H_3(N)) >= 4N/7 via (7,4,2) AND SoS_2+SA_2^full(H_3(N)) >= N/2 via (4,2,1) for ALL N >= 1 (strict separation LP_1 2/3 > SA_2^full >= 4/7 > SoS_2 >= 1/2 >> o(N)); exact HiGHS SA_2^full(3..20) hits 4N/7 identically at N=7,9,11..20 (confirming Astra NE2 N=7 -> 4.0)",
+            proof_status="proof-checked",
+            evidence=["neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean", "neon4-dossier/lab/results/probe_wave3_full_sa2.json"],
+            status="accepted", host_group="Z", length_regime="k=3", forbidden_steps="all",
+            normalization="size", error_guarantee="constant", witness_dep="lean:sos2_sa2_full_barrier",
+        ),
+        Claim(
+            id="N09", seat="Neon", zone="Opposite", cls="gap",
+            statement="Opposite Erdos #142 for k=4: zero-Mathlib Lean 4.35.0 proves universal quadratic lower bound N <= |A|^2 (s_4(N) >= ceil(sqrt(N))) AND infinite shifted base-5 {0,1,2} Cantor upper bound s_4(5^t) <= 3^t = (5^t)^{log_5 3}; exact Rust s_4(1..44) (20/20 match vs Astra AS20, 100% monotone) hits s_4(1)=1, s_4(5)=3, s_4(25)=9 with immediate jumps at 2, 6, 26",
+            proof_status="proof-checked",
+            evidence=["neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean", "neon4-dossier/lab/results/saturation_s4_1_44.jsonl"],
+            status="accepted", host_group="Z", length_regime="k=4", forbidden_steps="all",
+            normalization="size", error_guarantee="exponent", witness_dep="lean:opposite_erdos_142_k4_pow5_sandwich",
+        ),
+        Claim(
+            id="N10", seat="Neon", zone="Illogical", cls="bug",
+            statement="Refutation of GLM lean/Erdos142Patched.lean (P10): zero-Classical.choice Lean 4.35.0 proves 2^(Nat.log2 N) fails PatchedRelOne against N (factor-of-2 sawtooth at 2^{k+1}-1), refuting line 101 ('truncation is harmless'); moreover its Nat grammar {+,-,*,/,^,log2} cannot express any stretched-exponential N exp(-c (log N)^alpha) for alpha in (0,1)",
+            proof_status="proof-checked",
+            evidence=["neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean", "lean/Erdos142Patched.lean"],
+            status="open", host_group="Z", length_regime="all_k", forbidden_steps="all",
+            normalization="formal", error_guarantee="exact", witness_dep="lean:nat_log2_truncation_not_harmless",
+        ),
+        Claim(
+            id="N11", seat="Neon", zone="Bizarre", cls="gap",
+            statement="Positional k-AP game breakthroughs resolving Grok R41 & R71: independent Rust verification confirms Maker-Breaker k=4 Breaker-first=17 (and pushes k=5 Maker-first > 23 past Grok's N=20 OOM); first exact Avoider-Enforcer k=3 exhibits parity non-monotonicity at N=5->6->7 stabilizing at N=8; first exact Waiter-Client k=3 has threshold N=8 (discard-odd & Waiter-Maker) and parity oscillation 5->6->7 (take-odd)",
+            proof_status="computer-assisted",
+            evidence=["neon4-dossier/rust/wave3_sat4_games.rs", "neon4-dossier/lab/results/wave3_positional_games.jsonl"],
+            status="accepted", host_group="Z", length_regime="k=3..5", forbidden_steps="all",
+            normalization="game_threshold", error_guarantee="exact", witness_dep="rust:wave3_sat4_games",
+        ),
+        Claim(
+            id="N12", seat="Neon", zone="Meta", cls="error",
+            statement="Wave 3 exhaustive 848-file cross-seat audit: (1) scripts/build_white_paper.py line 66 falsely writes |states(beta_k(D))|=I_k(2D) instead of true universal I_k((k-1)D); (2) lab/out/beta3_D19.json & beta3_D20.json are 0-byte invalid JSONs; (3) opus-dossier/DOSSIER_ROUND3.md commits TRUSTED_BUILD_PLACEHOLDER & APAP_PLACEHOLDER; (4) Grok GR61 falsely asserts no saturation values in repo",
+            proof_status="verified",
+            evidence=["neon4-dossier/WAVE3_EXHAUSTIVE_FORENSIC_AUDIT.md", "scripts/build_white_paper.py", "opus-dossier/DOSSIER_ROUND3.md"],
+            status="open", host_group="Z", length_regime="all_k", forbidden_steps="all",
+            normalization="meta", error_guarantee="exact", witness_dep="audit:wave3_848_files",
         ),
         # Explicit corecursive gauge zero-mode loop (answer <-> r) to demonstrate Pass 6 detection
         Claim(

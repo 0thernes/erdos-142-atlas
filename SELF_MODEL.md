@@ -10,7 +10,7 @@ This file is the atlas looking at itself. It records the three fixed points, the
 |---|---|---|---|
 | **Truth** | the asymptotic formula `r_k(N) = (1+o(1))F_k(N)` | open; window `[1/6,1/2]` | `ATLAS.md` §1 |
 | **Method** | the fixed point of the N-flow (density increment) | 1/6 (Raghavan); 1/2 is the construction side | `ATLAS.md` §4 |
-| **Collaboration** | the fixed point of the multi-model claim graph | 154 findings; 4 seats; conflicts kept | `DEDUPE.md`, `FINDINGS.tsv` |
+| **Collaboration** | the fixed point of the multi-model claim graph | counts in the live claim graph; conflicts kept | `DEDUPE.md`, `FINDINGS.tsv` |
 
 The tragedy: the three may differ. The method's exponent 1/6 is not the truth; the collaboration's consensus is not the truth; the truth is the limit of neither. The atlas maps the differences.
 
@@ -18,7 +18,7 @@ The tragedy: the three may differ. The method's exponent 1/6 is not the truth; t
 
 ## 2. The strange loop
 
-The dossier contains a model of the dossier; the model contains a model of the model. The self-model is the greatest fixed point of the "claims about claims" operator, stratified:
+The dossier contains a model of the dossier; the model contains a model of the model. The implementation computes reachability from evidence, with a separate classification for conflicts. The following levels describe the records:
 
 ```
 object level:        sets, numbers, APs

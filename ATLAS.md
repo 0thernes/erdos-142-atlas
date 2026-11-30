@@ -470,7 +470,7 @@ The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings o
 ### 14.1 Three fixed points
 
 1. **Truth:** the asymptotic formula.
-2. **Method:** the fixed point of the N-flow at 1/6 (or whatever the next bound is).
+2. **Method:** the current lower endpoint 1/6 for the defect-exponent window, supplied by an upper bound on set size. A future proof can change the endpoint.
 3. **Collaboration:** the fixed point of the multi-model claim graph.
 
 The atlas maps the differences. The D-flow is the bridge between truth and method: it is computable, exact, and (conjecturally) slowly varying. The entropy bridge is the second bridge. The local-maxima game is the obstruction to naive recursion. The countermodel is the obstruction to naive inference.

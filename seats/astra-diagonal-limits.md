@@ -9,6 +9,20 @@
 
 For each fixed \(k\), Szemerédi gives the first inner limit. For \(k>N\), the whole interval qualifies, giving the second. Grok seat R54 previously flagged the atlas's undefined commutation assertion. These calculations supply a counterexample to its literal density interpretation. Erdős #142 asks for an explicit relative asymptotic at each fixed \(k\). A dependence on growing \(k\) would be an additional theorem. [Szemerédi (1975)](https://doi.org/10.4064/aa-27-1-199-245) · [Problem statement](https://www.erdosproblems.com/latex/142) · [Grok review](grok-report.md)
 
+## All six orders for the three-parameter density
+
+**ADL4 · conflict · derived.** Let \(a(k,D,N)\) be the maximum occupied fraction of an \(N\)-site interval avoiding \(k\)-term progressions of steps \(1,\ldots,D\). Each arrow names the variable taken to infinity next.
+
+| Order, first limit on the left | Result |
+|---|---:|
+| N → D → k, or D → N → k | 0 |
+| N → k → D, or D → k → N | 1 |
+| k → N → D, or k → D → N | 1 |
+
+For fixed \(k,D\), partitioning an interval proves subadditivity of the finite maximum, so its density tends to \(\beta_k(D)\). For fixed \(k,N\), cutoffs above \(\lfloor(N-1)/(k-1)\rfloor\) give the unrestricted problem exactly. For fixed \(N,D\), lengths above \(N\) give density one. These facts and the two-variable limits above handle all but the two orders with \(N\) first.
+
+At fixed \(k\), partition the infinite word into blocks of length \(L=(k-1)D+1\). Every progression inside a block has step at most \(D\), hence \(\beta_k(D)\le r_k(L)/L\to0\) as \(D\to\infty\). At fixed \(D\), choose primes \(p>D\) with \(p\le k\) and \(p\to\infty\) as \(k\to\infty\). Removing a single residue modulo \(p\) hits every progression with a step from \(1\) through \(D\), since its first \(p\) terms visit all residues. Thus \(\beta_k(D)\ge1-1/p\to1\). Equality of the two iterated zero limits gives no estimate on their relative rates.
+
 ## A quantitative comparison inside the nondegenerate region
 
 **ADL2 · blindspot · derived.** Take \(N\ge k\), any prime \(p\le k\), and \(D=\lfloor(N-1)/(k-1)\rfloor\). Let \(m\) be the smallest nonnegative integer with \(p^m>D\). In the interval starting at zero,

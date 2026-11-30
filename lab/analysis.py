@@ -174,7 +174,7 @@ for D in range(1, 21):
                 frac = Fraction(obj["density"])
                 beta_rows.append({
                     "D": D, "beta": str(frac), "beta_float": float(frac),
-                    "period": frac.denominator, "vertices": obj.get("vertices"),
+                    "period": len(obj["periodic_word"]), "vertices": obj.get("vertices"),
                     "edges": obj.get("edges"),
                     "first_progression_step": obj.get("first_progression", {}).get("positive_step"),
                     "source": "cached certificate",
@@ -194,7 +194,7 @@ for D in range(1, 21):
         frac = Fraction(obj["density"])
         beta_rows.append({
             "D": D, "beta": str(frac), "beta_float": float(frac),
-            "period": frac.denominator, "vertices": obj.get("vertices"),
+            "period": len(obj["periodic_word"]), "vertices": obj.get("vertices"),
             "edges": obj.get("edges"),
             "first_progression_step": obj.get("first_progression", {}).get("positive_step"),
             "source": "fresh certificate",

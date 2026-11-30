@@ -41,5 +41,9 @@ jobs:
           python -B lab/astra_step27_lower/search.py --verify-only
           python -B lab/astra_step27/replay.py --check
           python -B lab/astra_phase_breaks/replay.py
+          python -B lab/astra_multilag/replay.py
+          python -B lab/astra_multilag/replay_local.py
+          python -B lab/astra_audit/check_diagonal.py
+          python -B lab/astra_audit/check_review.py
       - name: Informational
         run: echo "CI is informational; a red run is a finding, not a barrier."
