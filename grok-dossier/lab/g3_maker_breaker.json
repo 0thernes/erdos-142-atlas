@@ -1,0 +1,6 @@
+{
+ "k3_maker_first_min_N": 5,
+ "k3_breaker_first_min_N": 10,
+ "k4_maker_first_min_N": 13,
+ "k4_breaker_first_min_N": 17
+}

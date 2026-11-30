@@ -1,0 +1,18 @@
+id	claim_a	claim_b	type	status	resolution
+CP01	FINDINGS B03: Raghavan 1/6 label verified	BOUND_ZOO B001: Raghavan 1/6 label reported; Kiral Remark 4.6 says v3 Thm 4.9 false as printed (checked: R12)	status	open	lower label wins (MERGE_PROTOCOL 3): reported until a human digest of v3; keep both rows
+CP02	C26/N1/FO12 + repo test: Salem-Spencer counting function has 'two limits'	Grok G5: limit-point set of S(N)/N^{log_3 2} is the whole interval [1, 2^{log_3 2}] (max step 1.2e-4)	value	proposed-resolved	liminf=1 and limsup=1.548563 both correct; 'two limits' wrong; rename to liminf/limsup, add limit-set test
+CP03	ATLAS/D-rows: D1 (D-flow asymptotics) is an independent program supplying evidence for O-C1	Grok R26: sandwich beta(D) <= delta(L_D) <= (1+D/L_D) beta(D) makes D1 equivalent to O-C1	strength	proposed-resolved	D1 is a reformulation; D-flow numerics are not independent evidence
+CP04	AGENTS/CONFLICTS C01: OpenAI Lean bound is 'weaker'	Grok R03: Lean exp(-c(loglog N)^{1+eta}) is stronger than Green-Tao k=4 and LSS k>=5	strength	open	keep: weaker than the paper-only headline, stronger than the refereed frontier; state the lattice
+CP05	SOURCES line 57: AI-generated sources are labelled	SOURCES tiers: OpenAI S21/S22 = P, Pollard-Codex S26 = S, Kiral S28 = W	convention	open	document a tier criterion; split by artifact (kernel-checked Lean vs prose)
+CP06	standards playbook: six-class taxonomy; tags kernel-checked/certificate-checked/paper proof/numerical/conjecture	AGENTS.md: ten classes, nine labels	convention	open	crosswalk in grok-dossier/WHITE_PAPER.md sec 2; AGENTS wins inside the repo
+CP07	MERGE_PROTOCOL sec 4: Shapley-style marginal credit	seat charters (astra/fable/glm): fixed points per bug/hole row	convention	open	score only post-dedupe canonical claims
+CP08	MERGE_PROTOCOL: conflict columns claim_a, claim_b, type, resolution, status; 'ten passes'	seats/CONFLICTS.tsv header id, claim_a, claim_b, type, status, resolution; nine passes listed	convention	open	fix protocol text to match the file
+CP09	HYPOTHESES T2: log-power shape (theta ~ 1)	Kelley-Meka (proved, #140 Lean) and OpenAI Lean (k>=4)	value	proposed-resolved	T2 refuted; keep row with status refuted
+CP10	FINDINGS D01: beta computed only to D<=13 (k=3)	lab/out/beta3_D14.json and mcode-lab: alpha_{3,D}=6/19 for D=13..16	range	proposed-resolved	update D01 range
+CP11	FINDINGS C04: certificates not archived	Ergezer 2606.04016 releases DRAT/LRAT for r_3(212) chunks; Grok G2 DRUP certificates	range	proposed-resolved	in-repo vs external; restrict C04
+CP12	ATLAS: 'construction with constant < 2.220 -> Behrend is not optimal'	Behrend 1946 constant 2.3548 already beaten by EHPS 2.2200	value	proposed-resolved	read 'EHPS' for 'Behrend'; constant-level falsifier only
+CP13	ATLAS 1-2: '#142 is the commutation of the three flows'	only the N/D link is a theorem (sandwich); N/k has no commuting-square content	strength	open	mark type=metaphor except the sandwich
+CP14	neon4 C13 Maker-Breaker k=3 (5,10)	atlas cites a single threshold	range	open	keep both move orders; add k=4 (13,17)
+CP15	Atlas pin b33be91 as 'upstream'	b33be91 is a 0thernes fork commit; upstream main d0fda09 (2026-11-29)	convention	open	pin to upstream SHA
+CP16	Raghavan abstract: exp(-c (log N)^{1/6} (loglog N)^{-1})	Raghavan Thm 1.4: (loglog N)^{-1/6}	strength	open	cite the theorem; abstract is weaker
+CP17	Cao abstract: w(3,k) <= exp(O((log k)^6 (loglog k)^6))	Cao Thm 1.4: exp(O((log k)^6 loglog k))	strength	open	cite the theorem

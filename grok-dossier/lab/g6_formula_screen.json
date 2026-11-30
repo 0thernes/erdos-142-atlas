@@ -1,0 +1,116 @@
+{
+ "C_EHPS_natural": 2.2200393521671025,
+ "results": [
+  {
+   "candidate": "N/log N",
+   "a": 0,
+   "theta": 0,
+   "b": 1,
+   "verdict": [
+    "refuted by Kelley-Meka (#140 proved)",
+    "refuted by Raghavan Thm 1.4 (if the preprint is correct)"
+   ]
+  },
+  {
+   "candidate": "N/(log N)^100",
+   "a": 0,
+   "theta": 0,
+   "b": 100,
+   "verdict": [
+    "refuted by Kelley-Meka (#140 proved)",
+    "refuted by Raghavan Thm 1.4 (if the preprint is correct)"
+   ]
+  },
+  {
+   "candidate": "N exp(-(log N)^0.1)",
+   "a": 1,
+   "theta": 0.1,
+   "b": 0,
+   "verdict": [
+    "refuted by Raghavan Thm 1.4 (if the preprint is correct)"
+   ]
+  },
+  {
+   "candidate": "N exp(-(log N)^(1/6))",
+   "a": 1,
+   "theta": 0.16666666666666666,
+   "b": 0,
+   "verdict": [
+    "passes necessary screen (proves nothing)"
+   ]
+  },
+  {
+   "candidate": "N exp(-sqrt(log N))",
+   "a": 1,
+   "theta": 0.5,
+   "b": 0,
+   "verdict": [
+    "passes necessary screen (proves nothing)"
+   ]
+  },
+  {
+   "candidate": "N exp(-2.1 sqrt(log N))",
+   "a": 2.1,
+   "theta": 0.5,
+   "b": 0,
+   "verdict": [
+    "passes necessary screen (proves nothing)"
+   ]
+  },
+  {
+   "candidate": "N exp(-2.3 sqrt(log N))",
+   "a": 2.3,
+   "theta": 0.5,
+   "b": 0,
+   "verdict": [
+    "refuted by EHPS lower bound"
+   ]
+  },
+  {
+   "candidate": "N exp(-(log N)^0.6)",
+   "a": 1,
+   "theta": 0.6,
+   "b": 0,
+   "verdict": [
+    "refuted by EHPS lower bound"
+   ]
+  },
+  {
+   "candidate": "N^0.99",
+   "a": 0.01,
+   "theta": 1,
+   "b": 0,
+   "verdict": [
+    "refuted by EHPS lower bound",
+    "refuted: not N^(1-o(1)) (Behrend)"
+   ]
+  },
+  {
+   "candidate": "EHPS shape N exp(-2.2200 sqrt(log N))",
+   "a": 2.22,
+   "theta": 0.5,
+   "b": 0,
+   "verdict": [
+    "passes necessary screen (proves nothing)"
+   ]
+  },
+  {
+   "candidate": "Behrend-1946 shape N exp(-2.3548 sqrt(log N))",
+   "a": 2.3548,
+   "theta": 0.5,
+   "b": 0,
+   "verdict": [
+    "refuted by EHPS lower bound"
+   ]
+  },
+  {
+   "candidate": "N exp(-(log N)^(1/3)) (Rankin k=5 shape)",
+   "a": 1,
+   "theta": 0.3333333333333333,
+   "b": 0,
+   "verdict": [
+    "passes necessary screen (proves nothing)"
+   ]
+  }
+ ]
+}
