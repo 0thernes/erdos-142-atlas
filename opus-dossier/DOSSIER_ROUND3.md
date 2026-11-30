@@ -100,3 +100,9 @@ r_k(N) is computable (finite search), so each rung is an arithmetical sentence o
 | G72 | gap | P1 gives indices = 1 only as λ → ∞; at fixed λ the pointwise window [r((λ+1)/2), λ] does not shrink; this is the exact quantitative form of the H1 gap |
 | G73 | blindspot | #142 for a fixed candidate f is a Π₃ sentence (not finitely refutable; independence from ZFC not excluded); no prior note recorded the arithmetical complexity of the rungs |
 | G74 | issue | A GitHub Support request to purge cached old SHAs needs the owner's signed-in web session; text prepared in `opus-dossier/round3_GITHUB_SUPPORT_REQUEST.txt` (no API exists) |
+| G75 | concern | Shared-machine contention: two parallel Mathlib-scale builds exhausted the commit limit (free virtual 5.8 GB of 71 GB) while other lanes were running. LeanAPAP failed with allocation errors. Builds now run sequentially with LEAN_NUM_THREADS=6. Multi-agent resource governance is a blindspot of the swarm design |
+| G76 | issue | openai/math on Windows: the lakefile's compatibility patches fail under Git for Windows' system-wide `core.autocrlf=true` (CRLF-converted .patch files). The fix is repo-local `core.autocrlf=false` plus process-scoped GIT_CONFIG_*. Reproducibility of the OpenAI artifact is platform-sensitive |
+
+## 7. Trusted-build status (G71, R2-L03)
+- **openai/math @ 3344da59** (sparse `lean/`, 115k Lean files; `Progressions` closure 4,774 files; ~25 patched external dependencies): build chain running; it will record `#print axioms OAI.Erdos3.manuscriptQuantitativeDensityTheorem`. TRUSTED_BUILD_PLACEHOLDER
+- **LeanAPAP @ b401f6e** (`ff`, finite-field Kelley–Meka): first attempt OOM (G75); re-queued after the OpenAI build. APAP_PLACEHOLDER
