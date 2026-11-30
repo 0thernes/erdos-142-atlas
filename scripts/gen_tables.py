@@ -507,6 +507,8 @@ add('GR69','gap','Meta','Provenance gap: BOUND_ZOO B017 cites arXiv 2606.04016 (
 add('GR70','concern','Uncanny Valley',"Trust boundary of this seat's own certificates: drat-trim verifies that the CNF (hash recorded) is UNSAT, and witnesses are re-checked in plain Python, but faithfulness of the CNF to 'AP-free subset of [N] of size >= r+1' rests on the 3-clause-per-AP encoding plus pysat CardEnc (sequential counter). That encoder is unverified code. A certificate is only as good as its encoding audit.",'seat R70 (seats/grok-report.md); lab/g2_sat_cert.py; lab/README.md (overlaps R39)','second independent encoder (e.g. totalizer vs seqcounter) and compare CNF-level results','open','derived')
 add('GR71','issue','Anything',"Neon C13 and this seat's G3 both compute the Maker-Breaker game with Maker needing a k-AP; neither handles the Avoider-Enforcer or Waiter-Client versions, which are the 'opposite' games relevant to forcing APs. Uncomputed.",'seat R71 (seats/grok-report.md); lab/g3_maker_breaker.py (overlaps neon C13, R41)','compute Avoider-Enforcer thresholds','open','derived')
 
+add("AS20","problem","Opposite","Minimum saturated four-term-free size is 7 throughout [12,16] and 8 throughout [17,20], with three minimizers at 20.","seats/astra-saturation4.md","larger intervals and growth rate open","accepted","computer-assisted")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])
