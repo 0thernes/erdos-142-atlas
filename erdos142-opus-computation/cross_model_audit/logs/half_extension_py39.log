@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\erdos142-opus-computation\cross_model_audit\copies\half_extension_run\half_extension.py", line 140, in <module>
+    main()
+  File "Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\erdos142-opus-computation\cross_model_audit\copies\half_extension_run\half_extension.py", line 126, in main
+    caps[length] = maximum_completions(0, 0, length, predecessors, caps)[0]
+  File "Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\erdos142-opus-computation\cross_model_audit\copies\half_extension_run\half_extension.py", line 40, in maximum_completions
+    search(prefix, start, prefix.bit_count())
+AttributeError: 'int' object has no attribute 'bit_count'
+exit=1

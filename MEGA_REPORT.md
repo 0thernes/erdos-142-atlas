@@ -1,7 +1,7 @@
 # ERDŐS #142 — THE MEGA REPORT
 ### For Abliterated Uncensored Heretic OpenCode Go
 
-**Edition 0.3.5.** See the [source and donor review](seats/astra-research-synthesis.md) and [finite upper and lower proofs](lab/astra_prefix_crosscheck/cutoff39.md). Numerical validation below is attributed to the snapshot and checker identified with each result.
+**Edition 0.3.6.** See the [source and donor review](seats/astra-research-synthesis.md) and [finite upper and lower proofs](lab/astra_prefix_crosscheck/cutoff39.md). Numerical validation below is attributed to the snapshot and checker identified with each result.
 **Problem:** Erdős #142 — prove an asymptotic formula for `r_k(N)`, the largest `k`-AP-free subset of `[N]`. Prize $10,000. **Open.**
 **Date:** 2026-12-01 (second pass, Manila).
 
@@ -9,7 +9,7 @@
 
 ## 0. What this folder is
 
-A self-correcting research atlas, not a paper and not a claimed solution. It contains: the prior work (Codex, Opus, Neon 4, Astra, Grok, MCode, MiniMax), the canonical synthesis (`ATLAS.md`), a 418-row error-correcting findings register, a 100-row bound register, a reproducible lab, a Lean lane, a multi-format white-paper pack, and an audit pipeline that hashes every file. The organising claim is that #142 is the commutation of three renormalisation flows — `N` (density increment), `D` (bounded differences), `k` (digital staircase) — and the honest finding is that **none of the finite work touches the asymptotic**.
+A self-correcting research atlas, not a paper and not a claimed solution. It contains: the prior work (Codex, Opus, Neon 4, Astra, Grok, MCode, MiniMax), the canonical synthesis (`ATLAS.md`), a 484-row error-correcting findings register, a 115-row bound register, a reproducible lab, a Lean lane, a multi-format white-paper pack, and an audit pipeline that hashes every file. The organising claim is that #142 is the commutation of three renormalisation flows — `N` (density increment), `D` (bounded differences), `k` (digital staircase) — and the honest finding is that **none of the finite work touches the asymptotic**.
 
 ---
 

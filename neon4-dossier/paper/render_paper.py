@@ -2,12 +2,12 @@
 """Render NEON4_ERDOS142_WHITE_PAPER.md to self-contained publication HTML + PDF.
 
 Zero external CDN dependencies: converts LaTeX math notation cleanly to Unicode/HTML
-subscripts/superscripts and embeds all 5 visually audited PNG figures as base64.
+subscripts/superscripts and links all 5 visually audited PNG figures as relative files
+(no base64).
 """
 
 from __future__ import annotations
 
-import base64
 import html
 import re
 import subprocess
@@ -130,16 +130,15 @@ def preprocess_markdown(md_text: str) -> str:
 
     out = "".join(parts)
 
-    # Embed relative PNG images as base64 data URIs
+    # Link relative PNG images (no base64; keeps the secret scanner honest)
     def _embed_img(m: re.Match[str]) -> str:
         alt, rel = m.group(1), m.group(2)
         img_path = (PAPER_DIR / rel).resolve()
         if not img_path.exists():
             raise FileNotFoundError(f"Figure not found: {img_path}")
-        b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
         return (
             f'<figure class="paper-fig">'
-            f'<img src="data:image/png;base64,{b64}" alt="{html.escape(alt)}"/>'
+            f'<img src="{html.escape(rel)}" alt="{html.escape(alt)}"/>'
             f"</figure>"
         )
 

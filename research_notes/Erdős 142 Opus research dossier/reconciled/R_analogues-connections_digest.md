@@ -33,7 +33,7 @@ Prepared for the user by claude-opus-5-5 (workflow 2, cluster reconciler "analog
 | [N], k ≥ 4 | k=4 N/(log N)^c [PR]; k≥5 N·e^{−(log log N)^{c_k}} [PP]; claimed N·e^{−c_k(log N)^{ε_k}} for all k (OpenAI 159, paper-only) [AI] | N·e^{−c(log N)^{1/⌈log₂k⌉}} (Rankin/O'Bryant) [PR] | open | as above | C-025–C-027, C-048 |
 | Z/NZ, 3-AP | within a factor 2 of [N] [DER] | same | ratio convergence open | as [N] | C-040 |
 | F_3^n (cap sets) | 2.7551^n (Ellenberg–Gijswijt) [PR] | refereed 2.2202^n (FunSearch) [PR]; 2.2292^n (Lu) [PP]; 2.2296^n* (LaVerdi, AI-assisted, depends on Lu) [AI] | capacity exists (Fekete); value open; no fixed cap is optimal via products [PP] | polynomial method vs products and search | C-001–C-012 |
-| F_p^n, p large | ((0.8414+o(1))p)^n [DER from EG] | (cp)^n, any c < √(7/24) = 0.540 [PP] | δ/n ∈ [0.1727, log 2) | B vs A | C-029, C-030, C-042 |
+| F_p^n, p large | ((0.8414+o(1))p)^n [DER from EG] | (cp)^n, any c < √(7/24) = 0.540 [PP] | δ/n ∈ [0.1727, log 2) **[Finalize pass 2026-11-30 PT (QA-A-22): read δ/n ∈ [0.1726, 0.6161], or [0.1726, 0.6156] if 555tery's block lemma holds: the lower end is −ln J_∞ = 0.172647 (J_∞ = 0.8414343723) rounded down, the upper end is ln(1/√(7/24)) = 0.616072, or ln(1/√(73/250)) = 0.615501, rounded up]** | B vs A | C-029, C-030, C-042 |
 | F_5^n, 4-AP | 5^n/n^c [PR]; N^{1−c} open (Green P9(iii)) | ≥ r₃(F_5^n) ≥ 3.271^n [PP] | slice rank provably useless (Karingula–Lovett) [PP] | increments only | C-034–C-037, C-031 |
 | Z_4^n, 3-AP | 3.61^n (CLP 2017) [PR] | 3^{n−o(n)} (Elsholtz–Pach, via EHPS §1) [PR as cited] | open | B | C-038, C-039 |
 | F_q[t], 3-AP | = F_q^n | = F_q^n | as F_q^n | B (the model *is* the problem) | C-056 |

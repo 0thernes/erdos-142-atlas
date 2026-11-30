@@ -9,10 +9,11 @@ Prepared for the user by claude-opus-5-5 (workflow 2, merger M2 (gap registry an
 - 1943 phase-1 gap rows from 21 files became 1735 rows: 348 rows merged into 140 groups (hand-reviewed near-duplicates; 0 exact-duplicate groups found). Every merged row keeps every member's text and origin.
 - 25 rows of GLM's FINDINGS.tsv that no phase-1 row lists were imported, marked 'imported from GLM (unverified)'; one more (X16) maps to an existing row.
 - 2 rows were added from critique 90 (§4 F11 and §7 item 7), the only 90 items no phase-1 row registered.
-- Total: **1764 rows** (1762 from the M2 merge and 2 added in the finalize pass, §8), of which 1241 are open or unknown and **82 are high severity**. All ten classes are present.
+- Total: **1764 rows** (1762 from the M2 merge and 2 added in the finalize pass, §8), of which 1235 are open or unknown and **76 are high severity**. All ten classes are present.
 - Sub-problems of 91 without a linked row: none.
 - 14 statuses were updated from later evidence (notes 25, 27 and 97); disagreements between same-subject rows were kept as separate rows with 'See also' links (88 links).
 - Finalize pass (2026-11-30 PT): 5 rows reclassified, 9 statuses updated and 2 rows added, each with a dated note in the row (§8).
+- Finalize fixes (2026-11-30 PT; verifier findings FV-01 and FV-02): 6 statuses updated, 2 rows reviewed and kept open, 8 'See also' links added and a note added to E142-G-1763, each dated in the row (§9).
 
 ## 1. How it was built
 
@@ -69,24 +70,24 @@ Severity rules, in order (fixed and refuted rows are low; accepted rows are low 
 |---|---|---|---|
 | bug | 16 | 9 | 0 |
 | error | 268 | 96 | 2 |
-| issue | 295 | 174 | 3 |
+| issue | 295 | 173 | 2 |
 | problem | 75 | 58 | 6 |
-| concern | 152 | 127 | 38 |
+| concern | 152 | 122 | 33 |
 | dilemma | 32 | 24 | 10 |
 | conflict | 19 | 8 | 2 |
 | gap | 680 | 557 | 7 |
 | hole | 82 | 69 | 13 |
 | blindspot | 145 | 119 | 1 |
-| **total** | 1764 | 1241 | 82 |
+| **total** | 1764 | 1235 | 76 |
 
 ### 2.2 By status
 
 | Status | Rows |
 |---|---|
-| open | 1228 |
+| open | 1222 |
 | unknown | 13 |
 | accepted | 114 |
-| fixed | 375 |
+| fixed | 381 |
 | refuted | 34 |
 | **total** | 1764 |
 
@@ -94,9 +95,9 @@ Severity rules, in order (fixed and refuted rows are low; accepted rows are low 
 
 | Severity | Rows |
 |---|---|
-| high | 82 |
+| high | 76 |
 | medium | 1027 |
-| low | 655 |
+| low | 661 |
 | **total** | 1764 |
 
 ### 2.4 Class by status
@@ -105,9 +106,9 @@ Severity rules, in order (fixed and refuted rows are low; accepted rows are low 
 |---|---|---|---|---|---|
 | bug | 9 | 0 | 1 | 6 | 0 |
 | error | 96 | 0 | 4 | 167 | 1 |
-| issue | 172 | 2 | 36 | 79 | 6 |
+| issue | 171 | 2 | 36 | 80 | 6 |
 | problem | 57 | 1 | 16 | 1 | 0 |
-| concern | 126 | 1 | 15 | 6 | 4 |
+| concern | 121 | 1 | 15 | 11 | 4 |
 | dilemma | 24 | 0 | 8 | 0 | 0 |
 | conflict | 8 | 0 | 6 | 1 | 4 |
 | gap | 551 | 6 | 7 | 107 | 9 |
@@ -475,7 +476,7 @@ bug: 16, error: 268, issue: 295, problem: 75, concern: 152, dilemma: 32, conflic
 
 ## 4. High-severity rows with next steps
 
-82 rows, ordered by class. The reason column gives the rule that fired.
+76 rows, ordered by class. The reason column gives the rule that fired.
 
 | ID | Class | Status | Title | Next step | Reason |
 |---|---|---|---|---|---|
@@ -483,7 +484,6 @@ bug: 16, error: 268, issue: 295, problem: 75, concern: 152, dilemma: 32, conflic
 | E142-G-0022 | error | open | Raghavan v3 Lemma 4.4: the written proof does not support its error terms | Note it in any write-up that cites Raghavan. Outreach to the author is the user's decision, and the user writes it (00 §(c)). | Bears on how the k = 3 upper record (Raghavan 1/6, Kiral) may be stated; the report must label it. |
 | E142-G-0287 | issue | open | Identity behind the account jleng01 is asserted without evidence | Refer to 'account jleng01' only. \\|\\| FA-G-061: Write 'the account jleng01'; no identity claims. \\|\\| SC-G-108: Refer to the account name only. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0288 | issue | open | Forum account named as a person without verification | Write 'the forum user jleng01'. | Privacy or security matter in files that are or may become public; needs the user's decision. |
-| E142-G-0289 | issue | open | [XOO finding] Forum handle mapped to a real name by inference | Keep [UNVERIFIED]. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0580 | problem | open | No method-limit theorem for 3-APs | Transplant the obstruction to Bohr sets; test first in F_q^n (SP-39). | Central open sub-question of #142 itself; the report must state it as open, with its exact form. |
 | E142-G-0581 | problem | open | The ratio question is open for every fixed k | See the sub-problem chain SP-05, SP-50, SP-55. | Central open sub-question of #142 itself; the report must state it as open, with its exact form. |
 | E142-G-0582 | problem | open | Regular variation of r_k is open | Look for an AP-specific near-lossless gluing inequality r(lambda N) >= (lambda - o(1)) r(N), or for extremizer information on typical dyadic scales; record any literature hit in ML nulls. \\|\\| CO-G-055: None computational; it is the regular-variation sub-proble… | Central open sub-question of #142 itself; the report must state it as open, with its exact form. |
@@ -491,9 +491,7 @@ bug: 16, error: 268, issue: 295, problem: 75, concern: 152, dilemma: 32, conflic
 | E142-G-0584 | problem | open | The asymptotic formula itself and the order of magnitude are open | Climb the precision ladder rung by rung, each rung stated formally (SP-04). | Central open sub-question of #142 itself; the report must state it as open, with its exact form. |
 | E142-G-0585 | problem | open | [G12] Order of magnitude unknown | None (open mathematics). | Central open sub-question of #142 itself; the report must state it as open, with its exact form. |
 | E142-G-0655 | concern | open | Raghavan's preprint unrefereed | Line-by-line check by a non-Claude lane and a human specialist; watch for a journal version. \\|\\| SC-G-072: Line-by-line verification by a human specialist; check Kiral's other errata. | Bears on how the k = 3 upper record (Raghavan 1/6, Kiral) may be stated; the report must label it. |
-| E142-G-0656 | concern | open | Identity inferred from a forum handle | Write 'the forum user jleng01' unless a human confirms. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0657 | concern | open | robots.txt of erdosproblems.com | User decision: human fetches only, or the teorth database. | Crawler-policy or licence matter that needs the user's decision before publication. |
-| E142-G-0658 | concern | open | Internal absolute paths in this cluster's ledgers | User decision on redaction before any push; do not edit the ledgers from this lane. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0659 | concern | open | Characterising identifiable forum users | User decision on how public files name forum users. \\|\\| KR-G-071: Do not name identities without confirmation. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0660 | concern | open | The shared folder kept changing; our files are now public | Decision for the user: whether to scrub absolute paths and how to handle the public copies. CO files use project-relative paths only. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0661 | concern | open | Our notes are in the public repository, committed by other agents | User decision: keep, scrub or remove our folders in the public repository; decide whether later files should be published. \\|\\| XCA-G-060: User decision. \\|\\| XG1-G-101: user decision; keep our new files free of personal data | Privacy or security matter in files that are or may become public; needs the user's decision. |
@@ -502,12 +500,9 @@ bug: 16, error: 268, issue: 295, problem: 75, concern: 152, dilemma: 32, conflic
 | E142-G-0664 | concern | open | Third-party OpenAI material in a public repository | User decision; link by commit SHA instead of copying. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0665 | concern | open | Model-authored upstream outreach (#8740) | User to confirm authorship and decide on follow-ups. \\|\\| XOO-G-133: User decides whether to amend the pin. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0666 | concern | open | Crawler-policy workarounds on erdosproblems.com | Decision for the user (human fetches or the teorth DB). | Crawler-policy or licence matter that needs the user's decision before publication. |
-| E142-G-0667 | concern | open | Absolute local path in a ledger's text | Decision for the user (redact before any push). | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0668 | concern | open | Crawler policy of erdosproblems.com | User decision: human fetches or the teorth database only. | Crawler-policy or licence matter that needs the user's decision before publication. |
-| E142-G-0669 | concern | open | Internal absolute paths in inputs | User decision (files not edited by this cluster). | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0670 | concern | open | Several lanes reached erdosproblems.com despite robots.txt | Use human-fetched pages and the teorth database. | Crawler-policy or licence matter that needs the user's decision before publication. |
 | E142-G-0671 | concern | open | Crawler-policy workarounds in the ledgers | Decision for the user: human-fetched pages plus the teorth database. | Crawler-policy or licence matter that needs the user's decision before publication. |
-| E142-G-0672 | concern | open | Absolute local paths in note 09 and both ledgers | Decision for the user (redaction in a future commit); this register uses project-relative paths only. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0673 | concern | open | Identifiable forum users described in note 13 | Decision for the user: redact names in the report. | Privacy or security matter in files that are or may become public; needs the user's decision. |
 | E142-G-0674 | concern | open | Kıral's AI-generated removal of the log log loss is unverified | Human check of the two-case split and the local Chang lemma; an independent non-Claude check; specialist review. \\|\\| XOO-G-080: Specialist review (91 SP-14). | Bears on how the k = 3 upper record (Raghavan 1/6, Kiral) may be stated; the report must label it. |
 | E142-G-0675 | concern | open | 555tery's constant has no independent kernel replay | Pinned sandboxed replay by a non-Claude lane (user approval). | Bears on how the k = 3 lower record (EHPS, 555tery, Strjker) may be stated; the report must label it. |
@@ -868,7 +863,7 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-0015 | low | accepted | F03 Cyclic Z/NZ even-modulus wraparound degeneracy (Def A: d != 0 vs Def B: 3 distinct elements) | XNE-G-003 | state the convention whenever Z/NZ values are quoted | SP-32 |
 | E142-G-0287 | high | open | Identity behind the account jleng01 is asserted without evidence | ML-G-030, FA-G-061, SC-G-108 | Refer to 'account jleng01' only. \\|\\| FA-G-061: Write 'the account jleng01'; no identity claims. \\|\\| SC-G-108: Refer to the account name only. | SP-56 |
 | E142-G-0288 | high | open | Forum account named as a person without verification | XCA-G-046 | Write 'the forum user jleng01'. |  |
-| E142-G-0289 | high | open | [XOO finding] Forum handle mapped to a real name by inference | XOO-G-127 | Keep [UNVERIFIED]. |  |
+| E142-G-0289 | low | fixed | [XOO finding] Forum handle mapped to a real name by inference | XOO-G-127 | Keep [UNVERIFIED]. |  |
 | E142-G-0290 | medium | open | Ledger corrections never merged back into notes 06 and 07 | AC-G-058 | This reconciliation records every correction (AC CSVs, 2026-11-30); the final report must use the corrected statements; notes stay unchanged as evidence. |  |
 | E142-G-0291 | medium | open | Inconsistent labels for unrefereed preprints in 06 and 07 | AC-G-059 | Use the claim_tag/qualifier scheme of AC_claims for all statements. |  |
 | E142-G-0292 | medium | open | 07's resolution limit reads like a structural theorem | AC-G-103 | Keep it labelled [INFERENCE]. | SP-04 |
@@ -1245,9 +1240,9 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | ID | Sev | Status | Title | Members | Next step | SP |
 |---|---|---|---|---|---|---|
 | E142-G-0655 | high | open | Raghavan's preprint unrefereed | BG-G-006, SC-G-072 | Line-by-line check by a non-Claude lane and a human specialist; watch for a journal version. \\|\\| SC-G-072: Line-by-line verification by a human specialist; check Kiral's other errata. | SP-14 |
-| E142-G-0656 | high | open | Identity inferred from a forum handle | BG-G-094 | Write 'the forum user jleng01' unless a human confirms. |  |
+| E142-G-0656 | low | fixed | Identity inferred from a forum handle | BG-G-094 | Write 'the forum user jleng01' unless a human confirms. |  |
 | E142-G-0657 | high | open | robots.txt of erdosproblems.com | BG-G-110 | User decision: human fetches only, or the teorth database. |  |
-| E142-G-0658 | high | open | Internal absolute paths in this cluster's ledgers | BG-G-111 | User decision on redaction before any push; do not edit the ledgers from this lane. |  |
+| E142-G-0658 | low | fixed | Internal absolute paths in this cluster's ledgers | BG-G-111 | User decision on redaction before any push; do not edit the ledgers from this lane. |  |
 | E142-G-0659 | high | open | Characterising identifiable forum users | BG-G-112, KR-G-071 | User decision on how public files name forum users. \\|\\| KR-G-071: Do not name identities without confirmation. |  |
 | E142-G-0660 | high | open | The shared folder kept changing; our files are now public | CO-G-095 | Decision for the user: whether to scrub absolute paths and how to handle the public copies. CO files use project-relative paths only. |  |
 | E142-G-0661 | high | open | Our notes are in the public repository, committed by other agents | DL-G-002, XCA-G-060, XG1-G-101, XG2-G-168 | User decision: keep, scrub or remove our folders in the public repository; decide whether later files should be published. \\|\\| XCA-G-060: User decision. \\|\\| XG1-G-101: user decision; keep our new files… |  |
@@ -1256,12 +1251,12 @@ Columns: ID; severity; status; title; member rows (phase-1 local IDs, or the imp
 | E142-G-0664 | high | open | Third-party OpenAI material in a public repository | FA-G-081 | User decision; link by commit SHA instead of copying. |  |
 | E142-G-0665 | high | open | Model-authored upstream outreach (#8740) | FA-G-082, XOO-G-133 | User to confirm authorship and decide on follow-ups. \\|\\| XOO-G-133: User decides whether to amend the pin. | SP-04 |
 | E142-G-0666 | high | open | Crawler-policy workarounds on erdosproblems.com | KR-G-085 | Decision for the user (human fetches or the teorth DB). |  |
-| E142-G-0667 | high | open | Absolute local path in a ledger's text | KR-G-086 | Decision for the user (redact before any push). |  |
+| E142-G-0667 | low | fixed | Absolute local path in a ledger's text | KR-G-086 | Decision for the user (redact before any push). |  |
 | E142-G-0668 | high | open | Crawler policy of erdosproblems.com | LO-G-030 | User decision: human fetches or the teorth database only. |  |
-| E142-G-0669 | high | open | Internal absolute paths in inputs | LO-G-094 | User decision (files not edited by this cluster). |  |
+| E142-G-0669 | low | fixed | Internal absolute paths in inputs | LO-G-094 | User decision (files not edited by this cluster). |  |
 | E142-G-0670 | high | open | Several lanes reached erdosproblems.com despite robots.txt | ML-G-062 | Use human-fetched pages and the teorth database. |  |
 | E142-G-0671 | high | open | Crawler-policy workarounds in the ledgers | SC-G-105 | Decision for the user: human-fetched pages plus the teorth database. |  |
-| E142-G-0672 | high | open | Absolute local paths in note 09 and both ledgers | SC-G-106 | Decision for the user (redaction in a future commit); this register uses project-relative paths only. |  |
+| E142-G-0672 | low | fixed | Absolute local paths in note 09 and both ledgers | SC-G-106 | Decision for the user (redaction in a future commit); this register uses project-relative paths only. |  |
 | E142-G-0673 | high | open | Identifiable forum users described in note 13 | SC-G-107 | Decision for the user: redact names in the report. |  |
 | E142-G-0674 | high | open | Kıral's AI-generated removal of the log log loss is unverified | UP-G-002, XOO-G-080 | Human check of the two-case split and the local Chang lemma; an independent non-Claude check; specialist review. \\|\\| XOO-G-080: Specialist review (91 SP-14). | SP-14; SP-47 |
 | E142-G-0675 | high | open | 555tery's constant has no independent kernel replay | UP-G-070 | Pinned sandboxed replay by a non-Claude lane (user approval). |  |
@@ -2714,4 +2709,42 @@ Section 8 was added by claude-opus-5-5 (finalize pass, register, digest and repo
 | E142-G-1764 | new row |  | concern, fixed, low | Inferred real identity of a forum account in older files (redacted 2026-11-30) |
 
 Rows now: 1764 (1762 from the M2 merge, 2 added here).
+
+## 9. Finalize fixes (2026-11-30 PT)
+
+Section 9 was added by claude-opus-5-5 (finalize pass, finalize fixer), 2026-11-30 PT. The workflow's final verification found that the finalize privacy pass had scrubbed the files that eight older privacy rows name without closing those rows (FV-02), and that the raw logs kept by that pass match the repository's `*.log` ignore rule and were never committed (FV-01). `research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_verifier_fixes.py` therefore closed six of the rows as fixed and kept two open, each with a dated note; added the FV-01 fact to E142-G-1763; added 'See also' links in both directions between the older rows and E142-G-1763 or E142-G-1764; closed the six single-member origin rows in their cluster files with the same date; recomputed severity with M2's own `severity_for()`; and regenerated §2, §3.10, §4 and §5 above (its log is `finalize_verifier_fixes_log.json` in the same folder). Nothing was deleted. merge_gaps.py and finalize_registers.py were not re-run; after a re-run of either, re-run finalize_verifier_fixes.py.
+
+| Registry or cluster row | Field | Old | New | Reason or note |
+|---|---|---|---|---|
+| E142-G-0658 | status | open | fixed | FV-02: Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository hist… |
+| E142-G-0658 | severity | high | low | severity rule for the new status (severity_for) |
+| reconciled/BG_gaps.csv BG-G-111 | status | open | fixed | origin of E142-G-0658 (FV-02) |
+| E142-G-0658 | detail (See also) |  |  | both ways with E142-G-1763 |
+| E142-G-0667 | status | open | fixed | FV-02: Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository hist… |
+| E142-G-0667 | severity | high | low | severity rule for the new status (severity_for) |
+| reconciled/KR_gaps.csv KR-G-086 | status | open | fixed | origin of E142-G-0667 (FV-02) |
+| E142-G-0667 | detail (See also) |  |  | both ways with E142-G-1763 |
+| E142-G-0669 | status | open | fixed | FV-02: Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository hist… |
+| E142-G-0669 | severity | high | low | severity rule for the new status (severity_for) |
+| reconciled/LO_gaps.csv LO-G-094 | status | open | fixed | origin of E142-G-0669 (FV-02) |
+| E142-G-0669 | detail (See also) |  |  | both ways with E142-G-1763 |
+| E142-G-0672 | status | open | fixed | FV-02: Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository hist… |
+| E142-G-0672 | severity | high | low | severity rule for the new status (severity_for) |
+| reconciled/SC_gaps.csv SC-G-106 | status | open | fixed | origin of E142-G-0672 (FV-02) |
+| E142-G-0672 | detail (See also) |  |  | both ways with E142-G-1763 |
+| E142-G-0289 | status | open | fixed | FV-02: Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository his… |
+| E142-G-0289 | severity | high | low | severity rule for the new status (severity_for) |
+| reconciled/XOO_gaps.csv XOO-G-127 | status | open | fixed | origin of E142-G-0289 (FV-02) |
+| E142-G-0289 | detail (See also) |  |  | both ways with E142-G-1764 |
+| E142-G-0656 | status | open | fixed | FV-02: Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository his… |
+| E142-G-0656 | severity | high | low | severity rule for the new status (severity_for) |
+| reconciled/BG_gaps.csv BG-G-094 | status | open | fixed | origin of E142-G-0656 (FV-02) |
+| E142-G-0656 | detail (See also) |  |  | both ways with E142-G-1764 |
+| E142-G-0287 | detail (note) |  |  | Finalize pass 2026-11-30 PT: status reviewed (FV-02) and kept open. The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository h… |
+| E142-G-0287 | detail (See also) |  |  | both ways with E142-G-1764 |
+| E142-G-0659 | detail (note) |  |  | Finalize pass 2026-11-30 PT: status reviewed (FV-02) and kept open. The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository h… |
+| E142-G-0659 | detail (See also) |  |  | both ways with E142-G-1764 |
+| E142-G-1763 | detail (note) |  |  | Finalize pass 2026-11-30 PT (FV-01): the three raw logs named above match the repository's *.log ignore rule (.gitignore line 22), are untracked and appear in no commit (read-only git check, 2026-11-30 PT), so their project-root paths have not been published; the main branch holds the scrubbed pros… |
+
+Rows now: 1764 (1762 from the M2 merge, 2 added in the finalize pass); 76 high severity, 1235 open or unknown.
 

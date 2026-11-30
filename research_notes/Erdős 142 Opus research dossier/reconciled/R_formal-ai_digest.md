@@ -75,7 +75,7 @@ apap's finite-field file has no local `sorry`, but it imports `DummyPositivity.l
 | L3, Comparator target | Erdős #3 (`ReciprocalProgressionTheorem`) only. Lean v4.34.1, Mathlib d13f23b; axioms propext, Quot.sound, Classical.choice; `enable_nanoda: false` | oai-math-revised log; McBurnett and MathVet CSVs | kernel-checked per third parties (FA-C-074, 087, 088) |
 
 - The Lean follows a Part-I-style amplification route (H_{j+1} = κH_j²), **not** the paper's triangular-cell iteration (FA-C-094). The proof that is certified is unreadable; the argument that is readable is uncertified.
-- OpenAI's own labeling conflicts: CONTENTS.md puts "(Lean)" next to the L1 bound, docs/159.md excludes it, and formalization.yaml omits the family (FA-C-060, 083, 084).
+- OpenAI's own labeling conflicts: CONTENTS.md puts "(Lean)" next to the L1 bound, lean/docs/159.md excludes it, and formalization.yaml omits the family (FA-C-060, 083, 084). [Finalize pass 2026-11-30 PT (QA-A-24): the path is lean/docs/159.md in openai/math, corrected here and in §7.]
 - Static audit: 4,774 files and 1,122,983 lines, with zero escape hatches (FA-C-085, 086).
 - Trust base: a single kernel. No team replay. No run in comparator's strictest setting (every run prebuilt the solution). No lean4checker or nanoda run with a primary log (FA-C-090).
 
@@ -184,7 +184,7 @@ apap's finite-field file has no local `sorry`, but it imports `DummyPositivity.l
 ## 7. Conflicts summary (54 rows)
 
 - **Open (7):**
-  - OpenAI's labeling: CONTENTS.md versus docs/159.md and formalization.yaml (FA-X-004).
+  - OpenAI's labeling: CONTENTS.md versus lean/docs/159.md and formalization.yaml (FA-X-004).
   - The basis of /3's "[Er81] now known for all k ≥ 3" (FA-X-005).
   - apap's README (1/9) versus its Lean statement (1/12) (FA-X-006).
   - The missing Lean transport for #3 in PR #6898 (FA-X-010).

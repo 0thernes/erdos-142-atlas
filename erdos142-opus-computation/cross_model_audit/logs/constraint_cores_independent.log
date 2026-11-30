@@ -1,0 +1,6 @@
+{"families": 256, "density_equal_4/9": 54, "density_above_4/9": 202, "density_below_4/9": 0}
+
+real	0m33.806s
+user	0m0.046s
+sys	0m0.092s
+exit=0

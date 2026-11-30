@@ -1,0 +1,169 @@
+{
+ "table": {
+  "3": {
+   "1e10": {
+    "lnN": "23.0258509299",
+    "lower_bound_deficits": {
+     "explicit_digit_construction": "8.469760138",
+     "Behrend_form_2sqrt(2ln2)": "11.299665",
+     "OBryant_Elkin_explicit": "10.02463841",
+     "EHPS_2024_form": "10.65291636",
+     "Behrend_construction_CLT_estimate": "9.804473423",
+     "Behrend_construction_exact_DP": "9.541762581"
+    },
+    "upper_bound_deficits": {
+     "Roth_N/lnlnN_C=1": "1.143145002",
+     "BloomSisask2020_N/(lnN)^(1+c'),c'->0": "3.136617538",
+     "KelleyMeka_c=0.01": "0.01298727313",
+     "BloomSisask2023_c=0.01": "0.01416959048",
+     "Raghavan2026_c=0.01": "0.005377425244",
+     "hypothetical_(lnN)^(1/6)_c=0.01": "0.01686692633",
+     "KelleyMeka_c=0.1": "0.1298727313",
+     "BloomSisask2023_c=0.1": "0.1416959048",
+     "Raghavan2026_c=0.1": "0.05377425244",
+     "hypothetical_(lnN)^(1/6)_c=0.1": "0.1686692633",
+     "KelleyMeka_c=1.0": "1.298727313",
+     "BloomSisask2023_c=1.0": "1.416959048",
+     "Raghavan2026_c=1.0": "0.5377425244",
+     "hypothetical_(lnN)^(1/6)_c=1.0": "1.686692633"
+    },
+    "explicit_digit_construction_is": "base-3 digits {0,1} (exact count)",
+    "best_lower": "explicit_digit_construction",
+    "gap_best_lower_minus_each_upper": {
+     "Roth_N/lnlnN_C=1": {
+      "gap_nats": "7.326615136",
+      "gap_decimal_digits": "3.1819085",
+      "upper_over_lower_ratio_log10": "3.1819085"
+     },
+     "BloomSisask2020_N/(lnN)^(1+c'),c'->0": {
+      "gap_nats": "5.3331426",
+      "gap_decimal_digits": "2.3161544",
+      "upper_over_lower_ratio_log10": "2.3161544"
+     },
+     "KelleyMeka_c=0.01": {
+      "gap_nats": "8.456772865",
+      "gap_decimal_digits": "3.6727298",
+      "upper_over_lower_ratio_log10": "3.6727298"
+     },
+     "BloomSisask2023_c=0.01": {
+      "gap_nats": "8.455590548",
+      "gap_decimal_digits": "3.6722163",
+      "upper_over_lower_ratio_log10": "3.6722163"
+     },
+     "Raghavan2026_c=0.01": {
+      "gap_nats": "8.464382713",
+      "gap_decimal_digits": "3.6760347",
+      "upper_over_lower_ratio_log10": "3.6760347"
+     },
+     "hypothetical_(lnN)^(1/6)_c=0.01": {
+      "gap_nats": "8.452893212",
+      "gap_decimal_digits": "3.6710449",
+      "upper_over_lower_ratio_log10": "3.6710449"
+     },
+     "KelleyMeka_c=0.1": {
+      "gap_nats": "8.339887407",
+      "gap_decimal_digits": "3.6219671",
+      "upper_over_lower_ratio_log10": "3.6219671"
+     },
+     "BloomSisask2023_c=0.1": {
+      "gap_nats": "8.328064233",
+      "gap_decimal_digits": "3.6168323",
+      "upper_over_lower_ratio_log10": "3.6168323"
+     },
+     "Raghavan2026_c=0.1": {
+      "gap_nats": "8.415985886",
+      "gap_decimal_digits": "3.6550162",
+      "upper_over_lower_ratio_log10": "3.6550162"
+     },
+     "hypothetical_(lnN)^(1/6)_c=0.1": {
+      "gap_nats": "8.301090875",
+      "gap_decimal_digits": "3.605118",
+      "upper_over_lower_ratio_log10": "3.605118"
+     },
+     "KelleyMeka_c=1.0": {
+      "gap_nats": "7.171032825",
+      "gap_decimal_digits": "3.11434",
+      "upper_over_lower_ratio_log10": "3.11434"
+     },
+     "BloomSisask2023_c=1.0": {
+      "gap_nats": "7.05280109",
+      "gap_decimal_digits": "3.0629926",
+      "upper_over_lower_ratio_log10": "3.0629926"
+     },
+     "Raghavan2026_c=1.0": {
+      "gap_nats": "7.932017614",
+      "gap_decimal_digits": "3.4448315",
+      "upper_over_lower_ratio_log10": "3.4448315"
+     },
+     "hypothetical_(lnN)^(1/6)_c=1.0": {
+      "gap_nats": "6.783067505",
+      "gap_decimal_digits": "2.9458488",
+      "upper_over_lower_ratio_log10": "2.9458488"
+     }
+    },
+    "headline_gap": {
+     "best_lower": "explicit_digit_construction",
+     "best_lower_deficit": "8.469760138",
+     "best_upper_constants_1": "BloomSisask2020_N/(lnN)^(1+c'),c'->0",
+     "best_upper_deficit": "3.136617538",
+     "gap_nats": "5.3331426",
+     "gap_log10_factor": "2.3161544"
+    }
+   },
+   "1e100": {
+    "lnN": "230.258509299",
+    "lower_bound_deficits": {
+     "explicit_digit_construction": "84.69760138",
+     "Behrend_form_2sqrt(2ln2)": "35.73267821",
+     "OBryant_Elkin_explicit": "33.88200534",
+     "EHPS_2024_form": "33.68747941",
+     "Behrend_construction_CLT_estimate": "35.05935494"
+    },
+    "upper_bound_deficits": {
+     "Roth_N/lnlnN_C=1": "1.693632475",
+     "BloomSisask2020_N/(lnN)^(1+c'),c'->0": "5.439202631",
+     "KelleyMeka_c=0.01": "0.01573444061",
+     "BloomSisask2023_c=0.01": "0.01830072984",
+     "Raghavan2026_c=0.01": "0.004551634457",
+     "hypothetical_(lnN)^(1/6)_c=0.01": "0.02475726212",
+     "KelleyMeka_c=0.1": "0.1573444061",
+     "BloomSisask2023_c=0.1": "0.1830072984",
+     "Raghavan2026_c=0.1": "0.04551634457",
+     "hypothetical_(lnN)^(1/6)_c=0.1": "0.2475726212",
+     "KelleyMeka_c=1.0": "1.573444061",
+     "BloomSisask2023_c=1.0": "1.830072984",
+     "Raghavan2026_c=1.0": "0.4551634457",
+     "hypothetical_(lnN)^(1/6)_c=1.0": "2.475726212"
+    },
+    "explicit_digit_construction_is": "base-3 digits {0,1} (exact count)",
+    "best_lower": "EHPS_2024_form",
+    "gap_best_lower_minus_each_upper": {
+     "Roth_N/lnlnN_C=1": {
+      "gap_nats": "31.99384694",
+      "gap_decimal_digits": "13.894751",
+      "upper_over_lower_ratio_log10": "13.894751"
+     },
+     "BloomSisask2020_N/(lnN)^(1+c'),c'->0": {
+      "gap_nats": "28.24827678",
+      "gap_decimal_digits": "12.268071",
+      "upper_over_lower_ratio_log10": "12.268071"
+     },
+     "KelleyMeka_c=0.01": {
+      "gap_nats": "33.67174497",
+      "gap_decimal_digits": "14.623453",
+      "upper_over_lower_ratio_log10": "14.623453"
+     },
+     "BloomSisask2023_c=0.01": {
+      "gap_nats": "33.66917868",
+      "gap_decimal_digits": "14.622339",
+      "upper_over_lower_ratio_log10": "14.622339"
+     },
+     "Raghavan2026_c=0.01": {
+      "gap_nats": "33.68292778",
+      "gap_decimal_digits": "14.62831",
+      "upper_over_lower_ratio_log10": "14.62831"
+     },
+     "hypothetical_(lnN)^(1/6)_c=0.01": {
+      "gap_nats": "33.66272215",
+      "gap_decimal_digits": "14.619534",
+      "upper_over_lower

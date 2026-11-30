@@ -1,0 +1,46 @@
+url	status	evidence
+https://arxiv.org/abs/2402.17995	verified	HTTP 200
+https://arxiv.org/html/2603.27045v3	verified	HTTP 200
+https://doi.org/10.1007/s10623-010-9398-4	verified	HTTP 200
+https://github.com/0thernes/erdos-142-atlas	verified	HTTP 200
+https://github.com/0thernes/erdos-142-atlas/blob/056b43a/seats/astra-short-intervals.md	verified	Git object exists at 056b43a
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/FORMALIZATION.md	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/SCALE_COMPARISON.md	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/SOURCES.md	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/lab/astra_complement/README.md	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/lab/astra_lasserre2/README.md	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/lab/astra_lasserre2/check.py	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/lab/astra_prefix_crosscheck/cutoff39.md	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/seats/astra-constant-replay.md	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/seats/astra-diagonal-limits.md	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/seats/astra-disjoint-packing.md	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/seats/astra-formula-audit.md	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee45/seats/astra-psd-windows.md	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/blob/104dee455f91360e21a75b4fd79f651cf8b79f4d/lab/astra_prefix_crosscheck/cutoff39.md	verified	Git object exists at 104dee455f91360e21a75b4fd79f651cf8b79f4d
+https://github.com/0thernes/erdos-142-atlas/blob/140b780/ATLAS.md	verified	Git object exists at 140b780
+https://github.com/0thernes/erdos-142-atlas/blob/33f77fc/docs/research/SCIENTIFIC_REVIEW.md	verified	Git object exists at 33f77fc
+https://github.com/0thernes/erdos-142-atlas/blob/417d84fd92f43c9b6f5c661caa3040b8720cd2e4/lab/astra_heisenberg/odd-axioms.txt	verified	Git object exists at 417d84fd92f43c9b6f5c661caa3040b8720cd2e4
+https://github.com/0thernes/erdos-142-atlas/blob/690a786f82b1c47b071b6c8a28407dccc331508d/lab/astra_heisenberg/five.md	verified	Git object exists at 690a786f82b1c47b071b6c8a28407dccc331508d
+https://github.com/0thernes/erdos-142-atlas/blob/7282a08/neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md	verified	Git object exists at 7282a08
+https://github.com/0thernes/erdos-142-atlas/blob/85f3e1a/lab/astra_moonlab/README.md	verified	Git object exists at 85f3e1a
+https://github.com/0thernes/erdos-142-atlas/blob/c2e9592e67892fa4df2477fd02012fc5e1b8799f/neon4-dossier/tsotchke-bridge/results/beta3_D52_strict_drop.txt	verified	Git object exists at c2e9592e67892fa4df2477fd02012fc5e1b8799f
+https://github.com/0thernes/erdos-142-atlas/blob/c2e9592e67892fa4df2477fd02012fc5e1b8799f/neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt	verified	Git object exists at c2e9592e67892fa4df2477fd02012fc5e1b8799f
+https://github.com/0thernes/erdos-142-atlas/tree/104dee45/erdos142-codex-computation	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/tree/104dee45/lab	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/tree/104dee45/lab/astra_prefix_crosscheck	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/tree/104dee45/mcode-lab	verified	Git object exists at 104dee45
+https://github.com/0thernes/erdos-142-atlas/tree/140b780/lab/astra_donor_replay	verified	Git object exists at 140b780
+https://github.com/0thernes/erdos-142-atlas/tree/260d6de41805aa3a92e0a3ea7175a6c50c08fc72/lab/astra_prefix_crosscheck	verified	Git object exists at 260d6de41805aa3a92e0a3ea7175a6c50c08fc72
+https://github.com/0thernes/erdos-142-atlas/tree/417d84fd92f43c9b6f5c661caa3040b8720cd2e4/lab/astra_heisenberg	verified	Git object exists at 417d84fd92f43c9b6f5c661caa3040b8720cd2e4
+https://github.com/0thernes/erdos-142-atlas/tree/7482daf	verified	HTTP 200
+https://github.com/0thernes/unsolved-problems-mega-atlas/blob/bbf1178034658a79de2584756a5be4cbd0bf75c9/research/runs/COMB-041_tsotchke_attacks/results/comb041.json	verified	Pinned Git object exists at bbf1178034658a79de2584756a5be4cbd0bf75c9, blob SHA-256 15a31a2e98c9c225205459f3064137472777a38776aeea5f749b5b7fd56775e3; public web page returned HTTP 503 on last fetch.
+https://github.com/Tsotchke-Corporation	verified	HTTP 200
+https://github.com/tsotchke	verified	HTTP 200
+https://link.springer.com/article/10.1007/s10623-020-00769-0	verified	HTTP 200
+https://oeis.org/A334187	verified	HTTP 200
+https://sburer.github.io/papers/012-liftproject.pdf	verified	HTTP 200
+https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html	verified	HTTP 200
+https://www.erdosproblems.com/142	verified	HTTP 200
+https://www.lebesgue.fr/sites/default/files/proceedings_WCC/WCC_2019_paper_53.pdf	verified	HTTP 200
+https://www.yvesedel.de/Papers/multCap.pdf	verified	HTTP 200
+https://github.com/0thernes/erdos-142-atlas/blob/cdf883561648f76644a5ea49fa417eb3b3da2909/grok-dossier/TSOTCHKE_MAP.md	verified	Pinned raw GitHub file returned HTTP 200 and includes the 1632-support, 28-point row.

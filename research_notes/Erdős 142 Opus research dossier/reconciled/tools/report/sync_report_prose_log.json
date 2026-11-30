@@ -1,0 +1,310 @@
+{
+ "banner": "AI-assisted working document, not peer-reviewed.",
+ "author": "Prepared for the user by claude-opus-5-5 (finalize pass, register, digest and report synchronizer), 2026-11-30 PT.",
+ "date_pt": "2026-11-30",
+ "runs": [
+  {
+   "reconstructed": true,
+   "source": "99_qa_audit.md section 7.4 as first generated, which quoted the run-1 log",
+   "report": "reports/Erd\u0151s 142 Opus research dossier.md",
+   "report_sha256_before": "2980b85addfceb2209443f40b8fb9054be485f44d681c854a43509b87735cd0c",
+   "report_sha256_after": "4e3347fb9c4e9bb0fa24e09d3c37764c3acc3ced550e06e344787123021c50ec",
+   "report_sha256_after_fill_tables": "c057e17c57afb74b701c822f53f5679401beaee690dcac1a6e2bef009ab91529",
+   "edits": [
+    {
+     "kind": "sub",
+     "anchor": "Prepared for the user by claude-opus-5-5 (workflow 2, report",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "1,870 claim rows became 1,717 global claims (28 refuted; 360",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "of 1,717 merged claims, 1,029 are confirmed, 300 corrected,",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "recorded only in merge-log row XMC-C-046, with no claims-led",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "## 13. Errors, contradictions and refutations: 569 merged co",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "| E142-X-286 vs E142-X-470 | Rankin's publication year | 196",
+     "result": "applied"
+    },
+    {
+     "kind": "line",
+     "anchor": "The registers are honest about their own residue, and the re",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "The 65 open conflicts, generated from the CSV;",
+     "result": "applied"
+    },
+    {
+     "kind": "after",
+     "anchor": "44 merged groups were split again because their rows disagre",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "recorded in merge-log rows only, with no claims-ledger row)",
+     "result": "applied"
+    },
+    {
+     "kind": "tail",
+     "anchor": "**QA note (30 November).** Facts adopted from other teams",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "| \u03b2\u2085(6) = 11/17 | XMC check A (merge-log XMC-C-046 only; no",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "| OEIS data are CC BY-SA 4.0 | glm-a check (merge-log only;",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "| the grammar-patched statement is vacuous | glm-a, note 97",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "## 15. Gaps, holes and blindspots: 1,762 registered rows, 1,",
+     "result": "applied"
+    },
+    {
+     "kind": "after",
+     "anchor": "14 statuses were updated from later evidence (notes 25, 27 a",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "### 15.1 The 85 high-severity rows",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "Two uncorrected errors that a report writer would be likely",
+     "result": "applied"
+    },
+    {
+     "kind": "line",
+     "anchor": "**QA note (30 November): five rows are misclassified as bugs",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "lowest for the formal-variants note (2.3%) and the plateau n",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "QA reviewer B's privacy scan of 119 workflow-2 files;",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "(no registry row lists all of them yet)",
+     "result": "applied"
+    },
+    {
+     "kind": "sub",
+     "anchor": "(the unredacted lines remain in the repository history and i",
+     "result": "applied"
+    },
+    {
+     "kind": "after",
+     "anchor": "a re-run of `fill_tables.py` would undo this unless the gene",
+     "result": "applied"
+    },
+    {
+     "kind": "para",
+     "anchor": "Finalize pass (30 November 2026 PT).",
+     "result": "applied"
+    }
+   ]
+  },
+  {
+   "script": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/report/sync_report_prose.py",
+   "script_sha256": "66f66bfa22fbef4aa2580114f0aad7c0c7ecafc2a3d03777e87c6362a0ebe673",
+   "report": "reports/Erd\u0151s 142 Opus research dossier.md",
+   "report_sha256_before": "c057e17c57afb74b701c822f53f5679401beaee690dcac1a6e2bef009ab91529",
+   "report_sha256_after": "100246b57cdebbe5323afeb6d41c3c74d602524e3d802feb3ea03f8f27113ed8",
+   "values": {
+    "raw_claims": 1870,
+    "n_claims": 1719,
+    "n_fin_c": 2,
+    "merge_claims": 1717,
+    "conf": 1031,
+    "corr": 300,
+    "ref": 29,
+    "unv": 90,
+    "nc": 269,
+    "unv_nc": 359,
+    "conf_in": 837,
+    "n_conf": 569,
+    "open_conf": 62,
+    "raw_gaps": 1943,
+    "n_gaps": 1764,
+    "n_fin_g": 2,
+    "merge_gaps": 1762,
+    "open_g": 1228,
+    "unk_g": 13,
+    "openunk": 1241,
+    "high": 82,
+    "reclass": 5,
+    "status": 9,
+    "b5": "E142-C-1718",
+    "oeis": "E142-C-1719",
+    "g_paths": "E142-G-1763",
+    "g_ident": "E142-G-1764",
+    "adopted": 1546,
+    "unl": 1389,
+    "adopted_new": 53,
+    "unl_new": 51,
+    "fv": 4.7
+   },
+   "edits": [
+    {
+     "kind": "sub",
+     "anchor": "Prepared for the user by claude-opus-5-5 (workflow 2, report",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "1,870 claim rows became 1,717 global claims (28 refuted; 360",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "of 1,717 merged claims, 1,029 are confirmed, 300 corrected, ",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "recorded only in merge-log row XMC-C-046, with no claims-led",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "## 13. Errors, contradictions and refutations: 569 merged co",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "| E142-X-286 vs E142-X-470 | Rankin's publication year | 196",
+     "result": "present"
+    },
+    {
+     "kind": "line",
+     "anchor": "The registers are honest about their own residue, and the re",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "The 65 open conflicts, generated from the CSV;",
+     "result": "present"
+    },
+    {
+     "kind": "after",
+     "anchor": "44 merged groups were split again because their rows disagre",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "recorded in merge-log rows only, with no claims-ledger row)",
+     "result": "present"
+    },
+    {
+     "kind": "tail",
+     "anchor": "**QA note (30 November).** Facts adopted from other teams",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "| \u03b2\u2085(6) = 11/17 | XMC check A (merge-log XMC-C-046 only; no ",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "| OEIS data are CC BY-SA 4.0 | glm-a check (merge-log only; ",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "| the grammar-patched statement is vacuous | glm-a, note 97 ",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "## 15. Gaps, holes and blindspots: 1,762 registered rows, 1,",
+     "result": "present"
+    },
+    {
+     "kind": "after",
+     "anchor": "14 statuses were updated from later evidence (notes 25, 27 a",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "### 15.1 The 85 high-severity rows",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "Two uncorrected errors that a report writer would be likely ",
+     "result": "present"
+    },
+    {
+     "kind": "line",
+     "anchor": "**QA note (30 November): five rows are misclassified as bugs",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "lowest for the formal-variants note (2.3%) and the plateau n",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "QA reviewer B's privacy scan of 119 workflow-2 files;",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "(no registry row lists all of them yet)",
+     "result": "present"
+    },
+    {
+     "kind": "sub",
+     "anchor": "(the unredacted lines remain in the repository history and i",
+     "result": "present"
+    },
+    {
+     "kind": "after",
+     "anchor": "a re-run of `fill_tables.py` would undo this unless the gene",
+     "result": "present"
+    },
+    {
+     "kind": "para",
+     "anchor": "Finalize pass (30 November 2026 PT).",
+     "result": "replaced"
+    }
+   ]
+  }
+ ]
+}

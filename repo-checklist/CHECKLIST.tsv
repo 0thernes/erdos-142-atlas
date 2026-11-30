@@ -1,0 +1,91 @@
+id	status	detail
+A01	pass	README with a one-line purpose
+A02	pass	Badge ribbon
+A03	pass	Quickstart that works from a clean clone
+A04	pass	Usage examples
+A05	partial	no demo media; the white-paper PDF is the only rendered artefact
+A06	pass	LICENSE
+A07	pass	CHANGELOG
+A08	pass	Semantic version, tags and a single version source
+A09	pass	Automated tests that pass
+A10	pass	Informational CI
+A11	pass	Releases
+A12	pass	.gitignore
+A13	pass	.gitattributes and .editorconfig
+A14	pass	CONTRIBUTING guide
+A15	pass	CODE_OF_CONDUCT
+A16	pass	SECURITY.md
+A17	pass	SUPPORT.md
+A18	pass	Issue templates
+A19	pass	About description and topics
+A20	pass	docs/ folder
+A21	pass	Architecture Decision Records
+A22	pass	CITATION.cff
+A23	pass	Clean history and correct identity
+A24	pass	No secrets, build output or huge files committed
+A25	pass	Cross-platform CI
+A26	pass	Social preview image
+A27	pass	Pages demo or docs site
+A28	n/a	not applicable to this repository
+A29	pass	ROADMAP.md
+A30	pass	Labels for the finding classes
+A31	pass	Task runner with one-word commands
+A32	pass	Agent entry points: AGENTS.md canonical, plus CLAUDE.md, GEMINI.md, Cursor rules, llms.txt
+A33	pass	Environment and configuration documented
+A34	n/a	not applicable to this repository
+A35	pass	Data, migrations, backups and an offsite repo mirror
+A36	n/a	not applicable to this repository
+A37	n/a	not applicable to this repository
+A38	n/a	not applicable to this repository
+A39	pass	Third-party licensing and attribution
+A40	pass	AI components pinned, evaluated and budgeted
+A41	n/a	not applicable to this repository
+A42	pass	Maintenance status
+A43	n/a	not applicable to this repository
+A44	pass	FAQ and glossary
+A45	n/a	not applicable to this repository
+B01	pass	Reproducible build from a clean clone
+B02	n/a	not applicable to this repository
+B03	pass	Determinism checks
+B04	pass	CLAIMS.md ledger
+B05	pass	Falsifiable tests per claim
+B06	pass	Negative tests
+B07	pass	Regression test per fixed bug
+B08	pass	Golden and snapshot tests
+B09	n/a	not applicable to this repository
+B10	pass	Property-based tests
+B11	pass	Differential testing
+B12	pass	Reference implementation as test oracle
+B13	pass	Mutation testing
+B14	pass	Metamorphic testing
+B15	n/a	not applicable to this repository
+B16	n/a	not applicable to this repository
+B17	pass	Static analysis and linters, report-only
+B18	pass	Strict type checking
+B19	n/a	not applicable to this repository
+B20	pass	Numeric and floating-point stability
+B21	n/a	not applicable to this repository
+B22	pass	Formal specification and proof
+B23	pass	Design model checking
+B24	pass	Verified implementation language
+B25	pass	Bounded model checking of real code
+B26	n/a	not applicable to this repository
+B27	n/a	not applicable to this repository
+B28	pass	Controls and multiple seeds
+B29	n/a	The mathematical certificates establish exact finite claims. The annealing and spectral studies report descriptive measurements without hypothesis tests.
+B30	n/a	The finite optimum certificates have exact rational values. The exploratory experiments report observations on explicit seeds or finite matrices; their generalization uncertainty is unresolved.
+B31	n/a	no multiple comparisons are performed; the atlas reports exact values and recorded conflicts rather than a family of tests
+B32	pass	Pre-registration of hypotheses
+B33	n/a	not applicable to this repository
+B34	pass	AI hallucination and regression evals
+B35	pass	Security scanning, report-only, with optional SBOM
+B36	pass	Threat model
+B37	pass	Release hashes and checksums
+B38	pass	Build provenance and attestations
+B39	pass	Data checksums and dataset versioning
+B40	pass	Audit trail
+B41	pass	Limitations and real-vs-metaphor
+B42	pass	What would prove us wrong
+B43	pass	Replication protocol
+B44	pass	Independent replication
+B45	pass	Peer and red-team review

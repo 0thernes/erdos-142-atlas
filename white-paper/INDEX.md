@@ -24,3 +24,16 @@ Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathem
 JSON, YAML and XML contain the meta record, section text, and every column of both registers. The XSD validates the XML structure. CSV mirrors the findings register. The workbook contains both full registers, metadata, a section index and chunked section text.
 
 The verified build used Python 3.14, Markdown 3.10.2, PyYAML 6.0.3, pypdf 6.13.2 and Chrome 158.0.8127.37. Install the Python packages with `python -m pip install Markdown==3.10.2 PyYAML==6.0.3 pypdf==6.13.2`. Set `CHROME_BIN` if the browser is not on a standard path. Run `python scripts/build_white_paper.py` from the repository root. A rendering failure exits with an error before replacing the previous pack.
+
+
+## Pack extras
+
+| File | Role |
+|---|---|
+| `CHANGELOG.md` | version history of the pack |
+| `HARDENING_LOG.md` | build, checks, known limits, AI disclosure |
+| `LINK_STATUS.tsv` | primary-source HTTP status, fetched 2026-12-01 |
+| `ERDOS_142_ATLAS.zip` | the whole pack as one archive |
+| `MANIFEST.sha256` | SHA-256 of every pack file except itself |
+
+**Appendices I–T** cover the original idea register, Tsotchke fit and execution, the density ladder, relaxation models, interval and complement results, contributor provenance, and independent proofs and finite checks.

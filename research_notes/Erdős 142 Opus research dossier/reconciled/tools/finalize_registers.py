@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # AI-assisted working document, not peer-reviewed.
 # Prepared for the user by claude-opus-5-5 (finalize pass, register, digest and report synchronizer), 2026-11-30 PT.
 """Finalize pass for the registers of the Erd\u0151s #142 dossier (2026-11-30 PT).
@@ -32,6 +31,13 @@ style and line terminator; the whole file is re-parsed afterwards and every
 other record must be byte-identical. The md generators are checked against
 the current files first (--check-md): regenerating from unedited CSVs must
 reproduce the existing generated sections exactly.
+
+Revised by claude-opus-5-5 (finalize pass, finalize fixer), 2026-11-30 PT, so
+that a re-run stays idempotent after finalize_verifier_fixes.py: add_row()
+accepts an existing new row whose cells differ from the declared row only by
+later dated notes or 'See also' links appended to them, and put_tail() keeps
+any later top-level section (94 section 9) instead of truncating it. The edits
+and the generated text are otherwise unchanged.
 
 Usage (paths resolve from this file's location; nothing outside the notes
 folder is written; no network access):
@@ -73,6 +79,8 @@ AUTHOR = ("Prepared for the user by claude-opus-5-5 (finalize pass, register, di
 DATE = "2026-11-30"
 TAG = "Finalize pass 2026-11-30 PT"
 FIN_CLUSTER = "finalize-pass"
+# a dated note or 'See also' link appended to a cell by a later pass (finalize_verifier_fixes.py)
+LATER_NOTE = re.compile(r" \[(?:" + re.escape(TAG) + r"|See also E142-G-\d{4} )[^\]]*\]")
 
 
 def rel(p):
@@ -197,7 +205,9 @@ class RawCSV:
         key = values[self.header[0]]
         row = [values.get(h, "") for h in self.header]
         if key in self.idx:
-            if self.rows[self.idx[key]] != row:
+            cur = self.rows[self.idx[key]]
+            # later passes may append dated notes or 'See also' links to a row added here
+            if cur != row and [LATER_NOTE.sub("", c) for c in cur] != row:
                 sys.exit(f"{rel(self.path)}: {key} exists with different content")
             self.events.append({"key": key, "op": "add_row", "result": "already applied"})
             return False
@@ -1111,17 +1121,26 @@ def main():
             path.write_bytes(data)
         log["files"].append({"file": rel(path), "sha256_before": before, "sha256_after": sha_bytes(data), "line_ending": "CRLF" if eol[path] == "\r\n" else "LF",
                              "regenerated": "counts and tables from the CSV; finalize section"})
-    LOG.write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # ASCII-only JSON (non-ASCII escaped), LF line endings
+    LOG.write_bytes((json.dumps(log, ensure_ascii=True, indent=1) + "\n").encode("ascii"))
     print("written; log:", rel(LOG))
 
 
 def put_tail(text, heading, block):
     k = text.find("\n" + heading)
+    rest = ""
     if k >= 0:
+        j = text.find("\n## ", k + 1)  # keep any later top-level section (added by a later pass)
+        rest = text[j + 1:] if j >= 0 else ""
         text = text[:k + 1]
     if not text.endswith("\n\n"):
         text = text.rstrip("\n") + "\n\n"
-    return text + block
+    out = text + block
+    if rest:
+        if not out.endswith("\n\n"):
+            out = out.rstrip("\n") + "\n\n"
+        out += rest
+    return out
 
 
 def finalize_section_94(changes, rows, n_merge):

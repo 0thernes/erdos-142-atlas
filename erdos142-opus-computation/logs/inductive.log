@@ -1,0 +1,24 @@
+k=3 range [10, 211]
+  A   params={'a_sqrt': 3.1343, 'b_loglog': -1.8079, 'c': -2.6401} rms=0.0285 oos_rmse=0.0232
+  A0  params={'a_sqrt': 1.316, 'c': -1.4888} rms=0.0340 oos_rmse=0.0411
+  B   params={'a': 0.2227, 'theta': 1.1674} rms=0.0285 oos_rmse=0.0221
+  C   params={'a_lnN': 0.3287, 'b': -0.1863} rms=0.0291 oos_rmse=0.0252
+  C3  params={'b': -0.368} rms=0.0413 oos_rmse=0.0357
+  K   params={'a_ln19': 10.0626, 'c': -10.5824} rms=0.0405 oos_rmse=0.056
+  R   params={'a_loglog': 1.2988, 'c': -0.6409} rms=0.0427 oos_rmse=0.0605
+k=4 range [10, 142]
+  A   params={'a_sqrt': 1.6351, 'b_loglog': -0.7673, 'c': -1.5209} rms=0.0188 oos_rmse=0.0115
+  A0  params={'a_sqrt': 0.8386, 'c': -0.9847} rms=0.0201 oos_rmse=0.0191
+  B   params={'a': 0.1155, 'theta': 1.2804} rms=0.0190 oos_rmse=0.0059
+  C   params={'a_lnN': 0.2162, 'b': -0.1794} rms=0.0187 oos_rmse=0.0085
+  C3  params={'b': -0.8143} rms=0.1030 oos_rmse=0.1314
+  K   params={'a_ln19': 6.2665, 'c': -6.6118} rms=0.0227 oos_rmse=0.0282
+  R   params={'a_loglog': 0.8037, 'c': -0.4143} rms=0.0236 oos_rmse=0.0308
+k=5 range [10, 115]
+  A   params={'a_sqrt': 0.2973, 'b_loglog': 0.1465, 'c': -0.4089} rms=0.0357 oos_rmse=0.0696
+  A0  params={'a_sqrt': 0.4521, 'c': -0.5163} rms=0.0357 oos_rmse=0.0503
+  B   params={'a': 0.0683, 'theta': 1.2447} rms=0.0362 oos_rmse=0.0477
+  C   params={'a_lnN': 0.1183, 'b': -0.0882} rms=0.0359 oos_rmse=0.0468
+  C3  params={'b': -1.0846} rms=0.1608 oos_rmse=0.1938
+  K   params={'a_ln19': 3.3422, 'c': -3.5087} rms=0.0357 oos_rmse=0.0532
+  R   params={'a_loglog': 0.4274, 'c': -0.2018} rms=0.0357 oos_rmse=0.0541

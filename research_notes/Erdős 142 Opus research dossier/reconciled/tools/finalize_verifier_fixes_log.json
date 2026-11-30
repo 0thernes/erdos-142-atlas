@@ -1,0 +1,1186 @@
+{
+ "banner": "AI-assisted working document, not peer-reviewed.",
+ "author": "Prepared for the user by claude-opus-5-5 (finalize pass, finalize fixer), 2026-11-30 PT.",
+ "date_pt": "2026-11-30",
+ "runs": [
+  {
+   "script": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_verifier_fixes.py",
+   "script_sha256": "90826817cc21df3fd49a9a9cc3c092fe889672d0e01f693d681b9073409e198e",
+   "started_pt": "2026-11-30 10:33:07",
+   "first_before": {
+    "report": "292258ffc2f1259ae21fc7553255bf7e5024894c792ff7250d821f30da6fe481",
+    "qa": "ed3d8c560addbb78a6a152e61a026c6e0e9f1529b0435f819a0836dc649a4aa6",
+    "files": {
+     "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv": "2b807f976b82cfbf3ad345de0dbfd9581c8e30ad963b674488d6e2304f31be46",
+     "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/BG_gaps.csv": "71ccb70247d185c37d987452d76ba287572f912eeea486da005129c3a0051284",
+     "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/KR_gaps.csv": "38750649fe81ad022788abbef19ef110c67f3f4995e3e24b16f362e303ff9d10",
+     "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/LO_gaps.csv": "35de65106c05d117bbd7851595a4877d3590e95af51cce8ddd2016fcf9ad829d",
+     "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SC_gaps.csv": "1e428be3fab638232fca98b6f01dd18fc5a3ddda0939298922f0a25be28a78c5",
+     "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XOO_gaps.csv": "4efc83b9eaabbbca7b02c0b9a9fb6d3b094074661604c35e03d6c8b170f3fb85",
+     "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.md": "e5a5bfe049374e7819bbcde63c424eb884503440c1d84b3d628d8a751070e280",
+     "research_notes/Erd\u0151s 142 Opus research dossier/97_synthesis_reasoning_modes.md": "ba6a677dea72dd79627ac50c55e64a26d45f5d2b65d94cd97adcdd26d61c577e",
+     "reports/Erd\u0151s 142 Opus research dossier.md": "292258ffc2f1259ae21fc7553255bf7e5024894c792ff7250d821f30da6fe481",
+     "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/report/assert_numbers.py": "3f4789ad2377950574fa050c817e6d69f748168ee7475eeb6ef6590376b985d7",
+     "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_registers.py": "a5e8bf01eecd11d8a557c8260986f96880ae37d86393f50644e6c3e8a2dd6563",
+     "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/report/sync_report_prose.py": "14b9ca85b49ae31d441b54f9ae368c7527595c25d9486f024be67547b5c7458b",
+     "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_qa_section.py": "ea83f2b4028bcac533d2101e0938d982252c144af93bfb70529e8c55c4766ea3",
+     "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md": "ed3d8c560addbb78a6a152e61a026c6e0e9f1529b0435f819a0836dc649a4aa6"
+    },
+    "gap_values": {
+     "n": 1764,
+     "fin": 2,
+     "merge": 1762,
+     "open": 1228,
+     "unknown": 13,
+     "accepted": 114,
+     "fixed": 375,
+     "refuted": 34,
+     "openunk": 1241,
+     "high": 82,
+     "medium": 1027,
+     "low": 655,
+     "links": 88,
+     "m2_links": 88,
+     "status_updates": 9,
+     "reclass": 5,
+     "hi_concern_dilemma": 48,
+     "hi_abs_path": 10,
+     "err_rows": 268,
+     "err_high": 2
+    }
+   },
+   "status": "complete",
+   "finished_pt": "2026-11-30 10:33:13",
+   "values": {
+    "before": {
+     "n": 1764,
+     "fin": 2,
+     "merge": 1762,
+     "open": 1228,
+     "unknown": 13,
+     "accepted": 114,
+     "fixed": 375,
+     "refuted": 34,
+     "openunk": 1241,
+     "high": 82,
+     "medium": 1027,
+     "low": 655,
+     "links": 88,
+     "m2_links": 88,
+     "status_updates": 9,
+     "reclass": 5,
+     "hi_concern_dilemma": 48,
+     "hi_abs_path": 10,
+     "err_rows": 268,
+     "err_high": 2
+    },
+    "after": {
+     "n": 1764,
+     "fin": 2,
+     "merge": 1762,
+     "open": 1222,
+     "unknown": 13,
+     "accepted": 114,
+     "fixed": 381,
+     "refuted": 34,
+     "openunk": 1235,
+     "high": 76,
+     "medium": 1027,
+     "low": 661,
+     "links": 96,
+     "m2_links": 88,
+     "status_updates": 15,
+     "reclass": 5,
+     "hi_concern_dilemma": 43,
+     "hi_abs_path": 6,
+     "err_rows": 268,
+     "err_high": 2
+    },
+    "shares": {
+     "corr": {
+      "AC": 11.9,
+      "BG": 35.0,
+      "CO": 18.2,
+      "DL": 0.0,
+      "FA": 14.9,
+      "FV": 4.7,
+      "IL": 10.3,
+      "IU": 11.3,
+      "KR": 21.7,
+      "LO": 23.5,
+      "ML": 20.1,
+      "PL": 0.0,
+      "SC": 13.8,
+      "SY": 0.0,
+      "UP": 15.4
+     },
+     "unv": {
+      "AC": 31.1,
+      "BG": 16.0,
+      "CO": 13.1,
+      "DL": 100.0,
+      "FA": 11.0,
+      "FV": 14.0,
+      "IL": 23.1,
+      "IU": 27.4,
+      "KR": 13.7,
+      "LO": 24.8,
+      "ML": 14.6,
+      "PL": 8.0,
+      "SC": 28.0,
+      "SY": 29.2,
+      "UP": 17.6
+     },
+     "n_dl": 6,
+     "n_sy": 24,
+     "total": 1870,
+     "dl_unv": 6
+    },
+    "constants": {
+     "behrend": "2.354820",
+     "ehps": "2.220039",
+     "tery": "2.219010"
+    },
+    "git": {
+     "head": "3649ea1",
+     "origin_main": "3649ea1",
+     "logs": [
+      {
+       "file": "erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log",
+       "ignore_rule": ".gitignore:22:*.log",
+       "tracked": false,
+       "commits": 0
+      },
+      {
+       "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log",
+       "ignore_rule": ".gitignore:22:*.log",
+       "tracked": false,
+       "commits": 0
+      },
+      {
+       "file": "erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log",
+       "ignore_rule": ".gitignore:22:*.log",
+       "tracked": false,
+       "commits": 0
+      }
+     ],
+     "ignore_line": "22",
+     "drive_head": [],
+     "drive_pre": [
+      "research_notes/Erd\u0151s 142 Opus research dossier/00_user_playbook_standards.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/05_exact_values_and_computation_literature.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/09_structure_counting_inverse_opposite_variants.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/24_construction_frontier_compute.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/V_beliefs-games.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/V_blockbusting.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/V_computation-lit.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/V_computation.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/V_critique.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/V_extra-construction-frontier-compute.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/V_extra-ratio-question-and-erdos-sources.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/V_structure-variants.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/X_codex_astra_top_level.md",
+      "research_notes/Erd\u0151s 142 Opus research dossier/X_other_opus_dossier.md"
+     ],
+     "drive_worktree_tracked": [],
+     "c96": "cffba7a",
+     "c96_time": "2026-11-30T06:21:09-08:00"
+    },
+    "privacy_scan": {
+     "files": 16,
+     "identifiers": 0,
+     "drive_letter_paths": 0,
+     "email_addresses": 0,
+     "users_segments": 0,
+     "users_segments_in_public_urls": 0
+    }
+   },
+   "register_stats": {
+    "94_gaps_registry.csv": {
+     "rows_before": 1764,
+     "rows_after": 1764,
+     "rows_changed": 10,
+     "rows_added": 0
+    },
+    "BG_gaps.csv": {
+     "rows_before": 146,
+     "rows_after": 146,
+     "rows_changed": 2,
+     "rows_added": 0
+    },
+    "KR_gaps.csv": {
+     "rows_before": 136,
+     "rows_after": 136,
+     "rows_changed": 1,
+     "rows_added": 0
+    },
+    "LO_gaps.csv": {
+     "rows_before": 121,
+     "rows_after": 121,
+     "rows_changed": 1,
+     "rows_added": 0
+    },
+    "SC_gaps.csv": {
+     "rows_before": 118,
+     "rows_after": 118,
+     "rows_changed": 1,
+     "rows_added": 0
+    },
+    "XOO_gaps.csv": {
+     "rows_before": 157,
+     "rows_after": 157,
+     "rows_changed": 1,
+     "rows_added": 0
+    }
+   },
+   "register_events": [
+    {
+     "key": "E142-G-0658",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0658",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "high",
+     "after": "low",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0658",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Privacy or security matter in files that are or may become public; needs the user's decision.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0658",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "V_beliefs-games and V_blockbusting headers contain the session scratchpad's absolute path; per X_codex_astra the notes folder is git-tracked, so these may become public (90 G2). BG files use project-relative paths only.",
+     "after": "V_beliefs-games and V_blockbusting headers contain the session scratchpad's absolute path; per X_codex_astra the notes folder is git-tracked, so these may become public (90 G2). BG files use project-relative paths only. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0658",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "V_beliefs-games and V_blockbusting headers contain the session scratchpad's absolute path; per X_codex_astra the notes folder is git-tracked, so these may become public (90 G2). BG files use project-relative paths only. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "after": "V_beliefs-games and V_blockbusting headers contain the session scratchpad's absolute path; per X_codex_astra the notes folder is git-tracked, so these may become public (90 G2). BG files use project-relative paths only. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).] [See also E142-G-1763 (finalize pass): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-1763",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the report links, and no registry row listed them (QA-B-12; 99_qa_audit.md \u00a74). The finalize privacy pass of 2026-11-30 PT replaced 23 such path strings in 14 files with placeholders (reconciled/tools/privacy_scrub_w1.py; its log is privacy_scrub_w1_log.json in the same folder). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root path, erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log, erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log and erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log; their SHA-256 values are pinned in manifests that still match, and editing them would break that evidence. The pre-scrub text also remains in the shared repository's history, and an untracked Python bytecode cache in the computation folder embeds the project-root path.",
+     "after": "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the report links, and no registry row listed them (QA-B-12; 99_qa_audit.md \u00a74). The finalize privacy pass of 2026-11-30 PT replaced 23 such path strings in 14 files with placeholders (reconciled/tools/privacy_scrub_w1.py; its log is privacy_scrub_w1_log.json in the same folder). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root path, erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log, erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log and erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log; their SHA-256 values are pinned in manifests that still match, and editing them would break that evidence. The pre-scrub text also remains in the shared repository's history, and an untracked Python bytecode cache in the computation folder embeds the project-root path. [See also E142-G-0658 (BG-G-111): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0667",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0667",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "high",
+     "after": "low",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0667",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Privacy or security matter in files that are or may become public; needs the user's decision.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0667",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "V_extra-ratio-question-and-erdos-sources.md names a local scratchpad path in its method section; if committed to the public repository it would leak a local path.",
+     "after": "V_extra-ratio-question-and-erdos-sources.md names a local scratchpad path in its method section; if committed to the public repository it would leak a local path. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0667",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "V_extra-ratio-question-and-erdos-sources.md names a local scratchpad path in its method section; if committed to the public repository it would leak a local path. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "after": "V_extra-ratio-question-and-erdos-sources.md names a local scratchpad path in its method section; if committed to the public repository it would leak a local path. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).] [See also E142-G-1763 (finalize pass): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-1763",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the report links, and no registry row listed them (QA-B-12; 99_qa_audit.md \u00a74). The finalize privacy pass of 2026-11-30 PT replaced 23 such path strings in 14 files with placeholders (reconciled/tools/privacy_scrub_w1.py; its log is privacy_scrub_w1_log.json in the same folder). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root path, erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log, erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log and erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log; their SHA-256 values are pinned in manifests that still match, and editing them would break that evidence. The pre-scrub text also remains in the shared repository's history, and an untracked Python bytecode cache in the computation folder embeds the project-root path. [See also E142-G-0658 (BG-G-111): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "after": "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the report links, and no registry row listed them (QA-B-12; 99_qa_audit.md \u00a74). The finalize privacy pass of 2026-11-30 PT replaced 23 such path strings in 14 files with placeholders (reconciled/tools/privacy_scrub_w1.py; its log is privacy_scrub_w1_log.json in the same folder). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root path, erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log, erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log and erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log; their SHA-256 values are pinned in manifests that still match, and editing them would break that evidence. The pre-scrub text also remains in the shared repository's history, and an untracked Python bytecode cache in the computation folder embeds the project-root path. [See also E142-G-0658 (BG-G-111): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0667 (KR-G-086): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0669",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0669",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "high",
+     "after": "low",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0669",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Privacy or security matter in files that are or may become public; needs the user's decision.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0669",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "The headers of note 24 and V_extra-construction contain absolute session-scratchpad paths, which may become public with the repository.",
+     "after": "The headers of note 24 and V_extra-construction contain absolute session-scratchpad paths, which may become public with the repository. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0669",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "The headers of note 24 and V_extra-construction contain absolute session-scratchpad paths, which may become public with the repository. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "after": "The headers of note 24 and V_extra-construction contain absolute session-scratchpad paths, which may become public with the repository. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).] [See also E142-G-1763 (finalize pass): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-1763",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the report links, and no registry row listed them (QA-B-12; 99_qa_audit.md \u00a74). The finalize privacy pass of 2026-11-30 PT replaced 23 such path strings in 14 files with placeholders (reconciled/tools/privacy_scrub_w1.py; its log is privacy_scrub_w1_log.json in the same folder). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root path, erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log, erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log and erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log; their SHA-256 values are pinned in manifests that still match, and editing them would break that evidence. The pre-scrub text also remains in the shared repository's history, and an untracked Python bytecode cache in the computation folder embeds the project-root path. [See also E142-G-0658 (BG-G-111): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0667 (KR-G-086): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "after": "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the report links, and no registry row listed them (QA-B-12; 99_qa_audit.md \u00a74). The finalize privacy pass of 2026-11-30 PT replaced 23 such path strings in 14 files with placeholders (reconciled/tools/privacy_scrub_w1.py; its log is privacy_scrub_w1_log.json in the same folder). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root path, erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log, erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log and erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log; their SHA-256 values are pinned in manifests that still match, and editing them would break that evidence. The pre-scrub text also remains in the shared repository's history, and an untracked Python bytecode cache in the computation folder embeds the project-root path. [See also E142-G-0658 (BG-G-111): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0667 (KR-G-086): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0669 (LO-G-094): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0672",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0672",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "high",
+     "after": "low",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0672",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Privacy or security matter in files that are or may become public; needs the user's decision.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0672",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Note 09's header and the headers or footers of V_structure-variants and V_critique contain absolute scratchpad paths; these files are tracked in the public repository (XM delta).",
+     "after": "Note 09's header and the headers or footers of V_structure-variants and V_critique contain absolute scratchpad paths; these files are tracked in the public repository (XM delta). [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0672",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Note 09's header and the headers or footers of V_structure-variants and V_critique contain absolute scratchpad paths; these files are tracked in the public repository (XM delta). [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "after": "Note 09's header and the headers or footers of V_structure-variants and V_critique contain absolute scratchpad paths; these files are tracked in the public repository (XM delta). [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).] [See also E142-G-1763 (finalize pass): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-1763",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the report links, and no registry row listed them (QA-B-12; 99_qa_audit.md \u00a74). The finalize privacy pass of 2026-11-30 PT replaced 23 such path strings in 14 files with placeholders (reconciled/tools/privacy_scrub_w1.py; its log is privacy_scrub_w1_log.json in the same folder). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root path, erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log, erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log and erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log; their SHA-256 values are pinned in manifests that still match, and editing them would break that evidence. The pre-scrub text also remains in the shared repository's history, and an untracked Python bytecode cache in the computation folder embeds the project-root path. [See also E142-G-0658 (BG-G-111): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0667 (KR-G-086): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0669 (LO-G-094): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "after": "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the report links, and no registry row listed them (QA-B-12; 99_qa_audit.md \u00a74). The finalize privacy pass of 2026-11-30 PT replaced 23 such path strings in 14 files with placeholders (reconciled/tools/privacy_scrub_w1.py; its log is privacy_scrub_w1_log.json in the same folder). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root path, erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log, erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log and erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log; their SHA-256 values are pinned in manifests that still match, and editing them would break that evidence. The pre-scrub text also remains in the shared repository's history, and an untracked Python bytecode cache in the computation folder embeds the project-root path. [See also E142-G-0658 (BG-G-111): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0667 (KR-G-086): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0669 (LO-G-094): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0672 (SC-G-106): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0289",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0289",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "high",
+     "after": "low",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0289",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Privacy or security matter in files that are or may become public; needs the user's decision.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0289",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "jleng01 is presumed to be a named researcher (name redacted 2026-11-30); no source confirms it.",
+     "after": "jleng01 is presumed to be a named researcher (name redacted 2026-11-30); no source confirms it. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0289",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "jleng01 is presumed to be a named researcher (name redacted 2026-11-30); no source confirms it. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "after": "jleng01 is presumed to be a named researcher (name redacted 2026-11-30); no source confirms it. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).] [See also E142-G-1764 (finalize pass): inferred identity of a forum account in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-1764",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Workflow-1 notes, ledgers and inventories repeated an inferred real identity for the forum account jleng01 (the workflow-2 files were redacted under QA-B-11; 99_qa_audit.md \u00a74 listed the older files). The finalize privacy pass of 2026-11-30 PT replaced 35 such strings in 17 files with 'the forum user jleng01', 'a named researcher' or '[name]', each followed by a dated redaction mark; citations of the mathematician's own published work and of the LSS paper were kept. The redaction is reversible from the repository history, which still holds the earlier versions; keeping or reversing it is the user's decision (report \u00a718.1).",
+     "after": "Workflow-1 notes, ledgers and inventories repeated an inferred real identity for the forum account jleng01 (the workflow-2 files were redacted under QA-B-11; 99_qa_audit.md \u00a74 listed the older files). The finalize privacy pass of 2026-11-30 PT replaced 35 such strings in 17 files with 'the forum user jleng01', 'a named researcher' or '[name]', each followed by a dated redaction mark; citations of the mathematician's own published work and of the LSS paper were kept. The redaction is reversible from the repository history, which still holds the earlier versions; keeping or reversing it is the user's decision (report \u00a718.1). [See also E142-G-0289 (XOO-G-127): inferred identity of a forum account in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0656",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0656",
+     "column": "severity",
+     "op": "set",
+     "result": "applied",
+     "before": "high",
+     "after": "low",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0656",
+     "column": "severity_reason",
+     "op": "set",
+     "result": "applied",
+     "before": "Privacy or security matter in files that are or may become public; needs the user's decision.",
+     "after": "Closed (fixed); kept for the record.",
+     "why": "severity rule for the new status",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0656",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "12 writes '[name]'s question' (an inferred name; redacted 2026-11-30); only the handle jleng01 is visible. Naming a person on an inference carries reputational risk in a possibly public repository. [See also E142-G-0659 (KR-G-071): identity inferred from a handle.]",
+     "after": "12 writes '[name]'s question' (an inferred name; redacted 2026-11-30); only the handle jleng01 is visible. Naming a person on an inference carries reputational risk in a possibly public repository. [See also E142-G-0659 (KR-G-071): identity inferred from a handle.] [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0656",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "12 writes '[name]'s question' (an inferred name; redacted 2026-11-30); only the handle jleng01 is visible. Naming a person on an inference carries reputational risk in a possibly public repository. [See also E142-G-0659 (KR-G-071): identity inferred from a handle.] [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "after": "12 writes '[name]'s question' (an inferred name; redacted 2026-11-30); only the handle jleng01 is visible. Naming a person on an inference carries reputational risk in a possibly public repository. [See also E142-G-0659 (KR-G-071): identity inferred from a handle.] [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02). The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).] [See also E142-G-1764 (finalize pass): inferred identity of a forum account in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-1764",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Workflow-1 notes, ledgers and inventories repeated an inferred real identity for the forum account jleng01 (the workflow-2 files were redacted under QA-B-11; 99_qa_audit.md \u00a74 listed the older files). The finalize privacy pass of 2026-11-30 PT replaced 35 such strings in 17 files with 'the forum user jleng01', 'a named researcher' or '[name]', each followed by a dated redaction mark; citations of the mathematician's own published work and of the LSS paper were kept. The redaction is reversible from the repository history, which still holds the earlier versions; keeping or reversing it is the user's decision (report \u00a718.1). [See also E142-G-0289 (XOO-G-127): inferred identity of a forum account in workflow-1 files (finalize privacy pass).]",
+     "after": "Workflow-1 notes, ledgers and inventories repeated an inferred real identity for the forum account jleng01 (the workflow-2 files were redacted under QA-B-11; 99_qa_audit.md \u00a74 listed the older files). The finalize privacy pass of 2026-11-30 PT replaced 35 such strings in 17 files with 'the forum user jleng01', 'a named researcher' or '[name]', each followed by a dated redaction mark; citations of the mathematician's own published work and of the LSS paper were kept. The redaction is reversible from the repository history, which still holds the earlier versions; keeping or reversing it is the user's decision (report \u00a718.1). [See also E142-G-0289 (XOO-G-127): inferred identity of a forum account in workflow-1 files (finalize privacy pass).] [See also E142-G-0656 (BG-G-094): inferred identity of a forum account in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0287",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "08a ('presumably'), 22 and other files link the account to a named researcher; unverified, and naming identifiable users carries reputational risk. || FA-G-061: That jleng01 is a named researcher (name redacted 2026-11-30) is plausible but unverified; TerenceTao and msawhney are usernames too. || SC-G-108: Several files identify the account jleng01 with a named researcher; the page does not say who it is. || Merged titles: FA-G-061 'jleng01 and other usernames treated as identities'; SC-G-108 'Identity behind the forum account jleng01 asserted'. [See also E142-G-0288 (XCA-G-046): jleng01 identity (other model's file versus ours).]",
+     "after": "08a ('presumably'), 22 and other files link the account to a named researcher; unverified, and naming identifiable users carries reputational risk. || FA-G-061: That jleng01 is a named researcher (name redacted 2026-11-30) is plausible but unverified; TerenceTao and msawhney are usernames too. || SC-G-108: Several files identify the account jleng01 with a named researcher; the page does not say who it is. || Merged titles: FA-G-061 'jleng01 and other usernames treated as identities'; SC-G-108 'Identity behind the forum account jleng01 asserted'. [See also E142-G-0288 (XCA-G-046): jleng01 identity (other model's file versus ours).] [Finalize pass 2026-11-30 PT: status reviewed (FV-02) and kept open. The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1). Still open for the user: other forum handles shown as surnames (99_qa_audit.md \u00a77.7, \u00a77.10).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0287",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "08a ('presumably'), 22 and other files link the account to a named researcher; unverified, and naming identifiable users carries reputational risk. || FA-G-061: That jleng01 is a named researcher (name redacted 2026-11-30) is plausible but unverified; TerenceTao and msawhney are usernames too. || SC-G-108: Several files identify the account jleng01 with a named researcher; the page does not say who it is. || Merged titles: FA-G-061 'jleng01 and other usernames treated as identities'; SC-G-108 'Identity behind the forum account jleng01 asserted'. [See also E142-G-0288 (XCA-G-046): jleng01 identity (other model's file versus ours).] [Finalize pass 2026-11-30 PT: status reviewed (FV-02) and kept open. The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1). Still open for the user: other forum handles shown as surnames (99_qa_audit.md \u00a77.7, \u00a77.10).]",
+     "after": "08a ('presumably'), 22 and other files link the account to a named researcher; unverified, and naming identifiable users carries reputational risk. || FA-G-061: That jleng01 is a named researcher (name redacted 2026-11-30) is plausible but unverified; TerenceTao and msawhney are usernames too. || SC-G-108: Several files identify the account jleng01 with a named researcher; the page does not say who it is. || Merged titles: FA-G-061 'jleng01 and other usernames treated as identities'; SC-G-108 'Identity behind the forum account jleng01 asserted'. [See also E142-G-0288 (XCA-G-046): jleng01 identity (other model's file versus ours).] [Finalize pass 2026-11-30 PT: status reviewed (FV-02) and kept open. The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1). Still open for the user: other forum handles shown as surnames (99_qa_audit.md \u00a77.7, \u00a77.10).] [See also E142-G-1764 (finalize pass): inferred identity of a forum account in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-1764",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Workflow-1 notes, ledgers and inventories repeated an inferred real identity for the forum account jleng01 (the workflow-2 files were redacted under QA-B-11; 99_qa_audit.md \u00a74 listed the older files). The finalize privacy pass of 2026-11-30 PT replaced 35 such strings in 17 files with 'the forum user jleng01', 'a named researcher' or '[name]', each followed by a dated redaction mark; citations of the mathematician's own published work and of the LSS paper were kept. The redaction is reversible from the repository history, which still holds the earlier versions; keeping or reversing it is the user's decision (report \u00a718.1). [See also E142-G-0289 (XOO-G-127): inferred identity of a forum account in workflow-1 files (finalize privacy pass).] [See also E142-G-0656 (BG-G-094): inferred identity of a forum account in workflow-1 files (finalize privacy pass).]",
+     "after": "Workflow-1 notes, ledgers and inventories repeated an inferred real identity for the forum account jleng01 (the workflow-2 files were redacted under QA-B-11; 99_qa_audit.md \u00a74 listed the older files). The finalize privacy pass of 2026-11-30 PT replaced 35 such strings in 17 files with 'the forum user jleng01', 'a named researcher' or '[name]', each followed by a dated redaction mark; citations of the mathematician's own published work and of the LSS paper were kept. The redaction is reversible from the repository history, which still holds the earlier versions; keeping or reversing it is the user's decision (report \u00a718.1). [See also E142-G-0289 (XOO-G-127): inferred identity of a forum account in workflow-1 files (finalize privacy pass).] [See also E142-G-0656 (BG-G-094): inferred identity of a forum account in workflow-1 files (finalize privacy pass).] [See also E142-G-0287 (ML-G-030): inferred identity of a forum account in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0659",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Files placed identifiable forum users under 'psycho/creepy' lenses and named the person behind a handle (90 G4, E3). BG files report reaction counts and only handles already quoted in sources, with no characterisation. || KR-G-071: 'jleng01' is presumed to be a named researcher (unverified); several files name the person and list reaction handles; 90 G4 flags reputational risk. || Merged titles: KR-G-071 'Forum handle identities inferred; identifiable users named'. [See also E142-G-0656 (BG-G-094): identity inferred from a handle.] [See also E142-G-0673 (SC-G-107): identifiable forum users.]",
+     "after": "Files placed identifiable forum users under 'psycho/creepy' lenses and named the person behind a handle (90 G4, E3). BG files report reaction counts and only handles already quoted in sources, with no characterisation. || KR-G-071: 'jleng01' is presumed to be a named researcher (unverified); several files name the person and list reaction handles; 90 G4 flags reputational risk. || Merged titles: KR-G-071 'Forum handle identities inferred; identifiable users named'. [See also E142-G-0656 (BG-G-094): identity inferred from a handle.] [See also E142-G-0673 (SC-G-107): identifiable forum users.] [Finalize pass 2026-11-30 PT: status reviewed (FV-02) and kept open. The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1). Still open for the user: how older notes characterise identifiable forum users and list reaction handles, and other forum handles shown as surnames (99_qa_audit.md \u00a77.7, \u00a77.10).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-0659",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Files placed identifiable forum users under 'psycho/creepy' lenses and named the person behind a handle (90 G4, E3). BG files report reaction counts and only handles already quoted in sources, with no characterisation. || KR-G-071: 'jleng01' is presumed to be a named researcher (unverified); several files name the person and list reaction handles; 90 G4 flags reputational risk. || Merged titles: KR-G-071 'Forum handle identities inferred; identifiable users named'. [See also E142-G-0656 (BG-G-094): identity inferred from a handle.] [See also E142-G-0673 (SC-G-107): identifiable forum users.] [Finalize pass 2026-11-30 PT: status reviewed (FV-02) and kept open. The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1). Still open for the user: how older notes characterise identifiable forum users and list reaction handles, and other forum handles shown as surnames (99_qa_audit.md \u00a77.7, \u00a77.10).]",
+     "after": "Files placed identifiable forum users under 'psycho/creepy' lenses and named the person behind a handle (90 G4, E3). BG files report reaction counts and only handles already quoted in sources, with no characterisation. || KR-G-071: 'jleng01' is presumed to be a named researcher (unverified); several files name the person and list reaction handles; 90 G4 flags reputational risk. || Merged titles: KR-G-071 'Forum handle identities inferred; identifiable users named'. [See also E142-G-0656 (BG-G-094): identity inferred from a handle.] [See also E142-G-0673 (SC-G-107): identifiable forum users.] [Finalize pass 2026-11-30 PT: status reviewed (FV-02) and kept open. The finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); the main branch holds the scrubbed text and earlier versions remain in the repository history, which is the user's decision (report \u00a718.1). Still open for the user: how older notes characterise identifiable forum users and list reaction handles, and other forum handles shown as surnames (99_qa_audit.md \u00a77.7, \u00a77.10).] [See also E142-G-1764 (finalize pass): inferred identity of a forum account in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-1764",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Workflow-1 notes, ledgers and inventories repeated an inferred real identity for the forum account jleng01 (the workflow-2 files were redacted under QA-B-11; 99_qa_audit.md \u00a74 listed the older files). The finalize privacy pass of 2026-11-30 PT replaced 35 such strings in 17 files with 'the forum user jleng01', 'a named researcher' or '[name]', each followed by a dated redaction mark; citations of the mathematician's own published work and of the LSS paper were kept. The redaction is reversible from the repository history, which still holds the earlier versions; keeping or reversing it is the user's decision (report \u00a718.1). [See also E142-G-0289 (XOO-G-127): inferred identity of a forum account in workflow-1 files (finalize privacy pass).] [See also E142-G-0656 (BG-G-094): inferred identity of a forum account in workflow-1 files (finalize privacy pass).] [See also E142-G-0287 (ML-G-030): inferred identity of a forum account in workflow-1 files (finalize privacy pass).]",
+     "after": "Workflow-1 notes, ledgers and inventories repeated an inferred real identity for the forum account jleng01 (the workflow-2 files were redacted under QA-B-11; 99_qa_audit.md \u00a74 listed the older files). The finalize privacy pass of 2026-11-30 PT replaced 35 such strings in 17 files with 'the forum user jleng01', 'a named researcher' or '[name]', each followed by a dated redaction mark; citations of the mathematician's own published work and of the LSS paper were kept. The redaction is reversible from the repository history, which still holds the earlier versions; keeping or reversing it is the user's decision (report \u00a718.1). [See also E142-G-0289 (XOO-G-127): inferred identity of a forum account in workflow-1 files (finalize privacy pass).] [See also E142-G-0656 (BG-G-094): inferred identity of a forum account in workflow-1 files (finalize privacy pass).] [See also E142-G-0287 (ML-G-030): inferred identity of a forum account in workflow-1 files (finalize privacy pass).] [See also E142-G-0659 (BG-G-112): inferred identity of a forum account in workflow-1 files (finalize privacy pass).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "E142-G-1763",
+     "column": "detail",
+     "op": "set",
+     "result": "applied",
+     "before": "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the report links, and no registry row listed them (QA-B-12; 99_qa_audit.md \u00a74). The finalize privacy pass of 2026-11-30 PT replaced 23 such path strings in 14 files with placeholders (reconciled/tools/privacy_scrub_w1.py; its log is privacy_scrub_w1_log.json in the same folder). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root path, erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log, erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log and erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log; their SHA-256 values are pinned in manifests that still match, and editing them would break that evidence. The pre-scrub text also remains in the shared repository's history, and an untracked Python bytecode cache in the computation folder embeds the project-root path. [See also E142-G-0658 (BG-G-111): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0667 (KR-G-086): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0669 (LO-G-094): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0672 (SC-G-106): absolute local paths in workflow-1 files (finalize privacy pass).]",
+     "after": "QA reviewer B found drive-letter paths in workflow-1 notes, ledgers and inventories that the report links, and no registry row listed them (QA-B-12; 99_qa_audit.md \u00a74). The finalize privacy pass of 2026-11-30 PT replaced 23 such path strings in 14 files with placeholders (reconciled/tools/privacy_scrub_w1.py; its log is privacy_scrub_w1_log.json in the same folder). Left unchanged by design: three raw Python logs whose tracebacks hold the project-root path, erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log, erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log and erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log; their SHA-256 values are pinned in manifests that still match, and editing them would break that evidence. The pre-scrub text also remains in the shared repository's history, and an untracked Python bytecode cache in the computation folder embeds the project-root path. [See also E142-G-0658 (BG-G-111): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0667 (KR-G-086): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0669 (LO-G-094): absolute local paths in workflow-1 files (finalize privacy pass).] [See also E142-G-0672 (SC-G-106): absolute local paths in workflow-1 files (finalize privacy pass).] [Finalize pass 2026-11-30 PT (FV-01): the three raw logs named above match the repository's *.log ignore rule (.gitignore line 22), are untracked and appear in no commit (read-only git check, 2026-11-30 PT), so their project-root paths have not been published; the main branch holds the scrubbed prose files, whose earlier versions remain in the repository history.]",
+     "why": "FV-01",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+    },
+    {
+     "key": "BG-G-111",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/BG_gaps.csv"
+    },
+    {
+     "key": "BG-G-111",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "V_beliefs-games and V_blockbusting headers contain the session scratchpad's absolute path; per X_codex_astra the notes folder is git-tracked, so these may become public (90 G2). BG files use project-relative paths only.",
+     "after": "V_beliefs-games and V_blockbusting headers contain the session scratchpad's absolute path; per X_codex_astra the notes folder is git-tracked, so these may become public (90 G2). BG files use project-relative paths only. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02), matching registry row E142-G-0658: the finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/BG_gaps.csv"
+    },
+    {
+     "key": "BG-G-094",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/BG_gaps.csv"
+    },
+    {
+     "key": "BG-G-094",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "12 writes '[name]'s question' (an inferred name; redacted 2026-11-30); only the handle jleng01 is visible. Naming a person on an inference carries reputational risk in a possibly public repository.",
+     "after": "12 writes '[name]'s question' (an inferred name; redacted 2026-11-30); only the handle jleng01 is visible. Naming a person on an inference carries reputational risk in a possibly public repository. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02), matching registry row E142-G-0656: the finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/BG_gaps.csv"
+    },
+    {
+     "key": "KR-G-086",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/KR_gaps.csv"
+    },
+    {
+     "key": "KR-G-086",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "V_extra-ratio-question-and-erdos-sources.md names a local scratchpad path in its method section; if committed to the public repository it would leak a local path.",
+     "after": "V_extra-ratio-question-and-erdos-sources.md names a local scratchpad path in its method section; if committed to the public repository it would leak a local path. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02), matching registry row E142-G-0667: the finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/KR_gaps.csv"
+    },
+    {
+     "key": "LO-G-094",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/LO_gaps.csv"
+    },
+    {
+     "key": "LO-G-094",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "The headers of note 24 and V_extra-construction contain absolute session-scratchpad paths, which may become public with the repository.",
+     "after": "The headers of note 24 and V_extra-construction contain absolute session-scratchpad paths, which may become public with the repository. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02), matching registry row E142-G-0669: the finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/LO_gaps.csv"
+    },
+    {
+     "key": "SC-G-106",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SC_gaps.csv"
+    },
+    {
+     "key": "SC-G-106",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "Note 09's header and the headers or footers of V_structure-variants and V_critique contain absolute scratchpad paths; these files are tracked in the public repository (XM delta).",
+     "after": "Note 09's header and the headers or footers of V_structure-variants and V_critique contain absolute scratchpad paths; these files are tracked in the public repository (XM delta). [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02), matching registry row E142-G-0672: the finalize privacy pass replaced the path strings in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1763); earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SC_gaps.csv"
+    },
+    {
+     "key": "XOO-G-127",
+     "column": "status",
+     "op": "set",
+     "result": "applied",
+     "before": "open",
+     "after": "fixed",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XOO_gaps.csv"
+    },
+    {
+     "key": "XOO-G-127",
+     "column": "detail",
+     "op": "append",
+     "result": "applied",
+     "before": "jleng01 is presumed to be a named researcher (name redacted 2026-11-30); no source confirms it.",
+     "after": "jleng01 is presumed to be a named researcher (name redacted 2026-11-30); no source confirms it. [Finalize pass 2026-11-30 PT: status open -> fixed (FV-02), matching registry row E142-G-0289: the finalize privacy pass replaced the inferred name in the files this row names (reconciled/tools/privacy_scrub_w1_log.json; see E142-G-1764); earlier versions remain in the repository history, which is the user's decision (report \u00a718.1).]",
+     "why": "FV-02",
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XOO_gaps.csv"
+    }
+   ],
+   "text_events": [
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/97_synthesis_reasoning_modes.md",
+     "kind": "insert",
+     "anchor": "(j.2) Corrected or refuted, by cluster",
+     "result": "applied",
+     "finding": "FV-05"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "Prepared for the user by claude-opus-5-5 (workflow 2, report writer; Q",
+     "result": "applied",
+     "finding": "FV-all"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "count",
+     "anchor": "(1,764 rows after the finalize pass; 1,222 open and 13 of unknown stat",
+     "result": "applied",
+     "finding": "FV-02"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "count",
+     "anchor": "## 15. Gaps, holes and blindspots: 1,764 registered rows, 1,235 open o",
+     "result": "applied",
+     "finding": "FV-02"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "count",
+     "anchor": "the finalize pass of 30 November reclassified 5 rows, updated 15 statu",
+     "result": "applied",
+     "finding": "FV-02"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "count",
+     "anchor": "### 15.1 The 76 high-severity rows",
+     "result": "applied",
+     "finding": "FV-02"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "| k = 3 lower bound, N\u00b7exp(\u2212(C+o(1))\u221aln N) | C = 2.220039 (EHPS, \"Duke",
+     "result": "applied",
+     "finding": "FV-03"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "and the lower constant is 2.220039 or 2.219010 depending on whether on",
+     "result": "applied",
+     "finding": "FV-03"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "The question has essentially no literature of its own, and no version ",
+     "result": "applied",
+     "finding": "FV-11"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "and \"Behrend is sharp\" has no published heuristic model at all; lower-",
+     "result": "applied",
+     "finding": "FV-11"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "Folklore without a model: \"Behrend is sharp\" has no published heuristi",
+     "result": "applied",
+     "finding": "FV-11"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "against a prebuilt Mathlib `0df444a` (formal-conjectures' pinned build",
+     "result": "applied",
+     "finding": "FV-09"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "| resolved / source-dependent by version |",
+     "result": "applied",
+     "finding": "FV-08"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "were high until the finalize pass corrected them in place and closed t",
+     "result": "applied",
+     "finding": "FV-07"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "and lowest for the formal-variants note (4.7%, after the finalize pass",
+     "result": "applied",
+     "finding": "FV-05"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "Close the note-25 rows that still call the grammar patch too weak, har",
+     "result": "applied",
+     "finding": "FV-06"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "The local git index shows that other agents have committed the whole n",
+     "result": "applied",
+     "finding": "FV-10"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "Committed files carry absolute local paths in note 00's source table, ",
+     "result": "applied",
+     "finding": "FV-01"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "; the five register files above still had the hashes listed. Both scri",
+     "result": "applied",
+     "finding": "FV-04"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "That redaction changed four of the hashed registers, which now have th",
+     "result": "applied",
+     "finding": "FV-04"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "**Other works cited** (added in QA on 30 November; identifiers and rea",
+     "result": "applied",
+     "finding": "FV-13"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "insert",
+     "anchor": "| Green\u2013Ruzsa, sum-free sets in abelian groups | [arXiv:math/0307142](",
+     "result": "applied",
+     "finding": "FV-13"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sub",
+     "anchor": "QA note: other works named in the section 10 tables (the square-differ",
+     "result": "applied",
+     "finding": "FV-13"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "paragraph",
+     "anchor": "Finalize fixes (30 November 2026 PT).",
+     "result": "applied",
+     "finding": "FV-all"
+    },
+    {
+     "file": "reports/Erd\u0151s 142 Opus research dossier.md",
+     "kind": "sentence",
+     "anchor": "When the finalize pass ended (`git status` read on 30 November 2026 at",
+     "result": "applied",
+     "finding": "FV-10"
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md",
+     "kind": "cell",
+     "anchor": "QA-A-04",
+     "result": "applied",
+     "finding": "FV-12"
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md",
+     "kind": "cell",
+     "anchor": "QA-A-05",
+     "result": "applied",
+     "finding": "FV-12"
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md",
+     "kind": "cell",
+     "anchor": "QA-A-16",
+     "result": "applied",
+     "finding": "FV-12"
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md",
+     "kind": "cell",
+     "anchor": "QA-A-21",
+     "result": "applied",
+     "finding": "FV-12"
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md",
+     "kind": "cell",
+     "anchor": "QA-A-22",
+     "result": "applied",
+     "finding": "FV-12"
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md",
+     "kind": "cell",
+     "anchor": "QA-A-24",
+     "result": "applied",
+     "finding": "FV-12"
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md",
+     "kind": "cell",
+     "anchor": "QA-B-12",
+     "result": "applied",
+     "finding": "FV-12"
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md",
+     "kind": "cell",
+     "anchor": "QA-B-23",
+     "result": "applied",
+     "finding": "FV-12"
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md",
+     "kind": "cell",
+     "anchor": "QA-B-25",
+     "result": "applied",
+     "finding": "FV-12"
+    }
+   ],
+   "fill_tables": "filled ['claims_counts', 'claims_refuted', 'conflict_open', 'conflict_status', 'gap_class_counts', 'gap_high', 'inputs', 'mergelog', 'nulls', 'script_hashes'] missing [] left []",
+   "check_tables": "tables 42 bad rows 0",
+   "assert_numbers_tail": [
+    "shares {'codex': 0.0, 'opus': 3.2, 'glm': 9.8, 'neon': 11.9, 'mcode': 14.0} corr {'BG': 35.0, 'LO': 23.5, 'KR': 21.7, 'FV': 4.7, 'PL': 0.0, 'SY': 0.0, 'DL': 0.0} unv {'AC': 31.1, 'SC': 28.0, 'IU': 27.4, 'SY': 29.2, 'DL': 100.0} keys 1829 1846 13",
+    "ranks: unverified ['DL', 'AC', 'SY', 'SC', 'IU'] corrected ['BG', 'LO', 'KR'] zero-corrected ['DL', 'PL', 'SY'] lowest non-zero FV | see-also links 96 of which from the merge 88 | raw logs kept 3",
+    "54 of 54 count checks passed; 31 of 31 stale phrases absent",
+    "ALL OK"
+   ],
+   "noop_checks": [
+    "finalize_registers.py --check-md: md reproduction: {'94': True, '95': True, '93': True} | severity rule mismatches: 0 []",
+    "finalize_registers.py --dry-run: edits applied in memory: 0",
+    "finalize_registers.py --dry-run: md changes: {'94': False, '95': False, '93': False}",
+    "finalize_text.py --dry-run: 22 corrections present, 0 to apply",
+    "sync_report_prose.py --dry-run: {'present': 21, 'superseded': 4}",
+    "count_registers.py: ok 1719 1764 569 498 493 2006"
+   ],
+   "git_status": {
+    "untracked": [
+     [
+      "??",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_qa_section.py"
+     ],
+     [
+      "??",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_text.py"
+     ],
+     [
+      "??",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_text_log.json"
+     ],
+     [
+      "??",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_verifier_fixes.py"
+     ],
+     [
+      "??",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_verifier_fixes_log.json"
+     ],
+     [
+      "??",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/report/assert_numbers.py"
+     ],
+     [
+      "??",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/report/check_tables.py"
+     ],
+     [
+      "??",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/report/count_registers.py"
+     ],
+     [
+      "??",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/report/fill_tables.py"
+     ],
+     [
+      "??",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/report/sync_report_prose.py"
+     ],
+     [
+      "??",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/report/sync_report_prose_log.json"
+     ]
+    ],
+    "modified": [
+     [
+      "M",
+      "reports/Erd\u0151s 142 Opus research dossier.md"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/23_ratio_question_and_erdos_sources.md"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/25_formal_variants_fidelity_bridge.md"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/92_cross_model_dedup.md"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.md"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/97_synthesis_reasoning_modes.md"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/BG_gaps.csv"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/KR_gaps.csv"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/LO_gaps.csv"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_analogues-connections_digest.md"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_formal-ai_digest.md"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_k3-lower_digest.md"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SC_gaps.csv"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XOO_gaps.csv"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_registers.py"
+     ],
+     [
+      "M",
+      "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_registers_log.json"
+     ]
+    ],
+    "at_pt": "10:33"
+   },
+   "sha256_after": {
+    "reports/Erd\u0151s 142 Opus research dossier.md": "3f168800d67855c564acebcedd546b41e5c9eeb44d86bc7a9e03c374569ccbbd",
+    "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.csv": "3cadccab938b95fde25ceb50ac935fdad1eaa666a741e05b4b77f7b6ecd4b54a",
+    "research_notes/Erd\u0151s 142 Opus research dossier/94_gaps_registry.md": "fd424c37bdb7982d91a6aa07a1d5aa80237b688f9051404afcebfacfc280f6a3",
+    "research_notes/Erd\u0151s 142 Opus research dossier/97_synthesis_reasoning_modes.md": "4ebd4d5c0655bb1bc782602491b0917dc4ce241ab78bd7b61eb4cb3455919acb",
+    "research_notes/Erd\u0151s 142 Opus research dossier/99_qa_audit.md": "aedc22f7839ff88967c5bf3344cb954f30f58d5bc86c39794a18152ad85e7fc1",
+    "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/BG_gaps.csv": "52de91901e2e875b3da490dea3e73f3952b3c04e748630f5400813e8f5641376",
+    "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/KR_gaps.csv": "81d32f445009ec6eca583db383fe30c420e25ef78dc1ba5fda994d4a25cd3e93",
+    "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/LO_gaps.csv": "6038766d73349dbccb9ae03a65ac70713da4e83f51e949009ed7148d57889df5",
+    "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/SC_gaps.csv": "94464ae7cad45c8d4d5058d38f9935a9fc021707ab4fc3a6bf8eff95a3eb4b45",
+    "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/XOO_gaps.csv": "72d9996d51a2c51560f9b013220b2eb1d3ddc271511a9332007f1f2d0a4b2357",
+    "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_qa_section.py": "87391ebc88fa3e09ce55bb33612585b053d5fa14eb90d34b0f198bb4f56ae9c0",
+    "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_registers.py": "11564d5126e202f81274f9c0a5646078ec8cc4555c5ebf29423632475265d20c",
+    "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_verifier_fixes.py": "90826817cc21df3fd49a9a9cc3c092fe889672d0e01f693d681b9073409e198e",
+    "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/report/assert_numbers.py": "6ccfff568255f7774053670f0833cb4f9696d854994b909759844186e7c5364f",
+    "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/report/sync_report_prose.py": "773c5076a3f12d4386cb4e9defc3fe6b82eb176a5460639035fde5ec5ca67fca"
+   }
+  }
+ ]
+}

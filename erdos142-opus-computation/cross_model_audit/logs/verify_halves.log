@@ -1,0 +1,6 @@
+Verified all 50 interval optima, extension histograms, and witnesses.
+
+real	0m13.317s
+user	0m0.030s
+sys	0m0.077s
+exit=0

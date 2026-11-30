@@ -10,14 +10,21 @@ OUT = ROOT / "repo-checklist"
 OUT.mkdir(exist_ok=True)
 
 repo = (ROOT / "repo.yaml").read_text(encoding="utf-8")
-rows = []
 comp_lines = (ROOT / "docs" / "BUILD_STANDARD_COMPLIANCE.md").read_text(encoding="utf-8").splitlines()
+final = {}
 for line in comp_lines:
     if not line.startswith("| "):
         continue
     parts = [p.strip() for p in line.strip("|").split("|")]
     if len(parts) >= 4 and re.fullmatch(r"[A-Z]\d+", parts[1]):
-        rows.append((parts[1], parts[0], parts[3]))
+        final[parts[1]] = (parts[0], parts[3])
+rows = []
+for line in repo.splitlines():
+    m = re.match(r"  ([A-Z]\d+): \{status: ([a-z/]+)", line)
+    if m:
+        note = re.search(r'note: "([^"]*)"', line)
+        status, detail = final.get(m.group(1), (m.group(2), note.group(1) if note else ""))
+        rows.append((m.group(1), status, detail))
 with (OUT / "CHECKLIST.tsv").open("w", encoding="utf-8", newline="") as f:
     f.write("id\tstatus\tdetail\n")
     for i, status, detail in rows:

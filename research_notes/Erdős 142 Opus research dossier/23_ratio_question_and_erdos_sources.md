@@ -14,7 +14,7 @@
 
 ### Takeaway
 I found **no human-written source** that states r₃(N) = o(r_k(N)) for large k, the corollary "some j has liminf r_j/r_{j+1} = 0", or r_{k+1} − r_k → ∞. The ingredients are all published (Rankin/O'Bryant lower bounds with exponent 1/⌈log₂k⌉, and the Kelley–Meka line of upper bounds), and the deduction takes a few lines. Even so, **none of the three key k = 3 upper-bound papers cites Rankin or O'Bryant or compares r₃ with r_k for k ≥ 4** (keyword check of the full texts), and neither do Green's 2026 survey, Green's *100 open problems*, Pohoata–Roche-Newton, Fox–Pohoata or Hunter. The only appearances are AI-generated documents inside this project. New here:
-- the refereed-only threshold, which is j ≤ 2048, not 512;
+- the refereed-only threshold, which is j ≤ 2048, not 512; **[Correction, Finalize pass 2026-11-30 PT: the refereed-only threshold is j ≤ 4096 (k ≥ 4097), because the published Bloom–Sisask exposition states 1/12 and 1/11 is only in its arXiv v1 and v2 abstracts (register E142-X-212; gap E142-G-0024; note 26b §4). The original wording is kept.]**
 - a density strengthening: a fixed j ≤ 64 has r_j/r_{j+1} → 0 along a set of N of upper density ≥ 1/62, if Raghavan's preprint holds;
 - an elementary proof that r_{k+1}(N) − r_k(N) → ∞ along a set of N of natural density 1.
 
@@ -26,7 +26,7 @@ As far as I can find, the multiplicative statement limsup r_4/r_3 > 1 is **not k
   For k = 3 the explicit form is r₃(N) > N(√360/(eπ^{3/2}) − ε)·(2 log N)^{1/4}·4^{−√(2 log N)}. arXiv:0811.3057 v3 (21 Jun 2010), Electron. J. Combin. 18 (2011) P59. — [arXiv abstract](https://arxiv.org/abs/0811.3057) [PROVEN, P]
 - **The k = 3 upper-bound chain I used, with exact forms:**
   - Kelley–Meka: r₃(N) ≤ N·exp(−c(log N)^{1/12}). "Strong Bounds for 3-Progressions", arXiv:2302.05537; 2023 IEEE 64th FOCS, 933–973, per the reference list of [Fox–Hunter 2606.02541](https://arxiv.org/html/2606.02541). The exponent is as reported in [Bloom–Sisask 2309.02353, intro](https://arxiv.org/html/2309.02353). [PROVEN, P]
-  - Bloom–Sisask exposition: exponent 1/11, Essential Number Theory 2 (2023). — [MSP page (search snippet)](https://msp.org/ent/2023/2-1/p02.xhtml) [PROVEN, S]
+  - Bloom–Sisask exposition: exponent 1/11, Essential Number Theory 2 (2023). — [MSP page (search snippet)](https://msp.org/ent/2023/2-1/p02.xhtml) [PROVEN, S] **[Correction, Finalize pass 2026-11-30 PT: the published version states 1/12; 1/11 is only in the arXiv v1 and v2 abstracts (E142-X-212; ledger E142-C-0116).]**
   - Bloom–Sisask, "An improvement to the Kelley-Meka bounds on three-term arithmetic progressions": r₃(N) ≤ N·exp(−c(log N)^{1/9}). The note adds that a more elaborate version of its idea would give the exponent 5/41. — [arXiv:2309.02353 HTML](https://arxiv.org/html/2309.02353) [PROVEN, P, preprint; the 5/41 claim is UNVERIFIED]
   - Raghavan (UCLA), "Improved Bounds for 3-Progressions", Theorem 1.4: |A| ≤ exp(−Ω((log N)^{1/6}(log log N)^{−1/6}))·N, i.e. exp(−(log N)^{1/6−o(1)})·N. Submitted 27 Mar 2026, v3 15 May 2026. Its Theorem 1.3 restates the 1/9 bound as the previous record. — [arXiv:2603.27045v3 HTML](https://arxiv.org/html/2603.27045v3); [abs page](https://arxiv.org/abs/2603.27045) [PROVEN as preprint; not refereed]
 - **Negative full-text checks** (my keyword search of the arXiv HTML, 2026-11-30 UTC): the strings "Rankin", "O'Bryant", "longer progressions" and r_{k+1} occur **nowhere** in Raghavan 2603.27045v3, Bloom–Sisask 2309.02353 or Kelley–Meka 2302.05537. None of these papers draws the consequence for r_k with k ≥ 4. — [2603.27045v3](https://arxiv.org/html/2603.27045v3), [2309.02353](https://arxiv.org/html/2309.02353), [2302.05537](https://arxiv.org/html/2302.05537) [PROVEN as a negative search of these three texts]
@@ -55,18 +55,18 @@ As far as I can find, the multiplicative statement limsup r_4/r_3 > 1 is **not k
   | Upper-bound source (status) | θ | first k with r₃ = o(r_k) | j-range for the liminf |
   |---|---|---|---|
   | Kelley–Meka (FOCS 2023, refereed proceedings) | 1/12 | 4097 | [3, 4096] |
-  | Bloom–Sisask exposition (Essential Number Theory 2023, journal) | 1/11 | 2049 | [3, 2048] |
+  | Bloom–Sisask exposition (Essential Number Theory 2023, journal) | 1/11 | 2049 | [3, 2048] **[Correction, Finalize pass 2026-11-30 PT: the journal version states 1/12, so this row is the Kelley–Meka row above: k ≥ 4097 and j ∈ [3, 4096]; E142-X-212]** |
   | Bloom–Sisask 2309.02353 (preprint; journal status not established) | 1/9 | 513 | [3, 512] |
   | Bloom–Sisask's announced 5/41 (not checked) | 5/41 | 257 | [3, 256] |
   | Raghavan 2603.27045v3 (preprint; has a (log log N)^{−1/6} loss) | 1/6 − o(1) | 65 | [3, 64] |
 
   The k = 65 threshold survives the log log loss: (log N)^{1/7} = o((log N/log log N)^{1/6}). Removing that loss (the unverified Kıral claim recorded in the project atlas) would **not** lower the threshold to k = 33. That would need c > a₆ ≈ 6·2^{5/2} ≈ 33.9 in base-2 units, and no such constant is in sight.
-- **D2 — the refereed-only answer is j ≤ 2048, not 512** [PROVEN-elementary, own]. The dossier's "j ≤ 512" rests on the Bloom–Sisask preprint and "≤ 64" on Raghavan's preprint. Unconditionally from refereed work: j ∈ [3, 2048] via Essential Number Theory's 1/11, or [3, 4096] via FOCS.
+- **D2 — the refereed-only answer is j ≤ 2048, not 512** [PROVEN-elementary, own]. The dossier's "j ≤ 512" rests on the Bloom–Sisask preprint and "≤ 64" on Raghavan's preprint. Unconditionally from refereed work: j ∈ [3, 2048] via Essential Number Theory's 1/11, or [3, 4096] via FOCS. **[Correction, Finalize pass 2026-11-30 PT: the refereed-only answer is j ≤ 4096: the published Essential Number Theory version states 1/12, so the clause 'j ∈ [3, 2048] via Essential Number Theory's 1/11' is wrong and only the FOCS clause stands (E142-X-212, resolved; E142-G-0024; E142-C-0783). The original wording is kept.]**
 - **D3 — density strengthening of the corollary** [PROVEN-elementary, own; conditional on Raghavan].
   - For every large N, min_{3≤j≤64} r_j(N)/r_{j+1}(N) ≤ (r₃(N)/r₆₅(N))^{1/62} ≤ exp(−(c/62 − o(1))(log N/log log N)^{1/6}). This is the geometric mean bound.
   - Let S_j be the set of N where the j-th ratio is at most that bound. The S_j cover all large N, so some fixed j* ∈ [3, 64] has **upper density of S_{j*} ≥ 1/62**. Along S_{j*}, r_{j*}/r_{j*+1} → 0 at that quantitative rate.
   - This is strictly stronger than "liminf = 0". It does **not** give positive lower density: the index may switch between scales. It is also non-constructive: it does not say which j.
-  - Unconditional versions hold with 512 in place of 64 (upper density ≥ 1/510, preprint) or 2048 (≥ 1/2046, refereed).
+  - Unconditional versions hold with 512 in place of 64 (upper density ≥ 1/510, preprint) or 2048 (≥ 1/2046, refereed). **[Correction, Finalize pass 2026-11-30 PT: the refereed version uses 4096, with upper density ≥ 1/4094; E142-X-212.]**
 - **D4 — Proposition D: r_{k+1}(N) − r_k(N) → ∞ on a set of N of natural density 1** [PROVEN-elementary, own, unreviewed; makes 04's heuristic inference 10 rigorous]. Fix k ≥ 3 and a large X. Put λ = δ_k(X)^{−1/2} and L = ⌊1/(8kλδ_k(X))⌋, so L → ∞ and L = X^{o(1)}. For N ∈ [X, 2X] let Δ(N) = r_k(N) − r_k(N−L).
   1. *Averaging.* Each unit increment of r_k is counted in at most L of the Δ(N). So Σ_{N∈[X,2X]} Δ(N) ≤ L·r_k(2X) ≤ 2L·r_k(X), by subadditivity. Hence all but at most X/λ = X·δ_k(X)^{1/2} = o(X) values of N have Δ(N) ≤ 2λLδ_k(X) ≤ 1/(4k).
   2. *Construction.* Take A′ ⊆ [1, N−L] extremal and k-AP-free. Take B ⊆ (N−L, N] at random, each point independently with probability p = 1/(2r_k(kL)). A (k+1)-AP in A′ ∪ B with 0 B-terms contains a k-AP of A′. With exactly 1 B-term, that term is the top one and the other k terms form a k-AP in A′. So every bad AP has ≥ 2 B-terms.
@@ -79,7 +79,7 @@ As far as I can find, the multiplicative statement limsup r_4/r_3 > 1 is **not k
 - **D5 — what is still not known, as far as I can find** [HEURISTIC, negative].
   - liminf r_{k+1}/r_k > 1 for any *specified* k.
   - Even limsup_N r₄(N)/r₃(N) > 1: nothing excludes r₄(N) ≤ (1+o(1))·r₃(N).
-  - The telescoping corollary only guarantees limsup r_{j+1}/r_j = ∞ for an unknown j ≤ 64 (or ≤ 2048 refereed).
+  - The telescoping corollary only guarantees limsup r_{j+1}/r_j = ∞ for an unknown j ≤ 64 (or ≤ 2048 refereed). **[Correction, Finalize pass 2026-11-30 PT: refereed j ≤ 4096; E142-X-212.]**
 - **D6 — a dichotomy for the pair (3,4)** [PROVEN-elementary, own].
   - If A ⊆ [N] is k-AP-free, then A ∪ (A + 2N) ⊆ [3N] is (k+1)-AP-free (k ≥ 3): a crossing AP needs d > N and then spans more than 3N. So r_{k+1}(3N) ≥ 2r_k(N), and limsup_N r₄(3N)/r₃(3N) ≥ 2 / liminf_N (r₃(3N)/r₃(N)).
   - So either r₃ has "flat stretches" (liminf r₃(3N)/r₃(N) < 2), which would give limsup r₄/r₃ > 1, or r₃ satisfies the regularity r₃(3N) ≥ (2 − o(1))·r₃(N). Neither branch is proved (cf. 91 SP-34).
@@ -391,7 +391,7 @@ None gives a route to the full ratio question.
   - one rendered O'Bryant's n-th root as a square root.
 
   AI-summarised search output is not evidence.
-- **dilemma** — Which threshold to report: refereed only (j ≤ 2048), preprint (512), or a 2026 preprint (64)? Reporting only "64" overstates certainty, and reporting only "4096" understates the state of the art. Keep all rows, as D1 does.
+- **dilemma** — Which threshold to report: refereed only (j ≤ 2048), preprint (512), or a 2026 preprint (64)? Reporting only "64" overstates certainty, and reporting only "4096" understates the state of the art. Keep all rows, as D1 does. **[Correction, Finalize pass 2026-11-30 PT: the refereed-only threshold is j ≤ 4096; E142-X-212.]**
 - **issue** — The site's #142 omits Er76g, which holds the earliest version of both the asymptotic-formula request and the ratio remark. It also attributes the remark to Erdős rather than Szemerédi.
 
 ## Contradictions / disputed points
@@ -413,11 +413,11 @@ None gives a route to the full ratio question.
   - Unresolved: the abstract and v1 should be read by eye. The body statement (1 + c) is the one to cite.
 - **Exponential bounds for 4-APs in Z_qⁿ.** Hongze Li 1610.00247 (unpublished v3, 2016) claims them for all q ≥ k, prime power, with c = 0.8415q for large q. Green's *100 open problems* (2024 update) says such bounds for 4-APs over F₅ have not been achieved. Either Li's argument fails, or it uses a different notion, or its constant is trivial for small q.
 - **Archive labelling.** The Rényi index entry "1976-34 = Problems and results on combinatorial number theory III" versus the file's content, Erdős–Hall, "Probabilistic methods in group theory II".
-- **Threshold claims inside the project.** 08a and 91 say "≤ 512, or ≤ 64 if Raghavan"; the Codex atlas says "j ∈ {3..64}" (conditional on Raghavan, as it notes). The audit in X_codex_astra_top_level.md (row X2) says the robust unconditional version is 513 (from Bloom–Sisask). D2 here adds that the *refereed* version is 2049/2048. These are consistent once each row's source status is stated; they conflict only when reported without it.
+- **Threshold claims inside the project.** 08a and 91 say "≤ 512, or ≤ 64 if Raghavan"; the Codex atlas says "j ∈ {3..64}" (conditional on Raghavan, as it notes). The audit in X_codex_astra_top_level.md (row X2) says the robust unconditional version is 513 (from Bloom–Sisask). D2 here adds that the *refereed* version is 2049/2048. These are consistent once each row's source status is stated; they conflict only when reported without it. **[Correction, Finalize pass 2026-11-30 PT: the refereed version is 4097/4096; E142-X-212.]**
 
 ## Weird, opposite and distorted angles in this scope
 
-- **The existential ghost.** We know non-constructively that some j ∈ [3, 64] (Raghavan) or [3, 2048] (refereed) satisfies liminf r_j/r_{j+1} = 0, and even that r_j/r_{j+1} → 0 along a set of upper density ≥ 1/62. We cannot name j. The answer to a 1974 question exists as a pigeonhole shadow: a partial result that looks like an answer.
+- **The existential ghost.** We know non-constructively that some j ∈ [3, 64] (Raghavan) or [3, 2048] (refereed) satisfies liminf r_j/r_{j+1} = 0, and even that r_j/r_{j+1} → 0 along a set of upper density ≥ 1/62. We cannot name j. The answer to a 1974 question exists as a pigeonhole shadow: a partial result that looks like an answer. **[Correction, Finalize pass 2026-11-30 PT: refereed [3, 4096]; E142-X-212.]**
 - **The opposite conjecture is alive.** No theorem excludes r₄(N) = (1 + o(1))·r₃(N), or even r₄(N) ≤ 2r₃(N) for all N. "liminf r₃/r₄ > 0" is consistent with all known mathematics. Meanwhile the small-N data (r₃/r₄ ≈ 0.57) and naive digit sets (N^{0.683} against N^{0.631}) suggest a large gap. An uncanny valley: obvious on data, invisible to theory.
 - **Additive, not multiplicative.** We *can* now prove that the gap r_{k+1} − r_k is unbounded on almost all N (Proposition D), but not that it is ≥ 1% of r_k. The gap grows like N^{o(1)}, which is invisible at the scale of r_k.
 - **Erdős's phantom construction.** The 1/(k−1) misprint in Er73 describes exactly the "strictly better 4-AP-free construction" that Q3 asks about. If it were real, Raghavan's 2026 bound would settle "r₃ = o(r₈)". A source error that would have answered part of the question.

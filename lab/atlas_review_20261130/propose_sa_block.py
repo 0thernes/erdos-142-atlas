@@ -2,15 +2,21 @@ from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
 from importlib.util import module_from_spec, spec_from_file_location
+import argparse
 import json
-import sys
 
 import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import csr_matrix
 
-verifier_path, n_arg, destination = sys.argv[1:]
-n = int(n_arg)
+parser = argparse.ArgumentParser(description="Propose an integer dual for a finite SA_R2 interval.")
+parser.add_argument("verifier_path")
+parser.add_argument("n", type=int)
+parser.add_argument("destination", type=Path)
+parser.add_argument("--shifted", nargs="+", type=Path, metavar="CERT",
+                    help="Use translations and reflections of supplied row supports as candidate rows.")
+args = parser.parse_args()
+verifier_path, n, destination = args.verifier_path, args.n, args.destination
 spec = spec_from_file_location("reference_verifier", verifier_path)
 verifier = module_from_spec(spec)
 spec.loader.exec_module(verifier)
@@ -19,9 +25,42 @@ triples = list(combinations(range(n), 3))
 aps = [t for t in triples if verifier.is_3ap(t, n)]
 cols = [(i,) for i in range(n)] + pairs + [t for t in triples if t not in aps]
 col_ids = {s: i for i, s in enumerate(cols)}
-tags = ([["atom", t, mask] for t in triples for mask in range(8)]
-        + [["ap0", t] for t in aps]
-        + [["ap2", t, pair, kind] for t in aps for pair in pairs for kind in range(4)])
+def embedded_tags(tag, width):
+    """Include each interval copy and its reflection, preserving literal polarity."""
+    for shift in range(n - width + 1):
+        for reflected in (False, True):
+            def sites(indices):
+                return tuple(sorted(shift + (width-1-i if reflected else i) for i in indices))
+            kind = tag[0]
+            triple = sites(tag[1])
+            if kind == "ap0":
+                yield (kind, triple)
+            elif kind == "atom":
+                mask = tag[2]
+                if reflected:
+                    mask = ((mask & 1) << 2) | (mask & 2) | ((mask & 4) >> 2)
+                yield (kind, triple, mask)
+            elif kind == "ap2":
+                polarity = (0, 2, 1, 3)[tag[3]] if reflected else tag[3]
+                yield (kind, triple, sites(tag[2]), polarity)
+            else:
+                raise ValueError(f"Unsupported tag {tag!r}")
+
+
+if args.shifted:
+    support = set()
+    for seed in args.shifted:
+        cert = json.loads(seed.read_bytes())
+        width = cert["n"]
+        if not 1 <= width <= n:
+            raise ValueError(f"{seed} has incompatible interval length {width}")
+        for term in cert["terms"]:
+            support.update(embedded_tags(term["tag"], width))
+    tags = sorted(support)
+else:
+    tags = ([["atom", t, mask] for t in triples for mask in range(8)]
+            + [["ap0", t] for t in aps]
+            + [["ap2", t, pair, kind] for t in aps for pair in pairs for kind in range(4)])
 indices, elements, indptr, rhs = [], [], [0], []
 for tag in tags:
     poly = verifier.expand_tag_ge_zero(tag, n)

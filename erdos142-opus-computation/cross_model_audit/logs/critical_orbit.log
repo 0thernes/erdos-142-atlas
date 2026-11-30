@@ -1,0 +1,12 @@
+At D=12, critical cycle lengths are [177].
+Tight edges: 108305. Acyclic quotient vertices: 96671.
+Step 13 has 10 AP starts. The minimum periodic deletion repair costs 8 ones.
+At D=13, critical cycle lengths are [19, 19, 19].
+Tight edges: 229411. Acyclic quotient vertices: 204326.
+At cutoff 19 a tight run has at most 145 emitted bits.
+Each 146 edges cost at least one integer slack unit. Density <= 875/2774.
+
+real	0m9.769s
+user	0m0.015s
+sys	0m0.077s
+exit=0

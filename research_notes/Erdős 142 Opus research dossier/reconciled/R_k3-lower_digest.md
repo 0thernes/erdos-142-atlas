@@ -107,7 +107,7 @@ Conventions differ: EHPS's 3-APs have distinct points, while Hunter's and 555ter
 | **Even-m centred sphere** (m = 4, base 7, Σ(2a−3)² = 30) | **51,219** (any translate; corrected from 52,406) | **re-checked today** |
 | Hybrid | first win 52,831; permanent from 226,710,457 | not re-run |
 | Best-m centred sphere | wins at every N in (249,794,167, 10¹⁸] | windows limited |
-| EHPS-type | only beyond ~10^5416, or ~10^274 with a near-minimal potential | heuristic, not recomputed |
+| EHPS-type **[Finalize pass 2026-11-30 PT (QA-A-04): this row compares EHPS-type blocks against Behrend's torus construction, not against the base-3 set]** | only beyond ~10^5416, or ~10^274 with a near-minimal potential | heuristic, not recomputed (numerical_approximation, local-CLT heuristic; E142-C-0723, unverified); against the base-3 set, EHPS's explicit lower-bound formula wins only from L = log₂N = 219.72 (N ≈ 10^66.1; E142-C-0716) |
 
 No crossover exists independently of the family. The base-3 set is itself the m = 2 centred Behrend sphere, so "first win" means the first N where the best m moves off 2.
 

@@ -1,0 +1,456 @@
+{
+ "banner": "AI-assisted working document, not peer-reviewed.",
+ "author": "Prepared for the user by claude-opus-5-5 (finalize pass, register, digest and report synchronizer), 2026-11-30 PT.",
+ "date_pt": "2026-11-30",
+ "runs": [
+  {
+   "script": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_text.py",
+   "script_sha256": "2f7a1f5df82460545a3493e3f74c864759ffbc73f42f0dcad660a7bcc31be876",
+   "values": {
+    "k": 4097,
+    "j": 4096,
+    "jd": 4094,
+    "L": "219.72",
+    "e1": "66.1",
+    "J10": "0.8414343723",
+    "lo6": "0.172647",
+    "hi6": "0.616072",
+    "hi56": "0.615501",
+    "lo": "0.1726",
+    "hi": "0.6161",
+    "hi5": "0.6156",
+    "fv_now": "4.7",
+    "fv_before": "2.3"
+   },
+   "files": [
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/23_ratio_question_and_erdos_sources.md",
+     "lines": 448,
+     "sha256_before": "a420178d4eb6427bca9781eed7c59ca0da912c0fdb8b9d8cc4c2082a158355e9",
+     "sha256_after": "938c147607e2fcd2b8aa2d61d011a1ae41d90452417d90762f05dca47878f6ee",
+     "changed": true
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/25_formal_variants_fidelity_bridge.md",
+     "lines": 520,
+     "sha256_before": "da80fdd91c1c383d12336afe1fe25034ab3eaebc38eeb632e73dcf5abc960870",
+     "sha256_after": "10ca98ea3e72f3c5a5b5da99be7ca6ef3326d9d0ff1d1d867f04f7dd10d27db5",
+     "changed": true
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/97_synthesis_reasoning_modes.md",
+     "lines": 820,
+     "sha256_before": "108535efbc1fcb0214823b2c5cbd72209868b30b08a2f8ddec7200576480e460",
+     "sha256_after": "ba6a677dea72dd79627ac50c55e64a26d45f5d2b65d94cd97adcdd26d61c577e",
+     "changed": true
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_k3-lower_digest.md",
+     "lines": 284,
+     "sha256_before": "d96b44b9a3977346fdf0c7bf1a2b97db6cbfa4b366b1cf49345854b1a1124a54",
+     "sha256_after": "d3ba9076f4cc62f2ae4eeadb63674822872acb67a9424c3ffb5e0721635866ab",
+     "changed": true
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_analogues-connections_digest.md",
+     "lines": 291,
+     "sha256_before": "4fbb25e25a6270758756ece5d216f5eff6d125924572eee985e8ebe84b7d4a66",
+     "sha256_after": "a5e0b9101204e988dada2b69b8a9bdaf129dccf8f3b929ac24e66e43e01be0dc",
+     "changed": true
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_formal-ai_digest.md",
+     "lines": 293,
+     "sha256_before": "ab7fb05a21016d6c50722da6bf334e60faf1469ca59f03649f2c3655321bcb9b",
+     "sha256_after": "0e08f4f3e8325a24e11b731b3f83cd7d6f127cc00dac8dfa19b501e97a7ce0ab",
+     "changed": true
+    }
+   ],
+   "events": [
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 17,
+     "applied": true,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the refereed-only threshold is j \u2264 4096 (k \u2265 4097), because the published Bloom\u2013Sisask exposition states 1/12 and 1/11 is only in its arXiv v1 and v2 abstracts (register E142-X-212; gap E142-G-0024; note 26b \u00a74). The original wording is kept.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 29,
+     "applied": true,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the published version states 1/12; 1/11 is only in the arXiv v1 and v2 abstracts (E142-X-212; ledger E142-C-0116).]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 58,
+     "applied": true,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the journal version states 1/12, so this row is the Kelley\u2013Meka row above: k \u2265 4097 and j \u2208 [3, 4096]; E142-X-212]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 64,
+     "applied": true,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the refereed-only answer is j \u2264 4096: the published Essential Number Theory version states 1/12, so the clause 'j \u2208 [3, 2048] via Essential Number Theory's 1/11' is wrong and only the FOCS clause stands (E142-X-212, resolved; E142-G-0024; E142-C-0783). The original wording is kept.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 69,
+     "applied": true,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the refereed version uses 4096, with upper density \u2265 1/4094; E142-X-212.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 82,
+     "applied": true,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: refereed j \u2264 4096; E142-X-212.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 394,
+     "applied": true,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the refereed-only threshold is j \u2264 4096; E142-X-212.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 416,
+     "applied": true,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the refereed version is 4097/4096; E142-X-212.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 420,
+     "applied": true,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: refereed [3, 4096]; E142-X-212.]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 225,
+     "applied": true,
+     "reason": "SY-G-001",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: refuted (SY-G-001): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and `erdos_142_patched` holds by `relOne_refl`: the patched statement is vacuous, not too weak (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked; the original wording is kept]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 225,
+     "applied": true,
+     "reason": "SY-G-001",
+     "text": "**[closed 2026-11-30: vacuous, not too weak; SY-G-001, E142-X-216]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 482,
+     "applied": true,
+     "reason": "SY-G-001",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: refuted (SY-G-001; FV-G-026 now refuted): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and `erdos_142_patched` holds by `relOne_refl`: the patched statement is vacuous, not too weak (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked; the original wording is kept]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 500,
+     "applied": true,
+     "reason": "SY-G-001",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: resolved (SY-G-001; FV-X-012 now resolved): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and `erdos_142_patched` holds by `relOne_refl`: the patched statement is vacuous, not too weak (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked; the original wording is kept]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 504,
+     "applied": true,
+     "reason": "SY-G-001",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: not this grammar: the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and `erdos_142_patched` holds by `relOne_refl`: the patched statement is vacuous, not too weak (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked; the original wording is kept]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 519,
+     "applied": true,
+     "reason": "SY-G-001",
+     "text": "**[Update, Finalize pass 2026-11-30 PT: settled by SY-C-001 (E142-C-0644): the grammar expresses r_k itself, so the patched statement is vacuous.]**"
+    },
+    {
+     "file": "97_synthesis_reasoning_modes.md",
+     "line": 616,
+     "applied": true,
+     "reason": "SY-G-001",
+     "text": "[Finalize pass 2026-11-30 PT: 4.7% after FV-C-036 was closed as refuted (SY-G-001)]"
+    },
+    {
+     "file": "reconciled/R_k3-lower_digest.md",
+     "line": 110,
+     "applied": true,
+     "reason": "QA-A-04",
+     "text": "**[Finalize pass 2026-11-30 PT (QA-A-04): this row compares EHPS-type blocks against Behrend's torus construction, not against the base-3 set]**"
+    },
+    {
+     "file": "reconciled/R_k3-lower_digest.md",
+     "line": 110,
+     "applied": true,
+     "reason": "QA-A-04",
+     "text": "(numerical_approximation, local-CLT heuristic; E142-C-0723, unverified); against the base-3 set, EHPS's explicit lower-bound formula wins only from L = log\u2082N = 219.72 (N \u2248 10^66.1; E142-C-0716)"
+    },
+    {
+     "file": "reconciled/R_analogues-connections_digest.md",
+     "line": 36,
+     "applied": true,
+     "reason": "QA-A-22",
+     "text": "**[Finalize pass 2026-11-30 PT (QA-A-22): read \u03b4/n \u2208 [0.1726, 0.6161], or [0.1726, 0.6156] if 555tery's block lemma holds: the lower end is \u2212ln J_\u221e = 0.172647 (J_\u221e = 0.8414343723) rounded down, the upper end is ln(1/\u221a(7/24)) = 0.616072, or ln(1/\u221a(73/250)) = 0.615501, rounded up]**"
+    },
+    {
+     "file": "reconciled/R_formal-ai_digest.md",
+     "line": 78,
+     "applied": true,
+     "reason": "QA-A-24",
+     "text": "[Finalize pass 2026-11-30 PT (QA-A-24): the path is lean/docs/159.md in openai/math, corrected here and in \u00a77.]"
+    },
+    {
+     "file": "reconciled/R_formal-ai_digest.md",
+     "line": 78,
+     "applied": true,
+     "reason": "QA-A-24",
+     "text": "docs/159.md -> lean/docs/159.md"
+    },
+    {
+     "file": "reconciled/R_formal-ai_digest.md",
+     "line": 187,
+     "applied": true,
+     "reason": "QA-A-24",
+     "text": "docs/159.md -> lean/docs/159.md"
+    }
+   ]
+  },
+  {
+   "script": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/tools/finalize_text.py",
+   "script_sha256": "45e7e4cdffa0dd2f3bfa5a0850dc15f94f5cc0711d5f0f7b215d834755caa1ea",
+   "values": {
+    "k": 4097,
+    "j": 4096,
+    "jd": 4094,
+    "L": "219.72",
+    "e1": "66.1",
+    "J10": "0.8414343723",
+    "lo6": "0.172647",
+    "hi6": "0.616072",
+    "hi56": "0.615501",
+    "lo": "0.1726",
+    "hi": "0.6161",
+    "hi5": "0.6156",
+    "fv_now": "4.7",
+    "fv_before": "2.3",
+    "b5": "E142-C-1718",
+    "oeis": "E142-C-1719"
+   },
+   "files": [
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/23_ratio_question_and_erdos_sources.md",
+     "lines": 448,
+     "sha256_before": "938c147607e2fcd2b8aa2d61d011a1ae41d90452417d90762f05dca47878f6ee",
+     "sha256_after": "938c147607e2fcd2b8aa2d61d011a1ae41d90452417d90762f05dca47878f6ee",
+     "changed": false
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/25_formal_variants_fidelity_bridge.md",
+     "lines": 520,
+     "sha256_before": "10ca98ea3e72f3c5a5b5da99be7ca6ef3326d9d0ff1d1d867f04f7dd10d27db5",
+     "sha256_after": "10ca98ea3e72f3c5a5b5da99be7ca6ef3326d9d0ff1d1d867f04f7dd10d27db5",
+     "changed": false
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/97_synthesis_reasoning_modes.md",
+     "lines": 820,
+     "sha256_before": "ba6a677dea72dd79627ac50c55e64a26d45f5d2b65d94cd97adcdd26d61c577e",
+     "sha256_after": "ba6a677dea72dd79627ac50c55e64a26d45f5d2b65d94cd97adcdd26d61c577e",
+     "changed": false
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_k3-lower_digest.md",
+     "lines": 284,
+     "sha256_before": "d3ba9076f4cc62f2ae4eeadb63674822872acb67a9424c3ffb5e0721635866ab",
+     "sha256_after": "d3ba9076f4cc62f2ae4eeadb63674822872acb67a9424c3ffb5e0721635866ab",
+     "changed": false
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_analogues-connections_digest.md",
+     "lines": 291,
+     "sha256_before": "a5e0b9101204e988dada2b69b8a9bdaf129dccf8f3b929ac24e66e43e01be0dc",
+     "sha256_after": "a5e0b9101204e988dada2b69b8a9bdaf129dccf8f3b929ac24e66e43e01be0dc",
+     "changed": false
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/reconciled/R_formal-ai_digest.md",
+     "lines": 293,
+     "sha256_before": "0e08f4f3e8325a24e11b731b3f83cd7d6f127cc00dac8dfa19b501e97a7ce0ab",
+     "sha256_after": "0e08f4f3e8325a24e11b731b3f83cd7d6f127cc00dac8dfa19b501e97a7ce0ab",
+     "changed": false
+    },
+    {
+     "file": "research_notes/Erd\u0151s 142 Opus research dossier/92_cross_model_dedup.md",
+     "lines": 486,
+     "sha256_before": "9030e63169b0cd33572c1bad27f9cdd13adcc31013614056a9e521a183058728",
+     "sha256_after": "d76f058b4566535a41ef9864e80219f9b0316ed35754956d1c0317d484a19f80",
+     "changed": true
+    }
+   ],
+   "events": [
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 17,
+     "applied": false,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the refereed-only threshold is j \u2264 4096 (k \u2265 4097), because the published Bloom\u2013Sisask exposition states 1/12 and 1/11 is only in its arXiv v1 and v2 abstracts (register E142-X-212; gap E142-G-0024; note 26b \u00a74). The original wording is kept.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 29,
+     "applied": false,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the published version states 1/12; 1/11 is only in the arXiv v1 and v2 abstracts (E142-X-212; ledger E142-C-0116).]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 58,
+     "applied": false,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the journal version states 1/12, so this row is the Kelley\u2013Meka row above: k \u2265 4097 and j \u2208 [3, 4096]; E142-X-212]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 64,
+     "applied": false,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the refereed-only answer is j \u2264 4096: the published Essential Number Theory version states 1/12, so the clause 'j \u2208 [3, 2048] via Essential Number Theory's 1/11' is wrong and only the FOCS clause stands (E142-X-212, resolved; E142-G-0024; E142-C-0783). The original wording is kept.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 69,
+     "applied": false,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the refereed version uses 4096, with upper density \u2265 1/4094; E142-X-212.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 82,
+     "applied": false,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: refereed j \u2264 4096; E142-X-212.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 394,
+     "applied": false,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the refereed-only threshold is j \u2264 4096; E142-X-212.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 416,
+     "applied": false,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: the refereed version is 4097/4096; E142-X-212.]**"
+    },
+    {
+     "file": "23_ratio_question_and_erdos_sources.md",
+     "line": 420,
+     "applied": false,
+     "reason": "E142-G-0024",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: refereed [3, 4096]; E142-X-212.]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 225,
+     "applied": false,
+     "reason": "SY-G-001",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: refuted (SY-G-001): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and `erdos_142_patched` holds by `relOne_refl`: the patched statement is vacuous, not too weak (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked; the original wording is kept]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 225,
+     "applied": false,
+     "reason": "SY-G-001",
+     "text": "**[closed 2026-11-30: vacuous, not too weak; SY-G-001, E142-X-216]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 482,
+     "applied": false,
+     "reason": "SY-G-001",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: refuted (SY-G-001; FV-G-026 now refuted): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and `erdos_142_patched` holds by `relOne_refl`: the patched statement is vacuous, not too weak (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked; the original wording is kept]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 500,
+     "applied": false,
+     "reason": "SY-G-001",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: resolved (SY-G-001; FV-X-012 now resolved): the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and `erdos_142_patched` holds by `relOne_refl`: the patched statement is vacuous, not too weak (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked; the original wording is kept]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 504,
+     "applied": false,
+     "reason": "SY-G-001",
+     "text": "**[Correction, Finalize pass 2026-11-30 PT: not this grammar: the grammar contains Mazzanti's basis (binary pow, truncated subtraction and floor division, with 0^0 = 1 and x/0 = 0), so it expresses r_k itself and `erdos_142_patched` holds by `relOne_refl`: the patched statement is vacuous, not too weak (SY-C-001 = E142-C-0644; E142-X-216). This is a derived argument (paper proof of this dossier, unreviewed; Mazzanti's 2002 paper not read), not kernel-checked; the original wording is kept]**"
+    },
+    {
+     "file": "25_formal_variants_fidelity_bridge.md",
+     "line": 519,
+     "applied": false,
+     "reason": "SY-G-001",
+     "text": "**[Update, Finalize pass 2026-11-30 PT: settled by SY-C-001 (E142-C-0644): the grammar expresses r_k itself, so the patched statement is vacuous.]**"
+    },
+    {
+     "file": "97_synthesis_reasoning_modes.md",
+     "line": 616,
+     "applied": false,
+     "reason": "SY-G-001",
+     "text": "[Finalize pass 2026-11-30 PT: 4.7% after FV-C-036 was closed as refuted (SY-G-001)]"
+    },
+    {
+     "file": "reconciled/R_k3-lower_digest.md",
+     "line": 110,
+     "applied": false,
+     "reason": "QA-A-04",
+     "text": "**[Finalize pass 2026-11-30 PT (QA-A-04): this row compares EHPS-type blocks against Behrend's torus construction, not against the base-3 set]**"
+    },
+    {
+     "file": "reconciled/R_k3-lower_digest.md",
+     "line": 110,
+     "applied": false,
+     "reason": "QA-A-04",
+     "text": "(numerical_approximation, local-CLT heuristic; E142-C-0723, unverified); against the base-3 set, EHPS's explicit lower-bound formula wins only from L = log\u2082N = 219.72 (N \u2248 10^66.1; E142-C-0716)"
+    },
+    {
+     "file": "reconciled/R_analogues-connections_digest.md",
+     "line": 36,
+     "applied": false,
+     "reason": "QA-A-22",
+     "text": "**[Finalize pass 2026-11-30 PT (QA-A-22): read \u03b4/n \u2208 [0.1726, 0.6161], or [0.1726, 0.6156] if 555tery's block lemma holds: the lower end is \u2212ln J_\u221e = 0.172647 (J_\u221e = 0.8414343723) rounded down, the upper end is ln(1/\u221a(7/24)) = 0.616072, or ln(1/\u221a(73/250)) = 0.615501, rounded up]**"
+    },
+    {
+     "file": "reconciled/R_formal-ai_digest.md",
+     "line": 78,
+     "applied": false,
+     "reason": "QA-A-24",
+     "text": "[Finalize pass 2026-11-30 PT (QA-A-24): the path is lean/docs/159.md in openai/math, corrected here and in \u00a77.]"
+    },
+    {
+     "file": "92_cross_model_dedup.md",
+     "line": 144,
+     "applied": true,
+     "reason": "QA-A-05",
+     "text": "[Finalize pass 2026-11-30 PT: ledger row E142-C-1718 added]"
+    },
+    {
+     "file": "92_cross_model_dedup.md",
+     "line": 145,
+     "applied": true,
+     "reason": "QA-A-05",
+     "text": "[Finalize pass 2026-11-30 PT: ledger row E142-C-1719 added]"
+    }
+   ]
+  }
+ ]
+}
