@@ -135,7 +135,7 @@ BOUNDS.append(("APS2B", "first PSD lift versus first linear lift, interval 3-APs
                "computer-assisted", "lab/astra_psd_onset/README.md"))
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
     w.writerows(BOUNDS)
 
@@ -187,7 +187,7 @@ ZONE_FINDINGS = {
     "Meta": "three fixed points; dedupe; finite-range lattice as dedupe case",
 }
 with (ROOT / "ZONES.csv").open("w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(["zone", "lens", "core_question", "yield", "status", "key_findings"])
     for zone, question, yield_, lenses in ZONE_DEFS:
         for lens in lenses:
@@ -287,7 +287,7 @@ PORTALS = [
     ("IP-sets and Stone-Cech", "Hindman; syndetic and piecewise-syndetic dualities", "medium", "theorem", "medium", "state the chromatic saturation analogue"),
 ]
 with (ROOT / "PORTALS.csv").open("w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(["domain", "tunnel", "distance", "type", "risk", "first_experiment"])
     w.writerows(PORTALS)
 
@@ -704,7 +704,7 @@ with (ROOT / "seats" / "grok-google-ai-findings.tsv").open(encoding="utf-8", new
             raise ValueError(f"Conflicting canonical and Grok records for {row['id']}")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f, delimiter="\t")
+    w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])
     w.writerows(F)
 
