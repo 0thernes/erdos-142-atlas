@@ -4,6 +4,8 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Replayed all 312 nontrivial proofs behind Grok's finite upper bounds. Each regenerated proof matched the historical SHA-256 and passed drat-trim. The associated 326 progression-free witnesses were checked directly.
+
 - Established the exact first interval where the semidefinite and linear lifts differ. They agree through 14 and differ at every size from 15 onward. At 15, exact lifted rows give the semidefinite upper bound 17/2.
 - Reconstructed all 312 archived nontrivial SAT input hashes from the interval and a prefix-count proof. Added source-sensitive duplicate merging and lossless export of the authored conflict register.
 

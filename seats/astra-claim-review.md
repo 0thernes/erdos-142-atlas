@@ -1,5 +1,7 @@
 # Semantic audit of the parallel Erdős 142 dossiers
 
+**Follow-up, 30 November 2026.** Every one of the 312 nontrivial Grok proof traces discussed in CE2 below has since been regenerated and independently verified. The original review's coverage is preserved here as a dated record. [Full replay and per-case evidence](astra-closure.md) · [Independent proof of the CNF translation](../lab/astra_audit/encoding-proof.md)
+
 The strongest corrections concern three different mathematical objects. A finite interval can have higher density than the optimum on the infinite line. Multiplying an AP inequality by a variable *outside* that AP changes the Sherali–Adams relaxation. A bounded factor between two densities controls their logarithmic defects up to an additive constant but can obscure their ratio. Each issue has an explicit example below. The finite-state computations still supply useful theorems about bounded differences. The unrestricted asymptotic formula remains open. [Erdős Problems #142](https://www.erdosproblems.com/142)
 
 ## Snapshot and coverage
