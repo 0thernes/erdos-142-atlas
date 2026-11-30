@@ -25,7 +25,7 @@ So the separation is a genuine asymptotic statement, but it is **not numerically
 
 ## What it does and does not say
 
-- It proves **liminf 0** for **some** adjacent pair, not a full limit for a named pair. Erdős's question — does `r_k/r_{k+1} → 0` for a fixed k? — remains open.
+- It proves **liminf 0** for **some** adjacent pair, not a full limit for a named pair. Erdős's question — does `r_k/r_{k+1} → 0` for a fixed k? — remains open. A **positive upper-density** form was added on 2026-12-01 (Neon 4, `neon4-dossier/notes/RATIO_SEPARATION_NOTE.md`): for every `ε>0`, some fixed `j ∈ {3..64}` has upper density at least `1/62` in `{N : r_j(N)/r_{j+1}(N) ≤ ε}`. The argument is a pigeonhole on the product `r₃/r₆₅`; it still gives neither a full limit nor a name. With Kelley–Meka `1/12` the bounds are `1/4094` and `j ≤ 4096`.
 - It depends on Raghavan (unrefereed). With Kelley–Meka (1/12) the threshold is `m ≥ 4097`; with Bloom–Sisask (1/9), `m ≥ 513`; with Raghavan (1/6), `m ≥ 65`. So the *shape* of the argument is folklore-in-spirit; the record threshold moves with the current exponent.
 - It uses only published shapes, not constants.
 

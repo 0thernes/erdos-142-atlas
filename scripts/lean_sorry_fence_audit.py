@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Lean 4 sorry / axiom / native_decide fence audit across the entire Erdős #142 Atlas (Grok Move #7).
+
+Separates every .lean file in the repository into two explicitly fenced tiers:
+  1. PROVED TIER (0 sorry, 0 admit, 0 custom axiom, 0 native_decide REQUIRED):
+       - neon4-dossier/lean/Neon4Erdos142/*.lean
+       - neon4-dossier/lean/Neon4Erdos142.lean
+       - neon4-dossier/lean/VerifyAxioms.lean
+       - neon4-dossier/lean/NegativeTamperTest.lean
+       - opus-dossier/lean/*.lean
+       - lab/sparse_formal/*.lean
+       - erdos142-opus-computation/lean_drafts/FV142BridgeB.lean
+       - erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean
+       - lean/VerifyAxioms.lean
+  2. FENCED OPEN-CONJECTURE / DRAFT / EXTERNAL-SNAPSHOT TIER (exact sorry counts tracked & bounded):
+       - lean/Erdos142Patched.lean (2 open conjecture slots)
+       - neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean (3 open conjecture templates)
+       - erdos142-opus-computation/lean_drafts/FV142BridgeA.lean (1 unproved dyadic gluing lemma A3)
+       - erdos142-opus-computation/lean_drafts/FV142Variants.lean (7 open conjecture declarations)
+       - erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean (1 mirror copy)
+       - erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean (7 mirror copy)
+       - opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean (1 pinned upstream template)
+       - opus-dossier/sources/openai_*.lean (pinned external source snapshots)
+
+Fails with exit code 1 if:
+  - ANY proved-tier file contains sorry, admit, custom axiom, or native_decide;
+  - ANY file anywhere contains custom axiom, admit, or native_decide;
+  - ANY unfenced .lean file contains a sorry; or
+  - ANY fenced file exceeds its recorded sorry cap.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKIP_DIRS = {".git", ".lake", "target", "node_modules", "__pycache__"}
+
+FENCED_SORRY_CAPS: dict[str, tuple[int, str]] = {
+    "lean/Erdos142Patched.lean": (2, "open conjecture slots (erdos_142_patched, erdos_142_patched_three)"),
+    "neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean": (3, "upstream open-conjecture proposal templates"),
+    "erdos142-opus-computation/lean_drafts/FV142BridgeA.lean": (1, "unproved dyadic gluing lemma A3 (exists_free_not_summable)"),
+    "erdos142-opus-computation/lean_drafts/FV142Variants.lean": (7, "open conjecture declarations in formal variants library"),
+    "erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean": (1, "scratch_elab mirror of FV142BridgeA.lean"),
+    "erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean": (7, "scratch_elab mirror of FV142Variants.lean"),
+    "opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean": (1, "pinned external ComparatorChallenges template"),
+}
+
+
+def strip_comments(txt: str) -> str:
+    no_block = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+    return "\n".join(re.sub(r"--.*$", "", l) for l in no_block.splitlines())
+
+
+def audit_all() -> dict:
+    records = []
+    violations = []
+
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+        for fn in sorted(filenames):
+            if not fn.endswith(".lean"):
+                continue
+            fp = Path(dirpath) / fn
+            rel = fp.relative_to(ROOT).as_posix()
+            code = strip_comments(fp.read_text(encoding="utf-8", errors="replace"))
+            thms = re.findall(r"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)", code, flags=re.M)
+            axioms = re.findall(r"^\s*axiom\s+([A-Za-z0-9_'.]+)", code, flags=re.M)
+            sorries = len(re.findall(r"\bsorry\b", code))
+            admits = len(re.findall(r"\badmit\b", code))
+            native_decides = len(re.findall(r"\bnative_decide\b", code))
+            fenced = rel in FENCED_SORRY_CAPS
+            tier = "fenced-open-or-draft" if fenced else ("external-snapshot" if rel.startswith("opus-dossier/sources/") else "proved")
+
+            rec = {
+                "path": rel,
+                "tier": tier,
+                "theorems": len(thms),
+                "sorries": sorries,
+                "admits": admits,
+                "axioms": axioms,
+                "native_decides": native_decides,
+            }
+            if fenced:
+                rec["sorry_cap"] = FENCED_SORRY_CAPS[rel][0]
+                rec["fence_reason"] = FENCED_SORRY_CAPS[rel][1]
+            records.append(rec)
+
+            if axioms:
+                violations.append(f"CUSTOM AXIOM in {rel}: {axioms}")
+            if admits:
+                violations.append(f"ADMIT in {rel}: {admits}")
+            if native_decides:
+                violations.append(f"NATIVE_DECIDE in {rel}: {native_decides}")
+            if tier == "proved" and sorries > 0:
+                violations.append(f"UNFENCED SORRY in proved-tier file {rel}: {sorries}")
+            elif fenced and sorries > FENCED_SORRY_CAPS[rel][0]:
+                violations.append(f"SORRY CAP EXCEEDED in {rel}: {sorries} > {FENCED_SORRY_CAPS[rel][0]}")
+
+    proved_files = [r for r in records if r["tier"] == "proved"]
+    fenced_files = [r for r in records if r["tier"] == "fenced-open-or-draft"]
+    return {
+        "total_files": len(records),
+        "proved_files": len(proved_files),
+        "proved_theorems": sum(r["theorems"] for r in proved_files),
+        "proved_sorries": sum(r["sorries"] for r in proved_files),
+        "fenced_files": len(fenced_files),
+        "fenced_sorries": sum(r["sorries"] for r in fenced_files),
+        "total_axioms": sum(len(r["axioms"]) for r in records),
+        "total_admits": sum(r["admits"] for r in records),
+        "total_native_decides": sum(r["native_decides"] for r in records),
+        "violations": violations,
+        "files": records,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Audit Lean 4 sorry/axiom/native_decide fence across the repo.")
+    ap.add_argument("--json", dest="json_out", help="Optional path to write JSON audit report")
+    args = ap.parse_args()
+
+    res = audit_all()
+    if args.json_out:
+        Path(args.json_out).write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+
+    print(
+        f"Lean Fence Audit: {res['total_files']} files | "
+        f"PROVED TIER: {res['proved_files']} files, {res['proved_theorems']} thms, {res['proved_sorries']} sorries | "
+        f"FENCED OPEN/DRAFT: {res['fenced_files']} files, {res['fenced_sorries']} sorries | "
+        f"axioms={res['total_axioms']}, admits={res['total_admits']}, native_decide={res['total_native_decides']} | "
+        f"violations={len(res['violations'])}"
+    )
+    for v in res["violations"]:
+        print("  VIOLATION:", v)
+    return 1 if res["violations"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

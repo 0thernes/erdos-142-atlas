@@ -1,6 +1,6 @@
 # The beta_3(D) ladder: decay measurement (#3)
 
-Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 upper 384/1321 (lower 2/7).
+Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7 (Astra strict prefix, 2026-12-01).
 
 | D | beta | G=log(1/beta) | G/sqrt(log D) | G/log D |
 |---:|---:|---:|---:|---:|
@@ -30,15 +30,15 @@ Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=
 | 24 | 8/27 | 1.2164 | 0.6823 | 0.3827 |
 | 25 | 8/27 | 1.2164 | 0.6780 | 0.3779 |
 | 26 | 8/27 | 1.2164 | 0.6739 | 0.3733 |
-| 27 | 384/1321 | 1.2355 | 0.6806 | 0.3749 |
+| 27 | 2/7 | 1.2528 | 0.6901 | 0.3801 |
 
-## Fits over D=2..26
+## Fits over D=2..27
 
 | model | slope | intercept | R^2 | n |
 |---|---:|---:|---:|---:|
-| G_vs_sqrt_logD | 0.8406 | -0.2604 | 0.9346 | 25 |
-| G_vs_logD | 0.2996 | 0.3049 | 0.9256 | 25 |
-| G_vs_loglogD | 0.5567 | 0.5711 | 0.9218 | 25 |
+| G_vs_sqrt_logD | 0.8385 | -0.2576 | 0.9369 | 26 |
+| G_vs_logD | 0.2970 | 0.3098 | 0.9272 | 26 |
+| G_vs_loglogD | 0.5584 | 0.5703 | 0.9245 | 26 |
 
 ## Drops
 
@@ -52,7 +52,7 @@ Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=
 | 12 | 0.333333 | 0.316384 | 0.016949 | 0.0508 |
 | 13 | 0.316384 | 0.315789 | 0.000595 | 0.0019 |
 | 19 | 0.315789 | 0.296296 | 0.019493 | 0.0617 |
-| 27 | 0.296296 | 0.290689 | 0.005607 | 0.0189 |
+| 27 | 0.296296 | 0.285714 | 0.010582 | 0.0357 |
 
 ## Plateaus
 
@@ -67,8 +67,14 @@ Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=
 | 12 | 12 | 56/177 | 1 |
 | 13 | 18 | 6/19 | 6 |
 | 19 | 26 | 8/27 | 8 |
-| 27 | 27 | 384/1321 | 1 |
+| 27 | 27 | 2/7 | 1 |
 
 ## Reading
 
-The certified ladder is too short to distinguish `G ~ c sqrt(log D)` from `G ~ c log D`: both fit with high R^2 on D=2..26, and the effective constant is ~0.68, far below the asymptotic 2.219. The drops are not monotone; the largest is at D=19 (6/19 to 8/27). Four plateaus and one two-sided point cannot determine the asymptotic decay. The honest statement: the ladder is consistent with a stretched-exponential Behrend shape, but it does not measure the exponent.
+The certified ladder is too short to distinguish the candidate shapes. Three one-parameter fits on D=2..27 — `G ~ c sqrt(log D)`, `G ~ c log D`, `G ~ c loglog D` — all give R^2 between 0.92 and 0.93; the data cannot separate them. Along the 8/27 plateau the effective `G/sqrt(log D)` drifts down from 0.709 at D=19 to 0.674 at D=26 (and 0.730 at D=12), then rises to 0.690 at D=27: a slow, non-monotone drift consistent with a lower-order correction, not with convergence to a constant.
+
+The comparison with 2.219010 is only heuristic. That constant is the certified coefficient of the **N-flow** defect `log(N/r_3(N)) ~ 2.219010 sqrt(log N)`; the state identity `|states(β_3(D))| = I_3(2D)` links the two flows' *objects*, not their constants. Nothing here proves `log(1/β_3(D)) ~ 2.219010 sqrt(log D)`.
+
+Drops are not monotone. The largest relative drop is D=3 (2/3 to 1/2, 25%), then D=4 (11.1%); the plateau transitions at D=13 (6/19 from 56/177, 0.19%), D=19 (8/27 from 6/19, 6.2%) and D=27 (2/7 from 8/27, 3.7%) are much smaller. There are 9 strict drops and 10 plateaus in D=1..27, including four long plateaus (length >= 2): 2/3 at D=1..2, 4/9 at D=4..8, 6/19 at D=13..18, 8/27 at D=19..26.
+
+**Honest summary:** the ladder is consistent with a stretched-exponential (Behrend-type) decay, but it does not measure the exponent; D=27 is now exact (2/7), which closes the last rung but does not by itself measure the rate; D substantially beyond 27 is still the prerequisite.

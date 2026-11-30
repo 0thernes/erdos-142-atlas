@@ -85,6 +85,8 @@ When the same first lift also requires a positive semidefinite moment matrix, it
 
 The first strict separation occurs at 15 sites and persists at every larger size. At 15 the semidefinite optimum is at most 17/2 and the linear optimum is 60/7. Positive semidefinite witnesses establish equality at every smaller positive length. A center-weighted cut tightens the 15-site interval to `25/3 ≤ G(15) ≤ 433/51` (width 8/51, from 1/2), and a modular construction gives `G(N) ≥ N/2 + N/(2q)` with `q` the least odd integer `&gt; ⌊(N−1)/2⌋`, hence `liminf (G(N)−N/2) ≥ 1`; the upper window is still `N/2+O(√N)` and the density still 1/2. Priority of the refinements is unverified. [Exact separation proof and certificates](../lab/astra_psd_onset/README.md) · [Center-weighted cut](../lab/astra_psd_cut/README.md)
 
+Round-2 Sherali–Adams is the first **linear** relaxation to break the `1/2` density barrier. At 16 sites the exact integer certificate gives `SA_R2(16) ≤ 8.000009` (per site 0.50000056, still ≥1/2); at 17 sites it gives `SA_R2(17) ≤ 8.2863332` (per site 0.48743136, strictly &lt;1/2). The verifier is zero-float integer arithmetic. The asymptotic density and the all-N threshold are open. [`neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half`](neon4-dossier/lab/verify_sa_round2_certs.py)
+
 ### 1.1 Four targets, not one
 
 Write `G_k(N) = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. For fixed `k≥3`, `r_k(N) ≤ N` gives `G_k(N) ≥ 0`, and Szemerédi’s theorem `r_k(N)/N → 0` gives `G_k(N) → ∞`; the constructions give `G_k(N) = o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N → 0` simultaneously.
@@ -183,7 +185,7 @@ The white-whale page (`erdosproblemaday.com/day/142-white-whale`, 26 Jul 2026) r
 
 The Google AI dump (`Google AI Search Ideas.txt`, 59 blocks) supplies the wide analogy set; its fidelity audit is in `google-ai-search/FIDELITY.md`. Three leads are carried forward (the integer-dimension ripple is refuted by GR97/98: its rounding loss is ≤ 0.102/√ln N → 0, so it cannot be a log-periodic correction): the variational-constant measure optimization, the digit-weight construction search (not EHPS's mechanism), and the Lasserre + window + shell hybrid (`google-ai-search/IDEAS.md`).
 
-**First experiments (2026-11-30).** *(i)* **Opposite-regime theorem** (derived): for `N ≥ 3` and `k ≥ ⌈(N+1)/2⌉`, `r_k(N) = N−1`; for `k &gt; N`, `r_k(N) = N`. The proof is a midpoint deletion (the `d=1` intervals intersect in `[N−k+1, k]`, and no `d≥2` AP fits except the single `d=2, a=1` AP at equality, which contains the midpoint). The ILP table confirms it for `N ≤ 20`; the page's "mod-2/mod-6 casework" is *not* visible at the top — if it exists it is at the boundary `k ≈ N/2`. *(ii)* **Twin sets**: the dump requires disjoint `A, B` of equal size `m`; then `r_3(⌊N/2⌋) ≤ m(N) ≤ r_3(N)`, so its Behrend-growth question is answered. The `A=B` reading gives `2r_3` and is not the dump's definition; the computed `N=24` value 16 vs `2r_3=20` stands. *(iii)* **LP + local windows** (full interval excluded) is *not* tight at level 1: gaps `+0.67..+1.0` at many `N ≤ 30`; the Lasserre/SoS lift is needed. *(iv)* **No-carry sphere scan** (`digits 0..⌊m/2⌋−1`, exact DP): the effective `c = log(N/size)/√log N` ranges `≈2.14–2.46` for `N ≤ 10^15`, non-monotone and crossing below 555tery's `2.219010` (EHPS `2.220039`); the asymptotic constant is invisible at computational scales. *(v)* `β_3(27)` via the Rust solver failed three times (two 8 GB allocations, one 4 GB allocation at 8.1 GB free); the sandwich `2/7 ≤ β_3(27) ≤ 384/1321` stands. Details: `lab/EXPERIMENTS_2026-11-30.md`.
+**First experiments (2026-11-30).** *(i)* **Opposite-regime theorem** (derived): for `N ≥ 3` and `k ≥ ⌈(N+1)/2⌉`, `r_k(N) = N−1`; for `k &gt; N`, `r_k(N) = N`. The proof is a midpoint deletion (the `d=1` intervals intersect in `[N−k+1, k]`, and no `d≥2` AP fits except the single `d=2, a=1` AP at equality, which contains the midpoint). The ILP table confirms it for `N ≤ 20`; the page's "mod-2/mod-6 casework" is *not* visible at the top — if it exists it is at the boundary `k ≈ N/2`. *(ii)* **Twin sets**: the dump requires disjoint `A, B` of equal size `m`; then `r_3(⌊N/2⌋) ≤ m(N) ≤ r_3(N)`, so its Behrend-growth question is answered. The `A=B` reading gives `2r_3` and is not the dump's definition; the computed `N=24` value 16 vs `2r_3=20` stands. *(iii)* **LP + local windows** (full interval excluded) is *not* tight at level 1: gaps `+0.67..+1.0` at many `N ≤ 30`; the Lasserre/SoS lift is needed. *(iv)* **No-carry sphere scan** (`digits 0..⌊m/2⌋−1`, exact DP): the effective `c = log(N/size)/√log N` ranges `≈2.14–2.46` for `N ≤ 10^15`, non-monotone and crossing below 555tery's `2.219010` (EHPS `2.220039`); the asymptotic constant is invisible at computational scales. *(v)* `β_3(27)` via the Rust solver failed three times (two 8 GB allocations, one 4 GB allocation at 8.1 GB free), but the exact value was then proved by Astra's strict-prefix theorem: `β_3(27)=2/7`, with two maximizing period-28 orbits. The interval `2/7 ≤ β_3(27) ≤ 384/1321` is closed. Details: `lab/EXPERIMENTS_2026-11-30.md`; `lab/astra_cyclic27/`.
 
 **Definitional splits (2026-12-01, Astra).** The dump's two golden-ratio predicates define different hypergraphs: the floor-offset model forbids `(1,3,4)` and allows `(1,3,6)`, the tolerance-one model does the opposite; their optima first differ at `N=4` (2 vs 3), and at `N=32` they are 10 vs 11. The balanced two-colour packings #24 and #6 first differ at `N=6` (3 vs 2). Neither pair is a theorem about `r_3`; both are finite definitional warnings (AX03, AX05).
 
@@ -212,6 +214,8 @@ The k=4 values at D=7,8 (`6/11`, period 11) and the k=5 value at D=6 (`11/17`, p
 
 At `k=3, D=12`, `β=56/177≈0.316384`. The certificate graph has **96,847 states** and **140,840 allowed transitions**. The optimal periodic word has **177 positions**, 56 occupied. The first newly allowed progression has step 13; there are 10 step-13 starts; six occupied runs of length 3 and two of length 4; at least **8 deletions** repair the word to `48/177`. Reoptimising at cutoff 13 gives `6/19≈0.315789`; the difference is `2/3363≈0.000595`. A tiny change in value requires a change of periodic structure (177 → 19). The tight graph has a unique directed cycle up to rotation; the period-19 word first fails at step 19. The canonical lab's own D=19 solve fails with `MemoryError` (`lab/out/beta3_D19.json` is empty); the exact value **is** 8/27, computed by the Neon4 Rust solver and replayed by the independent C++ verifier (`BOUND_ZOO` B052, `lab/neon_plateau_replay/`). The wording matters: "not computed by the canonical lab" is not "open". A bounded-period witness search is a **lower-bound device** (MCode MC05): it can never raise a certified optimum, so the codex period search up to period 68 establishes `β ≥ 8/27`, while the upper bound comes from the potential certificate, not from the search.
 
+**Cutoff 27 is exact (2026-12-01).** `β₃(27)=2/7`, not merely `2/7 ≤ β ≤ 384/1321`. The proof is a strict-prefix weight argument: give each 1 weight 5 and each 0 weight −2; every legal word on steps 1..27 has `7|w|₁ − 2|w| ≤ 30`, and the period-28 word with occupied residues `{0,1,3,4,9,10,12,13}` attains equality and density 2/7. The level enumeration has 79,685 words and dies at length 63; the independent C++ checker agrees. The two maximizing period-28 orbits are `0000000000000011011000011011` and `0000010001100010000010100101`; multiplication by 23 mod 28 relates them, and every maximizing shift-invariant measure is a convex combination of their uniform measures. Priority of the cutoff value and the orbit classification is unverified. This closes the D=27 rung; it does not measure the decay. [`lab/astra_cyclic27`](lab/astra_cyclic27/README.md)
+
 ### 3.4 What the D-flow says about #142
 
 - If `β_3(D)` decays like `exp(−c(log D)^{1/2})`, then the D-flow is Behrend-compatible (T1).
@@ -236,7 +240,7 @@ At `k=3, D=12`, `β=56/177≈0.316384`. The certificate graph has **96,847 state
 3. **The D-flow decay is locked to the N-flow**: the sandwich gives `|log(1/β_k(D)) − G_k(L_D)| ≤ log(k/(k−1))` — an additive constant. So the D-flow cannot independently reveal the exponent; its independent value is the **certificate structure** (periods, unique cycles, exceptional cutoffs), not the decay rate. The small-D power-law fit (slope ≈ 0.34, R² ≈ 0.87) is the pre-asymptotic shape of `G_3` at `N ≈ 2D ≤ 32`, nothing more.
 4. **Slow-variation data**: `β(2D)/β(D)` for D=1..8 is `1, 2/3, 8/9, 1, 9/11, 42/59, 27/38, 27/38` — ≈ 0.711 at D=7,8, far from 1. Slow variation is untestable at this scale; the question moves to compiled D≥17 runs or a proof.
 
-**Entropy-bridge data (new).** `I_3(N)` is now exact to **N=60** (canonical DFS to 32; Neon4's Rust `entropy_sat` for 33..60, run here for 53..60). The ratio `log₂ I_3(N)/r_3(N)` over N=20..60 oscillates in `[1.60, 1.81]` with no trend to 1 — consistent with the log-density-one claim (exceptional scales allowed) and with the all-N sharp ratio being open. Two structural facts from the extension: the number of maximum 3-AP-free sets is 2 at N=58 and 4 at N=59; and the **independence polynomial is not log-concave at N=58 and N=59** (the coefficient sequence fails at index 18: `c_18² &lt; c_17·c_19`), while it is log-concave for N≤56 and at N=60. Any argument that assumes log-concavity of the independence polynomial must therefore be checked case by case; the failure is a new, concrete counterexample to a natural hope.
+**Entropy-bridge data (new).** `I_3(N)` is now exact to **N=60** (canonical DFS to 32; Neon4's Rust `entropy_sat` for 33..60, run here for 53..60). The ratio `log₂ I_3(N)/r_3(N)` over N=20..60 oscillates in `[1.60, 1.81]` with no trend to 1 — consistent with the log-density-one claim (exceptional scales allowed) and with the all-N sharp ratio being open. Two structural facts from the extension: the number of maximum 3-AP-free sets is 2 at N=58 and 4 at N=59; and the **independence polynomial is not log-concave at N=58 and N=59** (the coefficient sequence fails at index 18: at N=58, `c17=34,226`, `c18=187`, `c19=2`, so `c18²=34,969 &lt; c17c19=68,452`; at N=59, `85,112, 500, 4` give `250,000 &lt; 340,448`; Neon's Rust and Astra's C++ agree), while it is log-concave for N≤56 and at N=60. Any argument that assumes log-concavity of the independence polynomial must therefore be checked case by case; the failure is a new, concrete counterexample to a natural hope.
 
 ### 3.6 The Roth escape: the D-flow is a local shadow (added 2026-11-30)
 
@@ -450,6 +454,10 @@ The literal upstream statement is a **template**: replacing the `sorry`-valued `
 ### 10.3 The #3 status conflict
 
 The teorth database records #3 as `open (Lean)` with the note: "Linked as the formal proof of erdos_3 in formal-conjectures (#6898). Not yet digested by a human reader, so the informal status remains open." This is the epistemic regime: kernel-checked is not the same as human-digested. #142 should inherit the distinction: a formal proof of a weaker statement is not a solution.
+
+### 10.4 The Lean fence audit (2026-12-01)
+
+`scripts/lean_sorry_fence_audit.py` scans 33 Lean files. The **proved tier** is 22 files, 193 theorems, 0 sorries. The **fenced open/draft tier** is 7 files with 22 sorries. There are 0 axioms, 0 `admit`s, 0 `native_decide`s, and 0 fence violations. Every `sorry` is now inside a named fence; the proved tier is sorry-free. This replaces the earlier "18 uncounted Mathlib sorries" with a reproducible count and a fence list.
 
 
 ## 11. The 20 zones, updated
@@ -2686,11 +2694,11 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
       <zone>Weird</zone>
       <next>retain all maximizing witnesses</next>
     </finding>
-    <finding id="AS19" class="gap" status="open" label="computer-assisted">
-      <text>Cutoff 27 has 2/7 &lt;= beta_3([27]) &lt;= 517/1746, strictly below the 8/27 plateau.</text>
-      <evidence>seats/astra-sparse-differences.md A7; lab/astra_step27/README.md</evidence>
+    <finding id="AS19" class="gap" status="fixed" label="computer-assisted">
+      <text>Cutoff 27 has beta_3([27]) = 2/7 exactly, strictly below the 8/27 plateau. The earlier interval 2/7 &lt;= beta_3([27]) &lt;= 517/1746 is closed by the strict-prefix upper bound.</text>
+      <evidence>seats/astra-sparse-differences.md A7; lab/astra_cyclic27/README.md</evidence>
       <zone>Unknown</zone>
-      <next>exact value undetermined</next>
+      <next>the exact value is proved; classify the two orbits (AX06)</next>
     </finding>
     <finding id="GR01" class="error" status="refuted" label="verified">
       <text>HYPOTHESES T2 (r_3 is log-power, theta~1 / N/(log N)^theta) is refuted for k=3: Kelley-Meka gives r_3 = o(N/(log N)^C) for every C (erdosproblems #140 marked proved, Lean). It is also refuted for every k&gt;=4 by the kernel-checked OpenAI QuantitativeDensityBound exp(-c(loglog N)^{1+eta}), which beats every power of log (k&gt;=4 part: reported - the Lean artifact was read for statement fidelity but not rebuilt here; the row label 'verified' covers the k=3 part only). T2 must be status=refuted, never deleted.</text>
@@ -3382,11 +3390,11 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
       <zone>Opposite</zone>
       <next>keep the relaxation distinct from the true optimum</next>
     </finding>
-    <finding id="AML2" class="gap" status="open" label="computer-assisted">
-      <text>Conditioned markers give beta_3([19] union {21,27}) &lt;= 384/1321. The exact consecutive cutoff-27 density stays between 2/7 and 384/1321.</text>
-      <evidence>lab/astra_multilag/README.md</evidence>
+    <finding id="AML2" class="gap" status="fixed" label="computer-assisted">
+      <text>Conditioned markers give beta_3([19] union {21,27}) &lt;= 384/1321, a bound on that restricted step set. The exact consecutive cutoff-27 density is 2/7 (Astra strict prefix, 2026-12-01), so the full-cutoff gap is closed.</text>
+      <evidence>lab/astra_multilag/README.md; lab/astra_cyclic27/README.md</evidence>
       <zone>Weird</zone>
-      <next>gap 46/9247</next>
+      <next>keep the restricted-step bound distinct from the full-cutoff value</next>
     </finding>
     <finding id="AAR1" class="error" status="refuted" label="derived">
       <text>Historical claim: the finite interval maximum is always at most N times the limiting cutoff density. At k=3,D=1,N=2 the witness has size 2 and the proposed upper bound is 4/3.</text>
@@ -3724,11 +3732,11 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
       <zone>Uncanny Valley</zone>
       <next>extend types/d; compare to EHPS finite-N</next>
     </finding>
-    <finding id="GA21" class="problem" status="open" label="computer-assisted">
-      <text>D=27 exact beta via Neon4 Rust remains open after three attempts: two failed on an 8,589,934,592-byte allocation and the 2026-12-01 retry failed on a 4,294,967,296-byte allocation with 8.1 GB free; beta_3(27) stays in [2/7, 384/1321].</text>
-      <evidence>lab/out/beta3_D27_rust.err (4 GB, 2026-12-01); lab/out/beta3_D27_attempts.md; MEGA_REPORT.md sec 3.6 (8 GB attempts)</evidence>
+    <finding id="GA21" class="problem" status="fixed" label="computer-assisted">
+      <text>D=27 exact beta via Neon4 Rust failed three times (two 8 GB allocations, one 4 GB), but the exact value was then proved by Astra's strict-prefix theorem: beta_3(27) = 2/7, with two maximizing period-28 orbits. The Rust run is no longer needed.</text>
+      <evidence>lab/out/beta3_D27_attempts.md; lab/astra_cyclic27/README.md; lab/astra_cyclic27/strict_prefix.py; lab/astra_cyclic27/orbits.py</evidence>
       <zone>Unknown</zone>
-      <next>16-30 GB contiguous or a lower-memory solver</next>
+      <next>historical priority of the cutoff value and orbit classification</next>
     </finding>
     <finding id="GA22" class="concern" status="open" label="computer-assisted">
       <text>Entropy extended to N=60 (Neon4 Rust entropy_sat): I3(57)=5,786,237,222; I3(58)=7,797,127,824; I3(59)=10,479,056,060; I3(60)=14,052,658,778. The ratio log2 I3/r3 oscillates in [1.73,1.81] with no trend to 1. Log-concavity of the independence polynomial FAILS at N=58 and N=59 (index 18: c18^2 &lt; c17 c19); it holds for N&lt;=56 and at N=60. Single implementation, not replayed.</text>
@@ -4041,6 +4049,42 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
       <evidence>lab/astra_transcript_models/README.md; golden_ratio.tsv; check.py (runtime replay 2026-12-01)</evidence>
       <zone>Bizarre</zone>
       <next>state which predicate the dump intends; study both asymptotics</next>
+    </finding>
+    <finding id="AX06" class="gap" status="fixed" label="computer-assisted">
+      <text>beta_3(27) = 2/7 exactly: every legal word on steps 1..27 has 7|w|_1 - 2|w| &lt;= 30, and the period-28 word with occupied residues {0,1,3,4,9,10,12,13} attains density 2/7. The two maximizing period-28 orbits are 0000000000000011011000011011 and 0000010001100010000010100101; multiplication by 23 mod 28 relates them, and every maximizing shift-invariant measure is a convex combination of their uniform measures.</text>
+      <evidence>lab/astra_cyclic27/README.md; strict_prefix.py (79,685 words, level 63 empty, max score 30, hash d6085559b48b54dbf7773c01fbd529e3baa638af632d00caa644788805093e73); orbits.py (2,218 vertices, 1,693 edges, 56-cycle core, hash 00c987f38adcc8c3eb41f9cbd560381c75e90fc206eefa76ee1c5dab1d08f813)</evidence>
+      <zone>Weird</zone>
+      <next>historical priority of the cutoff value and the orbit classification is unverified</next>
+    </finding>
+    <finding id="AX07" class="problem" status="open" label="computer-assisted">
+      <text>Round-2 Sherali-Adams (all rows of degree &lt;=2 on the 3-AP hypergraph) is the first linear relaxation to break the 1/2 density barrier: at N=16 the exact integer certificate gives SA_R2(16) &lt;= 8000009/1000000 = 8.000009 (per site 0.50000056, still &gt;=1/2); at N=17 it gives SA_R2(17) &lt;= 20715833/2500000 = 8.2863332 (per site 0.48743136, strictly &lt;1/2). The break persists and deepens: N=18 gives 43538257/5000000 = 8.7076514 (0.48375841/site) and N=19 gives 22829073/2500000 = 9.1316292 (0.48061206/site). The verifier is zero-float integer arithmetic; runtime replay 2026-12-01. The asymptotic density and the all-N threshold are open.</text>
+      <evidence>neon4-dossier/lab/results/sa_round2_cert_N16.json; N17.json; N18.json; N19.json; neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>compute SA_R2 for N=18..24; locate the all-N threshold; compare with SoS4</next>
+    </finding>
+    <finding id="AX08" class="gap" status="fixed" label="verified">
+      <text>Lean fence audit (scripts/lean_sorry_fence_audit.py): 33 Lean files; 22 in the proved tier with 193 theorems and 0 sorries; 7 fenced open/draft files with 22 sorries; 0 axioms, 0 admits, 0 native_decide; 0 violations. Every sorry is now inside a named fence, and the proved tier is sorry-free.</text>
+      <evidence>scripts/lean_sorry_fence_audit.py (runtime output 2026-12-01); lean/ tree</evidence>
+      <zone>Meta</zone>
+      <next>keep the fence list in CI; finish or retire the 7 drafts</next>
+    </finding>
+    <finding id="NOV01" class="issue" status="open" label="verified">
+      <text>Novelty gate (scripts/novelty_check.py, 9 prior-art rules; 5 files scanned): 4 flagged lines. GA16 is a false positive (the line says 555tery's 2.219010, but the rule's allow-window misses it). B047 is a real E04 error (counts extend A262347 while A262347 reaches 140); fixed in the generator. Neon C17/C18 are priority-language flags against RZ 2009 and Csajbok-Nagy (E01/E05), left visible in the seat file. The gate exits 1 under --strict, as intended.</text>
+      <evidence>docs/NOVELTY_CHECKLIST.md; scripts/novelty_check.py (runtime 2026-12-01)</evidence>
+      <zone>Meta</zone>
+      <next>add the gate to CI; fix the GA16 allow-window false positive</next>
+    </finding>
+    <finding id="AX09" class="gap" status="open" label="derived">
+      <text>Conditional on Raghavan's 1/6 upper bound, the ratio separation has positive upper density: for every epsilon&gt;0 there is a fixed j in {3..64} with upper density of {N: r_j(N)/r_{j+1}(N) &lt;= epsilon} at least 1/62. With Kelley-Meka 1/12 the bound is 1/4094 and j&lt;=4096; with Bloom-Sisask 1/9 it is 1/510 and j&lt;=512. The argument is pigeonhole on the product r3/r_m; it gives neither a full limit nor a named j.</text>
+      <evidence>neon4-dossier/notes/RATIO_SEPARATION_NOTE.md; lab/RATIO_NOTE.md; Raghavan arXiv 2603.27045</evidence>
+      <zone>Unknown</zone>
+      <next>identify j along a subsequence; ask Bloom/Raghavan about priority</next>
+    </finding>
+    <finding id="AX10" class="issue" status="fixed" label="derived">
+      <text>Raw De Bruijn memory wall at D=27: |V|=I3(54)=2,353,123,228 and |E|=I3(55)=3,183,508,708, so a dense CSR plus Bellman-Ford needs about 50.38 GB (46.92 GiB) and a hash-indexed Rust solver about 88 GB, not the 16-30 GB originally estimated. The 8 GB and 4 GB allocation failures are expected. Exact beta_3(27)=2/7 was then proved by the strict-prefix theorem, not by the memory-heavy solver.</text>
+      <evidence>neon4-dossier/notes/BETA_DECAY_AND_D27_MEMORY_ANALYSIS.md; lab/out/beta3_D27_attempts.md; lab/astra_cyclic27/README.md</evidence>
+      <zone>Unknown</zone>
+      <next>use the estimate for any D=28+ run; the strict prefix is cheaper</next>
     </finding>
   </findings>
   <bounds>
@@ -4382,9 +4426,9 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
     </bound>
     <bound id="B047" type="exact" label="reported">
       <object>k=3</object>
-      <statement>r_3 exact to N=152 (C solver); max-set counts = OEIS A262347 to N=108</statement>
+      <statement>r_3 exact to N=152 (C solver); max-set counts agree with OEIS A262347 through N=108</statement>
       <author_year>opus track</author_year>
-      <shape>extends OEIS 211? no: 152 &lt; 211; counts extend A262347</shape>
+      <shape>r_3(&lt;=152) is below the OEIS A003002 bound 211, so it is not an extension; the counts agree with A262347 through 108, and A262347 already reaches 140, so they are not an extension either (E04)</shape>
       <source>erdos142-opus-computation/results</source>
     </bound>
     <bound id="B050" type="lower" label="proof-checked">
@@ -4471,12 +4515,12 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
       <shape>weighted density certificate; no extra steps needed for the upper bound</shape>
       <source>lab/astra_phase_breaks/README.md; lab/astra_step27_lower/README.md</source>
     </bound>
-    <bound id="ASB10" type="two-sided" label="computer-assisted">
+    <bound id="ASB10" type="exact" label="computer-assisted">
       <object>beta_3([27])</object>
-      <statement>2/7 &lt;= beta_3([27]) &lt;= 517/1746 &lt; 8/27</statement>
-      <author_year>Codex atlas 2026</author_year>
-      <shape>all sequences; quantitative strict drop</shape>
-      <source>lab/astra_step27/README.md; lab/astra_step27_lower/README.md</source>
+      <statement>beta_3([27]) = 2/7 exactly, with two maximizing period-28 orbits</statement>
+      <author_year>Astra 2026-12-01 (strict-prefix theorem; two independent checkers)</author_year>
+      <shape>all sequences; the 2/7 lower bound is attained and the strict-prefix upper bound closes the interval</shape>
+      <source>lab/astra_cyclic27/README.md; lab/astra_cyclic27/strict_prefix.py; lab/astra_cyclic27/orbits.py</source>
     </bound>
     <bound id="ASB08" type="exact" label="derived">
       <object>gamma_(p+1)(2), p odd prime</object>

@@ -18,8 +18,7 @@ if res.exists():
             beta[row["D"]] = Fraction(row["beta"])
 for D in range(19, 27):
     beta[D] = Fraction(8, 27)
-beta[27] = Fraction(384, 1321)  # certified upper bound; lower 2/7
-beta_lower_27 = Fraction(2, 7)
+beta[27] = Fraction(2, 7)  # exact (Astra strict-prefix theorem, 2026-12-01)
 
 rows = []
 for D in sorted(beta):
@@ -30,7 +29,7 @@ for D in sorted(beta):
                  "G_over_logD": G / math.log(D) if D > 1 else None})
 
 # fits on D=2..26 (exact plateau endpoints; D=27 is an upper bound, excluded)
-fit_rows = [r for r in rows if 2 <= r["D"] <= 26]
+fit_rows = [r for r in rows if 2 <= r["D"] <= 27]
 def fit(xs, ys):
     n = len(xs); mx = sum(xs)/n; my = sum(ys)/n
     sxx = sum((x-mx)**2 for x in xs); sxy = sum((x-mx)*(y-my) for x,y in zip(xs,ys))
@@ -66,21 +65,21 @@ for D in sorted(beta):
 plateaus.append({"from": start, "to": max(beta), "value": str(val), "len": max(beta)-start+1})
 
 out = {"ladder": rows, "fits": fits, "drops": drops, "plateaus": plateaus,
-       "beta27_upper": str(beta[27]), "beta27_lower": str(beta_lower_27),
-       "note": "D=19..26 is the exact 8/27 plateau; D=27 uses the certified upper bound 384/1321 (lower 2/7)."}
+       "beta27": str(beta[27]),
+       "note": "D=19..26 is the exact 8/27 plateau; D=27 is exact 2/7 (Astra strict prefix, 2026-12-01)."}
 (OUT / "beta_decay.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 
 lines = ["# The beta_3(D) ladder: decay measurement (#3)", "",
-         "Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 upper 384/1321 (lower 2/7).", "",
+         "Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7 (Astra strict prefix, 2026-12-01).", "",
          "| D | beta | G=log(1/beta) | G/sqrt(log D) | G/log D |", "|---:|---:|---:|---:|---:|"]
 def f4(x):
     return "-" if x is None else f"{x:.4f}"
 
 for r in rows:
     if r["D"] <= 27:
-        bstr = f"≤ {r['beta']}" if r["D"] == 27 else r["beta"]
+        bstr = r["beta"]
         lines.append(f"| {r['D']} | {bstr} | {r['G']:.4f} | {f4(r['G_over_sqrt_logD'])} | {f4(r['G_over_logD'])} |")
-lines += ["", "## Fits over D=2..26", "",
+lines += ["", "## Fits over D=2..27", "",
           "| model | slope | intercept | R^2 | n |", "|---|---:|---:|---:|---:|"]
 for k, f in fits.items():
     lines.append(f"| {k} | {f['slope']:.4f} | {f['intercept']:.4f} | {f['r2']:.4f} | {f['n']} |")
@@ -91,13 +90,13 @@ lines += ["", "## Plateaus", "", "| from | to | value | length |", "|---:|---:|-
 for p in plateaus:
     lines.append(f"| {p['from']} | {p['to']} | {p['value']} | {p['len']} |")
 lines += ["", "## Reading", "",
-          "The certified ladder is too short to distinguish the candidate shapes. Three one-parameter fits on D=2..26 — `G ~ c sqrt(log D)`, `G ~ c log D`, `G ~ c loglog D` — all give R^2 between 0.92 and 0.93; the data cannot separate them. Along the 8/27 plateau the effective `G/sqrt(log D)` drifts down from 0.709 at D=19 to 0.674 at D=26 (and 0.730 at D=12), a slow drift consistent with a lower-order correction, not with convergence to a constant.",
+          "The certified ladder is too short to distinguish the candidate shapes. Three one-parameter fits on D=2..27 — `G ~ c sqrt(log D)`, `G ~ c log D`, `G ~ c loglog D` — all give R^2 between 0.92 and 0.93; the data cannot separate them. Along the 8/27 plateau the effective `G/sqrt(log D)` drifts down from 0.709 at D=19 to 0.674 at D=26 (and 0.730 at D=12), then rises to 0.690 at D=27: a slow, non-monotone drift consistent with a lower-order correction, not with convergence to a constant.",
           "",
           "The comparison with 2.219010 is only heuristic. That constant is the certified coefficient of the **N-flow** defect `log(N/r_3(N)) ~ 2.219010 sqrt(log N)`; the state identity `|states(β_3(D))| = I_3(2D)` links the two flows' *objects*, not their constants. Nothing here proves `log(1/β_3(D)) ~ 2.219010 sqrt(log D)`.",
           "",
-          "Drops are not monotone. The largest relative drop is D=3 (2/3 to 1/2, 25%), then D=4 (11.1%); the plateau transitions at D=13 (6/19 from 56/177, 0.19%) and D=19 (8/27 from 6/19, 6.2%) are much smaller. There are 9 strict drops and 10 plateaus in D=1..27, including four long plateaus (length >= 2): 2/3 at D=1..2, 4/9 at D=4..8, 6/19 at D=13..18, 8/27 at D=19..26.",
+          "Drops are not monotone. The largest relative drop is D=3 (2/3 to 1/2, 25%), then D=4 (11.1%); the plateau transitions at D=13 (6/19 from 56/177, 0.19%), D=19 (8/27 from 6/19, 6.2%) and D=27 (2/7 from 8/27, 3.7%) are much smaller. There are 9 strict drops and 10 plateaus in D=1..27, including four long plateaus (length >= 2): 2/3 at D=1..2, 4/9 at D=4..8, 6/19 at D=13..18, 8/27 at D=19..26.",
           "",
-          "**Honest summary:** the ladder is consistent with a stretched-exponential (Behrend-type) decay, but it does not measure the exponent; the D=27 upper bound is a bound, not a value. Measuring the decay needs D substantially beyond 27 and a lower bound of comparable quality — #1 is the prerequisite, not a separate item."]
+          "**Honest summary:** the ladder is consistent with a stretched-exponential (Behrend-type) decay, but it does not measure the exponent; D=27 is now exact (2/7), which closes the last rung but does not by itself measure the rate; D substantially beyond 27 is still the prerequisite."]
 (ROOT / "lab" / "BETA_DECAY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(json.dumps({"fits": {k: {kk: round(vv, 4) if isinstance(vv, float) else vv for kk, vv in f.items()} for k, f in fits.items()},
                   "drops": len(drops), "plateaus": len(plateaus)}, indent=2))
