@@ -20,14 +20,14 @@ def git(*args: str) -> bytes:
 
 
 def main() -> None:
-    names = git("ls-files", "-z").decode("utf-8").split("\0")
+    names = git("ls-tree", "-r", "HEAD", "--name-only", "-z").decode("utf-8").split("\0")
     names = sorted(n for n in names if n)
     rows = []
     total = 0
     for name in names:
         if name in SKIP_FILES:
             continue
-        data = git("cat-file", "blob", f":0:{name}")
+        data = git("cat-file", "blob", f"HEAD:{name}")
         total += len(data)
         rows.append((name, len(data), hashlib.sha256(data).hexdigest()))
 
