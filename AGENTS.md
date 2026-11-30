@@ -46,8 +46,8 @@ Maintain the most complete, falsifiable, deduplicated map of the possibility spa
 README.md                  front door; corrected frontier; quickstart
 AGENTS.md                  this file
 ATLAS.md                   master synthesis (the long read)
-FINDINGS.tsv               154 findings, ten classes
-BOUND_ZOO.csv              42 bounds
+FINDINGS.tsv               live findings register, ten classes
+BOUND_ZOO.csv              live bound register with sources and proof status
 ZONES.csv                  80 lenses (20 zones x 4)
 PORTALS.csv                60 adjacent domains
 HYPOTHESES.md              T1-T5, O-C1, D1/D2, entropy/saturation/no-limit

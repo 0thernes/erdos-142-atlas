@@ -25,8 +25,8 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 | File | Rows | Role |
 |---|---:|---|
-| `FINDINGS.tsv` | 164 | findings, ten classes, evidence, next, status, label |
-| `BOUND_ZOO.csv` | 47 | bounds, 1953–2026, corrected |
+| [FINDINGS.tsv](FINDINGS.tsv) | live | findings, ten classes, evidence, next, status, label |
+| [BOUND_ZOO.csv](BOUND_ZOO.csv) | live | bounds, 1953–2026, with source and proof status |
 | `ZONES.csv` | 80 | 20 zones × 4 lenses |
 | `PORTALS.csv` | 60 | adjacent domains, distance, risk |
 | `CROSS_MODEL.md` | — | sibling dossiers, dedupe status, state-space identity |
@@ -34,7 +34,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `PROGRAMS.md` | 15 | programs, first experiments, VOI |
 | `FORMALIZATION.md` | — | Lean audit, vacuity, bugs, #3 |
 | `MYTHS.md` | 20 | misreadings |
-| `SOURCES.md` | 40 | source spine, tiers, dates |
+| [SOURCES.md](SOURCES.md) | live | source spine, tiers, dates |
 | `DEDUPE.md` | — | corecursive dedupe spec + 54/202 case |
 | `SELF_MODEL.md` | — | three fixed points, self-audit |
 

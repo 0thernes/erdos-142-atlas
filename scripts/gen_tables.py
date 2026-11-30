@@ -78,6 +78,8 @@ BOUNDS.extend([
     ("ASB06", "gamma_3(4)", "4/9, unique primitive quadruple {1,2,3,4} using Yi-Gill-Bu", "Codex atlas using Yi-Gill-Bu 2026", "exact", "depends on external spectrum classification", "paper-only", "seats/astra-sparse-differences.md A5"),
     ("ASB07", "gamma_3(5)", "1/3 <= gamma_3(5) <= 16/37", "Codex atlas 2026; five-speed runner bound", "two-sided", "unbounded step magnitudes", "derived", "seats/astra-sparse-differences.md A6"),
     ("ASB09", "beta_3([D]), 19<=D<=26", "8/27", "Neon 4, independently replayed in C++", "exact", "all sequences, length-three APs", "computer-assisted", "neon4-dossier/lab/results/beta_exact_rust.jsonl; lab/neon_plateau_replay/README.md"),
+    ("ASBP2", "beta_3([19] union {21,27}); beta_3([27])", "both <= 25/86, and beta_3([27]) >= 2/7", "Codex atlas 2026", "two-sided", "two-gap potential; full-cutoff interval width 3/602", "computer-assisted", "lab/astra_phase_breaks/README.md"),
+    ("ASBP1", "beta_3([19] union {27}); beta_3([27])", "both <= 16/55, and beta_3([27]) >= 2/7", "Codex atlas 2026", "two-sided", "weighted density certificate; no extra steps needed for the upper bound", "computer-assisted", "lab/astra_phase_breaks/README.md; lab/astra_step27_lower/README.md"),
     ("ASB10", "beta_3([27])", "2/7 <= beta_3([27]) <= 517/1746 < 8/27", "Codex atlas 2026", "two-sided", "all sequences; quantitative strict drop", "computer-assisted", "lab/astra_step27/README.md; lab/astra_step27_lower/README.md"),
     ("ASB08", "gamma_(p+1)(2), p odd prime", "(p-1)/p, attained at {1,2}", "Codex atlas 2026", "exact", "prime-successor progression lengths", "derived", "seats/astra-pair-formulas.md"),
 ])
@@ -508,6 +510,11 @@ add('GR70','concern','Uncanny Valley',"Trust boundary of this seat's own certifi
 add('GR71','issue','Anything',"Neon C13 and this seat's G3 both compute the Maker-Breaker game with Maker needing a k-AP; neither handles the Avoider-Enforcer or Waiter-Client versions, which are the 'opposite' games relevant to forcing APs. Uncomputed.",'seat R71 (seats/grok-report.md); lab/g3_maker_breaker.py (overlaps neon C13, R41)','compute Avoider-Enforcer thresholds','open','derived')
 
 add("AS20","problem","Opposite","Minimum saturated four-term-free size is 7 throughout [12,16] and 8 throughout [17,20], with three minimizers at 20.","seats/astra-saturation4.md","larger intervals and growth rate open","accepted","computer-assisted")
+
+add("ASPB1","problem","Distorted","For steps 1..19 forbidden, T27 >= 55|A|-16N-224 for an N-site word. Forbidding step 27 gives limiting density <=16/55.","lab/astra_phase_breaks/README.md; seats/astra-sparse-differences.md A8","exact cutoff-27 optimum open","accepted","computer-assisted")
+add("ASPB2","blindspot","Strange","Density-maximizing infinite words can switch between maximizing orbits with zero-density phase breaks.","seats/astra-periodic-stability.md","retain invariant measures and interval quantifiers","accepted","derived")
+
+add("ASPB3","gap","Weird","Two cyclic run counts force beta_3([27]) <= 25/86; the remaining certified interval has width 3/602.","lab/astra_phase_breaks/README.md; seats/astra-sparse-differences.md A9","exact value open","open","computer-assisted")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t")

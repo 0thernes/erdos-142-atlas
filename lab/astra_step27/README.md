@@ -37,6 +37,8 @@ $$
 
 Division by $27n$ and passage to the limit proves the bound. With only the extra step 27, use blocks of 195 edges. Neither estimate determines the exact value at cutoff 27.
 
+The later two-gap certificate gives the stronger upper bound $25/86$. The graph calculation above also identifies every maximizing periodic orbit at cutoff 19. [Two-gap certificate and proof](../astra_phase_breaks/README.md)
+
 ## Reproduction
 
 Run from the repository root with Python 3 and a C++17-capable g++ on the executable search path.

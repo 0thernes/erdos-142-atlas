@@ -18,7 +18,7 @@ This repository is a research dossier, a findings register, a computational lab,
 
 The worst two forbidden steps for triples are dilates of `{1,3}`, with exact density `4/7`. The proof gives the density for every pair and extends to every prime progression length. A separate transfer theorem bounds the cost of replacing all differences by a sparse list. An independent Lean replay confirms 555tery’s lower-bound coefficient `2√ln(250/73)` while the exponent window remains `[1/6,1/2]`. [Sparse differences](seats/astra-sparse-differences.md) · [Pair formulas](seats/astra-pair-formulas.md) · [Constant replay](seats/astra-constant-replay.md)
 
-Neon’s `8/27` plateau ends at step 27. The critical graph has 81 periodic maximizers up to rotation. The next density lies between `2/7` and `517/1746`, a strict drop proved for arbitrary sequences. [Step-27 proof and replay](lab/astra_step27/README.md)
+Neon’s `8/27` plateau ends at step 27. The critical graph has 81 periodic maximizers up to rotation. Counting runs at gaps 27 and 21 bounds the next density between `2/7` and `25/86`. The single-gap certificate also gives `16/55` when steps 20 through 26 are allowed. [Orbit classification](lab/astra_step27/README.md) · [Stronger bound](lab/astra_phase_breaks/README.md)
 
 ## The one-paragraph correction
 
@@ -55,8 +55,8 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 | Path | What it is |
 |---|---|
 | `ATLAS.md` | The master synthesis: the defect exponent, three flows, the D-flow, the local-maximum game, the entropy bridge, the countermodel, the formal audit, programs, signposts. |
-| `FINDINGS.tsv` | 164 findings, all ten classes, with evidence, next action, status, label. |
-| `BOUND_ZOO.csv` | 47 bounds from Roth 1953 to Raghavan/Kıral 2026, with type, shape, label, source. |
+| `FINDINGS.tsv` | Live findings in ten classes, with evidence, next action, status and proof label. |
+| `BOUND_ZOO.csv` | Live bound register with each result’s object, quantifiers, date, proof label and source. |
 | `ZONES.csv` | 20 zones × 4 lenses = 80 views, with yield and key findings. |
 | `PORTALS.csv` | 60 adjacent domains, distance, type, risk, first experiment. |
 | `CROSS_MODEL.md` | the cross-model register: sibling dossiers dedupe-statused; the state-space identity. |

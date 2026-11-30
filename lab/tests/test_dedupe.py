@@ -169,10 +169,13 @@ class CorecursiveDedupeTests(unittest.TestCase):
         self.assertEqual(data["schema_violations_claims"], run_dedupe_pipeline(claims)["schema_violations"])
         with (ROOT / "FINDINGS.tsv").open(encoding="utf-8", newline="") as stream:
             astra_ids = {row["id"] for row in csv.DictReader(stream, delimiter="\t")
-                         if row["id"].startswith("AS") and row["id"][2:].isdigit()}
+                         if row["id"].rstrip("0123456789") in {"AS", "ASPB"}}
         self.assertTrue(astra_ids)
         seats_by_id = {claim["id"]: claim["seat"] for claim in data["claims"]}
         self.assertEqual({seats_by_id[cid] for cid in astra_ids}, {"Astra"})
+        grok_ids = [cid for cid in seats_by_id if cid.startswith("GR") and cid[2:].isdigit()]
+        self.assertTrue(grok_ids)
+        self.assertEqual({seats_by_id[cid] for cid in grok_ids}, {"Grok"})
         self.assertFalse(any("alpha_{3,19}" in cell or "[19]" in cell
                              for cell in data["empty_cells_status"]["remaining_open_empty_cells"]))
 

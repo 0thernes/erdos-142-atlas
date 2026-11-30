@@ -578,7 +578,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
     claims: List[Claim] = []
     bound_zoo_violations: List[dict] = []
 
-    # 1. FINDINGS.tsv (GLM atlas with Codex/Astra contributions)
+    # 1. FINDINGS.tsv. The AS and GR prefixes retain the originating seat.
     findings_path = ROOT / "FINDINGS.tsv"
     if findings_path.exists():
         with findings_path.open("r", encoding="utf-8", newline="") as fh:
@@ -590,7 +590,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
                 ev = [e.strip() for e in (row.get("evidence") or "").split(";") if e.strip()]
                 claims.append(Claim(
                     id=cid,
-                    seat="Astra" if re.fullmatch(r"AS[0-9]+", cid) else "GLM",
+                    seat={"AS": "Astra", "ASPB": "Astra", "GR": "Grok"}.get(cid.rstrip("0123456789"), "GLM"),
                     zone=(row.get("zone") or "Meta").strip(),
                     cls=(row.get("class") or "").strip(),
                     statement=(row.get("finding") or "").strip(),

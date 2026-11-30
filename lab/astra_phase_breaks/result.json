@@ -1,0 +1,54 @@
+{
+  "source_sha256_lf": "bbedd9888be7d9f6e706efcc092cb5a5c572394d9b67d9045a0b45450170ced6",
+  "arguments": [
+    "1/1",
+    "9/10",
+    "--paired",
+    "7/1",
+    "6/1"
+  ],
+  "vertices": 14273328,
+  "edges": 19925242,
+  "base_rounds": 97,
+  "base_maximum": 104,
+  "certificates": {
+    "single": {
+      "coefficient": "1/1",
+      "rounds": 211,
+      "edges_checked": 19925242,
+      "minimum_residual": 0,
+      "maximum_potential": 112
+    },
+    "paired": {
+      "coefficient": "7/1",
+      "rounds": 241,
+      "edges_checked": 19925242,
+      "minimum_residual": 0,
+      "maximum_potential": 786
+    }
+  },
+  "obstructions": {
+    "single": {
+      "failed_candidate": "9/10",
+      "word": "100110000001010000001",
+      "period": 21,
+      "ones": 6,
+      "marks_27": 6,
+      "marks_21": 0,
+      "deficit": 6,
+      "coefficient_required": "1"
+    },
+    "paired": {
+      "failed_candidate": "6/1",
+      "word": "0100101000001000110001000001",
+      "period": 28,
+      "ones": 8,
+      "marks_27": 7,
+      "marks_21": 7,
+      "deficit": 8,
+      "coefficient_required": "7"
+    }
+  },
+  "cutoff_27_upper_single": "16/55",
+  "cutoff_27_upper_paired": "25/86"
+}
