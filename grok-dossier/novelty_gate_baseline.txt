@@ -1,0 +1,1 @@
+# Grok novelty gate baseline: rows grandfathered on creation of the gate (fix them, then delete the line).
