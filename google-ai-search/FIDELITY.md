@@ -1,0 +1,50 @@
+# Fidelity audit — the Google AI dump vs the 2026-11-30 frontier
+
+Every row is a claim from `Google AI Search Ideas.txt` (block/line), a verdict, and what the repo says. Classes: **correct**, **outdated**, **error**, **misleading**, **speculative**, **unverifiable**.
+
+| # | Claim in the dump | Verdict | Repo / primary source |
+|---|---|---|---|
+| 1 | #142 asks for `f_k` with `r_k/f_k → 1`; $10,000; open | correct | erdosproblems.com/142; `ATLAS.md` §1 |
+| 2 | "We do not even know the exact order of magnitude for any k ≥ 3" | **misleading** | coarse order `N^{1-o(1)}` is known (Behrend); the *fine* log-power is open. The dump conflates coarse and fine. `ATLAS.md` §1.1 |
+| 3 | Best k=3 upper bound is `N exp(-c(log N)^{1/12})` (Kelley–Meka) | **outdated** | 1/12 → 1/9 (BS 2023) → 1/6 up to log-log (Raghavan 2026). `BOUND_ZOO` B001–B004 |
+| 4 | "Raghavan improved the exponent toward 1/6" | correct shape, **weak** | Raghavan gives the `(log N/loglog N)^{1/6}` shape; the 1/6 exponent is the current frontier, not an aspiration. `ATLAS.md` §1.2 |
+| 5 | k=4 lower bound `N exp(-c(log N)^{1/3})` (Rankin) | **error** | Rankin/O'Bryant exponent for k=4 is 1/⌈log₂4⌉ = **1/2**, not 1/3 (1/3 is the k=5..8 step). `ATLAS.md` §5.1 |
+| 6 | Behrend constant `2√2≈2.828`, improved to ~2.667 (EHPS 2024) | correct but **superseded** | 555tery 2026: `2√ln(250/73)≈2.219010`, kernel-checked; `BOUND_ZOO` B050 |
+| 7 | "No candidate formula exists; nobody has proposed one in print since Szekeres 1936" | correct as of the dump | our O-C1 is an explicit *candidate* (labelled ours); the dump's historical claim is from `erdosproblemaday.com/day/142-white-whale` |
+| 8 | Lean existential loophole: `f := r` satisfies the formal statement | correct | `Opus142Vacuity.lean`; `FORMALIZATION.md` S01–S03, F01–F03 |
+| 9 | To fix it, require `f` to be elementary (constants, N, +, ×, exp, log) | correct direction | Astra's `FormulaAudit` grammar; `lean/Erdos142Patched.lean` `Formula` grammar. The dump does not note the diagonalization theorem (no countable grammar captures every sequence) |
+| 10 | Croot–Sisask almost-periodicity; Bohr dimension polylog | correct | `docs/methods.md`; `BOUND_ZOO` B003/B005 |
+| 11 | KM iteration yields `exp(-c(log N)^{1/12})` | correct historical | superseded (row 3) |
+| 12 | `r_3(100) = 30` (block 21 table) | **error** | `r_3(100)=27` (OEIS A003002; `opus-dossier/data/b003002.txt`) |
+| 13 | "Nobody on Earth knows r_3(150)" (block 22) | **error** | `r_3(150)=35`; OEIS tabulates to 211; Opus solver exact to 152. The dump's own blocks 23/25 compute 26..42, so it contradicts itself |
+| 14 | r_3(26..42) values (11,11,11,11,12,12,13,14,15,16,16) | correct | OEIS b-file matches; `lab/` / `opus-dossier` |
+| 15 | Cap set `F_3^n`: slice rank `2.756^n`, `|A| ≤ N^{0.921}` | correct for the finite field | Ellenberg–Gijswijt; `PORTALS.csv` cap sets |
+| 16 | k≥4 needs higher-order obstructions; nilsequence tower | broadly correct | `ATLAS.md` §5; LSS 2024; `BOUND_ZOO` B012 |
+| 17 | LSS: `r_k(N) ≤ N exp(-(loglog N)^{c_k})` | correct | `BOUND_ZOO` B012 (k≥5; the dump sometimes omits the k≥5 qualifier — see MC10) |
+| 18 | "Integer-dimension ripple": `ψ(√log N)` oscillation from rounding the optimal dimension | **speculative but coherent** | new lead; matches T4/no-limit and the jleng01 question; not established. `HYPOTHESES.md` T4/Q1 |
+| 19 | The optimal constant is an infinite-dimensional convex optimization over probability measures | **speculative but coherent** | new lead; the variational/measure-optimization lens; first experiment in `IDEAS.md` |
+| 20 | Hardy-field `L`-functions (exp/log closure) as the formula class | correct framework | matches Astra's grammar; `FORMALIZATION.md` §8 |
+| 21 | "ZFC independence / Gödelian uncomputability / Layer 17 Void" | **speculation** | no evidence; label speculation. The `Π₂` arithmetical form is noted correctly in block 19 |
+| 22 | "Left to Solve 24-hour AI challenge; Bloom flagged the trivial loophole" | **reported** (social single-source) | x.com/thomasfbloom; explainx.ai; mlq.ai. Not independently verified here |
+| 23 | "Bloom–Sisask announced 5/41" | **reported** | from the white-whale page; between 1/9 and 1/6; needs a primary source. Do not cite as a bound |
+| 24 | "Szekeres 1936 conjectured a formula; disproven six years later" | **reported** | white-whale page; historical caution; no primary check yet |
+| 25 | "Fekete subadditivity is provably useless at the √log N scale" | **reported/derived** | white-whale page (Opus 5); add as Q2; this is a statement about the tool, not about `r_k` |
+| 26 | "N bounded in terms of k: exact formula fracturing into mod-2/mod-6 casework" | **reported/derived** | white-whale page; add as Q3; not progress on #142 |
+
+## The five errors/outdated claims to keep as cautions
+
+1. **1/12 as current** (rows 3, 11) — superseded twice.
+2. **k=4 exponent 1/3** (row 5) — the staircase for k=4 is 1/2.
+3. **`r_3(100)=30`** (row 12) — true value 27.
+4. **"Nobody knows r_3(150)"** (row 13) — false; 35.
+5. **"Order of magnitude unknown" unqualified** (row 2) — coarse vs fine.
+
+## The five leads worth carrying forward
+
+1. The **integer-dimension ripple** `ψ(√log N)` — a log-periodic correction at the dimension-rounding scale; testable against the exact values and the Behrend construction.
+2. The **variational constant** as an infinite-dimensional measure optimization; possible route to the optimal `c_3`.
+3. **Gaussian-tilted / annulus digit constructions** (the dump's reading of EHPS) — test numerically.
+4. **Asymmetric mixed-radix grids** — a concrete construction family to search.
+5. The **monster hybrid** (SoS/Lasserre + sliding-window density + shell symmetry) — testable at N≤20.
+
+*All rows are kept; the dump is a mine, not a monument.*

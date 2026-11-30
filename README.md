@@ -24,6 +24,8 @@ Neon’s `8/27` plateau ends at step 27. The critical graph has 81 periodic maxi
 
 ## Usage
 
+The two first relaxations agree on exactly the first 14 positive interval lengths. From 15 sites onward the semidefinite constraint strictly lowers the linear optimum. The public corpus audit gives exact certificates and records the scope of the accompanying file and proof checks. [Finite separation](lab/astra_psd_onset/README.md) · [Audit findings](seats/astra-closure.md) · [White paper](white-paper/ERDOS_142_ATLAS.pdf)
+
 Every command below works from a clean clone and is report-only: none of them gates a
 commit, a push or a release.
 
@@ -97,6 +99,7 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 | `AUDIT_INVENTORY.csv` | every file: bytes, lines, chars, SHA-256, tracked flag, TODO/sorry counts. |
 | `AUDIT_REVIEW.md` | the audit: folder statistics, duplicate groups, largest files, findings. |
 | `AUDIT_DOC_MAP.md` | every Markdown/text document with its title line. |
+| `google-ai-search/` | the Google AI dump mine: `INDEX.md` (59 blocks), `FIDELITY.md` (26 claims audited), `IDEAS.md` (leads, 25 variants, monster hybrid), `DIGEST.md`, `URLS.tsv`, `MARKERS.tsv`. |
 | `HYPOTHESES.md` | T1–T5, O-C1, D1/D2, the entropy and saturation conjectures, the no-limit hypothesis. |
 | `PROGRAMS.md` | 15 research programs with first experiments, success/failure, cost, VOI. |
 | `FORMALIZATION.md` | The Lean audit: the vacuity proof, the `3 ≤ k` bug, the `answer` hole, the #3 status conflict. |

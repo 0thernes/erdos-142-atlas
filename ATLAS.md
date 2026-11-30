@@ -32,6 +32,8 @@ On the interval hypergraph whose edges are nonconstant three-term progressions, 
 
 When the same first lift also requires a positive semidefinite moment matrix, its limiting optimum density is exactly one half. A sum over overlapping windows gives the upper bound, and Dash furnished the half-density construction in 2001. [Window proof and boundary cases](seats/astra-psd-windows.md)
 
+The first strict separation occurs at 15 sites and persists at every larger size. At 15 the semidefinite optimum is at most 17/2 and the linear optimum is 60/7. Positive semidefinite witnesses establish equality at every smaller positive length. [Exact separation proof and certificates](lab/astra_psd_onset/README.md)
+
 ### 1.1 Four targets, not one
 
 Write `G_k(N) = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. For fixed `k≥3`, `r_k(N) ≤ N` gives `G_k(N) ≥ 0`, and Szemerédi’s theorem `r_k(N)/N → 0` gives `G_k(N) → ∞`; the constructions give `G_k(N) = o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N → 0` simultaneously.
@@ -119,6 +121,17 @@ Astra's ADL1 proves the two iterated limits; ADL2 gives the finite digit-deletio
 3. A formula that depends on growing `k` is an **additional theorem**, not a corollary of #142.
 
 Source: `seats/astra-diagonal-limits.md` (ADL1–ADL3; finite check `lab/astra_audit/check_diagonal.py`).
+
+### 2.5 The Fekete obstruction, the opposite regime, and the historical warning (added 2026-11-30)
+
+The white-whale page (`erdosproblemaday.com/day/142-white-whale`, 26 Jul 2026) reports four items worth keeping:
+
+- **Fekete obstruction (reported/derived).** The standard tool for guaranteeing a limit constant — Fekete's subadditivity lemma — is *provably useless at the `√log N` scale* at which the Behrend constant lives. Subadditivity gives the limit of `r_k(N)/N`, not the constant in `exp(−c√log N)`; the existence of the constant a formula would have to name is itself unproven. This is a statement about the tool, not about `r_k`; it sharpens T5/Q1. See `HYPOTHESES.md` Q2.
+- **Opposite regime (reported/derived).** If `N` is bounded in terms of `k`, `r_k(N)` is exactly computable, but the formula fractures into arithmetic casework (mod 2, mod 6, …) rather than staying smooth. Both independent models on that page found this. It is not progress on #142, but the one regime with an exact answer is arithmetically messy — a cautionary data point. See Q3.
+- **Szekeres 1936 (reported).** A conjectured formula for this problem was disproven six years later; nobody has proposed a candidate formula in print since. This is the historical warning behind T5.
+- **5/41 (reported).** Bloom–Sisask are said to have announced a 5/41 exponent before the 1/9 paper (between 1/9 and 1/6). Needs a primary source; do not cite as a bound.
+
+The Google AI dump (`Google AI Search Ideas.txt`, 59 blocks) supplies the wide analogy set; its fidelity audit is in `google-ai-search/FIDELITY.md`. Four leads are carried forward: the integer-dimension ripple `ψ(√log N)`, the variational-constant measure optimization, the Gaussian/annulus construction search, and the Lasserre + window + shell hybrid (`google-ai-search/IDEAS.md`).
 
 ---
 

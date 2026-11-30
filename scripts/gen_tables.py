@@ -112,6 +112,13 @@ BOUNDS.append(("ASA1B", "full first-round SA, 3-AP hypergraph of [N]", "LP optim
                "Codex audit and Neon moment witness 2026", "exact relaxation", "finite rational duals plus block restriction",
                "computer-assisted", "seats/astra-full-sa.md; lab/astra_sa_blocks/certificates.json"))
 
+BOUNDS.append(("APS1B", "full first lift plus PSD, interval 3-APs", "(N+1)/2 <= G(N) <= (N+L-1)(L+1)/(2L) for N>=7,L>=1",
+               "Codex audit 2026, extending Dash 2001", "finite relaxation", "limiting singleton mass density exactly 1/2",
+               "derived", "seats/astra-psd-windows.md"))
+BOUNDS.append(("APS2B", "first PSD lift versus first linear lift, interval 3-APs", "G(N) equals F(N) through N=14 and is strictly less for every N>=15",
+               "Codex audit 2026", "exact separation threshold", "positive moment witnesses through 14 and seven rational separating bounds",
+               "computer-assisted", "lab/astra_psd_onset/README.md"))
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
@@ -591,6 +598,10 @@ add("ASA1", "problem", "Opposite", "The full first-round Sherali-Adams optimum f
 add("ASA2", "blindspot", "Weird", "At N=11,12,13 no fractional exact vertex-cover by nonnegative sums of the five-row seven-site tiles exists. Every tile has nonnegative price but the total vertex price is negative.", "lab/astra_sa_blocks/tile_obstruction.py", "use general SA inequalities for the base-block certificates", "accepted", "computer-assisted")
 
 add("APS1", "problem", "Opposite", "Adding positive semidefiniteness to the full first lift changes the limiting optimum density to 1/2. For every N,L>=1 the window upper bound is (N+L-1)(L+1)/(2L), and Dash gave the half-density witness.", "seats/astra-psd-windows.md; Dash 2001 chapter 6 equation (6.5)", "the finite nonuniform PSD optimum remains unknown in general", "accepted", "derived")
+
+add("APS2", "problem", "Opposite", "The two first lifts coincide exactly for interval lengths 1 through 14. The PSD-strengthened optimum is strictly smaller for every N>=15, with G(15)<=17/2.", "lab/astra_psd_onset/README.md", "exact finite PSD optima above the threshold remain open in general", "accepted", "computer-assisted")
+add("AAR9", "bug", "Meta", "The graph export now retains the complete authored conflicts register separately from explicit claim-to-claim edges. Specific shared sources can support an exact duplicate merge across row IDs.", "lab/dedupe.py; lab/tests/test_audit_dedupe.py", "retain independent witnesses and original resolutions", "fixed", "verified")
+add("AAR10", "concern", "Uncanny Valley", "An independent standard-library encoder matches every one of the 312 nontrivial archived CNF hashes, with an explicit two-way proof of auxiliary-variable correctness.", "lab/astra_audit/encoding-proof.md; lab/astra_audit/verify_grok_encoding.py", "track witness, formula and proof verification separately", "accepted", "computer-assisted")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t")

@@ -50,6 +50,20 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 
 ---
 
+## Q2 — The Fekete obstruction
+
+**Statement.** Fekete's subadditivity lemma gives the limit of `r_k(N)/N` when the sequence is subadditive, but it cannot guarantee the existence of the constant in `exp(−c√log N)` at the scale where the Behrend constant lives. The existence of the constant a formula would have to name is itself unproven.
+**Evidence.** `erdosproblemaday.com/day/142-white-whale` (26 Jul 2026), independent Opus 5 derivation reported there; the near-subadditivity argument from Fable 5.
+**Status.** Reported/derived; not independently checked here. **Label.** Reported.
+
+## Q3 — The opposite regime (`N` bounded in terms of `k`)
+
+**Statement.** For `N` bounded in terms of `k`, `r_k(N)` has exact formulas, but they fracture into arithmetic casework (mod 2, mod 6, …) rather than staying smooth.
+**Evidence.** White-whale page; two independent models. The exact regime is not progress on #142, but it is a cautionary data point.
+**Status.** Derived side-result; label reported. **First experiment.** Compute exact `r_k(N)` for `N ≤ 20`, `k ≥ N`; classify the casework.
+
+---
+
 ## O-C1 — The Digital Exponent Conjecture (our synthesis)
 
 **Statement.** For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with `c_k>0`.

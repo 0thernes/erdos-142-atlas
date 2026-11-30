@@ -41,42 +41,48 @@ sections:
     \ Taking `L` near the square root of `N` yields `W(N) <= N/2 + O(sqrt(N))`. A separate constant-moment construction gives\
     \ `W(N) >= (N+1)/2` for `N >= 7`. The exact finite optimum over nonuniform moments remains open in general. [Exact linear-lift\
     \ certificates](../lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87)\
-    \ · [Window proof and finite witness](../seats/astra-psd-windows.md)\n\nThe paper also records: the local-maximum game\
-    \ (committing to a locally optimal half can permanently exclude the global optimum; 9 of 50 cases), the entropy bridge\
-    \ (`log_2 I_k(N) = Theta(r_k(N))`; a Pollard–Codex manuscript claims sharpness on a set of logarithmic density one), the\
-    \ saturation dual, the naive-LP no-go, the elementary-properties countermodel, the vacuous-formal-statement theorem, and\
-    \ a kernel-checked `3 <= k`-aware patch (`lean/Erdos142Patched.lean`) with an axiom audit. The appendices and companion\
-    \ register files preserve bounds, findings, research lenses, portals, and programs. Nothing here is a solution; the atlas\
-    \ is the map of the answer's absence.\n\n\n## Contents\n\n- Part I — The atlas (sections 0–16)\n- Appendix A — Hypotheses\n\
-    - Appendix B — Programs\n- Appendix C — Cross-model register and the state-space identity\n- Appendix D — Formalisation\
-    \ audit and the P10 Lean artifact\n- Appendix E — Myths and corrections\n- Appendix F — Corecursive deduplication\n- Appendix\
-    \ G — The self-model\n- Appendix H — Source spine\n\n\n## Part I — The atlas\n\n### Atlas v2: three renormalisation flows,\
-    \ the defect exponent, and the 2026 correction\n\n**Owner:** Alex Donahue (0thernes) · **Agent:** OpenCode Go — GLM 5.3\
-    \ Abliterated Max\n**Date:** 2026-11-29 · **Status:** working dossier, post-correction · **Prior work:** `ERDOS_142.md`,\
-    \ `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT\
-    \ FROM ABLITERATED GLM 5.3.txt`\n\n> The prior dossier said the three-term frontier was 1/9. It is not. Raghavan's May\
-    \ 2026 theorem gives a deficit of order `(log N / log log N)^{1/6}`, so the exponent window is `[1/6, 1/2]`, not `[1/9,\
-    \ 1/2]`. The phrase \"the shape is pinned down\" is also too strong: the bounds allow the exponent limit not to exist.\
-    \ This atlas corrects both, and adds the third scale — the difference cutoff `D` — that the prior dossier did not have.\n\
-    \n\n## 0. What changed on 2026-11-29\n\nThe [sparse-difference investigation](../seats/astra-sparse-differences.md) gives\
-    \ a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The [two-step\
-    \ formulas](../seats/astra-pair-formulas.md) cover every prime progression length. The [555tery replay](../seats/astra-constant-replay.md)\
-    \ sharpens the recorded three-term construction coefficient to `2√ln(250/73)`. EHPS values below identify their historical\
-    \ construction.\n\n1. **The frontier moved from 1/9 to 1/6.** Raghavan (arXiv 2603.27045v3, Theorem 1.4): `r_3(N) ≤ N\
-    \ exp(−c (log N/log log N)^{1/6})`. The 1/9 of Bloom–Sisask 2023 is superseded. A Zenodo manuscript by Berke Can Kıral\
-    \ (2026-11-29, AI-generated, unverified) claims to remove the remaining `log log` loss; if true it sharpens the constant/lower-order\
-    \ term, not the exponent 1/6.\n2. **The defect exponent is the right coordinate.** Write `G_k(N) = log(N/r_k(N))`. The\
-    \ four different targets — exponent limit, leading constant, bounded multiplicative estimate, relative asymptotic — are\
-    \ now separated. For k=3 the unconditional window is `1/6 ≤ liminf log G_3/log log N ≤ limsup ≤ 1/2`.\n3. **The third\
-    \ scale.** The problem has three scale parameters: `N` (ambient), `D` (forbidden-difference cutoff), `k` (progression\
-    \ length). The density increment is the N-flow; Raff–Zeilberger's bounded-difference model is the D-flow; the Rankin/Behrend/EHPS\
-    \ constructions are the k-flow. Their interaction motivates experiments. The question fixes k, and the ordinary density\
-    \ limits in k and N disagree. [Quantifiers and diagonal examples](../seats/astra-diagonal-limits.md) The bounded-difference\
-    \ scale comparison (prior work, `SCALE_COMPARISON.md`) is a partial commutation theorem: `δ(L_D)/β_k(D) → 1` outside a\
-    \ set of cutoffs of logarithmic density zero.\n4. **The local-maximum game.** A new finite obstruction: committing to\
-    \ a locally maximum half can permanently exclude the global optimum; 9 of 50 exhaustive cases rule out every optimal left\
-    \ half. The ternary Cantor set explains one case and shows why the classical construction is asymptotically too sparse.\n\
-    5. **The entropy bridge.** `log_2 I_k(N) = Θ_k(r_k(N))` (Morris–Ortega–Rué, July 2026) and `log_2 I_k(N)/r_k(N) → 1` on\
+    \ · [Window proof and finite witness](../seats/astra-psd-windows.md)\n\nThe two first lifts have equal optima at exactly\
+    \ the interval lengths 1 through 14. At 15 sites a rational certificate gives a semidefinite optimum at most 17/2, while\
+    \ the linear optimum is 60/7. Seven consecutive upper certificates propagate strict separation to every larger interval.\
+    \ [Finite separation certificates](../lab/astra_psd_onset/README.md)\n\nThe finite-value audit reconstructed all 312 historical\
+    \ nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable\
+    \ clause, and the resulting DIMACS files match the recorded SHA-256 hashes. [Encoding proof and checker](../lab/astra_audit/encoding-proof.md)\n\
+    \nThe paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum\
+    \ in 9 of 50 cases. Its entropy section examines `log_2 I_k(N) = Theta(r_k(N))` and the Pollard–Codex manuscript's claim\
+    \ of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation,\
+    \ the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The axiom audit covers\
+    \ the kernel-checked patch in `lean/Erdos142Patched.lean` with the hypothesis `3 <= k`. The appendices and accompanying\
+    \ register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open.\n\
+    \n\n## Contents\n\n- Part I — The atlas (sections 0–16)\n- Appendix A — Hypotheses\n- Appendix B — Programs\n- Appendix\
+    \ C — Cross-model register and the state-space identity\n- Appendix D — Formalisation audit and the P10 Lean artifact\n\
+    - Appendix E — Myths and corrections\n- Appendix F — Corecursive deduplication\n- Appendix G — The self-model\n- Appendix\
+    \ H — Source spine\n\n\n## Part I — The atlas\n\n### Atlas v2: three renormalisation flows, the defect exponent, and the\
+    \ 2026 correction\n\n**Owner:** Alex Donahue (0thernes) · **Agent:** OpenCode Go — GLM 5.3 Abliterated Max\n**Date:**\
+    \ 2026-11-29 · **Status:** working dossier, post-correction · **Prior work:** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`,\
+    \ `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt`\n\n> The\
+    \ prior dossier said the three-term frontier was 1/9. It is not. Raghavan's May 2026 theorem gives a deficit of order\
+    \ `(log N / log log N)^{1/6}`, so the exponent window is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase \"the shape is pinned\
+    \ down\" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the\
+    \ third scale — the difference cutoff `D` — that the prior dossier did not have.\n\n\n## 0. What changed on 2026-11-29\n\
+    \nThe [sparse-difference investigation](../seats/astra-sparse-differences.md) gives a constant-factor equivalence with\
+    \ the unrestricted interval density and exact low-cardinality cases. The [two-step formulas](../seats/astra-pair-formulas.md)\
+    \ cover every prime progression length. The [555tery replay](../seats/astra-constant-replay.md) sharpens the recorded\
+    \ three-term construction coefficient to `2√ln(250/73)`. EHPS values below identify their historical construction.\n\n\
+    1. **The frontier moved from 1/9 to 1/6.** Raghavan (arXiv 2603.27045v3, Theorem 1.4): `r_3(N) ≤ N exp(−c (log N/log log\
+    \ N)^{1/6})`. The 1/9 of Bloom–Sisask 2023 is superseded. A Zenodo manuscript by Berke Can Kıral (2026-11-29, AI-generated,\
+    \ unverified) claims to remove the remaining `log log` loss; if true it sharpens the constant/lower-order term, not the\
+    \ exponent 1/6.\n2. **The defect exponent is the right coordinate.** Write `G_k(N) = log(N/r_k(N))`. The four different\
+    \ targets — exponent limit, leading constant, bounded multiplicative estimate, relative asymptotic — are now separated.\
+    \ For k=3 the unconditional window is `1/6 ≤ liminf log G_3/log log N ≤ limsup ≤ 1/2`.\n3. **The third scale.** The problem\
+    \ has three scale parameters: `N` (ambient), `D` (forbidden-difference cutoff), `k` (progression length). The density\
+    \ increment is the N-flow; Raff–Zeilberger's bounded-difference model is the D-flow; the Rankin/Behrend/EHPS constructions\
+    \ are the k-flow. Their interaction motivates experiments. The question fixes k, and the ordinary density limits in k\
+    \ and N disagree. [Quantifiers and diagonal examples](../seats/astra-diagonal-limits.md) The bounded-difference scale\
+    \ comparison (prior work, `SCALE_COMPARISON.md`) is a partial commutation theorem: `δ(L_D)/β_k(D) → 1` outside a set of\
+    \ cutoffs of logarithmic density zero.\n4. **The local-maximum game.** A new finite obstruction: committing to a locally\
+    \ maximum half can permanently exclude the global optimum; 9 of 50 exhaustive cases rule out every optimal left half.\
+    \ The ternary Cantor set explains one case and shows why the classical construction is asymptotically too sparse.\n5.\
+    \ **The entropy bridge.** `log_2 I_k(N) = Θ_k(r_k(N))` (Morris–Ortega–Rué, July 2026) and `log_2 I_k(N)/r_k(N) → 1` on\
     \ a log-density-one set (Pollard–Codex, Nov 2026). The counting function is now an alternative order parameter, with its\
     \ own quantifier gap.\n6. **The no-go countermodel.** A sequence can satisfy monotonicity, subadditivity, almost multiplicative\
     \ products, and an accurate leading deficit, and still have sporadic losses at `exp(2^i)`. Elementary properties alone\
@@ -94,34 +100,36 @@ sections:
     \ optimum has density tending to zero. [Proof and sources](../seats/astra-full-sa.md) · [Independent exact checker](../lab/astra_sa_blocks/check.py)\n\
     \nWhen the same first lift also requires a positive semidefinite moment matrix, its limiting optimum density is exactly\
     \ one half. A sum over overlapping windows gives the upper bound, and Dash furnished the half-density construction in\
-    \ 2001. [Window proof and boundary cases](../seats/astra-psd-windows.md)\n\n### 1.1 Four targets, not one\n\nWrite `G_k(N)\
-    \ = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. For fixed `k≥3`, `r_k(N) ≤ N` gives `G_k(N) ≥ 0`, and Szemerédi’s theorem\
-    \ `r_k(N)/N → 0` gives `G_k(N) → ∞`; the constructions give `G_k(N) = o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N\
-    \ → 0` simultaneously.\n\n| Target | Statement | What it fixes |\n|---|---|---|\n| T-exponent | `log G_k(N)/log log N\
-    \ → θ_k` | the power of log N in the deficit |\n| T-constant | `G_k(N)/(log N)^{θ_k} → c_k` | the leading constant |\n\
-    | T-multiplicative | `G_k(N) = c_k(log N)^{θ_k} + O(1)` | bounded multiplicative error against that specified expression\
-    \ |\n| T-relative | `r_k(N) = (1+o(1))F_k(N)` | the #142 requirement |\n\nThe differences matter. Adding `(log N)^{1/4}`\
-    \ to `c√log N` preserves both exponent and leading constant but divides the predicted size by an unbounded factor. Adding\
-    \ a constant to the deficit changes the ratio by a fixed factor. A proof that reaches T-exponent has not reached #142.\n\
-    \n### 1.2 The unconditional window (k=3)\n\n- **Lower bound on the deficit (upper bound on r):** Raghavan, Theorem 1.4:\
-    \ `G_3(N) ≥ c (log N/log log N)^{1/6}`. Hence `log G_3/log log N ≥ 1/6 − o(1)`.\n- **Upper bound on the deficit (lower\
-    \ bound on r):** EHPS/Behrend: `G_3(N) ≤ C (log N)^{1/2}`. Hence `log G_3/log log N ≤ 1/2 + o(1)`.\n- **Therefore:** `1/6\
-    \ ≤ liminf log G_3/log log N ≤ limsup log G_3/log log N ≤ 1/2`.\n- The interval is genuine: even the exponent limit is\
-    \ open. The 1/9 figure was the exponent in `exp(−c(log N)^{1/9})`; Raghavan's `(log N/log log N)^{1/6}` has exponent 1/6\
-    \ (the log log factor is lower order). The prior dossier's 1/9 is a dated snapshot.\n\n### 1.3 The k≥4 window\n\n- k=4:\
-    \ upper `N/(log N)^c` (Green–Tao 2017), lower at least the k=3 construction. The exponent window is wide.\n- k≥5: upper\
-    \ `N/exp((log log N)^{c_k})` (LSS 2024); OpenAI 2026 claims `N exp(−c_k(log N)^{ε_k})` for all k≥3, paper-only; the Lean\
-    \ proves the weaker `exp(−c(log log N)^{1+η})`. Lower `N exp(−C_k(log N)^{1/⌈log₂ k⌉})` (Rankin/O'Bryant/Hunter).\n- The\
-    \ k=3 1/6 improvement does **not** automatically transfer to k≥4; moving to longer progressions needs a separate argument.\n\
-    \n\n## 2. Three renormalisation flows\n\n### 2.1 The three scales\n\n```\nN-flow:  r_k(N) ──density increment──▶ α(N)\
-    \ ──inverse theorem──▶ α(1+η) at scale N'\nD-flow:  β_k(D) ──max-plus cycle mean──▶ rational density ──D→∞──▶ ?\nk-flow:\
-    \  p_k = 1/⌈log₂ k⌉ ──Rankin/EHPS──▶ lower bound ──k→∞──▶ ?\n```\n\n- **N-flow.** Roth → Gowers → Sanders → Bloom–Sisask\
-    \ → Kelley–Meka → Raghavan. The state is density; the step is a density increment on a Bohr set/subprogression; the loss\
-    \ is the inverse theorem. The flow's fixed point is the method's exponent; the truth's exponent is a different fixed point.\n\
-    - **D-flow.** Fix `D`; forbid differences `1..D`; the extremal density `β_k(D)` exists, is rational, and is attained by\
-    \ a periodic word. The state is a finite history of length `(k−1)D`; the step is the max-plus cycle mean; the loss is\
-    \ the period. The D-flow is **computable**. The full problem is the `D→∞` limit.\n- **k-flow.** Fix the construction family;\
-    \ increase `k`; the exponent is `1/⌈log₂ k⌉`; the constant is the sphere-packing constant. The k-flow is **constructive**.\
+    \ 2001. [Window proof and boundary cases](../seats/astra-psd-windows.md)\n\nThe first strict separation occurs at 15 sites\
+    \ and persists at every larger size. At 15 the semidefinite optimum is at most 17/2 and the linear optimum is 60/7. Positive\
+    \ semidefinite witnesses establish equality at every smaller positive length. [Exact separation proof and certificates](../lab/astra_psd_onset/README.md)\n\
+    \n### 1.1 Four targets, not one\n\nWrite `G_k(N) = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. For fixed `k≥3`, `r_k(N)\
+    \ ≤ N` gives `G_k(N) ≥ 0`, and Szemerédi’s theorem `r_k(N)/N → 0` gives `G_k(N) → ∞`; the constructions give `G_k(N) =\
+    \ o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N → 0` simultaneously.\n\n| Target | Statement | What it fixes |\n\
+    |---|---|---|\n| T-exponent | `log G_k(N)/log log N → θ_k` | the power of log N in the deficit |\n| T-constant | `G_k(N)/(log\
+    \ N)^{θ_k} → c_k` | the leading constant |\n| T-multiplicative | `G_k(N) = c_k(log N)^{θ_k} + O(1)` | bounded multiplicative\
+    \ error against that specified expression |\n| T-relative | `r_k(N) = (1+o(1))F_k(N)` | the #142 requirement |\n\nThe\
+    \ differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exponent and leading constant but divides the\
+    \ predicted size by an unbounded factor. Adding a constant to the deficit changes the ratio by a fixed factor. A proof\
+    \ that reaches T-exponent has not reached #142.\n\n### 1.2 The unconditional window (k=3)\n\n- **Lower bound on the deficit\
+    \ (upper bound on r):** Raghavan, Theorem 1.4: `G_3(N) ≥ c (log N/log log N)^{1/6}`. Hence `log G_3/log log N ≥ 1/6 −\
+    \ o(1)`.\n- **Upper bound on the deficit (lower bound on r):** EHPS/Behrend: `G_3(N) ≤ C (log N)^{1/2}`. Hence `log G_3/log\
+    \ log N ≤ 1/2 + o(1)`.\n- **Therefore:** `1/6 ≤ liminf log G_3/log log N ≤ limsup log G_3/log log N ≤ 1/2`.\n- The interval\
+    \ is genuine: even the exponent limit is open. The 1/9 figure was the exponent in `exp(−c(log N)^{1/9})`; Raghavan's `(log\
+    \ N/log log N)^{1/6}` has exponent 1/6 (the log log factor is lower order). The prior dossier's 1/9 is a dated snapshot.\n\
+    \n### 1.3 The k≥4 window\n\n- k=4: upper `N/(log N)^c` (Green–Tao 2017), lower at least the k=3 construction. The exponent\
+    \ window is wide.\n- k≥5: upper `N/exp((log log N)^{c_k})` (LSS 2024); OpenAI 2026 claims `N exp(−c_k(log N)^{ε_k})` for\
+    \ all k≥3, paper-only; the Lean proves the weaker `exp(−c(log log N)^{1+η})`. Lower `N exp(−C_k(log N)^{1/⌈log₂ k⌉})`\
+    \ (Rankin/O'Bryant/Hunter).\n- The k=3 1/6 improvement does **not** automatically transfer to k≥4; moving to longer progressions\
+    \ needs a separate argument.\n\n\n## 2. Three renormalisation flows\n\n### 2.1 The three scales\n\n```\nN-flow:  r_k(N)\
+    \ ──density increment──▶ α(N) ──inverse theorem──▶ α(1+η) at scale N'\nD-flow:  β_k(D) ──max-plus cycle mean──▶ rational\
+    \ density ──D→∞──▶ ?\nk-flow:  p_k = 1/⌈log₂ k⌉ ──Rankin/EHPS──▶ lower bound ──k→∞──▶ ?\n```\n\n- **N-flow.** Roth → Gowers\
+    \ → Sanders → Bloom–Sisask → Kelley–Meka → Raghavan. The state is density; the step is a density increment on a Bohr set/subprogression;\
+    \ the loss is the inverse theorem. The flow's fixed point is the method's exponent; the truth's exponent is a different\
+    \ fixed point.\n- **D-flow.** Fix `D`; forbid differences `1..D`; the extremal density `β_k(D)` exists, is rational, and\
+    \ is attained by a periodic word. The state is a finite history of length `(k−1)D`; the step is the max-plus cycle mean;\
+    \ the loss is the period. The D-flow is **computable**. The full problem is the `D→∞` limit.\n- **k-flow.** Fix the construction\
+    \ family; increase `k`; the exponent is `1/⌈log₂ k⌉`; the constant is the sphere-packing constant. The k-flow is **constructive**.\
     \ The upper bound is the N-flow at fixed k.\n\n### 2.2 What the cutoff comparison proves\n\nFor each fixed progression\
     \ length the requested accuracy is\n```\nlim_{N→∞} r_k(N)/F_k(N) = 1\n```\nfor an explicit `F_k`. No composition of three\
     \ limits has been established. For the density `r_k(N)/N` the two orders in `k,N` give 0 and 1. Grok R54 flagged the framing,\
@@ -153,121 +161,136 @@ sections:
     \ N)` whose subsequential density limit set is the entire interval `[0,1]`. Consequences:\n\n1. Any \"commutation\" statement\
     \ is a **fixed-k** statement; the bare density limits do not commute.\n2. The order of limits is part of the problem specification,\
     \ not a convention.\n3. A formula that depends on growing `k` is an **additional theorem**, not a corollary of #142.\n\
-    \nSource: `seats/astra-diagonal-limits.md` (ADL1–ADL3; finite check `lab/astra_audit/check_diagonal.py`).\n\n\n## 3. The\
-    \ D-flow in detail\n\n### 3.1 Definitions and the sandwich\n\nFix `k≥3`, `D≥1`. Let `f_{k,D}(n)` be the largest size of\
-    \ `A⊆[n]` with no nonconstant `k`-AP of common difference `≤D`. Subadditivity gives `β_k(D)=lim f_{k,D}(n)/n`. Put `L_D=(k−1)D+1`.\n\
-    - Every block of `L_D` integers contains at most `r_k(L_D)` points of a bounded-difference-free set, so `β_k(D) ≤ δ(L_D)`.\n\
-    - Repeating an unrestricted extremizer of length `t` with `D` zeros gives `β_k(D) ≥ δ(t)/(1+D/t)`; with `t=L_D`, `δ(L_D)\
-    \ ≤ (1+D/L_D)β_k(D)`.\n- Hence `1 ≤ δ(L_D)/β_k(D) ≤ 1+D/L_D < k/(k−1)`.\nThe sandwich is exact at the endpoints; the ratio\
-    \ is the **scale-change cost**.\n\n### 3.2 The published table (Raff–Zeilberger, independently verified)\n\n| k | D=1..18\
-    \ (k=3), 1..8 (k=4), 1..6 (k=5) |\n|---|---|\n| 3 | 2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19,\
-    \ **6/19, 6/19, 6/19, 6/19, 6/19** |\n| 4 | 3/4, 2/3, 2/3, 3/5, 4/7, 4/7, **6/11, 6/11** |\n| 5 | 4/5, 4/5, 4/5, 4/5,\
-    \ 2/3, **11/17** |\n\nThe k=4 values at D=7,8 (`6/11`, period 11) and the k=5 value at D=6 (`11/17`, period 34) are the\
-    \ first entries past the published ranges (MCode seat, MCB01–MCB03; potential certificate + brute-force re-checked witness).\
-    \ The k=3 sequence is **not** a smooth function of D: a plateau at `2/3` (D=1,2), a drop to `1/2` (D=3), a plateau at\
-    \ `4/9` (D=4..8), then `2/5`, `4/11`, `1/3`, `56/177`, a **6/19 plateau at D=13..18** (14–18 computed 2026-11-29/30 with\
-    \ full certificates: period-19 word `0000000101001100101`, first newly-allowed step 19; D=18 has 7,207,773 states = I₃(36)),\
-    \ and then **β₃(D) = 8/27 exactly for D=19..26** (Neon4 Rust solver + independent Rust verifier + a C++ replay with 14,273,328\
-    \ vertices and 19,925,242 edges; period-27 word `000001011010001000010000011`, first progression at step 27; the drop\
-    \ `6/19 − 8/27 = 10/513 ≈ 0.0195` is ten times the 56/177 micro-drop). The 4/9 plateau is forced by 54 of the 256 subsets\
-    \ of `{1..8}`; only 13 are inclusion-minimal sufficient families; the two four-step families are `{1,2,3,4}` and its dilate\
-    \ `{2,4,6,8}`. A single density value can represent many different constraint sets.\n\n### 3.3 The 56/177 example\n\n\
-    At `k=3, D=12`, `β=56/177≈0.316384`. The certificate graph has **96,847 states** and **140,840 allowed transitions**.\
-    \ The optimal periodic word has **177 positions**, 56 occupied. The first newly allowed progression has step 13; there\
-    \ are 10 step-13 starts; six occupied runs of length 3 and two of length 4; at least **8 deletions** repair the word to\
-    \ `48/177`. Reoptimising at cutoff 13 gives `6/19≈0.315789`; the difference is `2/3363≈0.000595`. A tiny change in value\
-    \ requires a change of periodic structure (177 → 19). The tight graph has a unique directed cycle up to rotation; the\
-    \ period-19 word first fails at step 19. The canonical lab's own D=19 solve fails with `MemoryError` (`lab/out/beta3_D19.json`\
-    \ is empty); the exact value **is** 8/27, computed by the Neon4 Rust solver and replayed by the independent C++ verifier\
-    \ (`BOUND_ZOO` B052, `lab/neon_plateau_replay/`). The wording matters: \"not computed by the canonical lab\" is not \"\
-    open\". A bounded-period witness search is a **lower-bound device** (MCode MC05): it can never raise a certified optimum,\
-    \ so the codex period search up to period 68 establishes `β ≥ 8/27`, while the upper bound comes from the potential certificate,\
-    \ not from the search.\n\n### 3.4 What the D-flow says about #142\n\n- If `β_3(D)` decays like `exp(−c(log D)^{1/2})`,\
-    \ then the D-flow is Behrend-compatible (T1).\n- A cutoff exponent strictly below 1/2 would transfer to the leading defect\
-    \ scale. Raghavan already forces any such exponent to be at least 1/6.\n- If `β_3(D)` has no smooth decay (plateaus, jumps,\
-    \ period reorganisations), then the N-limit may fail to exist (T4).\n- The finite-range model is a **laboratory**: it\
-    \ is exact, rational, and computable; it can distinguish the candidate truths at small D, even if the asymptotic D→∞ is\
-    \ hard.\n\n**Conjecture D1 (bounded-difference decay).** For every fixed k≥3, `log(1/β_k(D)) = (c_k+o(1))(log D)^{1/⌈log₂\
-    \ k⌉}`. This is the D-flow analogue of O-C1. It is testable for D up to 20–30 with max-plus methods.\n**Conjecture D2\
-    \ (slow variation).** `β_k(⌊cD⌋)/β_k(D) → 1` for every fixed c>0. If D1 and D2 hold, the scale comparison gives the N-flow\
-    \ asymptotic `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})` — i.e., O-C1. This is the cleanest route from the computable\
-    \ model to #142.\n\n### 3.5 The state-space identity and the cost of the D-flow (new, 2026-11-29)\n\n**Theorem (state-space\
-    \ identity).** For k=3, the reachable state set of the bounded-difference automaton at cutoff D has exactly `I_3(2D)`\
-    \ elements — the number of 3-AP-free subsets of `[2D]`.\n\n*Proof sketch.* (⇒) A reachable window of the last 2D bits\
-    \ contains no 3-AP of difference ≤ D: any 3-AP inside the window was completed when its largest element was appended,\
-    \ with the other two already present, contradicting legality (and every 3-AP inside `[2D]` has difference ≤ D−1 < D).\
-    \ (⇐) Any 3-AP-free subset of `[2D]` is reachable: build it left to right; when appending position n ≤ 2D, every new 3-AP\
-    \ ends at n and has difference ≤ (n−1)/2 < D; the prefix is 3-AP-free by induction. ∎\n\n**Verification (two independent\
-    \ implementations, D=1..16).** Automaton states (codex certificates, verified 24/24): 4, 13, 40, 106, 278, 705, 1760,\
-    \ 4151, 9526, 20944, 45589, 96847, 204380, 425859, 880288, 1794256 — identical to the DFS counts of 3-AP-free subsets\
-    \ (`lab/entropy_count.py`), which in turn match Neon4's independent partition-function table at N≤24. This is corecursive\
-    \ deduplication in action: two seats computed the same sequence under different descriptions, and the merge *discovered*\
-    \ the identity.\n\n**Consequences.**\n1. **The state explosion of the D-flow IS the entropy growth**: `|states(D)| = I_3(2D)\
-    \ ≈ exp(Θ(r_3(2D)))` (Morris–Ortega–Rué). The cost of the finite-range certificates is governed by the counting function\
-    \ — a precise bridge between the entropy results and P1.\n2. **Cost forecast**: the observed per-D state growth (~1.44×,\
-    \ the per-N growth of I₃) means D=17..20 needs ~3.6M–10M states — feasible compiled, infeasible in pure Python beyond\
-    \ ~D=18.\n3. **The D-flow decay is locked to the N-flow**: the sandwich gives `|log(1/β_k(D)) − G_k(L_D)| ≤ log(k/(k−1))`\
-    \ — an additive constant. So the D-flow cannot independently reveal the exponent; its independent value is the **certificate\
-    \ structure** (periods, unique cycles, exceptional cutoffs), not the decay rate. The small-D power-law fit (slope ≈ 0.34,\
-    \ R² ≈ 0.87) is the pre-asymptotic shape of `G_3` at `N ≈ 2D ≤ 32`, nothing more.\n4. **Slow-variation data**: `β(2D)/β(D)`\
-    \ for D=1..8 is `1, 2/3, 8/9, 1, 9/11, 42/59, 27/38, 27/38` — ≈ 0.711 at D=7,8, far from 1. Slow variation is untestable\
-    \ at this scale; the question moves to compiled D≥17 runs or a proof.\n\n**Entropy-bridge data (new).** `I_3(N)` is now\
-    \ exact to N=32 (canonical DFS, cross-checked twice). The ratio `log₂ I_3(N)/r_3(N)` over N=20..32 fluctuates in `[1.60,\
-    \ 1.78]` with no trend to 1 — consistent with the log-density-one claim (exceptional scales allowed) and with the all-N\
-    \ sharp ratio being open.\n\n### 3.6 The Roth escape: the D-flow is a local shadow (added 2026-11-30)\n\nThe D-flow's\
-    \ extremizers are not always globally progression-free. MCode computed the cyclic Roth function `cap_3(Z_p)` (largest\
-    \ 3-AP-free subset of `Z_p`) exactly for `3 ≤ p ≤ 60`, plus `p = 177` (HiGHS MILP; `cap_3(Z_27)=8` matches the Neon period-27\
-    \ word independently). The comparison gives the sharpest structural fact in the finite-range programme:\n\n- For **every**\
-    \ cutoff `1 ≤ D ≤ 16` except `D = 12`, the certified extremizer of `β₃(D)` is a genuine 3-AP-free set (its first progression\
-    \ difference equals its period), and its density equals `cap_3(Z_p)/p` at the optimal period.\n- At **D = 12** it is **not**:\
-    \ the `56/177` word contains a 3-term progression of common difference 13, while the best fully progression-free density\
-    \ at any period `p ≥ 13` is `cap_3(Z_19)/19 = 6/19`. The margin is `56/177 − 6/19 = 2/3363`.\n\nSo the local density function\
-    \ is a **shadow of `r_k(N)`, not a rescaled copy**: as `D` grows, the local optimum exploits the small-difference restriction\
-    \ instead of Roth-type avoidance. The sandwich still locks the **values** `β_k(D)` and `δ_k(L_D)` up to the constant factor\
-    \ `k/(k−1)`, but the **witnesses** need not be globally AP-free. Consequences:\n\n1. A D-flow numeric is **not** an independent\
-    \ witness for an N-flow conjecture (Grok GR26; the two are equivalent by the sandwich).\n2. The optimal periods jump:\
-    \ `3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19` for `D=1..16`; any procedure assuming smooth period growth\
-    \ fails at D=12 (MC07).\n3. Three of the 19 recorded higher-density witnesses in `constraint_cores.json` are valid but\
-    \ **not tight** (MC04); the stored verifier checks admissibility, not tightness. A \"verified\" bounded-difference value\
-    \ must split into three checks: density, certificate, witness tightness (MC12).\n4. O'Bryant's `r_{k,D}` (no k-term **polynomial**\
-    \ D-progression) is a different object from this dossier's difference-bounded `α_{k,D}` (no k-term **arithmetic** progression\
-    \ of difference ≤ D); they coincide only at D=1 (MC09). Reserve `α_{k,D}` for the latter.\n\nSources: `seats/mcode-report.md`\
-    \ MC01–MC12; `mcode-lab/results/roth_escape.json`, `roth_caps_cache.json`; `BOUND_ZOO` MCB05–MCB07.\n\n### 3.7 The Roth\
-    \ escape: the D-flow extremizers are not Roth sets (new, 2026-11-30, MCode seat)\n\nSection 3.3 records that the `D =\
-    \ 12` extremizer's first newly allowed progression has step 13. It did not say what that means, because the comparison\
-    \ object was missing: **the cyclic Roth function**\n\n    cap_3(Z_p) := the largest subset of Z_p containing no 3-term\
-    \ progression at all,\n\ncomputed here exactly for 3 <= p <= 60 (59 periods) by HiGHS integer programming, with p = 177\
-    \ attempted. It answers the question Section 3.3 left open: **is the bounded-difference extremizer a genuine progression-free\
-    \ set, or only locally free?**\n\n**The dichotomy.** For every cutoff `1 <= D <= 16` **except D = 12**, the certified\
-    \ extremizer of `beta_3(D)` is a genuine 3-term-progression-free set: its first progression difference equals its period,\
-    \ and its density is exactly `cap_3(Z_p)/p` at the optimal period. At **D = 12** it is not. The extremizer has 56 residues\
-    \ in `Z_177` and *contains* a 3-term progression of common difference 13, while the best fully progression-free density\
-    \ at any period `p >= 13` is `cap_3(Z_19)/19 = 6/19`. Hence\n\n    alpha_{3,12} - max_{p >= 13} cap_3(Z_p)/p = 56/177\
-    \ - 6/19 = 2/3363,\n\nthe same margin as the 56/177 -> 6/19 drop of Section 3.3, reached by a different route.\n\n**Reading.**\
-    \ This is the sharpest available evidence that `beta_k` is a *shadow* of `r_k` and not a rescaled copy. As D grows, the\
-    \ local optimum increasingly exploits the restriction to *small* differences instead of Roth-type avoidance: a set of\
-    \ 56 residues in `Z_177` that is locally 3-AP-free but globally full of progressions. It is a direct, computable instance\
-    \ of the D-flow and the N-flow being different objects - which is exactly what GR26 says when it rules out D-flow numerics\
-    \ as independent evidence for an N-flow conjecture.\n\n**Minimal realising periods.** The certified extremizer periods\
-    \ for `D = 1..16` are\n\n    3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19.\n\nThe jump `12 -> 177 -> 19` breaks\
-    \ any assumption that the period grows smoothly with D, and it is the mechanism behind the 2/3363 drop: a change of value\
-    \ of six parts in ten thousand requires a change of periodic structure.\n\n**Two methodological consequences.**\n\n1.\
-    \ *A bounded-period witness search is a lower-bound device.* A periodic witness of density `c/p` proves only `beta_k(D)\
-    \ >= c/p`; widening the search can never raise a recorded optimum whose exact value is already certified. The earlier\
-    \ short-witness search (periods 1..14) therefore cannot decide the question it was used to decide, and the same holds\
-    \ for the atlas's own D = 19 attempt, whose output `lab/out/beta3_D19.json` is empty while B052 asserts the value from\
-    \ a different engine.\n2. *The optimum's period can exceed any searched bound.* The D = 12 optimum needs period 177, invisible\
-    \ to a search bounded at 40 (or at 14).\n\n**Cross-checks.** `alpha_{3,14..16} = 6/19` agrees with B043, computed by a\
-    \ different route, with the same period-19 word. `cap_3(Z_27) = 8` exactly, and the Neon period-27 word has 8 ones - an\
-    \ independent agreement between a HiGHS MILP on the cyclic group and the Rust/C++ route. All 24 pre-existing certificates,\
-    \ both frontier lists (13 minimal families at 4/9, 19 maximal families above 4/9) and all 19 recorded witnesses were reproduced\
-    \ by a separate solver with separate certificate checkers.\n\n**Limits.** The comparison is exact for periods `p <= 60`\
-    \ and for `p = 177` where the solver resolves it. Periods beyond that are not closed here; Roth's theorem makes `cap_3(Z_p)/p\
-    \ -> 0`, but with an ineffective threshold, so no claim is made about the tail. Computing `cap_3(Z_p)` for even `p` requires\
-    \ the degenerate difference `d = p/2` to be included (an arithmetic progression of common difference `p/2` is the genuine\
-    \ integer progression `x, x+p/2, x+p`); omitting it over-counts the cap and would manufacture a spurious escape at every\
-    \ cutoff. Values past the published range: `alpha_{4,7} = alpha_{4,8} = 6/11`, `alpha_{5,6} = 11/17`. Three of the nineteen\
-    \ recorded higher-density witnesses are valid but **not tight** and are superseded in `mcode-lab/results/frontier_classification.json`.\n\
+    \nSource: `seats/astra-diagonal-limits.md` (ADL1–ADL3; finite check `lab/astra_audit/check_diagonal.py`).\n\n### 2.5 The\
+    \ Fekete obstruction, the opposite regime, and the historical warning (added 2026-11-30)\n\nThe white-whale page (`erdosproblemaday.com/day/142-white-whale`,\
+    \ 26 Jul 2026) reports four items worth keeping:\n\n- **Fekete obstruction (reported/derived).** The standard tool for\
+    \ guaranteeing a limit constant — Fekete's subadditivity lemma — is *provably useless at the `√log N` scale* at which\
+    \ the Behrend constant lives. Subadditivity gives the limit of `r_k(N)/N`, not the constant in `exp(−c√log N)`; the existence\
+    \ of the constant a formula would have to name is itself unproven. This is a statement about the tool, not about `r_k`;\
+    \ it sharpens T5/Q1. See `HYPOTHESES.md` Q2.\n- **Opposite regime (reported/derived).** If `N` is bounded in terms of\
+    \ `k`, `r_k(N)` is exactly computable, but the formula fractures into arithmetic casework (mod 2, mod 6, …) rather than\
+    \ staying smooth. Both independent models on that page found this. It is not progress on #142, but the one regime with\
+    \ an exact answer is arithmetically messy — a cautionary data point. See Q3.\n- **Szekeres 1936 (reported).** A conjectured\
+    \ formula for this problem was disproven six years later; nobody has proposed a candidate formula in print since. This\
+    \ is the historical warning behind T5.\n- **5/41 (reported).** Bloom–Sisask are said to have announced a 5/41 exponent\
+    \ before the 1/9 paper (between 1/9 and 1/6). Needs a primary source; do not cite as a bound.\n\nThe Google AI dump (`Google\
+    \ AI Search Ideas.txt`, 59 blocks) supplies the wide analogy set; its fidelity audit is in `google-ai-search/FIDELITY.md`.\
+    \ Four leads are carried forward: the integer-dimension ripple `ψ(√log N)`, the variational-constant measure optimization,\
+    \ the Gaussian/annulus construction search, and the Lasserre + window + shell hybrid (`google-ai-search/IDEAS.md`).\n\n\
+    \n## 3. The D-flow in detail\n\n### 3.1 Definitions and the sandwich\n\nFix `k≥3`, `D≥1`. Let `f_{k,D}(n)` be the largest\
+    \ size of `A⊆[n]` with no nonconstant `k`-AP of common difference `≤D`. Subadditivity gives `β_k(D)=lim f_{k,D}(n)/n`.\
+    \ Put `L_D=(k−1)D+1`.\n- Every block of `L_D` integers contains at most `r_k(L_D)` points of a bounded-difference-free\
+    \ set, so `β_k(D) ≤ δ(L_D)`.\n- Repeating an unrestricted extremizer of length `t` with `D` zeros gives `β_k(D) ≥ δ(t)/(1+D/t)`;\
+    \ with `t=L_D`, `δ(L_D) ≤ (1+D/L_D)β_k(D)`.\n- Hence `1 ≤ δ(L_D)/β_k(D) ≤ 1+D/L_D < k/(k−1)`.\nThe sandwich is exact at\
+    \ the endpoints; the ratio is the **scale-change cost**.\n\n### 3.2 The published table (Raff–Zeilberger, independently\
+    \ verified)\n\n| k | D=1..18 (k=3), 1..8 (k=4), 1..6 (k=5) |\n|---|---|\n| 3 | 2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9,\
+    \ 2/5, 4/11, 1/3, 56/177, 6/19, **6/19, 6/19, 6/19, 6/19, 6/19** |\n| 4 | 3/4, 2/3, 2/3, 3/5, 4/7, 4/7, **6/11, 6/11**\
+    \ |\n| 5 | 4/5, 4/5, 4/5, 4/5, 2/3, **11/17** |\n\nThe k=4 values at D=7,8 (`6/11`, period 11) and the k=5 value at D=6\
+    \ (`11/17`, period 34) are the first entries past the published ranges (MCode seat, MCB01–MCB03; potential certificate\
+    \ + brute-force re-checked witness). The k=3 sequence is **not** a smooth function of D: a plateau at `2/3` (D=1,2), a\
+    \ drop to `1/2` (D=3), a plateau at `4/9` (D=4..8), then `2/5`, `4/11`, `1/3`, `56/177`, a **6/19 plateau at D=13..18**\
+    \ (14–18 computed 2026-11-29/30 with full certificates: period-19 word `0000000101001100101`, first newly-allowed step\
+    \ 19; D=18 has 7,207,773 states = I₃(36)), and then **β₃(D) = 8/27 exactly for D=19..26** (Neon4 Rust solver + independent\
+    \ Rust verifier + a C++ replay with 14,273,328 vertices and 19,925,242 edges; period-27 word `000001011010001000010000011`,\
+    \ first progression at step 27; the drop `6/19 − 8/27 = 10/513 ≈ 0.0195` is ten times the 56/177 micro-drop). The 4/9\
+    \ plateau is forced by 54 of the 256 subsets of `{1..8}`; only 13 are inclusion-minimal sufficient families; the two four-step\
+    \ families are `{1,2,3,4}` and its dilate `{2,4,6,8}`. A single density value can represent many different constraint\
+    \ sets.\n\n### 3.3 The 56/177 example\n\nAt `k=3, D=12`, `β=56/177≈0.316384`. The certificate graph has **96,847 states**\
+    \ and **140,840 allowed transitions**. The optimal periodic word has **177 positions**, 56 occupied. The first newly allowed\
+    \ progression has step 13; there are 10 step-13 starts; six occupied runs of length 3 and two of length 4; at least **8\
+    \ deletions** repair the word to `48/177`. Reoptimising at cutoff 13 gives `6/19≈0.315789`; the difference is `2/3363≈0.000595`.\
+    \ A tiny change in value requires a change of periodic structure (177 → 19). The tight graph has a unique directed cycle\
+    \ up to rotation; the period-19 word first fails at step 19. The canonical lab's own D=19 solve fails with `MemoryError`\
+    \ (`lab/out/beta3_D19.json` is empty); the exact value **is** 8/27, computed by the Neon4 Rust solver and replayed by\
+    \ the independent C++ verifier (`BOUND_ZOO` B052, `lab/neon_plateau_replay/`). The wording matters: \"not computed by\
+    \ the canonical lab\" is not \"open\". A bounded-period witness search is a **lower-bound device** (MCode MC05): it can\
+    \ never raise a certified optimum, so the codex period search up to period 68 establishes `β ≥ 8/27`, while the upper\
+    \ bound comes from the potential certificate, not from the search.\n\n### 3.4 What the D-flow says about #142\n\n- If\
+    \ `β_3(D)` decays like `exp(−c(log D)^{1/2})`, then the D-flow is Behrend-compatible (T1).\n- A cutoff exponent strictly\
+    \ below 1/2 would transfer to the leading defect scale. Raghavan already forces any such exponent to be at least 1/6.\n\
+    - If `β_3(D)` has no smooth decay (plateaus, jumps, period reorganisations), then the N-limit may fail to exist (T4).\n\
+    - The finite-range model is a **laboratory**: it is exact, rational, and computable; it can distinguish the candidate\
+    \ truths at small D, even if the asymptotic D→∞ is hard.\n\n**Conjecture D1 (bounded-difference decay).** For every fixed\
+    \ k≥3, `log(1/β_k(D)) = (c_k+o(1))(log D)^{1/⌈log₂ k⌉}`. This is the D-flow analogue of O-C1. It is testable for D up\
+    \ to 20–30 with max-plus methods.\n**Conjecture D2 (slow variation).** `β_k(⌊cD⌋)/β_k(D) → 1` for every fixed c>0. If\
+    \ D1 and D2 hold, the scale comparison gives the N-flow asymptotic `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})` —\
+    \ i.e., O-C1. This is the cleanest route from the computable model to #142.\n\n### 3.5 The state-space identity and the\
+    \ cost of the D-flow (new, 2026-11-29)\n\n**Theorem (state-space identity).** For k=3, the reachable state set of the\
+    \ bounded-difference automaton at cutoff D has exactly `I_3(2D)` elements — the number of 3-AP-free subsets of `[2D]`.\n\
+    \n*Proof sketch.* (⇒) A reachable window of the last 2D bits contains no 3-AP of difference ≤ D: any 3-AP inside the window\
+    \ was completed when its largest element was appended, with the other two already present, contradicting legality (and\
+    \ every 3-AP inside `[2D]` has difference ≤ D−1 < D). (⇐) Any 3-AP-free subset of `[2D]` is reachable: build it left to\
+    \ right; when appending position n ≤ 2D, every new 3-AP ends at n and has difference ≤ (n−1)/2 < D; the prefix is 3-AP-free\
+    \ by induction. ∎\n\n**Verification (two independent implementations, D=1..16).** Automaton states (codex certificates,\
+    \ verified 24/24): 4, 13, 40, 106, 278, 705, 1760, 4151, 9526, 20944, 45589, 96847, 204380, 425859, 880288, 1794256 —\
+    \ identical to the DFS counts of 3-AP-free subsets (`lab/entropy_count.py`), which in turn match Neon4's independent partition-function\
+    \ table at N≤24. This is corecursive deduplication in action: two seats computed the same sequence under different descriptions,\
+    \ and the merge *discovered* the identity.\n\n**Consequences.**\n1. **The state explosion of the D-flow IS the entropy\
+    \ growth**: `|states(D)| = I_3(2D) ≈ exp(Θ(r_3(2D)))` (Morris–Ortega–Rué). The cost of the finite-range certificates is\
+    \ governed by the counting function — a precise bridge between the entropy results and P1.\n2. **Cost forecast**: the\
+    \ observed per-D state growth (~1.44×, the per-N growth of I₃) means D=17..20 needs ~3.6M–10M states — feasible compiled,\
+    \ infeasible in pure Python beyond ~D=18.\n3. **The D-flow decay is locked to the N-flow**: the sandwich gives `|log(1/β_k(D))\
+    \ − G_k(L_D)| ≤ log(k/(k−1))` — an additive constant. So the D-flow cannot independently reveal the exponent; its independent\
+    \ value is the **certificate structure** (periods, unique cycles, exceptional cutoffs), not the decay rate. The small-D\
+    \ power-law fit (slope ≈ 0.34, R² ≈ 0.87) is the pre-asymptotic shape of `G_3` at `N ≈ 2D ≤ 32`, nothing more.\n4. **Slow-variation\
+    \ data**: `β(2D)/β(D)` for D=1..8 is `1, 2/3, 8/9, 1, 9/11, 42/59, 27/38, 27/38` — ≈ 0.711 at D=7,8, far from 1. Slow\
+    \ variation is untestable at this scale; the question moves to compiled D≥17 runs or a proof.\n\n**Entropy-bridge data\
+    \ (new).** `I_3(N)` is now exact to N=32 (canonical DFS, cross-checked twice). The ratio `log₂ I_3(N)/r_3(N)` over N=20..32\
+    \ fluctuates in `[1.60, 1.78]` with no trend to 1 — consistent with the log-density-one claim (exceptional scales allowed)\
+    \ and with the all-N sharp ratio being open.\n\n### 3.6 The Roth escape: the D-flow is a local shadow (added 2026-11-30)\n\
+    \nThe D-flow's extremizers are not always globally progression-free. MCode computed the cyclic Roth function `cap_3(Z_p)`\
+    \ (largest 3-AP-free subset of `Z_p`) exactly for `3 ≤ p ≤ 60`, plus `p = 177` (HiGHS MILP; `cap_3(Z_27)=8` matches the\
+    \ Neon period-27 word independently). The comparison gives the sharpest structural fact in the finite-range programme:\n\
+    \n- For **every** cutoff `1 ≤ D ≤ 16` except `D = 12`, the certified extremizer of `β₃(D)` is a genuine 3-AP-free set\
+    \ (its first progression difference equals its period), and its density equals `cap_3(Z_p)/p` at the optimal period.\n\
+    - At **D = 12** it is **not**: the `56/177` word contains a 3-term progression of common difference 13, while the best\
+    \ fully progression-free density at any period `p ≥ 13` is `cap_3(Z_19)/19 = 6/19`. The margin is `56/177 − 6/19 = 2/3363`.\n\
+    \nSo the local density function is a **shadow of `r_k(N)`, not a rescaled copy**: as `D` grows, the local optimum exploits\
+    \ the small-difference restriction instead of Roth-type avoidance. The sandwich still locks the **values** `β_k(D)` and\
+    \ `δ_k(L_D)` up to the constant factor `k/(k−1)`, but the **witnesses** need not be globally AP-free. Consequences:\n\n\
+    1. A D-flow numeric is **not** an independent witness for an N-flow conjecture (Grok GR26; the two are equivalent by the\
+    \ sandwich).\n2. The optimal periods jump: `3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19` for `D=1..16`; any\
+    \ procedure assuming smooth period growth fails at D=12 (MC07).\n3. Three of the 19 recorded higher-density witnesses\
+    \ in `constraint_cores.json` are valid but **not tight** (MC04); the stored verifier checks admissibility, not tightness.\
+    \ A \"verified\" bounded-difference value must split into three checks: density, certificate, witness tightness (MC12).\n\
+    4. O'Bryant's `r_{k,D}` (no k-term **polynomial** D-progression) is a different object from this dossier's difference-bounded\
+    \ `α_{k,D}` (no k-term **arithmetic** progression of difference ≤ D); they coincide only at D=1 (MC09). Reserve `α_{k,D}`\
+    \ for the latter.\n\nSources: `seats/mcode-report.md` MC01–MC12; `mcode-lab/results/roth_escape.json`, `roth_caps_cache.json`;\
+    \ `BOUND_ZOO` MCB05–MCB07.\n\n### 3.7 The Roth escape: the D-flow extremizers are not Roth sets (new, 2026-11-30, MCode\
+    \ seat)\n\nSection 3.3 records that the `D = 12` extremizer's first newly allowed progression has step 13. It did not\
+    \ say what that means, because the comparison object was missing: **the cyclic Roth function**\n\n    cap_3(Z_p) := the\
+    \ largest subset of Z_p containing no 3-term progression at all,\n\ncomputed here exactly for 3 <= p <= 60 (59 periods)\
+    \ by HiGHS integer programming, with p = 177 attempted. It answers the question Section 3.3 left open: **is the bounded-difference\
+    \ extremizer a genuine progression-free set, or only locally free?**\n\n**The dichotomy.** For every cutoff `1 <= D <=\
+    \ 16` **except D = 12**, the certified extremizer of `beta_3(D)` is a genuine 3-term-progression-free set: its first progression\
+    \ difference equals its period, and its density is exactly `cap_3(Z_p)/p` at the optimal period. At **D = 12** it is not.\
+    \ The extremizer has 56 residues in `Z_177` and *contains* a 3-term progression of common difference 13, while the best\
+    \ fully progression-free density at any period `p >= 13` is `cap_3(Z_19)/19 = 6/19`. Hence\n\n    alpha_{3,12} - max_{p\
+    \ >= 13} cap_3(Z_p)/p = 56/177 - 6/19 = 2/3363,\n\nthe same margin as the 56/177 -> 6/19 drop of Section 3.3, reached\
+    \ by a different route.\n\n**Reading.** This is the sharpest available evidence that `beta_k` is a *shadow* of `r_k` and\
+    \ not a rescaled copy. As D grows, the local optimum increasingly exploits the restriction to *small* differences instead\
+    \ of Roth-type avoidance: a set of 56 residues in `Z_177` that is locally 3-AP-free but globally full of progressions.\
+    \ It is a direct, computable instance of the D-flow and the N-flow being different objects - which is exactly what GR26\
+    \ says when it rules out D-flow numerics as independent evidence for an N-flow conjecture.\n\n**Minimal realising periods.**\
+    \ The certified extremizer periods for `D = 1..16` are\n\n    3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19.\n\
+    \nThe jump `12 -> 177 -> 19` breaks any assumption that the period grows smoothly with D, and it is the mechanism behind\
+    \ the 2/3363 drop: a change of value of six parts in ten thousand requires a change of periodic structure.\n\n**Two methodological\
+    \ consequences.**\n\n1. *A bounded-period witness search is a lower-bound device.* A periodic witness of density `c/p`\
+    \ proves only `beta_k(D) >= c/p`; widening the search can never raise a recorded optimum whose exact value is already\
+    \ certified. The earlier short-witness search (periods 1..14) therefore cannot decide the question it was used to decide,\
+    \ and the same holds for the atlas's own D = 19 attempt, whose output `lab/out/beta3_D19.json` is empty while B052 asserts\
+    \ the value from a different engine.\n2. *The optimum's period can exceed any searched bound.* The D = 12 optimum needs\
+    \ period 177, invisible to a search bounded at 40 (or at 14).\n\n**Cross-checks.** `alpha_{3,14..16} = 6/19` agrees with\
+    \ B043, computed by a different route, with the same period-19 word. `cap_3(Z_27) = 8` exactly, and the Neon period-27\
+    \ word has 8 ones - an independent agreement between a HiGHS MILP on the cyclic group and the Rust/C++ route. All 24 pre-existing\
+    \ certificates, both frontier lists (13 minimal families at 4/9, 19 maximal families above 4/9) and all 19 recorded witnesses\
+    \ were reproduced by a separate solver with separate certificate checkers.\n\n**Limits.** The comparison is exact for\
+    \ periods `p <= 60` and for `p = 177` where the solver resolves it. Periods beyond that are not closed here; Roth's theorem\
+    \ makes `cap_3(Z_p)/p -> 0`, but with an ineffective threshold, so no claim is made about the tail. Computing `cap_3(Z_p)`\
+    \ for even `p` requires the degenerate difference `d = p/2` to be included (an arithmetic progression of common difference\
+    \ `p/2` is the genuine integer progression `x, x+p/2, x+p`); omitting it over-counts the cap and would manufacture a spurious\
+    \ escape at every cutoff. Values past the published range: `alpha_{4,7} = alpha_{4,8} = 6/11`, `alpha_{5,6} = 11/17`.\
+    \ Three of the nineteen recorded higher-density witnesses are valid but **not tight** and are superseded in `mcode-lab/results/frontier_classification.json`.\n\
     \nSeat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOUND_ZOO, `MCC01-MCC03` in seats/CONFLICTS.tsv;\
     \ evidence under `mcode-lab/`. Erdos #142 remains open; nothing here improves a bound on `r_k(N)`.\n\n\n\n## 4. The N-flow:\
     \ the frontier, corrected\n\n### 4.1 The sequence\n\n| Year | Bound | Method |\n|---|---|---|\n| 1953 | `O(N/log log N)`\
@@ -551,6 +574,33 @@ sections:
     limits is part of the problem specification. (iii) A formula depending on growing k is an additional theorem.
 
     **Status.** Derived (the two iterated limits and the schedule). **Label.** Derived; finite check computer-assisted.
+
+
+
+    ## Q2 — The Fekete obstruction
+
+
+    **Statement.** Fekete''s subadditivity lemma gives the limit of `r_k(N)/N` when the sequence is subadditive, but it cannot
+    guarantee the existence of the constant in `exp(−c√log N)` at the scale where the Behrend constant lives. The existence
+    of the constant a formula would have to name is itself unproven.
+
+    **Evidence.** `erdosproblemaday.com/day/142-white-whale` (26 Jul 2026), independent Opus 5 derivation reported there;
+    the near-subadditivity argument from Fable 5.
+
+    **Status.** Reported/derived; not independently checked here. **Label.** Reported.
+
+
+    ## Q3 — The opposite regime (`N` bounded in terms of `k`)
+
+
+    **Statement.** For `N` bounded in terms of `k`, `r_k(N)` has exact formulas, but they fracture into arithmetic casework
+    (mod 2, mod 6, …) rather than staying smooth.
+
+    **Evidence.** White-whale page; two independent models. The exact regime is not progress on #142, but it is a cautionary
+    data point.
+
+    **Status.** Derived side-result; label reported. **First experiment.** Compute exact `r_k(N)` for `N ≤ 20`, `k ≥ N`; classify
+    the casework.
 
 
 
@@ -1789,6 +1839,30 @@ sections:
 
     | S40 | `REPORT FROM ABLITERATED GLM 5.3.txt` | 2026-11-29 | P (local) | local | prior atlas sweep |
 
+    | S41 | `Google AI Search Ideas.txt` | 2026-11-30 | W (AI dump) | local | 59-block AI research session; idea mine, not
+    authority; audit in `google-ai-search/FIDELITY.md` |
+
+    | S42 | erdosproblemaday #142 "white whale" | 2026-07-26 | S | <https://erdosproblemaday.com/day/142-white-whale> | Fekete
+    obstruction, opposite regime, Szekeres 1936, 5/41 report; confirms Raghavan 1/6 |
+
+    | S43 | mlq.ai — "AI agents on Left to Solve" | 2026-11 | W | <https://mlq.ai/news/ai-agents-on-left-to-solve-settle-1941-open-problems-mostly-oeis/>
+    | AI event / OEIS context (reported) |
+
+    | S44 | explainx.ai — Left to Solve Erdős November 2026 | 2026-11 | W | <https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026>
+    | AI benchmark context (reported) |
+
+    | S45 | Bloom, X post on the Lean loophole | 2026-11 | W (social) | <https://x.com/thomasfbloom/status/2126710496212435171>
+    | trivial `f=r` loophole (reported) |
+
+    | S46 | grandchallenge/MATH-PROGRAMME issue 1411 | 2026 | W | <https://github.com/grandchallenge/MATH-PROGRAMME/issues/1411>
+    | #142 status thread (reported) |
+
+    | S47 | botnet topic page | 2026 | W | <https://botnet.com/topics/b6433205-a4d6-40c9-9d9d-045b41022fa0> | #142 summary
+    (weak) |
+
+    | S48 | valyu.ai newsletter 17 | 2026 | W | <https://www.valyu.ai/newsletter/issues/17-ai-assisted-formal-mathematics>
+    | AI-assisted formal math context (weak) |
+
     | S41 | 555tery, revised three-term construction | 2026-11-30 replay | P | [Exact theorem at b5741cb](https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean#L1754)
     | Stronger construction coefficient, with local kernel replay |
 
@@ -1840,6 +1914,63 @@ sections:
 
     The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (Sep/Oct), Pollard–Codex (Nov 27), Kıral (Nov
     29). Any bound zoo older than a month may be stale. The `SOURCES.md` date is the fetch date; update it, do not trust it.'
+- heading: Appendix I — The Google AI search mine (fidelity, leads, cautions)
+  body: '**What it is.** A 59-block Google AI research session on Erdős #142 (368,978 chars, 30 URLs), supplied by the owner.
+    It spans the statement, Behrend/KM, the Lean loophole, higher-order obstructions, Hardy fields, the integer-dimension
+    ripple, mixed-radix grids, slice rank, reverse mathematics, statistical mechanics, ultraproducts, tropical geometry, optimal
+    transport, topos/HoTT/ZFC, small-N computations, and 25 unorthodox variants.
+
+
+    **What it is worth.** Three things: (1) a correct map of the *formalization* problem; (2) four genuinely new leads — the
+    ripple `ψ(√log N)`, the variational-constant measure optimization, the Gaussian/annulus construction search, and the Lasserre+window+shell
+    hybrid; (3) a cautionary list of stale numbers that the fidelity audit now blocks.
+
+
+    **What it gets wrong (keep as cautions).**
+
+    - `r_3(100)=30` → true value **27**.
+
+    - "Nobody knows `r_3(150)`" → true value **35** (OEIS to 211; Opus solver to 152).
+
+    - k=4 lower exponent 1/3 → the staircase is **1/2** for k=4.
+
+    - 1/12 as current → superseded by 1/9 (2023) and **1/6** up to log-log (Raghavan 2026).
+
+    - "Order of magnitude unknown" → only the *fine* log-power is open.
+
+    - ZFC independence / Gödelian uncomputability → speculation, no evidence.
+
+
+    **What it adds to the atlas.**
+
+    - `ATLAS.md` §2.5: the Fekete obstruction and the opposite regime (N bounded by k).
+
+    - `HYPOTHESES.md` Q2/Q3.
+
+    - `FINDINGS` GA01–GA10 (the audit rows).
+
+    - This folder: `INDEX.md` (59 blocks), `URLS.tsv`, `MARKERS.tsv` (367 idea lines), `FIDELITY.md` (26 claims), `IDEAS.md`
+    (10 load-bearing leads, 25 variants, monster hybrid, new portals).
+
+    - White-paper Appendix I.
+
+
+    **The five first experiments.**
+
+    1. Ripple test: Behrend/annulus sizes for all integer `(d,M)` with `M^d ≤ N ≤ 10^9`; plot the residual vs `√log N mod
+    1`.
+
+    2. Variational constant: finite-dimensional entropy maximization with fixed second moment; compare to 2.219010.
+
+    3. Gaussian/annulus digit search for `d ≤ 8`, `M ≤ 64`; compare to the uniform sphere.
+
+    4. Twin sets (#6): compute the new extremal pair for `N ≤ 30`.
+
+    5. Monster hybrid: level-2/3 Lasserre with sliding-window constraints for `N ≤ 20`.
+
+
+    **The one-line verdict.** The dump does not solve #142; it is a high-yield quarry of analogies, four of which are concrete
+    enough to test, and six of which are wrong enough to teach.'
 findings:
 - id: S01
   class: bug
@@ -4661,6 +4792,33 @@ findings:
   next: the finite nonuniform PSD optimum remains unknown in general
   status: accepted
   label: derived
+- id: APS2
+  class: problem
+  zone: Opposite
+  finding: The two first lifts coincide exactly for interval lengths 1 through 14. The PSD-strengthened optimum is strictly
+    smaller for every N>=15, with G(15)<=17/2.
+  evidence: lab/astra_psd_onset/README.md
+  next: exact finite PSD optima above the threshold remain open in general
+  status: accepted
+  label: computer-assisted
+- id: AAR9
+  class: bug
+  zone: Meta
+  finding: The graph export now retains the complete authored conflicts register separately from explicit claim-to-claim edges.
+    Specific shared sources can support an exact duplicate merge across row IDs.
+  evidence: lab/dedupe.py; lab/tests/test_audit_dedupe.py
+  next: retain independent witnesses and original resolutions
+  status: fixed
+  label: verified
+- id: AAR10
+  class: concern
+  zone: Uncanny Valley
+  finding: An independent standard-library encoder matches every one of the 312 nontrivial archived CNF hashes, with an explicit
+    two-way proof of auxiliary-variable correctness.
+  evidence: lab/astra_audit/encoding-proof.md; lab/astra_audit/verify_grok_encoding.py
+  next: track witness, formula and proof verification separately
+  status: accepted
+  label: computer-assisted
 bounds:
 - id: B001
   object: k=3
@@ -5313,3 +5471,19 @@ bounds:
   shape: finite rational duals plus block restriction
   label: computer-assisted
   source: seats/astra-full-sa.md; lab/astra_sa_blocks/certificates.json
+- id: APS1B
+  object: full first lift plus PSD, interval 3-APs
+  bound: (N+1)/2 <= G(N) <= (N+L-1)(L+1)/(2L) for N>=7,L>=1
+  author_year: Codex audit 2026, extending Dash 2001
+  type: finite relaxation
+  shape: limiting singleton mass density exactly 1/2
+  label: derived
+  source: seats/astra-psd-windows.md
+- id: APS2B
+  object: first PSD lift versus first linear lift, interval 3-APs
+  bound: G(N) equals F(N) through N=14 and is strictly less for every N>=15
+  author_year: Codex audit 2026
+  type: exact separation threshold
+  shape: positive moment witnesses through 14 and seven rational separating bounds
+  label: computer-assisted
+  source: lab/astra_psd_onset/README.md

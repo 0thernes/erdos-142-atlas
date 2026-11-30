@@ -13,6 +13,8 @@ The upper bound holds for every $N\ge1$. It gives $\lim_{N\to\infty}G(N)/N=1/2$.
 
 ## Model and previous work
 
+A subsequent finite-certificate argument determines the first strict separation. The two optima agree for 1≤N≤14 and differ for every N≥15. The window argument below independently gives a simpler sufficient threshold of 196 and an asymptotic estimate on G(N). [Proof of the sharp threshold](../lab/astra_psd_onset/README.md)
+
 Take $I=\{0,\ldots,N-1\}$ and edges $E=\{a,a+d,a+2d\}\subseteq I$ for integers $d>0$. Write $x_i$ for singleton moments, $Y_{ij}=Y_{ji}$ for pair moments, and $Y_{ii}=x_i$. The objective is $S=\sum_i x_i$. Require $0\le x_i\le1$ and $\max(0,x_i+x_j-1)\le Y_{ij}\le\min(x_i,x_j)$ for $i\ne j$. For every edge impose $g_E=2-\sum_{i\in E}x_i\ge0$. For every $j\in I$, including $j\notin E$, impose its two lifted rows
 $$
 0\ \le\ 2x_j-\sum_{i\in E}Y_{ji}\ \le\ g_E.
@@ -59,7 +61,7 @@ $$
 $$
 For $S>0$, divide by $L^2S/(N+L-1)$ to obtain (1). The case $S=0$ satisfies it directly. Allowing windows to cross both boundaries is what makes all pair multiplicities exact, even for $L>N$.
 
-The upper bound equals $N/2+\tfrac12(L+(N-1)/L)$. For $N\ge2$, choose $L=\lceil\sqrt{N-1}\rceil$ to obtain $G(N)\le N/2+\sqrt{N-1}+1/2$. Dividing the two sides of (1) by $N$ proves the stated limit. For explicit finite separation, $L=14$ gives $G(N)\le15(N+13)/28<4N/7$ whenever $N\ge196$. This threshold suffices for a strict gap. The first size of strict separation, the exact finite $G(N)$ in general, and the optimal order of $G(N)-N/2$ remain open in this note.
+The upper bound equals $N/2+\tfrac12(L+(N-1)/L)$. For $N\ge2$, choose $L=\lceil\sqrt{N-1}\rceil$ to obtain $G(N)\le N/2+\sqrt{N-1}+1/2$. Dividing the two sides of (1) by $N$ proves the stated limit. For explicit finite separation, $L=14$ gives $G(N)\le15(N+13)/28<4N/7$ whenever $N\ge196$. This threshold suffices for a strict gap. The linked finite certificates sharpen this threshold to 15. The exact finite $G(N)$ in general and the optimal order of $G(N)-N/2$ remain open.
 
 ## Checks and register scope
 

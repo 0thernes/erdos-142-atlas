@@ -19,6 +19,7 @@ Writes `lab/out/dedupe.json` and `lab/out/coverage.csv`.
 from __future__ import annotations
 
 import csv
+from collections import Counter
 import hashlib
 import json
 import re
@@ -112,6 +113,29 @@ def normalize_text(text: str) -> str:
     return s
 
 
+# Match a named artifact or publication identifier, not an evidence category such as "lab".
+SOURCE_REFERENCE = re.compile(
+    r"https?://[^\s/]+/\S+|\b10\.\d{4,9}/\S+|\b\d{4}\.\d{4,5}(?:v\d+)?\b"
+    r"|\bA\d{6}\b|\b(?:src|test|lean):(?!(?i:general|unknown|unspecified|none|tbd|todo|n/a)\b)[\w./#-]+"
+    r"|[\w.-]+(?:/[\w.-]+)*\.(?:lean|md|py|rs|cpp|pdf|jsonl?|tsv|csv|tex|html)\b"
+)
+
+
+def registry_witness(evidence: Sequence[str], row_identity: str) -> str:
+    """Require the same complete, specific citation set before sharing witness identity."""
+    sources = set()
+    for value in evidence:
+        source = value.strip()
+        code_span = re.fullmatch(r"`([^`]+)`", source)
+        if code_span:
+            source = code_span.group(1)
+        if source:
+            sources.add(source)
+    if sources and all(SOURCE_REFERENCE.search(source) for source in sources):
+        return "sources:" + json.dumps(sorted(sources), ensure_ascii=False, separators=(",", ":"))
+    return row_identity
+
+
 def infer_stratum(c: Claim) -> str:
     if c.stratum in STRATUM_RANK:
         return c.stratum
@@ -133,6 +157,8 @@ def normalize_claim(c: Claim) -> Claim:
     out.comparison_target = normalize_text(out.comparison_target)
     out.bound_direction = normalize_text(out.bound_direction)
     out.evidence = sorted({e.strip() for e in out.evidence if e and e.strip()})
+    if out.witness_dep in {"", "general", "unspecified"}:
+        out.witness_dep = registry_witness(out.evidence, "row:" + out.id)
     out.supports = sorted({x.strip() for x in out.supports if x and x.strip()})
     out.contradicts = sorted({x.strip() for x in out.contradicts if x and x.strip()})
     out.subsumes = sorted({x.strip() for x in out.subsumes if x and x.strip()})
@@ -594,6 +620,19 @@ def check_idempotence(claims: Sequence[Claim]) -> Tuple[bool, dict, dict]:
 # ---------------------------------------------------------------------------
 # Pass 1: Ingest Live Repository Artifacts
 # ---------------------------------------------------------------------------
+def read_conflict_register(path: Path) -> dict:
+    """Retain the authored register independently of ID-to-ID graph edges."""
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream, delimiter="\t")
+        columns = reader.fieldnames or []
+        if not {"id", "status"} <= set(columns) or len(set(columns)) != len(columns):
+            raise ValueError(f"invalid conflict-register header in {path}")
+        rows = list(reader)
+    if any(None in row or None in row.values() for row in rows):
+        raise ValueError(f"wrong number of conflict-register fields in {path}")
+    return {"columns": columns, "rows": rows, "status_counts": dict(Counter(row["status"] for row in rows))}
+
+
 def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
     claims: List[Claim] = []
     bound_zoo_violations: List[dict] = []
@@ -620,7 +659,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
                     proof_status=(row.get("label") or "").strip(),
                     evidence=ev,
                     status=(row.get("status") or "open").strip(),
-                    witness_dep=f"FINDINGS:{cid}",
+                    witness_dep=registry_witness(ev, f"FINDINGS:{cid}"),
                 ))
 
     # 2. seats/opus-report.md (Fable/Opus markdown table)
@@ -633,6 +672,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
             if len(parts) < 6:
                 continue
             cid, cls, finding, ev_s, _nxt, lbl = parts[:6]
+            evidence = [e.strip() for e in ev_s.split(";") if e.strip() not in {"", "—"}]
             claims.append(Claim(
                 id=cid,
                 seat="Fable/Opus",
@@ -640,9 +680,9 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
                 cls=cls,
                 statement=finding,
                 proof_status=lbl,
-                evidence=[ev_s] if ev_s and ev_s != "—" else [],
+                evidence=evidence,
                 status="open",
-                witness_dep=f"OPUS:{cid}",
+                witness_dep=registry_witness(evidence, f"OPUS:{cid}"),
             ))
 
     # 3. BOUND_ZOO.csv schema + math audit
@@ -795,6 +835,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     claims, bz_violations = ingest_repo_claims()
+    conflict_register = read_conflict_register(ROOT / "seats" / "CONFLICTS.tsv")
     idempotent, first, _second = check_idempotence(claims)
     assert idempotent, "Corecursive dedupe FAILED idempotence check dedupe(dedupe(C)) == dedupe(C)!"
 
@@ -819,12 +860,13 @@ def main() -> None:
             "date": "2026-11-30",
             "idempotent": idempotent,
         },
-        "counts": first["counts"],
+        "counts": {**first["counts"], "conflict_register_rows": len(conflict_register["rows"])},
         "fixed_point_summary": {
             "iterations": first["fixed_point"]["iterations"],
             "lattice_counts": first["fixed_point"]["lattice_counts"],
         },
         "conflicts": first["conflicts"],
+        "conflict_register": conflict_register,
         "cycles": first["cycles"],
         "stratification": first["stratification"],
         "schema_violations_claims": first["schema_violations"],
@@ -870,7 +912,7 @@ def main() -> None:
 
     print(f"Wrote {dedupe_json} (idempotent={idempotent})")
     print(f"Wrote {cov_csv} ({len(first['coverage_matrix'])} zones x {len(first['coverage_seats'])} seats)")
-    print(f"Counts: {first['counts']}")
+    print(f"Counts: {output['counts']}")
     print(f"Fixed point: {first['fixed_point']['lattice_counts']} in {first['fixed_point']['iterations']} iter(s)")
     print(f"Schema violations: {len(first['schema_violations'])} in claims, {len(bz_violations)} in BOUND_ZOO.csv")
     print(f"54/202 demo: naive={demo_54_202['naive_value_merge_minimal_count']} vs 6-key={demo_54_202['corecursive_6key_minimal_count']} min-suff + {demo_54_202['corecursive_6key_maximal_count']} max-insuff")

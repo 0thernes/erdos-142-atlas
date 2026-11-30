@@ -4,6 +4,9 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Established the exact first interval where the semidefinite and linear lifts differ. They agree through 14 and differ at every size from 15 onward. At 15, exact lifted rows give the semidefinite upper bound 17/2.
+- Reconstructed all 312 archived nontrivial SAT input hashes from the interval and a prefix-count proof. Added source-sensitive duplicate merging and lossless export of the authored conflict register.
+
 - Adding a positive semidefinite moment constraint to the first lift gives limiting optimum density exactly 1/2. The window proof gives a finite upper bound and credits Dash's earlier construction.
 
 - Determined the full first-round Sherali–Adams optimum for the interval triple-AP hypergraph at every length. The value is 4N/7 for N≥11, with an exact exception at N=10. Fifteen finite primal/dual certificates use rational arithmetic. The notes credit earlier numerical results, the uniform moment witness and the source of the relaxation.

@@ -29,7 +29,11 @@ The paper organises three different parameters: `N` (density increment), `D` (bo
 
 For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum `4N/7` for every `N &gt;= 11`. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum `W(N)` and limiting density `lim W(N)/N = 1/2`. Dash gave the feasible value `N/2` in 2001. The present window argument proves `W(N) &lt;= (N+L-1)(L+1)/(2L)` for all positive integers `N,L`. Taking `L` near the square root of `N` yields `W(N) &lt;= N/2 + O(sqrt(N))`. A separate constant-moment construction gives `W(N) &gt;= (N+1)/2` for `N &gt;= 7`. The exact finite optimum over nonuniform moments remains open in general. [Exact linear-lift certificates](../lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87) · [Window proof and finite witness](../seats/astra-psd-windows.md)
 
-The paper also records: the local-maximum game (committing to a locally optimal half can permanently exclude the global optimum; 9 of 50 cases), the entropy bridge (`log_2 I_k(N) = Theta(r_k(N))`; a Pollard–Codex manuscript claims sharpness on a set of logarithmic density one), the saturation dual, the naive-LP no-go, the elementary-properties countermodel, the vacuous-formal-statement theorem, and a kernel-checked `3 &lt;= k`-aware patch (`lean/Erdos142Patched.lean`) with an axiom audit. The appendices and companion register files preserve bounds, findings, research lenses, portals, and programs. Nothing here is a solution; the atlas is the map of the answer's absence.
+The two first lifts have equal optima at exactly the interval lengths 1 through 14. At 15 sites a rational certificate gives a semidefinite optimum at most 17/2, while the linear optimum is 60/7. Seven consecutive upper certificates propagate strict separation to every larger interval. [Finite separation certificates](../lab/astra_psd_onset/README.md)
+
+The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. [Encoding proof and checker](../lab/astra_audit/encoding-proof.md)
+
+The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines `log_2 I_k(N) = Theta(r_k(N))` and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The axiom audit covers the kernel-checked patch in `lean/Erdos142Patched.lean` with the hypothesis `3 &lt;= k`. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open.
 
 
 ## Contents
@@ -77,6 +81,8 @@ Burer and Vandenbussche studied the same first lift in 2006. Their Table 2 repor
 On the interval hypergraph whose edges are nonconstant three-term progressions, the full first-round Sherali–Adams upper relaxation has optimum exactly `4N/7` for every `N≥11`. The first ten lengths include exceptions, and at `N=10` the exact optimum is `166/29`. Neon supplied the uniform feasible moments and finite numerical observations. Exact rational primal and dual certificates plus partition into blocks establish the eventual equality. Thus this relaxation has a positive limiting density even though the integer optimum has density tending to zero. [Proof and sources](../seats/astra-full-sa.md) · [Independent exact checker](../lab/astra_sa_blocks/check.py)
 
 When the same first lift also requires a positive semidefinite moment matrix, its limiting optimum density is exactly one half. A sum over overlapping windows gives the upper bound, and Dash furnished the half-density construction in 2001. [Window proof and boundary cases](../seats/astra-psd-windows.md)
+
+The first strict separation occurs at 15 sites and persists at every larger size. At 15 the semidefinite optimum is at most 17/2 and the linear optimum is 60/7. Positive semidefinite witnesses establish equality at every smaller positive length. [Exact separation proof and certificates](../lab/astra_psd_onset/README.md)
 
 ### 1.1 Four targets, not one
 
@@ -164,6 +170,17 @@ Astra's ADL1 proves the two iterated limits; ADL2 gives the finite digit-deletio
 3. A formula that depends on growing `k` is an **additional theorem**, not a corollary of #142.
 
 Source: `seats/astra-diagonal-limits.md` (ADL1–ADL3; finite check `lab/astra_audit/check_diagonal.py`).
+
+### 2.5 The Fekete obstruction, the opposite regime, and the historical warning (added 2026-11-30)
+
+The white-whale page (`erdosproblemaday.com/day/142-white-whale`, 26 Jul 2026) reports four items worth keeping:
+
+- **Fekete obstruction (reported/derived).** The standard tool for guaranteeing a limit constant — Fekete's subadditivity lemma — is *provably useless at the `√log N` scale* at which the Behrend constant lives. Subadditivity gives the limit of `r_k(N)/N`, not the constant in `exp(−c√log N)`; the existence of the constant a formula would have to name is itself unproven. This is a statement about the tool, not about `r_k`; it sharpens T5/Q1. See `HYPOTHESES.md` Q2.
+- **Opposite regime (reported/derived).** If `N` is bounded in terms of `k`, `r_k(N)` is exactly computable, but the formula fractures into arithmetic casework (mod 2, mod 6, …) rather than staying smooth. Both independent models on that page found this. It is not progress on #142, but the one regime with an exact answer is arithmetically messy — a cautionary data point. See Q3.
+- **Szekeres 1936 (reported).** A conjectured formula for this problem was disproven six years later; nobody has proposed a candidate formula in print since. This is the historical warning behind T5.
+- **5/41 (reported).** Bloom–Sisask are said to have announced a 5/41 exponent before the 1/9 paper (between 1/9 and 1/6). Needs a primary source; do not cite as a bound.
+
+The Google AI dump (`Google AI Search Ideas.txt`, 59 blocks) supplies the wide analogy set; its fidelity audit is in `google-ai-search/FIDELITY.md`. Four leads are carried forward: the integer-dimension ripple `ψ(√log N)`, the variational-constant measure optimization, the Gaussian/annulus construction search, and the Lasserre + window + shell hybrid (`google-ai-search/IDEAS.md`).
 
 
 ## 3. The D-flow in detail
@@ -612,6 +629,19 @@ The coverage matrix (zones × sources) is the self-portrait. The empty cells are
 **Evidence.** ADL1–ADL3 in `seats/astra-diagonal-limits.md`; finite check `lab/astra_audit/check_diagonal.py`; Brown–Freedman 1989 for the growing-length comparison (no priority claimed). The digit-deletion bound `r_k(N) ≥ ceil(N(1−1/p)^m)` is elementary and finite.
 **Consequences.** (i) "The three flows commute" is a fixed-k statement, not a bare density statement. (ii) The order of limits is part of the problem specification. (iii) A formula depending on growing k is an additional theorem.
 **Status.** Derived (the two iterated limits and the schedule). **Label.** Derived; finite check computer-assisted.
+
+
+## Q2 — The Fekete obstruction
+
+**Statement.** Fekete's subadditivity lemma gives the limit of `r_k(N)/N` when the sequence is subadditive, but it cannot guarantee the existence of the constant in `exp(−c√log N)` at the scale where the Behrend constant lives. The existence of the constant a formula would have to name is itself unproven.
+**Evidence.** `erdosproblemaday.com/day/142-white-whale` (26 Jul 2026), independent Opus 5 derivation reported there; the near-subadditivity argument from Fable 5.
+**Status.** Reported/derived; not independently checked here. **Label.** Reported.
+
+## Q3 — The opposite regime (`N` bounded in terms of `k`)
+
+**Statement.** For `N` bounded in terms of `k`, `r_k(N)` has exact formulas, but they fracture into arithmetic casework (mod 2, mod 6, …) rather than staying smooth.
+**Evidence.** White-whale page; two independent models. The exact regime is not progress on #142, but it is a cautionary data point.
+**Status.** Derived side-result; label reported. **First experiment.** Compute exact `r_k(N)` for `N ≤ 20`, `k ≥ N`; classify the casework.
 
 
 ## O-C1 — The Digital Exponent Conjecture (our synthesis)
@@ -1488,6 +1518,14 @@ Those eight cells are the next eight programs. The atlas is complete when they a
 | S38 | `opus-dossier/lean/Opus142Vacuity.lean` | 2026-11-29 | P (local) | local | vacuity proof; `3≤k` |
 | S39 | `opus-dossier/lab/lab_results.json` | 2026-11-29 | P (local) | local | E1–E10 computations |
 | S40 | `REPORT FROM ABLITERATED GLM 5.3.txt` | 2026-11-29 | P (local) | local | prior atlas sweep |
+| S41 | `Google AI Search Ideas.txt` | 2026-11-30 | W (AI dump) | local | 59-block AI research session; idea mine, not authority; audit in `google-ai-search/FIDELITY.md` |
+| S42 | erdosproblemaday #142 "white whale" | 2026-07-26 | S | &lt;https://erdosproblemaday.com/day/142-white-whale&gt; | Fekete obstruction, opposite regime, Szekeres 1936, 5/41 report; confirms Raghavan 1/6 |
+| S43 | mlq.ai — "AI agents on Left to Solve" | 2026-11 | W | &lt;https://mlq.ai/news/ai-agents-on-left-to-solve-settle-1941-open-problems-mostly-oeis/&gt; | AI event / OEIS context (reported) |
+| S44 | explainx.ai — Left to Solve Erdős November 2026 | 2026-11 | W | &lt;https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026&gt; | AI benchmark context (reported) |
+| S45 | Bloom, X post on the Lean loophole | 2026-11 | W (social) | &lt;https://x.com/thomasfbloom/status/2126710496212435171&gt; | trivial `f=r` loophole (reported) |
+| S46 | grandchallenge/MATH-PROGRAMME issue 1411 | 2026 | W | &lt;https://github.com/grandchallenge/MATH-PROGRAMME/issues/1411&gt; | #142 status thread (reported) |
+| S47 | botnet topic page | 2026 | W | &lt;https://botnet.com/topics/b6433205-a4d6-40c9-9d9d-045b41022fa0&gt; | #142 summary (weak) |
+| S48 | valyu.ai newsletter 17 | 2026 | W | &lt;https://www.valyu.ai/newsletter/issues/17-ai-assisted-formal-mathematics&gt; | AI-assisted formal math context (weak) |
 | S41 | 555tery, revised three-term construction | 2026-11-30 replay | P | [Exact theorem at b5741cb](https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean#L1754) | Stronger construction coefficient, with local kernel replay |
 | S42 | Bienia, Goddyn, Gvozdjak, Sebő and Tarsi | 2026-11-30 accessed | P | [Flows, View Obstructions, and the Lonely Runner](https://pagesperso.g-scop.grenoble-inp.fr/~seboa/sebo_files/papers/jctb98runner.pdf) | Three-speed proof used in the semicircle argument |
 | S43 | Noah Kravitz | 2026-11-30 accessed | P | [Barely lonely runners and very lonely runners](https://escholarship.org/uc/item/3wx931fh) | Corollary 5.3 identifies the tight three-speed case |
@@ -1511,6 +1549,36 @@ Those eight cells are the next eight programs. The atlas is complete when they a
 ## The 2026 velocity warning
 
 The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (Sep/Oct), Pollard–Codex (Nov 27), Kıral (Nov 29). Any bound zoo older than a month may be stale. The `SOURCES.md` date is the fetch date; update it, do not trust it.</body>
+    </section>
+    <section>
+      <heading>Appendix I — The Google AI search mine (fidelity, leads, cautions)</heading>
+      <body>**What it is.** A 59-block Google AI research session on Erdős #142 (368,978 chars, 30 URLs), supplied by the owner. It spans the statement, Behrend/KM, the Lean loophole, higher-order obstructions, Hardy fields, the integer-dimension ripple, mixed-radix grids, slice rank, reverse mathematics, statistical mechanics, ultraproducts, tropical geometry, optimal transport, topos/HoTT/ZFC, small-N computations, and 25 unorthodox variants.
+
+**What it is worth.** Three things: (1) a correct map of the *formalization* problem; (2) four genuinely new leads — the ripple `ψ(√log N)`, the variational-constant measure optimization, the Gaussian/annulus construction search, and the Lasserre+window+shell hybrid; (3) a cautionary list of stale numbers that the fidelity audit now blocks.
+
+**What it gets wrong (keep as cautions).**
+- `r_3(100)=30` → true value **27**.
+- "Nobody knows `r_3(150)`" → true value **35** (OEIS to 211; Opus solver to 152).
+- k=4 lower exponent 1/3 → the staircase is **1/2** for k=4.
+- 1/12 as current → superseded by 1/9 (2023) and **1/6** up to log-log (Raghavan 2026).
+- "Order of magnitude unknown" → only the *fine* log-power is open.
+- ZFC independence / Gödelian uncomputability → speculation, no evidence.
+
+**What it adds to the atlas.**
+- `ATLAS.md` §2.5: the Fekete obstruction and the opposite regime (N bounded by k).
+- `HYPOTHESES.md` Q2/Q3.
+- `FINDINGS` GA01–GA10 (the audit rows).
+- This folder: `INDEX.md` (59 blocks), `URLS.tsv`, `MARKERS.tsv` (367 idea lines), `FIDELITY.md` (26 claims), `IDEAS.md` (10 load-bearing leads, 25 variants, monster hybrid, new portals).
+- White-paper Appendix I.
+
+**The five first experiments.**
+1. Ripple test: Behrend/annulus sizes for all integer `(d,M)` with `M^d ≤ N ≤ 10^9`; plot the residual vs `√log N mod 1`.
+2. Variational constant: finite-dimensional entropy maximization with fixed second moment; compare to 2.219010.
+3. Gaussian/annulus digit search for `d ≤ 8`, `M ≤ 64`; compare to the uniform sphere.
+4. Twin sets (#6): compute the new extremal pair for `N ≤ 30`.
+5. Monster hybrid: level-2/3 Lasserre with sliding-window constraints for `N ≤ 20`.
+
+**The one-line verdict.** The dump does not solve #142; it is a high-yield quarry of analogies, four of which are concrete enough to test, and six of which are wrong enough to teach.</body>
     </section>
   </sections>
   <findings>
@@ -3386,6 +3454,24 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
       <zone>Opposite</zone>
       <next>the finite nonuniform PSD optimum remains unknown in general</next>
     </finding>
+    <finding id="APS2" class="problem" status="accepted" label="computer-assisted">
+      <text>The two first lifts coincide exactly for interval lengths 1 through 14. The PSD-strengthened optimum is strictly smaller for every N&gt;=15, with G(15)&lt;=17/2.</text>
+      <evidence>lab/astra_psd_onset/README.md</evidence>
+      <zone>Opposite</zone>
+      <next>exact finite PSD optima above the threshold remain open in general</next>
+    </finding>
+    <finding id="AAR9" class="bug" status="fixed" label="verified">
+      <text>The graph export now retains the complete authored conflicts register separately from explicit claim-to-claim edges. Specific shared sources can support an exact duplicate merge across row IDs.</text>
+      <evidence>lab/dedupe.py; lab/tests/test_audit_dedupe.py</evidence>
+      <zone>Meta</zone>
+      <next>retain independent witnesses and original resolutions</next>
+    </finding>
+    <finding id="AAR10" class="concern" status="accepted" label="computer-assisted">
+      <text>An independent standard-library encoder matches every one of the 312 nontrivial archived CNF hashes, with an explicit two-way proof of auxiliary-variable correctness.</text>
+      <evidence>lab/astra_audit/encoding-proof.md; lab/astra_audit/verify_grok_encoding.py</evidence>
+      <zone>Uncanny Valley</zone>
+      <next>track witness, formula and proof verification separately</next>
+    </finding>
   </findings>
   <bounds>
     <bound id="B001" type="upper" label="reported">
@@ -3947,6 +4033,20 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
       <author_year>Codex audit and Neon moment witness 2026</author_year>
       <shape>finite rational duals plus block restriction</shape>
       <source>seats/astra-full-sa.md; lab/astra_sa_blocks/certificates.json</source>
+    </bound>
+    <bound id="APS1B" type="finite relaxation" label="derived">
+      <object>full first lift plus PSD, interval 3-APs</object>
+      <statement>(N+1)/2 &lt;= G(N) &lt;= (N+L-1)(L+1)/(2L) for N&gt;=7,L&gt;=1</statement>
+      <author_year>Codex audit 2026, extending Dash 2001</author_year>
+      <shape>limiting singleton mass density exactly 1/2</shape>
+      <source>seats/astra-psd-windows.md</source>
+    </bound>
+    <bound id="APS2B" type="exact separation threshold" label="computer-assisted">
+      <object>first PSD lift versus first linear lift, interval 3-APs</object>
+      <statement>G(N) equals F(N) through N=14 and is strictly less for every N&gt;=15</statement>
+      <author_year>Codex audit 2026</author_year>
+      <shape>positive moment witnesses through 14 and seven rational separating bounds</shape>
+      <source>lab/astra_psd_onset/README.md</source>
     </bound>
   </bounds>
 </erdos142atlas>

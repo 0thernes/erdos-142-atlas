@@ -1,12 +1,14 @@
 # Document map — every text document in the repo
 
-Total files: 855
+Total files: 948
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
+- `AUDIT_DELTA.md` — Audit delta — 2026-11-30 second pass
 - `AUDIT_DOC_MAP.md` — Document map — every text document in the repo
 - `AUDIT_REVIEW.md` — Audit review — every folder, every file
 - `CHANGELOG.md` — Changelog
+- `CLAIMS.md` — Falsifiable Claims Ledger - Erdos #142 Atlas
 - `CLAUDE.md` — @AGENTS.md
 - `CODE_OF_CONDUCT.md` — Code of Conduct
 - `CONTRIBUTING.md` — Contributing
@@ -20,9 +22,12 @@ Total files: 855
 - `HARDENING_LOG.md` — Hardening log — Erdős #142
 - `HYPOTHESES.md` — Hypotheses — Erdős #142
 - `INDEX.md` — Index — Erdős #142 Atlas
+- `LIMITATIONS.md` — Limitations - Erdos #142 Atlas
 - `MYTHS.md` — Myths — Erdős #142
+- `PREREGISTRATION.md` — Pre-registration - Erdos #142 Atlas
 - `PROGRAMS.md` — Programs — Erdős #142
 - `README.md` — Erdős #142 — The Joint Fixed Point
+- `REPLICATION.md` — Replication protocol - Erdos #142 Atlas
 - `REPORT FROM ABLITERATED GLM 5.3.txt` — ERDŐS #142 — THE ATLAS FROM OUTSIDE
 - `RESEARCH_ROUTES.md` — Research routes and unresolved questions
 - `ROADMAP.md` — Roadmap
@@ -31,9 +36,19 @@ Total files: 855
 - `SELF_MODEL.md` — Self-model — Erdős #142
 - `SOURCES.md` — Sources — Erdős #142
 - `SUPPORT.md` — Support
+- `THIRD_PARTY_NOTICES.md` — Third-party notices and attribution - Erdos #142 Atlas
+- `docs/BUILD_STANDARD_COMPLIANCE.md` — Build Standard v1.2.0 audit
+- `docs/adr/0001-the-d-flow-is-the-computational-laboratory.md` — ADR 0001 - The bounded-difference flow is the computational laboratory
+- `docs/adr/0002-claims-live-in-registers-not-prose.md` — ADR 0002 - Claims live in registers, not in prose
+- `docs/ai.md` — AI components: pinning, evaluation and budget
 - `docs/architecture.md` — Architecture
+- `docs/faq.md` — FAQ - Erdos #142 Atlas
 - `docs/glossary.md` — Glossary
 - `docs/methods.md` — Methods
+- `docs/operations.md` — Operations - Erdos #142 Atlas
+- `docs/reviews/2026-11-30-redteam-mcode.md` — Red-team review of the MCode seat's contributions
+- `docs/run-log.md` — Audit trail - Erdos #142 Atlas
+- `docs/threat-model.md` — Threat model - Erdos #142 Atlas
 - `e2e-results.txt` — ERDŐS #142 — e2e results (2026-11-29)
 - `erdos142-codex-computation/README.md` — Finite common differences in Erdős #142
 - `erdos142-opus-computation/README.md` — Erdős #142 — computational experiments (Opus track)
@@ -73,6 +88,11 @@ Total files: 855
 - `erdos142-opus-computation/verify_rerun/out/k3_time.txt` — real	3m20.149s
 - `erdos142-opus-computation/verify_rerun/out/k4_time.txt` — real	3m20.125s
 - `erdos142-opus-computation/verify_rerun/out/k5_time.txt` — real	3m20.117s
+- `google-ai-search/DIGEST.md` — DIGEST — Google AI Search Ideas (one page)
+- `google-ai-search/FIDELITY.md` — Fidelity audit — the Google AI dump vs the 2026-11-30 frontier
+- `google-ai-search/IDEAS.md` — Idea mine — Erdős #142 from the Google AI dump
+- `google-ai-search/INDEX.md` — Google AI Search Ideas — segment map
+- `google-ai-search/README.md` — Google AI Search Ideas — provenance and how to use
 - `grok-dossier/CHANGELOG_ENTRY.md` — 2026-11-29 (PT): Grok seat (Grok Bot), round 1
 - `grok-dossier/README.md` — grok-dossier: the Grok seat for Erdős #142
 - `grok-dossier/SOURCES.md` — Grok seat — sources (live sweep)
@@ -83,8 +103,13 @@ Total files: 855
 - `grok-dossier/lab/bA003004.txt` — 1 1
 - `grok-dossier/lab/bA003005.txt` — 1 1
 - `grok-dossier/tools/report_table.md` — | id | class | finding | evidence | next | label |
+- `lab/astra_audit/README.md` — Whole-workspace evidence review, November 30, 2026
+- `lab/astra_audit/encoding-proof.md` — What the 312 finite Grok formulas assert
+- `lab/astra_audit/figures/README.md` — Figure errata for Neon's numerical dossier
 - `lab/astra_multilag/README.md` — A contextual density bound at cutoff 27 and the exact limit of scalar markers
 - `lab/astra_phase_breaks/README.md` — A two-step certificate after the period-27 plateau
+- `lab/astra_psd_onset/README.md` — The first strict semidefinite gap occurs at fifteen sites
+- `lab/astra_sa_blocks/README.md` — Exact one-round Sherali–Adams bounds for three-term progressions
 - `lab/astra_sparse/README.md` — Fixed-cardinality families of forbidden differences
 - `lab/astra_step27/README.md` — The first step after the $8/27$ plateau
 - `lab/astra_step27_lower/README.md` — Lower bound at step cutoff 27
@@ -101,6 +126,8 @@ Total files: 855
 - `neon4-dossier/CLAIMS.md` — CLAIMS.md — Audited Epistemic Claims Ledger (`neon4-dossier`)
 - `neon4-dossier/NEON4_MASTER_DOSSIER.md` — Erdős Problem #142 — Conceptual-Blockbusting Research Dossier & Trans-Domain Atlas
 - `neon4-dossier/README.md` — Erdős #142 — Gemini 4 Neon Conceptual-Blockbusting Dossier (`neon4-dossier`)
+- `neon4-dossier/WAVE3_EXHAUSTIVE_FORENSIC_AUDIT.md` — Wave 3 Exhaustive Forensic Audit — Every Folder, File, Line, Token & Character (`Erdos 142`)
+- `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md` — Structural Boundaries, Dual-Certified Automaton Flows, Opposite Saturation Laws, and Polytope Blindness Around Erdős Problem #142
 - `neon4-dossier/upstream-proposal/UPSTREAM_ISSUE_PROPOSAL.md` — Upstream Contribution Proposal for `google-deepmind/formal-conjectures` (`142.lean`)
 - `opus-dossier/DOSSIER.md` — Erdős Problem #142 — Exhaustive Research Dossier (Opus lane)
 - `opus-dossier/DOSSIER_ROUND2.md` — Erdős #142 — Opus lane, Round 2 ("keep going")
@@ -129,6 +156,7 @@ Total files: 855
 - `opus-dossier/round3_GITHUB_SUPPORT_REQUEST.txt` — GitHub Support request: remove cached views of purged files (sensitive-data removal)
 - `opus-dossier/sources/quasipoly_AP_paper.txt` — Quasipolynomial Bounds for Arithmetic Progressions
 - `reports/Erdős 142 Opus research dossier.md` — Erdős #142 still resists every asymptotic formula
+- `requirements.txt` — Build and audit dependencies for the Erdos #142 atlas.
 - `research_notes/Erdős 142 Opus research dossier/00_user_playbook_standards.md` — 00 · User playbook standards for the Erdős #142 dossier
 - `research_notes/Erdős 142 Opus research dossier/01_primary_sources_history.md` — Erdős Problem #142: primary sources, exact wording, prizes, documentary trail, and the history of r_k(N)
 - `research_notes/Erdős 142 Opus research dossier/02_k3_upper_bounds.md` — Erdős #142 dossier, part 02: UPPER bounds for r_3(N): the complete dated ladder, the methods, their barriers, and what reaching exp(-c sqrt(log N)) would take
@@ -208,17 +236,21 @@ Total files: 855
 - `seats/PROVENANCE.md` — Provenance
 - `seats/astra-audit-white-paper/white-paper.md` — What bounded differences reveal about Erdős #142
 - `seats/astra-claim-review.md` — Semantic audit of the parallel Erdős 142 dossiers
+- `seats/astra-closure.md` — Three checks on the Erdős #142 audit
 - `seats/astra-constant-replay.md` — Independent replay of 555tery’s three-term lower bound
 - `seats/astra-diagonal-limits.md` — What changes when progression length grows?
 - `seats/astra-formula-audit.md` — What would count as a formula for Erdős #142?
+- `seats/astra-full-sa.md` — The exact linear regime of the full one-round AP relaxation
 - `seats/astra-ledger-repair.md` — Classification repair for the findings ledger
 - `seats/astra-pair-formulas.md` — Exact densities for two prescribed progression differences
 - `seats/astra-periodic-stability.md` — What equality at cutoff 19 forces in an aperiodic word
+- `seats/astra-psd-windows.md` — The semidefinite first lift has limiting density one half
 - `seats/astra-saturation4.md` — Four-term saturation in small intervals
 - `seats/astra-sparse-differences.md` — How many common differences can force a progression?
 - `seats/astra.md` — Seat: Astra 6.2 (GPT) — Formalisation and Logic
 - `seats/fable.md` — Seat: Fable 5.2 / Opus 5.5 (Claude) — Proof, Analysis, Literature
 - `seats/glm.md` — Seat: GLM 5.3 Abliterated Max (OpenCode Go) — Synthesis, Orchestration, Adversarial
+- `seats/grok-audit.md` — Grok seat: full-tree audit of the Erdős #142 atlas (round 4)
 - `seats/grok-report.md` — Seat report: Grok Bot (Grok seat)
 - `seats/grok.md` — Seat: Grok Bot (Grok seat): hostile audit, live literature, certificates, game theory
 - `seats/mcode-report.md` — Seat report: MCode (MiniMax Code) - independent re-implementation and certificate audit
@@ -228,4 +260,4 @@ Total files: 855
 - `seats/opus-report.md` — Seat report — Fable/Opus lane (Claude Opus 5.5 via Antigravity)
 - `white-paper/ERDOS_142_ATLAS.md` — Erdős #142 — The Joint Fixed Point
 - `white-paper/ERDOS_142_ATLAS.txt` — Erdős #142 — The Joint Fixed Point
-- `white-paper/INDEX.md` — INDEX — Erdős #142 white-paper pack
+- `white-paper/INDEX.md` — Erdős #142 white-paper pack

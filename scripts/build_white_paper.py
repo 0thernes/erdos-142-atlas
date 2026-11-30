@@ -53,6 +53,7 @@ APPENDICES = [
     ("DEDUPE.md", "Appendix F — Corecursive deduplication"),
     ("SELF_MODEL.md", "Appendix G — The self-model"),
     ("SOURCES.md", "Appendix H — Source spine"),
+    ("google-ai-search/DIGEST.md", "Appendix I — The Google AI search mine (fidelity, leads, cautions)"),
 ]
 
 
@@ -93,7 +94,11 @@ The paper organises three different parameters: `N` (density increment), `D` (bo
 
 For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum `4N/7` for every `N >= 11`. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum `W(N)` and limiting density `lim W(N)/N = 1/2`. Dash gave the feasible value `N/2` in 2001. The present window argument proves `W(N) <= (N+L-1)(L+1)/(2L)` for all positive integers `N,L`. Taking `L` near the square root of `N` yields `W(N) <= N/2 + O(sqrt(N))`. A separate constant-moment construction gives `W(N) >= (N+1)/2` for `N >= 7`. The exact finite optimum over nonuniform moments remains open in general. [Exact linear-lift certificates](lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87) · [Window proof and finite witness](seats/astra-psd-windows.md)
 
-The paper also records: the local-maximum game (committing to a locally optimal half can permanently exclude the global optimum; 9 of 50 cases), the entropy bridge (`log_2 I_k(N) = Theta(r_k(N))`; a Pollard–Codex manuscript claims sharpness on a set of logarithmic density one), the saturation dual, the naive-LP no-go, the elementary-properties countermodel, the vacuous-formal-statement theorem, and a kernel-checked `3 <= k`-aware patch (`lean/Erdos142Patched.lean`) with an axiom audit. The appendices and companion register files preserve bounds, findings, research lenses, portals, and programs. Nothing here is a solution; the atlas is the map of the answer's absence.
+The two first lifts have equal optima at exactly the interval lengths 1 through 14. At 15 sites a rational certificate gives a semidefinite optimum at most 17/2, while the linear optimum is 60/7. Seven consecutive upper certificates propagate strict separation to every larger interval. [Finite separation certificates](lab/astra_psd_onset/README.md)
+
+The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. [Encoding proof and checker](lab/astra_audit/encoding-proof.md)
+
+The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines `log_2 I_k(N) = Theta(r_k(N))` and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The axiom audit covers the kernel-checked patch in `lean/Erdos142Patched.lean` with the hypothesis `3 <= k`. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open.
 """
 
 
@@ -391,10 +396,11 @@ def write_xlsx(path: Path, sheets: list[tuple[str, list[list]]]) -> None:
         out.append('</sheetData></worksheet>')
         return "".join(out)
 
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+    # ZIP's stored method keeps identical XML identical across zlib versions.
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as z:
         def member(name, content):
             info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_system = 0
             z.writestr(info, content)
         member("[Content_Types].xml", "".join(ct))
         member("_rels/.rels", rels)

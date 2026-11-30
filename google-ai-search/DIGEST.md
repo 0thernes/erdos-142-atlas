@@ -1,0 +1,29 @@
+# DIGEST — Google AI Search Ideas (one page)
+
+**What it is.** A 59-block Google AI research session on Erdős #142 (368,978 chars, 30 URLs), supplied by the owner. It spans the statement, Behrend/KM, the Lean loophole, higher-order obstructions, Hardy fields, the integer-dimension ripple, mixed-radix grids, slice rank, reverse mathematics, statistical mechanics, ultraproducts, tropical geometry, optimal transport, topos/HoTT/ZFC, small-N computations, and 25 unorthodox variants.
+
+**What it is worth.** Three things: (1) a correct map of the *formalization* problem; (2) four genuinely new leads — the ripple `ψ(√log N)`, the variational-constant measure optimization, the Gaussian/annulus construction search, and the Lasserre+window+shell hybrid; (3) a cautionary list of stale numbers that the fidelity audit now blocks.
+
+**What it gets wrong (keep as cautions).**
+- `r_3(100)=30` → true value **27**.
+- "Nobody knows `r_3(150)`" → true value **35** (OEIS to 211; Opus solver to 152).
+- k=4 lower exponent 1/3 → the staircase is **1/2** for k=4.
+- 1/12 as current → superseded by 1/9 (2023) and **1/6** up to log-log (Raghavan 2026).
+- "Order of magnitude unknown" → only the *fine* log-power is open.
+- ZFC independence / Gödelian uncomputability → speculation, no evidence.
+
+**What it adds to the atlas.**
+- `ATLAS.md` §2.5: the Fekete obstruction and the opposite regime (N bounded by k).
+- `HYPOTHESES.md` Q2/Q3.
+- `FINDINGS` GA01–GA10 (the audit rows).
+- This folder: `INDEX.md` (59 blocks), `URLS.tsv`, `MARKERS.tsv` (367 idea lines), `FIDELITY.md` (26 claims), `IDEAS.md` (10 load-bearing leads, 25 variants, monster hybrid, new portals).
+- White-paper Appendix I.
+
+**The five first experiments.**
+1. Ripple test: Behrend/annulus sizes for all integer `(d,M)` with `M^d ≤ N ≤ 10^9`; plot the residual vs `√log N mod 1`.
+2. Variational constant: finite-dimensional entropy maximization with fixed second moment; compare to 2.219010.
+3. Gaussian/annulus digit search for `d ≤ 8`, `M ≤ 64`; compare to the uniform sphere.
+4. Twin sets (#6): compute the new extremal pair for `N ≤ 30`.
+5. Monster hybrid: level-2/3 Lasserre with sliding-window constraints for `N ≤ 20`.
+
+**The one-line verdict.** The dump does not solve #142; it is a high-yield quarry of analogies, four of which are concrete enough to test, and six of which are wrong enough to teach.
