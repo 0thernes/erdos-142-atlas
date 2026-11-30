@@ -1,0 +1,7 @@
+'AtlasHeisenberg.walk_eq_atTime' depends on axioms: [propext, Quot.sound]
+'AtlasHeisenberg.right_progression_is_line' depends on axioms: [propext, Quot.sound]
+'AtlasHeisenberg.start' depends on axioms: [propext]
+'AtlasHeisenberg.advance' depends on axioms: [propext, Quot.sound]
+'AtlasHeisenberg.line' depends on axioms: [propext, Quot.sound]
+'AtlasHeisenberg.undo' depends on axioms: [propext, Quot.sound]
+'AtlasHeisenberg.choose_vertical_step' depends on axioms: [propext, Quot.sound]

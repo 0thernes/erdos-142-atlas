@@ -1,0 +1,11 @@
+H3 ordered=0 rotations=0 reversals=0 supports=0
+H4 ordered=3584 rotations=1664 reversals=1792 supports=832
+H5 ordered=15500 rotations=15500 reversals=7750 supports=3875
+internal=96,96 crossing=640
+heavy[17]=212992 heavy[18]=8192 
+left nodes=5749403 right nodes=1022636032
+H4 optimum 32/64
+Z4^3 field size=36 supports=448 hits=0 indices=[0, 1, 2, 4, 5, 7, 8, 9, 10, 14, 16, 17, 19, 20, 21, 23, 25, 26, 27, 28, 32, 33, 34, 36, 40, 41, 42, 45, 46, 47, 50, 53, 54, 55, 56, 62]
+Z4^3 kernels size=36 supports=448 hits=0 indices=[0, 1, 2, 4, 5, 7, 8, 9, 10, 14, 16, 17, 19, 20, 21, 23, 25, 26, 27, 28, 32, 33, 34, 36, 40, 41, 42, 45, 46, 47, 50, 53, 54, 55, 56, 62]
+H3 odd map starts-and-steps=729 directed-distinct=0 image-supports=0
+H5 odd map starts-and-steps=15625 directed-distinct=15500 image-supports=3875
