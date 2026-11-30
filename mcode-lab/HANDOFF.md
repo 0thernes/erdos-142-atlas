@@ -26,9 +26,9 @@ another agent was modified.
 |---|---|
 | `docs/ERDOS_142_LOCAL_DENSITY.md` | The white paper (same content as above). |
 | `docs/ERDOS_142_INTEGRATION_CHECKLIST.md` | Artefact inventory, reviewer re-run table, build-standard compliance map, what was deliberately NOT changed and why, recommended follow-ups, falsification conditions. |
-| `research/runs/NT-006_erdos142_local_density/` | The probe: library, tools, verifier, reference copies of the pre-existing artefacts, machine-generated evidence, RESULTS.json in repo convention. |
+| `research/runs/COMB-039_erdos142_local_density/` | The probe: library, tools, verifier, reference copies of the pre-existing artefacts, machine-generated evidence, RESULTS.json in repo convention. |
 | `tests/test_properties_and_differential.py` | One added regression test mirroring the existing Track B probe test convention. |
-| `scripts/audit_atlas.py` | Two added lines: NT-006 RESULTS.json and the white paper added to the frozen checksum manifest. |
+| `scripts/audit_atlas.py` | Two added lines: COMB-039 RESULTS.json and the white paper added to the frozen checksum manifest. |
 
 ## Results, in one line each
 
@@ -52,3 +52,25 @@ another agent was modified.
 - No proof of a decay rate for `alpha_{k,D}`, and no converse to `r_k(N) <= N alpha_{k,D}`.
 - No change to the atlas's 2,000 records, scores, graphs, exports, claim ledger or Lean suite, because those surfaces are parity-locked against `paper/main.tex` and would need a coordinated revision.
 - No file owned by another agent in this workspace was modified.
+
+## Final state (end of session)
+
+- The probe was integrated into the GitHub repository and **pushed to
+  `main`**: `https://github.com/0thernes/unsolved-problems-mega-atlas` commit
+  `8f70926` (rebased onto upstream `8fcf1cd`).
+- The probe folder is `research/runs/COMB-039_erdos142_local_density/` and the
+  white paper is `docs/ERDOS_142_LOCAL_DENSITY.md`.
+- `COMB-039` is the atlas master record that the curated Left to Solve crosswalk maps to
+  `Erdos142.erdos_142` with relation `primary`. The folder was originally mis-named
+  `NT-006`; that id belongs to the Birch and Swinnerton-Dyer record in this atlas, and
+  the repository's own hostile-referee guard
+  `test_b07_regression_track_b_probe_ids_match_dataset_names` exists to catch exactly
+  that mis-claim. The folder and the guard entry were corrected to `COMB-039`.
+- Full repository suite after integration: **118 passed** (117 pre-existing + 1 new),
+  ruff clean, mypy clean, `CHECKSUMS.sha256` / `data/MANIFEST.sha256` regenerated and
+  the RFC-3161 + OpenTimestamps stamps re-minted and re-verified.
+- A concurrent agent is currently running `finite_range.py case --k 3 --cutoff 20`
+  (about 5.9 GB resident). That extends the cutoff range past this probe's `D = 16`
+  and is complementary, not conflicting. It also starves the machine of virtual memory
+  (about 1.4 GB free), which makes the repository's MCP server tests intermittently
+  fail with `MemoryError`; those failures are environmental and unrelated to this work.

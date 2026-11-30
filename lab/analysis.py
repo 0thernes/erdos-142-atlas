@@ -202,6 +202,15 @@ for D in range(1, 21):
     else:
         beta_rows.append({"D": D, "error": "pending or failed (see beta_extension.log)"})
 
+# Neon4's independent Rust/C++ result: the 8/27 plateau at D=19..26
+# (source: lab/neon_plateau_replay/README.md; C++ verifier 14,273,328 vertices,
+#  19,925,242 edges, 129 relaxation rounds; period-27 word
+#  000001011010001000010000011, first progression at step 27).
+neon_plateau = [
+    {"D": D, "beta": "8/27", "beta_float": 8 / 27, "source": "Neon4 Rust solver + independent Rust verifier + C++ replay (lab/neon_plateau_replay)"}
+    for D in range(19, 27)
+]
+
 # slow-variation ratios beta(2D)/beta(D)
 by_D = {row["D"]: row for row in beta_rows if "beta" in row}
 slow_variation = []
@@ -284,6 +293,7 @@ results = {
     "adjacent_k_ratios": ratios,
     "salem_spencer": salem,
     "beta3": beta_rows,
+    "neon_plateau": neon_plateau,
     "beta3_fits": fits,
     "slow_variation": slow_variation,
     "state_identity": state_identity,

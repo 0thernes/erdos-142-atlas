@@ -59,8 +59,9 @@ BOUNDS = [
     ("B040", "Kakeya finite field", "solved", "Dvir 2009", "theorem", "real case open", "verified", "JAMS 2009"),
     ("B041", "Ruzsa translation-invariant", "generic power-law", "Ruzsa", "conjecture", "AP equation degenerate", "reported", "Ruzsa 1993"),
     ("B042", "order of magnitude", "unknown for any k", "open", "open", "fine log-power open", "verified", "erdosproblems.com/142"),
-    ("B043", "k=3,D=14..16", "beta_3(14)=beta_3(15)=beta_3(16)=6/19", "canonical lab 2026-11-29", "bounded-difference", "new exact certificates; 6/19 plateau D=13..16", "computer-assisted", "lab/out/beta3_D14..16.json"),
+    ("B043", "k=3,D=14..18", "beta_3(14)=beta_3(15)=beta_3(16)=beta_3(17)=beta_3(18)=6/19", "canonical lab 2026-11-29/30", "bounded-difference", "new exact certificates; 6/19 plateau D=13..18; D=18 graph has 7,207,773 states = I_3(36)", "computer-assisted", "lab/out/beta3_D14..18.json"),
     ("B044", "k=3,D=19", "maximum density over words of period 1 through 68 is 8/27, attained at period 27", "cross_model_audit + period19.py", "bounded-difference", "period-bounded optimum; the period-27 witness gives the unrestricted lower bound 8/27", "computer-assisted", "erdos142-opus-computation/cross_model_audit/results_period_check_D19.json and period19.py"),
+    ("B052", "k=3,D=19..26", "beta_3(D) = 8/27 exactly for 19 <= D <= 26", "Neon4 Rust solver + independent Rust verifier + C++ replay", "bounded-difference", "the 6/19 -> 8/27 drop at D=19 is 10/513 ~ 0.0195; C++ verifier 14,273,328 vertices, 19,925,242 edges, 129 rounds; period-27 word 000001011010001000010000011, first progression at step 27", "computer-assisted", "lab/neon_plateau_replay/README.md"),
     ("B045", "k=3", "I_3(N) exact to N=32; log2 I_3/r_3 in [1.60,1.78] at N=20..32", "canonical lab + Neon4", "entropy", "counting bridge data", "computer-assisted", "lab/out/entropy.json"),
     ("B046", "k=3", "|states(beta_3(D))| = I_3(2D) for D=1..16", "canonical lab (two implementations)", "identity", "state-space identity", "computer-assisted", "lab/out/results.json state_identity"),
     ("B047", "k=3", "r_3 exact to N=152 (C solver); max-set counts = OEIS A262347 to N=108", "opus track", "exact", "extends OEIS 211? no: 152 < 211; counts extend A262347", "reported", "erdos142-opus-computation/results"),
@@ -77,6 +78,7 @@ BOUNDS.extend([
     ("ASB06", "gamma_3(4)", "4/9, unique primitive quadruple {1,2,3,4} using Yi-Gill-Bu", "Codex atlas using Yi-Gill-Bu 2026", "exact", "depends on external spectrum classification", "paper-only", "seats/astra-sparse-differences.md A5"),
     ("ASB07", "gamma_3(5)", "1/3 <= gamma_3(5) <= 16/37", "Codex atlas 2026; five-speed runner bound", "two-sided", "unbounded step magnitudes", "derived", "seats/astra-sparse-differences.md A6"),
     ("ASB09", "beta_3([D]), 19<=D<=26", "8/27", "Neon 4, independently replayed in C++", "exact", "all sequences, length-three APs", "computer-assisted", "neon4-dossier/lab/results/beta_exact_rust.jsonl; lab/neon_plateau_replay/README.md"),
+    ("ASB10", "beta_3([27])", "2/7 <= beta_3([27]) <= 517/1746 < 8/27", "Codex atlas 2026", "two-sided", "all sequences; quantitative strict drop", "computer-assisted", "lab/astra_step27/README.md; lab/astra_step27_lower/README.md"),
     ("ASB08", "gamma_(p+1)(2), p odd prime", "(p-1)/p, attained at {1,2}", "Codex atlas 2026", "exact", "prime-successor progression lengths", "derived", "seats/astra-pair-formulas.md"),
 ])
 
@@ -414,6 +416,9 @@ add("AS14","dilemma","Strange","Prime and composite progression lengths have dif
 add("AS15","hole","All","The literature search did not establish historical priority for the exact pair and minimax formulations.",sparse_note+"; Landman 1999","credit proved inputs and existing finite computations","unknown","unverified")
 add("AS16","problem","Opposite","Every odd prime p gives a composite length p+1 with two-step minimum (p-1)/p.",pair_note,"remaining composite lengths","accepted","derived")
 add("AS17","issue","Strange","Exactly {1,2}, {1,3}, {1,4} up to dilation attain the six-term two-step minimum 4/5.","lab/sparse_formal/verify_k6_pairs.py; "+pair_note,"179 primitive pairs plus the large-step proof","accepted","computer-assisted")
+
+add("AS18","issue","Weird","Cutoff 19 has exactly 81 maximizing periodic orbits up to shift, all of least period 27 and all ternary.","lab/astra_step27/README.md","retain all maximizing witnesses","accepted","computer-assisted")
+add("AS19","gap","Unknown","Cutoff 27 has 2/7 <= beta_3([27]) <= 517/1746, strictly below the 8/27 plateau.",sparse_note+" A7; lab/astra_step27/README.md","exact value undetermined","open","computer-assisted")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t")

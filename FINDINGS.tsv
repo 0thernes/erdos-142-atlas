@@ -180,3 +180,5 @@ AS14	dilemma	Strange	Prime and composite progression lengths have different wors
 AS15	hole	All	The literature search did not establish historical priority for the exact pair and minimax formulations.	seats/astra-sparse-differences.md; Landman 1999	credit proved inputs and existing finite computations	unknown	unverified
 AS16	problem	Opposite	Every odd prime p gives a composite length p+1 with two-step minimum (p-1)/p.	seats/astra-pair-formulas.md	remaining composite lengths	accepted	derived
 AS17	issue	Strange	Exactly {1,2}, {1,3}, {1,4} up to dilation attain the six-term two-step minimum 4/5.	lab/sparse_formal/verify_k6_pairs.py; seats/astra-pair-formulas.md	179 primitive pairs plus the large-step proof	accepted	computer-assisted
+AS18	issue	Weird	Cutoff 19 has exactly 81 maximizing periodic orbits up to shift, all of least period 27 and all ternary.	lab/astra_step27/README.md	retain all maximizing witnesses	accepted	computer-assisted
+AS19	gap	Unknown	Cutoff 27 has 2/7 <= beta_3([27]) <= 517/1746, strictly below the 8/27 plateau.	seats/astra-sparse-differences.md A7; lab/astra_step27/README.md	exact value undetermined	open	computer-assisted

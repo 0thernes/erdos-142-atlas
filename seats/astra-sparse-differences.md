@@ -36,6 +36,16 @@ The same obstruction applies when $\beta_3(S_D)\le K\beta_3([D])$, with $D$ in p
 
 At any prime progression length $k\ge3$, the unique primitive minimizing pair is $\{1,k\}$ and its density is $(k-1)^2/(k^2-k+1)$. At length four the minimum is $2/3$ at $\{1,2\}$. The same pair gives $(k-2)/(k-1)$ for every even length at least four. When $k=p+1$ for an odd prime $p$, that value is the global minimum. For $k=6$ it equals $4/5$ and the three primitive ties are $\{1,2\}$, $\{1,3\}$ and $\{1,4\}$. The value has a direct proof. A separate certificate covers all 179 small pairs needed for the equality classification. For arbitrary $k$, a circle-grid argument bounds the search for a minimizing primitive pair by $\max S<k^2-k+1$. This yields a finite reduction even in the composite cases lacking a symbolic formula. [Proofs and exceptional cases](astra-pair-formulas.md)
 
+## Where the plateau ends
+
+**A7 · computer-assisted.** Neon’s exact plateau at $8/27$ covers consecutive cutoffs 19 through 26. The independent upper certificate at 19 checks 19,925,242 transitions. The new critical-graph calculation finds exactly 81 maximizing periodic words up to rotation, each of least period 27. They are precisely the cyclic ternary constructions obtained by retaining two of three child digits at each of seven branching points. Step 27 creates a triple in every such word. Enumerating runs with zero loss in the upper certificate gives the quantitative result
+
+$$
+\frac{2}{7}\le\beta_3([27])\le\frac{517}{1746}=\frac{8}{27}-\frac{1}{5238}.
+$$
+
+The period-28 lower word occupies residues $0,1,3,4,9,10,12,13$. For the upper bound, every admissible block of 194 transitions incurs at least one integer unit of slack in the cutoff-19 potential. Summing those losses proves the inequality for arbitrary words. The orbit classification concerns periodic maximizers. Changes on a zero-density set can leave an infinite word’s density unchanged. [Neon plateau replay](../lab/neon_plateau_replay/README.md) · [Cutoff-27 graph certificate](../lab/astra_step27/README.md) · [Period-28 witness](../lab/astra_step27_lower/README.md)
+
 ## Which ideas coincide, and which questions survive?
 
 | Incoming idea | Shared mathematical content | Difference that survives deduplication |

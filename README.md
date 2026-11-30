@@ -18,6 +18,8 @@ This repository is a research dossier, a findings register, a computational lab,
 
 The worst two forbidden steps for triples are dilates of `{1,3}`, with exact density `4/7`. The proof gives the density for every pair and extends to every prime progression length. A separate transfer theorem bounds the cost of replacing all differences by a sparse list. An independent Lean replay confirms 555tery’s lower-bound coefficient `2√ln(250/73)` while the exponent window remains `[1/6,1/2]`. [Sparse differences](seats/astra-sparse-differences.md) · [Pair formulas](seats/astra-pair-formulas.md) · [Constant replay](seats/astra-constant-replay.md)
 
+Neon’s `8/27` plateau ends at step 27. The critical graph has 81 periodic maximizers up to rotation. The next density lies between `2/7` and `517/1746`, a strict drop proved for arbitrary sequences. [Step-27 proof and replay](lab/astra_step27/README.md)
+
 ## The one-paragraph correction
 
 The prior dossier said the three-term frontier was `1/9`. It is not. Raghavan's May 2026 theorem gives `r_3(N) ≤ N exp(−c (log N / log log N)^{1/6})`, so the unconditional window for the defect exponent is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the forbidden-difference cutoff `D` — that the prior dossier did not have. The problem is the **commutation of three renormalisation flows**: `N` (density increment), `D` (bounded differences), `k` (the digital staircase).
@@ -91,7 +93,7 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 
 - `r_3(211) = 43`; `r_3(212) ∈ {43,44}`; `r_4(142)=58`; `r_5(115)=67`; `r_6(147)=95`.
 - Longest k=3 plateau: `N=174..193`, value 40, 20 terms.
-- `β_3(D)`: `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19, 6/19, 6/19, 6/19` for `D=1..16` (14–16 computed 2026-11-29).
+- `β_3(D)`: `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19, 6/19, 6/19, 6/19, 6/19, 6/19` for `D=1..18` (14–18 computed here); **`β₃(D) = 8/27` exactly for D=19..26** (Neon4 Rust + C++ replay).
 - **State-space identity**: `|states(β₃(D))| = I₃(2D)` for D=1..16, two independent implementations — the D-flow's cost is the entropy growth.
 - The 56/177 certificate: 96,847 states, 140,840 edges, unique 177-cycle; reoptimising at cutoff 13 gives 6/19; the drop is `2/3363`.
 - The 4/9 lattice: 54 of 256 subsets force 4/9; 13 inclusion-minimal sufficient families; 19 inclusion-maximal insufficient.

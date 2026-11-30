@@ -71,8 +71,14 @@ Dated record of verification runs, failures, and fixes. Every entry has a comman
 **Axioms** (`lab/out/lean_axioms.log`): `r_three_one` = [propext, Classical.choice, Quot.sound]; `relOne_refl`, `zero_answer_fails` = [propext, Quot.sound]; `class_nonempty` = none.
 **Dedupe:** Astra's `seats/astra-formula-audit.md` (Mathlib) supersedes the grammar motivation and refutes the T2 formula shape for k=3; this artifact contributes the `3 ≤ k` hypothesis and zero-Mathlib portability. See `FORMALIZATION.md` §8.
 
+### H15 — β table to D=18 + the Neon 8/27 plateau absorbed (2026-11-30)
+**New exact certificates (canonical Python):** `β₃(17) = β₃(18) = 6/19` (3,623,774 and 7,207,773 states = I₃(34), I₃(36)); the 6/19 plateau now spans D=13..18.
+**Absorbed (cross-model):** `β₃(D) = 8/27` exactly for D=19..26 — Neon4 Rust solver, independent Rust verifier, and a C++ replay (`lab/neon_plateau_replay/`, 14,273,328 vertices, 19,925,242 edges, 129 rounds; period-27 word `000001011010001000010000011`). This settles the D=19 question (`8/27 ≤ α ≤ 875/2774` → exactly 8/27).
+**Pending:** the canonical pure-Python D=19/20 runs die with `MemoryError` under concurrent agent load (~7.2M states is the pure-Python ceiling); a compiled max-plus implementation (P1) is the path to D=27+.
+**Status:** pass; `ATLAS.md` §3.2, `BOUND_ZOO.csv` B043/B052.
+
 ### H14 — Frontier updates absorbed from the seats (2026-11-30)
-- **555tery/Astra:** k=3 lower-bound constant improved to `2√ln(250/73) ≈ 2.219010` (kernel-checked replay; EHPS was `2√ln(24/7) ≈ 2.220039`). `BOUND_ZOO.csv` B048.
+- **555tery/Astra:** k=3 lower-bound constant improved to `2√ln(250/73) ≈ 2.219010` (kernel-checked replay; EHPS was `2√ln(24/7) ≈ 2.220039`). `BOUND_ZOO.csv` B050.
 - **Astra:** T2 (fixed log-power) refuted as a ratio-1 formula for k=3. `BOUND_ZOO.csv` B049; `HYPOTHESES.md` T2.
 - **MiniMax 3.1 Pro** joined the roster (`seats/PROVENANCE.md`); mcode-lab white paper pending canonical merge (P14).
 

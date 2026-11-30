@@ -1,10 +1,13 @@
 """Regression tests for the corecursive claim-graph deduplication engine (lab/dedupe.py)."""
 from __future__ import annotations
 
+import csv
 import json
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -13,6 +16,7 @@ if str(ROOT) not in sys.path:
 from lab.dedupe import (
     Claim,
     check_idempotence,
+    ingest_repo_claims,
     run_54_202_demo,
     run_dedupe_pipeline,
 )
@@ -138,6 +142,19 @@ class CorecursiveDedupeTests(unittest.TestCase):
         self.assertEqual(demo["corecursive_6key_maximal_count"], 19)
         self.assertEqual(len(demo["dilate_dual_links"]), 2)
 
+    def test_historical_b028_fixed_index_error(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            with (root / "BOUND_ZOO.csv").open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.writer(stream)
+                writer.writerow(["id", "bound", "label"])
+                writer.writerow(["B028", "r_3/r_4 -> 0 for some fixed j in {3,...,64}", "derived"])
+            with patch("lab.dedupe.ROOT", root):
+                _, violations = ingest_repo_claims()
+        self.assertEqual([(row["id"], row["errors"]) for row in violations], [
+            ("B028", ["math_error:B028_states_r3_over_r4_instead_of_r_j_over_r_j_plus_1"]),
+        ])
+
     def test_live_outputs_exist_and_pass_audits(self) -> None:
         p = ROOT / "lab" / "out" / "dedupe.json"
         if not p.exists():
@@ -147,10 +164,17 @@ class CorecursiveDedupeTests(unittest.TestCase):
         self.assertEqual(data["state_identity_V_eq_I3_2D_D1_19"]["verified_count"], 19)
         self.assertEqual(data["state_identity_V_eq_I3_2D_D1_19"]["max_V_equals_I3_38"], 14273328)
         self.assertEqual(data["state_identity_V_eq_I3_2D_D1_19"]["predicted_V_D26_equals_I3_52"], 1278115032)
-        # Confirm real schema violations & B028 error were automatically caught
-        bz_ids = {r["id"] for r in data["schema_violations_bound_zoo"]}
-        self.assertIn("B028", bz_ids)
-        self.assertGreater(len(data["schema_violations_claims"]), 0)
+        claims, bound_violations = ingest_repo_claims()
+        self.assertEqual(data["schema_violations_bound_zoo"], bound_violations)
+        self.assertEqual(data["schema_violations_claims"], run_dedupe_pipeline(claims)["schema_violations"])
+        with (ROOT / "FINDINGS.tsv").open(encoding="utf-8", newline="") as stream:
+            astra_ids = {row["id"] for row in csv.DictReader(stream, delimiter="\t")
+                         if row["id"].startswith("AS") and row["id"][2:].isdigit()}
+        self.assertTrue(astra_ids)
+        seats_by_id = {claim["id"]: claim["seat"] for claim in data["claims"]}
+        self.assertEqual({seats_by_id[cid] for cid in astra_ids}, {"Astra"})
+        self.assertFalse(any("alpha_{3,19}" in cell or "[19]" in cell
+                             for cell in data["empty_cells_status"]["remaining_open_empty_cells"]))
 
 
 if __name__ == "__main__":

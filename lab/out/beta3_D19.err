@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\erdos142-codex-computation\finite_range.py", line 228, in <module>
+    main()
+  File "Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\erdos142-codex-computation\finite_range.py", line 205, in main
+    record = compute(options.k, options.cutoff)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\erdos142-codex-computation\finite_range.py", line 129, in compute
+    ratio = find_density(states, incoming)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\erdos142-codex-computation\finite_range.py", line 58, in find_density
+    best_incoming(scores, preds) + (state & 1)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+MemoryError

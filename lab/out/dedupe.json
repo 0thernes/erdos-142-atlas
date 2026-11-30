@@ -2,23 +2,23 @@
   "meta": {
     "engine": "lab/dedupe.py",
     "seat": "Neon 4 (Gemini)",
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "idempotent": true
   },
   "counts": {
-    "input_claims": 203,
-    "merged_claims": 203,
+    "input_claims": 222,
+    "merged_claims": 222,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
     "cycles_detected": 1,
-    "schema_violations": 34
+    "schema_violations": 8
   },
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 199,
-      "out": 2,
+      "in": 215,
+      "out": 5,
       "unknown": 0,
       "conflict": 2
     }
@@ -49,252 +49,14 @@
   ],
   "stratification": {
     "counts": {
-      "object": 113,
+      "object": 130,
       "construction": 13,
-      "asymptotic": 44,
-      "meta": 33
+      "asymptotic": 45,
+      "meta": 34
     },
     "reflection_edges": []
   },
   "schema_violations_claims": [
-    {
-      "id": "B29",
-      "seat": "GLM",
-      "cls": "derived",
-      "label": "derived",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "D02",
-      "seat": "GLM",
-      "cls": "weird",
-      "label": "verified",
-      "errors": [
-        "invalid_class:weird"
-      ]
-    },
-    {
-      "id": "D04",
-      "seat": "GLM",
-      "cls": "insight",
-      "label": "verified",
-      "errors": [
-        "invalid_class:insight"
-      ]
-    },
-    {
-      "id": "D06",
-      "seat": "GLM",
-      "cls": "derived",
-      "label": "derived",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "D07",
-      "seat": "GLM",
-      "cls": "derived",
-      "label": "derived",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "D09",
-      "seat": "GLM",
-      "cls": "weird",
-      "label": "verified",
-      "errors": [
-        "invalid_class:weird"
-      ]
-    },
-    {
-      "id": "D10",
-      "seat": "GLM",
-      "cls": "conjecture",
-      "label": "conjecture",
-      "errors": [
-        "invalid_class:conjecture"
-      ]
-    },
-    {
-      "id": "D17",
-      "seat": "GLM",
-      "cls": "insight",
-      "label": "derived",
-      "errors": [
-        "invalid_class:insight"
-      ]
-    },
-    {
-      "id": "M03",
-      "seat": "GLM",
-      "cls": "weird",
-      "label": "derived",
-      "errors": [
-        "invalid_class:weird"
-      ]
-    },
-    {
-      "id": "M04",
-      "seat": "GLM",
-      "cls": "nonsense",
-      "label": "verified",
-      "errors": [
-        "invalid_class:nonsense"
-      ]
-    },
-    {
-      "id": "M10",
-      "seat": "GLM",
-      "cls": "weird",
-      "label": "derived",
-      "errors": [
-        "invalid_class:weird"
-      ]
-    },
-    {
-      "id": "M16",
-      "seat": "GLM",
-      "cls": "weird",
-      "label": "conjecture",
-      "errors": [
-        "invalid_class:weird"
-      ]
-    },
-    {
-      "id": "M25",
-      "seat": "GLM",
-      "cls": "weird",
-      "label": "reported",
-      "errors": [
-        "invalid_class:weird"
-      ]
-    },
-    {
-      "id": "M26",
-      "seat": "GLM",
-      "cls": "derived",
-      "label": "derived",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "M27",
-      "seat": "GLM",
-      "cls": "derived",
-      "label": "derived",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "M28",
-      "seat": "GLM",
-      "cls": "derived",
-      "label": "derived",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "M29",
-      "seat": "GLM",
-      "cls": "derived",
-      "label": "derived",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "M30",
-      "seat": "GLM",
-      "cls": "derived",
-      "label": "derived",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "C01",
-      "seat": "GLM",
-      "cls": "creepy",
-      "label": "verified",
-      "errors": [
-        "invalid_class:creepy"
-      ]
-    },
-    {
-      "id": "C02",
-      "seat": "GLM",
-      "cls": "creepy",
-      "label": "computed",
-      "errors": [
-        "invalid_class:creepy",
-        "invalid_label:computed"
-      ]
-    },
-    {
-      "id": "C10",
-      "seat": "GLM",
-      "cls": "weird",
-      "label": "reported",
-      "errors": [
-        "invalid_class:weird"
-      ]
-    },
-    {
-      "id": "C24",
-      "seat": "GLM",
-      "cls": "weird",
-      "label": "reported",
-      "errors": [
-        "invalid_class:weird"
-      ]
-    },
-    {
-      "id": "C26",
-      "seat": "GLM",
-      "cls": "creepy",
-      "label": "computed",
-      "errors": [
-        "invalid_class:creepy",
-        "invalid_label:computed"
-      ]
-    },
-    {
-      "id": "C27",
-      "seat": "GLM",
-      "cls": "creepy",
-      "label": "computed",
-      "errors": [
-        "invalid_class:creepy",
-        "invalid_label:computed"
-      ]
-    },
-    {
-      "id": "C28",
-      "seat": "GLM",
-      "cls": "creepy",
-      "label": "computed",
-      "errors": [
-        "invalid_class:creepy",
-        "invalid_label:computed"
-      ]
-    },
-    {
-      "id": "X06",
-      "seat": "GLM",
-      "cls": "nonsense",
-      "label": "derived",
-      "errors": [
-        "invalid_class:nonsense"
-      ]
-    },
     {
       "id": "FO05",
       "seat": "Fable/Opus",
@@ -368,48 +130,7 @@
       ]
     }
   ],
-  "schema_violations_bound_zoo": [
-    {
-      "id": "B025",
-      "label": "computed",
-      "bound": "r_3/r_4 at N=142 is 0.568965...",
-      "errors": [
-        "invalid_label:computed"
-      ]
-    },
-    {
-      "id": "B026",
-      "label": "computed",
-      "bound": "r_4/r_5 at N=115 is 0.746268...",
-      "errors": [
-        "invalid_label:computed"
-      ]
-    },
-    {
-      "id": "B027",
-      "label": "computed",
-      "bound": "r_5/r_6 at N=115 is 0.870129...",
-      "errors": [
-        "invalid_label:computed"
-      ]
-    },
-    {
-      "id": "B028",
-      "label": "derived",
-      "bound": "r_3/r_4 -> 0 for some fixed j in {3,...,64}",
-      "errors": [
-        "math_error:B028_states_r3_over_r4_instead_of_r_j_over_r_j_plus_1"
-      ]
-    },
-    {
-      "id": "B029",
-      "label": "mixed",
-      "bound": "divergent reciprocal sum => arbitrarily long APs",
-      "errors": [
-        "invalid_label:mixed"
-      ]
-    }
-  ],
+  "schema_violations_bound_zoo": [],
   "demo_54_202_lattice": {
     "input_minimal_sufficient": 13,
     "input_maximal_insufficient": 19,
@@ -443,7 +164,7 @@
       "SoS_2 + SA_2 blindness barrier >= N/2 (Lean 4.35.0)"
     ],
     "remaining_open_empty_cells": [
-      "exact alpha_{3,19} in [8/27, 875/2774]",
+      "exact beta_3([27])",
       "all-N entropy ratio limit lim log2(I_3(N))/r_3(N)",
       "human verification of Kiral 2026 log-log removal",
       "explicit Raghavan constant",
@@ -2063,7 +1784,7 @@
       "id": "B29",
       "seat": "GLM",
       "zone": "Illogical",
-      "cls": "derived",
+      "cls": "gap",
       "statement": "G_3 window: 1/6 <= liminf <= limsup <= 1/2.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -2089,9 +1810,7 @@
       "fingerprint_hash": "2e7e2d44a5ba7a04",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "B30",
@@ -2130,11 +1849,12 @@
       "seat": "GLM",
       "zone": "Distorted",
       "cls": "gap",
-      "statement": "beta_k(D) computed only D<=13 (k=3), D<=6 (k=4), D<=5 (k=5).",
+      "statement": "Raff-Zeilberger historical table ended at D=13 (k=3), D=6 (k=4), D=5 (k=5).",
       "quantifiers": "unspecified",
       "conditions": "none",
       "proof_status": "verified",
       "evidence": [
+        "ASB09",
         "Raff-Zeilberger"
       ],
       "confidence": 0.5,
@@ -2142,7 +1862,7 @@
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -2151,8 +1871,8 @@
       "witness_dep": "FINDINGS:D01",
       "cycle_hint": "",
       "formula_class_guarded": true,
-      "stratum": "construction",
-      "fingerprint_hash": "6a69b2964bc743f1",
+      "stratum": "object",
+      "fingerprint_hash": "97eee81357debe0d",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -2161,7 +1881,7 @@
       "id": "D02",
       "seat": "GLM",
       "zone": "Weird",
-      "cls": "weird",
+      "cls": "blindspot",
       "statement": "beta_3(12)=56/177; 177-cycle unique; period 19 reoptimization; 2/3363 drop.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -2187,28 +1907,28 @@
       "fingerprint_hash": "f3c102613dab9e70",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:weird"
-      ]
+      "schema_errors": []
     },
     {
       "id": "D03",
       "seat": "GLM",
       "zone": "Unknown",
       "cls": "gap",
-      "statement": "Exact alpha_{3,19} open: 8/27 <= alpha <= 875/2774.",
+      "statement": "Historical D=19 gap 8/27 <= alpha <= 875/2774 closed at the lower endpoint.",
       "quantifiers": "unspecified",
       "conditions": "none",
-      "proof_status": "reported",
+      "proof_status": "computer-assisted",
       "evidence": [
-        "codex README"
+        "codex README",
+        "lab/neon_plateau_replay/README.md",
+        "neon4-dossier/lab/results/beta_exact_rust.jsonl"
       ],
       "confidence": 0.5,
       "supports": [],
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -2218,7 +1938,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "object",
-      "fingerprint_hash": "db620ccde2f7e578",
+      "fingerprint_hash": "3f22e9cd96643421",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -2227,7 +1947,7 @@
       "id": "D04",
       "seat": "GLM",
       "zone": "Weird",
-      "cls": "insight",
+      "cls": "blindspot",
       "statement": "54/202 lattice; 13 minimal sufficient; 19 maximal insufficient; same density, different constraints.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -2253,9 +1973,7 @@
       "fingerprint_hash": "d6ead38fc2e99183",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:insight"
-      ]
+      "schema_errors": []
     },
     {
       "id": "D05",
@@ -2293,7 +2011,7 @@
       "id": "D06",
       "seat": "GLM",
       "zone": "Distorted",
-      "cls": "derived",
+      "cls": "gap",
       "statement": "Sandwich 1 <= delta(L_D)/beta(D) <= 1+D/L_D < k/(k-1).",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -2319,15 +2037,13 @@
       "fingerprint_hash": "8eb0e285a605f9c7",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "D07",
       "seat": "GLM",
       "zone": "Distorted",
-      "cls": "derived",
+      "cls": "gap",
       "statement": "delta(L_D)/beta(D)->1 outside log-density-zero set.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -2353,9 +2069,7 @@
       "fingerprint_hash": "dc7e0ad1c7428f8c",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "D08",
@@ -2393,7 +2107,7 @@
       "id": "D09",
       "seat": "GLM",
       "zone": "Weird",
-      "cls": "weird",
+      "cls": "blindspot",
       "statement": "Density 4/9 plateau D=4..8; 56/177 at 12; 6/19 at 13; period jumps.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -2419,15 +2133,13 @@
       "fingerprint_hash": "aedef10567036aa6",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:weird"
-      ]
+      "schema_errors": []
     },
     {
       "id": "D10",
       "seat": "GLM",
       "zone": "All",
-      "cls": "conjecture",
+      "cls": "problem",
       "statement": "Conjecture D1: log(1/beta_k(D)) = (c_k+o(1))(log D)^{1/ceil(log2 k)}.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -2453,9 +2165,7 @@
       "fingerprint_hash": "20ac00bb40d2e805",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:conjecture"
-      ]
+      "schema_errors": []
     },
     {
       "id": "D11",
@@ -2622,11 +2332,12 @@
       "seat": "GLM",
       "zone": "Unknown",
       "cls": "issue",
-      "statement": "D=19 periodic witness: no period<=68 word beats 8/27; 8/27 attained at period 27 (cross-model audit); exact alpha_{3,19} still open.",
+      "statement": "D=19 bounded-period check found no improvement through period 68. Neon later obtained the unrestricted upper bound.",
       "quantifiers": "unspecified",
       "conditions": "none",
       "proof_status": "computer-assisted",
       "evidence": [
+        "ASB09",
         "cross_model_audit",
         "period19.py"
       ],
@@ -2635,7 +2346,7 @@
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "accepted",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -2644,8 +2355,8 @@
       "witness_dep": "FINDINGS:D16",
       "cycle_hint": "",
       "formula_class_guarded": true,
-      "stratum": "construction",
-      "fingerprint_hash": "719546fc6cc0785d",
+      "stratum": "object",
+      "fingerprint_hash": "1be3b9d18c6bba62",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -2654,7 +2365,7 @@
       "id": "D17",
       "seat": "GLM",
       "zone": "Meta",
-      "cls": "insight",
+      "cls": "blindspot",
       "statement": "Corollary: the D-flow decay rate is locked to the N-flow (|log(1/beta(D)) - G_3(L_D)| <= log(k/(k-1))); the D-flow's independent value is the certificate structure, not the exponent.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -2680,9 +2391,7 @@
       "fingerprint_hash": "d4cbb2b3609b40cf",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:insight"
-      ]
+      "schema_errors": []
     },
     {
       "id": "M01",
@@ -2752,7 +2461,7 @@
       "id": "M03",
       "seat": "GLM",
       "zone": "Opposite",
-      "cls": "weird",
+      "cls": "blindspot",
       "statement": "Convex geometry underexplored; midpoint-free.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -2778,15 +2487,13 @@
       "fingerprint_hash": "c9e11d0cabc67049",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:weird"
-      ]
+      "schema_errors": []
     },
     {
       "id": "M04",
       "seat": "GLM",
       "zone": "Nonsense",
-      "cls": "nonsense",
+      "cls": "error",
       "statement": "Random heuristic N^{-2/k} wrong.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -2812,9 +2519,7 @@
       "fingerprint_hash": "c9c0a6040fc17095",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:nonsense"
-      ]
+      "schema_errors": []
     },
     {
       "id": "M05",
@@ -2980,7 +2685,7 @@
       "id": "M10",
       "seat": "GLM",
       "zone": "Bizarre",
-      "cls": "weird",
+      "cls": "blindspot",
       "statement": "Coding/Delsarte unexplored; AP association scheme.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -3006,9 +2711,7 @@
       "fingerprint_hash": "7de2bfff41145119",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:weird"
-      ]
+      "schema_errors": []
     },
     {
       "id": "M11",
@@ -3174,7 +2877,7 @@
       "id": "M16",
       "seat": "GLM",
       "zone": "Weird",
-      "cls": "weird",
+      "cls": "gap",
       "statement": "Quadratic vs cubic level sets untested.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -3200,9 +2903,7 @@
       "fingerprint_hash": "5e65c5ee644bb429",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:weird"
-      ]
+      "schema_errors": []
     },
     {
       "id": "M17",
@@ -3464,7 +3165,7 @@
       "id": "M25",
       "seat": "GLM",
       "zone": "Weird",
-      "cls": "weird",
+      "cls": "gap",
       "statement": "Greedy/Stanley densities unknown.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -3490,15 +3191,13 @@
       "fingerprint_hash": "9ca2dc67b5a5e7ec",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:weird"
-      ]
+      "schema_errors": []
     },
     {
       "id": "M26",
       "seat": "GLM",
       "zone": "Unreasonable",
-      "cls": "derived",
+      "cls": "hole",
       "statement": "Countermodel: elementary properties do not force asymptotic.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -3524,15 +3223,13 @@
       "fingerprint_hash": "0aec7da13ec2823d",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "M27",
       "seat": "GLM",
       "zone": "Opposite",
-      "cls": "derived",
+      "cls": "gap",
       "statement": "Saturation dual: smallest saturated >= c sqrt N; ternary N^{log_3 2}.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -3558,15 +3255,13 @@
       "fingerprint_hash": "fb3ada2a8b7985f5",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "M28",
       "seat": "GLM",
       "zone": "Anything",
-      "cls": "derived",
+      "cls": "gap",
       "statement": "Entropy bridge: log I_k = Theta(r_k); sharp ratio log-density-one.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -3593,15 +3288,13 @@
       "fingerprint_hash": "1b0a6a5c9a5f6e03",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "M29",
       "seat": "GLM",
       "zone": "Illogical",
-      "cls": "derived",
+      "cls": "issue",
       "statement": "Four targets: exponent, constant, multiplicative, relative.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -3627,15 +3320,13 @@
       "fingerprint_hash": "293af6d49eb8a3c1",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "M30",
       "seat": "GLM",
       "zone": "Distorted",
-      "cls": "derived",
+      "cls": "concern",
       "statement": "Scale-change cost delta(L_D)/beta(D).",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -3661,15 +3352,13 @@
       "fingerprint_hash": "8f2dd2dc21021fc0",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "C01",
       "seat": "GLM",
       "zone": "Creepy",
-      "cls": "creepy",
+      "cls": "blindspot",
       "statement": "20-term plateau N=174..193/40.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -3695,19 +3384,17 @@
       "fingerprint_hash": "7e4a319a9498a5eb",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:creepy"
-      ]
+      "schema_errors": []
     },
     {
       "id": "C02",
       "seat": "GLM",
       "zone": "Uncanny Valley",
-      "cls": "creepy",
+      "cls": "concern",
       "statement": "Exact density 0.204 at 211 vs Behrend 0.006.",
       "quantifiers": "unspecified",
       "conditions": "none",
-      "proof_status": "computed",
+      "proof_status": "computer-assisted",
       "evidence": [
         "lab"
       ],
@@ -3729,10 +3416,7 @@
       "fingerprint_hash": "35c75c2f49b0555e",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:creepy",
-        "invalid_label:computed"
-      ]
+      "schema_errors": []
     },
     {
       "id": "C03",
@@ -3962,7 +3646,7 @@
       "id": "C10",
       "seat": "GLM",
       "zone": "Weird",
-      "cls": "weird",
+      "cls": "gap",
       "statement": "Forest fire density unknown.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -3988,9 +3672,7 @@
       "fingerprint_hash": "91b0c40319435297",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:weird"
-      ]
+      "schema_errors": []
     },
     {
       "id": "C11",
@@ -4412,7 +4094,7 @@
       "id": "C24",
       "seat": "GLM",
       "zone": "Weird",
-      "cls": "weird",
+      "cls": "blindspot",
       "statement": "Non-unique extremal sets.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -4438,9 +4120,7 @@
       "fingerprint_hash": "f6ec36eb9f24e0e0",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:weird"
-      ]
+      "schema_errors": []
     },
     {
       "id": "C25",
@@ -4478,11 +4158,11 @@
       "id": "C26",
       "seat": "GLM",
       "zone": "Creepy",
-      "cls": "creepy",
+      "cls": "concern",
       "statement": "Two-limit Salem-Spencer count: 1 vs 1.2915 at 3^j and 2*3^j.",
       "quantifiers": "unspecified",
       "conditions": "none",
-      "proof_status": "computed",
+      "proof_status": "computer-assisted",
       "evidence": [
         "lab E6"
       ],
@@ -4504,20 +4184,17 @@
       "fingerprint_hash": "323c608c656dac44",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:creepy",
-        "invalid_label:computed"
-      ]
+      "schema_errors": []
     },
     {
       "id": "C27",
       "seat": "GLM",
       "zone": "Uncanny Valley",
-      "cls": "creepy",
+      "cls": "concern",
       "statement": "Behrend normalized constant 2.45-10.97; 22 local maxima.",
       "quantifiers": "unspecified",
       "conditions": "none",
-      "proof_status": "computed",
+      "proof_status": "computer-assisted",
       "evidence": [
         "lab E8"
       ],
@@ -4539,20 +4216,17 @@
       "fingerprint_hash": "162eadea8eec25b2",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:creepy",
-        "invalid_label:computed"
-      ]
+      "schema_errors": []
     },
     {
       "id": "C28",
       "seat": "GLM",
       "zone": "Creepy",
-      "cls": "creepy",
+      "cls": "gap",
       "statement": "r3/r4 0.569 at 142; r4/r5 0.746; r5/r6 0.870.",
       "quantifiers": "unspecified",
       "conditions": "none",
-      "proof_status": "computed",
+      "proof_status": "computer-assisted",
       "evidence": [
         "lab E7"
       ],
@@ -4574,10 +4248,7 @@
       "fingerprint_hash": "e83b0a7cc499a2e5",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:creepy",
-        "invalid_label:computed"
-      ]
+      "schema_errors": []
     },
     {
       "id": "X01",
@@ -4743,7 +4414,7 @@
       "id": "X06",
       "seat": "GLM",
       "zone": "Nonsense",
-      "cls": "nonsense",
+      "cls": "concern",
       "statement": "Public myths.",
       "quantifiers": "unspecified",
       "conditions": "none",
@@ -4769,9 +4440,7 @@
       "fingerprint_hash": "61300816275c8593",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:nonsense"
-      ]
+      "schema_errors": []
     },
     {
       "id": "X07",
@@ -5761,6 +5430,622 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "4d011e36b3d756dd",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS01",
+      "seat": "Astra",
+      "zone": "Opposite",
+      "cls": "problem",
+      "statement": "Every prime k has exact two-step densities and a unique primitive minimizing pair {1,k}.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "derived",
+      "evidence": [
+        "seats/astra-pair-formulas.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS01",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "9b7fd80b04b28b14",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS02",
+      "seat": "Astra",
+      "zone": "Weird",
+      "cls": "conflict",
+      "statement": "Consecutive steps always minimize at fixed cardinality is false already for triples and two steps.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "derived",
+      "evidence": [
+        "seats/astra-pair-formulas.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "refuted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS02",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "c92fd3b42c7c0132",
+      "merged_from": [],
+      "lattice_state": "out",
+      "schema_errors": []
+    },
+    {
+      "id": "AS03",
+      "seat": "Astra",
+      "zone": "Everything",
+      "cls": "gap",
+      "statement": "For arbitrary s forbidden steps the worst density is within a factor 4-2/s of r_k(s)/s.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "derived",
+      "evidence": [
+        "seats/astra-sparse-differences.md A1"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS03",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "3a22d1dc3a016b1a",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS04",
+      "seat": "Astra",
+      "zone": "Distorted",
+      "cls": "problem",
+      "statement": "Constant-factor sparse forcing for triples requires log(s) at least of order (log N/log log N)^(1/3).",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "derived",
+      "evidence": [
+        "seats/astra-sparse-differences.md A2"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS04",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "c0c77cc9d8bc211d",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS05",
+      "seat": "Astra",
+      "zone": "Opposite",
+      "cls": "issue",
+      "statement": "Three-step minimax is 1/2, uniquely attained by dilations of {1,2,3}.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "derived",
+      "evidence": [
+        "Kravitz Corollary 5.3",
+        "seats/astra-sparse-differences.md A4"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS05",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "3550b954fc33a724",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS06",
+      "seat": "Astra",
+      "zone": "Unknown",
+      "cls": "concern",
+      "statement": "Four-step minimax and uniqueness use Yi-Gill-Bu's external spectrum classification.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "paper-only",
+      "evidence": [
+        "arXiv:2610.40694v1",
+        "seats/astra-sparse-differences.md A5"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS06",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "ebe6c013246cdb1b",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS07",
+      "seat": "Astra",
+      "zone": "Unknown",
+      "cls": "blindspot",
+      "statement": "Five-step global minimax remains between 1/3 and 16/37.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "derived",
+      "evidence": [
+        "seats/astra-sparse-differences.md A6"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS07",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "41a31a9fde479973",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS08",
+      "seat": "Astra",
+      "zone": "All",
+      "cls": "issue",
+      "statement": "All cardinality minima and ties in [9] certified; unique size-five minimizer {1,2,3,4,9}.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "census.json",
+        "lab/astra_sparse/README.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS08",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "4785e40012767e79",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS09",
+      "seat": "Astra",
+      "zone": "Illogical",
+      "cls": "error",
+      "statement": "The historical k=3 finite log-power hypothesis contradicts Raghavan Theorem 1.4.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "derived",
+      "evidence": [
+        "HYPOTHESES.md T2",
+        "seats/astra-formula-audit.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "refuted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS09",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "asymptotic",
+      "fingerprint_hash": "05de50b1841010e9",
+      "merged_from": [],
+      "lattice_state": "out",
+      "schema_errors": []
+    },
+    {
+      "id": "AS10",
+      "seat": "Astra",
+      "zone": "Distorted",
+      "cls": "error",
+      "statement": "Bounded multiplicative error needs additive O(1) in the deficit; ratio one needs additive o(1).",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "derived",
+      "evidence": [
+        "seats/astra-formula-audit.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS10",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "865a8a1209ea8845",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS11",
+      "seat": "Astra",
+      "zone": "Illogical",
+      "cls": "error",
+      "statement": "Equivalence itself permits eventual zeros. A positive target forces an equivalent candidate to be eventually positive.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/sparse_formal/FormulaAudit.lean",
+        "seats/astra-formula-audit.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS11",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "5f0b75431199fcd9",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS12",
+      "seat": "Astra",
+      "zone": "Unknown",
+      "cls": "conflict",
+      "statement": "A later source revision of 555tery's three-term coefficient improvement passes the local Lean replay.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "seats/astra-constant-replay.md FC1-FC2"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS12",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "e8f156df12cb420a",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS13",
+      "seat": "Astra",
+      "zone": "Creepy",
+      "cls": "bug",
+      "statement": "The proposed mask {0,1,4,5} mod 7 contains the step-three triple (1,4,0).",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/sparse_formal/LocalWindows.lean: rejectedMask"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "refuted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS13",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "0ac6ce1d68cf26c3",
+      "merged_from": [],
+      "lattice_state": "out",
+      "schema_errors": []
+    },
+    {
+      "id": "AS14",
+      "seat": "Astra",
+      "zone": "Strange",
+      "cls": "dilemma",
+      "statement": "Prime and composite progression lengths have different worst two-step families already at k=4.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "derived",
+      "evidence": [
+        "seats/astra-pair-formulas.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS14",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "e46df6e8b87a4a83",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS15",
+      "seat": "Astra",
+      "zone": "All",
+      "cls": "hole",
+      "statement": "The literature search did not establish historical priority for the exact pair and minimax formulations.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "unverified",
+      "evidence": [
+        "Landman 1999",
+        "seats/astra-sparse-differences.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "unknown",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS15",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "afc6088179f2459c",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS16",
+      "seat": "Astra",
+      "zone": "Opposite",
+      "cls": "problem",
+      "statement": "Every odd prime p gives a composite length p+1 with two-step minimum (p-1)/p.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "derived",
+      "evidence": [
+        "seats/astra-pair-formulas.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS16",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "7ed242400fb46d42",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS17",
+      "seat": "Astra",
+      "zone": "Strange",
+      "cls": "issue",
+      "statement": "Exactly {1,2}, {1,3}, {1,4} up to dilation attain the six-term two-step minimum 4/5.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "lab/sparse_formal/verify_k6_pairs.py",
+        "seats/astra-pair-formulas.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS17",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "1eaf9fbd305903e4",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS18",
+      "seat": "Astra",
+      "zone": "Weird",
+      "cls": "issue",
+      "statement": "Cutoff 19 has exactly 81 maximizing periodic orbits up to shift, all of least period 27 and all ternary.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "lab/astra_step27/README.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS18",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "construction",
+      "fingerprint_hash": "70f4504939b4a578",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS19",
+      "seat": "Astra",
+      "zone": "Unknown",
+      "cls": "gap",
+      "statement": "Cutoff 27 has 2/7 <= beta_3([27]) <= 517/1746, strictly below the 8/27 plateau.",
+      "quantifiers": "unspecified",
+      "conditions": "none",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "lab/astra_step27/README.md",
+        "seats/astra-sparse-differences.md A7"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "witness_dep": "FINDINGS:AS19",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "construction",
+      "fingerprint_hash": "52fcb26406b14131",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

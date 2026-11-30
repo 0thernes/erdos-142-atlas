@@ -3721,7 +3721,13 @@
     },
     {
       "D": 17,
-      "error": "pending or failed (see beta_extension.log)"
+      "beta": "6/19",
+      "beta_float": 0.3157894736842105,
+      "period": 19,
+      "vertices": 3623774,
+      "edges": 5123746,
+      "first_progression_step": 19,
+      "source": "cached certificate"
     },
     {
       "D": 18,
@@ -3742,30 +3748,80 @@
       "error": "pending or failed (see beta_extension.log)"
     }
   ],
+  "neon_plateau": [
+    {
+      "D": 19,
+      "beta": "8/27",
+      "beta_float": 0.2962962962962963,
+      "source": "Neon4 Rust solver + independent Rust verifier + C++ replay (lab/neon_plateau_replay)"
+    },
+    {
+      "D": 20,
+      "beta": "8/27",
+      "beta_float": 0.2962962962962963,
+      "source": "Neon4 Rust solver + independent Rust verifier + C++ replay (lab/neon_plateau_replay)"
+    },
+    {
+      "D": 21,
+      "beta": "8/27",
+      "beta_float": 0.2962962962962963,
+      "source": "Neon4 Rust solver + independent Rust verifier + C++ replay (lab/neon_plateau_replay)"
+    },
+    {
+      "D": 22,
+      "beta": "8/27",
+      "beta_float": 0.2962962962962963,
+      "source": "Neon4 Rust solver + independent Rust verifier + C++ replay (lab/neon_plateau_replay)"
+    },
+    {
+      "D": 23,
+      "beta": "8/27",
+      "beta_float": 0.2962962962962963,
+      "source": "Neon4 Rust solver + independent Rust verifier + C++ replay (lab/neon_plateau_replay)"
+    },
+    {
+      "D": 24,
+      "beta": "8/27",
+      "beta_float": 0.2962962962962963,
+      "source": "Neon4 Rust solver + independent Rust verifier + C++ replay (lab/neon_plateau_replay)"
+    },
+    {
+      "D": 25,
+      "beta": "8/27",
+      "beta_float": 0.2962962962962963,
+      "source": "Neon4 Rust solver + independent Rust verifier + C++ replay (lab/neon_plateau_replay)"
+    },
+    {
+      "D": 26,
+      "beta": "8/27",
+      "beta_float": 0.2962962962962963,
+      "source": "Neon4 Rust solver + independent Rust verifier + C++ replay (lab/neon_plateau_replay)"
+    }
+  ],
   "beta3_fits": {
     "logD": {
-      "slope": 0.33021253544443124,
-      "intercept": 0.25070582590771473,
-      "r2": 0.9084525729628539,
-      "n": 16
+      "slope": 0.32668993873908686,
+      "intercept": 0.256271566943846,
+      "r2": 0.9120706235883387,
+      "n": 17
     },
     "sqrt_logD": {
-      "slope": 0.8624468163489253,
-      "intercept": -0.28905308589366563,
-      "r2": 0.9054739974251623,
-      "n": 16
+      "slope": 0.8599430687052108,
+      "intercept": -0.2860231708512342,
+      "r2": 0.910406703425432,
+      "n": 17
     },
     "logD_1_3": {
-      "slope": 1.3989969636086315,
-      "intercept": -0.8255399844000672,
-      "r2": 0.9010033158502528,
-      "n": 16
+      "slope": 1.398452000267533,
+      "intercept": -0.8249270582304289,
+      "r2": 0.9062854219970012,
+      "n": 17
     },
     "logD_1_6": {
-      "slope": 3.008298480667663,
-      "intercept": -2.433296093036185,
-      "r2": 0.8946310645933284,
-      "n": 16
+      "slope": 3.0144686742425595,
+      "intercept": -2.439806339393635,
+      "r2": 0.9001911289494297,
+      "n": 17
     }
   },
   "slow_variation": [
@@ -3938,6 +3994,11 @@
       "I3_of_2D_claim": null,
       "I3_DFS": 1794256,
       "match": true
+    },
+    {
+      "D": 17,
+      "automaton_states": 3623774,
+      "I3_of_2D_claim": null
     },
     {
       "D": 18,

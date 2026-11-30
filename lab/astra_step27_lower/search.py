@@ -1,9 +1,8 @@
 """Seek a strict improvement over 2/7. Feasible words are checked directly."""
 
 from fractions import Fraction
+import argparse
 from time import monotonic
-
-from ortools.sat.python import cp_model
 
 
 def verify(period, residues):
@@ -18,6 +17,8 @@ def verify(period, residues):
 
 
 def seek(period, target, seconds):
+    from ortools.sat.python import cp_model
+
     model = cp_model.CpModel()
     bits = [model.new_bool_var(f"x_{i}") for i in range(period)]
     model.add(bits[0] == 1)
@@ -40,8 +41,13 @@ def seek(period, target, seconds):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify-only", action="store_true")
+    args = parser.parse_args()
     witness = [0, 1, 3, 4, 9, 10, 12, 13]
     print(f"Verified baseline {verify(28, witness)} modulo 28 with {witness}.", flush=True)
+    if args.verify_only:
+        raise SystemExit(0)
     # The 8/27 upper bound at the previous cutoff prunes impossible targets.
     candidates = [31, 34, 38, 41, 44, 45, 48, 51, 52, 54, 55,
                   58, 62, 65, 69, 76, 79, 82, 83, 86, 89, 90, 97, 110]

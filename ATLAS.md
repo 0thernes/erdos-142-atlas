@@ -117,7 +117,7 @@ The sandwich is exact at the endpoints; the ratio is the **scale-change cost**.
 | 4 | 3/4, 2/3, 2/3, 3/5, 4/7, 4/7 |
 | 5 | 4/5, 4/5, 4/5, 4/5, 2/3 |
 
-The k=3 sequence is **not** a smooth function of D: a plateau at `2/3` (D=1,2), a drop to `1/2` (D=3), a plateau at `4/9` (D=4..8), then `2/5`, `4/11`, `1/3`, `56/177`, and a **6/19 plateau at D=13..16** (the last three computed 2026-11-29 with full certificates: period-19 word `0000000101001100101`, first newly-allowed step 19). The 4/9 plateau is forced by 54 of the 256 subsets of `{1..8}`; only 13 are inclusion-minimal sufficient families; the two four-step families are `{1,2,3,4}` and its dilate `{2,4,6,8}`. A single density value can represent many different constraint sets.
+The k=3 sequence is **not** a smooth function of D: a plateau at `2/3` (D=1,2), a drop to `1/2` (D=3), a plateau at `4/9` (D=4..8), then `2/5`, `4/11`, `1/3`, `56/177`, a **6/19 plateau at D=13..18** (14–18 computed 2026-11-29/30 with full certificates: period-19 word `0000000101001100101`, first newly-allowed step 19; D=18 has 7,207,773 states = I₃(36)), and then **β₃(D) = 8/27 exactly for D=19..26** (Neon4 Rust solver + independent Rust verifier + a C++ replay with 14,273,328 vertices and 19,925,242 edges; period-27 word `000001011010001000010000011`, first progression at step 27; the drop `6/19 − 8/27 = 10/513 ≈ 0.0195` is ten times the 56/177 micro-drop). The 4/9 plateau is forced by 54 of the 256 subsets of `{1..8}`; only 13 are inclusion-minimal sufficient families; the two four-step families are `{1,2,3,4}` and its dilate `{2,4,6,8}`. A single density value can represent many different constraint sets.
 
 ### 3.3 The 56/177 example
 

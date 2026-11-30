@@ -578,7 +578,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
     claims: List[Claim] = []
     bound_zoo_violations: List[dict] = []
 
-    # 1. FINDINGS.tsv (GLM canonical table)
+    # 1. FINDINGS.tsv (GLM atlas with Codex/Astra contributions)
     findings_path = ROOT / "FINDINGS.tsv"
     if findings_path.exists():
         with findings_path.open("r", encoding="utf-8", newline="") as fh:
@@ -590,7 +590,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
                 ev = [e.strip() for e in (row.get("evidence") or "").split(";") if e.strip()]
                 claims.append(Claim(
                     id=cid,
-                    seat="GLM",
+                    seat="Astra" if re.fullmatch(r"AS[0-9]+", cid) else "GLM",
                     zone=(row.get("zone") or "Meta").strip(),
                     cls=(row.get("class") or "").strip(),
                     statement=(row.get("finding") or "").strip(),
@@ -753,7 +753,7 @@ def main() -> None:
         "meta": {
             "engine": "lab/dedupe.py",
             "seat": "Neon 4 (Gemini)",
-            "date": "2026-11-29",
+            "date": "2026-11-30",
             "idempotent": idempotent,
         },
         "counts": first["counts"],
@@ -781,7 +781,7 @@ def main() -> None:
                 "SoS_2 + SA_2 blindness barrier >= N/2 (Lean 4.35.0)",
             ],
             "remaining_open_empty_cells": [
-                "exact alpha_{3,19} in [8/27, 875/2774]",
+                "exact beta_3([27])",
                 "all-N entropy ratio limit lim log2(I_3(N))/r_3(N)",
                 "human verification of Kiral 2026 log-log removal",
                 "explicit Raghavan constant",
