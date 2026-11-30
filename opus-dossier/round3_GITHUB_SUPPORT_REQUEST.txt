@@ -1,0 +1,18 @@
+GitHub Support request: remove cached views of purged files (sensitive-data removal)
+
+Repository: https://github.com/0thernes/erdos-142-atlas (public)
+Owner account: 0thernes
+
+On 2026-11-29 at about 23:51 PST we rewrote the history of `main` with git filter-repo and force-pushed (dbc8d68 → 49e0161). This removed third-party files that we are not licensed to redistribute: two arXiv PDFs under the arXiv non-exclusive distribution licence, their text extracts, and related copies. No open pull requests reference the old commits.
+
+Old commit SHAs that may still be cached (pre-rewrite history):
+- d29c37c (added opus-dossier/round2/sources/*, including raghavan_2603.27045v3.pdf and bls_1605.03172.pdf)
+- 2557ada, bc36201, ac9ec02, dbc8d68, and the earlier d93315d, fcf88fa, 8b23d8e, 7d2d775 (pre-rewrite ancestors)
+
+Paths removed from all history:
+opus-dossier/round2/sources/{raghavan_2603.27045v3.pdf, raghavan_2603.27045v3.pdf.txt, raghavan_2603.27045v3.html, raghavan_2603.27045v3_abs.html, raghavan_2603.27045v3_abs.html.txt, bls_1605.03172.pdf, bls_1605.03172.pdf.txt, bls_1605.03172_abs.html, bls_1605.03172_abs.html.txt, kiral_zenodo_24643030.pdf(.txt), mor_2607.17746v1.pdf(.txt), mor_2607.17746_abs.html(.txt), pollard_codex_manuscript.pdf(.txt), pollard_codex_diderot.html(.txt), pollard_codex_progression-free-counting.tex, apap_HEAD.tar.gz, apap_blueprint_home.html(.txt)}
+opus-dossier/sources/{preprints__Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026__paper.pdf, quasipoly_AP_paper.txt}
+
+Request: please run garbage collection and remove cached views of the dereferenced commits above, so that the purged files are no longer reachable by SHA.
+
+Submit at: https://support.github.com/contact (category: "Removing sensitive data"), signed in as 0thernes.

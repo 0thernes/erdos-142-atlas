@@ -66,6 +66,25 @@ Drafted by a delegated formalizer and **independently rebuilt by me** (exit 0, z
 
 **Scope:** OpenAI's theorem is a *hypothesis*. Unconditional closure of `variants.lower` needs a trusted build of openai/math's `manuscriptQuantitativeDensityTheorem` (G71).
 
+## 5b. L — Logical complexity of the rungs (what computation can never do)  [P]
+
+r_k(N) is computable (finite search), so each rung is an arithmetical sentence once f is a fixed computable function with computable real parameters:
+
+| Rung | Form | Complexity | Finitely refutable? |
+|---|---|---|---|
+| explicit bound r_k(N) ≤ N·exp(−c(log N)^β) for all N ≥ N₀ (explicit c, β, N₀) | ∀N | Π₁ | **yes**, one counterexample suffices |
+| quasipolynomial bound with *some* constants (Kelley–Meka form) | ∃c ∀N | Σ₂ | no |
+| r_k = o(N/log N) (`variants.lower`) | ∀ε ∃N₀ ∀N | Π₃ | no |
+| order of magnitude r_k ≍ f (L5) | ∃C ∀N (two-sided) | Σ₂ | no |
+| asymptotic r_k ~ f, fixed f (L6 = #142 for a candidate) | ∀ε ∃N₀ ∀N | Π₃ | **no** |
+| "some f in a class works" (ParametricAsymptotic) | ∃params ∀ε ∃N₀ ∀N | Σ₄ (with computable-real parameters) | no |
+| exponent β exists (L3) | ∃β ∀ε ∃N₀ ∀N | Σ₄ | no |
+
+**Consequences.**
+- **No amount of computation can refute any candidate asymptotic formula** (Π₃). Combined with the pre-asymptotic horizon (round 1 §6: about e^{1000}), data is epistemically inert for L3–L6 in both directions.
+- Π₃/Σ₄ sentences can in principle be independent of ZFC, unlike the Π₁ explicit-constant bounds. Nobody expects #142 to be independent, but no argument excludes it (G73).
+- **Uncanny inversion:** the *weaker* explicit-constant bounds are the only empirically refutable rungs. That is exactly where AI-generated claims (Kıral, OpenAI, Pollard–Codex) can be partly sanity-tested. The headline asymptotic claims cannot be.
+
 ## 6. Ledger additions
 
 | ID | Class | Finding |
@@ -79,3 +98,5 @@ Drafted by a delegated formalizer and **independently rebuilt by me** (exit 0, z
 | G70 | concern | The erratum was sent on the owner's standing instruction; its correctness rests on our reading of v3 (counterexample re-verified; the other points are typo-level) |
 | G71 | gap | `variants.lower` closure is conditional on a trusted build of openai/math (Lean v4.34.1, huge library, `enable_nanoda: false`); no independent rebuild exists |
 | G72 | gap | P1 gives indices = 1 only as λ → ∞; at fixed λ the pointwise window [r((λ+1)/2), λ] does not shrink; this is the exact quantitative form of the H1 gap |
+| G73 | blindspot | #142 for a fixed candidate f is a Π₃ sentence (not finitely refutable; independence from ZFC not excluded); no prior note recorded the arithmetical complexity of the rungs |
+| G74 | issue | A GitHub Support request to purge cached old SHAs needs the owner's signed-in web session; text prepared in `opus-dossier/round3_GITHUB_SUPPORT_REQUEST.txt` (no API exists) |
