@@ -6,7 +6,7 @@
 
 This repository is a research dossier, a findings register, a computational lab, and a build plan. It is not a claimed solution. It corrects the 2026 frontier, adds the missing difference-cutoff scale, and keeps every gap, hole, and blindspot it finds.
 
-- **Status:** working atlas, v0.3.1, 2026-12-01
+- **Status:** working atlas, v0.3.2, 2026-12-01
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
@@ -15,6 +15,8 @@ This repository is a research dossier, a findings register, a computational lab,
 - **Prior work:** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt`
 
 ---
+
+Read the [current academic edition](white-paper/INDEX.md), the [review of certified results](docs/research/SCIENTIFIC_REVIEW.md), the [27-repository Tsotchke inventory](docs/research/ECOSYSTEM.md) and the [contributor evidence record](docs/research/RESEARCH_PROVENANCE.md), and the [edition verification record](docs/research/EDITION_CHECKS.md).
 
 ## Sparse differences and a stronger three-term construction
 

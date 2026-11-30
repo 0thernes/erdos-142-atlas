@@ -7,6 +7,7 @@ rewrites the inner MANIFEST.sha256 over every pack file except itself.
 from __future__ import annotations
 
 import hashlib
+import json
 import urllib.error
 import urllib.request
 import zipfile
@@ -30,20 +31,19 @@ LINKS = [
 
 CHANGELOG = """# Changelog
 
-## 0.3.1 - 2026-12-01 (Manila)
+## {version} - {date}
 
-- Exact bounded-difference densities through cutoff 51. Two separate cutoff-39 verifiers agree.
-- Audited 27 public donor repositories. Included native Eshkol, TensorCore and Moonlab experiments.
-- Added the degree-four certificate, coefficient priority correction and remaining gaps.
+- Rebuilt the current edition from {finding_count} findings and {bound_count} bounds.
+- Integrated independent evidence, Eshkol experiments, review of scientific claims and contributor provenance in Appendices Q, R and S. Appendix P distinguishes native execution and inherited methods. Appendix T contains the new independent finite-length proof.
 
 ## 0.3.0 - 2026-12-01
 
-- Rebuilt from 427 findings / 104 bounds.
+- The final 0.3.0 research registers contained 427 findings and 106 bounds.
 - Added Appendix J (the Tsotchke 27-repo fit matrix), K (the beta_3(D) ladder to 38),
   L (the r_3/r_j separation and 1/62 density), M (round-2 SA and the five-tier
   hierarchy), N (the opposite-regime boundary table), O (complement triples).
-- Updated the abstract to the D=38 exact ladder, the D=39 interval, the SA_R2 limit
-  0.480612, and the Tsotchke experiments.
+- Updated the abstract to the D=38 exact ladder, the D=39 interval, the SA_R2 limiting upper bound
+  22829073/47500000, and the Tsotchke experiments.
 - 10 formats, INDEX, MANIFEST, LINK_STATUS and ZIP.
 
 ## 0.2.0 - 2026-11-30
@@ -56,7 +56,7 @@ CHANGELOG = """# Changelog
 - First ten-format pack.
 """
 
-HARDENING = """# Hardening log - Erdos #142 atlas white paper 0.3.1
+HARDENING = """# Hardening log - Erdos #142 atlas white paper {version}
 
 **Build:** 2026-12-01, from the live registers (`FINDINGS.tsv`, `BOUND_ZOO.csv`,
 `ZONES.csv`, `PORTALS.csv`) and the canonical Markdown sources.
@@ -75,7 +75,7 @@ HARDENING = """# Hardening log - Erdos #142 atlas white paper 0.3.1
 - Not peer reviewed. No human has checked every argument.
 - Erdős #142 remains open: no asymptotic formula, order of magnitude, or exponent
   limit is proved.
-- The last exact cutoff here is 51. Cutoff 52 remains open.
+- The exact cutoff range reaches D=51. The extremal density at 52 was unresolved in the signed-off research snapshot.
 - The r_3/r_65 density form depends on Raghavan's unrefereed 1/6 preprint.
 - The Lee-Yang fit is a finite power law over N<=24, not a phase-transition proof.
 - The annealer baseline is a heuristic and misses N=36,37.
@@ -104,8 +104,11 @@ def link_status() -> str:
 
 
 def main() -> None:
-    (WP / "CHANGELOG.md").write_text(CHANGELOG, encoding="utf-8", newline="\n")
-    (WP / "HARDENING_LOG.md").write_text(HARDENING, encoding="utf-8", newline="\n")
+    paper = json.loads((WP / "ERDOS_142_ATLAS.json").read_text(encoding="utf-8"))
+    fields = dict(version=paper["meta"]["version"], date=paper["meta"]["date"],
+                  finding_count=len(paper["findings"]), bound_count=len(paper["bounds"]))
+    (WP / "CHANGELOG.md").write_text(CHANGELOG.format(**fields), encoding="utf-8", newline="\n")
+    (WP / "HARDENING_LOG.md").write_text(HARDENING.format(**fields), encoding="utf-8", newline="\n")
     (WP / "LINK_STATUS.tsv").write_text(link_status(), encoding="utf-8", newline="\n")
 
     idx = WP / "INDEX.md"
@@ -123,9 +126,7 @@ def main() -> None:
 | `ERDOS_142_ATLAS.zip` | the whole pack as one archive |
 | `MANIFEST.sha256` | SHA-256 of every pack file except itself |
 
-**Appendices I–Q:** Google AI mine (I), Tsotchke fit matrix (J), beta_3(D) ladder (K),
-r_3/r_j separation (L), round-2 SA hierarchy (M), opposite-regime boundary (N),
-complement triples (O), multi-seat scientific review (P), cutoff-39 certificate (Q).
+**Appendices I–T** cover the original idea register, Tsotchke fit and execution, the density ladder, relaxation models, interval and complement results, contributor provenance, and independent proofs and finite checks.
 """
         idx.write_text(text, encoding="utf-8", newline="\n")
 
@@ -133,10 +134,9 @@ complement triples (O), multi-seat scientific review (P), cutoff-39 certificate 
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(WP.iterdir()):
             if p.is_file() and p.name not in {"ERDOS_142_ATLAS.zip", "MANIFEST.sha256"}:
-                info = zipfile.ZipInfo(p.name, (2026, 12, 1, 0, 0, 0))
-                info.compress_type = zipfile.ZIP_DEFLATED
-                info.external_attr = 0o100644 << 16
-                z.writestr(info, p.read_bytes())
+                item = zipfile.ZipInfo(p.name, date_time=(1980, 1, 1, 0, 0, 0))
+                item.compress_type = zipfile.ZIP_DEFLATED
+                z.writestr(item, p.read_bytes())
 
     manifest = []
     for p in sorted(WP.iterdir()):

@@ -10,7 +10,7 @@ Structure **98.6%** · Completion **95.7%** · Core complete **93.3%** · pass 6
 | pass | A04 | core | Usage examples | matched in README.md |
 | pass | A06 | core | LICENSE | found: LICENSE |
 | pass | A07 | core | CHANGELOG | matched in CHANGELOG.md |
-| pass | A08 | core | Semantic version, tags and a single version source | VERSION 0.3.1 matches CHANGELOG and CITATION |
+| pass | A08 | core | Semantic version, tags and a single version source | VERSION 0.3.2 matches CHANGELOG and CITATION |
 | pass | A09 | core | Automated tests that pass | test files found |
 | pass | A10 | core | Informational CI | workflow runs on push |
 | pass | A11 | recommended | Releases | matched in .github/workflows/ci.yml |
