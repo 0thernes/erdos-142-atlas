@@ -1,0 +1,64 @@
+# Merge log (append-only)
+
+Newest entries go at the bottom. Never edit or delete an entry. If an entry is wrong, add a correcting entry.
+
+## 2026-11-30 (PT): Grok seat merge, round 1
+
+- **Seat:** Grok Bot (Grok seat). Source files: `seats/grok-report.md` (R01–R71), `grok-dossier/FINDINGS_PROPOSED.tsv` and `grok-dossier/CONFLICTS_PROPOSED.tsv`, all from commit 65ef245.
+- **Base:** main `ea0e96de7c3c92d70a0314b84ffd1a873db333ce` (2026-11-30 00:48 PT). Prepared on the box by the seat and applied by the owner. Nothing was pushed by the seat.
+- **Files touched:**
+  - `scripts/gen_tables.py`: the source of FINDINGS.tsv and BOUND_ZOO.csv. Rows were added at the end of each section and nothing existing was edited.
+  - `FINDINGS.tsv` and `BOUND_ZOO.csv`: regenerated. Before the change, regeneration was byte-identical to HEAD apart from line endings.
+  - `seats/CONFLICTS.tsv`: rows appended.
+  - `seats/MERGE_LOG.md`: this new file.
+
+### Passes (MERGE_PROTOCOL §2)
+1. **Normalize.** Constants were checked in both bases. EHPS is 2√log₂(24/7) = 2.666539 in base 2 and 2√ln(24/7) = 2.220039 in natural logs. Behrend's 2√2 corresponds to 2√(2 ln 2) = 2.354820. 555tery (B050) is 2.219010.
+2. **Fingerprint.** Each seat row was compared with the 183 FINDINGS rows and 61 BOUND_ZOO rows on main, including everything added since the seat's snapshot: 830c244, AS01–AS19, D11–D17, X35–X37, B029H, B043–B052, ASB01–ASB10.
+   - One exact duplicate was **not appended**: R23 (D01 stale). It is already fixed in main: D01 was rewritten as historical with status fixed (ASB09).
+3. **Subsume.** Kept, citing the stronger or older row:
+   - GR01 ⊂ AS09 / C05 (T2 refuted). GR01 adds the unconditional Kelley–Meka refutation and the k≥4 refutation.
+   - GR30 ⊂ AS11 (proof-checked positive-target lemma). GR30 adds that S03 and S13 can close.
+   - GR25 ⊃ M04. M04 says N^{-2/k} is wrong; GR25 gives N^{-1/(k-1)} and replaces the "0.003" figure.
+4. **Conflict.** CP01–CP17 were appended in the file's column order (id, claim_a, claim_b, type, status, resolution).
+   - Seat status "proposed-resolved" became `open`, with resolution text "Proposed resolution (Grok seat): …".
+   - CP09 is `closed` as a duplicate of C05.
+   - CP10 is `fixed` (resolved in 830c244).
+   - CP12 is `closed`, with a pointer to B050.
+   - CP ids do not collide with the C or AS-C ids. The wider C-id collision across files is GR21, still open.
+5. **Cycle.** No new vicious cycle. GR26 records a benign definitional equivalence: D1 ⟺ O-C1 via the sandwich.
+6. **Stratify.**
+   - Object rows: GR39–GR41, GR68.
+   - Construction rows: GR47, GR64.
+   - Asymptotic rows: GR01, GR03, GR26, GR27, GR52, GR65.
+   - The rest are meta.
+7. **Fixed point.** After the merge, `python lab/dedupe.py` (run on a scratch copy, not committed) reports:
+   - 292 input claims (222 + 70), 0 duplicates merged.
+   - Fixed point 282 in / 8 out / 2 conflict; idempotent = True.
+   - 8 schema violations, all pre-existing: none are GR rows, and BOUND_ZOO has 0.
+8. **Self-audit.** `lab/dedupe.py` assigns any id not matching `AS[0-9]+` to the GLM seat (line 593). So until that line learns the `GR` prefix, the coverage matrix will credit GR rows to GLM. This is not changed here because it is outside the merge scope. Follow-up: add `"Grok" if re.fullmatch(r"GR[0-9]+", cid)`.
+9. **Idempotence.** Running `scripts/gen_tables.py` twice gives identical output. `python -m unittest discover -s lab/tests` passed all 25 tests after regeneration.
+
+### FINDINGS: 70 rows appended (GR01–GR71, without GR23)
+- **Id scheme.** Canonical id = `GR` + the seat number, so R04 becomes GR04. This follows the Astra precedent (AS01–AS19 kept a seat prefix) rather than the renumber-into-families example in MERGE_PROTOCOL §1, because `lab/dedupe.py` infers the seat from the prefix. Full map: R01→GR01, R02→GR02, R03→GR03, R04→GR04, R05→GR05, R06→GR06, R07→GR07, R08→GR08, R09→GR09, R10→GR10, R11→GR11, R12→GR12, R13→GR13, R14→GR14, R15→GR15, R16→GR16, R17→GR17, R18→GR18, R19→GR19, R20→GR20, R21→GR21, R22→GR22, R24→GR24, R25→GR25, R26→GR26, R27→GR27, R28→GR28, R29→GR29, R30→GR30, R31→GR31, R32→GR32, R33→GR33, R34→GR34, R35→GR35, R36→GR36, R37→GR37, R38→GR38, R39→GR39, R40→GR40, R41→GR41, R42→GR42, R43→GR43, R44→GR44, R45→GR45, R46→GR46, R47→GR47, R48→GR48, R49→GR49, R50→GR50, R51→GR51, R52→GR52, R53→GR53, R54→GR54, R55→GR55, R56→GR56, R57→GR57, R58→GR58, R59→GR59, R60→GR60, R61→GR61, R62→GR62, R63→GR63, R64→GR64, R65→GR65, R66→GR66, R67→GR67, R68→GR68, R69→GR69, R70→GR70, R71→GR71.
+- **By class:** blindspot 4, bug 2, concern 6, conflict 4, dilemma 2, error 21, gap 12, hole 4, issue 13, problem 2.
+- **By status:** accepted 1, fixed 5, open 61, refuted 3.
+  - Refuted: GR01, GR20, GR64. GR01 is refuted in the AS09 sense (the hypothesis T2 is refuted). **GR20 and GR64 are self-refuted seat claims**, kept per AGENTS:
+    - GR20: teorth #140 `formalized: no` is correct by teorth's schema.
+    - GR64: BOUND_ZOO B010 already lists Behrend's constant.
+  - Fixed: GR28, GR29, GR48, GR62, GR66. GR28 and GR29 were resolved in main by 830c244 and are kept for provenance. GR48 and GR66 were self-caught or closed in the seat. GR62 is superseded by this merge.
+- **Updated against main.**
+  - GR47 and GR55 now account for B050: the "constant < 2.220" signpost is already met, but ATLAS lines 188 and 399 still treat it as future.
+  - GR43 now names the 2.219010 constant and the draft at `/workspace/erdos142/upstream_tao.md`.
+  - GR19 now cites the plby/lean-proofs location of the #140 proof.
+
+### BOUND_ZOO: 8 rows appended (originals untouched)
+- Correction rows: B006R (Sanders exponent 6), B032R (cap-set record, "Edel"), B035R (R(3,k) constant), B037R (distinct-distances exponent), B038R (W(2,k) tower upper bound), B039R (DHJ attribution), B040R (Kakeya in R³).
+- Annotation row: B014N (strength position of B014).
+- Every row names the row it corrects and the GR finding that supports it.
+
+### Not done here (owner follow-ups)
+- Re-run `python lab/dedupe.py` and commit `lab/out/dedupe.json` and `coverage.csv` if you want the live outputs to include GR rows. The tests pass either way.
+- The `GR` seat-inference line in `lab/dedupe.py` (see pass 8).
+- Text corrections in ATLAS, AGENTS, FORMALIZATION and MERGE_PROTOCOL that the GR rows point to: GR11, GR25, GR33, GR37, GR50, GR54, GR55. They are recorded as findings, not applied.
+- The `grok-dossier/` copies of R20 and R64 still show them as open. The canonical status is in FINDINGS.
