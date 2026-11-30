@@ -133,3 +133,10 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - **Registers:** GR124–GR130 via `seats/grok-google-ai-findings.tsv` (regenerated FINDINGS.tsv). The novelty gate passes with 0 hits.
 - **Priority credited:** Astra (β₃ ladder, Lasserre-2 certificates); Neon c2e9592 (β₄ to 21, the 33/70 witness); lab/RATIO_NOTE.md and Opus FV142V.weakRatio_4096 (ratio remark).
 - **No other lane's file was edited.** The C13/C18 residuals are handed off in GR130.
+
+## 2026-11-30 PT: Grok white paper edition 2.0 and register repair (GR181–GR192)
+- **New paths, all mine:** `grok-dossier/WHITE_PAPER.md`, `grok-dossier/WHITE_PAPER.pdf` (edition 2.0, 22 pages), `grok-dossier/white-paper-build/` (sources, refs.bib, build script, verified references). Edition 1 was renamed with `git mv` to `grok-dossier/WHITE_PAPER_edition1.{md,pdf}`; its content is unchanged.
+- **Own files edited:** `grok-dossier/README.md` (stale "nothing pushed" line, E23), `grok-dossier/MANIFEST.sha256`, `seats/grok-results-ledger.tsv` (OP01 corrected, E19), `seats/grok-tsotchke-findings.tsv` (GR181–GR192 appended), `grok-dossier/tsotchke-lab/results/eshkol_top_coeffs.out` (N=65 recount).
+- **Registers:** regenerated `FINDINGS.tsv` (483 rows). This also repairs the CI "Register fixed point" failure that my commit 3649ea1 caused (GR182, E17).
+- **Shared file, minimal edit:** `scripts/make_standard_docs.py` now reads `VERSION` for the CLAIMS.md header instead of the hard-coded `0.1.0` (GR183, E18). The change is three lines. Regenerated `CLAIMS.md` and `data/MANIFEST.sha256`.
+- **Handoffs (not edited, owners' files):** E07/E08/E10/E11 residual sentences (GR189), `lab/EXPERIMENTS_2026-11-30.md:9` (GR184), Neon C18 wording (GR185), the 1/9 refereed status in ATLAS.md:17 and FRONTIER.md:23 (GR187), ATLAS.md:136 on 5/41 (GR188).

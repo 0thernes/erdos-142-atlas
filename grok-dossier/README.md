@@ -1,12 +1,13 @@
 # grok-dossier: the Grok seat for Erdős #142
 
-This folder holds new files only. No existing file in the atlas repo was edited, and nothing was posted, pushed or proposed upstream.
+This folder is the Grok seat's working area. Round 1 (29 Nov 2026) added new files only. From round 4 on, the seat also commits and pushes to `main` under the merge protocol: shared files get minimal additive edits, each logged in `../seats/MERGE_LOG.md`. Nothing has been posted or proposed upstream.
 
 | file | what |
 |---|---|
 | `../seats/grok.md` | seat charter: role, lenses, declared biases, scoring stance |
 | `../seats/grok-report.md` | claim table R01–R71 (MERGE_PROTOCOL format), audit of each seat, Shapley estimate, falsifiers |
-| `WHITE_PAPER.md` / `WHITE_PAPER.pdf` | full argument: claims ledger, corrected frontier, audit, lenses, computations, game theory, self-model |
+| `WHITE_PAPER.md` / `WHITE_PAPER.pdf` | **edition 2.0** (30 Nov 2026, atlas v0.3.6): claims ledger, state of the art with verified references, theorems with status, computational records, novelty assessment, full errata (E01–E27), reproducibility, attribution, open questions, risks and gaps, statements. Sources and build in `white-paper-build/` |
+| `WHITE_PAPER_edition1.md` / `.pdf` | edition 1 (29 Nov 2026), kept unchanged |
 | `FINDINGS_PROPOSED.tsv` | the R-rows in FINDINGS.tsv format (CRLF, same 8 columns). Each evidence cell names the overlapping FINDINGS id. Waiting for the owner to merge. |
 | `CONFLICTS_PROPOSED.tsv` | CP01–CP17 in the seats/CONFLICTS.tsv column order. Prefix CP avoids the C-id collision (R21). |
 | `SOURCES.md` | live sweep: URLs, fetch date 2026-11-29 PT, sha256 of local copies, negative results |

@@ -1,0 +1,323 @@
+{
+ "arXiv:2302.05537": {
+  "title": "Strong Bounds for 3-Progressions",
+  "authors": [
+   "Kelley, Zander",
+   "Meka, Raghu"
+  ],
+  "published": "2023/02/10"
+ },
+ "arXiv:2309.02353": {
+  "title": "An improvement to the Kelley-Meka bounds on three-term arithmetic progressions",
+  "authors": [
+   "Bloom, Thomas F.",
+   "Sisask, Olof"
+  ],
+  "published": "2023/09/05"
+ },
+ "arXiv:2302.07211": {
+  "title": "The Kelley--Meka bounds for sets free of three-term arithmetic progressions",
+  "authors": [
+   "Bloom, Thomas F.",
+   "Sisask, Olof"
+  ],
+  "published": "2023/02/14"
+ },
+ "arXiv:2007.03528": {
+  "title": "Breaking the logarithmic barrier in Roth's theorem on arithmetic progressions",
+  "authors": [
+   "Bloom, Thomas F.",
+   "Sisask, Olof"
+  ],
+  "published": "2020/07/07"
+ },
+ "arXiv:2603.27045": {
+  "title": "Improved Bounds for 3-Progressions",
+  "authors": [
+   "Raghavan, Rushil"
+  ],
+  "published": "2026/03/27"
+ },
+ "arXiv:2406.12290": {
+  "title": "Improving Behrend's construction: Sets without arithmetic progressions in integers and over finite fields",
+  "authors": [
+   "Elsholtz, Christian",
+   "Hunter, Zach",
+   "Proske, Laura",
+   "Sauermann, Lisa"
+  ],
+  "published": "2024/06/18"
+ },
+ "arXiv:1705.01703": {
+  "title": "New bounds for Szemer\\'edi's theorem, III: A polylogarithmic bound for $r_4(N)$",
+  "authors": [
+   "Green, Ben",
+   "Tao, Terence"
+  ],
+  "published": "2017/05/04"
+ },
+ "arXiv:2402.17995": {
+  "title": "Improved Bounds for Szemer\\'{e}di's Theorem",
+  "authors": [
+   "Leng, James",
+   "Sah, Ashwin",
+   "Sawhney, Mehtaab"
+  ],
+  "published": "2024/02/28"
+ },
+ "arXiv:0811.3057": {
+  "title": "Sets of integers that do not contain long arithmetic progressions",
+  "authors": [
+   "O'Bryant, Kevin"
+  ],
+  "published": "2008/11/19"
+ },
+ "arXiv:0907.2831": {
+  "title": "Finite Analogs of Szemer\\'edi's Theorem",
+  "authors": [
+   "Raff, Paul",
+   "Zeilberger, Doron"
+  ],
+  "published": "2009/07/16"
+ },
+ "arXiv:2401.06283": {
+  "title": "Complete $3$-term arithmetic progression free sets of small size in vector spaces and other abelian groups",
+  "authors": [
+   "Csajbók, Bence",
+   "Nagy, Zoltán Lóránt"
+  ],
+  "published": "2024/01/11"
+ },
+ "arXiv:1405.5800": {
+  "title": "A quantitative improvement for Roth's theorem on arithmetic progressions",
+  "authors": [
+   "Bloom, Thomas F."
+  ],
+  "published": "2014/05/22"
+ },
+ "arXiv:2606.04016": {
+  "title": "Witness-split + window-cardinality refinement for $r_3(N)$: Architecture, empirical results, and a structural hard pocket",
+  "authors": [
+   "Ergezer, Mehmet"
+  ],
+  "published": "2026/05/31"
+ },
+ "arXiv:2605.13171": {
+  "title": "Formal Conjectures: An Open and Evolving Benchmark for Verified Discovery in Mathematics",
+  "authors": [
+   "Firsching, Moritz",
+   "Lezeau, Paul",
+   "Mercuri, Salvatore",
+   "Horváth, Miklós Z.",
+   "Dillies, Yaël",
+   "Sönne, Calle",
+   "Wieser, Eric",
+   "Zhang, Fred",
+   "Hubert, Thomas",
+   "Arcas, Blaise Agüera y",
+   "Kohli, Pushmeet"
+  ],
+  "published": "2026/05/13"
+ },
+ "doi:10.1073/pnas.32.12.331": {
+  "title": "On Sets of Integers Which Contain No Three Terms in Arithmetical Progression",
+  "authors": [
+   "F. A. Behrend"
+  ],
+  "container": "Proceedings of the National Academy of Sciences",
+  "year": 1946,
+  "volume": "32",
+  "page": "331-332",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.1073/pnas.28.12.561": {
+  "title": "On Sets of Integers Which Contain No Three Terms in Arithmetical Progression",
+  "authors": [
+   "R. Salem",
+   "D. C. Spencer"
+  ],
+  "container": "Proceedings of the National Academy of Sciences",
+  "year": 1942,
+  "volume": "28",
+  "page": "561-563",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.4064/aa-27-1-199-245": {
+  "title": "On sets of integers containing k elements in arithmetic progression",
+  "authors": [
+   "E. Szemerédi"
+  ],
+  "container": "Acta Arithmetica",
+  "year": 1975,
+  "volume": "27",
+  "page": "199-245",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.1112/jlms/s1-28.1.104": {
+  "title": "On Certain Sets of Integers",
+  "authors": [
+   "K. F. Roth"
+  ],
+  "container": "Journal of the London Mathematical Society",
+  "year": 1953,
+  "volume": "s1-28",
+  "page": "104-109",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.4007/annals.2011.174.1.20": {
+  "title": "On Roth's theorem on progressions",
+  "authors": [
+   "Tom Sanders"
+  ],
+  "container": "Annals of Mathematics",
+  "year": 2011,
+  "volume": "174",
+  "page": "619-636",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.1137/0403036": {
+  "title": "A Hierarchy of Relaxations between the Continuous and Convex Hull Representations for Zero-One Programming Problems",
+  "authors": [
+   "Hanif D. Sherali",
+   "Warren P. Adams"
+  ],
+  "container": "SIAM Journal on Discrete Mathematics",
+  "year": 1990,
+  "volume": "3",
+  "page": "411-430",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.1137/S1052623400366802": {
+  "title": "Global Optimization with Polynomials and the Problem of Moments",
+  "authors": [
+   "Jean B. Lasserre"
+  ],
+  "container": "SIAM Journal on Optimization",
+  "year": 2001,
+  "volume": "11",
+  "page": "796-817",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.4064/aa-34-1-81-90": {
+  "title": "On permutations containing no long arithmetic progressions",
+  "authors": [
+   "J. Davis",
+   "R. Entringer",
+   "R. Graham",
+   "G. Simmons"
+  ],
+  "container": "Acta Arithmetica",
+  "year": 1977,
+  "volume": "34",
+  "page": "81-90",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.37236/546": {
+  "title": "Sets of Integers that do not Contain Long Arithmetic Progressions",
+  "authors": [
+   "Kevin O'Bryant"
+  ],
+  "container": "The Electronic Journal of Combinatorics",
+  "year": 2011,
+  "volume": "18",
+  "page": null,
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.1109/FOCS57990.2023.00059": {
+  "title": "Strong Bounds for 3-Progressions",
+  "authors": [
+   "Zander Kelley",
+   "Raghu Meka"
+  ],
+  "container": "2023 IEEE 64th Annual Symposium on Foundations of Computer Science (FOCS)",
+  "year": 2023,
+  "volume": null,
+  "page": "933-973",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.2140/ent.2023.2.15": {
+  "title": "The Kelley–Meka bounds for sets free of\nthree-term arithmetic progressions",
+  "authors": [
+   "Thomas F. Bloom",
+   "Olof Sisask"
+  ],
+  "container": "Essential Number Theory",
+  "year": 2023,
+  "volume": "2",
+  "page": "15-44",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.1112/S0025579317000316": {
+  "title": "NEW BOUNDS FOR SZEMERÉDI'S THEOREM, III: A POLYLOGARITHMIC BOUND FOR",
+  "authors": [
+   "Ben Green",
+   "Terence Tao"
+  ],
+  "container": "Mathematika",
+  "year": 2017,
+  "volume": "63",
+  "page": "944-1040",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.1016/j.jcta.2025.106061": {
+  "title": "Complete 3-term arithmetic progression free sets of small size in vector spaces and other abelian groups",
+  "authors": [
+   "Bence Csajbók",
+   "Zoltán Lóránt Nagy"
+  ],
+  "container": "Journal of Combinatorial Theory, Series A",
+  "year": 2025,
+  "volume": "215",
+  "page": "106061",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.1137/040609574": {
+  "title": "Solving Lift-and-Project Relaxations of Binary Integer Programs",
+  "authors": [
+   "Samuel Burer",
+   "Dieter Vandenbussche"
+  ],
+  "container": "SIAM Journal on Optimization",
+  "year": 2006,
+  "volume": "16",
+  "page": "726-750",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.1017/S0080454100017726": {
+  "title": "XXIV.—Sets of Integers Containing not more than a Given Number of Terms in Arithmetical Progression",
+  "authors": [
+   "R. A. Rankin"
+  ],
+  "container": "Proceedings of the Royal Society of Edinburgh. Section A. Mathematical and Physical Sciences",
+  "year": 1961,
+  "volume": "65",
+  "page": "332-344",
+  "update-to": null,
+  "relation": []
+ },
+ "doi:10.1112/jlms/jdw010": {
+  "title": "A quantitative improvement for Roth's theorem on arithmetic progressions: Table 1.",
+  "authors": [
+   "T. F. Bloom"
+  ],
+  "container": "Journal of the London Mathematical Society",
+  "year": 2016,
+  "volume": "93",
+  "page": "643-663",
+  "note": "Crossref title carries a stray \": Table 1.\" suffix"
+ }
+}

@@ -1,4 +1,4 @@
-3978458dfb8336ba57f08f473c72f7c75b1c77af7a294f9cc947e60fe106ef5f  ../lab/out/beta3.csv
+acff14fc435f01739da4d5fd24ffc7b83fcdae76b3d97cfa67824c4d5ffa113b  ../lab/out/beta3.csv
 7b4ca2ed585395397a27a4f0cff8ed8ee281af1ec51766f37f4d60912e146281  ../lab/out/beta3_D14.json
 a917af4a167576dc853362a05cd11b65a20990dd2ac92f83b2ce967b9996deb3  ../lab/out/beta3_D15.json
 b34605454412329fe6d82d60b5517e3aa248fea53849d5c4d1ba9c565f28184b  ../lab/out/beta3_D16.json
@@ -7,7 +7,7 @@ c3357f859fee53cabe426593ac9f3f4e181f56ce68a57c0843c87227199b8ac2  ../lab/out/bet
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/beta3_D19.json
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/beta3_D20.json
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/beta3_D27_rust.json
-260052449c9cfbe73777e0b5d9c13b5e8de16ac79a918425f3d958d8a9d65ea8  ../lab/out/beta_decay.json
+d701e0e91d9be955c46357b5ce0d2aa1891b41e00883c8d714eca2fac4dc8f8f  ../lab/out/beta_decay.json
 0733f5a14aab6ab58c25b3db3a553f7189e62f871753f63ade6d734a1bc2be99  ../lab/out/coverage.csv
 862565343773678800e6b4c2494927ec69544dfc675e36afc797a22357a01a4f  ../lab/out/dedupe.json
 43536e5097a9c20590d34fbf70fed5ab872023b10fde5a6746a187af5d04ede7  ../lab/out/entropy.json
@@ -16,7 +16,7 @@ a8543c1784668efef0a0a5bd34c52dab1c6a4677afe5c525704f72861eb8cfb0  ../lab/out/exp
 6bf542d9baa4c8f80436dc60c49d8df8cccfa6ffd98b20ab0e62b265ab8bcfb9  ../lab/out/experiments_b.json
 c69d8ae2ac3807a40f0f17093bce58f3a12f917ac6fe6e5571cf05158d693abb  ../lab/out/mixed_radix.json
 d39e101a197a1de18439bd0a9d55e0ca1ef1b5f04cf08e93df983197193efe53  ../lab/out/r3_212_milp.json
-151236e150b5af02df57bb8ca7746200256f921be5ed46bebfb24a9f684ccea3  ../lab/out/results.json
+38ffd40ff1054a446ef595763fc9b8b10492f8f1123a9c8a975c01e87752ae0a  ../lab/out/results.json
 a807050c45d62a0c96ac346bce60012b3e3f402167a68377287a4d2b624c61c4  ../lab/out/run_log.json
 4290c4a3860adea0448807dd407b4dced991d0ccc05417b2e3260a392432246a  ../lab/out/tsotchke_fit.json
 359d5ef325562f6d1fcd08ef4ad6df9a8fa15ac86e46ad9620d48ba4a8749edf  ../mcode-lab/results/bounded_period_sweep.json

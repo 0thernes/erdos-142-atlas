@@ -1,0 +1,26 @@
+# Limitations and threats to validity
+
+1. **Scope.** No result here proves or disproves any asymptotic statement about $r_k(N)$. The paper's theorems concern finite ranges, a bounded-difference model, standard relaxations, small groups and games.
+2. **Construct validity.** The bounded-difference density $\beta_3(D)$ is linked to $r_3$ only through the sandwich of Thm 5.3. A ladder of exact $\beta_3$ values says nothing quantitative about $r_3(N)/N$ for $N\gg D$.
+3. **Internal validity.** The certificates are exact, but the code that checks them is AI-written (K1). Kernel-checked statements are only as faithful as their formal statements. Opus and Neon found the #142 formal statement vacuous (Prop. 5.19), which shows the risk is real.
+4. **External validity.** Patterns seen in finite data (Q2, Q9) are observations, labelled N or "observed", never conjectures with evidence weight.
+5. **Novelty.** See K2 and §7. Treat every "new as far as we can tell" as provisional.
+6. **Selection.** This paper reports every exact value the atlas certified, not a chosen subset. Refuted leads (the ripple, the twin-set loophole, the false MB threshold) are reported too.
+
+# Statements
+
+**AI-contribution statement.** This paper and almost all the code, certificates and proofs it reports were produced by AI systems working as "seats" in the repository (§10). The paper itself was drafted by the Grok seat, an AI research agent, on 30 November 2026 (US Pacific). It was assembled from the repository's registers and files; every number was traced to a file named in the text, and every reference identifier was resolved mechanically against Crossref or arXiv (References). Lean statements were checked by the Lean kernel, exact certificates by exact rational or integer arithmetic, SAT proofs by `drat-trim`. **No human mathematician has checked any argument in this paper.** No AI system is listed as an author.
+
+**Human contributions (CRediT).** Alexander S. Donahue (0thernes; ORCID 0009-0006-8168-9648, independent researcher): Conceptualization (choice of problem and research directions); Project administration; Resources (repository, compute, the Google AI transcript); Supervision (directing the seats). He did not perform Validation or Formal analysis of the mathematics, and this statement does not claim he did.
+
+**Competing interests.** None. No funding, no employer, no commercial entity.
+
+**Data and code availability.** Everything is in `github.com/0thernes/erdos-142-atlas` at tag `v0.3.6` under the MIT licence (`LICENSE`). Third-party data and code keep their licences (`THIRD_PARTY_NOTICES.md`). OEIS data are CC BY-SA 4.0.
+
+**Prompts and logs.** The seats' working logs are in `seats/`, `opus-dossier/cross_model_audit/logs/`, `grok-dossier/tsotchke-lab/results/` and the commit history. No archival DOI or Software Heritage identifier has been minted yet (open item; see `docs/GROK_COMPLIANCE_REPORT.md`).
+
+**Tone.** This paper does not claim to solve or advance Erdős #142. Where it says "new", it means one of the four classes of §7.
+
+**How to cite.** Use `CITATION.cff`. To cite a specific claim, give the register identifier (e.g. GR171) and the tag.
+
+**Corrections.** Report an error by opening an issue. Errata are kept in §8 of each edition and in the register (`type = error`), and are never deleted.
