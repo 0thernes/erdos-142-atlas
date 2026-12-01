@@ -3,7 +3,7 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 | directory | files |
 |---|---|
 | `lab` | 348 |
-| `erdos142-opus-computation` | 278 |
+| `erdos142-opus-computation` | 282 |
 | `grok-dossier` | 268 |
 | `"research_notes` | 186 |
 | `papers` | 164 |
