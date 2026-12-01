@@ -1,0 +1,5 @@
+'Cutoff22Induction.all_words' depends on axioms: [propext, Quot.sound]
+'Cutoff22Induction.closed_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff22Induction.calibrated_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff22Induction.calibrated_reject' does not depend on any axioms
+'Cutoff22Induction.density_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]

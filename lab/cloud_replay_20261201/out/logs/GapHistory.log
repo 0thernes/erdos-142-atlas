@@ -1,0 +1,8 @@
+'GapHistory.permits_candidates' depends on axioms: [propext, Quot.sound]
+'GapHistory.successor_trim' depends on axioms: [propext, Quot.sound]
+'GapHistory.one_less_age_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapHistory.history_iff' depends on axioms: [propext, Quot.sound]
+'GapHistory.advance_iff' depends on axioms: [propext, Quot.sound]
+'GapHistory.admissible_appendGap' depends on axioms: [propext, Quot.sound]
+'GapHistory.history_appendGap' depends on axioms: [propext, Quot.sound]
+'GapHistory.permits_congr' depends on axioms: [propext, Quot.sound]

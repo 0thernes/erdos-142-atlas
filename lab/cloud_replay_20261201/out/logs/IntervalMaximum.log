@@ -1,0 +1,5 @@
+'Erdos142Patched.interval_length_le_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.interval_r_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.r_is_interval_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.zero_length_no_admissible' does not depend on any axioms
+'Erdos142Patched.r_one_term' depends on axioms: [propext, Classical.choice, Quot.sound]
