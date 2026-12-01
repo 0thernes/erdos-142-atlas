@@ -337,5 +337,43 @@ for lane, items in lanes:
         s.append(f'"{it}" [label="{lab}"]; "{lane}" -> "{it}";')
 dot("fig_taxonomy", "\n".join(s) + "}")
 
+# Claims of P1 -> the evidence that checks them (Lean modules, certificate verifiers), from the Lean coverage table.
+cov = tsv("grok-dossier/lean-coverage/coverage.tsv")
+lean_def = defaultdict(set)
+for f in git("ls-files", "*.lean").split():
+    if "/.lake/" in f:
+        continue
+    for m in re.finditer(r"^\s*(?:private\s+)?(?:theorem|lemma|def|abbrev)\s+([A-Za-z_][\w.']*)", (ROOT / f).read_text(encoding="utf-8", errors="replace"), re.M):
+        lean_def[m.group(1).split(".")[-1]].add(f)
+NS_HINT = {"GrokStmt": "grok-dossier/lean-ci/proofs/", "GrokFinite": "grok-dossier/lean-core/", "GrokFV142Variants": "GrokFV142Variants.lean",
+           "FormalAudit": "FormalAudit.lean", "StrictPrefix28": "StrictPrefix28.lean", "FiveTermCutoffs": "FiveTermCutoffs.lean", "CyclicDensity": "CyclicDensity.lean"}
+def evidence_files(text):
+    base = {Path(f).name: f for fs in lean_def.values() for f in fs}
+    out = {f if "/" in f else base.get(f, f) for f in re.findall(r"[\w./-]+\.lean", text)}
+    for ns, ident in re.findall(r"\b(" + "|".join(NS_HINT) + r")\.([A-Za-z_][\w']*)", text):
+        out |= {f for f in lean_def.get(ident, ()) if NS_HINT[ns] in f}
+    return out
+STATUS_COL = {"proved": "#1b9e77", "decide": "#66c2a5", "partial": "#fdb863", "statement": "#fee0b6", "open": "#e66101",
+              "not formalizable now": "#d9d9d9", "not formalizable": "#f0f0f0"}
+CHECKERS = [("C++", "C++ certificate verifiers\n(three agreeing programs)"), ("Python", "exact-rational Python verifiers"),
+            ("cake_lpr", "SAT proofs checked by cake_lpr\n(formally verified checker)"), ("floating-point", "floating-point solver output\n(no certificate)"),
+            ("numerical", "floating-point solver output\n(no certificate)"), ("unrefereed", "external unrefereed bound")]
+s = ['digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.06, ranksep=0.9]; node [fontsize=7, fontname="DejaVu Serif", shape=box, style="rounded,filled", height=0.2]; edge [arrowsize=0.4, color="#555555"];']
+ev_nodes = {}
+for r in cov:
+    if r["status"] == "not formalizable":
+        continue
+    s.append(f'"{r["id"]}" [fillcolor="{STATUS_COL.get(r["status"], "#ffffff")}", label="{r["id"]} ({r["status"]})"];')
+    for f in sorted(evidence_files(r["lean"])):
+        ev_nodes[f] = "lean"; s.append(f'"{r["id"]}" -> "{f}";')
+    for key, label in CHECKERS:
+        if key in r["note"] or key in r["lean"]:
+            ev_nodes[label] = "checker"; s.append(f'"{r["id"]}" -> "{label}" [style=dashed];')
+for n, kind in sorted(ev_nodes.items()):
+    s.append(f'"{n}" [shape={"component" if kind == "lean" else "cylinder"}, fillcolor="{"#e8f0fe" if kind == "lean" else "#f7f7f7"}"];')
+dot("fig_claim_evidence", "\n".join(s) + "}")
+fact("claim_evidence_claims", sum(1 for r in cov if r["status"] != "not formalizable"), "grok-dossier/lean-coverage/coverage.tsv")
+fact("claim_evidence_lean_files", sum(1 for k in ev_nodes.values() if k == "lean"), "grok-dossier/lean-coverage/coverage.tsv + git ls-files *.lean")
+
 (GEN / "facts.json").write_text(json.dumps({"facts": F, "sources": SRC}, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
 print("facts:", len(F), "tables:", len(list(GEN.glob("t_*.md"))), "figures:", len(list(FIG.glob("*.pdf"))))

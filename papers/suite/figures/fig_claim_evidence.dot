@@ -1,0 +1,113 @@
+digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.06, ranksep=0.9]; node [fontsize=7, fontname="DejaVu Serif", shape=box, style="rounded,filled", height=0.2]; edge [arrowsize=0.4, color="#555555"];
+"L5.1" [fillcolor="#1b9e77", label="L5.1 (proved)"];
+"L5.1" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
+"L5.2" [fillcolor="#fdb863", label="L5.2 (partial)"];
+"L5.2" -> "lab/atlas_review_20261130/FiveTermCutoffs.lean";
+"L5.2" -> "lab/atlas_review_20261130/StrictPrefix28.lean";
+"T5.3" [fillcolor="#1b9e77", label="T5.3 (proved)"];
+"T5.3" -> "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean";
+"T5.3" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
+"T5.4" [fillcolor="#fdb863", label="T5.4 (partial)"];
+"T5.4" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
+"T5.4" -> "lab/atlas_review_20261130/FiveTermCutoffs.lean";
+"T5.4" -> "lab/atlas_review_20261130/StrictPrefix28.lean";
+"T5.4" -> "C++ certificate verifiers
+(three agreeing programs)" [style=dashed];
+"T5.5" [fillcolor="#fee0b6", label="T5.5 (statement)"];
+"T5.5" -> "grok-dossier/lean-ci/proofs/GrokFV142Variants.lean";
+"T5.5" -> "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean";
+"T5.5" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
+"T5.6" [fillcolor="#fdb863", label="T5.6 (partial)"];
+"T5.6" -> "grok-dossier/lean-core/GrokFinite.lean";
+"T5.6" -> "lab/atlas_review_20261130/CyclicDensity.lean";
+"T5.6" -> "lean/FiniteFrontier.lean";
+"T5.6" -> "C++ certificate verifiers
+(three agreeing programs)" [style=dashed];
+"P5.7" [fillcolor="#fdb863", label="P5.7 (partial)"];
+"P5.7" -> "grok-dossier/lean-core/GrokFinite.lean";
+"P5.8" [fillcolor="#fee0b6", label="P5.8 (statement)"];
+"P5.8" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
+"P5.8" -> "external unrefereed bound" [style=dashed];
+"C5.9" [fillcolor="#fee0b6", label="C5.9 (statement)"];
+"C5.9" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
+"T5.10" [fillcolor="#fdb863", label="T5.10 (partial)"];
+"T5.10" -> "neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean";
+"T5.10" -> "exact-rational Python verifiers" [style=dashed];
+"T5.11" [fillcolor="#d9d9d9", label="T5.11 (not formalizable now)"];
+"T5.11" -> "floating-point solver output
+(no certificate)" [style=dashed];
+"L5.12" [fillcolor="#e66101", label="L5.12 (open)"];
+"T5.13" [fillcolor="#fdb863", label="T5.13 (partial)"];
+"T5.13" -> "grok-dossier/lean-core/GrokFinite.lean";
+"T5.13" -> "exact-rational Python verifiers" [style=dashed];
+"P5.14" [fillcolor="#d9d9d9", label="P5.14 (not formalizable now)"];
+"P5.14" -> "floating-point solver output
+(no certificate)" [style=dashed];
+"P5.15" [fillcolor="#d9d9d9", label="P5.15 (not formalizable now)"];
+"P5.15" -> "floating-point solver output
+(no certificate)" [style=dashed];
+"P5.16" [fillcolor="#fdb863", label="P5.16 (partial)"];
+"P5.16" -> "grok-dossier/lean-core/GrokFinite.lean";
+"P5.16" -> "lean/FiniteFrontier.lean";
+"T5.17" [fillcolor="#fdb863", label="T5.17 (partial)"];
+"T5.17" -> "neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean";
+"T5.17" -> "neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean";
+"T5.17" -> "neon4-dossier/lean/Neon4Erdos142/ExactWitnesses.lean";
+"T5.17" -> "neon4-dossier/lean/Neon4Erdos142/Saturation.lean";
+"T5.18" [fillcolor="#1b9e77", label="T5.18 (proved)"];
+"T5.18" -> "neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean";
+"P5.19" [fillcolor="#1b9e77", label="P5.19 (proved)"];
+"P5.19" -> "neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean";
+"P5.20" [fillcolor="#1b9e77", label="P5.20 (proved)"];
+"P5.20" -> "neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean";
+"P5.21" [fillcolor="#d9d9d9", label="P5.21 (not formalizable now)"];
+"P5.22" [fillcolor="#d9d9d9", label="P5.22 (not formalizable now)"];
+"E12" [fillcolor="#66c2a5", label="E12 (decide)"];
+"E12" -> "grok-dossier/lean-core/GrokFinite.lean";
+"E19" [fillcolor="#66c2a5", label="E19 (decide)"];
+"E19" -> "grok-dossier/lean-core/GrokFinite.lean";
+"E24" [fillcolor="#66c2a5", label="E24 (decide)"];
+"E24" -> "grok-dossier/lean-core/GrokFinite.lean";
+"E29" [fillcolor="#66c2a5", label="E29 (decide)"];
+"E29" -> "grok-dossier/lean-core/GrokFinite.lean";
+"E13" [fillcolor="#d9d9d9", label="E13 (not formalizable now)"];
+"E21" [fillcolor="#fdb863", label="E21 (partial)"];
+"E07" [fillcolor="#d9d9d9", label="E07 (not formalizable now)"];
+"E10" [fillcolor="#d9d9d9", label="E10 (not formalizable now)"];
+"P-2" [fillcolor="#66c2a5", label="P-2 (decide)"];
+"P-2" -> "grok-dossier/lean-core/GrokFinite.lean";
+"P-7" [fillcolor="#66c2a5", label="P-7 (decide)"];
+"P-7" -> "grok-dossier/lean-core/GrokFinite.lean";
+"B3.22L" [fillcolor="#66c2a5", label="B3.22L (decide)"];
+"B3.22L" -> "grok-dossier/lean-core/GrokFinite.lean";
+"B3.22U" [fillcolor="#fdb863", label="B3.22U (partial)"];
+"B3.22U" -> "grok-dossier/lean-core/GrokFinite.lean";
+"B3.22U" -> "C++ certificate verifiers
+(three agreeing programs)" [style=dashed];
+"RKFIN" [fillcolor="#fdb863", label="RKFIN (partial)"];
+"RKFIN" -> "SAT proofs checked by cake_lpr
+(formally verified checker)" [style=dashed];
+"FC142" [fillcolor="#fee0b6", label="FC142 (statement)"];
+"C++ certificate verifiers
+(three agreeing programs)" [shape=cylinder, fillcolor="#f7f7f7"];
+"SAT proofs checked by cake_lpr
+(formally verified checker)" [shape=cylinder, fillcolor="#f7f7f7"];
+"exact-rational Python verifiers" [shape=cylinder, fillcolor="#f7f7f7"];
+"external unrefereed bound" [shape=cylinder, fillcolor="#f7f7f7"];
+"floating-point solver output
+(no certificate)" [shape=cylinder, fillcolor="#f7f7f7"];
+"grok-dossier/lean-ci/proofs/GrokFV142Variants.lean" [shape=component, fillcolor="#e8f0fe"];
+"grok-dossier/lean-ci/proofs/GrokSandwichLower.lean" [shape=component, fillcolor="#e8f0fe"];
+"grok-dossier/lean-ci/proofs/GrokStatements.lean" [shape=component, fillcolor="#e8f0fe"];
+"grok-dossier/lean-core/GrokFinite.lean" [shape=component, fillcolor="#e8f0fe"];
+"lab/atlas_review_20261130/CyclicDensity.lean" [shape=component, fillcolor="#e8f0fe"];
+"lab/atlas_review_20261130/FiveTermCutoffs.lean" [shape=component, fillcolor="#e8f0fe"];
+"lab/atlas_review_20261130/StrictPrefix28.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/FiniteFrontier.lean" [shape=component, fillcolor="#e8f0fe"];
+"neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean" [shape=component, fillcolor="#e8f0fe"];
+"neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean" [shape=component, fillcolor="#e8f0fe"];
+"neon4-dossier/lean/Neon4Erdos142/ExactWitnesses.lean" [shape=component, fillcolor="#e8f0fe"];
+"neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean" [shape=component, fillcolor="#e8f0fe"];
+"neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean" [shape=component, fillcolor="#e8f0fe"];
+"neon4-dossier/lean/Neon4Erdos142/Saturation.lean" [shape=component, fillcolor="#e8f0fe"];
+"neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean" [shape=component, fillcolor="#e8f0fe"];}

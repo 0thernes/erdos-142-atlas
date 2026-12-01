@@ -4,6 +4,10 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Confirmed the four-term cutoff-22 bound $\beta_4(22)\le23/55$ with a second, Linux replay of Neon's unchanged checker (2^28-slot table), and widened the kernel-checked bracket to $11/27<23/55<18/43<13/31$. [Runs](grok-dossier/lab/prefix_cert/RESULTS.md)
+- Added a diagram of every P1 claim and the Lean file or verifier that checks it (P4), system design diagrams for the layout, pipeline, entity model and CI, and a front-door summary of current bounds with evidence labels in the README. [Diagrams](docs/SYSTEM_DESIGN.md)
+- Made the Lean CI parallel without dropping checks: the core finite facts are kernel-checked in parallel shards and the Mathlib files compile in dependency waves, with toolchain caches. New `just` recipes: `check`, `papers`, `lean-core`, `lean-mathlib`, `ci-local`.
+
 - Closed the independent check of the $23/55$ upper certificate at four-term cutoff 22. The unchanged Neon checker reached 94,724,059 histories, verified 95,095,130 edges and returned maximum surplus 318. The exact density lies between $11/27$ and $23/55$. [Computational evidence and memory requirements](lab/cutoff22-23-55/README.md)
 
 - Proved an odd-cardinality bound for maximal progression-free sets of every length $k\ge4$ and checked all four-term maximal sets through interval length 20. [Theorem and replay](lab/saturation_endpoints/README.md)

@@ -107,8 +107,8 @@ theorem beta4_22_word_not_free_at_27 :
 
 /-- P1 Prop. 5.7: 56/177 − 6/19 = 2/3363. -/
 theorem roth_escape_margin : 56 * 19 - 6 * 177 = 2 ∧ 177 * 19 = 3363 := by decide
-/-- β₄(22) brackets: 11/27 < 13/31 < 3/7 < 7/16. -/
-theorem beta4_22_bracket : 11 * 31 < 13 * 27 ∧ 13 * 7 < 3 * 31 ∧ 3 * 16 < 7 * 7 := by decide
+/-- β₄(22) brackets: 11/27 < 23/55 < 18/43 < 13/31 < 3/7 < 7/16 (current interval [11/27, 23/55]). -/
+theorem beta4_22_bracket : 11 * 55 < 23 * 27 ∧ 23 * 43 < 18 * 55 ∧ 18 * 31 < 13 * 43 ∧ 13 * 7 < 3 * 31 ∧ 3 * 16 < 7 * 7 := by decide
 /-- β₃(52) bracket: 14/65 < 11/48 < 3/13. -/
 theorem beta3_52_bracket : 14 * 48 < 11 * 65 ∧ 11 * 13 < 3 * 48 := by decide
 /-- Second-round Sherali–Adams at N = 26: 123372457/10^7 < 13 and the limit bound 123372457/260000000. -/

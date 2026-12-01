@@ -8,7 +8,7 @@ These two charts redraw tables of [P1] from their source files; they add no data
 
 # Conflicts and the register
 
-The conflict files hold {{conflicts_unique}} distinct conflicts. Table 9 shows them by type and register status; Figure 10 compares the register at this build with the v0.3.7 baseline (details in [P5]).
+The conflict files hold {{conflicts_unique}} distinct conflicts. Table 9 shows them by type and register status; Figure 11 compares the register at this build with the v0.3.7 baseline (details in [P5]).
 
 <!-- include: generated/t_conflict_types.md -->
 

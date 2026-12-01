@@ -89,7 +89,7 @@ def lint(paths, profile="paper"):
     return hits
 
 REPO_GLOBS = ["grok-dossier/*.md", "grok-dossier/lab/**/*.md", "grok-dossier/lean-*/**/*.md", "grok-dossier/lean-*/*.md",
-              "papers/suite/README.md", "docs/ARCHITECTURE.md"]
+              "papers/suite/README.md", "docs/SYSTEM_DESIGN.md"]
 REPO_SKIP = ("edition", "OPEN_ISSUES_REGISTER", "SOURCES.md", "tools/report_table")  # frozen or generated from registers
 
 if __name__ == "__main__":

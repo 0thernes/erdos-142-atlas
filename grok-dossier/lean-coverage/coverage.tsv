@@ -34,6 +34,6 @@ EPROV	P1 §8	errata E01-E06, E08, E09, E11, E15-E18, E20, E22, E23, E25-E28, E30
 P-2	P1 §8	paper erratum P-2, upper-bound decimals rounded down	decide	GrokFinite.erratum_P2	v0.5.0	the five printed per-site bounds are ≥ the certified fractions; every printed bound is also re-checked by papers/suite/tools/check_numbers.py
 P-7	P1 §8	paper erratum P-7, limit bound from $N=26$	decide	GrokFinite.sa2_26	v0.5.0	
 B3.22L	P1 Tab. 2	$11/27\le\beta_4(22)$ (periodic word)	decide	GrokFinite.beta4_22_lower, beta4_22_word_not_free_at_27	v0.5.0	
-B3.22U	P1 Tab. 2	$\beta_4(22)\le18/43$	partial	GrokFinite.beta4_22_bracket (arithmetic of the earlier 13/31 bracket only)	v0.5.0	certificate checked by three C++ programs, none formally verified
+B3.22U	P1 Tab. 2	$\beta_4(22)\le23/55$	partial	GrokFinite.beta4_22_bracket (arithmetic of the bracket 11/27 < 23/55 < 18/43 < 13/31 only)	v0.5.0	certificate checked by three C++ programs, none formally verified
 RKFIN	P1 Tab. 3	finite values of $r_k(N)$	partial	GrokFinite r3_1 … r3_12, r4_1 … r4_11, r5_1 … r5_11 (decide); larger N by cake_lpr-verified UNSAT proofs (312/312)	v0.5.0	cake_lpr is HOL4-verified but outside Lean; the CNF encoder is trusted
 FC142	P1 §5	Erdős #142 itself (patched statement)	statement	lean/ (patched statement; depends on sorryAx)	v0.4.0	the open problem

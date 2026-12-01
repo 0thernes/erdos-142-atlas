@@ -1,10 +1,27 @@
 # Erdős #142 — The Joint Fixed Point
 
-[![CI](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml) [![Build Standard audit](https://img.shields.io/badge/build%20standard-v1.2.0-0075ca)](docs/BUILD_STANDARD_COMPLIANCE.md) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Erdos #142](https://img.shields.io/badge/erdos%20%23142-%2310%2C000%20open-7057ff)](https://www.erdosproblems.com/142)
+[![CI](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml) [![Build Standard audit](https://img.shields.io/badge/build%20standard-v1.2.0-0075ca)](docs/BUILD_STANDARD_COMPLIANCE.md) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Erdos #142](https://img.shields.io/badge/erdos%20%23142-%2310%2C000%20open-7057ff)](https://www.erdosproblems.com/142) [![grok-lean-core](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml) [![grok-papers-check](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml) [![grok-novelty-gate](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml)
 
 For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic progression. Erdős #142 asks for an explicit function $g_k$ for which $r_k(N)/g_k(N)\to1$. The problem remains open.
 
 This atlas studies what happens when the allowable differences are restricted, computes finite extrema, and records which arguments extend to every interval length. Each entry in the claim register identifies its mathematical object, evidence and scope. [Claim register](CLAIMS.md) · [Lean statements and assumptions](FORMALIZATION.md)
+
+## Start here
+
+**Status labels.** A *proof* is a published or Lean-checked argument. *Lean* means checked by the Lean kernel. *Computer-assisted* means a finite certificate accepted by independent programs that are not formally verified. *Open* means unresolved. Nothing below solves Erdős #142.
+
+| quantity | current statement | label |
+|---|---|---|
+| $r_3(N)$, defect exponent window | $r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$ (Raghavan 2026); lower bound $N\exp(-C\sqrt{\log N})$ (Behrend type) | proof (literature); window $[1/6,1/2]$, open |
+| $\beta_3(D)$, three terms, differences at most $D$ | exact through $D=51$; $\beta_3(52)\in[14/65,11/48]$ | computer-assisted; witnesses Lean-checked |
+| $\beta_4(D)$, four terms | exact through $D=21$; $\beta_4(22)\in[11/27,23/55]$ | computer-assisted (three agreeing checkers); lower witness Lean-checked |
+| $\beta_5(D)$, five terms | $16/25$ for $7\le D\le24$; $\beta_5(25)\in[5/9,5/8]$ | computer-assisted |
+| P1 Theorem 5.3, sandwich of $\beta_3(D)$ by $r_3$ | proved for every $D$ | Lean (Mathlib), `GrokStmt.thm5_3` |
+| finite $r_k(N)$ upper bounds | 312 SAT proofs | checked by the formally verified `cake_lpr` |
+
+**Verify in one command.** With [`just`](https://github.com/casey/just), Python 3.12 and [elan](https://github.com/leanprover/elan) installed, run `just ci-local` from the repository root. It runs the text, number and novelty checks, the regression tests and the kernel checks of the finite Lean facts, which are what the required Grok workflows run. `just papers` rebuilds and verifies the five PDFs, and `just --list` shows every recipe.
+
+**Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Architecture](docs/architecture.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
 - **Status:** working atlas, v0.5.0. Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
