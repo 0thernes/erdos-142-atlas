@@ -36,7 +36,7 @@ Lean coverage of P1 (`coverage.tsv`, 41 rows including C5.4S): proved 10, decide
 | B0 | Baseline coverage (before this round) | Recorded above: 41 rows, proved 8, decide 7, partial 14, statement 2, open 0 | done |
 | B1 | Every theorem, lemma, erratum, challenge and finite claim in the papers and register | Re-walk `missing_inventory.tsv` (43 rows) and the disposition ledger; add Lean wills for every erratum/lemma/table claim not yet covered | not started |
 | B2 | Add Lean statements for every formalizable item still missing | Same walk; do not invent proofs | not started |
-| B3 | Proofs where feasible | Priority: L5.12 subadditivity of `U` and `r₃≤U`; discharge `GrokCor54` hypotheses (line certificates via kernel-checkable checkers; `r₃(211)≤43` and the 45–210 window where feasible) | in progress — L5.12 is closed (`U_one`, `U_three`, `U_subadditive`, `r3_le_U`, `lemma5_12`; no sorry; axioms propext, Classical.choice, Quot.sound). `GrokCor54` hyps are still open. |
+| B3 | Proofs where feasible | Priority: L5.12 subadditivity of `U` and `r₃≤U`; discharge `GrokCor54` hypotheses (line certificates via kernel-checkable checkers; `r₃(211)≤43` and the 45–210 window where feasible) | in progress — L5.12 is closed. GrokCor54 now has a kernel checker: `lineCert_of_card_bound`, envelope values `E(44)=16`, `E(45)=17`, `E(211)=59` (decide), and the claimed A003002 table is checked against every line on 0..211 and the strict window 45..210 (`native_decide` arithmetic; reduced to table=maxCard hypotheses). `r₃(211)≤43` and the infinite tails remain hypotheses. |
 | B4 | Kernel `decide` for finite checks | Use `decide +kernel` for feasible finite facts; no `native_decide` | not started |
 | B5 | Lean-checkable certificate checkers (witness sets, AP-free checks, line certificates) | Needed to discharge `GrokCor54` hyps | not started |
 | B6 | L5.12 via an LP definition of `U(N)` | Close the two remaining Props, or record honestly why not | done — all four conjuncts are theorems; L5.12 marked **proved** |
@@ -113,11 +113,12 @@ Re-verify this round against post-v0.6.0 commits. Do not invent DeepSeek work.
 2. Proved `GrokU.U_subadditive` (`U(a+b)≤U(a)+U(b)`), kernel-checked, no sorry (`c124b52` on origin/main).
 3. Landed sorry-free helpers toward `r₃(N)≤U(N)`: `atomVal_indicator`, `is3AP_isAP`, `exists_maxCard_witness`, `apFree_shift`, `obj_indicator_subset` (`c87785d`).
 4. Proved `GrokU.r3_le_U` and `GrokU.lemma5_12`. L5.12 is now **proved** (all four conjuncts; no sorry; axioms propext, Classical.choice, Quot.sound).
+5. Kernel checker for GrokCor54 line-certificate arithmetic (`lineCert_of_card_bound`, `E_211`, claimed-table checks, `finiteStrict_of_claim`).
 
 ## Open (carried in)
 
 - L5.12: **proved**. All four conjuncts are kernel-checked theorems (`U_one`, `U_three`, `U_subadditive`, `r3_le_U` / `lemma5_12`).
-- `GrokCor54` hypotheses not discharged.
+- `GrokCor54`: kernel arithmetic checker landed; `maxCard` agreement, `r₃(211)≤43`, and infinite line tails remain hypotheses.
 - r₃(212) unchecked.
 - GR217 Neon paper stale (handoff only).
 - Other lane's `ci` “Verify the committed white-paper edition” is red (GR211).
@@ -130,3 +131,5 @@ Re-verify this round against post-v0.6.0 commits. Do not invent DeepSeek work.
 - 1 December 2026, ~1:30 PM PST: origin advanced with other-lane SAT work (`6def512`, finite 43-site models at lengths 211 and 212; inventory row added) and a white-paper edition publish (`6c2e3a6`). This seat did not edit those trees.
 - 1 December 2026, 1:42 PM PST: `r3_le_U` and `lemma5_12` compiled sorry-free (axioms propext, Classical.choice, Quot.sound). L5.12 marked proved in coverage.tsv (proved 9, partial 13).
 - 1 December 2026, 1:42 PM PST: Fast-forwarded past 14 other-lane commits to `0a9305a` before landing L5.12. Kept their coverage upgrades (E07, P5.15, T5.11, RKFIN note, lean_coverage.py identifier checks).
+- 1 December 2026, 1:49 PM PST: GrokCor54 kernel checker compiled (rc=0). Envelope values and table arithmetic are kernel-checked; remaining hyps honestly recorded. CI: `grok-dossier/certs/check_r3_claim.py` hooked into grok-certs.
+- 1 December 2026, 1:50 PM PST: Fast-forwarded to `fd86d2e` before landing the GrokCor54 checker; kept other-lane coverage/inventory edits and patched only the C5.4S rows.

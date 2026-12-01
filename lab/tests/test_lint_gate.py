@@ -75,6 +75,16 @@ class ProseAndStructure(unittest.TestCase):
         quoted = "The row states 'lim SA_R2(N)/N <= 0.47588195'."
         self.assertEqual([], list(LINT.lint(quoted)))
 
+    def test_apostrophes_do_not_hide_prose(self) -> None:
+        issues = list(LINT.lint("It's Erdos; don't change the name."))
+        self.assertEqual([(n, k) for n, k, _ in issues], [(1, "ascii-Erdos")])
+
+    def test_unmatched_tex_closing_and_literal_examples(self) -> None:
+        self.assertEqual([(n, k) for n, k, _ in LINT.lint(r"\end{align}", tex=True)],
+                         [(1, "unbalanced-tex-env")])
+        self.assertEqual([], list(LINT.lint(r"\verb|\end{align}|", tex=True)))
+        self.assertEqual([], list(LINT.lint("```tex\n\\begin{align}\n```")))
+
 
 if __name__ == "__main__":
     unittest.main()

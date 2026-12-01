@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'grok-dossier/certs/**'
+      - 'grok-dossier/lean-ci/proofs/GrokCor54.lean'
+      - 'opus-dossier/data/b003002.txt'
       - 'grok-dossier/lab/verified_sat/results.jsonl'
       - 'neon4-dossier/lab/results/sa_round2_cert_N*.json'
       - 'neon4-dossier/lab/verify_sa_round2_certs.py'
@@ -29,3 +31,5 @@ jobs:
         run: python3 -B grok-dossier/certs/inventory.py --check
       - name: Re-verify committed SA_R2 dual certificates (Neon N=16..19 and Grok N=17,20..26)
         run: python3 -B grok-dossier/certs/verify_sa_certs.py
+      - name: Check GrokCor54 claimed r3 table against OEIS A003002
+        run: python3 -B grok-dossier/certs/check_r3_claim.py
