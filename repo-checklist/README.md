@@ -4,6 +4,8 @@ The Erdős #142 atlas keeps the [Build Standard v1.2.0](BUILD_STANDARD.md), its 
 
 ## Reading the audit
 
+The [source inventory](../AUDIT_INVENTORY.csv) gives the revision, per-file hashes and parser coverage through its [audit report](../AUDIT_REVIEW.md). The [field-level dispositions](../docs/research/FIELD_AUDIT.md) explain the retained diagnostics. The [paper checks](../docs/research/EDITION_CHECKS.md) exercise the published editions separately.
+
 [Current counts and per-item evidence](../docs/BUILD_STANDARD_COMPLIANCE.md) come from the [full JSON report](../docs/BUILD_STANDARD_AUDIT.json). The TSV includes inapplicable and unknown rows. Its `source` column distinguishes automated checks, owner declarations and missing declarations. [Audit notes](AUDIT.md) explain what a pass establishes and give the historical corrections.
 
 ## Paper release checklist

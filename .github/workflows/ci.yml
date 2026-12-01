@@ -227,6 +227,7 @@ jobs:
           lean +leanprover/lean4:v4.35.0 -DwarningAsError=true lab/atlas_review_20261130/CyclicDensity.lean
           lean +leanprover/lean4:v4.35.0 -DwarningAsError=true lab/astra_heisenberg/FiveTerm.lean
           lean +leanprover/lean4:v4.35.0 -DwarningAsError=true lab/comb042_replay/WalkRankings.lean
+          lean +leanprover/lean4:v4.35.0 -DwarningAsError=true grok-dossier/tsotchke-lab/moonlab/RosenbergAP3.lean
       - name: Build, leanchecker, axiom audit, and negative tamper test
         working-directory: neon4-dossier/lean
         run: |

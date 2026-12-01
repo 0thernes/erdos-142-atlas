@@ -39,7 +39,7 @@ python -B scripts/make_standard_docs.py --claims-and-data
 python -B -m unittest discover -s lab/tests
 python -B scripts/verify_academic_pack.py . --require-zip
 python -B papers/suite/tools/verify_appendices.py --pdf
-python -B scripts/audit_inventory.py --ref HEAD --out-dir .tmp/source-audit
+python -B scripts/audit_inventory.py --ref HEAD --documents --out-dir .tmp/source-audit
 ```
 
 A paper can match its archived bytes while citing an incorrect bound. A finite run can certify one interval length while leaving every larger length open. Review a claim by following its evidence link, comparing the theorem's hypotheses with the paper's wording and replaying the relevant check. [Evidence labels and limits](../LIMITATIONS.md) · [Release and repository checklist](../repo-checklist/README.md)

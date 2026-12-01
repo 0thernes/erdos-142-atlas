@@ -80,7 +80,7 @@ def working_files(root):
             yield name, None, True, flags + ["missing"]
 
 
-def inspect_bytes(name, raw, symlink=False):
+def inspect_bytes(name, raw, symlink=False, documents=False):
     """Count physical text lines and exercise parsers without running source code."""
     ext = Path(name).suffix.lower()
     if raw is None:
@@ -89,7 +89,20 @@ def inspect_bytes(name, raw, symlink=False):
         return os.fsdecode(raw), "link target", "", 0
     text, method, error, tokens = "", "binary", "", 0
     try:
-        if ext in {".zip", ".xlsx", ".docx"}:
+        if documents and ext == ".pdf":
+            from pypdf import PdfReader
+            from pypdf.errors import PyPdfError
+            method = "PDF page tree"
+            try:
+                pages = PdfReader(io.BytesIO(raw)).pages
+                if not len(pages):
+                    raise ValueError("empty PDF page tree")
+                for page in pages:
+                    if page.get("/Type") != "/Page":
+                        raise ValueError("non-page object in page tree")
+            except PyPdfError as exc:
+                raise ValueError(str(exc)) from exc
+        elif ext in {".zip", ".xlsx", ".docx"}:
             method = "ZIP CRC"
             with zipfile.ZipFile(io.BytesIO(raw)) as archive:
                 if (bad := archive.testzip()) is not None:
@@ -133,6 +146,14 @@ def inspect_bytes(name, raw, symlink=False):
             elif ext == ".toml":
                 method = "TOML"
                 tomllib.loads(text)
+            elif documents and ext in {".yml", ".yaml", ".cff"}:
+                import yaml
+                method = "YAML"
+                try:
+                    for _ in yaml.load_all(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)):
+                        pass
+                except yaml.YAMLError as exc:
+                    raise ValueError(str(exc)) from exc
             elif ext in {".xml", ".xsd"}:
                 method = "XML"
                 ElementTree.fromstring(raw)
@@ -145,16 +166,16 @@ def inspect_bytes(name, raw, symlink=False):
     return text, method, error, tokens
 
 
-def render(root, ref, out):
+def render(root, ref, out, documents=False):
     revision = git(root, "rev-parse", "--verify", "--end-of-options", (ref or "HEAD")+"^{commit}").decode().strip()
     source = revision if ref else f"working tree based on {revision}"
     files = committed_files(root, revision) if ref else working_files(root)
     csv.field_size_limit(max(csv.field_size_limit(), 16_000_000))
     rows, docs, records = [], [], {}
     for name, raw, tracked, flags in files:
-        text, method, error, tokens = inspect_bytes(name, raw, "symlink" in flags)
+        text, method, error, tokens = inspect_bytes(name, raw, "symlink" in flags, documents)
         ext = Path(name).suffix.lower() or "(none)"
-        if method in {"binary", "ZIP CRC", "gzip CRC"}:
+        if method in {"binary", "ZIP CRC", "gzip CRC", "PDF page tree"}:
             flags.append("binary")
         if not tracked:
             flags.append("untracked")
@@ -212,7 +233,9 @@ def render(root, ref, out):
               f"The registers contain {len(findings)} findings and {len(bounds)} bounds.", "",
               "Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records the original SHA-256. "
               "Text-only entries received an encoding and line scan. Python was compiled and tokenized without executing it. "
-              "CSV and TSV checks establish quoting syntax. PNGs and PDFs receive byte hashes here. "
+              "CSV and TSV checks establish quoting syntax. " + (
+                  "The document pass parses YAML streams and walks the PDF page trees. " if documents else ""
+              ) + "Image assets receive byte hashes here. "
               "The [publication checks](docs/research/EDITION_CHECKS.md) and [Lean builds](FORMALIZATION.md) exercise those artifacts separately. "
               "A file passing these checks still needs mathematical review of its claims.", "",
               "## Coverage by folder", "", "| Folder | Paths | Bytes | Text lines |", "|---|---:|---:|---:|"]
@@ -222,6 +245,8 @@ def render(root, ref, out):
     report += [f"| {method} | {n} |" for method,n in sorted(test_counts.items())]
     report += ["", "## Diagnostics", ""]
     report += [f"- {r['path']} — {r['diagnostic']}" for r in bad] or ["Every selected file passed its recorded check."]
+    if "docs/research/FIELD_AUDIT.md" in paths:
+        report += ["", "The [field-level audit](docs/research/FIELD_AUDIT.md) identifies the failed-run logs and the transcription accompanying the preserved manuscript extraction."]
     report += ["", "## Duplicate bytes", "",
                f"{len(duplicates)} groups of byte-identical files exceed 1 KiB. The grouped paths below are the ten largest by repeated bytes. Published and historical copies can have distinct provenance.", ""]
     report += ["- " + " · ".join(r["path"] for r in group) for group in duplicates[:10]]
@@ -251,6 +276,8 @@ def render(root, ref, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", help="Inventory immutable Git blobs at the named revision. Default: Git-visible working files.")
+    parser.add_argument("--documents", action="store_true",
+                        help="Also parse YAML and PDF page trees using the publication dependency lock.")
     parser.add_argument("--out-dir", type=Path, default=ROOT, help="Directory for the four audit reports.")
     args = parser.parse_args()
-    render(ROOT, args.ref, args.out_dir)
+    render(ROOT, args.ref, args.out_dir, args.documents)

@@ -22,6 +22,8 @@ At the first larger length, occupy the sites $0,D+1,\ldots,(k-1)(D+1)$ and leave
 
 ## Scope and replay
 
+Grok's separate construction proves convergence to a real density for triples at every $D\ge1$. Its sandwich uses upper windows through $2D+1$. The rational specification used here covers every $k\ge2$ and $D\ge0$, and permits one additional site at $k=3$. The assumptions and conclusions can therefore be compared directly. A local Lean 4.33.1 replay of the three Grok modules at `c2a0c04` checked all nine dependency revisions. The axiom reports for `GrokStmt.tendsto_beta`, `sandwich_lower` and `thm5_3` each list `propext`, `Classical.choice` and `Quot.sound`. [Real-density proof](../grok-dossier/lean-ci/proofs/GrokSandwichLower.lean) · [Pinned dependencies](../grok-dossier/lean-ci/lake-manifest.json)
+
 The theorem assumes a rational value satisfying the given limiting-density specification. Existence of such a value, any specific cutoff optimum, slow variation and the unrestricted asymptotic formula each require additional arguments. The bounds in this note formalize a finite comparison. Worldwide priority for the exact formulation is unverified.
 
 From the `lean/` directory, run
