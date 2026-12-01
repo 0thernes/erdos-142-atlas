@@ -8913,8 +8913,8 @@ findings:
     shipped in), and rename the last heading ''## Planned after 0.1.0 (historical)''. Not edited by Grok because another lane
     writes under the second heading.'
   evidence: CHANGELOG.md
-  next: 'owner or active lane: merge the duplicate headings in one commit'
-  status: open
+  next: resolved by the CHANGELOG owner lane in 68bb4c4 (one '## Unreleased' heading remains); no Grok edit
+  status: fixed
   label: verified
 - id: GR213
   class: issue

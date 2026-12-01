@@ -5272,11 +5272,11 @@ leave all three fractions undetermined.
       <zone>Meta</zone>
       <next>edition owner: implement the pinned-snapshot comparison; Grok does not edit white-paper/ or scripts/verify_academic_pack.py</next>
     </finding>
-    <finding id="GR212" class="issue" status="open" label="verified">
+    <finding id="GR212" class="issue" status="fixed" label="verified">
       <text>Handoff (CHANGELOG): CHANGELOG.md has three unreleased headings: the current '## Unreleased' at the top, a second '## Unreleased' between 0.3.0 and 0.1.0 (line about 111) that other lanes still append to (it holds recent entries such as the 312-proof replay and the PSD onset), and '## [Unreleased]' at the end (v0.1.0-era plans). Keep a Changelog allows one. Proposed fix: move the entries under the second heading into the top '## Unreleased' (or into the version they shipped in), and rename the last heading '## Planned after 0.1.0 (historical)'. Not edited by Grok because another lane writes under the second heading.</text>
       <evidence>CHANGELOG.md</evidence>
       <zone>Meta</zone>
-      <next>owner or active lane: merge the duplicate headings in one commit</next>
+      <next>resolved by the CHANGELOG owner lane in 68bb4c4 (one '## Unreleased' heading remains); no Grok edit</next>
     </finding>
     <finding id="GR213" class="issue" status="open" label="verified">
       <text>Round-5 front door and diagrams. (1) README.md gained an additive 'Start here' block (status labels, current bounds with evidence labels, one-command verification `just ci-local`, repository map) and badges for the three Grok workflows; the rest of the README is unchanged. (2) Diagrams are in docs/SYSTEM_DESIGN.md (Mermaid: layout, pipeline, claims to evidence, entity model, CI). A file named docs/ARCHITECTURE.md was not created because it would collide with docs/architecture.md on case-insensitive file systems (the Z: Windows checkout). Handoff: the docs/architecture.md owner may link to docs/SYSTEM_DESIGN.md. (3) P4 gains Figure 6, claims of P1 to the Lean files and verifiers that check them, generated from the Lean coverage table.</text>
