@@ -33,4 +33,4 @@
 
 `lean/FiniteFrontier.lean` kernel-checks the finite witnesses behind the cutoff-27 and cutoff-39 constructions: `period28_free_27`, `period28_fails_28`, `period52_free_51`, `period52_fails_52`, the counts `period28_ones = 8` and `period52_ones = 12`, and the density identities `8·7 = 2·28` and `12·13 = 3·52`. It also checks four small opposite-regime values (`r_4_7 = 5`, `r_4_6 = 5`, `r_4_8 = 6`, `r_5_9 = 8`) by exhaustive bitmask search.
 
-The proofs are `decide`; `lean/VerifyFiniteAxioms.lean` prints the `#print axioms` receipt. The finite theorems depend on `propext` only (the two count theorems on no axiom), with no `sorryAx` and no `Classical.choice`. The module is finite: it does not prove the upper inequality `13 f_39(n) ≤ 3n + 85`, and it says nothing asymptotic about `r_k(N)`.
+The proofs are `decide`; `lean/VerifyFiniteAxioms.lean` prints the `#print axioms` receipt. The finite theorems depend on `propext` only (the two count theorems on no axiom), with no `sorryAx` and no `Classical.choice`. The module is finite: it does not prove the upper inequality $13 f_{39}(n) \le 3n + 85$, and it says nothing asymptotic about `r_k(N)`.
