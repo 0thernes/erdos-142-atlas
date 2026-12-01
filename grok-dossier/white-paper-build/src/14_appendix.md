@@ -56,7 +56,7 @@ Each artifact behind a table, with its SHA-256 digest at the build of this editi
 - `grok-dossier/open_issues_sweep.tsv`  
   `e4638f42ca8ea5e9a929dd6e2be5911268af2c231ebf592121f8fe881436f820`
 - `grok-dossier/errata_status.tsv`  
-  `e6c0d303ef9a53c13bb4fe7e874b77317e6f6173bf0d03e761b2fe4816eb7114`
+  `978312aeb66549b0e2ad058293a4f4d0c56534d0a219fce9425468c54414cc51`
 - `grok-dossier/alex_only.tsv`  
   `c1ecbda6bcd1496f41a600c315305e670447ac8768be4533678e18f64bb5ef8c`
 

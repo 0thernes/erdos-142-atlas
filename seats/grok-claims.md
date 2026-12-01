@@ -16,4 +16,4 @@
 | GC10 | Order-64 4-AP control: $(\mathbb Z/4)^3$ 36, $H_4$ 32, $(\mathbb Z/8)^2$ 28, $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$ 32, so "nilpotent is harder" depends on the control | C | a larger 4-AP-free set in any of these groups | GR178; `results/py_group_4ap.out` |
 | GC11 | 27 errata (E01–E27) with the statuses given in the white paper's §8 | R | a listed error that is not one, or a "fixed" item still wrong | `grok-dossier/WHITE_PAPER.md` §8; GR119–GR123, GR181–GR192 |
 
-Retracted or corrected Grok claims: OP01 (opposite regime, E19, GR184); GR171's original decimal (E24, AGRD1); RV05's "no source found" (E16, GR181); "first exact supersaturation data" in GR61 (GR123).
+Retracted or corrected Grok claims: OP01 (opposite regime, E19, GR184); GR171's original decimal (E24, AGRD1); Grok ledger GL05's (was RV05) "no source found" (E16, GR181); "first exact supersaturation data" in GR61 (GR123).

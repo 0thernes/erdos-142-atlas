@@ -15271,7 +15271,7 @@
       "seat": "Grok",
       "zone": "Distorted",
       "cls": "error",
-      "statement": "Prior-art correction (E16). Corrects: Grok ledger RV05 ('no source found for the coefficient triangle beyond small n') and GR173 (no A334187 citation). OEIS A334187 (Cariboni) lists T(n,k), the number of k-element 3-AP-free subsets of [n], for every row n <= 70, so the top-coefficient log-concavity failures at N = 58, 59, 63, 64, 65 can be read off it (Grok check of the b-file, exact agreement with all counters). Astra already cited A334187 in 33f77fc. Only rows N >= 71 are computations beyond the published range.",
+      "statement": "Prior-art correction (E16). Corrects: Grok ledger GL05 (was RV05) ('no source found for the coefficient triangle beyond small n') and GR173 (no A334187 citation). OEIS A334187 (Cariboni) lists T(n,k), the number of k-element 3-AP-free subsets of [n], for every row n <= 70, so the top-coefficient log-concavity failures at N = 58, 59, 63, 64, 65 can be read off it (Grok check of the b-file, exact agreement with all counters). Astra already cited A334187 in 33f77fc. Only rows N >= 71 are computations beyond the published range.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "verified",
@@ -15299,7 +15299,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "object",
-      "fingerprint_hash": "7819873417863cc69f6f9e6aaca3836cf5c6bd8d506c69c5201612ff9636830d",
+      "fingerprint_hash": "8124732ad05808237c582029c243b448779821b892b04b860fb74e64e67fecad",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

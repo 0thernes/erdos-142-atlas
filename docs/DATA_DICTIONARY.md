@@ -27,7 +27,7 @@ Seat tables merged into `FINDINGS.tsv` by `gen_tables.py`: `seats/grok-google-ai
 | `seats/CONFLICTS.tsv` | `id`, `claim_a`, `claim_b`, `type`, `status` (open, resolved, closed, refuted, fixed), `resolution` |
 | `seats/grok-google-ai-conflicts.tsv` | same as CONFLICTS |
 | `seats/grok-google-ai-claims.tsv` | `id`, `lines` (line range in the Google AI dump), `claim`, `type`, `verdict`, `evidence`, `atlas_match`, `label` |
-| `seats/grok-results-ledger.tsv` | `id` (RV01–RV06 and others; RV collides with Astra's FINDINGS RV rows, see OI16), `statement`, `status`, `seat`, `file_line`, `how_verified`, `rerun_2026-11-30`, `novelty`, `prior_art_or_note` |
+| `seats/grok-results-ledger.tsv` | `id` (GL01–GL06, renamed from RV01–RV06 at v0.4.0 so they no longer collide with Astra's FINDINGS RV rows, OI16; and others), `statement`, `status`, `seat`, `file_line`, `how_verified`, `rerun_2026-11-30`, `novelty`, `prior_art_or_note` |
 | `seats/grok-audit-manifest.tsv` | comment header, then path, sha256 and match flags for the Z: worktree audit |
 | `seats/astra-tsotchke-catalog.tsv` | `repository`, `github_id`, `fork_parent`, `default_branch`, `upstream_head_checked_utc`, `github_default_head`, `local_corpus_path`, `local_head`, `head_match`, `upstream_artifact_url`, `upstream_artifact_git_blob`, `upstream_artifact_sha256`, `technical_source_url`, `source_blob`, `fit_class`, `application`, `assessment` |
 

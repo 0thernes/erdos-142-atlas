@@ -12,7 +12,19 @@ import csv, re, sys, pathlib
 from collections import Counter, defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CLOSED = {"fixed", "accepted", "refuted", "resolved", "closed"}
+CLOSED = {"fixed", "accepted", "refuted", "resolved", "closed", "decided", "not fixable"}
+HANDED = {"handed off"}
+# v0.3.7 baseline, recorded so the before/after counts stay visible (not closed per part).
+BASELINE = {"A": 29, "B": 16, "C": 39, "D": 376, "E": 8}
+
+
+def cat(status):
+    s = (status or "").strip().lower()
+    if s in CLOSED:
+        return "closed"
+    if s in HANDED:
+        return "handed off"
+    return "open"
 
 def tsv(path):
     with open(ROOT / path, encoding="utf-8", newline="") as f:
@@ -55,12 +67,28 @@ def main(check=False):
     errata = tsv("grok-dossier/errata_status.tsv")
     findings = tsv("FINDINGS.tsv")
     conflicts = [dict(r, src="seats/CONFLICTS.tsv") for r in tsv("seats/CONFLICTS.tsv")]
-    conflicts += [dict(r, src="seats/grok-google-ai-conflicts.tsv") for r in tsv("seats/grok-google-ai-conflicts.tsv")]
+    seen = {r["id"] for r in conflicts}
+    dup = []
+    for r in tsv("seats/grok-google-ai-conflicts.tsv"):
+        if r["id"] in seen:
+            dup.append(r["id"])  # same row mirrored in seats/CONFLICTS.tsv; count once
+            continue
+        conflicts.append(dict(r, src="seats/grok-google-ai-conflicts.tsv"))
+    res = {r["id"]: r for r in tsv("grok-dossier/resolutions.tsv")}
+    for group in (sweep, conflicts):
+        for r in group:
+            if r["id"] in res:
+                r["source_status"] = r["status"]
+                r["status"] = res[r["id"]]["status"]
+                r["decision"] = res[r["id"]]["decision"]
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 
     open_f = [r for r in findings if r["status"] not in CLOSED]
     open_c = [r for r in conflicts if r["status"] not in CLOSED]
-    open_e = [r for r in errata if r["status"] != "fixed"]
+    open_e = [r for r in errata if r["status"] not in CLOSED]
+    def counts(rows):
+        c = Counter(cat(r["status"]) for r in rows)
+        return c["closed"], c["handed off"], c["open"]
     by_owner = defaultdict(list)
     for r in open_f:
         by_owner[owner(r["id"])].append(r)
@@ -75,13 +103,23 @@ def main(check=False):
     w("")
     w("## Summary")
     w("")
-    w("| Part | Source | Items | Not closed |")
-    w("|---|---|---:|---:|")
-    w(f"| A. Sweep items (this round) | grok-dossier/open_issues_sweep.tsv | {len(sweep)} | {sum(r['status'] not in CLOSED for r in sweep)} |")
-    w(f"| B. Consolidated errata E01–E27 | grok-dossier/errata_status.tsv | {len(errata)} | {len(open_e)} |")
-    w(f"| C. Conflicts | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | {len(conflicts)} | {len(open_c)} |")
-    w(f"| D. Findings register rows not closed | FINDINGS.tsv | {len(findings)} | {len(open_f)} |")
-    w(f"| E. Alex-only actions | grok-dossier/alex_only.tsv | {len(alex)} | {len(alex)} |")
+    w("Three categories: **closed** (fixed, decided with a recorded reason, accepted, refuted, not fixable), **handed off** (the correction is recorded in the register; the owning lane must edit its own file, which Grok may not touch), and **open** (Alex-only, running, or not yet worked). Decisions and their reasons are in `grok-dossier/resolutions.tsv`.")
+    w("")
+    w("| Part | Source | Items | Closed | Handed off | Open | Not closed at v0.3.7 |")
+    w("|---|---|---:|---:|---:|---:|---:|")
+    parts = [("A", "A. Sweep items", "grok-dossier/open_issues_sweep.tsv", sweep),
+             ("B", "B. Consolidated errata", "grok-dossier/errata_status.tsv", errata),
+             ("C", "C. Conflicts (unique ids)", "seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv", conflicts)]
+    for k, name, src, rows in parts:
+        a, b, c = counts(rows)
+        w(f"| {name} | {src} | {len(rows)} | {a} | {b} | {c} | {BASELINE[k]} |")
+    a, b, c = counts(findings)
+    w(f"| D. Findings register | FINDINGS.tsv | {len(findings)} | {a} | — | {len(findings) - a} | {BASELINE['D']} |")
+    w(f"| E. Alex-only actions | grok-dossier/alex_only.tsv | {len(alex)} | 0 | 0 | {len(alex)} | {BASELINE['E']} |")
+    w("")
+    w(f"Conflict rows mirrored in both conflict files are counted once ({len(dup)} duplicates: {', '.join(dup) or 'none'}); the v0.3.7 count of 39 included them.")
+    w("")
+    w("Findings rows are the research register itself: an open row is an open research question, a gap, or a correction waiting for the owner of the base row. They keep the register's own status vocabulary (open, fixed, accepted, refuted, unknown); no row is closed here without its owner.")
     w("")
     sc = Counter(r["status"] for r in sweep)
     w("Sweep status counts: " + ", ".join(f"{k} {v}" for k, v in sorted(sc.items())) + ".")
@@ -90,12 +128,12 @@ def main(check=False):
     w("")
     w("## A. Sweep items")
     w("")
-    w("| ID | Class | Label | Status | Owner | Item | Evidence | Next step |")
-    w("|---|---|---|---|---|---|---|---|")
+    w("| ID | Class | Label | Status | Owner | Item | Evidence | Next step | Decision (v0.4.0) |")
+    w("|---|---|---|---|---|---|---|---|---|")
     for r in sweep:
-        w(f"| {r['id']} | {r['class']} | {r['label']} | {r['status']} | {cell(r['owner'])} | {cell(r['item'])} | {cell(r['evidence'])} | {cell(r['next'])} |")
+        w(f"| {r['id']} | {r['class']} | {r['label']} | {r['status']} | {cell(r['owner'])} | {cell(r['item'])} | {cell(r['evidence'])} | {cell(r['next'])} | {cell(r.get('decision', ''))} |")
     w("")
-    w("## B. Consolidated errata E01–E27")
+    w("## B. Consolidated errata")
     w("")
     w("Re-checked against the tree at the commit named in the table. Recorded = the release that first carried the erratum.")
     w("")
@@ -104,12 +142,16 @@ def main(check=False):
     for r in errata:
         w(f"| {r['id']} | {r['recorded']} | {r['status']} | {cell(r['owner'])} | {cell(r['note'])} | {r['checked_at']} |")
     w("")
-    w("## C. Conflicts not closed")
+    w("## C. Conflicts")
     w("")
-    w("| ID | Source | Type | Status | Claim A | Claim B | Resolution so far |")
-    w("|---|---|---|---|---|---|---|")
-    for r in open_c:
-        w(f"| {r['id']} | {r['src']} | {cell(r['type'])} | {r['status']} | {cell(r['claim_a'], 160)} | {cell(r['claim_b'], 160)} | {cell(r['resolution'], 200)} |")
+    w("Every conflict whose source row is not closed, with the v0.4.0 decision. The source rows are not edited; the source status is shown beside the register status.")
+    w("")
+    w("| ID | Source | Type | Source status | Register status | Claim A | Claim B | Resolution so far | Decision (v0.4.0) |")
+    w("|---|---|---|---|---|---|---|---|---|")
+    for r in conflicts:
+        if r.get("source_status", r["status"]) in CLOSED:
+            continue
+        w(f"| {r['id']} | {r['src']} | {cell(r['type'])} | {r.get('source_status', r['status'])} | {r['status']} | {cell(r['claim_a'], 160)} | {cell(r['claim_b'], 160)} | {cell(r['resolution'], 200)} | {cell(r.get('decision', ''))} |")
     w("")
     w("## D. Findings register rows not closed")
     w("")
@@ -141,7 +183,7 @@ def main(check=False):
     e("")
     e(f"Versioned errata index for the atlas, generated by `python grok-dossier/tools/make_open_issues.py` (atlas v{version}). Corrections never rewrite another seat's row; they are separate rows that say `Corrects: ID`.")
     e("")
-    e("## Consolidated errata E01–E27")
+    e("## Consolidated errata")
     e("")
     e("| ID | Recorded in | Status | Owner | Note |")
     e("|---|---|---|---|---|")

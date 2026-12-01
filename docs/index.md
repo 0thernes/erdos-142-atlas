@@ -13,6 +13,7 @@ A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`
 ## Verification and reproduction
 
 - [verification.md](verification.md) — every Build Standard Part B rung, its command and its status
+- [privacy.md](privacy.md) — no personal data is collected; what the repository names and why
 - [REPLICATION.md](../REPLICATION.md) — replication protocol
 - [LIMITATIONS.md](../LIMITATIONS.md) — limitations and real-vs-metaphor
 - [BUILD_STANDARD_COMPLIANCE.md](BUILD_STANDARD_COMPLIANCE.md) and [BUILD_STANDARD_AUDIT.json](BUILD_STANDARD_AUDIT.json) — the generated audit

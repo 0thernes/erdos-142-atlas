@@ -1,0 +1,59 @@
+id	part	status	decision
+OI03	sweep	handed off	Correction recorded (GR196); Astra regenerates white-paper exports. Grok cannot edit Astra files.
+OI04	sweep	handed off	Corrections recorded (GR189, GR198); the Google-AI and Astra lanes edit their sentences. On Z: the owning lane already has uncommitted edits to google-ai-search/DIGEST.md, FIDELITY.md and IDEAS.md (seen 2026-12-01 08:00 Manila).
+OI05	sweep	handed off	Corrections recorded (GR184, GR198); the owning lane has uncommitted edits to lab/EXPERIMENTS_2026-11-30.md on Z:.
+OI06	sweep	handed off	Correction recorded (GR185); Neon has uncommitted edits to neon4-dossier/CLAIMS.md on Z:.
+OI07	sweep	handed off	Correction recorded (E22); MCode relabels MC25. Decision: until the Z_64 control is run, MC25 is read as control-dependent, not as 'nilpotent is harder'.
+OI08	sweep	handed off	Corrections recorded (GR187, GR188); the atlas owners have uncommitted edits to ATLAS.md on Z:.
+OI09	sweep	fixed	Alex decided (t14u): a five-paper suite with one MAIN WHITE PAPER. papers/suite/ holds P1 (canonical flagship, edition 3.0 of the Grok paper), P2 methods/verification dossier, P3 navigator, P4 atlas, P5 open problems and risk register. Other seats' papers stay as seat papers; P1 is canonical and cites docs/ERRATA.md.
+OI11	sweep	handed off	Owner lanes commit or discard their own Z: edits. Grok never stages them. At v0.4.0 the Z: tree has 17 modified and 5 untracked files from other lanes, so Z: cannot fast-forward until they commit.
+OI12	sweep	alex-only	Alex keeps or removes the release copies on I:.
+OI13	sweep	decided	Decision: accepted as a residual uncertainty. File times on I: match Astra's 0.3.5 release to the minute; no Grok write is known. Recorded, not deleted.
+OI14	sweep	decided	Decision (round-3 brief): the checklist folder is I:\All GH Repos\Repo Checklist; I:\WHITE PAPERS is I:\White Papers.
+OI15	sweep	decided	Decision: accepted. The release copies on I: are outputs of the Astra lane, not standards; the standards (playbook, INDEX, HARDENING_LOG, CHANGELOG, build-standard, repo-template) were read. A file-by-file diff is done only if Alex asks.
+OI16	sweep	fixed	Fixed at v0.4.0: the Grok results ledger ids are GL01-GL06 (were RV01-RV06), and every Grok reference was updated; FINDINGS RV rows stay Astra's.
+OI17	sweep	open	The N=26 round-2 job is still running at the v0.4.0 cut; nothing is claimed for it. Grok records it when it finishes.
+OI18	sweep	decided	Decision: Grok box jobs run with a 4 GiB address-space limit (prlimit --as), nice 10 and one heavy job at a time (grok-dossier/README.md). Other seats are asked to do the same.
+OI21	sweep	decided	Decision: TEMPLATE.md, New-Repo and template-init are template-bootstrap files and do not apply to a research atlas. docs/privacy.md is added (no personal data collected). The release job lives in ci.yml; GitHub Releases now exist for every tag.
+OI22	sweep	handed off	Corrections recorded as GR rows; base-row owners apply them. Grok does not edit base rows.
+OI23	sweep	handed off	Correction recorded (GR11); the atlas owners have an uncommitted README.md line 64 edit on Z:; ATLAS.md:7 is theirs.
+OI24	sweep	decided	Decision: rows 71-92 are computer-assisted (two counters to 86, one to 92). No priority wording is used anywhere; P1 says 'priority unverified'.
+OI26	sweep	alex-only	Human review needs a human reviewer (AX06).
+OI27	sweep	decided	Decision: standing procedure. refs.py is re-run for every edition; preprints stay labelled as preprints.
+OI29	sweep	open	Waits on OI17 (Grok's own N=26 run).
+OI30	sweep	handed off	Correction recorded (E32); Neon states 70..92.
+OI31	sweep	handed off	Fixed in all repo-wide licence lines at v0.4.0; residual in Neon's paper line 43 (GR200).
+OI32	sweep	handed off	Correction recorded (GR199); Astra and the update_wp_builder owner round upward.
+C01	conflict	decided	Keep both: the paper headline is paper-only; the Lean bound is kernel-checked and weaker than the headline but stronger than Green-Tao (k=4) and LSS (k>=5). See CP04.
+C02	conflict	decided	Keep both: the informal problem is open; the formal statement exists in Lean with answer := sorry.
+C06	conflict	decided	No D-flow exponent is claimed anywhere; the D<=13 fit cannot discriminate (AGENTS.md). Extend D before any claim.
+C07	conflict	decided	The Lean answer := sorry is the open problem, not a defect; the formula-class and vacuity proofs bound what a meaningful answer is.
+CP01	conflict	decided	Lower label wins (MERGE_PROTOCOL 3): Raghavan 1/6 is 'reported' until a human digest of v3. Residual: B03's label in scripts/gen_tables.py (atlas owners).
+CP02	conflict	decided	Grok G5 is right: liminf 1 and limsup 1.548563 are both correct and the limit set is the whole interval, so 'two limits' should read 'liminf/limsup'. Residual: C26 wording (atlas owners).
+CP03	conflict	decided	D1 is a reformulation of O-C1 via the sandwich beta(D) <= delta(L_D) <= (1+D/L_D) beta(D); D-flow numerics are not independent evidence for O-C1.
+CP04	conflict	decided	State the strength lattice: paper-only headline > OpenAI Lean bound > LSS (k>=5) and Green-Tao (k=4).
+CP05	conflict	decided	Tier by artifact: kernel-checked Lean statements are tier P for what they prove; AI-generated prose is tier S or W and labelled AI-generated.
+CP06	conflict	decided	AGENTS.md (ten classes, nine labels) wins inside the repo; P2 section 3 carries the crosswalk to the playbook's six classes.
+CP07	conflict	decided	Score only post-dedupe canonical claims; seat charters' fixed points apply after dedupe.
+CP08	conflict	handed off	seats/MERGE_PROTOCOL.md text should match the file header and the passes actually listed; protocol owners edit it.
+CP11	conflict	decided	C04 is restricted to in-repo archives: external DRAT/LRAT certificates exist (Ergezer 2606.04016), and Grok's DRUP logs are in the repo.
+CP13	conflict	decided	'Commutation of the three flows' is a metaphor except the N/D sandwich, which is a theorem.
+CP14	conflict	decided	Keep both move orders (Maker-first 5, Breaker-first 10 for k=3) and add k=4 (13, 17).
+CP15	conflict	decided	Pin formal-conjectures to the upstream SHA d0fda09, not the fork commit b33be91. Residual: the pin lines in FORMALIZATION.md/ATLAS.md (owners).
+CP16	conflict	decided	Cite Raghavan Theorem 1.4 ((log log N)^{-1/6}); the abstract form is weaker.
+CP17	conflict	decided	Cite Cao Theorem 1.4 (exp(O((log k)^6 log log k))); the abstract form is weaker.
+MCC01	conflict	decided	Not a mathematical contradiction: beta_3(D)=8/27 for 19<=D<=26 rests on the Neon solver, an independent Rust verifier and a C++ check (computer-assisted); the canonical lab's own D=19 run failed. ATLAS 3.3 should say 'open in the canonical lab, settled computer-assisted elsewhere'.
+MCC03	conflict	decided	Same words, different objects: O'Bryant's r_{k,D} is not the difference-bounded quantity; reserve alpha_{k,D} for the latter (P3 notation table).
+CP18	conflict	decided	Relabel the state identity 'derived' (ATLAS 3.5 proof); residual label edits are the owners'.
+CP19	conflict	fixed	lab/dedupe.py now reads seats/CONFLICTS.tsv (read_conflict_register).
+CP20	conflict	fixed	Fixed at v0.3.6: .gitignore un-ignores evidence logs.
+CP21	conflict	fixed	Fixed at v0.3.6: just clean removes caches only.
+CP22	conflict	decided	Closed by derivation (GR90): cap_3(Z_p)/p <= 8/27 < 6/19 for p >= 20. Residual: the mcode white-paper sentence (MCode lane).
+CP23	conflict	handed off	lean/Erdos142Patched.lean comments say 'single sorry' and 'truncation is harmless'; there are two sorries and the truncation is not RelOne-related. Owners fix the comments.
+CP24	conflict	fixed	Tags v0.3.5, v0.3.6, v0.3.7 and v0.4.0 exist with GitHub Releases; VERSION is 0.4.0.
+CP25	conflict	decided	Grok's resolution adopted: A3 is refuted at the construction level; T4 stays open. Residual text: Google-AI lane (edits pending on Z:).
+CP26	conflict	decided	Describe EHPS from the paper; the digit-weight search is an unrelated idea. Residual text: Google-AI lane.
+CP27	conflict	decided	Relabel #6 as answered asymptotically; keep the exact disjoint values. Residual text: Google-AI and Codex lanes.
+CP28	conflict	decided	Drop the caution: the order of magnitude of r_3 is unknown. Residual text: Google-AI lane.
+CP29	conflict	decided	Upgrade to verified (status fetched, text matches). Residual text: Google-AI lane.
+CP30	conflict	decided	Repoint 'GA01-GA10' to GR88, GR97-GR118. Residual text: Google-AI lane and Astra appendix.

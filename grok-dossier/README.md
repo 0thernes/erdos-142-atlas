@@ -17,3 +17,9 @@ This folder is the Grok seat's working area. Round 1 (29 Nov 2026) added new fil
 | `tools/` | rows.py (single source of the R-rows) and build.py (generator plus whitelist checks) |
 
 To merge: run `python3 tools/build.py` (stdlib only) to regenerate the tables. Then append the rows you accept to FINDINGS.tsv and seats/CONFLICTS.tsv. Put mechanical corrections (R28, R29, R04) in `scripts/gen_tables.py`.
+
+## Box job policy (OI18, v0.4.0)
+
+The box is shared by every agent seat; an out-of-memory kill once ended an 11.4 GB job (GR179). Grok runs heavy jobs as
+`nice -n 10 prlimit --as=4294967296 -- <command>` (4 GiB address space), one heavy job at a time, with output written
+under `/workspace/tsotchke/exp/` and copied into the repo only with a label. Other seats are asked to do the same.

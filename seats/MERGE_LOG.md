@@ -171,3 +171,10 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - **CI (OI19, decision delegated by Alex, t15u):** runner images pinned to `ubuntu-24.04`, `windows-2025`, `macos-15`; `scripts/audit-checks.tsv` A25 regex accepts pinned labels.
 - **Tooling (repo-wide, OI28, OI02):** `scripts/redact_akia_literal.py` rewritten; `scripts/audit_build_standard.py` declares A02, A21, B02 done with true notes, and `repo.yaml` carries the same lines.
 - **Evidence restored (GR201):** eight Grok lab logs listed in `grok-dossier/lab/MANIFEST.sha256` but never committed are now tracked; all match their digests. `.gitignore` gains one exception line.
+
+## 2026-12-01 Manila: Grok v0.4.0, part 2 — register decisions
+- New, mine: `grok-dossier/resolutions.tsv` (58 decisions with reasons on sweep items and conflicts; Alex's t15u asked for the dilemmas to be decided). Source rows in `seats/CONFLICTS.tsv` are not edited; the register shows source status and register status side by side.
+- `grok-dossier/tools/make_open_issues.py`: counts closed / handed off / open per part, keeps the v0.3.7 baseline, and counts conflict rows mirrored in both conflict files once (CP25–CP30 were double-counted before).
+- Errata whose residual sits in another lane's file are now `handed off` in `grok-dossier/errata_status.tsv`.
+- OI16: Grok ledger ids RV01–RV06 renamed GL01–GL06 in `seats/grok-results-ledger.tsv`, with the Grok references (GR181, `seats/grok-claims.md`, `docs/DATA_DICTIONARY.md`, paper source). Astra's RV rows are untouched.
+- OI18: box job policy in `grok-dossier/README.md`. OI21: `docs/privacy.md`.
