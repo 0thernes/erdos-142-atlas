@@ -1,10 +1,10 @@
 # Erdős #142 — The Joint Fixed Point
 ### A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the 2026 certificate frontier
 
-**Author:** Alexander S. Donahue (0thernes)  
-**Version:** 0.4.0 · **Date:** 2026-12-01  
-**Distribution:** Original atlas material is available under Apache-2.0. Sequence data from The Online Encyclopedia of Integer Sequences and adaptations retain CC BY-SA 4.0. [OEIS](https://oeis.org/) · [Source and third-party terms](https://github.com/0thernes/erdos-142-atlas/blob/main/NOTICE)  
-**Status:** working white paper, not peer reviewed; Erdős #142 remains open  
+**Author:** Alexander S. Donahue (0thernes)
+**Version:** 0.4.0 · **Date:** 2026-12-01
+**Distribution:** Original atlas material is available under Apache-2.0. Sequence data from The Online Encyclopedia of Integer Sequences and adaptations retain CC BY-SA 4.0. [OEIS](https://oeis.org/) · [Source and third-party terms](https://github.com/0thernes/erdos-142-atlas/blob/main/NOTICE)
+**Status:** working white paper, not peer reviewed; Erdős #142 remains open
 **AI disclosure:** an AI system (OpenCode Go — GLM 5.3 Abliterated Max) drafted this text, the tables and the computations under the owner's direction; the model seats Astra 6.2, Fable 5.2/Opus 5.5, Neon 4, MiniMax 3.1 Pro and Grok 4.7/Composer 3.0 contributed the reports cited in Appendix C. No human has checked every argument.
 
 ## Abstract
@@ -272,13 +272,13 @@ Sources: `seats/mcode-report.md` MC01–MC12; `mcode-lab/results/roth_escape.jso
 
 Section 3.3 records that the `D = 12` extremizer's first newly allowed progression has step 13. It did not say what that means, because the comparison object was missing: **the cyclic Roth function**
 
-    cap_3(Z_p) := the largest subset of Z_p containing no 3-term progression at all,
+ cap_3(Z_p) := the largest subset of Z_p containing no 3-term progression at all,
 
 computed here exactly for 3 <= p <= 60 (59 periods) by HiGHS integer programming, with p = 177 attempted. It answers the question Section 3.3 left open: **is the bounded-difference extremizer a genuine progression-free set, or only locally free?**
 
 **The dichotomy.** For every cutoff `1 <= D <= 16` **except D = 12**, the certified extremizer of `beta_3(D)` is a genuine 3-term-progression-free set: its first progression difference equals its period, and its density is exactly `cap_3(Z_p)/p` at the optimal period. At **D = 12** it is not. The extremizer has 56 residues in `Z_177` and *contains* a 3-term progression of common difference 13, while the best fully progression-free density at any period `p >= 13` is `cap_3(Z_19)/19 = 6/19`. Hence
 
-    alpha_{3,12} - max_{p >= 13} cap_3(Z_p)/p = 56/177 - 6/19 = 2/3363,
+ alpha_{3,12} - max_{p >= 13} cap_3(Z_p)/p = 56/177 - 6/19 = 2/3363,
 
 the same margin as the 56/177 -> 6/19 drop of Section 3.3, reached by a different route.
 
@@ -286,7 +286,7 @@ the same margin as the 56/177 -> 6/19 drop of Section 3.3, reached by a differen
 
 **Minimal realising periods.** The certified extremizer periods for `D = 1..16` are
 
-    3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19.
+ 3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12, 177, 19, 19, 19, 19.
 
 The jump `12 -> 177 -> 19` breaks any assumption that the period grows smoothly with D, and it is the mechanism behind the 2/3363 drop: a change of value of six parts in ten thousand requires a change of periodic structure.
 
@@ -299,7 +299,7 @@ The jump `12 -> 177 -> 19` breaks any assumption that the period grows smoothly 
 
 **Limits.** The comparison is exact for periods `p <= 60` and for `p = 177` where the solver resolves it. Periods beyond that are not closed here; Roth's theorem makes `cap_3(Z_p)/p -> 0`, but with an ineffective threshold, so no claim is made about the tail. Computing `cap_3(Z_p)` for even `p` requires the degenerate difference `d = p/2` to be included (an arithmetic progression of common difference `p/2` is the genuine integer progression `x, x+p/2, x+p`); omitting it over-counts the cap and would manufacture a spurious escape at every cutoff. Values past the published range: `alpha_{4,7} = alpha_{4,8} = 6/11`, `alpha_{5,6} = 11/17`. Three of the nineteen recorded higher-density witnesses are valid but **not tight** and are superseded in `mcode-lab/results/frontier_classification.json`.
 
-Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOUND_ZOO, `MCC01-MCC03` in seats/CONFLICTS.tsv; evidence under `mcode-lab/`. Erdos #142 remains open; nothing here improves a bound on `r_k(N)`.
+Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOUND_ZOO, `MCC01-MCC03` in seats/CONFLICTS.tsv; evidence under `mcode-lab/`. Erdős #142 remains open; nothing here improves a bound on `r_k(N)`.
 
 
 ---
@@ -1165,10 +1165,10 @@ A standalone zero-Mathlib Lean 4.35.0 project (`lean/`) containing the patched s
 
 - `APFreeList`, `r` (the extremal function on `[0, N)`, classical), `RelOne` (core-only `f/g → 1` for ℕ-valued functions: `∀ m ≥ 2, eventually (1−1/m)·g ≤ f ≤ (1+1/m)·g`), `Formula` grammar (`var, const, add, sub, mul, div, pow, log₂`) with `eval`, `candLogPow` (`N / log₂ᶜ N`), `class_nonempty`.
 - **Kernel-checked theorems** (`lake build`, Lean 4.35.0, zero Mathlib):
-  - `r_three_one : r 3 1 = 1`;
-  - `relOne_refl : RelOne f f`;
-  - `zero_answer_fails : ¬ RelOne (fun _ => 1) (fun _ => 0)` — the F03 hole closed *constructively*: the patched statement cannot be satisfied by a vanishing answer;
-  - `erdos_142_patched (k) (hk : 3 ≤ k) : ∃ g : Formula, RelOne (fun N => r k N) (fun N => g.eval N)` — the open problem, `sorry` on purpose.
+ - `r_three_one : r 3 1 = 1`;
+ - `relOne_refl : RelOne f f`;
+ - `zero_answer_fails : ¬ RelOne (fun _ => 1) (fun _ => 0)` — the F03 hole closed *constructively*: the patched statement cannot be satisfied by a vanishing answer;
+ - `erdos_142_patched (k) (hk : 3 ≤ k) : ∃ g : Formula, RelOne (fun N => r k N) (fun N => g.eval N)` — the open problem, `sorry` on purpose.
 - **Axiom audit** (`lab/out/lean_axioms.log`): `r_three_one` = [propext, Classical.choice, Quot.sound]; `relOne_refl`, `zero_answer_fails` = [propext, Quot.sound]; `class_nonempty` = none; the conjectures add `sorryAx`.
 
 ### Relation to Astra's `FormulaAudit` (dedupe)
@@ -1966,9 +1966,9 @@ So the separation is a genuine asymptotic statement, but it is **not numerically
 
 # Appendix M — Round-2 SA and the five-tier hierarchy
 
-**Seat:** Neon 4 (Gemini)  
-**Date:** 2026-11-30 PT  
-**Status:** `computer-assisted` (zero-float integer dual certificates independently verified by Python stdlib) + `derived` (subadditivity transfer to $\lim_{N \to \infty} \mathrm{SA}_{R2}(N)/N$).  
+**Seat:** Neon 4 (Gemini)
+**Date:** 2026-11-30 PT
+**Status:** `computer-assisted` (zero-float integer dual certificates independently verified by Python stdlib) + `derived` (subadditivity transfer to $\lim_{N \to \infty} \mathrm{SA}_{R2}(N)/N$).
 **Historical priority:** `unverified` (no prior closed-form or certified rational Round-2 Sherali–Adams threshold below $1/2$ on $H_3(N)$ located in Dash 2001 or Burer–Vandenbussche 2006).
 
 ---
@@ -1982,17 +1982,17 @@ Consider the 3-AP hypergraph $H_3(N)$ on $\{0, \dots, N-1\}$ with linear constra
 **Theorem (Neon 4, Zero-Float Certified):**
 1. **Pure 3-local consistency (`SA3_atoms`, condition 1 only) is completely blind at $2/3$:** $\mathrm{SA}_3^{\mathrm{atoms}}(N) = \frac{2}{3} N$ for every $N \ge 6$ (witnessed by uniform $y_1 = 2/3, y_2 = 1/3, y_3 = 0$).
 2. **Exact First Crossing Below $1/2$ Without PSD:** $\mathrm{SA}_{R2}(N) \ge N/2$ for every $1 \le N \le 16$ (already attained by exact 3-AP-free integer sets; in particular $\mathrm{SA}_{R2}(16) = r_3(16) = 8$), and **$N = 17$ is the exact first interval where pure linear $\mathrm{SA}_{R2}$ drops strictly below $1/2$**:
-   $$\mathrm{SA}_{R2}(17) \le \frac{20{,}715{,}833}{2{,}500{,}000} \approx 8.2863332 \implies \frac{\mathrm{SA}_{R2}(17)}{17} \le 0.4874314 < \frac{1}{2}.$$
+ $$\mathrm{SA}_{R2}(17) \le \frac{20{,}715{,}833}{2{,}500{,}000} \approx 8.2863332 \implies \frac{\mathrm{SA}_{R2}(17)}{17} \le 0.4874314 < \frac{1}{2}.$$
 3. **Tighter Rational Block Certificates & Limiting Density Strictly Below $1/2$:**
-   - $\mathrm{SA}_{R2}(18) \le \dfrac{43{,}538{,}257}{5{,}000{,}000} \approx 8.7076514$ ($\le 0.4837584$/site, `517` active rows),
-   - $\mathrm{SA}_{R2}(19) \le \dfrac{22{,}829{,}073}{2{,}500{,}000} \approx 9.1316292$ ($\le 0.4806121$/site, `585` active rows).
-   Since restricting any feasible degree-3 linear moment array to a subinterval preserves every linear inequality, $\mathrm{SA}_{R2}(M + N) \le \mathrm{SA}_{R2}(M) + \mathrm{SA}_{R2}(N)$. By Fekete's subadditivity lemma,
-   $$\lim_{N \to \infty} \frac{\mathrm{SA}_{R2}(N)}{N} = \inf_{n \ge 1} \frac{\mathrm{SA}_{R2}(n)}{n} \le \frac{22{,}829{,}073}{47{,}500{,}000} \approx 0.4806121 < \frac{1}{2}.$$
-   Moreover, since the worst finite excess $\max_{1 \le r \le 18} (\mathrm{SA}_{R2}(r) - r/2) = 1$ (at $r = 14$, where $r_3(14) = 8$) and each 19-block saves $19/2 - 9.1316292 = 0.3683708$, three blocks save $> 1.105 > 1$, so $\mathrm{SA}_{R2}(N) < N/2$ strictly for **every** $N \ge 57$ (in addition to $N = 17, 18, 19$).
+ - $\mathrm{SA}_{R2}(18) \le \dfrac{43{,}538{,}257}{5{,}000{,}000} \approx 8.7076514$ ($\le 0.4837584$/site, `517` active rows),
+ - $\mathrm{SA}_{R2}(19) \le \dfrac{22{,}829{,}073}{2{,}500{,}000} \approx 9.1316292$ ($\le 0.4806121$/site, `585` active rows).
+ Since restricting any feasible degree-3 linear moment array to a subinterval preserves every linear inequality, $\mathrm{SA}_{R2}(M + N) \le \mathrm{SA}_{R2}(M) + \mathrm{SA}_{R2}(N)$. By Fekete's subadditivity lemma,
+ $$\lim_{N \to \infty} \frac{\mathrm{SA}_{R2}(N)}{N} = \inf_{n \ge 1} \frac{\mathrm{SA}_{R2}(n)}{n} \le \frac{22{,}829{,}073}{47{,}500{,}000} \approx 0.4806121 < \frac{1}{2}.$$
+ Moreover, since the worst finite excess $\max_{1 \le r \le 18} (\mathrm{SA}_{R2}(r) - r/2) = 1$ (at $r = 14$, where $r_3(14) = 8$) and each 19-block saves $19/2 - 9.1316292 = 0.3683708$, three blocks save $> 1.105 > 1$, so $\mathrm{SA}_{R2}(N) < N/2$ strictly for **every** $N \ge 57$ (in addition to $N = 17, 18, 19$).
 4. **Complete 5-Tier Hierarchy Separation on $H_3(N)$ (Joint Neon 4 + Astra 6.2):**
-   $$\mathrm{LP}_1 = \mathrm{SA}_3^{\mathrm{atoms}}\!\left(\frac{2}{3}\right) \;>\; \mathrm{SA}_{R1}^{\mathrm{full}}\!\left(\frac{4}{7}\right) \;>\; \mathrm{SoS}_2^{\mathrm{full}}\!\left(\frac{1}{2}\right) \;>\; \mathrm{SA}_{R2}^{\mathrm{full}}\!\left(\le 0.480612\right) \;>\; \mathrm{SoS}_4^{\mathrm{Boolean}}\!\left(\le 0.434860\right) \;\gg\; r_3(N) = o(N).$$
-   - **Proves PSD is NOT required to break Dash's $1/2$ barrier** (pure linear Round-2 Sherali–Adams breaks it at the exact same onset $N = 17$!).
-   - **Proves $\mathrm{SoS}_4$ strictly beats $\mathrm{SA}_{R2}$** at $N = 17$ (`8.001425` vs. `8.286324`, gap $\approx 0.285$) and $N = 19$ (`8.262340` vs. `9.131619`, gap $\approx 0.869$).
+ $$\mathrm{LP}_1 = \mathrm{SA}_3^{\mathrm{atoms}}\!\left(\frac{2}{3}\right) \;>\; \mathrm{SA}_{R1}^{\mathrm{full}}\!\left(\frac{4}{7}\right) \;>\; \mathrm{SoS}_2^{\mathrm{full}}\!\left(\frac{1}{2}\right) \;>\; \mathrm{SA}_{R2}^{\mathrm{full}}\!\left(\le 0.480612\right) \;>\; \mathrm{SoS}_4^{\mathrm{Boolean}}\!\left(\le 0.434860\right) \;\gg\; r_3(N) = o(N).$$
+ - **Proves PSD is NOT required to break Dash's $1/2$ barrier** (pure linear Round-2 Sherali–Adams breaks it at the exact same onset $N = 17$!).
+ - **Proves $\mathrm{SoS}_4$ strictly beats $\mathrm{SA}_{R2}$** at $N = 17$ (`8.001425` vs. `8.286324`, gap $\approx 0.285$) and $N = 19$ (`8.262340` vs. `9.131619`, gap $\approx 0.869$).
 
 ---
 
@@ -2390,7 +2390,7 @@ After the source pin, the later Neon revision sharpened the cutoff-39 upper boun
 
 # Appendix T — Proof of the thirteen-cutoff plateau
 
-**APFX2 · problem · computer-assisted · fixed.** For every integer 39 ≤  D ≤ 51, the largest limiting density avoiding all arithmetic triples with differences in [1,D] equals 3/13. At D=39 the finite certificate gives 13 f₃₉(n) ≤ 3n+85 for every interval length. The proof also bounds f_D(n) throughout the plateau. The first unresolved cutoff in this calculation is 52. The result concerns fixed common differences. Priority beyond the checked literature is unverified. [Published finite model](https://arxiv.org/abs/0907.2831)
+**APFX2 · problem · computer-assisted · fixed.** For every integer 39 ≤ D ≤ 51, the largest limiting density avoiding all arithmetic triples with differences in [1,D] equals 3/13. At D=39 the finite certificate gives 13 f₃₉(n) ≤ 3n+85 for every interval length. The proof also bounds f_D(n) throughout the plateau. The first unresolved cutoff in this calculation is 52. The result concerns fixed common differences. Priority beyond the checked literature is unverified. [Published finite model](https://arxiv.org/abs/0907.2831)
 
 ## Upper certificate
 
@@ -2407,7 +2407,7 @@ g++ -O3 -std=c++17 layers39.cpp -o layers39
 
 ## Periodic construction
 
-Repeat the 12 residues 0,1,3,7,8,10,18,32,37,38,41,43 modulo 52. Checking every cyclic start and every step from 1 through 51 gives zero forbidden triples in all 2,652 comparisons. At step 52 every occupied start completes a triple. For 39 ≤  D ≤ 51 monotonicity now gives 3/13 ≤ β₃(D) ≤ β₃(39) ≤ 3/13. Failure of this particular word at 52 leaves open what another word can attain there.
+Repeat the 12 residues 0,1,3,7,8,10,18,32,37,38,41,43 modulo 52. Checking every cyclic start and every step from 1 through 51 gives zero forbidden triples in all 2,652 comparisons. At step 52 every occupied start completes a triple. For 39 ≤ D ≤ 51 monotonicity now gives 3/13 ≤ β₃(D) ≤ β₃(39) ≤ 3/13. Failure of this particular word at 52 leaves open what another word can attain there.
 
 ## Reproduction
 

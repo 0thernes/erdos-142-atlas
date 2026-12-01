@@ -115,6 +115,11 @@ def link_status(cached: Path | None) -> str:
     return "\n".join(rows) + "\n"
 
 
+def appendix_index(sections: list[dict]) -> str:
+    headings = [section["heading"] for section in sections if section["heading"].startswith("Appendix ")]
+    return "\n".join(f"- {heading}" for heading in headings)
+
+
 def finalize(pack: Path, *, cached_links: Path | None) -> None:
     # Include the reader's guide and distribution terms in the detached archive.
     root = Path(__file__).resolve().parent.parent
@@ -144,8 +149,10 @@ def finalize(pack: Path, *, cached_links: Path | None) -> None:
 | `ERDOS_142_ATLAS.zip` | the whole pack as one archive |
 | `MANIFEST.sha256` | SHA-256 of every pack file except itself |
 
-**Appendices I–T** cover the original idea register, Tsotchke fit and execution, the density ladder, relaxation models, interval and complement results, contributor provenance, and independent proofs and finite checks.
+## Appendices in this edition
+
 """
+    text += appendix_index(paper["sections"]) + "\n"
     idx.write_text(text, encoding="utf-8", newline="\n")
 
     zip_path = pack / "ERDOS_142_ATLAS.zip"

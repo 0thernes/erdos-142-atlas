@@ -37,6 +37,7 @@ The repository's original work uses Apache-2.0 from v0.4.0. Sequence data taken 
 - **O:** complement triples at maximum sets.
 - **P:** the Tsotchke bridge (five live results).
 - **Q–T:** scientific review and errata, the broader donor inventory, contributor provenance, and the upper and lower proofs for the cutoff plateau.
+- **U** compares the frontier results against primary benchmarks and records the evidence for each contributor’s work. [Complete appendix list](INDEX.md#appendices-in-this-edition)
 
 ## Rebuild
 
@@ -50,4 +51,4 @@ python scripts/build_white_paper.py
 python scripts/verify_academic_pack.py . --require-zip
 ```
 
-The builder renders the ten formats, assembles the ZIP, and verifies the staged edition. The structured files carry the findings and bounds from `FINDINGS.tsv` and `BOUND_ZOO.csv`. The verifier checks the 21 chapter sources and citation destinations, archive membership, file digests, and distribution terms against this checkout. Use `--refresh-links` with the builder to collect fresh HTTP observations.
+The builder renders the ten formats, assembles the ZIP, and verifies the staged edition. The structured files carry the findings and bounds from `FINDINGS.tsv` and `BOUND_ZOO.csv`. The verifier checks the main atlas and every appendix listed in `scripts/white_paper_sources.json`, including their citation destinations. It also verifies archive membership, file digests and distribution terms against this checkout. Use `--refresh-links` with the builder to collect fresh HTTP observations.
