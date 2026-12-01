@@ -68,6 +68,40 @@ Write $g=(u,v,w)$. Then $g^4=(0,0,2uv)$ and $g^8=e$. An increment gives five dis
 
 The word “commutator” in MC28 needs a distinction. Every commutator has the form $(0,0,xv-yu)$, and all four central coordinates occur. Hence the commutator subgroup has order **four**. For an order-eight increment it is $g^4=(0,0,2)$ that has order **two**. There are 16 order-eight increments and 64 starting points, giving 1,024 ordered five-term progressions. They yield 512 distinct forbidden five-point sets. The checker enumerates both counts, checks each possible five-point support against the witness and verifies the eight-cycle cover. Worldwide priority for the specific $H_4$ statement remains unverified. [Replay from the root with Python](../../lab/astra_heisenberg/five_term.py)
 
+## Which statements Lean proves
+
+**Two prescribed steps.** Let $f(n)$ be the maximum size of a subset of $[0,n)$
+that contains no arithmetic triple of step 1 or 3. Lean proves, for every $n$,
+that $4n\le 7f(n)\le 4n+8$ and that $f(7q)=4q$ for every $q$. The upper
+constant 8 is the least one that works at all lengths. A five-site example
+attains it. These finite bounds prove convergence to $4/7$ for the actual
+maximum. The general classification for arbitrary pairs of steps remains a
+written proof. [Lean declarations](../../lab/sparse_formal/OneThreeDensity.lean) · [General pair theorem](../../seats/astra-pair-formulas.md)
+
+**Return probability.** For the integer amplitudes of the specified quantum
+walk, Lean proves that two defect maps agreeing on $[-r,r]$ have identical
+return numerators at time $2r$. At four steps, placing a defect at site 2
+changes the numerator from 4 to 20 with common denominator 32. This verifies
+the boundary of the argument on a concrete example. The ranking of the 20
+extremal supports uses the independent exact enumerations described above.
+[Causality proof](../../lab/comb042_replay/ReturnCone.lean) · [Finite comparison](../../lab/comb042_replay/README.md)
+
+**Five-term group progressions.** Lean proves both that every admissible subset
+of the 64-element Heisenberg group has at most 48 points and that a 48-point
+subset is admissible. With ordinary addition on the same coordinates all 64
+points are admissible. A separate module characterizes the increments giving
+five distinct terms and counts their ordered progressions.
+[Extremal theorems](../../lab/astra_heisenberg/FiveTerm.lean) · [Increment classification](../../lab/astra_heisenberg/FiveTermIncrements.lean)
+
+**Three open density challenges.** For $(k,D)=(3,52),(4,22),(5,25)$ the Lean
+targets take a proposed numerator and denominator. Acceptance requires a
+positive denominator and, at every precision, an upper bound for every legal
+word and a lower witness for every sufficiently large length. Lean proves that
+uniform additive errors on both sides suffice and that any two accepted
+fractions agree by cross multiplication. The enclosures in the opening table
+leave all three fractions undetermined.
+[Specifications and uniqueness proof](../../lab/atlas_review_20261130/CutoffDensity.lean) · [Reproduce the proofs and negative control](../../scripts/verify_frontier_lean.py)
+
 ## Sections 9–10 — contributor credit and proof records
 
 **Lean 4.35.0.** The kernel checks both five-term group maxima for arbitrary supports and evaluates the signed walk recurrence for every listed defect pattern, matching all 100 exact entries. Two independent enumerators establish that the table exhausts the maximum supports. A third Lean file proves the all-period cyclic upper bound from two explicit interval inequalities and verifies the attaining period-19 word. The graph-potential checks for the two interval inequalities run separately. [Group-law proof](../../lab/astra_heisenberg/FiveTerm.lean) · [Exact walk proof](../../lab/comb042_replay/WalkRankings.lean) · [Cyclic transfer theorem](../../lab/atlas_review_20261130/CyclicDensity.lean) · [Proof scopes and inputs](../../FORMALIZATION.md)
@@ -81,6 +115,6 @@ The word “commutator” in MC28 needs a distinction. Every commutator has the 
 | Claude / Opus | The Opus dossier develops the AP predicate audit, formal statements, sparse-defect and regular-variation arguments. Its report names Antigravity as its working environment. Fable's charter describes its assigned analysis role. [Opus results](../../seats/opus-report.md) · [Fable charter](../../seats/fable.md) |
 | Antigravity / Neon | Supplied the three-term $8/27$ plateau, cutoff-52 upper bound, four-term ladder, coefficient-tail counter and a Lean core. Neon's Lean development proves equivalence of its two local AP-free predicate definitions for $k\ge2$, with explicit divergent examples at $k=0,1$. [Lean predicate definitions and proofs](../../neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean) · [Neon claims](../../neon4-dossier/CLAIMS.md) · [Contributor provenance](../../docs/research/RESEARCH_PROVENANCE.md) |
 
-**Verified SAT receipts.** The archived lower witnesses realize 326 known finite $r_k(N)$ values. For $k=3,4,5,6$, coverage starts at $N=1$ and ends at $N=77,67,102,80$, respectively. Fourteen upper thresholds exceed $N$. For the remaining 312 cases, Astra independently reconstructed Grok's SAT inputs and regenerated proof traces whose hashes matched the historical record. The drat-trim checker accepted all 312. Of these, 296 have nonempty traces totalling 66,721,254 proof lines, and 16 follow by unit propagation on the input. Grok's separate LRAT replay at **19bda11** records verified UNSAT verdicts and matching CNF and DRUP hashes for 310 distinct $(k,N)$ cases. Their counts for $k=3,4,5,6$ are 75, 63, 97 and 75. [Astra's input reconstruction](../../lab/astra_audit/encoding-proof.md) · [Witness and trace audit](../../seats/astra-closure.md) · [Per-case trace receipts](../../lab/astra_audit/trace-replay.tsv) · [Pinned LRAT receipts](https://github.com/0thernes/erdos-142-atlas/blob/19bda11/grok-dossier/lab/verified_sat/results.jsonl)
+**Verified SAT receipts.** The archived lower witnesses realize 326 known finite $r_k(N)$ values. For $k=3,4,5,6$, coverage starts at $N=1$ and ends at $N=77,67,102,80$, respectively. Fourteen upper thresholds exceed $N$. For the remaining 312 cases, Astra independently reconstructed Grok's SAT inputs and regenerated proof traces whose hashes matched the historical record. The drat-trim checker accepted all 312. Of these, 296 have nonempty traces totalling 66,721,254 proof lines, and 16 follow by unit propagation on the input. At **aad99fa**, Grok completed the separate LRAT replay. All 312 cases matched the archived CNF and DRUP hashes and received `s VERIFIED UNSAT` from cake_lpr. The counts by progression length are 75, 64, 98 and 75. The checker certifies the encoded clause sets. The translation from progressions to clauses has a separate encoding audit. [Astra's input reconstruction](../../lab/astra_audit/encoding-proof.md) · [Witness and trace audit](../../seats/astra-closure.md) · [Per-case trace receipts](../../lab/astra_audit/trace-replay.tsv) · [Pinned LRAT receipts](https://github.com/0thernes/erdos-142-atlas/blob/aad99fa1131d73f0e2b5cba51ffa18f5f7910bba/grok-dossier/lab/verified_sat/results.jsonl)
 
 **Proof-checked at the cited revision.** Grok's supplementary Lean files prove the block-gluing step $\mathtt{exists\_free\_not\_summable}$ and the three-term no-power-law assertion $\mathtt{three\_noPowerLaw}$. The supplementary files also prove the conditional implication from the formal statement of Erdős #3 to $r_k(N)=o(N/\log N)$ for $k>1$. The handoff records the three standard axioms for these declarations. The original quarantined drafts and the open statement of Erdős #142 retain their separately reported proof status. [Lean handoff, theorem names and run receipt](https://github.com/0thernes/erdos-142-atlas/blob/53faf82ac127175390d4e1c64de14ea31bdd8516/grok-dossier/lean-ci/proofs/HANDOFF.md)

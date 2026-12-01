@@ -13,4 +13,3 @@ PyYAML==6.0.4       # YAML reading/writing for the pack and the audit manifests
 openpyxl==3.1.5     # XLSX export of the white-paper pack
 pypdf==7.1.1         # PDF text-coverage check inside the pack builder
 lxml==6.2.1         # XSD validation and workbook XML verification
-pymdown-extensions>=10.0,<11
