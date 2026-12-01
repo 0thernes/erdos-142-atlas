@@ -1,11 +1,11 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `60ef2ff8a0cc260415331967cc8428cf3bef3e88`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `0a9fde810e617c2afc3790e1eb54ebf788281f57`. The source commit identifies the input artifacts for this rendering.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`  
-  `a917388cf61b990ae7abd9731bd0aded5520a45ff1d7af6211a12c83cc3ae46b`
+  `94f84df7b4667d28d8dfb25f26768cb887e2ab8f405b53a53eaabf3519b28d8e`
 - `BOUND_ZOO.csv`  
   `82bf203f79f9474afb7e60706ea11884bc37812858efdcb8c858feaa22a82d93`
 - `ZONES.csv`  
@@ -13,20 +13,20 @@ These SHA-256 values identify Git blob bytes at source commit `60ef2ff8a0cc26041
 - `PORTALS.csv`  
   `a7f6a59579edf21da172a1d0b453b5187f8ee3f95deb0692565b2e8f8fc35358`
 - `scripts/gen_tables.py`  
-  `f1c898392f435abfbea46b2c8f7a50e42b49ec3433f3ffdf969b18d7a4472c4d`
+  `2d40320aff86f2f1243d6b3d1c09915313a5bf89a3f58a758a87e5ad73e9bccd`
 - `lab/dedupe.py`  
   `b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8`
 - `lab/out/dedupe.json`  
-  `6493bec06bde826807b92abd87e365ee4767e50b99efc712aaa7afabf4e9be70`
+  `0df63759c30ab659397e0e5bcf972c62bf58fa80fa376d7abc87f991a01fe333`
 
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `0a5be15110b41c692fd7a645e1716704c8d02b5156b00b25e7638cc366c6cfde`
+  `68e1c26d66f9d3719a6423e117c8c0d1d40a7d6eb15b55da21653844b2447690`
 - `RELEASE_MANIFEST.sha256`  
-  `7705d2ba1a2f8fbc4b422f9fe522e8b59eaa5e86bf230f12a77938896252b6d6`
+  `bd0374a642f52b9fcdcb1a25c2e1f175707e00603f80d93448d0d919a1122b76`
 - `data/MANIFEST.sha256`  
-  `ba3bd5646a8c058dbcf99b06876b71dd8fe836b80979fb5c72dddeb6ae0e58b5`
+  `faac19a42a3bc7640cdcc8daa96b52e680ecb9a2d714f0596d4f5f9991beb434`
 - `grok-dossier/MANIFEST.sha256`  
   `3cceb0b161d8cc7682f300e36c9ddd258fcaad7c77daec8eb9cb59d42e8fd923`
 - `grok-dossier/lab/MANIFEST.sha256`  
@@ -58,6 +58,6 @@ These SHA-256 values identify Git blob bytes at source commit `60ef2ff8a0cc26041
 - `repo.yaml`  
   `45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844`
 - `.github/workflows/ci.yml`  
-  `787c7ab724cde25220356f79cab81b5fe12b8800e40db3460754c3735169b23b`
+  `4876c0967b2791e95595d51700adc7d7e8ece08c609a9b344c7267d8df5cb366`
 
-**Build environment.** pandoc 3.14, Tectonic 0.17.0, dot - graphviz version 16.1.2 (20261121.0218), Python 3.12.10. Rebuild with `python papers/suite/build.py`.
+**Build environment.** pandoc 3.14, Tectonic 0.17.0, dot unavailable, Python 3.12.10. Rebuild with `python papers/suite/build.py`.

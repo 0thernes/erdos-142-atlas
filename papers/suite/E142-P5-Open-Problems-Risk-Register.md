@@ -12,7 +12,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 ## Abstract
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.4.0: 33 sweep items, 32 consolidated errata, 53 distinct conflicts, 515 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.4.0: 33 sweep items, 32 consolidated errata, 53 distinct conflicts, 516 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -79,7 +79,7 @@ not yet worked. Table 2 and Figure 1 give the counts.
 | sweep items        | 33    | 19     | 12         | 2    | 29                   |
 | errata             | 32    | 19     | 13         | 0    | 16                   |
 | conflicts (unique) | 53    | 51     | 2          | 0    | 39 (6 counted twice) |
-| findings rows      | 515   | 140    | —          | 375  | 376                  |
+| findings rows      | 516   | 141    | —          | 375  | 376                  |
 | Alex-only actions  | 8     | 0      | 0          | 8    | 8                    |
 
 Register parts at this build against the v0.3.7 baseline. Closed =
@@ -379,7 +379,7 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`60ef2ff8a0cc260415331967cc8428cf3bef3e88`. The source commit identifies
+`dd6d3ba6e396af16cae726ddac4c0fcc08804325`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
@@ -395,7 +395,7 @@ the input artifacts for this rendering.
 - `seats/CONFLICTS.tsv`\
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`\
-  `a917388cf61b990ae7abd9731bd0aded5520a45ff1d7af6211a12c83cc3ae46b`
+  `94f84df7b4667d28d8dfb25f26768cb887e2ab8f405b53a53eaabf3519b28d8e`
 
 **Generators.**
 
@@ -404,6 +404,5 @@ the input artifacts for this rendering.
 - `papers/suite/tools/suite_data.py`\
   `24d9b420aa32ebc2b0872a2de8f36d1d3981c9d4ee7214ff6a476dd8cdefba86`
 
-**Build environment.** pandoc 3.14, Tectonic 0.17.0, dot - graphviz
-version 16.1.2 (20261121.0218), Python 3.12.10. Rebuild with
-`python papers/suite/build.py`.
+**Build environment.** pandoc 3.14, Tectonic 0.17.0, dot unavailable,
+Python 3.12.10. Rebuild with `python papers/suite/build.py`.

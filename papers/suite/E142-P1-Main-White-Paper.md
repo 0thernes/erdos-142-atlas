@@ -15,7 +15,7 @@ Contact: issues at github.com/0thernes/erdos-142-atlas
 
 Erdős Problem #142 asks for an asymptotic formula for $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ with no $k$-term arithmetic progression. **The problem remains open, and nothing in this paper or in the atlas it describes proves an asymptotic formula, or even the order of magnitude, of $r_k(N)$ for any $k\ge 3$.** For $k=3$ the best published bounds are $N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$, with $C=2\sqrt{\log(24/7)}\approx2.2200$ from Elsholtz–Hunter–Proske–Sauermann (2024), a further Lean-checked improvement to $2.219010$ by the external author 555tery, and the upper bound from Raghavan's unrefereed 2026 preprint.
 
-This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `60ef2ff8a0cc260415331967cc8428cf3bef3e88` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
+This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `0a9fde810e617c2afc3790e1eb54ebf788281f57` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
 
 This edition (3.0) is the flagship of a five-paper series built from one repository state (`papers/suite/`): P1 (this paper) states the problem, the frontier, the results with their evidential labels, the novelty assessment, the errata and the open questions; P2 documents the methods, the verification and audit process, the certificates and how to check them, falsifiability and reproducibility; P3 is the navigator (contents of the whole suite and repository, index, glossary, notation, executive summary, conclusions); P4 maps the atlas (taxonomy, entity model, dependency graphs, charts generated from the registers); P5 is the open-problems, errata and risk register written as a research agenda. Cross-references of the form [P2, §3] point into the companion papers. Edition 3.0 changes one mathematical statement of edition 2.1: a direct certificate at $N=26$, finished during the v0.4.0 cut, improves the limit bound for second-round Sherali–Adams from $0.47478931$ (from $N=25$) to $0.47450945$ (Thm 5.13). Its errata to 2.1 are P-4 to P-7 (§8).
 
@@ -1185,8 +1185,8 @@ has an identifier so that later editions can mark it closed.
   correction and handed off to its owner (\[P5, §3\]).
 - **B2.** The source audit at this volume’s build revision counts 21
   explicit `sorry` sites in 7 designated open or draft files, including
-  archived copies. It counts 0 such sites across 43 files in its proved
-  tier. That tier contains 432 theorem and lemma declarations. A source
+  archived copies. It counts 0 such sites across 44 files in its proved
+  tier. That tier contains 438 theorem and lemma declarations. A source
   count and a kernel replay answer different questions. Proposition 5.20
   identifies the shared open assumption in the patched problem
   statement.
@@ -1396,8 +1396,8 @@ The proofs are `decide`; `lean/VerifyFiniteAxioms.lean` prints the
 `#print axioms` receipt. The finite theorems depend on `propext` only
 (the two count theorems on no axiom), with no `sorryAx` and no
 `Classical.choice`. The module is finite: it does not prove the upper
-inequality `13 f_39(n) ≤ 3n + 85`, and it says nothing asymptotic about
-`r_k(N)`.
+inequality $`13 f_{39}(n) \le 3n + 85`$, and it says nothing asymptotic
+about `r_k(N)`.
 
 # References
 
@@ -1600,7 +1600,7 @@ Arithmetic Progression.” *Acta Arithmetica* 27: 199–245.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`60ef2ff8a0cc260415331967cc8428cf3bef3e88`. The source commit identifies
+`0a9fde810e617c2afc3790e1eb54ebf788281f57`. The source commit identifies
 the input artifacts for this rendering.
 
 **Table 5 (Grok certificates).**
@@ -1654,6 +1654,5 @@ the input artifacts for this rendering.
 - `papers/suite/common/refs.bib`\
   `fed05e395814fb5baa881428cb57666aee25747d6ab0c711c7f517aac4aa5c65`
 
-**Build environment.** pandoc 3.14, Tectonic 0.17.0, dot - graphviz
-version 16.1.2 (20261121.0218), Python 3.12.10. Rebuild with
-`python papers/suite/build.py`.
+**Build environment.** pandoc 3.14, Tectonic 0.17.0, dot unavailable,
+Python 3.12.10. Rebuild with `python papers/suite/build.py`.

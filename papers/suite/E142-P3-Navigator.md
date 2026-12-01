@@ -12,7 +12,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 ## Abstract
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.4.0, build commit `60ef2ff8a0cc260415331967cc8428cf3bef3e88`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,522 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.4.0, build commit `dd6d3ba6e396af16cae726ddac4c0fcc08804325`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,525 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -33,9 +33,9 @@ preprint claims exponent $`1/6`$ up to a $`\log\log`$ factor (Raghavan
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 515 findings rows, a bound zoo of 121 entries,
+At this release it holds 516 findings rows, a bound zoo of 121 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 190 commits.
+between seats, and 198 commits.
 
 **What is new, and how new.** Everything new is finite or method-level
 (\[P1, §7\]): exact bounded-difference densities $`\beta_3(D)`$ through
@@ -194,15 +194,15 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,522 tracked files at build commit
-`60ef2ff8a0cc260415331967cc8428cf3bef3e88`. Table 3 counts them by
+The repository has 1,525 tracked files at build commit
+`dd6d3ba6e396af16cae726ddac4c0fcc08804325`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
 | `erdos142-opus-computation`  | 263   |
-| `lab`                        | 244   |
+| `lab`                        | 245   |
 | `grok-dossier`               | 210   |
 | `"research_notes`            | 186   |
 | `papers`                     | 138   |
@@ -213,11 +213,11 @@ need. P4 describes how they relate.
 | `mcode-lab`                  | 44    |
 | `opus-dossier`               | 35    |
 | `tsotchke`                   | 32    |
-| `docs`                       | 30    |
+| `docs`                       | 31    |
 | `white-paper`                | 19    |
+| `lean`                       | 10    |
 | `.github`                    | 9     |
 | `google-ai-search`           | 9     |
-| `lean`                       | 9     |
 | `repo-checklist`             | 7     |
 | `erdos142-codex-computation` | 6     |
 | `"reports`                   | 1     |

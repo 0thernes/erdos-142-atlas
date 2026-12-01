@@ -5,5 +5,5 @@ Table: Register parts at this build against the v0.3.7 baseline. Closed = fixed,
 | sweep items | 33 | 19 | 12 | 2 | 29 |
 | errata | 32 | 19 | 13 | 0 | 16 |
 | conflicts (unique) | 53 | 51 | 2 | 0 | 39 (6 counted twice) |
-| findings rows | 515 | 140 | — | 375 | 376 |
+| findings rows | 516 | 141 | — | 375 | 376 |
 | Alex-only actions | 8 | 0 | 0 | 8 | 8 |
