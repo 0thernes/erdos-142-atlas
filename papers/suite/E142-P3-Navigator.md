@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `36456490a5020db99b970fc6af8ad2c83a58af84`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,571 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `e8fd94704bd801ba9ebbfffaa101d9b22336bb79`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,571 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -38,7 +38,7 @@ defect exponent converges remains open \[P1, §2\].
 others) and one human maintainer recorded what they found about \#142.
 At this release it holds 526 findings rows, a bound zoo of 122 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 224 commits.
+between seats, and 225 commits.
 
 **What is new, and how new.** Everything new is finite or method-level
 (\[P1, §7\]): exact bounded-difference densities $`\beta_3(D)`$ through
@@ -67,7 +67,7 @@ the owner-only actions (DOI, archival identifiers, signed tags) are in
 
 | paper | title | read it for | length |
 |----|----|----|----|
-| P1 | Main White Paper (edition 3.0) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 27 pp. |
+| P1 | Main White Paper (edition 3.1) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 27 pp. |
 | P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 13 pp. |
 | P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | 8 pp. |
 | P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | 15 pp. |
@@ -200,7 +200,7 @@ by `tools/navigator.py`.
 # 4 Map of the repository
 
 The repository has 1,571 tracked files at build commit
-`36456490a5020db99b970fc6af8ad2c83a58af84`. Table 3 counts them by
+`e8fd94704bd801ba9ebbfffaa101d9b22336bb79`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 

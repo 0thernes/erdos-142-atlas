@@ -21,9 +21,9 @@
 \usepackage{lmodern}
 \ifPDFTeX\else
   % xetex/luatex font selection
-  \setmainfont[]{TeX Gyre Pagella}
-  \setmonofont[]{DejaVu Sans Mono}
-  \setmathfont[]{TeX Gyre Pagella Math}
+  \setmainfont[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+  \setmonofont[]{DejaVuSansMono.ttf}
+  \setmathfont[]{texgyrepagella-math.otf}
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -113,7 +113,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.5.0, build commit
-\texttt{36456490a5020db99b970fc6af8ad2c83a58af84}) so that a reader can
+\texttt{e8fd94704bd801ba9ebbfffaa101d9b22336bb79}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -1208,7 +1208,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{36456490a5020db99b970fc6af8ad2c83a58af84}. The source commit
+\texttt{e8fd94704bd801ba9ebbfffaa101d9b22336bb79}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
