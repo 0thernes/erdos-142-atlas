@@ -15,6 +15,7 @@
 | `IntervalMaximum.lean` | The recurrence computes exactly the largest size of a progression-free subset of $[0,N)$ for every $k\ge1$. | Lean proves attainment and the upper bound over all admissible subsets, independently of the formula conjecture. |
 | `ProgressionClauses.lean` | Every finite interval and $k\ge 2$: the negative progression clauses are satisfied by a subset precisely when it is AP-free. A counterexample shows why the domain restriction matters. | Kernel-checked. Run `python -B lab/astra_audit/check_lean_clauses.py` from the repository root to match the signed rows against the archived formulas. |
 | `FiniteFrontier.lean` | decidable finite facts: the period-28 word is 3-AP-free through step 27 and fails at 28; the period-52 word is free through 51 and fails at 52; densities 2/7 and 3/13; selected small opposite-regime values | builds; `decide`, `propext` only |
+| `SatPrefixCounter.lean` | Exact semantics of the clipped prefix counters, interval bounds and endpoint units of the three-term SAT experiment. | **proof-checked** for every table and threshold. [Generator and replay](../grok-dossier/lab/r3_212/README.md) |
 | `SaturationCensusCriterion.lean` | A free set is inclusion-maximal if and only if every outside point completes a forbidden edge after insertion. | Kernel-checked for any forbidden-edge relation. |
 | `VerifyFiniteAxioms.lean` | Prints the axiom dependencies of the listed finite and general theorems. | The classical results can use `propext`, `Classical.choice` and `Quot.sound`. |
 

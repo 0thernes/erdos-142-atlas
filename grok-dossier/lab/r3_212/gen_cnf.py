@@ -3,9 +3,11 @@
 """DIMACS CNF: is there a 3-AP-free S subset of [1,N] with |S| >= T?
 
 Encoding: x_i (i in S); order-encoded prefix counters C[i][v] <-> |S cap [1,i]| >= v (exact, both
-directions); every interval [i+1,j] has at most r_3(j-i) elements (r_3 from OEIS A003002 b-file
-values for lengths < N, used as already-established exact values); total >= T; reflection symmetry
-broken by |S cap [1,floor(N/2)]| <= floor(T/2). Valid: if some 3-AP-free S has >= T elements, a T-element
+directions). Write P_i = |S cap [1,i]|. Each proper interval [i+1,j] contributes the inequality
+min(P_j,T) <= P_i + r_3(j-i), using OEIS A003002 values at lengths < N.
+The final threshold requires P_N >= T and reflection symmetry requires P_floor(N/2) <= floor(T/2).
+For a set of exactly T elements the interval inequalities are ordinary cardinality bounds.
+Validity: if some 3-AP-free S has >= T elements, a T-element
 subset does too; [1,floor(N/2)] and its mirror image are disjoint, so one of them holds <= floor(T/2) of
 those T elements, and reflecting x -> N+1-x preserves 3-AP-freeness and all interval bounds.
 Usage: gen_cnf.py N T bfile out.cnf"""

@@ -72,7 +72,11 @@ def synthesis_html(root, file_url):
     for row in register["lanes"]:
         name = row["name"]
         summary, path, caption = EXAMPLES.get(name, (row["contributed"], register_path, "Contributor record"))
-        links = [link(path, caption), *(link(p, c) for p, c in ADDITIONAL_SOURCES.get(name, []))]
+        citations = dict([(path, caption), *ADDITIONAL_SOURCES.get(name, [])])
+        citations.setdefault(row["source"], "Workstream record")
+        for title, target in row["references"]:
+            citations.setdefault(target, title)
+        links = [link(target, title) for target, title in citations.items()]
         items.append(f"<li><strong>{escape(name)}.</strong> {escape(summary)} {' · '.join(links)}.</li>")
     platform = ", ".join(item["name"] for item in register["platforms_not_separate_lanes"])
     unassigned = ", ".join(item["name"] for item in register["no_evidence"])
@@ -93,10 +97,21 @@ def synthesis_html(root, file_url):
         + link("lab/cutoff23-26/README.md", "Read the witness, bounds and replay") + '. '
         'The Lean theorem proves the implication from the checkpoint obligations. The numerical traversal of the '
         'deposited checkpoint data supplies the separate computer-assisted part.</p>'
-        + period_example(root, link) +
+        + '<p><strong>Four-term cutoff 22 (computer-assisted).</strong> The period-78 word and the affine '
+        'upper certificate give density 16/39. The sharp additive constant is 236. Lean verifies the '
+        'block induction under root and transition closure hypotheses. The full closure check runs in the '
+        'external verifier. ' + link("lab/cutoff22-future/README.md", "Upper certificate and formal scope") + '.</p>'
+        '<p><strong>Fixed adjacent ratio (derived).</strong> Published estimates imply that for some fixed '
+        '<i>j</i> between 3 and 4096, the ratio <i>r</i><sub>j</sub>(<i>N</i>)/<i>r</i><sub>j+1</sub>(<i>N</i>) '
+        'tends to zero along a set of upper asymptotic density at least 1/4094. Lean proves the implication '
+        'with the two analytic estimates as hypotheses. Identifying such an index and proving convergence '
+        'along all lengths remain open. ' + link("lab/fixed_index_density/README.md", "Published inputs and Lean statement")
+        + '.</p>' + period_example(root, link) +
         '<details open><summary>Contributors and their work</summary><ul>' + "\n".join(items) +
         '</ul><p>' + ' '.join(notes) + ' ' + link(register_path, "Attribution register") + '.</p></details>'
-        '<p>' + link("BOUND_ZOO.csv", "Bound register") + ' · '
+        '<p>' + link("CLAIMS.md", "Claim register") + ' · ' + link("CROSS_MODEL.md", "Cross-model register")
+        + ' · ' + link("papers/suite/FRONTIER-ADDENDUM.md", "Frontier addendum")
+        + ' · ' + link("docs/ERRATA.md", "Errata") + ' · ' + link("BOUND_ZOO.csv", "Bound register") + ' · '
         + link("seats/astra-constant-replay.md", "555tery construction and local Lean replay") + ' · '
         + link("grok-dossier/lab/r3_212/model-replay.json", "Finite SAT assignments at 211 and 212")
         + ' · <a href="https://arxiv.org/abs/2603.27045">Raghavan’s preprint</a>'

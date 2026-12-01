@@ -25,7 +25,7 @@ Directed by Alexander S. Donahue (0thernes). A multi-AI collaboration, not the w
 
 ## How the front page is built
 
-`site/index.html` is generated. Do not edit it by hand: edit the report, then rebuild.
+`site/index.html` is generated. Change the registers, contributor records or generator, then rebuild. Preserve the historical report.
 
 ```bash
 python -m pip install -r site/requirements.txt
@@ -52,6 +52,6 @@ The builder does not silently rewrite the 30 November narrative or change a numb
 
 ## Test the deploy artifact
 
-`python -B site/build_site.py --assemble _site` builds the same artifact as CI into a new output directory. It copies every generated companion page from the builder's output map and then checks generated HTML for missing local files and anchors. Do not re-use a previous output directory: stale files can hide missing pages. This check does not follow external citations or reverify mathematical claims.
+`python -B site/build_site.py --assemble _site` builds the same artifact as CI into a new output directory. It copies every generated companion page from the builder's output map and checks all shipped HTML, including the academic edition, for missing local files or anchors. It also resolves links to files and directories on this repository’s main branch against the checkout. Do not re-use a previous output directory: stale files can hide missing pages. External citations, archived commit links and formal proof replay have independent verification procedures.
 
 The source narrative is historical. The current workstream index links provenance, the claim register, and paper errata separately. An inventory entry without a checked SAT receipt is not displayed as a verification.

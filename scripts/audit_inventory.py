@@ -45,7 +45,7 @@ def reject_nonfinite(token):
 
 
 def committed_files(root, revision):
-    entries = []
+    paths_by_oid = defaultdict(list)
     for item in git(root, "ls-tree", "-rz", revision).split(b"\0"):
         if not item:
             continue
@@ -53,38 +53,28 @@ def committed_files(root, revision):
         mode, kind, oid = meta.split()
         if kind != b"blob":
             raise ValueError(f"Cannot inspect non-blob {os.fsdecode(name)!r}")
-        entries.append((os.fsdecode(name), mode, oid))
-    # Feed a file descriptor so Git can read identifiers while Python consumes big blobs.
-    # Retain a blob only if another path in the tree still needs the same bytes.
-    remaining = Counter(oid for _, _, oid in entries)
-    repeated = {}
+        paths_by_oid[oid].append((os.fsdecode(name), mode))
+
+    # Feed just the object names through a file. Both sides can then stream
+    # without a pipe deadlock or storing every decompressed blob in memory.
     with tempfile.TemporaryFile() as requests:
-        requests.write(b"\n".join(remaining) + b"\n" if remaining else b"")
+        requests.writelines(oid + b"\n" for oid in paths_by_oid)
         requests.seek(0)
-        with subprocess.Popen(["git", "cat-file", "--batch"], cwd=root, stdin=requests,
-                              stdout=subprocess.PIPE) as batch:
-            try:
-                for name, mode, oid in entries:
-                    remaining[oid] -= 1
-                    if oid in repeated:
-                        raw = repeated[oid] if remaining[oid] else repeated.pop(oid)
-                    else:
-                        header = batch.stdout.readline().split()
-                        if len(header) != 3 or header[:2] != [oid, b"blob"]:
-                            raise ValueError(f"Unexpected Git record for {name}")
-                        size = int(header[2])
-                        raw = batch.stdout.read(size)
-                        if len(raw) != size or batch.stdout.read(1) != b"\n":
-                            raise ValueError(f"Incomplete Git batch record for {name}")
-                        if remaining[oid]:
-                            repeated[oid] = raw
-                    yield name, raw, True, ["symlink"] if mode == b"120000" else []
-                if batch.wait():
-                    raise RuntimeError("git cat-file failed")
-            finally:
-                # A caller can stop reading before Git finishes writing to its pipe.
-                if batch.poll() is None:
-                    batch.kill()
+        with subprocess.Popen(["git", "cat-file", "--batch"], cwd=root,
+                              stdin=requests, stdout=subprocess.PIPE) as child:
+            with child.stdout as stream:
+                for oid, paths in paths_by_oid.items():
+                    header = stream.readline().split()
+                    if len(header) != 3 or header[:2] != [oid, b"blob"]:
+                        raise ValueError(f"Invalid Git batch header for {oid!r}")
+                    size = int(header[2])
+                    raw = stream.read(size)
+                    if len(raw) != size or stream.read(1) != b"\n":
+                        raise ValueError(f"Incomplete Git blob {oid!r}")
+                    for name, mode in paths:
+                        yield name, raw, True, ["symlink"] if mode == b"120000" else []
+            if child.wait():
+                raise subprocess.CalledProcessError(child.returncode, child.args)
 
 
 def working_files(root):

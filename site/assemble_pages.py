@@ -25,12 +25,14 @@ class Document(HTMLParser):
 
 def check_links(root: Path, source_root: Path | None = None) -> tuple[int, int, int]:
     root = root.resolve()
+    if source_root is not None:
+        source_root = source_root.resolve()
     docs = {path: Document(path.read_text(encoding="utf-8")) for path in sorted(root.rglob("*.html"))}
     errors = set()
     local_refs = 0
     source_refs = 0
     for page, document in docs.items():
-        name = page.relative_to(root)
+        name = page.relative_to(root).as_posix()
         for ref in document.links:
             url = urlsplit(ref)
             parts = unquote(url.path).split("/")
@@ -39,7 +41,8 @@ def check_links(root: Path, source_root: Path | None = None) -> tuple[int, int, 
                 and parts[4:5] == ["main"]):
                 source_refs += 1
                 target = source_root.joinpath(*parts[5:]).resolve()
-                if not target.is_relative_to(source_root) or not target.exists():
+                correct_type = target.is_dir() if parts[3] == "tree" else target.is_file()
+                if not target.is_relative_to(source_root) or not correct_type:
                     errors.add(f"{name}: missing repository source: {ref}")
             if url.scheme or url.netloc:
                 continue

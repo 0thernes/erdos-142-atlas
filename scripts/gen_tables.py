@@ -1096,6 +1096,23 @@ F[:] = [(r[0], r[1], r[2], r[3], r[4], _LEAN_WILL.get(r[0], r[5]), r[6], r[7]) f
 
 add('MC30', 'issue', 'Meta', "The original A24 scan identified a research comparison label in the Grok lane's in-progress D2GS_map.csv. Its spelling matched the scanner's generic sk prefix rule. The next round found that reproducing the label itself in this register also triggered A24 in generated copies. The linked historical row preserves the exact spelling. MC23 records the separate earlier image-data false positive.", 'Original MC30 row and scan scope (1,865 tracked and untracked paths): https://github.com/0thernes/erdos-142-atlas/blob/9e891757618ebbf5232ceabf611d52ecddccb169/FINDINGS.tsv#L558; scripts/Audit-Repo.ps1 hygiene rule; MC23', 'Replay both checklist implementations on a clean release, and inspect any separately submitted research map when it enters the tracked tree.', 'open', 'verified')
 
+add("ASTDIMACS", "gap", "Meta",
+    "For every interval length and threshold, SatPrefixCounter.exists_extension_iff characterizes existence of a counter extension for a fixed vector of selected sites in the logical model of the finite SAT encoding. The interval count is clipped at the threshold; for an exactly threshold-sized support clipping is immaterial. The Python emitter has a finite differential test.",
+    "lean/SatPrefixCounter.lean; lean/VerifyFiniteAxioms.lean; lab/tests/test_r3_prefix_dimacs.py; grok-dossier/lab/r3_212/README.md",
+    "Prove that a general DIMACS serializer emits precisely these clauses. The target-44 decision for 212 is open.", "accepted", "proof-checked")
+add("ASTROUND", "gap", "Meta",
+    "For a positive scale t and nearest-integer offset d of magnitude at most one half, the loss in the symmetric Behrend objective is a*d^2/(t+d) when t+d is nonzero. The Lean file also establishes a uniform small-error estimate for sufficiently large t. It formalizes the rounding step of P5.15.",
+    "grok-dossier/lean-ci/proofs/BehrendRounding.lean: rounding_loss, nearest_loss_le, nearest_loss_small; papers/suite/p1/src/05_thm.md",
+    "Formalize the logarithmic substitution that connects the rounding lemma to the complete asymptotic argument.", "accepted", "proof-checked")
+
+add("ASTLEDGER", "bug", "Meta",
+    "The 0.6.0 task ledger used bound shapes as instructions and counted evidence labels as open findings. The regenerated ledger counts the literal open status in FINDINGS.tsv and gives bounds a replay or verification task.",
+    "scripts/lean_wills.py; lab/tests/test_lean_wills.py; GitHub Actions run 46738241114",
+    "Regenerate the ledger and compare its finding IDs and open count with the canonical TSV.", "fixed", "verified")
+add("ASTBLOB", "issue", "Meta",
+    "The pinned inventory used to retain every Git blob in memory. Streaming distinct objects now preserves all four reports byte for byte on c124b52. An independent Git tar export matched the path, byte length and SHA-256 for every one of the 1687 files.",
+    "scripts/audit_inventory.py; scripts/test_source_inventory.py; docs/research/INVENTORY_REPLAY.md",
+    "Repeat the archive comparison when changing Git input handling.", "fixed", "computer-assisted")
 add(
     "CDXBLOCK", "gap", "D-flow",
     "The compressed-history block induction now handles arbitrary cutoffs. At cutoff 23 the initial and repeating checkpoint obligations imply the density 11/27 for every cutoff from 23 through 26. For each positive cutoff D the last pending-endpoint bit can affect legal extensions.",

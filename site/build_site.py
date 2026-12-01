@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the GitHub Pages front page from the research dossier.
 
-Source:  reports/Erdős 142 Opus research dossier.md   (Markdown; the single source of truth)
+Historical source: reports/Erdős 142 Opus research dossier.md
 Output:  site/index.html                               (one self-contained HTML page)
 
 Usage:
@@ -163,6 +163,8 @@ img { max-width: 100%; }
 .page { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.25rem 4rem; }
 .inner { max-width: 84rem; margin-inline: auto; }
 a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skip-nav { position: fixed; z-index: 20; inset-inline-start: 1rem; top: -8rem; padding: .5rem .8rem; background: var(--bg); color: var(--accent); }
+.skip-nav:focus { top: 1rem; }
 
 .sitebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.4rem; margin-bottom: 1.6rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); font: 500 .86rem/1.4 var(--font-ui); }
 .sitebar .brand { color: var(--fg); font: 700 .95rem/1.4 var(--font-display); letter-spacing: -.01em; text-decoration: none; }
@@ -223,7 +225,9 @@ table.ladder caption { caption-side: bottom; color: var(--fg-muted); font: 400 .
 .toc li.open > .toc-sub { display: grid; }
 .toc-sub a { grid-template-columns: 2.1rem minmax(0, 1fr); padding: .2rem .4rem; color: var(--fg-muted); font-size: .78rem; font-weight: 400; }
 
+.prose { overflow-wrap: anywhere; }
 .prose > p, .prose > ul, .prose > ol, .prose > blockquote { max-width: var(--measure); }
+.prose p, .prose li { overflow-wrap: anywhere; }
 .prose p { margin: 0 0 1.05em; }
 .prose h2 { max-width: 46rem; margin: 3.2rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font: 700 clamp(1.3rem, 1.08rem + .9vw, 1.7rem)/1.2 var(--font-display); letter-spacing: -.012em; text-wrap: balance; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
 .prose h3 { max-width: 46rem; margin: 2.1rem 0 .7rem; font: 600 1.12rem/1.3 var(--font-ui); text-wrap: balance; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
@@ -353,6 +357,7 @@ def sitebar_html(active: str, notes_url: str | None = None) -> str:
     if notes_url is None:
         notes_url = file_url("research_notes/Erd\u0151s 142 Opus research dossier/")
     return (
+        '<a class="skip-nav" href="#page-heading">Skip site navigation</a>\n'
         '<div class="sitebar">\n'
         '  <a class="brand" href="index.html">Erd\u0151s #142 Atlas</a>\n'
         '  <nav aria-label="Site">\n'
@@ -416,11 +421,12 @@ def current_status_html() -> str:
          "14/65 \u2264 \u03b2_3(D) \u2264 11/48 (register %s)."
          % (b351["id"], b352["id"])),
         ("k = 3 literature",
+         "The refereed Kelley–Meka bound gives a lower endpoint of 1/12 for the defect exponent. "
          "Raghavan's preprint (Theorem 1.4) gives the upper bound with exponent 1/6 on "
          "log N / log log N. The resulting defect-exponent window is [1/6, 1/2]. "
          "EHPS obtained the Behrend-type coefficient 2√ln(24/7). "
-         "555tery's locally replayed Lean result gives %s (%s)."
-         % (lower["bound"].replace(">=", "≥").replace("-C sqrt(log N)", "−C√(ln N)").replace("sqrt(ln", "√(ln"), lower["id"])),
+         "555tery's locally replayed Lean result gives %s (%s, %s)."
+         % (lower["bound"].replace(">=", "≥").replace("-C sqrt(log N)", "−C√(ln N)").replace("sqrt(ln", "√(ln"), lower["id"], lower["label"])),
         ("SAT certificates",
          "Archived checker receipts: %s finite r_k(N) upper-bound cases. This site build does not replay the proofs." % cake),
         ("Lean coverage",
@@ -490,7 +496,7 @@ def companion_body(title: str, active: str, inner: str) -> str:
 %s
 <header class="masthead">
   <p class="notice">AI-assisted working document, not peer-reviewed.</p>
-  <h1>%s</h1>
+  <h1 id="page-heading" tabindex="-1">%s</h1>
   <p class="meta">%s <a href="index.html#research-contributors">Contributors and evidence</a>.</p>
 </header>
 <main class="doc">
@@ -825,10 +831,10 @@ def build():
 %(sitebar)s
 <header class="masthead">
   <p class="notice">%(banner)s</p>
-  <h1>%(h1)s</h1>
+  <h1 id="page-heading" tabindex="-1">%(h1)s</h1>
   <p class="status">%(status)s</p>
+  <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s
-  <p class="meta">%(credit)s <a href="#research-contributors">Contributors and evidence</a>.</p>
   <p class="meta">%(asof)sThe status box above is generated from the live registers at this revision. Later work is also on the companion pages and in the commit history.</p>
 </header>
 <div class="layout">

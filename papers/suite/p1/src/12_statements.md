@@ -5,7 +5,7 @@
 3. **Internal validity.** The certificates are exact, but the code that checks them is AI-written (K1). Kernel-checked statements are only as faithful as their formal statements. Opus and Neon found the #142 formal statement vacuous (Prop. 5.19), which shows the risk is real.
 4. **External validity.** Patterns seen in finite data (Q2, Q9) are observations, labelled N or "observed", never conjectures with evidence weight.
 5. **Novelty.** See K2 and §7. Treat every "new as far as we can tell" as provisional.
-6. **Selection.** This paper reports every exact value the atlas certified, not a chosen subset. Refuted leads (the ripple, the twin-set loophole, the false MB threshold) are reported too.
+6. **Selection.** This paper reports every exact value the atlas certified, not a chosen subset. Refuted leads (a nonvanishing rounding penalty in the leading Behrend objective, the twin-set loophole, the false Maker–Breaker threshold) are reported too.
 
 # Statements
 

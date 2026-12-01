@@ -9,6 +9,13 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Proved the logical prefix-counter encoding for the finite `r_3(212)` experiment and tested the emitted DIMACS on small instances. [Logical proof and replay](grok-dossier/lab/r3_212/README.md)
+- Formalized the nearest-integer rounding loss in the Behrend calculation and corrected the paper's statement of its scope. [Lean proof](grok-dossier/lean-ci/proofs/BehrendRounding.lean)
+- Updated the interactive dossier's contributor evidence, mathematical synthesis, and navigation to the full paper and certificate collection. [Dossier sources](site/README.md)
+
+- Corrected the register of open findings, extended the action ledger to the proof and SAT registers, and tested its counts against the source rows. [Ledger](LEAN_WILLS.md)
+- Reduced memory use when auditing immutable Git trees. The previous and revised readers produced identical audit files on 1,687 paths. [Benchmark and independent replay](docs/research/INVENTORY_REPLAY.md)
+
 ## 0.6.0 — 2026-12-01 (US Pacific)
 
 - Recorded cake_lpr-verified UNSAT receipts that no cyclic word of period 23–48 beats density $11/27$ at four-term cutoff 22 (26 of 26 periods). The LRAT traces are not in git (they total about 4.4 GiB). This does not change $\beta_4(22)=16/39$. [Receipts](grok-dossier/certs/cyclic_k4_d22/)

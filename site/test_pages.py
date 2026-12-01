@@ -10,17 +10,31 @@ import live_status
 
 
 class PagesTests(unittest.TestCase):
+    def test_all_pages_have_a_keyboard_shortcut_past_navigation(self):
+        import build_site
+
+        main, _, _ = build_site.build()
+        for name, html in {"index.html": main, **build_site.companion_pages()}.items():
+            with self.subTest(page=name):
+                self.assertLess(html.index('href="#page-heading"'), html.index('<nav aria-label="Site">'))
+                self.assertIn('<h1 id="page-heading" tabindex="-1">', html)
+
     def test_public_credit_and_evidence(self):
         import build_site
+        data = json.loads((build_site.ROOT / "grok-dossier/pages/contributors.json").read_bytes())
 
         page, _, _ = build_site.build()
         self.assertIn("multi-AI", build_site.CREDIT)
         self.assertNotIn("Opus", build_site.CREDIT)
-        register = json.loads((build_site.ROOT / "grok-dossier/pages/contributors.json").read_bytes())
-        for lane in register["lanes"]:
-            self.assertIn(lane["name"], page)
-        for mark in ("research-synthesis", "DeepSeek", "B050"):
-            self.assertIn(mark, page)
+        for lane in data["lanes"]:
+            with self.subTest(workstream=lane["name"]):
+                self.assertIn(lane["name"], page)
+                for _, path in lane["references"]:
+                    self.assertIn(build_site.file_url(path), page)
+        self.assertIn("research-synthesis", page)
+        self.assertIn("DeepSeek", page)
+        self.assertIn("44-site threshold remains undecided", page)
+        self.assertIn("B050", page)
 
     def test_missing_companion_and_anchor_are_rejected(self):
         with TemporaryDirectory() as temp:
@@ -33,6 +47,20 @@ class PagesTests(unittest.TestCase):
                 check_links(root)
             (root / "diagrams.html").write_text("<h2 id='pipeline'>Pipeline</h2>", encoding="utf-8")
             self.assertEqual(check_links(root), (2, 1, 0))
+
+    def test_missing_main_branch_citation_in_copied_paper(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            artifact = root / "site"
+            paper = artifact / "white-paper"
+            paper.mkdir(parents=True)
+            (paper / "atlas.html").write_text(
+                '<a href="https://github.com/0thernes/erdos-142-atlas/blob/main/proof.md">proof</a>',
+                encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "white-paper/atlas.html: missing repository source"):
+                check_links(artifact, root)
+            (root / "proof.md").touch()
+            check_links(artifact, root)
 
     def test_nested_white_paper_assets_are_checked(self):
         with TemporaryDirectory() as temp:
@@ -61,12 +89,20 @@ class PagesTests(unittest.TestCase):
             self.assertEqual(live_status.cake_lpr_count(), (0, 2))
             journal = base / "lab/verified_sat/results.jsonl"
             journal.parent.mkdir(parents=True)
+            for k in (3, 4, 5, 6):
+                rows = [{"k": k, "N": n, "claimed_r": 5, "cnf_sha256": "a" * 64}
+                        for n in (8, 9)] if k == 3 else []
+                (base / "lab" / f"g2_k{k}.jsonl").write_text(
+                    "\n".join(json.dumps(row) for row in rows), encoding="utf-8")
             valid = {"k": 3, "N": 9, "threshold": 6, "claimed_r": 5, "cnf_sha256_match": True,
                      "drup_sha256_match": True, "drat_trim": "VERIFIED", "cake_lpr": "s VERIFIED UNSAT",
                      "lrat_sha256": "a" * 64}
             bad = dict(valid, N=8, drup_sha256_match=False)
             journal.write_text(json.dumps(valid) + "\n" + json.dumps(bad), encoding="utf-8")
             self.assertEqual(live_status.cake_lpr_count(), (1, 2))
+            journal.write_text(json.dumps(dict(valid, N=10)), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unknown SAT receipt"):
+                live_status.cake_lpr_count()
             journal.write_text(json.dumps(valid) + "\n" + json.dumps(valid), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Duplicate SAT receipt"):
                 live_status.cake_lpr_count()

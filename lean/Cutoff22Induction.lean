@@ -166,7 +166,7 @@ theorem closed_of_check {rows : List Row} {p q M : Nat} (hp : 0 < p)
     refine ⟨u.2,⟨u,hu,?_,rfl⟩,hscore⟩
     funext a
     apply propext
-    simp only [advance, advanceAt, ages, hages, nextAges, List.mem_cons,
+    simp only [advanceAt, ages, hages, nextAges, List.mem_cons,
       List.mem_filter, List.mem_map, decide_eq_true_eq]
     grind
 

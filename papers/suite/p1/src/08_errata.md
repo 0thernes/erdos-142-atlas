@@ -12,7 +12,7 @@ This section lists every error we know of in the literature as used by the atlas
 | L-4 | Behrend/EHPS crossover at $4.7\times10^{22}$ | mixes base-2 constants into natural-log formulas; exact integer crossover with Salem–Spencer is $27^{11}=5{,}559{,}060{,}566{,}555{,}523$ | Neon C14, BOUND_ZOO NTB11 |
 | L-5 | $r_3(100)=30$; a "SAT wall" near 100–150 | $r_3(100)=27$; $r_3(150)=35$ known | A003002 |
 | L-6 | EHPS use a Gaussian tilt and annuli | EHPS use a random torus embedding and a two-dimensional block of area $\to7/24$ | [@ehps2024] |
-| L-7 | integer-dimension ripple $\psi(\sqrt{\log N})$ | false (Prop. 5.15) | GR97 |
+| L-7 | nonvanishing penalty from rounding the leading Behrend objective | false for that objective (Prop. 5.15) | GR97 |
 | L-8 | Sanders' bound has $(\log\log N)^5$ | $(\log\log N)^6$ [@sanders2011] | GR04; fixed (B006R) |
 | L-9 | "the order of magnitude is unknown" is a myth | it is true and is the open problem | E06 |
 | L-10 | Grokipedia: MB 3-AP threshold 12 | Maker-first 5, Maker-second 10 (Prop. 5.22) | GM01 |
@@ -27,7 +27,7 @@ This section lists every error we know of in the literature as used by the atlas
 | E04 | B047 | "counts extend A262347 to 108"; A262347 reaches 140 | **fixed** (GR122) |
 | E05 | Neon C18 | Csajbók–Nagy's theorem labelled a new resolution | **fixed** (C18 relabelled (E), credited) |
 | E06 | MYTHS M20 | "order of magnitude unknown" called a myth | **fixed** (M20 now TRUE) |
-| E07 | ripple carried as a lead | refuted | **partly fixed**: ATLAS.md:138 and FIDELITY.md rows fixed; `google-ai-search/IDEAS.md:135` still lists the ripple as an added lead; DIGEST.md:24 and `white-paper/ERDOS_142_ATLAS.md:1670` keep a ripple experiment (acceptable as a check if labelled) |
+| E07 | nonvanishing nearest-integer penalty carried as a lead | excluded for the leading objective only | **partly fixed**: ATLAS.md:138 and FIDELITY.md rows fixed; `google-ai-search/IDEAS.md:135` still lists the ripple as an added lead; DIGEST.md:24 and `white-paper/ERDOS_142_ATLAS.md:1670` keep a ripple experiment (acceptable as a check if labelled) |
 | E08 | IDEAS A5, DIGEST, white paper | Gaussian tilt/annuli attributed to EHPS | **partly fixed**: A5 is labelled speculation; white-paper:1672 still lists the search without the disclaimer |
 | E09 | DIGEST, white paper | GA rows cited before they existed | **fixed** (0c0638d) |
 | E10 | ATLAS:136, EXPERIMENTS:41, :75 | "EHPS 2.219010" | **partly fixed**: ATLAS:298 and EXPERIMENTS:41 correct; `lab/EXPERIMENTS_2026-11-30.md:75` still says "below EHPS 2.219" (EHPS is 2.220039; 2.219010 is 555tery) |

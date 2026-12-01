@@ -70,6 +70,21 @@ def cake_lpr_count() -> tuple[int, int]:
     if not results.is_file():
         return 0, claimed
 
+    # Each nontrivial case in the archived input ledgers has a matching receipt
+    # identified by (k, interval length, forbidden cardinality).
+    expected = set()
+    for k in (3, 4, 5, 6):
+        ledger = base / "lab" / f"g2_k{k}.jsonl"
+        for line in ledger.read_text(encoding="utf-8").splitlines():
+            case = json.loads(line)
+            if "cnf_sha256" in case:
+                key = (case["k"], case["N"], case["claimed_r"] + 1)
+                if key in expected or case["k"] != k:
+                    raise ValueError(f"Inconsistent SAT input ledger entry in {ledger.name}: {key}")
+                expected.add(key)
+    if claimed and claimed != len(expected):
+        raise ValueError(f"SAT inventory gives {claimed} cases; input ledgers contain {len(expected)}")
+
     seen = set()
     verified = 0
     for number, line in enumerate(results.read_text(encoding="utf-8").splitlines(), 1):
@@ -79,6 +94,8 @@ def cake_lpr_count() -> tuple[int, int]:
         key = (row.get("k"), row.get("N"), row.get("threshold"))
         if not all(type(value) is int for value in key):
             raise ValueError(f"Malformed SAT receipt key on line {number}")
+        if key not in expected:
+            raise ValueError(f"Unknown SAT receipt case on line {number}: {key}")
         if key in seen:
             raise ValueError(f"Duplicate SAT receipt key on line {number}: {key}")
         seen.add(key)
@@ -91,9 +108,7 @@ def cake_lpr_count() -> tuple[int, int]:
             and re.fullmatch(r"[0-9a-f]{64}", str(row.get("lrat_sha256", "")))
         ):
             verified += 1
-    if claimed and len(seen) > claimed:
-        raise ValueError(f"SAT receipt inventory ({claimed}) is smaller than journal ({len(seen)})")
-    return verified, claimed or len(seen)
+    return verified, len(expected)
 
 
 def frontier_witness(root: Path) -> dict | None:
