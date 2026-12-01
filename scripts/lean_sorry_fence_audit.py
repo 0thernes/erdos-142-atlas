@@ -13,7 +13,7 @@ Separates every .lean file in the repository into two explicitly fenced tiers:
        - erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean
        - lean/VerifyAxioms.lean
   2. FENCED OPEN-CONJECTURE / DRAFT / EXTERNAL-SNAPSHOT TIER (exact sorry counts tracked & bounded):
-       - lean/Erdos142Patched.lean (2 open conjecture slots)
+       - lean/Erdos142Patched.lean (one open conjecture, specialized at three terms)
        - neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean (3 open conjecture templates)
        - erdos142-opus-computation/lean_drafts/FV142BridgeA.lean (1 unproved dyadic gluing lemma A3)
        - erdos142-opus-computation/lean_drafts/FV142Variants.lean (7 open conjecture declarations)
@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", ".lake", ".tmp", ".cache", "target", "node_modules", "__pycache__"}
 
 FENCED_SORRY_CAPS: dict[str, tuple[int, str]] = {
-    "lean/Erdos142Patched.lean": (2, "open conjecture slots (erdos_142_patched, erdos_142_patched_three)"),
+    "lean/Erdos142Patched.lean": (1, "open formula conjecture erdos_142_patched"),
     "neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean": (3, "upstream open-conjecture proposal templates"),
     "erdos142-opus-computation/lean_drafts/FV142BridgeA.lean": (1, "unproved dyadic gluing lemma A3 (exists_free_not_summable)"),
     "erdos142-opus-computation/lean_drafts/FV142Variants.lean": (7, "open conjecture declarations in formal variants library"),

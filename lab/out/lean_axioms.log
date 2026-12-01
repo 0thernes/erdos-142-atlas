@@ -1,5 +1,11 @@
 'Erdos142Patched.r_three_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.r_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.r_le_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.r_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos142Patched.relOne_refl' depends on axioms: [propext, Quot.sound]
 'Erdos142Patched.zero_answer_fails' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.relOne_zero_iff' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.candidate_eventually_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos142Patched.class_nonempty' does not depend on any axioms
 'Erdos142Patched.erdos_142_patched' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos142Patched.erdos_142_patched_three' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

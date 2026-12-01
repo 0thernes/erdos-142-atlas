@@ -107,7 +107,8 @@ of the 64-element Heisenberg group has at most 48 points and that a 48-point
 subset is admissible. With ordinary addition on the same coordinates all 64
 points are admissible. In the Heisenberg group exactly 16 increments give five
 distinct terms. There are 1,024 distinct ordered progressions and 512 distinct
-five-site supports. The Lean declarations use the same group multiplication as
+five-site supports. Exactly two ordered progressions have each support. The
+Lean declarations use the same group multiplication as
 the extremal theorem.
 [Extremal theorems](../../lab/astra_heisenberg/FiveTerm.lean) · [Increment classification](../../lab/astra_heisenberg/FiveTermIncrements.lean)
 

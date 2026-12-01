@@ -11,7 +11,7 @@
 
 | File | What it does | Status |
 |---|---|---|
-| `Erdos142Patched.lean` | the patched #142 statement: `3 ≤ k`, an explicit `Formula` grammar instead of `answer := sorry`, and the eventual-nonvanishing condition | builds; **two `sorry`s** are the open problem |
+| `Erdos142Patched.lean` | A proposed formula grammar for fixed `k ≥ 3`. Every equivalent candidate is eventually positive. | One `sorry` marks the general open formula conjecture. The three-term case specializes that same assumption. |
 | `FiniteFrontier.lean` | decidable finite facts: the period-28 word is 3-AP-free through step 27 and fails at 28; the period-52 word is free through 51 and fails at 52; densities 2/7 and 3/13; selected small opposite-regime values | builds; `decide`, `propext` only |
 | `VerifyFiniteAxioms.lean` | `#print axioms` for every finite theorem | prints `[propext]` or no axioms |
 
@@ -19,6 +19,6 @@ The finite checks are deliberately finite. `period52_free_51` says the *witness 
 
 ## Scope and labels
 
-- `Erdos142Patched.lean`: **formal statement only**. It does not solve #142.
+- In `Erdos142Patched.lean`, the positivity and zero-candidate lemmas are proved independently of the open formula conjecture. Run `lake env lean VerifyAxioms.lean` to inspect each dependency.
 - `FiniteFrontier.lean`: **proof-checked finite facts**. `decide` proofs depend on `propext`; the two count theorems depend on no axiom.
 - The asymptotic formula, order of magnitude, exponent limit and D=52 exact value remain open.

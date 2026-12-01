@@ -163,11 +163,27 @@ theorem supportMask_eq_iff (u v : List Site) :
 private def orderedMasks : List Nat :=
   orderedParameters.map (fun (a,g) => supportMask (word 1 a g))
 
-def supports : List Nat := orderedMasks.eraseDups
+/- Disjoint residue classes keep the kernel reductions small. The following
+   membership and filter-count lemmas preserve the original, unpartitioned census. -/
+private def residue (m : Nat) : Fin 17 := Fin.ofNat 17 m
+private def bucket (r : Fin 17) : List Nat := orderedMasks.filter (fun m => residue m == r)
+
+private theorem mem_bucket (m : Nat) (r : Fin 17) :
+    m ∈ bucket r ↔ m ∈ orderedMasks ∧ residue m = r := by simp [bucket]
+
+def supports : List Nat := (List.finRange 17).flatMap (fun r => (bucket r).eraseDups)
+
+private theorem mem_inventory (m : Nat) : m ∈ supports ↔ m ∈ orderedMasks := by
+  rw [supports, List.mem_flatMap]
+  constructor
+  · rintro ⟨r, _, hr⟩
+    exact ((mem_bucket m r).mp (List.mem_eraseDups.mp hr)).1
+  · intro h
+    exact ⟨residue m, List.mem_finRange _, List.mem_eraseDups.mpr ((mem_bucket ..).mpr ⟨h, rfl⟩)⟩
 
 theorem mem_supports (m : Nat) : m ∈ supports ↔
     ∃ a g : Site, (word 1 a g).Nodup ∧ supportMask (word 1 a g) = m := by
-  rw [supports, List.mem_eraseDups, orderedMasks, List.mem_map]
+  rw [mem_inventory, orderedMasks, List.mem_map]
   constructor
   · rintro ⟨⟨a, g⟩, hg, hm⟩
     exact ⟨a, g, (mem_orderedParameters a g).mp hg, hm⟩
@@ -176,13 +192,36 @@ theorem mem_supports (m : Nat) : m ∈ supports ↔
 
 theorem support_count : supports.length = 512 := by decide
 
-theorem supports_nodup : supports.Nodup := by decide
+theorem supports_nodup : supports.Nodup := by
+  have hn : ∀ r : Fin 17, (bucket r).eraseDups.Nodup := by decide
+  apply List.pairwise_flatMap.mpr
+  refine ⟨fun r _ => hn r, ?_⟩
+  apply (List.nodup_finRange 17).imp
+  intro a b hab p hp q hq he
+  subst q
+  have ha := ((mem_bucket p a).mp (List.mem_eraseDups.mp hp)).2
+  have hb := ((mem_bucket p b).mp (List.mem_eraseDups.mp hq)).2
+  exact hab (ha.symm.trans hb)
+
+/-- Each support is represented by exactly two of the 1,024 ordered words. -/
+def multiplicity (m : Nat) : Nat := orderedMasks.count m
+
+theorem support_multiplicity (m : Nat) (hm : m ∈ supports) : multiplicity m = 2 := by
+  have counted : ∀ r : Fin 17, (bucket r).eraseDups.all (fun k => (bucket r).count k == 2) = true := by
+    decide
+  have hb : m ∈ (bucket (residue m)).eraseDups :=
+    List.mem_eraseDups.mpr ((mem_bucket ..).mpr ⟨(mem_inventory m).mp hm, rfl⟩)
+  have ht := List.all_eq_true.mp (counted (residue m)) m hb
+  have hc : (bucket (residue m)).count m = multiplicity m :=
+    List.count_filter (p := fun k => residue k == residue m) (by simp)
+  simpa only [hc, beq_iff_eq] using ht
 
 #print axioms supportMask_eq_iff
 #print axioms testBit_supportMask
 #print axioms mem_supports
 #print axioms support_count
 #print axioms supports_nodup
+#print axioms support_multiplicity
 #print axioms fourth_power
 #print axioms eighth_power
 #print axioms order_eight_iff

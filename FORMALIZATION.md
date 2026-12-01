@@ -5,6 +5,10 @@ The atlas uses Lean both to audit the formulation of Erdős #142 and to prove au
 | Lean declaration | Mathematical content | Evidence supplied separately |
 |---|---|---|
 | `CosetCounterexample.heisenberg_four_counterexample`, `heisenberg_counterexample` and `seven_bad_and_good` | In the order-64 Heisenberg group, explicit four- and five-term progressions satisfy the corresponding cardinality bound on every cyclic coset. In the cyclic group of order seven, two three-element sets passing the same bounds differ in whether they contain a triple. | Lean checks the cyclic capacities, the witnesses and the inequalities over all starts and increments. [Formal counterexamples](lab/astra_heisenberg/CosetCounterexample.lean) · [Independent enumeration](lab/astra_heisenberg/coset_cuts.py) |
+| `SparseSteps.OneThree.maximum_formula` | For triples with prescribed steps 1 and 3, the exact maximum at length $n$ is $\lceil 4n/7\rceil$ except at $n=5$, where it is 4. | The finite upper and lower bounds are both proved. [Theorem](lab/sparse_formal/OneThreeDensity.lean) |
+| `HeisenbergFive.support_multiplicity` | Each of the 512 five-point supports has exactly two ordered listings. | The kernel also checks completeness and injectivity of the enumeration. [Classification](lab/astra_heisenberg/FiveTermIncrements.lean) |
+| `CosetRelaxation.affine_four_and_five` | In the affine space over the field of five elements in dimension three, every line has at most three occupied sites exactly when the set avoids four-term progressions. The corresponding cap for five terms is four. | The assertion quantifies over every subset and every nonzero direction. [Affine proof](lab/astra_heisenberg/CosetRelaxation.lean) |
+| `Comb042.return_locality` | For each even time $2r$, agreement of the two defect maps on $[-r,r]$ suffices for equality of the return numerators. | At four steps the boundary site 2 can change the return probability. [Locality and boundary check](lab/comb042_replay/ReturnCone.lean) |
 | `HeisenbergFive.heisenberg_maximum` and `abelian_maximum` | On 64 sites, the maxima avoiding five distinct right-progression terms are 48 for the Heisenberg law and 64 for coordinatewise addition modulo four. The theorems quantify over all Boolean supports. | Both the upper bounds and the attaining supports are checked in Lean. [Source](lab/astra_heisenberg/FiveTerm.lean) · [Axiom output](lab/astra_heisenberg/five-term-axioms.txt) |
 | `CyclicDensity.sharp_over_all_periods` | Among all cyclically triple-free sets of period at least 13, density is at most 6/19 and a six-site word of period 19 attains it. Every nonzero residue step is forbidden. | The Lean theorem assumes two all-length interval inequalities. The Python certificate replay supplies the cutoff-12 and cutoff-13 inequalities used here. [Lean theorem](lab/atlas_review_20261130/CyclicDensity.lean) · [Certificate verifier](erdos142-codex-computation/finite_range.py) |
 | `Comb042.checkedWalk`, `uniqueMaxReturn`, `secondMomentRank`, and `participationRank` | Lean recomputes all five observables for every row of the deposited table. The ternary support ranks first by decreasing return, thirteenth by increasing raw spatial second moment, and sixteenth by increasing participation. | Two independent exhaustive enumeration programs establish that the 20 rows cover every maximum support. [Lean recurrence and ranks](lab/comb042_replay/WalkRankings.lean) · [Enumeration and dynamics](lab/comb042_replay/README.md) |
@@ -79,10 +83,10 @@ theorem isAPOfLengthFree_zero (s : Set α) : IsAPOfLengthFree s 0 := by
 | F04 | bug | `variants.isTheta` lacks `3 ≤ k` | add `3 ≤ k` |
 | F05 | issue | `variants.lower` uses `1 < k`; main uses none | unify the hypothesis |
 | F06 | issue | `answer` codomain `ℕ → ℝ`, not `ℝ≥0` | check/document |
-| F07 | issue | `r` definition's `d>0` vs `d≠0` convention needs audit | audit `IsAPOfLengthFree` |
+| F07 | convention | The upstream natural-number progression predicate checks the cardinality of the generated set. For length at least two this excludes a zero step. | [Copied definition](opus-dossier/lean/Opus142Vacuity.lean) |
 | F08 | issue | `formal_status: unformalized` vs `formalized: yes` in teorth YAML | document schema |
 
-The `r` definition (`Set.IsAPOfLengthFree.maxCard`) is the maximum cardinality of a subset of `Finset.Icc 1 N` with no `k`-term AP; the `IsAPOfLengthFree s l` definition says every subset `t ⊆ s` that is an AP of length `l` has `l ≤ 1`. The convention is `d > 0` in the upstream `IsAPOfLengthWith` (the set `{a + n • d | n < l}` with `d` a natural; `n • d` is the repeated addition). The audit should confirm that `d=0` is not allowed; for `d=0` the set is a singleton, so `l ≤ 1` would fail for `l ≥ 2`; this is the intended "nonconstant" convention. The informal "non-trivial" (d≠0) and the Lean "d>0" agree for sets of positive integers.
+The upstream extremal function maximizes cardinality over subsets of $\{1,\ldots,N\}$. Its predicate `IsAPOfLengthWith` requires the set generated by the start and step to have cardinality exactly $k$. If $d=0$ and $k\ge2$, the generated set is a singleton, so the cardinality test fails. Over the natural numbers a nonzero step is positive. The local interval model imposes $d>0$ explicitly on $[0,N)$. Translating an interval by one preserves these progressions. [Upstream definitions as copied in the atlas](opus-dossier/lean/Opus142Vacuity.lean) · [Local interval model](lean/Erdos142Patched.lean)
 
 ---
 
@@ -119,24 +123,9 @@ The distinction is epistemic: kernel-checked is not the same as human-digested. 
 
 ## 6. The fix (P10)
 
-Proposed patch:
+The local proposal restricts the research question to $k\ge3$ and asks for a witness from an explicitly defined expression grammar. The adopted grammar is a modeling choice. Changing its constructors can change which functions qualify as answers. Its natural-number division, subtraction and logarithm all have specified semantics. In particular, the floor in $2^{\lfloor\log_2 N\rfloor}$ can change a ratio-one assertion. [Grammar and candidate](lean/Erdos142Patched.lean) · [Formal rounding counterexample](neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean)
 
-```lean
--- add the intended range
-theorem erdos_142 (k : ℕ) (hk : 3 ≤ k) : ... := by sorry
-
--- make the answer eventually nonzero and explicit
-def erdos_142.answer (k : ℕ) : ℕ → ℝ := sorry
-axiom erdos_142.answer_pos : ∀ k N, 3 ≤ k → 0 < erdos_142.answer k N  -- or a hypothesis
-
--- or: a formula-class structure
-structure FormulaClass where
-  eval : ℕ → ℕ → ℝ
-  eventually_pos : ∀ k, 3 ≤ k → ∀ᶠ N in atTop, 0 < eval k N
-  -- closure under exp/log/...
-```
-
-The minimal fix: add `3 ≤ k`, add `∀ᶠ N, answer k N ≠ 0`, and document that `answer` must be replaced by an explicit formula before the theorem is meaningful. The stronger fix: define a `FormulaClass` and state the problem as "there exists `f ∈ FormulaClass` with `r k ~ f`"; this makes the theorem non-vacuous.
+Eventual positivity of a candidate follows from equivalence and positivity of the extremal function. The local proof uses the singleton at length one, monotonicity in interval length, and the relative upper inequality with precision parameter two. It applies to every candidate for every $k\ge2$. [Proof and exact axiom dependencies](lab/out/lean_axioms.log)
 
 ---
 
@@ -155,17 +144,18 @@ A standalone zero-Mathlib Lean 4.35.0 project (`lean/`) containing the patched s
 - **Kernel-checked theorems** (`lake build`, Lean 4.35.0, zero Mathlib):
   - `r_three_one : r 3 1 = 1`;
   - `relOne_refl : RelOne f f`;
-  - `zero_answer_fails : ¬ RelOne (fun _ => 1) (fun _ => 0)` — the F03 hole closed *constructively*: the patched statement cannot be satisfied by a vanishing answer;
-  - `erdos_142_patched (k) (hk : 3 ≤ k) : ∃ g : Formula, RelOne (fun N => r k N) (fun N => g.eval N)` — the open problem, `sorry` on purpose.
-- **Axiom audit** (`lab/out/lean_axioms.log`): `r_three_one` = [propext, Classical.choice, Quot.sound]; `relOne_refl`, `zero_answer_fails` = [propext, Quot.sound]; `class_nonempty` = none; the conjectures add `sorryAx`.
+  - `r_pos` proves positivity for $k\ge2$ on every nonempty interval.
+  - `relOne_zero_iff` characterizes equivalence to the zero candidate exactly as eventual vanishing of the target.
+  - `candidate_eventually_pos` proves eventual positivity of every equivalent candidate for $r_k$ when $k\ge2$.
+- The general conjecture `erdos_142_patched` has one explicit admission. Its three-term specialization invokes that declaration. Both accordingly report `sorryAx`. The auxiliary lemmas above use only standard Lean axioms. [Source](lean/Erdos142Patched.lean) · [Declaration-by-declaration audit](lab/out/lean_axioms.log)
 
 ### Relation to Astra's `FormulaAudit` (dedupe)
 
 Astra's seat report `seats/astra-formula-audit.md` (Mathlib, against the host formal-conjectures checkout) goes further on the class question and **supersedes part of P10's motivation**:
 
-1. **Eventual positivity transfers through `~`** (since `r_k(N) > 0` for `N ≥ 1` and equivalence transfers it to the candidate): a separate eventual-nonzero requirement "adds no information" in the Mathlib `~` setting. Our `RelOne` version *does* exclude the zero fill (proved), because `RelOne` is ratio-based rather than little-o-based — the two formulations differ exactly at zero. Both are recorded; the canonical statement should fix one.
+1. For both formulations, $0$ is equivalent to itself. In the natural-number model the zero candidate works exactly for eventually zero targets. For the actual extremal function, both models imply positivity of any equivalent candidate on all sufficiently large indices. At that point the ordinary quotient is defined. [Natural-number proof](lean/Erdos142Patched.lean) · [Real-valued proof](lab/sparse_formal/FormulaAudit.lean)
 2. **A countable grammar can always be escaped**: for every enumerated family `(g_j)` of real sequences there is a `{1,2}`-valued sequence asymptotically incomparable to every member (kernel-checked diagonalization). So "explicit formula" is inherently language-dependent; the grammar must be *chosen*, not derived.
-3. **No fixed log-power works for k=3**: `r_3(N) / (C·N/(log N)^A) → 0` for every `A, C` (from Kelley–Meka/Raghavan already). So the **T2 shape is refuted as a ratio-1 formula for k=3** — the deficit exponent must be positive (`θ > 0`), i.e. the truth is of stretched-exponential-deficit type or the limit fails.
+3. For every fixed real $A$ and every $C>0$, published upper bounds imply $r_3(N)/(C N/(\log N)^A)\to0$. This excludes this whole family of candidate formulas. Identifying an asymptotic equivalent, including the additive precision of its logarithmic deficit, remains open. [Estimates and proof scope](seats/astra-formula-audit.md)
 4. **Defect precision**: `N·exp(−E)` is ratio-1 for `r` iff `D_k(N) − E_k(N) → 0` with *additive* `o(1)`; an `O(1)` error leaves a constant factor (kernel-checked, with the `D≡1, E≡0` counterexample).
 
 The `3 ≤ k` hypothesis is (as of this artifact) present only here; the upstream template and Astra's grammar file do not add it. Proposed upstream patch: `hk : 3 ≤ k` + a chosen grammar + the Astra positivity observation.

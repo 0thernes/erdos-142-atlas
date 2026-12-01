@@ -1,11 +1,12 @@
 # Erdős #142 — The Joint Fixed Point
-### A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the 2026 certificate frontier
+### Progression-free sets in intervals: asymptotic bounds, exact finite results and machine-checked proofs
 
 **Author:** Alexander S. Donahue (0thernes)  
 **Version:** 0.4.0 · **Date:** 2026-12-01  
 **Distribution:** Original atlas material is available under Apache-2.0. Sequence data from The Online Encyclopedia of Integer Sequences and adaptations retain CC BY-SA 4.0. [OEIS](https://oeis.org/) · [Source and third-party terms](https://github.com/0thernes/erdos-142-atlas/blob/main/NOTICE)  
-**Status:** working white paper, not peer reviewed; Erdős #142 remains open  
-**AI disclosure:** an AI system (OpenCode Go — GLM 5.3 Abliterated Max) drafted this text, the tables and the computations under the owner's direction; the model seats Astra 6.2, Fable 5.2/Opus 5.5, Neon 4, MiniMax 3.1 Pro and Grok 4.7/Composer 3.0 contributed the reports cited in Appendix C. No human has checked every argument.
+**Status:** Unrefereed working paper. Erdős #142 remains open.
+
+**Contributions:** The owner directed the project. OpenCode Go, Astra, Fable/Opus, Neon, MiniMax and Grok contributed drafts, computations or reviews. Appendices S and U identify the evidence for individual contributions. Formal proofs, executable certificates and literature reports have separate evidence labels.
 
 ## Abstract
 
@@ -1016,6 +1017,11 @@ The atlas uses Lean both to audit the formulation of Erdős #142 and to prove au
 
 | Lean declaration | Mathematical content | Evidence supplied separately |
 |---|---|---|
+| `CosetCounterexample.heisenberg_four_counterexample`, `heisenberg_counterexample` and `seven_bad_and_good` | In the order-64 Heisenberg group, explicit four- and five-term progressions satisfy the corresponding cardinality bound on every cyclic coset. In the cyclic group of order seven, two three-element sets passing the same bounds differ in whether they contain a triple. | Lean checks the cyclic capacities, the witnesses and the inequalities over all starts and increments. [Formal counterexamples](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/CosetCounterexample.lean) · [Independent enumeration](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/coset_cuts.py) |
+| `SparseSteps.OneThree.maximum_formula` | For triples with prescribed steps 1 and 3, the exact maximum at length $n$ is $\lceil 4n/7\rceil$ except at $n=5$, where it is 4. | The finite upper and lower bounds are both proved. [Theorem](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/sparse_formal/OneThreeDensity.lean) |
+| `HeisenbergFive.support_multiplicity` | Each of the 512 five-point supports has exactly two ordered listings. | The kernel also checks completeness and injectivity of the enumeration. [Classification](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/FiveTermIncrements.lean) |
+| `CosetRelaxation.affine_four_and_five` | In the affine space over the field of five elements in dimension three, every line has at most three occupied sites exactly when the set avoids four-term progressions. The corresponding cap for five terms is four. | The assertion quantifies over every subset and every nonzero direction. [Affine proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/CosetRelaxation.lean) |
+| `Comb042.return_locality` | For each even time $2r$, agreement of the two defect maps on $[-r,r]$ suffices for equality of the return numerators. | At four steps the boundary site 2 can change the return probability. [Locality and boundary check](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/comb042_replay/ReturnCone.lean) |
 | `HeisenbergFive.heisenberg_maximum` and `abelian_maximum` | On 64 sites, the maxima avoiding five distinct right-progression terms are 48 for the Heisenberg law and 64 for coordinatewise addition modulo four. The theorems quantify over all Boolean supports. | Both the upper bounds and the attaining supports are checked in Lean. [Source](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/FiveTerm.lean) · [Axiom output](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/five-term-axioms.txt) |
 | `CyclicDensity.sharp_over_all_periods` | Among all cyclically triple-free sets of period at least 13, density is at most 6/19 and a six-site word of period 19 attains it. Every nonzero residue step is forbidden. | The Lean theorem assumes two all-length interval inequalities. The Python certificate replay supplies the cutoff-12 and cutoff-13 inequalities used here. [Lean theorem](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/CyclicDensity.lean) · [Certificate verifier](https://github.com/0thernes/erdos-142-atlas/blob/main/erdos142-codex-computation/finite_range.py) |
 | `Comb042.checkedWalk`, `uniqueMaxReturn`, `secondMomentRank`, and `participationRank` | Lean recomputes all five observables for every row of the deposited table. The ternary support ranks first by decreasing return, thirteenth by increasing raw spatial second moment, and sixteenth by increasing participation. | Two independent exhaustive enumeration programs establish that the 20 rows cover every maximum support. [Lean recurrence and ranks](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/comb042_replay/WalkRankings.lean) · [Enumeration and dynamics](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/comb042_replay/README.md) |
@@ -1090,10 +1096,10 @@ theorem isAPOfLengthFree_zero (s : Set α) : IsAPOfLengthFree s 0 := by
 | F04 | bug | `variants.isTheta` lacks `3 ≤ k` | add `3 ≤ k` |
 | F05 | issue | `variants.lower` uses `1 < k`; main uses none | unify the hypothesis |
 | F06 | issue | `answer` codomain `ℕ → ℝ`, not `ℝ≥0` | check/document |
-| F07 | issue | `r` definition's `d>0` vs `d≠0` convention needs audit | audit `IsAPOfLengthFree` |
+| F07 | convention | The upstream natural-number progression predicate checks the cardinality of the generated set. For length at least two this excludes a zero step. | [Copied definition](https://github.com/0thernes/erdos-142-atlas/blob/main/opus-dossier/lean/Opus142Vacuity.lean) |
 | F08 | issue | `formal_status: unformalized` vs `formalized: yes` in teorth YAML | document schema |
 
-The `r` definition (`Set.IsAPOfLengthFree.maxCard`) is the maximum cardinality of a subset of `Finset.Icc 1 N` with no `k`-term AP; the `IsAPOfLengthFree s l` definition says every subset `t ⊆ s` that is an AP of length `l` has `l ≤ 1`. The convention is `d > 0` in the upstream `IsAPOfLengthWith` (the set `{a + n • d | n < l}` with `d` a natural; `n • d` is the repeated addition). The audit should confirm that `d=0` is not allowed; for `d=0` the set is a singleton, so `l ≤ 1` would fail for `l ≥ 2`; this is the intended "nonconstant" convention. The informal "non-trivial" (d≠0) and the Lean "d>0" agree for sets of positive integers.
+The upstream extremal function maximizes cardinality over subsets of $\{1,\ldots,N\}$. Its predicate `IsAPOfLengthWith` requires the set generated by the start and step to have cardinality exactly $k$. If $d=0$ and $k\ge2$, the generated set is a singleton, so the cardinality test fails. Over the natural numbers a nonzero step is positive. The local interval model imposes $d>0$ explicitly on $[0,N)$. Translating an interval by one preserves these progressions. [Upstream definitions as copied in the atlas](https://github.com/0thernes/erdos-142-atlas/blob/main/opus-dossier/lean/Opus142Vacuity.lean) · [Local interval model](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/Erdos142Patched.lean)
 
 ---
 
@@ -1130,24 +1136,9 @@ The distinction is epistemic: kernel-checked is not the same as human-digested. 
 
 ## 6. The fix (P10)
 
-Proposed patch:
+The local proposal restricts the research question to $k\ge3$ and asks for a witness from an explicitly defined expression grammar. The adopted grammar is a modeling choice. Changing its constructors can change which functions qualify as answers. Its natural-number division, subtraction and logarithm all have specified semantics. In particular, the floor in $2^{\lfloor\log_2 N\rfloor}$ can change a ratio-one assertion. [Grammar and candidate](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/Erdos142Patched.lean) · [Formal rounding counterexample](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean)
 
-```lean
--- add the intended range
-theorem erdos_142 (k : ℕ) (hk : 3 ≤ k) : ... := by sorry
-
--- make the answer eventually nonzero and explicit
-def erdos_142.answer (k : ℕ) : ℕ → ℝ := sorry
-axiom erdos_142.answer_pos : ∀ k N, 3 ≤ k → 0 < erdos_142.answer k N  -- or a hypothesis
-
--- or: a formula-class structure
-structure FormulaClass where
-  eval : ℕ → ℕ → ℝ
-  eventually_pos : ∀ k, 3 ≤ k → ∀ᶠ N in atTop, 0 < eval k N
-  -- closure under exp/log/...
-```
-
-The minimal fix: add `3 ≤ k`, add `∀ᶠ N, answer k N ≠ 0`, and document that `answer` must be replaced by an explicit formula before the theorem is meaningful. The stronger fix: define a `FormulaClass` and state the problem as "there exists `f ∈ FormulaClass` with `r k ~ f`"; this makes the theorem non-vacuous.
+Eventual positivity of a candidate follows from equivalence and positivity of the extremal function. The local proof uses the singleton at length one, monotonicity in interval length, and the relative upper inequality with precision parameter two. It applies to every candidate for every $k\ge2$. [Proof and exact axiom dependencies](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/out/lean_axioms.log)
 
 ---
 
@@ -1166,17 +1157,18 @@ A standalone zero-Mathlib Lean 4.35.0 project (`lean/`) containing the patched s
 - **Kernel-checked theorems** (`lake build`, Lean 4.35.0, zero Mathlib):
   - `r_three_one : r 3 1 = 1`;
   - `relOne_refl : RelOne f f`;
-  - `zero_answer_fails : ¬ RelOne (fun _ => 1) (fun _ => 0)` — the F03 hole closed *constructively*: the patched statement cannot be satisfied by a vanishing answer;
-  - `erdos_142_patched (k) (hk : 3 ≤ k) : ∃ g : Formula, RelOne (fun N => r k N) (fun N => g.eval N)` — the open problem, `sorry` on purpose.
-- **Axiom audit** (`lab/out/lean_axioms.log`): `r_three_one` = [propext, Classical.choice, Quot.sound]; `relOne_refl`, `zero_answer_fails` = [propext, Quot.sound]; `class_nonempty` = none; the conjectures add `sorryAx`.
+  - `r_pos` proves positivity for $k\ge2$ on every nonempty interval.
+  - `relOne_zero_iff` characterizes equivalence to the zero candidate exactly as eventual vanishing of the target.
+  - `candidate_eventually_pos` proves eventual positivity of every equivalent candidate for $r_k$ when $k\ge2$.
+- The general conjecture `erdos_142_patched` has one explicit admission. Its three-term specialization invokes that declaration. Both accordingly report `sorryAx`. The auxiliary lemmas above use only standard Lean axioms. [Source](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/Erdos142Patched.lean) · [Declaration-by-declaration audit](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/out/lean_axioms.log)
 
 ### Relation to Astra's `FormulaAudit` (dedupe)
 
 Astra's seat report `seats/astra-formula-audit.md` (Mathlib, against the host formal-conjectures checkout) goes further on the class question and **supersedes part of P10's motivation**:
 
-1. **Eventual positivity transfers through `~`** (since `r_k(N) > 0` for `N ≥ 1` and equivalence transfers it to the candidate): a separate eventual-nonzero requirement "adds no information" in the Mathlib `~` setting. Our `RelOne` version *does* exclude the zero fill (proved), because `RelOne` is ratio-based rather than little-o-based — the two formulations differ exactly at zero. Both are recorded; the canonical statement should fix one.
+1. For both formulations, $0$ is equivalent to itself. In the natural-number model the zero candidate works exactly for eventually zero targets. For the actual extremal function, both models imply positivity of any equivalent candidate on all sufficiently large indices. At that point the ordinary quotient is defined. [Natural-number proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/Erdos142Patched.lean) · [Real-valued proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/sparse_formal/FormulaAudit.lean)
 2. **A countable grammar can always be escaped**: for every enumerated family `(g_j)` of real sequences there is a `{1,2}`-valued sequence asymptotically incomparable to every member (kernel-checked diagonalization). So "explicit formula" is inherently language-dependent; the grammar must be *chosen*, not derived.
-3. **No fixed log-power works for k=3**: `r_3(N) / (C·N/(log N)^A) → 0` for every `A, C` (from Kelley–Meka/Raghavan already). So the **T2 shape is refuted as a ratio-1 formula for k=3** — the deficit exponent must be positive (`θ > 0`), i.e. the truth is of stretched-exponential-deficit type or the limit fails.
+3. For every fixed real $A$ and every $C>0$, published upper bounds imply $r_3(N)/(C N/(\log N)^A)\to0$. This excludes this whole family of candidate formulas. Identifying an asymptotic equivalent, including the additive precision of its logarithmic deficit, remains open. [Estimates and proof scope](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-formula-audit.md)
 4. **Defect precision**: `N·exp(−E)` is ratio-1 for `r` iff `D_k(N) − E_k(N) → 0` with *additive* `o(1)`; an `O(1)` error leaves a constant factor (kernel-checked, with the `D≡1, E≡0` counterexample).
 
 The `3 ≤ k` hypothesis is (as of this artifact) present only here; the upstream template and Astra's grammar file do not add it. Proposed upstream patch: `hk : 3 ≤ k` + a chosen grammar + the Astra positivity observation.
@@ -2510,15 +2502,31 @@ Write $g=(u,v,w)$. Then $g^4=(0,0,2uv)$ and $g^8=e$. An increment gives five dis
 
 The word “commutator” in MC28 needs a distinction. Every commutator has the form $(0,0,xv-yu)$, and all four central coordinates occur. Hence the commutator subgroup has order **four**. For an order-eight increment it is $g^4=(0,0,2)$ that has order **two**. There are 16 order-eight increments and 64 starting points, giving 1,024 ordered five-term progressions. They yield 512 distinct forbidden five-point sets. The checker enumerates both counts, checks each possible five-point support against the witness and verifies the eight-cycle cover. Worldwide priority for the specific $H_4$ statement remains unverified. [Replay from the root with Python](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/five_term.py)
 
+## COMB-044 — when cyclic coset counts detect a progression
+
+**Derived.** Write $c_k(m)$ for the maximum size of a subset of the cyclic group of order $m$ containing no progression of $k$ distinct terms. If a subset $A$ of a finite group contains no right-power progression $a,ad,\ldots,ad^{k-1}$ of $k$ distinct terms, then every left coset $C$ of every cyclic subgroup satisfies $|A\cap C|\le c_k(|C|)$. Indeed, any cyclic progression in the preimage of $A\cap C$ gives a group progression by left translation. The converse proposed in MC29 fails even for $k=3$ in $\mathbb Z/7$. Every nonzero increment generates the whole group. The set $\{0,1,3\}$ avoids triples, so the capacity is at least three. The set $\{0,1,2\}$ has three members and passes all the count tests, although its elements form a triple.
+
+**Computer-assisted.** The same failure occurs in both order-64 comparisons that motivated MC29. In $H_4$ take $d=(1,1,0)$ of order eight and $A=\{1,d,\ldots,d^{k-1}\}$, where $1$ is the group identity. For each of $k=4,5$, this set passes the occupancy test on **all 640 distinct cyclic cosets**, including cosets of the trivial subgroup. At order eight the capacities are five and six, respectively. Independent enumeration by start and increment gives 832 forbidden four-point supports and 512 forbidden five-point supports. The exact cyclic-coordinate description recovers both families by keeping the positions within each coset and checking all generators of its subgroup. A relaxed optimum can give an upper bound. Attainment requires a progression-free witness. The separate proof of the five-term optimum 48 above supplies both parts. [Coset and progression replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/coset_cuts.py) · [Proof of the optimum](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/FiveTerm.lean)
+
+**Modulus five.** In any group of exponent five, every nontrivial cyclic subgroup has five points. Any four sites of a coset are the four consecutive sites following the omitted site. Consequently the caps of three for $k=4$ and four for $k=5$ characterize avoidance. The Lean proof checks both directions for every subset of $\mathbb F_5^3$. The odd-modulus coordinate change transfers the result to $H_5$. [Affine-line equivalence](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/CosetRelaxation.lean) · [Odd-modulus identity](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/README.md#odd-modulus-identity) · [Order-eight counterexample](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/CosetCounterexample.lean)
+
+All four modulus-five COMB-044 runs timed out with an empty size field. For additive and Heisenberg models, respectively, their 775-row solver reported upper estimates 58 and 59 at length four, and 89 in both cases at length five. For length four, the published projective bounds and constructions give $[42,44]$ in both groups. For length five, Elsholtz et al. exhibit 70 points and prove that 74 are impossible, giving $[70,73]$ in both groups. The donor output contains neither attaining witnesses nor exact dual certificates for its timeout estimates. [Donor fields, hashes and comparisons](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/coset_relaxation.md) · [Four-term affine bracket](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/five.md) · [Five-term construction and Theorem 1.5](https://arxiv.org/pdf/2310.03382#page=2)
+
+**Proof-checked.** Lean computes $c_3(7)=3$, verifies the difference between $\{0,1,3\}$ and $\{0,1,2\}$, and checks every cyclic coset count for both sets. For $H_4$, the four- and five-term counterexample theorems quantify over all 64 starting sites and all 64 increments. Each uses only the standard axioms reported by the pinned compiler. [Statements and reproduction](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/coset-counterexample.md) · [Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/CosetCounterexample.lean)
+
 ## Which statements Lean proves
 
 **Two prescribed steps.** Let $f(n)$ be the maximum size of a subset of $[0,n)$
-that contains no arithmetic triple of step 1 or 3. Lean proves, for every $n$,
-that $4n\le 7f(n)\le 4n+8$ and that $f(7q)=4q$ for every $q$. The upper
-constant 8 is the least one that works at all lengths. A five-site example
-attains it. These finite bounds prove convergence to $4/7$ for the actual
-maximum. The general classification for arbitrary pairs of steps remains a
-written proof. [Lean declarations](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/sparse_formal/OneThreeDensity.lean) · [General pair theorem](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-pair-formulas.md)
+that contains no arithmetic triple of step 1 or 3. Lean proves the exact value
+at every length. It gives $f(n)=\lceil4n/7\rceil$ for $n\ne5$, and $f(5)=4$.
+Consequently $4n\le7f(n)\le4n+8$, with equality on the right at five sites,
+and the limiting density is $4/7$. The decisive obstruction occurs at twelve
+sites. Eight occupied sites would force the first and last five-site windows
+both to read `11011`, since each complementary seven-site window holds at most
+four. The resulting occupied sites 1, 4 and 7 form a forbidden triple. The
+upper bound at twelve extends by seven-site blocks. The classification for
+all pairs and the prime-length minimizer retain their paper proofs. Historical
+priority for the finite formula remains unverified. [Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/sparse_formal/OneThreeDensity.lean) · [Proof and replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/sparse_formal/one_three_density.md) · [General pair theorem](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-pair-formulas.md)
 
 **Return probability.** For the integer amplitudes of the specified quantum
 walk, Lean proves that two defect maps agreeing on $[-r,r]$ have identical
@@ -2531,8 +2539,11 @@ extremal supports uses the independent exact enumerations described above.
 **Five-term group progressions.** Lean proves both that every admissible subset
 of the 64-element Heisenberg group has at most 48 points and that a 48-point
 subset is admissible. With ordinary addition on the same coordinates all 64
-points are admissible. A separate module characterizes the increments giving
-five distinct terms and counts their ordered progressions.
+points are admissible. In the Heisenberg group exactly 16 increments give five
+distinct terms. There are 1,024 distinct ordered progressions and 512 distinct
+five-site supports. Exactly two ordered progressions have each support. The
+Lean declarations use the same group multiplication as
+the extremal theorem.
 [Extremal theorems](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/FiveTerm.lean) · [Increment classification](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/FiveTermIncrements.lean)
 
 **Three open density challenges.** For $(k,D)=(3,52),(4,22),(5,25)$ the Lean

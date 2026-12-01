@@ -1,5 +1,6 @@
 """Check release hashes across committed, staged and unstaged states."""
 import hashlib
+import os
 import shutil
 import subprocess
 import sys
@@ -18,7 +19,9 @@ class ReleaseManifestTests(unittest.TestCase):
             shutil.copyfile(source, script)
 
             def run(*command, check=True):
-                return subprocess.run(command, cwd=repo, capture_output=True, text=True, check=check)
+                env = {**os.environ, "GIT_DIR": str(repo / ".git"), "GIT_WORK_TREE": str(repo)}
+                env.pop("GIT_INDEX_FILE", None)
+                return subprocess.run(command, cwd=repo, env=env, capture_output=True, text=True, check=check)
 
             def commit(message):
                 run("git", "-c", "user.name=Atlas test", "-c", "user.email=test@example.org",

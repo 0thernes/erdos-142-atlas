@@ -36,7 +36,8 @@ def digest_rows(text):
     for i, line in enumerate(lines):
         if not line.startswith("- "):
             continue
-        path = re.fullmatch(r"- `([^`]+)` *", line)
+        # Pandoc can serialize a hard break as two spaces or a final backslash.
+        path = re.fullmatch(r"- `([^`]+)`(?: *|\\)", line)
         digest = re.fullmatch(r" +`([0-9a-f]{64})` *", lines[i + 1]) if i + 1 < len(lines) else None
         if not path or not digest:
             raise ValueError(f"malformed digest entry on appendix line {i + 1}")
