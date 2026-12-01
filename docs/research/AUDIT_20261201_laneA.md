@@ -32,7 +32,7 @@ Findings register: [AUDIT_20261201_laneA.tsv](AUDIT_20261201_laneA.tsv), rows LA
 
 Commands of the `publication` job of `.github/workflows/ci.yml`, run with the hash-locked `requirements.lock` in a Python 3.13 virtual environment.
 
-| check | before (a1ba9af) | after (rebased on origin/main 422b0e6, this lane's commits) |
+| check | before (a1ba9af) | after (rebased on origin/main ca28920, with this lane's commits) |
 |---|---|---|
 | `unittest … test_academic_pack.py` | pass (14 tests) | pass |
 | `unittest … test_paper_appendices.py` | pass (2 tests) | pass |
