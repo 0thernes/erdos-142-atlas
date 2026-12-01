@@ -53,6 +53,8 @@ For every length $n$, the chosen period-78 rotation gives $16n\le39f_{4,22}(n)$.
 
 At cutoff 23 the limiting density drops by exactly $1/351$. For $23\le D\le26$ the same upper certificate applies because every admissible word at cutoff $D$ also meets the cutoff-23 constraints. The periodic witness has 11 occupied residues in 27 positions and avoids each of the 26 nonzero step residues. This gives the lower bound simultaneously for all four cutoffs. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff23-26/README.md)
 
+**Period 54 at four-term cutoff 27 (computer-assisted).** An 18-site word attains the maximum for this specified period. Two exhaustive searches excluded a 19-site word. The coset search tested 88,452 pairs of supports. The Lean theorem bounds each of the three residue classes modulo three by seven occupied sites, giving the separate upper bound of 21. The unrestricted cutoff density still lies between $2/5$ and $11/27$. [Witness, searches and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff27-period54/README.md)
+
 The earlier cutoff-22 upper certificates gave successive slopes $7/16$, $13/31$, $18/43$ and $23/55$. The length-34 word attained their respective constants 82, 178, 248 and 318. The $18/43$ integer bound first improves the $13/31$ integer bound at $n=65$ and is strictly smaller for every $n\ge1325$. The $23/55$ and $18/43$ affine bounds both equal 20 at $n=34$ and differ by $(n-34)/2365$, with the earlier bound first in the subtraction. [P2, §4] gives the replay of the earlier certificates.
 
 ## Exact values of $r_k$ and counts
@@ -69,6 +71,8 @@ Table 3: exact values and counts, with the published range for comparison.
 | maximum-set counts | to 108 (Opus) | C | A262347 to 140 |
 | $\operatorname{cap}_3(\mathbb Z_n)$ | $n\le60$ and 177 (MCode); 53, 59, 61 (Grok) | C | A304884, all match |
 | state identity | $\#$states of the $\beta_3(D)$ automaton $=I_3(2D)$, $D\le19$ | C (two implementations) | elementary bijection |
+
+**A neighbourhood of the Szekeres set in $[365]$ (computer-assisted).** The 64 integers of the form $1+\sum_{j=0}^{5}b_j3^j$, with $b_j\in\{0,1\}$, contain no nonconstant three-term progression. Call this set $T$. Any 65-site progression-free set in $[365]$ must meet $T$ in at most 59 sites. The replay exhausts all 679,121 ways to delete at most four sites from $T$. Whether any 65-site set exists elsewhere in the interval remains open in the atlas. [Search, witness and scope](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/szekeres365-neighborhood/README.md)
 
 ## Relaxation hierarchy on $H_3(N)$
 

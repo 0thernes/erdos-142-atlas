@@ -243,6 +243,7 @@ jobs:
           lake build
           lake env leanchecker IntervalMaximum
           lake env leanchecker IntervalLaws
+          lake env leanchecker BlockTransfer
           lake env leanchecker SatPrefixCounter
           lake env leanchecker SaturationCensusCriterion
           lake env leanchecker ProgressionClauses
