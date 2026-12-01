@@ -1,0 +1,249 @@
+meta:
+  author: Alexander Stephen Donahue (0thernes), Independent Researcher, Spokane, WA, USA
+  orcid: 0009-0006-8168-9648
+  ai_assistance: 'Edition one: MiniMax Code (MCode). Edition two: credited atlas contributors and Astra review.'
+  problem: 'Erdos Problem #142 - asymptotic formula for r_k(N) (OPEN, 10000 USD prize)'
+  status: Open. Edition 2.1 documents local exact results, finite certificates and research boundaries.
+  repository: https://github.com/0thernes/erdos-142-atlas
+  date: '2026-11-30'
+  licence: 'Apache-2.0 (project-authored work). Quoted OEIS sequence data: CC BY-SA 4.0.'
+title: The Local Density Function of Bounded-Difference Progression-Free Sets
+blocks:
+- type: Section
+  level: 2
+  heading: Edition 2.1 · 30 November 2026
+  blocks:
+  - type: Paragraph
+    text: Alexander Stephen Donahue (0thernes), independent researcher, Spokane, Washington, USA. ORCID 0009-0006-8168-9648. The first edition credits MiniMax Code (MCode) with independent computation and drafting. This edition incorporates the named atlas contributors' results and an independent Astra mathematical and computational review. The repository links identify the contributing seat and replay conditions. No claim of externally confirmed priority is made. [Project evidence](https://github.com/0thernes/erdos-142-atlas)
+- type: Section
+  level: 2
+  heading: Abstract
+  blocks:
+  - type: Paragraph
+    text: 'For fixed k ≥ 3, Erdős #142 asks for an asymptotic formula for the largest cardinality r_k(N) of a subset of the first N positive integers containing no nonconstant k-term arithmetic progression. This remains open even for k = 3. Bounding the allowed differences by D gives an auxiliary density β_k(D) which admits a finite exact certificate at every fixed D. At k = 3 the atlas now determines every cutoff through 51. The newest plateau has value 3/13 throughout 39 ≤ D ≤ 51. The cutoff-52 certificate proves the density drops strictly below 3/13. A period-65 witness and the new upper certificate place every cutoff from 52 through 64 between 14/65 and 11/48. The upper certificate at 39 checks 11,503,082 inequalities, and its periodic lower witness works through 51. We give the corrected periodic-attainment proof, the finite-to-infinite inequalities and the explicit obstruction at the next cutoff. We also report a pure linear second-round relaxation with limiting density at most 0.47450945
+      and a degree-four moment relaxation with a rigorously certified limiting upper bound below 0.403162, disjoint packing bounds, a parity identity, and independent finite experiments on extremizer structure. These answer different mathematical questions. [Problem statement](https://www.erdosproblems.com/142) · [Cutoff certificate](https://github.com/0thernes/erdos-142-atlas/blob/104dee455f91360e21a75b4fd79f651cf8b79f4d/lab/astra_prefix_crosscheck/cutoff39.md)'
+- type: Section
+  level: 2
+  heading: 1. Three scales and three different questions
+  blocks:
+  - type: Paragraph
+    text: On [N] = {1,...,N}, a progression consists of a,a+d,...,a+(k−1)d with d a positive integer and all k coordinates in [N]. Write f_{k,D}(N) for the maximum when only 1 ≤ d ≤ D is forbidden. Let β_k(D) be the supremum of upper densities of bi-infinite sets obeying that restriction. An upper density can be formed by taking a limsup along prefixes. Taking the supremum over translates of intervals gives the same optimal value by the path proof below. The local quantity was studied by Paul Raff and Doron Zeilberger in 2009. Their tables cover k = 3 through D = 17, k = 4 through D = 8 and k = 5 through D = 5. Several apparent discoveries in the original atlas overlap those tables. The computational methods and file-level checks retain independent value. [Raff–Zeilberger](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html)
+  - type: Paragraph
+    text: At fixed k, Szemerédi's theorem says r_k(N)/N tends to zero. At fixed N, choosing k > N gives r_k(N)/N = 1. Thus the two iterated limits of the density are 0 and 1. This elementary order-of-limits effect is a warning about data in which k grows with N. For k = 3 put G_3(N) = log(N/r_3(N)). The construction bound and Raghavan’s preprint yield an exponent window from 1/6 to 1/2 for the lower and upper limits of log G_3(N)/log log N. Two inequalities leave open both the value of an exponent and whether it converges. [Scale comparison](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/seats/astra-diagonal-limits.md)
+  - type: Paragraph
+    text: Raghavan’s preprint (paper-only) proves the stated upper bound in the form r_3(N) ≤ N exp(−c(log N/log log N)^{1/6}) for a positive constant c. The earlier 1/9 exponent has historical significance. Kıral's claimed removal of the log-log denominator has a different verification status. On the construction side, a locally replayed theorem at the 555tery repository gives r_3(N) ≥ N exp(−C sqrt(log N)) eventually for every C > 2 sqrt(log(250/73)), approximately 2.219010. Earlier work gave the threshold 2 sqrt(log(24/7)), approximately 2.220039. Neither coefficient identifies the true constant. [Raghavan, Theorem 1.4](https://arxiv.org/html/2603.27045v3) · [Exact construction and axioms](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/seats/astra-constant-replay.md)
+  - type: Paragraph
+    text: For k = 4 the established Green–Tao upper bound has shape N/(log N)^c. For fixed k ≥ 5, Leng–Sah–Sawhney give N exp(−(log log N)^{c_k}) up to the constants specified in their theorem. Separately, an OpenAI paper on the reciprocal-sum question claims a bound of shape N exp(−c_k (log N)^{ε_k}) for all fixed k ≥ 3. Its Lean development proves a weaker bound involving (log log N)^{1+η}, sufficient for the reciprocal-sum conclusion. Quantifying decay for every k, summability, and proving an equivalent asymptotic formula are distinct targets. There is no common established all-k exponent 1/9 in this account. [Published and formal sources](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/SOURCES.md) · [Leng–Sah–Sawhney](https://arxiv.org/abs/2402.17995)
+- type: Section
+  level: 2
+  heading: 2. Why finite certificates establish an infinite density
+  blocks:
+  - type: Paragraph
+    text: '**Theorem (derived).** For k ≥ 3 and finite positive D, f_{k,D}(N)/N has a limit, equal to β_k(D). This number is rational and is attained by a periodic set. The same conclusion holds for any finite nonempty set of positive forbidden differences after replacing D by its largest member. With an empty family the value is 1.'
+  - type: Paragraph
+    text: '**Proof.** A prefix determines the legality of the next bit through its last W = (k−1)D bits. Keep all admissible W-bit histories as vertices of a finite directed graph. Appending one admissible bit shifts the history to its successor. Give the edge weight 1 for appending a one and weight 0 otherwise. Every prefix can be read by starting in the all-zero state. Any bi-infinite admissible word gives a two-sided path. Conversely, the overlapping histories on a directed cycle give a periodic admissible word even when its period is shorter than W. Let β be the largest mean edge weight of any directed cycle. Removing cycles from a walk leaves a simple path of length at most the number of vertices minus one. Each removed cycle contributes at most β per edge and the remaining contribution is bounded by a constant depending only on the graph. Every length-N word consequently has weight at most βN plus this constant. Repeating an optimal cycle and taking at least an average-weight interval
+      gives the reverse bound in the limit. The cycle is finite with integer weight, hence β is rational and equals the optimal density.'
+  - type: Paragraph
+    text: For a period p, a cyclic test must evaluate residues of all k coordinates for each 1 ≤ d ≤ D. If d is a multiple of p, these residues coincide and an occupied residue already violates the lifted integer condition. Other repeated residues can also matter. This convention makes the maximal admissible residue count divided by p a lower bound at each p. Maximizing over all p recovers the exact value by the preceding theorem. The corresponding *unrestricted* cyclic cap below uses all nonzero residue differences, so its comparison with the local integer condition must specify p and D.
+  - type: Paragraph
+    text: '**Certificate criterion (derived).** Suppose a candidate is s/q with positive q. If each transition u → v of weight w satisfies q w − s ≤ h(v)−h(u), summing on a cycle bounds its mean by s/q. A periodic word with s/q density proves equality. On arbitrary paths the endpoint term bounds boundary excess. Such an h exists at the maximum cycle mean because every cycle in the shifted graph has nonpositive total. Signs reverse if a checker uses the opposite potential convention. A search timeout, a single attained density, or a witness valid up to a period ceiling supplies no global upper bound.'
+  - type: Paragraph
+    text: '**Finite correction (derived).** For all N, r_k(N) ≤ f_{k,D}(N) ≤ (N+D)β_k(D). Indeed, place D zeros after a length-N admissible word and repeat. A progression with difference at most D cannot cross the gap without meeting a zero. Thus the new periodic density is f_{k,D}(N)/(N+D). The simpler proposed bound with N instead of N+D fails already for k = 3, D = 1, N = 1. At L = (k−1)D+1 all progressions in [L] have allowed differences, so f_{k,D}(L) = r_k(L). Averaging intervals in a periodic maximizer and applying the previous bound gives β_k(D) ≤ r_k(L)/L ≤ (1+D/L)β_k(D). For fixed k this transfers decay information up to a constant factor. An asymptotic equivalent requires enough control to recover the leading ratio. In particular, the construction bound from §1 implies that for every fixed α > 0, D raised to α times β_3(D) tends to infinity. Indeed β_3(D) ≥ r_3(2D+1)/(3D+1), and the stretched exponential in the square root of log D decays more slowly than every negative power
+      of D. Consequently a power law with a fixed positive exponent cannot describe this ladder asymptotically, even when it approximates a short run of observed plateaus. [Scale proof and exceptional sets](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/SCALE_COMPARISON.md)'
+- type: Section
+  level: 2
+  heading: 3. Exact local density table
+  blocks:
+  - type: Paragraph
+    text: The following values concern β_3(D). Repeating a witness at D can fail at D+1. Equality throughout a range follows from monotonicity when an upper certificate at its left endpoint meets a common lower witness at its right endpoint. [Computational atlas](https://github.com/0thernes/erdos-142-atlas/tree/104dee45/lab) · [Prefix cross-checks](https://github.com/0thernes/erdos-142-atlas/tree/104dee45/lab/astra_prefix_crosscheck)
+  - type: Table
+    columns:
+    - Positive cutoff D
+    - Exact β_3(D)
+    - Positive cutoff D
+    - Exact β_3(D)
+    rows:
+    - - 1–2
+      - 2/3
+      - 13–18
+      - 6/19
+    - - '3'
+      - 1/2
+      - 19–26
+      - 8/27
+    - - 4–8
+      - 4/9
+      - '27'
+      - 2/7
+    - - '9'
+      - 2/5
+      - '28'
+      - 8/29
+    - - '10'
+      - 4/11
+      - 29–36
+      - 10/37
+    - - '11'
+      - 1/3
+      - 37–38
+      - 10/39
+    - - '12'
+      - 56/177
+      - 39–51
+      - 3/13
+  - type: Paragraph
+    text: At D = 39 the independent checker enumerates 11,481,450 canonical cropped histories, discharges 11,503,082 extension inequalities and obtains the uniform bound 13 f_{3,39}(N) ≤ 3N+85. The period-52 word occupies residues 0,1,3,7,8,10,18,32,37,38,41,43. It contains twelve ones, has density 12/52 = 3/13, and passes every forbidden difference through 51. Difference 52 repeats each occupied residue, furnishing an explicit violation. These endpoints prove exactness for all thirteen cutoffs. The strict drop at 52 requires the separate upper certificate below. [Pinned certificate, command and hashes](https://github.com/0thernes/erdos-142-atlas/blob/104dee455f91360e21a75b4fd79f651cf8b79f4d/lab/astra_prefix_crosscheck/cutoff39.md)
+  - type: Paragraph
+    text: 'A second algorithm represents legal extensions with bit operations and exhausts the positive-prefix layers independently. Two histories survive to length 242 and none reach length 243. The maximum surplus 85 first occurs at length 41: the corresponding word has 16 ones and 13×16−3×41 = 85. This also proves the additive boundary constant sharp for the stated all-N inequality. [Independent layer checker and transcript](https://github.com/0thernes/erdos-142-atlas/tree/260d6de41805aa3a92e0a3ea7175a6c50c08fc72/lab/astra_prefix_crosscheck)'
+  - type: Paragraph
+    text: At D = 12 the extremizing period-177 word contains a triple of difference 13. For comparison, a cyclic cap of period p ≥ 14 avoiding nonzero residue differences lifts to an integer word legal through D = 13, giving density at most 6/19. The order-13 group can be treated separately, with cap 4. A cap of size 6 at period 19 attains 6/19. The gap 56/177−6/19 = 2/3363 records a real advantage to tolerating longer triples in the cutoff problem. The original cyclic-cap cache contains undecided entries, including 53,55,56,57,58,59 and 177. The proof of this comparison uses the D = 13 upper bound and does not turn missing solver outputs into exact cap values. At even p, d = p/2 must be included when the definition permits all nonzero residue differences. [MCode computations and scope](https://github.com/0thernes/erdos-142-atlas/tree/104dee45/mcode-lab)
+  - type: Paragraph
+    text: 'For four-term progressions the certified values are β_4(11) = 27/56, β_4(12) = β_4(13) = 33/70, β_4(D) = 8/17 for 14 ≤ D ≤ 16, and β_4(D) = 5/11 for 17 ≤ D ≤ 21. At D = 22 a period-27 word attains 11/27, while the 7/16 upper run checks 3,740,928 inequalities. Thus 11/27 ≤ β_4(22) ≤ 7/16, with exact value undetermined. Two attaining words illustrate longer differences: the period-56 word with 27 occupied sites first contains a four-term progression at difference 12, and the period-140 word with 66 occupied sites first contains one at difference 14. These observations establish the behavior of those two maximizing witnesses. Whether every maximizing configuration at the corresponding cutoffs must contain the same longer progressions is a separate question. [Four-term cutoff receipts](https://github.com/0thernes/erdos-142-atlas/blob/c2e9592e67892fa4df2477fd02012fc5e1b8799f/neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt)'
+  - type: Paragraph
+    text: With other progression lengths, the recorded equalities include β_4(7) = β_4(8) = 6/11 and β_5(6) = 11/17. At k = 5, D = 5 the earlier published value is 2/3. At k = 3, allowing an arbitrary subset F of {1,...,8} gives 256 constraint families. Exactly 54 attain 4/9, 202 exceed it, and none fall below it. The boundary has 13 inclusion-minimal families attaining 4/9 and 19 inclusion-maximal families exceeding it. Different families of equal density represent different constraints. Historical evidence, exact exclusions and improved witnesses have distinct records. [Complete family classification](https://github.com/0thernes/erdos-142-atlas/tree/104dee45/erdos142-codex-computation) · [MCode independent track](https://github.com/0thernes/erdos-142-atlas/tree/104dee45/mcode-lab)
+  - type: Table
+    columns:
+    - Difference family
+    - Earlier witness density
+    - Optimal density
+    rows:
+    - - 2,3,4,7,8
+      - 5/11
+      - 6/11
+    - - 2,3,6,7,8
+      - 1/2
+      - 10/19
+    - - 3,4,5,6,7,8
+      - 5/11
+      - 6/11
+  - type: Paragraph
+    text: The middle family has an earlier period-14 witness and an improved period-19 witness. The earlier edition's commentary assigns those periods to the third row. Their exact binary words and original provenance remain in the archived edition. A short-period search is sufficient evidence for a feasible witness. Determining the optimum requires a matching upper bound.
+- type: Section
+  level: 2
+  heading: 4. How much can polynomial relaxations see?
+  blocks:
+  - type: Paragraph
+    text: For independent-set binary variables x_i, the first linear Sherali–Adams lift of the specified triple formulation has value 4N/7 at every N ≥ 11. Augmenting that formulation with the first moment positive-semidefinite condition gives equality with the linear optimum up through N = 14 and strict improvement at every N ≥ 15. Its limiting density is 1/2. In a degree-four Boolean formulation there are moments y_S for all supports of cardinality at most four, indexed on the interval. Set y_empty = 1, impose zero on moments whose support contains a nonconstant arithmetic triple, and require the matrix with entries y_{I∪J} over indices of sizes 0,1,2 to be positive semidefinite. Taking unions accounts for Boolean idempotence. These definitions determine which numerical comparisons are meaningful. [First moment results](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/seats/astra-psd-windows.md) · [Order-two formulation and certificates](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/lab/astra_lasserre2/README.md)
+  - type: Table
+    columns:
+    - Block length
+    - Certified upper bound per site, rounded up
+    - Witness or verification
+    rows:
+    - - '17'
+      - '0.470673'
+      - 154 by 154 moment matrix
+    - - '19'
+      - '0.434860'
+      - 191 by 191 moment matrix
+    - - '23'
+      - '0.403162'
+      - 277 by 277 moment matrix
+  - type: Paragraph
+    text: For a feasible matrix, each moment has absolute value at most one by principal-minor inequalities. The checker constructs a positive-semidefinite rational Gram matrix from an integer factor and squares its scale in the denominator. It expands the objective plus the Gram inner product, groups Boolean supports, and pays the sum of the absolute rational residual coefficients after dropping the forbidden monomials. This gives a rigorous upper certificate even when the floating-point optimizer hits its iteration budget, as it did on the 23-site block. An integer AP-free set produces feasible point moments. Two explicit small sets and their prefixes certify the failure of strictness through length 16. Block restriction and a triple-mass bound propagate the certified strict crossing from 17 to all larger lengths. Subadditivity bounds the limiting relaxation density by 46363623121702599/115000000000000000 < 0.403162. Its exact limit remains unknown. The true integer extremum has vanishing
+      density. Lovász–Schrijver and moment relaxations have a prior literature; the model and the checker specify the scope of these numbers. [Proof, hashes and complete threshold check](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/lab/astra_lasserre2/README.md) · [Burer–Vandenbussche](https://sburer.github.io/papers/012-liftproject.pdf)
+  - type: Paragraph
+    text: '**Pure linear round two (computer-assisted).** Let U(N) denote the second-round Sherali–Adams relaxation on the interval using linear moments through degree three. The half-density threshold for this model is N = 17. At N = 26 the exact dual has 1,023 active terms and gives U(26) ≤ 123372457/10000000. Restricting a feasible solution to disjoint adjacent blocks shows U(a+b) ≤ U(a)+U(b). Fekete’s lemma then gives lim U(N)/N = inf U(N)/N ≤ 123372457/260000000 = 0.47450945. This improves the earlier 25-site certificate. The exact limiting value is open. The Gram certificates in the preceding paragraph apply to the separate positive-semidefinite relaxation. [26-site rational multipliers](https://github.com/0thernes/erdos-142-atlas/blob/39fd344b51468dd65bc01c49678bd1f98afc7a9c/grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json) · [Model and threshold proof, Theorem 5.13](https://github.com/0thernes/erdos-142-atlas/blob/77b42ff/papers/suite/E142-P1-Main-White-Paper.md)'
+- type: Section
+  level: 2
+  heading: 5. Packing, complements and the moving-k boundary
+  blocks:
+  - type: Paragraph
+    text: '**Disjoint-color variant (derived).** Let R = r_k(N). Given any maximum red set A, one can place a disjoint blue k-AP-free set of size at least R−2r_k(R). More generally for each fixed number m of colors, m disjoint classes can jointly occupy (m−o(1))R points for fixed k as N tends to infinity. Average the forward shifts h from 1 through R of the first color. Previously placed colors each occupy at most r_k(R) points in any interval of length R. Averaging therefore bounds collisions, while truncating the shift at N discards at most r_k(R) further points. Removing the overlaps gives color i of size at least R−i r_k(R). Szemerédi''s theorem and R tending to infinity give the ratio claim. These statements allow mixed-color progressions. Imposing forbidden cross-midpoints defines another problem, and the balanced optima already disagree at N = 6, with values 3 and 2 respectively. A numerical duplicate would conceal that quantifier change. [Disjoint packing theorem and witnesses](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/seats/astra-disjoint-packing.md)'
+  - type: Paragraph
+    text: '**Complement of an extremizer (computer-assisted).** At N = 7 the two maximum sets {1,2,4,5} and {1,2,6,7} have complements containing respectively zero and one arithmetic triple. The number of triples in the complement of an AP-free set A is the total number of ambient triples minus the sum of triple-degrees of points of A plus the sum of pair codegrees inside A. Inclusion–exclusion terminates here because no triple lies in A. At N = 39 the complementary count ranges from 102 to 118 over 307 maximizers. At N = 40 it ranges from 110 to 113 over 20. These are finite exact examples of nonuniqueness. Their spread as N increases has no established asymptotic here. [Independent complement census](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/lab/astra_complement/README.md)'
+  - type: Paragraph
+    text: '**Endpoint parity (derived).** For k ≤ N ≤ 2k−2 one deletion destroys every k-term progression and r_k(N) = N−1. Differences ≥ 2 would have span at least 2k−2, exceeding N−1. The unit-step intervals have nonempty common intersection. At N = 2k−1 this intersection shrinks to {k} and a new progression, the odd positions of difference 2, appears. For odd k the same deletion meets it and r_k(2k−1) = 2k−2. For even k no point meets all progressions. Two deletions, k and 1, suffice, giving 2k−3. The complementary transversal formulation has a prior textbook exercise in Landman–Robertson, Exercise 2.6. The project also checked endpoint instances independently. [Project derivation and references](https://github.com/0thernes/erdos-142-atlas/blob/056b43a/seats/astra-short-intervals.md)'
+- type: Section
+  level: 2
+  heading: 6. What the Lean replay settles
+  blocks:
+  - type: Paragraph
+    text: At the audited atlas revision 7482daf a cold build of the core input and explicit axiom prints checked 40 propositions. Eleven used Classical.choice, one used no axioms and none used sorryAx. A deliberately altered expected answer failed. These facts describe the checked statements. Upstream's answer placeholder can be chosen equal to the extremal function, making asymptotic equivalence reflexive. That formal observation supplies no explicit asymptotic formula in an informative candidate class. The upstream signature also permits degenerate k. A formal solution would need a specified admissible family, a substantive candidate, the appropriate quantifiers and nonvacuous proof of equivalence. [Formula audit](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/seats/astra-formula-audit.md) · [Formalization ledger](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/FORMALIZATION.md)
+  - type: Paragraph
+    text: The independent Mathlib check distinguished the original pinned imports from focused-import copies that preserved mathematical declaration bodies. Nine formula-audit prints and four sparse statements were checked with standard axioms. The Bridge B result is conditional on an explicit density bound. Bridge A has an admitted dyadic summability bridge. The variants draft has seven admissions. The GLM head statement uses sorryAx. One proposal is inside a block comment, so importing the file declares no proposed theorem; extraction exposes three admissions. Duplicate scratch files confer no second proof. An implementation passing ordinary project CI cannot by itself establish the missing hypotheses. [Pinned source tree for replay](https://github.com/0thernes/erdos-142-atlas/tree/7482daf)
+- type: Section
+  level: 2
+  heading: 7. Cross-domain computations with explicit observables
+  blocks:
+  - type: Paragraph
+    text: The donor inventory taken for this investigation counted seventeen public repositories under tsotchke and ten under Tsotchke-Corporation, including three forks across both accounts. Those counts date the source search. The native computations below test sharply defined finite observables. [Donor account](https://github.com/tsotchke) · [Corporate donor account](https://github.com/Tsotchke-Corporation)
+  - type: Paragraph
+    text: '**Moonlab partial trace (computer-assisted).** Give the ten maxima at N = 7 equal mass and label each by whether its complement contains one triple. Native CPU partial trace reproduced direct enumeration for each of 127 proper observation masks, including the empty mask, within 1.11 × 10^−16. Observing membership of sites 3 and 5 completely determines the label: it is one exactly when the observed bits agree. Among the 21 unordered pairs this pair is unique, and no individual site exceeds the majority baseline of 8/10. This identifies a small sufficient observation in one finite ensemble. Its extension to larger intervals is open. [Native C implementation and replay](https://github.com/0thernes/erdos-142-atlas/blob/85f3e1a/lab/astra_moonlab/README.md)'
+  - type: Paragraph
+    text: '**Orbit joins at D = 27 (computer-assisted).** Two families of optimal phases give 56 phases in total. Of their 3,136 ordered sharp joins, 68 are admissible, with 40 in one family and 28 in the other. Every one of the 1,568 ordered cross-family joins creates 3 to 32 forbidden triples. The Eshkol code and independent Python enumeration agree. TensorCore''s native AVX2 multiplication on matrices of dimensions 56 by 756 and 756 by 56 reproduces all entries. For each of the 784 joins in either direction, the exact minimum deletions needed to repair the unmodified seam range over 2 through 8. The multiplicities at costs 2,3,4,5,6,7,8 are respectively 22,84,214,204,177,75,8 in each direction. The totals give 784 in each orientation. The repair model permits only deletion at the sharp interface. Interpolation, insertion, and arbitrary paths between phases are separate questions. [Native replay directory](https://github.com/0thernes/erdos-142-atlas/tree/140b780/lab/astra_donor_replay)'
+  - type: Paragraph
+    text: A separate Eshkol endpoint run checked 35,456 subset cases. The two calculations use different inputs and establish different statements. Eshkol was pinned at 690b8453 and the native binary hash is recorded with its replay. The TensorCore multiplication used source 553823c7c56807f70ef3f628e491ba307df43b7d. Model names and donor provenance are not mathematical evidence by themselves. [Endpoint evidence](https://github.com/0thernes/erdos-142-atlas/blob/33f77fc/docs/research/SCIENTIFIC_REVIEW.md)
+  - type: Paragraph
+    text: The finite spectral experiment concerns sizes 6 through 11. Trends at those sizes do not establish a random-matrix limit or thermodynamic convergence. Computation on a state vector or a density matrix also does not establish a quantum speedup. Reproducible observables here include occupancy, forbidden-triple counts, deletion cost, and conditional label probabilities. Novelty for a particular finite table requires independent prior-art work. [Donor bridge and finite experiments](https://github.com/0thernes/erdos-142-atlas/blob/7282a08/neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md)
+  - type: Paragraph
+    text: '**Spin-1 coupling and the rotation Gram matrix (computer-assisted).** MiniMax Code (MCode), in its COMB-041 study using Tsotchke’s libirrep, measured two spin-1 coupling coefficients and the integrated small-d rotation Gram matrix. We replayed all four Clebsch–Gordan coefficients for the ordered input pairs (++,+−,−+,−−). With the library’s phase convention they equal 1, 0.7071067811865475, 0.7071067811865475 and 1. The equality of the two positive middle coefficients identifies the zero-projection triplet as symmetric under exchange. The opposite-sign combination belongs to the singlet. [MCode’s computation](https://github.com/0thernes/unsolved-problems-mega-atlas/blob/05542d59d430c908842635ee9b5c875177971dd7/research/runs/COMB-041_tsotchke_attacks/comb041_heisenberg_torus.py) · [Recorded coefficients and matrices](https://github.com/0thernes/unsolved-problems-mega-atlas/blob/05542d59d430c908842635ee9b5c875177971dd7/research/runs/COMB-041_tsotchke_attacks/results/comb041.json)'
+  - type: Paragraph
+    text: '**Which Gram matrix was measured? (derived).** MCode’s contraction sums over a shared matrix row before integrating. At each angle the real rotation matrix is orthogonal, so this row sum gives the identity. The integral of sin β over 0 ≤ β ≤ π is 2. Thus the contracted Gram matrix is 2I in exact arithmetic. Its diagonal on MCode’s 4,000-node grid replayed as 1.999999897140 for each j = 1, 2, 3. Fixing the two magnetic indices to zero and integrating the square of that single entry instead gave 0.666666563807, 0.399999897140 and 0.285714182854, respectively, within 0.0000002 of 2/(2j+1). The apparent factors 3, 5, 7 arise from summing the row index. This corrects the report’s interpretation of a special library normalization. These tests concern spin representations. The finite-group independence number in the following paragraph has its own combinatorial certificate.'
+  - type: Paragraph
+    text: '**Finite Heisenberg quotient (computer-assisted).** A separate MCode track found a 32-of-64 maximum for progressions of four distinct terms in the finite Heisenberg quotient H_4 under its group-line definition. Its table reports 1,664 representatives after identifying words under cyclic rotation. Independent enumeration of its stated group law (x,y,z)(u,v,w) = (x+u,y+v,z+w+xv) modulo 4 gives 3,584 directed four-distinct-term tuples, 1,792 classes up to reversal and 832 distinct four-point supports. A left starting point a and repeated right increment g give (a,ag,ag²,ag³). At modulus 5 the same counts are 15,500, 7,750 and 3,875. The two order-4 cyclic directions have a single four-point support. The source reports an optimal integer-programming outcome at size 32. An independent checker validates the published 32-point witness against all 832 distinct supports. An independent exhaustive upper certificate partitions the 832 supports by the parity of the y-coordinate. Exactly 96
+      lie in each half and 640 meet both halves in two points each. A 33-point set must have at least 17 points in one half. Translation exchanges the halves. Exhaustive enumeration of the even half gives 212,992 legal subsets of size 17, 8,192 of size 18 and none larger. The checker tests the allowable opposite-parity points under the crossing supports and within-half constraints; no subset completes a 33-point set. Thus the exact maximum 32 has an independent upper check and an explicitly validated lower witness. [Original witness and solver result](https://github.com/0thernes/unsolved-problems-mega-atlas/blob/bbf1178034658a79de2584756a5be4cbd0bf75c9/research/runs/COMB-041_tsotchke_attacks/results/comb041.json) The original order-5 solver search timed out. The independent bracket below supersedes that attempt. Edition source includes an independent three-modulus support enumerator and the 32-point witness. [Independent exhaustive upper checker](https://github.com/0thernes/erdos-142-atlas/tree/417d84fd92f43c9b6f5c661caa3040b8720cd2e4/lab/astra_heisenberg)
+      In cyclic Z_4 the corresponding maximum is 3/4. At m = 3 every group element has order dividing three, so there are no four-distinct-term lines. These groups differ in size and structure. Neither the comparison nor the absence of lines at m = 3 isolates a cause for the density difference or supplies an interval bound. [MCode record and provenance](https://github.com/0thernes/erdos-142-atlas/blob/140b780/ATLAS.md)'
+  - type: Paragraph
+    text: '**Same-size control and odd moduli (derived).** Replacing H_4 by the additive group (Z/4)^3 keeps 64 points and three residue coordinates. Christian Elsholtz and Péter Pál Pach had already proved its four-distinct-term progression-free maximum is 36. At modulus 4 the matched comparison gives 36/64 versus 32/64, a density difference of 1/16. A second order-64 control gives the strict ordering 28 in (Z/8)^2, 32 in H_4 and 36 in (Z/4)^3, with an independent C++ exhaustion of all 1,632 supports excluding size 29 in (Z/8)^2. [Order-64 control and witness provenance](https://github.com/0thernes/erdos-142-atlas/blob/cdf883561648f76644a5ea49fa417eb3b3da2909/grok-dossier/TSOTCHKE_MAP.md) To bound the additive case, partition by the eight parity classes. In an eight-element parity fiber, more than four selected points contain a pair in each prescribed nonzero direction of its elementary two-group. If two different parity fibers both exceed four, their parity difference h specifies such
+      a pair in each. Writing a and b for the pair starts, the four points a,b,a+2h,b+2h make a progression with increment b−a. Thus at most one class can exceed four and the total is at most 8+7×4 = 36. For an explicit attaining set write a point as a+2b with a,b three-bit vectors and encode x as the low bit, y as the middle bit, z as the high bit. Keep every point for a = 0 and require the binary inner product of b with f[a] to vanish otherwise. With f[1..7] = (1,3,6,7,4,5,2) this selects 36 sites and contains none of the 448 distinct four-point supports, as independently checked in the edition source. The atlas records its own construction. [Elsholtz–Pach, Caps and progression-free sets](https://link.springer.com/article/10.1007/s10623-020-00769-0)'
+  - type: Paragraph
+    text: For every odd m the finite Heisenberg power-line hypergraph is isomorphic to the ordinary progression hypergraph on (Z/m)^3. Transform (x,y,z) to (x,y,z−xy/2), where 2 is invertible modulo m. In a right power progression (a,ag,ag²,ag³) with start (x,y,z) and step (u,v,w), the first two increments remain u,v and the transformed third increment is w+(xv−yu−uv)/2. The quadratic terms in the progression index cancel. At each start this gives a bijection on step choices by solving for w. The transform is itself bijective and preserves distinctness. Thus these two models have equal extremal values at every odd m, even when that value has not been computed. The observed even-modulus gap cannot be extrapolated to odd moduli. A Lean 4.33.1 kernel check with Mathlib at 0df444a3 proves the coordinate identities over every commutative ring with 2h = 1, including every natural iterate of right multiplication, invertibility of the coordinate map and the bijection on possible vertical slopes.
+      The seven printed declarations use only propext and Quot.sound across them. The finite H_4 upper exhaustion is a separate C++ result. [Lean source and axiom outputs](https://github.com/0thernes/erdos-142-atlas/blob/417d84fd92f43c9b6f5c661caa3040b8720cd2e4/lab/astra_heisenberg/odd-axioms.txt)
+  - type: Paragraph
+    text: '**The order-five quotient (computer-assisted).** For four distinct points in H_5 the maximum lies between 42 and 44 inclusive. The projective result supplying 44 and an affine construction of 42 dates to 2010. A separate elementary incidence calculation gives the weaker upper bound 49. An explicit 42-point construction avoids all 15,500 directed words. In the additive coordinates, a four-point subset of a five-point affine line is a four-term progression, so any admissible plane section has at most three points on every line. Exact planar enumeration gives a maximum of 11. Suppose a 50-point set existed in affine three-space. Each of the 155 planes contains a number X between 6 and 11: four parallel companions hold at most 44 points, giving the lower endpoint. Each point is on 31 planes and every pair is on 6. Thus the sum of X is 1,550 and the sum of X(X−1) is 14,700. Summing (X−6)(X−11) gives 130, although every summand is nonpositive. This rules out 50 and every larger size
+      by taking subsets. This proves the independent upper bound 49. Its proof uses only the planar maximum, affine incidences and arithmetic. [Pinned bracket, checker and receipts](https://github.com/0thernes/erdos-142-atlas/blob/690a786f82b1c47b071b6c8a28407dccc331508d/lab/astra_heisenberg/five.md)'
+  - type: Paragraph
+    text: '**Prior projective result and the three remaining affine sizes.** An affine chart in PG(3,5) is the complement of a projective plane. Embedding an affine set preserves the condition of having at most three points on each line. Conversely a projective cap of size k meeting some plane in t points yields a valid affine set of size k−t. Edel and Landjev''s Theorem 7 determines the projective maximum as 44. Their two nonisomorphic 44-point examples have minimum plane intersection 2, so removing such a plane constructs 42 affine points. Through the odd-modulus coordinate map this gives 42 ≤ M(H_5) ≤ 44. The projective paper explicitly leaves classification of its 44-point sets unresolved. Its Theorem 8 says every cap of size at least 41 has an 11-point plane; it does not assert that every plane meets every such cap. A later article cites the 2010 paper for a projective maximum of 43. The cited Theorem 7 and both of its printed matrices contradict that number. [Edel–Landjev, §4.1, Theorems
+      7–8 and matrices](https://www.yvesedel.de/Papers/multCap.pdf) · [Published article](https://doi.org/10.1007/s10623-010-9398-4) · [Later attribution under review](https://www.lebesgue.fr/sites/default/files/proceedings_WCC/WCC_2019_paper_53.pdf)'
+  - type: Paragraph
+    text: 'An independent coordinate enumeration checked all 806 projective lines and 156 planes for each printed matrix. The first example has eight planes meeting it in exactly two points. The second has six. Each of the resulting fourteen 42-point affine sections is inclusion-maximal in its chart: adding any single available point creates four collinear points. Maximality of those particular sets leaves affine sizes 43 and 44 undecided. An affine 44-set would correspond to a projective 44-cap missing a plane. An affine 43-set would give a projective 43-cap with an empty plane, irrespective of whether it extends projectively. The source checker replays both matrices and tests every possible one-point addition. The separate atlas 42-point construction has a different extension property. In its projective completion all 114 outside points lie on a line through three of its selected points. Thus it admits no new projective point, whereas either deleted point can be restored to each published
+      section. Projective transformations preserve this distinction, and affine coordinate transformations extend to the projective completion. The atlas example is consequently inequivalent to every one of those fourteen sections under either class of transformations. This establishes a distinction between explicit constructions. Their cardinality and the 42-to-44 bracket already follow from the earlier projective work.'
+- type: Section
+  level: 2
+  heading: 8. Error register and unresolved boundaries
+  blocks:
+  - type: Table
+    columns:
+    - Topic
+    - Disposition in this edition
+    rows:
+    - - Periodic attainment
+      - Derived by finite path and cycle decomposition. The earlier appeal to continuity of upper density in the product topology fails.
+    - - Every subshift contains a periodic point
+      - Refuted. A coding of an irrational rotation gives an aperiodic Sturmian subshift. Finite memory is essential to the proof used here.
+    - - Uniform finite-N density bound
+      - Corrected to include boundary terms. The singleton interval falsifies the earlier universal form.
+    - - Cyclic capacity coverage
+      - Unresolved solver entries remain unresolved. Period-p integer lifts and nonzero modular differences have different conventions.
+    - - Weak and strong numerical hierarchies
+      - The first linear lift, first augmented PSD model and Boolean degree-four moment model have different feasible regions.
+    - - Rotation Gram normalization
+      - COMB-041 measured a row-contracted Gram matrix. A fixed-entry control explains the different factor. The spin-1 zero-projection triplet has equal signs.
+    - - Prior art
+      - Historical overlap with Raff–Zeilberger and Landman–Robertson is explicit. Separate code paths support reproducibility.
+    - - Earlier cutoff-39 brackets
+      - Retained as historical partial information. The exact 3/13 certificate supersedes them.
+    - - Published versus formalized
+      - A declaration, a conditional proof and a closed nonvacuous theorem have different evidential force.
+    - - Original asymptotic and priority
+      - An equivalent for r_k(N), a proven winner among proposed formulas and world-first attribution remain open here.
+  - type: Paragraph
+    text: Density itself provides a simple discontinuity counterexample. Take the multiples of D+1 for k ≥ 3 and erase longer and longer central intervals. Each such set has density 1/(D+1) and obeys the cutoff, yet the sets converge locally to the empty set of density zero. No general continuity argument proves periodic attainment. In the opposite direction, for a sequence of fixed cutoffs tending to infinity, compactness can produce a full-progression-free limiting configuration while losing density information if the limiting operation is unspecified.
+  - type: Paragraph
+    text: The first cutoff with an undetermined exact value is D = 52. The period-52 witness fails there. A separate period-65 construction with 14 occupied residues passes all 4,160 cyclic start/step checks through difference 64. At D = 52 the positive-prefix certificate establishes 48 f_{3,52}(n) ≤ 11n+317 at every n. The published run checked 16,132,384 edge inequalities. Dividing by 48n and taking the limit gives β_3(52) ≤ 11/48, a strict drop of at least 1/624 from the preceding plateau. Monotonicity and the periodic witness give 14/65 ≤ β_3(D) ≤ 11/48 for every 52 ≤ D ≤ 64. The bracket width is 43/3120. The 9/40 and 2/9 upper probes reached their resource limit. [Cutoff-52 receipt](https://github.com/0thernes/erdos-142-atlas/blob/c2e9592e67892fa4df2477fd02012fc5e1b8799f/neon4-dossier/tsotchke-bridge/results/beta3_D52_strict_drop.txt) [Period-65 lower construction](https://github.com/0thernes/erdos-142-atlas/tree/260d6de41805aa3a92e0a3ea7175a6c50c08fc72/lab/astra_prefix_crosscheck)
+      A matching bound above zero with a specified rate of local-density decay remains a general research question. Substituting D proportional to N in a finite-state algorithm also grows its state space; finite decidability alone gives no usable uniform asymptotic. Independently, interval exact data include r_3(211) = 43 and r_3(212) in {43,44}, as well as r_4(142) = 58, r_5(115) = 67 and r_6(147) = 95, as recorded by the atlas. These individual values describe finite intervals. [Exact-data and literature register](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/SOURCES.md)
+  - type: Paragraph
+    text: 'Coefficient sequences offer another failure test. For the number of three-term-progression-free subsets at each cardinality, the near-top counts at N = 74 already violate log-concavity: 278 squared is 77,284, smaller than 79,166 times 1. Earlier examples are visible at N = 58,59,63,64,65 in OEIS A334187. A search through a finite range cannot certify the entire sequence or the first occurrence without checking every preceding row. The referenced third-party table retains its attribution and terms. [OEIS A334187](https://oeis.org/A334187)'
+  - type: Paragraph
+    text: Further unresolved issues include quantitative convergence of local densities in D, finer behavior of higher-k cutoffs, classification of competing optimal cycles and potential long interpolations between them, the exact limiting degree-four relaxation density, asymptotic complement variability, and priority for particular new finite computations. Ranking routes by their ability to falsify a model does not convert a heuristic into a theorem. A global proposal must survive comparison with both sides of the best known bounds and supply an asymptotic ratio tending to one over the promised parameter domain.
+- type: Section
+  level: 2
+  heading: 9. Reading the evidence and reproducing the claims
+  blocks:
+  - type: Paragraph
+    text: Use the linked D = 39 receipt for the C++ build, replay command, source hash and exact transcript. The checker establishes all inequalities on its generated states. Its soundness also uses the cropped-history dominance argument stated with the checker. Test the period-52 residue list independently by looping through d = 1,...,52 and all starts modulo 52. For the degree-four result use the exact integer checker in the order-two directory and its threshold mode. For disjoint packing and the complement census use their provided finite scripts, and for native donor results compare all rows against independent enumeration. Tests and proofs cover the declared inputs and models. [D = 39 receipt](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/lab/astra_prefix_crosscheck/cutoff39.md) · [Moment checker](https://github.com/0thernes/erdos-142-atlas/blob/104dee45/lab/astra_lasserre2/check.py)
+  - type: Paragraph
+    text: Throughout the edition, “derived” denotes a mathematical deduction with a displayed argument, “computer-assisted” a result dependent on a finite computation or certificate, “proof-checked” a specified mechanically verified proposition, and “reported” a statement attributed to its source. The remaining atlas labels are verified, paper-only, conjecture, speculation and unverified. The issue register retains refutations. Verification of a mathematical statement and a claim of historical priority are separate obligations.
+  - type: Paragraph
+    text: Two byte-exact first-edition snapshots are preserved, including the concurrent MCode update with its entire COMB-041 appendix. The first edition, containing the original MCode program, detailed family lists, witnesses, tables, source references and earlier claim language, is preserved byte for byte in the edition archive. Edition 2.1 follows the repository’s v0.4.0 Apache-2.0 license for project-authored work. Quoted sequence data are attributed to The On-Line Encyclopedia of Integer Sequences and retain the Creative Commons Attribution-ShareAlike 4.0 terms recorded in the repository notice. The older editions retain their original declarations. [Repository notice](https://github.com/0thernes/erdos-142-atlas/blob/39fd344/NOTICE) · [OEIS terms](https://oeis.org/wiki/The_OEIS_End-User_License_Agreement) The package index lists the editable source, data views, PDF, source code, validation instructions and manifests.

@@ -1,9 +1,8 @@
-"""Build the Erdos #142 white-paper pack in the I:/White Papers multi-format standard.
+"""Build the Erdos #142 white-paper pack from the repository's editable local-density manuscript.
 
 One source of truth: the Markdown white paper.  This parser turns it into a document
 model, then emits the standard formats (md, html, json, yaml, xml, csv, xlsx, txt) plus a
-LaTeX-rendered PDF via Tectonic, a ZIP, the two SHA-256 manifests, an index, a changelog,
-a hardening log and a link-status table.
+LaTeX-rendered PDF via Tectonic, the TeX input and an XML schema. Run finalize_erdos142.py to create the ZIP and integrity manifests.
 
 Usage:
     WP_OUT="/path/to/out" WP_SRC_MD="/path/to/paper.md" python gen_erdos142.py
@@ -34,7 +33,7 @@ LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 
 BASE = "ERDOS_142_WHITE_PAPER"
 HERE = Path(__file__).resolve().parent
-OUT = Path(os.environ.get("WP_OUT", str(HERE.parent)))
+OUT = Path(os.environ.get("WP_OUT", str(HERE.parent))).resolve()
 SRC_MD = Path(os.environ.get("WP_SRC_MD", str(HERE / "ERDOS_142_LOCAL_DENSITY.md")))
 
 
@@ -245,7 +244,7 @@ def render_txt(doc: dict) -> str:
 
 def render_csv(doc: dict) -> None:
     with (OUT / (BASE + ".csv")).open("w", encoding="utf-8", newline="") as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         w.writerow(["section", "kind", "columns", "row"])
         stack = [(doc["title"], doc["blocks"])]
         while stack:
@@ -407,7 +406,7 @@ def render_pdf(doc: dict, meta: dict, tex_path: Path) -> tuple[bool, str]:
 
     emit(doc["blocks"])
     L.append("\\end{document}")
-    tex_path.write_text(chr(10).join(L), encoding="utf-8")
+    tex_path.write_text(chr(10).join(L), encoding="utf-8", newline="\n")
     tectonic = os.environ.get("TECTONIC_BIN") or shutil.which("tectonic") or str(Path.home() / ".local" / "bin" / "tectonic.exe")
     if not Path(tectonic).exists():
         return False, "tectonic not found"
@@ -520,10 +519,10 @@ def main() -> None:
         "orcid": "0009-0006-8168-9648",
         "ai_assistance": "Edition one: MiniMax Code (MCode). Edition two: credited atlas contributors and Astra review.",
         "problem": "Erdos Problem #142 - asymptotic formula for r_k(N) (OPEN, 10000 USD prize)",
-        "status": "Open. Edition 2.0 documents local exact results, finite certificates and research boundaries.",
+        "status": "Open. Edition 2.1 documents local exact results, finite certificates and research boundaries.",
         "repository": "https://github.com/0thernes/erdos-142-atlas",
         "date": "2026-11-30",
-        "licence": "CC-BY-4.0 (document); Apache-2.0 (code)",
+        "licence": "Apache-2.0 (project-authored work). Quoted OEIS sequence data: CC BY-SA 4.0.",
     }
     (OUT / (BASE + ".md")).write_text(md, encoding="utf-8", newline="")
     (OUT / (BASE + ".html")).write_text(render_html(doc, meta), encoding="utf-8", newline="")
@@ -540,6 +539,8 @@ def main() -> None:
         raise RuntimeError(msg)
     print("PDF: ok")
     for p in sorted(OUT.glob(BASE + ".*")):
+        if p.suffix == ".zip":
+            continue
         print("  %-46s %9d B  %s" % (p.name, p.stat().st_size, sha256(p)[:16]))
 
 

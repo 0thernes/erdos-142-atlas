@@ -44,3 +44,9 @@ https://www.erdosproblems.com/142	verified	HTTP 200
 https://www.lebesgue.fr/sites/default/files/proceedings_WCC/WCC_2019_paper_53.pdf	verified	HTTP 200
 https://www.yvesedel.de/Papers/multCap.pdf	verified	HTTP 200
 https://github.com/0thernes/erdos-142-atlas/blob/cdf883561648f76644a5ea49fa417eb3b3da2909/grok-dossier/TSOTCHKE_MAP.md	verified	Pinned raw GitHub file returned HTTP 200 and includes the 1632-support, 28-point row.
+https://github.com/0thernes/erdos-142-atlas/blob/39fd344b51468dd65bc01c49678bd1f98afc7a9c/grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json	verified	File exists in the cited Git revision (git cat-file -e).
+https://github.com/0thernes/erdos-142-atlas/blob/77b42ff/papers/suite/E142-P1-Main-White-Paper.md	verified	File exists in the cited Git revision (git cat-file -e).
+https://github.com/0thernes/erdos-142-atlas/blob/39fd344/NOTICE	verified	File exists in the cited Git revision (git cat-file -e).
+https://oeis.org/wiki/The_OEIS_End-User_License_Agreement	verified	Official OEIS agreement records Attribution-ShareAlike 4.0.
+https://github.com/0thernes/unsolved-problems-mega-atlas/blob/05542d59d430c908842635ee9b5c875177971dd7/research/runs/COMB-041_tsotchke_attacks/comb041_heisenberg_torus.py	verified	Read pinned raw bytes from upstream during the COMB-041 replay.
+https://github.com/0thernes/unsolved-problems-mega-atlas/blob/05542d59d430c908842635ee9b5c875177971dd7/research/runs/COMB-041_tsotchke_attacks/results/comb041.json	verified	Read pinned raw bytes from upstream during the COMB-041 replay.

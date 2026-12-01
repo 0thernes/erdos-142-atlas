@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="whitepaper">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="title" type="xs:string"/>
+        <xs:element name="author" type="xs:string"/>
+        <xs:element name="orcid" type="xs:string"/>
+        <xs:element name="ai_assistance" type="xs:string"/>
+        <xs:element name="problem" type="xs:string"/>
+        <xs:element name="status" type="xs:string"/>
+        <xs:element name="repository" type="xs:string"/>
+        <xs:element name="date" type="xs:string"/>
+        <xs:element name="licence" type="xs:string"/>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="section">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="heading" type="xs:string"/>
+                <xs:choice minOccurs="0" maxOccurs="unbounded">
+                  <xs:element name="paragraph" type="xs:string"/>
+                  <xs:element name="quote" type="xs:string"/>
+                  <xs:element name="code" type="xs:string"/>
+                  <xs:element name="list">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="item" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="table">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="column" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                        <xs:element name="row" minOccurs="0" maxOccurs="unbounded">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="cell" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:choice>
+              </xs:sequence>
+              <xs:attribute name="level" type="xs:string" use="optional"/>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="paragraph" type="xs:string"/>
+          <xs:element name="quote" type="xs:string"/>
+          <xs:element name="code" type="xs:string"/>
+          <xs:element name="list">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="item" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="table">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="column" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="row" minOccurs="0" maxOccurs="unbounded">
+                  <xs:complexType>
+                    <xs:sequence>
+                      <xs:element name="cell" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

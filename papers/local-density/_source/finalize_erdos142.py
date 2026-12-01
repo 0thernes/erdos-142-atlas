@@ -1,4 +1,4 @@
-"""Bundle the current edition. Validation runs separately."""
+"""Bundle the checked-in paper formats and the four publication notes."""
 from pathlib import Path
 import hashlib
 import os
@@ -7,22 +7,25 @@ import zipfile
 BASE = "ERDOS_142_WHITE_PAPER"
 OUT = Path(os.getenv("WP_OUT", Path(__file__).resolve().parent.parent))
 FORMATS = "md html pdf tex json yaml xml xsd csv xlsx txt".split()
+FORMAT_FILES = [f"{BASE}.{ext}" for ext in FORMATS]
+PUBLIC_NOTES = ["CHANGELOG.md", "HARDENING_LOG.md", "INDEX.md", "LINK_STATUS.tsv"]
+RELEASE_FILES = sorted(FORMAT_FILES + PUBLIC_NOTES + [BASE + ".zip", "MANIFEST.sha256"])
 
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
 
-def write_lines(name, lines):
-    (OUT / name).write_text("\n".join(lines)+"\n", encoding="utf-8", newline="\n")
+def manifest(names):
+    return "".join(
+        f"{hashlib.sha256((OUT / name).read_bytes()).hexdigest()}  {name}\n"
+        for name in names
+    )
+
 
 def main():
-    paths = [BASE+"."+ext for ext in FORMATS]
-    write_lines("MANIFEST.sha256", [digest((OUT/p).read_bytes())+"  "+p for p in paths])
-    with zipfile.ZipFile(OUT/(BASE+".zip"),"w",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-        for p in paths+["MANIFEST.sha256"]:
-            z.write(OUT/p,p)
-    files = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*") if p.is_file()
-                   and p.name != "RELEASE_MANIFEST.sha256" and "__pycache__" not in p.parts and "Atlas editions" not in p.parts)
-    write_lines("RELEASE_MANIFEST.sha256", [digest((OUT/p).read_bytes())+"  "+p for p in files])
+    (OUT / "MANIFEST.sha256").write_text(manifest(FORMAT_FILES), encoding="utf-8", newline="\n")
+    with zipfile.ZipFile(OUT / (BASE + ".zip"), "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for name in FORMAT_FILES + ["MANIFEST.sha256"]:
+            z.write(OUT / name, name)
+    (OUT / "RELEASE_MANIFEST.sha256").write_text(manifest(RELEASE_FILES), encoding="utf-8", newline="\n")
+
 
 if __name__ == "__main__":
     main()
