@@ -14,7 +14,7 @@ The modulus-five Heisenberg example leads to a problem about affine lines. A 201
 
 The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The [two-step formulas](seats/astra-pair-formulas.md) cover every prime progression length. The [555tery replay](seats/astra-constant-replay.md) sharpens the recorded three-term construction coefficient to `2√ln(250/73)`. EHPS values below identify their historical construction.
 
-1. **The frontier moved from 1/9 to 1/6.** Raghavan (arXiv 2603.27045v3, Theorem 1.4): `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. The 1/9 of Bloom–Sisask 2023 is superseded. A Zenodo manuscript by Berke Can Kıral (2026-11-29, AI-generated, unverified) claims to remove the remaining `log log` loss; if true it sharpens the constant/lower-order term, not the exponent 1/6.
+1. **The frontier moved from 1/9 to 1/6.** Raghavan (arXiv 2603.27045v3, Theorem 1.4): `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. The 1/9 of Bloom–Sisask 2023 (an arXiv note, arXiv 2309.02353, with no journal record found; GR187) is superseded. A Zenodo manuscript by Berke Can Kıral (2026-11-29, AI-generated, unverified) claims to remove the remaining `log log` loss; if true it sharpens the constant/lower-order term, not the exponent 1/6.
 2. **The defect exponent is the right coordinate.** Write `G_k(N) = log(N/r_k(N))`. The four different targets — exponent limit, leading constant, bounded multiplicative estimate, relative asymptotic — are now separated. For k=3 the unconditional window is `1/6 ≤ liminf log G_3/log log N ≤ limsup ≤ 1/2`.
 3. **The third scale.** The problem has three scale parameters: `N` (ambient), `D` (forbidden-difference cutoff), `k` (progression length). The density increment is the N-flow; Raff–Zeilberger's bounded-difference model is the D-flow; the Rankin/Behrend/EHPS constructions are the k-flow. Their interaction motivates experiments. The question fixes k, and the ordinary density limits in k and N disagree. [Quantifiers and diagonal examples](seats/astra-diagonal-limits.md) The bounded-difference scale comparison (prior work, `SCALE_COMPARISON.md`) is a partial commutation theorem: `δ(L_D)/β_k(D) → 1` outside a set of cutoffs of logarithmic density zero.
 4. **The local-maximum game.** A new finite obstruction: committing to a locally maximum half can permanently exclude the global optimum; 9 of 50 exhaustive cases rule out every optimal left half. The ternary Cantor set explains one case and shows why the classical construction is asymptotically too sparse.
@@ -76,7 +76,7 @@ The differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exp
 ### 1.2 The unconditional window (k=3)
 
 - **Lower bound on the deficit (upper bound on r):** Raghavan, Theorem 1.4: `G_3(N) ≥ c (log N/log log N)^{1/6}`. Hence `log G_3/log log N ≥ 1/6 − o(1)`. The abstract gives the weaker factor $(\log N)^{1/6}/\log\log N$. [Theorem 1.4 and abstract, version 3](https://arxiv.org/html/2603.27045v3)
-- **Upper bound on the deficit (lower bound on r):** EHPS/Behrend: `G_3(N) ≤ C (log N)^{1/2}`. Hence `log G_3/log log N ≤ 1/2 + o(1)`.
+- **Upper bound on the deficit (lower bound on r):** Behrend-type constructions (Behrend 1946; EHPS 2024; 555tery 2026; Elsholtz–Roth 2026, reported): `G_3(N) ≤ C (log N)^{1/2}`. Hence `log G_3/log log N ≤ 1/2 + o(1)`. The best reported coefficient is `C < 2.17035` in natural logs (arXiv:2611.40206v1, unrefereed; BOUND_ZOO ERB01).
 - **Therefore:** `1/6 ≤ liminf log G_3/log log N ≤ limsup log G_3/log log N ≤ 1/2`.
 - The interval is genuine: even the exponent limit is open. The 1/9 figure was the exponent in `exp(−c(log N)^{1/9})`; Raghavan's `(log N/log log N)^{1/6}` has exponent 1/6 (the log log factor is lower order). The prior dossier's 1/9 is a dated snapshot.
 
@@ -283,7 +283,7 @@ Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOU
 | 2011 | `O(N(log log N)^5/log N)` | Sanders |
 | 2020 | `O(N/(log N)^{1+c})` | Bloom–Sisask almost periodicity |
 | 2023 | `N exp(−c(log N)^{1/12})` | Kelley–Meka sifting |
-| 2023 | `N exp(−c(log N)^{1/9})` | Bloom–Sisask modification |
+| 2023 | `N exp(−c(log N)^{1/9})` | Bloom–Sisask modification (arXiv note; no journal record found, GR187) |
 | 2026 | `N exp(−c(log N/log log N)^{1/6})` | Raghavan |
 | 2026 | `N exp(−c(log N)^{1/6})` (claimed) | Kıral (AI-generated, unverified) |
 
@@ -307,7 +307,7 @@ Every claimed "solution" must state which target it reaches. A proof of `T-expon
 ### 5.1 O-C1
 
 For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with `c_k>0`.
-- k=3: exponent 1/2; `c_3 ≤ 2√(ln 2)·√(log₂(24/7)) ≈ 2.220` (the EHPS constant in natural logs).
+- k=3: exponent 1/2; `c_3 ≤ 2√(ln 2)·√(log₂(24/7)) ≈ 2.220` (the EHPS constant in natural logs), improved to `2√ln(250/73) ≈ 2.219010` (555tery, kernel-checked) and to `C√ln 2 < 2.17035` (Elsholtz–Roth 2026, reported). *Updated 2026-12-01.*
 - k=4: exponent 1/2; k=5..8: 1/3; k=9..16: 1/4; a devil's staircase.
 - The exponent is the binary information content of k; the constant is a sphere-packing constant.
 - This is **our synthesis**, not a published theorem. The k=3 case is the folklore "common belief is 1/2" (Kalai 2024); the general staircase extrapolates the Rankin/O'Bryant/Hunter constructions.
@@ -319,10 +319,12 @@ For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with
 | Behrend 1946 | 2√2 ≈ 2.828 | 2.354 |
 | Elkin 2008 | 2√2 (improves log factor) | 2.354 |
 | EHPS 2024 | 2√(log₂(24/7)) ≈ 2.667 | 2.220039… |
-| 555tery 2026 | 2√(log₂(250/73)) | 2.219010… |
+| 555tery 2026 | 2√(log₂(250/73)) ≈ 2.665 | 2.219010… |
+| Elsholtz–Roth 2026, dimension 2 (reported) | < 2.65675 | < 2.21189 |
+| Elsholtz–Roth 2026, tower limit (reported) | 2√(log₂ r_∞^{−2}) < 2.60685 | < 2.17035 |
 | Lower bound on c_3 | — | ≥ ? |
 
-The constant is not known to be optimal. The EHPS torus building block has area approaching 7/24; the finite search is not the asymptotic. The "constant problem" is a separate, tractable research lane.
+The constant is not known to be optimal. The EHPS torus building block has area approaching 7/24; the finite search is not the asymptotic. The "constant problem" is a separate, tractable research lane. *Update 2026-12-01:* Elsholtz and Roth (arXiv:2611.40206v1, submitted 30 November 2026, unrefereed, not replayed here) build a tower of reducible sets with $(\operatorname{vol}T_d)^{1/d}\to r_\infty\in[0.55499308,0.55499309]$. This gives the base-2 constant $C=2\sqrt{\log_2 r_\infty^{-2}}<2.60685$ and the natural-log constant $C\sqrt{\ln 2}<2.17035$. Their two-dimensional set of area about $0.294313>7/24$ already gives $C\sqrt{\ln2}<2.21189$, below 555tery's $2.219010$. The Elsholtz–Roth values are labelled `reported`; 2.219010 remains the best kernel-checked coefficient.
 
 ### 5.3 The staircase tests
 
@@ -490,7 +492,7 @@ The teorth database records #3 as `open (Lean)` with the note: "Linked as the fo
 | 19 | Unreasonable | 1/6 vs 1/2; method lock-in; 198 pages vs 1.1M lines; the cost of scale change. |
 | 20 | Meta | Three fixed points; corecursive dedupe; the finite-range lattice as a dedupe case study. |
 
-The full 80-lens index is in `ZONES.csv`; the 60 portals in `PORTALS.csv`; the 100+ findings in `FINDINGS.tsv`.
+The full 80-lens index is in `ZONES.csv`; the 88 portals in `PORTALS.csv`; the findings in `FINDINGS.tsv` (the generator `scripts/gen_tables.py` prints the live row counts).
 
 ---
 
@@ -537,12 +539,12 @@ The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings o
 | P9 | Raghavan/Kıral audit | statement fidelity; constant extraction; formalisation | verified frontier | M | H |
 | P10 | Formal fix | patch `3≤k`, nonzero, formula class; submit | accepted fix | L | H |
 | P11 | O-C1 staircase | constants k=3..16; data collapse | support/refute | M | H |
-| P12 | Constant search | optimize EHPS/digit systems | c<2.220 | M | M |
+| P12 | Constant search | optimize EHPS/digit systems | c<2.17035 (c<2.220 met by 555tery and Elsholtz–Roth) | M | M |
 | P13 | Belief market | 2009 poll replication; seats; Brier | calibration | L | M |
-| P14 | Dedupe | finite-range lattice + 100 findings | stable graph | M | H |
+| P14 | Dedupe | finite-range lattice + the findings register (live count printed by `scripts/gen_tables.py`) | stable graph | M | H |
 | P15 | Source spine | 100 sources; dates; tiers | living survey | L | H |
 
-**Signposts.** A new upper bound with exponent >1/6; a construction with constant <2.220; a proof of slow variation; a persistent dip in β; an all-N entropy ratio; a no-limit theorem; a formal fix accepted; a verified Kıral claim; a new k=3 lower bound.
+**Signposts.** A new upper bound with exponent >1/6; a construction with constant <2.220 (met: 555tery 2.219010, kernel-checked; Elsholtz–Roth <2.17035, reported); a construction with natural-log constant below 2.17035; a proof of slow variation; a persistent dip in β; an all-N entropy ratio; a no-limit theorem; a formal fix accepted; a verified Kıral claim; a new k=3 lower bound.
 
 ---
 
@@ -576,11 +578,13 @@ The coverage matrix (zones × sources) is the self-portrait. The empty cells are
 
 - erdosproblems.com/142, /3, /140, /139; teorth `data/problems.yaml`; Formal Conjectures `142.lean`; OEIS A003002–A003005.
 - Raghavan, arXiv 2603.27045v3 (May 2026), Theorem 1.4: `exp(−c(log N/log log N)^{1/6})`.
-- Bloom–Sisask, arXiv 2309.02353: 1/9 (superseded for k=3).
+- Bloom–Sisask, arXiv 2309.02353: 1/9 (superseded for k=3; arXiv note, no journal record found, GR187).
 - Kelley–Meka, arXiv 2302.05537: 1/12.
 - Leng–Sah–Sawhney, arXiv 2402.17995: `(log log N)^{c_k}`.
 - Green–Tao 2017: k=4 `N/(log N)^c`.
 - EHPS, arXiv 2406.12290: constant 2√(log₂(24/7)).
+- Elsholtz–Roth, arXiv 2611.40206v1 (submitted 2026-11-30; reported): constant `< 2.60685` (base 2), `< 2.17035` (natural); `(Z/mZ)^n` constant `c = 0.554993`.
+- Tianchi Yang, arXiv 2611.39808v1 (submitted 2026-11-29; reported, outlined application): `a_k(n) = 2^{(1+o(1)) r_k(n)}` along a set of logarithmic density one.
 - Hunter, arXiv 2401.16106; O'Bryant, arXiv 0811.3057.
 - Raff–Zeilberger, arXiv 0907.2831; addendum 2024; `finite_range.py`; `constraint_cores.py`; the 56/177 witness.
 - Morris–Ortega–Rué, arXiv 2607.17746; Pollard–Codex, projectdiderot 4d2b4f71; Balogh–Liu–Sharifzadeh, arXiv 1605.03172.
@@ -593,14 +597,14 @@ The coverage matrix (zones × sources) is the self-portrait. The empty cells are
 
 ## 16. What would change our mind
 
-- The checked 555tery construction improves the admissible coefficient to `2√ln(250/73)`. The optimal coefficient is open.
+- The checked 555tery construction improves the admissible coefficient to `2√ln(250/73)`. The Elsholtz–Roth preprint (reported, 2026-12-01) lowers it to `C√ln 2 < 2.17035`. The optimal coefficient is open.
 - A cutoff exponent in `[1/6,1/2)` would rule out the exponent in T1. The log-power T2 for triples has already been refuted.
 - A persistent dip in `β(2D)/β(D)` → slow variation fails; T4 gains.
 - An all-N entropy ratio → the counting bridge gives a new route.
 - A no-limit theorem → #142 is ill-posed in its current form; T5.
 - A formal proof of the 1/2 exponent → the truth is Behrend-optimal; the method's 1/6 is not the truth.
 - A verified Kıral claim → the 1/6 exponent is sharpened; the window tightens.
-- A construction with coefficient below `2√ln(250/73)` would improve the documented constant further.
+- A construction with coefficient below `2√ln(250/73)` would improve the documented constant further. *Met 2026-12-01 by the Elsholtz–Roth preprint (reported); the next signpost is a coefficient below 2.17035, or a refereed or replayed version of theirs.*
 - A `3≤k` fix accepted in Formal Conjectures → the formal statement becomes meaningful.
 - A human-readable proof of the OpenAI paper → the k≥4 upper bound becomes trusted.
 

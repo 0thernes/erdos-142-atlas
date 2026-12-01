@@ -5206,3 +5206,10 @@ Section 7 was added by claude-opus-5-5 (finalize pass, register, digest and repo
 | E142-X-216 | resolution (note) |  |  | [Finalize pass 2026-11-30 PT: the origin row FV-X-012 in reconciled/FV_conflicts.csv is now closed as resolved, with the date (SY-G-001).] |
 | E142-X-102 | side_b (qualifier) |  |  | note 24: 52,406 for an even-m centred sphere [Finalize pass 2026-11-30 PT: 52,406 holds for bottom or symmetric windows; with an arbitrary translate the first win is 51,219 (E142-X-103, E142-G-0023)]. |
 
+## Addendum 2026-12-01 (Lane E audit, appended)
+
+One conflict added. The CSV twin holds the full rows.
+
+| global_id | topic | resolution | status |
+|---|---|---|---|
+| E142-X-570 | Best known three-term lower-bound constant | Not a contradiction: both are valid lower bounds at different evidentiary levels. Best kernel-checked: 555tery 2.219010. Best reported: Elsholtz-Roth < 2.17035. The paper does not cite 555tery (E142-G-1767). | source-dependent |
