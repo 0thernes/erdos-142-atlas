@@ -76,7 +76,11 @@ try {
     $slot = $null
     try {
       $slot = Enter-CappedSlot -MaxGB $MaxGB -MinGB $MinGB -HeadroomGB $HeadroomGB -WaitMinutes $WaitMinutes -Owner $Owner
-      if (-not $slot) { return $null }
+      if (-not $slot) {
+        "skipped-low-memory owner=$Owner min_gib=$MinGB headroom_gib=$HeadroomGB free_commit_gib=$(Get-FreeCommitGB) wait_minutes=$WaitMinutes" |
+          Set-Content -LiteralPath $LogFile -Encoding utf8
+        return $null
+      }
       $r = Invoke-CappedProcess -Exe $Exe -Arguments $Arguments -WorkDir $WorkDir -LogFile $LogFile -CapGB $slot.CapGB
       $r | Add-Member -NotePropertyName FreeGB -NotePropertyValue $slot.FreeGB
       return $r
@@ -88,7 +92,8 @@ try {
     $leanExe = (& elan which lean).Trim()
     $lakeExe = (& elan which lake).Trim()
     $version = Invoke-ReplayTool -Owner 'lean version' -Exe $leanExe -Arguments @('--version') -WorkDir $ci -LogFile "$Work\version.log"
-    if (-not $version -or $version.ExitCode) { throw 'Failed to obtain the capped Lean version' }
+    if (-not $version) { throw (Get-Content -LiteralPath "$Work\version.log" -Raw) }
+    if ($version.ExitCode) { throw "Capped Lean version query failed with exit $($version.ExitCode)" }
     $leanVer = Get-Content -LiteralPath "$Work\version.log" -First 1
     "NOTE: to elaborate files yourself, use ..\lean_elab.ps1 (one Mathlib-importing lean.exe at a time, machine-wide lock, commit-capped; parallel imports run out of memory here)." | Set-Content -LiteralPath (Join-Path $Work 'ENV.txt') -Encoding utf8
     "lean: $leanExe" | Add-Content -LiteralPath (Join-Path $Work 'ENV.txt') -Encoding utf8
