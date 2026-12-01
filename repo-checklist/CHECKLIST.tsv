@@ -45,7 +45,7 @@ A43	n/a	not applicable to this repository
 A44	pass	FAQ and glossary
 A45	n/a	not applicable to this repository
 B01	pass	Reproducible build from a clean clone
-B02	n/a	not applicable to this repository
+B02	done	requirements.txt pins with ==, requirements.lock carries hashes, .python-version pins 3.12, lean-toolchain files pin Lean, and CI runner images are pinned (ubuntu-24.04, windows-2025, macos-15)
 B03	pass	Determinism checks
 B04	pass	CLAIMS.md ledger
 B05	pass	Falsifiable tests per claim
