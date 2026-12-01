@@ -10,7 +10,7 @@ the generator refuses to emit a register in that state.
 Where a source belongs to another seat the ledger assigns the disposition
 rather than editing the file, so no seat's wording is overwritten.
 
-## bound - 135 rows
+## bound - 137 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -81,6 +81,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | B034 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
 | B035 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
 | AST427PER | exact in restricted family |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/cutoff27-period35/periods28-81.tsv; lab/cutoff27-period35/verify.py; arXiv:0907.2831; priority: unverified |
+| CDX54EX | exact in restricted family |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/cutoff27-period54/verify_period54.py; lab/cutoff27-period54/README.md; priority: unverified |
 | ASA1B | exact relaxation |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: seats/astra-full-sa.md; lab/astra_sa_blocks/certificates.json |
 | APS2B | exact separation threshold |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_psd_onset/README.md |
 | B017 | exact-partial |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2606.04016 |
@@ -90,6 +91,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | APS1B | finite relaxation |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-psd-windows.md |
 | CDXSAT1B | finite saturation |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/SaturationIncidence.lean: Erdos142Patched.Saturation.saturation_pair_incidence; ATLAS.md §8.1 |
 | CDXSAT2B | finite saturation |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: ATLAS.md §8.1; papers/suite/ERRATA-2026-12-01.md |
+| CDX54B | finite upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Cutoff27Period54.lean: period54_cap; lab/cutoff27-period54/README.md; AST427PER; priority: unverified |
 | B046 | identity |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/out/results.json state_identity |
 | ASB01 | lower |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-sparse-differences.md A2 |
 | B008 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2406.12290 |
@@ -205,7 +207,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 575 rows, 383 marked open
+## finding - 576 rows, 383 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -544,6 +546,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | C23 | gap | Illogical | open | derived | FINDINGS.tsv | encode |
 | C25 | gap | Creepy | open | derived | FINDINGS.tsv | enumerate |
 | C28 | gap | Creepy | open | computer-assisted | FINDINGS.tsv | asymptotic? |
+| CDX54 | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | The native search and an independent coset enumeration give the exact period-54 maximum of 18 (CDX54EX). The unrestricted density at cutoff 27 remains open. |
 | CDXBLOCK | gap | D-flow | fixed | proof-checked | FINDINGS.tsv | Kernel evaluation of the numerical checkpoint closure remains open. |
 | D01 | gap | Distorted | fixed | verified | FINDINGS.tsv | retain historical coverage |
 | D03 | gap | Unknown | fixed | computer-assisted | FINDINGS.tsv | exact plateau through D=26 |
@@ -1337,9 +1340,9 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 534 |
+| other | 535 |
 | keep | 433 |
-| replay | 84 |
+| replay | 86 |
 | close | 30 |
 | fix | 16 |
 | extend | 15 |
@@ -1367,5 +1370,5 @@ Colliding identifiers: **18**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **1237**.
+Total rows with a stated lean will: **1240**.
 

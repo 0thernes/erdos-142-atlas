@@ -1,4 +1,5 @@
 import Cutoff27Period35
+import Cutoff27Period54
 import FiniteFrontier
 import IntervalLaws
 import SatPrefixCounter
@@ -50,3 +51,6 @@ import SaturationIncidence
 #print axioms Cutoff27Period35.empty_of_period_le_cutoff
 #print axioms Cutoff27Period35.bounded_period_cap
 #print axioms Cutoff27Period35.attaining_period_ge_108
+#print axioms Cutoff27Period54.cap18
+#print axioms Cutoff27Period54.witness18_attains
+#print axioms Cutoff27Period54.period54_cap

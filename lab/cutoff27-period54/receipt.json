@@ -1,0 +1,28 @@
+{
+  "instance": "cyclic four-term progression avoidance, period 18, positive steps 1 through 9, threshold 8",
+  "variables": 94,
+  "clauses": 371,
+  "witness_zero_based": [
+    9,
+    10,
+    12,
+    13,
+    15,
+    16,
+    17
+  ],
+  "eight_subsets_checked": 43758,
+  "solver": "Glucose4 in python-sat 1.9.dev25",
+  "drat_trim": "s VERIFIED",
+  "cake_lpr": "s VERIFIED UNSAT",
+  "empty_lrat_control": "c empty clause not derived at end of proof",
+  "sha256": {
+    "cyclic18.cnf": "c721400a1525ff812a2fc3f868c5fb2594fed56919b8313557b6ecc1535806bb",
+    "cyclic18.drup": "ef460775e6c30d2ad9f401c3d9bbbbc7f9058b582e1f5fb835dc13e723c7a832",
+    "cyclic18.lrat": "e30cc2f83f6835986c5c55cd21beda909a2f3c2d4ba2ccc87890c008cc9a634c"
+  },
+  "checker_sha256": {
+    "drat-trim": "d1305faad4d8944e28125d543e6a5319b55637e245fef0d1ee229aaa8f6b355a",
+    "cake_lpr": "29e02af756c1f0fc4ccac78e9a908e0d8ef01201786f257f1b27b26603390798"
+  }
+}

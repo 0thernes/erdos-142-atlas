@@ -16,7 +16,7 @@ Table: Notation for the whole series. This table is the canonical symbol list of
 | $\mathrm{SA}_1(N)$ | first-round Sherali–Adams value on $H_3(N)$ |
 | $\mathrm{SA}_1^{+}(N)$ | first PSD lift ($\mathrm{SA}_1$ plus a PSD moment matrix); written $G(N)$ before v0.5.0, renamed because `docs/NOTATION.md` uses $G_k(N)$ for the defect |
 | $G_k(N)$ | defect $\log(N/r_k(N))$ |
-| $e_3(N)$ | normalized defect exponent $\log G_3(N)/\log\log N$; the published bounds give $1/6\le\liminf e_3\le\limsup e_3\le1/2$ |
+| $e_3(N)$ | normalized defect exponent $\log G_3(N)/\log\log N$; Raghavan's preprint and the construction lower bound give $1/6\le\liminf e_3\le\limsup e_3\le1/2$ |
 | $U(N)$ | pure linear second-round Sherali–Adams value, also written $\mathrm{SA}_{R2}(N)$ |
 | $L_2(n)$ | order-two Lasserre (Boolean SoS of degree 4) value |
 | $s_k(N)$ | least size of an inclusion-maximal $k$-AP-free subset of $[N]$ |
