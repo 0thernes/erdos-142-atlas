@@ -45,8 +45,8 @@ class CertificateControls(unittest.TestCase):
         for rc, row in ((1, good), (0, ""), (0, good.replace("match #t","match #f")),
                         (0, good.replace("slack 86","slack 87")), (0, good+"\n"+good)):
             with self.subTest(rc=rc, row=row):
-                runs = [subprocess.CompletedProcess([], 0), subprocess.CompletedProcess([], rc, row, "")]
-                with patch.object(check.subprocess, "run", side_effect=runs), self.assertRaises(ValueError):
+                run = subprocess.CompletedProcess([], rc, row, "")
+                with patch.object(check.subprocess, "run", return_value=run), self.assertRaises(ValueError):
                     check.replay(17, "test-runtime", self.cert, self.saved)
 
     def test_invalid_term(self):
@@ -86,7 +86,7 @@ class CertificateControls(unittest.TestCase):
         self.assertEqual(row[4], 1)
         self.assertEqual((row[2], row[3], row[7], row[8]), (82863234, 86, True, True))
         current = subprocess.CompletedProcess([], 0, result.stdout, "")
-        with patch.object(check.subprocess, "run", side_effect=[current, current]):
+        with patch.object(check.subprocess, "run", return_value=current):
             with self.assertRaisesRegex(ValueError, "live Eshkol"):
                 check.replay(17, "test-runtime", self.cert, self.saved)
 

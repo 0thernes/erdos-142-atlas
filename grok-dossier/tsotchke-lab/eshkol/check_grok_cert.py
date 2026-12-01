@@ -11,7 +11,6 @@ import re
 import runpy
 import shutil
 import subprocess
-import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -59,7 +58,9 @@ def replay(n, runtime, cert_path, archive_path):
     with tempfile.TemporaryDirectory(prefix="eshkol-sa2-") as folder:
         temp = Path(folder)
         sexp = temp / "certificate.sexp"
-        subprocess.run([sys.executable, "-B", HERE / "cert2sexp.py", cert_path, sexp], check=True)
+        convert = runpy.run_path(str(HERE / "cert2sexp.py"))["convert"]
+        with sexp.open("w", encoding="ascii", newline="\n") as stream:
+            convert(cert, stream)
         actual = subprocess.run([runtime, "-r", HERE / "verify_sa2.esk"], cwd=temp,
                                 env={**os.environ, "SA2_CERT": str(sexp)}, text=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, errors="replace")
@@ -84,7 +85,7 @@ def main():
         replay(args.n, Path(runtime).resolve(), LAB / "sa_r2" / f"sa_round2_cert_grok_N{args.n}.json",
                LAB / "results" / f"G{args.n}.eshkol.txt")
     except (OSError, KeyError, TypeError, IndexError, ValueError, ZeroDivisionError,
-            AssertionError, subprocess.CalledProcessError) as error:
+            AssertionError) as error:
         parser.exit(1, f"certificate replay failed: {error}\n")
 
 
