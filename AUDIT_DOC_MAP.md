@@ -1,6 +1,6 @@
 # Document map
 
-Source: 19b251ba955560c2474137db12ee5db503b33e38.
+Source: e57b5aefb1d164ef7469b3db83085304a37b62ef.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -165,9 +165,11 @@ Source: 19b251ba955560c2474137db12ee5db503b33e38.
 - `grok-dossier/lab/prefix_cert/runs_k4_D22.txt` — round 5 (30 Nov 2026 PT)
 - `grok-dossier/lab/r3_212/README.md` — r₃(212) ∈ {43, 44} — time-boxed SAT attempt (Grok lane, round 4)
 - `grok-dossier/lab/verified_sat/README.md` — verified_sat — formally verified re-check of the G2 UNSAT certificates (Grok lane, round 4)
+- `grok-dossier/lab/verified_sat/replay-2026-12-01/README.md` — Full replay of the finite G2 certificates
 - `grok-dossier/lasserre2/README.md` — Lasserre order 2 for 3-APs on [n]: independent cvxpy replay (Grok, round 7 item 5)
 - `grok-dossier/lasserre2/run_n8_17.txt` — n=8 order=37 L2=4.009389 L2/n=0.501174 >=1/2 (numerically)
 - `grok-dossier/lean-ci/README.md` — Grok Lean CI with Mathlib (round 7, item 7)
+- `grok-dossier/lean-ci/bridge_a3_scout_axioms.txt` — 'FV142A.exists_free_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
 - `grok-dossier/lean-ci/proofs/HANDOFF.md` — Handoff: Grok-proposed proofs for two quarantined sorries (owner files untouched)
 - `grok-dossier/lean-ci/results_box_2026-11-30.txt` — RESULT opus-dossier/lean/Opus142Vacuity.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
 - `grok-dossier/lean-ci/results_box_2026-11-30_r4.txt` — RESULT opus-dossier/lean/Opus142Vacuity.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
