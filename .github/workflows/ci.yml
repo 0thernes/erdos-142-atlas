@@ -61,7 +61,7 @@ jobs:
       - name: Generate tables
         run: python scripts/gen_tables.py
       - name: Register fixed point
-        run: git diff --exit-code -- FINDINGS.tsv BOUND_ZOO.csv ZONES.csv PORTALS.csv
+        run: git diff --exit-code -- FINDINGS.tsv BOUND_ZOO.csv ZONES.csv PORTALS.csv LEAN_WILLS.md
       - name: Run lab
         run: python lab/analysis.py
       - name: Reproduce the cutoff doubling table and maximal-set spectra
@@ -78,6 +78,10 @@ jobs:
         run: |
           python -B scripts/make_standard_docs.py --claims-and-data
           git diff --exit-code -- CLAIMS.md lab/out/dedupe.json lab/out/coverage.csv data/MANIFEST.sha256
+      - name: Enforce the prose and structure lint
+        run: python -B scripts/lint_math_prose.py --check
+      - name: Enforce the disposition ledger
+        run: python -B scripts/lean_wills.py --check
       - name: Run tests
         run: python -m unittest discover -s lab/tests -v
       - name: Replay all COMB-042 supports, five observables and original measurements

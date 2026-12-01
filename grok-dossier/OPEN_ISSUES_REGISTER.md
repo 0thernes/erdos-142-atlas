@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 12 | 2 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 32 | 19 | 13 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 563 | 181 | — | 381 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 566 | 182 | — | 383 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,8 +22,8 @@ The research register counts historical observations about mathematics, software
 
 | Finding status | Rows | Interpretation |
 |---|---:|---|
-| open | 381 | The recorded question or action is outstanding in its source row. |
-| fixed | 108 | The row records a repair or a resolved defect. |
+| open | 383 | The recorded question or action is outstanding in its source row. |
+| fixed | 109 | The row records a repair or a resolved defect. |
 | accepted | 61 | The observation or result is retained under its stated evidence label. |
 | refuted | 12 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
@@ -32,14 +32,14 @@ The research register counts historical observations about mathematics, software
 
 These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
 
-Of the 381 findings whose source row says open, the later review records the following outcomes.
+Of the 383 findings whose source row says open, the later review records the following outcomes.
 
 | Later review of a source-open finding | Rows |
 |---|---:|
 | Fixed | 34 |
 | Partially resolved | 0 |
 | Still open after review | 0 |
-| No later adjudication recorded | 347 |
+| No later adjudication recorded | 349 |
 
 | Finding | Source status | Review | Evidence and remaining work |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Of the 381 findings whose source row says open, the later review records the fol
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 12.
 
-Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 157, MCode lane 31, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 4.
+Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 157, MCode lane 33, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 4.
 
 ## A. Sweep items
 
@@ -544,7 +544,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | GR213 | issue | verified | open | Round-5 front door and diagrams. (1) README.md gained an additive 'Start here' block (status labels, current bounds with evidence labels, one-command verification `just ci-local`, repository map) and badges for the three Grok workflows; th… | README.md; docs/SYSTEM_DESIGN.md; papers/suite/p4/src/03_graphs.md; papers/suite/tools/suite_data.py | docs/architecture.md owner: add a link to docs/SYSTEM_DESIGN.md |
 | GR217 | issue | verified | open | The Neon white paper still states that four-term cutoff 22 is the bracket [11/27, 23/55] and that both exact cutoff densities remain open. That is stale: the atlas established β_4(22)=16/39 (computer-assisted) and β_3(52) remains the open… | neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md; neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html; neon4-dossier/tsotchke-bridge/TSOTC… | Fix the Neon white paper and the leftover current-bound wording in the Tsotchke bridge note and seats/neon-report so they record β_4(22)=16… |
 
-### MCode lane (31)
+### MCode lane (33)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
@@ -569,6 +569,8 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | MC27 | problem | computer-assisted | open | At t=40, the Cantor support uniquely maximizes return to the origin among all 20 maximum progression-free defect sets in [1,40]. Fifteen other maximum supports have a lower position-coin participation number. The original comparison includ… | lab/comb042_replay/README.md; MCB15; original interpretation at revision 4b9cf15 | Determine how the rankings change with observation time and with the transport observable. |
 | MC28 | problem | computer-assisted | open | COMB-043 compares additive and Heisenberg multiplication on the same 64 triples over Z/4. The additive and H_4 maxima are respectively 36 and 32 for four distinct terms, and 64 and 48 for five distinct terms. The additive group has exponen… | mega-atlas research/runs/COMB-043_nilpotent_vs_abelian; MCB16; AH5T1; lab/astra_heisenberg/five_term.py; original interpretation in atlas r… | Determine which other even moduli and progression lengths give different maxima for these two coordinate laws. |
 | MC30 | issue | verified | open | The original A24 scan identified a research comparison label in the Grok lane's in-progress D2GS_map.csv. Its spelling matched the scanner's generic sk prefix rule. The next round found that reproducing the label itself in this register al… | Original MC30 row and scan scope (1,865 tracked and untracked paths): https://github.com/0thernes/erdos-142-atlas/blob/9e891757618ebbf5232c… | Replay both checklist implementations on a clean release, and inspect any separately submitted research map when it enters the tracked tree. |
+| MC31 | issue | verified | open | The A24 false positive is still open on a working tree, and the byte-level scan now finds two matching slugs rather than one. Both live in the same untracked, in-flight map file of another lane, research_notes/Erdos 142 Opus research dossi… | scripts/Audit-Repo.ps1 hygiene rule; a byte-level scan of all 1869 tracked and untracked paths of this checkout finds exactly two matches,… | the owning lane re-spells both slugs when it commits the map, or the upstream standard grows a data-slug exemption; until then A24 reports… |
+| MC33 | conflict | verified | open | Identifier collisions across the registers, found while extending the disposition ledger to every open register. The owner-action register grok-dossier/alex_only.tsv uses AX01, AX02, AX03, AX04, AX06, AX07, AX08 and AX09 for release-admini… | the identifiers of FINDINGS.tsv intersected with those of grok-dossier/alex_only.tsv, grok-dossier/errata_status.tsv, grok-dossier/lean-cov… | prefix the owner-action, coverage, errata and checklist identifiers with their register, for example AX-O01, C-E07 and R6-D10, or record th… |
 | MCGA01 | error | verified | open | The dump's small-N table gives r_3(100) = 30. The exact value is 27 (OEIS A003002; archive opus-dossier/data/b003002.txt). The dump's own later blocks compute r_3(26..42) correctly, so it contradicts itself inside one file. | google-ai-search/FIDELITY.md row 12; google-ai-search/INDEX.md block 21 (lines 1274-1288); OEIS A003002 | keep 27; treat the dump's table as unverified |
 | MCGA02 | error | verified | open | The dump states that nobody on Earth knows r_3(150). It is 35; OEIS A003002 tabulates exact values to 211 and the Opus solver certifies to N = 152. | google-ai-search/FIDELITY.md row 13; google-ai-search/INDEX.md block 22 (lines 1291-1301); OEIS A003002 | keep 35 |
 | MCGA03 | error | verified | open | The dump gives the k = 4 lower bound as N exp(-c (log N)^(1/3)). The Rankin/O'Bryant staircase is 1/ceil(log2 k), so k = 4 gives 1/2; the exponent 1/3 belongs to the k = 5..8 step. | google-ai-search/FIDELITY.md row 5; google-ai-search/INDEX.md block 02; BOUND_ZOO Rankin and O'Bryant rows | correct the exponent wherever the dump is quoted |
