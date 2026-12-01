@@ -7,10 +7,10 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "ZONES.csv" [label="ZONES.csv"]; "Canonical atlas" -> "ZONES.csv";
 "PORTALS.csv" [label="PORTALS.csv"]; "Canonical atlas" -> "PORTALS.csv";
 "CLAIMS.md" [label="CLAIMS.md"]; "Canonical atlas" -> "CLAIMS.md";
-"lab/" [label="lab/\n311 files"]; "Canonical atlas" -> "lab/";
+"lab/" [label="lab/\n314 files"]; "Canonical atlas" -> "lab/";
 "scripts/" [label="scripts/\n52 files"]; "Canonical atlas" -> "scripts/";
-"lean/" [label="lean/\n23 files"]; "Canonical atlas" -> "lean/";
-"docs/" [label="docs/\n39 files"]; "Canonical atlas" -> "docs/";
+"lean/" [label="lean/\n25 files"]; "Canonical atlas" -> "lean/";
+"docs/" [label="docs/\n41 files"]; "Canonical atlas" -> "docs/";
 "Seat dossiers" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Seat dossiers";
 "grok-dossier/" [label="grok-dossier/\n253 files"]; "Seat dossiers" -> "grok-dossier/";
 "neon4-dossier/" [label="neon4-dossier/\n109 files"]; "Seat dossiers" -> "neon4-dossier/";

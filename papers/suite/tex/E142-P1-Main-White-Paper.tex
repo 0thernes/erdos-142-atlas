@@ -131,7 +131,7 @@ This paper consolidates what a group of AI research seats and one human
 maintainer produced in the public repository
 \texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas}
 through the working source revision
-\texttt{c09b1a21653316a1d3cfda599c93248271f72a07} identified in Appendix
+\texttt{9be72fe2d80676cb2155d93048ca03fc690feea5} identified in Appendix
 A. It separates three kinds of output: (i) results that, as far as a
 logged literature search can tell, are new; (ii) results that are new
 only as a computation or formalization of known mathematics; and (iii)
@@ -550,7 +550,7 @@ with one of length \(k\), so \(r_k(N)\le r_\ell(N)\). These five
 statements are proved in Lean (ASTINTERVAL). For example,
 \(r_3(2)=r_3(3)=2\) and \(r_3(4)=3\). The set \(\{1,2,4\}\) gives the
 last lower bound, and the full four-site interval contains \(1,2,3\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lean/IntervalLaws.lean}{Formal
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lean/IntervalLaws.lean}{Formal
 statements and proofs}
 
 \textbf{Progressions.} A \(k\)-AP is a set \(\{a,a+d,\dots,a+(k-1)d\}\)
@@ -874,26 +874,48 @@ In particular \(\beta_3(D)=8/27\) for \(19\le D\le26\),
 \end{eplain}
 
 \emph{Status:} C. \emph{Sources:} \(D\le17\) Raff--Zeilberger; \(D=18\)
-canonical lab and Neon; \(19\le D\le26\) Neon 4 (two Rust solvers),
-replayed by Astra in C++; \(D=27\) Astra (two maximizing period-28
-orbits); \(28\le D\le51\) Astra; \(D=52\) upper Neon (C37), lower Astra
+follows from the Raff--Zeilberger values and the period-19 witness
+below; canonical lab and Neon independently replay it; \(19\le D\le26\)
+Neon 4 (two Rust solvers), replayed by Astra in C++; \(D=27\) Astra (two
+maximizing period-28 orbits); \(28\le D\le51\) Astra; \(D=52\) upper
+Neon (C37), lower Astra
 (\texttt{lab/\allowbreak{}atlas\_\allowbreak{}review\_\allowbreak{}20261130/\allowbreak{}cutoff52-\allowbreak{}witness.\allowbreak{}json}).
 The Grok seat independently replayed \(D\le38\)
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}}).
 
 \def\gname{Proposition 5.7}\begin{eplain}[the \(D=12\) Roth escape]\label{st:5.7}
 
-The extremal periodic word for \(\beta_3(12)=56/177\) contains a 3-AP of
-step 13, and every fully 3-AP-free periodic word of period \(p\ge13\)
-has density at most \(\operatorname{cap}_3(\mathbb Z_{19})/19=6/19\);
-the margin is \(56/177-6/19=2/3363\). For \(D\le16\), \(D=12\) is the
-only cutoff at which the bounded-difference optimum is not attained by a
-progression-free word. \emph{Status:} C. \emph{Source:} MCode
-(BOUND\_ZOO MCB06), via a cyclic MILP. \emph{Analogue for \(k=4\):} Neon
-C39 finds escapes at \(D=11\) (\(27/56\), period 56) and \(D=12,13\)
-(\(33/70\), period 140).
+Say that a support \(A\subseteq\mathbb Z/p\mathbb Z\) is
+\emph{cyclically 3-AP-free} if no \(a,a+d,a+2d\) all belong to \(A\) for
+any nonzero residue \(d\); this convention includes a step of order two
+at even \(p\). The maximum of \(|A|/p\) over all such supports with
+\(p\ge13\) is \(6/19\). This is smaller than \(\beta_3(12)=56/177\) by
+\(2/3363\). The maximizing period-177 word for cutoff 12 has a triple of
+step 13. For \(1\le D\le16\), cutoff 12 is the only cutoff whose optimum
+is not attained by a legal periodic lift of a cyclically 3-AP-free
+support.
 
 \end{eplain}
+
+\emph{Proof of the all-period comparison.} For \(p>13\), the periodic
+lift of \(A\) avoids all integer steps \(1\) through \(13\), since none
+is zero modulo \(p\). Its density is at most the published cutoff-13
+value \(\beta_3(13)=6/19\) \citep{raffzeilberger2009}. At \(p=13\),
+direct enumeration gives maximum cardinality \(4\). At \(p=19\), the six
+residues \(\{0,2,3,7,8,10\}\) contain no cyclic triple and attain
+\(6/19\). Every nonempty periodic lift contains integer triples of step
+\(p\); the claim is not that any such lift avoids all integer 3-APs. The
+same period-19 support avoids every integer step through \(18\), so
+monotonicity and the published \(\beta_3(17)=6/19\) also prove
+\(\beta_3(18)=6/19\).
+
+\emph{Evidence.} The explicit witness and small cyclic enumeration are
+directly replayable. The cutoff-12 optimum, witness, and remaining
+cutoffs in the comparison use the cited finite certificates, not the
+argument above alone. See MCode (BOUND\_ZOO MCB06) and the frontier
+addendum for the independent cyclic check and the Lean conditional
+transfer. For four terms, Neon C39 records analogous escapes at \(D=11\)
+(\(27/56\), period 56) and \(D=12,13\) (\(33/70\), period 140).
 
 \subsection{The ratio question}\label{the-ratio-question}
 
@@ -982,7 +1004,7 @@ derives both conclusions from the two analytic estimates supplied as
 Lean hypotheses. The mathematical conclusion uses the published
 estimates. The identity of the index and convergence along all lengths
 remain open.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/fixed_index_density/README.md}{Analytic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/fixed_index_density/README.md}{Analytic
 inputs, proof and Lean statement}
 
 \subsection{\texorpdfstring{Relaxation hierarchies on
@@ -1052,7 +1074,7 @@ maximum 3-AP-free set from \(\{1,\ldots,N\}\) to \(\{0,\ldots,N-1\}\),
 constructs its feasible indicator moments and identifies their objective
 with the original cardinality. The rational dual bounds used in Theorem
 5.13 are checked by the external certificate programs.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/grok-dossier/lean-ci/proofs/GrokU.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/grok-dossier/lean-ci/proofs/GrokU.lean}{Lean
 proof and axiom queries}
 
 \def\gname{Theorem 5.13}\begin{eplain}[second-round SA is strictly below one half from 17 on]\label{st:5.13}
@@ -1390,10 +1412,10 @@ C17, C38, C39;
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0726}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1480}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1673}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5921}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0701}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1475}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1656}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5968}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \(k\)
@@ -1421,28 +1443,32 @@ Grok replay (upper bound in C only) \\
 4 & 17--21 & \(5/11\) & Neon; Grok replay \\
 4 & 22 & \(16/39\) & A period-78 word has 32 occupied sites. The
 all-length upper bound is \(39f_{4,22}(n)\le16n+236\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} \\
 4 & 23--26 & \(11/27\) & Neon's period-27 word of weight 11 avoids every
 step through 26. The cutoff-23 certificate gives
 \(27f_{4,23}(n)\le11n+166\) for every \(n\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} \\
-4 & 27 & \(\le11/27\) & Monotonicity gives the upper bound. The
-period-27 construction fails at step 27. The exact value is open. \\
+4 & 27--34 & \([2/5,\,11/27]\) & A word of period 35 and weight 14
+avoids every step through 34. The cutoff-23 upper certificate gives the
+other endpoint. The width is \(1/135\). The maximum density among
+periods through 81 equals \(2/5\).
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff27-period35/README.md}{Witness
+and proof} \\
 5 & 5 & \(2/3\) & Raff--Zeilberger; Grok replay \\
 5 & 6 & \(11/17\) & MCode and Neon (period 34); Grok replay \\
 5 & 7--24 & \(16/25\) & The finite upper inequality is
 \(25f_{5,D}(n)\le16n+96\). A period-25 word attains the density through
 cutoff 24. The cyclic 16-point construction appears in Halbeisen and
 Halbeisen (2005).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/atlas_review_20261130/k5-cutoff7.md}{Interval
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/atlas_review_20261130/k5-cutoff7.md}{Interval
 proof, evidence and prior art} \\
 5 & 25 & \([5/9,\,5/8]\) & A period-27 word gives the lower bound. Two
 integer enumerations establish \(8f_{5,25}(n)\le5n+42\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/atlas_review_20261130/k5-cutoff25.md}{Strict-drop
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/atlas_review_20261130/k5-cutoff25.md}{Strict-drop
 proof and certificates} \\
 6 & 1, 2--4 & \(5/6\), \(4/5\) & Raff--Zeilberger; Neon replay \\
 \end{longtable}
@@ -1456,9 +1482,9 @@ checkpoints and checked the upper inequality. A 20-point word of length
 constant at this slope. Lean checks the periodic lower bound and the
 implication from the all-word upper inequality to this exact density.
 The finite upper computation remains computer-assisted.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 At cutoff 23 the limiting density drops by exactly \(1/351\). For
@@ -1467,7 +1493,7 @@ admissible word at cutoff \(D\) also meets the cutoff-23 constraints.
 The periodic witness has 11 occupied residues in 27 positions and avoids
 each of the 26 nonzero step residues. This gives the lower bound
 simultaneously for all four cutoffs.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof}
 
 The earlier cutoff-22 upper certificates gave successive slopes
@@ -1808,9 +1834,9 @@ were not exhaustive; MathSciNet and zbMATH were \textbf{not} searched
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3569}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2818}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3413}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3473}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2821}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3507}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 result
@@ -1827,8 +1853,10 @@ prior-art evidence
 tell & RZ 2009 v2 stops at \(D=17\); no later table found \\
 exact \(\beta_3(D)\), \(27\le D\le51\); \(\beta_3(52)\) interval & new
 as far as we can tell & as above \\
-\(\beta_3(18)=6/19\) & new only as computation & value continues a
-plateau visible in RZ \\
+\(\beta_3(18)=6/19\) & elementary extension and independent replay; no
+priority claim & Raff--Zeilberger give \(\beta_3(17)=6/19\)
+\citep{raffzeilberger2009}. Monotonicity and the cyclic six-of-19
+witness in \hyperref[st:5.7]{Proposition~5.7} give the next equality. \\
 \(\beta_4(D)\) exact for \(9\le D\le26\), including \(16/39\) at 22,
 \(11/27\) at 23--26, and escapes at 11--13 & 18 exact parameter entries
 beyond the printed table, priority unverified & Raff--Zeilberger's
@@ -1855,7 +1883,7 @@ consequence of standard bounds \\
 consequence from published bounds & derived, worldwide priority
 unverified & the Kelley--Meka and O'Bryant estimates suffice at
 \(j\le4096\)
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/fixed_index_density/README.md}{Analytic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/fixed_index_density/README.md}{Analytic
 inputs, proof and Lean statement} \\
 \hyperref[st:5.15]{Prop.~5.15} (rounding identity) & no priority claim & rules out a
 nonvanishing rounding penalty for the leading objective only \\
@@ -1885,11 +1913,11 @@ known \\
 \end{longtable}
 }
 
-\textbf{Summary.} Nothing in this table bears on the asymptotic
-question. The genuinely new items are finite exact values in a
-bounded-difference model, exact values and thresholds for standard
-relaxations, and formal-methods infrastructure. That is the honest size
-of the contribution.
+\textbf{Summary.} The documented contributions are finite exact values
+in a bounded-difference model, certificates for specified relaxations,
+and formal-methods infrastructure. These do not establish an asymptotic
+equivalent for the unrestricted problem. Where the search was
+incomplete, priority remains unverified.
 
 \section{Errata}\label{errata}
 
@@ -2499,10 +2527,10 @@ questions}\label{open-mathematical-questions}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0620}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2849}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3802}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2529}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0606}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2793}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3879}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2522}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 id
@@ -2528,10 +2556,12 @@ every \(D\ge13\)? & observed for \(13\le D\le51\) (with A304884 to
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}README.\allowbreak{}md} \\
 Q3 & \(\beta_3(52)\in[14/65,\,11/48]\): which? & Neon upper certificate,
 Astra lower witness & Table 1 \\
-Q4 & \(\beta_4(27)\le11/27\) and \(\beta_5(25)\in[5/9,5/8]\) & At
-four-term cutoff 27 the period-27 word contains a progression of step
-27. Can another periodic word attain \(11/27\), or does the optimum drop
-again? & Table 2 and {[}P2, §4{]} \\
+Q4 & What are \(\beta_4(D)\) for \(27\le D\le34\) and \(\beta_5(25)\)? &
+For each of the eight four-term cutoffs the certified interval is
+\([2/5,11/27]\). The maximum over periods through 81 is \(2/5\). The
+first possible period attaining \(11/27\) is 108. Whether any period
+above 81 improves the lower bound remains open. For five terms the
+interval is \([5/9,5/8]\). & Table 2 and {[}P2, §4{]} \\
 Q5 & The decay rate of \(\beta_3(D)\); is
 \(\log(1/\beta_3(D))\asymp\sqrt{\log D}\)? & \hyperref[st:5.3]{Thm~5.3} ties it to \(r_3\);
 no power law (\hyperref[st:5.5]{Thm~5.5}); fits on 13 drop points cannot separate
@@ -2606,8 +2636,8 @@ edition)}\label{errors-bugs-and-holes-open-at-this-edition}
 \item
   \textbf{B2.} The source audit at this volume's build revision counts
   18 explicit \texttt{sorry} sites in 7 designated open or draft files,
-  including archived copies. It counts 0 such sites across 74 files in
-  its proved tier. That tier contains 742 theorem and lemma
+  including archived copies. It counts 0 such sites across 76 files in
+  its proved tier. That tier contains 758 theorem and lemma
   declarations. A source count and a kernel replay answer different
   questions. \hyperref[st:5.20]{Proposition~5.20} identifies the shared open assumption in
   the patched problem statement. Two of the eight quarantined
@@ -2934,7 +2964,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{c09b1a21653316a1d3cfda599c93248271f72a07}. The source commit
+\texttt{9be72fe2d80676cb2155d93048ca03fc690feea5}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Table 5 (Grok certificates).}
