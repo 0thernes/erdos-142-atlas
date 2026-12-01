@@ -7,7 +7,8 @@ Output:  site/index.html                               (one self-contained HTML 
 Usage:
     python site/build_site.py                 write site/index.html
     python site/build_site.py --check         exit 1 if site/index.html is out of date
-    python site/build_site.py --fragment OUT  also write a body-only fragment for embedding
+    python site/build_site.py --fragment OUT  also write the front-page fragment
+    python site/build_site.py --dossier-fragment OUT  export the current two-part dossier
 
 The 30 November 2026 narrative is rendered faithfully from the report. A
 current-status preamble and companion pages (papers, Lean, certificates, atlas)
@@ -979,6 +980,13 @@ def build(variant: str = "index"):
 <link rel="stylesheet" href="%(fonts)s">
 <style>%(style)s</style>
 """ % {"title": esc(PUBLIC_TITLE), "fonts": esc(FONTS), "style": style}
+    if dossier:
+        # The dossier is also published on its own (as a standalone page), so links to the other
+        # site pages point at the published site rather than at sibling files.
+        body = re.sub(r'href="((?:index|dossier|papers|lean|certificates|atlas|diagrams|principles)\.html)(#[^"]*)?"',
+                          lambda m: 'href="%s%s%s"' % (SITE_URL, "" if m.group(1) == "index.html" else m.group(1),
+                                                       m.group(2) or ""), body)
+        body = body.replace('href="white-paper/', 'href="%swhite-paper/' % esc(SITE_URL))
     document = """<!doctype html>
 <html lang="en">
 <head>
@@ -997,13 +1005,6 @@ def build(variant: str = "index"):
 %(body)s</body>
 </html>
 """ % {"desc": esc(desc), "title": esc(PUBLIC_TITLE), "url": esc(page_url), "head": head, "body": body}
-    if dossier:
-        # The dossier is also published on its own (as a standalone page), so links to the other
-        # site pages point at the published site rather than at sibling files.
-        document = re.sub(r'href="((?:index|dossier|papers|lean|certificates|atlas|diagrams|principles)\.html)(#[^"]*)?"',
-                          lambda m: 'href="%s%s%s"' % (SITE_URL, "" if m.group(1) == "index.html" else m.group(1),
-                                                       m.group(2) or ""), document)
-        document = document.replace('href="white-paper/', 'href="%swhite-paper/' % esc(SITE_URL))
     fragment = ('<title>%s</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
                 '<link rel="stylesheet" href="%s">\n<style>%s</style>\n%s'
                 % (esc(PUBLIC_TITLE), esc(FONTS), style, body))
@@ -1028,8 +1029,16 @@ def main() -> int:
                     help="exit 1 if committed site HTML is out of date")
     ap.add_argument("--assemble", metavar="DIR", type=Path, help="build and link-check a fresh Pages artifact")
     ap.add_argument("--fragment", metavar="OUT", help="also write a body-only fragment to OUT")
+    ap.add_argument("--dossier-fragment", metavar="OUT", type=Path,
+                    help="export just the current two-part dossier for embedding")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
+    if args.dossier_fragment is not None:
+        if args.check or args.assemble is not None or args.fragment:
+            ap.error("--dossier-fragment is a standalone export")
+        _, fragment, _ = build("dossier")
+        args.dossier_fragment.write_bytes(fragment.encode("utf-8"))
+        return 0
     document, fragment, stats = build()
     pages = {"index.html": document, **companion_pages()}
     if args.assemble is not None:
