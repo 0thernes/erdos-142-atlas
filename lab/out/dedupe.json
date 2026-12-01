@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 604,
-    "merged_claims": 604,
+    "input_claims": 606,
+    "merged_claims": 606,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 587,
+      "in": 589,
       "out": 15,
       "unknown": 0,
       "conflict": 2
@@ -494,10 +494,10 @@
   ],
   "stratification": {
     "counts": {
-      "object": 248,
+      "object": 249,
       "construction": 59,
       "asymptotic": 120,
-      "meta": 177
+      "meta": 178
     },
     "reflection_edges": []
   },
@@ -20158,14 +20158,14 @@
       "seat": "MCode",
       "zone": "Meta",
       "cls": "issue",
-      "statement": "A24 (core) fails again, and the cause is a LABEL rather than a credential. The Grok-lane map file research_notes/Erdos 142 Opus research dossier/reconciled/D2GS_map.csv carries the research slug sk-code-banned-1ull-2b-a-popcount-banned, whose long tail matches the AWS-key pattern in the vendored hygiene check. It is a slug for a comparison label and there is no secret behind it. The earlier instance of this failure, a credential-shaped run of characters inside the Base64 text of an embedded PNG, is closed as MC23; this instance differs in kind, since it lives in a data file as an identifier, and it is still open because the file belongs to another lane and was being generated when the audit ran. The fix is to spell the slug so that it cannot match a credential pattern, or to have the upstream standard skip data slugs, not to weaken the vendored scanner.",
+      "statement": "The original A24 scan identified a research comparison label in the Grok lane's in-progress D2GS_map.csv. Its spelling matched the scanner's generic sk prefix rule. The next round found that reproducing the label itself in this register also triggered A24 in generated copies. The linked historical row preserves the exact spelling. MC23 records the separate earlier image-data false positive.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "verified",
       "evidence": [
-        "A24 output of scripts/Audit-Repo.ps1 on this checkout",
-        "MC23 for the closed historical instance",
-        "a byte-level scan of all 1865 tracked and untracked files finds exactly one match, this slug"
+        "MC23",
+        "Original MC30 row and scan scope (1,865 tracked and untracked paths): https://github.com/0thernes/erdos-142-atlas/blob/9e891757618ebbf5232ceabf611d52ecddccb169/FINDINGS.tsv#L558",
+        "scripts/Audit-Repo.ps1 hygiene rule"
       ],
       "confidence": 0.5,
       "supports": [],
@@ -20184,7 +20184,79 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "c9662df5b4c53277e43d5226704c86fc1e95b6a7af2c0d58ce4af36d68c882ad",
+      "fingerprint_hash": "5cd2cba67da713b2d4bdfdb7d7690c29de1a69044c7a01c30d5f3318a80375ec",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "CDXBLOCK",
+      "seat": "GLM",
+      "zone": "D-flow",
+      "cls": "gap",
+      "statement": "The compressed-history block induction now handles arbitrary cutoffs. At cutoff 23 the initial and repeating checkpoint obligations imply the density 11/27 for every cutoff from 23 through 26. For each positive cutoff D the last pending-endpoint bit can affect legal extensions.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/cutoff22-future/Compression.lean: last_pending_bit_necessary",
+        "lab/cutoff23-26/README.md",
+        "lean/Cutoff23Plateau.lean: exact_of_checkpoints"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/cutoff22-future/Compression.lean: last_pending_bit_necessary\",\"lab/cutoff23-26/README.md\",\"lean/Cutoff23Plateau.lean: exact_of_checkpoints\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "6fb08adbde9300ac7583dcd7551a1c8430729644d9e559b23c2d6a9824209477",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "CDXMODEL",
+      "seat": "GLM",
+      "zone": "Meta",
+      "cls": "bug",
+      "statement": "At target zero the SAT encoder omitted its stated reflection constraint. The repaired encoder passes exhaustive small-model checks. Complete assignments for 43 sites pass all clauses of the production formulas at N=211 and N=212.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "grok-dossier/lab/r3_212/check_model.py",
+        "grok-dossier/lab/r3_212/model-replay.json",
+        "lab/tests/test_r3_frontier_model.py"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"grok-dossier/lab/r3_212/check_model.py\",\"grok-dossier/lab/r3_212/model-replay.json\",\"lab/tests/test_r3_frontier_model.py\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "f5217ab0871ecd82c3580fe58c8fb2e3c13c708e87d8b59de807e57e751cf229",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

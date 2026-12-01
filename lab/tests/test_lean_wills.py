@@ -1,6 +1,6 @@
 """CI enforcement of the LEAN-WILL discipline.
 
-Every row of FINDINGS.tsv and BOUND_ZOO.csv must carry a disposition: the smallest
+Each finding, bound and certificate must carry a disposition: the smallest
 concrete move that closes, sharpens or retires it.  A row without one is a
 question nobody owns.  The check is mechanical, so it belongs in the test suite
 rather than in a reviewer's memory.
@@ -41,8 +41,15 @@ class LeanWillTests(unittest.TestCase):
 
     def test_ledger_covers_every_register_row(self) -> None:
         rows, _ = LW.collect()
-        self.assertEqual(len(rows), len(LW.read_rows(ROOT / "FINDINGS.tsv", "\t"))
-                         + len(LW.read_rows(ROOT / "BOUND_ZOO.csv", ",")))
+        for kind, source, delimiter in (
+            ("finding", "FINDINGS.tsv", "\t"),
+            ("bound", "BOUND_ZOO.csv", ","),
+            ("certificate", "grok-dossier/certs/inventory.tsv", "\t"),
+        ):
+            with self.subTest(kind=kind):
+                expected = [r["id"] for r in LW.read_rows(ROOT / source, delimiter)]
+                self.assertTrue(expected, f"empty source register: {source}")
+                self.assertCountEqual([r["id"] for r in rows if r["kind"] == kind], expected)
 
     def test_identifiers_are_unique(self) -> None:
         rows, _ = LW.collect()
