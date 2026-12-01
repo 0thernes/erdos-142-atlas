@@ -6,8 +6,8 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 
 ## T1 — Behrend-optimal (the folklore)
 
-**Statement.** For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`; for k=3, exponent 1/2; `c_3 ≤ 2√ln(250/73)` under the leading-constant hypothesis. [Replayed construction](seats/astra-constant-replay.md)
-**Evidence.** Behrend 1946; Elkin 2008; EHPS 2024; Kalai 2024: "common belief is 1/2"; the k-flow constructions have exactly this staircase.
+**Statement.** For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`; for k=3, exponent 1/2; `c_3 ≤ 2√ln(250/73)` under the leading-constant hypothesis. [Replayed construction](seats/astra-constant-replay.md) *Update 2026-12-01:* the Elsholtz–Roth preprint arXiv:2611.40206v1 (reported, not replayed) gives `c_3 ≤ C√ln 2 < 2.17035` (BOUND_ZOO ERB01).
+**Evidence.** Behrend 1946; Elkin 2008; EHPS 2024; 555tery 2026; Elsholtz–Roth 2026 (reported); Kalai 2024: "common belief is 1/2"; the k-flow constructions have exactly this staircase.
 **Falsification.** A construction with exponent < 1/2 for k=3; an upper bound with exponent > 1/2; a proof that the constant is 0.
 **Status.** Open. **Label.** Conjecture (ours for the general staircase; folklore for k=3).
 
@@ -69,11 +69,11 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 ## O-C1 — The Digital Exponent Conjecture (our synthesis)
 
 **Statement.** For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with `c_k>0`.
-- At `k=3` the conjectured exponent is 1/2 and the checked construction gives `c_3 ≤ 2√ln(250/73)` if this constant exists.
+- At `k=3` the conjectured exponent is 1/2 and the checked construction gives `c_3 ≤ 2√ln(250/73)` if this constant exists; the Elsholtz–Roth preprint (reported) gives `c_3 < 2.17035`.
 - k=4: 1/2; k=5..8: 1/3; k=9..16: 1/4; a devil's staircase.
 - The exponent is the binary information content of k; the constant is a sphere-packing constant.
 **Evidence.** Rankin/O'Bryant/Hunter lower bounds; EHPS constant; the k-flow's dimension `⌈log₂ k⌉`.
-**Falsification.** A construction with exponent < 1/⌈log₂ k⌉; an upper bound with exponent > 1/⌈log₂ k⌉ that is tight; a k=3 construction with constant < 2.220 that changes the exponent.
+**Falsification.** A construction with exponent < 1/⌈log₂ k⌉; an upper bound with exponent > 1/⌈log₂ k⌉ that is tight; a k=3 construction with exponent below 1/2. (A smaller natural-log constant at exponent 1/2, such as 555tery's 2.219010 or Elsholtz–Roth's < 2.17035, does not falsify O-C1; it moves `c_3`.)
 **Status.** Open. **Label.** Conjecture (ours).
 
 ## D1 — Bounded-difference decay
@@ -93,7 +93,7 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 ## E1 — Entropy bridge
 
 **Statement.** `log_2 I_k(N) = (1+o(1)) r_k(N)` for all N (or all large N).
-**Evidence.** Morris–Ortega–Rué: Θ all N; ratio 1+o(1) on an infinite sequence for k≥5; Pollard–Codex: ratio 1 on a log-density-one set.
+**Evidence.** Morris–Ortega–Rué: Θ all N; ratio 1+o(1) on an infinite sequence for k≥5; Pollard–Codex: ratio 1 on a log-density-one set. Tianchi Yang, arXiv 2611.39808v1 Thm 5.2 (reported; an outlined application, not a full proof): `a_k(n) = 2^{(1+o(1)) r_k(n)}` for every fixed k≥3 along a set of logarithmic density one chosen independently of k (BOUND_ZOO YAB01). The finite ratio `log₂ I_3/r_3 ∈ [1.60,1.78]` at N=20..32 (B045) is far from 1; the asymptotic statements do not predict the finite range.
 **Falsification.** A sequence of N with `log I/r` bounded away from 1; a counting lower bound that separates.
 **Status.** Open at the sharp all-N level. **Label.** Conjecture (ours for the sharp all-N; the Θ is verified).
 
@@ -136,12 +136,13 @@ A proof of T-exponent with θ=1/6 is not a proof of #142. A proof of T-relative 
 | Observation | Effect |
 |---|---|
 | 555tery’s construction gives `2√ln(250/73)` | improved upper limit on the possible leading deficit coefficient |
+| Elsholtz–Roth (reported, 2026-12-01) give `C√ln 2 < 2.17035` | improves that limit again; replay or refereeing would upgrade the label |
 | β_3(D) decay exponent < 1/2 | T1 exponent refuted at `k=3`. Raghavan excludes T2. |
 | persistent dip in β(2D)/β(D) | D2 false; T4 gains |
 | all-N entropy ratio | E1 bridge; new route |
 | no-limit theorem | T5; problem ill-posed |
 | formal proof of 1/2 | T1 true; method's 1/6 is not truth |
 | verified Kıral claim | 1/6 sharpened; window tightens |
-| further construction coefficient below `2√ln(250/73)` | improves the coefficient again |
+| further construction coefficient below `2√ln(250/73)` | improves the coefficient again (met by Elsholtz–Roth, reported; the open signpost is now below 2.17035) |
 | accepted `3≤k` fix | formal statement meaningful |
 | human-readable OpenAI proof | k≥4 upper bound trusted |

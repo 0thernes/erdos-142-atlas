@@ -76,7 +76,7 @@ Twenty misreadings, each with the correction and the source. This file is the an
 
 ## M15 — "2.667 is the truth."
 
-**Correction.** 2.667 is the best known construction constant (EHPS), not the optimal constant. The true constant is unknown.
+**Correction.** 2.667 (base 2; 2.220039 in natural logs) was the best known construction constant (EHPS 2024), not the optimal constant. It is no longer the best: 555tery's kernel-checked construction gives 2.665 (natural 2.219010), and the Elsholtz–Roth preprint arXiv:2611.40206v1 (reported, unrefereed) gives below 2.60685 (natural below 2.17035). The true constant is unknown. *Updated 2026-12-01.*
 **Source.** `ATLAS.md` §5.2.
 
 ## M16 — "The problem is independent of ZFC."

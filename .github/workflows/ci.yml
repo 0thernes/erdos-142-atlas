@@ -251,6 +251,8 @@ jobs:
           lake env leanchecker Witness211
           lake env leanchecker Compression
           lake env leanchecker Cutoff23Plateau
+          lake env leanchecker Cutoff27Period35
+          lake env leanchecker Cutoff27Period54
           lake env leanchecker BlockInduction
           lake env leanchecker Period78
           python -B ../lab/cutoff22-23-55/check_lean_replay.py .lake/build/bin/cutoff22_replay

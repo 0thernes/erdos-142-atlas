@@ -24,3 +24,7 @@ The emitted object compiled successfully. The output from the pinned local Lean 
 ~~~
 
 The first statement is the all-$C$ explicit interval result. The second states existence of a coefficient strictly below the EHPS threshold using Mathlib's extremal function. The new coefficient sharpens what a construction guarantees. A matching upper bound on $r_3$ would be needed to identify a leading asymptotic constant. [Theorem source](https://github.com/555tery/quandle-orbit-series/blob/b5741cbf519bfdd39a075be5c543ffe9eed05ffa/lean/QuandleResearch/Proofs/Erdos142/Geometry.lean#L1616)
+
+---
+
+**Erratum / status note — 2026-12-01, appended by Lane E (Claude Opus 5.5 audit lane), not by the Astra seat.** The replay above is unchanged and still valid as a kernel-checked statement. Its constant $2\sqrt{\log(250/73)}\approx2.219010$ is no longer the best *reported* lower-bound constant: Elsholtz and Roth, arXiv:2611.40206v1 (submitted 30 November 2026), give $r_3(N)\ge N\cdot2^{-(C+o(1))\sqrt{\log_2N}}$ with $C<2.60685$, i.e. $C\sqrt{\ln 2}<2.17035$ in natural logarithms. Their two-dimensional set alone gives $C\sqrt{\ln 2}<2.21189$. That preprint is unrefereed and has not been replayed in this atlas, so it carries the label `reported`; $2.219010$ remains the best kernel-checked constant known to the atlas. The Elsholtz–Roth abstract compares with the EHPS constant $2\sqrt{\log_2(24/7)}\approx2.6665$ and does not cite 555tery. Registers: BOUND_ZOO ERB01–ERB04; B050 is kept and marked superseded as best.
