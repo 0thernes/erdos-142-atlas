@@ -155,6 +155,18 @@ def check_distribution_files(repo, pack):
         compare((pack / name).read_bytes(), source.read_bytes(), f"Distributed copy of {name}")
 
 
+def check_equations(raw, doc):
+    from build_white_paper import md_to_html
+
+    # Compare complete expression trees, including the tokens and their placement
+    # in fractions, roots, subscripts and superscripts. A plaintext fallback fails.
+    reference = etree.HTML(md_to_html(raw))
+    def formulas(root):
+        return [etree.tostring(node, with_tail=False) for node in root.xpath("//math")]
+    compare(formulas(doc), formulas(reference), "Typeset equations against source")
+    return len(doc.xpath("//math"))
+
+
 CODE = re.compile(r"^```[^\n]*\n[\s\S]*?^```[ \t]*$|`[^`\n]+`", re.M)
 
 
@@ -357,6 +369,7 @@ def main():
             bodies = doc.xpath("//body")
             require(len(bodies) == 1, "Expected one HTML body")
             check_markers(" ".join(bodies[0].itertext()), "HTML")
+            details["mathml_equations"] = check_equations(raw, doc)
         def inspect_pdf():
             pdf = PdfReader(str(file("pdf")))
             details["pdf_pages"] = len(pdf.pages)

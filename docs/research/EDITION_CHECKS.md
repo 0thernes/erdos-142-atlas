@@ -6,6 +6,8 @@ The verifier also compares the ten file sizes and SHA-256 prefixes printed in th
 
 The structured formats preserve both registers and section text. The verifier checks chapter passages in the PDF, HTML and text exports. A successful run establishes the stated publication checks. For a mathematical claim, follow its evidence link to its proof or certificate. The five-paper series carries its own build revision. [Paper series](../../papers/suite/README.md) · [Current repository checklist](../../repo-checklist/README.md)
 
+The HTML edition typesets TeX expressions as static MathML, and Chromium prints the same markup to PDF. The Markdown and structured exports retain the author's TeX. The HTML verifier checks each expression tree against the Markdown, including fraction denominators and subscript positions. During printing, the builder also compares the mathematical signs and external links in the PDF with those in the HTML. The publication dependencies are pinned in the hash lock. [Dependency lock](../../requirements.lock) · [Markdown math delimiters](https://facelessuser.github.io/pymdown-extensions/extensions/arithmatex/) · [MathML converter](https://pypi.org/project/latex2mathml/)
+
 The historical five-paper series and the specialist local-density edition each have a dedicated verification command. The five-paper check reads Git objects from the build revision printed inside the series and therefore requires that revision in the clone. The specialist check reads its own edition index, manifests and eleven published formats. Run these from the repository root. [Series erratum](../../papers/suite/ERRATA-v0.4.0.md) · [Specialist edition](../../papers/local-density/INDEX.md)
 
 ```sh

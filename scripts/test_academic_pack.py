@@ -6,9 +6,67 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
+from lxml import etree
+
 from verify_academic_pack import (
-    FORMATS, STEM, check_all_chapters, check_distribution_files, check_edition, check_index_files, zip_check,
+    FORMATS, STEM, check_all_chapters, check_distribution_files, check_edition, check_equations,
+    check_index_files, zip_check,
 )
+
+
+class FormulaRenderingTests(unittest.TestCase):
+    def test_table_math_code_currency_and_changed_denominator(self):
+        from build_white_paper import md_to_html
+
+        source = r"""A $5 fee, escaped \$2, and [source](https://example.org/proof).
+
+| Variable | Value |
+|---|---|
+| \(x_2\) | $\frac{3}{7}$ |
+
+```text
+$$x_9$$
+```
+"""
+        doc = etree.HTML(md_to_html(source))
+        self.assertEqual(doc.xpath("//a/@href"), ["https://example.org/proof"])
+        self.assertIn("A $5 fee, escaped $2", doc.xpath("//p")[0].text)
+        self.assertEqual(doc.xpath("//pre/code/text()"), ["$$x_9$$\n"])
+        self.assertEqual(len(doc.xpath("//td/math//msub")), 1)
+        self.assertEqual(check_equations(source, doc), 2)
+        doc.xpath("//mfrac/*[2]//mn")[0].text = "8"
+        with self.assertRaisesRegex(ValueError, "Typeset equations"):
+            check_equations(source, doc)
+
+    def test_display_equations_inside_prose_and_lists(self):
+        from build_white_paper import md_to_html
+
+        source = r"""The prize is $10,000. Compare $f_{k,D}(n) \ge \sqrt{n}$.
+
+1. A bound with a distinct negated sign:
+   $$\ell_i \not\leq \frac{15}{20} \le 1.$$
+
+For an independent control,
+$$
+\sum_{v\in A} d(v).
+$$
+End of control. Literal code `$$x_i$$`.
+"""
+        document = etree.HTML(md_to_html(source))
+        inline = document.xpath('//math[@display="inline"]')
+        display = document.xpath('//math[@display="block"]')
+        self.assertEqual((len(inline), len(display)), (1, 2))
+        self.assertTrue(inline[0].xpath('.//msub') and inline[0].xpath('.//msqrt'))
+        self.assertEqual([''.join(n.itertext()) for n in display[0].xpath('.//mfrac/*')], ['15', '20'])
+        self.assertEqual(''.join(display[0].xpath('.//msub')[0].itertext()), 'ℓi')
+        operators = display[0].xpath('.//mo/text()')
+        self.assertIn('≰', operators)
+        self.assertIn('≤', operators)
+        self.assertIn('∑', ''.join(display[1].itertext()))
+        self.assertEqual(document.xpath('//code/text()'), ['$$x_i$$'])
+        prose = ''.join(document.xpath('//body//text()[not(ancestor::math) and not(ancestor::code)]'))
+        self.assertIn('$10,000', prose)
+        self.assertNotIn('$$', prose)
 
 
 class EditionTests(unittest.TestCase):

@@ -37,6 +37,9 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import markdown
 import yaml
+from latex2mathml.converter import convert as mathml
+from markdown.inlinepatterns import InlineProcessor
+from markdown.util import AtomicString
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "white-paper"
@@ -83,21 +86,11 @@ def source_links(text: str, parent: str = ".") -> str:
     return "".join(parts)
 
 
-ABSTRACT = """Erdős #142 asks for an explicit asymptotic formula for `r_k(N)`, the largest size of a subset of `[1,N]` containing no nonconstant `k`-term arithmetic progression. The problem remains open and carries a $10,000 prize. This paper records the published bounds and recent preprint claims alongside reproducible certificates for finite interval and bounded-difference problems.
+ABSTRACT = r"""For fixed $k\ge 3$, let $r_k(N)$ be the maximum cardinality of a subset of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic progression. Erdős asked for an explicit function asymptotic to $r_k(N)$ as $N\to\infty$. This question remains open. We study a related quantity, $\beta_k(D)$, the limiting density when the positive common difference is restricted to at most $D$.
 
-The clean coordinate is the defect `G_k(N) = log(N/r_k(N))`, with `r_k(N) = N exp(-G_k(N))`. For `k = 3` the stated preprint and construction bounds give `1/6 <= liminf log G_3/loglog N <= limsup log G_3/loglog N <= 1/2`: Raghavan's preprint supplies the lower bound on the defect exponent and the construction supplies the upper bound, now improved by 555tery's kernel-checked coefficient `2 sqrt(ln(250/73)) = 2.219010...`. The 1/9 frontier of Bloom–Sisask 2023 is superseded. Kelley–Meka's bound already rules out the fixed-log-power shape (T2) for `k = 3`. The local Lean audit checks the general little-o exclusion. [Proof and inputs](seats/astra-formula-audit.md)
+The exact tables reach $D=51,21,24$ for $k=3,4,5$, respectively. Together these ranges contain 66 entries beyond Raff and Zeilberger’s printed table. For example, $\beta_3(D)=3/13$ for $39\le D\le51$, and $\beta_5(D)=16/25$ for $7\le D\le24$. Each interval pairs a finite upper certificate with a periodic construction. [Printed benchmark](https://arxiv.org/pdf/0907.2831#page=2) · [Three-term proof](lab/astra_prefix_crosscheck/cutoff39.md) · [Five-term proof](lab/atlas_review_20261130/k5-cutoff7.md)
 
-The paper organises three different parameters: `N` (density increment), `D` (bounded common differences, Raff–Zeilberger), and `k` (the digital staircase `1/ceil(log_2 k)`). The `D`-flow is computable. We report exact certificates `beta_3(D) = 6/19` for `D = 13..18`, and the Neon 4 Rust/C++ result `beta_3(D) = 8/27` exactly for `D = 19..26`, which settles the previously open `D = 19` value. We prove and verify the state-space identity `|states(beta_3(D))| = I_3(2D)` (the number of three-term-progression-free subsets of `[2D]`) for triples, `D = 1..19`, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. The strict-prefix method now gives exact `beta_3(D)` for `D = 27..38` (`2/7`, `8/29`, `10/37`, `10/39`) and exact density `3/13` for every cutoff from 39 through 51. At cutoff 52 the density lies between 14/65 and 11/48 inclusive, so the plateau ends at 51. [Cutoff-52 bounds](docs/research/SCIENTIFIC_REVIEW.md#what-can-be-said-at-cutoff-52) For five-term progressions a finite interval certificate and a period-25 construction give exact bounded-difference density 16/25 at cutoffs 7 through 24. At cutoff 25 a separate finite inequality gives density at most 5/8, strictly below 16/25. [Five-term plateau](lab/atlas_review_20261130/k5-cutoff7.md) · [Proof of the strict drop](lab/atlas_review_20261130/k5-cutoff25.md) In the unrestricted problem the iterated density limits in `N,k` are 0 and 1 in opposite orders. [Cutoff-27 certificate](lab/astra_cyclic27/README.md) · [Order of limits](seats/astra-diagonal-limits.md) The D-flow is a **local shadow**, not a rescaled copy: at `D = 12` the `56/177` extremizer contains a step-13 triple, while the best AP-free density at any period `p >= 13` is `6/19`; the margin `2/3363` is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to `k/(k-1)`.
-
-For five-term progressions an integer certificate gives `25 f_{5,D}(n) <= 16n+96` for every interval length and every cutoff from 7 through 24. A 16-point period-25 construction attains limiting density `16/25`, and a 19-site interval attains the additive constant 96. The cyclic construction has prior art. Priority of the cutoff-seven upper bound is unverified. [Proof, computation and prior work](lab/atlas_review_20261130/k5-cutoff7.md)
-
-For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum `4N/7` for every `N >= 11`. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum `W(N)` and limiting density `lim W(N)/N = 1/2`. Dash gave the feasible value `N/2` in 2001. The present window argument proves `W(N) <= (N+L-1)(L+1)/(2L)` for all positive integers `N,L`. Taking `L` near the square root of `N` yields `W(N) <= N/2 + O(sqrt(N))`. A separate constant-moment construction gives `W(N) >= N/2 + N/(2q)` for `N >= 7` (`q` the least odd integer above `(N-1)/2`), hence `liminf (W(N)-N/2) >= 1`; the 15-site interval is `25/3 <= W(15) <= 433/51`. The exact finite optimum over nonuniform moments remains open in general. The linear round-two relaxation crosses below half density exactly at lengths 17 and above. Two direct 26-site certificates give objective upper bounds of 12353687/1000000 and 123372457/10000000. Subadditivity applied to the stronger bound gives a limiting density at most 9490189/20000000 = 0.47450945. [26-site dual](grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json) · [Independent 26-site dual](lab/atlas_review_20261130/sa_N26.json) · [Block argument](lab/atlas_review_20261130/SA_BLOCKS.md) The Boolean order-two moment model has a 23-site rational upper bound below 0.403162 per site and crosses below one half exactly at interval lengths 17 and above. The exact two limiting optima are open. [Degree-four proof](lab/astra_lasserre2/README.md) · [Exact linear-lift certificates](lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87) · [Window proof and finite witness](seats/astra-psd-windows.md)
-
-The two first lifts have equal optima at exactly the interval lengths 1 through 14. At 15 sites a rational certificate gives a semidefinite optimum at most 433/51, while the linear optimum is 60/7. Seven consecutive upper certificates propagate strict separation to every larger interval. [Finite separation certificates](lab/astra_psd_onset/README.md)
-
-The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. All 312 historical proof traces were independently regenerated, hash-matched and verified, and the 326 lower witnesses passed direct checks. The four finite ranges end at 77, 67, 102 and 80 sites for progression lengths three through six. [Per-case trace register](lab/astra_audit/trace-replay.tsv) · [Encoding proof and checker](lab/astra_audit/encoding-proof.md)
-
-The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines `log_2 I_k(N) = Theta(r_k(N))` and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The explicit patch in `lean/Erdos142Patched.lean` restricts the question to `3 <= k`; its answer is admitted. The accompanying Lean core checks named auxiliary theorems. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open. Appendix J maps the 27 repositories owned by the two Tsotchke accounts. Appendix R identifies three additional repositories in the broader public membership inventory. Across lengths 20 through 40 the annealer baseline reached the exact maximum at 19 of 21 lengths. Two further deterministic seed schedules reached it in 59 of 63 and 80 of 84 trials, respectively. At length 30 each schedule had only one successful seed. The observed proportions describe those runs. The closest Lee–Yang zero fits `N^-0.627` over the exact rows. [Three-seed runs](lab/tsotchke_fit/seed_sweep_full.json) · [Four-seed runs and witnesses](lab/tsotchke_fit/range_seed_control.json)
+For triples on an interval of length $N$, the first Sherali–Adams linear relaxation has optimum $4N/7$ for every $N\ge11$. Adding the first semidefinite constraint improves the optimum from $N=15$ onward. The second linear round falls below $N/2$ exactly for $N\ge17$ and has limiting density at most $0.47450945$. The paper identifies the theorem statements checked by Lean, the inputs verified by external certificate programs, and the published constructions used as lower bounds. Worldwide priority for the individual finite results remains unverified. [Relaxation proofs and certificates](docs/research/SCIENTIFIC_REVIEW.md#an-all-length-improvement-for-a-linear-relaxation) · [Frontier results and attribution](papers/suite/FRONTIER-ADDENDUM.md)
 """
 
 
@@ -144,8 +137,39 @@ def build_text() -> str:
     return "\n".join(parts)
 
 
+class ParagraphDisplayMath(InlineProcessor):
+    """A display equation can also occur inside a paragraph or a numbered item."""
+
+    def handleMatch(self, match, data):
+        element = ET.Element("span", {"class": "atlas-display-math"})
+        element.text = AtomicString(match["dollars"] or match["brackets"])
+        return element, match.start(), match.end()
+
+
 def md_to_html(text: str) -> str:
-    body = markdown.markdown(text, extensions=["tables", "fenced_code", "toc", "sane_lists"])
+    renderer = markdown.Markdown(
+        extensions=["tables", "fenced_code", "toc", "sane_lists", "pymdownx.arithmatex"],
+        extension_configs={"pymdownx.arithmatex": {
+            "generic": True, "tex_inline_wrap": ["", ""], "tex_block_wrap": ["", ""],
+        }},
+    )
+    # Inline code runs at priority 190 and Arithmatex's single-dollar rule at 189.9.
+    renderer.inlinePatterns.register(ParagraphDisplayMath(
+        r"(?<!\\)(?:\$\$(?P<dollars>.+?)(?<!\\)\$\$|\\\[(?P<brackets>.+?)\\\])"),
+        "paragraph-display-math", 189.95)
+    body = renderer.convert(text)
+
+    def typeset(match):
+        # Arithmatex has already distinguished prose math from code and currency.
+        tex = html.unescape(match[3]).strip()
+        display = "block" if match[1] == "div" or match[2] == "atlas-display-math" else "inline"
+        markup = mathml(tex, display=display)
+        visible = "".join(ET.fromstring(markup).itertext())
+        if re.search(r"\\[a-zA-Z]+", visible):
+            raise ValueError(f"Unconverted TeX command in equation: {tex}")
+        return markup.replace("<math ", f'<math data-tex="{html.escape(tex, quote=True)}" ', 1)
+
+    body = re.sub(r'<(span|div) class="(arithmatex|atlas-display-math)">(.*?)</\1>', typeset, body, flags=re.S)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -160,6 +184,7 @@ h2 {{ font: 600 24px/1.3 'Segoe UI', Calibri, sans-serif; color:#193948; margin-
 h3 {{ font: 600 19px/1.3 'Segoe UI', Calibri, sans-serif; color:#193948; margin-top: 1.6em; }}
 h4 {{ font: 600 16px/1.3 'Segoe UI', Calibri, sans-serif; color:#193948; }}
 p, li {{ color:var(--ink); }}
+math {{ font-family:'Cambria Math', 'STIX Two Math', 'Latin Modern Math', math; }}
 blockquote {{ border-left:3px solid var(--accent); margin:1.2em 0; padding:.4em 1em; color:var(--muted); background:#f2f7f8; }}
 code {{ font: 13px/1.4 Consolas, monospace; background:#eef3f4; padding:1px 4px; border-radius:3px; }}
 pre {{ background:#0f1c20; color:#e8f1f2; padding:14px 16px; border-radius:6px; overflow:auto; }}
