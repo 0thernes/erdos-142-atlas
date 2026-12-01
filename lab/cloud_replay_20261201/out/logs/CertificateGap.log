@@ -1,0 +1,22 @@
+'Erdos142Patched.CertificateGap.cutoff22_round5_affine' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.CertificateGap.cutoff22_round5_dominates' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.CertificateGap.cutoff22_round5_first_strict' does not depend on any axioms
+'Erdos142Patched.CertificateGap.cutoff22_round5_strict_tail' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.CertificateGap.density_upper_of_affine' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.CertificateGap.four22_period_admissible' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.CertificateGap.four22_density_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.CertificateGap.four22_bracket_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.CertificateGap.cutoff22_affine_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.CertificateGap.cutoff22_strict_tail' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.CertificateGap.r_subadditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.CertificateGap.floor_gain' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.CertificateGap.row_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.CertificateGap.cutoff22_witness34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.CertificateGap.cutoff22_intercept_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.CertificateGap.cutoff22_four_sharp_intercepts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos142Patched.CertificateGap.cutoff22_23_55_affine' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.CertificateGap.cutoff22_23_55_first_strict' does not depend on any axioms
+'Erdos142Patched.CertificateGap.cutoff22_23_55_dominates' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.CertificateGap.cutoff22_23_55_strict_tail' depends on axioms: [propext, Quot.sound]
