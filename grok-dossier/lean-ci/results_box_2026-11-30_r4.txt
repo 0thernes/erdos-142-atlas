@@ -1,0 +1,11 @@
+RESULT opus-dossier/lean/Opus142Vacuity.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+RESULT opus-dossier/lean/Opus142Bridge.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+RESULT opus-dossier/lean/Opus142Variants.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+RESULT erdos142-opus-computation/lean_drafts/FV142BridgeB.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+RESULT erdos142-opus-computation/lean_drafts/FV142BridgeA.lean rc=0 errors=0 sorry_warnings=1 sorryAx_theorems=2
+RESULT erdos142-opus-computation/lean_drafts/FV142Variants.lean rc=0 errors=0 sorry_warnings=7 sorryAx_theorems=1
+RESULT grok-dossier/lean-ci/proofs/GrokFV142A3.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+RESULT grok-dossier/lean-ci/proofs/GrokFV142Variants.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+RESULT lab/sparse_formal/FormulaAudit.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+RESULT neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+RESULT opus-dossier/lean/TamperMustFail.lean rc=1 errors=1 sorry_warnings=0 sorryAx_theorems=0

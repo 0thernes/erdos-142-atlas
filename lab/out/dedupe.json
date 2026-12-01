@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 549,
-    "merged_claims": 549,
+    "input_claims": 550,
+    "merged_claims": 550,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 534,
+      "in": 535,
       "out": 13,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 233,
       "construction": 51,
       "asymptotic": 116,
-      "meta": 149
+      "meta": 150
     },
     "reflection_edges": []
   },
@@ -16032,6 +16032,44 @@
       "formula_class_guarded": true,
       "stratum": "construction",
       "fingerprint_hash": "c738a9ed52efaceba9d80724592201839cf4709417361fd128691f359da14ad0",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "GR204",
+      "seat": "Grok",
+      "zone": "Meta",
+      "cls": "issue",
+      "statement": "Lean (Grok, round 4): kernel-checked proofs for two quarantined sorries in the FV/opus drafts, kept in Grok-owned files and handed off. (1) GrokFV.exists_free_not_summable = step (A3) of FV142BridgeA (block gluing along every third dyadic scale; blocks S_{3n}+2*8^n), with which bridge (a) re-assembles with no sorryAx: the formal-conjectures statement of Erdos #3 implies r_k(N)=o(N/log N) for all k>1 (GrokFV.variants_lower_of_erdos3). (2) GrokFV.three_noPowerLaw proves FV142V.NoPowerLaw 3 via the new bridge rothNumberNat N <= r_3(N) <= rothNumberNat(N+1) and Mathlib Roth (rothNumberNat_isLittleO_id) and Behrend (Behrend.roth_lower_bound). #print axioms: propext, Classical.choice, Quot.sound only. Owner files untouched, so the fenced in-file count stays 22 (2 now have a replacement; 4 counting scratch_elab mirrors).",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        ".github/workflows/grok-lean-mathlib.yml",
+        "grok-dossier/lean-ci/proofs/GrokFV142A3.lean",
+        "grok-dossier/lean-ci/proofs/GrokFV142Variants.lean",
+        "grok-dossier/lean-ci/proofs/HANDOFF.md",
+        "grok-dossier/lean-ci/results_box_2026-11-30_r4.txt"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:GR204",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "3660dcd49a6ee3622d1b85ea88f5a53a5aebc324bd1067ec7c7536d09fd3c98a",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

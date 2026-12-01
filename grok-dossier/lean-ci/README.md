@@ -21,4 +21,10 @@ Box run on 2026-11-30 (`results_box_2026-11-30.txt`): all 8 target files compile
 | FV142Variants.lean:187 | `three_noPolylog` | Kelley–Meka, not in Mathlib |
 | FV142Variants.lean:192 | `three_noStretchedExp_outside` | Kelley–Meka / Behrend |
 
+**Grok proofs (round 4, 30 Nov 2026 PT)** in `proofs/` (Grok-owned, compiled in the same job right after
+the files they import): `GrokFV142A3.lean` proves the FV142BridgeA (A3) sorry and re-assembles bridge (a)
+with no `sorryAx`; `GrokFV142Variants.lean` proves `FV142V.three_noPowerLaw`. Owners' files are unchanged,
+so the table above still lists 8 quarantined sorries; 2 of them now have a kernel-checked replacement
+waiting for the owner (`proofs/HANDOFF.md`). Box run: `results_box_2026-11-30_r4.txt`.
+
 **Replay:** `cd grok-dossier/lean-ci && lake exe cache get && ./run_all.sh ../.. | tee results.txt && ./expect.sh < results.txt`
