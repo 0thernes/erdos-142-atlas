@@ -45,8 +45,8 @@
    "window": 1
   },
   "bound_zoo_rows": 122,
-  "commit": "e8fd947",
-  "commits": 225,
+  "commit": "f0d2e0e",
+  "commits": 227,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -71,8 +71,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 573,
-   "merged_claims": 573,
+   "input_claims": 574,
+   "merged_claims": 574,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -85,7 +85,7 @@
   "dedupe_schema_violations": [],
   "dedupe_strata": {
    "asymptotic": 118,
-   "construction": 55,
+   "construction": 56,
    "meta": 157,
    "object": 243
   },
@@ -99,10 +99,10 @@
    "gap": 127,
    "hole": 13,
    "issue": 92,
-   "problem": 44
+   "problem": 45
   },
   "findings_by_label": {
-   "computer-assisted": 118,
+   "computer-assisted": 119,
    "conjecture": 5,
    "derived": 136,
    "paper-only": 1,
@@ -115,7 +115,7 @@
   "findings_by_owner": {
    "Astra lane": 53,
    "Atlas owners (original register)": 164,
-   "Grok": 195,
+   "Grok": 196,
    "MCode lane": 39,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
@@ -124,7 +124,7 @@
   "findings_by_status": {
    "accepted": 54,
    "fixed": 83,
-   "open": 376,
+   "open": 377,
    "refuted": 12,
    "unknown": 1
   },
@@ -151,12 +151,10 @@
    "Unreasonable": 9,
    "Unusual": 3,
    "Weird": 43,
-   "beta-ladder": 1
+   "beta-ladder": 2
   },
-  "findings_rows": 526,
+  "findings_rows": 527,
   "inventory": {
-   "\"reports": 1,
-   "\"research_notes": 186,
    "(root files)": 74,
    ".cursor": 1,
    ".github": 10,
@@ -176,6 +174,8 @@
    "opus-dossier": 35,
    "papers": 155,
    "repo-checklist": 7,
+   "reports": 1,
+   "research_notes": 186,
    "scripts": 47,
    "seats": 46,
    "tsotchke": 32,
@@ -242,7 +242,7 @@
   "tracked_files": 1571,
   "version": "0.5.0",
   "xref_corrects_edges": 16,
-  "xref_edges": 313,
+  "xref_edges": 314,
   "xref_group_edges": {
    "Astra lane -> Astra lane": 5,
    "Astra lane -> Grok": 1,
@@ -255,7 +255,7 @@
    "Grok -> Atlas owners (original register)": 115,
    "Grok -> Conflicts": 2,
    "Grok -> Errata": 45,
-   "Grok -> Grok": 41,
+   "Grok -> Grok": 42,
    "Grok -> MCode lane": 10,
    "Grok -> Neon lane": 3,
    "Grok -> Sweep": 10,

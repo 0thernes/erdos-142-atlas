@@ -11,5 +11,5 @@ Table: Findings register rows by class (rows) and label (columns). Source: `FIND
 | gap | 28 | 4 | 39 | · | 8 | 16 | 1 | 1 | 30 | 127 |
 | hole | 1 | · | 4 | · | 1 | 3 | · | 1 | 3 | 13 |
 | issue | 17 | · | 20 | · | 2 | 12 | · | · | 41 | 92 |
-| problem | 30 | 1 | 9 | · | · | 1 | · | · | 3 | 44 |
-| total | 118 | 5 | 136 | 1 | 16 | 61 | 6 | 2 | 181 | 526 |
+| problem | 31 | 1 | 9 | · | · | 1 | · | · | 3 | 45 |
+| total | 119 | 5 | 136 | 1 | 16 | 61 | 6 | 2 | 181 | 527 |

@@ -1,11 +1,11 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `e8fd94704bd801ba9ebbfffaa101d9b22336bb79`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `f0d2e0eb68acb27a60d285eac8c04f77c5427284`. The source commit identifies the input artifacts for this rendering.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`  
-  `f5e2a6649d100f341d62ca245852dd1b8acb719ec0031413398cc950a4384639`
+  `f41aa8e77155bfe2468bd214b7a81de2c48daad18e80c81141527d48998b6b57`
 - `BOUND_ZOO.csv`  
   `d6d246e1a105b8e34eef6a6de568995c1dd89c7a101925d2351141528384e8b6`
 - `ZONES.csv`  
@@ -17,18 +17,18 @@ These SHA-256 values identify Git blob bytes at source commit `e8fd94704bd801ba9
 - `lab/dedupe.py`  
   `b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8`
 - `lab/out/dedupe.json`  
-  `8fcf4de3e25c857bddf9194f101004fee04632fd89af7d5689db988968b9a383`
+  `1a62e04e6d429385dd9ae426b4ea52b0adada312d4fdc60f4eac1f7a115cefee`
 
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `6259ad023e3966cc282fcefe553b2fd92568fd84c2bad2deb0046c86d9cd76d0`
+  `ef9100c4c5658452e364af42a43bbc5861d6a4854bc7a15b9731f7f3642cf022`
 - `RELEASE_MANIFEST.sha256`  
-  `6176bf36c94a10bfeeed2b76c2fb451d3dfb82a5448ff17c0abf7d519a5ca232`
+  `a4596ae67691e78a3e1281eab80ebb872fcf99f610678e171f643a4291e75a0d`
 - `data/MANIFEST.sha256`  
-  `080ce21312aabefcfc42798b847ddfd0468126dc4652e1bae5a7c81e9aebcd56`
+  `fb7f3cf6ae5c8ec377083ef7a98f22889220cd1f908c3704960f018b61ca4fa3`
 - `grok-dossier/MANIFEST.sha256`  
-  `6bf1a9f0c08aa8b85f5f8a111141002f9401e9aadae7d0d96325d3e2705b1d73`
+  `4d0453bb8b2e44ecdb5110921dedb5419490991e49795ec6318ba12e87df172a`
 - `grok-dossier/lab/MANIFEST.sha256`  
   `4be0a840c19c030263142707138d405088ede22db31ac2060589b7bc3fbf09c1`
 
@@ -60,4 +60,4 @@ These SHA-256 values identify Git blob bytes at source commit `e8fd94704bd801ba9
 - `.github/workflows/ci.yml`  
   `3fa1ec65ee1a73773d5d51ffb3bf14c03b017c9fbdb493487b5b8c10febc24b3`
 
-**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0+20260731`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.
+**Build environment.** `pandoc 3.1.11.1`, `XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)`, `BibTeX 0.99d (TeX Live 2025/dev/Debian)`, `Graphviz dot 2.42.4 (0)`, `Python 3.13.5`. Rebuild with `python papers/suite/build.py`.
