@@ -6,7 +6,7 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 |---|---|---|
 | $\beta_3(D)=8/27$, $19\le D\le26$; drop at 19 | new as far as we can tell | RZ 2009 v2 stops at $D=17$; no later table found |
 | exact $\beta_3(D)$, $27\le D\le51$; $\beta_3(52)$ interval | new as far as we can tell | as above |
-| $\beta_3(18)=6/19$ | new only as computation | value continues a plateau visible in RZ |
+| $\beta_3(18)=6/19$ | elementary extension and independent replay; no priority claim | Raff–Zeilberger give $\beta_3(17)=6/19$ [@raffzeilberger2009]. Monotonicity and the cyclic six-of-19 witness in Proposition 5.7 give the next equality. |
 | $\beta_4(D)$ exact for $9\le D\le26$, including $16/39$ at 22, $11/27$ at 23–26, and escapes at 11–13 | 18 exact parameter entries beyond the printed table, priority unverified | Raff–Zeilberger’s printed table stops at $D=8$ |
 | $\beta_5(6)=11/17$ | new only as computation | RZ stops at $D=5$ |
 | $\beta_3(13..17)$, $\beta_4(7..8)$, $\beta_6(1..4)$ | **known** | RZ 2009 (E01) |
@@ -33,4 +33,4 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 | Behrend vs Salem–Spencer crossover at $N=27^{11}$ | new only as computation | elementary once set up |
 | 312 DRAT proofs for finite $r_k$ | new only as infrastructure | values known |
 
-**Summary.** Nothing in this table bears on the asymptotic question. The genuinely new items are finite exact values in a bounded-difference model, exact values and thresholds for standard relaxations, and formal-methods infrastructure. That is the honest size of the contribution.
+**Summary.** The documented contributions are finite exact values in a bounded-difference model, certificates for specified relaxations, and formal-methods infrastructure. These do not establish an asymptotic equivalent for the unrestricted problem. Where the search was incomplete, priority remains unverified.

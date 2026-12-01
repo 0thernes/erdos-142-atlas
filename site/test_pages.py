@@ -118,12 +118,31 @@ class PagesTests(unittest.TestCase):
             bad = dict(valid, N=8, drup_sha256_match=False)
             journal.write_text(json.dumps(valid) + "\n" + json.dumps(bad), encoding="utf-8")
             self.assertEqual(live_status.cake_lpr_count(), (1, 2))
+            family = live_status.sat_coverage()[0]
+            self.assertEqual((family["cases"], family["verified"], family["status"]), (2, 1, "partial"))
             journal.write_text(json.dumps(dict(valid, N=10)), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Unknown SAT receipt"):
                 live_status.cake_lpr_count()
             journal.write_text(json.dumps(valid) + "\n" + json.dumps(valid), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Duplicate SAT receipt"):
                 live_status.cake_lpr_count()
+
+
+    def test_cyclic_sat_requires_complete_unique_receipts(self):
+        with TemporaryDirectory() as temp, patch.object(live_status, "ROOT", Path(temp)):
+            journal = Path(temp) / "grok-dossier/certs/cyclic_k4_d22/results.jsonl"
+            journal.parent.mkdir(parents=True)
+            self.assertEqual(live_status.sat_coverage()[-1]["verified"], 0)
+            valid = {"k": 4, "D": 22, "P": 23, "w": 10, "cadical": "UNSATISFIABLE",
+                     "cadical_exit": 20, "cake_lpr": "s VERIFIED UNSAT", "lrat_bytes": 24,
+                     "cnf_sha256": "a" * 64, "lrat_sha256": "b" * 64}
+            bad = dict(valid, P=24, lrat_sha256="z" * 64)
+            journal.write_text(json.dumps(valid) + "\n" + json.dumps(bad), encoding="utf-8")
+            coverage = live_status.sat_coverage()[-1]
+            self.assertEqual((coverage["cases"], coverage["verified"], coverage["status"]), (26, 1, "partial"))
+            journal.write_text(json.dumps(valid) + "\n" + json.dumps(valid), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "duplicate cyclic SAT period"):
+                live_status.sat_coverage()
 
 
 if __name__ == "__main__":

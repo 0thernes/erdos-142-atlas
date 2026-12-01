@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "GapHistory", "FiniteFrontier", "VerifyFiniteAxioms"]
+defaultTargets = ["SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "GapHistory", "FiniteFrontier", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -20,6 +20,9 @@ name = "IntervalMaximum"
 
 [[lean_lib]]
 name = "IntervalLaws"
+
+[[lean_lib]]
+name = "BlockTransfer"
 
 [[lean_lib]]
 name = "SatPrefixCounter"

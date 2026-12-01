@@ -6,11 +6,18 @@ py := "python"
 default:
     @just --list
 
-# regenerate the canonical tables and their claim and data records
+# regenerate registers and their version-sensitive derivatives in dependency order
 tables:
     {{py}} -B scripts/gen_tables.py
-    {{py}} -B lab/dedupe.py
     {{py}} -B scripts/make_standard_docs.py --claims-and-data
+    {{py}} -B scripts/lean_wills.py
+    {{py}} -B grok-dossier/tools/make_open_issues.py
+
+# verify a staged or committed fixed point; runs generators, so use a clean worktree
+verify-generated: tables
+    {{py}} -B scripts/lean_wills.py --check
+    {{py}} -B grok-dossier/tools/make_open_issues.py --check
+    git diff --exit-code -- FINDINGS.tsv BOUND_ZOO.csv ZONES.csv PORTALS.csv CLAIMS.md LEAN_WILLS.md data/MANIFEST.sha256 lab/out/dedupe.json lab/out/coverage.csv grok-dossier/OPEN_ISSUES_REGISTER.md docs/ERRATA.md
 
 # run the lab (exact values, defect, D-flow, dedupe)
 lab:
@@ -71,6 +78,7 @@ papers:
 check:
     {{py}} -B papers/suite/tools/lint_text.py --repo --quiet
     {{py}} -B papers/suite/tools/check_numbers.py
+    {{py}} -B papers/suite/tools/check_cyclic_scope.py
     {{py}} -B grok-dossier/tools/no_sorry_gate.py
     {{py}} -B grok-dossier/lean-coverage/lean_coverage.py
     {{py}} -B scripts/novelty_gate.py
@@ -87,9 +95,9 @@ lean-mathlib:
 ci-local: check test lean-core
     @echo "Grok CI checks passed locally."
 
-# generate the GitHub Pages site into _site (stdlib only; pandoc optional)
+# Assemble exactly the GitHub Pages artifact (install site/requirements.txt first).
 pages:
-    {{py}} -B grok-dossier/pages/build.py --out _site
+    {{py}} -B site/build_site.py --assemble _site
 
 # cheap certificate inventory and SA_R2 dual-certificate replay (not the 312 LRAT traces)
 certs:

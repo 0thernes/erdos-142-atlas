@@ -55,8 +55,8 @@ def _zoo() -> dict[str, dict[str, str]]:
     return out
 
 
-def cake_lpr_count() -> tuple[int, int]:
-    """Count unique, complete archived receipts without treating inventory as a replay."""
+def interval_sat_cases() -> tuple[dict[tuple[int, int, int], bool], int]:
+    """Validate the interval ledger once for both the headline and per-family totals."""
     base = ROOT / "grok-dossier"
     results = base / "lab" / "verified_sat" / "results.jsonl"
     claimed = 0
@@ -69,7 +69,7 @@ def cake_lpr_count() -> tuple[int, int]:
                     claimed = int(match[1])
                 break
     if not results.is_file():
-        return 0, claimed
+        return {}, claimed
 
     # Each nontrivial case in the archived input ledgers has a matching receipt
     # identified by (k, interval length, forbidden cardinality).
@@ -86,8 +86,8 @@ def cake_lpr_count() -> tuple[int, int]:
     if claimed and claimed != len(expected):
         raise ValueError(f"SAT inventory gives {claimed} cases; input ledgers contain {len(expected)}")
 
+    checked = dict.fromkeys(expected, False)
     seen = set()
-    verified = 0
     for number, line in enumerate(results.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             continue
@@ -100,16 +100,21 @@ def cake_lpr_count() -> tuple[int, int]:
         if key in seen:
             raise ValueError(f"Duplicate SAT receipt key on line {number}: {key}")
         seen.add(key)
-        if (
+        checked[key] = (
             type(row.get("claimed_r")) is int and row["claimed_r"] + 1 == key[2]
             and row.get("cnf_sha256_match") is True
             and row.get("drup_sha256_match") is True
             and row.get("drat_trim") == "VERIFIED"
             and row.get("cake_lpr") == "s VERIFIED UNSAT"
-            and re.fullmatch(r"[0-9a-f]{64}", str(row.get("lrat_sha256", "")))
-        ):
-            verified += 1
-    return verified, len(expected)
+            and re.fullmatch(r"[0-9a-f]{64}", str(row.get("lrat_sha256", ""))) is not None
+        )
+    return checked, len(expected)
+
+
+def cake_lpr_count() -> tuple[int, int]:
+    """Count unique, complete archived receipts without treating inventory as a replay."""
+    checked, expected = interval_sat_cases()
+    return sum(checked.values()), expected
 
 
 def frontier_witness(root: Path) -> dict | None:
@@ -131,48 +136,51 @@ def frontier_witness(root: Path) -> dict | None:
     return row
 
 
-def sat_coverage() -> list[dict]:
-    """Per-family coverage of the formally verified SAT and CNF traces.
-
-    Every number is read from the archived receipts.  Nothing is invented, and
-    a missing archive is an error rather than an empty row.
-    """
+def sat_coverage(interval_cases: dict[tuple[int, int, int], bool] | None = None) -> list[dict]:
+    """Summarize archived receipts, never mistaking displayed verdicts for a fresh replay."""
+    if interval_cases is None:
+        interval_cases, _ = interval_sat_cases()
     rows: list[dict] = []
-    base = ROOT / "grok-dossier" / "lab" / "verified_sat" / "results.jsonl"
-    if not base.is_file():
-        raise SystemExit("missing SAT receipt archive: %s" % base.relative_to(ROOT))
-    by_k: dict[int, list[dict]] = {}
-    for number, line in enumerate(base.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.strip():
-            continue
-        row = json.loads(line)
-        key = row.get("k")
-        if not isinstance(key, int):
-            raise SystemExit("malformed SAT receipt on line %d" % number)
-        by_k.setdefault(key, []).append(row)
-    for k in sorted(by_k):
-        items = by_k[k]
-        verified = sum(1 for r in items if r.get("cake_lpr") == "s VERIFIED UNSAT")
-        sizes = [r["N"] for r in items if isinstance(r.get("N"), int)]
+    by_k: dict[int, list[tuple[int, bool]]] = {}
+    for (k, n, _), verified in interval_cases.items():
+        by_k.setdefault(k, []).append((n, verified))
+    for k, cases in sorted(by_k.items()):
+        sizes = [n for n, _ in cases]
+        verified = sum(passed for _, passed in cases)
         rows.append({
             "family": "r_%d(N) upper bounds" % k,
-            "cases": len(items),
+            "cases": len(cases),
             "verified": verified,
             "range": "%d to %d" % (min(sizes), max(sizes)),
-            "status": "verified" if verified == len(items) else "partial",
+            "status": "verified" if verified == len(cases) else "partial",
         })
     cyc = ROOT / "grok-dossier" / "certs" / "cyclic_k4_d22" / "results.jsonl"
-    if not cyc.is_file():
-        raise SystemExit("missing cyclic receipt archive: %s" % cyc.relative_to(ROOT))
-    items = [json.loads(line) for line in cyc.read_text(encoding="utf-8").splitlines() if line.strip()]
-    verified = sum(1 for r in items if r.get("cake_lpr") == "s VERIFIED UNSAT")
-    periods = [r["P"] for r in items if isinstance(r.get("P"), int)]
+    periods = range(23, 49)
+    reported = {}
+    if cyc.is_file():
+        for number, line in enumerate(cyc.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            period = row.get("P")
+            if type(period) is not int or period not in periods or period in reported:
+                raise ValueError(f"Invalid or duplicate cyclic SAT period on line {number}: {period}")
+            reported[period] = (
+                row.get("k") == 4 and row.get("D") == 22
+                and type(row.get("w")) is int and row["w"] == 11 * period // 27 + 1
+                and row.get("cadical") == "UNSATISFIABLE" and row.get("cadical_exit") == 20
+                and row.get("cake_lpr") == "s VERIFIED UNSAT"
+                and type(row.get("lrat_bytes")) is int and row["lrat_bytes"] > 0
+                and all(re.fullmatch(r"[0-9a-f]{64}", str(row.get(key, "")))
+                        for key in ("cnf_sha256", "lrat_sha256"))
+            )
+    verified = sum(reported.values())
     rows.append({
         "family": "four-term cutoff 22, cyclic words",
-        "cases": len(items),
+        "cases": len(periods),
         "verified": verified,
-        "range": "period %d to %d" % (min(periods), max(periods)),
-        "status": "verified" if verified == len(items) else "partial",
+        "range": "period %d to %d" % (periods.start, periods.stop - 1),
+        "status": "verified" if verified == len(periods) else "partial",
     })
     return rows
 
@@ -190,7 +198,8 @@ def facts() -> dict:
     find_class = Counter((row.get("class") or "").strip() for row in findings)
     inventory = _tsv(ROOT / "grok-dossier" / "certs" / "inventory.tsv")
 
-    verified, claimed = cake_lpr_count()
+    interval_cases, claimed = interval_sat_cases()
+    verified = sum(interval_cases.values())
 
     def bound(key: str) -> dict[str, str]:
         row = zoo[ZOO_IDS[key]]
@@ -220,7 +229,7 @@ def facts() -> dict:
         "inventory": inventory,
         "cake_verified": verified,
         "cake_claimed": claimed,
-        "sat_coverage": sat_coverage(),
+        "sat_coverage": sat_coverage(interval_cases),
     }
 
 
