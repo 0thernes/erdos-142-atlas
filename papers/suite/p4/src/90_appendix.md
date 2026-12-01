@@ -1,13 +1,13 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `f0d2e0eb68acb27a60d285eac8c04f77c5427284`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `365655f7ea07aad41bd568885b050174826da267`. The source commit identifies the input artifacts for this rendering.
 
 **Register sources of every chart and table.**
 
 - `FINDINGS.tsv`  
-  `f41aa8e77155bfe2468bd214b7a81de2c48daad18e80c81141527d48998b6b57`
+  `d44f6cf212b63d0ad6e77d955b454dfd69eed9e87c34f4798dc463bfc20d0e61`
 - `BOUND_ZOO.csv`  
-  `d6d246e1a105b8e34eef6a6de568995c1dd89c7a101925d2351141528384e8b6`
+  `59647c9895989466006198e2a0c96057d3fd5f6963920180caf8f5384ebe698f`
 - `ZONES.csv`  
   `2541a40ff3364a63a061f47b219dac1e57f64743a46657e88481335a8202a8d1`
 - `PORTALS.csv`  
@@ -17,9 +17,9 @@ These SHA-256 values identify Git blob bytes at source commit `f0d2e0eb68acb27a6
 - `seats/grok-google-ai-conflicts.tsv`  
   `244f50c971072d423370c9d4be94fa2215037bcfc98663bceb8cd732cccd4794`
 - `lab/out/coverage.csv`  
-  `e3820653c630d022bdf7d4570bf3c9d95863661d689eccdbbe743c59eeaee798`
+  `866dbd170527962b67af33acec74f2bd9d78a005223f9c0be9c583ddb87dbec2`
 - `lab/out/dedupe.json`  
-  `1a62e04e6d429385dd9ae426b4ea52b0adada312d4fdc60f4eac1f7a115cefee`
+  `e0d3cc6baa21ae05b3717f4ceb8480ef8da1885b07bc9ce1b35f58c65b863c79`
 - `grok-dossier/beta_ladder/ladder.json`  
   `b51f740d10218a8cd5d734bc49dae55e7b457021ed861ca2bc8c188359f4697a`
 - `papers/suite/data/lc_table.json`  
@@ -30,6 +30,6 @@ These SHA-256 values identify Git blob bytes at source commit `f0d2e0eb68acb27a6
 **Generator.**
 
 - `papers/suite/tools/suite_data.py`  
-  `8d8af7c5e33fdf4b6696015c47c5e25e9f44f33f3ebe634bbc5446ffdbe53a71`
+  `58067a4a4de1c47d5ea637d64d2ddd367a9e59ef8650cfb9999f14d923d2c8bd`
 
-**Build environment.** `pandoc 3.1.11.1`, `XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)`, `BibTeX 0.99d (TeX Live 2025/dev/Debian)`, `Graphviz dot 2.42.4 (0)`, `Python 3.13.5`. Rebuild with `python papers/suite/build.py`.
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0+20260731`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.
