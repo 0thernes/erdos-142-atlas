@@ -16,3 +16,5 @@ k=4 D=22 23/55 UPPER states=94724059 visits=95233431 max_surplus=318 verified_ed
 VERIFIED k=4 D=22 23/55 histories=94724059 edges=95095130 max_label=318  =>  55*f(n) <= 23*n + 318
 NEON check_upper_flat k=4 D=22 23/55 -> LIMIT states=93952409 max_surplus=318 verified_edges=0
 k=4 D=22 17/41 LIMIT states=105000000 visits=87781911 max_surplus=242 verified_edges=0 secs=63
+# box replay, 2^28 slots (30 Nov 2026 22:45 PST)
+NEON check_upper_flat k=4 D=22 23/55 -> PROVED states=94724059 max_surplus=318 verified_edges=95095130
