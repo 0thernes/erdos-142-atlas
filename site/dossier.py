@@ -506,15 +506,23 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["N\u00b7exp(\u2212c(log N/log log N)<sup>1/6</sup>)", "Raghavan v3, Theorem 1.4 (arXiv:2603.27045)", "preprint; four printed slips confirmed; none expected to affect Theorem 1.4", zlab("B001"), "Claude workflow read; sifting lemmas unchecked", "B001"],
         ["N\u00b7exp(\u2212c(log N)<sup>1/6</sup>)", "K\u0131ral (Zenodo 24643030)", "AI-generated preprint", zlab("B002"), "one Claude-family reading of a Claude Code argument", "B002"],
     ]
+    def constant_ceiling(zid: str) -> str:
+        match = re.search(r"< ([0-9]+\.[0-9]+)$", zrow(zid)["bound"])
+        if not match:
+            raise ValueError(f"Missing constant ceiling in bound register row {zid}")
+        return match.group(1)
+
+    natural_ceiling = constant_ceiling("ERB01")
+    binary_ceiling = constant_ceiling("ERB02")
     k3_lower = [
         ["C = 2\u221a(2 ln 2) \u2248 2.354820", "Behrend 1946", "refereed", zlab("B010"), "literature", "B010"],
         ["C = 2\u221a(ln(24/7)) \u2248 2.220039", "Elsholtz\u2013Hunter\u2013Proske\u2013Sauermann (arXiv:2406.12290)", "accepted per author pages; unpublished", zlab("B008"), "literature", "B008"],
         ["any C &gt; 2\u221a(ln(250/73)) \u2248 2.219010", "555tery (Lean; credited to ChatGPT-6.2 on Cairn)", "GitHub; Cairn status \u201cproof unverified\u201d", zlab("B050"), "Astra (GPT) local Lean replay, same family as the credited author; constant recomputed in a Claude workflow", "B050"],
         ["C = 2.219927", "Strjker (Zenodo 24664164; Claude and Gemini agents)", "software record; existential Lean v2", lab("reported"), "Claude workflow reproduced the volume; no non-Claude check recorded", "report \u00a74.4"],
-        ['<span class="cd-new">New</span>C &lt; 2.17035 (base-2 form C &lt; 2.60685)', "Elsholtz\u2013Roth, arXiv:2611.40206v1 (30 Nov 2026)", "preprint", lab("reported"), "abstract checked on 1 Dec by the coordinating session; no lane has read the proof", "not yet in BOUND_ZOO"],
+        [f"Natural-log coefficient C′ &lt; {natural_ceiling} (base-2 coefficient C &lt; {binary_ceiling})", "Elsholtz\u2013Roth, arXiv:2611.40206v1 (30 Nov 2026)", "preprint", zlab("ERB01"), "Lane E read the abstract and theorem statements and checked the conversion", "ERB01, ERB02"],
     ]
     rows3u = [[a, b, p, l, chk, '<code>%s</code>' % esc(i) if i.startswith(("B", "A")) else esc(i)] for a, b, p, l, chk, i in k3_upper]
-    rows3l = [[a, b, p, l, chk, '<code>%s</code>' % esc(i) if i.startswith("B") else esc(i)] for a, b, p, l, chk, i in k3_lower]
+    rows3l = [[a, b, p, l, chk, '<code>%s</code>' % esc(i) if i.startswith(("B", "ERB")) else esc(i)] for a, b, p, l, chk, i in k3_lower]
     k4 = [
         ["upper", "N/(log N)<sup>c</sup>", "Green\u2013Tao 2017", "refereed", zlab("B011"), "B011"],
         ["upper", "C<sub>k</sub>N\u00b7exp(\u2212c<sub>k</sub>(log N)<sup>\u03b5<sub>k</sub></sup>)", "OpenAI 2026, manuscript layer L1", "AI-generated; no human reader of \u00a7\u00a73\u201310", zlab("B013"), "B013"],
@@ -534,7 +542,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 %s
 %s
 <div class="cd-callout"><p><b>Defect-exponent window (register <code>B024</code>, %s).</b> %s. Refereed work alone gives [1/12, 1/2]. A super-Behrend construction (an exponent below 1/2) or an upper bound with exponent 1/2 would move the central question; further constants of the form above would not.</p>
-<p><span class="cd-new">New</span> <b>Elsholtz\u2013Roth (reported).</b> The abstract of arXiv:2611.40206v1 states <span class="cd-math">r<sub>3</sub>(N) \u2265 N\u00b72<sup>\u2212(C+o(1))\u221a(log<sub>2</sub> N)</sup></span> with C &lt; 2.60685, that is, a natural-log constant below 2.17035. If the proof holds, this improves the natural-log constants 2.219010 (555tery) and 2.220039 (EHPS); the exponent 1/2 is unchanged. Conversion: <span class="cd-math">2.60685\u00b7\u221a(ln 2) \u2248 2.17035</span>. The proof has not been read by any lane; the row is not yet in BOUND_ZOO (finding LC03).</p></div>
+<p><b>Elsholtz–Roth.</b> Theorem 1.2 of arXiv:2611.40206v1 reports a base-2 coefficient C &lt; %s. The corresponding natural-log coefficient is C′ = C√(ln 2) &lt; %s. It improves the reported coefficient while preserving the exponent 1/2. The register records both forms (ERB01, ERB02) and the separate Lean replay of 555tery’s coefficient (B050). A full proof review remains open.</p></div>
 <h3 id="c-k4">k = 4</h3>
 %s
 <h3 id="c-k5">k \u2265 5</h3>
@@ -546,7 +554,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
               "k = 3 upper bounds"),
         table(["Lower-bound constant C", "Source", "Status", "Label", "Who checked it here", "Register"], rows3l,
               "k = 3 lower bounds, Behrend shape"),
-        esc(win["label"]), notate(win["bound"]),
+        esc(win["label"]), notate(win["bound"]), binary_ceiling, natural_ceiling,
         table(["Side", "Bound", "Source", "Status", "Label", "Register"],
               [[a, b, s, p, l, "<code>%s</code>" % esc(i)] for a, b, s, p, l, i in k4], "k = 4 bounds"),
         table(["Side", "Bound", "Source", "Status", "Label", "Register"],
@@ -563,8 +571,8 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["555tery: any C &gt; 2.219010", "GitHub b5741cbf, 27 Nov 2026", "partly", "statement fidelity; constant; 98,649 random triples, 0 violations; local Lean replay", "Astra (GPT) replay; Claude arithmetic"],
         ["Strjker: C = 2.219927", "Zenodo 24664164, 29 Nov 2026", "partly", "exact volume; 13,833 overlap LPs; 25,345 triples, 0 violations", "Claude (authors include Claude agents)"],
         ["Pollard\u2013Codex: log<sub>2</sub> I<sub>k</sub>(n) = (1+o(1)) r<sub>k</sub>(n) on a log-density-one set", "Project Diderot, 27 Nov 2026", "partly", "elementary steps re-derived; container steps unchecked", "Claude reading of a Codex manuscript"],
-        ['<span class="cd-new">New</span>Yang: counting k-AP-free subsets, <span class="cd-math">a<sub>k</sub>(n) = 2<sup>(1+o(1))r<sub>k</sub>(n)</sup></span> on a set of logarithmic density one (outlined application)', "arXiv:2611.39808v1, 29 Nov 2026", "reported", "abstract checked on 1 Dec by the coordinating session; proof unread", "none yet"],
-        ['<span class="cd-new">New</span>Elsholtz\u2013Roth: natural-log constant &lt; 2.17035', "arXiv:2611.40206v1, 30 Nov 2026", "reported", "abstract only", "none yet"],
+        ['<span class="cd-new">New</span>Yang: counting k-AP-free subsets, <span class="cd-math">a<sub>k</sub>(n) = 2<sup>(1+o(1))r<sub>k</sub>(n)</sup></span> on a set of logarithmic density one (outlined application)', "arXiv:2611.39808v1, 29 Nov 2026", zrow("YAB01")["label"], "Lane E read the outlined application in §5.2, Theorem 5.2 (YAB01)", "none yet"],
+        ['<span class="cd-new">New</span>Elsholtz\u2013Roth: natural-log constant &lt; 2.17035', "arXiv:2611.40206v1, 30 Nov 2026", zrow("ERB01")["label"], "Lane E checked the theorem statement and base conversion (ERB01, ERB02)", "none yet"],
         ["Cap sets: capacity &gt; 2.22920646813 (Lu) and &gt; 2.2296357841 (LaVerdi)", "arXiv:2611.30110; GitHub aa3817c", "unverified", "listings only; certificates not replayed", "none"],
     ]
     grade_cls = {"partly": "reported", "unverified": "unverified", "reported": "reported"}
@@ -604,7 +612,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 %s
 <h3 id="c-ladder-k5">k = 5 (exact for 5 \u2264 D \u2264 %d)</h3>
 %s
-<p class="meta">Every value in these tables is read at build time from the file or BOUND_ZOO row named in the last column; the build stops if a register no longer states it. The last exact cutoffs agree with the %s. At D = 12 the maximizing period-177 word contains a three-term progression of step 13 (the \u201cRoth escape\u201d, MCode MC03); at D = 22 the period-78 word contains one of step 23.</p>
+<p class="meta">Every value in these tables is read at build time from the file or BOUND_ZOO row named in the last column; the build stops if a register no longer states it. The last exact cutoffs agree with the %s. At D = 12 the maximizing period-177 word contains a three-term progression of step 13 (the \u201cRoth escape\u201d, MCode MC03); at four-term cutoff 22, the period-78 word contains a four-term progression of step 23.</p>
 """ % (svg_ladder(lad), exact_last[3], table(["D", "\u03b2\u2083(D)", "Label", "Credit (register text)", "Register"], ladder_rows(3), "Three-term ladder"),
        exact_last[4], table(["D", "\u03b2\u2084(D)", "Label", "Credit (register text)", "Register"], ladder_rows(4), "Four-term ladder"),
        exact_last[5], table(["D", "\u03b2\u2085(D)", "Label", "Credit (register text)", "Register"], ladder_rows(5), "Five-term ladder"),
@@ -708,7 +716,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["Four-term cutoffs 27\u201334", "2/5 \u2264 \u03b2<sub>4</sub>(D) \u2264 11/27 (width 1/135); 2/5 is optimal among periods through 81", "an all-length upper certificate below 11/27 at cutoff 27, or a word beating 2/5 (its period must be at least 108 to reach 11/27)", src("lab/cutoff27-period35/README.md", "cutoff 27\u201334 record")],
         ["Three-term cutoff 52", "14/65 \u2264 \u03b2<sub>3</sub>(52) \u2264 11/48", "close the gap of width 43/3120", src("lab/astra_prefix_crosscheck/cutoff52-lower.md", "cutoff-52 record")],
         ["r<sub>3</sub>(212): is 44 attainable?", "43 has a checked witness; the 44-site run returned UNKNOWN", "an UNSAT proof with DRAT \u2192 LRAT \u2192 cake_lpr, or a 44-site witness", src("grok-dossier/lab/r3_212/README.md", "r\u2083(212) record")],
-        ["Elsholtz\u2013Roth and Yang", "abstracts checked; proofs unread", "add BOUND_ZOO rows; a non-Claude reading, then a specialist", src("BOUND_ZOO.csv", "bound register")],
+        ["Elsholtz\u2013Roth and Yang", "The register records ERB01–ERB04 and YAB01", "Review the Elsholtz–Roth proof and the outlined application in Yang §5.2 independently", src("BOUND_ZOO.csv", "bound register")],
         ["OpenAI L1\u2013L3", "unread by any human; Lean not replayed", "a strict replay with Comparator and a second kernel, with the director\u2019s approval", src("FORMALIZATION.md", "formalization guide")],
         ["Raghavan and K\u0131ral", "slips confirmed; sifting lemmas unread; K\u0131ral checked in-family only", "a non-Claude line-by-line reading, then a human specialist", src(NOTES + "/26b_imported_upper_structural_claims_novelty.md", "note 26b")],
         ["A formula class", "the formal target is vacuous without one", "the director chooses a class; then membership tests", src("seats/astra-formula-audit.md", "formula audit")],
@@ -777,7 +785,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <li><b>Classes.</b> bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot. Every finding has exactly one.</li>
 <li><b>Correlated checks.</b> Many checks were run by the producer\u2019s own model family, and most literature readings were done in Claude workflows. Agreement between correlated checks counts as one check, not several.</li>
 <li><b>Finite data.</b> Exact values for N \u2264 211 and finite-cutoff densities do not determine the asymptotic. Do not fit the asymptotic to small N.</li>
-<li><b>Unread proofs.</b> Several 2026 claims, including all of OpenAI\u2019s manuscript and the new Elsholtz\u2013Roth and Yang preprints, have not been read in full by any lane or by a human specialist.</li>
+<li><b>Unread proofs.</b> The atlas has no full independent proof review for the OpenAI manuscript, Elsholtz–Roth’s construction or Yang’s outlined application.</li>
 <li><b>Tools.</b> erdosproblems.com disallows AI crawlers, so statements about it rest on recorded fetches; MathSciNet was not searched.</li>
 <li><b>Stale figures.</b> The 1/9 exponent is not the k = 3 frontier. The 30 November narrative (%s) is kept as written, with dated updates; Part I is the current summary.</li>
 </ul>

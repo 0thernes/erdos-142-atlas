@@ -89,7 +89,10 @@ class DossierNumbers(unittest.TestCase):
         self.assertIn("AI-assisted working document, not peer-reviewed", self.text)
         self.assertIn("is open", self.text)
         self.assertIn("arXiv:2611.40206v1", self.text)
+        for register_id in ("ERB01", "ERB02", "YAB01"):
+            self.assertIn(register_id, self.text)
         self.assertIn("2.17035", self.text)
+        self.assertNotIn("not yet in BOUND_ZOO", self.text)
         self.assertIn("arXiv:2611.39808v1", self.text)
         title = re.search(r"<title>(.*?)</title>", self.page).group(1)
         self.assertEqual(unescape(title), "Erdős #142 Research Dossier")
