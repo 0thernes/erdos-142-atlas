@@ -92,8 +92,9 @@ Table: Every numbered section of the five papers, generated from their sources b
 | P4 | 2 | Entity–relationship model |
 | P4 | 3 | Dependency and relationship graphs |
 | P4 | 3.1 | &nbsp;&nbsp;&nbsp;Theorems of the main white paper |
-| P4 | 3.2 | &nbsp;&nbsp;&nbsp;Cross-references in the findings register |
-| P4 | 3.3 | &nbsp;&nbsp;&nbsp;Coverage |
+| P4 | 3.2 | &nbsp;&nbsp;&nbsp;Claims and the evidence that checks them |
+| P4 | 3.3 | &nbsp;&nbsp;&nbsp;Cross-references in the findings register |
+| P4 | 3.4 | &nbsp;&nbsp;&nbsp;Coverage |
 | P4 | 4 | Charts of the mathematical data |
 | P4 | 5 | Conflicts and the register |
 | P4 | 6 | Limitations of this map |
