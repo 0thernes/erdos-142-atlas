@@ -13,11 +13,11 @@
     {
       "name": "Grok / Grok Bot",
       "source": "seats/grok-report.md",
-      "summary": "Replayed finite UNSAT certificates with the verified CakeML checker. The Lean theorem U_subadditive also proves that the relaxation on an interval of length a+b is at most the sum of its values at lengths a and b.",
-      "references": [["UNSAT proof receipts", "grok-dossier/lab/verified_sat/README.md"], ["Lean subadditivity theorem", "grok-dossier/lean-ci/proofs/GrokU.lean"]],
+      "summary": "Replayed finite UNSAT certificates with the verified CakeML checker. Lemma 5.12 is now a kernel-checked theorem: U(1)≤1, U(3)≤2, U(a+b)≤U(a)+U(b), and r₃(N)≤U(N). A kernel checker decides the GrokCor54 line-certificate arithmetic on the claimed A003002 table, and the six top-coefficient log-concavity failures at N=58,59,63,64,65,74.",
+      "references": [["UNSAT proof receipts", "grok-dossier/lab/verified_sat/README.md"], ["Lean proof of Lemma 5.12", "grok-dossier/lean-ci/proofs/GrokU.lean"], ["Cor54 line-certificate checker", "grok-dossier/lean-ci/proofs/GrokCor54.lean"], ["Log-concavity arithmetic", "grok-dossier/lean-ci/proofs/GrokLogConcave.lean"]],
       "also_named": ["Grok Bot", "Grok"],
       "evidence": "grok-dossier/ (Lean, papers suite, SAT LRAT replay, prefix certificates, lint and CI, this site); seats/grok.md, seats/grok-report.md; docs/research/RESEARCH_PROVENANCE.md §Grok.",
-      "contributed": "Machine-checked Lean for P1 Lemmas/Theorems 5.1, 5.3, 5.5 and Corollary 5.9; the 312/312 cake_lpr LRAT replay of finite r_k(N) upper bounds; computer-assisted upper certificates at four-term cutoff 22 (13/31, 18/43, 23/55), later superseded as exact density by 16/39; the five-paper Markdown/PDF suite, text lint, coverage table, system-design diagrams and this Pages site."
+      "contributed": "Machine-checked Lean for P1 Lemmas/Theorems 5.1, 5.3, 5.5, 5.12 and Corollary 5.9; a kernel checker for the unnamed Theorem 5.4 corollary arithmetic (C5.4S still partial on maxCard agreement and r₃(211)≤43); the 312/312 cake_lpr LRAT replay of finite r_k(N) upper bounds; kernel-checked arithmetic of the log-concavity failures at N=58,59,63,64,65,74 against the r₃ values used; computer-assisted upper certificates at four-term cutoff 22 (13/31, 18/43, 23/55), later superseded as exact density by 16/39; the five-paper Markdown/PDF suite, text lint, coverage table, system-design diagrams and this Pages site."
     },
     {
       "name": "Astra (GPT)",

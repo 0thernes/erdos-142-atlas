@@ -141,6 +141,32 @@ def rows() -> list[dict[str, str]]:
             "note": note,
         })
 
+
+    out.append({
+        "id": "LC_TOP",
+        "claim": "top-coefficient log-concavity of the 3-AP independence polynomial fails at N=58,59,63,64,65,74",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "papers/suite/data/lc_table.json; grok-dossier/lean-ci/proofs/GrokLogConcave.lean; grok-dossier/certs/check_lc_certs.py; grok-dossier/lab/verified_sat/results.jsonl",
+        "note": "The six FAIL rows satisfy c_{r-1}^2 < c_{r-2} c_r (kernel-checked). The r3(N) values used match OEIS A003002 and the k=3 cake_lpr receipts (claimed_r, threshold=r3+1, s VERIFIED UNSAT). Those receipts are upper bounds; this row does not itself exhibit a maximum AP-free witness. Coefficient counts remain computer-assisted (OEIS A334187 and independent counters).",
+    })
+    out.append({
+        "id": "BETA3_8_27",
+        "claim": "beta_3(D)=8/27 for 19<=D<=26",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/neon_plateau_replay/README.md; lab/neon_plateau_replay/replay.py; lab/neon_plateau_replay/transcript.txt",
+        "note": "Independent C++ replay of Neon's cutoff-19 upper potential and the period-27 word through cutoff 26. Reproduce: python -B lab/neon_plateau_replay/replay.py. Not an unrestricted r3 bound.",
+    })
+    out.append({
+        "id": "BETA3_3_13",
+        "claim": "beta_3(D)=3/13 for 39<=D<=51, with earlier exact plateaus 8/29 (D=28), 10/37 (D=29-36), 10/39 (D=37-38)",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/astra_prefix_crosscheck/cutoff39.md; lab/astra_prefix_crosscheck/receipt.tsv; lab/astra_prefix_crosscheck/README.md",
+        "note": "Astra's prefix certificates; Grok ladder.json agrees through D=38. The receipt records exact upper/lower meetings at 8/29, 10/37 and 10/39, and the 3/13 meeting for D=39-51 is documented in cutoff39.md. Not an unrestricted r3 bound.",
+    })
+
     return out
 
 

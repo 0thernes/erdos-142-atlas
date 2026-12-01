@@ -1,16 +1,16 @@
 id	source	statement	formalizable	in_coverage	lean_status	gap	note
 L5.1	P1 §5	existence of β_k(D)	yes	yes	proved	none	GrokStmt.f_subadditive, tendsto_beta
-L5.2	P1 §5	strict-prefix reduction, general k,D	yes	yes	partial	general k,D statement	only D=28 and k=5 D=7 instances
+L5.2	P1 §5	strict-prefix reduction, general k,D	yes	yes	partial	general k,D statement	only D=28 and k=5 D=7 instances Will: state and prove the general k,D strict-prefix reduction, using the D=28 and k=5 D=7 instances as special cases.
 T5.3	P1 §5	sandwich bounds for β_3(D)	yes	yes	proved	none	
-T5.4	P1 §5	finite certificate inequality q f ≤ pn+M	yes	yes	partial	Lean checker for a certificate	Stmt_Cert is a Prop; instances are conditional
+T5.4	P1 §5	finite certificate inequality q f ≤ pn+M	yes	yes	partial	Lean checker for a certificate	Stmt_Cert is a Prop; instances are conditional Will: a Lean checker that a prefix certificate implies Stmt_Cert, discharging instances from committed receipts.
 C5.4S	P1 §5 (unnamed corollary after T5.4)	strictness for every n≥45: E(n+211)-r_3(n+211)≥11	yes	yes	partial (implication proved; arithmetic checker landed)	agreement of r3Claim with maxCard 3, r_3(211)≤43, and the infinite tail of each LineCert	Kernel checker in GrokCor54: E_211, lineCert_of_card_bound, lines_hold_on_claim, window_holds_on_claim, finiteStrict_of_claim. Table arithmetic is closed by decide (standard axioms only); CI check_r3_claim.py.
 T5.5	P1 §5	no power law, log(1/β_3(D))=o(log D)	yes	yes	proved	paper lower bound not in Lean	limit is proved; growing lower bound is paper-only
 T5.6	P1 §5	certified β_3 ladder, including 8/27, 2/7, 3/13, [14/65,11/48] at 52	yes	yes	partial	per-rung Lean	most rungs are C++/Rust; some witnesses are decide
 P5.7	P1 §5	D=12 Roth escape	yes	yes	partial	β_3(12) certificate in Lean	margin arithmetic is decide
-P5.8	P1 §5	r_3/r_m→0 for m≥65 under Raghavan	yes	yes	statement	analytic proof	depends on an unrefereed bound
+P5.8	P1 §5	r_3/r_m→0 for m≥65 under Raghavan	yes	yes	statement	analytic proof	depends on an unrefereed bound Will: prove GrokChallenges.Prop5_8 / GrokStmt.Stmt_Prop5_8 from the Raghavan hypotheses, or record the remaining analytic hypotheses explicitly.
 C5.9	P1 §5	pointwise min, fixed-index liminf, density estimate	yes	yes	proved	none	
 T5.10	P1 §5	SA_1(N)=4N/7 for N≥11	yes	yes	partial	matching dual in Lean	feasible point is proved; dual is Python
-T5.11	P1 §5	first PSD separation	yes	yes	open	formal replay of the separation proof and rational certificates	External exact certificates and checkers are in lab/astra_psd_onset and lab/astra_psd_cut.
+T5.11	P1 §5	first PSD separation	yes	yes	open	formal replay of the separation proof and rational certificates	External exact certificates and checkers are in lab/astra_psd_onset and lab/astra_psd_cut. Will: a Lean statement of the separation theorem and a checker for the rational certificates in lab/astra_psd_onset and lab/astra_psd_cut.
 L5.12	P1 §5	U(a+b)≤U(a)+U(b), U(1)≤1, U(3)≤2, U(N)≥r_3(N)	yes	yes	proved	—	GrokU.lemma5_12 combines subadditivity, both base bounds and the integral-point comparison GrokU.r3_le_U.
 T5.13	P1 §5	U(N)<N/2 for N≥17, ≥N/2 for N≤16, limit bound	yes	yes	partial	Lean checker using U	depends on L5.12 and dual certificates
 P5.14	P1 §5	order-two Lasserre values	not now	yes	not formalizable now	rational Lasserre certificate	numerical SDP
@@ -38,7 +38,10 @@ B3.22L	P1 Tab. 2	β_4(22)≥16/39	yes	yes	decide	none
 B3.22U	P1 Tab. 2	β_4(22)=16/39	yes	yes	partial	upper enumeration in Lean	
 B3.23L	P1 Tab. 2	β_4(26)≥11/27	yes	yes	proved	none	
 B3.23U	P1 Tab. 2	β_4(D)=11/27 for 23≤D≤26	yes	yes	partial	upper checker in Lean	
-RKFIN	P1 Tab. 3	finite r_k(N)	yes	yes	partial	Lean checker for cake_lpr traces	312 proofs are outside Lean
-FC142	P1 §5	Erdős #142 patched statement	yes	yes	statement	sorry-free intended statement	GrokChallenges.Erdos142_regularly_varying
-CH_212	challenges	r_3(212)∈{43,44}	yes	no	statement (challenges file)	certificate	GrokChallenges.r3_212_in_window; not a coverage.tsv row
-CH_B427	challenges	β_4(27)=11/27?	yes	no	statement (challenges file)	open mathematically	GrokChallenges.beta4_27_eq
+RKFIN	P1 Tab. 3	finite r_k(N)	yes	yes	partial	Lean checker for cake_lpr traces	312 proofs are outside Lean Will: a Lean checker for cake_lpr traces, or a kernel-checked encoding plus imported upper bounds.
+FC142	P1 §5	Erdős #142 patched statement	yes	yes	statement	sorry-free intended statement	GrokChallenges.Erdos142_regularly_varying Will: a sorry-free intended formal-conjectures statement, then a proof or a precise obstruction.
+CH_212	challenges	r_3(212)∈{43,44}	yes	no	statement (challenges file)	certificate	GrokChallenges.r3_212_in_window; not a coverage.tsv row Will: a cake_lpr (or equivalent) proof that r3(212) cannot be 44, or a 44-site witness; nothing is claimed until one exists.
+CH_B427	challenges	β_4(27)=11/27?	yes	no	statement (challenges file)	open mathematically	GrokChallenges.beta4_27_eq Will: a cutoff-27 prefix certificate meeting 11/27, or a periodic word beating 11/27; the equality is mathematically open.
+LC_TOP	computational; CHANGELOG / papers/suite/data/lc_table.json	top-coefficient log-concavity of the 3-AP independence polynomial fails at N=58,59,63,64,65,74	yes	no	decide (arithmetic of claimed coefficients)	coefficient counts themselves; lower witnesses for the r3 values used	GrokLogConcave.fail_58..fail_74 and all_fail; r3 used match OEIS A003002 and k=3 cake_lpr upper receipts (check_lc_certs.py). Will: formalize the coefficient enumeration or import a maximum-set witness for each N.
+BETA3_8_27	P1 Thm 5.6 / lab/neon_plateau_replay	β_3(D)=8/27 for 19≤D≤26	yes	no	statement not yet; certificate is computer-assisted C++/Python	Lean checker for the cutoff-19 potential and the period-27 word	Replay: python -B lab/neon_plateau_replay/replay.py. Will: a Lean statement of the plateau and a kernel check of the period-27 word (702 start/step pairs), then a prefix-potential checker.
+BETA3_3_13	P1 Thm 5.6 / lab/astra_prefix_crosscheck	β_3(D)=3/13 for 39≤D≤51, with exact plateaus 8/29 (D=28), 10/37 (D=29–36), 10/39 (D=37–38)	yes	no	partial overlap with T5.6; plateaus themselves not in Lean	Lean checkers for the prefix certificates and periodic witnesses	Documented in cutoff39.md and receipt.tsv; Grok ladder.json agrees through D=38. Will: Lean statements for each plateau interval and a kernel check of the periodic words; prefix exploration remains computer-assisted until a Lean checker exists.

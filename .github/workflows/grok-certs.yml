@@ -9,6 +9,8 @@ on:
       - 'grok-dossier/certs/**'
       - 'grok-dossier/lean-ci/proofs/GrokCor54.lean'
       - 'opus-dossier/data/b003002.txt'
+      - 'papers/suite/data/lc_table.json'
+      - 'grok-dossier/lean-ci/proofs/GrokLogConcave.lean'
       - 'grok-dossier/lab/verified_sat/results.jsonl'
       - 'neon4-dossier/lab/results/sa_round2_cert_N*.json'
       - 'neon4-dossier/lab/verify_sa_round2_certs.py'
@@ -33,3 +35,5 @@ jobs:
         run: python3 -B grok-dossier/certs/verify_sa_certs.py
       - name: Check GrokCor54 claimed r3 table against OEIS A003002
         run: python3 -B grok-dossier/certs/check_r3_claim.py
+      - name: Check log-concavity failure arithmetic and the r3 values used
+        run: python3 -B grok-dossier/certs/check_lc_certs.py
