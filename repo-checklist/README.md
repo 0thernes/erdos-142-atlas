@@ -40,6 +40,10 @@ On the clean research revision `0a9305a`, the original SSD checker passed 69 ite
 The later clean revision `c6e9364` reproduced all 90 dispositions from each scanner, including the single B02 difference. Both runs had zero failures, partial results or unknowns. [December 1 comparison on the merged research checkout](CLEAN_REPLAY_c6e9364.json)
 
 
+## Published dossier and papers
+
+On December 1 the deployment at `b8008db` served all eight site pages, the academic HTML, six PDFs and the academic ZIP. All 16 cache-busted requests returned HTTP 200. Each response matched the length and SHA-256 of its Git file. [Per-file HTTP receipt](PAGES_b8008db.json) · [GitHub Pages deployment](https://github.com/0thernes/erdos-142-atlas/actions/runs/46769867171)
+
 ## Local research sources outside the release
 
 The December 1 working-tree audit at commit `8e07ff8` covered 1,906 Git-visible paths. Of those, 178 were local research files outside the commit. Together they contained 4,347,377 bytes, 30,656 decoded text lines and 89,177 Python tokens. The files comprised 157 research notes, 20 bounded-difference computation sources or outputs under `erdos142-opus-computation`, and one earlier audit under `docs`. Every local file had a different SHA-256 from every tracked working-tree file at that time.

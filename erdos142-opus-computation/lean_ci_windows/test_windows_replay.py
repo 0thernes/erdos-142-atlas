@@ -86,10 +86,11 @@ Exit-CappedSlot $third
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(source + "\n")
         (ci / "run_all.sh").write_text("".join(f'WAVE{i}="{name}"\n' for i, name in enumerate(sources, 1)))
-        work = self.tmp / "work"
+        work = self.tmp / "work [literal]"
         skipped = self.run_script("lean_ci_replay.ps1", "-Root", self.tmp, "-Work", work,
-                                  "-MinGB", "65536", "-MaxGB", "65536", wait_minutes=0)
+                                  "-MinGB", "65536", "-MaxGB", "65536", "-MemoryWaitMinutes", "0")
         self.assertNotEqual(skipped.returncode, 0)
+        self.assertTrue((work / "version.log").is_file(), skipped.stdout + skipped.stderr)
         self.assertIn("skipped-low-memory", (work / "version.log").read_text())
         self.assertFalse((work / "results.txt").exists())
         lean_cap = ["-MinGB", ".8", "-MaxGB", "1.25", "-HeadroomGB", "1.5"]

@@ -7,7 +7,7 @@
 # Each compile runs one at a time under the machine-wide Mathlib lock, inside a Windows Job Object
 # whose commit cap is at most -MaxGB, at least -MinGB, and never more than free commit memory minus
 # 5 GB minus the caps of other capped jobs (capped_common.ps1). A file that gets no such slot within
-# -WaitMinutes is reported "skipped-low-memory" and fails the receipt check; nothing runs uncapped.
+# -MemoryWaitMinutes is reported "skipped-low-memory" and fails the receipt check; nothing runs uncapped.
 param(
   [Parameter(Mandatory)] [string] $Root,
   [string] $Work = (Join-Path $PSScriptRoot 'work'),
@@ -15,7 +15,8 @@ param(
   [double] $MaxGB = 10,
   [double] $MinGB = 6,
   [double] $HeadroomGB = 5,
-  [int] $WaitMinutes = 45
+  [int] $WaitMinutes = 45,
+  [int] $MemoryWaitMinutes = $WaitMinutes
 )
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path -LiteralPath $Root).Path.TrimEnd('\')
@@ -75,9 +76,9 @@ try {
   function Invoke-ReplayTool([string] $Owner, [string] $Exe, [string[]] $Arguments, [string] $WorkDir, [string] $LogFile) {
     $slot = $null
     try {
-      $slot = Enter-CappedSlot -MaxGB $MaxGB -MinGB $MinGB -HeadroomGB $HeadroomGB -WaitMinutes $WaitMinutes -Owner $Owner
+      $slot = Enter-CappedSlot -MaxGB $MaxGB -MinGB $MinGB -HeadroomGB $HeadroomGB -WaitMinutes $MemoryWaitMinutes -Owner $Owner
       if (-not $slot) {
-        "skipped-low-memory owner=$Owner min_gib=$MinGB headroom_gib=$HeadroomGB free_commit_gib=$(Get-FreeCommitGB) wait_minutes=$WaitMinutes" |
+        "skipped-low-memory owner=$Owner min_gib=$MinGB headroom_gib=$HeadroomGB free_commit_gib=$(Get-FreeCommitGB) wait_minutes=$MemoryWaitMinutes" |
           Set-Content -LiteralPath $LogFile -Encoding utf8
         return $null
       }
@@ -160,6 +161,6 @@ try {
       $fail += "unproved declaration in $f"
     }
   }
-  if ($fail.Count -eq 0) { "Verified $($files.Count) Lean compilation receipts." | Tee-Object -FilePath "$Work\expect.txt" }
-  else { ($fail | ForEach-Object { "Invalid Lean receipt: $_" }) | Tee-Object -FilePath "$Work\expect.txt"; exit 1 }
+  if ($fail.Count -eq 0) { "Verified $($files.Count) Lean compilation receipts." | Tee-Object -LiteralPath "$Work\expect.txt" }
+  else { ($fail | ForEach-Object { "Invalid Lean receipt: $_" }) | Tee-Object -LiteralPath "$Work\expect.txt"; exit 1 }
 } finally { Exit-MathlibLock }

@@ -1,0 +1,186 @@
+{
+  "repository": "0thernes/erdos-142-atlas",
+  "revision": "b8008db8eeca3af12f12ad5a60413c02eeaf5060",
+  "checked_utc": "2026-12-01T23:28:35.788633+00:00",
+  "finished_utc": "2026-12-01T23:28:59.028871+00:00",
+  "matches": 16,
+  "target_count": 16,
+  "routes": [
+    {
+      "page": "atlas.html",
+      "git_path": "site/atlas.html",
+      "expected_sha256": "a27dfdf58edb21380f4f0695ab3829acd3fc9d0937e3dbe028acd38f769b927e",
+      "expected_bytes": 17641,
+      "http": 200,
+      "returned_bytes": 17641,
+      "returned_sha256": "a27dfdf58edb21380f4f0695ab3829acd3fc9d0937e3dbe028acd38f769b927e",
+      "matches": true,
+      "etag": "\"6b0f57ee-44e9\""
+    },
+    {
+      "page": "certificates.html",
+      "git_path": "site/certificates.html",
+      "expected_sha256": "4b8eecc478372ae6ec1370e39ddf8142078de5468252e38a184bd34cfeb66294",
+      "expected_bytes": 22615,
+      "http": 200,
+      "returned_bytes": 22615,
+      "returned_sha256": "4b8eecc478372ae6ec1370e39ddf8142078de5468252e38a184bd34cfeb66294",
+      "matches": true,
+      "etag": "\"6b0f57ee-5857\""
+    },
+    {
+      "page": "diagrams.html",
+      "git_path": "site/diagrams.html",
+      "expected_sha256": "697e896e78cba9b3e2e8c2fae6ddec4eb3f52dec0231fd9a724773a33c3d0c99",
+      "expected_bytes": 28496,
+      "http": 200,
+      "returned_bytes": 28496,
+      "returned_sha256": "697e896e78cba9b3e2e8c2fae6ddec4eb3f52dec0231fd9a724773a33c3d0c99",
+      "matches": true,
+      "etag": "\"6b0f57ee-6f50\""
+    },
+    {
+      "page": "dossier.html",
+      "git_path": "site/dossier.html",
+      "expected_sha256": "17551c50eb5d5deace8944c24fa4461183aa7929d6c7ec8f57f31f78f68da7b7",
+      "expected_bytes": 510667,
+      "http": 200,
+      "returned_bytes": 510667,
+      "returned_sha256": "17551c50eb5d5deace8944c24fa4461183aa7929d6c7ec8f57f31f78f68da7b7",
+      "matches": true,
+      "etag": "\"6b0f57ee-7cacb\""
+    },
+    {
+      "page": "index.html",
+      "git_path": "site/index.html",
+      "expected_sha256": "17924e5d1e7391543c690d7eb5da8eb8dca71d9e45d2123d4670957f8168a525",
+      "expected_bytes": 439109,
+      "http": 200,
+      "returned_bytes": 439109,
+      "returned_sha256": "17924e5d1e7391543c690d7eb5da8eb8dca71d9e45d2123d4670957f8168a525",
+      "matches": true,
+      "etag": "\"6b0f57ee-6b345\""
+    },
+    {
+      "page": "lean.html",
+      "git_path": "site/lean.html",
+      "expected_sha256": "eb8df38e5d94ada382b598b66de3f0b6fd178524af814f6c7793435036372abd",
+      "expected_bytes": 42583,
+      "http": 200,
+      "returned_bytes": 42583,
+      "returned_sha256": "eb8df38e5d94ada382b598b66de3f0b6fd178524af814f6c7793435036372abd",
+      "matches": true,
+      "etag": "\"6b0f57ee-a657\""
+    },
+    {
+      "page": "papers.html",
+      "git_path": "site/papers.html",
+      "expected_sha256": "6015da9fba3d5e8fb98048abb183a32354c92d83ab9810f8ee7721dcc9e0ec77",
+      "expected_bytes": 17758,
+      "http": 200,
+      "returned_bytes": 17758,
+      "returned_sha256": "6015da9fba3d5e8fb98048abb183a32354c92d83ab9810f8ee7721dcc9e0ec77",
+      "matches": true,
+      "etag": "\"6b0f57ee-455e\""
+    },
+    {
+      "page": "principles.html",
+      "git_path": "site/principles.html",
+      "expected_sha256": "c018bbee4fd165f0b31c950b5c6c2224702a4ba6a0f87108d847d77813b598dc",
+      "expected_bytes": 18997,
+      "http": 200,
+      "returned_bytes": 18997,
+      "returned_sha256": "c018bbee4fd165f0b31c950b5c6c2224702a4ba6a0f87108d847d77813b598dc",
+      "matches": true,
+      "etag": "\"6b0f57ee-4a35\""
+    },
+    {
+      "page": "papers/E142-P1-Main-White-Paper.pdf",
+      "git_path": "papers/suite/E142-P1-Main-White-Paper.pdf",
+      "expected_sha256": "7f4635e9176cb3ef2b1e342fad0b32ccd0d1f5b881ea516ae395929b8e47ff67",
+      "expected_bytes": 259818,
+      "http": 200,
+      "returned_bytes": 259818,
+      "returned_sha256": "7f4635e9176cb3ef2b1e342fad0b32ccd0d1f5b881ea516ae395929b8e47ff67",
+      "matches": true,
+      "etag": "\"6b0f57ee-3f6ea\""
+    },
+    {
+      "page": "papers/E142-P2-Methods-Verification-Audit.pdf",
+      "git_path": "papers/suite/E142-P2-Methods-Verification-Audit.pdf",
+      "expected_sha256": "b730deb246088a0e5eb076b8b2a5aa9a36290cfea8cc1d2028b0f580bf7f86c2",
+      "expected_bytes": 126197,
+      "http": 200,
+      "returned_bytes": 126197,
+      "returned_sha256": "b730deb246088a0e5eb076b8b2a5aa9a36290cfea8cc1d2028b0f580bf7f86c2",
+      "matches": true,
+      "etag": "\"6b0f57ee-1ecf5\""
+    },
+    {
+      "page": "papers/E142-P3-Navigator.pdf",
+      "git_path": "papers/suite/E142-P3-Navigator.pdf",
+      "expected_sha256": "f65066069625efa0941fb56dcb1294e69ded8d5b9d7f24481b51e54d01e5ad05",
+      "expected_bytes": 82550,
+      "http": 200,
+      "returned_bytes": 82550,
+      "returned_sha256": "f65066069625efa0941fb56dcb1294e69ded8d5b9d7f24481b51e54d01e5ad05",
+      "matches": true,
+      "etag": "\"6b0f57ee-14276\""
+    },
+    {
+      "page": "papers/E142-P4-Atlas.pdf",
+      "git_path": "papers/suite/E142-P4-Atlas.pdf",
+      "expected_sha256": "968e8d406166381c2b3f34a61255ed1de779209569da6782fd376f661c66ef03",
+      "expected_bytes": 324146,
+      "http": 200,
+      "returned_bytes": 324146,
+      "returned_sha256": "968e8d406166381c2b3f34a61255ed1de779209569da6782fd376f661c66ef03",
+      "matches": true,
+      "etag": "\"6b0f57ee-4f232\""
+    },
+    {
+      "page": "papers/E142-P5-Open-Problems-Risk-Register.pdf",
+      "git_path": "papers/suite/E142-P5-Open-Problems-Risk-Register.pdf",
+      "expected_sha256": "7b0ed0acc4238aa16a853c0ee86224a87aad8e82fdde9db7e826e8c610034a73",
+      "expected_bytes": 108642,
+      "http": 200,
+      "returned_bytes": 108642,
+      "returned_sha256": "7b0ed0acc4238aa16a853c0ee86224a87aad8e82fdde9db7e826e8c610034a73",
+      "matches": true,
+      "etag": "\"6b0f57ee-1a862\""
+    },
+    {
+      "page": "white-paper/ERDOS_142_ATLAS.html",
+      "git_path": "white-paper/ERDOS_142_ATLAS.html",
+      "expected_sha256": "7eaeaf7f014cc710a9b5b348e0635c6916ff5d49e4ca70ac226c82ea44e4448e",
+      "expected_bytes": 577693,
+      "http": 200,
+      "returned_bytes": 577693,
+      "returned_sha256": "7eaeaf7f014cc710a9b5b348e0635c6916ff5d49e4ca70ac226c82ea44e4448e",
+      "matches": true,
+      "etag": "\"6b0f57ee-8d09d\""
+    },
+    {
+      "page": "white-paper/ERDOS_142_ATLAS.pdf",
+      "git_path": "white-paper/ERDOS_142_ATLAS.pdf",
+      "expected_sha256": "92b0aed8f2b4cd4f02f12ee594e6e79da3aa6de2e4ede7e0eb1bcf94e35805cf",
+      "expected_bytes": 4425568,
+      "http": 200,
+      "returned_bytes": 4425568,
+      "returned_sha256": "92b0aed8f2b4cd4f02f12ee594e6e79da3aa6de2e4ede7e0eb1bcf94e35805cf",
+      "matches": true,
+      "etag": "\"6b0f57ee-438760\""
+    },
+    {
+      "page": "white-paper/ERDOS_142_ATLAS.zip",
+      "git_path": "white-paper/ERDOS_142_ATLAS.zip",
+      "expected_sha256": "26a237c713c481e574cc15dd880ae76eff6351f980366d1a07491f270fc3d516",
+      "expected_bytes": 3004355,
+      "http": 200,
+      "returned_bytes": 3004355,
+      "returned_sha256": "26a237c713c481e574cc15dd880ae76eff6351f980366d1a07491f270fc3d516",
+      "matches": true,
+      "etag": "\"6b0f57ee-2dd7c3\""
+    }
+  ]
+}
