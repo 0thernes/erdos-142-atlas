@@ -9,6 +9,10 @@
 
 ## Checksums
 
+Two audit findings concern the replay itself. In the finite SAT driver a saved success belongs to one case, its formula and proof digests, and the checker binaries that processed it (ASTSATROW). A historical empty list of DRUP proof steps is serialized as one line feed. An earlier driver emitted zero bytes for $k=3$ and $N=4$, which stopped the replay at the digest check. The corrected driver recovered the archived formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and four further controls. The CakeML checker accepted all 20 LRAT proofs. The separate archive check compares the identities and recorded verdicts of 312 receipts. [Replay driver and receipts](https://github.com/0thernes/erdos-142-atlas/tree/{{commit}}/grok-dossier/lab/verified_sat)
+
+The historical errata script counted occurrences of the correct decimal for $27^{11}$ as replacements and used a finding's next-action field as its status (ASTERR27). The corrected script preserves the value $5{,}559{,}060{,}566{,}555{,}523$ and addresses the named fields. Applying the script twice to a copy provides a check that the second application makes no further edits. [Errata replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/scripts/apply_errata_2026-12-01.py)
+
 Table 6 counts digest entries at the research-input revision on the title page. Comment lines are excluded. Run `python scripts/make_manifest.py --check` in the release checkout to compare both outer manifests with Git blobs. For an inner manifest, run `sha256sum -c MANIFEST.sha256` from its directory in a checkout with LF line endings.
 
 | file | scope | entries | written by |

@@ -3,12 +3,14 @@
 """Fail-closed replay of finite Grok G2 UNSAT receipts. See README.md."""
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import heapq
 import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -85,8 +87,15 @@ def satisfies_receipt(row, expected):
         and digest(row.get("lrat_sha256"))
         and type(row.get("lrat_bytes")) is int
         and row["lrat_bytes"] > 0
+        and all(row.get(field) == expected[field] for field in ("lrat_sha256", "lrat_bytes") if field in expected)
         and all(row[field] == expected[field] for field in PROOF_FIELDS if field in row)
     )
+
+
+def current_receipt(receipt, expected, tools):
+    return (satisfies_receipt(receipt, expected)
+            and all(receipt.get(field) == expected[field] for field in PROOF_FIELDS)
+            and receipt.get("tool_hashes") == tools)
 
 
 def matching_checkpoints(path, cases, tools):
@@ -98,28 +107,29 @@ def matching_checkpoints(path, cases, tools):
         expected = cases.get(ident)
         if expected is None:
             raise ValueError(f"checkpoint is not in current input: {ident}")
-        if (
-            satisfies_receipt(receipt, expected)
-            and all(receipt.get(field) == expected[field] for field in PROOF_FIELDS)
-            and receipt.get("tool_hashes") == tools
-        ):
+        if current_receipt(receipt, expected, tools):
             if ident in done:
                 raise ValueError(f"duplicate successful current checkpoint: {ident}")
             done.add(ident)
     return done
 
 
-def archival_receipts(path, cases):
-    seen = set()
+def bind_archive(path, cases):
+    bound = {}
     for receipt in jsonl(path):
         ident = key(receipt)
-        if ident in seen or ident not in cases or not satisfies_receipt(receipt, cases[ident]):
+        if ident in bound or ident not in cases or not satisfies_receipt(receipt, cases[ident]):
             raise ValueError(f"invalid, unknown or duplicate archival receipt: {ident}")
-        seen.add(ident)
-    missing = set(cases) - seen
+        bound[ident] = dict(cases[ident], lrat_sha256=receipt["lrat_sha256"], lrat_bytes=receipt["lrat_bytes"])
+    missing = cases.keys() - bound.keys()
     if missing:
         raise ValueError(f"{len(missing)} archival receipts are missing")
-    return len(seen)
+    # Preserve the source-ledger order used for stable historical sharding.
+    return {ident: bound[ident] for ident in cases}
+
+
+def archival_receipts(path, cases):
+    return len(bind_archive(path, cases))
 
 
 def verified_call(args, expected, timeout):
@@ -144,7 +154,8 @@ def write_drup(path, proof):
 
 def replay(row, args, tools):
     # Optional dependency: receipt auditing is usable on low-dependency systems.
-    sys.path.insert(0, str(HERE.parent))
+    if str(HERE.parent) not in sys.path:
+        sys.path.insert(0, str(HERE.parent))
     from g2_sat_cert import cnf
     from pysat.solvers import Solver
 
@@ -154,10 +165,9 @@ def replay(row, args, tools):
         base = Path(temp)
         dimacs, drup, lrat = (base / filename for filename in ("instance.cnf", "proof.drup", "proof.lrat"))
         formula = cnf(k, n, threshold)
-        formula.to_file(str(dimacs))
-        # The recorded G2 digests cover LF-terminated files produced on Linux.
-        if os.linesep != "\n":
-            dimacs.write_bytes(dimacs.read_bytes().replace(b"\r\n", b"\n"))
+        # Write the historical Linux bytes directly, including on Windows.
+        with dimacs.open("w", encoding="ascii", newline="\n") as stream:
+            formula.to_fp(stream)
         if sha(dimacs) != row["cnf_sha256"]:
             raise ValueError(f"CNF hash differs from archived input: {(k, n, r)}")
         with Solver(name="glucose4", bootstrap_with=formula.clauses, with_proof=True) as solver:
@@ -174,6 +184,9 @@ def replay(row, args, tools):
                        "-t", str(args.timeout)], "s VERIFIED", args.timeout)
         if not lrat.is_file() or lrat.stat().st_size == 0:
             raise ValueError("no LRAT output was produced")
+        lrat_hash, size = sha(lrat), lrat.stat().st_size
+        if (lrat_hash, size) != (row["lrat_sha256"], row["lrat_bytes"]):
+            raise ValueError(f"LRAT differs from archived digest or size: {(k, n, r)}")
         verified_call([str(args.cake_lpr), str(dimacs), str(lrat),
                        "--CML_HEAP_SIZE=2048", "--CML_STACK_SIZE=256"], "s VERIFIED UNSAT", args.timeout)
         return {
@@ -181,7 +194,7 @@ def replay(row, args, tools):
             **{field: row[field] for field in PROOF_FIELDS},
             "cnf_sha256_match": True, "drup_sha256_match": True,
             "drat_trim": "VERIFIED", "cake_lpr": "s VERIFIED UNSAT",
-            "lrat_sha256": sha(lrat), "lrat_bytes": lrat.stat().st_size,
+            "lrat_sha256": lrat_hash, "lrat_bytes": size,
             "tool_hashes": tools,
         }
 
@@ -193,8 +206,11 @@ def historical_cost(row):
     return cost
 
 
-def shard_cases(cases, workers):
-    """Assign largest recorded jobs first to the lightest shard, deterministically."""
+def shard_cases(cases, workers, schedule="balanced"):
+    """Offer both the cost-balanced schedule and the original stable round-robin."""
+    if schedule == "historical":
+        ordered = sorted(cases.items(), key=lambda pair: historical_cost(pair[1]))
+        return [ordered[i::workers] for i in range(workers)]
     shards = [[] for _ in range(workers)]
     # Use count as a secondary weight to spread zero-cost rows across workers.
     queue = [(0.0, 0, worker) for worker in range(workers)]
@@ -207,6 +223,56 @@ def shard_cases(cases, workers):
     return shards
 
 
+@contextmanager
+def checkpoint_lock(path):
+    # The sidecar stays at a stable pathname while the receipts file is replaced.
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.with_name(path.name + ".lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def save_receipt(path, receipt, cases, tools):
+    ident = key(receipt)
+    if ident not in cases or not current_receipt(receipt, cases[ident], tools):
+        raise ValueError(f"Cannot save an unverified current receipt: {ident}")
+    with checkpoint_lock(path):
+        if ident in matching_checkpoints(path, cases, tools):
+            return False
+        records = list(jsonl(path)) if path.exists() else []
+        # A crash may leave a scratch file, but never an incomplete JSON line in the checkpoint.
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+            incoming = Path(stream.name)
+        try:
+            with incoming.open("w", encoding="utf-8", newline="\n") as stream:
+                for item in records:
+                    if key(item) != ident:
+                        stream.write(json.dumps(item, sort_keys=True) + "\n")
+                stream.write(json.dumps(receipt, sort_keys=True) + "\n")
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(incoming, path)
+        finally:
+            incoming.unlink(missing_ok=True)
+    return True
+
+
+def checker_path(explicit, name):
+    if explicit is not None:
+        return explicit.resolve(strict=True)
+    found = shutil.which(name)
+    if found:
+        return Path(found).resolve()
+    # Historical hosts installed both programs here without exporting PATH.
+    return (Path("/workspace/tools") / name / name).resolve(strict=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("worker", type=int, nargs="?", default=0)
@@ -214,8 +280,9 @@ def main(argv=None):
     parser.add_argument("--check-archive", action="store_true")
     parser.add_argument("--case", nargs=2, type=int, metavar=("K", "N"),
                         help="replay a single archived problem at its recorded threshold")
-    parser.add_argument("--drat-trim", type=Path, default=Path("/workspace/tools/drat-trim/drat-trim"))
-    parser.add_argument("--cake-lpr", type=Path, default=Path("/workspace/tools/cake_lpr/cake_lpr"))
+    parser.add_argument("--schedule", choices=("balanced", "historical"), default="balanced")
+    parser.add_argument("--drat-trim", type=Path)
+    parser.add_argument("--cake-lpr", type=Path)
     parser.add_argument("--tmp-dir", type=Path)
     parser.add_argument("--timeout", type=int, default=40_000)
     parser.add_argument("--output", type=Path)
@@ -224,37 +291,42 @@ def main(argv=None):
         parser.error("require 0 <= worker < workers and a positive timeout")
     cases = rows()
     archive = HERE / "results.jsonl"
+    cases = bind_archive(archive, cases)
+    selected = cases
     if args.check_archive:
         if args.case:
             parser.error("--check-archive checks the whole receipt ledger")
-        print(f"{archival_receipts(archive, cases)} archived receipt records agree with the instance table; no proofs rerun.")
+        print(f"{len(cases)} archived receipt records agree with the instance table; no proofs rerun.")
         return
     if args.case:
         if args.workers != 1:
             parser.error("--case requires a single worker")
         k, n = args.case
-        cases = {ident: row for ident, row in cases.items() if ident[:2] == (k, n)}
-        if len(cases) != 1:
+        selected = {ident: row for ident, row in cases.items() if ident[:2] == (k, n)}
+        if len(selected) != 1:
             parser.error("no unique archived nontrivial case at the requested k and N")
         default_output = HERE / f"replay-k{k}-n{n}.jsonl"
     else:
         default_output = HERE / f"replay-{args.worker}-of-{args.workers}.jsonl"
-    out = args.output or default_output
-    if out.resolve() == archive.resolve():
-        parser.error("must not overwrite the archival receipt")
-    args.drat_trim, args.cake_lpr = args.drat_trim.resolve(), args.cake_lpr.resolve()
+    out = (args.output or default_output).resolve()
+    inputs = [archive, *(HERE.parent / f"g2_k{k}.jsonl" for k in (3, 4, 5, 6))]
+    if any(out == path.resolve() or (out.exists() and out.samefile(path)) for path in inputs):
+        parser.error("choose an output distinct from all archived input and receipt files")
+    if args.tmp_dir:
+        args.tmp_dir.mkdir(parents=True, exist_ok=True)
+    args.drat_trim = checker_path(args.drat_trim, "drat-trim")
+    args.cake_lpr = checker_path(args.cake_lpr, "cake_lpr")
     tools = {"drat_trim": sha(args.drat_trim), "cake_lpr": sha(args.cake_lpr)}
-    done = matching_checkpoints(out, cases, tools)
-    for ident, row in shard_cases(cases, args.workers)[args.worker]:
+    with checkpoint_lock(out):
+        done = matching_checkpoints(out, cases, tools)
+    for ident, row in shard_cases(selected, args.workers, args.schedule)[args.worker]:
         if ident in done:
             continue
         t = time.monotonic()
         receipt = replay(row, args, tools)
         receipt["total_s"] = round(time.monotonic() - t, 3)
-        data = json.dumps(receipt, sort_keys=True)
-        with out.open("a", encoding="utf-8", newline="\n") as stream:
-            stream.write(data + "\n")
-        print(data, flush=True)
+        if save_receipt(out, receipt, cases, tools):
+            print(json.dumps(receipt, sort_keys=True), flush=True)
 
 
 if __name__ == "__main__":
