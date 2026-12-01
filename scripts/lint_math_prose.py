@@ -35,7 +35,7 @@ ASCII_NAME = re.compile(r"\bErdos\b")
 CURRENCY = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?(?=$|[\s.,;:!?)\]])")
 BASELINE = ROOT / "scripts" / "lint_baseline.json"
 TICKER = re.compile(r"\$[A-Z][A-Z0-9_]{2,}")
-QUOTED = re.compile(r"'[^'\n]*'|\u2018[^\u2019\n]*\u2019|\u201c[^\u201d\n]*\u201d")
+QUOTED = re.compile(r"(?<!\w)'[^'\n]*'(?!\w)|\u2018[^\u2019\n]*\u2019|\u201c[^\u201d\n]*\u201d")
 CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 TEX_ENV = re.compile(r"\\(begin|end)\{([A-Za-z*]+)\}")
 STRUCTURAL = {"unclosed-fence", "unbalanced-tex-env", "invalid-character",
@@ -228,7 +228,7 @@ def _fence_balance(text):
 
 
 def _tex_environment_balance(text):
-    """Environments opened and never closed, as (name, line) pairs."""
+    """Report unmatched environment openings and closings with source lines."""
     problems = []
     stack = []
     text = mask(re.compile(r"\\begin\{(verbatim\*?|lstlisting)\}.*?\\end\{\1\}", re.DOTALL), text)

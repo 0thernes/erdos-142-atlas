@@ -4,7 +4,7 @@
     "AUDIT_DOC_MAP.md": {
       "reason": "generated index of the document titles",
       "counts": {
-        "ascii-Erdos": 8,
+        "ascii-Erdos": 7,
         "ascii-operator": 3
       }
     },
@@ -17,14 +17,14 @@
     "CLAIMS.md": {
       "reason": "generated mirror of register rows that quote source text verbatim",
       "counts": {
-        "ascii-Erdos": 7,
-        "ascii-operator": 192
+        "ascii-Erdos": 8,
+        "ascii-operator": 194
       }
     },
     "LEAN_WILLS.md": {
       "reason": "generated ledger whose rows quote register text verbatim",
       "counts": {
-        "ascii-operator": 31
+        "ascii-operator": 17
       }
     },
     "PREREGISTRATION.md": {
@@ -46,12 +46,6 @@
       "counts": {
         "ascii-Erdos": 1,
         "ascii-operator": 1
-      }
-    },
-    "RESEARCH_ROUTES.md": {
-      "reason": "prose debt in a file this seat has not rewritten yet",
-      "counts": {
-        "odd-dollar": 1
       }
     },
     "THIRD_PARTY_NOTICES.md": {
@@ -96,13 +90,13 @@
       "reason": "the lane files of another seat",
       "counts": {
         "ascii-Erdos": 1,
-        "ascii-operator": 21
+        "ascii-operator": 22
       }
     },
     "mcode-lab/ERDOS_142_INTEGRATION_CHECKLIST.md": {
       "reason": "the probe notes of this seat",
       "counts": {
-        "ascii-Erdos": 1,
+        "ascii-Erdos": 2,
         "ascii-operator": 1
       }
     },
@@ -137,115 +131,173 @@
       "reason": "prose debt in a file this seat has not rewritten yet",
       "counts": {
         "ascii-Erdos": 3,
-        "ascii-operator": 3
+        "ascii-operator": 4
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/01_primary_sources_history.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "odd-dollar": 10
       }
     },
     "research_notes/Erdős 142 Opus research dossier/02_k3_upper_bounds.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
-        "ascii-operator": 13
+        "ascii-operator": 14
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/13_adversarial_critique_errors_inconsistencies.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "odd-dollar": 3
       }
     },
     "research_notes/Erdős 142 Opus research dossier/14_openai_2026_quasipolynomial_preprint.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-operator": 1
       }
     },
+    "research_notes/Erdős 142 Opus research dossier/23_ratio_question_and_erdos_sources.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "odd-dollar": 1
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/26a_imported_lower_bound_claims_novelty.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-Erdos": 1
+      }
+    },
     "research_notes/Erdős 142 Opus research dossier/91_subproblems_attack_plans.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-operator": 1
       }
     },
     "research_notes/Erdős 142 Opus research dossier/92_cross_model_dedup.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-Erdos": 2,
-        "ascii-operator": 80
+        "ascii-operator": 81
       }
     },
     "research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
-        "ascii-Erdos": 77,
-        "ascii-operator": 559
+        "ascii-Erdos": 80,
+        "ascii-operator": 586
       }
     },
     "research_notes/Erdős 142 Opus research dossier/94_gaps_registry.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-Erdos": 14,
-        "ascii-operator": 127
+        "ascii-operator": 128,
+        "odd-dollar": 1
       }
     },
     "research_notes/Erdős 142 Opus research dossier/95_conflicts_register.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-Erdos": 18,
-        "ascii-operator": 140
+        "ascii-operator": 138
       }
     },
     "research_notes/Erdős 142 Opus research dossier/96_null_search_register.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-Erdos": 6,
-        "ascii-operator": 40
+        "ascii-operator": 42,
+        "odd-dollar": 1
       }
     },
     "research_notes/Erdős 142 Opus research dossier/99_qa_audit.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-operator": 61
       }
     },
     "research_notes/Erdős 142 Opus research dossier/V_computation-lit.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-operator": 1
       }
     },
+    "research_notes/Erdős 142 Opus research dossier/V_extra-ratio-question-and-erdos-sources.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "odd-dollar": 1
+      }
+    },
     "research_notes/Erdős 142 Opus research dossier/V_k3-upper.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-operator": 9
       }
     },
     "research_notes/Erdős 142 Opus research dossier/V_openai-2026-preprint.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-operator": 1
       }
     },
+    "research_notes/Erdős 142 Opus research dossier/V_sources.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "odd-dollar": 2
+      }
+    },
     "research_notes/Erdős 142 Opus research dossier/X_codex_astra_top_level.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-Erdos": 1
       }
     },
     "research_notes/Erdős 142 Opus research dossier/X_glm_5_3_atlas_repo.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-Erdos": 1,
         "ascii-operator": 17,
-        "odd-dollar": 1
+        "double-question": 13,
+        "odd-dollar": 2
       }
     },
     "research_notes/Erdős 142 Opus research dossier/X_mcode_lab.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-Erdos": 2,
         "ascii-operator": 52
       }
     },
     "research_notes/Erdős 142 Opus research dossier/X_other_opus_dossier.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
-        "ascii-Erdos": 1
+        "ascii-Erdos": 1,
+        "odd-dollar": 1
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/reconciled/R_formal-ai_digest.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "odd-dollar": 1
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/reconciled/R_k4plus-ratio-sources_digest.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "odd-dollar": 1
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/reconciled/XM_other-opus.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "odd-dollar": 1
       }
     },
     "research_notes/Erdős 142 Opus research dossier/reconciled/XM_post-snapshot-delta.md": {
-      "reason": "the frozen historical dossier of another seat; AGENTS rule 7 forbids rewriting it",
+      "reason": "archived research dossier",
       "counts": {
         "ascii-operator": 1
       }
@@ -253,13 +305,7 @@
     "seats/MERGE_LOG.md": {
       "reason": "the evidence log of another seat",
       "counts": {
-        "ascii-operator": 3
-      }
-    },
-    "seats/astra-claim-review.md": {
-      "reason": "the evidence log of another seat",
-      "counts": {
-        "odd-dollar": 1
+        "ascii-operator": 4
       }
     },
     "seats/grok-audit.md": {
@@ -272,7 +318,7 @@
       "reason": "the evidence log of another seat",
       "counts": {
         "ascii-Erdos": 1,
-        "ascii-operator": 21
+        "ascii-operator": 22
       }
     },
     "seats/mcode-report.md": {
@@ -292,13 +338,6 @@
       "reason": "vendored third-party tree",
       "counts": {
         "ascii-operator": 5
-      }
-    },
-    "white-paper/HARDENING_LOG.md": {
-      "reason": "prose debt in a file this seat has not rewritten yet",
-      "counts": {
-        "ascii-Erdos": 1,
-        "ascii-operator": 1
       }
     }
   }
