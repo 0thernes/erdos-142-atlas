@@ -14,8 +14,14 @@ jobs:
         working-directory: grok-dossier/lean-ci
     steps:
       - uses: actions/checkout@v4
+      - name: Cache the Lean toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-${{ hashFiles('grok-dossier/lean-ci/lean-toolchain') }}-${{ runner.os }}
       - name: Install elan
         run: |
+          if [ -x "$HOME/.elan/bin/lake" ]; then echo "$HOME/.elan/bin" >> "$GITHUB_PATH"; exit 0; fi
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - uses: actions/cache@v4
@@ -24,7 +30,7 @@ jobs:
           key: grok-lean-${{ hashFiles('grok-dossier/lean-ci/lake-manifest.json', 'grok-dossier/lean-ci/lean-toolchain') }}
       - name: Fetch dependencies and the Mathlib cache
         run: lake exe cache get
-      - name: Compile the Mathlib-dependent Lean files (unmodified copies)
+      - name: Compile the Mathlib-dependent Lean files (unmodified copies, dependency waves in parallel)
         run: ./run_all.sh ../.. | tee results.txt
       - name: Check expected outcomes (tamper test must fail, all others compile)
         run: ./expect.sh < results.txt

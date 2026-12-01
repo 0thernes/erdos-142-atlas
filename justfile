@@ -61,6 +61,32 @@ audit:
 reproduce: tables standard lab test verify halves crosscheck pack manifest
     @echo "Reproduction complete. Erdos #142 remains open."
 
+# --- paper series, Lean and the Grok CI checks (added round 5, Grok seat) ---
+
+# build the five papers (amsart LaTeX, needs pandoc + xelatex + bibtex) and verify their appendices
+papers:
+    {{py}} papers/suite/build.py
+
+# fast text and number checks run by the grok-papers-check workflow (stdlib only, seconds)
+check:
+    {{py}} -B papers/suite/tools/lint_text.py --repo --quiet
+    {{py}} -B papers/suite/tools/check_numbers.py
+    {{py}} -B grok-dossier/tools/no_sorry_gate.py
+    {{py}} -B grok-dossier/lean-coverage/lean_coverage.py
+    {{py}} -B scripts/novelty_gate.py
+
+# core-Lean kernel checks (Lean 4.35.0 via elan; theorems checked in parallel shards)
+lean-core:
+    bash grok-dossier/lean-core/run.sh
+
+# Mathlib-dependent Lean files, unmodified, in dependency waves (needs the cached Mathlib in grok-dossier/lean-ci)
+lean-mathlib:
+    cd grok-dossier/lean-ci && lake exe cache get && ./run_all.sh ../.. | tee results.txt && ./expect.sh < results.txt
+
+# what the required Grok workflows run, locally
+ci-local: check test lean-core
+    @echo "Grok CI checks passed locally."
+
 # all of the above
 all: tables lab test verify halves
 
