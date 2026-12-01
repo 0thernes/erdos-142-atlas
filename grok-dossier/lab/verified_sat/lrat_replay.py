@@ -124,12 +124,22 @@ def archival_receipts(path, cases):
 
 def verified_call(args, expected, timeout):
     proc = subprocess.run(args, capture_output=True, text=True, errors="replace", timeout=timeout)
-    verdicts = [line for raw in proc.stdout.splitlines() if (line := raw.strip()).split()[:1] == ["s"]]
+    lines = (line.strip() for line in proc.stdout.splitlines())
+    verdicts = [line for line in lines if line.split(maxsplit=1)[:1] == ["s"]]
     if proc.returncode != 0 or verdicts != [expected]:
         raise ValueError(
             f"{args[0]} did not verify (exit={proc.returncode}, statuses={verdicts!r}): "
             f"{proc.stderr[-400:]}"
         )
+
+
+def write_drup(path, proof):
+    """Stream the G2 archive's LF-delimited format, including its final newline."""
+    with path.open("w", encoding="ascii", newline="\n") as stream:
+        if not proof:
+            stream.write("\n")
+        for line in proof:
+            stream.write(line + "\n")
 
 
 def replay(row, args, tools):
@@ -156,9 +166,7 @@ def replay(row, args, tools):
             proof = solver.get_proof()
         if proof is None:
             raise ValueError("solver did not emit a DRUP proof")
-        with drup.open("w", encoding="ascii", newline="\n") as stream:
-            for line in proof:
-                stream.write(line + "\n")
+        write_drup(drup, proof)
         del proof
         if sha(drup) != row["proof_sha256"]:
             raise ValueError(f"DRUP hash differs from archived input: {(k, n, r)}")

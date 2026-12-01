@@ -1,11 +1,11 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `14c59c1dbaefb34b118fe7337bf5bdccb4a84044`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `49309abc78526137eab4eb482702d2324e851eea`. The source commit identifies the input artifacts for this rendering.
 
 **Register sources of every chart and table.**
 
 - `FINDINGS.tsv`  
-  `67a15e6a43de3f0b7147d4015906c2488d2d5356d87e5b9878d6b9e2d36bbfae`
+  `48ced45dd382655684b41244cd167fc047596e238e9ac77bba08bd134139c242`
 - `BOUND_ZOO.csv`  
   `4cb42c1db9cb287d5c31d95d9d90b23e85c70d4e9029deadda8c6a6635a418f4`
 - `ZONES.csv`  
@@ -17,9 +17,9 @@ These SHA-256 values identify Git blob bytes at source commit `14c59c1dbaefb34b1
 - `seats/grok-google-ai-conflicts.tsv`  
   `244f50c971072d423370c9d4be94fa2215037bcfc98663bceb8cd732cccd4794`
 - `lab/out/coverage.csv`  
-  `9867ab3fb49f245ed90fd8bcbd6b47ac414b59c98623c2b995fc86f306890c9a`
+  `551b2d0f2a97b55e5328765e760630175c9372ceef7ea411d5e0ccee01e1cebd`
 - `lab/out/dedupe.json`  
-  `4a843809d716d6a129cc1ee902154e5203e86304fd85fde422a015e14fbb73ae`
+  `0800fa8d8662307ea06602a09eadb6e600a66f9753bc34b22619e0639dec016d`
 - `grok-dossier/beta_ladder/ladder.json`  
   `b51f740d10218a8cd5d734bc49dae55e7b457021ed861ca2bc8c188359f4697a`
 - `papers/suite/data/lc_table.json`  

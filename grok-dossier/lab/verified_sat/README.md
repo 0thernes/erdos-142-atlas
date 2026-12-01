@@ -49,3 +49,9 @@ verdict from each checker. A timeout aborts that run. New receipts carry the sou
 and executable hashes. The driver resumes from successful entries matching the
 current inputs and executables. To replay the full table in partitions, invoke
 `lrat_replay.py WORKER WORKERS` once per worker, using distinct output files.
+
+**computer-assisted.** A fresh replay reproduced the archived CNF, DRUP and LRAT
+hashes of all 16 cases with zero DRUP proof lines, plus $(k,N)=(3,12),(4,13),(5,21),(6,22)$.
+Each of the 20 LRATs received `s VERIFIED UNSAT`. The G2 writer serializes a
+zero-line DRUP as a single LF byte. Its SHA-256 starts with `01ba4719`.
+The empty-proof regression pins that convention to the source row for $(3,4)$.
