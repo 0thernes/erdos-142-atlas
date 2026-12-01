@@ -775,7 +775,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | Thm5_13 | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove U(N) below N/2 for N at least 17 from the dual certificates, and the limit bound from subadditivity |
 | Thm5_4 | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | state the finite certificate inequality as a decidable proposition and add a kernel checker for the ten-million-state certificates |
 | U_subadditive | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | replay the subadditivity proof in GrokU and apply it in Lemma 5.12 |
-| beta4_27_eq | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | decide whether the four-term cutoff 27 density is exactly 11/27 by searching for a period-27 equality witness, or record the strict inequality |
+| beta4_27_eq | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | test equality at cutoff 27 by seeking an admissible word of density 11/27 with period a multiple of 27 greater than 27; a strict drop requires a certified upper bound below 11/27 |
 | r3_212_in_window | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | produce a checkable proof for r_3(212) in 43 or 44; both solvers returned UNKNOWN after four hours, so a proof-producing rerun needs a longer budget |
 | r3_le_U | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove r_3(N) at most U(N) with an integral-point argument for the linear programme value |
 
@@ -1339,7 +1339,6 @@ Colliding identifiers: **18**.
 | verify | 31 |
 | write | 31 |
 | apply | 31 |
-| decide | 31 |
 | document | 31 |
 | re-read | 31 |
 | repeat | 31 |

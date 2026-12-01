@@ -69,7 +69,7 @@ _CHALLENGE_WILL = {
     "Cor54_hyps_hold": "discharge the 13 certified lines and the bound r_3(211) at most 43 as Lean hypotheses",
     "Cor54_finite_window": "prove the finite comparison on 45 at most n at most 210 by decide, or import it as a computation",
     "Thm5_13": "prove U(N) below N/2 for N at least 17 from the dual certificates, and the limit bound from subadditivity",
-    "beta4_27_eq": "decide whether the four-term cutoff 27 density is exactly 11/27 by searching for a period-27 equality witness, or record the strict inequality",
+    "beta4_27_eq": "test equality at cutoff 27 by seeking an admissible word of density 11/27 with period a multiple of 27 greater than 27; a strict drop requires a certified upper bound below 11/27",
     "r3_212_in_window": "produce a checkable proof for r_3(212) in 43 or 44; both solvers returned UNKNOWN after four hours, so a proof-producing rerun needs a longer budget",
     "Erdos142_unconstrained": "retire the tautological form: it is not the intended problem, so the placeholder should be dropped in favour of the function-class version",
     "Erdos142_regularly_varying": "state the intended function class as an explicit hypothesis and check the regularly varying representative against the exact values",
