@@ -4,6 +4,8 @@ Five papers built from one state of this repository. Each is published as Markdo
 
 Each volume prints its full research-input revision. The generated facts and page-count table belong to that edition. The appendix verifier checks the four digest lists against the corresponding Git blobs and the printed PDF entries. [Edition facts](generated/facts.json) · [PDF page counts](generated/pages.json) · [Original v0.4.0 volumes](https://github.com/0thernes/erdos-142-atlas/tree/v0.4.0/papers/suite)
 
+On December 1, 2026, a fresh SAT proof replay regenerated and checked all 312 finite interval cases and all 26 cyclic cases. [Interval receipts](../../grok-dossier/lab/verified_sat/replay-2026-12-01/README.md) · [Cyclic receipts](../../grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md)
+
 Read the [frontier addendum](FRONTIER-ADDENDUM.md) alongside P1 for the expanded density tables, the exact walk comparison, and the contributor and priority record. The [v0.4.0 scientific and checksum corrections](ERRATA-v0.4.0.md) identify the completed 26-site certificate, the general boundary proof, the modulus-five interval and the source commit for all 61 appendix digests.
 
 | | paper | Markdown | PDF |
