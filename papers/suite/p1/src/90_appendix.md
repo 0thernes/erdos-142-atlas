@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `6e6d24b36ab109ed81ffdf00fcc7671cfa4cb1f3`. The release tag also contains the rendered papers and finalized manifests.
+These SHA-256 values identify Git blob bytes at source commit `26b0d9c9ea289b523b9a45eb59c049e4508c2c12`. The release tag also contains the rendered papers and finalized manifests.
 
 **Table 5 (Grok certificates).**
 
@@ -53,4 +53,4 @@ These SHA-256 values identify Git blob bytes at source commit `6e6d24b36ab109ed8
 - `papers/suite/common/refs.bib`  
   `fed05e395814fb5baa881428cb57666aee25747d6ab0c711c7f517aac4aa5c65`
 
-**Build environment.** pandoc unavailable, xelatex unavailable, dot unavailable, Python 3.12.10. Rebuild with `python papers/suite/build.py`.
+**Build environment.** pandoc 3.14, xelatex unavailable, dot - graphviz version 16.1.2 (20261121.0218), Python 3.12.10. Rebuild with `python papers/suite/build.py`.

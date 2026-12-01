@@ -2,6 +2,8 @@
 
 These corrections apply to edition 3.0 of P1 and its four companion papers. The published Markdown and PDFs are preserved at the release tag. The edition identifies the repository state from which its inputs were taken. [Build commit](https://github.com/0thernes/erdos-142-atlas/tree/0849561200d05c8f36f3b224404ab837e8d3c9a3) · [Tagged edition](https://github.com/0thernes/erdos-142-atlas/tree/0e22b634b8d5fb537169c174ad95725936da0a39/papers/suite)
 
+The later rendering on `main` prints input revision `26b0d9c9ea289b523b9a45eb59c049e4508c2c12` across all five volumes. Its page counts and checksums are recorded in the series guide. The checksum comparisons and page counts below describe the tagged edition. [Series guide](README.md)
+
 The [frontier addendum](FRONTIER-ADDENDUM.md) updates P1's record and novelty tables with the later computations, corrects the extent of the deposited cyclic sweep, and gives the evidence for the comparison of extremal quantum-walk defects.
 
 ## P1 Tables 4–5 and P2 §7.1 — the completed 26-site certificate
@@ -38,7 +40,7 @@ In the proof of Theorem 5.13, read the 24-site fraction as **57044927/(5 × 10�
 
 At the release commit `0e22b634b8d5fb537169c174ad95725936da0a39`, **59 of the 61** still match. The two exceptions are P2's `MANIFEST.sha256` and `RELEASE_MANIFEST.sha256`. Both changed during release finalization. Each outer manifest omits itself and the other outer manifest. The tagged root manifest contains 1,491 entries. P1 §9 also names a root `MANIFEST.json`. The two outer manifests in the tag are the SHA-256 text files named above. [Source manifests and their exclusions](../../scripts/make_manifest.py) · [Tagged root manifest](https://github.com/0thernes/erdos-142-atlas/blob/0e22b634b8d5fb537169c174ad95725936da0a39/MANIFEST.sha256)
 
-From a clone with the build commit available, run the following from the repository root. The PDF check uses `pypdf`. Omitting `--pdf` checks Markdown, source appendices and Git blobs with the Python standard library.
+For the historical comparison below, run these commands in a checkout containing the tagged papers and their corrected verifier. In the current working edition the same default verification uses the source revision declared by those papers. The PDF check uses `pypdf`. Omitting `--pdf` checks Markdown, source appendices and Git blobs with the Python standard library. [Working build and page counts](README.md)
 
 ```sh
 python -B papers/suite/tools/verify_appendices.py --pdf
@@ -47,6 +49,6 @@ python -B lab/astra_boundary/check.py
 python -B lab/astra_heisenberg/published_spectra.py
 ```
 
-As a negative control, `python -B papers/suite/tools/verify_appendices.py --source-ref v0.4.0` reports precisely the two P2 digest mismatches and exits with status 1 for this edition. Matching an artifact digest verifies its identity. The certificate and proof checks above address separate mathematical questions.
+When run on the papers built from `0849561`, the negative control `python -B papers/suite/tools/verify_appendices.py --source-ref v0.4.0` reports precisely the two P2 digest mismatches and exits with status 1. Later working editions have their own source commits and comparison results. Matching an artifact digest verifies its identity. The certificate and proof checks above address separate mathematical questions.
 
 The verifier now reads the build commit printed in the published volumes. In later editions it also checks the revision printed in the digest appendices and their Markdown sources. All declarations must resolve to one Git commit. Regenerating the working facts file can change its revision while older volumes are still on disk. The verifier continues to test those volumes against their own declared commit. An explicit `--source-ref` compares the same printed digests with the selected revision. [Appendix verifier](tools/verify_appendices.py)

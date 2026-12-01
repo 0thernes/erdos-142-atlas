@@ -1,13 +1,13 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `6e6d24b36ab109ed81ffdf00fcc7671cfa4cb1f3`. The release tag also contains the rendered papers and finalized manifests.
+These SHA-256 values identify Git blob bytes at source commit `26b0d9c9ea289b523b9a45eb59c049e4508c2c12`. The release tag also contains the rendered papers and finalized manifests.
 
 **Register sources of every chart and table.**
 
 - `FINDINGS.tsv`  
-  `a9d4de2f7ac21eafadcd4f1b6a8053645619968839f05d18f844c5835b8c9967`
+  `278c0c3ece4941306b85e685f893fa1b18bf13fb3b3c88a42775e91aaffc6d64`
 - `BOUND_ZOO.csv`  
-  `85cadf854e530a086b5cd4bb18642e20b8a1d3010a98be59e2d301df22df0b5b`
+  `b8f9e9a78e45a093d3d78ee95349aef360d3c53ea0638a633d353d54086d00a5`
 - `ZONES.csv`  
   `2541a40ff3364a63a061f47b219dac1e57f64743a46657e88481335a8202a8d1`
 - `PORTALS.csv`  
@@ -17,9 +17,9 @@ These SHA-256 values identify Git blob bytes at source commit `6e6d24b36ab109ed8
 - `seats/grok-google-ai-conflicts.tsv`  
   `244f50c971072d423370c9d4be94fa2215037bcfc98663bceb8cd732cccd4794`
 - `lab/out/coverage.csv`  
-  `12585391cfe4a7296168aa3daec521c7dbbd1d1e8d1b30266c50b9fbfd7742ff`
+  `d17a5688365ed5f9118784518316c2df17cd962f0a1e31e3d8e3f6efa5331a77`
 - `lab/out/dedupe.json`  
-  `d842b6dd34ac7a67db7084719b0acde60cdce4caa50faa0b89cfb2dec5dc849b`
+  `97834b654d5ef18306da8b5dfcc6bb176dad797651f39fb7c5b8bda4f2ba1e67`
 - `grok-dossier/beta_ladder/ladder.json`  
   `b51f740d10218a8cd5d734bc49dae55e7b457021ed861ca2bc8c188359f4697a`
 - `papers/suite/data/lc_table.json`  
@@ -32,4 +32,4 @@ These SHA-256 values identify Git blob bytes at source commit `6e6d24b36ab109ed8
 - `papers/suite/tools/suite_data.py`  
   `aa9f2a94d2e371e3a9a99ef2218e92b9dab7167352e0e4c167b1120420f86df9`
 
-**Build environment.** pandoc unavailable, xelatex unavailable, dot unavailable, Python 3.12.10. Rebuild with `python papers/suite/build.py`.
+**Build environment.** pandoc 3.14, xelatex unavailable, dot - graphviz version 16.1.2 (20261121.0218), Python 3.12.10. Rebuild with `python papers/suite/build.py`.

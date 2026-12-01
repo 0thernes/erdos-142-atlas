@@ -6,7 +6,7 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 | `lab` | 238 |
 | `grok-dossier` | 210 |
 | `"research_notes` | 186 |
-| `papers` | 138 |
+| `papers` | 152 |
 | `neon4-dossier` | 109 |
 | `(root files)` | 74 |
 | `scripts` | 46 |

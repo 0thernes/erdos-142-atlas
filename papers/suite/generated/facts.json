@@ -45,8 +45,8 @@
    "window": 1
   },
   "bound_zoo_rows": 120,
-  "commit": "a63c18e",
-  "commits": 185,
+  "commit": "26b0d9c",
+  "commits": 186,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -174,7 +174,7 @@
    "mcode-lab": 44,
    "neon4-dossier": 109,
    "opus-dossier": 35,
-   "papers": 138,
+   "papers": 152,
    "repo-checklist": 7,
    "scripts": 46,
    "seats": 46,
@@ -232,7 +232,7 @@
    "v0.3.7",
    "v0.4.0"
   ],
-  "tracked_files": 1516,
+  "tracked_files": 1530,
   "version": "0.4.0",
   "xref_corrects_edges": 14,
   "xref_edges": 301,
