@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Check the printed lower-bound constants for r_3(N) (P1, Table A and Table B).
+
+A construction r_3(N) >= N 2^{-(C2+o(1)) sqrt(log_2 N)} is the same statement as
+r_3(N) >= N exp(-(C2 sqrt(ln 2)+o(1)) sqrt(ln N)), because
+2^{-C2 sqrt(log_2 N)} = exp(-C2 ln 2 sqrt(ln N / ln 2)) = exp(-C2 sqrt(ln 2) sqrt(ln N)).
+
+The script recomputes every printed decimal with 30-digit decimal arithmetic.
+Values printed with "approximately" must be rounded to nearest; values printed
+with "<" must be upper bounds (rounded up).  Exit status 1 on any mismatch.
+Standard library only.
+"""
+from decimal import Decimal as Dec, getcontext, ROUND_HALF_EVEN
+import sys
+
+getcontext().prec = 30
+LN2 = Dec(2).ln()
+
+
+def nat_from_ratio(num, den):
+    """Natural-log constant 2 sqrt(ln(num/den))."""
+    return 2 * (Dec(num) / Dec(den)).ln().sqrt()
+
+
+def base2_from_ratio(num, den):
+    """Base-2 constant 2 sqrt(log_2(num/den))."""
+    return 2 * ((Dec(num) / Dec(den)).ln() / LN2).sqrt()
+
+
+def rounded(x, places):
+    return x.quantize(Dec(1).scaleb(-places), rounding=ROUND_HALF_EVEN)
+
+
+CHECKS = []
+
+
+def near(label, value, printed):
+    places = len(printed.split(".")[1])
+    ok = rounded(value, places) == Dec(printed)
+    CHECKS.append((ok, f"{label}: {value} ~ {printed}"))
+
+
+def below(label, value, printed):
+    ok = value < Dec(printed)
+    CHECKS.append((ok, f"{label}: {value} < {printed}"))
+
+
+# Elsholtz-Hunter-Proske-Sauermann 2024 (arXiv:2406.12290)
+near("EHPS natural", nat_from_ratio(24, 7), "2.220039")
+near("EHPS base 2", base2_from_ratio(24, 7), "2.666539")
+near("EHPS base 2 (as printed by Elsholtz-Roth)", base2_from_ratio(24, 7), "2.6665")
+near("sqrt(7/24)", (Dec(7) / 24).sqrt(), "0.540062")
+# 555tery (Lean; seats/astra-constant-replay.md)
+near("555tery natural", nat_from_ratio(250, 73), "2.219010")
+near("555tery base 2", base2_from_ratio(250, 73), "2.665303")
+# Behrend 1946: base 2 constant 2 sqrt 2, natural 2 sqrt(2 ln 2)
+near("Behrend base 2", 2 * Dec(2).sqrt(), "2.828427")
+near("Behrend natural", 2 * (2 * LN2).sqrt(), "2.354820")
+# Elsholtz-Roth 2026 (arXiv:2611.40206v1, Theorem 1.2): C2 < 2.60685
+er_nat_bound = Dec("2.60685") * LN2.sqrt()
+below("Elsholtz-Roth natural bound", er_nat_bound, "2.17035")
+# Consistency: the c = 0.554993 of the (Z/mZ)^n construction gives
+# 2 sqrt(log_2(1/c^2)), which agrees with the stated bound to the printed precision.
+c = Dec("0.554993")
+from_c = 2 * ((1 / (c * c)).ln() / LN2).sqrt()
+CHECKS.append((abs(from_c - Dec("2.60685")) < Dec("0.000001"), f"Elsholtz-Roth from c: {from_c} ~ 2.60685"))
+# Ordering: a smaller constant is a better construction.
+CHECKS.append((er_nat_bound < nat_from_ratio(250, 73) < nat_from_ratio(24, 7),
+               "order: Elsholtz-Roth < 555tery < EHPS (natural)"))
+CHECKS.append((250 * 7 < 24 * 73, "250/73 < 24/7 via 250*7 < 24*73"))
+
+failed = [msg for ok, msg in CHECKS if not ok]
+for ok, msg in CHECKS:
+    print("ok  " if ok else "FAIL", msg)
+sys.exit(1 if failed else 0)

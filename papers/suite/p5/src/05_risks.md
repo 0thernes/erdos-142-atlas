@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | K1 | common-mode AI error in generators and verifiers | M | H | separately written verifiers, exact arithmetic, kernel checks ([P2, §5]) | no human has checked any argument |
 | K2 | false novelty | H | M | logged searches; novelty gate | MathSciNet/zbMATH not searched; six past failures |
-| K3 | unrefereed inputs | M | M | conditional statements; refereed fallback stated | Raghavan, Bloom–Sisask, Ergezer are preprints |
+| K3 | unrefereed inputs | M | M | conditional statements; refereed fallback stated | Raghavan, Bloom–Sisask, Ergezer and Elsholtz–Roth (lower-bound constant, 30 Nov 2026) are preprints |
 | K4 | social-media sources | L | L | cited only for public remarks | — |
 | K5 | single implementations | M | M | marked in every table | LC rows 87–92, abelian controls, $D=18$ lab value |
 | K6 | shared-repository hazards (concurrent edits, drift of generated files) | H | M | fixed-point CI; pathspec commits; handoffs | prose and secondary manifests are not fixed-point checked |
