@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `0a9fde810e617c2afc3790e1eb54ebf788281f57`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `d858d578788adbed220355f77032381cb6422152`. The source commit identifies the input artifacts for this rendering.
 
 **Register sources of every chart and table.**
 
@@ -30,6 +30,6 @@ These SHA-256 values identify Git blob bytes at source commit `0a9fde810e617c2af
 **Generator.**
 
 - `papers/suite/tools/suite_data.py`  
-  `24d9b420aa32ebc2b0872a2de8f36d1d3981c9d4ee7214ff6a476dd8cdefba86`
+  `5b7b08b9a3c8dc5917bd29e173a8c07c5b9f099be09bdeab366d7c55a0b25bce`
 
 **Build environment.** pandoc 3.14, Tectonic 0.17.0, dot unavailable, Python 3.12.10. Rebuild with `python papers/suite/build.py`.
