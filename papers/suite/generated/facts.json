@@ -1,0 +1,371 @@
+{
+ "facts": {
+  "alex_only": 8,
+  "baseline_v037": {
+   "A": 29,
+   "B": 16,
+   "C": 39,
+   "D": 376,
+   "E": 8
+  },
+  "bound_zoo_by_label": {
+   "computer-assisted": 44,
+   "derived": 14,
+   "paper-only": 2,
+   "proof-checked": 11,
+   "reported": 18,
+   "unverified": 1,
+   "verified": 25
+  },
+  "bound_zoo_by_type": {
+   "bounded-difference": 12,
+   "bounds": 8,
+   "conjecture": 1,
+   "deduction": 1,
+   "derived": 1,
+   "empirical": 1,
+   "entropy": 1,
+   "exact": 31,
+   "exact and two-sided": 1,
+   "exact asymptotic": 2,
+   "exact relaxation": 1,
+   "exact separation threshold": 1,
+   "exact-partial": 1,
+   "finite ratio": 3,
+   "finite relaxation": 1,
+   "identity": 1,
+   "lower": 9,
+   "numerical": 1,
+   "open": 1,
+   "sandwich": 3,
+   "strength-note": 1,
+   "theorem": 8,
+   "two-sided": 8,
+   "upper": 16,
+   "window": 1
+  },
+  "bound_zoo_rows": 115,
+  "commit": "39fd344",
+  "commits": 145,
+  "conflicts_by_type": {
+   "citation": 2,
+   "convention": 9,
+   "definition": 1,
+   "label": 1,
+   "logic": 4,
+   "method": 1,
+   "provenance": 1,
+   "range": 3,
+   "range/strength": 2,
+   "revision": 1,
+   "status": 3,
+   "status/range": 1,
+   "strength": 7,
+   "value": 15,
+   "version": 1,
+   "witness": 1
+  },
+  "conflicts_unique": 53,
+  "dedupe_counts": {
+   "conflict_register_rows": 53,
+   "conflicts_retained": 1,
+   "cycles_detected": 1,
+   "duplicates_merged": 0,
+   "input_claims": 542,
+   "merged_claims": 542,
+   "schema_violations": 8,
+   "subsumption_edges": 0
+  },
+  "dedupe_cycles": [
+   [
+    "GAUGE_ANSWER",
+    "GAUGE_R"
+   ]
+  ],
+  "dedupe_schema_violations": [
+   "FO05:invalid_class:derived",
+   "FO06:invalid_class:derived",
+   "FO07:invalid_class:derived",
+   "FO09:invalid_class:derived",
+   "FO21:invalid_class:derived",
+   "FO25:invalid_class:derived",
+   "FO26:invalid_class:derived",
+   "FO28:invalid_class:speculation"
+  ],
+  "dedupe_strata": {
+   "asymptotic": 115,
+   "construction": 49,
+   "meta": 149,
+   "object": 229
+  },
+  "findings_by_class": {
+   "blindspot": 48,
+   "bug": 15,
+   "concern": 45,
+   "conflict": 29,
+   "dilemma": 9,
+   "error": 92,
+   "gap": 118,
+   "hole": 13,
+   "issue": 86,
+   "problem": 40
+  },
+  "findings_by_label": {
+   "computer-assisted": 107,
+   "conjecture": 5,
+   "derived": 134,
+   "paper-only": 1,
+   "proof-checked": 7,
+   "reported": 61,
+   "speculation": 6,
+   "unverified": 2,
+   "verified": 172
+  },
+  "findings_by_owner": {
+   "Astra lane": 52,
+   "Atlas owners (original register)": 164,
+   "Grok": 189,
+   "MCode lane": 35,
+   "Neon lane": 19,
+   "Shared (novelty gate)": 1,
+   "Unattributed (shared scripts/gen_tables.py)": 35
+  },
+  "findings_by_status": {
+   "accepted": 46,
+   "fixed": 63,
+   "open": 375,
+   "refuted": 10,
+   "unknown": 1
+  },
+  "findings_by_zone": {
+   "All": 8,
+   "Anything": 7,
+   "Bizarre": 10,
+   "Creepy": 34,
+   "D-flow": 2,
+   "Distorted": 64,
+   "Everything": 34,
+   "Illogical": 47,
+   "Insane": 1,
+   "Irrational": 7,
+   "Meta": 88,
+   "N-flow": 5,
+   "Nonsense": 5,
+   "Nothing": 5,
+   "Opposite": 28,
+   "Psycho": 25,
+   "Strange": 15,
+   "Uncanny Valley": 21,
+   "Unknown": 34,
+   "Unreasonable": 9,
+   "Unusual": 3,
+   "Weird": 43
+  },
+  "findings_rows": 495,
+  "inventory": {
+   "(root files)": 74,
+   ".cursor": 1,
+   ".github": 8,
+   "LICENSES": 1,
+   "data": 1,
+   "docs": 30,
+   "erdos142-codex-computation": 6,
+   "erdos142-opus-computation": 264,
+   "evals": 1,
+   "examples": 1,
+   "google-ai-search": 9,
+   "grok-dossier": 188,
+   "lab": 210,
+   "lean": 13,
+   "mcode-lab": 44,
+   "neon4-dossier": 163,
+   "opus-dossier": 35,
+   "papers": 67,
+   "repo-checklist": 5,
+   "reports": 1,
+   "research_notes": 186,
+   "scripts": 38,
+   "seats": 45,
+   "tsotchke": 32,
+   "white-paper": 17
+  },
+  "ledger_by_status": {
+   "computer-verified-certificate": 23,
+   "computer-verified-certificate (single implementation)": 1,
+   "conjectured": 2,
+   "derived": 7,
+   "derived+computer-verified-certificate": 1,
+   "lean-kernel-checked": 9,
+   "lean-kernel-checked (with sorry)": 1,
+   "paper-proof": 1,
+   "refuted": 4,
+   "reported-external": 3,
+   "reported-external; Lean replay by Astra": 1
+  },
+  "ledger_rows": 53,
+  "portals_by_distance": {
+   "far": 28,
+   "medium": 30,
+   "near": 30
+  },
+  "portals_by_type": {
+   "heuristic": 26,
+   "metaphor": 20,
+   "method": 18,
+   "theorem": 24
+  },
+  "portals_rows": 88,
+  "register_conflicts": {
+   "closed": 51,
+   "handed off": 2,
+   "items": 53,
+   "open": 0
+  },
+  "register_errata": {
+   "closed": 19,
+   "handed off": 13,
+   "items": 32,
+   "open": 0
+  },
+  "register_findings_closed": 119,
+  "register_sweep": {
+   "closed": 19,
+   "handed off": 12,
+   "items": 33,
+   "open": 2
+  },
+  "tags": [
+   "v0.3.5",
+   "v0.3.6",
+   "v0.3.7"
+  ],
+  "tracked_files": 1440,
+  "version": "0.4.0",
+  "xref_corrects_edges": 12,
+  "xref_edges": 289,
+  "xref_group_edges": {
+   "Astra lane -> Astra lane": 5,
+   "Astra lane -> Grok": 1,
+   "Astra lane -> Neon lane": 1,
+   "Astra lane -> Unattributed (shared scripts/gen_tables.py)": 1,
+   "Atlas owners (original register) -> Errata": 1,
+   "Atlas owners (original register) -> Grok": 1,
+   "Atlas owners (original register) -> Sweep": 1,
+   "Grok -> Astra lane": 9,
+   "Grok -> Atlas owners (original register)": 115,
+   "Grok -> Conflicts": 2,
+   "Grok -> Errata": 41,
+   "Grok -> Grok": 37,
+   "Grok -> MCode lane": 10,
+   "Grok -> Neon lane": 3,
+   "Grok -> Sweep": 10,
+   "Grok -> Unattributed (shared scripts/gen_tables.py)": 9,
+   "MCode lane -> Atlas owners (original register)": 4,
+   "MCode lane -> Conflicts": 2,
+   "MCode lane -> Grok": 7,
+   "MCode lane -> MCode lane": 3,
+   "MCode lane -> Unattributed (shared scripts/gen_tables.py)": 2,
+   "Neon lane -> Atlas owners (original register)": 11,
+   "Neon lane -> MCode lane": 3,
+   "Shared (novelty gate) -> Atlas owners (original register)": 2,
+   "Shared (novelty gate) -> Errata": 3,
+   "Shared (novelty gate) -> Grok": 1,
+   "Unattributed (shared scripts/gen_tables.py) -> Atlas owners (original register)": 2,
+   "Unattributed (shared scripts/gen_tables.py) -> Grok": 2
+  },
+  "xref_most_cited": [
+   [
+    "C13",
+    8
+   ],
+   [
+    "C18",
+    7
+   ],
+   [
+    "B03",
+    6
+   ],
+   [
+    "C01",
+    4
+   ],
+   [
+    "MC02",
+    4
+   ],
+   [
+    "GR97",
+    4
+   ],
+   [
+    "E28",
+    3
+   ],
+   [
+    "B04",
+    3
+   ],
+   [
+    "E21",
+    3
+   ],
+   [
+    "C24",
+    3
+   ],
+   [
+    "GR171",
+    3
+   ],
+   [
+    "C28",
+    3
+   ]
+  ],
+  "zones_by_status": {
+   "mapped": 80
+  },
+  "zones_rows": 80
+ },
+ "sources": {
+  "alex_only": "grok-dossier/alex_only.tsv",
+  "baseline_v037": "grok-dossier/tools/make_open_issues.py BASELINE",
+  "bound_zoo_by_label": "BOUND_ZOO.csv label",
+  "bound_zoo_by_type": "BOUND_ZOO.csv type",
+  "bound_zoo_rows": "BOUND_ZOO.csv",
+  "commit": "git rev-parse HEAD (build time)",
+  "commits": "git rev-list --count HEAD",
+  "conflicts_by_type": "conflict files, type",
+  "conflicts_unique": "seats/CONFLICTS.tsv + seats/grok-google-ai-conflicts.tsv (unique ids)",
+  "dedupe_counts": "lab/out/dedupe.json counts",
+  "dedupe_cycles": "lab/out/dedupe.json cycles",
+  "dedupe_schema_violations": "lab/out/dedupe.json schema_violations_claims",
+  "dedupe_strata": "lab/out/dedupe.json stratification",
+  "findings_by_class": "FINDINGS.tsv class",
+  "findings_by_label": "FINDINGS.tsv label",
+  "findings_by_owner": "FINDINGS.tsv ids, owner rule of grok-dossier/tools/make_open_issues.py",
+  "findings_by_status": "FINDINGS.tsv status",
+  "findings_by_zone": "FINDINGS.tsv zone",
+  "findings_rows": "FINDINGS.tsv",
+  "inventory": "git ls-files",
+  "ledger_by_status": "seats/grok-results-ledger.tsv status",
+  "ledger_rows": "seats/grok-results-ledger.tsv",
+  "portals_by_distance": "PORTALS.csv distance",
+  "portals_by_type": "PORTALS.csv type",
+  "portals_rows": "PORTALS.csv",
+  "register_conflicts": "conflict files + resolutions.tsv",
+  "register_errata": "grok-dossier/errata_status.tsv",
+  "register_findings_closed": "FINDINGS.tsv status",
+  "register_sweep": "grok-dossier/open_issues_sweep.tsv + resolutions.tsv",
+  "tags": "git tag --list v*",
+  "tracked_files": "git ls-files",
+  "version": "VERSION",
+  "xref_corrects_edges": "FINDINGS.tsv text: 'Corrects:' mentions",
+  "xref_edges": "FINDINGS.tsv text: id mentions that resolve to a register id",
+  "xref_group_edges": "aggregated from xref_edges",
+  "xref_most_cited": "xref_edges in-degree",
+  "zones_by_status": "ZONES.csv status",
+  "zones_rows": "ZONES.csv"
+ }
+}

@@ -1,0 +1,11 @@
+Table: Findings rows not closed, by owning lane and class. Source: `FINDINGS.tsv`.
+
+| owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Astra lane | 3 | · | 1 | 2 | · | · | 6 | 1 | · | 6 | 19 |
+| Atlas owners (original register) | 20 | 2 | 24 | 5 | 6 | 4 | 57 | 7 | 25 | 1 | 151 |
+| Grok | 9 | 3 | 13 | 10 | 1 | 44 | 25 | 4 | 31 | 12 | 152 |
+| MCode lane | 3 | 1 | 2 | 5 | · | 8 | 6 | 1 | 2 | 2 | 30 |
+| Neon lane | 2 | 1 | 1 | 1 | · | 8 | 6 | · | · | · | 19 |
+| Shared (novelty gate) | · | · | · | · | · | · | · | · | 1 | · | 1 |
+| Unattributed (shared scripts/gen_tables.py) | · | · | · | · | · | · | 4 | · | · | · | 4 |

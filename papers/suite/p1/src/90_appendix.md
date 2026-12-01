@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-Each artifact behind this paper, with its SHA-256 digest at the build of release v0.3.7. Check with `sha256sum <path>` from the repository root at tag `v0.3.7`; `MANIFEST.sha256` lists every tracked file.
+Each artifact behind this paper, with its SHA-256 digest at the build of release v0.4.0. Check with `sha256sum <path>` from the repository root at tag `v0.4.0`; `MANIFEST.sha256` lists every tracked file.
 
 **Table 5 (Grok certificates).**
 
@@ -18,6 +18,8 @@ Each artifact behind this paper, with its SHA-256 digest at the build of release
   `1b4525deaa7156c32aa624ae43b53ecdc9f290d19fb067c9d20881a8d809e6c7`
 - `grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N25.json`  
   `b8796ad8e0029c1bc2b2d5d5275f8e0b90f817a96efd202d1ce01e80fe2cf2b7`
+- `grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json`  
+  `6009b6ba5759e569d45181253dcae8c5c6302bc27bcf1e06266415f643b31188`
 
 **Table 5 verifier.**
 

@@ -1,11 +1,11 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-Each artifact behind this paper, with its SHA-256 digest at the build of release v0.3.7. Check with `sha256sum <path>` from the repository root at tag `v0.3.7`; `MANIFEST.sha256` lists every tracked file.
+Each artifact behind this paper, with its SHA-256 digest at the build of release v0.4.0. Check with `sha256sum <path>` from the repository root at tag `v0.4.0`; `MANIFEST.sha256` lists every tracked file.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`  
-  `57957892bd67f3b42fdc356d73ba92129ccce825fe53867521d0dd562230fed3`
+  `3a01a219246542da6a72867387dc1d2860b933fb12d26237621474e8b3b6413e`
 - `BOUND_ZOO.csv`  
   `efd79007227fad8b41dffc7742a2ad472a89da4fc8ff3dc998bc537a64a8ff74`
 - `ZONES.csv`  
@@ -17,18 +17,18 @@ Each artifact behind this paper, with its SHA-256 digest at the build of release
 - `lab/dedupe.py`  
   `69bfc08682d743f6f00d4c38c470f1c1c742a60c9d3b28e10f73922e6d9e50f4`
 - `lab/out/dedupe.json`  
-  `7209f17c71a341b2fdb0e2f0e9c84317c180f53102155a91cc344806782dbcb7`
+  `7d658e1651663a91017caa1d996baf30ddcbc37948b3ee9ee6eeb9a0a4ffc4bd`
 
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `345360744e0d2bee0d7143cbf3861d7a22744b273c401671005f87831a71ce1b`
+  `fda5a909bc8e7ee9ab693f2e2dde14e81787fc241a9f4f575b243b2fbf8a9d66`
 - `RELEASE_MANIFEST.sha256`  
-  `31cd6363ec0ca6fb2c8156ccd2f057cd3374ae3af54eec0697e5c72433da7f8c`
+  `4f533cf5d33ed33d606d6fe1ef57b5f7344de84173ccba4479162fc85bd8d44b`
 - `data/MANIFEST.sha256`  
-  `224ba2b3d45816c50077275c1b0e63b73791dc747bb330b90880dbbd85f069c8`
+  `cbd655010e191db616f3d33e4adb8eac4f9329e16f6c6fb3cb6adbaa4efb9465`
 - `grok-dossier/MANIFEST.sha256`  
-  `f810cf0cc2d2b893638c38a66b8e3ca99754e91fe59a6fe3adb4bad1f544d603`
+  `1674662257b9706deef362fe70715bf6da860f09798f3f96689eca10568d4127`
 - `grok-dossier/lab/MANIFEST.sha256`  
   `4be0a840c19c030263142707138d405088ede22db31ac2060589b7bc3fbf09c1`
 

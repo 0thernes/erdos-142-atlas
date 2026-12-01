@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-Each artifact behind this paper, with its SHA-256 digest at the build of release v0.3.7. Check with `sha256sum <path>` from the repository root at tag `v0.3.7`; `MANIFEST.sha256` lists every tracked file.
+Each artifact behind this paper, with its SHA-256 digest at the build of release v0.4.0. Check with `sha256sum <path>` from the repository root at tag `v0.4.0`; `MANIFEST.sha256` lists every tracked file.
 
 **Register inputs.**
 
@@ -11,16 +11,16 @@ Each artifact behind this paper, with its SHA-256 digest at the build of release
 - `grok-dossier/alex_only.tsv`  
   `e36af10beed9e69c1b027dc01ba9b58d3f3c6c103ef9abadce2d521d6132eaf7`
 - `grok-dossier/resolutions.tsv`  
-  `8940eb942d369744b6195f38ce848d9a15bbe97fa07d34d3776a932f14626ef7`
+  `1ab21ee90090dea1f31b8133e4b5b67b5e73af61d19c987b3a1385db238352e8`
 - `seats/CONFLICTS.tsv`  
   `de1aa726cbe11d487d1a76f34277c64107e0b110124677233d4756d82e892227`
 - `FINDINGS.tsv`  
-  `57957892bd67f3b42fdc356d73ba92129ccce825fe53867521d0dd562230fed3`
+  `3a01a219246542da6a72867387dc1d2860b933fb12d26237621474e8b3b6413e`
 
 **Generators.**
 
 - `grok-dossier/tools/make_open_issues.py`  
-  `f9a61c1e79451f2842a1800caa38b5dd63858fc96b877eadb095565bd293e1a9`
+  `4a35a39031a37e5a4928bcd19561176be1348ba70166ad869cb1f9b12d43cfd0`
 - `papers/suite/tools/suite_data.py`  
   `f5ad9a5e2b46d4b9436923169939ebd853fc39e837e03fcec173d666e7f62502`
 

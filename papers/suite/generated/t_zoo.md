@@ -1,0 +1,29 @@
+Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
+
+| type | computer-assisted | derived | paper-only | proof-checked | reported | unverified | verified | total |
+|---|---|---|---|---|---|---|---|---|
+| bounded-difference | 9 | · | · | · | 1 | · | 2 | 12 |
+| bounds | · | · | · | · | 6 | · | 2 | 8 |
+| conjecture | · | · | · | · | 1 | · | · | 1 |
+| deduction | · | 1 | · | · | · | · | · | 1 |
+| derived | · | 1 | · | · | · | · | · | 1 |
+| empirical | 1 | · | · | · | · | · | · | 1 |
+| entropy | 1 | · | · | · | · | · | · | 1 |
+| exact | 16 | 5 | 1 | 3 | 1 | · | 5 | 31 |
+| exact and two-sided | 1 | · | · | · | · | · | · | 1 |
+| exact asymptotic | · | · | · | · | · | · | 2 | 2 |
+| exact relaxation | 1 | · | · | · | · | · | · | 1 |
+| exact separation threshold | 1 | · | · | · | · | · | · | 1 |
+| exact-partial | · | · | · | · | 1 | · | · | 1 |
+| finite ratio | 3 | · | · | · | · | · | · | 3 |
+| finite relaxation | · | 1 | · | · | · | · | · | 1 |
+| identity | 1 | · | · | · | · | · | · | 1 |
+| lower | · | 1 | · | 4 | 3 | · | 1 | 9 |
+| numerical | 1 | · | · | · | · | · | · | 1 |
+| open | · | · | · | · | · | · | 1 | 1 |
+| sandwich | 1 | · | · | 2 | · | · | · | 3 |
+| strength-note | · | 1 | · | · | · | · | · | 1 |
+| theorem | · | · | · | · | 3 | · | 5 | 8 |
+| two-sided | 5 | 3 | · | · | · | · | · | 8 |
+| upper | 3 | · | 1 | 2 | 2 | 1 | 7 | 16 |
+| window | · | 1 | · | · | · | · | · | 1 |

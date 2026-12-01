@@ -1,11 +1,11 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-Each artifact behind this paper, with its SHA-256 digest at the build of release v0.3.7. Check with `sha256sum <path>` from the repository root at tag `v0.3.7`; `MANIFEST.sha256` lists every tracked file.
+Each artifact behind this paper, with its SHA-256 digest at the build of release v0.4.0. Check with `sha256sum <path>` from the repository root at tag `v0.4.0`; `MANIFEST.sha256` lists every tracked file.
 
 **Register sources of every chart and table.**
 
 - `FINDINGS.tsv`  
-  `57957892bd67f3b42fdc356d73ba92129ccce825fe53867521d0dd562230fed3`
+  `3a01a219246542da6a72867387dc1d2860b933fb12d26237621474e8b3b6413e`
 - `BOUND_ZOO.csv`  
   `efd79007227fad8b41dffc7742a2ad472a89da4fc8ff3dc998bc537a64a8ff74`
 - `ZONES.csv`  
@@ -17,9 +17,9 @@ Each artifact behind this paper, with its SHA-256 digest at the build of release
 - `seats/grok-google-ai-conflicts.tsv`  
   `244f50c971072d423370c9d4be94fa2215037bcfc98663bceb8cd732cccd4794`
 - `lab/out/coverage.csv`  
-  `f5ba283f82d7d52978738d1334c9c10c31c78c0dd7c4c3f54e7c7b18a32837de`
+  `2501fef7ceab66a87b5b95ddcb1f0173a3fc3c35447766fb083697e3f3f593cd`
 - `lab/out/dedupe.json`  
-  `7209f17c71a341b2fdb0e2f0e9c84317c180f53102155a91cc344806782dbcb7`
+  `7d658e1651663a91017caa1d996baf30ddcbc37948b3ee9ee6eeb9a0a4ffc4bd`
 - `grok-dossier/beta_ladder/ladder.json`  
   `b51f740d10218a8cd5d734bc49dae55e7b457021ed861ca2bc8c188359f4697a`
 - `papers/suite/data/lc_table.json`  
