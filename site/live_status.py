@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -53,31 +54,45 @@ def _zoo() -> dict[str, dict[str, str]]:
 
 
 def cake_lpr_count() -> tuple[int, int]:
-    """Return (verified, claimed) SAT certificate counts."""
-    results = ROOT / "grok-dossier" / "lab" / "verified_sat" / "results.jsonl"
-    verified = 0
-    total = 0
-    if results.is_file():
-        for ln in results.read_text(encoding="utf-8").splitlines():
-            if not ln.strip():
-                continue
-            rec = json.loads(ln)
-            total += 1
-            if str(rec.get("cake_lpr") or "").strip() == "s VERIFIED UNSAT":
-                verified += 1
-    if total:
-        return verified, total
-    inv = ROOT / "grok-dossier" / "certs" / "inventory.tsv"
+    """Count unique, complete archived receipts without treating inventory as a replay."""
+    base = ROOT / "grok-dossier"
+    results = base / "lab" / "verified_sat" / "results.jsonl"
     claimed = 0
-    if inv.is_file():
-        for row in _tsv(inv):
+    inventory = base / "certs" / "inventory.tsv"
+    if inventory.is_file():
+        for row in _tsv(inventory):
             if row.get("id") == "SAT312":
-                claim = row.get("claim", "")
-                for tok in claim.replace(",", " ").split():
-                    if tok.isdigit():
-                        claimed = int(tok)
-                        break
-    return claimed, claimed
+                match = re.search(r"\b([0-9]+) cases\b", row.get("claim", ""))
+                if match:
+                    claimed = int(match[1])
+                break
+    if not results.is_file():
+        return 0, claimed
+
+    seen = set()
+    verified = 0
+    for number, line in enumerate(results.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        key = (row.get("k"), row.get("N"), row.get("threshold"))
+        if not all(type(value) is int for value in key):
+            raise ValueError(f"Malformed SAT receipt key on line {number}")
+        if key in seen:
+            raise ValueError(f"Duplicate SAT receipt key on line {number}: {key}")
+        seen.add(key)
+        if (
+            type(row.get("claimed_r")) is int and row["claimed_r"] + 1 == key[2]
+            and row.get("cnf_sha256_match") is True
+            and row.get("drup_sha256_match") is True
+            and row.get("drat_trim") == "VERIFIED"
+            and row.get("cake_lpr") == "s VERIFIED UNSAT"
+            and re.fullmatch(r"[0-9a-f]{64}", str(row.get("lrat_sha256", "")))
+        ):
+            verified += 1
+    if claimed and len(seen) > claimed:
+        raise ValueError(f"SAT receipt inventory ({claimed}) is smaller than journal ({len(seen)})")
+    return verified, claimed or len(seen)
 
 
 def facts() -> dict:

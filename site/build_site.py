@@ -15,6 +15,8 @@ are generated from the live registers so the published site cannot go stale.
 `python site/build_site.py --check` confirms that the committed HTML matches a
 fresh build. Needs markdown-it-py (see site/requirements.txt).
 """
+from __future__ import annotations
+
 import argparse
 import hashlib
 import html
@@ -25,7 +27,9 @@ from pathlib import Path
 
 from markdown_it import MarkdownIt
 
+from assemble_pages import assemble
 from live_status import facts as live_facts
+from synthesis import synthesis_html
 from pages_extra import diagrams_inner, principles_inner
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,13 +51,7 @@ PUBLIC_TITLE = "Erd\u0151s #142 Research Dossier"
 DESCRIPTION = ("A research dossier on Erd\u0151s Problem #142, the asymptotic formula for r_k(N): "
                "the bounds for every k, the 2026 AI claims and their grades, and registers of every "
                "conflict and gap. AI-assisted, not peer-reviewed.")
-CREDIT = ("Directed by Alexander S. Donahue (0thernes). A multi-AI collaboration, not the work of "
-          "any single model. The 30 November 2026 narrative was drafted in a Claude Opus 5.5 workflow; "
-          "later results, and the generated status preamble, come from every evidenced lane.")
-SYSTEMS = ("Contributing AI lanes, with evidence in this repository: Grok / Grok Bot; Astra (GPT); "
-           "Neon 4 (Gemini); Opus (Claude), with Antigravity as the platform for the Opus seat; Fable; "
-           "OpenCode Go / GLM 5.3 Abliterated Max; MiniMax (MCode); and Codex. DeepSeek is listed per "
-           "the project director; this repository has no separate DeepSeek research artefacts.")
+CREDIT = "A multi-AI research collaboration directed by Alexander S. Donahue (0thernes)."
 SHORT = {
     1: "Bottom line", 2: "The problem, exactly", 3: "Frontier tables", 4: "The 2026 AI wave",
     5: "Does a formula exist?", 6: "The ratio question", 7: "Constructions and walls",
@@ -131,7 +129,7 @@ FIGURE = """
     <span class="tick" style="left:33.3333%">1/6</span>
     <span class="tick last" style="left:100%">1/2</span>
   </div>
-  <figcaption>Here \u03b8\u2083 is any limiting value of log log(N/r\u2083(N)) / log log N, the exponent of the shortfall, drawn to scale from 0 to 1/2. Upper bounds on r\u2083 move the left end: 1/12 is Kelley and Meka's refereed bound, 1/9 is an arXiv-only preprint, and 1/6 is Raghavan's unrefereed preprint. Behrend-type constructions fix the right end at 1/2. Whether a single \u03b8\u2083 exists is open, and an asymptotic formula needs far more than this exponent.</figcaption>
+  <figcaption>Here \u03b8\u2083 is any limiting value of log log(N/r\u2083(N)) / log log N, the exponent of the shortfall, drawn to scale from 0 to 1/2. Upper bounds on r\u2083 move the left end: 1/12 is Kelley and Meka's refereed bound, 1/9 is an arXiv-only preprint, and 1/6 is Raghavan's unrefereed preprint. Behrend-type constructions give an upper bound of 1/2 on every such limiting value. Whether a single \u03b8\u2083 exists is open, and an asymptotic formula needs far more than this exponent.</figcaption>
 </figure>
 """
 
@@ -175,6 +173,9 @@ a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 2px
 .masthead { display: grid; gap: 1rem; padding-bottom: 1.6rem; margin-bottom: 1.9rem; border-bottom: 1px solid var(--line); }
 .notice { justify-self: start; margin: 0; padding: .4rem .7rem; border-radius: 4px; background: var(--warn-soft); color: var(--warn); font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
 h1 { margin: 0; max-width: 24em; font: 700 clamp(1.75rem, 1.15rem + 2.4vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.status dl { margin: .5rem 0 1rem; }
+.status dt { margin-top: .85rem; font-weight: 650; }
+.status dd { margin: .15rem 0; }
 .status { margin: 0; max-width: var(--measure); padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; line-height: 1.55; }
 .current { max-width: none; border-color: var(--accent); background: var(--accent-soft); }
 .current h2 { margin: 0 0 .55rem; font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
@@ -386,17 +387,13 @@ def current_status_html() -> str:
         _fmt_counts(fs, ["open", "fixed", "accepted", "refuted", "unknown"]),
     )
     cake = "%d/%d" % (f["cake_verified"], f["cake_claimed"])
-    r3 = "unchecked; this repository has no certifying proof log"
-    for row in f["inventory"]:
-        if row.get("id") == "R3_212":
-            note = (row.get("note") or "").split(";")[0].strip()
-            label = row.get("label") or "unchecked"
-            r3 = "%s. %s" % (label, note) if note else label
-            break
+    has_model = any(row.get("id") == "R3_43_MODEL" for row in f["inventory"])
+    r3 = ("A complete satisfying assignment certifies 43 sites in [1,212]. "
+          if has_model else "A 43-site progression-free set gives a lower bound. ")
+    r3 += "The 44-site threshold remains open in the atlas. The possible values are 43 and 44."
     rows = [
         ("Erd\u0151s #142",
-         "Open. Nothing here is a proof of an asymptotic formula, or of an order of magnitude, "
-         "for r_k(N) at any k \u2265 3."),
+         "Open for each fixed k ≥ 3. The target is an explicit function asymptotic to r_k(N). The β entries below restrict the allowed common differences."),
         ("\u03b2_4(22)",
          "%s, %s (%s; register %s). A weaker 23/55 upper certificate remains valid but is not tight."
          % (b22["bound"], b22["type"], b22["label"], b22["id"])),
@@ -408,21 +405,21 @@ def current_status_html() -> str:
          "14/65 \u2264 \u03b2_3(D) \u2264 11/48 (register %s)."
          % (b351["id"], b352["id"])),
         ("k = 3 literature",
-         "Upper: Kelley\u2013Meka (FOCS 2023, refereed) gives a (log N)^{1/12} defect; "
-         "Raghavan (arXiv:2603.27045, unrefereed preprint) narrows the defect-exponent window to [1/6, 1/2]. "
-         "Lower: Elsholtz\u2013Hunter\u2013Proske\u2013Sauermann (arXiv:2406.12290; "
-         "\u201cDuke Math. J., to appear\u201d per author pages, unpublished, no DOI). "
-         "The refereed Behrend-type constant is 2.354820."),
+         "Raghavan's preprint (Theorem 1.4) gives the upper bound with exponent 1/6 on "
+         "log N / log log N. The resulting defect-exponent window is [1/6, 1/2]. "
+         "EHPS obtained the Behrend-type coefficient 2√ln(24/7). "
+         "For every C > 2√ln(250/73), 555tery's Lean-checked construction gives "
+         "r_3(N) ≥ N exp(−C√ln N) for all sufficiently large N (B001, B050)."),
         ("SAT certificates",
-         "cake_lpr %s on the committed finite r_k(N) upper bounds." % cake),
+         "Archived checker receipts: %s finite r_k(N) upper-bound cases. This site build does not replay the proofs." % cake),
         ("Lean coverage",
-         "%d rows: %s. Open statements are recorded in GrokChallenges.lean as definitions and "
+         "%d rows in the Grok paper-coverage table: %s. Open statements are recorded in GrokChallenges.lean as definitions and "
          "propositions, with no sorry."
          % (f["coverage_total"], cov_txt)),
         ("Findings register", find_txt + " in FINDINGS.tsv."),
         ("r_3(212)", r3.rstrip(".") + "."),
     ]
-    trs = "\n  ".join("<tr><th>%s</th><td>%s</td></tr>" % (th, td) for th, td in rows)
+    trs = "\n  ".join("<tr><th>%s</th><td>%s</td></tr>" % (esc(th), esc(td)) for th, td in rows)
     html = (
         '<section class="status current" aria-labelledby="live-status">\n'
         '  <h2 id="live-status">Status as of this revision (generated from the live registers)</h2>\n'
@@ -440,7 +437,7 @@ def current_status_html() -> str:
         "Current tagged edition: <a href=\"" + esc(release_url()) + "\">v" + esc(atlas_version()) + "</a>.</p>\n"
         "</section>"
     ) % trs
-    return typeset(html)
+    return typeset(html) + synthesis_html(ROOT, file_url)
 
 
 def wrap_page(title: str, body: str, description: str | None = None, url: str | None = None) -> str:
@@ -484,7 +481,7 @@ def companion_body(title: str, active: str, inner: str) -> str:
   <p class="notice">AI-assisted working document, not peer-reviewed.</p>
   <h1>%s</h1>
   <p class="meta">%s</p>
-  <p class="meta">%s</p>
+  <p class="meta"><a href="index.html#research-synthesis">Contributions and evidence</a></p>
 </header>
 <main class="doc">
 <article class="prose companion">
@@ -497,7 +494,7 @@ def companion_body(title: str, active: str, inner: str) -> str:
 </main>
 </div>
 </div>
-""" % (sitebar_html(active), typeset(title), esc(CREDIT), esc(SYSTEMS), inner,
+""" % (sitebar_html(active), typeset(title), esc(CREDIT), inner,
        esc(file_url("site/build_site.py")), esc(release_url()), esc(atlas_version()))
 
 
@@ -606,7 +603,7 @@ def page_certificates() -> str:
     inner = typeset(
         "<p>Inventory of the principal computational claims and their certificates, generated from "
         "<a href=\"%s\"><code>inventory.tsv</code></a> at build time. "
-        "Finite r_k(N) upper bounds: cake_lpr %s. r_3(212) is listed as unchecked; "
+        "Finite r_k(N) upper bounds: %s cases have archived checker receipts. No fresh proof replay is implied. r_3(212) is listed as unchecked; "
         "this repository has no certifying proof log for it.</p>\n%s"
         % (esc(inv_url), cake, table)
     )
@@ -821,7 +818,7 @@ def build():
   <p class="status">%(status)s</p>
   %(current)s
   <p class="meta">%(credit)s</p>
-  <p class="meta">%(systems)s</p>
+  <p class="meta"><a href="#research-synthesis">Contributions and evidence</a></p>
   <p class="meta">%(asof)sThe status box above is generated from the live registers at this revision. Later work is also on the companion pages and in the commit history.</p>
 </header>
 <div class="layout">
@@ -841,7 +838,7 @@ def build():
 </article>
 <footer class="colophon">
   <p>%(banner)s</p>
-  <p>This page is generated by <a href="%(builder)s"><code>site/build_site.py</code></a> from <a href="%(report)s"><code>reports/Erdős 142 Opus research dossier.md</code></a> (SHA-256 <code>%(sha)s</code>) and the live registers. Links with a dotted underline open files in the repository. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>. Tagged edition: <a href="%(release)s">v%(version)s</a>.</p>
+  <p>This page is generated by <a href="%(builder)s"><code>site/build_site.py</code></a> from <a href="%(report)s">the archived narrative source</a> (SHA-256 <code>%(sha)s</code>) and the live registers. Links with a dotted underline open files in the repository. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>. <a href="%(release)s">Release v%(version)s</a>.</p>
   <p><a href="#top">Back to top</a></p>
 </footer>
 </main>
@@ -853,7 +850,7 @@ def build():
         "sitebar": sitebar_html("index.html", notes_url),
         "banner": esc(banner), "h1": h1_html,
         "status": status_html, "current": current_status_html(),
-        "credit": esc(CREDIT), "systems": esc(SYSTEMS), "asof": esc(asof),
+        "credit": esc(CREDIT), "asof": esc(asof),
         "toc_full": toc(True), "toc_flat": toc(False), "body": body_html,
         "builder": esc(file_url("site/build_site.py")),
         "report": esc(file_url("reports/Erd\u0151s 142 Opus research dossier.md")), "sha": sha,
@@ -900,11 +897,16 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true",
                     help="exit 1 if committed site HTML is out of date")
+    ap.add_argument("--assemble", metavar="DIR", type=Path, help="build and link-check a fresh Pages artifact")
     ap.add_argument("--fragment", metavar="OUT", help="also write a body-only fragment to OUT")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     document, fragment, stats = build()
     pages = {"index.html": document, **companion_pages()}
+    if args.assemble is not None:
+        assemble(ROOT, args.assemble, pages)
+        print("assembled and link-checked", len(pages), "generated pages in", args.assemble)
+        return 0
     outdir = OUT.parent
     if args.check:
         stale = []
@@ -919,9 +921,9 @@ def main() -> int:
         print("site HTML is up to date.", stats, "pages", list(pages))
         return 0
     for name, html in pages.items():
-        (outdir / name).write_text(html, encoding="utf-8", newline="\n")
+        (outdir / name).write_bytes(html.encode("utf-8"))
     if args.fragment:
-        Path(args.fragment).write_text(fragment, encoding="utf-8", newline="\n")
+        Path(args.fragment).write_bytes(fragment.encode("utf-8"))
     print("wrote", ", ".join(sorted(pages)), stats)
     return 0
 
