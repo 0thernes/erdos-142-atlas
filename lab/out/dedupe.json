@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 622,
-    "merged_claims": 622,
+    "input_claims": 623,
+    "merged_claims": 623,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 604,
+      "in": 605,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 253,
       "construction": 60,
       "asymptotic": 120,
-      "meta": 189
+      "meta": 190
     },
     "reflection_edges": []
   },
@@ -20727,6 +20727,43 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "8fec0d4136f4f7189fbd70a7965cb69d82f35d3a245ec79aaeed8af1365a7651",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "CDX54",
+      "seat": "GLM",
+      "zone": "D-flow",
+      "cls": "gap",
+      "statement": "Period 54 can contain at most 21 sites at four-term cutoff 27. Each of three residue classes has at most seven sites. The Lean proof discharges the finite counting step. Separate SAT and exhaustive subset checks certify that seven is sharp in the 18-site subproblem.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "AST427P",
+        "lab/cutoff27-period54/receipt.json",
+        "lean/Cutoff27Period54.lean: cap18, witness18_attains, period54_cap",
+        "priority: unverified"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:CDX54",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "f4df298908cb694a131275e7f1537601bc7089de3424ca08c94eb39ec0b514fd",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

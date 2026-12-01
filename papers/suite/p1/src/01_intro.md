@@ -40,7 +40,7 @@ Table B: Lower-bound constants for $r_3(N)\ge N\exp(-(C+o(1))\sqrt{\log N})$, cu
 | Elsholtz–Hunter–Proske–Sauermann 2024 [@ehps2024] | $2\sqrt{\log_2(24/7)}\approx2.666539$ | $2\sqrt{\log(24/7)}\approx2.220039$ | `reported` |
 | Behrend 1946 [@behrend1946] | $2\sqrt2\approx2.828427$ | $2\sqrt{2\log2}\approx2.354820$ | classical |
 
-Elsholtz and Roth obtain their constant from a three-term progression-free subset of $(\mathbb Z/m\mathbb Z)^n$ of size $(cm)^{n-O(\log n)}$ with $c=0.554993$; the corresponding EHPS value is $\sqrt{7/24}\approx0.540062$. A smaller constant is a better construction. None of these constants changes the exponent $1/2$ of $\log N$, and none identifies the true leading constant.
+Elsholtz and Roth obtain their constant from a three-term progression-free subset of $(\mathbb Z/m\mathbb Z)^n$ of size $(cm)^{n-O(\log n)}$ with $c=0.554993$; the corresponding EHPS value is $\sqrt{7/24}\approx0.540062$. A larger $c$ improves the finite-group lower bound. In the integer bound, a smaller coefficient of $\sqrt{\log N}$ improves the lower bound for $r_3(N)$. None of these constants changes the exponent $1/2$ of $\log N$, and none identifies the true leading constant.
 
 Older milestones for $k=3$: Roth $O(N/\log\log N)$ [@roth1953]; Sanders $N(\log\log N)^{6}/\log N$ [@sanders2011] (the atlas's BOUND_ZOO row B006 prints exponent 5; see GR04); Bloom $N(\log\log N)^4/\log N$ [@bloom2016]; Bloom–Sisask $N/(\log N)^{1+c}$ [@bloomsisask2020] (listed as submitted on the authors' pages; superseded).
 

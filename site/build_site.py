@@ -425,10 +425,8 @@ def current_status_html() -> str:
         ("\u03b2_4(D) for 23\u201326",
          "%s, %s (%s; register %s)."
          % (b2326["bound"], b2326["type"], b2326["label"], b2326["id"])),
-        ("Four-term cutoffs 27–34",
-         "%s, %s (%s; register %s). The maximum among periods through 81 is 2/5 "
-         "(AST427PER). The unrestricted values remain open."
-         % (b2734["bound"], b2734["type"], b2734["label"], b2734["id"])),
+        ("Four-term cutoffs 27–34", "%s (register %s). The maximum among periods through 81 is 2/5 (AST427PER). The unrestricted values remain open."
+         % (b2734["bound"], b2734["id"])),
         ("\u03b2_3 ladder",
          "Exact through D = 51 (computer-assisted; register %s). At D = 52 the window is "
          "14/65 \u2264 \u03b2_3(D) \u2264 11/48 (register %s)."

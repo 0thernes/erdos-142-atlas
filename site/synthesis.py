@@ -141,6 +141,9 @@ def synthesis_html(root, file_url):
         'certificate gives 11/27. The gap is 1/135. An exhaustive search rules out a density greater than '
         '2/5 for every period through 81. The unrestricted density remains open at every cutoff from 27 to 34. '
         + link("lab/cutoff27-period35/README.md", "Periodic witness, kernel proof and search receipts")
+        + '. A separate proof splits a 54-site word into three 18-site residue classes. Each holds at most '
+        'seven occupied sites, so the word holds at most 21. Two separate computations give the exact maximum of 18. '
+        + link("lab/cutoff27-period54/README.md", "Unconditional Lean bound and checked SAT traces")
         + '.</p><p><strong>Finite table arithmetic (proof-checked).</strong> Lean compares 13 affine bounds '
         'with the recorded values at all 212 lengths from 0 through 211. It also checks the strict arithmetic '
         'comparison at lengths 45 through 210. Using these calculations as statements about the extremal '

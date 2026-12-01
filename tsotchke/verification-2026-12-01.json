@@ -1,0 +1,273 @@
+{
+  "provenance_checked_utc": "2026-12-01T22:20:22.858851+00:00",
+  "atlas_revision": "0e9e639ad3b3b71f8ef94c08e001c5326e5392dd",
+  "repo_ids_match_catalog": true,
+  "personal": 17,
+  "organization": 10,
+  "additional_public_memberships": [
+    "mattneel/tuizr",
+    "ubernaut/obliterate",
+    "what-social-construct/homotopical-encrypt"
+  ],
+  "sources": [
+    {
+      "name": "Tsotchke-Corporation/.github",
+      "local_head": "ea3554d93f970e6aaf1e19eaf1c3f7bb82b4b4a9",
+      "default_head": "ea3554d93f970e6aaf1e19eaf1c3f7bb82b4b4a9",
+      "match": true,
+      "recorded_fit": "provenance"
+    },
+    {
+      "name": "Tsotchke-Corporation/bonsai-fidelity-study",
+      "local_head": "09f59af208498e912c1999080feebab72191d59d",
+      "default_head": "09f59af208498e912c1999080feebab72191d59d",
+      "match": true,
+      "recorded_fit": "method review"
+    },
+    {
+      "name": "Tsotchke-Corporation/GeoRefine",
+      "local_head": "a7f1f701e4a24916aa5e15e21739562ed0835b0d",
+      "default_head": "a7f1f701e4a24916aa5e15e21739562ed0835b0d",
+      "match": true,
+      "recorded_fit": "method review"
+    },
+    {
+      "name": "Tsotchke-Corporation/logo-lab",
+      "local_head": "19ff17fa68aa9347bc6faff0e75baa887df70e44",
+      "default_head": "19ff17fa68aa9347bc6faff0e75baa887df70e44",
+      "match": true,
+      "recorded_fit": "domain review"
+    },
+    {
+      "name": "Tsotchke-Corporation/OBLITERATUS",
+      "local_head": "a5a1ffa5849b442cf188b3c03fd4de71ddf5bdcc",
+      "default_head": "a5a1ffa5849b442cf188b3c03fd4de71ddf5bdcc",
+      "match": true,
+      "recorded_fit": "domain review"
+    },
+    {
+      "name": "Tsotchke-Corporation/pq-consensus-bandwidth",
+      "local_head": "245c3be58edfe600ccfe799619a7939039039617",
+      "default_head": "245c3be58edfe600ccfe799619a7939039039617",
+      "match": true,
+      "recorded_fit": "domain review"
+    },
+    {
+      "name": "Tsotchke-Corporation/quantum-quake",
+      "local_head": "904094a9c37727e8b29d167c5a1c5bdcf292a872",
+      "default_head": "904094a9c37727e8b29d167c5a1c5bdcf292a872",
+      "match": true,
+      "recorded_fit": "method review"
+    },
+    {
+      "name": "Tsotchke-Corporation/Quantum-RNG-API",
+      "local_head": "b02c7039ca40f5975cafb0c147beb4bdbc9202bc",
+      "default_head": "b02c7039ca40f5975cafb0c147beb4bdbc9202bc",
+      "match": true,
+      "recorded_fit": "domain review"
+    },
+    {
+      "name": "Tsotchke-Corporation/SolanaQuantumFlux",
+      "local_head": "7c951ef06640ec1a6b8da1247d25381846eed8c9",
+      "default_head": "7c951ef06640ec1a6b8da1247d25381846eed8c9",
+      "match": true,
+      "recorded_fit": "domain review"
+    },
+    {
+      "name": "Tsotchke-Corporation/ulg",
+      "local_head": "d3f7d9180104642e81656529cf3ee5f1c0d3d226",
+      "default_head": "a08c75e5acc3765bb2364aebe7a8f63508ca0ec1",
+      "match": false,
+      "recorded_fit": "method review"
+    },
+    {
+      "name": "tsotchke/asteroids",
+      "local_head": "a84fa1602f905914f03351c032b99c1f19b337aa",
+      "default_head": "a84fa1602f905914f03351c032b99c1f19b337aa",
+      "match": true,
+      "recorded_fit": "domain review"
+    },
+    {
+      "name": "tsotchke/classical_rng",
+      "local_head": "b9c2a109401bb58b1658035e51475062c65ecc1e",
+      "default_head": "b9c2a109401bb58b1658035e51475062c65ecc1e",
+      "match": true,
+      "recorded_fit": "search design"
+    },
+    {
+      "name": "tsotchke/eshkol",
+      "local_head": "690b8453253b030e7abb307d2d93c65e0664e486",
+      "default_head": "690b8453253b030e7abb307d2d93c65e0664e486",
+      "match": true,
+      "recorded_fit": "native execution"
+    },
+    {
+      "name": "tsotchke/gpt2-basic",
+      "local_head": "f1d51a48c37309714bf63f3ebae524814fa5c40b",
+      "default_head": "f1d51a48c37309714bf63f3ebae524814fa5c40b",
+      "match": true,
+      "recorded_fit": "domain review"
+    },
+    {
+      "name": "tsotchke/homebrew-eshkol",
+      "local_head": "7cc5d130f296fc98065f1cde172707a5fa8f56f7",
+      "default_head": "7cc5d130f296fc98065f1cde172707a5fa8f56f7",
+      "match": true,
+      "recorded_fit": "distribution"
+    },
+    {
+      "name": "tsotchke/homebrew-moonlab",
+      "local_head": "96506422cb423d98b8ca9c67ad58fb5af9ca3b83",
+      "default_head": "96506422cb423d98b8ca9c67ad58fb5af9ca3b83",
+      "match": true,
+      "recorded_fit": "distribution"
+    },
+    {
+      "name": "tsotchke/libirrep",
+      "local_head": "6c6acab7960bd747d32bc841c9d1f61a0051f1b7",
+      "default_head": "6c6acab7960bd747d32bc841c9d1f61a0051f1b7",
+      "match": true,
+      "recorded_fit": "reported native execution"
+    },
+    {
+      "name": "tsotchke/llm-arbitrator",
+      "local_head": "5672fbdae8deee7f26efd27b49f95fe6e4d90f2d",
+      "default_head": "5672fbdae8deee7f26efd27b49f95fe6e4d90f2d",
+      "match": true,
+      "recorded_fit": "method review"
+    },
+    {
+      "name": "tsotchke/moonlab",
+      "local_head": "cd3b2347e3739327548708073d7e4ac710cc6a6c",
+      "default_head": "cd3b2347e3739327548708073d7e4ac710cc6a6c",
+      "match": true,
+      "recorded_fit": "native execution"
+    },
+    {
+      "name": "tsotchke/PIMC",
+      "local_head": "39222e8695a0cc42fedc538fd233838b34526da8",
+      "default_head": "39222e8695a0cc42fedc538fd233838b34526da8",
+      "match": true,
+      "recorded_fit": "method review"
+    },
+    {
+      "name": "tsotchke/PINN",
+      "local_head": "8ec293633e4716f7c93d04a34b573afb4032e9d4",
+      "default_head": "8ec293633e4716f7c93d04a34b573afb4032e9d4",
+      "match": true,
+      "recorded_fit": "method review"
+    },
+    {
+      "name": "tsotchke/quantum_geometric_tensor",
+      "local_head": "770994aa8ddd858e6bb16eebb25250a7b9f67c96",
+      "default_head": "770994aa8ddd858e6bb16eebb25250a7b9f67c96",
+      "match": true,
+      "recorded_fit": "method reimplementation"
+    },
+    {
+      "name": "tsotchke/quantum_rng",
+      "local_head": "1a77e77f803c63883349b658361c06401cd8ceb7",
+      "default_head": "1a77e77f803c63883349b658361c06401cd8ceb7",
+      "match": true,
+      "recorded_fit": "method review"
+    },
+    {
+      "name": "tsotchke/rosette-wire",
+      "local_head": "bb34bbe7536f2ea9829dc302c6a578e9fdd877a0",
+      "default_head": "bb34bbe7536f2ea9829dc302c6a578e9fdd877a0",
+      "match": true,
+      "recorded_fit": "method review"
+    },
+    {
+      "name": "tsotchke/simple_mnist",
+      "local_head": "19824248ae9a9815b279e70a0a4850cb39643703",
+      "default_head": "19824248ae9a9815b279e70a0a4850cb39643703",
+      "match": true,
+      "recorded_fit": "domain review"
+    },
+    {
+      "name": "tsotchke/spin_based_neural_network",
+      "local_head": "9e8f2d0cd5ee6eab5e297ad626e1f60aed6b0fef",
+      "default_head": "9e8f2d0cd5ee6eab5e297ad626e1f60aed6b0fef",
+      "match": true,
+      "recorded_fit": "method review"
+    },
+    {
+      "name": "tsotchke/tensorcore",
+      "local_head": "553823c7c56807f70ef3f628e491ba307df43b7d",
+      "default_head": "553823c7c56807f70ef3f628e491ba307df43b7d",
+      "match": true,
+      "recorded_fit": "native execution"
+    }
+  ],
+  "ulg_remote_head_fetched": true,
+  "ulg_worktree_commits_behind": 90,
+  "eshkol_executable_sha256": "4c71b6a06f7df77cc1dda983a963e0c035e39873247b0f1c667e5a1a811df681",
+  "replay_command": "python -B grok-dossier/tsotchke-lab/eshkol/check_grok_cert.py N",
+  "certificates": [
+    {
+      "N": 17,
+      "certificate": "grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N17.json",
+      "certificate_sha256": "013f4ab5f57e82a12f470085f78fd52d0fee7e3c3374b547cc55a55321425c56",
+      "upper_bound": "2071583/250000",
+      "per_site": "2071583/4250000",
+      "eshkol_output": "(N 17 terms 500 rhs 82863234 slack 86 deg>3-nonzero 0 upper 2071583/250000 recorded 2071583/250000 match #t per-site<1/2 #t)"
+    },
+    {
+      "N": 20,
+      "certificate": "grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N20.json",
+      "certificate_sha256": "caddcef46bf89d1a64f236f926764d6d3af5c64b91439b5fdd4ebb83c5f4e99d",
+      "upper_bound": "95855759/10000000",
+      "per_site": "95855759/200000000",
+      "eshkol_output": "(N 20 terms 670 rhs 95855640 slack 119 deg>3-nonzero 0 upper 95855759/10000000 recorded 95855759/10000000 match #t per-site<1/2 #t)"
+    },
+    {
+      "N": 21,
+      "certificate": "grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N21.json",
+      "certificate_sha256": "9a305ed5dbff536c53a38e21fa5f89e5aa52ed67c2a675f0886e1141c7b591eb",
+      "upper_bound": "100402677/10000000",
+      "per_site": "33467559/70000000",
+      "eshkol_output": "(N 21 terms 681 rhs 100402526 slack 151 deg>3-nonzero 0 upper 100402677/10000000 recorded 100402677/10000000 match #t per-site<1/2 #t)"
+    },
+    {
+      "N": 22,
+      "certificate": "grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N22.json",
+      "certificate_sha256": "256c2e99c5a54545e64b2d8a6bf63afc1cdaac9dbdd7a45c34256670d774e623",
+      "upper_bound": "13100797/1250000",
+      "per_site": "13100797/27500000",
+      "eshkol_output": "(N 22 terms 693 rhs 104806254 slack 122 deg>3-nonzero 0 upper 13100797/1250000 recorded 13100797/1250000 match #t per-site<1/2 #t)"
+    },
+    {
+      "N": 23,
+      "certificate": "grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N23.json",
+      "certificate_sha256": "ac9415ad8090ea76145d9ec59e32071b24a856ed93ec8fb8ac282e606cc96693",
+      "upper_bound": "109452849/10000000",
+      "per_site": "109452849/230000000",
+      "eshkol_output": "(N 23 terms 753 rhs 109452688 slack 161 deg>3-nonzero 0 upper 109452849/10000000 recorded 109452849/10000000 match #t per-site<1/2 #t)"
+    },
+    {
+      "N": 24,
+      "certificate": "grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N24.json",
+      "certificate_sha256": "1b4525deaa7156c32aa624ae43b53ecdc9f290d19fb067c9d20881a8d809e6c7",
+      "upper_bound": "57044927/5000000",
+      "per_site": "57044927/120000000",
+      "eshkol_output": "(N 24 terms 860 rhs 114089680 slack 174 deg>3-nonzero 0 upper 57044927/5000000 recorded 57044927/5000000 match #t per-site<1/2 #t)"
+    },
+    {
+      "N": 25,
+      "certificate": "grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N25.json",
+      "certificate_sha256": "b8796ad8e0029c1bc2b2d5d5275f8e0b90f817a96efd202d1ce01e80fe2cf2b7",
+      "upper_bound": "118697327/10000000",
+      "per_site": "118697327/250000000",
+      "eshkol_output": "(N 25 terms 950 rhs 118697104 slack 223 deg>3-nonzero 0 upper 118697327/10000000 recorded 118697327/10000000 match #t per-site<1/2 #t)"
+    },
+    {
+      "N": 26,
+      "certificate": "grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json",
+      "certificate_sha256": "6009b6ba5759e569d45181253dcae8c5c6302bc27bcf1e06266415f643b31188",
+      "upper_bound": "123372457/10000000",
+      "per_site": "9490189/20000000",
+      "eshkol_output": "(N 26 terms 1023 rhs 123372272 slack 185 deg>3-nonzero 0 upper 123372457/10000000 recorded 123372457/10000000 match #t per-site<1/2 #t)"
+    }
+  ]
+}
