@@ -864,7 +864,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | K1 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - no human has checked any argument - for the risk common-mode AI error in generators and verifiers |
 | K10 | risk | Papers | certain | reported | papers/suite/p5/src/05_risks.md | close the residual - owner actions AX01–AX04, AX09 - for the risk no signed tags, no DOI or archival identifier |
 | K2 | risk | Papers | H | reported | papers/suite/p5/src/05_risks.md | close the residual - MathSciNet/zbMATH not searched; six past failures - for the risk false novelty |
-| K3 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - Raghavan, Bloom–Sisask, Ergezer are preprints - for the risk unrefereed inputs |
+| K3 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - Raghavan, Bloom–Sisask, Ergezer and Elsholtz–Roth (lower-bound constant, 30 Nov 2026) are preprints - for the risk unrefereed inputs |
 | K4 | risk | Papers | L | reported | papers/suite/p5/src/05_risks.md | keep as an accepted risk with no residual and re-check it if the mitigation changes |
 | K5 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - LC rows 87–92, abelian controls, $D=18$ lab value - for the risk single implementations |
 | K6 | risk | Papers | H | reported | papers/suite/p5/src/05_risks.md | close the residual - prose and secondary manifests are not fixed-point checked - for the risk shared-repository hazards (concurrent edits, drift of generated files) |

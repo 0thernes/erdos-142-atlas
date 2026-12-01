@@ -1,0 +1,5 @@
+'Erdos142Patched.interval_r_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.interval_r_extension_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.interval_r_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.interval_r_mono_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.interval_r_short' depends on axioms: [propext, Classical.choice, Quot.sound]

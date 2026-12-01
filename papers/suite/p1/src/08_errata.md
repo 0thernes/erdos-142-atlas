@@ -78,4 +78,12 @@ Net: 11 of 15 fixed, 4 partly fixed, none wholly open (E07, E08, E10, E11 have r
 | P-6 | E30, E31 | listed as handoffs | fixed at v0.4.0 in the repository-wide tooling (`scripts/audit_build_standard.py`, `scripts/redact_akia_literal.py`); see [P5, §3] |
 | P-7 | Thm 5.13, abstract, ledger row 11 | limit bound from $N=25$, $<0.47478931$, and "a direct $N=26$ certificate was still being computed" | not an error but an update: the $N=26$ certificate gives $\lim U(N)/N\le0.47450945$ |
 
+## Updates in the audited printing of edition 3.2 (1 December 2026)
+
+| id | where | before | after |
+|---|---|---|---|
+| U-1 | abstract; Table A; new Table B; §11 K3 | the lower-bound frontier ended at 555tery's $2.219010$ | adds the Elsholtz–Roth preprint (arXiv:2611.40206v1, 30 Nov 2026, label `reported`): base-2 constant $<2.60685$, natural-log constant $<2.17035$; the older constants are kept as history; the conversion $C_2\mapsto C_2\sqrt{\log 2}$ is checked by `papers/suite/tools/check_constants.py` |
+| U-2 | Thm 5.13, proof | "$U(N)<N/2$ for $N=17,\dots,26$: $N=16$–$19$ by Neon" | Neon's certificates separate $N=17$–$19$; its $N=16$ certificate gives $U(16)\le8.000009$, consistent with $U(16)\ge8$ (error, fixed) |
+| U-3 | Thm 5.5, proof | "Behrend–EHPS gives $r_3(D)/D\ge\exp(-C\sqrt{\log D})$" | names the hypothesis: Behrend gives it for large $D$ and every $C>2\sqrt{2\log2}$ |
+
 E25 is recorded because the playbook's red-team table lists hallucinated references as an error class; the only defence was mechanical resolution of every identifier (References).
