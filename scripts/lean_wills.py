@@ -61,9 +61,6 @@ _CERT_WILL = {
 # Each entry names the smallest move that closes it.
 _CHALLENGE_WILL = {
     "Prop5_8": "prove the analytic claim that r_3(N)/r_m(N) tends to zero for every m at least 65 under the stated Raghavan hypothesis, or restate the row as a conditional statement",
-    "Lemma5_12": "use the checked subadditivity theorem and finish the integral-point comparison r_3(N) at most U(N)",
-    "U_subadditive": "replay the subadditivity proof in GrokU and apply it in Lemma 5.12",
-    "r3_le_U": "prove r_3(N) at most U(N) with an integral-point argument for the linear programme value",
     "Thm5_4": "state the finite certificate inequality as a decidable proposition and add a kernel checker for the ten-million-state certificates",
     "Cor54_strictness": "discharge the certificate hypotheses and the 45..210 window, or import the Python finite check as a trusted step",
     "Cor54_hyps_hold": "discharge the 13 certified lines and the bound r_3(211) at most 43 as Lean hypotheses",
@@ -255,18 +252,21 @@ def challenge_rows() -> list[dict[str, str]]:
     if not path.is_file():
         return []
     rows = []
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    source = path.read_text(encoding="utf-8")
+    witnesses = dict(re.findall(r"^example : (\w+) := (\w+(?:\.\w+)+)$", source, re.M))
+    for number, line in enumerate(source.splitlines(), 1):
         match = CHALLENGE_RE.match(line)
         if not match:
             continue
         name = match.group(1)
+        witness = witnesses.get(name)
         rows.append({
             "id": name,
-            "cls": "lean-open",
+            "cls": "lean-proof" if witness else "lean-open",
             "zone": "Formalisation",
-            "status": "open",
-            "label": "statement",
-            "next": _challenge_will(name, line),
+            "status": "fixed" if witness else "open",
+            "label": "proof-checked" if witness else "reported",
+            "next": f"Replay {witness} against this proposition." if witness else _challenge_will(name, line),
             "src": "grok-dossier/lean-ci/proofs/GrokChallenges.lean:%d" % number,
         })
     return rows
