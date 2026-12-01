@@ -42,6 +42,7 @@ class MathlibReceiptTests(unittest.TestCase):
     def test_complete_manifest(self):
         self.assertEqual(len(set(self.sources)), len(self.sources))
         self.assertIn("grok-dossier/lean-ci/proofs/GrokFixedIndex.lean", self.sources)
+        self.assertIn("docs/research/HistoricalFindings.lean", self.sources)
         proof_sources = {p.relative_to(ROOT).as_posix() for p in (CI / "proofs").glob("*.lean")}
         self.assertEqual(proof_sources, {p for p in self.sources if p.startswith("grok-dossier/lean-ci/proofs/")})
         self.assertTrue(all((ROOT / path).is_file() for path in self.sources))

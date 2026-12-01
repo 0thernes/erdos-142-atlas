@@ -37,7 +37,7 @@ private def bucket (b : @& ByteArray) (slots : @& Array Nat) (occ forbid : UInt6
 
 /-- Old ones at ages a, 2a+g and 3a+2g complete the new progression with
 step e=a+g. The first two ages fit in the low limb for every supported D.
-Only the third may reach age 64 or 65. -/
+Only the third may require the high limb (ages 64 through 77). -/
 private partial def completesAmong (lo hi g candidates : UInt64) : Bool :=
   if candidates == 0 then false else
     let lowest := candidates &&& (0-candidates)
@@ -89,10 +89,10 @@ private partial def children (tbl : @& Checkpoints)
   if zeroCost ≥ score then total else
     let alreadyBlocked := g ≤ tbl.d && (inherited >>> (g-1)) &&& 1 != 0
     let nextTotal := if alreadyBlocked || completes lo hi tbl.d g then total else
-      -- Only ages below 3D are queried. Retain ages 0..65 in two limbs.
+      -- Only ages below 3D are queried. Two limbs cover every supported cutoff.
       let nextLo := if g < 64 then (lo <<< g) ||| 1 else 1
-      let nextHi := if g < 64 then ((hi <<< g) ||| (lo >>> (64-g))) &&& 3
-                    else if g < 66 then (lo <<< (g-64)) &&& 3 else 0
+      let nextHi := if g < 64 then (hi <<< g) ||| (lo >>> (64-g))
+                    else if g < 128 then lo <<< (g-64) else 0
       let nextForbid := if g < tbl.d then inherited >>> g else 0
       combine total (walk tbl nextLo nextHi nextForbid (score+tbl.q-zeroCost-tbl.p) childDepth)
     if nextTotal == 0 then 0
@@ -112,7 +112,7 @@ def verify (path : System.FilePath) : IO Unit := do
   let stride := read32 b 24
   let cap := read32 b 28
   let n := (read32 b 32).toNat
-  requireIO (1 ≤ d && d ≤ 22 && 1 ≤ p && p < q && q ≤ 10000 && first ≤ 128 &&
+  requireIO (1 ≤ d && d ≤ 26 && 1 ≤ p && p < q && q ≤ 10000 && first ≤ 128 &&
     1 ≤ stride && stride ≤ 64 && q-p ≤ cap && cap ≤ 100000) "invalid parameters"
   requireIO (b.size == 36+16*n) "incorrect payload length"
   let capacity := 2 ^ ((Nat.log2 (2*n))+1)

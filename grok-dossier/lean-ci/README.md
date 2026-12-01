@@ -6,6 +6,8 @@ This compiles the atlas's Mathlib-dependent Lean files **unmodified**. Each file
 
 The workflow `.github/workflows/grok-lean-mathlib.yml` is optional (`continue-on-error`) and separate from `ci.yml`. Run `bash run_all.sh --list` here to print the source manifest used by the compiler and receipt checker. The checker requires one complete record for every listed source. The negative control must report Lean's type mismatch for `IsEquivalent.refl`.
 
+The historical-findings module verifies the three-term Roth-number equality at every interval length and three statement conventions. It runs after its Mathlib prerequisites in the last wave. [Theorems and replay](../../docs/research/HISTORICAL_REPLAY.md)
+
 Box run on 2026-11-30 (`results_box_2026-11-30.txt`): all 8 target files compile, and `TamperMustFail.lean` fails as required.
 
 **Quarantined sorries** (8, none discharged; owners' files untouched):

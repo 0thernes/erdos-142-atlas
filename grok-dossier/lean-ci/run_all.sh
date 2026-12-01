@@ -11,7 +11,7 @@ WAVE2="erdos142-opus-computation/lean_drafts/FV142BridgeA.lean erdos142-opus-com
 grok-dossier/lean-ci/proofs/GrokStatements.lean"
 WAVE3="grok-dossier/lean-ci/proofs/GrokFV142A3.lean grok-dossier/lean-ci/proofs/GrokFV142Variants.lean
 grok-dossier/lean-ci/proofs/GrokSandwichLower.lean grok-dossier/lean-ci/proofs/GrokCor59.lean"
-WAVE4="grok-dossier/lean-ci/proofs/GrokThm55.lean grok-dossier/lean-ci/proofs/GrokFixedIndex.lean"
+WAVE4="grok-dossier/lean-ci/proofs/GrokThm55.lean grok-dossier/lean-ci/proofs/GrokFixedIndex.lean docs/research/HistoricalFindings.lean"
 FILES="$WAVE1 $WAVE2 $WAVE3 $WAVE4"
 if [[ ${1:-} == --list ]]; then
   printf '%s\n' $FILES

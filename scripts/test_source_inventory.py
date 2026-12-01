@@ -1,4 +1,5 @@
 """Exercise immutable source, working-tree scope, and parser diagnostics."""
+import lzma
 import os
 from pathlib import Path
 import subprocess
@@ -59,3 +60,23 @@ class SourceInventoryTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertTrue(inspect_bytes(name, raw)[2])
         self.assertIn("line 2", inspect_bytes("log.jsonl", b"{}\n{\n")[2])
+
+    def test_xz_certificate_and_member_boundaries(self):
+        certificate = Path(__file__).resolve().parents[1] / "lab/cutoff22-future/cutoff22.ap4.xz"
+        self.assertEqual(inspect_bytes(certificate.name, certificate.read_bytes()),
+                         ("", "XZ stream integrity", "", 0))
+
+        # Highly compressible payload exercises repeated bounded output reads.
+        stream = lzma.compress(b"checkpoint\n" * 100_000, check=lzma.CHECK_CRC64)
+        second = lzma.compress(b"", check=lzma.CHECK_CRC32)
+        damaged = bytearray(stream)
+        damaged[len(stream) // 2] ^= 0x80
+        for raw in (stream, second, stream + second, stream + bytes(8) + second + bytes(4)):
+            with self.subTest(valid_size=len(raw)):
+                self.assertEqual(inspect_bytes("certificate.xz", raw), ("", "XZ stream integrity", "", 0))
+        for raw in (b"", stream[:-1], bytes(damaged), stream + b"garbage", stream + bytes(3),
+                    bytes(4) + stream, stream + bytes(4) + second[:-1], stream + second + b"bad"):
+            with self.subTest(invalid_size=len(raw)):
+                _, method, diagnostic, _ = inspect_bytes("certificate.xz", raw)
+                self.assertEqual(method, "XZ stream integrity")
+                self.assertTrue(diagnostic)

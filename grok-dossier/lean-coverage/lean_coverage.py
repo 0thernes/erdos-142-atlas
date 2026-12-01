@@ -17,7 +17,7 @@ ORDER = ["proved", "decide", "partial", "statement", "open", "not formalizable n
 BEFORE = {"L5.1": "open", "T5.3": "open", "T5.5": "open", "P5.7": "open", "P5.8": "open",
           "C5.9": "open", "T5.13": "open", "P5.16": "open", "E12": "open", "E19": "open",
           "E24": "open", "E29": "open", "P-2": "open", "P-7": "open", "B3.22L": "open",
-          "B3.22U": "open", "RKFIN": "open", "T5.6": "partial"}
+          "B3.22U": "open", "B3.23L": None, "B3.23U": None, "RKFIN": "open", "T5.6": "partial"}
 
 def lean_names():
     files = subprocess.run(["git", "ls-files", "*.lean"], cwd=ROOT, capture_output=True, text=True).stdout.split()
@@ -39,14 +39,16 @@ def main(paper_output=None):
     short = {n.split(".")[-1] for n in names} | names
     bad = []
     for r in rows:
-        for ident in re.findall(r"\b(?:Period78|Cutoff22Block|GrokStmt|GrokFinite|GrokFV142Variants|FormalAudit|StrictPrefix28|FiveTermCutoffs|CyclicDensity)\.([A-Za-z_][\w']*)", r["lean"]):
+        for ident in re.findall(r"\b(?:Cutoff23Plateau|Period78|Cutoff22Block|GrokStmt|GrokFinite|GrokFV142Variants|FormalAudit|StrictPrefix28|FiveTermCutoffs|CyclicDensity)\.([A-Za-z_][\w']*)", r["lean"]):
             if ident != "lean" and ident not in short:
                 bad.append((r["id"], ident))
         for ident in re.findall(r": ([a-z][A-Za-z0-9_]+)(?![\w*])", r["lean"]):
             if ident not in short and not ident.endswith("_*"):
                 bad.append((r["id"], ident))
     after = Counter(r["status"] for r in rows)
-    before = Counter(BEFORE.get(r["id"], r["status"]) if r["since"] != "v0.5.0" or r["id"] in BEFORE else r["status"] for r in rows)
+    # None marks a statement added after the original edition.
+    prior_statuses = (BEFORE.get(r["id"], r["status"]) for r in rows)
+    before = Counter(status for status in prior_statuses if status is not None)
     def counts(c):
         return ", ".join(f"{k} {c[k]}" for k in ORDER if c[k])
     lines = ["| id | statement | Lean status | where | note |", "|---|---|---|---|---|"]

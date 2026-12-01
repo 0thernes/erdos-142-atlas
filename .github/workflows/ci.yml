@@ -76,7 +76,6 @@ jobs:
           done
       - name: Rebuild the claim graph from the generated registers
         run: |
-          python -B lab/dedupe.py
           python -B scripts/make_standard_docs.py --claims-and-data
           git diff --exit-code -- CLAIMS.md lab/out/dedupe.json lab/out/coverage.csv data/MANIFEST.sha256
       - name: Run tests
@@ -101,6 +100,7 @@ jobs:
       - name: Replay the exact four-term cutoff-22 upper and lower certificates
         run: |
           python -B lab/cutoff22-future/replay.py --regenerate
+          python -B lab/cutoff23-26/verify.py --regenerate
           g++ -O3 -std=c++20 lab/cutoff22-lower/period_search.cpp -o "$RUNNER_TEMP/period-search"
           python -B lab/cutoff22-lower/verify.py --solver "$RUNNER_TEMP/period-search"
       - name: Compare native four-term gap decisions with interval coordinates
@@ -226,6 +226,9 @@ jobs:
           lake build cutoff22_replay replay_blocks
           python -B ../lab/cutoff22-future/replay.py --lean-checker .lake/build/bin/replay_blocks
           lake env leanchecker Cutoff22Induction
+          python -B ../lab/cutoff23-26/verify.py --lean-checker .lake/build/bin/replay_blocks
+          lake env leanchecker Compression
+          lake env leanchecker Cutoff23Plateau
           lake env leanchecker BlockInduction
           lake env leanchecker Period78
           python -B ../lab/cutoff22-23-55/check_lean_replay.py .lake/build/bin/cutoff22_replay

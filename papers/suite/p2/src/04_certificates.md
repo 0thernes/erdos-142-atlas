@@ -32,6 +32,8 @@ Table 3: Verifier commands, run from the repository root. CI runs the Sherali–
 | interval CNF encoding | `python lab/astra_audit/verify_grok_encoding.py` | the reconstructed CNF matches the Grok logs |
 | register, errata, open issues | `python grok-dossier/tools/make_open_issues.py --check` | no stale file |
 
+The cutoff-23 certificate uses 154,591 checkpoints. Coordinate-based replay visited 1,072,566,147 nodes and checked 187,904 block leaves. The largest score $27s-11n$ for admissible words of length $n$ and weight $s$ was 166. At cutoffs 24–26, admissibility implies cutoff-23 admissibility. The same upper bound and Neon's period-27 witness of weight 11 give the four exact densities. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff23-26/README.md) · [Lean statements](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lean/Cutoff23Plateau.lean)
+
 The earlier $23/55$ upper certificate has its own replay record. Grok produced the dump. Neon’s enlarged-table checker and a native Lean executable each recovered 94,724,059 histories, 95,095,130 verified edges and maximum surplus 318. The latter checks the complete instance outside the kernel. Lean proves the symbolic induction from closure to the inequality for all admissible words. The sharper $16/39$ upper certificate uses a separate checkpoint file and verifier. [Earlier dump, hashes and replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-23-55/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-future/README.md)
 
 ## Lean coverage

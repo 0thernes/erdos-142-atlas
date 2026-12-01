@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["IntervalMaximum", "CutoffWindow", "SaturationEndpoints", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Period78", "GapHistory", "FiniteFrontier", "VerifyFiniteAxioms"]
+defaultTargets = ["IntervalMaximum", "CutoffWindow", "SaturationEndpoints", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Period78", "Cutoff23Plateau", "GapHistory", "FiniteFrontier", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -34,6 +34,13 @@ name = "Cutoff22Induction"
 [[lean_lib]]
 name = "BlockInduction"
 srcDir = "../lab/cutoff22-future"
+
+[[lean_lib]]
+name = "Compression"
+srcDir = "../lab/cutoff22-future"
+
+[[lean_lib]]
+name = "Cutoff23Plateau"
 
 [[lean_lib]]
 name = "Period78"

@@ -1,4 +1,4 @@
-Rows: 38 (one row groups the 29 non-mathematical errata). Before v0.5.0: proved 3, partial 6, statement 1, open 18, not formalizable now 8, not formalizable 2. Now (after v0.5.0 and round 5): proved 7, decide 7, partial 11, statement 2, open 1, not formalizable now 8, not formalizable 2.
+Rows: 40 (one row groups the 29 non-mathematical errata). Before v0.5.0: proved 3, partial 6, statement 1, open 18, not formalizable now 8, not formalizable 2. Now (after v0.5.0 and round 5): proved 8, decide 7, partial 12, statement 2, open 1, not formalizable now 8, not formalizable 2.
 
 | id | statement | Lean status | where | note |
 |---|---|---|---|---|
@@ -38,6 +38,8 @@ Rows: 38 (one row groups the 29 non-mathematical errata). Before v0.5.0: proved 
 | P-7 | paper erratum P-7, limit bound from $N=26$ | decide | `GrokFinite.sa2_26` |  |
 | B3.22L | $\beta_4(22)\ge16/39$ (32 sites in period 78) | decide | `Period78.modular, Period78.admissible, Period78.prefix_lower, Period78.lower` | Kernel arithmetic checks all 1,716 start and step pairs. Periodic lifting and the all-length prefix lower bound are proved. |
 | B3.22U | $\beta_4(22)=16/39$ and $39f_{4,22}(n)\le16n+236$ | partial | `Cutoff22Block.cutoff22_affine_of_blocks, Period78.exact_of_upper, Period78.intercept_sharp` | C++ checkpoint enumeration and independent coordinate replay establish the all-word upper inequality. Lean proves the conditional density and sharpness. |
+| B3.23L | $\beta_4(26)\ge11/27$ (11 sites in period 27) | proved | `Cutoff23Plateau.modular, Cutoff23Plateau.admissible, Cutoff23Plateau.prefix_lower, Cutoff23Plateau.cutoff27_prefix_iff` | The kernel checks 702 pairs of residues and steps. Every prefix avoids the cutoff-26 patterns and has at least the stated lower density. The first step-27 violation occurs at length 82. |
+| B3.23U | $\beta_4(D)=11/27$ for $23\le D\le26$ | partial | `Cutoff23Plateau.affine, Cutoff23Plateau.exact_of_upper, Cutoff23Plateau.intercept_sharp, Cutoff23Plateau.drop_from_cutoff22` | A C++ coordinate checker supplies the cutoff-23 upper inequality. Lean verifies the conditional density, sharp additive constant 166 and drop of 1/351. |
 | RKFIN | finite values of $r_k(N)$ | partial | `GrokFinite r3_1 … r3_12, r4_1 … r4_11, r5_1 … r5_11 (decide); larger N by cake_lpr-verified UNSAT proofs (312/312)` | cake_lpr is HOL4-verified but outside Lean; the CNF encoder is trusted |
 | FC142 | Erdős #142 itself (patched statement) | statement | `lean/ (patched statement; depends on sorryAx)` | the open problem |
 

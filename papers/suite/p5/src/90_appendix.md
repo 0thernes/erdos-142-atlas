@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `10c1702d248c7d3b744e61d5412540a2efd7abff`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `788a21f836e7db19bbf9d60a973ebc599c6d4196`. The source commit identifies the input artifacts for this rendering.
 
 **Register inputs.**
 
@@ -15,7 +15,7 @@ These SHA-256 values identify Git blob bytes at source commit `10c1702d248c7d3b7
 - `seats/CONFLICTS.tsv`  
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`  
-  `cc51fd895a05cef5c40cb26b19d6aee220cfaadecd87d981830219ee412e44af`
+  `40a3078e8c526682d94d1bd4fcba3d15388d377c466a9753f1a2d30544d95463`
 
 **Generators.**
 
@@ -24,4 +24,4 @@ These SHA-256 values identify Git blob bytes at source commit `10c1702d248c7d3b7
 - `papers/suite/tools/suite_data.py`  
   `e41b11d2dcc57a34101f9982990b4db47484ba57ddc62edacce5d1d0e94b84f0`
 
-**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0+20260731`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.

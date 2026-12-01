@@ -25,7 +25,7 @@ an exceeded cap and a cap never reached.
 
 ## Measured replay
 
-The original hash-slot edition took 118.774 seconds on Windows, including reading, indexing and checking the 18,081,236-byte payload. The canonical edition sorts rows by their two numeric masks. Both editions give the following output. Compilation and decompression precede a timed reader run. [Original and canonical SHA-256 digests, sorting comparison and XZ settings](README.md#canonical-encoding-and-the-historical-edition)
+The original hash-slot edition took 118.774 seconds on Windows, including reading, indexing and checking the 18,081,236-byte payload. The canonical edition sorts rows by their two numeric masks. In a paired replay on the same Windows host, the canonical file took 137.217 seconds and the historical file took 137.428 seconds. The two readers ran concurrently. Both editions give the following output. Compilation and decompression precede a timed reader run. [Original and canonical SHA-256 digests, sorting comparison and XZ settings](README.md#canonical-encoding-and-the-historical-edition)
 
 ```text
 VERIFIED D=22 p=16 q=39 max=236 checkpoints=1130075 checked=811806470 leaves=1654840

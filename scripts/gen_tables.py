@@ -95,6 +95,7 @@ BOUNDS.extend([
     ("NW6B1", "beta_3(D) for 52<=D<=64", "14/65 <= beta_3(D) <= 11/48 < 3/13", "Neon upper; Astra and parallel periodic lower witnesses", "two-sided", "sharp plateau endpoint 51 and certified width 43/3120 at 52", "computer-assisted", "lab/astra_prefix_crosscheck/cutoff52-lower.md"),
     ("AC422B", "beta_4(22)", "11/27 <= beta_4(22) <= 23/55", "Neon period-27 construction, Grok label search and larger-table Neon replay, 2026", "two-sided", "55 f_{4,22}(n) <= 23n+318 for every interval length; upper endpoint improves on 18/43 by 1/2365", "computer-assisted", "lab/cutoff22-23-55/README.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt; grok-dossier/lean-core/GrokFinite.lean; AC422V"),
     ("AST422", "beta_4(22)", "16/39", "Astra, December 2026; bounded-difference framework of Raff and Zeilberger", "exact", "ceil(16n/39) <= f_{4,22}(n) <= floor((16n+236)/39) for all n; 236 is sharp", "computer-assisted", "lab/cutoff22-future/README.md; lab/cutoff22-lower/Period78.lean; arXiv:0907.2831; priority: unverified"),
+    ("AST423B", "beta_4(D), 23 <= D <= 26", "11/27", "Neon periodic word and Astra block certificates, December 2026", "exact", "27 f(4,D,n) <= 11n+166; matching prefix lower bound; intercept sharp", "computer-assisted", "lab/cutoff23-26/README.md; lean/Cutoff23Plateau.lean; arXiv:0907.2831; priority: unverified"),
     ("AGRB210", "beta_4(22)", "11/27 <= beta_4(22) <= 18/43", "Neon period-27 construction and Grok Round 5, 2026", "two-sided", "43 f_{4,22}(n) <= 18n+248 for every n; the exact density remains open", "computer-assisted", "grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt; grok-dossier/lean-core/GrokFinite.lean; GR210"),
     ("GRB205", "beta_4(22)", "11/27 <= beta_4(22) <= 13/31", "Neon lower witness and Grok upper certificate, 2026", "two-sided", "31 f_{4,22}(n) <= 13n+178; NW6B2 retains the earlier finite certificate", "computer-assisted", "grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lean-core/GrokFinite.lean; GR205"),
     ("NW6B2", "beta_4(D), D from 11 to 22", "27/56 at 11, 33/70 at 12..13, 8/17 at 14..16, 5/11 at 17..21, and [11/27,7/16] at 22", "Neon 2026", "exact and two-sided", "four-term cutoff words and uniform finite surplus inequalities", "computer-assisted", "neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt"),
@@ -1052,7 +1053,20 @@ add("ASTPIN", "gap", "Meta",
 add("ACK22SIZE", "issue", "Meta",
     "The first AP4BLOCK archive for the exact four-term cutoff-22 bound exceeded the checklist's five-MiB threshold. Sorting the complete checkpoint rows by their numeric keys before ordinary XZ compression puts the certificate below the threshold.",
     "lab/cutoff22-future/README.md; lab/cutoff22-future/replay.py; repo-checklist/AUDIT.md; original archive at 10c1702",
-    "On regeneration, compare the historical raw digest, the canonical rows and the independently replayed upper bound.", "fixed", "verified")
+    "Run replay.py --regenerate for the canonical raw and XZ bytes. Pass --compare-original OLD_XZ to check every historical key and label.", "fixed", "verified")
+
+add("AST423P", "gap", "D-flow",
+    "Four-term cutoff densities equal 11/27 throughout 23 through 26. The length-n finite maximum lies between ceil(11n/27) and floor((11n+166)/27). At lengths starting at 82 the exhibited word fails cutoff 27.",
+    "lab/cutoff23-26/certificates.json; lab/cutoff23-26/verify.py; lean/Cutoff23Plateau.lean: exact_of_upper, intercept_sharp, cutoff27_prefix_iff; arXiv:0907.2831",
+    "Determine beta_4(27). Worldwide priority: unverified.", "fixed", "computer-assisted")
+add("AST422C", "gap", "Meta",
+    "At cutoff 22 the 44 recent-site bits and 22 forbidden-endpoint bits determine all positive-prefix continuations and their final surplus. The compressed block hypotheses imply the all-word bound.",
+    "lab/cutoff22-future/Compression.lean: step_compress, reader_step, identical_continuations, affine_of_compressed_blocks",
+    "Connect executable binary parsing, machine bit operations and the complete file traversal to the semantic checker.", "accepted", "proof-checked")
+add("ASTROTH", "gap", "Meta",
+    "For every natural interval length including zero, the formal-conjectures three-term maximum on [1,N] equals Mathlib's rothNumberNat N. Translation of intervals eliminates the one-site slack in the earlier comparison. Corrects: GR129.",
+    "docs/research/HistoricalFindings.lean: maxCard_three_eq_rothNumberNat; docs/research/HISTORICAL_REPLAY.md",
+    "The transferred theorem applies to the same finite maximum at each length.", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

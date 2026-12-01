@@ -2,12 +2,13 @@
 # Verify one complete RESULT per source in the compiler's dependency waves.
 here=$(cd "$(dirname "$0")" && pwd) || exit 1
 expected=$(bash "$here/run_all.sh" --list) || exit 1
-awk -v expected="$expected" '
+EXPECTED_LEAN_SOURCES="$expected" awk '
 function reject(message) {
   print "Invalid Lean receipt: " message > "/dev/stderr"
   failed = 1
 }
 BEGIN {
+  expected = ENVIRON["EXPECTED_LEAN_SOURCES"]
   count = split(expected, paths, "\n")
   if (count == 0 || expected == "") reject("empty source list")
   for (i = 1; i <= count; i++) {
@@ -31,7 +32,7 @@ $1 == "RESULT" {
       reject("expected the false-equivalence type mismatch for " source)
   } else if ($3 != "rc=0" || $4 != "errors=0") {
     reject("compilation failed for " source)
-  } else if (source ~ /^grok-dossier\/lean-ci\/proofs\// &&
+  } else if ((source ~ /^grok-dossier\/lean-ci\/proofs\// || source == "docs/research/HistoricalFindings.lean") &&
              ($5 != "sorry_warnings=0" || $6 != "sorryAx_theorems=0")) {
     reject("unproved declaration in " source)
   }

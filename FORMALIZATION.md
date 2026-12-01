@@ -174,6 +174,12 @@ The `3 ≤ k` hypothesis is (as of this artifact) present only here; the upstrea
 
 **proof-checked.** The period-78 construction attains a prefix lower bound at each length. An all-word upper inequality at the same slope gives the actual limiting density $16/39$. A separate block induction covers finite words ending inside either the initial or a repeating block. The published compact binary certificate establishes its numerical premises by native replay. [Lower construction and limit transfer](lab/cutoff22-lower/Period78.lean) · [Block induction](lab/cutoff22-future/BlockInduction.lean) · [Complete replay](lab/cutoff22-future/README.md)
 
+**proof-checked.** `Cutoff22Compression.step_compress` proves that a legal extension of a full history induces the same compressed state as extending its 44 recent occupancy bits and 22 forbidden endpoint flags. `identical_continuations` lifts that equality to a sequence of jumps with the same final score. The independent coordinate reader has a corresponding state transition. Kernel verification of the binary parser and complete native traversal remains open. [Compression theorems](lab/cutoff22-future/Compression.lean)
+
+**proof-checked.** A single upper inequality at cutoff 23 implies the exact density $11/27$ at every cutoff from 23 through 26. The periodic lower bound, the minimum additive constant 166 at slope $11/27$ for all cutoffs at least 23, and the first failing length 82 of the period-27 construction at cutoff 27 have Lean proofs. [Plateau declarations](lean/Cutoff23Plateau.lean) · [Finite upper evidence](lab/cutoff23-26/README.md)
+
+**proof-checked.** At every length, including zero, the formal-conjectures three-term interval extremal function equals Mathlib’s `rothNumberNat`. This identifies the endpoints of an earlier sandwich. [Declaration and replay](docs/research/HISTORICAL_REPLAY.md)
+
 **computer-assisted.** For the older $23/55$ certificate the native Lean reader checked every transition in the original binary dump. The kernel proves the deduction from the transition conditions. [Run and axiom reports](lab/cutoff22-23-55/README.md)
 
 **derived.** A fixed adjacent ratio has limit inferior zero and obeys a shrinking bound on a set of positive upper density. Lean proves the fixed-index statement from the two explicit analytic estimates on $r_3$ and $r_{4097}$. [Published hypotheses and formal theorem](lab/fixed_index_density/README.md)

@@ -41,7 +41,8 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, 
 | 4 | 14–16 | $8/17$ | Neon; Grok replay |
 | 4 | 17–21 | $5/11$ | Neon; Grok replay |
 | 4 | 22 | $16/39$ | A period-78 word has 32 occupied sites. The all-length upper bound is $39f_{4,22}(n)\le16n+236$. [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-future/README.md) |
-| 4 | 23 | $[11/27,\,16/39]$ | The period-27 word remains admissible. Monotonicity supplies the upper bound from cutoff 22. The period-78 witness contains a step-23 progression. |
+| 4 | 23–26 | $11/27$ | Neon's period-27 word of weight 11 avoids every step through 26. The cutoff-23 certificate gives $27f_{4,23}(n)\le11n+166$ for every $n$. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff23-26/README.md) |
+| 4 | 27 | $\le11/27$ | Monotonicity gives the upper bound. The period-27 construction fails at step 27. The exact value is open. |
 | 5 | 5 | $2/3$ | Raff–Zeilberger; Grok replay |
 | 5 | 6 | $11/17$ | MCode and Neon (period 34); Grok replay |
 | 5 | 7–24 | $16/25$ | The finite upper inequality is $25f_{5,D}(n)\le16n+96$. A period-25 word attains the density through cutoff 24. The cyclic 16-point construction appears in Halbeisen and Halbeisen (2005). [Interval proof, evidence and prior art](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/atlas_review_20261130/k5-cutoff7.md) |
@@ -49,6 +50,8 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, 
 | 6 | 1, 2–4 | $5/6$, $4/5$ | Raff–Zeilberger; Neon replay |
 
 For every length $n$, the chosen period-78 rotation gives $16n\le39f_{4,22}(n)$. The independent coordinate-based verifier reconstructed 811,806,470 positive-prefix visits from 1,130,075 checkpoints and checked the upper inequality. A 20-point word of length 34 gives $39\cdot20-16\cdot34=236$, proving optimality of the additive constant at this slope. Lean checks the periodic lower bound and the implication from the all-word upper inequality to this exact density. The finite upper computation remains computer-assisted. [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-future/README.md)
+
+At cutoff 23 the limiting density drops by exactly $1/351$. For $23\le D\le26$ the same upper certificate applies because every admissible word at cutoff $D$ also meets the cutoff-23 constraints. The periodic witness has 11 occupied residues in 27 positions and avoids each of the 26 nonzero step residues. This gives the lower bound simultaneously for all four cutoffs. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff23-26/README.md)
 
 The earlier cutoff-22 upper certificates gave successive slopes $7/16$, $13/31$, $18/43$ and $23/55$. The length-34 word attained their respective constants 82, 178, 248 and 318. The $18/43$ integer bound first improves the $13/31$ integer bound at $n=65$ and is strictly smaller for every $n\ge1325$. The $23/55$ and $18/43$ affine bounds both equal 20 at $n=34$ and differ by $(n-34)/2365$, with the earlier bound first in the subtraction. [P2, §4] gives the replay of the earlier certificates.
 

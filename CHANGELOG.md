@@ -4,6 +4,9 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Determined the four-term density at cutoffs 23–26. All four equal $11/27$. The sharp all-length upper inequality, lower witness and exact drop from cutoff 22 have independent replays. [Theorem and evidence](lab/cutoff23-26/README.md)
+- Verified the cutoff-22 compressed transition semantics in Lean, identified the interval Roth number exactly at every length, and recorded later dispositions of historical findings. [Compression theorem](lab/cutoff22-future/Compression.lean) · [Formal and historical review](docs/research/HISTORICAL_REPLAY.md)
+
 - Reduced the four-term cutoff-22 certificate from 7,078,452 to 3,593,468 bytes by sorting its checkpoint rows before XZ compression. The generator reproduces the ordered certificate, and independent comparison with the historical stream checks every row. [File format and verification](lab/cutoff22-future/README.md)
 
 - Determined the exact four-term cutoff-22 density, $16/39$. A period-78 witness meets an independent all-length upper certificate with sharp intercept 236. The compressed proof, verifier, formal deductions and failing controls are included. [Upper certificate](lab/cutoff22-future/README.md) · [Lower construction](lab/cutoff22-lower/README.md)

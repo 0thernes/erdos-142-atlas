@@ -12,6 +12,8 @@ import argparse
 import csv
 import hashlib
 from pathlib import Path
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 STAMP = "2026-11-30"
@@ -583,8 +585,10 @@ def register_row(*cells: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--claims-and-data", action="store_true",
-                        help="Refresh only CLAIMS.md and the research data manifest.")
+                        help="Rebuild the claim graph, CLAIMS.md and the research data manifest.")
     args = parser.parse_args()
+    # The data manifest contains the graph and coverage files derived from these registers.
+    subprocess.run([sys.executable, "-B", str(ROOT / "lab" / "dedupe.py")], cwd=ROOT, check=True)
     bound_rows = "\n".join(register_row(*(b[k] for k in
         ("id", "object", "bound", "author_year", "label", "source"))) for b in BOUNDS)
     finding_rows = "\n".join(register_row(*(r[k] for k in

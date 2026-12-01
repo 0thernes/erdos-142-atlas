@@ -107,7 +107,7 @@ def check_file(path):
 
 
 def main():
-    files = sorted(SUITE.glob("p*/src/*.md")) + sorted(SUITE.glob("generated/*.md")) + sorted(SUITE.glob("common/*.md"))
+    files = [SUITE / "FRONTIER-ADDENDUM.md"] + sorted(SUITE.glob("p*/src/*.md")) + sorted(SUITE.glob("generated/*.md")) + sorted(SUITE.glob("common/*.md"))
     bad = n = 0
     for path in files:
         failures, checked = check_file(path)
@@ -126,7 +126,12 @@ def repo_facts():
     finite = (ROOT / "grok-dossier/lean-core/GrokFinite.lean").read_text(encoding="utf-8")
     sat = [json.loads(l) for l in (ROOT / "grok-dossier/lab/verified_sat/results.jsonl").read_text().splitlines() if l.strip()]
     cov = (ROOT / "grok-dossier/lean-coverage/coverage.tsv").read_text(encoding="utf-8").splitlines()[1:]
+    plateau = json.loads((ROOT / "lab/cutoff23-26/certificates.json").read_bytes())
+    cutoff23 = next(row for row in plateau if row["cutoff"] == 23)
     return {
+        "cutoff-23 distinct checkpoints": (cutoff23["checkpoints"], re.compile(r"cutoff-23 certificate uses ([\d,]+) checkpoints", re.I)),
+        "cutoff-23 coordinate visits": (cutoff23["visits"], re.compile(r"coordinate-based replay visited ([\d,]+) nodes", re.I)),
+        "cutoff-23 block leaves": (cutoff23["leaves"], re.compile(r"and checked ([\d,]+) block leaves")),
         "GrokFinite theorems": (len(re.findall(r"^theorem ", finite, re.M)),
                                 re.compile(r"(\d+) (?:further )?(?:finite facts|kernel-checked finite facts|theorems; `TamperMustFail)")),
         "cake_lpr verified": (sum(r.get("cake_lpr") == "s VERIFIED UNSAT" for r in sat),
@@ -137,6 +142,8 @@ def repo_facts():
 # An earlier cutoff-22 upper certificate can only be cited as historical.
 SUPERSEDED = [(re.compile(r"\\beta_4\(22\)\\le\s*(?:7/16|13/31|18/43|23/55)\b|\[11/27,\s*(?:\\,)?\s*(?:7/16|13/31|18/43|23/55)\]"),
                "beta_4(22) is exactly 16/39"),
+              (re.compile(r"\\beta_4\(23\)\\in\s*\[\s*11/27|\\beta_4\(23\)\\le\s*16/39|\[11/27,\s*(?:\\,)?\s*16/39\]"),
+               "beta_4(23) is exactly 11/27"),
               (re.compile(r"`cake_lpr` has \*\*not\*\* been run|cake_lpr not run"), "cake_lpr was run in v0.5.0 (312/312)")]
 
 def stale(files):
@@ -145,7 +152,7 @@ def stale(files):
         for ln, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
             for name, (val, rx) in facts.items():
                 for m in rx.finditer(line):
-                    got = int(next(g for g in m.groups() if g)); n += 1
+                    got = int(next(g for g in m.groups() if g).replace(",", "")); n += 1
                     if got != val:
                         bad += 1; print(f"{p.relative_to(SUITE)}:{ln}: {name}: printed {got}, repository has {val}")
             for rx, why in SUPERSEDED:

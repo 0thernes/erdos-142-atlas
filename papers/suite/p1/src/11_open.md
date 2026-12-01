@@ -9,7 +9,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 | Q1 | Erdős #142 itself: an asymptotic formula for $r_k(N)$ for any fixed $k\ge3$ | open. For $k=3$, $(\log N/\log\log N)^{1/6}\ll G_3(N)\ll\sqrt{\log N}$ by Raghavan's preprint (Theorem 1.4) and the Behrend construction. Existence of a limiting exponent remains open. | §2 |
 | Q2 | Is $\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P$ for every $D\ge13$? | observed for $13\le D\le51$ (with A304884 to $P=79$); fails at $D=12$ (Prop. 5.7) | `grok-dossier/beta_ladder/README.md` |
 | Q3 | $\beta_3(52)\in[14/65,\,11/48]$: which? | Neon upper certificate, Astra lower witness | Table 1 |
-| Q4 | $\beta_4(23)\in[11/27,16/39]$ and $\beta_5(25)\in[5/9,5/8]$ | At cutoff 23 the earlier period-27 witness still works. The period-78 cutoff-22 maximizer contains a step-23 progression. A different maximizing orbit at cutoff 23 would give equality at the upper endpoint. | Table 2 and [P2, §4] |
+| Q4 | $\beta_4(27)\le11/27$ and $\beta_5(25)\in[5/9,5/8]$ | At four-term cutoff 27 the period-27 word contains a progression of step 27. Can another periodic word attain $11/27$, or does the optimum drop again? | Table 2 and [P2, §4] |
 | Q5 | The decay rate of $\beta_3(D)$; is $\log(1/\beta_3(D))\asymp\sqrt{\log D}$? | Thm 5.3 ties it to $r_3$; no power law (Thm 5.5); fits on 13 drop points cannot separate $\sqrt{\log D}$ from $\log D$ | §5 |
 | Q6 | $\lim U(N)/N$ for second-round SA | $\le123372457/260000000$ (from $N=26$); no positive lower bound beyond the trivial one is proved | Thm 5.13 |
 | Q7 | Does any fixed level of SA or Lasserre give $o(N)$ on $H_3(N)$? | unknown; a "no" would be an integrality-gap theorem and would explain why relaxations cannot reach #142 | §5 |

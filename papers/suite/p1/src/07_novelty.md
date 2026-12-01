@@ -7,7 +7,7 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 | $\beta_3(D)=8/27$, $19\le D\le26$; drop at 19 | new as far as we can tell | RZ 2009 v2 stops at $D=17$; no later table found |
 | exact $\beta_3(D)$, $27\le D\le51$; $\beta_3(52)$ interval | new as far as we can tell | as above |
 | $\beta_3(18)=6/19$ | new only as computation | value continues a plateau visible in RZ |
-| $\beta_4(D)$ exact for $9\le D\le22$, including $16/39$ at 22 and escapes at 11–13 | 14 exact parameter entries beyond the printed table, priority unverified | Raff–Zeilberger’s printed table stops at $D=8$ |
+| $\beta_4(D)$ exact for $9\le D\le26$, including $16/39$ at 22, $11/27$ at 23–26, and escapes at 11–13 | 18 exact parameter entries beyond the printed table, priority unverified | Raff–Zeilberger’s printed table stops at $D=8$ |
 | $\beta_5(6)=11/17$ | new only as computation | RZ stops at $D=5$ |
 | $\beta_3(13..17)$, $\beta_4(7..8)$, $\beta_6(1..4)$ | **known** | RZ 2009 (E01) |
 | $\mathrm{SA}_1=4N/7$ for $N\ge11$ | new as far as we can tell | Dash 2001 (thesis, as cited in `lab/astra_sa_blocks/`; not re-read) gives only an $N/2$ barrier for another hierarchy |

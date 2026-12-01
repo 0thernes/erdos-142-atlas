@@ -345,7 +345,7 @@ for f in git("ls-files", "*.lean").split():
         continue
     for m in re.finditer(r"^\s*(?:private\s+)?(?:theorem|lemma|def|abbrev)\s+([A-Za-z_][\w.']*)", (ROOT / f).read_text(encoding="utf-8", errors="replace"), re.M):
         lean_def[m.group(1).split(".")[-1]].add(f)
-NS_HINT = {"GrokStmt": "grok-dossier/lean-ci/proofs/", "GrokFinite": "grok-dossier/lean-core/", "Period78": "lab/cutoff22-lower/",
+NS_HINT = {"Cutoff23Plateau": "lean/Cutoff23Plateau.lean", "GrokStmt": "grok-dossier/lean-ci/proofs/", "GrokFinite": "grok-dossier/lean-core/", "Period78": "lab/cutoff22-lower/",
            "Cutoff22Block": "lab/cutoff22-future/BlockInduction.lean", "GrokFV142Variants": "GrokFV142Variants.lean",
            "FormalAudit": "FormalAudit.lean", "StrictPrefix28": "StrictPrefix28.lean", "FiveTermCutoffs": "FiveTermCutoffs.lean", "CyclicDensity": "CyclicDensity.lean"}
 def evidence_files(text):

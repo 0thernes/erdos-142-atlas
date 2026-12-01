@@ -9,6 +9,7 @@ import gzip
 import hashlib
 import io
 import json
+import lzma
 import os
 import re
 import subprocess
@@ -25,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from lab.dedupe import VALID_CLASSES, VALID_LABELS, VALID_STATUSES
 
-BINARY = {".png", ".jpg", ".jpeg", ".pdf", ".zip", ".gz", ".xlsx", ".docx", ".exe", ".olean", ".ico", ".woff", ".ttf"}
+BINARY = {".png", ".jpg", ".jpeg", ".pdf", ".zip", ".gz", ".xz", ".xlsx", ".docx", ".exe", ".olean", ".ico", ".woff", ".ttf"}
 TEXT = {".py", ".c", ".cpp", ".rs", ".sh", ".lean", ".tex", ".lua", ".lisp", ".esk", ".dot",
         ".md", ".txt", ".json", ".jsonl", ".toml", ".xml", ".xsd", ".csv", ".tsv", ".yml", ".yaml", ".cff", ".html"}
 
@@ -80,6 +81,33 @@ def working_files(root):
             yield name, None, True, flags + ["missing"]
 
 
+def check_xz(raw):
+    """Decode each complete XZ stream, discarding the output in bounded chunks."""
+    position = 0
+    chunk_size = 256 * 1024
+    view = memoryview(raw)
+    while True:
+        decoder = lzma.LZMADecompressor(format=lzma.FORMAT_XZ)
+        while not decoder.eof:
+            chunk = b""
+            if decoder.needs_input:
+                if position == len(raw):
+                    raise ValueError("missing or truncated XZ stream")
+                chunk = view[position:position + chunk_size]
+                position += len(chunk)
+            decoder.decompress(chunk, max_length=chunk_size)
+        if not lzma.is_check_supported(decoder.check):
+            raise ValueError(f"unsupported XZ integrity check {decoder.check}")
+        position -= len(decoder.unused_data)
+        # XZ allows groups of four null bytes after any completed stream.
+        end = re.compile(b"\x00*").match(raw, position).end()
+        if (end - position) % 4:
+            raise ValueError("XZ stream padding is not a multiple of four bytes")
+        position = end
+        if position == len(raw):
+            return
+
+
 def inspect_bytes(name, raw, symlink=False, documents=False):
     """Count physical text lines and exercise parsers without running source code."""
     ext = Path(name).suffix.lower()
@@ -112,6 +140,9 @@ def inspect_bytes(name, raw, symlink=False, documents=False):
             with gzip.GzipFile(fileobj=io.BytesIO(raw)) as compressed:
                 while compressed.read(1024 * 1024):
                     pass
+        elif ext == ".xz":
+            method = "XZ stream integrity"
+            check_xz(raw)
         elif ext not in BINARY:
             if raw.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
                 encoding = "utf-16"
@@ -161,7 +192,8 @@ def inspect_bytes(name, raw, symlink=False, documents=False):
                 method = "CSV" if ext == ".csv" else "TSV"
                 for _ in csv.reader(io.StringIO(text, newline=""), delimiter="," if ext == ".csv" else "\t", strict=True):
                     pass
-    except (ValueError, SyntaxError, csv.Error, tokenize.TokenError, zipfile.BadZipFile, OSError, EOFError, ElementTree.ParseError) as exc:
+    except (ValueError, SyntaxError, csv.Error, tokenize.TokenError, zipfile.BadZipFile, lzma.LZMAError,
+            OSError, EOFError, ElementTree.ParseError) as exc:
         error = f"{type(exc).__name__}: {exc}".splitlines()[0]
     return text, method, error, tokens
 
@@ -175,7 +207,7 @@ def render(root, ref, out, documents=False):
     for name, raw, tracked, flags in files:
         text, method, error, tokens = inspect_bytes(name, raw, "symlink" in flags, documents)
         ext = Path(name).suffix.lower() or "(none)"
-        if method in {"binary", "ZIP CRC", "gzip CRC", "PDF page tree"}:
+        if method in {"binary", "ZIP CRC", "gzip CRC", "XZ stream integrity", "PDF page tree"}:
             flags.append("binary")
         if not tracked:
             flags.append("untracked")

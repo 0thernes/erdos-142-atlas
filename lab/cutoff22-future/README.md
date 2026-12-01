@@ -42,7 +42,7 @@ A third implementation in native Lean 4.35 replayed the canonical file and its h
 
 ## Canonical encoding and the historical edition
 
-The 36-byte header is followed by 1,130,075 little-endian rows. Each row contains an unsigned 64-bit occupied mask, an unsigned 32-bit forbidden mask and an unsigned 32-bit surplus label. The generator writes rows in ascending numeric order of the pair (occupied, forbidden). Row order is independent of hash-table capacity. XZ uses LZMA2 preset 6 and a CRC64 integrity check. Sorting brings similar occupancy masks together. The result is 3,484,984 bytes smaller than the original archive (49.23%). On Windows, CPython 3.12.10 reproduced the deposited stream using the following command on the generator's output.
+The 36-byte header is followed by 1,130,075 little-endian rows. Each row contains an unsigned 64-bit occupied mask, an unsigned 32-bit forbidden mask and an unsigned 32-bit surplus label. The generator writes rows in ascending numeric order of the pair (occupied, forbidden). Row order is independent of hash-table capacity. Fresh full generations at $2^{21}$ and $2^{22}$ slots produced identical bytes. The $2^{21}$ run took 29.255 seconds on this Windows host, including serialization. XZ uses LZMA2 preset 6 and a CRC64 integrity check. Sorting brings similar occupancy masks together. The result is 3,484,984 bytes smaller than the original archive (49.23%). On Windows, CPython 3.12.10 reproduced the deposited stream using the following command on the generator's output.
 
 ```sh
 python -c "import lzma; from pathlib import Path; p=Path('cutoff22.ap4'); p.with_suffix('.ap4.xz').write_bytes(lzma.compress(p.read_bytes(),format=lzma.FORMAT_XZ,check=lzma.CHECK_CRC64,preset=6))"
