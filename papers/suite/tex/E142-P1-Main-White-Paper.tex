@@ -131,7 +131,7 @@ This paper consolidates what a group of AI research seats and one human
 maintainer produced in the public repository
 \texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas}
 through the working source revision
-\texttt{d121660219e6d0a96393063fb44c8e8854c32565} identified in Appendix
+\texttt{c09b1a21653316a1d3cfda599c93248271f72a07} identified in Appendix
 A. It separates three kinds of output: (i) results that, as far as a
 logged literature search can tell, are new; (ii) results that are new
 only as a computation or formalization of known mathematics; and (iii)
@@ -539,6 +539,19 @@ are rounded up and lower bounds down \\
 E\(nn\), OI\(nn\), CP\(nn\), AX\(nn\), GR\(nnn\) & erratum, sweep item,
 conflict, owner-only action, Grok findings row \\
 \end{longtable}
+
+\textbf{Finite interval laws.} For \(k\ge 1\), embedding an admissible
+set in a longer interval gives \(r_k(N)\le r_k(N+t)\) for \(t\ge 0\).
+Removing the last \(t\) sites gives \(r_k(N+t)\le r_k(N)+t\). In
+particular the maximum increases by at most one when a single site is
+added. If \(N<k\), a progression of positive common difference cannot
+fit, and \(r_k(N)=N\). Every progression of length \(\ell\ge k\) begins
+with one of length \(k\), so \(r_k(N)\le r_\ell(N)\). These five
+statements are proved in Lean (ASTINTERVAL). For example,
+\(r_3(2)=r_3(3)=2\) and \(r_3(4)=3\). The set \(\{1,2,4\}\) gives the
+last lower bound, and the full four-site interval contains \(1,2,3\).
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lean/IntervalLaws.lean}{Formal
+statements and proofs}
 
 \textbf{Progressions.} A \(k\)-AP is a set \(\{a,a+d,\dots,a+(k-1)d\}\)
 with \(d\ge1\). \(r_k(N)\) is as in §1; \(r_k(N)\le r_{k+1}(N)\) because
@@ -969,7 +982,7 @@ derives both conclusions from the two analytic estimates supplied as
 Lean hypotheses. The mathematical conclusion uses the published
 estimates. The identity of the index and convergence along all lengths
 remain open.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/fixed_index_density/README.md}{Analytic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/fixed_index_density/README.md}{Analytic
 inputs, proof and Lean statement}
 
 \subsection{\texorpdfstring{Relaxation hierarchies on
@@ -1039,7 +1052,7 @@ maximum 3-AP-free set from \(\{1,\ldots,N\}\) to \(\{0,\ldots,N-1\}\),
 constructs its feasible indicator moments and identifies their objective
 with the original cardinality. The rational dual bounds used in Theorem
 5.13 are checked by the external certificate programs.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/grok-dossier/lean-ci/proofs/GrokU.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/grok-dossier/lean-ci/proofs/GrokU.lean}{Lean
 proof and axiom queries}
 
 \def\gname{Theorem 5.13}\begin{eplain}[second-round SA is strictly below one half from 17 on]\label{st:5.13}
@@ -1154,17 +1167,19 @@ For integers \(k\ge3\) and \(1\le N\le2k\): \(r_k(N)=N\) if \(N<k\);
 \end{eplain}
 
 \begin{proof}
-If \(N\le2k-2\), a \(k\)-AP with step \(d\ge2\) needs \(2(k-1)\le N-1\),
-impossible, so the \(k\)-APs are the runs \([s,s+k-1]\),
-\(1\le s\le N-k+1\); all contain position \(k\) (as \(N-k+1\le k\)), so
-deleting it suffices and one deletion is necessary. If \(N=2k-1\) the
-\(k\)-APs are the \(k\) runs, whose only common point is \(k\), and the
-single step-2 progression \(\{1,3,\dots,2k-1\}\), which contains \(k\)
-iff \(k\) is odd; for \(k\) even, deleting \(k\) and \(1\) suffices. At
-\(N=2k\) the two disjoint consecutive \(k\)-site blocks require at least
-two deletions. Removing \(k,k+1\) hits every consecutive \(k\)-site
-interval and both step-two parity classes. A step of at least three
-requires a span of at least \(3(k-1)>2k-1\). Thus two deletions suffice.
+If \(N<k\), the whole interval is progression-free. If
+\(k\le N\le2k-2\), a \(k\)-AP with step \(d\ge2\) needs
+\(2(k-1)\le N-1\), impossible, so the \(k\)-APs are the runs
+\([s,s+k-1]\), \(1\le s\le N-k+1\); all contain position \(k\) (as
+\(N-k+1\le k\)), so deleting it suffices and one deletion is necessary.
+If \(N=2k-1\) the \(k\)-APs are the \(k\) runs, whose only common point
+is \(k\), and the single step-2 progression \(\{1,3,\dots,2k-1\}\),
+which contains \(k\) iff \(k\) is odd; for \(k\) even, deleting \(k\)
+and \(1\) suffices. At \(N=2k\) the two disjoint consecutive \(k\)-site
+blocks require at least two deletions. Removing \(k,k+1\) hits every
+consecutive \(k\)-site interval and both step-two parity classes. A step
+of at least three requires a span of at least \(3(k-1)>2k-1\). Thus two
+deletions suffice.
 \end{proof}
 
 \emph{Status:} P (all stated lengths) + K for every instance with
@@ -1406,14 +1421,14 @@ Grok replay (upper bound in C only) \\
 4 & 17--21 & \(5/11\) & Neon; Grok replay \\
 4 & 22 & \(16/39\) & A period-78 word has 32 occupied sites. The
 all-length upper bound is \(39f_{4,22}(n)\le16n+236\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} \\
 4 & 23--26 & \(11/27\) & Neon's period-27 word of weight 11 avoids every
 step through 26. The cutoff-23 certificate gives
 \(27f_{4,23}(n)\le11n+166\) for every \(n\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} \\
 4 & 27 & \(\le11/27\) & Monotonicity gives the upper bound. The
 period-27 construction fails at step 27. The exact value is open. \\
@@ -1423,11 +1438,11 @@ period-27 construction fails at step 27. The exact value is open. \\
 \(25f_{5,D}(n)\le16n+96\). A period-25 word attains the density through
 cutoff 24. The cyclic 16-point construction appears in Halbeisen and
 Halbeisen (2005).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/atlas_review_20261130/k5-cutoff7.md}{Interval
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/atlas_review_20261130/k5-cutoff7.md}{Interval
 proof, evidence and prior art} \\
 5 & 25 & \([5/9,\,5/8]\) & A period-27 word gives the lower bound. Two
 integer enumerations establish \(8f_{5,25}(n)\le5n+42\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/atlas_review_20261130/k5-cutoff25.md}{Strict-drop
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/atlas_review_20261130/k5-cutoff25.md}{Strict-drop
 proof and certificates} \\
 6 & 1, 2--4 & \(5/6\), \(4/5\) & Raff--Zeilberger; Neon replay \\
 \end{longtable}
@@ -1441,9 +1456,9 @@ checkpoints and checked the upper inequality. A 20-point word of length
 constant at this slope. Lean checks the periodic lower bound and the
 implication from the all-word upper inequality to this exact density.
 The finite upper computation remains computer-assisted.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 At cutoff 23 the limiting density drops by exactly \(1/351\). For
@@ -1452,7 +1467,7 @@ admissible word at cutoff \(D\) also meets the cutoff-23 constraints.
 The periodic witness has 11 occupied residues in 27 positions and avoids
 each of the 26 nonzero step residues. This gives the lower bound
 simultaneously for all four cutoffs.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof}
 
 The earlier cutoff-22 upper certificates gave successive slopes
@@ -1840,7 +1855,7 @@ consequence of standard bounds \\
 consequence from published bounds & derived, worldwide priority
 unverified & the Kelley--Meka and O'Bryant estimates suffice at
 \(j\le4096\)
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/fixed_index_density/README.md}{Analytic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c09b1a21653316a1d3cfda599c93248271f72a07/lab/fixed_index_density/README.md}{Analytic
 inputs, proof and Lean statement} \\
 \hyperref[st:5.15]{Prop.~5.15} (rounding identity) & no priority claim & rules out a
 nonvanishing rounding penalty for the leading objective only \\
@@ -2591,8 +2606,8 @@ edition)}\label{errors-bugs-and-holes-open-at-this-edition}
 \item
   \textbf{B2.} The source audit at this volume's build revision counts
   18 explicit \texttt{sorry} sites in 7 designated open or draft files,
-  including archived copies. It counts 0 such sites across 73 files in
-  its proved tier. That tier contains 731 theorem and lemma
+  including archived copies. It counts 0 such sites across 74 files in
+  its proved tier. That tier contains 742 theorem and lemma
   declarations. A source count and a kernel replay answer different
   questions. \hyperref[st:5.20]{Proposition~5.20} identifies the shared open assumption in
   the patched problem statement. Two of the eight quarantined
@@ -2919,7 +2934,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{d121660219e6d0a96393063fb44c8e8854c32565}. The source commit
+\texttt{c09b1a21653316a1d3cfda599c93248271f72a07}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Table 5 (Grok certificates).}

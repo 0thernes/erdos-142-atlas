@@ -17,6 +17,7 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | exact-partial | · | · | · | · | 1 | · | · | 1 |
 | finite ratio | 3 | · | · | · | · | · | · | 3 |
 | finite relaxation | · | 1 | · | · | · | · | · | 1 |
+| finite saturation | · | 1 | · | 1 | · | · | · | 2 |
 | identity | 1 | · | · | · | · | · | · | 1 |
 | lower | · | 1 | · | 4 | 3 | · | 1 | 9 |
 | numerical | 1 | · | · | · | · | · | · | 1 |
