@@ -22,3 +22,9 @@ python -B scripts/test_repo_checklist.py
 The first command requires PowerShell 7 (`pwsh`) and compares a fresh scan with the published files. To refresh the JSON, Markdown, and TSV from a scan, run `python -B scripts/audit_build_standard.py`. To verify the projections from the saved JSON without running the scanner, use `python -B scripts/make_repo_checklist.py --check`. Both commands use the checked-in standard and [project declarations](../repo.yaml).
 
 The regression tests exercise each locally available scanner. The Bash implementation also runs directly as `bash scripts/audit-repo.sh .`.
+
+## Checking a paper or proof revision
+
+For the working academic edition, `python -B scripts/verify_academic_pack.py . --require-zip` compares the published files with the claim tables and chapter sources. The five companion papers declare their own input revision. Use `python -B papers/suite/tools/verify_appendices.py --pdf` to check all 61 printed digests and all five page counts. [Publication checks](../docs/research/EDITION_CHECKS.md)
+
+For a Lean result, start from the named declaration and read its hypotheses. The frontier replay builds the selected modules and audits their axiom reports. The repository-wide source scan separately counts admissions in open problems, historical drafts and snapshots. The formula-assumption audit records exactly which declarations depend on the open conjecture. On GitHub, inspect the conclusion of each job because several test jobs are configured as informational. [Formalization guide](../FORMALIZATION.md) · [Axiom reports](../lab/out/lean_axioms.log) · [CI workflow](../.github/workflows/ci.yml)

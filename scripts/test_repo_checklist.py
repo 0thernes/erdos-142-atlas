@@ -27,10 +27,14 @@ class HygieneTests(unittest.TestCase):
             work = Path(tmp)
             repo = work / "fixture"
             repo.mkdir()
-            env = dict(os.environ, TEMP=tmp, TMP=tmp, TMPDIR=tmp)
+            # The scanners also launch Git. A caller may have selected a
+            # different worktree, index or object directory in its environment.
+            env = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
+            env.update(GIT_DIR=(repo / ".git").as_posix(), GIT_WORK_TREE=repo.as_posix(),
+                       TEMP=tmp, TMP=tmp, TMPDIR=tmp)
             if engine == "bash" and os.name == "nt":
                 env["TMPDIR"] = "/" + work.drive[0].lower() + work.as_posix()[2:]
-            subprocess.run([GIT, "init", "-q", str(repo)], env=env, check=True)
+            subprocess.run([GIT, "init", "-q"], cwd=repo, env=env, check=True)
             result = work / "report.json"
             if engine == "bash":
                 cmd = [BASH, "scripts/audit-repo.sh", repo.as_posix(), "--quiet", "--json", result.as_posix()]
