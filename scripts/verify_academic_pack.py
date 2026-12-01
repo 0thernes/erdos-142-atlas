@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only audit of the Erdős #142 white-paper publication.
+"""Verify the atlas white-paper edition for problem 142 against its source checkout.
 
 Run python scripts/verify_academic_pack.py PATH_TO_CHECKOUT [--pack PATH_TO_EDITION]
 [--require-zip]. Requires Python 3.9+, PyYAML, pypdf, and lxml.
