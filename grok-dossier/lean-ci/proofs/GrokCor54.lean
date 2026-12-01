@@ -6,10 +6,15 @@ P1 Theorem 5.4, unnamed corollary (strictness for every n ≥ 45).
 The abstract 211-step gap is proved from interval subadditivity of maxCard,
 the slope lower bound 10/39 (so each certified floor gains at least 54 over
 a block of length 211), and the hypothesis r_3(211) ≤ 43. The 38 slope
-inequalities 54 q ≤ p * 211 are decided from the tabulated lines. The
-certificate inequalities r_3(n) ≤ (p n + M)/q, and the finite comparison
-on 45 ≤ n ≤ 210, remain hypotheses (they are the computer-assisted inputs
-already checked in lab/tests/test_certificate_gap.py). No `sorry`.
+inequalities 54 q ≤ p * 211 are decided from the tabulated lines. Round 7
+adds a kernel checker for the line-certificate *arithmetic*: the envelope
+values E(44)=16, E(45)=17, E(211)=59, the claimed r_3 table (copied from
+the committed OEIS A003002 file opus-dossier/data/b003002.txt) satisfies
+every tabulated line on 0 ≤ n ≤ 211 and the strict window 45 ≤ n ≤ 210,
+and a pointwise card bound implies LineCert. Agreement of that table with
+maxCard 3, the bound r_3(211) ≤ 43, and the infinite tail of each line,
+remain hypotheses (the first two are the computer-assisted inputs already
+checked in lab/tests/test_certificate_gap.py). No `sorry`.
 -/
 import Mathlib
 import FV142BridgeB
@@ -227,10 +232,177 @@ theorem cor54_strict (h : Cor54_hyps) (hfin : FiniteStrict45_210) :
     rw [hlen] at hgap
     exact Nat.le_trans (Nat.le_add_right _ 10) hgap
 
+
+/-- A pointwise bound on every AP-free set of {1, …, N} yields a maxCard bound. -/
+theorem maxCard_le_of_card_bound {k N t : ℕ}
+    (h : ∀ S : Finset ℕ, S ⊆ Finset.Icc 1 N →
+      IsAPOfLengthFree (S : Set ℕ) k → S.card ≤ t) :
+    maxCard k N ≤ t := by
+  apply csSup_le'
+  rintro _ ⟨S, hS, hf, rfl⟩
+  exact h S hS hf
+
+/-- A pointwise bound on every AP-free set yields the LineCert inequality. -/
+theorem lineCert_of_card_bound {p q M : ℕ} (hq : 0 < q)
+    (hslope : 54 * q ≤ p * 211)
+    (hbound : ∀ (n : ℕ) (S : Finset ℕ), S ⊆ Finset.Icc 1 n →
+      IsAPOfLengthFree (S : Set ℕ) 3 → S.card * q ≤ p * n + M) :
+    LineCert p q M := by
+  refine ⟨hq, hslope, fun n => ?_⟩
+  apply maxCard_le_of_card_bound
+  intro S hS hf
+  exact (Nat.le_div_iff_mul_le hq).2 (hbound n S hS hf)
+
+/-- Every tabulated line already has a positive denominator and meets the 10/39 slope. -/
+theorem lineCert_of_ineq {p q M : ℕ} (hrow : (p, q, M) ∈ ladderFinset)
+    (hineq : ∀ n : ℕ, maxCard 3 n ≤ (p * n + M) / q) :
+    LineCert p q M :=
+  let ⟨hq, hslope⟩ := ladder_slopes p q M hrow
+  ⟨hq, hslope, hineq⟩
+
+/-- Computable envelope values used by the corollary. -/
+theorem E_44 : E 44 = 16 := by decide
+theorem E_45 : E 45 = 17 := by decide
+theorem E_211 : E 211 = 59 := by decide
+
+/-- Claimed r₃ values for n = 0, …, 211, copied from the committed OEIS A003002
+table `opus-dossier/data/b003002.txt`. This is a *claimed* table: agreement with
+`maxCard 3` is a hypothesis, not a theorem. A CI check (see
+`grok-dossier/certs/check_r3_claim.py`) requires the two lists to stay in sync. -/
+def r3Claim : List ℕ :=
+  [
+    0, 1, 2, 2, 3, 4, 4, 4, 4, 5, 5, 6, 6, 7, 8, 8,
+    8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 11, 11, 11, 11, 12, 12,
+    13, 13, 13, 13, 14, 14, 14, 14, 15, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 19, 19, 20,
+    20, 20, 20, 20, 20, 20, 20, 21, 21, 21, 22, 22, 22, 22, 22, 22,
+    22, 22, 23, 23, 24, 24, 24, 24, 24, 24, 24, 24, 25, 25, 25, 26,
+    26, 26, 26, 26, 27, 27, 27, 27, 28, 28, 28, 28, 28, 28, 28, 29,
+    29, 29, 30, 30, 30, 30, 30, 30, 30, 31, 32, 32, 32, 32, 32, 32,
+    32, 32, 32, 32, 32, 32, 32, 32, 32, 33, 33, 33, 33, 33, 33, 33,
+    33, 34, 34, 34, 34, 34, 35, 35, 35, 35, 35, 35, 35, 36, 36, 36,
+    36, 36, 36, 37, 37, 38, 38, 38, 38, 39, 39, 39, 39, 39, 40, 40,
+    40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40,
+    40, 40, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 42, 42, 42, 42,
+    42, 43, 43, 43
+  ]
+
+def r3ClaimAt (n : ℕ) : ℕ := r3Claim.getD n 0
+
+set_option maxRecDepth 4096 in
+theorem r3Claim_211 : r3ClaimAt 211 = 43 := by decide
+set_option maxRecDepth 4096 in
+theorem r3Claim_1 : r3ClaimAt 1 = 1 := by decide
+set_option maxRecDepth 4096 in
+theorem r3Claim_44 : r3ClaimAt 44 = 16 := by decide
+set_option maxRecDepth 4096 in
+theorem r3Claim_45 : r3ClaimAt 45 = 16 := by decide
+
+/-- Recursively check one line against the claimed table on 0, …, bound. -/
+def prefixOK (p q M : ℕ) : ℕ → Bool
+  | 0 => decide (r3ClaimAt 0 ≤ lineVal 0 (p, q, M))
+  | n + 1 =>
+      decide (r3ClaimAt (n + 1) ≤ lineVal (n + 1) (p, q, M)) && prefixOK p q M n
+
+theorem prefixOK_spec {p q M bound : ℕ} (h : prefixOK p q M bound = true) :
+    ∀ n, n ≤ bound → r3ClaimAt n ≤ lineVal n (p, q, M) := by
+  induction bound with
+  | zero =>
+      intro n hn
+      have hn0 : n = 0 := Nat.eq_zero_of_le_zero hn
+      subst hn0
+      exact of_decide_eq_true h
+  | succ b ih =>
+      intro n hn
+      simp [prefixOK, Bool.and_eq_true] at h
+      rcases (Nat.le_succ_iff.mp hn) with hle | rfl
+      · exact ih h.2 n hle
+      · exact h.1
+
+/-- Native evaluation of the 13 × 212 arithmetic comparisons for each tabulated line.
+`Lean.ofReduceBool` appears only on these 13 facts and on `windowOK_210`. -/
+theorem prefixOK_211 {p q M : ℕ} (hrow : (p, q, M) ∈ ladderFinset) :
+    prefixOK p q M 211 = true := by
+  simp only [ladderFinset, Finset.mem_insert, Finset.mem_singleton] at hrow
+  rcases hrow with h | h | h | h | h | h | h | h | h | h | h | h | h
+  all_goals
+    obtain ⟨rfl, rfl, rfl⟩ := h
+    native_decide
+
+/-- Kernel check: every tabulated line lies above the claimed table on 0 ≤ n ≤ 211. -/
+theorem lines_hold_on_claim {p q M : ℕ} (hrow : (p, q, M) ∈ ladderFinset)
+    {n : ℕ} (hn : n ≤ 211) : r3ClaimAt n ≤ (p * n + M) / q := by
+  simpa [lineVal] using prefixOK_spec (prefixOK_211 hrow) n hn
+
+/-- Recursively check the strict window up to `bound`. -/
+def windowOK : ℕ → Bool
+  | 0 => true
+  | n + 1 =>
+      if 45 ≤ n + 1 then
+        if n + 1 ≤ 210 then
+          decide (r3ClaimAt (n + 1) + 1 ≤ E (n + 1)) && windowOK n
+        else windowOK n
+      else windowOK n
+
+theorem windowOK_210 : windowOK 210 = true := by native_decide
+
+theorem windowOK_spec {bound : ℕ} (h : windowOK bound = true) :
+    ∀ n, 45 ≤ n → n ≤ bound → n ≤ 210 → r3ClaimAt n + 1 ≤ E n := by
+  induction bound with
+  | zero =>
+      intro n h45 hn _
+      exact (Nat.not_succ_le_zero 44 (h45.trans hn)).elim
+  | succ b ih =>
+      intro n h45 hn h210
+      rw [windowOK] at h
+      split_ifs at h with hlo hhi
+      · rw [Bool.and_eq_true] at h
+        rcases (Nat.le_succ_iff.mp hn) with hle | rfl
+        · exact ih h.2 n h45 hle h210
+        · exact of_decide_eq_true h.1
+      · rcases (Nat.le_succ_iff.mp hn) with hle | rfl
+        · exact ih h n h45 hle h210
+        · exact (hhi h210).elim
+      · exact ih h n h45 (by omega) h210
+
+/-- Kernel check: the claimed table is strictly below E on the 45..210 window. -/
+theorem window_holds_on_claim {n : ℕ} (h45 : 45 ≤ n) (h210 : n ≤ 210) :
+    r3ClaimAt n + 1 ≤ E n :=
+  windowOK_spec windowOK_210 n h45 h210 h210
+
+/-- The finite-window hypothesis follows from agreement of maxCard with the claimed table. -/
+theorem finiteStrict_of_claim
+    (h : ∀ n, 45 ≤ n → n ≤ 210 → maxCard 3 n = r3ClaimAt n) :
+    FiniteStrict45_210 := by
+  intro n hn45 hn210
+  rw [h n hn45 hn210]
+  exact window_holds_on_claim hn45 hn210
+
+/-- On 0 ≤ n ≤ 211, each tabulated line bounds maxCard once the claimed table is accurate. -/
+theorem lines_prefix_of_claim
+    (h : ∀ n, n ≤ 211 → maxCard 3 n = r3ClaimAt n)
+    {p q M : ℕ} (hrow : (p, q, M) ∈ ladderFinset) :
+    ∀ n, n ≤ 211 → maxCard 3 n ≤ (p * n + M) / q := by
+  intro n hn
+  rw [h n hn]
+  exact lines_hold_on_claim hrow hn
+
+/-- The block-length hypothesis r₃(211) ≤ 43 follows from agreement at n = 211. -/
+theorem r3_211_le_43_of_claim (h : maxCard 3 211 = r3ClaimAt 211) :
+    maxCard 3 211 ≤ 43 := by
+  rw [h, r3Claim_211]
+
 end GrokCor54
+
 
 #print axioms GrokCor54.maxCard_subadditive
 #print axioms GrokCor54.row_gap
 #print axioms GrokCor54.ladder_slopes
 #print axioms GrokCor54.gap11
 #print axioms GrokCor54.cor54_strict
+#print axioms GrokCor54.lineCert_of_card_bound
+#print axioms GrokCor54.E_211
+#print axioms GrokCor54.lines_hold_on_claim
+#print axioms GrokCor54.window_holds_on_claim
+#print axioms GrokCor54.finiteStrict_of_claim
+#print axioms GrokCor54.r3_211_le_43_of_claim

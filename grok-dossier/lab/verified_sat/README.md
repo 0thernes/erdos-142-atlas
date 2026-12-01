@@ -18,7 +18,7 @@ match, i.e. the archived proof byte for byte); `drat-trim -L` → LRAT (VERIFIED
 `results.jsonl` holds one line per row, including the LRAT SHA-256 (proof files are deleted; rerun to
 regenerate them).
 
-**Trusted base.** The Lean theorem [satisfies_rows_iff_apFree](../../../lean/ProgressionClauses.lean) checks the progression-clause semantics for all interval lengths and $k\ge 2$. The [replay](../../../lab/astra_audit/check_lean_clauses.py) exports those clauses and reconstructs all 312 archived CNF hashes with a Python cardinality counter. The cardinality and DIMACS code remain outside the Lean proof. The CakeML verdict establishes unsatisfiability of the supplied CNF. The lower bounds (witness sets) are separate and checked in Python.
+**Trusted base.** The Lean theorem [satisfies_rows_iff_apFree](../../../lean/ProgressionClauses.lean) checks the progression-clause semantics for all interval lengths and $k\ge 2$. The [replay](../../../lab/astra_audit/check_lean_clauses.py) exports those clauses and reconstructs all 312 archived CNF hashes with a Python cardinality counter. The G2 sequential cardinality counter and DIMACS serialization remain outside this Lean proof. The [different order-encoded prefix counter](../r3_212/README.md) used in the $r_3(212)$ experiment has a separate Lean theorem. The CakeML verdict establishes unsatisfiability of the supplied CNF. The lower bounds (witness sets) are separate and checked in Python.
 
 Tools: cake_lpr at CakeML commit 033aad5 ("Final release"; `cake_lpr.S` SHA-256 checked, built with
 make; run with `--CML_HEAP_SIZE=2048 --CML_STACK_SIZE=256`); drat-trim 2e3b2dc.
