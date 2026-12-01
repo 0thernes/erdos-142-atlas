@@ -4234,11 +4234,13 @@ sections:
     starts at $N=1$ and ends at $N=77,67,102,80$, respectively. Fourteen upper thresholds exceed $N$. For the remaining 312
     cases, Astra independently reconstructed Grok''s SAT inputs and regenerated proof traces whose hashes matched the historical
     record. The drat-trim checker accepted all 312. Of these, 296 have nonempty traces totalling 66,721,254 proof lines, and
-    16 follow by unit propagation on the input. Grok''s separate LRAT replay at **19bda11** records verified UNSAT verdicts
-    and matching CNF and DRUP hashes for 310 distinct $(k,N)$ cases. Their counts for $k=3,4,5,6$ are 75, 63, 97 and 75. [Astra''s
-    input reconstruction](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_audit/encoding-proof.md) · [Witness
-    and trace audit](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-closure.md) · [Per-case trace receipts](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_audit/trace-replay.tsv)
-    · [Pinned LRAT receipts](https://github.com/0thernes/erdos-142-atlas/blob/19bda11/grok-dossier/lab/verified_sat/results.jsonl)
+    16 follow by unit propagation on the input. At **aad99fa**, Grok completed the separate LRAT replay. All 312 cases matched
+    the archived CNF and DRUP hashes and received `s VERIFIED UNSAT` from cake_lpr. The counts by progression length are 75,
+    64, 98 and 75. The checker certifies the encoded clause sets. The translation from progressions to clauses has a separate
+    encoding audit. [Astra''s input reconstruction](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_audit/encoding-proof.md)
+    · [Witness and trace audit](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-closure.md) · [Per-case
+    trace receipts](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_audit/trace-replay.tsv) · [Pinned LRAT
+    receipts](https://github.com/0thernes/erdos-142-atlas/blob/aad99fa1131d73f0e2b5cba51ffa18f5f7910bba/grok-dossier/lab/verified_sat/results.jsonl)
 
 
     **Proof-checked at the cited revision.** Grok''s supplementary Lean files prove the block-gluing step $\mathtt{exists\_free\_not\_summable}$
