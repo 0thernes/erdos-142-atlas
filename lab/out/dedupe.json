@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 576,
-    "merged_claims": 576,
+    "input_claims": 577,
+    "merged_claims": 577,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 559,
+      "in": 560,
       "out": 15,
       "unknown": 0,
       "conflict": 2
@@ -495,7 +495,7 @@
   "stratification": {
     "counts": {
       "object": 244,
-      "construction": 57,
+      "construction": 58,
       "asymptotic": 118,
       "meta": 157
     },
@@ -19169,6 +19169,43 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "bb8e9675969dd5667d6ae7a600822ff3adadbeb6e68b75198b258a82dc591261",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AC422SH",
+      "seat": "GLM",
+      "zone": "D-flow",
+      "cls": "gap",
+      "statement": "A 20-site witness in [1,34] attains the additive constants 82, 178, 248 and 318 for the four recorded cutoff-22 certificate slopes. At slope 23/55 no smaller all-length constant works. The 23/55 integer bound first improves on 18/43 at 77 and strictly improves it at every length from 2345.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "AC422V",
+        "grok-dossier/lab/g2_k4.jsonl",
+        "lab/cutoff22-23-55/README.md",
+        "lean/CertificateGap.lean: cutoff22_witness34, cutoff22_four_sharp_intercepts and cutoff22_23_55_strict_tail"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:AC422SH",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "construction",
+      "fingerprint_hash": "99e9671ad68577a115c98298d45c7e82aa72a81108b8e13b57e9550b87118d5e",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

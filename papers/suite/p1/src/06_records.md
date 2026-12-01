@@ -45,6 +45,8 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, 
 | 5 | 6 | $11/17$ | MCode and Neon (period 34); Grok replay |
 | 6 | 1, 2–4 | $5/6$, $4/5$ | Raff–Zeilberger; Neon replay |
 
+At four-term cutoff 22, the constant 318 is optimal at the fixed slope $23/55$. A 20-site set in $[1,34]$ avoids every four-term progression there and attains $55\cdot20-23\cdot34=318$. The same set attains the constants 82, 178 and 248 in the three preceding certificates. The [witness and comparison](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-23-55/README.md) give the coordinates and the Lean statement. The exact limiting density at this cutoff remains open.
+
 The earlier upper certificates at cutoff 22 gave $7/16$, $13/31$ and $18/43$ in succession. As bounds on finite intervals, the last two give $\lfloor(13n+178)/31\rfloor$ and $\lfloor(18n+248)/43\rfloor$. The latter first improves on the former at $n=65$ and is strictly smaller for every $n\ge1325$ (Lean verification in `lean/CertificateGap.lean`). The latest integer bound is $\lfloor(23n+318)/55\rfloor$. Its underlying affine expression and the $18/43$ expression both equal 20 at $n=34$. The difference of the earlier expression minus the latest is $(n-34)/2365$. [P2, §4] gives the verification record.
 
 ## Exact values of $r_k$ and counts

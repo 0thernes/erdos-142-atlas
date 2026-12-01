@@ -978,6 +978,11 @@ add("ACROSS22", "gap", "D-flow",
     "lean/CertificateGap.lean: cutoff22_affine_crossover and cutoff22_strict_tail; NW6B2; GR205; papers/suite/FRONTIER-ADDENDUM.md",
     "The comparison concerns two upper certificates. The exact cutoff density is open.", "fixed", "proof-checked")
 
+add("AC422SH", "gap", "D-flow",
+    "A 20-site witness in [1,34] attains the additive constants 82, 178, 248 and 318 for the four recorded cutoff-22 certificate slopes. At slope 23/55 no smaller all-length constant works. The 23/55 integer bound first improves on 18/43 at 77 and strictly improves it at every length from 2345.",
+    "lean/CertificateGap.lean: cutoff22_witness34, cutoff22_four_sharp_intercepts and cutoff22_23_55_strict_tail; lab/cutoff22-23-55/README.md; grok-dossier/lab/g2_k4.jsonl; AC422V",
+    "The upper certificates remain computational premises. The exact limiting density is open.", "fixed", "proof-checked")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])
