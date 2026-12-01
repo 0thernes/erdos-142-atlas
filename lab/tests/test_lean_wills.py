@@ -73,6 +73,7 @@ class LeanWillTests(unittest.TestCase):
         rows, _ = LW.collect()
         for kind, delimiter in (("finding", "\t"), ("bound", ","), ("certificate", "\t")):
             source = LW.read_rows(ROOT / SOURCES[kind], delimiter)
+            self.assertTrue(source, f"empty source register: {SOURCES[kind]}")
             self.assertCountEqual([row["id"] for row in source],
                                   [row["id"] for row in rows if row["kind"] == kind])
 

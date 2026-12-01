@@ -1,25 +1,25 @@
 # Erdős #142 white-paper pack
 
-Version 0.6.0 · 2026-12-01 · 557 findings and 126 bounds.
+Version 0.6.0 · 2026-12-01 · 559 findings and 126 bounds.
 
-Research input revision `c124b52a874c2fb847cc4d2431135ea10fb74940`.
+Research input revision `5dfb09ac5cb2a8b529f01f4062e4c043dba8e14c`.
 
-The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/c124b52a874c2fb847cc4d2431135ea10fb74940/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/c124b52a874c2fb847cc4d2431135ea10fb74940/lab/astra_multilag/README.md)
+The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/5dfb09ac5cb2a8b529f01f4062e4c043dba8e14c/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/5dfb09ac5cb2a8b529f01f4062e4c043dba8e14c/lab/astra_multilag/README.md)
 
-Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/c124b52a874c2fb847cc4d2431135ea10fb74940/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/c124b52a874c2fb847cc4d2431135ea10fb74940/BOUND_ZOO.csv)
+Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/5dfb09ac5cb2a8b529f01f4062e4c043dba8e14c/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/5dfb09ac5cb2a8b529f01f4062e4c043dba8e14c/BOUND_ZOO.csv)
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
-| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 233,582 | `6ea096666d45bbd3` |
-| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 540,855 | `3927aadda9f93b4f` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 713,371 | `ce188f1b8e5f03bc` |
-| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 336,405 | `3b024f35e7f0f84d` |
-| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 4,193,239 | `ab387e86aacb5c55` |
-| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 330,164 | `7e233037f466bb1e` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 993,166 | `6464775e7f7cad18` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 707,258 | `1297936f027ee4e9` |
+| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 234,106 | `05fe6dcfe53c1202` |
+| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 540,855 | `d1893b345d126498` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 714,211 | `fbe79e4075fe7666` |
+| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 336,405 | `b3b80981c161473c` |
+| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 4,193,239 | `03e09a00251edd23` |
+| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 330,164 | `49117ed3c77b2a13` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 994,786 | `f2bf95f67fee429b` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 708,070 | `0acdd59ec345b259` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 675,038 | `4527faf116c5925f` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 675,714 | `8220431c6abdc9ea` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 

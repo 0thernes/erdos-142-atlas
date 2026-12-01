@@ -696,7 +696,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | M29 | issue | Illogical | open | derived | FINDINGS.tsv | discipline |
 | MC04 | issue | Distorted | open | computer-assisted | FINDINGS.tsv | add a tightness check to the constraint_cores verifier and refresh the three witnesses |
 | MC23 | issue | Meta | fixed | verified | FINDINGS.tsv | replay the scanner controls and retain the historical finding |
-| MC30 | issue | Meta | open | verified | FINDINGS.tsv | either the owning lane re-spells the slug when it commits the map, or the upstream standard grows a data-slug exemption; until then A24 reports one false positive and no other item fails |
+| MC30 | issue | Meta | open | verified | FINDINGS.tsv | Replay both checklist implementations on a clean release, and inspect any separately submitted research map when it enters the tracked tree. |
 | NOV01 | issue | Meta | open | verified | FINDINGS.tsv | add the gate to CI; fix the GA16 allow-window false positive |
 | RV01 | issue | N-flow | accepted | computer-assisted | FINDINGS.tsv | Compare submaximal counts against additional independent enumerators. |
 | S04 | issue | Illogical | open | verified | FINDINGS.tsv | document schema |
