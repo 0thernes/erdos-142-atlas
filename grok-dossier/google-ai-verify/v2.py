@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 import itertools, json, math
 from functools import lru_cache
 def maxset(N, bad_triple_fn, triples=None):

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Grok seat: rigorous beta_3(D)-r_3 inequalities checked on the exact ladder, and plateau-only decay fits.
 Inputs: grok-dossier/beta_ladder/ladder.json (D<=38, with max scores M), lab/BETA_DECAY.md values D=39..51 = 3/13
 (Astra), opus-dossier/data/b003002.txt (r_3(n), n<=211).  Standard library only."""

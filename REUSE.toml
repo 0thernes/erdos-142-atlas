@@ -1,0 +1,27 @@
+# REUSE specification 3.x: licence of every file without its own SPDX header.
+# See LICENSE (Apache-2.0) and NOTICE. Third-party paths override the default.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Alexander S. Donahue (0thernes)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "erdos142-opus-computation/cross_model_audit/oeis_downloads/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The OEIS Foundation Inc."
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = "repo-checklist/BUILD_STANDARD.md"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Alexander S. Donahue (0thernes)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["tsotchke/readmes/**", "mcode-lab/notes/pollard_codex.pdf", "opus-dossier/sources/**", "opus-dossier/round2/sources/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Third-party authors; see NOTICE"
+SPDX-License-Identifier = "LicenseRef-Third-Party"

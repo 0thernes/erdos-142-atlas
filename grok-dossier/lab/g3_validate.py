@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Naive full-tree minimax (no pruning heuristics) to cross-check g3 thresholds on small boards."""
 import functools,itertools,sys
 from g3_maker_breaker import lines

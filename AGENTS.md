@@ -125,7 +125,7 @@ CI runs `python scripts/gen_tables.py`, `python lab/analysis.py`, and the tests.
 - **Ratio and equivalence.** The quotient criterion uses eventual nonvanishing. An equivalent candidate inherits the eventual positivity of `r_k`. See [the formal audit](seats/astra-formula-audit.md).
 - **The OpenAI paper's headline is paper-only.** The Lean proves a weaker `(log log N)^{1+η}` bound; do not cite the paper's `(log N)^{ε}` as kernel-checked.
 - **The teorth `formal_status` vs `formalized` fields are different.** `formal_status` is proof status; `formalized` is statement status.
-- **OEIS data is CC-BY-NC 4.0.** Attribute; do not relicense.
+- **OEIS data is CC BY-SA 4.0.** Attribute the OEIS and keep the share-alike terms; do not relicense it (OEIS End-User License Agreement; E28/OI31). The repository itself is Apache-2.0 (`LICENSE`, `NOTICE`, v0.4.0).
 - **The small-N exact values are not the asymptotic.** At N=211 the exact density is 0.204; the Behrend formula gives ~0.006; the random heuristic ~0.003. Do not fit the asymptotic to N≤211.
 - **The D-flow fit at D≤13 cannot discriminate.** All exponents 1, 1/2, 1/3, 1/6 give R² ≈ 0.86; the D-flow is a signpost, not a proof.
 - **The 54/202 lattice is a dedupe test.** Same density, different constraint families; merge on witness + validity range, not on the number.

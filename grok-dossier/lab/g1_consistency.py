@@ -1,7 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
 """Grok seat lab G1: internal-consistency audit of the OEIS r_k tables (k=3..6)
 and of the atlas bounded-difference table against the sandwich
 beta_k(D) <= r_k(L)/L <= (1+D/L) beta_k(D), L=(k-1)D+1.
-Pure standard library. Inputs: OEIS b-files fetched 2026-11-29 (CC BY-NC 4.0)."""
+Pure standard library. Inputs: OEIS b-files fetched 2026-11-29 (OEIS data: CC BY-SA 4.0)."""
 import json, math, hashlib
 from fractions import Fraction as F
 def load(a):

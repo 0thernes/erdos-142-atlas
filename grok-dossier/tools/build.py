@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Build seats/grok-report.md and grok-dossier/FINDINGS_PROPOSED.tsv from rows.py + lab results.
 Run from grok-dossier/tools:  python3 build.py   (pure stdlib)"""
 import json, collections, os, sys

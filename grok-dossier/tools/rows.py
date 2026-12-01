@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # Single source of truth for Grok seat R-rows. Generates seats/grok-report.md table and
 # grok-dossier/FINDINGS_PROPOSED.tsv. Fields: id, class, zone, finding, evidence, next, status, label, overlaps
 # {placeholders} are filled from lab results by build.py.

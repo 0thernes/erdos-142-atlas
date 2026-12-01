@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Grok seat lab G5: the full limit set of c(N)/N^alpha, alpha=log_3 2, where
 c(N)=#{0<=n<N: base-3 digits of n in {0,1}} (Salem-Spencer/greedy 3-AP-free set).
 Atlas rows C26/N1/FO12 say 'two subsequential limits (1 and 1.2915)'; Neon C14 says the

@@ -1,0 +1,1 @@
+Third-party material kept under its own terms. See NOTICE (section "Third-party material") and THIRD_PARTY_NOTICES.md for each path and its licence.

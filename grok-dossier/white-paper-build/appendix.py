@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Write src/14_appendix.md: the reproducibility appendix (artifact SHA-256 digests).
 
 Paths are relative to the repository root. Digests are of the working-tree bytes at

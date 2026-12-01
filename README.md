@@ -1,6 +1,6 @@
 # Erdős #142 — The Joint Fixed Point
 
-[![CI](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml) [![Build Standard audit](https://img.shields.io/badge/build%20standard-v1.2.0-0075ca)](docs/BUILD_STANDARD_COMPLIANCE.md) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Erdos #142](https://img.shields.io/badge/erdos%20%23142-%2310%2C000%20open-7057ff)](https://www.erdosproblems.com/142)
+[![CI](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml) [![Build Standard audit](https://img.shields.io/badge/build%20standard-v1.2.0-0075ca)](docs/BUILD_STANDARD_COMPLIANCE.md) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Erdos #142](https://img.shields.io/badge/erdos%20%23142-%2310%2C000%20open-7057ff)](https://www.erdosproblems.com/142)
 
 **A working atlas of Erdős #142: the asymptotic formula for `r_k(N)`, the largest `k`-AP-free subset of `[N]`.**
 
@@ -168,8 +168,8 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 
 ## License and provenance
 
-- Code: MIT (see `LICENSE`).
-- Text/docs: CC-BY-4.0.
-- OEIS data (b-files): CC-BY-NC 4.0; attribute OEIS; do not relicense.
+- Licence: Apache-2.0 for the whole repository (code, text, docs, papers, tables, certificates); see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Relicensed from MIT (code) / CC-BY-4.0 (text) by the owner at v0.4.0; earlier tags keep their original terms.
+- OEIS data (b-files and quoted values): CC BY-SA 4.0 under the OEIS End-User License Agreement; attribute the OEIS and keep the share-alike terms (E28, OI31). Not relicensed.
+- Other third-party material (vendored Build Standard, README snapshots, third-party manuscripts) keeps its own terms; see `NOTICE`.
 - Prior work by Codex, Opus, GLM, and the named model teams is kept in place with its provenance. The canonical atlas cites it; it does not overwrite it.
 - AI disclosure: model names, versions, dates, and roles are recorded in `AGENTS.md`, `seats/`, and `SOURCES.md`.

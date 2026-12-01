@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Independent Lasserre order-2 (degree-4 Boolean moment) bound for 3-AP-free sets in [n].
 Same model as lab/astra_lasserre2 (ALS2A), coded from scratch with cvxpy.
 Numerical observation only; rational certificates: see lab/astra_lasserre2/check.py."""

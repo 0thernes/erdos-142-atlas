@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Grok seat: solve round-2 SA on [0,N) with HiGHS (formulation written from the definition) and
 emit an integer dual certificate in Neon's JSON tag format, so that Neon's Python verifier and the
 Grok Eshkol verifier can both check it exactly.  Weights = round(dual * DEN) on rows with

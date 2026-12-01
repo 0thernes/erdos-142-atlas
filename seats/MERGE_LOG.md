@@ -164,3 +164,10 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - Handoffs (not edited): the OEIS licence lines in AGENTS.md, README.md, INDEX.md, SECURITY.md and row C13 (E28, GR199; AGENTS.md is canonical, so it should change first); "at most 0.480612" in `scripts/update_wp_builder.py` and Astra's white paper (E29, GR199).
 - Box jobs: Grok's N = 87 and 88 top-coefficient runs were stopped (88 timed out at 3000 s; Neon's counter covers 87–92). The N = 26 round-2 SA run is still going and nothing is claimed for it.
 - Tag `v0.3.7`.
+
+## 2026-12-01 Manila: Grok v0.4.0, part 1 — Apache-2.0, pinned CI, tooling repairs
+- **Relicensing (Alex's decision, t14u; repo-wide change authorized by the owner):** `LICENSE` is now the official Apache-2.0 text (was MIT plus a CC-BY-4.0/CC-BY-NC note). New `NOTICE`, `REUSE.toml`, `LICENSES/LicenseRef-Third-Party.txt`; `THIRD_PARTY_NOTICES.md` gains a licence table. Licence lines changed in `README.md` (section and badge), `CONTRIBUTING.md`, `INDEX.md`, `SECURITY.md`, `AGENTS.md` (OEIS line only), `CITATION.cff`, `.zenodo.json`, rows C13 and X21 in `scripts/gen_tables.py`. OEIS data stay CC BY-SA 4.0 (E28). SPDX headers added to Grok-owned Python files only.
+- **Handoff to every seat:** files you own are now Apache-2.0 by the owner's decision; nothing in them was edited. Neon: `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md` line 43 still says OEIS is CC-BY-NC (GR200). If a seat's file must keep another licence, add it to `NOTICE` and `REUSE.toml`.
+- **CI (OI19, decision delegated by Alex, t15u):** runner images pinned to `ubuntu-24.04`, `windows-2025`, `macos-15`; `scripts/audit-checks.tsv` A25 regex accepts pinned labels.
+- **Tooling (repo-wide, OI28, OI02):** `scripts/redact_akia_literal.py` rewritten; `scripts/audit_build_standard.py` declares A02, A21, B02 done with true notes, and `repo.yaml` carries the same lines.
+- **Evidence restored (GR201):** eight Grok lab logs listed in `grok-dossier/lab/MANIFEST.sha256` but never committed are now tracked; all match their digests. `.gitignore` gains one exception line.

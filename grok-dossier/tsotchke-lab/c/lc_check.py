@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 import re,sys
 r3=[0]+[int(x) for x in open('r3_table.txt').read().split(':')[1].split()]
 a={}

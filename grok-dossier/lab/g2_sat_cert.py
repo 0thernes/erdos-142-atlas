@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Grok seat lab G2: independent SAT re-derivation of r_k(N) with DRUP/DRAT UNSAT
 certificates checked by drat-trim.  For each N: (a) SAT: find a k-AP-free set of size
 r(N) (witness re-checked in pure Python); (b) UNSAT: no k-AP-free set of size r(N)+1,

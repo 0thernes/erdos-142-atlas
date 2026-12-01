@@ -423,6 +423,19 @@ SOURCES.md.
 - Model-generated manuscripts are labelled as such wherever they are cited (FINDINGS
   GR35, CONFLICTS CP05).
 - The AI disclosure in docs/ai.md lists every model seat and its budget.
+
+## Licences of third-party material
+
+The repository is Apache-2.0 (LICENSE, NOTICE; relicensed by the owner at v0.4.0). Third-party material keeps its own terms:
+
+| Material | Path | Licence |
+|---|---|---|
+| OEIS b-files and quoted OEIS values | `erdos142-opus-computation/cross_model_audit/oeis_downloads/` | CC BY-SA 4.0 (OEIS End-User License Agreement); attribute the OEIS, keep share-alike |
+| Build Standard v1.2.0 | `repo-checklist/BUILD_STANDARD.md` | CC BY 4.0 (its own header) |
+| README snapshots of public repositories | `tsotchke/readmes/` | the licence of each source repository (`tsotchke/REPOS.tsv`) |
+| Pollard and OpenAI Codex manuscript; source metadata records | `mcode-lab/notes/pollard_codex.pdf`, `opus-dossier/sources/`, `opus-dossier/round2/sources/` | their authors' terms; kept for provenance |
+
+Machine-readable form: [`REUSE.toml`](REUSE.toml).
 """
 
 DOCS["docs/run-log.md"] = """# Audit trail - Erdos #142 Atlas

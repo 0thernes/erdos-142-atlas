@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 import itertools, json, math, sys
 def has3ap(S):
     s=set(S)

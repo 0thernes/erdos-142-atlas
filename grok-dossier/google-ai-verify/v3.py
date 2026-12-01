@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 import json, math, itertools
 import numpy as np
 from scipy.optimize import linprog

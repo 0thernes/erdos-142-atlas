@@ -9,7 +9,7 @@
       "orcid": "0009-0006-8168-9648"
     }
   ],
-  "license": "MIT",
+  "license": "Apache-2.0",
   "keywords": ["Erdős problems", "arithmetic progressions", "additive combinatorics", "Roth's theorem", "Szemerédi's theorem", "bounded differences", "Sherali-Adams", "Lean 4"],
   "related_identifiers": [
     {"identifier": "https://github.com/0thernes/erdos-142-atlas", "relation": "isSupplementTo", "scheme": "url"},

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Build grok-dossier/OPEN_ISSUES_REGISTER.md and docs/ERRATA.md from tracked inputs.
 
 Inputs (all tracked): grok-dossier/open_issues_sweep.tsv, grok-dossier/alex_only.tsv,

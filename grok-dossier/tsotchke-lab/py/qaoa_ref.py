@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # numpy reference for the Eshkol QAOA run: direct diagonal phase e^{-i g C}, mixer e^{-i b X} per qubit
 import numpy as np, sys
 N=int(sys.argv[1]); g=float(sys.argv[2]); b=float(sys.argv[3])

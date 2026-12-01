@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Grok seat check of MC25: maximum 4-AP-free density in groups of order 64.
 A 4-AP is the set {x, xg, xg^2, xg^3} of 4 DISTINCT elements (right progressions; g of order >= 4).
 Compares the Heisenberg group H(Z_4) with abelian groups of the same order (Z_4^3, Z_8^2, Z_64, ...)

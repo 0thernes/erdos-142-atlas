@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Independent Python replay of the Grok beta_3([D]) ladder certificates (standard library only).
 
 For each row (D, p/q, witness):

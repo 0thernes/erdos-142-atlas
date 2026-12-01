@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 import numpy as np, time, sys
 from scipy.optimize import milp, LinearConstraint, Bounds
 def cap(p):

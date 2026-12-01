@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 import json,glob
 R='/workspace/erdos142/atlas-r12/neon4-dossier/lab/results/'
 n3={json.loads(l)['n']:json.loads(l)['s3'] for l in open(R+'saturation_s3_1_65.jsonl')}

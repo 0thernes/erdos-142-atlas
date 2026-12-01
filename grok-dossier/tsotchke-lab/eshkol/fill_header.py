@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Fill a Grok certificate header (rhs, slack, upper) from the Eshkol verifier's output line, so that
 Neon's independent Python verifier must reproduce the Eshkol numbers exactly."""
 import json, re, sys

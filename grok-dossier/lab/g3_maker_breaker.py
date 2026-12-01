@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Grok seat lab G3: Maker-Breaker k-AP game on [N] (exact minimax).
 Maker and Breaker alternately claim unclaimed integers of [N]; Maker wins iff Maker
 owns all k terms of some k-AP (d>0) in [N]; otherwise Breaker wins when the board is

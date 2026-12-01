@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 import sys
 from functools import lru_cache
 sys.setrecursionlimit(10000)

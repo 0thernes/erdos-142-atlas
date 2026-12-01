@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Refresh the claim table and the counts line in seats/grok-report.md from build.py outputs."""
 import json, os, re
 H = os.path.dirname(os.path.abspath(__file__)); P = os.path.join(H, "..", "..", "seats", "grok-report.md")

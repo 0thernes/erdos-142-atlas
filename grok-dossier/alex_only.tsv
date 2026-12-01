@@ -3,7 +3,6 @@ AX01	DOI and Zenodo deposit for v0.3.7 and the Grok paper edition 2.1	needs Alex
 AX02	Software Heritage SWHID for the release	needs Alex to trigger archival or approve it
 AX03	ORCID works entry linking the release (the ORCID iD 0009-0006-8168-9648 is now in CITATION.cff)	needs Alex's ORCID login
 AX04	OpenTimestamps or other trusted timestamp of the release manifest	Alex's choice of service
-AX05	Licence choice (OI25)	owner decision
 AX06	Human expert review and arXiv endorsement	needs a human reviewer
 AX07	Email to Raghavan about Theorem 1.4 / Kiral note (GR12)	draft exists, unsent; sending needs Alex's explicit approval
 AX08	Canonical paper choice (OI09) and I: release copies (OI12)	owner decision

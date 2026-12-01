@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Independent primal solve of the round-2 Sherali-Adams LP on the 3-AP hypergraph of [0,N).
 Written from the definition (Grok seat), not from Neon's generator.
 Variables y_S for 1<=|S|<=3 (y_empty=1); y_T=0 for every 3-AP T (implied by SA level 2).

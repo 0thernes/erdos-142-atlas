@@ -13,7 +13,8 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `VERSION` | 0.1.0 | single version source |
 | `CHANGELOG.md` | v0.1.0 | history |
 | `HARDENING_LOG.md` | v0.1.0 | verification runs, issues |
-| `LICENSE` | MIT | code license; docs CC-BY-4.0; OEIS data CC-BY-NC |
+| `LICENSE` | Apache-2.0 | whole repository (v0.4.0); OEIS data CC BY-SA 4.0; third-party terms in `NOTICE` |
+| `NOTICE` | Apache-2.0 | copyright and third-party licences |
 | `CITATION.cff` | v0.1.0 | citation metadata |
 | `SECURITY.md` | v0.1.0 | private reporting |
 | `CONTRIBUTING.md` | v0.1.0 | direct-to-main workflow |

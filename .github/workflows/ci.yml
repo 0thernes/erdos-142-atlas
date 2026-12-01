@@ -24,7 +24,7 @@ concurrency:
 jobs:
   lab:
     name: lab (ubuntu, python 3.12)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -117,7 +117,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-24.04, windows-2025, macos-15]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -130,7 +130,7 @@ jobs:
 
   lean-neon4:
     name: lean 4.35.0 kernel audit (neon4-dossier)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -148,7 +148,7 @@ jobs:
 
   pages:
     name: docs site
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     continue-on-error: true
     if: github.ref == 'refs/heads/main' && github.event.repository.has_pages == true
     permissions:
@@ -169,7 +169,7 @@ jobs:
 
   release:
     name: release hashes and attestation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     continue-on-error: true
     if: github.event_name == 'release'
     permissions:

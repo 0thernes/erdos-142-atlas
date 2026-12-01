@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Grok seat lab G6: a 'fake-proof' screen for candidate formulas F(N) ~ r_3(N).
 Candidates are taken in the family  F(N) = N * exp(-(a L^theta + b log L)),  L = ln N,
 a>=0, 0<=theta<=1, b real.  Every genuine answer to #142 (k=3) must satisfy all proved

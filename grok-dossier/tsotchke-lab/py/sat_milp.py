@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Grok seat independent MILP (HiGHS) for s_k(n): the minimum size of a maximal (saturated)
 k-AP-free subset of [1,n]. Different method from Neon's Rust search.
 x_i in {0,1}; sum_{j in P} x_j <= k-1 for every k-AP P; for every y and every k-AP P containing y,

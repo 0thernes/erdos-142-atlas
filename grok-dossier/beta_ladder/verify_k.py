@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Standard-library replay of the Grok general-k bounded-difference certificates (beta_k([D]) for k = 4, 5, 6).
 
 beta_k([D]) = lim sup density of 0/1 words with no x_a = x_{a+d} = ... = x_{a+(k-1)d} = 1, 1 <= d <= D.

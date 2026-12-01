@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Pure re-serialisation of a Neon round-2 SA certificate (JSON) into s-expressions for Eshkol.
 No arithmetic is done here: every integer is copied verbatim."""
 import json, sys

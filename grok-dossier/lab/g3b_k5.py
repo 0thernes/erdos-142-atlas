@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """G3b: extend the Maker-Breaker threshold search (same solver as g3) to k=5, maker first."""
 import time,json,sys
 from g3_maker_breaker import solve

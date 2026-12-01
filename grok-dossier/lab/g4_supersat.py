@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Grok seat lab G4: 'one step past the extremum' - the opposite/supersaturation lens.
 For each N, m(N,t) = min number of 3-APs (d>0) in a subset of [N] of size r_3(N)+t, t=1,2.
 Solved exactly with OR-tools CP-SAT (optimality proven by the solver; status recorded)
