@@ -51,11 +51,27 @@ jobs:
       - name: Assemble the site (dossier at the root, companions, papers, figures, white-paper pack)
         run: |
           mkdir -p _site/white-paper _site/papers _site/figures
-          cp site/index.html site/papers.html site/lean.html site/certificates.html site/atlas.html _site/
+          cp site/*.html _site/
           cp papers/suite/E142-P*.pdf _site/papers/
           cp papers/suite/figures/fig_*.png _site/figures/ || true
           cp -R white-paper/. _site/white-paper/
           touch _site/.nojekyll
+      - name: Check internal links in the assembled site (reports, never blocks)
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path('_site')
+          bad = []
+          for page in sorted(root.glob('*.html')):
+              for href in re.findall(r'href="([^"#?]+)', page.read_text(encoding='utf-8')):
+                  if ':' in href or href.startswith('//'):
+                      continue
+                  if not (page.parent / href).exists():
+                      bad.append(page.name + ': ' + href)
+          print('\n'.join(bad) if bad else 'all internal links resolve')
+          sys.exit(1 if bad else 0)
+          PY
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
