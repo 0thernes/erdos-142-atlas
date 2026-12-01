@@ -86,6 +86,14 @@ class LeanWillTests(unittest.TestCase):
         self.assertFalse(any("open" in h for h in sections if h.startswith("## bound -")))
         self.assertTrue(all("Source: " in row["next"] for row in rows if row["kind"] == "bound"))
 
+    def test_lean_challenge_witnesses_have_their_checked_disposition(self) -> None:
+        by_id = {row["id"]: row for row in LW.challenge_rows()}
+        for name in ("Lemma5_12", "U_subadditive", "r3_le_U"):
+            row = by_id[name]
+            self.assertEqual((row["status"], row["label"]), ("fixed", "proof-checked"))
+            self.assertIn("GrokU.", row["next"])
+        self.assertEqual(by_id["Erdos142_regularly_varying"]["status"], "open")
+
     def test_identifiers_are_unique_within_a_kind(self) -> None:
         """Two registers may share an identifier; one register may not."""
         rows, _ = LW.collect()

@@ -21,14 +21,13 @@ namespace GrokChallenges
 def Prop5_8 : Prop := Stmt_Prop5_8
 
 /-- P1 Lemma 5.12 in full (subadditivity of U, the bounds U(1) ≤ 1, U(3) ≤ 2, and
-r_3(N) ≤ U(N)). The two numerical bounds are proved in GrokU; the other two
-conjuncts remain open here. -/
+r_3(N) ≤ U(N)). GrokU.lemma5_12 proves the conjunction. -/
 def Lemma5_12 : Prop := Stmt_Lemma5_12
 
-/-- Subadditivity of the second-round Sherali-Adams value, still open in Lean. -/
+/-- Subadditivity of the second-round Sherali-Adams value, proved in GrokU. -/
 def U_subadditive : Prop := Stmt_U_subadditive
 
-/-- The integral-point bound U(N) ≥ r_3(N), still open in Lean. -/
+/-- The integral-point bound U(N) ≥ r_3(N), proved in GrokU. -/
 def r3_le_U : Prop := Stmt_r3_le_U
 
 /-- P1 Theorem 5.4 as a scheme: a finite certificate (p, q, M) for (k, D).
@@ -73,5 +72,10 @@ def Erdos142_regularly_varying : Prop :=
   ∀ k : ℕ, 3 ≤ k →
     ∃ f : ℝ → ℝ, (∀ᶠ N : ℕ in Filter.atTop, (maxCard k N : ℝ) = f (N : ℝ)) ∧
       Filter.Tendsto (fun t : ℝ => f (2 * t) / f t) Filter.atTop (nhds (1 : ℝ))
+
+-- Type-check the proof references used by the challenge ledger.
+example : Lemma5_12 := GrokU.lemma5_12
+example : U_subadditive := GrokU.U_subadditive
+example : r3_le_U := GrokU.r3_le_U
 
 end GrokChallenges

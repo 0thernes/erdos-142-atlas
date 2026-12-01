@@ -11,7 +11,7 @@ P5.8	P1 §5	r_3/r_m→0 for m≥65 under Raghavan	yes	yes	statement	analytic pro
 C5.9	P1 §5	pointwise min, fixed-index liminf, density estimate	yes	yes	proved	none	
 T5.10	P1 §5	SA_1(N)=4N/7 for N≥11	yes	yes	partial	matching dual in Lean	feasible point is proved; dual is Python
 T5.11	P1 §5	first PSD separation	yes	yes	open	formal replay of the separation proof and rational certificates	External exact certificates and checkers are in lab/astra_psd_onset and lab/astra_psd_cut.
-L5.12	P1 §5	U(a+b)≤U(a)+U(b), U(1)≤1, U(3)≤2, U(N)≥r_3(N)	yes	yes	partial	indicator lower bound r_3≤U	Subadditivity and both base bounds are theorems.
+L5.12	P1 §5	U(a+b)≤U(a)+U(b), U(1)≤1, U(3)≤2, U(N)≥r_3(N)	yes	yes	proved	—	GrokU.lemma5_12 combines subadditivity, both base bounds and the integral-point comparison GrokU.r3_le_U.
 T5.13	P1 §5	U(N)<N/2 for N≥17, ≥N/2 for N≤16, limit bound	yes	yes	partial	Lean checker using U	depends on L5.12 and dual certificates
 P5.14	P1 §5	order-two Lasserre values	not now	yes	not formalizable now	rational Lasserre certificate	numerical SDP
 P5.15	P1 §5	rounding the leading Behrend objective	yes	yes	partial	logarithmic substitution and numerical asymptotic	Real identity, half-step bound and uniform epsilon estimate checked.

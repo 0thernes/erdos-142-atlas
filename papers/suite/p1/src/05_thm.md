@@ -87,6 +87,8 @@ $$
 
 *Proof.* Given a feasible moment vector on $[a+b]$, restrict it to the moments supported in $\{1,\dots,a\}$, and translate those supported in $\{a+1,\dots,a+b\}$ to $\{1,\dots,b\}$. Every constraint of $U$ on a sub-interval (atoms, edge inequalities, their products with pair factors, and $y_T=0$ on 3-APs) is also a constraint on $[a+b]$, and translation maps 3-APs to 3-APs, so both restrictions are feasible; the objective splits. $U(1)\le1$ follows from the atom $1-x_1\ge0$ and $U(3)\le2$ from the edge $\{1,2,3\}$. The indicator of a 3-AP-free set gives a feasible integral point, so $U(N)\ge r_3(N)$. $\square$
 
+*Formal scope (proof-checked).* The theorem `GrokU.lemma5_12` proves all four assertions. For the last one, `GrokU.r3_le_U` shifts a maximum 3-AP-free set from $\{1,\ldots,N\}$ to $\{0,\ldots,N-1\}$, constructs its feasible indicator moments and identifies their objective with the original cardinality. The rational dual bounds used in Theorem 5.13 are checked by the external certificate programs. [Lean proof and axiom queries](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/grok-dossier/lean-ci/proofs/GrokU.lean)
+
 **Theorem 5.13 (second-round SA is strictly below one half from 17 on).** $U(N)<N/2$ for every $N\ge17$, and $U(N)\ge N/2$ for every $N\le16$. Moreover
 $$\lim_{N\to\infty}\frac{U(N)}N=\inf_N\frac{U(N)}N\le\frac{U(26)}{26}\le\frac{123372457}{260000000}=0.47450945 .$$
 
