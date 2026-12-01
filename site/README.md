@@ -57,6 +57,8 @@ The builder does not silently rewrite the 30 November narrative or change a numb
 
 ## Test the deploy artifact
 
+To export the current dossier for a private Claude artifact, run `python -B site/build_site.py --dossier-fragment dossier-fragment.html`. Its body matches the published dossier, including the current register tables in Part I and the dated narrative in Part II. The fragment resolves companion links against the public site and can be opened from any directory.
+
 `python -B site/build_site.py --assemble _site` builds the same artifact as CI into a new output directory. It copies every generated companion page from the builder's output map and checks all shipped HTML, including the academic edition, for missing local files or anchors. It also resolves links to files and directories on this repository’s main branch against the checkout. Do not re-use a previous output directory: stale files can hide missing pages. External citations, archived commit links and formal proof replay have independent verification procedures.
 
 The source narrative is historical. The current workstream index links provenance, the claim register, and paper errata separately. An inventory entry without a checked SAT receipt is not displayed as a verification.

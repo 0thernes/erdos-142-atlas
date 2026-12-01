@@ -25,7 +25,7 @@ def text_of(page: str) -> str:
 class DossierNumbers(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.page = build_site.build("dossier")[0]
+        cls.page, cls.fragment, _ = build_site.build("dossier")
         cls.text = text_of(cls.page)
 
     def test_counts_are_recounted_independently(self):
@@ -45,6 +45,12 @@ class DossierNumbers(unittest.TestCase):
         self.assertIn("%d open rows of %d in FINDINGS.tsv" % (opened, len(findings)), self.text)
         self.assertIn("%d open conflicts of %d" % (Counter(r["status"] for r in conflicts)["open"], len(conflicts)), self.text)
         self.assertIn("%d gaps open or unknown of %d" % (open_gaps, len(gaps)), self.text)
+
+    def test_embedding_uses_the_same_two_part_dossier_body(self):
+        body = self.page.split("<body>\n", 1)[1].rsplit("</body>", 1)[0]
+        self.assertEqual(self.fragment.split("</style>\n", 1)[1], body)
+        for identifier in ("part-i", "part-ii"):
+            self.assertIn(f'id="{identifier}"', body)
 
     def test_ladder_values_match_their_registers(self):
         lad = dossier.ladder()
@@ -98,6 +104,12 @@ class DossierNumbers(unittest.TestCase):
         self.assertEqual(unescape(title), "Erdős #142 Research Dossier")
         self.assertNotIn("Opus", title)
         self.assertLess(len(self.page.encode("utf-8")), 1_500_000)
+
+    def test_current_review_status_is_limited_to_atlas_records(self):
+        current = self.page.split('id="part-i"', 1)[1].split('id="part-ii"', 1)[0]
+        plain = text_of(current)
+        self.assertIn("the atlas records neither a complete review", plain)
+        self.assertNotIn("unread by any human", plain)
 
     def test_raw_register_notation_is_typeset(self):
         part_one = self.page[self.page.index('id="part-i"'):self.page.index('id="part-ii"')]
