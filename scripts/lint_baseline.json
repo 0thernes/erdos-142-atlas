@@ -137,7 +137,7 @@
     "research_notes/Erdős 142 Opus research dossier/01_primary_sources_history.md": {
       "reason": "archived research dossier",
       "counts": {
-        "odd-dollar": 10
+        "odd-dollar": 2
       }
     },
     "research_notes/Erdős 142 Opus research dossier/02_k3_upper_bounds.md": {
@@ -225,12 +225,6 @@
         "ascii-operator": 1
       }
     },
-    "research_notes/Erdős 142 Opus research dossier/V_extra-ratio-question-and-erdos-sources.md": {
-      "reason": "archived research dossier",
-      "counts": {
-        "odd-dollar": 1
-      }
-    },
     "research_notes/Erdős 142 Opus research dossier/V_k3-upper.md": {
       "reason": "archived research dossier",
       "counts": {
@@ -246,7 +240,7 @@
     "research_notes/Erdős 142 Opus research dossier/V_sources.md": {
       "reason": "archived research dossier",
       "counts": {
-        "odd-dollar": 2
+        "odd-dollar": 1
       }
     },
     "research_notes/Erdős 142 Opus research dossier/X_codex_astra_top_level.md": {
@@ -260,7 +254,6 @@
       "counts": {
         "ascii-Erdos": 1,
         "ascii-operator": 17,
-        "double-question": 13,
         "odd-dollar": 2
       }
     },
@@ -274,17 +267,10 @@
     "research_notes/Erdős 142 Opus research dossier/X_other_opus_dossier.md": {
       "reason": "archived research dossier",
       "counts": {
-        "ascii-Erdos": 1,
-        "odd-dollar": 1
+        "ascii-Erdos": 1
       }
     },
     "research_notes/Erdős 142 Opus research dossier/reconciled/R_formal-ai_digest.md": {
-      "reason": "archived research dossier",
-      "counts": {
-        "odd-dollar": 1
-      }
-    },
-    "research_notes/Erdős 142 Opus research dossier/reconciled/R_k4plus-ratio-sources_digest.md": {
       "reason": "archived research dossier",
       "counts": {
         "odd-dollar": 1

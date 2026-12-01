@@ -69,6 +69,9 @@ class ProseAndStructure(unittest.TestCase):
         """A prize amount and a ticker carry a literal dollar sign."""
         self.assertEqual([], list(LINT.lint("The prize was **$10,000** in 1979.")))
         self.assertEqual([], list(LINT.lint("Pay with $TSOTCHKE tokens.")))
+        self.assertIn("odd-dollar", {kind for _, kind, _ in LINT.lint("Assume $2x + y.")})
+        self.assertEqual([], list(LINT.lint("?? untracked.md")))
+        self.assertIn("double-question", {kind for _, kind, _ in LINT.lint("Really??")})
 
     def test_a_verbatim_quote_is_not_prose_to_rewrite(self) -> None:
         """A quoted source statement keeps its own spelling."""
