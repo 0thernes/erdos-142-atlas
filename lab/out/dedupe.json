@@ -16357,7 +16357,7 @@
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -16369,7 +16369,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "677d738605161401ec7e66c7ad74ff3163d65f93b3869332f40058deae70e727",
+      "fingerprint_hash": "3c5d1ee3172352837c9b1c934759ec95ec8c0ac51a422d332f8a9b91bdb5216a",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

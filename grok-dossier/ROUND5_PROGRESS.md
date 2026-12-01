@@ -16,10 +16,29 @@ Times US Pacific (PST, UTC−8). Updated after each unit.
 
 5. CI fixes: `lint_text` skips absolute machine-local paths. `verify_appendices` accepts amsart capitalised headings and a hyphenated "build com-mit" (the other lane landed the same fix in parallel).
 
+6. Architecture and front door (d5a9a9e, c8a8d6d): `docs/SYSTEM_DESIGN.md` with mermaid diagrams for the directory layout, the data and claim pipeline, claims → Lean files and certificates, the entity model (erDiagram) and CI topology. P4 has a new Figure 6, "Claims and the evidence that checks them", generated from `coverage.tsv` by `suite_data.py`. The README has an additive "Start here" block with status labels, the current bounds and their evidence, `just ci-local` and a repository map, plus live badges for the three Grok workflows. The rest of the README belongs to the other lane and is unchanged (GR213).
+
+7. Build entrypoint and CI speed (a9cc713): the `justfile` has `papers`, `check`, `lean-core`, `lean-mathlib` and `ci-local`. Lean core is now split into a definitions module plus theorem shards compiled in parallel (`lean-core/shard.py`; the shard count is checked against the source). Mathlib files compile in dependency waves in parallel. Both workflows cache `~/.elan`, and the Mathlib build cache it already had is unchanged. No check was removed. Wall times, GitHub-hosted runner, whole job:
+
+   | workflow | before (4 runs before a9cc713) | after (runs from a9cc713 on) |
+   |---|---|---|
+   | grok-lean-core | 90–105 s | 53–64 s (5 runs) |
+   | grok-lean-mathlib (optional) | 109–162 s, 13 files | 140 s (13 files), 145 s (15 files, 994b401) |
+   | grok-papers-check | 13–17 s | 16–20 s (unchanged; already short) |
+   | grok-novelty-gate | 24–31 s | 28–31 s (unchanged) |
+
+   The Mathlib job is dominated by restoring the Mathlib cache, so parallel waves pay for the two new files rather than shortening the job.
+
+8. Lint extension (3073c3c): `lint_text` also flags `\ln` in math (the notation table says `\log` is natural), multi-digit log bases without braces and broken relative markdown links. Running the current linter on the tree before 3073c3c gives 21 findings (20 `\ln` in P1, 1 `2^{\log_32}` in the P1 errata). Now there are 0 findings in 84 files.
+
+9. Lean (e4b531d): `GrokThm55.lean` proves P1 Theorem 5.5 (`thm5_5`: β(3,D) has no power-law decay, via `sandwich_lower` and Behrend). `GrokCor59.lean` proves Corollary 5.9 from Proposition 5.8 (`cor5_9_of_prop5_8`). Both are sorry-free, use only the axioms propext, Classical.choice and Quot.sound, and are compiled in CI (wave 4). Coverage went from proved 5 to proved 7, against proved 3 before v0.5.0. Lemma 5.12 is not attempted, because it needs an LP definition of U(N) in Lean first. Lean checkers for T5.4 and T5.13 are not feasible now; the reasons are in the coverage notes.
+
+10. Papers (994b401): rebuilt with β₄(22) ≤ 23/55 (computer-assisted), the Thm 5.5 and Cor 5.9 status, the log-notation fixes and P4 Figure 6. 61/61 artifact digests match. The CHANGELOG has one Unreleased heading again: the owner lane merged the duplicates in 68bb4c4, so GR212 is fixed.
+
 ## Open
 - The `ci` workflow's "Verify the committed white-paper edition" job (another lane's edition) compares its frozen register snapshot with FINDINGS.tsv and fails whenever a row is added (526 vs 527 after GR210). That lane re-renders its edition; it is not changed here.
-- Not started: P1–P5 diagrams for the claim dependency graph, docs/ARCHITECTURE.md (to be written), CI caching and timing, the README front door.
+- Done since (see units 6–10): diagrams, README front door, CI caching and timing. The requested ARCHITECTURE document was written as `docs/SYSTEM_DESIGN.md` because the other lane's `docs/architecture.md` differs only in case and would collide on Windows checkouts.
 
 ## In flight (superseded entries kept)
 - β₄(22) intermediate targets 18/43, 23/55, 17/41 (`/workspace/erdos142/jobs/r5/beta4_22_r5.log`), memory-capped; a closure is a claim only after the dump verifier and Neon's checker agree.
-- r₃(212): kissat PID 457572 and CaDiCaL PID 457574 were still running at 22:40 PST (4 h limit), with no result and no proof log; nothing is claimed.
+- r₃(212): kissat PID 457572 and CaDiCaL PID 457574 were still running at 23:05 PST (2 h 20 min of a 4 h limit, which ends about 00:45 PST), with no result. They were started without a proof-output option, so even an UNSAT answer would not be a checkable certificate. A claim needs a rerun with DRAT/LRAT output that cake_lpr checks. Nothing is claimed.
