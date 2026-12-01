@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "inventory.tsv"
+CYC = Path(__file__).resolve().parent / "cyclic_k4_d22" / "results.jsonl"
 FIELDS = ["id", "claim", "kind", "label", "evidence", "note"]
 
 
@@ -105,6 +106,33 @@ def rows() -> list[dict[str, str]]:
         "evidence": "BOUND_ZOO B017 (Ergezer 2026); GrokChallenges.r3_212_in_window",
         "note": "no DRAT/LRAT proof from this repository. kissat and CaDiCaL both returned UNKNOWN after a 14400s wall-clock limit (started 02:50–02:51 UTC, exited 18:41 UTC, 1 Dec 2026) on r3_212_44.cnf (8594 vars, 575257 clauses), without proof output. A proof-producing rerun is not feasible in a comparable ~4h window: the decision itself did not finish. Nothing is claimed.",
     })
+
+    # Period 23-48 cyclic words vs 11/27 at cutoff 22 (cake_lpr receipts; no LRAT in git).
+    if CYC.exists():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "check_cyc", Path(__file__).resolve().parent / "cyclic_k4_d22" / "check_receipts.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        recs = mod.load(CYC)
+        errs = mod.check(recs)
+        note = (
+            f"{len(recs)} CaDiCaL + cake_lpr receipts for P=23..48; every row is "
+            "s VERIFIED UNSAT. LRAT traces are not committed (P=46 is about 1.09 GiB). "
+            "This does not change beta_4(22)=16/39; it upgrades the earlier unchecked "
+            "cyclic_lower.py search. Reproduce: see cyclic_k4_d22/README.md."
+        )
+        if errs:
+            note = "INVALID RECEIPTS: " + "; ".join(errs)
+        out.append({
+            "id": "CYC_K4_D22",
+            "claim": "no period-23..48 cyclic word beats 11/27 at four-term cutoff 22",
+            "kind": "cake_lpr",
+            "label": "verified" if not errs else "unchecked",
+            "evidence": "grok-dossier/certs/cyclic_k4_d22/results.jsonl; grok-dossier/certs/cyclic_k4_d22/README.md; grok-dossier/certs/cyclic_k4_d22/prove_cyclic.py",
+            "note": note,
+        })
+
     return out
 
 
@@ -133,7 +161,9 @@ def main(argv: list[str] | None = None) -> int:
         if current != buf.getvalue():
             print("inventory.tsv is stale; rerun grok-dossier/certs/inventory.py", file=sys.stderr)
             return 1
-        print(f"CERTS_OK: {len(data)} inventory rows, 312 cake_lpr receipts all VERIFIED")
+        cyc_ok = any(r.get("id") == "CYC_K4_D22" for r in data)
+        extra = ", plus cyclic k=4 D=22 periods 23-48" if cyc_ok else ""
+        print(f"CERTS_OK: {len(data)} inventory rows, 312 cake_lpr receipts all VERIFIED{extra}")
         return 0
     write(OUT, data)
     print(f"wrote {OUT} ({len(data)} rows)")

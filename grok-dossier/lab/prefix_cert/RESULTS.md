@@ -46,6 +46,9 @@ Other closed runs (all implied by 13/31): 3/7 (11,870,781 histories, max 38; als
 14/33 (32,935,645; max 184), 17/40, 25/59. Not closed within 105M histories (2^27 slots): 12/29, 5/12.
 Runs at 2^28 slots aborted (out of memory under the 5.2 GB limit). Raw lines: `runs_k4_D22.txt`.
 
-**Lower side (no new result).** `cyclic_lower.py` (CaDiCaL) found no periodic word beating 11/27 for
-periods 23–48 (`cyclic_lower_k4_D22.jsonl`, every period UNSAT). These UNSAT answers are solver outputs
-without proof logs: label *computer-assisted, unchecked*; they are not used as a claim.
+**Lower side (no new density).** `cyclic_lower.py` (CaDiCaL) found no periodic word beating 11/27 for
+periods 23–48 (`cyclic_lower_k4_D22.jsonl`, every period UNSAT). A later replay with CaDiCaL LRAT
+and cake_lpr verified every period: 26 receipts, all `s VERIFIED UNSAT`. The traces are not in
+git (they total about 4.4 GiB; P=46 is about 1.09 GiB and P=48 is about 1.53 GiB). Receipts,
+SHA-256 hashes, and the reproduce command are in `grok-dossier/certs/cyclic_k4_d22/`. Label:
+cake_lpr verified. This does not change β₄(22)=16/39.

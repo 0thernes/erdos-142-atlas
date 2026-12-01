@@ -3,7 +3,7 @@ L5.1	P1 §5	existence of β_k(D)	yes	yes	proved	none	GrokStmt.f_subadditive, ten
 L5.2	P1 §5	strict-prefix reduction, general k,D	yes	yes	partial	general k,D statement	only D=28 and k=5 D=7 instances
 T5.3	P1 §5	sandwich bounds for β_3(D)	yes	yes	proved	none	
 T5.4	P1 §5	finite certificate inequality q f ≤ pn+M	yes	yes	partial	Lean checker for a certificate	Stmt_Cert is a Prop; instances are conditional
-C5.4S	P1 §5 (unnamed corollary after T5.4)	strictness for every n≥45: E(n+211)-r_3(n+211)≥11	yes	no	missing statement	add a sorry-free Prop	finite comparison for 45≤n≤210 plus the recurrence r_3(n+211)≤r_3(n)+43; needs r_3 values or hypotheses
+C5.4S	P1 §5 (unnamed corollary after T5.4)	strictness for every n≥45: E(n+211)-r_3(n+211)≥11	yes	yes	partial (implication proved)	kernel-checked in GrokCor54; discharge Cor54_hyps and the 45..210 window, or import the Python finite check	GrokCor54 proves maxCard subadditivity, the 10/39 slope table, gap11 and the tail from those hypotheses; certificate inequalities and the finite window remain hypotheses (lab/tests/test_certificate_gap.py)
 T5.5	P1 §5	no power law, log(1/β_3(D))=o(log D)	yes	yes	proved	paper lower bound not in Lean	limit is proved; growing lower bound is paper-only
 T5.6	P1 §5	certified β_3 ladder, including 8/27, 2/7, 3/13, [14/65,11/48] at 52	yes	yes	partial	per-rung Lean	most rungs are C++/Rust; some witnesses are decide
 P5.7	P1 §5	D=12 Roth escape	yes	yes	partial	β_3(12) certificate in Lean	margin arithmetic is decide

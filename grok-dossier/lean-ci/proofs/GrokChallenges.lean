@@ -11,8 +11,9 @@ import Mathlib
 import FV142BridgeB
 import GrokStatements
 import GrokU
+import GrokCor54
 
-open FV142B GrokStmt GrokU Filter Topology
+open FV142B GrokStmt GrokU GrokCor54 Filter Topology
 
 namespace GrokChallenges
 
@@ -34,6 +35,14 @@ def r3_le_U : Prop := Stmt_r3_le_U
     Instances are computer-assisted; a kernel checker for 10^7-state certificates
     is not attempted here. -/
 def Thm5_4 (k D p q M : ℕ) : Prop := Stmt_Cert k D p q M
+
+/-- P1 Theorem 5.4, unnamed corollary (strictness for every n ≥ 45).
+    The implication from the computer-assisted hypotheses (the 38 certified
+    lines, r_3(211) ≤ 43, and the finite comparison on 45..210) is proved
+    in GrokCor54; the hypotheses themselves are the tabulated certificates. -/
+def Cor54_strictness : Prop := Stmt_Cor54_strictness
+def Cor54_hyps_hold : Prop := Cor54_hyps
+def Cor54_finite_window : Prop := FiniteStrict45_210
 
 /-- P1 Theorem 5.13, second-round SA is strictly below one half from 17 on,
     and the Fekete limit is at most U(26)/26. The finite comparisons U(N) < N/2

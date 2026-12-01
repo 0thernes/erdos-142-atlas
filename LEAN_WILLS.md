@@ -138,7 +138,7 @@ generator refuses to emit a register in that state.
 | RVB02 | upper |  | computer-assisted | computer-assisted | 20-site exact dual and restriction |
 | B024 | window |  | derived | derived | defect exponent |
 
-## finding - 555 rows, 380 still open
+## finding - 556 rows, 381 still open
 
 | id | class | zone | status | label | lean will |
 |---|---|---|---|---|---|
@@ -611,6 +611,7 @@ generator refuses to emit a register in that state.
 | GR213 | issue | Meta | open | verified | docs/architecture.md owner: add a link to docs/SYSTEM_DESIGN.md |
 | GR214 | issue | Meta | fixed | verified | site owner: add a generated current-status preamble and the director's name; treat DeepSeek as unevidenced in-repo unless a source is cited; optional: publish grok-dossier/pages as a companion path. Grok does not edit those files. Resolved 1 December 2026 PT (t22s3, Grok): director credit, generated status preamble from live registers, companion pages (papers, Lean, certificates, atlas), dated inline updates in the report; see GR215. |
 | GR215 | issue | Meta | fixed | verified | Confirm the Pages workflow deploys and https://0thernes.github.io/erdos-142-atlas/ returns 200 with the director credit and 16/39. |
+| GR217 | issue | Meta | open | verified | Fix the Neon white paper and the leftover current-bound wording in the Tsotchke bridge note and seats/neon-report so they record β_4(22)=16/39 as computer-assisted, keep 23/55 and 7/16 as valid weaker certificates, and match the dated C38 update already in CLAIMS.md. |
 | GR31 | issue | Distorted | open | derived | downgrade to convention note |
 | GR33 | issue | Meta | open | verified | pin to upstream SHA |
 | GR37 | issue | Meta | open | verified | fix protocol text |
@@ -705,8 +706,8 @@ generator refuses to emit a register in that state.
 | other | 568 |
 | keep | 22 |
 | extend | 15 |
+| fix | 11 |
 | cite | 10 |
-| fix | 10 |
 | search | 9 |
 | compute | 8 |
 | replay | 8 |
@@ -722,5 +723,5 @@ generator refuses to emit a register in that state.
 | re-read | 1 |
 | retire | 1 |
 
-Total rows with a stated lean will: **681**.
+Total rows with a stated lean will: **682**.
 

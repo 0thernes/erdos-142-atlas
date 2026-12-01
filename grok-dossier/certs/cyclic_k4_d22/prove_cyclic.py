@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Reproduce the period 23–48 vs 11/27 UNSAT proofs at four-term cutoff 22.
+
+For each period P in 23..48, the instance asks for a cyclic 0/1 word of
+length P and weight at least floor(11 P / 27)+1 that avoids every 4-term
+progression of difference 1..22 on the cycle. CaDiCaL writes an LRAT trace
+and cake_lpr checks it. Receipts (hashes, sizes, solver lines) are written
+to results.jsonl. The LRAT traces themselves are not part of the repository.
+
+This script needs pysat, CaDiCaL, and cake_lpr. See README.md for the
+command used on 1 December 2026.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import time
+from pathlib import Path
+
+from pysat.card import CardEnc, EncType
+from pysat.formula import CNF
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    h.update(path.read_bytes())
+    return h.hexdigest()
+
+
+def solve_one(P: int, k: int, D: int, out: Path, cadical: Path, cake: Path) -> dict:
+    w = (11 * P) // 27 + 1
+    f = CNF()
+    seen: set[tuple[int, ...]] = set()
+    for a in range(P):
+        for d in range(1, D + 1):
+            c = tuple(sorted({(a + j * d) % P for j in range(k)}))
+            if c in seen:
+                continue
+            seen.add(c)
+            f.append([-(x + 1) for x in c])
+    enc = CardEnc.atleast(lits=list(range(1, P + 1)), bound=w, top_id=P, encoding=EncType.totalizer)
+    f.extend(enc.clauses)
+    cnf = out / f"P{P}_w{w}.cnf"
+    lines = [f"p cnf {f.nv} {len(f.clauses)}"]
+    for cl in f.clauses:
+        lines.append(" ".join(map(str, cl)) + " 0")
+    cnf.write_text("\n".join(lines) + "\n")
+    lrat = out / f"P{P}_w{w}.lrat"
+    logp = out / f"P{P}_w{w}.log"
+    lim = 300 if P <= 40 else 1200
+    t0 = time.time()
+    proc = subprocess.run(
+        [str(cadical), "--lrat=true", "--no-binary", "--unsat", "-t", str(lim), str(cnf), str(lrat)],
+        stdout=logp.open("w"),
+        stderr=subprocess.STDOUT,
+        check=False,
+    )
+    solve_s = time.time() - t0
+    log = logp.read_text(errors="replace")
+    if "s UNSATISFIABLE" in log:
+        sat = "UNSATISFIABLE"
+    elif "s SATISFIABLE" in log:
+        sat = "SATISFIABLE"
+    else:
+        sat = "UNKNOWN"
+    cake_line = ""
+    cake_s = 0.0
+    if sat == "UNSATISFIABLE" and lrat.exists() and lrat.stat().st_size:
+        t1 = time.time()
+        cproc = subprocess.run([str(cake), str(cnf), str(lrat)], capture_output=True, text=True, check=False)
+        cake_s = time.time() - t1
+        text = (cproc.stdout + cproc.stderr).strip()
+        cake_line = text.splitlines()[-1] if text else f"exit {cproc.returncode}"
+    rec = {
+        "k": k,
+        "D": D,
+        "P": P,
+        "w": w,
+        "vars": f.nv,
+        "clauses": len(f.clauses),
+        "cnf_bytes": cnf.stat().st_size,
+        "lrat_bytes": lrat.stat().st_size if lrat.exists() else 0,
+        "solve_s": round(solve_s, 2),
+        "cake_s": round(cake_s, 2),
+        "cadical": sat,
+        "cake_lpr": cake_line,
+        "cnf_sha256": sha256(cnf),
+        "lrat_sha256": sha256(lrat) if lrat.exists() and lrat.stat().st_size else "",
+        "cadical_exit": proc.returncode,
+    }
+    return rec
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", type=Path, default=Path("/tmp/cyc_k4_d22"))
+    ap.add_argument("--cadical", type=Path, required=True)
+    ap.add_argument("--cake-lpr", type=Path, required=True)
+    ap.add_argument("--from-P", type=int, default=23)
+    ap.add_argument("--to-P", type=int, default=48)
+    args = ap.parse_args(argv)
+    args.out.mkdir(parents=True, exist_ok=True)
+    recs = []
+    for P in range(args.from_P, args.to_P + 1):
+        rec = solve_one(P, 4, 22, args.out, args.cadical, args.cake_lpr)
+        recs.append(rec)
+        print(json.dumps(rec), flush=True)
+    (args.out / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+    print("DONE", len(recs), file=__import__("sys").stderr)
+    return 0 if all(r["cake_lpr"] == "s VERIFIED UNSAT" for r in recs) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
