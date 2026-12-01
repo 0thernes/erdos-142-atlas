@@ -110,13 +110,23 @@ def render(stem, short, src, tmp):
     tex = texdir / f"{stem}.tex"
     bib = texdir / "refs.bib"
     bib.write_bytes((SUITE / "common/refs.bib").read_bytes())
+    tectonic = Path(engine).stem.lower() == "tectonic"
+    if tectonic:
+        # Fontspec family discovery depends on the host font database. File
+        # names resolve in Tectonic's TeX bundle on a clean Windows machine.
+        fonts = ["-V", "mainfont=texgyrepagella-regular.otf",
+                 "-V", ("mainfontoptions=BoldFont=texgyrepagella-bold.otf,"
+                        "ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf"),
+                 "-V", "mathfont=texgyrepagella-math.otf", "-V", "monofont=DejaVuSansMono.ttf"]
+    else:
+        fonts = ["-V", "mainfont=TeX Gyre Pagella", "-V", "mathfont=TeX Gyre Pagella Math",
+                 "-V", "monofont=DejaVu Sans Mono"]
     run(["pandoc", *files, "-s", "--natbib", "--bibliography", "refs.bib",
          "--resource-path", str(SUITE), "--number-sections",
          "--lua-filter", str(SUITE / "common/widths.lua"),
          "--lua-filter", str(SUITE / "common/amsthm.lua"), "--toc", "--toc-depth=2",
          "-V", "documentclass=amsart", "-V", "classoption=10pt", "-V", "geometry:margin=2.2cm",
-         "-V", "mainfont=TeX Gyre Pagella", "-V", "mathfont=TeX Gyre Pagella Math",
-         "-V", "monofont=DejaVu Sans Mono", "-V", "linkcolor=blue", "-V", "urlcolor=blue",
+         *fonts, "-V", "linkcolor=blue", "-V", "urlcolor=blue",
          "-V", "biblio-style=plainnat", "-V", "natbiboptions=numbers,sort&compress",
          "-H", str(tmp / "header.tex"), "-t", "latex", "-o", str(tex)], cwd=texdir)
     crossref(tex)
@@ -124,7 +134,7 @@ def render(stem, short, src, tmp):
     # successful BibTeX pass. Figures resolve through the relative graphicspath.
     bbl = tex.with_suffix(".bbl")
     bbl.unlink(missing_ok=True)
-    if Path(engine).stem.lower() == "tectonic":
+    if tectonic:
         run([engine, "--keep-intermediates", tex.name], cwd=texdir)
     else:
         latex = [engine, "-interaction=nonstopmode", "-halt-on-error", tex.name]
