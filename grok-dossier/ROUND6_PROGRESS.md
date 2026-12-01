@@ -21,7 +21,7 @@ This file maps every clause of Alex's t21u prompt (the structured A–E brief an
 | A9 | Accessible, fast, static HTML with MathJax or KaTeX and correct glyphs | Keep the existing builder’s typesetting (plain-text sub/superscripts, STIX typography, no silent glyph changes) | done — the live builder already typesets r_k, β_k, UTF-8, and contrast; the new preamble uses the same typeset() path. KaTeX is not added to this builder (it does not use it); glyphs are correct without a JS math engine. |
 | A10 | Deploy via GitHub Actions (`actions/deploy-pages`), generated from repo data so it stays current | Edit the existing `.github/workflows/pages.yml` (t22s3 authorization); do not add a second deploy-pages workflow | done — pages.yml now rebuilds with `python site/build_site.py` at deploy time from the live registers, then deploys with actions/deploy-pages. Path filters include the registers and paper PDFs. ci.yml was not edited. |
 | A11 | Enable Pages via `gh api` if needed | `gh api` to set source to GitHub Actions | done by the other lane — Pages is already enabled (`build_type: workflow`). Grok did not change Pages settings. |
-| A12 | Verify the live URL returns 200; set the repo homepage/About URL to it | Re-check after this deploy; homepage already set | in progress — homepage already points at the URL (200 at 10:17 PST). After this push, re-verify that the live page shows the director credit and 16/39. |
+| A12 | Verify the live URL returns 200; set the repo homepage/About URL to it | Re-check after this deploy; homepage already set | done — https://0thernes.github.io/erdos-142-atlas/ returned HTTP 200 at 10:45 PST, 1 Dec 2026 (420,751 bytes, last-modified 10:45:11 PST / 18:45:11 UTC). The page shows the director credit and 16/39. Companion pages, paper PDFs and atlas figures also returned 200. Pages workflow 46718322560 succeeded. Repo homepage was already set. |
 
 ### B. Lean everywhere
 
@@ -119,3 +119,7 @@ For each named lane: record the contribution with evidence, or "no evidence foun
 ## Log, 1 December 2026, about 10:43 PST
 
 Alex t22s3 authorized editing the live `site/`, the source dossier markdown, `site/build_site.py` and `pages.yml`. The live dossier now has the director credit, a generated current-status preamble, dated inline updates (not silent deletions), and companion pages. GR214 is closed; GR215 records the change. Round 6 D (full audit / paper rebuild) and E (release) remain.
+
+## Log, 1 December 2026, 10:48 PST
+
+Live URL verified: 200, director credit, 16/39, companions 200. Fixed grok-lean-core (GR216): compile GrokWitness.lean from inside the shard root. Papers already state β₄(22)=16/39; 23/55 is described as a valid weaker certificate. Release (E) waits for ci and grok-lean-core green.
