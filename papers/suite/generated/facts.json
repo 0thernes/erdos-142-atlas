@@ -10,9 +10,9 @@
   },
   "bound_zoo_by_label": {
    "computer-assisted": 53,
-   "derived": 14,
+   "derived": 15,
    "paper-only": 2,
-   "proof-checked": 12,
+   "proof-checked": 13,
    "reported": 19,
    "unverified": 1,
    "verified": 25
@@ -33,6 +33,7 @@
    "exact-partial": 1,
    "finite ratio": 3,
    "finite relaxation": 1,
+   "finite saturation": 2,
    "identity": 1,
    "lower": 9,
    "numerical": 1,
@@ -44,11 +45,11 @@
    "upper": 17,
    "window": 1
   },
-  "bound_zoo_rows": 126,
+  "bound_zoo_rows": 128,
   "claim_evidence_claims": 39,
   "claim_evidence_lean_files": 21,
-  "commit": "49309ab",
-  "commits": 411,
+  "commit": "c09b1a2",
+  "commits": 422,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -73,8 +74,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 616,
-   "merged_claims": 616,
+   "input_claims": 618,
+   "merged_claims": 618,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -88,8 +89,8 @@
   "dedupe_strata": {
    "asymptotic": 120,
    "construction": 59,
-   "meta": 189,
-   "object": 248
+   "meta": 190,
+   "object": 249
   },
   "findings_by_class": {
    "blindspot": 49,
@@ -97,7 +98,7 @@
    "concern": 46,
    "conflict": 32,
    "dilemma": 9,
-   "error": 100,
+   "error": 102,
    "gap": 143,
    "hole": 13,
    "issue": 102,
@@ -112,7 +113,7 @@
    "reported": 61,
    "speculation": 6,
    "unverified": 2,
-   "verified": 204
+   "verified": 206
   },
   "findings_by_owner": {
    "Astra lane": 53,
@@ -121,13 +122,13 @@
    "MCode lane": 43,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
-   "Unattributed (shared scripts/gen_tables.py)": 86
+   "Unattributed (shared scripts/gen_tables.py)": 88
   },
   "findings_by_status": {
    "accepted": 61,
-   "fixed": 112,
+   "fixed": 113,
    "open": 383,
-   "refuted": 12,
+   "refuted": 13,
    "unknown": 1
   },
   "findings_by_zone": {
@@ -141,11 +142,11 @@
    "Illogical": 48,
    "Insane": 1,
    "Irrational": 7,
-   "Meta": 124,
+   "Meta": 125,
    "N-flow": 7,
    "Nonsense": 5,
    "Nothing": 5,
-   "Opposite": 29,
+   "Opposite": 30,
    "Psycho": 25,
    "Strange": 22,
    "Uncanny Valley": 21,
@@ -155,7 +156,7 @@
    "Weird": 43,
    "beta-ladder": 2
   },
-  "findings_rows": 569,
+  "findings_rows": 571,
   "inventory": {
    "\"reports": 1,
    "\"research_notes": 186,
@@ -171,12 +172,12 @@
    "examples": 1,
    "google-ai-search": 9,
    "grok-dossier": 253,
-   "lab": 307,
-   "lean": 22,
+   "lab": 311,
+   "lean": 23,
    "mcode-lab": 47,
    "neon4-dossier": 109,
    "opus-dossier": 35,
-   "papers": 158,
+   "papers": 160,
    "repo-checklist": 9,
    "scripts": 52,
    "seats": 46,
@@ -187,9 +188,9 @@
   "lean_fence": {
    "fenced_files": 7,
    "fenced_sorries": 18,
-   "proved_files": 73,
+   "proved_files": 74,
    "proved_sorries": 0,
-   "proved_theorems": 731
+   "proved_theorems": 742
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,
@@ -209,8 +210,8 @@
    "data": 29,
    "dossier": 21,
    "lab": 30,
-   "release": 1714,
-   "tree": 1714
+   "release": 1721,
+   "tree": 1721
   },
   "portals_by_distance": {
    "far": 28,
@@ -236,7 +237,7 @@
    "items": 32,
    "open": 0
   },
-  "register_findings_closed": 185,
+  "register_findings_closed": 187,
   "register_sweep": {
    "closed": 19,
    "handed off": 12,
@@ -251,8 +252,8 @@
    "v0.5.0",
    "v0.6.0"
   ],
-  "tracked_files": 1716,
-  "version": "0.6.0",
+  "tracked_files": 1723,
+  "version": "0.7.0",
   "xref_corrects_edges": 18,
   "xref_edges": 349,
   "xref_group_edges": {
