@@ -30,8 +30,8 @@ Contents
 - Appendix H — Source spine
 - Appendix I — The Google AI search mine (fidelity, leads, cautions)
 - Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix
-- Appendix K — The beta_3(D) ladder: exact cutoffs through 51
-- Appendix L — The r_3/r_j separation and the 1/62 density
+- Appendix K — Exact values of β₃(D) through cutoff 51
+- Appendix L — Ratios of progression-free maxima at different lengths
 - Appendix M — Round-2 SA and the five-tier hierarchy
 - Appendix N — The opposite-regime boundary table
 - Appendix O — Complement triples at maximum sets
@@ -1726,7 +1726,7 @@ The unrestricted extremal function $r_k(N)$ requires an asymptotic formula acros
 
 ---
 
-Appendix K — The beta_3(D) ladder: exact cutoffs through 51
+Appendix K — Exact values of β₃(D) through cutoff 51
 
 Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7, D=28 = 8/29, D=29..36 = 10/37, D=37..38 = 10/39, and D=39..51 = 3/13. [Upper and lower proofs](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md)
 
@@ -1880,7 +1880,7 @@ The exact range 1 through 51 has 13 strict decreases and 14 constant runs. The l
 
 ---
 
-Appendix L — The r_3/r_j separation and the 1/62 density
+Appendix L — Ratios of progression-free maxima at different lengths
 
 Status: derived; depends on the unrefereed Raghavan 2026 preprint. Liminf, unnamed j, not a limit. This is the atlas's closest statement to Erdős's own ratio question.
 

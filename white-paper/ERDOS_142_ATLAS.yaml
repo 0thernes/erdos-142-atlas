@@ -34,9 +34,9 @@ sections:
     - Appendix B — Programs and value of information\n- Appendix C — Cross-model register and the state-space identity\n-\
     \ Appendix D — Formalisation audit and the P10 Lean artifact\n- Appendix E — Myths and corrections\n- Appendix F — Corecursive\
     \ deduplication\n- Appendix G — The self-model\n- Appendix H — Source spine\n- Appendix I — The Google AI search mine\
-    \ (fidelity, leads, cautions)\n- Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix\n- Appendix K — The\
-    \ beta_3(D) ladder: exact cutoffs through 51\n- Appendix L — The r_3/r_j separation and the 1/62 density\n- Appendix M\
-    \ — Round-2 SA and the five-tier hierarchy\n- Appendix N — The opposite-regime boundary table\n- Appendix O — Complement\
+    \ (fidelity, leads, cautions)\n- Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix\n- Appendix K — Exact\
+    \ values of β₃(D) through cutoff 51\n- Appendix L — Ratios of progression-free maxima at different lengths\n- Appendix\
+    \ M — Round-2 SA and the five-tier hierarchy\n- Appendix N — The opposite-regime boundary table\n- Appendix O — Complement\
     \ triples at maximum sets\n- Appendix P — The new certificate, donor experiments and open questions\n- Appendix Q — Certified\
     \ densities, coefficient tails and errata\n- Appendix R — Tsotchke repositories, execution and mathematical controls\n\
     - Appendix S — Contributor evidence and reproducibility\n- Appendix T — Proof of the thirteen-cutoff plateau\n- Appendix\
@@ -2299,7 +2299,7 @@ sections:
     The unrestricted extremal function $r_k(N)$ requires an asymptotic formula across all positive differences in an interval.
     Finite witnesses, spectra, stationary points and replayable bounded-difference inequalities answer different mathematical
     questions. The relation of the experimental observables to the unrestricted asymptotic remains open.'
-- heading: 'Appendix K — The beta_3(D) ladder: exact cutoffs through 51'
+- heading: Appendix K — Exact values of β₃(D) through cutoff 51
   body: 'Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7, D=28 = 8/29, D=29..36 =
     10/37, D=37..38 = 10/39, and D=39..51 = 3/13. [Upper and lower proofs](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md)
 
@@ -2591,7 +2591,7 @@ sections:
 
     The exact range 1 through 51 has 13 strict decreases and 14 constant runs. The last run ends at 51 because β₃(52) ≤ 11/48
     < 3/13. The exact density at 52 remains open.'
-- heading: Appendix L — The r_3/r_j separation and the 1/62 density
+- heading: Appendix L — Ratios of progression-free maxima at different lengths
   body: '**Status: derived; depends on the unrefereed Raghavan 2026 preprint. Liminf, unnamed j, not a limit.** This is the
     atlas''s closest statement to Erdős''s own ratio question.
 

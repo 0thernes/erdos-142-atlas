@@ -43,8 +43,8 @@ For triples on an interval of length $N$, the first Sherali–Adams linear relax
 - Appendix H — Source spine
 - Appendix I — The Google AI search mine (fidelity, leads, cautions)
 - Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix
-- Appendix K — The beta_3(D) ladder: exact cutoffs through 51
-- Appendix L — The r_3/r_j separation and the 1/62 density
+- Appendix K — Exact values of β₃(D) through cutoff 51
+- Appendix L — Ratios of progression-free maxima at different lengths
 - Appendix M — Round-2 SA and the five-tier hierarchy
 - Appendix N — The opposite-regime boundary table
 - Appendix O — Complement triples at maximum sets
@@ -1693,7 +1693,7 @@ The fitted distance decreases on these 21 finite observations. A thermodynamic s
 The unrestricted extremal function $r_k(N)$ requires an asymptotic formula across all positive differences in an interval. Finite witnesses, spectra, stationary points and replayable bounded-difference inequalities answer different mathematical questions. The relation of the experimental observables to the unrestricted asymptotic remains open.</body>
     </section>
     <section>
-      <heading>Appendix K — The beta_3(D) ladder: exact cutoffs through 51</heading>
+      <heading>Appendix K — Exact values of β₃(D) through cutoff 51</heading>
       <body>Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7, D=28 = 8/29, D=29..36 = 10/37, D=37..38 = 10/39, and D=39..51 = 3/13. [Upper and lower proofs](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md)
 
 | D | beta | G=log(1/beta) | G/sqrt(log D) | G/log D |
@@ -1845,7 +1845,7 @@ The number 2 sqrt(log(250/73)) occurs in a construction for the unrestricted int
 The exact range 1 through 51 has 13 strict decreases and 14 constant runs. The last run ends at 51 because β₃(52) ≤ 11/48 &lt; 3/13. The exact density at 52 remains open.</body>
     </section>
     <section>
-      <heading>Appendix L — The r_3/r_j separation and the 1/62 density</heading>
+      <heading>Appendix L — Ratios of progression-free maxima at different lengths</heading>
       <body>**Status: derived; depends on the unrefereed Raghavan 2026 preprint. Liminf, unnamed j, not a limit.** This is the atlas's closest statement to Erdős's own ratio question.
 
 ## Statement

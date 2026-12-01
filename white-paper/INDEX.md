@@ -9,15 +9,15 @@ Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
 | [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 204,292 | `32acee8a80c0e922` |
-| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 471,205 | `d08fe871d062a4ab` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 639,715 | `49232ce4acefe159` |
-| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 301,254 | `d70a164f471e9e88` |
-| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 3,789,320 | `9b8d42b4e7b85a62` |
-| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 296,237 | `abd67aeeb20c1e2e` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 900,511 | `7c5842ecebb9aa7c` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 634,051 | `7db87e2650859a2c` |
+| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 471,225 | `94b9c7f6c853c8bd` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 639,729 | `5231e4e0e7f9f61b` |
+| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 301,268 | `a379cb1a49730c41` |
+| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 3,791,003 | `961c3cfe4e7c6628` |
+| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 296,251 | `2ddb01b56767ab17` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 900,532 | `b777ccb999fb2cf1` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 634,065 | `2a3f1784ec5e4b7b` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 603,735 | `2ce5a25f36e8d8f6` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 603,747 | `a220f995bb685b9e` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 
@@ -49,8 +49,8 @@ Install dependencies with `python -m pip install -r requirements.txt` and set `C
 - Appendix H — Source spine
 - Appendix I — The Google AI search mine (fidelity, leads, cautions)
 - Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix
-- Appendix K — The beta_3(D) ladder: exact cutoffs through 51
-- Appendix L — The r_3/r_j separation and the 1/62 density
+- Appendix K — Exact values of β₃(D) through cutoff 51
+- Appendix L — Ratios of progression-free maxima at different lengths
 - Appendix M — Round-2 SA and the five-tier hierarchy
 - Appendix N — The opposite-regime boundary table
 - Appendix O — Complement triples at maximum sets
