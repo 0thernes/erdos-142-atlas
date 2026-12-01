@@ -38,6 +38,7 @@ def git(*a):
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 def esc(s, n=None):
     s = (s or "").replace("\\", "\\\\").replace("|", "\\|").replace("\n", " ").replace("\r", " ").replace("^", "\\^").replace("~", "\\~").replace("*", "\\*")
+    s = s.replace("<=", "≤").replace(">=", "≥")
     s = re.sub(r"AKIA[0-9A-Z]{16}", "AKIA-shaped token (elided)", s)
     s = s.replace("$", "\\$")
     if n and len(s) > n:
