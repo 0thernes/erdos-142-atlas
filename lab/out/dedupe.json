@@ -12,7 +12,7 @@
     "subsumption_edges": 0,
     "conflicts_retained": 1,
     "cycles_detected": 1,
-    "schema_violations": 1,
+    "schema_violations": 0,
     "conflict_register_rows": 53
   },
   "fixed_point_summary": {
@@ -501,17 +501,7 @@
     },
     "reflection_edges": []
   },
-  "schema_violations_claims": [
-    {
-      "id": "GR209",
-      "seat": "Grok",
-      "cls": "conflict",
-      "label": "verified",
-      "errors": [
-        "invalid_status:handed off"
-      ]
-    }
-  ],
+  "schema_violations_claims": [],
   "schema_violations_bound_zoo": [],
   "demo_54_202_lattice": {
     "input_minimal_sufficient": 13,
@@ -16262,7 +16252,7 @@
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "handed off",
+      "status": "open",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -16274,12 +16264,10 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "9e324c9575c4d95da59107d540c6702c3163ecfa629317e9b2a7459e3f1d54d9",
+      "fingerprint_hash": "f695c948b1784ae5e25ea1b9dc6473706257189ffd6c13fcb2a4de70e8b21d5d",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_status:handed off"
-      ]
+      "schema_errors": []
     },
     {
       "id": "MC23",
