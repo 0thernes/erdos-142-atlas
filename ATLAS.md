@@ -24,6 +24,18 @@ The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a
 
 ---
 
+### Finite interval laws and verification updates, December 1, 2026
+
+Let $r_k(N)$ be the largest size of a subset of $N$ consecutive integers that contains no arithmetic progression of $k$ terms with positive common difference. Five Lean theorems relate these exact finite maxima (ASTINTERVAL). For $1\le k\le \ell$, every $k$-term-progression-free set also avoids an $\ell$-term progression, so $r_k(N)\le r_\ell(N)$. If $N<k$, all $N$ sites may be taken and $r_k(N)=N$. For $k\ge 1$ and $t\ge 0$ the interval bounds are
+
+$$r_k(N)\le r_k(N+t)\le r_k(N)+t.$$
+
+The lower bound preserves a set when the interval grows. For the upper bound, remove the last $t$ sites from an optimal set. The case $t=1$ shows that each increment is zero or one. Both values occur: $r_3(2)=r_3(3)=2$, while $r_3(4)=3$ with witness $\{1,2,4\}$. The full three-site interval contains a progression, as does the full four-site interval. [Lean proofs](lean/IntervalLaws.lean)
+
+The finite SAT archive records 312 upper certificates. A fresh replay regenerates the encoded formula and the solver trace, checks their digests, and runs the proof checkers. Resuming a run requires that the case, input digests, and checker executable digests match the saved result (ASTSATROW). For cases where unit propagation already gives a contradiction, the historical writer stored a single line feed for an empty list of proof steps. The corrected writer reproduced the original single-byte trace for $k=3$, $N=4$. A fresh replay matched the archived formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and four additional cases. The CakeML checker accepted all 20 LRAT proofs. [Replay driver and historical receipts](grok-dossier/lab/verified_sat/README.md)
+
+The historical errata script also miscounted occurrences of the **correct** value $27^{11}=5{,}559{,}060{,}566{,}555{,}523$ as repairs and treated the next-action field of a finding as its status. ASTERR27 records the correction to both operations. The exponent and its value are unchanged by a second replay. [Errata script](scripts/apply_errata_2026-12-01.py) · [Findings register](FINDINGS.tsv)
+
 ## 1. The defect exponent: the clean formulation
 
 ### An exact answer for the first Sherali–Adams relaxation
