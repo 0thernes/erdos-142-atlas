@@ -2133,6 +2133,13 @@ sections:
     [Pinned catalog](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-tsotchke-catalog.tsv) · [ULG comparison](https://github.com/Tsotchke-Corporation/ulg/compare/d3f7d9180...68093b69)
 
 
+    A second November 30 Pacific check compared all 27 local Git heads with each public default branch using `git ls-remote`.
+    The same 26 matched. ULG had advanced to `44a2e87f686c`, now 75 commits ahead of the local mirror. The three public third-party
+    memberships bring the broader inventory to 30. These checks measure source identity and membership. [ULG comparison at
+    this check](https://github.com/Tsotchke-Corporation/ulg/compare/d3f7d9180104642e81656529cf3ee5f1c0d3d226...44a2e87f686cea9fb2d7028b63334aabb38c0fa0)
+    · [Broader inventory and applications](https://github.com/0thernes/erdos-142-atlas/blob/main/docs/research/ECOSYSTEM.md)
+
+
     ## Executed experiments and mathematical evidence
 
 
@@ -3352,6 +3359,14 @@ sections:
     equality at length 94. A period-27 construction gives 5/9 ≤ β₅(25) ≤ 5/8 < 16/25. The upper certificate was replayed in
     Python by appending bits to complete words and in C++ by choosing successive occupied sites. The exact density at 25 remains
     open. [Uniform inequality, attaining word and reproduction](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/k5-cutoff25.md)
+
+
+    **Prior art and formal verification.** Lorenz and Stephanie Halbeisen published the cyclic capacities 16 at period 25
+    and 15 at period 27 in 2005. The period-27 word here is an affine copy of their displayed set. The interval upper certificates
+    and their sharp additive constants are separate results whose external priority remains unverified. Lean 4.35 checks the
+    weights and progression avoidance of both periodic words, and proves that the stated finite certificate conditions imply
+    the two uniform interval inequalities. Python and C++ discharge those finite computations. [Published cyclic results](https://ems.press/content/serial-article-files/45272)
+    · [Lean theorem statements](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/FiveTermCutoffs.lean)
 
 
     ## Reading the Tsotchke bridge
