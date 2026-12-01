@@ -3,10 +3,8 @@ SPDX-License-Identifier: Apache-2.0
 Grok seat (Lean CI lane), rounds 6–7, 1 Dec 2026 PT. AI-assisted; kernel-checked, not peer-reviewed.
 
 P1 Lemma 5.12: the pure linear second-round Sherali-Adams value U(N).
-This file defines the LP and proves U(1) ≤ 1, U(3) ≤ 2, and U(a+b) ≤ U(a)+U(b).
-Helpers for the remaining conjunct r_3(N) ≤ U(N) (indicator atoms, a maxCard
-witness, and the Icc-to-range shift) are kernel-checked; the integral-point
-theorem itself is still a proposition. No `sorry`.
+This file defines the LP and proves the four conjuncts of P1 Lemma 5.12:
+U(1) ≤ 1, U(3) ≤ 2, U(a+b) ≤ U(a)+U(b), and r_3(N) ≤ U(N). No `sorry`.
 -/
 import Mathlib
 import FV142BridgeB
@@ -823,8 +821,513 @@ lemma obj_indicator_subset {N : ℕ} {S : Finset ℕ} (hS : S ⊆ Finset.range N
       exact Finset.mem_filter.mpr ⟨hS hx, hx⟩
   rw [hfilter, Finset.sum_const, nsmul_eq_mul, mul_one]
 
+/-! ## Feasibility of the indicator and r₃(N) ≤ U(N) -/
+
+lemma mem_pair {u v x : ℕ} : x ∈ ({u, v} : Finset ℕ) ↔ x = u ∨ x = v := by
+  simp [Finset.mem_insert, Finset.mem_singleton]
+
+lemma mem_triple {a b c x : ℕ} : x ∈ ({a, b, c} : Finset ℕ) ↔ x = a ∨ x = b ∨ x = c := by
+  simp [Finset.mem_insert, Finset.mem_singleton]
+
+lemma mem_union_singleton {p t x : ℕ} :
+    x ∈ ({p} ∪ {t} : Finset ℕ) ↔ x = p ∨ x = t := by
+  simp [Finset.mem_union, Finset.mem_singleton]
+
+lemma mem_union_pair {p u v x : ℕ} :
+    x ∈ ({p} ∪ {u, v} : Finset ℕ) ↔ x = p ∨ x = u ∨ x = v := by
+  simp [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
+  tauto
+
+lemma pair_eq_union (p t : ℕ) : ({p, t} : Finset ℕ) = ({p} ∪ {t} : Finset ℕ) :=
+  Finset.insert_eq p {t}
+
+lemma upv_eq_union (p u v : ℕ) : ({u, p, v} : Finset ℕ) = ({p} ∪ {u, v} : Finset ℕ) := by
+  ext x
+  simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_union]
+  tauto
+
+lemma union_eq_insert (p : ℕ) (s : Finset ℕ) : ({p} ∪ s : Finset ℕ) = insert p s :=
+  (Finset.insert_eq p s).symm
+
+lemma union_eq_pair_of_mem {p u v : ℕ} (hp : p ∈ ({u, v} : Finset ℕ)) :
+    ({p} ∪ {u, v} : Finset ℕ) = {u, v} :=
+  Finset.union_eq_right.mpr (Finset.singleton_subset_iff.mpr hp)
+
+lemma unique_leftover {a b c u v x p : ℕ}
+    (hcard3 : ({a, b, c} : Finset ℕ).card = 3)
+    (hcard2 : ({u, v} : Finset ℕ).card = 2)
+    (hsub : ({u, v} : Finset ℕ) ⊆ {a, b, c})
+    (hx : x ∈ ({a, b, c} : Finset ℕ)) (hxnot : x ∉ ({u, v} : Finset ℕ))
+    (hp : p ∈ ({a, b, c} : Finset ℕ)) (hpnot : p ∉ ({u, v} : Finset ℕ)) : x = p := by
+  have huniq : (({a, b, c} : Finset ℕ) \ {u, v}).card = 1 := by
+    rw [Finset.card_sdiff_of_subset hsub, hcard3, hcard2]
+  have hx' : x ∈ ({a, b, c} : Finset ℕ) \ {u, v} := Finset.mem_sdiff.mpr ⟨hx, hxnot⟩
+  have hp' : p ∈ ({a, b, c} : Finset ℕ) \ {u, v} := Finset.mem_sdiff.mpr ⟨hp, hpnot⟩
+  have hsing : ({a, b, c} : Finset ℕ) \ {u, v} = {p} :=
+    (Finset.eq_of_subset_of_card_le (Finset.singleton_subset_iff.mpr hp') (by simp [huniq])).symm
+  have : x ∈ ({p} : Finset ℕ) := by rw [← hsing]; exact hx'
+  exact Finset.mem_singleton.mp this
+
+lemma pair_or_triple {a b c u v p : ℕ}
+    (hcard3 : ({a, b, c} : Finset ℕ).card = 3)
+    (hcard2 : ({u, v} : Finset ℕ).card = 2)
+    (hsub : ({u, v} : Finset ℕ) ⊆ {a, b, c})
+    (hp : p ∈ ({a, b, c} : Finset ℕ)) :
+    ({p} ∪ {u, v} : Finset ℕ) = {u, v} ∨ ({p} ∪ {u, v} : Finset ℕ) = {a, b, c} := by
+  by_cases hp' : p ∈ ({u, v} : Finset ℕ)
+  · exact Or.inl (union_eq_pair_of_mem hp')
+  · refine Or.inr ?_
+    have hss : ({p} ∪ {u, v} : Finset ℕ) ⊆ {a, b, c} :=
+      Finset.union_subset (Finset.singleton_subset_iff.mpr hp) hsub
+    have hdis : Disjoint ({p} : Finset ℕ) {u, v} := Finset.disjoint_singleton_left.mpr hp'
+    have hcl : (({p} ∪ {u, v}) : Finset ℕ).card = 3 := by
+      rw [Finset.card_union_of_disjoint hdis, Finset.card_singleton, hcard2]
+    exact Finset.eq_of_subset_of_card_le hss (by rw [hcard3, hcl])
+
+lemma card_pair_le_three {u v : ℕ} (huv : u < v) :
+    ({u, v} : Finset ℕ).card ≤ 3 :=
+  (le_of_eq (card_pair huv)).trans (by norm_num)
+
+lemma indicator_pair (S : Finset ℕ) {u v : ℕ} (huv : u < v) :
+    indicator S {u, v} = if ({u, v} : Finset ℕ) ⊆ S then (1 : ℝ) else 0 :=
+  indicator_of_card_le_three S {u, v} (card_pair_le_three huv)
+
+lemma pair_subset_of_mem {S : Finset ℕ} {u v : ℕ} (hu : u ∈ S) (hv : v ∈ S) :
+    ({u, v} : Finset ℕ) ⊆ S := by
+  intro x hx
+  rcases (mem_pair.mp hx) with rfl | rfl <;> assumption
+
+lemma union_card_le_three (p u v : ℕ) (hcard2 : ({u, v} : Finset ℕ).card = 2) :
+    (({p} ∪ {u, v}) : Finset ℕ).card ≤ 3 := by
+  rw [union_eq_insert]
+  exact (Finset.card_insert_le p ({u, v} : Finset ℕ)).trans (by simp [hcard2])
+
+lemma union_singleton_card_le_three (p t : ℕ) :
+    (({p} ∪ {t}) : Finset ℕ).card ≤ 3 := by
+  rw [union_eq_insert]
+  exact (Finset.card_insert_le p ({t} : Finset ℕ)).trans (by simp)
+
+lemma eq_of_union_eq_pair {p u v : ℕ}
+    (h : ({p} ∪ {u, v} : Finset ℕ) = {u, v}) : p ∈ ({u, v} : Finset ℕ) := by
+  have : p ∈ ({p} ∪ {u, v} : Finset ℕ) := by simp
+  simpa [h] using this
+
+lemma ap2Val_indicator_nonneg {S : Finset ℕ} {a b c u v kind : ℕ}
+    (hfree : IsAPOfLengthFree (S : Set ℕ) 3) (h : Is3AP a b c)
+    (huv : u < v) (hsub : ({u, v} : Finset ℕ) ⊆ {a, b, c}) (_hk : kind ≤ 3) :
+    0 ≤ ap2Val (indicator S) a b c u v kind := by
+  classical
+  have hcard3 : ({a, b, c} : Finset ℕ).card = 3 := card_triple h.1 h.2.1
+  have hcard2 : ({u, v} : Finset ℕ).card = 2 := card_pair huv
+  have hind T (hT : T.card ≤ 3) : indicator S T = if T ⊆ S then (1 : ℝ) else 0 :=
+    indicator_of_card_le_three S T hT
+  have hnot : ¬ ({a, b, c} : Finset ℕ) ⊆ S := by
+    intro hsub'
+    have h1 : indicator S {a, b, c} = 1 := by
+      rw [hind _ (le_of_eq hcard3), if_pos hsub']
+    have h0 := indicator_triple_zero_of_free hfree h
+    simp [h0] at h1
+  have hkind : kind = 0 ∨ kind = 1 ∨ kind = 2 ∨ kind = 3 := by omega
+  have hunion_card (p : ℕ) : (({p} ∪ {u, v}) : Finset ℕ).card ≤ 3 :=
+    union_card_le_three p u v hcard2
+  have hpu_card (p : ℕ) : (({p} ∪ {u}) : Finset ℕ).card ≤ 3 := union_singleton_card_le_three p u
+  have hpv_card (p : ℕ) : (({p} ∪ {v}) : Finset ℕ).card ≤ 3 := union_singleton_card_le_three p v
+  have hmem (p : ℕ) (hp : p ∈ ({a, b, c} : Finset ℕ)) :=
+    pair_or_triple hcard3 hcard2 hsub hp
+  rcases hkind with rfl | rfl | rfl | rfl
+  · -- kind 0
+    simp only [ap2Val]
+    by_cases hp : ({u, v} : Finset ℕ) ⊆ S
+    · have hy2 : indicator S {u, v} = 1 := by rw [indicator_pair S huv, if_pos hp]
+      have hval (p : ℕ) (hpabc : p ∈ ({a, b, c} : Finset ℕ)) :
+          indicator S ({p} ∪ {u, v}) = if p ∈ ({u, v} : Finset ℕ) then 1 else 0 := by
+        rcases hmem p hpabc with hP | hT
+        · have : p ∈ ({u, v} : Finset ℕ) := eq_of_union_eq_pair hP
+          rw [hP, indicator_pair S huv, if_pos hp, if_pos this]
+        · have : p ∉ ({u, v} : Finset ℕ) := by
+            intro hpuv
+            have : ({a, b, c} : Finset ℕ).card = 2 := by
+              rw [← hT, union_eq_pair_of_mem hpuv, hcard2]
+            omega
+          rw [hT, indicator_triple_zero_of_free hfree h, if_neg this]
+      have ha := hval a (by simp)
+      have hb := hval b (by simp)
+      have hc := hval c (by simp)
+      have hcount :
+          (if a ∈ ({u, v} : Finset ℕ) then (1 : ℝ) else 0) +
+            (if b ∈ ({u, v} : Finset ℕ) then 1 else 0) +
+            (if c ∈ ({u, v} : Finset ℕ) then 1 else 0) = 2 := by
+        have hcardP : ∀ (s : Finset ℕ), s ⊆ ({a} : Finset ℕ) → s.card ≤ 1 := fun s hs =>
+          (Finset.card_le_card hs).trans (by simp)
+        have hsubP (ha' : a ∈ ({u, v} : Finset ℕ)) (hb' : b ∉ ({u, v} : Finset ℕ))
+            (hc' : c ∉ ({u, v} : Finset ℕ)) : ({u, v} : Finset ℕ) ⊆ {a} := by
+          intro x hx
+          rcases (mem_triple.mp (hsub hx)) with rfl | rfl | rfl
+          · simp
+          · exact (hb' hx).elim
+          · exact (hc' hx).elim
+        -- exactly two of a,b,c lie in the pair, because the pair is a 2-subset of the triple
+        by_cases ha' : a ∈ ({u, v} : Finset ℕ)
+          <;> by_cases hb' : b ∈ ({u, v} : Finset ℕ)
+            <;> by_cases hc' : c ∈ ({u, v} : Finset ℕ)
+        · have hss : ({a, b, c} : Finset ℕ) ⊆ {u, v} := by
+            intro x hx
+            rcases (mem_triple.mp hx) with rfl | rfl | rfl <;> assumption
+          have : 3 ≤ 2 := (hcard3 ▸ hcard2 ▸ Finset.card_le_card hss : _)
+          exact (Nat.not_succ_le_self 2 this).elim
+        · simp [ha', hb', hc']; norm_num  -- 1+1+0
+        · simp [ha', hb', hc']; norm_num  -- 1+0+1
+        · have : 2 ≤ 1 := hcard2 ▸ hcardP _ (hsubP ha' hb' hc')
+          omega
+        · simp [ha', hb', hc']; norm_num  -- 0+1+1
+        · -- b in, a out, c out
+          have : ({u, v} : Finset ℕ) ⊆ {b} := by
+            intro x hx
+            rcases (mem_triple.mp (hsub hx)) with rfl | rfl | rfl
+            · exact (ha' hx).elim
+            · simp
+            · exact (hc' hx).elim
+          have : 2 ≤ 1 := hcard2 ▸ (Finset.card_le_card this).trans (by simp)
+          omega
+        · -- c in, a out, b out
+          have : ({u, v} : Finset ℕ) ⊆ {c} := by
+            intro x hx
+            rcases (mem_triple.mp (hsub hx)) with rfl | rfl | rfl
+            · exact (ha' hx).elim
+            · exact (hb' hx).elim
+            · simp
+          have : 2 ≤ 1 := hcard2 ▸ (Finset.card_le_card this).trans (by simp)
+          omega
+        · -- none
+          have : ({u, v} : Finset ℕ) ⊆ (∅ : Finset ℕ) := by
+            intro x hx
+            rcases (mem_triple.mp (hsub hx)) with rfl | rfl | rfl
+            · exact (ha' hx).elim
+            · exact (hb' hx).elim
+            · exact (hc' hx).elim
+          have : 2 ≤ 0 := hcard2 ▸ Finset.card_le_card this
+          omega
+      rw [hy2, ha, hb, hc]
+      linarith [hcount]
+    · have hy2 : indicator S {u, v} = 0 := by rw [indicator_pair S huv, if_neg hp]
+      have hbig (p : ℕ) : indicator S ({p} ∪ {u, v}) = 0 := by
+        have : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := fun h =>
+          hp (Finset.subset_union_right.trans h)
+        rw [hind _ (hunion_card p), if_neg this]
+      rw [hy2, hbig a, hbig b, hbig c]
+      norm_num
+  · -- kind 1
+    simp only [ap2Val]
+    by_cases huS : u ∈ S
+    · by_cases hvS : v ∈ S
+      · have hyu : indicator S {u} = 1 := by simp [indicator_singleton, huS]
+        have hyuv : indicator S {u, v} = 1 := by
+          rw [indicator_pair S huv, if_pos (pair_subset_of_mem huS hvS)]
+        have hdiff (p : ℕ) (hpabc : p ∈ ({a, b, c} : Finset ℕ)) :
+            indicator S ({p} ∪ {u}) - indicator S ({p} ∪ {u, v}) = 0 := by
+          by_cases hpuv : p ∈ ({u, v} : Finset ℕ)
+          · have hP : ({p} ∪ {u, v} : Finset ℕ) = {u, v} := union_eq_pair_of_mem hpuv
+            have hPsub : ({p} ∪ {u, v} : Finset ℕ) ⊆ S := by
+              simpa [hP] using pair_subset_of_mem huS hvS
+            have hpuS : ({p} ∪ {u} : Finset ℕ) ⊆ S := by
+              intro x hx
+              rcases (mem_union_singleton.mp hx) with rfl | rfl
+              · rcases (mem_pair.mp hpuv) with rfl | rfl <;> assumption
+              · exact huS
+            rw [hind _ (hpu_card p), hind _ (hunion_card p), if_pos hpuS, if_pos hPsub]
+            simp
+          · have hT : ({p} ∪ {u, v} : Finset ℕ) = {a, b, c} := by
+              rcases hmem p hpabc with hP | hT
+              · exact (hpuv (eq_of_union_eq_pair hP)).elim
+              · exact hT
+            have hTnot : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := by simpa [hT] using hnot
+            have hpnotS : p ∉ S := by
+              intro hpS
+              apply hnot
+              intro x hx
+              by_cases hxa : x ∈ ({u, v} : Finset ℕ)
+              · rcases (mem_pair.mp hxa) with rfl | rfl <;> assumption
+              · have : x = p := unique_leftover hcard3 hcard2 hsub hx hxa hpabc hpuv
+                subst this; exact hpS
+            have hpuS : ¬ ({p} ∪ {u} : Finset ℕ) ⊆ S := fun h => hpnotS (h (by simp))
+            rw [hind _ (hpu_card p), hind _ (hunion_card p), if_neg hpuS, if_neg hTnot]
+            simp
+        linarith [hyu, hyuv, hdiff a (by simp), hdiff b (by simp), hdiff c (by simp)]
+      · have hyu : indicator S {u} = 1 := by simp [indicator_singleton, huS]
+        have hyuv : indicator S {u, v} = 0 := by
+          have : ¬ ({u, v} : Finset ℕ) ⊆ S := fun h => hvS (h (by simp))
+          rw [indicator_pair S huv, if_neg this]
+        have hz (p : ℕ) : indicator S ({p} ∪ {u, v}) = 0 := by
+          have : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := fun h => hvS (h (by simp))
+          rw [hind _ (hunion_card p), if_neg this]
+        have nall : ¬ (({a} ∪ {u} : Finset ℕ) ⊆ S ∧ ({b} ∪ {u} : Finset ℕ) ⊆ S ∧
+            ({c} ∪ {u} : Finset ℕ) ⊆ S) := by
+          intro ⟨ha, hb, hc⟩
+          apply hnot
+          intro x hx
+          rcases (mem_triple.mp hx) with rfl | rfl | rfl
+          · exact ha (by simp)
+          · exact hb (by simp)
+          · exact hc (by simp)
+        have hy_le :
+            indicator S ({a} ∪ {u}) + indicator S ({b} ∪ {u}) + indicator S ({c} ∪ {u}) ≤ 2 := by
+          rw [hind _ (hpu_card a), hind _ (hpu_card b), hind _ (hpu_card c)]
+          by_cases ha : ({a} ∪ {u} : Finset ℕ) ⊆ S
+            <;> by_cases hb : ({b} ∪ {u} : Finset ℕ) ⊆ S
+              <;> by_cases hc : ({c} ∪ {u} : Finset ℕ) ⊆ S
+          · exact (nall ⟨ha, hb, hc⟩).elim
+          all_goals (try simp_all; try norm_num)
+        linarith [hyu, hyuv, hz a, hz b, hz c, hy_le]
+    · have hyu : indicator S {u} = 0 := by simp [indicator_singleton, huS]
+      have hyuv : indicator S {u, v} = 0 := by
+        have : ¬ ({u, v} : Finset ℕ) ⊆ S := fun h => huS (h (by simp))
+        rw [indicator_pair S huv, if_neg this]
+      have hz (p : ℕ) : indicator S ({p} ∪ {u}) = 0 ∧ indicator S ({p} ∪ {u, v}) = 0 := by
+        constructor
+        · have : ¬ ({p} ∪ {u} : Finset ℕ) ⊆ S := fun h => huS (h (by simp))
+          rw [hind _ (hpu_card p), if_neg this]
+        · have : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := fun h => huS (h (by simp))
+          rw [hind _ (hunion_card p), if_neg this]
+      have ha := hz a; have hb := hz b; have hc := hz c
+      linarith [hyu, hyuv, ha.1, ha.2, hb.1, hb.2, hc.1, hc.2]
+  · -- kind 2
+    simp only [ap2Val]
+    by_cases hvS : v ∈ S
+    · by_cases huS : u ∈ S
+      · have hyv : indicator S {v} = 1 := by simp [indicator_singleton, hvS]
+        have hyuv : indicator S {u, v} = 1 := by
+          rw [indicator_pair S huv, if_pos (pair_subset_of_mem huS hvS)]
+        have hdiff (p : ℕ) (hpabc : p ∈ ({a, b, c} : Finset ℕ)) :
+            indicator S ({p} ∪ {v}) - indicator S ({p} ∪ {u, v}) = 0 := by
+          by_cases hpuv : p ∈ ({u, v} : Finset ℕ)
+          · have hP : ({p} ∪ {u, v} : Finset ℕ) = {u, v} := union_eq_pair_of_mem hpuv
+            have hPsub : ({p} ∪ {u, v} : Finset ℕ) ⊆ S := by
+              simpa [hP] using pair_subset_of_mem huS hvS
+            have hpvS : ({p} ∪ {v} : Finset ℕ) ⊆ S := by
+              intro x hx
+              rcases (mem_union_singleton.mp hx) with rfl | rfl
+              · rcases (mem_pair.mp hpuv) with rfl | rfl <;> assumption
+              · exact hvS
+            rw [hind _ (hpv_card p), hind _ (hunion_card p), if_pos hpvS, if_pos hPsub]
+            simp
+          · have hT : ({p} ∪ {u, v} : Finset ℕ) = {a, b, c} := by
+              rcases hmem p hpabc with hP | hT
+              · exact (hpuv (eq_of_union_eq_pair hP)).elim
+              · exact hT
+            have hTnot : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := by simpa [hT] using hnot
+            have hpnotS : p ∉ S := by
+              intro hpS
+              apply hnot
+              intro x hx
+              by_cases hxa : x ∈ ({u, v} : Finset ℕ)
+              · rcases (mem_pair.mp hxa) with rfl | rfl <;> assumption
+              · have : x = p := unique_leftover hcard3 hcard2 hsub hx hxa hpabc hpuv
+                subst this; exact hpS
+            have hpvS : ¬ ({p} ∪ {v} : Finset ℕ) ⊆ S := fun h => hpnotS (h (by simp))
+            rw [hind _ (hpv_card p), hind _ (hunion_card p), if_neg hpvS, if_neg hTnot]
+            simp
+        linarith [hyv, hyuv, hdiff a (by simp), hdiff b (by simp), hdiff c (by simp)]
+      · have hyv : indicator S {v} = 1 := by simp [indicator_singleton, hvS]
+        have hyuv : indicator S {u, v} = 0 := by
+          have : ¬ ({u, v} : Finset ℕ) ⊆ S := fun h => huS (h (by simp))
+          rw [indicator_pair S huv, if_neg this]
+        have hz (p : ℕ) : indicator S ({p} ∪ {u, v}) = 0 := by
+          have : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := fun h => huS (h (by simp))
+          rw [hind _ (hunion_card p), if_neg this]
+        have nall : ¬ (({a} ∪ {v} : Finset ℕ) ⊆ S ∧ ({b} ∪ {v} : Finset ℕ) ⊆ S ∧
+            ({c} ∪ {v} : Finset ℕ) ⊆ S) := by
+          intro ⟨ha, hb, hc⟩
+          apply hnot
+          intro x hx
+          rcases (mem_triple.mp hx) with rfl | rfl | rfl
+          · exact ha (by simp)
+          · exact hb (by simp)
+          · exact hc (by simp)
+        have hy_le :
+            indicator S ({a} ∪ {v}) + indicator S ({b} ∪ {v}) + indicator S ({c} ∪ {v}) ≤ 2 := by
+          rw [hind _ (hpv_card a), hind _ (hpv_card b), hind _ (hpv_card c)]
+          by_cases ha : ({a} ∪ {v} : Finset ℕ) ⊆ S
+            <;> by_cases hb : ({b} ∪ {v} : Finset ℕ) ⊆ S
+              <;> by_cases hc : ({c} ∪ {v} : Finset ℕ) ⊆ S
+          · exact (nall ⟨ha, hb, hc⟩).elim
+          all_goals (try simp_all; try norm_num)
+        linarith [hyv, hyuv, hz a, hz b, hz c, hy_le]
+    · have hyv : indicator S {v} = 0 := by simp [indicator_singleton, hvS]
+      have hyuv : indicator S {u, v} = 0 := by
+        have : ¬ ({u, v} : Finset ℕ) ⊆ S := fun h => hvS (h (by simp))
+        rw [indicator_pair S huv, if_neg this]
+      have hz (p : ℕ) : indicator S ({p} ∪ {v}) = 0 ∧ indicator S ({p} ∪ {u, v}) = 0 := by
+        constructor
+        · have : ¬ ({p} ∪ {v} : Finset ℕ) ⊆ S := fun h => hvS (h (by simp))
+          rw [hind _ (hpv_card p), if_neg this]
+        · have : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := fun h => hvS (h (by simp))
+          rw [hind _ (hunion_card p), if_neg this]
+      have ha := hz a; have hb := hz b; have hc := hz c
+      linarith [hyv, hyuv, ha.1, ha.2, hb.1, hb.2, hc.1, hc.2]
+  · -- kind 3
+    simp only [ap2Val]
+    have ru : indicator S {u} = if u ∈ S then (1 : ℝ) else 0 := indicator_singleton S u
+    have rv : indicator S {v} = if v ∈ S then (1 : ℝ) else 0 := indicator_singleton S v
+    have ruv : indicator S {u, v} = if ({u, v} : Finset ℕ) ⊆ S then (1 : ℝ) else 0 :=
+      indicator_pair S huv
+    have hfirst_cases :
+        (1 : ℝ) - indicator S {u} - indicator S {v} + indicator S {u, v} =
+          if u ∉ S ∧ v ∉ S then 1 else 0 := by
+      rw [ru, rv, ruv]
+      by_cases huS : u ∈ S <;> by_cases hvS : v ∈ S
+      · simp [huS, hvS, pair_subset_of_mem huS hvS]
+      · have : ¬ ({u, v} : Finset ℕ) ⊆ S := fun h => hvS (h (by simp))
+        simp [huS, hvS, this]
+      · have : ¬ ({u, v} : Finset ℕ) ⊆ S := fun h => huS (h (by simp))
+        simp [huS, hvS, this]
+      · have : ¬ ({u, v} : Finset ℕ) ⊆ S := fun h => huS (h (by simp))
+        simp [huS, hvS, this]
+    have rpu (p : ℕ) : indicator S ({p} ∪ {u}) =
+        if ({p} ∪ {u} : Finset ℕ) ⊆ S then (1 : ℝ) else 0 := hind _ (hpu_card p)
+    have rpv (p : ℕ) : indicator S ({p} ∪ {v}) =
+        if ({p} ∪ {v} : Finset ℕ) ⊆ S then (1 : ℝ) else 0 := hind _ (hpv_card p)
+    have rpuv (p : ℕ) : indicator S ({p} ∪ {u, v}) =
+        if ({p} ∪ {u, v} : Finset ℕ) ⊆ S then (1 : ℝ) else 0 := hind _ (hunion_card p)
+    by_cases hnone : u ∉ S ∧ v ∉ S
+    · have hfirst : (1 : ℝ) - indicator S {u} - indicator S {v} + indicator S {u, v} = 1 := by
+        simpa [hnone] using hfirst_cases
+      have hterm (p : ℕ) :
+          indicator S {p} - indicator S ({p} ∪ {u}) - indicator S ({p} ∪ {v}) +
+            indicator S ({p} ∪ {u, v}) = indicator S {p} := by
+        have hu : ¬ ({p} ∪ {u} : Finset ℕ) ⊆ S := fun h => hnone.1 (h (by simp))
+        have hv : ¬ ({p} ∪ {v} : Finset ℕ) ⊆ S := fun h => hnone.2 (h (by simp))
+        have huv' : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := fun h => hnone.1 (h (by simp))
+        rw [rpu p, rpv p, rpuv p, if_neg hu, if_neg hv, if_neg huv']
+        ring
+      linarith [hfirst, hterm a, hterm b, hterm c, sum_indicators_le_two_of_free hfree h]
+    · have hfirst : (1 : ℝ) - indicator S {u} - indicator S {v} + indicator S {u, v} = 0 := by
+        rw [hfirst_cases, if_neg hnone]
+      have hterm (p : ℕ) :
+          indicator S {p} - indicator S ({p} ∪ {u}) - indicator S ({p} ∪ {v}) +
+            indicator S ({p} ∪ {u, v}) = 0 := by
+        rw [indicator_singleton, rpu p, rpv p, rpuv p]
+        by_cases huS : u ∈ S
+        · have iff_u : (({p} ∪ {u} : Finset ℕ) ⊆ S) ↔ p ∈ S := by
+            constructor
+            · intro h; exact h (by simp)
+            · intro hpS x hx
+              rcases (mem_union_singleton.mp hx) with rfl | rfl <;> assumption
+          have iff_uv : (({p} ∪ {u, v} : Finset ℕ) ⊆ S) ↔ (({p} ∪ {v} : Finset ℕ) ⊆ S) := by
+            constructor
+            · intro h x hx
+              rcases (mem_union_singleton.mp hx) with rfl | rfl <;> exact h (by simp)
+            · intro h x hx
+              have hx' : x ∈ ({p} : Finset ℕ) ∨ x ∈ ({u, v} : Finset ℕ) := Finset.mem_union.mp hx
+              rcases hx' with hxp | hxuv
+              · have : x = p := Finset.mem_singleton.mp hxp
+                subst this; exact h (by simp)
+              · rcases (mem_pair.mp hxuv) with rfl | rfl
+                · exact huS
+                · exact h (by simp)
+          by_cases hpS : p ∈ S
+          · by_cases hpv : ({p} ∪ {v} : Finset ℕ) ⊆ S
+            · have hpu : ({p} ∪ {u} : Finset ℕ) ⊆ S := iff_u.mpr hpS
+              have hpuv : ({p} ∪ {u, v} : Finset ℕ) ⊆ S := iff_uv.mpr hpv
+              rw [if_pos hpS, if_pos hpu, if_pos hpv, if_pos hpuv]
+              norm_num
+            · have hpu : ({p} ∪ {u} : Finset ℕ) ⊆ S := iff_u.mpr hpS
+              have hpuv_n : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := fun h => hpv (iff_uv.mp h)
+              rw [if_pos hpS, if_pos hpu, if_neg hpv, if_neg hpuv_n]
+              norm_num
+          · have hpu_n : ¬ ({p} ∪ {u} : Finset ℕ) ⊆ S := fun h => hpS (h (by simp))
+            have hpv_n : ¬ ({p} ∪ {v} : Finset ℕ) ⊆ S := fun h => hpS (h (by simp))
+            have hpuv_n : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := fun h => hpS (h (by simp))
+            rw [if_neg hpS, if_neg hpu_n, if_neg hpv_n, if_neg hpuv_n]
+            norm_num
+        · have hvS : v ∈ S := by
+            have : ¬ (u ∉ S ∧ v ∉ S) := hnone
+            push_neg at this
+            exact this huS
+          have iff_v : (({p} ∪ {v} : Finset ℕ) ⊆ S) ↔ p ∈ S := by
+            constructor
+            · intro h; exact h (by simp)
+            · intro hpS x hx
+              rcases (mem_union_singleton.mp hx) with rfl | rfl <;> assumption
+          have iff_uv : (({p} ∪ {u, v} : Finset ℕ) ⊆ S) ↔ (({p} ∪ {u} : Finset ℕ) ⊆ S) := by
+            constructor
+            · intro h x hx
+              rcases (mem_union_singleton.mp hx) with rfl | rfl <;> exact h (by simp)
+            · intro h x hx
+              have hx' : x ∈ ({p} : Finset ℕ) ∨ x ∈ ({u, v} : Finset ℕ) := Finset.mem_union.mp hx
+              rcases hx' with hxp | hxuv
+              · have : x = p := Finset.mem_singleton.mp hxp
+                subst this; exact h (by simp)
+              · rcases (mem_pair.mp hxuv) with rfl | rfl
+                · exact h (by simp)
+                · exact hvS
+          by_cases hpS : p ∈ S
+          · by_cases hpu : ({p} ∪ {u} : Finset ℕ) ⊆ S
+            · have hpv : ({p} ∪ {v} : Finset ℕ) ⊆ S := iff_v.mpr hpS
+              have hpuv : ({p} ∪ {u, v} : Finset ℕ) ⊆ S := iff_uv.mpr hpu
+              rw [if_pos hpS, if_pos hpu, if_pos hpv, if_pos hpuv]
+              norm_num
+            · have hpv : ({p} ∪ {v} : Finset ℕ) ⊆ S := iff_v.mpr hpS
+              have hpuv_n : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := fun h => hpu (iff_uv.mp h)
+              rw [if_pos hpS, if_neg hpu, if_pos hpv, if_neg hpuv_n]
+              norm_num
+          · have hpu_n : ¬ ({p} ∪ {u} : Finset ℕ) ⊆ S := fun h => hpS (h (by simp))
+            have hpv_n : ¬ ({p} ∪ {v} : Finset ℕ) ⊆ S := fun h => hpS (h (by simp))
+            have hpuv_n : ¬ ({p} ∪ {u, v} : Finset ℕ) ⊆ S := fun h => hpS (h (by simp))
+            rw [if_neg hpS, if_neg hpu_n, if_neg hpv_n, if_neg hpuv_n]
+            norm_num
+      linarith [hfirst, hterm a, hterm b, hterm c]
+
+lemma feasible_indicator {N : ℕ} {S : Finset ℕ}
+    (hS : S ⊆ Finset.range N) (hfree : IsAPOfLengthFree (S : Set ℕ) 3) :
+    feasible N (indicator S) := by
+  classical
+  refine ⟨indicator_empty S, ?deg, ?supp, ?ap, ?box, ?atom, ?edge, ?pair⟩
+  · intro T hT
+    simp [indicator, show ¬ T.card ≤ 3 from not_le_of_gt hT]
+  · intro T hT
+    unfold indicator
+    split_ifs with h
+    · exact (hT (h.1.trans hS)).elim
+    · rfl
+  · intro a b c h3 _hc
+    exact indicator_triple_zero_of_free hfree h3
+  · intro i _hi
+    simp [indicator_singleton]
+    split_ifs <;> norm_num
+  · intro a b c hab hbc _hc neg hneg
+    have hT : ({a, b, c} : Finset ℕ).card ≤ 3 := le_of_eq (card_triple hab hbc)
+    have hval := atomVal_indicator S {a, b, c} neg hT hneg
+    rw [hval]
+    split_ifs <;> norm_num
+  · intro a b c h3 _hc
+    have := sum_indicators_le_two_of_free hfree h3
+    simp only [indicator_singleton] at this ⊢
+    linarith
+  · intro a b c h3 _hc u v huv hsub kind hk
+    exact ap2Val_indicator_nonneg hfree h3 huv hsub hk
+
+theorem r3_le_U : Stmt_r3_le_U := by
+  intro N
+  obtain ⟨S, hsub, hfree, hcard⟩ := exists_maxCard_witness N
+  let S0 := S.image (fun x : ℕ => x - 1)
+  have hS0 : S0 ⊆ Finset.range N := shift_subset hsub
+  have hk : (2 : ℕ) ≤ 3 := by omega
+  have hfree0 : IsAPOfLengthFree (S0 : Set ℕ) (3 : ℕ∞) :=
+    isAPOfLengthFree_of_apFree hk
+      (apFree_shift hsub (apFree_of_isAPOfLengthFree hk hfree))
+  have hfeas : feasible N (indicator S0) := feasible_indicator hS0 hfree0
+  have hobj : obj (indicator S0) N = (S0.card : ℝ) := obj_indicator_subset hS0
+  have : (maxCard 3 N : ℝ) = obj (indicator S0) N := by
+    rw [hobj, shift_card hsub, hcard]
+  exact (le_of_eq this).trans (le_U hfeas)
+
+theorem lemma5_12 : Stmt_Lemma5_12 :=
+  ⟨U_subadditive, U_one, U_three, r3_le_U⟩
+
 end GrokU
 
 #print axioms GrokU.U_one
 #print axioms GrokU.U_three
 #print axioms GrokU.U_subadditive
+#print axioms GrokU.r3_le_U
+#print axioms GrokU.lemma5_12
