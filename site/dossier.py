@@ -192,12 +192,12 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
         row = z[zid]
         _zoo_has(row, value)
         seg(4, lo, hi, value, value, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
-    # D = 27: only the monotone upper bound 11/27 is known; the lower end is the trivial 0 here.
-    addendum = (root / "papers" / "suite" / "FRONTIER-ADDENDUM.md").read_text(encoding="utf-8")
-    if r"\beta_4(27)\le11/27" not in addendum:
-        raise SystemExit("FRONTIER-ADDENDUM.md no longer records beta_4(27) <= 11/27")
-    seg(4, 27, 27, "0", "11/27", "papers/suite/FRONTIER-ADDENDUM.md",
-        "papers/suite/FRONTIER-ADDENDUM.md", "derived", "monotonicity in D (open)")
+    # D = 27..34: a period-35 lower bound and the inherited affine upper bound; open in between.
+    row = z.get("AST427B")
+    if row is None:
+        raise SystemExit("BOUND_ZOO.csv is missing AST427B")
+    _zoo_has(row, "2/5", "11/27")
+    seg(4, 27, 34, "2/5", "11/27", "BOUND_ZOO.csv", "AST427B", row["label"], row["author_year"])
 
     # k = 5.
     for d in (5, 6):
@@ -320,7 +320,7 @@ def svg_ladder(lad: dict[int, list[dict]]) -> str:
            '<title id="lad-t">Bounded-difference ladder for k = 3 and k = 4</title>'
            '<desc id="lad-d">Step plot of the limiting density against the cutoff D. The three-term '
            'curve falls from 2/3 at D = 1 to 3/13 at D = 51, with an enclosure from D = 52 to 64. '
-           'The four-term curve falls from 3/4 at D = 1 to 11/27 at D = 23 to 26.</desc>' % (w, h)]
+           'The four-term curve falls from 3/4 at D = 1 to 11/27 at D = 23 to 26, with an enclosure from D = 27 to 34.</desc>' % (w, h)]
     for v in (0.0, 0.2, 0.4, 0.6, 0.8):
         out.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" class="cd-grid"/>' % (l, w - r, Y(v), Y(v)))
         out.append('<text x="%d" y="%.1f" class="cd-tick" text-anchor="end">%.1f</text>' % (l - 6, Y(v) + 4, v))
@@ -343,13 +343,14 @@ def svg_ladder(lad: dict[int, list[dict]]) -> str:
         d = " ".join(("M" if i == 0 else "L") + "%.1f,%.1f" % p for i, p in enumerate(pts))
         out.append('<path d="%s" class="cd-line %s"/>' % (d, cls))
     out.append('<g class="cd-legend"><rect x="%d" y="%d" width="12" height="3" class="cd-key cd-s3"/>'
-               '<text x="%d" y="%d" class="cd-tick">k = 3 (exact through 51; band = enclosure)</text>'
+               '<text x="%d" y="%d" class="cd-tick">k = 3 (exact through %d; band = enclosure)</text>'
                '<rect x="%d" y="%d" width="12" height="3" class="cd-key cd-s4"/>'
-               '<text x="%d" y="%d" class="cd-tick">k = 4 (exact through 26; 27 open)</text></g>'
-               % (w - 300, t + 4, w - 282, t + 9, w - 300, t + 22, w - 282, t + 27))
+               '<text x="%d" y="%d" class="cd-tick">k = 4 (exact through %d; band = enclosure)</text></g>'
+               % (w - 300, t + 4, w - 282, t + 9, last_consecutive_exact(lad[3]), w - 300, t + 22, w - 282, t + 27,
+                  last_consecutive_exact(lad[4])))
     out.append('</svg><figcaption>Generated from the registers named in the table below. Each step is a '
-               'computer-assisted or published exact value; the shaded bands are enclosures (for k = 4 at '
-               'D = 27 only the upper bound 11/27 is known, so the band reaches 0). The values decrease to 0 '
+               'computer-assisted or published exact value; the shaded bands are enclosures, where only a lower and '
+               'an upper bound are known. The values decrease to 0 '
                'as D grows, by Szemer\u00e9di\u2019s theorem, but no rate is known that would settle #142.'
                '</figcaption></figure>')
     return "".join(out)
@@ -670,6 +671,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["%d/%d SAT upper bounds" % (sat_ok, sat_total), "Grok (xAI) proofs", "Astra (GPT) reconstruction and drat-trim; cake_lpr", lab("computer-assisted")],
         ["24 published densities; the 54/202 forbidden-step lattice; the D = 12 Roth escape", "Codex (OpenAI) certificates", "independent audit replay; MiniMax (MCode) separate solver reproduced all 24", lab("computer-assisted")],
         ["Lemma 5.12 in Lean", "Grok (xAI)", "Lean kernel", lab("proof-checked")],
+        ["2/5 ≤ β<sub>4</sub>(D) ≤ 11/27 for 27 ≤ D ≤ 34", esc(zrow("AST427B")["author_year"].split(";")[0]) + " (period-35 word)",
+         "exhaustive search of periods 28–81; Lean statement of the witness; no different-family check recorded",
+         lab(zrow("AST427B")["label"])],
     ]
     sections.append(("c-lanes", "Machine results from the atlas\u2019s own seats", """
 <p>The atlas\u2019s seats produced most of the finite results of 29 November to 1 December. None improves a bound on r<sub>k</sub>(N). The table shows who produced each result and whether a different model family or a machine checker confirmed it.</p>
@@ -701,7 +705,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 
     # ---------------------------------------------------------------- 10 next steps
     nxt = [
-        ["Four-term cutoff 27", "\u03b2<sub>4</sub>(27) \u2264 11/27 by monotonicity; the period-27 word fails at step 27", "a lower construction and an all-length certificate at 27", src("lab/cutoff23-26/README.md", "cutoff 23\u201326 record")],
+        ["Four-term cutoffs 27\u201334", "2/5 \u2264 \u03b2<sub>4</sub>(D) \u2264 11/27 (width 1/135); 2/5 is optimal among periods through 81", "an all-length upper certificate below 11/27 at cutoff 27, or a word beating 2/5 (its period must be at least 108 to reach 11/27)", src("lab/cutoff27-period35/README.md", "cutoff 27\u201334 record")],
         ["Three-term cutoff 52", "14/65 \u2264 \u03b2<sub>3</sub>(52) \u2264 11/48", "close the gap of width 43/3120", src("lab/astra_prefix_crosscheck/cutoff52-lower.md", "cutoff-52 record")],
         ["r<sub>3</sub>(212): is 44 attainable?", "43 has a checked witness; the 44-site run returned UNKNOWN", "an UNSAT proof with DRAT \u2192 LRAT \u2192 cake_lpr, or a 44-site witness", src("grok-dossier/lab/r3_212/README.md", "r\u2083(212) record")],
         ["Elsholtz\u2013Roth and Yang", "abstracts checked; proofs unread", "add BOUND_ZOO rows; a non-Claude reading, then a specialist", src("BOUND_ZOO.csv", "bound register")],

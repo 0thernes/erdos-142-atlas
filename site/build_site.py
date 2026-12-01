@@ -423,6 +423,9 @@ def current_status_html() -> str:
         ("\u03b2_4(D) for 23\u201326",
          "%s, %s (%s; register %s)."
          % (b2326["bound"], b2326["type"], b2326["label"], b2326["id"])),
+        ("\u03b2_4(D) for 27\u201334",
+         "%s, %s (%s; register %s). The exact values are open."
+         % (f["beta4_27_34"]["bound"], f["beta4_27_34"]["type"], f["beta4_27_34"]["label"], f["beta4_27_34"]["id"])),
         ("\u03b2_3 ladder",
          "Exact through D = 51 (computer-assisted; register %s). At D = 52 the window is "
          "14/65 \u2264 \u03b2_3(D) \u2264 11/48 (register %s)."
