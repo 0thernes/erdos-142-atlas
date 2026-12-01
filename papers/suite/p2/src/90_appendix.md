@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828`. The source commit identifies the input artifacts for this rendering.
 
 **Registers and generators.**
 
@@ -22,9 +22,9 @@ These SHA-256 values identify Git blob bytes at source commit `2f74ec5cae83e6f87
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `2f51cf7d0113942a2a3fcaa7cbbf67e58c520e1022480c7d396cd3c00295da93`
+  `409684dc34aec3ee0688da690c6a0fefcbfc0ccdd80fda6a96d810616e938934`
 - `RELEASE_MANIFEST.sha256`  
-  `5e0bcca26ee4988d7b91a832efe20a9f5991660c9322b3367386884819401eaf`
+  `27946e96c038908b94f9550402c2476fee2bf379480f2c41cae0eea72319594b`
 - `data/MANIFEST.sha256`  
   `a82a1cb7cc0cab848629b83f5e7c9fa2799b478886a258b9cbb0bd87dea9e14a`
 - `grok-dossier/MANIFEST.sha256`  

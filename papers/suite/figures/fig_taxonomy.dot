@@ -12,7 +12,7 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "lean/" [label="lean/\n14 files"]; "Canonical atlas" -> "lean/";
 "docs/" [label="docs/\n34 files"]; "Canonical atlas" -> "docs/";
 "Seat dossiers" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Seat dossiers";
-"grok-dossier/" [label="grok-dossier/\n221 files"]; "Seat dossiers" -> "grok-dossier/";
+"grok-dossier/" [label="grok-dossier/\n223 files"]; "Seat dossiers" -> "grok-dossier/";
 "neon4-dossier/" [label="neon4-dossier/\n109 files"]; "Seat dossiers" -> "neon4-dossier/";
 "mcode-lab/" [label="mcode-lab/\n47 files"]; "Seat dossiers" -> "mcode-lab/";
 "opus-dossier/" [label="opus-dossier/\n35 files"]; "Seat dossiers" -> "opus-dossier/";

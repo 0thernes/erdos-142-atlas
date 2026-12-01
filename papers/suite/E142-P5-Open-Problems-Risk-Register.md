@@ -381,7 +381,7 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90`. The source commit identifies
+`b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**

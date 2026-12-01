@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,582 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,584 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -38,7 +38,7 @@ defect exponent converges remains open \[P1, §2\].
 others) and one human maintainer recorded what they found about \#142.
 At this release it holds 533 findings rows, a bound zoo of 124 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 262 commits.
+between seats, and 271 commits.
 
 **What is new, and how new.** Everything new is finite or method-level
 (\[P1, §7\]): exact bounded-difference densities $`\beta_3(D)`$ through
@@ -201,8 +201,8 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,582 tracked files at build commit
-`2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90`. Table 3 counts them by
+The repository has 1,584 tracked files at build commit
+`b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
@@ -210,7 +210,7 @@ need. P4 describes how they relate.
 |------------------------------|-------|
 | `erdos142-opus-computation`  | 263   |
 | `lab`                        | 258   |
-| `grok-dossier`               | 221   |
+| `grok-dossier`               | 223   |
 | `"research_notes`            | 186   |
 | `papers`                     | 158   |
 | `neon4-dossier`              | 109   |
@@ -363,7 +363,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | term | P1 | P2 | P4 | P5 |
 |----|----|----|----|----|
 | arithmetic progression (AP) | 1.1, 2.3, 3, 5.2, 5.4, 5.5, 5.6, 5.8, 6.1, 6.4, 8.1, 8.3 … | 6 | 4 | 1.1 |
-| $`r_k(N)`$ | 1.1, 1.2, 2.1, 2.2, 3, 4, 5.3, 5.4, 5.5, 5.7, 6.2, 6.3 … | 4.1, 4.2, 8 | · | 1.1 |
+| $`r_k(N)`$ | 1.1, 1.2, 2.1, 2.2, 3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 6.2 … | 4.1, 4.2, 8 | · | 1.1 |
 | bounded-difference density $`\beta_k(D)`$ | 2.3, 3, 5.1, 5.2, 6.1, 6.2, 7, 10, 11.1, 12 | 2.4, 4.1, 4.4, 5.1, 6, 8 | 3.1, 4 | 1.1 |
 | Behrend construction | 1.2, 5.2, 5.5, 7, 8.1, 11.1, 11.6 | 5.2 | · | · |
 | Kelley–Meka bound | 5.2, 5.3, 7, 8.3, 11.7 | 8 | · | · |

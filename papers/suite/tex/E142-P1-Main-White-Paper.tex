@@ -131,7 +131,7 @@ This paper consolidates what a group of AI research seats and one human
 maintainer produced in the public repository
 \texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas}
 through the working source revision
-\texttt{2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90} identified in Appendix
+\texttt{b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828} identified in Appendix
 A. It separates three kinds of output: (i) results that, as far as a
 logged literature search can tell, are new; (ii) results that are new
 only as a computation or formalization of known mathematics; and (iii)
@@ -177,9 +177,13 @@ upper bound advanced from \(7/16\) to \(13/31\), then \(18/43\) and now
 \(55f_{4,22}(n)\le23n+318\) (Table 2). The best verified periodic
 witness has density \(11/27\). All 312 SAT proofs passed the formally
 verified checker \texttt{cake\_\allowbreak{}lpr}. Lean with Mathlib
-checks \hyperref[st:5.1]{Lemma~5.1} and both bounds in \hyperref[st:5.3]{Theorem~5.3} for three-term
-progressions (\texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}3}). A
-separate Lean proof gives the sharp finite-window length for every
+checks \hyperref[st:5.1]{Lemma~5.1}, both bounds in \hyperref[st:5.3]{Theorem~5.3} for three-term progressions
+(\texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}3}), the qualitative
+form of \hyperref[st:5.5]{Theorem~5.5}
+(\texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}5}), and the deduction
+of \hyperref[st:5.9]{Corollary~5.9} from \hyperref[st:5.8]{Proposition~5.8}
+(\texttt{GrokStmt.\allowbreak{}cor5\_\allowbreak{}9\_\allowbreak{}of\_\allowbreak{}prop5\_\allowbreak{}8}).
+A separate Lean proof gives the sharp finite-window length for every
 \(k\ge2\) and proves the density comparisons under an explicit
 limiting-density hypothesis (§5). The finite checks behind several
 statements and errata appear in §4, §11 and {[}P2, §4{]}. The PDFs are
@@ -813,7 +817,13 @@ with refereed Kelley--Meka the exponent is \(1/12\)),
 \((\log D)^g\) has \(g=0.93\). Two-parameter fits on 13 points cannot
 separate these shapes; the ladder does not measure the decay exponent
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}BETA\_\allowbreak{}DECAY\_\allowbreak{}GROK.\allowbreak{}md}).
-\emph{Status:} P. \emph{Source:} Grok seat. Probably folklore.
+\emph{Status:} P + K for the qualitative statement:
+\(\log\beta_3(D)/\log D\to0\) is
+\texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}5}
+(\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokThm55.\allowbreak{}lean}),
+which uses \hyperref[st:5.3]{Theorem~5.3} at \(n=D\) and Mathlib's Behrend bound
+\(r_3(N)\ge N\exp(-4\sqrt{\log N})\). The two-sided quantitative bounds
+are not in Lean. \emph{Source:} Grok seat. Probably folklore.
 
 \def\gname{Theorem 5.6}\begin{eplain}[certified ladder]\label{st:5.6}
 
@@ -883,13 +893,16 @@ Some fixed \(j\) with \(3\le j\le64\) has
 The quantitative form is the AM--GM bound for the minimum.
 \end{proof}
 
-\emph{Status:} P, conditional on the cited upper bounds; \(m\ge65\)
-depends on Raghavan's unrefereed preprint and \(m\ge513\) on
-Bloom--Sisask's arXiv note, which has no journal record either; refereed
-work alone (Kelley--Meka, FOCS 2023) gives \(m\ge4097\) (E26). It does
-not name \(j\) and gives a liminf, not a limit, so it is a weak form of
-Erdős's question, not an answer. \emph{Source:} first recorded in the
-atlas by
+\emph{Status:} P, conditional on the cited upper bounds; K for the
+deduction of \hyperref[st:5.9]{Corollary~5.9} from \hyperref[st:5.8]{Proposition~5.8}
+(\texttt{GrokStmt.\allowbreak{}cor5\_\allowbreak{}9\_\allowbreak{}of\_\allowbreak{}prop5\_\allowbreak{}8},
+\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokCor59.\allowbreak{}lean}),
+while \hyperref[st:5.8]{Proposition~5.8} itself is only stated in Lean; \(m\ge65\) depends
+on Raghavan's unrefereed preprint and \(m\ge513\) on Bloom--Sisask's
+arXiv note, which has no journal record either; refereed work alone
+(Kelley--Meka, FOCS 2023) gives \(m\ge4097\) (E26). It does not name
+\(j\) and gives a liminf, not a limit, so it is a weak form of Erdős's
+question, not an answer. \emph{Source:} first recorded in the atlas by
 \texttt{lab/\allowbreak{}RATIO\_\allowbreak{}NOTE.\allowbreak{}md} and
 by an Opus Lean statement
 (\texttt{FV142V.\allowbreak{}weakRatio\_\allowbreak{}4096}, a
@@ -1324,7 +1337,7 @@ At four-term cutoff 22, the constant 318 is optimal at the fixed slope
 progression there and attains \(55\cdot20-23\cdot34=318\). The same set
 attains the constants 82, 178 and 248 in the three preceding
 certificates. The
-\href{https://github.com/0thernes/erdos-142-atlas/blob/2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90/lab/cutoff22-23-55/README.md}{witness
+\href{https://github.com/0thernes/erdos-142-atlas/blob/b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828/lab/cutoff22-23-55/README.md}{witness
 and comparison} give the coordinates and the Lean statement. The exact
 limiting density at this cutoff remains open.
 
@@ -2433,8 +2446,8 @@ edition)}\label{errors-bugs-and-holes-open-at-this-edition}
 \item
   \textbf{B2.} The source audit at this volume's build revision counts
   18 explicit \texttt{sorry} sites in 7 designated open or draft files,
-  including archived copies. It counts 0 such sites across 49 files in
-  its proved tier. That tier contains 504 theorem and lemma
+  including archived copies. It counts 0 such sites across 51 files in
+  its proved tier. That tier contains 509 theorem and lemma
   declarations. A source count and a kernel replay answer different
   questions. \hyperref[st:5.20]{Proposition~5.20} identifies the shared open assumption in
   the patched problem statement. Two of the eight quarantined
@@ -2756,7 +2769,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90}. The source commit
+\texttt{b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Table 5 (Grok certificates).}

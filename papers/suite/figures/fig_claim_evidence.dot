@@ -13,10 +13,9 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.4" -> "lab/atlas_review_20261130/StrictPrefix28.lean";
 "T5.4" -> "C++ certificate verifiers
 (three agreeing programs)" [style=dashed];
-"T5.5" [fillcolor="#fee0b6", label="T5.5 (statement)"];
-"T5.5" -> "grok-dossier/lean-ci/proofs/GrokFV142Variants.lean";
+"T5.5" [fillcolor="#1b9e77", label="T5.5 (proved)"];
 "T5.5" -> "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean";
-"T5.5" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
+"T5.5" -> "grok-dossier/lean-ci/proofs/GrokThm55.lean";
 "T5.6" [fillcolor="#fdb863", label="T5.6 (partial)"];
 "T5.6" -> "grok-dossier/lean-core/GrokFinite.lean";
 "T5.6" -> "lab/atlas_review_20261130/CyclicDensity.lean";
@@ -28,8 +27,9 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "P5.8" [fillcolor="#fee0b6", label="P5.8 (statement)"];
 "P5.8" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
 "P5.8" -> "external unrefereed bound" [style=dashed];
-"C5.9" [fillcolor="#fee0b6", label="C5.9 (statement)"];
-"C5.9" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
+"C5.9" [fillcolor="#1b9e77", label="C5.9 (proved)"];
+"C5.9" -> "grok-dossier/lean-ci/proofs/GrokCor59.lean";
+"C5.9" -> "external unrefereed bound" [style=dashed];
 "T5.10" [fillcolor="#fdb863", label="T5.10 (partial)"];
 "T5.10" -> "neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean";
 "T5.10" -> "exact-rational Python verifiers" [style=dashed];
@@ -96,9 +96,10 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "external unrefereed bound" [shape=cylinder, fillcolor="#f7f7f7"];
 "floating-point solver output
 (no certificate)" [shape=cylinder, fillcolor="#f7f7f7"];
-"grok-dossier/lean-ci/proofs/GrokFV142Variants.lean" [shape=component, fillcolor="#e8f0fe"];
+"grok-dossier/lean-ci/proofs/GrokCor59.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokStatements.lean" [shape=component, fillcolor="#e8f0fe"];
+"grok-dossier/lean-ci/proofs/GrokThm55.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-core/GrokFinite.lean" [shape=component, fillcolor="#e8f0fe"];
 "lab/atlas_review_20261130/CyclicDensity.lean" [shape=component, fillcolor="#e8f0fe"];
 "lab/atlas_review_20261130/FiveTermCutoffs.lean" [shape=component, fillcolor="#e8f0fe"];

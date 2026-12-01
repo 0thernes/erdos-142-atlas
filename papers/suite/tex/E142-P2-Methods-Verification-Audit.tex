@@ -113,7 +113,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.5.0, build commit
-\texttt{2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90}) so that a reader can
+\texttt{b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -382,7 +382,7 @@ certificates, both sets of second-round Sherali--Adams certificates
 \texttt{-\allowbreak{}-\allowbreak{}require-\allowbreak{}below-\allowbreak{}half})
 & CI \texttt{lab}, one step each; Table 3 \\
 5. Lean & Kernel replay, axiom checks and a falsified test case. The
-source audit counts 504 theorem and lemma declarations across 49
+source audit counts 509 theorem and lemma declarations across 51
 proved-tier files, with 0 explicit \texttt{sorry} sites. The 7
 designated open or draft files contain 18 such sites. Since v0.5.0, 70
 further finite facts are checked by \texttt{decide +kernel} in core Lean
@@ -584,15 +584,16 @@ build.
 
 Rows: 38 (one row groups the 29 non-mathematical errata). Before v0.5.0:
 proved 3, partial 6, statement 1, open 18, not formalizable now 8, not
-formalizable 2. After v0.5.0: proved 5, decide 7, partial 11, statement
-4, open 1, not formalizable now 8, not formalizable 2.
+formalizable 2. Now (after v0.5.0 and round 5): proved 7, decide 7,
+partial 11, statement 2, open 1, not formalizable now 8, not
+formalizable 2.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0723}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2440}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1171}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2733}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2733}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0719}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2441}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1172}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2734}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2734}}@{}}
 \caption{Lean coverage of P1's numbered statements and errata
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}coverage/\allowbreak{}COVERAGE.\allowbreak{}md}).}\tabularnewline
 \toprule\noalign{}
@@ -642,10 +643,10 @@ T5.4 & Theorem 5.4, finite certificate inequality
 \texttt{GrokStmt.\allowbreak{}Stmt\_\allowbreak{}Cert (statement); StrictPrefix28.\allowbreak{}cutoff28\_\allowbreak{}interval and FiveTermCutoffs.\allowbreak{}cutoff7\_\allowbreak{}interval (instances,\allowbreak{} conditional on the enumeration)}
 & certificates themselves checked by C++ verifiers, not in Lean \\
 T5.5 & Theorem 5.5, no power law: \(\log(1/\beta_3(D))=o(\log D)\) &
-statement &
-\texttt{GrokStmt.\allowbreak{}Stmt\_\allowbreak{}Thm5\_\allowbreak{}5; ingredients proved: GrokFV142Variants.\allowbreak{}maxCard\_\allowbreak{}three\_\allowbreak{}isLittleO,\allowbreak{} behrend\_\allowbreak{}maxCard\_\allowbreak{}three,\allowbreak{} three\_\allowbreak{}noPowerLaw,\allowbreak{} GrokStmt.\allowbreak{}sandwich\_\allowbreak{}lower}
-& all ingredients, including the Thm 5.3 lower half, are proved; the
-final asymptotic assembly is not \\
+proved &
+\texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}5 (from GrokStmt.\allowbreak{}beta\_\allowbreak{}three\_\allowbreak{}lower,\allowbreak{} GrokStmt.\allowbreak{}beta\_\allowbreak{}three\_\allowbreak{}le\_\allowbreak{}one,\allowbreak{} GrokStmt.\allowbreak{}sandwich\_\allowbreak{}lower,\allowbreak{} behrend\_\allowbreak{}maxCard\_\allowbreak{}three)}
+& qualitative statement \(\log\beta_3(D)/\log D\to0\); the two-sided
+quantitative bounds of P1 are not in Lean \\
 T5.6 & Theorem 5.6, certified ladder of \(\beta_3(D)\) & partial &
 \texttt{GrokFinite.\allowbreak{}beta3\_\allowbreak{}52\_\allowbreak{}lower and beta3\_\allowbreak{}52\_\allowbreak{}bracket (decide); lean/\allowbreak{}FiniteFrontier.\allowbreak{}lean: period28\_\allowbreak{}free\_\allowbreak{}27,\allowbreak{} period52\_\allowbreak{}free\_\allowbreak{}51 (decide,\allowbreak{} witnesses at D = 27 and 51); CyclicDensity.\allowbreak{}word19\_\allowbreak{}free (beta3(19) witness); StrictPrefix28 (D=28)}
 & most rungs are checked by independent C++/Rust verifiers only \\
@@ -658,9 +659,10 @@ bound & statement &
 & depends on an unrefereed analytic bound; proof needs real-analysis
 estimates not yet written \\
 C5.9 & Corollary 5.9, some \(j\le64\) has \(\liminf r_j/r_{j+1}=0\) &
-statement &
-\texttt{GrokStmt.\allowbreak{}Stmt\_\allowbreak{}Cor5\_\allowbreak{}9} &
-follows from Prop 5.8 by telescoping; not yet proved in Lean \\
+proved &
+\texttt{GrokStmt.\allowbreak{}cor5\_\allowbreak{}9\_\allowbreak{}of\_\allowbreak{}prop5\_\allowbreak{}8 (Stmt\_\allowbreak{}Prop5\_\allowbreak{}8 -\allowbreak{}> Stmt\_\allowbreak{}Cor5\_\allowbreak{}9)}
+& proved as the implication from Prop 5.8, which is how P1 states it;
+Prop 5.8 itself is only stated (Raghavan's unrefereed bound) \\
 T5.10 & Theorem 5.10, first-round Sherali--Adams value \(4N/7\) &
 partial &
 \texttt{neon4-\allowbreak{}dossier/\allowbreak{}lean/\allowbreak{}Neon4Erdos142/\allowbreak{}SoSBarrier.\allowbreak{}lean: sa2\_\allowbreak{}full\_\allowbreak{}four\_\allowbreak{}sevenths\_\allowbreak{}barrier (feasible point,\allowbreak{} lower bound)}
@@ -675,7 +677,8 @@ T5.13 & Theorem 5.13, \(U(N)<N/2\) for \(N\ge17\); limit
 \(\le123372457/260000000\) & partial &
 \texttt{GrokFinite.\allowbreak{}sa2\_\allowbreak{}26 (decide; arithmetic of the bound)}
 & dual certificates (exact rationals) checked by Python verifiers; a
-Lean certificate checker is feasible but not written \\
+Lean checker needs an LP-value definition of U(N) (see L5.12), not
+written \\
 P5.14 & Proposition 5.14, order-two Lasserre & not formalizable now & --
 & numerical SDP equality; no rational certificate \\
 P5.15 & Proposition 5.15, the integer-dimension ripple is not real & not
@@ -1042,10 +1045,10 @@ written by
 \bottomrule\noalign{}
 \endlastfoot
 \texttt{MANIFEST.\allowbreak{}sha256} & tracked Git blobs except the two
-outer manifests & 1,580 &
+outer manifests & 1,582 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256} & the
-release tree & 1,580 &
+release tree & 1,582 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256} & generated
 tables and data & 29 &
@@ -1222,7 +1225,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90}. The source commit
+\texttt{b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1258,10 +1261,10 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{2f51cf7d0113942a2a3fcaa7cbbf67e58c520e1022480c7d396cd3c00295da93}
+  \texttt{409684dc34aec3ee0688da690c6a0fefcbfc0ccdd80fda6a96d810616e938934}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{5e0bcca26ee4988d7b91a832efe20a9f5991660c9322b3367386884819401eaf}
+  \texttt{27946e96c038908b94f9550402c2476fee2bf379480f2c41cae0eea72319594b}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{a82a1cb7cc0cab848629b83f5e7c9fa2799b478886a258b9cbb0bd87dea9e14a}

@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** This paper explains how every result in the series was produced and checked: which programs computed it, which independent program or proof assistant re-checked it, what would refute it, and how a reader can reproduce or authenticate the files. It contains no new mathematics.
 
-This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
+This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
 
 **Keywords:** research integrity; verification; certificates; Lean 4; Sherali–Adams; reproducibility; provenance; AI-assisted mathematics; falsifiability.
 
@@ -167,7 +167,7 @@ hidden.
 | 2\. Unit and regression tests | 50 tests in `lab/tests/` (schema whitelists, golden tables, negative paths, digest regeneration, manifest content) | `python -m unittest discover -s lab/tests` (CI `lab`, and on Ubuntu, Windows, macOS in `cross-platform`) |
 | 3\. Lab re-run | the canonical lab regenerates `lab/out/` and the claim graph | CI `lab`: `python lab/analysis.py`, `python -B lab/dedupe.py` |
 | 4\. Certificate verifiers | prior certificates, cutoff-28 enumeration, all-length linear relaxation, half-extension, sparse-difference certificates, both sets of second-round Sherali–Adams certificates (zero-float, `--require-below-half`) | CI `lab`, one step each; Table 3 |
-| 5\. Lean | Kernel replay, axiom checks and a falsified test case. The source audit counts 504 theorem and lemma declarations across 49 proved-tier files, with 0 explicit `sorry` sites. The 7 designated open or draft files contain 18 such sites. Since v0.5.0, 70 further finite facts are checked by `decide +kernel` in core Lean with a tamper test (`grok-dossier/lean-core`). | CI `lean 4.35.0 kernel audit`, `scripts/lean_sorry_fence_audit.py`, optional `grok-lean-mathlib.yml` |
+| 5\. Lean | Kernel replay, axiom checks and a falsified test case. The source audit counts 509 theorem and lemma declarations across 51 proved-tier files, with 0 explicit `sorry` sites. The 7 designated open or draft files contain 18 such sites. Since v0.5.0, 70 further finite facts are checked by `decide +kernel` in core Lean with a tamper test (`grok-dossier/lean-core`). | CI `lean 4.35.0 kernel audit`, `scripts/lean_sorry_fence_audit.py`, optional `grok-lean-mathlib.yml` |
 | 6\. Integrity evals | every registered arXiv/DOI identifier resolves with a title; no uncited novelty wording | `evals/citation_integrity.py`; `scripts/novelty_gate.py`, `scripts/novelty_check.py`; CI `novelty-gate` |
 | 7\. Independent cross-check | the MCode seat’s independent probe | CI `lab` step “Independent cross-check (MCode seat)” |
 | 8\. Build Standard audit | 90 items of the maintainer’s Build Standard v1.2.0 | `bash scripts/audit-repo.sh` or `pwsh scripts/Audit-Repo.ps1`; CI step (report only) |
@@ -262,8 +262,9 @@ build.
 
 Rows: 38 (one row groups the 29 non-mathematical errata). Before v0.5.0:
 proved 3, partial 6, statement 1, open 18, not formalizable now 8, not
-formalizable 2. After v0.5.0: proved 5, decide 7, partial 11, statement
-4, open 1, not formalizable now 8, not formalizable 2.
+formalizable 2. Now (after v0.5.0 and round 5): proved 7, decide 7,
+partial 11, statement 2, open 1, not formalizable now 8, not
+formalizable 2.
 
 | id | statement | Lean status | where | note |
 |----|----|----|----|----|
@@ -271,15 +272,15 @@ formalizable 2. After v0.5.0: proved 5, decide 7, partial 11, statement
 | L5.2 | Lemma 5.2, strict-prefix reduction | partial | `lab/atlas_review_20261130/StrictPrefix28.lean: strictBound_to_all (D = 28 instance); lab/atlas_review_20261130/FiveTermCutoffs.lean (k = 5, D = 7)` | general $`k,D`$ not stated in Lean |
 | T5.3 | Theorem 5.3, the sandwich bounds for $`\beta_3(D)`$ in terms of $`r_3`$ | proved | `GrokStmt.thm5_3 (both halves: GrokStmt.sandwich_lower, GrokStmt.sandwich_upper)` | lower half by the periodic block construction; axioms propext, Classical.choice, Quot.sound |
 | T5.4 | Theorem 5.4, finite certificate inequality $`q\,f_{k,D}(n)\le pn+M`$ | partial | `GrokStmt.Stmt_Cert (statement); StrictPrefix28.cutoff28_interval and FiveTermCutoffs.cutoff7_interval (instances, conditional on the enumeration)` | certificates themselves checked by C++ verifiers, not in Lean |
-| T5.5 | Theorem 5.5, no power law: $`\log(1/\beta_3(D))=o(\log D)`$ | statement | `GrokStmt.Stmt_Thm5_5; ingredients proved: GrokFV142Variants.maxCard_three_isLittleO, behrend_maxCard_three, three_noPowerLaw, GrokStmt.sandwich_lower` | all ingredients, including the Thm 5.3 lower half, are proved; the final asymptotic assembly is not |
+| T5.5 | Theorem 5.5, no power law: $`\log(1/\beta_3(D))=o(\log D)`$ | proved | `GrokStmt.thm5_5 (from GrokStmt.beta_three_lower, GrokStmt.beta_three_le_one, GrokStmt.sandwich_lower, behrend_maxCard_three)` | qualitative statement $`\log\beta_3(D)/\log D\to0`$; the two-sided quantitative bounds of P1 are not in Lean |
 | T5.6 | Theorem 5.6, certified ladder of $`\beta_3(D)`$ | partial | `GrokFinite.beta3_52_lower and beta3_52_bracket (decide); lean/FiniteFrontier.lean: period28_free_27, period52_free_51 (decide, witnesses at D = 27 and 51); CyclicDensity.word19_free (beta3(19) witness); StrictPrefix28 (D=28)` | most rungs are checked by independent C++/Rust verifiers only |
 | P5.7 | Proposition 5.7, the D=12 Roth escape | partial | `GrokFinite.roth_escape_margin (decide; arithmetic margin)` | beta3(12) itself rests on the certificate verifier |
 | P5.8 | Proposition 5.8, $`r_3/r_m\to0`$ for $`m\ge65`$ under Raghavan’s bound | statement | `GrokStmt.Stmt_Prop5_8 (hypothesis FV142V.RaghavanBound)` | depends on an unrefereed analytic bound; proof needs real-analysis estimates not yet written |
-| C5.9 | Corollary 5.9, some $`j\le64`$ has $`\liminf r_j/r_{j+1}=0`$ | statement | `GrokStmt.Stmt_Cor5_9` | follows from Prop 5.8 by telescoping; not yet proved in Lean |
+| C5.9 | Corollary 5.9, some $`j\le64`$ has $`\liminf r_j/r_{j+1}=0`$ | proved | `GrokStmt.cor5_9_of_prop5_8 (Stmt_Prop5_8 -> Stmt_Cor5_9)` | proved as the implication from Prop 5.8, which is how P1 states it; Prop 5.8 itself is only stated (Raghavan’s unrefereed bound) |
 | T5.10 | Theorem 5.10, first-round Sherali–Adams value $`4N/7`$ | partial | `neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean: sa2_full_four_sevenths_barrier (feasible point, lower bound)` | the matching dual (upper) certificate is checked in exact rationals by Python, not Lean |
 | T5.11 | Theorem 5.11, first PSD separation | not formalizable now | – | the separating value comes from a floating-point SDP solve; no exact PSD certificate exists to check |
 | L5.12 | Lemma 5.12, subadditivity of $`U`$ | open | – | formalizable; needs an LP-value definition of $`U(N)`$ in Lean (planned) |
-| T5.13 | Theorem 5.13, $`U(N)<N/2`$ for $`N\ge17`$; limit $`\le123372457/260000000`$ | partial | `GrokFinite.sa2_26 (decide; arithmetic of the bound)` | dual certificates (exact rationals) checked by Python verifiers; a Lean certificate checker is feasible but not written |
+| T5.13 | Theorem 5.13, $`U(N)<N/2`$ for $`N\ge17`$; limit $`\le123372457/260000000`$ | partial | `GrokFinite.sa2_26 (decide; arithmetic of the bound)` | dual certificates (exact rationals) checked by Python verifiers; a Lean checker needs an LP-value definition of U(N) (see L5.12), not written |
 | P5.14 | Proposition 5.14, order-two Lasserre | not formalizable now | – | numerical SDP equality; no rational certificate |
 | P5.15 | Proposition 5.15, the integer-dimension ripple is not real | not formalizable now | – | statement about floating-point solver output |
 | P5.16 | Proposition 5.16, opposite regime $`N\le2k`$ | partial | `grok-dossier/lean-core/GrokFinite.lean: prop516_* (decide, every instance with k ≤ 5); lean/FiniteFrontier.lean: r_4_7, r_5_9 (decide)` | general $`k`$ by paper proof only |
@@ -464,8 +465,8 @@ line endings.
 
 | file | scope | entries | written by |
 |----|----|---:|----|
-| `MANIFEST.sha256` | tracked Git blobs except the two outer manifests | 1,580 | `scripts/make_manifest.py` |
-| `RELEASE_MANIFEST.sha256` | the release tree | 1,580 | `scripts/make_manifest.py` |
+| `MANIFEST.sha256` | tracked Git blobs except the two outer manifests | 1,582 | `scripts/make_manifest.py` |
+| `RELEASE_MANIFEST.sha256` | the release tree | 1,582 | `scripts/make_manifest.py` |
 | `data/MANIFEST.sha256` | generated tables and data | 29 | `scripts/make_standard_docs.py` |
 | `grok-dossier/MANIFEST.sha256` | Grok dossier files | 21 | Grok seat |
 | `grok-dossier/lab/MANIFEST.sha256` | Grok lab files and logs | 30 | Grok seat |
@@ -640,7 +641,7 @@ Zero-One Programming Problems.” *SIAM Journal on Discrete Mathematics*
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90`. The source commit identifies
+`b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828`. The source commit identifies
 the input artifacts for this rendering.
 
 **Registers and generators.**
@@ -663,9 +664,9 @@ the input artifacts for this rendering.
 **Manifests.**
 
 - `MANIFEST.sha256`\
-  `2f51cf7d0113942a2a3fcaa7cbbf67e58c520e1022480c7d396cd3c00295da93`
+  `409684dc34aec3ee0688da690c6a0fefcbfc0ccdd80fda6a96d810616e938934`
 - `RELEASE_MANIFEST.sha256`\
-  `5e0bcca26ee4988d7b91a832efe20a9f5991660c9322b3367386884819401eaf`
+  `27946e96c038908b94f9550402c2476fee2bf379480f2c41cae0eea72319594b`
 - `data/MANIFEST.sha256`\
   `a82a1cb7cc0cab848629b83f5e7c9fa2799b478886a258b9cbb0bd87dea9e14a`
 - `grok-dossier/MANIFEST.sha256`\
