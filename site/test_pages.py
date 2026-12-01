@@ -19,6 +19,24 @@ class PagesTests(unittest.TestCase):
                 self.assertLess(html.index('href="#page-heading"'), html.index('<nav aria-label="Site">'))
                 self.assertIn('<h1 id="page-heading" tabindex="-1">', html)
 
+    def test_plotted_cutoffs_and_group_table_follow_the_certificates(self):
+        from fractions import Fraction
+        import xml.etree.ElementTree as ET
+        import pages_extra
+
+        points = pages_extra._ladder_points()
+        self.assertEqual([d for d, _ in points], list(range(1, 52)))
+        self.assertEqual([points[i - 1][1] for i in (18, 19, 38, 39, 51)],
+                         [Fraction(s) for s in ("6/19", "8/27", "10/39", "3/13", "3/13")])
+        page = ET.fromstring("<main>" + pages_extra.diagrams_inner(lambda path: path) + "</main>")
+        self.assertEqual(len(page.findall(".//circle/title")), len(points))
+        table, = (t for t in page.findall(".//table") if t.find("caption") is not None)
+        self.assertEqual([c.text for c in table.findall("./thead/tr/th")],
+                         ["Group", "Four terms", "Five terms"])
+        self.assertEqual([[c.text.split()[0] for c in row.findall("td")]
+                          for row in table.findall("./tbody/tr")],
+                         [["36/64", "64/64"], ["32/64", "48/64"]])
+
     def test_public_credit_and_evidence(self):
         import build_site
         data = json.loads((build_site.ROOT / "grok-dossier/pages/contributors.json").read_bytes())

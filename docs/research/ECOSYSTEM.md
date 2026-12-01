@@ -49,6 +49,8 @@ The audit matched exactly **1,596 advertised Git references across all 27 reposi
 
 All 56 Eshkol documentation pages, 30 tutorial pages and 41 embedded Run buttons were exercised in the separate public-site review on November 30. Its 117 retrieved assets matched the October 31 deployment, with 79 byte-identical to source master on November 30. The website and the current compiler therefore have distinct version evidence. The www.eshkol.ai and tsotchke.github.io/eshkol roots redirected to eshkol.ai. The browser Moonlab demo is a separate runtime; tsotchke.org publishes technical product pages, tsotchke.net hosts the desktop portal and api.tsotchke.net serves the RNG interface, while tsotchke.ai is a separate public product surface. Authenticated compute services and private repositories are outside this public inventory. [Language](https://eshkol.ai/) · [Language content manifest](https://eshkol.ai/content/pages.json) · [Corporate technology](https://tsotchke.org/technology/) · [Product portal](https://tsotchke.ai/) · [Public API](https://api.tsotchke.net/v1/openapi.json)
 
+On December 1 a repeat HTTP check retrieved all 117 language-site URLs, each with the same SHA-256 as in the November 30 browser review. Of 17 corporate URLs, 15 returned HTTP 200. Fourteen matched their previous bytes and the contact page changed. The sitemap and the email-protection endpoint returned HTTP 404. The receipt records both digests for comparison and includes unsuccessful requests. [Per-URL receipt](tsotchke-web-20261201.csv)
+
 ### Pinned inventory
 
 A repository's presence in this table records coverage and provenance. Experimental results in this appendix identify the particular components that ran.

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Two extra companion pages for the GitHub Pages site: DIAGRAMS and PRINCIPLES.
 
-Both are generated from the live registers, so they cannot go stale: the diagrams
-read the current bounded-difference ladder and the current finding classes, and
-the principles page reads the current disposition ledger.  Standard library only,
-like the rest of the site.
+The diagrams use cutoff certificates, group proofs and the findings register.
 """
 from __future__ import annotations
 
 import csv
 import html
+import json
+import re
+from fractions import Fraction
+from itertools import groupby
 import pathlib
 from collections import Counter
 
@@ -34,26 +35,27 @@ def _esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
-def _ladder_points() -> list[tuple[int, float]]:
-    """(D, beta_3(D)) from the certified ladder, if the table is present."""
-    path = ROOT / "lab" / "out" / "beta3.csv"
-    if not path.is_file():
-        return []
-    out: list[tuple[int, float]] = []
-    with path.open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            try:
-                out.append((int(row["D"]), float(row["beta_float"])))
-            except (KeyError, ValueError):
-                continue
-    return sorted(out)
+def _ladder_points() -> list[tuple[int, Fraction]]:
+    """Join the per-cutoff search results to the certified terminal plateau."""
+    register = _csv(ROOT / "BOUND_ZOO.csv")
+    plateau, = (row for row in register if row["id"] == "ASB14")
+    match = re.fullmatch(r"beta_3\((\d+)\.\.(\d+)\)", plateau["object"])
+    if match is None or plateau["type"] != "exact":
+        raise ValueError("Expected an exact cutoff range for bound ASB14")
+    lo, hi = map(int, match.groups())
+    receipt, = _tsv(ROOT / "lab/astra_prefix_crosscheck/cutoff39.tsv")
+    density = Fraction(receipt["upper_trial"])
+    if (receipt["status"] != "UPPER" or int(receipt["D"]) != lo or hi < lo
+            or Fraction(receipt["period_witness_density"]) != density):
+        raise ValueError("The plateau witness and upper certificate must agree at the first cutoff")
+    ladder = json.loads((ROOT / "grok-dossier/beta_ladder/ladder.json").read_bytes())
+    points = [(row["D"], Fraction(row["beta"])) for row in ladder["rows"]]
+    if ladder["k"] != 3 or [d for d, _ in points] != list(range(1, lo)):
+        raise ValueError("Expected one certified three-term value at each preceding cutoff")
+    return points + [(d, density) for d in range(lo, hi + 1)]
 
 
-def _ladder_svg() -> str:
-    pts = _ladder_points()
-    if len(pts) < 3:
-        return ("<p class=\"meta\">The bounded-difference ladder table is not present in this "
-                "checkout, so the ladder diagram is omitted rather than drawn from memory.</p>")
+def _ladder_svg(pts: list[tuple[int, Fraction]]) -> str:
     w, h = 900, 320
     pad_l, pad_r, pad_t, pad_b = 64, 24, 28, 52
     xs = [p[0] for p in pts]
@@ -76,63 +78,61 @@ def _ladder_svg() -> str:
         parts.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" class="axis"/>' % (pad_l, y, w - pad_r, y))
         parts.append('<text x="%d" y="%.1f" class="tick" text-anchor="end">%.2f</text>' % (pad_l - 8, y + 4, v))
     for d in range(x0, x1 + 1):
-        if d % 2 == 0 or d == x0 or d == x1:
+        if d in (x0, x1) or (d % 5 == 0 and x1 - d > 1):
             x = X(d)
             parts.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" class="axis"/>' % (x, h - pad_b, x, h - pad_b + 5))
             parts.append('<text x="%.1f" y="%d" class="tick" text-anchor="middle">%d</text>' % (x, h - pad_b + 20, d))
-    step = []
-    for d, v in pts:
-        step.append((X(d), Y(v)))
-    path_d = " ".join(("M" if i == 0 else "L") + "%.1f %.1f" % p for i, p in enumerate(step))
+    path_d = "M%.1f %.1f" % (X(pts[0][0]), Y(pts[0][1]))
+    path_d += "".join(" H%.1f V%.1f" % (X(d), Y(v)) for d, v in pts[1:])
     parts.append('<path d="%s" class="series"/>' % path_d)
     for d, v in pts:
-        parts.append('<circle cx="%.1f" cy="%.1f" r="3" class="dot"/>' % (X(d), Y(v)))
+        parts.append('<circle cx="%.1f" cy="%.1f" r="3" class="dot"><title>D = %d, density %s</title></circle>'
+                     % (X(d), Y(v), d, v))
     parts.append('<text x="%d" y="18" class="axlabel">cutoff D (maximum common difference)</text>' % (w // 2))
     parts.append('<text x="14" y="%d" class="axlabel" transform="rotate(-90 14 %d)">density</text>' % (h // 2, h // 2))
     parts.append("</svg>")
     return "".join(parts)
 
 
-def _tower_svg() -> str:
-    """The obstruction tower, with the densities that have actually been measured."""
-    rows = [
-        ("1-step  torus", "A_m = (Z/m)^d", "0.5625", "0.5000", "1.0000"),
-        ("2-step  Heisenberg", "H_m = (Z/m)^2 rtimes (Z/m)", "0.5000", "-", "0.7500"),
-        ("3-step  nilmanifold", "open", "-", "-", "-"),
-    ]
-    out = ['<table class="ladder"><caption>Progression-free density by nilpotency class, '
-           'measured with every variable but the cocycle held fixed (m = 4, 64 points per group)</caption>',
-           "<thead><tr><th>rung</th><th>group</th><th>k = 4</th><th>k = 5</th><th>status</th></tr></thead><tbody>"]
-    for rung, group, k4, k5, status in rows:
-        out.append("<tr><td>%s</td><td><code>%s</code></td><td>%s</td><td>%s</td><td>%s</td></tr>"
-                   % (_esc(rung), _esc(group), _esc(k4), _esc(k5), _esc(status)))
-    out.append("</tbody></table>")
-    return "".join(out)
-
-
-def diagrams_inner() -> str:
+def diagrams_inner(file_url) -> str:
     findings = _tsv(ROOT / "FINDINGS.tsv")
-    classes = Counter((r.get("class") or "").strip() for r in findings)
-    labels = Counter((r.get("label") or "").strip() for r in findings)
-    parts = []
-    parts.append("<h2>Diagrams</h2>")
-    parts.append("<p>Every figure on this page is generated from the live registers at this "
-                 "revision, so it cannot go stale. The static figures of the paper suite stay "
-                 "where they are; these are the ones that move with the evidence.</p>")
-    parts.append("<h3>The bounded-difference ladder</h3>")
-    parts.append(_ladder_svg())
-    parts.append("<p class=\"meta\">Read left to right: the exact optimum of the "
-                 "bounded-difference problem as the cutoff on the common difference grows. "
-                 "The steps are the plateau structure; the drop at D = 19 is where the "
-                 "certified value changes from 6/19 to 8/27.</p>")
-    parts.append("<h3>The obstruction tower</h3>")
-    parts.append("<p>Why k = 4 is expected to be harder than k = 3: the k-term progression is "
-                 "harder to avoid as the group acquires commutator structure. The comparison "
-                 "below holds the group order and the generators fixed and varies only the "
-                 "cocycle, so the difference is attributable to nilpotency and nothing else.</p>")
-    parts.append(_tower_svg())
+    classes = Counter(r["class"] for r in findings)
+    labels = Counter(r["label"] for r in findings)
+    points = _ladder_points()
+    parts = ["<h2>Diagrams</h2>", "<h3>Three-term bounded-difference densities</h3>",
+             "<p>For each integer cutoff <i>D</i>, the height gives the exact limiting density "
+             "of a set avoiding three-term arithmetic progressions of steps 1 through <i>D</i>.</p>",
+             _ladder_svg(points), "<details><summary>Exact values by cutoff</summary>",
+             '<table class="ladder"><thead><tr><th scope="col">Cutoff</th>'
+             '<th scope="col">Density</th></tr></thead><tbody>']
+    for density, group in groupby(points, key=lambda point: point[1]):
+        cutoffs = [d for d, _ in group]
+        label = str(cutoffs[0]) if len(cutoffs) == 1 else f"{cutoffs[0]}–{cutoffs[-1]}"
+        parts.append(f'<tr><th scope="row">{label}</th><td>{density}</td></tr>')
+    parts.append("</tbody></table></details>")
+
+    def link(path, title):
+        return f'<a href="{_esc(file_url(path))}">{_esc(title)}</a>'
+
+    parts.append("<p>" + link("grok-dossier/beta_ladder/ladder.json", "Cutoffs 1–38") + " · "
+                 + link("lab/astra_prefix_crosscheck/cutoff39.md", "Cutoffs 39–51") + "</p>")
+    parts.append("<h3>Progression-free sets in two groups of order 64</h3>")
+    parts.append("<p>Start at a group element and repeatedly multiply on the right by a fixed step. "
+                 "Count a progression only if all its sites are distinct. Both groups use triples of "
+                 "residues modulo four. Their multiplication laws give different progressions.</p>")
+    parts.append('<table class="ladder"><caption>Maximum occupied sites out of 64</caption>'
+                 '<thead><tr><th scope="col">Group</th><th scope="col">Four terms</th>'
+                 '<th scope="col">Five terms</th></tr></thead><tbody>'
+                 '<tr><th scope="row">(ℤ/4ℤ)³</th><td>36/64 (derived)</td>'
+                 '<td>64/64 (proof-checked)</td></tr>'
+                 '<tr><th scope="row">Heisenberg H₄</th><td>32/64 (computer-assisted)</td>'
+                 '<td>48/64 (proof-checked)</td></tr></tbody></table>')
+    parts.append("<p>In the abelian group every step returns to its start within four moves. "
+                 "In the Heisenberg group a step of order eight partitions the group into eight "
+                 "cycles. Each cycle allows at most six occupied sites, and a 48-site set attains the bound. "
+                 + link("lab/astra_heisenberg/README.md", "Four-term proof and computation") + " · "
+                 + link("lab/astra_heisenberg/FiveTerm.lean", "Five-term Lean proof") + ".</p>")
     parts.append("<h3>Findings by class</h3>")
-    parts.append("<p>What the register actually contains, not what it is advertised to contain.</p>")
     parts.append("<ul class=\"tally\">")
     for name, count in classes.most_common():
         parts.append("<li><span class=\"n\">%d</span> %s</li>" % (count, _esc(name)))

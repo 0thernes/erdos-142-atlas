@@ -8,10 +8,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Check the committed open-issues and errata summaries
+        run: python grok-dossier/tools/make_open_issues.py --check
       - name: Regenerate registers
         run: python scripts/gen_tables.py
-      - name: Check the open-issues and errata summaries
-        run: python grok-dossier/tools/make_open_issues.py --check
+      - name: Confirm the issue summaries stay a committed fixed point
+        run: git diff --exit-code -- grok-dossier/OPEN_ISSUES_REGISTER.md docs/ERRATA.md
       - name: Novelty gate (fails on new uncited novelty claims)
         run: python scripts/novelty_gate.py
       - name: Novelty gate, strict (report only)

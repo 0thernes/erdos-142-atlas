@@ -711,7 +711,7 @@ def page_atlas() -> str:
 
 
 def page_diagrams() -> str:
-    body = companion_body("Diagrams", "diagrams.html", period35_figure(ROOT, file_url) + diagrams_inner())
+    body = companion_body("Diagrams", "diagrams.html", period35_figure(ROOT, file_url) + diagrams_inner(file_url))
     return wrap_page("Diagrams \u00b7 Erd\u0151s #142 Atlas", body,
                      "Live diagrams of the Erd\u0151s #142 Atlas registers.",
                      SITE_URL + "diagrams.html")

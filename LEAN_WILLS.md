@@ -200,7 +200,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 573 rows, 383 marked open
+## finding - 575 rows, 383 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -264,6 +264,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | APREFINT | bug | D-flow | fixed | verified | FINDINGS.tsv | Keep the archived reader identity with its original run and replay large parameter controls. |
 | AS13 | bug | Creepy | refuted | proof-checked | FINDINGS.tsv | use {0,2,3,5} |
 | ASTERR27 | bug | Meta | fixed | verified | FINDINGS.tsv | Replay the errata on a temporary copy and verify that a second run produces no edits. |
+| ASTFIG01 | bug | D-flow | fixed | verified | FINDINGS.tsv | Replay the diagram regression when a cutoff certificate changes. |
 | ASTLEDGER | bug | Meta | fixed | verified | FINDINGS.tsv | Regenerate the ledger and compare its finding IDs and open count with the canonical TSV. |
 | ASTPAPER | bug | Meta | fixed | verified | FINDINGS.tsv | Replay the rendered-table regressions when changing the parser. |
 | ASTSATROW | bug | Meta | fixed | verified | FINDINGS.tsv | Replay the malformed and mismatched receipt controls whenever the resume format changes. |
@@ -389,6 +390,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | AS10 | error | Distorted | fixed | derived | FINDINGS.tsv | correct target tables |
 | AS11 | error | Illogical | fixed | proof-checked | FINDINGS.tsv | distinguish quotient test |
 | ASEED1 | error | Distorted | fixed | computer-assisted | FINDINGS.tsv | full-range seed sensitivity remains unmeasured |
+| ASTFIG02 | error | Everything | fixed | verified | FINDINGS.tsv | Check the group operation, distinct-site convention and row and column labels whenever the comparison changes. |
 | B01 | error | Everything | open | verified | FINDINGS.tsv | correct statement |
 | B23 | error | Nonsense | open | verified | FINDINGS.tsv | clarify |
 | B26 | error | Everything | fixed | verified | FINDINGS.tsv | correct |
@@ -1330,9 +1332,9 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 530 |
+| other | 531 |
 | keep | 433 |
-| replay | 83 |
+| replay | 84 |
 | close | 30 |
 | fix | 16 |
 | extend | 15 |
@@ -1360,5 +1362,5 @@ Colliding identifiers: **18**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **1230**.
+Total rows with a stated lean will: **1232**.
 
