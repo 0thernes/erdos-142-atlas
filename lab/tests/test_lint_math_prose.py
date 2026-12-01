@@ -39,6 +39,14 @@ class MathProse(unittest.TestCase):
         self.check(r"The prizes were $10,000, \$1,000 and $2.50. The value is $2 + 3$." "\n"
                    "$x is unclosed", [(2, "odd-dollar")])
 
+    def test_prize_notation_and_unclosed_numeric_expression(self):
+        self.check('**$1000**, "$10,000", $500/$1000 and US$5M.\n'
+                   '$5x is missing its closing delimiter.', [(2, "odd-dollar")])
+
+    def test_git_status_cell_and_question_in_prose(self):
+        self.check("| sample | untracked / ?? |\n| path | ?? |\nWhy ??",
+                   [(3, "double-question")])
+
     def test_path_cannot_swallow_prose_before_a_ratio(self):
         self.check(r"Read C:\tools\one.txt. Erdos estimates k/n.", [(1, "ascii-Erdos")])
 
