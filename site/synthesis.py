@@ -111,6 +111,13 @@ def synthesis_html(root, file_url):
         'comparison at lengths 45 through 210. Using these calculations as statements about the extremal '
         'function requires the recorded values to agree with the true maxima. '
         + link("grok-dossier/lean-ci/proofs/GrokCor54.lean", "Table, comparison theorems and hypotheses")
+        + '.</p><p><strong>Counting progression-free subsets (computer-assisted).</strong> '
+        'At length 58 the top three recorded coefficients of the independence polynomial are 34,226, 187 and 2. '
+        'Log-concavity would require 187² ≥ 34,226 × 2, but 34,969 is smaller than 68,452. '
+        'Lean checks the arithmetic on the supplied counts at lengths 58, 59, 63, 64, 65 and 74. '
+        'The enumerations that produced the counts remain separate evidence. '
+        + link("grok-dossier/lean-ci/proofs/GrokLogConcave.lean", "Six coefficient comparisons")
+        + ' · ' + link("grok-dossier/certs/check_lc_certs.py", "Coefficient and certificate cross-check")
         + '.</p>' + period_example(root, link) +
         '<details open><summary>Contributors and their work</summary><ul>' + "\n".join(items) +
         '</ul><p>' + ' '.join(notes) + ' ' + link(register_path, "Attribution register") + '.</p></details>'

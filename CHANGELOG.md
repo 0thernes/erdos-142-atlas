@@ -9,6 +9,8 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Checked five structural laws for interval maxima, recovered an idempotent historical errata replay, and bound SAT resume records to the input formula, proof and checker identities. [Interval laws](lean/IntervalLaws.lean) · [Errata replay](scripts/apply_errata_2026-12-01.py) · [SAT verification](grok-dossier/lab/verified_sat/README.md)
+
 - Proved the logical prefix-counter encoding for the finite `r_3(212)` experiment and tested the emitted DIMACS on small instances. [Logical proof and replay](grok-dossier/lab/r3_212/README.md)
 - Formalized the nearest-integer rounding loss in the Behrend calculation and corrected the paper's statement of its scope. [Lean proof](grok-dossier/lean-ci/proofs/BehrendRounding.lean)
 - Updated the interactive dossier's contributor evidence, mathematical synthesis, and navigation to the full paper and certificate collection. [Dossier sources](site/README.md)

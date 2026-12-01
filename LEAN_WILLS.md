@@ -196,7 +196,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 566 rows, 383 marked open
+## finding - 569 rows, 383 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -259,8 +259,10 @@ rather than editing the file, so no seat's wording is overwritten.
 | ALADREP | bug | D-flow | fixed | verified | FINDINGS.tsv | Inspect both full Python summaries and the two separate C upper replays. |
 | APREFINT | bug | D-flow | fixed | verified | FINDINGS.tsv | Keep the archived reader identity with its original run and replay large parameter controls. |
 | AS13 | bug | Creepy | refuted | proof-checked | FINDINGS.tsv | use {0,2,3,5} |
+| ASTERR27 | bug | Meta | fixed | verified | FINDINGS.tsv | Replay the errata on a temporary copy and verify that a second run produces no edits. |
 | ASTLEDGER | bug | Meta | fixed | verified | FINDINGS.tsv | Regenerate the ledger and compare its finding IDs and open count with the canonical TSV. |
 | ASTPAPER | bug | Meta | fixed | verified | FINDINGS.tsv | Replay the rendered-table regressions when changing the parser. |
+| ASTSATROW | bug | Meta | fixed | verified | FINDINGS.tsv | Replay the malformed and mismatched receipt controls whenever the resume format changes. |
 | ATEXCLIP | bug | Meta | fixed | verified | FINDINGS.tsv | Check the four-page TeX rendering separately from the 19-page Markdown edition when changing typography. |
 | CDXMODEL | bug | Meta | fixed | computer-assisted | FINDINGS.tsv | A 44-site model or a checked impossibility certificate is still required to settle r_3(212). |
 | GR21 | bug | Meta | open | verified | FINDINGS.tsv | prefix conflicts as K or X-CONF; this seat uses CP for proposals |
@@ -489,6 +491,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | AST422X | gap | D-flow | fixed | computer-assisted | FINDINGS.tsv | Determine the density at cutoff 23. Worldwide priority: unverified. |
 | AST423P | gap | D-flow | fixed | computer-assisted | FINDINGS.tsv | Determine beta_4(27). Worldwide priority: unverified. |
 | ASTDIMACS | gap | Meta | accepted | proof-checked | FINDINGS.tsv | Prove that a general DIMACS serializer emits precisely these clauses. The target-44 decision for 212 is open. |
+| ASTINTERVAL | gap | N-flow | fixed | proof-checked | FINDINGS.tsv | Use the interval laws when transporting a finite estimate between lengths or progression sizes. |
 | ASTPIN | gap | Meta | fixed | verified | FINDINGS.tsv | Verify each edition against its pinned source and run strict-current checks for the live release. |
 | ASTROTH | gap | Meta | fixed | proof-checked | FINDINGS.tsv | The transferred theorem applies to the same finite maximum at each length. |
 | ASTROUND | gap | Meta | accepted | proof-checked | FINDINGS.tsv | Formalize the logarithmic substitution that connects the rounding lemma to the complete asymptotic argument. |
@@ -1319,9 +1322,9 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 527 |
+| other | 528 |
 | keep | 432 |
-| replay | 78 |
+| replay | 80 |
 | close | 30 |
 | fix | 16 |
 | extend | 15 |
@@ -1349,5 +1352,5 @@ Colliding identifiers: **18**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **1219**.
+Total rows with a stated lean will: **1222**.
 

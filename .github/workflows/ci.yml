@@ -64,6 +64,11 @@ jobs:
         run: git diff --exit-code -- FINDINGS.tsv BOUND_ZOO.csv ZONES.csv PORTALS.csv LEAN_WILLS.md
       - name: Run lab
         run: python lab/analysis.py
+      - name: Check the archived SAT receipts and finite CNF projection
+        run: |
+          python -m pip install python-sat==1.9.dev25
+          python -B grok-dossier/lab/verified_sat/lrat_replay.py --check-archive
+          python -B -m unittest discover -s grok-dossier/lab/verified_sat -p test_lrat_replay.py -v
       - name: Reproduce the cutoff doubling table and maximal-set spectra
         run: |
           python -B lab/beta_decay.py
@@ -227,6 +232,7 @@ jobs:
         run: |
           lake build
           lake env leanchecker IntervalMaximum
+          lake env leanchecker IntervalLaws
           lake env leanchecker SatPrefixCounter
           lake env leanchecker SaturationCensusCriterion
           lake env leanchecker ProgressionClauses

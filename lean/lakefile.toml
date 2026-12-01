@@ -19,6 +19,9 @@ name = "ProgressionClauses"
 name = "IntervalMaximum"
 
 [[lean_lib]]
+name = "IntervalLaws"
+
+[[lean_lib]]
 name = "SatPrefixCounter"
 
 [[lean_lib]]
