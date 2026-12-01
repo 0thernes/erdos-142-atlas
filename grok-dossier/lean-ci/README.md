@@ -10,11 +10,10 @@ The historical-findings module verifies the three-term Roth-number equality at e
 
 Box run on 2026-11-30 (`results_box_2026-11-30.txt`): all 8 target files compile, and `TamperMustFail.lean` fails as required.
 
-**Quarantined sorries** (8, none discharged; owners' files untouched):
+The current Mathlib manifest includes seven admitted declarations in the variants draft.
 
 | file | declaration | content |
 |---|---|---|
-| FV142BridgeA.lean:174 | `exists_free_not_summable` | A3 block gluing, elementary but unwritten. `summable_dyadic_of_erdos3At` and `variants_lower_of_erdos3` inherit `sorryAx` from it |
 | FV142Variants.lean:81 | `window_three_refereed` | Behrend / Kelley–Meka window |
 | FV142Variants.lean:92 | `window_three_of_raghavan` | Raghavan window (conditional) |
 | FV142Variants.lean:97 | `limsup_rankin` | Rankin–O'Bryant |
@@ -23,10 +22,17 @@ Box run on 2026-11-30 (`results_box_2026-11-30.txt`): all 8 target files compile
 | FV142Variants.lean:187 | `three_noPolylog` | Kelley–Meka, not in Mathlib |
 | FV142Variants.lean:192 | `three_noStretchedExp_outside` | Kelley–Meka / Behrend |
 
-**Grok proofs (round 4, 30 Nov 2026 PT)** in `proofs/` (Grok-owned, compiled in the same job right after
-the files they import): `GrokFV142A3.lean` proves the FV142BridgeA (A3) sorry and re-assembles bridge (a)
-with no `sorryAx`; `GrokFV142Variants.lean` proves `FV142V.three_noPowerLaw`. Owners' files are unchanged,
-so the table above still lists 8 quarantined sorries; 2 of them now have a kernel-checked replacement
-waiting for the owner (`proofs/HANDOFF.md`). Box run: `results_box_2026-11-30_r4.txt`.
+The Grok seat supplied a proof that divergent dyadic densities yield an AP-free set of divergent reciprocal sum.
+The active Opus bridge incorporates that proof at `FV142A.exists_free_not_summable`. The Linux receipt
+checker requires zero admitted declarations and zero `sorryAx` dependencies in the bridge's axiom
+queries. Its conclusion about the extremal function assumes the reciprocal-sum statement of Erdős #3.
+The Grok seat also proved `FV142V.NoPowerLaw 3` in a separate module. The variants draft retains its
+original admission. [Grok proof and original handoff](proofs/HANDOFF.md)
+
+The 1 December Mathlib audit elaborated a copy of the integrated bridge as
+`FV142BridgeAPatched.lean` with Lean 4.33.1 and Mathlib `0df444a`. Its nine axiom
+queries each report `propext`, `Classical.choice` and `Quot.sound`. The declarations,
+tactics and indentation in that copy and its BridgeB prerequisite match the active
+source after comments are removed. [Recorded axiom queries](bridge_a3_scout_axioms.txt)
 
 **Replay:** `cd grok-dossier/lean-ci && lake exe cache get && ./run_all.sh ../.. | tee results.txt && ./expect.sh < results.txt`
