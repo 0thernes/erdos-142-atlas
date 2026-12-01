@@ -11,10 +11,12 @@ adds a kernel checker for the line-certificate *arithmetic*: the envelope
 values E(44)=16, E(45)=17, E(211)=59, the claimed r_3 table (copied from
 the committed OEIS A003002 file opus-dossier/data/b003002.txt) satisfies
 every tabulated line on 0 ≤ n ≤ 211 and the strict window 45 ≤ n ≤ 210,
-and a pointwise card bound implies LineCert. Agreement of that table with
-maxCard 3, the bound r_3(211) ≤ 43, and the infinite tail of each line,
-remain hypotheses (the first two are the computer-assisted inputs already
-checked in lab/tests/test_certificate_gap.py). No `sorry`.
+and a pointwise card bound implies LineCert. Agreement of the claimed table
+with maxCard 3 is now a kernel theorem for every 0 ≤ n ≤ 15 (a free witness
+and a `decide` sweep of every (r₃(n)+1)-subset of [n]). The bound
+r_3(211) ≤ 43 and the infinite tail of each line remain hypotheses
+(computer-assisted inputs already checked in lab/tests/test_certificate_gap.py).
+No `sorry`.
 -/
 import Mathlib
 import FV142BridgeB
@@ -321,7 +323,7 @@ theorem prefixOK_spec {p q M bound : ℕ} (h : prefixOK p q M bound = true) :
 
 section PrefixCheck
 set_option maxRecDepth 100000
-set_option maxHeartbeats 8000000
+set_option maxHeartbeats 20000000
 
 /-- Kernel evaluation of the 13 times 212 arithmetic comparisons for each tabulated line. -/
 theorem prefixOK_211 {p q M : ℕ} (hrow : (p, q, M) ∈ ladderFinset) :
@@ -403,7 +405,202 @@ theorem r3_211_le_43_of_claim (h : maxCard 3 211 = r3ClaimAt 211) :
     maxCard 3 211 ≤ 43 := by
   rw [h, r3Claim_211]
 
+
+/-- A 3-term arithmetic progression inside a finite set, written with a bounded
+existential so the predicate is decidable (all quantifiers range over `S`). -/
+def Has3APFin (S : Finset ℕ) : Prop :=
+  ∃ a ∈ S, ∃ b ∈ S, a < b ∧ ∃ c ∈ S, a + c = 2 * b
+
+instance {S : Finset ℕ} : Decidable (Has3APFin S) := by
+  dsimp [Has3APFin]
+  infer_instance
+
+lemma has3APFin_of_ap {S : Finset ℕ} {t : Set ℕ}
+    (ht : t ⊆ (S : Set ℕ)) (hAP : IsAPOfLength t 3) : Has3APFin S := by
+  rcases hAP with ⟨a, d, hcard, hset⟩
+  have mem : ∀ n : ℕ, n < 3 → a + n • d ∈ t := by
+    intro n hn
+    have : a + n • d ∈ {a + m • d | (m : ℕ) (_ : m < (3 : ℕ∞))} :=
+      ⟨n, by exact_mod_cast hn, rfl⟩
+    simpa [hset] using this
+  have hdpos : 0 < d := by
+    refine Nat.pos_of_ne_zero ?_
+    intro hd0
+    have : t = {a} := by
+      ext x
+      constructor
+      · intro hx
+        have hx' : x ∈ {a + n • d | (n : ℕ) (_ : n < (3 : ℕ∞))} := by
+          simpa [hset] using hx
+        rcases hx' with ⟨n, _, rfl⟩
+        simp [hd0]
+      · intro hx
+        simp only [Set.mem_singleton_iff] at hx
+        subst hx
+        simpa [hd0] using mem 0 (by decide)
+    have h1 : ENat.card t = 1 := by simp [this]
+    exact (by decide : ¬ (1 : ℕ∞) = 3) (h1.symm.trans hcard)
+  have ha : a ∈ (S : Set ℕ) := ht (by simpa using mem 0 (by decide))
+  have hb : a + d ∈ (S : Set ℕ) := ht (by simpa [one_nsmul] using mem 1 (by decide))
+  have hc : a + 2 * d ∈ (S : Set ℕ) := ht (by simpa [two_nsmul] using mem 2 (by decide))
+  refine ⟨a, by exact_mod_cast ha, a + d, by exact_mod_cast hb, Nat.lt_add_of_pos_right hdpos,
+    a + 2 * d, by exact_mod_cast hc, ?_⟩
+  ring
+
+lemma not_free_of_has3APFin {S : Finset ℕ} (h : Has3APFin S) :
+    ¬ IsAPOfLengthFree (S : Set ℕ) 3 := by
+  intro hf
+  rcases h with ⟨a, ha, b, hb, hab, c, hc, heq⟩
+  let d := b - a
+  have hd : a + d = b := Nat.add_sub_of_le (le_of_lt hab)
+  have hc' : a + 2 * d = c := by
+    dsimp [d]
+    omega
+  let t : Set ℕ := {a, b, c}
+  have ht : t ⊆ (S : Set ℕ) := by
+    intro x hx
+    simp only [t, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl | rfl <;> simp [ha, hb, hc]
+  have hdistinct : a ≠ b ∧ b ≠ c ∧ a ≠ c := by
+    have hab' : a ≠ b := ne_of_lt hab
+    have hbc : b ≠ c := by
+      intro hbc
+      -- c = 2b - a and b = c ⇒ a = b
+      have : a + c = 2 * b := heq
+      omega
+    have hac : a ≠ c := by
+      intro hac
+      have : a + c = 2 * b := heq
+      omega
+    exact ⟨hab', hbc, hac⟩
+  have hcard : ENat.card t = 3 := by
+    simp [t, hdistinct.1, hdistinct.2.1, hdistinct.2.2]
+  have hset : t = {a + n • d | (n : ℕ) (_ : n < (3 : ℕ∞))} := by
+    ext x
+    constructor
+    · intro hx
+      simp only [t, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact ⟨0, by simp, by simp⟩
+      · refine ⟨1, by simp, ?_⟩
+        simp [d, hd]
+      · refine ⟨2, by decide, ?_⟩
+        simp [two_nsmul, hc']
+    · intro hx
+      rcases hx with ⟨n, hn, rfl⟩
+      have hn' : n < 3 := by exact_mod_cast hn
+      interval_cases n <;> simp [t, hd, two_nsmul, hc']
+  have hAP : IsAPOfLength t 3 := ⟨a, d, hcard, hset⟩
+  have : (3 : ℕ∞) ≤ 1 := hf t ht hAP
+  exact (not_le.mpr (by decide : (1 : ℕ∞) < 3)) this
+
+lemma free_of_not_has3APFin {S : Finset ℕ} (h : ¬ Has3APFin S) :
+    IsAPOfLengthFree (S : Set ℕ) 3 := by
+  intro t ht hAP
+  exact (h (has3APFin_of_ap ht hAP)).elim
+
+lemma free_subset {S T : Finset ℕ} (hTS : T ⊆ S)
+    (hf : IsAPOfLengthFree (S : Set ℕ) 3) : IsAPOfLengthFree (T : Set ℕ) 3 := by
+  intro U hU hAP
+  exact hf U (hU.trans (by intro x hx; exact hTS (by exact_mod_cast hx))) hAP
+
+/-- `maxCard 3 N = t` if a free `t`-set exists and every `(t+1)`-set in `[N]` has a 3-AP. -/
+theorem maxCard3_eq {N t : ℕ} (S : Finset ℕ)
+    (hS : S ⊆ Finset.Icc 1 N) (hfree : ¬ Has3APFin S) (hcard : S.card = t)
+    (hub : ∀ T ∈ (Finset.Icc 1 N).powersetCard (t + 1), Has3APFin T) :
+    maxCard 3 N = t := by
+  apply le_antisymm
+  · apply maxCard_le_of_card_bound
+    intro T hT hf
+    by_contra hlen
+    have hlt : t + 1 ≤ T.card := Nat.succ_le_of_lt (Nat.lt_of_not_ge hlen)
+    obtain ⟨U, hUsub, hUcard⟩ := Finset.exists_subset_card_eq hlt
+    have hUpow : U ∈ (Finset.Icc 1 N).powersetCard (t + 1) := by
+      exact Finset.mem_powersetCard.2 ⟨hUsub.trans hT, hUcard⟩
+    have hAP : Has3APFin U := hub U hUpow
+    have hUfree : IsAPOfLengthFree (U : Set ℕ) 3 := free_subset hUsub hf
+    exact not_free_of_has3APFin hAP hUfree
+  · have := card_le_maxCard (S := S) hS (free_of_not_has3APFin hfree)
+    simpa [hcard] using this
+
+section TableEq
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 100000
+
+theorem maxCard3_eq_0 : maxCard 3 0 = r3ClaimAt 0 :=
+  maxCard3_eq (S := (∅ : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_1 : maxCard 3 1 = r3ClaimAt 1 :=
+  maxCard3_eq (S := ({1} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_2 : maxCard 3 2 = r3ClaimAt 2 :=
+  maxCard3_eq (S := ({1, 2} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_3 : maxCard 3 3 = r3ClaimAt 3 :=
+  maxCard3_eq (S := ({1, 2} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_4 : maxCard 3 4 = r3ClaimAt 4 :=
+  maxCard3_eq (S := ({1, 2, 4} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_5 : maxCard 3 5 = r3ClaimAt 5 :=
+  maxCard3_eq (S := ({1, 2, 4, 5} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_6 : maxCard 3 6 = r3ClaimAt 6 :=
+  maxCard3_eq (S := ({1, 2, 4, 5} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_7 : maxCard 3 7 = r3ClaimAt 7 :=
+  maxCard3_eq (S := ({1, 2, 4, 5} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_8 : maxCard 3 8 = r3ClaimAt 8 :=
+  maxCard3_eq (S := ({1, 2, 4, 5} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_9 : maxCard 3 9 = r3ClaimAt 9 :=
+  maxCard3_eq (S := ({1, 2, 4, 8, 9} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_10 : maxCard 3 10 = r3ClaimAt 10 :=
+  maxCard3_eq (S := ({1, 2, 4, 5, 10} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_11 : maxCard 3 11 = r3ClaimAt 11 :=
+  maxCard3_eq (S := ({1, 2, 4, 5, 10, 11} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_12 : maxCard 3 12 = r3ClaimAt 12 :=
+  maxCard3_eq (S := ({1, 2, 4, 5, 10, 11} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_13 : maxCard 3 13 = r3ClaimAt 13 :=
+  maxCard3_eq (S := ({1, 2, 4, 5, 10, 11, 13} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_14 : maxCard 3 14 = r3ClaimAt 14 :=
+  maxCard3_eq (S := ({1, 2, 4, 5, 10, 11, 13, 14} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem maxCard3_eq_15 : maxCard 3 15 = r3ClaimAt 15 :=
+  maxCard3_eq (S := ({1, 2, 4, 5, 10, 11, 13, 14} : Finset ℕ)) (by decide) (by decide) (by decide) (by decide)
+
+theorem r3Claim_eq_maxCard_le_15 {n : ℕ} (hn : n ≤ 15) :
+    maxCard 3 n = r3ClaimAt n := by
+  interval_cases n <;> first
+    | exact maxCard3_eq_0
+    | exact maxCard3_eq_1
+    | exact maxCard3_eq_2
+    | exact maxCard3_eq_3
+    | exact maxCard3_eq_4
+    | exact maxCard3_eq_5
+    | exact maxCard3_eq_6
+    | exact maxCard3_eq_7
+    | exact maxCard3_eq_8
+    | exact maxCard3_eq_9
+    | exact maxCard3_eq_10
+    | exact maxCard3_eq_11
+    | exact maxCard3_eq_12
+    | exact maxCard3_eq_13
+    | exact maxCard3_eq_14
+    | exact maxCard3_eq_15
+
+end TableEq
+
 end GrokCor54
+
+#print axioms GrokCor54.maxCard3_eq
+#print axioms GrokCor54.r3Claim_eq_maxCard_le_15
 
 
 #print axioms GrokCor54.maxCard_subadditive
