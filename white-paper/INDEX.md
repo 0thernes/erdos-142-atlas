@@ -1,6 +1,6 @@
 # Erdős #142 white-paper pack
 
-Version 0.4.0 · 2026-12-01 · 500 findings and 117 bounds.
+Version 0.4.0 · 2026-12-01 · 502 findings and 118 bounds.
 
 The prose combines the current atlas and 20 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_multilag/README.md)
 
@@ -8,16 +8,16 @@ Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
-| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 193,768 | `edd6f3f01ad274fd` |
+| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 195,856 | `3541d77b3cafd42f` |
 | [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 345,531 | `228e020bda6c326d` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 583,557 | `f8c571f22a951445` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 586,903 | `dd85d2a529d3d744` |
 | [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 261,739 | `1ca06eff4144be27` |
 | [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 2,945,978 | `b0c216a52b6dbb5b` |
 | [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 256,652 | `eb97e1d8b76bd6dd` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 836,413 | `443061e7e209f702` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 578,289 | `47da456872a28464` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 840,926 | `39c45ba6a48609b8` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 581,621 | `851401e945713164` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 547,770 | `e0ec9d81344212dd` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 550,950 | `07abf80c655559ef` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 

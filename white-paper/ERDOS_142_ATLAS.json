@@ -5094,6 +5094,26 @@
       "next": "retain the invalid seed as a negative control; literature priority of the interval bound is unverified",
       "status": "fixed",
       "label": "computer-assisted"
+    },
+    {
+      "id": "MC26",
+      "class": "error",
+      "zone": "Illogical",
+      "finding": "The dossier's quantum-walk variant #23 sets its objective as 'the quantum survival probability at step t = N stays strictly above 1/2'. A phase-flip (Z) defect is unitary, so probability is conserved: the norm is 1.000000 in every run of COMB-042, for every defect set. The criterion is satisfied identically by all of them and cannot discriminate between a transparent medium and an Anderson insulator. The meaningful observables for a phase-flip defect are the spread, the inverse participation ratio, the return probability and the mass retained near the origin.",
+      "evidence": "mega-atlas research/runs/COMB-042_quantum_walk_defects (COMB-042); google-ai-search/INDEX.md block 32 object #23",
+      "next": "restate the objective in terms of spread or IPR, or switch to genuinely absorbing defects",
+      "status": "open",
+      "label": "verified"
+    },
+    {
+      "id": "MC27",
+      "class": "problem",
+      "zone": "Strange",
+      "finding": "Dossier variant #23 is answered and the transcript's hypothesis is REFUTED in the phase-flip model. By exact dense state-vector simulation of the 1D Hadamard walk on [-60,60] with defects on {1..40}, the optimal 3-AP-free defect set - which is exactly the base-3 Cantor set, and coincides with the certified r_3(40) = 15 witness - is the MOST localising pattern tested, not the most transparent: IPR 5.3173 against 7.0561 and 7.1124 for two seeded random 3-AP-free sets and 8.1654 for a contiguous control, with the return probability at 0.444009 against 0.0246 and 0.0226, and the spread held about 4.6 times tighter. The mechanism is that a maximum-size progression-free set is by construction spread as evenly as possible, and that maximal multiplicity at every scale is what produces the backscattering. A sparse random progression-free set is transparent precisely because it is sparse. Bonus identity: the base-3 Cantor set of {1..40} IS the certified optimal r_3(40) = 15 set.",
+      "evidence": "mega-atlas research/runs/COMB-042_quantum_walk_defects (COMB-042); BOUND_ZOO MCB15; the r_3(40) = 15 witness from OEIS A003002 / opus solver",
+      "next": "extend to long times for a localisation exponent, and redo the comparison with genuinely absorbing defects",
+      "status": "open",
+      "label": "computer-assisted"
     }
   ],
   "bounds": [
@@ -6076,6 +6096,16 @@
       "shape": "floating-point checks of representation identities in libirrep, separate from the finite group optimization",
       "label": "computer-assisted",
       "source": "mega-atlas research/runs/COMB-041_tsotchke_attacks (COMB-041 NOTES.md)"
+    },
+    {
+      "id": "MCB15",
+      "object": "k=3, quantum-walk defect spectrum (dossier variant #23)",
+      "bound": "at N = 40 and t = 40, exact state-vector Hadamard walk: the optimal r_3(40) defect set gives IPR 5.3173, spread 95.424, P(return to 0) 0.444009, mass within 5 sites 0.7493; a random 3-AP-free set of 9 gives 7.0561 / 437.682 / 0.024620 / 0.1685; of 11 gives 7.1124 / 438.393 / 0.022559 / 0.1609; a contiguous 15-site control gives 8.1654 / 215.536 / 0.015523; the free walk gives 15.0905 / 469.095 / 0.015523",
+      "author_year": "MCode 2026-11-30 (COMB-042)",
+      "type": "exact",
+      "shape": "the maximum-size progression-free defect set is the MOST localising pattern tested, not the most transparent; the spread is held about 4.6x tighter than behind random defects of comparable size",
+      "label": "computer-assisted",
+      "source": "mega-atlas research/runs/COMB-042_quantum_walk_defects/results/comb042.json"
     },
     {
       "id": "B006R",
