@@ -32,9 +32,12 @@ URL_OR_PATH = re.compile(
 )
 ASCII_OPERATOR = re.compile(r"<=|>=|->")
 ASCII_NAME = re.compile(r"\bErdos\b")
-CURRENCY = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?(?=$|[\s.,;:!?)\]])")
+CURRENCY = re.compile(r"\$\d[\d,]*(?:\.\d+)?")
 BASELINE = ROOT / "scripts" / "lint_baseline.json"
 TICKER = re.compile(r"\$[A-Z][A-Z0-9_]{2,}")
+# A doubled question mark is a defect when it is attached to a word.  The git
+# status marker ?? stands alone in its own column and is not a typo.
+DOUBLE_QUESTION = re.compile(r"(?<=\w)\?\?|\?\?(?=\w)")
 QUOTED = re.compile(r"(?<!\w)'[^'\n]*'(?!\w)|\u2018[^\u2019\n]*\u2019|\u201c[^\u201d\n]*\u201d")
 CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 TEX_ENV = re.compile(r"\\(begin|end)\{([A-Za-z*]+)\}")
@@ -158,7 +161,7 @@ def lint(text, tex=False):
         line = CURRENCY.sub(" ", line)
         checks = (
             ("replacement-char", "\ufffd" in line),
-            ("double-question", "??" in line),
+            ("double-question", DOUBLE_QUESTION.search(line)),
             ("ascii-Erdos", ASCII_NAME.search(line)),
             ("ascii-operator", ASCII_OPERATOR.search(line)),
             ("odd-dollar", line.count("$") % 2),
