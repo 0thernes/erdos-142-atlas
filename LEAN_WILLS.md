@@ -138,6 +138,20 @@ generator refuses to emit a register in that state.
 | RVB02 | upper |  | computer-assisted | computer-assisted | 20-site exact dual and restriction |
 | B024 | window |  | derived | derived | defect exponent |
 
+## certificate - 9 rows, 9 still open
+
+| id | class | zone | status | label | lean will |
+|---|---|---|---|---|---|
+| B4_22 |  |  | computer-assisted | computer-assisted | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| B4_22_2355 |  |  | computer-assisted | computer-assisted | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| B4_23_26 |  |  | computer-assisted | computer-assisted | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| CYC_K4_D22 |  |  | verified | verified | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
+| R3_212 |  |  | reported | reported | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
+| SAT312 |  |  | verified | verified | keep as the standing certificate for the 312 finite upper bounds; replay it on every release and extend the separate encoding audit to the remaining families |
+| SA_R2 |  |  | computer-assisted | computer-assisted | keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates |
+| SA_R2_GROK |  |  | computer-assisted | computer-assisted | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| W20_34 |  |  | proof-checked | proof-checked | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
+
 ## finding - 556 rows, 381 still open
 
 | id | class | zone | status | label | lean will |
@@ -703,8 +717,8 @@ generator refuses to emit a register in that state.
 
 | leading verb | rows |
 |---|---:|
-| other | 568 |
-| keep | 22 |
+| other | 570 |
+| keep | 29 |
 | extend | 15 |
 | fix | 11 |
 | cite | 10 |
@@ -723,5 +737,5 @@ generator refuses to emit a register in that state.
 | re-read | 1 |
 | retire | 1 |
 
-Total rows with a stated lean will: **682**.
+Total rows with a stated lean will: **691**.
 
