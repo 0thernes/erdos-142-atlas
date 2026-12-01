@@ -1,4 +1,5 @@
 import CutoffWindow
+import Erdos142Patched
 
 #print axioms Erdos142Patched.r_three_one
 #print axioms Erdos142Patched.r_one

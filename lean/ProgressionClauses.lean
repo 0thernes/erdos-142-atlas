@@ -1,4 +1,4 @@
-import Erdos142Patched
+import Erdos142Core
 
 namespace Erdos142Sat
 
