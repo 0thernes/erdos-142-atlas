@@ -1,12 +1,12 @@
 # Document map
 
-Source: d7a1286476afc34979504baac14299bba0b63aef.
+Source: c8a8d6d2a9b89fd3eb04248c429c1dced02a186d.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
-- `AUDIT_DELTA.md` — Audit delta — 2026-11-30 second pass
-- `AUDIT_DOC_MAP.md` — Document map — every text document in the repo
-- `AUDIT_REVIEW.md` — Audit review — every folder, every file
+- `AUDIT_DELTA.md` — Change in inventory coverage
+- `AUDIT_DOC_MAP.md` — Document map
+- `AUDIT_REVIEW.md` — Repository source audit
 - `CHANGELOG.md` — Changelog
 - `CLAIMS.md` — Falsifiable Claims Ledger - Erdos #142 Atlas
 - `CLAUDE.md` — @AGENTS.md
@@ -46,6 +46,7 @@ Source: d7a1286476afc34979504baac14299bba0b63aef.
 - `docs/NOTATION.md` — Notation and prose style
 - `docs/NOVELTY_CHECKLIST.md` — Pre-Claim Novelty & Priority Checklist (Erdős #142 Atlas)
 - `docs/NOVELTY_GATE.md` — Novelty gate (Grok seat)
+- `docs/SYSTEM_DESIGN.md` — System design of the Erdős #142 atlas (diagrams)
 - `docs/adr/0001-the-d-flow-is-the-computational-laboratory.md` — ADR 0001 - The bounded-difference flow is the computational laboratory
 - `docs/adr/0002-claims-live-in-registers-not-prose.md` — ADR 0002 - Claims live in registers, not in prose
 - `docs/ai.md` — AI components: pinning, evaluation and budget
