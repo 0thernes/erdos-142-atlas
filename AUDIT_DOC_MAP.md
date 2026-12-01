@@ -1,6 +1,6 @@
 # Document map
 
-Source: 422b0e6fbbe56670ef330b0fcc13d85079e802ad.
+Source: 19b251ba955560c2474137db12ee5db503b33e38.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -60,9 +60,14 @@ Source: 422b0e6fbbe56670ef330b0fcc13d85079e802ad.
 - `docs/operations.md` — Operations for the Erdős #142 atlas
 - `docs/privacy.md` — Privacy
 - `docs/research/ATLAS_ABSTRACT.md` — For fixed $k\ge 3$, let $r_k(N)$ be the maximum cardinality of a subset of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic progression. Erdős asked for an explicit f
+- `docs/research/AUDIT_20261201_laneA.md` — Audit lane A, 1 December 2026: papers and white papers
+- `docs/research/AUDIT_20261201_laneC.md` — Lane C audit, 1 December 2026: the Pages site and the research dossier
+- `docs/research/AUDIT_20261201_laneE.md` — Lane E audit: registers and syntheses, 1 December 2026
+- `docs/research/DELTA_20261201.md` — Delta update, 30 November to 1 December 2026
 - `docs/research/ECOSYSTEM.md` — What the Tsotchke software contributes to Erdős problem 142
 - `docs/research/EDITION_CHECKS.md` — Verifying the academic edition
 - `docs/research/FIELD_AUDIT.md` — Five field-level diagnostics in the source audit
+- `docs/research/FOLLOWUP-2026-12-01.md` — Follow-up audit: cyclic scope, block transfer and certificate totals
 - `docs/research/HISTORICAL_REPLAY.md` — Later dispositions for historical findings
 - `docs/research/INVENTORY_REPLAY.md` — Replaying the source inventory
 - `docs/research/LANGUAGE_CHECKS.md` — Compiler, reader and typesetting checks
@@ -140,12 +145,14 @@ Source: 422b0e6fbbe56670ef330b0fcc13d85079e802ad.
 - `grok-dossier/SOURCES.md` — Grok seat — sources (live sweep)
 - `grok-dossier/TSOTCHKE_MAP.md` — Tsotchke repositories against Erdős #142: map, experiments, results
 - `grok-dossier/WHITE_PAPER.md` — Grok white paper: moved into the paper series
+- `grok-dossier/WHITE_PAPER_ERRATA_2026-12-01.md` — Errata to the archived Grok white papers (audit of 1 December 2026)
 - `grok-dossier/WHITE_PAPER_edition1.md` — Erdős Problem #142: a hostile audit, live frontier and certificate lab (Grok seat)
 - `grok-dossier/WHITE_PAPER_edition2.0.md` — Erdős Problem #142 at the Finite Frontier: Certified Bounded-Difference Densities, Relaxation Thresholds, a Ratio Remark, and a Complete Error Register
 - `grok-dossier/WHITE_PAPER_edition2.1.md` — Erdős Problem #142 at the Finite Frontier: Certified Bounded-Difference Densities, Relaxation Thresholds, a Ratio Remark, and a Complete Error Register
 - `grok-dossier/beta_ladder/K_LADDER.md` — β_k([D]) for k = 4, 5, 6: Grok independent replay (round 7, item 1)
 - `grok-dossier/beta_ladder/README.md` — Grok: an independent replay of the exact β₃([D]) ladder to D = 38, from strict-prefix certificates
 - `grok-dossier/certs/cyclic_k4_d22/README.md` — Cyclic words at cutoff 22 versus 11/27, periods 23–48
+- `grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md` — Independent replay of the four-term cyclic certificates
 - `grok-dossier/google-ai-verify/README.md` — Grok verification scripts (rounds 5–6)
 - `grok-dossier/google-ai-verify/v4_more.txt` — 59 (12.000000000000083, 0, 'Optimization terminated successfully. (HiGHS Status 7: Optimal)') 39.6
 - `grok-dossier/lab/README.md` — Grok seat lab
@@ -237,6 +244,7 @@ Source: 422b0e6fbbe56670ef330b0fcc13d85079e802ad.
 - `lab/atlas_review_20261130/SA_BLOCKS.md` — A 20-site dual certificate and a uniform block bound for the linear round-two relaxation
 - `lab/atlas_review_20261130/k5-cutoff25.md` — The five-term density drops strictly at cutoff 25
 - `lab/atlas_review_20261130/k5-cutoff7.md` — Exact five-term density for difference cutoffs 7 through 24
+- `lab/cloud_replay_20261201/README.md` — Cloud Lean replay, 1 December 2026
 - `lab/comb042_replay/README.md` — An exact 40-step comparison of all 20 extremal defect sets
 - `lab/cutoff22-23-55/README.md` — Four-term progressions with common differences at most 22
 - `lab/cutoff22-23-55/gap-history.md` — How much history does the four-term transition need?
@@ -246,6 +254,7 @@ Source: 422b0e6fbbe56670ef330b0fcc13d85079e802ad.
 - `lab/cutoff22-lower/README.md` — A period-78 extremizer at four-term cutoff 22
 - `lab/cutoff23-26/README.md` — Four-term plateau from cutoff 23 through 26
 - `lab/cutoff27-period35/README.md` — A period-35 lower bound for four-term progressions
+- `lab/cutoff27-period54/README.md` — A three-coset upper bound at period 54
 - `lab/entropy_benchmark.md` — Exact 3-AP-free subset enumeration: regression and benchmark
 - `lab/fixed_index_density/README.md` — A fixed adjacent ratio on a positive upper-density set of lengths
 - `lab/mcode_graph_replay.md` — Replay of the MCode bounded-difference graph
@@ -258,6 +267,8 @@ Source: 422b0e6fbbe56670ef330b0fcc13d85079e802ad.
 - `lab/out/summary.md` — Lab summary — Erdős #142
 - `lab/saturation_endpoints/README.md` — Endpoint coverage for maximal progression-free sets
 - `lab/sparse_formal/one_three_density.md` — Exact finite extremum for the two steps 1 and 3
+- `lab/szekeres365-neighborhood/README.md` — The 65-site question at interval length 365
+- `lab/szekeres365-neighborhood/minisat365.txt` — WARNING: for repeatability, setting FPU to use double precision
 - `lab/tsotchke_fit/saturation.md` — Sizes of inclusion-maximal triple-free sets on intervals through 40
 - `lab/witness211/README.md` — The 43-site witness at length 211
 - `lean/CutoffWindow.md` — Comparing finite intervals with bounded differences
@@ -265,6 +276,7 @@ Source: 422b0e6fbbe56670ef330b0fcc13d85079e802ad.
 - `llms.txt` — Erdős #142 — The Joint Fixed Point
 - `mcode-lab/ERDOS_142_INTEGRATION_CHECKLIST.md` — Integration Checklist - Track B Probe COMB-039 (Erdos #142 Local Density Function)
 - `mcode-lab/HANDOFF.md` — MCode session handoff - Erdos #142 local density (independent track)
+- `mcode-lab/WHITE_PAPER_Erdos142.ERRATA_2026-12-01.md` — Errata to `WHITE_PAPER_Erdos142.md` (MCode seat), audit of 1 December 2026
 - `mcode-lab/WHITE_PAPER_Erdos142.md` — The Local Density Function of Bounded-Difference Progression-Free Sets
 - `mcode-lab/notes/REVIEW_REQUEST_ISSUE.md` — Finding Class
 - `mcode-lab/notes/pollard_codex_excerpt.txt` — Counting progression-free subsets at almost every logarithmic scale
@@ -279,6 +291,7 @@ Source: 422b0e6fbbe56670ef330b0fcc13d85079e802ad.
 - `neon4-dossier/notes/BETA_DECAY_AND_D27_MEMORY_ANALYSIS.md` — Exact Memory-Wall Proof for $\beta_3(27)$ & Transfer-Sandwich Decay Analysis
 - `neon4-dossier/notes/RATIO_SEPARATION_NOTE.md` — On the Weak Adjacent-Ratio Separation $r_3(N)/r_m(N) \to 0$ (Technical Note)
 - `neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md` — Pure Linear Round-2 Sherali–Adams Breaks the $1/2$ Barrier on $H_3(N)$ Without PSD
+- `neon4-dossier/paper/ERRATA_2026-12-01.md` — Errata to the Neon 4 white paper (audit of 1 December 2026)
 - `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md` — Structural Boundaries, Dual-Certified Automaton Flows, Opposite Saturation Laws, and Polytope Blindness Around Erdős Problem #142
 - `neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md` — Tsotchke 27-Repository × Erdős Problem #142 Bridge & Live Breakthroughs (Waves 5–6)
 - `neon4-dossier/tsotchke-bridge/results/beta3_D52_strict_drop.txt` — FLAT_UPPER D=28 8/29 (0.275862) | UPPER_PROVED! | states=45380 visits=45381 max_surplus=136 verified_edges=45380
@@ -307,6 +320,7 @@ Source: 422b0e6fbbe56670ef330b0fcc13d85079e802ad.
 - `papers/local-density/CHANGELOG.md` — Edition history
 - `papers/local-density/ERDOS_142_WHITE_PAPER.md` — The Local Density Function of Bounded-Difference Progression-Free Sets
 - `papers/local-density/ERDOS_142_WHITE_PAPER.txt` — Edition 2.1 · 30 November 2026
+- `papers/local-density/ERRATA_2026-12-01.md` — Errata to the local-density white paper, edition 2.1 (audit of 1 December 2026)
 - `papers/local-density/HARDENING_LOG.md` — Release verification
 - `papers/local-density/INDEX.md` — Erdős #142 white paper · edition 2.1
 - `papers/local-density/_source/ERDOS_142_LOCAL_DENSITY.md` — The Local Density Function of Bounded-Difference Progression-Free Sets
