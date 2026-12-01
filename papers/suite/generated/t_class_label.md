@@ -3,13 +3,13 @@ Table: Findings register rows by class (rows) and label (columns). Source: `FIND
 | class | computer-assisted | conjecture | derived | paper-only | proof-checked | reported | speculation | unverified | verified | total |
 |---|---|---|---|---|---|---|---|---|---|---|
 | blindspot | 11 | · | 15 | · | · | 9 | 3 | · | 11 | 49 |
-| bug | 2 | · | 1 | · | 2 | · | · | · | 25 | 30 |
+| bug | 2 | · | 1 | · | 2 | · | · | · | 26 | 31 |
 | concern | 13 | · | 14 | 1 | · | 13 | 2 | · | 3 | 46 |
 | conflict | 7 | · | 6 | · | 1 | 2 | · | · | 16 | 32 |
 | dilemma | · | · | 6 | · | · | 2 | · | · | 1 | 9 |
 | error | 10 | · | 23 | · | 2 | 3 | · | · | 65 | 103 |
-| gap | 32 | 4 | 39 | · | 21 | 16 | 1 | 1 | 31 | 145 |
+| gap | 33 | 4 | 39 | · | 21 | 16 | 1 | 1 | 31 | 146 |
 | hole | 1 | · | 4 | · | 1 | 3 | · | 1 | 3 | 13 |
 | issue | 18 | · | 20 | · | 2 | 12 | · | · | 50 | 102 |
 | problem | 32 | 1 | 10 | · | · | 1 | · | · | 3 | 47 |
-| total | 126 | 5 | 138 | 1 | 29 | 61 | 6 | 2 | 208 | 576 |
+| total | 127 | 5 | 138 | 1 | 29 | 61 | 6 | 2 | 209 | 578 |

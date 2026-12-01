@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.7.0, build commit `2b2c38b61ecc960316802c9b7f9f3087f9ec1a15`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,789 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.7.0, build commit `19b251ba955560c2474137db12ee5db503b33e38`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,797 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -40,9 +40,9 @@ normalized defect exponent converges remains open \[P1, §2\].
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 576 findings rows, a bound zoo of 137 entries,
+At this release it holds 578 findings rows, a bound zoo of 137 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 489 commits.
+between seats, and 512 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach $`D=51`$ for three terms, $`D=26`$ for four terms and $`D=24`$ for
@@ -211,16 +211,16 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,789 tracked files at build commit
-`2b2c38b61ecc960316802c9b7f9f3087f9ec1a15`. Table 3 counts them by
+The repository has 1,797 tracked files at build commit
+`19b251ba955560c2474137db12ee5db503b33e38`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
-| `lab`                        | 346   |
+| `lab`                        | 348   |
 | `erdos142-opus-computation`  | 278   |
-| `grok-dossier`               | 256   |
+| `grok-dossier`               | 262   |
 | `"research_notes`            | 186   |
 | `papers`                     | 164   |
 | `neon4-dossier`              | 110   |
@@ -399,7 +399,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | errata | 8, 8.2, 8.3, 8.4, 8.5, 9, 11.3, 11.5, 13 | 2.2, 3.2, 4.2, 4.3, 5.4, 7.2 | 3.2 | 2.1, 3, 7 |
 | handoff | 8, 8.3, 8.5, 11.3, 11.5 | 2.1 | · | 2.1, 3, 5 |
 | evidence labels | 2.1, 8.6 | 1.2, 2.1, 2.2, 2.3, 5.2 | 1.2, 1.3 | 7 |
-| register classes | 5.2, 5.5, 7, 8.4, 8.6, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
+| register classes | 5.2, 5.5, 6.1, 7, 8.4, 8.6, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
 | novelty search / gate | 4, 7, 9, 11.4, 12 | 2.5, 3.1, 6, 8, 9, 10 | · | 1.3, 5 |
 | reproducibility | 4, 6, 9, 11.5 | 4.1, 7, 7.1 | · | · |
 | manifest / SHA-256 | 8.3, 9, 11.3 | 3.1, 4.4, 5.4, 7.1, 7.2, 8 | 2 | 5 |
