@@ -23,7 +23,7 @@ $$\max_{n\ge1}\frac{r_3(n)}{n+D}\;\le\;\beta_3(D)\;\le\;\min_{1\le m\le 2D+1}\fr
 
 *Proof.* Lower bound: let $A\subseteq[n]$ be 3-AP-free with $|A|=r_3(n)$ and repeat the block "indicator of $A$, then $D$ zeros" with period $n+D$. Two ones in different blocks are more than $D$ apart, so a forbidden triple with step $d\le D$ lies in one block and hence in $A$, which is impossible. The word has density $r_3(n)/(n+D)$. Upper bound: a window of length $m\le2D+1$ in a legal word contains no 3-AP at all, since any 3-AP inside it has step $\le(m-1)/2\le D$; so it holds at most $r_3(m)$ ones. Tile a long word by such windows and use Lemma 5.1. $\square$
 
-*Status:* P; checked numerically at all 51 cutoffs $D\le51$ (`grok-dossier/beta_decay_grok.py`). At $D=51$ it reads $32/173\le3/13\le27/103$. *Source:* Grok seat (BETA_DECAY_GROK T1) and, independently, Opus (C2 Theorem A). Elementary; we expect it is folklore.
+*Status:* The padding and finite-window bounds are proved in Lean for every $k\ge2$, conditional on the limiting density specification. For $k=3$ the admissibility predicates agree on every word of length at most $2(D+1)$. The first longer interval contains the triple $0,D+1,2(D+1)$. This threshold is sharp for agreement of predicates. Two different families of admissible sets can still have the same maximum size. For the originally tabulated windows, the comparison at $D=51$ gives $32/173\le3/13\le27/103$. Grok and Opus supplied the earlier finite comparisons. The hypotheses and proof are in `lean/CutoffWindow.lean`.
 
 **Theorem 5.4 (finite certificate inequality).** If Lemma 5.2 certifies $p/q$ at cutoff $D$ with maximal score $M_D$, then for all $n\ge1$
 $$r_3(n)\le f_D(n)\le\Big\lfloor\frac{pn+M_D}{q}\Big\rfloor .$$

@@ -931,6 +931,12 @@ add("ACOS29", "error", "Strange",
     "Use the retained cyclic positions to test feasibility. Treat occupancy relaxation maxima as upper bounds and check lower witnesses independently.",
     "refuted", "proof-checked")
 
+add("ACWIN", "gap", "D-flow",
+    "The cutoff-density specification implies both finite window and padding bounds for every progression length k>=2. Agreement of bounded and unrestricted predicates on every word of m sites holds exactly when m<=(k-1)(D+1). Equality of the two maxima can persist beyond that threshold.",
+    "lean/CutoffWindow.lean: density_sandwich and window_threshold; lean/CutoffWindow.md; SCALE_COMPARISON.md; lab/out/lean_axioms.log",
+    "The limit specification is an explicit hypothesis. Its existence and sharp numerical values need additional proofs.",
+    "fixed", "proof-checked")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["IntervalMaximum", "FiniteFrontier", "VerifyFiniteAxioms"]
+defaultTargets = ["IntervalMaximum", "CutoffWindow", "FiniteFrontier", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -11,6 +11,13 @@ name = "Erdos142Patched"
 
 [[lean_lib]]
 name = "IntervalMaximum"
+
+[[lean_lib]]
+name = "CutoffDensity"
+srcDir = "../lab/atlas_review_20261130"
+
+[[lean_lib]]
+name = "CutoffWindow"
 
 [[lean_lib]]
 name = "FiniteFrontier"

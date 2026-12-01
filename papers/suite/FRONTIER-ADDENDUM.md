@@ -82,6 +82,15 @@ All four modulus-five COMB-044 runs timed out with an empty size field. For addi
 
 ## Which statements Lean proves
 
+**Proof-checked.** Fix a progression length $k\ge2$ and a difference cutoff $D\ge0$. Suppose a rational number $\beta$ satisfies the limiting-density specification for these parameters. Lean proves
+
+$$
+\frac{r_k(n)}{n+D}\;\le\;\beta\;\le\;\frac{r_k(m)}{m}
+\qquad(n+D>0,\quad 1\le m\le(k-1)(D+1)).
+$$
+
+For the lower bound, repeat an extremal unrestricted block followed by $D$ empty sites. For the upper bound, an interval of $m$ sites in the displayed range is too short for a $k$-term progression with step $D+1$. One additional site accommodates $0,D+1,\ldots,(k-1)(D+1)$. This proves sharpness for agreement of the two admissibility predicates. At $k=3$, $D=1$, both maxima on five sites equal four even though the predicates differ. Determining the unrestricted asymptotic or an exact cutoff density requires additional evidence. [Lean statements, proof and attribution](../../lean/CutoffWindow.md)
+
 **Two prescribed steps.** Let $f(n)$ be the maximum size of a subset of $[0,n)$
 that contains no arithmetic triple of step 1 or 3. Lean proves the exact value
 at every length. It gives $f(n)=\lceil4n/7\rceil$ for $n\ne5$, and $f(5)=4$.

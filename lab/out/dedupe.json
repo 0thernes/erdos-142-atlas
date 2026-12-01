@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 563,
-    "merged_claims": 563,
+    "input_claims": 564,
+    "merged_claims": 564,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 546,
+      "in": 547,
       "out": 15,
       "unknown": 0,
       "conflict": 2
@@ -496,7 +496,7 @@
     "counts": {
       "object": 239,
       "construction": 53,
-      "asymptotic": 117,
+      "asymptotic": 118,
       "meta": 154
     },
     "reflection_edges": []
@@ -18695,6 +18695,43 @@
       "fingerprint_hash": "33189e9b44f5bcf6df045338f1067f13a4247df44b15ba0130e5ca876bc05edc",
       "merged_from": [],
       "lattice_state": "out",
+      "schema_errors": []
+    },
+    {
+      "id": "ACWIN",
+      "seat": "GLM",
+      "zone": "D-flow",
+      "cls": "gap",
+      "statement": "The cutoff-density specification implies both finite window and padding bounds for every progression length k>=2. Agreement of bounded and unrestricted predicates on every word of m sites holds exactly when m<=(k-1)(D+1). Equality of the two maxima can persist beyond that threshold.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "SCALE_COMPARISON.md",
+        "lab/out/lean_axioms.log",
+        "lean/CutoffWindow.lean: density_sandwich and window_threshold",
+        "lean/CutoffWindow.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:ACWIN",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "asymptotic",
+      "fingerprint_hash": "384489f1c784f0cd579598d7c28dc0a6abfb1015e0e1665ae8447f1d6cd0d3ff",
+      "merged_from": [],
+      "lattice_state": "in",
       "schema_errors": []
     },
     {
