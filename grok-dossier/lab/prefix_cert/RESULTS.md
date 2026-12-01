@@ -19,7 +19,9 @@ Label: computer-assisted, checked by three programs, none formally verified:
 | 2 | `neon_driver 4 22 18 43 27 105000000` = Neon's unmodified `check_upper_flat` | PROVED, same three counts |
 | 3 | `verify_dump` on the closed label set from check 1 | VERIFIED, 83,025,710 histories, 83,356,108 edges, max label 248; dump SHA-256 `0c34b6bc21206da398ebfe6b2d5a6bd86facf71c56ab704244d8376b1093c597` (not committed; regenerate with check 1 plus a file argument) |
 
-**23/55 ≈ 0.418182 is not claimed.** `grok_prefix` closes it (94,724,059 histories, max label 318) and
+**Box replay (Grok, Linux, 30 Nov 2026 22:45 PST).** `neon_driver 4 22 23 55 28 105000000`, built from `neon_driver.cpp` (SHA-256 `e6ecdf48…7babb`) with a 2^28-slot table under an 11.5 GB address-space limit, printed `NEON check_upper_flat k=4 D=22 23/55 -> PROVED states=94724059 max_surplus=318 verified_edges=95095130`. This is a second platform agreeing with the Windows replay above, so 23/55 now has three agreeing programs and is the current upper bound (computer-assisted, not formally verified).
+
+**Round-5 log as first written (the 23/55 check was then open):** 23/55 ≈ 0.418182 was not claimed. `grok_prefix` closes it (94,724,059 histories, max label 318) and
 `verify_dump` verifies the dump (SHA-256 `8c2c7efd7a9aa5d6b2b132352a515c7c6a0ea7cf086cfe6c170014302251e916`),
 but Neon's unmodified checker stops with LIMIT at 93,952,409 states, its fixed table capacity (raising the
 state budget to 1.4·10⁸ gives the same stop). Only two programs agree, both by Grok, so it does not meet the rule.

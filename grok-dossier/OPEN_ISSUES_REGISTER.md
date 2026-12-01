@@ -13,7 +13,7 @@ Three categories: **closed** (fixed, decided with a recorded reason, accepted, r
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 12 | 2 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 32 | 19 | 13 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 527 | 149 | — | 378 | 376 |
+| D. Findings register | FINDINGS.tsv | 529 | 151 | — | 378 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
