@@ -27,11 +27,34 @@ function Table(t)
   return t
 end
 
+-- The Latin Modern text fonts omit common mathematical glyphs. Select the
+-- document's math font for literal signs in prose, table cells and code.
+local symbols = {
+  ['≤']='\\leq', ['≥']='\\geq', ['≠']='\\neq',
+  ['β']='\\beta', ['θ']='\\theta', ['∈']='\\in', ['ℤ']='\\mathbb{Z}'
+}
+
+function Str(s)
+  if not FORMAT:match('latex') then return end
+  local pieces, start = {}, 1
+  for pos, code in utf8.codes(s.text) do
+    local c = utf8.char(code)
+    if symbols[c] then
+      if start < pos then pieces[#pieces+1] = pandoc.Str(s.text:sub(start, pos-1)) end
+      pieces[#pieces+1] = pandoc.Math('InlineMath', symbols[c])
+      start = pos + #c
+    end
+  end
+  if start == 1 then return end
+  if start <= #s.text then pieces[#pieces+1] = pandoc.Str(s.text:sub(start)) end
+  return pieces
+end
+
 local function esc(s)
   local map = {['\\']='\\textbackslash{}', ['{']='\\{', ['}']='\\}', ['$']='\\$', ['&']='\\&', ['#']='\\#', ['^']='\\^{}', ['_']='\\_', ['%']='\\%', ['~']='\\textasciitilde{}'}
   local out = {}
   for ch in s:gmatch(utf8.charpattern) do
-    local e = map[ch] or ch
+    local e = map[ch] or (symbols[ch] and ('\\ensuremath{' .. symbols[ch] .. '}')) or ch
     if ch=='/' or ch=='_' or ch=='-' or ch=='.' or ch==',' or ch=='*' then e = e .. '\\allowbreak{}' end
     out[#out+1]=e
   end
@@ -45,4 +68,4 @@ end
 
 -- Run Table first, so that column widths see the text of code spans
 -- before Code turns them into raw LaTeX.
-return {{Table = Table}, {Code = Code}}
+return {{Table = Table}, {Code = Code, Str = Str}}

@@ -2,7 +2,9 @@
 
 ## The problem
 
-For integers $k\ge3$ and $N\ge1$ let $r_k(N)$ be the maximum size of a set $A\subseteq[N]=\{1,\dots,N\}$ that contains no $k$-term arithmetic progression $a,a+d,\dots,a+(k-1)d$ with $d>0$. Erdős Problem #142 (erdosproblems.com/142, prize \$10000) asks for an asymptotic formula for $r_k(N)$: an explicitly given function $f_k$ with $r_k(N)/f_k(N)\to1$. The registry entry, as read on 30 November 2026, still lists the problem as open even for $k=3$, and its only forum post (by J. Leng, August 2026) asks whether a full asymptotic should even be expected. Naming $r_k$ as its own equivalent is a tautology (§5.7), so any useful answer must specify $f_k$ independently; a natural intermediate target is the correct exponent $\theta$ in $\log(N/r_3(N))=(\log N)^{\theta+o(1)}$, which is currently known only to lie in $[1/6,1/2]$ (§2).
+For integers $k\ge3$ and $N\ge1$ let $r_k(N)$ be the maximum size of a set $A\subseteq[N]=\{1,\dots,N\}$ that contains no $k$-term arithmetic progression $a,a+d,\dots,a+(k-1)d$ with $d>0$. Erdős Problem #142 (erdosproblems.com/142, prize \$10000) asks for an asymptotic formula for $r_k(N)$: an explicitly given function $f_k$ with $r_k(N)/f_k(N)\to1$. The registry entry, as read on 30 November 2026, still lists the problem as open even for $k=3$, and its only forum post (by J. Leng, August 2026) asks whether a full asymptotic should even be expected. Naming $r_k$ as its own equivalent is a tautology (§5.7), so the candidate $f_k$ must be specified independently. Define the defect $G_3(N)=\log(N/r_3(N))$ and the normalized exponent $e_3(N)=\log G_3(N)/\log\log N$ for large $N$. The bounds in §2 imply
+$$\tfrac16\le\liminf_{N\to\infty} e_3(N)\le\limsup_{N\to\infty} e_3(N)\le\tfrac12.$$
+Whether $e_3(N)$ converges is open. A limit $\theta$ would yield $G_3(N)=(\log N)^{\theta+o(1)}$.
 
 ## History, as recorded in the atlas
 
@@ -35,7 +37,7 @@ Two further 2026 items are tracked but **not** relied on: a Zenodo note by Kıra
 
 ## What is not known
 
-No one knows whether $\lim \log(N/r_3(N))/\sqrt{\log N}$ exists, whether the exponent $\theta$ above is $1/2$ (Behrend is sharp), $1/6$ or anything in between, or whether $r_k(N)/r_{k+1}(N)\to0$ for any fixed $k$. The registry's description "far out of reach" is accurate.
+Even a limit $e_3(N)\to1/2$ would leave open the finer question of whether $G_3(N)/\sqrt{\log N}$ approaches a positive constant. It is also open whether $r_k(N)/r_{k+1}(N)\to0$ for any fixed $k\ge3$.
 
 ## Exact finite data in the literature
 

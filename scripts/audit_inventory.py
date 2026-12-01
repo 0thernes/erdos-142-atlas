@@ -1,271 +1,252 @@
 #!/usr/bin/env python3
-"""Full repository audit: every file, every line, every token.
-
-Produces:
-  AUDIT_INVENTORY.csv   one row per file (path, folder, ext, bytes, lines, chars,
-                        sha256, tracked, flags, todo/sorry counts)
-  AUDIT_DOC_MAP.md      every Markdown/text document with its title/first line
-  AUDIT_REVIEW.md       per-folder statistics, duplicate groups, findings summary
-  AUDIT_FINDINGS.tsv    classified audit findings (10-class vocabulary)
-
-Standard library only.
-"""
+"""Inventory the atlas and validate supported source formats at a reproducible revision."""
 from __future__ import annotations
 
+import argparse
+import codecs
 import csv
+import gzip
 import hashlib
+import io
 import json
+import os
+import re
 import subprocess
 import sys
+import tokenize
+import tomllib
+import warnings
+import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".lake", "node_modules"}
-BINARY_EXT = {".png", ".jpg", ".jpeg", ".pdf", ".zip", ".gz", ".exe", ".olean", ".xlsx", ".docx", ".ico", ".woff", ".ttf"}
-TEXT_EXT = {".md", ".txt", ".py", ".lean", ".csv", ".tsv", ".json", ".jsonl", ".yaml", ".yml", ".html", ".xml", ".xsd",
-            ".toml", ".cff", ".gitignore", ".gitattributes", ".editorconfig", ".mdc", ".cfg", ".ini", ".tex", ".typ"}
-
-# canonical vocabularies from the dedupe module
 sys.path.insert(0, str(ROOT))
-try:
-    from lab.dedupe import VALID_CLASSES, VALID_LABELS, VALID_STATUSES
-except Exception:
-    VALID_CLASSES = {"bug", "error", "issue", "problem", "concern", "dilemma", "conflict", "gap", "hole", "blindspot"}
-    VALID_LABELS = {"verified", "proof-checked", "paper-only", "computer-assisted", "conjecture", "speculation", "reported", "derived", "unverified"}
-    VALID_STATUSES = {"open", "fixed", "accepted", "refuted", "unknown"}
+from lab.dedupe import VALID_CLASSES, VALID_LABELS, VALID_STATUSES
+
+BINARY = {".png", ".jpg", ".jpeg", ".pdf", ".zip", ".gz", ".xlsx", ".docx", ".exe", ".olean", ".ico", ".woff", ".ttf"}
+TEXT = {".py", ".c", ".cpp", ".rs", ".sh", ".lean", ".tex", ".lua", ".lisp", ".esk", ".dot",
+        ".md", ".txt", ".json", ".jsonl", ".toml", ".xml", ".xsd", ".csv", ".tsv", ".yml", ".yaml", ".cff", ".html"}
 
 
-def git(*args: str) -> str:
+def git(root, *args, data=None):
+    return subprocess.run(["git", *args], cwd=root, input=data, stdout=subprocess.PIPE, check=True).stdout
+
+
+def git_names(root, *args):
+    return {os.fsdecode(name) for name in git(root, *args).split(b"\0") if name}
+
+
+def committed_files(root, revision):
+    entries = []
+    for item in git(root, "ls-tree", "-rz", revision).split(b"\0"):
+        if not item:
+            continue
+        meta, name = item.split(b"\t", 1)
+        mode, kind, oid = meta.split()
+        if kind != b"blob":
+            raise ValueError(f"Cannot inspect non-blob {os.fsdecode(name)!r}")
+        entries.append((os.fsdecode(name), mode, oid))
+    ids = list(dict.fromkeys(oid for _, _, oid in entries))
+    stream = io.BytesIO(git(root, "cat-file", "--batch", data=b"\n".join(ids) + b"\n"))
+    blobs = {}
+    for expected in ids:
+        oid, kind, size = stream.readline().split()
+        raw = stream.read(int(size))
+        if oid != expected or kind != b"blob" or len(raw) != int(size) or stream.read(1) != b"\n":
+            raise ValueError("Incomplete Git batch record")
+        blobs[oid] = raw
+    for name, mode, oid in entries:
+        yield name, blobs[oid], True, ["symlink"] if mode == b"120000" else []
+
+
+def working_files(root):
+    tracked = git_names(root, "ls-files", "--cached", "-z")
+    visible = tracked | git_names(root, "ls-files", "--others", "--exclude-standard", "-z")
+    changed = git_names(root, "diff", "--name-only", "-z", "HEAD")
+    for name in sorted(visible):
+        path = root / name
+        flags = ["modified"] if name in changed else []
+        if path.is_symlink():
+            yield name, os.fsencode(os.readlink(path)), name in tracked, flags + ["symlink"]
+        elif path.is_file():
+            yield name, path.read_bytes(), name in tracked, flags
+        elif name in tracked:
+            yield name, None, True, flags + ["missing"]
+
+
+def inspect_bytes(name, raw, symlink=False):
+    """Count physical text lines and exercise parsers without running source code."""
+    ext = Path(name).suffix.lower()
+    if raw is None:
+        return "", "missing", "missing tracked file", 0
+    if symlink:
+        return os.fsdecode(raw), "link target", "", 0
+    text, method, error, tokens = "", "binary", "", 0
     try:
-        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=120).stdout
-    except Exception:
-        return ""
+        if ext in {".zip", ".xlsx", ".docx"}:
+            method = "ZIP CRC"
+            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                if (bad := archive.testzip()) is not None:
+                    raise ValueError(f"bad CRC for {bad}")
+        elif ext == ".gz":
+            method = "gzip CRC"
+            with gzip.GzipFile(fileobj=io.BytesIO(raw)) as compressed:
+                while compressed.read(1024 * 1024):
+                    pass
+        elif ext not in BINARY:
+            if raw.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+                encoding = "utf-16"
+            elif ext == ".py":
+                encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
+            elif b"\0" in raw and ext not in TEXT:
+                return "", method, "", 0
+            else:
+                encoding = "utf-8-sig"
+            method = "text"
+            text = raw.decode(encoding)
+            if "\0" in text:
+                raise ValueError("NUL in text")
+            if ext == ".py":
+                method = "Python compile+tokenize"
+                # Compile only. Historical sources may contain deprecated string escapes.
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", SyntaxWarning)
+                    compile(text, name, "exec", dont_inherit=True)
+                tokens = sum(1 for _ in tokenize.generate_tokens(io.StringIO(text).readline))
+            elif ext == ".json":
+                method = "JSON"
+                json.loads(text)
+            elif ext == ".jsonl":
+                method = "JSON lines"
+                for line_n, line in enumerate(text.splitlines(), 1):
+                    if line.strip():
+                        try:
+                            json.loads(line)
+                        except ValueError as exc:
+                            raise ValueError(f"line {line_n}: {exc}") from exc
+            elif ext == ".toml":
+                method = "TOML"
+                tomllib.loads(text)
+            elif ext in {".xml", ".xsd"}:
+                method = "XML"
+                ElementTree.fromstring(raw)
+            elif ext in {".csv", ".tsv"}:
+                method = "CSV" if ext == ".csv" else "TSV"
+                for _ in csv.reader(io.StringIO(text, newline=""), delimiter="," if ext == ".csv" else "\t", strict=True):
+                    pass
+    except (ValueError, SyntaxError, csv.Error, tokenize.TokenError, zipfile.BadZipFile, OSError, EOFError, ElementTree.ParseError) as exc:
+        error = f"{type(exc).__name__}: {exc}".splitlines()[0]
+    return text, method, error, tokens
 
 
-def main() -> None:
-    tracked = set(git("ls-tree", "-r", "HEAD", "--name-only").splitlines())
-    status = git("status", "--porcelain").splitlines()
-    untracked = {line[3:] for line in status if line.startswith("??")}
-    modified = {line[3:] for line in status if line[:2].strip() in {"M", "MM", " D", "D"}}
-
-    rows = []
-    by_hash: dict[str, list[str]] = defaultdict(list)
-    for path in sorted(ROOT.rglob("*")):
-        if not path.is_file():
-            continue
-        rel = path.relative_to(ROOT)
-        if any(part in SKIP_DIRS for part in rel.parts):
-            continue
-        rels = rel.as_posix()
-        size = path.stat().st_size
-        ext = path.suffix.lower() or "(none)"
-        raw = path.read_bytes()
-        digest = hashlib.sha256(raw).hexdigest()
-        is_text = False
-        text = ""
-        if ext in TEXT_EXT and ext not in BINARY_EXT:
-            try:
-                text = raw.decode("utf-8")
-                is_text = True
-            except UnicodeDecodeError:
-                text = raw.decode("utf-8", errors="replace")
-                is_text = True
-        lines = text.count("\n") + (1 if text and not text.endswith("\n") else 0)
-        chars = len(text)
-        low = text.lower()
-        todo = low.count("todo") + low.count("fixme") + low.count("xxx")
-        sorry = sum(1 for line in text.splitlines() if "sorry" in line)
-        flags = []
-        if ext in BINARY_EXT or not is_text:
+def render(root, ref, out):
+    revision = git(root, "rev-parse", "--verify", "--end-of-options", (ref or "HEAD")+"^{commit}").decode().strip()
+    source = revision if ref else f"working tree based on {revision}"
+    files = committed_files(root, revision) if ref else working_files(root)
+    csv.field_size_limit(max(csv.field_size_limit(), 16_000_000))
+    rows, docs, records = [], [], {}
+    for name, raw, tracked, flags in files:
+        text, method, error, tokens = inspect_bytes(name, raw, "symlink" in flags)
+        ext = Path(name).suffix.lower() or "(none)"
+        if method in {"binary", "ZIP CRC", "gzip CRC"}:
             flags.append("binary")
-        if size > 1_000_000:
-            flags.append(">1MB")
-        if "/lab/out/" in "/" + rels or "__pycache__" in rels or rels.endswith(".err") or rels.endswith(".log"):
-            flags.append("generated")
-        if rels not in tracked:
+        if not tracked:
             flags.append("untracked")
-        if rels in modified:
-            flags.append("modified")
-        rows.append({
-            "path": rels,
-            "folder": rels.split("/")[0] if "/" in rels else "(root)",
-            "ext": ext,
-            "bytes": size,
-            "lines": lines,
-            "chars": chars,
-            "sha256": digest,
-            "tracked": "yes" if rels in tracked else "no",
-            "flags": ";".join(flags),
-            "todo": todo,
-            "sorry": sorry,
-        })
-        if size > 1024:
-            by_hash[digest].append(rels)
-
-    with (ROOT / "AUDIT_INVENTORY.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-        w.writeheader()
-        w.writerows(rows)
-
-    # document map
-    doc_lines = ["# Document map — every text document in the repo", "", f"Total files: {len(rows)}", ""]
-    for row in sorted(rows, key=lambda r: r["path"]):
-        if row["ext"] not in {".md", ".txt"}:
-            continue
-        p = ROOT / row["path"]
-        try:
-            head = p.read_text(encoding="utf-8", errors="replace").splitlines()
-        except Exception:
-            continue
-        title = ""
-        for line in head[:12]:
-            s = line.strip()
-            if s.startswith("#"):
-                title = s.lstrip("# ").strip()
-                break
-            if s and not title:
-                title = s[:120]
-        doc_lines.append(f"- `{row['path']}` — {title[:180]}" if title else f"- `{row['path']}`")
-    (ROOT / "AUDIT_DOC_MAP.md").write_text("\n".join(doc_lines) + "\n", encoding="utf-8")
-
-    # folder stats
-    folder_stats: dict[str, dict] = defaultdict(lambda: {"files": 0, "bytes": 0, "lines": 0, "todo": 0, "sorry": 0, "binary": 0, "untracked": 0})
-    for row in rows:
-        f = folder_stats[row["folder"]]
-        f["files"] += 1
-        f["bytes"] += row["bytes"]
-        f["lines"] += row["lines"]
-        f["todo"] += row["todo"]
-        f["sorry"] += row["sorry"]
-        f["binary"] += 1 if "binary" in row["flags"] else 0
-        f["untracked"] += 1 if "untracked" in row["flags"] else 0
-
-    # duplicates
-    dup_groups = [(digest, sorted(paths)) for digest, paths in by_hash.items() if len(paths) > 1]
-    dup_groups.sort(key=lambda g: -(len(g[1]) - 1) * (ROOT / g[1][0]).stat().st_size)
-    wasted = sum((len(paths) - 1) * (ROOT / paths[0]).stat().st_size for _, paths in dup_groups)
-
-    # registry stats
-    registry = {}
-    try:
-        with (ROOT / "FINDINGS.tsv").open(encoding="utf-8", newline="") as f:
-            fr = list(csv.DictReader(f, delimiter="\t"))
-        registry["findings"] = {
-            "rows": len(fr),
-            "classes": dict(Counter(r.get("class", "?") for r in fr)),
-            "labels": dict(Counter(r.get("label", "?") for r in fr)),
-            "status": dict(Counter(r.get("status", "?") for r in fr)),
-            "bad_class": sum(1 for r in fr if r.get("class") not in VALID_CLASSES),
-            "bad_label": sum(1 for r in fr if r.get("label") not in VALID_LABELS),
-            "bad_status": sum(1 for r in fr if r.get("status") not in VALID_STATUSES),
-        }
-    except Exception as e:
-        registry["findings"] = {"error": str(e)}
-    try:
-        with (ROOT / "BOUND_ZOO.csv").open(encoding="utf-8", newline="") as f:
-            br = list(csv.DictReader(f))
-        registry["bounds"] = {"rows": len(br), "bad_label": sum(1 for r in br if r.get("label") not in VALID_LABELS)}
-    except Exception as e:
-        registry["bounds"] = {"error": str(e)}
-
-    # findings (audit-classified)
-    findings = []
-    def add(i, cls, finding, evidence, nxt, status="open", label="computer-assisted"):
-        findings.append((i, cls, finding, evidence, nxt, status, label))
-
-    gen = [r for r in rows if "generated" in r["flags"]]
-    unt = [r for r in rows if "untracked" in r["flags"]]
-    todo_files = sorted([r for r in rows if r["todo"] > 0], key=lambda r: -r["todo"])[:10]
-    sorry_files = sorted([r for r in rows if r["sorry"] > 0], key=lambda r: -r["sorry"])[:10]
-
-    add("AU01", "issue", f"{len(gen)} generated artifacts (lab/out, *.err, *.log) are tracked; they can go stale against the generators",
-        "AUDIT_INVENTORY.csv flags=generated", "add a regeneration check or ignore list")
-    add("AU02", "gap", f"{len(unt)} files untracked in the working tree", "git status --porcelain", "commit or ignore deliberately")
-    add("AU03", "issue", f"{len(dup_groups)} duplicate-content groups; {wasted/1e6:.2f} MB of redundant copies",
-        "AUDIT_REVIEW.md duplicate section", "keep one canonical copy; point the rest")
-    add("AU04", "concern", "several dossiers duplicate the same source PDFs/texts (opus-dossier/sources vs research_notes)",
-        "duplicate groups", "single source cache")
-    if registry.get("findings", {}).get("bad_class", 0) or registry.get("findings", {}).get("bad_label", 0):
-        add("AU05", "error", f"registry vocabulary violations: class={registry['findings'].get('bad_class')} label={registry['findings'].get('bad_label')} status={registry['findings'].get('bad_status')}",
-            "FINDINGS.tsv vs lab.dedupe", "fix rows; rerun registry test")
-    add("AU06", "blindspot", f"{len([r for r in rows if r['ext']=='.md'])} Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place",
-        "AUDIT_DOC_MAP.md", "triage by dossier; keep the map current")
-    add("AU07", "issue", f"largest files are research_notes chapters (up to {max(r['bytes'] for r in rows)/1e6:.2f} MB); navigation cost is high",
-        "AUDIT_INVENTORY.csv", "index research_notes with a chapter map")
-    if sorry_files:
-        add("AU08", "hole", f"{sum(r['sorry'] for r in rows)} 'sorry' occurrences across {len(sorry_files)} files; distinguish intentional conjectures from unfinished proofs",
-            ", ".join(r['path'] for r in sorry_files[:5]), "label each sorry as open-problem vs gap")
-    if todo_files:
-        add("AU09", "gap", f"{sum(r['todo'] for r in rows)} TODO/FIXME/XXX markers across {len([r for r in rows if r['todo']>0])} files",
-            ", ".join(r['path'] for r in todo_files[:5]), "triage; do not delete")
-    add("AU10", "dilemma", "the user's canonical repo and the seats' parallel dossiers both claim 'canonical'; the merge rule is in DEDUPE.md but the live tree has 8 schema violations",
-        "lab/out/dedupe.json", "enforce six-key merge; regenerate live outputs")
-    add("AU11", "concern", "white-paper pack not yet built in the I:/White Papers multi-format standard (md/html/pdf/csv/json/xlsx/xml/xsd/yaml)",
-        "I:/White Papers", "build white-paper/ pack")
-    add("AU12", "issue", "AGENTS.md/README/INDEX counts drift as the registers grow (live counts should be generated, not hand-written)",
-        "AGENTS.md diff; README", "generate counts in README/AGENTS from the tables")
-
-    with (ROOT / "AUDIT_FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f, delimiter="\t")
-        w.writerow(["id", "class", "finding", "evidence", "next", "status", "label"])
-        w.writerows(findings)
-
-    # review
-    lines = []
-    lines.append("# Audit review — every folder, every file\n")
-    lines.append(f"Generated 2026-11-30. Files: **{len(rows)}**, bytes: **{sum(r['bytes'] for r in rows)/1e6:.2f} MB**, "
-                 f"text lines: **{sum(r['lines'] for r in rows):,}**, tracked: **{sum(1 for r in rows if r['tracked']=='yes')}**, "
-                 f"untracked: **{len(unt)}**.\n")
-    lines.append("## Folder statistics\n")
-    lines.append("| Folder | Files | MB | Text lines | TODO | sorry | Binary | Untracked |")
-    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
-    for name, s in sorted(folder_stats.items(), key=lambda kv: -kv[1]["bytes"]):
-        lines.append(f"| `{name}` | {s['files']} | {s['bytes']/1e6:.2f} | {s['lines']:,} | {s['todo']} | {s['sorry']} | {s['binary']} | {s['untracked']} |")
-    lines.append("\n## Registry state\n")
-    lines.append("```json")
-    lines.append(json.dumps(registry, indent=2))
-    lines.append("```")
-    lines.append("\n## Duplicate-content groups (top 20 by wasted bytes)\n")
-    lines.append("| Wasted MB | Copies | Paths |")
-    lines.append("|---:|---:|---|")
-    for digest, paths in dup_groups[:20]:
-        size = (ROOT / paths[0]).stat().st_size
-        wasted_mb = (len(paths) - 1) * size / 1e6
-        lines.append(f"| {wasted_mb:.2f} | {len(paths)} | " + "<br>".join(f"`{p}`" for p in paths[:4]) + ("…" if len(paths) > 4 else "") + " |")
-    lines.append(f"\nTotal redundant bytes: **{wasted/1e6:.2f} MB** in **{len(dup_groups)}** groups.\n")
-    lines.append("## Top 20 largest files\n")
-    lines.append("| MB | Lines | Path |")
-    lines.append("|---:|---:|---|")
-    for r in sorted(rows, key=lambda r: -r["bytes"])[:20]:
-        lines.append(f"| {r['bytes']/1e6:.2f} | {r['lines']:,} | `{r['path']}` |")
-    lines.append("\n## TODO/FIXME hotspots\n")
-    for r in todo_files:
-        lines.append(f"- `{r['path']}` — {r['todo']} markers")
-    lines.append("\n## Sorry hotspots\n")
-    for r in sorry_files:
-        lines.append(f"- `{r['path']}` — {r['sorry']} lines")
-    lines.append("\n## Audit findings\n")
-    lines.append("| ID | Class | Finding | Next |")
-    lines.append("|---|---|---|---|")
-    for fid, cls, finding, evidence, nxt, status, label in findings:
-        lines.append(f"| {fid} | {cls} | {finding} | {nxt} |")
-    lines.append("\n## What this audit proves\n")
-    lines.append("- Every file has a size, line count, SHA-256, tracked flag, and generated flag in `AUDIT_INVENTORY.csv`.")
-    lines.append("- Every Markdown/text document has a title line in `AUDIT_DOC_MAP.md`.")
-    lines.append("- Duplicate-content groups are detected by full SHA-256, not by filename.")
-    lines.append("- Registry vocabularies are checked against `lab/dedupe.py`.")
-    lines.append("- The gaps are kept: untracked files, generated artifacts, TODOs, sorries, duplicates, schema violations.")
-    (ROOT / "AUDIT_REVIEW.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-    print(json.dumps({
-        "files": len(rows), "mb": round(sum(r['bytes'] for r in rows) / 1e6, 2),
-        "text_lines": sum(r['lines'] for r in rows), "tracked": sum(1 for r in rows if r['tracked'] == 'yes'),
-        "untracked": len(unt), "duplicate_groups": len(dup_groups),
-        "redundant_mb": round(wasted / 1e6, 2), "findings": len(findings),
-        "registry": registry,
-    }, indent=2))
+        if name.startswith("lab/out/") or ext in {".log", ".err"}:
+            flags.append("generated")
+        if raw is not None and len(raw) > 1_000_000:
+            flags.append(">1MB")
+        lines = text.splitlines()
+        if ext in {".md", ".txt"}:
+            first = next((s.strip() for s in lines[:12] if s.strip().startswith("#")), "")
+            title = first.lstrip("# ").strip() or next((s.strip() for s in lines[:12] if s.strip()), "")
+            docs.append(f"- `{name}` — {title[:180]}")
+        if name in {"FINDINGS.tsv", "BOUND_ZOO.csv", "lab/out/dedupe.json"}:
+            records[name] = text
+        rows.append(dict(path=name, folder=name.split("/")[0] if "/" in name else "(root)", ext=ext,
+                         bytes=0 if raw is None else len(raw), lines=len(lines), chars=len(text),
+                         sha256="" if raw is None else hashlib.sha256(raw).hexdigest(), tracked="yes" if tracked else "no",
+                         flags=";".join(flags), todo=len(re.findall(r"\b(?:TODO|FIXME|XXX)\b", text, re.I)),
+                         sorry=sum("sorry" in s.lower() for s in lines), check=method, python_tokens=tokens,
+                         replacement_chars=text.count("\ufffd"), diagnostic=error))
+    rows.sort(key=lambda row: row["path"])
+    if not rows:
+        raise ValueError("No paths found")
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "AUDIT_INVENTORY.csv").open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, rows[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    def write(name, lines):
+        (out / name).write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
+    write("AUDIT_DOC_MAP.md", ["# Document map", "", f"Source: {source}.", "", *sorted(docs)])
+    hashes, folders = defaultdict(list), defaultdict(list)
+    for r in rows:
+        if r["bytes"] > 1024:
+            hashes[r["sha256"]].append(r)
+        folders[r["folder"]].append(r)
+    duplicates = sorted((g for g in hashes.values() if len(g)>1), key=lambda g: -(len(g)-1)*g[0]["bytes"])
+    bad = [r for r in rows if r["diagnostic"]]
+    replaced = [r for r in rows if r["replacement_chars"]]
+    missing = [r for r in rows if r["check"] == "missing"]
+    test_counts = Counter(r["check"] for r in rows)
+    findings = list(csv.DictReader(io.StringIO(records["FINDINGS.tsv"]), delimiter="\t"))
+    bounds = list(csv.DictReader(io.StringIO(records["BOUND_ZOO.csv"])))
+    invalid = sum(r["class"] not in VALID_CLASSES or r["label"] not in VALID_LABELS or r["status"] not in VALID_STATUSES for r in findings)
+    invalid += sum(r["label"] not in VALID_LABELS for r in bounds)
+    stat = json.loads(records["lab/out/dedupe.json"])["counts"]["schema_violations"]
+    paths = {r["path"] for r in rows if r["check"] != "missing"}
+    pack = sum(f"white-paper/ERDOS_142_ATLAS.{ext}" in paths for ext in "md html pdf csv json xlsx xml xsd yaml txt".split())
+    totals = {k:sum(r[k] for r in rows) for k in ("bytes","lines","chars","python_tokens","todo","sorry","replacement_chars")}
+    untracked = sum(r["tracked"] == "no" for r in rows)
+    generated = sum("generated" in r["flags"].split(";") and r["tracked"]=="yes" for r in rows)
+    report = ["# Repository source audit", "", f"Source: {source}.", "",
+              f"**{len(rows):,} paths**, {totals['bytes']:,} bytes, {totals['lines']:,} decoded text lines, "
+              f"{totals['python_tokens']:,} Python tokens. {len(bad)} file diagnostics. "
+              f"The registers contain {len(findings)} findings and {len(bounds)} bounds.", "",
+              "Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records the original SHA-256. "
+              "Text-only entries received an encoding and line scan. Python was compiled and tokenized without executing it. "
+              "CSV and TSV checks establish quoting syntax. PNGs and PDFs receive byte hashes here. "
+              "The [publication checks](docs/research/EDITION_CHECKS.md) and [Lean builds](FORMALIZATION.md) exercise those artifacts separately. "
+              "A file passing these checks still needs mathematical review of its claims.", "",
+              "## Coverage by folder", "", "| Folder | Paths | Bytes | Text lines |", "|---|---:|---:|---:|"]
+    for folder, group in sorted(folders.items()):
+        report.append(f"| {folder} | {len(group)} | {sum(r['bytes'] for r in group):,} | {sum(r['lines'] for r in group):,} |")
+    report += ["", "## Coverage by check", "", "| Check | Paths |", "|---|---:|"]
+    report += [f"| {method} | {n} |" for method,n in sorted(test_counts.items())]
+    report += ["", "## Diagnostics", ""]
+    report += [f"- {r['path']} — {r['diagnostic']}" for r in bad] or ["Every selected file passed its recorded check."]
+    report += ["", "## Duplicate bytes", "",
+               f"{len(duplicates)} groups of byte-identical files exceed 1 KiB. The grouped paths below are the ten largest by repeated bytes. Published and historical copies can have distinct provenance.", ""]
+    report += ["- " + " · ".join(r["path"] for r in group) for group in duplicates[:10]]
+    write("AUDIT_REVIEW.md", report)
+    notes = [
+        ("AU01","issue",f"{generated} tracked files match lab/out or the log suffix rules.","Inventory generated flag","Replay the relevant generator.","open"),
+        ("AU02","gap",f"{untracked} visible untracked files in this selection. A commit contains tracked files only.","Git path selection","Use working-tree mode to inventory pending files.","accepted"),
+        ("AU03","issue",f"{len(duplicates)} duplicate-content groups over 1 KiB.","SHA-256 groups","Preserve independent evidence and release copies.","accepted"),
+        ("AU04","concern","Byte-identical copies can have different evidentiary roles.","AUDIT_REVIEW.md duplicate groups","Review provenance before consolidating.","open"),
+        ("AU05","error",f"{invalid} register rows violate the class, status or evidence-label vocabulary.","FINDINGS.tsv and BOUND_ZOO.csv","Replay the registry-schema test.","open" if invalid else "fixed"),
+        ("AU06","blindspot",f"{len(docs)} Markdown and text documents indexed. The census measures source coverage; semantic review is claim-specific.","AUDIT_DOC_MAP.md","Review each research claim against its identified evidence.","open"),
+        ("AU07","issue",f"The largest file is {max(rows,key=lambda r:r['bytes'])['path']}.","Inventory byte counts","Use the document map to navigate the source.","accepted"),
+        ("AU08","hole",f"{totals['sorry']} text lines mention sorry across {sum(r['sorry']>0 for r in rows)} files, including quotations and reports.","Inventory sorry column","Use the Lean axiom audit to identify proof dependencies.","accepted"),
+        ("AU09","gap",f"{totals['todo']} standalone TODO, FIXME or XXX markers across {sum(r['todo']>0 for r in rows)} text files.","Inventory todo column","Classify open items at their sources.","open"),
+        ("AU10","dilemma",f"The saved claim graph reports {stat} schema violations.","lab/out/dedupe.json counts.schema_violations","Regenerate the graph and compare its receipt.","open" if stat else "fixed"),
+        ("AU11","concern",f"{pack} of 10 academic edition formats present.","white-paper/","Run the independent edition verifier to check contents.","fixed" if pack==10 else "open"),
+        ("AU12","issue","Navigational counts and edition claims can drift across revisions.","Git revision and report source field","Check each edition against its declared sources.","open"),
+        ("AU13","error",f"{len(bad)} parser or missing-file diagnostics, including {len(missing)} missing paths. {len(replaced)} files contain the literal Unicode replacement character, including tests that quote it.","Inventory diagnostic and replacement_chars columns","Inspect the individual paths in their original context.","open" if bad else "accepted"),
+    ]
+    with (out / "AUDIT_FINDINGS.tsv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
+        w.writerow(("id","class","finding","evidence","next","status","label"))
+        w.writerows([*row,"computer-assisted"] for row in notes)
+    print(json.dumps(dict(source=source, files=len(rows), checks=dict(test_counts), diagnostics=len(bad), **totals), indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ref", help="Inventory immutable Git blobs at the named revision. Default: Git-visible working files.")
+    parser.add_argument("--out-dir", type=Path, default=ROOT, help="Directory for the four audit reports.")
+    args = parser.parse_args()
+    render(ROOT, args.ref, args.out_dir)

@@ -1,0 +1,17 @@
+# Five field-level diagnostics in the source audit
+
+**Evidence label `verified`.** In a scan of revision `a43cfb2374d6914f8afda1a7801a168b50659b21`, audit row AU13 counted five file diagnostics. Four concerned historical captures and one concerned a tab-separated register. The dispositions below give an identifier for each file. [Source snapshot](https://github.com/0thernes/erdos-142-atlas/tree/a43cfb2374d6914f8afda1a7801a168b50659b21) · [Inventory parser](../../scripts/audit_inventory.py)
+
+| ID | File | Class | Disposition | Evidence |
+|---|---|---|---|---|
+| FIELD01 | [Google AI claim register](../../seats/grok-google-ai-claims.tsv) | bug | fixed | The tab-separated fields now use standard double-quote escaping. All 235 claim records retain their literal field contents. |
+| FIELD02 | [Pollard manuscript text extraction](../../mcode-lab/notes/pollard_codex_excerpt.txt) | issue | accepted | Historical extraction retained byte-for-byte. The [companion transcription](../../mcode-lab/notes/pollard_codex_transcription.md) recovers all six affected mathematical expressions directly from the visible PDF. See GR87. |
+| FIELD03 | [Cutoff 19 stdout](../../lab/out/beta3_D19.json) | gap | accepted | Empty stdout from a failed Python computation. Its [stderr](../../lab/out/beta3_D19.err) ends in `MemoryError`. See GR77 and AAR5. |
+| FIELD04 | [Cutoff 20 stdout](../../lab/out/beta3_D20.json) | gap | accepted | Empty stdout from a separate Python computation. Its [stderr](../../lab/out/beta3_D20.err) also ends in `MemoryError`. See GR77 and AAR5. |
+| FIELD05 | [Cutoff 27 Rust stdout](../../lab/out/beta3_D27_rust.json) | gap | accepted | Empty stdout from the run whose [stderr](../../lab/out/beta3_D27_rust.err) records a failed allocation of 4,294,967,296 bytes. An earlier attempt requested 8,589,934,592 bytes. The [attempt log](../../lab/out/beta3_D27_attempts.md) distinguishes the two. See GA15. |
+
+The three stdout captures each have SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. The empty output supplies no numeric answer. Independent certificates subsequently gave $8/27$ at cutoffs 19 and 20 and $2/7$ at cutoff 27. [Plateau replay](../../lab/neon_plateau_replay/README.md) · [Cutoff 27 proof](../../lab/astra_cyclic27/README.md)
+
+In the baseline TSV, fields in four rows started with a quotation and continued past its closing mark. A strict CSV reader rejected those rows. Four further fields enclosed an entire quoted phrase and lost their literal quotation marks under a standard reader. Serializing the original tab-delimited cells changed the representation of 32 fields across 30 rows. A strict read of the result recovers all 1,888 original cells, including the eight-column header. The baseline TSV's SHA-256 is `8a722abd48dda7015e635287e104d873955a870510485a95881db51a64478057`. The repaired TSV's SHA-256 is `ee24c082bf82a559b2ddc613435b0b2e0066273a1873e9762470ccf5d0a6a4cb`.
+
+The archival extraction contains 12 nonprinting bytes across lines 10, 137, 138, 152, 173, 175, 181, 182 and 185. They occur in mathematical delimiters and the binomial coefficient. The raw extraction's SHA-256 is `1a024239b63d10f28c4060203c3529180b5db1ba7eb561caea294de5ea995cae`. The five-page PDF's SHA-256 is `c456b1affff8b8b682e03998a18ea4f0e33c5d7b1d8738c9badb219ff4051de0`. Pages 1 and 4 are the visual sources for the readable transcription. [Manuscript PDF](../../mcode-lab/notes/pollard_codex.pdf)

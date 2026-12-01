@@ -107,7 +107,7 @@ The `just tables`, `just lab` and `just verify` recipes regenerate the registers
 | `PORTALS.csv` | 88 adjacent domains, distance, type, risk, first experiment. |
 | `CROSS_MODEL.md` | the cross-model register: sibling dossiers dedupe-statused; the state-space identity. |
 | `white-paper/` | the multi-format pack: `.md .html .pdf .txt .csv .json .xml .xsd .yaml .xlsx` + `INDEX.md` + `MANIFEST.sha256`. |
-| `AUDIT_INVENTORY.csv` | every file: bytes, lines, chars, SHA-256, tracked flag, TODO/sorry counts. |
+| [Source inventory](scripts/audit_inventory.py) | Run `python -B scripts/audit_inventory.py --ref HEAD --out-dir .tmp/source-audit` to hash every tracked blob at that revision and parse supported source formats. The root `AUDIT_INVENTORY.csv` is a dated snapshot. [Diagnostics and their dispositions](docs/research/FIELD_AUDIT.md) |
 | `AUDIT_REVIEW.md` | the audit: folder statistics, duplicate groups, largest files, findings. |
 | `AUDIT_DOC_MAP.md` | every Markdown/text document with its title line. |
 | `google-ai-search/` | the Google AI dump mine: `INDEX.md` (59 blocks), `FIDELITY.md` (26 claims audited), `IDEAS.md` (leads, 25 variants, monster hybrid), `DIGEST.md`, `URLS.tsv`, `MARKERS.tsv`. |

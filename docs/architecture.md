@@ -1,57 +1,45 @@
-# Architecture
+# Architecture of the Erdős #142 atlas
 
-## Purpose
+The atlas connects a mathematical statement to its hypotheses, input data, verifier and publication. Two parameters that look similar lead to different problems. The unrestricted interval maximum permits every positive difference. A cutoff calculation permits only a specified family of differences. A periodic witness supplies a lower bound for the latter and needs a separate argument for any upper bound. [Mathematical notation](NOTATION.md) · [Formal statements](../FORMALIZATION.md)
 
-The repo is a research atlas: prior work (evidence) + canonical synthesis (atlas) + lab (recomputation) + seats (multi-model merge). It is not a single paper; it is a set of interlocking registers.
+## From evidence to a published claim
 
-## Data flow
-
+```mermaid
+flowchart TD
+    inputs["Periodic words, graph certificates, finite witnesses"] --> replay["Exact computational checks"]
+    formal["Lean definitions and theorem statements"] --> kernel["Pinned Lean build and axiom reports"]
+    replay --> ledger["Evidence references in the finding and bound registers"]
+    kernel --> ledger
+    source["Seat reports and primary literature"] --> ledger
+    ledger --> graph["Claim graph, conflicts and coverage"]
+    ledger --> edition["Working academic edition"]
+    chapters["Atlas and research chapters"] --> edition
+    edition --> verify["Compare all publication formats with the sources"]
+    pinned["Declared research commit"] --> suite["Five companion papers"]
+    suite --> hashes["Compare printed digests with pinned Git blobs"]
 ```
-OEIS b-files ──┐
-prior certificates ──┤
-finite_range.py ──┼──> lab/analysis.py ──> lab/out/results.json
-opus lab ──┘                              ├──> beta3.csv
-                                          └──> summary.md
-scripts/gen_tables.py ──> BOUND_ZOO.csv, ZONES.csv, PORTALS.csv, FINDINGS.tsv
-ATLAS.md + FINDINGS.tsv + HYPOTHESES.md + PROGRAMS.md ──> the dossier
-seats/*.md ──> claim graph ──> DEDUPE.md fixed point
+
+| Layer | Inputs and outputs | Reproduction |
+|---|---|---|
+| Computational lab | Interval data, state graphs, periodic constructions and certificate files. Each experiment declares which differences and boundary convention it uses. | [Lab entry point](../lab/analysis.py) · [Independent MCode verifier](../mcode-lab/probe/mcode_verify.py) |
+| Formal proofs | A Lean theorem quantifies over the objects in its type. Hypotheses and printed axiom reports identify any external inputs or open dependencies. | [Lean project](../lean/README.md) · [Frontier replay](../scripts/verify_frontier_lean.py) |
+| Claim register and graph | The table generator writes the four root registers. The graph computes support relationships, conflicts and coverage. Distinct constraint families can have the same numerical value. | [Table generator](../scripts/gen_tables.py) · [Graph implementation](../lab/dedupe.py) · [Published claims](../CLAIMS.md) |
+| Working edition | The builder combines the current registers and the chapters listed in its source manifest. The independent verifier checks structured exports, chapter text, equations and ZIP membership. | [Chapter manifest](../scripts/white_paper_sources.json) · [Edition verifier](../scripts/verify_academic_pack.py) |
+| Companion papers | The five volumes declare the Git revision supplying their research inputs. Their printed artifact digests and page counts can be checked together. | [Series guide](../papers/suite/README.md) · [Appendix verifier](../papers/suite/tools/verify_appendices.py) |
+| Whole-tree inventory | A pinned scan reads Git blobs. A working scan includes tracked paths and visible untracked files. Both identify the exact bytes and the type of check each file received. | [Audit results](../AUDIT_REVIEW.md) · [Per-file inventory](../AUDIT_INVENTORY.csv) |
+
+## Running the checks
+
+Run these commands from the root of a full-history checkout with Python 3.12. The paper tools use the packages in the repository's lockfile. The MCode solver has its own numerical dependencies. [Python lockfile](../requirements.lock) · [Solver requirements](../mcode-lab/probe/requirements.txt)
+
+```sh
+python -B scripts/gen_tables.py
+python -B lab/dedupe.py
+python -B scripts/make_standard_docs.py --claims-and-data
+python -B -m unittest discover -s lab/tests
+python -B scripts/verify_academic_pack.py . --require-zip
+python -B papers/suite/tools/verify_appendices.py --pdf
+python -B scripts/audit_inventory.py --ref HEAD --out-dir .tmp/source-audit
 ```
 
-## Folders
-
-- `erdos142-codex-computation/` — the verified finite-range certificates and the 54/202 lattice. Source of the β table and the 56/177 example.
-- `opus-dossier/` — the Opus lab (`lab_results.json`), the Lean vacuity proof, and source captures. Source of E1–E10.
-- `half_extension.*` — the local-maxima experiment.
-- `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `ERDOS_142.md` — the prior derivation and corrections.
-- `ATLAS.md` — the canonical synthesis.
-- `lab/` — the canonical recomputation.
-- `seats/` — the multi-model charters.
-- `docs/` — architecture, methods, glossary.
-
-## Provenance
-
-Every canonical claim points to a source ID (`SOURCES.md`) or a test. The prior work is cited, not overwritten. The model seats are declared in `AGENTS.md` and `seats/`. The AI-generated sources are labelled (OpenAI, Pollard–Codex, Kıral).
-
-## Reproducibility
-
-- `python scripts/gen_tables.py` — tables.
-- `python lab/analysis.py` — lab outputs.
-- `python -m unittest discover -s lab/tests -v` — tests.
-- `cd erdos142-codex-computation && python -B finite_range.py verify` — prior certificates.
-- `cd erdos142-codex-computation && python -B constraint_cores.py verify` — lattice.
-- `python -B verify_halves.py` — local maxima.
-
-## Design decisions
-
-- **Prior work stays in place.** Moving it would break links (`half-extension.png` is referenced by `ERDOS_142.md`).
-- **Canonical files are new.** The atlas does not rewrite the prior reports; it corrects them in `ATLAS.md` and `MYTHS.md`.
-- **Tables are generated.** `FINDINGS.tsv`, `BOUND_ZOO.csv`, `ZONES.csv`, `PORTALS.csv` come from `scripts/gen_tables.py`; hand edits are overwritten.
-- **Tests are output-based.** `lab/tests/test_lab.py` reads `lab/out/results.json`; it fails if the lab is stale.
-- **No external dependencies.** The lab uses the Python standard library; the prior scripts use the standard library; no pip install is required.
-
-## Known architectural limits
-
-- The D-flow table is hard-coded to D≤13 by the subprocess calls; D=14+ needs a faster implementation.
-- The `opus-dossier` lab is not re-run by the canonical lab; its results are cited, not recomputed. A future hardening pass should re-run E1–E10.
-- The claim graph is specified but not yet implemented as `lab/dedupe.py`; the 54/202 case is the demo.
-- The PDF pack is not generated; the Markdown is the canonical form.
+A paper can match its archived bytes while citing an incorrect bound. A finite run can certify one interval length while leaving every larger length open. Review a claim by following its evidence link, comparing the theorem's hypotheses with the paper's wording and replaying the relevant check. [Evidence labels and limits](../LIMITATIONS.md) · [Release and repository checklist](../repo-checklist/README.md)

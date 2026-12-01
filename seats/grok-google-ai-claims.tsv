@@ -2,24 +2,24 @@ id	lines	claim	type	verdict	evidence	atlas_match	label
 GAC001	1	#142 carries an unclaimed $10,000 Erdos prize	fact	V	erdosproblems.com/142; botnet page shows ($10000); FC issue #379 cited as [2] does not mention the prize	FID#1	verified
 GAC002	5-7	definition of r_k(N); goal r_k/f_k->1; Szemeredi r_k=o(N)	fact	V	FC 142.lean (raw, fetched 2026-11-30): erdos_142 (r k N) ~[atTop] answer k	ATLAS s1; FID#1	verified
 GAC003	11	#142 formalized in Lean 4 in google-deepmind/formal-conjectures	citation	V	raw 142.lean fetched; github blob URL returns an error page to curl, raw path works	S02	verified
-GAC004	12,42	Nov 2026 Left to Solve 24-hour #142 event; Bloom on X: generic Lean formalization has the f:=r loophole	fact	V	x.com status 2126710496212435171 exists; text "The formalisation of 142 used on this site is not specific ... This does not count"; snowflake time 2026-11-28 08:11 PT; explainx page: event opened Nov 26 with 24-hour #142 redirect event	FID#22 (marked reported/unverified there)	verified
+GAC004	12,42	Nov 2026 Left to Solve 24-hour #142 event; Bloom on X: generic Lean formalization has the f:=r loophole	fact	V	"x.com status 2126710496212435171 exists; text ""The formalisation of 142 used on this site is not specific ... This does not count""; snowflake time 2026-11-28 08:11 PT; explainx page: event opened Nov 26 with 24-hour #142 redirect event"	FID#22 (marked reported/unverified there)	verified
 GAC005	20,24	gap between constructions and upper bounds; order of magnitude unknown for k>=3	fact	V	botnet page: order of magnitude unresolved; FID#2 notes coarse N^{1-o(1)} is known	FID#2	verified
 GAC006	28	bound table omits Bloom-Sisask 1/9 and Raghavan 1/6 as rows	fact	W	table jumps KM 1/12 -> Behrend 1/2; Raghavan arXiv 2603.27045 Thm 1.4: exp(-Omega(log^{1/6}N loglog^{-1/6}N)); abstract states loglog^{-1} (abstract and theorem differ)	FID#3; B02,B03,B26	verified
 GAC007	30,389,592	k=4 lower bound exponent 1/3 (Rankin)	fact	W	O'Bryant 2011 (EJC 18 P59): Rankin exponent is 1/n, n=ceil(log2 k), so 1/2 for k=4. Root cause: the common mis-citation 1/(k-1) (it appears in Balogh-Liu-Sharifzadeh 2016 intro and on prove2.me, which the file cites)	GR88; GR65; FID#5	verified
 GAC008	34-35	k>=5 LSS N exp(-(loglog N)^{c_k}) (2024)	fact	V	arXiv 2402.17995 abstract	B012; FID#17	verified
 GAC009	37	Behrend 2sqrt2=2.828 improved to ~2.667 by EHPS 2024 (base 2)	fact	V	arXiv 2406.12290 Thm 1.1: C=2 sqrt(log2(24/7)); superseded by 555tery 2.219010 natural	FID#6; GR64	verified
-GAC010	37	citation [1] arXiv 2302.07211 supports the Behrend/EHPS sentence	citation	M	2302.07211 is Bloom-Sisask "The Kelley-Meka bounds..." (Feb 2023), an exposition of KM; it predates EHPS and is not by Kelley-Meka (KM is 2302.05537)	new	verified
-GAC011	38,74,244,3624	"for decades" upper bounds were N/(log N)^{1+c}; KM biggest leap in 70 years	fact	W	N/(log N)^{1+c} dates only from Bloom-Sisask 2020 (arXiv 2007.03528); before that Bloom 2016 N(loglog)^4/log N, Roth N/loglog N	new	verified
+GAC010	37	citation [1] arXiv 2302.07211 supports the Behrend/EHPS sentence	citation	M	"2302.07211 is Bloom-Sisask ""The Kelley-Meka bounds..."" (Feb 2023), an exposition of KM; it predates EHPS and is not by Kelley-Meka (KM is 2302.05537)"	new	verified
+GAC011	38,74,244,3624	"""for decades"" upper bounds were N/(log N)^{1+c}; KM biggest leap in 70 years"	fact	W	N/(log N)^{1+c} dates only from Bloom-Sisask 2020 (arXiv 2007.03528); before that Bloom 2016 N(loglog)^4/log N, Roth N/loglog N	new	verified
 GAC012	38	KM r_3 <= N exp(-c(log N)^{1/12})	fact	V	arXiv 2302.05537; 2302.07211 abstract	B001; FID#3,#11	verified
-GAC013	43	Lean encodes #142 as an existential "exists f : N -> N -> R"	fact	W	FC 142.lean uses def erdos_142.answer := sorry and a theorem about it, not an existential; valyu newsletter cited does not state an existential exploit (it lists 142 among statements with a parameter defect)	S02; FID#8	verified
+GAC013	43	"Lean encodes #142 as an existential ""exists f : N -> N -> R"""	fact	W	FC 142.lean uses def erdos_142.answer := sorry and a theorem about it, not an existential; valyu newsletter cited does not state an existential exploit (it lists 142 among statements with a parameter defect)	S02; FID#8	verified
 GAC014	44	trivial witness f := r satisfies the formal statement	fact	V	Opus142Vacuity.lean; Bloom tweet	S02; GR51; FID#8	proof-checked
-GAC015	45	required answer is a closed-form explicit analytic expression	interpretation	U	erdosproblems text says "asymptotic formula" with no class; formula class undefined	GR51; S05	unverified
+GAC015	45	required answer is a closed-form explicit analytic expression	interpretation	U	"erdosproblems text says ""asymptotic formula"" with no class; formula class undefined"	GR51; S05	unverified
 GAC016	50	exponent gap 1/6 vs 1/2	fact	V	Raghavan Thm 1.4 (1/6, up to loglog) vs Behrend 1/2	B26; FID#4	reported
 GAC017	50	Quanta, sciencenews, prove2.me cited for structure vs randomness	citation	V	all three pages fetched (HTTP 200) and discuss KM/Behrend; general support only	new	verified
 GAC018	67-69	Behrend construction steps (digits < M/2, sphere, no carries)	fact	V	standard; O'Bryant 2011 intro	B010	verified
 GAC019	70,83,201-206,2557-2560,3631	EHPS improved Behrend with Gaussian-weighted digits / thickened shells (annuli) / carry control	fact	W	EHPS arXiv 2406.12290 s2: randomized embedding into a torus; 2-D building block T in [0,1)^2 of measure 7/24 with f(x)+f(z) >= 2f(y)+|x-z|^2 under x+z=2y mod 1; slice of T^{n/2}; mod-1 wrap-around is used, not avoided. No Gaussian tilt or annulus. (Annuli/thin shells are Elkin/Green-Wolf)	IDEAS A5 and FID lead 3 carry it as a lead: CONTAMINATION	verified
 GAC020	76	3-AP count equals <A*A, 1_{2.A}>	fact	V	standard identity (counts ordered pairs incl. trivial)	new	verified
-GAC021	78,258,3625	"Kushal Raghavan"	fact	W	arXiv 2603.27045 author is Rushil Raghavan (2026-03-27)	GR88	verified
+GAC021	78,258,3625	"""Kushal Raghavan"""	fact	W	arXiv 2603.27045 author is Rushil Raghavan (2026-03-27)	GR88	verified
 GAC022	84,136,1156,1230,1286,2479	r_3(100)=30	fact	W	OEIS A003002 b-file: r_3(100)=27	FID#12; GR88	verified
 GAC023	84,321,2118,2310,2384,2578,2664	exact values known only to N~100-123 (SAT/NP wall); 1.4^N branching	fact	W	OEIS A003002 b-file has r_3 to N=211 (atlas S07); Opus solver exact to 152; the 1.4^123=10^18 and 1.4^77=1.8e11 arithmetic is right but the premise is false	FID#13	verified
 GAC024	111-123	toy Behrend set {8,12,28,36,52,56} is 3-AP-free	computation	V	v1.py: no 3-AP	new	computer-assisted
@@ -27,10 +27,10 @@ GAC025	131-133	r_3(5)=4, r_3(9)=5, r_3(14)=8	fact	V	b-file	FID#14	verified
 GAC026	134	example set {1,2,4,5,10,11,13,14,20} is 3-AP-free	computation	W	contains 2,11,20 (d=9); v1.py	new	computer-assisted
 GAC027	138,398,2404,2686,3049,3212	small N dominated by base-3 Cantor sets; data look like N^0.631 up to 10^20	fact	W	r_3(100)=27 vs Cantor 24; r_3(123)=32=Cantor(123) but r_3(211)=43 vs Cantor 32; optimal sets do not nest; the 4.7e22 crossover compares bounds, not r_3	Opus FO14/FO15	verified
 GAC028	142	Erdos #3 prize $5,000	fact	V	erdosproblems.com/3 fetched	new	verified
-GAC029	146-147	Erdos-Turan/#3 is equivalent to a bound on r_3	fact	W	erdosproblems #3: a bound like N/((log N)(loglog N)^2) "would be sufficient": sufficient, not equivalent	new	verified
-GAC030	149	"finally proving" a result already proved earlier	logic	W	self-contradictory sentence	new	derived
+GAC029	146-147	Erdos-Turan/#3 is equivalent to a bound on r_3	fact	W	"erdosproblems #3: a bound like N/((log N)(loglog N)^2) ""would be sufficient"": sufficient, not equivalent"	new	verified
+GAC030	149	"""finally proving"" a result already proved earlier"	logic	W	self-contradictory sentence	new	derived
 GAC031	179	U^2 controls 3-APs	fact	V	standard	B005	verified
-GAC032	184-188	quadratic example is a "second difference"	fact	W	identity holds but it is a third difference	new	derived
+GAC032	184-188	"quadratic example is a ""second difference"""	fact	W	identity holds but it is a third difference	new	derived
 GAC033	191	Gowers norms; Green-Tao-Ziegler inverse theorem	fact	V	standard	ATLAS s5	verified
 GAC034	197-199,223,326,390,448,778,1083,1129-1130,3212	Behrend 2sqrt2 / EHPS 2.667 (base-2 constants) used inside N exp(-c sqrt(ln N))	normalization	W	natural-log values 2.3548 and 2.220; mixed normalization moves the Cantor crossover from 10^17.7 (Behrend) / 10^15.7 (EHPS) to the file's 4.7e22 (=2.667 used as a natural-log constant: v3.py gives 10^22.68)	GR88; GR64; B21	computer-assisted
 GAC035	200	EHPS dated June 2024	fact	V	arXiv 2406.12290 v1 2024-06-18	B0xx	verified
@@ -40,7 +40,7 @@ GAC038	256	Croot-Sisask 2010 almost periodicity	fact	V	GAFA 2010	FID#10	verified
 GAC039	256,844	Bohr dimension O(log^4(1/alpha))	fact	U	KM/BS use polylog rank; the exponent 4 is not located in the sources	FID#10	unverified
 GAC040	270	r_k is not an LE function	fact	V	difference argument; r_k integer step function	GR51	derived
 GAC041	276	prime-gap problem: $25,000, (log p)^2 gaps, solved 2014	fact	W	erdosproblems.com/4: $10,000; gaps > C log n loglog n loglogloglog n/(logloglog n)^2; Maynard and Ford-Green-Konyagin-Tao (2014 preprints, 2016)	new	verified
-GAC042	280	Erdos #1: "Conway-Guy conjecture N >= 2^{n-2}"	fact	W	erdosproblems.com/1: $500, N >> 2^n; Conway-Guy gave a construction improving the upper bound on the minimal N	new	verified
+GAC042	280	"Erdos #1: ""Conway-Guy conjecture N >= 2^{n-2}"""	fact	W	erdosproblems.com/1: $500, N >> 2^n; Conway-Guy gave a construction improving the upper bound on the minimal N	new	verified
 GAC043	294	#142 is solved in finite fields	fact	W	F_3^n has only power bounds 2.2292^n..2.756^n; no asymptotic formula	GR88; B032R	verified
 GAC044	303-304,354,450,933,951,2446,2647,2743,3013,3212,3344	integer-dimension rounding leaves a non-vanishing O(1) multiplicative ripple psi(sqrt log N)	fact	W	Behrend log-loss g(d)=d ln2+2lnN/d; rounding costs (1/2)g''(d*)delta^2 <= 0.102/sqrt(ln N) -> 0 (v3.py: factor 1.0205 at N=1e10, 1.0002 at 1e100000). The file's own L272 and L2446 give g''~1/sqrt(ln N). The ripple vanishes for the construction; a no-limit for r_3 itself (T4) is a separate open question	FID#18, IDEAS A3, DIGEST exp.1 and white-paper App. I carry it as the top lead: CONTAMINATION; GR58	computer-assisted
 GAC045	311	Meshulam 1995	fact	V	JCTA 1995	new	verified
@@ -55,14 +55,14 @@ GAC053	424	Furstenberg 1977 ergodic proof	fact	V	standard	new	verified
 GAC054	428	nilsystems credited to Furstenberg 1977	citation	M	nilsystem characteristic factors are Host-Kra 2005 / Ziegler 2007	new	verified
 GAC055	436	Szemeredi provable in RCA0	fact	U	plausible; not located	new	unverified
 GAC056	438,2480,2672,3037	#142 is Sigma_3/Pi_3 (or Pi_3 in one place, Sigma_3 in another)	logic	W	face value exists f (code) forall eps exists N0 forall N: Sigma^0_4 once f ranges over coded LE terms; the file itself prints 4 alternating quantifiers under a Pi_3 heading	new	derived
-GAC057	441	"Turan-Erdos-Ruzsa barrier"	citation	M	no such named barrier in the literature	new	unverified
-GAC058	444-450	"exact anatomy" formula of EHPS	fact	W	fabricated; compare EHPS Prop. 2.1-2.2	new	verified
+GAC057	441	"""Turan-Erdos-Ruzsa barrier"""	citation	M	no such named barrier in the literature	new	unverified
+GAC058	444-450	"""exact anatomy"" formula of EHPS"	fact	W	fabricated; compare EHPS Prop. 2.1-2.2	new	verified
 GAC059	455	Moser 1953, Rankin 1961, Elkin 2010/11, Green-Wolf 2010, O'Bryant 2011	citation	V	O'Bryant EJC 2011 references	new	verified
-GAC060	461	"researchers tested blow-ups"	citation	U	no source	new	unverified
+GAC060	461	"""researchers tested blow-ups"""	citation	U	no source	new	unverified
 GAC061	462	blow-up exponent log_41 16 = 0.7466 with base m	computation	W	arithmetic right, but carry-free blow-up needs base 2m-1: log_81 16 = 0.631 (Cantor)	Opus FO26	derived
-GAC062	492,504	variational formula for the constant	fact	U	placeholder with "..."; no formula	FID#19; IDEAS A4	unverified
+GAC062	492,504	variational formula for the constant	fact	U	"placeholder with ""...""; no formula"	FID#19; IDEAS A4	unverified
 GAC063	510	L^p unit balls strictly convex for 1<p<inf	fact	V	standard	new	verified
-GAC064	512-515	"p=2 unique" derivation	logic	W	d/dp(p/2)=1/2, the step is bogus	IDEAS A4 ("sphere is the unique L2 optimum") inherits it	derived
+GAC064	512-515	"""p=2 unique"" derivation"	logic	W	d/dp(p/2)=1/2, the step is bogus	"IDEAS A4 (""sphere is the unique L2 optimum"") inherits it"	derived
 GAC065	520	Balogh-Morris-Samotij and Saxton-Thomason containers 2015	citation	V	BLS 2016 intro	M13	verified
 GAC066	520,2950	number of 3-AP-free sets is 2^{(1+o(1))r_3}; almost every such set lies in a near-maximum one	fact	W	that is the open Cameron-Erdos question; Balogh-Liu-Sharifzadeh (IMRN 2017) prove only 2^{O(r_k(n))} for infinitely many n	M13	verified
 GAC067	522	Varnavides theorem	fact	V	standard	new	verified
@@ -74,7 +74,7 @@ GAC072	583	every genus-1 equation admits a Behrend-type construction	fact	W	over
 GAC073	592	Manners 2018 quantitative inverse theorem has polynomial bounds	fact	W	Manners (arXiv 1811.00718) gives double-exponential bounds for U^{s+1}, not polynomial; the file then quotes exp(-exp(c loglog N)), inconsistent with its own wording	new	reported
 GAC074	593	LSS 2024	fact	V	arXiv 2402.17995	B012	verified
 GAC075	597-614	non-iterative extremal principle; non-local symmetrization	idea	S	framework only	new	speculation
-GAC076	652,685,2012,2152	"Inverse Behrend Conjecture"	citation	M	invented name; no such conjecture in the literature	new	speculation
+GAC076	652,685,2012,2152	"""Inverse Behrend Conjecture"""	citation	M	invented name; no such conjecture in the literature	new	speculation
 GAC077	653,745	curvature/thin-sumset inverse theorem	idea	S	open direction	new	speculation
 GAC078	657	PFR proved by Gowers-Green-Manners-Tao 2023	fact	V	arXiv 2311.05762	new	verified
 GAC079	657-666	entropic formulation; entropic Ruzsa distance	idea	S	tools real (Tao 2010; GGMT); application speculative	new	speculation
@@ -95,7 +95,7 @@ GAC093	760	OT research program	citation	U	no source	new	unverified
 GAC094	765-769	Brunn-Minkowski; Gardner-Gronchi 2001	citation	V	Trans. AMS 2001	new	verified
 GAC095	771	thin-shell discrete Brunn-Minkowski	idea	S	open direction	new	speculation
 GAC096	831	sphere Fourier decay	fact	V	standard	new	verified
-GAC097	899	a generic optimal 3-AP-free set has trivial affine symmetry group	fact	W	the unique optimum at N=30 is fixed by x -> 31-x (v1.py); "generic" is undefined, so the claim is untestable as stated	new	computer-assisted
+GAC097	899	a generic optimal 3-AP-free set has trivial affine symmetry group	fact	W	"the unique optimum at N=30 is fixed by x -> 31-x (v1.py); ""generic"" is undefined, so the claim is untestable as stated"	new	computer-assisted
 GAC098	921-926	d = log M = sqrt(log N)	computation	W	omits the 2^{-d} digit loss; d*=sqrt(2 lnN/ln2), ln M ~ 0.59 sqrt(lnN). The file's own L2358 gets it right	new	derived
 GAC099	937	Ratner's theorem is Green-Tao's engine	citation	M	Green-Tao use Leibman/Green-Tao equidistribution on nilmanifolds, not Ratner	new	verified
 GAC100	978-988	spin-glass / RSB view	idea	S	metaphor; atlas has the partition function	A9 in IDEAS	speculation
@@ -103,7 +103,7 @@ GAC101	995-998	measurable 3-AP-free sets of R have measure zero; Keleti/Mathe di
 GAC102	1000-1001	gauge function equivalent to #142	fact	W	overclaim	new	speculation
 GAC103	1007	proof-complexity encoding	idea	S	speculative	new	speculation
 GAC104	1049	BGS conjecture (Poisson case is Berry-Tabor)	fact	V	standard	new	verified
-GAC105	1052	GUE has "linear" level repulsion P(s)~s^2	fact	W	GUE repulsion is quadratic (beta=2), as the formula says; the word linear is wrong (GOE is linear)	new	verified
+GAC105	1052	"GUE has ""linear"" level repulsion P(s)~s^2"	fact	W	GUE repulsion is quadratic (beta=2), as the formula says; the word linear is wrong (GOE is linear)	new	verified
 GAC106	1073-1077,3343-3344	c_* may be non-computable (Specker 1949)	idea	S	Specker fact correct; application speculative	new	speculation
 GAC107	1127-1136	ultrafinitist crossover; 4.7e22; e^10000=10^4343; Lloyd 10^120 ops/10^90 bits	computation	V	arithmetic correct given mixed normalization (see L197 row)	new	derived
 GAC108	1131	d>=10 needs sqrt(log N) >= 100	computation	W	needs ln N ~ 35	new	derived
@@ -117,11 +117,11 @@ GAC115	1338	every optimal set from N=2 to 29 contains 1 and 2	fact	W	v1.py enume
 GAC116	1338-1346	N=30 optimal set is palindromic about 15.5	computation	V	v1.py; also the N=30 optimum is UNIQUE (count 1), as are N=5 and N=14	new	computer-assisted
 GAC117	1450	N=40 set nearly symmetric (1+40,4+37,10+31,13+28)	computation	V	pairs correct; set not symmetric	new	computer-assisted
 GAC118	1452-1455	N=41 Cantor set; left = optimal N=14 set; +27 copy; N=42 is the +1 shift	computation	V	v1.py	new	computer-assisted
-GAC119	2375,3361,3586	N=24 ejects 4; N=30 ejects 2; N=41 restores both	computation	V	v1.py: both optimal sets at N=24 lack 4; the unique N=30 set lacks 2. Physics language ("phase transition") is metaphor	Opus FO15	computer-assisted
+GAC119	2375,3361,3586	N=24 ejects 4; N=30 ejects 2; N=41 restores both	computation	V	"v1.py: both optimal sets at N=24 lack 4; the unique N=30 set lacks 2. Physics language (""phase transition"") is metaphor"	Opus FO15	computer-assisted
 GAC120	1472	#1 adversarial deletion phase transition in eps	idea	W	TRIVIAL on [N]: Player 2 must delete all but r_k(N)=o(N) elements, so eps->1; the self-audit maps it to resilience (Conlon-Gowers, Schacht) correctly	new	derived
 GAC121	1473	#2 maximal (not maximum) 3-AP-free sets	idea	S	known topic (Stanley sequences, saturation)	AS20; D04	reported
 GAC122	1474	#3 d! axis permutations as a codebook	idea	S	metaphor	new	speculation
-GAC123	1475-1476	#4 EXPSPACE trap; #5 noisy-addition oracle "proves" non-relativizing	idea	S	unsupported "proving"	new	speculation
+GAC123	1475-1476	"#4 EXPSPACE trap; #5 noisy-addition oracle ""proves"" non-relativizing"	idea	S	"unsupported ""proving"""	new	speculation
 GAC124	1481	#7 1_A*1_A vanishes at every node of 2A	fact	W	(1_A*1_A)(2b) >= 1 (trivial pair b,b)	new	derived
 GAC125	1484,1583-1589	Klein-bottle r_3^KB: equals r_3 for N<=19, splits at N=20 (8 vs 9)	computation	V	v2.py with distinct a,c: KB(1..25)=1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,8,8,8,8,8,9,9,10; equals r_3 for N<=19, below it at 20,21,22,24, equal again at 23 and 25. The witness (10,14,20) arithmetic is wrong (2N+2-(10+14)=18, not 20)	IDEAS B#1	computer-assisted
 GAC126	1585,1922	palindromic optimal sets self-destruct under KB wrapping	fact	W	v2.py: the N=30 and N=41 sets have no twisted AP (distinct def). Only the degenerate a=c version kills mirror pairs, and that version already differs from r_3 at N=2. Internally inconsistent	IDEAS B#1	computer-assisted
@@ -135,15 +135,15 @@ GAC133	1506,1545	#23 AP-free scales in Z/NZ; Mazzola, Tymoczko, Callender	idea	S
 GAC134	1507	Hindman's theorem	fact	V	Hindman 1974	new	verified
 GAC135	1508	#25 different k may need different analytic species	idea	S	consistent with atlas (k=3 vs k=4 exponents)	GR65	speculation
 GAC136	1539	resilience studied by Schacht, Conlon, Gowers	citation	V	sparse random Szemeredi (Conlon-Gowers 2016, Schacht 2016)	new	verified
-GAC137	1599-1601	#3 holographic r^d: could collapse to O(log N) or bounded	idea	W	TRIVIAL/computed: v2.py gives r^d(N)=4 ({1,2,N-1,N}) for every 5<=N<=18; bounded is the likely answer	IDEAS B#3 ("likely tiny")	computer-assisted
+GAC137	1599-1601	#3 holographic r^d: could collapse to O(log N) or bounded	idea	W	TRIVIAL/computed: v2.py gives r^d(N)=4 ({1,2,N-1,N}) for every 5<=N<=18; bounded is the likely answer	"IDEAS B#3 (""likely tiny"")"	computer-assisted
 GAC138	1606	Jacobi r_4(R)=8 sum_{d|R,4 not | d} d grows like Theta(R)	fact	W	formula right; r_4(2^k)=24 for all k>=1, so not Theta(R)	IDEAS B#4	verified
 GAC139	1610-1611	#5 midpoint erosion: canonical survivor set, halting time T(N) unstudied	idea	W	TRIVIAL: from [1,N] every 2<=b<=N-1 is a midpoint, so A_1={1,N} and T(N)=1 (v2.py N=5..200)	IDEAS B#5	computer-assisted
-GAC140	1651-1655	#6 twin sets: can r^twin reach Behrend growth?	idea	W	TRIVIAL yes: the file's definition requires disjoint A,B; A 3-AP-free in [1,N/2] and B=A+ceil(N/2) satisfy all cross conditions, so r_3(floor(N/2)) <= m <= r_3(N) (v2.py N=82 check). dc02c5f E2 misreads it as allowing A=B	IDEAS B#6 recommends it as "a genuinely new extremal pair": CONTAMINATION	derived
+GAC140	1651-1655	#6 twin sets: can r^twin reach Behrend growth?	idea	W	TRIVIAL yes: the file's definition requires disjoint A,B; A 3-AP-free in [1,N/2] and B=A+ceil(N/2) satisfy all cross conditions, so r_3(floor(N/2)) <= m <= r_3(N) (v2.py N=82 check). dc02c5f E2 misreads it as allowing A=B	"IDEAS B#6 recommends it as ""a genuinely new extremal pair"": CONTAMINATION"	derived
 GAC141	1659-1661	#7 Stern-Brocot mediant progressions	idea	S	formalizable; untested	IDEAS B#7	speculation
 GAC142	1665-1667	#8 smooth constraint; rho(2)=1-ln2=0.3069	idea	S	Dickman value correct; r^smooth <= r_3 trivially	IDEAS B#8	speculation
 GAC143	1671-1673	#9 parity-locked balanced sets: Theta(N) or o(N)?	idea	W	TRIVIAL Theta(N): A={n = 0,1 mod 4} is balanced and has no mixed-parity AP (v2.py N=400: 100+100, no violation)	IDEAS B#9	computer-assisted
 GAC144	1677-1678,2665	LP relaxation optimum is exactly 2N/3	computation	V	v3.py HiGHS: LP=2N/3 for N=10,20,30,50,80	IDEAS B#10; ASA1B (SA 4N/7)	computer-assisted
-GAC145	1680-1681,2666,2883,2954	SoS degree Omega(sqrt ln N) needed; "we proved" degree lower bounds	fact	W	nothing was proved; atlas has first SA round 4N/7 and the PSD lift density 1/2 (APS1)	ASA1B; APS1; APS2	derived
+GAC145	1680-1681,2666,2883,2954	"SoS degree Omega(sqrt ln N) needed; ""we proved"" degree lower bounds"	fact	W	nothing was proved; atlas has first SA round 4N/7 and the PSD lift density 1/2 (APS1)	ASA1B; APS1; APS2	derived
 GAC146	1729-1730	#11 digit-reversal; Behrend sphere invariant under digit permutation	idea	S	invariance true for full digit boxes	IDEAS B#11	speculation
 GAC147	1736	squarefree numbers contain no 3-term geometric progression	fact	V	a c=b^2 with a,c squarefree forces a=c	IDEAS B#12	derived
 GAC148	1744-1746	#13 gap-sequence 3-AP-free	idea	S	untested	IDEAS B#13	speculation
@@ -151,7 +151,7 @@ GAC149	1751-1752	#14 Collatz: 3a+c=4b is genus 1	fact	V	coefficients {3,1,-4} su
 GAC150	1756-1758	#15 bounded-gap 3-AP-free sets	idea	S	one direction is elementary: gaps <= tau force |A| >= N/tau, so tau >= N/r_3(N); the rest is open	IDEAS B#15	derived
 GAC151	1800	van der Waerden W(3,2)=9	fact	V	standard	new	verified
 GAC152	1812-1814	#18 carryless a xor c = 2b: power law or Behrend?	idea	W	TRIVIAL neither: the top half [2^{n-1},2^n) has a xor c < 2^{n-1} <= 2b, so density >= 1/2 (v2.py); exact maxima 5,9,12,17,20 at N=8..40	IDEAS B#18; DIGEST/IDEAS Option B	computer-assisted
-GAC153	1818-1820	#19 golden-ratio near-progressions	idea	S	related to Hardy-field/Beatty multiple recurrence (Frantzikinakis); "unstudied" overclaims	IDEAS B#19	unverified
+GAC153	1818-1820	#19 golden-ratio near-progressions	idea	S	"related to Hardy-field/Beatty multiple recurrence (Frantzikinakis); ""unstudied"" overclaims"	IDEAS B#19	unverified
 GAC154	1824-1826	#20 monotone-3-AP-free permutations are completely unstudied	citation	W	Davis-Entringer-Graham-Simmons, Acta Arith. 34 (1977) 81-90: such permutations of [n] exist for every n (M(n) >= 2^{n-1}); Erdos #195/#196; v3.py confirms the odd/even recursion up to n=513	IDEAS B#20	verified
 GAC155	1874-1876	#21 braid APs: arbitrarily long blocks allowed; could be Theta(N)	idea	W	blocks of 5 contain a d=2 AP, so blocks have length <= 4; Varnavides gives >>N^2 APs with d>=2 in dense sets, so o(N); v2.py: 7,10,14,16 at N=10..40	IDEAS B#21	computer-assisted
 GAC156	1880-1882	#22 CF-resonant steps: positive density for sqrt2?	idea	S	likely yes: lacunary step sets are not sets of recurrence, so a positive-density set avoids x,x+d for all such d	IDEAS B#22	reported
@@ -160,7 +160,7 @@ GAC158	1893-1894,2008	#24 two disjoint shells give |R|+|B| >= (2-o(1)) x Behrend
 GAC159	1898-1900	#25 r^Omega could be Theta(N) or Theta(N/sqrt(loglog N))	idea	W	TRIVIAL no: A intersect {Omega=k} must be 3-AP-free, so r^Omega(N) <= (log2 N+1) r_3(N) = o(N) by Kelley-Meka	IDEAS B#25	derived
 GAC160	1899	Erdos-Kac: Omega(n) ~ Gaussian(loglog N, sqrt loglog N)	fact	V	standard	new	verified
 GAC161	1998	upper bounds lose because sets hide in deserts	idea	S	no source	new	speculation
-GAC162	2016	degree-4 SoS + window bounds "forces the SDP to discover Behrend"	idea	S	unsupported; testable	IDEAS C	speculation
+GAC162	2016	"degree-4 SoS + window bounds ""forces the SDP to discover Behrend"""	idea	S	unsupported; testable	IDEAS C	speculation
 GAC163	2061	Behrend sets cannot be grown dynamically	fact	U	imprecise	new	unverified
 GAC164	2121-2126	CRT lifting gives the strongest explicit sets for 10^3..10^22	computation	W	construction is 3-AP-free (correct proof), but with exact cap_3(Z_p) for p<=53 its size exponent is 0.512..0.588 < Cantor 0.631 at P=1.6e19 (v3.py)	new	computer-assisted
 GAC165	2145	limit only stabilises past 10^4000	fact	U	no basis	new	unverified
@@ -177,7 +177,7 @@ GAC175	2324	10^4343 has more digits than atoms in the universe (10^80)	computati
 GAC176	2353-2359	Behrend calculus: d*=sqrt(2lnN/ln2), g_opt=2 sqrt(2 ln2) sqrt(lnN)	computation	V	2 sqrt(2 ln 2)=2.3548 natural = 2 sqrt2 base 2; consistent with B010	B010; GR64	derived
 GAC177	2366	midpoint of two points on a sphere lies strictly inside	fact	V	strict convexity	new	verified
 GAC178	2390	#142 lives in second-order arithmetic because r_k quantifies over finite sets	logic	W	finite sets are coded by numbers; r_k is primitive recursive and #142 is arithmetical (the file says so at L3037)	new	derived
-GAC179	2392	in Nov 2026 an AI witnessed f:=r_k in Lean	fact	U	Bloom predicted it ("Perhaps the AI will find the loophole"); an actual submission is not verified	FID#22	unverified
+GAC179	2392	in Nov 2026 an AI witnessed f:=r_k in Lean	fact	U	"Bloom predicted it (""Perhaps the AI will find the loophole""); an actual submission is not verified"	FID#22	unverified
 GAC180	2397	greedy from {1,2} adds 4,5,10,11,13,14	computation	V	Stanley S(0,1)	new	verified
 GAC181	2453	3-AP count = (1/2pi) int 1hat(k)^2 1hat(-2k) dk	fact	W	the integral counts all solutions incl. the |A| trivial ones: it equals |A| + 2 x #3-APs	new	derived
 GAC182	2472-2473	bitmask code banned |= 1ULL<<(2b-a); popcount(~banned)	code	W	undefined for 2b-a >= 64 (any N>63); ~banned counts bits beyond N (bound stays valid but weak)	new	derived
@@ -191,7 +191,7 @@ GAC189	2671	Szemeredi in RCA0 because Gowers' bound is explicit	fact	U	plausible
 GAC190	2736	10^90 bits is the Bekenstein limit	citation	M	10^90 is Lloyd's count of bits in matter; the holographic bound is ~10^122	new	reported
 GAC191	2788	KM forces A into a Bohr set; Bohr-set potential is the almost-Mathieu operator	fact	W	KM give a density increment on a Bohr set; an indicator potential is not 2 lambda cos(2 pi n alpha + theta)	new	derived
 GAC192	2795	g_3 vanishes on collinear equal spacing for 3-AP-free sets	fact	V	by definition	new	derived
-GAC193	2801-2802	Omega(r_3(N)) one-way communication and streaming bounds "proved"	fact	W	no proof given; contradicts L1491	new	speculation
+GAC193	2801-2802	"Omega(r_3(N)) one-way communication and streaming bounds ""proved"""	fact	W	no proof given; contradicts L1491	new	speculation
 GAC194	2807-2809	(N,<) has VC-dim 1; Presburger is NIP; midpoint relation of a Behrend set has unbounded VC-dimension so NIP regularity fails	fact	U	first two correct; stable regularity is Malliaris-Shelah, NIP regularity Lovasz-Szegedy/Chernikov-Starchenko; the unbounded VC-dimension claim is not checked	new	unverified
 GAC195	2815	neutral network percolation thresholds sqrt N and N^0.631	fact	W	fabricated thresholds	new	speculation
 GAC196	2861-2864	theta^d generating function; modular law; inverse Laplace along a vertical line	fact	W	modular law correct; the contour must run over one period (c-i pi, c+i pi), the infinite line diverges	new	derived
@@ -212,12 +212,12 @@ GAC210	3085	exp(c sqrt ln N) sits between every (ln N)^k and every N^eps	fact	V	
 GAC211	3085	it is conjugate to a half-iterate of exp	fact	W	it is exp o sqrt o ln, an LE function; half-iterates of exp are transexponential	new	derived
 GAC212	3104-3105	Immerman-Vardi; Fagin; r_3 in FP^NP[log N]	fact	V	correct with unary N	GR60	verified
 GAC213	3111-3112	Jensen covering; Shoenfield; eps_0; Bachmann-Howard	fact	V	standard	new	verified
-GAC214	3119	fraction of AP-free m-sets vanishes "doubly exponentially" ~exp(-Omega(r^2/N))	fact	W	the stated expression is singly exponential; the claim is unsourced	new	speculation
+GAC214	3119	"fraction of AP-free m-sets vanishes ""doubly exponentially"" ~exp(-Omega(r^2/N))"	fact	W	the stated expression is singly exponential; the claim is unsourced	new	speculation
 GAC215	3181	SYK with q=3	fact	W	Majorana SYK needs even q (q=4 standard); MSS bound and JT duality are correct	new	reported
-GAC216	3194-3195	volume-law entanglement Omega(r_3(N)); MPS "proved" intractable	fact	W	no proof; entanglement of a superposition is at most log(#configurations)	new	speculation
+GAC216	3194-3195	"volume-law entanglement Omega(r_3(N)); MPS ""proved"" intractable"	fact	W	no proof; entanglement of a superposition is at most log(#configurations)	new	speculation
 GAC217	3201	under CH different ultrafilters give non-isomorphic Loeb spaces	fact	W	reversed: under CH ultrapowers of a countable structure over nonprincipal ultrafilters on omega are all isomorphic (saturated, size aleph_1); non-isomorphism needs not-CH	new	derived
 GAC218	3207	optimal #142 sets are non-computable	fact	W	r_3 and optimal sets are computable by finite search	new	derived
-GAC219	3256	perturbing integer spacing kills exact APs, "proving" difficulty is lattice resonance	fact	W	overclaim; the measure-zero theorem for 3-AP-free subsets of R (L995) shows the continuum version is not trivial	new	derived
+GAC219	3256	"perturbing integer spacing kills exact APs, ""proving"" difficulty is lattice resonance"	fact	W	overclaim; the measure-zero theorem for 3-AP-free subsets of R (L995) shows the continuum version is not trivial	new	derived
 GAC220	3267-3268	pseudorandom sets have ~alpha^3 N^2 3-APs; random sets of density >> N^{-1/2} are full of them	fact	V	first-moment computation	GR25	derived
 GAC221	3338	optimal sets localise density at both ends	fact	W	generalised from N=30/41 outputs; Behrend sets do not	new	derived
 GAC222	3349	Behrend sphere curvature ~1/(sqrt d M)	fact	V	radius ~ sqrt(d) M/sqrt(12)	new	derived

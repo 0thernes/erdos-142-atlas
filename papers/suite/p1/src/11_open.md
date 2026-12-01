@@ -6,7 +6,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 
 | id | question | what is known | where |
 |---|---|---|---|
-| Q1 | Erdős #142 itself: an asymptotic formula for $r_k(N)$ for any fixed $k\ge3$ | open; only $(\log N)^{1/9}\ll\log(N/r_3(N))\ll\sqrt{\log N}$ is known (Bloom–Sisask preprint; refereed $1/12$, Kelley–Meka; Behrend/EHPS), with $(\log N)^{1/6}$ in Raghavan's preprint | §2 |
+| Q1 | Erdős #142 itself: an asymptotic formula for $r_k(N)$ for any fixed $k\ge3$ | open. For $k=3$, $(\log N/\log\log N)^{1/6}\ll G_3(N)\ll\sqrt{\log N}$ by Raghavan's preprint (Theorem 1.4) and the Behrend construction. Existence of a limiting exponent remains open. | §2 |
 | Q2 | Is $\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P$ for every $D\ge13$? | observed for $13\le D\le51$ (with A304884 to $P=79$); fails at $D=12$ (Prop. 5.7) | `grok-dossier/beta_ladder/README.md` |
 | Q3 | $\beta_3(52)\in[14/65,\,11/48]$: which? | Neon upper certificate, Astra lower witness | Table 1 |
 | Q4 | $\beta_4(22)\in[11/27,\,7/16]$; $\beta_5(D)$ for $D\ge7$ | Table 2 | Neon C38 |
