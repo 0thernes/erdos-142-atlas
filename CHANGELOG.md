@@ -4,7 +4,9 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
-- Confirmed the four-term cutoff-22 bound $\beta_4(22)\le23/55$ with a second, Linux replay of Neon's unchanged checker (2^28-slot table), and widened the kernel-checked bracket to $11/27<23/55<18/43<13/31$. [Runs](grok-dossier/lab/prefix_cert/RESULTS.md)
+- Checked the pointwise part of P1 Corollary 5.9 in Lean for every $N\ge1$. The minimizing adjacent ratio is at most the 62nd root of $r_3(N)/r_{65}(N)$. The separate fixed-index liminf conclusion assumes Proposition 5.8. [Proof](grok-dossier/lean-ci/proofs/GrokCor59.lean)
+- Repaired two clipped theorem passages in the four-page Neon TeX paper and checked the resulting page geometry. [Typesetting erratum](docs/research/LANGUAGE_CHECKS.md)
+- Confirmed the four-term cutoff-22 bound $\beta_4(22)\le23/55$ with a second, Linux replay of Neon's unchanged checker (2^28-slot table). Lean checks the endpoint ordering $11/27<23/55<18/43<13/31$ and the density bracket under the all-word upper certificate. [Runs](grok-dossier/lab/prefix_cert/RESULTS.md) · [Lean proof](lean/CertificateGap.lean)
 - Added a diagram of every P1 claim and the Lean file or verifier that checks it (P4), system design diagrams for the layout, pipeline, entity model and CI, and a front-door summary of current bounds with evidence labels in the README. [Diagrams](docs/SYSTEM_DESIGN.md)
 - Proved in Lean with Mathlib, without `sorry`: the qualitative form of P1 Theorem 5.5, $\log\beta_3(D)/\log D\to0$ (`GrokStmt.thm5_5`), and Corollary 5.9 from Proposition 5.8 (`GrokStmt.cor5_9_of_prop5_8`). The coverage table now has 7 rows proved, up from 5 at v0.5.0. [Coverage](grok-dossier/lean-coverage/COVERAGE.md)
 - Extended the text lint to catch `\ln` against the notation table, ambiguous multi-digit log bases and broken relative links, and fixed what it found in P1 (ten `\ln`, and $2^{\log_3 2}$ previously printed as $2^{\log_{32}}$).

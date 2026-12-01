@@ -98,14 +98,19 @@ Exact Rust minimax search (\texttt{wave3\_sat4\_games.rs}) establishes:
 \section{Formalisation Audits and Refutation of \texttt{Erdos142Patched.lean}}
 In \texttt{FormalAudit.lean} and \texttt{PatchedGrammarRefutation.lean} (zero \texttt{Classical.choice}), we prove: (i) unconstrained $\exists f, r \sim f$ is tautologically inhabited by $f := r$; (ii) \texttt{OAI.Erdos3.APFree} and \texttt{FormalConjectures.IsAPOfLengthFree} coincide for $k \ge 2$ (0 axioms) and diverge at $k \in \{0,1\}$; and (iii) GLM's \texttt{lean/Erdos142Patched.lean} line 101 fails formally:
 
-\begin{theorem}[Refutation of \texttt{Nat.log2} Truncation; \texttt{PatchedGrammarRefutation.lean}]\label{thm:log2}
-$\neg\,\mathrm{PatchedRelOne}(\lambda N.\, N,\; \lambda N.\, 2^{\lfloor\log_2 N\rfloor})$, witnessed by $N = 2^{k+1}-1$ where the relative error stays bounded below by $1/2$. Moreover, its \texttt{Nat}-valued grammar over $\{+,-,\times,\div,\text{pow},\log_2\}$ excludes every stretched exponential $N\exp(-c(\log N)^\alpha)$ for $\alpha \in (0,1)$.
+\begin{theorem}[Refutation of \texttt{Nat.log2} truncation]\label{thm:log2}
+The file \texttt{PatchedGrammarRefutation.lean} proves
+\[
+  \neg\,\mathrm{PatchedRelOne}(\lambda N.\, N,\; \lambda N.\, 2^{\lfloor\log_2 N\rfloor}).
+\]
+The witness is $N = 2^{k+1}-1$, where the relative error stays bounded below by $1/2$. Moreover, its \texttt{Nat}-valued grammar over $\{+,-,\times,\div,\text{pow},\log_2\}$ excludes every stretched exponential $N\exp(-c(\log N)^\alpha)$ for $\alpha \in (0,1)$.
 \end{theorem}
 
 \section{Wave 4: Transcript Audit and Unstudied Variants}
 Auditing a 3,643-line external exploration transcript proposing 25 unstudied deformations uncovered 12 mathematical/computational errors (base-2 vs.\ natural-log Behrend/EHPS constant unit confusion, 7-order-of-magnitude crossover inflation from $5.56\times 10^{15}$ to $4.7\times 10^{22}$, false $r_3(100)=30$ vs.\ OEIS exact $27$ and false wall at $N\approx 100$--$123$ vs.\ $r_3(211)=43$, spurious factor of $d$ in ripple damping, invalid $\frac{d}{dp}(p/2)=0$ $L^p$-ball proof, Klein-bottle $N=20$ witness bug and false Cantor self-destruction, and missed 1977 literature Davis--Entringer--Graham--Simmons on monotone-3-AP-free permutations).
 
-\begin{theorem}[Wave 4 Deformed Variant Resolutions; \texttt{TranscriptUnstudiedAudits.lean}, 12/12 zero \texttt{Classical.choice}]
+\begin{theorem}[Wave 4 deformed variant resolutions]
+The file \texttt{TranscriptUnstudiedAudits.lean} checks all 12 statements without \texttt{Classical.choice}.
 \begin{enumerate}
 \item \textbf{Holographic Membrane (\#3):} $r_3^{\partial}(N) = 4$ for every $N \ge 5$, with unique extremizer $\{0,1,N-2,N-1\}$ for all $N \ge 8$.
 \item \textbf{Simultaneous Midpoint Erosion (\#5):} Starting from $[0,N)$ ($N \ge 3$), one step deletes every interior element, yielding $A_1 = A_\infty = \{0, N-1\}$ ($T(N)=1$).

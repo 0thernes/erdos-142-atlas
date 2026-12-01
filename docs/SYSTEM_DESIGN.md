@@ -14,7 +14,7 @@ flowchart LR
   R --> S["seats/ (46)<br/>one findings file per seat"]
   R --> D["Seat dossiers<br/>grok-dossier/ (221), neon4-dossier/ (109),<br/>opus-dossier/, mcode-lab/, google-ai-search/"]
   R --> P["papers/ (155)<br/>suite/ P1-P5, local-density/"]
-  R --> W["white-paper/ (19)<br/>academic edition, 11 formats"]
+  R --> W["white-paper/ (19)<br/>academic edition, 10 formats plus ZIP"]
   R --> LN["lean/ (14)<br/>Lake project: cutoff window, frontier"]
   R --> SC["scripts/ (48)<br/>generators, gates, manifests"]
   R --> DOC["docs/ (33)<br/>standard documents, notation, ADRs"]

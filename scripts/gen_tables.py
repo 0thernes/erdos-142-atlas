@@ -983,6 +983,15 @@ add("AC422SH", "gap", "D-flow",
     "lean/CertificateGap.lean: cutoff22_witness34, cutoff22_four_sharp_intercepts and cutoff22_23_55_strict_tail; lab/cutoff22-23-55/README.md; grok-dossier/lab/g2_k4.jsonl; AC422V",
     "The upper certificates remain computational premises. The exact limiting density is open.", "fixed", "proof-checked")
 
+add("AC59Q", "gap", "Meta",
+    "For every N >= 1 the smallest adjacent ratio r_j(N)/r_{j+1}(N) over 3 <= j <= 64 is at most the 62nd root of r_3(N)/r_65(N). This pointwise inequality requires no asymptotic input. A fixed index with liminf zero follows under Proposition 5.8.",
+    "grok-dossier/lean-ci/proofs/GrokCor59.lean: cor5_9_pointwise and cor5_9_of_prop5_8; papers/suite/p1/src/05_thm.md, Corollary 5.9",
+    "The pointwise minimizing index can depend on N. Proposition 5.8 remains a hypothesis in the fixed-index Lean declaration.", "fixed", "proof-checked")
+add("ATEXCLIP", "bug", "Meta",
+    "The standalone four-page Neon TeX rendering clipped the formula in Theorem 6.1 and the heading and list marker in Theorem 7.1. Moving the formula to display math and the filenames into prose puts all extracted text lines within the page boundaries.",
+    "docs/research/LANGUAGE_CHECKS.md: LANG02 follow-up; neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.tex",
+    "Check the four-page TeX rendering separately from the 19-page Markdown edition when changing typography.", "fixed", "verified")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

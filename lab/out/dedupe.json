@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 580,
-    "merged_claims": 580,
+    "input_claims": 582,
+    "merged_claims": 582,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 563,
+      "in": 565,
       "out": 15,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 244,
       "construction": 58,
       "asymptotic": 118,
-      "meta": 160
+      "meta": 162
     },
     "reflection_edges": []
   },
@@ -19313,6 +19313,76 @@
       "formula_class_guarded": true,
       "stratum": "construction",
       "fingerprint_hash": "99e9671ad68577a115c98298d45c7e82aa72a81108b8e13b57e9550b87118d5e",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AC59Q",
+      "seat": "GLM",
+      "zone": "Meta",
+      "cls": "gap",
+      "statement": "For every N >= 1 the smallest adjacent ratio r_j(N)/r_{j+1}(N) over 3 <= j <= 64 is at most the 62nd root of r_3(N)/r_65(N). This pointwise inequality requires no asymptotic input. A fixed index with liminf zero follows under Proposition 5.8.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "grok-dossier/lean-ci/proofs/GrokCor59.lean: cor5_9_pointwise and cor5_9_of_prop5_8",
+        "papers/suite/p1/src/05_thm.md, Corollary 5.9"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"grok-dossier/lean-ci/proofs/GrokCor59.lean: cor5_9_pointwise and cor5_9_of_prop5_8\",\"papers/suite/p1/src/05_thm.md, Corollary 5.9\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "a32cb8bdbc58c020a1b2142bd76ac0b17a0acee3d0ef9a5ee6335e673950cb4d",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "ATEXCLIP",
+      "seat": "GLM",
+      "zone": "Meta",
+      "cls": "bug",
+      "statement": "The standalone four-page Neon TeX rendering clipped the formula in Theorem 6.1 and the heading and list marker in Theorem 7.1. Moving the formula to display math and the filenames into prose puts all extracted text lines within the page boundaries.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "docs/research/LANGUAGE_CHECKS.md: LANG02 follow-up",
+        "neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.tex"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"docs/research/LANGUAGE_CHECKS.md: LANG02 follow-up\",\"neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.tex\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "63c3af3b16bef05971452791ab1053e949c7c39ac955a2543f435fea8a1a9ebe",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
