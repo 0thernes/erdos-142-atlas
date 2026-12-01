@@ -4,7 +4,7 @@ digraph X { graph [layout=circo, fontsize=9, fontname="DejaVu Serif"]; node [fon
 "Conflicts";
 "Errata";
 "Grok" [label="Grok\n(203 rows)"];
-"MCode lane" [label="MCode lane\n(40 rows)"];
+"MCode lane" [label="MCode lane\n(43 rows)"];
 "Neon lane" [label="Neon lane\n(19 rows)"];
 "Shared (novelty gate)" [label="Shared (novelty gate)\n(1 rows)"];
 "Sweep";
@@ -25,10 +25,11 @@ digraph X { graph [layout=circo, fontsize=9, fontname="DejaVu Serif"]; node [fon
 "Grok" -> "Sweep" [label="10", penwidth=1.17];
 "MCode lane" -> "Unattributed (shared scripts/gen_tables.py)" [label="4", penwidth=0.77];
 "MCode lane" -> "Conflicts" [label="2", penwidth=0.63];
-"MCode lane" -> "MCode lane" [label="4", penwidth=0.77];
-"MCode lane" -> "Atlas owners (original register)" [label="4", penwidth=0.77];
-"MCode lane" -> "Grok" [label="7", penwidth=0.97];
-"MCode lane" -> "Astra lane" [label="3", penwidth=0.70];
+"MCode lane" -> "MCode lane" [label="7", penwidth=0.97];
+"MCode lane" -> "Atlas owners (original register)" [label="5", penwidth=0.83];
+"MCode lane" -> "Grok" [label="9", penwidth=1.10];
+"MCode lane" -> "Astra lane" [label="11", penwidth=1.23];
+"MCode lane" -> "Errata" [label="9", penwidth=1.10];
 "Neon lane" -> "Atlas owners (original register)" [label="11", penwidth=1.23];
 "Shared (novelty gate)" -> "Atlas owners (original register)" [label="2", penwidth=0.63];
 "Shared (novelty gate)" -> "Errata" [label="3", penwidth=0.70];

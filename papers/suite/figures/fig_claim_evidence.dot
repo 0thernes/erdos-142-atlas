@@ -34,7 +34,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.10" -> "neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean";
 "T5.10" -> "exact-rational Python verifiers" [style=dashed];
 "T5.11" [fillcolor="#e66101", label="T5.11 (open)"];
-"L5.12" [fillcolor="#fdb863", label="L5.12 (partial)"];
+"L5.12" [fillcolor="#1b9e77", label="L5.12 (proved)"];
 "C5.4S" [fillcolor="#fdb863", label="C5.4S (partial)"];
 "C5.4S" -> "grok-dossier/lean-ci/proofs/GrokCor54.lean";
 "T5.13" [fillcolor="#fdb863", label="T5.13 (partial)"];
