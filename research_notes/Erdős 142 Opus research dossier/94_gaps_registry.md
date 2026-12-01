@@ -2748,3 +2748,12 @@ Section 9 was added by claude-opus-5-5 (finalize pass, finalize fixer), 2026-11-
 
 Rows now: 1764 (1762 from the M2 merge, 2 added in the finalize pass); 76 high severity, 1235 open or unknown.
 
+## Addendum 2026-12-01 (Lane E audit, appended)
+
+Three gaps added. The CSV twin holds the full rows.
+
+| global_id | class | title | status | severity |
+|---|---|---|---|---|
+| E142-G-1765 | gap | Elsholtz-Roth constant not replayed | open | high |
+| E142-G-1766 | gap | Yang counting theorem is outlined only | open | medium |
+| E142-G-1767 | blindspot | Elsholtz-Roth do not compare with 555tery | open | low |

@@ -1,3 +1,9 @@
+> **Current status / errata (added 2026-12-01, Lane E audit; the text below is dated evidence from 2026-11-29 and is not rewritten).**
+> The live registers are `BOUND_ZOO.csv`, `FINDINGS.tsv` and `CLAIMS.md`. Since this note was written:
+> - *Lower bound for three terms.* The table's EHPS constant $2\sqrt{\log(24/7)}\approx2.220039$ (natural logs) was improved to $2\sqrt{\log(250/73)}\approx2.219010$ by 555tery (kernel-checked, BOUND_ZOO B050) and to $C\sqrt{\ln 2}<2.17035$, equivalently $C<2.60685$ in $2^{-(C+o(1))\sqrt{\log_2N}}$, by Elsholtz and Roth, arXiv:2611.40206v1 (submitted 30 November 2026; `reported`, unrefereed, not replayed; BOUND_ZOO ERB01–ERB04). The exponent $1/2$ is unchanged and #142 remains open.
+> - *Bloom–Sisask $1/9$.* arXiv 2309.02353 is an arXiv note with no journal record found (FINDINGS GR187); the text below does not flag this.
+> - *Counting.* Tianchi Yang, arXiv:2611.39808v1 (`reported`; an outlined application, not a full proof), gives $a_k(n)=2^{(1+o(1))r_k(n)}$ along a set of logarithmic density one (BOUND_ZOO YAB01).
+
 ## The published frontier and the missing asymptotic
 
 For fixed $k\ge3$, let $r_k(N)$ be the maximum size of a subset of $[N]=\{1,\ldots,N\}$ containing no progression $a,a+d,\ldots,a+(k-1)d$ with $d>0$. Erdős #142 asks for an independently specified function $f_k(N)$ such that $r_k(N)/f_k(N)\to1$ as $N\to\infty$. The registry entry edited November 27, 2026 still describes this as open even for $k=3$. In the August discussion James Leng asks whether one should expect a full-sequence asymptotic at all. Naming $r_k$ as its own equivalent gives no information. A useful intermediate target is to identify even the exponent governing $\log(N/r_k(N))$. [Problem and discussion](https://www.erdosproblems.com/forum/thread/142)

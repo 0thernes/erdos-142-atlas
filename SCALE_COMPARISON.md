@@ -1,3 +1,6 @@
+> **Current status / errata (added 2026-12-01, Lane E audit; the proof below is dated evidence from 2026-11-29 and is not rewritten).**
+> Live corrections and dispositions concerning this note are FINDINGS ACWIN and APROGTR (fixed), ADBL2 and ADBL3 (accepted) and MC09 (open: O'Bryant's $r_{k,D}$ counts degree-$D$ polynomial progressions, a different object from the bounded-difference density $\beta_k(D)$ used here). The certified values of $\beta_k(D)$ are in `BOUND_ZOO.csv` and `lab/out/beta3.csv`.
+
 ## Comparing bounded differences with the unrestricted extremum
 
 Fix $k\ge3$. Write $r(n)=r_k(n)$ for the largest size of a subset of $[n]=\{1,\dots,n\}$ containing no nonconstant $k$-term arithmetic progression, and $\delta(n)=r(n)/n$. For an integer $D\ge1$, let $f_{k,D}(n)$ be the analogous maximum when the forbidden common differences are $1,\ldots,D$. Write $\beta_k(D)=\lim_{n\to\infty} f_{k,D}(n)/n$. Partitioning an interval proves subadditivity of $f_{k,D}$, so this limit exists. The length $L_D=(k-1)D+1$ has a special role. It accommodates a progression of difference $D$, and every progression it accommodates has difference at most $D$.

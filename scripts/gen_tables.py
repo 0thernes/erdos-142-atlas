@@ -23,8 +23,8 @@ BOUNDS = [
     ("B005", "k=3", "r_3(N) <= N / (log N)^(1+c)", "Bloom-Sisask 2020", "upper", "broke log barrier", "verified", "arXiv 2007.03528"),
     ("B006", "k=3", "r_3(N) <= N (log log N)^5 / log N", "Sanders 2011", "upper", "log barrier", "verified", "Ann. Math. 174"),
     ("B007", "k=3", "r_3(N) = O(N / log log N)", "Roth 1953", "upper", "first nontrivial", "verified", "J. London Math. Soc. 28"),
-    ("B008", "k=3", "r_3(N) >= N exp(-(2 sqrt(ln(24/7))+o(1)) sqrt(ln N))", "EHPS 2024", "lower", "EHPS construction, natural logs", "reported", "arXiv 2406.12290"),
-    ("B009", "k=3", "r_3(N) >= N 2^(-(2 sqrt(log_2(24/7))+o(1)) sqrt(log_2 N))", "EHPS 2024", "lower", "base-2 form of B008", "reported", "arXiv 2406.12290"),
+    ("B008", "k=3", "r_3(N) >= N exp(-(2 sqrt(ln(24/7))+o(1)) sqrt(ln N))", "EHPS 2024", "lower", "EHPS construction, natural logs; superseded as best by ERB01/ERB02 (Elsholtz-Roth, arXiv:2611.40206v1, 2026-11-30, reported); row kept 2026-12-01 (Lane E, LE02)", "reported", "arXiv 2406.12290"),
+    ("B009", "k=3", "r_3(N) >= N 2^(-(2 sqrt(log_2(24/7))+o(1)) sqrt(log_2 N))", "EHPS 2024", "lower", "base-2 form of B008; superseded as best by ERB01/ERB02 (Elsholtz-Roth, arXiv:2611.40206v1, 2026-11-30, reported); row kept 2026-12-01 (Lane E, LE02)", "reported", "arXiv 2406.12290"),
     ("B010", "k=3", "r_3(N) >= N 2^(-(2.828+o(1)) sqrt(log_2 N))", "Behrend 1946", "lower", "classical sphere", "verified", "PNAS 32"),
     ("B011", "k=4", "r_4(N) <= N / (log N)^c", "Green-Tao 2017", "upper", "some c>0", "verified", "Mathematika 63"),
     ("B012", "k>=5", "r_k(N) <= N / exp((log log N)^(c_k))", "Leng-Sah-Sawhney 2024", "upper", "c_k>0, not summable", "verified", "arXiv 2402.17995"),
@@ -65,7 +65,7 @@ BOUNDS = [
     ("B045", "k=3", "I_3(N) exact to N=32; log2 I_3/r_3 in [1.60,1.78] at N=20..32", "canonical lab + Neon4", "entropy", "counting bridge data", "computer-assisted", "lab/out/entropy.json"),
     ("B046", "k=3", "|states(beta_3(D))| = I_3(2D) for D=1..16", "canonical lab (two implementations)", "identity", "state-space identity", "computer-assisted", "lab/out/results.json state_identity"),
     ("B047", "k=3", "r_3 exact to N=152 (C solver); max-set counts agree with OEIS A262347 through N=108", "opus track", "exact", "r_3(<=152) is below the OEIS A003002 bound 211, so it is not an extension; the counts agree with A262347 through 108, and A262347 already reaches 140, so they are not an extension either (E04)", "reported", "erdos142-opus-computation/results"),
-    ("B050", "k=3", "r_3(N) >= N exp(-C sqrt(log N)) eventually, for every C > 2 sqrt(ln(250/73)) = 2.219010118...", "555tery (Lean, Cairn C-58); replayed by Astra", "lower", "improves EHPS 2.220039; exponent stays 1/2; kernel-checked [propext, Classical.choice, Quot.sound]", "proof-checked", "seats/astra-constant-replay.md; github.com/555tery/quandle-orbit-series b5741cbf"),
+    ("B050", "k=3", "r_3(N) >= N exp(-C sqrt(log N)) eventually, for every C > 2 sqrt(ln(250/73)) = 2.219010118...", "555tery (Lean, Cairn C-58); replayed by Astra", "lower", "improves EHPS 2.220039; exponent stays 1/2; kernel-checked [propext, Classical.choice, Quot.sound]; superseded as best by ERB01/ERB02 (Elsholtz-Roth, arXiv:2611.40206v1, 2026-11-30, reported); row kept 2026-12-01 (Lane E, LE02); the Elsholtz-Roth abstract compares with EHPS, not with this constant", "proof-checked", "seats/astra-constant-replay.md; github.com/555tery/quandle-orbit-series b5741cbf"),
     ("B049", "k=3", "r_3(N) / (C N/(log N)^A) -> 0 for fixed real A and C>0", "Raghavan 2026; Codex deduction", "deduction", "Raghavan supplies the bound; Lean checks the generic exclusion lemma", "derived", "arXiv 2603.27045v3 Thm 1.4; seats/astra-formula-audit.md"),
 ]
 
@@ -216,6 +216,34 @@ BOUNDS.extend([
     ("AST427PER", "four-term cutoffs 27 to 34, periodic words of period at most 81", "maximum periodic density = 2/5",
      "Atlas, December 2026", "exact in restricted family", "14 occupied sites in period 35; all candidate weights above 2/5 exhausted for periods 28 through 81",
      "computer-assisted", "lab/cutoff27-period35/periods28-81.tsv; lab/cutoff27-period35/verify.py; arXiv:0907.2831; priority: unverified"),
+])
+
+# Lane E (2026-12-01): new lower bound (Elsholtz-Roth) and counting application (Yang).
+# Labels: reported (preprints, unrefereed, not replayed here). See docs/research/AUDIT_20261201_laneE.md.
+BOUNDS.extend([
+    ("ERB01", "k=3", "r_3(N) >= N exp(-(C'+o(1)) sqrt(ln N)) with C' = C sqrt(ln 2) < 2.17035",
+     "Elsholtz-Roth 2026 (preprint, submitted 2026-11-30)", "lower",
+     "natural-log form of ERB02; from the paper's enclosure 0.55499308 <= r_inf <= 0.55499309 the constant is 2.17034489 <= C'_inf <= 2.17034492 (Lane E recomputation); improves EHPS 2.220039 (B008) and 555tery 2.219010 (B050); exponent stays 1/2",
+     "reported", "arXiv:2611.40206v1 Thm 1.2 (abstract and theorem read 2026-12-01); not replayed"),
+    ("ERB02", "k=3", "r_3(N) >= N 2^(-(C+o(1)) sqrt(log_2 N)) with C = 2 sqrt(log_2(r_inf^-2)) < 2.60685",
+     "Elsholtz-Roth 2026 (preprint, submitted 2026-11-30)", "lower",
+     "base-2 form as printed; previous constant 2 sqrt(log_2(24/7)) = 2.666539 (B009); 2.60684988 <= C_inf <= 2.60684992 from the paper's enclosure of r_inf (Lane E recomputation)",
+     "reported", "arXiv:2611.40206v1 abstract; Thm 1.1(a), Thm 1.2"),
+    ("ERB03", "three-term progression-free subsets of (Z/mZ)^n, fixed m >= 2",
+     "r_3((Z/mZ)^n) >= (c m)^(n - O(log n)) with c = 0.554993 (r_inf in [0.55499308, 0.55499309])",
+     "Elsholtz-Roth 2026 (preprint, submitted 2026-11-30)", "lower",
+     "previous c = sqrt(7/24) = 0.540062 (Elsholtz-Proske-Sauermann lifting); explicit floor T_1000 gives c = 0.55497; includes F_p^n for fixed prime p",
+     "reported", "arXiv:2611.40206v1 abstract; Thm 1.1(b)-(c)"),
+    ("ERB04", "k=3, low-dimensional reducible sets",
+     "dimension 2, 3, 4 reducible sets give C < 2.65675, 2.62894, 2.62468 (base 2), i.e. C' < 2.21189, 2.18874, 2.18519 (natural logs)",
+     "Elsholtz-Roth 2026 (preprint, submitted 2026-11-30)", "lower",
+     "the two-dimensional set of area about 0.294313 > 7/24 already beats 555tery 2.219010 (B050); natural-log values are Lane E conversions C sqrt(ln 2), rounded to five places",
+     "reported", "arXiv:2611.40206v1 Thm 1.3"),
+    ("YAB01", "k >= 3 fixed; a_k(n) = number of k-AP-free subsets of [n]",
+     "a_k(n) = 2^((1+o(1)) r_k(n)) as n -> infinity through a set of logarithmic density one, chosen independently of k",
+     "Tianchi Yang 2026 (preprint, submitted 2026-11-29)", "counting",
+     "outlined application of hypergraph containers with deferred constraints, not a full proof; earlier: log a_k(n) = O_k(r_k(n)) for infinitely many n (Balogh-Liu-Sharifzadeh), for all n with constant one for infinitely many n when k >= 5 (Morris-Ortega-Rue)",
+     "reported", "arXiv:2611.39808v1 Sec. 5.2, Thm 5.2 (read 2026-12-01)"),
 ])
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
@@ -413,7 +441,7 @@ add("B03","issue","Everything","1/9 frontier outdated; Raghavan 1/6.","FRONTIER"
 add("B04","conflict","Psycho","OpenAI paper's all-k claim vs Lean weaker bound.","OpenAI docs 159; audit","statement fidelity","open","reported")
 add("B05","gap","Everything","k=4 gap; k>=5 gap; no uniform-in-k bound.","bound zoo","shapes","open","verified")
 add("B06","concern","Psycho","198-page AI paper unreviewed; seven seats no fatal gap but ~40 notes.","erdosproblemaday/day/3","referee","open","reported")
-add("B07","blindspot","Weird","Lower-bound constant 2.667 not optimal; no systematic optimization.","Kalai 2024","search","open","reported")
+add('B07', 'blindspot', 'Weird', 'Lower-bound constant 2.667 not optimal; no systematic optimization. Update 2026-12-01 (Lane E, LE02): systematic optimization now exists: 555tery (B050, 2.219010) and the Elsholtz-Roth tower of reducible sets (ERB01-ERB04, reported) lower the base-2 constant from 2.667 to below 2.60685 (natural 2.17035). Optimality of any constant remains open.', 'Kalai 2024', 'search', 'open', 'reported')
 add("B08","gap","All","Staircase not stated as conjecture.","Hunter comment","state O-C1","open","conjecture")
 add("B09","dilemma","Irrational","Behrend-optimal vs log-power vs intermediate; field split.","2009 poll; Kalai 2024","belief market","open","reported")
 add("B10","issue","Creepy","Exact values stop at 211/142/115/147; hard pocket 212.","OEIS","extend","open","verified")
@@ -475,7 +503,7 @@ add("M14","gap","Anything","No quantitative entropy decrement.","ergodic","progr
 add("M15","blindspot","Weird","No higher-order obstruction search.","U^{s+1}","search","open","derived")
 add("M16","gap","Weird","Quadratic vs cubic level sets untested.","Behrend","search","open","conjecture")
 add("M17","gap","Weird","No construction search beyond EHPS.","EHPS","optimize","open","derived")
-add("M18","gap","Irrational","No constant optimization.","2.667","search","open","derived")
+add('M18', 'gap', 'Irrational', 'No constant optimization. Update 2026-12-01 (Lane E, LE02): partly answered by B050 and ERB01-ERB04; no optimality theorem.', '2.667', 'search', 'open', 'derived')
 add("M19","concern","Psycho","AI proof search unverified.","OpenAI","audit","open","reported")
 add("M20","issue","Illogical","Proof assistants not used for KM.","Lean","formalize","open","derived")
 add("M21","gap","Creepy","No certified exact-value pipeline.","Ergezer","DRAT","open","reported")
@@ -627,11 +655,11 @@ add('GR39','gap','Unknown',"Certificates: the atlas's exact r_k values (OEIS-sou
 add('GR40','blindspot','Opposite',"Supersaturation 'locking' lens (opposite of extremal): m(N,t) = min number of 3-APs in a subset of [N] of size r_3(N)+t. Exact CP-SAT values N=3..36: m(N,1) for N=3..36: 3:1, 4:2, 5:4, 6:2, 7:1, 8:1, 9:2, 10:1, 11:2, 12:1, 13:2, 14:4, 15:3, 16:2, 17:2, 18:1, 19:1, 20:2, 21:1, 22:1, 23:1, 24:2, 25:1, 26:2, 27:1, 28:1, 29:1, 30:3, 31:2, 32:3, 33:3, 34:2, 35:1, 36:3; m(N,2) for N=6..35: 6:6, 7:4, 8:2, 9:4, 10:3, 11:4, 12:3, 13:6, 14:8, 15:7, 16:5, 17:4, 18:4, 19:3, 20:5, 21:4, 22:3, 23:2, 24:4, 25:4, 26:5, 27:4, 28:4, 29:3, 30:5, 31:4, 32:6, 33:5, 34:4, 35:4. N with m(N,1)=1 (some extremal set + one point creates exactly one AP): 3,7,8,10,12,18,19,21,22,23,25,27,28,29,35. Theorem-level reformulation (derived): m(N,1) = min over maximum AP-free S and x not in S of the number of 3-APs through x in S+{x}; so m(N,1)>=2 iff every extremal set is '2-saturated'.",'seat R40 (seats/grok-report.md); lab/g4_supersat_3_80.json','extend; compare with Croot-type supersaturation','open','computer-assisted')
 add('GR41','gap','Bizarre','Maker-Breaker k-AP game on [N] (Maker wins by claiming a k-AP): thresholds k=3: Maker-first 5, Breaker-first 10 (reproduces Neon C13); k=4: Maker-first 13 (validated by naive minimax), Breaker-first 17 (not independently validated); k=5: Maker-first threshold > 19 (Maker loses N=16..19; N=20 search killed at 1.6 GB). Thresholds are monotone in N (extra cells never hurt Maker). Positional-game thresholds grow far slower than vdW numbers (W(4)=35, W(5)=178), a Maker advantage the atlas does not track.','seat R41 (seats/grok-report.md); lab/g3_maker_breaker.json; lab/g3b.log; neon4 C13 (overlaps neon C13, rn/08b)','validate 17; push k=5','open','computer-assisted')
 add('GR42','hole','Meta',"No regression test for table consistency: repo lab/tests has no subadditivity, increment-in-{0,1}, k-monotonicity or sandwich test, and does have a test (test_salem_spencer_two_limits) encoding an error (R24). This seat's g1 checks found 0 violations across OEIS A003002-A003005 and all 24 beta entries.",'seat R42 (seats/grok-report.md); repo lab/tests/test_lab.py; lab/g1_consistency.json (overlaps R24)','add g1 checks to CI','open','verified')
-add('GR43','blindspot','Unusual',"Tao's crowdsourced optimization-constants page has entries for cap sets etc. but no 'Behrend constant' (best c in r_3(N) >= N exp(-c sqrt(log N)), currently 2.220039 natural). Proposing an entry upstream is an owner decision only. Update: the best proved coefficient is now 2 sqrt(ln(250/73)) = 2.219010 (555tery, Lean, B050; unrefereed), improving EHPS 2.220039. Draft upstream text: /workspace/erdos142/upstream_tao.md (owner decision).",'seat R43 (seats/grok-report.md); fetch/optprob.html','owner decides','open','verified')
+add('GR43', 'blindspot', 'Unusual', "Tao's crowdsourced optimization-constants page has entries for cap sets etc. but no 'Behrend constant' (best c in r_3(N) >= N exp(-c sqrt(log N)), currently 2.220039 natural). Proposing an entry upstream is an owner decision only. Update: the best proved coefficient is now 2 sqrt(ln(250/73)) = 2.219010 (555tery, Lean, B050; unrefereed), improving EHPS 2.220039. Draft upstream text: /workspace/erdos142/upstream_tao.md (owner decision). Update 2026-12-01 (Lane E, LE02): superseded as best by Elsholtz-Roth arXiv:2611.40206v1 (reported, unrefereed, not replayed): C' = C sqrt(ln 2) < 2.17035 in natural logs, C < 2.60685 in base 2 (BOUND_ZOO ERB01-ERB02). 2.219010 (B050) and 2.220039 (B008) are previous constants, not the best.", 'seat R43 (seats/grok-report.md); fetch/optprob.html', 'owner decides', 'open', 'verified')
 add('GR44','issue','Bizarre',"PORTALS 'game theory' row is about strategic/economic games, not positional (Maker-Breaker/Hales-Jewett-Erdos-Selfridge) games, which are the actually load-bearing combinatorial-game portal (R41).",'seat R44 (seats/grok-report.md); PORTALS.csv (overlaps R41)','add positional-games row type=theorem','open','derived')
 add('GR45','issue','Meta','FINDINGS S07 is classed error but describes two defensible conventions (a disagreement); by AGENTS definitions it is a conflict.','seat R45 (seats/grok-report.md); FINDINGS S07 (overlaps S07)','reclass','open','derived')
 add('GR46','concern','Uncanny Valley','Base-rate calibration: the OpenAI preprint listing has 761 entries; at that volume, per-paper human verification is impossible and a single headline claim (exp(-c(log N)^eps) for all k) should stay paper-only until digested. The atlas sometimes cites the headline without the label.','seat R46 (seats/grok-report.md); fetch/openai_preprints.txt (761 entries); fetch/oai_paper.pdf (198 pp, sha256 481eaf77..c59be) (overlaps B04, B28)','label every mention','open','verified')
-add('GR47','error','Unreasonable',"Behrend's 1946 construction shape N exp(-2.3548 sqrt(log N)) (constant 2 sqrt(2 ln 2)) is already REFUTED as an asymptotic formula for r_3: EHPS gives r_3 >= N exp(-(2.220039+o(1)) sqrt(log N)), which is larger by exp(0.13 sqrt(log N)) -> infinity. So 'Behrend is the answer' cannot mean Behrend's formula; at most the exponent 1/2. Since B050 (555tery, proof-checked replay) the best lower-bound coefficient is 2.219010, so the margin is even larger.",'seat R47 (seats/grok-report.md); lab/g6_formula_screen.json; BOUND_ZOO B008',"fix wording in ATLAS 'Behrend optimal' passages",'open','derived')
+add('GR47', 'error', 'Unreasonable', "Behrend's 1946 construction shape N exp(-2.3548 sqrt(log N)) (constant 2 sqrt(2 ln 2)) is already REFUTED as an asymptotic formula for r_3: EHPS gives r_3 >= N exp(-(2.220039+o(1)) sqrt(log N)), which is larger by exp(0.13 sqrt(log N)) -> infinity. So 'Behrend is the answer' cannot mean Behrend's formula; at most the exponent 1/2. Since B050 (555tery, proof-checked replay) the best lower-bound coefficient is 2.219010, so the margin is even larger. Update 2026-12-01 (Lane E, LE02): the best reported lower-bound coefficient is now C' < 2.17035 (Elsholtz-Roth, ERB01, reported), so the margin over Behrend's 2.3548 is larger still; 2.219010 (B050) remains the best kernel-checked coefficient.", 'seat R47 (seats/grok-report.md); lab/g6_formula_screen.json; BOUND_ZOO B008', "fix wording in ATLAS 'Behrend optimal' passages", 'open', 'derived')
 add('GR48','bug','Uncanny Valley','Fake-proof screen built (g6): candidate F = N exp(-(a L^theta + b log L)), L=log N, is refuted unless theta>=1/6 (Raghavan, if correct), theta>0 (Kelley-Meka), and theta<1/2 or (theta=1/2, a<=2.220039) (EHPS). An earlier draft of the screen used finite-N numerics and wrongly rejected N exp(-(log N)^0.1) under Kelley-Meka: logged as a self-caught bug, fixed by exact asymptotic rules.','seat R48 (seats/grok-report.md); lab/g6_formula_screen.py docstring; json',"use as gate for any 'proof' submission",'fixed','derived')
 add('GR49','problem','Meta','Tooling limits on the box: no Lean toolchain (no kernel checks of R30/R31); no make/g++ (CaDiCaL not built natively; pysat bindings used); OEIS b-file fetch flaky (needed a user-agent); no pandoc/weasyprint (PDF via headless Chrome instead); ~2 GB RAM (k=5 Maker-Breaker killed at N=20).','seat R49 (seats/grok-report.md); lab/watchdog.log; lab/README.md','rerun on bigger machine with Lean','open','verified')
 add('GR50','issue','Meta',"FORMALIZATION.md (line 121) proposes 'axiom erdos_142.answer_pos : forall k N, 3 <= k -> 0 < erdos_142.answer k N'. Adding a custom axiom about a sorry-defined constant pollutes #print axioms for every downstream proof, and by R30 positivity is already forced eventually by IsEquivalent; the axiom is unnecessary.",'seat R50 (seats/grok-report.md); FORMALIZATION.md line 121; R30 (overlaps S03, S13, R30)','drop the axiom','open','derived')
