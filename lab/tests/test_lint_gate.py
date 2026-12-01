@@ -69,6 +69,7 @@ class ProseAndStructure(unittest.TestCase):
         """A prize amount and a ticker carry a literal dollar sign."""
         self.assertEqual([], list(LINT.lint("The prize was **$10,000** in 1979.")))
         self.assertEqual([], list(LINT.lint("Pay with $TSOTCHKE tokens.")))
+        self.assertIn("odd-dollar", {kind for _, kind, _ in LINT.lint("Assume $2x + y.")})
         self.assertEqual([], list(LINT.lint('Estimates were "$500"/$1000 and $5M.')))
 
     def test_git_porcelain_marker_is_distinct_from_corrupt_prose(self) -> None:

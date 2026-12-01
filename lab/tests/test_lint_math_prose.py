@@ -40,7 +40,7 @@ class MathProse(unittest.TestCase):
                    "$x is unclosed", [(2, "odd-dollar")])
 
     def test_prize_notation_and_unclosed_numeric_expression(self):
-        self.check('**$1000**, "$10,000", $500/$1000 and US$5M.\n'
+        self.check('**$1000**, "$10,000", $500/$1000, US$5M and $10000/open.\n'
                    '$5x is missing its closing delimiter.', [(2, "odd-dollar")])
 
     def test_git_status_cell_and_question_in_prose(self):

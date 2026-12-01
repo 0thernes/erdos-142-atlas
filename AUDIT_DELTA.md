@@ -1,19 +1,20 @@
 # Change in inventory coverage
 
-Comparison with the inventory deposited at `0ea7837cb44ab372b7af4b0228c1e76ce6a12cb9`. [New inventory and source revision](AUDIT_REVIEW.md)
+Comparison with the inventory deposited at `831740fcacfe023960adf445a28645020d6b74f3`. [New inventory and source revision](AUDIT_REVIEW.md)
 
 Added and removed paths describe the difference between the two inventories. Earlier working-tree inventories included local files outside the published Git snapshot. A change in coverage can also reflect the scanner's recognition of additional source formats.
 
 | Metric | Previous inventory | New inventory | Delta |
 |---|---:|---:|---:|
-| Files | 1709 | 1709 | +0 |
-| MB | 61.19 | 61.20 | +0.01 |
-| Text lines | 410,566 | 410,677 | +111 |
-| Added paths | — | 0 | |
+| Files | 1709 | 1710 | +1 |
+| MB | 61.20 | 60.59 | -0.61 |
+| Text lines | 410,677 | 411,057 | +380 |
+| Added paths | — | 1 | |
 | Removed paths | — | 0 | |
 
 ## Added paths (first 80)
 
+- `grok-dossier/certs/check_r3_claim.py`
 
 ## Removed paths
 
@@ -34,7 +35,7 @@ Added and removed paths describe the difference between the two inventories. Ear
 | `evals` | 1 | 1 | +0 |
 | `examples` | 1 | 1 | +0 |
 | `google-ai-search` | 9 | 9 | +0 |
-| `grok-dossier` | 248 | 248 | +0 |
+| `grok-dossier` | 248 | 249 | +1 |
 | `lab` | 306 | 306 | +0 |
 | `lean` | 21 | 21 | +0 |
 | `mcode-lab` | 47 | 47 | +0 |

@@ -28,13 +28,13 @@ CODE_SPAN = re.compile(r"(?<!\x60)(\x60+)(?!\x60).*?(?<!\x60)\1(?!\x60)", re.DOT
 INLINE_MATH = re.compile(r"(?<![\\$])\$(?![\s$])(?:\\.|[^\\$])*?(?<!\s)\$(?![\d$])", re.DOTALL)
 URL_OR_PATH = re.compile(
     r"https?://[^\s<>]+|(?<!\w)[A-Za-z]:(?P<sep>[\\/])(?:[^\\/:*?\"<>|\n]*(?P=sep))*[^\s\\/<>|]*"
-    r"|(?<!\w)(?:[\w.-]+/)+[\w./-]+"
+    r"|(?<![\w$])(?:[\w.-]+/)+[\w./-]+"
 )
 ASCII_OPERATOR = re.compile(r"<=|>=|->")
 ASCII_NAME = re.compile(r"\bErdos\b")
 CURRENCY = re.compile(
     r"\$\d+(?:,\d{3})*(?:\.\d+)?(?:[KMB])?"
-    r"(?=$|[\s.,;:!?/)\]\"'”’*_])"
+    r"(?=$|[\s.,;:!?/)\]\"'”’*_–—-])"
 )
 BASELINE = ROOT / "scripts" / "lint_baseline.json"
 TICKER = re.compile(r"\$[A-Z][A-Z0-9_]{2,}")
