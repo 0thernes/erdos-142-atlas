@@ -604,11 +604,24 @@ def page_lean() -> str:
     )
     cov_url = file_url("grok-dossier/lean-coverage/coverage.tsv")
     inner = (
-        "<p>Lean coverage of the formalizable claims in the papers and register, generated from "
-        "<a href=\"%s\"><code>coverage.tsv</code></a> at build time. "
-        "Current tally, %d rows: %s. Open statements that are not yet theorems live in "
-        "<code>GrokChallenges.lean</code> as definitions and propositions, with no sorry.</p>\n%s"
-        % (esc(cov_url), f["coverage_total"], summary, table)
+        "<p>The <a href=\"%s\">paper coverage register</a> follows %d selected claims. "
+        "Their current statuses are %s. Expand a proof scope to see the assumptions and outstanding work.</p>"
+        "<p><a href=\"%s\">Project formalization guide</a> · <a href=\"%s\">Research and proof obligations</a> · "
+        "<a href=\"%s\">Open Lean challenges</a></p>"
+        "<h2 id=\"g2-counter\">What does a finite SAT result prove?</h2>"
+        "<p>Consider the sites 1, 2, 3 and 4. Choosing 1, 2 and 4 avoids a three-term arithmetic progression. "
+        "Choosing all four includes 1, 2 and 3. The maximum here is three.</p>"
+        "<p>For the general problem, the progression clauses forbid a full progression and the counter clauses "
+        "require at least a chosen number of sites. Lean proves the equivalence in both directions for progression "
+        "lengths of at least two and positive thresholds up to the interval length. The archive replay checks "
+        "the concrete variable numbers, clause order and serialized formulas for 312 cases. "
+        "<a href=\"%s\">Lean theorem</a> · <a href=\"%s\">Proof and example</a> · <a href=\"%s\">Encoding replay</a> · "
+        "<a href=\"%s\">SAT certificates</a></p>\n%s"
+        % (esc(cov_url), f["coverage_total"], summary, esc(file_url("FORMALIZATION.md")),
+           esc(file_url("LEAN_WILLS.md")), esc(file_url("grok-dossier/lean-ci/proofs/GrokChallenges.lean")),
+           esc(file_url("lean/G2SequentialCounter.lean")), esc(file_url("lab/astra_audit/encoding-proof.md")),
+           esc(file_url("lab/astra_audit/check_lean_clauses.py")),
+           esc(file_url("grok-dossier/lab/verified_sat/README.md")), table)
     )
     body = companion_body("Lean coverage", "lean.html", inner)
     return wrap_page("Lean coverage \u00b7 Erd\u0151s #142 Atlas", body,
