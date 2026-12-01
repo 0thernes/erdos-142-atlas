@@ -64,6 +64,7 @@ SQ = math.sqrt
 def _constants():
     """name -> (value, base, description).  Every value is recomputed here."""
     r_inf_lo = 0.55499308  # Elsholtz-Roth Thm 1.1(a): 0.55499308 <= r_inf <= 0.55499309
+    r_inf_hi = 0.55499309
     c_er_b2 = 2 * SQ(math.log2(r_inf_lo ** -2))  # Thm 1.2 bound on C (base 2)
     return {
         "EHPS_nat": (2 * SQ(math.log(24 / 7)), "e", "2 sqrt(ln(24/7)), EHPS 2024"),
@@ -75,6 +76,12 @@ def _constants():
         "ER_b2": (c_er_b2, "2", "Elsholtz-Roth C = 2 sqrt(log2 r_inf^-2) < 2.60685"),
         "ER_nat": (c_er_b2 * SQ(LN2), "e", "Elsholtz-Roth C' = C sqrt(ln 2) < 2.17035"),
         "ER_c": (r_inf_lo, "-", "Elsholtz-Roth c = r_inf in [0.55499308, 0.55499309]"),
+        # the other end of the enclosure, so either printed endpoint is recognised
+        "ER_c_hi": (r_inf_hi, "-", "upper end of the r_inf enclosure"),
+        "ER_b2_lo": (2 * SQ(math.log2(r_inf_hi ** -2)), "2", "C_inf from the upper end of the r_inf enclosure"),
+        "ER_nat_lo": (2 * SQ(math.log2(r_inf_hi ** -2)) * SQ(LN2), "e", "C'_inf from the upper end of the r_inf enclosure"),
+        # MC17 checks the rounded base-2 EHPS constant against the natural one
+        "EHPS_b2_rounded_nat": (2.667 * SQ(LN2), "e", "2.667 sqrt(ln 2), FINDINGS MC17"),
         "EPS_c": (SQ(7 / 24), "-", "sqrt(7/24), Elsholtz-Proske-Sauermann"),
         "sqrt_ln2": (SQ(LN2), "-", "sqrt(ln 2)"),
         # FINDINGS GR-row candidate torus set: mu = 44111015246018168349116613089 / 5184 * 10^-26
@@ -164,9 +171,10 @@ def textual_checks(out, files):
                     and not re.match(r"\s*#+ M\d+", line):
                 rec(out, "S", rel, i, "stale", "1/9 (Bloom-Sisask 2023) stated without marking it superseded by Raghavan 1/6")
             # S: lower-bound constant called best without Elsholtz-Roth
-            if re.search(r"2\.21901|2\.220039|555tery|250/73|24/7", line) and BEST_WORD.search(line) \
+            if re.search(r"2\.21901|2\.220039|2\.667|2\.6665|555tery|250/73|24/7", line) and BEST_WORD.search(line) \
                     and not ER_MENTION.search(line) and re.search(r"lower|construction|constant|Behrend", line, re.I):
-                rec(out, "S", rel, i, "stale",
+                # FINDINGS rows and their CLAIMS mirror are dated evidence: report, do not demand a rewrite
+                rec(out, "S", rel, i, "note" if rel in ("FINDINGS.tsv", "CLAIMS.md") else "stale",
                     "EHPS/555tery lower-bound constant presented as best/current/frontier; superseded as best by "
                     "Elsholtz-Roth arXiv:2611.40206 (C' < 2.17035, reported)")
 

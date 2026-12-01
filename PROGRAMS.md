@@ -129,7 +129,7 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 
 ## P14 — Dedupe (VOI H, cost M)
 
-**Question.** Can the findings register (154 rows when this program was written; 571 on 2026-12-01) be merged into a stable claim graph without losing conflicts?
+**Question.** Can the findings register (154 rows when this program was written; the live count is printed by `scripts/gen_tables.py`) be merged into a stable claim graph without losing conflicts?
 **First experiment.** Implement the ten-pass dedupe on `FINDINGS.tsv`; classify cycles; produce the fixed point; test idempotence.
 **Success.** A stable graph; a self-audit; no lost conflicts.
 **Failure.** The graph has vicious cycles; the schema is insufficient.

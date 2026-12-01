@@ -5,7 +5,7 @@ date: "November 29, 2026"
 ---
 
 > **Current status / errata (added 2026-12-01, Lane E audit; the report below is dated evidence from 2026-11-29 and is not rewritten).**
-> The live registers are `BOUND_ZOO.csv`, `FINDINGS.tsv` and `CLAIMS.md`; the current frontier summary is in `ATLAS.md` and in the errata block of `FRONTIER.md`. Since this report the three-term lower-bound constant has become $2\sqrt{\log(250/73)}\approx2.219010$ (555tery, kernel-checked, B050) and, reported only, $C\sqrt{\log2}<2.17035$ (Elsholtz–Roth, arXiv:2611.40206v1, ERB01). The bounded-difference ladder now runs well past the cutoffs discussed here (see `AGENTS.md` and `lab/out/beta3.csv`). Erdős #142 remains open.
+> The live registers are `BOUND_ZOO.csv`, `FINDINGS.tsv` and `CLAIMS.md`; the current frontier summary is in `ATLAS.md` and in the errata block of `FRONTIER.md`. Since this report the three-term lower-bound constant has become $2\sqrt{\log(250/73)}\approx2.219010$ (555tery, kernel-checked, B050) and, reported only, $C\sqrt{\ln 2}<2.17035$ (Elsholtz–Roth, arXiv:2611.40206v1, ERB01). The bounded-difference ladder now runs well past the cutoffs discussed here (see `AGENTS.md` and `lab/out/beta3.csv`). Erdős #142 remains open.
 
 ## The question and the result of this investigation
 

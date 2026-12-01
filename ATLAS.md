@@ -490,7 +490,7 @@ The teorth database records #3 as `open (Lean)` with the note: "Linked as the fo
 | 19 | Unreasonable | 1/6 vs 1/2; method lock-in; 198 pages vs 1.1M lines; the cost of scale change. |
 | 20 | Meta | Three fixed points; corecursive dedupe; the finite-range lattice as a dedupe case study. |
 
-The full 80-lens index is in `ZONES.csv`; the 88 portals in `PORTALS.csv`; the 571 findings in `FINDINGS.tsv` (counts on 2026-12-01; the generator `scripts/gen_tables.py` prints the live counts).
+The full 80-lens index is in `ZONES.csv`; the 88 portals in `PORTALS.csv`; the findings in `FINDINGS.tsv` (the generator `scripts/gen_tables.py` prints the live row counts).
 
 ---
 
@@ -539,7 +539,7 @@ The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings o
 | P11 | O-C1 staircase | constants k=3..16; data collapse | support/refute | M | H |
 | P12 | Constant search | optimize EHPS/digit systems | c<2.17035 (c<2.220 met by 555tery and Elsholtz–Roth) | M | M |
 | P13 | Belief market | 2009 poll replication; seats; Brier | calibration | L | M |
-| P14 | Dedupe | finite-range lattice + the findings register (571 rows on 2026-12-01) | stable graph | M | H |
+| P14 | Dedupe | finite-range lattice + the findings register (live count printed by `scripts/gen_tables.py`) | stable graph | M | H |
 | P15 | Source spine | 100 sources; dates; tiers | living survey | L | H |
 
 **Signposts.** A new upper bound with exponent >1/6; a construction with constant <2.220 (met: 555tery 2.219010, kernel-checked; Elsholtz–Roth <2.17035, reported); a construction with natural-log constant below 2.17035; a proof of slow variation; a persistent dip in β; an all-N entropy ratio; a no-limit theorem; a formal fix accepted; a verified Kıral claim; a new k=3 lower bound.

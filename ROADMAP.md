@@ -5,8 +5,8 @@
 ## Now
 
 - [x] Correct the frontier to Raghavan 1/6; archive the 1/9 snapshot.
-- [x] Build the findings register (154 rows in v0.1; 571 rows on 2026-12-01).
-- [x] Build the bound zoo, 80 lenses and the portals (42 bounds and 60 portals in v0.1; 133 bound rows and 88 portals on 2026-12-01).
+- [x] Build the findings register (154 rows in v0.1; the live count is printed by `scripts/gen_tables.py`).
+- [x] Build the bound zoo, 80 lenses and the portals (42 bounds and 60 portals in v0.1; live counts are printed by `scripts/gen_tables.py`).
 - [x] Run the lab: exact values, defect, β_3(D), dedupe 54/202 (β_3(D) now through D=18 in `lab/out/beta3.csv`).
 - [x] Write the Lean vacuity audit and the `3≤k` patch proposal.
 - [x] Add the seats and merge protocol.
