@@ -12,9 +12,26 @@ from pysat.formula import CNF
 from pysat.solvers import Solver
 
 import prove_cyclic
+import check_receipts
 
 
 class CyclicReplayTests(unittest.TestCase):
+    def test_archive_rejects_invalid_metadata(self):
+        rows = check_receipts.load()
+        self.assertEqual(check_receipts.check(rows), [])
+        for field, value in (("cnf_sha256", "x" * 64), ("lrat_bytes", True),
+                             ("P", None), ("D", 22.0), ("cake_exit", 1)):
+            with self.subTest(field=field):
+                self.assertTrue(check_receipts.check([dict(rows[0], **{field: value}), *rows[1:]]))
+
+    def test_cnf_mismatch_stops_before_solver(self):
+        row = next(r for r in check_receipts.load() if r["P"] == 35)
+        with TemporaryDirectory() as temp, patch.object(prove_cyclic.subprocess, "run") as run:
+            with self.assertRaisesRegex(ValueError, "differs from the archived instance"):
+                prove_cyclic.solve_one(35, 4, 22, Path(temp), Path("solver"), Path("checker"),
+                                       dict(row, cnf_sha256="0" * 64))
+            run.assert_not_called()
+
     def exercise(self, folder, solver=(20, "s UNSATISFIABLE"), checker=(0, "s VERIFIED UNSAT"), proof=b"trace"):
         def run(command, **kwargs):
             if command[0] == "cadical":

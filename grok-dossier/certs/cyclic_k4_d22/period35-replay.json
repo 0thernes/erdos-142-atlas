@@ -1,0 +1,33 @@
+{
+  "label": "computer-assisted",
+  "date_pt": "2026-12-01",
+  "input_archive_sha256": "8749481952398d597246b7808e48d48853434ae5041d55610beae3c800131fdb",
+  "command": "python -B grok-dossier/certs/cyclic_k4_d22/prove_cyclic.py --from-P 35 --to-P 35 --out OUTPUT --cadical CADICAL --cake-lpr CAKE_LPR",
+  "python": "3.12.3",
+  "python_sat": "1.9.dev25",
+  "cadical_version": "2.1.2",
+  "cadical_executable_sha256": "8e92f427cfb72072fc605ec6d5f641443c35921b29c39ab2f027776cd533afce",
+  "cake_lpr_revision": "033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2",
+  "cake_lpr_assembly_sha256": "d20ceae0d8fe973a03a1ba8db623b2594161721ab9091305ae60cd581dcc78f7",
+  "cake_lpr_executable_sha256": "29e02af756c1f0fc4ccac78e9a908e0d8ef01201786f257f1b27b26603390798",
+  "receipt": {
+    "k": 4,
+    "D": 22,
+    "P": 35,
+    "w": 15,
+    "vars": 216,
+    "clauses": 1337,
+    "cnf_bytes": 19830,
+    "lrat_bytes": 44743490,
+    "solve_s": 10.9,
+    "cake_s": 5.94,
+    "cadical": "UNSATISFIABLE",
+    "cake_lpr": "s VERIFIED UNSAT",
+    "cnf_sha256": "9a13d0d3b0deec075add24958530ae161eee5543b92e9fb0a074e12dbf7d7727",
+    "lrat_sha256": "dcdb26394c1dda7cccd160b20e25cbdb50570d2d52d8d5c49cf71153278e6424",
+    "cadical_exit": 20,
+    "cake_exit": 0,
+    "archived_lrat_match": false
+  },
+  "driver_sha256": "f07b62c32c332e1bac6863af93dfc4b1c997231f87957a2ca5bae55001659ec4"
+}

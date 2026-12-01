@@ -28,6 +28,21 @@ Timeouts in the script are 300 s for \(P\le 40\) and 1200 s for \(P\ge 41\).
 Compare the resulting `/tmp/cyc_k4_d22/results.jsonl` hashes with
 `results.jsonl` in this directory. Do not commit the `.lrat` files.
 
+## Independent period-35 replay
+
+**Computer-assisted, 1 December 2026.** With Python 3.12.3 and
+`python-sat==1.9.dev25`, the period-35 run regenerated the 216-variable,
+1,337-clause CNF with its archived SHA-256. CaDiCaL 2.1.2 emitted a different
+44,743,490-byte LRAT for the same formula. The CakeML checker accepted this
+proof. This excludes cyclic supports of weight 15 or greater at period 35
+and cutoff 22. The [replay receipt](period35-replay.json) records the command,
+executable digests, proof digest and exit statuses. Add `--from-P 35 --to-P 35`
+to the command above to repeat this case.
+
+The driver requires CaDiCaL to return 20 with one UNSAT verdict, a nonempty
+trace for the archived CNF, and the checker to return zero with one verified
+UNSAT verdict. It reports whether the new trace matches the archived trace.
+
 ## Check (no solvers)
 
 ```
