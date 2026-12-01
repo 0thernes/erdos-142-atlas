@@ -13,7 +13,7 @@ Three categories: **closed** (fixed, decided with a recorded reason, accepted, r
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 12 | 2 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 32 | 19 | 13 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 505 | 130 | — | 375 | 376 |
+| D. Findings register | FINDINGS.tsv | 510 | 134 | — | 376 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,7 +22,7 @@ Findings rows are the research register itself: an open row is an open research 
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 12.
 
-Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 150, MCode lane 31, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 4.
+Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 151, MCode lane 31, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 4.
 
 ## A. Sweep items
 
@@ -325,7 +325,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | X36 | concern | reported | open | Neon4 LP dual hierarchy is non-monotonic at N=40: a finer relaxation can give a worse bound; naive dual bounds can mislead. | neon4-dossier lab probe_opposite_duals | hierarchy theory |
 | X37 | issue | reported | open | MiniMax 3.1 Pro joined the seat roster; mcode-lab white paper and frontier classification pending canonical merge. | seats/PROVENANCE.md | P14 merge |
 
-### Grok (150)
+### Grok (151)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
@@ -479,6 +479,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | GR203 | problem | computer-assisted | open | Direct round-two Sherali-Adams certificate at N=26 (pure linear relaxation U of GR171/GR172; Grok LP formulation, HiGHS): 1023 dual terms over 223600 constraint rows, LP value 12.33722729, integer dual over denominator 10^7 giving U(26) <=… | grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json; grok-dossier/tsotchke-lab/results/sa_r2_cert_c.out; neon4-dossier/lab/verify_… | none; cite 0.47450945 as the current limit bound where the N=25 value is quoted |
 | GR204 | issue | verified | open | Lean (Grok, round 4): kernel-checked proofs for two quarantined sorries in the FV/opus drafts, kept in Grok-owned files and handed off. (1) GrokFV.exists_free_not_summable = step (A3) of FV142BridgeA (block gluing along every third dyadic… | grok-dossier/lean-ci/proofs/GrokFV142A3.lean; grok-dossier/lean-ci/proofs/GrokFV142Variants.lean; grok-dossier/lean-ci/proofs/HANDOFF.md; g… | FV/opus owner: paste the proofs in place of the sorries and lower FENCED_SORRY_CAPS (BridgeA 1->0, Variants 7->6) |
 | GR205 | problem | computer-assisted | open | New upper bound beta_4(22) <= 13/31 (approx 0.419355), improving 7/16 (Neon C38): 31*f_{4,22}(n) <= 13n + 178 for all n (positive-prefix induction, weights 18 per one and -13 per zero). Bracket now 11/27 <= beta_4(22) <= 13/31. Three agree… | grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt; grok-dossier/lab/prefix_cert/grok_prefix.cpp; grok-d… | quote [11/27, 13/31] wherever [11/27, 7/16] appears (P1 Table 2, P5 Q4, Neon C38 owner may update C38) |
+| GR207 | issue | verified | open | Lean coverage (round 4): (1) grok-dossier/lean-core/GrokFinite.lean, generated from the OEIS b-files, core Lean 4.35.0 with no Mathlib, 69 theorems closed by decide +kernel: r_3(N) for N<=12, r_4(N) and r_5(N) for N<=11, erratum E19 (r_4(7… | grok-dossier/lean-core/GrokFinite.lean; grok-dossier/lean-core/gen_finite.py; grok-dossier/lean-core/run.sh; .github/workflows/grok-lean-co… | prove the rk = maxCard bridge; prove Stmt_Thm5_3 lower half |
 
 ### MCode lane (31)
 
@@ -502,9 +503,9 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | MC20 | conflict | derived | open | NAME COLLISION INSIDE THE DUMP. Twin sets means mutual-blindness pairs with the cross-insulation constraints 2B against A+A and 2A against B+B both empty in block 29 object 6, but the batch-2 summary and Option C use twin for merely disjoi… | google-ai-search/INDEX.md blocks 29, 33 and 37; google-ai-search/IDEAS.md section B; lab/EXPERIMENTS_2026-11-30.md E2 | name the two objects separately |
 | MC21 | error | verified | open | The Google-AI dump's r_3(20) witness {1, 2, 4, 5, 10, 11, 13, 14, 20} is NOT 3-AP-free: it contains (2, 11, 20), since 2 + 20 = 22 = 2*11. The VALUE r_3(20) = 9 is correct (OEIS A003002), but the witness offered as evidence is invalid and… | google-ai-search/INDEX.md blocks 21, 23 and 25; the 13 printed witnesses re-checked against the OEIS A003002 b-file at opus-dossier/data/b0… | replace the invalid witness; keep 9 as the value |
 | MC22 | bug | verified | open | The dump's Klein-bottle computation is internally inconsistent. It DEFINES the twisted progression as (2N+2) - (a+c) = 2b but COMPUTES it with 2(N+2): at N = 20 that is 44 instead of 42. Its claimed twisted progression (10, 14, 20) survive… | google-ai-search/INDEX.md block 28 (definition at lines 1578-1614 and the live computation 2.2.1); the reflection x -> N+1-x applied to (2,… | recompute r_3^KB with the defined constant 2N+2 and require the midpoint to differ from both endpoints |
-| MC25 | problem | computer-assisted | open | The atlas's Section 5 obstruction tower (Fourier, Bohr, Heisenberg, k-step nilmanifold) is a narrative that had never been numerically tested. COMB-041 tests its k = 4 rung with tsotchke's prebuilt libirrep.dll: the maximum density of 4-AP… | mega-atlas research/runs/COMB-041_tsotchke_attacks (COMB-041); BOUND_ZOO MCB12, MCB13 | extend to m = 5 and m = 7 with a stronger solver, then test the k = 5 rung (3-step nilmanifold) |
+| MC25 | problem | computer-assisted | open | Under the four-distinct-terms convention, the optimum in H_4 is 32 of 64, independently confirmed by parity exhaustion. COMB-041 used SciPy/HiGHS for the finite group optimization and libirrep for separate representation checks. Its cyclic… | mega-atlas research/runs/COMB-041_tsotchke_attacks; MCB12, MCB13; AHEIS1, AHEIS6; original interpretation in atlas revision 02dd73e | Determine the exact H_5 affine optimum within the published interval [42,44] (AHEIS4). |
 | MC27 | problem | computer-assisted | open | At t=40, the Cantor support uniquely maximizes return to the origin among all 20 maximum progression-free defect sets in [1,40]. Fifteen other maximum supports have a lower position-coin participation number. The original comparison includ… | lab/comb042_replay/README.md; MCB15; original interpretation at revision 4b9cf15 | Determine how the rankings change with observation time and with the transport observable. |
-| MC28 | problem | computer-assisted | open | COMB-043 removes the size confound from the COMB-041 torus-versus-nilmanifold comparison by holding everything fixed except the cocycle. A_m = (Z/m)^2 x (Z/m) (abelian, class 1) and H_m = (Z/m)^2 rtimes (Z/m) (class 2) have the SAME number… | mega-atlas research/runs/COMB-043_nilpotent_vs_abelian (COMB-043); BOUND_ZOO MCB16; supersedes the size-confounded comparison in MC25 | extend to m = 5 and m = 7, then run the k = 6 rung and the class-3 group |
+| MC28 | problem | computer-assisted | open | COMB-043 compares additive and Heisenberg multiplication on the same 64 triples over Z/4. The additive and H_4 maxima are respectively 36 and 32 for four distinct terms, and 64 and 48 for five distinct terms. The additive group has exponen… | mega-atlas research/runs/COMB-043_nilpotent_vs_abelian; MCB16; AH5T1; lab/astra_heisenberg/five_term.py; original interpretation in atlas r… | Determine which other even moduli and progression lengths give different maxima for these two coordinate laws. |
 | MCGA01 | error | verified | open | The dump's small-N table gives r_3(100) = 30. The exact value is 27 (OEIS A003002; archive opus-dossier/data/b003002.txt). The dump's own later blocks compute r_3(26..42) correctly, so it contradicts itself inside one file. | google-ai-search/FIDELITY.md row 12; google-ai-search/INDEX.md block 21 (lines 1274-1288); OEIS A003002 | keep 27; treat the dump's table as unverified |
 | MCGA02 | error | verified | open | The dump states that nobody on Earth knows r_3(150). It is 35; OEIS A003002 tabulates exact values to 211 and the Opus solver certifies to N = 152. | google-ai-search/FIDELITY.md row 13; google-ai-search/INDEX.md block 22 (lines 1291-1301); OEIS A003002 | keep 35 |
 | MCGA03 | error | verified | open | The dump gives the k = 4 lower bound as N exp(-c (log N)^(1/3)). The Rankin/O'Bryant staircase is 1/ceil(log2 k), so k = 4 gives 1/2; the exponent 1/3 belongs to the k = 5..8 step. | google-ai-search/FIDELITY.md row 5; google-ai-search/INDEX.md block 02; BOUND_ZOO Rankin and O'Bryant rows | correct the exponent wherever the dump is quoted |
