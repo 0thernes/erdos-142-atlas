@@ -1,5 +1,8 @@
 # verified_sat — formally verified re-check of the G2 UNSAT certificates (Grok lane, round 4)
 
+**December 1 replay (computer-assisted).** The independent run regenerated and verified all 312 finite proofs, matching 6,714,592,070 LRAT bytes to the historical digests. Its reader also checks the lower-bound witnesses for all 326 input rows and distinguishes the 14 trivial upper thresholds. [Per-case receipts, methods and verifier](replay-2026-12-01/README.md)
+
+
 **Result (30 Nov 2026 PT, box):** all **312 of 312** nontrivial UNSAT rows of `../g2_k{3,4,5,6}.jsonl`
 (the r_k(N) upper bounds "no k-AP-free subset of [1, N] with `threshold` = r_k(N)+1 elements") were checked
 by **cake_lpr**, the CakeML LRAT checker whose correctness is proved in HOL4 down to machine code:
