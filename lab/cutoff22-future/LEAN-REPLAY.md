@@ -25,10 +25,7 @@ an exceeded cap and a cap never reached.
 
 ## Measured replay
 
-The deposited 18,081,236-byte payload produced the following output on
-Windows in 118.774 seconds. The wall time includes reading, indexing and
-checking the payload. Compilation and decompression were timed separately
-from the executable.
+The original hash-slot edition took 118.774 seconds on Windows, including reading, indexing and checking the 18,081,236-byte payload. The canonical edition sorts rows by their two numeric masks. Both editions give the following output. Compilation and decompression precede a timed reader run. [Original and canonical SHA-256 digests, sorting comparison and XZ settings](README.md#canonical-encoding-and-the-historical-edition)
 
 ```text
 VERIFIED D=22 p=16 q=39 max=236 checkpoints=1130075 checked=811806470 leaves=1654840
@@ -48,7 +45,7 @@ build directory on the checkout's drive.
 python -c "from pathlib import Path; Path('.tmp/lean-block-replay').mkdir(parents=True, exist_ok=True)"
 elan run leanprover/lean4:v4.35.0 lean -DwarningAsError=true -c .tmp/lean-block-replay/ReplayBlocks.c lab/cutoff22-future/ReplayBlocks.lean
 elan run leanprover/lean4:v4.35.0 leanc -O3 -o .tmp/lean-block-replay/replay_blocks.exe .tmp/lean-block-replay/ReplayBlocks.c
-python -c "import hashlib,lzma; from pathlib import Path; b=lzma.decompress(Path('lab/cutoff22-future/cutoff22.ap4.xz').read_bytes()); assert hashlib.sha256(b).hexdigest()=='ad2b1509fd602e05b5f39f010b6e0d5ed4d53cf57a5eb5c1e2a7e423f1fba5ba'; Path('.tmp/lean-block-replay/exact.ap4').write_bytes(b)"
+python -c "import hashlib,lzma; from pathlib import Path; b=lzma.decompress(Path('lab/cutoff22-future/cutoff22.ap4.xz').read_bytes()); assert hashlib.sha256(b).hexdigest()=='afe1f3a6cca1d55493ca9779c49a936fcd42d1dde2b4768f38114c57af6922f6'; Path('.tmp/lean-block-replay/exact.ap4').write_bytes(b)"
 elan run leanprover/lean4:v4.35.0 ./.tmp/lean-block-replay/replay_blocks.exe .tmp/lean-block-replay/exact.ap4
 ```
 

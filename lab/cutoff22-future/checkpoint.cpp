@@ -8,6 +8,7 @@
 #include <fstream>
 #include <stdexcept>
 #include <string_view>
+#include <tuple>
 #include <vector>
 
 using U64 = std::uint64_t;
@@ -102,7 +103,16 @@ public:
             for (int i=0;i<bytes;++i) { out.put(static_cast<char>(value & 255)); value >>= 8; }
         };
         for (U32 x : {U32(d),U32(p),U32(q),U32(firstDepth),U32(blockDepth),peak,count}) write(x,4);
-        for (const State& s: table) if (s.score) {
+        // Hash slots depend on table capacity. Numeric key order is canonical
+        // and puts similar consecutive occupancy masks near each other for XZ.
+        std::vector<State> rows;
+        rows.reserve(count);
+        for (const State& row : table)
+            if (row.score) rows.push_back(row);
+        std::sort(rows.begin(), rows.end(), [](const State& a, const State& b) {
+            return std::tie(a.recent, a.blocked) < std::tie(b.recent, b.blocked);
+        });
+        for (const State& s : rows) {
             write(s.recent,8); write(s.blocked,4); write(s.score,4);
         }
         out.close();
@@ -147,8 +157,8 @@ int main(int argc,char** argv) {
     try {
         if (argc!=7 && argc!=8) throw std::invalid_argument("usage: checkpoint D p q first_depth block_depth log2_capacity [certificate]");
         int d=arg(argv[1]),p=arg(argv[2]),q=arg(argv[3]),f=arg(argv[4]),b=arg(argv[5]),bits=arg(argv[6]);
-        if (d<1 || d>22 || p<1 || q<=p || q>10000 || f<0 || f>128 || b<1 || b>64 || bits<3 || bits>29)
-            throw std::invalid_argument("require 1<=D<=22, 0<p<q<=10000, first=0..128, block=1..64, bits=3..29");
+        if (d<1 || d>26 || p<1 || q<=p || q>10000 || f<0 || f>128 || b<1 || b>64 || bits<3 || bits>29)
+            throw std::invalid_argument("require 1<=D<=26, 0<p<q<=10000, first=0..128, block=1..64, bits=3..29");
         return Search(d,p,q,f,b,bits).run(argc==8 ? argv[7] : nullptr);
     } catch (const std::exception& e) { std::fprintf(stderr,"%s\n",e.what()); return 2; }
 }

@@ -22,7 +22,7 @@ The separate file reader reconstructs the last 66 coordinates during each block.
 
 ## Reproduction
 
-Run the following from the repository root with a C++17 compiler supporting unsigned 128-bit integers. The replay uses Python’s standard library, checks two SHA-256 digests, rejects eight malformed or false certificates and checks the complete deposited file. Passing `--regenerate` additionally recreates the uncompressed artifact and compares every byte.
+Run the following from the repository root with a C++17 compiler supporting unsigned 128-bit integers. The replay uses Python’s standard library, checks two SHA-256 digests, rejects eight malformed or false certificates and checks the complete deposited file. Passing `--regenerate` also recreates the uncompressed file and the preset-6 XZ stream and compares both byte for byte.
 
 ```sh
 python -B lab/cutoff22-future/replay.py --regenerate
@@ -34,11 +34,21 @@ python -B lab/cutoff22-future/replay.py --regenerate
 | Checker visits, including block roots and leaves | 811,806,470 |
 | Block leaves with a successful label lookup | 1,654,840 |
 | Maximum score | 236 |
-| Compressed bytes | 7,078,452 |
+| Compressed bytes | 3,593,468 |
 | Uncompressed bytes | 18,081,236 |
 
-The uncompressed SHA-256 is `ad2b1509fd602e05b5f39f010b6e0d5ed4d53cf57a5eb5c1e2a7e423f1fba5ba`. The compressed SHA-256 is `f46883f564ccff537cf0b3f521d1d73d836c5fb0f9a4e8ad92a2edae42d47e91`. A separate division into an initial block of 66 and repeating blocks of 16 returned the same maximum. The coordinate checker visited 779,901,018 nodes and checked 3,517,483 leaves against 2,264,917 checkpoints for that division. These are counts of visits across blocks and can include repeated histories. The certificate row count is the number of distinct stored states. [Published certificate](cutoff22.ap4.xz) · [Replay and corruption controls](replay.py)
-A third implementation in native Lean 4.35 replayed the complete deposited file in 118.774 seconds. It counted the same 811,806,470 visits and 1,654,840 leaves. The largest stored checkpoint label is 190. The maximum 236 was reached inside a block. From the `lean` directory, run `lake build replay_blocks` and then `python -B ../lab/cutoff22-future/replay.py --lean-checker .lake/build/bin/replay_blocks` (append `.exe` on Windows). [Native Lean source, controls and transcript](LEAN-REPLAY.md)
+The canonical payload SHA-256 is `afe1f3a6cca1d55493ca9779c49a936fcd42d1dde2b4768f38114c57af6922f6`. The archive SHA-256 is `bdf23bb77f243c49785accfdfe27180ba3fdf4a6dd1038053d279c33a6f99515`. A separate division into an initial block of 66 and repeating blocks of 16 returned the same maximum. The coordinate checker visited 779,901,018 nodes and checked 3,517,483 leaves against 2,264,917 checkpoints for that division. These are counts of visits across blocks and can include repeated histories. The certificate row count is the number of distinct stored states. [Published certificate](cutoff22.ap4.xz) · [Replay and corruption controls](replay.py)
+A third implementation in native Lean 4.35 replayed the canonical file and its historical hash-slot predecessor. The historical replay took 118.774 seconds. It counted the same 811,806,470 visits and 1,654,840 leaves. The largest stored checkpoint label is 190. The maximum 236 was reached inside a block. From the `lean` directory, run `lake build replay_blocks` and then `python -B ../lab/cutoff22-future/replay.py --lean-checker .lake/build/bin/replay_blocks` (append `.exe` on Windows). [Native Lean source, controls and transcript](LEAN-REPLAY.md)
+
+## Canonical encoding and the historical edition
+
+The 36-byte header is followed by 1,130,075 little-endian rows. Each row contains an unsigned 64-bit occupied mask, an unsigned 32-bit forbidden mask and an unsigned 32-bit surplus label. The generator writes rows in ascending numeric order of the pair (occupied, forbidden). Row order is independent of hash-table capacity. XZ uses LZMA2 preset 6 and a CRC64 integrity check. Sorting brings similar occupancy masks together. The result is 3,484,984 bytes smaller than the original archive (49.23%). On Windows, CPython 3.12.10 reproduced the deposited stream using the following command on the generator's output.
+
+```sh
+python -c "import lzma; from pathlib import Path; p=Path('cutoff22.ap4'); p.with_suffix('.ap4.xz').write_bytes(lzma.compress(p.read_bytes(),format=lzma.FORMAT_XZ,check=lzma.CHECK_CRC64,preset=6))"
+```
+
+The original archive used hash-slot order and occupied 7,078,452 bytes. Its raw SHA-256 is `ad2b1509fd602e05b5f39f010b6e0d5ed4d53cf57a5eb5c1e2a7e423f1fba5ba` and its XZ SHA-256 is `f46883f564ccff537cf0b3f521d1d73d836c5fb0f9a4e8ad92a2edae42d47e91`. The canonical file has the same header and exactly the same 1,130,075 complete (occupied, forbidden, label) triples. We sorted the old rows and compared every row and header byte. Preset 3 gives a 4,073,956-byte XZ stream of the identical canonical payload. To repeat the comparison, retrieve the original XZ and add `--compare-original PATH_TO_OLD_XZ` to the ordinary replay command. [Original certificate at source revision 10c1702](https://github.com/0thernes/erdos-142-atlas/blob/10c1702d248c7d3b744e61d5412540a2efd7abff/lab/cutoff22-future/cutoff22.ap4.xz)
 
 ## Measured search cost
 

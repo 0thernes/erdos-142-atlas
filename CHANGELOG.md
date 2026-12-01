@@ -4,6 +4,8 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Reduced the four-term cutoff-22 certificate from 7,078,452 to 3,593,468 bytes by sorting its checkpoint rows before XZ compression. The generator reproduces the ordered certificate, and independent comparison with the historical stream checks every row. [File format and verification](lab/cutoff22-future/README.md)
+
 - Determined the exact four-term cutoff-22 density, $16/39$. A period-78 witness meets an independent all-length upper certificate with sharp intercept 236. The compressed proof, verifier, formal deductions and failing controls are included. [Upper certificate](lab/cutoff22-future/README.md) · [Lower construction](lab/cutoff22-lower/README.md)
 - Replayed the preceding 1.89 GB transition certificate in native Lean. The kernel proves the all-word implication. [Evidence](lab/cutoff22-23-55/README.md)
 - Derived a fixed-index shrinking adjacent-ratio bound on a set of upper density at least $1/4094$ from two published estimates. Added kernel proofs of the deduction and a counterexample to the full-limit inference. [Proof and references](lab/fixed_index_density/README.md)

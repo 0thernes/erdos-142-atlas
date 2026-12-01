@@ -9,8 +9,11 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-RAW_SHA = "ad2b1509fd602e05b5f39f010b6e0d5ed4d53cf57a5eb5c1e2a7e423f1fba5ba"
-ARCHIVE_SHA = "f46883f564ccff537cf0b3f521d1d73d836c5fb0f9a4e8ad92a2edae42d47e91"
+RAW_SHA = "afe1f3a6cca1d55493ca9779c49a936fcd42d1dde2b4768f38114c57af6922f6"
+ARCHIVE_SHA = "bdf23bb77f243c49785accfdfe27180ba3fdf4a6dd1038053d279c33a6f99515"
+ORIGINAL_RAW_SHA = "ad2b1509fd602e05b5f39f010b6e0d5ed4d53cf57a5eb5c1e2a7e423f1fba5ba"
+ORIGINAL_ARCHIVE_SHA = "f46883f564ccff537cf0b3f521d1d73d836c5fb0f9a4e8ad92a2edae42d47e91"
+ROW = struct.Struct("<QII")
 EXPECTED = ("VERIFIED D=22 p=16 q=39 max=236 checkpoints=1130075 "
             "checked=811806470 leaves=1654840")
 
@@ -53,10 +56,27 @@ def controls(exe, folder):
     print("8 malformed or false certificates rejected")
 
 
+def compare_original(path, raw):
+    archive = path.read_bytes()
+    if hashlib.sha256(archive).hexdigest() != ORIGINAL_ARCHIVE_SHA:
+        raise ValueError("historical archive digest mismatch")
+    original = lzma.decompress(archive)
+    if hashlib.sha256(original).hexdigest() != ORIGINAL_RAW_SHA:
+        raise ValueError("historical payload digest mismatch")
+    ordered = sorted(ROW.iter_unpack(memoryview(original)[36:]), key=lambda row: row[:2])
+    if original[:36] != raw[:36] or any(
+        old != new for old, new in zip(ordered, ROW.iter_unpack(memoryview(raw)[36:]), strict=True)
+    ):
+        raise ValueError("canonical row key or label differs from the historical certificate")
+    print(f"Historical header and all {len(ordered):,} full rows match")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--regenerate", action="store_true", help="also regenerate and compare all certificate bytes")
     parser.add_argument("--lean-checker", type=Path, help="also replay controls and the complete certificate in native Lean")
+    parser.add_argument("--compare-original", type=Path, metavar="OLD_XZ",
+                        help="compare the header and all row triples with the archived edition")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as directory:
         folder = Path(directory)
@@ -68,6 +88,16 @@ def main():
         raw = lzma.decompress(archive)
         if len(raw) != 18081236 or hashlib.sha256(raw).hexdigest() != RAW_SHA:
             raise ValueError("uncompressed certificate size or digest mismatch")
+        # The public artifact is sorted by numeric key; native readers also
+        # accept earlier valid files whose physical order followed hash slots.
+        previous = None
+        for occupied, forbidden, _ in ROW.iter_unpack(memoryview(raw)[36:]):
+            key = occupied, forbidden
+            if previous is not None and key <= previous:
+                raise ValueError("checkpoint row keys are not strictly increasing")
+            previous = key
+        if args.compare_original:
+            compare_original(args.compare_original, raw)
         proof = folder / "cutoff22.ap4"
         proof.write_bytes(raw)
         verify_output([exe, proof], EXPECTED)
@@ -79,9 +109,13 @@ def main():
             second = folder / "regenerated.ap4"
             cmd = [build("checkpoint", folder), "22", "16", "39", "112", "13", "22", second]
             subprocess.run(cmd, check=True)
-            if second.read_bytes() != raw:
+            generated = second.read_bytes()
+            if generated != raw:
                 raise ValueError("regenerated certificate differs")
-            print("Regenerated certificate matches every published byte")
+            packed = lzma.compress(generated, format=lzma.FORMAT_XZ, check=lzma.CHECK_CRC64, preset=6)
+            if packed != archive:
+                raise ValueError("regenerated preset-6 XZ stream differs")
+            print("Regenerated certificate and XZ stream match every published byte")
 
 
 if __name__ == "__main__":

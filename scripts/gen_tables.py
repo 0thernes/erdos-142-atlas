@@ -1049,6 +1049,11 @@ add("ASTPIN", "gap", "Meta",
     "scripts/paper_snapshot.py; scripts/build_white_paper.py; scripts/test_academic_pack.py; white-paper/README.md",
     "Verify each edition against its pinned source and run strict-current checks for the live release.", "fixed", "verified")
 
+add("ACK22SIZE", "issue", "Meta",
+    "The first AP4BLOCK archive for the exact four-term cutoff-22 bound exceeded the checklist's five-MiB threshold. Sorting the complete checkpoint rows by their numeric keys before ordinary XZ compression puts the certificate below the threshold.",
+    "lab/cutoff22-future/README.md; lab/cutoff22-future/replay.py; repo-checklist/AUDIT.md; original archive at 10c1702",
+    "On regeneration, compare the historical raw digest, the canonical rows and the independently replayed upper bound.", "fixed", "verified")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

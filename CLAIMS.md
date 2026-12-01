@@ -709,6 +709,7 @@ asymptotic formula for it.
 | ASTRATIO | problem | N-flow | The published Kelley-Meka and O'Bryant estimates imply that one fixed j between 3 and 4096 has r_j(N)/r_{j+1}(N) <= exp(-d (log N)^(1/12)) on a set of upper asymptotic density at least 1/4094, for some d>0. | lab/fixed_index_density/README.md; grok-dossier/lean-ci/proofs/GrokFixedIndex.lean; arXiv:2302.05537; O'Bryant 2011 | accepted | derived |
 | ASTPAPER | bug | Meta | A literal vertical bar in a research table silently discarded three CPU, WebAssembly and greedy comparisons during paper generation. Inline mathematics now survives the table parser and the release verifier checks the rendered rows. | docs/research/ECOSYSTEM.md; scripts/test_academic_pack.py; lab/astra_moonlab/circuit/; scripts/verify_academic_pack.py | fixed | verified |
 | ASTPIN | gap | Meta | The main academic pack now identifies its research source by full Git commit and checks source bytes against that reachable object. Corrects: GR211. | scripts/paper_snapshot.py; scripts/build_white_paper.py; scripts/test_academic_pack.py; white-paper/README.md | fixed | verified |
+| ACK22SIZE | issue | Meta | The first AP4BLOCK archive for the exact four-term cutoff-22 bound exceeded the checklist's five-MiB threshold. Sorting the complete checkpoint rows by their numeric keys before ordinary XZ compression puts the certificate below the threshold. | lab/cutoff22-future/README.md; lab/cutoff22-future/replay.py; repo-checklist/AUDIT.md; original archive at 10c1702 | fixed | verified |
 
 ## House rules
 

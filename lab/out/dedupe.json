@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 595,
-    "merged_claims": 595,
+    "input_claims": 596,
+    "merged_claims": 596,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 578,
+      "in": 579,
       "out": 15,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 247,
       "construction": 59,
       "asymptotic": 120,
-      "meta": 169
+      "meta": 170
     },
     "reflection_edges": []
   },
@@ -19855,6 +19855,43 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "0a31cdd196a4d8dd66bc49b7a3439281cc34d12115cab5a368292942a1d14535",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "ACK22SIZE",
+      "seat": "GLM",
+      "zone": "Meta",
+      "cls": "issue",
+      "statement": "The first AP4BLOCK archive for the exact four-term cutoff-22 bound exceeded the checklist's five-MiB threshold. Sorting the complete checkpoint rows by their numeric keys before ordinary XZ compression puts the certificate below the threshold.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "lab/cutoff22-future/README.md",
+        "lab/cutoff22-future/replay.py",
+        "original archive at 10c1702",
+        "repo-checklist/AUDIT.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:ACK22SIZE",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "2840ef1a818e377e86126793cbbe9fb91b7c405e7cec510f294810012de381f7",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

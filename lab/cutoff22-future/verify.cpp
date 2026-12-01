@@ -75,7 +75,7 @@ public:
         d=integer(f,4); p=integer(f,4); q=integer(f,4); initial=integer(f,4);
         stride=integer(f,4); cap=integer(f,4);
         U64 n=integer(f,4);
-        if (d<1 || d>22 || p<1 || p>=q || q>10000 || initial>128 || stride<1 || stride>64 ||
+        if (d<1 || d>26 || p<1 || p>=q || q>10000 || initial>128 || stride<1 || stride>64 ||
             cap<q-p || cap>100000 || size!=std::streamoff(36+16*n))
             throw std::runtime_error("invalid parameters or length");
         historyMask=(History{1}<<(3*d))-1; recentMask=(U64{1}<<(2*d))-1;
@@ -86,7 +86,10 @@ public:
                 r.label<1 || r.label>cap) throw std::runtime_error("invalid checkpoint");
             rows.push_back(r);
         }
-        std::sort(rows.begin(),rows.end(),[](const Row& a,const Row& b){return key(a)<key(b);});
+        const auto byKey = [](const Row& a, const Row& b) { return key(a) < key(b); };
+        // Earlier AP4BLOCK files used hash-slot order.
+        if (!std::is_sorted(rows.begin(), rows.end(), byKey))
+            std::sort(rows.begin(), rows.end(), byKey);
         for (std::size_t i=1;i<rows.size();++i) if (key(rows[i-1])==key(rows[i]))
             throw std::runtime_error("duplicate checkpoint");
     }
