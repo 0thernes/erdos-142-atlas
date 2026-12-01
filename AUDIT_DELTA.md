@@ -1,20 +1,25 @@
 # Change in inventory coverage
 
-Comparison with the inventory deposited at `831740fcacfe023960adf445a28645020d6b74f3`. [New inventory and source revision](AUDIT_REVIEW.md)
+Comparison with the inventory deposited at `502db2bb4c0cab94b21ee2032c8a8cbaca5292db`. [New inventory and source revision](AUDIT_REVIEW.md)
 
 Added and removed paths describe the difference between the two inventories. Earlier working-tree inventories included local files outside the published Git snapshot. A change in coverage can also reflect the scanner's recognition of additional source formats.
 
 | Metric | Previous inventory | New inventory | Delta |
 |---|---:|---:|---:|
-| Files | 1709 | 1710 | +1 |
-| MB | 61.20 | 60.59 | -0.61 |
-| Text lines | 410,677 | 411,057 | +380 |
-| Added paths | — | 1 | |
+| Files | 1710 | 1716 | +6 |
+| MB | 60.59 | 60.65 | +0.06 |
+| Text lines | 411,057 | 411,945 | +888 |
+| Added paths | — | 6 | |
 | Removed paths | — | 0 | |
 
 ## Added paths (first 80)
 
-- `grok-dossier/certs/check_r3_claim.py`
+- `grok-dossier/certs/check_lc_certs.py`
+- `grok-dossier/lab/verified_sat/test_lrat_replay.py`
+- `grok-dossier/lean-ci/proofs/GrokLogConcave.lean`
+- `grok-dossier/lean-coverage/WILLS.md`
+- `lab/tests/test_dec01_errata_replay.py`
+- `lean/IntervalLaws.lean`
 
 ## Removed paths
 
@@ -35,9 +40,9 @@ Added and removed paths describe the difference between the two inventories. Ear
 | `evals` | 1 | 1 | +0 |
 | `examples` | 1 | 1 | +0 |
 | `google-ai-search` | 9 | 9 | +0 |
-| `grok-dossier` | 248 | 249 | +1 |
-| `lab` | 306 | 306 | +0 |
-| `lean` | 21 | 21 | +0 |
+| `grok-dossier` | 249 | 253 | +4 |
+| `lab` | 306 | 307 | +1 |
+| `lean` | 21 | 22 | +1 |
 | `mcode-lab` | 47 | 47 | +0 |
 | `neon4-dossier` | 109 | 109 | +0 |
 | `opus-dossier` | 35 | 35 | +0 |
