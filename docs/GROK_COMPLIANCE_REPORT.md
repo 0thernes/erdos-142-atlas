@@ -132,7 +132,7 @@ No automatic check changed state. Details changed for A08 (VERSION 0.4.0). The G
 | 25 | MANIFEST.sha256 | yes | yes | regenerated (repo, release, `grok-dossier/MANIFEST.sha256` with the renamed edition files) |
 | 26 | OpenTimestamps / RFC 3161 | no | no | unchanged |
 | 27 | Release tag | yes | yes | annotated tag `v0.4.0` (not signed; AX09) |
-| 28 | Artifact attestation | partial | partial | the CI release job attests `SHA256SUMS` (now including `papers/suite`) when a GitHub Release is published; see "Release" below for whether the v0.4.0 run succeeded |
+| 28 | Artifact attestation | partial | yes ← | GitHub Release v0.4.0 published; the CI release job (run 46548599814) attested `SHA256SUMS` with build provenance, and the `SHA256SUMS` asset attached to the release verifies with `gh attestation verify --repo 0thernes/erdos-142-atlas` |
 | 29 | Zenodo DOI and SWHID | no | no | unchanged |
 | 30 | CITATION.cff valid with DOI/SWHID | partial | partial | valid; version 0.4.0, date-released 2026-12-01; licence Apache-2.0; no DOI/SWHID |
 | 31 | ORCID by DOI | no | no | unchanged |
@@ -149,7 +149,7 @@ No automatic check changed state. Details changed for A08 (VERSION 0.4.0). The G
 | 42 | 10 review passes recorded | partial | partial | Grok passes 1, 4, 8 and the numbers pass (v0.3.7), plus a mechanical check that every [Pn, §m] cross-reference in the series points to an existing section (v0.4.0); no human passes |
 | 43 | Release order | no | no | unchanged |
 
-Count at v0.4.0: 4 n/a, 11 no, 12 partial, 1 unknown, 15 yes (43 items). At v0.3.7: 4 n/a, 12 no, 12 partial, 1 unknown, 14 yes. Changed state: item 35 (licence, no → yes). Improved within their state: 1, 16, 18, 22, 23, 24, 25, 27, 30, 39, 42.
+Count at v0.4.0: 4 n/a, 11 no, 11 partial, 1 unknown, 16 yes (43 items). At v0.3.7: 4 n/a, 12 no, 12 partial, 1 unknown, 14 yes. Changed state: item 35 (licence, no → yes) and item 28 (attestation, partial → yes). Improved within their state: 1, 16, 18, 22, 23, 24, 25, 27, 30, 39, 42.
 
 ## What this release changed
 
@@ -161,6 +161,10 @@ Count at v0.4.0: 4 n/a, 11 no, 12 partial, 1 unknown, 15 yes (43 items). At v0.3
 | Paper series P1–P5 | `papers/suite/` | MERGE_LOG part 3, CHANGELOG |
 | N = 26 round-two SA certificate (GR203) | `grok-dossier/tsotchke-lab/sa_r2/`, `seats/grok-tsotchke-findings.tsv` | MERGE_LOG part 3 |
 | Version 0.4.0; GitHub Releases for v0.3.5–v0.4.0; About text | `VERSION`, `CITATION.cff`, `CHANGELOG.md`; GitHub | CHANGELOG |
+
+## Release
+
+Tag `v0.4.0` (annotated, not signed) on commit `0e22b63`, CI green on that commit. GitHub Releases, created 1 Dec 2026 (Asia/Manila): v0.3.5, v0.3.6 and v0.3.7 for the existing tags (none existed before; notes from CHANGELOG, each marked as created after the fact) and v0.4.0 (latest; the five paper PDFs and `SHA256SUMS` attached). No tag or release was deleted.
 
 ## Not fixed, and why
 
