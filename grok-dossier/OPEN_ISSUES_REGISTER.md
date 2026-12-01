@@ -32,6 +32,15 @@ The research register counts historical observations about mathematics, software
 
 These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
 
+Of the 379 findings whose source row says open, the later review records the following outcomes.
+
+| Later review of a source-open finding | Rows |
+|---|---:|
+| Fixed | 34 |
+| Partially resolved | 0 |
+| Still open after review | 0 |
+| No later adjudication recorded | 345 |
+
 | Finding | Source status | Review | Evidence and remaining work |
 |---|---|---|---|
 | GR30 | open | fixed | candidate_nonzero proves eventual nonvanishing for a positive target. maxCard_candidate_nonzero applies it to the interval extremal function. The original S03 and S13 rows preserve the earlier concern. [lab/sparse_formal/FormulaAudit.lean](<../lab/sparse_formal/FormulaAudit.lean>) · [seats/astra-formula-audit.md](<../seats/astra-formula-audit.md>) |
@@ -67,6 +76,7 @@ These dispositions concern the action requested in each cited row. The source co
 | NT03 | open | fixed | The corrections report 27 at 100, 32 at 123, 35 at 150 and 43 at 211. These four entries match the archived OEIS table. The next length 212 retains the unresolved alternatives 43 and 44. [opus-dossier/data/b003002.txt](<../opus-dossier/data/b003002.txt>) · [google-ai-search/FIDELITY.md](<../google-ai-search/FIDELITY.md>) · [AGENTS.md](<../AGENTS.md>) |
 | NT09 | open | fixed | The audit quotes the upstream answer placeholder, the main equivalence and the separate variants. It distinguishes these declarations from the existential reformulation used in the local vacuity witness. [FORMALIZATION.md](<../FORMALIZATION.md>) · [opus-dossier/lean/Opus142Vacuity.lean](<../opus-dossier/lean/Opus142Vacuity.lean>) |
 | GR111 | open | fixed | The formalization audit and formula guide cite the pinned statement and describe its answer definition and equivalence theorem. The separate existential lemma is explicitly identified as a local reformulation. [FORMALIZATION.md](<../FORMALIZATION.md>) · [seats/astra-formula-audit.md](<../seats/astra-formula-audit.md>) · [opus-dossier/lean/Opus142Vacuity.lean](<../opus-dossier/lean/Opus142Vacuity.lean>) |
+| C21 | open | fixed | Ergezer’s arXiv v1 ancillary witness contains 43 distinct sites in [1,211]. Explicit enumeration finds zero violations among 11,025 interval progressions. Lean proves the lower bound for the atlas interval maximum. The upper bound at 211 and the separate unit gap at 212 are outside this witness check. [lab/witness211/README.md](<../lab/witness211/README.md>) · [lab/witness211/Witness211.lean](<../lab/witness211/Witness211.lean>) · [lab/witness211/verify.py](<../lab/witness211/verify.py>) |
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 12.
 

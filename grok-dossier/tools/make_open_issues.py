@@ -10,6 +10,7 @@ Usage: python grok-dossier/tools/make_open_issues.py [--check]
 """
 import csv, re, sys, pathlib
 from collections import Counter, defaultdict
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CLOSED = {"fixed", "accepted", "refuted", "resolved", "closed", "decided", "not fixable"}
@@ -36,6 +37,46 @@ def cell(s, n=None):
     if n and len(s) > n:
         s = s[: n - 1].rstrip() + "…"
     return s
+
+
+def disposition_summary(findings, reviews, root):
+    """Count later decisions on source-open findings; validate all cited files."""
+    source_by_id = {row["id"]: row["status"] for row in findings}
+    if len(source_by_id) != len(findings):
+        raise ValueError("Duplicate finding ID in the source register")
+    root = root.resolve()
+    seen_ids = set()
+    counts = Counter()
+    details = []
+    for row in reviews:
+        rid, decision = row["id"], row["disposition"]
+        if rid not in source_by_id or rid in seen_ids or decision not in {"fixed", "partial", "open"}:
+            raise ValueError(f"Invalid or duplicate finding disposition: {rid}")
+        if not row["reason"].strip():
+            raise ValueError(f"Missing disposition explanation for {rid}")
+        seen_ids.add(rid)
+        seen_refs = set()
+        links = []
+        for ref in row["evidence"].split(";"):
+            path, _, anchor = ref.strip().partition("#")
+            if not path or "\\" in path or pathlib.PureWindowsPath(path).anchor or "://" in path:
+                raise ValueError(f"Expected a repository-relative evidence file for {rid}: {ref!r}")
+            resolved = (root / path).resolve()
+            if not resolved.is_relative_to(root) or not resolved.is_file():
+                raise ValueError(f"Missing or out-of-repository evidence for {rid}: {ref!r}")
+            key = (resolved, anchor)
+            if key in seen_refs:
+                raise ValueError(f"Duplicate evidence for {rid}: {ref!r}")
+            seen_refs.add(key)
+            destination = "../" + quote(path)
+            if anchor:
+                destination += "#" + quote(anchor)
+            links.append(f"[{cell(ref.strip())}](<{destination}>)")
+        if source_by_id[rid] == "open":
+            counts[decision] += 1
+        details.append(f"| {rid} | {source_by_id[rid]} | {decision} | {cell(row['reason'])} {' · '.join(links)} |")
+    counts["unreviewed"] = sum(status == "open" for status in source_by_id.values()) - sum(counts.values())
+    return counts, details
 
 grok_ids = set()
 for p in sorted((ROOT / "seats").glob("grok-*.tsv")):
@@ -138,20 +179,18 @@ def main(check=False):
     w("")
     w("These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.")
     w("")
+    reviews, details = disposition_summary(findings, tsv("docs/research/finding_dispositions.tsv"), ROOT)
+    w(f"Of the {finding_status['open']} findings whose source row says open, the later review records the following outcomes.")
+    w("")
+    w("| Later review of a source-open finding | Rows |")
+    w("|---|---:|")
+    for label, key in (("Fixed", "fixed"), ("Partially resolved", "partial"), ("Still open after review", "open"),
+                       ("No later adjudication recorded", "unreviewed")):
+        w(f"| {label} | {reviews[key]} |")
+    w("")
     w("| Finding | Source status | Review | Evidence and remaining work |")
     w("|---|---|---|---|")
-    source_by_id = {r["id"]: r["status"] for r in findings}
-    reviewed = set()
-    for row in tsv("docs/research/finding_dispositions.tsv"):
-        rid = row["id"]
-        if rid not in source_by_id or rid in reviewed or row["disposition"] not in {"fixed", "partial", "open"}:
-            raise ValueError(f"Invalid finding disposition: {rid}")
-        reviewed.add(rid)
-        paths = row["evidence"].split(";")
-        if not row["reason"].strip() or any(not path or not (ROOT / path).is_file() for path in paths):
-            raise ValueError(f"Missing evidence or explanation for {rid}")
-        links = " · ".join(f"[{cell(path)}](<../{path}>)" for path in paths)
-        w(f"| {rid} | {source_by_id[rid]} | {row['disposition']} | {cell(row['reason'])} {links} |")
+    L.extend(details)
     w("")
     sc = Counter(r["status"] for r in sweep)
     w("Sweep status counts: " + ", ".join(f"{k} {v}" for k, v in sorted(sc.items())) + ".")

@@ -90,6 +90,8 @@ jobs:
         run: python -B lab/astra_heisenberg/five_term.py
       - name: Check the cyclic-coset counterexamples and exact forbidden supports
         run: python -B lab/astra_heisenberg/coset_cuts.py
+      - name: Exercise Eshkol certificate parsing and false-result controls
+        run: python -B -m unittest discover -s grok-dossier/tsotchke-lab/eshkol -p test_check_grok_cert.py
       - name: Verify prior certificates
         working-directory: erdos142-codex-computation
         run: |
@@ -101,6 +103,7 @@ jobs:
         run: |
           python -B lab/cutoff22-future/replay.py --regenerate
           python -B lab/cutoff23-26/verify.py --regenerate
+          python -B lab/witness211/verify.py
           g++ -O3 -std=c++20 lab/cutoff22-lower/period_search.cpp -o "$RUNNER_TEMP/period-search"
           python -B lab/cutoff22-lower/verify.py --solver "$RUNNER_TEMP/period-search"
       - name: Compare native four-term gap decisions with interval coordinates
@@ -227,6 +230,7 @@ jobs:
           python -B ../lab/cutoff22-future/replay.py --lean-checker .lake/build/bin/replay_blocks
           lake env leanchecker Cutoff22Induction
           python -B ../lab/cutoff23-26/verify.py --lean-checker .lake/build/bin/replay_blocks
+          lake env leanchecker Witness211
           lake env leanchecker Compression
           lake env leanchecker Cutoff23Plateau
           lake env leanchecker BlockInduction

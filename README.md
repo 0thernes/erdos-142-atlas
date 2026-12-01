@@ -161,7 +161,7 @@ The `just tables`, `just lab` and `just verify` recipes regenerate the registers
 
 ## Key numbers (2026-11-29)
 
-- `r_3(211) = 43`; `r_3(212) ∈ {43,44}`; `r_4(142)=58`; `r_5(115)=67`; `r_6(147)=95`.
+- `r_3(211) = 43` ([43-site lower witness, independent enumeration and Lean proof](lab/witness211/README.md)); `r_3(212) ∈ {43,44}`; `r_4(142)=58`; `r_5(115)=67`; `r_6(147)=95`.
 - Longest k=3 plateau: `N=174..193`, value 40, 20 terms.
 - `β_3(D)`: `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19, 6/19, 6/19, 6/19, 6/19, 6/19` for `D=1..18` (14–18 computed here); **`β₃(D) = 8/27` exactly for D=19..26** (Neon4 Rust + C++ replay).
 - **State-space identity**: `|states(β₃(D))| = I₃(2D)` for D=1..16, two independent implementations — the D-flow's cost is the entropy growth.
