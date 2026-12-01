@@ -15,7 +15,7 @@ Contact: issues at github.com/0thernes/erdos-142-atlas
 
 Erdős Problem #142 asks for an asymptotic formula for $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ with no $k$-term arithmetic progression. **The problem remains open, and nothing in this paper or in the atlas it describes proves an asymptotic formula, or even the order of magnitude, of $r_k(N)$ for any $k\ge 3$.** For $k=3$ the best published bounds are $N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$, with $C=2\sqrt{\log(24/7)}\approx2.2200$ from Elsholtz–Hunter–Proske–Sauermann (2024), a further Lean-checked improvement to $2.219010$ by the external author 555tery, and the upper bound from Raghavan's unrefereed 2026 preprint.
 
-This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `0a9fde810e617c2afc3790e1eb54ebf788281f57` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
+This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `78048a14da19a747c6688298d12b278dc9b961bf` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
 
 This edition (3.0) is the flagship of a five-paper series built from one repository state (`papers/suite/`): P1 (this paper) states the problem, the frontier, the results with their evidential labels, the novelty assessment, the errata and the open questions; P2 documents the methods, the verification and audit process, the certificates and how to check them, falsifiability and reproducibility; P3 is the navigator (contents of the whole suite and repository, index, glossary, notation, executive summary, conclusions); P4 maps the atlas (taxonomy, entity model, dependency graphs, charts generated from the registers); P5 is the open-problems, errata and risk register written as a research agenda. Cross-references of the form [P2, §3] point into the companion papers. Edition 3.0 changes one mathematical statement of edition 2.1: a direct certificate at $N=26$, finished during the v0.4.0 cut, improves the limit bound for second-round Sherali–Adams from $0.47478931$ (from $N=25$) to $0.47450945$ (Thm 5.13). Its errata to 2.1 are P-4 to P-7 (§8).
 
@@ -70,10 +70,15 @@ with $`r_k(N)/f_k(N)\to1`$. The registry entry, as read on 30 November
 2026, still lists the problem as open even for $`k=3`$, and its only
 forum post (by J. Leng, August 2026) asks whether a full asymptotic
 should even be expected. Naming $`r_k`$ as its own equivalent is a
-tautology (§5.7), so any useful answer must specify $`f_k`$
-independently; a natural intermediate target is the correct exponent
-$`\theta`$ in $`\log(N/r_3(N))=(\log N)^{\theta+o(1)}`$, which is
-currently known only to lie in $`[1/6,1/2]`$ (§2).
+tautology (§5.7), so the candidate $`f_k`$ must be specified
+independently. Define the defect $`G_3(N)=\log(N/r_3(N))`$ and the
+normalized exponent $`e_3(N)=\log G_3(N)/\log\log N`$ for large $`N`$.
+The bounds in §2 imply
+``` math
+\tfrac16\le\liminf_{N\to\infty} e_3(N)\le\limsup_{N\to\infty} e_3(N)\le\tfrac12.
+```
+Whether $`e_3(N)`$ converges is open. A limit $`\theta`$ would yield
+$`G_3(N)=(\log N)^{\theta+o(1)}`$.
 
 ## 2.2 History, as recorded in the atlas
 
@@ -148,11 +153,9 @@ $`\exp(-c(\log\log N)^{1+\eta})`$ shape (§11).
 
 ## 3.2 What is not known
 
-No one knows whether $`\lim \log(N/r_3(N))/\sqrt{\log N}`$ exists,
-whether the exponent $`\theta`$ above is $`1/2`$ (Behrend is sharp),
-$`1/6`$ or anything in between, or whether $`r_k(N)/r_{k+1}(N)\to0`$ for
-any fixed $`k`$. The registry’s description “far out of reach” is
-accurate.
+Even a limit $`e_3(N)\to1/2`$ would leave open the finer question of
+whether $`G_3(N)/\sqrt{\log N}`$ approaches a positive constant. It is
+also open whether $`r_k(N)/r_{k+1}(N)\to0`$ for any fixed $`k\ge3`$.
 
 ## 3.3 Exact finite data in the literature
 
@@ -333,11 +336,16 @@ legal word contains no 3-AP at all, since any 3-AP inside it has step
 $`\le(m-1)/2\le D`$; so it holds at most $`r_3(m)`$ ones. Tile a long
 word by such windows and use Lemma 5.1. $`\square`$
 
-*Status:* P; checked numerically at all 51 cutoffs $`D\le51`$
-(`grok-dossier/beta_decay_grok.py`). At $`D=51`$ it reads
-$`32/173\le3/13\le27/103`$. *Source:* Grok seat (BETA_DECAY_GROK T1)
-and, independently, Opus (C2 Theorem A). Elementary; we expect it is
-folklore.
+*Status:* The padding and finite-window bounds are proved in Lean for
+every $`k\ge2`$, conditional on the limiting density specification. For
+$`k=3`$ the admissibility predicates agree on every word of length at
+most $`2(D+1)`$. The first longer interval contains the triple
+$`0,D+1,2(D+1)`$. This threshold is sharp for agreement of predicates.
+Two different families of admissible sets can still have the same
+maximum size. For the originally tabulated windows, the comparison at
+$`D=51`$ gives $`32/173\le3/13\le27/103`$. Grok and Opus supplied the
+earlier finite comparisons. The hypotheses and proof are in
+`lean/CutoffWindow.lean`.
 
 **Theorem 5.4 (finite certificate inequality).** If Lemma 5.2 certifies
 $`p/q`$ at cutoff $`D`$ with maximal score $`M_D`$, then for all
@@ -349,12 +357,25 @@ r_3(n)\le f_D(n)\le\Big\lfloor\frac{pn+M_D}{q}\Big\rfloor .
 *Proof.* A 3-AP-free subset of $`[n]`$ is a legal word for every $`D`$,
 and Lemma 5.2 bounds its score by $`M_D`$. $`\square`$
 
-*Status:* P + C. Taking the minimum over the 38 certified pairs
-$`(p/q,M_D)`$ for $`D\le38`$ reproduces $`r_3(n)`$ exactly for 29 values
-of $`n\le44`$ (the largest being $`n=44`$) and never for $`n\ge45`$; at
-$`n=211`$ it gives 59 against $`r_3(211)=43`$
-(`grok-dossier/beta_decay_grok.json`). It does not decide $`r_3(212)`$.
-*Source:* Grok seat.
+Let $`E(n)`$ denote the minimum of these bounds over the 38 rows with
+$`1\le D\le38`$. A comparison with OEIS A003002 for $`1\le n\le211`$
+gives equality at 29 values, the last at $`n=44`$. At $`n=211`$ it gives
+$`E(211)=59`$ and $`r_3(211)=43`$. *Evidence:*
+`grok-dossier/beta_decay_grok.py` and
+`grok-dossier/beta_ladder/ladder.json` (Grok seat).
+
+**Corollary (strictness for every $`n\ge45`$).** Each of the 38 slopes
+is at least $`10/39`$. Each floor in the minimum therefore increases by
+at least $`\lfloor211\cdot10/39\rfloor=54`$ when $`n`$ increases by 211.
+Splitting a progression-free set into consecutive intervals gives
+$`r_3(n+211)\le r_3(n)+43`$. Since $`E(n)\ge r_3(n)`$, we obtain
+$`E(n+211)-r_3(n+211)\ge11`$ for every $`n\ge0`$. The finite comparison
+covers $`45\le n\le210`$. The value of $`r_3(212)`$ remains open.
+
+*Evidence:* `lean/CertificateGap.lean` proves interval subadditivity for
+all $`k\ge1`$ and the per-row gap conditional on the certified slope,
+line bound, and 211-site bound. The finite input checks are in
+`lab/tests/test_certificate_gap.py`.
 
 **Theorem 5.5 (no power law).** As $`D\to\infty`$,
 $`\beta_3(D)=D^{-o(1)}`$. Precisely, for large $`D`$,
@@ -1146,7 +1167,7 @@ has an identifier so that later editions can mark it closed.
 
 | id | question | what is known | where |
 |----|----|----|----|
-| Q1 | Erdős \#142 itself: an asymptotic formula for $`r_k(N)`$ for any fixed $`k\ge3`$ | open; only $`(\log N)^{1/9}\ll\log(N/r_3(N))\ll\sqrt{\log N}`$ is known (Bloom–Sisask preprint; refereed $`1/12`$, Kelley–Meka; Behrend/EHPS), with $`(\log N)^{1/6}`$ in Raghavan’s preprint | §2 |
+| Q1 | Erdős \#142 itself: an asymptotic formula for $`r_k(N)`$ for any fixed $`k\ge3`$ | open. For $`k=3`$, $`(\log N/\log\log N)^{1/6}\ll G_3(N)\ll\sqrt{\log N}`$ by Raghavan’s preprint (Theorem 1.4) and the Behrend construction. Existence of a limiting exponent remains open. | §2 |
 | Q2 | Is $`\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P`$ for every $`D\ge13`$? | observed for $`13\le D\le51`$ (with A304884 to $`P=79`$); fails at $`D=12`$ (Prop. 5.7) | `grok-dossier/beta_ladder/README.md` |
 | Q3 | $`\beta_3(52)\in[14/65,\,11/48]`$: which? | Neon upper certificate, Astra lower witness | Table 1 |
 | Q4 | $`\beta_4(22)\in[11/27,\,7/16]`$; $`\beta_5(D)`$ for $`D\ge7`$ | Table 2 | Neon C38 |
@@ -1185,8 +1206,8 @@ has an identifier so that later editions can mark it closed.
   correction and handed off to its owner (\[P5, §3\]).
 - **B2.** The source audit at this volume’s build revision counts 21
   explicit `sorry` sites in 7 designated open or draft files, including
-  archived copies. It counts 0 such sites across 44 files in its proved
-  tier. That tier contains 438 theorem and lemma declarations. A source
+  archived copies. It counts 0 such sites across 47 files in its proved
+  tier. That tier contains 469 theorem and lemma declarations. A source
   count and a kernel replay answer different questions. Proposition 5.20
   identifies the shared open assumption in the patched problem
   statement.
@@ -1600,7 +1621,7 @@ Arithmetic Progression.” *Acta Arithmetica* 27: 199–245.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`0a9fde810e617c2afc3790e1eb54ebf788281f57`. The source commit identifies
+`78048a14da19a747c6688298d12b278dc9b961bf`. The source commit identifies
 the input artifacts for this rendering.
 
 **Table 5 (Grok certificates).**
@@ -1654,5 +1675,6 @@ the input artifacts for this rendering.
 - `papers/suite/common/refs.bib`\
   `fed05e395814fb5baa881428cb57666aee25747d6ab0c711c7f517aac4aa5c65`
 
-**Build environment.** pandoc 3.14, Tectonic 0.17.0, dot unavailable,
-Python 3.12.10. Rebuild with `python papers/suite/build.py`.
+**Build environment.** pandoc 3.14, Tectonic 0.17.0+20260731, dot -
+graphviz version 16.1.2 (20261121.0218), Python 3.12.10. Rebuild with
+`python papers/suite/build.py`.

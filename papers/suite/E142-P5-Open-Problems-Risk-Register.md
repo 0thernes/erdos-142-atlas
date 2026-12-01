@@ -12,7 +12,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 ## Abstract
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.4.0: 33 sweep items, 32 consolidated errata, 53 distinct conflicts, 516 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.4.0: 33 sweep items, 32 consolidated errata, 53 distinct conflicts, 522 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -79,7 +79,7 @@ not yet worked. Table 2 and Figure 1 give the counts.
 | sweep items        | 33    | 19     | 12         | 2    | 29                   |
 | errata             | 32    | 19     | 13         | 0    | 16                   |
 | conflicts (unique) | 53    | 51     | 2          | 0    | 39 (6 counted twice) |
-| findings rows      | 516   | 141    | —          | 375  | 376                  |
+| findings rows      | 522   | 147    | —          | 375  | 376                  |
 | Alex-only actions  | 8     | 0      | 0          | 8    | 8                    |
 
 Register parts at this build against the v0.3.7 baseline. Closed =
@@ -379,7 +379,7 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`d858d578788adbed220355f77032381cb6422152`. The source commit identifies
+`78048a14da19a747c6688298d12b278dc9b961bf`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
@@ -395,14 +395,15 @@ the input artifacts for this rendering.
 - `seats/CONFLICTS.tsv`\
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`\
-  `94f84df7b4667d28d8dfb25f26768cb887e2ab8f405b53a53eaabf3519b28d8e`
+  `97f063b8d419ab4b79e7c17ab7060cfe406f9c5bd4a556a03c8b43ac2b7d77ee`
 
 **Generators.**
 
 - `grok-dossier/tools/make_open_issues.py`\
   `4a35a39031a37e5a4928bcd19561176be1348ba70166ad869cb1f9b12d43cfd0`
 - `papers/suite/tools/suite_data.py`\
-  `5b7b08b9a3c8dc5917bd29e173a8c07c5b9f099be09bdeab366d7c55a0b25bce`
+  `70c030cde1695f1ca8d84a2f7ac9bad7ee60f0e3c4838504179ec05b0f133490`
 
-**Build environment.** pandoc 3.14, Tectonic 0.17.0, dot unavailable,
-Python 3.12.10. Rebuild with `python papers/suite/build.py`.
+**Build environment.** pandoc 3.14, Tectonic 0.17.0+20260731, dot -
+graphviz version 16.1.2 (20261121.0218), Python 3.12.10. Rebuild with
+`python papers/suite/build.py`.
