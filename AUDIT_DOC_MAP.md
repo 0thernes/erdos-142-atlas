@@ -1,6 +1,6 @@
 # Document map
 
-Source: 94e3b706673f257cf1024d8e958fbffae9069b81.
+Source: 422b0e6fbbe56670ef330b0fcc13d85079e802ad.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -245,6 +245,7 @@ Source: 94e3b706673f257cf1024d8e958fbffae9069b81.
 - `lab/cutoff22-future/README.md` — Exact four-term interval density at cutoff 22
 - `lab/cutoff22-lower/README.md` — A period-78 extremizer at four-term cutoff 22
 - `lab/cutoff23-26/README.md` — Four-term plateau from cutoff 23 through 26
+- `lab/cutoff27-period35/README.md` — A period-35 lower bound for four-term progressions
 - `lab/entropy_benchmark.md` — Exact 3-AP-free subset enumeration: regression and benchmark
 - `lab/fixed_index_density/README.md` — A fixed adjacent ratio on a positive upper-density set of lengths
 - `lab/mcode_graph_replay.md` — Replay of the MCode bounded-difference graph
