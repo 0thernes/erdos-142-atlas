@@ -18,7 +18,7 @@ This repository is a research dossier, a findings register, a computational lab,
 
 **Paper series (v0.4.0).** Five papers built from one repository state, Markdown and PDF, in [`papers/suite/`](papers/suite/README.md): [P1 Main White Paper](papers/suite/E142-P1-Main-White-Paper.pdf) · [P2 Methods, Verification and Audit](papers/suite/E142-P2-Methods-Verification-Audit.pdf) · [P3 Navigator](papers/suite/E142-P3-Navigator.pdf) (start here: contents, index, glossary) · [P4 Atlas maps](papers/suite/E142-P4-Atlas.pdf) · [P5 Open Problems, Errata and Risks](papers/suite/E142-P5-Open-Problems-Risk-Register.pdf).
 
-Also read the [atlas academic edition](white-paper/INDEX.md), the [review of certified results](docs/research/SCIENTIFIC_REVIEW.md), the [27-repository Tsotchke inventory](docs/research/ECOSYSTEM.md) and the [contributor evidence record](docs/research/RESEARCH_PROVENANCE.md), and the [edition verification record](docs/research/EDITION_CHECKS.md).
+The [atlas academic edition](white-paper/INDEX.md) contains the full text and machine-readable registers. Its appendices include the [review of certified results](docs/research/SCIENTIFIC_REVIEW.md), [27-repository Tsotchke inventory](docs/research/ECOSYSTEM.md) and [contributor evidence record](docs/research/RESEARCH_PROVENANCE.md). Reproduce the publication checks from the [edition verification record](docs/research/EDITION_CHECKS.md). The [repository checklist](repo-checklist/README.md) records the Build Standard audit and its item-level results.
 
 ## Sparse differences and a stronger three-term construction
 
@@ -27,6 +27,8 @@ The worst two forbidden steps for triples are dilates of `{1,3}`, with exact den
 On 64 sites the four-term maxima are 28 in (ℤ/8ℤ)², 32 in the modulus-four Heisenberg group, and 36 in (ℤ/4ℤ)³. [Independent 28-site proof](lab/astra_heisenberg/z8_square.md) At modulus five the current affine interval is **42–44**. The 2010 projective cap theorem and explicit plane spectra already imply both endpoints as bounds. [Proof and prior art](lab/astra_heisenberg/five.md)
 
 The three-term bounded-difference density is exact through cutoff **51**. At cutoff 52 it drops into [14/65, 11/48]. Four-term densities are exact through cutoff 21. The successive values from cutoff 19 are 8/27 (19–26), 2/7 (27), 8/29 (28), 10/37 (29–36), 10/39 (37–38), and **3/13 (39–51)**. At 27 exactly two maximizing periodic orbits survive up to rotation. At 39 the upper proof gives a uniform finite inequality, and a period-52 construction supplies all thirteen lower bounds. [Cutoff-27 orbits](lab/astra_cyclic27/README.md) · [Cutoffs 28–38](lab/astra_prefix_density/README.md) · [Cutoffs 39–51](lab/astra_prefix_crosscheck/cutoff39.md) · [Research and donor review](seats/astra-research-synthesis.md)
+
+For five-term progressions with bounded step, the exact limiting density is **16/25 for every cutoff from 7 through 24**. Two integer programs certify the upper bound at 7, and a period-25 construction attains it through 24. At cutoff 25 the density drops into **[5/9, 5/8]**. Explicit sets on 19 and 94 sites attain the optimal additive constants in the respective finite inequalities. [Plateau proof and prior art](lab/atlas_review_20261130/k5-cutoff7.md) · [Strict drop at cutoff 25](lab/atlas_review_20261130/k5-cutoff25.md)
 
 ## Usage
 
@@ -45,14 +47,15 @@ commit, a push or a release.
 | `just crosscheck` | independent cross-check of the D-flow with a different solver |
 | `just evals` | regression evals (citation integrity) |
 | `just standard` | regenerate the standard document set |
-| `just pack` | rebuild the white-paper pack |
+| `just pack` | rebuild, finalize and verify the white-paper edition |
+| `just verify-pack` | compare the committed edition, including its ZIP, with this checkout |
 | `just manifest` | refresh the SHA-256 manifests |
 | `just audit` | score this repo against the Build Standard for LLMs v1.2.0 |
 | `just reproduce` | the whole chain, end to end |
 
-**Python:** 3.12. The lab, the tests, the table generation and the audit need nothing
-but the standard library (plus `markdown`/`yaml`/`openpyxl` for the white-paper pack
-and `pwsh` for the audit). See `.env.example` for the optional variables.
+Use Python 3.12 for the lab and register generation. Install the publication dependencies
+with `python -m pip install -r requirements.txt`. The Build Standard audit uses PowerShell.
+See `.env.example` for optional settings.
 
 **Reading order:** `AGENTS.md` (canonical agent entry point) -> `ATLAS.md` (the long
 read) -> `CLAIMS.md` (the falsifiable ledger) -> `LIMITATIONS.md` (what is not claimed).

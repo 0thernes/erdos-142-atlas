@@ -114,3 +114,7 @@ if __name__ == "__main__":
         for _ in range(3):
             if not record_pages("p3", build("p3")):
                 break
+        else:
+            raise RuntimeError("Navigator page count did not stabilize after three builds")
+    if set(keys) == set(PAPERS):
+        run([sys.executable, str(SUITE / "tools/verify_appendices.py")])

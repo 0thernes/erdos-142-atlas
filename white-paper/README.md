@@ -20,7 +20,10 @@ here, in Z:, and copy out only if an archive copy is wanted.
 | `HARDENING_LOG.md` | build checks, limits, AI disclosure |
 | `LINK_STATUS.tsv` | primary-source HTTP status |
 | `ERDOS_142_ATLAS.zip` | the whole pack as one archive |
+| `LICENSE`, `NOTICE` | distribution terms, source credits, and third-party exceptions |
 | `README.md` | this file |
+
+The repository's original work uses Apache-2.0 from v0.4.0. Sequence data taken from The Online Encyclopedia of Integer Sequences and adaptations retain CC BY-SA 4.0. The accompanying NOTICE identifies the data and other third-party materials. [OEIS](https://oeis.org/) · [OEIS End-User License Agreement](https://oeis.org/wiki/The_OEIS_End-User_License_Agreement)
 
 ## Appendices
 
@@ -33,6 +36,7 @@ here, in Z:, and copy out only if an archive copy is wanted.
 - **N:** the opposite-regime boundary table.
 - **O:** complement triples at maximum sets.
 - **P:** the Tsotchke bridge (five live results).
+- **Q–T:** scientific review and errata, the broader donor inventory, contributor provenance, and the upper and lower proofs for the cutoff plateau.
 
 ## Rebuild
 
@@ -41,9 +45,7 @@ From the repository root (Z:):
 ```powershell
 python scripts/gen_tables.py
 python scripts/build_white_paper.py
-python scripts/finalize_white_paper.py
+python scripts/verify_academic_pack.py . --require-zip
 ```
 
-`build_white_paper.py` rejects broken local links in the source chapters. The pack is
-built from the live registers (`FINDINGS.tsv`, `BOUND_ZOO.csv`, `ZONES.csv`,
-`PORTALS.csv`), not hand-edited.
+The builder renders the ten formats, assembles the ZIP, and verifies the staged edition. The structured files carry the findings and bounds from `FINDINGS.tsv` and `BOUND_ZOO.csv`. The verifier checks the 21 chapter sources and citation destinations, archive membership, file digests, and distribution terms against this checkout. Use `--refresh-links` with the builder to collect fresh HTTP observations.

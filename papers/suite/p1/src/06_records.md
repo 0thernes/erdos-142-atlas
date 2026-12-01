@@ -69,7 +69,7 @@ Table 4. Per-site values (upper bounds on the limiting density of each relaxatio
 | basic LP ($x_a+x_b+x_c\le2$) | $2/3$ (constant point feasible) | never | elementary |
 | $\mathrm{SA}_1$ | exactly $4/7$ for $N\ge11$ | never | Thm 5.10 |
 | first PSD lift $G$ | exactly $1/2$ | never | Thm 5.11 |
-| $\mathrm{SA}_{R2}=U$ | $\le118697327/250000000\approx0.474789$ | 17 | Thm 5.13 |
+| $\mathrm{SA}_{R2}=U$ | $\le123372457/260000000=0.47450945$ | 17 | Thm 5.13 |
 | Lasserre $L_2$ | $\le L_2(23)/23\approx0.403162$ | 17 | Prop. 5.14$^{a}$ |
 | $r_3(N)/N$ | $\to0$ | 17 ($8/17$) | Roth |
 
@@ -89,6 +89,7 @@ Table 5. Second-round SA certificates (exact upper bounds; "per site" is $U(N)/N
 | 23 | $109452849/10^7$ | 0.475882 | Grok |
 | 24 | $57044927/5000000$ | 0.475375 | Grok |
 | 25 | $118697327/10^7$ | 0.474790 | Grok |
+| 26 | $123372457/10^7$ | 0.474510 | Grok |
 
 ## Saturation, log-concavity, groups and games
 

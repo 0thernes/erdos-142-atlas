@@ -34,5 +34,5 @@ Table 3: Verifier commands, run from the repository root. CI runs the Sherali–
 1. Re-run a verifier from Table 3 on a fresh clone; compare with "expected".
 2. Recompute two or three values with a program you wrote yourself (Table 6 rows take seconds to minutes for $N\le86$; $\beta_3(D)$ for $D\le12$ takes seconds).
 3. Read the certificate file directly: the Sherali–Adams duals are JSON lists of exact rationals.
-4. Compare digests with Appendix A and with `MANIFEST.sha256` at the release tag.
+4. Compare Appendix A with the Git blobs at its build commit. Compare tagged artifacts with the release manifest at the tag.
 5. Read [P5] for every known residual error before relying on a number.

@@ -4,6 +4,9 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Certified the five-term density 16/25 at cutoffs 7–24 and the strict drop to at most 5/8 at cutoff 25. Corrected the invalid period-two seed. [Proof and independent checks](lab/atlas_review_20261130/k5-cutoff7.md) · [Cutoff 25](lab/atlas_review_20261130/k5-cutoff25.md)
+- Updated the academic edition, corrected the five-paper series by erratum, and added release-source checks for the publication and regression controls for the repository checklist. [Edition checks](docs/research/EDITION_CHECKS.md) · [Series erratum](papers/suite/ERRATA-v0.4.0.md) · [Checklist](repo-checklist/README.md)
+
 - Added exact cutoff-doubling ratios through 25, certified enclosures through 32 and proofs of a one-dilation criterion and a uniform count of large losses. Corrected the last plateau endpoint in the decay report. [Calculation and proofs](seats/astra-cutoff-doubling.md)
 - Replayed the census of inclusion-maximal triple-free sets by two exhaustive methods across interval lengths 1 through 40. [Table and checks](lab/tsotchke_fit/saturation.md)
 

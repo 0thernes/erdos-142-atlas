@@ -1,6 +1,6 @@
 ## Build Standard v1.2.0 audit
 
-Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pass 69, partial 0, fail 0, n/a 21, unknown 0
+Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pass 70, partial 0, fail 0, n/a 20, unknown 0
 
 | Result | ID | Tier | Item | Detail |
 |---|---|---|---|---|
@@ -41,6 +41,7 @@ Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pas
 | pass | A42 | recommended | Maintenance status | matched in README.md |
 | pass | A44 | recommended | FAQ and glossary | found: docs/faq.md, docs/glossary.md |
 | pass | B01 | core | Reproducible build from a clean clone | matched in justfile |
+| pass | B02 | core | Pinned toolchains and lockfiles | found exact dependency pins in requirements.lock and a .python-version pin |
 | pass | B03 | core | Determinism checks | declared done in repo.yaml |
 | pass | B04 | core | CLAIMS.md ledger | found: CLAIMS.md |
 | pass | B05 | core | Falsifiable tests per claim | declared done in repo.yaml |

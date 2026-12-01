@@ -1,6 +1,6 @@
 # Reproducibility
 
-**Repository.** `github.com/0thernes/erdos-142-atlas`, branch `main`. This edition (3.0) is tagged `v0.4.0`; edition 2.1 is tagged `v0.3.7` and edition 2.0 `v0.3.6`; all three are kept as files (`grok-dossier/WHITE_PAPER_edition*.{md,pdf}`, this paper under `papers/suite/`). The previous attested release (Astra, `RELEASE_AUDIT.md`, source commit `d671df9`) is tagged `v0.3.5`. `MANIFEST.sha256` and `MANIFEST.json` (`scripts/make_manifest.py`, which hashes the `HEAD` tree) give a digest for every tracked file.
+**Repository.** `github.com/0thernes/erdos-142-atlas`, branch `main`. This edition (3.0) is tagged `v0.4.0`; edition 2.1 is tagged `v0.3.7` and edition 2.0 `v0.3.6`; all three are kept as files (`grok-dossier/WHITE_PAPER_edition*.{md,pdf}`, this paper under `papers/suite/`). The previous attested release (Astra, `RELEASE_AUDIT.md`, source commit `d671df9`) is tagged `v0.3.5`. `MANIFEST.sha256` and `RELEASE_MANIFEST.sha256` give digests of tracked Git blobs at the release commit, excluding the two outer manifests themselves. Appendix A digests refer to the build commit.
 
 **One command.** `just reproduce` runs the recipes `tables standard lab test verify halves crosscheck pack manifest`. Without `just`: `python scripts/gen_tables.py`, `python scripts/make_standard_docs.py`, `python -m unittest discover -s lab/tests`, then the verifiers below.
 

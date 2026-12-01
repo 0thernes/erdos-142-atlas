@@ -1,7 +1,6 @@
-# Hardening log - Erdos #142 atlas white paper 0.3.6
+# Hardening log - Erdos #142 atlas white paper 0.4.0
 
-**Build:** 2026-12-01, from the live registers (`FINDINGS.tsv`, `BOUND_ZOO.csv`,
-`ZONES.csv`, `PORTALS.csv`) and the canonical Markdown sources.
+**Edition date:** 2026-12-01, from the release citation. The paper uses the canonical atlas, appendices, findings register and bounds register.
 
 **Outputs:** 10 formats (`.md .html .pdf .txt .csv .json .xml .xsd .yaml .xlsx`),
 `INDEX.md`, `MANIFEST.sha256`, `CHANGELOG.md`, `HARDENING_LOG.md`,
@@ -9,15 +8,15 @@
 
 **Checks:**
 - The builder refuses broken local links in the source chapters.
-- The pack is regenerated from the registers, not hand-edited.
+- Before publication the independent verifier compares the edition metadata, chapter texts and registers with this checkout.
 - The PDF is typeset locally by the builder; the text formats preserve the same source.
-- The inner manifest hashes every pack file except itself.
+- The verifier compares every uncompressed ZIP member with the corresponding file. The inner manifest hashes all other files in the pack.
 
 **Known limits (kept, not hidden):**
 - Not peer reviewed. No human has checked every argument.
 - Erdős #142 remains open: no asymptotic formula, order of magnitude, or exponent
   limit is proved.
-- The exact cutoff range reaches D=51. The extremal density at 52 was unresolved in the signed-off research snapshot.
+- The three-term cutoff density is known exactly through 51. At cutoff 52 the certified interval [14/65, 11/48] leaves its exact value open.
 - The r_3/r_65 density form depends on Raghavan's unrefereed 1/6 preprint.
 - The Lee-Yang fit is a finite power law over N<=24, not a phase-transition proof.
 - The annealer baseline is a heuristic and misses N=36,37.

@@ -1,32 +1,18 @@
-# Build Standard audit - 2026-12-01
+# Build Standard audit notes
 
-**Result:** 69 pass, 21 n/a, 0 partial, 0 fail.
+The [published score and applicable checks](../docs/BUILD_STANDARD_COMPLIANCE.md), [all 90 rows](CHECKLIST.tsv), and [machine-readable report](../docs/BUILD_STANDARD_AUDIT.json) describe one scan. Each row includes its evidence or reason for exclusion. A manual pass records the owner's declaration. Automatic evidence can be as narrow as a matching line in a file. An open research question, an unreviewed proof or a missing independent replication needs its own scientific assessment. See the [research evidence review](../docs/research/SCIENTIFIC_REVIEW.md).
 
-## What was fixed
+## Corrections to the v0.4.0 reports
 
-- **A24 (secrets / huge files):** the only match was the base64 string inside the
-  Neon4 white-paper HTML. The renderer now links the five PNGs as relative files
-  (`neon4-dossier/paper/render_paper.py`), and the prose that quoted the old
-  `AKIA...` literal was redacted to `AKIA<redacted>`. The HTML is 119 KB instead of
-  3 MB; the PDF is unchanged.
-- **B24 (verified implementation language):** `docs/implementation-language.md`
-  documents Python, C, C++17, Rust and Lean 4.35, and the exact verification commands.
-- **B28 (controls and multiple seeds):** `lab/tsotchke_fit/seed_sweep_full.json`
-  records 3 fixed seeds over N=20..40 (63 trials, 59 exact, misses at N=30,33,36,
-  every witness AP-checked); `lab/tsotchke_fit/seed_control.json` is the hard-length
-  control at N=36,37.
-- **A09:** the audit note said 29 tests; the repository now runs 50.
+- At commit `b4fa3e9`, the Markdown listed 69 pass and 21 inapplicable. The saved JSON still listed 67 pass, two partial and 21 inapplicable. The published TSV gave A05 as partial even though the scanner marked it inapplicable with the visual flag off. Its detail column copied item titles from the Markdown. The publication command now derives each view directly from the same validated 90-row audit.
+- The historical generator replaced the declarations before each scan and depended on an absolute path to an external copy of the standard. The project now supplies the declarations, schema and standard from this repository. The scan reads these as inputs. A failure in the scanner propagates to the publication command.
+- The A24 hygiene scan missed an isolated synthetic credential in a file named with non-ASCII characters when invoked outside the test repository. Both implementations now preserve Git's literal paths for that scan. The PowerShell implementation opens text files relative to the inspected directory. The AWS access-key pattern also distinguishes a whole identifier from a substring of a longer alphanumeric run. The controls include a quoted stand-alone identifier, an embedded lookalike, binary data and an oversized file. Reports omit matched token text.
 
-## What is still not applicable (21 items)
+## Evidence behind selected rows
 
-These are genuinely n/a for a research atlas (no service, no UI, no package, no
-deployed API, no personal data, no ML training). Each is declared in `repo.yaml` with
-a one-line reason; none is silently skipped.
-
-## Reproduce
-
-```powershell
-python scripts/audit_build_standard.py
-python scripts/novelty_gate.py
-python -m unittest discover -s lab/tests -v
-```
+- **A24.** The Neon paper [renderer](../neon4-dossier/paper/render_paper.py) links figure files separately. An earlier edition embedded image data in HTML and a coincidental substring matched the hygiene rule. The rule tests known text patterns, tracked and visible untracked files over five MiB, and selected output-directory names.
+- **B24.** The [implementation language record](../docs/implementation-language.md) identifies the Python, C, C++, Rust and Lean components and their verification commands.
+- **B28.** For each interval length from 20 to 40, the [three-seed experiment](../lab/tsotchke_fit/seed_sweep_full.json) reached the recorded optimum in 59 of 63 trials. The four misses were at lengths 30 (twice), 33 and 36. The [four-seed experiment](../lab/tsotchke_fit/range_seed_control.json) reached it in 80 of 84 trials, missing at 30 (three times) and 36. Each miss fell one short. Checking every possible triple and every one-point extension confirmed that all 147 returned sets were progression-free and inclusion-maximal. The eight [hard-length control](../lab/tsotchke_fit/seed_control.json) trials are included in the four-seed experiment. These counts describe the recorded seeds and lengths.
+- **A09.** The presence of test files satisfies the mechanical check. A successful test run is separate evidence available in the [CI history](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml).
+- **A08.** The version check compares the complete release identifier. For example, a changelog or citation that specifies 1.2.30 cannot satisfy a project version of 1.2.3.
+- **B02.** The earlier scanner declared the dependency-lock check inapplicable because this atlas uses `requirements.txt` without a package manifest. The scanner now reads the [lock file](../requirements.lock) for exact package pins and checks the [Python version pin](../.python-version). Verifying every locked package against the build and exercising all platforms requires separate tests.

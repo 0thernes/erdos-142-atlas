@@ -44,17 +44,19 @@ table { table-layout:fixed; }
 <h1 id="erdos-142-the-joint-fixed-point">Erdős #142 — The Joint Fixed Point</h1>
 <h3 id="a-white-paper-on-the-asymptotic-formula-for-r_kn-three-renormalisation-flows-the-defect-exponent-and-the-2026-certificate-frontier">A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the 2026 certificate frontier</h3>
 <p><strong>Author:</strong> Alexander S. Donahue (0thernes)<br />
-<strong>Version:</strong> 0.3.6 · <strong>Date:</strong> 2026-12-01<br />
+<strong>Version:</strong> 0.4.0 · <strong>Date:</strong> 2026-12-01<br />
+<strong>Distribution:</strong> Original atlas material is available under Apache-2.0. Sequence data from The Online Encyclopedia of Integer Sequences and adaptations retain CC BY-SA 4.0. <a href="https://oeis.org/">OEIS</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/NOTICE">Source and third-party terms</a><br />
 <strong>Status:</strong> working white paper, not peer reviewed; Erdős #142 remains open<br />
 <strong>AI disclosure:</strong> an AI system (OpenCode Go — GLM 5.3 Abliterated Max) drafted this text, the tables and the computations under the owner's direction; the model seats Astra 6.2, Fable 5.2/Opus 5.5, Neon 4, MiniMax 3.1 Pro and Grok 4.7/Composer 3.0 contributed the reports cited in Appendix C. No human has checked every argument.</p>
 <h2 id="abstract">Abstract</h2>
-<p>Erdős #142 asks for an explicit asymptotic formula for <code>r_k(N)</code>, the largest size of a subset of <code>[1,N]</code> containing no nonconstant <code>k</code>-term arithmetic progression; the prize is $10,000 and the problem is open. This paper records the 2026 state of the art, corrects it, and adds a working certificate frontier.</p>
+<p>Erdős #142 asks for an explicit asymptotic formula for <code>r_k(N)</code>, the largest size of a subset of <code>[1,N]</code> containing no nonconstant <code>k</code>-term arithmetic progression. The problem remains open and carries a $10,000 prize. This paper records the published bounds and recent preprint claims alongside reproducible certificates for finite interval and bounded-difference problems.</p>
 <p>The clean coordinate is the defect <code>G_k(N) = log(N/r_k(N))</code>, with <code>r_k(N) = N exp(-G_k(N))</code>. For <code>k = 3</code> the stated preprint and construction bounds give <code>1/6 &lt;= liminf log G_3/loglog N &lt;= limsup log G_3/loglog N &lt;= 1/2</code>: Raghavan's preprint supplies the lower bound on the defect exponent and the construction supplies the upper bound, now improved by 555tery's kernel-checked coefficient <code>2 sqrt(ln(250/73)) = 2.219010...</code>. The 1/9 frontier of Bloom–Sisask 2023 is superseded. Kelley–Meka's bound already rules out the fixed-log-power shape (T2) for <code>k = 3</code>. The local Lean audit checks the general little-o exclusion. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-formula-audit.md">Proof and inputs</a></p>
-<p>The paper organises three different parameters: <code>N</code> (density increment), <code>D</code> (bounded common differences, Raff–Zeilberger), and <code>k</code> (the digital staircase <code>1/ceil(log_2 k)</code>). The <code>D</code>-flow is computable. We report exact certificates <code>beta_3(D) = 6/19</code> for <code>D = 13..18</code>, and the Neon 4 Rust/C++ result <code>beta_3(D) = 8/27</code> exactly for <code>D = 19..26</code>, which settles the previously open <code>D = 19</code> value. We prove and verify the state-space identity <code>|states(beta_3(D))| = I_3(2D)</code> (the number of three-term-progression-free subsets of <code>[2D]</code>) for triples, <code>D = 1..19</code>, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. The strict-prefix method now gives exact <code>beta_3(D)</code> for <code>D = 27..38</code> (<code>2/7</code>, <code>8/29</code>, <code>10/37</code>, <code>10/39</code>) and exact density <code>3/13</code> for every cutoff from 39 through 51. In the unrestricted problem the iterated density limits in <code>N,k</code> are 0 and 1 in opposite orders. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_cyclic27/README.md">Cutoff-27 certificate</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-diagonal-limits.md">Order of limits</a> The D-flow is a <strong>local shadow</strong>, not a rescaled copy: at <code>D = 12</code> the <code>56/177</code> extremizer contains a step-13 triple, while the best AP-free density at any period <code>p &gt;= 13</code> is <code>6/19</code>; the margin <code>2/3363</code> is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to <code>k/(k-1)</code>.</p>
-<p>For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum <code>4N/7</code> for every <code>N &gt;= 11</code>. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum <code>W(N)</code> and limiting density <code>lim W(N)/N = 1/2</code>. Dash gave the feasible value <code>N/2</code> in 2001. The present window argument proves <code>W(N) &lt;= (N+L-1)(L+1)/(2L)</code> for all positive integers <code>N,L</code>. Taking <code>L</code> near the square root of <code>N</code> yields <code>W(N) &lt;= N/2 + O(sqrt(N))</code>. A separate constant-moment construction gives <code>W(N) &gt;= N/2 + N/(2q)</code> for <code>N &gt;= 7</code> (<code>q</code> the least odd integer above <code>(N-1)/2</code>), hence <code>liminf (W(N)-N/2) &gt;= 1</code>; the 15-site interval is <code>25/3 &lt;= W(15) &lt;= 433/51</code>. The exact finite optimum over nonuniform moments remains open in general. The linear round-two relaxation has an improved 20-site upper bound of 1198211/2500000 per site. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/SA_BLOCKS.md">Exact dual and affine-block limits</a> The Boolean order-two moment model has a 23-site rational upper bound below 0.403162 per site and crosses below one half exactly at interval lengths 17 and above. The exact two limiting optima are open. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_lasserre2/README.md">Degree-four proof</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_sa_blocks/README.md">Exact linear-lift certificates</a> · <a href="https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87">Dash, Chapter 6, equation (6.5)</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-psd-windows.md">Window proof and finite witness</a></p>
+<p>The paper organises three different parameters: <code>N</code> (density increment), <code>D</code> (bounded common differences, Raff–Zeilberger), and <code>k</code> (the digital staircase <code>1/ceil(log_2 k)</code>). The <code>D</code>-flow is computable. We report exact certificates <code>beta_3(D) = 6/19</code> for <code>D = 13..18</code>, and the Neon 4 Rust/C++ result <code>beta_3(D) = 8/27</code> exactly for <code>D = 19..26</code>, which settles the previously open <code>D = 19</code> value. We prove and verify the state-space identity <code>|states(beta_3(D))| = I_3(2D)</code> (the number of three-term-progression-free subsets of <code>[2D]</code>) for triples, <code>D = 1..19</code>, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. The strict-prefix method now gives exact <code>beta_3(D)</code> for <code>D = 27..38</code> (<code>2/7</code>, <code>8/29</code>, <code>10/37</code>, <code>10/39</code>) and exact density <code>3/13</code> for every cutoff from 39 through 51. At cutoff 52 the density lies between 14/65 and 11/48 inclusive, so the plateau ends at 51. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/docs/research/SCIENTIFIC_REVIEW.md#what-can-be-said-at-cutoff-52">Cutoff-52 bounds</a> For five-term progressions a finite interval certificate and a period-25 construction give exact bounded-difference density 16/25 at cutoffs 7 through 24. At cutoff 25 a separate finite inequality gives density at most 5/8, strictly below 16/25. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/k5-cutoff7.md">Five-term plateau</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/k5-cutoff25.md">Proof of the strict drop</a> In the unrestricted problem the iterated density limits in <code>N,k</code> are 0 and 1 in opposite orders. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_cyclic27/README.md">Cutoff-27 certificate</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-diagonal-limits.md">Order of limits</a> The D-flow is a <strong>local shadow</strong>, not a rescaled copy: at <code>D = 12</code> the <code>56/177</code> extremizer contains a step-13 triple, while the best AP-free density at any period <code>p &gt;= 13</code> is <code>6/19</code>; the margin <code>2/3363</code> is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to <code>k/(k-1)</code>.</p>
+<p>For five-term progressions an integer certificate gives <code>25 f_{5,D}(n) &lt;= 16n+96</code> for every interval length and every cutoff from 7 through 24. A 16-point period-25 construction attains limiting density <code>16/25</code>, and a 19-site interval attains the additive constant 96. The cyclic construction has prior art. Priority of the cutoff-seven upper bound is unverified. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/k5-cutoff7.md">Proof, computation and prior work</a></p>
+<p>For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum <code>4N/7</code> for every <code>N &gt;= 11</code>. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum <code>W(N)</code> and limiting density <code>lim W(N)/N = 1/2</code>. Dash gave the feasible value <code>N/2</code> in 2001. The present window argument proves <code>W(N) &lt;= (N+L-1)(L+1)/(2L)</code> for all positive integers <code>N,L</code>. Taking <code>L</code> near the square root of <code>N</code> yields <code>W(N) &lt;= N/2 + O(sqrt(N))</code>. A separate constant-moment construction gives <code>W(N) &gt;= N/2 + N/(2q)</code> for <code>N &gt;= 7</code> (<code>q</code> the least odd integer above <code>(N-1)/2</code>), hence <code>liminf (W(N)-N/2) &gt;= 1</code>; the 15-site interval is <code>25/3 &lt;= W(15) &lt;= 433/51</code>. The exact finite optimum over nonuniform moments remains open in general. The linear round-two relaxation crosses below half density exactly at lengths 17 and above. Two direct 26-site certificates give objective upper bounds of 12353687/1000000 and 123372457/10000000. Subadditivity applied to the stronger bound gives a limiting density at most 9490189/20000000 = 0.47450945. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json">26-site dual</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/sa_N26.json">Independent 26-site dual</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/SA_BLOCKS.md">Block argument</a> The Boolean order-two moment model has a 23-site rational upper bound below 0.403162 per site and crosses below one half exactly at interval lengths 17 and above. The exact two limiting optima are open. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_lasserre2/README.md">Degree-four proof</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_sa_blocks/README.md">Exact linear-lift certificates</a> · <a href="https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87">Dash, Chapter 6, equation (6.5)</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-psd-windows.md">Window proof and finite witness</a></p>
 <p>The two first lifts have equal optima at exactly the interval lengths 1 through 14. At 15 sites a rational certificate gives a semidefinite optimum at most 433/51, while the linear optimum is 60/7. Seven consecutive upper certificates propagate strict separation to every larger interval. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_psd_onset/README.md">Finite separation certificates</a></p>
 <p>The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. All 312 historical proof traces were independently regenerated, hash-matched and verified, and the 326 lower witnesses passed direct checks. The four finite ranges end at 77, 67, 102 and 80 sites for progression lengths three through six. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_audit/trace-replay.tsv">Per-case trace register</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_audit/encoding-proof.md">Encoding proof and checker</a></p>
-<p>The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines <code>log_2 I_k(N) = Theta(r_k(N))</code> and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The explicit patch in <code>lean/Erdos142Patched.lean</code> restricts the question to <code>3 &lt;= k</code>; its answer is admitted. The accompanying Lean core checks named auxiliary theorems. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open. Appendix J maps 27 Tsotchke repos to the gaps: the annealer baseline matches exact <code>r_3(N)</code> at 19 of 21 lengths, and the closest Lee-Yang zero fits <code>N^-0.627</code> over the exact rows.</p>
+<p>The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines <code>log_2 I_k(N) = Theta(r_k(N))</code> and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The explicit patch in <code>lean/Erdos142Patched.lean</code> restricts the question to <code>3 &lt;= k</code>; its answer is admitted. The accompanying Lean core checks named auxiliary theorems. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open. Appendix J maps the 27 repositories owned by the two Tsotchke accounts. Appendix R identifies three additional repositories in the broader public membership inventory. Across lengths 20 through 40 the annealer baseline reached the exact maximum at 19 of 21 lengths. Two further deterministic seed schedules reached it in 59 of 63 and 80 of 84 trials, respectively. At length 30 each schedule had only one successful seed. The observed proportions describe those runs. The closest Lee–Yang zero fits <code>N^-0.627</code> over the exact rows. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/tsotchke_fit/seed_sweep_full.json">Three-seed runs</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/tsotchke_fit/range_seed_control.json">Four-seed runs and witnesses</a></p>
 <h2 id="contents">Contents</h2>
 <ul>
 <li>Part I — The atlas (sections 0–16)</li>
@@ -1066,6 +1068,7 @@ This is the concrete implementation of the "keep all gaps" rule: same value, dif
 <strong>Dependencies.</strong> <code>erdos142-codex-computation/finite_range.py</code>; a faster max-plus/cycle-mean implementation; memory.
 <strong>Why.</strong> The D-flow is the only computable scale that connects the construction to the upper bound. If D1 holds, O-C1 is within reach via the scale comparison.</p>
 <h2 id="p2-slow-variation-voi-h-cost-l">P2 — Slow variation (VOI H, cost L)</h2>
+<p><strong>Experiment completed for triples.</strong> The cutoff-doubling table has 25 exact ratios and seven certified intervals. At 26 the ratio falls strictly below its six preceding values. The dilation criterion and uniform bound on the number of large drops leave the possibility of isolated drops at unbounded cutoffs open. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/BETA_DECAY.md">Rational data</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-cutoff-doubling.md">Proofs</a></p>
 <p><strong>Question.</strong> Is <code>β_k(⌊cD⌋)/β_k(D) → 1</code>?
 <strong>First experiment.</strong> On the computed table, test <code>β(2D)/β(D)</code>; search for persistent dips; compare to the log-density-one prediction. Extend to D=20 if possible.
 <strong>Success.</strong> Ratios →1 with a controlled error; or a persistent dip.
@@ -1094,6 +1097,7 @@ This is the concrete implementation of the "keep all gaps" rule: same value, dif
 <strong>Dependencies.</strong> <code>half_extension.py</code>, <code>verify_halves.py</code>.
 <strong>Why.</strong> Non-optimal substructure is a structural obstruction to recursive search and proof strategies.</p>
 <h2 id="p6-the-saturation-dual-voi-m-cost-l">P6 — The saturation dual (VOI M, cost L)</h2>
+<p><strong>Exact sizes for triples.</strong> Two exhaustive programs agree on every size and multiplicity of an inclusion-maximal set for each interval of length 1 through 40. Within this range, every size between the minimum and the maximum occurs. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/tsotchke_fit/saturation.md">Full table and reproduction</a></p>
 <p><strong>Question.</strong> What is the smallest saturated <code>k</code>-AP-free subset of <code>[N]</code>?
 <strong>First experiment.</strong> Compute the exact minimum for N≤100 by ILP/SAT; compare to <code>√N</code> and <code>N^{log_3 2}</code>.
 <strong>Success.</strong> A clean exponent; a construction.
@@ -3548,10 +3552,217 @@ meta level:          claims about claims, seats, sources, gaps
 </tr>
 </tbody>
 </table>
+<h2 id="doubling-the-cutoff-p2">Doubling the cutoff (P2)</h2>
+<p>The entries bound β₃(2D)/β₃(D). For D ≤ 25 both densities are exact. At D = 26 through 32 the period-65 witness gives the numerator a lower bound, and the cutoff-52 certificate gives it an upper bound by monotonicity. Each endpoint uses rational arithmetic. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff52-lower.md">Cutoff-52 evidence</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">D</th>
+<th style="text-align: right;">β₃(D)</th>
+<th style="text-align: right;">Lower ratio</th>
+<th style="text-align: right;">Upper ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">2/3</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1/2</td>
+<td style="text-align: right;">8/9</td>
+<td style="text-align: right;">8/9</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4/9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4/9</td>
+<td style="text-align: right;">9/11</td>
+<td style="text-align: right;">9/11</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4/9</td>
+<td style="text-align: right;">42/59</td>
+<td style="text-align: right;">42/59</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4/9</td>
+<td style="text-align: right;">27/38</td>
+<td style="text-align: right;">27/38</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4/9</td>
+<td style="text-align: right;">27/38</td>
+<td style="text-align: right;">27/38</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">15/19</td>
+<td style="text-align: right;">15/19</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4/11</td>
+<td style="text-align: right;">22/27</td>
+<td style="text-align: right;">22/27</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">8/9</td>
+<td style="text-align: right;">8/9</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">56/177</td>
+<td style="text-align: right;">59/63</td>
+<td style="text-align: right;">59/63</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">6/19</td>
+<td style="text-align: right;">76/81</td>
+<td style="text-align: right;">76/81</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">6/19</td>
+<td style="text-align: right;">76/87</td>
+<td style="text-align: right;">76/87</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">6/19</td>
+<td style="text-align: right;">95/111</td>
+<td style="text-align: right;">95/111</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">6/19</td>
+<td style="text-align: right;">95/111</td>
+<td style="text-align: right;">95/111</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">6/19</td>
+<td style="text-align: right;">95/111</td>
+<td style="text-align: right;">95/111</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">6/19</td>
+<td style="text-align: right;">95/111</td>
+<td style="text-align: right;">95/111</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">8/27</td>
+<td style="text-align: right;">45/52</td>
+<td style="text-align: right;">45/52</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">8/27</td>
+<td style="text-align: right;">81/104</td>
+<td style="text-align: right;">81/104</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">8/27</td>
+<td style="text-align: right;">81/104</td>
+<td style="text-align: right;">81/104</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">8/27</td>
+<td style="text-align: right;">81/104</td>
+<td style="text-align: right;">81/104</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">8/27</td>
+<td style="text-align: right;">81/104</td>
+<td style="text-align: right;">81/104</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">8/27</td>
+<td style="text-align: right;">81/104</td>
+<td style="text-align: right;">81/104</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">8/27</td>
+<td style="text-align: right;">81/104</td>
+<td style="text-align: right;">81/104</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">8/27</td>
+<td style="text-align: right;">189/260</td>
+<td style="text-align: right;">99/128</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">2/7</td>
+<td style="text-align: right;">49/65</td>
+<td style="text-align: right;">77/96</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">8/29</td>
+<td style="text-align: right;">203/260</td>
+<td style="text-align: right;">319/384</td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">10/37</td>
+<td style="text-align: right;">259/325</td>
+<td style="text-align: right;">407/480</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">10/37</td>
+<td style="text-align: right;">259/325</td>
+<td style="text-align: right;">407/480</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">10/37</td>
+<td style="text-align: right;">259/325</td>
+<td style="text-align: right;">407/480</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">10/37</td>
+<td style="text-align: right;">259/325</td>
+<td style="text-align: right;">407/480</td>
+</tr>
+</tbody>
+</table>
+<p>From D = 20 through 25 the ratio equals 81/104. At 26 it lies between 189/260 and 99/128. Even the latter is below 81/104. These six repeated values come from one pair of plateaus. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-cutoff-doubling.md">Dilation criterion and exceptional scales</a></p>
 <h2 id="interpretation">Interpretation</h2>
 <p>The fits above have a free slope and intercept, with one observation per cutoff. Several consecutive cutoffs represent the very same extremal value. They are deterministic, strongly dependent data. The table measures the historical ladder and supplies no estimate of an asymptotic exponent or uncertainty interval.</p>
 <p>The number 2 sqrt(log(250/73)) occurs in a construction for the unrestricted interval problem. It bounds the upper asymptotic size of the unrestricted defect after normalization by sqrt(log N). Equality of that defect with the construction coefficient remains open.</p>
-<p>The exact range 1 through 51 has 13 strict decreases and 14 constant runs. The last observed run begins at 39. Its right endpoint beyond 51 is undetermined.</p>
+<p>The exact range 1 through 51 has 13 strict decreases and 14 constant runs. The last run ends at 51 because β₃(52) ≤ 11/48 &lt; 3/13. The exact density at 52 remains open.</p>
 <hr />
 <h1 id="appendix-l-the-r_3r_j-separation-and-the-162-density">Appendix L — The r_3/r_j separation and the 1/62 density</h1>
 <p><strong>Status: derived; depends on the unrefereed Raghavan 2026 preprint. Liminf, unnamed j, not a limit.</strong> This is the atlas's closest statement to Erdős's own ratio question.</p>
@@ -3600,16 +3811,16 @@ some fixed <code>j ∈ {3, …, 64}</code> satisfies <code>liminf_{N→∞} r_j(
 2. Every Round-2 linear lift of every 3-AP inequality $(2 - x_a - x_b - x_c) \ge 0$ multiplied by $x_u x_v$, $x_u(1 - x_v)$, $(1 - x_u) x_v$, and $(1 - x_u)(1 - x_v)$ for all $0 \le u &lt; v &lt; N$ (all expanded with $x_i^2 = x_i$; strictly degree $\le 3$, <strong>zero PSD / semidefinite constraints</strong>).</p>
 <p><strong>Theorem (Neon 4, Zero-Float Certified):</strong>
 1. <strong>Pure 3-local consistency (<code>SA3_atoms</code>, condition 1 only) is completely blind at $2/3$:</strong> $\mathrm{SA}<em>3^{\mathrm{atoms}}(N) = \frac{2}{3} N$ for every $N \ge 6$ (witnessed by uniform $y_1 = 2/3, y_2 = 1/3, y_3 = 0$).
-2. <strong>Exact First Crossing Below $1/2$ Without PSD:</strong> $\mathrm{SA}</em>{R2}(N) \ge N/2$ for every $1 \le N \le 16$ (already attained by exact 3-AP-free integer sets; in particular $\mathrm{SA}<em>{R2}(16) = r_3(16) = 8$), and **$N = 17$ is the exact first interval where pure linear $\mathrm{SA}</em>{R2}$ drops strictly below $1/2$**:
-   $$\mathrm{SA}<em>{R2}(17) \le \frac{20{,}715{,}833}{2{,}500{,}000} \approx 8.2863332 \implies \frac{\mathrm{SA}</em>{R2}(17)}{17} \le 0.4874314 &lt; \frac{1}{2}.$$
+2. <strong>Exact First Crossing Below $1/2$ Without PSD:</strong> $\mathrm{SA}</em>{R2}(N) \ge N/2$ for every $1 \le N \le 16$ (already attained by exact 3-AP-free integer sets; in particular $\mathrm{SA}<em>{R2}(16) = r_3(16) = 8$), and <strong>$N = 17$ is the exact first interval where pure linear $\mathrm{SA}_{R2}$ drops strictly below $1/2$</strong>:
+   $$\mathrm{SA}</em>{R2}(17) \le \frac{20{,}715{,}833}{2{,}500{,}000} \approx 8.2863332 \implies \frac{\mathrm{SA}<em>{R2}(17)}{17} \le 0.4874314 &lt; \frac{1}{2}.$$
 3. <strong>Tighter Rational Block Certificates &amp; Limiting Density Strictly Below $1/2$:</strong>
-   - $\mathrm{SA}<em>{R2}(18) \le \dfrac{43{,}538{,}257}{5{,}000{,}000} \approx 8.7076514$ ($\le 0.4837584$/site, <code>517</code> active rows),
-   - $\mathrm{SA}</em>{R2}(19) \le \dfrac{22{,}829{,}073}{2{,}500{,}000} \approx 9.1316292$ ($\le 0.4806121$/site, <code>585</code> active rows).
-   Since restricting any feasible degree-3 linear moment array to a subinterval preserves every linear inequality, $\mathrm{SA}<em>{R2}(M + N) \le \mathrm{SA}</em>{R2}(M) + \mathrm{SA}<em>{R2}(N)$. By Fekete's subadditivity lemma,
-   $$\lim</em>{N \to \infty} \frac{\mathrm{SA}<em>{R2}(N)}{N} = \inf</em>{n \ge 1} \frac{\mathrm{SA}<em>{R2}(n)}{n} \le \frac{22{,}829{,}073}{47{,}500{,}000} \approx 0.4806121 &lt; \frac{1}{2}.$$
+   - $\mathrm{SA}</em>{R2}(18) \le \dfrac{43{,}538{,}257}{5{,}000{,}000} \approx 8.7076514$ ($\le 0.4837584$/site, <code>517</code> active rows),
+   - $\mathrm{SA}<em>{R2}(19) \le \dfrac{22{,}829{,}073}{2{,}500{,}000} \approx 9.1316292$ ($\le 0.4806121$/site, <code>585</code> active rows).
+   Since restricting any feasible degree-3 linear moment array to a subinterval preserves every linear inequality, $\mathrm{SA}</em>{R2}(M + N) \le \mathrm{SA}<em>{R2}(M) + \mathrm{SA}</em>{R2}(N)$. By Fekete's subadditivity lemma,
+   $$\lim_{N \to \infty} \frac{\mathrm{SA}<em>{R2}(N)}{N} = \inf</em>{n \ge 1} \frac{\mathrm{SA}<em>{R2}(n)}{n} \le \frac{22{,}829{,}073}{47{,}500{,}000} \approx 0.4806121 &lt; \frac{1}{2}.$$
    Moreover, since the worst finite excess $\max</em>{1 \le r \le 18} (\mathrm{SA}<em>{R2}(r) - r/2) = 1$ (at $r = 14$, where $r_3(14) = 8$) and each 19-block saves $19/2 - 9.1316292 = 0.3683708$, three blocks save $&gt; 1.105 &gt; 1$, so $\mathrm{SA}</em>{R2}(N) &lt; N/2$ strictly for <strong>every</strong> $N \ge 57$ (in addition to $N = 17, 18, 19$).
 4. <strong>Complete 5-Tier Hierarchy Separation on $H_3(N)$ (Joint Neon 4 + Astra 6.2):</strong>
-   $$\mathrm{LP}<em>1 = \mathrm{SA}_3^{\mathrm{atoms}}!\left(\frac{2}{3}\right) \</em>&gt;\; \mathrm{SA}<em>{R1}^{\mathrm{full}}!\left(\frac{4}{7}\right) \;&gt;\; \mathrm{</em>oS}<strong>^{\mathrm{full}}!\left(\frac{1}{2}\right) \</strong>\; \mathrm{SA}<strong>R2}^{\mathrm{full}}<em>lzzwxh:1125\left(\le 0.480612</em>right</strong>\;&gt;\; \mathrm{SoS}_4^{\mathrm{Boolean}}!\left(\le 0.434860\right) \;\gg\; r_3(N) = o(N).$$
+   $$\mathrm{LP}<em>1 = \mathrm{SA}_3^{\mathrm{atoms}}!\left(\frac{2}{3}\right) \;&gt;\; \mathrm{SA}</em>{R1}^{\mathrm{full}}!\left(\frac{4}{7}\right) \;&gt;\; \mathrm{SoS}<em>2^{\mathrm{full}}!\left(\frac{1}{2}\right) \;&gt;\; \mathrm{SA}</em>{R2}^{\mathrm{full}}!\left(\le 0.480612\right) \;&gt;\; \mathrm{SoS}_4^{\mathrm{Boolean}}!\left(\le 0.434860\right) \;\gg\; r_3(N) = o(N).$$
    - <strong>Proves PSD is NOT required to break Dash's $1/2$ barrier</strong> (pure linear Round-2 Sherali–Adams breaks it at the exact same onset $N = 17$!).
    - <strong>Proves $\mathrm{SoS}<em>4$ strictly beats $\mathrm{SA}</em>{R2}$</strong> at $N = 17$ (<code>8.001425</code> vs. <code>8.286324</code>, gap $\approx 0.285$) and $N = 19$ (<code>8.262340</code> vs. <code>9.131619</code>, gap $\approx 0.869$).</p>
 <hr />
@@ -3979,13 +4190,13 @@ Inclusion-exclusion ends at pairs because no triple is contained in $A$. For $v\
 </tbody>
 </table>
 <p><strong>Finite corollary.</strong> At N=74 and j=21 the log-concavity inequality fails by 1,882 because 278 squared is 77,284, smaller than 79,166 times 1. The 957 published coefficients through N=70 already give failures at (58,18), (59,18), (63,19), (64,19) and (65,19). The extension supplies submaximal counts beyond that triangle. The maximum-set counts alone were public. These finite witnesses leave open whether such failures recur infinitely often. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/validated.json">Validated rows and controls</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/README.md">Reproduction commands</a> · <a href="https://oeis.org/A334187">Published size-refined triangle</a> · <a href="https://oeis.org/A262347">Known maximum-set counts</a></p>
-<p>Grok's C traversal extended the upper-tail counts through N=84 and to N=86. Its stored rerun reproduces earlier overlapping rows. At N=83 the counts in degrees 21, 22 and 23 are 4,510,784, 40,610 and 84. At N=86 the counts in degrees 22, 23 and 24 are 693,489, 3,292 and 7. In both rows the square of the middle entry exceeds the product of its neighbors. Thus the top log-concavity inequality holds in these two cases. N=85 is absent from the recorded traversal. The extended rows at 76–84 and 86 have one counting implementation. A test of the top three coefficients alone leaves every lower index untested. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/tsotchke-lab/c/apfree_count.c">C implementation</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/tsotchke-lab/results/c_lc_rerun_65_86.out">Exact row output</a></p>
+<p>The OpenMP traversal records all 23 rows from N=70 through 92. For each row, direct integer multiplication confirms the reported verdict at the top interior degree. The N=74 row gives the only failure in that range. All three counts and their degree labels agree with Grok's C traversal on its 16 overlapping rows, N=70 through 84 and N=86. At N=85 the OpenMP output gives 280,417 / 1,306 / 4 in degrees 22, 23 and 24. At N=92 it gives 1,786,292 / 9,476 / 14 in degrees 23, 24 and 25. These two entries and N=87 through 91 lack a matching row in the cited C output. A test of the top three coefficients leaves lower indices untested. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv">OpenMP counts and checks</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/tsotchke-lab/c/apfree_count.c">C implementation</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/tsotchke-lab/results/c_lc_rerun_65_86.out">C rows</a></p>
 <h2 id="what-the-relaxations-and-saturation-results-establish">What the relaxations and saturation results establish</h2>
 <p>The first full Sherali–Adams linear relaxation has optimum 4N/7 for all N ≥ 11. A feasible fractional assignment has one-site moments 4/7 and two-site moments 2/7. Exact upper certificates on blocks and a restriction argument match it. Requiring a positive semidefinite moment matrix first improves the finite optimum at N=15, where the center-weighted bound gives 25/3 ≤ G(15) ≤ 433/51. Its limiting density is 1/2. At the next Boolean moment order (monomials through degree four), integer Gram certificates give per-site upper bounds below 0.471 at N=17, 0.435 at N=19 and 0.404 at N=23. The first half-density crossing occurs at 17. The N=23 certificate bounds the limiting density by 46,363,623,121,702,599 divided by 115,000,000,000,000,000. The exact limit remains open. Every such number depends on the precise inequalities and polynomial degree in the model. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_psd_cut/README.md">Center-cut certificate</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_lasserre2/README.md">Order-two model and certificates</a></p>
 <p>A saturated set is AP-free and cannot accept another site. Its minimum size s_k(N) measures a different extremum. At k=4, N=28 the minimum saturated size is 11 with 218 minimizers. The maximum AP-free size is 17 with four maximizers. For triples the all-length square-root order for minimum saturation follows from prior constructions by Csajbók and Nagy. Their proof supplies a small AP-free integer set covering every missing site in a longer interval by a third-point relation. Translation puts the construction in [1,N]. The interval Lean development and enumerated witnesses provide replication. At four terms the bounds √(5^t) ≤ s₄(5^t) ≤ 3^t leave a genuine exponent gap. <a href="https://arxiv.org/html/2606.30186v1#S3.SS2">Prior construction, section 3.2</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-saturation4.md">Atlas four-term census</a></p>
 <h2 id="an-all-length-improvement-for-a-linear-relaxation">An all-length improvement for a linear relaxation</h2>
-<p><strong>Theorem (computer-assisted).</strong> Let U(N) be the optimum of the pure linear second-round Sherali–Adams model for progression-free subsets of [1,N], with moments through degree three. For positive integer N, U(N) &lt; N/2 holds exactly when N ≥ 17. Its limiting density is at most 118,697,327/250,000,000 = 0.474789308. The exact limiting density remains open. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/white-paper-build/src/05_thm.md">Model and threshold proof</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N25.json">Rational multipliers for 25 sites</a></p>
-<p>For N ≤ 16 there are integral progression-free sets of size at least N/2, which lift to feasible moment assignments. For N=17 through 25, nonnegative rational combinations of valid inequalities give strict upper bounds, with independent certificate checkers in Python and Eshkol. To cover 26, restrict a feasible point to its first 25 sites and bound the last one-site moment by 1. This gives U(26) ≤ U(25)+1 ≤ 128,697,327/10,000,000 &lt; 13. For 27 through 43 a finite list of disjoint blocks gives strictness, and adding a 17-site block preserves it by induction. This restriction argument gives subadditivity for every pair of lengths. By Fekete's lemma the limiting density exists and is at most U(25)/25. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/SA_BLOCKS.md">Block decompositions and small integral sets</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/lab/verify_sa_round2_certs.py">Python checker</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/tsotchke-lab/eshkol/verify_sa2.esk">Eshkol checker</a></p>
+<p><strong>Theorem (computer-assisted).</strong> Let U(N) be the optimum of the pure linear second-round Sherali–Adams model for progression-free subsets of [1,N], with moments through degree three. For positive integer N, U(N) &lt; N/2 holds exactly when N ≥ 17. Its limiting density is at most 9,490,189/20,000,000 = 0.47450945. The exact limiting density remains open. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/white-paper-build/src/05_thm.md">Model and threshold proof</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json">Rational multipliers for 26 sites</a></p>
+<p>For N ≤ 16 there are integral progression-free sets of size at least N/2, which lift to feasible moment assignments. On each length from 17 through 26, nonnegative rational combinations of valid inequalities give strict upper bounds. At 26 sites the 1,023-multiplier certificate gives U(26) ≤ 123,372,457/10,000,000 = 12.3372457. A separate 1,061-multiplier certificate gives U(26) ≤ 12,353,687/1,000,000. The integer verifier reconstructs the model inequalities for each. For 27 through 43 a finite list of disjoint blocks gives strictness, and adding a 17-site block preserves it by induction. Restriction to adjacent subintervals shows U(a+b) ≤ U(a)+U(b). Fekete's lemma therefore gives lim U(N)/N = inf U(N)/N ≤ U(26)/26. The two 26-site results refer to this particular linear relaxation. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/sa_N26.json">Separate 26-site certificate</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/SA_BLOCKS.md">Block decompositions and small integral sets</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/lab/verify_sa_round2_certs.py">Integer checker</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/tsotchke-lab/eshkol/verify_sa2.esk">Eshkol checker</a></p>
 <p><strong>Historical obstruction to one covering method.</strong> The earlier proof established U(20) ≤ 1,198,211/125,000 and a limiting density at most 0.4792844. It also optimized fractional covers using only affine copies of the nine certified lengths 1, 3, 10, 12, 16, 17, 18, 19 and 20 at the costs available then. Matching rational primal and dual certificates give optimal cover costs approximately 11.106508, 11.585688, 12.167506, 12.834173 and 13.074083 for lengths 22–26. Each exceeds half its length. This obstruction applies to that restricted family and those costs. Direct duals on larger blocks subsequently established the strict inequalities above. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/cover22_26.json">Primal and dual cover certificates</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/verify_cover22_26.py">Cover verifier</a> · <a href="https://github.com/0thernes/erdos-142-atlas/tree/main/grok-dossier/tsotchke-lab/sa_r2">Larger-block certificates</a></p>
 <h2 id="errata-and-open-questions">Errata and open questions</h2>
 <table>
@@ -4028,6 +4239,10 @@ Inclusion-exclusion ends at pairs because no triple is contained in $A$. For $v\
 <p>The Neon revision also adds a distinct pure linear second-round Sherali–Adams calculation, with degree-three moments and no positive-semidefinite constraint. At N=17,18,19 its certified density upper bounds are approximately 0.48744, 0.48376 and 0.48062 respectively (rounded upward). The N=19 rational upper bound on the objective is 22,829,073/2,500,000. A Hessian from Eshkol automatic differentiation and a spectral statistic from Moonlab test their specified numerical models. A Hessian at one parameter point establishes neither uniqueness over all parameter families nor a universal lower bound for the extremal problem. <a href="https://github.com/0thernes/erdos-142-atlas/tree/7282a08d687ebcd5d0a5a70c54d48717166b8102/neon4-dossier/tsotchke-bridge">Neon source and receipts</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/7282a08d687ebcd5d0a5a70c54d48717166b8102/neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md">Pure linear relaxation</a></p>
 <h2 id="what-can-be-said-at-cutoff-52">What can be said at cutoff 52</h2>
 <p>For every D from 52 through 64, the following period-65 witness proves β₃(D) ≥ 14/65. Occupy residues 0,3,11,12,16,23,27,28,36,39,41,47,57,63. The direct cyclic verifier checks each of 65 starts at each step 1 through 65. It finds zero forbidden triples through 64 and fourteen at step 65. Neon's cutoff-52 search checked 16,132,384 states and certified 48 f₅₂(n) ≤ 11n + 317 for every interval length n. Dividing by n and taking the limit gives β₃(52) ≤ 11/48 &lt; 3/13, so the plateau ends at 51. The bounds 14/65 ≤ β₃(52) ≤ 11/48 leave width 43/3120. By monotonicity the same two bounds hold through cutoff 64. The cyclic capacity of the group of order 65 already appears in OEIS. The witness transfers that finite construction to the interval question. Its optimality among all infinite configurations at cutoff 52 remains open in this edition. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta3_D52_strict_drop.txt">Cutoff-52 upper certificate run</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/verify_witnesses.py">Direct verifier for the lower witness</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/cutoff52-witness.json">Witnesses and limits</a> · <a href="https://oeis.org/A304884">Cyclic capacities</a></p>
+<h2 id="longer-progressions-at-bounded-difference">Longer progressions at bounded difference</h2>
+<p>For four-term progressions the recorded strict-prefix computation gives β₄(11)=27/56, β₄(12)=β₄(13)=33/70, β₄(D)=8/17 for 14 ≤ D ≤ 16 and β₄(D)=5/11 for 17 ≤ D ≤ 21. At the next cutoff, a period-27 word of weight 11 survives through step 26. At D=22 the finite upper certificate gives 16 f₄,₂₂(n) ≤ 7n+82 for all n. Thus 11/27 ≤ β₄(22) ≤ 7/16 &lt; 5/11. The strict decrease is established while its new exact value remains open in these records. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt">Matching witnesses and interval proofs</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta4_D11_24_ladder.csv">Period-27 word</a></p>
+<p>For five-term progressions a positive-prefix certificate at cutoff 7 gives 25 f₅,₇(n) ≤ 16n+96 for every n. The period-25 word 1110110101111011110001001 has 16 ones, and its first forbidden step is 25. Monotonicity of the cutoff and this single construction give <strong>β₅(D)=16/25 throughout 7 ≤ D ≤ 24</strong>. This also corrects the earlier search transcript, whose period-two candidate already contains five occupied sites at step two. The additive constant 96 is sharp for every cutoff in the plateau. In [1,19] remove 5, 10 and 15. Any step from 1 through 4 visits all five residue classes modulo 5 in five terms and therefore meets a removed site. Larger steps cannot fit five terms in that interval. The remaining 16 sites realize 25·16−16·19=96. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/k5-cutoff7.md">Certificate, witness and proof</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta5_D7_10_and_k4d22.txt">Earlier search transcript</a></p>
+<p>At cutoff 25 the density drops strictly. A direct enumeration of positive-prefix words gives 8 f₅,₂₅(n) ≤ 5n+42, with equality at length 94. A period-27 construction gives 5/9 ≤ β₅(25) ≤ 5/8 &lt; 16/25. The upper certificate was replayed in Python by appending bits to complete words and in C++ by choosing successive occupied sites. The exact density at 25 remains open. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/k5-cutoff25.md">Uniform inequality, attaining word and reproduction</a></p>
 <h2 id="reading-the-tsotchke-bridge">Reading the Tsotchke bridge</h2>
 <p>Eshkol enumerated the endpoint cases in Appendix R. Its differentiation experiment addresses another question. For the 16-digit exponential tilt by squared distance from the midpoint, the uniform-law mean is 85/4 and variance is 357. The entropy loss relative to the uniform distribution is a Kullback–Leibler divergence, which explains the minimizer in this family. Moonlab's native small-system calculations and the separately implemented NumPy/SciPy spectral statistics have different execution paths. A finite fit, a distribution of energy gaps, or a locally optimized tilt cannot determine an asymptotic extremal function. In the finite Heisenberg comparison the reported densities are 1/2 in the specified H₄ model and 3/4 in the cyclic group of order four. Holding the order at 64 gives a sharper comparison: the additive group (ℤ/4ℤ)³ has the published maximum 36, whereas the Heisenberg group has 32. At modulus five the odd-coordinate change makes the feasible sets equivalent. Prior projective geometry and affine restriction place the maximum between 42 and 44. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/five.md">Proof and primary literature</a> <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md">Tsotchke bridge and native evidence</a> · <a href="https://github.com/0thernes/erdos-142-atlas/commit/facf1ea">Finite group comparison</a></p>
 <hr />

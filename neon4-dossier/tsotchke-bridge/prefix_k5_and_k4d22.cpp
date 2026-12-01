@@ -1,6 +1,6 @@
 // Wave 7 Strike 2: Exact k = 5 Bounded-Difference Ladder Beyond D = 6 (Q4) + Flat-Hash Tightening of beta_4(22)
 // Uses 24-byte/slot open-addressed 128-bit positive-prefix potential certification + Bellman-Ford positive-cycle extraction!
-// Self-verifies exact k = 5 D = 1..6 (4/5, 3/4, 3/4, 2/3, 2/3, 11/17) before attacking D = 7, 8, 9, 10+
+// Self-verifies exact k = 5 D = 1..6 (4/5, 4/5, 4/5, 4/5, 2/3, 11/17) before checking the D = 7..24 plateau
 // and probes tighter upper/lower bounds on beta_4(22) in [11/27, 7/16]!
 // Compile: g++ -O3 -std=c++20 -march=native prefix_k5_and_k4d22.cpp -o prefix_k5_and_k4d22.exe
 #include <algorithm>
@@ -252,7 +252,28 @@ std::string find_positive_cycle(int k, int D, int p, int q, std::size_t max_stat
     return "";
 }
 
-int main() {
+void verify_k5_plateau() {
+    const std::string witness = "1110110101111011110001001";
+    auto periodic = verify_cyclic_word(5, 24, witness);
+    if (!periodic.valid || periodic.p != 16 || periodic.q != 25 || periodic.first_ap != 25)
+        throw std::runtime_error("Unexpected five-term periodic witness");
+    if (verify_cyclic_word(5, 7, "10").valid)
+        throw std::runtime_error("The period-two negative control must fail at step two");
+    auto upper = check_upper_flat(5, 7, periodic.p, periodic.q, 1ULL << 15);
+    if (!upper.proved || upper.max_surplus != 96)
+        throw std::runtime_error("Unverified cutoff-seven upper bound");
+    std::cout << "k=5 D=7 upper=16/25 states=" << upper.states
+              << " max_surplus=" << upper.max_surplus << " verified_edges=" << upper.verified_edges
+              << "; witness period=25 first_ap=" << periodic.first_ap
+              << "; exact for D=7..24" << std::endl;
+}
+
+int main(int argc, char** argv) {
+    if (argc == 2 && std::string(argv[1]) == "--verify-k5-plateau") {
+        verify_k5_plateau();
+        return 0;
+    }
+    if (argc != 1) throw std::runtime_error("usage: prefix_k5_and_k4d22 [--verify-k5-plateau]");
     std::cout << std::fixed << std::setprecision(6);
 
     // 1. Self-check k = 5 D = 1..6 against known exact values (RZ 2009 D=1..5: 4/5,4/5,4/5,4/5,2/3 + Neon Rust D=6 = 11/17)
@@ -266,42 +287,7 @@ int main() {
                   << " verified_edges=" << up.verified_edges << std::endl;
     }
 
-    // 2. Attack k = 5 for D = 7, 8, 9, 10!
-    std::cout << "\n=== 2. WORLD-RECORD k = 5 FRONTIER (D = 7..10) ===\n";
-    for (int D = 7; D <= 10; ++D) {
-        // Start from a guaranteed lower bound (say 1/2) and iteratively climb via Bellman-Ford positive cycles!
-        int cur_p = 1, cur_q = 2;
-        std::string cur_w = "10";
-        int cur_ap = 2;
-        for (int iter = 0; iter < 15; ++iter) {
-            auto cyc = find_positive_cycle(5, D, cur_p, cur_q, 3500000, 15000000);
-            if (cyc.empty()) break;
-            auto chk = verify_cyclic_word(5, D, cyc);
-            if (!chk.valid || chk.p * cur_q <= cur_p * chk.q) break;
-            cur_p = chk.p; cur_q = chk.q; cur_w = cyc; cur_ap = chk.first_ap;
-            std::cout << "  k=5 D=" << D << " cycle climb -> " << cur_p << "/" << cur_q
-                      << " (" << chk.ones << "/" << chk.period << "=" << (double(cur_p)/cur_q)
-                      << ") first_ap=" << cur_ap << " word=" << cur_w << std::endl;
-        }
-        // Now test exact upper closure at cur_p/cur_q!
-        auto up = check_upper_flat(5, D, cur_p, cur_q, 1ULL << 25, 60000000);
-        std::cout << "k=5 D=" << D << " | best_lower=" << cur_p << "/" << cur_q
-                  << " (P=" << cur_w.size() << ", first_ap=" << cur_ap << ") | upper_test="
-                  << cur_p << "/" << cur_q << " -> " << (up.proved ? "EXACT!" : "NOT_CLOSED")
-                  << " states=" << up.states << " max_surplus=" << up.max_surplus
-                  << " verified_edges=" << up.verified_edges << std::endl;
-        if (!up.proved) {
-            // Try clean upper bounds above cur_p/cur_q
-            for (auto [tp, tq] : std::vector<std::pair<int,int>>{{11,17},{9,14},{7,11},{12,19},{5,8},{8,13},{3,5},{13,22},{7,12}}) {
-                if (tp * cur_q <= cur_p * tq) continue;
-                auto up2 = check_upper_flat(5, D, tp, tq, 1ULL << 25, 60000000);
-                std::cout << "  k=5 D=" << D << " upper_test " << tp << "/" << tq << " (" << (double(tp)/tq) << ") -> "
-                          << (up2.proved ? "PROVED!" : "LIMIT")
-                          << " states=" << up2.states << " max_surplus=" << up2.max_surplus
-                          << " verified_edges=" << up2.verified_edges << std::endl;
-            }
-        }
-    }
+    verify_k5_plateau();
 
     // 3. Flat-hash (33M-slot!) tightening of beta_4(22) inside [11/27, 7/16]!
     std::cout << "\n=== 3. FLAT-HASH TIGHTENING OF beta_4(22) IN [11/27 = 0.407407, 7/16 = 0.437500] ===\n";

@@ -22,6 +22,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  publication:
+    name: Verify the committed white-paper edition
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --require-hashes -r requirements.lock
+      - name: Exercise edition and source-drift controls
+        run: python -B -m unittest discover -s scripts -p test_academic_pack.py
+      - name: Compare committed publication files to the checkout
+        run: python -B scripts/verify_academic_pack.py . --require-zip
+      - name: Verify all five papers against their recorded build revision
+        run: python -B papers/suite/tools/verify_appendices.py --pdf
+
   lab:
     name: lab (ubuntu, python 3.12)
     runs-on: ubuntu-24.04
@@ -48,6 +68,14 @@ jobs:
           python -B constraint_cores.py verify
       - name: Verify the independent cutoff-28 enumeration
         run: python -B lab/atlas_review_20261130/verify_cutoff28_bits.py
+      - name: Check the five-term density plateau by bit and gap transitions
+        run: |
+          python -B lab/atlas_review_20261130/verify_k5_cutoff7.py
+          g++ -O2 -std=c++20 neon4-dossier/tsotchke-bridge/prefix_k5_and_k4d22.cpp -o "$RUNNER_TEMP/k5-check"
+          "$RUNNER_TEMP/k5-check" --verify-k5-plateau
+          python -B lab/atlas_review_20261130/verify_k5_cutoff25.py
+          g++ -O2 -std=c++17 lab/atlas_review_20261130/verify_k5_cutoff25.cpp -o "$RUNNER_TEMP/k5-25"
+          "$RUNNER_TEMP/k5-25"
       - name: Verify the all-length linear relaxation improvement
         run: python -B lab/atlas_review_20261130/verify_sa_blocks.py .
       - name: Verify half-extension
@@ -107,6 +135,8 @@ jobs:
       - name: Build Standard audit (report only)
         shell: pwsh
         run: pwsh scripts/Audit-Repo.ps1 -Path . -Json audit.json
+      - name: Check the repository-audit positive and negative controls
+        run: python -B -m unittest discover -s scripts -p test_repo_checklist.py
       - name: Informational
         run: echo "CI is informational; a red run is a finding, not a barrier."
 

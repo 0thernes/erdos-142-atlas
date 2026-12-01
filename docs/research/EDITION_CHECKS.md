@@ -1,4 +1,12 @@
-# Verification of academic edition 0.3.1
+# Verifying the academic edition
+
+Run `python -B scripts/verify_academic_pack.py . --require-zip` from the repository that contains the edition. It checks the release version and date against `VERSION` and `CITATION.cff`, the index counts against the source registers, and the assembled atlas and each declared appendix against their source text and citation destinations. It checks the manifest and opens the final ZIP to compare every member with the published files.
+
+The verifier also compares the ten file sizes and SHA-256 prefixes printed in the index to the files themselves. It checks that the detached edition includes the reader's guide, repository licence and third-party attribution notice from the checkout. Run `python -B scripts/test_academic_pack.py` for regression cases involving edition metadata, chapter text, citation targets, index digests, archive membership, and attribution.
+
+The structured formats preserve both registers and section text. The verifier checks chapter passages in the PDF, HTML and text exports. A successful run establishes the stated publication checks. For a mathematical claim, follow its evidence link to its proof or certificate. The five-paper series carries its own build revision. [Paper series](../../papers/suite/README.md) · [Current repository checklist](../../repo-checklist/README.md)
+
+## Historical record for edition 0.3.1
 
 The scientific review, Tsotchke inventory and contributor record appear as Appendices Q, R and S. To verify the release, use the committed Git revision and its manifests. Local copies of the November 30 checklist and the repository's audit-checks.tsv matched SHA-256 90f402c3206aec03a2cc32a98af265a8379b07f53316d84432e7e2d28d722677. The checklist comprises 45 repository criteria and 45 verification criteria.
 

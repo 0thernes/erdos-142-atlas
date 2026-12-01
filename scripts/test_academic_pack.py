@@ -1,0 +1,102 @@
+"""Regression tests for an internally consistent edition that has drifted from its sources."""
+import hashlib
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile
+
+from verify_academic_pack import (
+    FORMATS, STEM, check_all_chapters, check_distribution_files, check_edition, check_index_files, zip_check,
+)
+
+
+class EditionTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.repo = Path(temp.name)
+        (self.repo / "scripts").mkdir()
+        (self.repo / "docs").mkdir()
+        (self.repo / "VERSION").write_text("1.2.3")
+        (self.repo / "CITATION.cff").write_text('version: "1.2.3"\ndate-released: 2026-12-01\n')
+        self.meta = {"version": "1.2.3", "date": "2026-12-01"}
+        self.front = "**Version:** 1.2.3 · **Date:** 2026-12-01  \n\n## Abstract\n"
+        self.index = self.repo / "INDEX.md"
+        self.index.write_text("Version 1.2.3 · 2026-12-01 · 4 findings and 2 bounds.\n", encoding="utf-8")
+        (self.repo / "ATLAS.md").write_text("# The atlas\n\nMain body.\n", encoding="utf-8")
+        (self.repo / "scripts/white_paper_sources.json").write_text(json.dumps([
+            ["docs/one.md", "Appendix A"], ["docs/two.md", "Appendix B"],
+        ]))
+        (self.repo / "docs/one.md").write_text("# One\n\n[Proof](two.md#proof).", encoding="utf-8")
+        (self.repo / "docs/two.md").write_text("# Two\n\nCertificate text.", encoding="utf-8")
+        link = "https://github.com/0thernes/erdos-142-atlas/blob/main/docs/two.md#proof"
+        self.raw = ("## Part I — The atlas\n\nMain body.\n\n---\n\n# Appendix A\n\n"
+                    f"[Proof]({link}).\n\n---\n\n# Appendix B\n\nCertificate text.\n\n---\n")
+
+    def edition(self):
+        check_edition(self.repo, self.repo, self.meta, self.front, 4, 2)
+
+    def test_stale_edition(self):
+        self.edition()
+        self.meta["version"] = "1.2.2"
+        with self.assertRaisesRegex(ValueError, "edition and checkout"):
+            self.edition()
+
+    def test_date_or_index_drift(self):
+        self.front = self.front.replace("2026-12-01", "2026-11-30")
+        with self.assertRaisesRegex(ValueError, "Markdown edition"):
+            self.edition()
+        self.front = self.front.replace("2026-11-30", "2026-12-01")
+        self.index.write_text(self.index.read_text(encoding="utf-8").replace("4 findings", "3 findings"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Index edition"):
+            self.edition()
+
+    def test_all_chapters_and_citation_destinations(self):
+        self.assertEqual(check_all_chapters(self.repo, self.raw), 3)
+        for changed, message in [
+            (self.raw.replace("Certificate text.", "Old text."), "Full source text"),
+            (self.raw.replace("two.md#proof", "two.md#other"), "Citations"),
+            (self.raw.replace("Main body.", "Changed body."), "ATLAS.md"),
+            (self.raw.replace("# Appendix A", "# Removed"), "Expected one heading"),
+            (self.raw.replace("# Appendix A", "# Swap").replace("# Appendix B", "# Appendix A").replace("# Swap", "# Appendix B"), "out of order"),
+        ]:
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                check_all_chapters(self.repo, changed)
+
+    def test_archive_and_directory_both_omit_finalization_record(self):
+        with ZipFile(self.repo / f"{STEM}.zip", "w"):
+            pass
+        with self.assertRaisesRegex(ValueError, "Final edition lacks"):
+            zip_check(self.repo, True)
+
+    def test_index_format_digest_and_size(self):
+        rows = []
+        for ext in sorted(FORMATS):
+            artifact = self.repo / f"{STEM}.{ext}"
+            payload = ext.encode()
+            artifact.write_bytes(payload)
+            prefix = hashlib.sha256(payload).hexdigest()[:16]
+            rows.append(f"| [{artifact.name}]({artifact.name}) | {len(payload)} | `{prefix}` |")
+        self.index.write_text("\n".join(rows), encoding="utf-8")
+        check_index_files(self.repo)
+        (self.repo / f"{STEM}.txt").write_bytes(b"bad")
+        with self.assertRaisesRegex(ValueError, "Index entry for ERDOS_142_ATLAS.txt"):
+            check_index_files(self.repo)
+
+    def test_archive_attribution_matches_source(self):
+        guide = self.repo / "white-paper"
+        pack = self.repo / "export"
+        guide.mkdir()
+        pack.mkdir()
+        for name, parent in (("README.md", guide), ("LICENSE", self.repo), ("NOTICE", self.repo)):
+            (parent / name).write_text(name)
+            (pack / name).write_text(name)
+        check_distribution_files(self.repo, pack)
+        (pack / "NOTICE").write_text("old attribution")
+        with self.assertRaisesRegex(ValueError, "Distributed copy of NOTICE"):
+            check_distribution_files(self.repo, pack)
+
+
+if __name__ == "__main__":
+    unittest.main()

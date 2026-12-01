@@ -1,115 +1,84 @@
-"""Generate the canonical repo-checklist folder in the Z: repository."""
-from __future__ import annotations
+"""Render the canonical checklist from the complete machine-readable audit."""
 
-import re
-import shutil
+import argparse
+from collections import Counter
+import csv
+import io
+import json
+import os
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "repo-checklist"
-OUT.mkdir(exist_ok=True)
+DEFINITIONS = ROOT / "scripts" / "audit-checks.tsv"
+REPORT = ROOT / "docs" / "BUILD_STANDARD_AUDIT.json"
+RESULTS = ("pass", "partial", "fail", "na", "unknown")
 
-repo = (ROOT / "repo.yaml").read_text(encoding="utf-8")
-comp_lines = (ROOT / "docs" / "BUILD_STANDARD_COMPLIANCE.md").read_text(encoding="utf-8").splitlines()
-final = {}
-for line in comp_lines:
-    if not line.startswith("| "):
-        continue
-    parts = [p.strip() for p in line.strip("|").split("|")]
-    if len(parts) >= 4 and re.fullmatch(r"[A-Z]\d+", parts[1]):
-        final[parts[1]] = (parts[0], parts[3])
-rows = []
-for line in repo.splitlines():
-    m = re.match(r"  ([A-Z]\d+): \{status: ([a-z/]+)", line)
-    if m:
-        note = re.search(r'note: "([^"]*)"', line)
-        status, detail = final.get(m.group(1), (m.group(2), note.group(1) if note else ""))
-        rows.append((m.group(1), status, detail))
-with (OUT / "CHECKLIST.tsv").open("w", encoding="utf-8", newline="") as f:
-    f.write("id\tstatus\tdetail\n")
-    for i, status, detail in rows:
-        f.write(f"{i}\t{status}\t{detail}\n")
 
-src = Path(r"I:\All GH Repos\Repo Checklist\build-standard\build-standard.md")
-if src.exists():
-    shutil.copyfile(src, OUT / "BUILD_STANDARD.md")
+def validate(report):
+    with DEFINITIONS.open(encoding="utf-8", newline="") as source:
+        definitions = list(csv.reader((line for line in source if line.strip() and not line.startswith("#")), delimiter="\t"))
+    items = report["items"]
+    expected = [(key, tier, applies, name) for key, tier, applies, check, name in definitions]
+    actual = [(row["id"], row["tier"], row["applies"], row["name"]) for row in items]
+    if len({row[0] for row in expected}) != len(expected) or actual != expected:
+        raise ValueError("Audit rows must match every vendored check exactly once and in order")
+    counts = Counter(row["result"] for row in items)
+    if set(counts) - set(RESULTS) or report["counts"] != {key: counts[key] for key in RESULTS}:
+        raise ValueError("Audit summary disagrees with its item results")
 
-shutil.copyfile(ROOT / "scripts" / "audit-checks.tsv", OUT / "audit-checks.tsv")
 
-comp = (ROOT / "docs" / "BUILD_STANDARD_COMPLIANCE.md").read_text(encoding="utf-8").splitlines()
-head = comp[0] if comp else "Build Standard v1.2.0 audit"
-summary = next((line for line in comp if line.startswith("Structure")), "")
+def projections(report):
+    validate(report)
+    counts = report["counts"]
+    scores = report["score"]
+    markdown = [
+        f"## Build Standard v{report['standard_version']} audit",
+        "",
+        (f"Structure **{scores['structure_percent']:.1f}%** · Completion **{scores['completion_percent']:.1f}%** · "
+         f"Core complete **{scores['core_completion_percent']:.1f}%** · pass {counts['pass']}, "
+         f"partial {counts['partial']}, fail {counts['fail']}, n/a {counts['na']}, unknown {counts['unknown']}"),
+        "",
+        "| Result | ID | Tier | Item | Detail |",
+        "|---|---|---|---|---|",
+    ]
+    tsv = io.StringIO(newline="")
+    writer = csv.writer(tsv, delimiter="\t", lineterminator="\n")
+    writer.writerow(["id", "status", "detail", "item", "source"])
+    for row in report["items"]:
+        writer.writerow([row[key] for key in ("id", "result", "detail", "name", "source")])
+        if row["result"] != "na":
+            values = [row[key].replace("|", r"\|") for key in ("result", "id", "tier", "name", "detail")]
+            markdown.append("| " + " | ".join(values) + " |")
+    return {
+        ROOT / "docs" / "BUILD_STANDARD_COMPLIANCE.md": ("\n".join(markdown) + "\n").encode(),
+        ROOT / "repo-checklist" / "CHECKLIST.tsv": tsv.getvalue().encode(),
+        ROOT / "repo-checklist" / "audit-checks.tsv": DEFINITIONS.read_bytes(),
+    }
 
-(OUT / "README.md").write_text(f"""# Repository checklist (canonical, Z: drive)
 
-This folder is the **canonical** copy of the Build Standard audit for the Erdős #142
-atlas. The canonical repository is:
+def publish(report, check_only, include_report=False):
+    files = projections(report)
+    if include_report:
+        files[REPORT] = (json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode()
+    stale = [path for path, content in files.items() if not path.is_file() or path.read_bytes() != content]
+    if check_only and stale:
+        raise SystemExit("Audit outputs differ: " + ", ".join(path.relative_to(ROOT).as_posix() for path in stale))
+    for path in stale:
+        # Replace only a fully written file; each invocation has its own scratch name.
+        tmp = NamedTemporaryFile(dir=path.parent, prefix=path.name, suffix=".tmp", delete=False)
+        scratch = Path(tmp.name)
+        try:
+            with tmp:
+                tmp.write(files[path])
+            os.replace(scratch, path)
+        finally:
+            scratch.unlink(missing_ok=True)
+    print(f"{len(report['items'])} checks: " + ", ".join(f"{report['counts'][key]} {key}" for key in RESULTS))
 
-`Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142`
 
-The `white-paper/` folder is also canonical here in Z:; `I:\\White Papers` is only a
-read-only mirror, never a build location.
-
-## Current audit
-
-{head}
-
-{summary}
-
-**Final tally:** 69 pass, 21 not-applicable, 0 partial, 0 fail (90 items).
-
-## Files
-
-| File | What it is |
-|---|---|
-| `BUILD_STANDARD.md` | the vendored Build Standard v1.2.0 (CC BY 4.0) |
-| `audit-checks.tsv` | the 90-item machine-check table |
-| `CHECKLIST.tsv` | this repo's status for every item, generated from `repo.yaml` |
-| `AUDIT.md` | the audit narrative, fixes, and evidence |
-
-## Commands
-
-```powershell
-python scripts/audit_build_standard.py
-python -m unittest discover -s lab/tests -v
-python scripts/novelty_gate.py
-```
-
-The audit is report-only; it never gates a commit or push.
-""", encoding="utf-8")
-
-(OUT / "AUDIT.md").write_text("""# Build Standard audit - 2026-12-01
-
-**Result:** 69 pass, 21 n/a, 0 partial, 0 fail.
-
-## What was fixed
-
-- **A24 (secrets / huge files):** the only match was the base64 string inside the
-  Neon4 white-paper HTML. The renderer now links the five PNGs as relative files
-  (`neon4-dossier/paper/render_paper.py`), and the prose that quoted the old
-  `AKIA...` literal was redacted to `AKIA<redacted>`. The HTML is 119 KB instead of
-  3 MB; the PDF is unchanged.
-- **B24 (verified implementation language):** `docs/implementation-language.md`
-  documents Python, C, C++17, Rust and Lean 4.35, and the exact verification commands.
-- **B28 (controls and multiple seeds):** `lab/tsotchke_fit/seed_sweep_full.json`
-  records 3 fixed seeds over N=20..40 (63 trials, 59 exact, misses at N=30,33,36,
-  every witness AP-checked); `lab/tsotchke_fit/seed_control.json` is the hard-length
-  control at N=36,37.
-- **A09:** the audit note said 29 tests; the repository now runs 50.
-
-## What is still not applicable (21 items)
-
-These are genuinely n/a for a research atlas (no service, no UI, no package, no
-deployed API, no personal data, no ML training). Each is declared in `repo.yaml` with
-a one-line reason; none is silently skipped.
-
-## Reproduce
-
-```powershell
-python scripts/audit_build_standard.py
-python scripts/novelty_gate.py
-python -m unittest discover -s lab/tests -v
-```
-""", encoding="utf-8")
-
-print(f"wrote {len(rows)} checklist rows to {OUT}")
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="verify generated outputs without rewriting them")
+    args = parser.parse_args()
+    publish(json.loads(REPORT.read_text(encoding="utf-8-sig")), args.check)

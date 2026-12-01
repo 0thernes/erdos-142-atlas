@@ -1,0 +1,22 @@
+[
+  ["HYPOTHESES.md", "Appendix A — Hypotheses (T1–T5, O-C1, D1/D2, E1, S1, N1/N2)"],
+  ["PROGRAMS.md", "Appendix B — Programs and value of information"],
+  ["CROSS_MODEL.md", "Appendix C — Cross-model register and the state-space identity"],
+  ["FORMALIZATION.md", "Appendix D — Formalisation audit and the P10 Lean artifact"],
+  ["MYTHS.md", "Appendix E — Myths and corrections"],
+  ["DEDUPE.md", "Appendix F — Corecursive deduplication"],
+  ["SELF_MODEL.md", "Appendix G — The self-model"],
+  ["SOURCES.md", "Appendix H — Source spine"],
+  ["google-ai-search/DIGEST.md", "Appendix I — The Google AI search mine (fidelity, leads, cautions)"],
+  ["tsotchke/REPO_MAP.md", "Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix"],
+  ["lab/BETA_DECAY.md", "Appendix K — The beta_3(D) ladder: exact cutoffs through 51"],
+  ["lab/RATIO_NOTE.md", "Appendix L — The r_3/r_j separation and the 1/62 density"],
+  ["neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md", "Appendix M — Round-2 SA and the five-tier hierarchy"],
+  ["seats/astra-short-intervals.md", "Appendix N — The opposite-regime boundary table"],
+  ["lab/astra_complement/README.md", "Appendix O — Complement triples at maximum sets"],
+  ["seats/astra-research-synthesis.md", "Appendix P — The new certificate, donor experiments and open questions"],
+  ["docs/research/SCIENTIFIC_REVIEW.md", "Appendix Q — Certified densities, coefficient tails and errata"],
+  ["docs/research/ECOSYSTEM.md", "Appendix R — Tsotchke repositories, execution and mathematical controls"],
+  ["docs/research/RESEARCH_PROVENANCE.md", "Appendix S — Contributor evidence and reproducibility"],
+  ["lab/astra_prefix_crosscheck/cutoff39.md", "Appendix T — Proof of the thirteen-cutoff plateau"]
+]

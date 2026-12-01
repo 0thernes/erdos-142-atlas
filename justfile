@@ -39,9 +39,13 @@ evals:
 standard:
     {{py}} scripts/make_standard_docs.py
 
-# rebuild the white-paper pack
+# build, finalize and verify the canonical white-paper pack
 pack:
     {{py}} scripts/build_white_paper.py
+
+# check the published edition in place
+verify-pack:
+    {{py}} -B scripts/verify_academic_pack.py . --require-zip
 
 # refresh the SHA-256 manifests from the committed content
 manifest:

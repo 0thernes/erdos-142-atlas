@@ -26,10 +26,16 @@ TMP="$(mktemp -d 2>/dev/null || mktemp -d -t audit)"
 trap 'rm -rf "$TMP"' EXIT
 FILES="$TMP/files"
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  git ls-files -co --exclude-standard > "$FILES"
+  git ls-files -z -co --exclude-standard > "$TMP/files.z" || exit 2
 else
-  find . -type f -not -path './.git/*' | sed 's#^\./##' > "$FILES"
+  find . -type f -not -path './.git/*' -print0 > "$TMP/files.z" || exit 2
 fi
+while IFS= read -r -d '' f; do
+  f=${f#./}
+  printf '%s\n' "$f" >&3
+  printf './%s\0' "$f" >&4
+  case "$f" in scripts/audit-repo.sh|scripts/Audit-Repo.ps1) ;; *) printf './%s\0' "$f" >&5 ;; esac
+done < "$TMP/files.z" 3>"$FILES" 4>"$TMP/size.z" 5>"$TMP/scan.z"
 # Files shipped by the template as generic plumbing, or that quote check patterns, are not evidence for code checks.
 SKIP_RE='^(docs/|scripts/(audit-repo\.sh|Audit-Repo\.ps1|audit-checks\.tsv|new-repo\.sh|New-Repo\.ps1|dev\.sh)$|\.github/workflows/(ci|template-init)\.yml$|\.github/labels\.tsv$|repo\.yaml$|repo-standard\.schema\.json$|LICENSE|CITATION\.cff$|llms(-full)?\.txt$|\.gitignore$|\.gitattributes$|\.editorconfig$|\.env\.example$)|\.md$'
 grep -Ev "$SKIP_RE" "$FILES" > "$TMP/code" || true
@@ -66,8 +72,8 @@ builtin_check() {
     version_consistent)
       if [ ! -f VERSION ]; then D="no VERSION file"; return; fi
       local v; v="$(tr -d '[:space:]' < VERSION)"
-      if ! grep -Eq "^## \[?v?$v\]?" CHANGELOG.md 2>/dev/null; then D="CHANGELOG.md has no section for $v"; return; fi
-      if [ -f CITATION.cff ] && ! grep -Eq "^version: *\"?$v\"?" CITATION.cff; then D="CITATION.cff version differs from $v"; return; fi
+      if [ -z "$v" ] || ! awk -v v="$v" '/^## / { t=$2; sub(/^\[/,"",t); sub(/\]$/,"",t); sub(/^v/,"",t); if(t==v) seen=1 } END {exit !seen}' CHANGELOG.md 2>/dev/null; then D="CHANGELOG.md has no section for $v"; return; fi
+      if [ -f CITATION.cff ] && ! awk -v v="$v" '/^version:/ { t=$0; sub(/^version:[[:space:]]*/,"",t); sub(/[[:space:]]+#.*/,"",t); sub(/[[:space:]]+$/,"",t); sub(/^["\047]/,"",t); sub(/["\047]$/,"",t); if(t==v) seen=1 } END {exit !seen}' CITATION.cff; then D="CITATION.cff version differs from $v"; return; fi
       R=pass; D="VERSION $v matches CHANGELOG and CITATION" ;;
     tests_exist)
       if grep -Eqi '(^|/)(tests?|spec|__tests__|testdata)/|_test\.(go|py|rb|c|cc|cpp|exs)$|(^|/)test_[^/]*\.py$|\.(test|spec)\.[cm]?[jt]sx?$|_spec\.rb$|Tests?\.(java|kt|cs|fs|swift)$' "$FILES"; then R=pass; D="test files found"; else D="no test files found"; fi ;;
@@ -87,14 +93,14 @@ builtin_check() {
       if git log --format='%ae %ce' | grep -Eqi '(example\.(com|org)|placeholder|localhost|invalid|@users\.noreply\.github\.com.*bot|^ *$)'; then D="placeholder, example or bot email in history"; return; fi
       R=pass; D="on main; author identities look real" ;;
     hygiene)
-      local big=""; local f
-      while IFS= read -r f; do
-        [ -f "$f" ] || continue
-        if [ "$(wc -c < "$f" | tr -d ' ')" -gt 5242880 ]; then big="$f"; break; fi
-      done < "$FILES"
-      if [ -n "$big" ]; then D="file over 5 MB: $big"; return; fi
+      local big=""
+      # Pass literal paths to find in batches; one wc process per file is slow on Windows.
+      if [ -s "$TMP/size.z" ]; then
+        big=$(xargs -0 sh -c 'find "$@" -prune -type f -size +5242880c -print' sh < "$TMP/size.z" 2>/dev/null | head -n1)
+      fi
+      if [ -n "$big" ]; then D="file over 5 MB: ${big#./}"; return; fi
       if grep -Eq '(^|/)(node_modules|target|__pycache__|\.venv|venv|\.next|coverage)/|(^|/)\.env$' "$FILES"; then D="build output, dependencies or .env tracked"; return; fi
-      if grep -Ev '^scripts/(audit-repo\.sh|Audit-Repo\.ps1)$' "$FILES" | tr '\n' '\0' | xargs -0 grep -EIl -- 'AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9_-]{32,}|xox[baprs]-[A-Za-z0-9-]{10,}' 2>/dev/null | head -n1 | grep -q .; then D="possible secret found (run gitleaks for detail)"; return; fi
+      if [ -s "$TMP/scan.z" ] && xargs -0 grep -EIl -- '(^|[^A-Za-z0-9_])AKIA[0-9A-Z]{16}($|[^A-Za-z0-9_])|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9_-]{32,}|xox[baprs]-[A-Za-z0-9-]{10,}' < "$TMP/scan.z" 2>/dev/null | head -n1 | grep -q .; then D="possible secret found (run gitleaks for detail)"; return; fi
       R=pass; D="no big files, build output, .env or obvious secrets" ;;
     manifest)
       if grep -Eq "$MANIFEST_RE" "$FILES"; then R=pass; D="package manifest found"; else D="no package manifest"; fi ;;
@@ -107,7 +113,12 @@ builtin_check() {
       if ! has_file 'llms.txt'; then D="no llms.txt"; return; fi
       R=pass; D="AGENTS.md canonical; pointers consistent; llms.txt present" ;;
     lockfile)
-      if ! grep -Eq "$MANIFEST_RE" "$FILES"; then R=na; D="no package manifest, nothing to lock"; return; fi
+      if ! grep -Eq "$MANIFEST_RE" "$FILES"; then
+        if [ ! -f requirements.txt ]; then R=na; D="no package manifest, nothing to lock"; return; fi
+        if ! grep -Eq '^[A-Za-z0-9][A-Za-z0-9._-]*==[^ ]+' requirements.lock 2>/dev/null; then D="requirements.txt without exact pins in requirements.lock"; return; fi
+        if ! grep -Eq '^[0-9]+\.[0-9]+(\.[0-9]+)?[[:space:]]*$' .python-version 2>/dev/null; then R=partial; D="requirements.lock present, missing .python-version pin"; return; fi
+        R=pass; D="found exact dependency pins in requirements.lock and a .python-version pin"; return
+      fi
       if grep -Eq '(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|uv\.lock|poetry\.lock|Pipfile\.lock|pdm\.lock|requirements[^/]*\.txt|Cargo\.lock|go\.sum|Gemfile\.lock|gradle\.lockfile|packages\.lock\.json|conan\.lock|vcpkg-configuration\.json|composer\.lock|mix\.lock|Package\.resolved)$' "$FILES"; then R=pass; D="lockfile found"; else D="manifest without a lockfile"; fi ;;
     limitations)
       if [ -f LIMITATIONS.md ] || grep -Eqi '^#+ *limitations' README.md 2>/dev/null; then R=pass; D="limitations documented"; else D="no LIMITATIONS.md or README Limitations section"; fi ;;

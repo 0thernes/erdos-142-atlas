@@ -1,36 +1,20 @@
-# Repository checklist (canonical, Z: drive)
+# Repository checklist
 
-This folder is the **canonical** copy of the Build Standard audit for the Erdős #142
-atlas. The canonical repository is:
+The Erdős #142 atlas keeps the [Build Standard v1.2.0](BUILD_STANDARD.md), its [90 check definitions](audit-checks.tsv) and the [complete results table](CHECKLIST.tsv) here. The [canonical white-paper pack](../white-paper/INDEX.md) and [five-paper series](../papers/suite/README.md) are in the same checkout. On the project workstation the checkout is `Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142`.
 
-`Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142`
+## Reading the audit
 
-The `white-paper/` folder is also canonical here in Z:; `I:\White Papers` is only a
-read-only mirror, never a build location.
+[Current counts and per-item evidence](../docs/BUILD_STANDARD_COMPLIANCE.md) come from the [full JSON report](../docs/BUILD_STANDARD_AUDIT.json). The TSV includes inapplicable and unknown rows. Its `source` column distinguishes automated checks, owner declarations and missing declarations. [Audit notes](AUDIT.md) explain what a pass establishes and give the historical corrections.
 
-## Current audit
+## Reproduction
 
-## Build Standard v1.2.0 audit
-
-Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pass 69, partial 0, fail 0, n/a 21, unknown 0
-
-**Final tally:** 69 pass, 21 not-applicable, 0 partial, 0 fail (90 items).
-
-## Files
-
-| File | What it is |
-|---|---|
-| `BUILD_STANDARD.md` | the vendored Build Standard v1.2.0 (CC BY 4.0) |
-| `audit-checks.tsv` | the 90-item machine-check table |
-| `CHECKLIST.tsv` | this repo's status for every item, generated from `repo.yaml` |
-| `AUDIT.md` | the audit narrative, fixes, and evidence |
-
-## Commands
+Run these commands from the root of a full-history clone on `main`. The identity check uses the branch name and commit history. The scanner includes untracked files visible to Git.
 
 ```powershell
-python scripts/audit_build_standard.py
-python -m unittest discover -s lab/tests -v
-python scripts/novelty_gate.py
+python -B scripts/audit_build_standard.py --check
+python -B scripts/test_repo_checklist.py
 ```
 
-The audit is report-only; it never gates a commit or push.
+The first command requires PowerShell 7 (`pwsh`) and compares a fresh scan with the published files. To refresh the JSON, Markdown, and TSV from a scan, run `python -B scripts/audit_build_standard.py`. To verify the projections from the saved JSON without running the scanner, use `python -B scripts/make_repo_checklist.py --check`. Both commands use the checked-in standard and [project declarations](../repo.yaml).
+
+The regression tests exercise each locally available scanner. The Bash implementation also runs directly as `bash scripts/audit-repo.sh .`.

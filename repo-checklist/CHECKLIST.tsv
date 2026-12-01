@@ -1,91 +1,91 @@
-id	status	detail
-A01	pass	README with a one-line purpose
-A02	pass	Badge ribbon
-A03	pass	Quickstart that works from a clean clone
-A04	pass	Usage examples
-A05	partial	no demo media; the white-paper PDF is the only rendered artefact
-A06	pass	LICENSE
-A07	pass	CHANGELOG
-A08	pass	Semantic version, tags and a single version source
-A09	pass	Automated tests that pass
-A10	pass	Informational CI
-A11	pass	Releases
-A12	pass	.gitignore
-A13	pass	.gitattributes and .editorconfig
-A14	pass	CONTRIBUTING guide
-A15	pass	CODE_OF_CONDUCT
-A16	pass	SECURITY.md
-A17	pass	SUPPORT.md
-A18	pass	Issue templates
-A19	pass	About description and topics
-A20	pass	docs/ folder
-A21	pass	Architecture Decision Records
-A22	pass	CITATION.cff
-A23	pass	Clean history and correct identity
-A24	pass	No secrets, build output or huge files committed
-A25	pass	Cross-platform CI
-A26	pass	Social preview image
-A27	pass	Pages demo or docs site
-A28	n/a	not applicable to this repository
-A29	pass	ROADMAP.md
-A30	pass	Labels for the finding classes
-A31	pass	Task runner with one-word commands
-A32	pass	Agent entry points: AGENTS.md canonical, plus CLAUDE.md, GEMINI.md, Cursor rules, llms.txt
-A33	pass	Environment and configuration documented
-A34	n/a	not applicable to this repository
-A35	pass	Data, migrations, backups and an offsite repo mirror
-A36	n/a	not applicable to this repository
-A37	n/a	not applicable to this repository
-A38	n/a	not applicable to this repository
-A39	pass	Third-party licensing and attribution
-A40	pass	AI components pinned, evaluated and budgeted
-A41	n/a	not applicable to this repository
-A42	pass	Maintenance status
-A43	n/a	not applicable to this repository
-A44	pass	FAQ and glossary
-A45	n/a	not applicable to this repository
-B01	pass	Reproducible build from a clean clone
-B02	done	requirements.txt pins with ==, requirements.lock carries hashes, .python-version pins 3.12, lean-toolchain files pin Lean, and CI runner images are pinned (ubuntu-24.04, windows-2025, macos-15)
-B03	pass	Determinism checks
-B04	pass	CLAIMS.md ledger
-B05	pass	Falsifiable tests per claim
-B06	pass	Negative tests
-B07	pass	Regression test per fixed bug
-B08	pass	Golden and snapshot tests
-B09	n/a	not applicable to this repository
-B10	pass	Property-based tests
-B11	pass	Differential testing
-B12	pass	Reference implementation as test oracle
-B13	pass	Mutation testing
-B14	pass	Metamorphic testing
-B15	n/a	not applicable to this repository
-B16	n/a	not applicable to this repository
-B17	pass	Static analysis and linters, report-only
-B18	pass	Strict type checking
-B19	n/a	not applicable to this repository
-B20	pass	Numeric and floating-point stability
-B21	n/a	not applicable to this repository
-B22	pass	Formal specification and proof
-B23	pass	Design model checking
-B24	pass	Verified implementation language
-B25	pass	Bounded model checking of real code
-B26	n/a	not applicable to this repository
-B27	n/a	not applicable to this repository
-B28	pass	Controls and multiple seeds
-B29	n/a	The mathematical certificates establish exact finite claims. The annealing and spectral studies report descriptive measurements without hypothesis tests.
-B30	n/a	The finite optimum certificates have exact rational values. The exploratory experiments report observations on explicit seeds or finite matrices; their generalization uncertainty is unresolved.
-B31	n/a	no multiple comparisons are performed; the atlas reports exact values and recorded conflicts rather than a family of tests
-B32	pass	Pre-registration of hypotheses
-B33	n/a	not applicable to this repository
-B34	pass	AI hallucination and regression evals
-B35	pass	Security scanning, report-only, with optional SBOM
-B36	pass	Threat model
-B37	pass	Release hashes and checksums
-B38	pass	Build provenance and attestations
-B39	pass	Data checksums and dataset versioning
-B40	pass	Audit trail
-B41	pass	Limitations and real-vs-metaphor
-B42	pass	What would prove us wrong
-B43	pass	Replication protocol
-B44	pass	Independent replication
-B45	pass	Peer and red-team review
+id	status	detail	item	source
+A01	pass	matched in README.md	README with a one-line purpose	auto
+A02	pass	matched in README.md	Badge ribbon	auto
+A03	pass	matched in README.md	Quickstart that works from a clean clone	auto
+A04	pass	matched in README.md	Usage examples	auto
+A05	na	not applicable (flag 'visual' is off)	Demo media	auto
+A06	pass	found: LICENSE	LICENSE	auto
+A07	pass	matched in CHANGELOG.md	CHANGELOG	auto
+A08	pass	VERSION 0.4.0 matches CHANGELOG and CITATION	Semantic version, tags and a single version source	auto
+A09	pass	test files found	Automated tests that pass	auto
+A10	pass	workflow runs on push	Informational CI	auto
+A11	pass	matched in .github/workflows/ci.yml	Releases	auto
+A12	pass	found: .gitignore	.gitignore	auto
+A13	pass	found: .gitattributes, .editorconfig	.gitattributes and .editorconfig	auto
+A14	pass	found: CONTRIBUTING.md	CONTRIBUTING guide	auto
+A15	pass	found: CODE_OF_CONDUCT.md	CODE_OF_CONDUCT	auto
+A16	pass	found: SECURITY.md	SECURITY.md	auto
+A17	pass	found: SUPPORT.md	SUPPORT.md	auto
+A18	pass	issue forms present, no PR template	Issue templates	auto
+A19	pass	declared done in repo.yaml	About description and topics	declared
+A20	pass	found: docs/architecture.md	docs/ folder	auto
+A21	pass	found: docs/adr/0001-the-d-flow-is-the-computational-laboratory.md	Architecture Decision Records	auto
+A22	pass	found: CITATION.cff	CITATION.cff	auto
+A23	pass	on main; author identities look real	Clean history and correct identity	auto
+A24	pass	no big files, build output, .env or obvious secrets	No secrets, build output or huge files committed	auto
+A25	pass	matched in .github/workflows/ci.yml	Cross-platform CI	auto
+A26	pass	found: docs/media/social-preview.png	Social preview image	auto
+A27	pass	matched in .github/workflows/ci.yml	Pages demo or docs site	auto
+A28	na	declared n/a in repo.yaml	Package manifest	declared
+A29	pass	found: ROADMAP.md	ROADMAP.md	auto
+A30	pass	matched in .github/labels.yml	Labels for the finding classes	auto
+A31	pass	found: justfile	Task runner with one-word commands	auto
+A32	pass	AGENTS.md canonical; pointers consistent; llms.txt present	Agent entry points: AGENTS.md canonical, plus CLAUDE.md, GEMINI.md, Cursor rules, llms.txt	auto
+A33	pass	found: .env.example	Environment and configuration documented	auto
+A34	na	declared n/a in repo.yaml	Observability basics: logs, errors, health	declared
+A35	pass	matched in docs/operations.md	Data, migrations, backups and an offsite repo mirror	auto
+A36	na	declared n/a in repo.yaml	One-command deploy and rollback	declared
+A37	na	declared n/a in repo.yaml	Performance budgets	declared
+A38	na	declared n/a in repo.yaml	Accessibility and internationalization	declared
+A39	pass	found: THIRD_PARTY_NOTICES.md	Third-party licensing and attribution	auto
+A40	pass	matched in docs/ai.md	AI components pinned, evaluated and budgeted	auto
+A41	na	declared n/a in repo.yaml	Deprecation and upgrade path	declared
+A42	pass	matched in README.md	Maintenance status	auto
+A43	na	declared n/a in repo.yaml	examples/ directory	declared
+A44	pass	found: docs/faq.md, docs/glossary.md	FAQ and glossary	auto
+A45	na	declared n/a in repo.yaml	Privacy and personal-data handling	declared
+B01	pass	matched in justfile	Reproducible build from a clean clone	auto
+B02	pass	found exact dependency pins in requirements.lock and a .python-version pin	Pinned toolchains and lockfiles	auto
+B03	pass	declared done in repo.yaml	Determinism checks	declared
+B04	pass	found: CLAIMS.md	CLAIMS.md ledger	auto
+B05	pass	declared done in repo.yaml	Falsifiable tests per claim	declared
+B06	pass	declared done in repo.yaml	Negative tests	declared
+B07	pass	declared done in repo.yaml	Regression test per fixed bug	declared
+B08	pass	declared done in repo.yaml	Golden and snapshot tests	declared
+B09	na	declared n/a in repo.yaml	Contract and API tests	declared
+B10	pass	evidence found in code or config	Property-based tests	auto
+B11	pass	declared done in repo.yaml	Differential testing	declared
+B12	pass	declared done in repo.yaml	Reference implementation as test oracle	declared
+B13	pass	evidence found in code or config	Mutation testing	auto
+B14	pass	declared done in repo.yaml	Metamorphic testing	declared
+B15	na	declared n/a in repo.yaml	Fuzzing	declared
+B16	na	declared n/a in repo.yaml	Sanitizers and runtime checkers	declared
+B17	pass	evidence found in code or config	Static analysis and linters, report-only	auto
+B18	pass	evidence found in code or config	Strict type checking	auto
+B19	na	declared n/a in repo.yaml	Concurrency and race testing	declared
+B20	pass	declared done in repo.yaml	Numeric and floating-point stability	declared
+B21	na	declared n/a in repo.yaml	Failure injection	declared
+B22	pass	found: lean/	Formal specification and proof	auto
+B23	pass	evidence found in code or config	Design model checking	auto
+B24	pass	declared done in repo.yaml	Verified implementation language	declared
+B25	pass	evidence found in code or config	Bounded model checking of real code	auto
+B26	na	declared n/a in repo.yaml	Honest benchmarks	declared
+B27	na	declared n/a in repo.yaml	Performance tracking over time, report-only	declared
+B28	pass	declared done in repo.yaml	Controls and multiple seeds	declared
+B29	na	declared n/a in repo.yaml	Significance testing	declared
+B30	na	declared n/a in repo.yaml	Effect sizes and confidence intervals	declared
+B31	na	declared n/a in repo.yaml	Multiple-comparison correction	declared
+B32	pass	found: PREREGISTRATION.md	Pre-registration of hypotheses	auto
+B33	na	declared n/a in repo.yaml	ML evaluation on held-out data	declared
+B34	pass	found: evals/	AI hallucination and regression evals	auto
+B35	pass	matched in .github/workflows/ci.yml	Security scanning, report-only, with optional SBOM	auto
+B36	pass	found: docs/threat-model.md	Threat model	auto
+B37	pass	matched in .github/workflows/ci.yml	Release hashes and checksums	auto
+B38	pass	matched in .github/workflows/ci.yml	Build provenance and attestations	auto
+B39	pass	found: data/MANIFEST.sha256	Data checksums and dataset versioning	auto
+B40	pass	found: docs/run-log.md	Audit trail	auto
+B41	pass	limitations documented	Limitations and real-vs-metaphor	auto
+B42	pass	matched in CLAIMS.md	What would prove us wrong	auto
+B43	pass	found: REPLICATION.md	Replication protocol	auto
+B44	pass	matched in REPLICATION.md	Independent replication	auto
+B45	pass	found: docs/reviews/2026-11-30-redteam-mcode.md	Peer and red-team review	auto

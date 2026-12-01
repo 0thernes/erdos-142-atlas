@@ -1,0 +1,51 @@
+Erdős #142 Atlas
+Copyright 2026 Alexander S. Donahue (0thernes)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+SPDX-License-Identifier: Apache-2.0
+
+The licence covers the code, text, documentation, papers, generated tables and
+certificates written for this repository. Until release v0.3.7 the repository
+was distributed as MIT (code) with a README statement of CC-BY-4.0 (text); the
+owner relicensed the whole repository to Apache-2.0 at release v0.4.0
+(2026-12-01, Asia/Manila). Earlier tagged releases keep the licence they were
+published under.
+
+Contributions were produced by the owner and by AI agent seats working on the
+owner's behalf (see AGENTS.md, seats/ and docs/research/RESEARCH_PROVENANCE.md).
+
+Third-party material
+--------------------
+The following material is NOT relicensed. It stays under its own terms.
+
+1. OEIS b-files and sequence data
+   erdos142-opus-computation/cross_model_audit/oeis_downloads/b*.txt and any
+   values quoted from OEIS A003002-A003005, A051013, A066369, A262347, A334187.
+   The OEIS Foundation makes the OEIS available under the Creative Commons
+   Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0), per the OEIS End-User
+   License Agreement (https://oeis.org/LICENSE). Attribute "The On-Line
+   Encyclopedia of Integer Sequences, https://oeis.org" and keep the
+   share-alike terms for those files and adaptations of them.
+
+2. Build Standard v1.2.0
+   repo-checklist/BUILD_STANDARD.md is the owner's Build Standard, vendored
+   under CC BY 4.0 as stated in its own header.
+
+3. Third-party README snapshots
+   tsotchke/readmes/*.md are copies of README files of the public repositories
+   listed in tsotchke/REPOS.tsv. Each stays under the licence of its source
+   repository.
+
+4. Third-party manuscripts and records
+   mcode-lab/notes/pollard_codex.pdf (Pollard and OpenAI Codex, 2026
+   manuscript) and the metadata records under opus-dossier/sources/ and
+   opus-dossier/round2/sources/ are kept for provenance under their authors'
+   terms.
+
+5. Cited results
+   Mathematical results by other authors are cited, not copied; see
+   THIRD_PARTY_NOTICES.md and SOURCES.md.
+
+6. Lean dependencies
+   Lean 4 and Mathlib are fetched at build time and are not vendored
+   (Apache-2.0).

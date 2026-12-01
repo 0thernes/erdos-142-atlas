@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only audit of the Erdős #142 white-paper publication.
 
-Run python scripts/verify_academic_pack.py PATH_TO_CHECKOUT [--pack PATH_TO_SSD_EDITION]
+Run python scripts/verify_academic_pack.py PATH_TO_CHECKOUT [--pack PATH_TO_EDITION]
 [--require-zip]. Requires Python 3.9+, PyYAML, pypdf, and lxml.
 Every comparison is evaluated without relying on the paper generator.
 An optional --receipt FILE writes JSON outside the inspected pack.
@@ -15,6 +15,7 @@ import posixpath
 import re
 import sys
 import unicodedata
+from urllib.parse import quote, unquote, urlsplit
 from zipfile import ZipFile
 
 import yaml
@@ -86,6 +87,8 @@ def zip_check(pack, mandatory):
         require(not mandatory, "Final ZIP is required and missing")
         return None
     expected = {p.name for p in pack.iterdir() if p.is_file() and p.name not in {archive.name, "MANIFEST.sha256"}}
+    extras = {"CHANGELOG.md", "HARDENING_LOG.md", "LINK_STATUS.tsv"}
+    require(extras <= expected, f"Final edition lacks {sorted(extras - expected)}")
     with ZipFile(archive) as z:
         names = z.namelist()
         require(len(names) == len(set(names)), "Duplicate ZIP member")
@@ -120,6 +123,94 @@ def visible_source(text):
 def folded(text):
     # Different PDF fonts and line wraps split words or use ligature glyphs.
     return "".join(c for c in unicodedata.normalize("NFKD", text).casefold() if c.isalnum())
+
+
+def check_edition(repo, pack, meta, raw, finding_count, bound_count):
+    version = (repo / "VERSION").read_text(encoding="utf-8").strip()
+    citation = yaml.safe_load((repo / "CITATION.cff").read_text(encoding="utf-8"))
+    compare(str(citation["version"]), version, "CITATION.cff and VERSION")
+    date = str(citation["date-released"])
+    compare((meta["version"], meta["date"]), (version, date), "Paper edition and checkout")
+    front_matter = raw.split("## Abstract", 1)[0]
+    compare([s.rstrip() for s in front_matter.splitlines() if s.startswith("**Version:**")],
+            [f"**Version:** {version} · **Date:** {date}"], "Markdown edition")
+    index_lines = (pack / "INDEX.md").read_text(encoding="utf-8").splitlines()
+    compare([s for s in index_lines if s.startswith("Version ")],
+            [f"Version {version} · {date} · {finding_count} findings and {bound_count} bounds."],
+            "Index edition and register counts")
+
+
+def check_index_files(pack):
+    index_lines = (pack / "INDEX.md").read_text(encoding="utf-8").splitlines()
+    for ext in sorted(FORMATS):
+        file = pack / f"{STEM}.{ext}"
+        tag = f"| [{file.name}]"
+        expected = f"{tag}({file.name}) | {file.stat().st_size:,} | `{digest(file.read_bytes())[:16]}` |"
+        compare([line for line in index_lines if line.startswith(tag)], [expected], f"Index entry for {file.name}")
+
+
+def check_distribution_files(repo, pack):
+    for name, source in (("README.md", repo / "white-paper" / "README.md"),
+                         ("LICENSE", repo / "LICENSE"), ("NOTICE", repo / "NOTICE")):
+        compare((pack / name).read_bytes(), source.read_bytes(), f"Distributed copy of {name}")
+
+
+CODE = re.compile(r"^```[^\n]*\n[\s\S]*?^```[ \t]*$|`[^`\n]+`", re.M)
+
+
+def chapter_prose(text):
+    # Preserve literal code and horizontal rules, but compare link destinations separately.
+    def normalize(piece):
+        piece = re.sub(r"(\[[^\]\n]+\])\((?:<[^>\n]+>|[^()\s]+)\)", r"\1", piece)
+        return re.sub(r"<(https?://[^\s<>]+)>", r"\1", piece)
+    chunks = []
+    start = 0
+    for match in CODE.finditer(text):
+        chunks.extend((normalize(text[start:match.start()]), match[0]))
+        start = match.end()
+    chunks.append(normalize(text[start:]))
+    return "".join(chunks)
+
+
+def chapter_links(text, repo, source):
+    """Resolve Markdown link destinations relative to the chapter that supplied them."""
+    prose = CODE.sub("", text)
+    destinations = []
+    for target in re.findall(r"\[[^\]\n]+\]\((<[^>\n]+>|[^()\s]+)\)", prose):
+        dest = target.strip("<>")
+        parsed = urlsplit(dest)
+        if not parsed.scheme and not dest.startswith(("#", "/")):
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(parsed.path)))
+            kind = "tree" if (repo / path).is_dir() else "blob"
+            dest = f"https://github.com/0thernes/erdos-142-atlas/{kind}/main/" + quote(path, safe="/:@~")
+            if parsed.query:
+                dest += "?" + parsed.query
+            if parsed.fragment:
+                dest += "#" + parsed.fragment
+        destinations.append(dest)
+    return destinations
+
+
+def check_all_chapters(repo, raw):
+    sources = json.loads((repo / "scripts" / "white_paper_sources.json").read_text(encoding="utf-8"))
+    require(sources and len({s for s, _ in sources}) == len(sources), "Missing or repeated appendix source")
+    chapters = [("ATLAS.md", "## Part I — The atlas")] + [(s, "# " + title) for s, title in sources]
+    offsets = []
+    for source, heading in chapters:
+        hits = list(re.finditer("^" + re.escape(heading) + "$", raw, flags=re.M))
+        require(len(hits) == 1, f"Expected one heading for {source}, found {len(hits)}")
+        offsets.append((hits[0].start(), hits[0].end()))
+    require(offsets == sorted(offsets), "Source chapters are out of order")
+    for i, (source, _) in enumerate(chapters):
+        original = (repo / source).read_text(encoding="utf-8").strip()
+        expected = re.sub(r"^# [^\n]*\n", "", original, count=1).strip()
+        end = offsets[i + 1][0] if i + 1 < len(offsets) else len(raw)
+        body = raw[offsets[i][1]:end].strip()
+        # Each chapter ends in the single separator supplied by the publisher.
+        body = re.sub(r"(?:^|\n)---$", "", body).strip()
+        compare(chapter_prose(body), chapter_prose(expected), f"Full source text of {source}")
+        compare(chapter_links(body, repo, ""), chapter_links(expected, repo, source), f"Citations in {source}")
+    return len(chapters)
 
 
 def xml_data(path, schema, canonical):
@@ -205,6 +296,8 @@ def main():
 
     details["inner_manifest_entries"] = record("inner_sha256", lambda: manifest(pack))
     details["zip_members"] = record("zip_payload", lambda: zip_check(pack, args.require_zip))
+    if args.require_zip or (pack / f"{STEM}.zip").exists():
+        record("distribution_guide_and_licence", lambda: check_distribution_files(repo, pack))
     try:
         fh, findings = table(repo / "FINDINGS.tsv", "\t")
         bh, bounds = table(repo / "BOUND_ZOO.csv")
@@ -212,6 +305,9 @@ def main():
         sections = md_sections(raw)
         canonical = json.loads(file("json").read_bytes())
         details.update(findings=len(findings), bounds=len(bounds), sections=len(sections), version=canonical["meta"]["version"])
+        record("checkout_edition_and_index", lambda: check_edition(repo, pack, canonical["meta"], raw, len(findings), len(bounds)))
+        record("index_file_sizes_and_digests", lambda: check_index_files(pack))
+        details["source_chapters"] = record("all_source_chapters_and_citations", lambda: check_all_chapters(repo, raw))
         record("source_data_to_json_findings", lambda: compare(canonical["findings"], findings, "JSON findings"))
         record("source_data_to_json_bounds", lambda: compare(canonical["bounds"], bounds, "JSON bounds"))
         record("source_findings_to_csv", lambda: compare(table(file("csv")), (fh, findings), "CSV fields, rows and order"))

@@ -5,7 +5,7 @@
 * **One command.** `just reproduce` runs `tables standard lab test verify halves crosscheck pack manifest`. Without `just`: `python scripts/gen_tables.py`, `python scripts/make_standard_docs.py`, `python -m unittest discover -s lab/tests`, then Table 3.
 * **Pinned environment.** Python 3.12 (`.python-version`); `requirements.txt` pins with `==` and `requirements.lock` carries hashes (`pip install --require-hashes -r requirements.lock`); Lean toolchains are pinned by `lean-toolchain` files and `lake-manifest.json`; CI images are pinned (§3). The lab core uses the Python standard library only.
 * **The papers.** `python papers/suite/build.py` rebuilds all five papers, their generated tables and figures (needs pandoc, XeLaTeX, graphviz and `papers/suite/requirements.txt`).
-* **What cannot be reproduced from the repository alone**: the Eshkol and Moonlab runs (they need the Tsotchke toolchains; they are cross-checks, not primary evidence); SDP solver runs (the rational checks are exact, the solver path is not bit-for-bit); the verified SAT chain (`cake_lpr`, not run); and any box job still running at release (Grok's $N=26$ second-round run, OI17).
+* **What cannot be reproduced from the repository alone**: the Eshkol and Moonlab runs (they need the Tsotchke toolchains; they are cross-checks, not primary evidence); SDP solver runs (the rational checks are exact, the solver path is not bit-for-bit); the verified SAT chain (`cake_lpr`, not run). Grok's $N=26$ run completed and its committed rational dual can be replayed with the standard-library verifier in Table 3.
 
 ## Checksums
 
@@ -13,13 +13,13 @@ Table 6: Manifests at this release. Each line is `sha256  path`; check with `sha
 
 | file | scope | entries | written by |
 |---|---|---:|---|
-| `MANIFEST.sha256` | every tracked file at `HEAD` | one per tracked file ({{tracked_files}} files at this build) | `scripts/make_manifest.py` |
+| `MANIFEST.sha256` | tracked Git blobs except the two outer manifests | one per included path | `scripts/make_manifest.py` |
 | `RELEASE_MANIFEST.sha256` | the release tree | as above | `scripts/make_manifest.py` |
 | `data/MANIFEST.sha256` | generated tables and data | 29 | `scripts/make_standard_docs.py` |
 | `grok-dossier/MANIFEST.sha256` | Grok dossier files | 20 | Grok seat |
 | `grok-dossier/lab/MANIFEST.sha256` | Grok lab files and logs | 30 | Grok seat |
 
-Appendix A of each paper in this series lists the digests of the artifacts that paper relies on, computed at build time.
+The artifact appendices of P1, P2, P4 and P5 identify their source commit. Release finalization can update the root manifests after those appendices have been assembled.
 
 ## Authentication and provenance
 

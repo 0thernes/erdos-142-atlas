@@ -14,7 +14,7 @@ Table 2: The check ladder, cheapest first. "Where" is the CI job or the command;
 | 6. Integrity evals | every registered arXiv/DOI identifier resolves with a title; no uncited novelty wording | `evals/citation_integrity.py`; `scripts/novelty_gate.py`, `scripts/novelty_check.py`; CI `novelty-gate` |
 | 7. Independent cross-check | the MCode seat's independent probe | CI `lab` step "Independent cross-check (MCode seat)" |
 | 8. Build Standard audit | 90 items of the maintainer's Build Standard v1.2.0 | `bash scripts/audit-repo.sh` or `pwsh scripts/Audit-Repo.ps1`; CI step (report only) |
-| 9. Manifests | every tracked file's SHA-256 | `sha256sum -c MANIFEST.sha256` and the per-directory manifests (§7) |
+| 9. Manifests | SHA-256 of each tracked Git blob except the two outer manifests | `sha256sum -c MANIFEST.sha256` and the per-directory manifests (§7) |
 | 10. Release attestation | GitHub build-provenance attestation of `SHA256SUMS` for the papers and the Astra edition | CI `release hashes and attestation`, on a published release |
 
 Since v0.4.0 every CI runner image is pinned (`ubuntu-24.04`, `windows-2025`, `macos-15`) so that a silent image upgrade cannot change outputs (OI19). The Build Standard audit at this release passes 69 items, with no partial and no failing item and 21 not applicable (`docs/BUILD_STANDARD_COMPLIANCE.md`); the gold-standard checklist of the white-paper playbook is scored item by item in `docs/GROK_COMPLIANCE_REPORT.md`.

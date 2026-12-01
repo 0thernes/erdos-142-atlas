@@ -2,6 +2,8 @@
 
 Five papers built from one state of this repository. Each is published as Markdown (readable on GitHub) and as PDF. Cross-references have the form [P2, §3]. Every number in the papers is read from a tracked file at build time (`generated/facts.json`, `generated/t_*.md`), or is stated in a source file under `p*/src/` with its repository source.
 
+Read the [v0.4.0 scientific and checksum corrections](ERRATA-v0.4.0.md) with the published volumes. They give the completed 26-site certificate, the general boundary proof, the modulus-five interval and the source commit for all 61 appendix digests.
+
 | | paper | Markdown | PDF |
 |---|---|---|---|
 | P1 | Main White Paper (edition 3.0 of the Grok-seat paper): problem, frontier, results with evidence labels, novelty, errata, open questions | [md](E142-P1-Main-White-Paper.md) | [pdf](E142-P1-Main-White-Paper.pdf) |
@@ -19,7 +21,7 @@ pip install -r papers/suite/requirements.txt   # plus pandoc 3.1, XeLaTeX with T
 python papers/suite/build.py                   # all five; or: python papers/suite/build.py p1 p4
 ```
 
-`build.py` runs, in order: `tools/suite_data.py` (facts, generated tables and the ten figures, from `FINDINGS.tsv`, `BOUND_ZOO.tsv`, `ZONES.tsv`, `PORTALS.tsv`, the conflict files, the Grok register inputs, `lab/out/dedupe.json`, `git ls-files` and `git log`); `tools/appendix.py` (artifact digests); `tools/navigator.py` (P3's contents and index); then pandoc and XeLaTeX for each paper. P3 is built last because it quotes the page counts of the others (`generated/pages.json`).
+`build.py` runs, in order: `tools/suite_data.py` (facts, generated tables and the ten figures, from `FINDINGS.tsv`, `BOUND_ZOO.csv`, `ZONES.csv`, `PORTALS.csv`, the conflict files, the Grok register inputs, `lab/out/dedupe.json`, `git ls-files` and `git log`); `tools/appendix.py` (artifact digests); `tools/navigator.py` (P3's contents and index); then pandoc and XeLaTeX for each paper. P3 is built last because it quotes the page counts of the others (`generated/pages.json`).
 
 | path | what |
 |---|---|

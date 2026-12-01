@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Build the white-paper pack in the I:/White Papers multi-format standard.
+"""Build, finalize and verify the academic edition in this checkout's white-paper folder.
 
 Outputs (white-paper/):
   ERDOS_142_ATLAS.md  .html  .pdf  .txt
   ERDOS_142_ATLAS.csv .json .xml .xsd .yaml .xlsx
-  INDEX.md  MANIFEST.sha256
+  INDEX.md  CHANGELOG.md  HARDENING_LOG.md  LINK_STATUS.tsv  .zip  MANIFEST.sha256
 
 The prose paper is ATLAS.md + the live appendices; the data formats export the
 findings/bounds/sections registers so the pack is both readable and machine-checkable.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import html
@@ -26,6 +27,7 @@ import time
 import unicodedata
 import zipfile
 from collections import Counter
+from contextlib import contextmanager
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
@@ -42,31 +44,10 @@ OUT = ROOT / "white-paper"
 TITLE = "Erdős #142 — The Joint Fixed Point"
 SUBTITLE = "A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the 2026 certificate frontier"
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-DATE = "2026-12-01"
+DATE = str(yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))["date-released"])
 AUTHOR = "Alexander S. Donahue (0thernes)"
 
-APPENDICES = [
-    ("HYPOTHESES.md", "Appendix A — Hypotheses (T1–T5, O-C1, D1/D2, E1, S1, N1/N2)"),
-    ("PROGRAMS.md", "Appendix B — Programs and value of information"),
-    ("CROSS_MODEL.md", "Appendix C — Cross-model register and the state-space identity"),
-    ("FORMALIZATION.md", "Appendix D — Formalisation audit and the P10 Lean artifact"),
-    ("MYTHS.md", "Appendix E — Myths and corrections"),
-    ("DEDUPE.md", "Appendix F — Corecursive deduplication"),
-    ("SELF_MODEL.md", "Appendix G — The self-model"),
-    ("SOURCES.md", "Appendix H — Source spine"),
-    ("google-ai-search/DIGEST.md", "Appendix I — The Google AI search mine (fidelity, leads, cautions)"),
-    ("tsotchke/REPO_MAP.md", "Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix"),
-    ("lab/BETA_DECAY.md", "Appendix K — The beta_3(D) ladder: exact cutoffs through 51"),
-    ("lab/RATIO_NOTE.md", "Appendix L — The r_3/r_j separation and the 1/62 density"),
-    ("neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md", "Appendix M — Round-2 SA and the five-tier hierarchy"),
-    ("seats/astra-short-intervals.md", "Appendix N — The opposite-regime boundary table"),
-    ("lab/astra_complement/README.md", "Appendix O — Complement triples at maximum sets"),
-    ("seats/astra-research-synthesis.md", "Appendix P — The new certificate, donor experiments and open questions"),
-    ("docs/research/SCIENTIFIC_REVIEW.md", "Appendix Q — Certified densities, coefficient tails and errata"),
-    ("docs/research/ECOSYSTEM.md", "Appendix R — Tsotchke repositories, execution and mathematical controls"),
-    ("docs/research/RESEARCH_PROVENANCE.md", "Appendix S — Contributor evidence and reproducibility"),
-    ("lab/astra_prefix_crosscheck/cutoff39.md", "Appendix T — Proof of the thirteen-cutoff plateau"),
-]
+APPENDICES = json.loads((ROOT / "scripts" / "white_paper_sources.json").read_text(encoding="utf-8"))
 
 
 def strip_first_heading(text: str) -> str:
@@ -102,19 +83,21 @@ def source_links(text: str, parent: str = ".") -> str:
     return "".join(parts)
 
 
-ABSTRACT = f"""Erdős #142 asks for an explicit asymptotic formula for `r_k(N)`, the largest size of a subset of `[1,N]` containing no nonconstant `k`-term arithmetic progression; the prize is $10,000 and the problem is open. This paper records the 2026 state of the art, corrects it, and adds a working certificate frontier.
+ABSTRACT = """Erdős #142 asks for an explicit asymptotic formula for `r_k(N)`, the largest size of a subset of `[1,N]` containing no nonconstant `k`-term arithmetic progression. The problem remains open and carries a $10,000 prize. This paper records the published bounds and recent preprint claims alongside reproducible certificates for finite interval and bounded-difference problems.
 
 The clean coordinate is the defect `G_k(N) = log(N/r_k(N))`, with `r_k(N) = N exp(-G_k(N))`. For `k = 3` the stated preprint and construction bounds give `1/6 <= liminf log G_3/loglog N <= limsup log G_3/loglog N <= 1/2`: Raghavan's preprint supplies the lower bound on the defect exponent and the construction supplies the upper bound, now improved by 555tery's kernel-checked coefficient `2 sqrt(ln(250/73)) = 2.219010...`. The 1/9 frontier of Bloom–Sisask 2023 is superseded. Kelley–Meka's bound already rules out the fixed-log-power shape (T2) for `k = 3`. The local Lean audit checks the general little-o exclusion. [Proof and inputs](seats/astra-formula-audit.md)
 
-The paper organises three different parameters: `N` (density increment), `D` (bounded common differences, Raff–Zeilberger), and `k` (the digital staircase `1/ceil(log_2 k)`). The `D`-flow is computable. We report exact certificates `beta_3(D) = 6/19` for `D = 13..18`, and the Neon 4 Rust/C++ result `beta_3(D) = 8/27` exactly for `D = 19..26`, which settles the previously open `D = 19` value. We prove and verify the state-space identity `|states(beta_3(D))| = I_3(2D)` (the number of three-term-progression-free subsets of `[2D]`) for triples, `D = 1..19`, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. The strict-prefix method now gives exact `beta_3(D)` for `D = 27..38` (`2/7`, `8/29`, `10/37`, `10/39`) and exact density `3/13` for every cutoff from 39 through 51. In the unrestricted problem the iterated density limits in `N,k` are 0 and 1 in opposite orders. [Cutoff-27 certificate](lab/astra_cyclic27/README.md) · [Order of limits](seats/astra-diagonal-limits.md) The D-flow is a **local shadow**, not a rescaled copy: at `D = 12` the `56/177` extremizer contains a step-13 triple, while the best AP-free density at any period `p >= 13` is `6/19`; the margin `2/3363` is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to `k/(k-1)`.
+The paper organises three different parameters: `N` (density increment), `D` (bounded common differences, Raff–Zeilberger), and `k` (the digital staircase `1/ceil(log_2 k)`). The `D`-flow is computable. We report exact certificates `beta_3(D) = 6/19` for `D = 13..18`, and the Neon 4 Rust/C++ result `beta_3(D) = 8/27` exactly for `D = 19..26`, which settles the previously open `D = 19` value. We prove and verify the state-space identity `|states(beta_3(D))| = I_3(2D)` (the number of three-term-progression-free subsets of `[2D]`) for triples, `D = 1..19`, by three independent implementations; the state count describes computational cost. The density comparison follows separately from the block and padding inequalities. The strict-prefix method now gives exact `beta_3(D)` for `D = 27..38` (`2/7`, `8/29`, `10/37`, `10/39`) and exact density `3/13` for every cutoff from 39 through 51. At cutoff 52 the density lies between 14/65 and 11/48 inclusive, so the plateau ends at 51. [Cutoff-52 bounds](docs/research/SCIENTIFIC_REVIEW.md#what-can-be-said-at-cutoff-52) For five-term progressions a finite interval certificate and a period-25 construction give exact bounded-difference density 16/25 at cutoffs 7 through 24. At cutoff 25 a separate finite inequality gives density at most 5/8, strictly below 16/25. [Five-term plateau](lab/atlas_review_20261130/k5-cutoff7.md) · [Proof of the strict drop](lab/atlas_review_20261130/k5-cutoff25.md) In the unrestricted problem the iterated density limits in `N,k` are 0 and 1 in opposite orders. [Cutoff-27 certificate](lab/astra_cyclic27/README.md) · [Order of limits](seats/astra-diagonal-limits.md) The D-flow is a **local shadow**, not a rescaled copy: at `D = 12` the `56/177` extremizer contains a step-13 triple, while the best AP-free density at any period `p >= 13` is `6/19`; the margin `2/3363` is the Roth escape, so a D-flow numeric is not an independent witness for an N-flow conjecture even though the sandwich locks the values up to `k/(k-1)`.
 
-For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum `4N/7` for every `N >= 11`. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum `W(N)` and limiting density `lim W(N)/N = 1/2`. Dash gave the feasible value `N/2` in 2001. The present window argument proves `W(N) <= (N+L-1)(L+1)/(2L)` for all positive integers `N,L`. Taking `L` near the square root of `N` yields `W(N) <= N/2 + O(sqrt(N))`. A separate constant-moment construction gives `W(N) >= N/2 + N/(2q)` for `N >= 7` (`q` the least odd integer above `(N-1)/2`), hence `liminf (W(N)-N/2) >= 1`; the 15-site interval is `25/3 <= W(15) <= 433/51`. The exact finite optimum over nonuniform moments remains open in general. The linear round-two relaxation has an improved 20-site upper bound of 1198211/2500000 per site. [Exact dual and affine-block limits](lab/atlas_review_20261130/SA_BLOCKS.md) The Boolean order-two moment model has a 23-site rational upper bound below 0.403162 per site and crosses below one half exactly at interval lengths 17 and above. The exact two limiting optima are open. [Degree-four proof](lab/astra_lasserre2/README.md) · [Exact linear-lift certificates](lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87) · [Window proof and finite witness](seats/astra-psd-windows.md)
+For five-term progressions an integer certificate gives `25 f_{5,D}(n) <= 16n+96` for every interval length and every cutoff from 7 through 24. A 16-point period-25 construction attains limiting density `16/25`, and a 19-site interval attains the additive constant 96. The cyclic construction has prior art. Priority of the cutoff-seven upper bound is unverified. [Proof, computation and prior work](lab/atlas_review_20261130/k5-cutoff7.md)
+
+For the interval problem with three-term progressions, the full first Sherali–Adams lift has optimum `4N/7` for every `N >= 11`. Requiring its augmented moment matrix to be positive semidefinite gives a relaxation with optimum `W(N)` and limiting density `lim W(N)/N = 1/2`. Dash gave the feasible value `N/2` in 2001. The present window argument proves `W(N) <= (N+L-1)(L+1)/(2L)` for all positive integers `N,L`. Taking `L` near the square root of `N` yields `W(N) <= N/2 + O(sqrt(N))`. A separate constant-moment construction gives `W(N) >= N/2 + N/(2q)` for `N >= 7` (`q` the least odd integer above `(N-1)/2`), hence `liminf (W(N)-N/2) >= 1`; the 15-site interval is `25/3 <= W(15) <= 433/51`. The exact finite optimum over nonuniform moments remains open in general. The linear round-two relaxation crosses below half density exactly at lengths 17 and above. Two direct 26-site certificates give objective upper bounds of 12353687/1000000 and 123372457/10000000. Subadditivity applied to the stronger bound gives a limiting density at most 9490189/20000000 = 0.47450945. [26-site dual](grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json) · [Independent 26-site dual](lab/atlas_review_20261130/sa_N26.json) · [Block argument](lab/atlas_review_20261130/SA_BLOCKS.md) The Boolean order-two moment model has a 23-site rational upper bound below 0.403162 per site and crosses below one half exactly at interval lengths 17 and above. The exact two limiting optima are open. [Degree-four proof](lab/astra_lasserre2/README.md) · [Exact linear-lift certificates](lab/astra_sa_blocks/README.md) · [Dash, Chapter 6, equation (6.5)](https://repository.rice.edu/bitstreams/8b85d465-00ba-442e-859b-da064efdc7bb/download#page=87) · [Window proof and finite witness](seats/astra-psd-windows.md)
 
 The two first lifts have equal optima at exactly the interval lengths 1 through 14. At 15 sites a rational certificate gives a semidefinite optimum at most 433/51, while the linear optimum is 60/7. Seven consecutive upper certificates propagate strict separation to every larger interval. [Finite separation certificates](lab/astra_psd_onset/README.md)
 
 The finite-value audit reconstructed all 312 historical nontrivial upper-bound formulas using an independent encoder. Its proof identifies the meaning of every auxiliary-variable clause, and the resulting DIMACS files match the recorded SHA-256 hashes. All 312 historical proof traces were independently regenerated, hash-matched and verified, and the 326 lower witnesses passed direct checks. The four finite ranges end at 77, 67, 102 and 80 sites for progression lengths three through six. [Per-case trace register](lab/astra_audit/trace-replay.tsv) · [Encoding proof and checker](lab/astra_audit/encoding-proof.md)
 
-The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines `log_2 I_k(N) = Theta(r_k(N))` and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The explicit patch in `lean/Erdos142Patched.lean` restricts the question to `3 <= k`; its answer is admitted. The accompanying Lean core checks named auxiliary theorems. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open. Appendix J maps 27 Tsotchke repos to the gaps: the annealer baseline matches exact `r_3(N)` at 19 of 21 lengths, and the closest Lee-Yang zero fits `N^-0.627` over the exact rows.
+The paper also records the local-maximum game, in which committing to a locally optimal half excluded the global optimum in 9 of 50 cases. Its entropy section examines `log_2 I_k(N) = Theta(r_k(N))` and the Pollard–Codex manuscript's claim of sharpness on a set of logarithmic density one. Other sections treat the saturation dual, the naive linear relaxation, the elementary-properties countermodel, and the vacuity of the unrestricted formal statement. The explicit patch in `lean/Erdos142Patched.lean` restricts the question to `3 <= k`; its answer is admitted. The accompanying Lean core checks named auxiliary theorems. The appendices and accompanying register files preserve bounds, findings, research lenses, portals and programs. The asymptotic formula remains open. Appendix J maps the 27 repositories owned by the two Tsotchke accounts. Appendix R identifies three additional repositories in the broader public membership inventory. Across lengths 20 through 40 the annealer baseline reached the exact maximum at 19 of 21 lengths. Two further deterministic seed schedules reached it in 59 of 63 and 80 of 84 trials, respectively. At length 30 each schedule had only one successful seed. The observed proportions describe those runs. The closest Lee–Yang zero fits `N^-0.627` over the exact rows. [Three-seed runs](lab/tsotchke_fit/seed_sweep_full.json) · [Four-seed runs and witnesses](lab/tsotchke_fit/range_seed_control.json)
 """
 
 
@@ -126,6 +109,7 @@ def build_text() -> str:
         "",
         f"**Author:** {AUTHOR}  ",
         f"**Version:** {VERSION} · **Date:** {DATE}  ",
+        "**Distribution:** Original atlas material is available under Apache-2.0. Sequence data from The Online Encyclopedia of Integer Sequences and adaptations retain CC BY-SA 4.0. [OEIS](https://oeis.org/) · [Source and third-party terms](NOTICE)  ",
         "**Status:** working white paper, not peer reviewed; Erdős #142 remains open  ",
         "**AI disclosure:** an AI system (OpenCode Go — GLM 5.3 Abliterated Max) drafted this text, the tables and the computations under the owner's direction; the model seats Astra 6.2, Fable 5.2/Opus 5.5, Neon 4, MiniMax 3.1 Pro and Grok 4.7/Composer 3.0 contributed the reports cited in Appendix C. No human has checked every argument.",
         "",
@@ -508,7 +492,7 @@ def write_pdf(path: Path, rendered_html: str) -> None:
             return match.group(0)
         return 'href="' + marker + quote(dest, safe="") + '"'
 
-    with tempfile.TemporaryDirectory() as directory:
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix="print-") as directory:
         temp = Path(directory)
         source, printed = temp / "atlas.html", temp / "atlas.pdf"
         source.write_text(re.sub(r'href="([^"]+)"', portable, rendered_html), encoding="utf-8")
@@ -516,7 +500,8 @@ def write_pdf(path: Path, rendered_html: str) -> None:
                 "--no-first-run", "--no-default-browser-check", "--disable-background-networking",
                 f"--user-data-dir={temp / 'profile'}", "--no-pdf-header-footer",
                 f"--print-to-pdf={printed}", source.as_uri()]
-        subprocess.run(args, check=True, capture_output=True, timeout=180)
+        subprocess.run(args, check=True, capture_output=True, timeout=180,
+                       env={**os.environ, **dict.fromkeys(("TMP", "TEMP", "TMPDIR"), str(temp))})
         reader = PdfReader(printed)
         if not reader.pages:
             raise ValueError("Browser produced an empty PDF.")
@@ -602,20 +587,53 @@ def generate(directory: Path) -> None:
         idx.append(f"| [{p.name}]({p.name}) | {p.stat().st_size:,} | `{sha256(p)[:16]}` |")
     idx += ["", "Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.", "",
             "JSON, YAML and XML contain the meta record, section text, and every column of both registers. The XSD validates the XML structure. CSV mirrors the findings register. The workbook contains both full registers, metadata, a section index and chunked section text.", "",
-            "The verified build used Python 3.14, Markdown 3.10.2, PyYAML 6.0.3, pypdf 6.13.2 and Chrome 158.0.8127.37. Install the Python packages with `python -m pip install Markdown==3.10.2 PyYAML==6.0.3 pypdf==6.13.2`. Set `CHROME_BIN` if the browser is not on a standard path. Run `python scripts/build_white_paper.py` from the repository root. A rendering failure exits with an error before replacing the previous pack."]
+            "Install dependencies with `python -m pip install -r requirements.txt` and set `CHROME_BIN` to the Chromium, Chrome or Edge executable if necessary. Run `python scripts/build_white_paper.py` from the repository root to render all ten formats, assemble the ZIP and verify the edition before publication. Add `--refresh-links` to recheck external URLs. The link-status file records each observation date."]
     (directory / "INDEX.md").write_text("\n".join(idx) + "\n", encoding="utf-8", newline="\n")
-    items = sorted([*files, directory / "INDEX.md"])
-    (directory / "MANIFEST.sha256").write_text("".join(f"{sha256(p)}  {p.name}\n" for p in items),
-                                               encoding="utf-8", newline="\n")
     print(f"Built {len(files)} formats from {len(findings)} findings and {len(bounds)} bounds.")
 
 
-def main() -> None:
-    OUT.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=OUT.parent) as tmp:
-        stage = Path(tmp)
-        generate(stage)
+@contextmanager
+def edition_workspace():
+    # Serialise the builder and finalizer. The OS releases the lock even after a crash.
+    work = ROOT / ".tmp"
+    work.mkdir(exist_ok=True)
+    with (work / "white-paper.lock").open("a+b") as lock:
+        lock.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise RuntimeError("Could not acquire the white-paper build lock. Retry after the other build finishes.") from exc
+        with tempfile.TemporaryDirectory(dir=work, prefix="paper-") as directory:
+            yield Path(directory)
+
+
+def publish_pack(*, rebuild: bool, refresh_links: bool) -> None:
+    from finalize_white_paper import finalize
+
+    with edition_workspace() as stage:
+        if rebuild:
+            generate(stage)
+        else:
+            for ext in ("md", "html", "pdf", "txt", "csv", "json", "xml", "xsd", "yaml", "xlsx"):
+                shutil.copyfile(OUT / f"ERDOS_142_ATLAS.{ext}", stage / f"ERDOS_142_ATLAS.{ext}")
+            shutil.copyfile(OUT / "INDEX.md", stage / "INDEX.md")
+        finalize(stage, cached_links=None if refresh_links else OUT / "LINK_STATUS.tsv")
+        subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / "verify_academic_pack.py"),
+                        str(ROOT), "--pack", str(stage), "--require-zip"], cwd=ROOT, check=True)
+        OUT.mkdir(exist_ok=True)
         publish(stage)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh-links", action="store_true", help="Fetch current HTTP status for the listed sources.")
+    args = parser.parse_args()
+    publish_pack(rebuild=True, refresh_links=args.refresh_links)
 
 
 def replace_file(source: Path, target: Path) -> None:
@@ -632,6 +650,9 @@ def replace_file(source: Path, target: Path) -> None:
 
 def publish(stage: Path) -> None:
     items = sorted(stage.iterdir(), key=lambda p: (p.name == "MANIFEST.sha256", p.name))
+    unexpected = {p.name for p in OUT.iterdir() if p.is_file()} - {item.name for item in items}
+    if unexpected:
+        raise ValueError(f"Unexpected files in {OUT} would be absent from the manifest: {sorted(unexpected)}")
     backup = stage / "previous"
     backup.mkdir()
     changed = []

@@ -1,18 +1,18 @@
 {
   "standard_version": "1.2.0",
-  "repo": "Erdos 142",
+  "repo": "Erdos #142 Atlas",
   "score": {
     "structure_percent": 100.0,
-    "completion_percent": 97.1,
-    "core_completion_percent": 96.7,
-    "checked": 69,
-    "core_checked": 30
+    "completion_percent": 100.0,
+    "core_completion_percent": 100.0,
+    "checked": 70,
+    "core_checked": 31
   },
   "counts": {
-    "pass": 67,
-    "partial": 2,
+    "pass": 70,
+    "partial": 0,
     "fail": 0,
-    "na": 21,
+    "na": 20,
     "unknown": 0
   },
   "placeholder_files": 0,
@@ -87,7 +87,7 @@
       "source": "auto",
       "applies": "always",
       "name": "Semantic version, tags and a single version source",
-      "detail": "VERSION 0.1.0 matches CHANGELOG and CITATION"
+      "detail": "VERSION 0.4.0 matches CHANGELOG and CITATION"
     },
     {
       "id": "A09",
@@ -434,11 +434,11 @@
     {
       "id": "B02",
       "tier": "core",
-      "result": "na",
-      "source": "declared",
+      "result": "pass",
+      "source": "auto",
       "applies": "always",
       "name": "Pinned toolchains and lockfiles",
-      "detail": "declared n/a in repo.yaml"
+      "detail": "found exact dependency pins in requirements.lock and a .python-version pin"
     },
     {
       "id": "B03",
@@ -632,11 +632,11 @@
     {
       "id": "B24",
       "tier": "advanced",
-      "result": "partial",
+      "result": "pass",
       "source": "declared",
       "applies": "formal",
       "name": "Verified implementation language",
-      "detail": "declared partial in repo.yaml"
+      "detail": "declared done in repo.yaml"
     },
     {
       "id": "B25",
@@ -668,11 +668,11 @@
     {
       "id": "B28",
       "tier": "core",
-      "result": "partial",
+      "result": "pass",
       "source": "declared",
       "applies": "experimental",
       "name": "Controls and multiple seeds",
-      "detail": "declared partial in repo.yaml"
+      "detail": "declared done in repo.yaml"
     },
     {
       "id": "B29",

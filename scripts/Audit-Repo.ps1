@@ -15,6 +15,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $Tsv = Join-Path $PSScriptRoot "audit-checks.tsv"
+$Path = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Path)
 if (-not (Test-Path -LiteralPath $Tsv)) { Write-Error "audit: missing $Tsv"; exit 2 }
 if (-not (Test-Path -LiteralPath $Path -PathType Container)) { Write-Error "audit: no such directory: $Path"; exit 2 }
 if ($Json -and -not [System.IO.Path]::IsPathRooted($Json)) { $Json = Join-Path (Get-Location).Path $Json }
@@ -22,11 +23,35 @@ if ($Markdown -and -not [System.IO.Path]::IsPathRooted($Markdown)) { $Markdown =
 Set-Location -LiteralPath $Path
 $Root = (Get-Location).Path
 
+function Get-RepoPath([string]$file) { return [System.IO.Path]::Combine($Root, $file) }
+
+function Test-RepoPath([string]$LiteralPath, [string]$PathType = "Any") {
+  # Windows PowerShell 5.1 mishandles relative literal paths under a bracketed parent.
+  $resolved = Get-RepoPath $LiteralPath
+  return Test-Path -LiteralPath $resolved -PathType $PathType
+}
+
 function Test-Git { try { $null = git rev-parse --is-inside-work-tree 2>$null; return ($LASTEXITCODE -eq 0) } catch { return $false } }
 $IsGit = Test-Git
-if ($IsGit) { $Files = @(git ls-files -co --exclude-standard) }
+if ($IsGit) {
+  # Read Git's NUL-delimited UTF-8 without PowerShell's console code page or line splitting.
+  $start = New-Object System.Diagnostics.ProcessStartInfo
+  $start.FileName = "git"
+  $start.Arguments = "ls-files -z -co --exclude-standard"
+  $start.WorkingDirectory = $Root
+  $start.UseShellExecute = $false
+  $start.RedirectStandardOutput = $true
+  $start.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+  $gitProcess = [System.Diagnostics.Process]::Start($start)
+  try {
+    $listing = $gitProcess.StandardOutput.ReadToEnd()
+    $gitProcess.WaitForExit()
+    if ($gitProcess.ExitCode -ne 0) { throw "git ls-files failed for $Root" }
+  } finally { $gitProcess.Dispose() }
+  $Files = @($listing -split "`0" | Where-Object { $_ })
+}
 else {
-  $Files = @(Get-ChildItem -Recurse -File -Force | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' } |
+  $Files = @(Get-ChildItem -LiteralPath $Root -Recurse -File -Force | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' } |
     ForEach-Object { $_.FullName.Substring($Root.Length + 1) -replace '\\', '/' })
 }
 $Files = @($Files | Where-Object { $_ })
@@ -34,7 +59,7 @@ $SkipRe = '^(docs/|scripts/(audit-repo\.sh|Audit-Repo\.ps1|audit-checks\.tsv|new
 $CodeFiles = @($Files | Where-Object { $_ -cnotmatch $SkipRe })
 $ManifestRe = '^(package\.json|pyproject\.toml|setup\.py|Cargo\.toml|go\.mod|Gemfile|[^/]*\.gemspec|pom\.xml|build\.gradle(\.kts)?|CMakeLists\.txt|meson\.build|vcpkg\.json|conanfile\.(txt|py)|[^/]*\.(csproj|fsproj|sln)|Package\.swift|composer\.json|mix\.exs)$'
 $TsvLines = Get-Content -LiteralPath $Tsv -Encoding UTF8
-$Yaml = if (Test-Path -LiteralPath "repo.yaml") { Get-Content -LiteralPath "repo.yaml" -Encoding UTF8 } else { @() }
+$Yaml = if (Test-RepoPath -LiteralPath "repo.yaml") { Get-Content -LiteralPath (Get-RepoPath "repo.yaml") -Encoding UTF8 } else { @() }
 
 function Get-YamlFlag([string]$n) {
   foreach ($l in $Yaml) { if ($l -cmatch "^  ${n}: *(true|false|auto)") { return $Matches[1] } }; return ""
@@ -45,22 +70,24 @@ function Get-YamlStatus([string]$id) {
 function Get-Matches([string]$alts) {
   $out = @()
   foreach ($p in $alts.Split('|')) {
-    if ($p -match '[\*\?]') { $out += @(Get-ChildItem -Path $p -Force -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }) }
-    elseif (Test-Path -LiteralPath $p) { $out += (Resolve-Path -LiteralPath $p).Path }
+    if ($p -match '[\*\?]') { $out += @(Get-ChildItem -Path ([System.IO.Path]::Combine([System.Management.Automation.WildcardPattern]::Escape($Root), $p)) -Force -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }) }
+    elseif (Test-RepoPath -LiteralPath $p) { $out += (Resolve-Path -LiteralPath (Get-RepoPath $p)).Path }
   }
   return ,$out
 }
 function Test-Any([string]$alts) { return ((Get-Matches $alts).Count -gt 0) }
 function Test-TextFile([string]$f) {
-  try { $fs = [System.IO.File]::OpenRead($f) } catch { return $false }
+  # PowerShell and .NET may have different working directories after Set-Location.
+  $absolute = Get-RepoPath $f
+  try { $fs = [System.IO.File]::OpenRead($absolute) } catch { return $false }
   try { $buf = New-Object byte[] 8000; $n = $fs.Read($buf, 0, 8000); for ($i = 0; $i -lt $n; $i++) { if ($buf[$i] -eq 0) { return $false } }; return $true } finally { $fs.Dispose() }
 }
 function Test-Grep([string]$file, [string]$re) {
-  if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { return $false }
-  return [bool](Select-String -LiteralPath $file -Pattern $re -Quiet -ErrorAction SilentlyContinue)
+  if (-not (Test-RepoPath -LiteralPath $file -PathType Leaf)) { return $false }
+  return [bool](Select-String -LiteralPath (Get-RepoPath $file) -Pattern $re -Quiet -ErrorAction SilentlyContinue)
 }
 function Test-CodeGrep([string]$re) {
-  foreach ($f in $CodeFiles) { if ((Test-Path -LiteralPath $f -PathType Leaf) -and (Test-TextFile $f) -and (Test-Grep $f $re)) { return $true } }
+  foreach ($f in $CodeFiles) { if ((Test-RepoPath -LiteralPath $f -PathType Leaf) -and (Test-TextFile $f) -and (Test-Grep $f $re)) { return $true } }
   return $false
 }
 function Test-DetectFlag([string]$n) {
@@ -81,17 +108,17 @@ function Test-FlagOn([string]$n) {
   if ($v -eq "true") { return $true }; if ($v -eq "false") { return $false }
   return (Test-DetectFlag $n)
 }
-function Get-Size([string]$f) { return (Get-Item -LiteralPath $f -Force).Length }
+function Get-Size([string]$f) { return (Get-Item -LiteralPath (Get-RepoPath $f) -Force).Length }
 
 function Invoke-Builtin([string]$name) {
   $R = "fail"; $D = ""
   switch ($name) {
     "version_consistent" {
-      if (-not (Test-Path -LiteralPath "VERSION")) { $D = "no VERSION file"; break }
-      $v = ((Get-Content -LiteralPath "VERSION" -Raw) -replace '\s', '')
+      if (-not (Test-RepoPath -LiteralPath "VERSION")) { $D = "no VERSION file"; break }
+      $v = ((Get-Content -LiteralPath (Get-RepoPath "VERSION") -Raw) -replace '\s', '')
       $ve = [regex]::Escape($v)
-      if (-not (Test-Grep "CHANGELOG.md" "^## \[?v?$ve\]?")) { $D = "CHANGELOG.md has no section for $v"; break }
-      if ((Test-Path -LiteralPath "CITATION.cff") -and -not (Test-Grep "CITATION.cff" "^version: *`"?$ve`"?")) { $D = "CITATION.cff version differs from $v"; break }
+      if (-not $v -or -not (Test-Grep "CHANGELOG.md" "^## \[?v?$ve\]?(\s|$)")) { $D = "CHANGELOG.md has no section for $v"; break }
+      if ((Test-RepoPath -LiteralPath "CITATION.cff") -and -not (Test-Grep "CITATION.cff" "^version: *['`"]?$ve['`"]?\s*(#.*)?$")) { $D = "CITATION.cff version differs from $v"; break }
       $R = "pass"; $D = "VERSION $v matches CHANGELOG and CITATION"
     }
     "tests_exist" {
@@ -119,34 +146,39 @@ function Invoke-Builtin([string]$name) {
       $R = "pass"; $D = "on main; author identities look real"
     }
     "hygiene" {
-      $big = $Files | Where-Object { (Test-Path -LiteralPath $_ -PathType Leaf) -and (Get-Size $_) -gt 5242880 } | Select-Object -First 1
+      $big = $Files | Where-Object { (Test-RepoPath -LiteralPath $_ -PathType Leaf) -and (Get-Size $_) -gt 5242880 } | Select-Object -First 1
       if ($big) { $D = "file over 5 MB: $big"; break }
       if ($Files | Where-Object { $_ -match '(^|/)(node_modules|target|__pycache__|\.venv|venv|\.next|coverage)/|(^|/)\.env$' }) { $D = "build output, dependencies or .env tracked"; break }
-      $secretRe = 'AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9_-]{32,}|xox[baprs]-[A-Za-z0-9-]{10,}'
+      $secretRe = '(^|[^A-Za-z0-9_])AKIA[0-9A-Z]{16}($|[^A-Za-z0-9_])|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9_-]{32,}|xox[baprs]-[A-Za-z0-9-]{10,}'
       $hit = $false
       foreach ($f in ($Files | Where-Object { $_ -cnotmatch '^scripts/(audit-repo\.sh|Audit-Repo\.ps1)$' })) {
-        if ((Test-Path -LiteralPath $f -PathType Leaf) -and (Test-TextFile $f) -and (Select-String -LiteralPath $f -Pattern $secretRe -CaseSensitive -Quiet)) { $hit = $true; break }
+        if ((Test-RepoPath -LiteralPath $f -PathType Leaf) -and (Test-TextFile $f) -and (Select-String -LiteralPath (Get-RepoPath $f) -Pattern $secretRe -CaseSensitive -Quiet)) { $hit = $true; break }
       }
       if ($hit) { $D = "possible secret found (run gitleaks for detail)"; break }
       $R = "pass"; $D = "no big files, build output, .env or obvious secrets"
     }
     "manifest" { if ($Files | Where-Object { $_ -cmatch $ManifestRe }) { $R = "pass"; $D = "package manifest found" } else { $D = "no package manifest" } }
     "agents" {
-      if (-not (Test-Path -LiteralPath "AGENTS.md")) { $D = "no AGENTS.md"; break }
+      if (-not (Test-RepoPath -LiteralPath "AGENTS.md")) { $D = "no AGENTS.md"; break }
       if ((Get-Size "AGENTS.md") -ge 32768) { $D = "AGENTS.md is 32 KiB or more (Codex default cap)"; break }
-      if ((Test-Path -LiteralPath "CLAUDE.md") -and -not (Select-String -LiteralPath "CLAUDE.md" -SimpleMatch '@AGENTS.md' -Quiet)) { $D = "CLAUDE.md does not import @AGENTS.md"; break }
-      if ((Test-Path -LiteralPath "GEMINI.md") -and -not (Select-String -LiteralPath "GEMINI.md" -SimpleMatch 'AGENTS.md' -Quiet)) { $D = "GEMINI.md does not point to AGENTS.md"; break }
-      if (Test-Path -LiteralPath ".github/copilot-instructions.md") { $D = ".github/copilot-instructions.md present (not wanted)"; break }
-      if (-not (Test-Path -LiteralPath "llms.txt")) { $D = "no llms.txt"; break }
+      if ((Test-RepoPath -LiteralPath "CLAUDE.md") -and -not (Select-String -LiteralPath (Get-RepoPath "CLAUDE.md") -SimpleMatch '@AGENTS.md' -Quiet)) { $D = "CLAUDE.md does not import @AGENTS.md"; break }
+      if ((Test-RepoPath -LiteralPath "GEMINI.md") -and -not (Select-String -LiteralPath (Get-RepoPath "GEMINI.md") -SimpleMatch 'AGENTS.md' -Quiet)) { $D = "GEMINI.md does not point to AGENTS.md"; break }
+      if (Test-RepoPath -LiteralPath ".github/copilot-instructions.md") { $D = ".github/copilot-instructions.md present (not wanted)"; break }
+      if (-not (Test-RepoPath -LiteralPath "llms.txt")) { $D = "no llms.txt"; break }
       $R = "pass"; $D = "AGENTS.md canonical; pointers consistent; llms.txt present"
     }
     "lockfile" {
-      if (-not ($Files | Where-Object { $_ -cmatch $ManifestRe })) { $R = "na"; $D = "no package manifest, nothing to lock"; break }
+      if (-not ($Files | Where-Object { $_ -cmatch $ManifestRe })) {
+        if (-not (Test-RepoPath -LiteralPath "requirements.txt" -PathType Leaf)) { $R = "na"; $D = "no package manifest, nothing to lock"; break }
+        if (-not (Test-Grep "requirements.lock" "^[A-Za-z0-9][A-Za-z0-9._-]*==[^ ]+")) { $D = "requirements.txt without exact pins in requirements.lock"; break }
+        if (-not (Test-Grep ".python-version" "^\d+\.\d+(\.\d+)?\s*$")) { $R = "partial"; $D = "requirements.lock present, missing .python-version pin"; break }
+        $R = "pass"; $D = "found exact dependency pins in requirements.lock and a .python-version pin"; break
+      }
       if ($Files | Where-Object { $_ -cmatch '(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|uv\.lock|poetry\.lock|Pipfile\.lock|pdm\.lock|requirements[^/]*\.txt|Cargo\.lock|go\.sum|Gemfile\.lock|gradle\.lockfile|packages\.lock\.json|conan\.lock|vcpkg-configuration\.json|composer\.lock|mix\.lock|Package\.resolved)$' }) { $R = "pass"; $D = "lockfile found" }
       else { $D = "manifest without a lockfile" }
     }
     "limitations" {
-      if ((Test-Path -LiteralPath "LIMITATIONS.md") -or (Test-Grep "README.md" '^#+ *limitations')) { $R = "pass"; $D = "limitations documented" } else { $D = "no LIMITATIONS.md or README Limitations section" }
+      if ((Test-RepoPath -LiteralPath "LIMITATIONS.md") -or (Test-Grep "README.md" '^#+ *limitations')) { $R = "pass"; $D = "limitations documented" } else { $D = "no LIMITATIONS.md or README Limitations section" }
     }
     default { $R = "na"; $D = "unknown builtin $name" }
   }
@@ -172,7 +204,7 @@ foreach ($line in $TsvLines) {
       }
       "dir" {
         $res = "fail"; $det = "missing directory: $arg"
-        foreach ($p in $arg.Split('|')) { if ((Test-Path -LiteralPath $p -PathType Container) -and @(Get-ChildItem -LiteralPath $p -Force).Count -gt 0) { $res = "pass"; $det = "found: $p/"; break } }
+        foreach ($p in $arg.Split('|')) { if ((Test-RepoPath -LiteralPath $p -PathType Container) -and @(Get-ChildItem -LiteralPath (Get-RepoPath $p) -Force).Count -gt 0) { $res = "pass"; $det = "found: $p/"; break } }
       }
       "grep" {
         $j = $arg.IndexOf(':'); $g = $arg.Substring(0, $j); $re = $arg.Substring($j + 1)
@@ -194,7 +226,7 @@ foreach ($line in $TsvLines) {
       }
     }
     if ($res -eq "pass" -and $matched.Count -gt 0) {
-      foreach ($m in $matched) { if ((Test-Path -LiteralPath $m -PathType Leaf) -and (Select-String -LiteralPath $m -SimpleMatch 'TODO(fill)' -Quiet)) { $res = "partial"; $det = "$det (still has TODO(fill) markers)"; break } }
+      foreach ($m in $matched) { if ((Test-RepoPath -LiteralPath $m -PathType Leaf) -and (Select-String -LiteralPath (Get-RepoPath $m) -SimpleMatch 'TODO(fill)' -Quiet)) { $res = "partial"; $det = "$det (still has TODO(fill) markers)"; break } }
     }
     if ($src -eq "auto" -and $res -eq "fail" -and $declared -eq "done") { $det = "$det; declared done but not detected" }
   }
@@ -209,7 +241,7 @@ $CHK = $P + $PA + $F; $CCHK = $CP + $CPA + $CF
 $STRUCT = Get-Pct ($P + $PA) $CHK; $COMPLETE = Get-Pct $P $CHK; $CORE = Get-Pct $CP $CCHK
 $StdVersion = ($TsvLines[0] -replace '.*Standard v([0-9.]+).*', '$1')
 $phSkip = '^(scripts/(audit-repo\.sh|Audit-Repo\.ps1|new-repo\.sh|New-Repo\.ps1)|\.github/workflows/.*)$'
-$PH = @($Files | Where-Object { $_ -cnotmatch $phSkip -and (Test-Path -LiteralPath $_ -PathType Leaf) -and (Test-TextFile $_) -and (Select-String -LiteralPath $_ -Pattern '\{\{(PROJECT_NAME|DESCRIPTION|OWNER|YEAR|DATE)\}\}' -CaseSensitive -Quiet) }).Count
+$PH = @($Files | Where-Object { $_ -cnotmatch $phSkip -and (Test-RepoPath -LiteralPath $_ -PathType Leaf) -and (Test-TextFile $_) -and (Select-String -LiteralPath (Get-RepoPath $_) -Pattern '\{\{(PROJECT_NAME|DESCRIPTION|OWNER|YEAR|DATE)\}\}' -CaseSensitive -Quiet) }).Count
 $RepoName = Split-Path -Leaf $Root
 $inv = [System.Globalization.CultureInfo]::InvariantCulture
 function Fmt([double]$x) { return $x.ToString("0.0", $inv) }

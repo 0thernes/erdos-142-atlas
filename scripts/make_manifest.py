@@ -44,7 +44,7 @@ def main() -> None:
     body = "".join(f"{hashes[entries[name]]}  {name}\n" for name in sorted(entries))
     (ROOT / "MANIFEST.sha256").write_bytes(body.encode("utf-8"))
     header = (
-        f"# RELEASE_MANIFEST.sha256 — Erdős #142 atlas v{git('show', 'HEAD:VERSION').decode().strip()}\n"
+        f"# RELEASE_MANIFEST.sha256 — Erdős #142 atlas v{git('cat-file', 'blob', entries['VERSION']).decode().strip()}\n"
         "# Hashes use committed Git blob bytes. Verify an LF checkout with sha256sum -c RELEASE_MANIFEST.sha256\n"
     )
     (ROOT / "RELEASE_MANIFEST.sha256").write_bytes((header + body).encode("utf-8"))
