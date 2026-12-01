@@ -113,7 +113,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.7.0, build commit
-\texttt{19b251ba955560c2474137db12ee5db503b33e38}) so that a reader can
+\texttt{7a4e679f92967f49dcd42805c26594322354b922}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -382,9 +382,9 @@ certificates, both sets of second-round Sherali--Adams certificates
 \texttt{-\allowbreak{}-\allowbreak{}require-\allowbreak{}below-\allowbreak{}half})
 & CI \texttt{lab}, one step each; Table 3 \\
 5. Lean & Kernel replay, axiom checks and a falsified test case. The
-source audit counts 814 theorem and lemma declarations across 80
-proved-tier files, with 0 explicit \texttt{sorry} sites. The 7
-designated open or draft files contain 18 such sites. Since v0.5.0, 70
+source audit counts 828 theorem and lemma declarations across 81
+proved-tier files, with 0 explicit \texttt{sorry} sites. The 6
+designated open or draft files contain 17 such sites. Since v0.5.0, 70
 further finite facts are checked by \texttt{decide +kernel} in core Lean
 with a tamper test
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}core}).
@@ -491,6 +491,18 @@ them}\label{certificates-and-how-to-check-them}
   printed and a tamper test that must fail.
 \end{itemize}
 
+\textbf{December 1 replay (computer-assisted).} The verifier regenerated
+all 312 finite-interval formulas and proofs and checked them with
+\texttt{cake\_\allowbreak{}lpr}. The DIMACS inputs, DRUP traces and LRAT
+proofs matched the archived digests. In a separate four-term calculation
+at cutoff 22, all 26 cyclic cases, one for each period from 23 to 48,
+also reproduced their archived LRAT digests and passed the checker. Each
+cyclic result excludes the weight threshold stated for its own period.
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a4e679f92967f49dcd42805c26594322354b922/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md}{Finite
+interval receipts} ·
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a4e679f92967f49dcd42805c26594322354b922/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md}{Cyclic
+receipts}
+
 \subsection{Commands}\label{commands}
 
 Table 3: Verifier commands, run from the repository root. CI runs the
@@ -540,9 +552,9 @@ pass \\
 \texttt{cake\_\allowbreak{}lpr} prints \texttt{s VERIFIED UNSAT} 312
 times \\
 \(\beta_4(22)=16/39\) (Table 2) &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/19b251ba955560c2474137db12ee5db503b33e38/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a4e679f92967f49dcd42805c26594322354b922/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/19b251ba955560c2474137db12ee5db503b33e38/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a4e679f92967f49dcd42805c26594322354b922/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} & Lean checks admissibility of all
 prefixes of the period-78 word and their lower counts. An independent
 C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints
@@ -590,9 +602,9 @@ largest score \(27s-11n\) for admissible words of length \(n\) and
 weight \(s\) was 166. At cutoffs 24--26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon's period-27 witness of
 weight 11 give the four exact densities.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/19b251ba955560c2474137db12ee5db503b33e38/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a4e679f92967f49dcd42805c26594322354b922/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/19b251ba955560c2474137db12ee5db503b33e38/lean/Cutoff23Plateau.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a4e679f92967f49dcd42805c26594322354b922/lean/Cutoff23Plateau.lean}{Lean
 statements}
 
 The earlier \(23/55\) upper certificate has its own replay record. Grok
@@ -602,9 +614,9 @@ edges and maximum surplus 318. The latter checks the complete instance
 outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper \(16/39\) upper
 certificate uses a separate checkpoint file and verifier.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/19b251ba955560c2474137db12ee5db503b33e38/lab/cutoff22-23-55/README.md}{Earlier
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a4e679f92967f49dcd42805c26594322354b922/lab/cutoff22-23-55/README.md}{Earlier
 dump, hashes and replay} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/19b251ba955560c2474137db12ee5db503b33e38/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a4e679f92967f49dcd42805c26594322354b922/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 \subsection{Lean coverage}\label{lean-coverage}
@@ -1020,9 +1032,9 @@ witness above the stated value, or a history set exceeding \(M_D\) &
 4 & exact \(\beta_4(D)\) through \(D=26\) & C & a forbidden progression
 in a maximizing word, an invalid checkpoint, or an admissible word
 exceeding the certified score cap 236 at cutoff 22 or 166 at cutoff 23 &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/19b251ba955560c2474137db12ee5db503b33e38/lab/cutoff22-future/README.md}{Cutoff-22
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a4e679f92967f49dcd42805c26594322354b922/lab/cutoff22-future/README.md}{Cutoff-22
 upper certificate} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/19b251ba955560c2474137db12ee5db503b33e38/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a4e679f92967f49dcd42805c26594322354b922/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} \\
 5 & sandwich & P & any \(D\), \(n\), \(m\) violating either inequality &
 it holds at all 51 tabulated cutoffs; a counterexample would be a
@@ -1121,7 +1133,7 @@ formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and
 four further controls. The CakeML checker accepted all 20 LRAT proofs.
 The separate archive check compares the identities and recorded verdicts
 of 312 receipts.
-\href{https://github.com/0thernes/erdos-142-atlas/tree/19b251ba955560c2474137db12ee5db503b33e38/grok-dossier/lab/verified_sat}{Replay
+\href{https://github.com/0thernes/erdos-142-atlas/tree/7a4e679f92967f49dcd42805c26594322354b922/grok-dossier/lab/verified_sat}{Replay
 driver and receipts}
 
 The historical errata script counted occurrences of the correct decimal
@@ -1130,7 +1142,7 @@ as its status (ASTERR27). The corrected script preserves the value
 \(5{,}559{,}060{,}566{,}555{,}523\) and addresses the named fields.
 Applying the script twice to a copy provides a check that the second
 application makes no further edits.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/19b251ba955560c2474137db12ee5db503b33e38/scripts/apply_errata_2026-12-01.py}{Errata
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a4e679f92967f49dcd42805c26594322354b922/scripts/apply_errata_2026-12-01.py}{Errata
 replay}
 
 Table 6 counts digest entries at the research-input revision on the
@@ -1162,10 +1174,10 @@ written by
 \bottomrule\noalign{}
 \endlastfoot
 \texttt{MANIFEST.\allowbreak{}sha256} & tracked Git blobs except the two
-outer manifests & 1,795 &
+outer manifests & 1,806 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256} & the
-release tree & 1,795 &
+release tree & 1,806 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256} & generated
 tables and data & 29 &
@@ -1344,7 +1356,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{19b251ba955560c2474137db12ee5db503b33e38}. The source commit
+\texttt{7a4e679f92967f49dcd42805c26594322354b922}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1380,10 +1392,10 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{f66e79e2d9b2955172b8f373c7928159655cc9efcc4d1a5928b2688ce9203125}
+  \texttt{14aa76eaa89f76d70df96b7a533131d029db974bab1505ede6c618a457e22d63}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{738c06f9be3b83cd8a61ca8095c18064648300e9a2c6f8807dc4b6b93218162b}
+  \texttt{0dd1b09c58d4dc3aa2afbd582ba6ea7a7e609278afcb3cd648169e74ab068632}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{5d81f7952bbd25b94be052d758bb5ec13e3ac160261a6b89ccfd671ca7158a8f}
@@ -1410,7 +1422,7 @@ identifies the input artifacts for this rendering.
   \texttt{1b53e1427adad96a05bfa172b7028172bc4ba93ec8c3e7ca2c21cf61f0aa9397}
 \item
   \texttt{scripts/\allowbreak{}lean\_\allowbreak{}sorry\_\allowbreak{}fence\_\allowbreak{}audit.\allowbreak{}py}\\
-  \texttt{ce99271ee2707920e91cd502bda99eabd77f1857d9fc4403feb2433ec5b41b56}
+  \texttt{b4b8153a41acff39ed4de22c3bf59c24b574d8c163beb8f58c4510f4caf9f87b}
 \item
   \texttt{scripts/\allowbreak{}novelty\_\allowbreak{}gate.\allowbreak{}py}\\
   \texttt{573830d928c69fa8114aed1c08ca5e48c2acd805ae1dd023904a7b2cd316e21c}
@@ -1437,7 +1449,7 @@ identifies the input artifacts for this rendering.
   \texttt{45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844}
 \item
   \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}\\
-  \texttt{3a5e4ca82e99caffb46c532f080dd962aab062d234f6398e88526fbf805e277c}
+  \texttt{4665f9b448ec6e6076f17ed2cd882285d5026f37fbe23532d08c39ecfdcb7e2e}
 \end{itemize}
 
 \textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},

@@ -12,7 +12,7 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "lean/" [label="lean/\n28 files"]; "Canonical atlas" -> "lean/";
 "docs/" [label="docs/\n50 files"]; "Canonical atlas" -> "docs/";
 "Seat dossiers" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Seat dossiers";
-"grok-dossier/" [label="grok-dossier/\n262 files"]; "Seat dossiers" -> "grok-dossier/";
+"grok-dossier/" [label="grok-dossier/\n268 files"]; "Seat dossiers" -> "grok-dossier/";
 "neon4-dossier/" [label="neon4-dossier/\n110 files"]; "Seat dossiers" -> "neon4-dossier/";
 "mcode-lab/" [label="mcode-lab/\n48 files"]; "Seat dossiers" -> "mcode-lab/";
 "opus-dossier/" [label="opus-dossier/\n35 files"]; "Seat dossiers" -> "opus-dossier/";
@@ -20,7 +20,7 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "seats/" [label="seats/\n46 files"]; "Seat dossiers" -> "seats/";
 "Prior work kept in place" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Prior work kept in place";
 "erdos142-codex-computation/" [label="erdos142-codex-computation/\n6 files"]; "Prior work kept in place" -> "erdos142-codex-computation/";
-"erdos142-opus-computation/" [label="erdos142-opus-computation/\n278 files"]; "Prior work kept in place" -> "erdos142-opus-computation/";
+"erdos142-opus-computation/" [label="erdos142-opus-computation/\n282 files"]; "Prior work kept in place" -> "erdos142-opus-computation/";
 "research_notes/" [label="research_notes/"]; "Prior work kept in place" -> "research_notes/";
 "reports/" [label="reports/"]; "Prior work kept in place" -> "reports/";
 "REPORT FROM ABLITERATED GLM 5.3.txt" [label="REPORT FROM ABLITERATED GLM 5.3.txt"]; "Prior work kept in place" -> "REPORT FROM ABLITERATED GLM 5.3.txt";
@@ -30,7 +30,7 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "papers/local-density/" [label="papers/local-density/"]; "Papers" -> "papers/local-density/";
 "seats/astra-audit-white-paper/" [label="seats/astra-audit-white-paper/"]; "Papers" -> "seats/astra-audit-white-paper/";
 "Standards and checks" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Standards and checks";
-"repo-checklist/" [label="repo-checklist/\n9 files"]; "Standards and checks" -> "repo-checklist/";
+"repo-checklist/" [label="repo-checklist/\n10 files"]; "Standards and checks" -> "repo-checklist/";
 "repo.yaml" [label="repo.yaml"]; "Standards and checks" -> "repo.yaml";
 ".github/workflows/" [label=".github/workflows/"]; "Standards and checks" -> ".github/workflows/";
 "evals/" [label="evals/\n1 files"]; "Standards and checks" -> "evals/";
