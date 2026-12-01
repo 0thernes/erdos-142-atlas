@@ -21,7 +21,7 @@ Table 3: Verifier commands, run from the repository root. CI runs the Sherali–
 | cutoffs 39–51 | `lab/astra_prefix_crosscheck/check.cpp`, `layers39.cpp` (README there) | `cutoff39.tsv`, `receipt.tsv` |
 | finite $r_k$ proofs | `just verify` (Codex `finite_range.py verify`, `constraint_cores.py verify`) | pass |
 | 312 SAT proofs | Astra's replay (`docs/research/SCIENTIFIC_REVIEW.md`); `python grok-dossier/lab/verified_sat/lrat_replay.py` | 312 hashes match; `drat-trim` accepts; `cake_lpr` prints `s VERIFIED UNSAT` 312 times |
-| $\beta_4(22)\le13/31$ (Table 2) | `grok-dossier/lab/prefix_cert/` (`grok_prefix`, `verify_dump`, Neon's `check_upper_flat`; README there) | `UPPER`, `VERIFIED`, `PROVED` with 74,260,271 histories |
+| $\beta_4(22)\le18/43$ (Table 2) | `grok-dossier/lab/prefix_cert/` (`grok_prefix`, `verify_dump`, Neon's `check_upper_flat`; README there) | `UPPER`, `VERIFIED`, `PROVED` with 83,025,710 histories (and 74,260,271 for the earlier $13/31$) |
 | Lean, kernel-checked finite facts | `bash grok-dossier/lean-core/run.sh` (required CI job `grok-lean-core.yml`) | 70 theorems; `TamperMustFail.lean` rejected |
 | Lean coverage table | `python grok-dossier/lean-coverage/lean_coverage.py` | `LEANCOV_OK`; no dangling Lean reference |
 | Lean, zero-Mathlib library | CI job `lean 4.35.0 kernel audit` (`neon4-dossier/lean`) | builds; axioms within the standard three; tamper test rejected |

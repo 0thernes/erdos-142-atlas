@@ -14,7 +14,7 @@ The fifteen questions of [P1, §11] are restated here with an assessment of what
 | B | Q2 | is $\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P$ for $D\ge13$? | would reduce the ladder to cyclic caps | test at $D=52$ (Q3); look for a proof via periodic optima |
 | B | Q9 | infinitely many failures of top-coefficient log-concavity? | structural fact about AP-free families | extend Table 6 beyond $N=92$ with two counters |
 | B | Q15 | a non-vacuous formal statement of #142 accepted upstream | makes the problem formally well posed | revise the patch in `neon4-dossier/upstream-proposal/` |
-| C | Q3, Q4 | $\beta_3(52)\in[14/65,11/48]$; $\beta_4(22)\in[11/27,13/31]$ (upper bound improved from $7/16$ in v0.5.0); $\beta_5(D)$ for $D\ge7$ | finite values | longer strict-prefix runs (cost, not obstruction): $12/29$ and $5/12$ at $D=22$ did not close within $1.05\times10^8$ histories |
+| C | Q3, Q4 | $\beta_3(52)\in[14/65,11/48]$; $\beta_4(22)\in[11/27,18/43]$ (upper bound improved from $7/16$ in v0.5.0); $\beta_5(D)$ for $D\ge7$ | finite values | longer strict-prefix runs (cost, not obstruction): $23/55$ at $D=22$ closed in one program only, $12/29$ and $5/12$ did not close within $1.05\times10^8$ histories |
 | C | Q8 | $L_2(n)$ for $n\ge18$; rational $L_2(17)=8$ | finite values | memory-bounded SDP on a larger machine |
 | C | Q10 | $\lim s_3(N)/\sqrt N$; order of $s_4(N)$ | saturation constant | extend the exact table past $n=65$ |
 | C | Q12 | $r_3(212)\in\{43,44\}$ | one exact value | Ergezer's hard pocket [@ergezer2026] |
