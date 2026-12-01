@@ -236,7 +236,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | B04 | conflict | reported | open | OpenAI paper's all-k claim vs Lean weaker bound. | OpenAI docs 159; audit | statement fidelity |
 | B05 | gap | verified | open | k=4 gap; k>=5 gap; no uniform-in-k bound. | bound zoo | shapes |
 | B06 | concern | reported | open | 198-page AI paper unreviewed; seven seats no fatal gap but ~40 notes. | erdosproblemaday/day/3 | referee |
-| B07 | blindspot | reported | open | Lower-bound constant 2.667 not optimal; no systematic optimization. | Kalai 2024 | search |
+| B07 | blindspot | reported | open | Lower-bound constant 2.667 not optimal; no systematic optimization. Update 2026-12-01 (Lane E, LE02): systematic optimization now exists: 555tery (B050, 2.219010) and the Elsholtz-Roth tower of reducible sets (ERB01-ERB04, reported) lower… | Kalai 2024 | search |
 | B08 | gap | conjecture | open | Staircase not stated as conjecture. | Hunter comment | state O-C1 |
 | B09 | dilemma | reported | open | Behrend-optimal vs log-power vs intermediate; field split. | 2009 poll; Kalai 2024 | belief market |
 | B10 | issue | verified | open | Exact values stop at 211/142/115/147; hard pocket 212. | OEIS | extend |
@@ -313,7 +313,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | M15 | blindspot | derived | open | No higher-order obstruction search. | U^{s+1} | search |
 | M16 | gap | conjecture | open | Quadratic vs cubic level sets untested. | Behrend | search |
 | M17 | gap | derived | open | No construction search beyond EHPS. | EHPS | optimize |
-| M18 | gap | derived | open | No constant optimization. | 2.667 | search |
+| M18 | gap | derived | open | No constant optimization. Update 2026-12-01 (Lane E, LE02): partly answered by B050 and ERB01-ERB04; no optimality theorem. | 2.667 | search |
 | M19 | concern | reported | open | AI proof search unverified. | OpenAI | audit |
 | M20 | issue | derived | open | Proof assistants not used for KM. | Lean | formalize |
 | M21 | gap | reported | open | No certified exact-value pipeline. | Ergezer | DRAT |
