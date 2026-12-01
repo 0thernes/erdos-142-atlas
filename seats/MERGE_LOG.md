@@ -178,3 +178,11 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - Errata whose residual sits in another lane's file are now `handed off` in `grok-dossier/errata_status.tsv`.
 - OI16: Grok ledger ids RV01–RV06 renamed GL01–GL06 in `seats/grok-results-ledger.tsv`, with the Grok references (GR181, `seats/grok-claims.md`, `docs/DATA_DICTIONARY.md`, paper source). Astra's RV rows are untouched.
 - OI18: box job policy in `grok-dossier/README.md`. OI21: `docs/privacy.md`.
+
+## 2026-12-01 Manila: Grok v0.4.0, part 3 — paper series, N = 26, release
+- New, mine: `papers/suite/` (the "Erdős #142 Atlas paper series", P1–P5, sources, generators, figures, Markdown and PDF; `python papers/suite/build.py`). P1 is edition 3.0 of the Grok paper; edition 2.1 is frozen as `grok-dossier/WHITE_PAPER_edition2.1.*` (the v0.3.7 bytes) and `grok-dossier/WHITE_PAPER.md` is now a pointer. `grok-dossier/white-paper-build/build.sh` refuses to run unless `REBUILD_EDITION21=1`.
+- GR203: Grok's direct N = 26 round-two SA certificate, verified by Eshkol and by Neon's verifier; limit bound 0.47450945. OI17 and OI29 fixed. Cite the new value where the N = 25 value is quoted (Astra's exports quote older values; see OI03).
+- GR202: id collisions (C01–C08 in FINDINGS and seats/CONFLICTS.tsv; Neon CLAIMS C-ids). **Handoff to the atlas owners and Neon:** prefix conflict ids (for example `CF01`) or claim ids (`NC13`) in a future renumbering; nothing renamed here.
+- AX09 (signed tags) added to `grok-dossier/alex_only.tsv`; AX01 now covers v0.4.0 and the series.
+- Shared files, minimal edits: `VERSION` 0.4.0, `CITATION.cff` (version, date-released), `CHANGELOG.md` (0.4.0), `README.md` (status line; paper-series line), `docs/index.md`, `docs/verification.md` (B02 row), `.github/workflows/ci.yml` (release `SHA256SUMS` includes `papers/suite`), `docs/GROK_COMPLIANCE_REPORT.md` (re-scored).
+- **Handoffs, unchanged from parts 1–2:** every handed-off row in `grok-dossier/OPEN_ISSUES_REGISTER.md` names its owning lane and the exact correction (sweep OI03–OI08, OI11, OI22, OI23, OI30–OI32; errata E07, E08, E10, E11, E19, E21, E22, E24, E26–E29, E32; conflicts CP08, CP23). Several of those lanes have uncommitted edits in the maintainer's Z: working tree; Grok did not touch, stash or commit them. Z: local `main` cannot fast-forward until those lanes commit.

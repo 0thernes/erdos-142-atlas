@@ -200,7 +200,7 @@ def main(check=False):
     e("")
     e("## Paper errata")
     e("")
-    e("- Grok white paper: section 8 of [grok-dossier/WHITE_PAPER.md](../grok-dossier/WHITE_PAPER.md) (L-1 … L-10 and the E-list above). Earlier editions are kept beside it.")
+    e("- Main white paper (P1 of the paper series): section 8 of [papers/suite/E142-P1-Main-White-Paper.md](../papers/suite/E142-P1-Main-White-Paper.md); the full errata and register in P5, [papers/suite/E142-P5-Open-Problems-Risk-Register.md](../papers/suite/E142-P5-Open-Problems-Risk-Register.md). Earlier editions of the Grok paper are kept in `grok-dossier/`.")
     e("- Astra academic edition: [white-paper/INDEX.md](../white-paper/INDEX.md) and [docs/research/EDITION_CHECKS.md](research/EDITION_CHECKS.md).")
     e("- Open residuals are tracked in [grok-dossier/OPEN_ISSUES_REGISTER.md](../grok-dossier/OPEN_ISSUES_REGISTER.md).")
     e("")

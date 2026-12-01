@@ -1,0 +1,160 @@
+# Computational records
+
+All values below are reproduced by commands in §9. "Single implementation" marks a value checked by only one program.
+
+## Bounded-difference densities
+
+Table 1: $\beta_3(D)$, exact unless an interval is shown. Sources: `grok-dossier/beta_ladder/ladder.json` ($D\le38$), `lab/astra_prefix_density/`, `lab/astra_prefix_crosscheck/cutoff39.md` ($39$–$51$), `neon4-dossier/CLAIMS.md` C37 and `lab/atlas_review_20261130/cutoff52-witness.json` ($52$).
+
+| $D$ | $\beta_3(D)$ | decimal | min. period | first source; replays |
+|---|---|---|---|---|
+| 1–2 | $2/3$ | 0.666667 | 3 | Raff–Zeilberger 2009; replayed (canonical lab, MCode, Neon, Grok) |
+| 3 | $1/2$ | 0.500000 | 4 | Raff–Zeilberger 2009; replayed (canonical lab, MCode, Neon, Grok) |
+| 4–8 | $4/9$ | 0.444444 | 9 | Raff–Zeilberger 2009; replayed (canonical lab, MCode, Neon, Grok) |
+| 9 | $2/5$ | 0.400000 | 10 | Raff–Zeilberger 2009; replayed (canonical lab, MCode, Neon, Grok) |
+| 10 | $4/11$ | 0.363636 | 11 | Raff–Zeilberger 2009; replayed (canonical lab, MCode, Neon, Grok) |
+| 11 | $1/3$ | 0.333333 | 12 | Raff–Zeilberger 2009; replayed (canonical lab, MCode, Neon, Grok) |
+| 12 | $56/177$ | 0.316384 | 177 | Raff–Zeilberger 2009; replayed (canonical lab, MCode, Neon, Grok) |
+| 13–17 | $6/19$ | 0.315789 | 19 | Raff–Zeilberger 2009; replayed (canonical lab, MCode, Neon, Grok) |
+| 18 | $6/19$ | 0.315789 | 19 | canonical lab + Neon (7,207,773 states); Grok replay |
+| 19–26 | $8/27$ | 0.296296 | 27 | Neon 4 (2 Rust solvers), Astra C++ replay; Grok replay |
+| 27 | $2/7$ | 0.285714 | 28 | Astra (strict prefix); Grok replay |
+| 28 | $8/29$ | 0.275862 | 29 | Astra (strict prefix); Grok replay |
+| 29–36 | $10/37$ | 0.270270 | 37 | Astra (strict prefix); Grok replay |
+| 37–38 | $10/39$ | 0.256410 | 39 | Astra (strict prefix); Grok replay |
+| 39–51 | $3/13$ | 0.230769 | 52 | Astra (closed 39–51); Neon $4/17$ interim |
+| 52 | $[14/65,\,11/48]$ | [0.215385, 0.229167] | 65 (lower) | Neon C37 (upper), Astra (lower witness) |
+
+The drop points ($D=3,4,9,10,11,12,13,19,27,28,29,37,39$) are the only informative data for decay fits (13 points). The certificate graph sizes grow from 3 histories at $D=1$ to 2,978,198 at $D=37$ (strict-prefix exploration) and 16,132,384 histories for Neon's $D=52$ upper bound.
+
+Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, C39; `grok-dossier/beta_ladder/k_ladder.json` (Grok replay of $k=4$, $4\le D\le21$; $k=5$, $D=5,6$; $k=6$, $D=4$).
+
+| $k$ | $D$ | $\beta_k(D)$ | note |
+|---|---|---|---|
+| 4 | 1, 2–3 | $3/4$, $2/3$ | Raff–Zeilberger; Neon replay |
+| 4 | 4 | $3/5$ | Raff–Zeilberger; Neon, Grok replay |
+| 4 | 5–6 | $4/7$ | Raff–Zeilberger; Neon, Grok replay |
+| 4 | 7–8 | $6/11$ | Raff–Zeilberger; Neon, Grok replay |
+| 4 | 9–10 | $6/11$ | Neon (new beyond RZ); Grok replay |
+| 4 | 11 | $27/56$ | Neon; period 56, contains a 4-AP of step 12 (Roth escape); Grok replay |
+| 4 | 12–13 | $33/70$ | Neon; period 140, step-14 4-AP (Roth escape); Grok replay (upper bound in C only) |
+| 4 | 14–16 | $8/17$ | Neon; Grok replay |
+| 4 | 17–21 | $5/11$ | Neon; Grok replay |
+| 4 | 22 | $[11/27,\,7/16]$ | Neon; Grok's $11/27$ upper run hit a 47-million-history cap |
+| 5 | 5 | $2/3$ | Raff–Zeilberger; Grok replay |
+| 5 | 6 | $11/17$ | MCode and Neon (period 34); Grok replay |
+| 6 | 1, 2–4 | $5/6$, $4/5$ | Raff–Zeilberger; Neon replay |
+
+## Exact values of $r_k$ and counts
+
+Table 3: exact values and counts, with the published range for comparison.
+
+| quantity | range in atlas | status | prior art |
+|---|---|---|---|
+| $r_k(N)$, finite | 312 DRAT proofs (Grok): $k=3$ to $N=77$, $k=4$ to 67, $k=5$ to 102, $k=6$ to 80 | C (drat-trim; hashes replayed by Astra) | values in A003002–A003005; the proofs are infrastructure |
+| $r_3(N)$ | Opus C solver to 152 | R (not replayed past OEIS) | A003002 to 211 |
+| $r_3(212)$ | $\{43,44\}$; HiGHS MILP 600 s inconclusive | X | Ergezer 2026 reports the same interval |
+| spot values | $r_3(100)=27$, $r_3(150)=35$, $r_3(211)=43$ | R (OEIS) | A003002 |
+| $I_3(N)$ | to 52 (Neon), $I_3(60)=14{,}052{,}658{,}778$ | C | A051013 to 80 |
+| maximum-set counts | to 108 (Opus) | C | A262347 to 140 |
+| $\operatorname{cap}_3(\mathbb Z_n)$ | $n\le60$ and 177 (MCode); 53, 59, 61 (Grok) | C | A304884, all match |
+| state identity | $\#$states of the $\beta_3(D)$ automaton $=I_3(2D)$, $D\le19$ | C (two implementations) | elementary bijection |
+
+## Relaxation hierarchy on $H_3(N)$
+
+Table 4. Per-site values (upper bounds on the limiting density of each relaxation).
+
+| relaxation | per-site limit | first $N$ below $1/2$ | evidence |
+|---|---|---|---|
+| basic LP ($x_a+x_b+x_c\le2$) | $2/3$ (constant point feasible) | never | elementary |
+| $\mathrm{SA}_1$ | exactly $4/7$ for $N\ge11$ | never | Thm 5.10 |
+| first PSD lift $G$ | exactly $1/2$ | never | Thm 5.11 |
+| $\mathrm{SA}_{R2}=U$ | $\le118697327/250000000\approx0.474789$ | 17 | Thm 5.13 |
+| Lasserre $L_2$ | $\le L_2(23)/23\approx0.403162$ | 17 | Prop. 5.14$^{a}$ |
+| $r_3(N)/N$ | $\to0$ | 17 ($8/17$) | Roth |
+
+$^{a}$ Lemma 5.12's restriction argument applies to $L_2$ (principal submatrices of a PSD matrix are PSD), so $L_2$ is subadditive and its limit is at most $L_2(23)/23$.
+
+Table 5. Second-round SA certificates (exact upper bounds; "per site" is $U(N)/N$ rounded upward to six places, so each printed decimal is itself an upper bound; all pass `verify_sa_round2_certs.py --require-below-half`; CI runs both sets).
+
+| $N$ | $U(N)\le$ | per site | producer |
+|---|---|---|---|
+| 16 | $8000009/10^6$ | 0.500001 | Neon |
+| 17 | $20715833/2500000$ | 0.487432 | Neon; Grok ($2071583/250000$) |
+| 18 | $43538257/5000000$ | 0.483759 | Neon |
+| 19 | $22829073/2500000$ | 0.480613 | Neon |
+| 20 | $95855759/10^7$ | 0.479279 | Grok (Astra: $1198211/125000$) |
+| 21 | $100402677/10^7$ | 0.478108 | Grok |
+| 22 | $13100797/1250000$ | 0.476393 | Grok |
+| 23 | $109452849/10^7$ | 0.475882 | Grok |
+| 24 | $57044927/5000000$ | 0.475375 | Grok |
+| 25 | $118697327/10^7$ | 0.474790 | Grok |
+
+## Saturation, log-concavity, groups and games
+
+Saturation (Neon C07, C18, C22; Grok GR174): $s_3(16)=4$, $s_3(36)=8$, $s_3(4^t)=2^t$ and $s_3(4^t+1)=2^t+1$ for $t\le3$; $s_4(5)=3$, $s_4(25)=9$ with jumps at $N=2,6,26$; $s_3$ is monotone on $n\le65$ and $s_4$ on $n\le44$.
+
+Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence polynomial, $r=r_3(N)$, and the ratio $\rho=T(N,r-1)^2/(T(N,r-2)T(N,r))$; failure of log-concavity means $\rho<1$. Rows $N\le70$ are in OEIS A334187 (Cariboni). Rows 70–86 were computed by two independent programs, the Grok C counter `apfree_count` (`grok-dossier/tsotchke-lab/results/c_lc_*.out`) and Neon's OpenMP counter (`neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv`), with exact agreement on all 17 rows; rows 58–69 were also computed by two Neon C++ counters and 58–60, 70–75 by Astra; the failing rows 58, 59, 63, 64, 65 were recomputed in Eshkol (`results/eshkol_top_coeffs.out`). Rows marked † (87–92) come from Neon's counter alone. Commas group digits in every cell.
+
+| $N$ | $r$ | $T(N,r-2)$ | $T(N,r-1)$ | $T(N,r)$ | $\rho$ | |
+|---|---|---|---|---|---|---|
+| 58 | 19 | 34,226 | 187 | 2 | 0.5109 | **fail** |
+| 59 | 19 | 85,112 | 500 | 4 | 0.7343 | **fail** |
+| 60 | 19 | 200,848 | 1,535 | 6 | 1.9552 |  |
+| 61 | 19 | 479,538 | 4,600 | 14 | 3.1518 |  |
+| 62 | 19 | 1,076,266 | 13,024 | 48 | 3.2834 |  |
+| 63 | 20 | 33,485 | 162 | 2 | 0.3919 | **fail** |
+| 64 | 20 | 86,719 | 408 | 4 | 0.4799 | **fail** |
+| 65 | 20 | 205,033 | 1,096 | 8 | 0.7323 | **fail** |
+| 66 | 20 | 474,641 | 3,192 | 16 | 1.3417 |  |
+| 67 | 20 | 1,160,483 | 9,938 | 28 | 3.0395 |  |
+| 68 | 20 | 2,723,107 | 31,144 | 108 | 3.2981 |  |
+| 69 | 20 | 5,841,940 | 77,972 | 319 | 3.2623 |  |
+| 70 | 20 | 12,518,830 | 206,104 | 1,046 | 3.2440 |  |
+| 71 | 21 | 499,592 | 3,122 | 4 | 4.8774 |  |
+| 72 | 21 | 1,208,154 | 9,496 | 26 | 2.8707 |  |
+| 73 | 21 | 2,943,046 | 27,077 | 82 | 3.0380 |  |
+| 74 | 22 | 79,166 | 278 | 1 | 0.9762 | **fail** |
+| 75 | 22 | 210,218 | 930 | 2 | 2.0572 |  |
+| 76 | 22 | 616,649 | 4,270 | 13 | 2.2744 |  |
+| 77 | 22 | 1,547,301 | 13,846 | 63 | 1.9667 |  |
+| 78 | 22 | 3,606,370 | 37,832 | 188 | 2.1110 |  |
+| 79 | 22 | 8,831,534 | 112,578 | 635 | 2.2599 |  |
+| 80 | 22 | 20,544,097 | 319,372 | 2,148 | 2.3114 |  |
+| 81 | 22 | 43,181,667 | 737,418 | 5,196 | 2.4236 |  |
+| 82 | 23 | 1,878,828 | 14,856 | 10 | 11.7467 |  |
+| 83 | 23 | 4,510,784 | 40,610 | 84 | 4.3525 |  |
+| 84 | 24 | 110,811 | 416 | 1 | 1.5617 |  |
+| 85 | 24 | 280,417 | 1,306 | 4 | 1.5206 |  |
+| 86 | 24 | 693,489 | 3,292 | 7 | 2.2325 |  |
+| 87 † | 24 | 1,644,695 | 8,656 | 18 | 2.5309 |  |
+| 88 † | 24 | 4,130,982 | 27,106 | 58 | 3.0665 |  |
+| 89 † | 24 | 9,659,800 | 79,140 | 300 | 2.1612 |  |
+| 90 † | 24 | 22,143,581 | 218,566 | 893 | 2.4158 |  |
+| 91 † | 24 | 53,401,799 | 634,842 | 2,879 | 2.6214 |  |
+| 92 † | 25 | 1,786,292 | 9,476 | 14 | 3.5906 |  |
+
+Across all indices, not just the top, the full polynomials for $N\le70$ (from A334187) are log-concave except at the top index for $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every failure lies just after an increase of $r_3$, but the increases at $N=71$, $82$, $84$ and $92$ are followed by passes, so "failure after a step" is not a rule. The plateau $r_3=24$ for $84\le N\le91$ passes throughout.
+
+Table 7. Maximum 4-AP-free subsets (four distinct right-progression terms) in groups of order 64 (Prop. 5.21; `grok-dossier/tsotchke-lab/results/py_group_4ap.out`, `lab/astra_heisenberg/`).
+
+| group | max | status |
+|---|---|---|
+| $H_4$ (Heisenberg mod 4) | 32 | C (MCode, Astra, Grok) |
+| $(\mathbb Z/4)^3$ | 36 | C, previously published value |
+| $(\mathbb Z/8)^2$ | 28 | C (Grok MILP; Astra integer exhaustion) |
+| $\mathbb Z_2^2\times\mathbb Z_{16}$ | 32 | C (Grok MILP, single) |
+| $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$ | 32 | C (Grok MILP, single) |
+| $\mathbb Z_{64}$ | $\ge24$ | time limit |
+
+Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01).
+
+| game | result | replay |
+|---|---|---|
+| Maker–Breaker 3-AP, Maker first | Maker wins iff $N\ge5$ | Grok, $N\le13$ |
+| Maker–Breaker 3-AP, Maker second | Maker wins iff $N\ge10$ | Grok, $N\le13$ |
+| Maker–Breaker 4-AP, Breaker first | threshold 17 | Grok, $12\le N\le18$ |
+| Maker–Breaker 5-AP, Maker first | Maker loses for $N\le23$ (Neon); $N=19$ both orders (Grok) | partial |
+| Avoider–Enforcer 3-AP | non-monotone at $5\to6$ and $6\to7$, stable from 8 | Grok, $N\le16$ both orders |
+
+Lean inventory: the Neon project's 40 audited declarations build with zero `sorry`, zero `native_decide` and zero custom axioms (29 of 40 without `Classical.choice`); the canonical `lean/` patched statement builds and depends on `sorryAx` through its two intended `sorry`s; Astra's odd-modulus straightening has seven checked declarations; the Mathlib drafts compile with 8 quarantined `sorry`s (CI fence audit, `scripts/lean_sorry_fence_audit.py`).

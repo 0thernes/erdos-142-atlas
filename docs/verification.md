@@ -1,11 +1,11 @@
 # Verification
 
-How this atlas checks itself, rung by rung, following Part B of Build Standard v1.2.0. Statuses are the declarations in [repo.yaml](../repo.yaml) at v0.3.7 (written by `scripts/audit_build_standard.py`); `bash scripts/audit-repo.sh` (or `pwsh scripts/Audit-Repo.ps1`) prints the current audit. A red CI run is a finding, not a barrier (CI is informational).
+How this atlas checks itself, rung by rung, following Part B of Build Standard v1.2.0. Statuses are the declarations in [repo.yaml](../repo.yaml) at v0.4.0 (written by `scripts/audit_build_standard.py`); `bash scripts/audit-repo.sh` (or `pwsh scripts/Audit-Repo.ps1`) prints the current audit. A red CI run is a finding, not a barrier (CI is informational).
 
 | Rung | What | Command or artifact | Status |
 |---|---|---|---|
 | B01 | Reproducible build from a clean clone | `just reproduce`; `python lab/analysis.py` | done |
-| B02 | Pinned toolchains and lockfiles | `requirements.txt` (==), `requirements.lock` (hashes), `.python-version`, `grok-dossier/lean-ci/lean-toolchain` + `lake-manifest.json`; CI runners still use `*-latest` labels; repo.yaml still declares n/a (OI02) | partial in fact, n/a as declared |
+| B02 | Pinned toolchains and lockfiles | `requirements.txt` (==), `requirements.lock` (hashes), `.python-version`, `grok-dossier/lean-ci/lean-toolchain` + `lake-manifest.json`, `papers/suite/requirements.txt`; CI runner images pinned (`ubuntu-24.04`, `windows-2025`, `macos-15`; OI19) | done as declared (OI02 fixed); the vendored audit still prints n/a because it looks for a package manifest such as `pyproject.toml` |
 | B03 | Determinism | `lab/tests/test_standard_verification.py` (regenerate, compare digests); CI "Register fixed point" (`python scripts/gen_tables.py && git diff --exit-code -- FINDINGS.tsv BOUND_ZOO.csv ZONES.csv PORTALS.csv`) | done |
 | B04–B05 | Claims ledger and falsifiable tests | [CLAIMS.md](../CLAIMS.md); `lab/tests/test_registry_schema.py` | done |
 | B06–B08 | Negative, regression, golden tests | `python -m unittest discover -s lab/tests -v` | done |

@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 540,
-    "merged_claims": 540,
+    "input_claims": 542,
+    "merged_claims": 542,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 525,
+      "in": 527,
       "out": 13,
       "unknown": 0,
       "conflict": 2
@@ -495,9 +495,9 @@
   "stratification": {
     "counts": {
       "object": 229,
-      "construction": 48,
+      "construction": 49,
       "asymptotic": 115,
-      "meta": 148
+      "meta": 149
     },
     "reflection_edges": []
   },
@@ -16026,6 +16026,78 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "30f55d3482f22f53b1bf877a9cee49be19a05806a48d61481bbddddf300dce45",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "GR202",
+      "seat": "Grok",
+      "zone": "Meta",
+      "cls": "blindspot",
+      "statement": "Id collision between registers: C01-C08 are FINDINGS rows (original register) and also conflict rows in seats/CONFLICTS.tsv, with different content (for example FINDINGS C13 is the OEIS licence row, CONFLICTS C01 is the OpenAI paper-versus-Lean strength conflict). Any tool or reader that resolves an id across both files can confuse them; the P4 cross-reference graph counts such mentions as FINDINGS rows. Neon's own claim ids in neon4-dossier/CLAIMS.md (C13 Maker-Breaker, C18 saturation) reuse the same C-prefix, so 'C18' in a Grok row (E21) means Neon C18, not FINDINGS C18 ('No RG iteration'). Same class as GR21 and OI16. Found in the v0.4.0 sweep.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "python: set(FINDINGS ids) & set(seats/CONFLICTS.tsv ids) = C01..C08"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"python: set(FINDINGS ids) & set(seats/CONFLICTS.tsv ids) = C01..C08\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "6826f1d290c5b188d8cb37f5cfd6bee8122b4567ea1cd1eee2107e71f9634100",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "GR203",
+      "seat": "Grok",
+      "zone": "N-flow",
+      "cls": "problem",
+      "statement": "Direct round-two Sherali-Adams certificate at N=26 (pure linear relaxation U of GR171/GR172; Grok LP formulation, HiGHS): 1023 dual terms over 223600 constraint rows, LP value 12.33722729, integer dual over denominator 10^7 giving U(26) <= 123372457/10^7 = 12.3372457 < 13. Verified exactly on 1 Dec 2026 (Manila) by the Eshkol verifier (rhs 123372272, slack 185, no degree>3 residue) and by Neon's reconstructing verifier with --require-below-half (VERIFIED, per_site <= 0.47450945). By subadditivity (Fekete) lim U(N)/N = inf U(N)/N <= 123372457/260000000 = 0.47450945, improving the N=25 bound 0.47478931 (GR172). Astra's separate N=26 certificate (lab/atlas_review_20261130/sa_N26.json, U(26) <= 12.353687) is consistent and weaker. A statement about a relaxation only; nothing new about r_3. Closes OI17 and OI29.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "grok-dossier/tsotchke-lab/eshkol/verify_sa2.esk",
+        "grok-dossier/tsotchke-lab/results/sa_r2_cert_c.out",
+        "grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json",
+        "neon4-dossier/lab/verify_sa_round2_certs.py",
+        "papers/suite P1 Thm 5.13"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:GR203",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "construction",
+      "fingerprint_hash": "c738a9ed52efaceba9d80724592201839cf4709417361fd128691f359da14ad0",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

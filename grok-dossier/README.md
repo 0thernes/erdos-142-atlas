@@ -6,7 +6,9 @@ This folder is the Grok seat's working area. Round 1 (29 Nov 2026) added new fil
 |---|---|
 | `../seats/grok.md` | seat charter: role, lenses, declared biases, scoring stance |
 | `../seats/grok-report.md` | claim table R01–R71 (MERGE_PROTOCOL format), audit of each seat, Shapley estimate, falsifiers |
-| `WHITE_PAPER.md` / `WHITE_PAPER.pdf` | **edition 2.1** (30 Nov 2026, atlas v0.3.7): edition 2.0 plus keywords, MSC 2020, author block, conventions, reproducibility appendix, Table 6 to N = 92 and errata to 2.0. Earlier editions: `WHITE_PAPER_edition2.0.*` (v0.3.6), `WHITE_PAPER_edition1.*` |
+| `WHITE_PAPER.md` | pointer: from v0.4.0 the white paper is **P1 of the Erdős #142 Atlas paper series** in [`../papers/suite/`](../papers/suite/README.md) (edition 3.0) |
+| `WHITE_PAPER_edition2.1.md` / `.pdf` | edition 2.1 (30 Nov 2026, atlas v0.3.7), kept unchanged; sources in `white-paper-build/` (frozen). Earlier: `WHITE_PAPER_edition2.0.*` (v0.3.6), `WHITE_PAPER_edition1.*` |
+| `resolutions.tsv` | v0.4.0 decisions on sweep items and conflicts, with reasons (read by `tools/make_open_issues.py`) |
 | `OPEN_ISSUES_REGISTER.md` | every open item with owner and next step (generated from `open_issues_sweep.tsv`, `errata_status.tsv`, `alex_only.tsv` by `tools/make_open_issues.py`) |
 | `WHITE_PAPER_edition1.md` / `.pdf` | edition 1 (29 Nov 2026), kept unchanged |
 | `FINDINGS_PROPOSED.tsv` | the R-rows in FINDINGS.tsv format (CRLF, same 8 columns). Each evidence cell names the overlapping FINDINGS id. Waiting for the owner to merge. |

@@ -1,0 +1,352 @@
+[
+ [
+  58,
+  19,
+  34226,
+  187,
+  2,
+  0.5108543212762228,
+  "FAIL",
+  "OEIS A334187"
+ ],
+ [
+  59,
+  19,
+  85112,
+  500,
+  4,
+  0.7343265344487264,
+  "FAIL",
+  "OEIS A334187"
+ ],
+ [
+  60,
+  19,
+  200848,
+  1535,
+  6,
+  1.9552306553546297,
+  "pass",
+  "OEIS A334187"
+ ],
+ [
+  61,
+  19,
+  479538,
+  4600,
+  14,
+  3.151843172863405,
+  "pass",
+  "OEIS A334187"
+ ],
+ [
+  62,
+  19,
+  1076266,
+  13024,
+  48,
+  3.2834311716000815,
+  "pass",
+  "OEIS A334187"
+ ],
+ [
+  63,
+  20,
+  33485,
+  162,
+  2,
+  0.39187695983276094,
+  "FAIL",
+  "OEIS A334187"
+ ],
+ [
+  64,
+  20,
+  86719,
+  408,
+  4,
+  0.47989483273561734,
+  "FAIL",
+  "OEIS A334187"
+ ],
+ [
+  65,
+  20,
+  205033,
+  1096,
+  8,
+  0.7323308930757488,
+  "FAIL",
+  "OEIS A334187; Grok C counter agrees"
+ ],
+ [
+  66,
+  20,
+  474641,
+  3192,
+  16,
+  1.3416540079765549,
+  "pass",
+  "OEIS A334187; Grok C counter agrees"
+ ],
+ [
+  67,
+  20,
+  1160483,
+  9938,
+  28,
+  3.0394931617758663,
+  "pass",
+  "OEIS A334187; Grok C counter agrees"
+ ],
+ [
+  68,
+  20,
+  2723107,
+  31144,
+  108,
+  3.2980734193753,
+  "pass",
+  "OEIS A334187; Grok C counter agrees"
+ ],
+ [
+  69,
+  20,
+  5841940,
+  77972,
+  319,
+  3.262342643230027,
+  "pass",
+  "OEIS A334187; Grok C counter agrees"
+ ],
+ [
+  70,
+  20,
+  12518830,
+  206104,
+  1046,
+  3.2439743719200975,
+  "pass",
+  "OEIS A334187; Grok C counter and Neon OpenMP counter agree"
+ ],
+ [
+  71,
+  21,
+  499592,
+  3122,
+  4,
+  4.877421976332688,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  72,
+  21,
+  1208154,
+  9496,
+  26,
+  2.8706865057065447,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  73,
+  21,
+  2943046,
+  27077,
+  82,
+  3.0380169132219623,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  74,
+  22,
+  79166,
+  278,
+  1,
+  0.9762271682287851,
+  "FAIL",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  75,
+  22,
+  210218,
+  930,
+  2,
+  2.0571501964627195,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  76,
+  22,
+  616649,
+  4270,
+  13,
+  2.2744393799888902,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  77,
+  22,
+  1547301,
+  13846,
+  63,
+  1.9666781777502316,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  78,
+  22,
+  3606370,
+  37832,
+  188,
+  2.1110108773842784,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  79,
+  22,
+  8831534,
+  112578,
+  635,
+  2.259941448290034,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  80,
+  22,
+  20544097,
+  319372,
+  2148,
+  2.3113852738340666,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  81,
+  22,
+  43181667,
+  737418,
+  5196,
+  2.4235887184749765,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  82,
+  23,
+  1878828,
+  14856,
+  10,
+  11.746723808672215,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  83,
+  23,
+  4510784,
+  40610,
+  84,
+  4.352458727901001,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  84,
+  24,
+  110811,
+  416,
+  1,
+  1.561722211693785,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  85,
+  24,
+  280417,
+  1306,
+  4,
+  1.5206246411594162,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  86,
+  24,
+  693489,
+  3292,
+  7,
+  2.232451518954982,
+  "pass",
+  "Grok C counter; Neon OpenMP counter agrees"
+ ],
+ [
+  87,
+  24,
+  1644695,
+  8656,
+  18,
+  2.5309095134491333,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
+ ],
+ [
+  88,
+  24,
+  4130982,
+  27106,
+  58,
+  3.066546621735879,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
+ ],
+ [
+  89,
+  24,
+  9659800,
+  79140,
+  300,
+  2.161238534959316,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
+ ],
+ [
+  90,
+  24,
+  22143581,
+  218566,
+  893,
+  2.4158273545605278,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
+ ],
+ [
+  91,
+  24,
+  53401799,
+  634842,
+  2879,
+  2.62140274386341,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
+ ],
+ [
+  92,
+  25,
+  1786292,
+  9476,
+  14,
+  3.590621402163972,
+  "pass",
+  "Neon OpenMP counter (single implementation)"
+ ]
+]

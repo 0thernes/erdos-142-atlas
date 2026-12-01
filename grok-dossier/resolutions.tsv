@@ -12,7 +12,7 @@ OI13	sweep	decided	Decision: accepted as a residual uncertainty. File times on I
 OI14	sweep	decided	Decision (round-3 brief): the checklist folder is I:\All GH Repos\Repo Checklist; I:\WHITE PAPERS is I:\White Papers.
 OI15	sweep	decided	Decision: accepted. The release copies on I: are outputs of the Astra lane, not standards; the standards (playbook, INDEX, HARDENING_LOG, CHANGELOG, build-standard, repo-template) were read. A file-by-file diff is done only if Alex asks.
 OI16	sweep	fixed	Fixed at v0.4.0: the Grok results ledger ids are GL01-GL06 (were RV01-RV06), and every Grok reference was updated; FINDINGS RV rows stay Astra's.
-OI17	sweep	open	The N=26 round-2 job is still running at the v0.4.0 cut; nothing is claimed for it. Grok records it when it finishes.
+OI17	sweep	fixed	The N=26 job finished at 08:27 Manila on 1 Dec 2026; its certificate is verified by the Eshkol and Neon verifiers and recorded (GR203). The stopped N=87/88 top-coefficient runs are not rerun: Neon covers 87-92.
 OI18	sweep	decided	Decision: Grok box jobs run with a 4 GiB address-space limit (prlimit --as), nice 10 and one heavy job at a time (grok-dossier/README.md). Other seats are asked to do the same.
 OI21	sweep	decided	Decision: TEMPLATE.md, New-Repo and template-init are template-bootstrap files and do not apply to a research atlas. docs/privacy.md is added (no personal data collected). The release job lives in ci.yml; GitHub Releases now exist for every tag.
 OI22	sweep	handed off	Corrections recorded as GR rows; base-row owners apply them. Grok does not edit base rows.
@@ -20,7 +20,7 @@ OI23	sweep	handed off	Correction recorded (GR11); the atlas owners have an uncom
 OI24	sweep	decided	Decision: rows 71-92 are computer-assisted (two counters to 86, one to 92). No priority wording is used anywhere; P1 says 'priority unverified'.
 OI26	sweep	alex-only	Human review needs a human reviewer (AX06).
 OI27	sweep	decided	Decision: standing procedure. refs.py is re-run for every edition; preprints stay labelled as preprints.
-OI29	sweep	open	Waits on OI17 (Grok's own N=26 run).
+OI29	sweep	fixed	Compared: both certificates are for the pure linear round-two relaxation; Grok's U(26) <= 12.3372457 is tighter than Astra's 12.353687, and it improves the limit bound to 0.47450945 (GR203).
 OI30	sweep	handed off	Correction recorded (E32); Neon states 70..92.
 OI31	sweep	handed off	Fixed in all repo-wide licence lines at v0.4.0; residual in Neon's paper line 43 (GR200).
 OI32	sweep	handed off	Correction recorded (GR199); Astra and the update_wp_builder owner round upward.

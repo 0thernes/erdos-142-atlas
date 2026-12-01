@@ -1,0 +1,38 @@
+# Certificates and how to check them
+
+## Formats
+
+* **Periodic witnesses** (lower bounds for $\beta_k(D)$): a word of period $p$, checked for legality and density by any program.
+* **Potential and strict-prefix certificates** (upper bounds for $\beta_k(D)$): a finite set of histories with maximal score $M_D$ for a rational target $p/q$; [P1, Lemma 5.2] (after Raff–Zeilberger [@raffzeilberger2009] for small $D$) turns them into $\beta_3(D)\le p/q$ and [P1, Thm 5.4] into $r_3(n)\le\lfloor(pn+M_D)/q\rfloor$.
+* **Rational LP duals** (Sherali–Adams values [@sheraliadams1990]): an exact rational dual vector whose objective bounds the relaxation; the verifier rebuilds the constraint matrix itself and checks feasibility and objective in rational arithmetic, with no floating point.
+* **SDP rationalisations** (Lasserre [@lasserre2001] and PSD bounds): a rational matrix whose positive semidefiniteness is checked exactly (Cholesky in rationals); the solver run that produced it is not bit-for-bit reproducible, the check is.
+* **DRAT/DRUP proofs** (finite $r_k$ values): checked by `drat-trim`. `drat-trim` is unverified C; the verified chain DRAT → LRAT → `cake_lpr` has **not** been run (gap B3 of [P1, §11]).
+* **Lean proofs**: checked by the Lean 4 kernel, with axiom lists printed and a tamper test that must fail.
+
+## Commands
+
+Table 3: Verifier commands, run from the repository root. CI runs the Sherali–Adams, Lean, fence-audit, encoding and $\beta_3$-ladder checks on every push; the others were last run on the box on 30 November (US Pacific) or 1 December 2026 (Manila). "Expected" is what a correct checkout prints.
+
+| claim in [P1] | command | expected |
+|---|---|---|
+| second-round SA certificates (Table 5) | `python -B neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N*.json` | `VERIFIED` for every file |
+| $\beta_3$ ladder, $D\le38$ (Table 1) | `python -B grok-dossier/beta_ladder/verify.py` | agrees with `ladder.json` |
+| $\beta_k$, $k\ge4$ (Table 2) | `python -B grok-dossier/beta_ladder/verify_k.py` | agrees with `k_ladder.json` |
+| cutoffs 39–51 | `lab/astra_prefix_crosscheck/check.cpp`, `layers39.cpp` (README there) | `cutoff39.tsv`, `receipt.tsv` |
+| finite $r_k$ proofs | `just verify` (Codex `finite_range.py verify`, `constraint_cores.py verify`) | pass |
+| 312 SAT proofs | Astra's replay (`docs/research/SCIENTIFIC_REVIEW.md`) | 312 hashes match; `drat-trim` accepts |
+| Lean, zero-Mathlib library | CI job `lean 4.35.0 kernel audit` (`neon4-dossier/lean`) | builds; axioms within the standard three; tamper test rejected |
+| Lean, Mathlib drafts | `grok-dossier/lean-ci/run_all.sh` | 8 files compile; `TamperMustFail.lean` fails |
+| fence audit | `python scripts/lean_sorry_fence_audit.py` | 0 violations |
+| top-coefficient rows (Table 6), counter 1 | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` | `results/c_lc_*.out` |
+| top-coefficient rows, counter 2 | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` | `results/tail_logconcavity_70_92_omp.csv` |
+| interval CNF encoding | `python lab/astra_audit/verify_grok_encoding.py` | the reconstructed CNF matches the Grok logs |
+| register, errata, open issues | `python grok-dossier/tools/make_open_issues.py --check` | no stale file |
+
+## How to check without trusting any seat
+
+1. Re-run a verifier from Table 3 on a fresh clone; compare with "expected".
+2. Recompute two or three values with a program you wrote yourself (Table 6 rows take seconds to minutes for $N\le86$; $\beta_3(D)$ for $D\le12$ takes seconds).
+3. Read the certificate file directly: the Sherali–Adams duals are JSON lists of exact rationals.
+4. Compare digests with Appendix A and with `MANIFEST.sha256` at the release tag.
+5. Read [P5] for every known residual error before relying on a number.

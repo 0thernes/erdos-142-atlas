@@ -1,0 +1,30 @@
+src	dst	kind	where
+Fekete's lemma (external)	L5.1	uses	P1 Lemma 5.1 proof
+L5.1	T5.3	uses	P1 Theorem 5.3 proof (tiling, last step)
+L5.2	T5.4	uses	P1 Theorem 5.4 proof
+L5.2	T5.6	certifies	P1 Theorem 5.6 status (strict-prefix certificates for D>=27)
+T5.3	T5.5	uses	P1 Theorem 5.5 proof (n=D and m=2D+1)
+Behrend-EHPS lower bound (external)	T5.5	uses	P1 Theorem 5.5 proof
+Bloom-Sisask / Kelley-Meka / Raghavan upper bounds (external)	T5.5	uses	P1 Theorem 5.5 proof
+T5.3	T5.6	brackets	P1 Theorem 5.3 status (checked at all D<=51)
+Rankin-O'Bryant lower bound (external)	P5.8	uses	P1 Proposition 5.8 proof
+Bloom-Sisask / Kelley-Meka / Raghavan upper bounds (external)	P5.8	uses	P1 Proposition 5.8 statement
+P5.8	C5.9	uses	P1 Corollary 5.9 proof
+L5.12	T5.13	uses	P1 Theorem 5.13 proof (N<=16 and the limit)
+Fekete's lemma (external)	T5.13	uses	P1 Theorem 5.13 proof (limit)
+OEIS A003002 (external)	T5.13	uses	P1 Theorem 5.13 proof (N<=16)
+SA round-2 dual certificates (computed)	T5.13	certifies	P1 Theorem 5.13 proof (N=17..25)
+Astra block cover (computed)	T5.13	certifies	P1 Theorem 5.13 proof (N>=27)
+SA round-1 primal/dual pairs (computed)	T5.10	certifies	P1 Theorem 5.10 status
+PSD onset certificates (computed)	T5.11	certifies	P1 Theorem 5.11 status
+Lasserre rational certificates (computed)	P5.14	certifies	P1 Proposition 5.14 status
+Csajbok-Nagy (external)	T5.17	formalizes	P1 Theorem 5.17 source
+Neon Lean library (kernel)	T5.17	certifies	P1 Theorem 5.17 status
+Neon Lean library (kernel)	T5.18	certifies	P1 Theorem 5.18 status
+Neon Lean library (kernel)	P5.19	certifies	P1 Proposition 5.19 status
+Neon Lean library (kernel)	P5.20	certifies	P1 Proposition 5.20 status
+P5.15	E07 (refuted ripple lead)	refutes	P1 Proposition 5.15 status
+P5.16	E19 (OP01 corrected)	corrects	P1 Proposition 5.16 status
+MCode cyclic MILP (computed)	P5.7	certifies	P1 Proposition 5.7 status
+Exact solvers and MILP (computed)	P5.21	certifies	P1 Proposition 5.21 status
+Exact game solvers (computed)	P5.22	certifies	P1 Proposition 5.22 status

@@ -1,0 +1,25 @@
+# Executive summary
+
+**The problem.** Erdős Problem #142 asks for an asymptotic formula for $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ with no $k$-term arithmetic progression. It is open for every $k\ge3$. For $k=3$ the bounds are $N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N)^{1/9})$ in the Bloom–Sisask preprint [@bloomsisask2023b] (the refereed bound has exponent $1/12$ [@kelleymeka2023]), and Raghavan's unrefereed preprint claims exponent $1/6$ up to a $\log\log$ factor [@raghavan2026]; see [P1, §2].
+
+**What the atlas is.** A public repository in which several AI "seats" (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and others) and one human maintainer recorded what they found about #142. At this release it holds {{findings_rows}} findings rows, a bound zoo of {{bound_zoo_rows}} entries, {{zones_rows}} research zones, {{portals_rows}} portals to related problems, {{conflicts_unique}} distinct conflicts between seats, and {{commits}} commits.
+
+**What is new, and how new.** Everything new is finite or method-level ([P1, §7]): exact bounded-difference densities $\beta_3(D)$ through $D=51$ and $\beta_4(D)$ for $D\le21$; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; a certified bound below $N/2$ for second-round Sherali–Adams from $N=17$; and three short theorems tying the bounded-difference ladder to $r_3$ [P1, §5]. None of it bears on the asymptotic question except as context. Several earlier "new" claims turned out to be rediscoveries; they are recorded as such ([P1, §8]).
+
+**How it is checked.** By machine: exact-arithmetic certificates with separately written verifiers, SAT proofs checked by `drat-trim`, Lean 4 kernel checks, fixed-point CI and SHA-256 manifests ([P2]). "Certified" in this series means a machine-checked certificate, never human review. No human mathematician has refereed any argument.
+
+**What is wrong or open.** Every known error is kept with its status ([P5, §3]); every conflict between seats has a decision or a handoff ([P5, §4]); the open mathematical questions are ranked in [P5, §1]; the owner-only actions (DOI, archival identifiers, signed tags) are in [P5, §6].
+
+# How to read the series
+
+Table: The five papers. Each can be read alone; cross-references have the form [P2, §3].
+
+| paper | title | read it for | length |
+|---|---|---|---|
+| P1 | Main White Paper (edition 3.0) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | {{pages.p1}} pp. |
+| P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | {{pages.p2}} pp. |
+| P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | {{pages.p3}} pp. |
+| P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | {{pages.p4}} pp. |
+| P5 | Open Problems, Errata and Risk Register | what is open, wrong, uncertain or risky, as a research agenda | {{pages.p5}} pp. |
+
+A mathematician should read P1 §§1–2, §5 and §11, then P5 §1. An auditor should read P2, then P5 §§2–4. A newcomer to the repository should read this paper's §4, then P4. Earlier editions of the main paper are kept: `grok-dossier/WHITE_PAPER_edition2.1.md` (edition 2.1) and `white-paper/` (the atlas paper of the earlier release line).

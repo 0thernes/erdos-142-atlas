@@ -1,0 +1,24 @@
+# Tests and continuous integration
+
+## The ladder
+
+Table 2: The check ladder, cheapest first. "Where" is the CI job or the command; CI is informational by the maintainer's rule ("a red run is a finding, not a barrier"), so a failing run is recorded and fixed, never hidden.
+
+| rung | what it checks | where |
+|---|---|---|
+| 1. Register fixed point | regenerating `FINDINGS.tsv`, `BOUND_ZOO.csv`, `ZONES.csv`, `PORTALS.csv` from their generators changes no byte | CI `lab`: `python scripts/gen_tables.py && git diff --exit-code -- …` |
+| 2. Unit and regression tests | 50 tests in `lab/tests/` (schema whitelists, golden tables, negative paths, digest regeneration, manifest content) | `python -m unittest discover -s lab/tests` (CI `lab`, and on Ubuntu, Windows, macOS in `cross-platform`) |
+| 3. Lab re-run | the canonical lab regenerates `lab/out/` and the claim graph | CI `lab`: `python lab/analysis.py`, `python -B lab/dedupe.py` |
+| 4. Certificate verifiers | prior certificates, cutoff-28 enumeration, all-length linear relaxation, half-extension, sparse-difference certificates, both sets of second-round Sherali–Adams certificates (zero-float, `--require-below-half`) | CI `lab`, one step each; Table 3 |
+| 5. Lean | kernel build, `leanchecker`, axiom audit and a negative tamper test that must fail; fence audit of every `.lean` file (24 proved-tier files, 209 theorems, 0 `sorry`; 7 fenced draft files with 22 `sorry`s; no `axiom`, `admit` or `native_decide`) | CI `lean 4.35.0 kernel audit`; `scripts/lean_sorry_fence_audit.py`; optional `grok-lean-mathlib.yml` |
+| 6. Integrity evals | every registered arXiv/DOI identifier resolves with a title; no uncited novelty wording | `evals/citation_integrity.py`; `scripts/novelty_gate.py`, `scripts/novelty_check.py`; CI `novelty-gate` |
+| 7. Independent cross-check | the MCode seat's independent probe | CI `lab` step "Independent cross-check (MCode seat)" |
+| 8. Build Standard audit | 90 items of the maintainer's Build Standard v1.2.0 | `bash scripts/audit-repo.sh` or `pwsh scripts/Audit-Repo.ps1`; CI step (report only) |
+| 9. Manifests | every tracked file's SHA-256 | `sha256sum -c MANIFEST.sha256` and the per-directory manifests (§7) |
+| 10. Release attestation | GitHub build-provenance attestation of `SHA256SUMS` for the papers and the Astra edition | CI `release hashes and attestation`, on a published release |
+
+Since v0.4.0 every CI runner image is pinned (`ubuntu-24.04`, `windows-2025`, `macos-15`) so that a silent image upgrade cannot change outputs (OI19). The Build Standard audit at this release passes 69 items, with no partial and no failing item and 21 not applicable (`docs/BUILD_STANDARD_COMPLIANCE.md`); the gold-standard checklist of the white-paper playbook is scored item by item in `docs/GROK_COMPLIANCE_REPORT.md`.
+
+## What the tests do not cover
+
+The tests check the registers, the lab and the certificates. They do not check prose: a sentence in a seat's Markdown file can be wrong while every test passes, which is exactly how the residual errata of [P5, §3] survived. They do not check that a formal statement means what its English gloss says (the vacuity of the original #142 formal statement, [P1, Prop. 5.19], was found by reading, not by testing).

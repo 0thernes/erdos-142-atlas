@@ -6,7 +6,7 @@
 
 This repository is a research dossier, a findings register, a computational lab, and a build plan. It is not a claimed solution. It corrects the 2026 frontier, adds the missing difference-cutoff scale, and keeps every gap, hole, and blindspot it finds.
 
-- **Status:** working atlas, v0.3.7, 2026-11-30 (US Pacific)
+- **Status:** working atlas, v0.4.0, 2026-12-01 (Asia/Manila). Erdős #142 remains open; nothing here is human peer-reviewed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
@@ -16,7 +16,9 @@ This repository is a research dossier, a findings register, a computational lab,
 
 ---
 
-Read the [current academic edition](white-paper/INDEX.md), the [review of certified results](docs/research/SCIENTIFIC_REVIEW.md), the [27-repository Tsotchke inventory](docs/research/ECOSYSTEM.md) and the [contributor evidence record](docs/research/RESEARCH_PROVENANCE.md), and the [edition verification record](docs/research/EDITION_CHECKS.md).
+**Paper series (v0.4.0).** Five papers built from one repository state, Markdown and PDF, in [`papers/suite/`](papers/suite/README.md): [P1 Main White Paper](papers/suite/E142-P1-Main-White-Paper.pdf) · [P2 Methods, Verification and Audit](papers/suite/E142-P2-Methods-Verification-Audit.pdf) · [P3 Navigator](papers/suite/E142-P3-Navigator.pdf) (start here: contents, index, glossary) · [P4 Atlas maps](papers/suite/E142-P4-Atlas.pdf) · [P5 Open Problems, Errata and Risks](papers/suite/E142-P5-Open-Problems-Risk-Register.pdf).
+
+Also read the [atlas academic edition](white-paper/INDEX.md), the [review of certified results](docs/research/SCIENTIFIC_REVIEW.md), the [27-repository Tsotchke inventory](docs/research/ECOSYSTEM.md) and the [contributor evidence record](docs/research/RESEARCH_PROVENANCE.md), and the [edition verification record](docs/research/EDITION_CHECKS.md).
 
 ## Sparse differences and a stronger three-term construction
 

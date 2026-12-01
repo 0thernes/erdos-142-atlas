@@ -1,0 +1,81 @@
+# Errata
+
+This section lists every error we know of in the literature as used by the atlas, in the atlas's own files, and in the Grok seat's earlier output. "Open" means the text is still wrong in the file named; owner lanes fix their own files (the atlas's merge rule forbids overwriting another seat's files), and handoffs are recorded in `seats/grok-corrections-for-google-ai-lane.md` and `seats/MERGE_LOG.md`. Line numbers refer to commit `3649ea1`.
+
+## Errors about the literature (made in AI-generated sources and corrected in the atlas)
+
+| id | wrong claim | correct statement | evidence |
+|---|---|---|---|
+| L-1 | "#142 is solved" (AI transcript) | open; registry, 30 Nov 2026 | erdosproblems.com/142 |
+| L-2 | "Kushal" Raghavan | Rushil Raghavan | arXiv 2603.27045 |
+| L-3 | Rankin exponent for $k=4$ is $1/3$ | $1/\lceil\log_2 4\rceil=1/2$ | [@obryant2011] |
+| L-4 | Behrend/EHPS crossover at $4.7\times10^{22}$ | mixes base-2 constants into natural-log formulas; exact integer crossover with Salem–Spencer is $27^{11}=5{,}559{,}060{,}566{,}555{,}523$ | Neon C14, BOUND_ZOO NTB11 |
+| L-5 | $r_3(100)=30$; a "SAT wall" near 100–150 | $r_3(100)=27$; $r_3(150)=35$ known | A003002 |
+| L-6 | EHPS use a Gaussian tilt and annuli | EHPS use a random torus embedding and a two-dimensional block of area $\to7/24$ | [@ehps2024] |
+| L-7 | integer-dimension ripple $\psi(\sqrt{\log N})$ | false (Prop. 5.15) | GR97 |
+| L-8 | Sanders' bound has $(\log\log N)^5$ | $(\log\log N)^6$ [@sanders2011] | GR04; fixed (B006R) |
+| L-9 | "the order of magnitude is unknown" is a myth | it is true and is the open problem | E06 |
+| L-10 | Grokipedia: MB 3-AP threshold 12 | Maker-first 5, Maker-second 10 (Prop. 5.22) | GM01 |
+
+## Consolidated atlas errata E01–E15 (status re-checked for this edition)
+
+| id | file(s) | error | status at this edition |
+|---|---|---|---|
+| E01 | D11, B043, MCB01–03, MC06, Neon C17 | priority claimed for $\beta_3(13..17)$, $\beta_4(7..8)$, $\beta_6(1..4)$, which are in RZ 2009 | **fixed** (GR119) |
+| E02 | B045, Neon C20 | $I_3$ "extended to 52" lies inside A051013 (to 80) | **fixed** (GR120) |
+| E03 | MCB05, MC02, GR106 | $\operatorname{cap}_3(\mathbb Z_n)$ values are in A304884 | **fixed** (GR121) |
+| E04 | B047 | "counts extend A262347 to 108"; A262347 reaches 140 | **fixed** (GR122) |
+| E05 | Neon C18 | Csajbók–Nagy's theorem labelled a new resolution | **fixed** (C18 relabelled (E), credited) |
+| E06 | MYTHS M20 | "order of magnitude unknown" called a myth | **fixed** (M20 now TRUE) |
+| E07 | ripple carried as a lead | refuted | **partly fixed**: ATLAS.md:138 and FIDELITY.md rows fixed; `google-ai-search/IDEAS.md:135` still lists the ripple as an added lead; DIGEST.md:24 and `white-paper/ERDOS_142_ATLAS.md:1670` keep a ripple experiment (acceptable as a check if labelled) |
+| E08 | IDEAS A5, DIGEST, white paper | Gaussian tilt/annuli attributed to EHPS | **partly fixed**: A5 is labelled speculation; white-paper:1672 still lists the search without the disclaimer |
+| E09 | DIGEST, white paper | GA rows cited before they existed | **fixed** (0c0638d) |
+| E10 | ATLAS:136, EXPERIMENTS:41, :75 | "EHPS 2.219010" | **partly fixed**: ATLAS:298 and EXPERIMENTS:41 correct; `lab/EXPERIMENTS_2026-11-30.md:75` still says "below EHPS 2.219" (EHPS is 2.220039; 2.219010 is 555tery) |
+| E11 | FIDELITY row 22 | Bloom's X post "not independently verified" | **partly fixed**: the verdict column says verified, but the same row still ends "Not independently verified here" |
+| E12 | BOUND_ZOO NTB11 | wrong integer for $27^{11}$ | **fixed** (BOUND_ZOO.csv:88 now prints 5,559,060,566,555,523) |
+| E13 | EXPERIMENTS E2 | twin sets allow $A=B$ | **fixed** (disjoint version now treated) |
+| E14 | FIDELITY row 14 | 11 values for 17 $N$ | **fixed** (full list given) |
+| E15 | ATLAS, HYPOTHESES | Salem–Spencer "two limits" | **fixed** (limit-point set $[1,2^{\log_32}]$ in ATLAS:352, :475, HYPOTHESES:31, :110) |
+
+Net: 11 of 15 fixed, 4 partly fixed, none wholly open (E07, E08, E10, E11 have residual sentences).
+
+## New errata found while preparing this edition
+
+| id | file(s) | error | correction | status |
+|---|---|---|---|---|
+| E16 | Grok ledger GL05, formerly RV05 ("no source found for the coefficient triangle beyond small n"); GR173 (no A334187 citation) | top-coefficient log-concavity data treated as unpublished | OEIS A334187 has every row $n\le70$, so the failures at 58, 59, 63, 64, 65 can be read off it (Grok check of the b-file). Astra had already cited A334187 (`33f77fc`). The new data begin at 71 | fixed here; register row GR181 |
+| E17 | `seats/grok-tsotchke-findings.tsv` at `3649ea1` | the Grok seat's last push changed its seat table without regenerating `FINDINGS.tsv`, so CI's "Register fixed point" step fails on main (GR171, GR173, GR174 differ) | regenerate tables and manifests | **fixed** in the v0.3.6 commits |
+| E18 | `scripts/make_standard_docs.py:25` → `CLAIMS.md` | ledger header hard-codes "Version: 0.1.0" while `VERSION` is 0.3.5 | read `VERSION` | fixed in v0.3.6 (minimal edit, MERGE_LOG) |
+| E19 | `lab/EXPERIMENTS_2026-11-30.md:9` (Codex lane), copied into Grok ledger OP01 | "$r_k(N)=N-1$ for all $k\ge\lceil(N+1)/2\rceil$" | false at $N=2k-1$, $k$ even: $r_4(7)=5$ (the 4-APs of $[7]$ have no common element); Prop. 5.16 | **partly fixed**: ATLAS.md:140 corrected 2026-12-01; EXPERIMENTS:9 still states it; Grok OP01 corrected in v0.3.6 |
+| E20 | `seats/grok-state-of-atlas.md` E12 | the erratum text quotes the same integer twice and so does not show the error it reports | the original wrong value is not recoverable from the fixed row; E12 is fixed regardless | noted here |
+| E21 | Neon C18 text | "$s_3(N)\le4\sqrt N$" | the Lean theorem proves $|A|^2\le4N$, i.e. $s_3(N)\le2\sqrt N$ (C18 understates; nothing false) | handoff to Neon |
+| E22 | MC25 reading | "nilpotent harder than abelian" | control-dependent at order 64: $(\mathbb Z/8)^2$ (28) is harder than $H_4$ (32), $(\mathbb Z/4)^3$ (36) easier | GR178; handoff to MCode |
+| E23 | `grok-dossier/README.md` | "no existing file was edited, nothing was pushed" | stale since round 4 | fixed in v0.3.6 |
+| E24 | GR171 at `cdf8835` | $109452849/230000000$ rounded *down* to 0.47588195 | round upward (AGRD1); current bound $0.47450945$ (v0.4.0) | fixed in Grok files; Astra's copy of the old decimal remains (handoff) |
+| E25 | earlier drafts of this paper (Kelley–Meka) | a guessed FOCS DOI resolved to an unrelated paper during reference checking for this edition | correct DOI 10.1109/FOCS57990.2023.00059 (Crossref) | caught before publication; recorded as a near miss |
+| E26 | ATLAS.md:17, FRONTIER.md:23, earlier drafts of Prop. 5.8 (this seat) | Bloom–Sisask's $1/9$ (arXiv 2309.02353) treated as refereed | the note is an arXiv preprint with no journal record (authors' pages; Crossref); the refereed frontier is Kelley–Meka $1/12$; Cor. 5.9 with refereed inputs only needs $m\ge4097$ | fixed here; handoff to atlas owners |
+| E27 | ATLAS.md:136 | "5/41 … announced before the 1/9 paper … needs a primary source" | the primary source is the $1/9$ note itself: its remark after Lemma 6 says a more elaborate version gives $5/41$ | handoff |
+| E28 | `AGENTS.md:128`, `README.md:173`, `INDEX.md:16`, `SECURITY.md:15`, register row C13, Neon paper | OEIS data called "CC-BY-NC 4.0" | the OEIS End-User Licence Agreement says CC BY-SA 4.0 (oeis.org wiki, fetched 30 Nov 2026) | handoff (GR199) |
+| E29 | `scripts/update_wp_builder.py:31`, `white-paper/ERDOS_142_ATLAS.md` (SA hierarchy line) | "limiting density at most 0.480612": $22829073/47500000=0.48061206\ldots$ rounded *down* and stated as an upper bound | 0.480613 if rounded; superseded by $0.47478931$ | handoff (GR199) |
+| E30 | `repo.yaml`, written from `scripts/audit_build_standard.py` | A02 "no badge ribbon", A21 "no ADR directory"; B02 n/a | both exist; B02 has pins and, since v0.3.7, a hash lockfile | fixed at v0.4.0 (OI02) |
+| E31 | `scripts/redact_akia_literal.py` | redaction script: its old and new strings are identical and its root is `scripts/` | a no-op; the tree was already clean (A24 passes) | fixed at v0.4.0 (OI28) |
+| E32 | register row WAVE7 | tail run said to cover $N=70..90$ | committed output covers $70..92$ | handoff (OI30) |
+
+## Errata to edition 2.0 of this paper
+
+| id | where | error | correction in 2.1 |
+|---|---|---|---|
+| P-1 | claims ledger row 16 | tagged "C (three counters)" and "71–86 new", although rows 76–86 then had one implementation and no priority search beyond A334187 | two independent counters for 70–86 (Grok C, Neon OpenMP; 17 of 17 rows agree), one for 87–92; "priority unverified" |
+| P-2 | Table 5, per-site column, $N=17,18,19,24,25$ | decimals of upper bounds rounded to nearest, so five printed values were slightly *below* the certified bound (same class as E24) | rounded upward; caption states the rule |
+| P-3 | §9, box jobs | $N=85$ reported as not done | done; passes (Table 6) |
+
+## Errata to edition 2.1 of this paper
+
+| id | where | error | correction in 3.0 |
+|---|---|---|---|
+| P-4 | §12, data availability | licence stated as MIT with a README disagreement (OI25) | the owner relicensed the repository to Apache-2.0 at v0.4.0 (`LICENSE`, `NOTICE`); OEIS data stay CC BY-SA 4.0 |
+| P-5 | E16 | cited "Grok ledger RV05", an id that collides with Astra's FINDINGS row RV05 (OI16) | the Grok ledger ids are now GL01–GL06; E16 cites GL05 |
+| P-6 | E30, E31 | listed as handoffs | fixed at v0.4.0 in the repository-wide tooling (`scripts/audit_build_standard.py`, `scripts/redact_akia_literal.py`); see [P5, §3] |
+| P-7 | Thm 5.13, abstract, ledger row 11 | limit bound from $N=25$, $<0.47478931$, and "a direct $N=26$ certificate was still being computed" | not an error but an update: the $N=26$ certificate gives $\lim U(N)/N\le0.47450945$ |
+
+E25 is recorded because the playbook's red-team table lists hallucinated references as an error class; the only defence was mechanical resolution of every identifier (References).
