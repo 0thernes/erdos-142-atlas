@@ -5002,6 +5002,12 @@ At the original certificate revision `104dee4`, the LF SHA-256 of the C++ verifi
       <zone>N-flow</zone>
       <next>none; cite 0.47450945 as the current limit bound where the N=25 value is quoted</next>
     </finding>
+    <finding id="GR204" class="issue" status="open" label="verified">
+      <text>Lean (Grok, round 4): kernel-checked proofs for two quarantined sorries in the FV/opus drafts, kept in Grok-owned files and handed off. (1) GrokFV.exists_free_not_summable = step (A3) of FV142BridgeA (block gluing along every third dyadic scale; blocks S_{3n}+2*8^n), with which bridge (a) re-assembles with no sorryAx: the formal-conjectures statement of Erdos #3 implies r_k(N)=o(N/log N) for all k&gt;1 (GrokFV.variants_lower_of_erdos3). (2) GrokFV.three_noPowerLaw proves FV142V.NoPowerLaw 3 via the new bridge rothNumberNat N &lt;= r_3(N) &lt;= rothNumberNat(N+1) and Mathlib Roth (rothNumberNat_isLittleO_id) and Behrend (Behrend.roth_lower_bound). #print axioms: propext, Classical.choice, Quot.sound only. Owner files untouched, so the fenced in-file count stays 22 (2 now have a replacement; 4 counting scratch_elab mirrors).</text>
+      <evidence>grok-dossier/lean-ci/proofs/GrokFV142A3.lean; grok-dossier/lean-ci/proofs/GrokFV142Variants.lean; grok-dossier/lean-ci/proofs/HANDOFF.md; grok-dossier/lean-ci/results_box_2026-11-30_r4.txt; .github/workflows/grok-lean-mathlib.yml</evidence>
+      <zone>Meta</zone>
+      <next>FV/opus owner: paste the proofs in place of the sorries and lower FENCED_SORRY_CAPS (BridgeA 1-&gt;0, Variants 7-&gt;6)</next>
+    </finding>
     <finding id="MC23" class="issue" status="fixed" label="verified">
       <text>At the historical A24 audit the embedded Neon PNG triggered a credential-pattern match. The renderer now references separate images. Synthetic controls verify that scanners still report genuine token patterns in text and in Unicode-named files.</text>
       <evidence>repo-checklist/AUDIT.md; scripts/test_repo_checklist.py; neon4-dossier/paper/render_paper.py</evidence>
@@ -5361,6 +5367,12 @@ At the original certificate revision `104dee4`, the LF SHA-256 of the C++ verifi
       <evidence>lab/comb042_replay/README.md; MCB15; original interpretation at revision 4b9cf15</evidence>
       <zone>Strange</zone>
       <next>Determine how the rankings change with observation time and with the transport observable.</next>
+    </finding>
+    <finding id="MC28" class="problem" status="open" label="computer-assisted">
+      <text>COMB-043 removes the size confound from the COMB-041 torus-versus-nilmanifold comparison by holding everything fixed except the cocycle. A_m = (Z/m)^2 x (Z/m) (abelian, class 1) and H_m = (Z/m)^2 rtimes (Z/m) (class 2) have the SAME number of points, the same generators and the same underlying vector space, and differ only by the term c*x*y' in the group law. At m = 4 and k = 4 the abelian group admits a 4-AP-free subset of 36 of 64 points (density 0.5625) while the Heisenberg group admits only 32 of 64 (density 0.5000) - the nilpotent structure costs exactly 4 points and 1/16 of the density with nothing else changed. At k = 5 the contrast INVERTS for a structural reason: the abelian group has NO 5-term progressions at all, because every element has order dividing 4, so its whole group is 5-AP-free, whereas the Heisenberg group has 1024 of them (its commutator has order 2, so elements have order 8) and admits only 48 of 64. The cocycle is therefore not merely a constraint on progressions: it is the MECHANISM that manufactures longer progressions out of the same 64 points the abelian group leaves completely free.</text>
+      <evidence>mega-atlas research/runs/COMB-043_nilpotent_vs_abelian (COMB-043); BOUND_ZOO MCB16; supersedes the size-confounded comparison in MC25</evidence>
+      <zone>Strange</zone>
+      <next>extend to m = 5 and m = 7, then run the k = 6 rung and the class-3 group</next>
     </finding>
   </findings>
   <bounds>
@@ -6056,6 +6068,13 @@ At the original certificate revision `104dee4`, the LF SHA-256 of the C++ verifi
       <author_year>MCode COMB-042 and Codex exhaustive integer replay</author_year>
       <shape>Coin and defect phases, origin, initial state and observation time are fixed. The concentration ranking depends on the observable. Earlier random controls contain 9 and 11 sites.</shape>
       <source>lab/comb042_replay/README.md and the pinned COMB-042 source cited there</source>
+    </bound>
+    <bound id="MCB16" type="exact" label="computer-assisted">
+      <object>k=4 and k=5, size-controlled nilpotent-versus-abelian comparison</object>
+      <statement>at m = 4 with 64 points in each group: for k = 4 the abelian group (Z/4)^3 admits a 4-AP-free subset of 36 (density 0.5625) while the Heisenberg group admits only 32 (density 0.5000); for k = 5 the abelian group has NO 5-term progressions at all (whole group free, density 1.0000) while the Heisenberg group has 1024 of them and admits 48 (density 0.7500)</statement>
+      <author_year>MCode 2026-11-30 (COMB-043)</author_year>
+      <shape>the Heisenberg cocycle is the only variable: it costs 4 points at k = 4 and it MANUFACTURES the longer 5-term progressions at k = 5, which is the mechanism the obstruction tower needs</shape>
+      <source>mega-atlas research/runs/COMB-043_nilpotent_vs_abelian/results/comb043.json</source>
     </bound>
     <bound id="B006R" type="upper" label="reported">
       <object>k=3</object>

@@ -126,6 +126,8 @@ BOUNDS.extend([
      "MCode COMB-042 and Codex exhaustive integer replay", "exact",
      "Coin and defect phases, origin, initial state and observation time are fixed. The concentration ranking depends on the observable. Earlier random controls contain 9 and 11 sites.",
      "computer-assisted", "lab/comb042_replay/README.md and the pinned COMB-042 source cited there"),
+    # --- MCode COMB-043 controlled comparison (MCB) ---
+    ("MCB16", "k=4 and k=5, size-controlled nilpotent-versus-abelian comparison", "at m = 4 with 64 points in each group: for k = 4 the abelian group (Z/4)^3 admits a 4-AP-free subset of 36 (density 0.5625) while the Heisenberg group admits only 32 (density 0.5000); for k = 5 the abelian group has NO 5-term progressions at all (whole group free, density 1.0000) while the Heisenberg group has 1024 of them and admits 48 (density 0.7500)", "MCode 2026-11-30 (COMB-043)", "exact", "the Heisenberg cocycle is the only variable: it costs 4 points at k = 4 and it MANUFACTURES the longer 5-term progressions at k = 5, which is the mechanism the obstruction tower needs", "computer-assisted", "mega-atlas research/runs/COMB-043_nilpotent_vs_abelian/results/comb043.json"),
 ])
 
 
@@ -835,6 +837,8 @@ add("MC27", "problem", "Strange",
     "At t=40, the Cantor support uniquely maximizes return to the origin among all 20 maximum progression-free defect sets in [1,40]. Fifteen other maximum supports have a lower position-coin participation number. The original comparison included a duplicate Cantor row and two smaller random sets. Long-time localization and the proposed scattering mechanism remain open.",
     "lab/comb042_replay/README.md; MCB15; original interpretation at revision 4b9cf15",
     "Determine how the rankings change with observation time and with the transport observable.", "open", "computer-assisted")
+
+add("MC28", "problem", "Strange", "COMB-043 removes the size confound from the COMB-041 torus-versus-nilmanifold comparison by holding everything fixed except the cocycle. A_m = (Z/m)^2 x (Z/m) (abelian, class 1) and H_m = (Z/m)^2 rtimes (Z/m) (class 2) have the SAME number of points, the same generators and the same underlying vector space, and differ only by the term c*x*y' in the group law. At m = 4 and k = 4 the abelian group admits a 4-AP-free subset of 36 of 64 points (density 0.5625) while the Heisenberg group admits only 32 of 64 (density 0.5000) - the nilpotent structure costs exactly 4 points and 1/16 of the density with nothing else changed. At k = 5 the contrast INVERTS for a structural reason: the abelian group has NO 5-term progressions at all, because every element has order dividing 4, so its whole group is 5-AP-free, whereas the Heisenberg group has 1024 of them (its commutator has order 2, so elements have order 8) and admits only 48 of 64. The cocycle is therefore not merely a constraint on progressions: it is the MECHANISM that manufactures longer progressions out of the same 64 points the abelian group leaves completely free.", "mega-atlas research/runs/COMB-043_nilpotent_vs_abelian (COMB-043); BOUND_ZOO MCB16; supersedes the size-confounded comparison in MC25", "extend to m = 5 and m = 7, then run the k = 6 rung and the class-3 group", "open", "computer-assisted")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
