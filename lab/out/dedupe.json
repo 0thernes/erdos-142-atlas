@@ -6,19 +6,19 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 542,
-    "merged_claims": 542,
+    "input_claims": 547,
+    "merged_claims": 547,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
     "cycles_detected": 1,
-    "schema_violations": 8,
+    "schema_violations": 0,
     "conflict_register_rows": 53
   },
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 527,
+      "in": 532,
       "out": 13,
       "unknown": 0,
       "conflict": 2
@@ -494,87 +494,14 @@
   ],
   "stratification": {
     "counts": {
-      "object": 229,
-      "construction": 49,
-      "asymptotic": 115,
+      "object": 232,
+      "construction": 50,
+      "asymptotic": 116,
       "meta": 149
     },
     "reflection_edges": []
   },
-  "schema_violations_claims": [
-    {
-      "id": "FO05",
-      "seat": "Fable/Opus",
-      "cls": "derived",
-      "label": "proof-checked",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "FO06",
-      "seat": "Fable/Opus",
-      "cls": "derived",
-      "label": "proof-checked",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "FO07",
-      "seat": "Fable/Opus",
-      "cls": "derived",
-      "label": "paper-only",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "FO09",
-      "seat": "Fable/Opus",
-      "cls": "derived",
-      "label": "paper-only",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "FO21",
-      "seat": "Fable/Opus",
-      "cls": "derived",
-      "label": "derived",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "FO25",
-      "seat": "Fable/Opus",
-      "cls": "derived",
-      "label": "proof-checked",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "FO26",
-      "seat": "Fable/Opus",
-      "cls": "derived",
-      "label": "paper-only",
-      "errors": [
-        "invalid_class:derived"
-      ]
-    },
-    {
-      "id": "FO28",
-      "seat": "Fable/Opus",
-      "cls": "speculation",
-      "label": "speculation",
-      "errors": [
-        "invalid_class:speculation"
-      ]
-    }
-  ],
+  "schema_violations_claims": [],
   "schema_violations_bound_zoo": [],
   "demo_54_202_lattice": {
     "input_minimal_sufficient": 13,
@@ -9497,20 +9424,21 @@
       "seat": "Grok",
       "zone": "Illogical",
       "cls": "bug",
-      "statement": "lab/dedupe.py docstring (line 6) says pass 1 ingests seats/CONFLICTS.tsv; no code reads that file (line 6 is the only mention). conflicts_retained = 1 (internal FO12 vs N05) against 31 CONFLICTS rows at de70a2e. Related to AU10.",
+      "statement": "The original graph omitted seats/CONFLICTS.tsv at de70a2e. The current intake preserves every authored conflict row, its columns and status counts separately from ID-to-ID graph edges.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "verified",
       "evidence": [
-        "lab/dedupe.py:6",
-        "lab/out/dedupe.json counts.conflicts_retained"
+        "lab/dedupe.py read_conflict_register",
+        "lab/out/dedupe.json",
+        "seats/CONFLICTS.tsv"
       ],
       "confidence": 0.5,
       "supports": [],
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -9518,11 +9446,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"lab/dedupe.py:6\",\"lab/out/dedupe.json counts.conflicts_retained\"]",
+      "witness_dep": "sources:[\"lab/dedupe.py read_conflict_register\",\"lab/out/dedupe.json\",\"seats/CONFLICTS.tsv\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "dde91857e1588104c3c408553106da0a7a2e96d86200f43f8b68a250c2f6e5f5",
+      "fingerprint_hash": "4f7656f323f19d2c174ef409e8c80607fccc0f01e978df5d8568b8cdd8b4f449",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -9783,19 +9711,21 @@
       "seat": "Grok",
       "zone": "Meta",
       "cls": "error",
-      "statement": "seats/opus-report.md puts labels in the class column: FO05, FO06, FO07, FO09, FO21, FO25, FO26 ('derived') and FO28 ('speculation'). Same defect type as GR28.",
+      "statement": "The Opus source report used evidence labels as classes in FO05, FO06, FO07, FO09, FO21, FO25, FO26 and FO28. The normalized claim graph supplies a finding class on intake and retains the authored entries and proof labels.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "verified",
       "evidence": [
-        "seats/opus-report.md:11,12,13,15,27,31,32,34"
+        "lab/dedupe.py",
+        "lab/out/dedupe.json",
+        "seats/opus-report.md"
       ],
       "confidence": 0.5,
       "supports": [],
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -9803,11 +9733,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"seats/opus-report.md:11,12,13,15,27,31,32,34\"]",
+      "witness_dep": "sources:[\"lab/dedupe.py\",\"lab/out/dedupe.json\",\"seats/opus-report.md\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "8d1e51fca8d037be3d04b0df12148617f648ca0a292d0170bc527e26a84d9097",
+      "fingerprint_hash": "f13213caad883afa83fdc278e5111cbaf5b9171c9c3cfc990bcfc54cdaa3d77b",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -10237,20 +10167,22 @@
       "seat": "Grok",
       "zone": "Meta",
       "cls": "issue",
-      "statement": "README.md:75 lists seats for 'Astra, Fable, Neon, GLM' only; seats/ also has grok.md, grok-report.md, opus-report.md, mcode.md and mcode-report.md, and the Grok, Opus and MCode lanes have rows in FINDINGS.",
+      "statement": "The README repository map omitted Grok and MCode from the contributor list. Its seats entry now names all six contributor groups, including Fable/Opus.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "verified",
       "evidence": [
-        "README.md:75",
-        "seats/"
+        "README.md repository map",
+        "seats/grok.md",
+        "seats/mcode.md",
+        "seats/opus-report.md"
       ],
       "confidence": 0.5,
       "supports": [],
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -10258,11 +10190,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "FINDINGS:GR96",
+      "witness_dep": "sources:[\"README.md repository map\",\"seats/grok.md\",\"seats/mcode.md\",\"seats/opus-report.md\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "9b46f767b5ad24a546e47502f0e9545cb6e529ce0e20306165a517841a9dab25",
+      "fingerprint_hash": "a2455c13ca10fa8c4716eaa456481292c9c76968cfc534f089c7ee148cb40fe4",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -15820,16 +15752,18 @@
       "proof_status": "verified",
       "evidence": [
         "grok-dossier/tsotchke-lab results",
+        "scripts/verify_academic_pack.py",
         "seats/grok-tsotchke-findings.tsv GR171",
         "white-paper/ERDOS_142_ATLAS.csv:411",
-        "white-paper/ERDOS_142_ATLAS.json:4192"
+        "white-paper/ERDOS_142_ATLAS.json:4192",
+        "white-paper/INDEX.md"
       ],
       "confidence": 0.5,
       "supports": [],
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -15841,7 +15775,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "e1ef84c8c4f5fcfe1bc4336df0af85a306a18ba730ec569623e6d6f4df03ff6d",
+      "fingerprint_hash": "c0eab300d03fb53134d133eb351b7eadd78176b872735ddeb1b04fa8b78ee3c5",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -16107,23 +16041,21 @@
       "seat": "MCode",
       "zone": "Meta",
       "cls": "issue",
-      "statement": "The Build Standard's A24 hygiene item now reports 'possible secret found' on the tracked file neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html line 671, at the 20-character substring AKIA<redacted>. This is a FALSE POSITIVE: the surrounding text is a base64 data URI (the paper deliberately embeds its five PNG figures inline, render_paper.py line 133), and the AWS-key regex matches a random run inside the encoded payload. No credential exists in the repository. The check is deliberately left untouched rather than weakened, so the failure stays visible with its cause instead of being hidden by an exclusion.",
+      "statement": "At the historical A24 audit the embedded Neon PNG triggered a credential-pattern match. The renderer now references separate images. Synthetic controls verify that scanners still report genuine token patterns in text and in Unicode-named files.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "verified",
       "evidence": [
-        "base64 payload)",
-        "docs/BUILD_STANDARD_COMPLIANCE.md A24 row",
-        "neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html line 671 (inside a data:image/png",
-        "neon4-dossier/paper/render_paper.py lines 133-144",
-        "scripts/Audit-Repo.ps1 lines 125-130 (the vendored standard's secret regex) and scripts/audit-repo.sh line 97"
+        "neon4-dossier/paper/render_paper.py",
+        "repo-checklist/AUDIT.md",
+        "scripts/test_repo_checklist.py"
       ],
       "confidence": 0.5,
       "supports": [],
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -16131,11 +16063,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "FINDINGS:MC23",
+      "witness_dep": "sources:[\"neon4-dossier/paper/render_paper.py\",\"repo-checklist/AUDIT.md\",\"scripts/test_repo_checklist.py\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "685bcc4dbd255c6d3f732beefc5d858ad15d65d6028a73cfb11968f6d7250431",
+      "fingerprint_hash": "250a12d01e98e7784365998631c8e386c7bd05ce0f925d728ff25f5ec499462b",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -17538,12 +17470,12 @@
       "seat": "GLM",
       "zone": "D-flow",
       "cls": "gap",
-      "statement": "The period-65 14-site witness survives through cutoff 64. Together with the cutoff-39 upper bound it gives 14/65 <= beta_3(52) <= 3/13.",
+      "statement": "The period-65 14-site witness survives through cutoff 64. The historical cutoff-39 upper of 3/13 was tightened at cutoff 52: 14/65 <= beta_3(52) <= 11/48 (NW6B1).",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "computer-assisted",
       "evidence": [
-        "lab/astra_prefix_crosscheck/cutoff39.md",
+        "lab/astra_prefix_crosscheck/cutoff52-lower.md",
         "lab/atlas_review_20261130/verify_witnesses.py"
       ],
       "confidence": 0.5,
@@ -17559,11 +17491,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"lab/astra_prefix_crosscheck/cutoff39.md\",\"lab/atlas_review_20261130/verify_witnesses.py\"]",
+      "witness_dep": "sources:[\"lab/astra_prefix_crosscheck/cutoff52-lower.md\",\"lab/atlas_review_20261130/verify_witnesses.py\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "construction",
-      "fingerprint_hash": "7737611f6a7af8e364cadd76e55a28a0aec406a27605b45f86a242ccc25639f7",
+      "fingerprint_hash": "9f9840734bc7431cb0ba027620b8f1b561bba5aad238702b9f43a32e55820933",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -17963,7 +17895,7 @@
       "seat": "GLM",
       "zone": "Creepy",
       "cls": "gap",
-      "statement": "The tsotchke-bridge tail run extends the log-concavity check to N=70..90: N=74 is a FAIL_TOP (c_{r-1}^2/(c_{r-2}c_r)=0.976227), all other tested N pass. The k=5 strict-prefix receipt contains only the D=1..6 self-check (4/5,4/5,4/5,4/5,2/3,11/17); D=7..10 and k=4 D=22 are not yet present. The Wave7 G7 source computes 2-swap components, 5-smooth, digit-reversal and golden-ratio near-AP tables; results are not yet registered.",
+      "statement": "The tsotchke-bridge tail run extends the log-concavity check to N=70..92: N=74 is a FAIL_TOP (c_{r-1}^2/(c_{r-2}c_r)=0.976227), all other tested N pass. The historical k=5 receipt reaches D=7 and gives upper 9/14. Its period-two lower seed is invalid at step 2. K5B7 supersedes it with the exact plateau at 7..24. The Wave7 G7 source computes 2-swap components, 5-smooth, digit-reversal and golden-ratio near-AP tables; results are not yet registered.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "computer-assisted",
@@ -17989,7 +17921,186 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "construction",
-      "fingerprint_hash": "5046be1eb65681bc5925e302338c60f1954af65982818a8f4b3fd5d31231b19d",
+      "fingerprint_hash": "9eedf155a295e6d51a4d5c91ef1c3ca9083c36b0742964b55374c7d71c19157c",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "ADBL1",
+      "seat": "GLM",
+      "zone": "Unknown",
+      "cls": "gap",
+      "statement": "The 3-AP cutoff doubling ratio is exactly 81/104 at D=20..25 and lies in [189/260,99/128] at D=26, strictly below 81/104. All 25 exact ratios and seven enclosures are tabulated.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "APFX3",
+        "lab/beta_decay.py",
+        "lab/out/beta_decay.json",
+        "seats/astra-cutoff-doubling.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:ADBL1",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "dfc46e635d1e0fc2fe504e1060e284ff0d536352aeac6b3507f68a838da95ae0",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "ADBL2",
+      "seat": "GLM",
+      "zone": "Unknown",
+      "cls": "gap",
+      "statement": "For positive nonincreasing cutoff density, pointwise convergence of the doubling ratio to one along all integers is equivalent to slow variation at every fixed positive dilation, including floor effects.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "derived",
+      "evidence": [
+        "SCALE_COMPARISON.md",
+        "seats/astra-cutoff-doubling.md, One dilation suffices"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"SCALE_COMPARISON.md\",\"seats/astra-cutoff-doubling.md, One dilation suffices\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "asymptotic",
+      "fingerprint_hash": "7a0a218887f58737c15ef356f38f393dc969d97f4fe2922c57957ccc71f6ea4f",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "ADBL3",
+      "seat": "GLM",
+      "zone": "Distorted",
+      "cls": "concern",
+      "statement": "On any H successive doublings for fixed k, a loss by factor q<1 occurs at most log(2k/((k-1)delta(2^(H-1))))/log(1/q) times for 0<q<1. A sparse-jump example shows why frequency control alone leaves pointwise convergence open.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "derived",
+      "evidence": [
+        "SCALE_COMPARISON.md",
+        "arXiv:0811.3057",
+        "seats/astra-cutoff-doubling.md, How often can a large loss recur"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"SCALE_COMPARISON.md\",\"arXiv:0811.3057\",\"seats/astra-cutoff-doubling.md, How often can a large loss recur\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "81f4fc9b45b0297eda72d5343fdb4aa775185dd898730caf240101a63fc4e7ff",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "ASPEC1",
+      "seat": "GLM",
+      "zone": "Opposite",
+      "cls": "blindspot",
+      "statement": "For 3-term progression avoidance, the sizes of inclusion-maximal sets form integer intervals at every tested length 1..40. At length 40 there are 364507 maximal sets and all sizes 8..15 occur, including 20 of size 15.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "lab/tsotchke_fit/maximal_spectrum.tsv",
+        "lab/tsotchke_fit/saturation.md",
+        "two C++ enumerators"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:ASPEC1",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "5313d907319d55a446d9995a215732c15aeb348425d51bf55a02c055261e3528",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "K5F7",
+      "seat": "GLM",
+      "zone": "D-flow",
+      "cls": "bug",
+      "statement": "The five-term search accepted period two (word 10) as a seed at cutoff 7 although it contains a progression with step 2. The corrected program validates its lower word and certifies beta_5(D)=16/25 for D=7..24. Separate bit and gap closures cap the finite surplus at 96; the N=19 witness attains it.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "lab/atlas_review_20261130/k5-cutoff7.md",
+        "neon4-dossier/tsotchke-bridge/prefix_k5_and_k4d22.cpp"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/atlas_review_20261130/k5-cutoff7.md\",\"neon4-dossier/tsotchke-bridge/prefix_k5_and_k4d22.cpp\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "construction",
+      "fingerprint_hash": "87ef9e03233d9a43b649da025c4cc7e115fe95d1ce84daa6010759041908b2fd",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -18134,7 +18245,7 @@
       "id": "FO05",
       "seat": "Fable/Opus",
       "zone": "Everything",
-      "cls": "derived",
+      "cls": "gap",
       "statement": "Subadditivity r_k(M+N) <= r_k(M)+r_k(N) against upstream definitions",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
@@ -18162,15 +18273,13 @@
       "fingerprint_hash": "d1ed491aa0631cec69e6a51f90962918ba08f77bd0fe00a1341b188f8b4e9074",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "FO06",
       "seat": "Fable/Opus",
       "zone": "Everything",
-      "cls": "derived",
+      "cls": "gap",
       "statement": "Sparse-defect theorem, \u2115 form: b^bad\u00b7r(2^J) <= a^bad\u00b72^J",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
@@ -18198,15 +18307,13 @@
       "fingerprint_hash": "da01369dcf2af27a3a4fe6d1c1838b2f1ce70e072d19238f414ee253fa9e4e20",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "FO07",
       "seat": "Fable/Opus",
       "zone": "Everything",
-      "cls": "derived",
+      "cls": "gap",
       "statement": "O1\u2032: any monotone 1-Lipschitz subadditive s = N^{1-o(1)} (all r_k, k>=3; all f_{k,D}) is regularly varying of index 1 off a single log-null set, uniformly on compact \u03bb-sets",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
@@ -18234,9 +18341,7 @@
       "fingerprint_hash": "99ca8f981cb4f1fbcb3a838087e955826bb330fdad25fb8c3ac71fbb3978249c",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "FO08",
@@ -18277,7 +18382,7 @@
       "id": "FO09",
       "seat": "Fable/Opus",
       "zone": "Everything",
-      "cls": "derived",
+      "cls": "problem",
       "statement": "\u2203 j \u2208 [3,64]: r_j/r_{j+1} -> 0 along a set of upper natural density >= 1/62 (strengthens FRONTIER liminf)",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
@@ -18305,9 +18410,7 @@
       "fingerprint_hash": "69094dbdf76c7285918e2d12d061dcbec8cc177683f80e004b7b6c22d1ed71d0",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "FO10",
@@ -18689,7 +18792,7 @@
       "id": "FO21",
       "seat": "Fable/Opus",
       "zone": "Everything",
-      "cls": "derived",
+      "cls": "concern",
       "statement": "Pollard-Codex engine = dyadic telescoping (same as FO06/FO07, windowed); method credit to Pollard-Codex (2026-11-27) and the classical literature; FO06 is a kernel-checked instance",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
@@ -18717,9 +18820,7 @@
       "fingerprint_hash": "37a2cd61d6d6e88ac4ecc60f215d83e07ee8f7e289c14ca7bfc85cb89a8d54c9",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "FO22",
@@ -18827,7 +18928,7 @@
       "id": "FO25",
       "seat": "Fable/Opus",
       "zone": "Everything",
-      "cls": "derived",
+      "cls": "gap",
       "statement": "Conditional bridge: OpenAI `QuantitativeDensityTheorem` => formal-conjectures `erdos_142.variants.lower` for all k > 1 (with an adversarial k = 1 failure proof)",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
@@ -18855,15 +18956,13 @@
       "fingerprint_hash": "cae71aa8304a6299b7b3b6d774111fc06e0a69e1369e6ed7cc26618e96743a72",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "FO26",
       "seat": "Fable/Opus",
       "zone": "Everything",
-      "cls": "derived",
+      "cls": "gap",
       "statement": "P1: r_k((2M-1)N) >= r_k(M)r_k(N) => both Matuszewska indices = 1 uniformly in N (all k >= 3)",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
@@ -18892,9 +18991,7 @@
       "fingerprint_hash": "1b38f8d3b3a989fc73ae0418306b46d6b01b33bead35d0cd8e53b5fa68a7d162",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:derived"
-      ]
+      "schema_errors": []
     },
     {
       "id": "FO27",
@@ -18934,7 +19031,7 @@
       "id": "FO28",
       "seat": "Fable/Opus",
       "zone": "Everything",
-      "cls": "speculation",
+      "cls": "blindspot",
       "statement": "Dimension-budget map: 1/\u03b2 \u2208 [2,6] for k = 3; \"Behrend sharp\" \u27fa ~1 dimension per increment",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
@@ -18962,9 +19059,7 @@
       "fingerprint_hash": "8bdd7297a2fe6f7e9015aedf83bfbaaaed14eb3550e99f84f391532691ce3437",
       "merged_from": [],
       "lattice_state": "in",
-      "schema_errors": [
-        "invalid_class:speculation"
-      ]
+      "schema_errors": []
     },
     {
       "id": "FO29",

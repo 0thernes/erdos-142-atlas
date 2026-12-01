@@ -8,6 +8,7 @@ Run:  python scripts/make_standard_docs.py
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 from pathlib import Path
@@ -618,14 +619,15 @@ it was first written, and the merge log records the order.
 
 
 def sha256(p: Path) -> str:
-    h = hashlib.sha256()
-    with p.open("rb") as fh:
-        for c in iter(lambda: fh.read(65536), b""):
-            h.update(c)
-    return h.hexdigest()
+    # These text datasets are published with LF endings under .gitattributes.
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--claims-and-data", action="store_true",
+                        help="Refresh only CLAIMS.md and the research data manifest.")
+    args = parser.parse_args()
     bound_rows = "\n".join(
         "| {id} | {obj} | {bound} | {ay} | {lab} | a sharper published bound, or a certificate that fails |".format(
             id=b["id"], obj=b["object"], bound=b["bound"], ay=b["author_year"], lab=b["label"])
@@ -636,6 +638,8 @@ def main() -> None:
             ev=r["evidence"].replace("|", "/"), st=r["status"], lab=r["label"])
         for r in FINDINGS)
     for rel, body in DOCS.items():
+        if args.claims_and_data and rel != "CLAIMS.md":
+            continue
         text = body.replace("{stamp}", STAMP).replace("{version}", VERSION).replace("{bound_rows}", bound_rows).replace(
             "{finding_rows}", finding_rows)
         path = ROOT / rel
@@ -650,7 +654,7 @@ def main() -> None:
         src = ROOT / rel
         if not src.exists():
             continue
-        for p in sorted(src.rglob("*")):
+        for p in sorted(src.rglob("*"), key=lambda item: item.as_posix()):
             if not p.is_file() or p.name == "MANIFEST.sha256":
                 continue
             if p.suffix not in (".json", ".csv", ".tsv", ".txt"):

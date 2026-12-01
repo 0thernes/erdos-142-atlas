@@ -119,7 +119,7 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 | `DEDUPE.md` | Corecursive deduplication: schema, ten passes, fixed point, the 54/202 lattice case study. |
 | `SELF_MODEL.md` | The three fixed points, the strange loop, the self-audit, the coverage matrix. |
 | `lab/` | Python: exact-value analysis, defect, bounded-difference table, dedupe, tests, outputs. |
-| `seats/` | Seat charters and prompts for Astra, Fable, Neon, GLM. |
+| `seats/` | Contributor charters, reports and evidence for Astra, Fable/Opus, Neon, GLM, Grok and MCode. |
 | `docs/` | Architecture, methods, glossary. |
 | `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md` | Prior work, kept as evidence. |
 | `erdos142-codex-computation/` | Verified finite-range certificates and the 54/202 lattice. |

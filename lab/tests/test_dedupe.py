@@ -194,6 +194,24 @@ class CorecursiveDedupeTests(unittest.TestCase):
             ("B028", ["math_error:B028_states_r3_over_r4_instead_of_r_j_over_r_j_plus_1"]),
         ])
 
+    def test_gr83_class_correction_preserves_seat_claim_and_evidence_label(self) -> None:
+        claims, _ = ingest_repo_claims()
+        opus = {c.id: c for c in claims if c.seat == "Fable/Opus"}
+        original = (ROOT / "seats/opus-report.md").read_text(encoding="utf-8")
+        corrected = {f"FO{i:02d}" for i in (5, 6, 7, 9, 21, 25, 26, 28)}
+        checked = set()
+        for line in original.splitlines():
+            fields = [p.strip() for p in line.strip("|").split("|")]
+            if fields[0] not in corrected:
+                continue
+            cid, authored_class, statement, _, _, label = fields[:6]
+            claim = opus[cid]
+            self.assertIn(authored_class, {"derived", "speculation"})
+            self.assertIn(claim.cls, {"gap", "problem", "concern", "blindspot"})
+            self.assertEqual((claim.statement, claim.proof_status), (statement, label))
+            checked.add(cid)
+        self.assertEqual(checked, corrected)
+
     def test_live_outputs_exist_and_pass_audits(self) -> None:
         p = ROOT / "lab" / "out" / "dedupe.json"
         if not p.exists():

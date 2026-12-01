@@ -666,6 +666,17 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
     # 2. seats/opus-report.md (Fable/Opus markdown table)
     opus_rep = ROOT / "seats" / "opus-report.md"
     if opus_rep.exists():
+        # GR83 preserves the author's class and evidence label in a keyed errata table.
+        # A later change to either field invalidates the historical mapping for that row.
+        class_errata = {}
+        errata_path = ROOT / "lab" / "opus-class-errata.tsv"
+        if errata_path.is_file():
+            with errata_path.open(encoding="utf-8", newline="") as corrections:
+                for row in csv.DictReader((line for line in corrections if not line.startswith("#")), delimiter="\t"):
+                    key = row["id"], row["authored_class"], row["authored_label"]
+                    if key in class_errata or row["graph_class"] not in VALID_CLASSES or not row["reason"]:
+                        raise ValueError(f"Invalid Opus class correction for {row['id']}")
+                    class_errata[key] = row["graph_class"]
         for line in opus_rep.read_text(encoding="utf-8").splitlines():
             if not line.startswith("| FO"):
                 continue
@@ -678,7 +689,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
                 id=cid,
                 seat="Fable/Opus",
                 zone="Meta" if "Lean" in finding or "142.lean" in ev_s else "Everything",
-                cls=cls,
+                cls=class_errata.get((cid, cls, lbl), cls),
                 statement=finding,
                 proof_status=lbl,
                 evidence=evidence,
@@ -925,13 +936,13 @@ def main() -> None:
     }
 
     dedupe_json = OUT / "dedupe.json"
-    dedupe_json.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
+    dedupe_json.write_bytes((json.dumps(output, indent=2) + "\n").encode("utf-8"))
 
     # Write lab/out/coverage.csv (zones x seats)
     cov_csv = OUT / "coverage.csv"
     fieldnames = ["zone"] + first["coverage_seats"] + ["total"]
     with cov_csv.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=fieldnames)
+        w = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
         w.writeheader()
         w.writerows(first["coverage_matrix"])
 

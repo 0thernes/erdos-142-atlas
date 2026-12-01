@@ -69,7 +69,10 @@ jobs:
             diff -u lab/tsotchke_fit/maximal_spectrum.tsv "$RUNNER_TEMP/$source.tsv"
           done
       - name: Rebuild the claim graph from the generated registers
-        run: python -B lab/dedupe.py
+        run: |
+          python -B lab/dedupe.py
+          python -B scripts/make_standard_docs.py --claims-and-data
+          git diff --exit-code -- CLAIMS.md lab/out/dedupe.json lab/out/coverage.csv data/MANIFEST.sha256
       - name: Run tests
         run: python -m unittest discover -s lab/tests -v
       - name: Verify prior certificates

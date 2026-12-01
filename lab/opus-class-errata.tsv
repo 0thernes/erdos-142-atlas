@@ -1,0 +1,11 @@
+# GR83 corrects only the graph classification of these rows from seats/opus-report.md.
+# The first three columns identify the original row; the final two give the editorial class and rationale.
+id	authored_class	authored_label	graph_class	reason
+FO05	derived	proof-checked	gap	The subadditivity lemma fills a formalization gap by establishing the inequality for the upstream maxCard definition (DOSSIER §4, O1).
+FO06	derived	proof-checked	gap	The natural-number lemma supplies the checked multiplicative form of the sparse-defect argument (DOSSIER, H0′).
+FO07	derived	paper-only	gap	O1′ establishes regular variation off a log-null set. The source leaves pointwise control on that exceptional set open (DOSSIER_ROUND2 §§1–2).
+FO09	derived	paper-only	problem	The existential separation leaves a specific research problem for the index j. The seat asks which adjacent pair achieves it (DOSSIER_ROUND2 §4).
+FO21	derived	derived	concern	The row addresses attribution of the shared dyadic argument to Pollard–Codex and earlier literature (DOSSIER_ROUND2 §9).
+FO25	derived	proof-checked	gap	The conditional bridge addresses the formal implication missing in FO04. Its stated premise and trusted-build dependency remain part of the source record.
+FO26	derived	paper-only	gap	The index bounds control increasing dilation. The fixed-dilation question remains open in the source (DOSSIER_ROUND3 §1 and G72).
+FO28	speculation	speculation	blindspot	The author identifies missing dimension accounting as blindspot G66 in DOSSIER_ROUND3 §3. The proposed accounting remains speculative.

@@ -6098,11 +6098,11 @@ findings:
 - id: GR75
   class: bug
   zone: Illogical
-  finding: lab/dedupe.py docstring (line 6) says pass 1 ingests seats/CONFLICTS.tsv; no code reads that file (line 6 is the
-    only mention). conflicts_retained = 1 (internal FO12 vs N05) against 31 CONFLICTS rows at de70a2e. Related to AU10.
-  evidence: lab/dedupe.py:6; lab/out/dedupe.json counts.conflicts_retained
-  next: implement CONFLICTS ingestion or fix the docstring
-  status: open
+  finding: The original graph omitted seats/CONFLICTS.tsv at de70a2e. The current intake preserves every authored conflict
+    row, its columns and status counts separately from ID-to-ID graph edges.
+  evidence: lab/dedupe.py read_conflict_register; seats/CONFLICTS.tsv; lab/out/dedupe.json
+  next: retain the complete authored register alongside inferred edges
+  status: fixed
   label: verified
 - id: GR76
   class: issue
@@ -6182,11 +6182,11 @@ findings:
 - id: GR83
   class: error
   zone: Meta
-  finding: 'seats/opus-report.md puts labels in the class column: FO05, FO06, FO07, FO09, FO21, FO25, FO26 (''derived'') and
-    FO28 (''speculation''). Same defect type as GR28.'
-  evidence: seats/opus-report.md:11,12,13,15,27,31,32,34
-  next: map to a ten-class value; keep the label in its own column
-  status: open
+  finding: The Opus source report used evidence labels as classes in FO05, FO06, FO07, FO09, FO21, FO25, FO26 and FO28. The
+    normalized claim graph supplies a finding class on intake and retains the authored entries and proof labels.
+  evidence: seats/opus-report.md; lab/dedupe.py; lab/out/dedupe.json
+  next: preserve source-class provenance and the separate proof label
+  status: fixed
   label: verified
 - id: GR84
   class: error
@@ -6328,11 +6328,11 @@ findings:
 - id: GR96
   class: issue
   zone: Meta
-  finding: README.md:75 lists seats for 'Astra, Fable, Neon, GLM' only; seats/ also has grok.md, grok-report.md, opus-report.md,
-    mcode.md and mcode-report.md, and the Grok, Opus and MCode lanes have rows in FINDINGS.
-  evidence: README.md:75; seats/
-  next: update the README seat list
-  status: open
+  finding: The README repository map omitted Grok and MCode from the contributor list. Its seats entry now names all six contributor
+    groups, including Fable/Opus.
+  evidence: README.md repository map; seats/grok.md; seats/mcode.md; seats/opus-report.md
+  next: keep the repository map aligned with contributor reports
+  status: fixed
   label: verified
 - id: AS20
   class: problem
@@ -8033,9 +8033,9 @@ findings:
     = 25 certificate, grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N25.json; GR171 current text). Handoff only; Astra''s
     files are not edited. Corrects: GR171 (exported copy).'
   evidence: white-paper/ERDOS_142_ATLAS.json:4192; white-paper/ERDOS_142_ATLAS.csv:411; seats/grok-tsotchke-findings.tsv GR171;
-    grok-dossier/tsotchke-lab results
-  next: Astra lane regenerates the exports
-  status: open
+    grok-dossier/tsotchke-lab results; scripts/verify_academic_pack.py; white-paper/INDEX.md
+  next: 'Closed by the verified paper rebuild: exported GR171 matches the source, and GR203 records the stronger 26-site bound.'
+  status: fixed
   label: verified
 - id: GR197
   class: issue
@@ -8136,17 +8136,12 @@ findings:
 - id: MC23
   class: issue
   zone: Meta
-  finding: 'The Build Standard''s A24 hygiene item now reports ''possible secret found'' on the tracked file neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html
-    line 671, at the 20-character substring AKIA<redacted>. This is a FALSE POSITIVE: the surrounding text is a base64 data
-    URI (the paper deliberately embeds its five PNG figures inline, render_paper.py line 133), and the AWS-key regex matches
-    a random run inside the encoded payload. No credential exists in the repository. The check is deliberately left untouched
-    rather than weakened, so the failure stays visible with its cause instead of being hidden by an exclusion.'
-  evidence: neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html line 671 (inside a data:image/png;base64 payload); neon4-dossier/paper/render_paper.py
-    lines 133-144; scripts/Audit-Repo.ps1 lines 125-130 (the vendored standard's secret regex) and scripts/audit-repo.sh line
-    97; docs/BUILD_STANDARD_COMPLIANCE.md A24 row
-  next: either have the renderer link the figures instead of inlining them, or record the exception in the standard's own
-    audit script upstream; do not add a silent exclusion in this repo
-  status: open
+  finding: At the historical A24 audit the embedded Neon PNG triggered a credential-pattern match. The renderer now references
+    separate images. Synthetic controls verify that scanners still report genuine token patterns in text and in Unicode-named
+    files.
+  evidence: repo-checklist/AUDIT.md; scripts/test_repo_checklist.py; neon4-dossier/paper/render_paper.py
+  next: replay the scanner controls and retain the historical finding
+  status: fixed
   label: verified
 - id: MC24
   class: conflict

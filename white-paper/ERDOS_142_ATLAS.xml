@@ -3878,11 +3878,11 @@ At the original certificate revision `104dee4`, the LF SHA-256 of the C++ verifi
       <zone>Nothing</zone>
       <next>owner: derive witness_dep from evidence, not the row id; re-run tests (not edited here: changes outputs)</next>
     </finding>
-    <finding id="GR75" class="bug" status="open" label="verified">
-      <text>lab/dedupe.py docstring (line 6) says pass 1 ingests seats/CONFLICTS.tsv; no code reads that file (line 6 is the only mention). conflicts_retained = 1 (internal FO12 vs N05) against 31 CONFLICTS rows at de70a2e. Related to AU10.</text>
-      <evidence>lab/dedupe.py:6; lab/out/dedupe.json counts.conflicts_retained</evidence>
+    <finding id="GR75" class="bug" status="fixed" label="verified">
+      <text>The original graph omitted seats/CONFLICTS.tsv at de70a2e. The current intake preserves every authored conflict row, its columns and status counts separately from ID-to-ID graph edges.</text>
+      <evidence>lab/dedupe.py read_conflict_register; seats/CONFLICTS.tsv; lab/out/dedupe.json</evidence>
       <zone>Illogical</zone>
-      <next>implement CONFLICTS ingestion or fix the docstring</next>
+      <next>retain the complete authored register alongside inferred edges</next>
     </finding>
     <finding id="GR76" class="issue" status="open" label="verified">
       <text>dedupe.py seat inference: the GR-&gt;GLM misattribution reported in round 2 is fixed in 5b89380 (dedupe.py:613 at de70a2e maps GR to Grok), but every prefix other than AS/GR still defaults to GLM, so 166 claims incl. S/D/X/B rows written by other seats are attributed to GLM.</text>
@@ -3926,11 +3926,11 @@ At the original certificate revision `104dee4`, the LF SHA-256 of the C++ verifi
       <zone>Weird</zone>
       <next>bump version or tag; document LF-clone verification</next>
     </finding>
-    <finding id="GR83" class="error" status="open" label="verified">
-      <text>seats/opus-report.md puts labels in the class column: FO05, FO06, FO07, FO09, FO21, FO25, FO26 ('derived') and FO28 ('speculation'). Same defect type as GR28.</text>
-      <evidence>seats/opus-report.md:11,12,13,15,27,31,32,34</evidence>
+    <finding id="GR83" class="error" status="fixed" label="verified">
+      <text>The Opus source report used evidence labels as classes in FO05, FO06, FO07, FO09, FO21, FO25, FO26 and FO28. The normalized claim graph supplies a finding class on intake and retains the authored entries and proof labels.</text>
+      <evidence>seats/opus-report.md; lab/dedupe.py; lab/out/dedupe.json</evidence>
       <zone>Meta</zone>
-      <next>map to a ten-class value; keep the label in its own column</next>
+      <next>preserve source-class provenance and the separate proof label</next>
     </finding>
     <finding id="GR84" class="error" status="open" label="verified">
       <text>ATLAS.md:263 (de70a2e) dates Elkin's construction 2008; the paper is Israel J. Math. 184 (2011) (DOI 10.1007/s11856-011-0061-1; SODA 2010 version). ATLAS.md:262-263 print Behrend's natural-log constant 2*sqrt(2 ln 2) = 2.354820 as 2.354 (truncated; rounds to 2.355).</text>
@@ -4004,11 +4004,11 @@ At the original certificate revision `104dee4`, the LF SHA-256 of the C++ verifi
       <zone>Meta</zone>
       <next>future seat</next>
     </finding>
-    <finding id="GR96" class="issue" status="open" label="verified">
-      <text>README.md:75 lists seats for 'Astra, Fable, Neon, GLM' only; seats/ also has grok.md, grok-report.md, opus-report.md, mcode.md and mcode-report.md, and the Grok, Opus and MCode lanes have rows in FINDINGS.</text>
-      <evidence>README.md:75; seats/</evidence>
+    <finding id="GR96" class="issue" status="fixed" label="verified">
+      <text>The README repository map omitted Grok and MCode from the contributor list. Its seats entry now names all six contributor groups, including Fable/Opus.</text>
+      <evidence>README.md repository map; seats/grok.md; seats/mcode.md; seats/opus-report.md</evidence>
       <zone>Meta</zone>
-      <next>update the README seat list</next>
+      <next>keep the repository map aligned with contributor reports</next>
     </finding>
     <finding id="AS20" class="problem" status="accepted" label="computer-assisted">
       <text>Minimum saturated four-term-free size is 7 throughout [12,16] and 8 throughout [17,20], with three minimizers at 20.</text>
@@ -4946,11 +4946,11 @@ At the original certificate revision `104dee4`, the LF SHA-256 of the C++ verifi
       <zone>Meta</zone>
       <next>driver owner: move A02 and A21 to MANUAL_DONE; declare B02 partial (CI runner labels are *-latest)</next>
     </finding>
-    <finding id="GR196" class="conflict" status="open" label="verified">
+    <finding id="GR196" class="conflict" status="fixed" label="verified">
       <text>Astra's white-paper exports still print GR171's superseded decimal 'lim SA_R2(N)/N &lt;= 0.47588195' (white-paper/ERDOS_142_ATLAS.json:4192, ERDOS_142_ATLAS.csv:411), which rounds the bound 109452849/230000000 = 0.475881952... downward (AGRD1), and present that bound as the limiting one. The current Grok round-2 Sherali-Adams bound is lim &lt;= 118697327/250000000 &lt; 0.47478931 (N = 25 certificate, grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N25.json; GR171 current text). Handoff only; Astra's files are not edited. Corrects: GR171 (exported copy).</text>
-      <evidence>white-paper/ERDOS_142_ATLAS.json:4192; white-paper/ERDOS_142_ATLAS.csv:411; seats/grok-tsotchke-findings.tsv GR171; grok-dossier/tsotchke-lab results</evidence>
+      <evidence>white-paper/ERDOS_142_ATLAS.json:4192; white-paper/ERDOS_142_ATLAS.csv:411; seats/grok-tsotchke-findings.tsv GR171; grok-dossier/tsotchke-lab results; scripts/verify_academic_pack.py; white-paper/INDEX.md</evidence>
       <zone>Meta</zone>
-      <next>Astra lane regenerates the exports</next>
+      <next>Closed by the verified paper rebuild: exported GR171 matches the source, and GR203 records the stronger 26-site bound.</next>
     </finding>
     <finding id="GR197" class="issue" status="accepted" label="computer-assisted">
       <text>Top coefficients of the 3-AP independence polynomial at N = 85 (r_3(85) = 24, OEIS A003002): T(85,22) = 280417, T(85,23) = 1306, T(85,24) = 4, so rho = 1306^2/(280417*4) = 1.5206 and the row passes top-coefficient log-concavity. OEIS A334187 holds rows n &lt;= 70 only; priority: unverified. Counted by the C program apfree_count in 936 s. Neon's independent OpenMP counter (neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv, 42926fb) gives the same three coefficients at every N = 70..86 (17 of 17 rows, including the FAIL at N = 74), so rows 71-86 now rest on two implementations.</text>
@@ -4994,11 +4994,11 @@ At the original certificate revision `104dee4`, the LF SHA-256 of the C++ verifi
       <zone>N-flow</zone>
       <next>none; cite 0.47450945 as the current limit bound where the N=25 value is quoted</next>
     </finding>
-    <finding id="MC23" class="issue" status="open" label="verified">
-      <text>The Build Standard's A24 hygiene item now reports 'possible secret found' on the tracked file neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html line 671, at the 20-character substring AKIA&lt;redacted&gt;. This is a FALSE POSITIVE: the surrounding text is a base64 data URI (the paper deliberately embeds its five PNG figures inline, render_paper.py line 133), and the AWS-key regex matches a random run inside the encoded payload. No credential exists in the repository. The check is deliberately left untouched rather than weakened, so the failure stays visible with its cause instead of being hidden by an exclusion.</text>
-      <evidence>neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html line 671 (inside a data:image/png;base64 payload); neon4-dossier/paper/render_paper.py lines 133-144; scripts/Audit-Repo.ps1 lines 125-130 (the vendored standard's secret regex) and scripts/audit-repo.sh line 97; docs/BUILD_STANDARD_COMPLIANCE.md A24 row</evidence>
+    <finding id="MC23" class="issue" status="fixed" label="verified">
+      <text>At the historical A24 audit the embedded Neon PNG triggered a credential-pattern match. The renderer now references separate images. Synthetic controls verify that scanners still report genuine token patterns in text and in Unicode-named files.</text>
+      <evidence>repo-checklist/AUDIT.md; scripts/test_repo_checklist.py; neon4-dossier/paper/render_paper.py</evidence>
       <zone>Meta</zone>
-      <next>either have the renderer link the figures instead of inlining them, or record the exception in the standard's own audit script upstream; do not add a silent exclusion in this repo</next>
+      <next>replay the scanner controls and retain the historical finding</next>
     </finding>
     <finding id="MC24" class="conflict" status="fixed" label="computer-assisted">
       <text>The Klein-bottle claim is now settled in both directions. COMB-040 recomputes r_3^KB(N) exactly for N = 1..24 by two independent routes (a pure-Python bitmask branch and bound and a HiGHS integer programme) with 0 disagreements and 0 witness failures: r_3^KB(20) = 8, so the dossier's VALUE is right, and r_3^KB(N) = r_3(N) for N = 1..19, so the identity it claims on the range it lists does hold. What is wrong is the witness it offers - it contains (2, 11, 20) - and the argument it builds on it, which uses 2(N+2) = 44 where the rule is defined as 2N+2 = 42 and which names a degenerate triple. The claim also labels a 19-number list as the range N = 1..22, so it is three entries short. This closes the open conflict MCC12.</text>
