@@ -57,6 +57,14 @@ For N ≤ 16 there are integral progression-free sets of size at least N/2, whic
 
 **Historical obstruction to one covering method.** The earlier proof established U(20) ≤ 1,198,211/125,000 and a limiting density at most 0.4792844. It also optimized fractional covers using only affine copies of the nine certified lengths 1, 3, 10, 12, 16, 17, 18, 19 and 20 at the costs available then. Matching rational primal and dual certificates give optimal cover costs approximately 11.106508, 11.585688, 12.167506, 12.834173 and 13.074083 for lengths 22–26. Each exceeds half its length. This obstruction applies to that restricted family and those costs. Direct duals on larger blocks subsequently established the strict inequalities above. [Primal and dual cover certificates](../../lab/atlas_review_20261130/cover22_26.json) · [Cover verifier](../../lab/atlas_review_20261130/verify_cover22_26.py) · [Larger-block certificates](../../grok-dossier/tsotchke-lab/sa_r2)
 
+## Exact controls for the COMB-042 quantum walk
+
+At step 40, the Cantor defect pattern gives the largest probability of returning to the origin among all 20 maximum three-term-progression-free subsets of [1,40]. All 20 have 15 sites. The exact maximum is 61024094993/137438953472 (about 0.444009), and only the Cantor pattern attains it. The replay fixes the initial state, coin, phase rule and observation time and computes the amplitudes using integer numerators. The original comparison included two labels for the same Cantor pattern and random progression-free controls with only 9 and 11 sites. [Model, exhaustive census and reproducible comparison](../../lab/comb042_replay/README.md)
+
+The participation number measures how many position-and-coin states carry substantial probability. It equals the reciprocal of the sum of the squared probabilities of those states. Smaller values indicate greater concentration in that basis. The Cantor pattern gives 5.317265 and ranks **16th lowest of 20**. Moving the defect at site 3 to site 2 preserves maximum cardinality and gives the minimum, 2.525265 (both values rounded to six decimal places). Thus a high probability at the origin and concentration across the entire distribution select different defect patterns. [Exact control results](../../lab/comb042_replay/README.md)
+
+Through step 40 the walk stays inside the original simulation window [-60,60]. By step 80 that window has discarded outgoing amplitudes for each of the six archived control rows. Replaying 80 steps on [-80,80] gives total probability exactly one. A phase flip preserves probability in the full walk. The long-time transport law and the proposed scattering mechanism remain open. [Boundary comparison and original source](../../lab/comb042_replay/README.md)
+
 ## Errata and open questions
 
 | Claim under examination | Result of checking |

@@ -75,6 +75,8 @@ jobs:
           git diff --exit-code -- CLAIMS.md lab/out/dedupe.json lab/out/coverage.csv data/MANIFEST.sha256
       - name: Run tests
         run: python -m unittest discover -s lab/tests -v
+      - name: Verify return and participation across all maximum COMB-042 defect sets
+        run: python -B lab/comb042_replay/verify.py
       - name: Verify prior certificates
         working-directory: erdos142-codex-computation
         run: |
