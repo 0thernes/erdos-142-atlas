@@ -1,47 +1,16 @@
-# Limitations - Erdos #142 Atlas
+# Mathematical and computational limits
 
-Real against metaphorical, explicitly. This file exists because the standard asks for it
-(B41) and because a research atlas that hides its limits is a press release.
+Erdős #142 asks for an explicit asymptotic equivalent for the largest size $r_k(N)$ of a $k$-term progression-free subset of an $N$-site interval, at each fixed $k\ge3$. The problem remains open. The atlas records several different extremal quantities. Their hypotheses determine which comparisons are valid. [Problem statement](https://www.erdosproblems.com/142) · [Notation](docs/NOTATION.md)
 
-## What this atlas is not
+| Quantity | Established in the cited sources | Outstanding question |
+|---|---|---|
+| Unrestricted $r_3(N)$ | The exact table reaches $r_3(211)=43$, and $43\le r_3(212)\le44$. For large $N$ the atlas gives an interval for the lower and upper limiting defect exponents. | Determine $r_3(212)$ or give a ratio-one asymptotic formula. [Atlas](ATLAS.md) |
+| Bounded-difference density $\beta_k(D)$ | The consecutive exact cutoff tables reach 51 for triples, 21 for four terms and 24 for five terms. At triple cutoff 52 the certified interval is $[14/65,11/48]$. | Close a remaining upper–lower gap. Finite cutoff values alone cannot select an asymptotic exponent. [Certificates and constructions](papers/suite/FRONTIER-ADDENDUM.md) |
+| Cyclic triple capacities | MCode obtained 52 numeric optima among periods 3 through 60. Six entries in that range and its separate entry at period 177 are null. An independent density argument gives a uniform bound for periods at least 13. | Individual capacities can remain unknown even when a uniform density bound is proved. [Register MCB05](BOUND_ZOO.csv) · [Proof scope](FORMALIZATION.md) |
+| Minimum size of a maximal $k$-progression-free set | For $k\ge4$, size $s$ obeys $N\le s^2$, with $N\le s(s-1)+1$ for odd $s$. | Determine the asymptotic order of the minimum for four terms. Its objective differs from the maximum defining $r_k(N)$. [Proof and finite census](lab/saturation_endpoints/README.md) |
 
-- **Not a solution.** Erdos #142 asks for an asymptotic formula for r_k(N). That formula
-  is unknown, including for k = 3. Nothing here produces one.
-- **Not a proof of the frontier.** The upper bounds are third-party claims with their own
-  statuses. Several rest on unrefereed 2026 preprints (Raghavan, Kiral, the OpenAI
-  manuscript). A "reported" label means "we have not digested it", not "we believe it".
-- **Not peer-reviewed.** No human outside the owner has checked the arguments. The Lean
-  artefacts are kernel-checked; the computations are machine-checked; the prose is not.
+## Verifying a claim
 
-## Metaphor versus result
+The label `proof-checked` applies to the stated Lean declaration and its hypotheses. A computational upper bound may have a separate certificate checker. A periodic witness proves a lower bound once its legality is checked through wraparound. The formal conjecture still contains its declared admission. Published estimates and their proof status are indexed individually. [Formalization](FORMALIZATION.md) · [Claim register](CLAIMS.md)
 
-| Kept as metaphor | Why it is a metaphor |
-|---|---|
-| "The three flows commute" | Only the N/D link is a theorem (the sandwich). "Commutation" has no defined content. See FINDINGS GR54. |
-| "Roth escape" | A precise statement: at D = 12 the extremizer is not 3-term-progression-free. It is not a claim about a "regime". |
-| "State explosion is entropy growth" | states(D) = I_3(2D) is an identity; the causal reading is a metaphor. |
-| RG and spin-glass analogies (PORTALS) | Analogies only. PORTALS rows carry a type column; theorem means imported, not transferred. |
-
-## Numerical limits
-
-- Exact values are known only to N = 211 for k = 3; r_3(212) in {43,44} is open.
-- The bounded-difference table is exact to D = 26 for k = 3; beyond that the exact route
-  is out of reach on this hardware (the constraint graph grows by roughly 1.44x per unit
-  of D).
-- The cyclic Roth function was computed for 59 periods; the tail is not closed. This is
-  the single most important caveat on the Roth-escape result.
-- beta_3(D) fits at D <= 13 do not extrapolate. A power-law fit at small D describes a
-  pre-asymptotic shape, not an exponent.
-
-## Tooling limits
-
-- Lean: built and kernel-checked on Linux; not rebuilt on this Windows machine.
-- No pandoc or weasyprint: the white-paper PDF is rendered by the repo's own script.
-- requirements.txt was empty until this pass (FINDINGS MC13); the build is not yet
-  reproducible from a clean environment.
-
-## What is not claimed anywhere in this repository
-
-That r_3(N) has a known asymptotic formula; that any 2026 AI-generated manuscript is
-correct; that D-flow numerics are independent evidence for an N-flow conjecture; that a
-bounded-period witness search can certify an exact value.
+The source inventory identifies the parser used on each file. Hashes establish byte identity. The publication tests check that chapters, formulas, evidence links and exhibits survive export. Timings in the solver report are specific to the recorded machine, inputs and benchmark procedure. Worldwide priority and outside reproduction require separate evidence. [Source audit](AUDIT_REVIEW.md) · [Edition checks](docs/research/EDITION_CHECKS.md) · [Graph benchmark](lab/mcode_graph_replay.md)

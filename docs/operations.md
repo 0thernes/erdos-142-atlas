@@ -1,4 +1,4 @@
-# Operations - Erdos #142 Atlas
+# Operations for the Erdős #142 atlas
 
 ## Everyday commands
 

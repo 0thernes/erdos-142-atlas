@@ -21,7 +21,7 @@ The regression suite rebuilds small graphs independently from binary tuples and 
 
 **computer-assisted.** The graph builder stores two signed predecessor indices per state in flat arrays. The max-plus recurrence uses two reusable score buffers. Normalized scores are narrowed losslessly before hashing. Tight-cycle reconstruction removes dead ends through the two predecessor tables and chooses the least surviving successor. This preserves the witness ordering used by the original solver.
 
-Each timed case builds the graph, finds its maximum cycle mean, constructs and checks its potential, and extracts a witness. The benchmark then validates the witness and hashes the ordered states, both predecessor arrays, appended bits, potential, exact fraction and periodic word. Verification, hashing, module imports and Python startup are outside the timed interval. The peak working set measures the entire fresh process in MiB. [Benchmark](../mcode-lab/probe/benchmark_graph.py)
+Each timed case builds the graph, finds its maximum cycle mean, constructs and checks its potential, and extracts a witness. The benchmark then validates the witness and hashes the ordered states, both predecessor arrays, appended bits, potential, exact fraction and periodic word. The two word checks, hashing, module imports and Python startup are outside the timed interval. The peak working set measures the entire fresh process in MiB. [Benchmark](../mcode-lab/probe/benchmark_graph.py)
 
 The table gives the median of three fresh processes per implementation and cutoff on one Windows 11 Intel Core Ultra 9 275HX workstation with Python 3.12.10, NumPy 2.5.4 and SciPy 1.18.1. Each case forbids every step from 1 through $D$.
 
@@ -32,7 +32,7 @@ The table gives the median of three fresh processes per implementation and cutof
 
 These two solves sped up by factors of 3.24 and 2.52, respectively. Their combined bounds and witnesses have the same mathematical reach as the originals. The baseline solver's SHA-256 is `a71578084f3036db9c1fde540bfde5caaa65e2831f9043d2810b8a5d84d581ae`. The revised solver's is `c5f507bcc2e1db7ce890ccf808d52216679394ac8ba1092854e583c4ef7f1cf0`.
 
-**verified.** The complete revised verifier finished in 169.0 seconds. It reproduced all 24 certificates, the 256-family table, six extended cutoffs, the period sweep through 40 and 48 comparisons of brute force with integer programming. Its five JSON outputs matched the archived files byte for byte. Hashing the UTF-8 basename, a zero byte and the raw contents of each output in sorted basename order gives SHA-256 `cca34a8d91c924bff4cda66181ffa252285370899bb09fba1fa6b1b94454c7ec`. [Archived results](../mcode-lab/results) · [Complete verifier](../mcode-lab/probe/mcode_verify.py)
+**verified.** A single complete replay took 219.2 seconds with the baseline solver and 169.0 seconds with the revised solver. It reproduced all 24 certificates, the 256-family table, six extended cutoffs, the period sweep through 40 and 48 comparisons of brute force with integer programming. The five JSON outputs from both runs matched the archived files byte for byte. Hashing the UTF-8 basename, a zero byte and the raw contents of each output in sorted basename order gives SHA-256 `cca34a8d91c924bff4cda66181ffa252285370899bb09fba1fa6b1b94454c7ec`. [Archived results](../mcode-lab/results) · [Complete verifier](../mcode-lab/probe/mcode_verify.py)
 
 ## Reproduction
 

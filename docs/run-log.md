@@ -1,4 +1,4 @@
-# Audit trail - Erdos #142 Atlas
+# Audit trail for the Erdős #142 atlas
 
 An append-only record of what was run, what it produced, and what it changed. Newest
 last.

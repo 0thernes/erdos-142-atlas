@@ -19,32 +19,34 @@ For triples on an interval of length $N$, the first Sherali–Adams linear relax
 
 ## Contents
 
-- Part I — The atlas (sections 0–16)
-- Appendix A — Hypotheses (T1–T5, O-C1, D1/D2, E1, S1, N1/N2)
-- Appendix B — Programs and value of information
-- Appendix C — Cross-model register and the state-space identity
-- Appendix D — Formalisation audit and the P10 Lean artifact
-- Appendix E — Myths and corrections
-- Appendix F — Corecursive deduplication
-- Appendix G — The self-model
-- Appendix H — Source spine
-- Appendix I — The Google AI search mine (fidelity, leads, cautions)
-- Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix
-- Appendix K — Exact values of β₃(D) through cutoff 51
-- Appendix L — Ratios of progression-free maxima at different lengths
-- Appendix M — Round-2 SA and the five-tier hierarchy
-- Appendix N — The opposite-regime boundary table
-- Appendix O — Complement triples at maximum sets
-- Appendix P — The new certificate, donor experiments and open questions
-- Appendix Q — Certified densities, coefficient tails and errata
-- Appendix R — Tsotchke repositories, execution and mathematical controls
-- Appendix S — Contributor evidence and reproducibility
-- Appendix T — Proof of the thirteen-cutoff plateau
-- Appendix U — Frontier results, primary benchmarks and contributor evidence
+- [Part I — The atlas](#atlas-part-i)
+- [Appendix A — Hypotheses (T1–T5, O-C1, D1/D2, E1, S1, N1/N2)](#atlas-appendix-a)
+- [Appendix B — Programs and value of information](#atlas-appendix-b)
+- [Appendix C — Cross-model register and the state-space identity](#atlas-appendix-c)
+- [Appendix D — Formalisation audit and the P10 Lean artifact](#atlas-appendix-d)
+- [Appendix E — Myths and corrections](#atlas-appendix-e)
+- [Appendix F — Corecursive deduplication](#atlas-appendix-f)
+- [Appendix G — The self-model](#atlas-appendix-g)
+- [Appendix H — Source spine](#atlas-appendix-h)
+- [Appendix I — The Google AI search mine (fidelity, leads, cautions)](#atlas-appendix-i)
+- [Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix](#atlas-appendix-j)
+- [Appendix K — Exact values of β₃(D) through cutoff 51](#atlas-appendix-k)
+- [Appendix L — Ratios of progression-free maxima at different lengths](#atlas-appendix-l)
+- [Appendix M — Round-2 SA and the five-tier hierarchy](#atlas-appendix-m)
+- [Appendix N — The opposite-regime boundary table](#atlas-appendix-n)
+- [Appendix O — Complement triples at maximum sets](#atlas-appendix-o)
+- [Appendix P — The new certificate, donor experiments and open questions](#atlas-appendix-p)
+- [Appendix Q — Certified densities, coefficient tails and errata](#atlas-appendix-q)
+- [Appendix R — Tsotchke repositories, execution and mathematical controls](#atlas-appendix-r)
+- [Appendix S — Contributor evidence and reproducibility](#atlas-appendix-s)
+- [Appendix T — Proof of the thirteen-cutoff plateau](#atlas-appendix-t)
+- [Appendix U — Frontier results, primary benchmarks and contributor evidence](#atlas-appendix-u)
 
 ---
 
 ## Part I — The atlas
+
+<a name="atlas-part-i"></a>
 
 ### Atlas v2: three renormalisation flows, the defect exponent, and the 2026 correction
 
@@ -214,7 +216,7 @@ Raff and Zeilberger’s printed table ends at D=17 for triples, D=8 for four ter
 
 At `k=3, D=12`, `β=56/177≈0.316384`. The certificate graph has **96,847 states** and **140,840 allowed transitions**. The optimal periodic word has **177 positions**, 56 occupied. The first newly allowed progression has step 13; there are 10 step-13 starts; six occupied runs of length 3 and two of length 4; at least **8 deletions** repair the word to `48/177`. Reoptimising at cutoff 13 gives `6/19≈0.315789`; the difference is `2/3363≈0.000595`. A tiny change in value requires a change of periodic structure (177 → 19). The tight graph has a unique directed cycle up to rotation; the period-19 word first fails at step 19. The canonical lab's own D=19 solve fails with `MemoryError` (`lab/out/beta3_D19.json` is empty); the exact value **is** 8/27, computed by the Neon4 Rust solver and replayed by the independent C++ verifier (`BOUND_ZOO` B052, `lab/neon_plateau_replay/`). The wording matters: "not computed by the canonical lab" is not "open". A bounded-period witness search is a **lower-bound device** (MCode MC05): it can never raise a certified optimum, so the codex period search up to period 68 establishes `β ≥ 8/27`, while the upper bound comes from the potential certificate, not from the search.
 
-**Cutoff 27 is exact (2026-12-01).** `β₃(27)=2/7`, not merely `2/7 ≤ β ≤ 384/1321`. The proof is a strict-prefix weight argument: give each 1 weight 5 and each 0 weight −2; every legal word on steps 1..27 has `7|w|₁ − 2|w| ≤ 30`, and the period-28 word with occupied residues `{0,1,3,4,9,10,12,13}` attains equality and density 2/7. The level enumeration has 79,685 words and dies at length 63; the independent C++ checker agrees. The two maximizing period-28 orbits are `0000000000000011011000011011` and `0000010001100010000010100101`; multiplication by 23 mod 28 relates them, and every maximizing shift-invariant measure is a convex combination of their uniform measures. Priority of the cutoff value and the orbit classification is unverified. This closes the D=27 rung; it does not measure the decay. [`lab/astra_cyclic27`](lab/astra_cyclic27/README.md)
+**Cutoff 27 is exact (2026-12-01).** `β₃(27)=2/7`, not merely `2/7 ≤ β ≤ 384/1321`. The proof is a strict-prefix weight argument: give each 1 weight 5 and each 0 weight −2; every legal word on steps 1..27 has `7|w|₁ − 2|w| ≤ 30`, and the period-28 word with occupied residues `{0,1,3,4,9,10,12,13}` attains equality and density 2/7. The level enumeration has 79,685 words and dies at length 63; the independent C++ checker agrees. The two maximizing period-28 orbits are `0000000000000011011000011011` and `0000010001100010000010100101`; multiplication by 23 mod 28 relates them, and every maximizing shift-invariant measure is a convex combination of their uniform measures. Priority of the cutoff value and the orbit classification is unverified. This closes the D=27 rung; it does not measure the decay. [`lab/astra_cyclic27`](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_cyclic27/README.md)
 
 **The exact ladder reaches 51.** Cutoff 28 has density 8/29, cutoffs 29–36 have density 10/37, and cutoffs 37–38 have density 10/39. At cutoff 39 the integer verifier checks 11,503,082 transition inequalities and gives $13f_{39}(n)\le3n+85$ for every interval length. A twelve-point subset of the cyclic group of order 52 avoids every nonzero step. Consequently every cutoff from 39 through 51 has density exactly 3/13. Global priority is unverified. [Exact certificate and construction](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md) · [Earlier ladder](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_density/README.md) At 52 a strict drop is now certified. For 52 through 64 the current enclosure is 14/65 to 11/48. [Drop and replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff52-lower.md)
 
@@ -268,11 +270,13 @@ Section 3.3 records that the `D = 12` extremizer's first newly allowed progressi
 
 For p > 13, a fully progression-free residue set lifts periodically to an integer set avoiding each step 1 through 13. Its density therefore cannot exceed β₃(13)=6/19. At p=13 exhaustive enumeration gives 4/13 < 6/19. The cyclically admissible six-site witness at p=19 attains 6/19, so the maximum over **all** p ≥ 13 follows even with gaps in the cyclic sweep. [Two boundary witnesses and exhaustion at 13](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/verify_cyclic_coverage.py) · [Cutoff-13 upper certificate](https://github.com/0thernes/erdos-142-atlas/blob/main/erdos142-codex-computation/certificates.json)
 
-**The dichotomy.** For every cutoff `1 <= D <= 16` **except D = 12**, the certified extremizer of `beta_3(D)` is a genuine 3-term-progression-free set: its first progression difference equals its period, and its density is exactly `cap_3(Z_p)/p` at the optimal period. At **D = 12** it is not. The extremizer has 56 residues in `Z_177` and *contains* a 3-term progression of common difference 13, while the best fully progression-free density at any period `p >= 13` is `cap_3(Z_19)/19 = 6/19`. Hence
+**The dichotomy.** For each $1\le D\le16$ except $D=12$, a certified maximizing word of period $p$ has cyclic support avoiding every nonzero residue step. Its periodic extension to the integers first contains a triple at step $p$. At $D=12$ the maximizing word occupies 56 residues modulo 177 and contains a triple of step 13. The cyclic bound above gives
 
-    alpha_{3,12} - max_{p >= 13} cap_3(Z_p)/p = 56/177 - 6/19 = 2/3363,
+$$
+\beta_3(12)-\max_{p\ge13}\frac{\operatorname{cap}_3(\mathbb{Z}/p\mathbb{Z})}{p}=\frac{56}{177}-\frac{6}{19}=\frac{2}{3363}.
+$$
 
-the same margin as the 56/177 -> 6/19 drop of Section 3.3, reached by a different route.
+Section 3.3 obtains the same difference by increasing the cutoff from 12 to 13.
 
 **Reading.** This is the sharpest available evidence that `beta_k` is a *shadow* of `r_k` and not a rescaled copy. As D grows, the local optimum increasingly exploits the restriction to *small* differences instead of Roth-type avoidance: a set of 56 residues in `Z_177` that is locally 3-AP-free but globally full of progressions. It is a direct, computable instance of the D-flow and the N-flow being different objects - which is exactly what GR26 says when it rules out D-flow numerics as independent evidence for an N-flow conjecture.
 
@@ -289,9 +293,9 @@ The jump `12 -> 177 -> 19` breaks any assumption that the period grows smoothly 
 
 **Cross-checks.** `alpha_{3,14..16} = 6/19` agrees with B043, computed by a different route, with the same period-19 word. `cap_3(Z_27) = 8` exactly, and the Neon period-27 word has 8 ones - an independent agreement between a HiGHS MILP on the cyclic group and the Rust/C++ route. All 24 pre-existing certificates, both frontier lists (13 minimal families at 4/9, 19 maximal families above 4/9) and all 19 recorded witnesses were reproduced by a separate solver with separate certificate checkers.
 
-**Limits.** The comparison is exact for periods `p <= 60` and for `p = 177` where the solver resolves it. Periods beyond that are not closed here; Roth's theorem makes `cap_3(Z_p)/p -> 0`, but with an ineffective threshold, so no claim is made about the tail. Computing `cap_3(Z_p)` for even `p` requires the degenerate difference `d = p/2` to be included (an arithmetic progression of common difference `p/2` is the genuine integer progression `x, x+p/2, x+p`); omitting it over-counts the cap and would manufacture a spurious escape at every cutoff. Values past the published range: `alpha_{4,7} = alpha_{4,8} = 6/11`, `alpha_{5,6} = 11/17`. Three of the nineteen recorded higher-density witnesses are valid but **not tight** and are superseded in `mcode-lab/results/frontier_classification.json`.
+**Limits.** The cyclic sweep computes individual capacities at the periods recorded in its solver output. The cutoff-13 argument above bounds the density at every larger period, including those where the individual capacity remains unknown. Computing `cap_3(Z_p)` for even `p` requires the degenerate difference `d = p/2` to be included (an arithmetic progression of common difference `p/2` is the genuine integer progression `x, x+p/2, x+p`); omitting it over-counts the cap and would manufacture a spurious escape at every cutoff. Values past the published range: `alpha_{4,7} = alpha_{4,8} = 6/11`, `alpha_{5,6} = 11/17`. Three of the nineteen recorded higher-density witnesses are valid but **not tight** and are superseded in `mcode-lab/results/frontier_classification.json`.
 
-Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOUND_ZOO, `MCC01-MCC03` in seats/CONFLICTS.tsv; evidence under `mcode-lab/`. Erdos #142 remains open; nothing here improves a bound on `r_k(N)`.
+Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOUND_ZOO, `MCC01-MCC03` in seats/CONFLICTS.tsv; evidence under `mcode-lab/`. Erdős #142 remains open; nothing here improves a bound on `r_k(N)`.
 
 
 ---
@@ -621,6 +625,8 @@ The coverage matrix (zones × sources) is the self-portrait. The empty cells are
 
 # Appendix A — Hypotheses (T1–T5, O-C1, D1/D2, E1, S1, N1/N2)
 
+<a name="atlas-appendix-a"></a>
+
 Every hypothesis has: statement, evidence, falsification, status, label. Status is open unless stated. The five candidate truths T1–T5 are the macro-hypotheses; O-C1, D1/D2, E1, S1, N1/N2 are the local ones.
 
 ---
@@ -771,6 +777,8 @@ A proof of T-exponent with θ=1/6 is not a proof of #142. A proof of T-relative 
 
 # Appendix B — Programs and value of information
 
+<a name="atlas-appendix-b"></a>
+
 Fifteen programs. Each has a question, a first experiment, a success criterion, a failure mode, a cost (S/M/L), and a value-of-information (VOI: H/M/L). The ordering is by VOI, not by ease.
 
 ---
@@ -823,6 +831,8 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 **Why.** Non-optimal substructure is a structural obstruction to recursive search and proof strategies.
 
 ## P6 — The saturation dual (VOI M, cost L)
+
+**Proof-checked for every interval length.** Let an inclusion-maximal set avoiding progressions of length $k\ge4$ have $s$ sites in an interval of length $N$. Then $N\le s^2$, and odd $s$ satisfies $N\le s(s-1)+1$. In particular, for $N\ge22$ the set has at least six sites. The order of growth of the minimum four-term size remains open here. [Proof, parity argument and independent enumeration](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/saturation_endpoints/README.md)
 
 **Exact sizes for triples.** Two exhaustive programs agree on every size and multiplicity of an inclusion-maximal set for each interval of length 1 through 40. Within this range, every size between the minimum and the maximum occurs. [Full table and reproduction](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/tsotchke_fit/saturation.md)
 
@@ -930,6 +940,8 @@ The "meta-arm" studies the portfolio itself; the allocation is the fixed point o
 
 # Appendix C — Cross-model register and the state-space identity
 
+<a name="atlas-appendix-c"></a>
+
 The sibling dossiers produced by the other model seats, with the dedupe status of each headline item. This is the working instance of `DEDUPE.md`: same object, independent implementations, merged only where the continuation matches.
 
 | Sibling | What it is | Date |
@@ -1013,10 +1025,13 @@ This is corecursive deduplication in action: three seats computed the same seque
 
 # Appendix D — Formalisation audit and the P10 Lean artifact
 
+<a name="atlas-appendix-d"></a>
+
 The atlas uses Lean both to audit the formulation of Erdős #142 and to prove auxiliary results. The following statements have different mathematical inputs. Each link leads to the declaration with its complete hypotheses.
 
 | Lean declaration | Mathematical content | Evidence supplied separately |
 |---|---|---|
+| `CutoffWindow.density_sandwich` and `window_threshold` (in `Erdos142Patched`) | A padded extremizer gives a lower density bound. Every window of at most $(k-1)(D+1)$ sites gives an upper bound. The next window admits a progression with step $D+1$. | The sandwich assumes a rational density satisfying the atlas specification. Lean checks both inequalities and the sharp window criterion for arbitrary $k\ge2$. [Proof and scope](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/CutoffWindow.md) |
 | `Erdos142Patched.r_is_interval_maximum` | For every $N$ and $k\ge1$, an admissible subset of $[0,N)$ has exactly $r(k,N)$ sites, and every admissible subset has at most that many. | Both directions follow from the recursion in the patched model. [Maximum proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/IntervalMaximum.lean) · [Axiom audit](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/out/lean_axioms.log) |
 | `CosetCounterexample.heisenberg_four_counterexample`, `heisenberg_counterexample` and `seven_bad_and_good` | In the order-64 Heisenberg group, explicit four- and five-term progressions satisfy the corresponding cardinality bound on every cyclic coset. In the cyclic group of order seven, two three-element sets passing the same bounds differ in whether they contain a triple. | Lean checks the cyclic capacities, the witnesses and the inequalities over all starts and increments. [Formal counterexamples](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/CosetCounterexample.lean) · [Independent enumeration](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/coset_cuts.py) |
 | `SparseSteps.OneThree.maximum_formula` | For triples with prescribed steps 1 and 3, the exact maximum at length $n$ is $\lceil 4n/7\rceil$ except at $n=5$, where it is 4. | The finite upper and lower bounds are both proved. [Theorem](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/sparse_formal/OneThreeDensity.lean) |
@@ -1174,9 +1189,15 @@ Astra's seat report `seats/astra-formula-audit.md` (Mathlib, against the host fo
 
 The `3 ≤ k` hypothesis is (as of this artifact) present only here; the upstream template and Astra's grammar file do not add it. Proposed upstream patch: `hk : 3 ≤ k` + a chosen grammar + the Astra positivity observation.
 
+## Maximal sets on integer intervals
+
+**Proof-checked.** For $k\ge4$, adjoining a missing point to a maximal $k$-progression-free set completes a progression. Two terms on one side of that point give $x=2u-v$. Counting representations by parity yields $N\le s(s-1)+1$ for odd $s$, where $N$ is the interval length and $s$ the set size. A three-term counterexample identifies the role of the hypothesis on $k$. The seven declarations have a kernel replay and individual axiom reports. [Statement, assumptions and replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/saturation_endpoints/README.md)
+
 ---
 
 # Appendix E — Myths and corrections
+
+<a name="atlas-appendix-e"></a>
 
 Twenty misreadings, each with the correction and the source. This file is the antidote to the telephone game.
 
@@ -1291,6 +1312,8 @@ Twenty misreadings, each with the correction and the source. This file is the an
 ---
 
 # Appendix F — Corecursive deduplication
+
+<a name="atlas-appendix-f"></a>
 
 The multi-model collaboration produces overlapping claims. The merge is not a text merge; it is a **fixed-point computation on a typed claim graph**. This file specifies the schema, the ten passes, the cycle taxonomy, the fixed-point theorem, and the 54/202 case study.
 
@@ -1441,6 +1464,8 @@ The self-portrait is the heatmap of these cells. The atlas is judged by the qual
 
 # Appendix G — The self-model
 
+<a name="atlas-appendix-g"></a>
+
 This file is the atlas looking at itself. It records the three fixed points, the strange loop, the self-audit, the coverage matrix, and the atlas's own claims. It is not decoration; it is the only way to keep a problem whose answer is a function and whose formal statement is a hole from becoming either trivial (`F = r`) or infinite (every formula).
 
 ---
@@ -1563,6 +1588,8 @@ Those eight cells are the next eight programs. The atlas is complete when they a
 
 # Appendix H — Source spine
 
+<a name="atlas-appendix-h"></a>
+
 The source spine. Tiers: **P** primary (the actor's own record / the paper / the data), **S** reputable secondary (edited/expert), **W** weak (self-published, aggregator, AI-generated, unreviewed). Dates are fetch/publication dates; all fetched 2026-11-29 unless noted.
 
 | ID | Source | Date | Tier | URL | Supports |
@@ -1645,6 +1672,8 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
 
 # Appendix I — The Google AI search mine (fidelity, leads, cautions)
 
+<a name="atlas-appendix-i"></a>
+
 **What it is.** A 59-block Google AI research session on Erdős #142 (368,978 chars, 30 URLs), supplied by the owner. It spans the statement, Behrend/KM, the Lean loophole, higher-order obstructions, Hardy fields, the integer-dimension ripple (refuted: GR97/98), mixed-radix grids, slice rank, reverse mathematics, statistical mechanics, ultraproducts, tropical geometry, optimal transport, topos/HoTT/ZFC, small-N computations, and 25 unorthodox variants.
 
 **What it is worth.** Three things: (1) a correct map of the *formalization* problem; (2) three live leads — the variational-constant measure optimization, the digit-weight construction search (not EHPS's mechanism), and the Lasserre+window+shell hybrid; the ripple is refuted (GR97/98); (3) a cautionary list of stale numbers that the fidelity audit now blocks.
@@ -1679,6 +1708,8 @@ The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (
 ---
 
 # Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix
+
+<a name="atlas-appendix-j"></a>
 
 The November 30, 2026 Pacific audit matched 17 public repositories from the personal account and 10 from the organization against the local corpus. Each GitHub repository ID occurs once. Three are forks and 24 are original repositories under the GitHub fork classification. The corpus holds 27 Git checkouts and four separate website captures. Of the checkouts, 26 matched their public default-branch heads. Universal Law Graph's remote branch was 70 commits ahead of its local checkout. The checked inventory records both revisions, technical source blobs, repository IDs and the scope of each assessment. [Pinned catalog](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-tsotchke-catalog.tsv) · [ULG comparison](https://github.com/Tsotchke-Corporation/ulg/compare/d3f7d9180...68093b69)
 
@@ -1756,6 +1787,8 @@ The unrestricted extremal function $r_k(N)$ requires an asymptotic formula acros
 ---
 
 # Appendix K — Exact values of β₃(D) through cutoff 51
+
+<a name="atlas-appendix-k"></a>
 
 Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7, D=28 = 8/29, D=29..36 = 10/37, D=37..38 = 10/39, and D=39..51 = 3/13. [Upper and lower proofs](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md)
 
@@ -1911,6 +1944,8 @@ The exact range 1 through 51 has 13 strict decreases and 14 constant runs. The l
 
 # Appendix L — Ratios of progression-free maxima at different lengths
 
+<a name="atlas-appendix-l"></a>
+
 **Status: derived; depends on the unrefereed Raghavan 2026 preprint. Liminf, unnamed j, not a limit.** This is the atlas's closest statement to Erdős's own ratio question.
 
 ## Statement
@@ -1957,6 +1992,8 @@ So the separation is a genuine asymptotic statement, but it is **not numerically
 ---
 
 # Appendix M — Round-2 SA and the five-tier hierarchy
+
+<a name="atlas-appendix-m"></a>
 
 **Seat:** Neon 4 (Gemini)  
 **Date:** 2026-11-30 PT  
@@ -2027,6 +2064,8 @@ Uses **only Python 3 standard library integer arithmetic** (zero SciPy, zero Num
 
 # Appendix N — The opposite-regime boundary table
 
+<a name="atlas-appendix-n"></a>
+
 **ABDY1 Â· error Â· derived Â· fixed.** The previous GA12/GA18 interpretation said that deleting the midpoint sufficed for every $k\ge\lceil(N+1)/2\rceil$ with $k\le N$. At $N=7,k=4$, the interval progressions of step one have unique common site 4. The additional progression $1,3,5,7$ misses it. Two deletions are necessary and sufficient. The original experiment already reports 5. Its table also gives $r_6(11)=9$. [Original data](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/out/experiments.json) Â· [Earlier statement](https://github.com/0thernes/erdos-142-atlas/blob/24d254e/lab/EXPERIMENTS_2026-11-30.md)
 
 For integers $k\ge3$ and $1\le N\le2k$, the number of attaining subsets counts reflections separately.
@@ -2058,6 +2097,8 @@ The run checked 2,544 interval/length pairs and 99 previously stored experimenta
 
 # Appendix O — Complement triples at maximum sets
 
+<a name="atlas-appendix-o"></a>
+
 **ACMP1 · problem · computer-assisted · accepted.** The owner's transcript, variant 16 at line 1800, asks for the minimum number of ordinary three-term progressions in the complement of a maximum progression-free subset. The count can vary for the very same interval and maximum size. The first example is $N=7$. Both $\{1,2,4,5\}$ and $\{1,2,6,7\}$ maximize size at four, but their complements contain zero triples and one triple, respectively. At $N=39$ the range is 102 through 118 in the sense of minimum and maximum over 307 attaining sets. At $N=40$ the corresponding extrema are 110 and 113 across 20 sets. The table gives the minimum, maximum and two attaining sets at each length through 40. It does not assert that every intermediate count occurs. [Source definition](https://github.com/0thernes/erdos-142-atlas/blob/main/Google%20AI%20Search%20Ideas.txt#L1798-L1803) · [All sizes and witnesses](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_complement/census.tsv)
 
 There is a short identity that explains what changes. Write $T=\lfloor(N-1)^2/4\rfloor$ for the number of interval triples, $d(v)$ for the number through a site, and $d(u,v)$ for the number through a pair. For any three-term-free set $A$,
@@ -2073,6 +2114,8 @@ Run `python -B lab/astra_complement/count.py --verify`. SHA-256 of the self-cont
 ---
 
 # Appendix P — The new certificate, donor experiments and open questions
+
+<a name="atlas-appendix-p"></a>
 
 **Edition date:** November 30, 2026 in California and December 1 in Manila. This review uses the owner's Google research transcript, the six named research seats, the public source repositories, and replayable local computations. Erdős asks for a relative asymptotic for the largest subset of an interval avoiding nonconstant progressions of a fixed length. That question remains open. [Original problem and references](https://www.erdosproblems.com/142)
 
@@ -2142,6 +2185,8 @@ The Neon Lean core has 40 audited theorem declarations. Its native and independe
 ---
 
 # Appendix Q — Certified densities, coefficient tails and errata
+
+<a name="atlas-appendix-q"></a>
 
 **Scope.** For fixed k at least three, Erdős asks for an asymptotic formula for the largest size r_k(N) of a subset of the integer interval [1,N] that contains no nonconstant k-term arithmetic progression. It remains open. Here we establish finite and restricted results, compare the mathematical claims with primary references, and identify which parts of the computations have been checked independently. Git tags and commit IDs distinguish concurrently produced contributions. The dated Google handoffs are historical evidence. [Problem and bibliography](https://www.erdosproblems.com/142) · [Original question](https://www.renyi.hu/~p_erdos/1981-16.pdf)
 
@@ -2251,6 +2296,8 @@ Eshkol enumerated the endpoint cases in Appendix R. Its differentiation experime
 
 # Appendix R — Tsotchke repositories, execution and mathematical controls
 
+<a name="atlas-appendix-r"></a>
+
 November 30, 2026. Independent implementations are valuable when different descriptions of the same arithmetic object can fail in different ways. This appendix uses Eshkol to challenge a proposed atlas theorem by exhaustively enumerating ordinary subsets. It also identifies which projects can support larger investigations, the provenance of experiments on those projects, and the boundary between algorithmic evidence and an asymptotic proof.
 
 The broader public inventory contains 30 repositories. GitHub identified the other three when queried for membership outside the personal account. They are mattneel/tuizr, ubernaut/obliterate and what-social-construct/homotopical-encrypt. The 27-account comparison below covers the personal and corporate repositories mirrored locally. Grok also published Eshkol and Rosette Wire certificate receipts and a native Moonlab annealing experiment. [GitHub public membership listing](https://api.github.com/users/tsotchke/repos?type=member&per_page=100) · [Expanded research report](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/TSOTCHKE_MAP.md)
@@ -2338,6 +2385,8 @@ A repository's presence in this table records coverage and provenance. Experimen
 
 # Appendix S — Contributor evidence and reproducibility
 
+<a name="atlas-appendix-s"></a>
+
 This audit follows the research record through Git revision `056b43a42fc7aeee3c9e82894024cc8db6757b1f` on 30 November 2026, Pacific time. The December 1, 00:05 Manila briefing describes an earlier state of the same research day. Model names below identify the contributors credited in the deposited records. Authorship metadata alone cannot establish independence. A distinct implementation, a new certificate verifier, and a second run of the same program each provide different evidence. [Audited tree](https://github.com/0thernes/erdos-142-atlas/tree/056b43a42fc7aeee3c9e82894024cc8db6757b1f) · [Seat provenance](https://github.com/0thernes/erdos-142-atlas/blob/056b43a42fc7aeee3c9e82894024cc8db6757b1f/seats/PROVENANCE.md)
 
 The unrestricted problem asks for asymptotic information on the largest subset of an interval of length $N$ avoiding *every* nonconstant $k$-term arithmetic progression. Write its cardinality as $r_k(N)$. The atlas's exact density ladder concerns a different quantifier. For a fixed step bound $D$, let $f_D(n)$ be the largest number of sites in an interval of length $n$ avoiding three-term progressions of steps 1 through $D$. The limiting density is $\beta_3(D)$. Large certified changes in this quantity can coexist with the unresolved unrestricted asymptotic. [Original problem](https://www.erdosproblems.com/142) · [Raff and Zeilberger, 2009](https://arxiv.org/abs/0907.2831)
@@ -2390,6 +2439,8 @@ After the source pin, the later Neon revision sharpened the cutoff-39 upper boun
 
 # Appendix T — Proof of the thirteen-cutoff plateau
 
+<a name="atlas-appendix-t"></a>
+
 **APFX2 · problem · computer-assisted · fixed.** For every integer 39 ≤  D ≤ 51, the largest limiting density avoiding all arithmetic triples with differences in [1,D] equals 3/13. At D=39 the finite certificate gives 13 f₃₉(n) ≤ 3n+85 for every interval length. The proof also bounds f_D(n) throughout the plateau. The first unresolved cutoff in this calculation is 52. The result concerns fixed common differences. Priority beyond the checked literature is unverified. [Published finite model](https://arxiv.org/abs/0907.2831)
 
 ## Upper certificate
@@ -2434,6 +2485,8 @@ At the original certificate revision `104dee4`, the LF SHA-256 of the C++ verifi
 ---
 
 # Appendix U — Frontier results, primary benchmarks and contributor evidence
+
+<a name="atlas-appendix-u"></a>
 
 **30 November 2026, Pacific time.** This addendum updates the record tables, novelty assessment, contributor credits and open questions in Paper I, edition 3.0. Repository evidence through revision **53faf82** supplies the baseline. The COMB-042 replay supplies the additional second-moment ranking. The COMB-043 section incorporates revision **02dd73e**, and Table 2 includes Grok’s tighter four-term upper bound from **19bda11**. Erdős #142 asks for an asymptotic equivalent for the largest progression-free subset of an interval when every positive common difference is allowed. That question remains open for each fixed progression length $k\ge3$. [Paper I](https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/E142-P1-Main-White-Paper.md) · [Edition corrections](https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/ERRATA-v0.4.0.md) · [Baseline tree](https://github.com/0thernes/erdos-142-atlas/tree/53faf82ac127175390d4e1c64de14ea31bdd8516) · [Erdős #142](https://www.erdosproblems.com/142)
 
@@ -2517,6 +2570,15 @@ All four modulus-five COMB-044 runs timed out with an empty size field. For addi
 
 ## Which statements Lean proves
 
+**Proof-checked.** Fix a progression length $k\ge2$ and a difference cutoff $D\ge0$. Suppose a rational number $\beta$ satisfies the limiting-density specification for these parameters. Lean proves
+
+$$
+\frac{r_k(n)}{n+D}\;\le\;\beta\;\le\;\frac{r_k(m)}{m}
+\qquad(n+D>0,\quad 1\le m\le(k-1)(D+1)).
+$$
+
+For the lower bound, repeat an extremal unrestricted block followed by $D$ empty sites. For the upper bound, an interval of $m$ sites in the displayed range is too short for a $k$-term progression with step $D+1$. One additional site accommodates $0,D+1,\ldots,(k-1)(D+1)$. This proves sharpness for agreement of the two admissibility predicates. At $k=3$, $D=1$, both maxima on five sites equal four even though the predicates differ. Determining the unrestricted asymptotic or an exact cutoff density requires additional evidence. [Lean statements, proof and attribution](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/CutoffWindow.md)
+
 **Two prescribed steps.** Let $f(n)$ be the maximum size of a subset of $[0,n)$
 that contains no arithmetic triple of step 1 or 3. Lean proves the exact value
 at every length. It gives $f(n)=\lceil4n/7\rceil$ for $n\ne5$, and $f(5)=4$.
@@ -2574,5 +2636,8 @@ leave all three fractions undetermined.
 **Verified SAT receipts.** The archived lower witnesses realize 326 known finite $r_k(N)$ values. For $k=3,4,5,6$, coverage starts at $N=1$ and ends at $N=77,67,102,80$, respectively. Fourteen upper thresholds exceed $N$. For the remaining 312 cases, Astra independently reconstructed Grok's SAT inputs and regenerated proof traces whose hashes matched the historical record. The drat-trim checker accepted all 312. Of these, 296 have nonempty traces totalling 66,721,254 proof lines, and 16 follow by unit propagation on the input. At **aad99fa**, Grok completed the separate LRAT replay. All 312 cases matched the archived CNF and DRUP hashes and received `s VERIFIED UNSAT` from cake_lpr. The counts by progression length are 75, 64, 98 and 75. The checker certifies the encoded clause sets. The translation from progressions to clauses has a separate encoding audit. [Astra's input reconstruction](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_audit/encoding-proof.md) · [Witness and trace audit](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-closure.md) · [Per-case trace receipts](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_audit/trace-replay.tsv) · [Pinned LRAT receipts](https://github.com/0thernes/erdos-142-atlas/blob/aad99fa1131d73f0e2b5cba51ffa18f5f7910bba/grok-dossier/lab/verified_sat/results.jsonl)
 
 **Proof-checked at the cited revision.** Grok's supplementary Lean files prove the block-gluing step $\mathtt{exists\_free\_not\_summable}$ and the three-term no-power-law assertion $\mathtt{three\_noPowerLaw}$. The supplementary files also prove the conditional implication from the formal statement of Erdős #3 to $r_k(N)=o(N/\log N)$ for $k>1$. The handoff records the three standard axioms for these declarations. The original quarantined drafts and the open statement of Erdős #142 retain their separately reported proof status. [Lean handoff, theorem names and run receipt](https://github.com/0thernes/erdos-142-atlas/blob/53faf82ac127175390d4e1c64de14ea31bdd8516/grok-dossier/lean-ci/proofs/HANDOFF.md)
+## Inclusion-maximal sets and parity
+
+**Proof-checked.** Let $S\subseteq\{0,\ldots,N-1\}$ be inclusion-maximal among the sets avoiding progressions of $k\ge4$ terms, and put $s=|S|$. A point outside $S$ completes a progression with at least two terms on the same side. Taking the nearest two on that side gives $x=2u-v$ with $u,v\in S$. Points of $S$ themselves arise by taking $u=v=x$. Thus $N\le s^2$. Moreover $x$ and $v$ have the same parity. If $s$ is odd, the smaller parity class in $S$ has at most $(s-1)/2$ points and must represent an interval class of at least $\lfloor N/2\rfloor$ points. Consequently $N\le s(s-1)+1$. In particular every such set on at least 22 sites has at least six members. At three terms the missing midpoint of $\{0,2\}$ in $\{0,1,2\}$ shows why the representation argument requires four terms. The growth rate of the minimum four-term size remains unsettled in this atlas. [Lean declarations, independent enumeration and prior work](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/saturation_endpoints/README.md)
 
 ---

@@ -1,40 +1,21 @@
-# FAQ - Erdos #142 Atlas
+# Frequently asked questions about Erdős #142
 
-**Is Erdos #142 solved?** No. It asks for an asymptotic formula for r_k(N), the largest
-subset of [N] with no non-trivial k-term arithmetic progression. No such formula is
-known, not even for k = 3. This repository is a map of the answer's absence.
+**What does Erdős #142 ask?** For fixed $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no $k$-term arithmetic progression with positive common difference. The question asks for an explicit function $g_k$ such that $r_k(N)/g_k(N)\to1$ as $N\to\infty$. It remains open even for $k=3$. [Problem statement](https://www.erdosproblems.com/142)
 
-**What is r_k(N)?** The largest size of a subset of {1,...,N} containing no non-trivial
-k-term AP. For k = 3 this is the classical Salem-Spencer problem.
+**Why do sources give different prize amounts?** The problem registry records offers of 10,000 USD in 1981 and 1,000 USD in 1997. It separately attributes the question about the order of magnitude to the 1980 survey and a 1999 collection. That question asks for bounds within constant factors. [Problem history and sources](https://www.erdosproblems.com/history/142)
 
-**Why is a prize attached?** Erdos offered 10,000 USD in 1981 for an asymptotic formula
-and 1,000 USD in a 1997 source for the related but weaker order-of-magnitude question.
-The registry notes the inconsistency as FINDINGS S07.
+**What does $\beta_k(D)$ measure?** Restrict the positive common difference to $1,\ldots,D$. Then $\beta_k(D)$ is the limiting maximum proportion of an interval that can be occupied while avoiding these progressions. For fixed $k$ and $D$, the limit is rational and a periodic construction attains it. [Cutoff tables and sources](../papers/suite/FRONTIER-ADDENDUM.md)
 
-**What is beta_k(D)?** The largest density of a set of integers containing no k-term AP
-whose common difference is at most D. It is the bounded-difference local object: a shift
-of finite type whose maximum density is rational and computable.
+**How does the cutoff density compare with $r_k(N)$?** For integers $k\ge3$ and $D\ge1$, set $L=(k-1)D+1$ and $\delta_k(n)=r_k(n)/n$. The following bounds hold.
+$$
+\beta_k(D)\le\delta_k(L)\le\left(1+\frac{D}{L}\right)\beta_k(D).
+$$
+On an interval of length $L$, every $k$-term progression has common difference at most $D$. For the other inequality, repeat an optimal $L$-site word, placing $D$ empty sites between copies. [Scale comparison](../SCALE_COMPARISON.md)
 
-**What is the sandwich?** beta_k(D) <= delta(L_D) <= (1 + D/L_D) beta_k(D), where
-L_D = (k-1)D + 1 and delta(N) = r_k(N)/N. It is the only rigorous bridge between the
-bounded-difference world and the unrestricted one.
+**Why is cutoff 12 unusual for triples?** A period-177 witness attaining $\beta_3(12)=56/177$ contains a triple of difference 13. For comparison, among periods $p\ge13$ the largest density of a cyclic set avoiding triples of all nonzero residue differences is $6/19$. The exact difference is $2/3363$. [Cyclic convention, proof and limitations](../papers/suite/FRONTIER-ADDENDUM.md)
 
-**What is the Roth escape?** At D = 12 the extremal set is not free of 3-term
-progressions - it contains one of difference 13 - while every other cutoff up to 16 has a
-genuinely progression-free extremizer. See ATLAS.md section 3.7.
+**Where can I check a theorem or manuscript?** The claim register and formalization guide identify mathematical statements, proof files, computed cases, and literature reports. Each Lean theorem carries its hypotheses, and the axiom audit records which of the patched conjecture declarations still depend on an admission. [Claim register](../CLAIMS.md) · [Formalization guide](../FORMALIZATION.md)
 
-**Why does 56/177 matter?** Because 56/177 - 6/19 = 2/3363: a change of six parts in ten
-thousand in density, bought by reorganising the period from 177 to 19.
+**How do I add a finding?** Follow the claim schema and seat rules, then record the source, proof or executable check. [Agent instructions](../AGENTS.md) · [Merge protocol](../seats/MERGE_PROTOCOL.md)
 
-**Is any 2026 AI-generated paper accepted?** No. The OpenAI manuscript, the Pollard-Codex
-manuscript and the Kiral manuscript are labelled by provenance and tier; none has been
-digested by a human referee.
-
-**How do I add a finding?** Write seats/<seat>-report.md with the claim table, then run
-the merge passes in seats/MERGE_PROTOCOL.md. Never edit another seat's file.
-
-**How do I check the repository against the Build Standard?**
-pwsh scripts/Audit-Repo.ps1 -Path . - report only, never blocking.
-
-**Where do I start reading?** README.md, then AGENTS.md, then ATLAS.md. The registers
-(FINDINGS.tsv, BOUND_ZOO.csv) are machine-readable companions.
+**How do I reproduce the checks?** Start with the repository quickstart. The checklist gives the scanner commands and explains how the publication checks differ from mathematical proof. [Quickstart](../README.md#quickstart) · [Repository checklist](../repo-checklist/README.md)

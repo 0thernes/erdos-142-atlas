@@ -47,7 +47,7 @@ Seat tables merged into `FINDINGS.tsv` by `gen_tables.py`: `seats/grok-google-ai
 | `grok-dossier/open_issues_sweep.tsv` | `id` (OI…), `class`, `label`, `status` (open, fixed, partly fixed, deferred), `owner`, `item`, `evidence`, `next` |
 | `grok-dossier/errata_status.tsv` | `id` (E01–E27), `recorded` (release), `status`, `owner`, `note`, `checked_at` (commit) |
 | `grok-dossier/alex_only.tsv` | `id` (AX…), `item`, `why_alex_only` |
-| `grok-dossier/white-paper-build/lc_table.json` | a list of rows `[N, r_3(N), T(N,r-2), T(N,r-1), T(N,r), rho, PASS/FAIL, source]`: the top three coefficients of the 3-AP independence polynomial and rho = T(N,r-1)^2 / (T(N,r-2) T(N,r)); log-concavity at the top holds when rho >= 1 |
+| `grok-dossier/white-paper-build/lc_table.json` | a list of rows `[N, r_3(N), T(N,r-2), T(N,r-1), T(N,r), rho, PASS/FAIL, source]`: the top three coefficients of the 3-AP independence polynomial, where $r=r_3(N)$. When $r\ge2$, the ratio is $\rho=T(N,r-1)^2/(T(N,r-2)\,T(N,r))$. Log-concavity at index $r-1$ holds exactly when $\rho\ge1$ |
 
 The two generated views of these inputs are `grok-dossier/OPEN_ISSUES_REGISTER.md` and `docs/ERRATA.md` (`python grok-dossier/tools/make_open_issues.py`; `--check` exits 1 if either is stale).
 

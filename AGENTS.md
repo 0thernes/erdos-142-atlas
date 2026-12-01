@@ -39,7 +39,7 @@ Maintain the most complete, falsifiable, deduplicated map of the possibility spa
 - **Bounded differences:** `β_3(D)` for D=1..16 is `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19, 6/19, 6/19, 6/19`; `β_4(7)=β_4(8)=6/11`; `β_5(6)=11/17`. Certified by an independent route (MCode seat, MC04/MCB04).
 - **New cutoff frontier (November 30 PT).** The exact interval-cutoff ladder reaches 51. At 39 the universal bound is `13 f_39(n) <= 3n + 85`. A period-52 construction gives density 3/13 through 51. See [proof and replay](lab/astra_prefix_crosscheck/cutoff39.md).
 - **Cutoff plateau:** Neon 4 computed `β_3(D)=8/27` for `19≤D≤26`. A separate C++ implementation checks all D=19 upper inequalities and the same periodic word through D=26. See `lab/neon_plateau_replay/`.
-- **Roth escape:** the extremizer of `β_3(12)=56/177` is **not** a 3-term-progression-free set: it contains a step-13 triple, while the best fully progression-free density at any period >= 13 is `cap_3(Z_19)/19 = 6/19`; margin `2/3363`. For every other cutoff D<=16 the extremizer IS progression-free. The D-flow extremizers leave the Roth regime at exactly one cutoff (MCode seat, MC03).
+- **Roth escape (MC03).** At $D=12$ the maximizing period-177 word has density $56/177$ and contains a triple of step 13. Among all periods $p\ge13$, the largest density of a cyclic support avoiding every nonzero residue step is $6/19$, attained at period 19. The difference is $2/3363$. For each other cutoff $1\le D\le16$, at least one certified maximizing word has triple-free cyclic support. [Proof and cyclic convention](papers/suite/FRONTIER-ADDENDUM.md)
 - **Bounded-period searches are lower-bound devices:** a period-bounded witness search can never raise a certified optimum, so it cannot decide the question it is used to decide (MCode seat, MC05).
 - **The three flows:** N (density increment), D (bounded differences), k (digital staircase). The scale comparison holds for fixed k off a log-density-zero set. The ordinary k and N density limits give 0 and 1 in opposite orders. See seats/astra-diagonal-limits.md.
 
@@ -52,7 +52,7 @@ ATLAS.md                   master synthesis (the long read)
 FINDINGS.tsv               live findings register, ten classes
 BOUND_ZOO.csv              live bound register with sources and proof status
 ZONES.csv                  80 lenses (20 zones x 4)
-PORTALS.csv                60 adjacent domains
+PORTALS.csv                88 adjacent-domain entries
 HYPOTHESES.md              T1-T5, O-C1, D1/D2, entropy/saturation/no-limit
 PROGRAMS.md                15 programs, first experiments, VOI
 FORMALIZATION.md           Lean audit, vacuity, bugs, #3 status
@@ -106,6 +106,7 @@ opus-dossier/              Opus lab, Lean vacuity proof, source captures
 Local Python is at `C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe` and is not on `PATH` in this workspace.
 
 ```powershell
+$py = (py -3.12 -c "import sys; print(sys.executable)")
 & $py scripts\gen_tables.py
 & $py lab\analysis.py
 & $py -m unittest discover -s lab\tests -v

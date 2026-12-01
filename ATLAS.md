@@ -221,11 +221,13 @@ Section 3.3 records that the `D = 12` extremizer's first newly allowed progressi
 
 For p > 13, a fully progression-free residue set lifts periodically to an integer set avoiding each step 1 through 13. Its density therefore cannot exceed β₃(13)=6/19. At p=13 exhaustive enumeration gives 4/13 < 6/19. The cyclically admissible six-site witness at p=19 attains 6/19, so the maximum over **all** p ≥ 13 follows even with gaps in the cyclic sweep. [Two boundary witnesses and exhaustion at 13](lab/atlas_review_20261130/verify_cyclic_coverage.py) · [Cutoff-13 upper certificate](erdos142-codex-computation/certificates.json)
 
-**The dichotomy.** For every cutoff `1 <= D <= 16` **except D = 12**, the certified extremizer of `beta_3(D)` is a genuine 3-term-progression-free set: its first progression difference equals its period, and its density is exactly `cap_3(Z_p)/p` at the optimal period. At **D = 12** it is not. The extremizer has 56 residues in `Z_177` and *contains* a 3-term progression of common difference 13, while the best fully progression-free density at any period `p >= 13` is `cap_3(Z_19)/19 = 6/19`. Hence
+**The dichotomy.** For each $1\le D\le16$ except $D=12$, a certified maximizing word of period $p$ has cyclic support avoiding every nonzero residue step. Its periodic extension to the integers first contains a triple at step $p$. At $D=12$ the maximizing word occupies 56 residues modulo 177 and contains a triple of step 13. The cyclic bound above gives
 
-    alpha_{3,12} - max_{p >= 13} cap_3(Z_p)/p = 56/177 - 6/19 = 2/3363,
+$$
+\beta_3(12)-\max_{p\ge13}\frac{\operatorname{cap}_3(\mathbb{Z}/p\mathbb{Z})}{p}=\frac{56}{177}-\frac{6}{19}=\frac{2}{3363}.
+$$
 
-the same margin as the 56/177 -> 6/19 drop of Section 3.3, reached by a different route.
+Section 3.3 obtains the same difference by increasing the cutoff from 12 to 13.
 
 **Reading.** This is the sharpest available evidence that `beta_k` is a *shadow* of `r_k` and not a rescaled copy. As D grows, the local optimum increasingly exploits the restriction to *small* differences instead of Roth-type avoidance: a set of 56 residues in `Z_177` that is locally 3-AP-free but globally full of progressions. It is a direct, computable instance of the D-flow and the N-flow being different objects - which is exactly what GR26 says when it rules out D-flow numerics as independent evidence for an N-flow conjecture.
 
@@ -242,7 +244,7 @@ The jump `12 -> 177 -> 19` breaks any assumption that the period grows smoothly 
 
 **Cross-checks.** `alpha_{3,14..16} = 6/19` agrees with B043, computed by a different route, with the same period-19 word. `cap_3(Z_27) = 8` exactly, and the Neon period-27 word has 8 ones - an independent agreement between a HiGHS MILP on the cyclic group and the Rust/C++ route. All 24 pre-existing certificates, both frontier lists (13 minimal families at 4/9, 19 maximal families above 4/9) and all 19 recorded witnesses were reproduced by a separate solver with separate certificate checkers.
 
-**Limits.** The comparison is exact for periods `p <= 60` and for `p = 177` where the solver resolves it. Periods beyond that are not closed here; Roth's theorem makes `cap_3(Z_p)/p -> 0`, but with an ineffective threshold, so no claim is made about the tail. Computing `cap_3(Z_p)` for even `p` requires the degenerate difference `d = p/2` to be included (an arithmetic progression of common difference `p/2` is the genuine integer progression `x, x+p/2, x+p`); omitting it over-counts the cap and would manufacture a spurious escape at every cutoff. Values past the published range: `alpha_{4,7} = alpha_{4,8} = 6/11`, `alpha_{5,6} = 11/17`. Three of the nineteen recorded higher-density witnesses are valid but **not tight** and are superseded in `mcode-lab/results/frontier_classification.json`.
+**Limits.** The cyclic sweep computes individual capacities at the periods recorded in its solver output. The cutoff-13 argument above bounds the density at every larger period, including those where the individual capacity remains unknown. Computing `cap_3(Z_p)` for even `p` requires the degenerate difference `d = p/2` to be included (an arithmetic progression of common difference `p/2` is the genuine integer progression `x, x+p/2, x+p`); omitting it over-counts the cap and would manufacture a spurious escape at every cutoff. Values past the published range: `alpha_{4,7} = alpha_{4,8} = 6/11`, `alpha_{5,6} = 11/17`. Three of the nineteen recorded higher-density witnesses are valid but **not tight** and are superseded in `mcode-lab/results/frontier_classification.json`.
 
 Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOUND_ZOO, `MCC01-MCC03` in seats/CONFLICTS.tsv; evidence under `mcode-lab/`. Erdős #142 remains open; nothing here improves a bound on `r_k(N)`.
 

@@ -7,11 +7,11 @@ repository's AI components are model seats, not a runtime dependency.
 
 | Component | Pin | Where | Budget |
 |---|---|---|---|
-| Astra 6.2 (GPT) | seat charter | seats/astra.md | one report per session, <= 2000 words |
-| Fable 5.2 / Opus 5.5 (Claude) | seat charter | seats/fable.md | one report per session, <= 2000 words |
-| Neon 4 (Gemini) | seat charter | seats/neon.md | one report per session, <= 2000 words |
-| GLM 5.3 Abliterated Max (OpenCode Go) | seat charter | seats/glm.md | one report per session, <= 2000 words |
-| MCode (MiniMax Code) | seat charter | seats/mcode.md | one report per session, <= 2000 words |
+| Astra 6.2 (GPT) | seat charter | seats/astra.md | one report of at most 2,000 words per session |
+| Fable 5.2 / Opus 5.5 (Claude) | seat charter | seats/fable.md | one report of at most 2,000 words per session |
+| Neon 4 (Gemini) | seat charter | seats/neon.md | one report of at most 2,000 words per session |
+| GLM 5.3 Abliterated Max (OpenCode Go) | seat charter | seats/glm.md | one report of at most 2,000 words per session |
+| MCode (MiniMax Code) | seat charter | seats/mcode.md | one report of at most 2,000 words per session |
 
 ## Budget policy
 

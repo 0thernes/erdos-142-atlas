@@ -38,6 +38,10 @@ def git_names(root, *args):
     return {os.fsdecode(name) for name in git(root, *args).split(b"\0") if name}
 
 
+def reject_nonfinite(token):
+    raise ValueError(f"{token} is not a JSON number")
+
+
 def committed_files(root, revision):
     entries = []
     for item in git(root, "ls-tree", "-rz", revision).split(b"\0"):
@@ -117,13 +121,13 @@ def inspect_bytes(name, raw, symlink=False):
                 tokens = sum(1 for _ in tokenize.generate_tokens(io.StringIO(text).readline))
             elif ext == ".json":
                 method = "JSON"
-                json.loads(text)
+                json.loads(text, parse_constant=reject_nonfinite)
             elif ext == ".jsonl":
                 method = "JSON lines"
                 for line_n, line in enumerate(text.splitlines(), 1):
                     if line.strip():
                         try:
-                            json.loads(line)
+                            json.loads(line, parse_constant=reject_nonfinite)
                         except ValueError as exc:
                             raise ValueError(f"line {line_n}: {exc}") from exc
             elif ext == ".toml":

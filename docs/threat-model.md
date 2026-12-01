@@ -1,4 +1,4 @@
-# Threat model - Erdos #142 Atlas
+# Threat model for the Erdős #142 atlas
 
 This is a research artefact with no server, no user data and no secrets. The realistic
 failure modes are epistemic, not technical.
