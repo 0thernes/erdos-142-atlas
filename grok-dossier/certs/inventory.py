@@ -99,6 +99,14 @@ def rows() -> list[dict[str, str]]:
         "note": "kernel-checked in both Mathlib and core Lean",
     })
     out.append({
+        "id": "R3_43_MODEL",
+        "claim": "Ergezer's 43-site witness satisfies the actual N=211 and N=212 target-43 CNFs",
+        "kind": "witness",
+        "label": "computer-assisted",
+        "evidence": "grok-dossier/lab/r3_212/model-replay.json; grok-dossier/lab/r3_212/check_model.py",
+        "note": "All 549147 and 552951 clauses respectively hold under complete site and counter assignments. The target-44 negative model control leaves that instance open.",
+    })
+    out.append({
         "id": "R3_212",
         "claim": "r_3(212) in {43,44}",
         "kind": "unchecked",
