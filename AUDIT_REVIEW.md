@@ -1,8 +1,8 @@
 # Repository source audit
 
-Source: d3a84cda2218667449de44d18a7ce5f2386cd99d.
+Source: 01face2c3485a8e0a0eaaaeee6c15c5a5dd2360a.
 
-**1,584 paths**, 53,841,352 bytes, 381,855 decoded text lines, 474,214 Python tokens. 4 file diagnostics. The registers contain 535 findings and 124 bounds.
+**1,590 paths**, 53,933,514 bytes, 383,446 decoded text lines, 477,938 Python tokens. 4 file diagnostics. The registers contain 542 findings and 124 bounds.
 
 Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records the original SHA-256. Text-only entries received an encoding and line scan. Python was compiled and tokenized without executing it. CSV and TSV checks establish quoting syntax. The document pass parses YAML streams and walks the PDF page trees. Image assets receive byte hashes here. The [publication checks](docs/research/EDITION_CHECKS.md) and [Lean builds](FORMALIZATION.md) exercise those artifacts separately. A file passing these checks still needs mathematical review of its claims.
 
@@ -10,41 +10,41 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 
 | Folder | Paths | Bytes | Text lines |
 |---|---:|---:|---:|
-| (root) | 74 | 3,030,210 | 19,464 |
+| (root) | 74 | 3,037,443 | 19,480 |
 | .cursor | 1 | 754 | 18 |
-| .github | 10 | 22,246 | 555 |
+| .github | 10 | 22,803 | 565 |
 | LICENSES | 1 | 149 | 1 |
 | data | 1 | 2,800 | 29 |
-| docs | 34 | 249,938 | 2,412 |
+| docs | 34 | 255,376 | 2,432 |
 | erdos142-codex-computation | 6 | 42,953 | 1,370 |
 | erdos142-opus-computation | 263 | 5,420,278 | 84,430 |
 | evals | 1 | 2,578 | 75 |
 | examples | 1 | 1,142 | 16 |
 | google-ai-search | 9 | 219,010 | 1,029 |
-| grok-dossier | 223 | 2,337,815 | 16,296 |
-| lab | 258 | 2,877,771 | 57,128 |
-| lean | 14 | 54,977 | 1,230 |
+| grok-dossier | 223 | 2,354,239 | 16,602 |
+| lab | 262 | 2,905,104 | 57,764 |
+| lean | 15 | 65,398 | 1,463 |
 | mcode-lab | 47 | 571,043 | 10,871 |
-| neon4-dossier | 109 | 7,123,229 | 30,890 |
+| neon4-dossier | 109 | 7,029,131 | 30,888 |
 | opus-dossier | 35 | 273,300 | 8,046 |
-| papers | 158 | 4,220,382 | 19,776 |
-| repo-checklist | 7 | 179,715 | 3,692 |
+| papers | 158 | 4,228,835 | 19,813 |
+| repo-checklist | 8 | 182,507 | 3,749 |
 | reports | 1 | 282,105 | 1,246 |
 | research_notes | 186 | 13,803,145 | 67,719 |
-| scripts | 48 | 524,920 | 6,402 |
+| scripts | 48 | 528,736 | 6,437 |
 | seats | 46 | 1,016,430 | 4,201 |
 | tsotchke | 32 | 534,654 | 9,552 |
-| white-paper | 19 | 11,049,808 | 35,407 |
+| white-paper | 19 | 11,153,601 | 35,650 |
 
 ## Coverage by check
 
 | Check | Paths |
 |---|---:|
 | CSV | 143 |
-| JSON | 218 |
+| JSON | 219 |
 | JSON lines | 20 |
 | PDF page tree | 25 |
-| Python compile+tokenize | 308 |
+| Python compile+tokenize | 310 |
 | TOML | 5 |
 | TSV | 40 |
 | XML | 4 |
@@ -52,7 +52,7 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 | ZIP CRC | 5 |
 | binary | 22 |
 | gzip CRC | 6 |
-| text | 774 |
+| text | 777 |
 
 ## Diagnostics
 

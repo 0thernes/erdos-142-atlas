@@ -1,19 +1,25 @@
 # Change in inventory coverage
 
-Comparison with the inventory deposited at `5a6c3ee53081dfd3274c13cdd52f21cd517c890b`. [New inventory and source revision](AUDIT_REVIEW.md)
+Comparison with the inventory deposited at `0c9bc3f182a9448b2c0c25480260d550269f40e3`. [New inventory and source revision](AUDIT_REVIEW.md)
 
 Added and removed paths describe the difference between the two inventories. Earlier working-tree inventories included local files outside the published Git snapshot. A change in coverage can also reflect the scanner's recognition of additional source formats.
 
 | Metric | Previous inventory | New inventory | Delta |
 |---|---:|---:|---:|
-| Files | 1584 | 1584 | +0 |
-| MB | 53.82 | 53.84 | +0.02 |
-| Text lines | 381,642 | 381,855 | +213 |
-| Added paths | — | 0 | |
+| Files | 1584 | 1590 | +6 |
+| MB | 53.84 | 53.93 | +0.09 |
+| Text lines | 381,855 | 383,446 | +1,591 |
+| Added paths | — | 6 | |
 | Removed paths | — | 0 | |
 
 ## Added paths (first 80)
 
+- `lab/cutoff22-23-55/gap-history.md`
+- `lab/cutoff22-23-55/gap_history_check.cpp`
+- `lab/tests/test_grok_ladder_replay.py`
+- `lab/tests/test_prefix_dump.py`
+- `lean/GapHistory.lean`
+- `repo-checklist/A25_REPLAY.json`
 
 ## Removed paths
 
@@ -35,13 +41,13 @@ Added and removed paths describe the difference between the two inventories. Ear
 | `examples` | 1 | 1 | +0 |
 | `google-ai-search` | 9 | 9 | +0 |
 | `grok-dossier` | 223 | 223 | +0 |
-| `lab` | 258 | 258 | +0 |
-| `lean` | 14 | 14 | +0 |
+| `lab` | 258 | 262 | +4 |
+| `lean` | 14 | 15 | +1 |
 | `mcode-lab` | 47 | 47 | +0 |
 | `neon4-dossier` | 109 | 109 | +0 |
 | `opus-dossier` | 35 | 35 | +0 |
 | `papers` | 158 | 158 | +0 |
-| `repo-checklist` | 7 | 7 | +0 |
+| `repo-checklist` | 7 | 8 | +1 |
 | `reports` | 1 | 1 | +0 |
 | `research_notes` | 186 | 186 | +0 |
 | `scripts` | 48 | 48 | +0 |
