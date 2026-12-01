@@ -163,6 +163,8 @@ img { max-width: 100%; }
 .page { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.25rem 4rem; }
 .inner { max-width: 84rem; margin-inline: auto; }
 a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skip-nav { position: fixed; z-index: 20; inset-inline-start: 1rem; top: -8rem; padding: .5rem .8rem; background: var(--bg); color: var(--accent); }
+.skip-nav:focus { top: 1rem; }
 
 .sitebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.4rem; margin-bottom: 1.6rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); font: 500 .86rem/1.4 var(--font-ui); }
 .sitebar .brand { color: var(--fg); font: 700 .95rem/1.4 var(--font-display); letter-spacing: -.01em; text-decoration: none; }
@@ -223,6 +225,7 @@ table.ladder caption { caption-side: bottom; color: var(--fg-muted); font: 400 .
 .toc li.open > .toc-sub { display: grid; }
 .toc-sub a { grid-template-columns: 2.1rem minmax(0, 1fr); padding: .2rem .4rem; color: var(--fg-muted); font-size: .78rem; font-weight: 400; }
 
+.prose { overflow-wrap: anywhere; }
 .prose > p, .prose > ul, .prose > ol, .prose > blockquote { max-width: var(--measure); }
 .prose p, .prose li { overflow-wrap: anywhere; }
 .prose p { margin: 0 0 1.05em; }
@@ -354,6 +357,7 @@ def sitebar_html(active: str, notes_url: str | None = None) -> str:
     if notes_url is None:
         notes_url = file_url("research_notes/Erd\u0151s 142 Opus research dossier/")
     return (
+        '<a class="skip-nav" href="#page-heading">Skip site navigation</a>\n'
         '<div class="sitebar">\n'
         '  <a class="brand" href="index.html">Erd\u0151s #142 Atlas</a>\n'
         '  <nav aria-label="Site">\n'
@@ -492,7 +496,7 @@ def companion_body(title: str, active: str, inner: str) -> str:
 %s
 <header class="masthead">
   <p class="notice">AI-assisted working document, not peer-reviewed.</p>
-  <h1>%s</h1>
+  <h1 id="page-heading" tabindex="-1">%s</h1>
   <p class="meta">%s <a href="index.html#research-contributors">Contributors and evidence</a>.</p>
 </header>
 <main class="doc">
@@ -827,7 +831,7 @@ def build():
 %(sitebar)s
 <header class="masthead">
   <p class="notice">%(banner)s</p>
-  <h1>%(h1)s</h1>
+  <h1 id="page-heading" tabindex="-1">%(h1)s</h1>
   <p class="status">%(status)s</p>
   <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s
