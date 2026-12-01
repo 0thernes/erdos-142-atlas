@@ -10,6 +10,18 @@ import live_status
 
 
 class PagesTests(unittest.TestCase):
+    def test_public_credit_and_evidence(self):
+        import build_site
+
+        page = build_site.current_status_html()
+        self.assertIn("multi-AI", build_site.CREDIT)
+        self.assertNotIn("Opus", build_site.CREDIT)
+        register = json.loads((build_site.ROOT / "grok-dossier/pages/contributors.json").read_bytes())
+        for lane in register["lanes"]:
+            self.assertIn(lane["name"], page)
+        for mark in ("research-synthesis", "DeepSeek", "B050"):
+            self.assertIn(mark, page)
+
     def test_missing_companion_and_anchor_are_rejected(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)

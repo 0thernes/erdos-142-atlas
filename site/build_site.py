@@ -15,6 +15,8 @@ are generated from the live registers so the published site cannot go stale.
 `python site/build_site.py --check` confirms that the committed HTML matches a
 fresh build. Needs markdown-it-py (see site/requirements.txt).
 """
+from __future__ import annotations
+
 import argparse
 import hashlib
 import html
@@ -126,7 +128,7 @@ FIGURE = """
     <span class="tick" style="left:33.3333%">1/6</span>
     <span class="tick last" style="left:100%">1/2</span>
   </div>
-  <figcaption>Here \u03b8\u2083 is any limiting value of log log(N/r\u2083(N)) / log log N, the exponent of the shortfall, drawn to scale from 0 to 1/2. Upper bounds on r\u2083 move the left end: 1/12 is Kelley and Meka's refereed bound, 1/9 is an arXiv-only preprint, and 1/6 is Raghavan's unrefereed preprint. Behrend-type constructions fix the right end at 1/2. Whether a single \u03b8\u2083 exists is open, and an asymptotic formula needs far more than this exponent.</figcaption>
+  <figcaption>Here \u03b8\u2083 is any limiting value of log log(N/r\u2083(N)) / log log N, the exponent of the shortfall, drawn to scale from 0 to 1/2. Upper bounds on r\u2083 move the left end: 1/12 is Kelley and Meka's refereed bound, 1/9 is an arXiv-only preprint, and 1/6 is Raghavan's unrefereed preprint. Behrend-type constructions give an upper bound of 1/2 on every such limiting value. Whether a single \u03b8\u2083 exists is open, and an asymptotic formula needs far more than this exponent.</figcaption>
 </figure>
 """
 
@@ -170,6 +172,9 @@ a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 2px
 .masthead { display: grid; gap: 1rem; padding-bottom: 1.6rem; margin-bottom: 1.9rem; border-bottom: 1px solid var(--line); }
 .notice { justify-self: start; margin: 0; padding: .4rem .7rem; border-radius: 4px; background: var(--warn-soft); color: var(--warn); font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
 h1 { margin: 0; max-width: 24em; font: 700 clamp(1.75rem, 1.15rem + 2.4vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.status dl { margin: .5rem 0 1rem; }
+.status dt { margin-top: .85rem; font-weight: 650; }
+.status dd { margin: .15rem 0; }
 .status { margin: 0; max-width: var(--measure); padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; line-height: 1.55; }
 .current { max-width: none; border-color: var(--accent); background: var(--accent-soft); }
 .current h2 { margin: 0 0 .55rem; font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
@@ -370,6 +375,16 @@ def _fmt_counts(counter: dict, order: list, always: list | None = None) -> str:
     return ", ".join(bits)
 
 
+def finite_frontier_summary(facts: dict) -> str:
+    inventory = {r["id"]: r for r in facts["inventory"]}
+    claim = inventory["R3_212"]["claim"].replace(" in ", " ∈ ")
+    model = facts["r3_212_model"]
+    evidence = "The archive contains no passing receipt for the 43-site assignment at N = 212."
+    if model is not None and "R3_43_MODEL" in inventory:
+        evidence = f"A complete 43-site assignment satisfies all {model['clauses']:,} clauses at N = 212."
+    return f"The register reports {claim}. {evidence} The 44-site threshold remains undecided."
+
+
 def current_status_html() -> str:
     f = live_facts()
     b22 = f["beta4_22"]
@@ -386,17 +401,10 @@ def current_status_html() -> str:
         _fmt_counts(fs, ["open", "fixed", "accepted", "refuted", "unknown"]),
     )
     cake = "%d/%d" % (f["cake_verified"], f["cake_claimed"])
-    r3 = "unchecked; this repository has no certifying proof log"
-    for row in f["inventory"]:
-        if row.get("id") == "R3_212":
-            note = (row.get("note") or "").split(";")[0].strip()
-            label = row.get("label") or "unchecked"
-            r3 = "%s. %s" % (label, note) if note else label
-            break
+    lower = f["behrend_lower"]
     rows = [
         ("Erd\u0151s #142",
-         "Open. Nothing here is a proof of an asymptotic formula, or of an order of magnitude, "
-         "for r_k(N) at any k \u2265 3."),
+         "Open for each fixed k ≥ 3. The target is an explicit function asymptotic to r_k(N). The β entries below restrict the allowed common differences."),
         ("\u03b2_4(22)",
          "%s, %s (%s; register %s). A weaker 23/55 upper certificate remains valid but is not tight."
          % (b22["bound"], b22["type"], b22["label"], b22["id"])),
@@ -408,21 +416,21 @@ def current_status_html() -> str:
          "14/65 \u2264 \u03b2_3(D) \u2264 11/48 (register %s)."
          % (b351["id"], b352["id"])),
         ("k = 3 literature",
-         "Upper: Kelley\u2013Meka (FOCS 2023, refereed) gives a (log N)^{1/12} defect; "
-         "Raghavan (arXiv:2603.27045, unrefereed preprint) narrows the defect-exponent window to [1/6, 1/2]. "
-         "Lower: Elsholtz\u2013Hunter\u2013Proske\u2013Sauermann (arXiv:2406.12290; "
-         "\u201cDuke Math. J., to appear\u201d per author pages, unpublished, no DOI). "
-         "The refereed Behrend-type constant is 2.354820."),
+         "Raghavan's preprint (Theorem 1.4) gives the upper bound with exponent 1/6 on "
+         "log N / log log N. The resulting defect-exponent window is [1/6, 1/2]. "
+         "EHPS obtained the Behrend-type coefficient 2√ln(24/7). "
+         "555tery's locally replayed Lean result gives %s (%s)."
+         % (lower["bound"].replace(">=", "≥").replace("-C sqrt(log N)", "−C√(ln N)").replace("sqrt(ln", "√(ln"), lower["id"])),
         ("SAT certificates",
-         "cake_lpr %s on the committed finite r_k(N) upper bounds." % cake),
+         "Archived checker receipts: %s finite r_k(N) upper-bound cases. This site build does not replay the proofs." % cake),
         ("Lean coverage",
-         "%d rows: %s. Open statements are recorded in GrokChallenges.lean as definitions and "
+         "%d rows in the Grok paper-coverage table: %s. Open statements are recorded in GrokChallenges.lean as definitions and "
          "propositions, with no sorry."
          % (f["coverage_total"], cov_txt)),
         ("Findings register", find_txt + " in FINDINGS.tsv."),
-        ("r_3(212)", r3.rstrip(".") + "."),
+        ("r_3(212)", finite_frontier_summary(f)),
     ]
-    trs = "\n  ".join("<tr><th>%s</th><td>%s</td></tr>" % (th, td) for th, td in rows)
+    trs = "\n  ".join("<tr><th>%s</th><td>%s</td></tr>" % (esc(th), esc(td)) for th, td in rows)
     html = (
         '<section class="status current" aria-labelledby="live-status">\n'
         '  <h2 id="live-status">Status as of this revision (generated from the live registers)</h2>\n'
@@ -594,7 +602,9 @@ def page_certificates() -> str:
             esc(rec.get("kind") or ""),
             esc(rec.get("label") or ""),
             typeset(esc(rec.get("evidence") or "")),
-            typeset(esc(rec.get("note") or "")),
+            typeset(esc("The recorded solver runs returned UNKNOWN on the 44-site target. "
+                        "The lower-bound assignment is recorded separately under R3_43_MODEL."
+                        if rec.get("id") == "R3_212" else rec.get("note") or "")),
         ))
     table = _table(
         ["Id", "Claim", "Kind", "Label", "Evidence", "Note"],
@@ -605,9 +615,8 @@ def page_certificates() -> str:
     inner = typeset(
         "<p>Inventory of the principal computational claims and their certificates, generated from "
         "<a href=\"%s\"><code>inventory.tsv</code></a> at build time. "
-        "Finite r_k(N) upper bounds: cake_lpr %s. r_3(212) is listed as unchecked; "
-        "this repository has no certifying proof log for it.</p>\n%s"
-        % (esc(inv_url), cake, table)
+        "Finite r_k(N) upper bounds: %s cases have archived checker receipts. %s</p>\n%s"
+        % (esc(inv_url), cake, esc(finite_frontier_summary(f)), table)
     )
     body = companion_body("Certificates", "certificates.html", inner)
     return wrap_page("Certificates \u00b7 Erd\u0151s #142 Atlas", body,
@@ -899,11 +908,17 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true",
                     help="exit 1 if committed site HTML is out of date")
+    ap.add_argument("--assemble", metavar="DIR", type=Path, help="build and link-check a fresh Pages artifact")
     ap.add_argument("--fragment", metavar="OUT", help="also write a body-only fragment to OUT")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     document, fragment, stats = build()
     pages = {"index.html": document, **companion_pages()}
+    if args.assemble is not None:
+        from assemble_pages import assemble
+        assemble(ROOT, args.assemble, pages)
+        print("assembled and link-checked", len(pages), "generated pages in", args.assemble)
+        return 0
     outdir = OUT.parent
     if args.check:
         stale = []
@@ -918,9 +933,9 @@ def main() -> int:
         print("site HTML is up to date.", stats, "pages", list(pages))
         return 0
     for name, html in pages.items():
-        (outdir / name).write_text(html, encoding="utf-8", newline="\n")
+        (outdir / name).write_bytes(html.encode("utf-8"))
     if args.fragment:
-        Path(args.fragment).write_text(fragment, encoding="utf-8", newline="\n")
+        Path(args.fragment).write_bytes(fragment.encode("utf-8"))
     print("wrote", ", ".join(sorted(pages)), stats)
     return 0
 

@@ -56,6 +56,13 @@ class LeanWillTests(unittest.TestCase):
         ids = [r["id"] for r in rows]
         self.assertEqual(len(ids), len(set(ids)))
 
+    def test_bound_actions_use_the_named_source_and_evidence_status(self) -> None:
+        row = {"shape": "power of a logarithm", "source": "Lemma 3", "label": "unverified"}
+        self.assertIn("before upgrading", LW._bound_will(row))
+        self.assertIn("Lemma 3", LW._bound_will(row))
+        self.assertNotEqual(LW._bound_will(row), row["shape"])
+        self.assertIn("replay", LW._bound_will({**row, "label": "proof-checked"}))
+
 
 if __name__ == "__main__":
     unittest.main()

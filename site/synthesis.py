@@ -25,6 +25,16 @@ EXAMPLES = {
                                           "docs/research/RESEARCH_PROVENANCE.md", "Research provenance audit"),
 }
 
+ADDITIONAL_SOURCES = {
+    "MiniMax (MCode)": [("mcode-lab/results/roth_escape.json", "Roth-escape data")],
+    "Grok / Grok Bot": [("grok-dossier/lab/verified_sat/README.md", "UNSAT checker receipts")],
+    "Codex": [("erdos142-opus-computation/cross_model_audit/README.md", "Independent reconstruction")],
+    "Astra (GPT)": [("lean/Cutoff23Plateau.lean", "Checkpoint theorem for cutoffs 23–26")],
+    "OpenCode Go / GLM / abliterated GLM": [("DEDUPE.md", "Reconciliation rules"), ("seats/CONFLICTS.tsv", "Disagreements")],
+    "Fable": [("seats/fable.md", "Literature and proof-analysis charter")],
+    "Opus (Claude)": [("opus-dossier/lean/Opus142Vacuity.lean", "Formal witness")],
+}
+
 
 def period_example(root, link):
     path = "neon4-dossier/tsotchke-bridge/results/beta4_D11_24_ladder.csv"
@@ -62,7 +72,8 @@ def synthesis_html(root, file_url):
     for row in register["lanes"]:
         name = row["name"]
         summary, path, caption = EXAMPLES.get(name, (row["contributed"], register_path, "Contributor record"))
-        items.append(f"<li><strong>{escape(name)}.</strong> {escape(summary)} {link(path, caption)}.</li>")
+        links = [link(path, caption), *(link(p, c) for p, c in ADDITIONAL_SOURCES.get(name, []))]
+        items.append(f"<li><strong>{escape(name)}.</strong> {escape(summary)} {' · '.join(links)}.</li>")
     platform = ", ".join(item["name"] for item in register["platforms_not_separate_lanes"])
     unassigned = ", ".join(item["name"] for item in register["no_evidence"])
     notes = []
@@ -71,7 +82,7 @@ def synthesis_html(root, file_url):
     if unassigned:
         notes.append(f"The director also credits {escape(unassigned)}. The public attribution register has yet to identify a mathematical result from that workstream.")
     return (
-        '<section aria-labelledby="research-contributors"><h2 id="research-contributors">Research contributions and evidence</h2>'
+        '<section id="research-synthesis" aria-labelledby="research-contributors"><h2 id="research-contributors">Research contributions and evidence</h2>'
         '<p>For a fixed cutoff D, forbid only progressions whose positive common difference is at most D. '
         'A periodic word can then supply a lower bound. To prove an exact density, a second argument must bound '
         'every permitted word, including those that never repeat. The unrestricted problem allows every positive '
@@ -79,8 +90,15 @@ def synthesis_html(root, file_url):
         '<p>For four-term progressions at cutoffs 23 through 26, a period-27 word with 11 occupied positions '
         'supplies the lower bound. Upper certificates give 27 times the maximum count on an interval of length n '
         'at most 11n + 166. Dividing by 27n and taking the limit gives 11/27 in both directions. '
-        + link("lab/cutoff23-26/README.md", "Read the witness, bounds and replay") + '.</p>'
+        + link("lab/cutoff23-26/README.md", "Read the witness, bounds and replay") + '. '
+        'The Lean theorem proves the implication from the checkpoint obligations. The numerical traversal of the '
+        'deposited checkpoint data supplies the separate computer-assisted part.</p>'
         + period_example(root, link) +
         '<details open><summary>Contributors and their work</summary><ul>' + "\n".join(items) +
-        '</ul><p>' + ' '.join(notes) + ' ' + link(register_path, "Attribution register") + '.</p></details></section>'
+        '</ul><p>' + ' '.join(notes) + ' ' + link(register_path, "Attribution register") + '.</p></details>'
+        '<p>' + link("BOUND_ZOO.csv", "Bound register") + ' · '
+        + link("seats/astra-constant-replay.md", "555tery construction and local Lean replay") + ' · '
+        + link("grok-dossier/lab/r3_212/model-replay.json", "Finite SAT assignments at 211 and 212")
+        + ' · <a href="https://arxiv.org/abs/2603.27045">Raghavan’s preprint</a>'
+        + ' · <a href="https://arxiv.org/abs/2406.12290">EHPS construction</a>.</p></section>'
     )

@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 ZOO_IDS = {
+    "behrend_lower": "B050",
     "beta4_22": "AST422",
     "beta4_23_26": "AST423B",
     "beta3_39_51": "ASB14",
@@ -95,6 +96,25 @@ def cake_lpr_count() -> tuple[int, int]:
     return verified, claimed or len(seen)
 
 
+def frontier_witness(root: Path) -> dict | None:
+    """Select the passing N=212, target-43 assignment. A failed target-44 control proves no upper bound."""
+    path = root / "grok-dossier/lab/r3_212/model-replay.json"
+    if not path.is_file():
+        return None
+    rows = json.loads(path.read_text(encoding="utf-8"))["instances"]
+    candidates = [r for r in rows if (r["length"], r["target"]) == (212, 43)]
+    if len(candidates) > 1:
+        raise ValueError("Ambiguous model receipts for N=212, target=43.")
+    if not candidates:
+        return None
+    row = candidates[0]
+    if (type(row["false_clauses"]) is not int or row["false_clauses"] != 0
+            or type(row["clauses"]) is not int or row["clauses"] <= 0
+            or not all(re.fullmatch(r"[0-9a-f]{64}", str(row.get(k, ""))) for k in ("model_sha256", "cnf_sha256"))):
+        return None
+    return row
+
+
 def facts() -> dict:
     zoo = _zoo()
     missing = [zid for zid in ZOO_IDS.values() if zid not in zoo]
@@ -121,6 +141,8 @@ def facts() -> dict:
         }
 
     return {
+        "behrend_lower": bound("behrend_lower"),
+        "r3_212_model": frontier_witness(ROOT),
         "beta4_22": bound("beta4_22"),
         "beta4_23_26": bound("beta4_23_26"),
         "beta3_39_51": bound("beta3_39_51"),

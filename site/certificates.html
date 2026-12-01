@@ -53,6 +53,9 @@ a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 2px
 .masthead { display: grid; gap: 1rem; padding-bottom: 1.6rem; margin-bottom: 1.9rem; border-bottom: 1px solid var(--line); }
 .notice { justify-self: start; margin: 0; padding: .4rem .7rem; border-radius: 4px; background: var(--warn-soft); color: var(--warn); font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
 h1 { margin: 0; max-width: 24em; font: 700 clamp(1.75rem, 1.15rem + 2.4vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.status dl { margin: .5rem 0 1rem; }
+.status dt { margin-top: .85rem; font-weight: 650; }
+.status dd { margin: .15rem 0; }
 .status { margin: 0; max-width: var(--measure); padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; line-height: 1.55; }
 .current { max-width: none; border-color: var(--accent); background: var(--accent-soft); }
 .current h2 { margin: 0 0 .55rem; font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
@@ -184,7 +187,7 @@ table code { font-size: .92em; }
 </header>
 <main class="doc">
 <article class="prose companion">
-<p>Inventory of the principal computational claims and their certificates, generated from <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/certs/inventory.tsv"><code>inventory.tsv</code></a> at build time. Finite r<sub>k</sub>(N) upper bounds: cake_lpr 312/312. r<sub>3</sub>(212) is listed as unchecked; this repository has no certifying proof log for it.</p>
+<p>Inventory of the principal computational claims and their certificates, generated from <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/certs/inventory.tsv"><code>inventory.tsv</code></a> at build time. Finite r<sub>k</sub>(N) upper bounds: 312/312 cases have archived checker receipts. The register reports r<sub>3</sub>(212) ∈ {43,44}. A complete 43-site assignment satisfies all 552,951 clauses at N = 212. The 44-site threshold remains undecided.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Certificates inventory"><table>
 <thead><tr><th>Id</th><th>Claim</th><th>Kind</th><th>Label</th><th>Evidence</th><th>Note</th></tr></thead>
 <tbody>
@@ -195,7 +198,8 @@ table code { font-size: .92em; }
 <tr><td>B4_23_26</td><td>beta_4(D)=11/27 for 23&lt;=D&lt;=26, sharp intercept 166</td><td>computer-assisted</td><td>computer-assisted</td><td>lab/cutoff23-26; lean/Cutoff23Plateau.lean; GrokWitness.word27_admissible</td><td>period-27 word of weight 11, admissible through cutoff 26</td></tr>
 <tr><td>B4_22_2355</td><td>beta_4(22)&lt;=23/55 (valid, not tight)</td><td>computer-assisted</td><td>computer-assisted</td><td>lab/cutoff22-23-55; three agreeing programs</td><td>superseded as the density by 16/39; remains a correct weaker upper certificate</td></tr>
 <tr><td>W20_34</td><td>20-site 4-AP-free subset of a 34-site interval, forcing intercept 236</td><td>witness</td><td>proof-checked</td><td>lean/CertificateGap.lean: cutoff22_witness34; GrokWitness.sites20_free</td><td>kernel-checked in both Mathlib and core Lean</td></tr>
-<tr><td>R3_212</td><td>r<sub>3</sub>(212) in {43,44}</td><td>unchecked</td><td>reported</td><td>BOUND_ZOO B017 (Ergezer 2026); GrokChallenges.r3_212_in_window</td><td>no DRAT/LRAT proof from this repository. kissat and CaDiCaL both returned UNKNOWN after a 14400s wall-clock limit (started 02:50–02:51 UTC, exited 18:41 UTC, 1 Dec 2026) on r3_212_44.cnf (8594 vars, 575257 clauses), without proof output. A proof-producing rerun is not feasible in a comparable ~4h window: the decision itself did not finish. Nothing is claimed.</td></tr>
+<tr><td>R3_43_MODEL</td><td>Ergezer&#x27;s 43-site witness satisfies the actual N=211 and N=212 target-43 CNFs</td><td>witness</td><td>computer-assisted</td><td>grok-dossier/lab/r3_212/model-replay.json; grok-dossier/lab/r3_212/check_model.py</td><td>All 549147 and 552951 clauses respectively hold under complete site and counter assignments. The target-44 negative model control leaves that instance open.</td></tr>
+<tr><td>R3_212</td><td>r<sub>3</sub>(212) in {43,44}</td><td>unchecked</td><td>reported</td><td>BOUND_ZOO B017 (Ergezer 2026); GrokChallenges.r3_212_in_window</td><td>The recorded solver runs returned UNKNOWN on the 44-site target. The lower-bound assignment is recorded separately under R3_43_MODEL.</td></tr>
 <tr><td>CYC_K4_D22</td><td>no period-23..48 cyclic word beats 11/27 at four-term cutoff 22</td><td>cake_lpr</td><td>verified</td><td>grok-dossier/certs/cyclic_k4_d22/results.jsonl; grok-dossier/certs/cyclic_k4_d22/README.md; grok-dossier/certs/cyclic_k4_d22/prove_cyclic.py</td><td>26 CaDiCaL + cake_lpr receipts for P=23..48; every row is s VERIFIED UNSAT. LRAT traces are not committed (P=46 is about 1.09 GiB). This does not change beta_4(22)=16/39; it upgrades the earlier unchecked cyclic_lower.py search. Reproduce: see cyclic_k4_d22/README.md.</td></tr>
 </tbody>
 </table></div>

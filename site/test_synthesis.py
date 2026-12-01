@@ -7,6 +7,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import synthesis
+import build_site
+import live_status
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,13 +40,30 @@ class DossierEvidence(unittest.TestCase):
             self.assertNotIn(entry["name"], synthesis.EXAMPLES)
         parser = ExampleParser()
         parser.feed(text)
-        self.assertTrue(all((ROOT / p).is_file() for p in parser.links))
+        self.assertTrue(all((ROOT / p).is_file() for p in parser.links if not p.startswith("https://")))
         self.assertEqual(len(parser.cells), 27)
         self.assertEqual(parser.cells.count("occupied"), 11)
         start_positions = {i for i, cell in enumerate(parser.cells) if cell == "occupied"}
         steps = [d for d in range(1, 28)
                  if any(all((i + j*d) % 27 in start_positions for j in range(4)) for i in start_positions)]
         self.assertEqual(steps, [27])
+
+    def test_frontier_witness_and_claim(self):
+        facts = live_status.facts()
+        text = build_site.finite_frontier_summary(facts)
+        self.assertIn("∈ {43,44}", text)
+        self.assertIn("552,951", text)
+        self.assertIn("44-site threshold remains undecided", text)
+        self.assertIn("B050", build_site.current_status_html())
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "grok-dossier/lab/r3_212/model-replay.json"
+            path.parent.mkdir(parents=True)
+            record = dict(facts["r3_212_model"], false_clauses=1)
+            path.write_text(json.dumps({"instances": [record]}), encoding="utf-8")
+            self.assertIsNone(live_status.frontier_witness(root))
+            facts["r3_212_model"] = None
+            self.assertNotIn("satisfies all", build_site.finite_frontier_summary(facts))
 
     def test_invalid_period_same_weight(self):
         with tempfile.TemporaryDirectory() as tmp:

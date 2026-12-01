@@ -13,11 +13,11 @@ AI-assisted working material, not peer-reviewed. Erdős Problem #142 is open, an
 | `/lean.html` | Lean coverage table |
 | `/certificates.html` | certificates inventory |
 | `/atlas.html` | claims-atlas figures |
-| `/diagrams.html` | mathematical diagrams and computed examples |
+| `/diagrams.html` | system and evidence-flow diagrams |
 | `/principles.html` | research and verification principles |
 | `/papers/` | `papers/suite/E142-P*.pdf` |
 | `/figures/` | `papers/suite/figures/fig_*.png` |
-| `/white-paper/` | the `white-paper/` folder, copied as it is |
+| `/white-paper/ERDOS_142_ATLAS.html` | browser edition of the academic pack, alongside its PDF and data files |
 
 The `pages` workflow (`.github/workflows/pages.yml`) rebuilds the HTML from the report and the live registers, assembles these parts and deploys them. It runs when `site/`, `white-paper/`, `reports/`, the coverage and findings registers, or the paper PDFs change on `main`, and it can be started by hand from the Actions tab. It reports; it never blocks a commit.
 
@@ -49,3 +49,9 @@ The assembler renders the dossier, copies the downloadable papers and figures, a
 - Adds a current-status preamble and companion pages from the live registers, and the director credit.
 
 The builder does not silently rewrite the 30 November narrative or change a number inside it.
+
+## Test the deploy artifact
+
+`python -B site/build_site.py --assemble _site` builds the same artifact as CI into a new output directory. It copies every generated companion page from the builder's output map and then checks generated HTML for missing local files and anchors. Do not re-use a previous output directory: stale files can hide missing pages. This check does not follow external citations or reverify mathematical claims.
+
+The source narrative is historical. The current workstream index links provenance, the claim register, and paper errata separately. An inventory entry without a checked SAT receipt is not displayed as a verification.

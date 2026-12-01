@@ -10,14 +10,17 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'CROSS_MODEL.md'
+      - 'CLAIMS.md'
+      - 'seats/**'
+      - 'erdos142-codex-computation/README.md'
       - 'white-paper/**'
       - 'reports/**'
       - 'VERSION'
       - 'lab/out/beta3.csv'
+      - 'neon4-dossier/tsotchke-bridge/results/beta4_D11_24_ladder.csv'
+      - 'grok-dossier/lab/r3_212/model-replay.json'
       - 'grok-dossier/pages/contributors.json'
-      - 'CROSS_MODEL.md'
-      - 'CLAIMS.md'
-      - 'seats/**'
       - 'BOUND_ZOO.csv'
       - 'FINDINGS.tsv'
       - 'grok-dossier/lean-coverage/coverage.tsv'
@@ -54,7 +57,7 @@ jobs:
         run: |
           python -m pip install -r site/requirements.txt
           python -B -m unittest discover -s site
-          python -B site/assemble_pages.py _site
+          python -B site/build_site.py --assemble _site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
