@@ -48,10 +48,19 @@ receipt requires a nonempty LRAT, successful checker exits, and a single matchin
 verdict from each checker. A timeout aborts that run. New receipts carry the source
 and executable hashes. The driver resumes from successful entries matching the
 current inputs and executables. To replay the full table in partitions, invoke
-`lrat_replay.py WORKER WORKERS` once per worker, using distinct output files.
+`lrat_replay.py WORKER WORKERS` once per worker, selecting a private output file for each run.
 
 **computer-assisted.** A fresh replay reproduced the archived CNF, DRUP and LRAT
 hashes of all 16 cases with zero DRUP proof lines, plus $(k,N)=(3,12),(4,13),(5,21),(6,22)$.
 Each of the 20 LRATs received `s VERIFIED UNSAT`. The G2 writer serializes a
 zero-line DRUP as a single LF byte. Its SHA-256 starts with `01ba4719`.
 The empty-proof regression pins that convention to the source row for $(3,4)$.
+
+The program finds `drat-trim` and `cake_lpr` on `PATH` or accepts their paths as shown above.
+It compares the translated LRAT's digest and byte length to the historical receipt before saving success.
+
+The default partition balances the recorded checking times. To reproduce the original assignment, use
+`--schedule historical` with the original worker number and count. Workers may share a private
+`--output` on a filesystem supporting local file locks and atomic replacement. Concurrent attempts
+at a case can repeat the computation, and the checkpoint retains one current success for that case.
+An interrupted write leaves the previous checkpoint readable. A stale or failed entry is retried.

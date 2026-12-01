@@ -1,25 +1,26 @@
 # Change in inventory coverage
 
-Comparison with the inventory deposited at `502db2bb4c0cab94b21ee2032c8a8cbaca5292db`. [New inventory and source revision](AUDIT_REVIEW.md)
+Comparison with the inventory deposited at `2c9034984175f6aa7aadfcbbd62498c655a3abf9`. [New inventory and source revision](AUDIT_REVIEW.md)
 
 Added and removed paths describe the difference between the two inventories. Earlier working-tree inventories included local files outside the published Git snapshot. A change in coverage can also reflect the scanner's recognition of additional source formats.
 
 | Metric | Previous inventory | New inventory | Delta |
 |---|---:|---:|---:|
-| Files | 1710 | 1716 | +6 |
-| MB | 60.59 | 60.65 | +0.06 |
-| Text lines | 411,057 | 411,945 | +888 |
-| Added paths | — | 6 | |
+| Files | 1716 | 1723 | +7 |
+| MB | 60.65 | 61.37 | +0.73 |
+| Text lines | 411,945 | 412,775 | +830 |
+| Added paths | — | 7 | |
 | Removed paths | — | 0 | |
 
 ## Added paths (first 80)
 
-- `grok-dossier/certs/check_lc_certs.py`
-- `grok-dossier/lab/verified_sat/test_lrat_replay.py`
-- `grok-dossier/lean-ci/proofs/GrokLogConcave.lean`
-- `grok-dossier/lean-coverage/WILLS.md`
-- `lab/tests/test_dec01_errata_replay.py`
-- `lean/IntervalLaws.lean`
+- `lab/errata_sat7/r4_7.cnf`
+- `lab/errata_sat7/r4_7.drup`
+- `lab/errata_sat7/r4_7.lrat`
+- `lab/errata_sat7/target-receipt.json`
+- `lean/SaturationIncidence.lean`
+- `papers/suite/ERRATA-2026-12-01.md`
+- `papers/suite/tools/check_dec01_errata.py`
 
 ## Removed paths
 
@@ -40,13 +41,13 @@ Added and removed paths describe the difference between the two inventories. Ear
 | `evals` | 1 | 1 | +0 |
 | `examples` | 1 | 1 | +0 |
 | `google-ai-search` | 9 | 9 | +0 |
-| `grok-dossier` | 249 | 253 | +4 |
-| `lab` | 306 | 307 | +1 |
-| `lean` | 21 | 22 | +1 |
+| `grok-dossier` | 253 | 253 | +0 |
+| `lab` | 307 | 311 | +4 |
+| `lean` | 22 | 23 | +1 |
 | `mcode-lab` | 47 | 47 | +0 |
 | `neon4-dossier` | 109 | 109 | +0 |
 | `opus-dossier` | 35 | 35 | +0 |
-| `papers` | 158 | 158 | +0 |
+| `papers` | 158 | 160 | +2 |
 | `repo-checklist` | 9 | 9 | +0 |
 | `reports` | 1 | 1 | +0 |
 | `research_notes` | 186 | 186 | +0 |
