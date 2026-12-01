@@ -60,6 +60,8 @@ The source spine. Tiers: **P** primary (the actor's own record / the paper / the
 | S54 | grandchallenge/MATH-PROGRAMME issue 1411 | 2026 | W | https://github.com/grandchallenge/MATH-PROGRAMME/issues/1411 | #142 status thread (reported) |
 | S55 | botnet topic page | 2026 | W | https://botnet.com/topics/b6433205-a4d6-40c9-9d9d-045b41022fa0 | #142 summary (weak) |
 | S56 | valyu.ai newsletter 17 | 2026 | W | https://www.valyu.ai/newsletter/issues/17-ai-assisted-formal-mathematics | AI-assisted formal math context (weak) |
+| S57 | Elsholtz–Roth, A tower of reducible sets and new lower bounds for three-term progression-free sets in F_p^n and in the integers, arXiv 2611.40206v1 | 2026-11-30 (read 2026-12-01) | P (preprint) | https://arxiv.org/abs/2611.40206 | `r_3(N) ≥ N 2^{−(C+o(1))√log₂ N}`, `C < 2.60685`; natural `C√ln 2 < 2.17035`; `(Z/mZ)^n` constant `c = 0.554993` (reported; BOUND_ZOO ERB01–ERB04) |
+| S58 | Tianchi Yang, Hypergraph containers with deferred constraints, arXiv 2611.39808v1 | 2026-11-29 (read 2026-12-01) | P (preprint) | https://arxiv.org/abs/2611.39808 | outlined Thm 5.2: `a_k(n) = 2^{(1+o(1)) r_k(n)}` along a set of logarithmic density one (reported; BOUND_ZOO YAB01) |
 
 ---
 
@@ -76,4 +78,4 @@ The source spine. Tiers: **P** primary (the actor's own record / the paper / the
 
 ## The 2026 velocity warning
 
-The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (Sep/Oct), Pollard–Codex (Nov 27), Kıral (Nov 29). Any bound zoo older than a month may be stale. The `SOURCES.md` date is the fetch date; update it, do not trust it.
+The field moved in 2026: Raghavan (May), Morris–Ortega–Rué (July), OpenAI (Sep/Oct), Pollard–Codex (Nov 27), Kıral (Nov 29), Yang (Nov 29), Elsholtz–Roth (Nov 30). Any bound zoo older than a month may be stale. The `SOURCES.md` date is the fetch date; update it, do not trust it.

@@ -1,3 +1,6 @@
+> **Current status / errata (added 2026-12-01, Lane E audit; the routes below are dated evidence from 2026-11-29 and are not rewritten).**
+> The live registers are `FINDINGS.tsv`, `BOUND_ZOO.csv` and `PROGRAMS.md`. The comparison target in the last table row ("compare to the EHPS or Rankin constants") should now be read against 555tery's $2.219010$ (kernel-checked, B050) and the Elsholtz–Roth preprint's $C\sqrt{\ln 2}<2.17035$ (reported, ERB01). The counting route has a new reported input: Yang, arXiv:2611.39808v1 (YAB01).
+
 ## Research routes and unresolved questions
 
 These routes track different quantities that can all be mistaken for an answer to #142. In each case there is a way to test the idea before undertaking a much larger calculation.

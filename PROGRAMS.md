@@ -111,7 +111,7 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 
 ## P12 — Constant search (VOI M, cost M)
 
-**Question.** Can the EHPS constant 2.667 be lowered?
+**Question.** Can the EHPS constant 2.667 be lowered? *Update 2026-12-01:* yes. 555tery lowered it to 2√log₂(250/73) ≈ 2.665 (kernel-checked; natural 2.219010), and Elsholtz–Roth (arXiv:2611.40206v1, reported) to C < 2.60685 (natural < 2.17035) with a tower of reducible sets. The open question is now whether 2.60685 can be lowered, and whether any constant is optimal.
 **First experiment.** Optimize the torus/digit construction over the building-block area; test the 7/24 inequality; search small perturbations.
 **Success.** A constant < 2.667.
 **Failure.** 2.667 is a local optimum; the search space is too large.
@@ -129,7 +129,7 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 
 ## P14 — Dedupe (VOI H, cost M)
 
-**Question.** Can the 154 findings be merged into a stable claim graph without losing conflicts?
+**Question.** Can the findings register (154 rows when this program was written; the live count is printed by `scripts/gen_tables.py`) be merged into a stable claim graph without losing conflicts?
 **First experiment.** Implement the ten-pass dedupe on `FINDINGS.tsv`; classify cycles; produce the fixed point; test idempotence.
 **Success.** A stable graph; a self-audit; no lost conflicts.
 **Failure.** The graph has vicious cycles; the schema is insufficient.
