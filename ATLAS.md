@@ -36,6 +36,8 @@ The finite SAT archive records 312 upper certificates. A fresh replay regenerate
 
 The historical errata script also miscounted occurrences of the **correct** value $27^{11}=5{,}559{,}060{,}566{,}555{,}523$ as repairs and treated the next-action field of a finding as its status. ASTERR27 records the correction to both operations. The exponent and its value are unchanged by a second replay. [Errata script](scripts/apply_errata_2026-12-01.py) · [Findings register](FINDINGS.tsv)
 
+The G2 encoding now has a proof of what a satisfying assignment means. For $k\ge 2$ and $1\le t\le N$, a choice of sites extends to a satisfying assignment exactly when it avoids every $k$-term progression and selects at least $t$ sites. In one direction, the proof constructs the counter from the number of unselected sites in each prefix. In the other direction, the clauses force a contradiction if too many sites are missing. An independent comparison recovered all 312 archived DIMACS input hashes from 111,333 progression clauses and 344,624 counter clauses. The general theorem applies to typed clauses. The comparison checks how their variables and signs were written to disk in these 312 instances. [Lean theorem](lean/G2SequentialCounter.lean) · [Archive comparison](lab/astra_audit/encoding-proof.md)
+
 ## 1. The defect exponent: the clean formulation
 
 ### An exact answer for the first Sherali–Adams relaxation
