@@ -199,6 +199,8 @@ def record_pages(key, n):
     return changed
 
 def render_volumes(keys):
+    run([sys.executable, str(ROOT / "grok-dossier/lean-coverage/lean_coverage.py"),
+         "--paper-only", str(SUITE / "generated/lean_coverage.md")])
     for tool in ("suite_data.py", "appendix.py", "navigator.py"):
         run([sys.executable, str(SOURCE_SUITE / "tools" / tool)])
     # P3 quotes the page counts of all five papers, so it is built last and

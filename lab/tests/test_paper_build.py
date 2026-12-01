@@ -1,6 +1,8 @@
 """A failed build or partial preview must not replace the published edition."""
 import importlib.util
 import os
+import shutil
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -49,8 +51,37 @@ class EditionBuildTests(unittest.TestCase):
             self.invoke([], fail_after_render)
         self.assertEqual((self.suite / self.first).read_bytes(), b"published")
 
+    def test_preview_regenerates_coverage_from_tsv_in_private_stage(self):
+        canonical = self.suite / "generated/lean_coverage.md"
+        canonical.write_text("old paper table", encoding="utf-8")
+        coverage = self.root / "grok-dossier/lean-coverage"
+        coverage.mkdir(parents=True)
+        generator = coverage / "lean_coverage.py"
+        shutil.copyfile(SCRIPT.parents[2] / "grok-dossier/lean-coverage/lean_coverage.py", generator)
+        (coverage / "coverage.tsv").write_text(
+            "id\tstatement\tstatus\tlean\tnote\tsince\n"
+            "B3.22U\tbound 23/55\tpartial\t-\tcomputed\tv0.5.0\n", encoding="utf-8")
+        dossier = coverage / "COVERAGE.md"
+        dossier.write_text("old dossier", encoding="utf-8")
+
+        def preview_worker(command, env):
+            stage = Path(env["E142_STAGED_SUITE"])
+
+            def run_generator(step):
+                if Path(step[1]) == generator:
+                    subprocess.run(step, check=True, capture_output=True)
+
+            with patch.object(build, "SUITE", stage), patch.object(build, "run", run_generator), \
+                    patch.object(build, "build", return_value=1), patch.object(build, "record_pages"):
+                build.render_volumes(["p2"])
+
+        self.invoke(["p2"], preview_worker)
+        preview, = (self.root / ".tmp").glob("paper-preview-*/suite/generated/lean_coverage.md")
+        self.assertIn("| B3.22U | bound 23/55 |", preview.read_text(encoding="utf-8"))
+        self.assertEqual(canonical.read_text(encoding="utf-8"), "old paper table")
+        self.assertEqual(dossier.read_text(encoding="utf-8"), "old dossier")
+
     def test_failed_second_install_restores_first_and_preserves_concurrent_changes(self):
-        import shutil
         stage = self.root / "staged"
         shutil.copytree(self.suite, stage)
         original = {p: build.fingerprint(self.suite / p) for p in build.products(self.suite)}
