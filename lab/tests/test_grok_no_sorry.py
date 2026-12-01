@@ -64,3 +64,12 @@ class GrokScan(unittest.TestCase):
         self.init()
         self.track("grok-dossier/proofs/TamperMustFail.lean", "example : True := by admit")
         self.assertIn(":1: admit", self.scan(1))
+
+    def test_multiline_strings_and_nested_comments_preserve_diagnostic_line(self):
+        self.init()
+        name = "grok-dossier/proofs/Markers.lean"
+        self.track(name, '/- outer /- nested -/ sorry -/\n'
+                         'def msg := "first\nsecond -- /- admit"\n'
+                         'def raw := r#"first " native_decide"#\n'
+                         '\naxiom actual : False\n')
+        self.assertIn(name + ":6: axiom", self.scan(1))

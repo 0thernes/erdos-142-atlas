@@ -38,6 +38,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+if __package__:
+    from .lean_source import mask_noncode
+else:
+    from lean_source import mask_noncode
+
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", ".lake", ".tmp", ".cache", "target", "node_modules", "__pycache__"}
 
@@ -50,11 +55,6 @@ FENCED_SORRY_CAPS: dict[str, tuple[int, str]] = {
     "erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean": (7, "scratch_elab mirror of FV142Variants.lean"),
     "opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean": (1, "pinned external ComparatorChallenges template"),
 }
-
-
-def strip_comments(txt: str) -> str:
-    no_block = re.sub(r"/-.*?-/", "", txt, flags=re.S)
-    return "\n".join(re.sub(r"--.*$", "", l) for l in no_block.splitlines())
 
 
 def lean_sources(root: Path):
@@ -84,7 +84,7 @@ def audit_all() -> dict:
 
     for fp in lean_sources(ROOT):
         rel = fp.relative_to(ROOT).as_posix()
-        code = strip_comments(fp.read_text(encoding="utf-8", errors="replace"))
+        code = mask_noncode(fp.read_text(encoding="utf-8"))
         thms = re.findall(r"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)", code, flags=re.M)
         axioms = re.findall(r"^\s*axiom\s+([A-Za-z0-9_'.]+)", code, flags=re.M)
         sorries = len(re.findall(r"\bsorry\b", code))

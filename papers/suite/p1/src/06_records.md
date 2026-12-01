@@ -40,7 +40,7 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, 
 | 4 | 12–13 | $33/70$ | Neon; period 140, step-14 4-AP (Roth escape); Grok replay (upper bound in C only) |
 | 4 | 14–16 | $8/17$ | Neon; Grok replay |
 | 4 | 17–21 | $5/11$ | Neon; Grok replay |
-| 4 | 22 | $[11/27,\,13/31]$ | lower: Neon (period 27; Lean-checked word, `grok-dossier/lean-core`); upper $13/31$: Grok v0.5.0, $31f_{4,22}(n)\le13n+178$, 74,260,271 histories, agreed by Neon's unmodified checker and an independent dump verifier (GR205); was $7/16$ (Neon C38) |
+| 4 | 22 | $[11/27,\,18/43]$ | lower: Neon (period 27; Lean-checked word, `grok-dossier/lean-core`); upper $18/43$: Grok v0.5.0, $43f_{4,22}(n)\le18n+248$, 83,025,710 histories, agreed by Neon's unmodified checker and an independent dump verifier (GR210); improves $13/31$ (GR205, same release), which improved $7/16$ (Neon C38) |
 | 5 | 5 | $2/3$ | Raff–Zeilberger; Grok replay |
 | 5 | 6 | $11/17$ | MCode and Neon (period 34); Grok replay |
 | 6 | 1, 2–4 | $5/6$, $4/5$ | Raff–Zeilberger; Neon replay |

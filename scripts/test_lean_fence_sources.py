@@ -8,9 +8,46 @@ import unittest
 from unittest.mock import patch
 
 from lean_sorry_fence_audit import ROOT, audit_all, lean_sources
+from lean_source import mask_noncode
 
 
 class SourceSelectionTests(unittest.TestCase):
+    def test_lexer_keeps_offsets_and_ignores_nested_comments_and_literals(self):
+        text = (
+            '/- outer /- nested -/ axiom fake : False -/\n'
+            '#check "sorry -- /- \\"admit\\""\n'
+            '#check r##"admit "# -- /- native_decide"##\n'
+            "def quote : Char := '\"' -- /- sorry\n"
+            'theorem remaining : True := by sorry\n'
+        )
+        masked = mask_noncode(text)
+        self.assertEqual(len(masked), len(text))
+        self.assertEqual(masked.splitlines()[0].strip(), "")
+        self.assertEqual(masked.index("sorry"), text.rindex("sorry"))
+        self.assertEqual(masked.count("sorry"), 1)
+        for token in ("admit", "native_decide", "axiom"):
+            self.assertNotIn(token, masked)
+
+    def test_interpolation_keeps_proof_terms(self):
+        text = r'''#check s!"literal sorry \{ { ({ n := (by sorry : Nat) }).n }"'''
+        masked = mask_noncode(text)
+        self.assertEqual(masked.count("sorry"), 1)
+        self.assertEqual(masked.index("sorry"), text.rindex("sorry"))
+
+    def test_fence_counts_real_declarations_including_after_comment_markers_in_strings(self):
+        scratch = ROOT / ".tmp"
+        scratch.mkdir(exist_ok=True)
+        with TemporaryDirectory(dir=scratch) as tmp:
+            root = Path(tmp)
+            (root / "Mixed.lean").write_text(
+                '/- outer /- nested -/\n theorem fake : True := by sorry -/\n'
+                'def text := "/- sorry"\n'
+                'theorem real : True := by sorry\n',
+                encoding="utf-8",
+            )
+            with patch("lean_sorry_fence_audit.ROOT", root):
+                result = audit_all()
+            self.assertEqual((result["proved_theorems"], result["proved_sorries"]), (1, 1))
     def test_worktree_includes_sources_and_respects_ignore_rules(self):
         scratch = ROOT / ".tmp"
         scratch.mkdir(exist_ok=True)

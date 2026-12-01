@@ -135,7 +135,8 @@ def repo_facts():
     }
 
 # claims superseded in v0.5.0: printing them as current is a stale number
-SUPERSEDED = [(re.compile(r"\\beta_4\(22\)\\le\s*7/16|\[11/27,\\?,?\s*7/16\]"), "beta_4(22) upper bound is 13/31 since v0.5.0"),
+SUPERSEDED = [(re.compile(r"\\beta_4\(22\)\\le\s*7/16|\[11/27,\\?,?\s*7/16\]"), "beta_4(22) upper bound is 18/43 since v0.5.0"),
+              (re.compile(r"\\beta_4\(22\)\\le\s*13/31|\[11/27,\\?,?\s*13/31\]"), "beta_4(22) upper bound is 18/43 since v0.5.0 (13/31 superseded)"),
               (re.compile(r"`cake_lpr` has \*\*not\*\* been run|cake_lpr not run"), "cake_lpr was run in v0.5.0 (312/312)")]
 
 def stale(files):
@@ -148,7 +149,7 @@ def stale(files):
                     if got != val:
                         bad += 1; print(f"{p.relative_to(SUITE)}:{ln}: {name}: printed {got}, repository has {val}")
             for rx, why in SUPERSEDED:
-                if rx.search(line) and "was" not in line and "improv" not in line:
+                if rx.search(line) and not any(w in line for w in ("was", "improv", "intermediate", "earlier", "supersed")):
                     bad += 1; n += 1; print(f"{p.relative_to(SUITE)}:{ln}: superseded value ({why})")
     return bad, n
 

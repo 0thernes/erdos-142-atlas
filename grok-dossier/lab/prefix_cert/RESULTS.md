@@ -1,10 +1,29 @@
-# Results — β₄(22) (Grok lane, round 4, 30 Nov 2026 PT)
+# Results — β₄(22) (Grok lane, rounds 4–5, 30 Nov 2026 PT)
 
-**New upper bound: β₄(22) ≤ 13/31 ≈ 0.419355**, i.e. 31·f₄,₂₂(n) ≤ 13n + 178 for every n, where
+**New upper bound: β₄(22) ≤ 18/43 ≈ 0.418605**, i.e. 43·f₄,₂₂(n) ≤ 18n + 248 for every n, where
 f_{4,22}(n) is the largest number of ones in a length-n 0/1 word with no 4-term progression of ones of
-difference ≤ 22. Together with Neon's periodic lower bound 11/27 (C38):
+difference ≤ 22 (positive-prefix induction, weights 25 per one and −18 per zero). Together with Neon's
+periodic lower bound 11/27 (C38):
 
-  **11/27 ≈ 0.407407 ≤ β₄(22) ≤ 13/31 ≈ 0.419355** (previously ≤ 7/16 = 0.4375).
+  **11/27 ≈ 0.407407 ≤ β₄(22) ≤ 18/43 ≈ 0.418605** (previously ≤ 7/16 = 0.4375; round 4 gave 13/31 ≈ 0.419355).
+
+## Round 5: 18/43 (GR210)
+
+Label: computer-assisted, checked by three programs, none formally verified:
+
+| check | program | result |
+|---|---|---|
+| 1 | `grok_prefix 4 22 18 43 27 105000000` (Grok) | UPPER, 83,025,710 histories, max label 248, 83,356,108 edges |
+| 2 | `neon_driver 4 22 18 43 27 105000000` = Neon's unmodified `check_upper_flat` | PROVED, same three counts |
+| 3 | `verify_dump` on the closed label set from check 1 | VERIFIED, 83,025,710 histories, 83,356,108 edges, max label 248; dump SHA-256 `0c34b6bc21206da398ebfe6b2d5a6bd86facf71c56ab704244d8376b1093c597` (not committed; regenerate with check 1 plus a file argument) |
+
+**23/55 ≈ 0.418182 is not claimed.** `grok_prefix` closes it (94,724,059 histories, max label 318) and
+`verify_dump` verifies the dump (SHA-256 `8c2c7efd7a9aa5d6b2b132352a515c7c6a0ea7cf086cfe6c170014302251e916`),
+but Neon's unmodified checker stops with LIMIT at 93,952,409 states, its fixed table capacity (raising the
+state budget to 1.4·10⁸ gives the same stop). Only two programs agree, both by Grok, so it does not meet the rule.
+17/41 did not close within 1.05·10⁸ histories.
+
+## Round 4: 13/31 (GR205, superseded by 18/43)
 
 Label: computer-assisted, checked by three programs:
 

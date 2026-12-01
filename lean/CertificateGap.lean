@@ -93,6 +93,45 @@ theorem cutoff22_strict_tail (N : Nat) :
       have hi : 78+i.val = n := by dsimp [i]; omega
       simpa only [hi] using small i
 
+/-- GR210 versus GR205 at cutoff 22, before rounding. Both lines equal
+20 at length 34, and the GR210 line is smaller at all greater lengths. -/
+theorem cutoff22_round5_affine (n : Nat) :
+    (31 * (18*n+248) ≤ 43 * (13*n+178) ↔ 34 ≤ n) ∧
+    (31 * (18*n+248) = 43 * (13*n+178) ↔ n = 34) := by
+  constructor <;> constructor <;> intro h <;> omega
+
+/-- The GR210 integer bound is at least as strong as GR205 at every length. -/
+theorem cutoff22_round5_dominates (n : Nat) :
+    (18*n+248)/43 ≤ (13*n+178)/31 := by omega
+
+/-- The first strict integer improvement is at 65, from 33 to 32. -/
+theorem cutoff22_round5_first_strict :
+    (∀ n : Nat, n < 65 → (18*n+248)/43 = (13*n+178)/31) ∧
+    (18*65+248)/43 = 32 ∧ (13*65+178)/31 = 33 := by
+  constructor
+  · intro n hn
+    have small : ∀ i : Fin 65, (18*i.val+248)/43 = (13*i.val+178)/31 := by decide
+    exact small ⟨n, hn⟩
+  · decide
+
+/-- Both integer bounds are 560 at 1324. At all greater lengths GR210
+improves GR205 by at least one. -/
+theorem cutoff22_round5_strict_tail (N : Nat) :
+    (∀ n, N ≤ n → (18*n+248)/43 < (13*n+178)/31) ↔ 1325 ≤ N := by
+  constructor
+  · intro h
+    by_cases below : N ≤ 1324
+    · have atLastTie := h 1324 below
+      omega
+    · omega
+  · intro h n hn
+    omega
+
+#print axioms cutoff22_round5_affine
+#print axioms cutoff22_round5_dominates
+#print axioms cutoff22_round5_first_strict
+#print axioms cutoff22_round5_strict_tail
+
 #print axioms cutoff22_affine_crossover
 #print axioms cutoff22_strict_tail
 #print axioms r_subadditive

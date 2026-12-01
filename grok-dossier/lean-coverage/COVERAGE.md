@@ -43,6 +43,6 @@ Rows: 38 (one row groups the 29 non-mathematical errata). Before v0.5.0: proved 
 | P-2 | paper erratum P-2, upper-bound decimals rounded down | decide | `GrokFinite.erratum_P2` | the five printed per-site bounds are ≥ the certified fractions; every printed bound is also re-checked by papers/suite/tools/check_numbers.py |
 | P-7 | paper erratum P-7, limit bound from $N=26$ | decide | `GrokFinite.sa2_26` |  |
 | B3.22L | $11/27\le\beta_4(22)$ (periodic word) | decide | `GrokFinite.beta4_22_lower, beta4_22_word_not_free_at_27` |  |
-| B3.22U | $\beta_4(22)\le13/31$ | partial | `GrokFinite.beta4_22_bracket (arithmetic only)` | certificate checked by three C++ programs, none formally verified |
+| B3.22U | $\beta_4(22)\le18/43$ | partial | `GrokFinite.beta4_22_bracket (arithmetic of the earlier 13/31 bracket only)` | certificate checked by three C++ programs, none formally verified |
 | RKFIN | finite values of $r_k(N)$ | partial | `GrokFinite r3_1 … r3_12, r4_1 … r4_11, r5_1 … r5_11 (decide); larger N by cake_lpr-verified UNSAT proofs (312/312)` | cake_lpr is HOL4-verified but outside Lean; the CNF encoder is trusted |
 | FC142 | Erdős #142 itself (patched statement) | statement | `lean/ (patched statement; depends on sorryAx)` | the open problem |

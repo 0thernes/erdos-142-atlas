@@ -11,22 +11,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BAD = re.compile(r"\b(sorry|admit|native_decide)\b|^\s*axiom\s", re.M)
+sys.path.insert(0, str(ROOT / "scripts"))
+from lean_source import mask_noncode
 
-def code(text):
-    out, i, depth = [], 0, 0
-    while i < len(text):
-        if text.startswith("/-", i): depth += 1; i += 2; continue
-        if depth and text.startswith("-/", i): depth -= 1; i += 2; continue
-        if depth: out.append("\n" if text[i] == "\n" else " "); i += 1; continue
-        if text.startswith("--", i):
-            j = text.find("\n", i); i = len(text) if j < 0 else j; continue
-        if text[i] == '"':
-            j = i + 1
-            while j < len(text) and text[j] != '"': j += 2 if text[j] == "\\" else 1
-            out.append('""'); i = j + 1; continue
-        out.append(text[i]); i += 1
-    return "".join(out)
+BAD = re.compile(r"\b(sorry|admit|native_decide)\b|^[ \t]*axiom\b", re.M)
 
 def main(root=ROOT):
     try:
@@ -47,7 +35,7 @@ def main(root=ROOT):
     hits = []
     for name in files:
         try:
-            src = code((root / name).read_text(encoding="utf-8"))
+            src = mask_noncode((root / name).read_text(encoding="utf-8"))
         except (OSError, UnicodeError) as error:
             print(f"Unable to read {name}: {error}", file=sys.stderr)
             return 2

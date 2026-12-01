@@ -8,3 +8,11 @@ NEON check_upper_flat k=4 D=22 13/31 -> PROVED states=74260271 max_surplus=178 v
 k=4 D=22 13/31 UPPER states=74260271 visits=74581992 max_surplus=178 verified_edges=74507114 secs=78
 1a3060b9df43925b7d9143902dce19f50048395f7f9a88dc9c6a9c3bf355db12  jobs/b4_22_13_31.dump
 VERIFIED k=4 D=22 13/31 histories=74260271 edges=74507114 max_label=178  =>  31*f(n) <= 13*n + 178
+# round 5 (30 Nov 2026 PT)
+k=4 D=22 18/43 UPPER states=83025710 visits=83473205 max_surplus=248 verified_edges=83356108 secs=108
+VERIFIED k=4 D=22 18/43 histories=83025710 edges=83356108 max_label=248  =>  43*f(n) <= 18*n + 248
+NEON check_upper_flat k=4 D=22 18/43 -> PROVED states=83025710 max_surplus=248 verified_edges=83356108
+k=4 D=22 23/55 UPPER states=94724059 visits=95233431 max_surplus=318 verified_edges=95095130 secs=113
+VERIFIED k=4 D=22 23/55 histories=94724059 edges=95095130 max_label=318  =>  55*f(n) <= 23*n + 318
+NEON check_upper_flat k=4 D=22 23/55 -> LIMIT states=93952409 max_surplus=318 verified_edges=0
+k=4 D=22 17/41 LIMIT states=105000000 visits=87781911 max_surplus=242 verified_edges=0 secs=63
