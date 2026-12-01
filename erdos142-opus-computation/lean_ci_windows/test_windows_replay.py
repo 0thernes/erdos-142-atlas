@@ -8,7 +8,7 @@ import unittest
 
 
 HERE = Path(__file__).resolve().parent
-SMALL = ["-MinGB", ".15", "-MaxGB", ".40", "-HeadroomGB", "1.5", "-WaitMinutes", "0"]
+SMALL = ["-MinGB", ".15", "-MaxGB", ".40", "-HeadroomGB", "1.5"]
 
 
 @unittest.skipUnless(sys.platform == "win32", "Windows Job Objects")
@@ -18,9 +18,14 @@ class WindowsReplay(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.tmp = Path(tmp.name)
 
-    def run_script(self, script, *args):
-        return subprocess.run(["pwsh", "-NoProfile", "-File", HERE / script, *args],
-                              capture_output=True, encoding="utf-8", errors="replace", timeout=120)
+    def run_script(self, script, *args, wait_minutes=10):
+        # A shared host can queue the fixture for the Mathlib mutex and then a
+        # memory reservation. Bound the whole invocation, including compilation.
+        timeout_seconds = 2 * 60 * wait_minutes + 120
+        return subprocess.run(["pwsh", "-NoProfile", "-File", HERE / script, *args,
+                               "-WaitMinutes", str(wait_minutes)],
+                              capture_output=True, encoding="utf-8", errors="replace",
+                              timeout=timeout_seconds)
 
     def test_tree_cap_arguments_and_status(self):
         argv, log = self.tmp / "args.txt", self.tmp / "test.log"
@@ -39,7 +44,7 @@ class WindowsReplay(unittest.TestCase):
     def test_no_slot_runs_no_command(self):
         output = self.tmp / "skipped.log"
         result = self.run_script("run_capped.ps1", "-Exe", sys.executable, "-LogFile", output,
-                                 "-MinGB", "65536", "-MaxGB", "65536", "-WaitMinutes", "0")
+                                 "-MinGB", "65536", "-MaxGB", "65536", wait_minutes=0)
         self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
         self.assertFalse(output.exists())
 
@@ -83,11 +88,11 @@ Exit-CappedSlot $third
         (ci / "run_all.sh").write_text("".join(f'WAVE{i}="{name}"\n' for i, name in enumerate(sources, 1)))
         work = self.tmp / "work"
         skipped = self.run_script("lean_ci_replay.ps1", "-Root", self.tmp, "-Work", work,
-                                  "-MinGB", "65536", "-MaxGB", "65536", "-WaitMinutes", "0")
+                                  "-MinGB", "65536", "-MaxGB", "65536", wait_minutes=0)
         self.assertNotEqual(skipped.returncode, 0)
         self.assertIn("skipped-low-memory", (work / "version.log").read_text())
         self.assertFalse((work / "results.txt").exists())
-        lean_cap = ["-MinGB", ".8", "-MaxGB", "1.25", "-HeadroomGB", "1.5", "-WaitMinutes", "0"]
+        lean_cap = ["-MinGB", ".8", "-MaxGB", "1.25", "-HeadroomGB", "1.5"]
         args = ["-Root", self.tmp, "-Work", work, *lean_cap]
         replay = self.run_script("lean_ci_replay.ps1", *args)
         prebuild = work / "prebuild.log"
