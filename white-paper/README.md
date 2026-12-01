@@ -40,6 +40,8 @@ The repository's original work uses Apache-2.0 from v0.4.0. Sequence data taken 
 
 ## Rebuild
 
+This is the working academic edition on `main`. To cite the exact files, record the Git commit that contains this directory and its `MANIFEST.sha256`. Different commits can share the version printed in `CITATION.cff`. The five-paper release has its own build revision and corrections. [Series erratum](https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/ERRATA-v0.4.0.md)
+
 From the repository root (Z:):
 
 ```powershell

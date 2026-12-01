@@ -2140,6 +2140,12 @@ sections:
     · [Broader inventory and applications](https://github.com/0thernes/erdos-142-atlas/blob/main/docs/research/ECOSYSTEM.md)
 
 
+    The subsequent local fetch brought the ULG bare mirror and the ordinary checkout’s `origin/main` to the upstream revision
+    `44a2e87f686cea9fb2d7028b63334aabb38c0fa0`. All 75 commits are now available locally. The working branch remains at `d3f7d9180104642e81656529cf3ee5f1c0d3d226`
+    because its local edit overlaps the upstream change to `AGENTS.md`. The edit had the same SHA-256 before and after the
+    fetch. This distinguishes the available upstream source from the revision used by experiments in that working checkout.
+
+
     ## Executed experiments and mathematical evidence
 
 
