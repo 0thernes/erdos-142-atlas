@@ -113,7 +113,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.6.0, build commit
-\texttt{aa6aa7a98ecf9802f366218dc11814fabbe8a34a}) so that a reader can
+\texttt{fd86d2e4916e01a4e8924fea0372868fbfba313a}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -177,10 +177,10 @@ the same value.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0658}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1905}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4384}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2853}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0765}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1947}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4241}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2847}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 P1 tag
@@ -202,9 +202,9 @@ limited to the standard three (\texttt{propext},
 \texttt{scripts/\allowbreak{}lean\_\allowbreak{}sorry\_\allowbreak{}fence\_\allowbreak{}audit.\allowbreak{}py};
 CI job \texttt{lean 4.\allowbreak{}35.\allowbreak{}0 kernel audit} \\
 C & computer-assisted & an exact certificate (rational dual, periodic
-witness, potential function, DRAT/DRUP proof) re-checked by an
-independent program in exact arithmetic & the verifier commands in Table
-3 \\
+witness, potential function, DRAT/\allowbreak{}DRUP proof) re-checked by
+an independent program in exact arithmetic & the verifier commands in
+Table 3 \\
 P & derived & a paper proof written out in {[}P1{]} or in a cited source
 & a human reader (none yet) \\
 R & reported & stated in an external source and not re-derived here &
@@ -344,9 +344,9 @@ never hidden.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1849}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1856}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4483}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3469}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3461}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 rung
@@ -392,8 +392,8 @@ with a tamper test
 \texttt{scripts/\allowbreak{}lean\_\allowbreak{}sorry\_\allowbreak{}fence\_\allowbreak{}audit.\allowbreak{}py},
 optional
 \texttt{grok-\allowbreak{}lean-\allowbreak{}mathlib.\allowbreak{}yml} \\
-6. Integrity evals & every registered arXiv/DOI identifier resolves with
-a title; no uncited novelty wording &
+6. Integrity evals & every registered arXiv/\allowbreak{}DOI identifier
+resolves with a title; no uncited novelty wording &
 \texttt{evals/\allowbreak{}citation\_\allowbreak{}integrity.\allowbreak{}py};
 \texttt{scripts/\allowbreak{}novelty\_\allowbreak{}gate.\allowbreak{}py},
 \texttt{scripts/\allowbreak{}novelty\_\allowbreak{}check.\allowbreak{}py};
@@ -482,8 +482,10 @@ them}\label{certificates-and-how-to-check-them}
   between the progression clauses and progression avoidance for every
   \(k\ge 2\). The exported Lean rows reconstruct each archived formula
   when combined with the independently implemented cardinality counter.
-  The encoder's remaining formal obligations concern the counter and
-  serialization ({[}P1, §11{]}).
+  The G2 encoding's remaining formal obligations concern its sequential
+  counter and serialization ({[}P1, §11{]}). The logical prefix-counter
+  encoding in the separate \(r_3(212)\) search has its own Lean
+  equivalence ({[}P1, §4{]}).
 \item
   \textbf{Lean proofs}: checked by the Lean 4 kernel, with axiom lists
   printed and a tamper test that must fail.
@@ -499,9 +501,9 @@ checkout prints.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2453}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3854}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3493}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2475}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3840}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3485}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 claim in {[}P1{]}
@@ -538,9 +540,9 @@ pass \\
 \texttt{cake\_\allowbreak{}lpr} prints \texttt{s VERIFIED UNSAT} 312
 times \\
 \(\beta_4(22)=16/39\) (Table 2) &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/aa6aa7a98ecf9802f366218dc11814fabbe8a34a/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/aa6aa7a98ecf9802f366218dc11814fabbe8a34a/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} & Lean checks admissibility of all
 prefixes of the period-78 word and their lower counts. An independent
 C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints
@@ -588,9 +590,9 @@ largest score \(27s-11n\) for admissible words of length \(n\) and
 weight \(s\) was 166. At cutoffs 24--26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon's period-27 witness of
 weight 11 give the four exact densities.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/aa6aa7a98ecf9802f366218dc11814fabbe8a34a/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/aa6aa7a98ecf9802f366218dc11814fabbe8a34a/lean/Cutoff23Plateau.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lean/Cutoff23Plateau.lean}{Lean
 statements}
 
 The earlier \(23/55\) upper certificate has its own replay record. Grok
@@ -600,9 +602,9 @@ edges and maximum surplus 318. The latter checks the complete instance
 outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper \(16/39\) upper
 certificate uses a separate checkpoint file and verifier.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/aa6aa7a98ecf9802f366218dc11814fabbe8a34a/lab/cutoff22-23-55/README.md}{Earlier
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-23-55/README.md}{Earlier
 dump, hashes and replay} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/aa6aa7a98ecf9802f366218dc11814fabbe8a34a/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 \subsection{Lean coverage}\label{lean-coverage}
@@ -618,11 +620,11 @@ formalizable 2. Current: proved 10, decide 7, partial 14, statement 2,
 open 1, not formalizable now 5, not formalizable 2.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0639}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2402}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1153}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2690}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2916}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0641}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2403}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1154}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2692}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2911}}@{}}
 \caption{Lean coverage of P1's numbered statements and errata
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}coverage/\allowbreak{}COVERAGE.\allowbreak{}md}).}\tabularnewline
 \toprule\noalign{}
@@ -666,7 +668,7 @@ T5.3 & Theorem 5.3, the sandwich bounds for \(\beta_3(D)\) in terms of
 \(r_3\) & proved &
 \texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}3 (both halves: GrokStmt.\allowbreak{}sandwich\_\allowbreak{}lower,\allowbreak{} GrokStmt.\allowbreak{}sandwich\_\allowbreak{}upper)}
 & lower half by the periodic block construction; axioms propext,
-Classical.choice, Quot.sound \\
+Classical.\allowbreak{}choice, Quot.\allowbreak{}sound \\
 T5.4 & Theorem 5.4, finite certificate inequality
 \(q\,f_{k,D}(n)\le pn+M\) & partial &
 \texttt{GrokStmt.\allowbreak{}Stmt\_\allowbreak{}Cert (statement); StrictPrefix28.\allowbreak{}cutoff28\_\allowbreak{}interval and FiveTermCutoffs.\allowbreak{}cutoff7\_\allowbreak{}interval (instances,\allowbreak{} conditional on the enumeration)}
@@ -679,7 +681,8 @@ proved &
 on paper. \\
 T5.6 & Theorem 5.6, certified ladder of \(\beta_3(D)\) & partial &
 \texttt{GrokFinite.\allowbreak{}beta3\_\allowbreak{}52\_\allowbreak{}lower and beta3\_\allowbreak{}52\_\allowbreak{}bracket (decide); lean/\allowbreak{}FiniteFrontier.\allowbreak{}lean: period28\_\allowbreak{}free\_\allowbreak{}27,\allowbreak{} period52\_\allowbreak{}free\_\allowbreak{}51 (decide,\allowbreak{} witnesses at D = 27 and 51); CyclicDensity.\allowbreak{}word19\_\allowbreak{}free (beta3(19) witness); StrictPrefix28 (D=28)}
-& most rungs are checked by independent C++/Rust verifiers only \\
+& most rungs are checked by independent C++/\allowbreak{}Rust verifiers
+only \\
 P5.7 & Proposition 5.7, the D=12 Roth escape & partial &
 \texttt{GrokFinite.\allowbreak{}roth\_\allowbreak{}escape\_\allowbreak{}margin (decide; arithmetic margin)}
 & beta3(12) itself rests on the certificate verifier \\
@@ -700,17 +703,19 @@ partial &
 & the matching dual (upper) certificate is checked in exact rationals by
 Python, not Lean \\
 T5.11 & Theorem 5.11, first PSD separation & open & -- & The external
-rational certificates in lab/astra\_psd\_onset and lab/astra\_psd\_cut
-establish the threshold and bound the first separated value. A Lean
-proof of the separation theorem is open. \\
+rational certificates in lab/\allowbreak{}astra\_psd\_onset and
+lab/\allowbreak{}astra\_psd\_cut establish the threshold and bound the
+first separated value. A Lean proof of the separation theorem is
+open. \\
 L5.12 & Lemma 5.12, subadditivity of \(U\) & proved &
 \texttt{GrokU.\allowbreak{}U,\allowbreak{} GrokU.\allowbreak{}feasible,\allowbreak{} GrokU.\allowbreak{}U\_\allowbreak{}one,\allowbreak{} GrokU.\allowbreak{}U\_\allowbreak{}three,\allowbreak{} GrokU.\allowbreak{}U\_\allowbreak{}subadditive,\allowbreak{} GrokU.\allowbreak{}r3\_\allowbreak{}le\_\allowbreak{}U,\allowbreak{} GrokU.\allowbreak{}lemma5\_\allowbreak{}12,\allowbreak{} GrokU.\allowbreak{}feasible\_\allowbreak{}indicator,\allowbreak{} GrokChallenges.\allowbreak{}Lemma5\_\allowbreak{}12}
 & Rounds 6--7: U(N) is the SA\_R2 degree-3 moment LP on \{0..N-1\}. All
 four conjuncts are kernel-checked theorems (standard axioms only:
-propext, Classical.choice, Quot.sound; no sorry): U(1)\(\leq\)1,
-U(3)\(\leq\)2, U(a+b)\(\leq\)U(a)+U(b), and \(r_3(N)\le U(N)\). The last
-is the integral-point argument: the indicator of a shifted maxCard
-witness is a feasible 0-1 moment whose objective equals the card. \\
+propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound; no
+sorry): U(1)\(\leq\)1, U(3)\(\leq\)2, U(a+b)\(\leq\)U(a)+U(b), and
+\(r_3(N)\le U(N)\). The last is the integral-point argument: the
+indicator of a shifted maxCard witness is a feasible 0-1 moment whose
+objective equals the card. \\
 C5.4S & strictness for every \(n\ge45\): \(E(n+211)-r_3(n+211)\ge11\),
 and \(E(n)>r_3(n)\) for \(n\ge45\) & partial &
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokCor54.\allowbreak{}lean: GrokCor54.\allowbreak{}maxCard\_\allowbreak{}subadditive,\allowbreak{} row\_\allowbreak{}gap,\allowbreak{} ladder\_\allowbreak{}slopes,\allowbreak{} gap11,\allowbreak{} cor54\_\allowbreak{}strict; GrokChallenges.\allowbreak{}Cor54\_\allowbreak{}strictness}
@@ -718,7 +723,8 @@ and \(E(n)>r_3(n)\) for \(n\ge45\) & partial &
 certified lines, and the finite comparison on \(45\le n\le 210\) is
 kernel-checked (standard axioms only). The certificate inequalities and
 the finite window remain hypotheses; they are checked in
-lab/tests/test\_certificate\_gap.py. \(r_3(212)\) stays open. \\
+lab/\allowbreak{}tests/\allowbreak{}test\_certificate\_gap.py.
+\(r_3(212)\) stays open. \\
 T5.13 & Theorem 5.13, \(U(N)<N/2\) for \(N\ge17\); limit
 \(\le123372457/260000000\) & partial &
 \texttt{GrokFinite.\allowbreak{}sa2\_\allowbreak{}26 (decide; arithmetic of the bound)}
@@ -760,10 +766,12 @@ E12 & erratum E12, the integer \(27^{11}\) & decide &
 \texttt{GrokFinite.\allowbreak{}erratum\_\allowbreak{}E12} & \\
 E19 & erratum E19, \(r_4(7)=5\) refutes the OP01 formula & decide &
 \texttt{GrokFinite.\allowbreak{}erratum\_\allowbreak{}E19} & \\
-E24 & erratum E24, rounding direction of 109452849/230000000 & decide &
+E24 & erratum E24, rounding direction of
+109452849/\allowbreak{}230000000 & decide &
 \texttt{GrokFinite.\allowbreak{}erratum\_\allowbreak{}E24} & \\
-E29 & erratum E29, rounding direction of 22829073/47500000 & decide &
-\texttt{GrokFinite.\allowbreak{}erratum\_\allowbreak{}E29} & \\
+E29 & erratum E29, rounding direction of 22829073/\allowbreak{}47500000
+& decide & \texttt{GrokFinite.\allowbreak{}erratum\_\allowbreak{}E29}
+& \\
 E13 & erratum E13, twin sets allow \(A=B\) & not formalizable now & -- &
 definitional wording in prose; nothing to check beyond the corrected
 definition \\
@@ -787,7 +795,7 @@ P-2 & paper erratum P-2, upper-bound decimals rounded down & decide &
 \texttt{GrokFinite.\allowbreak{}erratum\_\allowbreak{}P2} & the five
 printed per-site bounds are \(\geq\) the certified fractions; every
 printed bound is also re-checked by
-papers/suite/tools/check\_numbers.py \\
+papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}check\_numbers.py \\
 P-7 & paper erratum P-7, limit bound from \(N=26\) & decide &
 \texttt{GrokFinite.\allowbreak{}sa2\_\allowbreak{}26} & \\
 B3.22L & \(\beta_4(22)\ge16/39\) (32 sites in period 78) & decide &
@@ -809,13 +817,14 @@ B3.23U & \(\beta_4(D)=11/27\) for \(23\le D\le26\) & partial &
 \texttt{Cutoff23Plateau.\allowbreak{}affine,\allowbreak{} Cutoff23Plateau.\allowbreak{}exact\_\allowbreak{}of\_\allowbreak{}upper,\allowbreak{} Cutoff23Plateau.\allowbreak{}intercept\_\allowbreak{}sharp,\allowbreak{} Cutoff23Plateau.\allowbreak{}drop\_\allowbreak{}from\_\allowbreak{}cutoff22}
 & A C++ coordinate checker supplies the cutoff-23 upper inequality. Lean
 verifies the conditional density, sharp additive constant 166 and drop
-of 1/351. \\
+of 1/\allowbreak{}351. \\
 RKFIN & finite values of \(r_k(N)\) & partial &
 \texttt{GrokFinite r3\_\allowbreak{}1 … r3\_\allowbreak{}12,\allowbreak{} r4\_\allowbreak{}1 … r4\_\allowbreak{}11,\allowbreak{} r5\_\allowbreak{}1 … r5\_\allowbreak{}11 (decide); larger N by cake\_\allowbreak{}lpr-\allowbreak{}verified UNSAT proofs (312/\allowbreak{}312)}
 & Lean proves the progression-clause semantics for subsets of the
-interval (Erdos142Sat.satisfies\_rows\_iff\_apFree). The cardinality
-encoding and DIMACS serialization remain outside that proof. The
-upper-bound receipts use the HOL4-verified cake\_lpr. \\
+interval
+(Erdos142Sat.\allowbreak{}satisfies\_\allowbreak{}rows\_\allowbreak{}iff\_\allowbreak{}apFree).\allowbreak{}
+The cardinality encoding and DIMACS serialization remain outside that
+proof. The upper-bound receipts use the HOL4-verified cake\_lpr. \\
 FC142 & Erdős \#142 itself (patched statement) & statement &
 \texttt{lean/\allowbreak{} (patched statement; depends on sorryAx)} &
 the open problem \\
@@ -861,10 +870,10 @@ results. Sources are the files named in {[}P1, §§5--6{]}.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2525}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2170}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2550}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2555}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2480}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2194}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2614}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2513}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 result
@@ -889,8 +898,8 @@ programs alone (one seat) \\
 ran \\
 second-round SA, \(N=17\)--\(25\) & Grok HiGHS duals & Neon
 reconstructing verifier; Eshkol verifier & every certificate verified \\
-first-round SA \(4N/7\) & Astra primal/dual pairs & Neon Lean lower
-bound (K) & agree \\
+first-round SA \(4N/7\) & Astra primal/\allowbreak{}dual pairs & Neon
+Lean lower bound (K) & agree \\
 top-coefficient rows, \(N=70\)--\(86\) & Grok C counter
 \texttt{apfree\_\allowbreak{}count} & Neon OpenMP counter & 17 of 17
 rows agree, including the failure at \(N=74\) \\
@@ -968,11 +977,11 @@ Numbers follow the ledger.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0505}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2374}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1187}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3176}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2557}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0510}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2378}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1189}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3162}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2561}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \#
@@ -1000,9 +1009,9 @@ witness above the stated value, or a history set exceeding \(M_D\) &
 4 & exact \(\beta_4(D)\) through \(D=26\) & C & a forbidden progression
 in a maximizing word, an invalid checkpoint, or an admissible word
 exceeding the certified score cap 236 at cutoff 22 or 166 at cutoff 23 &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/aa6aa7a98ecf9802f366218dc11814fabbe8a34a/lab/cutoff22-future/README.md}{Cutoff-22
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-future/README.md}{Cutoff-22
 upper certificate} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/aa6aa7a98ecf9802f366218dc11814fabbe8a34a/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} \\
 5 & sandwich & P & any \(D\), \(n\), \(m\) violating either inequality &
 it holds at all 51 tabulated cutoffs; a counterexample would be a
@@ -1101,10 +1110,10 @@ directory in a checkout with LF line endings.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2878}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3020}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1088}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2814}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2813}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2940}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1235}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2813}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 file
@@ -1301,7 +1310,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{aa6aa7a98ecf9802f366218dc11814fabbe8a34a}. The source commit
+\texttt{fd86d2e4916e01a4e8924fea0372868fbfba313a}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1337,10 +1346,10 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{fa341dc06a81f26d0b9958409a4e94ace0b2bf8b0a0f70be3445796156ef5b9e}
+  \texttt{fbd3f3b3c2565e861b645deecb5bd668a1b3c15fa5818e73c14e4ba74e27f3b9}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{08953cbf1685a46aa61e453a633b627d587740e1433bc3cd314b4c2097031a61}
+  \texttt{c40f4541f82180affea3f6acd0093e8c4b20682fcb1577254f1cfe21675a07c9}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{f5dbadd22d10227491c4ec50b989a5d08d3268a860059d783e9c08148091b632}
@@ -1398,7 +1407,7 @@ identifies the input artifacts for this rendering.
 \end{itemize}
 
 \textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
-\texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
+\texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0+20260731},
 \texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
 \texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with
 \texttt{python papers/\allowbreak{}suite/\allowbreak{}build.\allowbreak{}py}.

@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `aa6aa7a98ecf9802f366218dc11814fabbe8a34a`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `fd86d2e4916e01a4e8924fea0372868fbfba313a`. The source commit identifies the input artifacts for this rendering.
 
 **Registers and generators.**
 
@@ -22,9 +22,9 @@ These SHA-256 values identify Git blob bytes at source commit `aa6aa7a98ecf9802f
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `fa341dc06a81f26d0b9958409a4e94ace0b2bf8b0a0f70be3445796156ef5b9e`
+  `fbd3f3b3c2565e861b645deecb5bd668a1b3c15fa5818e73c14e4ba74e27f3b9`
 - `RELEASE_MANIFEST.sha256`  
-  `08953cbf1685a46aa61e453a633b627d587740e1433bc3cd314b4c2097031a61`
+  `c40f4541f82180affea3f6acd0093e8c4b20682fcb1577254f1cfe21675a07c9`
 - `data/MANIFEST.sha256`  
   `f5dbadd22d10227491c4ec50b989a5d08d3268a860059d783e9c08148091b632`
 - `grok-dossier/MANIFEST.sha256`  
@@ -60,4 +60,4 @@ These SHA-256 values identify Git blob bytes at source commit `aa6aa7a98ecf9802f
 - `.github/workflows/ci.yml`  
   `4bbb24375dbad593423ab37a6688d9df45ca382e8a759597bc6b991ea62052bd`
 
-**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0+20260731`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.

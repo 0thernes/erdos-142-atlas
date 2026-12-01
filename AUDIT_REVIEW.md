@@ -1,8 +1,8 @@
 # Repository source audit
 
-Source: aa6aa7a98ecf9802f366218dc11814fabbe8a34a.
+Source: fd86d2e4916e01a4e8924fea0372868fbfba313a.
 
-**1,709 paths**, 61,186,588 bytes, 410,566 decoded text lines, 532,261 Python tokens. 4 file diagnostics. The registers contain 566 findings and 126 bounds.
+**1,709 paths**, 61,195,810 bytes, 410,677 decoded text lines, 532,261 Python tokens. 4 file diagnostics. The registers contain 566 findings and 126 bounds.
 
 Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records the original SHA-256. Text-only entries received an encoding and line scan. Python was compiled and tokenized without executing it. CSV and TSV checks establish quoting syntax. The document pass parses YAML streams and walks the PDF page trees. Image assets receive byte hashes here. The [publication checks](docs/research/EDITION_CHECKS.md) and [Lean builds](FORMALIZATION.md) exercise those artifacts separately. A file passing these checks still needs mathematical review of its claims.
 
@@ -10,7 +10,7 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 
 | Folder | Paths | Bytes | Text lines |
 |---|---:|---:|---:|
-| (root) | 75 | 3,379,161 | 21,414 |
+| (root) | 75 | 3,379,162 | 21,414 |
 | .cursor | 1 | 754 | 18 |
 | .github | 12 | 27,141 | 672 |
 | LICENSES | 1 | 149 | 1 |
@@ -21,13 +21,13 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 | evals | 1 | 2,578 | 75 |
 | examples | 1 | 1,142 | 16 |
 | google-ai-search | 9 | 219,010 | 1,029 |
-| grok-dossier | 248 | 2,624,228 | 21,004 |
+| grok-dossier | 248 | 2,624,389 | 21,004 |
 | lab | 306 | 7,320,570 | 61,979 |
 | lean | 21 | 94,074 | 2,156 |
 | mcode-lab | 47 | 571,043 | 10,871 |
 | neon4-dossier | 109 | 7,032,313 | 30,894 |
 | opus-dossier | 35 | 273,300 | 8,046 |
-| papers | 158 | 4,984,114 | 20,190 |
+| papers | 158 | 4,993,174 | 20,301 |
 | repo-checklist | 9 | 228,599 | 5,429 |
 | reports | 1 | 283,878 | 1,252 |
 | research_notes | 186 | 13,803,145 | 67,719 |

@@ -106,6 +106,11 @@ def synthesis_html(root, file_url):
         'tends to zero along a set of upper asymptotic density at least 1/4094. Lean proves the implication '
         'with the two analytic estimates as hypotheses. Identifying such an index and proving convergence '
         'along all lengths remain open. ' + link("lab/fixed_index_density/README.md", "Published inputs and Lean statement")
+        + '.</p><p><strong>Finite table arithmetic (proof-checked).</strong> Lean compares 13 affine bounds '
+        'with the recorded values at all 212 lengths from 0 through 211. It also checks the strict arithmetic '
+        'comparison at lengths 45 through 210. Using these calculations as statements about the extremal '
+        'function requires the recorded values to agree with the true maxima. '
+        + link("grok-dossier/lean-ci/proofs/GrokCor54.lean", "Table, comparison theorems and hypotheses")
         + '.</p>' + period_example(root, link) +
         '<details open><summary>Contributors and their work</summary><ul>' + "\n".join(items) +
         '</ul><p>' + ' '.join(notes) + ' ' + link(register_path, "Attribution register") + '.</p></details>'
