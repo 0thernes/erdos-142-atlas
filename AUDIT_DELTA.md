@@ -1,166 +1,171 @@
-# Audit delta — 2026-11-30 second pass
+# Change in inventory coverage
 
-| Metric | First audit (committed) | Second audit (now) | Delta |
+Comparison with the inventory deposited at `d7a1286476afc34979504baac14299bba0b63aef`. [New inventory and source revision](AUDIT_REVIEW.md)
+
+Added and removed paths describe the difference between the two inventories. Earlier working-tree inventories included local files outside the published Git snapshot. A change in coverage can also reflect the scanner's recognition of additional source formats.
+
+| Metric | Previous inventory | New inventory | Delta |
 |---|---:|---:|---:|
-| Files | 981 | 981 | +0 |
-| MB | 51.83 | 51.85 | +0.02 |
-| Text lines | 282,307 | 282,355 | +48 |
-| Added paths | — | 168 | |
-| Removed paths | — | 168 | |
+| Files | 981 | 1577 | +596 |
+| MB | 51.85 | 53.41 | +1.56 |
+| Text lines | 282,355 | 380,084 | +97,729 |
+| Added paths | — | 681 | |
+| Removed paths | — | 85 | |
 
 ## Added paths (first 80)
 
-- `reports/Erdős 142 Opus research dossier.md`
-- `research_notes/Erdős 142 Opus research dossier/00_user_playbook_standards.md`
-- `research_notes/Erdős 142 Opus research dossier/01_primary_sources_history.md`
-- `research_notes/Erdős 142 Opus research dossier/02_k3_upper_bounds.md`
-- `research_notes/Erdős 142 Opus research dossier/03_k3_lower_bounds_constructions.md`
-- `research_notes/Erdős 142 Opus research dossier/04_k_ge4_bounds_and_ratio_question.md`
-- `research_notes/Erdős 142 Opus research dossier/05_exact_values_and_computation_literature.md`
-- `research_notes/Erdős 142 Opus research dossier/06_analogues_comparative_landscape.md`
-- `research_notes/Erdős 142 Opus research dossier/07_connections_portal_tunnels.md`
-- `research_notes/Erdős 142 Opus research dossier/08a_meaning_wellposedness_logic.md`
-- `research_notes/Erdős 142 Opus research dossier/08b_heuristics_beliefs_abduction_game_theory.md`
-- `research_notes/Erdős 142 Opus research dossier/09_structure_counting_inverse_opposite_variants.md`
-- `research_notes/Erdős 142 Opus research dossier/10_formalization_ai_and_database.md`
-- `research_notes/Erdős 142 Opus research dossier/12_conceptual_blockbusting_divergent.md`
-- `research_notes/Erdős 142 Opus research dossier/13_adversarial_critique_errors_inconsistencies.md`
-- `research_notes/Erdős 142 Opus research dossier/14_openai_2026_quasipolynomial_preprint.md`
-- `research_notes/Erdős 142 Opus research dossier/21_frontier_scan_2026.md`
-- `research_notes/Erdős 142 Opus research dossier/22_asymptotic_existence_regular_variation.md`
-- `research_notes/Erdős 142 Opus research dossier/23_ratio_question_and_erdos_sources.md`
-- `research_notes/Erdős 142 Opus research dossier/24_construction_frontier_compute.md`
-- `research_notes/Erdős 142 Opus research dossier/25_formal_variants_fidelity_bridge.md`
-- `research_notes/Erdős 142 Opus research dossier/26a_imported_lower_bound_claims_novelty.md`
-- `research_notes/Erdős 142 Opus research dossier/26b_imported_upper_structural_claims_novelty.md`
-- `research_notes/Erdős 142 Opus research dossier/27_neon_plateau_certificate.md`
-- `research_notes/Erdős 142 Opus research dossier/90_completeness_critique.md`
-- `research_notes/Erdős 142 Opus research dossier/91_subproblems_attack_plans.md`
-- `research_notes/Erdős 142 Opus research dossier/92_cross_model_dedup.md`
-- `research_notes/Erdős 142 Opus research dossier/92_merge_log.csv`
-- `research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md`
-- `research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv`
-- `research_notes/Erdős 142 Opus research dossier/94_gaps_registry.csv`
-- `research_notes/Erdős 142 Opus research dossier/94_gaps_registry.md`
-- `research_notes/Erdős 142 Opus research dossier/95_conflicts_register.csv`
-- `research_notes/Erdős 142 Opus research dossier/95_conflicts_register.md`
-- `research_notes/Erdős 142 Opus research dossier/96_null_search_register.md`
-- `research_notes/Erdős 142 Opus research dossier/97_synthesis_reasoning_modes.md`
-- `research_notes/Erdős 142 Opus research dossier/99_qa_audit.md`
-- `research_notes/Erdős 142 Opus research dossier/C1_computation_experiments.md`
-- `research_notes/Erdős 142 Opus research dossier/C2_cross_model_audit.md`
-- `research_notes/Erdős 142 Opus research dossier/V_analogues.md`
-- `research_notes/Erdős 142 Opus research dossier/V_beliefs-games.md`
-- `research_notes/Erdős 142 Opus research dossier/V_blockbusting.md`
-- `research_notes/Erdős 142 Opus research dossier/V_computation-lit.md`
-- `research_notes/Erdős 142 Opus research dossier/V_computation.md`
-- `research_notes/Erdős 142 Opus research dossier/V_connections.md`
-- `research_notes/Erdős 142 Opus research dossier/V_critique.md`
-- `research_notes/Erdős 142 Opus research dossier/V_cross-model-audit.md`
-- `research_notes/Erdős 142 Opus research dossier/V_extra-asymptotic-existence-regular-variation.md`
-- `research_notes/Erdős 142 Opus research dossier/V_extra-construction-frontier-compute.md`
-- `research_notes/Erdős 142 Opus research dossier/V_extra-frontier-scan-2026.md`
-- `research_notes/Erdős 142 Opus research dossier/V_extra-ratio-question-and-erdos-sources.md`
-- `research_notes/Erdős 142 Opus research dossier/V_formal-ai.md`
-- `research_notes/Erdős 142 Opus research dossier/V_k3-lower.md`
-- `research_notes/Erdős 142 Opus research dossier/V_k3-upper.md`
-- `research_notes/Erdős 142 Opus research dossier/V_k4plus.md`
-- `research_notes/Erdős 142 Opus research dossier/V_meaning-logic.md`
-- `research_notes/Erdős 142 Opus research dossier/V_openai-2026-preprint.md`
-- `research_notes/Erdős 142 Opus research dossier/V_sources.md`
-- `research_notes/Erdős 142 Opus research dossier/V_structure-variants.md`
-- `research_notes/Erdős 142 Opus research dossier/X_codex_astra_top_level.md`
-- `research_notes/Erdős 142 Opus research dossier/X_glm_5_3_atlas_repo.md`
-- `research_notes/Erdős 142 Opus research dossier/X_mcode_lab.md`
-- `research_notes/Erdős 142 Opus research dossier/X_neon_4_dossier.md`
-- `research_notes/Erdős 142 Opus research dossier/X_other_opus_dossier.md`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/AC_claims.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/AC_conflicts.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/AC_gaps.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/AC_nulls.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/BG_claims.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/BG_conflicts.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/BG_gaps.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/BG_nulls.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/CO_claims.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/CO_conflicts.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/CO_gaps.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/CO_nulls.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/DL_claims.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/DL_conflicts.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/DL_gaps.csv`
-- `research_notes/Erdős 142 Opus research dossier/reconciled/DL_nulls.csv`
+- `.github/ISSUE_TEMPLATE/question.yml`
+- `.github/workflows/grok-lean-core.yml`
+- `.github/workflows/grok-lean-mathlib.yml`
+- `.github/workflows/grok-novelty-gate.yml`
+- `.github/workflows/grok-papers-check.yml`
+- `.gitleaks.toml`
+- `.python-version`
+- `.zenodo.json`
+- `LICENSES/LicenseRef-Third-Party.txt`
+- `MEGA_REPORT.md`
+- `NOTICE`
+- `REUSE.toml`
+- `docs/DATA_DICTIONARY.md`
+- `docs/ERRATA.md`
+- `docs/GROK_COMPLIANCE_REPORT.md`
+- `docs/NOTATION.md`
+- `docs/NOVELTY_CHECKLIST.md`
+- `docs/NOVELTY_GATE.md`
+- `docs/implementation-language.md`
+- `docs/index.md`
+- `docs/privacy.md`
+- `docs/research/ECOSYSTEM.md`
+- `docs/research/EDITION_CHECKS.md`
+- `docs/research/FIELD_AUDIT.md`
+- `docs/research/LANGUAGE_CHECKS.md`
+- `docs/research/RESEARCH_PROVENANCE.md`
+- `docs/research/SCIENTIFIC_REVIEW.md`
+- `docs/research/endpoint.esk`
+- `docs/research/execution.json`
+- `docs/research/verify_endpoint.py`
+- `docs/verification.md`
+- `erdos142-opus-computation/delta_d2rb/oeis/b304884.txt`
+- `erdos142-opus-computation/delta_d2rb/oeis/b334187.txt`
+- `erdos142-opus-computation/delta_d2rb/prefix_check.cpp`
+- `erdos142-opus-computation/delta_d2rb/results.json`
+- `erdos142-opus-computation/delta_d2rb/run_checks.py`
+- `examples/README.md`
+- `google-ai-search/DEFINITION_CROSSWALK.tsv`
+- `grok-dossier/BETA_DECAY_GROK.md`
+- `grok-dossier/OPEN_ISSUES_REGISTER.md`
+- `grok-dossier/R3_RJ_REMARK.md`
+- `grok-dossier/ROUND4_PROGRESS.md`
+- `grok-dossier/ROUND5_PROGRESS.md`
+- `grok-dossier/SEATS_TODAY.md`
+- `grok-dossier/TSOTCHKE_MAP.md`
+- `grok-dossier/WHITE_PAPER_edition1.md`
+- `grok-dossier/WHITE_PAPER_edition1.pdf`
+- `grok-dossier/WHITE_PAPER_edition2.0.md`
+- `grok-dossier/WHITE_PAPER_edition2.0.pdf`
+- `grok-dossier/WHITE_PAPER_edition2.1.md`
+- `grok-dossier/WHITE_PAPER_edition2.1.pdf`
+- `grok-dossier/alex_only.tsv`
+- `grok-dossier/beta_decay_grok.json`
+- `grok-dossier/beta_decay_grok.py`
+- `grok-dossier/beta_ladder/K_LADDER.md`
+- `grok-dossier/beta_ladder/README.md`
+- `grok-dossier/beta_ladder/k_ladder.json`
+- `grok-dossier/beta_ladder/ladder.json`
+- `grok-dossier/beta_ladder/periodic_search.c`
+- `grok-dossier/beta_ladder/periodic_search_k.c`
+- `grok-dossier/beta_ladder/strict_prefix_k.c`
+- `grok-dossier/beta_ladder/strict_prefix_states.c`
+- `grok-dossier/beta_ladder/verify.py`
+- `grok-dossier/beta_ladder/verify_k.py`
+- `grok-dossier/errata_status.tsv`
+- `grok-dossier/google-ai-verify/README.md`
+- `grok-dossier/google-ai-verify/maker_breaker_3ap.py`
+- `grok-dossier/google-ai-verify/v1.json`
+- `grok-dossier/google-ai-verify/v1.py`
+- `grok-dossier/google-ai-verify/v2.json`
+- `grok-dossier/google-ai-verify/v2.py`
+- `grok-dossier/google-ai-verify/v3.json`
+- `grok-dossier/google-ai-verify/v3.py`
+- `grok-dossier/google-ai-verify/v4.py`
+- `grok-dossier/google-ai-verify/v4_more.txt`
+- `grok-dossier/lab/prefix_cert/README.md`
+- `grok-dossier/lab/prefix_cert/RESULTS.md`
+- `grok-dossier/lab/prefix_cert/cyclic_lower.py`
+- `grok-dossier/lab/prefix_cert/cyclic_lower_k4_D22.jsonl`
+- `grok-dossier/lab/prefix_cert/grok_prefix.cpp`
 
 ## Removed paths
 
-- `reports/ErdÅ‘s 142 Opus research dossier.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/00_user_playbook_standards.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/01_primary_sources_history.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/02_k3_upper_bounds.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/03_k3_lower_bounds_constructions.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/04_k_ge4_bounds_and_ratio_question.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/05_exact_values_and_computation_literature.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/06_analogues_comparative_landscape.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/07_connections_portal_tunnels.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/08a_meaning_wellposedness_logic.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/08b_heuristics_beliefs_abduction_game_theory.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/09_structure_counting_inverse_opposite_variants.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/10_formalization_ai_and_database.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/12_conceptual_blockbusting_divergent.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/13_adversarial_critique_errors_inconsistencies.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/14_openai_2026_quasipolynomial_preprint.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/21_frontier_scan_2026.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/22_asymptotic_existence_regular_variation.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/23_ratio_question_and_erdos_sources.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/24_construction_frontier_compute.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/25_formal_variants_fidelity_bridge.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/26a_imported_lower_bound_claims_novelty.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/26b_imported_upper_structural_claims_novelty.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/27_neon_plateau_certificate.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/90_completeness_critique.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/91_subproblems_attack_plans.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/92_cross_model_dedup.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/92_merge_log.csv`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/93_CLAIMS.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/93_claims_ledger.csv`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/94_gaps_registry.csv`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/94_gaps_registry.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/95_conflicts_register.csv`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/95_conflicts_register.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/96_null_search_register.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/97_synthesis_reasoning_modes.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/99_qa_audit.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/C1_computation_experiments.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/C2_cross_model_audit.md`
-- `research_notes/ErdÅ‘s 142 Opus research dossier/V_analogues.md`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/constraint_cores_independent.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/doubling.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/half_ind.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/independent_density.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/oeis_crosscheck.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/p19.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/prefix_bruteforce_check.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/sandwich_and_prefix.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/uniqueness_check.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/generate.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_py39.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_regen.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/verify_halves.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/p19_py39.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/period19.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores_verify.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/cores_py39.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_orbit.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_py39.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/verify.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/v_cores.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/v_density.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/v_enum.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/v_extras.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/v_half.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/v_notes_check.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/v_orbits.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19ext.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19par.log`
+- `erdos142-opus-computation/cross_model_audit/verify_rerun/v_sandwich.log`
+- `erdos142-opus-computation/rk_exact.exe`
+- `erdos142-opus-computation/src/rk_exact.exe`
+- `erdos142-opus-computation/verify_rerun/out/k3_count_rerun.log`
+- `erdos142-opus-computation/verify_rerun/out/k3_dec_O2.log`
+- `erdos142-opus-computation/verify_rerun/out/k3_dec_rerun.log`
+- `erdos142-opus-computation/verify_rerun/out/k3_noWa.log`
+- `erdos142-opus-computation/verify_rerun/out/k4_dec_rerun.log`
+- `erdos142-opus-computation/verify_rerun/out/k5_dec_O2.log`
+- `erdos142-opus-computation/verify_rerun/out/k5_dec_rerun.log`
 
 ## Folder deltas
 
 | Folder | Files then | Files now | Delta |
 |---|---:|---:|---:|
-| `(root)` | 66 | 66 | +0 |
+| `(root)` | 66 | 74 | +8 |
 | `.cursor` | 1 | 1 | +0 |
-| `.github` | 5 | 5 | +0 |
+| `.github` | 5 | 10 | +5 |
+| `LICENSES` | 0 | 1 | +1 |
 | `data` | 1 | 1 | +0 |
-| `docs` | 14 | 14 | +0 |
+| `docs` | 14 | 33 | +19 |
 | `erdos142-codex-computation` | 6 | 6 | +0 |
-| `erdos142-opus-computation` | 309 | 309 | +0 |
+| `erdos142-opus-computation` | 309 | 263 | -46 |
 | `evals` | 1 | 1 | +0 |
-| `google-ai-search` | 8 | 8 | +0 |
-| `grok-dossier` | 45 | 45 | +0 |
-| `lab` | 112 | 112 | +0 |
-| `lean` | 5 | 5 | +0 |
-| `mcode-lab` | 44 | 44 | +0 |
-| `neon4-dossier` | 77 | 77 | +0 |
-| `opus-dossier` | 60 | 60 | +0 |
+| `examples` | 0 | 1 | +1 |
+| `google-ai-search` | 8 | 9 | +1 |
+| `grok-dossier` | 45 | 220 | +175 |
+| `lab` | 112 | 258 | +146 |
+| `lean` | 5 | 14 | +9 |
+| `mcode-lab` | 44 | 47 | +3 |
+| `neon4-dossier` | 77 | 109 | +32 |
+| `opus-dossier` | 60 | 35 | -25 |
+| `papers` | 0 | 155 | +155 |
+| `repo-checklist` | 0 | 7 | +7 |
 | `reports` | 1 | 1 | +0 |
-| `research_notes` | 167 | 167 | +0 |
-| `scripts` | 12 | 12 | +0 |
-| `seats` | 35 | 35 | +0 |
-| `white-paper` | 12 | 12 | +0 |
+| `research_notes` | 167 | 186 | +19 |
+| `scripts` | 12 | 48 | +36 |
+| `seats` | 35 | 46 | +11 |
+| `tsotchke` | 0 | 32 | +32 |
+| `white-paper` | 12 | 19 | +7 |
 
-## Registry delta
-
-- Findings: 257 -> 280 (+23). Bounds: 71 -> 78 (+7). Vocabulary violations: 0.
-- Absorbed: Astra diagonal limits ADL1–ADL3; MCode MC01–MC12 + MCB01–MCB07 (Roth escape, k=4/5 extensions, period jumps, witness tightness); β₃(27) bounds; step-27 certificate; Grok GR rows; seat reports; white-paper pack.
-- The second audit is a live snapshot; untracked files will be committed in the same turn.
+The [audit findings](AUDIT_FINDINGS.tsv) give the registry checks for the new inventory.

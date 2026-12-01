@@ -1,12 +1,14 @@
 id	class	finding	evidence	next	status	label
-AU01	issue	121 generated artifacts (lab/out, *.err, *.log) are tracked; they can go stale against the generators	AUDIT_INVENTORY.csv flags=generated	add a regeneration check or ignore list	open	computer-assisted
-AU02	gap	281 files untracked in the working tree	git status --porcelain	commit or ignore deliberately	open	computer-assisted
-AU03	issue	62 duplicate-content groups; 2.95 MB of redundant copies	AUDIT_REVIEW.md duplicate section	keep one canonical copy; point the rest	open	computer-assisted
-AU04	concern	several dossiers duplicate the same source PDFs/texts (opus-dossier/sources vs research_notes)	duplicate groups	single source cache	open	computer-assisted
-AU06	blindspot	201 Markdown documents; the map is in AUDIT_DOC_MAP.md; no one has read them all in one place	AUDIT_DOC_MAP.md	triage by dossier; keep the map current	open	computer-assisted
-AU07	issue	largest files are research_notes chapters (up to 3.17 MB); navigation cost is high	AUDIT_INVENTORY.csv	index research_notes with a chapter map	open	computer-assisted
-AU08	hole	800 'sorry' occurrences across 10 files; distinguish intentional conjectures from unfinished proofs	research_notes/Erdős 142 Opus research dossier/25_formal_variants_fidelity_bridge.md, research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md, research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv, research_notes/Erdős 142 Opus research dossier/reconciled/merge_decisions.csv, research_notes/Erdős 142 Opus research dossier/10_formalization_ai_and_database.md	label each sorry as open-problem vs gap	open	computer-assisted
-AU09	gap	446 TODO/FIXME/XXX markers across 46 files	neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html, scripts/audit_inventory.py, research_notes/Erdős 142 Opus research dossier/94_gaps_registry.csv, AUDIT_REVIEW.md, research_notes/Erdős 142 Opus research dossier/94_gaps_registry.md	triage; do not delete	open	computer-assisted
-AU10	dilemma	the user's canonical repo and the seats' parallel dossiers both claim 'canonical'; the merge rule is in DEDUPE.md but the live tree has 8 schema violations	lab/out/dedupe.json	enforce six-key merge; regenerate live outputs	open	computer-assisted
-AU11	concern	white-paper pack not yet built in the I:/White Papers multi-format standard (md/html/pdf/csv/json/xlsx/xml/xsd/yaml)	I:/White Papers	build white-paper/ pack	open	computer-assisted
-AU12	issue	AGENTS.md/README/INDEX counts drift as the registers grow (live counts should be generated, not hand-written)	AGENTS.md diff; README	generate counts in README/AGENTS from the tables	open	computer-assisted
+AU01	issue	80 tracked files match lab/out or the log suffix rules.	Inventory generated flag	Replay the relevant generator.	open	computer-assisted
+AU02	gap	0 visible untracked files in this selection. A commit contains tracked files only.	Git path selection	Use working-tree mode to inventory pending files.	accepted	computer-assisted
+AU03	issue	64 duplicate-content groups over 1 KiB.	SHA-256 groups	Preserve independent evidence and release copies.	accepted	computer-assisted
+AU04	concern	Byte-identical copies can have different evidentiary roles.	AUDIT_REVIEW.md duplicate groups	Review provenance before consolidating.	open	computer-assisted
+AU05	error	0 register rows violate the class, status or evidence-label vocabulary.	FINDINGS.tsv and BOUND_ZOO.csv	Replay the registry-schema test.	fixed	computer-assisted
+AU06	blindspot	508 Markdown and text documents indexed. The census measures source coverage; semantic review is claim-specific.	AUDIT_DOC_MAP.md	Review each research claim against its identified evidence.	open	computer-assisted
+AU07	issue	The largest file is white-paper/ERDOS_142_ATLAS.pdf.	Inventory byte counts	Use the document map to navigate the source.	accepted	computer-assisted
+AU08	hole	1113 text lines mention sorry across 241 files, including quotations and reports.	Inventory sorry column	Use the Lean axiom audit to identify proof dependencies.	accepted	computer-assisted
+AU09	gap	90 standalone TODO, FIXME or XXX markers across 36 text files.	Inventory todo column	Classify open items at their sources.	open	computer-assisted
+AU10	dilemma	The saved claim graph reports 0 schema violations.	lab/out/dedupe.json counts.schema_violations	Regenerate the graph and compare its receipt.	fixed	computer-assisted
+AU11	concern	10 of 10 academic edition formats present.	white-paper/	Run the independent edition verifier to check contents.	fixed	computer-assisted
+AU12	issue	Navigational counts and edition claims can drift across revisions.	Git revision and report source field	Check each edition against its declared sources.	open	computer-assisted
+AU13	error	4 parser or missing-file diagnostics, including 0 missing paths. 1 files contain the literal Unicode replacement character, including tests that quote it.	Inventory diagnostic and replacement_chars columns	Inspect the individual paths in their original context.	open	computer-assisted

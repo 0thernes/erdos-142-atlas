@@ -1,6 +1,6 @@
-# Document map — every text document in the repo
+# Document map
 
-Total files: 981
+Source: d7a1286476afc34979504baac14299bba0b63aef.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -18,11 +18,13 @@ Total files: 981
 - `FORMALIZATION.md` — Formalisation — Erdős #142
 - `FRONTIER.md` — The published frontier and the missing asymptotic
 - `GEMINI.md` — @./AGENTS.md
-- `Google AI Search Ideas.txt` — Erdős Problem #142 is a major open problem in additive combinatorics asking for an asymptotic formula for \(r_k(N)\), th
+- `Google AI Search Ideas.txt` — Erdős Problem #142 is a major open problem in additive combinatorics asking for an asymptotic formula for \(r_k(N)\), the largest possible size of a subset of \(\{1, \dots, N\}\) t
 - `HARDENING_LOG.md` — Hardening log — Erdős #142
 - `HYPOTHESES.md` — Hypotheses — Erdős #142
 - `INDEX.md` — Index — Erdős #142 Atlas
-- `LIMITATIONS.md` — Limitations - Erdos #142 Atlas
+- `LICENSES/LicenseRef-Third-Party.txt` — Third-party material kept under its own terms. See NOTICE (section "Third-party material") and THIRD_PARTY_NOTICES.md for each path and its licence.
+- `LIMITATIONS.md` — Mathematical and computational limits
+- `MEGA_REPORT.md` — ERDŐS #142 — THE MEGA REPORT
 - `MYTHS.md` — Myths — Erdős #142
 - `PREREGISTRATION.md` — Pre-registration - Erdos #142 Atlas
 - `PROGRAMS.md` — Programs — Erdős #142
@@ -38,17 +40,33 @@ Total files: 981
 - `SUPPORT.md` — Support
 - `THIRD_PARTY_NOTICES.md` — Third-party notices and attribution - Erdos #142 Atlas
 - `docs/BUILD_STANDARD_COMPLIANCE.md` — Build Standard v1.2.0 audit
+- `docs/DATA_DICTIONARY.md` — Data dictionary
+- `docs/ERRATA.md` — Errata
+- `docs/GROK_COMPLIANCE_REPORT.md` — Grok compliance report, atlas v0.4.0 (1 Dec 2026, Asia/Manila)
+- `docs/NOTATION.md` — Notation and prose style
+- `docs/NOVELTY_CHECKLIST.md` — Pre-Claim Novelty & Priority Checklist (Erdős #142 Atlas)
+- `docs/NOVELTY_GATE.md` — Novelty gate (Grok seat)
 - `docs/adr/0001-the-d-flow-is-the-computational-laboratory.md` — ADR 0001 - The bounded-difference flow is the computational laboratory
 - `docs/adr/0002-claims-live-in-registers-not-prose.md` — ADR 0002 - Claims live in registers, not in prose
 - `docs/ai.md` — AI components: pinning, evaluation and budget
-- `docs/architecture.md` — Architecture
-- `docs/faq.md` — FAQ - Erdos #142 Atlas
+- `docs/architecture.md` — Architecture of the Erdős #142 atlas
+- `docs/faq.md` — Frequently asked questions about Erdős #142
 - `docs/glossary.md` — Glossary
+- `docs/implementation-language.md` — Implementation languages and what is verified
+- `docs/index.md` — Erdős #142 atlas — documentation index
 - `docs/methods.md` — Methods
-- `docs/operations.md` — Operations - Erdos #142 Atlas
+- `docs/operations.md` — Operations for the Erdős #142 atlas
+- `docs/privacy.md` — Privacy
+- `docs/research/ECOSYSTEM.md` — What the Tsotchke software contributes to Erdős problem 142
+- `docs/research/EDITION_CHECKS.md` — Verifying the academic edition
+- `docs/research/FIELD_AUDIT.md` — Five field-level diagnostics in the source audit
+- `docs/research/LANGUAGE_CHECKS.md` — Compiler, reader and typesetting checks
+- `docs/research/RESEARCH_PROVENANCE.md` — Research provenance and evidence for Erdős #142
+- `docs/research/SCIENTIFIC_REVIEW.md` — Certified cutoff densities, size-refined counts and outstanding questions
 - `docs/reviews/2026-11-30-redteam-mcode.md` — Red-team review of the MCode seat's contributions
-- `docs/run-log.md` — Audit trail - Erdos #142 Atlas
-- `docs/threat-model.md` — Threat model - Erdos #142 Atlas
+- `docs/run-log.md` — Audit trail for the Erdős #142 atlas
+- `docs/threat-model.md` — Threat model for the Erdős #142 atlas
+- `docs/verification.md` — Verification
 - `e2e-results.txt` — ERDŐS #142 — e2e results (2026-11-29)
 - `erdos142-codex-computation/README.md` — Finite common differences in Erdős #142
 - `erdos142-opus-computation/README.md` — Erdős #142 — computational experiments (Opus track)
@@ -58,8 +76,8 @@ Total files: 981
 - `erdos142-opus-computation/cross_model_audit/inventory/inventory_start.txt` — inventory_start taken 2026-11-29T21:34:03.802-08:00
 - `erdos142-opus-computation/cross_model_audit/literature_downloads/inENDREplus1.txt` — read `ENDREplus.txt`:
 - `erdos142-opus-computation/cross_model_audit/literature_downloads/oENDREplus1.txt` — Definition: A word w in the alphabet {0,1} is a (k,D) Parisi word if w^infin\
-- `erdos142-opus-computation/cross_model_audit/logs/table_half_extension.md` — | k | m | r(m) | r(2m) | Δ=2r(m)−r(2m) | optimal halves | completion histogram (total: count) | PoC | worst loss | # glo
-- `erdos142-opus-computation/cross_model_audit/logs/tables_finite_range.md` — | k | D | Codex δ | R–Z table | Howard | Karp | periodic ≤24 | V = I_k((k-1)D) | E = I_k(L) | C (Codex) | C* exact | qua
+- `erdos142-opus-computation/cross_model_audit/logs/table_half_extension.md` — | k | m | r(m) | r(2m) | Δ=2r(m)−r(2m) | optimal halves | completion histogram (total: count) | PoC | worst loss | # global optima of [2m] | left sizes of global optima (size: coun
+- `erdos142-opus-computation/cross_model_audit/logs/tables_finite_range.md` — | k | D | Codex δ | R–Z table | Howard | Karp | periodic ≤24 | V = I_k((k-1)D) | E = I_k(L) | C (Codex) | C* exact | quasi-period | transient n0 | optimal orbits (lengths) |
 - `erdos142-opus-computation/cross_model_audit/oeis_downloads/b003002.txt` — 0 0
 - `erdos142-opus-computation/cross_model_audit/oeis_downloads/b003003.txt` — 1 1
 - `erdos142-opus-computation/cross_model_audit/oeis_downloads/b003004.txt` — 1 1
@@ -74,6 +92,8 @@ Total files: 981
 - `erdos142-opus-computation/data/oeis/b003004.txt` — 1 1
 - `erdos142-opus-computation/data/oeis/b003005.txt` — 1 1
 - `erdos142-opus-computation/data/oeis/b262347.txt` — 0 1
+- `erdos142-opus-computation/delta_d2rb/oeis/b304884.txt` — A304884 (b-file synthesized from sequence entry)
+- `erdos142-opus-computation/delta_d2rb/oeis/b334187.txt` — 0 1
 - `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt` — AI-assisted working document, not peer-reviewed.
 - `erdos142-opus-computation/plateau_d19/README.md` — plateau_d19: upper-bound certificate for β₃(19) ≤ 8/27
 - `erdos142-opus-computation/plateau_d19/out/run1/cycle_D18_p8_q27_cap1000.txt` — 0110001101000000001
@@ -88,44 +108,139 @@ Total files: 981
 - `erdos142-opus-computation/verify_rerun/out/k3_time.txt` — real	3m20.149s
 - `erdos142-opus-computation/verify_rerun/out/k4_time.txt` — real	3m20.125s
 - `erdos142-opus-computation/verify_rerun/out/k5_time.txt` — real	3m20.117s
+- `examples/README.md` — Examples
 - `google-ai-search/DIGEST.md` — DIGEST — Google AI Search Ideas (one page)
 - `google-ai-search/FIDELITY.md` — Fidelity audit — the Google AI dump vs the 2026-11-30 frontier
 - `google-ai-search/IDEAS.md` — Idea mine — Erdős #142 from the Google AI dump
 - `google-ai-search/INDEX.md` — Google AI Search Ideas — segment map
 - `google-ai-search/README.md` — Google AI Search Ideas — provenance and how to use
+- `grok-dossier/BETA_DECAY_GROK.md` — β₃(D) decay and its link to r₃(N): Grok seat, round 7 item 3
 - `grok-dossier/CHANGELOG_ENTRY.md` — 2026-11-29 (PT): Grok seat (Grok Bot), round 1
+- `grok-dossier/OPEN_ISSUES_REGISTER.md` — Open issues register (Grok seat)
+- `grok-dossier/R3_RJ_REMARK.md` — A remark on r₃(N)/r_m(N) and Erdős's ratio question
 - `grok-dossier/README.md` — grok-dossier: the Grok seat for Erdős #142
+- `grok-dossier/ROUND4_PROGRESS.md` — Round 4 progress (Grok seat)
+- `grok-dossier/ROUND5_PROGRESS.md` — Round 5 progress (Grok seat)
+- `grok-dossier/SEATS_TODAY.md` — Today across seats (2026-11-30 PT)
 - `grok-dossier/SOURCES.md` — Grok seat — sources (live sweep)
-- `grok-dossier/WHITE_PAPER.md` — Erdős Problem #142: a hostile audit, live frontier and certificate lab (Grok seat)
+- `grok-dossier/TSOTCHKE_MAP.md` — Tsotchke repositories against Erdős #142: map, experiments, results
+- `grok-dossier/WHITE_PAPER.md` — Grok white paper: moved into the paper series
+- `grok-dossier/WHITE_PAPER_edition1.md` — Erdős Problem #142: a hostile audit, live frontier and certificate lab (Grok seat)
+- `grok-dossier/WHITE_PAPER_edition2.0.md` — Erdős Problem #142 at the Finite Frontier: Certified Bounded-Difference Densities, Relaxation Thresholds, a Ratio Remark, and a Complete Error Register
+- `grok-dossier/WHITE_PAPER_edition2.1.md` — Erdős Problem #142 at the Finite Frontier: Certified Bounded-Difference Densities, Relaxation Thresholds, a Ratio Remark, and a Complete Error Register
+- `grok-dossier/beta_ladder/K_LADDER.md` — β_k([D]) for k = 4, 5, 6: Grok independent replay (round 7, item 1)
+- `grok-dossier/beta_ladder/README.md` — Grok: an independent replay of the exact β₃([D]) ladder to D = 38, from strict-prefix certificates
+- `grok-dossier/google-ai-verify/README.md` — Grok verification scripts (rounds 5–6)
+- `grok-dossier/google-ai-verify/v4_more.txt` — 59 (12.000000000000083, 0, 'Optimization terminated successfully. (HiGHS Status 7: Optimal)') 39.6
 - `grok-dossier/lab/README.md` — Grok seat lab
 - `grok-dossier/lab/bA003002.txt` — 0 0
 - `grok-dossier/lab/bA003003.txt` — 1 1
 - `grok-dossier/lab/bA003004.txt` — 1 1
 - `grok-dossier/lab/bA003005.txt` — 1 1
+- `grok-dossier/lab/prefix_cert/README.md` — prefix_cert — positive-prefix upper-bound certificates for beta_k(D) (Grok lane)
+- `grok-dossier/lab/prefix_cert/RESULTS.md` — Results — β₄(22) (Grok lane, rounds 4–5, 30 Nov 2026 PT)
+- `grok-dossier/lab/prefix_cert/runs_k4_D22.txt` — round 5 (30 Nov 2026 PT)
+- `grok-dossier/lab/r3_212/README.md` — r₃(212) ∈ {43, 44} — time-boxed SAT attempt (Grok lane, round 4)
+- `grok-dossier/lab/verified_sat/README.md` — verified_sat — formally verified re-check of the G2 UNSAT certificates (Grok lane, round 4)
+- `grok-dossier/lasserre2/README.md` — Lasserre order 2 for 3-APs on [n]: independent cvxpy replay (Grok, round 7 item 5)
+- `grok-dossier/lasserre2/run_n8_17.txt` — n=8 order=37 L2=4.009389 L2/n=0.501174 >=1/2 (numerically)
+- `grok-dossier/lean-ci/README.md` — Grok Lean CI with Mathlib (round 7, item 7)
+- `grok-dossier/lean-ci/proofs/HANDOFF.md` — Handoff: Grok-proposed proofs for two quarantined sorries (owner files untouched)
+- `grok-dossier/lean-ci/results_box_2026-11-30.txt` — RESULT opus-dossier/lean/Opus142Vacuity.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+- `grok-dossier/lean-ci/results_box_2026-11-30_r4.txt` — RESULT opus-dossier/lean/Opus142Vacuity.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+- `grok-dossier/lean-coverage/COVERAGE.md` — Lean coverage of P1 statements and errata
+- `grok-dossier/novelty_gate_baseline.txt` — Grok novelty gate baseline: rows grandfathered on creation of the gate (fix them, then delete the line).
 - `grok-dossier/tools/report_table.md` — | id | class | finding | evidence | next | label |
+- `grok-dossier/tsotchke-lab/README.md` — tsotchke-lab (Grok seat, 2026-11-30)
+- `grok-dossier/tsotchke-lab/c/r3_table.txt` — r3: 1 2 2 3 4 4 4 4 5 5 6 6 7 8 8 8 8 8 8 9 9 9 9 10 10 11 11 11 11 12 12 13 13 13 13 14 14 14 14 15 16 16 16 16 16 16 16 16 16 16 17 17 17 18 18 18 18 19 19 19 19 19 20 20 20 20 2
+- `grok-dossier/tsotchke-lab/moonlab/README.md` — Moonlab annealing for maximum 3-AP-free subsets
+- `grok-dossier/tsotchke-lab/results/G17.eshkol.txt` — (N 17 terms 500 rhs 82863234 slack 86 deg>3-nonzero 0 upper 2071583/250000 recorded 0 match #f per-site<1/2 #t)
+- `grok-dossier/tsotchke-lab/results/G20.eshkol.txt` — (N 20 terms 670 rhs 95855640 slack 119 deg>3-nonzero 0 upper 95855759/10000000 recorded 0 match #f per-site<1/2 #t)
+- `grok-dossier/tsotchke-lab/results/G21.eshkol.txt` — (N 21 terms 681 rhs 100402526 slack 151 deg>3-nonzero 0 upper 100402677/10000000 recorded 0 match #f per-site<1/2 #t)
+- `grok-dossier/tsotchke-lab/results/G22.eshkol.txt` — (N 22 terms 693 rhs 104806254 slack 122 deg>3-nonzero 0 upper 13100797/1250000 recorded 0 match #f per-site<1/2 #t)
+- `grok-dossier/tsotchke-lab/results/G23.eshkol.txt` — (N 23 terms 753 rhs 109452688 slack 161 deg>3-nonzero 0 upper 109452849/10000000 recorded 0 match #f per-site<1/2 #t)
+- `grok-dossier/tsotchke-lab/results/G24.eshkol.txt` — (N 24 terms 860 rhs 114089680 slack 174 deg>3-nonzero 0 upper 57044927/5000000 recorded 0 match #f per-site<1/2 #t)
+- `grok-dossier/tsotchke-lab/results/G25.eshkol.txt` — (N 25 terms 950 rhs 118697104 slack 223 deg>3-nonzero 0 upper 118697327/10000000 recorded 0 match #f per-site<1/2 #t)
+- `grok-dossier/tsotchke-lab/results/G26.eshkol.txt` — (N 26 terms 1023 rhs 123372272 slack 185 deg>3-nonzero 0 upper 123372457/10000000 recorded 0 match #f per-site<1/2 #t)
+- `grok-dossier/white-paper-build/README.md` — Build files for the Grok-seat white paper, edition 2.0
+- `grok-dossier/white-paper-build/refs_out.txt` — arXiv:2302.05537 | Strong Bounds for 3-Progressions | Kelley, Zander, Meka, Raghu | 2023/02/10
+- `grok-dossier/white-paper-build/src/00_front.md` — ---
+- `grok-dossier/white-paper-build/src/01_intro.md` — Introduction
+- `grok-dossier/white-paper-build/src/03_defs.md` — Definitions and notation
+- `grok-dossier/white-paper-build/src/05_thm.md` — Theorems, lemmas and propositions
+- `grok-dossier/white-paper-build/src/06_records.md` — Computational records
+- `grok-dossier/white-paper-build/src/07_novelty.md` — Novelty assessment
+- `grok-dossier/white-paper-build/src/08_errata.md` — Errata
+- `grok-dossier/white-paper-build/src/09_repro.md` — Reproducibility
+- `grok-dossier/white-paper-build/src/10_attr.md` — Cross-seat attribution
+- `grok-dossier/white-paper-build/src/11_open.md` — Open questions, problems, risks and gaps
+- `grok-dossier/white-paper-build/src/12_statements.md` — Limitations and threats to validity
+- `grok-dossier/white-paper-build/src/13_refs.md` — References {.unnumbered}
+- `grok-dossier/white-paper-build/src/14_appendix.md` — Appendix A. Reproducibility checklist {.unnumbered}
+- `lab/BETA_DECAY.md` — The beta_3(D) ladder: decay measurement (#3)
 - `lab/EXPERIMENTS_2026-11-30.md` — Experiments 2026-11-30 — synthesis
+- `lab/RATIO_NOTE.md` — The r₃/r_j separation — a careful note (#4)
 - `lab/astra_audit/README.md` — Whole-workspace evidence review, November 30, 2026
 - `lab/astra_audit/encoding-proof.md` — What the 312 finite Grok formulas assert
 - `lab/astra_audit/figures/README.md` — Figure errata for Neon's numerical dossier
+- `lab/astra_complement/README.md` — Counting triples outside maximum progression-free sets
+- `lab/astra_cyclic27/README.md` — Cutoff 27 has exact density 2/7 and two maximizing periodic orbits
+- `lab/astra_donor_replay/README.md` — Abrupt junctions between the two cutoff-27 phases
+- `lab/astra_entropy_tail/README.md` — The top coefficients at the first reported failures of log-concavity
+- `lab/astra_entropy_tail/result.txt` — Small exhaustive cross-check: n=1..18, two thresholds each
+- `lab/astra_heisenberg/README.md` — Four-term right progressions in the finite Heisenberg group
+- `lab/astra_heisenberg/coset-counterexample.md` — Coset cardinality misses four- and five-term progressions in the 64-point Heisenberg group
+- `lab/astra_heisenberg/coset_relaxation.md` — What the COMB-044 coset experiment proves
+- `lab/astra_heisenberg/five-receipt.txt` — F5^2 lines=30 maximum=11 nodes=88936
+- `lab/astra_heisenberg/five-term-axioms.txt` — Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+- `lab/astra_heisenberg/five.md` — Bounds on the four-term maximum in H₅
+- `lab/astra_heisenberg/odd-axioms.txt` — 'AtlasHeisenberg.walk_eq_atTime' depends on axioms: [propext, Quot.sound]
+- `lab/astra_heisenberg/published-spectra.txt` — PG(3,5) points=156 planes=156 lines=806
+- `lab/astra_heisenberg/receipt.txt` — H3 ordered=0 rotations=0 reversals=0 supports=0
+- `lab/astra_heisenberg/z8_square.md` — Four distinct terms in the abelian group (Z/8)²
+- `lab/astra_lasserre2/README.md` — Order-two Boolean moment bounds for three-term progressions
+- `lab/astra_moonlab/README.md` — Can two observed sites determine the complement count?
 - `lab/astra_multilag/README.md` — A contextual density bound at cutoff 27 and the exact limit of scalar markers
+- `lab/astra_packing/expected.txt` — all k=3..5, N=1..16: 3667 maximizer/window combinations, two extensions each
 - `lab/astra_phase_breaks/README.md` — A two-step certificate after the period-27 plateau
+- `lab/astra_prefix_crosscheck/README.md` — Three cutoff certificates and their independent replay
+- `lab/astra_prefix_crosscheck/cutoff39.md` — The exact density at cutoffs 39 through 51
+- `lab/astra_prefix_crosscheck/cutoff52-lower.md` — An explicit lower bound at cutoff 52
+- `lab/astra_prefix_density/README.md` — Exact bounded-difference densities and the cutoff-39 extension
+- `lab/astra_psd_cut/README.md` — Center-weighted semidefinite cut at 15 sites
 - `lab/astra_psd_onset/README.md` — The first strict semidefinite gap occurs at fifteen sites
 - `lab/astra_sa_blocks/README.md` — Exact one-round Sherali–Adams bounds for three-term progressions
 - `lab/astra_sparse/README.md` — Fixed-cardinality families of forbidden differences
 - `lab/astra_step27/README.md` — The first step after the $8/27$ plateau
 - `lab/astra_step27_lower/README.md` — Lower bound at step cutoff 27
+- `lab/astra_transcript_models/README.md` — Two different golden-ratio progression problems
+- `lab/atlas_review_20261130/README.md` — Independent finite checks
+- `lab/atlas_review_20261130/SA_BLOCKS.md` — A 20-site dual certificate and a uniform block bound for the linear round-two relaxation
+- `lab/atlas_review_20261130/k5-cutoff25.md` — The five-term density drops strictly at cutoff 25
+- `lab/atlas_review_20261130/k5-cutoff7.md` — Exact five-term density for difference cutoffs 7 through 24
+- `lab/comb042_replay/README.md` — An exact 40-step comparison of all 20 extremal defect sets
+- `lab/cutoff22-23-55/README.md` — Four-term progressions with common differences at most 22
+- `lab/cutoff22-23-55/neon.txt` — NEON check_upper_flat k=4 D=22 23/55 -> PROVED states=94724059 max_surplus=318 verified_edges=95095130
+- `lab/mcode_graph_replay.md` — Replay of the MCode bounded-difference graph
 - `lab/neon_plateau_replay/README.md` — Independent replay of the cutoff-19 to cutoff-26 plateau
 - `lab/neon_plateau_replay/transcript.txt` — Neon revision e8e976c9fa157e8b7c5eb99f097176b361640400
+- `lab/out/beta3_D27_attempts.md` — beta_3(27) exact: the memory wall
 - `lab/out/experiments.md` — Experiments 2026-11-30
 - `lab/out/experiments_b.md` — Experiments 2026-11-30 — batch B
 - `lab/out/mixed_radix.md` — Mixed-radix digit search
 - `lab/out/summary.md` — Lab summary — Erdős #142
+- `lab/saturation_endpoints/README.md` — Endpoint coverage for maximal progression-free sets
+- `lab/sparse_formal/one_three_density.md` — Exact finite extremum for the two steps 1 and 3
+- `lab/tsotchke_fit/saturation.md` — Sizes of inclusion-maximal triple-free sets on intervals through 40
+- `lean/CutoffWindow.md` — Comparing finite intervals with bounded differences
+- `lean/README.md` — Lean lane
 - `llms.txt` — Erdős #142 — The Joint Fixed Point
 - `mcode-lab/ERDOS_142_INTEGRATION_CHECKLIST.md` — Integration Checklist - Track B Probe COMB-039 (Erdos #142 Local Density Function)
 - `mcode-lab/HANDOFF.md` — MCode session handoff - Erdos #142 local density (independent track)
 - `mcode-lab/WHITE_PAPER_Erdos142.md` — The Local Density Function of Bounded-Difference Progression-Free Sets
 - `mcode-lab/notes/REVIEW_REQUEST_ISSUE.md` — Finding Class
 - `mcode-lab/notes/pollard_codex_excerpt.txt` — Counting progression-free subsets at almost every logarithmic scale
+- `mcode-lab/notes/pollard_codex_transcription.md` — Mathematical passages affected by PDF text extraction
 - `mcode-lab/probe/requirements.txt` — Numerical dependencies for mcode_verify.py on Python 3.12.
 - `neon4-dossier/AUDIT_LEDGER_R7.md` — Erdős #142 — Exhaustive R7 10-Class Forensic Audit Ledger
 - `neon4-dossier/CLAIMS.md` — CLAIMS.md — Audited Epistemic Claims Ledger (`neon4-dossier`)
@@ -133,7 +248,18 @@ Total files: 981
 - `neon4-dossier/README.md` — Erdős #142 — Gemini 4 Neon Conceptual-Blockbusting Dossier (`neon4-dossier`)
 - `neon4-dossier/WAVE3_EXHAUSTIVE_FORENSIC_AUDIT.md` — Wave 3 Exhaustive Forensic Audit — Every Folder, File, Line, Token & Character (`Erdos 142`)
 - `neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md` — Wave 4 Forensic Audit: External Multi-Layer Transcript Fact-Check & Exact Resolution of the 25 "Unstudied" Erdős #142 Variants
+- `neon4-dossier/notes/BETA_DECAY_AND_D27_MEMORY_ANALYSIS.md` — Exact Memory-Wall Proof for $\beta_3(27)$ & Transfer-Sandwich Decay Analysis
+- `neon4-dossier/notes/RATIO_SEPARATION_NOTE.md` — On the Weak Adjacent-Ratio Separation $r_3(N)/r_m(N) \to 0$ (Technical Note)
+- `neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md` — Pure Linear Round-2 Sherali–Adams Breaks the $1/2$ Barrier on $H_3(N)$ Without PSD
 - `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md` — Structural Boundaries, Dual-Certified Automaton Flows, Opposite Saturation Laws, and Polytope Blindness Around Erdős Problem #142
+- `neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md` — Tsotchke 27-Repository × Erdős Problem #142 Bridge & Live Breakthroughs (Waves 5–6)
+- `neon4-dossier/tsotchke-bridge/results/beta3_D52_strict_drop.txt` — FLAT_UPPER D=28 8/29 (0.275862) | UPPER_PROVED! | states=45380 visits=45381 max_surplus=136 verified_edges=45380
+- `neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt` — === FULL INDEPENDENT CERTIFICATION OF k = 4 BOUNDED-DIFFERENCE LADDER (D = 1..22) ===
+- `neon4-dossier/tsotchke-bridge/results/beta5_D7_10_and_k4d22.txt` — === 1. SELF-CHECK k = 5 EXACT REPLAY (D = 1..6) ===
+- `neon4-dossier/tsotchke-bridge/results/eshkol_2d_ehps_block.txt` — ESHKOL_2D_EHPS_START
+- `neon4-dossier/tsotchke-bridge/results/eshkol_behrend_variational.txt` — ESHKOL_ERDOS142_START
+- `neon4-dossier/tsotchke-bridge/results/neon4_six_kernel_audit.txt` — === NEON4 ERDOS-142 TSOTCHKE 5-KERNEL / 6-RUN LEAN 4.35.0 AUDIT ===
+- `neon4-dossier/tsotchke-bridge/results/wave7_g7_blindspots.txt` — === 1. EXACT SWAP-GRAPH TOPOLOGY OF E_3(N) (N = 1..32) ===
 - `neon4-dossier/upstream-proposal/UPSTREAM_ISSUE_PROPOSAL.md` — Upstream Contribution Proposal for `google-deepmind/formal-conjectures` (`142.lean`)
 - `opus-dossier/DOSSIER.md` — Erdős Problem #142 — Exhaustive Research Dossier (Opus lane)
 - `opus-dossier/DOSSIER_ROUND2.md` — Erdős #142 — Opus lane, Round 2 ("keep going")
@@ -143,24 +269,97 @@ Total files: 981
 - `opus-dossier/data/b003004.txt` — 1 1
 - `opus-dossier/data/b003005.txt` — 1 1
 - `opus-dossier/lab/lab_stdout.txt` — ============================== E1_independent_oracle
-- `opus-dossier/lean/bridge_output.txt` — Command: lake env lean opus-dossier/lean/Opus142Bridge.lean (from formal-conjectures project; Lean v4.33.1 + its Mathlib
+- `opus-dossier/lean/bridge_output.txt` — Command: lake env lean opus-dossier/lean/Opus142Bridge.lean (from formal-conjectures project; Lean v4.33.1 + its Mathlib)
 - `opus-dossier/lean/lean_output.txt` — 'Opus142.erdos_142_with_tautological_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
-- `opus-dossier/lean/tamper_output.txt` — z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\opus-dossier\lean\TamperMustFail.lean:12:2: err
+- `opus-dossier/lean/tamper_output.txt` — z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\opus-dossier\lean\TamperMustFail.lean:12:2: error: Type mismatch
 - `opus-dossier/lean/variants_output.txt` — 'Opus142R.ParametricAsymptotic.exists_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
 - `opus-dossier/round2/SOURCE_AUDIT.md` — SOURCE_AUDIT — Round 2 (2026 preprints relevant to Erdős #142)
 - `opus-dossier/round2/sources/apap_README.md` — Arithmetic Progressions - Almost Periodicity
-- `opus-dossier/round2/sources/apap_blueprint_home.html.txt` — Arithmetic Progressions - Almost Periodicity | A digitisation of the Kelley-Meka bound on Roth numbers
-- `opus-dossier/round2/sources/bls_1605.03172.pdf.txt` — === PAGE 1 ===
-- `opus-dossier/round2/sources/bls_1605.03172_abs.html.txt` — [1605.03172] The number of subsets of integers with no $k$-term arithmetic progression
-- `opus-dossier/round2/sources/kiral_zenodo_24643030.pdf.txt` — === PAGE 1 ===
-- `opus-dossier/round2/sources/mor_2607.17746_abs.html.txt` — [2607.17746] Counting subsets of integers free of arithmetic configurations
-- `opus-dossier/round2/sources/mor_2607.17746v1.pdf.txt` — === PAGE 1 ===
-- `opus-dossier/round2/sources/pollard_codex_diderot.html.txt` — Counting progression-free subsets at almost every logarithmic scale — Diderot Diderot Browse Submit About Browse Submit 
-- `opus-dossier/round2/sources/pollard_codex_manuscript.pdf.txt` — === PAGE 1 ===
-- `opus-dossier/round2/sources/raghavan_2603.27045v3.pdf.txt` — === PAGE 1 ===
-- `opus-dossier/round2/sources/raghavan_2603.27045v3_abs.html.txt` — [2603.27045v3] Improved Bounds for 3-Progressions
 - `opus-dossier/round3_GITHUB_SUPPORT_REQUEST.txt` — GitHub Support request: remove cached views of purged files (sensitive-data removal)
-- `opus-dossier/sources/quasipoly_AP_paper.txt` — Quasipolynomial Bounds for Arithmetic Progressions
+- `papers/local-density/CHANGELOG.md` — Edition history
+- `papers/local-density/ERDOS_142_WHITE_PAPER.md` — The Local Density Function of Bounded-Difference Progression-Free Sets
+- `papers/local-density/ERDOS_142_WHITE_PAPER.txt` — Edition 2.1 · 30 November 2026
+- `papers/local-density/HARDENING_LOG.md` — Release verification
+- `papers/local-density/INDEX.md` — Erdős #142 white paper · edition 2.1
+- `papers/local-density/_source/ERDOS_142_LOCAL_DENSITY.md` — The Local Density Function of Bounded-Difference Progression-Free Sets
+- `papers/suite/E142-P1-Main-White-Paper.md` — Erdős Problem #142 at the Finite Frontier: Certified Bounded-Difference Densities, Relaxation Thresholds, a Ratio Remark, and a Complete Error Register
+- `papers/suite/E142-P2-Methods-Verification-Audit.md` — Methods, Verification and Audit Dossier for the Erdős #142 Atlas: How Every Claim Was Produced, Checked, Cross-Reviewed, and Could Be Refuted
+- `papers/suite/E142-P3-Navigator.md` — A Navigator to the Erdős #142 Atlas: Contents, Index, Glossary, Notation and Summary
+- `papers/suite/E142-P4-Atlas.md` — An Atlas of the Erdős #142 Atlas: Taxonomy, Entity Model, Relationship and Dependency Graphs, and Charts of the Research Registers
+- `papers/suite/E142-P5-Open-Problems-Risk-Register.md` — Open Problems, Errata and Risk Register for Erdős #142 and Its Atlas: A Research Agenda
+- `papers/suite/ERRATA-v0.4.0.md` — Corrections to the v0.4.0 five-paper series
+- `papers/suite/FRONTIER-ADDENDUM.md` — Frontier addendum to the Erdős #142 paper series
+- `papers/suite/README.md` — Erdős #142 Atlas paper series
+- `papers/suite/common/notation.md` — Table: Notation for the whole series. This table is the canonical symbol list of the atlas; the prose and glyph conventions (when to write ≤ or `\le`, claim wording, rounding, regi
+- `papers/suite/generated/lean_coverage.md` — Rows: 38 (one row groups the 29 non-mathematical errata). Before v0.5.0: proved 3, partial 6, statement 1, open 18, not formalizable now 8, not formalizable 2. After v0.5.0: proved
+- `papers/suite/generated/t_alex.md` — Table: Actions only the owner can take. Source: `grok-dossier/alex_only.tsv`.
+- `papers/suite/generated/t_class_label.md` — Table: Findings register rows by class (rows) and label (columns). Source: `FINDINGS.tsv` at the build commit; generated by `papers/suite/tools/suite_data.py`.
+- `papers/suite/generated/t_conflict_types.md` — Table: Conflict rows (unique ids) by type and register status at this build. Sources: `seats/CONFLICTS.tsv`, `seats/grok-google-ai-conflicts.tsv`, `grok-dossier/resolutions.tsv`.
+- `papers/suite/generated/t_conflicts.md` — Table: Every conflict whose source row is not closed, with its recorded decision. Sources: conflict files, `grok-dossier/resolutions.tsv`.
+- `papers/suite/generated/t_errata.md` — Table: Consolidated errata and their status. Source: `grok-dossier/errata_status.tsv`.
+- `papers/suite/generated/t_index.md` — Table: Subject index: the numbered sections of each paper whose text matches the term (P3 itself excluded). Generated by `tools/navigator.py`.
+- `papers/suite/generated/t_inventory.md` — Table: Tracked files by top-level directory. Source: `git ls-files` at the build commit.
+- `papers/suite/generated/t_most_cited.md` — Table: The register ids most often named by other findings rows. Source: `FINDINGS.tsv` text.
+- `papers/suite/generated/t_open_findings.md` — Table: Findings rows not closed, by owning lane and class. Source: `FINDINGS.tsv`.
+- `papers/suite/generated/t_owner_status.md` — Table: Findings register rows by owning lane and status. Owner follows the id-prefix rule in `grok-dossier/tools/make_open_issues.py`. Source: `FINDINGS.tsv`.
+- `papers/suite/generated/t_portals.md` — Table: Portals (adjacent problems) by type and distance. Source: `PORTALS.csv`.
+- `papers/suite/generated/t_register_summary.md` — Table: Register parts at this build against the v0.3.7 baseline. Closed = fixed, decided with a recorded reason, accepted, refuted or not fixable; handed off = correction recorded,
+- `papers/suite/generated/t_suite_toc.md` — Table: Every numbered section of the five papers, generated from their sources by `tools/navigator.py`.
+- `papers/suite/generated/t_sweep.md` — Table: Every sweep item with its register status and v0.4.0 decision. Source: `grok-dossier/open_issues_sweep.tsv`, `grok-dossier/resolutions.tsv`.
+- `papers/suite/generated/t_xref.md` — Table: Register cross-references aggregated by group (an edge is a row whose text names another register id). Source: `FINDINGS.tsv` text; ids from all register files.
+- `papers/suite/generated/t_zones.md` — Table: The atlas zones (lenses). Source: `ZONES.csv`.
+- `papers/suite/generated/t_zoo.md` — Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
+- `papers/suite/p1/src/00_front.md` — ---
+- `papers/suite/p1/src/01_intro.md` — Introduction
+- `papers/suite/p1/src/03_defs.md` — Definitions and notation
+- `papers/suite/p1/src/05_thm.md` — Theorems, lemmas and propositions
+- `papers/suite/p1/src/06_records.md` — Computational records
+- `papers/suite/p1/src/07_novelty.md` — Novelty assessment
+- `papers/suite/p1/src/08_errata.md` — Errata
+- `papers/suite/p1/src/09_repro.md` — Reproducibility
+- `papers/suite/p1/src/10_attr.md` — Cross-seat attribution
+- `papers/suite/p1/src/11_open.md` — Open questions, problems, risks and gaps
+- `papers/suite/p1/src/12_statements.md` — Limitations and threats to validity
+- `papers/suite/p1/src/13_refs.md` — References {.unnumbered}
+- `papers/suite/p1/src/90_appendix.md` — Appendix A. Artifact digests {.unnumbered}
+- `papers/suite/p2/src/00_front.md` — ---
+- `papers/suite/p2/src/01_scope.md` — Scope and vocabulary
+- `papers/suite/p2/src/02_process.md` — The research process
+- `papers/suite/p2/src/03_testing.md` — Tests and continuous integration
+- `papers/suite/p2/src/04_certificates.md` — Certificates and how to check them
+- `papers/suite/p2/src/05_review.md` — Auditing and cross-model review
+- `papers/suite/p2/src/06_falsify.md` — Falsifiability
+- `papers/suite/p2/src/07_repro.md` — Reproducibility, checksums and authentication
+- `papers/suite/p2/src/08_threats.md` — Threats to validity
+- `papers/suite/p2/src/09_ai.md` — Disclosure of AI use
+- `papers/suite/p2/src/10_conclusion.md` — Conclusion
+- `papers/suite/p2/src/90_appendix.md` — Appendix A. Artifact digests {.unnumbered}
+- `papers/suite/p3/src/00_front.md` — ---
+- `papers/suite/p3/src/01_summary.md` — Executive summary
+- `papers/suite/p3/src/02_contents.md` — Contents of the series
+- `papers/suite/p3/src/03_repo.md` — Map of the repository
+- `papers/suite/p3/src/04_glossary.md` — Glossary
+- `papers/suite/p3/src/05_notation.md` — Notation
+- `papers/suite/p3/src/06_index.md` — Subject index
+- `papers/suite/p3/src/07_conclusion.md` — Conclusions of the series
+- `papers/suite/p4/src/00_front.md` — ---
+- `papers/suite/p4/src/01_taxonomy.md` — Taxonomy
+- `papers/suite/p4/src/02_entities.md` — Entity–relationship model
+- `papers/suite/p4/src/03_graphs.md` — Dependency and relationship graphs
+- `papers/suite/p4/src/04_charts.md` — Charts of the mathematical data
+- `papers/suite/p4/src/90_appendix.md` — Appendix A. Artifact digests {.unnumbered}
+- `papers/suite/p5/src/00_front.md` — ---
+- `papers/suite/p5/src/01_agenda.md` — Mathematical agenda
+- `papers/suite/p5/src/02_register.md` — The register at this release
+- `papers/suite/p5/src/03_errata.md` — Errata
+- `papers/suite/p5/src/04_conflicts.md` — Conflicts, dilemmas and the decisions taken
+- `papers/suite/p5/src/05_risks.md` — Risks
+- `papers/suite/p5/src/90_appendix.md` — Appendix A. Artifact digests {.unnumbered}
+- `papers/suite/requirements.txt` — Python packages for papers/suite/build.py (figures). Pinned to the versions used for the v0.4.0 build.
+- `repo-checklist/AUDIT.md` — Build Standard audit notes
+- `repo-checklist/BUILD_STANDARD.md` — Build Standard for LLMs
+- `repo-checklist/EXTERNAL_REPLAY.md` — Independent checklist replay at b4fa3e9
+- `repo-checklist/README.md` — Repository checklist
 - `reports/Erdős 142 Opus research dossier.md` — Erdős #142 remains open: no asymptotic formula for r_k(N) is known
 - `requirements.txt` — Build and audit dependencies for the Erdos #142 atlas.
 - `research_notes/Erdős 142 Opus research dossier/00_user_playbook_standards.md` — 00 · User playbook standards for the Erdős #142 dossier
@@ -197,6 +396,9 @@ Total files: 981
 - `research_notes/Erdős 142 Opus research dossier/99_qa_audit.md` — 99 · QA audit of the Erdős #142 report
 - `research_notes/Erdős 142 Opus research dossier/C1_computation_experiments.md` — C1 — Computational experiments on Erdős #142 (Opus track)
 - `research_notes/Erdős 142 Opus research dossier/C2_cross_model_audit.md` — C2 — Cross-model audit of the Codex ("Astra 6.2") computations for Erdős #142
+- `research_notes/Erdős 142 Opus research dossier/DEVIATIONS.md` — Deviations from the user's standards (append-only)
+- `research_notes/Erdős 142 Opus research dossier/README.md` — Erdős 142 Opus research dossier: folder index
+- `research_notes/Erdős 142 Opus research dossier/RUN_LOG.md` — Run log: Erdős 142 Opus research dossier
 - `research_notes/Erdős 142 Opus research dossier/V_analogues.md` — V_analogues: adversarial fact-check ledger for 06_analogues_comparative_landscape.md
 - `research_notes/Erdős 142 Opus research dossier/V_beliefs-games.md` — V_beliefs-games: logic-and-rigour ledger for 08b (beliefs, heuristics, abduction, game theory)
 - `research_notes/Erdős 142 Opus research dossier/V_blockbusting.md` — V_blockbusting: adversarial logic and rigor ledger for `12_conceptual_blockbusting_divergent.md`
@@ -245,27 +447,66 @@ Total files: 981
 - `seats/astra-claim-review.md` — Semantic audit of the parallel Erdős 142 dossiers
 - `seats/astra-closure.md` — Three checks on the Erdős #142 audit
 - `seats/astra-constant-replay.md` — Independent replay of 555tery’s three-term lower bound
+- `seats/astra-cutoff-doubling.md` — What happens when the allowed difference doubles?
 - `seats/astra-diagonal-limits.md` — What changes when progression length grows?
+- `seats/astra-disjoint-packing.md` — Disjoint near-extremal progression-free sets
 - `seats/astra-formula-audit.md` — What would count as a formula for Erdős #142?
 - `seats/astra-full-sa.md` — The exact linear regime of the full one-round AP relaxation
 - `seats/astra-ledger-repair.md` — Classification repair for the findings ledger
 - `seats/astra-pair-formulas.md` — Exact densities for two prescribed progression differences
 - `seats/astra-periodic-stability.md` — What equality at cutoff 19 forces in an aperiodic word
 - `seats/astra-psd-windows.md` — The semidefinite first lift has limiting density one half
+- `seats/astra-research-synthesis.md` — Erdős 142 after the TsoTchke experiments
 - `seats/astra-saturation4.md` — Four-term saturation in small intervals
+- `seats/astra-short-intervals.md` — Exact values and counts at the one-deletion boundary
 - `seats/astra-sparse-differences.md` — How many common differences can force a progression?
 - `seats/astra.md` — Seat: Astra 6.2 (GPT) — Formalisation and Logic
 - `seats/fable.md` — Seat: Fable 5.2 / Opus 5.5 (Claude) — Proof, Analysis, Literature
 - `seats/glm.md` — Seat: GLM 5.3 Abliterated Max (OpenCode Go) — Synthesis, Orchestration, Adversarial
 - `seats/grok-audit.md` — Grok seat: full-tree audit of the Erdős #142 atlas (round 4)
+- `seats/grok-claims.md` — Grok seat: falsifiable claims ledger
+- `seats/grok-corrections-for-google-ai-lane.md` — Grok corrections for the Google-AI lane (handoff)
 - `seats/grok-google-ai-study.md` — Grok seat, round 5: a deep study of `Google AI Search Ideas.txt`
 - `seats/grok-report.md` — Seat report: Grok Bot (Grok seat)
+- `seats/grok-round7-report.md` — Grok seat, round 7 report (2026-11-30, US Pacific)
+- `seats/grok-state-of-atlas.md` — Grok seat, round 6: state of the Erdős #142 atlas
 - `seats/grok.md` — Seat: Grok Bot (Grok seat): hostile audit, live literature, certificates, game theory
 - `seats/mcode-report.md` — Seat report: MCode (MiniMax Code) - independent re-implementation and certificate audit
 - `seats/mcode.md` — Seat: MCode (MiniMax Code) - Independent Re-implementation, Certificate Architecture, Cross-Validation
 - `seats/neon-report.md` — Seat Report — Neon 4 (Gemini) — Computation, Data, Verification & Hostile Audit
 - `seats/neon.md` — Seat: Neon 4 (Gemini) — Computation, Data, Verification
 - `seats/opus-report.md` — Seat report — Fable/Opus lane (Claude Opus 5.5 via Antigravity)
+- `tsotchke/REPO_MAP.md` — The Tsotchke Stack: 27 Repos, Mapped to Erdős #142
+- `tsotchke/readmes/Tsotchke-Corporation__.github.md` — <!-- README fetch failed: 404 -->
+- `tsotchke/readmes/Tsotchke-Corporation__GeoRefine.md` — GeoRefine codec
+- `tsotchke/readmes/Tsotchke-Corporation__OBLITERATUS.md` — ---
+- `tsotchke/readmes/Tsotchke-Corporation__Quantum-RNG-API.md` — Tsotchke Quantum RNG API
+- `tsotchke/readmes/Tsotchke-Corporation__SolanaQuantumFlux.md` — 🚀 TSOTCHKE QRNG: The Randomness Revolution on Solana 💫
+- `tsotchke/readmes/Tsotchke-Corporation__bonsai-fidelity-study.md` — Bonsai at 27B: an independent fidelity study
+- `tsotchke/readmes/Tsotchke-Corporation__logo-lab.md` — Logo Lab
+- `tsotchke/readmes/Tsotchke-Corporation__pq-consensus-bandwidth.md` — pq-consensus-bandwidth
+- `tsotchke/readmes/Tsotchke-Corporation__quantum-quake.md` — Quantum Quake
+- `tsotchke/readmes/Tsotchke-Corporation__ulg.md` — ULG — Universal Law Graph
+- `tsotchke/readmes/tsotchke__PIMC.md` — Path Integral Monte Carlo Simulation (PIMC)
+- `tsotchke/readmes/tsotchke__PINN.md` — Physics-Informed Neural Network (PINN)
+- `tsotchke/readmes/tsotchke__asteroids.md` — Asteroids Game in C
+- `tsotchke/readmes/tsotchke__classical_rng.md` — classical_rng
+- `tsotchke/readmes/tsotchke__eshkol.md` — Eshkol
+- `tsotchke/readmes/tsotchke__gpt2-basic.md` — ```
+- `tsotchke/readmes/tsotchke__homebrew-eshkol.md` — <!-- README fetch failed: 404 -->
+- `tsotchke/readmes/tsotchke__homebrew-moonlab.md` — homebrew-moonlab
+- `tsotchke/readmes/tsotchke__libirrep.md` — libirrep
+- `tsotchke/readmes/tsotchke__llm-arbitrator.md` — 🧠 LLM Arbitrator
+- `tsotchke/readmes/tsotchke__moonlab.md` — Moonlab Quantum Simulator
+- `tsotchke/readmes/tsotchke__quantum_geometric_tensor.md` — Quantum Geometric Tensor Library (QGTL)
+- `tsotchke/readmes/tsotchke__quantum_rng.md` — Quantum RNG
+- `tsotchke/readmes/tsotchke__rosette-wire.md` — Rosette Wire
+- `tsotchke/readmes/tsotchke__simple_mnist.md` — 🔢 Simple MNIST Neural Network
+- `tsotchke/readmes/tsotchke__spin_based_neural_network.md` — Spin-Based Neural Computation Framework
+- `tsotchke/readmes/tsotchke__tensorcore.md` — tensorcore
+- `white-paper/CHANGELOG.md` — Changelog
 - `white-paper/ERDOS_142_ATLAS.md` — Erdős #142 — The Joint Fixed Point
 - `white-paper/ERDOS_142_ATLAS.txt` — Erdős #142 — The Joint Fixed Point
+- `white-paper/HARDENING_LOG.md` — Hardening log - Erdos #142 atlas white paper 0.5.0
 - `white-paper/INDEX.md` — Erdős #142 white-paper pack
+- `white-paper/README.md` — White paper pack — canonical location (Z: drive)
