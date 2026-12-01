@@ -1,0 +1,2 @@
+'Erdos142Sat.outside_interval_counterexample' depends on axioms: [propext, Quot.sound]
+'Erdos142Sat.satisfies_rows_iff_apFree' depends on axioms: [propext, Classical.choice, Quot.sound]

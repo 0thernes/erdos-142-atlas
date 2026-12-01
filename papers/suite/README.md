@@ -18,7 +18,7 @@ Read the [frontier addendum](FRONTIER-ADDENDUM.md) alongside P1 for the expanded
 
 ## Build
 
-Install the Python requirements, Pandoc and either Tectonic or the XeLaTeX and BibTeX executables. Both engines render the same `amsart` document using TeX Gyre Pagella, TeX Gyre Pagella Math and DejaVu Sans Mono. Tectonic runs BibTeX internally. Graphviz renders figures when their graph descriptions change. On Windows, the figure generator gives Graphviz a temporary Fontconfig configuration that exposes the bundled DejaVu fonts and Windows font directories and disables optional ligatures. It includes any supplied Fontconfig settings and honors an explicit Pango-Cairo backend.
+Install the Python requirements, Pandoc 3.2 or later and either Tectonic or the XeLaTeX and BibTeX executables. Both engines render the same `amsart` document using TeX Gyre Pagella, TeX Gyre Pagella Math and DejaVu Sans Mono. Tectonic runs BibTeX internally. Graphviz renders figures when their graph descriptions change. On Windows, the figure generator gives Graphviz a temporary Fontconfig configuration that exposes the bundled DejaVu fonts and Windows font directories and disables optional ligatures. It includes any supplied Fontconfig settings and honors an explicit Pango-Cairo backend. On Linux and other hosts with `/etc/fonts/fonts.conf`, it points Graphviz at `common/fonts.conf`, which includes the system configuration and also disables those ligatures. Pandoc 3.1 wraps each section in `\hypertarget`, which breaks the bibliography placement; Pandoc 3.6.4 is known to work.
 
 ```
 pip install -r papers/suite/requirements.txt   # plus Pandoc, Graphviz dot and XeLaTeX or Tectonic

@@ -1,0 +1,7 @@
+'Erdos142Patched.Saturation.missing_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.Saturation.interval_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.Saturation.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.Saturation.parity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.Saturation.odd_size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.Saturation.minimum_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.Saturation.three_term_boundary' depends on axioms: [propext, Quot.sound]

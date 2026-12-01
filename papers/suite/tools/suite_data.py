@@ -271,6 +271,13 @@ ax.invert_yaxis(); ax.legend(fontsize=6, ncol=4, loc="upper center", bbox_to_anc
 @contextmanager
 def graphviz_environment():
     if os.name != "nt" or os.environ.get("PANGOCAIRO_BACKEND", "fc") != "fc":
+        # On a POSIX fontconfig host the same ligature problem occurs (twelve
+        # out-of-page "fi" rectangles in P4 with Graphviz 2.43, TeX Live 2023).
+        # common/fonts.conf includes the system file and turns liga/clig off.
+        system = Path("/etc/fonts/fonts.conf")
+        if os.name != "nt" and system.is_file() and "FONTCONFIG_FILE" not in os.environ:
+            yield {**os.environ, "FONTCONFIG_FILE": str(Path(__file__).resolve().parents[1] / "common/fonts.conf")}
+            return
         yield None  # Inherit the installed renderer or the explicitly selected backend.
         return
     with tempfile.TemporaryDirectory(prefix="e142-graphviz-") as directory:

@@ -4,7 +4,7 @@
 # Files compile in dependency waves; files within a wave run in parallel (JOBS, default: number of CPUs).
 set -u
 # wave 1: no local imports; wave n+1: imports earlier waves only
-WAVE1="grok-dossier/lean-ci/proofs/GrokLogConcave.lean grok-dossier/lean-ci/proofs/BehrendRounding.lean opus-dossier/lean/Opus142Vacuity.lean opus-dossier/lean/Opus142Bridge.lean opus-dossier/lean/Opus142Variants.lean
+WAVE1="grok-dossier/lean-ci/proofs/GrokLogConcave.lean grok-dossier/lean-ci/proofs/GrokBeta3.lean grok-dossier/lean-ci/proofs/BehrendRounding.lean opus-dossier/lean/Opus142Vacuity.lean opus-dossier/lean/Opus142Bridge.lean opus-dossier/lean/Opus142Variants.lean
 erdos142-opus-computation/lean_drafts/FV142BridgeB.lean lab/sparse_formal/FormulaAudit.lean
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean opus-dossier/lean/TamperMustFail.lean"
 WAVE2="erdos142-opus-computation/lean_drafts/FV142BridgeA.lean erdos142-opus-computation/lean_drafts/FV142Variants.lean
