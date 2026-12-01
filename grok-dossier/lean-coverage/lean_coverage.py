@@ -56,7 +56,7 @@ def main(paper_output=None):
         lines.append(f"| {r['id']} | {esc(r['statement'])} | {r['status']} | `{esc(lean)}` | {esc(r['note'])} |" if lean != "–"
                      else f"| {r['id']} | {esc(r['statement'])} | {r['status']} | – | {esc(r['note'])} |")
     summary = (f"Rows: {len(rows)} (one row groups the 29 non-mathematical errata). "
-               f"Before v0.5.0: {counts(before)}. After v0.5.0: {counts(after)}.")
+               f"Before v0.5.0: {counts(before)}. Now (after v0.5.0 and round 5): {counts(after)}.")
     body = "\n".join(lines)
     if bad:
         print("DANGLING:", bad); return 1

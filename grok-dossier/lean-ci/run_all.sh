@@ -5,15 +5,16 @@
 set -u
 ROOT=$(cd "${1:-../..}" && pwd); HERE=$(cd "$(dirname "$0")" && pwd); W=$HERE/work; rm -rf "$W"; mkdir -p "$W"
 JOBS=${JOBS:-$(nproc 2>/dev/null || echo 2)}
-# wave 1: no local imports; wave 2: imports wave 1; wave 3: imports wave 2
+# wave 1: no local imports; wave n+1: imports earlier waves only
 WAVE1="opus-dossier/lean/Opus142Vacuity.lean opus-dossier/lean/Opus142Bridge.lean opus-dossier/lean/Opus142Variants.lean
 erdos142-opus-computation/lean_drafts/FV142BridgeB.lean lab/sparse_formal/FormulaAudit.lean
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean opus-dossier/lean/TamperMustFail.lean"
 WAVE2="erdos142-opus-computation/lean_drafts/FV142BridgeA.lean erdos142-opus-computation/lean_drafts/FV142Variants.lean
 grok-dossier/lean-ci/proofs/GrokStatements.lean"
 WAVE3="grok-dossier/lean-ci/proofs/GrokFV142A3.lean grok-dossier/lean-ci/proofs/GrokFV142Variants.lean
-grok-dossier/lean-ci/proofs/GrokSandwichLower.lean"
-FILES="$WAVE1 $WAVE2 $WAVE3"
+grok-dossier/lean-ci/proofs/GrokSandwichLower.lean grok-dossier/lean-ci/proofs/GrokCor59.lean"
+WAVE4="grok-dossier/lean-ci/proofs/GrokThm55.lean"
+FILES="$WAVE1 $WAVE2 $WAVE3 $WAVE4"
 for f in $FILES; do cp "$ROOT/$f" "$W/"; done
 cd "$HERE"
 lake build FormalConjecturesForMathlib.Combinatorics.AP.Basic >/dev/null 2>&1 || echo "WARN: FC AP.Basic build failed"
@@ -27,7 +28,7 @@ compile() {
   echo "RESULT $f rc=$rc errors=$ne sorry_warnings=$ns sorryAx_theorems=$na" > "$W/$b.result"
 }
 export -f compile; export W
-for wave in "$WAVE1" "$WAVE2" "$WAVE3"; do
+for wave in "$WAVE1" "$WAVE2" "$WAVE3" "$WAVE4"; do
   printf '%s\n' $wave | xargs -P "$JOBS" -I{} bash -c 'compile "$@"' _ {}
 done
 for f in $FILES; do cat "$W/$(basename "$f" .lean).result"; done
