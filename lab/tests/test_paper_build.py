@@ -14,6 +14,21 @@ build = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(build)
 
 
+class ProofTypesettingTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("pandoc"), "requires the paper typesetter Pandoc")
+    def test_proof_preserves_natbib_citations_and_a_single_qed(self):
+        source = r"*Proof.* By [@rankin1961; @obryant2011], the claim follows. $\square$"
+        result = subprocess.run(
+            ["pandoc", "--from", "markdown", "--to", "latex", "--natbib", "--lua-filter",
+             str(SCRIPT.parent / "common/amsthm.lua")], input=source, text=True,
+            capture_output=True, check=True,
+        ).stdout
+        self.assertIn(r"\begin{proof}", result)
+        self.assertRegex(result, r"\\citep\{rankin1961,\s*obryant2011\}")
+        self.assertIn(r"\end{proof}", result)
+        self.assertNotIn(r"\square", result)
+
+
 class EditionBuildTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

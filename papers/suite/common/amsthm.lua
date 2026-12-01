@@ -44,8 +44,11 @@ function Para(p)
     local rest = pandoc.List(p.content); rest:remove(1)
     while #rest > 0 and rest[1].t == "Space" do rest:remove(1) end
     if strip_trailing_square(rest) then
-      -- one block, so the QED box ends the last line instead of standing alone
-      return pandoc.RawBlock("latex", "\\begin{proof}\n" .. latex(rest) .. "\n\\end{proof}")
+      -- Keep citations in the AST for the document's natbib writer. The single
+      -- paragraph keeps amsthm's QED box on the last line of the proof.
+      rest:insert(1, pandoc.RawInline("latex", "\\begin{proof}\n"))
+      rest:insert(pandoc.RawInline("latex", "\n\\end{proof}"))
+      return pandoc.Para(rest)
     end
   end
   return nil
