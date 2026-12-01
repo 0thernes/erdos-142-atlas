@@ -24,7 +24,7 @@
     "LEAN_WILLS.md": {
       "reason": "generated ledger whose rows quote register text verbatim",
       "counts": {
-        "ascii-operator": 31
+        "ascii-operator": 17
       }
     },
     "PREREGISTRATION.md": {
@@ -292,13 +292,6 @@
       "reason": "vendored third-party tree",
       "counts": {
         "ascii-operator": 5
-      }
-    },
-    "white-paper/HARDENING_LOG.md": {
-      "reason": "prose debt in a file this seat has not rewritten yet",
-      "counts": {
-        "ascii-Erdos": 1,
-        "ascii-operator": 1
       }
     }
   }

@@ -32,7 +32,8 @@ URL_OR_PATH = re.compile(
 )
 ASCII_OPERATOR = re.compile(r"<=|>=|->")
 ASCII_NAME = re.compile(r"\bErdos\b")
-CURRENCY = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?(?=$|[\s.,;:!?)\]])")
+CURRENCY = re.compile(r"""\$\d+(?:,\d{3})*(?:\.\d+)?(?:[KMB])?(?=$|[\s.,;:!?)/\]*_"'’”])""")
+DOUBLE_QUESTION = re.compile(r"(?<=\w)\?\?|\?\?(?=\w)")
 BASELINE = ROOT / "scripts" / "lint_baseline.json"
 TICKER = re.compile(r"\$[A-Z][A-Z0-9_]{2,}")
 QUOTED = re.compile(r"'[^'\n]*'|\u2018[^\u2019\n]*\u2019|\u201c[^\u201d\n]*\u201d")
@@ -158,7 +159,7 @@ def lint(text, tex=False):
         line = CURRENCY.sub(" ", line)
         checks = (
             ("replacement-char", "\ufffd" in line),
-            ("double-question", "??" in line),
+            ("double-question", DOUBLE_QUESTION.search(line)),
             ("ascii-Erdos", ASCII_NAME.search(line)),
             ("ascii-operator", ASCII_OPERATOR.search(line)),
             ("odd-dollar", line.count("$") % 2),
