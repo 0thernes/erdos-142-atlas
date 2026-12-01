@@ -21,7 +21,7 @@ Table 3: Verifier commands, run from the repository root. CI runs the Sherali–
 | cutoffs 39–51 | `lab/astra_prefix_crosscheck/check.cpp`, `layers39.cpp` (README there) | `cutoff39.tsv`, `receipt.tsv` |
 | finite $r_k$ proofs | `just verify` (Codex `finite_range.py verify`, `constraint_cores.py verify`) | pass |
 | 312 SAT proofs | Astra's replay (`docs/research/SCIENTIFIC_REVIEW.md`); `python grok-dossier/lab/verified_sat/lrat_replay.py` | 312 hashes match; `drat-trim` accepts; `cake_lpr` prints `s VERIFIED UNSAT` 312 times |
-| $\beta_4(22)\le23/55$ (Table 2) | `grok-dossier/lab/prefix_cert/` for the generator and dump verifier; independent check by Neon’s `check_upper_flat` with a larger table | `UPPER`, `VERIFIED` and `PROVED` agree on 94,724,059 histories, 95,095,130 verified edges and maximum surplus 318. The earlier smaller-table `LIMIT` run checked zero edges. |
+| $\beta_4(22)=16/39$ (Table 2) | [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-future/README.md) | Lean checks admissibility of all prefixes of the period-78 word and their lower counts. An independent C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints for the matching upper bound. A 34-site witness attains the additive constant 236. |
 | Lean, kernel-checked finite facts | `bash grok-dossier/lean-core/run.sh` (required CI job `grok-lean-core.yml`) | 70 theorems; `TamperMustFail.lean` rejected |
 | Lean coverage table | `python grok-dossier/lean-coverage/lean_coverage.py` | `LEANCOV_OK`; no dangling Lean reference |
 | Lean, zero-Mathlib library | CI job `lean 4.35.0 kernel audit` (`neon4-dossier/lean`) | builds; axioms within the standard three; tamper test rejected |
@@ -32,7 +32,7 @@ Table 3: Verifier commands, run from the repository root. CI runs the Sherali–
 | interval CNF encoding | `python lab/astra_audit/verify_grok_encoding.py` | the reconstructed CNF matches the Grok logs |
 | register, errata, open issues | `python grok-dossier/tools/make_open_issues.py --check` | no stale file |
 
-The two larger-table Neon runs used the same checker and different search budgets. Both return the same verified state count, edge count and maximum surplus. The replay record identifies the source, build, command and output for this computer-assisted bound. See `lab/cutoff22-23-55/README.md`.
+The earlier $23/55$ upper certificate has its own replay record. Grok produced the dump. Neon’s enlarged-table checker and a native Lean executable each recovered 94,724,059 histories, 95,095,130 verified edges and maximum surplus 318. The latter checks the complete instance outside the kernel. Lean proves the symbolic induction from closure to the inequality for all admissible words. The sharper $16/39$ upper certificate uses a separate checkpoint file and verifier. [Earlier dump, hashes and replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-23-55/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-future/README.md)
 
 ## Lean coverage
 

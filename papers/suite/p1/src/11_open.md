@@ -9,14 +9,14 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 | Q1 | Erdős #142 itself: an asymptotic formula for $r_k(N)$ for any fixed $k\ge3$ | open. For $k=3$, $(\log N/\log\log N)^{1/6}\ll G_3(N)\ll\sqrt{\log N}$ by Raghavan's preprint (Theorem 1.4) and the Behrend construction. Existence of a limiting exponent remains open. | §2 |
 | Q2 | Is $\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P$ for every $D\ge13$? | observed for $13\le D\le51$ (with A304884 to $P=79$); fails at $D=12$ (Prop. 5.7) | `grok-dossier/beta_ladder/README.md` |
 | Q3 | $\beta_3(52)\in[14/65,\,11/48]$: which? | Neon upper certificate, Astra lower witness | Table 1 |
-| Q4 | $\beta_4(22)\in[11/27,\,23/55]$; $\beta_5(25)\in[5/9,5/8]$ | The cutoff-22 lower and upper bounds still differ. A period search from 23 to 48 reported no improvement on $11/27$ (solver UNSAT without proof logs). The strict-prefix searches at $12/29$ and $5/12$ reached their history limits. | Table 2 and [P2, §4] |
+| Q4 | $\beta_4(23)\in[11/27,16/39]$ and $\beta_5(25)\in[5/9,5/8]$ | At cutoff 23 the earlier period-27 witness still works. The period-78 cutoff-22 maximizer contains a step-23 progression. A different maximizing orbit at cutoff 23 would give equality at the upper endpoint. | Table 2 and [P2, §4] |
 | Q5 | The decay rate of $\beta_3(D)$; is $\log(1/\beta_3(D))\asymp\sqrt{\log D}$? | Thm 5.3 ties it to $r_3$; no power law (Thm 5.5); fits on 13 drop points cannot separate $\sqrt{\log D}$ from $\log D$ | §5 |
 | Q6 | $\lim U(N)/N$ for second-round SA | $\le123372457/260000000$ (from $N=26$); no positive lower bound beyond the trivial one is proved | Thm 5.13 |
 | Q7 | Does any fixed level of SA or Lasserre give $o(N)$ on $H_3(N)$? | unknown; a "no" would be an integrality-gap theorem and would explain why relaxations cannot reach #142 | §5 |
 | Q8 | $L_2(n)$ for $n\ge18$; a rational certificate for $L_2(17)=8$ | numerical equality $9\le n\le17$; memory limit at 18 | Prop. 5.14 |
 | Q9 | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 and none elsewhere among $N\le92$ | Table 6 |
 | Q10 | $\lim s_3(N)/\sqrt N$, if it exists; the order of $s_4(N)$ | $\Theta(\sqrt N)$ for $k=3$; base-5 sandwich for $k=4$ | Thm 5.17 |
-| Q11 | $r_3(N)/r_4(N)\to0$? | believed; would need a lower bound for $r_4$ beating the best upper bound for $r_3$; Cor. 5.9 gives only some $j\le64$ | Prop. 5.8 |
+| Q11 | $r_3(N)/r_4(N)\to0$? | Published estimates yield one unidentified $j\le4096$ with zero liminf on the strength of a quantitative upper-density bound. The index $j=3$ and convergence along all lengths remain open. | Prop. 5.8, Cor. 5.9 |
 | Q12 | $r_3(212)\in\{43,44\}$ | Ergezer's hard pocket; the split bound $\min_a r_3(a)+r_3(212-a)=44$ cannot decide it; a time-boxed SAT run (kissat, CaDiCaL, 4 h) was started in v0.5.0 and claims nothing (`grok-dossier/lab/r3_212/`) | [@ergezer2026] |
 | Q13 | 4-AP-free sets in $H_m$ for $m>4$; whether nilpotency helps | order 64 only; control-dependent (E22) | Prop. 5.21 |
 | Q14 | Maker–Breaker thresholds for $k\ge5$ | $k=3$ exact, $k=4$ one threshold | Prop. 5.22 |
@@ -42,7 +42,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 
 * **K1. Common-mode AI error.** AI seats wrote every generator, verifier and proof script here. Two seats agreeing is weaker evidence than two humans agreeing, because models share training data and habits. No human mathematician has checked any argument in this paper. The only independent checks are the Lean kernel and exact rational arithmetic.
 * **K2. False novelty.** Six priority claims were wrong before this edition (E01–E05, E16). Each time a public table already held the data. The base rate says some "new as far as we can tell" items in §7 are known. MathSciNet and zbMATH were not searched.
-* **K3. Unrefereed inputs.** Raghavan's $1/6$ exponent, Bloom–Sisask's $1/9$ and Ergezer's $r_3(212)$ are preprints. Cor. 5.9's $m\ge65$ and $m\ge513$ depend on the first two; only $m\ge4097$ rests on refereed work.
+* **K3. Unrefereed inputs.** Raghavan’s $1/6$ exponent, Bloom–Sisask’s $1/9$ and Ergezer’s $r_3(212)$ are preprints. The thresholds $m\ge65$ and $m\ge513$ use the first two. Published bounds suffice for $m\ge4097$ and the corresponding fixed adjacent index $j\le4096$ in Corollary 5.9.
 * **K4. Social sources.** The Bloom post is an X post. It is cited only for a public remark, not as mathematics.
 * **K5. Single implementations.** LC rows 87–92 (Neon only), the abelian controls except $(\mathbb Z/8)^2$, and the $D=18$ value from the lab pipeline each come from one implementation.
 * **K6. Shared-repository hazards.** Seats edit shared generated files, and an edit to a seat table without regeneration breaks CI (E17). Overwrites are prevented only by protocol.

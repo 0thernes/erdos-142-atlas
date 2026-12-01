@@ -18,6 +18,8 @@
 
 ## Claims Ledger
 
+**Atlas editorial update, 1 December 2026 (GR210, computer-assisted).** C38 below gives the original strict-drop certificate at cutoff 22. The atlas subsequently established $\beta_4(22)=16/39$ using a period-78 witness of weight 32 and a certificate for $39f_{4,22}(n)\le16n+236$ at every length. The 23/55 intermediate bound also has an independent replay. [Exact result and certificate](../lab/cutoff22-future/README.md) · [Intermediate certificate](../lab/cutoff22-23-55/README.md)
+
 | Claim ID | Class | Precise Claim | Evidence / Artifact | Exact vs Numerical | What Would Falsify It (`B42`) |
 |---|---|---|---|---|---|
 | **C01** | **(B)/(E)** | For all $N \in \mathbb{N}$ and every inclusion-maximal 3-AP-free $A \subseteq [0, N)$, $2N \le 2|A| + 3|A|(|A|-1)$; moreover `s_3(16) = 4` (tight via `[5, 6, 9, 10]`). | Lean 4.35.0 `Neon4Erdos142.saturation_quadratic_bound`, `exact_s3_16_eq_4` (`lake build` + `leanchecker` exit 0); `verify_all_probes.py` $2^N$ brute force | **EXACT** (Lean kernel + brute force) | A maximal 3-AP-free subset of `[0, 16)` of size $\le 3$ (impossible by kernel proof). |

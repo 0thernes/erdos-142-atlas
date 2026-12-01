@@ -134,6 +134,25 @@ def main(check=False):
     ):
         w(f"| {status} | {finding_status[status]} | {meaning} |")
     w("")
+    w("### Rechecked historical actions")
+    w("")
+    w("These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.")
+    w("")
+    w("| Finding | Source status | Review | Evidence and remaining work |")
+    w("|---|---|---|---|")
+    source_by_id = {r["id"]: r["status"] for r in findings}
+    reviewed = set()
+    for row in tsv("docs/research/finding_dispositions.tsv"):
+        rid = row["id"]
+        if rid not in source_by_id or rid in reviewed or row["disposition"] not in {"fixed", "partial", "open"}:
+            raise ValueError(f"Invalid finding disposition: {rid}")
+        reviewed.add(rid)
+        paths = row["evidence"].split(";")
+        if not row["reason"].strip() or any(not path or not (ROOT / path).is_file() for path in paths):
+            raise ValueError(f"Missing evidence or explanation for {rid}")
+        links = " · ".join(f"[{cell(path)}](<../{path}>)" for path in paths)
+        w(f"| {rid} | {source_by_id[rid]} | {row['disposition']} | {cell(row['reason'])} {links} |")
+    w("")
     sc = Counter(r["status"] for r in sweep)
     w("Sweep status counts: " + ", ".join(f"{k} {v}" for k, v in sorted(sc.items())) + ".")
     w("")

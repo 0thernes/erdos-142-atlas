@@ -1,6 +1,6 @@
 # Architecture of the Erdős #142 atlas
 
-The atlas connects a mathematical statement to its hypotheses, input data, verifier and publication. Two parameters that look similar lead to different problems. The unrestricted interval maximum permits every positive difference. A cutoff calculation permits only a specified family of differences. A periodic witness supplies a lower bound for the latter and needs a separate argument for any upper bound. [Mathematical notation](NOTATION.md) · [Formal statements](../FORMALIZATION.md)
+The atlas connects a mathematical statement to its hypotheses, input data, verifier and publication. Two parameters that look similar lead to different problems. The unrestricted interval maximum permits every positive difference. A cutoff calculation permits only a specified family of differences. A periodic witness supplies a lower bound for the latter and needs a separate argument for any upper bound. [Mathematical notation](NOTATION.md) · [Formal statements](../FORMALIZATION.md) · [System design diagrams](SYSTEM_DESIGN.md)
 
 ## From evidence to a published claim
 

@@ -4,7 +4,7 @@ This compiles the atlas's Mathlib-dependent Lean files **unmodified**. Each file
 - formal-conjectures 72c0a4648ab62d881b1d133312509813a348d6fd and its Mathlib, taken from the Mathlib cache;
 - Lean 4.33.1.
 
-The workflow `.github/workflows/grok-lean-mathlib.yml` is optional (`continue-on-error`) and separate from `ci.yml`.
+The workflow `.github/workflows/grok-lean-mathlib.yml` is optional (`continue-on-error`) and separate from `ci.yml`. Run `bash run_all.sh --list` here to print the source manifest used by the compiler and receipt checker. The checker requires one complete record for every listed source. The negative control must report Lean's type mismatch for `IsEquivalent.refl`.
 
 Box run on 2026-11-30 (`results_box_2026-11-30.txt`): all 8 target files compile, and `TamperMustFail.lean` fails as required.
 

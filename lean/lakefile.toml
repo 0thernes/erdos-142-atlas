@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["IntervalMaximum", "CutoffWindow", "SaturationEndpoints", "CertificateGap", "GapHistory", "FiniteFrontier", "VerifyFiniteAxioms"]
+defaultTargets = ["IntervalMaximum", "CutoffWindow", "SaturationEndpoints", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Period78", "GapHistory", "FiniteFrontier", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -29,7 +29,28 @@ name = "CertificateGap"
 name = "GapHistory"
 
 [[lean_lib]]
+name = "Cutoff22Induction"
+
+[[lean_lib]]
+name = "BlockInduction"
+srcDir = "../lab/cutoff22-future"
+
+[[lean_lib]]
+name = "Period78"
+srcDir = "../lab/cutoff22-lower"
+
+[[lean_lib]]
 name = "FiniteFrontier"
 
 [[lean_lib]]
 name = "VerifyFiniteAxioms"
+
+[[lean_exe]]
+name = "cutoff22_replay"
+root = "Cutoff22Replay"
+srcDir = "../lab/cutoff22-23-55"
+
+[[lean_exe]]
+name = "replay_blocks"
+root = "ReplayBlocks"
+srcDir = "../lab/cutoff22-future"

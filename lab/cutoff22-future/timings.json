@@ -1,0 +1,119 @@
+{
+  "measurement": "Windows x64, single-process wall time and peak working set. Generation and internal closure check, excluding serialization and standalone file replay. Different state and visit definitions apply to the two implementations.",
+  "source_files": [
+    "grok-dossier/lab/prefix_cert/grok_prefix.cpp",
+    "lab/cutoff22-future/checkpoint.cpp"
+  ],
+  "comparison": [
+    {
+      "executable_sha256": "181201417b417a7423e2696b7c77e4147100299c9b25d1ab33ef7837142e5717",
+      "args": "4 22 23 55 27 105000000",
+      "seconds": 119.335,
+      "peak_working_set_bytes": 2689257472,
+      "stdout": "k=4 D=22 23/55 UPPER states=94724059 visits=95233431 max_surplus=318 verified_edges=95095130 secs=119",
+      "exit": 0
+    },
+    {
+      "executable_sha256": "f4878cda0e104bb79231cde514af93293de1c6f78b8c363ae4176b25a4971c07",
+      "args": "22 23 55 112 13 12",
+      "seconds": 2.313,
+      "peak_working_set_bytes": 4317184,
+      "stdout": "UPPER D=22 p=23 q=55 first=112 block=13 checkpoints=0 generated=95954148 checked=95954148 leaves=0 max=318",
+      "exit": 0
+    },
+    {
+      "executable_sha256": "f4878cda0e104bb79231cde514af93293de1c6f78b8c363ae4176b25a4971c07",
+      "args": "22 16 39 112 13 21",
+      "seconds": 20.822,
+      "peak_working_set_bytes": 38068224,
+      "stdout": "UPPER D=22 p=16 q=39 first=112 block=13 checkpoints=1130075 generated=817895378 checked=811806470 leaves=1654840 max=236",
+      "exit": 0
+    }
+  ],
+  "block_repeats": [
+    {
+      "args": [
+        22,
+        23,
+        55,
+        112,
+        13,
+        12
+      ],
+      "replay": 1,
+      "seconds": 2.349,
+      "out": "UPPER D=22 p=23 q=55 first=112 block=13 checkpoints=0 generated=95954148 checked=95954148 leaves=0 max=318",
+      "exit": 0
+    },
+    {
+      "args": [
+        22,
+        23,
+        55,
+        112,
+        13,
+        12
+      ],
+      "replay": 2,
+      "seconds": 2.255,
+      "out": "UPPER D=22 p=23 q=55 first=112 block=13 checkpoints=0 generated=95954148 checked=95954148 leaves=0 max=318",
+      "exit": 0
+    },
+    {
+      "args": [
+        22,
+        23,
+        55,
+        112,
+        13,
+        12
+      ],
+      "replay": 3,
+      "seconds": 2.326,
+      "out": "UPPER D=22 p=23 q=55 first=112 block=13 checkpoints=0 generated=95954148 checked=95954148 leaves=0 max=318",
+      "exit": 0
+    },
+    {
+      "args": [
+        22,
+        16,
+        39,
+        112,
+        13,
+        21
+      ],
+      "replay": 1,
+      "seconds": 24.998,
+      "out": "UPPER D=22 p=16 q=39 first=112 block=13 checkpoints=1130075 generated=817895378 checked=811806470 leaves=1654840 max=236",
+      "exit": 0
+    },
+    {
+      "args": [
+        22,
+        16,
+        39,
+        112,
+        13,
+        21
+      ],
+      "replay": 2,
+      "seconds": 22.364,
+      "out": "UPPER D=22 p=16 q=39 first=112 block=13 checkpoints=1130075 generated=817895378 checked=811806470 leaves=1654840 max=236",
+      "exit": 0
+    },
+    {
+      "args": [
+        22,
+        16,
+        39,
+        112,
+        13,
+        21
+      ],
+      "replay": 3,
+      "seconds": 23.534,
+      "out": "UPPER D=22 p=16 q=39 first=112 block=13 checkpoints=1130075 generated=817895378 checked=811806470 leaves=1654840 max=236",
+      "exit": 0
+    }
+  ]
+}

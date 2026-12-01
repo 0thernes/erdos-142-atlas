@@ -27,7 +27,7 @@ import time
 import unicodedata
 import zipfile
 from collections import Counter
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
@@ -38,23 +38,17 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import markdown
 import yaml
 from latex2mathml.converter import convert as mathml
+from markdown.extensions.tables import TableProcessor
 from markdown.inlinepatterns import InlineProcessor
 from markdown.util import AtomicString
+from paper_snapshot import PaperSnapshot, paper_snapshot
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "white-paper"
 
 TITLE = "Erdős #142 — The Joint Fixed Point"
 SUBTITLE = "Progression-free sets in intervals: asymptotic bounds, exact finite results and machine-checked proofs"
-VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-DATE = str(yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))["date-released"])
 AUTHOR = "Alexander S. Donahue (0thernes)"
-
-APPENDICES = json.loads((ROOT / "scripts" / "white_paper_sources.json").read_text(encoding="utf-8"))
-CHAPTERS = [("atlas-part-i", "Part I — The atlas")] + [
-    ("atlas-" + heading.partition(" — ")[0].lower().replace(" ", "-"), heading)
-    for _, heading in APPENDICES
-]
 
 
 def strip_first_heading(text: str) -> str:
@@ -64,11 +58,7 @@ def strip_first_heading(text: str) -> str:
     return "\n".join(lines).lstrip()
 
 
-def load(path: str) -> str:
-    return (ROOT / path).read_text(encoding="utf-8")
-
-
-def source_links(text: str, parent: str = ".") -> str:
+def source_links(text: str, parent: str = ".", snapshot: PaperSnapshot | None = None) -> str:
     """Resolve each chapter's relative links before moving it into the export."""
     def inline(match):
         code, link, target, bare = match.groups()
@@ -81,11 +71,18 @@ def source_links(text: str, parent: str = ".") -> str:
             return match.group(0)
         parsed = urlsplit(dest)
         path = posixpath.normpath(posixpath.join(parent, unquote(parsed.path)))
-        if not (ROOT / path).exists():
-            raise ValueError(f"Broken local source link: {dest}")
+        if snapshot is None:
+            if not (ROOT / path).exists():
+                raise ValueError(f"Broken local source link: {dest}")
+            kind = "tree" if (ROOT / path).is_dir() else "blob"
+            ref = "main"
+        else:
+            kind = snapshot.paths.get(path)
+            if kind not in ("tree", "blob"):
+                raise ValueError(f"Broken source link at {snapshot.commit}: {dest}")
+            ref = snapshot.commit
         suffix = ("?" + parsed.query if parsed.query else "") + ("#" + parsed.fragment if parsed.fragment else "")
-        kind = "tree" if (ROOT / path).is_dir() else "blob"
-        return link + f"(https://github.com/0thernes/erdos-142-atlas/{kind}/main/" + quote(path, safe="/:@~") + suffix + ")"
+        return link + f"(https://github.com/0thernes/erdos-142-atlas/{kind}/{ref}/" + quote(path, safe="/:@~") + suffix + ")"
     # A citation can begin before the code span in its label. Tokenize the whole
     # citation before moving on to the next span, preserving literal code samples.
     pattern = (r"(^```[^\n]*\n[\s\S]*?^```[ \t]*$|`[^`\n]+`)|"
@@ -93,22 +90,18 @@ def source_links(text: str, parent: str = ".") -> str:
     return re.sub(pattern, inline, text, flags=re.M)
 
 
-ABSTRACT = r"""For fixed $k\ge 3$, let $r_k(N)$ be the maximum cardinality of a subset of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic progression. Erdős asked for an explicit function asymptotic to $r_k(N)$ as $N\to\infty$. This question remains open. We study a related quantity, $\beta_k(D)$, the limiting density when the positive common difference is restricted to at most $D$.
+def build_text(snapshot: PaperSnapshot, version, date, appendices, chapters) -> str:
+    def load(name):
+        return (snapshot.root / name).read_text(encoding="utf-8")
 
-The exact tables reach $D=51,21,24$ for $k=3,4,5$, respectively. Together these ranges contain 66 entries beyond Raff and Zeilberger’s printed table. For example, $\beta_3(D)=3/13$ for $39\le D\le51$, and $\beta_5(D)=16/25$ for $7\le D\le24$. Each interval pairs a finite upper certificate with a periodic construction. [Printed benchmark](https://arxiv.org/pdf/0907.2831#page=2) · [Three-term proof](lab/astra_prefix_crosscheck/cutoff39.md) · [Five-term proof](lab/atlas_review_20261130/k5-cutoff7.md)
-
-For triples on an interval of length $N$, the first Sherali–Adams linear relaxation has optimum $4N/7$ for every $N\ge11$. Adding the first semidefinite constraint improves the optimum from $N=15$ onward. The second linear round falls below $N/2$ exactly for $N\ge17$ and has limiting density at most $0.47450945$. The paper identifies the theorem statements checked by Lean, the inputs verified by external certificate programs, and the published constructions used as lower bounds. Worldwide priority for the individual finite results remains unverified. [Relaxation proofs and certificates](docs/research/SCIENTIFIC_REVIEW.md#an-all-length-improvement-for-a-linear-relaxation) · [Frontier results and attribution](papers/suite/FRONTIER-ADDENDUM.md)
-"""
-
-
-def build_text() -> str:
     atlas = strip_first_heading(load("ATLAS.md"))
     parts = [
         f"# {TITLE}",
         f"### {SUBTITLE}",
         "",
         f"**Author:** {AUTHOR}  ",
-        f"**Version:** {VERSION} · **Date:** {DATE}  ",
+        f"**Version:** {version} · **Date:** {date}  ",
+        f"**Research input revision:** `{snapshot.commit}`  ",
         "**Distribution:** Original atlas material is available under Apache-2.0. Sequence data from The Online Encyclopedia of Integer Sequences and adaptations retain CC BY-SA 4.0. [OEIS](https://oeis.org/) · [Source and third-party terms](NOTICE)  ",
         "**Status:** Unrefereed working paper. Erdős #142 remains open.",
         "",
@@ -116,11 +109,11 @@ def build_text() -> str:
         "",
         "## Abstract",
         "",
-        ABSTRACT,
+        source_links(load("docs/research/ATLAS_ABSTRACT.md").strip(), "docs/research", snapshot),
         "",
         "## Contents",
         "",
-        *[f"- [{heading}](#{anchor})" for anchor, heading in CHAPTERS],
+        *[f"- [{heading}](#{anchor})" for anchor, heading in chapters],
         "",
         "---",
         "",
@@ -133,15 +126,15 @@ def build_text() -> str:
         "---",
         "",
     ]
-    parts = [source_links("\n".join(parts))]
-    for (path, heading), (anchor, _) in zip(APPENDICES, CHAPTERS[1:]):
+    parts = [source_links("\n".join(parts), snapshot=snapshot)]
+    for (path, heading), (anchor, _) in zip(appendices, chapters[1:]):
         body = load(path)
         body = re.sub(r"^# .*\n", "", body, count=1)
         parts.append(f"# {heading}")
         parts.append("")
         parts.append(f'<a name="{anchor}"></a>')
         parts.append("")
-        parts.append(source_links(body.strip(), posixpath.dirname(path)))
+        parts.append(source_links(body.strip(), posixpath.dirname(path), snapshot))
         parts.append("")
         parts.append("---")
         parts.append("")
@@ -157,6 +150,23 @@ class ParagraphDisplayMath(InlineProcessor):
         return element, match.start(), match.end()
 
 
+class CheckedTableProcessor(TableProcessor):
+    """Catch excess source cells before Python-Markdown discards their contents."""
+
+    def _build_row(self, row, parent, align):
+        width = len(self._split_row(row))
+        if width > len(align):
+            raise ValueError(f"Table row has {width} cells under {len(align)} headers: {row[:140]}")
+        # GitHub Flavored Markdown treats an unescaped pipe as a delimiter
+        # even in inline code. Disagreement would move text to another cell.
+        gfm_width = 1 + sum(match[5] is not None for match in self.RE_CODE_PIPES.finditer(row))
+        if self.border:
+            gfm_width -= int(row.startswith("|")) + int(self.RE_END_BORDER.search(row) is not None)
+        if gfm_width != width:
+            raise ValueError(f"Table cell boundaries differ in GitHub Markdown: {row[:140]}")
+        super()._build_row(row, parent, align)
+
+
 def md_to_html(text: str) -> str:
     renderer = markdown.Markdown(
         extensions=["tables", "fenced_code", "toc", "sane_lists", "pymdownx.arithmatex"],
@@ -164,6 +174,8 @@ def md_to_html(text: str) -> str:
             "generic": True, "tex_inline_wrap": ["", ""], "tex_block_wrap": ["", ""],
         }},
     )
+    processors = renderer.parser.blockprocessors
+    processors.register(CheckedTableProcessor(renderer.parser, processors["table"].config), "table", 75)
     # Inline code runs at priority 190 and Arithmatex's single-dollar rule at 189.9.
     renderer.inlinePatterns.register(ParagraphDisplayMath(
         r"(?<!\\)(?:\$\$(?P<dollars>.+?)(?<!\\)\$\$|\\\[(?P<brackets>.+?)\\\])"),
@@ -256,7 +268,7 @@ def to_txt(text: str) -> str:
     return "\n".join(out) + "\n"
 
 
-def structure(text: str) -> dict:
+def structure(text: str, version: str, date: str) -> dict:
     sections = []
     current = {"heading": "Preamble", "body": []}
     for line in text.splitlines():
@@ -270,16 +282,16 @@ def structure(text: str) -> dict:
     sections.append(current)
     sections = [s for s in sections if "".join(s["body"]).strip() or s["heading"] != "Preamble"]
     return {
-        "meta": {"title": TITLE, "subtitle": SUBTITLE, "version": VERSION, "date": DATE, "author": AUTHOR,
+        "meta": {"title": TITLE, "subtitle": SUBTITLE, "version": version, "date": date, "author": AUTHOR,
                  "status": "working white paper, not peer reviewed", "language": "en"},
         "sections": [{"heading": s["heading"], "body": "\n".join(s["body"]).strip()} for s in sections],
     }
 
 
-def read_registers():
-    with (ROOT / "FINDINGS.tsv").open(encoding="utf-8", newline="") as f:
+def read_registers(source: Path):
+    with (source / "FINDINGS.tsv").open(encoding="utf-8", newline="") as f:
         findings = list(csv.DictReader(f, delimiter="\t"))
-    with (ROOT / "BOUND_ZOO.csv").open(encoding="utf-8", newline="") as f:
+    with (source / "BOUND_ZOO.csv").open(encoding="utf-8", newline="") as f:
         bounds = list(csv.DictReader(f))
     return findings, bounds
 
@@ -292,7 +304,7 @@ def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
 
 
 def write_xml(path: Path, data: dict, findings: list[dict], bounds: list[dict]) -> None:
-    root = ET.Element("erdos142atlas", attrib={"version": VERSION, "date": DATE})
+    root = ET.Element("erdos142atlas", attrib={k: data["meta"][k] for k in ("version", "date")})
     meta = ET.SubElement(root, "meta")
     for k, v in data["meta"].items():
         ET.SubElement(meta, k).text = str(v)
@@ -511,7 +523,7 @@ def normalize_table_ids(writer) -> None:
         container[NameObject(key) if isinstance(key, str) else key] = names[old]
 
 
-def write_pdf(path: Path, rendered_html: str) -> None:
+def write_pdf(path: Path, rendered_html: str, chapters, date: str) -> None:
     """Print the same HTML as the reader sees, retaining Unicode math and portable links."""
     from pypdf import PdfReader, PdfWriter
     from pypdf.generic import Fit, NameObject, TextStringObject
@@ -557,7 +569,7 @@ def write_pdf(path: Path, rendered_html: str) -> None:
             raise ValueError(f"Mathematical signs lost in print: {expected.signs - signs}")
         writer = PdfWriter(clone_from=reader)
         destinations = {str(name).lstrip("/"): dest for name, dest in reader.named_destinations.items()}
-        linked_chapters = [(anchor, title) for anchor, title in CHAPTERS if anchor in expected.fragments]
+        linked_chapters = [(anchor, title) for anchor, title in chapters if anchor in expected.fragments]
         if linked_chapters:
             writer.root_object.pop("/Outlines", None)
         for anchor, title in linked_chapters:
@@ -586,7 +598,7 @@ def write_pdf(path: Path, rendered_html: str) -> None:
         # Chromium's current clock otherwise changes the content digest on every run.
         metadata = dict(reader.metadata or {})
         for field in ("/CreationDate", "/ModDate"):
-            metadata[field] = "D:" + DATE.replace("-", "") + "000000Z"
+            metadata[field] = "D:" + date.replace("-", "") + "000000Z"
         writer.metadata = metadata
         with path.open("wb") as out:
             writer.write(out)
@@ -600,8 +612,18 @@ def sha256(path: Path) -> str:
 
 
 
-def generate(directory: Path) -> None:
-    text = build_text()
+def generate(directory: Path, snapshot: PaperSnapshot) -> None:
+    changed = snapshot.drift(ROOT)
+    if changed:
+        raise ValueError(f"Publication inputs differ from {snapshot.commit}: {', '.join(changed)}")
+    version = (snapshot.root / "VERSION").read_text(encoding="utf-8").strip()
+    date = str(yaml.safe_load((snapshot.root / "CITATION.cff").read_text(encoding="utf-8"))["date-released"])
+    appendices = json.loads((snapshot.root / "scripts/white_paper_sources.json").read_bytes())
+    chapters = [("atlas-part-i", "Part I — The atlas")] + [
+        ("atlas-" + heading.partition(" — ")[0].lower().replace(" ", "-"), heading)
+        for _, heading in appendices
+    ]
+    text = build_text(snapshot, version, date, appendices, chapters)
     rendered = md_to_html(text)
     def write(ext, content):
         (directory / f"ERDOS_142_ATLAS.{ext}").write_text(content, encoding="utf-8", newline="\n")
@@ -610,8 +632,9 @@ def generate(directory: Path) -> None:
     write("html", rendered)
     write("txt", to_txt(text))
 
-    data = structure(text)
-    findings, bounds = read_registers()
+    data = structure(text, version, date)
+    data["meta"]["source_commit"] = snapshot.commit
+    findings, bounds = read_registers(snapshot.root)
     data.update(findings=findings, bounds=bounds)
     write("json", json.dumps(data, indent=2, ensure_ascii=False))
     write("yaml", yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=120))
@@ -633,19 +656,21 @@ def generate(directory: Path) -> None:
     write_xlsx(directory / "ERDOS_142_ATLAS.xlsx",
                [("Meta", meta_rows), ("Findings", rows(findings)), ("Bounds", rows(bounds)),
                 ("Sections", section_rows), ("Section text", bodies)])
-    write_pdf(directory / "ERDOS_142_ATLAS.pdf", rendered)
+    write_pdf(directory / "ERDOS_142_ATLAS.pdf", rendered, chapters, date)
     files = sorted(directory.glob("ERDOS_142_ATLAS.*"))
     idx = ["# Erdős #142 white-paper pack", "",
-           f"Version {VERSION} · {DATE} · {len(findings)} findings and {len(bounds)} bounds.", "",
-           f"The prose combines the current atlas and {len(APPENDICES)} source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_multilag/README.md)", "",
+           f"Version {version} · {date} · {len(findings)} findings and {len(bounds)} bounds.", "",
+           f"Research input revision `{snapshot.commit}`.", "",
+           f"The prose combines the current atlas and {len(appendices)} source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_multilag/README.md)", "",
            "Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/main/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/main/BOUND_ZOO.csv)", "",
            "| File | Bytes | SHA-256 (first 16) |", "|---|---:|---|"]
     for p in files:
         idx.append(f"| [{p.name}]({p.name}) | {p.stat().st_size:,} | `{sha256(p)[:16]}` |")
     idx += ["", "Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.", "",
             "JSON, YAML and XML contain the meta record, section text, and every column of both registers. The XSD validates the XML structure. CSV mirrors the findings register. The workbook contains both full registers, metadata, a section index and chunked section text.", "",
-            "Install dependencies with `python -m pip install -r requirements.txt` and set `CHROME_BIN` to the Chromium, Chrome or Edge executable if necessary. Run `python scripts/build_white_paper.py` from the repository root to render all ten formats, assemble the ZIP and verify the edition before publication. Add `--refresh-links` to recheck external URLs. The link-status file records each observation date."]
-    (directory / "INDEX.md").write_text("\n".join(idx) + "\n", encoding="utf-8", newline="\n")
+            "Install the hash-locked publication requirements and set `CHROME_BIN` to a Chromium, Chrome or Edge executable if needed. With the research inputs committed, run `python scripts/build_white_paper.py --source-ref HEAD`. The verifier reads those inputs at the recorded revision. Add `--strict-current` to the verification command to require the live inputs to match. Link-check dates appear in `LINK_STATUS.tsv`."]
+    index = "\n".join(idx).replace("0thernes/erdos-142-atlas/blob/main/", f"0thernes/erdos-142-atlas/blob/{snapshot.commit}/")
+    (directory / "INDEX.md").write_text(index + "\n", encoding="utf-8", newline="\n")
     print(f"Built {len(files)} formats from {len(findings)} findings and {len(bounds)} bounds.")
 
 
@@ -669,17 +694,24 @@ def edition_workspace():
             yield Path(directory)
 
 
-def publish_pack(*, rebuild: bool, refresh_links: bool) -> None:
+def publish_pack(*, rebuild: bool, refresh_links: bool, source_ref: str = "HEAD") -> None:
     from finalize_white_paper import finalize
 
-    with edition_workspace() as stage:
+    with edition_workspace() as stage, ExitStack() as resources:
+        distribution_root = ROOT
         if rebuild:
-            generate(stage)
+            snapshot = resources.enter_context(paper_snapshot(ROOT, source_ref))
+            distribution_root = snapshot.root
+            generate(stage, snapshot)
         else:
             for ext in ("md", "html", "pdf", "txt", "csv", "json", "xml", "xsd", "yaml", "xlsx"):
                 shutil.copyfile(OUT / f"ERDOS_142_ATLAS.{ext}", stage / f"ERDOS_142_ATLAS.{ext}")
             shutil.copyfile(OUT / "INDEX.md", stage / "INDEX.md")
-        finalize(stage, cached_links=None if refresh_links else OUT / "LINK_STATUS.tsv")
+            meta = json.loads((stage / "ERDOS_142_ATLAS.json").read_bytes())["meta"]
+            if "source_commit" in meta:
+                snapshot = resources.enter_context(paper_snapshot(ROOT, meta["source_commit"], recorded=True))
+                distribution_root = snapshot.root
+        finalize(stage, source_root=distribution_root, cached_links=None if refresh_links else OUT / "LINK_STATUS.tsv")
         subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / "verify_academic_pack.py"),
                         str(ROOT), "--pack", str(stage), "--require-zip"], cwd=ROOT, check=True)
         OUT.mkdir(exist_ok=True)
@@ -688,9 +720,10 @@ def publish_pack(*, rebuild: bool, refresh_links: bool) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-ref", default="HEAD", help="Reachable Git commit matching the checked-out research inputs")
     parser.add_argument("--refresh-links", action="store_true", help="Fetch current HTTP status for the listed sources.")
     args = parser.parse_args()
-    publish_pack(rebuild=True, refresh_links=args.refresh_links)
+    publish_pack(rebuild=True, refresh_links=args.refresh_links, source_ref=args.source_ref)
 
 
 def replace_file(source: Path, target: Path) -> None:
@@ -716,6 +749,11 @@ def publish(stage: Path) -> None:
     try:
         for item in items:
             target = OUT / item.name
+            if item.name == "README.md":
+                if not target.is_file() or sha256(target) != sha256(item):
+                    raise ValueError("The working white-paper/README.md differs from the edition's source. "
+                                     "Publish in a checkout containing the matching reader's guide.")
+                continue
             if target.is_file():
                 if sha256(target) == sha256(item):
                     continue

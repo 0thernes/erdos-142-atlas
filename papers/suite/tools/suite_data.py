@@ -345,7 +345,8 @@ for f in git("ls-files", "*.lean").split():
         continue
     for m in re.finditer(r"^\s*(?:private\s+)?(?:theorem|lemma|def|abbrev)\s+([A-Za-z_][\w.']*)", (ROOT / f).read_text(encoding="utf-8", errors="replace"), re.M):
         lean_def[m.group(1).split(".")[-1]].add(f)
-NS_HINT = {"GrokStmt": "grok-dossier/lean-ci/proofs/", "GrokFinite": "grok-dossier/lean-core/", "GrokFV142Variants": "GrokFV142Variants.lean",
+NS_HINT = {"GrokStmt": "grok-dossier/lean-ci/proofs/", "GrokFinite": "grok-dossier/lean-core/", "Period78": "lab/cutoff22-lower/",
+           "Cutoff22Block": "lab/cutoff22-future/BlockInduction.lean", "GrokFV142Variants": "GrokFV142Variants.lean",
            "FormalAudit": "FormalAudit.lean", "StrictPrefix28": "StrictPrefix28.lean", "FiveTermCutoffs": "FiveTermCutoffs.lean", "CyclicDensity": "CyclicDensity.lean"}
 def evidence_files(text):
     base = {Path(f).name: f for fs in lean_def.values() for f in fs}
@@ -355,9 +356,10 @@ def evidence_files(text):
     return out
 STATUS_COL = {"proved": "#1b9e77", "decide": "#66c2a5", "partial": "#fdb863", "statement": "#fee0b6", "open": "#e66101",
               "not formalizable now": "#d9d9d9", "not formalizable": "#f0f0f0"}
-CHECKERS = [("C++", "C++ certificate verifiers\n(three agreeing programs)"), ("Python", "exact-rational Python verifiers"),
+CHECKERS = [("C++", "C++ certificate verifiers"), ("Python", "exact-rational Python verifiers"),
             ("cake_lpr", "SAT proofs checked by cake_lpr\n(formally verified checker)"), ("floating-point", "floating-point solver output\n(no certificate)"),
-            ("numerical", "floating-point solver output\n(no certificate)"), ("unrefereed", "external unrefereed bound")]
+            ("numerical", "floating-point solver output\n(no certificate)"), ("unrefereed", "external unrefereed bound"),
+            ("Published analytic estimates", "published analytic bounds\n(Kelley-Meka and O'Bryant)")]
 s = ['digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.06, ranksep=0.9]; node [fontsize=7, fontname="DejaVu Serif", shape=box, style="rounded,filled", height=0.2]; edge [arrowsize=0.4, color="#555555"];']
 ev_nodes = {}
 for r in cov:

@@ -62,6 +62,17 @@ and with Raghavan's unrefereed bound the left side improves to $c(\log D)^{1/6-o
 
 *Status:* P + K for the pointwise bound at every $N\ge1$ (`GrokStmt.cor5_9_pointwise`) and for the implication from Proposition 5.8 to the fixed-index liminf conclusion (`GrokStmt.cor5_9_of_prop5_8`, `grok-dossier/lean-ci/proofs/GrokCor59.lean`), while Proposition 5.8 itself is only stated in Lean; $m\ge65$ depends on Raghavan's unrefereed preprint and $m\ge513$ on Bloom–Sisask's arXiv note, which has no journal record either; refereed work alone (Kelley–Meka, FOCS 2023) gives $m\ge4097$ (E26). The asymptotic argument leaves the fixed index unidentified and gives small ratios along a subsequence. Convergence of the full sequence remains open. *Source:* first recorded in the atlas by `lab/RATIO_NOTE.md` and by an Opus Lean statement (`FV142V.weakRatio_4096`, a `sorry`); restated with exact inputs by the Grok seat (`grok-dossier/R3_RJ_REMARK.md`). *Priority:* no published statement found (search log in that file); likely folklore. A question to Raghavan was drafted but **not sent**.
 
+**Quantitative form with published analytic inputs (derived).** There exist a fixed $j$ with $3\le j\le4096$ and a constant $d>0$ such that
+
+$$
+E_j=\{N\ge1:r_j(N)/r_{j+1}(N)\le\exp(-d(\log N)^{1/12})\},
+\qquad \limsup_{M\to\infty}\frac{|E_j\cap[1,M]|}{M}\ge\frac{1}{4094}.
+$$
+
+*Proof.* Put $L=\log N$. The Kelley–Meka upper bound and O’Bryant’s lower construction give $r_3(N)\le N\exp(-cL^{1/12})$ and $r_{4097}(N)\ge N\exp(-CL^{1/13})$ for positive constants $c,C$ and all sufficiently large $N$. Since $CL^{1/13}\le(c/2)L^{1/12}$ eventually, the product of the 4,094 adjacent ratios from 3 through 4096 is at most $\exp(-(c/2)L^{1/12})$. At least one factor satisfies the defining inequality of $E_j$ with $d=c/8188$. The union of these 4,094 sets contains all sufficiently large lengths. Finite subadditivity of upper density gives one fixed set with upper density at least $1/4094$. Along it the adjacent ratio tends to zero, and positivity gives zero liminf for the same index.
+
+*Formal scope (proof-checked).* `GrokStmt.fixed_index_4096_from_estimates` derives both conclusions from the two analytic estimates supplied as Lean hypotheses. The mathematical conclusion uses the published estimates. The identity of the index and convergence along all lengths remain open. [Analytic inputs, proof and Lean statement](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/fixed_index_density/README.md)
+
 ## Relaxation hierarchies on $H_3(N)$
 
 **Theorem 5.10 (first-round Sherali–Adams).** $\mathrm{SA}_1(N)=4N/7$ for every $N\ge11$, and $\mathrm{SA}_1(10)=166/29$.

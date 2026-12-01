@@ -41,14 +41,13 @@ The repository's original work uses Apache-2.0 from v0.4.0. Sequence data taken 
 
 ## Rebuild
 
-This is the working academic edition on `main`. To cite the exact files, record the Git commit that contains this directory and its `MANIFEST.sha256`. Different commits can share the version printed in `CITATION.cff`. The five-paper release has its own build revision and corrections. [Series erratum](https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/ERRATA-v0.4.0.md)
+The paper records the Git commit of its research inputs in the Markdown, the index and the structured metadata. To cite the distributed files, also record the commit containing this directory and its `MANIFEST.sha256`. Different commits can share the version printed in `CITATION.cff`. The five-paper release has its own build revision and corrections. [Series erratum](https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/ERRATA-v0.4.0.md)
 
-From the repository root (Z:):
+From the repository root on Z:, regenerate the tables and commit the research inputs before building. With the hash-locked publication dependencies and a Chromium-based browser installed, run
 
 ```powershell
-python scripts/gen_tables.py
-python scripts/build_white_paper.py
-python scripts/verify_academic_pack.py . --require-zip
+python -B scripts/build_white_paper.py --source-ref HEAD
+python -B scripts/verify_academic_pack.py . --require-zip --strict-current
 ```
 
-The builder renders the ten formats, assembles the ZIP, and verifies the staged edition. The structured files carry the findings and bounds from `FINDINGS.tsv` and `BOUND_ZOO.csv`. The verifier checks the main atlas and every appendix listed in `scripts/white_paper_sources.json`, including their citation destinations. It also verifies archive membership, file digests and distribution terms against this checkout. Use `--refresh-links` with the builder to collect fresh HTTP observations.
+The builder renders ten formats, assembles the ZIP and verifies the staged edition. It reads the findings, bounds, abstract and chapters from the recorded revision. To verify an older release from a full-history clone, run `python -B scripts/verify_academic_pack.py . --pack PATH_TO_EDITION --require-zip`. The report lists any differences between the recorded inputs and the current checkout. The verifier also compares citation destinations, archive membership, file digests and distribution terms. Use `--refresh-links` with the builder to collect fresh HTTP observations.

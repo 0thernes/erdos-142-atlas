@@ -7,7 +7,7 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 | $\beta_3(D)=8/27$, $19\le D\le26$; drop at 19 | new as far as we can tell | RZ 2009 v2 stops at $D=17$; no later table found |
 | exact $\beta_3(D)$, $27\le D\le51$; $\beta_3(52)$ interval | new as far as we can tell | as above |
 | $\beta_3(18)=6/19$ | new only as computation | value continues a plateau visible in RZ |
-| $\beta_4(D)$, $9\le D\le21$; escapes at 11–13; $\beta_4(22)$ interval | new as far as we can tell (beyond $D=8$) | RZ stops at $D=8$ |
+| $\beta_4(D)$ exact for $9\le D\le22$, including $16/39$ at 22 and escapes at 11–13 | 14 exact parameter entries beyond the printed table, priority unverified | Raff–Zeilberger’s printed table stops at $D=8$ |
 | $\beta_5(6)=11/17$ | new only as computation | RZ stops at $D=5$ |
 | $\beta_3(13..17)$, $\beta_4(7..8)$, $\beta_6(1..4)$ | **known** | RZ 2009 (E01) |
 | $\mathrm{SA}_1=4N/7$ for $N\ge11$ | new as far as we can tell | Dash 2001 (thesis, as cited in `lab/astra_sa_blocks/`; not re-read) gives only an $N/2$ barrier for another hierarchy |
@@ -17,7 +17,7 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 | Theorem 5.3 (sandwich) | unclear, likely folklore | elementary |
 | Theorem 5.4 (certificate inequality) | new as a bookkeeping device | — |
 | Theorem 5.5 (no power law) | unclear, likely folklore | two-line consequence of standard bounds |
-| Prop. 5.8 / Cor. 5.9 ($r_3/r_m\to0$, $m\ge65$) | unclear, probably folklore | not on erdosproblems.com; not in Raghavan, Kelley–Meka, Bloom–Sisask introductions |
+| Prop. 5.8 and Cor. 5.9, including the fixed-index upper-density consequence from published bounds | derived, worldwide priority unverified | the Kelley–Meka and O’Bryant estimates suffice at $j\le4096$ [Analytic inputs, proof and Lean statement](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/fixed_index_density/README.md) |
 | Prop. 5.15 (ripple identity) | new as a refutation | the claim refuted comes from an AI transcript, not the literature |
 | Prop. 5.16 (opposite regime) | unclear, likely folklore | elementary |
 | Thm 5.17(a) $s_3=\Theta(\sqrt N)$ | **known** (Csajbók–Nagy 2025); Lean formalization new | E05 |

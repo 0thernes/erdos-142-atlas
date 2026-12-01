@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 12 | 2 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 32 | 19 | 13 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 542 | 162 | — | 379 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 548 | 168 | — | 379 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -23,10 +23,29 @@ The research register counts historical observations about mathematics, software
 | Finding status | Rows | Interpretation |
 |---|---:|---|
 | open | 379 | The recorded question or action is outstanding in its source row. |
-| fixed | 94 | The row records a repair or a resolved defect. |
-| accepted | 56 | The observation or result is retained under its stated evidence label. |
+| fixed | 98 | The row records a repair or a resolved defect. |
+| accepted | 58 | The observation or result is retained under its stated evidence label. |
 | refuted | 12 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
+
+### Rechecked historical actions
+
+These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
+
+| Finding | Source status | Review | Evidence and remaining work |
+|---|---|---|---|
+| GR30 | open | fixed | candidate_nonzero proves eventual nonvanishing for a positive target. maxCard_candidate_nonzero applies it to the interval extremal function. The original S03 and S13 rows preserve the earlier concern. [lab/sparse_formal/FormulaAudit.lean](<../lab/sparse_formal/FormulaAudit.lean>) · [seats/astra-formula-audit.md](<../seats/astra-formula-audit.md>) |
+| GR184 | open | fixed | The E1 theorem and OP01 now distinguish both parities at N=2k-1. The checker reproduced 2,544 interval and length pairs and all 99 applicable stored ILP values. [lab/EXPERIMENTS_2026-11-30.md](<../lab/EXPERIMENTS_2026-11-30.md>) · [lab/astra_boundary/check.py](<../lab/astra_boundary/check.py>) · [seats/astra-short-intervals.md](<../seats/astra-short-intervals.md>) · [seats/grok-results-ledger.tsv](<../seats/grok-results-ledger.tsv>) |
+| GR185 | open | fixed | C18 prints the constant 2 for every positive N. The cardinality-square upper bound in opposite_erdos_142_theta_sqrt_all_N implies that constant. [neon4-dossier/CLAIMS.md](<../neon4-dossier/CLAIMS.md>) · [neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean](<../neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean>) |
+| GR188 | open | fixed | The atlas now cites the authors' September 5, 2023 preprint. Theorem 1 proves exponent 1/9 and the same introduction reports 5/41 with a pointer to the remarks after Lemma 6. [ATLAS.md](<../ATLAS.md>) · [papers/suite/p1/src/08_errata.md](<../papers/suite/p1/src/08_errata.md>) |
+| GR192 | open | fixed | The project designates white-paper as its canonical pack. The separately versioned contributor papers retain their own source and errata. [white-paper/README.md](<../white-paper/README.md>) · [white-paper/INDEX.md](<../white-paper/INDEX.md>) · [repo-checklist/README.md](<../repo-checklist/README.md>) |
+| GR195 | open | fixed | The declarations list A02, A21 and B02 as done. The driver reads repo.yaml. Exact lockfiles and named operating-system images satisfy the previously outstanding part of B02. [repo.yaml](<../repo.yaml>) · [scripts/audit_build_standard.py](<../scripts/audit_build_standard.py>) · [docs/BUILD_STANDARD_COMPLIANCE.md](<../docs/BUILD_STANDARD_COMPLIANCE.md>) · [.github/workflows/ci.yml](<../.github/workflows/ci.yml>) |
+| GR199 | open | fixed | The named central licence files and C13 give CC BY-SA 4.0. A dated erratum corrects both OEIS attributions in the Neon paper. The historical updater now rounds its upper bound outward and the live atlas uses the stronger 26-site fraction. [AGENTS.md](<../AGENTS.md>) · [NOTICE](<../NOTICE>) · [FINDINGS.tsv](<../FINDINGS.tsv>) · [scripts/update_wp_builder.py](<../scripts/update_wp_builder.py>) · [ATLAS.md](<../ATLAS.md>) · [neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md](<../neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md>) |
+| GR203 | open | fixed | The scientific review, atlas and P1 cite the pure linear round-two limiting upper bound 0.47450945. P1 distinguishes the historical 25-site bound and the unknown exact density. [grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json](<../grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json>) · [docs/research/SCIENTIFIC_REVIEW.md](<../docs/research/SCIENTIFIC_REVIEW.md>) · [papers/suite/p1/src/05_thm.md](<../papers/suite/p1/src/05_thm.md>) · [ATLAS.md](<../ATLAS.md>) |
+| GR209 | open | fixed | The prose guide links the canonical symbol table and permits nearest-rounded approximations alongside exact values. Directed rounding is specified for rigorous endpoints. [docs/NOTATION.md](<../docs/NOTATION.md>) · [papers/suite/common/notation.md](<../papers/suite/common/notation.md>) · [papers/suite/tools/check_numbers.py](<../papers/suite/tools/check_numbers.py>) |
+| GR210 | open | fixed | The larger-table replay established 23/55. The period-78 construction and all-length upper bound subsequently proved the exact value 16/39. The scientific review, frontier and dated C38 update link the stronger results while retaining the original certificate. [lab/cutoff22-23-55/README.md](<../lab/cutoff22-23-55/README.md>) · [docs/research/SCIENTIFIC_REVIEW.md](<../docs/research/SCIENTIFIC_REVIEW.md>) · [papers/suite/FRONTIER-ADDENDUM.md](<../papers/suite/FRONTIER-ADDENDUM.md>) · [neon4-dossier/CLAIMS.md](<../neon4-dossier/CLAIMS.md>) · [lab/cutoff22-future/README.md](<../lab/cutoff22-future/README.md>) |
+| GR211 | open | fixed | The ten-format edition prints a full reachable Git commit and verifies its registers, abstract, chapter prose, citation targets and distribution files against archived inputs. Strict mode also checks current inputs. Legacy editions retain checkout verification. [scripts/paper_snapshot.py](<../scripts/paper_snapshot.py>) · [scripts/build_white_paper.py](<../scripts/build_white_paper.py>) · [scripts/verify_academic_pack.py](<../scripts/verify_academic_pack.py>) · [scripts/test_academic_pack.py](<../scripts/test_academic_pack.py>) · [docs/research/EDITION_CHECKS.md](<../docs/research/EDITION_CHECKS.md>) |
+| GR213 | open | fixed | The architecture overview links the separate system-design diagrams. P4 includes the claim-to-evidence figure. [docs/architecture.md](<../docs/architecture.md>) · [docs/SYSTEM_DESIGN.md](<../docs/SYSTEM_DESIGN.md>) · [papers/suite/p4/src/03_graphs.md](<../papers/suite/p4/src/03_graphs.md>) |
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 12.
 

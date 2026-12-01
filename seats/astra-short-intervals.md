@@ -1,6 +1,6 @@
 # Exact values and counts at the one-deletion boundary
 
-**ABDY1 Â· error Â· derived Â· fixed.** The previous GA12/GA18 interpretation said that deleting the midpoint sufficed for every $k\ge\lceil(N+1)/2\rceil$ with $k\le N$. At $N=7,k=4$, the interval progressions of step one have unique common site 4. The additional progression $1,3,5,7$ misses it. Two deletions are necessary and sufficient. The original experiment already reports 5. Its table also gives $r_6(11)=9$. [Original data](../lab/out/experiments.json) Â· [Earlier statement](https://github.com/0thernes/erdos-142-atlas/blob/24d254e/lab/EXPERIMENTS_2026-11-30.md)
+**ABDY1 · error · derived · fixed.** The previous GA12/GA18 interpretation said that deleting the midpoint sufficed for every $k\ge\lceil(N+1)/2\rceil$ with $k\le N$. At $N=7,k=4$, the interval progressions of step one have unique common site 4. The additional progression $1,3,5,7$ misses it. Two deletions are necessary and sufficient. The original experiment already reports 5. Its table also gives $r_6(11)=9$. [Original data](../lab/out/experiments.json) · [Earlier statement](https://github.com/0thernes/erdos-142-atlas/blob/24d254e/lab/EXPERIMENTS_2026-11-30.md)
 
 For integers $k\ge3$ and $1\le N\le2k$, the number of attaining subsets counts reflections separately.
 
@@ -22,7 +22,7 @@ At $N=2k-1$, the intersection becomes the singleton $k$. The only other progress
 
 At $N=2k$, two disjoint runs of length $k$ force at least two deletions. For a pair $x\le k<y$, the pair meets every run if and only if $y-x\le k$. The two step-two progressions are the parity classes, so the difference $y-x$ must be odd. No larger step fits. For each odd $s\le k$ exactly $s$ pairs straddle the middle with difference $s$. Their sum is $\lceil k/2\rceil^2$. The pair $k,k+1$ gives an explicit witness.
 
-**ABDY2 Â· issue Â· computer-assisted Â· accepted.** The independent checker generates every progression, searches deletions of size zero, one, and two, and counts minimum transversals for every $3\le k\le50$ and $1\le N\le2k$. It also checks the supported rows of the original ILP output. Run `python -B lab/astra_boundary/check.py`. [Checker](../lab/astra_boundary/check.py)
+**ABDY2 · issue · computer-assisted · accepted.** The independent checker generates every progression, searches deletions of size zero, one, and two, and counts minimum transversals for every $3\le k\le50$ and $1\le N\le2k$. It also checks the supported rows of the original ILP output. Run `python -B lab/astra_boundary/check.py`. [Checker](../lab/astra_boundary/check.py)
 
 
 The run checked 2,544 interval/length pairs and 99 previously stored experimental values. LF SHA-256 digests are `e5b076e0f370c39cb166606626e25cf0f0aaae797d7f84a03c5b38ca2cba5ddc` for the checker and `a8543c1784668efef0a0a5bd34c52dab1c6a4677afe5c525704f72861eb8cfb0` for the original input table.

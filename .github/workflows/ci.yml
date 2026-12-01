@@ -41,7 +41,7 @@ jobs:
           python -B -m unittest discover -s scripts -p test_academic_pack.py
           python -B -m unittest discover -s lab/tests -p test_paper_appendices.py
       - name: Compare committed publication files to the checkout
-        run: python -B scripts/verify_academic_pack.py . --require-zip
+        run: python -B scripts/verify_academic_pack.py . --require-zip --strict-current
       - name: Verify all five papers against their recorded build revision
         run: |
           python -B papers/suite/tools/verify_appendices.py --pdf
@@ -98,6 +98,11 @@ jobs:
           python -B constraint_cores.py verify
       - name: Verify the independent cutoff-28 enumeration
         run: python -B lab/atlas_review_20261130/verify_cutoff28_bits.py
+      - name: Replay the exact four-term cutoff-22 upper and lower certificates
+        run: |
+          python -B lab/cutoff22-future/replay.py --regenerate
+          g++ -O3 -std=c++20 lab/cutoff22-lower/period_search.cpp -o "$RUNNER_TEMP/period-search"
+          python -B lab/cutoff22-lower/verify.py --solver "$RUNNER_TEMP/period-search"
       - name: Compare native four-term gap decisions with interval coordinates
         run: |
           g++ -std=c++20 -O2 -Wall -Wextra -Werror lab/cutoff22-23-55/gap_history_check.cpp -o "$RUNNER_TEMP/gap-history"
@@ -218,6 +223,12 @@ jobs:
           lake env leanchecker CutoffWindow
           lake env leanchecker SaturationEndpoints
           lake env leanchecker CertificateGap
+          lake build cutoff22_replay replay_blocks
+          python -B ../lab/cutoff22-future/replay.py --lean-checker .lake/build/bin/replay_blocks
+          lake env leanchecker Cutoff22Induction
+          lake env leanchecker BlockInduction
+          lake env leanchecker Period78
+          python -B ../lab/cutoff22-23-55/check_lean_replay.py .lake/build/bin/cutoff22_replay
           lake env leanchecker GapHistory
           lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyAxioms.lean > "$RUNNER_TEMP/formula-axioms.txt"

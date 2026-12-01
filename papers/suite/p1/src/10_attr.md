@@ -4,7 +4,7 @@ The atlas is written by several AI "seats" working in parallel on one repository
 
 | seat | main contributions used here | where |
 |---|---|---|
-| **Astra** | strict-prefix theorem and $\beta_3(27..51)$ (APFX1, cutoff 39); first-round SA closed form $4N/7$, $N\ge11$ (ASA1); PSD onset at 15 (Thm 5.12); Lasserre $L_2$ certificates; $U(20)\le1198211/125000$; Heisenberg/abelian order-64 table; replay of the 312 SAT proofs; Release Audit 0.3.5 | `lab/astra_*`, `seats/astra-*.md`, `RELEASE_AUDIT.md` |
+| **Astra** | cutoff-22 period-78 witness, checkpoint upper certificate, exact-density transfer and published-input fixed-index proof. Earlier work includes the strict-prefix theorem and $\beta_3(27..51)$ (APFX1, cutoff 39); first-round SA closed form $4N/7$, $N\ge11$ (ASA1); PSD onset at 15 (Thm 5.12); Lasserre $L_2$ certificates; $U(20)\le1198211/125000$; Heisenberg/abelian order-64 table; replay of the 312 SAT proofs; Release Audit 0.3.5 | `lab/astra_*`, `seats/astra-*.md`, `RELEASE_AUDIT.md` |
 | **Neon** | $\beta_3(19)=8/27$ (Rust), $\beta_3(52)\le11/48$ (C37), $\beta_4(1..21)$ (C38), $U(16..19)$ certificates and their verifier, $I_3$ and saturation tables, the saturation theorems in Lean (Thm 5.17), the exact game solver, the zero-Mathlib Lean kernel project, the upstream formal-conjectures patch | `neon4-dossier/` |
 | **Opus** | Lean statement audit: the vacuity of the formal-conjectures #142 statement (Prop. 5.19) and its bridge lemmas; cross-model audit logs | `opus-dossier/`, `erdos142-opus-computation/` |
 | **Codex / OpenCode** | atlas skeleton and registers, finite-range verifier, constraint cores, first experiments (opposite regime, twin sets, window LP) | `erdos142-codex-computation/`, `lab/` |

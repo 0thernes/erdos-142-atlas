@@ -28,7 +28,7 @@ rep('A separate constant-moment construction gives `W(N) >= (N+1)/2` for `N >= 7
     'A separate constant-moment construction gives `W(N) >= N/2 + N/(2q)` for `N >= 7` (`q` the least odd integer above `(N-1)/2`), hence `liminf (W(N)-N/2) >= 1`; the 15-site interval is `25/3 <= W(15) <= 433/51`.')
 
 rep('The exact finite optimum over nonuniform moments remains open in general.',
-    'The exact finite optimum over nonuniform moments remains open in general. Pure linear round-2 Sherali-Adams breaks `1/2` at `N = 17` and has limiting density at most `0.480612`; the five-tier hierarchy is `LP1=2/3 > SA_R1=4/7 > SoS2=1/2 > SA_R2<=0.480612 > SoS4<=0.434860 >> r_3=o(N)`.')
+    'The exact finite optimum over nonuniform moments remains open in general. The v0.3.0 pure linear round-two certificate gives limiting density at most `22829073/47500000 < 0.480613`. The hierarchy compares relaxations with separate feasible sets; upper certificates alone do not strictly order their unknown limits.')
 
 rep('The asymptotic formula remains open.\n"""',
     'The asymptotic formula remains open. Appendix J maps 27 Tsotchke repos to the gaps: the annealer baseline matches exact `r_3(N)` at 19 of 21 lengths, and the closest Lee-Yang zero fits `N^-0.627` over the exact rows.\n"""')

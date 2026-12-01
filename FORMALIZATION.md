@@ -169,3 +169,11 @@ The `3 ≤ k` hypothesis is (as of this artifact) present only here; the upstrea
 ## The four-term density at cutoff 22
 
 **Proof-checked implication.** For any rational density satisfying the atlas limit specification, `Erdos142Patched.CertificateGap.four22_density_bracket` derives $11/27\le\beta_4(22)\le23/55$ from the finite upper inequality $55\,\#1(w)\le23|w|+318$ for every admissible word $w$. The proof checks all prefixes of the period-27 lower witness. The theorem `four22_bracket_arithmetic` checks the exact width $16/1485$ and the improvement $1/2365$ over the previous upper bound. The separate computer programs supply the upper-inequality hypothesis. [Lean declarations](lean/CertificateGap.lean) · [Full certificate replay](lab/cutoff22-23-55/README.md)
+
+## December 1 formal and computational results
+
+**proof-checked.** The period-78 construction attains a prefix lower bound at each length. An all-word upper inequality at the same slope gives the actual limiting density $16/39$. A separate block induction covers finite words ending inside either the initial or a repeating block. The published compact binary certificate establishes its numerical premises by native replay. [Lower construction and limit transfer](lab/cutoff22-lower/Period78.lean) · [Block induction](lab/cutoff22-future/BlockInduction.lean) · [Complete replay](lab/cutoff22-future/README.md)
+
+**computer-assisted.** For the older $23/55$ certificate the native Lean reader checked every transition in the original binary dump. The kernel proves the deduction from the transition conditions. [Run and axiom reports](lab/cutoff22-23-55/README.md)
+
+**derived.** A fixed adjacent ratio has limit inferior zero and obeys a shrinking bound on a set of positive upper density. Lean proves the fixed-index statement from the two explicit analytic estimates on $r_3$ and $r_{4097}$. [Published hypotheses and formal theorem](lab/fixed_index_density/README.md)

@@ -1,0 +1,82 @@
+{
+  "upstream": "cd3b2347e3739327548708073d7e4ac710cc6a6c",
+  "hashes": {
+    "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
+    "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
+  },
+  "angle_grid_n8": 240,
+  "gamma": 0.19634954084936207,
+  "beta": 0.39269908169872414,
+  "rows": [
+    {
+      "N": 8,
+      "exact_r3": 4,
+      "n_optima": 25,
+      "uniform_opt_probability": 0.09765625,
+      "circuit_opt_probability": 0.20348332043148556,
+      "uniform_mean_score": 1.0,
+      "circuit_mean_score": 2.556503737987038,
+      "fidelity": 1.0000000000000027,
+      "max_probability_error": 4.85722573273506e-17,
+      "gates": {
+        "hadamard": 8,
+        "phase": 92,
+        "cnot": 120,
+        "rx": 8
+      },
+      "random_order_greedy": {
+        "opt_probability": 1.0,
+        "exact_probability": "1",
+        "mean_size": 4.0,
+        "exact_mean_size": "4"
+      },
+      "omit_first_triple_probability_error": 0.004697843774878485
+    },
+    {
+      "N": 9,
+      "exact_r3": 5,
+      "n_optima": 4,
+      "uniform_opt_probability": 0.0078125,
+      "circuit_opt_probability": 0.019530729365665883,
+      "uniform_mean_score": 0.5,
+      "circuit_mean_score": 2.652340008055942,
+      "fidelity": 1.000000000000007,
+      "max_probability_error": 3.122502256758253e-17,
+      "gates": {
+        "hadamard": 9,
+        "phase": 121,
+        "cnot": 160,
+        "rx": 9
+      },
+      "random_order_greedy": {
+        "opt_probability": 0.26402116402116405,
+        "exact_probability": "499/1890",
+        "mean_size": 4.264021164021164,
+        "exact_mean_size": "8059/1890"
+      }
+    },
+    {
+      "N": 10,
+      "exact_r3": 5,
+      "n_optima": 24,
+      "uniform_opt_probability": 0.0234375,
+      "circuit_opt_probability": 0.06140432799369971,
+      "uniform_mean_score": 0.0,
+      "circuit_mean_score": 2.7978799967138426,
+      "fidelity": 1.000000000000003,
+      "max_probability_error": 2.7321894746634712e-17,
+      "gates": {
+        "hadamard": 10,
+        "phase": 150,
+        "cnot": 200,
+        "rx": 10
+      },
+      "random_order_greedy": {
+        "opt_probability": 0.6974691358024692,
+        "exact_probability": "11299/16200",
+        "mean_size": 4.697469135802469,
+        "exact_mean_size": "76099/16200"
+      }
+    }
+  ]
+}

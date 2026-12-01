@@ -109,7 +109,7 @@ The workflows run in parallel. Inside the Lean workflows, files compile in paral
 flowchart LR
   push["push / pull request"] --> ci["ci (informational)<br/>edition check, lab, cross-platform x3,<br/>Neon Lean kernel audit, release attestation"]
   push --> core["grok-lean-core (required)<br/>elan cache; GrokFinite in parallel shards;<br/>tamper test; coverage table"]
-  push --> mlib["grok-lean-mathlib (optional, path-filtered)<br/>elan + .lake caches; 13 files in 3 dependency waves;<br/>expect.sh: Grok files sorry-free, tamper must fail"]
+  push --> mlib["grok-lean-mathlib (optional, path-filtered)<br/>16 files in 4 dependency waves<br/>one receipt per file and the expected tamper diagnostic"]
   push --> pc["grok-papers-check (required)<br/>lint_text, check_numbers, no-sorry gate, coverage"]
   push --> ng["grok-novelty-gate (required)<br/>registers, novelty gate, beta ladder replay"]
 ```

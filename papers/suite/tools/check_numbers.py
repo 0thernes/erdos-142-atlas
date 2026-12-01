@@ -134,9 +134,9 @@ def repo_facts():
         "coverage rows": (len(cov), re.compile(r"Rows: (\d+)")),
     }
 
-# claims superseded in v0.5.0: printing them as current is a stale number
-SUPERSEDED = [(re.compile(r"\\beta_4\(22\)\\le\s*(?:7/16|13/31|18/43)\b|\[11/27,\s*(?:\\,)?\s*(?:7/16|13/31|18/43)\]"),
-               "beta_4(22) upper bound is 23/55"),
+# An earlier cutoff-22 upper certificate can only be cited as historical.
+SUPERSEDED = [(re.compile(r"\\beta_4\(22\)\\le\s*(?:7/16|13/31|18/43|23/55)\b|\[11/27,\s*(?:\\,)?\s*(?:7/16|13/31|18/43|23/55)\]"),
+               "beta_4(22) is exactly 16/39"),
               (re.compile(r"`cake_lpr` has \*\*not\*\* been run|cake_lpr not run"), "cake_lpr was run in v0.5.0 (312/312)")]
 
 def stale(files):

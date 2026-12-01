@@ -1,0 +1,18 @@
+{
+  "label": "computer-assisted",
+  "toolchain": "Lean 4.35.0, x86_64-w64-windows-gnu, eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "source": "lab/cutoff22-23-55/Cutoff22Replay.lean",
+  "source_sha256_lf": "43b8ac89522f068f6e6497f971df7f3992155e074be391b6e15e2f7a1c3d100d",
+  "executable_sha256": "f92d045e7773fbe4bdcb737d33b57fb40d1fd6f582fd751ba2ed6bcfe3c539a0",
+  "dump_bytes": 1894481204,
+  "dump_sha256": "8c2c7efd7a9aa5d6b2b132352a515c7c6a0ea7cf086cfe6c170014302251e916",
+  "arguments_after_dump": [23, 55, 318],
+  "histories": 94724059,
+  "edges": 95095130,
+  "maximum_label": 318,
+  "stdout_lf": "VERIFIED k=4 D=22 p=23 q=55 histories=94724059 edges=95095130 max_label=318\n",
+  "stdout_sha256_lf": "acc30ffa9473aa8371850d3d9f13db3f0ab92b8b489516d7f94391c3b72ba506",
+  "exit_code": 0,
+  "elapsed_seconds": 180.812365,
+  "peak_working_set_bytes": 2984325120
+}

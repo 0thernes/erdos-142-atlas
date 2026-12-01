@@ -4,6 +4,10 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Determined the exact four-term cutoff-22 density, $16/39$. A period-78 witness meets an independent all-length upper certificate with sharp intercept 236. The compressed proof, verifier, formal deductions and failing controls are included. [Upper certificate](lab/cutoff22-future/README.md) · [Lower construction](lab/cutoff22-lower/README.md)
+- Replayed the preceding 1.89 GB transition certificate in native Lean. The kernel proves the all-word implication. [Evidence](lab/cutoff22-23-55/README.md)
+- Derived a fixed-index shrinking adjacent-ratio bound on a set of upper density at least $1/4094$ from two published estimates. Added kernel proofs of the deduction and a counterexample to the full-limit inference. [Proof and references](lab/fixed_index_density/README.md)
+
 - Fixed a false acceptance in the positive-prefix certificate reader and replayed the cutoff-22 upper bound on the archived dump. Lean now checks the four-term extension rule and proves the sharp contiguous suffix length for every positive cutoff. [Proof, counterexample and evidence](papers/suite/FRONTIER-ADDENDUM.md#what-the-cutoff-verifier-checks)
 - Corrected the research program's implication from slow variation, the Neon paper's semidefinite-lift and integer-logarithm claims, and its finite game table. [Programs](PROGRAMS.md) · [Publication errata](docs/research/LANGUAGE_CHECKS.md)
 - Split unknown and open findings in the generated summary, recorded the literature comparison for AS15, and repaired the original SSD runner rule. [Findings](grok-dossier/OPEN_ISSUES_REGISTER.md) · [Priority search](docs/NOVELTY_GATE.md#as15-and-the-two-meanings-of-a-prescribed-pair) · [Checklist comparison](repo-checklist/A25_REPLAY.json)

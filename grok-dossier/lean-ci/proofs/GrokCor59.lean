@@ -68,16 +68,15 @@ theorem cor5_9_of_prop5_8 (h : Stmt_Prop5_8) : Stmt_Cor5_9 := by
     rw [le_div_iff₀ hpos]; simpa using hN1
   linarith
 
-/-- Quantitative P1 Corollary 5.9. At every positive interval length, some
-minimizing adjacent ratio among the 62 with indices 3 through 64 is at most
-the real 62nd root of the endpoint ratio. The minimizing index may depend on N. -/
-theorem cor5_9_pointwise {N : ℕ} (hN : 1 ≤ N) :
-    ∃ j : ℕ, 3 ≤ j ∧ j ≤ 64 ∧
-      (∀ k : ℕ, 3 ≤ k → k ≤ 64 →
+/-- The least of t positive adjacent ratios is bounded by the real t-th root
+of their telescoping product. -/
+theorem adjacent_minimum {N t : ℕ} (hN : 1 ≤ N) (ht : 0 < t) :
+    ∃ j : ℕ, 3 ≤ j ∧ j < 3+t ∧
+      (∀ k : ℕ, 3 ≤ k → k < 3+t →
         (maxCard j N : ℝ) / maxCard (j+1) N ≤
           (maxCard k N : ℝ) / maxCard (k+1) N) ∧
       (maxCard j N : ℝ) / maxCard (j+1) N ≤
-        ((maxCard 3 N : ℝ) / maxCard 65 N) ^ (1 / 62 : ℝ) := by
+        ((maxCard 3 N : ℝ) / maxCard (3+t) N) ^ (1 / t : ℝ) := by
   classical
   let r (j : ℕ) : ℝ := maxCard j N
   let adj (j : ℕ) : ℝ := r j / r (j+1)
@@ -93,23 +92,36 @@ theorem cor5_9_pointwise {N : ℕ} (hN : 1 ≤ N) :
       change (∏ i ∈ Finset.range t, adj (3+i)) *
         ((r (3+t) / r (3+t+1)) * r (3+t+1)) = r 3
       rwa [div_mul_cancel₀ _ (pos _ (by omega)).ne']
-  obtain ⟨i, hi, least⟩ := (Finset.range 62).exists_min_image
-    (fun i => adj (3+i)) (by simp)
+  obtain ⟨i, hi, least⟩ := (Finset.range t).exists_min_image
+    (fun i => adj (3+i)) (Finset.nonempty_range_iff.mpr (by omega))
   have hi' := Finset.mem_range.mp hi
   refine ⟨3+i, by omega, by omega, ?_, ?_⟩
   · intro k hk hk'
     have index : 3 + (k-3) = k := by omega
     simpa only [index] using least (k-3) (Finset.mem_range.mpr (by omega))
-  · change adj (3+i) ≤ (r 3 / r 65) ^ (1 / 62 : ℝ)
+  · change adj (3+i) ≤ (r 3 / r (3+t)) ^ (1 / t : ℝ)
     have leftNonneg : 0 ≤ adj (3+i) := div_nonneg (pos _ (by omega)).le (pos _ (by omega)).le
-    have rightNonneg := div_nonneg (pos 3 (by decide)).le (pos 65 (by decide)).le
-    rw [one_div, Real.le_rpow_inv_iff_of_pos leftNonneg rightNonneg (by norm_num)]
+    have rightNonneg := div_nonneg (pos 3 (by decide)).le (pos (3+t) (by omega)).le
+    rw [one_div, Real.le_rpow_inv_iff_of_pos leftNonneg rightNonneg (by exact_mod_cast ht)]
     calc
-      adj (3+i) ^ (62 : ℝ) = adj (3+i) ^ (62 : ℕ) := Real.rpow_natCast _ 62
-      _ = ∏ _ ∈ Finset.range 62, adj (3+i) := by simp
-      _ ≤ ∏ k ∈ Finset.range 62, adj (3+k) :=
+      adj (3+i) ^ (t : ℝ) = adj (3+i) ^ t := Real.rpow_natCast _ t
+      _ = ∏ _ ∈ Finset.range t, adj (3+i) := by simp
+      _ ≤ ∏ k ∈ Finset.range t, adj (3+k) :=
         Finset.prod_le_prod (fun _ _ => leftNonneg) least
-      _ = r 3 / r 65 := (eq_div_iff (pos 65 (by decide)).ne').mpr (telescope 62)
+      _ = r 3 / r (3+t) := (eq_div_iff (pos (3+t) (by omega)).ne').mpr (telescope t)
+
+/-- Quantitative P1 Corollary 5.9. At every positive interval length, some
+minimizing adjacent ratio among the 62 with indices 3 through 64 is at most
+the real 62nd root of the endpoint ratio. The minimizing index may depend on N. -/
+theorem cor5_9_pointwise {N : ℕ} (hN : 1 ≤ N) :
+    ∃ j : ℕ, 3 ≤ j ∧ j ≤ 64 ∧
+      (∀ k : ℕ, 3 ≤ k → k ≤ 64 →
+        (maxCard j N : ℝ) / maxCard (j+1) N ≤
+          (maxCard k N : ℝ) / maxCard (k+1) N) ∧
+      (maxCard j N : ℝ) / maxCard (j+1) N ≤
+        ((maxCard 3 N : ℝ) / maxCard 65 N) ^ (1 / 62 : ℝ) := by
+  obtain ⟨j, hj, hj', hmin, hbound⟩ := adjacent_minimum (t := 62) hN (by decide)
+  exact ⟨j, hj, by omega, fun k hk hk' => hmin k hk (by omega), hbound⟩
 
 #print axioms cor5_9_pointwise
 

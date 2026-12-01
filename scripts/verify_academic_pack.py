@@ -2,12 +2,13 @@
 """Verify the atlas white-paper edition for problem 142 against its source checkout.
 
 Run python scripts/verify_academic_pack.py PATH_TO_CHECKOUT [--pack PATH_TO_EDITION]
-[--require-zip]. Requires Python 3.9+, PyYAML, pypdf, and lxml.
-Every comparison is evaluated without relying on the paper generator.
+[--require-zip]. Install the repository's hash-locked publication requirements.
+The HTML and text checks repeat the conversion from the validated Markdown.
 An optional --receipt FILE writes JSON outside the inspected pack.
 """
 import argparse
 import csv
+from contextlib import ExitStack
 import hashlib
 import json
 from pathlib import Path
@@ -21,13 +22,15 @@ from zipfile import ZipFile
 import yaml
 from lxml import etree
 from pypdf import PdfReader
+from paper_snapshot import paper_snapshot
 
 
 STEM = "ERDOS_142_ATLAS"
 FORMATS = {"md", "txt", "html", "pdf", "csv", "json", "xml", "xsd", "yaml", "xlsx"}
 CHAPTERS = {
     "SCIENTIFIC_REVIEW.md": ("A density theorem for every interval", "A failure of log-concavity beyond the published triangle"),
-    "ECOSYSTEM.md": ("exhaustively enumerating ordinary subsets", "An independent executable test that caught a false prediction"),
+    "ECOSYSTEM.md": ("exhaustively enumerating ordinary subsets", "An independent executable test that caught a false prediction",
+                     "2.34375%", "6.14043%", "69.74691%"),
     "RESEARCH_PROVENANCE.md": ("Authorship metadata alone cannot establish independence", "The selection favored smaller cases"),
 }
 
@@ -136,6 +139,11 @@ def check_edition(repo, pack, meta, raw, finding_count, bound_count):
     compare([s.rstrip() for s in front_matter.splitlines() if s.startswith("**Version:**")],
             [f"**Version:** {version} · **Date:** {date}"], "Markdown edition")
     index_lines = (pack / "INDEX.md").read_text(encoding="utf-8").splitlines()
+    pin = meta.get("source_commit")
+    compare([s.rstrip() for s in front_matter.splitlines() if s.startswith("**Research input revision:")],
+            [f"**Research input revision:** `{pin}`"] if pin else [], "Markdown research revision")
+    compare([s for s in index_lines if s.startswith("Research input revision ")],
+            [f"Research input revision `{pin}`."] if pin else [], "Index research revision")
     compare([s for s in index_lines if s.startswith("Version ")],
             [f"Version {version} · {date} · {finding_count} findings and {bound_count} bounds."],
             "Index edition and register counts")
@@ -156,16 +164,17 @@ def check_distribution_files(repo, pack):
         compare((pack / name).read_bytes(), source.read_bytes(), f"Distributed copy of {name}")
 
 
-def check_equations(raw, doc):
+def check_rendered_html(raw, doc):
     from build_white_paper import md_to_html
 
-    # Compare complete expression trees, including the tokens and their placement
-    # in fractions, roots, subscripts and superscripts. A plaintext fallback fails.
+    # Compare prose, table cells, citations and the position of each MathML token.
     reference = etree.HTML(md_to_html(raw))
-    def formulas(root):
-        return [etree.tostring(node, with_tail=False) for node in root.xpath("//math")]
-    compare(formulas(doc), formulas(reference), "Typeset equations against source")
-    return len(doc.xpath("//math"))
+    for root in (doc, reference):
+        require(len(root.xpath("//body/main")) == 1, "Expected one published article")
+    compare(etree.tostring(doc.find("body"), with_tail=False),
+            etree.tostring(reference.find("body"), with_tail=False), "Rendered article against source")
+    return {"mathml_equations": len(doc.xpath("//main//math")),
+            "tables": len(doc.xpath("//main//table")), "table_rows": len(doc.xpath("//main//tr"))}
 
 
 def check_html_navigation(doc, titles):
@@ -185,18 +194,22 @@ def check_html_navigation(doc, titles):
     return targets
 
 
-def check_pdf_navigation(pdf, entries):
+def check_pdf_navigation(pdf, entries, external_urls):
     outline = pdf.outline
     compare([mark.title for mark in outline], [title for _, title in entries], "PDF bookmark titles")
     named = {str(name).lstrip("/"): dest for name, dest in pdf.named_destinations.items()}
-    linked = set()
+    linked, urls = set(), set()
     for page in pdf.pages:
         for ref in page.get("/Annots", []):
             annot = ref.get_object()
             target = annot.get("/Dest")
             action = annot.get("/A")
-            if action and action.get_object().get("/S") == "/GoTo":
-                target = action.get_object().get("/D")
+            if action:
+                action = action.get_object()
+                if action.get("/S") == "/GoTo":
+                    target = action.get("/D")
+                elif action.get("/S") == "/URI":
+                    urls.add(str(action.get("/URI")))
             if isinstance(target, str):
                 linked.add(target.lstrip("/"))
     for (name, title), mark in zip(entries, outline):
@@ -204,6 +217,7 @@ def check_pdf_navigation(pdf, entries):
         dest = named[name]
         require(pdf.get_destination_page_number(mark) == pdf.get_destination_page_number(dest)
                 and mark.dest_array[1:] == dest.dest_array[1:], f"PDF bookmark destination differs for {title}")
+    require(urls == external_urls, f"PDF citation destinations differ from the HTML: {sorted(urls ^ external_urls)[:4]}")
 
 
 CODE = re.compile(r"^```[^\n]*\n[\s\S]*?^```[ \t]*$|`[^`\n]+`", re.M)
@@ -215,7 +229,7 @@ def chapter_prose(text):
     return re.sub(pattern, lambda m: m[1] or m[2] or m[0], text, flags=re.M)
 
 
-def chapter_links(text, repo, source):
+def chapter_links(text, repo, source, snapshot=None):
     """Resolve Markdown link destinations relative to the chapter that supplied them."""
     # Preserve a nonempty label when a citation is named entirely with inline code.
     prose = CODE.sub("CODE", text)
@@ -225,8 +239,12 @@ def chapter_links(text, repo, source):
         parsed = urlsplit(dest)
         if not parsed.scheme and not dest.startswith(("#", "/")):
             path = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(parsed.path)))
-            kind = "tree" if (repo / path).is_dir() else "blob"
-            dest = f"https://github.com/0thernes/erdos-142-atlas/{kind}/main/" + quote(path, safe="/:@~")
+            if snapshot is None:
+                kind, ref = ("tree" if (repo / path).is_dir() else "blob"), "main"
+            else:
+                kind, ref = snapshot.paths.get(path), snapshot.commit
+                require(kind in ("tree", "blob"), f"Missing source citation at {ref}: {path}")
+            dest = f"https://github.com/0thernes/erdos-142-atlas/{kind}/{ref}/" + quote(path, safe="/:@~")
             if parsed.query:
                 dest += "?" + parsed.query
             if parsed.fragment:
@@ -235,7 +253,16 @@ def chapter_links(text, repo, source):
     return destinations
 
 
-def check_all_chapters(repo, raw):
+def check_all_chapters(repo, raw, snapshot=None):
+    if snapshot is not None:
+        abstract_path = "docs/research/ATLAS_ABSTRACT.md"
+        original = (repo / abstract_path).read_text(encoding="utf-8").strip()
+        before, marker, rest = raw.partition("\n## Abstract\n")
+        abstract, end, _ = rest.partition("\n## Contents\n")
+        require(bool(before and marker and end), "Expected abstract before the contents")
+        compare(chapter_prose(abstract.strip()), chapter_prose(original), "Abstract source text")
+        compare(chapter_links(abstract, repo, "", snapshot), chapter_links(original, repo, abstract_path, snapshot),
+                "Abstract source citations")
     sources = json.loads((repo / "scripts" / "white_paper_sources.json").read_text(encoding="utf-8"))
     require(sources and len({s for s, _ in sources}) == len(sources), "Missing or repeated appendix source")
     chapters = [("ATLAS.md", "## Part I — The atlas")] + [(s, "# " + title) for s, title in sources]
@@ -254,7 +281,7 @@ def check_all_chapters(repo, raw):
         # Each chapter ends in the single separator supplied by the publisher.
         body = re.sub(r"(?:^|\n)---$", "", body).strip()
         compare(chapter_prose(body), chapter_prose(expected), f"Full source text of {source}")
-        compare(chapter_links(body, repo, ""), chapter_links(expected, repo, source), f"Citations in {source}")
+        compare(chapter_links(body, repo, "", snapshot), chapter_links(expected, repo, source, snapshot), f"Citations in {source}")
     return len(chapters)
 
 
@@ -321,10 +348,11 @@ def main():
     parser.add_argument("checkout", type=Path, help="Source tree containing the registers and docs/research")
     parser.add_argument("--pack", type=Path, help="Pack directory, defaults to checkout/white-paper")
     parser.add_argument("--require-zip", action="store_true", help="Reject an edition without its final ZIP")
+    parser.add_argument("--strict-current", action="store_true", help="Fail if research inputs differ from the checked-out files")
     parser.add_argument("--receipt", type=Path, help="Optional output JSON outside the inspected paper pack")
     args = parser.parse_args()
-    repo = args.checkout.resolve()
-    pack = (args.pack or repo / "white-paper").resolve()
+    checkout = args.checkout.resolve()
+    pack = (args.pack or checkout / "white-paper").resolve()
     if args.receipt:
         require(not args.receipt.resolve().is_relative_to(pack), "Write the receipt outside the inspected pack")
     checks, details = {}, {}
@@ -341,18 +369,30 @@ def main():
 
     details["inner_manifest_entries"] = record("inner_sha256", lambda: manifest(pack))
     details["zip_members"] = record("zip_payload", lambda: zip_check(pack, args.require_zip))
-    if args.require_zip or (pack / f"{STEM}.zip").exists():
-        record("distribution_guide_and_licence", lambda: check_distribution_files(repo, pack))
+    resources = ExitStack()
     try:
+        canonical = json.loads(file("json").read_bytes())
+        snapshot = None
+        repo = checkout
+        if "source_commit" in canonical["meta"]:
+            snapshot = resources.enter_context(paper_snapshot(checkout, canonical["meta"]["source_commit"], recorded=True))
+            repo = snapshot.root
+            drift = snapshot.drift(checkout)
+            details.update(verification_source="Git commit", source_commit=snapshot.commit, checkout_drift_paths=drift)
+            if args.strict_current:
+                record("current_research_inputs", lambda: require(not drift, f"Changed research inputs: {', '.join(drift)}"))
+        else:
+            details.update(verification_source="checkout (legacy edition without a source commit)")
+        if args.require_zip or (pack / f"{STEM}.zip").exists():
+            record("distribution_guide_and_licence", lambda: check_distribution_files(repo, pack))
         fh, findings = table(repo / "FINDINGS.tsv", "\t")
         bh, bounds = table(repo / "BOUND_ZOO.csv")
         raw = file("md").read_text(encoding="utf-8")
         sections = md_sections(raw)
-        canonical = json.loads(file("json").read_bytes())
         details.update(findings=len(findings), bounds=len(bounds), sections=len(sections), version=canonical["meta"]["version"])
         record("checkout_edition_and_index", lambda: check_edition(repo, pack, canonical["meta"], raw, len(findings), len(bounds)))
         record("index_file_sizes_and_digests", lambda: check_index_files(pack))
-        details["source_chapters"] = record("all_source_chapters_and_citations", lambda: check_all_chapters(repo, raw))
+        details["source_chapters"] = record("all_source_chapters_and_citations", lambda: check_all_chapters(repo, raw, snapshot))
         record("source_data_to_json_findings", lambda: compare(canonical["findings"], findings, "JSON findings"))
         record("source_data_to_json_bounds", lambda: compare(canonical["bounds"], bounds, "JSON bounds"))
         record("source_findings_to_csv", lambda: compare(table(file("csv")), (fh, findings), "CSV fields, rows and order"))
@@ -392,35 +432,41 @@ def main():
         record("three_complete_source_chapters_in_markdown", check_sources)
         def check_markers(text, label):
             corpus = folded(text)
+            compact = "".join(text.split())
             for name, markers in CHAPTERS.items():
                 for marker in markers:
-                    require(folded(marker) in corpus, f"{label} lacks {name} text: {marker}")
+                    found = marker in compact if marker.endswith("%") else folded(marker) in corpus
+                    require(found, f"{label} lacks {name} text: {marker}")
                 if name in chapter_titles:
                     require(folded(chapter_titles[name]) in corpus, f"{label} lacks {name} title")
         source_list = json.loads((repo / "scripts/white_paper_sources.json").read_bytes())
         titles = ["Part I — The atlas"] + [title for _, title in source_list]
-        nav = []
+        nav, external_urls = [], set()
         def inspect_html():
             doc = etree.HTML(file("html").read_bytes(), parser=etree.HTMLParser(encoding="utf-8"))
-            bodies = doc.xpath("//body")
-            require(len(bodies) == 1, "Expected one HTML body")
-            check_markers(" ".join(bodies[0].itertext()), "HTML")
-            details["mathml_equations"] = check_equations(raw, doc)
+            details.update(check_rendered_html(raw, doc))
             nav.extend(check_html_navigation(doc, titles))
+            external_urls.update(href for href in doc.xpath("//a/@href") if not href.startswith("#"))
+            details["external_link_targets"] = len(external_urls)
+        def inspect_text():
+            from build_white_paper import to_txt
+            compare(file("txt").read_text(encoding="utf-8"), to_txt(raw), "Plain-text edition against source")
         def inspect_pdf():
             pdf = PdfReader(str(file("pdf")))
             details["pdf_pages"] = len(pdf.pages)
-            check_pdf_navigation(pdf, nav)
+            check_pdf_navigation(pdf, nav, external_urls)
             details["chapter_bookmarks"] = len(nav)
             check_markers("\n".join(p.extract_text() or "" for p in pdf.pages), "PDF")
         record("chapter_text_in_html", inspect_html)
-        record("chapter_text_in_txt", lambda: check_markers(file("txt").read_text(encoding="utf-8"), "TXT"))
+        record("chapter_text_in_txt", inspect_text)
         record("chapter_text_in_pdf", inspect_pdf)
     except Exception as exc:
         checks["inputs"] = f"FAIL: {type(exc).__name__}: {exc}"
-    result = {"pass": all(value == "pass" for value in checks.values()), "pack": str(pack), "source": str(repo),
+    finally:
+        resources.close()
+    result = {"pass": all(value == "pass" for value in checks.values()), "pack": str(pack), "source": str(checkout),
               "detail": details, "checks": checks,
-              "coverage": "CSV carries findings. JSON, YAML, XML and XLSX carry both registers and the complete section texts. PDF/HTML/TXT are probed for substantive chapter text."}
+              "coverage": "CSV carries findings. JSON, YAML, XML and XLSX carry both registers and full section texts. HTML article blocks and the full TXT are compared to a conversion of the source. The PDF is checked for chapter destinations and selected passages and figures."}
     encoded = json.dumps(result, indent=2, ensure_ascii=True)
     print(encoded)
     if args.receipt:

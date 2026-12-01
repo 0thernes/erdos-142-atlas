@@ -38,7 +38,7 @@ The sibling dossiers produced by the other model seats, with the dedupe status o
 |---|---|---|---|
 | **I₃(N) for N≤24** (partition function Z_N(1), exact) | `probe_spinglass_fourier_games.json` P2A | canonical lab now extends to N=32 via DFS | **merged** — canonical `entropy.json` matches Neon4 at N≤24 exactly (`neon4_match: true`) |
 | **I₃(N) extended to N=46/52** (`entropy_I3_1_46/52.jsonl`) | later Neon4 run | canonical DFS covers N≤32 | **triple-verified** — Neon4's extended table matches the canonical DFS on all 32 overlapping values, 0 mismatches |
-| **State-space identity** (implicit in their counts) | their I₃ table equals the codex automaton vertex counts | canonical now states and proves `|states(β₃(D))| = I₃(2D)`, verified D=1..16 by two implementations | **discovered by dedupe** — see below |
+| **State-space identity** (implicit in their counts) | their I₃ table equals the codex automaton vertex counts | canonical now states and proves $\lvert\operatorname{states}(\beta_3(D))\rvert=I_3(2D)$, verified D=1..16 by two implementations | **discovered by dedupe** — see below |
 | Sprague–Grundy nimbers of the 3-AP-free game, N≤21; maker–breaker; online greedy matches r₃ to N=136 | P2D | new lens (game theory) | **new** — add as portal/game finding |
 | Lee–Yang zeros of Z_N(z); spin-glass shattering (1-swap/2-swap), overlap-gap property at N=15,27 | P2A/P2B | new lens (statistical mechanics) | **new** |
 | LP dual hierarchy **non-monotonic** at N=40; saturation s₃(N) vs cyclic sawtooth | `probe_opposite_duals` | canonical H01/M27 | **consistent, extends** — the non-monotonicity is a new data point against naive LP bounds |

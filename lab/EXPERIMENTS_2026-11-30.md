@@ -6,11 +6,11 @@ Four first experiments were run against the Google AI leads and the white-whale 
 
 ## E1 — The opposite regime (`N` bounded by `k`): a clean theorem at the top
 
-**Theorem (derived).** For `N ≥ 3` and `k ≥ ⌈(N+1)/2⌉`, `r_k(N) = N − 1`; for `k > N`, `r_k(N) = N`.
+**December 1 erratum (GR184, error, derived).** Fix $k\ge3$ and $N\ge1$. For $N<k$, the maximum is $r_k(N)=N$. For $k\le N<2k-1$, it is $N-1$. At $N=2k-1$ the answer is $N-1$ for odd $k$ and $N-2$ for even $k$.
 
-*Proof.* If `k > N`, no k-AP fits, so the whole interval works. If `k ≥ (N+1)/2`, every k-AP of difference `d ≥ 2` spans `(k−1)d+1 ≥ 2k−1 ≥ N`, so only `d = 1` (and, at equality, the single `d = 2, a = 1` AP) can occur. The `d = 1` intervals of length `k` are `[a, a+k−1]`, `a = 1..N−k+1`; their intersection is `[N−k+1, k]`, nonempty exactly when `k ≥ (N+1)/2`. Deleting the midpoint `⌈(N+1)/2⌉` (which lies in every interval, and in the single `d=2` AP at equality) destroys every k-AP; hence `r_k(N) = N−1`. ∎
+*Proof.* If $N<k$, no progression fits. For $k\le N<2k-1$, only step one can occur. All runs of length $k$ contain site $k$, so deleting that site suffices and at least one deletion is necessary. At $N=2k-1$, the only site common to all step-one runs is $k$. There is also one step-two progression, consisting of the odd sites. For odd $k$ the site $k$ meets it. For even $k$ one deletion cannot meet every progression, and deleting sites $k$ and 1 suffices.
 
-The ILP table (E1) confirms the theorem for `N ≤ 20` and shows the hard boundary: at `k ≈ N/2`, the answer drops below `N−1` and the exact value depends on the arithmetic of the interval. **The white-whale page's "mod-2/mod-6 casework" is not visible at the top of the opposite regime**; if it exists, it is at the boundary `k ≈ N/2`, not in the `k ≥ N/2` half. The page's claim is therefore *not reproduced* in the range computed.
+The earlier E1 text asserted $N-1$ at both parities. Its own ILP output contains $r_4(7)=5$ and $r_6(11)=9$, which refute that assertion. The independent boundary checker compares each recorded E1 value in its range to the corrected formula. [Boundary proof and counts](../seats/astra-short-intervals.md) · [Independent checker](astra_boundary/check.py) · [Original ILP output](out/experiments.json)
 
 ---
 

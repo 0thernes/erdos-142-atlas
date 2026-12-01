@@ -2,21 +2,41 @@
 import hashlib
 from io import BytesIO
 import json
+import os
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from lxml import etree
+from paper_snapshot import BASE_INPUTS, SOURCE_LIST, paper_snapshot
 
 from verify_academic_pack import (
-    FORMATS, STEM, check_all_chapters, check_distribution_files, check_edition, check_equations,
+    FORMATS, STEM, check_all_chapters, check_distribution_files, check_edition, check_rendered_html,
     check_html_navigation, check_pdf_navigation,
-    check_index_files, zip_check,
+    check_index_files, compare, table, zip_check,
 )
 
 
 class FormulaRenderingTests(unittest.TestCase):
+    def test_refresh_preserves_locally_edited_reader_guide(self):
+        from build_white_paper import publish
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            stage, published = root / "stage", root / "published"
+            stage.mkdir()
+            published.mkdir()
+            for folder, value in ((stage, "from old edition"), (published, "current content")):
+                (folder / "INDEX.md").write_text(value)
+                (folder / "README.md").write_text(value)
+            with patch("build_white_paper.OUT", published), self.assertRaisesRegex(ValueError, "reader's guide"):
+                publish(stage)
+            self.assertEqual((published / "README.md").read_text(), "current content")
+            self.assertEqual((published / "INDEX.md").read_text(), "current content")
+
     def test_citation_with_code_label_and_literal_markdown(self):
         from build_white_paper import md_to_html, source_links
 
@@ -27,6 +47,49 @@ class FormulaRenderingTests(unittest.TestCase):
             "https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_cyclic27/README.md"])
         self.assertEqual(doc.xpath("//a/code/text()"), ["lab/astra_cyclic27"])
         self.assertIn("[another](missing.md)", doc.xpath("//pre/code/text()")[0])
+
+    def test_old_research_inputs_remain_verifiable_after_checkout_changes(self):
+        from build_white_paper import source_links
+        with TemporaryDirectory() as directory:
+            repo = Path(directory)
+            env = {k: v for k, v in os.environ.items() if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"}}
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(repo), *args], env=env).decode().strip()
+            git("init", "--quiet")
+            for name in BASE_INPUTS | {"docs/appendix.md"}:
+                p = repo / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text("initial\n", encoding="utf-8")
+            (repo / SOURCE_LIST).write_text(json.dumps([["docs/appendix.md", "Appendix A"]]))
+            (repo / "FINDINGS.tsv").write_text("id\tclaim\nA1\tcertified lower bound\n", encoding="utf-8")
+            git("add", ".")
+            git("-c", "user.name=Atlas test", "-c", "user.email=test@example.invalid", "commit", "-qm", "first")
+            pin = git("rev-parse", "HEAD")
+            (repo / "FINDINGS.tsv").write_text("id\tclaim\nA1\taltered theorem\n", encoding="utf-8")
+            git("add", "FINDINGS.tsv")
+            git("-c", "user.name=Atlas test", "-c", "user.email=test@example.invalid", "commit", "-qm", "second")
+            (repo / "docs/appendix.md").write_text("uncommitted theorem\n", encoding="utf-8")
+            with paper_snapshot(repo, pin, recorded=True) as snapshot:
+                self.assertEqual(snapshot.drift(repo), ["FINDINGS.tsv", "docs/appendix.md"])
+                _, recorded = table(snapshot.root / "FINDINGS.tsv", "\t")
+                _, tampered = table(repo / "FINDINGS.tsv", "\t")
+                compare([{"id": "A1", "claim": "certified lower bound"}], recorded, "published rows")
+                with self.assertRaisesRegex(ValueError, "row 1 differs"):
+                    compare(tampered, recorded, "tampered export agrees with the newer checkout")
+                link = source_links("[evidence](appendix.md)", "docs", snapshot)
+                self.assertIn(f"/blob/{pin}/docs/appendix.md", link)
+                with self.assertRaisesRegex(ValueError, "Broken source link"):
+                    source_links("[missing](missing)", "docs", snapshot)
+            # An existing commit created from the newer tree has no branch, tag or HEAD ancestry.
+            orphan = git("-c", "user.name=Atlas test", "-c", "user.email=test@example.invalid",
+                         "commit-tree", "HEAD^{tree}", "-m", "unreachable")
+            with self.assertRaisesRegex(ValueError, "unreachable"):
+                with paper_snapshot(repo, orphan, recorded=True):
+                    self.fail("accepted an unreachable commit")
+            for invalid in ("0" * 40, "HEAD", pin[:10], ""):
+                with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "commit"):
+                    with paper_snapshot(repo, invalid, recorded=True):
+                        self.fail("accepted missing or abbreviated source revision")
 
     def test_contents_link_must_reach_its_named_heading(self):
         from build_white_paper import md_to_html
@@ -55,10 +118,12 @@ class FormulaRenderingTests(unittest.TestCase):
             writer.write(stream)
             pdf = PdfReader(stream)
             if top == 65:
-                check_pdf_navigation(pdf, [(name, title)])
+                check_pdf_navigation(pdf, [(name, title)], set())
+                with self.assertRaisesRegex(ValueError, "PDF citation destinations"):
+                    check_pdf_navigation(pdf, [(name, title)], {"https://example.org/proof"})
             else:
                 with self.assertRaisesRegex(ValueError, "bookmark destination differs"):
-                    check_pdf_navigation(pdf, [(name, title)])
+                    check_pdf_navigation(pdf, [(name, title)], set())
 
     def test_table_math_code_currency_and_changed_denominator(self):
         from build_white_paper import md_to_html
@@ -78,10 +143,35 @@ $$x_9$$
         self.assertIn("A $5 fee, escaped $2", doc.xpath("//p")[0].text)
         self.assertEqual(doc.xpath("//pre/code/text()"), ["$$x_9$$\n"])
         self.assertEqual(len(doc.xpath("//td/math//msub")), 1)
-        self.assertEqual(check_equations(source, doc), 2)
+        self.assertEqual(check_rendered_html(source, doc), {"mathml_equations": 2, "tables": 1, "table_rows": 2})
         doc.xpath("//mfrac/*[2]//mn")[0].text = "8"
-        with self.assertRaisesRegex(ValueError, "Typeset equations"):
-            check_equations(source, doc)
+        with self.assertRaisesRegex(ValueError, "Rendered article"):
+            check_rendered_html(source, doc)
+
+    def test_table_arity_preserves_the_probability_and_control(self):
+        from build_white_paper import md_to_html
+
+        prefix = "| Tool | Experiment |\n|---|---|\n"
+        with self.assertRaisesRegex(ValueError, "4 cells under 2 headers"):
+            md_to_html(prefix + "| Moonlab | S(A)=|A|−2T(A). Classical control 69.74691%. |")
+        with self.assertRaisesRegex(ValueError, "boundaries differ in GitHub Markdown"):
+            md_to_html(prefix + "| Masks | `|A|` and its cardinality |")
+        source = prefix + (
+            r"| Moonlab | $S(A)=\lvert A\rvert-2T(A)$. Classical control 69.74691%. [Proof](https://example.org). |"
+            "\n| Short |\n" + r"| Code | literal \| and code `A` |")
+        doc = etree.HTML(md_to_html(source))
+        cells = doc.xpath("//tbody/tr/td")
+        self.assertEqual(len(cells), 6)
+        self.assertIn("69.74691%", "".join(cells[1].itertext()))
+        self.assertEqual("".join(cells[5].itertext()), "literal | and code A")
+        self.assertEqual(check_rendered_html(source, doc)["table_rows"], 4)
+        cells[1].find("a").set("href", "https://example.org/another-paper")
+        with self.assertRaisesRegex(ValueError, "Rendered article"):
+            check_rendered_html(source, doc)
+        cells[1].find("a").set("href", "https://example.org")
+        cells[1].find("math").tail = ". "
+        with self.assertRaisesRegex(ValueError, "Rendered article"):
+            check_rendered_html(source, doc)
 
     def test_display_equations_inside_prose_and_lists(self):
         from build_white_paper import md_to_html

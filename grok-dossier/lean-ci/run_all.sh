@@ -3,8 +3,6 @@
 # (cached), WITHOUT modifying them.  Usage: run_all.sh <repo-root>.  Prints one RESULT line per file, in FILES order.
 # Files compile in dependency waves; files within a wave run in parallel (JOBS, default: number of CPUs).
 set -u
-ROOT=$(cd "${1:-../..}" && pwd); HERE=$(cd "$(dirname "$0")" && pwd); W=$HERE/work; rm -rf "$W"; mkdir -p "$W"
-JOBS=${JOBS:-$(nproc 2>/dev/null || echo 2)}
 # wave 1: no local imports; wave n+1: imports earlier waves only
 WAVE1="opus-dossier/lean/Opus142Vacuity.lean opus-dossier/lean/Opus142Bridge.lean opus-dossier/lean/Opus142Variants.lean
 erdos142-opus-computation/lean_drafts/FV142BridgeB.lean lab/sparse_formal/FormulaAudit.lean
@@ -13,19 +11,35 @@ WAVE2="erdos142-opus-computation/lean_drafts/FV142BridgeA.lean erdos142-opus-com
 grok-dossier/lean-ci/proofs/GrokStatements.lean"
 WAVE3="grok-dossier/lean-ci/proofs/GrokFV142A3.lean grok-dossier/lean-ci/proofs/GrokFV142Variants.lean
 grok-dossier/lean-ci/proofs/GrokSandwichLower.lean grok-dossier/lean-ci/proofs/GrokCor59.lean"
-WAVE4="grok-dossier/lean-ci/proofs/GrokThm55.lean"
+WAVE4="grok-dossier/lean-ci/proofs/GrokThm55.lean grok-dossier/lean-ci/proofs/GrokFixedIndex.lean"
 FILES="$WAVE1 $WAVE2 $WAVE3 $WAVE4"
-for f in $FILES; do cp "$ROOT/$f" "$W/"; done
+if [[ ${1:-} == --list ]]; then
+  printf '%s\n' $FILES
+  exit 0
+fi
+HERE=$(cd "$(dirname "$0")" && pwd) || exit 1
+ROOT=$(cd "${1:-$HERE/../..}" && pwd) || exit 1
+W=$HERE/work
+rm -rf -- "$W" && mkdir -p -- "$W" || exit 1
+JOBS=${JOBS:-$(nproc 2>/dev/null || echo 2)}
+for f in $FILES; do cp "$ROOT/$f" "$W/" || exit 1; done
 cd "$HERE"
 lake build FormalConjecturesForMathlib.Combinatorics.AP.Basic >/dev/null 2>&1 || echo "WARN: FC AP.Basic build failed"
 compile() {
   f=$1; b=$(basename "$f" .lean)
-  out=$(lake env sh -c "LEAN_PATH=\$LEAN_PATH:$W lean -o $W/$b.olean $W/$b.lean" 2>&1); rc=$?
+  out=$(lake env sh -c 'LEAN_PATH="$LEAN_PATH:$1" lean -o "$1/$2.olean" "$1/$2.lean"' sh "$W" "$b" 2>&1); rc=$?
   printf '%s\n' "$out" > "$W/$b.log"
   ns=$(printf '%s\n' "$out" | grep -c 'declaration uses .sorry.')
   ne=$(printf '%s\n' "$out" | grep -c ": error")
   na=$(printf '%s\n' "$out" | grep -c sorryAx)
-  echo "RESULT $f rc=$rc errors=$ne sorry_warnings=$ns sorryAx_theorems=$na" > "$W/$b.result"
+  tamper=""
+  if [[ $f == opus-dossier/lean/TamperMustFail.lean ]]; then
+    tamper=" tamper=unexpected"
+    if grep -Fq ': error: Type mismatch' "$W/$b.log" && grep -Eq '^[[:space:]]*IsEquivalent\.refl[[:space:]]*$' "$W/$b.log"; then
+      tamper=" tamper=type-mismatch"
+    fi
+  fi
+  echo "RESULT $f rc=$rc errors=$ne sorry_warnings=$ns sorryAx_theorems=$na$tamper" > "$W/$b.result"
 }
 export -f compile; export W
 for wave in "$WAVE1" "$WAVE2" "$WAVE3" "$WAVE4"; do

@@ -10,6 +10,9 @@
 
 > **Honest Status & Epistemic Boundary Notice.** **Erdős Problem #142** (\$10,000 open problem: prove an explicit asymptotic formula for $r_k(N)$, the maximum size of a $k$-term arithmetic-progression-free subset of $\{1, \dots, N\}$) **remains OPEN**. This document makes **no claim** of solving Erdős Problem #142 or retiring any grand conjecture. It has **not undergone external peer review**. All machine-checked Lean 4.35.0 theorems (`40/40`), dual-certified zero-float Rust computations, exact integer/rational probes, float64 numerical approximations (explicitly tagged `numerical_approximation`), and external paper-only claims are strictly separated below. Transparent AI-assistance disclosure appears in Section 11.
 
+
+**Atlas editorial erratum, 1 December 2026 (GR199/GR200, verified).** The OEIS terms in the small-$N$ table and the attribution paragraph have been corrected to Creative Commons Attribution–ShareAlike 4.0 for sequence data and adaptations. [OEIS End-User License Agreement](https://oeis.org/wiki/The_OEIS_End-User_License_Agreement)
+
 ---
 
 ## Abstract
@@ -42,7 +45,7 @@ Erdős Problem #142 asks for an explicit asymptotic formula for $r_k(N)$ for eve
 | $k = 3$ Defect Window | $\frac{1}{6} \le \liminf \frac{\log G_3(N)}{\log\log N} \le \limsup \frac{\log G_3(N)}{\log\log N} \le \frac{1}{2}$ | Derived from Raghavan + Behrend/555tery (`verified`) | Window does **not** prove the limit $\lim \frac{\log G_3(N)}{\log\log N}$ exists ("window", never "shape pinned down"). |
 | $k = 4$ Upper | $r_4(N) \le N / (\log N)^c$ | Green–Tao (2017) (`verified`) | Far from $r_4(N) = o(N/\log N)$ needed for Erdős #3 at $k=4$ without further work. |
 | $k \ge 5$ Upper | $r_k(N) \le N / \exp\!\bigl((\log\log N)^{c_k}\bigr)$ (LSS 2024); $N\exp(-c(\log\log N)^{1+\eta})$ (OpenAI Lean); $N\exp(-c_k(\log N)^{\varepsilon_k})$ (OpenAI paper) | Leng–Sah–Sawhney (2024) (`verified`); `openai/math` (2026) (`proof-checked` for $\log\log$ bound; `paper-only` for $(\log N)^{\varepsilon_k}$) | OpenAI's Lean artifact proves the weaker $\exp(-c(\log\log N)^{1+\eta})$ bound sufficient for Erdős #3, **not** the paper's $(\log N)^{\varepsilon_k}$ headline or #142. |
-| Small-$N$ Exact | $r_3(211)=43$, $r_3(212) \in \{43,44\}$; $r_4(142)=58$; $r_5(115)=67$; $r_6(147)=95$ | OEIS `A003002`–`A003005` (`CC-BY-NC 4.0`, `verified`) | Pre-asymptotic regime: at $N=211$, $r_3/N = 0.2038$ while Behrend gives $\sim 0.006$; never fit asymptotics to $N \le 211$. |
+| Small-$N$ Exact | $r_3(211)=43$, $r_3(212) \in \{43,44\}$; $r_4(142)=58$; $r_5(115)=67$; $r_6(147)=95$ | OEIS `A003002`–`A003005` (`CC BY-SA 4.0`, `verified`) | Pre-asymptotic regime: at $N=211$, $r_3/N = 0.2038$ while Behrend gives $\sim 0.006$; never fit asymptotics to $N \le 211$. |
 
 ---
 
@@ -332,7 +335,7 @@ Live execution on `leanprover/lean4:v4.35.0` (`lake build --wfail` exit `0`, 13/
 6. **Remaining Wave 4 transcript variants (`13/25` unclosed):** Exact asymptotic ratios for `#1, #9, #12, #15, #21, #24, #25`, plus open/under-specified variants `#2, #6, #7, #8, #11, #13, #14, #16, #17, #19` (with tolerance $\varepsilon$), `#22, #23`, remain explicitly preserved in `WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md`.
 
 ### 11.2 Clean Reproduction & Provenance
-All artifacts in `0thernes/erdos-142-frontier-dossier` (`v1.4.0`, archived as `0TH-2026-030` in `0thernes-research-archive` with DigiCert RFC 3161 timestamp and Software Heritage snapshot) and `0thernes/erdos-142-atlas` are SHA-256 checksummed and verified under informational GitHub Actions CI (`Lean 4.35.0 --wfail + leanchecker + NegativeTamperTest`, zero-`unsafe` Rust solvers/verifiers, zero-float Python `SA_R2` & Astra certificate checkers, `lean_sorry_fence_audit.py`, `novelty_check.py`, `novelty_gate.py`, and differential oracles). OEIS sequences `A003002`–`A003005`, `A051013`, `A262347`, `A304884`, and `A334187` are attributed under `CC-BY-NC 4.0`.
+All artifacts in `0thernes/erdos-142-frontier-dossier` (`v1.4.0`, archived as `0TH-2026-030` in `0thernes-research-archive` with DigiCert RFC 3161 timestamp and Software Heritage snapshot) and `0thernes/erdos-142-atlas` are SHA-256 checksummed and verified under informational GitHub Actions CI (`Lean 4.35.0 --wfail + leanchecker + NegativeTamperTest`, zero-`unsafe` Rust solvers/verifiers, zero-float Python `SA_R2` & Astra certificate checkers, `lean_sorry_fence_audit.py`, `novelty_check.py`, `novelty_gate.py`, and differential oracles). OEIS sequences `A003002`–`A003005`, `A051013`, `A262347`, `A304884`, and `A334187` are attributed under `CC BY-SA 4.0`.
 
 ### 11.3 Transparent AI-Use Disclosure (`B41`)
 This white paper and its companion Lean 4.35.0, Rust 1.94.1, C++20 (GCC 16.1.0), Eshkol v1.3.6-evolve, and Python artifacts were developed interactively by **Gemini 4 Neon** under the research direction, verification standards, and editorial oversight of **Alexander Stephen Donahue** (`0thernes`). Cross-seat adversarial audits incorporated publicly verifiable outputs from sibling seats (**Astra 6.2/Codex**, **Fable 5.2/Opus 5.5**, **GLM 5.3 Abliterated Max**, **MiniMax 3.1 Pro**, and **GrokBot Grok 4.7/Composer 3.0**) and live native tools from the local 27-repository **Tsotchke** corpus (`Z:\[Vibe Coded (AI)]\(Tsotchke)`). Every formal theorem is kernel-checked across **5 independent Lean 4.35.0 kernels in 6 runs**; no external peer review is claimed, and Erdős Problem #142 remains **OPEN**.

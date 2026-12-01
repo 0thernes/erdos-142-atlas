@@ -70,7 +70,7 @@ HARDENING = """# Hardening log - Erdos #142 atlas white paper {version}
 
 **Checks:**
 - The builder refuses broken local links in the source chapters.
-- Before publication the independent verifier compares the edition metadata, chapter texts and registers with this checkout.
+- The verifier compares the edition metadata, abstract, chapters, citation targets and registers with the identified research inputs. The Markdown and index give the Git revision for pinned editions.
 - The PDF is typeset locally by the builder; the text formats preserve the same source.
 - The verifier compares every uncompressed ZIP member with the corresponding file. The inner manifest hashes all other files in the pack.
 
@@ -120,11 +120,10 @@ def appendix_index(sections: list[dict]) -> str:
     return "\n".join(f"- {heading}" for heading in headings)
 
 
-def finalize(pack: Path, *, cached_links: Path | None) -> None:
+def finalize(pack: Path, *, cached_links: Path | None, source_root: Path) -> None:
     # Include the reader's guide and distribution terms in the detached archive.
-    root = Path(__file__).resolve().parent.parent
-    for name, source in (("README.md", root / "white-paper" / "README.md"),
-                         ("LICENSE", root / "LICENSE"), ("NOTICE", root / "NOTICE")):
+    for name, source in (("README.md", source_root / "white-paper" / "README.md"),
+                         ("LICENSE", source_root / "LICENSE"), ("NOTICE", source_root / "NOTICE")):
         (pack / name).write_bytes(source.read_bytes())
     paper = json.loads((pack / "ERDOS_142_ATLAS.json").read_text(encoding="utf-8"))
     fields = dict(version=paper["meta"]["version"], date=paper["meta"]["date"],
