@@ -404,7 +404,7 @@ at tag `v0.4.0`; `MANIFEST.sha256` lists every tracked file.
 - `grok-dossier/tools/make_open_issues.py`  
   `4a35a39031a37e5a4928bcd19561176be1348ba70166ad869cb1f9b12d43cfd0`
 - `papers/suite/tools/suite_data.py`  
-  `f5ad9a5e2b46d4b9436923169939ebd853fc39e837e03fcec173d666e7f62502`
+  `82542dd94cd478085291a924c65a2b260652f28dffb250dc0b54497c32aeda2d`
 
 **Build environment.** pandoc 3.1.11.1; XeTeX 3.141592653-2.6-0.999996
 (TeX Live 2025/dev/Debian); unavailable; Python 3.13.5. Build:

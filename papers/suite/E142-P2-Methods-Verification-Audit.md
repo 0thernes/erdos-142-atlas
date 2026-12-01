@@ -12,7 +12,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 ## Abstract
 
-This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.4.0, build commit `39fd344`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
+This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.4.0, build commit `0849561`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
 
 **Keywords:** research integrity; verification; certificates; Lean 4; Sherali–Adams; reproducibility; provenance; AI-assisted mathematics; falsifiability.
 
@@ -381,7 +381,7 @@ with `sha256sum -c` in the stated directory.
 
 | file                               | scope                        |                                          entries | written by                      |
 |------------------------------------|------------------------------|-------------------------------------------------:|---------------------------------|
-| `MANIFEST.sha256`                  | every tracked file at `HEAD` | one per tracked file (1,440 files at this build) | `scripts/make_manifest.py`      |
+| `MANIFEST.sha256`                  | every tracked file at `HEAD` | one per tracked file (1,493 files at this build) | `scripts/make_manifest.py`      |
 | `RELEASE_MANIFEST.sha256`          | the release tree             |                                         as above | `scripts/make_manifest.py`      |
 | `data/MANIFEST.sha256`             | generated tables and data    |                                               29 | `scripts/make_standard_docs.py` |
 | `grok-dossier/MANIFEST.sha256`     | Grok dossier files           |                                               20 | Grok seat                       |
@@ -580,9 +580,9 @@ at tag `v0.4.0`; `MANIFEST.sha256` lists every tracked file.
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `fda5a909bc8e7ee9ab693f2e2dde14e81787fc241a9f4f575b243b2fbf8a9d66`
+  `96126c2e880b744daa7ab6ec2a775c4db3758ef0518fb7ad1a88f736bf611692`
 - `RELEASE_MANIFEST.sha256`  
-  `4f533cf5d33ed33d606d6fe1ef57b5f7344de84173ccba4479162fc85bd8d44b`
+  `1c0176ff1e8ab776ea724e05fb37d0caa9f8386d4be5f1c07576201549f446ca`
 - `data/MANIFEST.sha256`  
   `cbd655010e191db616f3d33e4adb8eac4f9329e16f6c6fb3cb6adbaa4efb9465`
 - `grok-dossier/MANIFEST.sha256`  
@@ -614,7 +614,7 @@ at tag `v0.4.0`; `MANIFEST.sha256` lists every tracked file.
 - `scripts/audit-checks.tsv`  
   `a796c6915f26a2a22c0c2267e6af1acc106153663f807ea180f93a8b6087a032`
 - `repo.yaml`  
-  `a6de0944d1d2cc2df2fc4e9672133c029a6110d39cdc415db1bde211c4efa032`
+  `45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844`
 - `.github/workflows/ci.yml`  
   `819a8ebeb9ecd5acc6384494ddd0ba539cbaf378cd17a9096839d65656b8ff7e`
 

@@ -12,7 +12,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 ## Abstract
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.4.0, build commit `39fd344`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,440 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.4.0, build commit `0849561`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,493 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -35,7 +35,7 @@ preprint claims exponent $1/6$ up to a $\log\log$ factor (Raghavan
 others) and one human maintainer recorded what they found about \#142.
 At this release it holds 495 findings rows, a bound zoo of 115 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 145 commits.
+between seats, and 147 commits.
 
 **What is new, and how new.** Everything new is finite or method-level
 (\[P1, §7\]): exact bounded-difference densities $\beta_3(D)$ through
@@ -194,7 +194,7 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,440 tracked files at build commit `39fd344`. Table
+The repository has 1,493 tracked files at build commit `0849561`. Table
 3 counts them by top-level directory; Table 4 names the files a reader
 is most likely to need. P4 describes how they relate.
 
@@ -205,8 +205,8 @@ is most likely to need. P4 describes how they relate.
 | `grok-dossier`               | 188   |
 | `research_notes`             | 186   |
 | `neon4-dossier`              | 163   |
+| `papers`                     | 120   |
 | `(root files)`               | 74    |
-| `papers`                     | 67    |
 | `seats`                      | 45    |
 | `mcode-lab`                  | 44    |
 | `scripts`                    | 38    |

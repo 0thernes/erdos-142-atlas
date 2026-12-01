@@ -45,8 +45,8 @@
    "window": 1
   },
   "bound_zoo_rows": 115,
-  "commit": "39fd344",
-  "commits": 145,
+  "commit": "0849561",
+  "commits": 147,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -180,7 +180,7 @@
    "mcode-lab": 44,
    "neon4-dossier": 163,
    "opus-dossier": 35,
-   "papers": 67,
+   "papers": 120,
    "repo-checklist": 5,
    "reports": 1,
    "research_notes": 186,
@@ -239,7 +239,7 @@
    "v0.3.6",
    "v0.3.7"
   ],
-  "tracked_files": 1440,
+  "tracked_files": 1493,
   "version": "0.4.0",
   "xref_corrects_edges": 12,
   "xref_edges": 289,
@@ -291,15 +291,19 @@
     4
    ],
    [
-    "MC02",
-    4
-   ],
-   [
     "GR97",
     4
    ],
    [
-    "E28",
+    "MC02",
+    4
+   ],
+   [
+    "AGRD1",
+    3
+   ],
+   [
+    "B02",
     3
    ],
    [
@@ -307,19 +311,15 @@
     3
    ],
    [
-    "E21",
+    "B28",
     3
    ],
    [
-    "C24",
+    "C04",
     3
    ],
    [
-    "GR171",
-    3
-   ],
-   [
-    "C28",
+    "C08",
     3
    ]
   ],
