@@ -141,14 +141,17 @@ rather than editing the file, so no seat's wording is overwritten.
 | RVB02 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/SA_BLOCKS.md |
 | B024 | window |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: ATLAS section 1 |
 
-## certificate - 10 rows
+## certificate - 13 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
 | B4_22 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | B4_22_2355 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | B4_23_26 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| BETA3_3_13 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| BETA3_8_27 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | CYC_K4_D22 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
+| LC_TOP |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | R3_212 |  |  | reported | reported | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | R3_43_MODEL |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | SAT312 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | replay the 312 finite upper-bound certificates; formalize the remaining cardinality and DIMACS obligations after the progression-clause theorem |
@@ -1317,7 +1320,7 @@ Colliding identifiers: **18**.
 | leading verb | rows |
 |---|---:|
 | other | 527 |
-| keep | 429 |
+| keep | 432 |
 | replay | 78 |
 | close | 30 |
 | fix | 16 |
@@ -1346,5 +1349,5 @@ Colliding identifiers: **18**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **1216**.
+Total rows with a stated lean will: **1219**.
 
