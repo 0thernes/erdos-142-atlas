@@ -32,7 +32,7 @@ Counts with the final version of the checker:
 | Tree | mismatch | stale | notes |
 |---|---:|---:|---:|
 | a1ba9af (before this lane) | 1 (B) | 1 (S: MYTHS M15) | 23 (6 S in dated findings, 7 E, 1 I, 9 C) |
-| after this lane, rebased on 422b0e6 | 0 | 0 | 14 (2 S, 7 E, 1 I, 4 C) |
+| after this lane, rebased on ca28920 | 0 | 0 | 13 (2 S, 7 E, 1 I, 3 C) |
 
 The earlier development versions of the checker produced 127 constant mismatches and 117 exact-value mismatches; all were checker bugs (a constant matched against the wrong neighbour; a branch-and-bound pruning bound that used $r(n)$ before it was known), fixed before any repository text was changed. The remaining notes are deliberate: the seven $r_3(100)=30$ hits quote an external error on the same line that corrects it; two stale hits are dated findings (MC17, GA23) whose "best" refers to their own searches or conventions; the C notes are dated snapshots; the I note is LE11. No $r_k(N)$ or $\beta_3(D)$ value checked disagrees with the repository (LE14).
 
