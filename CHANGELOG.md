@@ -1,5 +1,10 @@
 # Changelog
 
+## December 1, 2026 · Finite proof and SAT replay
+
+- Generalized the Lean proof for compressed four-term histories. For cutoffs 23 through 26, the two checkpoint closure conditions at cutoff 23 imply the exact density. The certificate entries are checked by native readers. [Theorem and scope](lab/cutoff23-26/README.md)
+- Fixed the target-zero reflection constraint in the finite SAT encoder and checked complete 43-site models for intervals of lengths 211 and 212. The 44-site decision at length 212 remains open. [Models, hashes and controls](grok-dossier/lab/r3_212/README.md)
+
 All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioning: SemVer.
 
 ## Unreleased

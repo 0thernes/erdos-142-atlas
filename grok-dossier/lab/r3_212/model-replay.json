@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "gen_cnf.py": "b55f5d114919abc6c41d7d04482b49bf69d0f3ca9c9952faff4c095af15548c8",
+    "bA003002.txt": "6efd1e6a5cb92fe76610b089d1b289628038e3b503873b52e4979cb1e499d971",
+    "N212_K43_witness.json": "41377c0db2e50f2d7753434ac472e82d831d093013562a477fffb068f117eb28"
+  },
+  "instances": [
+    {
+      "length": 211,
+      "target": 43,
+      "variables": 8381,
+      "clauses": 549147,
+      "false_clauses": 0,
+      "cnf_sha256": "1981106a0efb4ca55398b3b3302715725144f5cdea04b7e70dcb10b6b0940a3a",
+      "model_sha256": "f444a416d1658069cef53fcd9372459aa0698269baf54ae54700f2b699dc4bad"
+    },
+    {
+      "length": 212,
+      "target": 43,
+      "variables": 8425,
+      "clauses": 552951,
+      "false_clauses": 0,
+      "cnf_sha256": "3d6315a4db433ad9146aa70ddd21e79ed5bc1d290da1351aa1f4fd1df157a09a",
+      "model_sha256": "ebd8d70538eaf97f6bac641f3d1782152fa9fd824371bd9ebb957043369b069c"
+    },
+    {
+      "length": 212,
+      "target": 44,
+      "variables": 8594,
+      "clauses": 575257,
+      "false_clauses": 1,
+      "cnf_sha256": "af8b5e34648664243d74dbaa5d37ee1bdcd31fd66d6833b3d2f9eb903d463c7e",
+      "model_sha256": "9e17b77906a75c9a58965d03111c490de76e7af420874624834a51134f21237c"
+    }
+  ]
+}

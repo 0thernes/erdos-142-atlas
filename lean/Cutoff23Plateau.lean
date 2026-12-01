@@ -1,4 +1,5 @@
 import CertificateGap
+import Compression
 
 /-! Four-term cutoff densities at 23 through 26. The only numerical upper
 hypothesis is the affine inequality at cutoff 23. All lower bounds,
@@ -52,6 +53,26 @@ theorem exact_of_upper {D : Nat} (lo : 23 ≤ D) (hi : D ≤ 26) (upper : Upper 
   intro n
   exact ⟨word n, by simp [word,CutoffWindow.periodicWord],
     CutoffDensity.admissible_smaller_cutoff (admissible n) hi, by simpa using prefix_lower n⟩
+
+/-- Obligations for the deposited D=23 certificate, whose root starts at
+surplus 27−11. A block length counts additional occupied sites. Rows may
+overestimate the incoming surplus at their checkpoints. -/
+structure Checkpoints23 (row : Cutoff22Compression.State → Nat → Prop) : Prop where
+  root : Cutoff22Compression.BlocksAt 23 11 27 166 row 100
+    (Cutoff22Compression.compress Cutoff22Induction.initial 23) 16
+  recurring : ∀ s v, row s v → Cutoff22Compression.BlocksAt 23 11 27 166 row 13 s v
+
+/-- The two finite closure obligations suffice for the sharp finite upper bound. -/
+theorem upper_of_checkpoints {row : Cutoff22Compression.State → Nat → Prop}
+    (checked : Checkpoints23 row) : Upper 23 166 :=
+  Cutoff22Compression.affine_of_blocks (first := 100) (stride := 12) checked.root checked.recurring
+
+/-- Combining the root and recurring block checks with the period-27 lower
+witness gives the density throughout the four-cutoff plateau. -/
+theorem exact_of_checkpoints {D : Nat} (lo : 23 ≤ D) (hi : D ≤ 26)
+    {row : Cutoff22Compression.State → Nat → Prop} (checked : Checkpoints23 row) :
+    CutoffDensity.IsDensity 4 D 11 27 :=
+  exact_of_upper lo hi (upper_of_checkpoints checked)
 
 /-- Four sites in a 34-site interval can only have step at most eleven. -/
 theorem witness34_all_cutoffs (D : Nat) :
@@ -108,6 +129,8 @@ theorem drop_from_cutoff22 : (16/39 : Rat) - 11/27 = 1/351 := by decide +kernel
 #print axioms admissible
 #print axioms prefix_lower
 #print axioms affine
+#print axioms upper_of_checkpoints
+#print axioms exact_of_checkpoints
 #print axioms exact_of_upper
 #print axioms witness34_all_cutoffs
 #print axioms intercept_necessary

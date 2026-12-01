@@ -14,9 +14,10 @@ import sys
 def main():
     N, T = int(sys.argv[1]), int(sys.argv[2])
     r = {0: 0}
-    for line in open(sys.argv[3]):
-        p = line.split()
-        if len(p) == 2: r[int(p[0])] = int(p[1])
+    with open(sys.argv[3], encoding="ascii") as table:
+        for line in table:
+            p = line.split()
+            if len(p) == 2: r[int(p[0])] = int(p[1])
     x = lambda i: i  # 1..N
     nv = N
     C = {}
@@ -24,18 +25,10 @@ def main():
         for v in range(1, min(i, T) + 1):
             nv += 1; C[i, v] = nv
     cl = []
-    def c(i, v):  # literal for count_i >= v ; None means constant
+    def c(i, v):  # literal for count_i >= v, or a Boolean constant
         if v <= 0: return True
         if v > i or v > T: return False
         return C[i, v]
-    def add(lits):
-        out = []
-        for l in lits:
-            if l is True or (isinstance(l, tuple) and l[1] is False): return
-            if l is False or (isinstance(l, tuple) and l[1] is True): continue
-            out.append(-l[0] if isinstance(l, tuple) else l)
-        cl.append(out)
-    neg = lambda l: (l, l) if isinstance(l, bool) else (l, None)
     def N_(l):  # negation helper
         if l is True: return False
         if l is False: return True
@@ -44,7 +37,6 @@ def main():
         for v in range(1, min(i, T) + 1):
             a, b, z = c(i - 1, v), c(i - 1, v - 1), C[i, v]
             # z <- a ; z <- b & x_i ; z -> a | x_i ; z -> a | b
-            add2 = lambda ls: _add(cl, ls)
             _add(cl, [N_(a), z]); _add(cl, [N_(b), -x(i), z])
             _add(cl, [-z, a, x(i)]); _add(cl, [-z, a, b])
     for d in range(1, (N - 1) // 2 + 1):
@@ -59,8 +51,12 @@ def main():
                 if v + rr + 1 > T: break
                 _add(cl, [N_(c(j, v + rr + 1)), c(i, v + 1)])
     _add(cl, [c(N, T)])
-    _add(cl, [N_(c(N // 2, T // 2 + 1))])
-    with open(sys.argv[4], "w") as f:
+    if T == 0:
+        # No positive prefix-counter variable exists at threshold zero.
+        cl.extend([[-i] for i in range(1, N // 2 + 1)])
+    else:
+        _add(cl, [N_(c(N // 2, T // 2 + 1))])
+    with open(sys.argv[4], "w", encoding="ascii", newline="\n") as f:
         f.write(f"p cnf {nv} {len(cl)}\n")
         for k in cl: f.write(" ".join(map(str, k)) + " 0\n")
     print(f"N={N} T={T} vars={nv} clauses={len(cl)}")
