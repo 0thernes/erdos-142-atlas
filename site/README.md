@@ -11,7 +11,7 @@ AI-assisted working material, not peer-reviewed. Erdős Problem #142 is open, an
 | `/` | `site/index.html`, the Erdős #142 Research Dossier |
 | `/white-paper/` | the `white-paper/` folder, copied as it is |
 
-The `docs site` job in `.github/workflows/ci.yml` assembles these two parts and deploys them on every push to `main`. It reports; it never blocks a commit.
+The `pages` workflow (`.github/workflows/pages.yml`) assembles these two parts and deploys them. It runs when `site/`, `white-paper/` or `reports/` changes on `main`, and it can be started by hand from the Actions tab. It reports; it never blocks a commit.
 
 ## How the front page is built
 
@@ -24,7 +24,7 @@ python site/build_site.py
 
 - Source: `reports/Erdős 142 Opus research dossier.md`.
 - The build is deterministic. The same report gives a byte-identical page.
-- `python site/build_site.py --check` exits with status 1 when the committed page is out of date. CI runs this check and reports the result.
+- `python site/build_site.py --check` exits with status 1 when the committed page is out of date. The `pages` workflow runs this check and reports the result.
 - The build asserts that every table, heading and link of the report reaches the page, so nothing is dropped silently.
 
 ## What the builder does to the text

@@ -261,41 +261,6 @@ jobs:
           lake env lean VerifyAxioms.lean
           if lake env lean NegativeTamperTest.lean; then echo "ERROR: tamper test unexpectedly passed"; exit 1; else echo "OK: NegativeTamperTest rejected as required"; fi
 
-  pages:
-    name: docs site
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    if: github.ref == 'refs/heads/main' && github.event.repository.has_pages == true
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - name: Check that the committed dossier page matches its source (report only)
-        continue-on-error: true
-        run: |
-          python -m pip install -r site/requirements.txt
-          python -B site/build_site.py --check
-      - name: Assemble the site (research dossier at the root, white-paper pack under /white-paper/)
-        run: |
-          mkdir -p _site/white-paper
-          cp site/index.html _site/index.html
-          cp -R white-paper/. _site/white-paper/
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-          include-hidden-files: true
-      - id: deployment
-        uses: actions/deploy-pages@v5
-
   release:
     name: release hashes and attestation
     runs-on: ubuntu-24.04

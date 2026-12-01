@@ -1,0 +1,56 @@
+# pages - deploys the site: the research dossier at the root and the white-paper pack
+# under /white-paper/. It reports; it never blocks a commit (R3).
+#
+# It is a workflow of its own, so that a deployment takes about a minute and does not
+# wait behind the long ci workflow or get cancelled with it.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'white-paper/**'
+      - 'reports/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  # Let a deployment that has started finish; GitHub keeps only the latest waiting run.
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: build and deploy the site
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check that the committed dossier page matches its source (report only)
+        continue-on-error: true
+        run: |
+          python -m pip install -r site/requirements.txt
+          python -B site/build_site.py --check
+      - name: Assemble the site (research dossier at the root, white-paper pack under /white-paper/)
+        run: |
+          mkdir -p _site/white-paper
+          cp site/index.html _site/index.html
+          cp -R white-paper/. _site/white-paper/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+      - id: deployment
+        uses: actions/deploy-pages@v5
