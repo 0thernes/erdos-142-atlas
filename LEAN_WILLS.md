@@ -207,7 +207,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 576 rows, 383 marked open
+## finding - 578 rows, 384 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -273,6 +273,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | ASTERR27 | bug | Meta | fixed | verified | FINDINGS.tsv | Replay the errata on a temporary copy and verify that a second run produces no edits. |
 | ASTFIG01 | bug | D-flow | fixed | verified | FINDINGS.tsv | Replay the diagram regression when a cutoff certificate changes. |
 | ASTLEDGER | bug | Meta | fixed | verified | FINDINGS.tsv | Regenerate the ledger and compare its finding IDs and open count with the canonical TSV. |
+| ASTP1CITE | bug | Meta | fixed | verified | FINDINGS.tsv | Run the paper build regression after changing the proof filter. |
 | ASTPAPER | bug | Meta | fixed | verified | FINDINGS.tsv | Replay the rendered-table regressions when changing the parser. |
 | ASTSATROW | bug | Meta | fixed | verified | FINDINGS.tsv | Replay the malformed and mismatched receipt controls whenever the resume format changes. |
 | ATEXCLIP | bug | Meta | fixed | verified | FINDINGS.tsv | Check the four-page TeX rendering separately from the 19-page Markdown edition when changing typography. |
@@ -500,6 +501,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | AS19 | gap | Unknown | fixed | computer-assisted | FINDINGS.tsv | the exact value is proved; classify the two orbits (AX06) |
 | ASATPAR | gap | Unknown | accepted | proof-checked | FINDINGS.tsv | Determine the asymptotic order of the minimum at k=4. Priority: unverified. |
 | ASPB3 | gap | Weird | open | computer-assisted | FINDINGS.tsv | exact value open |
+| AST365 | gap | Everything | open | computer-assisted | FINDINGS.tsv | Find a 65-site witness on the full interval or certify its exclusion. |
 | AST422C | gap | Meta | accepted | proof-checked | FINDINGS.tsv | Connect executable binary parsing, machine bit operations and the complete file traversal to the semantic checker. |
 | AST422K | gap | Meta | accepted | proof-checked | FINDINGS.tsv | Connect a fully kernel-evaluated finite certificate to the block closure hypotheses. |
 | AST422R | gap | Meta | fixed | computer-assisted | FINDINGS.tsv | A kernel evaluation of the complete external blob, or a refinement proof for the binary reader, remains open. |
@@ -1340,7 +1342,7 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 535 |
+| other | 537 |
 | keep | 433 |
 | replay | 86 |
 | close | 30 |
@@ -1370,5 +1372,5 @@ Colliding identifiers: **18**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **1240**.
+Total rows with a stated lean will: **1242**.
 

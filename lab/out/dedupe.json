@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 623,
-    "merged_claims": 623,
+    "input_claims": 625,
+    "merged_claims": 625,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 605,
+      "in": 607,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -494,10 +494,10 @@
   ],
   "stratification": {
     "counts": {
-      "object": 253,
+      "object": 254,
       "construction": 60,
       "asymptotic": 120,
-      "meta": 190
+      "meta": 191
     },
     "reflection_edges": []
   },
@@ -20877,6 +20877,80 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "482a1d6edece95b07cc5cc8216b2f247cd2716912ca588000ec4af5e13c0c326",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "ASTP1CITE",
+      "seat": "GLM",
+      "zone": "Meta",
+      "cls": "bug",
+      "statement": "The P1 proof filter dropped bibliography formatting for citations inside Theorem 5.5 and Proposition 5.8. The filter now passes the original citation nodes to the LaTeX writer.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "4334e5b",
+        "lab/tests/test_paper_build.py test_proof_preserves_natbib_citations_and_a_single_qed",
+        "papers/suite/common/amsthm.lua"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:ASTP1CITE",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "c65fd3399e9cfe0124be1e0df68636764e17efcfb5d55a983730073e0c6a1d3a",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AST365",
+      "seat": "GLM",
+      "zone": "Everything",
+      "cls": "gap",
+      "statement": "A second implementation checked the 365-site ternary deletion census. Every 65-site progression-free set on this interval would omit at least five of the 64 seed sites. The unrestricted SAT retry returned INDETERMINATE.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "crosscheck.py",
+        "d00127a",
+        "lab/szekeres365-neighborhood/README.md",
+        "minisat365.txt",
+        "results.json"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:AST365",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "a70ffc70cbdd425645d588dc2a473fefec2c34c734a2b25aee17d3e3ebd12a5c",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

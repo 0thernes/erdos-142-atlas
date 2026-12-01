@@ -1,5 +1,11 @@
 # Changelog
 
+## December 1, 2026 · Integrated research dossier and paper audit
+
+- Merged the Linux Lean replay, literature update, multi-system dossier, register corrections and paper errata. The live dossier reads the Elsholtz–Roth and Yang evidence labels from the bound register. [Dossier](site/dossier.html) · [Literature update](docs/research/DELTA_20261201.md)
+- Fixed the loss of bibliography citations inside rendered proofs in P1. The regression checks that the proof citation survives the Pandoc filter and the end-of-proof mark appears once. [Regression](lab/tests/test_paper_build.py)
+- Replayed the period-35 cyclic certificate against its archived formula. An independent direct enumeration checked the 365-site deletion census, and a resource-limited search left the unrestricted 65-site question open. [Period-35 receipt](grok-dossier/certs/cyclic_k4_d22/period35-replay.json) · [365-site replay](lab/szekeres365-neighborhood/README.md)
+
 ## December 1, 2026 · Saturation and relaxation errata
 
 - Corrected the public three-term ladder to show all 51 certified cutoffs. Fixed the order-64 group table and linked the four-term computation and five-term proofs. The two corrections are recorded as ASTFIG01 and ASTFIG02.

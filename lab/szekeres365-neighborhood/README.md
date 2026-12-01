@@ -11,8 +11,8 @@ interval length admitting a prescribed number of sites.
 
 **Computer-assisted.** Every 65-element 3-AP-free set in this interval, if one
 exists, shares at most 59 elements with $T$. The [replay](verify.py) checks all
-679,121 ways to remove at most four of its sites. This is one implementation
-and the global question $r_3(365)>64$ remains open in this audit. Earlier
+679,121 ways to remove at most four of its sites. A second implementation
+reproduces the deletion census below. The global question $r_3(365)>64$ remains open in this audit. Earlier
 investigations are recorded under E142-SP-10 in the [atlas gap register](../../research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier/94_gaps_registry.md).
 
 ## Why the local search covers the stated family
@@ -69,3 +69,16 @@ UTF-8 JSON with LF line endings and a terminal newline, has SHA-256
 ~~~sh
 python -B lab/szekeres365-neighborhood/verify.py --database /path/to/DATABASE.TXT
 ~~~
+
+## Independent deletion census and unrestricted SAT retry
+
+**Computer-assisted.** Run `python -B lab/szekeres365-neighborhood/crosscheck.py` to visit every deletion set directly. For each pair of seed sites the program marks its possible midpoint and two extensions. It intersects those pair masks with the pairs left by each deletion, then checks every candidate 65-site support for an integer progression. It compares the full histograms and final counts with the archived JSON. The input is the six-digit ternary seed specified above.
+
+The unrestricted MiniSat retry had 19,865 variables and 71,889 clauses. Its 25-second CPU limit and 512 MB memory limit yielded `INDETERMINATE`. The log records 268,511 conflicts and 57 MB used. This run leaves the global 65-site decision open. [Solver output](minisat365.txt) · [Formula encoder](../astra_audit/verify_grok_encoding.py)
+
+~~~sh
+python -c "import sys; from pathlib import Path; sys.path.insert(0, 'lab/astra_audit'); from verify_grok_encoding import formula; Path('target65.cnf').write_bytes(formula(3,365,65)[0])"
+minisat -cpu-lim=25 -mem-lim=512 target65.cnf result.txt
+~~~
+
+The formula SHA-256 is `36e3ee37021a132aaf329f5771625a6b893ee0f5c3d1c1f3ee741d1426dd4b25`. The archived log SHA-256 is `d212b3f1605acab2046975bc4b1fb013ffb0de4028e085fe80c812c51a5e777d`. Timings and search counts can vary between runs.

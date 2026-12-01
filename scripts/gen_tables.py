@@ -1232,6 +1232,15 @@ add("ASTFIG02", "error", "Everything",
     "site/test_pages.py; lab/astra_heisenberg/README.md; lab/astra_heisenberg/FiveTerm.lean; lab/astra_heisenberg/five_term.py",
     "Check the group operation, distinct-site convention and row and column labels whenever the comparison changes.", "fixed", "verified")
 
+add("ASTP1CITE", "bug", "Meta",
+    "The P1 proof filter dropped bibliography formatting for citations inside Theorem 5.5 and Proposition 5.8. The filter now passes the original citation nodes to the LaTeX writer.",
+    "papers/suite/common/amsthm.lua; lab/tests/test_paper_build.py test_proof_preserves_natbib_citations_and_a_single_qed; 4334e5b",
+    "Run the paper build regression after changing the proof filter.", "fixed", "verified")
+add("AST365", "gap", "Everything",
+    "A second implementation checked the 365-site ternary deletion census. Every 65-site progression-free set on this interval would omit at least five of the 64 seed sites. The unrestricted SAT retry returned INDETERMINATE.",
+    "lab/szekeres365-neighborhood/README.md; crosscheck.py; results.json; minisat365.txt; d00127a",
+    "Find a 65-site witness on the full interval or certify its exclusion.", "open", "computer-assisted")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])
