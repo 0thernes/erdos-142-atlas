@@ -37,6 +37,8 @@ For a Lean result, start from the named declaration and read its hypotheses. The
 
 On the clean research revision `0a9305a`, the original SSD checker passed 69 items and classified 21 as inapplicable. The vendored checker passed 70 and classified 20 as inapplicable. Both passed A24 and A25. Only B02 differed. Both tools inspected the same files, and the rule table contained no textual differences. [Per-rule evidence from both scanners](CLEAN_REPLAY_0a9305a.json)
 
+The later clean revision `c6e9364` reproduced all 90 dispositions from each scanner, including the single B02 difference. Both runs had zero failures, partial results or unknowns. [December 1 comparison on the merged research checkout](CLEAN_REPLAY_c6e9364.json)
+
 
 ## Local research sources outside the release
 
