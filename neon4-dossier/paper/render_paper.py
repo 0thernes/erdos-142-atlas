@@ -40,6 +40,8 @@ def _tex_to_html(expr: str) -> str:
         s,
         flags=re.S,
     )
+    # Escape the formula text before inserting the renderer's own HTML tags.
+    s = html.escape(s, quote=False)
     # Remove sizing / spacing commands
     for tok in [
         r"\left", r"\right", r"\bigl", r"\bigr", r"\Bigl", r"\Bigr",
