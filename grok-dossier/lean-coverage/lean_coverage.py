@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 ORDER = ["proved", "decide", "partial", "statement", "open", "not formalizable now", "not formalizable"]
-BEFORE = {"P5.15": "not formalizable now", "E07": "not formalizable now", "L5.12": "open", "L5.1": "open", "T5.3": "open", "T5.5": "open", "P5.7": "open", "P5.8": "open",
+BEFORE = {"T5.11": "not formalizable now", "P5.15": "not formalizable now", "E07": "not formalizable now", "L5.12": "open", "L5.1": "open", "T5.3": "open", "T5.5": "open", "P5.7": "open", "P5.8": "open",
           "C5.9": "open", "T5.13": "open", "P5.16": "open", "E12": "open", "E19": "open",
           "E24": "open", "E29": "open", "P-2": "open", "P-7": "open", "B3.22L": "open",
           "B3.22U": "open", "B3.23L": None, "B3.23U": None, "RKFIN": "open", "T5.6": "partial"}

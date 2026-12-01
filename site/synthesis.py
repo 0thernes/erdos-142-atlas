@@ -10,10 +10,11 @@ def synthesis_html(root, file_url):
         return f'<a href="{escape(file_url(path), quote=True)}">{escape(title)}</a>'
 
     contributors = json.loads((root / "grok-dossier/pages/contributors.json").read_text(encoding="utf-8"))
-    items = [
-        f'<li><strong>{evidence(lane["source"], lane["name"])}</strong>. {escape(lane["summary"])}</li>'
-        for lane in contributors["lanes"]
-    ]
+    items = []
+    for lane in contributors["lanes"]:
+        citations = " · ".join(evidence(path, title) for title, path in lane["references"])
+        items.append(f'<li><strong>{evidence(lane["source"], lane["name"])}</strong>. '
+                     f'{escape(lane["summary"])} {citations}</li>')
     for lane in contributors["no_evidence"]:
         items.append(f'<li><strong>{escape(lane["name"])}</strong> (reported). The director named this '
                      'workstream. Its individual contribution remains unverified in this edition.</li>')
@@ -38,6 +39,12 @@ def synthesis_html(root, file_url):
         + ' · '.join((evidence("CROSS_MODEL.md", "Cross-model register"),
                      evidence("CLAIMS.md", "Claim and evidence register"),
                      evidence("papers/suite/FRONTIER-ADDENDUM.md", "Frontier addendum"),
-                     evidence("docs/ERRATA.md", "Errata")))
+                     evidence("docs/ERRATA.md", "Errata"),
+                     evidence("BOUND_ZOO.csv", "Bound register"),
+                     evidence("grok-dossier/pages/contributors.json", "Attribution record"),
+                     evidence("seats/astra-constant-replay.md", "555tery construction and replay"),
+                     evidence("grok-dossier/lab/r3_212/model-replay.json", "43-site assignments at 211 and 212"),
+                     '<a href="https://arxiv.org/abs/2603.27045">Raghavan’s preprint</a>',
+                     '<a href="https://arxiv.org/abs/2406.12290">EHPS construction</a>'))
         + '.</p></section>'
     )

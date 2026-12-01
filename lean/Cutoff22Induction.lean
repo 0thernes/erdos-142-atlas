@@ -9,22 +9,25 @@ abbrev History := Nat → Prop
 
 def initial : History := fun a => a = 0
 
-def advance (h : History) (g : Nat) : History :=
-  fun a => a = 0 ∨ (a < 66 ∧ ∃ i, h i ∧ a = g+i)
+def advanceAt (D : Nat) (h : History) (g : Nat) : History :=
+  fun a => a = 0 ∨ (a < 3*D ∧ ∃ i, h i ∧ a = g+i)
 
-def Legal (h : History) (g : Nat) : Prop :=
-  ∀ d, g ≤ d → d ≤ 22 → ¬ (h (d-g) ∧ h (2*d-g) ∧ h (3*d-g))
+/-- Age update at the original cutoff. -/
+abbrev advance := advanceAt 22
 
-structure Closed (label : History → Nat → Prop) (p q M : Nat) : Prop where
+def Legal (h : History) (g : Nat) (D : Nat := 22) : Prop :=
+  ∀ d, g ≤ d → d ≤ D → ¬ (h (d-g) ∧ h (2*d-g) ∧ h (3*d-g))
+
+structure Closed (label : History → Nat → Prop) (p q M : Nat) (D : Nat := 22) : Prop where
   initialLabel : ∃ s, label initial s ∧ q ≤ p+s
   bounded : ∀ h s, label h s → s ≤ M
-  transition : ∀ h s t, label h s → p*t < s → Legal h (t+1) →
-    ∃ u, label (advance h (t+1)) u ∧ s+q ≤ u+p*(t+1)
+  transition : ∀ h s t, label h s → p*t < s → Legal h (t+1) D →
+    ∃ u, label (advanceAt D h (t+1)) u ∧ s+q ≤ u+p*(t+1)
 
 private def At (w : List Bool) (i : Nat) : Prop := w[i]? = some true
 
-private theorem tail_admissible {b : Bool} {w : List Bool}
-    (ok : CutoffDensity.Admissible 4 22 (b::w)) : CutoffDensity.Admissible 4 22 w := by
+private theorem tail_admissible {D : Nat} {b : Bool} {w : List Bool}
+    (ok : CutoffDensity.Admissible 4 D (b::w)) : CutoffDensity.Admissible 4 D w := by
   intro start d hd hD hall
   apply ok (start+1) d hd hD
   intro j
@@ -36,9 +39,9 @@ word. This one-sided invariant also holds when a nonpositive prefix is reset. -/
 private def Embedded (w : List Bool) (t : Nat) (h : History) : Prop :=
   ∀ i, h i → At w (t+i)
 
-private theorem legal_of_embedded {w : List Bool} {t : Nat} {h : History}
-    (embed : Embedded w t h) (ok : CutoffDensity.Admissible 4 22 (true::w)) :
-    Legal h (t+1) := by
+private theorem legal_of_embedded {D : Nat} {w : List Bool} {t : Nat} {h : History}
+    (embed : Embedded w t h) (ok : CutoffDensity.Admissible 4 D (true::w)) :
+    Legal h (t+1) D := by
   intro d hg hd ⟨h1,h2,h3⟩
   have atPoint (x : Nat) (hx : t+1 ≤ x) (hit : h (x-(t+1))) : At (true::w) x := by
     have old := embed _ hit
@@ -54,8 +57,8 @@ private theorem legal_of_embedded {w : List Bool} {t : Nat} {h : History}
   · simpa [hj, At] using atPoint (2*d) (by omega) h2
   · simpa [hj, At] using atPoint (3*d) (by omega) h3
 
-private theorem advance_embedded {w : List Bool} {t : Nat} {h : History}
-    (embed : Embedded w t h) : Embedded (true::w) 0 (advance h (t+1)) := by
+private theorem advance_embedded {D : Nat} {w : List Bool} {t : Nat} {h : History}
+    (embed : Embedded w t h) : Embedded (true::w) 0 (advanceAt D h (t+1)) := by
   intro a ha
   rcases ha with rfl | ⟨_, i, hit, rfl⟩
   · rfl
@@ -68,10 +71,10 @@ private def Invariant (label : History → Nat → Prop) (p q : Nat) (w : List B
 /-- Read the word from right to left. If its surplus is nonpositive, the
 next one can start a fresh path. Otherwise the certificate pays for the gap
 since the previous one. No finite upper bound on the word length is used. -/
-theorem all_words {label : History → Nat → Prop} {p q M : Nat}
-    (cert : Closed label p q M) (w : List Bool) (ok : CutoffDensity.Admissible 4 22 w) :
+theorem all_words {label : History → Nat → Prop} {p q M D : Nat}
+    (cert : Closed label p q M D) (w : List Bool) (ok : CutoffDensity.Admissible 4 D w) :
     q*w.count true ≤ p*w.length+M := by
-  have inv (v : List Bool) (ad : CutoffDensity.Admissible 4 22 v) : Invariant label p q v := by
+  have inv (v : List Bool) (ad : CutoffDensity.Admissible 4 D v) : Invariant label p q v := by
     induction v with
     | nil => exact Or.inl (by simp)
     | cons b v ih =>
@@ -100,7 +103,7 @@ theorem all_words {label : History → Nat → Prop} {p q M : Nat}
           · exact False.elim (paid already)
           · have gapBound : p*t < s := by omega
             obtain ⟨u,newLabel,ineq⟩ := cert.transition h s t lab gapBound (legal_of_embedded embed ad)
-            refine ⟨0,advance h (t+1),u,newLabel,advance_embedded embed,?_⟩
+            refine ⟨0,advanceAt D h (t+1),u,newLabel,advance_embedded embed,?_⟩
             simp [Nat.mul_add] at ineq ⊢
             omega
   rcases inv w ok with nonpos | ⟨t,h,s,lab,_,bound⟩
@@ -163,7 +166,7 @@ theorem closed_of_check {rows : List Row} {p q M : Nat} (hp : 0 < p)
     refine ⟨u.2,⟨u,hu,?_,rfl⟩,hscore⟩
     funext a
     apply propext
-    simp only [advance, ages, hages, nextAges, List.mem_cons,
+    simp only [advance, advanceAt, ages, hages, nextAges, List.mem_cons,
       List.mem_filter, List.mem_map, decide_eq_true_eq]
     grind
 

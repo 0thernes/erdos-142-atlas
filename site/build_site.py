@@ -51,8 +51,7 @@ PUBLIC_TITLE = "Erd\u0151s #142 Research Dossier"
 DESCRIPTION = ("A research dossier on Erd\u0151s Problem #142, the asymptotic formula for r_k(N): "
                "the bounds for every k, the 2026 AI claims and their grades, and registers of every "
                "conflict and gap. AI-assisted, not peer-reviewed.")
-CREDIT = "A multi-AI collaboration directed by Alexander S. Donahue (0thernes)."
-SYSTEMS = '<a href="index.html#research-synthesis">Contributors and supporting evidence</a>'
+CREDIT = "A multi-AI research collaboration directed by Alexander S. Donahue (0thernes)."
 SHORT = {
     1: "Bottom line", 2: "The problem, exactly", 3: "Frontier tables", 4: "The 2026 AI wave",
     5: "Does a formula exist?", 6: "The ratio question", 7: "Constructions and walls",
@@ -130,7 +129,7 @@ FIGURE = """
     <span class="tick" style="left:33.3333%">1/6</span>
     <span class="tick last" style="left:100%">1/2</span>
   </div>
-  <figcaption>Here \u03b8\u2083 is any limiting value of log log(N/r\u2083(N)) / log log N, the exponent of the shortfall, drawn to scale from 0 to 1/2. Upper bounds on r\u2083 move the left end: 1/12 is Kelley and Meka's refereed bound, 1/9 is an arXiv-only preprint, and 1/6 is Raghavan's unrefereed preprint. Behrend-type constructions fix the right end at 1/2. Whether a single \u03b8\u2083 exists is open, and an asymptotic formula needs far more than this exponent.</figcaption>
+  <figcaption>Here \u03b8\u2083 is any limiting value of log log(N/r\u2083(N)) / log log N, the exponent of the shortfall, drawn to scale from 0 to 1/2. Upper bounds on r\u2083 move the left end: 1/12 is Kelley and Meka's refereed bound, 1/9 is an arXiv-only preprint, and 1/6 is Raghavan's unrefereed preprint. Behrend-type constructions give an upper bound of 1/2 on every such limiting value. Whether a single \u03b8\u2083 exists is open, and an asymptotic formula needs far more than this exponent.</figcaption>
 </figure>
 """
 
@@ -174,6 +173,9 @@ a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 2px
 .masthead { display: grid; gap: 1rem; padding-bottom: 1.6rem; margin-bottom: 1.9rem; border-bottom: 1px solid var(--line); }
 .notice { justify-self: start; margin: 0; padding: .4rem .7rem; border-radius: 4px; background: var(--warn-soft); color: var(--warn); font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
 h1 { margin: 0; max-width: 24em; font: 700 clamp(1.75rem, 1.15rem + 2.4vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.status dl { margin: .5rem 0 1rem; }
+.status dt { margin-top: .85rem; font-weight: 650; }
+.status dd { margin: .15rem 0; }
 .status { margin: 0; max-width: var(--measure); padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; line-height: 1.55; }
 .current { max-width: none; border-color: var(--accent); background: var(--accent-soft); }
 .current h2 { margin: 0 0 .55rem; font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
@@ -386,17 +388,13 @@ def current_status_html() -> str:
         _fmt_counts(fs, ["open", "fixed", "accepted", "refuted", "unknown"]),
     )
     cake = "%d/%d" % (f["cake_verified"], f["cake_claimed"])
-    r3 = "unchecked; this repository has no certifying proof log"
-    for row in f["inventory"]:
-        if row.get("id") == "R3_212":
-            note = (row.get("note") or "").split(";")[0].strip()
-            label = row.get("label") or "unchecked"
-            r3 = "%s. %s" % (label, note) if note else label
-            break
+    has_model = any(row.get("id") == "R3_43_MODEL" for row in f["inventory"])
+    r3 = ("A complete satisfying assignment certifies 43 sites in [1,212]. "
+          if has_model else "A 43-site progression-free set gives a lower bound. ")
+    r3 += "The 44-site threshold remains open in the atlas. The possible values are 43 and 44."
     rows = [
         ("Erd\u0151s #142",
-         "Open. Nothing here is a proof of an asymptotic formula, or of an order of magnitude, "
-         "for r_k(N) at any k \u2265 3."),
+         "Open for each fixed k ≥ 3. The target is an explicit function asymptotic to r_k(N). The β entries below restrict the allowed common differences."),
         ("\u03b2_4(22)",
          "%s, %s (%s; register %s). A weaker 23/55 upper certificate remains valid but is not tight."
          % (b22["bound"], b22["type"], b22["label"], b22["id"])),
@@ -407,17 +405,18 @@ def current_status_html() -> str:
          "Exact through D = 51 (computer-assisted; register %s). At D = 52 the window is "
          "14/65 \u2264 \u03b2_3(D) \u2264 11/48 (register %s)."
          % (b351["id"], b352["id"])),
-        ("k = 3 defect exponent",
-         "The refereed Kelley–Meka bound gives the lower endpoint 1/12. Raghavan’s preprint "
-         "(arXiv:2603.27045) gives 1/6. Behrend-type constructions give the upper endpoint 1/2. "
-         "Existence of an exponent limit remains open."),
-        ("k = 3 construction",
-         "%s (%s, register %s)." % (f["r3_construction"]["bound"],
-                                    f["r3_construction"]["label"], f["r3_construction"]["id"])),
+        ("k = 3 literature",
+         "The refereed Kelley–Meka bound gives a lower endpoint of 1/12 for the defect exponent. "
+         "Raghavan's preprint (Theorem 1.4) gives the upper bound with exponent 1/6 on "
+         "log N / log log N. The resulting defect-exponent window is [1/6, 1/2]. "
+         "EHPS obtained the Behrend-type coefficient 2√ln(24/7). "
+         "For every C > 2√ln(250/73), 555tery's Lean-checked construction gives "
+         "r_3(N) ≥ N exp(−C√ln N) for all sufficiently large N (B001, %s; %s)."
+         % (f["r3_construction"]["id"], f["r3_construction"]["label"])),
         ("SAT certificates",
          "Archived checker receipts: %s finite r_k(N) upper-bound cases. This site build does not replay the proofs." % cake),
         ("Lean coverage",
-         "%d rows: %s. Open statements are recorded in GrokChallenges.lean as definitions and "
+         "%d rows in the Grok paper-coverage table: %s. Open statements are recorded in GrokChallenges.lean as definitions and "
          "propositions, with no sorry."
          % (f["coverage_total"], cov_txt)),
         ("Findings register", find_txt + " in FINDINGS.tsv."),
@@ -485,7 +484,7 @@ def companion_body(title: str, active: str, inner: str) -> str:
   <p class="notice">AI-assisted working document, not peer-reviewed.</p>
   <h1>%s</h1>
   <p class="meta">%s</p>
-  <p class="meta">%s</p>
+  <p class="meta"><a href="index.html#research-synthesis">Contributions and evidence</a></p>
 </header>
 <main class="doc">
 <article class="prose companion">
@@ -498,7 +497,7 @@ def companion_body(title: str, active: str, inner: str) -> str:
 </main>
 </div>
 </div>
-""" % (sitebar_html(active), typeset(title), esc(CREDIT), SYSTEMS, inner,
+""" % (sitebar_html(active), typeset(title), esc(CREDIT), inner,
        esc(file_url("site/build_site.py")), esc(release_url()), esc(atlas_version()))
 
 
@@ -820,7 +819,7 @@ def build():
   <p class="notice">%(banner)s</p>
   <h1>%(h1)s</h1>
   <p class="status">%(status)s</p>
-  <p class="meta">%(credit)s %(systems)s</p>
+  <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s
   <p class="meta">%(asof)sThe status box above is generated from the live registers at this revision. Later work is also on the companion pages and in the commit history.</p>
 </header>
@@ -841,7 +840,7 @@ def build():
 </article>
 <footer class="colophon">
   <p>%(banner)s</p>
-  <p>This page is generated by <a href="%(builder)s"><code>site/build_site.py</code></a> from <a href="%(report)s">the archived narrative source</a> (SHA-256 <code>%(sha)s</code>) and the live registers. Links with a dotted underline open files in the repository. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>. Tagged edition: <a href="%(release)s">v%(version)s</a>.</p>
+  <p>This page is generated by <a href="%(builder)s"><code>site/build_site.py</code></a> from <a href="%(report)s">the archived narrative source</a> (SHA-256 <code>%(sha)s</code>) and the live registers. Links with a dotted underline open files in the repository. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>. <a href="%(release)s">Release v%(version)s</a>.</p>
   <p><a href="#top">Back to top</a></p>
 </footer>
 </main>
@@ -853,7 +852,7 @@ def build():
         "sitebar": sitebar_html("index.html", notes_url),
         "banner": esc(banner), "h1": h1_html,
         "status": status_html, "current": current_status_html(),
-        "credit": esc(CREDIT), "systems": SYSTEMS, "asof": esc(asof),
+        "credit": esc(CREDIT), "asof": esc(asof),
         "toc_full": toc(True), "toc_flat": toc(False), "body": body_html,
         "builder": esc(file_url("site/build_site.py")),
         "report": esc(file_url("reports/Erd\u0151s 142 Opus research dossier.md")), "sha": sha,

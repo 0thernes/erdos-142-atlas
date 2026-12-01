@@ -16,6 +16,7 @@ on:
       - 'docs/ERRATA.md'
       - 'seats/**'
       - 'erdos142-codex-computation/README.md'
+      - 'grok-dossier/lab/r3_212/model-replay.json'
       - 'lab/out/beta3.csv'
       - 'lab/fixed_index_density/README.md'
       - 'lab/cutoff22-future/README.md'

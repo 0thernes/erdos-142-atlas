@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 608,
-    "merged_claims": 608,
+    "input_claims": 610,
+    "merged_claims": 610,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 591,
+      "in": 593,
       "out": 15,
       "unknown": 0,
       "conflict": 2
@@ -494,10 +494,10 @@
   ],
   "stratification": {
     "counts": {
-      "object": 248,
+      "object": 249,
       "construction": 59,
       "asymptotic": 120,
-      "meta": 181
+      "meta": 182
     },
     "reflection_edges": []
   },
@@ -20329,6 +20329,78 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "ccfcf30805f36750bec68c70275e0e00a815607787c48b472f566fea842496e0",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "CDXBLOCK",
+      "seat": "GLM",
+      "zone": "D-flow",
+      "cls": "gap",
+      "statement": "The compressed-history block induction now handles arbitrary cutoffs. At cutoff 23 the initial and repeating checkpoint obligations imply the density 11/27 for every cutoff from 23 through 26. For each positive cutoff D the last pending-endpoint bit can affect legal extensions.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/cutoff22-future/Compression.lean: last_pending_bit_necessary",
+        "lab/cutoff23-26/README.md",
+        "lean/Cutoff23Plateau.lean: exact_of_checkpoints"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/cutoff22-future/Compression.lean: last_pending_bit_necessary\",\"lab/cutoff23-26/README.md\",\"lean/Cutoff23Plateau.lean: exact_of_checkpoints\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "6fb08adbde9300ac7583dcd7551a1c8430729644d9e559b23c2d6a9824209477",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "CDXMODEL",
+      "seat": "GLM",
+      "zone": "Meta",
+      "cls": "bug",
+      "statement": "At target zero the SAT encoder omitted its stated reflection constraint. The repaired encoder passes exhaustive small-model checks. Complete assignments for 43 sites pass all clauses of the production formulas at N=211 and N=212.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "grok-dossier/lab/r3_212/check_model.py",
+        "grok-dossier/lab/r3_212/model-replay.json",
+        "lab/tests/test_r3_frontier_model.py"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"grok-dossier/lab/r3_212/check_model.py\",\"grok-dossier/lab/r3_212/model-replay.json\",\"lab/tests/test_r3_frontier_model.py\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "f5217ab0871ecd82c3580fe58c8fb2e3c13c708e87d8b59de807e57e751cf229",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

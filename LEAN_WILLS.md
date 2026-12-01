@@ -193,7 +193,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 561 rows, 381 marked open
+## finding - 563 rows, 381 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -259,6 +259,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | ASTLEDGER | bug | Meta | fixed | verified | FINDINGS.tsv | Regenerate the ledger and compare its finding IDs and open count with the canonical TSV. |
 | ASTPAPER | bug | Meta | fixed | verified | FINDINGS.tsv | Replay the rendered-table regressions when changing the parser. |
 | ATEXCLIP | bug | Meta | fixed | verified | FINDINGS.tsv | Check the four-page TeX rendering separately from the 19-page Markdown edition when changing typography. |
+| CDXMODEL | bug | Meta | fixed | computer-assisted | FINDINGS.tsv | A 44-site model or a checked impossibility certificate is still required to settle r_3(212). |
 | GR21 | bug | Meta | open | verified | FINDINGS.tsv | prefix conflicts as K or X-CONF; this seat uses CP for proposals |
 | GR216 | bug | Meta | fixed | verified | FINDINGS.tsv | Copy GrokWitness.lean into the shard directory and compile the relative path. Re-run grok-lean-core. |
 | GR48 | bug | Uncanny Valley | fixed | derived | FINDINGS.tsv | use as gate for any 'proof' submission |
@@ -521,6 +522,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | C23 | gap | Illogical | open | derived | FINDINGS.tsv | encode |
 | C25 | gap | Creepy | open | derived | FINDINGS.tsv | enumerate |
 | C28 | gap | Creepy | open | computer-assisted | FINDINGS.tsv | asymptotic? |
+| CDXBLOCK | gap | D-flow | fixed | proof-checked | FINDINGS.tsv | Kernel evaluation of the numerical checkpoint closure remains open. |
 | D01 | gap | Distorted | fixed | verified | FINDINGS.tsv | retain historical coverage |
 | D03 | gap | Unknown | fixed | computer-assisted | FINDINGS.tsv | exact plateau through D=26 |
 | D05 | gap | Unknown | open | derived | FINDINGS.tsv | prove/test |
@@ -799,7 +801,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | EPROV | lean | P1 §8 | not formalizable | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: priority, citation, licence, provenance or process statements, not mathematics |
 | FC142 | lean | P1 §5 | statement | reported | grok-dossier/lean-coverage/coverage.tsv | supply the proof, or state the missing input as an explicit hypothesis and record it as a conditional claim The note says: the open problem |
 | L5.1 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Mathlib; CI job grok-lean-ci |
-| L5.12 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: The SA value is subadditive and has the two base bounds. The indicator lower bound is recorded as a Lean proposition. |
+| L5.12 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Rounds 6–7: U(N) is defined as the SA_R2 degree-3 moment LP on {0..N-1}. U(1)≤1, U(3)≤2, and U(a+b)≤U(a)+U(b) are proved (standard axioms only; theorem U_subadditive). Helpers for $r_3(N)\le U(N)$ (atomVal_indicator, exists_maxCard_witness, the Icc-to-range shift) are kernel-checked; the integral-point theorem remains GrokU.Stmt_r3_le_U. |
 | L5.2 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: general $k,D$ not stated in Lean |
 | P-2 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes The note says: the five printed per-site bounds are ≥ the certified fractions; every printed bound is also re-checked by papers/suite/tools/check_numbers.py |
 | P-7 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
@@ -814,7 +816,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | P5.8 | lean | P1 §5 | statement | reported | grok-dossier/lean-coverage/coverage.tsv | supply the proof, or state the missing input as an explicit hypothesis and record it as a conditional claim The note says: depends on an unrefereed analytic bound; proof needs real-analysis estimates not yet written |
 | RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: cake_lpr is HOL4-verified but outside Lean; the CNF encoder is trusted |
 | T5.10 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: the matching dual (upper) certificate is checked in exact rationals by Python, not Lean |
-| T5.11 | lean | P1 §5 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: the separating value comes from a floating-point SDP solve; no exact PSD certificate exists to check |
+| T5.11 | lean | P1 §5 | open | reported | grok-dossier/lean-coverage/coverage.tsv | review the row and record the next move The note says: The external rational certificates in lab/astra_psd_onset and lab/astra_psd_cut establish the threshold and bound the first separated value. A Lean proof of the separation theorem is open. |
 | T5.13 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Neon and Eshkol check the rational duals externally. The SA value and subadditivity are defined in Lean (L5.12). A general dual-certificate checker for this LP is open. |
 | T5.17 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: combinatorial constructions proved; asymptotic packaging not |
 | T5.18 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: core Lean, five kernels (Neon C32) |
@@ -1341,5 +1343,5 @@ Colliding identifiers: **18**.
 | re-read | 31 |
 | repeat | 31 |
 
-Total rows with a stated lean will: **1211**.
+Total rows with a stated lean will: **1213**.
 

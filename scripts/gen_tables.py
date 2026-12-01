@@ -1113,6 +1113,18 @@ add("ASTBLOB", "issue", "Meta",
     "The pinned inventory used to retain every Git blob in memory. Streaming distinct objects now preserves all four reports byte for byte on c124b52. An independent Git tar export matched the path, byte length and SHA-256 for every one of the 1687 files.",
     "scripts/audit_inventory.py; scripts/test_source_inventory.py; docs/research/INVENTORY_REPLAY.md",
     "Repeat the archive comparison when changing Git input handling.", "fixed", "computer-assisted")
+add(
+    "CDXBLOCK", "gap", "D-flow",
+    "The compressed-history block induction now handles arbitrary cutoffs. At cutoff 23 the initial and repeating checkpoint obligations imply the density 11/27 for every cutoff from 23 through 26. For each positive cutoff D the last pending-endpoint bit can affect legal extensions.",
+    "lean/Cutoff23Plateau.lean: exact_of_checkpoints; lab/cutoff22-future/Compression.lean: last_pending_bit_necessary; lab/cutoff23-26/README.md",
+    "Kernel evaluation of the numerical checkpoint closure remains open.", "fixed", "proof-checked",
+)
+add(
+    "CDXMODEL", "bug", "Meta",
+    "At target zero the SAT encoder omitted its stated reflection constraint. The repaired encoder passes exhaustive small-model checks. Complete assignments for 43 sites pass all clauses of the production formulas at N=211 and N=212.",
+    "grok-dossier/lab/r3_212/model-replay.json; grok-dossier/lab/r3_212/check_model.py; lab/tests/test_r3_frontier_model.py",
+    "A 44-site model or a checked impossibility certificate is still required to settle r_3(212).", "fixed", "computer-assisted",
+)
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
