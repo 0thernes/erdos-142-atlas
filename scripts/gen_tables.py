@@ -250,6 +250,16 @@ BOUNDS.extend([
      "Tianchi Yang 2026 (preprint, submitted 2026-11-29)", "counting",
      "outlined application of hypergraph containers with deferred constraints, not a full proof; earlier: log a_k(n) = O_k(r_k(n)) for infinitely many n (Balogh-Liu-Sharifzadeh), for all n with constant one for infinitely many n when k >= 5 (Morris-Ortega-Rue)",
      "reported", "arXiv:2611.39808v1 Sec. 5.2, Thm 5.2 (read 2026-12-01)"),
+    ("STR01", "k=3",
+     "r_3(N) >= N exp(-(C'+o(1)) sqrt(ln N)) with C' = sqrt(2 ln(1/mu)) = 2.21992685... (printed 2.219927)",
+     "Strjker 2026 (Zenodo software record, 29 Nov 2026)", "lower",
+     "18-cell 4-D torus block; exact volume mu = 44111015246018168349116613089/518400000000000000000000000000 > (7/24)^2 = 49/576; improves EHPS 2.220039 (B008) but is weaker than 555tery 2.219010 (B050) and than Elsholtz-Roth C' < 2.17035 (ERB01); exponent stays 1/2; volume-to-constant arithmetic checked 2026-12-01 (Grok); construction and Lean not re-derived here",
+     "reported", "doi:10.5281/zenodo.24664164 (v1.0.0, record and title read 2026-12-01); github.com/dhrstrijker/erdos-142-d4-block"),
+    ("STR02", "k=3",
+     "r_3(N) >= N 2^(-(C+o(1)) sqrt(log_2 N)) with C = sqrt(2 log_2(1/mu)) = 2.66640388... (printed 2.666404)",
+     "Strjker 2026 (Zenodo software record, 29 Nov 2026)", "lower",
+     "base-2 form of STR01; previous EHPS constant 2.666539 (B009); weaker than Elsholtz-Roth C < 2.60685 (ERB02)",
+     "reported", "doi:10.5281/zenodo.24664164 (v1.0.0); same volume as STR01"),
 ])
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
@@ -1135,6 +1145,12 @@ add('GR217', 'issue', 'Meta',
     'The Neon white paper still states that four-term cutoff 22 is the bracket [11/27, 23/55] and that both exact cutoff densities remain open. That is stale: the atlas established β_4(22)=16/39 (computer-assisted) and β_3(52) remains the open bracket [14/65, 11/48]. neon4-dossier/CLAIMS.md already has a dated 1 December 2026 C38 update for 16/39, but neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md (and the HTML render, paragraph “Exact cutoff densities”) was not updated. The same current-bound wording 11/27 ≤ β_4(22) ≤ 7/16 also remains in neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md and seats/neon-report.md. 23/55 and 7/16 stay valid weaker certificates.',
     'neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md; neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html; neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md; seats/neon-report.md; compare neon4-dossier/CLAIMS.md (dated C38 update) and papers/suite/FRONTIER-ADDENDUM.md',
     'Fix the Neon white paper and the leftover current-bound wording in the Tsotchke bridge note and seats/neon-report so they record β_4(22)=16/39 as computer-assisted, keep 23/55 and 7/16 as valid weaker certificates, and match the dated C38 update already in CLAIMS.md.', 'open', 'verified')
+
+add('GR218', 'gap', 'Bounds',
+    'LC03 (docs/research/AUDIT_20261201_laneC.tsv) recorded that BOUND_ZOO had no row for Elsholtz-Roth arXiv:2611.40206v1 or for Strjker C=2.219927. Elsholtz-Roth is already in the zoo as ERB01-ERB04 (reported). This row adds Strjker. The Zenodo software record doi:10.5281/zenodo.24664164 (v1.0.0, published 29 Nov 2026; title and DOI confirmed on 1 Dec 2026; the GitHub repo dhrstrijker/erdos-142-d4-block returns HTTP 200) states an 18-cell 4-D block of exact volume mu=44111015246018168349116613089/518400000000000000000000000000. Independent 30-digit arithmetic gives sqrt(2 ln(1/mu))=2.21992685... printed 2.219927 and the base-2 form sqrt(2 log_2(1/mu))=2.66640388... printed 2.666404, and mu>49/576. The construction, overlap certificates and Lean claims were not re-derived here. The constant sits between 555tery 2.219010 (B050, better) and EHPS 2.220039 (B008, worse), and is superseded as best by ERB01. Label reported. Corrects: LC03.',
+    'doi:10.5281/zenodo.24664164; github.com/dhrstrijker/erdos-142-d4-block; reports/Erdős 142 Opus research dossier.md §4.4; BOUND_ZOO STR01-STR02; papers/suite/tools/check_constants.py',
+    'none for the zoo row; an independent Lean replay of the construction remains open',
+    'fixed', 'reported')
 
 
 # LEAN: five rows shipped with the placeholder disposition 'none'.  Give each a real

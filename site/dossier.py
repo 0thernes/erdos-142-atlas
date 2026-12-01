@@ -518,7 +518,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["C = 2\u221a(2 ln 2) \u2248 2.354820", "Behrend 1946", "refereed", zlab("B010"), "literature", "B010"],
         ["C = 2\u221a(ln(24/7)) \u2248 2.220039", "Elsholtz\u2013Hunter\u2013Proske\u2013Sauermann (arXiv:2406.12290)", "accepted per author pages; unpublished", zlab("B008"), "literature", "B008"],
         ["any C &gt; 2\u221a(ln(250/73)) \u2248 2.219010", "555tery (Lean; credited to ChatGPT-6.2 on Cairn)", "GitHub; Cairn status \u201cproof unverified\u201d", zlab("B050"), "Astra (GPT) local Lean replay, same family as the credited author; constant recomputed in a Claude workflow", "B050"],
-        ["C = 2.219927", "Strjker (Zenodo 24664164; Claude and Gemini agents)", "software record; existential Lean v2", lab("reported"), "Claude workflow reproduced the volume; no non-Claude check recorded", "report \u00a74.4"],
+        ["C = 2.219927", "Strjker (Zenodo 24664164; Claude and Gemini agents)", "software record; existential Lean v2", lab("reported"), "volume-to-constant arithmetic checked 1 Dec 2026 (Grok); construction not re-derived here", "STR01, STR02"],
         [f"Natural-log coefficient C′ &lt; {natural_ceiling} (base-2 coefficient C &lt; {binary_ceiling})", "Elsholtz\u2013Roth, arXiv:2611.40206v1 (30 Nov 2026)", "preprint", zlab("ERB01"), "Lane E read the abstract and theorem statements and checked the conversion", "ERB01, ERB02"],
     ]
     rows3u = [[a, b, p, l, chk, '<code>%s</code>' % esc(i) if i.startswith(("B", "A")) else esc(i)] for a, b, p, l, chk, i in k3_upper]
