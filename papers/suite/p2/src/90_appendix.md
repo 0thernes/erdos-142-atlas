@@ -1,11 +1,11 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `a5b7dce3476e1a418d02f9b45ecc25e619b833d2`. The source commit identifies the input artifacts for this rendering.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`  
-  `14c01f1b33dc5776b363c953ad06899ab804309117a85dca31998a0566d3fe40`
+  `afacea0ae973b793154270bd486c5f1206e3131b9bc5c89c44e64add6ac7d390`
 - `BOUND_ZOO.csv`  
   `59647c9895989466006198e2a0c96057d3fd5f6963920180caf8f5384ebe698f`
 - `ZONES.csv`  
@@ -13,22 +13,22 @@ These SHA-256 values identify Git blob bytes at source commit `b3ade4c53ee41fa46
 - `PORTALS.csv`  
   `a7f6a59579edf21da172a1d0b453b5187f8ee3f95deb0692565b2e8f8fc35358`
 - `scripts/gen_tables.py`  
-  `855a148f3dcb9e9d31399c95eca62519fdeade46d2e8608ed7b1cf2a641292d5`
+  `cd73943b06c7c2525fc49087def59d8007ec6100d9af02a34a6fa3bcc90271d8`
 - `lab/dedupe.py`  
   `b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8`
 - `lab/out/dedupe.json`  
-  `009260d3902c5d9c2deaf83a8a0e104d11ebaa6ae07b6ba8671831b7a34d956a`
+  `e69692baae7aa40a541a801251d5af579c9ad6a748ea970a2d2dcbc7ee0d6261`
 
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `409684dc34aec3ee0688da690c6a0fefcbfc0ccdd80fda6a96d810616e938934`
+  `853062cb762d052bb8a7e3dbc8abfe1904bfe8c92230d3226d80a62c1184f3c7`
 - `RELEASE_MANIFEST.sha256`  
-  `27946e96c038908b94f9550402c2476fee2bf379480f2c41cae0eea72319594b`
+  `5c9924def69ef88eed452671dfe87ecb0706770163fc1691185b8289200b4369`
 - `data/MANIFEST.sha256`  
-  `a82a1cb7cc0cab848629b83f5e7c9fa2799b478886a258b9cbb0bd87dea9e14a`
+  `bd3394b4a05e6c8e00d45c24d41a71e89b17a99f93b50d28c48efa28b4c4b672`
 - `grok-dossier/MANIFEST.sha256`  
-  `38d130f2c2dd445b2115cc8a580b32b05b7cd39ce5423318f0b0a3c980595467`
+  `79d7094caba9252f6c49edd071c2c6b3f8dfa23bc5bc0df2ca470f7f42c55728`
 - `grok-dossier/lab/MANIFEST.sha256`  
   `4be0a840c19c030263142707138d405088ede22db31ac2060589b7bc3fbf09c1`
 

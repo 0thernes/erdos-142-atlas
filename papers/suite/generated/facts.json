@@ -47,8 +47,8 @@
   "bound_zoo_rows": 124,
   "claim_evidence_claims": 36,
   "claim_evidence_lean_files": 16,
-  "commit": "b3ade4c",
-  "commits": 271,
+  "commit": "a5b7dce",
+  "commits": 279,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -73,8 +73,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 580,
-   "merged_claims": 580,
+   "input_claims": 582,
+   "merged_claims": 582,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -88,17 +88,17 @@
   "dedupe_strata": {
    "asymptotic": 118,
    "construction": 58,
-   "meta": 160,
+   "meta": 162,
    "object": 244
   },
   "findings_by_class": {
    "blindspot": 49,
-   "bug": 18,
+   "bug": 19,
    "concern": 46,
    "conflict": 31,
    "dilemma": 9,
    "error": 97,
-   "gap": 130,
+   "gap": 131,
    "hole": 13,
    "issue": 95,
    "problem": 45
@@ -108,11 +108,11 @@
    "conjecture": 5,
    "derived": 136,
    "paper-only": 1,
-   "proof-checked": 18,
+   "proof-checked": 19,
    "reported": 61,
    "speculation": 6,
    "unverified": 2,
-   "verified": 184
+   "verified": 185
   },
   "findings_by_owner": {
    "Astra lane": 53,
@@ -121,12 +121,12 @@
    "MCode lane": 39,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
-   "Unattributed (shared scripts/gen_tables.py)": 58
+   "Unattributed (shared scripts/gen_tables.py)": 60
   },
   "findings_by_status": {
    "accepted": 55,
-   "fixed": 85,
-   "open": 380,
+   "fixed": 88,
+   "open": 379,
    "refuted": 12,
    "unknown": 1
   },
@@ -141,7 +141,7 @@
    "Illogical": 48,
    "Insane": 1,
    "Irrational": 7,
-   "Meta": 97,
+   "Meta": 99,
    "N-flow": 5,
    "Nonsense": 5,
    "Nothing": 5,
@@ -155,7 +155,7 @@
    "Weird": 43,
    "beta-ladder": 2
   },
-  "findings_rows": 533,
+  "findings_rows": 535,
   "inventory": {
    "\"reports": 1,
    "\"research_notes": 186,
@@ -188,7 +188,7 @@
    "fenced_sorries": 18,
    "proved_files": 51,
    "proved_sorries": 0,
-   "proved_theorems": 509
+   "proved_theorems": 510
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,
@@ -235,7 +235,7 @@
    "items": 32,
    "open": 0
   },
-  "register_findings_closed": 152,
+  "register_findings_closed": 155,
   "register_sweep": {
    "closed": 19,
    "handed off": 12,

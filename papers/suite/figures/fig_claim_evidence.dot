@@ -29,7 +29,6 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "P5.8" -> "external unrefereed bound" [style=dashed];
 "C5.9" [fillcolor="#1b9e77", label="C5.9 (proved)"];
 "C5.9" -> "grok-dossier/lean-ci/proofs/GrokCor59.lean";
-"C5.9" -> "external unrefereed bound" [style=dashed];
 "T5.10" [fillcolor="#fdb863", label="T5.10 (partial)"];
 "T5.10" -> "neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean";
 "T5.10" -> "exact-rational Python verifiers" [style=dashed];

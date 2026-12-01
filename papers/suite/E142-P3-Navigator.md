@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,584 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `a5b7dce3476e1a418d02f9b45ecc25e619b833d2`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,584 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -36,9 +36,9 @@ defect exponent converges remains open \[P1, §2\].
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 533 findings rows, a bound zoo of 124 entries,
+At this release it holds 535 findings rows, a bound zoo of 124 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 271 commits.
+between seats, and 279 commits.
 
 **What is new, and how new.** Everything new is finite or method-level
 (\[P1, §7\]): exact bounded-difference densities $`\beta_3(D)`$ through
@@ -202,7 +202,7 @@ by `tools/navigator.py`.
 # 4 Map of the repository
 
 The repository has 1,584 tracked files at build commit
-`b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828`. Table 3 counts them by
+`a5b7dce3476e1a418d02f9b45ecc25e619b833d2`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 

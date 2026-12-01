@@ -17,9 +17,9 @@ Contact: issues at github.com/0thernes/erdos-142-atlas
 
 Erdős Problem #142 asks for an asymptotic formula for $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ with no $k$-term arithmetic progression. **The problem remains open, and nothing in this paper or in the atlas it describes proves an asymptotic formula, or even the order of magnitude, of $r_k(N)$ for any $k\ge 3$.** For $k=3$ the best published bounds are $N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$, with $C=2\sqrt{\log(24/7)}\approx2.2200$ from Elsholtz–Hunter–Proske–Sauermann (2024), a further Lean-checked improvement to $2.219010$ by the external author 555tery, and the upper bound from Raghavan's unrefereed 2026 preprint.
 
-This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
+This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `a5b7dce3476e1a418d02f9b45ecc25e619b833d2` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
 
-This edition (3.1) is the flagship of a five-paper series built from one repository state (`papers/suite/`): P1 (this paper) states the problem, the frontier, the results with their evidential labels, the novelty assessment, the errata and the open questions; P2 documents the methods, the verification and audit process, the certificates and how to check them, falsifiability and reproducibility; P3 is the navigator (contents of the whole suite and repository, index, glossary, notation, executive summary, conclusions); P4 maps the atlas (taxonomy, entity model, dependency graphs, charts generated from the registers); P5 is the open-problems, errata and risk register written as a research agenda. Cross-references of the form [P2, §3] point into the companion papers. At four-term cutoff 22 the upper bound advanced from $7/16$ to $13/31$, then $18/43$ and now $23/55$. Three programs agree on the certificate $55f_{4,22}(n)\le23n+318$ (Table 2). The best verified periodic witness has density $11/27$. All 312 SAT proofs passed the formally verified checker `cake_lpr`. Lean with Mathlib checks Lemma 5.1, both bounds in Theorem 5.3 for three-term progressions (`GrokStmt.thm5_3`), the qualitative form of Theorem 5.5 (`GrokStmt.thm5_5`), and the deduction of Corollary 5.9 from Proposition 5.8 (`GrokStmt.cor5_9_of_prop5_8`). A separate Lean proof gives the sharp finite-window length for every $k\ge2$ and proves the density comparisons under an explicit limiting-density hypothesis (§5). The finite checks behind several statements and errata appear in §4, §11 and [P2, §4]. The PDFs are now typeset from generated `amsart` LaTeX with theorem environments, cross-reference links and a BibTeX bibliography.
+This edition (3.1) is the flagship of a five-paper series built from one repository state (`papers/suite/`): P1 (this paper) states the problem, the frontier, the results with their evidential labels, the novelty assessment, the errata and the open questions; P2 documents the methods, the verification and audit process, the certificates and how to check them, falsifiability and reproducibility; P3 is the navigator (contents of the whole suite and repository, index, glossary, notation, executive summary, conclusions); P4 maps the atlas (taxonomy, entity model, dependency graphs, charts generated from the registers); P5 is the open-problems, errata and risk register written as a research agenda. Cross-references of the form [P2, §3] point into the companion papers. At four-term cutoff 22 the upper bound advanced from $7/16$ to $13/31$, then $18/43$ and now $23/55$. Three programs agree on the certificate $55f_{4,22}(n)\le23n+318$ (Table 2). The best verified periodic witness has density $11/27$. All 312 SAT proofs passed the formally verified checker `cake_lpr`. Lean with Mathlib checks Lemma 5.1, both bounds in Theorem 5.3 for three-term progressions (`GrokStmt.thm5_3`), the qualitative form of Theorem 5.5 (`GrokStmt.thm5_5`), and both parts of Corollary 5.9. Its pointwise bound holds for every $N\ge1$ (`GrokStmt.cor5_9_pointwise`), and its fixed-index liminf follows from Proposition 5.8 (`GrokStmt.cor5_9_of_prop5_8`). A separate Lean proof gives the sharp finite-window length for every $k\ge2$ and proves the density comparisons under an explicit limiting-density hypothesis (§5). The finite checks behind several statements and errata appear in §4, §11 and [P2, §4]. The PDFs are now typeset from generated `amsart` LaTeX with theorem environments, cross-reference links and a BibTeX bibliography.
 
 **Keywords:** Erdős problems; arithmetic progressions; Roth's theorem; Szemerédi's theorem; bounded differences; Sherali–Adams hierarchy; Lasserre hierarchy; independence polynomial; Lean 4; AI-assisted mathematics; research integrity.
 
@@ -441,8 +441,12 @@ separate these shapes; the ladder does not measure the decay exponent
 statement: $`\log\beta_3(D)/\log D\to0`$ is `GrokStmt.thm5_5`
 (`grok-dossier/lean-ci/proofs/GrokThm55.lean`), which uses Theorem 5.3
 at $`n=D`$ and Mathlib’s Behrend bound
-$`r_3(N)\ge N\exp(-4\sqrt{\log N})`$. The two-sided quantitative bounds
-are not in Lean. *Source:* Grok seat. Probably folklore.
+$`r_3(N)\ge N\exp(-4\sqrt{\log N})`$. For $`D\ge1`$,
+`GrokStmt.beta_three_lower` proves
+$`\beta_3(D)\ge\frac12\exp(-4\sqrt{\log D})`$. Taking logarithms gives
+the displayed upper bound on $`\log(1/\beta_3(D))`$ with $`C=4`$. The
+growing lower bounds on this logarithm use the cited papers. *Source:*
+Grok seat. Probably folklore.
 
 **Theorem 5.6 (certified ladder).** The values in Table 1 (§6) are
 exact, except where an interval is given. In particular
@@ -484,27 +488,33 @@ $`\log(r_3/r_m)\le -c(\log N)^\theta/L(N)+C_m(\log N)^{1/n}\to-\infty`$
 when $`1/n<\theta`$. For $`\theta=1/t`$ this means $`n\ge t+1`$,
 i.e. $`m\ge2^t+1`$. $`\square`$
 
-**Corollary 5.9.** Some fixed $`j`$ with $`3\le j\le64`$ has
-$`\liminf_N r_j(N)/r_{j+1}(N)=0`$. Quantitatively, for large $`N`$,
-$`\min_{3\le j\le64}r_j/r_{j+1}\le(r_3/r_{65})^{1/62}`$.
+**Corollary 5.9.** Assuming Proposition 5.8, some fixed $`j`$ with
+$`3\le j\le64`$ has $`\liminf_{N\to\infty}r_j(N)/r_{j+1}(N)=0`$. For
+every $`N\ge1`$, the unconditional pointwise inequality is
+$`\min_{3\le j\le64} r_j(N)/r_{j+1}(N)\le \bigl(r_3(N)/r_{65}(N)\bigr)^{1/62}`$.
+An index attaining this minimum can depend on $`N`$.
 
 *Proof.* $`r_3/r_{65}=\prod_{j=3}^{64}r_j/r_{j+1}`$ with every factor in
 $`(0,1]`$; if every factor had a positive liminf the product would too.
-The quantitative form is the AM–GM bound for the minimum. $`\square`$
+Each of the 62 factors is at least their minimum. Multiplying these
+inequalities and taking the 62nd root gives the quantitative bound.
+$`\square`$
 
-*Status:* P, conditional on the cited upper bounds; K for the deduction
-of Corollary 5.9 from Proposition 5.8 (`GrokStmt.cor5_9_of_prop5_8`,
+*Status:* P + K for the pointwise bound at every $`N\ge1`$
+(`GrokStmt.cor5_9_pointwise`) and for the implication from Proposition
+5.8 to the fixed-index liminf conclusion (`GrokStmt.cor5_9_of_prop5_8`,
 `grok-dossier/lean-ci/proofs/GrokCor59.lean`), while Proposition 5.8
 itself is only stated in Lean; $`m\ge65`$ depends on Raghavan’s
 unrefereed preprint and $`m\ge513`$ on Bloom–Sisask’s arXiv note, which
 has no journal record either; refereed work alone (Kelley–Meka, FOCS
-2023) gives $`m\ge4097`$ (E26). It does not name $`j`$ and gives a
-liminf, not a limit, so it is a weak form of Erdős’s question, not an
-answer. *Source:* first recorded in the atlas by `lab/RATIO_NOTE.md` and
-by an Opus Lean statement (`FV142V.weakRatio_4096`, a `sorry`); restated
-with exact inputs by the Grok seat (`grok-dossier/R3_RJ_REMARK.md`).
-*Priority:* no published statement found (search log in that file);
-likely folklore. A question to Raghavan was drafted but **not sent**.
+2023) gives $`m\ge4097`$ (E26). The asymptotic argument leaves the fixed
+index unidentified and gives small ratios along a subsequence.
+Convergence of the full sequence remains open. *Source:* first recorded
+in the atlas by `lab/RATIO_NOTE.md` and by an Opus Lean statement
+(`FV142V.weakRatio_4096`, a `sorry`); restated with exact inputs by the
+Grok seat (`grok-dossier/R3_RJ_REMARK.md`). *Priority:* no published
+statement found (search log in that file); likely folklore. A question
+to Raghavan was drafted but **not sent**.
 
 ## 6.4 Relaxation hierarchies on $`H_3(N)`$
 
@@ -791,7 +801,7 @@ $`23/55`$. A 20-site set in $`[1,34]`$ avoids every four-term
 progression there and attains $`55\cdot20-23\cdot34=318`$. The same set
 attains the constants 82, 178 and 248 in the three preceding
 certificates. The [witness and
-comparison](https://github.com/0thernes/erdos-142-atlas/blob/b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828/lab/cutoff22-23-55/README.md)
+comparison](https://github.com/0thernes/erdos-142-atlas/blob/a5b7dce3476e1a418d02f9b45ecc25e619b833d2/lab/cutoff22-23-55/README.md)
 give the coordinates and the Lean statement. The exact limiting density
 at this cutoff remains open.
 
@@ -1278,7 +1288,7 @@ has an identifier so that later editions can mark it closed.
 - **B2.** The source audit at this volume’s build revision counts 18
   explicit `sorry` sites in 7 designated open or draft files, including
   archived copies. It counts 0 such sites across 51 files in its proved
-  tier. That tier contains 509 theorem and lemma declarations. A source
+  tier. That tier contains 510 theorem and lemma declarations. A source
   count and a kernel replay answer different questions. Proposition 5.20
   identifies the shared open assumption in the patched problem
   statement. Two of the eight quarantined Mathlib-draft `sorry`s (step
@@ -1702,7 +1712,7 @@ Arithmetic Progression.” *Acta Arithmetica* 27: 199–245.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828`. The source commit identifies
+`a5b7dce3476e1a418d02f9b45ecc25e619b833d2`. The source commit identifies
 the input artifacts for this rendering.
 
 **Table 5 (Grok certificates).**

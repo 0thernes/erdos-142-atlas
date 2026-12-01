@@ -131,7 +131,7 @@ This paper consolidates what a group of AI research seats and one human
 maintainer produced in the public repository
 \texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas}
 through the working source revision
-\texttt{b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828} identified in Appendix
+\texttt{a5b7dce3476e1a418d02f9b45ecc25e619b833d2} identified in Appendix
 A. It separates three kinds of output: (i) results that, as far as a
 logged literature search can tell, are new; (ii) results that are new
 only as a computation or formalization of known mathematics; and (iii)
@@ -180,8 +180,10 @@ verified checker \texttt{cake\_\allowbreak{}lpr}. Lean with Mathlib
 checks \hyperref[st:5.1]{Lemma~5.1}, both bounds in \hyperref[st:5.3]{Theorem~5.3} for three-term progressions
 (\texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}3}), the qualitative
 form of \hyperref[st:5.5]{Theorem~5.5}
-(\texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}5}), and the deduction
-of \hyperref[st:5.9]{Corollary~5.9} from \hyperref[st:5.8]{Proposition~5.8}
+(\texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}5}), and both parts of
+\hyperref[st:5.9]{Corollary~5.9}. Its pointwise bound holds for every \(N\ge1\)
+(\texttt{GrokStmt.\allowbreak{}cor5\_\allowbreak{}9\_\allowbreak{}pointwise}),
+and its fixed-index liminf follows from \hyperref[st:5.8]{Proposition~5.8}
 (\texttt{GrokStmt.\allowbreak{}cor5\_\allowbreak{}9\_\allowbreak{}of\_\allowbreak{}prop5\_\allowbreak{}8}).
 A separate Lean proof gives the sharp finite-window length for every
 \(k\ge2\) and proves the density comparisons under an explicit
@@ -822,8 +824,12 @@ separate these shapes; the ladder does not measure the decay exponent
 \texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}5}
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokThm55.\allowbreak{}lean}),
 which uses \hyperref[st:5.3]{Theorem~5.3} at \(n=D\) and Mathlib's Behrend bound
-\(r_3(N)\ge N\exp(-4\sqrt{\log N})\). The two-sided quantitative bounds
-are not in Lean. \emph{Source:} Grok seat. Probably folklore.
+\(r_3(N)\ge N\exp(-4\sqrt{\log N})\). For \(D\ge1\),
+\texttt{GrokStmt.\allowbreak{}beta\_\allowbreak{}three\_\allowbreak{}lower}
+proves \(\beta_3(D)\ge\frac12\exp(-4\sqrt{\log D})\). Taking logarithms
+gives the displayed upper bound on \(\log(1/\beta_3(D))\) with \(C=4\).
+The growing lower bounds on this logarithm use the cited papers.
+\emph{Source:} Grok seat. Probably folklore.
 
 \def\gname{Theorem 5.6}\begin{eplain}[certified ladder]\label{st:5.6}
 
@@ -881,28 +887,34 @@ i.e.~\(m\ge2^t+1\).
 
 \def\gname{Corollary 5.9}\begin{eplain}\label{st:5.9}
 
-Some fixed \(j\) with \(3\le j\le64\) has
-\(\liminf_N r_j(N)/r_{j+1}(N)=0\). Quantitatively, for large \(N\),
-\(\min_{3\le j\le64}r_j/r_{j+1}\le(r_3/r_{65})^{1/62}\).
+Assuming \hyperref[st:5.8]{Proposition~5.8}, some fixed \(j\) with \(3\le j\le64\) has
+\(\liminf_{N\to\infty}r_j(N)/r_{j+1}(N)=0\). For every \(N\ge1\), the
+unconditional pointwise inequality is
+\(\min_{3\le j\le64} r_j(N)/r_{j+1}(N)\le \bigl(r_3(N)/r_{65}(N)\bigr)^{1/62}\).
+An index attaining this minimum can depend on \(N\).
 
 \end{eplain}
 
 \begin{proof}
 \(r_3/r_{65}=\prod_{j=3}^{64}r_j/r_{j+1}\) with every factor in
 \((0,1]\); if every factor had a positive liminf the product would too.
-The quantitative form is the AM--GM bound for the minimum.
+Each of the 62 factors is at least their minimum. Multiplying these
+inequalities and taking the 62nd root gives the quantitative bound.
 \end{proof}
 
-\emph{Status:} P, conditional on the cited upper bounds; K for the
-deduction of \hyperref[st:5.9]{Corollary~5.9} from \hyperref[st:5.8]{Proposition~5.8}
+\emph{Status:} P + K for the pointwise bound at every \(N\ge1\)
+(\texttt{GrokStmt.\allowbreak{}cor5\_\allowbreak{}9\_\allowbreak{}pointwise})
+and for the implication from \hyperref[st:5.8]{Proposition~5.8} to the fixed-index liminf
+conclusion
 (\texttt{GrokStmt.\allowbreak{}cor5\_\allowbreak{}9\_\allowbreak{}of\_\allowbreak{}prop5\_\allowbreak{}8},
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokCor59.\allowbreak{}lean}),
 while \hyperref[st:5.8]{Proposition~5.8} itself is only stated in Lean; \(m\ge65\) depends
 on Raghavan's unrefereed preprint and \(m\ge513\) on Bloom--Sisask's
 arXiv note, which has no journal record either; refereed work alone
-(Kelley--Meka, FOCS 2023) gives \(m\ge4097\) (E26). It does not name
-\(j\) and gives a liminf, not a limit, so it is a weak form of Erdős's
-question, not an answer. \emph{Source:} first recorded in the atlas by
+(Kelley--Meka, FOCS 2023) gives \(m\ge4097\) (E26). The asymptotic
+argument leaves the fixed index unidentified and gives small ratios
+along a subsequence. Convergence of the full sequence remains open.
+\emph{Source:} first recorded in the atlas by
 \texttt{lab/\allowbreak{}RATIO\_\allowbreak{}NOTE.\allowbreak{}md} and
 by an Opus Lean statement
 (\texttt{FV142V.\allowbreak{}weakRatio\_\allowbreak{}4096}, a
@@ -1337,7 +1349,7 @@ At four-term cutoff 22, the constant 318 is optimal at the fixed slope
 progression there and attains \(55\cdot20-23\cdot34=318\). The same set
 attains the constants 82, 178 and 248 in the three preceding
 certificates. The
-\href{https://github.com/0thernes/erdos-142-atlas/blob/b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828/lab/cutoff22-23-55/README.md}{witness
+\href{https://github.com/0thernes/erdos-142-atlas/blob/a5b7dce3476e1a418d02f9b45ecc25e619b833d2/lab/cutoff22-23-55/README.md}{witness
 and comparison} give the coordinates and the Lean statement. The exact
 limiting density at this cutoff remains open.
 
@@ -2447,7 +2459,7 @@ edition)}\label{errors-bugs-and-holes-open-at-this-edition}
   \textbf{B2.} The source audit at this volume's build revision counts
   18 explicit \texttt{sorry} sites in 7 designated open or draft files,
   including archived copies. It counts 0 such sites across 51 files in
-  its proved tier. That tier contains 509 theorem and lemma
+  its proved tier. That tier contains 510 theorem and lemma
   declarations. A source count and a kernel replay answer different
   questions. \hyperref[st:5.20]{Proposition~5.20} identifies the shared open assumption in
   the patched problem statement. Two of the eight quarantined
@@ -2769,7 +2781,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{b3ade4c53ee41fa466633ffbd3b0f6a4ba1c3828}. The source commit
+\texttt{a5b7dce3476e1a418d02f9b45ecc25e619b833d2}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Table 5 (Grok certificates).}

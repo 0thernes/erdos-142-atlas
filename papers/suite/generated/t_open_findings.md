@@ -4,7 +4,7 @@ Table: Findings rows not closed, by owning lane and class. Source: `FINDINGS.tsv
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Astra lane | 3 | · | 1 | 2 | · | · | 6 | 1 | · | 6 | 19 |
 | Atlas owners (original register) | 20 | 2 | 24 | 5 | 6 | 4 | 57 | 7 | 25 | 1 | 151 |
-| Grok | 9 | 2 | 13 | 10 | 1 | 43 | 25 | 4 | 36 | 14 | 157 |
+| Grok | 9 | 2 | 13 | 10 | 1 | 43 | 25 | 4 | 35 | 14 | 156 |
 | MCode lane | 3 | 1 | 2 | 5 | · | 8 | 5 | 1 | 1 | 4 | 30 |
 | Neon lane | 2 | 1 | 1 | 1 | · | 8 | 6 | · | · | · | 19 |
 | Shared (novelty gate) | · | · | · | · | · | · | · | · | 1 | · | 1 |
