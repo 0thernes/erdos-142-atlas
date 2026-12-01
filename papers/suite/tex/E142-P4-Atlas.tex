@@ -2,12 +2,10 @@
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
 \documentclass[
   10pt]{amsart}
-\usepackage{xcolor}
-\usepackage[margin=2.2cm]{geometry}
 \usepackage{amsmath,amssymb}
-\setcounter{secnumdepth}{5}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -21,9 +19,9 @@
 \usepackage{lmodern}
 \ifPDFTeX\else
   % xetex/luatex font selection
-  \setmainfont[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
-  \setmonofont[]{DejaVuSansMono.ttf}
-  \setmathfont[]{texgyrepagella-math.otf}
+  \setmainfont[]{TeX Gyre Pagella}
+  \setmonofont[]{DejaVu Sans Mono}
+  \setmathfont[]{TeX Gyre Pagella Math}
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -41,35 +39,35 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.2cm]{geometry}
 \usepackage{longtable,booktabs,array}
-\usepackage{caption}
-\captionsetup[table]{skip=6pt}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
-\newsavebox\pandoc@box
-\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
-  \sbox\pandoc@box{#1}%
-  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
-  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
-  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
-  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
-  \else\usebox{\pandoc@box}%
-  \fi%
-}
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
 % Set default figure placement to htbp
+\makeatletter
 \def\fps@figure{htbp}
 \makeatother
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\usepackage[numbers,sort&compress]{natbib}
+\setcounter{secnumdepth}{5}
 \usepackage{etoolbox}
 \usepackage{graphicx}\graphicspath{{../}}
 \usepackage{newunicodechar}\newunicodechar{₀}{\ensuremath{_{0}}}\newunicodechar{₁}{\ensuremath{_{1}}}\newunicodechar{₂}{\ensuremath{_{2}}}\newunicodechar{₃}{\ensuremath{_{3}}}\newunicodechar{₄}{\ensuremath{_{4}}}\newunicodechar{₅}{\ensuremath{_{5}}}\newunicodechar{₆}{\ensuremath{_{6}}}\newunicodechar{₇}{\ensuremath{_{7}}}\newunicodechar{₈}{\ensuremath{_{8}}}\newunicodechar{₉}{\ensuremath{_{9}}}\newunicodechar{ₖ}{\ensuremath{_{k}}}\newunicodechar{ₘ}{\ensuremath{_{m}}}\newunicodechar{ₙ}{\ensuremath{_{n}}}
@@ -83,17 +81,17 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.5.0 — P4 Atlas: Maps, Taxonomy and Entity Model}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.6.0 — P4 Atlas: Maps, Taxonomy and Entity Model}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
-  pdftitle={An Atlas of the Erdős \#142 Atlas: Taxonomy{,} Entity Model{,} Relationship and Dependency Graphs{,} and Charts of the Research Registers},
+  pdftitle={An Atlas of the Erdős \#142 Atlas: Taxonomy, Entity Model, Relationship and Dependency Graphs, and Charts of the Research Registers},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -101,17 +99,6 @@
   citecolor={Blue},
   urlcolor={blue},
   pdfcreator={LaTeX via pandoc}}
-
-\ifXeTeX
-\special{pdf:trailerid [ <760864e101a1b479aa5d08feca6673b4> <760864e101a1b479aa5d08feca6673b4> ]}
-\fi
-\ifPDFTeX
-\pdftrailerid{}
-\pdftrailer{/ID [ <760864e101a1b479aa5d08feca6673b4> <760864e101a1b479aa5d08feca6673b4> ]}
-\fi
-\ifLuaTeX
-\pdfvariable trailerid {[ <760864e101a1b479aa5d08feca6673b4> <760864e101a1b479aa5d08feca6673b4> ]}
-\fi
 
 \title{An Atlas of the Erdős \#142 Atlas: Taxonomy, Entity Model,
 Relationship and Dependency Graphs, and Charts of the Research
@@ -122,10 +109,10 @@ Registers}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P4 (atlas release v0.5.0)}
+\subtitle{Erdős \#142 Atlas paper series, P4 (atlas release v0.6.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
-\date{30 November 2026 (US Pacific, UTC−8)}
+\date{1 December 2026 (US Pacific, UTC−8)}
 
 \begin{document}
 \maketitle
@@ -135,7 +122,7 @@ sources, seats and evidence files relate, drawn as a taxonomy, an entity
 model and graphs generated directly from the registers. It contains no
 new mathematics.
 
-The Erdős \#142 atlas is a repository of 1,629 tracked files, 295
+The Erdős \#142 atlas is a repository of 1,683 tracked files, 327
 commits and several interlocking registers kept by AI research seats
 under one maintainer. This paper maps it. It gives (i) a taxonomy of the
 repository and of the research space (zones, bounds, portals); (ii) an
@@ -148,7 +135,7 @@ aggregated by owning lane; and (v) charts of the registers' contents.
 Every table and figure is generated by
 \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}
 from tracked files at the build commit
-\texttt{7ed93181946f21aa88601b96d0a8c798f8e920e9}, and its caption names
+\texttt{152e60e1c89e9947953fe10d7a226323757162a2}, and its caption names
 the source. Nothing in this paper is a mathematical result; it is a map,
 and its counts change when the registers change.
 
@@ -159,6 +146,7 @@ model; provenance; Erdős problems; arithmetic progressions.
 \end{abstract}
 
 {
+\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -175,17 +163,15 @@ Table 1 counts tracked files by top-level directory.
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Repository
-taxonomy by lane. Generated from (graphviz); file counts from
-.}]{figures/fig_taxonomy.pdf}
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_taxonomy.pdf}
 \caption{Repository taxonomy by lane. Generated from
 \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}
 (graphviz); file counts from \texttt{git ls-\allowbreak{}files}.}
 \end{figure}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6814}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2986}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6801}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2999}}@{}}
 \caption{Tracked files by top-level directory. Source:
 \texttt{git ls-\allowbreak{}files} at the build commit.}\tabularnewline
 \toprule\noalign{}
@@ -206,14 +192,14 @@ files
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{lab} & 293 \\
-\texttt{erdos142-\allowbreak{}opus-\allowbreak{}computation} & 263 \\
-\texttt{grok-\allowbreak{}dossier} & 224 \\
-\texttt{"research\_\allowbreak{}notes} & 186 \\
+\texttt{lab} & 299 \\
+\texttt{erdos142-\allowbreak{}opus-\allowbreak{}computation} & 278 \\
+\texttt{grok-\allowbreak{}dossier} & 244 \\
+\texttt{research\_\allowbreak{}notes} & 186 \\
 \texttt{papers} & 158 \\
 \texttt{neon4-\allowbreak{}dossier} & 109 \\
-\texttt{(root files)} & 74 \\
-\texttt{scripts} & 49 \\
+\texttt{(root files)} & 75 \\
+\texttt{scripts} & 50 \\
 \texttt{mcode-\allowbreak{}lab} & 47 \\
 \texttt{seats} & 46 \\
 \texttt{docs} & 38 \\
@@ -221,16 +207,17 @@ files
 \texttt{tsotchke} & 32 \\
 \texttt{white-\allowbreak{}paper} & 19 \\
 \texttt{lean} & 17 \\
-\texttt{.\allowbreak{}github} & 10 \\
+\texttt{.\allowbreak{}github} & 12 \\
 \texttt{google-\allowbreak{}ai-\allowbreak{}search} & 9 \\
+\texttt{site} & 9 \\
 \texttt{repo-\allowbreak{}checklist} & 8 \\
 \texttt{erdos142-\allowbreak{}codex-\allowbreak{}computation} & 6 \\
-\texttt{"reports} & 1 \\
 \texttt{.\allowbreak{}cursor} & 1 \\
 \texttt{LICENSES} & 1 \\
 \texttt{data} & 1 \\
 \texttt{evals} & 1 \\
 \texttt{examples} & 1 \\
+\texttt{reports} & 1 \\
 \end{longtable}
 
 \subsection{The research space}\label{the-research-space}
@@ -242,11 +229,11 @@ with a stated distance and risk). At this build there are 80 zones, 126
 bound-zoo rows and 88 portals.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1645}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2741}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3359}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0598}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1457}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1645}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2741}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3359}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0598}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1457}}@{}}
 \caption{The atlas zones (lenses). Source:
 \texttt{ZONES.\allowbreak{}csv}.}\tabularnewline
 \toprule\noalign{}
@@ -414,15 +401,15 @@ Meta & VOI/self-audit & How does the atlas know itself? & H & mapped \\
 \end{longtable}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.2326}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0892}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0937}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0979}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0937}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1010}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0937}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0782}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.2326}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0892}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0937}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0979}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0937}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1010}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0937}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0782}}@{}}
 \caption{Bound-zoo rows by bound type and label. Source:
 \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv}.}\tabularnewline
 \toprule\noalign{}
@@ -499,11 +486,11 @@ window & · & 1 & · & · & · & · & · & 1 \\
 \end{longtable}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3234}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1643}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1537}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1643}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1743}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3234}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1643}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1537}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1643}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1743}}@{}}
 \caption{Portals (adjacent problems) by type and distance. Source:
 \texttt{PORTALS.\allowbreak{}csv}.}\tabularnewline
 \toprule\noalign{}
@@ -552,17 +539,17 @@ speculation, reported, derived, unverified ({[}P2, §1{]} defines them).
 Table 5 and Figure 2 cross the two.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1485}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0851}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0830}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0830}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0851}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0788}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0766}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0809}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0830}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0830}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0928}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1485}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0851}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0830}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0830}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0851}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0788}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0766}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0809}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0830}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0830}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0928}}@{}}
 \caption{Findings register rows by class (rows) and label (columns).
 Source: \texttt{FINDINGS.\allowbreak{}tsv} at the build commit;
 generated by
@@ -622,22 +609,21 @@ total
 \bottomrule\noalign{}
 \endlastfoot
 blindspot & 11 & · & 15 & · & · & 9 & 3 & · & 11 & 49 \\
-bug & 1 & · & 1 & · & 2 & · & · & · & 19 & 23 \\
+bug & 1 & · & 1 & · & 2 & · & · & · & 20 & 24 \\
 concern & 13 & · & 14 & 1 & · & 13 & 2 & · & 3 & 46 \\
 conflict & 7 & · & 6 & · & 1 & 2 & · & · & 15 & 31 \\
 dilemma & · & · & 6 & · & · & 2 & · & · & 1 & 9 \\
 error & 10 & · & 23 & · & 2 & 3 & · & · & 62 & 100 \\
 gap & 32 & 4 & 39 & · & 15 & 16 & 1 & 1 & 31 & 139 \\
 hole & 1 & · & 4 & · & 1 & 3 & · & 1 & 3 & 13 \\
-issue & 17 & · & 20 & · & 2 & 12 & · & · & 45 & 96 \\
+issue & 17 & · & 20 & · & 2 & 12 & · & · & 48 & 99 \\
 problem & 31 & 1 & 10 & · & · & 1 & · & · & 3 & 46 \\
-total & 123 & 5 & 138 & 1 & 23 & 61 & 6 & 2 & 193 & 552 \\
+total & 123 & 5 & 138 & 1 & 23 & 61 & 6 & 2 & 197 & 556 \\
 \end{longtable}
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Findings
-register, class by label. Source: .}]{figures/fig_class_label.pdf}
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_class_label.pdf}
 \caption{Findings register, class by label. Source:
 \texttt{FINDINGS.\allowbreak{}tsv}.}
 \end{figure}
@@ -653,9 +639,7 @@ of a finding).
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Entity--relationship
-model of the registers. Boxes: entity, attributes, file. Generated from
-(graphviz).}]{figures/fig_er.pdf}
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_er.pdf}
 \caption{Entity--relationship model of the registers. Boxes: entity,
 attributes, file. Generated from
 \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}
@@ -686,8 +670,8 @@ fails if the four main tables drift.
 
 \textbf{Deduplicated claims.}
 \texttt{lab/\allowbreak{}dedupe.\allowbreak{}py} maps findings and
-bounds to claim nodes (599 at this build), stratified as 248 object, 59
-construction, 120 asymptotic and 172 meta claims. It merged 0 and found
+bounds to claim nodes (600 at this build), stratified as 248 object, 59
+construction, 120 asymptotic and 173 meta claims. It merged 0 and found
 0 subsumption edges: the registers contain no exact duplicates by its
 criterion, which requires the same witness and validity range.
 
@@ -697,13 +681,13 @@ prefix (rule in
 Table 6 and Figure 4 show rows by owner and status.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.3318}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1049}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1089}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1127}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0965}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1089}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1164}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.3318}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1049}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1089}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1127}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.0965}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1089}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1164}}@{}}
 \caption{Findings register rows by owning lane and status. Owner follows
 the id-prefix rule in
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}tools/\allowbreak{}make\_\allowbreak{}open\_\allowbreak{}issues.\allowbreak{}py}.
@@ -748,7 +732,7 @@ total
 \endlastfoot
 Astra lane & 21 & 10 & 18 & 3 & 1 & 53 \\
 Atlas owners (original register) & 1 & 12 & 151 & · & · & 164 \\
-Grok & 7 & 30 & 156 & 6 & · & 199 \\
+Grok & 7 & 33 & 157 & 6 & · & 203 \\
 MCode lane & · & 8 & 30 & 1 & · & 39 \\
 Neon lane & · & · & 19 & · & · & 19 \\
 Shared (novelty gate) & · & · & 1 & · & · & 1 \\
@@ -758,9 +742,7 @@ Unattributed (shared scripts/gen\_tables.py) & 30 & 41 & 4 & 2 & · &
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Findings
-rows by owning lane and status. Source:
-.}]{figures/fig_owner_status.pdf}
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_owner_status.pdf}
 \caption{Findings rows by owning lane and status. Source:
 \texttt{FINDINGS.\allowbreak{}tsv}.}
 \end{figure}
@@ -782,9 +764,7 @@ external results or computations.
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Dependency
-graph of the theorems, lemmas and propositions of P1. Source:
-.}]{figures/fig_theorem_deps.pdf}
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_theorem_deps.pdf}
 \caption{Dependency graph of the theorems, lemmas and propositions of
 P1. Source:
 \texttt{papers/\allowbreak{}suite/\allowbreak{}data/\allowbreak{}theorem\_\allowbreak{}deps.\allowbreak{}tsv}.}
@@ -797,7 +777,7 @@ unrefereed preprint. Kelley--Meka and O'Bryant supply published inputs
 for the upper-density result with \(3\le j\le4096\). The relaxation
 results have separate dependencies on certificates and subadditivity of
 the relaxation value (Lemma 5.12).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/7ed93181946f21aa88601b96d0a8c798f8e920e9/lab/fixed_index_density/README.md}{Analytic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/152e60e1c89e9947953fe10d7a226323757162a2/lab/fixed_index_density/README.md}{Analytic
 inputs and Lean theorem}
 
 \subsection{Claims and the evidence that checks
@@ -807,10 +787,10 @@ Figure 6 joins each numbered statement and mathematical erratum of
 {[}P1{]} to whatever checks it. It is generated from the Lean coverage
 table
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}coverage/\allowbreak{}coverage.\allowbreak{}tsv}),
-which covers 38 formalizable rows. Fill colour gives the Lean status:
+which covers 39 formalizable rows. Fill colour gives the Lean status:
 dark green for proved, light green for kernel-checked finite content,
 orange for partial, pale orange for statement only, red for open and
-grey for not formalizable now. Solid arrows go to the 20 tracked Lean
+grey for not formalizable now. Solid arrows go to the 21 tracked Lean
 files that hold the cited theorems; the names are resolved by
 \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}
 against \texttt{git ls-\allowbreak{}files}. Dashed arrows go to checks
@@ -822,10 +802,7 @@ unrefereed).
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Claims
-of P1 and the evidence that checks them. Colour: Lean status; solid
-arrows: Lean files; dashed arrows: checks outside Lean. Source:
-.}]{figures/fig_claim_evidence.pdf}
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_claim_evidence.pdf}
 \caption{Claims of P1 and the evidence that checks them. Colour: Lean
 status; solid arrows: Lean files; dashed arrows: checks outside Lean.
 Source:
@@ -841,14 +818,14 @@ Lean verifies each prefix of the period-27 witness, the transfer from
 the cutoff-23 upper inequality to all four limits, and the sharpness of
 the additive constant 166. The upper inequality comes from an external
 checkpoint replay.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/7ed93181946f21aa88601b96d0a8c798f8e920e9/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/152e60e1c89e9947953fe10d7a226323757162a2/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} The structural results in Lemma 5.1 and
 Theorem 5.3 use Mathlib proofs. Other certificate-dependent results
 include Theorems 5.4, 5.6, 5.10 and 5.13. Figure 6 also identifies which
 relaxation claims still rely on numerical output.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/7ed93181946f21aa88601b96d0a8c798f8e920e9/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/152e60e1c89e9947953fe10d7a226323757162a2/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/7ed93181946f21aa88601b96d0a8c798f8e920e9/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/152e60e1c89e9947953fe10d7a226323757162a2/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 \subsection{Cross-references in the findings
@@ -856,24 +833,22 @@ register}\label{cross-references-in-the-findings-register}
 
 A finding often names other register ids in its text, for example to
 correct them. Resolving every id-shaped token in the finding, evidence
-and next-step fields against the ids of all register files gives 322
+and next-step fields against the ids of all register files gives 324
 directed edges, 18 of them inside an explicit ``Corrects:'' clause.
 Figure 7 aggregates them by owning lane; Table 7 lists the largest flows
 and Table 8 the most-named rows.
 
 \begin{figure}
 \centering
-\includegraphics[width=0.85\linewidth,height=\textheight,keepaspectratio,alt={Cross-reference
-flows between lanes (edges with weight at least 2). Source:
-text.}]{figures/fig_xref.pdf}
+\includegraphics[width=0.85\textwidth,height=\textheight]{figures/fig_xref.pdf}
 \caption{Cross-reference flows between lanes (edges with weight at least
 2). Source: \texttt{FINDINGS.\allowbreak{}tsv} text.}
 \end{figure}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4003}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4515}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1282}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4003}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4515}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1282}}@{}}
 \caption{Register cross-references aggregated by group (an edge is a row
 whose text names another register id). Source:
 \texttt{FINDINGS.\allowbreak{}tsv} text; ids from all register
@@ -902,7 +877,7 @@ edges
 \endlastfoot
 Grok & Atlas owners (original register) & 115 \\
 Grok & Errata & 45 \\
-Grok & Grok & 43 \\
+Grok & Grok & 45 \\
 Neon lane & Atlas owners (original register) & 11 \\
 Grok & MCode lane & 10 \\
 Grok & Sweep & 10 \\
@@ -925,9 +900,9 @@ Neon lane & MCode lane & 3 \\
 \end{longtable}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1747}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0950}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.7103}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1747}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0950}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7103}}@{}}
 \caption{The register ids most often named by other findings rows.
 Source: \texttt{FINDINGS.\allowbreak{}tsv} text.}\tabularnewline
 \toprule\noalign{}
@@ -985,8 +960,7 @@ counts deduplicated claims per zone and seat. Figure 8 shows it.
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Coverage
-of zones by seat. Source: .}]{figures/fig_coverage.pdf}
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_coverage.pdf}
 \caption{Coverage of zones by seat. Source:
 \texttt{lab/\allowbreak{}out/\allowbreak{}coverage.\allowbreak{}csv}.}
 \end{figure}
@@ -999,10 +973,7 @@ add no data.
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Exact
-bounded-difference densities \textbackslash beta\_3(D) for
-D\textbackslash le38, with the value printed at each drop. Source:
-({[}P1, Table 1{]}).}]{figures/fig_beta3.pdf}
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_beta3.pdf}
 \caption{Exact bounded-difference densities \(\beta_3(D)\) for
 \(D\le38\), with the value printed at each drop. Source:
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}ladder.\allowbreak{}json}
@@ -1011,12 +982,7 @@ D\textbackslash le38, with the value printed at each drop. Source:
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Top-coefficient
-ratio \textbackslash rho(N)=T(N,r-1)\^{}2/(T(N,r-2)T(N,r)) of the 3-AP
-independence polynomial, 58\textbackslash le N\textbackslash le92;
-log-concavity fails where \textbackslash rho\textless1. Source: ({[}P1,
-Table 6{]}; rows N\textbackslash le70 from OEIS A334187, rows 71--86
-from two independent counters, 87--92 from one).}]{figures/fig_lc.pdf}
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_lc.pdf}
 \caption{Top-coefficient ratio \(\rho(N)=T(N,r-1)^2/(T(N,r-2)T(N,r))\)
 of the 3-AP independence polynomial, \(58\le N\le92\); log-concavity
 fails where \(\rho<1\). Source:
@@ -1032,11 +998,11 @@ type and register status; Figure 11 compares the register at this build
 with the v0.3.7 baseline (details in {[}P5{]}).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3944}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1485}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1443}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1443}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1485}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3944}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1485}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1443}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1443}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1485}}@{}}
 \caption{Conflict rows (unique ids) by type and register status at this
 build. Sources: \texttt{seats/\allowbreak{}CONFLICTS.\allowbreak{}tsv},
 \texttt{seats/\allowbreak{}grok-\allowbreak{}google-\allowbreak{}ai-\allowbreak{}conflicts.\allowbreak{}tsv},
@@ -1091,9 +1057,7 @@ witness & 1 & 0 & 0 & 1 \\
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Register
-status by part at this build, against the number not closed at v0.3.7
-(dashed). Source: register inputs.}]{figures/fig_register.pdf}
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_register.pdf}
 \caption{Register status by part at this build, against the number not
 closed at v0.3.7 (dashed). Source: register inputs.}
 \end{figure}
@@ -1124,7 +1088,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{7ed93181946f21aa88601b96d0a8c798f8e920e9}. The source commit
+\texttt{152e60e1c89e9947953fe10d7a226323757162a2}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register sources of every chart and table.}
@@ -1133,7 +1097,7 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{ee99e6109136f254ddda537e92c7ad45f7ac8cc0b8ae84200f382f58b3498708}
+  \texttt{15e3f6b15be74a60be99697305f39597d643c48134b612ee0168d3dd710970e7}
 \item
   \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv}\\
   \texttt{4cb42c1db9cb287d5c31d95d9d90b23e85c70d4e9029deadda8c6a6635a418f4}
@@ -1151,10 +1115,10 @@ identifies the input artifacts for this rendering.
   \texttt{244f50c971072d423370c9d4be94fa2215037bcfc98663bceb8cd732cccd4794}
 \item
   \texttt{lab/\allowbreak{}out/\allowbreak{}coverage.\allowbreak{}csv}\\
-  \texttt{d7a16eeb6d7a71c29335605c1451d03fac1aa99d01f63297660afd6db74b97f4}
+  \texttt{8aeaabccd8fcd882e20959730bb5a08db13f862a2d6db6e98b4515f993cb98d2}
 \item
   \texttt{lab/\allowbreak{}out/\allowbreak{}dedupe.\allowbreak{}json}\\
-  \texttt{e45dd2d887764754f5d32fdb41d8c9c8c27c0d3172666e06d01bb52bc35d1503}
+  \texttt{bc61f18d23c675c72a66b919dfd0a03fff374d4584ae1fe2779a9757ab255f56}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}ladder.\allowbreak{}json}\\
   \texttt{b51f740d10218a8cd5d734bc49dae55e7b457021ed861ca2bc8c188359f4697a}
@@ -1175,12 +1139,14 @@ identifies the input artifacts for this rendering.
   \texttt{7acb23270539064008dcfee880e5fea7c5ad4eebfa430b254398eac557a24ffe}
 \end{itemize}
 
-\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
-\texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
-\texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
-\texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with
+\textbf{Build environment.}
+\texttt{pandoc 3.\allowbreak{}1.\allowbreak{}11.\allowbreak{}1},
+\texttt{XeTeX 3.\allowbreak{}141592653-\allowbreak{}2.\allowbreak{}6-\allowbreak{}0.\allowbreak{}999996 (TeX Live 2025/\allowbreak{}dev/\allowbreak{}Debian)},
+\texttt{BibTeX 0.\allowbreak{}99d (TeX Live 2025/\allowbreak{}dev/\allowbreak{}Debian)},
+\texttt{Graphviz dot 2.\allowbreak{}42.\allowbreak{}4 (0)},
+\texttt{Python 3.\allowbreak{}13.\allowbreak{}5}. Rebuild with
 \texttt{python papers/\allowbreak{}suite/\allowbreak{}build.\allowbreak{}py}.
 
-
+  
 
 \end{document}

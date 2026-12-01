@@ -23,7 +23,7 @@ This atlas studies what happens when the allowable differences are restricted, c
 
 **Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Architecture](docs/architecture.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
-- **Status:** working atlas, v0.5.0. Erdős #142 remains open. The publications are unrefereed.
+- **Status:** working atlas, v0.6.0 ([release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.6.0)). Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
@@ -33,7 +33,7 @@ This atlas studies what happens when the allowable differences are restricted, c
 
 ---
 
-**Paper series (v0.5.0).** Five papers built from one repository state, Markdown and PDF, in [`papers/suite/`](papers/suite/README.md): [P1 Main White Paper](papers/suite/E142-P1-Main-White-Paper.pdf) · [P2 Methods, Verification and Audit](papers/suite/E142-P2-Methods-Verification-Audit.pdf) · [P3 Navigator](papers/suite/E142-P3-Navigator.pdf) (start here: contents, index, glossary) · [P4 Atlas maps](papers/suite/E142-P4-Atlas.pdf) · [P5 Open Problems, Errata and Risks](papers/suite/E142-P5-Open-Problems-Risk-Register.pdf).
+**Paper series (v0.6.0).** Five papers built from one repository state, Markdown and PDF, in [`papers/suite/`](papers/suite/README.md): [P1 Main White Paper](papers/suite/E142-P1-Main-White-Paper.pdf) · [P2 Methods, Verification and Audit](papers/suite/E142-P2-Methods-Verification-Audit.pdf) · [P3 Navigator](papers/suite/E142-P3-Navigator.pdf) (start here: contents, index, glossary) · [P4 Atlas maps](papers/suite/E142-P4-Atlas.pdf) · [P5 Open Problems, Errata and Risks](papers/suite/E142-P5-Open-Problems-Risk-Register.pdf).
 
 The [frontier addendum](papers/suite/FRONTIER-ADDENDUM.md) identifies 66 exact cutoff entries beyond Raff and Zeilberger’s printed table, compares the contributions from all six research lanes, and gives the limits of the priority search. Its [quantum-walk table](lab/comb042_replay/extremal_supports.tsv) reports five exact observables for every maximum 15-site support in [1,40].
 
