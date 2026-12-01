@@ -14,6 +14,13 @@ The Cantor pattern has raw spatial second moment $1639363841935/17179869184$, ra
 
 ## Reproduction
 
+Lean proves the return-radius statement for every even observation time: at step
+$2r$, changing the defect map anywhere outside $[-r,r]$ preserves both returning
+amplitudes. At step four, a defect exactly two sites away changes the return
+probability from $1/8$ to $5/8$. The formal recurrence uses the same initial
+coin and departure-site sign as the exact integer replay.
+[ReturnCone.lean](ReturnCone.lean) · [Run the Lean checks](../../scripts/verify_frontier_lean.py)
+
 From the atlas root, run the following command with Python 3.10 or later. The standalone script uses only the standard library. It enumerates all maximum supports, checks the three rankings with exact fractions, verifies the committed table byte for byte, and compares six controls at 20, 40 and 80 steps with the archived measurements. The replay works offline.
 
 ```console

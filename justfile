@@ -6,9 +6,11 @@ py := "python"
 default:
     @just --list
 
-# regenerate the four canonical tables
+# regenerate the canonical tables and their claim and data records
 tables:
-    {{py}} scripts/gen_tables.py
+    {{py}} -B scripts/gen_tables.py
+    {{py}} -B lab/dedupe.py
+    {{py}} -B scripts/make_standard_docs.py --claims-and-data
 
 # run the lab (exact values, defect, D-flow, dedupe)
 lab:
@@ -40,7 +42,7 @@ standard:
     {{py}} scripts/make_standard_docs.py
 
 # build, finalize and verify the canonical white-paper pack
-pack:
+pack: tables
     {{py}} scripts/build_white_paper.py
 
 # check the published edition in place
