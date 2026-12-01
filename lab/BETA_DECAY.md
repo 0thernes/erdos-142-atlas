@@ -101,10 +101,51 @@ Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=
 | 37 | 38 | 10/39 | 2 |
 | 39 | 51 | 3/13 | 13 |
 
+## Doubling the cutoff (P2)
+
+The entries bound β₃(2D)/β₃(D). For D ≤ 25 both densities are exact. At D = 26 through 32 the period-65 witness gives the numerator a lower bound, and the cutoff-52 certificate gives it an upper bound by monotonicity. Each endpoint uses rational arithmetic. [Cutoff-52 evidence](astra_prefix_crosscheck/cutoff52-lower.md)
+
+| D | β₃(D) | Lower ratio | Upper ratio |
+|---:|---:|---:|---:|
+| 1 | 2/3 | 1 | 1 |
+| 2 | 2/3 | 2/3 | 2/3 |
+| 3 | 1/2 | 8/9 | 8/9 |
+| 4 | 4/9 | 1 | 1 |
+| 5 | 4/9 | 9/11 | 9/11 |
+| 6 | 4/9 | 42/59 | 42/59 |
+| 7 | 4/9 | 27/38 | 27/38 |
+| 8 | 4/9 | 27/38 | 27/38 |
+| 9 | 2/5 | 15/19 | 15/19 |
+| 10 | 4/11 | 22/27 | 22/27 |
+| 11 | 1/3 | 8/9 | 8/9 |
+| 12 | 56/177 | 59/63 | 59/63 |
+| 13 | 6/19 | 76/81 | 76/81 |
+| 14 | 6/19 | 76/87 | 76/87 |
+| 15 | 6/19 | 95/111 | 95/111 |
+| 16 | 6/19 | 95/111 | 95/111 |
+| 17 | 6/19 | 95/111 | 95/111 |
+| 18 | 6/19 | 95/111 | 95/111 |
+| 19 | 8/27 | 45/52 | 45/52 |
+| 20 | 8/27 | 81/104 | 81/104 |
+| 21 | 8/27 | 81/104 | 81/104 |
+| 22 | 8/27 | 81/104 | 81/104 |
+| 23 | 8/27 | 81/104 | 81/104 |
+| 24 | 8/27 | 81/104 | 81/104 |
+| 25 | 8/27 | 81/104 | 81/104 |
+| 26 | 8/27 | 189/260 | 99/128 |
+| 27 | 2/7 | 49/65 | 77/96 |
+| 28 | 8/29 | 203/260 | 319/384 |
+| 29 | 10/37 | 259/325 | 407/480 |
+| 30 | 10/37 | 259/325 | 407/480 |
+| 31 | 10/37 | 259/325 | 407/480 |
+| 32 | 10/37 | 259/325 | 407/480 |
+
+From D = 20 through 25 the ratio equals 81/104. At 26 it lies between 189/260 and 99/128. Even the latter is below 81/104. These six repeated values come from one pair of plateaus. [Dilation criterion and exceptional scales](../seats/astra-cutoff-doubling.md)
+
 ## Interpretation
 
 The fits above have a free slope and intercept, with one observation per cutoff. Several consecutive cutoffs represent the very same extremal value. They are deterministic, strongly dependent data. The table measures the historical ladder and supplies no estimate of an asymptotic exponent or uncertainty interval.
 
 The number 2 sqrt(log(250/73)) occurs in a construction for the unrestricted interval problem. It bounds the upper asymptotic size of the unrestricted defect after normalization by sqrt(log N). Equality of that defect with the construction coefficient remains open.
 
-The exact range 1 through 51 has 13 strict decreases and 14 constant runs. The last observed run begins at 39. Its right endpoint beyond 51 is undetermined.
+The exact range 1 through 51 has 13 strict decreases and 14 constant runs. The last run ends at 51 because β₃(52) ≤ 11/48 < 3/13. The exact density at 52 remains open.

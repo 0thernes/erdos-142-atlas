@@ -2,6 +2,11 @@
 
 All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioning: SemVer.
 
+## Unreleased
+
+- Added exact cutoff-doubling ratios through 25, certified enclosures through 32 and proofs of a one-dilation criterion and a uniform count of large losses. Corrected the last plateau endpoint in the decay report. [Calculation and proofs](seats/astra-cutoff-doubling.md)
+- Replayed the census of inclusion-maximal triple-free sets by two exhaustive methods across interval lengths 1 through 40. [Table and checks](lab/tsotchke_fit/saturation.md)
+
 ## 0.4.0 — 2026-12-01 (Asia/Manila)
 
 - **Licence:** the repository is relicensed to Apache-2.0 by the owner's decision (official `LICENSE` text, new `NOTICE`, `REUSE.toml`, SPDX headers on Grok-owned code). Third-party material keeps its own licence: OEIS data CC BY-SA 4.0, the vendored Build Standard CC BY 4.0, other quoted works as listed in `NOTICE` and `THIRD_PARTY_NOTICES.md`. Tags up to v0.3.7 carry the MIT licence text; that grant is not withdrawn for those versions.

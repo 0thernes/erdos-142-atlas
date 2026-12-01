@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from fractions import Fraction
 from pathlib import Path
 
@@ -73,10 +74,42 @@ for D in sorted(beta):
         start, val = D, b
 plateaus.append({"from": start, "to": max(beta), "value": str(val), "len": max(beta)-start+1})
 
+# Extend the P2 doubling table past the exact ladder using certified intervals.
+receipt = ROOT / "neon4-dossier/tsotchke-bridge/results/beta3_D52_strict_drop.txt"
+log = receipt.read_text(encoding="utf-8")
+witness = re.search(r"^  NEW BEST D=52 LOWER: P=65 ones=14 .* word=([01]+)$", log, re.M)
+if witness is None:
+    raise ValueError("Missing period-65 lower witness")
+word = witness.group(1)
+if len(word) != 65 or word.count("1") != 14:
+    raise ValueError("Invalid period or cardinality in lower witness")
+for step in range(1, len(word)):
+    if any(all(word[(a + j * step) % len(word)] == "1" for j in range(3))
+           for a in range(len(word))):
+        raise ValueError(f"Lower witness admits a triple at step {step}")
+upper_bounds = [Fraction(s) for s in re.findall(
+    r"^FLAT_UPPER D=52 ([0-9]+/[0-9]+) \([^)]*\) \| UPPER_PROVED! \|", log, re.M)]
+if not upper_bounds:
+    raise ValueError("Missing proved upper bound at cutoff 52")
+lower52 = Fraction(word.count("1"), len(word))
+upper52 = min(upper_bounds)
+if not 0 < lower52 <= upper52 < beta[51]:
+    raise ValueError("Invalid bounds for the strict drop at 52")
+
+doubling = []
+for d in range(1, len(word) // 2 + 1):
+    if 2 * d in beta:
+        low = high = beta[2 * d]
+    else:
+        low, high = lower52, upper52
+    doubling.append({"D": d, "beta_D": str(beta[d]), "ratio_lower": str(low / beta[d]),
+                     "ratio_upper": str(high / beta[d]), "exact": low == high})
+
 out = {"ladder": rows, "fits": fits, "drops": drops, "plateaus": plateaus,
+       "doubling": doubling,
        "beta27": str(beta[27]), "beta39_upper": str(beta[39]), "beta39_lower": str(beta[39]),
        "note": "D=19..26 is the exact 8/27 plateau; D=27=2/7, D=28=8/29, D=29..36=10/37 and D=37..38=10/39 are exact; D=39..51 are exact at 3/13 (lab/astra_prefix_crosscheck/cutoff39.md)."}
-(OUT / "beta_decay.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+(OUT / "beta_decay.json").write_text(json.dumps(out, indent=2), encoding="utf-8", newline="\n")
 
 lines = ["# The beta_3(D) ladder: decay measurement (#3)", "",
          "Exact values D=1..18 (canonical certificates), D=19..26 = 8/27 (Neon4/Astra), D=27 = 2/7, D=28 = 8/29, D=29..36 = 10/37, D=37..38 = 10/39, and D=39..51 = 3/13. [Upper and lower proofs](astra_prefix_crosscheck/cutoff39.md)", "",
@@ -97,10 +130,24 @@ for d in drops:
 lines += ["", "## Plateaus", "", "| from | to | value | length |", "|---:|---:|---:|---:|"]
 for p in plateaus:
     lines.append(f"| {p['from']} | {p['to']} | {p['value']} | {p['len']} |")
+lines += ["", "## Doubling the cutoff (P2)", "",
+          "The entries bound β₃(2D)/β₃(D). For D ≤ 25 both densities are exact. "
+          "At D = 26 through 32 the period-65 witness gives the numerator a lower bound, "
+          "and the cutoff-52 certificate gives it an upper bound by monotonicity. "
+          "Each endpoint uses rational arithmetic. [Cutoff-52 evidence](astra_prefix_crosscheck/cutoff52-lower.md)", "",
+          "| D | β₃(D) | Lower ratio | Upper ratio |",
+          "|---:|---:|---:|---:|"]
+for entry in doubling:
+    lines.append("| {D} | {beta_D} | {ratio_lower} | {ratio_upper} |".format(**entry))
+lines += ["", "From D = 20 through 25 the ratio equals 81/104. At 26 it lies between "
+          "189/260 and 99/128. Even the latter is below 81/104. These six repeated values "
+          "come from one pair of plateaus. [Dilation criterion and exceptional scales](../seats/astra-cutoff-doubling.md)"]
 lines += ["", "## Interpretation", "",
           "The fits above have a free slope and intercept, with one observation per cutoff. Several consecutive cutoffs represent the very same extremal value. They are deterministic, strongly dependent data. The table measures the historical ladder and supplies no estimate of an asymptotic exponent or uncertainty interval.", "",
           "The number 2 sqrt(log(250/73)) occurs in a construction for the unrestricted interval problem. It bounds the upper asymptotic size of the unrestricted defect after normalization by sqrt(log N). Equality of that defect with the construction coefficient remains open.", "",
-          f"The exact range 1 through 51 has {len(drops)} strict decreases and {len(plateaus)} constant runs. The last observed run begins at 39. Its right endpoint beyond 51 is undetermined."]
-(ROOT / "lab" / "BETA_DECAY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          f"The exact range 1 through 51 has {len(drops)} strict decreases and {len(plateaus)} constant runs. "
+          f"The last run ends at 51 because β₃(52) ≤ {upper52} < 3/13. "
+          "The exact density at 52 remains open."]
+(ROOT / "lab" / "BETA_DECAY.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 print(json.dumps({"fits": {k: {kk: round(vv, 4) if isinstance(vv, float) else vv for kk, vv in f.items()} for k, f in fits.items()},
                   "drops": len(drops), "plateaus": len(plateaus)}, indent=2))

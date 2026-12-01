@@ -15,6 +15,8 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 
 ## P2 — Slow variation (VOI H, cost L)
 
+**Experiment completed for triples.** The cutoff-doubling table has 25 exact ratios and seven certified intervals. At 26 the ratio falls strictly below its six preceding values. The dilation criterion and uniform bound on the number of large drops leave the possibility of isolated drops at unbounded cutoffs open. [Rational data](lab/BETA_DECAY.md) · [Proofs](seats/astra-cutoff-doubling.md)
+
 **Question.** Is `β_k(⌊cD⌋)/β_k(D) → 1`?
 **First experiment.** On the computed table, test `β(2D)/β(D)`; search for persistent dips; compare to the log-density-one prediction. Extend to D=20 if possible.
 **Success.** Ratios →1 with a controlled error; or a persistent dip.
@@ -50,6 +52,8 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 **Why.** Non-optimal substructure is a structural obstruction to recursive search and proof strategies.
 
 ## P6 — The saturation dual (VOI M, cost L)
+
+**Exact sizes for triples.** Two exhaustive programs agree on every size and multiplicity of an inclusion-maximal set for each interval of length 1 through 40. Within this range, every size between the minimum and the maximum occurs. [Full table and reproduction](lab/tsotchke_fit/saturation.md)
 
 **Question.** What is the smallest saturated `k`-AP-free subset of `[N]`?
 **First experiment.** Compute the exact minimum for N≤100 by ILP/SAT; compare to `√N` and `N^{log_3 2}`.

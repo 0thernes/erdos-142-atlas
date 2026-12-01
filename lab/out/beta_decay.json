@@ -608,6 +608,232 @@
       "len": 13
     }
   ],
+  "doubling": [
+    {
+      "D": 1,
+      "beta_D": "2/3",
+      "ratio_lower": "1",
+      "ratio_upper": "1",
+      "exact": true
+    },
+    {
+      "D": 2,
+      "beta_D": "2/3",
+      "ratio_lower": "2/3",
+      "ratio_upper": "2/3",
+      "exact": true
+    },
+    {
+      "D": 3,
+      "beta_D": "1/2",
+      "ratio_lower": "8/9",
+      "ratio_upper": "8/9",
+      "exact": true
+    },
+    {
+      "D": 4,
+      "beta_D": "4/9",
+      "ratio_lower": "1",
+      "ratio_upper": "1",
+      "exact": true
+    },
+    {
+      "D": 5,
+      "beta_D": "4/9",
+      "ratio_lower": "9/11",
+      "ratio_upper": "9/11",
+      "exact": true
+    },
+    {
+      "D": 6,
+      "beta_D": "4/9",
+      "ratio_lower": "42/59",
+      "ratio_upper": "42/59",
+      "exact": true
+    },
+    {
+      "D": 7,
+      "beta_D": "4/9",
+      "ratio_lower": "27/38",
+      "ratio_upper": "27/38",
+      "exact": true
+    },
+    {
+      "D": 8,
+      "beta_D": "4/9",
+      "ratio_lower": "27/38",
+      "ratio_upper": "27/38",
+      "exact": true
+    },
+    {
+      "D": 9,
+      "beta_D": "2/5",
+      "ratio_lower": "15/19",
+      "ratio_upper": "15/19",
+      "exact": true
+    },
+    {
+      "D": 10,
+      "beta_D": "4/11",
+      "ratio_lower": "22/27",
+      "ratio_upper": "22/27",
+      "exact": true
+    },
+    {
+      "D": 11,
+      "beta_D": "1/3",
+      "ratio_lower": "8/9",
+      "ratio_upper": "8/9",
+      "exact": true
+    },
+    {
+      "D": 12,
+      "beta_D": "56/177",
+      "ratio_lower": "59/63",
+      "ratio_upper": "59/63",
+      "exact": true
+    },
+    {
+      "D": 13,
+      "beta_D": "6/19",
+      "ratio_lower": "76/81",
+      "ratio_upper": "76/81",
+      "exact": true
+    },
+    {
+      "D": 14,
+      "beta_D": "6/19",
+      "ratio_lower": "76/87",
+      "ratio_upper": "76/87",
+      "exact": true
+    },
+    {
+      "D": 15,
+      "beta_D": "6/19",
+      "ratio_lower": "95/111",
+      "ratio_upper": "95/111",
+      "exact": true
+    },
+    {
+      "D": 16,
+      "beta_D": "6/19",
+      "ratio_lower": "95/111",
+      "ratio_upper": "95/111",
+      "exact": true
+    },
+    {
+      "D": 17,
+      "beta_D": "6/19",
+      "ratio_lower": "95/111",
+      "ratio_upper": "95/111",
+      "exact": true
+    },
+    {
+      "D": 18,
+      "beta_D": "6/19",
+      "ratio_lower": "95/111",
+      "ratio_upper": "95/111",
+      "exact": true
+    },
+    {
+      "D": 19,
+      "beta_D": "8/27",
+      "ratio_lower": "45/52",
+      "ratio_upper": "45/52",
+      "exact": true
+    },
+    {
+      "D": 20,
+      "beta_D": "8/27",
+      "ratio_lower": "81/104",
+      "ratio_upper": "81/104",
+      "exact": true
+    },
+    {
+      "D": 21,
+      "beta_D": "8/27",
+      "ratio_lower": "81/104",
+      "ratio_upper": "81/104",
+      "exact": true
+    },
+    {
+      "D": 22,
+      "beta_D": "8/27",
+      "ratio_lower": "81/104",
+      "ratio_upper": "81/104",
+      "exact": true
+    },
+    {
+      "D": 23,
+      "beta_D": "8/27",
+      "ratio_lower": "81/104",
+      "ratio_upper": "81/104",
+      "exact": true
+    },
+    {
+      "D": 24,
+      "beta_D": "8/27",
+      "ratio_lower": "81/104",
+      "ratio_upper": "81/104",
+      "exact": true
+    },
+    {
+      "D": 25,
+      "beta_D": "8/27",
+      "ratio_lower": "81/104",
+      "ratio_upper": "81/104",
+      "exact": true
+    },
+    {
+      "D": 26,
+      "beta_D": "8/27",
+      "ratio_lower": "189/260",
+      "ratio_upper": "99/128",
+      "exact": false
+    },
+    {
+      "D": 27,
+      "beta_D": "2/7",
+      "ratio_lower": "49/65",
+      "ratio_upper": "77/96",
+      "exact": false
+    },
+    {
+      "D": 28,
+      "beta_D": "8/29",
+      "ratio_lower": "203/260",
+      "ratio_upper": "319/384",
+      "exact": false
+    },
+    {
+      "D": 29,
+      "beta_D": "10/37",
+      "ratio_lower": "259/325",
+      "ratio_upper": "407/480",
+      "exact": false
+    },
+    {
+      "D": 30,
+      "beta_D": "10/37",
+      "ratio_lower": "259/325",
+      "ratio_upper": "407/480",
+      "exact": false
+    },
+    {
+      "D": 31,
+      "beta_D": "10/37",
+      "ratio_lower": "259/325",
+      "ratio_upper": "407/480",
+      "exact": false
+    },
+    {
+      "D": 32,
+      "beta_D": "10/37",
+      "ratio_lower": "259/325",
+      "ratio_upper": "407/480",
+      "exact": false
+    }
+  ],
   "beta27": "2/7",
   "beta39_upper": "3/13",
   "beta39_lower": "3/13",

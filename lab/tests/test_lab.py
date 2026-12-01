@@ -97,6 +97,22 @@ class AtlasOutputs(unittest.TestCase):
         self.assertEqual(sv[7]["ratio"], "27/38")
         self.assertEqual(sv[8]["ratio"], "27/38")
 
+    def test_doubling_certified_intervals(self) -> None:
+        report = json.loads((OUT / "beta_decay.json").read_text(encoding="utf-8"))
+        ladder = {row["D"]: Fraction(row["beta"]) for row in report["ladder"]}
+        ratios = report["doubling"]
+        self.assertEqual([row["D"] for row in ratios], list(range(1, 33)))
+        for row in ratios:
+            d = row["D"]
+            if d <= 25:
+                expected = (ladder[2 * d], ladder[2 * d])
+            else:
+                expected = (Fraction(14, 65), Fraction(11, 48))
+            self.assertEqual(row["exact"], d <= 25)
+            bounds = (row["ratio_lower"], row["ratio_upper"])
+            self.assertEqual(tuple(Fraction(value) * ladder[d] for value in bounds), expected)
+        self.assertLess(Fraction(ratios[25]["ratio_upper"]), Fraction(ratios[24]["ratio_lower"]))
+
     def test_state_identity_all_match(self) -> None:
         rows = self.data["state_identity"]
         matched = [r for r in rows if r.get("I3_DFS") is not None]
