@@ -1,25 +1,25 @@
 # Erdős #142 white-paper pack
 
-Version 0.6.0 · 2026-12-01 · 569 findings and 126 bounds.
+Version 0.7.0 · 2026-12-01 · 569 findings and 126 bounds.
 
-Research input revision `49309abc78526137eab4eb482702d2324e851eea`.
+Research input revision `d121660219e6d0a96393063fb44c8e8854c32565`.
 
-The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/49309abc78526137eab4eb482702d2324e851eea/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/49309abc78526137eab4eb482702d2324e851eea/lab/astra_multilag/README.md)
+The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/lab/astra_multilag/README.md)
 
-Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/49309abc78526137eab4eb482702d2324e851eea/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/49309abc78526137eab4eb482702d2324e851eea/BOUND_ZOO.csv)
+Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/d121660219e6d0a96393063fb44c8e8854c32565/BOUND_ZOO.csv)
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
 | [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 241,559 | `bdf8c07d61c23c9d` |
-| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 543,383 | `a10302760f288e8d` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 725,164 | `150483ae28e8b825` |
-| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 338,355 | `1810e13f026bc108` |
-| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 4,204,167 | `75e645545b9e9fd9` |
-| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 332,106 | `ffc2327853e12bb4` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 1,009,636 | `b5b92c3c5cce6288` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 718,880 | `b3116f0e9ff6fbae` |
+| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 543,383 | `490f214b91409848` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 725,164 | `071ff0490dfe9124` |
+| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 338,355 | `70c9f641d4062b47` |
+| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 4,204,162 | `fad081b18351acd7` |
+| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 332,106 | `6bafecc85778d5c6` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 1,009,636 | `d0027ea98ff67992` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 718,880 | `515a9e6fabbec05b` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 686,081 | `26f78e60ae137030` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 686,081 | `534ac55757817bcc` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 
