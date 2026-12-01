@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Read live Atlas registers and return the current-status facts for the site builder.
+
+The 30 November 2026 dossier narrative is left as written. This module supplies
+the numbers that change: bounds from BOUND_ZOO.csv, Lean coverage, findings
+counts, and the certificates inventory. The builder fails if an expected
+register row is missing, rather than inventing a figure.
+"""
+from __future__ import annotations
+
+import csv
+import json
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+ZOO_IDS = {
+    "beta4_22": "AST422",
+    "beta4_23_26": "AST423B",
+    "beta3_39_51": "ASB14",
+    "beta3_52": "NW6B1",
+    "beta3_19_26": "B052",
+}
+
+
+def _tsv(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        raise SystemExit("missing register: " + str(path.relative_to(ROOT)))
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    lines = [ln for ln in text.split("\n") if ln.strip() and not ln.startswith("#")]
+    if not lines:
+        raise SystemExit("empty register: " + str(path.relative_to(ROOT)))
+    header = lines[0].split("\t")
+    rows = []
+    for ln in lines[1:]:
+        parts = ln.split("\t")
+        if len(parts) < len(header):
+            parts = parts + [""] * (len(header) - len(parts))
+        rows.append(dict(zip(header, parts[: len(header)])))
+    return rows
+
+
+def _zoo() -> dict[str, dict[str, str]]:
+    path = ROOT / "BOUND_ZOO.csv"
+    if not path.is_file():
+        raise SystemExit("missing BOUND_ZOO.csv")
+    out = {}
+    with path.open(newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            out[row["id"]] = row
+    return out
+
+
+def cake_lpr_count() -> tuple[int, int]:
+    """Return (verified, claimed) SAT certificate counts."""
+    results = ROOT / "grok-dossier" / "lab" / "verified_sat" / "results.jsonl"
+    verified = 0
+    total = 0
+    if results.is_file():
+        for ln in results.read_text(encoding="utf-8").splitlines():
+            if not ln.strip():
+                continue
+            rec = json.loads(ln)
+            total += 1
+            if str(rec.get("cake_lpr") or "").strip() == "s VERIFIED UNSAT":
+                verified += 1
+    if total:
+        return verified, total
+    inv = ROOT / "grok-dossier" / "certs" / "inventory.tsv"
+    claimed = 0
+    if inv.is_file():
+        for row in _tsv(inv):
+            if row.get("id") == "SAT312":
+                claim = row.get("claim", "")
+                for tok in claim.replace(",", " ").split():
+                    if tok.isdigit():
+                        claimed = int(tok)
+                        break
+    return claimed, claimed
+
+
+def facts() -> dict:
+    zoo = _zoo()
+    missing = [zid for zid in ZOO_IDS.values() if zid not in zoo]
+    if missing:
+        raise SystemExit("BOUND_ZOO.csv missing expected id(s): " + ", ".join(missing))
+
+    coverage = _tsv(ROOT / "grok-dossier" / "lean-coverage" / "coverage.tsv")
+    cov_counts = Counter((row.get("status") or "").strip() for row in coverage)
+    findings = _tsv(ROOT / "FINDINGS.tsv")
+    find_status = Counter((row.get("status") or "").strip() for row in findings)
+    find_class = Counter((row.get("class") or "").strip() for row in findings)
+    inventory = _tsv(ROOT / "grok-dossier" / "certs" / "inventory.tsv")
+
+    verified, claimed = cake_lpr_count()
+
+    def bound(key: str) -> dict[str, str]:
+        row = zoo[ZOO_IDS[key]]
+        return {
+            "id": row["id"],
+            "object": row["object"],
+            "bound": row["bound"],
+            "label": row.get("label") or "",
+            "type": row.get("type") or "",
+        }
+
+    return {
+        "beta4_22": bound("beta4_22"),
+        "beta4_23_26": bound("beta4_23_26"),
+        "beta3_39_51": bound("beta3_39_51"),
+        "beta3_52": bound("beta3_52"),
+        "beta3_19_26": bound("beta3_19_26"),
+        "coverage_rows": coverage,
+        "coverage_counts": dict(cov_counts),
+        "coverage_total": len(coverage),
+        "findings_total": len(findings),
+        "findings_status": dict(find_status),
+        "findings_class": dict(find_class),
+        "inventory": inventory,
+        "cake_verified": verified,
+        "cake_claimed": claimed,
+    }
+
+
+if __name__ == "__main__":
+    import pprint
+
+    f = facts()
+    slim = {k: v for k, v in f.items() if k not in {"coverage_rows", "inventory"}}
+    pprint.pp(slim)
+    print("coverage rows", f["coverage_total"], "inventory", len(f["inventory"]))

@@ -4,6 +4,8 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Updated the live GitHub Pages dossier in place: director credit (Alexander S. Donahue, 0thernes), a current-status preamble generated from the live registers ($\beta_4(22)=16/39$, the $\beta_3$ ladder, cake_lpr 312/312, Lean coverage, findings counts, $r_3(212)$ unchecked), dated inline updates in the 30 November narrative, and companion pages for the papers, Lean coverage, certificates and claims atlas. [Site](site/README.md) · [GR215](FINDINGS.tsv)
+
 - Determined the four-term density at cutoffs 23–26. All four equal $11/27$. The sharp all-length upper inequality, lower witness and exact drop from cutoff 22 have independent replays. [Theorem and evidence](lab/cutoff23-26/README.md)
 - Verified the cutoff-22 compressed transition semantics in Lean, identified the interval Roth number exactly at every length, and recorded later dispositions of historical findings. [Compression theorem](lab/cutoff22-future/Compression.lean) · [Formal and historical review](docs/research/HISTORICAL_REPLAY.md)
 
