@@ -10,24 +10,24 @@ This file maps every clause of Alex's t21u prompt (the structured A–E brief an
 
 | # | Clause | Action | Status |
 |---|---|---|---|
-| A1 | Publish a GitHub Pages site at 0thernes.github.io/erdos-142-atlas | Add a static site generator under `grok-dossier/pages/` (Grok-owned), a `grok-pages.yml` workflow using `actions/deploy-pages`, enable Pages with `gh api`, point the repo homepage at the live URL | in progress — Pages is not enabled (`has_pages: false`, API 404). Site source and workflow not yet added. |
+| A1 | Publish a GitHub Pages site at 0thernes.github.io/erdos-142-atlas | Add a static site generator under `grok-dossier/pages/` (Grok-owned), a `grok-pages.yml` workflow using `actions/deploy-pages`, enable Pages with `gh api`, point the repo homepage at the live URL | in progress — live URL already 200 (other lane). Grok companion generator written; not deployed. Handoff GR214 for updating the live dossier with current main. |
 | A2 | Centrepiece is the existing HTML "Erdős 142 Research Dossier"; find it (`*.html` for "Dossier") | Search the clone, git history (added and deleted `*.html`), and reports | in progress — no HTML file in the repo or in git history is titled "Research Dossier". Closest artefacts: `reports/Erdős 142 Opus research dossier.md` (the research dossier, Markdown, 1,246 lines); `research_notes/Erdős 142 Opus research dossier/` (source notes); `white-paper/ERDOS_142_ATLAS.html` (491 KiB academic atlas HTML, v0.5.0, other lane); two other paper HTMLs (Neon, local-density). The Pages centrepiece will be a generated, updated HTML dossier built from the Markdown dossier plus current register and coverage data, not a copy of the other lane's atlas HTML. |
 | A3 | Check bot attachments folder | List `/cursor/stores/store-72a30084-70ca-4ec1-9a74-f5c930837239/grok-bot/agents/44f37542-9a46-4aa6-bbf4-a62601a2643a/attachments/` | done — that path is empty (the store root has no `grok-bot` subtree). Agent assets under `/cursor/stores/user/grok-bot/agents/44f37542-9a46-4aa6-bbf4-a62601a2643a/assets/` hold PDFs and text extracts, no HTML dossier. |
 | A4 | Check the MSI if needed (read-only) | Only if the HTML cannot be found elsewhere | blocked — MSI tools are not available to this executor. Reported. Not needed if we generate the site from the in-repo Markdown dossier and current data. |
-| A5 | Do not credit the dossier as Opus-authored; credit a multi-AI collaboration directed by Alex Donahue (0thernes) | Site footer and "About / contributors" page use that credit line and list only lanes with repo evidence | not started (copy will follow the provenance table in C-attr) |
-| A6 | Derive the contributor list from provenance (commit authors/trailers, lane folders, register owners); list only lanes that really contributed; note named lanes with no evidence | Build a provenance table in this file and on the site | in progress — inventory started; table not yet complete |
-| A7 | Update dossier content to current truth from every lane | Refresh bounds, Lean coverage, cake_lpr 312/312, findings counts, open-issues, other-lane latest bounds, from registers and recent commits (other lane is 28 commits ahead as of 10:10 PST: 552-finding edition, four-term cutoff plateau through 26, cutoff-22 density) | not started (data pass comes after the provenance table) |
-| A8 | Real site: landing, dossier, papers (PDF links), Lean coverage, SAT certificates, claims atlas with diagrams, changelog | Generate those pages from repo data | not started |
-| A9 | Accessible, fast, static HTML with MathJax or KaTeX and correct glyphs | Semantic HTML, skip link, contrast, KaTeX (faster than MathJax for static pages), UTF-8, `Erdős`, β, r_k, proper minus signs | not started |
-| A10 | Deploy via GitHub Actions (`actions/deploy-pages`), generated from repo data so it stays current | New Grok-owned workflow; do not edit the other lane's `ci.yml` | not started |
-| A11 | Enable Pages via `gh api` if needed | `gh api` to set source to GitHub Actions | not started |
-| A12 | Verify the live URL returns 200; set the repo homepage/About URL to it | `curl -sI` the live URL; `gh api` PATCH homepage | not started |
+| A5 | Do not credit the dossier as Opus-authored; credit a multi-AI collaboration directed by Alex Donahue (0thernes) | Site footer and "About / contributors" page use that credit line and list only lanes with repo evidence | done in the site copy — credit line is on every page footer and on the contributors page; the dossier is not credited as Opus-authored. |
+| A6 | Derive the contributor list from provenance (commit authors/trailers, lane folders, register owners); list only lanes that really contributed; note named lanes with no evidence | Build a provenance table in this file and on the site | done — evidenced table in grok-dossier/pages/contributors.json and on the contributors page. DeepSeek: no evidence in the repo. Antigravity: platform for the Opus seat, not a separate results lane. OpenCode Go, GLM and the abliterated models are one seat. |
+| A7 | Update dossier content to current truth from every lane | Refresh bounds, Lean coverage, cake_lpr 312/312, findings counts, open-issues, other-lane latest bounds, from registers and recent commits (other lane is 28 commits ahead as of 10:10 PST: 552-finding edition, four-term cutoff plateau through 26, cutoff-22 density) | done for the first site cut — landing and dossier use current main: β₄(22)=16/39 (computer-assisted, exact), not the superseded [11/27, 23/55] window; β₃ ladder through 51; k=3 refereed, preprint and unverified labels; cake_lpr 312/312; Lean 8 proved / 40 rows; 552 findings. |
+| A8 | Real site: landing, dossier, papers (PDF links), Lean coverage, SAT certificates, claims atlas with diagrams, changelog | Generate those pages from repo data | done for the first site cut — landing, dossier, papers, Lean, certificates, atlas (mermaid + figures), changelog, contributors. |
+| A9 | Accessible, fast, static HTML with MathJax or KaTeX and correct glyphs | Semantic HTML, skip link, contrast, KaTeX (faster than MathJax for static pages), UTF-8, Erdős, β, r_k, proper minus signs | done for the first site cut. |
+| A10 | Deploy via GitHub Actions (`actions/deploy-pages`), generated from repo data so it stays current | New Grok-owned workflow; do not edit the other lane's ci.yml | in progress — grok-pages.yml added; deploy pending Pages enablement. |
+| A11 | Enable Pages via `gh api` if needed | `gh api` to set source to GitHub Actions | done by the other lane — Pages is already enabled (`build_type: workflow`). Grok did not change Pages settings. |
+| A12 | Verify the live URL returns 200; set the repo homepage/About URL to it | `curl -sI` the live URL; `gh api` PATCH homepage | done (verification only) — https://0thernes.github.io/erdos-142-atlas/ returned HTTP 200 at 10:17 PST, 1 Dec 2026 (415,048 bytes, title “Erdős #142 Research Dossier”). The repo homepage was already set to that URL. Content is the 30 November dossier (stale on 16/39 and later counts); see GR214. |
 
 ### B. Lean everywhere
 
 | # | Clause | Action | Status |
 |---|---|---|---|
-| B0 | Baseline coverage (before round 6) | Re-run `lean_coverage.py` on current main after replay | in progress — on ea8b120 (round 5 tip): proved 7, decide 7, partial 11, statement 2, open 1, not formalizable now 8, not formalizable 2 (38 rows). Must be re-read after catching up 28 upstream commits. |
+| B0 | Baseline coverage (before round 6) | Re-run `lean_coverage.py` on current main after replay | done as a baseline after catching up main: proved 8, decide 7, partial 12, statement 2, open 1, not formalizable now 8, not formalizable 2 (40 rows). The eighth proved row and the extra partial/row count come from the other lane (cutoff-23 plateau and related coverage). Round 5 ended at proved 7. |
 | B1 | Every theorem, lemma, erratum, challenge and finite claim in the papers and register | Inventory formalizable items still missing a Lean statement | not started |
 | B2 | Add Lean statements for every formalizable item still missing | New Grok Lean files only; no edits to other seats' Lean | not started |
 | B3 | Proofs where feasible | Sorry-free proofs in our files | not started |
@@ -100,7 +100,10 @@ For each named lane: record the contribution with evidence, or "no evidence foun
 
 ## Units done
 
-(none yet in round 6)
+1. Checklist committed as 44bd216 / cf67c14 (replay + manifests).
+2. Found the HTML research dossier: it is `site/index.html`, generated from `reports/Erdős 142 Opus research dossier.md` by the other lane (`site/build_site.py`, workflow `pages.yml`). The attachments folder was empty; the MSI was not reachable and was not needed. The live URL https://0thernes.github.io/erdos-142-atlas/ returned HTTP 200 at 10:17 PST (415,048 bytes). The repo homepage already points at it.
+3. Wrote a Grok companion generator (`grok-dossier/pages/`, `just pages`) that emits current bounds (β₄(22)=16/39), Lean, SAT, findings and an evidenced contributor list. Did not add a second deploy-pages workflow (that would overwrite the live site). Handoff GR214 asks the site owner for a generated current-status preamble, the director's name in the credit line, and a correction of the unevidenced DeepSeek credit.
+
 
 ## Open
 

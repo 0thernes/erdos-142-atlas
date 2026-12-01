@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 12 | 2 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 32 | 19 | 13 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 552 | 172 | — | 379 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 553 | 172 | — | 380 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,7 +22,7 @@ The research register counts historical observations about mathematics, software
 
 | Finding status | Rows | Interpretation |
 |---|---:|---|
-| open | 379 | The recorded question or action is outstanding in its source row. |
+| open | 380 | The recorded question or action is outstanding in its source row. |
 | fixed | 101 | The row records a repair or a resolved defect. |
 | accepted | 59 | The observation or result is retained under its stated evidence label. |
 | refuted | 12 | Evidence contradicts the recorded claim. Its history is preserved. |
@@ -32,14 +32,14 @@ The research register counts historical observations about mathematics, software
 
 These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
 
-Of the 379 findings whose source row says open, the later review records the following outcomes.
+Of the 380 findings whose source row says open, the later review records the following outcomes.
 
 | Later review of a source-open finding | Rows |
 |---|---:|
 | Fixed | 34 |
 | Partially resolved | 0 |
 | Still open after review | 0 |
-| No later adjudication recorded | 345 |
+| No later adjudication recorded | 346 |
 
 | Finding | Source status | Review | Evidence and remaining work |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Of the 379 findings whose source row says open, the later review records the fol
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 12.
 
-Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 156, MCode lane 30, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 4.
+Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 157, MCode lane 30, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 4.
 
 ## A. Sweep items
 
@@ -382,7 +382,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | X36 | concern | reported | open | Neon4 LP dual hierarchy is non-monotonic at N=40: a finer relaxation can give a worse bound; naive dual bounds can mislead. | neon4-dossier lab probe_opposite_duals | hierarchy theory |
 | X37 | issue | reported | open | MiniMax 3.1 Pro joined the seat roster; mcode-lab white paper and frontier classification pending canonical merge. | seats/PROVENANCE.md | P14 merge |
 
-### Grok (156)
+### Grok (157)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
@@ -542,6 +542,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | GR210 | problem | computer-assisted | open | New upper bound beta_4(22) <= 18/43 (approx 0.418605), improving 13/31 (GR205) and 7/16 (Neon C38): 43*f_{4,22}(n) <= 18n + 248 for all n (positive-prefix induction, weights 25 per one and -18 per zero). Bracket now 11/27 <= beta_4(22) <=… | grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt | quote [11/27, 18/43] wherever [11/27, 13/31] or [11/27, 7/16] appears (other lanes: docs/research/SCIENTIFIC_REVIEW.md, papers/suite/FRONTI… |
 | GR211 | issue | verified | open | Handoff (white-paper edition owner): ci job 'Verify the committed white-paper edition' runs scripts/verify_academic_pack.py against the working-tree FINDINGS.tsv and BOUND_ZOO.csv, so it fails whenever any seat appends a register row after… | scripts/verify_academic_pack.py (check_edition, source_data_to_json_findings, source_findings_to_csv, workbook_registers_and_full_text); .g… | edition owner: implement the pinned-snapshot comparison; Grok does not edit white-paper/ or scripts/verify_academic_pack.py |
 | GR213 | issue | verified | open | Round-5 front door and diagrams. (1) README.md gained an additive 'Start here' block (status labels, current bounds with evidence labels, one-command verification `just ci-local`, repository map) and badges for the three Grok workflows; th… | README.md; docs/SYSTEM_DESIGN.md; papers/suite/p4/src/03_graphs.md; papers/suite/tools/suite_data.py | docs/architecture.md owner: add a link to docs/SYSTEM_DESIGN.md |
+| GR214 | issue | verified | open | Handoff (Pages/site owner): the live site https://0thernes.github.io/erdos-142-atlas/ already returns HTTP 200 (verified 10:17 PST, 1 Dec 2026) and the repo homepage is set to it. The front page is a faithful rendering of reports/Erdős 142… | site/index.html (live, 200, last-modified 18:16 UTC); site/build_site.py CREDIT and SYSTEMS; site/README.md; lab/cutoff22-future and FRONTI… | site owner: add a generated current-status preamble and the director's name; treat DeepSeek as unevidenced in-repo unless a source is cited… |
 
 ### MCode lane (30)
 

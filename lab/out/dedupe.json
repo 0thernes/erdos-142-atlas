@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 599,
-    "merged_claims": 599,
+    "input_claims": 600,
+    "merged_claims": 600,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 582,
+      "in": 583,
       "out": 15,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 248,
       "construction": 59,
       "asymptotic": 120,
-      "meta": 172
+      "meta": 173
     },
     "reflection_edges": []
   },
@@ -16407,6 +16407,44 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "cdf9a0c194e2b936113f010cab2e8ce6f36d80dbebe45d9ed5d800e891f9169b",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "GR214",
+      "seat": "Grok",
+      "zone": "Meta",
+      "cls": "issue",
+      "statement": "Handoff (Pages/site owner): the live site https://0thernes.github.io/erdos-142-atlas/ already returns HTTP 200 (verified 10:17 PST, 1 Dec 2026) and the repo homepage is set to it. The front page is a faithful rendering of reports/Erd\u0151s 142 Opus research dossier.md, frozen 30 November 2026; the builder (site/build_site.py) 'changes no number and no claim'. Consequently the live dossier does not yet state current main: \u03b2\u2084(22)=16/39 exact (computer-assisted), \u03b2\u2084(D)=11/27 for 23<=D<=26, the \u03b2\u2083 ladder through 51, Lean coverage proved 8 / 40 rows, or the 552-row findings register. cake_lpr 312/312 is already mentioned in the historical text. Suggested fix, without silently rewriting the frozen report: add a generated current-status preamble (or a /current/ companion) from BOUND_ZOO.csv, coverage.tsv, FINDINGS.tsv and papers/suite/FRONTIER-ADDENDUM.md. A Grok-owned generator that does this already lives at grok-dossier/pages/ (just pages); it is not deployed, to avoid a second actions/deploy-pages workflow overwriting this site. Attribution: the live credit correctly avoids naming Opus as sole author ('several AI systems'). Please name the director, Alexander S. Donahue (0thernes), in that line. The SYSTEMS list includes DeepSeek 'through OpenCode Go'; this repository has no DeepSeek research artefacts (only vendored Tsotchke tooling mentions). Antigravity is the platform for the Opus seat, not a separate results folder. Grok will not edit site/, reports/, or .github/workflows/pages.yml.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "grok-dossier/pages/contributors.json",
+        "lab/cutoff22-future and FRONTIER-ADDENDUM for 16/39",
+        "site/README.md",
+        "site/build_site.py CREDIT and SYSTEMS",
+        "site/index.html (live, 200, last-modified 18:16 UTC)"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:GR214",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "381f4c33a7bd4ecc13856646b2f064d54de0fb3f8f003a2a1aacdbd3dc623964",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

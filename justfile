@@ -87,6 +87,10 @@ lean-mathlib:
 ci-local: check test lean-core
     @echo "Grok CI checks passed locally."
 
+# generate the GitHub Pages site into _site (stdlib only; pandoc optional)
+pages:
+    {{py}} -B grok-dossier/pages/build.py --out _site
+
 # all of the above
 all: tables lab test verify halves
 
