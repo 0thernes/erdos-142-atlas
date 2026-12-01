@@ -36,3 +36,5 @@ tactics and indentation in that copy and its BridgeB prerequisite match the acti
 source after comments are removed. [Recorded axiom queries](bridge_a3_scout_axioms.txt)
 
 **Replay:** `cd grok-dossier/lean-ci && lake exe cache get && ./run_all.sh ../.. | tee results.txt && ./expect.sh < results.txt`
+
+The Linux replay at `1627f2b` compiled the integrated `FV142BridgeA.lean` and the original `GrokFV142A3.lean` with zero errors, admission warnings and reported `sorryAx` dependencies. The receipt check accepted all 23 expected outcomes, including the intentional type error. [Compilation and receipt log](https://github.com/0thernes/erdos-142-atlas/actions/runs/46768671000/job/143076102641)
