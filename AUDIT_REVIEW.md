@@ -1,8 +1,8 @@
 # Repository source audit
 
-Source: 189dc66846b0a34e721f52508f32bb77bee2ed6f.
+Source: fd86d2e4916e01a4e8924fea0372868fbfba313a.
 
-**1,706 paths**, 61,193,089 bytes, 407,183 decoded text lines, 529,555 Python tokens. 4 file diagnostics. The registers contain 563 findings and 126 bounds.
+**1,709 paths**, 61,195,810 bytes, 410,677 decoded text lines, 532,261 Python tokens. 4 file diagnostics. The registers contain 566 findings and 126 bounds.
 
 Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records the original SHA-256. Text-only entries received an encoding and line scan. Python was compiled and tokenized without executing it. CSV and TSV checks establish quoting syntax. The document pass parses YAML streams and walks the PDF page trees. Image assets receive byte hashes here. The [publication checks](docs/research/EDITION_CHECKS.md) and [Lean builds](FORMALIZATION.md) exercise those artifacts separately. A file passing these checks still needs mathematical review of its claims.
 
@@ -10,42 +10,42 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 
 | Folder | Paths | Bytes | Text lines |
 |---|---:|---:|---:|
-| (root) | 75 | 3,357,031 | 21,264 |
+| (root) | 75 | 3,379,162 | 21,414 |
 | .cursor | 1 | 754 | 18 |
-| .github | 12 | 26,920 | 668 |
+| .github | 12 | 27,141 | 672 |
 | LICENSES | 1 | 149 | 1 |
 | data | 1 | 2,800 | 29 |
-| docs | 39 | 278,860 | 2,656 |
+| docs | 39 | 278,816 | 2,656 |
 | erdos142-codex-computation | 6 | 42,953 | 1,370 |
 | erdos142-opus-computation | 278 | 5,525,702 | 87,271 |
 | evals | 1 | 2,578 | 75 |
 | examples | 1 | 1,142 | 16 |
 | google-ai-search | 9 | 219,010 | 1,029 |
-| grok-dossier | 248 | 2,596,203 | 20,492 |
-| lab | 305 | 7,310,764 | 61,782 |
+| grok-dossier | 248 | 2,624,389 | 21,004 |
+| lab | 306 | 7,320,570 | 61,979 |
 | lean | 21 | 94,074 | 2,156 |
 | mcode-lab | 47 | 571,043 | 10,871 |
 | neon4-dossier | 109 | 7,032,313 | 30,894 |
 | opus-dossier | 35 | 273,300 | 8,046 |
-| papers | 158 | 5,169,688 | 20,026 |
-| repo-checklist | 8 | 183,253 | 3,751 |
+| papers | 158 | 4,993,174 | 20,301 |
+| repo-checklist | 9 | 228,599 | 5,429 |
 | reports | 1 | 283,878 | 1,252 |
 | research_notes | 186 | 13,803,145 | 67,719 |
-| scripts | 51 | 594,404 | 7,601 |
+| scripts | 52 | 614,224 | 8,069 |
 | seats | 46 | 1,020,123 | 4,217 |
-| site | 16 | 646,352 | 8,045 |
+| site | 16 | 650,444 | 8,120 |
 | tsotchke | 32 | 534,654 | 9,552 |
-| white-paper | 19 | 11,621,996 | 36,382 |
+| white-paper | 19 | 11,671,673 | 36,517 |
 
 ## Coverage by check
 
 | Check | Paths |
 |---|---:|
 | CSV | 143 |
-| JSON | 227 |
+| JSON | 229 |
 | JSON lines | 21 |
 | PDF page tree | 25 |
-| Python compile+tokenize | 342 |
+| Python compile+tokenize | 343 |
 | TOML | 5 |
 | TSV | 44 |
 | XML | 4 |

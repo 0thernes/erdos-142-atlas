@@ -113,7 +113,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.6.0, build commit
-\texttt{9f8043be9885c9575638710deb9f69c855f41d2c}) so that a reader can
+\texttt{fd86d2e4916e01a4e8924fea0372868fbfba313a}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -264,7 +264,7 @@ this build are:
 \begin{itemize}
 \tightlist
 \item
-  \texttt{FINDINGS.\allowbreak{}tsv}: 563 rows, each with an id, one of
+  \texttt{FINDINGS.\allowbreak{}tsv}: 566 rows, each with an id, one of
   ten classes, a zone, the finding, evidence, next step, a status and a
   label. It is generated from
   \texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py}
@@ -302,7 +302,7 @@ contents.
 normalises each claim into a node (stratum, quantifiers, regime,
 fingerprint hash), merges duplicates only when they agree on witness and
 validity range, and records cycles and schema violations. At this build
-it read 610 claims, merged 0, retained 1 conflict and 1 corecursive
+it read 613 claims, merged 0, retained 1 conflict and 1 corecursive
 cycle, and reported 0 schema violations (the Fable/Opus rows that put a
 label in the class column, register row GR83). Because merging requires
 agreement on witness and range, two claims with the same number but
@@ -459,7 +459,13 @@ them}\label{certificates-and-how-to-check-them}
   \citep{sheraliadams1990}): an exact rational dual vector whose
   objective bounds the relaxation; the verifier rebuilds the constraint
   matrix itself and checks feasibility and objective in rational
-  arithmetic, with no floating point.
+  arithmetic, with no floating point. For the second linear round, Lean
+  proves the definition-level facts used by the paper: subadditivity,
+  the two base bounds and the embedding of any extremal 3-AP-free set as
+  a feasible integral point. The full statement is
+  \texttt{GrokU.\allowbreak{}lemma5\_\allowbreak{}12} {[}P1, Lemma
+  5.12{]}. The numerical dual certificates have their own exact rational
+  replay.
 \item
   \textbf{SDP rationalisations} (Lasserre \citep{lasserre2001} and PSD
   bounds): a rational matrix whose positive semidefiniteness is checked
@@ -534,9 +540,9 @@ pass \\
 \texttt{cake\_\allowbreak{}lpr} prints \texttt{s VERIFIED UNSAT} 312
 times \\
 \(\beta_4(22)=16/39\) (Table 2) &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} & Lean checks admissibility of all
 prefixes of the period-78 word and their lower counts. An independent
 C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints
@@ -584,9 +590,9 @@ largest score \(27s-11n\) for admissible words of length \(n\) and
 weight \(s\) was 166. At cutoffs 24--26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon's period-27 witness of
 weight 11 give the four exact densities.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lean/Cutoff23Plateau.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lean/Cutoff23Plateau.lean}{Lean
 statements}
 
 The earlier \(23/55\) upper certificate has its own replay record. Grok
@@ -596,9 +602,9 @@ edges and maximum surplus 318. The latter checks the complete instance
 outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper \(16/39\) upper
 certificate uses a separate checkpoint file and verifier.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff22-23-55/README.md}{Earlier
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-23-55/README.md}{Earlier
 dump, hashes and replay} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 \subsection{Lean coverage}\label{lean-coverage}
@@ -1003,9 +1009,9 @@ witness above the stated value, or a history set exceeding \(M_D\) &
 4 & exact \(\beta_4(D)\) through \(D=26\) & C & a forbidden progression
 in a maximizing word, an invalid checkpoint, or an admissible word
 exceeding the certified score cap 236 at cutoff 22 or 166 at cutoff 23 &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff22-future/README.md}{Cutoff-22
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-future/README.md}{Cutoff-22
 upper certificate} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} \\
 5 & sandwich & P & any \(D\), \(n\), \(m\) violating either inequality &
 it holds at all 51 tabulated cutoffs; a counterexample would be a
@@ -1123,10 +1129,10 @@ written by
 \bottomrule\noalign{}
 \endlastfoot
 \texttt{MANIFEST.\allowbreak{}sha256} & tracked Git blobs except the two
-outer manifests & 1,704 &
+outer manifests & 1,707 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256} & the
-release tree & 1,704 &
+release tree & 1,707 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256} & generated
 tables and data & 29 &
@@ -1304,7 +1310,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{9f8043be9885c9575638710deb9f69c855f41d2c}. The source commit
+\texttt{fd86d2e4916e01a4e8924fea0372868fbfba313a}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1313,7 +1319,7 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{5f43d301d04b8fa7e656ce66b9a2db871db633b471643fa3e86a13bb2bde8a6f}
+  \texttt{67a15e6a43de3f0b7147d4015906c2488d2d5356d87e5b9878d6b9e2d36bbfae}
 \item
   \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv}\\
   \texttt{4cb42c1db9cb287d5c31d95d9d90b23e85c70d4e9029deadda8c6a6635a418f4}
@@ -1325,13 +1331,13 @@ identifies the input artifacts for this rendering.
   \texttt{a7f6a59579edf21da172a1d0b453b5187f8ee3f95deb0692565b2e8f8fc35358}
 \item
   \texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py}\\
-  \texttt{b3069f34aba18ab6fb78cca205a539ae9ffc4a4c7ec094dfb53282b843463f80}
+  \texttt{cd6b9cb50b37ba7da6c260a27bbc3d0797e9cd2397706f2521c1ce56ee17fd41}
 \item
   \texttt{lab/\allowbreak{}dedupe.\allowbreak{}py}\\
   \texttt{b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8}
 \item
   \texttt{lab/\allowbreak{}out/\allowbreak{}dedupe.\allowbreak{}json}\\
-  \texttt{a1425043d81ae02ead74d4b69967915e8709302ab222bf4b3067b3d993f05b87}
+  \texttt{4a843809d716d6a129cc1ee902154e5203e86304fd85fde422a015e14fbb73ae}
 \end{itemize}
 
 \textbf{Manifests.}
@@ -1340,13 +1346,13 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{3787e3004e78d0317e5be0bc67fbd1b1b6f31944073ed468b24ec5986d10c4ff}
+  \texttt{fbd3f3b3c2565e861b645deecb5bd668a1b3c15fa5818e73c14e4ba74e27f3b9}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{49ba1590e1fadc4e2527dcc064ddeaea4711e988b877a5ff72a16523d7249757}
+  \texttt{c40f4541f82180affea3f6acd0093e8c4b20682fcb1577254f1cfe21675a07c9}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{75491e9b9c1e9608c6bd5958f735d517533ee749a222e97d323413f7bfea5d7e}
+  \texttt{f5dbadd22d10227491c4ec50b989a5d08d3268a860059d783e9c08148091b632}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{7552bbf67a9f03548090942c42441d7d67587a8d8c3de5e732d55e9072de9121}
@@ -1397,7 +1403,7 @@ identifies the input artifacts for this rendering.
   \texttt{45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844}
 \item
   \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}\\
-  \texttt{62e0bbec9d89e2668329109f7582d0767fcbbe8fd7ae92167c19d57468a75f0f}
+  \texttt{4bbb24375dbad593423ab37a6688d9df45ca382e8a759597bc6b991ea62052bd}
 \end{itemize}
 
 \textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
