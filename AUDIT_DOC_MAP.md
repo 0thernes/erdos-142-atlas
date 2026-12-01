@@ -1,6 +1,6 @@
 # Document map
 
-Source: a567d7ee0c7ea8641a5de7e51e8b2b157eb56943.
+Source: 94e3b706673f257cf1024d8e958fbffae9069b81.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -537,6 +537,6 @@ Source: a567d7ee0c7ea8641a5de7e51e8b2b157eb56943.
 - `white-paper/CHANGELOG.md` — Changelog
 - `white-paper/ERDOS_142_ATLAS.md` — Erdős #142 — The Joint Fixed Point
 - `white-paper/ERDOS_142_ATLAS.txt` — Erdős #142 — The Joint Fixed Point
-- `white-paper/HARDENING_LOG.md` — Hardening log — Erdős #142 atlas white paper 0.6.0
+- `white-paper/HARDENING_LOG.md` — Hardening log — Erdős #142 atlas white paper 0.7.0
 - `white-paper/INDEX.md` — Erdős #142 white-paper pack
 - `white-paper/README.md` — White paper pack — canonical location (Z: drive)

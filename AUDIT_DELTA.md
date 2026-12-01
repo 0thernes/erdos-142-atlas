@@ -1,26 +1,19 @@
 # Change in inventory coverage
 
-Comparison with the inventory deposited at `2c9034984175f6aa7aadfcbbd62498c655a3abf9`. [New inventory and source revision](AUDIT_REVIEW.md)
+Comparison with the inventory deposited at `c09b1a21653316a1d3cfda599c93248271f72a07`. [New inventory and source revision](AUDIT_REVIEW.md)
 
 Added and removed paths describe the difference between the two inventories. Earlier working-tree inventories included local files outside the published Git snapshot. A change in coverage can also reflect the scanner's recognition of additional source formats.
 
 | Metric | Previous inventory | New inventory | Delta |
 |---|---:|---:|---:|
-| Files | 1716 | 1723 | +7 |
-| MB | 60.65 | 61.37 | +0.73 |
-| Text lines | 411,945 | 412,775 | +830 |
-| Added paths | — | 7 | |
+| Files | 1723 | 1723 | +0 |
+| MB | 61.37 | 60.95 | -0.43 |
+| Text lines | 412,775 | 413,267 | +492 |
+| Added paths | — | 0 | |
 | Removed paths | — | 0 | |
 
 ## Added paths (first 80)
 
-- `lab/errata_sat7/r4_7.cnf`
-- `lab/errata_sat7/r4_7.drup`
-- `lab/errata_sat7/r4_7.lrat`
-- `lab/errata_sat7/target-receipt.json`
-- `lean/SaturationIncidence.lean`
-- `papers/suite/ERRATA-2026-12-01.md`
-- `papers/suite/tools/check_dec01_errata.py`
 
 ## Removed paths
 
@@ -42,12 +35,12 @@ Added and removed paths describe the difference between the two inventories. Ear
 | `examples` | 1 | 1 | +0 |
 | `google-ai-search` | 9 | 9 | +0 |
 | `grok-dossier` | 253 | 253 | +0 |
-| `lab` | 307 | 311 | +4 |
-| `lean` | 22 | 23 | +1 |
+| `lab` | 311 | 311 | +0 |
+| `lean` | 23 | 23 | +0 |
 | `mcode-lab` | 47 | 47 | +0 |
 | `neon4-dossier` | 109 | 109 | +0 |
 | `opus-dossier` | 35 | 35 | +0 |
-| `papers` | 158 | 160 | +2 |
+| `papers` | 160 | 160 | +0 |
 | `repo-checklist` | 9 | 9 | +0 |
 | `reports` | 1 | 1 | +0 |
 | `research_notes` | 186 | 186 | +0 |
