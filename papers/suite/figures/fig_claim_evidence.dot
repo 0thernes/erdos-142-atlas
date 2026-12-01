@@ -36,9 +36,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.11" [fillcolor="#d9d9d9", label="T5.11 (not formalizable now)"];
 "T5.11" -> "floating-point solver output
 (no certificate)" [style=dashed];
-"L5.12" [fillcolor="#fdb863", label="L5.12 (partial)"];
-"C5.4S" [fillcolor="#fdb863", label="C5.4S (partial)"];
-"C5.4S" -> "grok-dossier/lean-ci/proofs/GrokCor54.lean";
+"L5.12" [fillcolor="#e66101", label="L5.12 (open)"];
 "T5.13" [fillcolor="#fdb863", label="T5.13 (partial)"];
 "T5.13" -> "grok-dossier/lean-core/GrokFinite.lean";
 "T5.13" -> "exact-rational Python verifiers" [style=dashed];
@@ -102,7 +100,6 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "external unrefereed bound" [shape=cylinder, fillcolor="#f7f7f7"];
 "floating-point solver output
 (no certificate)" [shape=cylinder, fillcolor="#f7f7f7"];
-"grok-dossier/lean-ci/proofs/GrokCor54.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokCor59.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokFixedIndex.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean" [shape=component, fillcolor="#e8f0fe"];

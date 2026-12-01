@@ -1,6 +1,6 @@
 ---
 title: "Erdős Problem #142 at the Finite Frontier: Certified Bounded-Difference Densities, Relaxation Thresholds, a Ratio Remark, and a Complete Error Register"
-subtitle: "Erdős #142 Atlas paper series, P1: Main White Paper. Edition 3.2 of the Grok-seat white paper (atlas release v{{version}})"
+subtitle: "Erdős #142 Atlas paper series, P1: Main White Paper. Edition 3.2 of the Grok-seat white paper (atlas release v0.5.0)"
 author:
   - "Alexander S. Donahue (0thernes), maintainer"
   - "Independent researcher (no institution); ORCID 0009-0006-8168-9648"
@@ -8,7 +8,7 @@ author:
   - "Not reviewed line by line by the maintainer or by any outside mathematician; not peer-reviewed"
   - "Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0"
   - "Contact: issues at github.com/0thernes/erdos-142-atlas"
-date: "1 December 2026 (US Pacific, UTC−8)"
+date: "30 November 2026 (US Pacific, UTC−8)"
 abstract: |
   **In brief.** Erdős Problem #142 asks how large a set of integers up to $N$ can be without a $k$-term arithmetic progression. It is open, and this paper does not solve it. It collects what the atlas computed and proved around it: exact values of a bounded-difference version of the problem, exact values of standard linear and semidefinite relaxations, three short theorems linking these to $r_3(N)$, and a complete list of the errors we found in our own work. Every claim carries a label saying how it was checked (Lean kernel, independent certificate checker, paper proof, numerics or citation).
 

@@ -4,14 +4,8 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
-## 0.6.0 — 2026-12-01 (US Pacific)
-
-- Recorded cake_lpr-verified UNSAT receipts that no cyclic word of period 23–48 beats density $11/27$ at four-term cutoff 22 (26 of 26 periods). The LRAT traces are not in git (they total about 4.4 GiB). This does not change $\beta_4(22)=16/39$. [Receipts](grok-dossier/certs/cyclic_k4_d22/)
-- Added a Lean implication proof of the unnamed corollary after P1 Theorem 5.4 (strictness for every $n\ge45$) from the certificate hypotheses and the finite window 45–210 (`GrokCor54`). The coverage table now has 41 rows (proved 8, decide 7, partial 14, statement 2). [Coverage](grok-dossier/lean-coverage/COVERAGE.md)
-- Extended the cheap certificates CI to the inventory, the eight Grok SA_R2 dual certificates ($N=17$ and $20$–$26$), and the cyclic receipts check.
-
 - Fixed the core Lean CI job: `GrokWitness.lean` is copied into the shard directory before compilation, so Lean accepts the input path.
-- Updated the live GitHub Pages dossier in place: director credit (Alexander S. Donahue, 0thernes), a current-status preamble generated from the live registers ($\beta_4(22)=16/39$, the $\beta_3$ ladder, cake_lpr 312/312, Lean coverage, findings counts, $r_3(212)$ unchecked), dated inline updates in the 30 November narrative, and companion pages for the papers, Lean coverage, certificates and claims atlas. [Site](https://0thernes.github.io/erdos-142-atlas/) · [Release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.6.0) · [GR215](FINDINGS.tsv)
+- Updated the live GitHub Pages dossier in place: director credit (Alexander S. Donahue, 0thernes), a current-status preamble generated from the live registers ($\beta_4(22)=16/39$, the $\beta_3$ ladder, cake_lpr 312/312, Lean coverage, findings counts, $r_3(212)$ unchecked), dated inline updates in the 30 November narrative, and companion pages for the papers, Lean coverage, certificates and claims atlas. [Site](site/README.md) · [GR215](FINDINGS.tsv)
 
 - Determined the four-term density at cutoffs 23–26. All four equal $11/27$. The sharp all-length upper inequality, lower witness and exact drop from cutoff 22 have independent replays. [Theorem and evidence](lab/cutoff23-26/README.md)
 - Verified the cutoff-22 compressed transition semantics in Lean, identified the interval Roth number exactly at every length, and recorded later dispositions of historical findings. [Compression theorem](lab/cutoff22-future/Compression.lean) · [Formal and historical review](docs/research/HISTORICAL_REPLAY.md)

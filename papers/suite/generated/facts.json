@@ -45,10 +45,10 @@
    "window": 1
   },
   "bound_zoo_rows": 126,
-  "claim_evidence_claims": 39,
-  "claim_evidence_lean_files": 21,
-  "commit": "152e60e",
-  "commits": 327,
+  "claim_evidence_claims": 38,
+  "claim_evidence_lean_files": 20,
+  "commit": "7ed9318",
+  "commits": 295,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -73,8 +73,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 600,
-   "merged_claims": 600,
+   "input_claims": 599,
+   "merged_claims": 599,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -88,19 +88,19 @@
   "dedupe_strata": {
    "asymptotic": 120,
    "construction": 59,
-   "meta": 173,
+   "meta": 172,
    "object": 248
   },
   "findings_by_class": {
    "blindspot": 49,
-   "bug": 24,
+   "bug": 23,
    "concern": 46,
    "conflict": 31,
    "dilemma": 9,
    "error": 100,
    "gap": 139,
    "hole": 13,
-   "issue": 99,
+   "issue": 96,
    "problem": 46
   },
   "findings_by_label": {
@@ -112,12 +112,12 @@
    "reported": 61,
    "speculation": 6,
    "unverified": 2,
-   "verified": 197
+   "verified": 193
   },
   "findings_by_owner": {
    "Astra lane": 53,
    "Atlas owners (original register)": 164,
-   "Grok": 203,
+   "Grok": 199,
    "MCode lane": 39,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
@@ -125,8 +125,8 @@
   },
   "findings_by_status": {
    "accepted": 59,
-   "fixed": 104,
-   "open": 380,
+   "fixed": 101,
+   "open": 379,
    "refuted": 12,
    "unknown": 1
   },
@@ -141,7 +141,7 @@
    "Illogical": 48,
    "Insane": 1,
    "Irrational": 7,
-   "Meta": 113,
+   "Meta": 109,
    "N-flow": 6,
    "Nonsense": 5,
    "Nothing": 5,
@@ -155,41 +155,40 @@
    "Weird": 43,
    "beta-ladder": 2
   },
-  "findings_rows": 556,
+  "findings_rows": 552,
   "inventory": {
-   "(root files)": 75,
+   "\"reports": 1,
+   "\"research_notes": 186,
+   "(root files)": 74,
    ".cursor": 1,
-   ".github": 12,
+   ".github": 10,
    "LICENSES": 1,
    "data": 1,
    "docs": 38,
    "erdos142-codex-computation": 6,
-   "erdos142-opus-computation": 278,
+   "erdos142-opus-computation": 263,
    "evals": 1,
    "examples": 1,
    "google-ai-search": 9,
-   "grok-dossier": 244,
-   "lab": 299,
+   "grok-dossier": 224,
+   "lab": 293,
    "lean": 17,
    "mcode-lab": 47,
    "neon4-dossier": 109,
    "opus-dossier": 35,
    "papers": 158,
    "repo-checklist": 8,
-   "reports": 1,
-   "research_notes": 186,
-   "scripts": 50,
+   "scripts": 49,
    "seats": 46,
-   "site": 9,
    "tsotchke": 32,
    "white-paper": 19
   },
   "lean_fence": {
    "fenced_files": 7,
    "fenced_sorries": 18,
-   "proved_files": 66,
+   "proved_files": 61,
    "proved_sorries": 0,
-   "proved_theorems": 613
+   "proved_theorems": 579
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,
@@ -209,8 +208,8 @@
    "data": 29,
    "dossier": 21,
    "lab": 30,
-   "release": 1673,
-   "tree": 1673
+   "release": 1627,
+   "tree": 1627
   },
   "portals_by_distance": {
    "far": 28,
@@ -236,7 +235,7 @@
    "items": 32,
    "open": 0
   },
-  "register_findings_closed": 175,
+  "register_findings_closed": 172,
   "register_sweep": {
    "closed": 19,
    "handed off": 12,
@@ -247,13 +246,12 @@
    "v0.3.5",
    "v0.3.6",
    "v0.3.7",
-   "v0.4.0",
-   "v0.5.0"
+   "v0.4.0"
   ],
-  "tracked_files": 1683,
-  "version": "0.6.0",
+  "tracked_files": 1629,
+  "version": "0.5.0",
   "xref_corrects_edges": 18,
-  "xref_edges": 324,
+  "xref_edges": 322,
   "xref_group_edges": {
    "Astra lane -> Astra lane": 5,
    "Astra lane -> Grok": 1,
@@ -266,7 +264,7 @@
    "Grok -> Atlas owners (original register)": 115,
    "Grok -> Conflicts": 2,
    "Grok -> Errata": 45,
-   "Grok -> Grok": 45,
+   "Grok -> Grok": 43,
    "Grok -> MCode lane": 10,
    "Grok -> Neon lane": 3,
    "Grok -> Sweep": 10,

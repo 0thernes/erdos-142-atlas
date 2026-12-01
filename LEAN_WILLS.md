@@ -152,7 +152,7 @@ generator refuses to emit a register in that state.
 | SA_R2_GROK |  |  | computer-assisted | computer-assisted | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | W20_34 |  |  | proof-checked | proof-checked | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 
-## finding - 556 rows, 381 still open
+## finding - 553 rows, 381 still open
 
 | id | class | zone | status | label | lean will |
 |---|---|---|---|---|---|
@@ -218,7 +218,6 @@ generator refuses to emit a register in that state.
 | ASTPAPER | bug | Meta | fixed | verified | Replay the rendered-table regressions when changing the parser. |
 | ATEXCLIP | bug | Meta | fixed | verified | Check the four-page TeX rendering separately from the 19-page Markdown edition when changing typography. |
 | GR21 | bug | Meta | open | verified | prefix conflicts as K or X-CONF; this seat uses CP for proposals |
-| GR216 | bug | Meta | fixed | verified | Copy GrokWitness.lean into the shard directory and compile the relative path. Re-run grok-lean-core. |
 | GR48 | bug | Uncanny Valley | fixed | derived | use as gate for any 'proof' submission |
 | GR74 | bug | Nothing | open | verified | owner: derive witness_dep from evidence, not the row id; re-run tests (not edited here: changes outputs) |
 | GR75 | bug | Illogical | fixed | verified | retain the complete authored register alongside inferred edges |
@@ -623,9 +622,7 @@ generator refuses to emit a register in that state.
 | GR211 | issue | Meta | open | verified | edition owner: implement the pinned-snapshot comparison; Grok does not edit white-paper/ or scripts/verify_academic_pack.py |
 | GR212 | issue | Meta | fixed | verified | resolved by the CHANGELOG owner lane in 68bb4c4 (one '## Unreleased' heading remains); no Grok edit |
 | GR213 | issue | Meta | open | verified | docs/architecture.md owner: add a link to docs/SYSTEM_DESIGN.md |
-| GR214 | issue | Meta | fixed | verified | site owner: add a generated current-status preamble and the director's name; treat DeepSeek as unevidenced in-repo unless a source is cited; optional: publish grok-dossier/pages as a companion path. Grok does not edit those files. Resolved 1 December 2026 PT (t22s3, Grok): director credit, generated status preamble from live registers, companion pages (papers, Lean, certificates, atlas), dated inline updates in the report; see GR215. |
-| GR215 | issue | Meta | fixed | verified | Confirm the Pages workflow deploys and https://0thernes.github.io/erdos-142-atlas/ returns 200 with the director credit and 16/39. |
-| GR217 | issue | Meta | open | verified | Fix the Neon white paper and the leftover current-bound wording in the Tsotchke bridge note and seats/neon-report so they record β_4(22)=16/39 as computer-assisted, keep 23/55 and 7/16 as valid weaker certificates, and match the dated C38 update already in CLAIMS.md. |
+| GR214 | issue | Meta | open | verified | site owner: add a generated current-status preamble and the director's name; treat DeepSeek as unevidenced in-repo unless a source is cited; optional: publish grok-dossier/pages as a companion path. Grok does not edit those files. |
 | GR31 | issue | Distorted | open | derived | downgrade to convention note |
 | GR33 | issue | Meta | open | verified | pin to upstream SHA |
 | GR37 | issue | Meta | open | verified | fix protocol text |
@@ -717,11 +714,11 @@ generator refuses to emit a register in that state.
 
 | leading verb | rows |
 |---|---:|
-| other | 570 |
+| other | 569 |
 | keep | 29 |
 | extend | 15 |
-| fix | 11 |
 | cite | 10 |
+| fix | 10 |
 | search | 9 |
 | compute | 8 |
 | replay | 8 |
@@ -729,13 +726,13 @@ generator refuses to emit a register in that state.
 | test | 6 |
 | build | 5 |
 | record | 3 |
-| confirm | 2 |
 | leave | 2 |
 | measure | 2 |
 | verify | 2 |
+| confirm | 1 |
 | document | 1 |
 | re-read | 1 |
 | retire | 1 |
 
-Total rows with a stated lean will: **691**.
+Total rows with a stated lean will: **688**.
 
