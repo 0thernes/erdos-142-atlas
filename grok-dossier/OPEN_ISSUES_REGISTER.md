@@ -13,7 +13,7 @@ Three categories: **closed** (fixed, decided with a recorded reason, accepted, r
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 12 | 2 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 32 | 19 | 13 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 530 | 152 | — | 378 | 376 |
+| D. Findings register | FINDINGS.tsv | 533 | 152 | — | 381 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,7 +22,7 @@ Findings rows are the research register itself: an open row is an open research 
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 12.
 
-Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 154, MCode lane 30, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 4.
+Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 157, MCode lane 30, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 4.
 
 ## A. Sweep items
 
@@ -324,7 +324,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | X36 | concern | reported | open | Neon4 LP dual hierarchy is non-monotonic at N=40: a finer relaxation can give a worse bound; naive dual bounds can mislead. | neon4-dossier lab probe_opposite_duals | hierarchy theory |
 | X37 | issue | reported | open | MiniMax 3.1 Pro joined the seat roster; mcode-lab white paper and frontier classification pending canonical merge. | seats/PROVENANCE.md | P14 merge |
 
-### Grok (154)
+### Grok (157)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
@@ -482,6 +482,9 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | GR208 | issue | verified | open | Papers and Lean coverage pass (v0.5.0): (1) the five PDFs are now typeset from generated amsart LaTeX (papers/suite/tex/) with amsthm environments carrying the papers' own numbers, hyperref cross-reference links to every Theorem/Lemma/Prop… | papers/suite/build.py; papers/suite/common/amsthm.lua; papers/suite/common/notation.md; papers/suite/tools/check_numbers.py; papers/suite/t… | Lemma 5.12 (U subadditive) in Lean; a Lean checker for the SA dual certificates; lower half of Thm 5.3 |
 | GR209 | conflict | verified | open | Two notation sources: docs/NOTATION.md (prose and glyph style guide plus a short object table, added in dd6d3ba by another lane) and papers/suite/common/notation.md (the symbol table built into P1 and P3). Decision: the symbol table in pap… | docs/NOTATION.md; papers/suite/common/notation.md; papers/suite/p1/src/03_defs.md; papers/suite/p1/src/05_thm.md | docs/NOTATION.md owner: apply (1) and (2) |
 | GR210 | problem | computer-assisted | open | New upper bound beta_4(22) <= 18/43 (approx 0.418605), improving 13/31 (GR205) and 7/16 (Neon C38): 43*f_{4,22}(n) <= 18n + 248 for all n (positive-prefix induction, weights 25 per one and -18 per zero). Bracket now 11/27 <= beta_4(22) <=… | grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt | quote [11/27, 18/43] wherever [11/27, 13/31] or [11/27, 7/16] appears (other lanes: docs/research/SCIENTIFIC_REVIEW.md, papers/suite/FRONTI… |
+| GR211 | issue | verified | open | Handoff (white-paper edition owner): ci job 'Verify the committed white-paper edition' runs scripts/verify_academic_pack.py against the working-tree FINDINGS.tsv and BOUND_ZOO.csv, so it fails whenever any seat appends a register row after… | scripts/verify_academic_pack.py (check_edition, source_data_to_json_findings, source_findings_to_csv, workbook_registers_and_full_text); .g… | edition owner: implement the pinned-snapshot comparison; Grok does not edit white-paper/ or scripts/verify_academic_pack.py |
+| GR212 | issue | verified | open | Handoff (CHANGELOG): CHANGELOG.md has three unreleased headings: the current '## Unreleased' at the top, a second '## Unreleased' between 0.3.0 and 0.1.0 (line about 111) that other lanes still append to (it holds recent entries such as th… | CHANGELOG.md | owner or active lane: merge the duplicate headings in one commit |
+| GR213 | issue | verified | open | Round-5 front door and diagrams. (1) README.md gained an additive 'Start here' block (status labels, current bounds with evidence labels, one-command verification `just ci-local`, repository map) and badges for the three Grok workflows; th… | README.md; docs/SYSTEM_DESIGN.md; papers/suite/p4/src/03_graphs.md; papers/suite/tools/suite_data.py | docs/architecture.md owner: add a link to docs/SYSTEM_DESIGN.md |
 
 ### MCode lane (30)
 

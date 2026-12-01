@@ -43,7 +43,7 @@ Every headline claim of this paper is listed here with its evidential tag, follo
 | 10 | First PSD lift equals the LP for $N\le14$ and is strictly smaller for every $N\ge15$. | C | new as far as we can tell | Thm 5.11 |
 | 11 | Pure linear second-round SA: $U(N)<N/2$ for every $N\ge17$, threshold exactly 17; $\lim U(N)/N\le123372457/260000000=0.47450945$. | C + P | new as far as we can tell (relaxation only) | Thm 5.13 |
 | 12 | Order-two Lasserre value $L_2(17)<17/2$ (certificate); numerically $L_2(n)=r_3(n)$ for $9\le n\le17$. | C (17, 19, 23) + N | unclear | Prop. 5.14 |
-| 13 | Rounding Behrend's dimension costs exactly $\ln2\,\delta^2/(d^*+\delta)\le\ln2/(4(d^*-1/2))\sim0.1020/\sqrt{\ln N}$; the "integer-dimension ripple" is false. | P + N | new as a refutation | Prop. 5.15 |
+| 13 | Rounding Behrend's dimension costs exactly $\log2\,\delta^2/(d^*+\delta)\le\log2/(4(d^*-1/2))\sim0.1020/\sqrt{\log N}$; the "integer-dimension ripple" is false. | P + N | new as a refutation | Prop. 5.15 |
 | 14 | $s_3(N)=\Theta(\sqrt N)$ (Csajbók–Nagy), Lean-formalized; $\sqrt N\le s_4(N)$ and $s_4(5^t)\le3^t$. | K | first known; second unclear | Thm 5.17 |
 | 15 | Two Lean libraries' AP-free predicates agree for $k\ge2$ and differ at $k\in\{0,1\}$; the unconstrained "exists $f$" statement is tautological. | K | formal bridge new; math trivial | Thm 5.18, Prop. 5.19 |
 | 16 | Top-coefficient log-concavity of the 3-AP independence polynomial fails for $N\in\{58,59,63,64,65,74\}$ and holds for every other $N\le92$; row data for $N\le70$ were already in OEIS A334187. | C (two independent counters for $N\le86$; one for $87$–$92$) | data $\le70$ known; $71$–$92$ priority unverified | Tab. 6, E16 |

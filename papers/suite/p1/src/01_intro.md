@@ -22,7 +22,7 @@ Logarithms are natural unless written $\log_2$. "Certificate" means a file that 
 
 ## Upper and lower bounds
 
-Table A: Published frontier (sources verified via arXiv and Crossref on 30 Nov 2026; see References). EHPS state the constant in base 2 as $2\sqrt{\log_2(24/7)}$ in $2^{-(C+o(1))\sqrt{\log_2N}}$; converting gives $2\sqrt{\ln(24/7)}\approx2.2200$ in natural units. Mixing the two conventions is the source of several errors listed in §8.
+Table A: Published frontier (sources verified via arXiv and Crossref on 30 Nov 2026; see References). EHPS state the constant in base 2 as $2\sqrt{\log_2(24/7)}$ in $2^{-(C+o(1))\sqrt{\log_2N}}$; converting gives $2\sqrt{\log(24/7)}\approx2.2200$ in natural units. Mixing the two conventions is the source of several errors listed in §8.
 
 | $k$ | lower bound (construction) | upper bound |
 |---|---|---|
