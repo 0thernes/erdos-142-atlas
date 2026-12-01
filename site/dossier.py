@@ -638,9 +638,11 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="c-sat">SAT receipts</h3>
 <p>Each finite upper bound <span class="cd-math">r<sub>k</sub>(N) \u2264 m</span> is an UNSAT proof for the formula \u201cthere is a k-progression-free set of size m + 1\u201d. A receipt counts only if its formula and proof hashes match the archived inputs and both drat-trim and cake_lpr (a checker proved correct in HOL4) accept it. The trusted base still includes the CNF encoding, which a separate audit checks.</p>
 %s
+<p>On December 1, 2026, fresh executions verified all 312 nontrivial interval upper bounds with drat-trim and the CakeML LRAT checker. All 326 lower-bound witnesses passed direct progression checks. The %s records each instance and proof. The 44-site decision at length 212 remains open.</p>
 <p>Certificates inventory: %d rows (%s). See the %s and the %s.</p>
 """ % (table(["Value", "Source", "Label", "Register"], ex_rows, "Exact values of r_k(N)"), model_txt, sat_max,
        table(["Family", "Cases", "Verified", "Range", "Status"], sat_rows, "SAT and CNF receipts, counted at build time", (1, 2)),
+       src("grok-dossier/lab/verified_sat/replay-2026-12-01/README.md", "December replay record"),
        c["inventory"]["rows"], esc(", ".join("%s %d" % kv for kv in sorted(c["inventory"]["label"].items()))),
        src("grok-dossier/certs/inventory.tsv", "certificates inventory"),
        src("grok-dossier/lab/verified_sat/README.md", "SAT receipt record"))))
@@ -651,7 +653,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
     cov_rows += [[esc(k), "%d" % v] for k, v in sorted(cov.items()) if k not in order]
     formal = [
         ["The literal formal-conjectures statement <code>erdos_142</code>", "closable by <code>answer := r</code>; vacuous until a formula class is fixed; also lacks 3 \u2264 k", "Opus (Claude) audit; formal witness", src("opus-dossier/lean/Opus142Vacuity.lean", "Opus142Vacuity.lean")],
-        ["Bridge (a): <code>erdos_3</code> \u21d2 <code>variants.lower</code>", "kernel-checked; its one <code>sorry</code> (gluing lemma A3) is discharged in a separate file", "Opus bridge, A3 by Grok (different family)", src("grok-dossier/lean-ci/proofs/GrokFV142A3.lean", "GrokFV142A3.lean")],
+        ["Bridge (a): <code>erdos_3</code> \u21d2 <code>variants.lower</code>", "The bridge now incorporates the proof of dyadic gluing (A3). The axiom audit records propext, Classical.choice and Quot.sound.", "Opus bridge, A3 by Grok (different family)", src("grok-dossier/lean-ci/bridge_a3_scout_axioms.txt", "Axiom audit") + "; " + src("grok-dossier/lean-ci/proofs/GrokFV142A3.lean", "GrokFV142A3.lean")],
         ["P1 Lemma 5.12: U(1) \u2264 1, U(3) \u2264 2, U(a+b) \u2264 U(a)+U(b), r<sub>3</sub>(N) \u2264 U(N)", "no <code>sorry</code>; standard axioms only", "Grok", src("grok-dossier/lean-ci/proofs/GrokU.lean", "GrokU.lean")],
         ["Interval recurrence computes the extremal cardinality", "every positive progression length", "atlas Lean", src("lean/IntervalMaximum.lean", "IntervalMaximum.lean")],
         ["Cutoffs 23\u201326, four terms: density from checkpoint obligations", "Lean proves the implication; the checkpoint traversal is computer-assisted", "Astra (GPT); native Lean reader", src("lean/Cutoff23Plateau.lean", "Cutoff23Plateau.lean")],

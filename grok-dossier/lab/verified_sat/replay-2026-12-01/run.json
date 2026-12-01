@@ -1,0 +1,88 @@
+{
+  "label": "computer-assisted",
+  "source_revision": "a79f97368f35b2ef9899f1f78fc5fb25814a3be3",
+  "start_utc": "2026-12-01T22:08:41+00:00",
+  "final_receipt_utc": "2026-12-01T23:19:54+00:00",
+  "platform": "Ubuntu under WSL 2, x86_64",
+  "python": "3.12.3",
+  "pysat": "1.9.dev25",
+  "solver": "Glucose 4",
+  "wheel_sha256": {
+    "python_sat-1.9.dev25-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl": "fdd64c2bb1d083796292f2bea78be093081044294e5059b1fd53882d49bd1562",
+    "six-1.17.0-py2.py3-none-any.whl": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+  },
+  "drat_trim_revision": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+  "cake_lpr_revision": "033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2",
+  "executable_sha256": {
+    "drat-trim": "d1305faad4d8944e28125d543e6a5319b55637e245fef0d1ee229aaa8f6b355a",
+    "cake_lpr": "29e02af756c1f0fc4ccac78e9a908e0d8ef01201786f257f1b27b26603390798"
+  },
+  "source_sha256": {
+    "grok-dossier/lab/g2_sat_cert.py": "984258b3e27a45c70e1d2ca4419991c7a2bc08ed26436e840955da1e67f7e233",
+    "grok-dossier/lab/verified_sat/lrat_replay.py": "adb83cd52b6d8b5793ff0bb22a368802e3672662ab20ed3d93ebad44b5f41e4d",
+    "grok-dossier/lab/verified_sat/results.jsonl": "b7c29324c10994705eb5aca0a3a390b9efd31af2b670f49c2baf5fe93dec0544",
+    "grok-dossier/lab/g2_k3.jsonl": "f2bed08523e1111ef86ade2c1b3fe0b85b903b97aed3254a829bc847fa9e79b0",
+    "grok-dossier/lab/g2_k4.jsonl": "4ade9edd517fffb92e3e0e9af310f9b77098b7cf907da9294cb16b2a8ab47233",
+    "grok-dossier/lab/g2_k5.jsonl": "f1567a12953fb0a75c23753f57c556e3bcb3f90495c909daa44b7cd17573dc69",
+    "grok-dossier/lab/g2_k6.jsonl": "9cf5b565a2b4983b317a7c0309ca1deb5899240380e44f9d753b1b1d9fc14c64"
+  },
+  "cases": 312,
+  "cases_by_k": {
+    "3": 75,
+    "4": 64,
+    "5": 98,
+    "6": 75
+  },
+  "lower_bound_witnesses_checked": 326,
+  "trivial_upper_bound_rows": 14,
+  "lrat_bytes": 6714592070,
+  "cases_tsv_sha256": "981697e17a628f05274ec432015155fbeccf8f959601a1d7ef7e72e1b5cde7cc",
+  "recoveries": [
+    {
+      "utc": "2026-12-01T22:34:57+00:00",
+      "missing": 16,
+      "completed_rows_retained": 296
+    },
+    {
+      "utc": "2026-12-01T23:04:01+00:00",
+      "missing": 12,
+      "completed_rows_retained": 300
+    }
+  ],
+  "recovered_drup_observed_in_case_logs": [
+    "k3-n73",
+    "k3-n77",
+    "k4-n65",
+    "k5-n102",
+    "k6-n79"
+  ],
+  "checker_controls": [
+    {
+      "name": "archived-case",
+      "input_sha256": "3e6c0a82b218444219e4892dd70b4d363587db23ea7a21856759a8fc5b03b796",
+      "lrat_sha256": "7d2e936185b6bc3c987bf1241887c6b2daf6c9a62f9ef4a1d4072a7d29b5e910",
+      "checker_exit": 0,
+      "stdout": "s VERIFIED UNSAT",
+      "stderr": "",
+      "accepted": true
+    },
+    {
+      "name": "empty-lrat",
+      "input_sha256": "3e6c0a82b218444219e4892dd70b4d363587db23ea7a21856759a8fc5b03b796",
+      "lrat_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "checker_exit": 0,
+      "stdout": "",
+      "stderr": "c empty clause not derived at end of proof",
+      "accepted": false
+    },
+    {
+      "name": "satisfiable-one-unit",
+      "input_sha256": "6642f3ff4fae6f869a53f303bc768802cec0a16af731686c6bf03f342cf0489e",
+      "lrat_sha256": "7d2e936185b6bc3c987bf1241887c6b2daf6c9a62f9ef4a1d4072a7d29b5e910",
+      "checker_exit": 0,
+      "stdout": "",
+      "stderr": "c Checking failed at line: 1. Reason: clause index unavailable: 53",
+      "accepted": false
+    }
+  ]
+}
