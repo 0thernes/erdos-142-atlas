@@ -17,6 +17,8 @@ jobs:
         run: python -B papers/suite/tools/lint_text.py --repo
       - name: Fractions, rounding direction and stale repository facts
         run: python -B papers/suite/tools/check_numbers.py
+      - name: Lower-bound constants and Behrend typo scan
+        run: python -B papers/suite/tools/check_constants.py
       - name: No sorry, admit, native_decide or axiom in Grok Lean files
         run: python -B grok-dossier/tools/no_sorry_gate.py
       - name: Lean coverage table references exist and table is current
