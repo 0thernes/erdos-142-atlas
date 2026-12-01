@@ -16,6 +16,28 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 - Proved the general cutoff-density inequalities and the exact threshold for agreement with unrestricted progression avoidance in a finite window. [Lean proof and boundary example](lean/CutoffWindow.md)
 - Isolated named-volume previews, checked the five PDFs against their artifact paths and build revisions before publication, and batched the Git blob replay. The academic PDF now links its table of contents to its chapter bookmarks. [Five-volume build](papers/suite/README.md) · [Academic edition](white-paper/INDEX.md)
 
+- Replayed all 312 nontrivial proofs behind Grok's finite upper bounds. Each regenerated proof matched the historical SHA-256 and passed drat-trim. The associated 326 progression-free witnesses were checked directly.
+
+- Established the exact first interval where the semidefinite and linear lifts differ. They agree through 14 and differ at every size from 15 onward. At 15, exact lifted rows give the semidefinite upper bound 17/2.
+- Reconstructed all 312 archived nontrivial SAT input hashes from the interval and a prefix-count proof. Added source-sensitive duplicate merging and lossless export of the authored conflict register.
+
+- Adding a positive semidefinite moment constraint to the first lift gives limiting optimum density exactly 1/2. The window proof gives a finite upper bound and credits Dash's earlier construction.
+
+- Determined the full first-round Sherali–Adams optimum for the interval triple-AP hypergraph at every length. The value is 4N/7 for N≥11, with an exact exception at N=10. Fifteen finite primal/dual certificates use rational arithmetic. The notes credit earlier numerical results, the uniform moment witness and the source of the relaxation.
+- Rebuilt the ten-format atlas with full register-field exports and checks for mathematical symbols, citation targets and reproducibility.
+
+- Audited physical workspace files, Git blobs, archive members, PDF pages and the two local reference libraries. Added an offline reading index with lossless token and Unicode checks and explicit limits on semantic verification.
+- Corrected the fixed-length question in the atlas and white paper. Opposite orders of the length and interval limits give zero and one. A monotone growing-length schedule realizes every subsequential density between them.
+- Classified all scalar run-count relaxations on the cutoff-19 graph and tightened the cutoff-27 upper bound to 384/1321 using neighbor-conditioned marker counts. Recorded the proof and remaining gap.
+- Preserved the finite-boundary, cyclic-convention and Sherali–Adams counterexamples in an attributed errata note. Strengthened the claim merge to preserve hypotheses, proof labels and refutations.
+
+- AS20 (computer-assisted, problem) records minimum saturated four-term-free sets for interval lengths 1 through 20, including multiplicities and witnesses.
+
+- Added exact two-step density formulas, the general sparse-difference comparison, the certified fixed-cardinality census through nine steps, and kernel-checked finite windows. At six-term progression length, classified all three minimizing two-step families. The sparse atlas records equality cases and open cardinalities.
+- Independently replayed Neon 4’s exact `8/27` cutoff plateau from 19 through 26, including all 19,925,242 transitions in the upper certificate. Classified the 81 maximizing periodic words at cutoff 19 and proved the strict next-cutoff upper bound `517/1746`, subsequently strengthened to `16/55` with one run count and `25/86` with run counts at gaps 21 and 27. A verified period-28 word supplies the lower bound `2/7`.
+- Independently replayed 555tery’s stronger three-term lower-bound coefficient. Updated the bound register with the checked theorem and its provenance.
+- Corrected the log-power hypothesis for triples, the bounded-factor criterion, and the distinction between Lean equivalence and division. Historical refutations and the failed period-seven witness remain in the ledger.
+
 ## 0.5.0 — 2026-11-30 (US Pacific)
 
 - Improved the upper bound for four-term progressions at cutoff 22 to $\beta_4(22)\le18/43\approx0.418605$ (was $7/16$; an intermediate $13/31$ came first), each with three agreeing checkers; the interval is now $[11/27,18/43]$. Computer-assisted, not formally verified. [Certificate and checks](grok-dossier/lab/prefix_cert/RESULTS.md)
@@ -108,30 +130,6 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 - Tsotchke stack audit: 27 public repos mapped to #142 gaps; 3-body annealer baseline matches r3(N) at 19/21 lengths; Lee-Yang zero fit N^-0.627 (R^2 0.9988).
 - Google-AI corrections C1-C19 applied; 427 findings / 104 bounds; white paper 0.3.0 with Appendices J-P.
 
-## Unreleased
-
-- Replayed all 312 nontrivial proofs behind Grok's finite upper bounds. Each regenerated proof matched the historical SHA-256 and passed drat-trim. The associated 326 progression-free witnesses were checked directly.
-
-- Established the exact first interval where the semidefinite and linear lifts differ. They agree through 14 and differ at every size from 15 onward. At 15, exact lifted rows give the semidefinite upper bound 17/2.
-- Reconstructed all 312 archived nontrivial SAT input hashes from the interval and a prefix-count proof. Added source-sensitive duplicate merging and lossless export of the authored conflict register.
-
-- Adding a positive semidefinite moment constraint to the first lift gives limiting optimum density exactly 1/2. The window proof gives a finite upper bound and credits Dash's earlier construction.
-
-- Determined the full first-round Sherali–Adams optimum for the interval triple-AP hypergraph at every length. The value is 4N/7 for N≥11, with an exact exception at N=10. Fifteen finite primal/dual certificates use rational arithmetic. The notes credit earlier numerical results, the uniform moment witness and the source of the relaxation.
-- Rebuilt the ten-format atlas with full register-field exports and checks for mathematical symbols, citation targets and reproducibility.
-
-- Audited physical workspace files, Git blobs, archive members, PDF pages and the two local reference libraries. Added an offline reading index with lossless token and Unicode checks and explicit limits on semantic verification.
-- Corrected the fixed-length question in the atlas and white paper. Opposite orders of the length and interval limits give zero and one. A monotone growing-length schedule realizes every subsequential density between them.
-- Classified all scalar run-count relaxations on the cutoff-19 graph and tightened the cutoff-27 upper bound to 384/1321 using neighbor-conditioned marker counts. Recorded the proof and remaining gap.
-- Preserved the finite-boundary, cyclic-convention and Sherali–Adams counterexamples in an attributed errata note. Strengthened the claim merge to preserve hypotheses, proof labels and refutations.
-
-- AS20 (computer-assisted, problem) records minimum saturated four-term-free sets for interval lengths 1 through 20, including multiplicities and witnesses.
-
-- Added exact two-step density formulas, the general sparse-difference comparison, the certified fixed-cardinality census through nine steps, and kernel-checked finite windows. At six-term progression length, classified all three minimizing two-step families. The sparse atlas records equality cases and open cardinalities.
-- Independently replayed Neon 4’s exact `8/27` cutoff plateau from 19 through 26, including all 19,925,242 transitions in the upper certificate. Classified the 81 maximizing periodic words at cutoff 19 and proved the strict next-cutoff upper bound `517/1746`, subsequently strengthened to `16/55` with one run count and `25/86` with run counts at gaps 21 and 27. A verified period-28 word supplies the lower bound `2/7`.
-- Independently replayed 555tery’s stronger three-term lower-bound coefficient. Updated the bound register with the checked theorem and its provenance.
-- Corrected the log-power hypothesis for triples, the bounded-factor criterion, and the distinction between Lean equivalence and division. Historical refutations and the failed period-seven witness remain in the ledger.
-
 ## [0.1.0] — 2026-11-29
 
 ### Added
@@ -174,6 +172,6 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 - The formula-class fix is proposed, not accepted upstream.
 - The 44-set at N=212 is not excluded.
 
-## [Unreleased]
+## Plans recorded after 0.1.0 (historical)
 
 - D=14..20 β table; slow-variation test; entropy ratio for N≤30; Lean patch submission; seat merge pilot.
