@@ -10,7 +10,7 @@ the generator refuses to emit a register in that state.
 Where a source belongs to another seat the ledger assigns the disposition
 rather than editing the file, so no seat's wording is overwritten.
 
-## bound - 128 rows
+## bound - 130 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -79,6 +79,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | NW6B2 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt |
 | B034 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
 | B035 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
+| AST427PER | exact in restricted family |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/cutoff27-period35/periods28-81.tsv; lab/cutoff27-period35/verify.py; arXiv:0907.2831; priority: unverified |
 | ASA1B | exact relaxation |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: seats/astra-full-sa.md; lab/astra_sa_blocks/certificates.json |
 | APS2B | exact separation threshold |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_psd_onset/README.md |
 | B017 | exact-partial |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2606.04016 |
@@ -120,6 +121,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | ASB07 | two-sided |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-sparse-differences.md A6 |
 | ASBP1 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_phase_breaks/README.md; lab/astra_step27_lower/README.md |
 | ASBP2 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_phase_breaks/README.md |
+| AST427B | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lean/Cutoff27Period35.lean; lab/cutoff27-period35/README.md; arXiv:0907.2831; priority: unverified |
 | GRB205 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lean-core/GrokFinite.lean; GR205 |
 | K5B25 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/k5-cutoff25.md |
 | NW6B1 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_prefix_crosscheck/cutoff52-lower.md |
@@ -198,7 +200,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 571 rows, 383 marked open
+## finding - 573 rows, 383 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -494,6 +496,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | AST422R | gap | Meta | fixed | computer-assisted | FINDINGS.tsv | A kernel evaluation of the complete external blob, or a refinement proof for the binary reader, remains open. |
 | AST422X | gap | D-flow | fixed | computer-assisted | FINDINGS.tsv | Determine the density at cutoff 23. Worldwide priority: unverified. |
 | AST423P | gap | D-flow | fixed | computer-assisted | FINDINGS.tsv | Determine beta_4(27). Worldwide priority: unverified. |
+| AST427W | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | Determine the unrestricted density at cutoff 27 or improve either endpoint. |
 | ASTDIMACS | gap | Meta | accepted | proof-checked | FINDINGS.tsv | Prove that a general DIMACS serializer emits precisely these clauses. The target-44 decision for 212 is open. |
 | ASTINTERVAL | gap | N-flow | fixed | proof-checked | FINDINGS.tsv | Use the interval laws when transporting a finite estimate between lengths or progression sizes. |
 | ASTPIN | gap | Meta | fixed | verified | FINDINGS.tsv | Verify each edition against its pinned source and run strict-current checks for the live release. |
@@ -739,6 +742,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | ASA1 | problem | Opposite | accepted | computer-assisted | FINDINGS.tsv | the true integer optimum and higher relaxations remain distinct targets |
 | ASEAM1 | problem | Unknown | accepted | computer-assisted | FINDINGS.tsv | determine optimal connecting blocks when insertions are allowed |
 | ASPB1 | problem | Distorted | accepted | computer-assisted | FINDINGS.tsv | exact cutoff-27 optimum open |
+| AST427P | problem | D-flow | accepted | computer-assisted | FINDINGS.tsv | Search larger periods for a better lower bound or supply an all-period upper certificate. |
 | ASTRATIO | problem | N-flow | accepted | derived | FINDINGS.tsv | The fixed-index full limit and identification of the index remain open. Worldwide priority: unverified. |
 | AX07 | problem | Uncanny Valley | open | computer-assisted | FINDINGS.tsv | compute SA_R2 for N=20..30; the limit and the 5-tier hierarchy are AX12 |
 | AX11 | problem | Weird | open | computer-assisted | FINDINGS.tsv | close D=52; push to D=53+; independent replay |
@@ -1326,9 +1330,9 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 529 |
+| other | 530 |
 | keep | 433 |
-| replay | 81 |
+| replay | 83 |
 | close | 30 |
 | fix | 16 |
 | extend | 15 |
@@ -1336,7 +1340,7 @@ Colliding identifiers: **18**.
 | state | 15 |
 | record | 11 |
 | cite | 10 |
-| search | 9 |
+| search | 10 |
 | compute | 8 |
 | wait | 8 |
 | prove | 7 |
@@ -1356,5 +1360,5 @@ Colliding identifiers: **18**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **1226**.
+Total rows with a stated lean will: **1230**.
 

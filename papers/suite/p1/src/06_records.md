@@ -42,7 +42,7 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, 
 | 4 | 17–21 | $5/11$ | Neon; Grok replay |
 | 4 | 22 | $16/39$ | A period-78 word has 32 occupied sites. The all-length upper bound is $39f_{4,22}(n)\le16n+236$. [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-future/README.md) |
 | 4 | 23–26 | $11/27$ | Neon's period-27 word of weight 11 avoids every step through 26. The cutoff-23 certificate gives $27f_{4,23}(n)\le11n+166$ for every $n$. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff23-26/README.md) |
-| 4 | 27 | $\le11/27$ | Monotonicity gives the upper bound. The period-27 construction fails at step 27. The exact value is open. |
+| 4 | 27–34 | $[2/5,\,11/27]$ | A word of period 35 and weight 14 avoids every step through 34. The cutoff-23 upper certificate gives the other endpoint. The width is $1/135$. The maximum density among periods through 81 equals $2/5$. [Witness and proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff27-period35/README.md) |
 | 5 | 5 | $2/3$ | Raff–Zeilberger; Grok replay |
 | 5 | 6 | $11/17$ | MCode and Neon (period 34); Grok replay |
 | 5 | 7–24 | $16/25$ | The finite upper inequality is $25f_{5,D}(n)\le16n+96$. A period-25 word attains the density through cutoff 24. The cyclic 16-point construction appears in Halbeisen and Halbeisen (2005). [Interval proof, evidence and prior art](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/atlas_review_20261130/k5-cutoff7.md) |

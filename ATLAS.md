@@ -24,6 +24,18 @@ The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a
 
 ---
 
+### Finite interval laws and verification updates, December 1, 2026
+
+Let $r_k(N)$ be the largest size of a subset of $N$ consecutive integers that contains no arithmetic progression of $k$ terms with positive common difference. Five Lean theorems relate these exact finite maxima (ASTINTERVAL). For $1\le k\le \ell$, every $k$-term-progression-free set also avoids an $\ell$-term progression, so $r_k(N)\le r_\ell(N)$. If $N<k$, all $N$ sites may be taken and $r_k(N)=N$. For $k\ge 1$ and $t\ge 0$ the interval bounds are
+
+$$r_k(N)\le r_k(N+t)\le r_k(N)+t.$$
+
+The lower bound preserves a set when the interval grows. For the upper bound, remove the last $t$ sites from an optimal set. The case $t=1$ shows that each increment is zero or one. Both values occur: $r_3(2)=r_3(3)=2$, while $r_3(4)=3$ with witness $\{1,2,4\}$. The full three-site interval contains a progression, as does the full four-site interval. [Lean proofs](lean/IntervalLaws.lean)
+
+The finite SAT archive records 312 upper certificates. A fresh replay regenerates the encoded formula and the solver trace, checks their digests, and runs the proof checkers. Resuming a run requires that the case, input digests, and checker executable digests match the saved result (ASTSATROW). For cases where unit propagation already gives a contradiction, the historical writer stored a single line feed for an empty list of proof steps. The corrected writer reproduced the original single-byte trace for $k=3$, $N=4$. A fresh replay matched the archived formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and four additional cases. The CakeML checker accepted all 20 LRAT proofs. [Replay driver and historical receipts](grok-dossier/lab/verified_sat/README.md)
+
+The historical errata script also miscounted occurrences of the **correct** value $27^{11}=5{,}559{,}060{,}566{,}555{,}523$ as repairs and treated the next-action field of a finding as its status. ASTERR27 records the correction to both operations. The exponent and its value are unchanged by a second replay. [Errata script](scripts/apply_errata_2026-12-01.py) · [Findings register](FINDINGS.tsv)
+
 ## 1. The defect exponent: the clean formulation
 
 ### An exact answer for the first Sherali–Adams relaxation
@@ -39,6 +51,8 @@ The first strict separation occurs at 15 sites and persists at every larger size
 For the pure linear second-round Sherali–Adams model, write its optimum as U(N). The sharp threshold is U(N) < N/2 for every N ≥ 17. Integral witnesses cover the smaller lengths. Neon certified the crossing at 17, and subsequent block certificates and subadditivity cover all larger lengths. Grok’s 26-site dual gives U(26) ≤ 123372457/10000000, hence limiting density at most 123372457/260000000 = 0.47450945. The separate Boolean degree-four semidefinite relaxation has limiting density at most 0.403162, rounded upward. Both limits remain undetermined. [Threshold argument and certificates](docs/research/SCIENTIFIC_REVIEW.md#an-all-length-improvement-for-a-linear-relaxation) · [Degree-four model](lab/astra_lasserre2/README.md)
 
 **Four-term cutoffs 23–26 (computer-assisted).** The exact value is $11/27$ throughout. The cutoff-23 certificate gives $27 f_{4,23}(n)\le11n+166$ at every length. A period-27 word gives the matching lower bound through step 26, and 20 sites at length 34 force the intercept. At step 27 this word first fails in a prefix of length 82. The value at cutoff 27 remains open. [Proof, certificates and replay](lab/cutoff23-26/README.md)
+
+**Four-term cutoffs 27–34 (proof-checked witness, computer-assisted upper bound).** For each $27\le D\le34$, the interval density satisfies $2/5\le\beta_4(D)\le11/27$. The word `11101101010010100000101000100110000` has 14 occupied sites in 35. It avoids all four-term progressions of steps 1 through 34, and its first forbidden step is 35. Every prefix of length $n$ has at least $\lceil 2n/5\rceil$ occupied sites. The upper bound follows from the cutoff-23 affine certificate. The interval has width $1/135$; equality at either end remains open. Among words of period 35, the lower endpoint is optimal throughout $22\le D\le34$ by the separate cutoff-22 UNSAT certificate for weight at least 15. A cutoff-27 exhaustive search found no improvement at any period through 81. Thus $2/5$ is optimal over this bounded range of periods at cutoffs 27–34. A word attaining $11/27$ would need period at least 108. [Witness, proof and bounded-period search](lab/cutoff27-period35/README.md)
 
 **Four-term cutoff 22 (computer-assisted).** In an interval of length $n$, forbidding four-term progressions of common difference at most 22 gives $39f_{4,22}(n)\le16n+236$. A 32-site word of period 78 supplies the matching lower density $16/39$. Twenty occupied sites in an interval of length 34 make the intercept sharp. [Certificate and independent reader](lab/cutoff22-future/README.md) · [Periodic construction](lab/cutoff22-lower/README.md)
 

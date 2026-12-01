@@ -2,6 +2,8 @@
 
 <!-- include: common/notation.md -->
 
+**Finite interval laws.** For $k\ge 1$, embedding an admissible set in a longer interval gives $r_k(N)\le r_k(N+t)$ for $t\ge 0$. Removing the last $t$ sites gives $r_k(N+t)\le r_k(N)+t$. In particular the maximum increases by at most one when a single site is added. If $N<k$, a progression of positive common difference cannot fit, and $r_k(N)=N$. Every progression of length $\ell\ge k$ begins with one of length $k$, so $r_k(N)\le r_\ell(N)$. These five statements are proved in Lean (ASTINTERVAL). For example, $r_3(2)=r_3(3)=2$ and $r_3(4)=3$. The set $\{1,2,4\}$ gives the last lower bound, and the full four-site interval contains $1,2,3$. [Formal statements and proofs](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lean/IntervalLaws.lean)
+
 **Progressions.** A $k$-AP is a set $\{a,a+d,\dots,a+(k-1)d\}$ with $d\ge1$. $r_k(N)$ is as in §1; $r_k(N)\le r_{k+1}(N)$ because a $k$-AP-free set is $(k+1)$-AP-free. $\alpha_k(N)=r_k(N)/N$.
 
 **Bounded differences.** For $D\ge1$ let $f_{k,D}(n)$ be the maximum number of ones in a 0/1 word of length $n$ with no $k$ ones in positions $a,a+d,\dots,a+(k-1)d$ for $1\le d\le D$. Write $f_D=f_{3,D}$. The bounded-difference density is $\beta_k(D)=\lim_{n\to\infty}f_{k,D}(n)/n$ (Lemma 5.1). This model is due to Raff and Zeilberger [@raffzeilberger2009]; the atlas calls the sequence $D\mapsto\beta_k(D)$ the *D-flow*.

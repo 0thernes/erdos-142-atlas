@@ -14,7 +14,7 @@ This atlas studies what happens when the allowable differences are restricted, c
 |---|---|---|
 | $r_3(N)$, defect exponent window | $r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$ (Raghavan 2026); lower bound $N\exp(-C\sqrt{\log N})$ (Behrend type) | proof (literature); window $[1/6,1/2]$, open |
 | $\beta_3(D)$, three terms, differences at most $D$ | exact through $D=51$; $\beta_3(52)\in[14/65,11/48]$ | computer-assisted; witnesses Lean-checked |
-| $\beta_4(D)$, four terms | exact through $D=26$, with $16/39$ at 22 and $11/27$ at 23–26 | computer-assisted upper certificate and proof-checked lower witness |
+| $\beta_4(D)$, four terms | exact through $D=26$, including $16/39$ at 22 and $11/27$ for 23–26; $2/5\le\beta_4(D)\le11/27$ for $27\le D\le34$ | [period-35 witness, finite-period optimum and proof scope](lab/cutoff27-period35/README.md) |
 | $\beta_5(D)$, five terms | $16/25$ for $7\le D\le24$; $\beta_5(25)\in[5/9,5/8]$ | computer-assisted |
 | P1 Theorem 5.3, sandwich of $\beta_3(D)$ by $r_3$ | proved for every $D$ | Lean (Mathlib), `GrokStmt.thm5_3` |
 | finite $r_k(N)$ upper bounds | 312 SAT proofs | checked by the formally verified `cake_lpr` |

@@ -14,6 +14,8 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- A period-35 witness gives $2/5\le\beta_4(D)\le11/27$ at four-term cutoffs 27 through 34. All periods through 81 have optimum density $2/5$, and any period attaining $11/27$ at cutoff 27 is at least 108. [Proof, exhaustive checks and limitations](lab/cutoff27-period35/README.md)
+
 ## 0.7.0 — 2026-12-01 (US Pacific)
 
 - Proved all four conjuncts of P1 Lemma 5.12 in Lean: $U(1)\le 1$, $U(3)\le 2$, $U(a+b)\le U(a)+U(b)$, and $r_3(N)\le U(N)$. No sorry; axioms propext, Classical.choice, Quot.sound. Coverage: 41 rows, proved 10, decide 7, partial 14, statement 2, open 1, not formalizable now 5, not formalizable 2. [Proof](grok-dossier/lean-ci/proofs/GrokU.lean) · [Coverage](grok-dossier/lean-coverage/COVERAGE.md)

@@ -208,6 +208,16 @@ BOUNDS.extend([
      "derived", "ATLAS.md §8.1; papers/suite/ERRATA-2026-12-01.md"),
 ])
 
+BOUNDS.extend([
+    ("AST427B", "four-term bounded differences, cutoffs 27 through 34", "2/5 ≤ β₄(D) ≤ 11/27",
+     "Atlas, December 2026; bounded-difference framework of Raff and Zeilberger", "two-sided",
+     "period-35 lower bound at every length; inherited affine upper bound; width 1/135",
+     "computer-assisted", "lean/Cutoff27Period35.lean; lab/cutoff27-period35/README.md; arXiv:0907.2831; priority: unverified"),
+    ("AST427PER", "four-term cutoffs 27 to 34, periodic words of period at most 81", "maximum periodic density = 2/5",
+     "Atlas, December 2026", "exact in restricted family", "14 occupied sites in period 35; all candidate weights above 2/5 exhausted for periods 28 through 81",
+     "computer-assisted", "lab/cutoff27-period35/periods28-81.tsv; lab/cutoff27-period35/verify.py; arXiv:0907.2831; priority: unverified"),
+])
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
@@ -1165,6 +1175,15 @@ add("ASTINTERVAL", "gap", "N-flow",
     "For the atlas interval maximum, Lean checks monotonicity in length and in progression length under the stated positivity hypotheses, the exact value when the interval is shorter than the progression, and the one-site and finite-extension upper bounds.",
     "lean/IntervalLaws.lean: interval_r_mono, interval_r_mono_terms, interval_r_short, interval_r_step_le, interval_r_extension_le",
     "Use the interval laws when transporting a finite estimate between lengths or progression sizes.", "fixed", "proof-checked")
+
+add("AST427W", "gap", "D-flow",
+    "One 14-site support modulo 35 avoids every four-term progression of step 1 through 34. Every prefix of the deposited rotation contains at least two fifths of its length in occupied sites. The sharp prefix-length boundary at step 35 is 105. The width between this lower density and the inherited upper bound 11/27 is 1/135.",
+    "lean/Cutoff27Period35.lean; lab/cutoff27-period35/README.md; arXiv:0907.2831; priority: unverified",
+    "Determine the unrestricted density at cutoff 27 or improve either endpoint.", "accepted", "proof-checked")
+add("AST427P", "problem", "D-flow",
+    "At each four-term cutoff 27 through 34, the optimum among periods at most 81 equals 2/5. Periods up to 27 cannot have a single occupied residue. The 54 exhaustive cutoff-27 searches at larger periods visited 538,649,154 nodes. Any periodic construction attaining 11/27 at cutoff 27 must have period at least 108.",
+    "lab/cutoff27-period35/periods28-81.tsv; lab/cutoff27-period35/verify.py; lab/cutoff22-lower/period_search.cpp; arXiv:0907.2831; priority: unverified",
+    "Search larger periods for a better lower bound or supply an all-period upper certificate.", "accepted", "computer-assisted")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

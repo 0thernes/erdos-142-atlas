@@ -10,6 +10,9 @@ Deterministic apart from the commit id it records. Needs matplotlib and graphviz
 """
 import csv, json, re, subprocess, sys, importlib.util, shutil
 import os
+import tempfile
+import xml.etree.ElementTree as ET
+from contextlib import contextmanager
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -265,6 +268,39 @@ for c, col in (("closed", "#1b9e77"), ("handed off", "#7570b3"), ("open", "#d95f
 ax.barh(names, [moi.BASELINE["A"], moi.BASELINE["B"], moi.BASELINE["C"]], fill=False, edgecolor="k", ls="--", lw=0.7, label="not closed at v0.3.7")
 ax.invert_yaxis(); ax.legend(fontsize=6, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False); ax.set_xlabel("items"); ax.set_title("Register status at this build (OPEN_ISSUES_REGISTER inputs)"); save(fig, "fig_register")
 
+@contextmanager
+def graphviz_environment():
+    if os.name != "nt" or os.environ.get("PANGOCAIRO_BACKEND", "fc") != "fc":
+        yield None  # Inherit the installed renderer or the explicitly selected backend.
+        return
+    with tempfile.TemporaryDirectory(prefix="e142-graphviz-") as directory:
+        config = ET.Element("fontconfig")
+        # Keep a caller's font directories, aliases, substitutions and cache settings.
+        base = os.environ.get("FONTCONFIG_FILE")
+        search = [Path(p) for p in os.environ.get("FONTCONFIG_PATH", "").split(os.pathsep) if p]
+        if base or search:
+            name = Path(base or "fonts.conf")
+            inherited = next((p / name for p in [*search, Path.cwd()] if (p / name).is_file()), name)
+            ET.SubElement(config, "include").text = inherited.as_posix()
+        fonts = [Path(matplotlib.get_data_path()) / "fonts/ttf"]
+        if "WINDIR" in os.environ:
+            fonts.append(Path(os.environ["WINDIR"]) / "Fonts")
+        if "LOCALAPPDATA" in os.environ:
+            fonts.append(Path(os.environ["LOCALAPPDATA"]) / "Microsoft/Windows/Fonts")
+        for folder in fonts:
+            if folder.is_dir():
+                ET.SubElement(config, "dir").text = folder.as_posix()
+        ET.SubElement(config, "cachedir").text = (Path(directory) / "cache").as_posix()
+        # Cairo's PDF replacement text for ligatures can land outside the embedded figure.
+        match = ET.SubElement(config, "match", target="font")
+        edit = ET.SubElement(match, "edit", name="fontfeatures", mode="append")
+        for feature in ("liga off", "clig off"):
+            ET.SubElement(edit, "string").text = feature
+        path = Path(directory) / "e142-fonts.conf"
+        ET.ElementTree(config).write(path, encoding="utf-8", xml_declaration=True)
+        yield {**os.environ, "PANGOCAIRO_BACKEND": "fc", "FONTCONFIG_FILE": str(path)}
+
+
 def dot(name, src):
     source = FIG / f"{name}.dot"
     if shutil.which("dot") is None:
@@ -274,8 +310,9 @@ def dot(name, src):
         print(f"Reusing unchanged Graphviz figure {name}")
         return
     source.write_text(src, encoding="utf-8")
-    subprocess.run(["dot", "-Tpdf", "-o", str(FIG / f"{name}.pdf"), str(FIG / f"{name}.dot")], check=True)
-    subprocess.run(["dot", "-Tpng", "-Gdpi=150", "-o", str(FIG / f"{name}.png"), str(FIG / f"{name}.dot")], check=True)
+    with graphviz_environment() as env:
+        subprocess.run(["dot", "-Tpdf", "-o", str(FIG / f"{name}.pdf"), str(source)], check=True, env=env)
+        subprocess.run(["dot", "-Tpng", "-Gdpi=150", "-o", str(FIG / f"{name}.png"), str(source)], check=True, env=env)
 
 ent = [("Seat", "id prefix, model, role", "AGENTS.md, seats/"), ("Finding", "id, class, zone, finding,\\nevidence, next, status, label", "FINDINGS.tsv"),
        ("Bound", "id, object, bound, author_year,\\ntype, shape, label, source", "BOUND_ZOO.csv"), ("Zone", "zone, lens, core_question,\\nyield, status", "ZONES.csv"),

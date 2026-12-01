@@ -1,3 +1,4 @@
+import Cutoff27Period35
 import FiniteFrontier
 import IntervalLaws
 import SatPrefixCounter
@@ -32,3 +33,16 @@ import SaturationIncidence
 #print axioms SatPrefixCounter.exists_extension_iff
 
 #print axioms Erdos142Patched.Saturation.saturation_pair_incidence
+
+#print axioms Cutoff27Period35.modular
+#print axioms Cutoff27Period35.admissible
+#print axioms Cutoff27Period35.prefix_lower
+#print axioms Cutoff27Period35.density_lower
+#print axioms Cutoff27Period35.density_bracket_of_upper
+#print axioms Cutoff27Period35.bracket_width
+#print axioms Cutoff27Period35.cutoff35_prefix_iff
+#print axioms Cutoff27Period35.cyclic_witness
+#print axioms Cutoff27Period35.period35_cap_of_cap22
+#print axioms Cutoff27Period35.empty_of_period_le_cutoff
+#print axioms Cutoff27Period35.bounded_period_cap
+#print axioms Cutoff27Period35.attaining_period_ge_108
