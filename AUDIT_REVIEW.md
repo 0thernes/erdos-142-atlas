@@ -1,8 +1,8 @@
 # Repository source audit
 
-Source: a567d7ee0c7ea8641a5de7e51e8b2b157eb56943.
+Source: 94e3b706673f257cf1024d8e958fbffae9069b81.
 
-**1,723 paths**, 61,374,709 bytes, 412,775 decoded text lines, 540,141 Python tokens. 4 file diagnostics. The registers contain 571 findings and 128 bounds.
+**1,723 paths**, 60,946,637 bytes, 413,267 decoded text lines, 541,978 Python tokens. 4 file diagnostics. The registers contain 571 findings and 128 bounds.
 
 Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records the original SHA-256. Text-only entries received an encoding and line scan. Python was compiled and tokenized without executing it. CSV and TSV checks establish quoting syntax. The document pass parses YAML streams and walks the PDF page trees. Image assets receive byte hashes here. The [publication checks](docs/research/EDITION_CHECKS.md) and [Lean builds](FORMALIZATION.md) exercise those artifacts separately. A file passing these checks still needs mathematical review of its claims.
 
@@ -10,7 +10,7 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 
 | Folder | Paths | Bytes | Text lines |
 |---|---:|---:|---:|
-| (root) | 75 | 3,397,637 | 21,485 |
+| (root) | 75 | 3,398,719 | 21,494 |
 | .cursor | 1 | 754 | 18 |
 | .github | 12 | 29,290 | 719 |
 | LICENSES | 1 | 149 | 1 |
@@ -21,13 +21,13 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 | evals | 1 | 2,578 | 75 |
 | examples | 1 | 1,142 | 16 |
 | google-ai-search | 9 | 219,010 | 1,029 |
-| grok-dossier | 253 | 2,667,501 | 21,814 |
+| grok-dossier | 253 | 2,676,213 | 21,978 |
 | lab | 311 | 7,335,208 | 62,358 |
 | lean | 23 | 108,738 | 2,466 |
 | mcode-lab | 47 | 571,043 | 10,871 |
 | neon4-dossier | 109 | 7,032,771 | 30,894 |
 | opus-dossier | 35 | 273,300 | 8,046 |
-| papers | 160 | 5,025,670 | 20,525 |
+| papers | 160 | 4,368,036 | 20,599 |
 | repo-checklist | 9 | 228,599 | 5,429 |
 | reports | 1 | 283,878 | 1,252 |
 | research_notes | 186 | 13,803,145 | 67,719 |
@@ -35,7 +35,7 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 | seats | 46 | 1,020,123 | 4,217 |
 | site | 16 | 656,666 | 8,142 |
 | tsotchke | 32 | 534,654 | 9,552 |
-| white-paper | 19 | 11,713,919 | 36,699 |
+| white-paper | 19 | 11,933,687 | 36,944 |
 
 ## Coverage by check
 
