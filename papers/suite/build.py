@@ -7,7 +7,7 @@ Steps: tools/suite_data.py (facts, generated tables, figures), tools/appendix.py
 (per-paper artifact digests), then pandoc + citeproc + XeLaTeX for each paper.
 Generated tables are included with the marker  <!-- include: generated/NAME.md -->.
 """
-import re, subprocess, sys
+import re, shutil, subprocess, sys
 from pathlib import Path
 
 SUITE = Path(__file__).resolve().parent
@@ -81,15 +81,24 @@ def build(key):
     md = number_md(front, (tmp / "body.md").read_text(encoding="utf-8"))
     md = re.sub(r"\]\(figures/(\w+)\.pdf\)", r"](figures/\1.png)", md)
     (SUITE / f"{stem}.md").write_text(md, encoding="utf-8", newline="\n")
-    run(["pandoc", *files, "-s", *common, "--number-sections", "--lua-filter", str(SUITE / "common/widths.lua"), "--toc", "--toc-depth=2",
-         "--pdf-engine=xelatex", "-V", "documentclass=article", "-V", "geometry:margin=2.2cm", "-V", "fontsize=10pt",
-         "-V", "mainfont=TeX Gyre Pagella", "-V", "mathfont=TeX Gyre Pagella Math", "-V", "monofont=DejaVu Sans Mono",
-         "-V", "linkcolor=blue", "-V", "urlcolor=blue", "-H", str(tmp / "header.tex"), "-o", str(SUITE / f"{stem}.pdf")])
+    engine = shutil.which("xelatex") or shutil.which("tectonic")
+    if engine is None:
+        print(stem, "PDF skipped (no xelatex/tectonic)")
+        n = 0
+    else:
+        run(["pandoc", *files, "-s", *common, "--number-sections", "--lua-filter", str(SUITE / "common/widths.lua"), "--toc", "--toc-depth=2",
+             f"--pdf-engine={engine}", "-V", "documentclass=article", "-V", "geometry:margin=2.2cm", "-V", "fontsize=10pt",
+             "-V", "mainfont=TeX Gyre Pagella", "-V", "mathfont=TeX Gyre Pagella Math", "-V", "monofont=DejaVu Sans Mono",
+             "-V", "linkcolor=blue", "-V", "urlcolor=blue", "-H", str(tmp / "header.tex"), "-o", str(SUITE / f"{stem}.pdf")])
+        n = 0
+        if shutil.which("pdfinfo"):
+            pages = subprocess.run(["pdfinfo", str(SUITE / f"{stem}.pdf")], capture_output=True, text=True).stdout
+            m = re.search(r"Pages:\s+(\d+)", pages)
+            if m:
+                n = int(m.group(1))
     for f in tmp.iterdir(): f.unlink()
     tmp.rmdir()
-    pages = subprocess.run(["pdfinfo", str(SUITE / f"{stem}.pdf")], capture_output=True, text=True).stdout
-    n = int(re.search(r"Pages:\s+(\d+)", pages).group(1))
-    print(stem, n, "pages")
+    print(stem, n, "pages" if n else "(page count unavailable)")
     return n
 
 def record_pages(key, n):
