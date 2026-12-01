@@ -8,7 +8,7 @@ from the registers, with its source path) and papers/suite/figures/*.pdf|png.
 Deterministic apart from the commit id it records. Needs matplotlib and graphviz `dot`
 (papers/suite/requirements.txt).
 """
-import csv, json, re, subprocess, sys, importlib.util
+import csv, json, re, subprocess, sys, importlib.util, shutil
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -231,6 +231,9 @@ ax.invert_yaxis(); ax.legend(fontsize=6, ncol=4, loc="upper center", bbox_to_anc
 
 def dot(name, src):
     (FIG / f"{name}.dot").write_text(src, encoding="utf-8")
+    if shutil.which("dot") is None:
+        print(f"graphviz dot not found; keeping existing {name}.pdf/.png")
+        return
     subprocess.run(["dot", "-Tpdf", "-o", str(FIG / f"{name}.pdf"), str(FIG / f"{name}.dot")], check=True)
     subprocess.run(["dot", "-Tpng", "-Gdpi=150", "-o", str(FIG / f"{name}.png"), str(FIG / f"{name}.dot")], check=True)
 

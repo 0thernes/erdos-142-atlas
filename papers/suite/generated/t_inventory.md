@@ -2,28 +2,28 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 
 | directory | files |
 |---|---|
-| `erdos142-opus-computation` | 264 |
-| `lab` | 210 |
-| `grok-dossier` | 188 |
-| `research_notes` | 186 |
-| `neon4-dossier` | 163 |
-| `papers` | 120 |
+| `erdos142-opus-computation` | 258 |
+| `lab` | 238 |
+| `grok-dossier` | 210 |
+| `"research_notes` | 186 |
+| `papers` | 138 |
+| `neon4-dossier` | 109 |
 | `(root files)` | 74 |
-| `seats` | 45 |
+| `scripts` | 46 |
+| `seats` | 46 |
 | `mcode-lab` | 44 |
-| `scripts` | 38 |
 | `opus-dossier` | 35 |
 | `tsotchke` | 32 |
 | `docs` | 30 |
-| `white-paper` | 17 |
-| `lean` | 13 |
+| `white-paper` | 19 |
+| `.github` | 9 |
 | `google-ai-search` | 9 |
-| `.github` | 8 |
+| `repo-checklist` | 7 |
 | `erdos142-codex-computation` | 6 |
-| `repo-checklist` | 5 |
+| `lean` | 5 |
+| `"reports` | 1 |
 | `.cursor` | 1 |
 | `LICENSES` | 1 |
 | `data` | 1 |
 | `evals` | 1 |
 | `examples` | 1 |
-| `reports` | 1 |

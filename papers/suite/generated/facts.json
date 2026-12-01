@@ -9,7 +9,7 @@
    "E": 8
   },
   "bound_zoo_by_label": {
-   "computer-assisted": 44,
+   "computer-assisted": 48,
    "derived": 14,
    "paper-only": 2,
    "proof-checked": 11,
@@ -25,7 +25,7 @@
    "derived": 1,
    "empirical": 1,
    "entropy": 1,
-   "exact": 31,
+   "exact": 34,
    "exact and two-sided": 1,
    "exact asymptotic": 2,
    "exact relaxation": 1,
@@ -40,13 +40,13 @@
    "sandwich": 3,
    "strength-note": 1,
    "theorem": 8,
-   "two-sided": 8,
+   "two-sided": 9,
    "upper": 16,
    "window": 1
   },
-  "bound_zoo_rows": 115,
-  "commit": "0849561",
-  "commits": 147,
+  "bound_zoo_rows": 119,
+  "commit": "549619d",
+  "commits": 180,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -71,9 +71,9 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 542,
-   "merged_claims": 542,
-   "schema_violations": 8,
+   "input_claims": 557,
+   "merged_claims": 557,
+   "schema_violations": 0,
    "subsumption_edges": 0
   },
   "dedupe_cycles": [
@@ -82,57 +82,48 @@
     "GAUGE_R"
    ]
   ],
-  "dedupe_schema_violations": [
-   "FO05:invalid_class:derived",
-   "FO06:invalid_class:derived",
-   "FO07:invalid_class:derived",
-   "FO09:invalid_class:derived",
-   "FO21:invalid_class:derived",
-   "FO25:invalid_class:derived",
-   "FO26:invalid_class:derived",
-   "FO28:invalid_class:speculation"
-  ],
+  "dedupe_schema_violations": [],
   "dedupe_strata": {
-   "asymptotic": 115,
-   "construction": 49,
-   "meta": 149,
-   "object": 229
+   "asymptotic": 117,
+   "construction": 53,
+   "meta": 152,
+   "object": 235
   },
   "findings_by_class": {
-   "blindspot": 48,
-   "bug": 15,
-   "concern": 45,
+   "blindspot": 49,
+   "bug": 16,
+   "concern": 46,
    "conflict": 29,
    "dilemma": 9,
-   "error": 92,
-   "gap": 118,
+   "error": 95,
+   "gap": 120,
    "hole": 13,
-   "issue": 86,
-   "problem": 40
+   "issue": 90,
+   "problem": 43
   },
   "findings_by_label": {
-   "computer-assisted": 107,
+   "computer-assisted": 117,
    "conjecture": 5,
-   "derived": 134,
+   "derived": 136,
    "paper-only": 1,
    "proof-checked": 7,
    "reported": 61,
    "speculation": 6,
    "unverified": 2,
-   "verified": 172
+   "verified": 175
   },
   "findings_by_owner": {
    "Astra lane": 52,
    "Atlas owners (original register)": 164,
-   "Grok": 189,
-   "MCode lane": 35,
+   "Grok": 193,
+   "MCode lane": 38,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
-   "Unattributed (shared scripts/gen_tables.py)": 35
+   "Unattributed (shared scripts/gen_tables.py)": 43
   },
   "findings_by_status": {
-   "accepted": 46,
-   "fixed": 63,
+   "accepted": 51,
+   "fixed": 73,
    "open": 375,
    "refuted": 10,
    "unknown": 1
@@ -142,52 +133,53 @@
    "Anything": 7,
    "Bizarre": 10,
    "Creepy": 34,
-   "D-flow": 2,
-   "Distorted": 64,
+   "D-flow": 3,
+   "Distorted": 66,
    "Everything": 34,
-   "Illogical": 47,
+   "Illogical": 48,
    "Insane": 1,
    "Irrational": 7,
-   "Meta": 88,
+   "Meta": 91,
    "N-flow": 5,
    "Nonsense": 5,
    "Nothing": 5,
-   "Opposite": 28,
+   "Opposite": 29,
    "Psycho": 25,
-   "Strange": 15,
+   "Strange": 19,
    "Uncanny Valley": 21,
-   "Unknown": 34,
+   "Unknown": 36,
    "Unreasonable": 9,
    "Unusual": 3,
-   "Weird": 43
+   "Weird": 43,
+   "beta-ladder": 1
   },
-  "findings_rows": 495,
+  "findings_rows": 510,
   "inventory": {
+   "\"reports": 1,
+   "\"research_notes": 186,
    "(root files)": 74,
    ".cursor": 1,
-   ".github": 8,
+   ".github": 9,
    "LICENSES": 1,
    "data": 1,
    "docs": 30,
    "erdos142-codex-computation": 6,
-   "erdos142-opus-computation": 264,
+   "erdos142-opus-computation": 258,
    "evals": 1,
    "examples": 1,
    "google-ai-search": 9,
-   "grok-dossier": 188,
-   "lab": 210,
-   "lean": 13,
+   "grok-dossier": 210,
+   "lab": 238,
+   "lean": 5,
    "mcode-lab": 44,
-   "neon4-dossier": 163,
+   "neon4-dossier": 109,
    "opus-dossier": 35,
-   "papers": 120,
-   "repo-checklist": 5,
-   "reports": 1,
-   "research_notes": 186,
-   "scripts": 38,
-   "seats": 45,
+   "papers": 138,
+   "repo-checklist": 7,
+   "scripts": 46,
+   "seats": 46,
    "tsotchke": 32,
-   "white-paper": 17
+   "white-paper": 19
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,
@@ -227,7 +219,7 @@
    "items": 32,
    "open": 0
   },
-  "register_findings_closed": 119,
+  "register_findings_closed": 134,
   "register_sweep": {
    "closed": 19,
    "handed off": 12,
@@ -237,12 +229,13 @@
   "tags": [
    "v0.3.5",
    "v0.3.6",
-   "v0.3.7"
+   "v0.3.7",
+   "v0.4.0"
   ],
-  "tracked_files": 1493,
+  "tracked_files": 1507,
   "version": "0.4.0",
-  "xref_corrects_edges": 12,
-  "xref_edges": 289,
+  "xref_corrects_edges": 14,
+  "xref_edges": 300,
   "xref_group_edges": {
    "Astra lane -> Astra lane": 5,
    "Astra lane -> Grok": 1,
@@ -254,12 +247,13 @@
    "Grok -> Astra lane": 9,
    "Grok -> Atlas owners (original register)": 115,
    "Grok -> Conflicts": 2,
-   "Grok -> Errata": 41,
+   "Grok -> Errata": 45,
    "Grok -> Grok": 37,
    "Grok -> MCode lane": 10,
    "Grok -> Neon lane": 3,
    "Grok -> Sweep": 10,
    "Grok -> Unattributed (shared scripts/gen_tables.py)": 9,
+   "MCode lane -> Astra lane": 3,
    "MCode lane -> Atlas owners (original register)": 4,
    "MCode lane -> Conflicts": 2,
    "MCode lane -> Grok": 7,
@@ -271,7 +265,8 @@
    "Shared (novelty gate) -> Errata": 3,
    "Shared (novelty gate) -> Grok": 1,
    "Unattributed (shared scripts/gen_tables.py) -> Atlas owners (original register)": 2,
-   "Unattributed (shared scripts/gen_tables.py) -> Grok": 2
+   "Unattributed (shared scripts/gen_tables.py) -> Grok": 3,
+   "Unattributed (shared scripts/gen_tables.py) -> MCode lane": 3
   },
   "xref_most_cited": [
    [
@@ -287,15 +282,15 @@
     6
    ],
    [
+    "MC02",
+    5
+   ],
+   [
     "C01",
     4
    ],
    [
     "GR97",
-    4
-   ],
-   [
-    "MC02",
     4
    ],
    [

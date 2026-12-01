@@ -4,8 +4,8 @@ Table: Findings register rows by owning lane and status. Owner follows the id-pr
 |---|---|---|---|---|---|---|
 | Astra lane | 21 | 9 | 18 | 3 | 1 | 52 |
 | Atlas owners (original register) | 1 | 12 | 151 | · | · | 164 |
-| Grok | 7 | 24 | 152 | 6 | · | 189 |
-| MCode lane | · | 5 | 30 | · | · | 35 |
+| Grok | 7 | 29 | 151 | 6 | · | 193 |
+| MCode lane | · | 7 | 31 | · | · | 38 |
 | Neon lane | · | · | 19 | · | · | 19 |
 | Shared (novelty gate) | · | · | 1 | · | · | 1 |
-| Unattributed (shared scripts/gen_tables.py) | 17 | 13 | 4 | 1 | · | 35 |
+| Unattributed (shared scripts/gen_tables.py) | 22 | 16 | 4 | 1 | · | 43 |

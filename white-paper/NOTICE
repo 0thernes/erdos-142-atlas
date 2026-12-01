@@ -49,3 +49,9 @@ The following material is NOT relicensed. It stays under its own terms.
 6. Lean dependencies
    Lean 4 and Mathlib are fetched at build time and are not vendored
    (Apache-2.0).
+
+7. COMB-042 source measurements
+   lab/comb042_replay/source_comb042.json is an unchanged copy from
+   Alexander Stephen Donahue, Unsolved Problems Mega-Atlas (2026),
+   distributed under CC BY 4.0. The source revision and licence links
+   are in lab/comb042_replay/README.md.

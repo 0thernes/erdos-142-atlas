@@ -54,7 +54,7 @@ theorem r_three_one : r 3 1 = 1 := by
   have hex : ∃ S : List Nat, S.Nodup ∧ (∀ x ∈ S, x < 0 + 1) ∧ APFreeList 3 S ∧ S.length = r 3 0 + 1 :=
     ⟨[0], hnodup, hmem, hapfree, hlen⟩
   unfold r
-  rw [if_pos hex, hr0]
+  rw [ite_eq_left hex, hr0]
 
 /-! ### A core-only asymptotic relation: `f / g → 1` for Nat-valued functions -/
 

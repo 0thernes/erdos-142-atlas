@@ -1,23 +1,23 @@
 # Erdős #142 white-paper pack
 
-Version 0.4.0 · 2026-12-01 · 504 findings and 119 bounds.
+Version 0.4.0 · 2026-12-01 · 510 findings and 119 bounds.
 
-The prose combines the current atlas and 20 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_multilag/README.md)
+The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_multilag/README.md)
 
 Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/main/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/main/BOUND_ZOO.csv)
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
-| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 197,472 | `8c39d4363d874482` |
-| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 347,581 | `7136f8739bc5b8aa` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 591,549 | `69a2757e74d09d81` |
-| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 263,670 | `3936c3ca3ff1aaec` |
-| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 2,951,116 | `823dd8b90badcedf` |
-| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 258,576 | `c68b1b9e74be171b` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 846,746 | `1cf925b8600644d6` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 586,260 | `cd5cf55139dcc1b5` |
+| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 201,558 | `b30deea85b86ed42` |
+| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 454,872 | `f2487c03b211ca5e` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 626,550 | `e5fd9fba339d2ec8` |
+| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 293,329 | `9e8ea2bffd3e269f` |
+| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 3,710,486 | `7666082cfddb54b4` |
+| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 288,299 | `2ef3562e9a5b4b66` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 884,457 | `d009035cdd3c922b` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 621,012 | `8b448bfd94c5e6ef` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 555,439 | `e7660a5acb48271c` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 590,803 | `e8353c201b60d2e9` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 
@@ -37,4 +37,26 @@ Install dependencies with `python -m pip install -r requirements.txt` and set `C
 | `ERDOS_142_ATLAS.zip` | the whole pack as one archive |
 | `MANIFEST.sha256` | SHA-256 of every pack file except itself |
 
-**Appendices I–T** cover the original idea register, Tsotchke fit and execution, the density ladder, relaxation models, interval and complement results, contributor provenance, and independent proofs and finite checks.
+## Appendices in this edition
+
+- Appendix A — Hypotheses (T1–T5, O-C1, D1/D2, E1, S1, N1/N2)
+- Appendix B — Programs and value of information
+- Appendix C — Cross-model register and the state-space identity
+- Appendix D — Formalisation audit and the P10 Lean artifact
+- Appendix E — Myths and corrections
+- Appendix F — Corecursive deduplication
+- Appendix G — The self-model
+- Appendix H — Source spine
+- Appendix I — The Google AI search mine (fidelity, leads, cautions)
+- Appendix J — The Tsotchke stack: 27 repos and the #142 fit matrix
+- Appendix K — The beta_3(D) ladder: exact cutoffs through 51
+- Appendix L — The r_3/r_j separation and the 1/62 density
+- Appendix M — Round-2 SA and the five-tier hierarchy
+- Appendix N — The opposite-regime boundary table
+- Appendix O — Complement triples at maximum sets
+- Appendix P — The new certificate, donor experiments and open questions
+- Appendix Q — Certified densities, coefficient tails and errata
+- Appendix R — Tsotchke repositories, execution and mathematical controls
+- Appendix S — Contributor evidence and reproducibility
+- Appendix T — Proof of the thirteen-cutoff plateau
+- Appendix U — Frontier results, primary benchmarks and contributor evidence
