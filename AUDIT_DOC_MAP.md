@@ -1,6 +1,6 @@
 # Document map
 
-Source: 26b6d6998e3271dfa3e546abfdff2f10c1cad412.
+Source: dfd4df86d6c9bde765f842cbce8377532b16c153.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -242,6 +242,7 @@ Source: 26b6d6998e3271dfa3e546abfdff2f10c1cad412.
 - `lab/saturation_endpoints/README.md` — Endpoint coverage for maximal progression-free sets
 - `lab/sparse_formal/one_three_density.md` — Exact finite extremum for the two steps 1 and 3
 - `lab/tsotchke_fit/saturation.md` — Sizes of inclusion-maximal triple-free sets on intervals through 40
+- `lab/witness211/README.md` — The 43-site witness at length 211
 - `lean/CutoffWindow.md` — Comparing finite intervals with bounded differences
 - `lean/README.md` — Lean lane
 - `llms.txt` — Erdős #142 — The Joint Fixed Point
