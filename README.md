@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml) [![Build Standard audit](https://img.shields.io/badge/build%20standard-v1.2.0-0075ca)](docs/BUILD_STANDARD_COMPLIANCE.md) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Erdos #142](https://img.shields.io/badge/erdos%20%23142-%2310%2C000%20open-7057ff)](https://www.erdosproblems.com/142)
 
-**A working atlas of Erdős #142: the asymptotic formula for `r_k(N)`, the largest `k`-AP-free subset of `[N]`.**
+For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic progression. Erdős #142 asks for an explicit function $g_k$ for which $r_k(N)/g_k(N)\to1$. The problem remains open.
 
-This repository is a research dossier, a findings register, a computational lab, and a build plan. It is not a claimed solution. It corrects the 2026 frontier, adds the missing difference-cutoff scale, and keeps every gap, hole, and blindspot it finds.
+This atlas studies what happens when the allowable differences are restricted, computes finite extrema, and records which arguments extend to every interval length. Each entry in the claim register identifies its mathematical object, evidence and scope. [Claim register](CLAIMS.md) · [Lean statements and assumptions](FORMALIZATION.md)
 
 - **Status:** working atlas, v0.4.0, 2026-12-01 (Asia/Manila). Erdős #142 remains open; nothing here is human peer-reviewed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
@@ -81,25 +81,18 @@ The prior dossier said the three-term frontier was `1/9`. It is not. Raghavan's 
 
 ## Quickstart
 
-The local Python is at `C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe`; it is not on `PATH` in this workspace.
+From a full-history clone, the following PowerShell commands use the Windows Python launcher and Python 3.12. The publication checks require the packages in the hash lock. On Linux or macOS, substitute your Python 3.12 executable for `py -3.12`.
 
 ```powershell
-# regenerate the canonical tables
-& $py scripts\gen_tables.py
-
-# run the lab (exact values, defect, D-flow, dedupe)
-& $py lab\analysis.py
-
-# run the tests
-& $py -m unittest discover -s lab\tests -v
-
-# verify the prior finite-range certificates
-cd erdos142-codex-computation
-& $py -B finite_range.py verify
-& $py -B constraint_cores.py verify
+py -3.12 -m pip install --require-hashes -r requirements.lock
+py -3.12 -B -m unittest discover -s lab/tests -v
+py -3.12 -B scripts/verify_academic_pack.py . --require-zip
+py -3.12 -B papers/suite/tools/verify_appendices.py --pdf
 ```
 
-If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `just all`.
+With the pinned Lean 4.35.0 toolchain installed, run `py -3.12 -B scripts/verify_frontier_lean.py` to compile the selected theorems, inspect their axioms and reject a deliberately false return-probability claim. The three unresolved cutoff targets are specified at $(k,D)=(3,52),(4,22),(5,25)$. A proposed fraction must satisfy an upper bound for every legal word and admit lower witnesses at every sufficiently large length. [Challenge statements](lab/atlas_review_20261130/CutoffDensity.lean)
+
+The `just tables`, `just lab` and `just verify` recipes regenerate the registers, run the computational lab and replay the finite-range certificates. [Reproduction recipes](justfile)
 
 ---
 
