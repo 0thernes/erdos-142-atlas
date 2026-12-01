@@ -2,7 +2,7 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 
 | directory | files |
 |---|---|
-| `erdos142-opus-computation` | 258 |
+| `erdos142-opus-computation` | 263 |
 | `lab` | 238 |
 | `grok-dossier` | 210 |
 | `"research_notes` | 186 |
@@ -18,9 +18,9 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 | `white-paper` | 19 |
 | `.github` | 9 |
 | `google-ai-search` | 9 |
+| `lean` | 9 |
 | `repo-checklist` | 7 |
 | `erdos142-codex-computation` | 6 |
-| `lean` | 5 |
 | `"reports` | 1 |
 | `.cursor` | 1 |
 | `LICENSES` | 1 |

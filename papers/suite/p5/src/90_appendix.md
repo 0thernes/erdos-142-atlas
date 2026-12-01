@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-Each artifact behind this paper, with its SHA-256 digest at the build of release v0.4.0. Check with `sha256sum <path>` from the repository root at tag `v0.4.0`; `MANIFEST.sha256` lists every tracked file.
+These SHA-256 values identify Git blob bytes at source commit `6e6d24b36ab109ed81ffdf00fcc7671cfa4cb1f3`. The release tag also contains the rendered papers and finalized manifests.
 
 **Register inputs.**
 
@@ -15,13 +15,13 @@ Each artifact behind this paper, with its SHA-256 digest at the build of release
 - `seats/CONFLICTS.tsv`  
   `de1aa726cbe11d487d1a76f34277c64107e0b110124677233d4756d82e892227`
 - `FINDINGS.tsv`  
-  `3a01a219246542da6a72867387dc1d2860b933fb12d26237621474e8b3b6413e`
+  `a9d4de2f7ac21eafadcd4f1b6a8053645619968839f05d18f844c5835b8c9967`
 
 **Generators.**
 
 - `grok-dossier/tools/make_open_issues.py`  
   `4a35a39031a37e5a4928bcd19561176be1348ba70166ad869cb1f9b12d43cfd0`
 - `papers/suite/tools/suite_data.py`  
-  `82542dd94cd478085291a924c65a2b260652f28dffb250dc0b54497c32aeda2d`
+  `aa9f2a94d2e371e3a9a99ef2218e92b9dab7167352e0e4c167b1120420f86df9`
 
-**Build environment.** pandoc 3.1.11.1; XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian); unavailable; Python 3.13.5. Build: `python papers/suite/build.py` (pandoc + citeproc to Markdown and to PDF through XeLaTeX with TeX Gyre Pagella; figures by matplotlib and graphviz).
+**Build environment.** pandoc unavailable, xelatex unavailable, dot unavailable, Python 3.12.10. Rebuild with `python papers/suite/build.py`.

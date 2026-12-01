@@ -26,6 +26,11 @@ The [local-density specialist paper](papers/local-density/INDEX.md) includes the
 
 ## Sparse differences and a stronger three-term construction
 
+For triples with forbidden steps 1 and 3, Lean gives the exact maximum on **every**
+interval of $n$ sites. It is $\lceil 4n/7\rceil$ for $n\ne 5$, and it is 4 at
+$n=5$. A 12-site obstruction and a translated period-seven construction give the
+upper and lower bounds. [Proof and reproduction](lab/sparse_formal/one_three_density.md)
+
 The worst two forbidden steps for triples are dilates of `{1,3}`, with exact density `4/7`. The proof gives the density for every pair and extends to every prime progression length. A separate transfer theorem bounds the cost of replacing all differences by a sparse list. An independent Lean replay confirms 555tery’s lower-bound coefficient `2√ln(250/73)` while the exponent window remains `[1/6,1/2]`. [Sparse differences](seats/astra-sparse-differences.md) · [Pair formulas](seats/astra-pair-formulas.md) · [Constant replay](seats/astra-constant-replay.md)
 
 On 64 sites the four-term maxima are 28 in (ℤ/8ℤ)², 32 in the modulus-four Heisenberg group, and 36 in (ℤ/4ℤ)³. [Independent 28-site proof](lab/astra_heisenberg/z8_square.md) At modulus five the current affine interval is **42–44**. The 2010 projective cap theorem and explicit plane spectra already imply both endpoints as bounds. [Proof and prior art](lab/astra_heisenberg/five.md)

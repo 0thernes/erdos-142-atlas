@@ -3,7 +3,7 @@ All,4,0,4,0,0,0,8
 Anything,0,0,5,2,0,0,7
 Bizarre,0,0,7,3,0,1,11
 Creepy,2,0,28,3,1,1,35
-D-flow,0,0,3,0,0,0,3
+D-flow,0,0,5,0,0,0,5
 Distorted,6,0,23,25,12,4,70
 Everything,1,26,25,8,0,0,60
 Illogical,2,0,32,5,9,2,50
@@ -15,7 +15,7 @@ Nonsense,0,0,4,1,0,1,6
 Nothing,0,0,0,5,0,0,5
 Opposite,8,0,12,7,2,2,31
 Psycho,0,0,20,5,0,0,25
-Strange,4,0,7,4,4,1,20
+Strange,4,0,8,4,4,1,21
 Uncanny Valley,3,0,12,6,0,1,22
 Unknown,5,0,21,9,1,0,36
 Unreasonable,1,0,6,2,0,0,9

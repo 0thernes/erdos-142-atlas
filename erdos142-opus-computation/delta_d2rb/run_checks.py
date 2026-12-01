@@ -598,6 +598,61 @@ record("K18", "H_3 has no 4-term right progression with distinct terms; H_4 has 
        "counts and witnesses only; the optimality claims 32, 28 and 36 were NOT replayed here")
 
 # ----------------------------------------------------------------------------------------------
+# K19  four-term ladder for D >= 11 (NW6B2): upper certificates, and the two lower bounds we can
+#      build ourselves (cyclic sets of period 17 and 22 found by our own search)
+# ----------------------------------------------------------------------------------------------
+def cyclic_kap_free_search(period, size, k, steps):
+    """first subset of Z_period of the given size containing 0 with no k-AP of any step in `steps`
+    (integer progressions in the periodic set), by depth-first search; None if there is none"""
+    occ = [0]
+    sset = {0}
+
+    def bad_with(v):
+        for d in steps:
+            # v can sit at any of the k positions of a progression of step d
+            for pos in range(k):
+                a = (v - pos * d) % period
+                if all(((a + j * d) % period) in sset or ((a + j * d) % period) == v for j in range(k)):
+                    return True
+        return False
+
+    def rec(start):
+        if len(occ) == size:
+            return list(occ)
+        for v in range(start, period):
+            if len(occ) + (period - v) < size:
+                return None
+            if not bad_with(v):
+                occ.append(v); sset.add(v)
+                r = rec(v + 1)
+                if r:
+                    return r
+                occ.pop(); sset.discard(v)
+        return None
+
+    return rec(1)
+
+
+k4 = {}
+ok19 = True
+for (D, p, q, hmax) in ((11, 27, 56, 215), (12, 33, 70, 278), (14, 8, 17, 68), (17, 5, 11, 50)):
+    jj = prefix(4, D, p, q, "closure", max_states=20000000)
+    k4["upper_D%d_%d/%d" % (D, p, q)] = slim(jj)
+    ok19 = ok19 and jj["status"] == "UPPER" and jj["max_surplus"] == hmax
+w17 = cyclic_kap_free_search(17, 8, 4, range(1, 17))
+w22 = cyclic_kap_free_search(22, 10, 4, range(1, 22))
+k4["own_witness_period17"] = w17
+k4["own_witness_period22"] = w22
+ok19 = (ok19 and w17 is not None and first_forbidden_step(w17, 17, 4, 40) == 17
+        and w22 is not None and first_forbidden_step(w22, 22, 4, 60) == 22)
+record("K19", "Four-term cutoffs: 56*f <= 27n + 215 at D=11, 70*f <= 33n + 278 at D=12, 17*f <= 8n + 68 at D=14, "
+       "11*f <= 5n + 50 at D=17; cyclic sets of density 8/17 (period 17) and 5/11 (period 22) avoid 4-APs of all "
+       "steps below the period, so beta_4 = 8/17 for 14 <= D <= 16 and 5/11 for 17 <= D <= 21",
+       "BOUND_ZOO NW6B2; neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt", k4, ok19,
+       "upper bounds replayed at D = 11, 12, 14, 17 by a verified label closure; lower bounds 8/17 and 5/11 from "
+       "our own search; the lower bounds 27/56 (D=11), 33/70 (D=12..13) and 11/27 (D=22) were NOT checked")
+
+# ----------------------------------------------------------------------------------------------
 # K07U (heavy, optional)  48*f_52(n) <= 11n + 317  (NW6B1 upper)
 # ----------------------------------------------------------------------------------------------
 if not SKIP_HEAVY:

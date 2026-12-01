@@ -1,13 +1,13 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-Each artifact behind this paper, with its SHA-256 digest at the build of release v0.4.0. Check with `sha256sum <path>` from the repository root at tag `v0.4.0`; `MANIFEST.sha256` lists every tracked file.
+These SHA-256 values identify Git blob bytes at source commit `6e6d24b36ab109ed81ffdf00fcc7671cfa4cb1f3`. The release tag also contains the rendered papers and finalized manifests.
 
 **Register sources of every chart and table.**
 
 - `FINDINGS.tsv`  
-  `3a01a219246542da6a72867387dc1d2860b933fb12d26237621474e8b3b6413e`
+  `a9d4de2f7ac21eafadcd4f1b6a8053645619968839f05d18f844c5835b8c9967`
 - `BOUND_ZOO.csv`  
-  `efd79007227fad8b41dffc7742a2ad472a89da4fc8ff3dc998bc537a64a8ff74`
+  `85cadf854e530a086b5cd4bb18642e20b8a1d3010a98be59e2d301df22df0b5b`
 - `ZONES.csv`  
   `2541a40ff3364a63a061f47b219dac1e57f64743a46657e88481335a8202a8d1`
 - `PORTALS.csv`  
@@ -17,9 +17,9 @@ Each artifact behind this paper, with its SHA-256 digest at the build of release
 - `seats/grok-google-ai-conflicts.tsv`  
   `244f50c971072d423370c9d4be94fa2215037bcfc98663bceb8cd732cccd4794`
 - `lab/out/coverage.csv`  
-  `2501fef7ceab66a87b5b95ddcb1f0173a3fc3c35447766fb083697e3f3f593cd`
+  `12585391cfe4a7296168aa3daec521c7dbbd1d1e8d1b30266c50b9fbfd7742ff`
 - `lab/out/dedupe.json`  
-  `7d658e1651663a91017caa1d996baf30ddcbc37948b3ee9ee6eeb9a0a4ffc4bd`
+  `d842b6dd34ac7a67db7084719b0acde60cdce4caa50faa0b89cfb2dec5dc849b`
 - `grok-dossier/beta_ladder/ladder.json`  
   `b51f740d10218a8cd5d734bc49dae55e7b457021ed861ca2bc8c188359f4697a`
 - `papers/suite/data/lc_table.json`  
@@ -30,6 +30,6 @@ Each artifact behind this paper, with its SHA-256 digest at the build of release
 **Generator.**
 
 - `papers/suite/tools/suite_data.py`  
-  `82542dd94cd478085291a924c65a2b260652f28dffb250dc0b54497c32aeda2d`
+  `aa9f2a94d2e371e3a9a99ef2218e92b9dab7167352e0e4c167b1120420f86df9`
 
-**Build environment.** pandoc 3.1.11.1; XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian); unavailable; Python 3.13.5. Build: `python papers/suite/build.py` (pandoc + citeproc to Markdown and to PDF through XeLaTeX with TeX Gyre Pagella; figures by matplotlib and graphviz).
+**Build environment.** pandoc unavailable, xelatex unavailable, dot unavailable, Python 3.12.10. Rebuild with `python papers/suite/build.py`.

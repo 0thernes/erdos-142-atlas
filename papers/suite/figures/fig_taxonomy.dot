@@ -9,7 +9,7 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "CLAIMS.md" [label="CLAIMS.md"]; "Canonical atlas" -> "CLAIMS.md";
 "lab/" [label="lab/\n238 files"]; "Canonical atlas" -> "lab/";
 "scripts/" [label="scripts/\n46 files"]; "Canonical atlas" -> "scripts/";
-"lean/" [label="lean/\n5 files"]; "Canonical atlas" -> "lean/";
+"lean/" [label="lean/\n9 files"]; "Canonical atlas" -> "lean/";
 "docs/" [label="docs/\n30 files"]; "Canonical atlas" -> "docs/";
 "Seat dossiers" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Seat dossiers";
 "grok-dossier/" [label="grok-dossier/\n210 files"]; "Seat dossiers" -> "grok-dossier/";
@@ -20,7 +20,7 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "seats/" [label="seats/\n46 files"]; "Seat dossiers" -> "seats/";
 "Prior work kept in place" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Prior work kept in place";
 "erdos142-codex-computation/" [label="erdos142-codex-computation/\n6 files"]; "Prior work kept in place" -> "erdos142-codex-computation/";
-"erdos142-opus-computation/" [label="erdos142-opus-computation/\n258 files"]; "Prior work kept in place" -> "erdos142-opus-computation/";
+"erdos142-opus-computation/" [label="erdos142-opus-computation/\n263 files"]; "Prior work kept in place" -> "erdos142-opus-computation/";
 "research_notes/" [label="research_notes/"]; "Prior work kept in place" -> "research_notes/";
 "reports/" [label="reports/"]; "Prior work kept in place" -> "reports/";
 "REPORT FROM ABLITERATED GLM 5.3.txt" [label="REPORT FROM ABLITERATED GLM 5.3.txt"]; "Prior work kept in place" -> "REPORT FROM ABLITERATED GLM 5.3.txt";

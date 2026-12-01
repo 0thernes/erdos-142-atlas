@@ -1,34 +1,34 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-Each artifact behind this paper, with its SHA-256 digest at the build of release v0.4.0. Check with `sha256sum <path>` from the repository root at tag `v0.4.0`; `MANIFEST.sha256` lists every tracked file.
+These SHA-256 values identify Git blob bytes at source commit `6e6d24b36ab109ed81ffdf00fcc7671cfa4cb1f3`. The release tag also contains the rendered papers and finalized manifests.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`  
-  `3a01a219246542da6a72867387dc1d2860b933fb12d26237621474e8b3b6413e`
+  `a9d4de2f7ac21eafadcd4f1b6a8053645619968839f05d18f844c5835b8c9967`
 - `BOUND_ZOO.csv`  
-  `efd79007227fad8b41dffc7742a2ad472a89da4fc8ff3dc998bc537a64a8ff74`
+  `85cadf854e530a086b5cd4bb18642e20b8a1d3010a98be59e2d301df22df0b5b`
 - `ZONES.csv`  
   `2541a40ff3364a63a061f47b219dac1e57f64743a46657e88481335a8202a8d1`
 - `PORTALS.csv`  
   `a7f6a59579edf21da172a1d0b453b5187f8ee3f95deb0692565b2e8f8fc35358`
 - `scripts/gen_tables.py`  
-  `b93362dcd0ea358ecac1ae28e8fe5ab23a2a5f4011fbbb8209ce2a8df865b7a4`
+  `ea4c8364a21bb602ac57896ea014547a2ea8e8991767d92e3cdfb42c4cb227c6`
 - `lab/dedupe.py`  
-  `69bfc08682d743f6f00d4c38c470f1c1c742a60c9d3b28e10f73922e6d9e50f4`
+  `b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8`
 - `lab/out/dedupe.json`  
-  `7d658e1651663a91017caa1d996baf30ddcbc37948b3ee9ee6eeb9a0a4ffc4bd`
+  `d842b6dd34ac7a67db7084719b0acde60cdce4caa50faa0b89cfb2dec5dc849b`
 
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `96126c2e880b744daa7ab6ec2a775c4db3758ef0518fb7ad1a88f736bf611692`
+  `f3aafc11b5a7bda9869e83431b2a6bfec0d2641ae428217548622364df16e8c6`
 - `RELEASE_MANIFEST.sha256`  
-  `1c0176ff1e8ab776ea724e05fb37d0caa9f8386d4be5f1c07576201549f446ca`
+  `2b2c6965c2019a334dfc49f4fed2adc935499c45e05058b0c8b088d748c8f732`
 - `data/MANIFEST.sha256`  
-  `cbd655010e191db616f3d33e4adb8eac4f9329e16f6c6fb3cb6adbaa4efb9465`
+  `52a986ee154618d057b0d78b83b2445860a26d7ec972dc5f845aef23aae96eca`
 - `grok-dossier/MANIFEST.sha256`  
-  `1674662257b9706deef362fe70715bf6da860f09798f3f96689eca10568d4127`
+  `3cceb0b161d8cc7682f300e36c9ddd258fcaad7c77daec8eb9cb59d42e8fd923`
 - `grok-dossier/lab/MANIFEST.sha256`  
   `4be0a840c19c030263142707138d405088ede22db31ac2060589b7bc3fbf09c1`
 
@@ -41,9 +41,9 @@ Each artifact behind this paper, with its SHA-256 digest at the build of release
 - `grok-dossier/beta_ladder/verify_k.py`  
   `e6c75c0f44c79eba4ab0f1251708fae83093d02a5fc929e4fd03e2c80f950971`
 - `scripts/lean_sorry_fence_audit.py`  
-  `f70c6d9b49da440963c10b8f1ac87eceeb2235fb4e2876f57064909a8b8a4fd8`
+  `f1385edb9e5ba8a7bb742d7ecfd232fd3bd065cb12dfa95e98ae326e094b71bd`
 - `scripts/novelty_gate.py`  
-  `2e56d616393f08f11eb164d60c4f2495b6a08fa7a0b7d375413d3170cbeaa74c`
+  `573830d928c69fa8114aed1c08ca5e48c2acd805ae1dd023904a7b2cd316e21c`
 - `evals/citation_integrity.py`  
   `518f2e4d6da6dbd2f51bbe57a2eb902012423b54932333563986f894b5e51799`
 - `lab/astra_audit/verify_grok_encoding.py`  
@@ -52,12 +52,12 @@ Each artifact behind this paper, with its SHA-256 digest at the build of release
 **Audit.**
 
 - `scripts/audit-repo.sh`  
-  `3287a1ece0ab194eebbe60ed5046da7836f8df0fe5e37f8264e55ebc2f5bf381`
+  `c766f1f8ae435ec21e6b1e59192bd9967df709ace03b7e9102dfca3c4c2eb4f3`
 - `scripts/audit-checks.tsv`  
   `a796c6915f26a2a22c0c2267e6af1acc106153663f807ea180f93a8b6087a032`
 - `repo.yaml`  
   `45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844`
 - `.github/workflows/ci.yml`  
-  `819a8ebeb9ecd5acc6384494ddd0ba539cbaf378cd17a9096839d65656b8ff7e`
+  `6e03de9f3a76f9c1a63cbb85be51ba391aeb65e6c2f89dcb37fec285a40d195b`
 
-**Build environment.** pandoc 3.1.11.1; XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian); unavailable; Python 3.13.5. Build: `python papers/suite/build.py` (pandoc + citeproc to Markdown and to PDF through XeLaTeX with TeX Gyre Pagella; figures by matplotlib and graphviz).
+**Build environment.** pandoc unavailable, xelatex unavailable, dot unavailable, Python 3.12.10. Rebuild with `python papers/suite/build.py`.

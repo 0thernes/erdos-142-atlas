@@ -27,7 +27,7 @@ Table: Subject index: the numbered sections of each paper whose text matches the
 | errata | 8, 8.2, 8.3, 8.4, 8.5, 9, 11.3, 11.5, 13 | 2.2, 3.2, 4.2, 5.4 | · | 3, 7 |
 | handoff | 8, 8.3, 8.5, 11.3, 11.5 | 2.1 | · | 2.1, 3, 5, 7 |
 | evidence labels | 2.1 | 1.2, 2.1, 2.2, 2.3, 5.2 | 1.2, 1.3 | · |
-| register classes | 7, 8.4, 8.5, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
+| register classes | 5.5, 7, 8.4, 8.5, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
 | novelty search / gate | 4, 7, 9, 11.4, 12 | 2.5, 3.1, 6, 8, 9, 10 | · | 1.3, 5 |
 | reproducibility | 4, 5.2, 6, 9, 11.5 | 4.1, 7, 7.1 | · | · |
 | manifest / SHA-256 | 8.3, 9, 11.3 | 3.1, 4.3, 5.4, 7.1, 7.2, 8 | 2 | 5 |

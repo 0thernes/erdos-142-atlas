@@ -1,0 +1,122 @@
+# Theorems, lemmas and propositions
+
+Each result carries a status line: **Status** (K, C, P, N, R, X as in the claims ledger), **Source** (who proved or computed it first) and **Evidence** (files). Proofs are given in full when they are short; otherwise a precise reference is given.
+
+## Basic lemmas on bounded differences
+
+**Lemma 5.1 (existence of $\beta_k(D)$).** For fixed $k,D$ the sequence $f_{k,D}$ is subadditive, $f_{k,D}(m+n)\le f_{k,D}(m)+f_{k,D}(n)$, hence $\beta_k(D)=\lim_n f_{k,D}(n)/n=\inf_n f_{k,D}(n)/n$ exists.
+
+*Proof.* A legal word of length $m+n$ splits into a legal prefix of length $m$ and a legal suffix of length $n$. Apply Fekete's lemma. $\square$
+
+*Status:* P. *Source:* standard; Raff–Zeilberger [@raffzeilberger2009].
+
+**Lemma 5.2 (strict-prefix reduction).** Fix $D$ and a rational target $p/q$. Give a word $w$ the score $\sigma(w)=q\cdot\#\{\text{ones of }w\}-p\cdot|w|$. Let $\mathcal P$ be the set of legal words all of whose nonempty prefixes have strictly positive score. If $\sigma(w)\le M$ for every $w\in\mathcal P$, then $\sigma(w)\le M$ for every legal word $w$, and so $q\,f_D(n)\le pn+M$ for all $n$ and $\beta_3(D)\le p/q$.
+
+*Proof.* Let $w$ be legal. If $w\notin\mathcal P$ and $w$ is nonempty, let $u$ be its shortest nonempty prefix with $\sigma(u)\le0$ and write $w=uv$. Then $v$ is legal (a suffix of a legal word), $|v|<|w|$, and $\sigma(w)=\sigma(u)+\sigma(v)\le\sigma(v)$. Iterating ends at the empty word (score $0\le M$, since the empty word is vacuously in $\mathcal P$) or at a word of $\mathcal P$. $\square$
+
+*Status:* P. *Source:* Astra (`lab/astra_prefix_density/README.md`, `lab/astra_cyclic27/`). The finite exploration of $\mathcal P$ through its last $2D$ bits is what makes the certificates at $D\ge27$ feasible: the full De Bruijn-type state graph at $D=19$ already has $14{,}273{,}328$ vertices and $19{,}925{,}242$ edges (Neon C16), whereas the strict-prefix graph at $D=27$ needs $79{,}685$ histories (`grok-dossier/beta_ladder/ladder.json`).
+
+## The bridge between the D-flow and $r_3$
+
+**Theorem 5.3 (sandwich).** For every $D\ge1$,
+$$\max_{n\ge1}\frac{r_3(n)}{n+D}\;\le\;\beta_3(D)\;\le\;\min_{1\le m\le 2D+1}\frac{r_3(m)}{m}.$$
+
+*Proof.* Lower bound: let $A\subseteq[n]$ be 3-AP-free with $|A|=r_3(n)$ and repeat the block "indicator of $A$, then $D$ zeros" with period $n+D$. Two ones in different blocks are more than $D$ apart, so a forbidden triple with step $d\le D$ lies in one block and hence in $A$, which is impossible. The word has density $r_3(n)/(n+D)$. Upper bound: a window of length $m\le2D+1$ in a legal word contains no 3-AP at all, since any 3-AP inside it has step $\le(m-1)/2\le D$; so it holds at most $r_3(m)$ ones. Tile a long word by such windows and use Lemma 5.1. $\square$
+
+*Status:* P; checked numerically at all 51 cutoffs $D\le51$ (`grok-dossier/beta_decay_grok.py`). At $D=51$ it reads $32/173\le3/13\le27/103$. *Source:* Grok seat (BETA_DECAY_GROK T1) and, independently, Opus (C2 Theorem A). Elementary; we expect it is folklore.
+
+**Theorem 5.4 (finite certificate inequality).** If Lemma 5.2 certifies $p/q$ at cutoff $D$ with maximal score $M_D$, then for all $n\ge1$
+$$r_3(n)\le f_D(n)\le\Big\lfloor\frac{pn+M_D}{q}\Big\rfloor .$$
+
+*Proof.* A 3-AP-free subset of $[n]$ is a legal word for every $D$, and Lemma 5.2 bounds its score by $M_D$. $\square$
+
+*Status:* P + C. Taking the minimum over the 38 certified pairs $(p/q,M_D)$ for $D\le38$ reproduces $r_3(n)$ exactly for 29 values of $n\le44$ (the largest being $n=44$) and never for $n\ge45$; at $n=211$ it gives 59 against $r_3(211)=43$ (`grok-dossier/beta_decay_grok.json`). It does not decide $r_3(212)$. *Source:* Grok seat.
+
+**Theorem 5.5 (no power law).** As $D\to\infty$, $\beta_3(D)=D^{-o(1)}$. Precisely, for large $D$,
+$$c(\log D)^{1/9}\;\le\;\log\frac1{\beta_3(D)}\;\le\;C\sqrt{\log D}+\log2,$$
+and with Raghavan's unrefereed bound the left side improves to $c(\log D)^{1/6-o(1)}$.
+
+*Proof.* By Theorem 5.3 with $n=D$, $\beta_3(D)\ge r_3(D)/(2D)$, and Behrend–EHPS gives $r_3(D)/D\ge\exp(-C\sqrt{\log D})$. By Theorem 5.3 with $m=2D+1$ and Bloom–Sisask [@bloomsisask2023b] (a preprint; with refereed Kelley–Meka the exponent is $1/12$), $\beta_3(D)\le r_3(2D+1)/(2D+1)\le\exp(-c(\log D)^{1/9})$. $\square$
+
+*Consequence.* Any fit $\beta_3(D)\approx aD^{-\alpha}$ with $\alpha>0$ is asymptotically false regardless of its $R^2$. On the 13 drop points in $3\le D\le51$, least-squares fits of $\log(1/\beta)$ against $\sqrt{\log D}$, $\log D$, $(\log D)^{1/6}$ and $\log\log D$ have residual sums of squares $0.0292$, $0.0258$, $0.0366$, $0.0419$; the best power $(\log D)^g$ has $g=0.93$. Two-parameter fits on 13 points cannot separate these shapes; the ladder does not measure the decay exponent (`grok-dossier/BETA_DECAY_GROK.md`). *Status:* P. *Source:* Grok seat. Probably folklore.
+
+**Theorem 5.6 (certified ladder).** The values in Table 1 (§6) are exact, except where an interval is given. In particular $\beta_3(D)=8/27$ for $19\le D\le26$, $\beta_3(27)=2/7$, and $\beta_3(D)=3/13$ for $39\le D\le51$, while $14/65\le\beta_3(52)\le11/48<3/13$.
+
+*Status:* C. *Sources:* $D\le17$ Raff–Zeilberger; $D=18$ canonical lab and Neon; $19\le D\le26$ Neon 4 (two Rust solvers), replayed by Astra in C++; $D=27$ Astra (two maximizing period-28 orbits); $28\le D\le51$ Astra; $D=52$ upper Neon (C37), lower Astra (`lab/atlas_review_20261130/cutoff52-witness.json`). The Grok seat independently replayed $D\le38$ (`grok-dossier/beta_ladder/`).
+
+**Proposition 5.7 (the $D=12$ Roth escape).** The extremal periodic word for $\beta_3(12)=56/177$ contains a 3-AP of step 13, and every fully 3-AP-free periodic word of period $p\ge13$ has density at most $\operatorname{cap}_3(\mathbb Z_{19})/19=6/19$; the margin is $56/177-6/19=2/3363$. For $D\le16$, $D=12$ is the only cutoff at which the bounded-difference optimum is not attained by a progression-free word. *Status:* C. *Source:* MCode (BOUND_ZOO MCB06), via a cyclic MILP. *Analogue for $k=4$:* Neon C39 finds escapes at $D=11$ ($27/56$, period 56) and $D=12,13$ ($33/70$, period 140).
+
+## The ratio question
+
+**Proposition 5.8.** Let $\theta$ be such that $r_3(N)\le N\exp(-c(\log N)^{\theta}/L(N))$ with $L(N)=(\log N)^{o(1)}$. If $\lceil\log_2 m\rceil>1/\theta$, then $r_3(N)/r_m(N)\to0$. With $\theta=1/6$ (Raghavan, $L=(\log\log N)^{1/6}$) this holds for $m\ge65$; with $\theta=1/9$ (Bloom–Sisask) for $m\ge513$; with $\theta=1/12$ (Kelley–Meka) for $m\ge4097$.
+
+*Proof.* Rankin–O'Bryant [@rankin1961; @obryant2011] give $r_m(N)\ge N\exp(-C_m(\log N)^{1/n})$ with $n=\lceil\log_2m\rceil$. Then $\log(r_3/r_m)\le -c(\log N)^\theta/L(N)+C_m(\log N)^{1/n}\to-\infty$ when $1/n<\theta$. For $\theta=1/t$ this means $n\ge t+1$, i.e. $m\ge2^t+1$. $\square$
+
+**Corollary 5.9.** Some fixed $j$ with $3\le j\le64$ has $\liminf_N r_j(N)/r_{j+1}(N)=0$. Quantitatively, for large $N$, $\min_{3\le j\le64}r_j/r_{j+1}\le(r_3/r_{65})^{1/62}$.
+
+*Proof.* $r_3/r_{65}=\prod_{j=3}^{64}r_j/r_{j+1}$ with every factor in $(0,1]$; if every factor had a positive liminf the product would too. The quantitative form is the AM–GM bound for the minimum. $\square$
+
+*Status:* P, conditional on the cited upper bounds; $m\ge65$ depends on Raghavan's unrefereed preprint and $m\ge513$ on Bloom–Sisask's arXiv note, which has no journal record either; refereed work alone (Kelley–Meka, FOCS 2023) gives $m\ge4097$ (E26). It does not name $j$ and gives a liminf, not a limit, so it is a weak form of Erdős's question, not an answer. *Source:* first recorded in the atlas by `lab/RATIO_NOTE.md` and by an Opus Lean statement (`FV142V.weakRatio_4096`, a `sorry`); restated with exact inputs by the Grok seat (`grok-dossier/R3_RJ_REMARK.md`). *Priority:* no published statement found (search log in that file); likely folklore. A question to Raghavan was drafted but **not sent**.
+
+## Relaxation hierarchies on $H_3(N)$
+
+**Theorem 5.10 (first-round Sherali–Adams).** $\mathrm{SA}_1(N)=4N/7$ for every $N\ge11$, and $\mathrm{SA}_1(10)=166/29$.
+
+*Status:* C (15 exact rational primal/dual pairs plus a block-restriction argument, `lab/astra_sa_blocks/`, re-checked in CI); the lower bound $\ge4N/7$ for all $N$ is also K (Neon, `SoSBarrier.sa2_full_four_sevenths_barrier`, which names the first round "$\mathrm{SA}_2^{\text{full}}$"). *Source:* Astra with Neon's moment witness. *Prior art:* Dash's 2001 thesis has the $N/2$ barrier for a different (Lovász–Schrijver) hierarchy; the exact value $4N/7$ was not found in the literature.
+
+**Theorem 5.11 (first PSD separation).** The first PSD lift equals the first linear lift for $N\le14$ and is strictly smaller for every $N\ge15$; $25/3\le G(15)\le433/51$. For all $N\ge7$ and $L\ge1$, $(N+1)/2\le G(N)\le(N+L-1)(L+1)/(2L)$, so the limiting density is exactly $1/2$.
+
+*Status:* C for the threshold (`lab/astra_psd_onset/`, `lab/astra_psd_cut/`), P for the window bound (`seats/astra-psd-windows.md`). *Source:* Astra. Burer–Vandenbussche [@burervandenbussche2006] report numerics only.
+
+**Lemma 5.12 (subadditivity of $U$).** $U(a+b)\le U(a)+U(b)$, $U(1)\le1$, $U(3)\le2$, and $U(N)\ge r_3(N)$.
+
+*Proof.* Given a feasible moment vector on $[a+b]$, restrict it to the moments supported in $\{1,\dots,a\}$, and translate those supported in $\{a+1,\dots,a+b\}$ to $\{1,\dots,b\}$. Every constraint of $U$ on a sub-interval (atoms, edge inequalities, their products with pair factors, and $y_T=0$ on 3-APs) is also a constraint on $[a+b]$, and translation maps 3-APs to 3-APs, so both restrictions are feasible; the objective splits. $U(1)\le1$ follows from the atom $1-x_1\ge0$ and $U(3)\le2$ from the edge $\{1,2,3\}$. The indicator of a 3-AP-free set gives a feasible integral point, so $U(N)\ge r_3(N)$. $\square$
+
+**Theorem 5.13 (second-round SA is strictly below one half from 17 on).** $U(N)<N/2$ for every $N\ge17$, and $U(N)\ge N/2$ for every $N\le16$. Moreover
+$$\lim_{N\to\infty}\frac{U(N)}N=\inf_N\frac{U(N)}N\le\frac{U(26)}{26}\le\frac{123372457}{260000000}=0.47450945 .$$
+
+*Proof.* For $N\le16$, $r_3(N)\ge N/2$ (A003002), so $U(N)\ge N/2$ by Lemma 5.12. Rational dual certificates give $U(N)<N/2$ for $N=17,\dots,26$: $N=16$–$19$ by Neon (AX07), $N=20$ by Astra ($U(20)\le1198211/125000$) and the Grok seat ($\le95855759/10^7$), and $N=17,20$–$25$ by the Grok seat, each re-verified by Neon's reconstructing verifier and by an independent Eshkol verifier. The Grok values are $U(17)\le2071583/250000$, $U(21)\le100402677/10^7$, $U(22)\le13100797/1250000$, $U(23)\le109452849/10^7$, $U(24)\le57044927/(5\cdot10^6)$, $U(25)\le118697327/10^7$, $U(26)\le123372457/10^7$ (1023 dual terms, 223 600 constraint rows; verified on 1 Dec 2026 by the Eshkol verifier and by Neon's reconstructing verifier with `--require-below-half`). (Before the $N=26$ certificate, $U(26)\le U(23)+U(3)\le12.9452849<13$ already closed $N=26$.) For $N\ge27$, Astra's block cover (`lab/atlas_review_20261130/SA_BLOCKS.md`, checked by `verify_sa_blocks.py` in CI) writes $N$ as a sum of certified blocks with strict per-block slack. The limit statement is Fekete's lemma applied to Lemma 5.12. $\square$
+
+*Status:* C + P. *Source:* Neon (certificates 16–19, onset at 17), Astra (block subadditivity, $N\ge27$, $U(20)$), Grok seat (certificates 17, 20–26, closure of 22–26, limit bound). *Scope:* this is a statement about a relaxation. It says the relaxation's density bound falls below $1/2$; it says nothing new about $r_3$, whose density is far smaller. Edition 2.1 stated the limit bound from $N=25$ ($<0.47478931$); the direct $N=26$ certificate improves it (P-7). Astra's separate $N=26$ certificate (`lab/atlas_review_20261130/sa_N26.json`, $U(26)\le12.353687$) is consistent with it and weaker.
+
+**Proposition 5.14 (order-two Lasserre).** $L_2(17)\le40007124496144471/(5\cdot10^{15})\approx8.00142<17/2$, $L_2(19)\le41311698349313621/(5\cdot10^{15})$ and $L_2(23)\le46363623121702599/(5\cdot10^{15})$; restriction to blocks gives limiting density strictly below $1/2$. Numerically (interior point, Clarabel through cvxpy), $L_2(n)=r_3(n)$ to six decimals for $9\le n\le17$.
+
+*Status:* C for the three bounds (`lab/astra_lasserre2/check.py`, in CI), N for the equalities (`grok-dossier/lasserre2/run_n8_17.txt`). *Source:* Astra (certificates), Grok seat (numerical replay). *Open:* a rational certificate that $L_2(17)=8$; $L_2(n)$ for $n\ge18$ (11.4 GB at $n=18$ ran out of memory on the shared box).
+
+## Constructions
+
+**Proposition 5.15 (the integer-dimension "ripple" is not real).** Let $g(d)=d\ln2+2\ln N/d$, the leading log-loss of Behrend's construction as a function of the dimension, minimised at $d^*=\sqrt{2\ln N/\ln2}$ with $g(d^*)=2\sqrt{2\ln2\,\ln N}$. For every real $\delta$ with $d^*+\delta>0$,
+$$g(d^*+\delta)-g(d^*)=\frac{\ln2\,\delta^2}{d^*+\delta}.$$
+Hence rounding $d^*$ to the nearest integer ($|\delta|\le1/2$) costs at most $\ln2/(4(d^*-\tfrac12))=(1+o(1))\,0.10202/\sqrt{\ln N}\to0$ in the exponent, a multiplicative factor tending to 1.
+
+*Proof.* Using $2\ln N=d^{*2}\ln2$: $g(d^*+\delta)-g(d^*)=\delta\ln2-\frac{2\ln N\,\delta}{d^*(d^*+\delta)}=\delta\ln2\big(1-\frac{d^*}{d^*+\delta}\big)=\frac{\ln2\,\delta^2}{d^*+\delta}$. $\square$
+
+*Status:* P (exact identity), cross-checked numerically by the Grok seat (`seats/grok-google-ai-findings.tsv` GR97) and by Neon's Eshkol automatic differentiation ($0.1020148/\sqrt{\ln N}$, C35). *Source:* Grok seat. It refutes a lead carried from an AI-generated transcript into several atlas files (E07).
+
+**Proposition 5.16 (opposite regime, $N\le2k$).** For integers $k\ge3$ and $1\le N\le2k$: $r_k(N)=N$ if $N<k$; $r_k(N)=N-1$ if $k\le N\le2k-2$, or $N=2k-1$ with $k$ odd; $r_k(N)=N-2$ if $N=2k-1$ with $k$ even, or $N=2k$.
+
+*Proof.* If $N\le2k-2$, a $k$-AP with step $d\ge2$ needs $2(k-1)\le N-1$, impossible, so the $k$-APs are the runs $[s,s+k-1]$, $1\le s\le N-k+1$; all contain position $k$ (as $N-k+1\le k$), so deleting it suffices and one deletion is necessary. If $N=2k-1$ the $k$-APs are the $k$ runs, whose only common point is $k$, and the single step-2 progression $\{1,3,\dots,2k-1\}$, which contains $k$ iff $k$ is odd; for $k$ even, deleting $k$ and $1$ suffices. At $N=2k$ the two disjoint consecutive $k$-site blocks require at least two deletions. Removing $k,k+1$ hits every consecutive $k$-site interval and both step-two parity classes. A step of at least three requires a span of at least $3(k-1)>2k-1$. Thus two deletions suffice. $\square$
+
+*Status:* P (all stated lengths) + C (the independent `lab/astra_boundary/check.py` replay checks the optimum and multiplicity for $3\le k\le50$ and $1\le N\le2k$). *Source:* OpenCode/canonical lane, corrected by Astra (CHANGELOG 0.3.0). The earlier statement "$r_k(N)=N-1$ for all $k\ge\lceil(N+1)/2\rceil$" (Grok ledger row OP01) is false at $N=2k-1$, $k$ even (first case $r_4(7)=5$); see E19.
+
+## Saturation (the opposite problem)
+
+**Theorem 5.17.** (a) Every inclusion-maximal 3-AP-free $A\subseteq[0,N)$ satisfies $2N\le2|A|+3|A|(|A|-1)$, and for every $N\ge1$ there is a maximal one with $|A|^2\le4N$; hence $\sqrt{2N/3}\lesssim s_3(N)\le2\sqrt N$, and $s_3(4^t)\le2^t$. (b) Every maximal 4-AP-free $A\subseteq[0,5^t)$ has $5^t\le|A|^2$, and there is one of size $3^t$.
+
+*Status:* K (Neon, `Base4Saturation.opposite_erdos_142_theta_sqrt_all_N`, `opposite_erdos_142_pow4_exact`, `Base5Saturation4.opposite_erdos_142_k4_pow5_sandwich`; axioms within the standard three). *Source:* (a) is Csajbók–Nagy [@csajboknagy2025], Construction 4.12 and Theorem 4.13, here formalized from scratch by Neon; (b) is Neon's base-5 analogue; we found no source for it, but the search was short. Exact values: $s_3(n)$ for $n\le65$ and $s_4(n)$ for $n\le44$ (Neon, Rust); independently re-proved by MILP for $s_3$, $n\le49$, and $s_4$, $n\le39$, with all 109 witnesses re-checked in Eshkol (Grok, GR174).
+
+## Formal statements
+
+**Theorem 5.18 (library bridge).** The OpenAI `APFree` predicate and the Formal Conjectures [@firsching2026] `IsAPOfLengthFree` predicate agree for every $k\ge2$ and differ at $k=0$ and $k=1$. *Status:* K (Neon `FormalAudit.oai_eq_fc_of_ge_two`, zero axioms). *Source:* Neon. The mathematics is trivial; the formal cross-library check is, as far as we know, new.
+
+**Proposition 5.19 (tautology).** The unconstrained statement "there exists $f:\mathbb N\to\mathbb N$ with $r_k(N)\sim f(N)$" is provable by $f:=r_k$. *Status:* K (Neon `FormalAudit.tautology_exploit_unconstrained_asymptotic`). The loophole was also flagged publicly by T. Bloom (X post of 28 Nov 2026, verified by the Grok seat).
+
+**Proposition 5.20 (a false comment in the patched statement).** In `lean/Erdos142Patched.lean`, rounding $N$ down to a power of two ("`Nat.log2` truncation") is *not* harmless for the relation `RelOne`: $\neg\,\mathrm{PatchedRelOne}(N\mapsto N,\;N\mapsto2^{\lfloor\log_2N\rfloor})$. *Status:* K (Neon `PatchedGrammarRefutation`). The patched statement itself still depends on `sorryAx` through two `sorry`s, which is expected: they are the open problem.
+
+## Groups and games
+
+**Proposition 5.21 (Heisenberg versus abelian, order 64).** The maximum size of a subset of $H_4$ with no four distinct terms $a,ag,ag^2,ag^3$ is 32. For the same notion in abelian groups of order 64: $(\mathbb Z/4)^3$: 36; $(\mathbb Z/8)^2$: 28; $\mathbb Z_2^2\times\mathbb Z_{16}$: 32; $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$: 32; $\mathbb Z_{64}$: at least 24 (search hit its time limit). For odd moduli a change of coordinates maps right-power progressions in $H_m$ to affine progressions, so the hypergraph cannot distinguish the structures there; for $m=5$ the optimum lies in $[42,44]$.
+
+*Status:* C ($H_4$: MCode via Tsotchke's libirrep, Astra's exhaustive certificate, Grok's independent replay; abelian controls: Grok, HiGHS optimality, single implementation except $(\mathbb Z/8)^2$, which Astra re-proved by integer exhaustion); K for the odd-modulus straightening (Astra, seven Lean declarations); the affine interval $[42,44]$ follows from Edel–Landjev's projective cap theorem and plane spectra. Astra also gives a direct 42-point witness and an elementary upper bound of 49 (`lab/astra_heisenberg/five.md`). *Reading:* "nilpotent is harder than abelian" is control-dependent at order 64: one abelian group is harder than $H_4$ and one is easier (E22, GR178).
+
+**Proposition 5.22 (Maker–Breaker 3-AP game).** Maker, moving first, can force a 3-AP in $[N]$ iff $N\ge5$; moving second, iff $N\ge10$. For 4-APs with Breaker first, the threshold is 17. *Status:* C (Neon exact solver; Grok independent minimax for $N\le13$ and an independent negamax agreeing on 48 of 48 values, GR175). An online encyclopedia page claiming threshold 12 is contradicted. *Priority:* tiny exact game values of this kind are folklore-level; no source located.

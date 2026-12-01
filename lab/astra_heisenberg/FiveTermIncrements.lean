@@ -84,6 +84,19 @@ theorem mem_orderedParameters (a g : Site) :
 
 theorem ordered_count : orderedParameters.length = 1024 := by decide
 
+theorem orderedParameters_nodup : orderedParameters.Nodup := by
+  apply List.pairwise_flatMap.mpr
+  constructor
+  · intro a _
+    apply List.pairwise_map.mpr
+    have hn : increments.Nodup := by decide
+    exact hn.imp (fun hg he => hg (congrArg Prod.snd he))
+  · apply (List.nodup_finRange 64).imp
+    intro a b hab p hp q hq he
+    obtain ⟨g, _, rfl⟩ := List.mem_map.mp hp
+    obtain ⟨h, _, rfl⟩ := List.mem_map.mp hq
+    exact hab (congrArg Prod.fst he)
+
 /-- Extract the right increment from the initial two sites of a word. -/
 private theorem recover : ∀ a g : Site, mul 1 (inverse a) (mul 1 a g) = g := by decide
 
@@ -97,9 +110,85 @@ theorem word_injective (a g b h : Site) (eq : word 1 a g = word 1 b h) : a = b �
     simpa [word, iter] using this
   exact ⟨rfl, (recover a g).symm.trans ((congrArg (mul 1 (inverse a)) second).trans (recover a h))⟩
 
+def orderedWords : List (List Site) :=
+  orderedParameters.map (fun (a,g) => word 1 a g)
+
+theorem orderedWords_exact : orderedWords.Nodup ∧ orderedWords.length = 1024 := by
+  constructor
+  · apply List.pairwise_map.mpr
+    apply orderedParameters_nodup.imp
+    rintro ⟨a, g⟩ ⟨b, h⟩ hab he
+    obtain ⟨rfl, rfl⟩ := word_injective a g b h he
+    exact hab rfl
+  · simpa [orderedWords] using ordered_count
+
+/-- Bit i records membership of site i, independently of the ordering of the word. -/
+def supportMask (w : List Site) : Nat :=
+  w.foldr (fun p m => m ||| (1 <<< p.val)) 0
+
+theorem testBit_supportMask (w : List Site) (i : Nat) :
+    (supportMask w).testBit i = true ↔ ∃ p ∈ w, p.val = i := by
+  induction w with
+  | nil => simp [supportMask]
+  | cons p ps ih =>
+    change ((supportMask ps) ||| (1 <<< p.val)).testBit i = true ↔ _
+    rw [Nat.testBit_or, Nat.one_shiftLeft, Nat.testBit_two_pow, Bool.or_eq_true, ih,
+      decide_eq_true_eq]
+    constructor
+    · rintro (⟨q, hq, rfl⟩ | rfl)
+      · exact ⟨q, List.mem_cons_of_mem _ hq, rfl⟩
+      · exact ⟨p, List.mem_cons_self, rfl⟩
+    · rintro ⟨q, hq, he⟩
+      rcases List.mem_cons.mp hq with h | h
+      · exact Or.inr (h ▸ he)
+      · exact Or.inl ⟨q, h, he⟩
+
+theorem supportMask_eq_iff (u v : List Site) :
+    supportMask u = supportMask v ↔ ∀ p : Site, p ∈ u ↔ p ∈ v := by
+  constructor
+  · intro eq p
+    have h := congrArg (fun m : Nat => m.testBit p.val) eq
+    have hb := Bool.eq_iff_iff.mp h
+    simpa only [testBit_supportMask, Fin.val_inj, exists_eq_right] using hb
+  · intro h
+    apply Nat.eq_of_testBit_eq
+    intro i
+    rw [Bool.eq_iff_iff, testBit_supportMask, testBit_supportMask]
+    constructor
+    · rintro ⟨p, hp, hi⟩
+      exact ⟨p, (h p).mp hp, hi⟩
+    · rintro ⟨p, hp, hi⟩
+      exact ⟨p, (h p).mpr hp, hi⟩
+
+private def orderedMasks : List Nat :=
+  orderedParameters.map (fun (a,g) => supportMask (word 1 a g))
+
+def supports : List Nat := orderedMasks.eraseDups
+
+theorem mem_supports (m : Nat) : m ∈ supports ↔
+    ∃ a g : Site, (word 1 a g).Nodup ∧ supportMask (word 1 a g) = m := by
+  rw [supports, List.mem_eraseDups, orderedMasks, List.mem_map]
+  constructor
+  · rintro ⟨⟨a, g⟩, hg, hm⟩
+    exact ⟨a, g, (mem_orderedParameters a g).mp hg, hm⟩
+  · rintro ⟨a, g, hg, hm⟩
+    exact ⟨(a,g), (mem_orderedParameters a g).mpr hg, hm⟩
+
+theorem support_count : supports.length = 512 := by decide
+
+theorem supports_nodup : supports.Nodup := by decide
+
+#print axioms supportMask_eq_iff
+#print axioms testBit_supportMask
+#print axioms mem_supports
+#print axioms support_count
+#print axioms supports_nodup
 #print axioms fourth_power
+#print axioms eighth_power
 #print axioms order_eight_iff
+#print axioms mem_increments
 #print axioms increment_count
+#print axioms inverse_both_sides
 #print axioms commutator_formula
 #print axioms commutator_range
 #print axioms central_count
@@ -108,6 +197,8 @@ theorem word_injective (a g b h : Site) (eq : word 1 a g = word 1 b h) : a = b �
 #print axioms five_distinct_iff
 #print axioms mem_orderedParameters
 #print axioms ordered_count
+#print axioms orderedParameters_nodup
+#print axioms orderedWords_exact
 #print axioms word_injective
 
 end HeisenbergFive

@@ -139,6 +139,13 @@ BOUNDS.extend([
 ])
 
 
+BOUNDS.append((
+    "AS13F", "k=3, forbidden steps exactly 1 and 3 on an interval of n sites",
+    "The exact maximum is ceil(4n/7) for every n except 5, where it is 4.",
+    "Codex, 30 November 2026", "exact",
+    "The least uniform constant C in 7 f(n) <= 4n+C is 8. The limiting density is 4/7.",
+    "proof-checked", "lab/sparse_formal/OneThreeDensity.lean: SparseSteps.OneThree.maximum_formula"))
+
 # Grok seat correction/annotation rows (merge 2026-11-30). Originals are kept unchanged;
 # each row names the row it corrects. See seats/MERGE_LOG.md.
 BOUNDS.extend([
@@ -870,6 +877,19 @@ add("AH5T1", "error", "Strange",
     "lab/astra_heisenberg/five_term.py; FiveTerm.lean (HeisenbergFive.heisenberg_maximum) and five-term-axioms.txt in that directory; MC28 and MCB16",
     "Use the five-distinct-terms convention and distinguish the fourth power from the commutator subgroup.",
     "fixed", "computer-assisted")
+
+add("AS13EX", "gap", "D-flow",
+    "For triple steps 1 and 3 the maximum on [0,n) is ceil(4n/7), with the sole exception f(5)=4. The sharp constant 8 and exact all-length formula are proved in Lean.",
+    "lab/sparse_formal/OneThreeDensity.lean; lab/sparse_formal/one_three_density.md; bound AS13F",
+    "Determine which other prescribed pairs admit comparable finite formulas.", "fixed", "proof-checked")
+add("AQWLC", "issue", "Strange",
+    "For the specified walk, agreement of defect maps on [-r,r] implies equal return numerators at step 2r. At t=4 a defect at site 2 changes the numerator from 4 to 20.",
+    "lab/comb042_replay/ReturnCone.lean: Comb042.return_locality and boundary_defect_at_four",
+    "The finite-support rankings are independently enumerated in AWALK1.", "fixed", "proof-checked")
+add("ACDENS", "gap", "D-flow",
+    "The cutoff-density specification rejects zero denominators. Uniform upper and lower additive errors imply the density, and any two accepted rational answers agree by cross multiplication.",
+    "lab/atlas_review_20261130/CutoffDensity.lean: of_finite_bounds and density_unique",
+    "Supply explicit fractions meeting the specifications at (3,52), (4,22) and (5,25).", "accepted", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

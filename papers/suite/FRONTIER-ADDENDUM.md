@@ -71,12 +71,16 @@ The word “commutator” in MC28 needs a distinction. Every commutator has the 
 ## Which statements Lean proves
 
 **Two prescribed steps.** Let $f(n)$ be the maximum size of a subset of $[0,n)$
-that contains no arithmetic triple of step 1 or 3. Lean proves, for every $n$,
-that $4n\le 7f(n)\le 4n+8$ and that $f(7q)=4q$ for every $q$. The upper
-constant 8 is the least one that works at all lengths. A five-site example
-attains it. These finite bounds prove convergence to $4/7$ for the actual
-maximum. The general classification for arbitrary pairs of steps remains a
-written proof. [Lean declarations](../../lab/sparse_formal/OneThreeDensity.lean) · [General pair theorem](../../seats/astra-pair-formulas.md)
+that contains no arithmetic triple of step 1 or 3. Lean proves the exact value
+at every length. It gives $f(n)=\lceil4n/7\rceil$ for $n\ne5$, and $f(5)=4$.
+Consequently $4n\le7f(n)\le4n+8$, with equality on the right at five sites,
+and the limiting density is $4/7$. The decisive obstruction occurs at twelve
+sites. Eight occupied sites would force the first and last five-site windows
+both to read `11011`, since each complementary seven-site window holds at most
+four. The resulting occupied sites 1, 4 and 7 form a forbidden triple. The
+upper bound at twelve extends by seven-site blocks. The classification for
+all pairs and the prime-length minimizer retain their paper proofs. Historical
+priority for the finite formula remains unverified. [Lean proof](../../lab/sparse_formal/OneThreeDensity.lean) · [Proof and replay](../../lab/sparse_formal/one_three_density.md) · [General pair theorem](../../seats/astra-pair-formulas.md)
 
 **Return probability.** For the integer amplitudes of the specified quantum
 walk, Lean proves that two defect maps agreeing on $[-r,r]$ have identical

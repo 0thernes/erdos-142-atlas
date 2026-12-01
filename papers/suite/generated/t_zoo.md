@@ -9,7 +9,7 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | derived | · | 1 | · | · | · | · | · | 1 |
 | empirical | 1 | · | · | · | · | · | · | 1 |
 | entropy | 1 | · | · | · | · | · | · | 1 |
-| exact | 19 | 5 | 1 | 3 | 1 | · | 5 | 34 |
+| exact | 19 | 5 | 1 | 4 | 1 | · | 5 | 35 |
 | exact and two-sided | 1 | · | · | · | · | · | · | 1 |
 | exact asymptotic | · | · | · | · | · | · | 2 | 2 |
 | exact relaxation | 1 | · | · | · | · | · | · | 1 |

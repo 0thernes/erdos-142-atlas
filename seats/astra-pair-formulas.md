@@ -22,6 +22,8 @@ The least density is $4/7$, attained exactly by dilations of $\{1,3\}$. In the s
 
 For a direct check of the minimizer, an occupied set of five in $[7]$ needs two vacancies to hit all consecutive triples. The only possible pairs of vacancies are $\{2,5\}$, $\{3,5\}$ and $\{3,6\}$. Each leaves the triple $\{1,4,7\}$ occupied. Tiling by intervals of length seven proves the upper bound. Residues $\{0,2,3,5\}\pmod7$ give the matching lower bound. Their complements hit all cyclic triples of steps one and three. An earlier suggested residue set $\{0,1,4,5\}$ fails because the step-three triple $1,4,0$ is occupied.
 
+**Exact finite extremum for the minimizing pair.** Write $f(n)=f_{3,\{1,3\}}(n)$. For every $n\ge0$ other than five, $f(n)=\lceil 4n/7\rceil$, and $f(5)=4$. Thus the sharp uniform surplus bound is $7f(n)\le4n+8$. To see why the exceptional five-site surplus cannot persist, index the twelve sites from zero. Eight occupied sites would force four points in each end five-site window because each complementary seven-site window has at most four. Avoiding three consecutive occupied sites forces both end windows to be `11011`, which occupies the forbidden triple $1,4,7$. The bound $f(12)\le7$ propagates by adding seven-site blocks. The full Lean proof includes the periodically shifted lower construction and every remainder class. Priority for this exact finite formula remains unverified. [Proof and replay](../lab/sparse_formal/one_three_density.md) · [Lean theorem](../lab/sparse_formal/OneThreeDensity.lean)
+
 ## Equality at the single-difference upper bound
 
 For every finite nonempty $S$, put $g=\gcd(S)$. Then

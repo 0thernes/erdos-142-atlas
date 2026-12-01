@@ -1,5 +1,5 @@
 digraph X { graph [layout=circo, fontsize=9, fontname="DejaVu Serif"]; node [fontsize=8, fontname="DejaVu Serif", shape=ellipse]; edge [fontsize=6.5, arrowsize=0.5];
-"Astra lane" [label="Astra lane\n(52 rows)"];
+"Astra lane" [label="Astra lane\n(53 rows)"];
 "Atlas owners (original register)" [label="Atlas owners (original register)\n(164 rows)"];
 "Conflicts";
 "Errata";
@@ -8,7 +8,7 @@ digraph X { graph [layout=circo, fontsize=9, fontname="DejaVu Serif"]; node [fon
 "Neon lane" [label="Neon lane\n(19 rows)"];
 "Shared (novelty gate)" [label="Shared (novelty gate)\n(1 rows)"];
 "Sweep";
-"Unattributed (shared scripts/gen_tables.py)" [label="Unattributed (shared scripts/gen_tables.py)\n(43 rows)"];
+"Unattributed (shared scripts/gen_tables.py)" [label="Unattributed (shared scripts/gen_tables.py)\n(45 rows)"];
 "Unattributed (shared scripts/gen_tables.py)" -> "Grok" [label="3", penwidth=0.70];
 "Unattributed (shared scripts/gen_tables.py)" -> "MCode lane" [label="3", penwidth=0.70];
 "Unattributed (shared scripts/gen_tables.py)" -> "Atlas owners (original register)" [label="2", penwidth=0.63];

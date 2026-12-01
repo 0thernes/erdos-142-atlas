@@ -14,7 +14,7 @@ The Cantor pattern has raw spatial second moment $1639363841935/17179869184$, ra
 
 ## Reproduction
 
-Lean proves the return-radius statement for every even observation time: at step
+Lean proves the return-radius statement for every even observation time. At step
 $2r$, changing the defect map anywhere outside $[-r,r]$ preserves both returning
 amplitudes. At step four, a defect exactly two sites away changes the return
 probability from $1/8$ to $5/8$. The formal recurrence uses the same initial
