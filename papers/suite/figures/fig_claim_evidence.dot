@@ -33,21 +33,16 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.10" [fillcolor="#fdb863", label="T5.10 (partial)"];
 "T5.10" -> "neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean";
 "T5.10" -> "exact-rational Python verifiers" [style=dashed];
-"T5.11" [fillcolor="#d9d9d9", label="T5.11 (not formalizable now)"];
-"T5.11" -> "floating-point solver output
-(no certificate)" [style=dashed];
+"T5.11" [fillcolor="#e66101", label="T5.11 (open)"];
 "L5.12" [fillcolor="#fdb863", label="L5.12 (partial)"];
 "C5.4S" [fillcolor="#fdb863", label="C5.4S (partial)"];
 "C5.4S" -> "grok-dossier/lean-ci/proofs/GrokCor54.lean";
 "T5.13" [fillcolor="#fdb863", label="T5.13 (partial)"];
 "T5.13" -> "grok-dossier/lean-core/GrokFinite.lean";
-"T5.13" -> "exact-rational Python verifiers" [style=dashed];
 "P5.14" [fillcolor="#d9d9d9", label="P5.14 (not formalizable now)"];
 "P5.14" -> "floating-point solver output
 (no certificate)" [style=dashed];
-"P5.15" [fillcolor="#d9d9d9", label="P5.15 (not formalizable now)"];
-"P5.15" -> "floating-point solver output
-(no certificate)" [style=dashed];
+"P5.15" [fillcolor="#fdb863", label="P5.15 (partial)"];
 "P5.16" [fillcolor="#fdb863", label="P5.16 (partial)"];
 "P5.16" -> "grok-dossier/lean-core/GrokFinite.lean";
 "P5.16" -> "lean/FiniteFrontier.lean";
@@ -74,7 +69,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "E29" -> "grok-dossier/lean-core/GrokFinite.lean";
 "E13" [fillcolor="#d9d9d9", label="E13 (not formalizable now)"];
 "E21" [fillcolor="#fdb863", label="E21 (partial)"];
-"E07" [fillcolor="#d9d9d9", label="E07 (not formalizable now)"];
+"E07" [fillcolor="#1b9e77", label="E07 (proved)"];
 "E10" [fillcolor="#d9d9d9", label="E10 (not formalizable now)"];
 "P-2" [fillcolor="#66c2a5", label="P-2 (decide)"];
 "P-2" -> "grok-dossier/lean-core/GrokFinite.lean";

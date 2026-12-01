@@ -1,8 +1,8 @@
 # Repository source audit
 
-Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
+Source: 189dc66846b0a34e721f52508f32bb77bee2ed6f.
 
-**1,642 paths**, 59,377,233 bytes, 394,514 decoded text lines, 495,293 Python tokens. 4 file diagnostics. The registers contain 552 findings and 126 bounds.
+**1,706 paths**, 61,193,089 bytes, 407,183 decoded text lines, 529,555 Python tokens. 4 file diagnostics. The registers contain 563 findings and 126 bounds.
 
 Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records the original SHA-256. Text-only entries received an encoding and line scan. Python was compiled and tokenized without executing it. CSV and TSV checks establish quoting syntax. The document pass parses YAML streams and walks the PDF page trees. Image assets receive byte hashes here. The [publication checks](docs/research/EDITION_CHECKS.md) and [Lean builds](FORMALIZATION.md) exercise those artifacts separately. A file passing these checks still needs mathematical review of its claims.
 
@@ -10,51 +10,51 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 
 | Folder | Paths | Bytes | Text lines |
 |---|---:|---:|---:|
-| (root) | 74 | 3,073,921 | 19,719 |
+| (root) | 75 | 3,357,031 | 21,264 |
 | .cursor | 1 | 754 | 18 |
-| .github | 11 | 25,105 | 617 |
+| .github | 12 | 26,920 | 668 |
 | LICENSES | 1 | 149 | 1 |
 | data | 1 | 2,800 | 29 |
-| docs | 38 | 276,727 | 2,633 |
+| docs | 39 | 278,860 | 2,656 |
 | erdos142-codex-computation | 6 | 42,953 | 1,370 |
-| erdos142-opus-computation | 263 | 5,420,278 | 84,430 |
+| erdos142-opus-computation | 278 | 5,525,702 | 87,271 |
 | evals | 1 | 2,578 | 75 |
 | examples | 1 | 1,142 | 16 |
 | google-ai-search | 9 | 219,010 | 1,029 |
-| grok-dossier | 227 | 2,413,988 | 17,366 |
-| lab | 298 | 7,260,196 | 60,745 |
-| lean | 17 | 78,734 | 1,800 |
+| grok-dossier | 248 | 2,596,203 | 20,492 |
+| lab | 305 | 7,310,764 | 61,782 |
+| lean | 21 | 94,074 | 2,156 |
 | mcode-lab | 47 | 571,043 | 10,871 |
 | neon4-dossier | 109 | 7,032,313 | 30,894 |
 | opus-dossier | 35 | 273,300 | 8,046 |
-| papers | 158 | 4,304,358 | 20,104 |
-| repo-checklist | 8 | 183,222 | 3,751 |
-| reports | 1 | 282,105 | 1,246 |
+| papers | 158 | 5,169,688 | 20,026 |
+| repo-checklist | 8 | 183,253 | 3,751 |
+| reports | 1 | 283,878 | 1,252 |
 | research_notes | 186 | 13,803,145 | 67,719 |
-| scripts | 49 | 552,174 | 6,803 |
-| seats | 46 | 1,016,416 | 4,201 |
-| site | 4 | 443,764 | 5,319 |
+| scripts | 51 | 594,404 | 7,601 |
+| seats | 46 | 1,020,123 | 4,217 |
+| site | 16 | 646,352 | 8,045 |
 | tsotchke | 32 | 534,654 | 9,552 |
-| white-paper | 19 | 11,562,404 | 36,160 |
+| white-paper | 19 | 11,621,996 | 36,382 |
 
 ## Coverage by check
 
 | Check | Paths |
 |---|---:|
 | CSV | 143 |
-| JSON | 224 |
-| JSON lines | 20 |
+| JSON | 227 |
+| JSON lines | 21 |
 | PDF page tree | 25 |
-| Python compile+tokenize | 322 |
+| Python compile+tokenize | 342 |
 | TOML | 5 |
-| TSV | 42 |
+| TSV | 44 |
 | XML | 4 |
 | XZ stream integrity | 5 |
-| YAML | 15 |
+| YAML | 16 |
 | ZIP CRC | 5 |
 | binary | 22 |
 | gzip CRC | 6 |
-| text | 804 |
+| text | 841 |
 
 ## Diagnostics
 

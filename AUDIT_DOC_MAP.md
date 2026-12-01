@@ -1,6 +1,6 @@
 # Document map
 
-Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
+Source: 189dc66846b0a34e721f52508f32bb77bee2ed6f.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -22,6 +22,7 @@ Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
 - `HARDENING_LOG.md` — Hardening log — Erdős #142
 - `HYPOTHESES.md` — Hypotheses — Erdős #142
 - `INDEX.md` — Index — Erdős #142 Atlas
+- `LEAN_WILLS.md` — LEAN WILLS
 - `LICENSES/LicenseRef-Third-Party.txt` — Third-party material kept under its own terms. See NOTICE (section "Third-party material") and THIRD_PARTY_NOTICES.md for each path and its licence.
 - `LIMITATIONS.md` — Mathematical and computational limits
 - `MEGA_REPORT.md` — ERDŐS #142 — THE MEGA REPORT
@@ -63,6 +64,7 @@ Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
 - `docs/research/EDITION_CHECKS.md` — Verifying the academic edition
 - `docs/research/FIELD_AUDIT.md` — Five field-level diagnostics in the source audit
 - `docs/research/HISTORICAL_REPLAY.md` — Later dispositions for historical findings
+- `docs/research/INVENTORY_REPLAY.md` — Replaying the source inventory
 - `docs/research/LANGUAGE_CHECKS.md` — Compiler, reader and typesetting checks
 - `docs/research/RESEARCH_PROVENANCE.md` — Research provenance and evidence for Erdős #142
 - `docs/research/SCIENTIFIC_REVIEW.md` — Certified cutoff densities, size-refined counts and outstanding questions
@@ -95,8 +97,15 @@ Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
 - `erdos142-opus-computation/data/oeis/b003004.txt` — 1 1
 - `erdos142-opus-computation/data/oeis/b003005.txt` — 1 1
 - `erdos142-opus-computation/data/oeis/b262347.txt` — 0 1
+- `erdos142-opus-computation/delta_d2lo/oeis/README.txt` — AI-assisted working data, not peer-reviewed.
+- `erdos142-opus-computation/delta_d2lo/oeis/b003003.txt` — 1 1
+- `erdos142-opus-computation/delta_d2lo/oeis/b003004.txt` — 1 1
+- `erdos142-opus-computation/delta_d2lo/oeis/b051013.txt` — 0 1
+- `erdos142-opus-computation/delta_d2lo/oeis/b262347.txt` — 0 1
 - `erdos142-opus-computation/delta_d2rb/oeis/b304884.txt` — A304884 (b-file synthesized from sequence entry)
 - `erdos142-opus-computation/delta_d2rb/oeis/b334187.txt` — 0 1
+- `erdos142-opus-computation/lean_ci_windows/README.md` — Windows replay of the Mathlib Lean CI
+- `erdos142-opus-computation/lean_ci_windows/receipts_2026-12-01.txt` — Lean CI replay on Windows (lean_ci_replay.ps1), first complete run
 - `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt` — AI-assisted working document, not peer-reviewed.
 - `erdos142-opus-computation/plateau_d19/README.md` — plateau_d19: upper-bound certificate for β₃(19) ≤ 8/27
 - `erdos142-opus-computation/plateau_d19/out/run1/cycle_D18_p8_q27_cap1000.txt` — 0110001101000000001
@@ -124,7 +133,9 @@ Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
 - `grok-dossier/README.md` — grok-dossier: the Grok seat for Erdős #142
 - `grok-dossier/ROUND4_PROGRESS.md` — Round 4 progress (Grok seat)
 - `grok-dossier/ROUND5_PROGRESS.md` — Round 5 progress (Grok seat)
+- `grok-dossier/ROUND6_AUDIT.md` — Round 6 audit notes (Grok seat)
 - `grok-dossier/ROUND6_PROGRESS.md` — Round 6 progress (Grok seat)
+- `grok-dossier/ROUND7_PROGRESS.md` — Round 7 progress (Grok seat)
 - `grok-dossier/SEATS_TODAY.md` — Today across seats (2026-11-30 PT)
 - `grok-dossier/SOURCES.md` — Grok seat — sources (live sweep)
 - `grok-dossier/TSOTCHKE_MAP.md` — Tsotchke repositories against Erdős #142: map, experiments, results
@@ -134,6 +145,7 @@ Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
 - `grok-dossier/WHITE_PAPER_edition2.1.md` — Erdős Problem #142 at the Finite Frontier: Certified Bounded-Difference Densities, Relaxation Thresholds, a Ratio Remark, and a Complete Error Register
 - `grok-dossier/beta_ladder/K_LADDER.md` — β_k([D]) for k = 4, 5, 6: Grok independent replay (round 7, item 1)
 - `grok-dossier/beta_ladder/README.md` — Grok: an independent replay of the exact β₃([D]) ladder to D = 38, from strict-prefix certificates
+- `grok-dossier/certs/cyclic_k4_d22/README.md` — Cyclic words at cutoff 22 versus 11/27, periods 23–48
 - `grok-dossier/google-ai-verify/README.md` — Grok verification scripts (rounds 5–6)
 - `grok-dossier/google-ai-verify/v4_more.txt` — 59 (12.000000000000083, 0, 'Optimization terminated successfully. (HiGHS Status 7: Optimal)') 39.6
 - `grok-dossier/lab/README.md` — Grok seat lab
@@ -154,6 +166,7 @@ Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
 - `grok-dossier/lean-ci/results_box_2026-11-30_r4.txt` — RESULT opus-dossier/lean/Opus142Vacuity.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
 - `grok-dossier/lean-coverage/COVERAGE.md` — Lean coverage of P1 statements and errata
 - `grok-dossier/novelty_gate_baseline.txt` — Grok novelty gate baseline: rows grandfathered on creation of the gate (fix them, then delete the line).
+- `grok-dossier/pages/README.md` — Current-status site generator (Grok seat)
 - `grok-dossier/tools/report_table.md` — | id | class | finding | evidence | next | label |
 - `grok-dossier/tsotchke-lab/README.md` — tsotchke-lab (Grok seat, 2026-11-30)
 - `grok-dossier/tsotchke-lab/c/r3_table.txt` — r3: 1 2 2 3 4 4 4 4 5 5 6 6 7 8 8 8 8 8 8 9 9 9 9 10 10 11 11 11 11 12 12 13 13 13 13 14 14 14 14 15 16 16 16 16 16 16 16 16 16 16 17 17 17 18 18 18 18 19 19 19 19 19 20 20 20 20 2
@@ -231,6 +244,7 @@ Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
 - `lab/cutoff22-future/README.md` — Exact four-term interval density at cutoff 22
 - `lab/cutoff22-lower/README.md` — A period-78 extremizer at four-term cutoff 22
 - `lab/cutoff23-26/README.md` — Four-term plateau from cutoff 23 through 26
+- `lab/entropy_benchmark.md` — Exact 3-AP-free subset enumeration: regression and benchmark
 - `lab/fixed_index_density/README.md` — A fixed adjacent ratio on a positive upper-density set of lengths
 - `lab/mcode_graph_replay.md` — Replay of the MCode bounded-difference graph
 - `lab/neon_plateau_replay/README.md` — Independent replay of the cutoff-19 to cutoff-26 plateau
@@ -303,7 +317,7 @@ Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
 - `papers/suite/FRONTIER-ADDENDUM.md` — Frontier addendum to the Erdős #142 paper series
 - `papers/suite/README.md` — Erdős #142 Atlas paper series
 - `papers/suite/common/notation.md` — Table: Notation for the whole series. This table is the canonical symbol list of the atlas; the prose and glyph conventions (when to write ≤ or `\le`, claim wording, rounding, regi
-- `papers/suite/generated/lean_coverage.md` — Rows: 40 (one row groups the 29 non-mathematical errata). Before v0.5.0: proved 3, partial 6, statement 1, open 18, not formalizable now 8, not formalizable 2. Now (after v0.5.0 an
+- `papers/suite/generated/lean_coverage.md` — Rows: 41 (one row groups the 29 non-mathematical errata). Before v0.5.0: proved 3, partial 7, statement 1, open 18, not formalizable now 8, not formalizable 2. Current: proved 9, d
 - `papers/suite/generated/t_alex.md` — Table: Actions only the owner can take. Source: `grok-dossier/alex_only.tsv`.
 - `papers/suite/generated/t_class_label.md` — Table: Findings register rows by class (rows) and label (columns). Source: `FINDINGS.tsv` at the build commit; generated by `papers/suite/tools/suite_data.py`.
 - `papers/suite/generated/t_conflict_types.md` — Table: Conflict rows (unique ids) by type and register status at this build. Sources: `seats/CONFLICTS.tsv`, `seats/grok-google-ai-conflicts.tsv`, `grok-dossier/resolutions.tsv`.
@@ -521,6 +535,6 @@ Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
 - `white-paper/CHANGELOG.md` — Changelog
 - `white-paper/ERDOS_142_ATLAS.md` — Erdős #142 — The Joint Fixed Point
 - `white-paper/ERDOS_142_ATLAS.txt` — Erdős #142 — The Joint Fixed Point
-- `white-paper/HARDENING_LOG.md` — Hardening log - Erdos #142 atlas white paper 0.5.0
+- `white-paper/HARDENING_LOG.md` — Hardening log - Erdos #142 atlas white paper 0.6.0
 - `white-paper/INDEX.md` — Erdős #142 white-paper pack
 - `white-paper/README.md` — White paper pack — canonical location (Z: drive)

@@ -1,4 +1,4 @@
-# Hardening log - Erdos #142 atlas white paper 0.6.0
+# Hardening log — Erdős #142 atlas white paper 0.6.0
 
 **Edition date:** 2026-12-01, from the release citation. The paper uses the canonical atlas, appendices, findings register and bounds register.
 
@@ -18,8 +18,8 @@
   limit is proved.
 - The three-term cutoff density is known exactly through 51. At cutoff 52 the certified interval [14/65, 11/48] leaves its exact value open.
 - The r_3/r_65 density form depends on Raghavan's unrefereed 1/6 preprint.
-- The Lee-Yang fit is a finite power law over N<=24, not a phase-transition proof.
+- The Lee–Yang fit describes a finite power law for N ≤ 24. A phase-transition interpretation remains unproved.
 - The annealer baseline is a heuristic and misses N=36,37.
 
-**AI disclosure:** OpenCode Go - GLM 5.3 Abliterated Max drafted the text, tables
-and computations under the owner's direction; the cited seats contributed reports.
+**AI disclosure:** Alexander S. Donahue directed the collaboration. The cited contributions include
+exposition, formal proofs, computations, certificates and independent reviews.
