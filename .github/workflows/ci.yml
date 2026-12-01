@@ -42,7 +42,9 @@ jobs:
       - name: Compare committed publication files to the checkout
         run: python -B scripts/verify_academic_pack.py . --require-zip
       - name: Verify all five papers against their recorded build revision
-        run: python -B papers/suite/tools/verify_appendices.py --pdf
+        run: |
+          python -B papers/suite/tools/verify_appendices.py --pdf
+          python -B papers/suite/tools/verify_glyphs.py
       - name: Verify the specialist local-density edition
         run: python -B papers/local-density/_source/validate_erdos142.py
 
@@ -64,6 +66,7 @@ jobs:
       - name: Reproduce the cutoff doubling table and maximal-set spectra
         run: |
           python -B lab/beta_decay.py
+          python -B lab/saturation_endpoints/verify.py
           git diff --exit-code -- lab/BETA_DECAY.md lab/out/beta_decay.json
           for source in maximal_spectrum verify_maximal_spectrum; do
             g++ -O3 -std=c++20 "lab/tsotchke_fit/$source.cpp" -o "$RUNNER_TEMP/$source"
@@ -157,6 +160,7 @@ jobs:
       - name: Independent cross-check (MCode seat)
         run: |
           python -m pip install -r mcode-lab/probe/requirements.txt
+          python -B -m unittest discover -s mcode-lab/probe -p test_mcode_alpha.py
           python -B mcode-lab/probe/mcode_verify.py --all
       - name: Citation-integrity eval
         run: python evals/citation_integrity.py
@@ -205,6 +209,8 @@ jobs:
           lake build
           lake env leanchecker IntervalMaximum
           lake env leanchecker CutoffWindow
+          lake env leanchecker SaturationEndpoints
+          lake env leanchecker CertificateGap
           lake env lean -DwarningAsError=true VerifyAxioms.lean > "$RUNNER_TEMP/formula-axioms.txt"
           diff -u ../lab/out/lean_axioms.log "$RUNNER_TEMP/formula-axioms.txt"
       - name: Check frontier theorems, axiom reports and a false walk claim

@@ -53,6 +53,8 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 
 ## P6 — The saturation dual (VOI M, cost L)
 
+**Proof-checked for every interval length.** Let an inclusion-maximal set avoiding progressions of length $k\ge4$ have $s$ sites in an interval of length $N$. Then $N\le s^2$, and odd $s$ satisfies $N\le s(s-1)+1$. In particular, for $N\ge22$ the set has at least six sites. The order of growth of the minimum four-term size remains open here. [Proof, parity argument and independent enumeration](lab/saturation_endpoints/README.md)
+
 **Exact sizes for triples.** Two exhaustive programs agree on every size and multiplicity of an inclusion-maximal set for each interval of length 1 through 40. Within this range, every size between the minimum and the maximum occurs. [Full table and reproduction](lab/tsotchke_fit/saturation.md)
 
 **Question.** What is the smallest saturated `k`-AP-free subset of `[N]`?

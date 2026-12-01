@@ -3,12 +3,13 @@
 """Independent machinery for the bounded-difference density function.
 
 DEFINITION
-    alpha_{k,D} := max{ |A| / N : A subset of [N], A contains no non-trivial
-                    k-term arithmetic progression with common difference in {1..D} }.
+    alpha_{k,D} := lim_{N -> infinity} f_{k,D}(N)/N, where f_{k,D}(N)
+    is the greatest cardinality of a subset of [N] avoiding k-term
+    arithmetic progressions with common difference in {1,...,D}.
 
-The supremum over all subsets of Z equals the maximum density over *periodic* sets,
-because the admissible sets form a shift of finite type and the maximal symbol
-frequency of an SFT is attained at a periodic orbit (Raff--Zeilberger, arXiv:0907.2831).
+This limiting interval density equals the maximum density over periodic
+admissible sets. They attain the maximal symbol frequency of the corresponding
+shift of finite type (Raff--Zeilberger, arXiv:0907.2831).
 
 CYCLIC REFORMULATION (proved here, used as an independent computation route)
     alpha_{k,D} = max_{p >= 1} cap_{k,D}(Z_p) / p,
@@ -21,8 +22,9 @@ THREE MUTUALLY INDEPENDENT COMPUTATION ROUTES
     M1  max-plus (tropical) cycle mean on the (k-1)*D constraint graph, numpy.
     M2  integer program over Z_p solved by HiGHS MILP (scipy.optimize.milp).
     M3  linear-programming relaxation over Z_p solved by HiGHS (scipy.optimize.linprog).
-M3 upper-bounds M2, which lower-bounds alpha_{k,D}; M1 claims equality and ships a
-machine-checkable potential certificate.
+At a fixed period p, the LP bounds the integer optimum from above. Dividing
+the integer optimum by p gives a lower bound for alpha_{k,D}. A periodic
+witness and matching graph potential establish equality in M1.
 
 CERTIFICATE FORMAT (independently checkable)
     upper bound: potential h on states with h[v] >= h[u] + q*w(u,v) - p for every edge
@@ -35,6 +37,7 @@ CERTIFICATE FORMAT (independently checkable)
 from __future__ import annotations
 
 import hashlib
+from array import array
 from fractions import Fraction
 
 import numpy as np
@@ -59,58 +62,63 @@ def build_graph(k: int, steps: tuple[int, ...]):
     forbidden = [sum(1 << (j * d - 1) for j in range(1, k)) for d in steps]
     states = [0]
     index = {0: 0}
-    preds: list[list[int]] = [[]]
+    # Each binary window has at most two predecessors. Flat signed arrays
+    # avoid allocating a separate list and Python integers for every row.
+    first = array("q", [-1])
+    second = array("q", [-1])
     for source, state in enumerate(states):
         for bit in (0, 1):
             if bit and any(state & f == f for f in forbidden):
                 continue
             nxt = ((state << 1) | bit) & mask
-            if nxt not in index:
-                index[nxt] = len(states)
+            target = index.get(nxt)
+            if target is None:
+                target = index[nxt] = len(states)
                 states.append(nxt)
-                preds.append([])
-            preds[index[nxt]].append(source)
-    n = len(states)
-    p1 = np.full(n, -1, dtype=np.int64)
-    p2 = np.full(n, -1, dtype=np.int64)
-    for v, ps in enumerate(preds):
-        if len(ps) == 1:
-            p1[v] = ps[0]
-        elif len(ps) == 2:
-            p1[v], p2[v] = ps
-        else:
-            raise AssertionError("state " + str(v) + " has " + str(len(ps)) + " predecessors")
-    bits = np.fromiter((s & 1 for s in states), dtype=np.int64, count=n)
+                first.append(-1)
+                second.append(-1)
+            if first[target] < 0:
+                first[target] = source
+            else:
+                second[target] = source
+    p1 = np.frombuffer(first, dtype=np.int64)
+    p2 = np.frombuffer(second, dtype=np.int64)
+    bits = np.fromiter((s & 1 for s in states), dtype=np.int64, count=len(states))
     return states, p1, p2, bits
 
 
-def _step(scores, p1, p2, bits, scale: int = 1):
-    cand = np.full(scores.shape, -BIG, dtype=np.int64)
-    m1 = p1 >= 0
-    cand[m1] = scores[p1[m1]]
-    m2 = p2 >= 0
-    # cand[m2] is a COPY under boolean indexing: assign back, do not write via an out= view.
-    cand[m2] = np.maximum(cand[m2], scores[p2[m2]])
-    return cand + scale * bits
+def _step(scores, following, p1, p2, weights):
+    # The final slot in both buffers holds -BIG. A missing predecessor (-1)
+    # consequently contributes exactly the sentinel without boolean gathers.
+    target = following[:-1]
+    np.maximum(scores[p1], scores[p2], out=target)
+    target += weights
 
 
 def max_cycle_mean(states, p1, p2, bits, max_iter: int = 400000):
     """Exact maximum cycle mean of the 1-weight graph, via tropical power iteration.
 
     The normalised score vector is eventually periodic; the mean of one period is the
-    maximum cycle mean.  Signatures are hashed so memory stays O(1) in the state count.
+    maximum cycle mean. Only a fixed-size digest of each past vector is retained.
     """
-    scores = np.zeros(len(states), dtype=np.int64)
+    scores = np.zeros(len(states) + 1, dtype=np.int64)
+    scores[-1] = -BIG
+    following = scores.copy()
     seen: dict[bytes, tuple[int, int]] = {}
     step = 0
     while step < max_iter:
-        base = int(scores.min())
-        sig = hashlib.blake2b((scores - base).tobytes(), digest_size=32).digest()
+        values = scores[:-1]
+        base = int(values.min())
+        normalized = values - base
+        # Lossless narrowing shortens the hash input on small-spread graphs.
+        dtype = np.min_scalar_type(int(normalized.max()))
+        sig = hashlib.blake2b(normalized.astype(dtype, copy=False), digest_size=32).digest()
         if sig in seen:
             last_step, last_base = seen[sig]
             return Fraction(base - last_base, step - last_step)
         seen[sig] = (step, base)
-        scores = _step(scores, p1, p2, bits)
+        _step(scores, following, p1, p2, bits)
+        scores, following = following, scores
         step += 1
     raise RuntimeError("tropical power iteration did not cycle")
 
@@ -123,14 +131,17 @@ def potential(states, p1, p2, bits, ratio: Fraction, limit: int | None = None):
     """
     p, q = ratio.numerator, ratio.denominator
     n = len(states)
-    h = np.zeros(n, dtype=np.int64)
+    h = np.zeros(n + 1, dtype=np.int64)
+    h[-1] = -BIG
+    following = h.copy()
+    weights = q * bits - p
     limit = limit or min(n + 1, 50000)
     for _ in range(limit):
-        new = _step(h, p1, p2, bits, scale=q) - p
-        np.maximum(new, 0, out=new)
-        if np.array_equal(new, h):
-            return h
-        h = new
+        _step(h, following, p1, p2, weights)
+        np.maximum(following[:-1], 0, out=following[:-1])
+        if np.array_equal(following, h):
+            return h[:-1]
+        h, following = following, h
     raise RuntimeError("potential did not stabilise")
 
 
@@ -138,50 +149,67 @@ def tight_cycle_word(states, p1, p2, bits, h, ratio: Fraction):
     """Extract an explicit periodic witness from the tight subgraph of the certificate."""
     p, q = ratio.numerator, ratio.denominator
     n = len(states)
-    succ: list[list[int]] = [[] for _ in range(n)]
-    rev: list[list[int]] = [[] for _ in range(n)]
-    for v in range(n):
-        for u in (p1[v], p2[v]):
-            if u < 0:
-                continue
-            if h[u] + q * int(bits[v]) - p == h[v]:
-                succ[u].append(v)
-                rev[v].append(u)
-    live = np.array([len(s) for s in succ], dtype=np.int64)
-    stack = [v for v in range(n) if live[v] == 0]
-    while stack:
-        v = stack.pop()
-        for u in rev[v]:
-            live[u] -= 1
-            if live[u] == 0:
-                stack.append(u)
-    start = next((v for v in range(n) if live[v] > 0), None)
-    if start is None:
+    p1, p2, bits, h = map(np.asarray, (p1, p2, bits, h))
+    weights = q * bits - p
+    # Reuse the incoming edge tables. Deleting tight edges into dead ends
+    # leaves exactly the states from which an infinite tight walk is possible.
+    tight_edges = [(parent, (parent >= 0) & (h[parent] + weights == h)) for parent in (p1, p2)]
+    live = np.zeros(n, dtype=np.int64)
+    for parent, tight in tight_edges:
+        live += np.bincount(parent[tight], minlength=n)
+    dead = np.flatnonzero(live == 0)
+    while dead.size:
+        parents = np.concatenate([parent[dead[tight[dead]]] for parent, tight in tight_edges])
+        np.subtract.at(live, parents, 1)
+        dead = np.unique(parents[live[parents] == 0])
+    surviving = live > 0
+    if not surviving.any():
         raise RuntimeError("no tight cycle")
+    # The original adjacency traversal chooses the first surviving target
+    # in increasing state-index order. Preserve its exact periodic witness.
+    successor = np.full(n, n, dtype=np.int64)
+    for parent, tight in tight_edges:
+        targets = np.flatnonzero(tight & surviving)
+        np.minimum.at(successor, parent[targets], targets)
     seen_at: dict[int, int] = {}
     path: list[int] = []
-    cur = start
+    cur = int(np.argmax(surviving))
     while cur not in seen_at:
         seen_at[cur] = len(path)
         path.append(cur)
-        nxt = [v for v in succ[cur] if live[v] > 0]
-        if not nxt:
-            raise RuntimeError("tight walk dead-ends")
-        cur = nxt[0]
+        cur = int(successor[cur])
     cycle = path[seen_at[cur]:]
     word = "".join(str(states[v] & 1) for v in cycle)
-    rotations = [word[i:] + word[:i] for i in range(len(word))]
-    return min(rotations)
+    return min(word[i:] + word[:i] for i in range(len(word)))
 
 
 def certificate_holds(states, p1, p2, bits, h, ratio: Fraction) -> bool:
     """Re-check the upper-bound inequality on every edge (independent of the search)."""
     p, q = ratio.numerator, ratio.denominator
+    if (isinstance(h, np.ndarray) and h.dtype == np.int64 and h.size
+            and isinstance(bits, np.ndarray) and np.all((bits == 0) | (bits == 1))):
+        bounds = np.iinfo(np.int64)
+        # Include the weights themselves, since two large signed values
+        # can cancel in a sum even when one cannot be stored in int64.
+        low, high = -p, q - p
+        if (bounds.min <= low and high <= bounds.max
+                and bounds.min <= int(h.min()) + low and int(h.max()) + high <= bounds.max):
+            weights = np.where(bits == 1, high, low)
+            for parent in (p1, p2):
+                parent = np.asarray(parent)
+                valid = parent >= 0
+                if np.any(h[parent[valid]] + weights[valid] > h[valid]):
+                    return False
+            return True
     for v in range(len(states)):
         for u in (p1[v], p2[v]):
             if u < 0:
                 continue
-            if h[u] + q * int(bits[v]) - p > h[v]:
+            # Python integers keep the independent checker exact even when an
+            # invalid int64 certificate would wrap in the upper inequality.
+            source = h[u].item() if isinstance(h[u], np.generic) else h[u]
+            target = h[v].item() if isinstance(h[v], np.generic) else h[v]
+            if not source + q * int(bits[v]) - p <= target:
                 return False
     return True
 
@@ -203,11 +231,21 @@ def word_avoids(word: str, k: int, steps) -> bool:
 
 
 def long_segment_avoids(word: str, k: int, steps, periods: int = 3) -> bool:
-    """Same statement checked on a long finite segment, without modular reasoning."""
-    seg = word * periods
-    n = len(seg)
+    """Unroll a complete period of starts and look far enough to see every last term."""
+    if not word:
+        return True
+    size = len(word)
+    # A whole period added to a step leaves every sampled bit unchanged.
+    # Reduce each step once so even very large differences require at most
+    # k periods of lookahead. All later indexing is on the unrolled string.
+    steps = {d % size for d in steps}
+    last_span = (k - 1) * max(steps, default=0)
+    copies = max(periods, 1 + (last_span + size - 1) // size)
+    seg = word * copies
     for d in steps:
-        for start in range(n - (k - 1) * d):
+        # One complete period of starting sites suffices, provided the
+        # unrolled segment includes the last term from every starting site.
+        for start in range(size):
             if all(seg[start + j * d] == "1" for j in range(k)):
                 return False
     return True

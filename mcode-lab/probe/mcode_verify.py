@@ -200,7 +200,7 @@ def verify_large_cutoff(k: int, cutoff: int, word: str) -> tuple[Fraction, int]:
 
 
 def stage_extended(results: Path) -> None:
-    """Exact alpha_{k,D} beyond the previously computed range (new values)."""
+    """Replay six archived bounded-difference densities with their witnesses."""
     print("STAGE 2b: extended cutoffs", flush=True)
     extended: dict = {}
     plan = [(3, 14), (3, 15), (3, 16), (4, 7), (4, 8), (5, 6)]
@@ -246,7 +246,7 @@ def stage_extended(results: Path) -> None:
         if got != want:
             fail(f"extended cutoff {key}: {got} != published {want}")
         else:
-            ok(f"{key} = {got} (value beyond the previously computed range)")
+            ok(f"{key} = {got} (matches the archived density)")
     (results / "extended_cutoffs.json").write_text(
         json.dumps(extended, indent=2) + chr(10), encoding="utf-8", newline="\n")
 

@@ -161,3 +161,7 @@ Astra's seat report `seats/astra-formula-audit.md` (Mathlib, against the host fo
 4. **Defect precision**: `N·exp(−E)` is ratio-1 for `r` iff `D_k(N) − E_k(N) → 0` with *additive* `o(1)`; an `O(1)` error leaves a constant factor (kernel-checked, with the `D≡1, E≡0` counterexample).
 
 The `3 ≤ k` hypothesis is (as of this artifact) present only here; the upstream template and Astra's grammar file do not add it. Proposed upstream patch: `hk : 3 ≤ k` + a chosen grammar + the Astra positivity observation.
+
+## Maximal sets on integer intervals
+
+**Proof-checked.** For $k\ge4$, adjoining a missing point to a maximal $k$-progression-free set completes a progression. Two terms on one side of that point give $x=2u-v$. Counting representations by parity yields $N\le s(s-1)+1$ for odd $s$, where $N$ is the interval length and $s$ the set size. A three-term counterexample identifies the role of the hypothesis on $k$. The seven declarations have a kernel replay and individual axiom reports. [Statement, assumptions and replay](lab/saturation_endpoints/README.md)

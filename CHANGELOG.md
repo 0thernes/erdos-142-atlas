@@ -4,6 +4,9 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Proved an odd-cardinality bound for maximal progression-free sets of every length $k\ge4$ and checked all four-term maximal sets through interval length 20. [Theorem and replay](lab/saturation_endpoints/README.md)
+- Fixed overflow in upper-certificate verification and missed wraparound progressions in short periodic words. The graph solver uses less memory and reproduces the archived results. [Counterexamples, timing and output digests](lab/mcode_graph_replay.md)
+
 - Proved the general cutoff-density inequalities and the exact threshold for agreement with unrestricted progression avoidance in a finite window. [Lean proof and boundary example](lean/CutoffWindow.md)
 - Isolated named-volume previews, checked the five PDFs against their artifact paths and build revisions before publication, and batched the Git blob replay. The academic PDF now links its table of contents to its chapter bookmarks. [Five-volume build](papers/suite/README.md) · [Academic edition](white-paper/INDEX.md)
 

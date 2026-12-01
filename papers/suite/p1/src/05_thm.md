@@ -30,7 +30,11 @@ $$r_3(n)\le f_D(n)\le\Big\lfloor\frac{pn+M_D}{q}\Big\rfloor .$$
 
 *Proof.* A 3-AP-free subset of $[n]$ is a legal word for every $D$, and Lemma 5.2 bounds its score by $M_D$. $\square$
 
-*Status:* P + C. Taking the minimum over the 38 certified pairs $(p/q,M_D)$ for $D\le38$ reproduces $r_3(n)$ exactly for 29 values of $n\le44$ (the largest being $n=44$) and never for $n\ge45$; at $n=211$ it gives 59 against $r_3(211)=43$ (`grok-dossier/beta_decay_grok.json`). It does not decide $r_3(212)$. *Source:* Grok seat.
+Let $E(n)$ denote the minimum of these bounds over the 38 rows with $1\le D\le38$. A comparison with OEIS A003002 for $1\le n\le211$ gives equality at 29 values, the last at $n=44$. At $n=211$ it gives $E(211)=59$ and $r_3(211)=43$. *Evidence:* `grok-dossier/beta_decay_grok.py` and `grok-dossier/beta_ladder/ladder.json` (Grok seat).
+
+**Corollary (strictness for every $n\ge45$).** Each of the 38 slopes is at least $10/39$. Each floor in the minimum therefore increases by at least $\lfloor211\cdot10/39\rfloor=54$ when $n$ increases by 211. Splitting a progression-free set into consecutive intervals gives $r_3(n+211)\le r_3(n)+43$. Since $E(n)\ge r_3(n)$, we obtain $E(n+211)-r_3(n+211)\ge11$ for every $n\ge0$. The finite comparison covers $45\le n\le210$. The value of $r_3(212)$ remains open.
+
+*Evidence:* `lean/CertificateGap.lean` proves interval subadditivity for all $k\ge1$ and the per-row gap conditional on the certified slope, line bound, and 211-site bound. The finite input checks are in `lab/tests/test_certificate_gap.py`.
 
 **Theorem 5.5 (no power law).** As $D\to\infty$, $\beta_3(D)=D^{-o(1)}$. Precisely, for large $D$,
 $$c(\log D)^{1/9}\;\le\;\log\frac1{\beta_3(D)}\;\le\;C\sqrt{\log D}+\log2,$$

@@ -30,7 +30,7 @@ def verify(suite):
         pages = PdfReader(markdown.with_suffix(".pdf")).pages
         signs = check_pages(markdown.read_text(encoding="utf-8"),
                             (page.extract_text() or "" for page in pages), f"P{number}")
-        print(f"P{number}: {len(pages)} pages, {signs['≤']} ≤ and {signs['≥']} ≥")
+        print(f"P{number}: {len(pages)} pages, U+2264={signs['≤']}, U+2265={signs['≥']}")
 
 
 if __name__ == "__main__":

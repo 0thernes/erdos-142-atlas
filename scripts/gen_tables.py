@@ -937,6 +937,27 @@ add("ACWIN", "gap", "D-flow",
     "The limit specification is an explicit hypothesis. Its existence and sharp numerical values need additional proofs.",
     "fixed", "proof-checked")
 
+add("ASATPAR", "gap", "Unknown",
+    "For an inclusion-maximal k-AP-free subset of an N-site interval with s selected sites and k at least four, every site is 2u-v for selected u,v. Thus N is at most s squared. For odd s, N is at most s(s-1)+1. The endpoint representation can fail at k=3.",
+    "lean/SaturationEndpoints.lean: odd_size_bound, minimum_six, three_term_boundary; lab/saturation_endpoints/README.md; Csajbok and Nagy arXiv:2401.06283; AS20",
+    "Determine the asymptotic order of the minimum at k=4. Priority: unverified.", "accepted", "proof-checked")
+add("ACERTGAP", "gap", "D-flow",
+    "The certificate envelope in P1 Theorem 5.4 is strictly above the three-term interval maximum at every length from 45 onwards. The finite scan covers lengths below 211. Interval subadditivity and the minimum certified slope extend strictness to all larger lengths.",
+    "lean/CertificateGap.lean: r_subadditive and row_gap; lab/tests/test_certificate_gap.py; papers/suite/p1/src/05_thm.md",
+    "The arithmetic theorem assumes the imported extremal value and certified slope inputs. Keep the finite replay with the proof.", "fixed", "proof-checked")
+add("AGRAPHINT", "bug", "D-flow",
+    "Signed overflow in the MCode edge inequalities could accept zero as an upper density on the step-one triple graph. An arithmetic range test and an exact fallback reject the invalid potential.",
+    "lab/mcode_graph_replay.md; mcode-lab/probe/test_mcode_alpha.py",
+    "Replay the arithmetic controls and compare all archived solver outputs.", "fixed", "verified")
+add("AGRAPHPER", "bug", "D-flow",
+    "The periodic-word checker could miss progressions crossing multiple periods, including difference ten in the repeated word 10. The repaired predicate tests modular indices directly.",
+    "lab/mcode_graph_replay.md; mcode-lab/probe/test_mcode_alpha.py",
+    "Retain the short-period control in the independent cross-check.", "fixed", "verified")
+add("ARZTAB", "error", "Distorted",
+    "Prior-art correction to the printed Raff-Zeilberger table: the last listed cutoffs are 17, 8 and 5 for progression lengths 3, 4 and 5 respectively. The online list of periodic constructions is a separate source. Corrects: D01.",
+    "Raff and Zeilberger arXiv:0907.2831, Exact Values table; https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html; ASB09",
+    "Consult the table and the online constructions separately when comparing priority.", "fixed", "verified")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

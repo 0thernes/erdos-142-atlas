@@ -15,6 +15,23 @@ from lab.dedupe import VALID_CLASSES, VALID_LABELS, VALID_STATUSES
 
 
 class RegistrySchemaTests(unittest.TestCase):
+    def test_markdown_register_preserves_every_cell(self):
+        markdown = (ROOT / "CLAIMS.md").read_text(encoding="utf-8").splitlines()
+        tables = (
+            ("BOUND_ZOO.csv", ",", ("id", "object", "bound", "author_year", "label", "source")),
+            ("FINDINGS.tsv", "\t", ("id", "class", "zone", "finding", "evidence", "status", "label")),
+        )
+        for name, delimiter, columns in tables:
+            with (ROOT / name).open(encoding="utf-8", newline="") as stream:
+                records = list(csv.DictReader(stream, delimiter=delimiter))
+            ids = {record["id"] for record in records}
+            actual = []
+            for line in markdown:
+                if line.startswith("| ") and line.partition(" | ")[0][2:] in ids:
+                    cells = re.split(r"(?<!\\)\|", line)[1:-1]
+                    actual.append([s.strip().replace(r"\|", "|") for s in cells])
+            self.assertEqual(actual, [[row[column] for column in columns] for row in records], name)
+
     def test_mcode_cyclic_coverage_matches_the_archive(self):
         result_dir = ROOT / "mcode-lab" / "results"
         cache = json.loads((result_dir / "roth_caps_cache.json").read_text(encoding="utf-8"))

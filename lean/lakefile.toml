@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["IntervalMaximum", "CutoffWindow", "FiniteFrontier", "VerifyFiniteAxioms"]
+defaultTargets = ["IntervalMaximum", "CutoffWindow", "SaturationEndpoints", "CertificateGap", "FiniteFrontier", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -18,6 +18,12 @@ srcDir = "../lab/atlas_review_20261130"
 
 [[lean_lib]]
 name = "CutoffWindow"
+
+[[lean_lib]]
+name = "SaturationEndpoints"
+
+[[lean_lib]]
+name = "CertificateGap"
 
 [[lean_lib]]
 name = "FiniteFrontier"
