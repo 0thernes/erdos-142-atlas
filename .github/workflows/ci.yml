@@ -41,6 +41,8 @@ jobs:
         run: python -B scripts/verify_academic_pack.py . --require-zip
       - name: Verify all five papers against their recorded build revision
         run: python -B papers/suite/tools/verify_appendices.py --pdf
+      - name: Verify the specialist local-density edition
+        run: python -B papers/local-density/_source/validate_erdos142.py
 
   lab:
     name: lab (ubuntu, python 3.12)
@@ -132,7 +134,9 @@ jobs:
           python -B neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half
           python -B neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N*.json
       - name: Lean sorry/axiom/native_decide fence audit
-        run: python -B scripts/lean_sorry_fence_audit.py
+        run: |
+          python -B -m unittest discover -s scripts -p test_lean_fence_sources.py
+          python -B scripts/lean_sorry_fence_audit.py
       - name: Prior-art novelty gate (informational)
         run: python -B scripts/novelty_check.py
       - name: Independent cross-check (MCode seat)
@@ -180,6 +184,11 @@ jobs:
       - name: Check the finite cutoff-doubling theorems
         working-directory: lean
         run: lake env lean -DwarningAsError=true ../lab/CutoffDoubling.lean
+      - name: Check both five-term certificate implications and periodic words
+        working-directory: lab/atlas_review_20261130
+        run: |
+          lean +leanprover/lean4:v4.35.0 -o "$RUNNER_TEMP/StrictPrefix28.olean" StrictPrefix28.lean
+          LEAN_PATH="$RUNNER_TEMP" lean +leanprover/lean4:v4.35.0 -DwarningAsError=true FiveTermCutoffs.lean
       - name: Build, leanchecker, axiom audit, and negative tamper test
         working-directory: neon4-dossier/lean
         run: |

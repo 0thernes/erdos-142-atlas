@@ -34,11 +34,12 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", ".lake", "target", "node_modules", "__pycache__"}
+SKIP_DIRS = {".git", ".lake", ".tmp", ".cache", "target", "node_modules", "__pycache__"}
 
 FENCED_SORRY_CAPS: dict[str, tuple[int, str]] = {
     "lean/Erdos142Patched.lean": (2, "open conjecture slots (erdos_142_patched, erdos_142_patched_three)"),
@@ -56,50 +57,66 @@ def strip_comments(txt: str) -> str:
     return "\n".join(re.sub(r"--.*$", "", l) for l in no_block.splitlines())
 
 
+def lean_sources(root: Path):
+    """Enumerate the working source tree, including new files visible to Git."""
+    if (root / ".git").exists():
+        result = subprocess.run(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "*.lean"],
+            cwd=root, check=True, stdout=subprocess.PIPE,
+        )
+        for name in sorted(set(result.stdout.split(b"\0")) - {b""}):
+            path = root / os.fsdecode(name)
+            if path.is_file():
+                yield path
+        return
+
+    # An exported source tree has no Git index or per-checkout ignore configuration.
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(name for name in dirnames if name not in SKIP_DIRS)
+        for name in sorted(filenames):
+            if name.endswith(".lean"):
+                yield Path(dirpath) / name
+
+
 def audit_all() -> dict:
     records = []
     violations = []
 
-    for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
-        for fn in sorted(filenames):
-            if not fn.endswith(".lean"):
-                continue
-            fp = Path(dirpath) / fn
-            rel = fp.relative_to(ROOT).as_posix()
-            code = strip_comments(fp.read_text(encoding="utf-8", errors="replace"))
-            thms = re.findall(r"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)", code, flags=re.M)
-            axioms = re.findall(r"^\s*axiom\s+([A-Za-z0-9_'.]+)", code, flags=re.M)
-            sorries = len(re.findall(r"\bsorry\b", code))
-            admits = len(re.findall(r"\badmit\b", code))
-            native_decides = len(re.findall(r"\bnative_decide\b", code))
-            fenced = rel in FENCED_SORRY_CAPS
-            tier = "fenced-open-or-draft" if fenced else ("external-snapshot" if rel.startswith("opus-dossier/sources/") else "proved")
+    for fp in lean_sources(ROOT):
+        rel = fp.relative_to(ROOT).as_posix()
+        code = strip_comments(fp.read_text(encoding="utf-8", errors="replace"))
+        thms = re.findall(r"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)", code, flags=re.M)
+        axioms = re.findall(r"^\s*axiom\s+([A-Za-z0-9_'.]+)", code, flags=re.M)
+        sorries = len(re.findall(r"\bsorry\b", code))
+        admits = len(re.findall(r"\badmit\b", code))
+        native_decides = len(re.findall(r"\bnative_decide\b", code))
+        fenced = rel in FENCED_SORRY_CAPS
+        tier = "fenced-open-or-draft" if fenced else ("external-snapshot" if rel.startswith("opus-dossier/sources/") else "proved")
 
-            rec = {
-                "path": rel,
-                "tier": tier,
-                "theorems": len(thms),
-                "sorries": sorries,
-                "admits": admits,
-                "axioms": axioms,
-                "native_decides": native_decides,
-            }
-            if fenced:
-                rec["sorry_cap"] = FENCED_SORRY_CAPS[rel][0]
-                rec["fence_reason"] = FENCED_SORRY_CAPS[rel][1]
-            records.append(rec)
+        rec = {
+            "path": rel,
+            "tier": tier,
+            "theorems": len(thms),
+            "sorries": sorries,
+            "admits": admits,
+            "axioms": axioms,
+            "native_decides": native_decides,
+        }
+        if fenced:
+            rec["sorry_cap"] = FENCED_SORRY_CAPS[rel][0]
+            rec["fence_reason"] = FENCED_SORRY_CAPS[rel][1]
+        records.append(rec)
 
-            if axioms:
-                violations.append(f"CUSTOM AXIOM in {rel}: {axioms}")
-            if admits:
-                violations.append(f"ADMIT in {rel}: {admits}")
-            if native_decides:
-                violations.append(f"NATIVE_DECIDE in {rel}: {native_decides}")
-            if tier == "proved" and sorries > 0:
-                violations.append(f"UNFENCED SORRY in proved-tier file {rel}: {sorries}")
-            elif fenced and sorries > FENCED_SORRY_CAPS[rel][0]:
-                violations.append(f"SORRY CAP EXCEEDED in {rel}: {sorries} > {FENCED_SORRY_CAPS[rel][0]}")
+        if axioms:
+            violations.append(f"CUSTOM AXIOM in {rel}: {axioms}")
+        if admits:
+            violations.append(f"ADMIT in {rel}: {admits}")
+        if native_decides:
+            violations.append(f"NATIVE_DECIDE in {rel}: {native_decides}")
+        if tier == "proved" and sorries > 0:
+            violations.append(f"UNFENCED SORRY in proved-tier file {rel}: {sorries}")
+        elif fenced and sorries > FENCED_SORRY_CAPS[rel][0]:
+            violations.append(f"SORRY CAP EXCEEDED in {rel}: {sorries} > {FENCED_SORRY_CAPS[rel][0]}")
 
     proved_files = [r for r in records if r["tier"] == "proved"]
     fenced_files = [r for r in records if r["tier"] == "fenced-open-or-draft"]

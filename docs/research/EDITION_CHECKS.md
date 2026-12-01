@@ -6,6 +6,13 @@ The verifier also compares the ten file sizes and SHA-256 prefixes printed in th
 
 The structured formats preserve both registers and section text. The verifier checks chapter passages in the PDF, HTML and text exports. A successful run establishes the stated publication checks. For a mathematical claim, follow its evidence link to its proof or certificate. The five-paper series carries its own build revision. [Paper series](../../papers/suite/README.md) · [Current repository checklist](../../repo-checklist/README.md)
 
+The historical five-paper series and the specialist local-density edition each have a dedicated verification command. The five-paper check reads Git objects from the build revision printed inside the series and therefore requires that revision in the clone. The specialist check reads its own edition index, manifests and eleven published formats. Run these from the repository root. [Series erratum](../../papers/suite/ERRATA-v0.4.0.md) · [Specialist edition](../../papers/local-density/INDEX.md)
+
+```sh
+python -B papers/suite/tools/verify_appendices.py --pdf
+python -B papers/local-density/_source/validate_erdos142.py
+```
+
 ## Historical record for edition 0.3.1
 
 The scientific review, Tsotchke inventory and contributor record appear as Appendices Q, R and S. To verify the release, use the committed Git revision and its manifests. Local copies of the November 30 checklist and the repository's audit-checks.tsv matched SHA-256 90f402c3206aec03a2cc32a98af265a8379b07f53316d84432e7e2d28d722677. The checklist comprises 45 repository criteria and 45 verification criteria.

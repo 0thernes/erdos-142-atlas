@@ -34,6 +34,8 @@ Repeat `011001010111001101100110110` with period 27. Its 15 occupied residues ha
 
 The Python replay requires Python 3.10 or later. The second command compiles the independent C++17 checker.
 
+Lean 4.35.0 proves the interval inequality for every cutoff at least 25 conditional on the surplus bound up to length 102 and the emptiness of the strict level at 103. The kernel also verifies the 15-of-27 periodic word and the unrestricted 94-site equality witness. Python and C++ check the two enumeration hypotheses. [Lean statements and proofs](FiveTermCutoffs.lean)
+
 ```sh
 python -B lab/atlas_review_20261130/verify_k5_cutoff25.py
 g++ -O2 -std=c++17 lab/atlas_review_20261130/verify_k5_cutoff25.cpp -o verify-k5-cutoff25

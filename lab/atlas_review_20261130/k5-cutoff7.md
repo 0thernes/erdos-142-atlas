@@ -24,6 +24,8 @@ For the sharp finite constant take the 16 sites of $[1,19]$ other than 5, 10 and
 
 ## Correction and reproduction
 
+Lean 4.35.0 proves the upper inequality for every cutoff at least 7 from the initial, successor and maximum inequalities of the finite history table. It also checks the 16-of-25 periodic word and proves that the 19-site word attains surplus 96 at every cutoff. The external enumerators supply the table inequalities. [Lean statements and proofs](FiveTermCutoffs.lean)
+
 The archived Wave 7 log prints `best_lower=1/2 (P=2, first_ap=2)` at cutoff 7. Its proposed word `10` has occupied sites 0, 2, 4, 6 and 8. The 9/14 upper bound in that log remains valid and is weaker than 16/25. Both checkers reject this particular period-two word. [Historical run](../../neon4-dossier/tsotchke-bridge/results/beta5_D7_10_and_k4d22.txt)
 
 From the repository root run the two checks below. The second requires a C++20 compiler with 128-bit integer support.

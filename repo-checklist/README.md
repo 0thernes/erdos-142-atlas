@@ -6,6 +6,10 @@ The Erdős #142 atlas keeps the [Build Standard v1.2.0](BUILD_STANDARD.md), its 
 
 [Current counts and per-item evidence](../docs/BUILD_STANDARD_COMPLIANCE.md) come from the [full JSON report](../docs/BUILD_STANDARD_AUDIT.json). The TSV includes inapplicable and unknown rows. Its `source` column distinguishes automated checks, owner declarations and missing declarations. [Audit notes](AUDIT.md) explain what a pass establishes and give the historical corrections.
 
+## Paper release checklist
+
+The five-paper series has a separate **43-item publication checklist**. At the v0.4.0 release it recorded 16 yes, 11 partial, 11 no, one unknown and four inapplicable. Open items include outside reproduction and maintainer sign-off on the mathematical statements. The source-comparison receipt records a historical discrepancy over whether pinned Windows and macOS runner names satisfy check A25. [Publication checklist, Part B](../docs/GROK_COMPLIANCE_REPORT.md#part-b-gold-standard-release-checklist-for-the-paper-series-p1-is-the-main-white-paper) · [Historical A25 comparison](EXTERNAL_REPLAY.md)
+
 ## Reproduction
 
 Run these commands from the root of a full-history clone on `main`. The identity check uses the branch name and commit history. The scanner includes untracked files visible to Git.
