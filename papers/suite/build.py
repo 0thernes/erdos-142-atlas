@@ -7,12 +7,14 @@ Steps: tools/suite_data.py (facts, generated tables, figures), tools/appendix.py
 (per-paper artifact digests), then pandoc + citeproc + XeLaTeX for each paper.
 Generated tables are included with the marker  <!-- include: generated/NAME.md -->.
 """
-import re, shutil, subprocess, sys, tempfile
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
+from contextlib import contextmanager
 from functools import cache
 from pathlib import Path
 
-SUITE = Path(__file__).resolve().parent
-ROOT = SUITE.parents[1]
+SOURCE_SUITE = Path(__file__).resolve().parent
+ROOT = SOURCE_SUITE.parents[1]
+SUITE = Path(os.environ.get("E142_STAGED_SUITE", SOURCE_SUITE))
 PAPERS = {
     "p1": ("E142-P1-Main-White-Paper", "P1 Main White Paper"),
     "p2": ("E142-P2-Methods-Verification-Audit", "P2 Methods, Verification and Audit Dossier"),
@@ -139,11 +141,9 @@ def record_pages(key, n):
     pj.write_text(json.dumps(d, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return changed
 
-if __name__ == "__main__":
-    keys = sys.argv[1:] or list(PAPERS)
-    run([sys.executable, str(SUITE / "tools/suite_data.py")])
-    run([sys.executable, str(SUITE / "tools/appendix.py")])
-    run([sys.executable, str(SUITE / "tools/navigator.py")])
+def render_volumes(keys):
+    for tool in ("suite_data.py", "appendix.py", "navigator.py"):
+        run([sys.executable, str(SOURCE_SUITE / "tools" / tool)])
     # P3 quotes the page counts of all five papers, so it is built last and
     # rebuilt until its own count is stable.
     for k in [k for k in keys if k != "p3"]:
@@ -155,4 +155,96 @@ if __name__ == "__main__":
         else:
             raise RuntimeError("Navigator page count did not stabilize after three builds")
     if set(keys) == set(PAPERS):
-        run([sys.executable, str(SUITE / "tools/verify_appendices.py")])
+        run([sys.executable, str(SOURCE_SUITE / "tools/verify_appendices.py"), "--pdf"])
+        run([sys.executable, str(SOURCE_SUITE / "tools/verify_glyphs.py"), "--suite", str(SUITE)])
+
+
+def products(directory):
+    paths = [directory / f"{stem}.{ext}" for stem, _ in PAPERS.values() for ext in ("md", "pdf")]
+    paths += [directory / key / "src/90_appendix.md" for key in PAPERS if key != "p3"]
+    for subdirectory in ("generated", "figures"):
+        paths.extend(p for p in (directory / subdirectory).iterdir() if p.is_file())
+    return sorted(p.relative_to(directory) for p in paths)
+
+
+def fingerprint(path):
+    return hashlib.sha256(path.read_bytes()).digest() if path.exists() else None
+
+
+@contextmanager
+def publication_lock(scratch):
+    # Kernel-managed lock automatically releases after an interrupted process.
+    with (scratch / "five-volume-publish.lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def install(staged, target, original, backup):
+    changed = []
+    for relative in products(staged):
+        incoming = fingerprint(staged / relative)
+        if incoming is None:
+            raise FileNotFoundError(staged / relative)
+        current = fingerprint(target / relative)
+        if current != incoming:
+            if current != original.get(relative):
+                raise RuntimeError(f"Publication changed during rendering: {relative}")
+            changed.append(relative)
+    installed = []
+    try:
+        for relative in changed:
+            destination = target / relative
+            if destination.exists():
+                saved = backup / relative
+                saved.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(destination, saved)
+            (staged / relative).replace(destination)
+            installed.append(relative)
+    except BaseException:
+        for relative in reversed(installed):
+            saved = backup / relative
+            if saved.exists():
+                saved.replace(target / relative)
+            else:
+                (target / relative).unlink()
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Publish one verified five-volume edition or preview selected volumes.")
+    parser.add_argument("volume", nargs="*", metavar="p1…p5", help="Render selected volumes in a private preview folder.")
+    args = parser.parse_args()
+    if set(args.volume) - PAPERS.keys():
+        parser.error("Each volume must be one of " + ", ".join(PAPERS))
+    keys = list(dict.fromkeys(args.volume)) or list(PAPERS)
+    if os.environ.get("E142_STAGED_SUITE"):
+        render_volumes(keys)
+        return
+    scratch = ROOT / ".tmp"
+    scratch.mkdir(exist_ok=True)
+    original = {p: fingerprint(SOURCE_SUITE / p) for p in products(SOURCE_SUITE)}
+    with tempfile.TemporaryDirectory(prefix="edition-", dir=scratch) as temp:
+        stage = Path(temp) / "suite"
+        shutil.copytree(SOURCE_SUITE, stage, ignore=shutil.ignore_patterns("__pycache__", "_build"))
+        env = {**os.environ, "E142_STAGED_SUITE": str(stage)}
+        run([sys.executable, str(Path(__file__).resolve()), *keys], env=env)
+        if set(keys) != PAPERS.keys():
+            preview = Path(tempfile.mkdtemp(prefix="paper-preview-", dir=scratch))
+            stage.replace(preview / "suite")
+            print(f"Preview: {preview / 'suite'}")
+            return
+        commit = json.loads((stage / "generated/facts.json").read_bytes())["facts"]["commit"]
+        with publication_lock(scratch):
+            if full_commit(commit) != full_commit("HEAD"):
+                raise RuntimeError("Source revision changed during rendering; rebuild at the desired checkout")
+            install(stage, SOURCE_SUITE, original, Path(temp) / "backup")
+
+
+if __name__ == "__main__":
+    main()

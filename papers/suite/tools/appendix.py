@@ -7,12 +7,13 @@ Digests use Git blob bytes at the source commit recorded by suite_data.py.
 import fnmatch
 import hashlib
 import json
+import os
 import pathlib
 import platform
 import shutil
 import subprocess
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-SUITE = ROOT / "papers/suite"
+SUITE = pathlib.Path(os.environ.get("E142_STAGED_SUITE", ROOT / "papers/suite"))
 ITEMS = {
  "p1": [("Table 5 (Grok certificates)", ["grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N*.json"]),
         ("Table 5 verifier", ["neon4-dossier/lab/verify_sa_round2_certs.py"]),

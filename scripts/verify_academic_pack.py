@@ -115,6 +115,7 @@ def md_sections(text):
 
 def visible_source(text):
     # Chapter assembly relocates local link destinations and can bracket bare URLs.
+    text = re.sub(r'\A<a name="atlas-(?:part-i|appendix-[a-z]+)"></a>\n\n', '', text)
     clean = re.sub(r"(\[[^\]\n]+\])\((?:<[^>\n]+>|[^()\s]+)\)", r"\1", text)
     clean = re.sub(r"<(https?://[^\s<>]+)>", r"\1", clean)
     return "\n".join(line for line in clean.strip().splitlines() if line.strip() != "---").strip()
@@ -167,26 +168,57 @@ def check_equations(raw, doc):
     return len(doc.xpath("//math"))
 
 
+def check_html_navigation(doc, titles):
+    entries = doc.xpath('//h2[@id="contents"]/following-sibling::*[1][self::ul]/li/a')
+    compare(["".join(entry.itertext()) for entry in entries], titles, "Contents titles")
+    targets = []
+    for entry, title in zip(entries, titles):
+        href = entry.get("href", "")
+        require(href.startswith("#"), f"Missing local chapter link: {title}")
+        name = href[1:]
+        heading = doc.xpath('//*[self::h1 or self::h2][a[@name=$name]]', name=name)
+        require(len(heading) == 1 and "".join(heading[0].itertext()) == title,
+                f"Contents destination differs for {title}")
+        targets.append((name, title))
+    for href in doc.xpath("//a/@href"):
+        require(href.startswith("#") or urlsplit(href).scheme, f"Unresolved publication link: {href}")
+    return targets
+
+
+def check_pdf_navigation(pdf, entries):
+    outline = pdf.outline
+    compare([mark.title for mark in outline], [title for _, title in entries], "PDF bookmark titles")
+    named = {str(name).lstrip("/"): dest for name, dest in pdf.named_destinations.items()}
+    linked = set()
+    for page in pdf.pages:
+        for ref in page.get("/Annots", []):
+            annot = ref.get_object()
+            target = annot.get("/Dest")
+            action = annot.get("/A")
+            if action and action.get_object().get("/S") == "/GoTo":
+                target = action.get_object().get("/D")
+            if isinstance(target, str):
+                linked.add(target.lstrip("/"))
+    for (name, title), mark in zip(entries, outline):
+        require(name in linked and name in named, f"Missing PDF contents destination for {title}")
+        dest = named[name]
+        require(pdf.get_destination_page_number(mark) == pdf.get_destination_page_number(dest)
+                and mark.dest_array[1:] == dest.dest_array[1:], f"PDF bookmark destination differs for {title}")
+
+
 CODE = re.compile(r"^```[^\n]*\n[\s\S]*?^```[ \t]*$|`[^`\n]+`", re.M)
 
 
 def chapter_prose(text):
     # Preserve literal code and horizontal rules, but compare link destinations separately.
-    def normalize(piece):
-        piece = re.sub(r"(\[[^\]\n]+\])\((?:<[^>\n]+>|[^()\s]+)\)", r"\1", piece)
-        return re.sub(r"<(https?://[^\s<>]+)>", r"\1", piece)
-    chunks = []
-    start = 0
-    for match in CODE.finditer(text):
-        chunks.extend((normalize(text[start:match.start()]), match[0]))
-        start = match.end()
-    chunks.append(normalize(text[start:]))
-    return "".join(chunks)
+    pattern = CODE.pattern + r"|(\[[^\]\n]+\])\((?:<[^>\n]+>|[^()\s]+)\)|<(https?://[^\s<>]+)>"
+    return re.sub(pattern, lambda m: m[1] or m[2] or m[0], text, flags=re.M)
 
 
 def chapter_links(text, repo, source):
     """Resolve Markdown link destinations relative to the chapter that supplied them."""
-    prose = CODE.sub("", text)
+    # Preserve a nonempty label when a citation is named entirely with inline code.
+    prose = CODE.sub("CODE", text)
     destinations = []
     for target in re.findall(r"\[[^\]\n]+\]\((<[^>\n]+>|[^()\s]+)\)", prose):
         dest = target.strip("<>")
@@ -218,6 +250,7 @@ def check_all_chapters(repo, raw):
         expected = re.sub(r"^# [^\n]*\n", "", original, count=1).strip()
         end = offsets[i + 1][0] if i + 1 < len(offsets) else len(raw)
         body = raw[offsets[i][1]:end].strip()
+        body = re.sub(r'\A<a name="atlas-(?:part-i|appendix-[a-z]+)"></a>\n\n', '', body)
         # Each chapter ends in the single separator supplied by the publisher.
         body = re.sub(r"(?:^|\n)---$", "", body).strip()
         compare(chapter_prose(body), chapter_prose(expected), f"Full source text of {source}")
@@ -364,15 +397,21 @@ def main():
                     require(folded(marker) in corpus, f"{label} lacks {name} text: {marker}")
                 if name in chapter_titles:
                     require(folded(chapter_titles[name]) in corpus, f"{label} lacks {name} title")
+        source_list = json.loads((repo / "scripts/white_paper_sources.json").read_bytes())
+        titles = ["Part I — The atlas"] + [title for _, title in source_list]
+        nav = []
         def inspect_html():
             doc = etree.HTML(file("html").read_bytes(), parser=etree.HTMLParser(encoding="utf-8"))
             bodies = doc.xpath("//body")
             require(len(bodies) == 1, "Expected one HTML body")
             check_markers(" ".join(bodies[0].itertext()), "HTML")
             details["mathml_equations"] = check_equations(raw, doc)
+            nav.extend(check_html_navigation(doc, titles))
         def inspect_pdf():
             pdf = PdfReader(str(file("pdf")))
             details["pdf_pages"] = len(pdf.pages)
+            check_pdf_navigation(pdf, nav)
+            details["chapter_bookmarks"] = len(nav)
             check_markers("\n".join(p.extract_text() or "" for p in pdf.pages), "PDF")
         record("chapter_text_in_html", inspect_html)
         record("chapter_text_in_txt", lambda: check_markers(file("txt").read_text(encoding="utf-8"), "TXT"))

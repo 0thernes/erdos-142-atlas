@@ -4,6 +4,9 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Proved the general cutoff-density inequalities and the exact threshold for agreement with unrestricted progression avoidance in a finite window. [Lean proof and boundary example](lean/CutoffWindow.md)
+- Isolated named-volume previews, checked the five PDFs against their artifact paths and build revisions before publication, and batched the Git blob replay. The academic PDF now links its table of contents to its chapter bookmarks. [Five-volume build](papers/suite/README.md) · [Academic edition](white-paper/INDEX.md)
+
 - Added `lean/FiniteFrontier.lean`: kernel-checked period-28/52 witnesses, their densities, and four small opposite-regime values, with a `#print axioms` receipt (`propext` only) in `lean/VerifyFiniteAxioms.lean`; P1 now carries claim 19 and a finite-Lean section.
 - Added `docs/NOTATION.md`, the symbols/glyphs/LaTeX/claim-language spine, and linked it from the README and docs index.
 

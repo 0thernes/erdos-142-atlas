@@ -2,7 +2,7 @@
 
 Five papers built from one state of this repository. Each is published as Markdown (readable on GitHub) and as PDF. Cross-references have the form [P2, §3]. Every number in the papers is read from a tracked file at build time (`generated/facts.json`, `generated/t_*.md`), or is stated in a source file under `p*/src/` with its repository source.
 
-The five volumes on `main` use research inputs at `60ef2ff8a0cc260415331967cc8428cf3bef3e88`. Each volume prints that revision in Markdown and PDF. The PDFs have 27, 12, 8, 15 and 11 pages respectively. Sixty-one printed artifact digests match their Git blobs at that commit. The original v0.4.0 rendering and its page counts remain available at the release tag. [Research inputs](https://github.com/0thernes/erdos-142-atlas/tree/60ef2ff8a0cc260415331967cc8428cf3bef3e88) · [Tagged five volumes](https://github.com/0thernes/erdos-142-atlas/tree/v0.4.0/papers/suite)
+Each volume prints its full research-input revision. The generated facts and page-count table belong to that edition. The appendix verifier checks the four digest lists against the corresponding Git blobs and the printed PDF entries. [Edition facts](generated/facts.json) · [PDF page counts](generated/pages.json) · [Original v0.4.0 volumes](https://github.com/0thernes/erdos-142-atlas/tree/v0.4.0/papers/suite)
 
 Read the [frontier addendum](FRONTIER-ADDENDUM.md) alongside P1 for the expanded density tables, the exact walk comparison, and the contributor and priority record. The [v0.4.0 scientific and checksum corrections](ERRATA-v0.4.0.md) identify the completed 26-site certificate, the general boundary proof, the modulus-five interval and the source commit for all 61 appendix digests.
 
@@ -18,21 +18,23 @@ Read the [frontier addendum](FRONTIER-ADDENDUM.md) alongside P1 for the expanded
 
 ## Build
 
-Pandoc 3.14 and Tectonic 0.17.0 typeset the working PDFs using TeX Gyre Pagella, TeX Gyre Pagella Math and DejaVu Sans Mono. Graphviz 16.1.2 rendered the graphs. On Windows, set `TEMP`, `TMP` and `TMPDIR` to a writable Z-drive directory with a short ASCII path for this build. Pandoc passes intermediate image paths to the TeX engine when building the illustrated volume.
+Install the Python requirements, Pandoc, and either XeLaTeX or Tectonic. Graphviz renders figures when their graph descriptions change. The build stages the papers below the checkout.
 
 ```
 pip install -r papers/suite/requirements.txt   # plus Pandoc, Graphviz dot and XeLaTeX or Tectonic
-python papers/suite/build.py                   # all five; or: python papers/suite/build.py p1 p4
+python papers/suite/build.py                   # verify and publish all five volumes
+python papers/suite/build.py p1 p4             # render private previews under .tmp/
 python papers/suite/tools/verify_appendices.py --pdf
+python papers/suite/tools/verify_glyphs.py
 ```
 
-The builder generates the facts, tables and figures from the repository, writes artifact digests, and prepares P3's contents and index. Pandoc and XeLaTeX or Tectonic render each volume. The Tectonic build uses the bundled Pagella OpenType fonts. P3 builds last because it gives the page counts of the other four papers. Page counts come from `pdfinfo` when available or from the Python package `pypdf`, which is also required by the PDF verifier.
+The builder stages the shared tables, figures and four digest appendices before typesetting. It builds P3 last and repeats that volume if its own page count changes. A full release requires a positive page count for every PDF and a successful comparison of source commits, artifact paths and printed digests. Named-volume previews report their own directory. A failed render leaves the published volumes in place.
 
 | path | what |
 |---|---|
 | `p1/src` … `p5/src` | sources, one Markdown file per section |
 | `common/refs.bib`, `tools/refs_verified.json` | bibliography; resolution record against Crossref and arXiv |
-| `common/widths.lua` | pandoc filter for table widths and breakable code spans |
+| `common/widths.lua` | Pandoc filter for table widths, breakable code spans and mathematical symbols in text |
 | `data/theorem_deps.tsv`, `data/lc_table.json` | the theorem dependency edges (from P1's proofs) and the log-concavity table |
 | `generated/`, `figures/` | build outputs (committed, so the Markdown renders on GitHub) |
 

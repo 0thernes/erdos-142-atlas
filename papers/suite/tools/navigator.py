@@ -8,10 +8,11 @@ headings the way pandoc --number-sections does, and writes
   generated/t_index.md      for each index term, the sections that mention it
 The index terms and their match patterns are listed in TERMS below.
 """
+import os
 import re
 from pathlib import Path
 
-SUITE = Path(__file__).resolve().parents[1]
+SUITE = Path(os.environ.get("E142_STAGED_SUITE", Path(__file__).resolve().parents[1]))
 GEN = SUITE / "generated"
 TITLES = {"p1": "P1 Main White Paper", "p2": "P2 Methods, Verification and Audit", "p3": "P3 Navigator",
           "p4": "P4 Atlas", "p5": "P5 Open Problems, Errata and Risk Register"}

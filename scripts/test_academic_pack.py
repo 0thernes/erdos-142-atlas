@@ -1,5 +1,6 @@
 """Regression tests for an internally consistent edition that has drifted from its sources."""
 import hashlib
+from io import BytesIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,11 +11,55 @@ from lxml import etree
 
 from verify_academic_pack import (
     FORMATS, STEM, check_all_chapters, check_distribution_files, check_edition, check_equations,
+    check_html_navigation, check_pdf_navigation,
     check_index_files, zip_check,
 )
 
 
 class FormulaRenderingTests(unittest.TestCase):
+    def test_citation_with_code_label_and_literal_markdown(self):
+        from build_white_paper import md_to_html, source_links
+
+        example = "[`lab/astra_cyclic27`](lab/astra_cyclic27/README.md)"
+        literal = "`[literal](missing.md)`\n\n```md\n[another](missing.md)\n```"
+        doc = etree.HTML(md_to_html(source_links(example + "\n\n" + literal)))
+        self.assertEqual(doc.xpath("//a/@href"), [
+            "https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_cyclic27/README.md"])
+        self.assertEqual(doc.xpath("//a/code/text()"), ["lab/astra_cyclic27"])
+        self.assertIn("[another](missing.md)", doc.xpath("//pre/code/text()")[0])
+
+    def test_contents_link_must_reach_its_named_heading(self):
+        from build_white_paper import md_to_html
+
+        doc = etree.HTML(md_to_html('## Contents\n\n- [Part I — The atlas](#atlas-part-i)\n\n'
+                                    '## Part I — The atlas\n\n<a name="atlas-part-i"></a>\n\nBody.\n'))
+        self.assertEqual(check_html_navigation(doc, ["Part I — The atlas"]), [("atlas-part-i", "Part I — The atlas")])
+        doc.xpath('//li/a')[0].set("href", "#other")
+        with self.assertRaisesRegex(ValueError, "Contents destination"):
+            check_html_navigation(doc, ["Part I — The atlas"])
+
+    def test_pdf_bookmark_must_reach_the_printed_link_position(self):
+        from pypdf import PdfReader, PdfWriter
+        from pypdf.generic import Fit
+
+        name, title = "atlas-part-i", "Part I — The atlas"
+        for top in (65, 42):
+            writer = PdfWriter()
+            writer.add_blank_page(200, 150)
+            writer.add_blank_page(200, 150)
+            writer.add_named_destination(name, 1, fit=Fit.xyz(0, 65, 0))
+            writer.add_outline_item(title=title, page_number=1, fit=Fit.xyz(0, top, 0))
+            writer.add_annotation(0, {"/Type": "/Annot", "/Subtype": "/Link", "/Rect": [10, 10, 20, 20],
+                                      "/A": {"/S": "/GoTo", "/D": name}})
+            stream = BytesIO()
+            writer.write(stream)
+            pdf = PdfReader(stream)
+            if top == 65:
+                check_pdf_navigation(pdf, [(name, title)])
+            else:
+                with self.assertRaisesRegex(ValueError, "bookmark destination differs"):
+                    check_pdf_navigation(pdf, [(name, title)])
+
     def test_table_math_code_currency_and_changed_denominator(self):
         from build_white_paper import md_to_html
 

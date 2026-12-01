@@ -38,3 +38,13 @@ lean +leanprover/lean4:v4.35.0 lab/atlas_review_20261130/StrictPrefix28.lean
 ```
 
 [Academic publication](../../white-paper/INDEX.md) · [Repository audit](../BUILD_STANDARD_COMPLIANCE.md) · [Machine verification](../../scripts/verify_academic_pack.py)
+## Five-volume verification benchmark
+
+On Windows with Python 3.12.10, five alternating before-and-after pairs used the same five volumes from release `0fe7b432`. The 61 cited entries resolve to 50 distinct Git blobs totalling 2,144,742 bytes. Each successful run produced the same output. Times below are wall-clock medians for the verification command.
+
+| Workload | Per-entry Git invocation | Batched Git reader | Speedup |
+|---|---:|---:|---:|
+| Markdown, source declarations and Git blobs | 2.531 s | 0.238 s | 10.64× |
+| Same inputs plus PDF verification | 3.582 s | 0.593 s | 6.04× |
+
+The PDF verifier checks each printed path together with its digest. Substituting the archived eight-page navigator for the current eight-page navigator used to pass the check. The revised verifier rejects it on its source revision. A separate negative control exchanges two path–digest associations. [Verifier](../../papers/suite/tools/verify_appendices.py) · [Regression tests](../../lab/tests/test_paper_appendices.py)

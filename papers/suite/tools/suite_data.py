@@ -9,12 +9,13 @@ Deterministic apart from the commit id it records. Needs matplotlib and graphviz
 (papers/suite/requirements.txt).
 """
 import csv, json, re, subprocess, sys, importlib.util, shutil
+import os
 import runpy
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-SUITE = ROOT / "papers/suite"
+SUITE = Path(os.environ.get("E142_STAGED_SUITE", ROOT / "papers/suite"))
 GEN = SUITE / "generated"; FIG = SUITE / "figures"
 GEN.mkdir(exist_ok=True); FIG.mkdir(exist_ok=True)
 
@@ -35,7 +36,7 @@ def csvr(p):
     with open(ROOT / p, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 def git(*a):
-    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 def esc(s, n=None):
     s = (s or "").replace("\\", "\\\\").replace("|", "\\|").replace("\n", " ").replace("\r", " ").replace("^", "\\^").replace("~", "\\~").replace("*", "\\*")
     s = s.replace("<=", "≤").replace(">=", "≥")
@@ -237,10 +238,14 @@ ax.barh(names, [moi.BASELINE["A"], moi.BASELINE["B"], moi.BASELINE["C"]], fill=F
 ax.invert_yaxis(); ax.legend(fontsize=6, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False); ax.set_xlabel("items"); ax.set_title("Register status at this build (OPEN_ISSUES_REGISTER inputs)"); save(fig, "fig_register")
 
 def dot(name, src):
-    (FIG / f"{name}.dot").write_text(src, encoding="utf-8")
+    source = FIG / f"{name}.dot"
     if shutil.which("dot") is None:
-        print(f"graphviz dot not found; keeping existing {name}.pdf/.png")
+        if (not source.is_file() or source.read_text(encoding="utf-8") != src
+                or not all((FIG / f"{name}.{ext}").is_file() for ext in ("pdf", "png"))):
+            raise RuntimeError(f"Graphviz dot is required to render the changed figure {name}")
+        print(f"Reusing unchanged Graphviz figure {name}")
         return
+    source.write_text(src, encoding="utf-8")
     subprocess.run(["dot", "-Tpdf", "-o", str(FIG / f"{name}.pdf"), str(FIG / f"{name}.dot")], check=True)
     subprocess.run(["dot", "-Tpng", "-Gdpi=150", "-o", str(FIG / f"{name}.png"), str(FIG / f"{name}.dot")], check=True)
 

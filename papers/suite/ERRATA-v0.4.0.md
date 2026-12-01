@@ -2,7 +2,7 @@
 
 These corrections apply to edition 3.0 of P1 and its four companion papers. The published Markdown and PDFs are preserved at the release tag. The edition identifies the repository state from which its inputs were taken. [Build commit](https://github.com/0thernes/erdos-142-atlas/tree/0849561200d05c8f36f3b224404ab837e8d3c9a3) · [Tagged edition](https://github.com/0thernes/erdos-142-atlas/tree/0e22b634b8d5fb537169c174ad95725936da0a39/papers/suite)
 
-The later rendering on `main` prints input revision `60ef2ff8a0cc260415331967cc8428cf3bef3e88` across all five volumes. Its page counts and checksums are recorded in the series guide. The checksum comparisons and page counts below describe the tagged edition. [Series guide](README.md)
+The current five-volume edition records its input revision in its volumes and generated facts. The checksum comparisons below concern the original tagged edition. [Current series guide](README.md)
 
 The [frontier addendum](FRONTIER-ADDENDUM.md) updates P1's record and novelty tables with the later computations, corrects the extent of the deposited cyclic sweep, and gives the evidence for the comparison of extremal quantum-walk defects.
 

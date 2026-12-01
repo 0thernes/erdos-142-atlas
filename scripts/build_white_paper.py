@@ -51,6 +51,10 @@ DATE = str(yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))["
 AUTHOR = "Alexander S. Donahue (0thernes)"
 
 APPENDICES = json.loads((ROOT / "scripts" / "white_paper_sources.json").read_text(encoding="utf-8"))
+CHAPTERS = [("atlas-part-i", "Part I — The atlas")] + [
+    ("atlas-" + heading.partition(" — ")[0].lower().replace(" ", "-"), heading)
+    for _, heading in APPENDICES
+]
 
 
 def strip_first_heading(text: str) -> str:
@@ -66,9 +70,10 @@ def load(path: str) -> str:
 
 def source_links(text: str, parent: str = ".") -> str:
     """Resolve each chapter's relative links before moving it into the export."""
-    parts = re.split(r"(^```[^\n]*\n[\s\S]*?^```[ \t]*$|`[^`\n]+`)", text, flags=re.M)
     def inline(match):
-        link, target, bare = match.groups()
+        code, link, target, bare = match.groups()
+        if code:
+            return code
         if bare:
             return "<" + bare + ">"
         dest = target.strip("<>")
@@ -81,9 +86,11 @@ def source_links(text: str, parent: str = ".") -> str:
         suffix = ("?" + parsed.query if parsed.query else "") + ("#" + parsed.fragment if parsed.fragment else "")
         kind = "tree" if (ROOT / path).is_dir() else "blob"
         return link + f"(https://github.com/0thernes/erdos-142-atlas/{kind}/main/" + quote(path, safe="/:@~") + suffix + ")"
-    pattern = r"(\[[^\]\n]+\])\((<[^>\n]+>|[^()\s]+)\)|(?<![<(])\b(https?://[^\s<>|)]+(?<![.,;:]))"
-    parts[::2] = [re.sub(pattern, inline, part) for part in parts[::2]]
-    return "".join(parts)
+    # A citation can begin before the code span in its label. Tokenize the whole
+    # citation before moving on to the next span, preserving literal code samples.
+    pattern = (r"(^```[^\n]*\n[\s\S]*?^```[ \t]*$|`[^`\n]+`)|"
+               r"(\[[^\]\n]+\])\((<[^>\n]+>|[^()\s]+)\)|(?<![<(])\b(https?://[^\s<>|)]+(?<![.,;:]))")
+    return re.sub(pattern, inline, text, flags=re.M)
 
 
 ABSTRACT = r"""For fixed $k\ge 3$, let $r_k(N)$ be the maximum cardinality of a subset of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic progression. Erdős asked for an explicit function asymptotic to $r_k(N)$ as $N\to\infty$. This question remains open. We study a related quantity, $\beta_k(D)$, the limiting density when the positive common difference is restricted to at most $D$.
@@ -113,12 +120,13 @@ def build_text() -> str:
         "",
         "## Contents",
         "",
-        "- Part I — The atlas (sections 0–16)",
-        *[f"- {heading}" for _, heading in APPENDICES],
+        *[f"- [{heading}](#{anchor})" for anchor, heading in CHAPTERS],
         "",
         "---",
         "",
         "## Part I — The atlas",
+        "",
+        '<a name="atlas-part-i"></a>',
         "",
         atlas,
         "",
@@ -126,10 +134,12 @@ def build_text() -> str:
         "",
     ]
     parts = [source_links("\n".join(parts))]
-    for path, heading in APPENDICES:
+    for (path, heading), (anchor, _) in zip(APPENDICES, CHAPTERS[1:]):
         body = load(path)
         body = re.sub(r"^# .*\n", "", body, count=1)
         parts.append(f"# {heading}")
+        parts.append("")
+        parts.append(f'<a name="{anchor}"></a>')
         parts.append("")
         parts.append(source_links(body.strip(), posixpath.dirname(path)))
         parts.append("")
@@ -159,6 +169,9 @@ def md_to_html(text: str) -> str:
         r"(?<!\\)(?:\$\$(?P<dollars>.+?)(?<!\\)\$\$|\\\[(?P<brackets>.+?)\\\])"),
         "paragraph-display-math", 189.95)
     body = renderer.convert(text)
+    # Keep each public Markdown anchor on the heading in the printed edition.
+    body = re.sub(r'(</h[12]>)\s*<p>(<a name="atlas-(?:part-i|appendix-[a-z]+)"></a>)</p>',
+                  r'\2\1', body)
 
     def typeset(match):
         # Arithmatex has already distinguished prose math from code and currency.
@@ -230,6 +243,9 @@ def to_txt(text: str) -> str:
         if in_code:
             out.append("    " + line)
             continue
+        if re.fullmatch(r'<a name="atlas-(?:part-i|appendix-[a-z]+)"></a>', line):
+            continue
+        line = re.sub(r"^- \[([^\]]+)\]\(#atlas-(?:part-i|appendix-[a-z]+)\)$", r"- \1", line)
         line = re.sub(r"^#{1,6}\s*", "", line)
         fragments = re.split(r"(`[^`\n]+`)", line)
         fragments[::2] = [re.sub(r"\*\*(.+?)\*\*", r"\1", x) for x in fragments[::2]]
@@ -437,6 +453,7 @@ class ContentAudit(HTMLParser):
         super().__init__()
         self.in_body = False
         self.links = set()
+        self.fragments = set()
         self.signs = Counter()
 
     def handle_starttag(self, tag, attrs):
@@ -444,8 +461,11 @@ class ContentAudit(HTMLParser):
             self.in_body = True
         if tag == "a":
             href = dict(attrs).get("href")
-            if href and not href.startswith("#"):
-                self.links.add(href)
+            if href:
+                if href.startswith("#"):
+                    self.fragments.add(href[1:])
+                else:
+                    self.links.add(href)
 
     def handle_endtag(self, tag):
         if tag == "body":
@@ -494,7 +514,7 @@ def normalize_table_ids(writer) -> None:
 def write_pdf(path: Path, rendered_html: str) -> None:
     """Print the same HTML as the reader sees, retaining Unicode math and portable links."""
     from pypdf import PdfReader, PdfWriter
-    from pypdf.generic import NameObject, TextStringObject
+    from pypdf.generic import Fit, NameObject, TextStringObject
 
     browsers = [
         os.environ.get("CHROME_BIN"), shutil.which("chromium"), shutil.which("chromium-browser"),
@@ -536,6 +556,17 @@ def write_pdf(path: Path, rendered_html: str) -> None:
         if expected.signs - signs:
             raise ValueError(f"Mathematical signs lost in print: {expected.signs - signs}")
         writer = PdfWriter(clone_from=reader)
+        destinations = {str(name).lstrip("/"): dest for name, dest in reader.named_destinations.items()}
+        linked_chapters = [(anchor, title) for anchor, title in CHAPTERS if anchor in expected.fragments]
+        if linked_chapters:
+            writer.root_object.pop("/Outlines", None)
+        for anchor, title in linked_chapters:
+            if anchor not in destinations:
+                raise ValueError(f"Chapter has no printed destination: {title}")
+            destination = destinations[anchor]
+            page = reader.get_destination_page_number(destination)
+            writer.add_outline_item(title=title, page_number=page,
+                                    fit=Fit(destination.typ, destination.dest_array[2:]))
         links = set()
         for page in writer.pages:
             for ref in page.get("/Annots", []):
