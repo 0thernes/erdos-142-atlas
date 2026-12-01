@@ -13,7 +13,7 @@ class PagesTests(unittest.TestCase):
     def test_public_credit_and_evidence(self):
         import build_site
 
-        page = build_site.current_status_html()
+        page, _, _ = build_site.build()
         self.assertIn("multi-AI", build_site.CREDIT)
         self.assertNotIn("Opus", build_site.CREDIT)
         register = json.loads((build_site.ROOT / "grok-dossier/pages/contributors.json").read_bytes())

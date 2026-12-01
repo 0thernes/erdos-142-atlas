@@ -652,7 +652,7 @@ A proposed Lean proof becomes evidence once the stated target compiles and its a
 | M29 | issue | Illogical | open | derived | discipline |
 | MC04 | issue | Distorted | open | computer-assisted | add a tightness check to the constraint_cores verifier and refresh the three witnesses |
 | MC23 | issue | Meta | fixed | verified | replay the scanner controls and retain the historical finding |
-| MC30 | issue | Meta | open | verified | either the owning lane re-spells the slug when it commits the map, or the upstream standard grows a data-slug exemption; until then A24 reports one false positive and no other item fails |
+| MC30 | issue | Meta | open | verified | Replay both checklist implementations on a clean release, and inspect any separately submitted research map when it enters the tracked tree. |
 | NOV01 | issue | Meta | open | verified | add the gate to CI; fix the GA16 allow-window false positive |
 | RV01 | issue | N-flow | accepted | computer-assisted | Compare submaximal counts against additional independent enumerators. |
 | S04 | issue | Illogical | open | verified | document schema |
@@ -721,8 +721,8 @@ A proposed Lean proof becomes evidence once the stated target compiles and its a
 
 | leading verb | rows |
 |---|---:|
-| other | 494 |
-| replay | 74 |
+| other | 493 |
+| replay | 75 |
 | keep | 29 |
 | extend | 15 |
 | re-derive | 14 |

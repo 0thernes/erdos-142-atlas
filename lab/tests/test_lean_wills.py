@@ -47,8 +47,11 @@ class LeanWillTests(unittest.TestCase):
             ("bound", "BOUND_ZOO.csv", ","),
             ("certificate", "grok-dossier/certs/inventory.tsv", "\t"),
         ):
-            self.assertTrue((ROOT / path).is_file(), path)
-            expected.extend((kind, row["id"]) for row in LW.read_rows(ROOT / path, delimiter))
+            with self.subTest(kind=kind):
+                self.assertTrue((ROOT / path).is_file(), path)
+                source = LW.read_rows(ROOT / path, delimiter)
+                self.assertTrue(source, f"empty source register: {path}")
+                expected.extend((kind, row["id"]) for row in source)
         self.assertCountEqual([(row["kind"], row["id"]) for row in rows], expected)
 
     def test_identifiers_are_unique(self) -> None:

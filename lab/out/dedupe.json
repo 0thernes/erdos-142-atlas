@@ -20159,14 +20159,14 @@
       "seat": "MCode",
       "zone": "Meta",
       "cls": "issue",
-      "statement": "A24 (core) fails again, and the cause is a LABEL rather than a credential. The Grok-lane map file research_notes/Erdos 142 Opus research dossier/reconciled/D2GS_map.csv carries the research slug sk-code-banned-1ull-2b-a-popcount-banned, whose long tail matches the AWS-key pattern in the vendored hygiene check. It is a slug for a comparison label and there is no secret behind it. The earlier instance of this failure, a credential-shaped run of characters inside the Base64 text of an embedded PNG, is closed as MC23; this instance differs in kind, since it lives in a data file as an identifier, and it is still open because the file belongs to another lane and was being generated when the audit ran. The fix is to spell the slug so that it cannot match a credential pattern, or to have the upstream standard skip data slugs, not to weaken the vendored scanner.",
+      "statement": "The original A24 scan identified a research comparison label in the Grok lane's in-progress D2GS_map.csv. Its spelling matched the scanner's generic sk prefix rule. The next round found that reproducing the label itself in this register also triggered A24 in generated copies. The linked historical row preserves the exact spelling. MC23 records the separate earlier image-data false positive.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "verified",
       "evidence": [
-        "A24 output of scripts/Audit-Repo.ps1 on this checkout",
-        "MC23 for the closed historical instance",
-        "a byte-level scan of all 1865 tracked and untracked files finds exactly one match, this slug"
+        "MC23",
+        "Original MC30 row and scan scope (1,865 tracked and untracked paths): https://github.com/0thernes/erdos-142-atlas/blob/9e891757618ebbf5232ceabf611d52ecddccb169/FINDINGS.tsv#L558",
+        "scripts/Audit-Repo.ps1 hygiene rule"
       ],
       "confidence": 0.5,
       "supports": [],
@@ -20185,7 +20185,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "c9662df5b4c53277e43d5226704c86fc1e95b6a7af2c0d58ce4af36d68c882ad",
+      "fingerprint_hash": "5cd2cba67da713b2d4bdfdb7d7690c29de1a69044c7a01c30d5f3318a80375ec",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
