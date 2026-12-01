@@ -93,6 +93,7 @@ BOUNDS.extend([
     ("K5B25", "beta_5(25)", "5/9 <= beta_5(25) <= 5/8 < 16/25", "Atlas strict-prefix enumeration and period-27 witness", "two-sided", "the exact density drops at 25; 8 f_{5,25}(n) <= 5n+42", "computer-assisted", "lab/atlas_review_20261130/k5-cutoff25.md"),
     ("K5B7", "beta_5(D), 7 <= D <= 24", "beta_5(D) = 16/25; 25 f_{5,D}(n) <= 16n+96 with equality at n=19", "Atlas interval check; published cyclic capacity alpha(25,5)=16", "exact", "independent binary and gap-based upper checks; period-25 lower witness", "computer-assisted", "lab/atlas_review_20261130/k5-cutoff7.md"),
     ("NW6B1", "beta_3(D) for 52<=D<=64", "14/65 <= beta_3(D) <= 11/48 < 3/13", "Neon upper; Astra and parallel periodic lower witnesses", "two-sided", "sharp plateau endpoint 51 and certified width 43/3120 at 52", "computer-assisted", "lab/astra_prefix_crosscheck/cutoff52-lower.md"),
+    ("GRB205", "beta_4(22)", "11/27 <= beta_4(22) <= 13/31", "Neon lower witness and Grok upper certificate, 2026", "two-sided", "31 f_{4,22}(n) <= 13n+178; NW6B2 retains the earlier finite certificate", "computer-assisted", "grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lean-core/GrokFinite.lean; GR205"),
     ("NW6B2", "beta_4(D), D from 11 to 22", "27/56 at 11, 33/70 at 12..13, 8/17 at 14..16, 5/11 at 17..21, and [11/27,7/16] at 22", "Neon 2026", "exact and two-sided", "four-term cutoff words and uniform finite surplus inequalities", "computer-assisted", "neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt"),
     ("AHB01", "H_4 and (Z/4Z)^3, four distinct right-power progression sites", "32/64 versus 36/64, gap 1/16", "MCode and independent atlas replay; abelian value Elsholtz-Pach 2020", "exact", "right powers on 64 sites vs the equal-order abelian model", "computer-assisted", "lab/astra_heisenberg/README.md; doi:10.1007/s10623-020-00769-0"),
     ("ASB14", "beta_3(39..51)", "beta_3(D) = 3/13 exactly for every 39 <= D <= 51; D=52 is the first unresolved cutoff", "Astra 2026-12-01 (cutoff-39 positive-prefix certificate + period-52 witness)", "exact", "13 f_39(n) <= 3n + 85; 11,481,450 histories, 11,504,656 queue visits, 11,503,082 verified inequalities, max label 85; the period-52 word 0,1,3,7,8,10,18,32,37,38,41,43 gives the lower bound and fails at step 52", "computer-assisted", "lab/astra_prefix_crosscheck/cutoff39.md; lab/astra_prefix_crosscheck/cutoff39.tsv"),
@@ -961,6 +962,11 @@ add("ANOTATION", "conflict", "Meta",
     "The prose guide now points to the single paper symbol table. It distinguishes rounding a descriptive approximation to nearest from rounding the endpoints of a rigorous interval outward. Register handoffs use the next-action field. Corrects: GR209.",
     "docs/NOTATION.md; papers/suite/common/notation.md; papers/suite/tools/check_numbers.py; lab/tests/test_registry_schema.py",
     "Check interval containment in the printed tables on each rebuild.", "fixed", "verified")
+
+add("ACROSS22", "gap", "D-flow",
+    "At four-term cutoff 22 the two certified affine upper bounds cross at length 34. The bound with slope 13/31 gives a strictly smaller integer cap at every length from 78 onwards. Both integer caps are 38 at length 77.",
+    "lean/CertificateGap.lean: cutoff22_affine_crossover and cutoff22_strict_tail; NW6B2; GR205; papers/suite/FRONTIER-ADDENDUM.md",
+    "The comparison concerns two upper certificates. The exact cutoff density is open.", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

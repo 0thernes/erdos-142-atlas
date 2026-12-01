@@ -69,6 +69,32 @@ theorem row_gap {p q offset : Nat} (hq : 0 < q) (slope : 54*q ≤ p*211)
   have := cert n
   omega
 
+/-- Compare the unrounded upper certificates of Neon and Grok at four-term cutoff 22.
+    The smaller asymptotic slope becomes at least as strong at length 34. -/
+theorem cutoff22_affine_crossover (n : Nat) :
+    16 * (13*n+178) ≤ 31 * (7*n+82) ↔ 34 ≤ n := by omega
+
+/-- After rounding down to integers, strict improvement is permanent from 78.
+    The two integer bounds are both 38 at length 77. -/
+theorem cutoff22_strict_tail (N : Nat) :
+    (∀ n, N ≤ n → (13*n+178)/31 < (7*n+82)/16) ↔ 78 ≤ N := by
+  constructor
+  · intro h
+    by_cases below : N ≤ 77
+    · have h77 := h 77 below
+      omega
+    · omega
+  · intro h n hn
+    by_cases large : 90 ≤ n
+    · omega
+    · have small : ∀ i : Fin 12,
+          (13*(78+i.val)+178)/31 < (7*(78+i.val)+82)/16 := by decide
+      let i : Fin 12 := ⟨n-78, by omega⟩
+      have hi : 78+i.val = n := by dsimp [i]; omega
+      simpa only [hi] using small i
+
+#print axioms cutoff22_affine_crossover
+#print axioms cutoff22_strict_tail
 #print axioms r_subadditive
 #print axioms floor_gain
 #print axioms row_gap

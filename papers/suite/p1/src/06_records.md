@@ -68,7 +68,7 @@ Table 4. Per-site values (upper bounds on the limiting density of each relaxatio
 |---|---|---|---|
 | basic LP ($x_a+x_b+x_c\le2$) | $2/3$ (constant point feasible) | never | elementary |
 | $\mathrm{SA}_1$ | exactly $4/7$ for $N\ge11$ | never | Thm 5.10 |
-| first PSD lift $G$ | exactly $1/2$ | never | Thm 5.11 |
+| first PSD lift $\mathrm{SA}_1^+$ | exactly $1/2$ | never | Thm 5.11 |
 | $\mathrm{SA}_{R2}=U$ | $\le123372457/260000000=0.47450945$ | 17 | Thm 5.13 |
 | Lasserre $L_2$ | $\le L_2(23)/23\approx0.403162$ | 17 | Prop. 5.14$^{a}$ |
 | $r_3(N)/N$ | $\to0$ | 17 ($8/17$) | Roth |

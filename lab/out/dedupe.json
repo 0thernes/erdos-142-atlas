@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 572,
-    "merged_claims": 572,
+    "input_claims": 573,
+    "merged_claims": 573,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 555,
+      "in": 556,
       "out": 15,
       "unknown": 0,
       "conflict": 2
@@ -494,7 +494,7 @@
   ],
   "stratification": {
     "counts": {
-      "object": 242,
+      "object": 243,
       "construction": 55,
       "asymptotic": 118,
       "meta": 157
@@ -19023,6 +19023,43 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "c84cd9b7fdb016819d57549eb36ea04a7b3c222dfdd8fb9d327872c40fe54f3b",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "ACROSS22",
+      "seat": "GLM",
+      "zone": "D-flow",
+      "cls": "gap",
+      "statement": "At four-term cutoff 22 the two certified affine upper bounds cross at length 34. The bound with slope 13/31 gives a strictly smaller integer cap at every length from 78 onwards. Both integer caps are 38 at length 77.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "GR205",
+        "NW6B2",
+        "lean/CertificateGap.lean: cutoff22_affine_crossover and cutoff22_strict_tail",
+        "papers/suite/FRONTIER-ADDENDUM.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:ACROSS22",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "bb8e9675969dd5667d6ae7a600822ff3adadbeb6e68b75198b258a82dc591261",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
