@@ -64,3 +64,7 @@ The default partition balances the recorded checking times. To reproduce the ori
 `--output` on a filesystem supporting local file locks and atomic replacement. Concurrent attempts
 at a case can repeat the computation, and the checkpoint retains one current success for that case.
 An interrupted write leaves the previous checkpoint readable. A stale or failed entry is retried.
+
+## December 1 full replay
+
+**Computer-assisted.** Two overlapping runs on one workstation supplied fresh receipts for all 312 archived upper-threshold cases. One stream checked 57 cases and the other checked 295, with 40 in common. The combined run matched all 936 formula, DRUP and LRAT digests. The proofs totaled 6,714,592,070 LRAT bytes. Each accepted case required successful exits and affirmative status lines from both checkers. On an empty LRAT control, CakeML exited zero without its affirmative verdict; the replay rejected it. The [run receipt](full-replay-20261201.json) records the six input hashes, checker versions, disjoint selection of cases from the two streams and the ordered digest. Reproduce the individual cases with the commands above.
