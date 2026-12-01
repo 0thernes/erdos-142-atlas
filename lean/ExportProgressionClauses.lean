@@ -1,7 +1,7 @@
 import ProgressionClauses
 
 /-- Emit the signed DIMACS progression rows for every finite case in the four
-G2 tables. Cardinality rows are reconstructed separately by the Python checker. -/
+G2 tables. ExportG2Counter emits the matching cardinality rows. -/
 def main : IO Unit := do
   for (k, lastN) in [(3, 77), (4, 67), (5, 102), (6, 80)] do
     for n in [1:lastN+1] do

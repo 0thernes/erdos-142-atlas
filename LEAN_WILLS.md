@@ -158,7 +158,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | LC_TOP |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | R3_212 |  |  | reported | reported | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | R3_43_MODEL |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
-| SAT312 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | replay the 312 finite upper-bound certificates; formalize the remaining cardinality and DIMACS obligations after the progression-clause theorem |
+| SAT312 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | replay the 312 finite upper-bound certificates; prove that first-use numbering, DIMACS serialization and parsing preserve the typed clause semantics |
 | SA_R2 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates |
 | SA_R2_GROK |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | W20_34 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
@@ -282,7 +282,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | REG01 | bug | Meta | fixed | verified | FINDINGS.tsv | commit the regenerated register; add a CI git-diff fixed-point step |
 | S01 | bug | Illogical | open | verified | FINDINGS.tsv | add 3 <= k |
 | S21 | bug | Illogical | open | proof-checked | FINDINGS.tsv | add 3<=k |
-| AAR10 | concern | Uncanny Valley | accepted | computer-assisted | FINDINGS.tsv | formalize both directions of the sequential counter and its DIMACS serialization |
+| AAR10 | concern | Uncanny Valley | accepted | computer-assisted | FINDINGS.tsv | prove that first-use auxiliary numbering and DIMACS serialization preserve the typed clause interpretation |
 | ADBL3 | concern | Distorted | accepted | derived | FINDINGS.tsv | exclude isolated losses using the actual progression constraints |
 | AS06 | concern | Unknown | accepted | paper-only | FINDINGS.tsv | external computation not locally replayed |
 | AX16 | concern | Bizarre | open | computer-assisted | FINDINGS.tsv | extend N; test the GOE ratio and entanglement scaling |
@@ -309,7 +309,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | GR46 | concern | Uncanny Valley | open | verified | FINDINGS.tsv | label every mention |
 | GR58 | concern | Psycho | open | speculation | FINDINGS.tsv | assign a rotating hostile seat (MERGE_PROTOCOL 6 suggests it but nobody holds it) |
 | GR63 | concern | Creepy | open | derived | FINDINGS.tsv | enforce lower-label-wins |
-| GR70 | concern | Uncanny Valley | open | derived | FINDINGS.tsv | second independent encoder (e.g. totalizer vs seqcounter) and compare CNF-level results |
+| GR70 | concern | Uncanny Valley | open | derived | FINDINGS.tsv | prove correctness of first-use numbering and of DIMACS serialization and parsing |
 | M07 | concern | Unreasonable | open | derived | FINDINGS.tsv | numerics |
 | M19 | concern | Psycho | open | reported | FINDINGS.tsv | audit |
 | M30 | concern | Distorted | open | derived | FINDINGS.tsv | control |
@@ -831,7 +831,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | P5.22 | lean | P1 §5 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: game-tree search output; same obstacle as 5.21 |
 | P5.7 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: beta3(12) itself rests on the certificate verifier |
 | P5.8 | lean | P1 §5 | statement | reported | grok-dossier/lean-coverage/coverage.tsv | supply the proof, or state the missing input as an explicit hypothesis and record it as a conditional claim The note says: depends on an unrefereed analytic bound; proof needs real-analysis estimates not yet written |
-| RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Lean proves the progression-clause semantics for subsets of the interval (Erdos142Sat.satisfies_rows_iff_apFree). The cardinality encoding and DIMACS serialization remain outside that proof. The upper-bound receipts use the HOL4-verified cake_lpr. |
+| RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: G2SequentialCounter.g2_model_iff proves the progression and cardinality semantics for the typed clauses. Numbering and serialization reproduce the 312 archived hashes. General correctness of numbering, byte serialization and parsing remains open. The upper-bound receipts use the HOL4-verified cake_lpr. |
 | T5.10 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: the matching dual (upper) certificate is checked in exact rationals by Python, not Lean |
 | T5.11 | lean | P1 §5 | open | reported | grok-dossier/lean-coverage/coverage.tsv | review the row and record the next move The note says: The external rational certificates in lab/astra_psd_onset and lab/astra_psd_cut establish the threshold and bound the first separated value. A Lean proof of the separation theorem is open. |
 | T5.13 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Neon and Eshkol check the rational duals externally. The SA value and all four conjuncts of L5.12 are proved in Lean. A general dual-certificate checker for this LP is open. |
@@ -1330,7 +1330,7 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 530 |
+| other | 528 |
 | keep | 433 |
 | replay | 83 |
 | close | 30 |
@@ -1341,9 +1341,9 @@ Colliding identifiers: **18**.
 | record | 11 |
 | cite | 10 |
 | search | 10 |
+| prove | 9 |
 | compute | 8 |
 | wait | 8 |
-| prove | 7 |
 | test | 7 |
 | build | 5 |
 | finish | 5 |
