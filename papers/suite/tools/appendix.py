@@ -9,6 +9,7 @@ import hashlib
 import json
 import pathlib
 import platform
+import shutil
 import subprocess
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 SUITE = ROOT / "papers/suite"
@@ -44,14 +45,15 @@ def tool_version(command):
 def appendices(source_commit):
     commit = git("rev-parse", "--verify", "--end-of-options", source_commit + "^{commit}").decode().strip()
     paths = git("ls-tree", "-rz", "--name-only", commit).decode("utf-8").split("\0")
-    environment = ", ".join([tool_version(["pandoc", "--version"]), tool_version(["xelatex", "--version"]),
+    engine = "xelatex" if shutil.which("xelatex") else "tectonic"
+    environment = ", ".join([tool_version(["pandoc", "--version"]), tool_version([engine, "--version"]),
                              tool_version(["dot", "-V"]), "Python " + platform.python_version()])
     documents = {}
     cited_paths = set()
     for paper, groups in ITEMS.items():
         lines = ["# Appendix A. Artifact digests {.unnumbered}", "",
                  f"These SHA-256 values identify Git blob bytes at source commit `{commit}`. "
-                 "The release tag also contains the rendered papers and finalized manifests.", ""]
+                 "The source commit identifies the input artifacts for this rendering.", ""]
         for subject, patterns in groups:
             lines.extend([f"**{subject}.**", ""])
             for pattern in patterns:

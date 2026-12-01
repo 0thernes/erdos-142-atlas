@@ -7,7 +7,8 @@ Steps: tools/suite_data.py (facts, generated tables, figures), tools/appendix.py
 (per-paper artifact digests), then pandoc + citeproc + XeLaTeX for each paper.
 Generated tables are included with the marker  <!-- include: generated/NAME.md -->.
 """
-import re, shutil, subprocess, sys
+import re, shutil, subprocess, sys, tempfile
+from functools import cache
 from pathlib import Path
 
 SUITE = Path(__file__).resolve().parent
@@ -32,9 +33,15 @@ HEADER = r"""\usepackage{etoolbox}
 def run(cmd, **kw):
     subprocess.run(cmd, check=True, **kw)
 
+@cache
+def full_commit(short_ref):
+    return subprocess.check_output(["git", "rev-parse", "--verify", short_ref + "^{commit}"],
+                                   cwd=ROOT, text=True).strip()
+
 def expand(text):
     import json
     facts = json.loads((SUITE / "generated/facts.json").read_text(encoding="utf-8"))["facts"]
+    facts["commit"] = full_commit(facts["commit"])
     pj = SUITE / "generated/pages.json"
     facts["pages"] = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else {}
     def inc(m):
@@ -69,7 +76,16 @@ def number_md(front, body):
 def build(key):
     stem, short = PAPERS[key]
     src = sorted((SUITE / key / "src").glob("*.md"))
-    tmp = SUITE / key / "_build"; tmp.mkdir(exist_ok=True)
+    scratch = ROOT / ".tmp"
+    scratch.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="e142-paper-", dir=scratch) as staging:
+        return render(stem, short, src, Path(staging))
+
+
+def render(stem, short, src, tmp):
+    engine = shutil.which("xelatex") or shutil.which("tectonic")
+    if engine is None:
+        raise RuntimeError("A matching PDF and Markdown edition requires XeLaTeX or Tectonic")
     files = []
     for p in src:
         q = tmp / p.name; q.write_text(expand(p.read_text(encoding="utf-8")), encoding="utf-8"); files.append(str(q))
@@ -80,25 +96,38 @@ def build(key):
     front = Path(files[0]).read_text(encoding="utf-8")
     md = number_md(front, (tmp / "body.md").read_text(encoding="utf-8"))
     md = re.sub(r"\]\(figures/(\w+)\.pdf\)", r"](figures/\1.png)", md)
-    (SUITE / f"{stem}.md").write_text(md, encoding="utf-8", newline="\n")
-    engine = shutil.which("xelatex") or shutil.which("tectonic")
-    if engine is None:
-        print(stem, "PDF skipped (no xelatex/tectonic)")
-        n = 0
+    tectonic = Path(engine).stem.lower() == "tectonic"
+    family = ["-V", "mainfont=TeX Gyre Pagella", "-V", "mathfont=TeX Gyre Pagella Math", "-V", "monofont=DejaVu Sans Mono"]
+    if tectonic:
+        styles = "BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf"
+        family = ["-V", "mainfont=texgyrepagella-regular.otf", "-V", "mainfontoptions=" + styles,
+                  "-V", "mathfont=texgyrepagella-math.otf", "-V", "monofont=DejaVuSansMono.ttf"]
+    pdf = tmp / f"{stem}.pdf"
+    command = ["pandoc", *files, "-s", *common, "--number-sections", "--lua-filter", str(SUITE / "common/widths.lua"),
+               "--toc", "--toc-depth=2", "-V", "documentclass=article", "-V", "geometry:margin=2.2cm", "-V", "fontsize=10pt",
+               *family, "-V", "linkcolor=blue", "-V", "urlcolor=blue", "-H", str(tmp / "header.tex")]
+    if tectonic:
+        # Keep figure paths relative, including when the checkout path contains
+        # spaces, brackets and ampersands. Pandoc's PDF wrapper percent-escapes
+        # this path on Windows, which XeTeX then interprets as a comment.
+        shutil.copytree(SUITE / "figures", tmp / "figures")
+        run([*command, "-t", "latex", "-o", str(tmp / f"{stem}.tex")])
+        run([engine, f"{stem}.tex"], cwd=tmp)
     else:
-        run(["pandoc", *files, "-s", *common, "--number-sections", "--lua-filter", str(SUITE / "common/widths.lua"), "--toc", "--toc-depth=2",
-             f"--pdf-engine={engine}", "-V", "documentclass=article", "-V", "geometry:margin=2.2cm", "-V", "fontsize=10pt",
-             "-V", "mainfont=TeX Gyre Pagella", "-V", "mathfont=TeX Gyre Pagella Math", "-V", "monofont=DejaVu Sans Mono",
-             "-V", "linkcolor=blue", "-V", "urlcolor=blue", "-H", str(tmp / "header.tex"), "-o", str(SUITE / f"{stem}.pdf")])
-        n = 0
-        if shutil.which("pdfinfo"):
-            pages = subprocess.run(["pdfinfo", str(SUITE / f"{stem}.pdf")], capture_output=True, text=True).stdout
-            m = re.search(r"Pages:\s+(\d+)", pages)
-            if m:
-                n = int(m.group(1))
-    for f in tmp.iterdir(): f.unlink()
-    tmp.rmdir()
-    print(stem, n, "pages" if n else "(page count unavailable)")
+        run([*command, "--pdf-engine=xelatex", "-o", str(pdf)])
+    if shutil.which("pdfinfo"):
+        pages = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
+        n = int(re.search(r"Pages:\s+(\d+)", pages)[1])
+    else:
+        from pypdf import PdfReader
+        n = len(PdfReader(pdf).pages)
+    if n < 1:
+        raise ValueError(f"Empty PDF for {stem}")
+    markdown = tmp / f"{stem}.md"
+    markdown.write_text(md, encoding="utf-8", newline="\n")
+    pdf.replace(SUITE / pdf.name)
+    markdown.replace(SUITE / markdown.name)
+    print(stem, n, "pages")
     return n
 
 def record_pages(key, n):

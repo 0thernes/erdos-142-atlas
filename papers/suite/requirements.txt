@@ -1,3 +1,4 @@
 # Python packages for papers/suite/build.py (figures). Pinned to the versions used for the v0.4.0 build.
 matplotlib==3.11.2
 numpy==2.5.4
+pypdf==7.1.1

@@ -9,6 +9,7 @@ Deterministic apart from the commit id it records. Needs matplotlib and graphviz
 (papers/suite/requirements.txt).
 """
 import csv, json, re, subprocess, sys, importlib.util, shutil
+import runpy
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -67,6 +68,11 @@ fact("tracked_files", len(git("ls-files").splitlines()), "git ls-files")
 fact("commits", int(git("rev-list", "--count", "HEAD") or 0), "git rev-list --count HEAD")
 fact("tags", git("tag", "--list", "v*").split(), "git tag --list v*")
 fact("findings_rows", len(findings), "FINDINGS.tsv")
+fence_script = ROOT / "scripts/lean_sorry_fence_audit.py"
+fence = runpy.run_path(str(fence_script))["audit_all"]()
+fact("lean_fence", {key: fence[key] for key in
+                    ("proved_files", "proved_theorems", "proved_sorries", "fenced_files", "fenced_sorries")},
+     "scripts/lean_sorry_fence_audit.py at the paper's checked-out source revision")
 fact("findings_by_class", dict(sorted(Counter(r["class"] for r in findings).items())), "FINDINGS.tsv class")
 fact("findings_by_label", dict(sorted(Counter(r["label"] for r in findings).items())), "FINDINGS.tsv label")
 fact("findings_by_status", dict(sorted(Counter(r["status"] for r in findings).items())), "FINDINGS.tsv status")

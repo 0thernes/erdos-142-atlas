@@ -27,4 +27,10 @@
 
 **Figure and table conventions.** Every table has a numbered caption that states its source files and how many independent implementations stand behind each row. Exact values are printed as fractions or integers; decimals are rounded to the stated number of places and, for upper bounds, rounded upward (E24). Large integers carry thousands separators. A row computed by only one implementation is marked. The paper has no figures (the companion P4 carries the maps and charts): every quantity it reports is a finite exact value or a certified bound, and is printed in a table that can be checked line by line against the cited file.
 
-**References style.** Author–date (Chicago, via pandoc citeproc). Every entry was resolved mechanically (DOI through Crossref, arXiv identifier through its abstract page) on 30 November 2026; preprints are labelled as such in the text and are never described as refereed (E26). OEIS sequences and register rows are cited inline by identifier.
+**References style.** Author-date (Chicago, via pandoc citeproc). Every entry was resolved mechanically (DOI through Crossref, arXiv identifier through its abstract page) on 30 November 2026; preprints are labelled as such in the text and are never described as refereed (E26). OEIS sequences and register rows are cited inline by identifier.
+
+## Finite Lean checks {.unnumbered}
+
+`lean/FiniteFrontier.lean` kernel-checks the finite witnesses behind the cutoff-27 and cutoff-39 constructions: `period28_free_27`, `period28_fails_28`, `period52_free_51`, `period52_fails_52`, the counts `period28_ones = 8` and `period52_ones = 12`, and the density identities `8·7 = 2·28` and `12·13 = 3·52`. It also checks four small opposite-regime values (`r_4_7 = 5`, `r_4_6 = 5`, `r_4_8 = 6`, `r_5_9 = 8`) by exhaustive bitmask search.
+
+The proofs are `decide`; `lean/VerifyFiniteAxioms.lean` prints the `#print axioms` receipt. The finite theorems depend on `propext` only (the two count theorems on no axiom), with no `sorryAx` and no `Classical.choice`. The module is finite: it does not prove the upper inequality `13 f_39(n) ≤ 3n + 85`, and it says nothing asymptotic about `r_k(N)`.

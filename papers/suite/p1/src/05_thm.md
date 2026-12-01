@@ -111,7 +111,7 @@ Hence rounding $d^*$ to the nearest integer ($|\delta|\le1/2$) costs at most $\l
 
 **Proposition 5.19 (tautology).** The unconstrained statement "there exists $f:\mathbb N\to\mathbb N$ with $r_k(N)\sim f(N)$" is provable by $f:=r_k$. *Status:* K (Neon `FormalAudit.tautology_exploit_unconstrained_asymptotic`). The loophole was also flagged publicly by T. Bloom (X post of 28 Nov 2026, verified by the Grok seat).
 
-**Proposition 5.20 (a false comment in the patched statement).** In `lean/Erdos142Patched.lean`, rounding $N$ down to a power of two ("`Nat.log2` truncation") is *not* harmless for the relation `RelOne`: $\neg\,\mathrm{PatchedRelOne}(N\mapsto N,\;N\mapsto2^{\lfloor\log_2N\rfloor})$. *Status:* K (Neon `PatchedGrammarRefutation`). The patched statement itself still depends on `sorryAx` through two `sorry`s, which is expected: they are the open problem.
+**Proposition 5.20 (rounding and relative error).** Replacing $N$ by $2^{\lfloor\log_2 N\rfloor}$ can prevent relative error from tending to zero. Just below successive powers of two, the ratio of the rounded value to $N$ tends to $1/2$. Lean checks this obstruction in `PatchedGrammarRefutation`. The general conjecture in `lean/Erdos142Patched.lean` has one explicit `sorry`. Its specialization at $k=3$ invokes that same theorem. Both declarations depend on `sorryAx`.
 
 ## Groups and games
 
