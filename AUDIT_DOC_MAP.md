@@ -1,6 +1,6 @@
 # Document map
 
-Source: b91fb75f8e873bf32d300b36e5d080814a15e933.
+Source: fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -124,6 +124,7 @@ Source: b91fb75f8e873bf32d300b36e5d080814a15e933.
 - `grok-dossier/README.md` — grok-dossier: the Grok seat for Erdős #142
 - `grok-dossier/ROUND4_PROGRESS.md` — Round 4 progress (Grok seat)
 - `grok-dossier/ROUND5_PROGRESS.md` — Round 5 progress (Grok seat)
+- `grok-dossier/ROUND6_PROGRESS.md` — Round 6 progress (Grok seat)
 - `grok-dossier/SEATS_TODAY.md` — Today across seats (2026-11-30 PT)
 - `grok-dossier/SOURCES.md` — Grok seat — sources (live sweep)
 - `grok-dossier/TSOTCHKE_MAP.md` — Tsotchke repositories against Erdős #142: map, experiments, results
@@ -487,6 +488,8 @@ Source: b91fb75f8e873bf32d300b36e5d080814a15e933.
 - `seats/neon-report.md` — Seat Report — Neon 4 (Gemini) — Computation, Data, Verification & Hostile Audit
 - `seats/neon.md` — Seat: Neon 4 (Gemini) — Computation, Data, Verification
 - `seats/opus-report.md` — Seat report — Fable/Opus lane (Claude Opus 5.5 via Antigravity)
+- `site/README.md` — Site
+- `site/requirements.txt` — markdown-it-py==4.3.0
 - `tsotchke/REPO_MAP.md` — The Tsotchke Stack: 27 Repos, Mapped to Erdős #142
 - `tsotchke/readmes/Tsotchke-Corporation__.github.md` — <!-- README fetch failed: 404 -->
 - `tsotchke/readmes/Tsotchke-Corporation__GeoRefine.md` — GeoRefine codec
