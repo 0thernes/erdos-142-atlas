@@ -172,7 +172,8 @@ table code { font-size: .92em; }
 <div class="sitebar">
   <a class="brand" href="index.html">Erdős #142 Atlas</a>
   <nav aria-label="Site">
-    <a href="index.html">Dossier</a>
+    <a href="index.html">Home</a>
+    <a href="dossier.html">Dossier</a>
     <a href="papers.html">Papers</a>
     <a href="lean.html" aria-current="page">Lean</a>
     <a href="certificates.html">Certificates</a>
@@ -196,53 +197,53 @@ table code { font-size: .92em; }
 <div class="table-wrap" tabindex="0" role="region" aria-label="Lean coverage of formalizable claims"><table>
 <thead><tr><th>Id</th><th>Source</th><th>Statement</th><th>Status</th><th>Lean file</th></tr></thead>
 <tbody>
-<tr><td>L5.1</td><td>P1 §5</td><td>Lemma 5.1, existence of $\beta_k(D)$ (subadditivity, Fekete)</td><td>proved</td><td>grok-dossier/lean-ci/proofs/GrokStatements.lean: GrokStmt.f_subadditive, GrokStmt.tendsto_beta, GrokStmt.beta_le_div</td></tr>
+<tr><td>L5.1</td><td>P1 §5</td><td>Lemma 5.1, existence of β<sub>k</sub>(D) (subadditivity, Fekete)</td><td>proved</td><td>grok-dossier/lean-ci/proofs/GrokStatements.lean: GrokStmt.f_subadditive, GrokStmt.tendsto_beta, GrokStmt.beta_le_div</td></tr>
 <tr><td>L5.2</td><td>P1 §5</td><td>Lemma 5.2, strict-prefix reduction</td><td>partial</td><td>lab/atlas_review_20261130/StrictPrefix28.lean: strictBound_to_all (D = 28 instance); lab/atlas_review_20261130/FiveTermCutoffs.lean (k = 5, D = 7)</td></tr>
-<tr><td>T5.3</td><td>P1 §5</td><td>Theorem 5.3, the sandwich bounds for $\beta_3(D)$ in terms of $r<sub>3</sub>$</td><td>proved</td><td>GrokStmt.thm5_3 (both halves: GrokStmt.sandwich_lower, GrokStmt.sandwich_upper)</td></tr>
-<tr><td>T5.4</td><td>P1 §5</td><td>Theorem 5.4, finite certificate inequality $q\,f<sub>k,D</sub>(n)\le pn+M$</td><td>partial</td><td>GrokStmt.Stmt_Cert (statement); StrictPrefix28.cutoff28_interval and FiveTermCutoffs.cutoff7_interval (instances, conditional on the enumeration)</td></tr>
-<tr><td>T5.5</td><td>P1 §5</td><td>Theorem 5.5, no power law: $\log(1/\beta_3(D))=o(\log D)$</td><td>proved</td><td>GrokStmt.thm5_5 (from GrokStmt.beta_three_lower, GrokStmt.beta_three_le_one, GrokStmt.sandwich_lower, behrend_maxCard_three)</td></tr>
-<tr><td>T5.6</td><td>P1 §5</td><td>Theorem 5.6, certified ladder of $\beta_3(D)$</td><td>partial</td><td>GrokFinite.beta3_52_lower and beta3_52_bracket (decide); lean/FiniteFrontier.lean: period28_free_27, period52_free_51 (decide, witnesses at D = 27 and 51); CyclicDensity.word19_free (beta3(19) witness); StrictPrefix28 (D=28)</td></tr>
+<tr><td>T5.3</td><td>P1 §5</td><td>Theorem 5.3, the sandwich bounds for β<sub>3</sub>(D) in terms of r<sub>3</sub></td><td>proved</td><td>GrokStmt.thm5_3 (both halves: GrokStmt.sandwich_lower, GrokStmt.sandwich_upper)</td></tr>
+<tr><td>T5.4</td><td>P1 §5</td><td>Theorem 5.4, finite certificate inequality q f<sub>k,D</sub>(n)≤ pn+M</td><td>partial</td><td>GrokStmt.Stmt_Cert (statement); StrictPrefix28.cutoff28_interval and FiveTermCutoffs.cutoff7_interval (instances, conditional on the enumeration)</td></tr>
+<tr><td>T5.5</td><td>P1 §5</td><td>Theorem 5.5, no power law: log(1/β<sub>3</sub>(D))=o(log D)</td><td>proved</td><td>GrokStmt.thm5_5 (from GrokStmt.beta_three_lower, GrokStmt.beta_three_le_one, GrokStmt.sandwich_lower, behrend_maxCard_three)</td></tr>
+<tr><td>T5.6</td><td>P1 §5</td><td>Theorem 5.6, certified ladder of β<sub>3</sub>(D)</td><td>partial</td><td>GrokFinite.beta3_52_lower and beta3_52_bracket (decide); lean/FiniteFrontier.lean: period28_free_27, period52_free_51 (decide, witnesses at D = 27 and 51); CyclicDensity.word19_free (beta3(19) witness); StrictPrefix28 (D=28)</td></tr>
 <tr><td>P5.7</td><td>P1 §5</td><td>Proposition 5.7, the D=12 Roth escape</td><td>partial</td><td>GrokFinite.roth_escape_margin (decide; arithmetic margin)</td></tr>
-<tr><td>P5.8</td><td>P1 §5</td><td>Proposition 5.8, $r<sub>3</sub>/r<sub>m</sub>\to0$ for $m\ge65$ under Raghavan&#x27;s bound</td><td>statement</td><td>GrokStmt.Stmt_Prop5_8 (hypothesis FV142V.RaghavanBound)</td></tr>
+<tr><td>P5.8</td><td>P1 §5</td><td>Proposition 5.8, r<sub>3</sub>/r<sub>m</sub>→0 for m≥65 under Raghavan&#x27;s bound</td><td>statement</td><td>GrokStmt.Stmt_Prop5_8 (hypothesis FV142V.RaghavanBound)</td></tr>
 <tr><td>C5.9</td><td>P1 §5</td><td>Corollary 5.9, pointwise minimum, fixed-index liminf and upper-density estimate</td><td>proved</td><td>GrokStmt.cor5_9_pointwise, GrokStmt.cor5_9_of_prop5_8, GrokStmt.fixed_index_4096_from_estimates</td></tr>
-<tr><td>T5.10</td><td>P1 §5</td><td>Theorem 5.10, first-round Sherali–Adams value $4N/7$</td><td>partial</td><td>neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean: sa2_full_four_sevenths_barrier (feasible point, lower bound)</td></tr>
+<tr><td>T5.10</td><td>P1 §5</td><td>Theorem 5.10, first-round Sherali–Adams value 4N/7</td><td>partial</td><td>neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean: sa2_full_four_sevenths_barrier (feasible point, lower bound)</td></tr>
 <tr><td>T5.11</td><td>P1 §5</td><td>Theorem 5.11, first PSD separation</td><td>open</td><td>-</td></tr>
-<tr><td>L5.12</td><td>P1 §5</td><td>Lemma 5.12, subadditivity of $U$</td><td>proved</td><td>GrokU.U, GrokU.feasible, GrokU.U_one, GrokU.U_three, GrokU.U_subadditive, GrokU.r3_le_U, GrokU.lemma5_12, GrokU.feasible_indicator, GrokChallenges.Lemma5_12</td></tr>
-<tr><td>C5.4S</td><td>P1 §5 (unnamed corollary after T5.4)</td><td>strictness for every $n\ge45$: $E(n+211)-r<sub>3</sub>(n+211)\ge11$, and $E(n)&gt;r<sub>3</sub>(n)$ for $n\ge45$</td><td>partial</td><td>grok-dossier/lean-ci/proofs/GrokCor54.lean: GrokCor54.maxCard_subadditive, row_gap, ladder_slopes, gap11, cor54_strict; GrokChallenges.Cor54_strictness, GrokCor54.lineCert_of_card_bound, GrokCor54.lines_hold_on_claim, GrokCor54.window_holds_on_claim, GrokCor54.finiteStrict_of_claim, GrokCor54.E_211, GrokCor54.r3_211_le_43_of_claim</td></tr>
-<tr><td>T5.13</td><td>P1 §5</td><td>Theorem 5.13, $U(N)&lt;N/2$ for $N\ge17$; limit $\le123372457/260000000$</td><td>partial</td><td>GrokFinite.sa2_26 (decide; arithmetic of the bound)</td></tr>
+<tr><td>L5.12</td><td>P1 §5</td><td>Lemma 5.12, subadditivity of U</td><td>proved</td><td>GrokU.U, GrokU.feasible, GrokU.U_one, GrokU.U_three, GrokU.U_subadditive, GrokU.r3_le_U, GrokU.lemma5_12, GrokU.feasible_indicator, GrokChallenges.Lemma5_12</td></tr>
+<tr><td>C5.4S</td><td>P1 §5 (unnamed corollary after T5.4)</td><td>strictness for every n≥45: E(n+211)-r<sub>3</sub>(n+211)≥11, and E(n)&gt;r<sub>3</sub>(n) for n≥45</td><td>partial</td><td>grok-dossier/lean-ci/proofs/GrokCor54.lean: GrokCor54.maxCard_subadditive, row_gap, ladder_slopes, gap11, cor54_strict; GrokChallenges.Cor54_strictness, GrokCor54.lineCert_of_card_bound, GrokCor54.lines_hold_on_claim, GrokCor54.window_holds_on_claim, GrokCor54.finiteStrict_of_claim, GrokCor54.E_211, GrokCor54.r3_211_le_43_of_claim</td></tr>
+<tr><td>T5.13</td><td>P1 §5</td><td>Theorem 5.13, U(N)&lt;N/2 for N≥17; limit ≤123372457/260000000</td><td>partial</td><td>GrokFinite.sa2_26 (decide; arithmetic of the bound)</td></tr>
 <tr><td>P5.14</td><td>P1 §5</td><td>Proposition 5.14, order-two Lasserre</td><td>not formalizable now</td><td>-</td></tr>
 <tr><td>P5.15</td><td>P1 §5</td><td>Proposition 5.15, rounding the leading Behrend objective</td><td>partial</td><td>BehrendRounding.rounding_loss, BehrendRounding.nearest_loss_le, BehrendRounding.nearest_loss_small</td></tr>
-<tr><td>P5.16</td><td>P1 §5</td><td>Proposition 5.16, opposite regime $N\le2k$</td><td>partial</td><td>grok-dossier/lean-core/GrokFinite.lean: prop516_* (decide, every instance with k ≤ 5); lean/FiniteFrontier.lean: r_4_7, r_5_9 (decide)</td></tr>
-<tr><td>T5.17</td><td>P1 §5</td><td>Theorem 5.17, saturation numbers $s<sub>3</sub>$, $s<sub>4</sub>$</td><td>partial</td><td>neon4-dossier/lean/Neon4Erdos142/Saturation.lean, Base4Saturation.lean, Base5Saturation4.lean, ExactWitnesses.lean</td></tr>
+<tr><td>P5.16</td><td>P1 §5</td><td>Proposition 5.16, opposite regime N≤2k</td><td>partial</td><td>grok-dossier/lean-core/GrokFinite.lean: prop516_* (decide, every instance with k ≤ 5); lean/FiniteFrontier.lean: r_4_7, r_5_9 (decide)</td></tr>
+<tr><td>T5.17</td><td>P1 §5</td><td>Theorem 5.17, saturation numbers s<sub>3</sub>, s<sub>4</sub></td><td>partial</td><td>neon4-dossier/lean/Neon4Erdos142/Saturation.lean, Base4Saturation.lean, Base5Saturation4.lean, ExactWitnesses.lean</td></tr>
 <tr><td>T5.18</td><td>P1 §5</td><td>Theorem 5.18, library bridge (`APFree` and `IsAPOfLength`)</td><td>proved</td><td>neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean: oai_eq_fc_of_ge_two</td></tr>
 <tr><td>P5.19</td><td>P1 §5</td><td>Proposition 5.19, the unconstrained statement is a tautology</td><td>proved</td><td>FormalAudit.tautology_exploit_unconstrained_asymptotic</td></tr>
 <tr><td>P5.20</td><td>P1 §5</td><td>Proposition 5.20, false comment in the patched statement</td><td>proved</td><td>neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean: nat_log2_truncation_not_harmless_for_relOne</td></tr>
 <tr><td>P5.21</td><td>P1 §5</td><td>Proposition 5.21, Heisenberg versus abelian, order 64</td><td>not formalizable now</td><td>-</td></tr>
 <tr><td>P5.22</td><td>P1 §5</td><td>Proposition 5.22, Maker–Breaker 3-AP game</td><td>not formalizable now</td><td>-</td></tr>
-<tr><td>E12</td><td>P1 §8</td><td>erratum E12, the integer $27<sup>11</sup>$</td><td>decide</td><td>GrokFinite.erratum_E12</td></tr>
-<tr><td>E19</td><td>P1 §8</td><td>erratum E19, $r<sub>4</sub>(7)=5$ refutes the OP01 formula</td><td>decide</td><td>GrokFinite.erratum_E19</td></tr>
+<tr><td>E12</td><td>P1 §8</td><td>erratum E12, the integer 27<sup>11</sup></td><td>decide</td><td>GrokFinite.erratum_E12</td></tr>
+<tr><td>E19</td><td>P1 §8</td><td>erratum E19, r<sub>4</sub>(7)=5 refutes the OP01 formula</td><td>decide</td><td>GrokFinite.erratum_E19</td></tr>
 <tr><td>E24</td><td>P1 §8</td><td>erratum E24, rounding direction of 109452849/230000000</td><td>decide</td><td>GrokFinite.erratum_E24</td></tr>
 <tr><td>E29</td><td>P1 §8</td><td>erratum E29, rounding direction of 22829073/47500000</td><td>decide</td><td>GrokFinite.erratum_E29</td></tr>
-<tr><td>E13</td><td>P1 §8</td><td>erratum E13, twin sets allow $A=B$</td><td>not formalizable now</td><td>-</td></tr>
-<tr><td>E14</td><td>P1 §8</td><td>erratum E14, 11 values listed for 17 values of $N$</td><td>not formalizable</td><td>-</td></tr>
-<tr><td>E21</td><td>P1 §8</td><td>erratum E21, $s<sub>3</sub>(N)\le4\sqrt N$</td><td>partial</td><td>see T5.17</td></tr>
+<tr><td>E13</td><td>P1 §8</td><td>erratum E13, twin sets allow A=B</td><td>not formalizable now</td><td>-</td></tr>
+<tr><td>E14</td><td>P1 §8</td><td>erratum E14, 11 values listed for 17 values of N</td><td>not formalizable</td><td>-</td></tr>
+<tr><td>E21</td><td>P1 §8</td><td>erratum E21, s<sub>3</sub>(N)≤4√N</td><td>partial</td><td>see T5.17</td></tr>
 <tr><td>E07</td><td>P1 §8</td><td>erratum E07, a nonvanishing rounding penalty in the leading objective is excluded</td><td>proved</td><td>BehrendRounding.nearest_loss_small</td></tr>
 <tr><td>E10</td><td>P1 §8</td><td>erratum E10, the EHPS constant</td><td>not formalizable now</td><td>-</td></tr>
 <tr><td>EPROV</td><td>P1 §8</td><td>errata E01-E06, E08, E09, E11, E15-E18, E20, E22, E23, E25-E28, E30-E32 and P-1, P-3-P-6 (24 + 5 rows)</td><td>not formalizable</td><td>-</td></tr>
 <tr><td>P-2</td><td>P1 §8</td><td>paper erratum P-2, upper-bound decimals rounded down</td><td>decide</td><td>GrokFinite.erratum_P2</td></tr>
-<tr><td>P-7</td><td>P1 §8</td><td>paper erratum P-7, limit bound from $N=26$</td><td>decide</td><td>GrokFinite.sa2_26</td></tr>
-<tr><td>B3.22L</td><td>P1 Tab. 2</td><td>$\beta_4(22)\ge16/39$ (32 sites in period 78)</td><td>decide</td><td>Period78.modular, Period78.admissible, Period78.prefix_lower, Period78.lower</td></tr>
-<tr><td>B3.22U</td><td>P1 Tab. 2</td><td>$\beta_4(22)=16/39$ and $39f<sub>4,22</sub>(n)\le16n+236$</td><td>partial</td><td>Cutoff22Block.cutoff22_affine_of_blocks, Period78.exact_of_upper, Period78.intercept_sharp</td></tr>
-<tr><td>B3.23L</td><td>P1 Tab. 2</td><td>$\beta_4(26)\ge11/27$ (11 sites in period 27)</td><td>proved</td><td>Cutoff23Plateau.modular, Cutoff23Plateau.admissible, Cutoff23Plateau.prefix_lower, Cutoff23Plateau.cutoff27_prefix_iff</td></tr>
-<tr><td>B3.23U</td><td>P1 Tab. 2</td><td>$\beta_4(D)=11/27$ for $23\le D\le26$</td><td>partial</td><td>Cutoff23Plateau.affine, Cutoff23Plateau.exact_of_upper, Cutoff23Plateau.intercept_sharp, Cutoff23Plateau.drop_from_cutoff22</td></tr>
-<tr><td>RKFIN</td><td>P1 Tab. 3</td><td>finite values of $r<sub>k</sub>(N)$</td><td>partial</td><td>GrokFinite r3_1 … r3_12, r4_1 … r4_11, r5_1 … r5_11 (decide); larger N by cake_lpr-verified UNSAT proofs (312/312)</td></tr>
+<tr><td>P-7</td><td>P1 §8</td><td>paper erratum P-7, limit bound from N=26</td><td>decide</td><td>GrokFinite.sa2_26</td></tr>
+<tr><td>B3.22L</td><td>P1 Tab. 2</td><td>β<sub>4</sub>(22)≥16/39 (32 sites in period 78)</td><td>decide</td><td>Period78.modular, Period78.admissible, Period78.prefix_lower, Period78.lower</td></tr>
+<tr><td>B3.22U</td><td>P1 Tab. 2</td><td>β<sub>4</sub>(22)=16/39 and 39f<sub>4,22</sub>(n)≤16n+236</td><td>partial</td><td>Cutoff22Block.cutoff22_affine_of_blocks, Period78.exact_of_upper, Period78.intercept_sharp</td></tr>
+<tr><td>B3.23L</td><td>P1 Tab. 2</td><td>β<sub>4</sub>(26)≥11/27 (11 sites in period 27)</td><td>proved</td><td>Cutoff23Plateau.modular, Cutoff23Plateau.admissible, Cutoff23Plateau.prefix_lower, Cutoff23Plateau.cutoff27_prefix_iff</td></tr>
+<tr><td>B3.23U</td><td>P1 Tab. 2</td><td>β<sub>4</sub>(D)=11/27 for 23≤ D≤26</td><td>partial</td><td>Cutoff23Plateau.affine, Cutoff23Plateau.exact_of_upper, Cutoff23Plateau.intercept_sharp, Cutoff23Plateau.drop_from_cutoff22</td></tr>
+<tr><td>RKFIN</td><td>P1 Tab. 3</td><td>finite values of r<sub>k</sub>(N)</td><td>partial</td><td>GrokFinite r3_1 … r3_12, r4_1 … r4_11, r5_1 … r5_11 (decide); larger N by cake_lpr-verified UNSAT proofs (312/312)</td></tr>
 <tr><td>FC142</td><td>P1 §5</td><td>Erdős #142 itself (patched statement)</td><td>statement</td><td>lean/ (patched statement; depends on sorryAx)</td></tr>
 </tbody>
 </table></div>
 </article>
 <footer class="colophon">
   <p>AI-assisted working document, not peer-reviewed. Generated by <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/site/build_site.py"><code>site/build_site.py</code></a> from the live registers at this revision.</p>
-  <p><a href="index.html">Back to the research dossier</a> · <a href="https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.7.0">v0.7.0 release</a> · <a href="#top">Back to top</a></p>
+  <p><a href="index.html">Front page</a> · <a href="dossier.html">Current dossier</a> · <a href="https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.7.0">v0.7.0 release</a> · <a href="#top">Back to top</a></p>
 </footer>
 </main>
 </div>

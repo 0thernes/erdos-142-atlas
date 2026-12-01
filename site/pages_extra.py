@@ -159,8 +159,8 @@ PRINCIPLES = [
      "The ten classes (bug, error, issue, problem, concern, dilemma, conflict, gap, hole, "
      "blindspot) say what kind of thing a row is. The labels (verified, proof-checked, "
      "computer-assisted, derived, reported, paper-only, conjecture, speculation, unverified) "
-     "say how much weight it carries. 'Verified' on a value means three separate things - the "
-     "density is right, the certificate is sound, the witness is tight - and the third is "
+     "say how much weight it carries. 'Verified' on a value means three separate things \u2014 the "
+     "density is right, the certificate is sound, the witness is tight \u2014 and the third is "
      "checked separately."),
     ("Every row carries a lean will.",
      "The next column is the smallest concrete move that would close, sharpen or retire the "
@@ -193,7 +193,7 @@ PRINCIPLES = [
      "regenerated from the registers, so the two can never disagree silently."),
     ("Nothing here improves a bound on r_k(N).",
      "The problem is open. The frontier this atlas maintains is a set of exact values, exact "
-     "certificates and exact gaps - a map of the answer's absence, with the errors kept."),
+     "certificates and exact gaps — a map of the answer's absence, with the errors kept."),
 ]
 
 

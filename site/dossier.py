@@ -1,0 +1,801 @@
+#!/usr/bin/env python3
+"""Generate the current, multi-system Erdős #142 Research Dossier (site/dossier.html).
+
+The 30 November historical narrative on the front page stays as written.  This page is
+the dated, current dossier: one self-contained HTML document (inline CSS and SVG, a few
+lines of inline script, no external fetches) assembled from the live registers.
+
+Every count on the page is computed here from the register files at build time, and every
+bounded-difference value is read from the register that holds it.  If a register row is
+missing, or a value no longer matches the register, the build stops instead of printing a
+stale number.  `python -B site/dossier.py --counts` prints the generated numbers as JSON.
+
+AI-assisted working document, not peer-reviewed.  Erdős Problem #142 is open.
+"""
+from __future__ import annotations
+
+import csv
+import html
+import json
+import re
+from collections import Counter
+from fractions import Fraction
+from pathlib import Path
+
+from notation import notate
+
+ROOT = Path(__file__).resolve().parents[1]
+NOTES = "research_notes/Erd\u0151s 142 Opus research dossier"
+REPORT = "reports/Erd\u0151s 142 Opus research dossier.md"
+TITLE = "Erd\u0151s #142 Research Dossier"
+EDITION = "1 December 2026 (Pacific Time)"
+
+# The systems the director credits, in his words.  Each must resolve to a lane, a platform
+# or an explicit "no evidence" entry in grok-dossier/pages/contributors.json.
+OWNER_NAMED = ["MiniMax", "GrokBot", "Codex", "Antigravity", "OpenCode Go", "GLM", "Abliterate",
+               "DeepSeek", "GPT", "Fable", "Opus", "Neon", "Grok"]
+
+
+def esc(text) -> str:
+    return html.escape(str(text), quote=True)
+
+
+# --------------------------------------------------------------------------- registers
+
+def _read_tsv(path: Path) -> list[dict]:
+    if not path.is_file():
+        raise SystemExit("missing register: %s" % path.relative_to(ROOT))
+    lines = [ln for ln in path.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+             if ln.strip() and not ln.startswith("#")]
+    header = lines[0].split("\t")
+    rows = []
+    for ln in lines[1:]:
+        parts = ln.split("\t")
+        parts += [""] * (len(header) - len(parts))
+        rows.append(dict(zip(header, parts[: len(header)])))
+    return rows
+
+
+def _read_csv(path: Path) -> list[dict]:
+    if not path.is_file():
+        raise SystemExit("missing register: %s" % path.relative_to(ROOT))
+    with path.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def zoo(root: Path = ROOT) -> dict[str, dict]:
+    return {row["id"]: row for row in _read_csv(root / "BOUND_ZOO.csv")}
+
+
+def register_counts(root: Path = ROOT) -> dict:
+    """Every count shown on the page, computed from the register files."""
+    findings = _read_tsv(root / "FINDINGS.tsv")
+    conflicts_seats = _read_tsv(root / "seats" / "CONFLICTS.tsv")
+    coverage = _read_tsv(root / "grok-dossier" / "lean-coverage" / "coverage.tsv")
+    inventory = _read_tsv(root / "grok-dossier" / "certs" / "inventory.tsv")
+    gaps = _read_csv(root / NOTES / "94_gaps_registry.csv")
+    conflicts = _read_csv(root / NOTES / "95_conflicts_register.csv")
+    claims = _read_csv(root / NOTES / "93_claims_ledger.csv")
+    merge = _read_csv(root / NOTES / "92_merge_log.csv")
+    bounds = _read_csv(root / "BOUND_ZOO.csv")
+
+    def count(rows, key):
+        return dict(Counter((r.get(key) or "").strip() for r in rows))
+
+    gap_open = sum(1 for r in gaps if r["status"] in ("open", "unknown"))
+    return {
+        "findings": {"rows": len(findings), "status": count(findings, "status"),
+                     "class": count(findings, "class"), "label": count(findings, "label"),
+                     "open_by_class": count([r for r in findings if r["status"] == "open"], "class")},
+        "seat_conflicts": {"rows": len(conflicts_seats), "status": count(conflicts_seats, "status")},
+        "coverage": {"rows": len(coverage), "status": count(coverage, "status")},
+        "inventory": {"rows": len(inventory), "label": count(inventory, "label")},
+        "gaps": {"rows": len(gaps), "status": count(gaps, "status"), "class": count(gaps, "class"),
+                 "severity": count(gaps, "severity"), "open_or_unknown": gap_open,
+                 "high_open": sum(1 for r in gaps if r["severity"] == "high"
+                                  and r["status"] in ("open", "unknown"))},
+        "conflicts": {"rows": len(conflicts), "status": count(conflicts, "status")},
+        "claims": {"rows": len(claims), "verify_status": count(claims, "verify_status"),
+                   "label": count(claims, "glm_label")},
+        "merge": {"rows": len(merge), "verdict": count(merge, "verdict"),
+                  "decision": count(merge, "decision")},
+        "bounds": {"rows": len(bounds), "label": count(bounds, "label")},
+    }
+
+
+# --------------------------------------------------------------------------- the ladder
+
+def _frac(text: str) -> Fraction:
+    return Fraction(text.strip())
+
+
+def _neon_k4_small(root: Path) -> dict[int, str]:
+    """beta_4(D) for D = 1..10 as printed in Neon's claim C38 (D <= 8 is Raff–Zeilberger's table)."""
+    text = (root / "neon4-dossier" / "CLAIMS.md").read_text(encoding="utf-8")
+    m = re.search(r"`D=1\.\.10` replays `([0-9/, ]+)`", text)
+    if not m:
+        raise SystemExit("neon4-dossier/CLAIMS.md: the D=1..10 four-term list was not found")
+    values = [v.strip() for v in m.group(1).split(",")]
+    if len(values) != 10:
+        raise SystemExit("neon4-dossier/CLAIMS.md: expected ten four-term values")
+    return {d: v for d, v in enumerate(values, 1)}
+
+
+def _zoo_has(row: dict, *needles: str) -> None:
+    text = row["bound"].replace(" ", "")
+    for needle in needles:
+        if needle.replace(" ", "") not in text:
+            raise SystemExit("BOUND_ZOO %s no longer states %s: %s" % (row["id"], needle, row["bound"]))
+
+
+def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
+    """Segments of the bounded-difference ladder, each read from its register.
+
+    A segment is {lo, hi, low, high, exact, source, ref, label, credit}.  `low` and `high`
+    are Fractions; `exact` means low == high.  The checks raise if a register disagrees.
+    """
+    z = zoo(root)
+    out: dict[int, list[dict]] = {3: [], 4: [], 5: []}
+
+    def seg(k, lo, hi, low, high, source, ref, label, credit):
+        out[k].append({"lo": lo, "hi": hi, "low": _frac(low), "high": _frac(high),
+                       "exact": _frac(low) == _frac(high), "source": source, "ref": ref,
+                       "label": label, "credit": credit})
+
+    # k = 3, D = 1..18: the canonical lab table (Raff–Zeilberger printed through 17).
+    beta3 = {int(r["D"]): r["beta"] for r in _read_csv(root / "lab" / "out" / "beta3.csv")}
+    if sorted(beta3) != list(range(1, 19)):
+        raise SystemExit("lab/out/beta3.csv must hold D = 1..18")
+    run_lo = 1
+    for d in range(1, 19):
+        if d in (13, 18) or beta3[d + 1] != beta3[d]:
+            label = "verified" if d <= 13 else "computer-assisted"
+            seg(3, run_lo, d, beta3[d], beta3[d], "lab/out/beta3.csv", "lab/out/beta3.csv", label,
+                "Raff–Zeilberger table (2009); Codex certificates; independent audit replay"
+                if d <= 13 else "Atlas lab (B043); MCode third implementation (MCB04)")
+            run_lo = d + 1
+    spec3 = [
+        (19, 26, "8/27", "8/27", "B052"),
+        (27, 27, "2/7", "2/7", "ASB10"),
+        (28, 28, "8/29", "8/29", "ASB11"),
+        (29, 36, "10/37", "10/37", "ASB12"),
+        (37, 38, "10/39", "10/39", "ASB13"),
+        (39, 51, "3/13", "3/13", "ASB14"),
+        (52, 64, "14/65", "11/48", "NW6B1"),
+    ]
+    for lo, hi, low, high, zid in spec3:
+        row = z.get(zid)
+        if row is None:
+            raise SystemExit("BOUND_ZOO.csv is missing " + zid)
+        _zoo_has(row, low, high)
+        seg(3, lo, hi, low, high, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
+
+    # k = 4: D = 1..3 from Neon's claim C38; 4..21 from the Grok independent replay table.
+    small = _neon_k4_small(root)
+    kl = json.loads((root / "grok-dossier" / "beta_ladder" / "k_ladder.json").read_text(encoding="utf-8"))
+    k4 = {r["D"]: r["beta"] for r in kl["rows"] if r["k"] == 4}
+    k5 = {r["D"]: r["beta"] for r in kl["rows"] if r["k"] == 5}
+    for d in range(4, 11):
+        if small[d] != k4[d]:
+            raise SystemExit("Neon and Grok disagree on beta_4(%d): %s vs %s" % (d, small[d], k4[d]))
+    values4 = {d: small[d] for d in (1, 2, 3)}
+    values4.update({d: k4[d] for d in range(4, 22)})
+    run_lo = 1
+    for d in range(1, 22):
+        if d == 21 or values4[d + 1] != values4[d]:
+            src = "neon4-dossier/CLAIMS.md" if d <= 3 else "grok-dossier/beta_ladder/k_ladder.json"
+            seg(4, run_lo, d, values4[d], values4[d], src, src, "computer-assisted",
+                "Neon (C38) with Raff–Zeilberger through 8" if d <= 3 else
+                "Neon (C38), replayed independently by Grok (round 7)")
+            run_lo = d + 1
+    for lo, hi, value, zid in ((22, 22, "16/39", "AST422"), (23, 26, "11/27", "AST423B")):
+        row = z[zid]
+        _zoo_has(row, value)
+        seg(4, lo, hi, value, value, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
+    # D = 27: only the monotone upper bound 11/27 is known; the lower end is the trivial 0 here.
+    addendum = (root / "papers" / "suite" / "FRONTIER-ADDENDUM.md").read_text(encoding="utf-8")
+    if r"\beta_4(27)\le11/27" not in addendum:
+        raise SystemExit("FRONTIER-ADDENDUM.md no longer records beta_4(27) <= 11/27")
+    seg(4, 27, 27, "0", "11/27", "papers/suite/FRONTIER-ADDENDUM.md",
+        "papers/suite/FRONTIER-ADDENDUM.md", "derived", "monotonicity in D (open)")
+
+    # k = 5.
+    for d in (5, 6):
+        seg(5, d, d, k5[d], k5[d], "grok-dossier/beta_ladder/k_ladder.json",
+            "grok-dossier/beta_ladder/k_ladder.json", "computer-assisted",
+            "Raff–Zeilberger (D = 5); MCode (MCB03); Grok replay" if d == 6 else
+            "Raff–Zeilberger table; Grok replay")
+    for lo, hi, low, high, zid in ((7, 24, "16/25", "16/25", "K5B7"), (25, 25, "5/9", "5/8", "K5B25")):
+        row = z[zid]
+        _zoo_has(row, low, high)
+        seg(5, lo, hi, low, high, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
+    return out
+
+
+def last_consecutive_exact(segments: list[dict]) -> int:
+    last = 0
+    for s in sorted(segments, key=lambda s: s["lo"]):
+        if not s["exact"]:
+            break
+        last = s["hi"]
+    return last
+
+
+def addendum_last_exact(root: Path = ROOT) -> dict[int, int]:
+    """The 'last consecutive exact cutoff' column of the frontier addendum."""
+    text = (root / "papers" / "suite" / "FRONTIER-ADDENDUM.md").read_text(encoding="utf-8")
+    out = {}
+    for m in re.finditer(r"(?m)^\| (\d) \| (\d+) \| (\d+) \| (\d+) \|", text):
+        out[int(m.group(1))] = int(m.group(3))
+    return out
+
+
+def fr(x: Fraction) -> str:
+    return "%d/%d" % (x.numerator, x.denominator) if x.denominator != 1 else str(x.numerator)
+
+
+# --------------------------------------------------------------------------- diagrams
+
+def svg_flows(last3: int, last4: int) -> str:
+    """The three flows that approach r_k(N): N, D and k."""
+    return ("""<figure class="cd-fig">
+<svg class="cd-dgm" viewBox="0 0 640 380" role="img" aria-labelledby="flows-t flows-d">
+<title id="flows-t">Three flows toward the open asymptotic</title>
+<desc id="flows-d">Three boxes, labelled N-flow, D-flow and k-flow, each with an arrow pointing to a central box labelled r sub k of N, asymptotic formula, open.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="cd-arrhead"/></marker></defs>
+<rect x="215" y="150" width="210" height="80" rx="10" class="cd-box cd-core"/>
+<text x="320" y="182" class="cd-ts" text-anchor="middle">r<tspan dy="4" font-size="11">k</tspan><tspan dy="-4">(N) ~ f</tspan><tspan dy="4" font-size="11">k</tspan><tspan dy="-4">(N)?</tspan></text>
+<text x="320" y="206" class="cd-tm" text-anchor="middle">Erd\u0151s #142: open for every k \u2265 3</text>
+<rect x="20" y="20" width="250" height="96" rx="10" class="cd-box"/>
+<text x="36" y="46" class="cd-ts">N-flow: density increment</text>
+<text x="36" y="68" class="cd-tm">upper bounds as N \u2192 \u221e</text>
+<text x="36" y="88" class="cd-tm">k = 3: exponent window [1/12, 1/2]</text>
+<text x="36" y="106" class="cd-tm">refereed; [1/6, 1/2] with Raghavan</text>
+<rect x="370" y="20" width="250" height="96" rx="10" class="cd-box"/>
+<text x="386" y="46" class="cd-ts">D-flow: bounded differences</text>
+<text x="386" y="68" class="cd-tm">\u03b2<tspan dy="4" font-size="10">k</tspan><tspan dy="-4">(D) exact for finite cutoffs</tspan></text>
+<text x="386" y="88" class="cd-tm">k = 3 through D = %d, k = 4 through %d</text>
+<text x="386" y="106" class="cd-tm">a signpost, not a proof</text>
+<rect x="195" y="272" width="250" height="96" rx="10" class="cd-box"/>
+<text x="211" y="298" class="cd-ts">k-flow: digital staircase</text>
+<text x="211" y="320" class="cd-tm">lower bounds as k grows</text>
+<text x="211" y="340" class="cd-tm">exponent 1/\u2308log<tspan dy="4" font-size="10">2</tspan><tspan dy="-4"> k\u2309 (Rankin, O\u2019Bryant)</tspan></text>
+<text x="211" y="358" class="cd-tm">k \u2265 4 uppers: iterated logs</text>
+<path d="M200,118 L262,148" class="cd-edge" marker-end="url(#arr)"/>
+<path d="M440,118 L378,148" class="cd-edge" marker-end="url(#arr)"/>
+<path d="M320,270 L320,234" class="cd-edge" marker-end="url(#arr)"/>
+</svg>
+<figcaption>Three ways the atlas approaches the problem. Only the N-flow bears directly on the asymptotic; the bounded-difference densities \u03b2<sub>k</sub>(D) and the k-staircase constrain it without settling it. The limits in N and in k do not commute: the ordinary density limits taken in opposite orders give 0 and 1 (<a class="cd-src" href="#c-src-flows">source</a>).</figcaption>
+</figure>""" % (last3, last4))
+
+
+def svg_pipeline() -> str:
+    """How a claim moves from a source to the published page."""
+    steps = [
+        ("1  Source or seat output", "a paper, a preprint, a lane\u2019s computation"),
+        ("2  Label and class", "one of nine labels; one of ten finding classes"),
+        ("3  Independent route", "a second implementation or a second reading"),
+        ("4  Different-family check", "the checker is not the producer\u2019s model family"),
+        ("5  Machine checker", "Lean kernel, cake_lpr, drat-trim, exact integer replay"),
+        ("6  Registers", "BOUND_ZOO, FINDINGS, coverage, inventory, receipts"),
+        ("7  Generated pages", "this dossier; the build fails on a mismatch"),
+    ]
+    h = 62
+    parts = ['<figure class="cd-fig cd-narrow"><svg class="cd-dgm" viewBox="0 0 360 %d" role="img" '
+             'aria-labelledby="pipe-t pipe-d"><title id="pipe-t">Verification pipeline</title>'
+             '<desc id="pipe-d">Seven stacked boxes joined by downward arrows, from a source to the '
+             'generated pages.</desc>' % (len(steps) * h + 8)]
+    for i, (head, sub) in enumerate(steps):
+        y = 4 + i * h
+        cls = "cd-box cd-core" if i in (4, 6) else "cd-box"
+        parts.append('<rect x="8" y="%d" width="344" height="44" rx="8" class="%s"/>' % (y, cls))
+        parts.append('<text x="22" y="%d" class="cd-ts">%s</text>' % (y + 19, esc(head)))
+        parts.append('<text x="22" y="%d" class="cd-tm">%s</text>' % (y + 36, esc(sub)))
+        if i < len(steps) - 1:
+            parts.append('<path d="M180,%d L180,%d" class="cd-edge" marker-end="url(#arr2)"/>' % (y + 45, y + h - 2))
+    parts.append('<defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
+                 'markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" '
+                 'class="cd-arrhead"/></marker></defs></svg>')
+    parts.append("<figcaption>A row reaches this page only through the registers. Steps 3 and 4 are "
+                 "where most of the atlas\u2019s evidence is thin: many checks were run by the same "
+                 "model family that produced the claim, and the tables above say so where it matters."
+                 "</figcaption></figure>")
+    return "".join(parts)
+
+
+def svg_ladder(lad: dict[int, list[dict]]) -> str:
+    """Step chart of beta_3(D) and beta_4(D); enclosures are drawn as bands."""
+    w, h = 720, 330
+    l, r, t, b = 52, 16, 18, 46
+    dmax = 64
+    ymax = 0.8
+
+    def X(d: float) -> float:
+        return l + (d - 0.5) / dmax * (w - l - r)
+
+    def Y(v: float) -> float:
+        return h - b - v / ymax * (h - t - b)
+
+    out = ['<figure class="cd-fig"><svg class="cd-dgm" viewBox="0 0 %d %d" role="img" aria-labelledby="lad-t lad-d">'
+           '<title id="lad-t">Bounded-difference ladder for k = 3 and k = 4</title>'
+           '<desc id="lad-d">Step plot of the limiting density against the cutoff D. The three-term '
+           'curve falls from 2/3 at D = 1 to 3/13 at D = 51, with an enclosure from D = 52 to 64. '
+           'The four-term curve falls from 3/4 at D = 1 to 11/27 at D = 23 to 26.</desc>' % (w, h)]
+    for v in (0.0, 0.2, 0.4, 0.6, 0.8):
+        out.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" class="cd-grid"/>' % (l, w - r, Y(v), Y(v)))
+        out.append('<text x="%d" y="%.1f" class="cd-tick" text-anchor="end">%.1f</text>' % (l - 6, Y(v) + 4, v))
+    for d in (1, 8, 16, 24, 32, 40, 48, 56, 64):
+        out.append('<text x="%.1f" y="%d" class="cd-tick" text-anchor="middle">%d</text>' % (X(d), h - b + 18, d))
+    out.append('<text x="%.1f" y="%d" class="cd-tick" text-anchor="middle">cutoff D (largest forbidden common difference)</text>'
+               % ((l + w - r) / 2, h - 8))
+    for k, cls in ((3, "cd-s3"), (4, "cd-s4")):
+        pts = []
+        for s in sorted(lad[k], key=lambda s: s["lo"]):
+            x0, x1 = X(s["lo"] - 0.5), X(s["hi"] + 0.5)
+            if s["exact"]:
+                y = Y(float(s["low"]))
+                pts.append((x0, y))
+                pts.append((x1, y))
+            else:
+                lo_v = float(s["low"]) if s["low"] > 0 else 0.0
+                out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" class="cd-band %s"/>'
+                           % (x0, Y(float(s["high"])), x1 - x0, Y(lo_v) - Y(float(s["high"])), cls))
+        d = " ".join(("M" if i == 0 else "L") + "%.1f,%.1f" % p for i, p in enumerate(pts))
+        out.append('<path d="%s" class="cd-line %s"/>' % (d, cls))
+    out.append('<g class="cd-legend"><rect x="%d" y="%d" width="12" height="3" class="cd-key cd-s3"/>'
+               '<text x="%d" y="%d" class="cd-tick">k = 3 (exact through 51; band = enclosure)</text>'
+               '<rect x="%d" y="%d" width="12" height="3" class="cd-key cd-s4"/>'
+               '<text x="%d" y="%d" class="cd-tick">k = 4 (exact through 26; 27 open)</text></g>'
+               % (w - 300, t + 4, w - 282, t + 9, w - 300, t + 22, w - 282, t + 27))
+    out.append('</svg><figcaption>Generated from the registers named in the table below. Each step is a '
+               'computer-assisted or published exact value; the shaded bands are enclosures (for k = 4 at '
+               'D = 27 only the upper bound 11/27 is known, so the band reaches 0). The values decrease to 0 '
+               'as D grows, by Szemer\u00e9di\u2019s theorem, but no rate is known that would settle #142.'
+               '</figcaption></figure>')
+    return "".join(out)
+
+
+# --------------------------------------------------------------------------- page content
+
+EXTRA_STYLE = r"""
+/* Components of the current-status part. They reuse the site tokens (--accent, --line,
+   --surface, --fg-muted ...) and add four of their own, redefined for dark mode. */
+:root { --cd-bad: #9B2C2C; --cd-bad-soft: #F8E1E1; --cd-c4: #8A4FB8; --cd-c3-soft: rgba(14,107,78,.16); --cd-c4-soft: rgba(138,79,184,.16); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --cd-bad: #F2A0A0; --cd-bad-soft: #3B1C1C; --cd-c4: #C9A2EE; --cd-c3-soft: rgba(111,211,168,.2); --cd-c4-soft: rgba(201,162,238,.2); }
+}
+:root[data-theme="dark"] { --cd-bad: #F2A0A0; --cd-bad-soft: #3B1C1C; --cd-c4: #C9A2EE; --cd-c3-soft: rgba(111,211,168,.2); --cd-c4-soft: rgba(201,162,238,.2); }
+.open-banner { margin: 0; max-width: var(--measure); padding: .8rem 1rem; border-left: 4px solid var(--cd-bad); border-radius: 0 6px 6px 0; background: var(--cd-bad-soft); font: 500 .98rem/1.5 var(--font-ui); }
+.part { margin: 3rem 0 0; padding: .55rem .8rem; border-radius: 6px; background: var(--surface-2); color: var(--fg-muted); font: 650 .78rem/1.35 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
+.part:first-child { margin-top: 0; }
+.cd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .7rem; margin: 1rem 0 1.2rem; }
+.cd-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .7rem .85rem; }
+.cd-v { display: block; font: 700 1.5rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.cd-k { display: block; margin-top: .25rem; color: var(--fg-muted); font: 500 .8rem/1.35 var(--font-ui); }
+.cd-lab { display: inline-block; padding: .03rem .4rem; border-radius: 4px; font: 600 .74rem/1.45 var(--font-ui); white-space: nowrap; background: var(--surface-2); }
+.cd-lab.verified, .cd-lab.proof-checked, .cd-lab.computer-assisted { background: var(--accent-soft); color: var(--accent); }
+.cd-lab.reported, .cd-lab.paper-only, .cd-lab.derived { background: var(--warn-soft); color: var(--warn); }
+.cd-lab.unverified, .cd-lab.speculation, .cd-lab.conjecture { background: var(--cd-bad-soft); color: var(--cd-bad); }
+.cd-new { margin-right: .35rem; color: var(--cd-bad); font: 700 .7rem var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
+.cd-math { white-space: nowrap; }
+.cd-callout { max-width: var(--measure); margin: 1rem 0 1.4rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.cd-callout p { margin: .3rem 0; }
+.prose ul.cd-plain { padding-left: 1.2rem; }
+td.num, th.num { text-align: right; }
+.cd-fig { margin: 1.2rem 0 1.6rem; max-width: 46rem; }
+.cd-fig.cd-narrow { max-width: 26rem; }
+.cd-fig figcaption { color: var(--fg-muted); font: 400 .84rem/1.5 var(--font-ui); }
+svg.cd-dgm { display: block; width: 100%; height: auto; }
+svg .cd-box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+svg .cd-box.cd-core { fill: var(--accent-soft); stroke: var(--accent); }
+svg .cd-ts { fill: var(--fg); font: 600 14px var(--font-ui); }
+svg .cd-tm { fill: var(--fg-muted); font: 400 12.5px var(--font-ui); }
+svg .cd-edge { fill: none; stroke: var(--fg-muted); stroke-width: 1.6; }
+svg .cd-arrhead { fill: var(--fg-muted); }
+svg .cd-grid { stroke: var(--line); stroke-width: 1; }
+svg .cd-tick { fill: var(--fg-muted); font: 400 11.5px var(--font-ui); }
+svg .cd-line { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+svg .cd-line.cd-s3 { stroke: var(--accent); }
+svg .cd-line.cd-s4 { stroke: var(--cd-c4); }
+svg .cd-key.cd-s3 { fill: var(--accent); }
+svg .cd-key.cd-s4 { fill: var(--cd-c4); }
+svg .cd-band.cd-s3 { fill: var(--cd-c3-soft); stroke: var(--accent); stroke-dasharray: 3 3; }
+svg .cd-band.cd-s4 { fill: var(--cd-c4-soft); stroke: var(--cd-c4); stroke-dasharray: 3 3; }
+"""
+
+
+def lab(label: str) -> str:
+    return '<span class="cd-lab %s">%s</span>' % (esc(label), esc(label))
+
+
+def table(head: list[str], rows: list[list[str]], caption: str, num_cols: tuple = ()) -> str:
+    th = "".join('<th scope="col"%s>%s</th>' % (' class="num"' if i in num_cols else "", esc(h))
+                 for i, h in enumerate(head))
+    body = []
+    for row in rows:
+        body.append("<tr>" + "".join('<td%s>%s</td>' % (' class="num"' if i in num_cols else "", c)
+                                     for i, c in enumerate(row)) + "</tr>")
+    return ('<div class="table-wrap" tabindex="0" role="region" aria-label="%s"><table><caption class="meta">%s</caption>'
+            "<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>"
+            % (esc(caption), esc(caption), th, "".join(body)))
+
+
+def counts_table(title: str, counter: dict, order: list[str] | None = None) -> list[str]:
+    keys = list(order or []) + sorted(k for k in counter if k not in (order or []))
+    return ['%s %s' % (esc(k or "(blank)"), "%d" % counter.get(k, 0)) for k in keys if k in counter]
+
+
+def current_sections(file_url, site_url: str, window_figure: str = "", root: Path = ROOT) -> list[tuple[str, str, str]]:
+    """Part I of the dossier: (id, title, inner HTML) for each current-status section."""
+    z = zoo(root)
+    c = register_counts(root)
+    lad = ladder(root)
+    contributors = json.loads((root / "grok-dossier" / "pages" / "contributors.json").read_text(encoding="utf-8"))
+
+    def src(path: str, label: str) -> str:
+        if not (root / path.rstrip("/")).exists():
+            raise SystemExit("dossier cites a missing repository file: " + path)
+        return '<a href="%s">%s</a>' % (esc(file_url(path)), esc(label))
+
+    def ext(url: str, label: str) -> str:
+        return '<a href="%s" rel="noopener">%s</a>' % (esc(url), esc(label))
+
+    def zrow(zid: str) -> dict:
+        if zid not in z:
+            raise SystemExit("BOUND_ZOO.csv is missing " + zid)
+        return z[zid]
+
+    def zlab(zid: str) -> str:
+        return lab(zrow(zid)["label"])
+
+    import live_status  # same folder as this module
+    sat_ok, sat_total = live_status.cake_lpr_count()
+    r212 = live_status.frontier_witness(root)
+
+    fs = c["findings"]["status"]
+    cov = c["coverage"]["status"]
+    exact_last = {k: last_consecutive_exact(lad[k]) for k in (3, 4, 5)}
+    addendum = addendum_last_exact(root)
+    for k in (3, 4, 5):
+        if addendum.get(k) != exact_last[k]:
+            raise SystemExit("ladder ends at %d for k=%d but the frontier addendum says %s"
+                             % (exact_last[k], k, addendum.get(k)))
+    proved = cov.get("proved", 0) + cov.get("decide", 0)
+
+    sections = []
+
+    # ---------------------------------------------------------------- 1 at a glance
+    tiles = [
+        ("Open", "Erd\u0151s #142 for every k \u2265 3"),
+        ("%d" % exact_last[3], "last consecutive exact cutoff, k = 3"),
+        ("%d" % exact_last[4], "last consecutive exact cutoff, k = 4"),
+        ("%d/%d" % (sat_ok, sat_total), "SAT upper-bound cases with checker receipts"),
+        ("%d/%d" % (proved, c["coverage"]["rows"]), "Lean coverage rows proved or decided"),
+        ("%d" % fs.get("open", 0), "open rows of %d in FINDINGS.tsv" % c["findings"]["rows"]),
+        ("%d" % c["conflicts"]["status"].get("open", 0), "open conflicts of %d (dossier register)" % c["conflicts"]["rows"]),
+        ("%d" % c["gaps"]["open_or_unknown"], "gaps open or unknown of %d" % c["gaps"]["rows"]),
+    ]
+    tile_html = "".join('<div class="cd-tile"><span class="cd-v">%s</span><span class="cd-k">%s</span></div>'
+                        % (esc(v), esc(k)) for v, k in tiles)
+    sections.append(("c-glance", "At a glance", """
+<p>Erd\u0151s Problem #142 asks for an asymptotic formula for <span class="cd-math">r<sub>k</sub>(N)</span>, the size of the largest subset of {1,\u2026,N} with no k-term arithmetic progression. No such formula is known for any fixed k \u2265 3, nor even the order of magnitude. This dossier records what is known, what each contributing system added, how each claim was checked, and what remains open. Every count below is generated from the registers when the site is built.</p>
+<div class="cd-tiles">%s</div>
+<p class="meta">Tiles: the cutoffs come from the ladder in <a href="#c-ladder">C5</a> and are checked against the frontier addendum; the SAT count is the number of archived receipts that pass every field check in <code>site/live_status.py</code>; the Lean count adds the <em>proved</em> and <em>decide</em> rows of the coverage table; the register counts are explained in <a href="#c-registers">C9</a>.</p>
+""" % tile_html))
+
+    # ---------------------------------------------------------------- 2 the problem
+    sections.append(("c-problem", "The problem, exactly", """
+<ul class="cd-plain">
+<li><b>Object.</b> <span class="cd-math">r<sub>k</sub>(N)</span> is the largest size of a subset of {1,\u2026,N} containing no k-term arithmetic progression with nonzero common difference. Erd\u0151s offered a prize for an asymptotic formula; erdosproblems.com lists $10,000.</li>
+<li><b>Target.</b> An explicit <span class="cd-math">f<sub>k</sub></span> with <span class="cd-math">r<sub>k</sub>(N)/f<sub>k</sub>(N) \u2192 1</span>. Without a fixed class of admissible formulas the formal statement is satisfied by <span class="cd-math">f<sub>k</sub> = r<sub>k</sub></span> itself; see <a href="#c-formal">C7</a>.</li>
+<li><b>Defect.</b> <span class="cd-math">G<sub>k</sub>(N) = log(N/r<sub>k</sub>(N))</span>. For k = 3 the exponent <span class="cd-math">\u03b8<sub>3</sub></span> of the defect, if it exists, lies in [1/12, 1/2] on refereed work and in [1/6, 1/2] if Raghavan\u2019s preprint holds. Whether a single exponent exists is itself open.</li>
+<li><b>Bounded differences.</b> <span class="cd-math">f<sub>k,D</sub>(n)</span> is the largest subset of an interval of length n avoiding k-term progressions with common difference in {1,\u2026,D}, and <span class="cd-math">\u03b2<sub>k</sub>(D) = lim f<sub>k,D</sub>(n)/n</span>, which is rational (Raff and Zeilberger). These finite-cutoff densities are exact computations, not bounds on <span class="cd-math">r<sub>k</sub>(N)</span>.</li>
+</ul>
+%s
+""" % svg_flows(exact_last[3], exact_last[4])))
+
+    # ---------------------------------------------------------------- 3 frontier
+    def zb(zid: str) -> str:
+        row = zrow(zid)
+        return "%s %s" % (esc(row["author_year"]), "(<code>%s</code>)" % esc(zid))
+
+    k3_upper = [
+        ["N\u00b7exp(\u2212c(log N)<sup>1/12</sup>)", "Kelley\u2013Meka (FOCS 2023); Bloom\u2013Sisask exposition", "refereed", zlab("B004"), "literature", "B004"],
+        ["N\u00b7exp(\u2212c(log N)<sup>1/9</sup>)", "Bloom\u2013Sisask (arXiv:2309.02353)", "arXiv only; superseded as a frontier", zlab("B003"), "literature", "B003"],
+        ["N\u00b7exp(\u2212c(log N/log log N)<sup>1/6</sup>)", "Raghavan v3, Theorem 1.4 (arXiv:2603.27045)", "preprint; four printed slips confirmed; none expected to affect Theorem 1.4", zlab("B001"), "Claude workflow read; sifting lemmas unchecked", "B001"],
+        ["N\u00b7exp(\u2212c(log N)<sup>1/6</sup>)", "K\u0131ral (Zenodo 24643030)", "AI-generated preprint", zlab("B002"), "one Claude-family reading of a Claude Code argument", "B002"],
+    ]
+    k3_lower = [
+        ["C = 2\u221a(2 ln 2) \u2248 2.354820", "Behrend 1946", "refereed", zlab("B010"), "literature", "B010"],
+        ["C = 2\u221a(ln(24/7)) \u2248 2.220039", "Elsholtz\u2013Hunter\u2013Proske\u2013Sauermann (arXiv:2406.12290)", "accepted per author pages; unpublished", zlab("B008"), "literature", "B008"],
+        ["any C &gt; 2\u221a(ln(250/73)) \u2248 2.219010", "555tery (Lean; credited to ChatGPT-6.2 on Cairn)", "GitHub; Cairn status \u201cproof unverified\u201d", zlab("B050"), "Astra (GPT) local Lean replay, same family as the credited author; constant recomputed in a Claude workflow", "B050"],
+        ["C = 2.219927", "Strjker (Zenodo 24664164; Claude and Gemini agents)", "software record; existential Lean v2", lab("reported"), "Claude workflow reproduced the volume; no non-Claude check recorded", "report \u00a74.4"],
+        ['<span class="cd-new">New</span>C &lt; 2.17035 (base-2 form C &lt; 2.60685)', "Elsholtz\u2013Roth, arXiv:2611.40206v1 (30 Nov 2026)", "preprint", lab("reported"), "abstract checked on 1 Dec by the coordinating session; no lane has read the proof", "not yet in BOUND_ZOO"],
+    ]
+    rows3u = [[a, b, p, l, chk, '<code>%s</code>' % esc(i) if i.startswith(("B", "A")) else esc(i)] for a, b, p, l, chk, i in k3_upper]
+    rows3l = [[a, b, p, l, chk, '<code>%s</code>' % esc(i) if i.startswith("B") else esc(i)] for a, b, p, l, chk, i in k3_lower]
+    k4 = [
+        ["upper", "N/(log N)<sup>c</sup>", "Green\u2013Tao 2017", "refereed", zlab("B011"), "B011"],
+        ["upper", "C<sub>k</sub>N\u00b7exp(\u2212c<sub>k</sub>(log N)<sup>\u03b5<sub>k</sub></sup>)", "OpenAI 2026, manuscript layer L1", "AI-generated; no human reader of \u00a7\u00a73\u201310", zlab("B013"), "B013"],
+        ["upper", "C N\u00b7exp(\u2212c(log log N)<sup>1+\u03b7</sup>)", "OpenAI 2026, Lean layer L2", "kernel-checked in third-party runs; not replayed here", zlab("B014"), "B014"],
+        ["lower", "N\u00b7exp(\u2212C(log N)<sup>1/2</sup>)", "Rankin; O\u2019Bryant (exponent 1/\u2308log<sub>2</sub>k\u2309)", "refereed", zlab("B015"), "B015"],
+    ]
+    k5 = [
+        ["upper", "N/exp((log log N)<sup>c<sub>k</sub></sup>)", "Leng\u2013Sah\u2013Sawhney 2024", "refereed for k = 5; preprint for k \u2265 6 (report \u00a73.4)", zlab("B012"), "B012"],
+        ["upper", "the OpenAI layers L1 and L2 above", "OpenAI 2026", "as for k = 4", zlab("B013"), "B013, B014"],
+        ["lower", "N\u00b7exp(\u2212C<sub>k</sub>(log N)<sup>1/\u2308log<sub>2</sub>k\u2309</sup>)", "Rankin; O\u2019Bryant; Hunter", "refereed", zlab("B015"), "B015"],
+    ]
+    win = zrow("B024")
+    sections.append(("c-frontier", "The frontier for k = 3, k = 4 and k \u2265 5", """
+<p>Bounds are listed by evidential status, not by date. \u201cLabel\u201d is the register label (one of nine); it records how the atlas checked the statement, not whether the statement is refereed, which is the separate \u201cstatus\u201d column. The k = 3 lower bounds all have Behrend\u2019s shape <span class="cd-math">r<sub>3</sub>(N) \u2265 N\u00b7exp(\u2212(C+o(1))\u221a(ln N))</span>, so only the constant C moves; the exponent 1/2 has not changed since 1946.</p>
+%s
+<h3 id="c-k3">k = 3</h3>
+%s
+%s
+<div class="cd-callout"><p><b>Defect-exponent window (register <code>B024</code>, %s).</b> %s. Refereed work alone gives [1/12, 1/2]. A super-Behrend construction (an exponent below 1/2) or an upper bound with exponent 1/2 would move the central question; further constants of the form above would not.</p>
+<p><span class="cd-new">New</span> <b>Elsholtz\u2013Roth (reported).</b> The abstract of arXiv:2611.40206v1 states <span class="cd-math">r<sub>3</sub>(N) \u2265 N\u00b72<sup>\u2212(C+o(1))\u221a(log<sub>2</sub> N)</sup></span> with C &lt; 2.60685, that is, a natural-log constant below 2.17035. If the proof holds, this improves the natural-log constants 2.219010 (555tery) and 2.220039 (EHPS); the exponent 1/2 is unchanged. Conversion: <span class="cd-math">2.60685\u00b7\u221a(ln 2) \u2248 2.17035</span>. The proof has not been read by any lane; the row is not yet in BOUND_ZOO (finding LC03).</p></div>
+<h3 id="c-k4">k = 4</h3>
+%s
+<h3 id="c-k5">k \u2265 5</h3>
+%s
+<p class="meta">OpenAI\u2019s three layers must not be conflated: L1 is an unrefereed AI-generated claim, L2 is a weaker bound kernel-checked in third-party runs, and L3 certifies Erd\u0151s #3 (not #142) in third-party runs with a single kernel. Sources: %s, %s.</p>
+""" % (
+        window_figure,
+        table(["Upper bound on r\u2083(N)", "Source", "Status", "Label", "Who checked it here", "Register"], rows3u,
+              "k = 3 upper bounds"),
+        table(["Lower-bound constant C", "Source", "Status", "Label", "Who checked it here", "Register"], rows3l,
+              "k = 3 lower bounds, Behrend shape"),
+        esc(win["label"]), notate(win["bound"]),
+        table(["Side", "Bound", "Source", "Status", "Label", "Register"],
+              [[a, b, s, p, l, "<code>%s</code>" % esc(i)] for a, b, s, p, l, i in k4], "k = 4 bounds"),
+        table(["Side", "Bound", "Source", "Status", "Label", "Register"],
+              [[a, b, s, p, l, "<code>%s</code>" % esc(i)] for a, b, s, p, l, i in k5], "k \u2265 5 bounds"),
+        src("BOUND_ZOO.csv", "bound register"), src(REPORT, "30 November report, sections 3 and 4"),
+    )))
+
+    # ---------------------------------------------------------------- 4 AI wave
+    ai = [
+        ["OpenAI family 159, L1: quasi-polynomial bound for every k \u2265 3", "openai/math, 198-page manuscript, released 6 Oct 2026", "unverified", "statement and scope only; no human reader", "Claude reading of the statement only"],
+        ["OpenAI L2 (Lean): (log log N)<sup>1+\u03b7</sup> bound, \u03b7 \u2264 0.0856", "same repository", "partly", "third-party kernel runs; witness \u03b7 re-derived", "Claude reading; no replay by the atlas"],
+        ["Raghavan v3 Theorem 1.4", "arXiv:2603.27045v3", "partly", "four printed slips confirmed; Lemmas 4.5\u20134.8 unchecked", "Claude reading"],
+        ["K\u0131ral: clean (log N)<sup>1/6</sup>", "Zenodo 24643030, 28 Nov 2026", "partly", "repaired lemmas and bookkeeping re-derived", "in-family: Claude checked a Claude Code argument"],
+        ["555tery: any C &gt; 2.219010", "GitHub b5741cbf, 27 Nov 2026", "partly", "statement fidelity; constant; 98,649 random triples, 0 violations; local Lean replay", "Astra (GPT) replay; Claude arithmetic"],
+        ["Strjker: C = 2.219927", "Zenodo 24664164, 29 Nov 2026", "partly", "exact volume; 13,833 overlap LPs; 25,345 triples, 0 violations", "Claude (authors include Claude agents)"],
+        ["Pollard\u2013Codex: log<sub>2</sub> I<sub>k</sub>(n) = (1+o(1)) r<sub>k</sub>(n) on a log-density-one set", "Project Diderot, 27 Nov 2026", "partly", "elementary steps re-derived; container steps unchecked", "Claude reading of a Codex manuscript"],
+        ['<span class="cd-new">New</span>Yang: counting k-AP-free subsets, <span class="cd-math">a<sub>k</sub>(n) = 2<sup>(1+o(1))r<sub>k</sub>(n)</sup></span> on a set of logarithmic density one (outlined application)', "arXiv:2611.39808v1, 29 Nov 2026", "reported", "abstract checked on 1 Dec by the coordinating session; proof unread", "none yet"],
+        ['<span class="cd-new">New</span>Elsholtz\u2013Roth: natural-log constant &lt; 2.17035', "arXiv:2611.40206v1, 30 Nov 2026", "reported", "abstract only", "none yet"],
+        ["Cap sets: capacity &gt; 2.22920646813 (Lu) and &gt; 2.2296357841 (LaVerdi)", "arXiv:2611.30110; GitHub aa3817c", "unverified", "listings only; certificates not replayed", "none"],
+    ]
+    grade_cls = {"partly": "reported", "unverified": "unverified", "reported": "reported"}
+    grade_txt = {"partly": "Partly", "unverified": "Unverified", "reported": "reported (label)"}
+    ai_rows = [[a, esc(b), '<span class="cd-lab %s">%s</span>' % (grade_cls[g], grade_txt[g]), esc(d), esc(f)]
+               for a, b, g, d, f in ai]
+    sections.append(("c-ai-wave", "The 2026 AI wave and what was checked", """
+<p>From October to November 2026 most new claims about r<sub>k</sub>(N) appeared outside refereed print: on GitHub, Zenodo, Cairn and Project Diderot, often written or assisted by AI systems. Grades follow the 30 November report (<em>Verified</em>, <em>Partly</em>, <em>Unverified</em>, <em>False</em>); two arXiv items of 29\u201330 November are added here with the label <em>reported</em>. The last column states whether a model family other than the claim\u2019s author checked it, because a same-family check is weaker evidence.</p>
+%s
+<p>Pollard\u2013Codex and Yang state the same kind of counting result (the number of progression-free subsets is <span class="cd-math">2<sup>(1+o(1))r<sub>k</sub>(n)</sup></span> on a set of n of logarithmic density one). The dossier records both and makes no priority judgment. Neither changes a bound on r<sub>k</sub>(N). Sources: %s, %s.</p>
+""" % (table(["Claim", "Where and when", "Grade", "What was checked", "Different-family check?"], ai_rows,
+              "AI-era claims about r_k(N), with verification status"),
+       src(REPORT, "report section 4"), src(NOTES + "/26a_imported_lower_bound_claims_novelty.md", "note 26a"))))
+
+    # ---------------------------------------------------------------- 5 ladder
+    def ladder_rows(k):
+        rows = []
+        for s in sorted(lad[k], key=lambda s: s["lo"]):
+            dr = "%d" % s["lo"] if s["lo"] == s["hi"] else "%d\u2013%d" % (s["lo"], s["hi"])
+            if s["exact"]:
+                val = "%s \u2248 %.4f" % (fr(s["low"]), float(s["low"]))
+            elif s["low"] == 0:
+                val = "\u2264 %s (open)" % fr(s["high"])
+            else:
+                val = "%s \u2264 \u03b2 \u2264 %s" % (fr(s["low"]), fr(s["high"]))
+            ref = s["ref"]
+            ref_html = ("<code>%s</code>" % esc(ref)) if s["source"] == "BOUND_ZOO.csv" else src(ref, ref.rsplit("/", 1)[-1])
+            rows.append([dr, esc(val), lab(s["label"]), notate(s["credit"]), ref_html])
+        return rows
+
+    sections.append(("c-ladder", "Bounded differences: the D-flow ladder", """
+<p>For each cutoff D the density <span class="cd-math">\u03b2<sub>k</sub>(D)</span> is exact when a periodic word (lower bound) meets an all-length certificate (upper bound). These are finite-cutoff theorems. They say nothing direct about the asymptotic of r<sub>k</sub>(N), and fits of the ladder for D \u2264 13 cannot distinguish exponents 1, 1/2, 1/3 or 1/6. A bounded-period search can only supply lower bounds.</p>
+%s
+<h3 id="c-ladder-k3">k = 3 (exact through D = %d)</h3>
+%s
+<h3 id="c-ladder-k4">k = 4 (exact through D = %d)</h3>
+%s
+<h3 id="c-ladder-k5">k = 5 (exact for 5 \u2264 D \u2264 %d)</h3>
+%s
+<p class="meta">Every value in these tables is read at build time from the file or BOUND_ZOO row named in the last column; the build stops if a register no longer states it. The last exact cutoffs agree with the %s. At D = 12 the maximizing period-177 word contains a three-term progression of step 13 (the \u201cRoth escape\u201d, MCode MC03); at D = 22 the period-78 word contains one of step 23.</p>
+""" % (svg_ladder(lad), exact_last[3], table(["D", "\u03b2\u2083(D)", "Label", "Credit (register text)", "Register"], ladder_rows(3), "Three-term ladder"),
+       exact_last[4], table(["D", "\u03b2\u2084(D)", "Label", "Credit (register text)", "Register"], ladder_rows(4), "Four-term ladder"),
+       exact_last[5], table(["D", "\u03b2\u2085(D)", "Label", "Credit (register text)", "Register"], ladder_rows(5), "Five-term ladder"),
+       src("papers/suite/FRONTIER-ADDENDUM.md", "frontier addendum"))))
+
+    # ---------------------------------------------------------------- 6 exact values
+    exact_ids = ["B016", "B017", "B018", "B019", "B020"]
+    ex_rows = [[notate(zrow(i)["bound"].replace(" in ", " \u2208 ").replace("=", " = ")), esc(zrow(i)["author_year"]), lab(zrow(i)["label"]), "<code>%s</code>" % i] for i in exact_ids]
+    if r212 is not None:
+        model_txt = ("A complete 43-site assignment satisfies all %s clauses of the N = 212 encoding (model SHA-256 <code>%s\u2026</code>), so r<sub>3</sub>(212) \u2265 43 has a checked witness. The 44-site decision remains open."
+                     % ("{:,}".format(r212["clauses"]), esc(r212["model_sha256"][:12])))
+    else:
+        model_txt = "No passing receipt for a 43-site assignment at N = 212 is archived; the 44-site decision remains open."
+    sat_rows = []
+    sat_max = 0
+    for rec in live_status.sat_coverage():
+        sat_rows.append([notate(rec["family"]), "%d" % rec["cases"], "%d" % rec["verified"], esc(rec["range"]), esc(rec["status"])])
+        if rec["family"].startswith("r_"):
+            sat_max = max(sat_max, int(rec["range"].split()[-1]))
+    sections.append(("c-exact", "Exact values and certificates", """
+%s
+<p>%s The exact values above come from the OEIS b-files; the SAT receipts archived here reach interval length %d, and small-N values say nothing about the asymptotic (at N = 211 the exact density is about 0.204).</p>
+<h3 id="c-sat">SAT receipts</h3>
+<p>Each finite upper bound <span class="cd-math">r<sub>k</sub>(N) \u2264 m</span> is an UNSAT proof for the formula \u201cthere is a k-progression-free set of size m + 1\u201d. A receipt counts only if its formula and proof hashes match the archived inputs and both drat-trim and cake_lpr (a checker proved correct in HOL4) accept it. The trusted base still includes the CNF encoding, which a separate audit checks.</p>
+%s
+<p>Certificates inventory: %d rows (%s). See the %s and the %s.</p>
+""" % (table(["Value", "Source", "Label", "Register"], ex_rows, "Exact values of r_k(N)"), model_txt, sat_max,
+       table(["Family", "Cases", "Verified", "Range", "Status"], sat_rows, "SAT and CNF receipts, counted at build time", (1, 2)),
+       c["inventory"]["rows"], esc(", ".join("%s %d" % kv for kv in sorted(c["inventory"]["label"].items()))),
+       src("grok-dossier/certs/inventory.tsv", "certificates inventory"),
+       src("grok-dossier/lab/verified_sat/README.md", "SAT receipt record"))))
+
+    # ---------------------------------------------------------------- 7 formalization
+    order = ["proved", "decide", "partial", "statement", "open", "not formalizable now", "not formalizable"]
+    cov_rows = [[esc(k), "%d" % cov.get(k, 0)] for k in order if k in cov]
+    cov_rows += [[esc(k), "%d" % v] for k, v in sorted(cov.items()) if k not in order]
+    formal = [
+        ["The literal formal-conjectures statement <code>erdos_142</code>", "closable by <code>answer := r</code>; vacuous until a formula class is fixed; also lacks 3 \u2264 k", "Opus (Claude) audit; formal witness", src("opus-dossier/lean/Opus142Vacuity.lean", "Opus142Vacuity.lean")],
+        ["Bridge (a): <code>erdos_3</code> \u21d2 <code>variants.lower</code>", "kernel-checked; its one <code>sorry</code> (gluing lemma A3) is discharged in a separate file", "Opus bridge, A3 by Grok (different family)", src("grok-dossier/lean-ci/proofs/GrokFV142A3.lean", "GrokFV142A3.lean")],
+        ["P1 Lemma 5.12: U(1) \u2264 1, U(3) \u2264 2, U(a+b) \u2264 U(a)+U(b), r<sub>3</sub>(N) \u2264 U(N)", "no <code>sorry</code>; standard axioms only", "Grok", src("grok-dossier/lean-ci/proofs/GrokU.lean", "GrokU.lean")],
+        ["Interval recurrence computes the extremal cardinality", "every positive progression length", "atlas Lean", src("lean/IntervalMaximum.lean", "IntervalMaximum.lean")],
+        ["Cutoffs 23\u201326, four terms: density from checkpoint obligations", "Lean proves the implication; the checkpoint traversal is computer-assisted", "Astra (GPT); native Lean reader", src("lean/Cutoff23Plateau.lean", "Cutoff23Plateau.lean")],
+        ["Corollary after P1 Theorem 5.4 (strictness for n \u2265 45)", "arithmetic kernel-checked; agreement of the table with the true maxima and r<sub>3</sub>(211) \u2264 43 remain hypotheses", "Grok", src("grok-dossier/lean-ci/proofs/GrokCor54.lean", "GrokCor54.lean")],
+        ["Log-concavity failures at N = 58, 59, 63, 64, 65, 74", "arithmetic on supplied counts; the enumerations are separate evidence", "Grok", src("grok-dossier/lean-ci/proofs/GrokLogConcave.lean", "GrokLogConcave.lean")],
+        ["Saturation incidence bound", "N \u2264 s<sup>2</sup> at four terms; corrected 1 Dec", "atlas Lean", src("lean/SaturationIncidence.lean", "SaturationIncidence.lean")],
+        ["555tery\u2019s constant 2.219010", "kernel-checked in the author\u2019s CI and replayed locally; Cairn shows \u201cproof unverified\u201d", "Astra (GPT) replay", src("seats/astra-constant-replay.md", "replay record")],
+    ]
+    sections.append(("c-formal", "Formalization status", """
+<p>\u201cKernel-checked\u201d means the Lean kernel accepted a proof of the stated theorem. It does not mean the statement captures the mathematics, and several results below are implications whose hypotheses are checked by external programs. No Lean development proves an asymptotic formula, and none could: the problem has no faithful formal target yet.</p>
+%s
+%s
+<p>Open statements that are not yet theorems are recorded as definitions and propositions in <code>GrokChallenges.lean</code>, with no <code>sorry</code>. OpenAI\u2019s Lean development (L2 and L3) has not been replayed by the atlas; a strict replay needs about 14 hours and 14.3 GiB of memory per third-party reports. See the %s and %s.</p>
+""" % (table(["Status", "Rows"], cov_rows, "Lean coverage table (P1 statements and errata), counted at build time", (1,)),
+       table(["Result", "Scope and caveats", "Producer and checker", "File"], formal, "Selected kernel-checked results and their caveats"),
+       src("grok-dossier/lean-coverage/COVERAGE.md", "coverage table"), src("FORMALIZATION.md", "formalization guide"))))
+
+    # ---------------------------------------------------------------- 8 lane results
+    lane_rows = [
+        ["\u03b2<sub>4</sub>(22) = 16/39", "Astra (GPT): period-78 word and all-length certificate", "independent coordinate verifier; native Lean reader; earlier certificates by Grok and Neon", lab(zrow("AST422")["label"])],
+        ["\u03b2<sub>4</sub>(D) = 11/27 for 23 \u2264 D \u2264 26", "Neon (Gemini) word; Astra (GPT) block certificate", "two families supplied the two halves; C++ and Lean readers", lab(zrow("AST423B")["label"])],
+        ["\u03b2<sub>3</sub>(D) = 3/13 for 39 \u2264 D \u2264 51", "Astra (GPT)", "second C++ implementation; Grok (xAI) upper bounds consistent but not tight", lab(zrow("ASB14")["label"])],
+        ["\u03b2<sub>3</sub>(D) = 8/27 for 19 \u2264 D \u2264 26", "Neon (Gemini)", "C++ replay; Claude workflow recomputation (note 27)", lab(zrow("B052")["label"])],
+        ["\u03b2<sub>4</sub>(D), 1 \u2264 D \u2264 21", "Neon (Gemini)", "Grok (xAI) independent replay for 4 \u2264 D \u2264 21, value for value; MCode (MiniMax) at D = 7, 8", lab("computer-assisted")],
+        ["%d/%d SAT upper bounds" % (sat_ok, sat_total), "Grok (xAI) proofs", "Astra (GPT) reconstruction and drat-trim; cake_lpr", lab("computer-assisted")],
+        ["24 published densities; the 54/202 forbidden-step lattice; the D = 12 Roth escape", "Codex (OpenAI) certificates", "independent audit replay; MiniMax (MCode) separate solver reproduced all 24", lab("computer-assisted")],
+        ["Lemma 5.12 in Lean", "Grok (xAI)", "Lean kernel", lab("proof-checked")],
+    ]
+    sections.append(("c-lanes", "Machine results from the atlas\u2019s own seats", """
+<p>The atlas\u2019s seats produced most of the finite results of 29 November to 1 December. None improves a bound on r<sub>k</sub>(N). The table shows who produced each result and whether a different model family or a machine checker confirmed it.</p>
+%s
+""" % table(["Result", "Producer", "Independent check", "Label"], lane_rows, "Seat results and their checks")))
+
+    # ---------------------------------------------------------------- 9 registers
+    fc = c["findings"]
+    gaps = c["gaps"]
+    reg_rows = [
+        [src("FINDINGS.tsv", "FINDINGS.tsv"), "%d" % fc["rows"], esc(", ".join(counts_table("", fc["status"], ["open", "fixed", "accepted", "refuted", "unknown"])))],
+        [src("seats/CONFLICTS.tsv", "seats/CONFLICTS.tsv"), "%d" % c["seat_conflicts"]["rows"], esc(", ".join(counts_table("", c["seat_conflicts"]["status"], ["open", "resolved", "closed", "fixed", "refuted"])))],
+        [src(NOTES + "/95_conflicts_register.csv", "95_conflicts_register.csv"), "%d" % c["conflicts"]["rows"], esc(", ".join(counts_table("", c["conflicts"]["status"], ["open", "resolved"])))],
+        [src(NOTES + "/94_gaps_registry.csv", "94_gaps_registry.csv"), "%d" % gaps["rows"], esc("%s; open or unknown %d, of which high severity %d" % (", ".join(counts_table("", gaps["status"], ["open", "unknown", "fixed", "accepted", "refuted"])), gaps["open_or_unknown"], gaps["high_open"]))],
+        [src(NOTES + "/93_claims_ledger.csv", "93_claims_ledger.csv"), "%d" % c["claims"]["rows"], esc(", ".join(counts_table("", c["claims"]["verify_status"], ["confirmed", "corrected", "refuted", "unverified", "not-checked"])))],
+        [src(NOTES + "/92_merge_log.csv", "92_merge_log.csv"), "%d" % c["merge"]["rows"], esc(", ".join(counts_table("", c["merge"]["verdict"], ["agree", "partly", "disagree", "error-in-model", "unverifiable", "new-to-us"])))],
+        [src("BOUND_ZOO.csv", "BOUND_ZOO.csv"), "%d" % c["bounds"]["rows"], esc(", ".join(counts_table("", c["bounds"]["label"])))],
+    ]
+    classes = ["bug", "error", "issue", "problem", "concern", "dilemma", "conflict", "gap", "hole", "blindspot"]
+    cls_rows = [[esc(k), "%d" % fc["class"].get(k, 0), "%d" % fc["open_by_class"].get(k, 0), "%d" % gaps["class"].get(k, 0)] for k in classes]
+    sections.append(("c-registers", "Conflicts, gaps and the registers", """
+<p>The atlas keeps every disagreement. Deduplication removes repetition, never a conflicting claim; refuted claims stay with the status <em>refuted</em>. The counts below are computed by <code>register_counts()</code> in %s when the page is built; run <code>python -B site/dossier.py --counts</code> to print them.</p>
+%s
+%s
+<p class="meta">The two conflict registers differ in scope: <code>seats/CONFLICTS.tsv</code> holds conflicts between seats, and the dossier register holds the 30 November merge of every lane\u2019s claims. A row can be open in one and absent from the other.</p>
+""" % (src("site/dossier.py", "site/dossier.py"),
+       table(["Register", "Rows", "Status counts"], reg_rows, "Register sizes and status counts", (1,)),
+       table(["Class", "FINDINGS rows", "of which open", "Gaps registry rows"], cls_rows, "Rows by finding class", (1, 2, 3)))))
+
+    # ---------------------------------------------------------------- 10 next steps
+    nxt = [
+        ["Four-term cutoff 27", "\u03b2<sub>4</sub>(27) \u2264 11/27 by monotonicity; the period-27 word fails at step 27", "a lower construction and an all-length certificate at 27", src("lab/cutoff23-26/README.md", "cutoff 23\u201326 record")],
+        ["Three-term cutoff 52", "14/65 \u2264 \u03b2<sub>3</sub>(52) \u2264 11/48", "close the gap of width 43/3120", src("lab/astra_prefix_crosscheck/cutoff52-lower.md", "cutoff-52 record")],
+        ["r<sub>3</sub>(212): is 44 attainable?", "43 has a checked witness; the 44-site run returned UNKNOWN", "an UNSAT proof with DRAT \u2192 LRAT \u2192 cake_lpr, or a 44-site witness", src("grok-dossier/lab/r3_212/README.md", "r\u2083(212) record")],
+        ["Elsholtz\u2013Roth and Yang", "abstracts checked; proofs unread", "add BOUND_ZOO rows; a non-Claude reading, then a specialist", src("BOUND_ZOO.csv", "bound register")],
+        ["OpenAI L1\u2013L3", "unread by any human; Lean not replayed", "a strict replay with Comparator and a second kernel, with the director\u2019s approval", src("FORMALIZATION.md", "formalization guide")],
+        ["Raghavan and K\u0131ral", "slips confirmed; sifting lemmas unread; K\u0131ral checked in-family only", "a non-Claude line-by-line reading, then a human specialist", src(NOTES + "/26b_imported_upper_structural_claims_novelty.md", "note 26b")],
+        ["A formula class", "the formal target is vacuous without one", "the director chooses a class; then membership tests", src("seats/astra-formula-audit.md", "formula audit")],
+        ["Regular variation and \u03b8<sub>3</sub>", "only logarithmic density 0 of bad doubling scales (derived, unreviewed)", "a near-lossless gluing inequality or a disproof via infinitely many cliffs", src(NOTES + "/91_subproblems_attack_plans.md", "note 91")],
+    ]
+    sections.append(("c-next", "Sub-problems and next steps", """
+<p>The 30 November report ranked ten sub-problems; two have since moved (the 8/27 plateau now has an independent replay and the formal bridge\u2019s gluing lemma is proved). The list below is the current short list. The checker for each should come from a model family other than the producer\u2019s.</p>
+%s
+""" % table(["Question", "State on 1 December", "Next concrete step", "Record"], nxt, "Open sub-problems")))
+
+    # ---------------------------------------------------------------- 11 contributors
+    lanes = contributors["lanes"]
+
+    def norm(s: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", s.lower())
+
+    index = {}
+    for lane in lanes:
+        for alias in [lane["name"]] + lane.get("also_named", []):
+            index.setdefault(norm(alias), lane)
+    platforms = {norm(p["name"]): p for p in contributors["platforms_not_separate_lanes"]}
+    none = {norm(p["name"]): p for p in contributors["no_evidence"]}
+    owner_rows = []
+    seen_lanes: dict[str, str] = {}
+    for name in OWNER_NAMED:
+        key = norm(name)
+        lane = index.get(key)
+        if key in platforms:
+            owner_rows.append([esc(name), "platform", esc(platforms[key]["note"].removeprefix("Named by Alex. "))])
+        elif key in none:
+            owner_rows.append([esc(name), "no evidence in the repository", esc(none[key]["note"].removeprefix("Named by Alex. "))])
+        elif lane is not None and lane["name"] in seen_lanes:
+            owner_rows.append([esc(name), esc(lane["name"]),
+                               "Same workstream as %s above; the register records these names as aliases of one seat."
+                               % esc(seen_lanes[lane["name"]])])
+        elif lane is not None:
+            note = notate(lane["summary"])
+            if name == "GPT":
+                note += " Codex, also an OpenAI system, is listed separately."
+            seen_lanes[lane["name"]] = name
+            owner_rows.append([esc(name), esc(lane["name"]), note])
+        else:
+            raise SystemExit("owner-named system %s has no entry in contributors.json" % name)
+    lane_blocks = []
+    for lane in lanes:
+        refs = " \u00b7 ".join(src(path, title) for title, path in lane["references"])
+        lane_blocks.append("<li><b>%s.</b> %s %s</li>" % (esc(lane["name"]), notate(lane["contributed"]), refs))
+    other = " ".join("<li><b>%s.</b> %s</li>" % (esc(o["name"]), esc(o["note"])) for o in contributors.get("other_sources", []))
+    sections.append(("c-contributors", "Contributors and provenance", """
+<p>%s The attribution register below is the source of truth for credit; this page does not credit the work to any single model. Model names are recorded because they matter for verification: a check by the producer\u2019s own family is weaker evidence.</p>
+%s
+<h3 id="c-lanes-detail">What each workstream contributed</h3>
+<ul class="cd-plain">%s</ul>
+<h3 id="c-other-sources">Other sources</h3>
+<ul class="cd-plain">%s</ul>
+<p class="meta">Source: %s, generated from the seat records, the provenance audit and the BOUND_ZOO author fields.</p>
+""" % (esc(contributors["credit_line"]),
+       table(["Name as credited", "Workstream in the register", "Evidence summary"], owner_rows, "Systems named by the director"),
+       "".join(lane_blocks), other, src("grok-dossier/pages/contributors.json", "attribution register"))))
+
+    # ---------------------------------------------------------------- 12 methods
+    sections.append(("c-methods", "Methods and limitations", """
+%s
+<ul class="cd-plain">
+<li><b>Labels.</b> verified, proof-checked, computer-assisted, paper-only, conjecture, speculation, reported, derived, unverified. A label says how the atlas checked a statement; it is not a peer-review status.</li>
+<li><b>Classes.</b> bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot. Every finding has exactly one.</li>
+<li><b>Correlated checks.</b> Many checks were run by the producer\u2019s own model family, and most literature readings were done in Claude workflows. Agreement between correlated checks counts as one check, not several.</li>
+<li><b>Finite data.</b> Exact values for N \u2264 211 and finite-cutoff densities do not determine the asymptotic. Do not fit the asymptotic to small N.</li>
+<li><b>Unread proofs.</b> Several 2026 claims, including all of OpenAI\u2019s manuscript and the new Elsholtz\u2013Roth and Yang preprints, have not been read in full by any lane or by a human specialist.</li>
+<li><b>Tools.</b> erdosproblems.com disallows AI crawlers, so statements about it rest on recorded fetches; MathSciNet was not searched.</li>
+<li><b>Stale figures.</b> The 1/9 exponent is not the k = 3 frontier. The 30 November narrative (%s) is kept as written, with dated updates; Part I is the current summary.</li>
+</ul>
+<p id="c-src-flows" class="meta">The non-commuting limits are recorded in %s.</p>
+""" % (svg_pipeline(), '<a href="%s">Part II below and on the front page</a>' % esc(site_url or "#part-ii"),
+       src("seats/astra-diagonal-limits.md", "the diagonal-limits note"))))
+
+    return sections
+
+
+if __name__ == "__main__":
+    import argparse
+    import sys
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--counts", action="store_true", help="print the generated register counts as JSON")
+    args = ap.parse_args()
+    if args.counts:
+        lad = ladder()
+        print(json.dumps({"registers": register_counts(),
+                          "last_consecutive_exact_cutoff": {k: last_consecutive_exact(v) for k, v in lad.items()}},
+                         indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        print(__doc__)
