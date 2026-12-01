@@ -82,7 +82,7 @@ def lint(paths, profile="paper"):
                     for m in rx.finditer(mtxt): hit(name, mtxt, m)
             for m in PATH.finditer(line):
                 path = m.group(1)
-                if "*" in path or path.startswith(("http", "../")): continue
+                if "*" in path or path.startswith(("http", "../", "/")): continue  # absolute paths are machine-local
                 bases = [ROOT, SUITE] + [q for q in p.resolve().parents if ROOT in q.parents or q == ROOT]
                 if not any((b / path).exists() for b in bases):
                     hits.append((rel, n, "missing repository path", path))
