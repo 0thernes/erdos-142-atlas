@@ -21,3 +21,9 @@ Both implementations ran under CPython 3.12 in fresh processes on the same machi
 | Process peak for the full audit | 183,095,296 bytes | 67,559,424 bytes |
 
 The two complete runs produced byte-identical inventory, document map, findings and review files. The single full-run times were within 0.04 s of each other. Three archived empty JSON outputs and a historical PDF text extraction with control bytes account for the four parser diagnostics. The failed runs and the extraction have been retained as evidence. [Cutoff 27 run history](../../lab/out/beta3_D27_attempts.md) · [Pollard manuscript transcription](../../mcode-lab/notes/pollard_codex_transcription.md)
+
+### Checking the release manifests
+
+At `ca28920`, both versions of `python scripts/make_manifest.py --check` verified the two committed manifests covering 1,725 files and 60,597,295 bytes. Five alternating timed pairs after one warm-up per implementation gave median wall times of 1.023 s with the earlier reader and 0.649 s with streaming. In separate runs, Python's `tracemalloc` measured peak allocations of 59.92 MiB and 2.72 MiB, respectively. These measurements cover Windows and Python 3.12 on this host. The memory figures exclude the Git subprocess.
+
+The reader hashes each distinct Git object once in blocks of at most 1 MiB. Each tracked path, including each copy of a duplicate blob, still receives its own entry. The staged-tree regression covers a binary file crossing the block boundary, a duplicate, an empty file and a working copy edited after staging. [Verifier](../../scripts/make_manifest.py) · [Regression](../../lab/tests/test_release_manifests.py)

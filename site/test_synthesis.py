@@ -55,6 +55,7 @@ class DossierEvidence(unittest.TestCase):
         self.assertIn("552,951", text)
         self.assertIn("44-site threshold remains undecided", text)
         self.assertIn("B050", build_site.current_status_html())
+
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             path = root / "grok-dossier/lab/r3_212/model-replay.json"
@@ -64,6 +65,22 @@ class DossierEvidence(unittest.TestCase):
             self.assertIsNone(live_status.frontier_witness(root))
             facts["r3_212_model"] = None
             self.assertNotIn("satisfies all", build_site.finite_frontier_summary(facts))
+
+    def test_period35_figure_and_front_page(self):
+        figure = synthesis.period35_figure(ROOT, lambda path: path)
+        parser = ExampleParser()
+        parser.feed(figure)
+        self.assertEqual(len(parser.cells), 35)
+        occupied = {i for i, cell in enumerate(parser.cells) if cell == "occupied"}
+        self.assertEqual(occupied, {0, 1, 2, 4, 5, 7, 9, 12, 14, 20, 22, 26, 29, 30})
+        forbidden_steps = [d for d in range(1, 36)
+                           if any(all((i + j*d) % 35 in occupied for j in range(4)) for i in occupied)]
+        self.assertEqual(forbidden_steps, [35])
+        self.assertIn("periods through 81", figure)
+        self.assertIn("remains open", figure)
+        self.assertIn("AST427B", build_site.current_status_html())
+        self.assertIn('href="diagrams.html#period-35"', build_site.build()[0])
+        self.assertIn('id="period-35"', build_site.page_diagrams())
 
     def test_invalid_period_same_weight(self):
         with tempfile.TemporaryDirectory() as tmp:

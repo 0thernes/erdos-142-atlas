@@ -13,7 +13,7 @@ The 30 November 2026 narrative is rendered faithfully from the report. A
 current-status preamble and companion pages (papers, Lean, certificates, atlas)
 are generated from the live registers so the published site cannot go stale.
 `python site/build_site.py --check` confirms that the committed HTML matches a
-fresh build. Needs markdown-it-py (see site/requirements.txt).
+fresh build. Install the generators from site/requirements.txt.
 """
 from __future__ import annotations
 
@@ -25,11 +25,12 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+from latex2mathml.converter import convert as mathml
 from markdown_it import MarkdownIt
 
 from live_status import facts as live_facts
 from pages_extra import diagrams_inner, principles_inner
-from synthesis import synthesis_html
+from synthesis import period35_figure, synthesis_html
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "reports" / "Erd\u0151s 142 Opus research dossier.md"
@@ -394,6 +395,7 @@ def current_status_html() -> str:
     f = live_facts()
     b22 = f["beta4_22"]
     b2326 = f["beta4_23_26"]
+    b2734 = f["beta4_27_34"]
     b351 = f["beta3_39_51"]
     b352 = f["beta3_52"]
     cov = f["coverage_counts"]
@@ -416,6 +418,8 @@ def current_status_html() -> str:
         ("\u03b2_4(D) for 23\u201326",
          "%s, %s (%s; register %s)."
          % (b2326["bound"], b2326["type"], b2326["label"], b2326["id"])),
+        ("Four-term cutoffs 27–34", "%s (register %s). The maximum among periods through 81 is 2/5 (AST427PER)."
+         % (b2734["bound"], b2734["id"])),
         ("\u03b2_3 ladder",
          "Exact through D = 51 (computer-assisted; register %s). At D = 52 the window is "
          "14/65 \u2264 \u03b2_3(D) \u2264 11/48 (register %s)."
@@ -564,6 +568,18 @@ def page_papers() -> str:
                      SITE_URL + "papers.html")
 
 
+def coverage_prose(text: str) -> str:
+    """Render the coverage ledger's inline TeX. A literal dollar is written as \\$."""
+    parts = re.split(r"(?<!\\)\$", text)
+    if len(parts) % 2 == 0:
+        raise ValueError(f"Unclosed math delimiter in coverage ledger: {text}")
+    return "".join(
+        mathml(part, display="inline") if index % 2
+        else typeset(esc(part.replace(r"\$", "$")))
+        for index, part in enumerate(parts)
+    )
+
+
 def page_lean() -> str:
     f = live_facts()
     order = ["proved", "decide", "partial", "statement", "open",
@@ -571,12 +587,15 @@ def page_lean() -> str:
     summary = _fmt_counts(f["coverage_counts"], order, always=["proved", "decide", "partial", "statement", "open"])
     rows = []
     for rec in f["coverage_rows"]:
+        statement = coverage_prose(rec["statement"])
+        if rec.get("note"):
+            statement += "<details><summary>Proof scope</summary><p>%s</p></details>" % coverage_prose(rec["note"])
         rows.append((
             esc(rec.get("id") or ""),
             esc(rec.get("source") or ""),
-            typeset(esc(rec.get("statement") or "")),
+            statement,
             esc(rec.get("status") or ""),
-            esc(rec.get("lean") or ""),
+            "<code>%s</code>" % esc(rec.get("lean") or ""),
         ))
     table = _table(
         ["Id", "Source", "Statement", "Status", "Lean file"],
@@ -584,7 +603,7 @@ def page_lean() -> str:
         "Lean coverage of formalizable claims",
     )
     cov_url = file_url("grok-dossier/lean-coverage/coverage.tsv")
-    inner = typeset(
+    inner = (
         "<p>Lean coverage of the formalizable claims in the papers and register, generated from "
         "<a href=\"%s\"><code>coverage.tsv</code></a> at build time. "
         "Current tally, %d rows: %s. Open statements that are not yet theorems live in "
@@ -692,7 +711,7 @@ def page_atlas() -> str:
 
 
 def page_diagrams() -> str:
-    body = companion_body("Diagrams", "diagrams.html", diagrams_inner())
+    body = companion_body("Diagrams", "diagrams.html", period35_figure(ROOT, file_url) + diagrams_inner())
     return wrap_page("Diagrams \u00b7 Erd\u0151s #142 Atlas", body,
                      "Live diagrams of the Erd\u0151s #142 Atlas registers.",
                      SITE_URL + "diagrams.html")
@@ -850,6 +869,8 @@ def build():
 <header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1 id="page-heading" tabindex="-1">%(h1)s</h1>
+  <p class="status"><strong>Four-term cutoffs 27–34.</strong> A 35-site word gives density 2/5.
+  The upper bound is 11/27, leaving a gap of 1/135. <a href="diagrams.html#period-35">See the word and the period-81 search limit</a>.</p>
   <p class="status">%(status)s</p>
   <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s

@@ -4,16 +4,46 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import io
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_FILES = {"MANIFEST.sha256", "RELEASE_MANIFEST.sha256"}
 
 
-def git(*args: str, data: bytes | None = None) -> bytes:
-    return subprocess.run(["git", *args], input=data, cwd=ROOT, capture_output=True, check=True).stdout
+def git(*args: str) -> bytes:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True).stdout
+
+
+def hash_blobs(oids):
+    """Read each distinct object once, using bounded memory for its contents."""
+    digests, sizes = {}, {}
+    # A file for the small request list lets Git fill stdout while we read it.
+    with tempfile.TemporaryFile() as requests:
+        requests.writelines(oid + b"\n" for oid in oids)
+        requests.seek(0)
+        with subprocess.Popen(["git", "cat-file", "--batch", "--buffer"], cwd=ROOT,
+                              stdin=requests, stdout=subprocess.PIPE) as child:
+            with child.stdout as stream:
+                for oid in oids:
+                    header = stream.readline().split()
+                    if len(header) != 3 or header[:2] != [oid, b"blob"] or not header[2].isdigit():
+                        raise ValueError(f"Malformed Git batch header for {oid!r}")
+                    sizes[oid] = remaining = int(header[2])
+                    digest = hashlib.sha256()
+                    while remaining:
+                        block = stream.read(min(remaining, 1 << 20))
+                        if not block:
+                            raise ValueError(f"Truncated Git blob {oid!r}")
+                        digest.update(block)
+                        remaining -= len(block)
+                    if stream.read(1) != b"\n":
+                        raise ValueError(f"Malformed Git batch trailer for {oid!r}")
+                    digests[oid] = digest.hexdigest()
+            if child.wait():
+                raise subprocess.CalledProcessError(child.returncode, child.args)
+    return digests, sizes
 
 
 def main() -> None:
@@ -39,18 +69,10 @@ def main() -> None:
                 entries[name] = oid
 
     # Object IDs pin the source even if a contributor advances HEAD mid-build.
-    ids = sorted(set(entries.values()))
-    stream = io.BytesIO(git("cat-file", "--batch", data=b"".join(oid + b"\n" for oid in ids)))
-    hashes = {}
-    sizes = {}
-    for oid in ids:
-        actual, kind, length = stream.readline().split()
-        size = int(length)
-        blob = stream.read(size)
-        if actual != oid or kind != b"blob" or len(blob) != size or stream.read(1) != b"\n":
-            raise ValueError(f"Malformed Git batch record for {oid!r}")
-        hashes[oid] = hashlib.sha256(blob).hexdigest()
-        sizes[oid] = size
+    ids = set(entries.values())
+    if args.check:
+        ids.update(manifest_blobs.values())
+    hashes, sizes = hash_blobs(sorted(ids))
 
     body = "".join(f"{hashes[entries[name]]}  {name}\n" for name in sorted(entries))
     header = (
@@ -62,7 +84,8 @@ def main() -> None:
     expected = {"MANIFEST.sha256": body, "RELEASE_MANIFEST.sha256": header + body}
     if args.check:
         stale = [name for name, contents in expected.items()
-                 if name not in manifest_blobs or git("cat-file", "blob", manifest_blobs[name]) != contents.encode("utf-8")]
+                 if name not in manifest_blobs or
+                 hashes[manifest_blobs[name]] != hashlib.sha256(contents.encode("utf-8")).hexdigest()]
         if stale:
             raise SystemExit("Missing or stale in the selected Git tree: " + ", ".join(stale))
         print("verified MANIFEST.sha256 and RELEASE_MANIFEST.sha256")

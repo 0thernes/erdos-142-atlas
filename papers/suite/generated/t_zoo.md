@@ -12,6 +12,7 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | exact | 21 | 5 | 1 | 4 | 1 | · | 5 | 37 |
 | exact and two-sided | 1 | · | · | · | · | · | · | 1 |
 | exact asymptotic | · | · | · | · | · | · | 2 | 2 |
+| exact in restricted family | 1 | · | · | · | · | · | · | 1 |
 | exact relaxation | 1 | · | · | · | · | · | · | 1 |
 | exact separation threshold | 1 | · | · | · | · | · | · | 1 |
 | exact-partial | · | · | · | · | 1 | · | · | 1 |
@@ -25,6 +26,6 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | sandwich | 1 | · | · | 2 | · | · | · | 3 |
 | strength-note | · | 1 | · | · | · | · | · | 1 |
 | theorem | · | · | · | · | 3 | · | 5 | 8 |
-| two-sided | 9 | 3 | · | · | · | · | · | 12 |
+| two-sided | 10 | 3 | · | · | · | · | · | 13 |
 | upper | 3 | · | 1 | 2 | 3 | 1 | 7 | 17 |
 | window | · | 1 | · | · | · | · | · | 1 |
