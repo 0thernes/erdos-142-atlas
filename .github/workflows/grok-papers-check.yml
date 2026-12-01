@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Typography and notation lint (papers and Grok docs)
-        run: python -B papers/suite/tools/lint_text.py --repo --quiet
+        run: python -B papers/suite/tools/lint_text.py --repo
       - name: Fractions, rounding direction and stale repository facts
         run: python -B papers/suite/tools/check_numbers.py
       - name: No sorry, admit, native_decide or axiom in Grok Lean files
