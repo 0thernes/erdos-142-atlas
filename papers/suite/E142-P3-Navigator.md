@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.7.0, build commit `9be72fe2d80676cb2155d93048ca03fc690feea5`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,731 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.7.0, build commit `2b2c38b61ecc960316802c9b7f9f3087f9ec1a15`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,789 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -25,20 +25,24 @@ This is the companion and entry point of the five-paper series on Erdős Problem
 **The problem.** Erdős Problem \#142 asks for an asymptotic formula for
 $`r_k(N)`$, the largest size of a subset of $`\{1,\dots,N\}`$ with no
 $`k`$-term arithmetic progression. It is open for every $`k\ge3`$. For
-$`k=3`$ a Behrend-type construction gives
-$`r_3(N)\ge N\exp(-C\sqrt{\log N})`$ for some $`C>0`$. Raghavan’s
-preprint (Theorem 1.4) gives
-$`r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})`$ for some $`c>0`$
-(Raghavan 2026). Earlier upper bounds have exponents $`1/9`$ (Bloom and
-Sisask 2023) and $`1/12`$ (Kelley and Meka 2023). Whether the normalized
-defect exponent converges remains open \[P1, §2\].
+$`k=3`$ Behrend-type constructions give
+$`r_3(N)\ge N\exp(-(C+o(1))\sqrt{\log N})`$; in natural logarithms the
+reported constant fell from $`2\sqrt{\log(24/7)}\approx2.220039`$
+(Elsholtz, Hunter, Proske and Sauermann) to
+$`2\sqrt{\log(250/73)}\approx2.219010`$ (555tery, Lean-checked) and, in
+a preprint of 30 November 2026, to below $`2.17035`$ (Elsholtz and Roth)
+(Elsholtz and Roth 2026); see \[P1, §2\]. Raghavan’s preprint (Theorem
+1.4) gives $`r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})`$ for some
+$`c>0`$ (Raghavan 2026). Earlier upper bounds have exponents $`1/9`$
+(Bloom and Sisask 2023) and $`1/12`$ (Kelley and Meka 2023). Whether the
+normalized defect exponent converges remains open \[P1, §2\].
 
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 575 findings rows, a bound zoo of 130 entries,
+At this release it holds 576 findings rows, a bound zoo of 137 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 438 commits.
+between seats, and 489 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach $`D=51`$ for three terms, $`D=26`$ for four terms and $`D=24`$ for
@@ -73,7 +77,7 @@ the owner-only actions (DOI, archival identifiers, signed tags) are in
 
 | paper | title | read it for | length |
 |----|----|----|----|
-| P1 | Main White Paper (edition 3.2) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 31 pp. |
+| P1 | Main White Paper (edition 3.2) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 33 pp. |
 | P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 15 pp. |
 | P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | 8 pp. |
 | P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | 16 pp. |
@@ -124,6 +128,7 @@ this paper’s §4, then P4. Earlier editions of the main paper are kept:
 | P1 | 8.3 |    New errata found while preparing this edition |
 | P1 | 8.4 |    Errata to edition 2.0 of this paper |
 | P1 | 8.5 |    Errata to edition 2.1 of this paper |
+| P1 | 8.6 |    Updates in the audited printing of edition 3.2 (1 December 2026) |
 | P1 | 9 | Reproducibility |
 | P1 | 10 | Cross-seat attribution |
 | P1 | 11 | Open questions, problems, risks and gaps |
@@ -206,29 +211,29 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,731 tracked files at build commit
-`9be72fe2d80676cb2155d93048ca03fc690feea5`. Table 3 counts them by
+The repository has 1,789 tracked files at build commit
+`2b2c38b61ecc960316802c9b7f9f3087f9ec1a15`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
-| `lab`                        | 314   |
+| `lab`                        | 346   |
 | `erdos142-opus-computation`  | 278   |
-| `grok-dossier`               | 253   |
+| `grok-dossier`               | 256   |
 | `"research_notes`            | 186   |
-| `papers`                     | 161   |
-| `neon4-dossier`              | 109   |
+| `papers`                     | 164   |
+| `neon4-dossier`              | 110   |
 | `(root files)`               | 75    |
 | `scripts`                    | 52    |
-| `mcode-lab`                  | 47    |
+| `docs`                       | 50    |
+| `mcode-lab`                  | 48    |
 | `seats`                      | 46    |
-| `docs`                       | 41    |
 | `opus-dossier`               | 35    |
-| `tsotchke`                   | 32    |
-| `lean`                       | 25    |
+| `tsotchke`                   | 33    |
+| `lean`                       | 28    |
+| `site`                       | 21    |
 | `white-paper`                | 19    |
-| `site`                       | 16    |
 | `.github`                    | 12    |
 | `google-ai-search`           | 9     |
 | `repo-checklist`             | 9     |
@@ -345,14 +350,15 @@ upper certificates (\[P1, Lemma 5.2\]).
 | $`\mathrm{SA}_1(N)`$ | first-round Sherali–Adams value on $`H_3(N)`$ |
 | $`\mathrm{SA}_1^{+}(N)`$ | first PSD lift ($`\mathrm{SA}_1`$ plus a PSD moment matrix); written $`G(N)`$ before v0.5.0, renamed because `docs/NOTATION.md` uses $`G_k(N)`$ for the defect |
 | $`G_k(N)`$ | defect $`\log(N/r_k(N))`$ |
+| $`e_3(N)`$ | normalized defect exponent $`\log G_3(N)/\log\log N`$; Raghavan’s preprint and the construction lower bound give $`1/6\le\liminf e_3\le\limsup e_3\le1/2`$ |
 | $`U(N)`$ | pure linear second-round Sherali–Adams value, also written $`\mathrm{SA}_{R2}(N)`$ |
 | $`L_2(n)`$ | order-two Lasserre (Boolean SoS of degree 4) value |
 | $`s_k(N)`$ | least size of an inclusion-maximal $`k`$-AP-free subset of $`[N]`$ |
-| $`H_m`$ | Heisenberg group over $`\mathbb Z/m`$ |
+| $`H_m`$ | Heisenberg group over $`\mathbb Z/m`$, of order $`m^3`$ (subscript only, no argument; not the hypergraph $`H_3(N)`$) |
 | $`\log`$ | natural logarithm; $`\log_2`$ when base 2 is meant |
 | $`f\sim g`$, $`f=o(g)`$, $`f=O(g)`$, $`f\asymp g`$ | $`f/g\to1`$; $`f/g\to0`$; $`\lvert f\rvert\le Cg`$ eventually; $`f=O(g)`$ and $`g=O(f)`$ |
 | $`x\approx0.4194`$ | decimal shown to the printed digits; upper bounds are rounded up and lower bounds down |
-| E$`nn`$, OI$`nn`$, CP$`nn`$, AX$`nn`$, GR$`nnn`$ | erratum, sweep item, conflict, owner-only action, Grok findings row |
+| E$`nn`$, OI$`nn`$, CP$`nn`$, AX$`nn`$, GR$`nnn`$ | erratum, sweep item, conflict, owner-only action (in `grok-dossier/alex_only.tsv`; `FINDINGS.tsv` reuses the AX prefix for research rows, see MC33), Grok findings row |
 
 Notation for the whole series. This table is the canonical symbol list
 of the atlas; the prose and glyph conventions (when to write ≤ or `\le`,
@@ -371,14 +377,14 @@ complete for the listed terms but blind to synonyms not in the pattern
 | arithmetic progression (AP) | 1.1, 2.3, 3, 5.2, 5.4, 5.5, 5.6, 5.8, 6.1, 6.4, 8.1, 8.3 … | 4.1, 6 | 4 | 1.1 |
 | $`r_k(N)`$ | 1.1, 1.2, 2.1, 2.2, 3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 6.2 … | 4.1, 4.2, 8 | · | 1.1 |
 | bounded-difference density $`\beta_k(D)`$ | 2.3, 3, 5.1, 5.2, 6.1, 6.2, 7, 10, 11.1, 12 | 2.4, 4.1, 4.4, 5.1, 6, 8 | 3.1, 4 | 1.1 |
-| Behrend construction | 1.2, 5.2, 5.5, 7, 8.1, 11.1, 11.6, 12 | 5.2, 8 | · | · |
+| Behrend construction | 1.2, 2.1, 5.2, 5.5, 7, 8.1, 8.6, 11.1, 11.6, 12 | 5.2, 8 | · | · |
 | Kelley–Meka bound | 5.2, 5.3, 7, 8.3, 11.7 | 8 | 3.1 | · |
 | Bloom–Sisask bound | 1.2, 2.1, 5.2, 5.3, 5.7, 7, 8.2, 8.3, 11.4, 11.7 | 8 | · | 5 |
 | Raghavan preprint | 2.1, 5.2, 5.3, 8.1, 11.1, 11.4, 11.5, 11.7 | 5.2, 6, 8 | 3.1 | 5 |
 | Sherali–Adams (SA) | 3, 4, 5.4, 6.3, 7, 8.3, 8.5, 9, 10, 11.1, 11.2, 13 | 3.1, 4.1, 4.2, 4.4, 5.1, 6, 7.3 | · | 1.1, 4 |
 | Lasserre / PSD lift | 3, 5.4, 6.3, 7, 10, 11.1, 11.2 | 4.1, 6 | · | 1.1 |
 | strict-prefix method | 5.1, 6.1, 10, 11.2 | 4.1, 5.1 | · | 1.2 |
-| certificate | 1.4, 4, 5.1, 5.2, 5.4, 5.8, 6.1, 6.3, 7, 8.5, 9, 10 … | 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 … | 3.1, 3.2 | 1.1 |
+| certificate | 1.4, 4, 5.1, 5.2, 5.4, 5.8, 6.1, 6.3, 7, 8.5, 8.6, 9 … | 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 … | 3.1, 3.2 | 1.1 |
 | Lean / Mathlib | 1.3, 2.1, 3, 4, 5.1, 5.2, 5.3, 5.4, 5.7, 5.8, 6.1, 6.4 … | 1.2, 3.1, 4.1, 4.2, 4.3, 5.1, 5.3, 5.4, 6, 7.1, 8, 9 … | 1.1, 3.1, 3.2 | · |
 | log-concavity | 3, 6.4, 7, 8.3, 11.1 | 6 | 4 | 1.1, 4 |
 | saturation | 3, 5.6, 6.4, 10 | 5.1 | · | 1.1 |
@@ -392,8 +398,8 @@ complete for the listed terms but blind to synonyms not in the pattern
 | conflicts | 10, 11.5 | 1.2, 2.2, 2.3, 5.4 | 1.3, 2, 5 | 2.1, 4, 5, 7 |
 | errata | 8, 8.2, 8.3, 8.4, 8.5, 9, 11.3, 11.5, 13 | 2.2, 3.2, 4.2, 4.3, 5.4, 7.2 | 3.2 | 2.1, 3, 7 |
 | handoff | 8, 8.3, 8.5, 11.3, 11.5 | 2.1 | · | 2.1, 3, 5 |
-| evidence labels | 2.1 | 1.2, 2.1, 2.2, 2.3, 5.2 | 1.2, 1.3 | 7 |
-| register classes | 5.5, 7, 8.4, 8.5, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
+| evidence labels | 2.1, 8.6 | 1.2, 2.1, 2.2, 2.3, 5.2 | 1.2, 1.3 | 7 |
+| register classes | 5.2, 5.5, 7, 8.4, 8.6, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
 | novelty search / gate | 4, 7, 9, 11.4, 12 | 2.5, 3.1, 6, 8, 9, 10 | · | 1.3, 5 |
 | reproducibility | 4, 6, 9, 11.5 | 4.1, 7, 7.1 | · | · |
 | manifest / SHA-256 | 8.3, 9, 11.3 | 3.1, 4.4, 5.4, 7.1, 7.2, 8 | 2 | 5 |
@@ -404,7 +410,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | risk | 11, 11.4, 12 | 5.3 | 1.2 | 5 |
 | threats to validity | 12 | 8 | · | · |
 | falsification | · | 2.4, 3.1, 6 | · | · |
-| peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.5, 11.4, 13 | 1.2, 4.2, 4.3, 8, 9 | 3.1, 3.2, 3.3 | 5 |
+| peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.6, 11.4, 13 | 1.2, 4.2, 4.3, 8, 9 | 3.1, 3.2, 3.3 | 5 |
 | AI use and disclosure | 1.3, 2.1, 5.5, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13 | 1.2, 1.3, 2.1, 5.2, 5.3, 8, 9, 10 | · | 3, 5 |
 
 Subject index: the numbered sections of each paper whose text matches
@@ -442,6 +448,14 @@ the term (P3 itself excluded). Generated by `tools/navigator.py`.
 
 Bloom, Thomas F., and Olof Sisask. 2023. *An Improvement to the
 Kelley–Meka Bounds on Three-Term Arithmetic Progressions*.
+
+</div>
+
+<div id="ref-elsholtzroth2026" class="csl-entry">
+
+Elsholtz, Christian, and Arnd Roth. 2026. *A Tower of Reducible Sets and
+New Lower Bounds for Three-Term Progression-Free Sets in
+$`\mathbb{F}_p^n`$ and in the Integers*.
 
 </div>
 

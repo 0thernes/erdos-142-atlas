@@ -69,7 +69,8 @@ jobs:
           python -m pip install python-sat==1.9.dev25
           python -B grok-dossier/lab/verified_sat/lrat_replay.py --check-archive
           python -B -m unittest discover -s grok-dossier/lab/verified_sat -p test_lrat_replay.py -v
-            python -B -m unittest discover -s grok-dossier/certs/cyclic_k4_d22 -p test_cyclic_replay.py -v
+          python -B -m unittest discover -s grok-dossier/certs/cyclic_k4_d22 -p test_cyclic_replay.py -v
+          python -B grok-dossier/certs/cyclic_k4_d22/independent-replay/verify.py
       - name: Reproduce the cutoff doubling table and maximal-set spectra
         run: |
           python -B lab/beta_decay.py

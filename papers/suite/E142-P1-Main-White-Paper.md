@@ -15,9 +15,9 @@ Contact: issues at github.com/0thernes/erdos-142-atlas
 
 **In brief.** Erdős Problem #142 asks how large a set of integers up to $N$ can be without a $k$-term arithmetic progression. It is open, and this paper does not solve it. It collects what the atlas computed and proved around it: exact values of a bounded-difference version of the problem, exact values of standard linear and semidefinite relaxations, three short theorems linking these to $r_3(N)$, and a complete list of the errors we found in our own work. Every claim carries a label saying how it was checked (Lean kernel, independent certificate checker, paper proof, numerics or citation).
 
-Erdős Problem #142 asks for an asymptotic formula for $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ with no $k$-term arithmetic progression. **The problem remains open, and nothing in this paper or in the atlas it describes proves an asymptotic formula, or even the order of magnitude, of $r_k(N)$ for any $k\ge 3$.** For $k=3$ the best published bounds are $N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$, with $C=2\sqrt{\log(24/7)}\approx2.2200$ from Elsholtz–Hunter–Proske–Sauermann (2024), a further Lean-checked improvement to $2.219010$ by the external author 555tery, and the upper bound from Raghavan's unrefereed 2026 preprint.
+Erdős Problem #142 asks for an asymptotic formula for $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ with no $k$-term arithmetic progression. **The problem remains open, and nothing in this paper or in the atlas it describes proves an asymptotic formula, or even the order of magnitude, of $r_k(N)$ for any $k\ge 3$.** For $k=3$ the best bounds known to us are $N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$ (natural logarithms). On the construction side, Elsholtz–Hunter–Proske–Sauermann (2024) gave $C=2\sqrt{\log(24/7)}\approx2.220039$; the external author 555tery gave a Lean-checked improvement to every $C>2\sqrt{\log(250/73)}\approx2.219010$; and the preprint of Elsholtz and Roth (arXiv:2611.40206v1, 30 November 2026; not refereed and not re-derived here) states $C<2.60685$ in base 2, that is, a natural-log constant below $2.60685\sqrt{\log2}<2.17035$. The upper bound is from Raghavan's unrefereed 2026 preprint; the refereed record is Kelley–Meka's exponent $1/12$.
 
-This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `9be72fe2d80676cb2155d93048ca03fc690feea5` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ through $D=26$, including $\beta_4(22)=16/39$ and the $11/27$ plateau for $23\le D\le26$; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. Published bounds also imply a positive upper-density set of lengths on which one fixed adjacent ratio with $3\le j\le4096$ tends to zero. Its index and worldwide priority remain unknown. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
+This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `2b2c38b61ecc960316802c9b7f9f3087f9ec1a15` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ through $D=26$, including $\beta_4(22)=16/39$ and the $11/27$ plateau for $23\le D\le26$; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. Published bounds also imply a positive upper-density set of lengths on which one fixed adjacent ratio with $3\le j\le4096$ tends to zero. Its index and worldwide priority remain unknown. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
 
 This edition (3.2) is the flagship of a five-paper series built from one repository state (`papers/suite/`): P1 (this paper) states the problem, the frontier, the results with their evidential labels, the novelty assessment, the errata and the open questions; P2 documents the methods, the verification and audit process, the certificates and how to check them, falsifiability and reproducibility; P3 is the navigator (contents of the whole suite and repository, index, glossary, notation, executive summary, conclusions); P4 maps the atlas (taxonomy, entity model, dependency graphs, charts generated from the registers); P5 is the open-problems, errata and risk register written as a research agenda. Cross-references of the form [P2, §3] point into the companion papers. At four-term cutoff 22 a period-78 word with 32 occupied sites and the sharp all-length inequality $39f_{4,22}(n)\le16n+236$ give $\beta_4(22)=16/39$ (Table 2). At cutoff 23 a second certificate gives $27f_{4,23}(n)\le11n+166$. A period-27 word attains the limiting density $11/27$ through cutoff 26. All 312 SAT proofs passed the formally verified checker `cake_lpr`. Lean with Mathlib checks Lemma 5.1, both bounds in Theorem 5.3 for three-term progressions (`GrokStmt.thm5_3`), the qualitative form of Theorem 5.5 (`GrokStmt.thm5_5`), and both parts of Corollary 5.9. Its pointwise bound holds for every $N\ge1$ (`GrokStmt.cor5_9_pointwise`), and the fixed-index refinements take explicit external estimates as hypotheses (§5). A separate Lean proof gives the sharp finite-window length for every $k\ge2$ and proves the density comparisons under an explicit limiting-density hypothesis (§5). The finite checks behind several statements and errata appear in §4, §11 and [P2, §4]. The PDFs are now typeset from generated `amsart` LaTeX with theorem environments, cross-reference links and a BibTeX bibliography.
 
@@ -127,16 +127,43 @@ the full notation table and glossary.
 ## 3.1 Upper and lower bounds
 
 Table A: Published frontier (sources verified via arXiv and Crossref on
-30 Nov 2026; see References). EHPS state the constant in base 2 as
-$`2\sqrt{\log_2(24/7)}`$ in $`2^{-(C+o(1))\sqrt{\log_2N}}`$; converting
-gives $`2\sqrt{\log(24/7)}\approx2.2200`$ in natural units. Mixing the
-two conventions is the source of several errors listed in §8.
+30 Nov 2026; the Elsholtz–Roth abstract and Theorem 1.2 were read on 1
+Dec 2026; see References). EHPS state the constant in base 2 as
+$`2\sqrt{\log_2(24/7)}\approx2.666539`$ in
+$`2^{-(C+o(1))\sqrt{\log_2N}}`$; since
+$`2^{-C\sqrt{\log_2N}}=\exp(-C\sqrt{\log2}\,\sqrt{\log N})`$, a base-2
+constant $`C`$ corresponds to the natural-log constant
+$`C\sqrt{\log 2}`$, here $`2\sqrt{\log(24/7)}\approx2.220039`$. Mixing
+the two conventions is the source of several errors listed in §8.
 
 | $`k`$ | lower bound (construction) | upper bound |
 |----|----|----|
-| 3 | $`N\exp(-(2\sqrt{\log(24/7)}+o(1))\sqrt{\log N})`$, EHPS 2024 (Elsholtz et al. 2024); constant $`2.219010`$ (any $`C>2\sqrt{\log(250/73)}`$) by 555tery, Lean-checked, replayed by Astra (`seats/astra-constant-replay.md`) | $`N\exp(-c(\log N/\log\log N)^{1/6})`$, Raghavan 2026, unrefereed (Raghavan 2026); $`N\exp(-c(\log N)^{1/9})`$, Bloom–Sisask, arXiv preprint with no journal record (Bloom and Sisask 2023a) (its remark after Lemma 6 says a longer argument gives $`5/41`$); refereed: $`N\exp(-c(\log N)^{1/12})`$ (Kelley and Meka 2023; Bloom and Sisask 2023b) |
+| 3 | $`N\exp(-(C+o(1))\sqrt{\log N})`$ with natural-log constant $`C<2.17035`$, Elsholtz–Roth 2026, preprint, label `reported` (Elsholtz and Roth 2026); previously any $`C>2\sqrt{\log(250/73)}\approx2.219010`$ by 555tery, Lean-checked, replayed by Astra (`seats/astra-constant-replay.md`); $`C=2\sqrt{\log(24/7)}\approx2.220039`$, EHPS 2024 (Elsholtz et al. 2024) | $`N\exp(-c(\log N/\log\log N)^{1/6})`$, Raghavan 2026, unrefereed (Raghavan 2026); $`N\exp(-c(\log N)^{1/9})`$, Bloom–Sisask, arXiv preprint with no journal record (Bloom and Sisask 2023a) (its remark after Lemma 6 says a longer argument gives $`5/41`$); refereed: $`N\exp(-c(\log N)^{1/12})`$ (Kelley and Meka 2023; Bloom and Sisask 2023b) |
 | 4 | $`N\exp(-C_4\sqrt{\log N})`$ (Rankin’s construction (Rankin 1961); constants in O’Bryant (O’Bryant 2011)); trivially $`\ge r_3(N)`$ | $`N(\log N)^{-c}`$, Green–Tao (Green and Tao 2017) |
 | $`\ge5`$ | $`N\exp(-C_k(\log N)^{1/\lceil\log_2k\rceil})`$ up to log factors, Rankin (Rankin 1961), O’Bryant (O’Bryant 2011) | $`N\exp(-(\log\log N)^{c_k})`$, Leng–Sah–Sawhney (Leng et al. 2024) |
+
+Table B: Lower-bound constants for
+$`r_3(N)\ge N\exp(-(C+o(1))\sqrt{\log N})`$, current first. Natural-log
+values are $`C_2\sqrt{\log2}`$ for the base-2 value $`C_2`$; the
+decimals are rounded to nearest except where an inequality is printed
+(30-digit decimal arithmetic in `papers/suite/tools/check_constants.py`,
+which also checks the inequalities).
+
+| construction | base-2 constant $`C_2`$ | natural-log constant | status |
+|----|----|----|----|
+| Elsholtz–Roth 2026 (Elsholtz and Roth 2026) | $`<2.60685`$ (their Theorem 1.2) | $`<2.17035`$ | preprint (arXiv:2611.40206v1); `reported` |
+| 555tery 2026 | $`2\sqrt{\log_2(250/73)}\approx2.665303`$ | $`2\sqrt{\log(250/73)}\approx2.219010`$ | Lean-checked; replayed by Astra |
+| Elsholtz–Hunter–Proske–Sauermann 2024 (Elsholtz et al. 2024) | $`2\sqrt{\log_2(24/7)}\approx2.666539`$ | $`2\sqrt{\log(24/7)}\approx2.220039`$ | `reported` |
+| Behrend 1946 (Behrend 1946) | $`2\sqrt2\approx2.828427`$ | $`2\sqrt{2\log2}\approx2.354820`$ | classical |
+
+Elsholtz and Roth obtain their constant from a three-term
+progression-free subset of $`(\mathbb Z/m\mathbb Z)^n`$ of size
+$`(cm)^{n-O(\log n)}`$ with $`c=0.554993`$; the corresponding EHPS value
+is $`\sqrt{7/24}\approx0.540062`$. A larger $`c`$ improves the
+finite-group lower bound. In the integer bound, a smaller coefficient of
+$`\sqrt{\log N}`$ improves the lower bound for $`r_3(N)`$. None of these
+constants changes the exponent $`1/2`$ of $`\log N`$, and none
+identifies the true leading constant.
 
 Older milestones for $`k=3`$: Roth $`O(N/\log\log N)`$ (Roth 1953);
 Sanders $`N(\log\log N)^{6}/\log N`$ (Sanders 2011) (the atlas’s
@@ -197,14 +224,15 @@ $`D=8`$, $`k=5`$ up to $`D=5`$ and $`k=6`$ up to $`D=4`$. Ergezer
 | $`\mathrm{SA}_1(N)`$ | first-round Sherali–Adams value on $`H_3(N)`$ |
 | $`\mathrm{SA}_1^{+}(N)`$ | first PSD lift ($`\mathrm{SA}_1`$ plus a PSD moment matrix); written $`G(N)`$ before v0.5.0, renamed because `docs/NOTATION.md` uses $`G_k(N)`$ for the defect |
 | $`G_k(N)`$ | defect $`\log(N/r_k(N))`$ |
+| $`e_3(N)`$ | normalized defect exponent $`\log G_3(N)/\log\log N`$; Raghavan’s preprint and the construction lower bound give $`1/6\le\liminf e_3\le\limsup e_3\le1/2`$ |
 | $`U(N)`$ | pure linear second-round Sherali–Adams value, also written $`\mathrm{SA}_{R2}(N)`$ |
 | $`L_2(n)`$ | order-two Lasserre (Boolean SoS of degree 4) value |
 | $`s_k(N)`$ | least size of an inclusion-maximal $`k`$-AP-free subset of $`[N]`$ |
-| $`H_m`$ | Heisenberg group over $`\mathbb Z/m`$ |
+| $`H_m`$ | Heisenberg group over $`\mathbb Z/m`$, of order $`m^3`$ (subscript only, no argument; not the hypergraph $`H_3(N)`$) |
 | $`\log`$ | natural logarithm; $`\log_2`$ when base 2 is meant |
 | $`f\sim g`$, $`f=o(g)`$, $`f=O(g)`$, $`f\asymp g`$ | $`f/g\to1`$; $`f/g\to0`$; $`\lvert f\rvert\le Cg`$ eventually; $`f=O(g)`$ and $`g=O(f)`$ |
 | $`x\approx0.4194`$ | decimal shown to the printed digits; upper bounds are rounded up and lower bounds down |
-| E$`nn`$, OI$`nn`$, CP$`nn`$, AX$`nn`$, GR$`nnn`$ | erratum, sweep item, conflict, owner-only action, Grok findings row |
+| E$`nn`$, OI$`nn`$, CP$`nn`$, AX$`nn`$, GR$`nnn`$ | erratum, sweep item, conflict, owner-only action (in `grok-dossier/alex_only.tsv`; `FINDINGS.tsv` reuses the AX prefix for research rows, see MC33), Grok findings row |
 
 Notation for the whole series. This table is the canonical symbol list
 of the atlas; the prose and glyph conventions (when to write ≤ or `\le`,
@@ -221,7 +249,7 @@ of length $`k`$, so $`r_k(N)\le r_\ell(N)`$. These five statements are
 proved in Lean (ASTINTERVAL). For example, $`r_3(2)=r_3(3)=2`$ and
 $`r_3(4)=3`$. The set $`\{1,2,4\}`$ gives the last lower bound, and the
 full four-site interval contains $`1,2,3`$. [Formal statements and
-proofs](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lean/IntervalLaws.lean)
+proofs](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lean/IntervalLaws.lean)
 
 **Progressions.** A $`k`$-AP is a set $`\{a,a+d,\dots,a+(k-1)d\}`$ with
 $`d\ge1`$. $`r_k(N)`$ is as in §1; $`r_k(N)\le r_{k+1}(N)`$ because a
@@ -314,15 +342,18 @@ mode.
     $`k\ge 2`$ and every finite interval, Lean proves that the
     progression clauses hold exactly on the subsets containing no
     $`k`$-term progression of positive common difference
-    (`Erdos142Sat.satisfies_rows_iff_apFree`). The finite replay
-    combines Lean’s rows with an independently reconstructed cardinality
-    counter and recovers all 312 archived CNF hashes. The archived G2
-    instances use PySAT’s sequential cardinality counter. Its general
-    correctness and the DIMACS serialization remain separate
-    obligations. The $`r_3(212)`$ search uses a different order-encoded
-    prefix counter. Lean characterizes its logical encoding in
-    `SatPrefixCounter.exists_extension_iff`; this result alone gives
-    neither value for $`r_3(212)`$.
+    (`Erdos142Sat.satisfies_rows_iff_apFree`). Lean also proves that the
+    G2 sequential counter admits an assignment to its auxiliary
+    variables exactly when at least the target number of sites are
+    selected. This covers every threshold from one through the interval
+    length, including both endpoint encodings. The combined theorem is
+    `G2SequentialCounter.g2_model_iff`. A finite replay numbers the
+    auxiliary variables in first-use order and matches all 312 archived
+    CNF digests. A general proof of the numbering and DIMACS
+    serialization remains open. The $`r_3(212)`$ search uses a different
+    order-encoded prefix counter. Lean characterizes its logical
+    encoding in `SatPrefixCounter.exists_extension_iff`; this result
+    alone gives neither value for $`r_3(212)`$.
 4.  **Independent replay.** Wherever possible a result is reproduced by
     a second seat with different code (for example Neon’s Rust
     $`\beta_3(19)`$ solver against Astra’s C++ replay; Neon’s
@@ -452,10 +483,12 @@ and with Raghavan’s unrefereed bound the left side improves to
 $`c(\log D)^{1/6-o(1)}`$.
 
 *Proof.* By Theorem 5.3 with $`n=D`$, $`\beta_3(D)\ge r_3(D)/(2D)`$, and
-Behrend–EHPS gives $`r_3(D)/D\ge\exp(-C\sqrt{\log D})`$. By Theorem 5.3
-with $`m=2D+1`$ and Bloom–Sisask (Bloom and Sisask 2023a) (a preprint;
-with refereed Kelley–Meka the exponent is $`1/12`$),
-$`\beta_3(D)\le r_3(2D+1)/(2D+1)\le\exp(-c(\log D)^{1/9})`$. $`\square`$
+Behrend’s construction gives $`r_3(D)/D\ge\exp(-C\sqrt{\log D})`$ for
+large $`D`$ (any $`C>2\sqrt{2\log2}`$; Table B lists the sharper
+constants). By Theorem 5.3 with $`m=2D+1`$ and Bloom–Sisask (Bloom and
+Sisask 2023a) (a preprint; with refereed Kelley–Meka the exponent is
+$`1/12`$), $`\beta_3(D)\le r_3(2D+1)/(2D+1)\le\exp(-c(\log D)^{1/9})`$.
+$`\square`$
 
 *Consequence.* Any fit $`\beta_3(D)\approx aD^{-\alpha}`$ with
 $`\alpha>0`$ is asymptotically false regardless of its $`R^2`$. On the
@@ -490,6 +523,28 @@ maximizing period-28 orbits); $`28\le D\le51`$ Astra; $`D=52`$ upper
 Neon (C37), lower Astra
 (`lab/atlas_review_20261130/cutoff52-witness.json`). The Grok seat
 independently replayed $`D\le38`$ (`grok-dossier/beta_ladder/`).
+
+**Period 54 at the four-term cutoff 27.** Let
+$`S\subseteq\mathbb Z/54\mathbb Z`$ avoid four occupied positions
+$`a,a+d,a+2d,a+3d`$ for every $`1\le d\le27`$, with positions read
+modulo 54 even when they repeat. Then $`|S|\le21`$ (proof-checked). In
+each residue class modulo 3, write the positions as $`r+3t`$. The
+occupied indices $`t\in\mathbb Z/18\mathbb Z`$ avoid the nine steps
+$`1\le e\le9`$, since a progression there lifts to one of step $`3e`$ in
+$`S`$. Each class has at most seven occupied indices, giving
+$`|S|\le3\cdot7`$. Lean checks this argument in
+`Cutoff27Period54.period54_cap`. An independent enumeration tests all
+$`\binom{18}{8}=43{,}758`$ eight-element supports. An UNSAT certificate
+gives a further check on this 18-site subproblem.
+
+The exact maximum on 54 sites at cutoff 27 is **18**
+(computer-assisted). A support of size 18 attains it, and a separate
+native search excludes size 19 after 2,594,451 nodes. An independent
+enumeration checks 88,452 pairs of coset supports and reaches the same
+conclusion. A larger support would contain a legal 19-element subset.
+This finite maximum concerns a single period. The unrestricted density
+still satisfies $`2/5\le\beta_4(27)\le11/27`$. The witness, search
+record and certificate are in `lab/cutoff27-period54/`.
 
 **Proposition 5.7 (the $`D=12`$ Roth escape).** Say that a support
 $`A\subseteq\mathbb Z/p\mathbb Z`$ is *cyclically 3-AP-free* if no
@@ -593,7 +648,7 @@ the two analytic estimates supplied as Lean hypotheses. The mathematical
 conclusion uses the published estimates. The identity of the index and
 convergence along all lengths remain open. [Analytic inputs, proof and
 Lean
-statement](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/fixed_index_density/README.md)
+statement](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/fixed_index_density/README.md)
 
 ## 6.4 Relaxation hierarchies on $`H_3(N)`$
 
@@ -640,7 +695,7 @@ constructs its feasible indicator moments and identifies their objective
 with the original cardinality. The rational dual bounds used in Theorem
 5.13 are checked by the external certificate programs. [Lean proof and
 axiom
-queries](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/grok-dossier/lean-ci/proofs/GrokU.lean)
+queries](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/grok-dossier/lean-ci/proofs/GrokU.lean)
 
 **Theorem 5.13 (second-round SA is strictly below one half from 17
 on).** $`U(N)<N/2`$ for every $`N\ge17`$, and $`U(N)\ge N/2`$ for every
@@ -651,7 +706,9 @@ $`N\le16`$. Moreover
 
 *Proof.* For $`N\le16`$, $`r_3(N)\ge N/2`$ (A003002), so $`U(N)\ge N/2`$
 by Lemma 5.12. Rational dual certificates give $`U(N)<N/2`$ for
-$`N=17,\dots,26`$: $`N=16`$–$`19`$ by Neon (AX07), $`N=20`$ by Astra
+$`N=17,\dots,26`$: $`N=17`$–$`19`$ by Neon (AX07; Neon’s $`N=16`$
+certificate gives $`U(16)\le8000009/10^6`$, which is consistent with
+$`U(16)\ge8`$ and does not separate), $`N=20`$ by Astra
 ($`U(20)\le1198211/125000`$) and the Grok seat ($`\le95855759/10^7`$),
 and $`N=17,20`$–$`26`$ by the Grok seat, each re-verified by Neon’s
 reconstructing verifier and by an independent Eshkol verifier. The Grok
@@ -893,13 +950,13 @@ $`4\le D\le21`$; $`k=5`$, $`D=5,6`$; $`k=6`$, $`D=4`$).
 | 4 | 12–13 | $`33/70`$ | Neon; period 140, step-14 4-AP (Roth escape); Grok replay (upper bound in C only) |
 | 4 | 14–16 | $`8/17`$ | Neon; Grok replay |
 | 4 | 17–21 | $`5/11`$ | Neon; Grok replay |
-| 4 | 22 | $`16/39`$ | A period-78 word has 32 occupied sites. The all-length upper bound is $`39f_{4,22}(n)\le16n+236`$. [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-future/README.md) |
-| 4 | 23–26 | $`11/27`$ | Neon’s period-27 word of weight 11 avoids every step through 26. The cutoff-23 certificate gives $`27f_{4,23}(n)\le11n+166`$ for every $`n`$. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff23-26/README.md) |
-| 4 | 27–34 | $`[2/5,\,11/27]`$ | A word of period 35 and weight 14 avoids every step through 34. The cutoff-23 upper certificate gives the other endpoint. The width is $`1/135`$. The maximum density among periods through 81 equals $`2/5`$. [Witness and proof](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff27-period35/README.md) |
+| 4 | 22 | $`16/39`$ | A period-78 word has 32 occupied sites. The all-length upper bound is $`39f_{4,22}(n)\le16n+236`$. [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff22-future/README.md) |
+| 4 | 23–26 | $`11/27`$ | Neon’s period-27 word of weight 11 avoids every step through 26. The cutoff-23 certificate gives $`27f_{4,23}(n)\le11n+166`$ for every $`n`$. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff23-26/README.md) |
+| 4 | 27–34 | $`[2/5,\,11/27]`$ | A word of period 35 and weight 14 avoids every step through 34. The cutoff-23 upper certificate gives the other endpoint. The width is $`1/135`$. The maximum density among periods through 81 equals $`2/5`$. [Witness and proof](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff27-period35/README.md) |
 | 5 | 5 | $`2/3`$ | Raff–Zeilberger; Grok replay |
 | 5 | 6 | $`11/17`$ | MCode and Neon (period 34); Grok replay |
-| 5 | 7–24 | $`16/25`$ | The finite upper inequality is $`25f_{5,D}(n)\le16n+96`$. A period-25 word attains the density through cutoff 24. The cyclic 16-point construction appears in Halbeisen and Halbeisen (2005). [Interval proof, evidence and prior art](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/atlas_review_20261130/k5-cutoff7.md) |
-| 5 | 25 | $`[5/9,\,5/8]`$ | A period-27 word gives the lower bound. Two integer enumerations establish $`8f_{5,25}(n)\le5n+42`$. [Strict-drop proof and certificates](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/atlas_review_20261130/k5-cutoff25.md) |
+| 5 | 7–24 | $`16/25`$ | The finite upper inequality is $`25f_{5,D}(n)\le16n+96`$. A period-25 word attains the density through cutoff 24. The cyclic 16-point construction appears in Halbeisen and Halbeisen (2005). [Interval proof, evidence and prior art](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/atlas_review_20261130/k5-cutoff7.md) |
+| 5 | 25 | $`[5/9,\,5/8]`$ | A period-27 word gives the lower bound. Two integer enumerations establish $`8f_{5,25}(n)\le5n+42`$. [Strict-drop proof and certificates](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/atlas_review_20261130/k5-cutoff25.md) |
 | 6 | 1, 2–4 | $`5/6`$, $`4/5`$ | Raff–Zeilberger; Neon replay |
 
 For every length $`n`$, the chosen period-78 rotation gives
@@ -911,9 +968,9 @@ constant at this slope. Lean checks the periodic lower bound and the
 implication from the all-word upper inequality to this exact density.
 The finite upper computation remains computer-assisted. [Periodic
 witness and Lean
-proof](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-lower/README.md)
+proof](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff22-lower/README.md)
 · [Upper certificate and independent
-replay](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-future/README.md)
+replay](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff22-future/README.md)
 
 At cutoff 23 the limiting density drops by exactly $`1/351`$. For
 $`23\le D\le26`$ the same upper certificate applies because every
@@ -921,7 +978,7 @@ admissible word at cutoff $`D`$ also meets the cutoff-23 constraints.
 The periodic witness has 11 occupied residues in 27 positions and avoids
 each of the 26 nonzero step residues. This gives the lower bound
 simultaneously for all four cutoffs. [Cutoff-23 certificate and plateau
-proof](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff23-26/README.md)
+proof](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff23-26/README.md)
 
 The earlier cutoff-22 upper certificates gave successive slopes
 $`7/16`$, $`13/31`$, $`18/43`$ and $`23/55`$. The length-34 word
@@ -1124,7 +1181,7 @@ exhaustive; MathSciNet and zbMATH were **not** searched (no access).
 | Theorem 5.3 (sandwich) | unclear, likely folklore | elementary |
 | Theorem 5.4 (certificate inequality) | new as a bookkeeping device | — |
 | Theorem 5.5 (no power law) | unclear, likely folklore | two-line consequence of standard bounds |
-| Prop. 5.8 and Cor. 5.9, including the fixed-index upper-density consequence from published bounds | derived, worldwide priority unverified | the Kelley–Meka and O’Bryant estimates suffice at $`j\le4096`$ [Analytic inputs, proof and Lean statement](https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/fixed_index_density/README.md) |
+| Prop. 5.8 and Cor. 5.9, including the fixed-index upper-density consequence from published bounds | derived, worldwide priority unverified | the Kelley–Meka and O’Bryant estimates suffice at $`j\le4096`$ [Analytic inputs, proof and Lean statement](https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/fixed_index_density/README.md) |
 | Prop. 5.15 (rounding identity) | no priority claim | rules out a nonvanishing rounding penalty for the leading objective only |
 | Prop. 5.16 (opposite regime) | unclear, likely folklore | elementary |
 | Thm 5.17(a) $`s_3=\Theta(\sqrt N)`$ | **known** (Csajbók–Nagy 2025); Lean formalization new | E05 |
@@ -1233,6 +1290,14 @@ E11 have residual sentences).
 | P-6 | E30, E31 | listed as handoffs | fixed at v0.4.0 in the repository-wide tooling (`scripts/audit_build_standard.py`, `scripts/redact_akia_literal.py`); see \[P5, §3\] |
 | P-7 | Thm 5.13, abstract, ledger row 11 | limit bound from $`N=25`$, $`<0.47478931`$, and “a direct $`N=26`$ certificate was still being computed” | not an error but an update: the $`N=26`$ certificate gives $`\lim U(N)/N\le0.47450945`$ |
 
+## 9.6 Updates in the audited printing of edition 3.2 (1 December 2026)
+
+| id | where | before | after |
+|----|----|----|----|
+| U-1 | abstract; Table A; new Table B; §11 K3 | the lower-bound frontier ended at 555tery’s $`2.219010`$ | adds the Elsholtz–Roth preprint (arXiv:2611.40206v1, 30 Nov 2026, label `reported`): base-2 constant $`<2.60685`$, natural-log constant $`<2.17035`$; the older constants are kept as history; the conversion $`C_2\mapsto C_2\sqrt{\log 2}`$ is checked by `papers/suite/tools/check_constants.py` |
+| U-2 | Thm 5.13, proof | “$`U(N)<N/2`$ for $`N=17,\dots,26`$: $`N=16`$–$`19`$ by Neon” | Neon’s certificates separate $`N=17`$–$`19`$; its $`N=16`$ certificate gives $`U(16)\le8.000009`$, consistent with $`U(16)\ge8`$ (error, fixed) |
+| U-3 | Thm 5.5, proof | “Behrend–EHPS gives $`r_3(D)/D\ge\exp(-C\sqrt{\log D})`$” | names the hypothesis: Behrend gives it for large $`D`$ and every $`C>2\sqrt{2\log2}`$ |
+
 E25 is recorded because the playbook’s red-team table lists hallucinated
 references as an error class; the only defence was mechanical resolution
 of every identifier (References).
@@ -1287,7 +1352,7 @@ pinned formal-conjectures commit `72c0a46`.
 | $`\beta_k`$, $`k\ge4`$ | `python -B grok-dossier/beta_ladder/verify_k.py` | agrees with `k_ladder.json` |
 | cutoff 39–51 | `lab/astra_prefix_crosscheck/check.cpp`, `layers39.cpp` (README there) | `cutoff39.tsv`, `receipt.tsv` |
 | finite $`r_k`$ proofs | `just verify` (Codex `finite_range.py verify`, `constraint_cores.py verify`) | pass |
-| Finite SAT upper bounds | `python lab/astra_audit/check_lean_clauses.py`; full solver chain in `grok-dossier/lab/verified_sat/` | 111,333 Lean-generated progression clauses across 312 nontrivial instances. The reconstructed CNFs match all 312 archived hashes and each recorded CakeML verdict is VERIFIED UNSAT. |
+| Finite SAT upper bounds | `python lab/astra_audit/check_lean_clauses.py`; full solver chain in `grok-dossier/lab/verified_sat/` | 111,333 progression clauses and 344,624 counter clauses exported from Lean across 312 nontrivial instances. The reconstructed CNFs match all 312 archived hashes and each recorded CakeML verdict is VERIFIED UNSAT. |
 | Lean (Mathlib files) | `grok-dossier/lean-ci/run_all.sh` | 8 files compile; `TamperMustFail.lean` fails (`results_box_2026-11-30.txt`) |
 | LC rows (Grok) | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` (calls `apfree_count`) | `results/c_lc_*.out` |
 | LC rows (Neon, independent) | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` (OpenMP; self-check against A334187 rows 58–63) | `neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv` |
@@ -1418,8 +1483,8 @@ has an identifier so that later editions can mark it closed.
   correction and handed off to its owner (\[P5, §3\]).
 - **B2.** The source audit at this volume’s build revision counts 18
   explicit `sorry` sites in 7 designated open or draft files, including
-  archived copies. It counts 0 such sites across 76 files in its proved
-  tier. That tier contains 758 theorem and lemma declarations. A source
+  archived copies. It counts 0 such sites across 80 files in its proved
+  tier. That tier contains 814 theorem and lemma declarations. A source
   count and a kernel replay answer different questions. Proposition 5.20
   identifies the shared open assumption in the patched problem
   statement. Two of the eight quarantined Mathlib-draft `sorry`s (step
@@ -1430,11 +1495,11 @@ has an identifier so that later editions can mark it closed.
 - **B3.** *Closed at v0.5.0.* All 312 nontrivial SAT proofs were
   converted to LRAT by `drat-trim` and accepted by `cake_lpr`, the
   CakeML checker verified in HOL4 (GR206;
-  `grok-dossier/lab/verified_sat/`). The progression-clause semantics
-  now have a Lean proof (§4). A general proof for the G2 sequential
-  cardinality encoder and a verified path to serialized DIMACS remain
-  open. The separate prefix-counter result for $`r_3(212)`$ is described
-  in §4.
+  `grok-dossier/lab/verified_sat/`). Lean proves both the progression
+  and cardinality semantics (§4). The remaining encoding obligation is a
+  general proof that first-use numbering, serialization and parsing
+  preserve the clauses’ interpretation. The separate prefix-counter
+  result for $`r_3(212)`$ is described in §4.
 - **B4.** *Closed at v0.4.0.* The Build Standard audit passes 69 items
   with no partial and no failure; the A24 false positive was fixed by
   its owners and B24, B28 were closed by theirs
@@ -1459,9 +1524,11 @@ has an identifier so that later editions can mark it closed.
   data. The base rate says some “new as far as we can tell” items in §7
   are known. MathSciNet and zbMATH were not searched.
 - **K3. Unrefereed inputs.** Raghavan’s $`1/6`$ exponent, Bloom–Sisask’s
-  $`1/9`$ and Ergezer’s $`r_3(212)`$ are preprints. The thresholds
-  $`m\ge65`$ and $`m\ge513`$ use the first two. Published bounds suffice
-  for $`m\ge4097`$ and the corresponding fixed adjacent index
+  $`1/9`$, Ergezer’s $`r_3(212)`$ and the Elsholtz–Roth lower-bound
+  constant ($`<2.17035`$ in natural logarithms) are preprints. The
+  thresholds $`m\ge65`$ and $`m\ge513`$ use the first two; no statement
+  of this paper depends on the Elsholtz–Roth constant. Published bounds
+  suffice for $`m\ge4097`$ and the corresponding fixed adjacent index
   $`j\le4096`$ in Corollary 5.9.
 - **K4. Social sources.** The Bloom post is an X post. It is cited only
   for a public remark, not as mathematics.
@@ -1626,9 +1693,12 @@ cited file.
 the PDF, typeset from the generated LaTeX source `papers/suite/tex/`;
 author–date (Chicago, pandoc citeproc) in the Markdown rendering. Every
 entry was resolved mechanically (DOI through Crossref, arXiv identifier
-through its abstract page) on 30 November 2026; preprints are labelled
-as such in the text and are never described as refereed (E26). OEIS
-sequences and register rows are cited inline by identifier.
+through its abstract page) on 30 November 2026, except the Elsholtz–Roth
+preprint, whose arXiv abstract page and Theorem 1.2 were read on 1
+December 2026 through a web-extraction service because arXiv was not
+directly reachable from the build host; preprints are labelled as such
+in the text and are never described as refereed (E26). OEIS sequences
+and register rows are cited inline by identifier.
 
 ## 14.1 Finite Lean checks
 
@@ -1720,6 +1790,14 @@ Other Abelian Groups.” *Journal of Combinatorial Theory, Series A* 215:
 Elsholtz, Christian, Zach Hunter, Laura Proske, and Lisa Sauermann.
 2024. *Improving Behrend’s Construction: Sets without Arithmetic
 Progressions in Integers and over Finite Fields*.
+
+</div>
+
+<div id="ref-elsholtzroth2026" class="csl-entry">
+
+Elsholtz, Christian, and Arnd Roth. 2026. *A Tower of Reducible Sets and
+New Lower Bounds for Three-Term Progression-Free Sets in
+$`\mathbb{F}_p^n`$ and in the Integers*.
 
 </div>
 
@@ -1848,7 +1926,7 @@ Arithmetic Progression.” *Acta Arithmetica* 27: 199–245.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`9be72fe2d80676cb2155d93048ca03fc690feea5`. The source commit identifies
+`2b2c38b61ecc960316802c9b7f9f3087f9ec1a15`. The source commit identifies
 the input artifacts for this rendering.
 
 **Table 5 (Grok certificates).**
@@ -1898,9 +1976,9 @@ the input artifacts for this rendering.
 **References.**
 
 - `papers/suite/tools/refs_verified.json`\
-  `4f65f568e983af3e294904296b472b4b08a5359e10f2b3aae226c8fd08f23198`
+  `6f73d0c0aac4285ea56a31db9d81b0c94ef6ef706090085a5bcf28beab45364f`
 - `papers/suite/common/refs.bib`\
-  `fed05e395814fb5baa881428cb57666aee25747d6ab0c711c7f517aac4aa5c65`
+  `65b5b84bad4c0dcf9c1364135a959a39d009ca443f4a933cb780ecb2128cea6b`
 
 **Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with

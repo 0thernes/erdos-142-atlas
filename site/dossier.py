@@ -525,7 +525,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
     rows3l = [[a, b, p, l, chk, '<code>%s</code>' % esc(i) if i.startswith(("B", "ERB")) else esc(i)] for a, b, p, l, chk, i in k3_lower]
     k4 = [
         ["upper", "N/(log N)<sup>c</sup>", "Green\u2013Tao 2017", "refereed", zlab("B011"), "B011"],
-        ["upper", "C<sub>k</sub>N\u00b7exp(\u2212c<sub>k</sub>(log N)<sup>\u03b5<sub>k</sub></sup>)", "OpenAI 2026, manuscript layer L1", "AI-generated; no human reader of \u00a7\u00a73\u201310", zlab("B013"), "B013"],
+        ["upper", "C<sub>k</sub>N\u00b7exp(\u2212c<sub>k</sub>(log N)<sup>\u03b5<sub>k</sub></sup>)", "OpenAI 2026, manuscript layer L1", "AI-generated manuscript; the atlas records no full proof review of \u00a7\u00a73\u201310", zlab("B013"), "B013"],
         ["upper", "C N\u00b7exp(\u2212c(log log N)<sup>1+\u03b7</sup>)", "OpenAI 2026, Lean layer L2", "kernel-checked in third-party runs; not replayed here", zlab("B014"), "B014"],
         ["lower", "N\u00b7exp(\u2212C(log N)<sup>1/2</sup>)", "Rankin; O\u2019Bryant (exponent 1/\u2308log<sub>2</sub>k\u2309)", "refereed", zlab("B015"), "B015"],
     ]
@@ -564,7 +564,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 
     # ---------------------------------------------------------------- 4 AI wave
     ai = [
-        ["OpenAI family 159, L1: quasi-polynomial bound for every k \u2265 3", "openai/math, 198-page manuscript, released 6 Oct 2026", "unverified", "statement and scope only; no human reader", "Claude reading of the statement only"],
+        ["OpenAI family 159, L1: quasi-polynomial bound for every k \u2265 3", "openai/math, 198-page manuscript, released 6 Oct 2026", "unverified", "atlas review covers the statement and its scope", "Claude reading of the statement only"],
         ["OpenAI L2 (Lean): (log log N)<sup>1+\u03b7</sup> bound, \u03b7 \u2264 0.0856", "same repository", "partly", "third-party kernel runs; witness \u03b7 re-derived", "Claude reading; no replay by the atlas"],
         ["Raghavan v3 Theorem 1.4", "arXiv:2603.27045v3", "partly", "four printed slips confirmed; Lemmas 4.5\u20134.8 unchecked", "Claude reading"],
         ["K\u0131ral: clean (log N)<sup>1/6</sup>", "Zenodo 24643030, 28 Nov 2026", "partly", "repaired lemmas and bookkeeping re-derived", "in-family: Claude checked a Claude Code argument"],

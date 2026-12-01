@@ -113,7 +113,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.7.0, build commit
-\texttt{9be72fe2d80676cb2155d93048ca03fc690feea5}) so that a reader can
+\texttt{2b2c38b61ecc960316802c9b7f9f3087f9ec1a15}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -264,14 +264,14 @@ this build are:
 \begin{itemize}
 \tightlist
 \item
-  \texttt{FINDINGS.\allowbreak{}tsv}: 575 rows, each with an id, one of
+  \texttt{FINDINGS.\allowbreak{}tsv}: 576 rows, each with an id, one of
   ten classes, a zone, the finding, evidence, next step, a status and a
   label. It is generated from
   \texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py}
   and the seat TSV files, and CI checks that regenerating it changes
   nothing (the ``register fixed point'').
 \item
-  \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv} (130 rows: every
+  \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv} (137 rows: every
   bound with author, type, shape, label and source),
   \texttt{ZONES.\allowbreak{}csv} (80 lenses) and
   \texttt{PORTALS.\allowbreak{}csv} (88 adjacent problems).
@@ -302,7 +302,7 @@ contents.
 normalises each claim into a node (stratum, quantifiers, regime,
 fingerprint hash), merges duplicates only when they agree on witness and
 validity range, and records cycles and schema violations. At this build
-it read 622 claims, merged 0, retained 1 conflict and 1 corecursive
+it read 623 claims, merged 0, retained 1 conflict and 1 corecursive
 cycle, and reported 0 schema violations (the Fable/Opus rows that put a
 label in the class column, register row GR83). Because merging requires
 agreement on witness and range, two claims with the same number but
@@ -382,7 +382,7 @@ certificates, both sets of second-round Sherali--Adams certificates
 \texttt{-\allowbreak{}-\allowbreak{}require-\allowbreak{}below-\allowbreak{}half})
 & CI \texttt{lab}, one step each; Table 3 \\
 5. Lean & Kernel replay, axiom checks and a falsified test case. The
-source audit counts 758 theorem and lemma declarations across 76
+source audit counts 814 theorem and lemma declarations across 80
 proved-tier files, with 0 explicit \texttt{sorry} sites. The 7
 designated open or draft files contain 18 such sites. Since v0.5.0, 70
 further finite facts are checked by \texttt{decide +kernel} in core Lean
@@ -480,12 +480,12 @@ them}\label{certificates-and-how-to-check-them}
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}verified\_\allowbreak{}sat/\allowbreak{}}).
   For a subset of the finite interval, Lean proves the equivalence
   between the progression clauses and progression avoidance for every
-  \(k\ge 2\). The exported Lean rows reconstruct each archived formula
-  when combined with the independently implemented cardinality counter.
-  The G2 encoding's remaining formal obligations concern its sequential
-  counter and serialization ({[}P1, §11{]}). The logical prefix-counter
-  encoding in the separate \(r_3(212)\) search has its own Lean
-  equivalence ({[}P1, §4{]}).
+  \(k\ge 2\). Lean also checks the G2 counter's two directions for every
+  valid threshold. Given those ordered clauses, the replay assigns
+  variable numbers and recovers all 312 archived DIMACS hashes. The
+  general correctness of numbering and serialization remains open
+  ({[}P1, §11{]}). The logical prefix-counter encoding in the separate
+  \(r_3(212)\) search has its own Lean equivalence ({[}P1, §4{]}).
 \item
   \textbf{Lean proofs}: checked by the Lean 4 kernel, with axiom lists
   printed and a tamper test that must fail.
@@ -540,9 +540,9 @@ pass \\
 \texttt{cake\_\allowbreak{}lpr} prints \texttt{s VERIFIED UNSAT} 312
 times \\
 \(\beta_4(22)=16/39\) (Table 2) &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} & Lean checks admissibility of all
 prefixes of the period-78 word and their lower counts. An independent
 C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints
@@ -590,9 +590,9 @@ largest score \(27s-11n\) for admissible words of length \(n\) and
 weight \(s\) was 166. At cutoffs 24--26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon's period-27 witness of
 weight 11 give the four exact densities.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lean/Cutoff23Plateau.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lean/Cutoff23Plateau.lean}{Lean
 statements}
 
 The earlier \(23/55\) upper certificate has its own replay record. Grok
@@ -602,9 +602,9 @@ edges and maximum surplus 318. The latter checks the complete instance
 outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper \(16/39\) upper
 certificate uses a separate checkpoint file and verifier.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-23-55/README.md}{Earlier
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff22-23-55/README.md}{Earlier
 dump, hashes and replay} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 \subsection{Lean coverage}\label{lean-coverage}
@@ -620,11 +620,11 @@ formalizable 2. Current: proved 10, decide 7, partial 14, statement 2,
 open 1, not formalizable now 5, not formalizable 2.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0624}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2393}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1149}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2680}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2954}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0603}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2381}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1143}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3006}}@{}}
 \caption{Lean coverage of P1's numbered statements and errata
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}coverage/\allowbreak{}COVERAGE.\allowbreak{}md}).}\tabularnewline
 \toprule\noalign{}
@@ -680,9 +680,12 @@ proved &
 \(\log(1/\beta_3(D))\) with \(C=4\). P1 proves the growing lower bound
 on paper. \\
 T5.6 & Theorem 5.6, certified ladder of \(\beta_3(D)\) & partial &
-\texttt{GrokFinite.\allowbreak{}beta3\_\allowbreak{}52\_\allowbreak{}lower and beta3\_\allowbreak{}52\_\allowbreak{}bracket (decide); lean/\allowbreak{}FiniteFrontier.\allowbreak{}lean: period28\_\allowbreak{}free\_\allowbreak{}27,\allowbreak{} period52\_\allowbreak{}free\_\allowbreak{}51 (decide,\allowbreak{} witnesses at D = 27 and 51); CyclicDensity.\allowbreak{}word19\_\allowbreak{}free (beta3(19) witness); StrictPrefix28 (D=28)}
-& most rungs are checked by independent C++/\allowbreak{}Rust verifiers
-only \\
+\texttt{GrokFinite.\allowbreak{}beta3\_\allowbreak{}52\_\allowbreak{}lower and beta3\_\allowbreak{}52\_\allowbreak{}bracket (decide); lean/\allowbreak{}FiniteFrontier.\allowbreak{}lean: period28\_\allowbreak{}free\_\allowbreak{}27,\allowbreak{} period52\_\allowbreak{}free\_\allowbreak{}51 (decide,\allowbreak{} witnesses at D = 27 and 51); CyclicDensity.\allowbreak{}word19\_\allowbreak{}free (beta3(19) witness); StrictPrefix28 (D=28); GrokBeta3.\allowbreak{}word27\_\allowbreak{}free\_\allowbreak{}26,\allowbreak{} GrokBeta3.\allowbreak{}word27\_\allowbreak{}fails\_\allowbreak{}27,\allowbreak{} GrokBeta3.\allowbreak{}word27\_\allowbreak{}ones,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}free\_\allowbreak{}51,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}fails\_\allowbreak{}52,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}ones,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}density,\allowbreak{} GrokBeta3.\allowbreak{}cyclicFreeUpTo}
+& Round 8: kernel-checked periodic lower words for the 8/\allowbreak{}27
+plateau (period 27, eight sites, free through D=26, first 3-AP at step
+27) and the 3/\allowbreak{}13 plateau (period 52, twelve sites, free
+through D=51, first 3-AP at step 52). most rungs are checked by
+independent C++/\allowbreak{}Rust verifiers only \\
 P5.7 & Proposition 5.7, the D=12 Roth escape & partial &
 \texttt{GrokFinite.\allowbreak{}roth\_\allowbreak{}escape\_\allowbreak{}margin (decide; arithmetic margin)}
 & beta3(12) itself rests on the certificate verifier \\
@@ -718,7 +721,7 @@ indicator of a shifted maxCard witness is a feasible 0-1 moment whose
 objective equals the card. \\
 C5.4S & strictness for every \(n\ge45\): \(E(n+211)-r_3(n+211)\ge11\),
 and \(E(n)>r_3(n)\) for \(n\ge45\) & partial &
-\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokCor54.\allowbreak{}lean: GrokCor54.\allowbreak{}maxCard\_\allowbreak{}subadditive,\allowbreak{} row\_\allowbreak{}gap,\allowbreak{} ladder\_\allowbreak{}slopes,\allowbreak{} gap11,\allowbreak{} cor54\_\allowbreak{}strict; GrokChallenges.\allowbreak{}Cor54\_\allowbreak{}strictness,\allowbreak{} GrokCor54.\allowbreak{}lineCert\_\allowbreak{}of\_\allowbreak{}card\_\allowbreak{}bound,\allowbreak{} GrokCor54.\allowbreak{}lines\_\allowbreak{}hold\_\allowbreak{}on\_\allowbreak{}claim,\allowbreak{} GrokCor54.\allowbreak{}window\_\allowbreak{}holds\_\allowbreak{}on\_\allowbreak{}claim,\allowbreak{} GrokCor54.\allowbreak{}finiteStrict\_\allowbreak{}of\_\allowbreak{}claim,\allowbreak{} GrokCor54.\allowbreak{}E\_\allowbreak{}211,\allowbreak{} GrokCor54.\allowbreak{}r3\_\allowbreak{}211\_\allowbreak{}le\_\allowbreak{}43\_\allowbreak{}of\_\allowbreak{}claim}
+\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokCor54.\allowbreak{}lean: GrokCor54.\allowbreak{}maxCard\_\allowbreak{}subadditive,\allowbreak{} row\_\allowbreak{}gap,\allowbreak{} ladder\_\allowbreak{}slopes,\allowbreak{} gap11,\allowbreak{} cor54\_\allowbreak{}strict; GrokChallenges.\allowbreak{}Cor54\_\allowbreak{}strictness,\allowbreak{} GrokCor54.\allowbreak{}lineCert\_\allowbreak{}of\_\allowbreak{}card\_\allowbreak{}bound,\allowbreak{} GrokCor54.\allowbreak{}lines\_\allowbreak{}hold\_\allowbreak{}on\_\allowbreak{}claim,\allowbreak{} GrokCor54.\allowbreak{}window\_\allowbreak{}holds\_\allowbreak{}on\_\allowbreak{}claim,\allowbreak{} GrokCor54.\allowbreak{}finiteStrict\_\allowbreak{}of\_\allowbreak{}claim,\allowbreak{} GrokCor54.\allowbreak{}E\_\allowbreak{}211,\allowbreak{} GrokCor54.\allowbreak{}r3\_\allowbreak{}211\_\allowbreak{}le\_\allowbreak{}43\_\allowbreak{}of\_\allowbreak{}claim,\allowbreak{} GrokCor54.\allowbreak{}Has3APFin,\allowbreak{} GrokCor54.\allowbreak{}maxCard3\_\allowbreak{}eq,\allowbreak{} GrokCor54.\allowbreak{}r3Claim\_\allowbreak{}eq\_\allowbreak{}maxCard\_\allowbreak{}le\_\allowbreak{}15}
 & Round 7: the implication from \(r_3(211)\le 43\), the 13 distinct
 certified lines, and the \(45\le n\le 210\) window is kernel-checked
 (standard axioms only). A kernel checker certifies the envelope
@@ -727,9 +730,11 @@ to a pointwise card bound, and checks the claimed A003002 table against
 every line on \(0\le n\le 211\) and the strict window \(45\le n\le 210\)
 (decide on those finite arithmetic facts; standard axioms only; CI:
 grok-dossier/\allowbreak{}certs/\allowbreak{}check\_r3\_claim.py).
-Agreement of the table with maxCard 3, \(r_3(211)\le 43\), and the
-infinite tail of each line remain hypotheses. \(r_3(212)\) stays
-open. \\
+Agreement of the claimed table with maxCard 3 is now a kernel theorem
+for \(0\le n\le 15\) (a free witness and a decide sweep of every
+\((r_3(n)+1)\)-subset of \([n]\); standard axioms only). Agreement at
+\(16\le n\le 211\), \(r_3(211)\le 43\), and the infinite tail of each
+line remain hypotheses. \(r_3(212)\) stays open. \\
 T5.13 & Theorem 5.13, \(U(N)<N/2\) for \(N\ge17\); limit
 \(\le123372457/260000000\) & partial &
 \texttt{GrokFinite.\allowbreak{}sa2\_\allowbreak{}26 (decide; arithmetic of the bound)}
@@ -825,11 +830,12 @@ verifies the conditional density, sharp additive constant 166 and drop
 of 1/\allowbreak{}351. \\
 RKFIN & finite values of \(r_k(N)\) & partial &
 \texttt{GrokFinite r3\_\allowbreak{}1 … r3\_\allowbreak{}12,\allowbreak{} r4\_\allowbreak{}1 … r4\_\allowbreak{}11,\allowbreak{} r5\_\allowbreak{}1 … r5\_\allowbreak{}11 (decide); larger N by cake\_\allowbreak{}lpr-\allowbreak{}verified UNSAT proofs (312/\allowbreak{}312)}
-& Lean proves the progression-clause semantics for subsets of the
-interval
-(Erdos142Sat.\allowbreak{}satisfies\_\allowbreak{}rows\_\allowbreak{}iff\_\allowbreak{}apFree).\allowbreak{}
-The cardinality encoding and DIMACS serialization remain outside that
-proof. The upper-bound receipts use the HOL4-verified cake\_lpr. \\
+&
+G2SequentialCounter.\allowbreak{}g2\_\allowbreak{}model\_\allowbreak{}iff
+proves the progression and cardinality semantics for the typed clauses.
+Numbering and serialization reproduce the 312 archived hashes. General
+correctness of numbering, byte serialization and parsing remains open.
+The upper-bound receipts use the HOL4-verified cake\_lpr. \\
 FC142 & Erdős \#142 itself (patched statement) & statement &
 \texttt{lean/\allowbreak{} (patched statement; depends on sorryAx)} &
 the open problem \\
@@ -1014,9 +1020,9 @@ witness above the stated value, or a history set exceeding \(M_D\) &
 4 & exact \(\beta_4(D)\) through \(D=26\) & C & a forbidden progression
 in a maximizing word, an invalid checkpoint, or an admissible word
 exceeding the certified score cap 236 at cutoff 22 or 166 at cutoff 23 &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff22-future/README.md}{Cutoff-22
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff22-future/README.md}{Cutoff-22
 upper certificate} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} \\
 5 & sandwich & P & any \(D\), \(n\), \(m\) violating either inequality &
 it holds at all 51 tabulated cutoffs; a counterexample would be a
@@ -1115,7 +1121,7 @@ formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and
 four further controls. The CakeML checker accepted all 20 LRAT proofs.
 The separate archive check compares the identities and recorded verdicts
 of 312 receipts.
-\href{https://github.com/0thernes/erdos-142-atlas/tree/9be72fe2d80676cb2155d93048ca03fc690feea5/grok-dossier/lab/verified_sat}{Replay
+\href{https://github.com/0thernes/erdos-142-atlas/tree/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/grok-dossier/lab/verified_sat}{Replay
 driver and receipts}
 
 The historical errata script counted occurrences of the correct decimal
@@ -1124,7 +1130,7 @@ as its status (ASTERR27). The corrected script preserves the value
 \(5{,}559{,}060{,}566{,}555{,}523\) and addresses the named fields.
 Applying the script twice to a copy provides a check that the second
 application makes no further edits.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/scripts/apply_errata_2026-12-01.py}{Errata
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/scripts/apply_errata_2026-12-01.py}{Errata
 replay}
 
 Table 6 counts digest entries at the research-input revision on the
@@ -1156,10 +1162,10 @@ written by
 \bottomrule\noalign{}
 \endlastfoot
 \texttt{MANIFEST.\allowbreak{}sha256} & tracked Git blobs except the two
-outer manifests & 1,729 &
+outer manifests & 1,787 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256} & the
-release tree & 1,729 &
+release tree & 1,787 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256} & generated
 tables and data & 29 &
@@ -1252,10 +1258,11 @@ provenance}\label{authentication-and-provenance}
   Every certified value is reported, not a chosen subset, and refuted
   leads are reported too.
 \item
-  \textbf{Unrefereed inputs.} Raghavan's \(1/6\) \citep{raghavan2026}
-  and Bloom--Sisask's \(1/9\) \citep{bloomsisask2023b} are preprints;
-  results conditional on them say so, and the refereed baseline is
-  Kelley--Meka \citep{kelleymeka2023}.
+  \textbf{Unrefereed inputs.} Raghavan's \(1/6\) \citep{raghavan2026},
+  Bloom--Sisask's \(1/9\) \citep{bloomsisask2023b} and the
+  Elsholtz--Roth lower-bound constant \citep{elsholtzroth2026} are
+  preprints; results conditional on them say so, and the refereed
+  baseline is Kelley--Meka \citep{kelleymeka2023}.
 \item
   \textbf{Process.} The registers are edited by several agents
   concurrently; a missing regeneration once broke CI (E17), and
@@ -1337,7 +1344,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{9be72fe2d80676cb2155d93048ca03fc690feea5}. The source commit
+\texttt{2b2c38b61ecc960316802c9b7f9f3087f9ec1a15}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1346,10 +1353,10 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{860b4ce51f0633effd7a63434aad80ba841d1d284b62c814907f039de1494ee4}
+  \texttt{341f3ca620d1ed922a1ac74934b7d1eb2fb2e56cd081ede283dd789a192636a0}
 \item
   \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv}\\
-  \texttt{e3505e4207b15b72bec0adc37c30165f058d06afe7ea2be623a74e19df1709d5}
+  \texttt{03e8da280f656a64268179a17c0683b224fc18ea207af9b8c8278306f3e0b2a1}
 \item
   \texttt{ZONES.\allowbreak{}csv}\\
   \texttt{2541a40ff3364a63a061f47b219dac1e57f64743a46657e88481335a8202a8d1}
@@ -1358,13 +1365,13 @@ identifies the input artifacts for this rendering.
   \texttt{a7f6a59579edf21da172a1d0b453b5187f8ee3f95deb0692565b2e8f8fc35358}
 \item
   \texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py}\\
-  \texttt{0e62dfb3effbe2deb4a7018ef1a7c7584071152acb59e438c9559ff4dd6ef15d}
+  \texttt{8ca4adfcc8465c980bdf9526b1a0e8ac5f87a9f1bce6a17193f39351a8195dc8}
 \item
   \texttt{lab/\allowbreak{}dedupe.\allowbreak{}py}\\
   \texttt{b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8}
 \item
   \texttt{lab/\allowbreak{}out/\allowbreak{}dedupe.\allowbreak{}json}\\
-  \texttt{3fdd541f2b7dabdc1b2a857890af72997a7d27034ac560b7df7754240c0ee64c}
+  \texttt{8d54c5dd1451b7fd504553c191885882bf7e77eff87540f406392a7b0e484c3b}
 \end{itemize}
 
 \textbf{Manifests.}
@@ -1373,13 +1380,13 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{e70549960097f0d262bdf401baa87cb603ffcbc8a65082b0ca46bf7f137277a6}
+  \texttt{54d019cabfa3d31177de2257051c2d553498d09f2b90377b17b843b396645a19}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{70b0798489bf2bbcdaeca9099f3a58b569d45975388e4e5c62cfc79963ea4c45}
+  \texttt{8b60b956759b06c8c21b5304136daf59e49c54eabd15246c15a48e622d4c5029}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{73ae8d3974435397b93be7451695c3c4b4cac58f71aa4333975eaa8926cbb495}
+  \texttt{c4e72954f8f97f368bbf94931c36e3f46b43415ff26435c9d242b5fc77e5af0d}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{7552bbf67a9f03548090942c42441d7d67587a8d8c3de5e732d55e9072de9121}
@@ -1430,7 +1437,7 @@ identifies the input artifacts for this rendering.
   \texttt{45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844}
 \item
   \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}\\
-  \texttt{5dfe1a2c2e94402cb6d6717d0499f9aa491411a86bb1e940634635931a1c6a06}
+  \texttt{34d0b8071c870bb6e1af687d381e4628202e2bb7523dd2f592d941417ab04703}
 \end{itemize}
 
 \textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
