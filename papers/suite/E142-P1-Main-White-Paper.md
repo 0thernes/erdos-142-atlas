@@ -17,9 +17,9 @@ Contact: issues at github.com/0thernes/erdos-142-atlas
 
 Erdős Problem #142 asks for an asymptotic formula for $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ with no $k$-term arithmetic progression. **The problem remains open, and nothing in this paper or in the atlas it describes proves an asymptotic formula, or even the order of magnitude, of $r_k(N)$ for any $k\ge 3$.** For $k=3$ the best published bounds are $N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$, with $C=2\sqrt{\log(24/7)}\approx2.2200$ from Elsholtz–Hunter–Proske–Sauermann (2024), a further Lean-checked improvement to $2.219010$ by the external author 555tery, and the upper bound from Raghavan's unrefereed 2026 preprint.
 
-This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `6058e1283a034f41d53f94a0e2654e6ea55419f6` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
+This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `f0d2e0eb68acb27a60d285eac8c04f77c5427284` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
 
-This edition (3.1) is the flagship of a five-paper series built from one repository state (`papers/suite/`): P1 (this paper) states the problem, the frontier, the results with their evidential labels, the novelty assessment, the errata and the open questions; P2 documents the methods, the verification and audit process, the certificates and how to check them, falsifiability and reproducibility; P3 is the navigator (contents of the whole suite and repository, index, glossary, notation, executive summary, conclusions); P4 maps the atlas (taxonomy, entity model, dependency graphs, charts generated from the registers); P5 is the open-problems, errata and risk register written as a research agenda. Cross-references of the form [P2, §3] point into the companion papers. Edition 3.1 (v0.5.0) changes one mathematical statement of edition 3.0: a new certificate gives $\beta_4(22)\le13/31$, improving $7/16$, agreed by three programs (Table 2). It also records that all 312 SAT proofs now pass the formally verified checker `cake_lpr`, that Lemma 5.1 and the upper half of Theorem 5.3 are proved in Lean with Mathlib, and that the small finite facts behind several statements and errata are checked by the Lean kernel (§4, §11; [P2, §4]). The PDFs are now typeset from generated `amsart` LaTeX with theorem environments, cross-reference links and a BibTeX bibliography.
+This edition (3.1) is the flagship of a five-paper series built from one repository state (`papers/suite/`): P1 (this paper) states the problem, the frontier, the results with their evidential labels, the novelty assessment, the errata and the open questions; P2 documents the methods, the verification and audit process, the certificates and how to check them, falsifiability and reproducibility; P3 is the navigator (contents of the whole suite and repository, index, glossary, notation, executive summary, conclusions); P4 maps the atlas (taxonomy, entity model, dependency graphs, charts generated from the registers); P5 is the open-problems, errata and risk register written as a research agenda. Cross-references of the form [P2, §3] point into the companion papers. Edition 3.1 (v0.5.0) changes one mathematical statement of edition 3.0: new certificates give $\beta_4(22)\le18/43\approx0.418605$, improving $7/16$ (an intermediate bound $13/31$ came first in the same release), each agreed by three programs (Table 2). It also records that all 312 SAT proofs now pass the formally verified checker `cake_lpr`, that Lemma 5.1 and Theorem 5.3 (both halves) are proved in Lean with Mathlib, and that the small finite facts behind several statements and errata are checked by the Lean kernel (§4, §11; [P2, §4]). The PDFs are now typeset from generated `amsart` LaTeX with theorem environments, cross-reference links and a BibTeX bibliography.
 
 **Keywords:** Erdős problems; arithmetic progressions; Roth's theorem; Szemerédi's theorem; bounded differences; Sherali–Adams hierarchy; Lasserre hierarchy; independence polynomial; Lean 4; AI-assisted mathematics; research integrity.
 
@@ -42,7 +42,7 @@ checked by only one program.
 | 1   | Erdős \#142 is open; no asymptotic formula and no order of magnitude is known for any $k\ge3$.                                                                                                                                                       | R                                                            | —                                                 | §2                         |
 | 2   | $\beta_3(D)=8/27$ for $19\le D\le26$; drop from $6/19$ at $D=19$.                                                                                                                                                                                    | C                                                            | new as far as we can tell                         | Thm 5.6, Tab. 1            |
 | 3   | Exact $\beta_3(D)$ for $27\le D\le51$; $14/65\le\beta_3(52)\le11/48$.                                                                                                                                                                                | C                                                            | new as far as we can tell                         | Tab. 1                     |
-| 4   | Exact $\beta_4(D)$ for $1\le D\le21$; $11/27\le\beta_4(22)\le13/31$ (upper bound new in v0.5.0, three agreeing checkers); Roth escapes at $D=11,12,13$.                                                                                              | C                                                            | new beyond $D=8$ as far as we can tell            | Tab. 2                     |
+| 4   | Exact $\beta_4(D)$ for $1\le D\le21$; $11/27\le\beta_4(22)\le18/43$ (upper bound new in v0.5.0, three agreeing checkers); Roth escapes at $D=11,12,13$.                                                                                              | C                                                            | new beyond $D=8$ as far as we can tell            | Tab. 2                     |
 | 5   | Sandwich $\max_n r_3(n)/(n+D)\le\beta_3(D)\le\min_{m\le2D+1}r_3(m)/m$.                                                                                                                                                                               | P                                                            | elementary; likely folklore                       | Thm 5.3                    |
 | 6   | Finite certificate $r_3(n)\le\lfloor(pn+M_D)/q\rfloor$, exact for 29 values $n\le44$.                                                                                                                                                                | P + C                                                        | new as a bookkeeping device                       | Thm 5.4                    |
 | 7   | $\beta_3(D)=D^{-o(1)}$: no power law fits asymptotically.                                                                                                                                                                                            | P                                                            | probably folklore                                 | Thm 5.5                    |
@@ -72,10 +72,12 @@ $r_k(N)/f_k(N)\to1$. The registry entry, as read on 30 November 2026,
 still lists the problem as open even for $k=3$, and its only forum post
 (by J. Leng, August 2026) asks whether a full asymptotic should even be
 expected. Naming $r_k$ as its own equivalent is a tautology (§5.7), so
-any useful answer must specify $f_k$ independently; a natural
-intermediate target is the correct exponent $\theta$ in
-$\log(N/r_3(N))=(\log N)^{\theta+o(1)}$, which is currently known only
-to lie in $[1/6,1/2]$ (§2).
+the candidate $f_k$ must be specified independently. Define the defect
+$G_3(N)=\log(N/r_3(N))$ and the normalized exponent
+$e_3(N)=\log G_3(N)/\log\log N$ for large $N$. The bounds in §2 imply
+$$\tfrac16\le\liminf_{N\to\infty} e_3(N)\le\limsup_{N\to\infty} e_3(N)\le\tfrac12.$$
+Whether $e_3(N)$ converges is open. A limit $\theta$ would yield
+$G_3(N)=(\log N)^{\theta+o(1)}$.
 
 ## 2.2 History, as recorded in the atlas
 
@@ -149,10 +151,9 @@ $\exp(-c(\log\log N)^{1+\eta})$ shape (§11).
 
 ## 3.2 What is not known
 
-No one knows whether $\lim \log(N/r_3(N))/\sqrt{\log N}$ exists, whether
-the exponent $\theta$ above is $1/2$ (Behrend is sharp), $1/6$ or
-anything in between, or whether $r_k(N)/r_{k+1}(N)\to0$ for any fixed
-$k$. The registry’s description “far out of reach” is accurate.
+Even a limit $e_3(N)\to1/2$ would leave open the finer question of
+whether $G_3(N)/\sqrt{\log N}$ approaches a positive constant. It is
+also open whether $r_k(N)/r_{k+1}(N)\to0$ for any fixed $k\ge3$.
 
 ## 3.3 Exact finite data in the literature
 
@@ -361,13 +362,18 @@ since any 3-AP inside it has step $\le(m-1)/2\le D$; so it holds at most
 $r_3(m)$ ones. Tile a long word by such windows and use Lemma 5.1.
 $\square$
 
-*Status:* P + K for the upper half (`GrokStmt.sandwich_upper`); the
-lower half is stated in Lean (`GrokStmt.Stmt_Thm5_3`) but not proved
-there; checked numerically at all 51 cutoffs $D\le51$
-(`grok-dossier/beta_decay_grok.py`). At $D=51$ it reads
-$32/173\le3/13\le27/103$. *Source:* Grok seat (BETA_DECAY_GROK T1) and,
-independently, Opus (C2 Theorem A). Elementary; we expect it is
-folklore.
+*Status:* The padding and finite-window bounds are proved in Lean for
+every $k\ge2$, conditional on the limiting density specification. For
+$k=3$ the admissibility predicates agree on every word of length at most
+$2(D+1)$. The first longer interval contains the triple $0,D+1,2(D+1)$.
+This threshold is sharp for agreement of predicates. Two different
+families of admissible sets can still have the same maximum size. For
+the originally tabulated windows, the comparison at $D=51$ gives
+$32/173\le3/13\le27/103$. Grok and Opus supplied the earlier finite
+comparisons. The hypotheses and proof are in `lean/CutoffWindow.lean`.
+The independent three-term formalization proves both bounds as
+`GrokStmt.thm5_3` in
+`grok-dossier/lean-ci/proofs/GrokSandwichLower.lean`.
 
 **Theorem 5.4 (finite certificate inequality).** If Lemma 5.2 certifies
 $p/q$ at cutoff $D$ with maximal score $M_D$, then for all $n\ge1$
@@ -376,11 +382,25 @@ $$r_3(n)\le f_D(n)\le\Big\lfloor\frac{pn+M_D}{q}\Big\rfloor .$$
 *Proof.* A 3-AP-free subset of $[n]$ is a legal word for every $D$, and
 Lemma 5.2 bounds its score by $M_D$. $\square$
 
-*Status:* P + C. Taking the minimum over the 38 certified pairs
-$(p/q,M_D)$ for $D\le38$ reproduces $r_3(n)$ exactly for 29 values of
-$n\le44$ (the largest being $n=44$) and never for $n\ge45$; at $n=211$
-it gives 59 against $r_3(211)=43$ (`grok-dossier/beta_decay_grok.json`).
-It does not decide $r_3(212)$. *Source:* Grok seat.
+Let $E(n)$ denote the minimum of these bounds over the 38 rows with
+$1\le D\le38$. A comparison with OEIS A003002 for $1\le n\le211$ gives
+equality at 29 values, the last at $n=44$. At $n=211$ it gives
+$E(211)=59$ and $r_3(211)=43$. *Evidence:*
+`grok-dossier/beta_decay_grok.py` and
+`grok-dossier/beta_ladder/ladder.json` (Grok seat).
+
+**Corollary (strictness for every $n\ge45$).** Each of the 38 slopes is
+at least $10/39$. Each floor in the minimum therefore increases by at
+least $\lfloor211\cdot10/39\rfloor=54$ when $n$ increases by 211.
+Splitting a progression-free set into consecutive intervals gives
+$r_3(n+211)\le r_3(n)+43$. Since $E(n)\ge r_3(n)$, we obtain
+$E(n+211)-r_3(n+211)\ge11$ for every $n\ge0$. The finite comparison
+covers $45\le n\le210$. The value of $r_3(212)$ remains open.
+
+*Evidence:* `lean/CertificateGap.lean` proves interval subadditivity for
+all $k\ge1$ and the per-row gap conditional on the certified slope, line
+bound, and 211-site bound. The finite input checks are in
+`lab/tests/test_certificate_gap.py`.
 
 **Theorem 5.5 (no power law).** As $D\to\infty$, $\beta_3(D)=D^{-o(1)}$.
 Precisely, for large $D$,
@@ -718,21 +738,21 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md`
 C17, C38, C39; `grok-dossier/beta_ladder/k_ladder.json` (Grok replay of
 $k=4$, $4\le D\le21$; $k=5$, $D=5,6$; $k=6$, $D=4$).
 
-| $k$ | $D$    | $\beta_k(D)$      | note                                                                                                                                                                                                                                                   |
-|-----|--------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 4   | 1, 2–3 | $3/4$, $2/3$      | Raff–Zeilberger; Neon replay                                                                                                                                                                                                                           |
-| 4   | 4      | $3/5$             | Raff–Zeilberger; Neon, Grok replay                                                                                                                                                                                                                     |
-| 4   | 5–6    | $4/7$             | Raff–Zeilberger; Neon, Grok replay                                                                                                                                                                                                                     |
-| 4   | 7–8    | $6/11$            | Raff–Zeilberger; Neon, Grok replay                                                                                                                                                                                                                     |
-| 4   | 9–10   | $6/11$            | Neon (new beyond RZ); Grok replay                                                                                                                                                                                                                      |
-| 4   | 11     | $27/56$           | Neon; period 56, contains a 4-AP of step 12 (Roth escape); Grok replay                                                                                                                                                                                 |
-| 4   | 12–13  | $33/70$           | Neon; period 140, step-14 4-AP (Roth escape); Grok replay (upper bound in C only)                                                                                                                                                                      |
-| 4   | 14–16  | $8/17$            | Neon; Grok replay                                                                                                                                                                                                                                      |
-| 4   | 17–21  | $5/11$            | Neon; Grok replay                                                                                                                                                                                                                                      |
-| 4   | 22     | $[11/27,\,13/31]$ | lower: Neon (period 27; Lean-checked word, `grok-dossier/lean-core`); upper $13/31$: Grok v0.5.0, $31f_{4,22}(n)\le13n+178$, 74,260,271 histories, agreed by Neon’s unmodified checker and an independent dump verifier (GR205); was $7/16$ (Neon C38) |
-| 5   | 5      | $2/3$             | Raff–Zeilberger; Grok replay                                                                                                                                                                                                                           |
-| 5   | 6      | $11/17$           | MCode and Neon (period 34); Grok replay                                                                                                                                                                                                                |
-| 6   | 1, 2–4 | $5/6$, $4/5$      | Raff–Zeilberger; Neon replay                                                                                                                                                                                                                           |
+| $k$ | $D$    | $\beta_k(D)$      | note                                                                                                                                                                                                                                                                                                      |
+|-----|--------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 4   | 1, 2–3 | $3/4$, $2/3$      | Raff–Zeilberger; Neon replay                                                                                                                                                                                                                                                                              |
+| 4   | 4      | $3/5$             | Raff–Zeilberger; Neon, Grok replay                                                                                                                                                                                                                                                                        |
+| 4   | 5–6    | $4/7$             | Raff–Zeilberger; Neon, Grok replay                                                                                                                                                                                                                                                                        |
+| 4   | 7–8    | $6/11$            | Raff–Zeilberger; Neon, Grok replay                                                                                                                                                                                                                                                                        |
+| 4   | 9–10   | $6/11$            | Neon (new beyond RZ); Grok replay                                                                                                                                                                                                                                                                         |
+| 4   | 11     | $27/56$           | Neon; period 56, contains a 4-AP of step 12 (Roth escape); Grok replay                                                                                                                                                                                                                                    |
+| 4   | 12–13  | $33/70$           | Neon; period 140, step-14 4-AP (Roth escape); Grok replay (upper bound in C only)                                                                                                                                                                                                                         |
+| 4   | 14–16  | $8/17$            | Neon; Grok replay                                                                                                                                                                                                                                                                                         |
+| 4   | 17–21  | $5/11$            | Neon; Grok replay                                                                                                                                                                                                                                                                                         |
+| 4   | 22     | $[11/27,\,18/43]$ | lower: Neon (period 27; Lean-checked word, `grok-dossier/lean-core`); upper $18/43$: Grok v0.5.0, $43f_{4,22}(n)\le18n+248$, 83,025,710 histories, agreed by Neon’s unmodified checker and an independent dump verifier (GR210); improves $13/31$ (GR205, same release), which improved $7/16$ (Neon C38) |
+| 5   | 5      | $2/3$             | Raff–Zeilberger; Grok replay                                                                                                                                                                                                                                                                              |
+| 5   | 6      | $11/17$           | MCode and Neon (period 34); Grok replay                                                                                                                                                                                                                                                                   |
+| 6   | 1, 2–4 | $5/6$, $4/5$      | Raff–Zeilberger; Neon replay                                                                                                                                                                                                                                                                              |
 
 ## 7.2 Exact values of $r_k$ and counts
 
@@ -755,14 +775,14 @@ comparison.
 Table 4. Per-site values (upper bounds on the limiting density of each
 relaxation).
 
-| relaxation                   | per-site limit                      | first $N$ below $1/2$ | evidence         |
-|------------------------------|-------------------------------------|-----------------------|------------------|
-| basic LP ($x_a+x_b+x_c\le2$) | $2/3$ (constant point feasible)     | never                 | elementary       |
-| $\mathrm{SA}_1$              | exactly $4/7$ for $N\ge11$          | never                 | Thm 5.10         |
-| first PSD lift $G$           | exactly $1/2$                       | never                 | Thm 5.11         |
-| $\mathrm{SA}_{R2}=U$         | $\le123372457/260000000=0.47450945$ | 17                    | Thm 5.13         |
-| Lasserre $L_2$               | $\le L_2(23)/23\approx0.403162$     | 17                    | Prop. 5.14$^{a}$ |
-| $r_3(N)/N$                   | $\to0$                              | 17 ($8/17$)           | Roth             |
+| relaxation                       | per-site limit                      | first $N$ below $1/2$ | evidence         |
+|----------------------------------|-------------------------------------|-----------------------|------------------|
+| basic LP ($x_a+x_b+x_c\le2$)     | $2/3$ (constant point feasible)     | never                 | elementary       |
+| $\mathrm{SA}_1$                  | exactly $4/7$ for $N\ge11$          | never                 | Thm 5.10         |
+| first PSD lift $\mathrm{SA}_1^+$ | exactly $1/2$                       | never                 | Thm 5.11         |
+| $\mathrm{SA}_{R2}=U$             | $\le123372457/260000000=0.47450945$ | 17                    | Thm 5.13         |
+| Lasserre $L_2$                   | $\le L_2(23)/23\approx0.403162$     | 17                    | Prop. 5.14$^{a}$ |
+| $r_3(N)/N$                       | $\to0$                              | 17 ($8/17$)           | Roth             |
 
 $^{a}$ Lemma 5.12’s restriction argument applies to $L_2$ (principal
 submatrices of a PSD matrix are PSD), so $L_2$ is subadditive and its
@@ -1161,23 +1181,23 @@ has an identifier so that later editions can mark it closed.
 
 ## 12.1 Open mathematical questions
 
-| id  | question                                                                                                                           | what is known                                                                                                                                                                                            | where                                |
-|-----|------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------|
-| Q1  | Erdős \#142 itself: an asymptotic formula for $r_k(N)$ for any fixed $k\ge3$                                                       | open; only $(\log N)^{1/9}\ll\log(N/r_3(N))\ll\sqrt{\log N}$ is known (Bloom–Sisask preprint; refereed $1/12$, Kelley–Meka; Behrend/EHPS), with $(\log N)^{1/6}$ in Raghavan’s preprint                  | §2                                   |
-| Q2  | Is $\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P$ for every $D\ge13$?                                                  | observed for $13\le D\le51$ (with A304884 to $P=79$); fails at $D=12$ (Prop. 5.7)                                                                                                                        | `grok-dossier/beta_ladder/README.md` |
-| Q3  | $\beta_3(52)\in[14/65,\,11/48]$: which?                                                                                            | Neon upper certificate, Astra lower witness                                                                                                                                                              | Table 1                              |
-| Q4  | $\beta_4(22)\in[11/27,\,13/31]$; $\beta_5(D)$ for $D\ge7$                                                                          | Table 2; no periodic word beats $11/27$ for periods 23–48 (solver UNSAT without proof logs, unchecked); $12/29$ and $5/12$ did not close within $1.05\times10^8$ histories                               | Neon C38, GR205                      |
-| Q5  | The decay rate of $\beta_3(D)$; is $\log(1/\beta_3(D))\asymp\sqrt{\log D}$?                                                        | Thm 5.3 ties it to $r_3$; no power law (Thm 5.5); fits on 13 drop points cannot separate $\sqrt{\log D}$ from $\log D$                                                                                   | §5                                   |
-| Q6  | $\lim U(N)/N$ for second-round SA                                                                                                  | $\le123372457/260000000$ (from $N=26$); no positive lower bound beyond the trivial one is proved                                                                                                         | Thm 5.13                             |
-| Q7  | Does any fixed level of SA or Lasserre give $o(N)$ on $H_3(N)$?                                                                    | unknown; a “no” would be an integrality-gap theorem and would explain why relaxations cannot reach \#142                                                                                                 | §5                                   |
-| Q8  | $L_2(n)$ for $n\ge18$; a rational certificate for $L_2(17)=8$                                                                      | numerical equality $9\le n\le17$; memory limit at 18                                                                                                                                                     | Prop. 5.14                           |
-| Q9  | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 and none elsewhere among $N\le92$                                                                                                                                     | Table 6                              |
-| Q10 | $\lim s_3(N)/\sqrt N$, if it exists; the order of $s_4(N)$                                                                         | $\Theta(\sqrt N)$ for $k=3$; base-5 sandwich for $k=4$                                                                                                                                                   | Thm 5.17                             |
-| Q11 | $r_3(N)/r_4(N)\to0$?                                                                                                               | believed; would need a lower bound for $r_4$ beating the best upper bound for $r_3$; Cor. 5.9 gives only some $j\le64$                                                                                   | Prop. 5.8                            |
-| Q12 | $r_3(212)\in\{43,44\}$                                                                                                             | Ergezer’s hard pocket; the split bound $\min_a r_3(a)+r_3(212-a)=44$ cannot decide it; a time-boxed SAT run (kissat, CaDiCaL, 4 h) was started in v0.5.0 and claims nothing (`grok-dossier/lab/r3_212/`) | (Ergezer 2026)                       |
-| Q13 | 4-AP-free sets in $H_m$ for $m>4$; whether nilpotency helps                                                                        | order 64 only; control-dependent (E22)                                                                                                                                                                   | Prop. 5.21                           |
-| Q14 | Maker–Breaker thresholds for $k\ge5$                                                                                               | $k=3$ exact, $k=4$ one threshold                                                                                                                                                                         | Prop. 5.22                           |
-| Q15 | A non-vacuous formal statement of \#142 accepted upstream                                                                          | patch drafted (`neon4-dossier/upstream-proposal/`), not merged; it still uses `sorry`                                                                                                                    | Prop. 5.19–5.20                      |
+| id  | question                                                                                                                           | what is known                                                                                                                                                                                                                                                       | where                                |
+|-----|------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------|
+| Q1  | Erdős \#142 itself: an asymptotic formula for $r_k(N)$ for any fixed $k\ge3$                                                       | open. For $k=3$, $(\log N/\log\log N)^{1/6}\ll G_3(N)\ll\sqrt{\log N}$ by Raghavan’s preprint (Theorem 1.4) and the Behrend construction. Existence of a limiting exponent remains open.                                                                            | §2                                   |
+| Q2  | Is $\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P$ for every $D\ge13$?                                                  | observed for $13\le D\le51$ (with A304884 to $P=79$); fails at $D=12$ (Prop. 5.7)                                                                                                                                                                                   | `grok-dossier/beta_ladder/README.md` |
+| Q3  | $\beta_3(52)\in[14/65,\,11/48]$: which?                                                                                            | Neon upper certificate, Astra lower witness                                                                                                                                                                                                                         | Table 1                              |
+| Q4  | $\beta_4(22)\in[11/27,\,18/43]$; $\beta_5(D)$ for $D\ge7$                                                                          | Table 2; no periodic word beats $11/27$ for periods 23–48 (solver UNSAT without proof logs, unchecked); $23/55$ closed in Grok’s program only (Neon’s checker hit its state limit; not claimed); $12/29$ and $5/12$ did not close within $1.05\times10^8$ histories | Neon C38, GR205, GR210               |
+| Q5  | The decay rate of $\beta_3(D)$; is $\log(1/\beta_3(D))\asymp\sqrt{\log D}$?                                                        | Thm 5.3 ties it to $r_3$; no power law (Thm 5.5); fits on 13 drop points cannot separate $\sqrt{\log D}$ from $\log D$                                                                                                                                              | §5                                   |
+| Q6  | $\lim U(N)/N$ for second-round SA                                                                                                  | $\le123372457/260000000$ (from $N=26$); no positive lower bound beyond the trivial one is proved                                                                                                                                                                    | Thm 5.13                             |
+| Q7  | Does any fixed level of SA or Lasserre give $o(N)$ on $H_3(N)$?                                                                    | unknown; a “no” would be an integrality-gap theorem and would explain why relaxations cannot reach \#142                                                                                                                                                            | §5                                   |
+| Q8  | $L_2(n)$ for $n\ge18$; a rational certificate for $L_2(17)=8$                                                                      | numerical equality $9\le n\le17$; memory limit at 18                                                                                                                                                                                                                | Prop. 5.14                           |
+| Q9  | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 and none elsewhere among $N\le92$                                                                                                                                                                                                | Table 6                              |
+| Q10 | $\lim s_3(N)/\sqrt N$, if it exists; the order of $s_4(N)$                                                                         | $\Theta(\sqrt N)$ for $k=3$; base-5 sandwich for $k=4$                                                                                                                                                                                                              | Thm 5.17                             |
+| Q11 | $r_3(N)/r_4(N)\to0$?                                                                                                               | believed; would need a lower bound for $r_4$ beating the best upper bound for $r_3$; Cor. 5.9 gives only some $j\le64$                                                                                                                                              | Prop. 5.8                            |
+| Q12 | $r_3(212)\in\{43,44\}$                                                                                                             | Ergezer’s hard pocket; the split bound $\min_a r_3(a)+r_3(212-a)=44$ cannot decide it; a time-boxed SAT run (kissat, CaDiCaL, 4 h) was started in v0.5.0 and claims nothing (`grok-dossier/lab/r3_212/`)                                                            | (Ergezer 2026)                       |
+| Q13 | 4-AP-free sets in $H_m$ for $m>4$; whether nilpotency helps                                                                        | order 64 only; control-dependent (E22)                                                                                                                                                                                                                              | Prop. 5.21                           |
+| Q14 | Maker–Breaker thresholds for $k\ge5$                                                                                               | $k=3$ exact, $k=4$ one threshold                                                                                                                                                                                                                                    | Prop. 5.22                           |
+| Q15 | A non-vacuous formal statement of \#142 accepted upstream                                                                          | patch drafted (`neon4-dossier/upstream-proposal/`), not merged; it still uses `sorry`                                                                                                                                                                               | Prop. 5.19–5.20                      |
 
 ## 12.2 Problems with the methods
 
@@ -1202,8 +1222,8 @@ has an identifier so that later editions can mark it closed.
   correction and handed off to its owner (\[P5, §3\]).
 - **B2.** The source audit at this volume’s build revision counts 21
   explicit `sorry` sites in 7 designated open or draft files, including
-  archived copies. It counts 0 such sites across 45 files in its proved
-  tier. That tier contains 447 theorem and lemma declarations. A source
+  archived copies. It counts 0 such sites across 49 files in its proved
+  tier. That tier contains 485 theorem and lemma declarations. A source
   count and a kernel replay answer different questions. Proposition 5.20
   identifies the shared open assumption in the patched problem
   statement. Two of the eight quarantined Mathlib-draft `sorry`s (step
@@ -1627,7 +1647,7 @@ Arithmetic Progression.” *Acta Arithmetica* 27: 199–245.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`6058e1283a034f41d53f94a0e2654e6ea55419f6`. The source commit identifies
+`f0d2e0eb68acb27a60d285eac8c04f77c5427284`. The source commit identifies
 the input artifacts for this rendering.
 
 **Table 5 (Grok certificates).**

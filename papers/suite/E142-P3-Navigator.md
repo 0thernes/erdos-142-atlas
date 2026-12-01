@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `6058e1283a034f41d53f94a0e2654e6ea55419f6`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,549 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `f0d2e0eb68acb27a60d285eac8c04f77c5427284`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,571 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -25,19 +25,19 @@ This is the companion and entry point of the five-paper series on Erdős Problem
 **The problem.** Erdős Problem \#142 asks for an asymptotic formula for
 $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ with no
 $k$-term arithmetic progression. It is open for every $k\ge3$. For $k=3$
-the bounds are
-$N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N)^{1/9})$ in
-the Bloom–Sisask preprint (Bloom and Sisask 2023) (the refereed bound
-has exponent $1/12$ (Kelley and Meka 2023)), and Raghavan’s unrefereed
-preprint claims exponent $1/6$ up to a $\log\log$ factor (Raghavan
-2026); see \[P1, §2\].
+a Behrend-type construction gives $r_3(N)\ge N\exp(-C\sqrt{\log N})$ for
+some $C>0$. Raghavan’s preprint (Theorem 1.4) gives
+$r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$ for some $c>0$ (Raghavan
+2026). Earlier upper bounds have exponents $1/9$ (Bloom and Sisask 2023)
+and $1/12$ (Kelley and Meka 2023). Whether the normalized defect
+exponent converges remains open \[P1, §2\].
 
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 518 findings rows, a bound zoo of 121 entries,
+At this release it holds 527 findings rows, a bound zoo of 122 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 210 commits.
+between seats, and 227 commits.
 
 **What is new, and how new.** Everything new is finite or method-level
 (\[P1, §7\]): exact bounded-difference densities $\beta_3(D)$ through
@@ -198,29 +198,29 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,549 tracked files at build commit
-`6058e1283a034f41d53f94a0e2654e6ea55419f6`. Table 3 counts them by
+The repository has 1,571 tracked files at build commit
+`f0d2e0eb68acb27a60d285eac8c04f77c5427284`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
 | `erdos142-opus-computation`  | 263   |
-| `lab`                        | 245   |
-| `grok-dossier`               | 217   |
+| `lab`                        | 254   |
+| `grok-dossier`               | 220   |
 | `research_notes`             | 186   |
-| `papers`                     | 154   |
+| `papers`                     | 155   |
 | `neon4-dossier`              | 109   |
 | `(root files)`               | 74    |
-| `scripts`                    | 46    |
+| `mcode-lab`                  | 47    |
+| `scripts`                    | 47    |
 | `seats`                      | 46    |
-| `mcode-lab`                  | 44    |
 | `opus-dossier`               | 35    |
+| `docs`                       | 32    |
 | `tsotchke`                   | 32    |
-| `docs`                       | 31    |
 | `white-paper`                | 19    |
+| `lean`                       | 14    |
 | `.github`                    | 10    |
-| `lean`                       | 10    |
 | `google-ai-search`           | 9     |
 | `repo-checklist`             | 7     |
 | `erdos142-codex-computation` | 6     |
@@ -362,9 +362,9 @@ complete for the listed terms but blind to synonyms not in the pattern
 | arithmetic progression (AP)             | 1.1, 2.3, 3, 5.2, 5.4, 5.5, 5.6, 5.8, 6.1, 6.4, 8.1, 8.3 … | 6                                                            | 4                | 1.1          |
 | $r_k(N)$                                | 1.1, 1.2, 2.1, 2.2, 3, 4, 5.3, 5.4, 5.5, 5.7, 6.2, 6.3 …   | 4.1, 4.2, 8                                                  | ·                | 1.1          |
 | bounded-difference density $\beta_k(D)$ | 2.3, 3, 5.1, 5.2, 6.1, 6.2, 7, 10, 11.1, 12                | 2.4, 4.1, 4.4, 5.1, 6, 8                                     | 3.1, 4           | 1.1          |
-| Behrend construction                    | 1.2, 2.2, 5.2, 5.5, 7, 8.1, 11.1, 11.6                     | 5.2                                                          | ·                | ·            |
-| Kelley–Meka bound                       | 5.2, 5.3, 7, 8.3, 11.1, 11.7                               | 8                                                            | ·                | ·            |
-| Bloom–Sisask bound                      | 1.2, 2.1, 5.2, 5.3, 5.7, 7, 8.2, 8.3, 11.1, 11.4, 11.7     | 8                                                            | ·                | 5            |
+| Behrend construction                    | 1.2, 5.2, 5.5, 7, 8.1, 11.1, 11.6                          | 5.2                                                          | ·                | ·            |
+| Kelley–Meka bound                       | 5.2, 5.3, 7, 8.3, 11.7                                     | 8                                                            | ·                | ·            |
+| Bloom–Sisask bound                      | 1.2, 2.1, 5.2, 5.3, 5.7, 7, 8.2, 8.3, 11.4, 11.7           | 8                                                            | ·                | 5            |
 | Raghavan preprint                       | 2.1, 5.2, 5.3, 7, 8.1, 11.1, 11.4, 11.5, 11.7              | 5.2, 6, 8                                                    | ·                | 5            |
 | Sherali–Adams (SA)                      | 3, 4, 5.4, 6.3, 7, 8.3, 8.5, 9, 10, 11.1, 11.2, 13         | 3.1, 4.1, 4.2, 4.4, 5.1, 6, 7.3                              | ·                | 1.1, 4       |
 | Lasserre / PSD lift                     | 3, 5.4, 6.3, 7, 10, 11.1, 11.2                             | 4.1, 6                                                       | ·                | 1.1          |
@@ -375,7 +375,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | saturation                              | 3, 5.6, 6.4, 10                                            | 5.1                                                          | ·                | 1.1          |
 | Heisenberg group                        | 3, 5.8, 6.4, 7, 10                                         | ·                                                            | ·                | 1.1          |
 | Maker–Breaker game                      | 3, 5.8, 6.4, 8.1, 11.1                                     | 5.1, 6                                                       | ·                | 1.1          |
-| OEIS                                    | 2.3, 3, 5.4, 6.2, 6.4, 7, 8.1, 8.2, 8.3, 8.5, 10, 11.1 …   | 1.2, 2.5, 5.2, 6, 7.3, 8                                     | 4                | 4            |
+| OEIS                                    | 2.3, 3, 5.2, 5.4, 6.2, 6.4, 7, 8.1, 8.2, 8.3, 8.5, 10 …    | 1.2, 2.5, 5.2, 6, 7.3, 8                                     | 4                | 4            |
 | findings register (FINDINGS.tsv)        | 2.1, 8.3, 8.5, 9, 10                                       | 1.2, 2.2, 3.1, 5.4                                           | 1.3, 2, 3.2      | 2.1          |
 | bound zoo                               | 2.1, 5.2, 8.1, 8.2, 9                                      | 1.2, 2.2, 3.1                                                | 1.2, 2           | ·            |
 | portals                                 | 9                                                          | 2.2, 3.1                                                     | 1.2, 2           | ·            |
@@ -386,7 +386,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | evidence labels                         | 2.1                                                        | 1.2, 2.1, 2.2, 2.3, 5.2                                      | 1.2, 1.3         | ·            |
 | register classes                        | 5.5, 7, 8.4, 8.5, 9, 11.5, 13                              | 1.1, 1.2, 2.2, 2.3, 6                                        | 1.3              | 2.1          |
 | novelty search / gate                   | 4, 7, 9, 11.4, 12                                          | 2.5, 3.1, 6, 8, 9, 10                                        | ·                | 1.3, 5       |
-| reproducibility                         | 4, 5.2, 6, 9, 11.5                                         | 4.1, 7, 7.1                                                  | ·                | ·            |
+| reproducibility                         | 4, 6, 9, 11.5                                              | 4.1, 7, 7.1                                                  | ·                | ·            |
 | manifest / SHA-256                      | 8.3, 9, 11.3                                               | 3.1, 4.4, 5.4, 7.1, 7.2, 8                                   | 2                | 5            |
 | fixed-point CI check                    | 8.3, 9                                                     | 2.2, 3.1, 8, 9                                               | 2                | 5            |
 | seat (AI lane)                          | 1.3, 2.1, 2.3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 8, 8.3, 9 …     | 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, 4.4, 5.1, 5.2, 5.3, 5.4, 7.2 … | 1.1, 2, 3.2, 3.3 | 2.1, 3, 4, 5 |
@@ -395,7 +395,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | risk                                    | 11, 11.4, 12                                               | 5.3                                                          | 1.2              | 5            |
 | threats to validity                     | 12                                                         | 8                                                            | ·                | ·            |
 | falsification                           | ·                                                          | 2.4, 3.1, 6                                                  | ·                | ·            |
-| peer review (absence of)                | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.5, 11.1, 11.4, 13              | 1.2, 4.2, 4.3, 8, 9                                          | 3.1, 3.2         | 5            |
+| peer review (absence of)                | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.5, 11.4, 13                    | 1.2, 4.2, 4.3, 8, 9                                          | 3.1, 3.2         | 5            |
 | AI use and disclosure                   | 1.3, 2.1, 5.5, 7, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13  | 1.2, 1.3, 2.1, 5.2, 5.3, 8, 9, 10                            | ·                | 3, 5, 7      |
 
 Subject index: the numbered sections of each paper whose text matches

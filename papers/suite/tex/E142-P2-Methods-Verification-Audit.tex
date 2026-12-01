@@ -113,7 +113,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.5.0, build commit
-\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}) so that a reader can
+\texttt{f0d2e0eb68acb27a60d285eac8c04f77c5427284}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -263,14 +263,14 @@ this build are:
 \begin{itemize}
 \tightlist
 \item
-  \texttt{FINDINGS.\allowbreak{}tsv}: 518 rows, each with an id, one of
+  \texttt{FINDINGS.\allowbreak{}tsv}: 527 rows, each with an id, one of
   ten classes, a zone, the finding, evidence, next step, a status and a
   label. It is generated from
   \texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py}
   and the seat TSV files, and CI checks that regenerating it changes
   nothing (the ``register fixed point'').
 \item
-  \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv} (121 rows: every
+  \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv} (122 rows: every
   bound with author, type, shape, label and source),
   \texttt{ZONES.\allowbreak{}csv} (80 lenses) and
   \texttt{PORTALS.\allowbreak{}csv} (88 adjacent problems).
@@ -301,7 +301,7 @@ contents.
 normalises each claim into a node (stratum, quantifiers, regime,
 fingerprint hash), merges duplicates only when they agree on witness and
 validity range, and records cycles and schema violations. At this build
-it read 565 claims, merged 0, retained 1 conflict and 1 corecursive
+it read 574 claims, merged 0, retained 1 conflict and 1 corecursive
 cycle, and reported 0 schema violations (the Fable/Opus rows that put a
 label in the class column, register row GR83). Because merging requires
 agreement on witness and range, two claims with the same number but
@@ -380,7 +380,7 @@ certificates, both sets of second-round Sherali--Adams certificates
 \texttt{-\allowbreak{}-\allowbreak{}require-\allowbreak{}below-\allowbreak{}half})
 & CI \texttt{lab}, one step each; Table 3 \\
 5. Lean & Kernel replay, axiom checks and a falsified test case. The
-source audit counts 447 theorem and lemma declarations across 45
+source audit counts 485 theorem and lemma declarations across 49
 proved-tier files, with 0 explicit \texttt{sorry} sites. The 7
 designated open or draft files contain 21 such sites. Since v0.5.0, 70
 further finite facts are checked by \texttt{decide +kernel} in core Lean
@@ -484,9 +484,9 @@ checks on every push; the others were last run on the box on 30 November
 checkout prints.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2572}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4076}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3152}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2546}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4035}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3219}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 claim in {[}P1{]}
@@ -522,12 +522,12 @@ pass \\
 & 312 hashes match; \texttt{drat-\allowbreak{}trim} accepts;
 \texttt{cake\_\allowbreak{}lpr} prints \texttt{s VERIFIED UNSAT} 312
 times \\
-\(\beta_4(22)\le13/31\) (Table 2) &
+\(\beta_4(22)\le18/43\) (Table 2) &
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}prefix\_\allowbreak{}cert/\allowbreak{}}
 (\texttt{grok\_\allowbreak{}prefix}, \texttt{verify\_\allowbreak{}dump},
 Neon's \texttt{check\_\allowbreak{}upper\_\allowbreak{}flat}; README
 there) & \texttt{UPPER}, \texttt{VERIFIED}, \texttt{PROVED} with
-74,260,271 histories \\
+83,025,710 histories (and 74,260,271 for the earlier \(13/31\)) \\
 Lean, kernel-checked finite facts &
 \texttt{bash grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}core/\allowbreak{}run.\allowbreak{}sh}
 (required CI job
@@ -576,11 +576,11 @@ formalizable 2. After v0.5.0: proved 5, decide 7, partial 11, statement
 4, open 1, not formalizable now 8, not formalizable 2.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0725}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2439}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0724}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2440}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1171}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2732}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2732}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2733}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2733}}@{}}
 \caption{Lean coverage of P1's numbered statements and errata
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}coverage/\allowbreak{}COVERAGE.\allowbreak{}md}).}\tabularnewline
 \toprule\noalign{}
@@ -669,7 +669,7 @@ P5.14 & Proposition 5.14, order-two Lasserre & not formalizable now & --
 P5.15 & Proposition 5.15, the integer-dimension ripple is not real & not
 formalizable now & -- & statement about floating-point solver output \\
 P5.16 & Proposition 5.16, opposite regime \(N\le2k\) & partial &
-\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}core/\allowbreak{}GrokFinite.\allowbreak{}lean: prop516\_\allowbreak{}*\allowbreak{} (decide,\allowbreak{} every instance with k ≤ 5); lean/\allowbreak{}FiniteFrontier.\allowbreak{}lean: r\_\allowbreak{}4\_\allowbreak{}7,\allowbreak{} r\_\allowbreak{}5\_\allowbreak{}9 (decide)}
+\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}core/\allowbreak{}GrokFinite.\allowbreak{}lean: prop516\_\allowbreak{}*\allowbreak{} (decide,\allowbreak{} every instance with k \ensuremath{\leq} 5); lean/\allowbreak{}FiniteFrontier.\allowbreak{}lean: r\_\allowbreak{}4\_\allowbreak{}7,\allowbreak{} r\_\allowbreak{}5\_\allowbreak{}9 (decide)}
 & general \(k\) by paper proof only \\
 T5.17 & Theorem 5.17, saturation numbers \(s_3\), \(s_4\) & partial &
 \texttt{neon4-\allowbreak{}dossier/\allowbreak{}lean/\allowbreak{}Neon4Erdos142/\allowbreak{}Saturation.\allowbreak{}lean,\allowbreak{} Base4Saturation.\allowbreak{}lean,\allowbreak{} Base5Saturation4.\allowbreak{}lean,\allowbreak{} ExactWitnesses.\allowbreak{}lean}
@@ -717,15 +717,16 @@ priority, citation, licence, provenance or process statements, not
 mathematics \\
 P-2 & paper erratum P-2, upper-bound decimals rounded down & decide &
 \texttt{GrokFinite.\allowbreak{}erratum\_\allowbreak{}P2} & the five
-printed per-site bounds are ≥ the certified fractions; every printed
-bound is also re-checked by papers/suite/tools/check\_numbers.py \\
+printed per-site bounds are \(\geq\) the certified fractions; every
+printed bound is also re-checked by
+papers/suite/tools/check\_numbers.py \\
 P-7 & paper erratum P-7, limit bound from \(N=26\) & decide &
 \texttt{GrokFinite.\allowbreak{}sa2\_\allowbreak{}26} & \\
 B3.22L & \(11/27\le\beta_4(22)\) (periodic word) & decide &
 \texttt{GrokFinite.\allowbreak{}beta4\_\allowbreak{}22\_\allowbreak{}lower,\allowbreak{} beta4\_\allowbreak{}22\_\allowbreak{}word\_\allowbreak{}not\_\allowbreak{}free\_\allowbreak{}at\_\allowbreak{}27}
 & \\
-B3.22U & \(\beta_4(22)\le13/31\) & partial &
-\texttt{GrokFinite.\allowbreak{}beta4\_\allowbreak{}22\_\allowbreak{}bracket (arithmetic only)}
+B3.22U & \(\beta_4(22)\le18/43\) & partial &
+\texttt{GrokFinite.\allowbreak{}beta4\_\allowbreak{}22\_\allowbreak{}bracket (arithmetic of the earlier 13/\allowbreak{}31 bracket only)}
 & certificate checked by three C++ programs, none formally verified \\
 RKFIN & finite values of \(r_k(N)\) & partial &
 \texttt{GrokFinite r3\_\allowbreak{}1 … r3\_\allowbreak{}12,\allowbreak{} r4\_\allowbreak{}1 … r4\_\allowbreak{}11,\allowbreak{} r5\_\allowbreak{}1 … r5\_\allowbreak{}11 (decide); larger N by cake\_\allowbreak{}lpr-\allowbreak{}verified UNSAT proofs (312/\allowbreak{}312)}
@@ -1196,7 +1197,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}. The source commit
+\texttt{f0d2e0eb68acb27a60d285eac8c04f77c5427284}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1205,10 +1206,10 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{77a3bb3eb4fb53c6e630397fa16dd6249c211034e5256c8327a3cfa44423d3f8}
+  \texttt{f41aa8e77155bfe2468bd214b7a81de2c48daad18e80c81141527d48998b6b57}
 \item
   \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv}\\
-  \texttt{82bf203f79f9474afb7e60706ea11884bc37812858efdcb8c858feaa22a82d93}
+  \texttt{d6d246e1a105b8e34eef6a6de568995c1dd89c7a101925d2351141528384e8b6}
 \item
   \texttt{ZONES.\allowbreak{}csv}\\
   \texttt{2541a40ff3364a63a061f47b219dac1e57f64743a46657e88481335a8202a8d1}
@@ -1217,13 +1218,13 @@ identifies the input artifacts for this rendering.
   \texttt{a7f6a59579edf21da172a1d0b453b5187f8ee3f95deb0692565b2e8f8fc35358}
 \item
   \texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py}\\
-  \texttt{2d40320aff86f2f1243d6b3d1c09915313a5bf89a3f58a758a87e5ad73e9bccd}
+  \texttt{cb0f2654d34fb2e5a5aa1269ae2d122bae61f8be50eb9a45c3f44e4d3fd3768c}
 \item
   \texttt{lab/\allowbreak{}dedupe.\allowbreak{}py}\\
   \texttt{b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8}
 \item
   \texttt{lab/\allowbreak{}out/\allowbreak{}dedupe.\allowbreak{}json}\\
-  \texttt{dffedb635acbccd6c16b75066674f30b73257485f4f7c0299afab63e56561890}
+  \texttt{1a62e04e6d429385dd9ae426b4ea52b0adada312d4fdc60f4eac1f7a115cefee}
 \end{itemize}
 
 \textbf{Manifests.}
@@ -1232,16 +1233,16 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{a9a9753ed1d45853a794f364ac129be7380f14c2732dc03e8ce210bcf1d37933}
+  \texttt{ef9100c4c5658452e364af42a43bbc5861d6a4854bc7a15b9731f7f3642cf022}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{6df96ce3019f833dc1af0403e92022a0f754a91f791355216f1ca8e4b8cbf9bf}
+  \texttt{a4596ae67691e78a3e1281eab80ebb872fcf99f610678e171f643a4291e75a0d}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{36c8448db90a154f4534829c08efbd18bda23a50acdbd20e68ce8f7a67405348}
+  \texttt{fb7f3cf6ae5c8ec377083ef7a98f22889220cd1f908c3704960f018b61ca4fa3}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{6bf1a9f0c08aa8b85f5f8a111141002f9401e9aadae7d0d96325d3e2705b1d73}
+  \texttt{4d0453bb8b2e44ecdb5110921dedb5419490991e49795ec6318ba12e87df172a}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{4be0a840c19c030263142707138d405088ede22db31ac2060589b7bc3fbf09c1}
@@ -1289,7 +1290,7 @@ identifies the input artifacts for this rendering.
   \texttt{45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844}
 \item
   \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}\\
-  \texttt{4876c0967b2791e95595d51700adc7d7e8ece08c609a9b344c7267d8df5cb366}
+  \texttt{3fa1ec65ee1a73773d5d51ffb3bf14c03b017c9fbdb493487b5b8c10febc24b3}
 \end{itemize}
 
 \textbf{Build environment.}

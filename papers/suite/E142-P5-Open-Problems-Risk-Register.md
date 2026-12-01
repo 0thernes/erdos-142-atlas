@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** Everything that is still open, wrong or risky, written as a research agenda: open mathematical questions with what is known, every erratum with its status, every conflict between seats with its decision, and the risks to the evidence. Nothing here is hidden or closed by fiat.
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.5.0: 33 sweep items, 32 consolidated errata, 53 distinct conflicts, 518 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.5.0: 33 sweep items, 32 consolidated errata, 53 distinct conflicts, 527 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -28,21 +28,21 @@ The fifteen questions of \[P1, §11\] are restated here with an
 assessment of what an answer would change and a first step. “Impact” is
 a judgement, not a measurement.
 
-| tier | id       | question                                                                                                                            | impact of an answer                                                                   | first step                                                                                                                                      |
-|------|----------|-------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
-| A    | Q1       | an asymptotic formula for $r_k(N)$, any fixed $k\ge3$                                                                               | solves \#142                                                                          | out of reach of every method in the atlas; follow the density-increment literature (Kelley and Meka 2023; Bloom and Sisask 2023; Raghavan 2026) |
-| A    | Q11      | $r_3(N)/r_4(N)\to0$?                                                                                                                | answers Erdős’s ratio question for $k=3$                                              | needs a lower bound for $r_4$ beating the best upper bound for $r_3$; \[P1, Cor. 5.9\] gives only some $j\le64$                                 |
-| A    | Q7       | does a fixed level of Sherali–Adams or Lasserre give $o(N)$ on $H_3(N)$?                                                            | a “no” (integrality gap) would show that bounded-level relaxations cannot reach \#142 | construct a feasible moment sequence of value $cN$ at every $N$ for round 2 (the data say $c<0.475$)                                            |
-| B    | Q5       | decay rate of $\beta_3(D)$                                                                                                          | ties the bounded-difference model to $r_3$ quantitatively                             | prove a two-sided bound sharper than \[P1, Thm 5.5\]                                                                                            |
-| B    | Q6       | $\lim U(N)/N$ for round-2 Sherali–Adams                                                                                             | quantifies the strongest relaxation computed                                          | a positive lower bound via an explicit dual-feasible family                                                                                     |
-| B    | Q2       | is $\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P$ for $D\ge13$?                                                         | would reduce the ladder to cyclic caps                                                | test at $D=52$ (Q3); look for a proof via periodic optima                                                                                       |
-| B    | Q9       | infinitely many failures of top-coefficient log-concavity?                                                                          | structural fact about AP-free families                                                | extend Table 6 beyond $N=92$ with two counters                                                                                                  |
-| B    | Q15      | a non-vacuous formal statement of \#142 accepted upstream                                                                           | makes the problem formally well posed                                                 | revise the patch in `neon4-dossier/upstream-proposal/`                                                                                          |
-| C    | Q3, Q4   | $\beta_3(52)\in[14/65,11/48]$; $\beta_4(22)\in[11/27,13/31]$ (upper bound improved from $7/16$ in v0.5.0); $\beta_5(D)$ for $D\ge7$ | finite values                                                                         | longer strict-prefix runs (cost, not obstruction): $12/29$ and $5/12$ at $D=22$ did not close within $1.05\times10^8$ histories                 |
-| C    | Q8       | $L_2(n)$ for $n\ge18$; rational $L_2(17)=8$                                                                                         | finite values                                                                         | memory-bounded SDP on a larger machine                                                                                                          |
-| C    | Q10      | $\lim s_3(N)/\sqrt N$; order of $s_4(N)$                                                                                            | saturation constant                                                                   | extend the exact table past $n=65$                                                                                                              |
-| C    | Q12      | $r_3(212)\in\{43,44\}$                                                                                                              | one exact value                                                                       | Ergezer’s hard pocket (Ergezer 2026)                                                                                                            |
-| C    | Q13, Q14 | Heisenberg groups $H_m$, $m>4$; Maker–Breaker $k\ge5$                                                                               | small structures                                                                      | finish the $\mathbb Z_{64}$ control (E22)                                                                                                       |
+| tier | id       | question                                                                                                                            | impact of an answer                                                                   | first step                                                                                                                                                          |
+|------|----------|-------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| A    | Q1       | an asymptotic formula for $r_k(N)$, any fixed $k\ge3$                                                                               | solves \#142                                                                          | out of reach of every method in the atlas; follow the density-increment literature (Kelley and Meka 2023; Bloom and Sisask 2023; Raghavan 2026)                     |
+| A    | Q11      | $r_3(N)/r_4(N)\to0$?                                                                                                                | answers Erdős’s ratio question for $k=3$                                              | needs a lower bound for $r_4$ beating the best upper bound for $r_3$; \[P1, Cor. 5.9\] gives only some $j\le64$                                                     |
+| A    | Q7       | does a fixed level of Sherali–Adams or Lasserre give $o(N)$ on $H_3(N)$?                                                            | a “no” (integrality gap) would show that bounded-level relaxations cannot reach \#142 | construct a feasible moment sequence of value $cN$ at every $N$ for round 2 (the data say $c<0.475$)                                                                |
+| B    | Q5       | decay rate of $\beta_3(D)$                                                                                                          | ties the bounded-difference model to $r_3$ quantitatively                             | prove a two-sided bound sharper than \[P1, Thm 5.5\]                                                                                                                |
+| B    | Q6       | $\lim U(N)/N$ for round-2 Sherali–Adams                                                                                             | quantifies the strongest relaxation computed                                          | a positive lower bound via an explicit dual-feasible family                                                                                                         |
+| B    | Q2       | is $\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P$ for $D\ge13$?                                                         | would reduce the ladder to cyclic caps                                                | test at $D=52$ (Q3); look for a proof via periodic optima                                                                                                           |
+| B    | Q9       | infinitely many failures of top-coefficient log-concavity?                                                                          | structural fact about AP-free families                                                | extend Table 6 beyond $N=92$ with two counters                                                                                                                      |
+| B    | Q15      | a non-vacuous formal statement of \#142 accepted upstream                                                                           | makes the problem formally well posed                                                 | revise the patch in `neon4-dossier/upstream-proposal/`                                                                                                              |
+| C    | Q3, Q4   | $\beta_3(52)\in[14/65,11/48]$; $\beta_4(22)\in[11/27,18/43]$ (upper bound improved from $7/16$ in v0.5.0); $\beta_5(D)$ for $D\ge7$ | finite values                                                                         | longer strict-prefix runs (cost, not obstruction): $23/55$ at $D=22$ closed in one program only, $12/29$ and $5/12$ did not close within $1.05\times10^8$ histories |
+| C    | Q8       | $L_2(n)$ for $n\ge18$; rational $L_2(17)=8$                                                                                         | finite values                                                                         | memory-bounded SDP on a larger machine                                                                                                                              |
+| C    | Q10      | $\lim s_3(N)/\sqrt N$; order of $s_4(N)$                                                                                            | saturation constant                                                                   | extend the exact table past $n=65$                                                                                                                                  |
+| C    | Q12      | $r_3(212)\in\{43,44\}$                                                                                                              | one exact value                                                                       | Ergezer’s hard pocket (Ergezer 2026)                                                                                                                                |
+| C    | Q13, Q14 | Heisenberg groups $H_m$, $m>4$; Maker–Breaker $k\ge5$                                                                               | small structures                                                                      | finish the $\mathbb Z_{64}$ control (E22)                                                                                                                           |
 
 Open mathematical questions, ranked within three tiers. Q-numbers follow
 \[P1\].
@@ -81,7 +81,7 @@ not yet worked. Table 2 and Figure 1 give the counts.
 | sweep items        | 33    | 19     | 12         | 2    | 29                   |
 | errata             | 32    | 19     | 13         | 0    | 16                   |
 | conflicts (unique) | 53    | 51     | 2          | 0    | 39 (6 counted twice) |
-| findings rows      | 518   | 141    | —          | 377  | 376                  |
+| findings rows      | 527   | 149    | —          | 378  | 376                  |
 | Alex-only actions  | 8     | 0      | 0          | 8    | 8                    |
 
 Register parts at this build against the v0.3.7 baseline. Closed =
@@ -108,7 +108,7 @@ owner and class.
 |---------------------------------------------|-----------|-----|---------|----------|---------|-------|-----|------|-------|---------|-------|
 | Astra lane                                  | 3         | ·   | 1       | 2        | ·       | ·     | 6   | 1    | ·     | 6       | 19    |
 | Atlas owners (original register)            | 20        | 2   | 24      | 5        | 6       | 4     | 57  | 7    | 25    | 1       | 151   |
-| Grok                                        | 9         | 2   | 13      | 10       | 1       | 43    | 25  | 4    | 33    | 13      | 153   |
+| Grok                                        | 9         | 2   | 13      | 10       | 1       | 43    | 25  | 4    | 33    | 14      | 154   |
 | MCode lane                                  | 3         | 1   | 2       | 5        | ·       | 8     | 5   | 1    | 1     | 4       | 30    |
 | Neon lane                                   | 2         | 1   | 1       | 1        | ·       | 8     | 6   | ·    | ·     | ·       | 19    |
 | Shared (novelty gate)                       | ·         | ·   | ·       | ·        | ·       | ·     | ·   | ·    | 1     | ·       | 1     |
@@ -382,7 +382,7 @@ Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`6058e1283a034f41d53f94a0e2654e6ea55419f6`. The source commit identifies
+`f0d2e0eb68acb27a60d285eac8c04f77c5427284`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
@@ -398,14 +398,14 @@ the input artifacts for this rendering.
 - `seats/CONFLICTS.tsv`  
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`  
-  `77a3bb3eb4fb53c6e630397fa16dd6249c211034e5256c8327a3cfa44423d3f8`
+  `f41aa8e77155bfe2468bd214b7a81de2c48daad18e80c81141527d48998b6b57`
 
 **Generators.**
 
 - `grok-dossier/tools/make_open_issues.py`  
   `4a35a39031a37e5a4928bcd19561176be1348ba70166ad869cb1f9b12d43cfd0`
 - `papers/suite/tools/suite_data.py`  
-  `459692f91f376bb7d4b9eacb30f69c650456cc23efb5786b4c1e6221b648a43d`
+  `8d8af7c5e33fdf4b6696015c47c5e25e9f44f33f3ebe634bbc5446ffdbe53a71`
 
 **Build environment.** `pandoc 3.1.11.1`,
 `XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)`,

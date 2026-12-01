@@ -131,7 +131,7 @@ This paper consolidates what a group of AI research seats and one human
 maintainer produced in the public repository
 \texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas}
 through the working source revision
-\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6} identified in Appendix
+\texttt{f0d2e0eb68acb27a60d285eac8c04f77c5427284} identified in Appendix
 A. It separates three kinds of output: (i) results that, as far as a
 logged literature search can tell, are new; (ii) results that are new
 only as a computation or formalization of known mathematics; and (iii)
@@ -172,15 +172,17 @@ P4 maps the atlas (taxonomy, entity model, dependency graphs, charts
 generated from the registers); P5 is the open-problems, errata and risk
 register written as a research agenda. Cross-references of the form
 {[}P2, §3{]} point into the companion papers. Edition 3.1 (v0.5.0)
-changes one mathematical statement of edition 3.0: a new certificate
-gives \(\beta_4(22)\le13/31\), improving \(7/16\), agreed by three
-programs (Table 2). It also records that all 312 SAT proofs now pass the
-formally verified checker \texttt{cake\_\allowbreak{}lpr}, that Lemma
-5.1 and the upper half of \hyperref[st:5.3]{Theorem~5.3} are proved in Lean with Mathlib,
-and that the small finite facts behind several statements and errata are
-checked by the Lean kernel (§4, §11; {[}P2, §4{]}). The PDFs are now
-typeset from generated \texttt{amsart} LaTeX with theorem environments,
-cross-reference links and a BibTeX bibliography.
+changes one mathematical statement of edition 3.0: new certificates give
+\(\beta_4(22)\le18/43\approx0.418605\), improving \(7/16\) (an
+intermediate bound \(13/31\) came first in the same release), each
+agreed by three programs (Table 2). It also records that all 312 SAT
+proofs now pass the formally verified checker
+\texttt{cake\_\allowbreak{}lpr}, that \hyperref[st:5.1]{Lemma~5.1} and \hyperref[st:5.3]{Theorem~5.3} (both
+halves) are proved in Lean with Mathlib, and that the small finite facts
+behind several statements and errata are checked by the Lean kernel (§4,
+§11; {[}P2, §4{]}). The PDFs are now typeset from generated
+\texttt{amsart} LaTeX with theorem environments, cross-reference links
+and a BibTeX bibliography.
 
 \textbf{Keywords:} Erdős problems; arithmetic progressions; Roth's
 theorem; Szemerédi's theorem; bounded differences; Sherali--Adams
@@ -242,7 +244,7 @@ is known for any \(k\ge3\). & R & --- & §2 \\
 \(14/65\le\beta_3(52)\le11/48\). & C & new as far as we can tell & Tab.
 1 \\
 4 & Exact \(\beta_4(D)\) for \(1\le D\le21\);
-\(11/27\le\beta_4(22)\le13/31\) (upper bound new in v0.5.0, three
+\(11/27\le\beta_4(22)\le18/43\) (upper bound new in v0.5.0, three
 agreeing checkers); Roth escapes at \(D=11,12,13\). & C & new beyond
 \(D=8\) as far as we can tell & Tab. 2 \\
 5 & Sandwich
@@ -313,10 +315,13 @@ with \(r_k(N)/f_k(N)\to1\). The registry entry, as read on 30 November
 2026, still lists the problem as open even for \(k=3\), and its only
 forum post (by J. Leng, August 2026) asks whether a full asymptotic
 should even be expected. Naming \(r_k\) as its own equivalent is a
-tautology (§5.7), so any useful answer must specify \(f_k\)
-independently; a natural intermediate target is the correct exponent
-\(\theta\) in \(\log(N/r_3(N))=(\log N)^{\theta+o(1)}\), which is
-currently known only to lie in \([1/6,1/2]\) (§2).
+tautology (§5.7), so the candidate \(f_k\) must be specified
+independently. Define the defect \(G_3(N)=\log(N/r_3(N))\) and the
+normalized exponent \(e_3(N)=\log G_3(N)/\log\log N\) for large \(N\).
+The bounds in §2 imply
+\[\tfrac16\le\liminf_{N\to\infty} e_3(N)\le\limsup_{N\to\infty} e_3(N)\le\tfrac12.\]
+Whether \(e_3(N)\) converges is open. A limit \(\theta\) would yield
+\(G_3(N)=(\log N)^{\theta+o(1)}\).
 
 \subsection{History, as recorded in the
 atlas}\label{history-as-recorded-in-the-atlas}
@@ -422,11 +427,9 @@ weaker \(\exp(-c(\log\log N)^{1+\eta})\) shape (§11).
 
 \subsection{What is not known}\label{what-is-not-known}
 
-No one knows whether \(\lim \log(N/r_3(N))/\sqrt{\log N}\) exists,
-whether the exponent \(\theta\) above is \(1/2\) (Behrend is sharp),
-\(1/6\) or anything in between, or whether \(r_k(N)/r_{k+1}(N)\to0\) for
-any fixed \(k\). The registry's description ``far out of reach'' is
-accurate.
+Even a limit \(e_3(N)\to1/2\) would leave open the finer question of
+whether \(G_3(N)/\sqrt{\log N}\) approaches a positive constant. It is
+also open whether \(r_k(N)/r_{k+1}(N)\to0\) for any fixed \(k\ge3\).
 
 \subsection{Exact finite data in the
 literature}\label{exact-finite-data-in-the-literature}
@@ -451,9 +454,10 @@ densities \(\beta_k(D)\) for \(k=3\) up to \(D=17\), \(k=4\) up to
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6893}}@{}}
 \caption{Notation for the whole series. This table is the canonical
 symbol list of the atlas; the prose and glyph conventions (when to write
-≤ or \texttt{\textbackslash{}le}, claim wording, rounding, register ids)
-are in \texttt{docs/\allowbreak{}NOTATION.\allowbreak{}md}. Definitions
-are in {[}P1, §3{]}.}\tabularnewline
+\(\leq\) or \texttt{\textbackslash{}le}, claim wording, rounding,
+register ids) are in
+\texttt{docs/\allowbreak{}NOTATION.\allowbreak{}md}. Definitions are in
+{[}P1, §3{]}.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 symbol
@@ -726,15 +730,19 @@ holds at most \(r_3(m)\) ones. Tile a long word by such windows and use
 \hyperref[st:5.1]{Lemma~5.1}.
 \end{proof}
 
-\emph{Status:} P + K for the upper half
-(\texttt{GrokStmt.\allowbreak{}sandwich\_\allowbreak{}upper}); the lower
-half is stated in Lean
-(\texttt{GrokStmt.\allowbreak{}Stmt\_\allowbreak{}Thm5\_\allowbreak{}3})
-but not proved there; checked numerically at all 51 cutoffs \(D\le51\)
-(\texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}decay\_\allowbreak{}grok.\allowbreak{}py}).
-At \(D=51\) it reads \(32/173\le3/13\le27/103\). \emph{Source:} Grok
-seat (BETA\_DECAY\_GROK T1) and, independently, Opus (C2 Theorem A).
-Elementary; we expect it is folklore.
+\emph{Status:} The padding and finite-window bounds are proved in Lean
+for every \(k\ge2\), conditional on the limiting density specification.
+For \(k=3\) the admissibility predicates agree on every word of length
+at most \(2(D+1)\). The first longer interval contains the triple
+\(0,D+1,2(D+1)\). This threshold is sharp for agreement of predicates.
+Two different families of admissible sets can still have the same
+maximum size. For the originally tabulated windows, the comparison at
+\(D=51\) gives \(32/173\le3/13\le27/103\). Grok and Opus supplied the
+earlier finite comparisons. The hypotheses and proof are in
+\texttt{lean/\allowbreak{}CutoffWindow.\allowbreak{}lean}. The
+independent three-term formalization proves both bounds as
+\texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}3} in
+\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokSandwichLower.\allowbreak{}lean}.
 
 \def\gname{Theorem 5.4}\begin{eplain}[finite certificate inequality]\label{st:5.4}
 
@@ -749,12 +757,30 @@ A 3-AP-free subset of \([n]\) is a legal word for every \(D\), and Lemma
 5.2 bounds its score by \(M_D\).
 \end{proof}
 
-\emph{Status:} P + C. Taking the minimum over the 38 certified pairs
-\((p/q,M_D)\) for \(D\le38\) reproduces \(r_3(n)\) exactly for 29 values
-of \(n\le44\) (the largest being \(n=44\)) and never for \(n\ge45\); at
-\(n=211\) it gives 59 against \(r_3(211)=43\)
-(\texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}decay\_\allowbreak{}grok.\allowbreak{}json}).
-It does not decide \(r_3(212)\). \emph{Source:} Grok seat.
+Let \(E(n)\) denote the minimum of these bounds over the 38 rows with
+\(1\le D\le38\). A comparison with OEIS A003002 for \(1\le n\le211\)
+gives equality at 29 values, the last at \(n=44\). At \(n=211\) it gives
+\(E(211)=59\) and \(r_3(211)=43\). \emph{Evidence:}
+\texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}decay\_\allowbreak{}grok.\allowbreak{}py}
+and
+\texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}ladder.\allowbreak{}json}
+(Grok seat).
+
+\textbf{Corollary (strictness for every \(n\ge45\)).} Each of the 38
+slopes is at least \(10/39\). Each floor in the minimum therefore
+increases by at least \(\lfloor211\cdot10/39\rfloor=54\) when \(n\)
+increases by 211. Splitting a progression-free set into consecutive
+intervals gives \(r_3(n+211)\le r_3(n)+43\). Since \(E(n)\ge r_3(n)\),
+we obtain \(E(n+211)-r_3(n+211)\ge11\) for every \(n\ge0\). The finite
+comparison covers \(45\le n\le210\). The value of \(r_3(212)\) remains
+open.
+
+\emph{Evidence:}
+\texttt{lean/\allowbreak{}CertificateGap.\allowbreak{}lean} proves
+interval subadditivity for all \(k\ge1\) and the per-row gap conditional
+on the certified slope, line bound, and 211-site bound. The finite input
+checks are in
+\texttt{lab/\allowbreak{}tests/\allowbreak{}test\_\allowbreak{}certificate\_\allowbreak{}gap.\allowbreak{}py}.
 
 \def\gname{Theorem 5.5}\begin{eplain}[no power law]\label{st:5.5}
 
@@ -947,13 +973,16 @@ values are \(U(17)\le2071583/250000\), \(U(21)\le100402677/10^7\),
 \(U(24)\le57044927/(5\cdot10^6)\), \(U(25)\le118697327/10^7\),
 \(U(26)\le123372457/10^7\) (1023 dual terms, 223 600 constraint rows;
 verified on 1 Dec 2026 by the Eshkol verifier and by Neon's
-reconstructing verifier with \texttt{-\/-require-below-half}). (Before
-the \(N=26\) certificate, \(U(26)\le U(23)+U(3)\le12.9452849<13\)
-already closed \(N=26\).) For \(N\ge27\), Astra's block cover
-(\texttt{lab/atlas\_review\_20261130/SA\_BLOCKS.md}, checked by
-\texttt{verify\_sa\_blocks.py} in CI) writes \(N\) as a sum of certified
-blocks with strict per-block slack. The limit statement is Fekete's
-lemma applied to \hyperref[st:5.12]{Lemma~5.12}.
+reconstructing verifier with
+\texttt{-\allowbreak{}-\allowbreak{}require-\allowbreak{}below-\allowbreak{}half}).
+(Before the \(N=26\) certificate,
+\(U(26)\le U(23)+U(3)\le12.9452849<13\) already closed \(N=26\).) For
+\(N\ge27\), Astra's block cover
+(\texttt{lab/\allowbreak{}atlas\_\allowbreak{}review\_\allowbreak{}20261130/\allowbreak{}SA\_\allowbreak{}BLOCKS.\allowbreak{}md},
+checked by
+\texttt{verify\_\allowbreak{}sa\_\allowbreak{}blocks.\allowbreak{}py} in
+CI) writes \(N\) as a sum of certified blocks with strict per-block
+slack. The limit statement is Fekete's lemma applied to \hyperref[st:5.12]{Lemma~5.12}.
 \end{proof}
 
 \emph{Status:} C + P. \emph{Source:} Neon (certificates 16--19, onset at
@@ -1241,10 +1270,10 @@ C17, C38, C39;
 \(D=4\)).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0790}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1649}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1791}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.5570}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0775}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1617}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1757}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.5651}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \(k\)
@@ -1270,12 +1299,13 @@ escape); Grok replay \\
 Grok replay (upper bound in C only) \\
 4 & 14--16 & \(8/17\) & Neon; Grok replay \\
 4 & 17--21 & \(5/11\) & Neon; Grok replay \\
-4 & 22 & \([11/27,\,13/31]\) & lower: Neon (period 27; Lean-checked
+4 & 22 & \([11/27,\,18/43]\) & lower: Neon (period 27; Lean-checked
 word,
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}core});
-upper \(13/31\): Grok v0.5.0, \(31f_{4,22}(n)\le13n+178\), 74,260,271
+upper \(18/43\): Grok v0.5.0, \(43f_{4,22}(n)\le18n+248\), 83,025,710
 histories, agreed by Neon's unmodified checker and an independent dump
-verifier (GR205); was \(7/16\) (Neon C38) \\
+verifier (GR210); improves \(13/31\) (GR205, same release), which
+improved \(7/16\) (Neon C38) \\
 5 & 5 & \(2/3\) & Raff--Zeilberger; Grok replay \\
 5 & 6 & \(11/17\) & MCode and Neon (period 34); Grok replay \\
 6 & 1, 2--4 & \(5/6\), \(4/5\) & Raff--Zeilberger; Neon replay \\
@@ -1333,10 +1363,10 @@ Table 4. Per-site values (upper bounds on the limiting density of each
 relaxation).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2818}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3301}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1565}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2116}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2959}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3234}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1533}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2073}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 relaxation
@@ -1354,7 +1384,8 @@ evidence
 basic LP (\(x_a+x_b+x_c\le2\)) & \(2/3\) (constant point feasible) &
 never & elementary \\
 \(\mathrm{SA}_1\) & exactly \(4/7\) for \(N\ge11\) & never & \hyperref[st:5.10]{Thm~5.10} \\
-first PSD lift \(G\) & exactly \(1/2\) & never & \hyperref[st:5.11]{Thm~5.11} \\
+first PSD lift \(\mathrm{SA}_1^+\) & exactly \(1/2\) & never & Thm
+5.11 \\
 \(\mathrm{SA}_{R2}=U\) & \(\le123372457/260000000=0.47450945\) & 17 &
 \hyperref[st:5.13]{Thm~5.13} \\
 Lasserre \(L_2\) & \(\le L_2(23)/23\approx0.403162\) & 17 & Prop.
@@ -2236,10 +2267,10 @@ has an identifier so that later editions can mark it closed.
 questions}\label{open-mathematical-questions}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0615}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2892}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3778}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2516}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0605}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2844}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3834}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2518}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 id
@@ -2255,20 +2286,22 @@ where
 \bottomrule\noalign{}
 \endlastfoot
 Q1 & Erdős \#142 itself: an asymptotic formula for \(r_k(N)\) for any
-fixed \(k\ge3\) & open; only
-\((\log N)^{1/9}\ll\log(N/r_3(N))\ll\sqrt{\log N}\) is known
-(Bloom--Sisask preprint; refereed \(1/12\), Kelley--Meka; Behrend/EHPS),
-with \((\log N)^{1/6}\) in Raghavan's preprint & §2 \\
+fixed \(k\ge3\) & open. For \(k=3\),
+\((\log N/\log\log N)^{1/6}\ll G_3(N)\ll\sqrt{\log N}\) by Raghavan's
+preprint (Theorem 1.4) and the Behrend construction. Existence of a
+limiting exponent remains open. & §2 \\
 Q2 & Is \(\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P\) for
 every \(D\ge13\)? & observed for \(13\le D\le51\) (with A304884 to
 \(P=79\)); fails at \(D=12\) (\hyperref[st:5.7]{Prop.~5.7}) &
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}README.\allowbreak{}md} \\
 Q3 & \(\beta_3(52)\in[14/65,\,11/48]\): which? & Neon upper certificate,
 Astra lower witness & Table 1 \\
-Q4 & \(\beta_4(22)\in[11/27,\,13/31]\); \(\beta_5(D)\) for \(D\ge7\) &
+Q4 & \(\beta_4(22)\in[11/27,\,18/43]\); \(\beta_5(D)\) for \(D\ge7\) &
 Table 2; no periodic word beats \(11/27\) for periods 23--48 (solver
-UNSAT without proof logs, unchecked); \(12/29\) and \(5/12\) did not
-close within \(1.05\times10^8\) histories & Neon C38, GR205 \\
+UNSAT without proof logs, unchecked); \(23/55\) closed in Grok's program
+only (Neon's checker hit its state limit; not claimed); \(12/29\) and
+\(5/12\) did not close within \(1.05\times10^8\) histories & Neon C38,
+GR205, GR210 \\
 Q5 & The decay rate of \(\beta_3(D)\); is
 \(\log(1/\beta_3(D))\asymp\sqrt{\log D}\)? & \hyperref[st:5.3]{Thm~5.3} ties it to \(r_3\);
 no power law (\hyperref[st:5.5]{Thm~5.5}); fits on 13 drop points cannot separate
@@ -2341,8 +2374,8 @@ edition)}\label{errors-bugs-and-holes-open-at-this-edition}
 \item
   \textbf{B2.} The source audit at this volume's build revision counts
   21 explicit \texttt{sorry} sites in 7 designated open or draft files,
-  including archived copies. It counts 0 such sites across 45 files in
-  its proved tier. That tier contains 447 theorem and lemma
+  including archived copies. It counts 0 such sites across 49 files in
+  its proved tier. That tier contains 485 theorem and lemma
   declarations. A source count and a kernel replay answer different
   questions. \hyperref[st:5.20]{Proposition~5.20} identifies the shared open assumption in
   the patched problem statement. Two of the eight quarantined
@@ -2664,7 +2697,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}. The source commit
+\texttt{f0d2e0eb68acb27a60d285eac8c04f77c5427284}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Table 5 (Grok certificates).}

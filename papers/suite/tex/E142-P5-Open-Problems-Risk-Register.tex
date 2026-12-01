@@ -129,7 +129,7 @@ mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
 the atlas's error and issue register at release v0.5.0: 33 sweep items,
-32 consolidated errata, 53 distinct conflicts, 518 findings rows and 8
+32 consolidated errata, 53 distinct conflicts, 527 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -161,10 +161,10 @@ is a judgement, not a measurement.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0487}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0728}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2898}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2356}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3332}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0723}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2877}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2339}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3373}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -225,10 +225,11 @@ B & Q15 & a non-vacuous formal statement of \#142 accepted upstream &
 makes the problem formally well posed & revise the patch in
 \texttt{neon4-\allowbreak{}dossier/\allowbreak{}upstream-\allowbreak{}proposal/\allowbreak{}} \\
 C & Q3, Q4 & \(\beta_3(52)\in[14/65,11/48]\);
-\(\beta_4(22)\in[11/27,13/31]\) (upper bound improved from \(7/16\) in
+\(\beta_4(22)\in[11/27,18/43]\) (upper bound improved from \(7/16\) in
 v0.5.0); \(\beta_5(D)\) for \(D\ge7\) & finite values & longer
-strict-prefix runs (cost, not obstruction): \(12/29\) and \(5/12\) at
-\(D=22\) did not close within \(1.05\times10^8\) histories \\
+strict-prefix runs (cost, not obstruction): \(23/55\) at \(D=22\) closed
+in one program only, \(12/29\) and \(5/12\) did not close within
+\(1.05\times10^8\) histories \\
 C & Q8 & \(L_2(n)\) for \(n\ge18\); rational \(L_2(17)=8\) & finite
 values & memory-bounded SDP on a larger machine \\
 C & Q10 & \(\lim s_3(N)/\sqrt N\); order of \(s_4(N)\) & saturation
@@ -323,7 +324,7 @@ not closed at v0.3.7
 sweep items & 33 & 19 & 12 & 2 & 29 \\
 errata & 32 & 19 & 13 & 0 & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & 39 (6 counted twice) \\
-findings rows & 518 & 141 & --- & 377 & 376 \\
+findings rows & 527 & 149 & --- & 378 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & 8 \\
 \end{longtable}
 
@@ -418,7 +419,7 @@ total
 Astra lane & 3 & · & 1 & 2 & · & · & 6 & 1 & · & 6 & 19 \\
 Atlas owners (original register) & 20 & 2 & 24 & 5 & 6 & 4 & 57 & 7 & 25
 & 1 & 151 \\
-Grok & 9 & 2 & 13 & 10 & 1 & 43 & 25 & 4 & 33 & 13 & 153 \\
+Grok & 9 & 2 & 13 & 10 & 1 & 43 & 25 & 4 & 33 & 14 & 154 \\
 MCode lane & 3 & 1 & 2 & 5 & · & 8 & 5 & 1 & 1 & 4 & 30 \\
 Neon lane & 2 & 1 & 1 & 1 & · & 8 & 6 & · & · & · & 19 \\
 Shared (novelty gate) & · & · & · & · & · & · & · & · & 1 & · & 1 \\
@@ -484,10 +485,10 @@ directory' are both false (README.md:3 has four badges; docs/ad\ldots{}
 A21 done with true notes and B02 done (pins, lock file, runner images);
 repo.yaml carries the same line\ldots{} \\
 OI03 & conflict & handed off & Astra lane & Astra's white-paper exports
-still carry GR171's superseded text `lim SA\_R2(N)/N ≤ 0.47588195'
-(white-paper/ERDOS\_142\_ATLAS.json:4192, ERDOS\_142\_ATLAS\ldots{} &
-Correction recorded (GR196); Astra regenerates white-paper exports. Grok
-cannot edit Astra files. \\
+still carry GR171's superseded text `lim SA\_R2(N)/N \(\leq\)
+0.47588195' (white-paper/ERDOS\_142\_ATLAS.json:4192,
+ERDOS\_142\_ATLAS\ldots{} & Correction recorded (GR196); Astra
+regenerates white-paper exports. Grok cannot edit Astra files. \\
 OI04 & error & handed off & Google-AI lane; Astra lane (white paper) &
 Errata E07, E08, E11 residual sentences remain at b959f32:
 google-ai-search/IDEAS.md:135 still lists the refuted ripple as an added
@@ -499,11 +500,11 @@ in lab/EXPERIMENTS\_2026-11-30.md: line 75 says `below EHPS 2.219' (EHPS
 is 2.220039; 2.219010 is 555tery), and line 9 still sta\ldots{} &
 Corrections recorded (GR184, GR198); the owning lane has uncommitted
 edits to lab/EXPERIMENTS\_2026-11-30.md on Z:. \\
-OI06 & issue & handed off & Neon lane & E21: Neon C18 states s₃(N) ≤ 4
-sqrt(N); the Lean theorem it cites proves \textbar A\textbar\^{}2 ≤ 4N,
-that is s₃(N) ≤ 2 sqrt(N). Understatement, nothing false. & Correction
-recorded (GR185); Neon has uncommitted edits to neon4-dossier/CLAIMS.md
-on Z:. \\
+OI06 & issue & handed off & Neon lane & E21: Neon C18 states s₃(N)
+\(\leq\) 4 sqrt(N); the Lean theorem it cites proves
+\textbar A\textbar\^{}2 \(\leq\) 4N, that is s₃(N) \(\leq\) 2 sqrt(N).
+Understatement, nothing false. & Correction recorded (GR185); Neon has
+uncommitted edits to neon4-dossier/CLAIMS.md on Z:. \\
 OI07 & conflict & handed off & MCode lane & E22: MC25's `nilpotent is
 harder than abelian' reading depends on the control group at order 64:
 (Z/8)\^{}2 gives 28 (harder than H(\(Z_4\)) at 32), (Z/4\ldots{} &
@@ -596,7 +597,7 @@ and v3 is May 2026 (GR11). & Correction recorded (GR11); the atlas
 owners have an uncommitted README.md line 64 edit on Z:; ATLAS.md:7 is
 theirs. \\
 OI24 & gap & decided & Grok; Neon lane & Top-coefficient log-concavity
-rows beyond OEIS A334187 (n ≤ 70). Rows 71-86 now rest on two
+rows beyond OEIS A334187 (n \(\leq\) 70). Rows 71-86 now rest on two
 independent programs: the Grok C counter apfree\_count and\ldots{} &
 Decision: rows 71-92 are computer-assisted (two counters to 86, one to
 92). No priority wording is used anywhere; P1 says `priority
@@ -626,8 +627,8 @@ OI29 & gap & fixed & Astra lane; Grok & A second Sherali-Adams
 certificate at N = 26 landed upstream
 (lab/atlas\_review\_20261130/sa\_N26.json, 1061 terms, upper bound
 12353687/1000000, so U(2\ldots{} & Compared: both certificates are for
-the pure linear round-two relaxation; Grok's U(26) ≤ 12.3372457 is
-tighter than Astra's 12.353687, and it improves the limit bound
+the pure linear round-two relaxation; Grok's U(26) \(\leq\) 12.3372457
+is tighter than Astra's 12.353687, and it improves the limit bound
 to\ldots{} \\
 OI30 & issue & handed off & Neon lane & The WAVE7 register row says the
 tail log-concavity run covers N = 70..90, but its committed output
@@ -700,8 +701,8 @@ note
 \bottomrule\noalign{}
 \endlastfoot
 E01 & 0.3.5 & fixed & Atlas owners; MCode; Neon & priority for
-β₃(13..17), β₄(7..8), β₆(1..4) withdrawn; these are in Raff-Zeilberger
-2009 (GR119) \\
+\(\beta\)₃(13..17), \(\beta\)₄(7..8), \(\beta\)₆(1..4) withdrawn; these
+are in Raff-Zeilberger 2009 (GR119) \\
 E02 & 0.3.5 & fixed & Atlas owners; Neon & \(I_3\) `extended to 52' lies
 inside OEIS A051013 (to 80) (GR120) \\
 E03 & 0.3.5 & fixed & MCode & cap₃(Z\_n) values are in OEIS A304884
@@ -734,18 +735,18 @@ list \\
 E15 & 0.3.5 & fixed & Atlas owners & Salem-Spencer limit-point set {[}1,
 2\^{}(log\_3 2){]} stated \\
 E16 & 0.3.6 & fixed & Grok & top-coefficient data credited to OEIS
-A334187 (rows n ≤ 70) \\
+A334187 (rows n \(\leq\) 70) \\
 E17 & 0.3.6 & fixed & Grok & seat table changed without regenerating
 FINDINGS.tsv broke the register fixed point; regenerated \\
 E18 & 0.3.6 & fixed & Grok (shared script, minimal edit) &
 scripts/make\_standard\_docs.py reads VERSION \\
 E19 & 0.3.6 & handed off & Codex/OpenCode lane & residual:
-lab/EXPERIMENTS\_2026-11-30.md:9 still states rₖ(N) = N-1 for k ≥
+lab/EXPERIMENTS\_2026-11-30.md:9 still states rₖ(N) = N-1 for k \(\geq\)
 ceil((N+1)/2) (OI05) \\
 E20 & 0.3.6 & not fixable & Grok & E12 erratum text quotes the same
 integer twice; the original wrong value is not recoverable; E12 is fixed
 regardless \\
-E21 & 0.3.6 & handed off & Neon lane & C18 should state s₃(N) ≤ 2
+E21 & 0.3.6 & handed off & Neon lane & C18 should state s₃(N) \(\leq\) 2
 sqrt(N) (OI06) \\
 E22 & 0.3.6 & handed off & MCode lane & MC25 reading control-dependent
 at order 64 (OI07) \\
@@ -884,11 +885,13 @@ decision
 \endlastfoot
 C01 & range/strength & decided & Keep both: the paper headline is
 paper-only; the Lean bound is kernel-checked and weaker than the
-headline but stronger than Green-Tao (k=4) and LSS (k≥5). See CP04. \\
+headline but stronger than Green-Tao (k=4) and LSS (k\(\geq\)5). See
+CP04. \\
 C02 & status & decided & Keep both: the informal problem is open; the
 formal statement exists in Lean with answer := sorry. \\
 C06 & strength & decided & No D-flow exponent is claimed anywhere; the
-D≤13 fit cannot discriminate (AGENTS.md). Extend D before any claim. \\
+D\(\leq\)13 fit cannot discriminate (AGENTS.md). Extend D before any
+claim. \\
 C07 & logic & decided & The Lean answer := sorry is the open problem,
 not a defect; the formula-class and vacuity proofs bound what a
 meaningful answer is. \\
@@ -900,11 +903,11 @@ are both correct and the limit set is the whole interval, so `two
 limits' should read `liminf/limsup'. Residual: C26 wording (atlas
 owners). \\
 CP03 & strength & decided & D1 is a reformulation of O-C1 via the
-sandwich β(D) ≤ δ(\(L_D\)) ≤ (1+D/\(L_D\)) β(D); D-flow numerics are not
-independent evidence for O-C1. \\
+sandwich \(\beta\)(D) \(\leq\) δ(\(L_D\)) \(\leq\) (1+D/\(L_D\))
+\(\beta\)(D); D-flow numerics are not independent evidence for O-C1. \\
 CP04 & strength & decided & State the strength lattice: paper-only
-headline \textgreater{} OpenAI Lean bound \textgreater{} LSS (k≥5) and
-Green-Tao (k=4). \\
+headline \textgreater{} OpenAI Lean bound \textgreater{} LSS
+(k\(\geq\)5) and Green-Tao (k=4). \\
 CP05 & convention & decided & Tier by artifact: kernel-checked Lean
 statements are tier P for what they prove; AI-generated prose is tier S
 or W and labelled AI-generated. \\
@@ -931,9 +934,9 @@ N)\^{}\{-1/6\}); the abstract form is weaker. \\
 CP17 & strength & decided & Cite Cao Theorem 1.4 (exp(O((log k)\^{}6 log
 log k))); the abstract form is weaker. \\
 MCC01 & status/range & decided & Not a mathematical contradiction:
-β₃(D)=8/27 for 19≤D≤26 rests on the Neon solver, an independent Rust
-verifier and a C++ check (computer-assisted); the canonical lab's own
-D=19 run failed. ATLAS 3.3\ldots{} \\
+\(\beta\)₃(D)=8/27 for 19\(\leq\)D\(\leq\)26 rests on the Neon solver,
+an independent Rust verifier and a C++ check (computer-assisted); the
+canonical lab's own D=19 run failed. ATLAS 3.3\ldots{} \\
 MCC03 & convention & decided & Same words, different objects: O'Bryant's
 \(r_{k,D}\) is not the difference-bounded quantity; reserve αₖ,D\} for
 the latter (P3 notation table). \\
@@ -945,9 +948,9 @@ CP20 & convention & fixed & Fixed at v0.3.6: .gitignore un-ignores
 evidence logs. \\
 CP21 & convention & fixed & Fixed at v0.3.6: just clean removes caches
 only. \\
-CP22 & value & decided & Closed by derivation (GR90): cap₃(Z\_p)/p ≤
-8/27 \textless{} 6/19 for p ≥ 20. Residual: the mcode white-paper
-sentence (MCode lane). \\
+CP22 & value & decided & Closed by derivation (GR90): cap₃(Z\_p)/p
+\(\leq\) 8/27 \textless{} 6/19 for p \(\geq\) 20. Residual: the mcode
+white-paper sentence (MCode lane). \\
 CP24 & version & fixed & Tags v0.3.5, v0.3.6, v0.3.7 and v0.4.0 exist
 with GitHub Releases; VERSION is 0.4.0. \\
 CP25 & value & decided & Grok's resolution adopted: A3 is refuted at the
@@ -1138,7 +1141,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}. The source commit
+\texttt{f0d2e0eb68acb27a60d285eac8c04f77c5427284}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1162,7 +1165,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{77a3bb3eb4fb53c6e630397fa16dd6249c211034e5256c8327a3cfa44423d3f8}
+  \texttt{f41aa8e77155bfe2468bd214b7a81de2c48daad18e80c81141527d48998b6b57}
 \end{itemize}
 
 \textbf{Generators.}
@@ -1174,7 +1177,7 @@ identifies the input artifacts for this rendering.
   \texttt{4a35a39031a37e5a4928bcd19561176be1348ba70166ad869cb1f9b12d43cfd0}
 \item
   \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
-  \texttt{459692f91f376bb7d4b9eacb30f69c650456cc23efb5786b4c1e6221b648a43d}
+  \texttt{8d8af7c5e33fdf4b6696015c47c5e25e9f44f33f3ebe634bbc5446ffdbe53a71}
 \end{itemize}
 
 \textbf{Build environment.}

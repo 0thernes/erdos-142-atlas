@@ -1,34 +1,34 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `6058e1283a034f41d53f94a0e2654e6ea55419f6`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `f0d2e0eb68acb27a60d285eac8c04f77c5427284`. The source commit identifies the input artifacts for this rendering.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`  
-  `77a3bb3eb4fb53c6e630397fa16dd6249c211034e5256c8327a3cfa44423d3f8`
+  `f41aa8e77155bfe2468bd214b7a81de2c48daad18e80c81141527d48998b6b57`
 - `BOUND_ZOO.csv`  
-  `82bf203f79f9474afb7e60706ea11884bc37812858efdcb8c858feaa22a82d93`
+  `d6d246e1a105b8e34eef6a6de568995c1dd89c7a101925d2351141528384e8b6`
 - `ZONES.csv`  
   `2541a40ff3364a63a061f47b219dac1e57f64743a46657e88481335a8202a8d1`
 - `PORTALS.csv`  
   `a7f6a59579edf21da172a1d0b453b5187f8ee3f95deb0692565b2e8f8fc35358`
 - `scripts/gen_tables.py`  
-  `2d40320aff86f2f1243d6b3d1c09915313a5bf89a3f58a758a87e5ad73e9bccd`
+  `cb0f2654d34fb2e5a5aa1269ae2d122bae61f8be50eb9a45c3f44e4d3fd3768c`
 - `lab/dedupe.py`  
   `b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8`
 - `lab/out/dedupe.json`  
-  `dffedb635acbccd6c16b75066674f30b73257485f4f7c0299afab63e56561890`
+  `1a62e04e6d429385dd9ae426b4ea52b0adada312d4fdc60f4eac1f7a115cefee`
 
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `a9a9753ed1d45853a794f364ac129be7380f14c2732dc03e8ce210bcf1d37933`
+  `ef9100c4c5658452e364af42a43bbc5861d6a4854bc7a15b9731f7f3642cf022`
 - `RELEASE_MANIFEST.sha256`  
-  `6df96ce3019f833dc1af0403e92022a0f754a91f791355216f1ca8e4b8cbf9bf`
+  `a4596ae67691e78a3e1281eab80ebb872fcf99f610678e171f643a4291e75a0d`
 - `data/MANIFEST.sha256`  
-  `36c8448db90a154f4534829c08efbd18bda23a50acdbd20e68ce8f7a67405348`
+  `fb7f3cf6ae5c8ec377083ef7a98f22889220cd1f908c3704960f018b61ca4fa3`
 - `grok-dossier/MANIFEST.sha256`  
-  `6bf1a9f0c08aa8b85f5f8a111141002f9401e9aadae7d0d96325d3e2705b1d73`
+  `4d0453bb8b2e44ecdb5110921dedb5419490991e49795ec6318ba12e87df172a`
 - `grok-dossier/lab/MANIFEST.sha256`  
   `4be0a840c19c030263142707138d405088ede22db31ac2060589b7bc3fbf09c1`
 
@@ -58,6 +58,6 @@ These SHA-256 values identify Git blob bytes at source commit `6058e1283a034f41d
 - `repo.yaml`  
   `45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844`
 - `.github/workflows/ci.yml`  
-  `4876c0967b2791e95595d51700adc7d7e8ece08c609a9b344c7267d8df5cb366`
+  `3fa1ec65ee1a73773d5d51ffb3bf14c03b017c9fbdb493487b5b8c10febc24b3`
 
 **Build environment.** `pandoc 3.1.11.1`, `XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)`, `BibTeX 0.99d (TeX Live 2025/dev/Debian)`, `Graphviz dot 2.42.4 (0)`, `Python 3.13.5`. Rebuild with `python papers/suite/build.py`.
