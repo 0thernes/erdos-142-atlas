@@ -494,10 +494,10 @@
   ],
   "stratification": {
     "counts": {
-      "object": 252,
+      "object": 253,
       "construction": 60,
       "asymptotic": 120,
-      "meta": 191
+      "meta": 190
     },
     "reflection_edges": []
   },
@@ -9244,14 +9244,15 @@
       "seat": "Grok",
       "zone": "Uncanny Valley",
       "cls": "concern",
-      "statement": "Trust boundary of this seat's own certificates: drat-trim verifies that the CNF (hash recorded) is UNSAT, and witnesses are re-checked in plain Python, but faithfulness of the CNF to 'AP-free subset of [N] of size >= r+1' rests on the 3-clause-per-AP encoding plus pysat CardEnc (sequential counter). That encoder is unverified code. A certificate is only as good as its encoding audit.",
+      "statement": "Typed G2 progression and cardinality clauses now have a general projection theorem. Assigning cell identifiers and encoding and parsing DIMACS are checked on the archived cases and still lack a general semantic proof.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "derived",
       "evidence": [
-        "lab/README.md (overlaps R39)",
-        "lab/g2_sat_cert.py",
-        "seat R70 (seats/grok-report.md)"
+        "lab/astra_audit/check_lean_clauses.py",
+        "lean/ExportG2Counter.lean",
+        "lean/G2SequentialCounter.lean",
+        "seats/grok-report.md (historical R70)"
       ],
       "confidence": 0.5,
       "supports": [],
@@ -9266,11 +9267,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"lab/README.md (overlaps R39)\",\"lab/g2_sat_cert.py\",\"seat R70 (seats/grok-report.md)\"]",
+      "witness_dep": "sources:[\"lab/astra_audit/check_lean_clauses.py\",\"lean/ExportG2Counter.lean\",\"lean/G2SequentialCounter.lean\",\"seats/grok-report.md (historical R70)\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
-      "stratum": "meta",
-      "fingerprint_hash": "23673d82c1aea36b84beae18400f556638244a919446a3eb4396996d09b357ec",
+      "stratum": "object",
+      "fingerprint_hash": "6db0398800a566c0164b5ead15fc32e37c23992f260cced4a44b9d791404a64e",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -11480,13 +11481,14 @@
       "seat": "Astra",
       "zone": "Uncanny Valley",
       "cls": "concern",
-      "statement": "The Lean progression clauses characterize every bounded AP-free subset for k>=2. All 312 archived CNF hashes match those clauses plus a separately reconstructed sequential counter.",
+      "statement": "The combined Lean theorem characterizes AP-free subsets meeting a threshold for every finite interval, every progression length of at least two, and every threshold from one through the interval length. The exported progression and counter rows match all 312 archived CNF hashes.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "computer-assisted",
       "evidence": [
         "lab/astra_audit/check_lean_clauses.py",
         "lab/astra_audit/encoding-proof.md",
+        "lean/G2SequentialCounter.lean",
         "lean/ProgressionClauses.lean"
       ],
       "confidence": 0.5,
@@ -11502,11 +11504,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"lab/astra_audit/check_lean_clauses.py\",\"lab/astra_audit/encoding-proof.md\",\"lean/ProgressionClauses.lean\"]",
+      "witness_dep": "sources:[\"lab/astra_audit/check_lean_clauses.py\",\"lab/astra_audit/encoding-proof.md\",\"lean/G2SequentialCounter.lean\",\"lean/ProgressionClauses.lean\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "c0592524ac9c074c93deba631edc54ffd9cda86185768d61ad679d36d95084e5",
+      "fingerprint_hash": "ccbc1e045e013a869f6af3aac7e457c9ac9f3323ff2a0d505fcaa781e82a5d40",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

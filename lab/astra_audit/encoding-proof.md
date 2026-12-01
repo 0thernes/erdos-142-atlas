@@ -4,6 +4,12 @@
 
 **GCE2 · gap · computer-assisted · fixed.** The standard-library reconstruction matched the SHA-256 of all 312 historical DIMACS inputs. Fourteen additional thresholds exceed the number of available positions. The reconstruction did not import PySAT, call its sequential-counter code or use a SAT solver. The four actual ranges are 1–77, 1–67, 1–102 and 1–80 for k=3,4,5,6. These calculations establish coverage of exactly those sizes.
 
+## Lean theorem and archive correspondence
+
+For $k\ge 2$ and $1\le t\le n$, the combined projection theorem says that the ordered symbolic clauses admit auxiliary values exactly when the selected sites form an AP-free subset of size at least $t$. Its cardinality proof constructs auxiliary values from prefix zero counts. In the reverse direction, it proves the necessary cells are forced until the final column forbids an excess zero. The file also proves that deleting the overflow clauses admits the all-zero input at $n=4$, $t=2$. [Lean proof](../../lean/G2SequentialCounter.lean)
+
+The executable export assigns auxiliary variables their historical first-use numbers. The replay compares each signed counter row and the variable count to the independent Python construction, joins the progression and counter rows, and recomputes each archived CNF digest. The general theorem covers the typed clauses. The numbering and serialized bytes have a finite check on the 312 archived instances. [Exporter](../../lean/ExportG2Counter.lean) · [Replay](check_lean_clauses.py)
+
 ## A satisfying extension for every allowed set
 
 Let x_i mark membership at position i. For each positive d and starting point a with a+(k−1)d≤n, a clause forbids selecting all k sites in that progression. Every nonconstant interval progression occurs, since we use its positive common difference.

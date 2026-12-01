@@ -3,6 +3,7 @@ import Cutoff27Period54
 import FiniteFrontier
 import IntervalLaws
 import SatPrefixCounter
+import G2SequentialCounter
 import ProgressionClauses
 import SaturationCensusCriterion
 import SaturationIncidence
@@ -13,6 +14,9 @@ import SaturationIncidence
 #print axioms Erdos142Patched.interval_r_mono
 #print axioms Erdos142Patched.interval_r_mono_terms
 #print axioms Erdos142Patched.interval_r_short
+#print axioms G2SequentialCounter.exists_extension_iff
+#print axioms G2SequentialCounter.g2_model_iff
+#print axioms G2SequentialCounter.missing_overflow_counterexample
 #print axioms Erdos142Sat.satisfies_rows_iff_apFree
 #print axioms Erdos142Sat.outside_interval_counterexample
 #print axioms SaturationCensus.maximal_iff_free_and_blocked

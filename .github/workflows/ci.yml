@@ -244,6 +244,7 @@ jobs:
           lake env leanchecker SatPrefixCounter
           lake env leanchecker SaturationCensusCriterion
           lake env leanchecker ProgressionClauses
+          lake env leanchecker G2SequentialCounter
           python -B ../lab/astra_audit/check_lean_clauses.py
           lake env leanchecker CutoffWindow
           lake env leanchecker SaturationEndpoints

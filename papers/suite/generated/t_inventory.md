@@ -6,16 +6,16 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 | `erdos142-opus-computation` | 278 |
 | `grok-dossier` | 253 |
 | `"research_notes` | 186 |
-| `papers` | 160 |
+| `papers` | 161 |
 | `neon4-dossier` | 109 |
 | `(root files)` | 75 |
 | `scripts` | 52 |
 | `mcode-lab` | 47 |
 | `seats` | 46 |
-| `docs` | 39 |
+| `docs` | 41 |
 | `opus-dossier` | 35 |
 | `tsotchke` | 32 |
-| `lean` | 24 |
+| `lean` | 25 |
 | `white-paper` | 19 |
 | `site` | 16 |
 | `.github` | 12 |
