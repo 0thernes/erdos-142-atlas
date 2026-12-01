@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `19b251ba955560c2474137db12ee5db503b33e38`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `ea455658506864c20b6a42c383c1130590ae2d8b`. The source commit identifies the input artifacts for this rendering.
 
 **Registers and generators.**
 
@@ -22,9 +22,9 @@ These SHA-256 values identify Git blob bytes at source commit `19b251ba955560c24
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `f66e79e2d9b2955172b8f373c7928159655cc9efcc4d1a5928b2688ce9203125`
+  `081d175f0289579f4bae48d17e2e770e74e8f32986d0fbe68930507db6b93db3`
 - `RELEASE_MANIFEST.sha256`  
-  `738c06f9be3b83cd8a61ca8095c18064648300e9a2c6f8807dc4b6b93218162b`
+  `8c8fe9f5ead8088a71381583a45690a3a17eb29640e7b73c90b45bfa681e453a`
 - `data/MANIFEST.sha256`  
   `5d81f7952bbd25b94be052d758bb5ec13e3ac160261a6b89ccfd671ca7158a8f`
 - `grok-dossier/MANIFEST.sha256`  
@@ -41,7 +41,7 @@ These SHA-256 values identify Git blob bytes at source commit `19b251ba955560c24
 - `grok-dossier/beta_ladder/verify_k.py`  
   `1b53e1427adad96a05bfa172b7028172bc4ba93ec8c3e7ca2c21cf61f0aa9397`
 - `scripts/lean_sorry_fence_audit.py`  
-  `ce99271ee2707920e91cd502bda99eabd77f1857d9fc4403feb2433ec5b41b56`
+  `b4b8153a41acff39ed4de22c3bf59c24b574d8c163beb8f58c4510f4caf9f87b`
 - `scripts/novelty_gate.py`  
   `573830d928c69fa8114aed1c08ca5e48c2acd805ae1dd023904a7b2cd316e21c`
 - `evals/citation_integrity.py`  
@@ -58,6 +58,6 @@ These SHA-256 values identify Git blob bytes at source commit `19b251ba955560c24
 - `repo.yaml`  
   `45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844`
 - `.github/workflows/ci.yml`  
-  `3a5e4ca82e99caffb46c532f080dd962aab062d234f6398e88526fbf805e277c`
+  `4665f9b448ec6e6076f17ed2cd882285d5026f37fbe23532d08c39ecfdcb7e2e`
 
 **Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.

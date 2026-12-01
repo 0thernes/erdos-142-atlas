@@ -638,9 +638,11 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="c-sat">SAT receipts</h3>
 <p>Each finite upper bound <span class="cd-math">r<sub>k</sub>(N) \u2264 m</span> is an UNSAT proof for the formula \u201cthere is a k-progression-free set of size m + 1\u201d. A receipt counts only if its formula and proof hashes match the archived inputs and both drat-trim and cake_lpr (a checker proved correct in HOL4) accept it. The trusted base still includes the CNF encoding, which a separate audit checks.</p>
 %s
+<p>On December 1, 2026, fresh executions verified all 312 nontrivial interval upper bounds with drat-trim and the CakeML LRAT checker. All 326 lower-bound witnesses passed direct progression checks. The %s records each instance and proof. The 44-site decision at length 212 remains open.</p>
 <p>Certificates inventory: %d rows (%s). See the %s and the %s.</p>
 """ % (table(["Value", "Source", "Label", "Register"], ex_rows, "Exact values of r_k(N)"), model_txt, sat_max,
        table(["Family", "Cases", "Verified", "Range", "Status"], sat_rows, "SAT and CNF receipts, counted at build time", (1, 2)),
+       src("grok-dossier/lab/verified_sat/replay-2026-12-01/README.md", "December replay record"),
        c["inventory"]["rows"], esc(", ".join("%s %d" % kv for kv in sorted(c["inventory"]["label"].items()))),
        src("grok-dossier/certs/inventory.tsv", "certificates inventory"),
        src("grok-dossier/lab/verified_sat/README.md", "SAT receipt record"))))
