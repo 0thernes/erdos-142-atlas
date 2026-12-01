@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import json
+import argparse
+import os
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -32,7 +35,15 @@ ASCII_NAME = re.compile(r"\bErdos\b")
 CURRENCY = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?(?=$|[\s.,;:!?)\]])")
 
 
-def files():
+def files(all_tracked=False):
+    if all_tracked:
+        names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).split(b"\0")
+        for name in names:
+            if name:
+                path = ROOT / os.fsdecode(name)
+                if path.suffix.lower() in (".md", ".tex") and path.is_file():
+                    yield path
+        return
     for target in TARGETS:
         path = ROOT / target
         if path.is_file():
@@ -103,6 +114,10 @@ def lint(text, tex=False):
     prose = mask_blocks(text, tex)
     prose = mask(COMMENT, prose)
     prose = mask(MATHML, prose)
+    if tex:
+        # Preserve typography in identifiers, paths and URLs, including discretionary
+        # break macros inside a printed filename. Only the first argument of href is a URL.
+        prose = mask_tex_literals(prose)
     if not tex:
         prose = mask(GITHUB_MATH, prose)
         # Markdown code spans can cross a line break within the same paragraph.
@@ -128,10 +143,38 @@ def lint(text, tex=False):
                 yield number, kind, original[number - 1].strip()[:120]
 
 
+def mask_tex_literals(prose):
+    chunks = []
+    start = 0
+    for opener in re.finditer(r"\\(?:texttt|url|path|href)\s*\{", prose):
+        if opener.start() < start:
+            continue
+        end, depth = opener.end(), 1
+        while end < len(prose) and depth:
+            char = prose[end]
+            if char == "\\":
+                end += 2
+                continue
+            if char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+            end += 1
+        if depth == 0:
+            chunks.extend((prose[start:opener.start()], blank(prose[opener.start():end])))
+            start = end
+    chunks.append(prose[start:])
+    return "".join(chunks)
+
+
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--all-tracked", action="store_true", help="inspect every tracked Markdown and TeX source, including historical material")
+    cli.add_argument("--summary", action="store_true", help="print counts without per-line suggestions")
+    options = cli.parse_args()
     findings = []
     scanned = 0
-    for path in files():
+    for path in files(options.all_tracked):
         scanned += 1
         try:
             source = path.read_text(encoding="utf-8")
@@ -141,6 +184,8 @@ def main():
         findings.extend((path, *item) for item in lint(source, tex=path.suffix == ".tex"))
     counts = Counter(kind for _, _, kind, _ in findings)
     print(json.dumps({"files": scanned, "total": len(findings), "by_kind": counts}, indent=2))
+    if options.summary:
+        return
     for path, n, kind, snippet in findings:
         print(f"{path.relative_to(ROOT)}:{n}\t{kind}\t{snippet}")
 

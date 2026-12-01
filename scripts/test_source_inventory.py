@@ -24,8 +24,9 @@ class SourceInventoryTests(unittest.TestCase):
                 name = "Erdős √.cpp"
                 (root / name).write_bytes(b"int x;\n")
                 (root / ".gitignore").write_bytes(b"ignored/\n")
+                (root / "same.cpp").write_bytes(b"int x;\n")
                 (root / "removed.rs").write_bytes(b"fn main() {}\n")
-                git("add", "--", name, ".gitignore", "removed.rs")
+                git("add", "--", name, ".gitignore", "removed.rs", "same.cpp")
                 git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
                     "-c", "commit.gpgsign=false", "commit", "-qm", "source snapshot")
                 (root / name).write_bytes(b"int y;\n")
@@ -36,6 +37,7 @@ class SourceInventoryTests(unittest.TestCase):
                 original = {n: data for n, data, _, _ in committed_files(root, "HEAD")}
                 working = {n: (data, tracked, flags) for n, data, tracked, flags in working_files(root)}
                 self.assertEqual(original[name], b"int x;\n")
+                self.assertEqual(original["same.cpp"], original[name])
                 self.assertEqual(working[name], (b"int y;\n", True, ["modified"]))
                 self.assertIn("missing", working["removed.rs"][2])
                 self.assertIsNone(working["removed.rs"][0])

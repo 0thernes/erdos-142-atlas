@@ -113,6 +113,11 @@ sub, sup { font-size: .72em; line-height: 0; }
 .prose code { padding: .08em .3em; border-radius: 3px; background: var(--surface-2); font: 400 .84em var(--font-mono); overflow-wrap: anywhere; }
 .prose ul, .prose ol { margin: 0 0 1.05em; padding-left: 1.35em; }
 .prose li { margin: .3em 0; }
+.period-example { margin: 1rem 0 1.4rem; }
+.prose .period-example ol { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); padding: 0; gap: .22rem; list-style: none; }
+.prose .period-example li { margin: 0; text-align: center; border: 1px solid var(--line); font: .8rem/1.9 var(--font-mono); }
+.period-example .occupied { background: var(--fg); color: var(--bg); font-weight: bold; }
+.period-example figcaption { color: var(--fg-muted); font: .86rem/1.55 var(--font-ui); }
 .prose blockquote { margin: 0 0 1.05em; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--fg-muted); }
 .prose hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--line); }
 
@@ -175,8 +180,7 @@ table code { font-size: .92em; }
 <header class="masthead">
   <p class="notice">AI-assisted working document, not peer-reviewed.</p>
   <h1>Certificates</h1>
-  <p class="meta">Directed by Alexander S. Donahue (0thernes). A multi-AI collaboration, not the work of any single model. The 30 November 2026 narrative was drafted in a Claude Opus 5.5 workflow; later results, and the generated status preamble, come from every evidenced lane.</p>
-  <p class="meta">Contributing AI lanes, with evidence in this repository: Grok / Grok Bot; Astra (GPT); Neon 4 (Gemini); Opus (Claude), with Antigravity as the platform for the Opus seat; Fable; OpenCode Go / GLM 5.3 Abliterated Max; MiniMax (MCode); and Codex. DeepSeek is listed per the project director; this repository has no separate DeepSeek research artefacts.</p>
+  <p class="meta">A multi-AI research collaboration directed by Alexander S. Donahue (0thernes). <a href="index.html#research-contributors">Contributors and evidence</a>.</p>
 </header>
 <main class="doc">
 <article class="prose companion">
