@@ -773,7 +773,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | Prop5_8 | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove the analytic claim that r_3(N)/r_m(N) tends to zero for every m at least 65 under the stated Raghavan hypothesis, or restate the row as a conditional statement |
 | Thm5_13 | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove U(N) below N/2 for N at least 17 from the dual certificates, and the limit bound from subadditivity |
 | Thm5_4 | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | state the finite certificate inequality as a decidable proposition and add a kernel checker for the ten-million-state certificates |
-| beta4_27_eq | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | decide whether the four-term cutoff 27 density is exactly 11/27 by searching for a period-27 equality witness, or record the strict inequality |
+| beta4_27_eq | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | test equality at cutoff 27 by seeking an admissible word of density 11/27 with period a multiple of 27 greater than 27; a strict drop requires a certified upper bound below 11/27 |
 | r3_212_in_window | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | produce a checkable proof for r_3(212) in 43 or 44; both solvers returned UNKNOWN after four hours, so a proof-producing rerun needs a longer budget |
 | Lemma5_12 | lean-proof | Formalisation | fixed | proof-checked | grok-dossier/lean-ci/proofs/GrokChallenges.lean | Replay GrokU.lemma5_12 against this proposition. |
 | U_subadditive | lean-proof | Formalisation | fixed | proof-checked | grok-dossier/lean-ci/proofs/GrokChallenges.lean | Replay GrokU.U_subadditive against this proposition. |
@@ -1339,7 +1339,6 @@ Colliding identifiers: **18**.
 | verify | 30 |
 | write | 30 |
 | apply | 30 |
-| decide | 30 |
 | document | 30 |
 | re-read | 30 |
 | repeat | 30 |
