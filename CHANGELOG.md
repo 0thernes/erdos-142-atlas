@@ -4,6 +4,10 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Fixed a false acceptance in the positive-prefix certificate reader and replayed the cutoff-22 upper bound on the archived dump. Lean now checks the four-term extension rule and proves the sharp contiguous suffix length for every positive cutoff. [Proof, counterexample and evidence](papers/suite/FRONTIER-ADDENDUM.md#what-the-cutoff-verifier-checks)
+- Corrected the research program's implication from slow variation, the Neon paper's semidefinite-lift and integer-logarithm claims, and its finite game table. [Programs](PROGRAMS.md) · [Publication errata](docs/research/LANGUAGE_CHECKS.md)
+- Split unknown and open findings in the generated summary, recorded the literature comparison for AS15, and repaired the original SSD runner rule. [Findings](grok-dossier/OPEN_ISSUES_REGISTER.md) · [Priority search](docs/NOVELTY_GATE.md#as15-and-the-two-meanings-of-a-prescribed-pair) · [Checklist comparison](repo-checklist/A25_REPLAY.json)
+
 - Checked the pointwise part of P1 Corollary 5.9 in Lean for every $N\ge1$. The minimizing adjacent ratio is at most the 62nd root of $r_3(N)/r_{65}(N)$. The separate fixed-index liminf conclusion assumes Proposition 5.8. [Proof](grok-dossier/lean-ci/proofs/GrokCor59.lean)
 - Repaired two clipped theorem passages in the four-page Neon TeX paper and checked the resulting page geometry. [Typesetting erratum](docs/research/LANGUAGE_CHECKS.md)
 - Confirmed the four-term cutoff-22 bound $\beta_4(22)\le23/55$ with a second, Linux replay of Neon's unchanged checker (2^28-slot table). Lean checks the endpoint ordering $11/27<23/55<18/43<13/31$ and the density bracket under the all-word upper certificate. [Runs](grok-dossier/lab/prefix_cert/RESULTS.md) · [Lean proof](lean/CertificateGap.lean)

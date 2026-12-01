@@ -14,6 +14,8 @@ The five-paper series has a separate **43-item publication checklist**. At the v
 
 ## Reproduction
 
+**Pinned-runner correction (1 December 2026).** On clean revision `423c16e78711`, the original SSD rule missed both `windows-2025` and `macos-15`. After the canonical rule and both generated copies were updated, the original checker passed 69 of 69 applicable items, including all 30 applicable core items. The vendored checker passed 70 of 70, including all 31 applicable core items. B02 accounts for the difference in denominators. The original scanner classifies this Python requirements layout as inapplicable. The vendored scanner detects the dependency lock and Python version pin. The two scanners now agree on A25 on the same commit, with the same workflows. Its pattern detects runner names in workflow text. Actual runner execution is evidenced by the Actions jobs. [Before-and-after receipt](A25_REPLAY.json) · [Audited workflows](https://github.com/0thernes/erdos-142-atlas/tree/423c16e787110d98cee650a17563e1382c63df0e/.github/workflows)
+
 Run these commands from the root of a full-history clone on `main`. The identity check uses the branch name and commit history. The scanner includes untracked files visible to Git.
 
 ```powershell

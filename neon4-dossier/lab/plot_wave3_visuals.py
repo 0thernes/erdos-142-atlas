@@ -9,7 +9,6 @@ Generate 4-panel Wave 3 Frontier Figure for Neon 4 (Erdős Problem #142):
 from __future__ import annotations
 
 import json
-import math
 import pathlib
 
 import matplotlib
@@ -47,7 +46,7 @@ def main() -> None:
     fig, axes = plt.subplots(2, 2, figsize=(14.0, 9.8), dpi=180)
     fig.subplots_adjust(hspace=0.35, wspace=0.40, top=0.91, bottom=0.07, left=0.10, right=0.97)
     fig.suptitle(
-        r"Erdős #142 — Neon 4 Wave 3: Exact $s_4(1..44)$, Three-Tier $\mathrm{SA}_2^{\mathrm{full}}/\mathrm{SoS}_2$ Blindness, Positional Games, & 848-File Audit",
+        r"Erdős #142 — Neon 4 Wave 3: Exact $s_4(1..44)$, Feasible Moments and Linear Optima, Positional Games, & 848-File Audit",
         fontsize=11.6,
         fontweight="bold",
         y=0.965,
@@ -58,13 +57,11 @@ def main() -> None:
     ns4 = np.array([r["n"] for r in s4], dtype=float)
     ys4 = np.array([r["s4"] for r in s4], dtype=float)
     lb4 = np.ceil(np.sqrt(ns4))
-    ub4 = ns4 ** (math.log(3) / math.log(5))
 
     ax.step(ns4[:20], ys4[:20], where="post", color="#4a6fa5", lw=2.0, label=r"Exact $s_4(1..20)$ (20/20 match vs Astra AS20)")
-    ax.step(ns4[19:], ys4[19:], where="post", color="#c92a2a", lw=2.4, label=r"Exact $s_4(21..44)$ (NEW; 100% monotone)")
+    ax.step(ns4[19:], ys4[19:], where="post", color="#c92a2a", lw=2.4, label=r"Exact $s_4(21..44)$")
     ax.step(ns4, lb4, where="post", color="#2a9d5c", lw=1.6, ls="--", label=r"Lean LB: $\lceil\sqrt{N}\rceil$ ($N \leq |A|^2$)")
-    ax.plot(ns4, ub4, color="#d95f02", lw=1.7, ls="-.", label=r"Lean UB at $5^t$: $N^{\log_5 3} \approx N^{0.6826}$")
-    ax.scatter([1, 5, 25], [1, 3, 9], color="#d92b2b", s=55, zorder=6, label=r"Exact hits $s_4(5^t)=3^t$ ($t=0,1,2$)")
+    ax.scatter([1, 5, 25], [1, 3, 9], color="#d92b2b", s=55, zorder=6, label=r"Construction attained: $s_4(5^t)=3^t$, $t=0,1,2$")
     ax.annotate(
         "Exact jump at 5²:\ns₄(25)=9 → s₄(26)=10\n(Base-5 {0,1,2} Cantor)",
         xy=(25, 9),
@@ -73,7 +70,7 @@ def main() -> None:
         bbox=dict(boxstyle="round,pad=0.25", fc="#fff5eb", ec="#d95f02", alpha=0.95),
         arrowprops=dict(arrowstyle="->", color="#d92b2b", lw=1.1),
     )
-    ax.set_title(r"A. Opposite Erdős #142 ($k=4$): Exact $s_4(1..44)$ & Lean Sandwich")
+    ax.set_title(r"A. Opposite Erdős #142 ($k=4$): Exact $s_4(1..44)$ and saturation bounds")
     ax.set_xlabel("Interval size N")
     ax.set_ylabel(r"Minimum maximal 4-AP-free size $s_4(N)$")
     ax.set_xlim(0, 46)
@@ -89,8 +86,8 @@ def main() -> None:
     y_half = 0.5 * ns_b
     y_r3 = np.array([r["r3_exact"] for r in sa2_full], dtype=float)
 
-    ax.plot(ns_b, y_lp1, color="#7f8c8d", lw=1.8, ls=":", label=r"$\mathrm{LP}_1$ / Local $\mathrm{SA}_2$ plateau $= 2N/3$")
-    ax.plot(ns_b, y_sa2f, color="#c0392b", lw=2.2, marker="s", ms=3.8, label=r"Exact Full $\mathrm{SA}_2^{\mathrm{full}}$ (all outside mults.)")
+    ax.plot(ns_b, y_lp1, color="#7f8c8d", lw=1.8, ls=":", label=r"Feasible LP objective $2N/3$")
+    ax.plot(ns_b, y_sa2f, color="#c0392b", lw=2.2, marker="s", ms=3.8, label=r"Full first linear lift (HiGHS objective)")
     ax.plot(ns_b, y_47, color="#e67e22", lw=1.5, ls="--", label=r"Lean-proved $\mathrm{SA}_2^{\mathrm{full}}$ floor $= 4N/7$")
     ax.plot(ns_b, y_half, color="#8e44ad", lw=2.0, ls="-.", label=r"Lean-proved $\mathrm{SoS}_2 + \mathrm{SA}_2^{\mathrm{full}}$ floor $= N/2$")
     ax.plot(ns_b, y_r3, color="#1f5aa6", lw=2.2, marker="o", ms=3.8, label=r"Exact $r_3(N)$ (OEIS A003002)")
@@ -103,7 +100,7 @@ def main() -> None:
         bbox=dict(boxstyle="round,pad=0.25", fc="#fff4ee", ec="#c0392b", alpha=0.95),
         arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.1),
     )
-    ax.set_title(r"B. Three-Tier Blindness on $H_3(N)$: $2/3 > 4/7 > 1/2 \gg o(N)$")
+    ax.set_title(r"B. Feasible moments and linear optima on $H_3(N)$")
     ax.set_xlabel("Interval size N")
     ax.set_ylabel(r"Relaxation value / exact $r_3(N)$")
     ax.set_xlim(2.5, 20.6)

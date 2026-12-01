@@ -1,58 +1,195 @@
 // SPDX-License-Identifier: Apache-2.0
-// Independent re-check of a grok_prefix dump (separate code path: sorted array + binary search,
-// legality tested on explicit integer positions, successor history rebuilt from positions).
-// Checks: (1) the initial history {latest one only} has label >= q-p; (2) for every stored history h
-// with label s and every gap g with 1 <= g <= 1 + floor((s-1)/p) such that placing a one g sites
-// after the latest one creates no k-term progression of difference <= D, the successor history is
-// stored with label >= s + q - p*g. Then q*f_{k,D}(n) <= p*n + max label for all n.
-// Build: g++ -O3 -std=c++17 verify_dump.cpp -o verify_dump ; Usage: verify_dump dumpfile
+// Independent verifier for a closed positive-prefix labelling. The producer uses
+// shifts and a hash table. Here successors are rebuilt from occupied positions
+// and located in a sorted array. See README.md for the induction and file format.
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdio>
+#include <filesystem>
+#include <fstream>
+#include <new>
 #include <vector>
-struct E { uint64_t hi, lo; int32_t s; };
-int main(int argc, char **argv) {
-  FILE *f = fopen(argv[1], "rb"); if (!f) return 2;
-  int hdr[4]; uint64_t n; if (fread(hdr, sizeof hdr, 1, f) != 1 || fread(&n, 8, 1, f) != 1) return 2;
-  int K = hdr[0], D = hdr[1], P = hdr[2], Q = hdr[3], HB = (K - 1) * D;
-  std::vector<E> v(n);
-  for (uint64_t i = 0; i < n; i++) { uint64_t lo, hi; int32_t s; if (fread(&lo, 8, 1, f) != 1 || fread(&hi, 8, 1, f) != 1 || fread(&s, 4, 1, f) != 1) return 3; v[i] = {hi, lo, s}; }
-  fclose(f);
-  std::sort(v.begin(), v.end(), [](const E &a, const E &b) { return a.hi != b.hi ? a.hi < b.hi : a.lo < b.lo; });
-  for (uint64_t i = 1; i < n; i++) if (v[i].hi == v[i - 1].hi && v[i].lo == v[i - 1].lo) { puts("DUPLICATE"); return 1; }
-  auto get = [&](uint64_t hi, uint64_t lo) -> const E * {
-    E key{hi, lo, 0};
-    auto it = std::lower_bound(v.begin(), v.end(), key, [](const E &a, const E &b) { return a.hi != b.hi ? a.hi < b.hi : a.lo < b.lo; });
-    if (it == v.end() || it->hi != hi || it->lo != lo) return nullptr; return &*it; };
-  const E *init = get(0, 1);
-  if (!init || init->s < Q - P) { puts("INITIAL FAILS"); return 1; }
-  int mx = 0; uint64_t edges = 0;
-  std::vector<int> pos; std::vector<char> occ;
-  for (const E &e : v) {
-    mx = std::max(mx, (int)e.s);
-    // positions of ones, latest one at coordinate 0, earlier ones at negative coordinates
-    pos.clear();
-    for (int a = 0; a < HB; a++) { bool b = a < 64 ? (e.lo >> a) & 1 : (e.hi >> (a - 64)) & 1; if (b) pos.push_back(-a); }
-    if (pos.empty() || pos[0] != 0) { puts("STATE WITHOUT LATEST ONE"); return 1; }
-    occ.assign(HB + 1, 0); for (int x : pos) occ[-x] = 1;
-    int gmax = 1 + (e.s - 1) / P;
-    for (int g = 1; g <= gmax; g++) {
-      // new one at coordinate g; forbidden iff g - j*d occupied for j = 1..K-1 for some 1 <= d <= D
-      bool bad = false;
-      for (int d = 1; d <= D && !bad; d++) {
-        bool all = true;
-        for (int j = 1; j < K; j++) { int c = g - j * d; if (c > 0 || -c > HB || !occ[-c]) { all = false; break; } }
-        bad = all;
-      }
-      if (bad) continue;
-      uint64_t nlo = 1, nhi = 0;  // successor: new one at age 0, old position x at age g - x
-      for (int x : pos) { int age = g - x; if (age < HB) { if (age < 64) nlo |= 1ULL << age; else nhi |= 1ULL << (age - 64); } }
-      const E *t = get(nhi, nlo);
-      if (!t || t->s < e.s + Q - P * g) { printf("INEQUALITY FAILS\n"); return 1; }
-      edges++;
+
+struct History {
+  uint64_t hi, lo;
+  int32_t score;
+};
+
+static bool precedes(const History &a, const History &b) {
+  return a.hi != b.hi ? a.hi < b.hi : a.lo < b.lo;
+}
+
+static uint32_t read32(const unsigned char *p) {
+  return uint32_t(p[0]) | (uint32_t(p[1]) << 8) |
+         (uint32_t(p[2]) << 16) | (uint32_t(p[3]) << 24);
+}
+
+static uint64_t read64(const unsigned char *p) {
+  return read32(p) | (uint64_t(read32(p + 4)) << 32);
+}
+
+static bool fits(uint64_t word, int bits) {
+  return bits >= 64 || (word >> bits) == 0;
+}
+
+static bool occupied(const History &h, int age) {
+  return age < 64 ? ((h.lo >> age) & 1) : ((h.hi >> (age - 64)) & 1);
+}
+
+// Extract ages in increasing order. The lookup table is portable C++17.
+static constexpr auto make_offsets() {
+  std::array<unsigned char, 256> offsets{};
+  for (int i = 2; i < 256; i += 2) offsets[i] = 1 + offsets[i / 2];
+  return offsets;
+}
+static constexpr auto offsets = make_offsets();
+
+static void append_ages(uint64_t word, int base, int *ages, int &count) {
+  while (word) {
+    unsigned byte = word & 255;
+    if (!byte) {
+      word >>= 8;
+      base += 8;
+    } else {
+      ages[count++] = base + offsets[byte];
+      word &= word - 1;
     }
   }
-  printf("VERIFIED k=%d D=%d %d/%d histories=%llu edges=%llu max_label=%d  =>  %d*f(n) <= %d*n + %d\n", K, D, P, Q,
-         (unsigned long long)n, (unsigned long long)edges, mx, Q, P, mx);
+}
+
+// For a fixed gap, successor keys increase until the high bits roll out
+// of the history window. Bound the binary search near its preceding result.
+static const History *lookup(const std::vector<History> &v, const History &key,
+                             size_t &cursor) {
+  size_t begin = 0, end = v.size();
+  if (cursor < end && !precedes(key, v[cursor])) {
+    begin = cursor;
+    size_t span = 1;
+    while (span < end - begin && precedes(v[begin + span], key))
+      span *= 2;
+    end = begin + std::min(end - begin, span + 1);
+  }
+  auto it = std::lower_bound(v.begin() + begin, v.begin() + end, key, precedes);
+  cursor = size_t(it - v.begin());
+  return it != v.end() && it->hi == key.hi && it->lo == key.lo ? &*it : nullptr;
+}
+
+static int check(const char *path) {
+  std::ifstream input(path, std::ios::binary);
+  std::array<unsigned char, 24> header;
+  if (!input.read(reinterpret_cast<char *>(header.data()), header.size())) {
+    std::puts("MISSING OR INCOMPLETE HEADER"); return 2;
+  }
+  const uint32_t k = read32(header.data()), dmax = read32(header.data() + 4);
+  const uint32_t p = read32(header.data() + 8), q = read32(header.data() + 12);
+  const uint64_t count = read64(header.data() + 16);
+  if (k < 2 || dmax == 0 || uint64_t(k - 1) * dmax > 128 ||
+      p == 0 || p >= q || q > INT32_MAX) {
+    std::puts("INVALID PARAMETERS"); return 2;
+  }
+  const int width = int((k - 1) * dmax);
+  constexpr size_t record_size = 20;
+  std::error_code error;
+  const auto bytes = std::filesystem::file_size(path, error);
+  std::vector<History> histories;
+  if (error || bytes < header.size() || count == 0 || count > histories.max_size() ||
+      (bytes - header.size()) % record_size || (bytes - header.size()) / record_size != count) {
+    std::puts("INVALID DUMP LENGTH"); return 2;
+  }
+  histories.reserve(size_t(count));
+  std::array<unsigned char, 4096 * record_size> buffer;
+  while (histories.size() < count) {
+    const auto rows = std::min<size_t>(count - histories.size(), buffer.size() / record_size);
+    if (!input.read(reinterpret_cast<char *>(buffer.data()), rows * record_size)) {
+      std::puts("INCOMPLETE DUMP"); return 2;
+    }
+    for (size_t i = 0; i < rows; ++i) {
+      const auto *row = buffer.data() + i * record_size;
+      uint64_t lo = read64(row), hi = read64(row + 8);
+      uint32_t score = read32(row + 16);
+      if (!(lo & 1) || !fits(lo, width) || !fits(hi, std::max(width - 64, 0)) ||
+          !score || score > INT32_MAX) {
+        std::puts("INVALID HISTORY OR LABEL"); return 1;
+      }
+      histories.push_back({hi, lo, int32_t(score)});
+    }
+  }
+  if (input.peek() != std::ifstream::traits_type::eof() || input.bad()) {
+    std::puts("INVALID DUMP END"); return 2;
+  }
+  std::sort(histories.begin(), histories.end(), precedes);
+  for (size_t i = 1; i < histories.size(); ++i) {
+    if (!precedes(histories[i - 1], histories[i])) { std::puts("DUPLICATE"); return 1; }
+  }
+  const History &initial = histories.front();
+  if (initial.hi != 0 || initial.lo != 1 || initial.score < int32_t(q - p)) {
+    std::puts("INITIAL FAILS"); return 1;
+  }
+  int32_t maximum = 0;
+  // At most INT32_MAX gaps per row. Large dumps can exceed a 64-bit edge total.
+  constexpr uint64_t radix = 1000000000000000000ULL;
+  uint64_t edge_blocks = 0, edge_units = 0;
+  std::array<size_t, 129> cursors{};
+  for (const History &h : histories) {
+    maximum = std::max(maximum, h.score);
+    uint32_t accepted_gaps = 0;
+    const int64_t last_gap = 1 + (int64_t(h.score) - 1) / p;
+    // When g >= width all old positions drop out. When g > D no progression
+    // can end at g. All such gaps have successor {0} and decreasing scores.
+    const int reset_gap = std::max(width, int(dmax) + 1);
+    if (last_gap >= reset_gap) {
+      if (initial.score < int64_t(h.score) + q - int64_t(p) * reset_gap) {
+        std::puts("RESET INEQUALITY FAILS"); return 1;
+      }
+      accepted_gaps = uint32_t(last_gap - reset_gap + 1);
+    }
+    const int limit = int(std::min<int64_t>(last_gap, reset_gap - 1));
+    int ages[128], nages = 0;
+    append_ages(h.lo, 0, ages, nages);
+    append_ages(h.hi, 64, ages, nages);
+    for (int gap = 1; gap <= limit; ++gap) {
+      // If an AP ends at gap, its penultimate one is at some -ages[i].
+      // This determines its positive difference and the remaining k-2 ages.
+      bool forbidden = false;
+      for (int i = 0; i < nages && ages[i] + gap <= int(dmax); ++i) {
+        const int diff = ages[i] + gap;
+        bool all = true;
+        for (int j = 2; j < int(k); ++j) {
+          if (!occupied(h, j * diff - gap)) { all = false; break; }
+        }
+        if (all) { forbidden = true; break; }
+      }
+      if (forbidden) continue;
+      History next{0, 1, 0};
+      for (int i = 0; i < nages && ages[i] + gap < width; ++i) {
+        const int age = ages[i] + gap;
+        if (age < 64) next.lo |= uint64_t(1) << age;
+        else next.hi |= uint64_t(1) << (age - 64);
+      }
+      const History *target = lookup(histories, next, cursors[gap]);
+      const int64_t required = int64_t(h.score) + q - int64_t(p) * gap;
+      if (!target || target->score < required) { std::puts("INEQUALITY FAILS"); return 1; }
+      ++accepted_gaps;
+    }
+    edge_units += accepted_gaps;
+    if (edge_units >= radix) { edge_units -= radix; ++edge_blocks; }
+  }
+  char edge_count[48];
+  if (edge_blocks) {
+    std::snprintf(edge_count, sizeof edge_count, "%llu%018llu", (unsigned long long)edge_blocks,
+                  (unsigned long long)edge_units);
+  } else {
+    std::snprintf(edge_count, sizeof edge_count, "%llu", (unsigned long long)edge_units);
+  }
+  std::printf("VERIFIED k=%u D=%u %u/%u histories=%llu edges=%s max_label=%d"
+              "  =>  %u*f(n) <= %u*n + %d\n", k, dmax, p, q, (unsigned long long)count,
+              edge_count, maximum, q, p, maximum);
   return 0;
+}
+
+int main(int argc, char **argv) {
+  if (argc != 2) { std::fputs("Usage: verify_dump dumpfile\n", stderr); return 2; }
+  try { return check(argv[1]); }
+  catch (const std::bad_alloc &) { std::fputs("Insufficient memory for dump\n", stderr); return 2; }
 }

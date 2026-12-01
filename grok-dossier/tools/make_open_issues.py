@@ -84,6 +84,7 @@ def main(check=False):
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 
     open_f = [r for r in findings if r["status"] not in CLOSED]
+    finding_status = Counter(r["status"] for r in findings)
     open_c = [r for r in conflicts if r["status"] not in CLOSED]
     open_e = [r for r in errata if r["status"] not in CLOSED]
     def counts(rows):
@@ -103,23 +104,35 @@ def main(check=False):
     w("")
     w("## Summary")
     w("")
-    w("Three categories: **closed** (fixed, decided with a recorded reason, accepted, refuted, not fixable), **handed off** (the correction is recorded in the register; the owning lane must edit its own file, which Grok may not touch), and **open** (Alex-only, running, or not yet worked). Decisions and their reasons are in `grok-dossier/resolutions.tsv`.")
+    w("Closed items include fixes, accepted observations, refutations and recorded decisions. Handed-off items await action by the owning contributor. Open items await an answer or action. Unknown marks an unresolved assessment. Decisions and their reasons appear in `grok-dossier/resolutions.tsv`.")
     w("")
-    w("| Part | Source | Items | Closed | Handed off | Open | Not closed at v0.3.7 |")
-    w("|---|---|---:|---:|---:|---:|---:|")
+    w("| Part | Source | Items | Closed | Handed off | Open | Unknown | Not closed at v0.3.7 |")
+    w("|---|---|---:|---:|---:|---:|---:|---:|")
     parts = [("A", "A. Sweep items", "grok-dossier/open_issues_sweep.tsv", sweep),
              ("B", "B. Consolidated errata", "grok-dossier/errata_status.tsv", errata),
              ("C", "C. Conflicts (unique ids)", "seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv", conflicts)]
     for k, name, src, rows in parts:
         a, b, c = counts(rows)
-        w(f"| {name} | {src} | {len(rows)} | {a} | {b} | {c} | {BASELINE[k]} |")
-    a, b, c = counts(findings)
-    w(f"| D. Findings register | FINDINGS.tsv | {len(findings)} | {a} | — | {len(findings) - a} | {BASELINE['D']} |")
-    w(f"| E. Alex-only actions | grok-dossier/alex_only.tsv | {len(alex)} | 0 | 0 | {len(alex)} | {BASELINE['E']} |")
+        unknown = sum(r["status"].lower() == "unknown" for r in rows)
+        w(f"| {name} | {src} | {len(rows)} | {a} | {b} | {c - unknown} | {unknown} | {BASELINE[k]} |")
+    closed_findings = sum(finding_status[s] for s in CLOSED)
+    w(f"| D. Findings register | FINDINGS.tsv | {len(findings)} | {closed_findings} | — | {finding_status['open']} | {finding_status['unknown']} | {BASELINE['D']} |")
+    w(f"| E. Alex-only actions | grok-dossier/alex_only.tsv | {len(alex)} | 0 | 0 | {len(alex)} | — | {BASELINE['E']} |")
     w("")
     w(f"Conflict rows mirrored in both conflict files are counted once ({len(dup)} duplicates: {', '.join(dup) or 'none'}); the v0.3.7 count of 39 included them.")
     w("")
-    w("Findings rows are the research register itself: an open row is an open research question, a gap, or a correction waiting for the owner of the base row. They keep the register's own status vocabulary (open, fixed, accepted, refuted, unknown); no row is closed here without its owner.")
+    w("The research register counts historical observations about mathematics, software, documentation and attribution. Several rows can concern the same question. A later correction can coexist with the original observation.")
+    w("")
+    w("| Finding status | Rows | Interpretation |")
+    w("|---|---:|---|")
+    for status, meaning in (
+        ("open", "The recorded question or action is outstanding in its source row."),
+        ("fixed", "The row records a repair or a resolved defect."),
+        ("accepted", "The observation or result is retained under its stated evidence label."),
+        ("refuted", "Evidence contradicts the recorded claim. Its history is preserved."),
+        ("unknown", "The available evidence does not settle the recorded question."),
+    ):
+        w(f"| {status} | {finding_status[status]} | {meaning} |")
     w("")
     sc = Counter(r["status"] for r in sweep)
     w("Sweep status counts: " + ", ".join(f"{k} {v}" for k, v in sorted(sc.items())) + ".")

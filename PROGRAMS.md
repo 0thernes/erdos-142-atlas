@@ -7,22 +7,22 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 ## P1 — The D-flow decay (VOI H, cost M)
 
 **Question.** Does `log(1/β_k(D))` grow like `(log D)^{1/⌈log₂ k⌉}`?
-**First experiment.** Extend the `β_3(D)` table to D=14..20 using the verified transfer-matrix/max-plus certificates; fit against `(log D)^p` for p=1/2, 1/3, 1/6, 1; compute the local slope `d log(1/β)/d log log D`.
-**Success.** A stable exponent with a small confidence interval; a candidate `c_3`.
+**Finite experiment.** Exact values for triples now reach cutoff 51. The recorded fits compare candidate powers on an initial segment. Repeated values on a plateau contribute no independent evidence for an asymptotic exponent. [Exact ladder and fits](lab/BETA_DECAY.md)
+**Success criterion.** An eventual estimate with quantified error would distinguish candidate exponents. Finite residuals measure agreement only on the fitted cutoffs.
 **Failure.** The table grows too fast (state explosion) or the fit is unstable; record the obstruction.
 **Dependencies.** `erdos142-codex-computation/finite_range.py`; a faster max-plus/cycle-mean implementation; memory.
-**Why.** The D-flow is the only computable scale that connects the construction to the upper bound. If D1 holds, O-C1 is within reach via the scale comparison.
+**Connection to #142.** The scale comparison relates the cutoff density to interval density on typical scales. A leading estimate for the logarithmic defect can still leave a multiplicative error in the extremal size. [Comparison and exceptional scales](SCALE_COMPARISON.md)
 
 ## P2 — Slow variation (VOI H, cost L)
 
 **Experiment completed for triples.** The cutoff-doubling table has 25 exact ratios and seven certified intervals. At 26 the ratio falls strictly below its six preceding values. The dilation criterion and uniform bound on the number of large drops leave the possibility of isolated drops at unbounded cutoffs open. [Rational data](lab/BETA_DECAY.md) · [Proofs](seats/astra-cutoff-doubling.md)
 
 **Question.** Is `β_k(⌊cD⌋)/β_k(D) → 1`?
-**First experiment.** On the computed table, test `β(2D)/β(D)`; search for persistent dips; compare to the log-density-one prediction. Extend to D=20 if possible.
-**Success.** Ratios →1 with a controlled error; or a persistent dip.
+**Test.** Compare the ratios at exact cutoffs and bound the remaining ratios with certified endpoints. An isolated dip can refute monotonicity of this ratio sequence. To refute convergence to 1 requires dips bounded away from 1 along an unbounded subsequence.
+**Success criterion.** Prove convergence or exhibit such a subsequence.
 **Failure.** The table is too short; the question stays open.
 **Dependencies.** P1.
-**Why.** D2 + the scale comparison gives the N-flow asymptotic. It is the cleanest route from the computable model to #142.
+**What D2 would prove.** Fix $k\ge3$ and let $D_n=\lfloor(n-1)/(k-1)\rfloor$. Slow variation would give $r_k(n)/n\sim\beta_k(D_n)$ along all lengths. Using this transfer for #142 still requires an explicit asymptotic equivalent for the cutoff density. [Pointwise transfer](SCALE_COMPARISON.md)
 
 ## P3 — Exceptional cutoffs (VOI H, cost M)
 

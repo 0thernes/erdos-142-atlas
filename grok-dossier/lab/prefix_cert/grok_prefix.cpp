@@ -9,11 +9,13 @@
 // the separate program verify_dump.cpp re-checks.
 // Build: g++ -O3 -march=native -std=c++17 grok_prefix.cpp -o grok_prefix
 // Usage: grok_prefix k D p q log2_capacity max_states [dumpfile]
+#include <charconv>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <vector>
+#include <new>
 #include <chrono>
 typedef unsigned __int128 u128;
 static int K, D, P, Q, HB;  // HB = history bits = (K-1)*D
@@ -46,14 +48,65 @@ static inline bool legal(u128 h, int g) {  // new one at distance g after the la
   }
   return true;
 }
-int main(int argc, char **argv) {
-  if (argc < 7) { fprintf(stderr, "usage\n"); return 2; }
-  K = atoi(argv[1]); D = atoi(argv[2]); P = atoi(argv[3]); Q = atoi(argv[4]);
-  int lc = atoi(argv[5]); uint64_t maxst = strtoull(argv[6], 0, 10);
+template<class Integer>
+static bool parse(const char *text, Integer &value) {
+  if (*text == '+') ++text;
+  const char *end = text + strlen(text);
+  auto result = std::from_chars(text, end, value);
+  return result.ec == std::errc{} && result.ptr == end;
+}
+
+// The dump format is little endian on every host.
+static void put32(unsigned char *p, uint32_t value) {
+  for (int i = 0; i < 4; ++i) p[i] = static_cast<unsigned char>(value >> (8 * i));
+}
+
+static void put64(unsigned char *p, uint64_t value) {
+  put32(p, static_cast<uint32_t>(value));
+  put32(p + 4, static_cast<uint32_t>(value >> 32));
+}
+
+static bool write_dump(const char *path) {
+  FILE *file = fopen(path, "wb");
+  if (!file) return false;
+  unsigned char header[24];
+  put32(header, K); put32(header + 4, D); put32(header + 8, P); put32(header + 12, Q);
+  put64(header + 16, nstates);
+  bool ok = fwrite(header, sizeof header, 1, file) == 1;
+  unsigned char buffer[4096 * 20];
+  size_t used = 0;
+  for (uint64_t i = 0; ok && i < CAP; ++i) {
+    if (!USED(T[i])) continue;
+    put64(buffer + used, T[i].lo);
+    put64(buffer + used + 8, HI(T[i]));
+    put32(buffer + used + 16, SC(T[i]));
+    used += 20;
+    if (used == sizeof buffer) {
+      ok = fwrite(buffer, used, 1, file) == 1;
+      used = 0;
+    }
+  }
+  if (ok && used) ok = fwrite(buffer, used, 1, file) == 1;
+  return fclose(file) == 0 && ok;
+}
+
+static int run(int argc, char **argv) {
+  if (argc != 7 && argc != 8) {
+    fprintf(stderr, "Usage: grok_prefix k D p q log2_capacity max_states [dumpfile]\n"); return 2;
+  }
+  int lc;
+  uint64_t maxst;
+  if (!parse(argv[1], K) || !parse(argv[2], D) || !parse(argv[3], P) ||
+      !parse(argv[4], Q) || !parse(argv[5], lc) || !parse(argv[6], maxst) ||
+      K < 3 || K > 4 || D < 1 || D > 110 / (K - 1) || P <= 0 || Q <= P ||
+      lc < 1 || lc > 32 || maxst == 0) {
+    fprintf(stderr, "bad params\n"); return 2;
+  }
+  if (Q - P > 30000) { fprintf(stderr, "LIMIT initial surplus exceeds 30000\n"); return 1; }
   HB = (K - 1) * D;
-  if (K < 3 || K > 4 || HB > 110 || P <= 0 || Q <= P) { fprintf(stderr, "bad params\n"); return 2; }
   CAP = 1ULL << lc; MASKI = CAP - 1;
   T = (Slot *)calloc(CAP, sizeof(Slot));
+  if (!T) { fprintf(stderr, "Insufficient memory for table\n"); return 2; }
   std::vector<uint32_t> ring(CAP); uint64_t qh = 0, qt = 0;
   u128 hmask = (HB == 128) ? ~(u128)0 : (((u128)1 << HB) - 1);
   auto t0 = std::chrono::steady_clock::now();
@@ -66,8 +119,13 @@ int main(int argc, char **argv) {
     for (int g = 1; g <= maxg; g++) {
       if (!legal(h, g)) continue;
       u128 nx = g >= HB ? (u128)1 : (((h << g) | 1) & hmask);
-      int sc = sur + Q - P * g;
+      // p*(g-1) < sur by the gap cutoff. This form also avoids adding a
+      // potentially large denominator to the current score in 32-bit arithmetic.
+      int sc = sur + (Q - P) - P * (g - 1);
       uint64_t j = find_or_insert(nx, ins);
+      if (ins && (nstates >= maxst || nstates * 10 >= CAP * 8)) {
+        limited = true; break;  // leave an empty slot for every subsequent probe
+      }
       Slot &t = T[j];
       if (!ins && sc <= SC(t)) continue;
       if (sc > 30000) { limited = true; break; }
@@ -92,7 +150,7 @@ int main(int argc, char **argv) {
         uint64_t lo = (uint64_t)nx, hi = (uint64_t)(nx >> 64);
         uint64_t j = mix(lo ^ mix(hi)) & MASKI; bool found = false;
         while (USED(T[j])) { if (T[j].lo == lo && HI(T[j]) == hi) { found = true; break; } j = (j + 1) & MASKI; }
-        if (!found || SC(T[j]) < sur + Q - P * g) { ok = false; break; }
+        if (!found || SC(T[j]) < sur + (Q - P) - P * (g - 1)) { ok = false; break; }
         edges++;
       }
     }
@@ -101,11 +159,13 @@ int main(int argc, char **argv) {
   printf("k=%d D=%d %d/%d %s states=%llu visits=%llu max_surplus=%d verified_edges=%llu secs=%.0f\n", K, D, P, Q,
          limited ? "LIMIT" : (ok ? "UPPER" : "FAILED_CLOSURE"), (unsigned long long)nstates, (unsigned long long)visits, maxs,
          (unsigned long long)edges, el);
-  if (ok && argc >= 8) {
-    FILE *f = fopen(argv[7], "wb");
-    int hdr[4] = {K, D, P, Q}; fwrite(hdr, sizeof hdr, 1, f); fwrite(&nstates, 8, 1, f);
-    for (uint64_t i = 0; i < CAP; i++) if (USED(T[i])) { uint64_t hi = HI(T[i]); int32_t sc = SC(T[i]); fwrite(&T[i].lo, 8, 1, f); fwrite(&hi, 8, 1, f); fwrite(&sc, 4, 1, f); }
-    fclose(f);
+  if (ok && argc == 8 && !write_dump(argv[7])) {
+    fprintf(stderr, "Could not write complete dump\n"); return 2;
   }
   return ok ? 0 : 1;
+}
+
+int main(int argc, char **argv) {
+  try { return run(argc, argv); }
+  catch (const std::bad_alloc &) { fprintf(stderr, "Insufficient memory for queue\n"); return 2; }
 }

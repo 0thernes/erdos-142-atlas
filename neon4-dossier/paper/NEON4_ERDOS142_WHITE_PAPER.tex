@@ -18,18 +18,18 @@
 \title[Structural Boundaries Around Erd\H{o}s Problem \#142]{Structural Boundaries, Dual-Certified Automaton Flows, Opposite Saturation Laws, and Polytope Blindness Around Erd\H{o}s Problem \#142}
 
 \author{Alexander Stephen Donahue}
-\address{Independent Researcher, Spokane, WA, USA (research handle: \texttt{0thernes}; ORCID: \texttt{0009-0006-8168-9648})}
+\address{Independent researcher, Spokane, WA, USA\\Research handle \texttt{0thernes}, ORCID \texttt{0009-0006-8168-9648}}
 \email{0\_0@0thernes.art}
 \urladdr{https://0thernes.art}
-\date{November 30, 2026 (Version 1.2.0, Wave 4)}
+\date{November 30, 2026 (Wave 4, version 1.2.0). Atlas editorial revision December 1, 2026}
 
 \begin{document}
 
 \begin{abstract}
 Erd\H{o}s Problem \#142 (\$10,000 open prize) asks for an asymptotic formula for $r_k(N)$, the maximum size of a $k$-term arithmetic-progression-free ($k$-AP-free) subset of $\{1,\dots,N\}$. This paper makes \textbf{no claim} of solving Erd\H{o}s Problem \#142, which remains \textbf{open} and whose $k=3$ asymptotic defect window sits at $\frac{1}{6} \le \liminf \frac{\log G_3(N)}{\log\log N} \le \limsup \frac{\log G_3(N)}{\log\log N} \le \frac{1}{2}$ (Raghavan 2026; Behrend/555tery 2026). Instead, we establish machine-checked (zero-Mathlib Lean 4.35.0, 40 audited theorems, 29/40 free of \texttt{Classical.choice}, \texttt{leanchecker} exit 0, zero \texttt{sorry}, zero custom axioms) and dual-certified zero-float Rust 1.94.1 structural boundaries around \#142:
-(1) Dual-certified exact bounded-difference plateau $\beta_3(D)=8/27$ for $19 \le D \le 26$ ($V=14{,}273{,}328$, $E=19{,}925{,}242$, non-Cantor period-27 optimum), extensions $\beta_3(14..18)=6/19$, $\beta_4(7..10)=6/11$, $\beta_5(6)=11/17$, $\beta_6(1..4)=5/6,4/5,4/5,4/5$, exact 3-AP-free entropy $I_3(1..52)$ ($I_3(52)=1{,}278{,}115{,}032$, $0/52$ log-concavity failures), and the universal automaton-entropy state identity $|V(k,D)| = I_k((k-1)D)$ for all $k \ge 3$;
-(2) Complete resolution of Opposite Erd\H{o}s \#142 for $k=3$ to $\sqrt{2N/3} \le s_3(N) \le 2\sqrt{N}$ ($s_3(4^t) \le 2^t$) and a universal $k=4$ sandwich $\lceil\sqrt{N}\rceil \le s_4(N)$ with $s_4(5^t) \le 3^t = (5^t)^{\log_5 3}$, matched identically by exact monotone Rust tables $s_3(1..65)$ and $s_4(1..44)$ at all computed powers $4^t, 5^t$;
-(3) A strict three-tier convex blindness separation on $H_3(N)$ proved without \texttt{Classical.choice}: $\mathrm{LP}_1\,(2/3) > \mathrm{SA}_2^{\mathrm{full}}\,(\ge 4/7) > (\mathrm{SoS}_2+\mathrm{SA}_2^{\mathrm{full}})\,(\ge 1/2) \gg r_3(N) = o(N)$, matching exact HiGHS solves for $N=7,9,11..20$;
+(1) Dual-certified exact bounded-difference plateau $\beta_3(D)=8/27$ for $19 \le D \le 26$ ($V=14{,}273{,}328$, $E=19{,}925{,}242$, non-Cantor period-27 optimum), values $\beta_3(14..18)=6/19$, $\beta_4(7..10)=6/11$, $\beta_5(6)=11/17$, $\beta_6(1..4)=5/6,4/5,4/5,4/5$, counts of 3-AP-free subsets $I_3(1..52)$ ($I_3(52)=1{,}278{,}115{,}032$, $0/52$ log-concavity failures), and the universal automaton-entropy state identity $|V(k,D)| = I_k((k-1)D)$ for all $k \ge 3$;
+(2) An interval saturation bound for $k=3$ using a base-4 construction related to \href{https://arxiv.org/html/2401.06283v3}{Csajb\'ok and Nagy, Construction 4.12 and Theorem 4.13}: $\sqrt{2N/3} \le s_3(N) \le 2\sqrt{N}$ ($s_3(4^t) \le 2^t$) and a universal $k=4$ sandwich $\lceil\sqrt{N}\rceil \le s_4(N)$ with $s_4(5^t) \le 3^t = (5^t)^{\log_5 3}$, matched identically by exact monotone Rust tables $s_3(1..65)$ and $s_4(1..44)$ at all computed powers $4^t, 5^t$;
+(3) Feasible symmetric moment assignments for the first Sherali--Adams lift of $H_3(N)$ and its semidefinite strengthening, with objective values $4N/7$ and $N/2$, respectively. The corresponding Lean proofs use no \texttt{Classical.choice}. Separate rational certificates locate the first strict gap between the two optima at $N=15$;
 (4) Formal audits of \texttt{google-deepmind/formal-conjectures/142.lean} and a zero-\texttt{Classical.choice} Lean refutation of \texttt{lean/Erdos142Patched.lean}'s \texttt{Nat.log2} truncation claim;
 (5) Exact positional $k$-AP game thresholds (discovering odd-parity non-monotonicity in Avoider--Enforcer and Waiter--Client $k=3$), the exact integer Behrend Horizon $N=27^{11} \approx 5.56 \times 10^{15}$, the corrected Salem--Spencer continuum $[1, 2^{\log_3 2}]$, and an 848-file, 6-seat corecursive forensic audit; and
 (6) Wave 4 forensic audit of a 3,643-line external multi-layer research transcript (correcting 12 mathematical/computational errors) plus 12 new zero-\texttt{Classical.choice} Lean theorems and 314 exact Rust records settling Holographic Membranes ($r_3^{\partial}(N)=4\ \forall N\ge 5$), Simultaneous Midpoint Erosion ($T(N)=1$), Monotone Permutations ($r_k^{\mathrm{perm}}(N)=N$), refuting Option B / Carryless XOR ($r_3^{\oplus}(N) \ge \lfloor N/2\rfloor = \Theta(N)$, hitting $17/31$ at $N=31$), and establishing exact $o(N)$ fiber/braid bounds, Klein-bottle Cantor survival ($N=41$), syndetic gap barriers, and Option D greedy oscillations through $N=5{,}000$.
@@ -55,10 +55,10 @@ This corrects an overgeneralization ($I_k(2D)$) in \texttt{scripts/build\_white\
 Two structurally independent zero-\texttt{unsafe}, zero-float Rust 1.94.1 engines (\texttt{beta\_exact.rs}, backward Bellman--Ford; \texttt{verify\_beta\_independent.rs}, opposite bit-order HashMap-BFS forward Bellman--Ford, plus 3/3 rejected live tamper tests) certify:
 \begin{itemize}
 \item $\beta_3(14..18) = 6/19$ ($V(3,18)=7{,}207{,}773$, prefix excess $68$);
-\item $\beta_3(19..26) = 8/27$ ($V(3,19)=14{,}273{,}328$, $E=19{,}925{,}242$, prefix excess $104$), realized by the period-27 word \texttt{000001011010001000010000011} ($S=\{5,7,8,10,14,19,25,26\} \pmod{27}$) whose first forbidden 3-AP occurs at step $27$, locking the entire 8-step plateau $19 \le D \le 26$ without enumerating $V(3,26) = I_3(52) = 1{,}278{,}115{,}032$ states. This witness has zero affine equivalences to $C_3 \pmod{27}$ (reconciled by Astra 6.2's classification of all 81 branching-tree period-27 orbits and proof of $2/7 \le \beta_3(27) \le 384/1321$);
+\item $\beta_3(19..26) = 8/27$ ($V(3,19)=14{,}273{,}328$, $E=19{,}925{,}242$, prefix excess $104$), with period-27 word \texttt{000001011010001000010000011}. Its occupied residues are $5,7,8,10,14,19,25,26$ modulo 27. Its first forbidden 3-AP has step 27, certifying the plateau $19 \le D \le 26$ without enumerating $V(3,26) = I_3(52) = 1{,}278{,}115{,}032$ states. This witness is not affinely equivalent to $C_3$ modulo 27. The original bracket at the next cutoff was $2/7\le\beta_3(27)\le384/1321$. A later \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/astra_cyclic27}{certificate} gives $\beta_3(27)=2/7$;
 \item $\beta_4(7..10) = 6/11$ ($V(4,8)=2{,}021{,}678$, period $11$, first step $11$); $\beta_5(6)=11/17$ ($V=7{,}316{,}300$, period $34$); $\beta_6(1)=5/6$ ($V=32$), $\beta_6(2..4)=4/5$ ($V(6,4)=823{,}579$).
 \end{itemize}
-Exact 3-AP-free entropy extends to $I_3(52) = 1{,}278{,}115{,}032$ ($0/52$ log-concavity failures, peak $\log_2 I_3/r_3 = 1.835180$ at $N=50$, $19/19$ exact confirmation of $V(3,D) = I_3(2D)$).
+The computed subset count is $I_3(52) = 1{,}278{,}115{,}032$ ($0/52$ log-concavity failures, peak $\log_2 I_3/r_3 = 1.835180$ at $N=50$, $19/19$ exact confirmation of $V(3,D) = I_3(2D)$).
 
 \section{Opposite Erd\H{o}s \#142: Machine-Checked Saturation Laws}
 Let $s_k(N)$ denote the minimum size of an inclusion-maximal $k$-AP-free subset of $[0,N)$. All bounds below are proved in zero-Mathlib Lean 4.35.0 (\texttt{lake build --wfail}, \texttt{leanchecker} exit 0).
@@ -73,18 +73,18 @@ For every $N \in \mathbb{N}$ and every inclusion-maximal 4-AP-free $A \subseteq 
 
 Exact Rust branch-and-bound verifies 100\% monotonicity across $s_3(1..65)$ and $s_4(1..44)$ (20/20 match with Astra's $s_4(1..20)$), hitting every shifted base-$(k+1)$ Cantor milestone identically ($s_3(4^t)=2^t$ for $t=0..3$; $s_4(5^t)=3^t$ for $t=0..2$) with immediate $+1$ jumps at $4^t+1$ and $5^t+1$.
 
-\section{Three-Tier Polytope/SDP Blindness Separation on $H_3(N)$}
-Resolving Astra 6.2's semantic audit (\texttt{NE1}/\texttt{NE2}) of our Wave 2 local-only $\mathrm{SA}_2$ script, we formalize the complete degree-2 Sherali--Adams system $\mathrm{SA}_2^{\mathrm{full}}(H_3(N))$ including both outside-variable constraints ($3e_y \le 2e_x$ and $5e_x - 3e_y \le 2e_1$ for every 3-AP edge $e$ and outside vertex $j \notin e$) plus the $(N+1)\times(N+1)$ PSD moment matrix for $\mathrm{SoS}_2$.
+\section{Feasible Moment Profiles on $H_3(N)$}
+Resolving Astra 6.2's semantic audit (\texttt{NE1}/\texttt{NE2}) of our Wave 2 local-only $\mathrm{SA}_2$ script, we formalize uniform feasible profiles for the full first Sherali--Adams lift $\mathrm{SA}_2^{\mathrm{full}}(H_3(N))$ including both outside-variable constraints ($3e_y \le 2e_x$ and $5e_x - 3e_y \le 2e_1$ for every 3-AP edge $e$ and outside vertex $j \notin e$) plus the $(N+1)\times(N+1)$ PSD moment matrix for $\mathrm{SoS}_2$.
 
-\begin{theorem}[Three-Tier Blindness Separation; \texttt{SoSBarrier.lean}, zero \texttt{Classical.choice}]\label{thm:sos}
+\begin{theorem}[Uniform feasible profiles, \texttt{SoSBarrier.lean}]\label{thm:sos}
 For every $N \ge 1$:
 \begin{enumerate}
 \item The symmetric profile $(e_1, e_x, e_y) = (7, 4, 2)$ is feasible for all local and outside-variable $\mathrm{SA}_2^{\mathrm{full}}(H_3(N))$ constraints, proving $\mathrm{SA}_2^{\mathrm{full}}(H_3(N)) \ge \frac{4}{7} N$.
-\item The symmetric profile $(e_1, e_x, e_y) = (4, 2, 1)$ is feasible for both $\mathrm{SA}_2^{\mathrm{full}}(H_3(N))$ and the $\mathrm{SoS}_2$ PSD moment condition ($4 v^\top M v = (2v_0 + \sum_{i=1}^N v_i)^2 + \sum_{i=1}^N v_i^2 \ge 0$), proving $(\mathrm{SoS}_2 + \mathrm{SA}_2^{\mathrm{full}})(H_3(N)) \ge \frac{1}{2} N$.
+\item The symmetric profile $(e_1, e_x, e_y) = (4, 2, 1)$ is feasible for both $\mathrm{SA}_2^{\mathrm{full}}(H_3(N))$ and the $\mathrm{SoS}_2$ PSD moment condition (for the normalized matrix $M$, $4 v^\top M v = (2v_0 + \sum_{i=1}^N v_i)^2 + \sum_{i=1}^N v_i^2 \ge 0$), proving $(\mathrm{SoS}_2 + \mathrm{SA}_2^{\mathrm{full}})(H_3(N)) \ge \frac{1}{2} N$.
 \end{enumerate}
 \end{theorem}
 
-Exact HiGHS LP solutions for $N=3..20$ confirm Astra's $N=7 \mapsto 4.0$ and attain $\frac{4}{7}N$ identically on $N \in \{7,9,11,\dots,20\}$, giving the strict separation $\mathrm{LP}_1\,(2/3) > \mathrm{SA}_2^{\mathrm{full}}\,(\ge 4/7) > \mathrm{SoS}_2 + \mathrm{SA}_2^{\mathrm{full}}\,(\ge 1/2) \gg r_3(N) = o(N)$.
+Let $F(N)$ be the full first linear lift and $G(N)$ its positive-semidefinite strengthening, both maximizing the sum of the singleton moments. The HiGHS computations through $N=20$ suggested a pattern. Separate rational certificates give $F(N)=4N/7$ for $N=7,9$ and every $N\ge11$. They give $G(N)=F(N)$ through $N=14$, and $G(N)<F(N)$ for every $N\ge15$. At $N=15$, $G(15)\le17/2<60/7=F(15)$. See the \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/astra_psd_onset}{certificate and proof}.
 
 \section{Positional Games, Spin-Glass Anatomy, and the Behrend Horizon}
 Exact Rust minimax search (\texttt{wave3\_sat4\_games.rs}) establishes:
@@ -103,7 +103,7 @@ The file \texttt{PatchedGrammarRefutation.lean} proves
 \[
   \neg\,\mathrm{PatchedRelOne}(\lambda N.\, N,\; \lambda N.\, 2^{\lfloor\log_2 N\rfloor}).
 \]
-The witness is $N = 2^{k+1}-1$, where the relative error stays bounded below by $1/2$. Moreover, its \texttt{Nat}-valued grammar over $\{+,-,\times,\div,\text{pow},\log_2\}$ excludes every stretched exponential $N\exp(-c(\log N)^\alpha)$ for $\alpha \in (0,1)$.
+Fix the tolerance parameter $m=4$ in the definition of \(\mathrm{PatchedRelOne}\). For any proposed cutoff $N_0$, take $k=N_0+2$ and $N=2^{k+1}-1$. The upper inequality would require $4N\le5\cdot2^k$, equivalently $3\cdot2^k\le4$. This contradicts $k\ge2$. The theorem concerns this pair of functions. Representability of other asymptotic equivalents by the proposed grammar is a separate question.
 \end{theorem}
 
 \section{Wave 4: Transcript Audit and Unstudied Variants}

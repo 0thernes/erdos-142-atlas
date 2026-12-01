@@ -10,6 +10,8 @@ jobs:
           python-version: "3.12"
       - name: Regenerate registers
         run: python scripts/gen_tables.py
+      - name: Check the open-issues and errata summaries
+        run: python grok-dossier/tools/make_open_issues.py --check
       - name: Novelty gate (fails on new uncited novelty claims)
         run: python scripts/novelty_gate.py
       - name: Novelty gate, strict (report only)

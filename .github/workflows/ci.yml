@@ -98,6 +98,10 @@ jobs:
           python -B constraint_cores.py verify
       - name: Verify the independent cutoff-28 enumeration
         run: python -B lab/atlas_review_20261130/verify_cutoff28_bits.py
+      - name: Compare native four-term gap decisions with interval coordinates
+        run: |
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror lab/cutoff22-23-55/gap_history_check.cpp -o "$RUNNER_TEMP/gap-history"
+          "$RUNNER_TEMP/gap-history"
       - name: Check the five-term density plateau by bit and gap transitions
         run: |
           python -B lab/atlas_review_20261130/verify_k5_cutoff7.py
@@ -214,6 +218,8 @@ jobs:
           lake env leanchecker CutoffWindow
           lake env leanchecker SaturationEndpoints
           lake env leanchecker CertificateGap
+          lake env leanchecker GapHistory
+          lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyAxioms.lean > "$RUNNER_TEMP/formula-axioms.txt"
           diff -u ../lab/out/lean_axioms.log "$RUNNER_TEMP/formula-axioms.txt"
       - name: Check frontier theorems, axiom reports and a false walk claim

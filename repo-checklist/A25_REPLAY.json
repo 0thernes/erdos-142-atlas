@@ -1,0 +1,55 @@
+{
+  "label": "verified",
+  "git_commit": "423c16e787110d98cee650a17563e1382c63df0e",
+  "clean_before_and_after": true,
+  "powershell": "7.6.9",
+  "original_external": {
+    "script_sha256": "e4c0ce8dd929ab59c3295e8365cce7588322539921f7c8aa6ac2b69d99e628c3",
+    "rules_sha256": "90f402c3206aec03a2cc32a98af265a8379b07f53316d84432e7e2d28d722677",
+    "counts": {
+      "pass": 68,
+      "partial": 0,
+      "fail": 1,
+      "na": 21,
+      "unknown": 0
+    },
+    "applicable_core": 30,
+    "A25": "no match for /(windows-latest|macos-latest)/ in .github/workflows/*.y*ml; declared done but not detected",
+    "B02": "no package manifest, nothing to lock"
+  },
+  "repaired_external": {
+    "script_sha256": "e4c0ce8dd929ab59c3295e8365cce7588322539921f7c8aa6ac2b69d99e628c3",
+    "rules_sha256": "a796c6915f26a2a22c0c2267e6af1acc106153663f807ea180f93a8b6087a032",
+    "counts": {
+      "pass": 69,
+      "partial": 0,
+      "fail": 0,
+      "na": 21,
+      "unknown": 0
+    },
+    "applicable_core": 30,
+    "A25": "matched in .github/workflows/ci.yml",
+    "B02": "no package manifest, nothing to lock"
+  },
+  "vendored": {
+    "script_sha256": "9bff94eb06fbaf7b0ffaa857214daf264954d91fd1bd134391e8e2757599bdff",
+    "rules_sha256": "a796c6915f26a2a22c0c2267e6af1acc106153663f807ea180f93a8b6087a032",
+    "counts": {
+      "pass": 70,
+      "partial": 0,
+      "fail": 0,
+      "na": 20,
+      "unknown": 0
+    },
+    "applicable_core": 31,
+    "A25": "matched in .github/workflows/ci.yml",
+    "B02": "found exact dependency pins in requirements.lock and a .python-version pin"
+  },
+  "outcome_differences_after_repair": [
+    "B02"
+  ],
+  "full_receipts_sha256": {
+    "original": "44cc8165e270dc8faef3d6f426d01410f715142d6f8e7906b2154224daa53c95",
+    "repaired": "1776f93d7361609cea1c6fdd95a1d70e510c815d568e734dd354f89fc1c7bc6d"
+  }
+}

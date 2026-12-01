@@ -395,10 +395,12 @@ def render_pdf(doc: dict, meta: dict, tex_path: Path) -> tuple[bool, str]:
                 L.append("\\end{verbatim}")
             elif b["type"] == "Table":
                 ncol = len(b["columns"])
-                L.append("\\begin{longtable}{" + ("p{" + str(round(0.89 / ncol, 3)) + "\\textwidth}") * ncol + "}")
+                width = round(0.89 / ncol, 3)
+                column = r">{\raggedright\arraybackslash}p{" + str(width) + r"\textwidth}"
+                L.append(r"\begin{longtable}{" + column * ncol + "}")
                 L.append("\\toprule")
                 L.append(" & ".join("\\textbf{" + tex_escape(c) + "}" for c in b["columns"]) + " \\\\")
-                L.append("\\midrule")
+                L.append(r"\midrule\endhead")
                 for r in b["rows"]:
                     L.append(" & ".join(tex_escape(c) for c in r) + " \\\\")
                 L.append("\\bottomrule")

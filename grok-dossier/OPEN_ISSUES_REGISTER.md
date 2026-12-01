@@ -6,19 +6,27 @@ Labels follow AGENTS.md and lab/dedupe.py (verified, proof-checked, paper-only, 
 
 ## Summary
 
-Three categories: **closed** (fixed, decided with a recorded reason, accepted, refuted, not fixable), **handed off** (the correction is recorded in the register; the owning lane must edit its own file, which Grok may not touch), and **open** (Alex-only, running, or not yet worked). Decisions and their reasons are in `grok-dossier/resolutions.tsv`.
+Closed items include fixes, accepted observations, refutations and recorded decisions. Handed-off items await action by the owning contributor. Open items await an answer or action. Unknown marks an unresolved assessment. Decisions and their reasons appear in `grok-dossier/resolutions.tsv`.
 
-| Part | Source | Items | Closed | Handed off | Open | Not closed at v0.3.7 |
-|---|---|---:|---:|---:|---:|---:|
-| A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 12 | 2 | 29 |
-| B. Consolidated errata | grok-dossier/errata_status.tsv | 32 | 19 | 13 | 0 | 16 |
-| C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 533 | 153 | — | 380 | 376 |
-| E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | 8 |
+| Part | Source | Items | Closed | Handed off | Open | Unknown | Not closed at v0.3.7 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 12 | 2 | 0 | 29 |
+| B. Consolidated errata | grok-dossier/errata_status.tsv | 32 | 19 | 13 | 0 | 0 | 16 |
+| C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
+| D. Findings register | FINDINGS.tsv | 541 | 161 | — | 379 | 1 | 376 |
+| E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
 
-Findings rows are the research register itself: an open row is an open research question, a gap, or a correction waiting for the owner of the base row. They keep the register's own status vocabulary (open, fixed, accepted, refuted, unknown); no row is closed here without its owner.
+The research register counts historical observations about mathematics, software, documentation and attribution. Several rows can concern the same question. A later correction can coexist with the original observation.
+
+| Finding status | Rows | Interpretation |
+|---|---:|---|
+| open | 379 | The recorded question or action is outstanding in its source row. |
+| fixed | 93 | The row records a repair or a resolved defect. |
+| accepted | 56 | The observation or result is retained under its stated evidence label. |
+| refuted | 12 | Evidence contradicts the recorded claim. Its history is preserved. |
+| unknown | 1 | The available evidence does not settle the recorded question. |
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 12.
 

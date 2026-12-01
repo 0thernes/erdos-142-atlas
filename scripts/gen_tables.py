@@ -992,6 +992,31 @@ add("ATEXCLIP", "bug", "Meta",
     "docs/research/LANGUAGE_CHECKS.md: LANG02 follow-up; neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.tex",
     "Check the four-page TeX rendering separately from the 19-page Markdown edition when changing typography.", "fixed", "verified")
 
+add("AREGSTAT", "error", "Meta",
+    "The open-issues summary previously added unknown findings to its Open column. It now displays unknown separately and reports all five raw register statuses.",
+    "grok-dossier/tools/make_open_issues.py; grok-dossier/OPEN_ISSUES_REGISTER.md; .github/workflows/grok-novelty-gate.yml",
+    "Compare the generated status table with FINDINGS.tsv on every change.", "fixed", "verified")
+add("ACIA25", "bug", "Meta",
+    "At 423c16e78711 the repaired original checklist recognizes pinned runner names and passes all 69 applicable items. The vendored checker passes all 70. The B02 dependency-layout applicability decision accounts for the different denominators.",
+    "repo-checklist/A25_REPLAY.json; repo-checklist/README.md; scripts/test_repo_checklist.py",
+    "Use rule and scanner hashes when comparing audit editions.", "fixed", "verified")
+add("AGAPMEM", "gap", "D-flow",
+    "For four-term progressions and every positive cutoff D, the final 3D sites determine legality of the next occupied site. For every D there is a pair of admissible words with identical suffixes of length 3D-1 and different extension decisions.",
+    "lean/GapHistory.lean: admissible_appendGap and one_less_age_insufficient; lab/cutoff22-23-55/gap-history.md",
+    "Sharpness concerns contiguous suffix length. Other representations may compress the states.", "accepted", "proof-checked")
+add("APREFINT", "bug", "D-flow",
+    "The prefix dump reader accepted a false affine bound at k=3,D=1 after signed arithmetic overflow. The repaired reader rejects the explicit nine-site counterexample and verifies the retained four-term cutoff-22 dump.",
+    "lab/tests/test_prefix_dump.py; grok-dossier/lab/prefix_cert/README.md; papers/suite/FRONTIER-ADDENDUM.md",
+    "Keep the archived reader identity with its original run and replay large parameter controls.", "fixed", "verified")
+add("APROGTR", "error", "D-flow",
+    "The program description overstated what slow variation would give. Under that hypothesis the comparison identifies interval density with the cutoff density up to relative error tending to zero. An explicit equivalent for either one still requires a separate estimate.",
+    "PROGRAMS.md: P1 and P2; SCALE_COMPARISON.md: converse transfer",
+    "The pointwise slow-variation hypothesis and the explicit equivalent both remain open.", "fixed", "derived")
+add("ANPAPER", "error", "Meta",
+    "Corrected the Neon paper's PSD threshold, the scope of its Nat.log2 counterexample and the finite game sequence against their mathematical evidence. The standalone and Markdown renderings are separately identified.",
+    "docs/research/LANGUAGE_CHECKS.md; neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md; neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.tex",
+    "Use the exact lift certificate for the threshold and the stated finite move rule for the game.", "fixed", "verified")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

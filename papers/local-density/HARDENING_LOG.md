@@ -9,3 +9,5 @@ The JSON, YAML, XML, text, HTML, Markdown, PDF and TeX render the paper's narrat
 The PDF uses the host's Cambria font through Tectonic. Rendered PDF and workbook bytes can depend on font, software and timestamp metadata. The hashes identify this exact release.
 
 The COMB-041 spin replay used a local libirrep binary with SHA-256 e8bcea66d3177f20da20f0a96fe5fe6eb6af5f9809a17e455d48a57dcbbe453b. Run python -B papers/local-density/_source/check_spin_gram.py LIBRARY from the repository root, supplying --runtime-dir for a Windows MinGW runtime when necessary. The checker evaluates four signed coefficients and both the shared-row and fixed-entry quadratures for j = 1, 2, 3.
+
+The December 1 typesetting revision uses ragged-right table cells and repeats column headings when a table continues on another page. The mathematical text and the other nine publication formats are identical to edition 2.1 before this revision.

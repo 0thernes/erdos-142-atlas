@@ -37,7 +37,15 @@ Let $f_{k,D}(n)$ be the largest size of a subset of $[1,n]$ avoiding $k$-term pr
 
 **Computer-assisted.** The five-term plateau satisfies $25f_{5,D}(n)\le16n+96$ for $7\le D\le24$. The bound is sharp at $n=19$. At cutoff 25 the inequality $8f_{5,25}(n)\le5n+42$ is sharp at $n=94$. Two exhaustive searches visit 1,017,956 admissible positive-prefix words, including the empty word, and first encounter an empty level at length 103. Halbeisen and Halbeisen had already published the cyclic sizes 16 at period 25 and 15 at period 27 in 2005. The latter atlas word is an affine copy of their displayed construction. The atlas supplies the all-length interval upper bounds and sharp constants. Lean checks the witness statements and the implications from the finite certificate hypotheses. The Python and C++ programs establish the finite hypotheses. [2005 paper, pp. 118–119](https://ems.press/content/serial-article-files/45272) · [Proof at 7](../../lab/atlas_review_20261130/k5-cutoff7.md) · [Proof at 25](../../lab/atlas_review_20261130/k5-cutoff25.md) · [Lean statements](../../lab/atlas_review_20261130/FiveTermCutoffs.lean)
 
+### What the cutoff verifier checks
+
+**Local rule (`proof-checked`).** For a four-term progression ending at a newly occupied site, the three preceding sites occur at distances $d,2d,3d$. For every cutoff $D\ge1$, the last $3D$ sites suffice for this decision. A suffix of length $3D-1$ can lose information even when the word before extension is admissible. At $D=22$, the supports $\{0,22,44,65\}$ and $\{22,44,65\}$ agree on the last 65 sites. Appending 66 completes a step-22 progression only in the first word. This proves sharpness for contiguous suffix length. It leaves open whether another encoding needs fewer states. [Lean proof and native cross-check](../../lab/cutoff22-23-55/gap-history.md)
+
+**Verifier erratum (`verified`).** A 32-bit intermediate in the older dump reader could overflow for large certificate parameters. At $k=3$, $D=1$, the word `110110110` has six occupied sites and avoids three consecutive ones. A formerly accepted dump claimed an inequality which for this word reduces to $10{,}800{,}000{,}000\le10{,}600{,}000{,}000$. The repaired reader rejects that dump. It also rechecked the archived four-term cutoff-22 dump and recovered its 95,095,130 transitions and additive constant 318. The numerical upper bound retains its computer-assisted evidence label. [Reader and file format](../../grok-dossier/lab/prefix_cert/README.md) · [Regression cases](../../lab/tests/test_prefix_dump.py)
+
 ## Section 7 — finite uniqueness, prior art and evidence
+
+The AS15 priority review compares the prescribed-pair theorem with earlier work on distance graphs, coverings by translates, random step lists and finite fields. The exact pair formula and the fixed-cardinality minimax formulation each retain unverified historical priority. [Source-by-source comparison](../../docs/NOVELTY_GATE.md#as15-and-the-two-meanings-of-a-prescribed-pair)
 
 | Object | Result and evidence | Scope of priority |
 |---|---|---|

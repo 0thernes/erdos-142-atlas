@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["IntervalMaximum", "CutoffWindow", "SaturationEndpoints", "CertificateGap", "FiniteFrontier", "VerifyFiniteAxioms"]
+defaultTargets = ["IntervalMaximum", "CutoffWindow", "SaturationEndpoints", "CertificateGap", "GapHistory", "FiniteFrontier", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -24,6 +24,9 @@ name = "SaturationEndpoints"
 
 [[lean_lib]]
 name = "CertificateGap"
+
+[[lean_lib]]
+name = "GapHistory"
 
 [[lean_lib]]
 name = "FiniteFrontier"
