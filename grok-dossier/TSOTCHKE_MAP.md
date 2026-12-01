@@ -129,7 +129,7 @@ Direct certificates for N = 26 did not finish in this round. They are not needed
 - r₃(1..100) agrees with OEIS A003002 at every N (3 min 55 s).
 - c_{r₃} agrees with A262347 at every N computed.
 - Every coefficient agrees exactly with Neon's two C++ counters (`tail_logconcavity_58_66.csv`, `tail_logconcavity_omp_63_69.csv`; N=58..69) and with Astra's `validated.json` (N=58..60, 70..75). So every row 58..75 now has at least two implementations, and rows past 75 have one.
-- The Eshkol counter (`TC_N=58 TC_TMIN=17 $E/bin/eshkol-run -r top_coeffs.esk`) reproduces N=58 = (34226, 187, 2) in 233 s, N=59 = (85112, 500, 4) in 362 s, N=63 = (33485, 162, 2) in 761 s and N=64 = (86719, 408, 4) in 1645 s; N=65 was still running when the loop was stopped. More rows are in `results/eshkol_top_coeffs.out`.
+- The Eshkol counter (`TC_N=58 TC_TMIN=17 $E/bin/eshkol-run -r top_coeffs.esk`) reproduces N=58 = (34226, 187, 2) in 233 s, N=59 = (85112, 500, 4) in 362 s, N=63 = (33485, 162, 2) in 761 s and N=64 = (86719, 408, 4) in 1645 s; N=65 was still running when the loop was stopped. More rows are in `tsotchke-lab/results/eshkol_top_coeffs.out`.
 
 Top-index test: c_{r−1}² ≥ c_r·c_{r−2}. "ratio" = c_{r−1}²/(c_r·c_{r−2}).
 
@@ -162,12 +162,12 @@ Top-index test: c_{r−1}² ≥ c_r·c_{r−2}. "ratio" = c_{r−1}²/(c_r·c_{r
 | 82 (new) | 23 | 1878828 | 14856 | 10 | yes | 11.7467 | PASS |
 | 84 (new) | 24 | 110811 | 416 | 1 | yes | 1.5617 | PASS |
 
-My C counter covers 58..84 and the Eshkol counter re-counts the rows listed in `results/eshkol_top_coeffs.out`.
+My C counter covers 58..84 and the Eshkol counter re-counts the rows listed in `tsotchke-lab/results/eshkol_top_coeffs.out`.
 
 - The top-index failures occur only just after r₃ steps up: 58, 59 (r₃ = 19), 63..65 (r₃ = 20) and 74 (r₃ = 22).
 - There was no failure after the 71 step (r₃ = 21), and none at any computed N in 75..84. That includes the steps at 82 (r₃ = 23, ratio 11.75) and 84 (r₃ = 24, ratio 1.56, with a single maximum set).
 - So "failure right after a step" is not a rule: three of the six steps from 58 to 84 (71, 82, 84) pass.
-- N = 83 was still running in the background at the time of writing (`nohup`, log `results/c_lc_a.out`).
+- N = 83 was still running in the background at the time of writing (`nohup`, log `tsotchke-lab/results/c_lc_a.out`).
 - N = 74 fails narrowly: ratio 0.9762, with a single maximum set.
 - Prior-art boundary: A051013 stops at N ≤ 80 and A262347 at N ≤ 140, so the c_r values are known. The c_{r−1} and c_{r−2} counts and the log-concavity verdicts are coefficient-level data the novelty checklist lists as not covered. Wider literature was not searched.
 
@@ -250,7 +250,7 @@ It is slow (15 s at 10 qubits) and offers nothing at these sizes.
 - Positional games with k = 5 at n ≥ 20 were not replayed; Neon's values there remain single-implementation.
 - s₃ and s₄ beyond the proven MILP range above remain single-implementation for minimality. The MILP hit its 600 s per-n cap at s₃ n = 50 and s₄ n = 41 (incumbents 8 and 13, not proven), and I stopped it there. Every witness was checked for validity.
 - The log-concavity tail stopped where the timeout or budget hit (see the table). The next r₃ steps are at N = 82 and 84.
-- SA_R2 at N = 26 was still running as a direct certificate (background `nohup`, log `results/sa_r2_cert_c.out`). U(26) < 13 is already proved by subadditivity, so it can only tighten the value.
+- SA_R2 at N = 26 was still running as a direct certificate (background `nohup`, log `tsotchke-lab/results/sa_r2_cert_c.out`). U(26) < 13 is already proved by subadditivity, so it can only tighten the value.
 - Z₆₄ hit the MILP time limit, so its 24 is a lower bound only.
 - MC25 at m = 5 (Astra: between 42 and 49) and m = 7 were not attempted.
 - No certificate here was formalized in Lean. Round 7 owns Lean CI.

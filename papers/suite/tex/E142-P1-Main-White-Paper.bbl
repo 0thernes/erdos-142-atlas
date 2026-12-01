@@ -1,0 +1,169 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Behrend(1946)]{behrend1946}
+F.~A. Behrend.
+\newblock On sets of integers which contain no three terms in arithmetical
+  progression.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 32\penalty0
+  (12):\penalty0 331--332, 1946.
+\newblock \doi{10.1073/pnas.32.12.331}.
+
+\bibitem[Bloom(2016)]{bloom2016}
+Thomas~F. Bloom.
+\newblock A quantitative improvement for {R}oth's theorem on arithmetic
+  progressions.
+\newblock \emph{Journal of the London Mathematical Society}, 93:\penalty0
+  643--663, 2016.
+\newblock \doi{10.1112/jlms/jdw010}.
+\newblock arXiv:1405.5800.
+
+\bibitem[Bloom and Sisask(2020)]{bloomsisask2020}
+Thomas~F. Bloom and Olof Sisask.
+\newblock Breaking the logarithmic barrier in {R}oth's theorem on arithmetic
+  progressions, 2020.
+\newblock arXiv:2007.03528.
+
+\bibitem[Bloom and Sisask(2023{\natexlab{a}})]{bloomsisask2023a}
+Thomas~F. Bloom and Olof Sisask.
+\newblock The {K}elley--{M}eka bounds for sets free of three-term arithmetic
+  progressions.
+\newblock \emph{Essential Number Theory}, 2:\penalty0 15--44,
+  2023{\natexlab{a}}.
+\newblock \doi{10.2140/ent.2023.2.15}.
+\newblock arXiv:2302.07211.
+
+\bibitem[Bloom and Sisask(2023{\natexlab{b}})]{bloomsisask2023b}
+Thomas~F. Bloom and Olof Sisask.
+\newblock An improvement to the {K}elley--{M}eka bounds on three-term
+  arithmetic progressions, 2023{\natexlab{b}}.
+\newblock arXiv:2309.02353.
+
+\bibitem[Burer and Vandenbussche(2006)]{burervandenbussche2006}
+Samuel Burer and Dieter Vandenbussche.
+\newblock Solving lift-and-project relaxations of binary integer programs.
+\newblock \emph{SIAM Journal on Optimization}, 16:\penalty0 726--750, 2006.
+\newblock \doi{10.1137/040609574}.
+
+\bibitem[Csajb{\'o}k and Nagy(2025)]{csajboknagy2025}
+Bence Csajb{\'o}k and Zolt{\'a}n~L{\'o}r{\'a}nt Nagy.
+\newblock Complete 3-term arithmetic progression free sets of small size in
+  vector spaces and other abelian groups.
+\newblock \emph{Journal of Combinatorial Theory, Series A}, 215:\penalty0
+  106061, 2025.
+\newblock \doi{10.1016/j.jcta.2025.106061}.
+\newblock arXiv:2401.06283.
+
+\bibitem[Elsholtz et~al.(2024)Elsholtz, Hunter, Proske, and
+  Sauermann]{ehps2024}
+Christian Elsholtz, Zach Hunter, Laura Proske, and Lisa Sauermann.
+\newblock Improving {B}ehrend's construction: Sets without arithmetic
+  progressions in integers and over finite fields, 2024.
+\newblock arXiv:2406.12290.
+
+\bibitem[Ergezer(2026)]{ergezer2026}
+Mehmet Ergezer.
+\newblock Witness-split + window-cardinality refinement for $r_3(n)$:
+  Architecture, empirical results, and a structural hard pocket, 2026.
+\newblock arXiv:2606.04016.
+
+\bibitem[Firsching et~al.(2026)Firsching, Lezeau, Mercuri,
+  et~al.]{firsching2026}
+Moritz Firsching, Paul Lezeau, Salvatore Mercuri, et~al.
+\newblock Formal conjectures: An open and evolving benchmark for verified
+  discovery in mathematics, 2026.
+\newblock arXiv:2605.13171.
+
+\bibitem[Green and Tao(2017)]{greentao2017}
+Ben Green and Terence Tao.
+\newblock New bounds for {S}zemer{\'e}di's theorem, {III}: a polylogarithmic
+  bound for $r_4(n)$.
+\newblock \emph{Mathematika}, 63:\penalty0 944--1040, 2017.
+\newblock \doi{10.1112/S0025579317000316}.
+\newblock arXiv:1705.01703.
+
+\bibitem[Kelley and Meka(2023)]{kelleymeka2023}
+Zander Kelley and Raghu Meka.
+\newblock Strong bounds for 3-progressions.
+\newblock In \emph{2023 IEEE 64th Annual Symposium on Foundations of Computer
+  Science (FOCS)}, pages 933--973, 2023.
+\newblock \doi{10.1109/FOCS57990.2023.00059}.
+\newblock arXiv:2302.05537.
+
+\bibitem[Lasserre(2001)]{lasserre2001}
+Jean~B. Lasserre.
+\newblock Global optimization with polynomials and the problem of moments.
+\newblock \emph{SIAM Journal on Optimization}, 11:\penalty0 796--817, 2001.
+\newblock \doi{10.1137/S1052623400366802}.
+
+\bibitem[Leng et~al.(2024)Leng, Sah, and Sawhney]{lengsahsawhney2024}
+James Leng, Ashwin Sah, and Mehtaab Sawhney.
+\newblock Improved bounds for {S}zemer{\'e}di's theorem, 2024.
+\newblock arXiv:2402.17995.
+
+\bibitem[O'Bryant(2011)]{obryant2011}
+Kevin O'Bryant.
+\newblock Sets of integers that do not contain long arithmetic progressions.
+\newblock \emph{The Electronic Journal of Combinatorics}, 18, 2011.
+\newblock \doi{10.37236/546}.
+\newblock arXiv:0811.3057.
+
+\bibitem[Raff and Zeilberger(2009)]{raffzeilberger2009}
+Paul Raff and Doron Zeilberger.
+\newblock Finite analogs of {S}zemer{\'e}di's theorem, 2009.
+\newblock arXiv:0907.2831.
+
+\bibitem[Raghavan(2026)]{raghavan2026}
+Rushil Raghavan.
+\newblock Improved bounds for 3-progressions, 2026.
+\newblock arXiv:2603.27045, unrefereed preprint.
+
+\bibitem[Rankin(1961)]{rankin1961}
+R.~A. Rankin.
+\newblock Sets of integers containing not more than a given number of terms in
+  arithmetical progression.
+\newblock \emph{Proceedings of the Royal Society of Edinburgh. Section A},
+  65:\penalty0 332--344, 1961.
+\newblock \doi{10.1017/S0080454100017726}.
+
+\bibitem[Roth(1953)]{roth1953}
+K.~F. Roth.
+\newblock On certain sets of integers.
+\newblock \emph{Journal of the London Mathematical Society}, s1-28:\penalty0
+  104--109, 1953.
+\newblock \doi{10.1112/jlms/s1-28.1.104}.
+
+\bibitem[Salem and Spencer(1942)]{salemspencer1942}
+R.~Salem and D.~C. Spencer.
+\newblock On sets of integers which contain no three terms in arithmetical
+  progression.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 28\penalty0
+  (12):\penalty0 561--563, 1942.
+\newblock \doi{10.1073/pnas.28.12.561}.
+
+\bibitem[Sanders(2011)]{sanders2011}
+Tom Sanders.
+\newblock On {R}oth's theorem on progressions.
+\newblock \emph{Annals of Mathematics}, 174:\penalty0 619--636, 2011.
+\newblock \doi{10.4007/annals.2011.174.1.20}.
+
+\bibitem[Sherali and Adams(1990)]{sheraliadams1990}
+Hanif~D. Sherali and Warren~P. Adams.
+\newblock A hierarchy of relaxations between the continuous and convex hull
+  representations for zero-one programming problems.
+\newblock \emph{SIAM Journal on Discrete Mathematics}, 3:\penalty0 411--430,
+  1990.
+\newblock \doi{10.1137/0403036}.
+
+\bibitem[Szemer{\'e}di(1975)]{szemeredi1975}
+E.~Szemer{\'e}di.
+\newblock On sets of integers containing $k$ elements in arithmetic
+  progression.
+\newblock \emph{Acta Arithmetica}, 27:\penalty0 199--245, 1975.
+\newblock \doi{10.4064/aa-27-1-199-245}.
+
+\end{thebibliography}

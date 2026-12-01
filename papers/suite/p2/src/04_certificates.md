@@ -6,7 +6,7 @@
 * **Potential and strict-prefix certificates** (upper bounds for $\beta_k(D)$): a finite set of histories with maximal score $M_D$ for a rational target $p/q$; [P1, Lemma 5.2] (after Raff–Zeilberger [@raffzeilberger2009] for small $D$) turns them into $\beta_3(D)\le p/q$ and [P1, Thm 5.4] into $r_3(n)\le\lfloor(pn+M_D)/q\rfloor$.
 * **Rational LP duals** (Sherali–Adams values [@sheraliadams1990]): an exact rational dual vector whose objective bounds the relaxation; the verifier rebuilds the constraint matrix itself and checks feasibility and objective in rational arithmetic, with no floating point.
 * **SDP rationalisations** (Lasserre [@lasserre2001] and PSD bounds): a rational matrix whose positive semidefiniteness is checked exactly (Cholesky in rationals); the solver run that produced it is not bit-for-bit reproducible, the check is.
-* **DRAT/DRUP proofs** (finite $r_k$ values): checked by `drat-trim`. `drat-trim` is unverified C; the verified chain DRAT → LRAT → `cake_lpr` has **not** been run (gap B3 of [P1, §11]).
+* **DRAT/DRUP proofs** (finite $r_k$ values): checked by `drat-trim` and, since v0.5.0, by the verified chain DRUP → LRAT (`drat-trim -L`) → `cake_lpr` (CakeML, verified in HOL4): 312 of 312 `s VERIFIED UNSAT` (GR206, `grok-dossier/lab/verified_sat/`). The CNF encoder is still unverified (former gap B3 of [P1, §11]).
 * **Lean proofs**: checked by the Lean 4 kernel, with axiom lists printed and a tamper test that must fail.
 
 ## Commands
@@ -20,14 +20,23 @@ Table 3: Verifier commands, run from the repository root. CI runs the Sherali–
 | $\beta_k$, $k\ge4$ (Table 2) | `python -B grok-dossier/beta_ladder/verify_k.py` | agrees with `k_ladder.json` |
 | cutoffs 39–51 | `lab/astra_prefix_crosscheck/check.cpp`, `layers39.cpp` (README there) | `cutoff39.tsv`, `receipt.tsv` |
 | finite $r_k$ proofs | `just verify` (Codex `finite_range.py verify`, `constraint_cores.py verify`) | pass |
-| 312 SAT proofs | Astra's replay (`docs/research/SCIENTIFIC_REVIEW.md`) | 312 hashes match; `drat-trim` accepts |
+| 312 SAT proofs | Astra's replay (`docs/research/SCIENTIFIC_REVIEW.md`); `python grok-dossier/lab/verified_sat/lrat_replay.py` | 312 hashes match; `drat-trim` accepts; `cake_lpr` prints `s VERIFIED UNSAT` 312 times |
+| $\beta_4(22)\le13/31$ (Table 2) | `grok-dossier/lab/prefix_cert/` (`grok_prefix`, `verify_dump`, Neon's `check_upper_flat`; README there) | `UPPER`, `VERIFIED`, `PROVED` with 74,260,271 histories |
+| Lean, kernel-checked finite facts | `bash grok-dossier/lean-core/run.sh` (required CI job `grok-lean-core.yml`) | 70 theorems; `TamperMustFail.lean` rejected |
+| Lean coverage table | `python grok-dossier/lean-coverage/lean_coverage.py` | `LEANCOV_OK`; no dangling Lean reference |
 | Lean, zero-Mathlib library | CI job `lean 4.35.0 kernel audit` (`neon4-dossier/lean`) | builds; axioms within the standard three; tamper test rejected |
-| Lean, Mathlib drafts | `grok-dossier/lean-ci/run_all.sh` | 8 files compile; `TamperMustFail.lean` fails |
+| Lean, Mathlib drafts | `grok-dossier/lean-ci/run_all.sh` | 8 drafts and 3 sorry-free Grok proof files compile; `TamperMustFail.lean` fails |
 | fence audit | `python scripts/lean_sorry_fence_audit.py` | 0 violations |
 | top-coefficient rows (Table 6), counter 1 | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` | `results/c_lc_*.out` |
-| top-coefficient rows, counter 2 | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` | `results/tail_logconcavity_70_92_omp.csv` |
+| top-coefficient rows, counter 2 | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` | `neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv` |
 | interval CNF encoding | `python lab/astra_audit/verify_grok_encoding.py` | the reconstructed CNF matches the Grok logs |
 | register, errata, open issues | `python grok-dossier/tools/make_open_issues.py --check` | no stale file |
+
+## Lean coverage
+
+Every numbered statement and every mathematical erratum of [P1] has a row below saying how much of it the Lean kernel checks. The table is generated and its Lean references are checked for existence on every build.
+
+<!-- include: generated/lean_coverage.md -->
 
 ## How to check without trusting any seat
 

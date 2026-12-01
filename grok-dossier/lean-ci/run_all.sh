@@ -6,7 +6,7 @@ ROOT=$(cd "${1:-../..}" && pwd); HERE=$(cd "$(dirname "$0")" && pwd); W=$HERE/wo
 FILES="opus-dossier/lean/Opus142Vacuity.lean opus-dossier/lean/Opus142Bridge.lean opus-dossier/lean/Opus142Variants.lean
 erdos142-opus-computation/lean_drafts/FV142BridgeB.lean erdos142-opus-computation/lean_drafts/FV142BridgeA.lean
 erdos142-opus-computation/lean_drafts/FV142Variants.lean grok-dossier/lean-ci/proofs/GrokFV142A3.lean
-grok-dossier/lean-ci/proofs/GrokFV142Variants.lean grok-dossier/lean-ci/proofs/GrokStatements.lean
+grok-dossier/lean-ci/proofs/GrokFV142Variants.lean grok-dossier/lean-ci/proofs/GrokStatements.lean grok-dossier/lean-ci/proofs/GrokSandwichLower.lean
 lab/sparse_formal/FormulaAudit.lean
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean opus-dossier/lean/TamperMustFail.lean"
 for f in $FILES; do cp "$ROOT/$f" "$W/"; done

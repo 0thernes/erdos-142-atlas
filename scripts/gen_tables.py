@@ -957,6 +957,10 @@ add("ARZTAB", "error", "Distorted",
     "Prior-art correction to the printed Raff-Zeilberger table: the last listed cutoffs are 17, 8 and 5 for progression lengths 3, 4 and 5 respectively. The online list of periodic constructions is a separate source. Corrects: D01.",
     "Raff and Zeilberger arXiv:0907.2831, Exact Values table; https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html; ASB09",
     "Consult the table and the online constructions separately when comparing priority.", "fixed", "verified")
+add("ANOTATION", "conflict", "Meta",
+    "The prose guide now points to the single paper symbol table. It distinguishes rounding a descriptive approximation to nearest from rounding the endpoints of a rigorous interval outward. Register handoffs use the next-action field. Corrects: GR209.",
+    "docs/NOTATION.md; papers/suite/common/notation.md; papers/suite/tools/check_numbers.py; lab/tests/test_registry_schema.py",
+    "Check interval containment in the printed tables on each rebuild.", "fixed", "verified")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

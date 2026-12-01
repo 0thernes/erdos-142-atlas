@@ -6,7 +6,7 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 
 This atlas studies what happens when the allowable differences are restricted, computes finite extrema, and records which arguments extend to every interval length. Each entry in the claim register identifies its mathematical object, evidence and scope. [Claim register](CLAIMS.md) · [Lean statements and assumptions](FORMALIZATION.md)
 
-- **Status:** working atlas, v0.4.0, 2026-12-01 (Asia/Manila). Erdős #142 remains open; nothing here is human peer-reviewed.
+- **Status:** working atlas, v0.5.0. Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
@@ -16,13 +16,15 @@ This atlas studies what happens when the allowable differences are restricted, c
 
 ---
 
-**Paper series (v0.4.0).** Five papers built from one repository state, Markdown and PDF, in [`papers/suite/`](papers/suite/README.md): [P1 Main White Paper](papers/suite/E142-P1-Main-White-Paper.pdf) · [P2 Methods, Verification and Audit](papers/suite/E142-P2-Methods-Verification-Audit.pdf) · [P3 Navigator](papers/suite/E142-P3-Navigator.pdf) (start here: contents, index, glossary) · [P4 Atlas maps](papers/suite/E142-P4-Atlas.pdf) · [P5 Open Problems, Errata and Risks](papers/suite/E142-P5-Open-Problems-Risk-Register.pdf).
+**Paper series (v0.5.0).** Five papers built from one repository state, Markdown and PDF, in [`papers/suite/`](papers/suite/README.md): [P1 Main White Paper](papers/suite/E142-P1-Main-White-Paper.pdf) · [P2 Methods, Verification and Audit](papers/suite/E142-P2-Methods-Verification-Audit.pdf) · [P3 Navigator](papers/suite/E142-P3-Navigator.pdf) (start here: contents, index, glossary) · [P4 Atlas maps](papers/suite/E142-P4-Atlas.pdf) · [P5 Open Problems, Errata and Risks](papers/suite/E142-P5-Open-Problems-Risk-Register.pdf).
 
 The [frontier addendum](papers/suite/FRONTIER-ADDENDUM.md) identifies 66 exact cutoff entries beyond Raff and Zeilberger’s printed table, compares the contributions from all six research lanes, and gives the limits of the priority search. Its [quantum-walk table](lab/comb042_replay/extremal_supports.tsv) reports five exact observables for every maximum 15-site support in [1,40].
 
 The [atlas academic edition](white-paper/INDEX.md) contains the full text and machine-readable registers. Its appendices include the [review of certified results](docs/research/SCIENTIFIC_REVIEW.md), [27-repository Tsotchke inventory](docs/research/ECOSYSTEM.md) and [contributor evidence record](docs/research/RESEARCH_PROVENANCE.md). Reproduce the publication checks from the [edition verification record](docs/research/EDITION_CHECKS.md). The [repository checklist](repo-checklist/README.md) records the Build Standard audit and its item-level results.
 
 The [local-density specialist paper](papers/local-density/INDEX.md) includes the eleven-format edition, exact finite inequalities and their replay instructions. The [cutoff-doubling study](seats/astra-cutoff-doubling.md) and the [complete size counts for maximal sets through length 40](lab/tsotchke_fit/saturation.md) give the P2 and P6 research updates. The authoring, rendering and validation commands run in this repository on Z:. The workstation’s two I: collections hold the external standards and finished deliveries.
+
+For every $k\ge4$, an inclusion-maximal progression-free set of odd size $s$ in an $N$-site interval satisfies $N\le s(s-1)+1$. The proof explains why a missing midpoint prevents the same argument at $k=3$. The graph-solver audit includes two rejected false certificates and a before-and-after timing comparison on identical inputs. [Parity theorem and finite replay](lab/saturation_endpoints/README.md) · [Solver counterexamples and measurements](lab/mcode_graph_replay.md) · [Repository source inventory](AUDIT_REVIEW.md)
 
 ## Sparse differences and a stronger three-term construction
 

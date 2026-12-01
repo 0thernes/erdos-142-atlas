@@ -6,7 +6,7 @@ A04	pass	matched in README.md	Usage examples	auto
 A05	na	not applicable (flag 'visual' is off)	Demo media	auto
 A06	pass	found: LICENSE	LICENSE	auto
 A07	pass	matched in CHANGELOG.md	CHANGELOG	auto
-A08	pass	VERSION 0.4.0 matches CHANGELOG and CITATION	Semantic version, tags and a single version source	auto
+A08	pass	VERSION 0.5.0 matches CHANGELOG and CITATION	Semantic version, tags and a single version source	auto
 A09	pass	test files found	Automated tests that pass	auto
 A10	pass	workflow runs on push	Informational CI	auto
 A11	pass	matched in .github/workflows/ci.yml	Releases	auto

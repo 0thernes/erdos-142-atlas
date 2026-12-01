@@ -1,23 +1,10 @@
 # Notation and prose style
 
-**Purpose.** One spine for the papers, the atlas and the registers. It fixes the
-symbols and the claim language so a reader can move between files without re-learning
-the notation. It is descriptive, not a gate.
+This guide defines the prose, glyph and claim-language conventions used in the atlas. P1 and P3 include the same source for the mathematical symbols and their definitions. [Canonical symbol table](../papers/suite/common/notation.md)
 
 ## 1. Objects
 
-| Object | Symbol | First-use gloss |
-|---|---|---|
-| extremal `k`-AP-free subset of `[N]` | `r_k(N)` | largest size of `A ⊆ {1,…,N}` with no nonconstant `k`-term AP |
-| bounded-difference extremal function | `f_D(n)` | largest 3-AP-free subset of an `n`-interval with steps `1..D` |
-| bounded-difference density | `β_3(D)` | `lim f_D(n)/n` (subadditive) |
-| all `k`-AP-free subsets | `I_k(N)` | independence polynomial coefficients are `c_j` |
-| cyclic Roth cap | `cap_k(Z_n)` | largest `k`-AP-free subset of `Z_n` |
-| defect | `G_k(N)` | `log(N/r_k(N))` |
-| first-round SA | `SA_R1` or `F(N)` | the full first lift |
-| second-round linear SA | `SA_R2` or `U(N)` | degree-2 linear lift, no PSD |
-| order-`d` Lasserre | `SoS_d` | degree-`d` Boolean moment relaxation |
-| Heisenberg quotient | `H_m` | finite quotient used in the obstruction rung |
+Distinguish the unrestricted interval maximum, the fixed-cutoff maximum, the limiting fixed-cutoff density and the least size of an inclusion-maximal set. Each optimizes a different quantity. When a relaxation appears, identify both its level and its constraints. The symbol table distinguishes the first linear relaxation from its positive-semidefinite lift and from the logarithmic defect.
 
 `r_3` and `r₃` are the same object. In LaTeX papers write `$r_3(N)$`; in Markdown
 prose write `r₃(N)` or backticked `r_3(N)`, but do not mix the two inside one
@@ -49,10 +36,8 @@ paragraph. Same for `β_3` / `β₃`.
 
 ## 4. Fractions, decimals, tables
 
-- Exact values are integers or reduced fractions. Do not decimalise an exact value
-  in a table.
-- Upper bounds may be given as decimals only if rounded **up** and the exact fraction
-  is also present.
+- Print an exact integer or reduced fraction. An accompanying decimal approximation to an exact value may be rounded to nearest.
+- For a bound or interval, include the exact fraction and round the lower endpoint down and the upper endpoint up to the displayed precision. This preserves containment.
 - A table caption names its source file and the number of independent
   implementations. A one-implementation row is marked.
 - Large integers carry thousands separators in prose tables; code prints raw digits.
@@ -68,6 +53,4 @@ paragraph. Same for `β_3` / `β₃`.
 
 ## 6. Open-item wording
 
-Use `open`, `handed off`, `fixed`, `refuted`, `accepted`, or `unknown` exactly. An
-open item names an owner and a next action. A gap with no owner is a blindspot, not
-an open item.
+The finding register accepts five statuses: `open`, `fixed`, `accepted`, `refuted` and `unknown`. Record a handoff in the next-action field and retain the status supported by the evidence. [Register schema](../AGENTS.md)

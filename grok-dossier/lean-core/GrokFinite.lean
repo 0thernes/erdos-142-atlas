@@ -145,4 +145,13 @@ theorem erratum_E24 : 47588195 * 230000000 < 109452849 * 10 ^ 8 ∧
 theorem erratum_E29 : 480612 * 47500000 < 22829073 * 10 ^ 6 ∧
     22829073 * 10 ^ 6 < 480613 * 47500000 := by decide
 
+/-- Paper erratum P-2: each printed per-site upper bound U(N)/N in P1 Table 5 is rounded up,
+so the printed decimal is ≥ the certified value (N = 17, 18, 19, 24, 25). -/
+theorem erratum_P2 :
+    20715833 * 10 ^ 6 ≤ 487432 * 17 * 2500000 ∧
+    43538257 * 10 ^ 6 ≤ 483759 * 18 * 5000000 ∧
+    22829073 * 10 ^ 6 ≤ 480613 * 19 * 2500000 ∧
+    57044927 * 10 ^ 6 ≤ 475375 * 24 * 5000000 ∧
+    118697327 * 10 ^ 6 ≤ 474790 * 25 * 10 ^ 7 := by decide
+
 end GrokFinite

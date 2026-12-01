@@ -6,7 +6,7 @@
 
 **What is new, and how new.** Everything new is finite or method-level ([P1, §7]): exact bounded-difference densities $\beta_3(D)$ through $D=51$ and $\beta_4(D)$ for $D\le21$; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; a certified bound below $N/2$ for second-round Sherali–Adams from $N=17$; and three short theorems tying the bounded-difference ladder to $r_3$ [P1, §5]. None of it bears on the asymptotic question except as context. Several earlier "new" claims turned out to be rediscoveries; they are recorded as such ([P1, §8]).
 
-**How it is checked.** By machine: exact-arithmetic certificates with separately written verifiers, SAT proofs checked by `drat-trim`, Lean 4 kernel checks, fixed-point CI and SHA-256 manifests ([P2]). "Certified" in this series means a machine-checked certificate, never human review. No human mathematician has refereed any argument.
+**How it is checked.** By machine: exact-arithmetic certificates with separately written verifiers, SAT proofs checked by `drat-trim` and by the formally verified checker `cake_lpr`, Lean 4 kernel checks, fixed-point CI and SHA-256 manifests ([P2]). "Certified" in this series means a machine-checked certificate, never human review. No human mathematician has refereed any argument.
 
 **What is wrong or open.** Every known error is kept with its status ([P5, §3]); every conflict between seats has a decision or a handoff ([P5, §4]); the open mathematical questions are ranked in [P5, §1]; the owner-only actions (DOI, archival identifiers, signed tags) are in [P5, §6].
 

@@ -1,0 +1,33 @@
+\begin{thebibliography}{4}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bloom and Sisask(2023)]{bloomsisask2023b}
+Thomas~F. Bloom and Olof Sisask.
+\newblock An improvement to the {K}elley--{M}eka bounds on three-term
+  arithmetic progressions, 2023.
+\newblock arXiv:2309.02353.
+
+\bibitem[Ergezer(2026)]{ergezer2026}
+Mehmet Ergezer.
+\newblock Witness-split + window-cardinality refinement for $r_3(n)$:
+  Architecture, empirical results, and a structural hard pocket, 2026.
+\newblock arXiv:2606.04016.
+
+\bibitem[Kelley and Meka(2023)]{kelleymeka2023}
+Zander Kelley and Raghu Meka.
+\newblock Strong bounds for 3-progressions.
+\newblock In \emph{2023 IEEE 64th Annual Symposium on Foundations of Computer
+  Science (FOCS)}, pages 933--973, 2023.
+\newblock \doi{10.1109/FOCS57990.2023.00059}.
+\newblock arXiv:2302.05537.
+
+\bibitem[Raghavan(2026)]{raghavan2026}
+Rushil Raghavan.
+\newblock Improved bounds for 3-progressions, 2026.
+\newblock arXiv:2603.27045, unrefereed preprint.
+
+\end{thebibliography}

@@ -2,7 +2,7 @@
 ### Progression-free sets in intervals: asymptotic bounds, exact finite results and machine-checked proofs
 
 **Author:** Alexander S. Donahue (0thernes)  
-**Version:** 0.4.0 · **Date:** 2026-12-01  
+**Version:** 0.5.0 · **Date:** 2026-12-01  
 **Distribution:** Original atlas material is available under Apache-2.0. Sequence data from The Online Encyclopedia of Integer Sequences and adaptations retain CC BY-SA 4.0. [OEIS](https://oeis.org/) · [Source and third-party terms](https://github.com/0thernes/erdos-142-atlas/blob/main/NOTICE)  
 **Status:** Unrefereed working paper. Erdős #142 remains open.
 

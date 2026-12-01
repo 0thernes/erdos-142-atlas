@@ -1,0 +1,39 @@
+id	source	statement	status	lean	since	note
+L5.1	P1 §5	Lemma 5.1, existence of $\beta_k(D)$ (subadditivity, Fekete)	proved	grok-dossier/lean-ci/proofs/GrokStatements.lean: GrokStmt.f_subadditive, GrokStmt.tendsto_beta, GrokStmt.beta_le_div	v0.5.0	Mathlib; CI job grok-lean-ci
+L5.2	P1 §5	Lemma 5.2, strict-prefix reduction	partial	lab/atlas_review_20261130/StrictPrefix28.lean: strictBound_to_all (D = 28 instance); lab/atlas_review_20261130/FiveTermCutoffs.lean (k = 5, D = 7)	v0.4.0	general $k,D$ not stated in Lean
+T5.3	P1 §5	Theorem 5.3, the sandwich bounds for $\beta_3(D)$ in terms of $r_3$	proved	GrokStmt.thm5_3 (both halves: GrokStmt.sandwich_lower, GrokStmt.sandwich_upper)	v0.5.0	lower half by the periodic block construction; axioms propext, Classical.choice, Quot.sound
+T5.4	P1 §5	Theorem 5.4, finite certificate inequality $q\,f_{k,D}(n)\le pn+M$	partial	GrokStmt.Stmt_Cert (statement); StrictPrefix28.cutoff28_interval and FiveTermCutoffs.cutoff7_interval (instances, conditional on the enumeration)	v0.4.0	certificates themselves checked by C++ verifiers, not in Lean
+T5.5	P1 §5	Theorem 5.5, no power law: $\log(1/\beta_3(D))=o(\log D)$	statement	GrokStmt.Stmt_Thm5_5; ingredients proved: GrokFV142Variants.maxCard_three_isLittleO, behrend_maxCard_three, three_noPowerLaw, GrokStmt.sandwich_lower	v0.5.0	all ingredients, including the Thm 5.3 lower half, are proved; the final asymptotic assembly is not
+T5.6	P1 §5	Theorem 5.6, certified ladder of $\beta_3(D)$	partial	GrokFinite.beta3_52_lower and beta3_52_bracket (decide); lean/FiniteFrontier.lean: period28_free_27, period52_free_51 (decide, witnesses at D = 27 and 51); CyclicDensity.word19_free (beta3(19) witness); StrictPrefix28 (D=28)	v0.5.0	most rungs are checked by independent C++/Rust verifiers only
+P5.7	P1 §5	Proposition 5.7, the D=12 Roth escape	partial	GrokFinite.roth_escape_margin (decide; arithmetic margin)	v0.5.0	beta3(12) itself rests on the certificate verifier
+P5.8	P1 §5	Proposition 5.8, $r_3/r_m\to0$ for $m\ge65$ under Raghavan's bound	statement	GrokStmt.Stmt_Prop5_8 (hypothesis FV142V.RaghavanBound)	v0.5.0	depends on an unrefereed analytic bound; proof needs real-analysis estimates not yet written
+C5.9	P1 §5	Corollary 5.9, some $j\le64$ has $\liminf r_j/r_{j+1}=0$	statement	GrokStmt.Stmt_Cor5_9	v0.5.0	follows from Prop 5.8 by telescoping; not yet proved in Lean
+T5.10	P1 §5	Theorem 5.10, first-round Sherali–Adams value $4N/7$	partial	neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean: sa2_full_four_sevenths_barrier (feasible point, lower bound)	v0.4.0	the matching dual (upper) certificate is checked in exact rationals by Python, not Lean
+T5.11	P1 §5	Theorem 5.11, first PSD separation	not formalizable now	-	-	the separating value comes from a floating-point SDP solve; no exact PSD certificate exists to check
+L5.12	P1 §5	Lemma 5.12, subadditivity of $U$	open	-	-	formalizable; needs an LP-value definition of $U(N)$ in Lean (planned)
+T5.13	P1 §5	Theorem 5.13, $U(N)<N/2$ for $N\ge17$; limit $\le123372457/260000000$	partial	GrokFinite.sa2_26 (decide; arithmetic of the bound)	v0.5.0	dual certificates (exact rationals) checked by Python verifiers; a Lean certificate checker is feasible but not written
+P5.14	P1 §5	Proposition 5.14, order-two Lasserre	not formalizable now	-	-	numerical SDP equality; no rational certificate
+P5.15	P1 §5	Proposition 5.15, the integer-dimension ripple is not real	not formalizable now	-	-	statement about floating-point solver output
+P5.16	P1 §5	Proposition 5.16, opposite regime $N\le2k$	partial	grok-dossier/lean-core/GrokFinite.lean: prop516_* (decide, every instance with k ≤ 5); lean/FiniteFrontier.lean: r_4_7, r_5_9 (decide)	v0.5.0	general $k$ by paper proof only
+T5.17	P1 §5	Theorem 5.17, saturation numbers $s_3$, $s_4$	partial	neon4-dossier/lean/Neon4Erdos142/Saturation.lean, Base4Saturation.lean, Base5Saturation4.lean, ExactWitnesses.lean	v0.4.0	combinatorial constructions proved; asymptotic packaging not
+T5.18	P1 §5	Theorem 5.18, library bridge (`APFree` and `IsAPOfLength`)	proved	neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean: oai_eq_fc_of_ge_two	v0.4.0	core Lean, five kernels (Neon C32)
+P5.19	P1 §5	Proposition 5.19, the unconstrained statement is a tautology	proved	FormalAudit.tautology_exploit_unconstrained_asymptotic	v0.4.0	
+P5.20	P1 §5	Proposition 5.20, false comment in the patched statement	proved	neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean: nat_log2_truncation_not_harmless_for_relOne	v0.4.0	
+P5.21	P1 §5	Proposition 5.21, Heisenberg versus abelian, order 64	not formalizable now	-	-	exhaustive search over subsets of a 64-element group; kernel check needs a compact certificate format (none yet)
+P5.22	P1 §5	Proposition 5.22, Maker–Breaker 3-AP game	not formalizable now	-	-	game-tree search output; same obstacle as 5.21
+E12	P1 §8	erratum E12, the integer $27^{11}$	decide	GrokFinite.erratum_E12	v0.5.0	
+E19	P1 §8	erratum E19, $r_4(7)=5$ refutes the OP01 formula	decide	GrokFinite.erratum_E19	v0.5.0	
+E24	P1 §8	erratum E24, rounding direction of 109452849/230000000	decide	GrokFinite.erratum_E24	v0.5.0	
+E29	P1 §8	erratum E29, rounding direction of 22829073/47500000	decide	GrokFinite.erratum_E29	v0.5.0	
+E13	P1 §8	erratum E13, twin sets allow $A=B$	not formalizable now	-	-	definitional wording in prose; nothing to check beyond the corrected definition
+E14	P1 §8	erratum E14, 11 values listed for 17 values of $N$	not formalizable	-	-	bookkeeping error in a table
+E21	P1 §8	erratum E21, $s_3(N)\le4\sqrt N$	partial	see T5.17	v0.4.0	the corrected bound is part of Thm 5.17
+E07	P1 §8	erratum E07, ripple refuted	not formalizable now	-	-	see P5.15
+E10	P1 §8	erratum E10, the EHPS constant	not formalizable now	-	-	real constant from an analytic optimisation
+EPROV	P1 §8	errata E01-E06, E08, E09, E11, E15-E18, E20, E22, E23, E25-E28, E30-E32 and P-1, P-3-P-6 (24 + 5 rows)	not formalizable	-	-	priority, citation, licence, provenance or process statements, not mathematics
+P-2	P1 §8	paper erratum P-2, upper-bound decimals rounded down	decide	GrokFinite.erratum_P2	v0.5.0	the five printed per-site bounds are ≥ the certified fractions; every printed bound is also re-checked by papers/suite/tools/check_numbers.py
+P-7	P1 §8	paper erratum P-7, limit bound from $N=26$	decide	GrokFinite.sa2_26	v0.5.0	
+B3.22L	P1 Tab. 2	$11/27\le\beta_4(22)$ (periodic word)	decide	GrokFinite.beta4_22_lower, beta4_22_word_not_free_at_27	v0.5.0	
+B3.22U	P1 Tab. 2	$\beta_4(22)\le13/31$	partial	GrokFinite.beta4_22_bracket (arithmetic only)	v0.5.0	certificate checked by three C++ programs, none formally verified
+RKFIN	P1 Tab. 3	finite values of $r_k(N)$	partial	GrokFinite r3_1 … r3_12, r4_1 … r4_11, r5_1 … r5_11 (decide); larger N by cake_lpr-verified UNSAT proofs (312/312)	v0.5.0	cake_lpr is HOL4-verified but outside Lean; the CNF encoder is trusted
+FC142	P1 §5	Erdős #142 itself (patched statement)	statement	lean/ (patched statement; depends on sorryAx)	v0.4.0	the open problem

@@ -47,8 +47,11 @@ def appendices(source_commit):
     commit = git("rev-parse", "--verify", "--end-of-options", source_commit + "^{commit}").decode().strip()
     paths = git("ls-tree", "-rz", "--name-only", commit).decode("utf-8").split("\0")
     engine = "xelatex" if shutil.which("xelatex") else "tectonic"
-    environment = ", ".join([tool_version(["pandoc", "--version"]), tool_version([engine, "--version"]),
-                             tool_version(["dot", "-V"]), "Python " + platform.python_version()])
+    versions = [tool_version(["pandoc", "--version"]), tool_version([engine, "--version"])]
+    if shutil.which("bibtex"):
+        versions.append(tool_version(["bibtex", "--version"]))
+    versions += [tool_version(["dot", "-V"]).replace("dot - graphviz version", "Graphviz dot"), "Python " + platform.python_version()]
+    environment = ", ".join("`" + v.replace("`", "'") + "`" for v in versions)
     documents = {}
     cited_paths = set()
     for paper, groups in ITEMS.items():

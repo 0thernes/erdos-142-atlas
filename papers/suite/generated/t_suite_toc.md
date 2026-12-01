@@ -62,7 +62,8 @@ Table: Every numbered section of the five papers, generated from their sources b
 | P2 | 4 | Certificates and how to check them |
 | P2 | 4.1 | &nbsp;&nbsp;&nbsp;Formats |
 | P2 | 4.2 | &nbsp;&nbsp;&nbsp;Commands |
-| P2 | 4.3 | &nbsp;&nbsp;&nbsp;How to check without trusting any seat |
+| P2 | 4.3 | &nbsp;&nbsp;&nbsp;Lean coverage |
+| P2 | 4.4 | &nbsp;&nbsp;&nbsp;How to check without trusting any seat |
 | P2 | 5 | Auditing and cross-model review |
 | P2 | 5.1 | &nbsp;&nbsp;&nbsp;Independent implementations |
 | P2 | 5.2 | &nbsp;&nbsp;&nbsp;Cross-model review |

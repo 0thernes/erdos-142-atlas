@@ -186,3 +186,12 @@ Newest entries go at the bottom. Never edit or delete an entry. If an entry is w
 - AX09 (signed tags) added to `grok-dossier/alex_only.tsv`; AX01 now covers v0.4.0 and the series.
 - Shared files, minimal edits: `VERSION` 0.4.0, `CITATION.cff` (version, date-released), `CHANGELOG.md` (0.4.0), `README.md` (status line; paper-series line), `docs/index.md`, `docs/verification.md` (B02 row), `.github/workflows/ci.yml` (release `SHA256SUMS` includes `papers/suite`), `docs/GROK_COMPLIANCE_REPORT.md` (re-scored).
 - **Handoffs, unchanged from parts 1–2:** every handed-off row in `grok-dossier/OPEN_ISSUES_REGISTER.md` names its owning lane and the exact correction (sweep OI03–OI08, OI11, OI22, OI23, OI30–OI32; errata E07, E08, E10, E11, E19, E21, E22, E24, E26–E29, E32; conflicts CP08, CP23). Several of those lanes have uncommitted edits in the maintainer's Z: working tree; Grok did not touch, stash or commit them. Z: local `main` cannot fast-forward until those lanes commit.
+
+## 2026-11-30 PT: Grok v0.5.0, part 4 — β₄(22), verified SAT, Lean coverage, retypeset papers
+- GR205: $\beta_4(22)\le13/31$ (was $7/16$), positive-prefix certificate with three agreeing checkers (Grok, Neon's unmodified `check_upper_flat`, an independent dump verifier). `grok-dossier/lab/prefix_cert/`.
+- GR206: `cake_lpr` accepts all 312 nontrivial UNSAT proofs (Gold item 13 closed). `grok-dossier/lab/verified_sat/`.
+- GR204, GR207: sorry-free Lean replacements for two of the eight Mathlib-draft sorries (handed to the owner, not applied); `grok-dossier/lean-core/` (70 kernel `decide` facts, required workflow `grok-lean-core.yml`); `GrokStatements.lean` (Lemma 5.1, Thm 5.3 upper half proved; Thm 5.3, 5.4, 5.5, Prop 5.8, Cor 5.9 stated).
+- GR208: papers retypeset from generated `amsart` LaTeX with BibTeX; shared notation table; number and glyph checks; Lean coverage table (`grok-dossier/lean-coverage/`).
+- r₃(212): a time-boxed SAT attempt (kissat, CaDiCaL, 4 h) runs on the box; nothing is claimed from it. `grok-dossier/lab/r3_212/`.
+- Shared files, minimal edits: `VERSION` 0.5.0, `CITATION.cff` (version), `CHANGELOG.md` (0.5.0), `docs/GROK_COMPLIANCE_REPORT.md` (v0.5.0 column), `.github/workflows/grok-lean-core.yml` (coverage check).
+- **Not fixed:** `CHANGELOG.md` carries a second `## Unreleased` heading and a `## [Unreleased]` heading below 0.3.0 (older lane entries appended out of order); left in place because the entries' release membership is not recorded.

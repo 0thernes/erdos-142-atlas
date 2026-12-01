@@ -2,9 +2,9 @@ Table: Consolidated errata and their status. Source: `grok-dossier/errata_status
 
 | id | recorded | status | owner | note |
 |---|---|---|---|---|
-| E01 | 0.3.5 | fixed | Atlas owners; MCode; Neon | priority for beta_3(13..17), beta_4(7..8), beta_6(1..4) withdrawn; these are in Raff-Zeilberger 2009 (GR119) |
-| E02 | 0.3.5 | fixed | Atlas owners; Neon | I_3 'extended to 52' lies inside OEIS A051013 (to 80) (GR120) |
-| E03 | 0.3.5 | fixed | MCode | cap_3(Z_n) values are in OEIS A304884 (GR121) |
+| E01 | 0.3.5 | fixed | Atlas owners; MCode; Neon | priority for β₃(13..17), β₄(7..8), β₆(1..4) withdrawn; these are in Raff-Zeilberger 2009 (GR119) |
+| E02 | 0.3.5 | fixed | Atlas owners; Neon | $I_3$ 'extended to 52' lies inside OEIS A051013 (to 80) (GR120) |
+| E03 | 0.3.5 | fixed | MCode | cap₃(Z_n) values are in OEIS A304884 (GR121) |
 | E04 | 0.3.5 | fixed | Atlas owners | A262347 reaches 140, not 108 (GR122) |
 | E05 | 0.3.5 | fixed | Neon | Csajbok-Nagy theorem no longer labelled a new resolution; C18 relabelled and credited |
 | E06 | 0.3.5 | fixed | Atlas owners | MYTHS M20 'order of magnitude unknown' now marked TRUE |
@@ -20,9 +20,9 @@ Table: Consolidated errata and their status. Source: `grok-dossier/errata_status
 | E16 | 0.3.6 | fixed | Grok | top-coefficient data credited to OEIS A334187 (rows n ≤ 70) |
 | E17 | 0.3.6 | fixed | Grok | seat table changed without regenerating FINDINGS.tsv broke the register fixed point; regenerated |
 | E18 | 0.3.6 | fixed | Grok (shared script, minimal edit) | scripts/make_standard_docs.py reads VERSION |
-| E19 | 0.3.6 | handed off | Codex/OpenCode lane | residual: lab/EXPERIMENTS_2026-11-30.md:9 still states r_k(N) = N-1 for k ≥ ceil((N+1)/2) (OI05) |
+| E19 | 0.3.6 | handed off | Codex/OpenCode lane | residual: lab/EXPERIMENTS_2026-11-30.md:9 still states rₖ(N) = N-1 for k ≥ ceil((N+1)/2) (OI05) |
 | E20 | 0.3.6 | not fixable | Grok | E12 erratum text quotes the same integer twice; the original wrong value is not recoverable; E12 is fixed regardless |
-| E21 | 0.3.6 | handed off | Neon lane | C18 should state s_3(N) ≤ 2 sqrt(N) (OI06) |
+| E21 | 0.3.6 | handed off | Neon lane | C18 should state s₃(N) ≤ 2 sqrt(N) (OI06) |
 | E22 | 0.3.6 | handed off | MCode lane | MC25 reading control-dependent at order 64 (OI07) |
 | E23 | 0.3.6 | fixed | Grok | grok-dossier/README.md 'nothing was pushed' line replaced |
 | E24 | 0.3.6 | handed off | Grok; Astra lane | fixed in Grok files; Astra exports still print 0.47588195 (OI03, GR196) |

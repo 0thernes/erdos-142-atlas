@@ -10,6 +10,13 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 - Proved the general cutoff-density inequalities and the exact threshold for agreement with unrestricted progression avoidance in a finite window. [Lean proof and boundary example](lean/CutoffWindow.md)
 - Isolated named-volume previews, checked the five PDFs against their artifact paths and build revisions before publication, and batched the Git blob replay. The academic PDF now links its table of contents to its chapter bookmarks. [Five-volume build](papers/suite/README.md) · [Academic edition](white-paper/INDEX.md)
 
+## 0.5.0 — 2026-11-30 (US Pacific)
+
+- Improved the upper bound for four-term progressions at cutoff 22 to $\beta_4(22)\le13/31$ (was $7/16$), with three agreeing checkers; the interval is now $[11/27,13/31]$. [Certificate and checks](grok-dossier/lab/prefix_cert/RESULTS.md)
+- Checked all 312 SAT proofs behind the finite $r_k$ upper bounds with the formally verified checker `cake_lpr` (312 of 312 verified). [Record](grok-dossier/lab/verified_sat/README.md)
+- Added 70 kernel-checked finite facts in core Lean (values of $r_3,r_4,r_5$, the $\beta_3(52)$ and $\beta_4(22)$ witnesses, Proposition 5.16 instances, the arithmetic of errata E12, E19, E24, E29 and P-2) in a dedicated CI job, and Lean proofs of Lemma 5.1 and the upper half of Theorem 5.3. [Lean core](grok-dossier/lean-core/), [statements](grok-dossier/lean-ci/proofs/GrokStatements.lean)
+- Published a Lean coverage table for every numbered statement and mathematical erratum of the main paper, with existence checks for every cited Lean name. [Coverage](grok-dossier/lean-coverage/COVERAGE.md)
+- Retypeset the five papers from generated LaTeX (`amsart`, theorem environments, cross-reference links, BibTeX bibliography), with one shared notation table, a plain-language summary at the top of each abstract, and mechanical checks of glyphs and of every printed decimal including rounding direction (one lower interval end fixed). [Papers](papers/suite/README.md)
 - Added `lean/FiniteFrontier.lean`: kernel-checked period-28/52 witnesses, their densities, and four small opposite-regime values, with a `#print axioms` receipt (`propext` only) in `lean/VerifyFiniteAxioms.lean`; P1 now carries claim 19 and a finite-Lean section.
 - Added `docs/NOTATION.md`, the symbols/glyphs/LaTeX/claim-language spine, and linked it from the README and docs index.
 

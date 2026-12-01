@@ -1,0 +1,1099 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{TeX Gyre Pagella}
+  \setmonofont[]{DejaVu Sans Mono}
+  \setmathfont[]{TeX Gyre Pagella Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage{etoolbox}
+\usepackage{graphicx}\graphicspath{{../}}
+\usepackage{newunicodechar}\newunicodechar{₀}{\ensuremath{_{0}}}\newunicodechar{₁}{\ensuremath{_{1}}}\newunicodechar{₂}{\ensuremath{_{2}}}\newunicodechar{₃}{\ensuremath{_{3}}}\newunicodechar{₄}{\ensuremath{_{4}}}\newunicodechar{₅}{\ensuremath{_{5}}}\newunicodechar{₆}{\ensuremath{_{6}}}\newunicodechar{₇}{\ensuremath{_{7}}}\newunicodechar{₈}{\ensuremath{_{8}}}\newunicodechar{₉}{\ensuremath{_{9}}}\newunicodechar{ₖ}{\ensuremath{_{k}}}\newunicodechar{ₘ}{\ensuremath{_{m}}}\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\usepackage{amsthm}
+\theoremstyle{plain}\newtheorem*{eplain}{\gname}
+\theoremstyle{definition}\newtheorem*{edefn}{\gname}
+\theoremstyle{remark}\newtheorem*{eremark}{\gname}
+\newcommand{\gname}{}
+\AtBeginEnvironment{longtable}{\footnotesize}
+\usepackage{xurl}
+\usepackage{graphicx}
+\setlength{\emergencystretch}{3em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.5.0 — P4 Atlas: Maps, Taxonomy and Entity Model}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={An Atlas of the Erdős \#142 Atlas: Taxonomy, Entity Model, Relationship and Dependency Graphs, and Charts of the Research Registers},
+  pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{An Atlas of the Erdős \#142 Atlas: Taxonomy, Entity Model,
+Relationship and Dependency Graphs, and Charts of the Research
+Registers}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Erdős \#142 Atlas paper series, P4 (atlas release v0.5.0)}
+\author{Alexander S. Donahue}
+\thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
+\date{30 November 2026 (US Pacific, UTC−8)}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\textbf{In brief.} A map of the atlas: how its findings, bounds,
+sources, seats and evidence files relate, drawn as a taxonomy, an entity
+model and graphs generated directly from the registers. It contains no
+new mathematics.
+
+The Erdős \#142 atlas is a repository of 1,549 tracked files, 210
+commits and several interlocking registers kept by AI research seats
+under one maintainer. This paper maps it. It gives (i) a taxonomy of the
+repository and of the research space (zones, bounds, portals); (ii) an
+entity--relationship model of the registers (findings, bounds, zones,
+portals, conflicts, errata, sweep items, decisions, owner actions,
+sources, artifacts, certificates, releases, papers, deduplicated
+claims); (iii) the dependency graph of the theorems of the main white
+paper {[}P1{]}; (iv) the cross-reference graph of the findings register,
+aggregated by owning lane; and (v) charts of the registers' contents.
+Every table and figure is generated by
+\texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}
+from tracked files at the build commit
+\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}, and its caption names
+the source. Nothing in this paper is a mathematical result; it is a map,
+and its counts change when the registers change.
+
+\textbf{Keywords:} research atlas; knowledge graph; entity--relationship
+model; provenance; Erdős problems; arithmetic progressions.
+
+\textbf{MSC 2020:} 11B25 (primary); 68P20, 05C90 (secondary).
+\end{abstract}
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\newpage
+
+\section{Taxonomy}\label{taxonomy}
+
+\subsection{The repository}\label{the-repository}
+
+Figure 1 sorts the repository into five lanes: the canonical atlas (the
+four registers, the lab, scripts, Lean, docs), the seat dossiers, the
+prior work kept in place, the papers, and the standards and checks.
+Table 1 counts tracked files by top-level directory.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_taxonomy.pdf}
+\caption{Repository taxonomy by lane. Generated from
+\texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}
+(graphviz); file counts from \texttt{git ls-\allowbreak{}files}.}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6806}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2994}}@{}}
+\caption{Tracked files by top-level directory. Source:
+\texttt{git ls-\allowbreak{}files} at the build commit.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+directory
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+files
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+directory
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+files
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{erdos142-\allowbreak{}opus-\allowbreak{}computation} & 263 \\
+\texttt{lab} & 245 \\
+\texttt{grok-\allowbreak{}dossier} & 217 \\
+\texttt{research\_\allowbreak{}notes} & 186 \\
+\texttt{papers} & 154 \\
+\texttt{neon4-\allowbreak{}dossier} & 109 \\
+\texttt{(root files)} & 74 \\
+\texttt{scripts} & 46 \\
+\texttt{seats} & 46 \\
+\texttt{mcode-\allowbreak{}lab} & 44 \\
+\texttt{opus-\allowbreak{}dossier} & 35 \\
+\texttt{tsotchke} & 32 \\
+\texttt{docs} & 31 \\
+\texttt{white-\allowbreak{}paper} & 19 \\
+\texttt{.\allowbreak{}github} & 10 \\
+\texttt{lean} & 10 \\
+\texttt{google-\allowbreak{}ai-\allowbreak{}search} & 9 \\
+\texttt{repo-\allowbreak{}checklist} & 7 \\
+\texttt{erdos142-\allowbreak{}codex-\allowbreak{}computation} & 6 \\
+\texttt{.\allowbreak{}cursor} & 1 \\
+\texttt{LICENSES} & 1 \\
+\texttt{data} & 1 \\
+\texttt{evals} & 1 \\
+\texttt{examples} & 1 \\
+\texttt{reports} & 1 \\
+\end{longtable}
+
+\subsection{The research space}\label{the-research-space}
+
+The atlas divides the possibility space of \#142 into \emph{zones}
+(lenses on the problem), \emph{bounds} (every published or computed
+bound with its shape and label) and \emph{portals} (adjacent problems
+with a stated distance and risk). At this build there are 80 zones, 121
+bound-zoo rows and 88 portals.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1645}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2741}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3359}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0598}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1457}}@{}}
+\caption{The atlas zones (lenses). Source:
+\texttt{ZONES.\allowbreak{}csv}.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+zone
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+lens
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+core question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+yield
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+status
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+zone
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+lens
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+core question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+yield
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+status
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Everything & bound zoo & What is the whole landscape? & H & mapped \\
+Everything & method zoo & What is the whole landscape? & H & mapped \\
+Everything & people/citation graph & What is the whole landscape? & H &
+mapped \\
+Everything & status/prize map & What is the whole landscape? & H &
+mapped \\
+Anything & cap sets & What adjacent result can be imported? & H &
+mapped \\
+Anything & sum-free/Sidon & What adjacent result can be imported? & H &
+mapped \\
+Anything & Ramsey/no-three-in-line & What adjacent result can be
+imported? & H & mapped \\
+Anything & Kakeya/Ruzsa & What adjacent result can be imported? & H &
+mapped \\
+All & uniformity in k & What is true for all k, all N, all D? & H &
+mapped \\
+All & diagonal k\textasciitilde log N & What is true for all k, all N,
+all D? & H & mapped \\
+All & universality & What is true for all k, all N, all D? & H &
+mapped \\
+All & phase diagram & What is true for all k, all N, all D? & H &
+mapped \\
+Nothing & non-convergence & What if there is no formula, no limit, no
+construction? & H & mapped \\
+Nothing & incomputability/independence & What if there is no formula, no
+limit, no construction? & H & mapped \\
+Nothing & no matching bound & What if there is no formula, no limit, no
+construction? & H & mapped \\
+Nothing & trivial cases & What if there is no formula, no limit, no
+construction? & H & mapped \\
+Opposite & covering number & What is the dual/complement/inverse? & H &
+mapped \\
+Opposite & AP-rich complement & What is the dual/complement/inverse? & H
+& mapped \\
+Opposite & minimal span & What is the dual/complement/inverse? & H &
+mapped \\
+Opposite & negation/counterexample & What is the
+dual/complement/inverse? & H & mapped \\
+Distorted & short APs & How does the answer change under variants? & H &
+mapped \\
+Distorted & weighted/polynomial APs & How does the answer change under
+variants? & H & mapped \\
+Distorted & cyclic/function-field/p-adic & How does the answer change
+under variants? & H & mapped \\
+Distorted & growing k & How does the answer change under variants? & H &
+mapped \\
+Weird & Behrend sphere & What strange objects exist? & H & mapped \\
+Weird & greedy/Stanley & What strange objects exist? & H & mapped \\
+Weird & Moser-de Bruijn/Cantor & What strange objects exist? & H &
+mapped \\
+Weird & plateaus/hard pocket & What strange objects exist? & H &
+mapped \\
+Unknown & dark literature & What nobody has checked? & H & mapped \\
+Unknown & unreplicated proofs & What nobody has checked? & H & mapped \\
+Unknown & missing constants & What nobody has checked? & H & mapped \\
+Unknown & untested asymptotics & What nobody has checked? & H &
+mapped \\
+Bizarre & RG & What far analogies transfer? & M & mapped \\
+Bizarre & spin glass & What far analogies transfer? & M & mapped \\
+Bizarre & coding/sphere & What far analogies transfer? & M & mapped \\
+Bizarre & music/biology/architecture & What far analogies transfer? & M
+& mapped \\
+Strange & timeline & Who, when, why? & M & mapped \\
+Strange & prize economy & Who, when, why? & M & mapped \\
+Strange & 2009 poll & Who, when, why? & M & mapped \\
+Strange & AI disruption & Who, when, why? & M & mapped \\
+Insane & new mathematics & What are the wild cards? & M & mapped \\
+Insane & no-formula & What are the wild cards? & M & mapped \\
+Insane & AI proof & What are the wild cards? & M & mapped \\
+Insane & retirement & What are the wild cards? & M & mapped \\
+Psycho & OpenAI 2026 & What is the AI-proof ecosystem doing? & H &
+mapped \\
+Psycho & Bloom hiatus/teorth freeze & What is the AI-proof ecosystem
+doing? & H & mapped \\
+Psycho & hostile seats & What is the AI-proof ecosystem doing? & H &
+mapped \\
+Psycho & trust crisis & What is the AI-proof ecosystem doing? & H &
+mapped \\
+Creepy & A003002-A003005 & What do the exact values show? & H &
+mapped \\
+Creepy & records/plateaus & What do the exact values show? & H &
+mapped \\
+Creepy & hard pocket & What do the exact values show? & H & mapped \\
+Creepy & SAT phase transition & What do the exact values show? & H &
+mapped \\
+Unusual & function fields & What do other number systems say? & M &
+mapped \\
+Unusual & p-adics/adeles & What do other number systems say? & M &
+mapped \\
+Unusual & finite groups/matrix rings & What do other number systems say?
+& M & mapped \\
+Unusual & non-Archimedean & What do other number systems say? & M &
+mapped \\
+Uncanny Valley & pre-asymptotic & Where do data and truth diverge? & H &
+mapped \\
+Uncanny Valley & false fits & Where do data and truth diverge? & H &
+mapped \\
+Uncanny Valley & crossover & Where do data and truth diverge? & H &
+mapped \\
+Uncanny Valley & finite-size scaling & Where do data and truth diverge?
+& H & mapped \\
+Nonsense & myths & What are the common misreadings? & H & mapped \\
+Nonsense & false friends & What are the common misreadings? & H &
+mapped \\
+Nonsense & AI slop & What are the common misreadings? & H & mapped \\
+Nonsense & telephone game & What are the common misreadings? & H &
+mapped \\
+Illogical & formula class & What is the logical form? & H & mapped \\
+Illogical & quantifier/gauge & What is the logical form? & H & mapped \\
+Illogical & formalisation bugs & What is the logical form? & H &
+mapped \\
+Illogical & independence & What is the logical form? & H & mapped \\
+Irrational & constant zoo & What are the constants and beliefs? & M &
+mapped \\
+Irrational & priors & What are the constants and beliefs? & M &
+mapped \\
+Irrational & prize inflation & What are the constants and beliefs? & M &
+mapped \\
+Irrational & prediction market & What are the constants and beliefs? & M
+& mapped \\
+Unreasonable & method lock-in & Why is it so effective/so hard? & M &
+mapped \\
+Unreasonable & prize mismatch & Why is it so effective/so hard? & M &
+mapped \\
+Unreasonable & 198 pages vs 1.1M lines & Why is it so effective/so hard?
+& M & mapped \\
+Unreasonable & hope & Why is it so effective/so hard? & M & mapped \\
+Meta & claim graph & How does the atlas know itself? & H & mapped \\
+Meta & corecursive dedupe & How does the atlas know itself? & H &
+mapped \\
+Meta & seats/merge & How does the atlas know itself? & H & mapped \\
+Meta & VOI/self-audit & How does the atlas know itself? & H & mapped \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.2329}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0893}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0938}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1001}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0981}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0938}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1012}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0938}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0770}}@{}}
+\caption{Bound-zoo rows by bound type and label. Source:
+\texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv}.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+computer-assisted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+derived
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+paper-only
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+proof-checked
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+reported
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+unverified
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+verified
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+total
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+computer-assisted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+derived
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+paper-only
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+proof-checked
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+reported
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+unverified
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+verified
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+total
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+bounded-difference & 9 & · & · & · & 1 & · & 2 & 12 \\
+bounds & · & · & · & · & 6 & · & 2 & 8 \\
+conjecture & · & · & · & · & 1 & · & · & 1 \\
+deduction & · & 1 & · & · & · & · & · & 1 \\
+derived & · & 1 & · & · & · & · & · & 1 \\
+empirical & 1 & · & · & · & · & · & · & 1 \\
+entropy & 1 & · & · & · & · & · & · & 1 \\
+exact & 19 & 5 & 1 & 4 & 1 & · & 5 & 35 \\
+exact and two-sided & 1 & · & · & · & · & · & · & 1 \\
+exact asymptotic & · & · & · & · & · & · & 2 & 2 \\
+exact relaxation & 1 & · & · & · & · & · & · & 1 \\
+exact separation threshold & 1 & · & · & · & · & · & · & 1 \\
+exact-partial & · & · & · & · & 1 & · & · & 1 \\
+finite ratio & 3 & · & · & · & · & · & · & 3 \\
+finite relaxation & · & 1 & · & · & · & · & · & 1 \\
+identity & 1 & · & · & · & · & · & · & 1 \\
+lower & · & 1 & · & 4 & 3 & · & 1 & 9 \\
+numerical & 1 & · & · & · & · & · & · & 1 \\
+open & · & · & · & · & · & · & 1 & 1 \\
+sandwich & 1 & · & · & 2 & · & · & · & 3 \\
+strength-note & · & 1 & · & · & · & · & · & 1 \\
+theorem & · & · & · & · & 3 & · & 5 & 8 \\
+two-sided & 6 & 3 & · & · & · & · & · & 9 \\
+upper & 3 & · & 1 & 2 & 3 & 1 & 7 & 17 \\
+window & · & 1 & · & · & · & · & · & 1 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3234}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1643}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1537}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1643}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1743}}@{}}
+\caption{Portals (adjacent problems) by type and distance. Source:
+\texttt{PORTALS.\allowbreak{}csv}.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+far
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+medium
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+near
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+total
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+far
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+medium
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+near
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+total
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+heuristic & 8 & 16 & 2 & 26 \\
+metaphor & 20 & · & · & 20 \\
+method & · & 7 & 11 & 18 \\
+theorem & · & 7 & 17 & 24 \\
+\end{longtable}
+
+\subsection{The finding classes}\label{the-finding-classes}
+
+Every register row has one of ten classes
+(\texttt{AGENTS.\allowbreak{}md}): bug, error, issue, problem, concern,
+dilemma, conflict, gap, hole, blindspot; and one of nine labels:
+verified, proof-checked, paper-only, computer-assisted, conjecture,
+speculation, reported, derived, unverified ({[}P2, §1{]} defines them).
+Table 5 and Figure 2 cross the two.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1495}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0856}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0836}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0815}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0856}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0770}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0770}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0815}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0836}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0836}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0915}}@{}}
+\caption{Findings register rows by class (rows) and label (columns).
+Source: \texttt{FINDINGS.\allowbreak{}tsv} at the build commit;
+generated by
+\texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+computer-assisted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+conjecture
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+derived
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+paper-only
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+proof-checked
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+reported
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+speculation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+unverified
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+verified
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+total
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+computer-assisted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+conjecture
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+derived
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+paper-only
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+proof-checked
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+reported
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+speculation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+unverified
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+verified
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+total
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+blindspot & 11 & · & 15 & · & · & 9 & 3 & · & 11 & 49 \\
+bug & 1 & · & 1 & · & 2 & · & · & · & 12 & 16 \\
+concern & 13 & · & 14 & 1 & · & 13 & 2 & · & 3 & 46 \\
+conflict & 7 & · & 6 & · & 1 & 2 & · & · & 14 & 30 \\
+dilemma & · & · & 6 & · & · & 2 & · & · & 1 & 9 \\
+error & 10 & · & 22 & · & 2 & 3 & · & · & 59 & 96 \\
+gap & 28 & 4 & 39 & · & 4 & 16 & 1 & 1 & 30 & 123 \\
+hole & 1 & · & 4 & · & 1 & 3 & · & 1 & 3 & 13 \\
+issue & 17 & · & 20 & · & 2 & 12 & · & · & 41 & 92 \\
+problem & 30 & 1 & 9 & · & · & 1 & · & · & 3 & 44 \\
+total & 118 & 5 & 136 & 1 & 12 & 61 & 6 & 2 & 177 & 518 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_class_label.pdf}
+\caption{Findings register, class by label. Source:
+\texttt{FINDINGS.\allowbreak{}tsv}.}
+\end{figure}
+
+\section{Entity--relationship model}\label{entityrelationship-model}
+
+Figure 3 is the entity--relationship model of the atlas's records. Each
+box is an entity with its attributes and the file that holds it; each
+arrow is a relation, read from tail to head. The model is descriptive:
+it records how the files refer to each other today, including relations
+that exist only by convention (for example ``Corrects:'' inside the text
+of a finding).
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_er.pdf}
+\caption{Entity--relationship model of the registers. Boxes: entity,
+attributes, file. Generated from
+\texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}
+(graphviz).}
+\end{figure}
+
+\textbf{Keys.} Ids are unique within a file but not across files:
+\texttt{C01}--\texttt{C08} name different rows in
+\texttt{FINDINGS.\allowbreak{}tsv} and
+\texttt{seats/\allowbreak{}CONFLICTS.\allowbreak{}tsv}, and Neon's own
+claim ids in
+\texttt{neon4-\allowbreak{}dossier/\allowbreak{}CLAIMS.\allowbreak{}md}
+reuse the C-prefix (register row GR202). The Grok results ledger used
+RV01--RV06, which collided with Astra's RV rows until v0.4.0 (now
+GL01--GL06, OI16). A key that is unique only per file is a design debt;
+{[}P5{]} lists it.
+
+\textbf{Generated versus edited.} \texttt{FINDINGS.\allowbreak{}tsv},
+\texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv},
+\texttt{ZONES.\allowbreak{}csv}, \texttt{PORTALS.\allowbreak{}csv},
+\texttt{CLAIMS.\allowbreak{}md}, the data manifest,
+\texttt{lab/\allowbreak{}out/\allowbreak{}dedupe.\allowbreak{}json} and
+the open-issues register are generated; their inputs are
+\texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py},
+the seat TSV files and the Grok register inputs. Editing a generated
+file by hand is undone by the next regeneration; CI's fixed-point check
+fails if the four main tables drift.
+
+\textbf{Deduplicated claims.}
+\texttt{lab/\allowbreak{}dedupe.\allowbreak{}py} maps findings and
+bounds to claim nodes (565 at this build), stratified as 239 object, 53
+construction, 117 asymptotic and 156 meta claims. It merged 0 and found
+0 subsumption edges: the registers contain no exact duplicates by its
+criterion, which requires the same witness and validity range.
+
+\textbf{Ownership.} The owner of a findings row is inferred from its id
+prefix (rule in
+\texttt{grok-\allowbreak{}dossier/\allowbreak{}tools/\allowbreak{}make\_\allowbreak{}open\_\allowbreak{}issues.\allowbreak{}py}).
+Table 6 and Figure 4 show rows by owner and status.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.3318}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1049}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1089}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1127}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.0965}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1089}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1164}}@{}}
+\caption{Findings register rows by owning lane and status. Owner follows
+the id-prefix rule in
+\texttt{grok-\allowbreak{}dossier/\allowbreak{}tools/\allowbreak{}make\_\allowbreak{}open\_\allowbreak{}issues.\allowbreak{}py}.
+Source: \texttt{FINDINGS.\allowbreak{}tsv}.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+owner
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+accepted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+fixed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+open
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+refuted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+unknown
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+total
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+owner
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+accepted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+fixed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+open
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+refuted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+unknown
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+total
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Astra lane & 21 & 10 & 18 & 3 & 1 & 53 \\
+Atlas owners (original register) & 1 & 12 & 151 & · & · & 164 \\
+Grok & 7 & 29 & 153 & 6 & · & 195 \\
+MCode lane & · & 8 & 30 & 1 & · & 39 \\
+Neon lane & · & · & 19 & · & · & 19 \\
+Shared (novelty gate) & · & · & 1 & · & · & 1 \\
+Unattributed (shared scripts/gen\_tables.py) & 24 & 17 & 4 & 2 & · &
+47 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_owner_status.pdf}
+\caption{Findings rows by owning lane and status. Source:
+\texttt{FINDINGS.\allowbreak{}tsv}.}
+\end{figure}
+
+\section{Dependency and relationship
+graphs}\label{dependency-and-relationship-graphs}
+
+\subsection{Theorems of the main white
+paper}\label{theorems-of-the-main-white-paper}
+
+Figure 5 is the dependency graph of the results in {[}P1, §5{]}, read
+from their proofs and status lines (edge list
+\texttt{papers/\allowbreak{}suite/\allowbreak{}data/\allowbreak{}theorem\_\allowbreak{}deps.\allowbreak{}tsv},
+one row per dependency, with the place in {[}P1{]} that states it).
+Solid arrows are logical uses; dashed arrows are certificates; dotted
+arrows are formalizations or bracketing checks; bold arrows are
+refutations or corrections of earlier atlas claims. Grey nodes are
+external results or computations.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_theorem_deps.pdf}
+\caption{Dependency graph of the theorems, lemmas and propositions of
+P1. Source:
+\texttt{papers/\allowbreak{}suite/\allowbreak{}data/\allowbreak{}theorem\_\allowbreak{}deps.\allowbreak{}tsv}.}
+\end{figure}
+
+Three observations follow from the graph. First, the only bridge from
+the bounded-difference model to \(r_3\) is the sandwich (Thm 5.3), which
+rests on subadditivity (Lemma 5.1) alone. Second, every asymptotic
+statement (Thm 5.5, Prop. 5.8, Cor. 5.9) depends on external bounds, two
+of which are unrefereed preprints. Third, the relaxation results (Thms
+5.10, 5.11, 5.13, Prop. 5.14) depend on certificates and on Lemma 5.12,
+and not on any of the bounded-difference results; the two programmes are
+logically independent.
+
+\subsection{Cross-references in the findings
+register}\label{cross-references-in-the-findings-register}
+
+A finding often names other register ids in its text, for example to
+correct them. Resolving every id-shaped token in the finding, evidence
+and next-step fields against the ids of all register files gives 309
+directed edges, 14 of them inside an explicit ``Corrects:'' clause.
+Figure 6 aggregates them by owning lane; Table 7 lists the largest flows
+and Table 8 the most-named rows.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\textwidth,height=\textheight]{figures/fig_xref.pdf}
+\caption{Cross-reference flows between lanes (edges with weight at least
+2). Source: \texttt{FINDINGS.\allowbreak{}tsv} text.}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3883}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4514}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1403}}@{}}
+\caption{Register cross-references aggregated by group (an edge is a row
+whose text names another register id). Source:
+\texttt{FINDINGS.\allowbreak{}tsv} text; ids from all register
+files.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+from
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+to
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+edges
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+from
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+to
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+edges
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Grok & Atlas owners (original register) & 115 \\
+Grok & Errata & 45 \\
+Grok & Grok & 41 \\
+Neon lane & Atlas owners (original register) & 11 \\
+Grok & MCode lane & 10 \\
+Grok & Sweep & 10 \\
+Grok & Unattributed (shared scripts/gen\_tables.py) & 10 \\
+Grok & Astra lane & 9 \\
+MCode lane & Grok & 7 \\
+Astra lane & Astra lane & 5 \\
+MCode lane & Atlas owners (original register) & 4 \\
+MCode lane & Unattributed (shared scripts/gen\_tables.py) & 4 \\
+Unattributed (shared scripts/gen\_tables.py) & MCode lane & 4 \\
+Grok & Neon lane & 3 \\
+MCode lane & Astra lane & 3 \\
+MCode lane & MCode lane & 3 \\
+Neon lane & MCode lane & 3 \\
+Shared (novelty gate) & Errata & 3 \\
+Unattributed (shared scripts/gen\_tables.py) & Grok & 3 \\
+Grok & Conflicts & 2 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1758}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0990}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7052}}@{}}
+\caption{The register ids most often named by other findings rows.
+Source: \texttt{FINDINGS.\allowbreak{}tsv} text.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+named by
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+first words of the row
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+named by
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+first words of the row
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C13 & 8 & b-file licence: OEIS data is CC BY-SA 4.0 (OEIS End-User
+License Agreement), not CC-BY-NC\ldots{} \\
+C18 & 7 & No RG iteration. \\
+B03 & 6 & 1/9 frontier outdated; Raghavan 1/6. \\
+MC02 & 5 & MCode attempted all 58 periods from 3 through 60, and
+separately period 177. HiGHS return\ldots{} \\
+C01 & 4 & 20-term plateau N=174..193/40. \\
+GR97 & 4 & `Google AI Search Ideas.txt' claims at L303, 354, 450, 933,
+951, 2446, 2647, 2743, 3013,\ldots{} \\
+AGRD1 & 3 & The new 23-site rational dual yields limiting density at
+most 109452849/230000000, strict\ldots{} \\
+B02 & 3 & No explicit constants in Raghavan/KM/BS/LSS/OpenAI. \\
+B04 & 3 & OpenAI paper's all-k claim vs Lean weaker bound. \\
+B28 & 3 & OpenAI k=3 exponent not improved; paper claims all k. \\
+C04 & 3 & Certificates not archived. \\
+C08 & 3 & Exact lane not asymptotic. \\
+\end{longtable}
+
+The largest flow is from Grok rows to the original register: most Grok
+rows are corrections of, or additions to, base rows owned by the atlas
+owners, which they have not yet applied (sweep item OI22). Because ids
+are not unique across files (§2), a mention such as ``C18'' is resolved
+to the findings row of that name even when the author meant Neon's claim
+C18; the counts in Tables 7 and 8 inherit this ambiguity.
+
+\subsection{Coverage}\label{coverage}
+
+\texttt{lab/\allowbreak{}out/\allowbreak{}coverage.\allowbreak{}csv}
+counts deduplicated claims per zone and seat. Figure 7 shows it.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_coverage.pdf}
+\caption{Coverage of zones by seat. Source:
+\texttt{lab/\allowbreak{}out/\allowbreak{}coverage.\allowbreak{}csv}.}
+\end{figure}
+
+\section{Charts of the mathematical
+data}\label{charts-of-the-mathematical-data}
+
+These two charts redraw tables of {[}P1{]} from their source files; they
+add no data.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_beta3.pdf}
+\caption{Exact bounded-difference densities \(\beta_3(D)\) for
+\(D\le38\), with the value printed at each drop. Source:
+\texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}ladder.\allowbreak{}json}
+({[}P1, Table 1{]}).}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_lc.pdf}
+\caption{Top-coefficient ratio \(\rho(N)=T(N,r-1)^2/(T(N,r-2)T(N,r))\)
+of the 3-AP independence polynomial, \(58\le N\le92\); log-concavity
+fails where \(\rho<1\). Source:
+\texttt{papers/\allowbreak{}suite/\allowbreak{}data/\allowbreak{}lc\_\allowbreak{}table.\allowbreak{}json}
+({[}P1, Table 6{]}; rows \(N\le70\) from OEIS A334187, rows 71--86 from
+two independent counters, 87--92 from one).}
+\end{figure}
+
+\section{Conflicts and the register}\label{conflicts-and-the-register}
+
+The conflict files hold 53 distinct conflicts. Table 9 shows them by
+type and register status; Figure 10 compares the register at this build
+with the v0.3.7 baseline (details in {[}P5{]}).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3944}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1485}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1443}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1443}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1485}}@{}}
+\caption{Conflict rows (unique ids) by type and register status at this
+build. Sources: \texttt{seats/\allowbreak{}CONFLICTS.\allowbreak{}tsv},
+\texttt{seats/\allowbreak{}grok-\allowbreak{}google-\allowbreak{}ai-\allowbreak{}conflicts.\allowbreak{}tsv},
+\texttt{grok-\allowbreak{}dossier/\allowbreak{}resolutions.\allowbreak{}tsv}.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+closed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+handed off
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+open
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+total
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+closed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+handed off
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+open
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+total
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+citation & 2 & 0 & 0 & 2 \\
+convention & 8 & 1 & 0 & 9 \\
+definition & 1 & 0 & 0 & 1 \\
+label & 1 & 0 & 0 & 1 \\
+logic & 3 & 1 & 0 & 4 \\
+method & 1 & 0 & 0 & 1 \\
+provenance & 1 & 0 & 0 & 1 \\
+range & 3 & 0 & 0 & 3 \\
+range/strength & 2 & 0 & 0 & 2 \\
+revision & 1 & 0 & 0 & 1 \\
+status & 3 & 0 & 0 & 3 \\
+status/range & 1 & 0 & 0 & 1 \\
+strength & 7 & 0 & 0 & 7 \\
+value & 15 & 0 & 0 & 15 \\
+version & 1 & 0 & 0 & 1 \\
+witness & 1 & 0 & 0 & 1 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_register.pdf}
+\caption{Register status by part at this build, against the number not
+closed at v0.3.7 (dashed). Source: register inputs.}
+\end{figure}
+
+\section{Limitations of this map}\label{limitations-of-this-map}
+
+The map is generated, so it is exactly as accurate as the registers and
+as the parsing rules above. The owner of a row is inferred from its
+prefix, not declared; id mentions are matched literally; coverage counts
+claims, not their importance; and none of the charts measures progress
+on Erdős's question, which remains open ({[}P1, §2{]}).
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+The mathematical sources behind the charted data are cited in {[}P1{]}:
+the bounded-difference model of Raff and Zeilberger
+\citep{raffzeilberger2009}, and the relaxation hierarchies of
+Sherali--Adams \citep{sheraliadams1990} and Lasserre
+\citep{lasserre2001}.
+
+{\renewcommand{\bibsection}{}
+\bibliographystyle{plainnat}
+\bibliography{refs}}
+
+\section*{Appendix A. Artifact
+digests}\label{appendix-a.-artifact-digests}
+\addcontentsline{toc}{section}{Appendix A. Artifact digests}
+
+These SHA-256 values identify Git blob bytes at source commit
+\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}. The source commit
+identifies the input artifacts for this rendering.
+
+\textbf{Register sources of every chart and table.}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{FINDINGS.\allowbreak{}tsv}\\
+  \texttt{77a3bb3eb4fb53c6e630397fa16dd6249c211034e5256c8327a3cfa44423d3f8}
+\item
+  \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv}\\
+  \texttt{82bf203f79f9474afb7e60706ea11884bc37812858efdcb8c858feaa22a82d93}
+\item
+  \texttt{ZONES.\allowbreak{}csv}\\
+  \texttt{2541a40ff3364a63a061f47b219dac1e57f64743a46657e88481335a8202a8d1}
+\item
+  \texttt{PORTALS.\allowbreak{}csv}\\
+  \texttt{a7f6a59579edf21da172a1d0b453b5187f8ee3f95deb0692565b2e8f8fc35358}
+\item
+  \texttt{seats/\allowbreak{}CONFLICTS.\allowbreak{}tsv}\\
+  \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
+\item
+  \texttt{seats/\allowbreak{}grok-\allowbreak{}google-\allowbreak{}ai-\allowbreak{}conflicts.\allowbreak{}tsv}\\
+  \texttt{244f50c971072d423370c9d4be94fa2215037bcfc98663bceb8cd732cccd4794}
+\item
+  \texttt{lab/\allowbreak{}out/\allowbreak{}coverage.\allowbreak{}csv}\\
+  \texttt{6376d63534c8bd9f2224ef6b9ad3a4cede66c0cc832681072171f6e01415c5e8}
+\item
+  \texttt{lab/\allowbreak{}out/\allowbreak{}dedupe.\allowbreak{}json}\\
+  \texttt{dffedb635acbccd6c16b75066674f30b73257485f4f7c0299afab63e56561890}
+\item
+  \texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}ladder.\allowbreak{}json}\\
+  \texttt{b51f740d10218a8cd5d734bc49dae55e7b457021ed861ca2bc8c188359f4697a}
+\item
+  \texttt{papers/\allowbreak{}suite/\allowbreak{}data/\allowbreak{}lc\_\allowbreak{}table.\allowbreak{}json}\\
+  \texttt{496d1f41f1f7de09a6a2b0f9994cb40209941912c3af24f5baa48174b0876c28}
+\item
+  \texttt{papers/\allowbreak{}suite/\allowbreak{}data/\allowbreak{}theorem\_\allowbreak{}deps.\allowbreak{}tsv}\\
+  \texttt{3f496911211016f02f9e00e9e65a68fd24fa0aa61187c68a65afae2253e22fb6}
+\end{itemize}
+
+\textbf{Generator.}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
+  \texttt{459692f91f376bb7d4b9eacb30f69c650456cc23efb5786b4c1e6221b648a43d}
+\end{itemize}
+
+\textbf{Build environment.}
+\texttt{pandoc 3.\allowbreak{}1.\allowbreak{}11.\allowbreak{}1},
+\texttt{XeTeX 3.\allowbreak{}141592653-\allowbreak{}2.\allowbreak{}6-\allowbreak{}0.\allowbreak{}999996 (TeX Live 2025/\allowbreak{}dev/\allowbreak{}Debian)},
+\texttt{BibTeX 0.\allowbreak{}99d (TeX Live 2025/\allowbreak{}dev/\allowbreak{}Debian)},
+\texttt{Graphviz dot 2.\allowbreak{}42.\allowbreak{}4 (0)},
+\texttt{Python 3.\allowbreak{}13.\allowbreak{}5}. Rebuild with
+\texttt{python papers/\allowbreak{}suite/\allowbreak{}build.\allowbreak{}py}.
+
+  
+
+\end{document}

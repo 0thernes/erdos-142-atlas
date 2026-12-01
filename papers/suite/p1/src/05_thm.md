@@ -8,7 +8,7 @@ Each result carries a status line: **Status** (K, C, P, N, R, X as in the claims
 
 *Proof.* A legal word of length $m+n$ splits into a legal prefix of length $m$ and a legal suffix of length $n$. Apply Fekete's lemma. $\square$
 
-*Status:* P. *Source:* standard; Raff–Zeilberger [@raffzeilberger2009].
+*Status:* P + K (both halves proved in Lean with Mathlib: `GrokStmt.f_subadditive`, `GrokStmt.tendsto_beta`, `grok-dossier/lean-ci/proofs/GrokStatements.lean`). *Source:* standard; Raff–Zeilberger [@raffzeilberger2009].
 
 **Lemma 5.2 (strict-prefix reduction).** Fix $D$ and a rational target $p/q$. Give a word $w$ the score $\sigma(w)=q\cdot\#\{\text{ones of }w\}-p\cdot|w|$. Let $\mathcal P$ be the set of legal words all of whose nonempty prefixes have strictly positive score. If $\sigma(w)\le M$ for every $w\in\mathcal P$, then $\sigma(w)\le M$ for every legal word $w$, and so $q\,f_D(n)\le pn+M$ for all $n$ and $\beta_3(D)\le p/q$.
 
@@ -23,7 +23,7 @@ $$\max_{n\ge1}\frac{r_3(n)}{n+D}\;\le\;\beta_3(D)\;\le\;\min_{1\le m\le 2D+1}\fr
 
 *Proof.* Lower bound: let $A\subseteq[n]$ be 3-AP-free with $|A|=r_3(n)$ and repeat the block "indicator of $A$, then $D$ zeros" with period $n+D$. Two ones in different blocks are more than $D$ apart, so a forbidden triple with step $d\le D$ lies in one block and hence in $A$, which is impossible. The word has density $r_3(n)/(n+D)$. Upper bound: a window of length $m\le2D+1$ in a legal word contains no 3-AP at all, since any 3-AP inside it has step $\le(m-1)/2\le D$; so it holds at most $r_3(m)$ ones. Tile a long word by such windows and use Lemma 5.1. $\square$
 
-*Status:* The padding and finite-window bounds are proved in Lean for every $k\ge2$, conditional on the limiting density specification. For $k=3$ the admissibility predicates agree on every word of length at most $2(D+1)$. The first longer interval contains the triple $0,D+1,2(D+1)$. This threshold is sharp for agreement of predicates. Two different families of admissible sets can still have the same maximum size. For the originally tabulated windows, the comparison at $D=51$ gives $32/173\le3/13\le27/103$. Grok and Opus supplied the earlier finite comparisons. The hypotheses and proof are in `lean/CutoffWindow.lean`.
+*Status:* The padding and finite-window bounds are proved in Lean for every $k\ge2$, conditional on the limiting density specification. For $k=3$ the admissibility predicates agree on every word of length at most $2(D+1)$. The first longer interval contains the triple $0,D+1,2(D+1)$. This threshold is sharp for agreement of predicates. Two different families of admissible sets can still have the same maximum size. For the originally tabulated windows, the comparison at $D=51$ gives $32/173\le3/13\le27/103$. Grok and Opus supplied the earlier finite comparisons. The hypotheses and proof are in `lean/CutoffWindow.lean`. The independent three-term formalization proves both bounds as `GrokStmt.thm5_3` in `grok-dossier/lean-ci/proofs/GrokSandwichLower.lean`.
 
 **Theorem 5.4 (finite certificate inequality).** If Lemma 5.2 certifies $p/q$ at cutoff $D$ with maximal score $M_D$, then for all $n\ge1$
 $$r_3(n)\le f_D(n)\le\Big\lfloor\frac{pn+M_D}{q}\Big\rfloor .$$
@@ -68,7 +68,7 @@ and with Raghavan's unrefereed bound the left side improves to $c(\log D)^{1/6-o
 
 *Status:* C (15 exact rational primal/dual pairs plus a block-restriction argument, `lab/astra_sa_blocks/`, re-checked in CI); the lower bound $\ge4N/7$ for all $N$ is also K (Neon, `SoSBarrier.sa2_full_four_sevenths_barrier`, which names the first round "$\mathrm{SA}_2^{\text{full}}$"). *Source:* Astra with Neon's moment witness. *Prior art:* Dash's 2001 thesis has the $N/2$ barrier for a different (Lovász–Schrijver) hierarchy; the exact value $4N/7$ was not found in the literature.
 
-**Theorem 5.11 (first PSD separation).** The first PSD lift equals the first linear lift for $N\le14$ and is strictly smaller for every $N\ge15$; $25/3\le G(15)\le433/51$. For all $N\ge7$ and $L\ge1$, $(N+1)/2\le G(N)\le(N+L-1)(L+1)/(2L)$, so the limiting density is exactly $1/2$.
+**Theorem 5.11 (first PSD separation).** The first PSD lift equals the first linear lift for $N\le14$ and is strictly smaller for every $N\ge15$; $25/3\le\mathrm{SA}_1^{+}(15)\le433/51$. For all $N\ge7$ and $L\ge1$, $(N+1)/2\le\mathrm{SA}_1^{+}(N)\le(N+L-1)(L+1)/(2L)$, so the limiting density is exactly $1/2$.
 
 *Status:* C for the threshold (`lab/astra_psd_onset/`, `lab/astra_psd_cut/`), P for the window bound (`seats/astra-psd-windows.md`). *Source:* Astra. Burer–Vandenbussche [@burervandenbussche2006] report numerics only.
 
@@ -101,7 +101,7 @@ Hence rounding $d^*$ to the nearest integer ($|\delta|\le1/2$) costs at most $\l
 
 *Proof.* If $N\le2k-2$, a $k$-AP with step $d\ge2$ needs $2(k-1)\le N-1$, impossible, so the $k$-APs are the runs $[s,s+k-1]$, $1\le s\le N-k+1$; all contain position $k$ (as $N-k+1\le k$), so deleting it suffices and one deletion is necessary. If $N=2k-1$ the $k$-APs are the $k$ runs, whose only common point is $k$, and the single step-2 progression $\{1,3,\dots,2k-1\}$, which contains $k$ iff $k$ is odd; for $k$ even, deleting $k$ and $1$ suffices. At $N=2k$ the two disjoint consecutive $k$-site blocks require at least two deletions. Removing $k,k+1$ hits every consecutive $k$-site interval and both step-two parity classes. A step of at least three requires a span of at least $3(k-1)>2k-1$. Thus two deletions suffice. $\square$
 
-*Status:* P (all stated lengths) + C (the independent `lab/astra_boundary/check.py` replay checks the optimum and multiplicity for $3\le k\le50$ and $1\le N\le2k$). *Source:* OpenCode/canonical lane, corrected by Astra (CHANGELOG 0.3.0). The earlier statement "$r_k(N)=N-1$ for all $k\ge\lceil(N+1)/2\rceil$" (Grok ledger row OP01) is false at $N=2k-1$, $k$ even (first case $r_4(7)=5$); see E19.
+*Status:* P (all stated lengths) + K for every instance with $k\le5$ (`decide`, `grok-dossier/lean-core/GrokFinite.lean`) + C (the independent `lab/astra_boundary/check.py` replay checks the optimum and multiplicity for $3\le k\le50$ and $1\le N\le2k$). *Source:* OpenCode/canonical lane, corrected by Astra (CHANGELOG 0.3.0). The earlier statement "$r_k(N)=N-1$ for all $k\ge\lceil(N+1)/2\rceil$" (Grok ledger row OP01) is false at $N=2k-1$, $k$ even (first case $r_4(7)=5$); see E19.
 
 ## Saturation (the opposite problem)
 

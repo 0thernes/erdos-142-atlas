@@ -1,7 +1,7 @@
 meta:
   title: 'Erdős #142 — The Joint Fixed Point'
   subtitle: 'Progression-free sets in intervals: asymptotic bounds, exact finite results and machine-checked proofs'
-  version: 0.4.0
+  version: 0.5.0
   date: '2026-12-01'
   author: Alexander S. Donahue (0thernes)
   status: working white paper, not peer reviewed
@@ -9,7 +9,7 @@ meta:
 sections:
 - heading: 'Erdős #142 — The Joint Fixed Point'
   body: "### Progression-free sets in intervals: asymptotic bounds, exact finite results and machine-checked proofs\n\n**Author:**\
-    \ Alexander S. Donahue (0thernes)  \n**Version:** 0.4.0 · **Date:** 2026-12-01  \n**Distribution:** Original atlas material\
+    \ Alexander S. Donahue (0thernes)  \n**Version:** 0.5.0 · **Date:** 2026-12-01  \n**Distribution:** Original atlas material\
     \ is available under Apache-2.0. Sequence data from The Online Encyclopedia of Integer Sequences and adaptations retain\
     \ CC BY-SA 4.0. [OEIS](https://oeis.org/) · [Source and third-party terms](https://github.com/0thernes/erdos-142-atlas/blob/main/NOTICE)\
     \  \n**Status:** Unrefereed working paper. Erdős #142 remains open.\n\n**Contributions:** The owner directed the project.\
@@ -8786,6 +8786,44 @@ findings:
   next: prove the rk = maxCard bridge; prove Stmt_Thm5_3 lower half
   status: open
   label: verified
+- id: GR208
+  class: issue
+  zone: Meta
+  finding: 'Papers and Lean coverage pass (v0.5.0): (1) the five PDFs are now typeset from generated amsart LaTeX (papers/suite/tex/)
+    with amsthm environments carrying the papers'' own numbers, hyperref cross-reference links to every Theorem/Lemma/Proposition/Corollary,
+    and a BibTeX (plainnat, natbib numeric) bibliography; one notation table (papers/suite/common/notation.md) is included
+    by P1 and P3. (2) papers/suite/tools/check_numbers.py checks every printed fraction/decimal pair and the rounding direction
+    of interval ends and upper bounds: it found P1 Table 1 printing the lower end 14/65 as 0.215385 (rounded up; now 0.215384);
+    0 wrong after the fix. papers/suite/tools/lint_text.py flags ASCII operators, ASCII Greek and subscripts outside math;
+    register text is converted to glyphs at build time. (3) Lean coverage table for all 22 numbered statements of P1, its
+    mathematical errata and key finite claims (grok-dossier/lean-coverage/coverage.tsv, generated COVERAGE.md, included in
+    P2 section 4); every cited Lean name is checked to exist, in the required grok-lean-core workflow. Counts (38 rows): before
+    v0.5.0 proved 3, partial 6, statement 1, open 18, not formalizable now 8, not formalizable 2; after proved 4, decide 7,
+    partial 12, statement 4, open 1, not formalizable now 8, not formalizable 2. (4) GrokFinite gains erratum_P2 (the five
+    per-site upper bounds of P1 Table 5 are rounded up), 70 theorems. (5) Round-4 results written into P1, P2, P3, P5: beta_4(22)
+    <= 13/31 (GR205), cake_lpr 312/312 (GR206, B3 closed), Lean results (GR204, GR207), r_3(212) attempt (no claim).'
+  evidence: papers/suite/build.py; papers/suite/common/amsthm.lua; papers/suite/common/notation.md; papers/suite/tools/check_numbers.py;
+    papers/suite/tools/lint_text.py; grok-dossier/lean-coverage/; grok-dossier/lean-core/GrokFinite.lean
+  next: Lemma 5.12 (U subadditive) in Lean; a Lean checker for the SA dual certificates; lower half of Thm 5.3
+  status: open
+  label: verified
+- id: GR209
+  class: conflict
+  zone: Meta
+  finding: 'Two notation sources: docs/NOTATION.md (prose and glyph style guide plus a short object table, added in dd6d3ba
+    by another lane) and papers/suite/common/notation.md (the symbol table built into P1 and P3). Decision: the symbol table
+    in papers/suite/common/notation.md is canonical for symbols, docs/NOTATION.md is canonical for prose, glyph and claim-language
+    rules; the Grok table now says so. Collisions found and fixed on the Grok side: the first PSD lift was written G(N) in
+    P1 while docs/NOTATION.md uses G_k(N) for the defect log(N/r_k(N)); P1 now writes SA_1^+(N) and the table lists both.
+    Handoff to the docs/NOTATION.md owner (not edited here): (1) replace its section 1 object table by a pointer to papers/suite/common/notation.md,
+    or align it: first-round SA is SA_1(N) in the papers, not SA_R1 or F(N); second-round is U(N) = SA_R2(N); (2) its rule
+    "do not decimalise an exact value in a table" conflicts with P1 Tables 1 and 2, which print exact fractions with a decimal
+    rounded to nearest next to them (the fraction is always present); suggested wording: "a decimal may accompany an exact
+    fraction, rounded to nearest; never replace the fraction".'
+  evidence: docs/NOTATION.md; papers/suite/common/notation.md; papers/suite/p1/src/03_defs.md; papers/suite/p1/src/05_thm.md
+  next: 'docs/NOTATION.md owner: apply (1) and (2)'
+  status: open
+  label: verified
 - id: MC23
   class: issue
   zone: Meta
@@ -9577,6 +9615,16 @@ findings:
   evidence: Raff and Zeilberger arXiv:0907.2831, Exact Values table; https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html;
     ASB09
   next: Consult the table and the online constructions separately when comparing priority.
+  status: fixed
+  label: verified
+- id: ANOTATION
+  class: conflict
+  zone: Meta
+  finding: 'The prose guide now points to the single paper symbol table. It distinguishes rounding a descriptive approximation
+    to nearest from rounding the endpoints of a rigorous interval outward. Register handoffs use the next-action field. Corrects:
+    GR209.'
+  evidence: docs/NOTATION.md; papers/suite/common/notation.md; papers/suite/tools/check_numbers.py; lab/tests/test_registry_schema.py
+  next: Check interval containment in the printed tables on each rebuild.
   status: fixed
   label: verified
 bounds:

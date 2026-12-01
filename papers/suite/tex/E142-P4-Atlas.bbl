@@ -1,0 +1,27 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Lasserre(2001)]{lasserre2001}
+Jean~B. Lasserre.
+\newblock Global optimization with polynomials and the problem of moments.
+\newblock \emph{SIAM Journal on Optimization}, 11:\penalty0 796--817, 2001.
+\newblock \doi{10.1137/S1052623400366802}.
+
+\bibitem[Raff and Zeilberger(2009)]{raffzeilberger2009}
+Paul Raff and Doron Zeilberger.
+\newblock Finite analogs of {S}zemer{\'e}di's theorem, 2009.
+\newblock arXiv:0907.2831.
+
+\bibitem[Sherali and Adams(1990)]{sheraliadams1990}
+Hanif~D. Sherali and Warren~P. Adams.
+\newblock A hierarchy of relaxations between the continuous and convex hull
+  representations for zero-one programming problems.
+\newblock \emph{SIAM Journal on Discrete Mathematics}, 3:\penalty0 411--430,
+  1990.
+\newblock \doi{10.1137/0403036}.
+
+\end{thebibliography}

@@ -18,7 +18,7 @@ Read the [frontier addendum](FRONTIER-ADDENDUM.md) alongside P1 for the expanded
 
 ## Build
 
-Install the Python requirements, Pandoc, and either XeLaTeX or Tectonic. Graphviz renders figures when their graph descriptions change. The build stages the papers below the checkout.
+Install the Python requirements, Pandoc and either Tectonic or the XeLaTeX and BibTeX executables. Both engines render the same `amsart` document using TeX Gyre Pagella, TeX Gyre Pagella Math and DejaVu Sans Mono. Tectonic runs BibTeX internally. Graphviz renders figures when their graph descriptions change.
 
 ```
 pip install -r papers/suite/requirements.txt   # plus Pandoc, Graphviz dot and XeLaTeX or Tectonic
@@ -33,6 +33,7 @@ The builder stages the shared tables, figures and four digest appendices before 
 | path | what |
 |---|---|
 | `p1/src` … `p5/src` | sources, one Markdown file per section |
+| `tex/` | the LaTeX and BibTeX outputs for the five printed volumes, with their shared bibliography |
 | `common/refs.bib`, `tools/refs_verified.json` | bibliography; resolution record against Crossref and arXiv |
 | `common/widths.lua` | Pandoc filter for table widths, breakable code spans and mathematical symbols in text |
 | `data/theorem_deps.tsv`, `data/lc_table.json` | the theorem dependency edges (from P1's proofs) and the log-concavity table |

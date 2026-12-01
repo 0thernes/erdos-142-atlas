@@ -4,7 +4,7 @@ All values below are reproduced by commands in §9. "Single implementation" mark
 
 ## Bounded-difference densities
 
-Table 1: $\beta_3(D)$, exact unless an interval is shown. Sources: `grok-dossier/beta_ladder/ladder.json` ($D\le38$), `lab/astra_prefix_density/`, `lab/astra_prefix_crosscheck/cutoff39.md` ($39$–$51$), `neon4-dossier/CLAIMS.md` C37 and `lab/atlas_review_20261130/cutoff52-witness.json` ($52$).
+Table 1: $\beta_3(D)$, exact unless an interval is shown. Decimals of exact values are rounded to nearest; for an interval the lower end is rounded down and the upper end up (checked by `papers/suite/tools/check_numbers.py`). Sources: `grok-dossier/beta_ladder/ladder.json` ($D\le38$), `lab/astra_prefix_density/`, `lab/astra_prefix_crosscheck/cutoff39.md` ($39$–$51$), `neon4-dossier/CLAIMS.md` C37 and `lab/atlas_review_20261130/cutoff52-witness.json` ($52$).
 
 | $D$ | $\beta_3(D)$ | decimal | min. period | first source; replays |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Table 1: $\beta_3(D)$, exact unless an interval is shown. Sources: `grok-dossier
 | 29–36 | $10/37$ | 0.270270 | 37 | Astra (strict prefix); Grok replay |
 | 37–38 | $10/39$ | 0.256410 | 39 | Astra (strict prefix); Grok replay |
 | 39–51 | $3/13$ | 0.230769 | 52 | Astra (closed 39–51); Neon $4/17$ interim |
-| 52 | $[14/65,\,11/48]$ | [0.215385, 0.229167] | 65 (lower) | Neon C37 (upper), Astra (lower witness) |
+| 52 | $[14/65,\,11/48]$ | [0.215384, 0.229167] | 65 (lower) | Neon C37 (upper), Astra (lower witness) |
 
 The drop points ($D=3,4,9,10,11,12,13,19,27,28,29,37,39$) are the only informative data for decay fits (13 points). The certificate graph sizes grow from 3 histories at $D=1$ to 2,978,198 at $D=37$ (strict-prefix exploration) and 16,132,384 histories for Neon's $D=52$ upper bound.
 
@@ -40,7 +40,7 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, 
 | 4 | 12–13 | $33/70$ | Neon; period 140, step-14 4-AP (Roth escape); Grok replay (upper bound in C only) |
 | 4 | 14–16 | $8/17$ | Neon; Grok replay |
 | 4 | 17–21 | $5/11$ | Neon; Grok replay |
-| 4 | 22 | $[11/27,\,7/16]$ | Neon; Grok's $11/27$ upper run hit a 47-million-history cap |
+| 4 | 22 | $[11/27,\,13/31]$ | lower: Neon (period 27; Lean-checked word, `grok-dossier/lean-core`); upper $13/31$: Grok v0.5.0, $31f_{4,22}(n)\le13n+178$, 74,260,271 histories, agreed by Neon's unmodified checker and an independent dump verifier (GR205); was $7/16$ (Neon C38) |
 | 5 | 5 | $2/3$ | Raff–Zeilberger; Grok replay |
 | 5 | 6 | $11/17$ | MCode and Neon (period 34); Grok replay |
 | 6 | 1, 2–4 | $5/6$, $4/5$ | Raff–Zeilberger; Neon replay |
@@ -95,7 +95,7 @@ Table 5. Second-round SA certificates (exact upper bounds; "per site" is $U(N)/N
 
 Saturation (Neon C07, C18, C22; Grok GR174): $s_3(16)=4$, $s_3(36)=8$, $s_3(4^t)=2^t$ and $s_3(4^t+1)=2^t+1$ for $t\le3$; $s_4(5)=3$, $s_4(25)=9$ with jumps at $N=2,6,26$; $s_3$ is monotone on $n\le65$ and $s_4$ on $n\le44$.
 
-Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence polynomial, $r=r_3(N)$, and the ratio $\rho=T(N,r-1)^2/(T(N,r-2)T(N,r))$; failure of log-concavity means $\rho<1$. Rows $N\le70$ are in OEIS A334187 (Cariboni). Rows 70–86 were computed by two independent programs, the Grok C counter `apfree_count` (`grok-dossier/tsotchke-lab/results/c_lc_*.out`) and Neon's OpenMP counter (`neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv`), with exact agreement on all 17 rows; rows 58–69 were also computed by two Neon C++ counters and 58–60, 70–75 by Astra; the failing rows 58, 59, 63, 64, 65 were recomputed in Eshkol (`results/eshkol_top_coeffs.out`). Rows marked † (87–92) come from Neon's counter alone. Commas group digits in every cell.
+Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence polynomial, $r=r_3(N)$, and the ratio $\rho=T(N,r-1)^2/(T(N,r-2)T(N,r))$; failure of log-concavity means $\rho<1$. Rows $N\le70$ are in OEIS A334187 (Cariboni). Rows 70–86 were computed by two independent programs, the Grok C counter `apfree_count` (`grok-dossier/tsotchke-lab/results/c_lc_*.out`) and Neon's OpenMP counter (`neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv`), with exact agreement on all 17 rows; rows 58–69 were also computed by two Neon C++ counters and 58–60, 70–75 by Astra; the failing rows 58, 59, 63, 64, 65 were recomputed in Eshkol (`grok-dossier/tsotchke-lab/results/eshkol_top_coeffs.out`). Rows marked † (87–92) come from Neon's counter alone. Commas group digits in every cell.
 
 | $N$ | $r$ | $T(N,r-2)$ | $T(N,r-1)$ | $T(N,r)$ | $\rho$ | |
 |---|---|---|---|---|---|---|

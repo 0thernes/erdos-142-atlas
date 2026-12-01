@@ -18,7 +18,7 @@
 | 312 SAT proofs | Astra's replay (CHANGELOG, Unreleased; `docs/research/SCIENTIFIC_REVIEW.md:67`) | 312 hashes match; `drat-trim` accepts |
 | Lean (Mathlib files) | `grok-dossier/lean-ci/run_all.sh` | 8 files compile; `TamperMustFail.lean` fails (`results_box_2026-11-30.txt`) |
 | LC rows (Grok) | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` (calls `apfree_count`) | `results/c_lc_*.out` |
-| LC rows (Neon, independent) | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` (OpenMP; self-check against A334187 rows 58–63) | `results/tail_logconcavity_70_92_omp.csv` |
+| LC rows (Neon, independent) | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` (OpenMP; self-check against A334187 rows 58–63) | `neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv` |
 | open issues and errata | `python grok-dossier/tools/make_open_issues.py --check` | no stale file |
 
 **Full process.** How each class of claim was produced, checked, audited and cross-reviewed, what would refute it, and how to authenticate the files is the subject of [P2]. **What the repository alone cannot reproduce.** (i) The Eshkol and Moonlab runs need the Tsotchke toolchains (`grok-dossier/tsotchke-lab/README.md`). Their outputs are cross-checks, not primary evidence. (ii) The $L_2$ bounds rest on rationalised SDP solutions. The exact check can be re-run; the solver run is not bit-for-bit. (iii) The `drat-trim` → LRAT → `cake_lpr` chain (a formally verified checker) has **not** been run, so SAT acceptance rests on `drat-trim`, which is unverified C. (iv) The 8 quarantined `sorry`s in the Mathlib-dependent drafts are not discharged (`grok-dossier/lean-ci/README.md`).

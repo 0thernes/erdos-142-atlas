@@ -23,6 +23,13 @@ PAPERS = {
     "p5": ("E142-P5-Open-Problems-Risk-Register", "P5 Open Problems, Errata and Risk Register"),
 }
 HEADER = r"""\usepackage{etoolbox}
+\usepackage{graphicx}\graphicspath{{../}}
+\usepackage{newunicodechar}\newunicodechar{₀}{\ensuremath{_{0}}}\newunicodechar{₁}{\ensuremath{_{1}}}\newunicodechar{₂}{\ensuremath{_{2}}}\newunicodechar{₃}{\ensuremath{_{3}}}\newunicodechar{₄}{\ensuremath{_{4}}}\newunicodechar{₅}{\ensuremath{_{5}}}\newunicodechar{₆}{\ensuremath{_{6}}}\newunicodechar{₇}{\ensuremath{_{7}}}\newunicodechar{₈}{\ensuremath{_{8}}}\newunicodechar{₉}{\ensuremath{_{9}}}\newunicodechar{ₖ}{\ensuremath{_{k}}}\newunicodechar{ₘ}{\ensuremath{_{m}}}\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\usepackage{amsthm}
+\theoremstyle{plain}\newtheorem*{eplain}{\gname}
+\theoremstyle{definition}\newtheorem*{edefn}{\gname}
+\theoremstyle{remark}\newtheorem*{eremark}{\gname}
+\newcommand{\gname}{}
 \AtBeginEnvironment{longtable}{\footnotesize}
 \usepackage{xurl}
 \usepackage{graphicx}
@@ -55,7 +62,7 @@ def expand(text):
                 return "?"  # filled in on the rebuild (see __main__)
             v = v[part]
         return f"{v:,}" if isinstance(v, int) else str(v)
-    text = re.sub(r"<!-- include: (generated/[\w.]+) -->", inc, text)
+    text = re.sub(r"<!-- include: ((?:generated|common)/[\w.]+) -->", inc, text)
     return re.sub(r"\{\{([\w. ]+?)\}\}", val, text)
 
 def number_md(front, body):
@@ -85,9 +92,9 @@ def build(key):
 
 
 def render(stem, short, src, tmp):
-    engine = shutil.which("xelatex") or shutil.which("tectonic")
+    engine = (shutil.which("xelatex") if shutil.which("bibtex") else None) or shutil.which("tectonic")
     if engine is None:
-        raise RuntimeError("A matching PDF and Markdown edition requires XeLaTeX or Tectonic")
+        raise RuntimeError("Install Tectonic or both XeLaTeX and BibTeX to typeset this edition")
     files = []
     for p in src:
         q = tmp / p.name; q.write_text(expand(p.read_text(encoding="utf-8")), encoding="utf-8"); files.append(str(q))
@@ -98,25 +105,34 @@ def render(stem, short, src, tmp):
     front = Path(files[0]).read_text(encoding="utf-8")
     md = number_md(front, (tmp / "body.md").read_text(encoding="utf-8"))
     md = re.sub(r"\]\(figures/(\w+)\.pdf\)", r"](figures/\1.png)", md)
-    tectonic = Path(engine).stem.lower() == "tectonic"
-    family = ["-V", "mainfont=TeX Gyre Pagella", "-V", "mathfont=TeX Gyre Pagella Math", "-V", "monofont=DejaVu Sans Mono"]
-    if tectonic:
-        # Tectonic's bundle resolves Latin Modern offline; the TeX Gyre OTF set
-        # triggers a large first-run download on this box.
-        family = []
-    pdf = tmp / f"{stem}.pdf"
-    command = ["pandoc", *files, "-s", *common, "--number-sections", "--lua-filter", str(SUITE / "common/widths.lua"),
-               "--toc", "--toc-depth=2", "-V", "documentclass=article", "-V", "geometry:margin=2.2cm", "-V", "fontsize=10pt",
-               *family, "-V", "linkcolor=blue", "-V", "urlcolor=blue", "-H", str(tmp / "header.tex")]
-    if tectonic:
-        # Keep figure paths relative, including when the checkout path contains
-        # spaces, brackets and ampersands. Pandoc's PDF wrapper percent-escapes
-        # this path on Windows, which XeTeX then interprets as a comment.
-        shutil.copytree(SUITE / "figures", tmp / "figures")
-        run([*command, "-t", "latex", "-o", str(tmp / f"{stem}.tex")])
-        run([engine, f"{stem}.tex"], cwd=tmp)
+    texdir = SUITE / "tex"
+    texdir.mkdir(exist_ok=True)
+    tex = texdir / f"{stem}.tex"
+    bib = texdir / "refs.bib"
+    bib.write_bytes((SUITE / "common/refs.bib").read_bytes())
+    run(["pandoc", *files, "-s", "--natbib", "--bibliography", "refs.bib",
+         "--resource-path", str(SUITE), "--number-sections",
+         "--lua-filter", str(SUITE / "common/widths.lua"),
+         "--lua-filter", str(SUITE / "common/amsthm.lua"), "--toc", "--toc-depth=2",
+         "-V", "documentclass=amsart", "-V", "classoption=10pt", "-V", "geometry:margin=2.2cm",
+         "-V", "mainfont=TeX Gyre Pagella", "-V", "mathfont=TeX Gyre Pagella Math",
+         "-V", "monofont=DejaVu Sans Mono", "-V", "linkcolor=blue", "-V", "urlcolor=blue",
+         "-V", "biblio-style=plainnat", "-V", "natbiboptions=numbers,sort&compress",
+         "-H", str(tmp / "header.tex"), "-t", "latex", "-o", str(tex)], cwd=texdir)
+    crossref(tex)
+    # Discard the previous edition's bibliography so it cannot stand in for a
+    # successful BibTeX pass. Figures resolve through the relative graphicspath.
+    bbl = tex.with_suffix(".bbl")
+    bbl.unlink(missing_ok=True)
+    if Path(engine).stem.lower() == "tectonic":
+        run([engine, "--keep-intermediates", tex.name], cwd=texdir)
     else:
-        run([*command, "--pdf-engine=xelatex", "-o", str(pdf)])
+        latex = [engine, "-interaction=nonstopmode", "-halt-on-error", tex.name]
+        for step in (latex, ["bibtex", stem], latex, latex):
+            run(step, cwd=texdir)
+    if not bbl.is_file() or "\\bibitem" not in bbl.read_text(encoding="utf-8"):
+        raise ValueError(f"Missing BibTeX entries in {bbl.name}")
+    pdf = tex.with_suffix(".pdf")
     if shutil.which("pdfinfo"):
         pages = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
         n = int(re.search(r"Pages:\s+(\d+)", pages)[1])
@@ -125,12 +141,43 @@ def render(stem, short, src, tmp):
         n = len(PdfReader(pdf).pages)
     if n < 1:
         raise ValueError(f"Empty PDF for {stem}")
-    markdown = tmp / f"{stem}.md"
-    markdown.write_text(md, encoding="utf-8", newline="\n")
     pdf.replace(SUITE / pdf.name)
-    markdown.replace(SUITE / markdown.name)
+    (SUITE / f"{stem}.md").write_text(md, encoding="utf-8", newline="\n")
     print(stem, n, "pages")
     return n
+
+XREF = re.compile(r"(?<![\\{\w])(Theorem|Thm\.?|Lemma|Proposition|Prop\.?|Corollary|Cor\.?|Remark|Definition)(~| )(\d+\.\d+)(?![\d])")
+
+def crossref(tex):
+    """Link 'Theorem 5.3', 'Thm. 5.3', 'Prop. 5.16' ... to the statement's label, when it exists."""
+    t = tex.read_text(encoding="utf-8")
+    labels = set(re.findall(r"\\label\{st:(\d+\.\d+)\}", t))
+    out = []
+    for line in t.split("\n"):
+        if line.startswith("\\def\\gname"):
+            out.append(line); continue
+        out.append(XREF.sub(lambda m: (f"\\hyperref[st:{m.group(3)}]{{{m.group(1)}~{m.group(3)}}}"
+                                       if m.group(3) in labels else m.group(0)), line))
+    t = "\n".join(out)
+    # BibTeX: style next to the bibliography, relative path (the .tex is committed)
+    t = t.replace("\\bibliographystyle{plainnat}\n", "")
+    t = re.sub(r"\\bibliography\{[^}]*refs\.bib\}", lambda m: "\\bibliographystyle{plainnat}\n\\bibliography{refs}", t)
+    # print the bibliography inside the "References" section written in the Markdown (natbib: no 2nd heading)
+    bib = "\\bibliographystyle{plainnat}\n\\bibliography{refs}"
+    i = t.find("\\label{references}")
+    if i >= 0 and bib in t:
+        t = t.replace(bib, "")
+        j = t.find("\\section", i)
+        j = j if j >= 0 else t.find("\\end{document}")
+        t = t[:j] + "{\\renewcommand{\\bibsection}{}\n" + bib + "}\n\n" + t[j:]
+    # amsart front matter: one author, the remaining author lines as a first-page note
+    m = re.search(r"\\author\{(.*?)\}\n\\date", t, re.S)
+    if m:
+        parts = [x.strip().replace("\n", " ") for x in m.group(1).split("\\and")]
+        name = parts[0].split(" (")[0]
+        note = "; ".join(p.rstrip(".") for p in [parts[0]] + parts[1:]) + "."
+        t = t[:m.start()] + "\\author{" + name + "}\n\\thanks{" + note + "}\n\\date" + t[m.end():]
+    tex.write_text(t, encoding="utf-8")
 
 def record_pages(key, n):
     import json
@@ -162,6 +209,8 @@ def render_volumes(keys):
 def products(directory):
     paths = [directory / f"{stem}.{ext}" for stem, _ in PAPERS.values() for ext in ("md", "pdf")]
     paths += [directory / key / "src/90_appendix.md" for key in PAPERS if key != "p3"]
+    paths.extend(directory / "tex" / f"{stem}.{ext}" for stem, _ in PAPERS.values() for ext in ("tex", "bbl"))
+    paths.append(directory / "tex/refs.bib")
     for subdirectory in ("generated", "figures"):
         paths.extend(p for p in (directory / subdirectory).iterdir() if p.is_file())
     return sorted(p.relative_to(directory) for p in paths)

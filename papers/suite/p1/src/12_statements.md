@@ -27,7 +27,7 @@
 
 **Figure and table conventions.** Every table has a numbered caption that states its source files and how many independent implementations stand behind each row. Exact values are printed as fractions or integers; decimals are rounded to the stated number of places and, for upper bounds, rounded upward (E24). Large integers carry thousands separators. A row computed by only one implementation is marked. The paper has no figures (the companion P4 carries the maps and charts): every quantity it reports is a finite exact value or a certified bound, and is printed in a table that can be checked line by line against the cited file.
 
-**References style.** Author-date (Chicago, via pandoc citeproc). Every entry was resolved mechanically (DOI through Crossref, arXiv identifier through its abstract page) on 30 November 2026; preprints are labelled as such in the text and are never described as refereed (E26). OEIS sequences and register rows are cited inline by identifier.
+**References style.** Numbered (BibTeX, `plainnat` through `natbib`) in the PDF, typeset from the generated LaTeX source `papers/suite/tex/`; author–date (Chicago, pandoc citeproc) in the Markdown rendering. Every entry was resolved mechanically (DOI through Crossref, arXiv identifier through its abstract page) on 30 November 2026; preprints are labelled as such in the text and are never described as refereed (E26). OEIS sequences and register rows are cited inline by identifier.
 
 ## Finite Lean checks {.unnumbered}
 
