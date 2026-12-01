@@ -9880,6 +9880,17 @@ findings:
   next: Use the exact lift certificate for the threshold and the stated finite move rule for the game.
   status: fixed
   label: verified
+- id: ALADREP
+  class: bug
+  zone: D-flow
+  finding: Two ladder commands printed a complete-replay message even when upper bounds were skipped or required the separate
+    C checker. They now reject malformed binary witnesses and report the number of lower, Python upper, skipped and C-only
+    checks.
+  evidence: grok-dossier/beta_ladder/README.md; grok-dossier/beta_ladder/verify.py; grok-dossier/beta_ladder/verify_k.py;
+    lab/tests/test_grok_ladder_replay.py
+  next: Inspect both full Python summaries and the two separate C upper replays.
+  status: fixed
+  label: verified
 bounds:
 - id: B001
   object: k=3
