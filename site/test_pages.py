@@ -10,6 +10,15 @@ import live_status
 
 
 class PagesTests(unittest.TestCase):
+    def test_all_pages_have_a_keyboard_shortcut_past_navigation(self):
+        import build_site
+
+        main, _, _ = build_site.build()
+        for name, html in {"index.html": main, **build_site.companion_pages()}.items():
+            with self.subTest(page=name):
+                self.assertLess(html.index('href="#page-heading"'), html.index('<nav aria-label="Site">'))
+                self.assertIn('<h1 id="page-heading" tabindex="-1">', html)
+
     def test_public_credit_and_evidence(self):
         import build_site
 
