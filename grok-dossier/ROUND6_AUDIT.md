@@ -23,7 +23,7 @@ No optimisation of those jobs is claimed in this chunk. After adding the eight G
 | `FINDINGS.tsv` | register integrity after origin merge `65e4e8c` | **GR215 and GR216 were dropped and GR214 was reopened.** Restored from `4181394` in this chunk. Handoff: future merges must keep these rows (lean-wills requires a non-empty `next`). |
 | `grok-dossier/lean-core/` | `run.sh` path to `GrokWitness.lean` | fixed in `4181394` (GR216); CI green |
 | `grok-dossier/certs/` | inventory vs committed certificates | Neon SA_R2 N=16–19 were in CI; Grok N=17,20–26 certificates existed but were not in the inventory or cheap CI. Added. |
-| `grok-dossier/lab/r3_212/`, `/workspace/erdos142/jobs/` | r₃(212) solvers | both timed out: `s UNKNOWN` after 14400 s, no proof log. See C4. |
+| `grok-dossier/lab/r3_212/` | r₃(212) solvers | both timed out: `s UNKNOWN` after 14400 s, no proof log (solver transcripts stayed on the box, not in the repository). See C4. |
 | `grok-dossier/lab/prefix_cert/` | periodic words vs 11/27 | 26 UNSAT answers were uncertificated. A cake_lpr replay is running on the box; proofs are too large to commit (P=39 LRAT is 149 MiB). Receipts will be recorded when the batch finishes. |
 | `grok-dossier/lean-coverage/` | coverage vs P1 | new `missing_inventory.tsv`. Main gap: unnamed corollary after Theorem 5.4 has no Lean statement; L5.12 subadditivity and r₃≤U remain Props. |
 | `LEAN_WILLS.md` | other lane's generated ledger | not edited by hand. Regenerated after restoring GR215/GR216 so the generator stays in sync. |
