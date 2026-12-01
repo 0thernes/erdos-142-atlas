@@ -4,7 +4,7 @@ Table: Register cross-references aggregated by group (an edge is a row whose tex
 |---|---|---|
 | Grok | Atlas owners (original register) | 115 |
 | Grok | Errata | 45 |
-| Grok | Grok | 37 |
+| Grok | Grok | 41 |
 | Neon lane | Atlas owners (original register) | 11 |
 | Grok | MCode lane | 10 |
 | Grok | Sweep | 10 |
