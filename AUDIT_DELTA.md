@@ -1,22 +1,19 @@
 # Change in inventory coverage
 
-Comparison with the inventory deposited at `aa6aa7a98ecf9802f366218dc11814fabbe8a34a`. [New inventory and source revision](AUDIT_REVIEW.md)
+Comparison with the inventory deposited at `0ea7837cb44ab372b7af4b0228c1e76ce6a12cb9`. [New inventory and source revision](AUDIT_REVIEW.md)
 
 Added and removed paths describe the difference between the two inventories. Earlier working-tree inventories included local files outside the published Git snapshot. A change in coverage can also reflect the scanner's recognition of additional source formats.
 
 | Metric | Previous inventory | New inventory | Delta |
 |---|---:|---:|---:|
-| Files | 1706 | 1709 | +3 |
-| MB | 61.19 | 61.19 | -0.00 |
-| Text lines | 407,142 | 410,566 | +3,424 |
-| Added paths | — | 3 | |
+| Files | 1709 | 1709 | +0 |
+| MB | 61.19 | 61.20 | +0.01 |
+| Text lines | 410,566 | 410,677 | +111 |
+| Added paths | — | 0 | |
 | Removed paths | — | 0 | |
 
 ## Added paths (first 80)
 
-- `lab/tests/test_lint_gate.py`
-- `repo-checklist/CLEAN_REPLAY_0a9305a.json`
-- `scripts/lint_baseline.json`
 
 ## Removed paths
 
@@ -38,16 +35,16 @@ Added and removed paths describe the difference between the two inventories. Ear
 | `examples` | 1 | 1 | +0 |
 | `google-ai-search` | 9 | 9 | +0 |
 | `grok-dossier` | 248 | 248 | +0 |
-| `lab` | 305 | 306 | +1 |
+| `lab` | 306 | 306 | +0 |
 | `lean` | 21 | 21 | +0 |
 | `mcode-lab` | 47 | 47 | +0 |
 | `neon4-dossier` | 109 | 109 | +0 |
 | `opus-dossier` | 35 | 35 | +0 |
 | `papers` | 158 | 158 | +0 |
-| `repo-checklist` | 8 | 9 | +1 |
+| `repo-checklist` | 9 | 9 | +0 |
 | `reports` | 1 | 1 | +0 |
 | `research_notes` | 186 | 186 | +0 |
-| `scripts` | 51 | 52 | +1 |
+| `scripts` | 52 | 52 | +0 |
 | `seats` | 46 | 46 | +0 |
 | `site` | 16 | 16 | +0 |
 | `tsotchke` | 32 | 32 | +0 |
