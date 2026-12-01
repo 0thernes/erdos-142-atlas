@@ -181,12 +181,12 @@ write("t_zones.md", "Table: The atlas zones (lenses). Source: `ZONES.csv`.\n\n" 
 write("t_conflict_types.md", "Table: Conflict rows (unique ids) by type and register status at this build. Sources: `seats/CONFLICTS.tsv`, `seats/grok-google-ai-conflicts.tsv`, `grok-dossier/resolutions.tsv`.\n\n" +
       table(["type", "closed", "handed off", "open", "total"], [[esc(t)] + [sum(1 for r in conf if r["type"] == t and moi.cat(r["status"]) == c) for c in ("closed", "handed off", "open")] + [sum(1 for r in conf if r["type"] == t)] for t in sorted({r["type"] for r in conf})]))
 write("t_register_summary.md", "Table: Register parts at this build against the v0.3.7 baseline. Closed = fixed, decided with a recorded reason, accepted, refuted or not fixable; handed off = correction recorded, owner lane must edit its own file. Source: `grok-dossier/OPEN_ISSUES_REGISTER.md` inputs.\n\n" +
-      table(["part", "items", "closed", "handed off", "open", "not closed at v0.3.7"],
-            [["sweep items", F["register_sweep"]["items"], F["register_sweep"]["closed"], F["register_sweep"]["handed off"], F["register_sweep"]["open"], moi.BASELINE["A"]],
-             ["errata", F["register_errata"]["items"], F["register_errata"]["closed"], F["register_errata"]["handed off"], F["register_errata"]["open"], moi.BASELINE["B"]],
-             ["conflicts (unique)", F["register_conflicts"]["items"], F["register_conflicts"]["closed"], F["register_conflicts"]["handed off"], F["register_conflicts"]["open"], str(moi.BASELINE["C"]) + " (6 counted twice)"],
-             ["findings rows", len(findings), F["register_findings_closed"], "—", len(findings) - F["register_findings_closed"], moi.BASELINE["D"]],
-             ["Alex-only actions", len(alex), 0, 0, len(alex), moi.BASELINE["E"]]]))
+      table(["part", "items", "closed", "handed off", "open", "unknown", "not closed at v0.3.7"],
+            [["sweep items", F["register_sweep"]["items"], F["register_sweep"]["closed"], F["register_sweep"]["handed off"], F["register_sweep"]["open"], "—", moi.BASELINE["A"]],
+             ["errata", F["register_errata"]["items"], F["register_errata"]["closed"], F["register_errata"]["handed off"], F["register_errata"]["open"], "—", moi.BASELINE["B"]],
+             ["conflicts (unique)", F["register_conflicts"]["items"], F["register_conflicts"]["closed"], F["register_conflicts"]["handed off"], F["register_conflicts"]["open"], "—", str(moi.BASELINE["C"]) + " (6 counted twice)"],
+             ["findings rows", len(findings), F["register_findings_closed"], "—", F["findings_by_status"].get("open", 0), F["findings_by_status"].get("unknown", 0), moi.BASELINE["D"]],
+             ["Alex-only actions", len(alex), 0, 0, len(alex), "—", moi.BASELINE["E"]]]))
 write("t_sweep.md", "Table: Every sweep item with its register status and v0.4.0 decision. Source: `grok-dossier/open_issues_sweep.tsv`, `grok-dossier/resolutions.tsv`.\n\n" +
       table(["id", "class", "status", "owner", "item", "decision or next step"], [[r["id"], r["class"], r["status"], esc(r["owner"], 40), esc(r["item"], 150), esc(r.get("decision") or r["next"], 170)] for r in sweep]))
 write("t_errata.md", "Table: Consolidated errata and their status. Source: `grok-dossier/errata_status.tsv`.\n\n" +
@@ -195,9 +195,9 @@ write("t_conflicts.md", "Table: Every conflict whose source row is not closed, w
       table(["id", "type", "register status", "decision"], [[r["id"], esc(r["type"]), r["status"], esc(r.get("decision", r["resolution"]), 200)] for r in conf if r.get("src_status", r["status"]) not in moi.CLOSED]))
 write("t_alex.md", "Table: Actions only the owner can take. Source: `grok-dossier/alex_only.tsv`.\n\n" +
       table(["id", "action", "why only the owner"], [[r["id"], esc(r["item"]), esc(r["why_alex_only"])] for r in alex]))
-openf = [r for r in findings if r["status"] not in moi.CLOSED]
+openf = [r for r in findings if r["status"] == "open"]
 oc = Counter((moi.owner(r["id"]), r["class"]) for r in openf); ocl = sorted({r["class"] for r in openf})
-write("t_open_findings.md", "Table: Findings rows not closed, by owning lane and class. Source: `FINDINGS.tsv`.\n\n" +
+write("t_open_findings.md", "Table: Findings with status open, by owning lane and class. Source: `FINDINGS.tsv`.\n\n" +
       table(["owner"] + ocl + ["total"], [[o] + [oc[(o, c)] or "·" for c in ocl] + [sum(oc[(o, c)] for c in ocl)] for o in sorted({moi.owner(r["id"]) for r in openf})]))
 write("t_xref.md", "Table: Register cross-references aggregated by group (an edge is a row whose text names another register id). Source: `FINDINGS.tsv` text; ids from all register files.\n\n" +
       table(["from", "to", "edges"], [[a, b, n] for (a, b), n in sorted(agg.items(), key=lambda x: (-x[1], x[0]))[:20]]))
