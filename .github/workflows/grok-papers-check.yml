@@ -1,0 +1,23 @@
+name: grok-papers-check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  text-and-numbers:
+    name: Paper typography, notation, numbers and stale facts (required, stdlib only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Typography and notation lint (papers and Grok docs)
+        run: python -B papers/suite/tools/lint_text.py --repo --quiet
+      - name: Fractions, rounding direction and stale repository facts
+        run: python -B papers/suite/tools/check_numbers.py
+      - name: Lean coverage table references exist and table is current
+        run: |
+          python -B grok-dossier/lean-coverage/lean_coverage.py
+          git diff --exit-code -- grok-dossier/lean-coverage/COVERAGE.md papers/suite/generated/lean_coverage.md

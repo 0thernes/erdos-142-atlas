@@ -53,8 +53,43 @@ def main():
                     bad += 1; print(f"{p.relative_to(SUITE)}:{ln}: interval lower end {lo} = {float(lo):.10f} printed {m.group(5)} (must round down)")
                 if xh < hi:
                     bad += 1; print(f"{p.relative_to(SUITE)}:{ln}: interval upper end {hi} = {float(hi):.10f} printed {m.group(6)} (must round up)")
-    print(f"check_numbers: {n} fraction/decimal pairs, {bad} wrong")
-    return 1 if bad else 0
+    sb, sn = stale(files)
+    print(f"check_numbers: {n} fraction/decimal pairs, {bad} wrong; {sn} repository facts, {sb} stale")
+    return 1 if bad or sb else 0
+
+ROOT = SUITE.parents[1]
+
+def repo_facts():
+    """Numbers quoted in the papers, recomputed from the repository."""
+    import json
+    finite = (ROOT / "grok-dossier/lean-core/GrokFinite.lean").read_text(encoding="utf-8")
+    sat = [json.loads(l) for l in (ROOT / "grok-dossier/lab/verified_sat/results.jsonl").read_text().splitlines() if l.strip()]
+    cov = (ROOT / "grok-dossier/lean-coverage/coverage.tsv").read_text(encoding="utf-8").splitlines()[1:]
+    return {
+        "GrokFinite theorems": (len(re.findall(r"^theorem ", finite, re.M)),
+                                re.compile(r"(\d+) (?:further )?(?:finite facts|kernel-checked finite facts|theorems; `TamperMustFail)")),
+        "cake_lpr verified": (sum(r.get("cake_lpr") == "s VERIFIED UNSAT" for r in sat),
+                              re.compile(r"(\d+) (?:of|/) ?312\b|(?:\b312 of |312/)(\d+)")),
+        "coverage rows": (len(cov), re.compile(r"Rows: (\d+)")),
+    }
+
+# claims superseded in v0.5.0: printing them as current is a stale number
+SUPERSEDED = [(re.compile(r"\\beta_4\(22\)\\le\s*7/16|\[11/27,\\?,?\s*7/16\]"), "beta_4(22) upper bound is 13/31 since v0.5.0"),
+              (re.compile(r"`cake_lpr` has \*\*not\*\* been run|cake_lpr not run"), "cake_lpr was run in v0.5.0 (312/312)")]
+
+def stale(files):
+    facts = repo_facts(); bad = 0; n = 0
+    for p in files:
+        for ln, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+            for name, (val, rx) in facts.items():
+                for m in rx.finditer(line):
+                    got = int(next(g for g in m.groups() if g)); n += 1
+                    if got != val:
+                        bad += 1; print(f"{p.relative_to(SUITE)}:{ln}: {name}: printed {got}, repository has {val}")
+            for rx, why in SUPERSEDED:
+                if rx.search(line) and "was" not in line and "improv" not in line:
+                    bad += 1; n += 1; print(f"{p.relative_to(SUITE)}:{ln}: superseded value ({why})")
+    return bad, n
 
 if __name__ == "__main__":
     sys.exit(main())
