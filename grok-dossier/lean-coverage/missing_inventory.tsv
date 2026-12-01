@@ -1,0 +1,44 @@
+id	source	statement	formalizable	in_coverage	lean_status	gap	note
+L5.1	P1 §5	existence of β_k(D)	yes	yes	proved	none	GrokStmt.f_subadditive, tendsto_beta
+L5.2	P1 §5	strict-prefix reduction, general k,D	yes	yes	partial	general k,D statement	only D=28 and k=5 D=7 instances
+T5.3	P1 §5	sandwich bounds for β_3(D)	yes	yes	proved	none	
+T5.4	P1 §5	finite certificate inequality q f ≤ pn+M	yes	yes	partial	Lean checker for a certificate	Stmt_Cert is a Prop; instances are conditional
+C5.4S	P1 §5 (unnamed corollary after T5.4)	strictness for every n≥45: E(n+211)-r_3(n+211)≥11	yes	no	missing statement	add a sorry-free Prop	finite comparison for 45≤n≤210 plus the recurrence r_3(n+211)≤r_3(n)+43; needs r_3 values or hypotheses
+T5.5	P1 §5	no power law, log(1/β_3(D))=o(log D)	yes	yes	proved	paper lower bound not in Lean	limit is proved; growing lower bound is paper-only
+T5.6	P1 §5	certified β_3 ladder, including 8/27, 2/7, 3/13, [14/65,11/48] at 52	yes	yes	partial	per-rung Lean	most rungs are C++/Rust; some witnesses are decide
+P5.7	P1 §5	D=12 Roth escape	yes	yes	partial	β_3(12) certificate in Lean	margin arithmetic is decide
+P5.8	P1 §5	r_3/r_m→0 for m≥65 under Raghavan	yes	yes	statement	analytic proof	depends on an unrefereed bound
+C5.9	P1 §5	pointwise min, fixed-index liminf, density estimate	yes	yes	proved	none	
+T5.10	P1 §5	SA_1(N)=4N/7 for N≥11	yes	yes	partial	matching dual in Lean	feasible point is proved; dual is Python
+T5.11	P1 §5	first PSD separation	not now	yes	not formalizable now	exact PSD certificate	floating-point SDP
+L5.12	P1 §5	U(a+b)≤U(a)+U(b), U(1)≤1, U(3)≤2, U(N)≥r_3(N)	yes	yes	partial	proofs of subadditivity and r_3≤U	U(N) defined; U(1)≤1 and U(3)≤2 proved; remaining conjuncts are Props
+T5.13	P1 §5	U(N)<N/2 for N≥17, ≥N/2 for N≤16, limit bound	yes	yes	partial	Lean checker using U	depends on L5.12 and dual certificates
+P5.14	P1 §5	order-two Lasserre values	not now	yes	not formalizable now	rational Lasserre certificate	numerical SDP
+P5.15	P1 §5	integer-dimension ripple is not real	not now	yes	not formalizable now	analytic / floating	
+P5.16	P1 §5	r_k(N) for N≤2k	yes	yes	partial	general k	instances k≤5 are decide
+T5.17	P1 §5	saturation numbers s_3, s_4	yes	yes	partial	asymptotic packaging	combinatorial constructions proved
+T5.18	P1 §5	library bridge APFree vs IsAPOfLengthFree	yes	yes	proved	none	
+P5.19	P1 §5	unconstrained statement is a tautology	yes	yes	proved	none	
+P5.20	P1 §5	rounding vs relative error	yes	yes	proved	none	the patched conjecture still has sorry in another seat's file
+P5.21	P1 §5	Heisenberg vs abelian, order 64	not now	yes	not formalizable now	compact certificate format	exhaustive search
+P5.22	P1 §5	Maker-Breaker 3-AP game thresholds	not now	yes	not formalizable now	game-tree certificate	
+E12	P1 §8	erratum 27^11	yes	yes	decide	none	
+E19	P1 §8	erratum r_4(7)=5	yes	yes	decide	none	
+E24	P1 §8	erratum rounding 109452849/230000000	yes	yes	decide	none	
+E29	P1 §8	erratum rounding 22829073/47500000	yes	yes	decide	none	
+E13	P1 §8	twin sets allow A=B	no	yes	not formalizable now	none	definitional wording
+E14	P1 §8	11 values listed for 17 values of N	no	yes	not formalizable	none	bookkeeping
+E21	P1 §8	s_3(N)≤4√N	yes	yes	partial	see T5.17	
+E07	P1 §8	ripple refuted	not now	yes	not formalizable now	see P5.15	
+E10	P1 §8	EHPS constant	not now	yes	not formalizable now	analytic constant	
+EPROV	P1 §8	priority/citation/licence/process errata	no	yes	not formalizable	none	
+P-2	P1 §8	upper-bound decimals rounded down	yes	yes	decide	none	
+P-7	P1 §8	limit bound from N=26	yes	yes	decide	none	
+B3.22L	P1 Tab. 2	β_4(22)≥16/39	yes	yes	decide	none	
+B3.22U	P1 Tab. 2	β_4(22)=16/39	yes	yes	partial	upper enumeration in Lean	
+B3.23L	P1 Tab. 2	β_4(26)≥11/27	yes	yes	proved	none	
+B3.23U	P1 Tab. 2	β_4(D)=11/27 for 23≤D≤26	yes	yes	partial	upper checker in Lean	
+RKFIN	P1 Tab. 3	finite r_k(N)	yes	yes	partial	Lean checker for cake_lpr traces	312 proofs are outside Lean
+FC142	P1 §5	Erdős #142 patched statement	yes	yes	statement	sorry-free intended statement	GrokChallenges.Erdos142_regularly_varying
+CH_212	challenges	r_3(212)∈{43,44}	yes	no	statement (challenges file)	certificate	GrokChallenges.r3_212_in_window; not a coverage.tsv row
+CH_B427	challenges	β_4(27)=11/27?	yes	no	statement (challenges file)	open mathematically	GrokChallenges.beta4_27_eq

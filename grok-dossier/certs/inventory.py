@@ -46,12 +46,24 @@ def rows() -> list[dict[str, str]]:
     sa_files = sorted(sa_dir.glob("sa_round2_cert_N*.json"))
     out.append({
         "id": "SA_R2",
-        "claim": "pure linear second-round SA dual certificates",
+        "claim": "pure linear second-round SA dual certificates, N=16..19 (Neon)",
         "kind": "computer-assisted",
         "label": "computer-assisted",
         "evidence": "neon4-dossier/lab/verify_sa_round2_certs.py; " +
                     ", ".join(p.name for p in sa_files),
         "note": f"{len(sa_files)} committed JSON certificates; cheap CI re-verifies them",
+    })
+    grok_sa_dir = ROOT / "grok-dossier/tsotchke-lab/sa_r2"
+    grok_sa = sorted(grok_sa_dir.glob("sa_round2_cert_grok_N*.json"))
+    out.append({
+        "id": "SA_R2_GROK",
+        "claim": "pure linear second-round SA dual certificates, N=17 and 20..26 (Grok)",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "neon4-dossier/lab/verify_sa_round2_certs.py (same rational verifier); " +
+                    ", ".join(p.name for p in grok_sa),
+        "note": f"{len(grok_sa)} committed JSON certificates, independently generated; "
+                "cheap CI re-verifies them and requires U(N)<N/2 for N>=17",
     })
     out.append({
         "id": "B4_22",
@@ -91,7 +103,7 @@ def rows() -> list[dict[str, str]]:
         "kind": "unchecked",
         "label": "reported",
         "evidence": "BOUND_ZOO B017 (Ergezer 2026); GrokChallenges.r3_212_in_window",
-        "note": "no DRAT/LRAT proof from this repository; a box run without proof output is not a certificate",
+        "note": "no DRAT/LRAT proof from this repository. kissat and CaDiCaL both returned UNKNOWN after a 14400s wall-clock limit (started 02:50–02:51 UTC, exited 18:41 UTC, 1 Dec 2026) on r3_212_44.cnf (8594 vars, 575257 clauses), without proof output. A proof-producing rerun is not feasible in a comparable ~4h window: the decision itself did not finish. Nothing is claimed.",
     })
     return out
 

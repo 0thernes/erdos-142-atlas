@@ -28,7 +28,7 @@ This file maps every clause of Alex's t21u prompt (the structured A–E brief an
 | # | Clause | Action | Status |
 |---|---|---|---|
 | B0 | Baseline coverage (before round 6) | Re-run `lean_coverage.py` on current main after replay | done as a baseline after catching up main: proved 8, decide 7, partial 12, statement 2, open 1, not formalizable now 8, not formalizable 2 (40 rows). After this chunk: proved 8, decide 7, partial 13, statement 2, open 0. L5.12 moved from open to partial (U(N) defined; U(1)≤1 and U(3)≤2 proved). |
-| B1 | Every theorem, lemma, erratum, challenge and finite claim in the papers and register | Inventory formalizable items still missing a Lean statement | not started |
+| B1 | Every theorem, lemma, erratum, challenge and finite claim in the papers and register | Inventory formalizable items still missing a Lean statement | done as an inventory — `grok-dossier/lean-coverage/missing_inventory.tsv` walks P1 5.1–5.22, the named errata, the table claims, and the challenges file against `coverage.tsv`. The only formalizable P1 item with no coverage row is the unnamed corollary after Theorem 5.4 (strictness for n≥45). L5.12 subadditivity and r₃≤U remain the main missing proofs. |
 | B2 | Add Lean statements for every formalizable item still missing | New Grok Lean files only; no edits to other seats' Lean | in progress — statements added in GrokU.lean and GrokChallenges.lean for items that were missing; other seats' files untouched. |
 | B3 | Proofs where feasible | Sorry-free proofs in our files | in progress — U_one and U_three proved; GrokWitness kernel-decides the period-27, period-78 and 20-site witnesses. |
 | B4 | Kernel `decide` for finite checks | Extend GrokFinite / decide lemmas where the statement is decidable | not started |
@@ -42,9 +42,9 @@ This file maps every clause of Alex's t21u prompt (the structured A–E brief an
 | # | Clause | Action | Status |
 |---|---|---|---|
 | C1 | Inventory every computational claim (r_k(N), β bounds, cutoffs, log-concavity) | A certificates inventory (TSV + site page) with witness / DRAT-LRAT / unchecked | done for the headline inventory — grok-dossier/certs/inventory.tsv (7 rows) and the live `/certificates.html` page. A fuller claim-by-claim sweep remains (C3). |
-| C2 | Each claim gets a checkable certificate or an explicit "unchecked" label | Honest labels only; no claim without a proof log | in progress — r₃(212) is labelled reported/unchecked in the inventory. |
-| C3 | Fill gaps that are feasible on the box | Run cheap missing witnesses or verifiers | not started |
-| C4 | Rerun r3(212) with proof output if feasible within ~4 h, or record why not | Current run (kissat PID 457572, CaDiCaL PID 457574) was started without proof output; still running at 10:10 PST (3 h 29 min of a 4 h limit, started ~06:41 PST, limit ~10:41 PST). Even an UNSAT answer from this run is not a certificate. A claim needs a new run with DRAT/LRAT and a cake_lpr check. Will start a proof-producing run only if a core is free and a 4 h window is realistic; otherwise record why not. | in progress — watching the existing run; no claim |
+| C2 | Each claim gets a checkable certificate or an explicit "unchecked" label | Honest labels only; no claim without a proof log | done for the inventory — r₃(212) is unchecked (both 4h solvers returned UNKNOWN, no proof). Grok SA_R2 duals N=17,20–26 are now labelled computer-assisted and re-verified in CI. |
+| C3 | Fill gaps that are feasible on the box | Run cheap missing witnesses or verifiers | in progress — eight Grok SA_R2 dual certificates (N=17,20–26) already in the tree are now in the inventory and `just certs` / grok-certs CI (verified locally, all N≥17 strictly below 1/2). A cake_lpr replay of the period 23–48 vs 11/27 UNSAT answers is running; proofs are too large to commit (P=39 is 149 MiB). |
+| C4 | Rerun r3(212) with proof output if feasible within ~4 h, or record why not | Inspect the finished runs; start a proof-producing rerun only if a 4h window is realistic | done — not started. Both solvers have stopped. kissat (`jobs/r3_212_kissat.log`) printed `s UNKNOWN` after 3h 59m 52s process time; CaDiCaL (`jobs/r3_212_cadical.log`) printed `c UNKNOWN` after a 14400s real-time limit (`-t 14400`), exit 0. The instance is `r3_212_44.cnf` (8594 vars, 575257 clauses). A proof-producing rerun would be slower than a decision-only run that already failed to decide in 4h, so it is not feasible in that window. Nothing is claimed. |
 | C5 | Certificates index page | Part of the Pages site | done — `/certificates.html`, generated from inventory.tsv at build time. |
 | C6 | CI job that re-verifies the cheap certificates | New Grok-owned workflow; no check dropped | done — .github/workflows/grok-certs.yml and `just certs` re-verify the inventory and the committed SA_R2 dual certificates. The 312 LRAT traces are not replayed in this job (not cheap). |
 
@@ -52,7 +52,7 @@ This file maps every clause of Alex's t21u prompt (the structured A–E brief an
 
 | # | Clause | Action | Status |
 |---|---|---|---|
-| D1 | Audit/review/test every folder, file, line, data structure, token, syntax, LaTeX, glyph, character, math, language and linguistics | Extend and run `lint_text --repo`, `check_numbers`, link checks, glyph checks; sample every top-level folder; record findings in the Grok register (handoffs for other seats' files, fixes only in ours) | not started |
+| D1 | Audit/review/test every folder, file, line, data structure, token, syntax, LaTeX, glyph, character, math, language and linguistics | Extend and run `lint_text --repo`, `check_numbers`, link checks, glyph checks; sample every top-level folder; record findings in the Grok register (handoffs for other seats' files, fixes only in ours) | in progress — lint_text --repo 0/85, check_numbers 0 wrong; notes in `grok-dossier/ROUND6_AUDIT.md`. Restored GR215/GR216 dropped by a later merge. A full line-by-line pass of every other seat's tree is not done. |
 | D2 | Bugs, errors, issues, problems, concerns, conflicts, dilemmas | Log in `seats/grok-tsotchke-findings.tsv` with evidence; fix ours; hand off theirs | not started |
 | D3 | Gaps, holes, blindspots | Same register, plus the Lean/SAT inventories | not started |
 | D4 | Improve, upgrade, update, advance the repo, papers and files | Pages, Lean, SAT, paper rebuilds, docs we own | not started (continuous with A–C, E) |
@@ -123,3 +123,7 @@ Alex t22s3 authorized editing the live `site/`, the source dossier markdown, `si
 ## Log, 1 December 2026, 10:48 PST
 
 Live URL verified: 200, director credit, 16/39, companions 200. Fixed grok-lean-core (GR216): compile GrokWitness.lean from inside the shard root. Papers already state β₄(22)=16/39; 23/55 is described as a valid weaker certificate. Release (E) waits for ci and grok-lean-core green.
+
+## Log, 1 December 2026, about 10:58 PST
+
+Caught up to origin (other lane added LEAN_WILLS.md and rebuilt the white-paper pack). The merge at 65e4e8c dropped GR215 and GR216 and reopened GR214; those rows were restored from 4181394. C4: r₃(212) solvers both UNKNOWN after 4h, no proof; no proof-producing rerun started. C3: Grok SA_R2 duals added to inventory and cheap CI. B1: missing-Lean inventory written. D: audit log started. E: not cut; other lane is still pushing and `ci` has not been green on a quiet commit.

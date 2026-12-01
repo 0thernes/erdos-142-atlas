@@ -94,7 +94,7 @@ pages:
 # cheap certificate inventory and SA_R2 dual-certificate replay (not the 312 LRAT traces)
 certs:
     {{py}} -B grok-dossier/certs/inventory.py --check
-    {{py}} -B neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half
+    {{py}} -B grok-dossier/certs/verify_sa_certs.py
 
 # all of the above
 all: tables lab test verify halves

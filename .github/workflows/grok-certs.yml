@@ -10,6 +10,7 @@ on:
       - 'grok-dossier/lab/verified_sat/results.jsonl'
       - 'neon4-dossier/lab/results/sa_round2_cert_N*.json'
       - 'neon4-dossier/lab/verify_sa_round2_certs.py'
+      - 'grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N*.json'
       - '.github/workflows/grok-certs.yml'
   workflow_dispatch:
 
@@ -26,5 +27,5 @@ jobs:
           python-version: "3.12"
       - name: Check the certificate inventory against the SAT receipts
         run: python3 -B grok-dossier/certs/inventory.py --check
-      - name: Re-verify committed SA_R2 dual certificates
-        run: python3 -B neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half
+      - name: Re-verify committed SA_R2 dual certificates (Neon N=16..19 and Grok N=17,20..26)
+        run: python3 -B grok-dossier/certs/verify_sa_certs.py
