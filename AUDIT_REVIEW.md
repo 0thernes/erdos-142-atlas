@@ -1,8 +1,8 @@
 # Repository source audit
 
-Source: 423c16e787110d98cee650a17563e1382c63df0e.
+Source: d3a84cda2218667449de44d18a7ce5f2386cd99d.
 
-**1,584 paths**, 53,820,113 bytes, 381,642 decoded text lines, 474,169 Python tokens. 4 file diagnostics. The registers contain 533 findings and 124 bounds.
+**1,584 paths**, 53,841,352 bytes, 381,855 decoded text lines, 474,214 Python tokens. 4 file diagnostics. The registers contain 535 findings and 124 bounds.
 
 Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records the original SHA-256. Text-only entries received an encoding and line scan. Python was compiled and tokenized without executing it. CSV and TSV checks establish quoting syntax. The document pass parses YAML streams and walks the PDF page trees. Image assets receive byte hashes here. The [publication checks](docs/research/EDITION_CHECKS.md) and [Lean builds](FORMALIZATION.md) exercise those artifacts separately. A file passing these checks still needs mathematical review of its claims.
 
@@ -10,31 +10,31 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 
 | Folder | Paths | Bytes | Text lines |
 |---|---:|---:|---:|
-| (root) | 74 | 3,027,625 | 19,459 |
+| (root) | 74 | 3,030,210 | 19,464 |
 | .cursor | 1 | 754 | 18 |
 | .github | 10 | 22,246 | 555 |
 | LICENSES | 1 | 149 | 1 |
 | data | 1 | 2,800 | 29 |
-| docs | 34 | 249,059 | 2,410 |
+| docs | 34 | 249,938 | 2,412 |
 | erdos142-codex-computation | 6 | 42,953 | 1,370 |
 | erdos142-opus-computation | 263 | 5,420,278 | 84,430 |
 | evals | 1 | 2,578 | 75 |
 | examples | 1 | 1,142 | 16 |
 | google-ai-search | 9 | 219,010 | 1,029 |
-| grok-dossier | 223 | 2,335,490 | 16,251 |
-| lab | 258 | 2,874,933 | 57,058 |
+| grok-dossier | 223 | 2,337,815 | 16,296 |
+| lab | 258 | 2,877,771 | 57,128 |
 | lean | 14 | 54,977 | 1,230 |
 | mcode-lab | 47 | 571,043 | 10,871 |
-| neon4-dossier | 109 | 7,123,175 | 30,885 |
+| neon4-dossier | 109 | 7,123,229 | 30,890 |
 | opus-dossier | 35 | 273,300 | 8,046 |
-| papers | 158 | 4,218,228 | 19,753 |
+| papers | 158 | 4,220,382 | 19,776 |
 | repo-checklist | 7 | 179,715 | 3,692 |
 | reports | 1 | 282,105 | 1,246 |
 | research_notes | 186 | 13,803,145 | 67,719 |
-| scripts | 48 | 523,820 | 6,393 |
+| scripts | 48 | 524,920 | 6,402 |
 | seats | 46 | 1,016,430 | 4,201 |
 | tsotchke | 32 | 534,654 | 9,552 |
-| white-paper | 19 | 11,040,504 | 35,353 |
+| white-paper | 19 | 11,049,808 | 35,407 |
 
 ## Coverage by check
 

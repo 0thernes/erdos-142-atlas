@@ -1,21 +1,19 @@
 # Change in inventory coverage
 
-Comparison with the inventory deposited at `ad8030691aeaef267e2e31cacfe2037e3e630c0f`. [New inventory and source revision](AUDIT_REVIEW.md)
+Comparison with the inventory deposited at `5a6c3ee53081dfd3274c13cdd52f21cd517c890b`. [New inventory and source revision](AUDIT_REVIEW.md)
 
 Added and removed paths describe the difference between the two inventories. Earlier working-tree inventories included local files outside the published Git snapshot. A change in coverage can also reflect the scanner's recognition of additional source formats.
 
 | Metric | Previous inventory | New inventory | Delta |
 |---|---:|---:|---:|
-| Files | 1582 | 1584 | +2 |
-| MB | 54.57 | 53.82 | -0.75 |
-| Text lines | 381,218 | 381,642 | +424 |
-| Added paths | — | 2 | |
+| Files | 1584 | 1584 | +0 |
+| MB | 53.82 | 53.84 | +0.02 |
+| Text lines | 381,642 | 381,855 | +213 |
+| Added paths | — | 0 | |
 | Removed paths | — | 0 | |
 
 ## Added paths (first 80)
 
-- `grok-dossier/lean-ci/proofs/GrokCor59.lean`
-- `grok-dossier/lean-ci/proofs/GrokThm55.lean`
 
 ## Removed paths
 
@@ -36,7 +34,7 @@ Added and removed paths describe the difference between the two inventories. Ear
 | `evals` | 1 | 1 | +0 |
 | `examples` | 1 | 1 | +0 |
 | `google-ai-search` | 9 | 9 | +0 |
-| `grok-dossier` | 221 | 223 | +2 |
+| `grok-dossier` | 223 | 223 | +0 |
 | `lab` | 258 | 258 | +0 |
 | `lean` | 14 | 14 | +0 |
 | `mcode-lab` | 47 | 47 | +0 |
