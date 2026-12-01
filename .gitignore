@@ -42,3 +42,14 @@ node_modules/
 !**/logs/*.log
 !lab/out/**
 !grok-dossier/lab/*.log
+
+# Lean and compiler build outputs are not source (GR80, GR81).  A tracked .lake
+# makes `lake build` a 0.16 s no-op replay, so a stale or tampered .olean would
+# pass the fence audit; the tracked .exe/.pdb binaries were 8.3 MB of pure build
+# output.  The artefacts stay on disk; only the repository stops carrying them.
+.lake/
+*.olean
+*.ilean
+*.ilk
+*.exe
+*.pdb

@@ -1,7 +1,0 @@
-{"plugins": [],
- "package": "neon4-erdos142",
- "options": {"relaxedAutoImplicit": false, "autoImplicit": false},
- "name": "Neon4Erdos142.Core",
- "isModule": false,
- "importArts": {},
- "dynlibs": []}
