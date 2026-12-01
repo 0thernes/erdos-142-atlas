@@ -1,29 +1,31 @@
 # Erdős #142 white-paper pack
 
-Version 0.5.0 · 2026-12-01 · 542 findings and 124 bounds.
+Version 0.5.0 · 2026-12-01 · 548 findings and 125 bounds.
 
-The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_multilag/README.md)
+Research input revision `10c1702d248c7d3b744e61d5412540a2efd7abff`.
 
-Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/main/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/main/BOUND_ZOO.csv)
+The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/10c1702d248c7d3b744e61d5412540a2efd7abff/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/10c1702d248c7d3b744e61d5412540a2efd7abff/lab/astra_multilag/README.md)
+
+Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/10c1702d248c7d3b744e61d5412540a2efd7abff/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/10c1702d248c7d3b744e61d5412540a2efd7abff/BOUND_ZOO.csv)
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
-| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 221,801 | `e32bec8b6d2469d9` |
-| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 508,157 | `88428ae03a061f40` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 677,742 | `5658b9e5c1ca3e2a` |
-| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 315,892 | `b0415b0d2ce326e3` |
-| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 4,042,232 | `b8a4029816f9e0ad` |
-| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 309,716 | `42b28799ef1d36f8` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 950,557 | `5e36878f6ec41f20` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 671,828 | `bdf45638a1c9e8e9` |
+| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 224,635 | `60a9786cd8bccc35` |
+| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 533,931 | `0ffc213635c29020` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 698,908 | `0ca8004ff9adbe32` |
+| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 332,731 | `343d6aa88168fbaf` |
+| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 4,152,458 | `b7fa809457fcfbba` |
+| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 326,520 | `8168a3e2202526f3` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 974,817 | `d411aae452eb1e45` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 692,918 | `038ba84143a8235e` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 640,126 | `0782a71ff6cd5e2c` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 661,023 | `b5b3b4d4a0407c56` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 
 JSON, YAML and XML contain the meta record, section text, and every column of both registers. The XSD validates the XML structure. CSV mirrors the findings register. The workbook contains both full registers, metadata, a section index and chunked section text.
 
-Install dependencies with `python -m pip install -r requirements.txt` and set `CHROME_BIN` to the Chromium, Chrome or Edge executable if necessary. Run `python scripts/build_white_paper.py` from the repository root to render all ten formats, assemble the ZIP and verify the edition before publication. Add `--refresh-links` to recheck external URLs. The link-status file records each observation date.
+Install the hash-locked publication requirements and set `CHROME_BIN` to a Chromium, Chrome or Edge executable if needed. With the research inputs committed, run `python scripts/build_white_paper.py --source-ref HEAD`. The verifier reads those inputs at the recorded revision. Add `--strict-current` to the verification command to require the live inputs to match. Link-check dates appear in `LINK_STATUS.tsv`.
 
 ## Pack extras
 

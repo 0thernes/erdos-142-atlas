@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** Everything that is still open, wrong or risky, written as a research agenda: open mathematical questions with what is known, every erratum with its status, every conflict between seats with its decision, and the risks to the evidence. Nothing here is hidden or closed by fiat.
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.5.0: 33 sweep items, 32 consolidated errata, 53 distinct conflicts, 542 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.5.0: 33 sweep items, 32 consolidated errata, 53 distinct conflicts, 548 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -31,14 +31,14 @@ a judgement, not a measurement.
 | tier | id | question | impact of an answer | first step |
 |----|----|----|----|----|
 | A | Q1 | an asymptotic formula for $`r_k(N)`$, any fixed $`k\ge3`$ | solves \#142 | out of reach of every method in the atlas; follow the density-increment literature (Kelley and Meka 2023; Bloom and Sisask 2023; Raghavan 2026) |
-| A | Q11 | $`r_3(N)/r_4(N)\to0`$? | answers Erdős’s ratio question for $`k=3`$ | needs a lower bound for $`r_4`$ beating the best upper bound for $`r_3`$; \[P1, Cor. 5.9\] gives only some $`j\le64`$ |
+| A | Q11 | $`r_3(N)/r_4(N)\to0`$? | answers Erdős’s ratio question for $`k=3`$ | Identify a specific index. Published inputs give a positive upper-density set of small ratios for some $`3\le j\le4096`$. \[P1, Cor. 5.9\] |
 | A | Q7 | does a fixed level of Sherali–Adams or Lasserre give $`o(N)`$ on $`H_3(N)`$? | a “no” (integrality gap) would show that bounded-level relaxations cannot reach \#142 | construct a feasible moment sequence of value $`cN`$ at every $`N`$ for round 2 (the data say $`c<0.475`$) |
 | B | Q5 | decay rate of $`\beta_3(D)`$ | ties the bounded-difference model to $`r_3`$ quantitatively | prove a two-sided bound sharper than \[P1, Thm 5.5\] |
 | B | Q6 | $`\lim U(N)/N`$ for round-2 Sherali–Adams | quantifies the strongest relaxation computed | a positive lower bound via an explicit dual-feasible family |
 | B | Q2 | is $`\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P`$ for $`D\ge13`$? | would reduce the ladder to cyclic caps | test at $`D=52`$ (Q3); look for a proof via periodic optima |
 | B | Q9 | infinitely many failures of top-coefficient log-concavity? | structural fact about AP-free families | extend Table 6 beyond $`N=92`$ with two counters |
 | B | Q15 | a non-vacuous formal statement of \#142 accepted upstream | makes the problem formally well posed | revise the patch in `neon4-dossier/upstream-proposal/` |
-| C | Q3, Q4 | $`\beta_3(52)\in[14/65,11/48]`$, $`\beta_4(22)\in[11/27,23/55]`$, and $`\beta_5(25)\in[5/9,5/8]`$ | finite values | Seek a denser periodic cutoff-22 witness or a smaller certified upper bound. At $`12/29`$ and $`5/12`$ the searches reached their $`1.05\times10^8`$-history limit. |
+| C | Q3, Q4 | $`\beta_3(52)\in[14/65,11/48]`$, $`\beta_4(23)\in[11/27,16/39]`$, and $`\beta_5(25)\in[5/9,5/8]`$ | finite values | At four-term cutoff 23, search for admissible periodic words above $`11/27`$ and certify an upper bound below $`16/39`$. The cutoff-22 maximizer fails at step 23. |
 | C | Q8 | $`L_2(n)`$ for $`n\ge18`$; rational $`L_2(17)=8`$ | finite values | memory-bounded SDP on a larger machine |
 | C | Q10 | $`\lim s_3(N)/\sqrt N`$; order of $`s_4(N)`$ | saturation constant | extend the exact table past $`n=65`$ |
 | C | Q12 | $`r_3(212)\in\{43,44\}`$ | one exact value | Ergezer’s hard pocket (Ergezer 2026) |
@@ -81,7 +81,7 @@ not yet worked. Table 2 and Figure 1 give the counts.
 | sweep items        | 33    | 19     | 12         | 2    | —       | 29                   |
 | errata             | 32    | 19     | 13         | 0    | —       | 16                   |
 | conflicts (unique) | 53    | 51     | 2          | 0    | —       | 39 (6 counted twice) |
-| findings rows      | 542   | 162    | —          | 379  | 1       | 376                  |
+| findings rows      | 548   | 168    | —          | 379  | 1       | 376                  |
 | Alex-only actions  | 8     | 0      | 0          | 8    | —       | 8                    |
 
 Register parts at this build against the v0.3.7 baseline. Closed =
@@ -102,8 +102,10 @@ mathematics, and many Grok rows are corrections that wait for the owner
 of the base row (sweep item OI22). Its status vocabulary is the
 register’s own (open, fixed, accepted, refuted, unknown), and no row is
 closed here on its owner’s behalf. Table 2 reports unknown findings
-separately. Table 3 breaks down only the findings marked open by owner
-and class.
+separately. Table 3 breaks down the findings marked open by owner and
+class. For the current disposition of earlier findings and their
+supporting evidence, consult the [finding
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/10c1702d248c7d3b744e61d5412540a2efd7abff/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -381,7 +383,7 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`c13b977b9c3e89885325f030f8ff37eeb8ed7e46`. The source commit identifies
+`10c1702d248c7d3b744e61d5412540a2efd7abff`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
@@ -397,15 +399,15 @@ the input artifacts for this rendering.
 - `seats/CONFLICTS.tsv`\
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`\
-  `7acf3a6fdb23ea9402179ff04b318b345be6d364c083d65c34ce0c60fff14573`
+  `cc51fd895a05cef5c40cb26b19d6aee220cfaadecd87d981830219ee412e44af`
 
 **Generators.**
 
 - `grok-dossier/tools/make_open_issues.py`\
-  `c3c16dd966a34f6d944ba14d0cc30210e9cbf0ffae35e08f962049eaa9ea9b6f`
+  `84095c742a5d36c5cc1a07f56841d4145a12d2c9c6ac9c3985acb61602314408`
 - `papers/suite/tools/suite_data.py`\
-  `475ef2626255db2ccd42f937593369ef6931c540c2c9983915174304277950fa`
+  `e41b11d2dcc57a34101f9982990b4db47484ba57ddc62edacce5d1d0e94b84f0`
 
-**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0+20260731`,
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.

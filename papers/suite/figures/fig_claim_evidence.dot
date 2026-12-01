@@ -11,8 +11,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.4" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
 "T5.4" -> "lab/atlas_review_20261130/FiveTermCutoffs.lean";
 "T5.4" -> "lab/atlas_review_20261130/StrictPrefix28.lean";
-"T5.4" -> "C++ certificate verifiers
-(three agreeing programs)" [style=dashed];
+"T5.4" -> "C++ certificate verifiers" [style=dashed];
 "T5.5" [fillcolor="#1b9e77", label="T5.5 (proved)"];
 "T5.5" -> "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean";
 "T5.5" -> "grok-dossier/lean-ci/proofs/GrokThm55.lean";
@@ -20,8 +19,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.6" -> "grok-dossier/lean-core/GrokFinite.lean";
 "T5.6" -> "lab/atlas_review_20261130/CyclicDensity.lean";
 "T5.6" -> "lean/FiniteFrontier.lean";
-"T5.6" -> "C++ certificate verifiers
-(three agreeing programs)" [style=dashed];
+"T5.6" -> "C++ certificate verifiers" [style=dashed];
 "P5.7" [fillcolor="#fdb863", label="P5.7 (partial)"];
 "P5.7" -> "grok-dossier/lean-core/GrokFinite.lean";
 "P5.8" [fillcolor="#fee0b6", label="P5.8 (statement)"];
@@ -29,6 +27,9 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "P5.8" -> "external unrefereed bound" [style=dashed];
 "C5.9" [fillcolor="#1b9e77", label="C5.9 (proved)"];
 "C5.9" -> "grok-dossier/lean-ci/proofs/GrokCor59.lean";
+"C5.9" -> "grok-dossier/lean-ci/proofs/GrokFixedIndex.lean";
+"C5.9" -> "published analytic bounds
+(Kelley-Meka and O'Bryant)" [style=dashed];
 "T5.10" [fillcolor="#fdb863", label="T5.10 (partial)"];
 "T5.10" -> "neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean";
 "T5.10" -> "exact-rational Python verifiers" [style=dashed];
@@ -78,17 +79,16 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "P-7" [fillcolor="#66c2a5", label="P-7 (decide)"];
 "P-7" -> "grok-dossier/lean-core/GrokFinite.lean";
 "B3.22L" [fillcolor="#66c2a5", label="B3.22L (decide)"];
-"B3.22L" -> "grok-dossier/lean-core/GrokFinite.lean";
+"B3.22L" -> "lab/cutoff22-lower/Period78.lean";
 "B3.22U" [fillcolor="#fdb863", label="B3.22U (partial)"];
-"B3.22U" -> "grok-dossier/lean-core/GrokFinite.lean";
-"B3.22U" -> "C++ certificate verifiers
-(three agreeing programs)" [style=dashed];
+"B3.22U" -> "lab/cutoff22-future/BlockInduction.lean";
+"B3.22U" -> "lab/cutoff22-lower/Period78.lean";
+"B3.22U" -> "C++ certificate verifiers" [style=dashed];
 "RKFIN" [fillcolor="#fdb863", label="RKFIN (partial)"];
 "RKFIN" -> "SAT proofs checked by cake_lpr
 (formally verified checker)" [style=dashed];
 "FC142" [fillcolor="#fee0b6", label="FC142 (statement)"];
-"C++ certificate verifiers
-(three agreeing programs)" [shape=cylinder, fillcolor="#f7f7f7"];
+"C++ certificate verifiers" [shape=cylinder, fillcolor="#f7f7f7"];
 "SAT proofs checked by cake_lpr
 (formally verified checker)" [shape=cylinder, fillcolor="#f7f7f7"];
 "exact-rational Python verifiers" [shape=cylinder, fillcolor="#f7f7f7"];
@@ -96,6 +96,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "floating-point solver output
 (no certificate)" [shape=cylinder, fillcolor="#f7f7f7"];
 "grok-dossier/lean-ci/proofs/GrokCor59.lean" [shape=component, fillcolor="#e8f0fe"];
+"grok-dossier/lean-ci/proofs/GrokFixedIndex.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokStatements.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokThm55.lean" [shape=component, fillcolor="#e8f0fe"];
@@ -103,6 +104,8 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lab/atlas_review_20261130/CyclicDensity.lean" [shape=component, fillcolor="#e8f0fe"];
 "lab/atlas_review_20261130/FiveTermCutoffs.lean" [shape=component, fillcolor="#e8f0fe"];
 "lab/atlas_review_20261130/StrictPrefix28.lean" [shape=component, fillcolor="#e8f0fe"];
+"lab/cutoff22-future/BlockInduction.lean" [shape=component, fillcolor="#e8f0fe"];
+"lab/cutoff22-lower/Period78.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/FiniteFrontier.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean" [shape=component, fillcolor="#e8f0fe"];
@@ -110,4 +113,6 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/Saturation.lean" [shape=component, fillcolor="#e8f0fe"];
-"neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean" [shape=component, fillcolor="#e8f0fe"];}
+"neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean" [shape=component, fillcolor="#e8f0fe"];
+"published analytic bounds
+(Kelley-Meka and O'Bryant)" [shape=cylinder, fillcolor="#f7f7f7"];}
