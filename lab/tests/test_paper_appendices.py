@@ -25,21 +25,22 @@ class PaperAppendixTests(unittest.TestCase):
         first, second = ("ab" * 32, "cd" * 32)
         rows = {"a b": first, "ab": second}
 
-        def pages(left, right):
+        def pages(left, right, heading="Appendix A. Artifact digests"):
             texts = [f"• a b\n{first}\n• ab\n{second}\n",
-                     "Appendix A. Artifact digests\n• a b\n2",
+                     heading + "\n• a b\n2",
                      "Apache-2.0 Erdős #142 Atlas paper series, v0.4.0\n" +
                      f"{left[:32]}\n{left[32:]}\n• ab\n{right}\n3"]
             return [SimpleNamespace(extract_text=lambda t=t: t) for t in texts]
 
         verifier.printed_digest_pairs(pages(first, second), rows, "p2", [])
+        verifier.printed_digest_pairs(pages(first, second, "APPENDIX A. ARTIFACT DIGESTS"), rows, "p2", [])
         with self.assertRaisesRegex(ValueError, "printed path and digest for a b"):
             verifier.printed_digest_pairs(pages(second, first), rows, "p2", [])
         with self.assertRaisesRegex(ValueError, "printed path and digest for ab"):
             verifier.printed_digest_pairs(pages(first, second + "f"), rows, "p2", [])
         with self.assertRaisesRegex(ValueError, "appendix lacks its declared source commit"):
             verifier.printed_digest_pairs(pages(first, second), rows, "p2", ["1234567"])
-        navigator = [SimpleNamespace(extract_text=lambda: "See 1234567. Published build commit 89abcdef.")]
+        navigator = [SimpleNamespace(extract_text=lambda: "See 1234567. Published build com-\nmit 89abcdef.")]
         verifier.printed_build_commit(navigator, ["89abcdef"], "p3")
         with self.assertRaisesRegex(ValueError, "PDF lacks declared build commit"):
             verifier.printed_build_commit(navigator, ["1234567"], "p3")

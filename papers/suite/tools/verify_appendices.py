@@ -22,6 +22,7 @@ APPENDIX_COMMIT = re.compile(r"\bGit\s+blob\s+bytes\s+at\s+source\s+commit\s+`([
 PDF_PAIR = re.compile(r"\s*(.*?)\s+([0-9a-f](?:\s*[0-9a-f]){63})(?=\s|$)", re.S)
 PDF_BUILD_COMMIT = re.compile(r"build\s*commit\s*([0-9a-f]{7,64})(?![0-9a-f])", re.I)
 PDF_APPENDIX_COMMIT = re.compile(r"Git\s*blob\s*bytes\s*at\s*source\s*commit\s*([0-9a-f]{7,64})(?![0-9a-f])", re.I)
+WRAPPED_WORD = re.compile(r"(?<=[A-Za-z])[-\u00ad][ \t]*\n[ \t]*(?=[A-Za-z])")
 
 
 def appendix_lines(text):
@@ -93,7 +94,8 @@ def printed_build_commit(pages, refs, paper):
     missing = set(refs)
     if missing:
         for page in pages:
-            missing.difference_update(PDF_BUILD_COMMIT.findall(page.extract_text() or ""))
+            prose = WRAPPED_WORD.sub("", page.extract_text() or "")
+            missing.difference_update(PDF_BUILD_COMMIT.findall(prose))
             if not missing:
                 return
         raise ValueError(f"{paper}: PDF lacks declared build commit {sorted(missing)}")
@@ -108,14 +110,15 @@ def printed_digest_pairs(pages, rows, paper, refs):
             lines.pop()
         if lines and lines[0].startswith("Apache-2.0 Erdős #142 Atlas paper series"):
             lines.pop(0)
-        start = next((n for n, line in enumerate(lines) if line.strip() == HEADING[2:]), None)
+        start = next((n for n, line in enumerate(lines)
+                      if line.strip().casefold() == HEADING[2:].casefold()), None)
         parts.append("\n".join(lines if start is None else lines[start + 1:]))
         if start is not None:
             break
     else:
         raise ValueError(f"{paper}: PDF lacks the artifact appendix heading")
     appendix = "\n".join(reversed(parts))
-    if set(refs) - set(PDF_APPENDIX_COMMIT.findall(appendix)):
+    if set(refs) - set(PDF_APPENDIX_COMMIT.findall(WRAPPED_WORD.sub("", appendix))):
         raise ValueError(f"{paper}: PDF appendix lacks its declared source commit")
     printed = {}
     for entry in appendix.split("•")[1:]:
