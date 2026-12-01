@@ -701,3 +701,14 @@ Counts of input rows whose 'where searched' field mentions each source family (a
 - **Positive by-products.** A few rows are not strict nulls (for example BG-N-024, XCA-N-003 to XCA-N-009): the cluster recorded a search that found the target. They are kept because the cluster filed them here.
 - **Sources never searched** (§4) are the largest hole: MathSciNet, Google Scholar, non-English and Soviet-era literature, Lean Zulip, Mathstodon and licensed copies of Er97c and Va99.
 
+
+
+## 7. Addendum 2026-12-01 (Lane E audit, appended)
+
+Searches by the Lane E audit session (claude-opus-5-5). Times are UTC on 2026-12-01.
+
+| ID | Looked for | Where | Result | What follows |
+|---|---|---|---|---|
+| LE-N-001 | Any mention of 555tery, `250/73` or the quandle-orbit construction | Full text of arXiv:2611.40206v1 (Elsholtz–Roth), extracted via alphaXiv | No hits; the references begin with Behrend 1946 and the stated previous constant is EHPS | The paper's comparison omits 555tery; see 94 E142-G-1767 and 95 E142-X-570 |
+| LE-N-002 | The arXiv abstract pages of 2611.40206 and 2611.39808 | Direct HTTPS to arxiv.org from the build container | Proxy refused the tunnel (HTTP 403) | Tool failure, not absence; the alphaXiv copy was read instead |
+| LE-N-003 | The same abstract page | Firecrawl scrape | Not run: the account had no credits | Tool failure, not absence |
