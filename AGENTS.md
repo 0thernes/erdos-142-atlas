@@ -112,6 +112,9 @@ Local Python is at `C:\Users\Alexa\AppData\Local\Programs\Python\Python312\pytho
 cd erdos142-codex-computation
 & $py -B finite_range.py verify
 & $py -B constraint_cores.py verify
+cd ..\lean
+& "$env:USERPROFILE\.elan\bin\lake.exe" build
+& "$env:USERPROFILE\.elan\bin\lake.exe" env lean VerifyFiniteAxioms.lean
 ```
 
 CI runs `python scripts/gen_tables.py`, `python lab/analysis.py`, and the tests. CI is informational; a red run is a finding, not a barrier.

@@ -4,6 +4,9 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Added `lean/FiniteFrontier.lean`: kernel-checked period-28/52 witnesses, their densities, and four small opposite-regime values, with a `#print axioms` receipt (`propext` only) in `lean/VerifyFiniteAxioms.lean`; P1 now carries claim 19 and a finite-Lean section.
+- Added `docs/NOTATION.md`, the symbols/glyphs/LaTeX/claim-language spine, and linked it from the README and docs index.
+
 - Proved that the patched interval recurrence computes the genuine extremal cardinality for every positive progression length. The proof supplies an attaining set and bounds every competing set, independently of the open asymptotic conjecture. [Lean theorem](lean/IntervalMaximum.lean) · [Formalization guide](FORMALIZATION.md)
 
 - Corrected the cyclic-coset criterion in MC29. Its count constraints admit explicit four- and five-term progressions in the order-64 Heisenberg group. The exact cyclic-coordinate test recovers the same 832 and 512 forbidden supports as enumeration by initial point and increment. [Counterexamples and scope](papers/suite/FRONTIER-ADDENDUM.md#comb-044--when-cyclic-coset-counts-detect-a-progression)

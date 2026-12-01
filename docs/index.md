@@ -24,7 +24,8 @@ A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`
 ## Reference
 
 - [DATA_DICTIONARY.md](DATA_DICTIONARY.md) — every tracked table, its columns and its generator
-- [glossary.md](glossary.md) — notation and terms
+- [glossary.md](glossary.md) - notation and terms
+- [NOTATION.md](NOTATION.md) - symbols, glyphs, LaTeX operators and claim language
 - [ERRATA.md](ERRATA.md) — versioned errata (generated)
 - [implementation-language.md](implementation-language.md) — languages and verification commands
 - [methods.md](methods.md), [architecture.md](architecture.md), [operations.md](operations.md), [threat-model.md](threat-model.md), [ai.md](ai.md), [faq.md](faq.md)

@@ -99,9 +99,9 @@ def render(stem, short, src, tmp):
     tectonic = Path(engine).stem.lower() == "tectonic"
     family = ["-V", "mainfont=TeX Gyre Pagella", "-V", "mathfont=TeX Gyre Pagella Math", "-V", "monofont=DejaVu Sans Mono"]
     if tectonic:
-        styles = "BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf"
-        family = ["-V", "mainfont=texgyrepagella-regular.otf", "-V", "mainfontoptions=" + styles,
-                  "-V", "mathfont=texgyrepagella-math.otf", "-V", "monofont=DejaVuSansMono.ttf"]
+        # Tectonic's bundle resolves Latin Modern offline; the TeX Gyre OTF set
+        # triggers a large first-run download on this box.
+        family = []
     pdf = tmp / f"{stem}.pdf"
     command = ["pandoc", *files, "-s", *common, "--number-sections", "--lua-filter", str(SUITE / "common/widths.lua"),
                "--toc", "--toc-depth=2", "-V", "documentclass=article", "-V", "geometry:margin=2.2cm", "-V", "fontsize=10pt",

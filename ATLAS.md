@@ -244,7 +244,7 @@ The jump `12 -> 177 -> 19` breaks any assumption that the period grows smoothly 
 
 **Limits.** The comparison is exact for periods `p <= 60` and for `p = 177` where the solver resolves it. Periods beyond that are not closed here; Roth's theorem makes `cap_3(Z_p)/p -> 0`, but with an ineffective threshold, so no claim is made about the tail. Computing `cap_3(Z_p)` for even `p` requires the degenerate difference `d = p/2` to be included (an arithmetic progression of common difference `p/2` is the genuine integer progression `x, x+p/2, x+p`); omitting it over-counts the cap and would manufacture a spurious escape at every cutoff. Values past the published range: `alpha_{4,7} = alpha_{4,8} = 6/11`, `alpha_{5,6} = 11/17`. Three of the nineteen recorded higher-density witnesses are valid but **not tight** and are superseded in `mcode-lab/results/frontier_classification.json`.
 
-Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOUND_ZOO, `MCC01-MCC03` in seats/CONFLICTS.tsv; evidence under `mcode-lab/`. Erdos #142 remains open; nothing here improves a bound on `r_k(N)`.
+Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOUND_ZOO, `MCC01-MCC03` in seats/CONFLICTS.tsv; evidence under `mcode-lab/`. Erdős #142 remains open; nothing here improves a bound on `r_k(N)`.
 
 
 ---

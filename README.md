@@ -90,7 +90,7 @@ py -3.12 -B scripts/verify_academic_pack.py . --require-zip
 py -3.12 -B papers/suite/tools/verify_appendices.py --pdf
 ```
 
-With the pinned Lean 4.35.0 toolchain installed, run `py -3.12 -B scripts/verify_frontier_lean.py` to compile the selected theorems, inspect their axioms and reject a deliberately false return-probability claim. The three unresolved cutoff targets are specified at $(k,D)=(3,52),(4,22),(5,25)$. A proposed fraction must satisfy an upper bound for every legal word and admit lower witnesses at every sufficiently large length. [Challenge statements](lab/atlas_review_20261130/CutoffDensity.lean)
+With the pinned Lean 4.35.0 toolchain installed, run `py -3.12 -B scripts/verify_frontier_lean.py` to compile the selected theorems, inspect their axioms and reject a deliberately false return-probability claim. The three unresolved cutoff targets are specified at $(k,D)=(3,52),(4,22),(5,25)$. A proposed fraction must satisfy an upper bound for every legal word and admit lower witnesses at every sufficiently large length. The finite period-28/52 witnesses and the small opposite-regime table are kernel-checked separately in `lean/FiniteFrontier.lean` (`lake build`; `#print axioms` receipt in `lean/VerifyFiniteAxioms.lean`). [Challenge statements](lab/atlas_review_20261130/CutoffDensity.lean)
 
 The `just tables`, `just lab` and `just verify` recipes regenerate the registers, run the computational lab and replay the finite-range certificates. [Reproduction recipes](justfile)
 
@@ -120,7 +120,7 @@ The `just tables`, `just lab` and `just verify` recipes regenerate the registers
 | `SELF_MODEL.md` | The three fixed points, the strange loop, the self-audit, the coverage matrix. |
 | `lab/` | Python: exact-value analysis, defect, bounded-difference table, dedupe, tests, outputs. |
 | `seats/` | Contributor charters, reports and evidence for Astra, Fable/Opus, Neon, GLM, Grok and MCode. |
-| `docs/` | Architecture, methods, glossary. |
+| `docs/` | Architecture, methods, glossary, notation. |
 | `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md` | Prior work, kept as evidence. |
 | `erdos142-codex-computation/` | Verified finite-range certificates and the 54/202 lattice. |
 | `opus-dossier/` | Opus lab, Lean vacuity proof, source captures. |
@@ -164,8 +164,9 @@ The `just tables`, `just lab` and `just verify` recipes regenerate the registers
 
 ## Documentation, errata and open issues
 
-- [docs/index.md](docs/index.md) — documentation index
-- [docs/verification.md](docs/verification.md) — every verification rung with its command and status
+- [docs/index.md](docs/index.md) - documentation index
+- [docs/NOTATION.md](docs/NOTATION.md) - notation, glyphs, LaTeX and claim-language spine
+- [docs/verification.md](docs/verification.md) - every verification rung with its command and status
 - [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — tables, columns and generators
 - [docs/ERRATA.md](docs/ERRATA.md) — versioned errata and every `Corrects:` row
 - [grok-dossier/OPEN_ISSUES_REGISTER.md](grok-dossier/OPEN_ISSUES_REGISTER.md) — every open bug, error, conflict, gap and Alex-only action, with owner and next step
