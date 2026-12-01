@@ -131,7 +131,7 @@ mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
 the atlas's error and issue register at release v0.7.0: 33 sweep items,
-32 consolidated errata, 53 distinct conflicts, 575 findings rows and 8
+32 consolidated errata, 53 distinct conflicts, 576 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -331,7 +331,7 @@ not closed at v0.3.7
 sweep items & 33 & 19 & 12 & 2 & --- & 29 \\
 errata & 32 & 19 & 13 & 0 & --- & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & --- & 39 (6 counted twice) \\
-findings rows & 575 & 191 & --- & 383 & 1 & 376 \\
+findings rows & 576 & 192 & --- & 383 & 1 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 \end{longtable}
 
@@ -355,7 +355,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/9be72fe2d80676cb2155d93048ca03fc690feea5/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2b2c38b61ecc960316802c9b7f9f3087f9ec1a15/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -1041,12 +1041,12 @@ Residual text: Google-AI lane and Astra appendix. \\
 \section{Risks}\label{risks}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0619}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2556}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0987}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0592}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2575}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2470}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0607}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2504}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0985}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0591}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2522}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2591}}@{}}
 \caption{Risk register. Likelihood and impact are judgements (L = low, M
 = medium, H = high).}\tabularnewline
 \toprule\noalign{}
@@ -1089,7 +1089,8 @@ separately written verifiers, exact arithmetic, kernel checks ({[}P2,
 K2 & false novelty & H & M & logged searches; novelty gate &
 MathSciNet/\allowbreak{}zbMATH not searched; six past failures \\
 K3 & unrefereed inputs & M & M & conditional statements; refereed
-fallback stated & Raghavan, Bloom--Sisask, Ergezer are preprints \\
+fallback stated & Raghavan, Bloom--Sisask, Ergezer and Elsholtz--Roth
+(lower-bound constant, 30 Nov 2026) are preprints \\
 K4 & social-media sources & L & L & cited only for public remarks &
 --- \\
 K5 & single implementations & M & M & marked in every table & LC rows
@@ -1186,7 +1187,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{9be72fe2d80676cb2155d93048ca03fc690feea5}. The source commit
+\texttt{2b2c38b61ecc960316802c9b7f9f3087f9ec1a15}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1210,7 +1211,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{860b4ce51f0633effd7a63434aad80ba841d1d284b62c814907f039de1494ee4}
+  \texttt{341f3ca620d1ed922a1ac74934b7d1eb2fb2e56cd081ede283dd789a192636a0}
 \end{itemize}
 
 \textbf{Generators.}
@@ -1222,7 +1223,7 @@ identifies the input artifacts for this rendering.
   \texttt{98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159}
 \item
   \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
-  \texttt{1af639828d53be5b2d3440e7c888bfd689a59c30b9378283e3a1fc935eb89e4f}
+  \texttt{4a465df88ce98a796673b9a2056457e4862593315ee8d77e610832c8817b31b5}
 \end{itemize}
 
 \textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},

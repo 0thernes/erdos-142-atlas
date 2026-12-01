@@ -1,4 +1,4 @@
-\begin{thebibliography}{23}
+\begin{thebibliography}{24}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -57,6 +57,12 @@ Bence Csajb{\'o}k and Zolt{\'a}n~L{\'o}r{\'a}nt Nagy.
   106061, 2025.
 \newblock \doi{10.1016/j.jcta.2025.106061}.
 \newblock arXiv:2401.06283.
+
+\bibitem[Elsholtz and Roth(2026)]{elsholtzroth2026}
+Christian Elsholtz and Arnd Roth.
+\newblock A tower of reducible sets and new lower bounds for three-term
+  progression-free sets in $\mathbb{F}_p^n$ and in the integers, 2026.
+\newblock arXiv:2611.40206v1, submitted 30 November 2026, unrefereed preprint.
 
 \bibitem[Elsholtz et~al.(2024)Elsholtz, Hunter, Proske, and
   Sauermann]{ehps2024}
@@ -120,7 +126,7 @@ Paul Raff and Doron Zeilberger.
 \bibitem[Raghavan(2026)]{raghavan2026}
 Rushil Raghavan.
 \newblock Improved bounds for 3-progressions, 2026.
-\newblock arXiv:2603.27045, unrefereed preprint.
+\newblock arXiv:2603.27045v3 (Theorem 1.4), unrefereed preprint.
 
 \bibitem[Rankin(1961)]{rankin1961}
 R.~A. Rankin.

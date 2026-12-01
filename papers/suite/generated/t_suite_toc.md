@@ -34,6 +34,7 @@ Table: Every numbered section of the five papers, generated from their sources b
 | P1 | 8.3 | &nbsp;&nbsp;&nbsp;New errata found while preparing this edition |
 | P1 | 8.4 | &nbsp;&nbsp;&nbsp;Errata to edition 2.0 of this paper |
 | P1 | 8.5 | &nbsp;&nbsp;&nbsp;Errata to edition 2.1 of this paper |
+| P1 | 8.6 | &nbsp;&nbsp;&nbsp;Updates in the audited printing of edition 3.2 (1 December 2026) |
 | P1 | 9 | Reproducibility |
 | P1 | 10 | Cross-seat attribution |
 | P1 | 11 | Open questions, problems, risks and gaps |

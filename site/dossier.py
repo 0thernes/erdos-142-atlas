@@ -517,7 +517,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
     rows3l = [[a, b, p, l, chk, '<code>%s</code>' % esc(i) if i.startswith("B") else esc(i)] for a, b, p, l, chk, i in k3_lower]
     k4 = [
         ["upper", "N/(log N)<sup>c</sup>", "Green\u2013Tao 2017", "refereed", zlab("B011"), "B011"],
-        ["upper", "C<sub>k</sub>N\u00b7exp(\u2212c<sub>k</sub>(log N)<sup>\u03b5<sub>k</sub></sup>)", "OpenAI 2026, manuscript layer L1", "AI-generated; no human reader of \u00a7\u00a73\u201310", zlab("B013"), "B013"],
+        ["upper", "C<sub>k</sub>N\u00b7exp(\u2212c<sub>k</sub>(log N)<sup>\u03b5<sub>k</sub></sup>)", "OpenAI 2026, manuscript layer L1", "AI-generated manuscript; the atlas records no full proof review of \u00a7\u00a73\u201310", zlab("B013"), "B013"],
         ["upper", "C N\u00b7exp(\u2212c(log log N)<sup>1+\u03b7</sup>)", "OpenAI 2026, Lean layer L2", "kernel-checked in third-party runs; not replayed here", zlab("B014"), "B014"],
         ["lower", "N\u00b7exp(\u2212C(log N)<sup>1/2</sup>)", "Rankin; O\u2019Bryant (exponent 1/\u2308log<sub>2</sub>k\u2309)", "refereed", zlab("B015"), "B015"],
     ]
@@ -556,14 +556,14 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 
     # ---------------------------------------------------------------- 4 AI wave
     ai = [
-        ["OpenAI family 159, L1: quasi-polynomial bound for every k \u2265 3", "openai/math, 198-page manuscript, released 6 Oct 2026", "unverified", "statement and scope only; no human reader", "Claude reading of the statement only"],
+        ["OpenAI family 159, L1: quasi-polynomial bound for every k \u2265 3", "openai/math, 198-page manuscript, released 6 Oct 2026", "unverified", "atlas review covers the statement and its scope", "Claude reading of the statement only"],
         ["OpenAI L2 (Lean): (log log N)<sup>1+\u03b7</sup> bound, \u03b7 \u2264 0.0856", "same repository", "partly", "third-party kernel runs; witness \u03b7 re-derived", "Claude reading; no replay by the atlas"],
         ["Raghavan v3 Theorem 1.4", "arXiv:2603.27045v3", "partly", "four printed slips confirmed; Lemmas 4.5\u20134.8 unchecked", "Claude reading"],
         ["K\u0131ral: clean (log N)<sup>1/6</sup>", "Zenodo 24643030, 28 Nov 2026", "partly", "repaired lemmas and bookkeeping re-derived", "in-family: Claude checked a Claude Code argument"],
         ["555tery: any C &gt; 2.219010", "GitHub b5741cbf, 27 Nov 2026", "partly", "statement fidelity; constant; 98,649 random triples, 0 violations; local Lean replay", "Astra (GPT) replay; Claude arithmetic"],
         ["Strjker: C = 2.219927", "Zenodo 24664164, 29 Nov 2026", "partly", "exact volume; 13,833 overlap LPs; 25,345 triples, 0 violations", "Claude (authors include Claude agents)"],
         ["Pollard\u2013Codex: log<sub>2</sub> I<sub>k</sub>(n) = (1+o(1)) r<sub>k</sub>(n) on a log-density-one set", "Project Diderot, 27 Nov 2026", "partly", "elementary steps re-derived; container steps unchecked", "Claude reading of a Codex manuscript"],
-        ['<span class="cd-new">New</span>Yang: counting k-AP-free subsets, <span class="cd-math">a<sub>k</sub>(n) = 2<sup>(1+o(1))r<sub>k</sub>(n)</sup></span> on a set of logarithmic density one (outlined application)', "arXiv:2611.39808v1, 29 Nov 2026", "reported", "abstract checked on 1 Dec by the coordinating session; proof unread", "none yet"],
+        ['<span class="cd-new">New</span>Yang: counting k-AP-free subsets, <span class="cd-math">a<sub>k</sub>(n) = 2<sup>(1+o(1))r<sub>k</sub>(n)</sup></span> on a set of logarithmic density one (outlined application)', "arXiv:2611.39808v1, 29 Nov 2026", "reported", "Theorem 5.2 in section 5.2 checked on 1 Dec; the full proof remains unreviewed in the atlas", "register YAB01"],
         ['<span class="cd-new">New</span>Elsholtz\u2013Roth: natural-log constant &lt; 2.17035', "arXiv:2611.40206v1, 30 Nov 2026", "reported", "Theorem 1.2 and log-base conversion", "register ERB01 / ERB02"],
         ["Cap sets: capacity &gt; 2.22920646813 (Lu) and &gt; 2.2296357841 (LaVerdi)", "arXiv:2611.30110; GitHub aa3817c", "unverified", "listings only; certificates not replayed", "none"],
     ]
@@ -708,9 +708,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["Four-term cutoffs 27\u201334", "2/5 \u2264 \u03b2<sub>4</sub>(D) \u2264 11/27 (width 1/135); 2/5 is optimal among periods through 81", "an all-length upper certificate below 11/27 at cutoff 27, or a word beating 2/5 (its period must be at least 108 to reach 11/27)", src("lab/cutoff27-period35/README.md", "cutoff 27\u201334 record")],
         ["Three-term cutoff 52", "14/65 \u2264 \u03b2<sub>3</sub>(52) \u2264 11/48", "close the gap of width 43/3120", src("lab/astra_prefix_crosscheck/cutoff52-lower.md", "cutoff-52 record")],
         ["r<sub>3</sub>(212): is 44 attainable?", "43 has a checked witness; the 44-site run returned UNKNOWN", "an UNSAT proof with DRAT \u2192 LRAT \u2192 cake_lpr, or a 44-site witness", src("grok-dossier/lab/r3_212/README.md", "r\u2083(212) record")],
-        ["Elsholtz\u2013Roth and Yang", "abstracts checked; proofs unread", "add BOUND_ZOO rows; a non-Claude reading, then a specialist", src("BOUND_ZOO.csv", "bound register")],
-        ["OpenAI L1\u2013L3", "unread by any human; Lean not replayed", "a strict replay with Comparator and a second kernel, with the director\u2019s approval", src("FORMALIZATION.md", "formalization guide")],
-        ["Raghavan and K\u0131ral", "slips confirmed; sifting lemmas unread; K\u0131ral checked in-family only", "a non-Claude line-by-line reading, then a human specialist", src(NOTES + "/26b_imported_upper_structural_claims_novelty.md", "note 26b")],
+        ["Elsholtz\u2013Roth and Yang", "theorem statements recorded in ERB01–ERB04 and YAB01", "complete independent proof reviews", src("BOUND_ZOO.csv", "bound register")],
+        ["OpenAI L1\u2013L3", "the atlas records neither a complete review of the manuscript nor a local replay of L2 and L3", "a strict replay with Comparator and a second kernel, with the director\u2019s approval", src("FORMALIZATION.md", "formalization guide")],
+        ["Raghavan and K\u0131ral", "slips confirmed; the atlas has no complete check of the sifting lemmas; K\u0131ral checked in-family only", "a non-Claude line-by-line reading, then a human specialist", src(NOTES + "/26b_imported_upper_structural_claims_novelty.md", "note 26b")],
         ["A formula class", "the formal target is vacuous without one", "the director chooses a class; then membership tests", src("seats/astra-formula-audit.md", "formula audit")],
         ["Regular variation and \u03b8<sub>3</sub>", "only logarithmic density 0 of bad doubling scales (derived, unreviewed)", "a near-lossless gluing inequality or a disproof via infinitely many cliffs", src(NOTES + "/91_subproblems_attack_plans.md", "note 91")],
     ]
@@ -777,7 +777,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <li><b>Classes.</b> bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot. Every finding has exactly one.</li>
 <li><b>Correlated checks.</b> Many checks were run by the producer\u2019s own model family, and most literature readings were done in Claude workflows. Agreement between correlated checks counts as one check, not several.</li>
 <li><b>Finite data.</b> Exact values for N \u2264 211 and finite-cutoff densities do not determine the asymptotic. Do not fit the asymptotic to small N.</li>
-<li><b>Unread proofs.</b> Several 2026 claims, including all of OpenAI\u2019s manuscript and the new Elsholtz\u2013Roth and Yang preprints, have not been read in full by any lane or by a human specialist.</li>
+<li><b>Proof review.</b> The atlas records theorem statements and finite checks for the OpenAI manuscript and the Elsholtz\u2013Roth and Yang preprints. It has no complete independent proof review on file for these manuscripts.</li>
 <li><b>Tools.</b> erdosproblems.com disallows AI crawlers, so statements about it rest on recorded fetches; MathSciNet was not searched.</li>
 <li><b>Stale figures.</b> The 1/9 exponent is not the k = 3 frontier. The 30 November narrative (%s) is kept as written, with dated updates; Part I is the current summary.</li>
 </ul>

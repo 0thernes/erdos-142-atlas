@@ -5,6 +5,7 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | bounded-difference | 9 | · | · | · | 1 | · | 2 | 12 |
 | bounds | · | · | · | · | 6 | · | 2 | 8 |
 | conjecture | · | · | · | · | 1 | · | · | 1 |
+| counting | · | · | · | · | 1 | · | · | 1 |
 | deduction | · | 1 | · | · | · | · | · | 1 |
 | derived | · | 1 | · | · | · | · | · | 1 |
 | empirical | 1 | · | · | · | · | · | · | 1 |
@@ -12,15 +13,16 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | exact | 21 | 5 | 1 | 4 | 1 | · | 5 | 37 |
 | exact and two-sided | 1 | · | · | · | · | · | · | 1 |
 | exact asymptotic | · | · | · | · | · | · | 2 | 2 |
-| exact in restricted family | 1 | · | · | · | · | · | · | 1 |
+| exact in restricted family | 2 | · | · | · | · | · | · | 2 |
 | exact relaxation | 1 | · | · | · | · | · | · | 1 |
 | exact separation threshold | 1 | · | · | · | · | · | · | 1 |
 | exact-partial | · | · | · | · | 1 | · | · | 1 |
 | finite ratio | 3 | · | · | · | · | · | · | 3 |
 | finite relaxation | · | 1 | · | · | · | · | · | 1 |
 | finite saturation | · | 1 | · | 1 | · | · | · | 2 |
+| finite upper | · | · | · | 1 | · | · | · | 1 |
 | identity | 1 | · | · | · | · | · | · | 1 |
-| lower | · | 1 | · | 4 | 3 | · | 1 | 9 |
+| lower | · | 1 | · | 4 | 7 | · | 1 | 13 |
 | numerical | 1 | · | · | · | · | · | · | 1 |
 | open | · | · | · | · | · | · | 1 | 1 |
 | sandwich | 1 | · | · | 2 | · | · | · | 3 |
