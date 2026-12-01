@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 563,
-    "merged_claims": 563,
+    "input_claims": 564,
+    "merged_claims": 564,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 546,
+      "in": 547,
       "out": 15,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 239,
       "construction": 53,
       "asymptotic": 117,
-      "meta": 154
+      "meta": 155
     },
     "reflection_edges": []
   },
@@ -16188,6 +16188,46 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "0ae5ab594571a7f73c768fa2997d454f20b670fb814274e9a6cd6024a792ea53",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "GR208",
+      "seat": "Grok",
+      "zone": "Meta",
+      "cls": "issue",
+      "statement": "Papers and Lean coverage pass (v0.5.0): (1) the five PDFs are now typeset from generated amsart LaTeX (papers/suite/tex/) with amsthm environments carrying the papers' own numbers, hyperref cross-reference links to every Theorem/Lemma/Proposition/Corollary, and a BibTeX (plainnat, natbib numeric) bibliography; one notation table (papers/suite/common/notation.md) is included by P1 and P3. (2) papers/suite/tools/check_numbers.py checks every printed fraction/decimal pair and the rounding direction of interval ends and upper bounds: it found P1 Table 1 printing the lower end 14/65 as 0.215385 (rounded up; now 0.215384); 0 wrong after the fix. papers/suite/tools/lint_text.py flags ASCII operators, ASCII Greek and subscripts outside math; register text is converted to glyphs at build time. (3) Lean coverage table for all 22 numbered statements of P1, its mathematical errata and key finite claims (grok-dossier/lean-coverage/coverage.tsv, generated COVERAGE.md, included in P2 section 4); every cited Lean name is checked to exist, in the required grok-lean-core workflow. Counts (38 rows): before v0.5.0 proved 3, partial 6, statement 1, open 18, not formalizable now 8, not formalizable 2; after proved 4, decide 7, partial 12, statement 4, open 1, not formalizable now 8, not formalizable 2. (4) GrokFinite gains erratum_P2 (the five per-site upper bounds of P1 Table 5 are rounded up), 70 theorems. (5) Round-4 results written into P1, P2, P3, P5: beta_4(22) <= 13/31 (GR205), cake_lpr 312/312 (GR206, B3 closed), Lean results (GR204, GR207), r_3(212) attempt (no claim).",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "grok-dossier/lean-core/GrokFinite.lean",
+        "grok-dossier/lean-coverage/",
+        "papers/suite/build.py",
+        "papers/suite/common/amsthm.lua",
+        "papers/suite/common/notation.md",
+        "papers/suite/tools/check_numbers.py",
+        "papers/suite/tools/lint_text.py"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:GR208",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "bf28d2ac0d2af4e40ea8ce01cc03fa00c4381e5b6e78be466fcf723e1ac5642e",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
