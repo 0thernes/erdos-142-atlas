@@ -88,14 +88,14 @@
   pdfcreator={LaTeX via pandoc}}
 
 \ifXeTeX
-\special{pdf:trailerid [ <63d0e5da64eb571cd8246ea3f19b78d0> <63d0e5da64eb571cd8246ea3f19b78d0> ]}
+\special{pdf:trailerid [ <5d7ca2bdcc8081f11f24e5e4a2115266> <5d7ca2bdcc8081f11f24e5e4a2115266> ]}
 \fi
 \ifPDFTeX
 \pdftrailerid{}
-\pdftrailer{/ID [ <63d0e5da64eb571cd8246ea3f19b78d0> <63d0e5da64eb571cd8246ea3f19b78d0> ]}
+\pdftrailer{/ID [ <5d7ca2bdcc8081f11f24e5e4a2115266> <5d7ca2bdcc8081f11f24e5e4a2115266> ]}
 \fi
 \ifLuaTeX
-\pdfvariable trailerid {[ <63d0e5da64eb571cd8246ea3f19b78d0> <63d0e5da64eb571cd8246ea3f19b78d0> ]}
+\pdfvariable trailerid {[ <5d7ca2bdcc8081f11f24e5e4a2115266> <5d7ca2bdcc8081f11f24e5e4a2115266> ]}
 \fi
 
 \title{A Navigator to the Erdős \#142 Atlas: Contents, Index, Glossary,
@@ -123,10 +123,10 @@ This is the companion and entry point of the five-paper series on Erdős
 Problem \#142 and the multi-seat atlas that studies it
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.5.0, build commit
-\texttt{10c1702d248c7d3b744e61d5412540a2efd7abff}). It contains no new
+\texttt{7ed93181946f21aa88601b96d0a8c798f8e920e9}). It contains no new
 mathematics. It gives an executive summary of the whole series; a
 reading guide; the contents of all five papers, generated from their
-sources; a map of the repository (1,618 tracked files); a glossary and a
+sources; a map of the repository (1,629 tracked files); a glossary and a
 table of notation; a subject index generated from the paper sources; and
 the series' conclusions. Erdős \#142 is open. The atlas does not solve
 it and does not claim to; its contribution is a careful consolidation of
@@ -162,23 +162,25 @@ the normalized defect exponent converges remains open {[}P1, §2{]}.
 \textbf{What the atlas is.} A public repository in which several AI
 ``seats'' (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI
 search and others) and one human maintainer recorded what they found
-about \#142. At this release it holds 548 findings rows, a bound zoo of
-125 entries, 80 research zones, 88 portals to related problems, 53
-distinct conflicts between seats, and 291 commits.
+about \#142. At this release it holds 552 findings rows, a bound zoo of
+126 entries, 80 research zones, 88 portals to related problems, 53
+distinct conflicts between seats, and 295 commits.
 
 \textbf{What the atlas establishes.} The exact bounded-difference
-densities reach \(D=51\) for three terms, \(D=22\) for four terms and
+densities reach \(D=51\) for three terms, \(D=26\) for four terms and
 \(D=24\) for five terms. At four-term cutoff 22 a period-78 word with 32
 occupied sites and a matching all-length upper bound give \(16/39\). At
-cutoff 23 the enclosure is \([11/27,16/39]\). The five-term plateau
-\(16/25\) for \(7\le D\le24\) drops into \([5/9,5/8]\) at 25. The
-relaxation results include the first-round Sherali--Adams value
-\(4N/7\), the first semidefinite separation at \(N=15\), and a
-second-round bound below \(N/2\) from \(N=17\). For unrestricted
-progression-free sets, published bounds imply a fixed \(3\le j\le4096\)
-with adjacent ratio tending to zero along a set of upper density at
-least \(1/4094\). The index and the unrestricted asymptotic formula
-remain open. See {[}P1, §§5--8{]} for proofs, attribution and prior art.
+cutoff 23 the density falls by \(1/351\) to \(11/27\). A certificate
+bounds the density from above, and the same period-27 word reaches it
+through cutoff 26. The five-term plateau \(16/25\) for \(7\le D\le24\)
+drops into \([5/9,5/8]\) at 25. The relaxation results include the
+first-round Sherali--Adams value \(4N/7\), the first semidefinite
+separation at \(N=15\), and a second-round bound below \(N/2\) from
+\(N=17\). For unrestricted progression-free sets, published bounds imply
+a fixed \(3\le j\le4096\) with adjacent ratio tending to zero along a
+set of upper density at least \(1/4094\). The index and the unrestricted
+asymptotic formula remain open. See {[}P1, §§5--8{]} for proofs,
+attribution and prior art.
 
 \textbf{How it is checked.} By machine: exact-arithmetic certificates
 with separately written verifiers, SAT proofs checked by
@@ -229,7 +231,7 @@ length
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-P1 & Main White Paper (edition 3.1) & the problem, the frontier, every
+P1 & Main White Paper (edition 3.2) & the problem, the frontier, every
 result with its evidence label, novelty, errata, open questions & 29
 pp. \\
 P2 & Methods, Verification and Audit Dossier & how each claim was
@@ -397,8 +399,8 @@ P5 & 7 & Conclusion \\
 
 \section{Map of the repository}\label{map-of-the-repository}
 
-The repository has 1,618 tracked files at build commit
-\texttt{10c1702d248c7d3b744e61d5412540a2efd7abff}. Table 3 counts them
+The repository has 1,629 tracked files at build commit
+\texttt{7ed93181946f21aa88601b96d0a8c798f8e920e9}. Table 3 counts them
 by top-level directory; Table 4 names the files a reader is most likely
 to need. P4 describes how they relate.
 
@@ -425,7 +427,7 @@ files
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{lab} & 285 \\
+\texttt{lab} & 293 \\
 \texttt{erdos142-\allowbreak{}opus-\allowbreak{}computation} & 263 \\
 \texttt{grok-\allowbreak{}dossier} & 224 \\
 \texttt{"research\_\allowbreak{}notes} & 186 \\
@@ -435,11 +437,11 @@ files
 \texttt{scripts} & 49 \\
 \texttt{mcode-\allowbreak{}lab} & 47 \\
 \texttt{seats} & 46 \\
-\texttt{docs} & 36 \\
+\texttt{docs} & 38 \\
 \texttt{opus-\allowbreak{}dossier} & 35 \\
 \texttt{tsotchke} & 32 \\
 \texttt{white-\allowbreak{}paper} & 19 \\
-\texttt{lean} & 16 \\
+\texttt{lean} & 17 \\
 \texttt{.\allowbreak{}github} & 10 \\
 \texttt{google-\allowbreak{}ai-\allowbreak{}search} & 9 \\
 \texttt{repo-\allowbreak{}checklist} & 8 \\

@@ -10,8 +10,8 @@ Table: Register cross-references aggregated by group (an edge is a row whose tex
 | Grok | Sweep | 10 |
 | Grok | Unattributed (shared scripts/gen_tables.py) | 10 |
 | Grok | Astra lane | 9 |
+| Unattributed (shared scripts/gen_tables.py) | Grok | 8 |
 | MCode lane | Grok | 7 |
-| Unattributed (shared scripts/gen_tables.py) | Grok | 7 |
 | Astra lane | Astra lane | 5 |
 | MCode lane | Atlas owners (original register) | 4 |
 | MCode lane | Unattributed (shared scripts/gen_tables.py) | 4 |

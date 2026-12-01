@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `10c1702d248c7d3b744e61d5412540a2efd7abff`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,618 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `7ed93181946f21aa88601b96d0a8c798f8e920e9`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,629 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -36,23 +36,25 @@ defect exponent converges remains open \[P1, §2\].
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 548 findings rows, a bound zoo of 125 entries,
+At this release it holds 552 findings rows, a bound zoo of 126 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 291 commits.
+between seats, and 295 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
-reach $`D=51`$ for three terms, $`D=22`$ for four terms and $`D=24`$ for
+reach $`D=51`$ for three terms, $`D=26`$ for four terms and $`D=24`$ for
 five terms. At four-term cutoff 22 a period-78 word with 32 occupied
 sites and a matching all-length upper bound give $`16/39`$. At cutoff 23
-the enclosure is $`[11/27,16/39]`$. The five-term plateau $`16/25`$ for
-$`7\le D\le24`$ drops into $`[5/9,5/8]`$ at 25. The relaxation results
-include the first-round Sherali–Adams value $`4N/7`$, the first
-semidefinite separation at $`N=15`$, and a second-round bound below
-$`N/2`$ from $`N=17`$. For unrestricted progression-free sets, published
-bounds imply a fixed $`3\le j\le4096`$ with adjacent ratio tending to
-zero along a set of upper density at least $`1/4094`$. The index and the
-unrestricted asymptotic formula remain open. See \[P1, §§5–8\] for
-proofs, attribution and prior art.
+the density falls by $`1/351`$ to $`11/27`$. A certificate bounds the
+density from above, and the same period-27 word reaches it through
+cutoff 26. The five-term plateau $`16/25`$ for $`7\le D\le24`$ drops
+into $`[5/9,5/8]`$ at 25. The relaxation results include the first-round
+Sherali–Adams value $`4N/7`$, the first semidefinite separation at
+$`N=15`$, and a second-round bound below $`N/2`$ from $`N=17`$. For
+unrestricted progression-free sets, published bounds imply a fixed
+$`3\le j\le4096`$ with adjacent ratio tending to zero along a set of
+upper density at least $`1/4094`$. The index and the unrestricted
+asymptotic formula remain open. See \[P1, §§5–8\] for proofs,
+attribution and prior art.
 
 **How it is checked.** By machine: exact-arithmetic certificates with
 separately written verifiers, SAT proofs checked by `drat-trim` and by
@@ -71,7 +73,7 @@ the owner-only actions (DOI, archival identifiers, signed tags) are in
 
 | paper | title | read it for | length |
 |----|----|----|----|
-| P1 | Main White Paper (edition 3.1) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 29 pp. |
+| P1 | Main White Paper (edition 3.2) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 29 pp. |
 | P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 14 pp. |
 | P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | 8 pp. |
 | P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | 16 pp. |
@@ -204,14 +206,14 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,618 tracked files at build commit
-`10c1702d248c7d3b744e61d5412540a2efd7abff`. Table 3 counts them by
+The repository has 1,629 tracked files at build commit
+`7ed93181946f21aa88601b96d0a8c798f8e920e9`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
-| `lab`                        | 285   |
+| `lab`                        | 293   |
 | `erdos142-opus-computation`  | 263   |
 | `grok-dossier`               | 224   |
 | `"research_notes`            | 186   |
@@ -221,11 +223,11 @@ need. P4 describes how they relate.
 | `scripts`                    | 49    |
 | `mcode-lab`                  | 47    |
 | `seats`                      | 46    |
-| `docs`                       | 36    |
+| `docs`                       | 38    |
 | `opus-dossier`               | 35    |
 | `tsotchke`                   | 32    |
 | `white-paper`                | 19    |
-| `lean`                       | 16    |
+| `lean`                       | 17    |
 | `.github`                    | 10    |
 | `google-ai-search`           | 9     |
 | `repo-checklist`             | 8     |

@@ -84,6 +84,11 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "B3.22U" -> "lab/cutoff22-future/BlockInduction.lean";
 "B3.22U" -> "lab/cutoff22-lower/Period78.lean";
 "B3.22U" -> "C++ certificate verifiers" [style=dashed];
+"B3.23L" [fillcolor="#1b9e77", label="B3.23L (proved)"];
+"B3.23L" -> "lean/Cutoff23Plateau.lean";
+"B3.23U" [fillcolor="#fdb863", label="B3.23U (partial)"];
+"B3.23U" -> "lean/Cutoff23Plateau.lean";
+"B3.23U" -> "C++ certificate verifiers" [style=dashed];
 "RKFIN" [fillcolor="#fdb863", label="RKFIN (partial)"];
 "RKFIN" -> "SAT proofs checked by cake_lpr
 (formally verified checker)" [style=dashed];
@@ -106,6 +111,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lab/atlas_review_20261130/StrictPrefix28.lean" [shape=component, fillcolor="#e8f0fe"];
 "lab/cutoff22-future/BlockInduction.lean" [shape=component, fillcolor="#e8f0fe"];
 "lab/cutoff22-lower/Period78.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/Cutoff23Plateau.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/FiniteFrontier.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean" [shape=component, fillcolor="#e8f0fe"];
