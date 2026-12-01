@@ -43,6 +43,8 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, 
 | 4 | 22 | $[11/27,\,23/55]$ | Lower bound from Neon’s period-27 word (Lean replay in `grok-dossier/lean-core`). Upper certificate $55f_{4,22}(n)\le23n+318$ from Grok’s strict-prefix search, its dump verifier and Neon’s enlarged-table replay (94,724,059 histories and 95,095,130 edges). |
 | 5 | 5 | $2/3$ | Raff–Zeilberger; Grok replay |
 | 5 | 6 | $11/17$ | MCode and Neon (period 34); Grok replay |
+| 5 | 7–24 | $16/25$ | The finite upper inequality is $25f_{5,D}(n)\le16n+96$. A period-25 word attains the density through cutoff 24. The cyclic 16-point construction appears in Halbeisen and Halbeisen (2005). [Interval proof, evidence and prior art](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/atlas_review_20261130/k5-cutoff7.md) |
+| 5 | 25 | $[5/9,\,5/8]$ | A period-27 word gives the lower bound. Two integer enumerations establish $8f_{5,25}(n)\le5n+42$. [Strict-drop proof and certificates](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/atlas_review_20261130/k5-cutoff25.md) |
 | 6 | 1, 2–4 | $5/6$, $4/5$ | Raff–Zeilberger; Neon replay |
 
 At four-term cutoff 22, the constant 318 is optimal at the fixed slope $23/55$. A 20-site set in $[1,34]$ avoids every four-term progression there and attains $55\cdot20-23\cdot34=318$. The same set attains the constants 82, 178 and 248 in the three preceding certificates. The [witness and comparison](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-23-55/README.md) give the coordinates and the Lean statement. The exact limiting density at this cutoff remains open.

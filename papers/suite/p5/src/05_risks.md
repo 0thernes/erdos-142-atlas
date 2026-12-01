@@ -21,7 +21,7 @@ Table: Risk register. Likelihood and impact are judgements (L = low, M = medium,
 
 # Conclusion
 
-The mathematical agenda is short and honest: the questions that matter (Q1, Q11, Q7) are not computational, and the computational ones are context. The register is in better order than at v0.3.7: every conflict now has a decision or a handoff, every erratum has an owner, and the remaining open items are the owner's own actions (two sweep items and the owner-only list). What the atlas still lacks is outside scrutiny. Until a human mathematician reads [P1] and the certificates of [P2], every result in this series stands on machine checks and AI review alone, and should be cited that way.
+The register tracks mathematical questions and project actions separately. The research findings include {{findings_by_status.open}} open rows. The workflow register lists {{register_sweep.open}} open sweep items, {{register_errata.open}} open errata and {{register_conflicts.open}} open conflicts. The owner-only register lists {{alex_only}} actions. Tables 2 and 3 give the denominators and the categories. The asymptotic problem, the existence of a defect-exponent limit and the power of fixed-degree relaxations remain open. The primary mathematical claims in [P1] retain their individual proof and verification labels.
 
 # References {.unnumbered}
 
