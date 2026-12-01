@@ -47,8 +47,8 @@
   "bound_zoo_rows": 126,
   "claim_evidence_claims": 39,
   "claim_evidence_lean_files": 21,
-  "commit": "189dc66",
-  "commits": 366,
+  "commit": "9f8043b",
+  "commits": 374,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -189,7 +189,7 @@
    "fenced_sorries": 18,
    "proved_files": 71,
    "proved_sorries": 0,
-   "proved_theorems": 679
+   "proved_theorems": 699
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,

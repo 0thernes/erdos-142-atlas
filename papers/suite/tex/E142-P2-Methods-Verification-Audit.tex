@@ -113,7 +113,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.6.0, build commit
-\texttt{189dc66846b0a34e721f52508f32bb77bee2ed6f}) so that a reader can
+\texttt{9f8043be9885c9575638710deb9f69c855f41d2c}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -382,7 +382,7 @@ certificates, both sets of second-round Sherali--Adams certificates
 \texttt{-\allowbreak{}-\allowbreak{}require-\allowbreak{}below-\allowbreak{}half})
 & CI \texttt{lab}, one step each; Table 3 \\
 5. Lean & Kernel replay, axiom checks and a falsified test case. The
-source audit counts 679 theorem and lemma declarations across 71
+source audit counts 699 theorem and lemma declarations across 71
 proved-tier files, with 0 explicit \texttt{sorry} sites. The 7
 designated open or draft files contain 18 such sites. Since v0.5.0, 70
 further finite facts are checked by \texttt{decide +kernel} in core Lean
@@ -534,9 +534,9 @@ pass \\
 \texttt{cake\_\allowbreak{}lpr} prints \texttt{s VERIFIED UNSAT} 312
 times \\
 \(\beta_4(22)=16/39\) (Table 2) &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/189dc66846b0a34e721f52508f32bb77bee2ed6f/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/189dc66846b0a34e721f52508f32bb77bee2ed6f/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} & Lean checks admissibility of all
 prefixes of the period-78 word and their lower counts. An independent
 C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints
@@ -584,9 +584,9 @@ largest score \(27s-11n\) for admissible words of length \(n\) and
 weight \(s\) was 166. At cutoffs 24--26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon's period-27 witness of
 weight 11 give the four exact densities.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/189dc66846b0a34e721f52508f32bb77bee2ed6f/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/189dc66846b0a34e721f52508f32bb77bee2ed6f/lean/Cutoff23Plateau.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lean/Cutoff23Plateau.lean}{Lean
 statements}
 
 The earlier \(23/55\) upper certificate has its own replay record. Grok
@@ -596,9 +596,9 @@ edges and maximum surplus 318. The latter checks the complete instance
 outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper \(16/39\) upper
 certificate uses a separate checkpoint file and verifier.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/189dc66846b0a34e721f52508f32bb77bee2ed6f/lab/cutoff22-23-55/README.md}{Earlier
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff22-23-55/README.md}{Earlier
 dump, hashes and replay} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/189dc66846b0a34e721f52508f32bb77bee2ed6f/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 \subsection{Lean coverage}\label{lean-coverage}
@@ -610,15 +610,15 @@ build.
 
 Rows: 41 (one row groups the 29 non-mathematical errata). Before v0.5.0:
 proved 3, partial 7, statement 1, open 18, not formalizable now 8, not
-formalizable 2. Current: proved 9, decide 7, partial 15, statement 2,
+formalizable 2. Current: proved 10, decide 7, partial 14, statement 2,
 open 1, not formalizable now 5, not formalizable 2.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0643}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2405}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1155}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2694}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2904}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0641}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2403}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1154}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2692}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2911}}@{}}
 \caption{Lean coverage of P1's numbered statements and errata
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}coverage/\allowbreak{}COVERAGE.\allowbreak{}md}).}\tabularnewline
 \toprule\noalign{}
@@ -701,15 +701,15 @@ rational certificates in lab/\allowbreak{}astra\_psd\_onset and
 lab/\allowbreak{}astra\_psd\_cut establish the threshold and bound the
 first separated value. A Lean proof of the separation theorem is
 open. \\
-L5.12 & Lemma 5.12, subadditivity of \(U\) & partial &
-\texttt{GrokU.\allowbreak{}U,\allowbreak{} GrokU.\allowbreak{}feasible,\allowbreak{} GrokU.\allowbreak{}U\_\allowbreak{}one,\allowbreak{} GrokU.\allowbreak{}U\_\allowbreak{}three,\allowbreak{} GrokU.\allowbreak{}U\_\allowbreak{}subadditive,\allowbreak{} GrokU.\allowbreak{}Stmt\_\allowbreak{}r3\_\allowbreak{}le\_\allowbreak{}U,\allowbreak{} GrokU.\allowbreak{}Stmt\_\allowbreak{}Lemma5\_\allowbreak{}12,\allowbreak{} GrokChallenges.\allowbreak{}Lemma5\_\allowbreak{}12}
-& Rounds 6--7: U(N) is defined as the SA\_R2 degree-3 moment LP on
-\{0..N-1\}. U(1)\(\leq\)1, U(3)\(\leq\)2, and U(a+b)\(\leq\)U(a)+U(b)
-are proved (standard axioms only; theorem U\_subadditive). Helpers for
-\(r_3(N)\le U(N)\) (atomVal\_indicator, exists\_maxCard\_witness, the
-Icc-to-range shift) are kernel-checked; the integral-point theorem
-remains
-GrokU.\allowbreak{}Stmt\_\allowbreak{}r3\_\allowbreak{}le\_\allowbreak{}U.\allowbreak{} \\
+L5.12 & Lemma 5.12, subadditivity of \(U\) & proved &
+\texttt{GrokU.\allowbreak{}U,\allowbreak{} GrokU.\allowbreak{}feasible,\allowbreak{} GrokU.\allowbreak{}U\_\allowbreak{}one,\allowbreak{} GrokU.\allowbreak{}U\_\allowbreak{}three,\allowbreak{} GrokU.\allowbreak{}U\_\allowbreak{}subadditive,\allowbreak{} GrokU.\allowbreak{}r3\_\allowbreak{}le\_\allowbreak{}U,\allowbreak{} GrokU.\allowbreak{}lemma5\_\allowbreak{}12,\allowbreak{} GrokU.\allowbreak{}feasible\_\allowbreak{}indicator,\allowbreak{} GrokChallenges.\allowbreak{}Lemma5\_\allowbreak{}12}
+& Rounds 6--7: U(N) is the SA\_R2 degree-3 moment LP on \{0..N-1\}. All
+four conjuncts are kernel-checked theorems (standard axioms only:
+propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound; no
+sorry): U(1)\(\leq\)1, U(3)\(\leq\)2, U(a+b)\(\leq\)U(a)+U(b), and
+\(r_3(N)\le U(N)\). The last is the integral-point argument: the
+indicator of a shifted maxCard witness is a feasible 0-1 moment whose
+objective equals the card. \\
 C5.4S & strictness for every \(n\ge45\): \(E(n+211)-r_3(n+211)\ge11\),
 and \(E(n)>r_3(n)\) for \(n\ge45\) & partial &
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokCor54.\allowbreak{}lean: GrokCor54.\allowbreak{}maxCard\_\allowbreak{}subadditive,\allowbreak{} row\_\allowbreak{}gap,\allowbreak{} ladder\_\allowbreak{}slopes,\allowbreak{} gap11,\allowbreak{} cor54\_\allowbreak{}strict; GrokChallenges.\allowbreak{}Cor54\_\allowbreak{}strictness}
@@ -723,8 +723,8 @@ T5.13 & Theorem 5.13, \(U(N)<N/2\) for \(N\ge17\); limit
 \(\le123372457/260000000\) & partial &
 \texttt{GrokFinite.\allowbreak{}sa2\_\allowbreak{}26 (decide; arithmetic of the bound)}
 & Neon and Eshkol check the rational duals externally. The SA value and
-subadditivity are defined in Lean (L5.12). A general dual-certificate
-checker for this LP is open. \\
+all four conjuncts of L5.12 are proved in Lean. A general
+dual-certificate checker for this LP is open. \\
 P5.14 & Proposition 5.14, order-two Lasserre & not formalizable now & --
 & numerical SDP equality; no rational certificate \\
 P5.15 & Proposition 5.15, rounding the leading Behrend objective &
@@ -1003,9 +1003,9 @@ witness above the stated value, or a history set exceeding \(M_D\) &
 4 & exact \(\beta_4(D)\) through \(D=26\) & C & a forbidden progression
 in a maximizing word, an invalid checkpoint, or an admissible word
 exceeding the certified score cap 236 at cutoff 22 or 166 at cutoff 23 &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/189dc66846b0a34e721f52508f32bb77bee2ed6f/lab/cutoff22-future/README.md}{Cutoff-22
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff22-future/README.md}{Cutoff-22
 upper certificate} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/189dc66846b0a34e721f52508f32bb77bee2ed6f/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9f8043be9885c9575638710deb9f69c855f41d2c/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} \\
 5 & sandwich & P & any \(D\), \(n\), \(m\) violating either inequality &
 it holds at all 51 tabulated cutoffs; a counterexample would be a
@@ -1304,7 +1304,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{189dc66846b0a34e721f52508f32bb77bee2ed6f}. The source commit
+\texttt{9f8043be9885c9575638710deb9f69c855f41d2c}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
