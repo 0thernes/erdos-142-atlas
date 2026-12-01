@@ -11,15 +11,15 @@ upper receipts (claimed_r, threshold = claimed_r+1). This file does not
 prove that the coefficients themselves are correct, nor that r₃(N) equals
 those values (the SAT receipts are upper bounds). No `sorry`.
 -/
-import Mathlib
+import Init
 
 namespace GrokLogConcave
 
 /-- Failure of log-concavity for a triple of consecutive coefficients. -/
-abbrev Fail (a b c : ℕ) : Prop := b * b < a * c
+abbrev Fail (a b c : Nat) : Prop := b * b < a * c
 
 /-- Claimed top coefficients (c_{r-2}, c_{r-1}, c_r) and the r₃ value used. -/
-def coeffs : List (ℕ × ℕ × ℕ × ℕ × ℕ) :=
+def coeffs : List (Nat × Nat × Nat × Nat × Nat) :=
   [(58, 19, 34226, 187, 2),
    (59, 19, 85112, 500, 4),
    (63, 20, 33485, 162, 2),
@@ -51,6 +51,10 @@ theorem all_fail :
 end GrokLogConcave
 
 #print axioms GrokLogConcave.fail_58
+#print axioms GrokLogConcave.fail_59
+#print axioms GrokLogConcave.fail_63
+#print axioms GrokLogConcave.fail_64
+#print axioms GrokLogConcave.fail_65
 #print axioms GrokLogConcave.fail_74
 #print axioms GrokLogConcave.all_fail
 #print axioms GrokLogConcave.r3_used

@@ -38,3 +38,10 @@ source after comments are removed. [Recorded axiom queries](bridge_a3_scout_axio
 **Replay:** `cd grok-dossier/lean-ci && lake exe cache get && ./run_all.sh ../.. | tee results.txt && ./expect.sh < results.txt`
 
 The Linux replay at `1627f2b` compiled the integrated `FV142BridgeA.lean` and the original `GrokFV142A3.lean` with zero errors, admission warnings and reported `sorryAx` dependencies. The receipt check accepted all 23 expected outcomes, including the intentional type error. [Compilation and receipt log](https://github.com/0thernes/erdos-142-atlas/actions/runs/46768671000/job/143076102641)
+
+
+## Log-concavity arithmetic on Windows
+
+**Proof-checked.** The six coefficient triples in `GrokLogConcave` violate the log-concavity inequality. The module also checks the six recorded maximum sizes and the implication for every row of its coefficient list. Those size checks read the deposited table. Coefficient enumeration remains a separate computation. All eight theorem statements and both definitions agree with the earlier source. The six individual inequalities and the size-list equality are axiom-free. The universal implication uses `propext`. [Lean source](proofs/GrokLogConcave.lean) · [Coefficient and SAT comparison](../certs/check_lc_certs.py)
+
+**Computer-assisted.** The December 1 production replay failed to read a compiled Mathlib file with a 6.671 GiB cap. A single-source repeat reached a 7.348 GiB cap and reported a different file-read error. Both named files could be read separately. The arithmetic needs only Lean’s `Init` library. On the pinned Windows Lean 4.33.1 toolchain, the reduced import elaborated in 2.1 seconds at 0.541 GiB peak with a 2 GiB cap. A separate `leanchecker GrokLogConcave` run passed. The historical 23-source receipt records its original run. [Dated replay and axiom outputs](grok-logconcave-windows-20261201.json) · [Historical production replay](../../erdos142-opus-computation/lean_ci_windows/windows_mathlib_replay_20261201.json)
