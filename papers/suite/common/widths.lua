@@ -1,3 +1,29 @@
+-- Permit syllable breaks in register labels when a narrow header needs them.
+-- TeX prints the original spelling everywhere that the word fits.
+local headerBreaks = {
+  conjecture="con\\-jec\\-ture", derived="de\\-rived", reported="re\\-port\\-ed",
+  speculation="spec\\-u\\-la\\-tion", unverified="un\\-ver\\-i\\-fied",
+  concern="con\\-cern", dilemma="di\\-lem\\-ma", problem="prob\\-lem",
+}
+
+local function breakHeader(word)
+  if headerBreaks[word.text] then return pandoc.RawInline("latex", headerBreaks[word.text]) end
+end
+
+-- Let TeX split long paths and compound seat names in ordinary table cells.
+-- The break has no printed character. Markdown and the path itself keep their spelling.
+local function splitTablePath(word)
+  if not word.text:find("/", 1, true) then return end
+  local result, first = {}, 1
+  for stop in word.text:gmatch("()/") do
+    result[#result+1] = pandoc.Str(word.text:sub(first, stop))
+    result[#result+1] = pandoc.RawInline("latex", "\\allowbreak{}")
+    first = stop + 1
+  end
+  if first <= #word.text then result[#result+1] = pandoc.Str(word.text:sub(first)) end
+  return result
+end
+
 function Table(t)
   local n = #t.colspecs
   local tot = {}; local mw = {}
@@ -11,6 +37,7 @@ function Table(t)
       end
     end
   end
+  for _,r in ipairs(t.head.rows) do add(r) end
   for _,b in ipairs(t.bodies) do for _,r in ipairs(b.body) do add(r) end end
   local w = {}; local sum=0
   for i=1,n do w[i]=math.sqrt(tot[i]); sum=sum+w[i] end
@@ -24,6 +51,12 @@ function Table(t)
     s2 = s2 + x[i]
   end
   for i=1,n do t.colspecs[i] = {t.colspecs[i][1], x[i]/s2*0.98} end
+  if FORMAT:match('latex') then
+    for _,r in ipairs(t.head.rows) do
+      for _,cell in ipairs(r.cells) do cell.contents = cell.contents:walk({Str = breakHeader}) end
+    end
+    return t:walk({Str = splitTablePath})
+  end
   return t
 end
 
