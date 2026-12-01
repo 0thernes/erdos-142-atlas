@@ -54,6 +54,16 @@ a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 2px
 .notice { justify-self: start; margin: 0; padding: .4rem .7rem; border-radius: 4px; background: var(--warn-soft); color: var(--warn); font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
 h1 { margin: 0; max-width: 24em; font: 700 clamp(1.75rem, 1.15rem + 2.4vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
 .status { margin: 0; max-width: var(--measure); padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; line-height: 1.55; }
+.current { max-width: none; border-color: var(--accent); background: var(--accent-soft); }
+.current h2 { margin: 0 0 .55rem; font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
+.facts { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.45; }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: .4rem .75rem .4rem 0; border-bottom: 1px solid var(--line); }
+.facts th { color: var(--fg-muted); font: 600 .78rem/1.35 var(--font-ui); white-space: nowrap; width: 13rem; }
+.facts tr:last-child th, .facts tr:last-child td { border-bottom: 0; }
+.sitebar nav a[aria-current="page"] { color: var(--fg); font-weight: 600; text-decoration: none; }
+img.fig { display: block; max-width: min(100%, 52rem); height: auto; margin: .6rem 0 1.2rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.companion { max-width: var(--measure); }
+.companion h1 { margin-bottom: .4rem; }
 .meta { margin: 0; max-width: 92ch; color: var(--fg-muted); font: 400 .82rem/1.55 var(--font-ui); }
 
 .layout { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 2.75rem; align-items: start; }
@@ -129,20 +139,43 @@ table code { font-size: .92em; }
 <div class="page" id="top" lang="en">
 <div class="inner">
 <div class="sitebar">
-  <a class="brand" href="https://github.com/0thernes/erdos-142-atlas">Erdős #142 Atlas</a>
+  <a class="brand" href="index.html">Erdős #142 Atlas</a>
   <nav aria-label="Site">
+    <a href="index.html" aria-current="page">Dossier</a>
+    <a href="papers.html">Papers</a>
+    <a href="lean.html">Lean</a>
+    <a href="certificates.html">Certificates</a>
+    <a href="atlas.html">Atlas</a>
     <a href="https://github.com/0thernes/erdos-142-atlas">Repository</a>
     <a href="https://github.com/0thernes/erdos-142-atlas/tree/main/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier">Registers and notes</a>
-    <a href="white-paper/ERDOS_142_ATLAS.html">Atlas white paper</a>
+    <a href="white-paper/ERDOS_142_ATLAS.html">White paper</a>
   </nav>
 </div>
 <header class="masthead">
   <p class="notice">AI-assisted working document, not peer-reviewed.</p>
   <h1>Erdős #142 remains open: no asymptotic formula for r<sub>k</sub>(N) is known</h1>
   <p class="status">Status (30 November 2026 PT): Erdős Problem #142 is open. Nothing in this dossier settles it, and no result recorded here is a proof of an asymptotic formula, or of an order of magnitude, for r<sub>k</sub>(N) at any k ≥ 3.</p>
-  <p class="meta">A working document of the Erdős #142 Atlas, built for the repository owner from the work of several AI systems. Section 21 says which system did what.</p>
-  <p class="meta">Contributing systems, as declared by the repository owner: Astra 6.2 (GPT, through Codex), Fable 5.2 and Opus 5.5 (Claude), Neon 4 (Gemini, through Antigravity), GLM 5.3, DeepSeek and other open-weight models (through OpenCode Go), MiniMax 3.1 (MCode) and Grok 4.7 (GrokBot).</p>
-  <p class="meta">The repository moves quickly; its commit history holds later work.</p>
+  <section class="status current" aria-labelledby="live-status">
+  <h2 id="live-status">Status as of this revision (generated from the live registers)</h2>
+  <p>The 30 November 2026 narrative below is kept as written. Where a later result supersedes a figure in that text, a dated update is noted in place; numbers in this box come from BOUND_ZOO.csv, the Lean coverage table, FINDINGS.tsv and the certificates inventory at build time.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Current status, generated from the live registers">
+  <table class="facts">
+  <tr><th>Erdős #142</th><td>Open. Nothing here is a proof of an asymptotic formula, or of an order of magnitude, for r<sub>k</sub>(N) at any k ≥ 3.</td></tr>
+  <tr><th>β<sub>4</sub>(22)</th><td>16/39, exact (computer-assisted; register AST422). A weaker 23/55 upper certificate remains valid but is not tight.</td></tr>
+  <tr><th>β<sub>4</sub>(D) for 23–26</th><td>11/27, exact (computer-assisted; register AST423B).</td></tr>
+  <tr><th>β<sub>3</sub> ladder</th><td>Exact through D = 51 (computer-assisted; register ASB14). At D = 52 the window is 14/65 ≤ β<sub>3</sub>(D) ≤ 11/48 (register NW6B1).</td></tr>
+  <tr><th>k = 3 literature</th><td>Upper: Kelley–Meka (FOCS 2023, refereed) gives a (log N)<sup>1/12</sup> defect; Raghavan (arXiv:2603.27045, unrefereed preprint) narrows the defect-exponent window to [1/6, 1/2]. Lower: Elsholtz–Hunter–Proske–Sauermann (arXiv:2406.12290; “Duke Math. J., to appear” per author pages, unpublished, no DOI). The refereed Behrend-type constant is 2.354820.</td></tr>
+  <tr><th>SAT certificates</th><td>cake_lpr 312/312 on the committed finite r<sub>k</sub>(N) upper bounds.</td></tr>
+  <tr><th>Lean coverage</th><td>40 rows: proved 8, decide 7, partial 13, statement 2, open 0, not formalizable now 8, not formalizable 2. Open statements are recorded in GrokChallenges.lean as definitions and propositions, with no sorry.</td></tr>
+  <tr><th>Findings register</th><td>555 rows (open 379, fixed 104, accepted 59, refuted 12, unknown 1) in FINDINGS.tsv.</td></tr>
+  <tr><th>r<sub>3</sub>(212)</th><td>reported. no DRAT/LRAT proof from this repository.</td></tr>
+  </table>
+  </div>
+  <p>Companion pages: <a href="papers.html">papers (PDFs)</a>, <a href="lean.html">Lean coverage</a>, <a href="certificates.html">certificates inventory</a>, <a href="atlas.html">claims atlas</a>.</p>
+</section>
+  <p class="meta">Directed by Alexander S. Donahue (0thernes). A multi-AI collaboration, not the work of any single model. The 30 November 2026 narrative was drafted in a Claude Opus 5.5 workflow; later results, and the generated status preamble, come from every evidenced lane.</p>
+  <p class="meta">Contributing AI lanes, with evidence in this repository: Grok / Grok Bot; Astra (GPT); Neon 4 (Gemini); Opus (Claude), with Antigravity as the platform for the Opus seat; Fable; OpenCode Go / GLM 5.3 Abliterated Max; MiniMax (MCode); and Codex. DeepSeek is listed per the project director; this repository has no separate DeepSeek research artefacts.</p>
+  <p class="meta">Historical narrative as of 30 November 2026 (Pacific Time). The status box above is generated from the live registers at this revision. Later work is also on the companion pages and in the commit history.</p>
 </header>
 <div class="layout">
 <nav class="rail" aria-label="Contents">
@@ -256,19 +289,9 @@ table code { font-size: .92em; }
 </li>
 <li><a href="#s19" title="Conclusion"><span class="tocnum">19</span><span>Conclusion</span></a>
 </li>
-<li><a href="#s20" title="After 30 November 2026: what the other seats added"><span class="tocnum">20</span><span>After 30 November</span></a>
-<ol class="toc-sub">
-<li><a href="#s20-1"><span class="tocnum">20.1</span><span>Seat ledger</span></a></li>
-<li><a href="#s20-2"><span class="tocnum">20.2</span><span>Exact results that closed gaps</span></a></li>
-<li><a href="#s20-3"><span class="tocnum">20.3</span><span>Ten of the transcript&#x27;s twenty-five &quot;unstudied objects&quot; are now settled</span></a></li>
-<li><a href="#s20-4"><span class="tocnum">20.4</span><span>Two experiments that changed the transcript&#x27;s own conclusions</span></a></li>
-<li><a href="#s20-5"><span class="tocnum">20.5</span><span>The number that is most often misread</span></a></li>
-<li><a href="#s20-6"><span class="tocnum">20.6</span><span>What changed in the repository itself</span></a></li>
-</ol>
+<li><a href="#s20" title="Methods, provenance and AI-contribution statement"><span class="tocnum">20</span><span>Methods and provenance</span></a>
 </li>
-<li><a href="#s21" title="Methods, provenance and AI-contribution statement"><span class="tocnum">21</span><span>Methods and provenance</span></a>
-</li>
-<li><a href="#s22" title="References with versions and identifiers"><span class="tocnum">22</span><span>References</span></a>
+<li><a href="#s21" title="References with versions and identifiers"><span class="tocnum">21</span><span>References</span></a>
 </li>
 </ol>
 </nav>
@@ -315,11 +338,9 @@ table code { font-size: .92em; }
 </li>
 <li><a href="#s19" title="Conclusion"><span class="tocnum">19</span><span>Conclusion</span></a>
 </li>
-<li><a href="#s20" title="After 30 November 2026: what the other seats added"><span class="tocnum">20</span><span>After 30 November</span></a>
+<li><a href="#s20" title="Methods, provenance and AI-contribution statement"><span class="tocnum">20</span><span>Methods and provenance</span></a>
 </li>
-<li><a href="#s21" title="Methods, provenance and AI-contribution statement"><span class="tocnum">21</span><span>Methods and provenance</span></a>
-</li>
-<li><a href="#s22" title="References with versions and identifiers"><span class="tocnum">22</span><span>References</span></a>
+<li><a href="#s21" title="References with versions and identifiers"><span class="tocnum">21</span><span>References</span></a>
 </li>
 </ol>
   </nav>
@@ -852,6 +873,7 @@ table code { font-size: .92em; }
 </table></div>
 <p>The maximum set is unique exactly at N ∈ {0, 1, 2, 5, 14, 30, 41, 74, 84, 104, 114, 122} for N ≤ 140, and uniqueness can occur only at jump points, where every maximiser contains both 1 and N (numerical, exact; the structural statement is a paper proof, this dossier, unreviewed); counts of maximisers reach <strong>177,355 at N = 136</strong> and then fall to 8 (<a href="https://oeis.org/A262347" target="_blank" rel="noopener noreferrer">OEIS A262347</a>). The base-3 (&quot;Szekeres&quot;) sets are exactly optimal on the windows {1–8, 10–19, 38–50, 119–136}, with a lone puncture at N = 9, and r₃((3<sup>t</sup>+1)/2) = 2<sup>t</sup> holds for t ≤ 5; the first failure, presumably at t = 6 (is r₃(365) &gt; 64?), is unlocated (<a class="fileref" href="https://github.com/0thernes/erdos-142-atlas/blob/main/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier/reconciled/R_computation_digest.md" target="_blank" rel="noopener noreferrer" title="Repository file: research_notes/Erdős 142 Opus research dossier/reconciled/R_computation_digest.md">R_computation digest §2.3</a>). Section 8 discusses certification.</p>
 <h3 id="s3-7"><span class="secnum">3.7</span>The bounded-difference D-flow: exact through D = 26</h3>
+<p><strong>Update (1 December 2026 PT).</strong> The table and prose in this subsection are the 30 November 2026 frontier and are kept as written. Later computer-assisted work in the Atlas gives exact values β<sub>3</sub>(D) through D = 51, a window [14/65, 11/48] at D = 52, β<sub>4</sub>(22) = 16/39, and β<sub>4</sub>(D) = 11/27 for 23 ≤ D ≤ 26. Those figures, with their labels, are generated from the live registers into the site header and the companion pages; they are not silently substituted into the table below.</p>
 <p>Let β<sub>k</sub>(D) be the largest density of an infinite 0/1 word with no k ones at positions x, x+d, …, x+(k−1)d for any 1 ≤ d ≤ D (also written δ<sub>k</sub>(D), α<sub>k,D</sub> or f(D) in different lanes; one quantity under four names). Each β<sub>k</sub>(D) is rational, being the maximum cycle mean of a finite integer-weighted graph whose vertices are the admissible windows, and β<sub>k</sub> is non-increasing in D.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table 8, scrolls sideways when wide"><table>
 <thead>
@@ -1183,6 +1205,7 @@ table code { font-size: .92em; }
 <h2 id="s8"><span class="secnum">8</span>Exact values reach N = 211 but certificates stop at 186, and the 8/27 plateau now has an independent exact check</h2>
 <p><strong>Nothing in the computation cluster is kernel-checked, and no exact value above N = 186 carries a checkable certificate.</strong> The peer-reviewed range is N ≤ 186 (Gasarch–Glenn–Kruskal 2008), independently recomputed to N ≤ 123 (Dybizbański 2012); the values for 187 ≤ N ≤ 211 come from Cariboni's b-file, with the upper bounds for 194–211 resting on a single source (<a class="fileref" href="https://github.com/0thernes/erdos-142-atlas/blob/main/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier/reconciled/R_computation_digest.md" target="_blank" rel="noopener noreferrer" title="Repository file: research_notes/Erdős 142 Opus research dossier/reconciled/R_computation_digest.md">R_computation digest §2.1</a>). This dossier's workflow-1 solver (C1, <code>erdos142-opus-computation/</code>) reproduced 368 values (r₃ to N = 152, r₄ to 109, r₅ to 107) in exact agreement with OEIS, with independent brute force only to 75, 70 and 70 and with its UNSAT steps uncertified; k = 6 was never recomputed (numerical, exact). All four b-files are non-decreasing, 1-Lipschitz and subadditive, as they must be.</p>
 <p><strong>The r₃(212) campaign is mostly unexamined.</strong> Ergezer's single-version preprint (<a href="https://arxiv.org/abs/2606.04016" target="_blank" rel="noopener noreferrer">arXiv:2606.04016v1</a>, filed in cs.LO; its HTML header carries a stray &quot;Date: August 24, 2026&quot;) splits the search into 12,582,912 depth-24 chunks; about 111,000 were ever run, a batch of 100,000 left 6,071 unknown, a uniform random <strong>sample of 100</strong> of those unknowns was recapped and left 45, of which HiGHS closed 25 without certificates, CaDiCaL closed 18 with DRAT proofs checked by drat-trim, and 2 remain open (chunks 40959 and 48895), after about 7,850 worker-hours; the 107.8 GB of artifacts on Zenodo (10.5281/zenodo.20463334) were never replayed by anyone in this project. A workflow-2 primary read showed that the 18 DRAT proofs use <strong>no window-cardinality clauses</strong>, so they depend on OEIS only through endpoint forcing of r₃(211) = 43, itself uncertified; note 21's description was wrong on this point and on the date (CO spot check S2; documentary, primary). &quot;Only two chunks remain&quot; therefore describes a sample of a sample and must not be read as &quot;nearly proved&quot;. The paper itself says the campaign &quot;did not produce a formal proof of r₃(212) = 43&quot;. Beyond the frontier, all 306 entries of Wroblewski's progression-free database check out, including a 48-element witness of span 245 from 2007, so r₃(245) ≥ 48 and r₃(243) ≥ 47 are certificate-checked by independent code, correcting note 91's &quot;unwitnessed&quot; (CO spot check S4).</p>
+<p><strong>Update (1 December 2026 PT).</strong> A later solver run in this repository still has no certifying proof log. r₃(212) remains <em>unchecked</em> here; this project does not claim a value.</p>
 <h3 id="s8-1"><span class="secnum">8.1</span>Note 27: the 8/27 plateau, re-derived independently and exactly</h3>
 <p>Neon 4 (Gemini) had claimed β₃(D) = 8/27 exactly for 19 ≤ D ≤ 26, the Codex lane and our C2 audit had certified only the interval [8/27, 875/2774], and three other-model implementations had run on the same shared machine. Note 27 settled the question with code of its own (<a class="fileref" href="https://github.com/0thernes/erdos-142-atlas/blob/main/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier/27_neon_plateau_certificate.md" target="_blank" rel="noopener noreferrer" title="Repository file: research_notes/Erdős 142 Opus research dossier/27_neon_plateau_certificate.md">27 §0, §4</a>). A C generator built the D = 19 window graph from the all-zero window: <strong>14,273,328 windows, equal to OEIS A051013(38), and 19,925,242 transitions, equal to A051013(39)</strong> (<a href="https://oeis.org/A051013/b051013.txt" target="_blank" rel="noopener noreferrer">A051013 b-file</a>, read today; SHA-256 a604532b… matches the stored copy). Synchronous longest-path relaxation with integer weights 27·b − 8 reached a fixpoint in <strong>136 rounds</strong>, with potential 0 at the zero window and maximum 104, so every word of length L with no 3-AP of step ≤ 19 has at most ⌊(8L + 104)/27⌋ ones. A separate standard-library Python checker, sharing no code with the generator and using a different representation and transition test, rebuilt the graph from character strings and found <strong>0 violations on all 19,925,242 edges</strong>. For the lower bound, Neon's period-27 word <code>000001011010001000010000011</code> and the ternary word built on {0, 1, 3, 4, 9, 10, 12, 13} both have density 8/27 and no cyclic 3-AP of step 1 to 26 (702 start–step pairs checked by two scans); their first progression step is 27, and both are tight cycles. Monotonicity in D closes the interval, giving ⌈8L/27⌉ ≤ M<sub>D</sub>(L) ≤ ⌊(8L + 104)/27⌋ for every L and every 19 ≤ D ≤ 26 (for L = 1000: 297 ≤ M ≤ 300), so the lim sup is a limit equal to 8/27.</p>
 <p>The negative tests failed exactly where they should: lowering the potential by 1 at the head of one tight edge produced 2 violations; words containing 3-APs (including a progression that exists only through the wrap-around) were rejected; a boundary control was rejected at maximum step 26 and accepted at 25; and the generator <strong>refuted 29/98 at D = 19</strong> and <strong>8/27 at D = 18</strong> with explicit admissible cycles that the checker verified, so the plateau starts exactly at D = 19. Two runs on the same machine were byte-identical in all 16 deterministic outputs; the two compiled executables differ only in a 3-byte PE timestamp and checksum. The sanity runs reproduced Raff–Zeilberger's 56/177 at D = 12 and 6/19 at D = 13 with A051013's counts. Peak memory was 508 MB for the generator and 235 MB for the checker; the full pipeline took about 118 seconds.</p>
@@ -1622,7 +1645,7 @@ table code { font-size: .92em; }
 <p><strong>Opposite.</strong> The hitting-set function N − r<sub>k</sub> (Korsky's √N-scale results); the smallest <em>maximal</em> progression-free set, Θ(√n) along 4<sup>t</sup> (Larsson) and Θ(√m) in ℤ_m (Csajbók–Nagy), with Neon's all-N Lean claim unreviewed; maximising progressions (an m-term AP has about m²/4 three-term ones) against minimising them at fixed density (supersaturation, the same valley); Avoider–Enforcer play, where building a progression-free set against an opponent yields about N/4 to N/5 at N ≤ 19 against an offline N/2.4; Behrend's set as both upper-bound killer and NOF protocol; and the finite-field model that failed as a test-bed for upper bounds but produced the integer lower-bound record.</p>
 <p><strong>Distorted.</strong> The problem in distorted hosts: ℤ_N (where even N admits the fake progression x, x + N/2, x), 𝔽_pⁿ, step-bounded words (the D-flow), square and shifted-prime differences, sparse random hosts, and S-unit hosts, where Roth's theorem fails outright and {2,3}-smooth numbers keep positive density progression-free. Distorted constants (2.218, 1.848, 2.667 for one number), distorted versions (1/11 against 1/12; an abstract weaker than its theorem; a May preprint whose HTML says &quot;August 24, 2026&quot;), and distorted transmission (Rankin's exponent in four forms; OCR that dropped a square root).</p>
 <p><strong>Weird (true and unexpected).</strong> The base-3 set is the m = 2 centred Behrend sphere, so &quot;Behrend against base 3&quot; is a choice of digit count within one family. Behrend-type sets, long called useless below 10¹⁴, first beat base 3 at N = 51,219 (and, among the families checked, at every N only from about 2.3·10⁸). Submultiplicativity fails already at N = 9. The rigorous 2/5 ceiling on a continuum 2-D block area comes from a 25-element group. A survey tabulated &quot;3-AP-free&quot; sets that contain 3-APs, through a one-word level swap. r₄(N) − r₃(N) ≥ exp(c(log N)<sup>1/12</sup>) on almost all N, astronomically large and still N<sup>o(1)</sup>. Removing a whole (log log N)<sup>1/6</sup> from Raghavan leaves the ratio threshold at 65. One bit, r₃(212) ∈ {43, 44}, has absorbed about 7,850 worker-hours. A literally false theorem (Raghavan v3's Theorem 4.9) survived three versions and an AI pipeline caught it.</p>
-<p><strong>Unknown.</strong> Known unknowns: whether θ₃ exists; regular variation; the ratio question; the order of magnitude; r₃(212); the first failure of the base-3 pattern (is r₃(365) &gt; 64?); β₃(27); the optimal block; any method limit; explicit constants in Kelley–Meka and Raghavan; OpenAI's ε<sub>k</sub>. Unknown unknowns, the regions never searched: MathSciNet, full zbMATH and Google Scholar; non-English literature (Chinese, Russian and Soviet-era, Japanese, Hungarian); the Lean Zulip archive and Mathstodon; non-arXiv preprint servers; the Grok seat's contents; the late-November wave of AI manuscripts taken as a pattern; Duke's advance list; the text of Er97c. Unknowable at feasible N: the exponent itself (it would need N ≈ e<sup>1000</sup>) and the borderline ratio band k ∈ [2049, 4096] (it needs an explicit Kelley–Meka constant above 388). Unknown status: the canonical site showed no status label in the fetches of 16 to 29 November (statuses paused since a post of 6 October 2026).</p>
+<p><strong>Unknown.</strong> Known unknowns: whether θ₃ exists; regular variation; the ratio question; the order of magnitude; r₃(212); the first failure of the base-3 pattern (is r₃(365) &gt; 64?); β₃(27) (<strong>update, 1 December 2026 PT:</strong> β₃(D) is now known exactly through D = 51, computer-assisted; the first unresolved three-term cutoff is D = 52, with window [14/65, 11/48]); the optimal block; any method limit; explicit constants in Kelley–Meka and Raghavan; OpenAI's ε<sub>k</sub>. Unknown unknowns, the regions never searched: MathSciNet, full zbMATH and Google Scholar; non-English literature (Chinese, Russian and Soviet-era, Japanese, Hungarian); the Lean Zulip archive and Mathstodon; non-arXiv preprint servers; the Grok seat's contents; the late-November wave of AI manuscripts taken as a pattern; Duke's advance list; the text of Er97c. Unknowable at feasible N: the exponent itself (it would need N ≈ e<sup>1000</sup>) and the borderline ratio band k ∈ [2049, 4096] (it needs an explicit Kelley–Meka constant above 388). Unknown status: the canonical site showed no status label in the fetches of 16 to 29 November (statuses paused since a post of 6 October 2026).</p>
 <p><strong>Bizarre (ill-typed or extreme parameters).</strong> k = 0, 1, 2 inside a ∀ k statement, where with Lean's log 0 = 0 the proposition &quot;θ<sub>k</sub> exists&quot; is true with θ = 0 for k ≤ 1: junk values manufacture answers as easily as the answer slot. k = ∞ collapses; &quot;negative k&quot; is a hitting-set problem; &quot;fractional k&quot; asks whether the truth is a step function of ⌈log₂k⌉; &quot;complex k&quot; turns a 3-AP in ℤ[i] into an isosceles right triangle, a corner cousin. k growing with N makes the limits non-commuting and makes r<sub>k</sub> ~ N free for k/ln N → ∞. Off-by-one universes: {0,…,N−1} in Mathlib, {1,…,N} in formal-conjectures, and &quot;smallest size forcing a k-AP&quot; in Er75b, ErGr79, Er80 and Er81 (and in Er97c according to one aggregator; register E142-X-449, open).</p>
 <p><strong>Strange (coincidences, with a look-elsewhere check).</strong> The ratio 0.6272/0.5338 = 1.174972 from the C₆-free extremal bounds (which Morris and Saxton already called an &quot;incredible coincidence&quot; against 1.1758) agrees to 2.6·10⁻⁴ with the torus-slice wall constant 1.175235; with K constants spread over an interval of length 2, the chance that some pair agrees this closely is about 0.05 for K = 20, 0.19 for K = 40 and 0.37 for K = 60, and the dossier holds dozens of constants, so the coincidence is unremarkable (numerical_approximation; verdict speculation). The &quot;recurring 73&quot; is resolved as coincidence (section 4.4). That Rankin's first jump and the failure of popular differences both happen at k = 5 has had no look-elsewhere check. The 41/122 &quot;echo&quot; was one five-term coincidence. The ghost exponent 1/11 survived in two arXiv abstracts fifteen months after the journal printed 1/12.</p>
 <p><strong>Insane (extreme scales and efforts).</strong> Bloom–Sisask 2020's constant c ≈ 2<sup>−2<sup>2<sup>1000</sup></sup></sup> by the authors' estimate; LeanAPAP's finite-field bound, vacuous below dimension 3.57·10⁴⁴; Strjker's gain doubling a density only near N ≈ 10<sup>1.65×10⁷</sup> and 555tery's near 10<sup>1.97×10⁵</sup>; Kelley–Meka beating N/log N only once log N ≈ 8.8·10¹⁹ with constants set to 1, while Raghavan's v3 form does so at log N ≈ 2.1·10⁹; a 198-page AI proof, 1.1 million Lean lines, 13,697 build jobs over about 14.3 hours, and 108 GB of SAT artifacts. Insane but feasible, and never run: a super-Behrend search inside the valley (SP-54) and a block optimisation (SP-18).</p>
@@ -3958,183 +3981,12 @@ table code { font-size: .92em; }
 <h2 id="s19"><span class="secnum">19</span>Conclusion</h2>
 <p>The reconciliation changes what the problem looks like more than what is known about it. #142 is usually described as &quot;find the formula&quot;; on the evidence it is three questions stacked on each other, and the bottom one has, to our knowledge, no literature: whether r<sub>k</sub> is regularly varying, whether an exponent exists at all, and only then what the formula is. Every analogue that has an answer gets it from an identity r<sub>k</sub> lacks, every construction is trapped in a template whose walls are proven only for that template, and every bound comparison is blind inside a dyadic block of k. That suggests where a qualitative surprise is likeliest (outside the fixed-block template, or in a proof that the bad doubling scales are finite) and where it is not (more exponent increments, more exact values, more formal bridges, all of which harden the evidence without moving the question). It also suggests that a negative answer, &quot;no asymptotic in class X&quot;, is a live mathematical possibility that almost nobody has studied, and that the formal community cannot even state until someone fixes X.</p>
 <p>The second lesson concerns verification in an AI-saturated field. In one week of November 2026 the k = 3 frontier acquired four AI-assisted claims, a 198-page AI manuscript already had a kernel-checked core that proves something weaker than its headline, and the formal statement of the problem could be &quot;proved&quot; by reflexivity; meanwhile the most valuable verification events in this dossier were cheap and specific (a primary re-read that turned 2048 into 4096, a 25-element exhaustive search that capped 2-D blocks, a potential file that anyone can check for 8/27). The models in this project agree with each other far more than they are independent of each other, so the scarce resource is not more agents but cross-family checks, certificates and one human specialist. The dossier is now organised so that each of those can be pointed at a specific row.</p>
-<h2 id="s20"><span class="secnum">20</span>After 30 November 2026: what the other seats added</h2>
-<p>The body of this dossier was written on 30 November 2026. The seats kept working. This
-section records what changed after that date, so the dossier and the live registers do not
-drift apart. Every item below is a register row, not a free-standing claim.</p>
-<h3 id="s20-1"><span class="secnum">20.1</span>Seat ledger</h3>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 33, scrolls sideways when wide"><table>
-<thead>
-<tr>
-<th>Seat</th>
-<th>System</th>
-<th>Lane</th>
-<th>Headline contribution after 30 November</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Astra 6.2</td>
-<td>GPT, through Codex</td>
-<td>exact densities, relaxations, formal audits</td>
-<td>the strict-prefix proof that closes the D = 27 gap; the PSD cut at N = 15; independent C++ replays</td>
-</tr>
-<tr>
-<td>Fable 5.2, Opus 5.5</td>
-<td>Claude</td>
-<td>report, reasoning modes, cross-model dedupe</td>
-<td>this dossier; the zone and reasoning-mode apparatus; the merge log</td>
-</tr>
-<tr>
-<td>Neon 4</td>
-<td>Gemini, through Antigravity</td>
-<td>Lean and Rust</td>
-<td>twelve zero-sorryAx theorems on the transcript objects; the round-2 Sherali-Adams certificates; the saturated-set constructions</td>
-</tr>
-<tr>
-<td>Grok 4.7, Composer 3.0</td>
-<td>GrokBot</td>
-<td>hostile audit, tsotchke toolchain</td>
-<td>235 audited claims; the Moonlab annealer and Eshkol QAOA validations; the Eshkol independence-polynomial recount at N = 65</td>
-</tr>
-<tr>
-<td>MiniMax 3.1 Pro</td>
-<td>MCode</td>
-<td>independent solver, nilmanifold experiments</td>
-<td>the Roth escape at D = 12; the cyclic Roth function; the ten variant computations; the quantum-walk experiment; the controlled nilmanifold ladder</td>
-</tr>
-<tr>
-<td>GLM 5.3, DeepSeek</td>
-<td>through OpenCode Go, Abliterated Heretic Uncensored</td>
-<td>notes, cross-model memos</td>
-<td>the GLM reconciliation memos; the duplicate-claim maps</td>
-</tr>
-<tr>
-<td>Codex</td>
-<td>GPT</td>
-<td>computation, provenance</td>
-<td>the finite-range certificates and the 54/202 lattice audit</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="s20-2"><span class="secnum">20.2</span>Exact results that closed gaps</h3>
-<ul>
-<li><strong>The D = 27 gap is closed.</strong> The bounded-difference value at the cutoff that had resisted
-every solver is now exact, proved by a strict-prefix argument with an independent
-checker, not by a search that ran out of memory. The interval that was open for a day is
-closed, and the ladder continues past it.</li>
-<li><strong>Round-2 Sherali-Adams breaks the half-density barrier.</strong> The first relaxation is limited
-by a constant density of one half; the second is not. Its certified values fall below one
-half at finite size and the per-site bound keeps falling with N, so the barrier that a
-whole family of arguments had been leaning on is now a finite-size wall rather than a
-structural one.</li>
-<li><strong>The first PSD lift separates from the first LP lift at N = 15</strong>, and the separation
-window can be tightened further by a centre-weighted cut, with a modular construction
-giving an explicit lower bound whose excess over one half tends to a positive constant.</li>
-<li><strong>The bounded-difference extremizer at D = 12 is not progression-free.</strong> It carries a
-longer progression, and the best fully progression-free density at any admissible period
-is strictly larger, by a margin of two over three thousand three hundred and sixty-three.
-The extremizer for the local problem is not a candidate for the global one: the local
-density function is a shadow, not a rescaled copy.</li>
-<li><strong>The minimal realising periods jump.</strong> They run 3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12,
-<strong>177</strong>, 19, 19, 19, 19. The period grows by more than an order of magnitude at one
-cutoff and then falls back, which invalidates any search procedure that assumes smooth
-growth. It also shows that a bounded-period witness search is a lower-bound device: it
-can never raise a value that is already certified.</li>
-<li><strong>The cyclic Roth function was computed exactly</strong> for fifty-nine periods and beyond, which
-is what makes the statement above decidable rather than rhetorical.</li>
-</ul>
-<h3 id="s20-3"><span class="secnum">20.3</span>Ten of the transcript's twenty-five &quot;unstudied objects&quot; are now settled</h3>
-<p>Five were settled by exact computation with two independent methods per object and no
-disagreement, and seven more by kernel-checked theorems. The headline corrections to the
-transcript are:</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 34, scrolls sideways when wide"><table>
-<thead>
-<tr>
-<th>object</th>
-<th>the transcript proposed</th>
-<th>what is now known</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>holographic membrane</td>
-<td>a new extremal pair</td>
-<td>its size is exactly four for every N past five</td>
-</tr>
-<tr>
-<td>simultaneous erosion</td>
-<td>a new dynamical system</td>
-<td>it collapses to two points in a single tick</td>
-</tr>
-<tr>
-<td>carryless XOR</td>
-<td>a power law or a Behrend-type decay</td>
-<td>it is at least half the interval: the proposed power law is refuted</td>
-</tr>
-<tr>
-<td>monotone-3-AP-free permutations</td>
-<td>completely unstudied</td>
-<td>they exist for every N, and were proved in 1977</td>
-</tr>
-<tr>
-<td>parity-locked</td>
-<td>a new restriction</td>
-<td>it is redundant: 3-AP-freeness already implies it</td>
-</tr>
-<tr>
-<td>Klein-bottle twist</td>
-<td>a new variant</td>
-<td>a sandwich between two classical values, with the contested cutoff recomputed</td>
-</tr>
-<tr>
-<td>prime-complexity dual</td>
-<td>a new variant</td>
-<td>it is sub-linear, despite looking linear at small N</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="s20-4"><span class="secnum">20.4</span>Two experiments that changed the transcript's own conclusions</h3>
-<p><strong>The quantum-walk variant.</strong> The transcript asked whether a Behrend-type defect set makes a
-one-dimensional quantum walk transparent or localising, and set the objective as a survival
-probability above one half. The objective is vacuous for phase-flip defects, because a phase
-flip is unitary: the norm is one to machine precision for every defect set. Measured
-properly, with the spread and the inverse participation ratio, the optimal progression-free
-defect set is the <strong>most localising</strong> pattern tested, not the most transparent - by the
-mechanism one would expect, since a maximum-size progression-free set is by construction
-spread as evenly as possible, and that maximal multiplicity at every scale is exactly what
-scatters. A sparse random progression-free set is transparent precisely because it is sparse.</p>
-<p><strong>The nilmanifold obstruction tower.</strong> The atlas's claim that the k = 4 case needs genuine
-nilmanifold structure had never been numerically tested. It now has been, under a design that
-isolates the variable: two groups of the <em>same order</em>, with the same generators, differing
-only by the commutator term in the group law. The nilpotent structure costs a measured
-fraction of the progression-free density, and - the sharper point - it <em>manufactures</em>
-progressions of longer length out of the very same points that the abelian group leaves
-completely free. A separate methodological result makes the measurement cheap and
-reproducible: the constraints factorise, so instead of one clause per progression there is
-one cardinality clause per coset, a twenty-fold smaller model with a far tighter relaxation,
-and the two formulations reproduce each other's numbers exactly.</p>
-<h3 id="s20-5"><span class="secnum">20.5</span>The number that is most often misread</h3>
-<p>The construction constant is quoted in two conventions. In base-2 form the best values are
-2 sqrt 2 (Behrend) and about 2.667 (the Gaussian-shell construction); in natural-logarithm
-form they are 2 sqrt(2 ln 2) = 2.354820 and 2 sqrt(ln(24/7)) = 2.220039. The two differ by
-exactly the factor sqrt(ln 2) = 0.8325546111576977, and the best kernel-checked value
-2 sqrt(ln(250/73)) = 2.219010 is in the natural-logarithm convention. Reading a base-2
-number against a natural-logarithm number suggests a twenty per cent improvement where the
-real gain is one part in a thousand.</p>
-<h3 id="s20-6"><span class="secnum">20.6</span>What changed in the repository itself</h3>
-<p>The atlas is now audited rather than asserted: the build-standard audit reports no failures
-and no partial items; the source spine has one identifier per source; every register row
-carries a stated disposition, and the ledger of those dispositions is generated and checked
-in the test suite, so a question with no owner cannot be committed; the build dependencies
-are declared and pinned rather than assumed; and the tracked build output - eight megabytes
-of it, including a Lean build tree whose presence made the Lean check a no-op replay - is no
-longer part of the repository.</p>
-<h2 id="s21"><span class="secnum">21</span>Methods, provenance and AI-contribution statement</h2>
+<h2 id="s20"><span class="secnum">20</span>Methods, provenance and AI-contribution statement</h2>
+<p><strong>Addendum (1 December 2026 PT).</strong> The 30 November narrative in this section describes the two Opus workflows that wrote this report. The Atlas as a whole is a multi-AI collaboration directed by Alexander S. Donahue (0thernes), not the work of any single model. Evidenced lanes include Grok / Grok Bot, Astra (GPT), Neon 4 (Gemini), Opus (Claude; Antigravity is the platform for that seat), Fable, OpenCode Go / GLM 5.3 Abliterated Max, MiniMax (MCode), and Codex. DeepSeek is listed per the project director; this repository has no separate DeepSeek research artefacts. Current bounds, Lean coverage and certificates are generated into the site header from the live registers and are not frozen in this file.</p>
 <p><strong>Two workflows.</strong> Workflow 1 (29–30 November 2026 PT) wrote research notes 01 to 14, our computation C1 and a cross-model computational audit C2, sixteen adversarial verification ledgers (887 claims checked: 652 confirmed, 164 corrected, 18 refuted or failed, 53 unverified, per critique 90's tally), four further ledgers for the gap-closing notes, a completeness critique (note 90), a catalogue of 57 sub-problems (note 91), gap-closing notes 21 to 24 and five read-only inventories of the other teams' files (the <code>X_*.md</code> files). Its ledger corrections were never merged back. Workflow 2 (30 November) ran nine cluster reconcilers (k3-upper, k3-lower, k4plus-ratio-sources, computation, meaning-asymptotic, formal-ai, beliefs-blockbusting, analogues-connections, structure-critique), six cross-model mappers, four research lanes (note 25 on formal variants and bridges, notes 26a and 26b on imported claims and novelty, note 27 on the plateau), a synthesis note (97), two mergers (claims, conflicts and cross-model decisions into notes 92, 93 and 95; gaps and nulls into notes 94 and 96), and this report. Every agent was a claude-opus-5-5 session; all wrote only into the three folders assigned to this dossier, read other models' files as data, and ran none of their code.</p>
 <p><strong>Rules applied.</strong> The user's standards (<a class="fileref" href="https://github.com/0thernes/erdos-142-atlas/blob/main/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier/00_user_playbook_standards.md" target="_blank" rel="noopener noreferrer" title="Repository file: research_notes/Erdős 142 Opus research dossier/00_user_playbook_standards.md">00</a>) governed statement fidelity, claim tags, grading of imports, the ten finding classes, the &quot;keep everything&quot; rule, PT dates and privacy; the evidence order and the &quot;settle by checking, never by vote&quot; rule are described in section 11.1. Deviations, recorded by every lane: the added claim tag <em>documentary</em>; scripts kept in an ephemeral session scratchpad with recorded hashes instead of a project run log; no sealed preregistration for the computations; several non-blind computations; and the claims ledger uses the statuses confirmed, corrected, refuted, unverified and not-checked instead of BS-B04's verified, unverified and retracted, and omits BS-B04's command, test and last-value fields.</p>
 <p><strong>What this report's writer did on 30 November.</strong> It read the nine cluster digests, the seven cross-model memos, notes 25, 26a, 26b, 27 and 97 in full, notes 92 to 96 by their counts, headline tables, summaries and merge logs, note 91's index, division of labour and traps, and note 90's bottom line and tallies; it consulted raw notes only to resolve details (note 01 for the prize history, note 23 for the Pohoata–Roche-Newton reference, the register rows for conflict statuses). It re-checked four primary facts itself at about 06:05 PT: the arXiv abstract pages of 2603.27045 (versions v1 27 March, v2 1 May, v3 14 May 2026 PT (15 May UTC); no journal reference; the abstract still states (log log N)<sup>−1</sup>), 2406.12290 (v1 only; no journal reference) and 2309.02353 (v1 only; no journal reference); and, through the public GitHub API without authentication, formal-conjectures' <code>main</code> (commit 77fb06af3e of 30 November 03:28 PT; 11:28 UTC), the history of <code>142.lean</code> (last commit c55b4a316a) and <code>3.lean</code> (last commit d9f6ffa8dd), whose raw files at <code>main</code> have the same SHA-256 as note 25's pinned copies, and issue #8740 (open, no comments). The arXiv API returned HTTP 503 during this check (a tool failure). Counts in the prose and every table marked as generated were read from the register files by standard-library scripts (a counter and a table generator, hashed below) and asserted against the text before delivery by a third script; no count was typed from memory.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 35, scrolls sideways when wide"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 33, scrolls sideways when wide"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -4190,10 +4042,10 @@ longer part of the repository.</p>
 <p><strong>Finalize pass (30 November 2026 PT).</strong> A finalize pass (claude-opus-5-5) applied the register edits that the QA pass had left for the next pass and re-synchronised this report. The four report scripts were copied from the ephemeral scratchpad into <code>research_notes/Erdős 142 Opus research dossier/reconciled/tools/report/</code>, with their default paths resolved from the script location and <code>fill_tables.py</code> now escaping asterisks; the table above gives their current hashes, and 99_qa_audit.md records the hashes of the scratchpad originals. <code>reconciled/tools/finalize_registers.py</code> reclassified five gap rows, updated statuses in the gap and conflict registers, added two gap rows and two ledger rows, closed the stale cluster rows, qualified every register statement of 52,406 and regenerated the counts and tables of notes 93, 94 and 95; <code>reconciled/tools/finalize_text.py</code> added dated inline corrections to notes 23, 25 and 97, to three cluster digests and to two rows of note 92's consensus table; both keep JSON logs next to them. <code>reconciled/tools/report/sync_report_prose.py</code> then updated the prose counts and the passages listed in 99_qa_audit.md §7, <code>fill_tables.py</code> re-filled the generated tables, and <code>check_tables.py</code> and <code>assert_numbers.py</code>, adapted to the new counts, were re-run; their outputs are kept in 99_qa_audit.md §7. A separate finalize privacy pass scrubbed absolute paths and the inferred identity from the workflow-1 files (registry E142-G-1763 and E142-G-1764).</p>
 <p><strong>Finalize fixes (30 November 2026 PT).</strong> The workflow's final verification of this report and of 99_qa_audit.md reported 13 findings (2 medium, 11 low). <code>reconciled/tools/finalize_verifier_fixes.py</code> applied them as anchored edits: it closed six older privacy rows of the gap registry as fixed and added dated notes to two more and to E142-G-1763 (FV-01, FV-02), corrected the passages that 99_qa_audit.md §8 lists, added reference rows for the works named in the section 10 tables (FV-13), and re-ran <code>fill_tables.py</code>, <code>check_tables.py</code> and <code>assert_numbers.py</code>, the last extended to the corrected passages; 99_qa_audit.md §8 records every finding, its outcome and the checker outputs.</p>
 <p><strong>AI-contribution statement</strong> (following the template the standards prescribe; no personal details). <em>AI tools:</em> claude-opus-5-5 (Anthropic), run as Claude Code workflow subagents on 29 and 30 November 2026 PT, wrote every note, ledger, register, computation script, Lean draft and this report in the three dossier folders; it read web sources through arXiv, Crossref, GitHub, Zenodo, OEIS, alphaXiv, Tavily, Parallel and similar services, without sending personal data. <em>Other AI-produced material used only as leads:</em> files by GLM 5.3 Abliterated Max (OpenCode Go), the Astra 6.2 seat (GPT/Codex family, inferred), Neon 4 (self-described Gemini 4 Neon; model ID not recorded), MiniMax Code (self-declared), a Grok seat, and a second claude-opus-5-5 lane working through Antigravity. <em>External AI-generated or AI-assisted works cited:</em> OpenAI family 159 (an internal OpenAI model, identity not stated), Kıral (Claude Code, ChatGPT, Codex), 555tery (ChatGPT-6.2 credited), Strjker (Claude and Gemini agents), Pollard–Codex (OpenAI Codex with collaborating agents), LaVerdi (Claude, via OpenCode) and Dahia's construction (suggested by &quot;GPT 6 Astra Pro&quot;). <em>Human roles</em> in CRediT terms are for the user to state; a model may not fill them in. The user posed the research question and supplied the standards documents, which are themselves AI-assisted working documents (00, open item 14); the user should state their own roles. No human has reviewed any part of the dossier or of this report. <em>Logs:</em> computation scripts and outputs are hashed in their notes; session transcripts were not archived by this workflow, which is a gap in the registry. Under the standards and the main venues' rules (arXiv, Zenodo, JOSS, Mathlib, Palomar), no AI may be an author, the human author takes responsibility for any use, and Zenodo would accept AI only as a tool, which conflicts with an AI-produced dossier (a dilemma for the user).</p>
-<h2 id="s22"><span class="secnum">22</span>References with versions and identifiers</h2>
+<h2 id="s21"><span class="secnum">21</span>References with versions and identifiers</h2>
 <p>Versions and identifiers are as read by the dossier's lanes on 29–30 November 2026 PT; &quot;not read&quot; marks sources known only second-hand. The dossier's own files are listed last.</p>
 <p><strong>Erdős sources, the site and databases</strong></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 36, scrolls sideways when wide"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 34, scrolls sideways when wide"><table>
 <thead>
 <tr>
 <th>Reference</th>
@@ -4250,7 +4102,7 @@ longer part of the repository.</p>
 </tbody>
 </table></div>
 <p><strong>k = 3 upper bounds</strong></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 37, scrolls sideways when wide"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 35, scrolls sideways when wide"><table>
 <thead>
 <tr>
 <th>Reference</th>
@@ -4332,7 +4184,7 @@ longer part of the repository.</p>
 </tbody>
 </table></div>
 <p><strong>k = 3 lower bounds and constructions</strong></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 38, scrolls sideways when wide"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 36, scrolls sideways when wide"><table>
 <thead>
 <tr>
 <th>Reference</th>
@@ -4409,7 +4261,7 @@ longer part of the repository.</p>
 </tbody>
 </table></div>
 <p><strong>k ≥ 4, all k, counting and structure</strong></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 39, scrolls sideways when wide"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 37, scrolls sideways when wide"><table>
 <thead>
 <tr>
 <th>Reference</th>
@@ -4481,7 +4333,7 @@ longer part of the repository.</p>
 </tbody>
 </table></div>
 <p><strong>Computation and data</strong></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 40, scrolls sideways when wide"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 38, scrolls sideways when wide"><table>
 <thead>
 <tr>
 <th>Reference</th>
@@ -4518,7 +4370,7 @@ longer part of the repository.</p>
 </tbody>
 </table></div>
 <p><strong>Formalization</strong></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 41, scrolls sideways when wide"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 39, scrolls sideways when wide"><table>
 <thead>
 <tr>
 <th>Reference</th>
@@ -4555,7 +4407,7 @@ longer part of the repository.</p>
 </tbody>
 </table></div>
 <p><strong>Analogues and portals</strong></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 42, scrolls sideways when wide"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 40, scrolls sideways when wide"><table>
 <thead>
 <tr>
 <th>Reference</th>
@@ -4617,7 +4469,7 @@ longer part of the repository.</p>
 </tbody>
 </table></div>
 <p><strong>Other works cited</strong> (added in QA on 30 November and completed in the finalize pass; identifiers and read status as recorded in the claims ledger rows named, not re-resolved by the QA fixer or the finalize pass)</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 43, scrolls sideways when wide"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 41, scrolls sideways when wide"><table>
 <thead>
 <tr>
 <th>Reference</th>
@@ -4840,7 +4692,7 @@ longer part of the repository.</p>
 </table></div>
 <p><em>QA note of 30 November (works named in the section 10 tables without a reference row): resolved in the finalize pass, which added the rows above for the square-difference, shifted-prime, Sidon and 3-sunflower records, the matrix-multiplication results and the Brown–Erdős–Sós portal, with identifiers and read status from the claims-ledger rows named (FV-13).</em></p>
 <p><strong>This dossier's own files</strong> (paths relative to the project root; the CSV files' banner and author line are carried by their digests)</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table 44, scrolls sideways when wide"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 42, scrolls sideways when wide"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -4894,7 +4746,7 @@ longer part of the repository.</p>
 </article>
 <footer class="colophon">
   <p>AI-assisted working document, not peer-reviewed.</p>
-  <p>This page is generated by <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/site/build_site.py"><code>site/build_site.py</code></a> from <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/reports/Erd%C5%91s%20142%20Opus%20research%20dossier.md"><code>reports/Erdős 142 Opus research dossier.md</code></a> (SHA-256 <code>e16351026cfc544abcf935123b5934d1feeb5a9f3e6420e765bbb828fd900c10</code>). Links with a dotted underline open files in the repository.</p>
+  <p>This page is generated by <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/site/build_site.py"><code>site/build_site.py</code></a> from <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/reports/Erd%C5%91s%20142%20Opus%20research%20dossier.md"><code>reports/Erdős 142 Opus research dossier.md</code></a> (SHA-256 <code>5d0f77ffa3e76b016482389293d15cc4d9b222f1cc7106770bc0c0efd3d39ebb</code>) and the live registers. Links with a dotted underline open files in the repository. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>.</p>
   <p><a href="#top">Back to top</a></p>
 </footer>
 </main>

@@ -12,6 +12,13 @@ on:
       - 'site/**'
       - 'white-paper/**'
       - 'reports/**'
+      - 'BOUND_ZOO.csv'
+      - 'FINDINGS.tsv'
+      - 'grok-dossier/lean-coverage/coverage.tsv'
+      - 'grok-dossier/certs/**'
+      - 'grok-dossier/lab/verified_sat/results.jsonl'
+      - 'papers/suite/*.pdf'
+      - 'papers/suite/figures/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -37,16 +44,18 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Check that the committed dossier page matches its source (report only)
-        continue-on-error: true
+      - name: Build the dossier and companion pages from the live registers
         run: |
           python -m pip install -r site/requirements.txt
-          python -B site/build_site.py --check
-      - name: Assemble the site (research dossier at the root, white-paper pack under /white-paper/)
+          python -B site/build_site.py
+      - name: Assemble the site (dossier at the root, companions, papers, figures, white-paper pack)
         run: |
-          mkdir -p _site/white-paper
-          cp site/index.html _site/index.html
+          mkdir -p _site/white-paper _site/papers _site/figures
+          cp site/index.html site/papers.html site/lean.html site/certificates.html site/atlas.html _site/
+          cp papers/suite/E142-P*.pdf _site/papers/
+          cp papers/suite/figures/fig_*.png _site/figures/ || true
           cp -R white-paper/. _site/white-paper/
+          touch _site/.nojekyll
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

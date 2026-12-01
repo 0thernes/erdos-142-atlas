@@ -1,0 +1,30 @@
+# Grok seat: re-verify cheap computational certificates. Does not replace cake_lpr
+# of the 312 large LRAT traces (those are pinned in results.jsonl at aad99fa).
+name: grok-certs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'grok-dossier/certs/**'
+      - 'grok-dossier/lab/verified_sat/results.jsonl'
+      - 'neon4-dossier/lab/results/sa_round2_cert_N*.json'
+      - 'neon4-dossier/lab/verify_sa_round2_certs.py'
+      - '.github/workflows/grok-certs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cheap-certs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the certificate inventory against the SAT receipts
+        run: python3 -B grok-dossier/certs/inventory.py --check
+      - name: Re-verify committed SA_R2 dual certificates
+        run: python3 -B neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half

@@ -8,9 +8,10 @@ WAVE1="opus-dossier/lean/Opus142Vacuity.lean opus-dossier/lean/Opus142Bridge.lea
 erdos142-opus-computation/lean_drafts/FV142BridgeB.lean lab/sparse_formal/FormulaAudit.lean
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean opus-dossier/lean/TamperMustFail.lean"
 WAVE2="erdos142-opus-computation/lean_drafts/FV142BridgeA.lean erdos142-opus-computation/lean_drafts/FV142Variants.lean
-grok-dossier/lean-ci/proofs/GrokStatements.lean"
+grok-dossier/lean-ci/proofs/GrokStatements.lean grok-dossier/lean-ci/proofs/GrokU.lean"
 WAVE3="grok-dossier/lean-ci/proofs/GrokFV142A3.lean grok-dossier/lean-ci/proofs/GrokFV142Variants.lean
-grok-dossier/lean-ci/proofs/GrokSandwichLower.lean grok-dossier/lean-ci/proofs/GrokCor59.lean"
+grok-dossier/lean-ci/proofs/GrokSandwichLower.lean grok-dossier/lean-ci/proofs/GrokCor59.lean
+grok-dossier/lean-ci/proofs/GrokChallenges.lean"
 WAVE4="grok-dossier/lean-ci/proofs/GrokThm55.lean grok-dossier/lean-ci/proofs/GrokFixedIndex.lean docs/research/HistoricalFindings.lean"
 FILES="$WAVE1 $WAVE2 $WAVE3 $WAVE4"
 if [[ ${1:-} == --list ]]; then

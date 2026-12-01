@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="PDFs of the Erdős #142 Atlas paper series.">
+<meta property="og:title" content="Papers · Erdős #142 Atlas">
+<meta property="og:description" content="PDFs of the Erdős #142 Atlas paper series.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://0thernes.github.io/erdos-142-atlas/papers.html">
+<link rel="canonical" href="https://0thernes.github.io/erdos-142-atlas/papers.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Papers · Erdős #142 Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
+<style>
+/* Layout: a reference manual. A contents rail on the left, one reading column,
+   and tables that break out of the measure and scroll inside their own boxes. */
+:root {
+  --bg: #F5F8F6; --surface: #FFFFFF; --surface-2: #EBF0EC; --fg: #14201B; --fg-muted: #52625B;
+  --line: #D3DCD6; --accent: #0E6B4E; --accent-soft: #D8EEE4; --warn: #7A5200; --warn-soft: #F5E9CC;
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-text: "STIX Two Text", Cambria, Georgia, "Times New Roman", serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  --measure: 70ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1714; --surface: #151F1B; --surface-2: #1D2924; --fg: #E4EBE7; --fg-muted: #9DB0A7;
+    --line: #2C3B35; --accent: #6FD3A8; --accent-soft: #17352A; --warn: #E6BA5C; --warn-soft: #3A2E12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1714; --surface: #151F1B; --surface-2: #1D2924; --fg: #E4EBE7; --fg-muted: #9DB0A7;
+  --line: #2C3B35; --accent: #6FD3A8; --accent-soft: #17352A; --warn: #E6BA5C; --warn-soft: #3A2E12;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.65; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+img { max-width: 100%; }
+.page { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.25rem 4rem; }
+.inner { max-width: 84rem; margin-inline: auto; }
+a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sitebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.4rem; margin-bottom: 1.6rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); font: 500 .86rem/1.4 var(--font-ui); }
+.sitebar .brand { color: var(--fg); font: 700 .95rem/1.4 var(--font-display); letter-spacing: -.01em; text-decoration: none; }
+.sitebar nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+.sitebar nav a { color: var(--accent); text-underline-offset: 3px; }
+
+.masthead { display: grid; gap: 1rem; padding-bottom: 1.6rem; margin-bottom: 1.9rem; border-bottom: 1px solid var(--line); }
+.notice { justify-self: start; margin: 0; padding: .4rem .7rem; border-radius: 4px; background: var(--warn-soft); color: var(--warn); font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
+h1 { margin: 0; max-width: 24em; font: 700 clamp(1.75rem, 1.15rem + 2.4vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.status { margin: 0; max-width: var(--measure); padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; line-height: 1.55; }
+.current { max-width: none; border-color: var(--accent); background: var(--accent-soft); }
+.current h2 { margin: 0 0 .55rem; font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
+.facts { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.45; }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: .4rem .75rem .4rem 0; border-bottom: 1px solid var(--line); }
+.facts th { color: var(--fg-muted); font: 600 .78rem/1.35 var(--font-ui); white-space: nowrap; width: 13rem; }
+.facts tr:last-child th, .facts tr:last-child td { border-bottom: 0; }
+.sitebar nav a[aria-current="page"] { color: var(--fg); font-weight: 600; text-decoration: none; }
+img.fig { display: block; max-width: min(100%, 52rem); height: auto; margin: .6rem 0 1.2rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.companion { max-width: var(--measure); }
+.companion h1 { margin-bottom: .4rem; }
+.meta { margin: 0; max-width: 92ch; color: var(--fg-muted); font: 400 .82rem/1.55 var(--font-ui); }
+
+.layout { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 2.75rem; align-items: start; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); max-height: calc(100vh - 2rem); overflow: auto; padding-right: .25rem; font: 400 .82rem/1.35 var(--font-ui); }
+.rail-title { margin: 0 0 .5rem .4rem; color: var(--fg-muted); font: 600 .72rem/1.3 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
+.doc { min-width: 0; }
+.toc-mobile { display: none; margin-bottom: 1.5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font: 400 .9rem/1.35 var(--font-ui); }
+.toc-mobile summary { padding: .7rem .9rem; font-weight: 600; cursor: pointer; }
+.toc-mobile .toc { padding: 0 .5rem .6rem; }
+.toc, .toc-sub { display: grid; gap: .1rem; margin: 0; padding: 0; list-style: none; }
+.toc a { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: .3rem; padding: .3rem .4rem; border-radius: 4px; color: var(--fg); font-weight: 500; text-decoration: none; }
+.toc a:hover { background: var(--surface-2); }
+.toc a[aria-current="true"] { background: var(--accent-soft); color: var(--accent); }
+.tocnum { color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.toc a[aria-current="true"] .tocnum { color: inherit; }
+.toc-sub { display: none; margin: .1rem 0 .4rem 1.3rem; }
+.toc li.open > .toc-sub { display: grid; }
+.toc-sub a { grid-template-columns: 2.1rem minmax(0, 1fr); padding: .2rem .4rem; color: var(--fg-muted); font-size: .78rem; font-weight: 400; }
+
+.prose > p, .prose > ul, .prose > ol, .prose > blockquote { max-width: var(--measure); }
+.prose p { margin: 0 0 1.05em; }
+.prose h2 { max-width: 46rem; margin: 3.2rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font: 700 clamp(1.3rem, 1.08rem + .9vw, 1.7rem)/1.2 var(--font-display); letter-spacing: -.012em; text-wrap: balance; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
+.prose h3 { max-width: 46rem; margin: 2.1rem 0 .7rem; font: 600 1.12rem/1.3 var(--font-ui); text-wrap: balance; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
+.secnum { margin-right: .55em; color: var(--accent); font-variant-numeric: tabular-nums; }
+sub, sup { font-size: .72em; line-height: 0; }
+.prose a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.prose a.fileref { color: inherit; text-decoration: underline dotted var(--fg-muted); text-underline-offset: 3px; }
+.prose a.fileref:hover { color: var(--accent); }
+.prose code { padding: .08em .3em; border-radius: 3px; background: var(--surface-2); font: 400 .84em var(--font-mono); overflow-wrap: anywhere; }
+.prose ul, .prose ol { margin: 0 0 1.05em; padding-left: 1.35em; }
+.prose li { margin: .3em 0; }
+.prose blockquote { margin: 0 0 1.05em; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--fg-muted); }
+.prose hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--line); }
+
+.table-wrap { max-width: 100%; margin: 1.2rem 0 1.7rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { width: max-content; min-width: 100%; border-collapse: collapse; font: 400 .83rem/1.45 var(--font-ui); font-variant-numeric: tabular-nums; }
+th, td { min-width: 7ch; max-width: 44ch; padding: .5rem .7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { background: var(--surface-2); font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+table code { font-size: .92em; }
+
+.window { display: grid; gap: .85rem; max-width: 46rem; margin: 0 0 2rem; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-family: var(--font-ui); }
+.window-title { margin: 0; color: var(--fg-muted); font: 600 .74rem/1.3 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
+.win-row { display: grid; gap: .3rem; }
+.win-label { font-size: .84rem; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: .9rem; border-radius: 2px; background: var(--surface-2); }
+.bar { position: absolute; top: 0; right: 0; bottom: 0; border-radius: 2px; }
+.bar.solid { background: var(--accent); }
+.bar.hatched { background: repeating-linear-gradient(135deg, var(--accent) 0 5px, transparent 5px 9px); outline: 1px solid var(--accent); outline-offset: -1px; }
+.axis { position: relative; height: 2.7rem; border-top: 1px solid var(--fg-muted); }
+.tick { position: absolute; top: 0; display: grid; justify-items: center; gap: .1rem; transform: translateX(-50%); color: var(--fg-muted); font-size: .78rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.tick::before { content: ""; width: 1px; height: .35rem; background: var(--fg-muted); }
+.tick.low::before { height: 1.45rem; }
+.tick.first { justify-items: start; transform: none; }
+.tick.last { justify-items: end; transform: translateX(-100%); }
+.window figcaption { color: var(--fg-muted); font: 400 .84rem/1.5 var(--font-ui); }
+
+.colophon { max-width: 92ch; margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--fg-muted); font: 400 .82rem/1.55 var(--font-ui); }
+.colophon p { margin: 0 0 .6em; }
+.colophon a { color: var(--accent); }
+.colophon code { font: 400 .92em var(--font-mono); overflow-wrap: anywhere; }
+
+@media (max-width: 60rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: none; }
+  .toc-mobile { display: block; }
+  body { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<div class="page" id="top" lang="en">
+<div class="inner">
+<div class="sitebar">
+  <a class="brand" href="index.html">Erdős #142 Atlas</a>
+  <nav aria-label="Site">
+    <a href="index.html">Dossier</a>
+    <a href="papers.html" aria-current="page">Papers</a>
+    <a href="lean.html">Lean</a>
+    <a href="certificates.html">Certificates</a>
+    <a href="atlas.html">Atlas</a>
+    <a href="https://github.com/0thernes/erdos-142-atlas">Repository</a>
+    <a href="https://github.com/0thernes/erdos-142-atlas/tree/main/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier">Registers and notes</a>
+    <a href="white-paper/ERDOS_142_ATLAS.html">White paper</a>
+  </nav>
+</div>
+<header class="masthead">
+  <p class="notice">AI-assisted working document, not peer-reviewed.</p>
+  <h1>Papers</h1>
+  <p class="meta">Directed by Alexander S. Donahue (0thernes). A multi-AI collaboration, not the work of any single model. The 30 November 2026 narrative was drafted in a Claude Opus 5.5 workflow; later results, and the generated status preamble, come from every evidenced lane.</p>
+  <p class="meta">Contributing AI lanes, with evidence in this repository: Grok / Grok Bot; Astra (GPT); Neon 4 (Gemini); Opus (Claude), with Antigravity as the platform for the Opus seat; Fable; OpenCode Go / GLM 5.3 Abliterated Max; MiniMax (MCode); and Codex. DeepSeek is listed per the project director; this repository has no separate DeepSeek research artefacts.</p>
+</header>
+<main class="doc">
+<article class="prose companion">
+<p>These five papers are built from one repository state. They are unrefereed working papers; Erdős #142 remains open. Current cutoff densities, including β<sub>4</sub>(22) = 16/39, are recorded in the <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/FRONTIER-ADDENDUM.md">frontier addendum</a> and in the generated status box on the <a href="index.html">dossier</a>.</p>
+<ul>
+<li><a href="papers/E142-P1-Main-White-Paper.pdf">P1 Main White Paper</a> — The main paper: the problem, the bounds, and the formal statements. (<a href="https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/E142-P1-Main-White-Paper.pdf">source in the repository</a>)</li>
+<li><a href="papers/E142-P2-Methods-Verification-Audit.pdf">P2 Methods, Verification and Audit</a> — How the certificates, Lean developments and registers are checked. (<a href="https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/E142-P2-Methods-Verification-Audit.pdf">source in the repository</a>)</li>
+<li><a href="papers/E142-P3-Navigator.pdf">P3 Navigator</a> — Start here for contents, the index and the glossary. (<a href="https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/E142-P3-Navigator.pdf">source in the repository</a>)</li>
+<li><a href="papers/E142-P4-Atlas.pdf">P4 Atlas maps</a> — Maps of the claims, registers and evidence, including the claims-to-evidence figure. (<a href="https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/E142-P4-Atlas.pdf">source in the repository</a>)</li>
+<li><a href="papers/E142-P5-Open-Problems-Risk-Register.pdf">P5 Open Problems, Errata and Risks</a> — Open problems, errata and the risk register. (<a href="https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/E142-P5-Open-Problems-Risk-Register.pdf">source in the repository</a>)</li>
+</ul>
+<p>A separate academic edition of the atlas is also published at <a href="white-paper/ERDOS_142_ATLAS.html">/white-paper/</a>.</p>
+</article>
+<footer class="colophon">
+  <p>AI-assisted working document, not peer-reviewed. Generated by <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/site/build_site.py"><code>site/build_site.py</code></a> from the live registers at this revision.</p>
+  <p><a href="index.html">Back to the research dossier</a> · <a href="#top">Back to top</a></p>
+</footer>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+Lean CI replay on Windows (lean_ci_replay.ps1), first complete run
+date: 2026-12-01, 10:39:04 to 10:46:05 PT
+source: origin/main at ee93511a59c48e3d012e2c9e012a917b5d8029d5
+lean: Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib: 0df444a360eaa60ab8c11dca51a86af692955474 (official leanprover-community cache, 8,689 files)
+formal-conjectures: 72c0a4648ab62d881b1d133312509813a348d6fd
+prerequisite: lake build FormalConjecturesForMathlib.Combinatorics.AP.Basic -> Build completed successfully (1032 jobs).
+mode: one file at a time, under the machine-wide lock (an earlier run with three in parallel ran out of memory)
+
+seconds  RESULT line
+   25.8  RESULT opus-dossier/lean/Opus142Vacuity.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   26.1  RESULT opus-dossier/lean/Opus142Bridge.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   24.8  RESULT opus-dossier/lean/Opus142Variants.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   27.0  RESULT erdos142-opus-computation/lean_drafts/FV142BridgeB.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   11.8  RESULT lab/sparse_formal/FormulaAudit.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+    2.1  RESULT neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   24.2  RESULT opus-dossier/lean/TamperMustFail.lean rc=1 errors=1 sorry_warnings=0 sorryAx_theorems=0 tamper=type-mismatch
+   25.1  RESULT erdos142-opus-computation/lean_drafts/FV142BridgeA.lean rc=0 errors=0 sorry_warnings=1 sorryAx_theorems=2
+   24.9  RESULT erdos142-opus-computation/lean_drafts/FV142Variants.lean rc=0 errors=0 sorry_warnings=7 sorryAx_theorems=1
+   23.2  RESULT grok-dossier/lean-ci/proofs/GrokStatements.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   26.7  RESULT grok-dossier/lean-ci/proofs/GrokFV142A3.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   24.6  RESULT grok-dossier/lean-ci/proofs/GrokFV142Variants.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   22.0  RESULT grok-dossier/lean-ci/proofs/GrokSandwichLower.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   29.6  RESULT grok-dossier/lean-ci/proofs/GrokCor59.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   28.4  RESULT grok-dossier/lean-ci/proofs/GrokThm55.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   30.2  RESULT grok-dossier/lean-ci/proofs/GrokFixedIndex.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+   29.9  RESULT docs/research/HistoricalFindings.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
+
+expect: Verified 17 Lean compilation receipts.
+
+Selected log lines (paths shortened to the file name):
+GrokFV142A3.lean: 'GrokFV.exists_free_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GrokFV142A3.lean: 'GrokFV.summable_dyadic_of_erdos3At' depends on axioms: [propext, Classical.choice, Quot.sound]
+GrokFV142A3.lean: 'GrokFV.variants_lower_of_erdos3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FV142BridgeA.lean:174:8: warning: declaration uses `sorry`
+FV142BridgeA.lean: 'FV142A.summable_dyadic_of_erdos3At' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+FV142BridgeA.lean: 'FV142A.variants_lower_of_erdos3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+SOURCES.sha256 (the compiled copies):
+8cb08a7e9fcfcedfb416bb74fb21d8e206a9188139c686cf89d98bfcbd9d2ef6  opus-dossier/lean/Opus142Vacuity.lean
+c21050348e9e80efcdbb1f4e290d8406c2670403b2334410654e5c7e9e09a06d  opus-dossier/lean/Opus142Bridge.lean
+53c811186dd6484a898d5b48e8d24c3f7ad9fd7d980278a13b3d6611c92cf00d  opus-dossier/lean/Opus142Variants.lean
+bc2127d56ed681972fad965adad8ca32a0257b6738cb69f16f4aed5457f85486  erdos142-opus-computation/lean_drafts/FV142BridgeB.lean
+0668492196c944af506e4879dabc8c7613203b4fd471cd3bd0e44315a298d54d  lab/sparse_formal/FormulaAudit.lean
+1be269fe35451c88512f33a011994babfdaef7bf98630e8b1248d3e2c97ba4ad  neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean
+d15c3ff8fc6e62b8e2f0a8f9ec8f23cbca67e945723296c47df5804c7a41c808  opus-dossier/lean/TamperMustFail.lean
+9f4d632c34fad6e66e5f159115155f8f755acfcc4daec576950c64c1fda8459d  erdos142-opus-computation/lean_drafts/FV142BridgeA.lean
+94668421f2d24db091c185b510c93de96d658ec2816327ddca5c1fe0aef43545  erdos142-opus-computation/lean_drafts/FV142Variants.lean
+469b71919f5dbd2b3460032714e2b9252b858532d301c907865aa4f2497460a2  grok-dossier/lean-ci/proofs/GrokStatements.lean
+9f7f22ca77c8e269a4b80a0dc34d5501191cb158cb067f876f55706174e59825  grok-dossier/lean-ci/proofs/GrokFV142A3.lean
+48f1aa21a51621ea77e40956024fbb456f78e57003526661394fd89e3e7f8ad0  grok-dossier/lean-ci/proofs/GrokFV142Variants.lean
+28e7a8e52190ef47bb296d7e21ce69d4dce55b65541062be5200bd2f0e233175  grok-dossier/lean-ci/proofs/GrokSandwichLower.lean
+ef2fd8189c77d50210ce4307736a3f18fb12dcf87592b3f13236c1bd22469234  grok-dossier/lean-ci/proofs/GrokCor59.lean
+f150c382d4d3d80734b84ca3d513f669433f7fe0ce94ddd7faf09d8b224eae62  grok-dossier/lean-ci/proofs/GrokThm55.lean
+4b7705054bd0e3cf81ede32ff67b523e49c9682cd43d5b34cada2a9b20e8a8c0  grok-dossier/lean-ci/proofs/GrokFixedIndex.lean
+a59922ca18e7e00f20bf98a5410436efd9e987ec67e2beee0158cc1cede5e31a  docs/research/HistoricalFindings.lean

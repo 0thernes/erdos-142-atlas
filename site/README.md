@@ -8,10 +8,18 @@ AI-assisted working material, not peer-reviewed. Erdős Problem #142 is open, an
 
 | URL path | Source in the repository |
 |---|---|
-| `/` | `site/index.html`, the Erdős #142 Research Dossier |
+| `/` | `site/index.html`, the Erdős #142 Research Dossier, with a status preamble generated from the live registers |
+| `/papers.html` | paper PDFs index |
+| `/lean.html` | Lean coverage table |
+| `/certificates.html` | certificates inventory |
+| `/atlas.html` | claims-atlas figures |
+| `/papers/` | `papers/suite/E142-P*.pdf` |
+| `/figures/` | `papers/suite/figures/fig_*.png` |
 | `/white-paper/` | the `white-paper/` folder, copied as it is |
 
-The `pages` workflow (`.github/workflows/pages.yml`) assembles these two parts and deploys them. It runs when `site/`, `white-paper/` or `reports/` changes on `main`, and it can be started by hand from the Actions tab. It reports; it never blocks a commit.
+The `pages` workflow (`.github/workflows/pages.yml`) rebuilds the HTML from the report and the live registers, assembles these parts and deploys them. It runs when `site/`, `white-paper/`, `reports/`, the coverage and findings registers, or the paper PDFs change on `main`, and it can be started by hand from the Actions tab. It reports; it never blocks a commit.
+
+Directed by Alexander S. Donahue (0thernes). A multi-AI collaboration, not the work of any single model.
 
 ## How the front page is built
 
@@ -22,9 +30,10 @@ python -m pip install -r site/requirements.txt
 python site/build_site.py
 ```
 
-- Source: `reports/Erdős 142 Opus research dossier.md`.
-- The build is deterministic. The same report gives a byte-identical page.
-- `python site/build_site.py --check` exits with status 1 when the committed page is out of date. The `pages` workflow runs this check and reports the result.
+- Source of the historical narrative: `reports/Erdős 142 Opus research dossier.md`.
+- Current-status numbers and the companion pages are generated from `BOUND_ZOO.csv`, `grok-dossier/lean-coverage/coverage.tsv`, `FINDINGS.tsv` and `grok-dossier/certs/inventory.tsv`.
+- The 30 November 2026 narrative is not silently rewritten. Later results appear in a generated status preamble, in dated inline updates, and on the companion pages.
+- `python site/build_site.py --check` exits with status 1 when the committed HTML is out of date. The `pages` workflow rebuilds at deploy time so the live site tracks the registers.
 - The build asserts that every table, heading and link of the report reaches the page, so nothing is dropped silently.
 
 ## What the builder does to the text
@@ -32,5 +41,6 @@ python site/build_site.py
 - Turns project-relative file links into links to the file on GitHub.
 - Typesets plain-text subscripts and superscripts, such as `r_k` and `(log N)^{1/12}`, outside code.
 - Adds the contents rail, the scrolling table boxes and the chart of the exponent window for k = 3.
+- Adds a current-status preamble and companion pages from the live registers, and the director credit.
 
-It changes no number and no claim.
+The builder does not silently rewrite the 30 November narrative or change a number inside it.

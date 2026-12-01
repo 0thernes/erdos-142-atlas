@@ -9,9 +9,11 @@ Usage:
     python site/build_site.py --check         exit 1 if site/index.html is out of date
     python site/build_site.py --fragment OUT  also write a body-only fragment for embedding
 
-The build is deterministic: the same report gives byte-identical output, so the
-committed page can be checked against its source. It needs markdown-it-py
-(see site/requirements.txt) and nothing else.
+The 30 November 2026 narrative is rendered faithfully from the report. A
+current-status preamble and companion pages (papers, Lean, certificates, atlas)
+are generated from the live registers so the published site cannot go stale.
+`python site/build_site.py --check` confirms that the committed HTML matches a
+fresh build. Needs markdown-it-py (see site/requirements.txt).
 """
 import argparse
 import hashlib
@@ -23,6 +25,8 @@ from pathlib import Path
 
 from markdown_it import MarkdownIt
 
+from live_status import facts as live_facts
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "reports" / "Erd\u0151s 142 Opus research dossier.md"
 OUT = ROOT / "site" / "index.html"
@@ -33,12 +37,13 @@ PUBLIC_TITLE = "Erd\u0151s #142 Research Dossier"
 DESCRIPTION = ("A research dossier on Erd\u0151s Problem #142, the asymptotic formula for r_k(N): "
                "the bounds for every k, the 2026 AI claims and their grades, and registers of every "
                "conflict and gap. AI-assisted, not peer-reviewed.")
-CREDIT = ("A working document of the Erd\u0151s #142 Atlas, built for the repository owner from the work "
-          "of several AI systems. Section 21 says which system did what.")
-SYSTEMS = ("Contributing systems, as declared by the repository owner: Astra 6.2 (GPT, through Codex), "
-           "Fable 5.2 and Opus 5.5 (Claude), Neon 4 (Gemini, through Antigravity), GLM 5.3, DeepSeek and "
-           "other open-weight models (through OpenCode Go), MiniMax 3.1 (MCode) and Grok 4.7 (GrokBot).")
-
+CREDIT = ("Directed by Alexander S. Donahue (0thernes). A multi-AI collaboration, not the work of "
+          "any single model. The 30 November 2026 narrative was drafted in a Claude Opus 5.5 workflow; "
+          "later results, and the generated status preamble, come from every evidenced lane.")
+SYSTEMS = ("Contributing AI lanes, with evidence in this repository: Grok / Grok Bot; Astra (GPT); "
+           "Neon 4 (Gemini); Opus (Claude), with Antigravity as the platform for the Opus seat; Fable; "
+           "OpenCode Go / GLM 5.3 Abliterated Max; MiniMax (MCode); and Codex. DeepSeek is listed per "
+           "the project director; this repository has no separate DeepSeek research artefacts.")
 SHORT = {
     1: "Bottom line", 2: "The problem, exactly", 3: "Frontier tables", 4: "The 2026 AI wave",
     5: "Does a formula exist?", 6: "The ratio question", 7: "Constructions and walls",
@@ -46,8 +51,8 @@ SHORT = {
     11: "Reasoning modes", 12: "The nineteen zones", 13: "Errors and contradictions",
     14: "Cross-model deduplication", 15: "Gaps, holes and blindspots",
     16: "Sub-problems and attack plans", 17: "Self-awareness and validity",
-    18: "Handoffs and user decisions", 19: "Conclusion", 20: "After 30 November", 21: "Methods and provenance",
-    22: "References",
+    18: "Handoffs and user decisions", 19: "Conclusion", 20: "Methods and provenance",
+    21: "References",
 }
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
           "October", "November", "December"]
@@ -161,6 +166,16 @@ a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 2px
 .notice { justify-self: start; margin: 0; padding: .4rem .7rem; border-radius: 4px; background: var(--warn-soft); color: var(--warn); font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
 h1 { margin: 0; max-width: 24em; font: 700 clamp(1.75rem, 1.15rem + 2.4vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
 .status { margin: 0; max-width: var(--measure); padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; line-height: 1.55; }
+.current { max-width: none; border-color: var(--accent); background: var(--accent-soft); }
+.current h2 { margin: 0 0 .55rem; font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
+.facts { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.45; }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: .4rem .75rem .4rem 0; border-bottom: 1px solid var(--line); }
+.facts th { color: var(--fg-muted); font: 600 .78rem/1.35 var(--font-ui); white-space: nowrap; width: 13rem; }
+.facts tr:last-child th, .facts tr:last-child td { border-bottom: 0; }
+.sitebar nav a[aria-current="page"] { color: var(--fg); font-weight: 600; text-decoration: none; }
+img.fig { display: block; max-width: min(100%, 52rem); height: auto; margin: .6rem 0 1.2rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.companion { max-width: var(--measure); }
+.companion h1 { margin-bottom: .4rem; }
 .meta { margin: 0; max-width: 92ch; color: var(--fg-muted); font: 400 .82rem/1.55 var(--font-ui); }
 
 .layout { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 2.75rem; align-items: start; }
@@ -278,6 +293,346 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600"
          "&family=JetBrains+Mono:wght@400;500"
          "&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600"
          "&family=Space+Grotesk:wght@600;700&display=swap")
+
+
+def site_nav(active: str, notes_url: str) -> str:
+    items = [
+        ("index.html", "Dossier"),
+        ("papers.html", "Papers"),
+        ("lean.html", "Lean"),
+        ("certificates.html", "Certificates"),
+        ("atlas.html", "Atlas"),
+    ]
+    parts = []
+    for href, label in items:
+        cur = ' aria-current="page"' if href == active else ""
+        parts.append('<a href="%s"%s>%s</a>' % (esc(href), cur, esc(label)))
+    parts.append('<a href="%s">Repository</a>' % esc(REPO_URL))
+    parts.append('<a href="%s">Registers and notes</a>' % esc(notes_url))
+    parts.append('<a href="white-paper/ERDOS_142_ATLAS.html">White paper</a>')
+    return "\n    ".join(parts)
+
+
+def sitebar_html(active: str, notes_url: str | None = None) -> str:
+    if notes_url is None:
+        notes_url = file_url("research_notes/Erd\u0151s 142 Opus research dossier/")
+    return (
+        '<div class="sitebar">\n'
+        '  <a class="brand" href="index.html">Erd\u0151s #142 Atlas</a>\n'
+        '  <nav aria-label="Site">\n'
+        '    %s\n'
+        "  </nav>\n"
+        "</div>"
+    ) % site_nav(active, notes_url)
+
+
+def _fmt_counts(counter: dict, order: list, always: list | None = None) -> str:
+    bits = []
+    seen = set()
+    always = set(always or [])
+    for key in order:
+        if key in counter or key in always:
+            bits.append("%s %d" % (key, counter.get(key, 0)))
+            seen.add(key)
+    for key in sorted(k for k in counter if k not in seen):
+        bits.append("%s %d" % (key, counter[key]))
+    return ", ".join(bits)
+
+
+def current_status_html() -> str:
+    f = live_facts()
+    b22 = f["beta4_22"]
+    b2326 = f["beta4_23_26"]
+    b351 = f["beta3_39_51"]
+    b352 = f["beta3_52"]
+    cov = f["coverage_counts"]
+    cov_order = ["proved", "decide", "partial", "statement", "open",
+                 "not formalizable now", "not formalizable"]
+    cov_txt = _fmt_counts(cov, cov_order, always=["proved", "decide", "partial", "statement", "open"])
+    fs = f["findings_status"]
+    find_txt = "%d rows (%s)" % (
+        f["findings_total"],
+        _fmt_counts(fs, ["open", "fixed", "accepted", "refuted", "unknown"]),
+    )
+    cake = "%d/%d" % (f["cake_verified"], f["cake_claimed"])
+    r3 = "unchecked; this repository has no certifying proof log"
+    for row in f["inventory"]:
+        if row.get("id") == "R3_212":
+            note = (row.get("note") or "").split(";")[0].strip()
+            label = row.get("label") or "unchecked"
+            r3 = "%s. %s" % (label, note) if note else label
+            break
+    rows = [
+        ("Erd\u0151s #142",
+         "Open. Nothing here is a proof of an asymptotic formula, or of an order of magnitude, "
+         "for r_k(N) at any k \u2265 3."),
+        ("\u03b2_4(22)",
+         "%s, %s (%s; register %s). A weaker 23/55 upper certificate remains valid but is not tight."
+         % (b22["bound"], b22["type"], b22["label"], b22["id"])),
+        ("\u03b2_4(D) for 23\u201326",
+         "%s, %s (%s; register %s)."
+         % (b2326["bound"], b2326["type"], b2326["label"], b2326["id"])),
+        ("\u03b2_3 ladder",
+         "Exact through D = 51 (computer-assisted; register %s). At D = 52 the window is "
+         "14/65 \u2264 \u03b2_3(D) \u2264 11/48 (register %s)."
+         % (b351["id"], b352["id"])),
+        ("k = 3 literature",
+         "Upper: Kelley\u2013Meka (FOCS 2023, refereed) gives a (log N)^{1/12} defect; "
+         "Raghavan (arXiv:2603.27045, unrefereed preprint) narrows the defect-exponent window to [1/6, 1/2]. "
+         "Lower: Elsholtz\u2013Hunter\u2013Proske\u2013Sauermann (arXiv:2406.12290; "
+         "\u201cDuke Math. J., to appear\u201d per author pages, unpublished, no DOI). "
+         "The refereed Behrend-type constant is 2.354820."),
+        ("SAT certificates",
+         "cake_lpr %s on the committed finite r_k(N) upper bounds." % cake),
+        ("Lean coverage",
+         "%d rows: %s. Open statements are recorded in GrokChallenges.lean as definitions and "
+         "propositions, with no sorry."
+         % (f["coverage_total"], cov_txt)),
+        ("Findings register", find_txt + " in FINDINGS.tsv."),
+        ("r_3(212)", r3.rstrip(".") + "."),
+    ]
+    trs = "\n  ".join("<tr><th>%s</th><td>%s</td></tr>" % (th, td) for th, td in rows)
+    html = (
+        '<section class="status current" aria-labelledby="live-status">\n'
+        '  <h2 id="live-status">Status as of this revision (generated from the live registers)</h2>\n'
+        "  <p>The 30 November 2026 narrative below is kept as written. Where a later result "
+        "supersedes a figure in that text, a dated update is noted in place; numbers in this box "
+        "come from BOUND_ZOO.csv, the Lean coverage table, FINDINGS.tsv and the certificates "
+        "inventory at build time.</p>\n"
+        '  <div class="table-wrap" tabindex="0" role="region" '
+        'aria-label="Current status, generated from the live registers">\n'
+        '  <table class="facts">\n  %s\n  </table>\n  </div>\n'
+        "  <p>Companion pages: <a href=\"papers.html\">papers (PDFs)</a>, "
+        "<a href=\"lean.html\">Lean coverage</a>, "
+        "<a href=\"certificates.html\">certificates inventory</a>, "
+        "<a href=\"atlas.html\">claims atlas</a>.</p>\n"
+        "</section>"
+    ) % trs
+    return typeset(html)
+
+
+def wrap_page(title: str, body: str, description: str | None = None, url: str | None = None) -> str:
+    desc = description or DESCRIPTION
+    page_url = url or SITE_URL
+    head = """<title>%(title)s</title>
+<link rel="stylesheet" href="%(fonts)s">
+<style>%(style)s</style>
+""" % {"title": esc(title), "fonts": esc(FONTS), "style": STYLE}
+    document = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="%(desc)s">
+<meta property="og:title" content="%(title)s">
+<meta property="og:description" content="%(desc)s">
+<meta property="og:type" content="article">
+<meta property="og:url" content="%(url)s">
+<link rel="canonical" href="%(url)s">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+%(head)s</head>
+<body>
+%(body)s</body>
+</html>
+""" % {"desc": esc(desc), "title": esc(title), "url": esc(page_url), "head": head, "body": body}
+    for bad in ("Z:\\", "C:\\Users", "E:\\Temp"):
+        if bad in document:
+            raise SystemExit("absolute local path in output: " + bad)
+    if document.count("<sub>") != document.count("</sub>") or document.count("<sup>") != document.count("</sup>"):
+        raise SystemExit("unbalanced sub/sup tags in " + title)
+    return document
+
+
+def companion_body(title: str, active: str, inner: str) -> str:
+    return """<div class="page" id="top" lang="en">
+<div class="inner">
+%s
+<header class="masthead">
+  <p class="notice">AI-assisted working document, not peer-reviewed.</p>
+  <h1>%s</h1>
+  <p class="meta">%s</p>
+  <p class="meta">%s</p>
+</header>
+<main class="doc">
+<article class="prose companion">
+%s
+</article>
+<footer class="colophon">
+  <p>AI-assisted working document, not peer-reviewed. Generated by <a href="%s"><code>site/build_site.py</code></a> from the live registers at this revision.</p>
+  <p><a href="index.html">Back to the research dossier</a> \u00b7 <a href="#top">Back to top</a></p>
+</footer>
+</main>
+</div>
+</div>
+""" % (sitebar_html(active), typeset(title), esc(CREDIT), esc(SYSTEMS), inner,
+       esc(file_url("site/build_site.py")))
+
+
+def _table(headers, rows, label: str) -> str:
+    thead = "<tr>" + "".join("<th>%s</th>" % esc(h) for h in headers) + "</tr>"
+    body = []
+    for row in rows:
+        body.append("<tr>" + "".join("<td>%s</td>" % cell for cell in row) + "</tr>")
+    return (
+        '<div class="table-wrap" tabindex="0" role="region" aria-label="%s">'
+        "<table>\n<thead>%s</thead>\n<tbody>\n%s\n</tbody>\n</table></div>"
+        % (esc(label), thead, "\n".join(body))
+    )
+
+
+def page_papers() -> str:
+    papers = [
+        ("E142-P1-Main-White-Paper.pdf", "P1 Main White Paper",
+         "The main paper: the problem, the bounds, and the formal statements."),
+        ("E142-P2-Methods-Verification-Audit.pdf", "P2 Methods, Verification and Audit",
+         "How the certificates, Lean developments and registers are checked."),
+        ("E142-P3-Navigator.pdf", "P3 Navigator",
+         "Start here for contents, the index and the glossary."),
+        ("E142-P4-Atlas.pdf", "P4 Atlas maps",
+         "Maps of the claims, registers and evidence, including the claims-to-evidence figure."),
+        ("E142-P5-Open-Problems-Risk-Register.pdf", "P5 Open Problems, Errata and Risks",
+         "Open problems, errata and the risk register."),
+    ]
+    items = ["<ul>"]
+    for name, title, blurb in papers:
+        items.append(
+            '<li><a href="papers/%s">%s</a> \u2014 %s (<a href="%s">source in the repository</a>)</li>'
+            % (esc(name), esc(title), esc(blurb), esc(file_url("papers/suite/" + name)))
+        )
+    items.append("</ul>")
+    addendum = file_url("papers/suite/FRONTIER-ADDENDUM.md")
+    inner = typeset(
+        "<p>These five papers are built from one repository state. They are unrefereed working papers; "
+        "Erd\u0151s #142 remains open. Current cutoff densities, including \u03b2_4(22) = 16/39, "
+        "are recorded in the <a href=\"%s\">frontier addendum</a> and in the generated status box "
+        "on the <a href=\"index.html\">dossier</a>.</p>\n"
+        "%s\n"
+        "<p>A separate academic edition of the atlas is also published at "
+        "<a href=\"white-paper/ERDOS_142_ATLAS.html\">/white-paper/</a>.</p>"
+        % (esc(addendum), "\n".join(items))
+    )
+    body = companion_body("Papers", "papers.html", inner)
+    return wrap_page("Papers \u00b7 Erd\u0151s #142 Atlas", body,
+                     "PDFs of the Erd\u0151s #142 Atlas paper series.",
+                     SITE_URL + "papers.html")
+
+
+def page_lean() -> str:
+    f = live_facts()
+    order = ["proved", "decide", "partial", "statement", "open",
+             "not formalizable now", "not formalizable"]
+    summary = _fmt_counts(f["coverage_counts"], order, always=["proved", "decide", "partial", "statement", "open"])
+    rows = []
+    for rec in f["coverage_rows"]:
+        rows.append((
+            esc(rec.get("id") or ""),
+            esc(rec.get("source") or ""),
+            typeset(esc(rec.get("statement") or "")),
+            esc(rec.get("status") or ""),
+            esc(rec.get("lean") or ""),
+        ))
+    table = _table(
+        ["Id", "Source", "Statement", "Status", "Lean file"],
+        rows,
+        "Lean coverage of formalizable claims",
+    )
+    cov_url = file_url("grok-dossier/lean-coverage/coverage.tsv")
+    inner = typeset(
+        "<p>Lean coverage of the formalizable claims in the papers and register, generated from "
+        "<a href=\"%s\"><code>coverage.tsv</code></a> at build time. "
+        "Current tally, %d rows: %s. Open statements that are not yet theorems live in "
+        "<code>GrokChallenges.lean</code> as definitions and propositions, with no sorry.</p>\n%s"
+        % (esc(cov_url), f["coverage_total"], summary, table)
+    )
+    body = companion_body("Lean coverage", "lean.html", inner)
+    return wrap_page("Lean coverage \u00b7 Erd\u0151s #142 Atlas", body,
+                     "Lean coverage of the Erd\u0151s #142 Atlas claims.",
+                     SITE_URL + "lean.html")
+
+
+def page_certificates() -> str:
+    f = live_facts()
+    cake = "%d/%d" % (f["cake_verified"], f["cake_claimed"])
+    rows = []
+    for rec in f["inventory"]:
+        rows.append((
+            esc(rec.get("id") or ""),
+            typeset(esc(rec.get("claim") or "")),
+            esc(rec.get("kind") or ""),
+            esc(rec.get("label") or ""),
+            typeset(esc(rec.get("evidence") or "")),
+            typeset(esc(rec.get("note") or "")),
+        ))
+    table = _table(
+        ["Id", "Claim", "Kind", "Label", "Evidence", "Note"],
+        rows,
+        "Certificates inventory",
+    )
+    inv_url = file_url("grok-dossier/certs/inventory.tsv")
+    inner = typeset(
+        "<p>Inventory of the principal computational claims and their certificates, generated from "
+        "<a href=\"%s\"><code>inventory.tsv</code></a> at build time. "
+        "Finite r_k(N) upper bounds: cake_lpr %s. r_3(212) is listed as unchecked; "
+        "this repository has no certifying proof log for it.</p>\n%s"
+        % (esc(inv_url), cake, table)
+    )
+    body = companion_body("Certificates", "certificates.html", inner)
+    return wrap_page("Certificates \u00b7 Erd\u0151s #142 Atlas", body,
+                     "Certificates inventory for the Erd\u0151s #142 Atlas.",
+                     SITE_URL + "certificates.html")
+
+
+def page_atlas() -> str:
+    figs = [
+        ("fig_claim_evidence.png",
+         "Claims and the evidence that checks them (P4 Figure 6), generated from the Lean coverage table."),
+        ("fig_theorem_deps.png", "Theorem dependency graph from the paper suite."),
+        ("fig_coverage.png", "Lean coverage overview."),
+        ("fig_register.png", "Findings and claims registers."),
+        ("fig_beta3.png", "The three-term bounded-difference ladder."),
+        ("fig_er.png", "Entity-relationship sketch of the atlas."),
+        ("fig_taxonomy.png", "Taxonomy of claim classes."),
+        ("fig_owner_status.png", "Register rows by owner and status."),
+        ("fig_class_label.png", "Findings by class and label."),
+        ("fig_xref.png", "Cross-references among papers and registers."),
+        ("fig_lc.png", "Log-concavity and related finite checks."),
+    ]
+    blocks = []
+    for name, caption in figs:
+        blocks.append(
+            "<figure>\n"
+            '<img class="fig" src="figures/%s" alt="%s">\n'
+            "<figcaption>%s</figcaption>\n"
+            "</figure>"
+            % (esc(name), esc(caption), typeset(caption))
+        )
+    design = file_url("docs/SYSTEM_DESIGN.md")
+    p4 = "papers/E142-P4-Atlas.pdf"
+    inner = (
+        typeset(
+            "<p>Maps of the claims, the evidence that checks them, and the registers. "
+            "Figures are copied from <code>papers/suite/figures/</code> at deploy time. "
+            "The system design diagrams live in <a href=\"%s\"><code>docs/SYSTEM_DESIGN.md</code></a>; "
+            "the full atlas paper is <a href=\"%s\">P4 (PDF)</a>.</p>"
+            % (esc(design), esc(p4))
+        )
+        + "\n"
+        + "\n".join(blocks)
+    )
+    body = companion_body("Claims atlas", "atlas.html", inner)
+    return wrap_page("Claims atlas \u00b7 Erd\u0151s #142 Atlas", body,
+                     "Claims-atlas diagrams for the Erd\u0151s #142 Atlas.",
+                     SITE_URL + "atlas.html")
+
+
+def companion_pages() -> dict:
+    return {
+        "papers.html": page_papers(),
+        "lean.html": page_lean(),
+        "certificates.html": page_certificates(),
+        "atlas.html": page_atlas(),
+    }
 
 
 def build():
@@ -402,7 +757,7 @@ def build():
     asof = ""
     if dates:
         y, m, d = dates[-1]
-        asof = "Text as of %d %s %s (Pacific Time). " % (int(d), MONTHS[int(m) - 1], y)
+        asof = "Historical narrative as of %d %s %s (Pacific Time). " % (int(d), MONTHS[int(m) - 1], y)
 
     status_html = typeset(re.sub(r"^<strong>(.*)</strong>$", r"\1", md.renderInline(status_md)))
     h1_html = typeset(md.renderInline(h1_md))
@@ -410,21 +765,15 @@ def build():
 
     body = """<div class="page" id="top" lang="en">
 <div class="inner">
-<div class="sitebar">
-  <a class="brand" href="%(repo)s">Erd\u0151s #142 Atlas</a>
-  <nav aria-label="Site">
-    <a href="%(repo)s">Repository</a>
-    <a href="%(notes)s">Registers and notes</a>
-    <a href="white-paper/ERDOS_142_ATLAS.html">Atlas white paper</a>
-  </nav>
-</div>
+%(sitebar)s
 <header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1>%(h1)s</h1>
   <p class="status">%(status)s</p>
+  %(current)s
   <p class="meta">%(credit)s</p>
   <p class="meta">%(systems)s</p>
-  <p class="meta">%(asof)sThe repository moves quickly; its commit history holds later work.</p>
+  <p class="meta">%(asof)sThe status box above is generated from the live registers at this revision. Later work is also on the companion pages and in the commit history.</p>
 </header>
 <div class="layout">
 <nav class="rail" aria-label="Contents">
@@ -443,7 +792,7 @@ def build():
 </article>
 <footer class="colophon">
   <p>%(banner)s</p>
-  <p>This page is generated by <a href="%(builder)s"><code>site/build_site.py</code></a> from <a href="%(report)s"><code>reports/Erd\u0151s 142 Opus research dossier.md</code></a> (SHA-256 <code>%(sha)s</code>). Links with a dotted underline open files in the repository.</p>
+  <p>This page is generated by <a href="%(builder)s"><code>site/build_site.py</code></a> from <a href="%(report)s"><code>reports/Erdős 142 Opus research dossier.md</code></a> (SHA-256 <code>%(sha)s</code>) and the live registers. Links with a dotted underline open files in the repository. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>.</p>
   <p><a href="#top">Back to top</a></p>
 </footer>
 </main>
@@ -452,8 +801,10 @@ def build():
 </div>
 <script>%(script)s</script>
 """ % {
-        "repo": esc(REPO_URL), "notes": esc(notes_url), "banner": esc(banner), "h1": h1_html,
-        "status": status_html, "credit": esc(CREDIT), "systems": esc(SYSTEMS), "asof": esc(asof),
+        "sitebar": sitebar_html("index.html", notes_url),
+        "banner": esc(banner), "h1": h1_html,
+        "status": status_html, "current": current_status_html(),
+        "credit": esc(CREDIT), "systems": esc(SYSTEMS), "asof": esc(asof),
         "toc_full": toc(True), "toc_flat": toc(False), "body": body_html,
         "builder": esc(file_url("site/build_site.py")),
         "report": esc(file_url("reports/Erd\u0151s 142 Opus research dossier.md")), "sha": sha,
@@ -497,22 +848,31 @@ def build():
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--check", action="store_true", help="exit 1 if site/index.html is out of date")
+    ap.add_argument("--check", action="store_true",
+                    help="exit 1 if committed site HTML is out of date")
     ap.add_argument("--fragment", metavar="OUT", help="also write a body-only fragment to OUT")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     document, fragment, stats = build()
+    pages = {"index.html": document, **companion_pages()}
+    outdir = OUT.parent
     if args.check:
-        current = OUT.read_text(encoding="utf-8").replace("\r\n", "\n") if OUT.exists() else ""
-        if current != document:
-            print("site/index.html is out of date; run: python site/build_site.py")
+        stale = []
+        for name, html in pages.items():
+            path = outdir / name
+            current = path.read_text(encoding="utf-8").replace("\r\n", "\n") if path.exists() else ""
+            if current != html:
+                stale.append(name)
+        if stale:
+            print("out of date: " + ", ".join(stale) + "; run: python site/build_site.py")
             return 1
-        print("site/index.html is up to date.", stats)
+        print("site HTML is up to date.", stats, "pages", list(pages))
         return 0
-    OUT.write_text(document, encoding="utf-8", newline="\n")
+    for name, html in pages.items():
+        (outdir / name).write_text(html, encoding="utf-8", newline="\n")
     if args.fragment:
         Path(args.fragment).write_text(fragment, encoding="utf-8", newline="\n")
-    print("wrote site/index.html", stats)
+    print("wrote", ", ".join(sorted(pages)), stats)
     return 0
 
 
