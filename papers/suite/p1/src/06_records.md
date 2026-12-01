@@ -4,7 +4,7 @@ All values below are reproduced by commands in §9. "Single implementation" mark
 
 ## Bounded-difference densities
 
-Table 1: $\beta_3(D)$, exact unless an interval is shown. Sources: `grok-dossier/beta_ladder/ladder.json` ($D\le38$), `lab/astra_prefix_density/`, `lab/astra_prefix_crosscheck/cutoff39.md` ($39$–$51$), `neon4-dossier/CLAIMS.md` C37 and `lab/atlas_review_20261130/cutoff52-witness.json` ($52$).
+Table 1: $\beta_3(D)$, exact unless an interval is shown. Decimals of exact values are rounded to nearest; for an interval the lower end is rounded down and the upper end up (checked by `papers/suite/tools/check_numbers.py`). Sources: `grok-dossier/beta_ladder/ladder.json` ($D\le38$), `lab/astra_prefix_density/`, `lab/astra_prefix_crosscheck/cutoff39.md` ($39$–$51$), `neon4-dossier/CLAIMS.md` C37 and `lab/atlas_review_20261130/cutoff52-witness.json` ($52$).
 
 | $D$ | $\beta_3(D)$ | decimal | min. period | first source; replays |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Table 1: $\beta_3(D)$, exact unless an interval is shown. Sources: `grok-dossier
 | 29–36 | $10/37$ | 0.270270 | 37 | Astra (strict prefix); Grok replay |
 | 37–38 | $10/39$ | 0.256410 | 39 | Astra (strict prefix); Grok replay |
 | 39–51 | $3/13$ | 0.230769 | 52 | Astra (closed 39–51); Neon $4/17$ interim |
-| 52 | $[14/65,\,11/48]$ | [0.215385, 0.229167] | 65 (lower) | Neon C37 (upper), Astra (lower witness) |
+| 52 | $[14/65,\,11/48]$ | [0.215384, 0.229167] | 65 (lower) | Neon C37 (upper), Astra (lower witness) |
 
 The drop points ($D=3,4,9,10,11,12,13,19,27,28,29,37,39$) are the only informative data for decay fits (13 points). The certificate graph sizes grow from 3 histories at $D=1$ to 2,978,198 at $D=37$ (strict-prefix exploration) and 16,132,384 histories for Neon's $D=52$ upper bound.
 
@@ -40,7 +40,7 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, 
 | 4 | 12–13 | $33/70$ | Neon; period 140, step-14 4-AP (Roth escape); Grok replay (upper bound in C only) |
 | 4 | 14–16 | $8/17$ | Neon; Grok replay |
 | 4 | 17–21 | $5/11$ | Neon; Grok replay |
-| 4 | 22 | $[11/27,\,7/16]$ | Neon; Grok's $11/27$ upper run hit a 47-million-history cap |
+| 4 | 22 | $[11/27,\,13/31]$ | lower: Neon (period 27; Lean-checked word, `grok-dossier/lean-core`); upper $13/31$: Grok v0.5.0, $31f_{4,22}(n)\le13n+178$, 74,260,271 histories, agreed by Neon's unmodified checker and an independent dump verifier (GR205); was $7/16$ (Neon C38) |
 | 5 | 5 | $2/3$ | Raff–Zeilberger; Grok replay |
 | 5 | 6 | $11/17$ | MCode and Neon (period 34); Grok replay |
 | 6 | 1, 2–4 | $5/6$, $4/5$ | Raff–Zeilberger; Neon replay |

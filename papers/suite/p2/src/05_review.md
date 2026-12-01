@@ -29,4 +29,6 @@ Two AI seats agreeing is weaker evidence than two human experts agreeing. The se
 
 ## Audits of the repository itself
 
-The Grok seat's sweeps (rounds of v0.3.6, v0.3.7 and v0.4.0) re-checked the errata against the tree, the manifests against the bytes and the declarations against the audit. This release found, for example, that eight evidence logs listed in a Grok manifest had never been committed (GR201; restored, digests match), that six conflict rows were counted twice by the register generator, and that eight ids (C01–C08) name different things in `FINDINGS.tsv` and `seats/CONFLICTS.tsv` (GR202).
+The Grok seat's sweeps (rounds of v0.3.6, v0.3.7, v0.4.0 and v0.5.0) re-checked the errata against the tree, the manifests against the bytes and the declarations against the audit. The v0.4.0 round found, for example, that eight evidence logs listed in a Grok manifest had never been committed (GR201; restored, digests match), that six conflict rows were counted twice by the register generator, and that eight ids (C01–C08) name different things in `FINDINGS.tsv` and `seats/CONFLICTS.tsv` (GR202).
+
+The v0.5.0 round added a mechanical check of every printed decimal against its fraction, including the rounding direction of interval ends and upper bounds (`papers/suite/tools/check_numbers.py`; it found one lower end printed rounded up, $14/65$ in Table 1 of [P1], now fixed), a text linter for glyphs and notation (`papers/suite/tools/lint_text.py`), and the Lean coverage table above.

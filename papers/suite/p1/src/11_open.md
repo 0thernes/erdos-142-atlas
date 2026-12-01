@@ -9,7 +9,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 | Q1 | Erdős #142 itself: an asymptotic formula for $r_k(N)$ for any fixed $k\ge3$ | open; only $(\log N)^{1/9}\ll\log(N/r_3(N))\ll\sqrt{\log N}$ is known (Bloom–Sisask preprint; refereed $1/12$, Kelley–Meka; Behrend/EHPS), with $(\log N)^{1/6}$ in Raghavan's preprint | §2 |
 | Q2 | Is $\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P$ for every $D\ge13$? | observed for $13\le D\le51$ (with A304884 to $P=79$); fails at $D=12$ (Prop. 5.7) | `grok-dossier/beta_ladder/README.md` |
 | Q3 | $\beta_3(52)\in[14/65,\,11/48]$: which? | Neon upper certificate, Astra lower witness | Table 1 |
-| Q4 | $\beta_4(22)\in[11/27,\,7/16]$; $\beta_5(D)$ for $D\ge7$ | Table 2 | Neon C38 |
+| Q4 | $\beta_4(22)\in[11/27,\,13/31]$; $\beta_5(D)$ for $D\ge7$ | Table 2; no periodic word beats $11/27$ for periods 23–48 (solver UNSAT without proof logs, unchecked); $12/29$ and $5/12$ did not close within $1.05\times10^8$ histories | Neon C38, GR205 |
 | Q5 | The decay rate of $\beta_3(D)$; is $\log(1/\beta_3(D))\asymp\sqrt{\log D}$? | Thm 5.3 ties it to $r_3$; no power law (Thm 5.5); fits on 13 drop points cannot separate $\sqrt{\log D}$ from $\log D$ | §5 |
 | Q6 | $\lim U(N)/N$ for second-round SA | $\le123372457/260000000$ (from $N=26$); no positive lower bound beyond the trivial one is proved | Thm 5.13 |
 | Q7 | Does any fixed level of SA or Lasserre give $o(N)$ on $H_3(N)$? | unknown; a "no" would be an integrality-gap theorem and would explain why relaxations cannot reach #142 | §5 |
@@ -17,7 +17,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 | Q9 | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 and none elsewhere among $N\le92$ | Table 6 |
 | Q10 | $\lim s_3(N)/\sqrt N$, if it exists; the order of $s_4(N)$ | $\Theta(\sqrt N)$ for $k=3$; base-5 sandwich for $k=4$ | Thm 5.17 |
 | Q11 | $r_3(N)/r_4(N)\to0$? | believed; would need a lower bound for $r_4$ beating the best upper bound for $r_3$; Cor. 5.9 gives only some $j\le64$ | Prop. 5.8 |
-| Q12 | $r_3(212)\in\{43,44\}$ | Ergezer's hard pocket | [@ergezer2026] |
+| Q12 | $r_3(212)\in\{43,44\}$ | Ergezer's hard pocket; the split bound $\min_a r_3(a)+r_3(212-a)=44$ cannot decide it; a time-boxed SAT run (kissat, CaDiCaL, 4 h) was started in v0.5.0 and claims nothing (`grok-dossier/lab/r3_212/`) | [@ergezer2026] |
 | Q13 | 4-AP-free sets in $H_m$ for $m>4$; whether nilpotency helps | order 64 only; control-dependent (E22) | Prop. 5.21 |
 | Q14 | Maker–Breaker thresholds for $k\ge5$ | $k=3$ exact, $k=4$ one threshold | Prop. 5.22 |
 | Q15 | A non-vacuous formal statement of #142 accepted upstream | patch drafted (`neon4-dossier/upstream-proposal/`), not merged; it still uses `sorry` | Prop. 5.19–5.20 |
@@ -32,8 +32,8 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 ## Errors, bugs and holes (open at this edition)
 
 * **B1.** Residual errata E07, E08, E10, E11, E19, E21, E22, E24, E26–E29, E32 (§8), in other seats' files; every one is recorded as a correction and handed off to its owner ([P5, §3]).
-* **B2.** The source audit at this volume's build revision counts {{lean_fence.fenced_sorries}} explicit `sorry` sites in {{lean_fence.fenced_files}} designated open or draft files, including archived copies. It counts {{lean_fence.proved_sorries}} such sites across {{lean_fence.proved_files}} files in its proved tier. That tier contains {{lean_fence.proved_theorems}} theorem and lemma declarations. A source count and a kernel replay answer different questions. Proposition 5.20 identifies the shared open assumption in the patched problem statement.
-* **B3.** SAT acceptance rests on unverified `drat-trim`; `cake_lpr` has not been run.
+* **B2.** The source audit at this volume's build revision counts {{lean_fence.fenced_sorries}} explicit `sorry` sites in {{lean_fence.fenced_files}} designated open or draft files, including archived copies. It counts {{lean_fence.proved_sorries}} such sites across {{lean_fence.proved_files}} files in its proved tier. That tier contains {{lean_fence.proved_theorems}} theorem and lemma declarations. A source count and a kernel replay answer different questions. Proposition 5.20 identifies the shared open assumption in the patched problem statement. Two of the eight quarantined Mathlib-draft `sorry`s (step (A3) of `FV142BridgeA` and `three_noPowerLaw`) now have kernel-checked, sorry-free replacements in Grok-owned files, handed to the owner and not yet applied (GR204), so the in-file count is unchanged.
+* **B3.** *Closed at v0.5.0.* All 312 nontrivial SAT proofs were converted to LRAT by `drat-trim` and accepted by `cake_lpr`, the CakeML checker verified in HOL4 (GR206; `grok-dossier/lab/verified_sat/`). The CNF encoder itself is not verified.
 * **B4.** *Closed at v0.4.0.* The Build Standard audit passes 69 items with no partial and no failure; the A24 false positive was fixed by its owners and B24, B28 were closed by theirs (`docs/BUILD_STANDARD_COMPLIANCE.md`, `docs/GROK_COMPLIANCE_REPORT.md`).
 * **B5.** Tracked build artefacts under `.lake/` and large binaries (`Erdos-142-research-packet.zip`, `Erdos-142-research.pdf`) are in the tree and the manifest. Removing them would change digests other seats cite, so they are documented, not deleted.
 * **B6.** CI is informational. A red run on `main` (E17) went unnoticed until this edition's replica run.

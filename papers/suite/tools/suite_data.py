@@ -36,14 +36,29 @@ def csvr(p):
         return list(csv.DictReader(f))
 def git(*a):
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+SUB = str.maketrans("0123456789kKDNmjR", "₀₁₂₃₄₅₆₇₈₉ₖₖDNₘⱼR")
+def typo(s):
+    """Register text is ASCII; print it with the paper glyphs (≤ ≥ → ≠, β₃, r₃, Erdős)."""
+    s = re.sub(r"(?<![<>=!])<=(?!=)", "≤", s); s = re.sub(r"(?<![<>=!])>=(?!=)", "≥", s)
+    s = re.sub(r"(?<![-<])->", "→", s); s = s.replace("!=", "≠")
+    s = re.sub(r"\b(beta|alpha)_\{?([0-9k])\}?", lambda m: {"beta": "β", "alpha": "α"}[m.group(1)] + m.group(2).translate(SUB), s)
+    s = re.sub(r"\b(r|s|cap)_\{?([0-9k])\}?(?![\w,])", lambda m: m.group(1) + m.group(2).translate(SUB), s)
+    s = re.sub(r"\bErdos\b(?! 142\\)", "Erdős", s)
+    s = re.sub(r"\b(beta|delta|alpha)\(", lambda m: {"beta": "β(", "delta": "δ(", "alpha": "α("}[m.group(1)], s)
+    s = re.sub(r"\b([A-Za-z]+)_\{([^}]*)\}", r"⟦\1_{\2}⟧", s)
+    s = re.sub(r"\b([A-Z])_([A-Z0-9])\b", r"⟦\1_\2⟧", s)
+    return s
 def esc(s, n=None):
+    s = typo(s or "")
     s = (s or "").replace("\\", "\\\\").replace("|", "\\|").replace("\n", " ").replace("\r", " ").replace("^", "\\^").replace("~", "\\~").replace("*", "\\*")
     s = s.replace("<=", "≤").replace(">=", "≥")
     s = re.sub(r"AKIA[0-9A-Z]{16}", "AKIA-shaped token (elided)", s)
     s = s.replace("$", "\\$")
     if n and len(s) > n:
-        s = s[: n - 1].rstrip() + "…"
-    return s
+        s = s[: n - 1].rstrip()
+        if s.count("⟦") > s.count("⟧"): s = s[: s.rindex("⟦")].rstrip()
+        s += "…"
+    return re.sub(r"⟦([^⟧]*)⟧", lambda m: "$" + m.group(1).replace("\\\\", "\\") + "$", s)
 
 F = {}           # facts
 SRC = {}         # fact -> source
@@ -162,7 +177,7 @@ write("t_sweep.md", "Table: Every sweep item with its register status and v0.4.0
       table(["id", "class", "status", "owner", "item", "decision or next step"], [[r["id"], r["class"], r["status"], esc(r["owner"], 40), esc(r["item"], 150), esc(r.get("decision") or r["next"], 170)] for r in sweep]))
 write("t_errata.md", "Table: Consolidated errata and their status. Source: `grok-dossier/errata_status.tsv`.\n\n" +
       table(["id", "recorded", "status", "owner", "note"], [[r["id"], r["recorded"], r["status"], esc(r["owner"], 40), esc(r["note"], 170)] for r in errata]))
-write("t_conflicts.md", "Table: Every conflict whose source row is not closed, with the v0.4.0 decision. Sources: conflict files, `grok-dossier/resolutions.tsv`.\n\n" +
+write("t_conflicts.md", "Table: Every conflict whose source row is not closed, with its recorded decision. Sources: conflict files, `grok-dossier/resolutions.tsv`.\n\n" +
       table(["id", "type", "register status", "decision"], [[r["id"], esc(r["type"]), r["status"], esc(r.get("decision", r["resolution"]), 200)] for r in conf if r.get("src_status", r["status"]) not in moi.CLOSED]))
 write("t_alex.md", "Table: Actions only the owner can take. Source: `grok-dossier/alex_only.tsv`.\n\n" +
       table(["id", "action", "why only the owner"], [[r["id"], esc(r["item"]), esc(r["why_alex_only"])] for r in alex]))

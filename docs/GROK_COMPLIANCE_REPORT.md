@@ -103,51 +103,51 @@ No automatic check changed state. Details changed for A08 (VERSION 0.4.0). The G
 
 ## Part B. Gold Standard Release Checklist for the paper series (P1 is the main white paper)
 
-| # | item | v0.3.7 | v0.4.0 | note (v0.4.0) |
-|---|---|---|---|---|
-| 1 | Claims ledger with tags | partial | partial | P1 ledger (claims 1–18) carries tags; row 11 updated to the N = 26 bound; the atlas-wide `CLAIMS.md` still mixes tag vocabularies (P2, Table 1 crosswalk) |
-| 2 | Zero sorry/admit/native_decide | no | no | unchanged |
-| 3 | `#print axioms` within the standard three | yes (Neon project) | yes (Neon project) | unchanged |
-| 4 | Exact axiom lines in README, regenerated in CI | partial | partial | unchanged |
-| 5 | Lean linters clean | unknown | unknown | unchanged |
-| 6 | Clean build from empty .lake | partial | partial | unchanged |
-| 7 | `lake check --paranoid`, second kernels | no | no | unchanged |
-| 8 | Non-vacuity witnesses | partial | partial | unchanged |
-| 9 | Comparator / Palomar rules | no | no | unchanged |
-| 10 | Statement-fidelity table signed off by the maintainer | no | no | unchanged |
-| 11 | Blueprint | no | no | unchanged |
-| 12 | Adversarial definition test | yes | yes | unchanged |
-| 13 | drat-trim → LRAT → cake_lpr | no | no | unchanged |
-| 14 | CNF encoder tested two ways | yes | yes | unchanged |
-| 15 | Literature search logged with dates | yes (Grok paper) | yes (Grok paper) | unchanged |
-| 16 | Every reference resolves; retraction check | yes | yes | P1–P5 share one bibliography resolved against Crossref and arXiv (`papers/suite/tools/refs_verified.json`); preprints labelled |
-| 17 | Pre-registration hash | partial | partial | unchanged |
-| 18 | Deviations log | partial | partial | errata to edition 2.1 (P-4–P-7) and `docs/ERRATA.md`; decisions logged in `grok-dossier/resolutions.tsv`; still no separate deviations-from-plan log |
-| 19 | Negative results reported | yes | yes | unchanged |
-| 20 | Pre-specified statistics | n/a | n/a | unchanged |
-| 21 | Blinded scoring | n/a | n/a | unchanged |
-| 22 | Seeds, hardware, run counts | partial | partial | appendices of P1, P2, P4, P5 record the build environment and artifact digests; per-run hardware still not recorded |
-| 23 | Container/Nix by digest; lockfiles | partial | partial | CI runner images pinned (OI19); `papers/suite/requirements.txt` pinned; no container digest |
-| 24 | Third-party credit and licences | yes | yes | `NOTICE` and `THIRD_PARTY_NOTICES.md` list third-party licences (OEIS CC BY-SA 4.0, Build Standard CC BY 4.0, quoted works) |
-| 25 | MANIFEST.sha256 | yes | yes | regenerated (repo, release, `grok-dossier/MANIFEST.sha256` with the renamed edition files) |
-| 26 | OpenTimestamps / RFC 3161 | no | no | unchanged |
-| 27 | Release tag | yes | yes | annotated tag `v0.4.0` (not signed; AX09) |
-| 28 | Artifact attestation | partial | yes ← | GitHub Release v0.4.0 published; the CI release job (run 46548599814) attested `SHA256SUMS` with build provenance, and the `SHA256SUMS` asset attached to the release verifies with `gh attestation verify --repo 0thernes/erdos-142-atlas` |
-| 29 | Zenodo DOI and SWHID | no | no | unchanged |
-| 30 | CITATION.cff valid with DOI/SWHID | partial | partial | valid; version 0.4.0, date-released 2026-12-01; licence Apache-2.0; no DOI/SWHID |
-| 31 | ORCID by DOI | no | no | unchanged |
-| 32 | AI statement + CRediT; no AI authors | yes (Grok paper) | yes (Grok paper) | unchanged |
-| 33 | Prompt/transcript logs archived with hash | partial | partial | unchanged |
-| 34 | COI statement | yes (Grok paper) | yes (Grok paper) | unchanged |
-| 35 | CC-BY-4.0 text / Apache-2.0 code, SPDX | no | yes ← | owner chose Apache-2.0 for the whole repository (code and text) at v0.4.0: official `LICENSE`, `NOTICE`, `REUSE.toml`, SPDX headers on Grok code; third-party data keep their own licences. The checklist's CC-BY-4.0-for-text option was not chosen |
-| 36 | Limitations section | yes | yes | unchanged |
-| 37 | Export-control screen | n/a | n/a | unchanged |
-| 38 | Title/abstract within ledger | yes | yes | unchanged |
-| 39 | Versioning and corrections | yes | yes | paper series v0.4.0 ↔ tag v0.4.0; P1 edition 3.0 with errata to 2.1; editions 1, 2.0, 2.1 kept; `docs/ERRATA.md` |
-| 40 | Venue-specific AI disclosure | n/a | n/a | unchanged |
-| 41 | Outside reproduction | no | no | unchanged |
-| 42 | 10 review passes recorded | partial | partial | Grok passes 1, 4, 8 and the numbers pass (v0.3.7), plus a mechanical check that every [Pn, §m] cross-reference in the series points to an existing section (v0.4.0); no human passes |
-| 43 | Release order | no | no | unchanged |
+| # | item | v0.3.7 | v0.4.0 | v0.5.0 | note (v0.4.0 unless marked v0.5.0) |
+|---|---|---|---|---|---|
+| 1 | Claims ledger with tags | partial | partial | partial | P1 ledger (claims 1–18) carries tags; row 11 updated to the N = 26 bound; the atlas-wide `CLAIMS.md` still mixes tag vocabularies (P2, Table 1 crosswalk) |
+| 2 | Zero sorry/admit/native_decide | no | no | no | unchanged in-file (22 fenced `sorry`s); v0.5.0: two of the eight Mathlib-draft sorries have sorry-free Grok replacements awaiting the owner (GR204) |
+| 3 | `#print axioms` within the standard three | yes (Neon project) | yes (Neon project) | yes (Neon project) | unchanged |
+| 4 | Exact axiom lines in README, regenerated in CI | partial | partial | partial | unchanged |
+| 5 | Lean linters clean | unknown | unknown | unknown | unchanged |
+| 6 | Clean build from empty .lake | partial | partial | partial | unchanged |
+| 7 | `lake check --paranoid`, second kernels | no | no | no | unchanged |
+| 8 | Non-vacuity witnesses | partial | partial | partial | unchanged |
+| 9 | Comparator / Palomar rules | no | no | no | unchanged |
+| 10 | Statement-fidelity table signed off by the maintainer | no | no | no | unchanged |
+| 11 | Blueprint | no | no | partial | v0.5.0: a Lean coverage table maps every P1 statement and erratum to its Lean status (`grok-dossier/lean-coverage/COVERAGE.md`); no dependency-graph blueprint |
+| 12 | Adversarial definition test | yes | yes | yes | unchanged |
+| 13 | drat-trim → LRAT → cake_lpr | no | no | yes | v0.5.0: all 312 nontrivial UNSAT proofs converted by `drat-trim -L` and accepted by `cake_lpr` (GR206, `grok-dossier/lab/verified_sat/`); the CNF encoder stays trusted (item 14) |
+| 14 | CNF encoder tested two ways | yes | yes | yes | unchanged |
+| 15 | Literature search logged with dates | yes (Grok paper) | yes (Grok paper) | yes (Grok paper) | unchanged |
+| 16 | Every reference resolves; retraction check | yes | yes | yes | P1–P5 share one bibliography resolved against Crossref and arXiv (`papers/suite/tools/refs_verified.json`); preprints labelled |
+| 17 | Pre-registration hash | partial | partial | partial | unchanged |
+| 18 | Deviations log | partial | partial | partial | errata to edition 2.1 (P-4–P-7) and `docs/ERRATA.md`; decisions logged in `grok-dossier/resolutions.tsv`; still no separate deviations-from-plan log |
+| 19 | Negative results reported | yes | yes | yes | unchanged |
+| 20 | Pre-specified statistics | n/a | n/a | n/a | unchanged |
+| 21 | Blinded scoring | n/a | n/a | n/a | unchanged |
+| 22 | Seeds, hardware, run counts | partial | partial | partial | appendices of P1, P2, P4, P5 record the build environment and artifact digests; per-run hardware still not recorded |
+| 23 | Container/Nix by digest; lockfiles | partial | partial | partial | CI runner images pinned (OI19); `papers/suite/requirements.txt` pinned; no container digest |
+| 24 | Third-party credit and licences | yes | yes | yes | `NOTICE` and `THIRD_PARTY_NOTICES.md` list third-party licences (OEIS CC BY-SA 4.0, Build Standard CC BY 4.0, quoted works) |
+| 25 | MANIFEST.sha256 | yes | yes | yes | regenerated (repo, release, `grok-dossier/MANIFEST.sha256` with the renamed edition files) |
+| 26 | OpenTimestamps / RFC 3161 | no | no | no | unchanged |
+| 27 | Release tag | yes | yes | yes | annotated tag `v0.4.0` (not signed; AX09) |
+| 28 | Artifact attestation | partial | yes ← | yes ← | GitHub Release v0.4.0 published; the CI release job (run 46548599814) attested `SHA256SUMS` with build provenance, and the `SHA256SUMS` asset attached to the release verifies with `gh attestation verify --repo 0thernes/erdos-142-atlas` |
+| 29 | Zenodo DOI and SWHID | no | no | no | unchanged |
+| 30 | CITATION.cff valid with DOI/SWHID | partial | partial | partial | valid; version 0.4.0, date-released 2026-12-01; licence Apache-2.0; no DOI/SWHID |
+| 31 | ORCID by DOI | no | no | no | unchanged |
+| 32 | AI statement + CRediT; no AI authors | yes (Grok paper) | yes (Grok paper) | yes (Grok paper) | unchanged |
+| 33 | Prompt/transcript logs archived with hash | partial | partial | partial | unchanged |
+| 34 | COI statement | yes (Grok paper) | yes (Grok paper) | yes (Grok paper) | unchanged |
+| 35 | CC-BY-4.0 text / Apache-2.0 code, SPDX | no | yes ← | yes ← | owner chose Apache-2.0 for the whole repository (code and text) at v0.4.0: official `LICENSE`, `NOTICE`, `REUSE.toml`, SPDX headers on Grok code; third-party data keep their own licences. The checklist's CC-BY-4.0-for-text option was not chosen |
+| 36 | Limitations section | yes | yes | yes | unchanged |
+| 37 | Export-control screen | n/a | n/a | n/a | unchanged |
+| 38 | Title/abstract within ledger | yes | yes | yes | unchanged |
+| 39 | Versioning and corrections | yes | yes | yes | paper series v0.4.0 ↔ tag v0.4.0; P1 edition 3.0 with errata to 2.1; editions 1, 2.0, 2.1 kept; `docs/ERRATA.md` |
+| 40 | Venue-specific AI disclosure | n/a | n/a | n/a | unchanged |
+| 41 | Outside reproduction | no | no | no | unchanged |
+| 42 | 10 review passes recorded | partial | partial | partial | Grok passes 1, 4, 8 and the numbers pass (v0.3.7), plus a mechanical check that every [Pn, §m] cross-reference in the series points to an existing section (v0.4.0); no human passes |
+| 43 | Release order | no | no | no | unchanged |
 
 Count at v0.4.0: 4 n/a, 11 no, 11 partial, 1 unknown, 16 yes (43 items). At v0.3.7: 4 n/a, 12 no, 12 partial, 1 unknown, 14 yes. Changed state: item 35 (licence, no → yes) and item 28 (attestation, partial → yes). Improved within their state: 1, 16, 18, 22, 23, 24, 25, 27, 30, 39, 42.
 
@@ -170,6 +170,6 @@ Tag `v0.4.0` (annotated, not signed) on commit `0e22b63`, CI green on that commi
 
 * **Other lanes' files** (handoffs, not edits): every handed-off row in `grok-dossier/OPEN_ISSUES_REGISTER.md`, with owner and correction.
 * **Lean**: the 8 quarantined sorries, second kernels and Comparator (items 2, 7, 9); linters not run (item 5).
-* **SAT**: `cake_lpr` not run (item 13).
+* **SAT**: *closed at v0.5.0* (item 13); the CNF encoder is still trusted.
 * **Archival and identity**: OpenTimestamps, Zenodo DOI, SWHID, ORCID work link, signed tags (items 26, 29, 31, 43; AX01–AX04, AX09) need the maintainer's accounts or keys.
 * **Human review**: no outside reproduction or human review passes (items 10, 41, 42).

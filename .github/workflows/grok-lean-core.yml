@@ -16,3 +16,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Regenerate, compile, tamper test
         run: grok-dossier/lean-core/run.sh
+      - name: Lean coverage table (no dangling Lean references, not stale)
+        run: |
+          python3 grok-dossier/lean-coverage/lean_coverage.py
+          git diff --exit-code -- grok-dossier/lean-coverage/COVERAGE.md
