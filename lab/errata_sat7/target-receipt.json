@@ -1,0 +1,46 @@
+{
+  "k": 4,
+  "N": 7,
+  "claimed_r": 5,
+  "threshold": 6,
+  "cnf_sha256": "d55a267e1f169dbf827eb4058b68d71bf01ae656a87989a5f626de85f496ebd5",
+  "proof_sha256": "631d30de4ec7164fa5928ac17dd6ce037c79bb4e90c1afc29282f825ca26a6a6",
+  "cnf_sha256_match": true,
+  "drup_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "cake_lpr": "s VERIFIED UNSAT",
+  "lrat_sha256": "d6c6027bd7d629e4b17f075090bfd809f53bfe7b052be04697bb319d591ebf54",
+  "lrat_bytes": 246,
+  "tool_hashes": {
+    "drat_trim": "d1305faad4d8944e28125d543e6a5319b55637e245fef0d1ee229aaa8f6b355a",
+    "cake_lpr": "29e02af756c1f0fc4ccac78e9a908e0d8ef01201786f257f1b27b26603390798"
+  },
+  "lrat_sha256_match": true,
+  "elapsed_s": 0.0887,
+  "negative_controls": [
+    {
+      "formula": "r4_7.cnf",
+      "proof": "truncated.lrat",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "c empty clause not derived at end of proof\n"
+    },
+    {
+      "formula": "SAT-threshold-5.cnf",
+      "proof": "r4_7.lrat",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "c Checking failed at line: 1. Reason: clause not empty or singleton after reduction\n"
+    }
+  ],
+  "witness": [
+    1,
+    2,
+    3,
+    5,
+    6
+  ],
+  "cnf_variables": 13,
+  "cnf_clauses": 22,
+  "DRUP_bytes": 30
+}

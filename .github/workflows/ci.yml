@@ -64,6 +64,11 @@ jobs:
         run: git diff --exit-code -- FINDINGS.tsv BOUND_ZOO.csv ZONES.csv PORTALS.csv LEAN_WILLS.md
       - name: Run lab
         run: python lab/analysis.py
+      - name: Check the archived SAT receipts and finite CNF projection
+        run: |
+          python -m pip install python-sat==1.9.dev25
+          python -B grok-dossier/lab/verified_sat/lrat_replay.py --check-archive
+          python -B -m unittest discover -s grok-dossier/lab/verified_sat -p test_lrat_replay.py -v
       - name: Reproduce the cutoff doubling table and maximal-set spectra
         run: |
           python -B lab/beta_decay.py
@@ -96,11 +101,8 @@ jobs:
         run: python -B lab/astra_heisenberg/coset_cuts.py
       - name: Exercise Eshkol certificate parsing and false-result controls
         run: python -B -m unittest discover -s grok-dossier/tsotchke-lab/eshkol -p test_check_grok_cert.py
-      - name: Replay the finite scientific errata and audit archived SAT receipts
-        run: |
-          python -B papers/suite/tools/check_dec01_errata.py
-          python -B grok-dossier/lab/verified_sat/lrat_replay.py --check-archive
-          python -B grok-dossier/lab/verified_sat/test_lrat_replay.py
+      - name: Replay the finite saturation, parity and remainder controls
+        run: python -B papers/suite/tools/check_dec01_errata.py
       - name: Verify prior certificates
         working-directory: erdos142-codex-computation
         run: |
@@ -232,12 +234,14 @@ jobs:
         run: |
           lake build
           lake env leanchecker IntervalMaximum
+          lake env leanchecker IntervalLaws
           lake env leanchecker SatPrefixCounter
           lake env leanchecker SaturationCensusCriterion
           lake env leanchecker ProgressionClauses
           python -B ../lab/astra_audit/check_lean_clauses.py
           lake env leanchecker CutoffWindow
           lake env leanchecker SaturationEndpoints
+          lake env leanchecker SaturationIncidence
           lake env leanchecker CertificateGap
           lake build cutoff22_replay replay_blocks
           python -B ../lab/cutoff22-future/replay.py --lean-checker .lake/build/bin/replay_blocks

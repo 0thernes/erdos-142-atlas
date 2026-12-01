@@ -14,6 +14,15 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+## 0.7.0 — 2026-12-01 (US Pacific)
+
+- Proved all four conjuncts of P1 Lemma 5.12 in Lean: $U(1)\le 1$, $U(3)\le 2$, $U(a+b)\le U(a)+U(b)$, and $r_3(N)\le U(N)$. No sorry; axioms propext, Classical.choice, Quot.sound. Coverage: 41 rows, proved 10, decide 7, partial 14, statement 2, open 1, not formalizable now 5, not formalizable 2. [Proof](grok-dossier/lean-ci/proofs/GrokU.lean) · [Coverage](grok-dossier/lean-coverage/COVERAGE.md)
+- Added a kernel checker for the GrokCor54 line-certificate arithmetic (envelope values $E(44)=16$, $E(45)=17$, $E(211)=59$; the claimed A003002 table against every tabulated line on $0\le n\le 211$ and the strict window $45\le n\le 210$). Agreement of the table with `maxCard`, $r_3(211)\le 43$, and each line's infinite tail remain hypotheses. [Checker](grok-dossier/lean-ci/proofs/GrokCor54.lean)
+- Kernel-checked the six top-coefficient log-concavity failures at $N=58,59,63,64,65,74$. The $r_3$ values used match OEIS A003002 and the k=3 cake_lpr upper receipts. Certificate inventory is now 13 rows, including the $\beta_3$ plateaus $8/27$ ($D=19$–$26$) and $3/13$ ($D=39$–$51$). [Lean](grok-dossier/lean-ci/proofs/GrokLogConcave.lean) · [Inventory](grok-dossier/certs/inventory.tsv)
+- Updated the Pages dossier contributor record and coverage/certificate tables. [Site](https://0thernes.github.io/erdos-142-atlas/) · [Release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.7.0)
+
+- Checked five structural laws for interval maxima, recovered an idempotent historical errata replay, and bound SAT resume records to the input formula, proof and checker identities. [Interval laws](lean/IntervalLaws.lean) · [Errata replay](scripts/apply_errata_2026-12-01.py) · [SAT verification](grok-dossier/lab/verified_sat/README.md)
+
 - Proved the logical prefix-counter encoding for the finite `r_3(212)` experiment and tested the emitted DIMACS on small instances. [Logical proof and replay](grok-dossier/lab/r3_212/README.md)
 - Formalized the nearest-integer rounding loss in the Behrend calculation and corrected the paper's statement of its scope. [Lean proof](grok-dossier/lean-ci/proofs/BehrendRounding.lean)
 - Updated the interactive dossier's contributor evidence, mathematical synthesis, and navigation to the full paper and certificate collection. [Dossier sources](site/README.md)

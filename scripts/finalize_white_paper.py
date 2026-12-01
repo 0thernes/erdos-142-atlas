@@ -34,6 +34,17 @@ CHANGELOG = """# Changelog
 
 - This edition draws on {finding_count} findings and {bound_count} bounds from the canonical registers. [Atlas release history](https://github.com/0thernes/erdos-142-atlas/blob/main/CHANGELOG.md).
 
+## Archived research editions, 2026-12-01
+
+The paper version can span several research snapshots. Each index below names the counts printed in that particular edition.
+
+| Paper version | Findings | Bounds | Archived index |
+|---|---:|---:|---|
+| 0.6.0 | 566 | 126 | [11830641](https://github.com/0thernes/erdos-142-atlas/blob/11830641e04ad25ba3b29be70471ec08a213576e/white-paper/INDEX.md) |
+| 0.5.0 | 553 | 126 | [9e891757](https://github.com/0thernes/erdos-142-atlas/blob/9e891757618ebbf5232ceabf611d52ecddccb169/white-paper/INDEX.md) |
+| 0.5.0 | 526 | 122 | [533d29f9](https://github.com/0thernes/erdos-142-atlas/blob/533d29f9e8cddf27b383892f8f996ceae5ad2ebb/white-paper/INDEX.md) |
+| 0.4.0 | 516 | 121 | [0fe7b432](https://github.com/0thernes/erdos-142-atlas/blob/0fe7b432fa00b67fc1c642225f01453434a17742/white-paper/INDEX.md) |
+
 ## 0.3.6 - 2026-12-01
 
 - The preceding academic edition contained 485 findings and 115 bounds.
