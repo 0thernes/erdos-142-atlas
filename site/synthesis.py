@@ -149,6 +149,11 @@ def synthesis_html(root, file_url):
         'comparison at lengths 45 through 210. Using these calculations as statements about the extremal '
         'function requires the recorded values to agree with the true maxima. '
         + link("grok-dossier/lean-ci/proofs/GrokCor54.lean", "Table, comparison theorems and hypotheses")
+        + '.</p><p><strong>SAT replay, December 1 (computer-assisted).</strong> All 312 finite interval '
+        'proofs and all 26 cyclic proofs were regenerated. Their LRAT digests matched the archive, and '
+        'the independent checker accepted each proof. The finite replay also checked all 326 lower '
+        'witnesses. ' + link("grok-dossier/lab/verified_sat/replay-2026-12-01/README.md", "Finite intervals")
+        + ' · ' + link("grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md", "Cyclic periods 23–48")
         + '.</p><p><strong>Scientific errata.</strong> The pair {3, 5} has three completions to a '
         'three-term progression in {1, …, 7}. Counting occupied pairs in progressions with one missing '
         'site repairs the lower bound for the minimum size of a maximal set. At four terms, a maximal '

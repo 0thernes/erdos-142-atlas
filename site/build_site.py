@@ -575,6 +575,12 @@ def page_papers() -> str:
         "<a href=\"white-paper/ERDOS_142_ATLAS.html\">/white-paper/</a>.</p>"
         % (esc(release_url()), esc(atlas_version()), esc(addendum), "\n".join(items))
     )
+    inner += (
+        '<p>On December 1, 2026, a fresh SAT proof replay regenerated and checked all 312 finite interval cases and all 26 cyclic cases. '
+        '<a href="%s">Finite interval receipts</a> · <a href="%s">Cyclic receipts</a>.</p>'
+        % (esc(file_url("grok-dossier/lab/verified_sat/replay-2026-12-01/README.md")),
+           esc(file_url("grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md")))
+    )
     body = companion_body("Papers", "papers.html", inner)
     return wrap_page("Papers \u00b7 Erd\u0151s #142 Atlas", body,
                      "PDFs of the Erd\u0151s #142 Atlas paper series.",
