@@ -1,13 +1,18 @@
 # AI-assisted working code, not peer-reviewed.
-# Written for the user by claude-fable-5-2 (delta update, reader "registers-bounds-atlas"), 2026-11-30 PT.
+# Written for the user by claude-fable-5-2 (delta update, reader "registers-bounds-atlas"), 2026-11-30 PT;
+# finished and extended by the same role on 2026-12-01 PT (checks K20-K31, new cut-off commit).
 #
 # Independent checks of claims added to the other teams' bound register (BOUND_ZOO.csv) and core
-# documents between commits d987d4dc2e and 53faf82ac1.  Nothing here runs any other team's code.
-# Other teams' numbers and witness words appear below only as DATA to be tested (the source file
-# of each is named next to it).  Every check asserts; results go to results.json.
+# documents between commits d987d4dc2e and ee93511a59 (the first, interrupted run used the earlier
+# cut-off 53faf82ac1; its output is kept as results_cut_53faf82_2026-11-30.json).  Checks K20-K31 were
+# written for the intermediate commit 85dec43; the files in scope are unchanged between it and the final cut-off.
+# Nothing here runs any other team's code.  Other teams' numbers, witness words and certificate
+# files appear below only as DATA to be tested (the source file of each is named next to it).
+# Every check asserts; results go to results.json.
 #
 # Run from anywhere:  py -3.12 -B run_checks.py [--skip-heavy]
 # Needs: Python 3.12 standard library, g++ (already installed), read-only git.
+# Optional: numpy and scipy (already installed) for the one floating-point check K29.
 
 import hashlib
 import itertools
@@ -23,7 +28,7 @@ from fractions import Fraction as F
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-CUT = "53faf82ac127175390d4e1c64de14ea31bdd8516"
+CUT = "ee93511a59c48e3d012e2c9e012a917b5d8029d5"
 SKIP_HEAVY = "--skip-heavy" in sys.argv
 RESULTS = {"script": "erdos142-opus-computation/delta_d2rb/run_checks.py", "cut_commit": CUT, "checks": []}
 T0 = time.perf_counter()
@@ -87,6 +92,20 @@ def load_bfile(p):
 def git_show(path):
     out = subprocess.run(["git", "-C", str(ROOT), "show", CUT + ":" + path], capture_output=True, check=True)
     return out.stdout.decode("utf-8")
+
+
+def git_show_bytes(path):
+    return subprocess.run(["git", "-C", str(ROOT), "show", CUT + ":" + path], capture_output=True, check=True).stdout
+
+
+def prefix_counts_ok(word, p, q, periods=3):
+    """every prefix of the periodic word of length n has at least ceil(p*n/q) ones, n = 1..periods*len"""
+    ones = 0
+    for n in range(1, periods * len(word) + 1):
+        ones += word[(n - 1) % len(word)] == "1"
+        if q * ones < p * n:
+            return False
+    return True
 
 
 # ----------------------------------------------------------------------------------------------
@@ -382,11 +401,14 @@ record("K13a", "The published OEIS triangle A334187 (rows 0..70) already contain
         "A051013_max_n": max(I3), "A334187_max_row": max(rows)}, ok,
        "numbers confirmed against a primary source; the data are prior art (OEIS A334187, A051013)")
 okr = abs(ratio[lo_m] - 1.5758) < 5e-4 and lo_m == 41 and abs(ratio[hi_m] - 1.8352) < 5e-4 and hi_m == 50
+atlas_cut = git_show("ATLAS.md")
 record("K13b", "log2 I_3(N) / r_3(N) over N = 20..60 ranges over [1.5758 (N=41), 1.8352 (N=50)], not [1.60, 1.81]",
-       "ATLAS 3.5 'oscillates in [1.60, 1.81]'",
+       "ATLAS 3.5 at commit 53faf82 ('oscillates in [1.60, 1.81]'); the sentence is gone at the cut-off 85dec43",
        {"min": round(ratio[lo_m], 4), "argmin": lo_m, "max": round(ratio[hi_m], 4), "argmax": hi_m,
-        "range_N_20_32": [round(min(ratio[m] for m in range(20, 33)), 4), round(max(ratio[m] for m in range(20, 33)), 4)]},
-       okr, "PASS here means our recomputation is as stated; the atlas's printed range is wrong at both ends")
+        "range_N_20_32": [round(min(ratio[m] for m in range(20, 33)), 4), round(max(ratio[m] for m in range(20, 33)), 4)],
+        "sentence_still_in_ATLAS_at_cut": "[1.60, 1.81]" in atlas_cut},
+       okr and "[1.60, 1.81]" not in atlas_cut,
+       "PASS means our recomputation is as stated and the wrong range no longer appears in ATLAS.md at the cut-off")
 
 # ----------------------------------------------------------------------------------------------
 # K14  Behrend sphere slices against the base-3 set (NTB11)
@@ -477,12 +499,16 @@ try:
     caps = {int(k): v for k, v in rj["roth_caps"].items()}
     nulls = sorted(k for k, v in caps.items() if v is None)
     wrong = sorted(k for k, v in caps.items() if v is not None and k in A304884 and v != A304884[k])
+    zoo_cut = git_show("BOUND_ZOO.csv")
+    row_fixed = ("52 of the 58 periods" in zoo_cut) and ("(59 periods)" not in zoo_cut)
     ok = nulls == [53, 55, 56, 57, 58, 59, 177] and not wrong and len(caps) == 59 and len(range(3, 61)) == 58
     record("K16", "The cited evidence file holds 59 keys (3..60 and 177); 7 of them (53, 55-59, 177) are null, the "
-           "other 52 equal OEIS A304884; so 'computed exactly for 3 <= p <= 60 (59 periods), plus p = 177' overstates it",
+           "other 52 equal OEIS A304884; the register row MCB05 said 'computed exactly for 3 <= p <= 60 (59 periods), "
+           "plus p = 177' at commit 53faf82 and says '52 of the 58 periods' at the cut-off 85dec43",
            "BOUND_ZOO MCB05; mcode-lab/results/roth_escape.json at the cut-off commit",
-           {"keys": len(caps), "null_keys": nulls, "values_differing_from_A304884": wrong}, ok,
-           "PASS means the file is as described here; the register row is an overclaim")
+           {"keys": len(caps), "null_keys": nulls, "values_differing_from_A304884": wrong,
+            "register_row_corrected_at_cut": row_fixed}, ok and row_fixed,
+           "PASS means the file is as described here and the register row now matches it")
 except Exception as e:  # pragma: no cover
     record("K16", "MCode cap table readable at the cut-off", "mcode-lab/results/roth_escape.json", {"error": str(e)}, False)
 
@@ -664,6 +690,303 @@ if not SKIP_HEAVY:
                "status LIMIT would mean our budget was hit and nothing is proved by this run")
     except Exception as e:  # pragma: no cover
         record("K07U", "48*f_52(n) <= 11n + 317", "BOUND_ZOO NW6B1", {"error": str(e)}, False, "run failed")
+
+# ==============================================================================================
+# Checks added on 2026-12-01 PT for the cut-off 85dec43 (four-term cutoffs 22-26 and other rows)
+# ==============================================================================================
+import lzma
+
+exe4 = build / "ap4_cert_check.exe"
+subprocess.run(["g++", "-O2", "-std=c++17", str(HERE / "ap4_cert_check.cpp"), "-o", str(exe4)], check=True)
+RESULTS["toolchain"]["ap4_cert_check_cpp_sha256"] = sha256_file(HERE / "ap4_cert_check.cpp")
+st = json.loads(subprocess.run([str(exe4), "selftest"], capture_output=True, text=True).stdout)
+record("K20", "Self-test of our certificate reader: its (last 2D sites, forbidden-mask) machine accepts exactly the "
+       "words with no 4-AP of step <= D, for D = 1..5 and every word of length <= 22 that starts and ends with a one",
+       "erdos142-opus-computation/delta_d2rb/ap4_cert_check.cpp (own code)", st, st["status"] == "PASS",
+       "brute-force comparison; guards the transition rule the certificate check relies on")
+
+
+def cert_check(path_in_repo):
+    xz = git_show_bytes(path_in_repo)
+    raw = lzma.decompress(xz)
+    tmp = build / (pathlib.Path(path_in_repo).name[:-3])
+    tmp.write_bytes(raw)
+    t = time.perf_counter()
+    run = subprocess.run([str(exe4), "verify", str(tmp)], capture_output=True, text=True)
+    j = json.loads(run.stdout)
+    j["exit_code"] = run.returncode
+    j["wall_seconds"] = round(time.perf_counter() - t, 1)
+    j["xz_sha256"] = hashlib.sha256(xz).hexdigest()
+    j["payload_sha256"] = hashlib.sha256(raw).hexdigest()
+    j["payload_bytes"] = len(raw)
+    return j
+
+
+# K21  beta_4(22) = 16/39  (register row AST422; lab/cutoff22-future, lab/cutoff22-lower)
+w78 = "110010110100101011001000001101100101001101100000100110101001011010011000000000"
+o78 = word_to_occ(w78)
+ff78 = first_forbidden_step(o78, 78, 4, 120)
+step23 = [(16 + 23 * j) % 78 for j in range(4)]
+low22 = (len(w78) == 78 and len(o78) == 32 and ff78 == 23 and step23 == [16, 39, 62, 7]
+         and all(x in o78 for x in step23) and prefix_counts_ok(w78, 16, 39))
+if SKIP_HEAVY:
+    record("K21", "beta_4(22) = 16/39 (upper certificate skipped: --skip-heavy)", "BOUND_ZOO AST422",
+           {"lower_word_ok": low22}, low22, "upper certificate NOT read in this run")
+else:
+    c22 = cert_check("lab/cutoff22-future/cutoff22.ap4.xz")
+    ok = (low22 and c22["status"] == "UPPER" and c22["exit_code"] == 0 and (c22["D"], c22["p"], c22["q"]) == (22, 16, 39)
+          and c22["claimed_cap"] == 236 and c22["max_surplus_seen"] == 236 and c22["rows"] == 1130075
+          and c22["visits"] == 811806470 and c22["leaves"] == 1654840 and c22["max_label"] == 190
+          and c22["payload_sha256"] == "afe1f3a6cca1d55493ca9779c49a936fcd42d1dde2b4768f38114c57af6922f6"
+          and c22["xz_sha256"] == "bdf23bb77f243c49785accfdfe27180ba3fdf4a6dd1038053d279c33a6f99515")
+    record("K21", "beta_4(22) = 16/39: the deposited certificate proves 39*f_{4,22}(n) <= 16n + 236 for every n "
+           "(1,130,075 states; our reader makes 811,806,470 visits and 1,654,840 leaf look-ups, the published counts); "
+           "the period-78 word has 32 ones, avoids 4-APs of steps 1..22, fails at step 23 (residues 16, 39, 62, 7) "
+           "and every prefix of length n has at least 16n/39 ones",
+           "BOUND_ZOO AST422; AGENTS.md 'Four terms, cutoff 22'; lab/cutoff22-future/README.md; lab/cutoff22-lower/README.md",
+           {"certificate": c22, "lower_word_first_forbidden_step": ff78, "lower_word_ones": len(o78)}, ok,
+           "upper bound: the other team's certificate file checked by our own independently written reader "
+           "(certificate-checked); lower bound: direct check")
+
+# K22  beta_4(D) = 11/27 for 23 <= D <= 26  (register row AST423B; lab/cutoff23-26)
+w27 = "111011011100000101010000000"
+o27b = word_to_occ(w27)
+ff27b = first_forbidden_step(o27b, 27, 4, 60)
+low23 = len(w27) == 27 and len(o27b) == 11 and ff27b == 27 and prefix_counts_ok(w27, 11, 27)
+expect = {23: (154591, 1072566147, 187904), 24: (12079, 783566363, 14428),
+          25: (1986, 702973950, 2123), 26: (291, 687207046, 384)}
+if SKIP_HEAVY:
+    record("K22", "beta_4(D) = 11/27 for 23 <= D <= 26 (upper certificates skipped: --skip-heavy)", "BOUND_ZOO AST423B",
+           {"lower_word_ok": low23}, low23, "upper certificates NOT read in this run")
+else:
+    certs = {}
+    okc = True
+    for Dc in (23, 24, 25, 26):
+        cj = cert_check("lab/cutoff23-26/cutoff%d.ap4.xz" % Dc)
+        certs[str(Dc)] = cj
+        okc = okc and (cj["status"] == "UPPER" and cj["exit_code"] == 0 and (cj["D"], cj["p"], cj["q"]) == (Dc, 11, 27)
+                       and cj["claimed_cap"] == 166 and cj["max_surplus_seen"] == 166
+                       and (cj["rows"], cj["visits"], cj["leaves"]) == expect[Dc])
+    record("K22", "beta_4(D) = 11/27 for 23 <= D <= 26: each of the four deposited certificates proves "
+           "27*f_{4,D}(n) <= 11n + 166 for every n (rows, visits and leaf look-ups equal the published table); "
+           "the period-27 word has 11 ones, avoids 4-APs of steps 1..26, fails at step 27 and every prefix of "
+           "length n has at least 11n/27 ones",
+           "BOUND_ZOO AST423B; AGENTS.md 'Four terms, cutoffs 23-26'; lab/cutoff23-26/README.md",
+           {"certificates": certs, "lower_word_first_forbidden_step": ff27b, "lower_word_ones": len(o27b)},
+           okc and low23, "upper bounds certificate-checked by our own reader; the cutoff-23 file alone suffices")
+
+# K23  sharpness of the intercepts 236 and 166, and r_4(34) = 20
+sites34 = [1, 2, 3, 5, 6, 8, 9, 14, 15, 16, 18, 19, 25, 26, 27, 29, 30, 32, 33, 34]
+word34 = "".join("1" if (i + 1) in sites34 else "0" for i in range(34))
+r4 = load_bfile(od / "b003003.txt")
+ok = (len(sites34) == 20 and not finite_word_has_ap(word34, 4) and 39 * 20 - 16 * 34 == 236
+      and 27 * 20 - 11 * 34 == 166 and (16 * 34 + 236) // 39 == 20 and (11 * 34 + 166) // 27 == 20 and r4[34] == 20)
+record("K23", "A 20-site subset of [1,34] has no 4-AP of any step, so 39*20 - 16*34 = 236 and 27*20 - 11*34 = 166 "
+       "are attained (the intercepts are sharp); with the certified upper bounds this gives r_4(34) = 20, the OEIS value",
+       "BOUND_ZOO AST422, AST423B; lean/CertificateGap.lean (witness list read as data); OEIS A003003",
+       {"oeis_r4_34": r4[34], "witness_has_4ap": finite_word_has_ap(word34, 4)}, ok)
+
+# K24  steps exactly {1, 3}, three-term progressions (register row AS13F)
+def f13(nmax):
+    """max ones in a word of length n with no ones at x, x+d, x+2d for d in {1, 3}; exact DP on the last 6 bits"""
+    best = {0: 0}                       # state: last 6 bits (bit 0 = most recent), value: max ones
+    out = [0]
+    for n in range(1, nmax + 1):
+        new = {}
+        for s, v in best.items():
+            for b in (0, 1):
+                if b:
+                    if (s & 1) and (s & 2):                # x-1, x-2 occupied  (d = 1)
+                        continue
+                    if (s & 4) and (s & 32):               # x-3, x-6 occupied  (d = 3)
+                        continue
+                t = ((s << 1) | b) & 63
+                if new.get(t, -1) < v + b:
+                    new[t] = v + b
+        best = new
+        out.append(max(best.values()))
+    return out
+
+
+F13 = f13(350)
+bad13 = [n for n in range(0, 351) if F13[n] != (4 if n == 5 else -(-4 * n // 7))]
+surplus13 = max(7 * F13[n] - 4 * n for n in range(0, 351))
+argmax13 = [n for n in range(0, 351) if 7 * F13[n] - 4 * n == surplus13]
+ok = not bad13 and surplus13 == 8 and argmax13 == [5] and all(F13[7 * t] == 4 * t for t in range(0, 51))
+record("K24", "With only the steps 1 and 3 forbidden (three-term progressions), the maximum on n sites is ceil(4n/7) "
+       "for every n <= 350 except n = 5, where it is 4; the least C with 7 f(n) <= 4n + C on this range is 8",
+       "BOUND_ZOO AS13F; lab/sparse_formal/one_three_density.md", {"mismatches": bad13[:10], "max_7f_minus_4n": surplus13,
+                                                                 "attained_at": argmax13}, ok,
+       "own exact dynamic programme for n <= 350 (the register cites a Lean proof for all n, not replayed by us)")
+
+# K25  cutoff-doubling ratios beta_3(2D)/beta_3(D) (ATLAS 3.5 item 4; PROGRAMS P2)
+dbl = {Dd: beta[2 * Dd] / beta[Dd] for Dd in range(1, 26)}
+bound26 = F(11, 48) / beta[26]
+ok = (len(dbl) == 25 and all(dbl[Dd] == F(81, 104) for Dd in range(20, 26)) and bound26 == F(99, 128)
+      and bound26 < F(81, 104) and [str(dbl[Dd]) for Dd in range(1, 9)] == ["1", "2/3", "8/9", "1", "9/11", "42/59", "27/38", "27/38"]
+      and len(range(26, 33)) == 7 and 2 * 32 == 64)
+record("K25", "From the certified ladder: 25 exact doubling ratios beta_3(2D)/beta_3(D) for D = 1..25, equal to 81/104 "
+       "for D = 20..25; at D = 26 the ratio is at most (11/48)/(8/27) = 99/128 < 81/104; D = 26..32 need beta_3(52..64)",
+       "ATLAS 3.5 item 4; PROGRAMS.md P2; seats/astra-cutoff-doubling.md",
+       {"ratios_D1_to_25": {str(k): str(v) for k, v in dbl.items()}, "upper_bound_at_26": str(bound26)}, ok,
+       "arithmetic on the ladder values checked above (K01-K06) plus the 11/48 bound (K07U)")
+
+# K26  exact arithmetic quoted in the newer text
+arith2 = {
+    "16/39 - 11/27 = 1/351": F(16, 39) - F(11, 27) == F(1, 351),
+    "23/55 - 16/39 = 17/2145": F(23, 55) - F(16, 39) == F(17, 2145),
+    "18/43 - 23/55 = 1/2365": F(18, 43) - F(23, 55) == F(1, 2365),
+    "11/27 < 16/39 < 23/55 < 18/43 < 13/31 < 7/16": F(11, 27) < F(16, 39) < F(23, 55) < F(18, 43) < F(13, 31) < F(7, 16),
+    "27/56 > 33/70 > 8/17 > 5/11 > 16/39 > 11/27": F(27, 56) > F(33, 70) > F(8, 17) > F(5, 11) > F(16, 39) > F(11, 27),
+    "123372457/260000000 = 0.47450945": F(123372457, 260000000) == F(47450945, 100000000),
+    "123372457/260000000 < 109452849/230000000 < 1198211/2500000 < 1/2":
+        F(123372457, 260000000) < F(109452849, 230000000) < F(1198211, 2500000) < F(1, 2),
+    "34 + 18 + 19 = 71 and the three ranges": (51 - 17, 26 - 8, 24 - 5) == (34, 18, 19) and 34 + 18 + 19 == 71,
+    "278^2 = 77284 = 79166 - 1882": 278 ** 2 == 77284 and 79166 * 1 - 278 ** 2 == 1882,
+    "17/2 > 60/7 is false, 17/2 < 60/7": F(17, 2) < F(60, 7),
+    "433/51 - 25/3 = 8/51": F(433, 51) - F(25, 3) == F(8, 51),
+    "166/29 > 40/7 (exceptional length N = 10, excess 2/203)": F(166, 29) > F(40, 7) and F(166, 29) - F(40, 7) == F(2, 203),
+    "4*60/7 rounds to 34.2857 and 4*70/7 = 40": abs(4 * 60 / 7 - 34.2857) < 5e-5 and F(4 * 70, 7) == 40,
+    "1/ceil(log2 4097) = 1/13 and 4096 - 3 + 1 = 4094": math.ceil(math.log2(4097)) == 13 and 4096 - 3 + 1 == 4094,
+    "5/9 < 5/8 < 16/25 < 11/17 < 2/3": F(5, 9) < F(5, 8) < F(16, 25) < F(11, 17) < F(2, 3),
+}
+record("K26", "Exact arithmetic quoted in the text added after the first run (four-term enclosures, relaxation "
+       "bounds, the count 71, the N = 74 coefficients, the adjacent-ratio constants)",
+       "BOUND_ZOO shape fields; ATLAS 1, 3.2, 3.5; AGENTS.md", {"failed": [k for k, v in arith2.items() if not v]},
+       all(arith2.values()))
+
+# K27  OEIS A262347 and A003002 against the 'already public' statements and the N = 74 top coefficient
+ok = (max(M3) == 140 and M3[74] == 1 and r3[74] == 22 and r3[73] == 21 and max(r3) == 211 and r3[211] == 43
+      and max(I3) == 80 and max(rows) == 70)
+record("K27", "OEIS A262347 (number of maximum 3-AP-free subsets of [n]) is published to n = 140 and gives 1 at "
+       "n = 74, where r_3(74) = 22; A051013 is published to n = 80 and the size-refined triangle A334187 to row 70",
+       "ATLAS 3.5 ('Totals through 80 and maximum-set counts through 140 were already public'; N = 74 coefficients "
+       "79,166, 278, 1)", {"A262347_max_n": max(M3), "A262347_74": M3[74], "r3_74": r3[74]}, ok,
+       "the top coefficient 1 at N = 74 is public; the coefficients 278 and 79,166 are beyond the published "
+       "triangle and were NOT recomputed by us")
+
+# K28  Lean source census at the cut-off (ATLAS 10.4 states '33 Lean files')
+tree = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", CUT], capture_output=True, check=True)
+lean_files = [x for x in tree.stdout.decode("utf-8").splitlines() if x.endswith(".lean")]
+axiom_lines = 0
+nd_code = 0
+for lf in lean_files:
+    txt = git_show(lf)
+    for line in txt.splitlines():
+        s = line.strip()
+        if s.startswith("axiom ") or s.startswith("private axiom ") or s.startswith("protected axiom "):
+            axiom_lines += 1
+        if "native_decide" in s and not ("`native_decide`" in s or "no native_decide" in s.lower()
+                                         or s.startswith("--") or "ZERO" in s or "No `axiom`" in s):
+            nd_code += 1
+ok = len(lean_files) == 73 and axiom_lines == 0 and nd_code == 0 and "scans 33 Lean files" in atlas_cut
+record("K28", "At the cut-off the repository tracks 73 .lean files (72 at the intermediate commit 85dec43); none has a line starting with 'axiom', and "
+       "'native_decide' occurs only in comments; ATLAS 10.4 still says the fence audit scans 33 Lean files",
+       "ATLAS 10.4 'The Lean fence audit (2026-12-01)'", {"lean_files_at_cut": len(lean_files),
+                                                         "axiom_declaration_lines": axiom_lines,
+                                                         "native_decide_outside_comments": nd_code}, ok,
+       "PASS means the census is as stated here: the zero-axiom and zero-native_decide statements hold on our "
+       "text scan, and the file count in ATLAS 10.4 is stale")
+
+# K29  first-round Sherali-Adams relaxation (floating point, numerical_approximation)
+try:
+    import numpy as np
+    from scipy.optimize import linprog
+    from scipy.sparse import lil_matrix
+
+    def sa1(Nn):
+        idx = {}
+        for i in range(Nn):
+            idx[(i, i)] = i
+        cnt = Nn
+        for i in range(Nn):
+            for jx in range(i + 1, Nn):
+                idx[(i, jx)] = cnt
+                cnt += 1
+
+        def yv(i, jx):
+            return idx[(min(i, jx), max(i, jx))]
+
+        rws, rhs = [], []
+        aps = [(a, a + dd, a + 2 * dd) for a in range(Nn) for dd in range(1, Nn) if a + 2 * dd < Nn]
+        for trip in aps:
+            for jx in range(Nn):
+                co = {}
+                for tt in trip:
+                    co[yv(tt, jx)] = co.get(yv(tt, jx), 0) + 1
+                co[jx] = co.get(jx, 0) - 2
+                rws.append(co); rhs.append(0)                 # (2 - x_a - x_b - x_c) x_j >= 0
+                co = {}
+                for tt in trip:
+                    co[tt] = co.get(tt, 0) + 1
+                co[jx] = co.get(jx, 0) + 2
+                for tt in trip:
+                    co[yv(tt, jx)] = co.get(yv(tt, jx), 0) - 1
+                rws.append(co); rhs.append(2)                 # (2 - x_a - x_b - x_c)(1 - x_j) >= 0
+        for i in range(Nn):
+            for jx in range(i + 1, Nn):
+                rws.append({yv(i, jx): -1}); rhs.append(0)
+                rws.append({yv(i, jx): 1, i: -1}); rhs.append(0)
+                rws.append({yv(i, jx): 1, jx: -1}); rhs.append(0)
+                rws.append({i: 1, jx: 1, yv(i, jx): -1}); rhs.append(1)
+        A = lil_matrix((len(rws), cnt))
+        for rr, co in enumerate(rws):
+            for kk2, vv2 in co.items():
+                A[rr, kk2] = vv2
+        cost = np.zeros(cnt)
+        cost[:Nn] = -1
+        res = linprog(cost, A_ub=A.tocsr(), b_ub=np.array(rhs, dtype=float), bounds=[(0, 1)] * cnt, method="highs")
+        return -res.fun
+
+    vals = {Nn: sa1(Nn) for Nn in range(3, 21)}
+    target = {Nn: F(4 * Nn, 7) for Nn in range(11, 21)}
+    target.update({3: F(2), 4: F(3), 5: F(4), 6: F(4), 7: F(4), 8: F(60, 13), 9: F(36, 7), 10: F(166, 29)})
+    dev = max(abs(vals[Nn] - float(target[Nn])) for Nn in vals)
+    record("K29", "Level-1 Sherali-Adams LP for the 3-AP hypergraph on [N] (products of every constraint with x_j and "
+           "1 - x_j): the optimum equals 4N/7 for N = 11..20 and 166/29 at N = 10 to solver precision; smaller N give "
+           "2, 3, 4, 4, 4, 60/13, 36/7",
+           "BOUND_ZOO ASA1B; ATLAS 1 'An exact answer for the first Sherali-Adams relaxation'",
+           {"values": {str(k): round(v, 9) for k, v in vals.items()}, "max_abs_deviation": dev,
+            "scipy": __import__("scipy").__version__}, dev < 1e-7,
+           "numerical_approximation (HiGHS floating point), N <= 20 only; it does not replay the all-N proof")
+except ImportError as e:  # pragma: no cover
+    record("K29", "Level-1 Sherali-Adams LP (skipped: numpy/scipy not importable)", "BOUND_ZOO ASA1B", {"error": str(e)},
+           True, "SKIPPED, nothing checked")
+
+# K30  the two four-term lower bounds left unchecked by K19 (register row NW6B2)
+w11 = "01100011100101110010010001110110000110110111001001000101"
+w12 = ("01011011100011010100010010011101101100001101110001001001110110110000010111000100100101010011100011011100"
+       "010010011101001110001101110001000001")
+o11, o12 = word_to_occ(w11), word_to_occ(w12)
+ff11, ff12 = first_forbidden_step(o11, len(w11), 4, 80), first_forbidden_step(o12, len(w12), 4, 200)
+ok = (len(w11) == 56 and len(o11) == 27 and ff11 == 12 and len(w12) == 140 and len(o12) == 66 and ff12 == 14
+      and F(66, 140) == F(33, 70))
+record("K30", "A period-56 word with 27 ones avoids 4-APs of steps 1..11 and a period-140 word with 66 ones avoids "
+       "4-APs of steps 1..13; with the upper bounds of K19 this gives beta_4(11) = 27/56 and beta_4(12) = beta_4(13) = 33/70",
+       "BOUND_ZOO NW6B2; neon4-dossier/tsotchke-bridge/k4_roth_escape_cert.cpp (the two words read as data)",
+       {"period56_first_forbidden_step": ff11, "period56_ones": len(o11),
+        "period140_first_forbidden_step": ff12, "period140_ones": len(o12)}, ok,
+       "completes our replay of every four-term cutoff value from 7 to 26")
+
+# K31  census of exact cutoff values confirmed by this suite, against the count '71 new entries'
+confirmed = {
+    3: {**{Dd: "our earlier files (C2, note 27)" for Dd in range(18, 27)}, 27: "K01-K02", 28: "K03",
+        **{Dd: "K04" for Dd in range(29, 37)}, 37: "K05", 38: "K05", **{Dd: "K06" for Dd in range(39, 52)}},
+    4: {9: "K09", 10: "K09", 11: "K19+K30", 12: "K19+K30", 13: "K19+K30", 14: "K19", 15: "K19", 16: "K19",
+        **{Dd: "K19" for Dd in range(17, 22)}, 22: "K21", **{Dd: "K22" for Dd in range(23, 27)}},
+    5: {6: "K10", **{Dd: "K08a" for Dd in range(7, 25)}},
+}
+counts = {kk3: len(vv3) for kk3, vv3 in confirmed.items()}
+all_prior = all(c["pass"] for c in RESULTS["checks"])
+ok = counts == {3: 34, 4: 18, 5: 19} and sum(counts.values()) == 71 and all_prior
+record("K31", "The 71 cutoff densities the atlas lists beyond the Raff-Zeilberger table (k = 3: D = 18..51; "
+       "k = 4: D = 9..26; k = 5: D = 6..24) are each covered by a passing check of this suite or by our earlier "
+       "files (k = 3, D = 18..26)",
+       "ATLAS 3.2 ('adding 34 + 18 + 19 = 71 exact entries relative to that table')",
+       {"entries_per_k": {str(k_): v_ for k_, v_ in counts.items()}, "total": sum(counts.values())}, ok,
+       "upper bounds for k = 4, D = 22..26 are certificate-checked (the other team's file, our reader); all "
+       "others are our own enumerations; the table range of Raff-Zeilberger (k = 3 to D = 17, k = 4 to D = 8, "
+       "k = 5 to D = 5) was read from arXiv:0907.2831v2 on 2026-12-01 PT")
 
 RESULTS["wall_seconds_total"] = round(time.perf_counter() - T0, 1)
 RESULTS["all_pass"] = all(c["pass"] for c in RESULTS["checks"])

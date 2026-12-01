@@ -32,7 +32,7 @@
     "status": "UPPER",
     "total_positive_legal_words_incl_empty": 79685,
     "total_states_incl_empty": 79685,
-    "wall_seconds": 0.1,
+    "wall_seconds": 0.09,
     "words_overflow": false
    },
    "pass": true
@@ -82,7 +82,7 @@
      "q": 29,
      "status": "UPPER",
      "total_states_incl_empty": 285079,
-     "wall_seconds": 0.09
+     "wall_seconds": 0.06
     },
     "witness_first_forbidden_step": 29,
     "witness_ones": 8
@@ -120,7 +120,7 @@
      "q": 37,
      "status": "UPPER",
      "total_states_incl_empty": 549177,
-     "wall_seconds": 0.12
+     "wall_seconds": 0.09
     },
     "witness_first_forbidden_step": 37,
     "witness_ones": 10
@@ -158,7 +158,7 @@
      "q": 39,
      "status": "UPPER",
      "total_states_incl_empty": 2978198,
-     "wall_seconds": 0.56
+     "wall_seconds": 0.4
     },
     "witness_first_forbidden_step": 39,
     "witness_ones": 10
@@ -166,12 +166,12 @@
    "pass": true
   },
   {
-   "claim_source": "BOUND_ZOO ASB14",
-   "claim_tested": "beta_3(D) = 3/13 for 39 <= D <= 51 (upper part skipped: --skip-heavy)",
+   "claim_source": "BOUND_ZOO ASB14; lab/astra_prefix_crosscheck/cutoff39.md",
+   "claim_tested": "beta_3(D) = 3/13 for 39 <= D <= 51: 13*f_39(n) <= 3n + 85 for all n (positive words die at length 243); the 12 residues mod 52 avoid steps 1..51 and fail at 52; the 41-site word attains 85",
    "id": "K06",
-   "note": "upper certificate NOT replayed in this run",
+   "note": "own bit-level enumeration (states = last 78 bits, max surplus kept); a third implementation",
    "observed": {
-    "lower_hits": [
+    "lower_hits_steps_1_to_52": [
      0,
      0,
      0,
@@ -224,7 +224,35 @@
      0,
      0,
      12
-    ]
+    ],
+    "sharpness_word_ok": true,
+    "upper": {
+     "D": 39,
+     "first_empty_level": 243,
+     "k": 3,
+     "level_counts_tail": [
+      18,
+      19,
+      19,
+      19,
+      20,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "levels": 243,
+     "max_surplus": 85,
+     "max_surplus_level": 41,
+     "mode": "dom",
+     "p": 3,
+     "peak_level_states": 4252842,
+     "q": 13,
+     "status": "UPPER",
+     "total_states_incl_empty": 90815969,
+     "wall_seconds": 12.97
+    }
    },
    "pass": true
   },
@@ -259,7 +287,7 @@
      "status": "UPPER",
      "verified_transitions": 6174,
      "violated_transitions": 0,
-     "wall_seconds": 0.04
+     "wall_seconds": 0.02
     },
     "witness_first_forbidden_step": 25
    },
@@ -297,7 +325,7 @@
      "status": "UPPER",
      "total_positive_legal_words_incl_empty": 1017956,
      "total_states_incl_empty": 1017956,
-     "wall_seconds": 0.23,
+     "wall_seconds": 0.11,
      "words_overflow": false
     },
     "witness_first_forbidden_step": 27
@@ -336,7 +364,7 @@
      "status": "UPPER",
      "total_positive_legal_words_incl_empty": 410,
      "total_states_incl_empty": 410,
-     "wall_seconds": 0.05,
+     "wall_seconds": 0.02,
      "words_overflow": false
     },
     "witnesses": {
@@ -383,7 +411,7 @@
      "q": 17,
      "status": "UPPER",
      "total_states_incl_empty": 11711,
-     "wall_seconds": 0.05
+     "wall_seconds": 0.03
     },
     "witness_first_forbidden_step": 7,
     "witness_ones": 22
@@ -479,10 +507,10 @@
    "pass": true
   },
   {
-   "claim_source": "ATLAS 3.5 'oscillates in [1.60, 1.81]'",
+   "claim_source": "ATLAS 3.5 at commit 53faf82 ('oscillates in [1.60, 1.81]'); the sentence is gone at the cut-off 85dec43",
    "claim_tested": "log2 I_3(N) / r_3(N) over N = 20..60 ranges over [1.5758 (N=41), 1.8352 (N=50)], not [1.60, 1.81]",
    "id": "K13b",
-   "note": "PASS here means our recomputation is as stated; the atlas's printed range is wrong at both ends",
+   "note": "PASS means our recomputation is as stated and the wrong range no longer appears in ATLAS.md at the cut-off",
    "observed": {
     "argmax": 50,
     "argmin": 41,
@@ -491,7 +519,8 @@
     "range_N_20_32": [
      1.5949,
      1.7801
-    ]
+    ],
+    "sentence_still_in_ATLAS_at_cut": false
    },
    "pass": true
   },
@@ -529,9 +558,9 @@
   },
   {
    "claim_source": "BOUND_ZOO MCB05; mcode-lab/results/roth_escape.json at the cut-off commit",
-   "claim_tested": "The cited evidence file holds 59 keys (3..60 and 177); 7 of them (53, 55-59, 177) are null, the other 52 equal OEIS A304884; so 'computed exactly for 3 <= p <= 60 (59 periods), plus p = 177' overstates it",
+   "claim_tested": "The cited evidence file holds 59 keys (3..60 and 177); 7 of them (53, 55-59, 177) are null, the other 52 equal OEIS A304884; the register row MCB05 said 'computed exactly for 3 <= p <= 60 (59 periods), plus p = 177' at commit 53faf82 and says '52 of the 58 periods' at the cut-off 85dec43",
    "id": "K16",
-   "note": "PASS means the file is as described here; the register row is an overclaim",
+   "note": "PASS means the file is as described here and the register row now matches it",
    "observed": {
     "keys": 59,
     "null_keys": [
@@ -543,6 +572,7 @@
      59,
      177
     ],
+    "register_row_corrected_at_cut": true,
     "values_differing_from_A304884": []
    },
    "pass": true
@@ -586,16 +616,493 @@
     "witness32_violations": 0
    },
    "pass": true
+  },
+  {
+   "claim_source": "BOUND_ZOO NW6B2; neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt",
+   "claim_tested": "Four-term cutoffs: 56*f <= 27n + 215 at D=11, 70*f <= 33n + 278 at D=12, 17*f <= 8n + 68 at D=14, 11*f <= 5n + 50 at D=17; cyclic sets of density 8/17 (period 17) and 5/11 (period 22) avoid 4-APs of all steps below the period, so beta_4 = 8/17 for 14 <= D <= 16 and 5/11 for 17 <= D <= 21",
+   "id": "K19",
+   "note": "upper bounds replayed at D = 11, 12, 14, 17 by a verified label closure; lower bounds 8/17 and 5/11 from our own search; the lower bounds 27/56 (D=11), 33/70 (D=12..13) and 11/27 (D=22) were NOT checked",
+   "observed": {
+    "own_witness_period17": [
+     0,
+     1,
+     2,
+     4,
+     10,
+     12,
+     13,
+     14
+    ],
+    "own_witness_period22": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     14,
+     17
+    ],
+    "upper_D11_27/56": {
+     "D": 11,
+     "histories_incl_initial": 156204,
+     "k": 4,
+     "level_counts_tail": [],
+     "levels": -1,
+     "max_surplus": 215,
+     "mode": "closure",
+     "p": 27,
+     "q": 56,
+     "queue_pops": 187417,
+     "status": "UPPER",
+     "verified_transitions": 161825,
+     "violated_transitions": 0,
+     "wall_seconds": 0.15
+    },
+    "upper_D12_33/70": {
+     "D": 12,
+     "histories_incl_initial": 916868,
+     "k": 4,
+     "level_counts_tail": [],
+     "levels": -1,
+     "max_surplus": 278,
+     "mode": "closure",
+     "p": 33,
+     "q": 70,
+     "queue_pops": 2151508,
+     "status": "UPPER",
+     "verified_transitions": 972881,
+     "violated_transitions": 0,
+     "wall_seconds": 1.6
+    },
+    "upper_D14_8/17": {
+     "D": 14,
+     "histories_incl_initial": 211130,
+     "k": 4,
+     "level_counts_tail": [],
+     "levels": -1,
+     "max_surplus": 68,
+     "mode": "closure",
+     "p": 8,
+     "q": 17,
+     "queue_pops": 213648,
+     "status": "UPPER",
+     "verified_transitions": 211799,
+     "violated_transitions": 0,
+     "wall_seconds": 0.21
+    },
+    "upper_D17_5/11": {
+     "D": 17,
+     "histories_incl_initial": 1477002,
+     "k": 4,
+     "level_counts_tail": [],
+     "levels": -1,
+     "max_surplus": 50,
+     "mode": "closure",
+     "p": 5,
+     "q": 11,
+     "queue_pops": 1480127,
+     "status": "UPPER",
+     "verified_transitions": 1478278,
+     "violated_transitions": 0,
+     "wall_seconds": 1.98
+    }
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "BOUND_ZOO NW6B1; lab/astra_prefix_crosscheck/cutoff52-lower.md",
+   "claim_tested": "48*f_52(n) <= 11n + 317 for all n, so beta_3(D) <= 11/48 < 3/13 for D >= 52",
+   "id": "K07U",
+   "note": "status LIMIT would mean our budget was hit and nothing is proved by this run",
+   "observed": {
+    "D": 52,
+    "first_empty_level": 123,
+    "k": 3,
+    "level_counts_tail": [
+     70,
+     71,
+     72,
+     72,
+     7,
+     7,
+     7,
+     7,
+     7,
+     0
+    ],
+    "levels": 123,
+    "max_surplus": 317,
+    "max_surplus_level": 41,
+    "mode": "dom",
+    "p": 11,
+    "peak_level_states": 6112945,
+    "q": 48,
+    "status": "UPPER",
+    "total_states_incl_empty": 129080890,
+    "wall_seconds": 16.44
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "erdos142-opus-computation/delta_d2rb/ap4_cert_check.cpp (own code)",
+   "claim_tested": "Self-test of our certificate reader: its (last 2D sites, forbidden-mask) machine accepts exactly the words with no 4-AP of step <= D, for D = 1..5 and every word of length <= 22 that starts and ends with a one",
+   "id": "K20",
+   "note": "brute-force comparison; guards the transition rule the certificate check relies on",
+   "observed": {
+    "cases": [
+     {
+      "D": 1,
+      "brute_force_legal_words": 978602,
+      "machine_made_an_illegal_word": false,
+      "machine_words": 978602,
+      "max_length": 22,
+      "ok": true
+     },
+     {
+      "D": 2,
+      "brute_force_legal_words": 657904,
+      "machine_made_an_illegal_word": false,
+      "machine_words": 657904,
+      "max_length": 22,
+      "ok": true
+     },
+     {
+      "D": 3,
+      "brute_force_legal_words": 499262,
+      "machine_made_an_illegal_word": false,
+      "machine_words": 499262,
+      "max_length": 22,
+      "ok": true
+     },
+     {
+      "D": 4,
+      "brute_force_legal_words": 396696,
+      "machine_made_an_illegal_word": false,
+      "machine_words": 396696,
+      "max_length": 22,
+      "ok": true
+     },
+     {
+      "D": 5,
+      "brute_force_legal_words": 333163,
+      "machine_made_an_illegal_word": false,
+      "machine_words": 333163,
+      "max_length": 22,
+      "ok": true
+     }
+    ],
+    "mode": "selftest",
+    "status": "PASS"
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "BOUND_ZOO AST422; AGENTS.md 'Four terms, cutoff 22'; lab/cutoff22-future/README.md; lab/cutoff22-lower/README.md",
+   "claim_tested": "beta_4(22) = 16/39: the deposited certificate proves 39*f_{4,22}(n) <= 16n + 236 for every n (1,130,075 states; our reader makes 811,806,470 visits and 1,654,840 leaf look-ups, the published counts); the period-78 word has 32 ones, avoids 4-APs of steps 1..22, fails at step 23 (residues 16, 39, 62, 7) and every prefix of length n has at least 16n/39 ones",
+   "id": "K21",
+   "note": "upper bound: the other team's certificate file checked by our own independently written reader (certificate-checked); lower bound: direct check",
+   "observed": {
+    "certificate": {
+     "D": 22,
+     "claimed_cap": 236,
+     "exit_code": 0,
+     "initial_ones": 112,
+     "leaves": 1654840,
+     "max_label": 190,
+     "max_surplus_seen": 236,
+     "mode": "verify",
+     "p": 16,
+     "payload_bytes": 18081236,
+     "payload_sha256": "afe1f3a6cca1d55493ca9779c49a936fcd42d1dde2b4768f38114c57af6922f6",
+     "q": 39,
+     "reason": "",
+     "root_block_leaves": 398504,
+     "root_block_visits": 794850153,
+     "rows": 1130075,
+     "status": "UPPER",
+     "stride_ones": 13,
+     "visits": 811806470,
+     "wall_seconds": 19.0,
+     "xz_sha256": "bdf23bb77f243c49785accfdfe27180ba3fdf4a6dd1038053d279c33a6f99515"
+    },
+    "lower_word_first_forbidden_step": 23,
+    "lower_word_ones": 32
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "BOUND_ZOO AST423B; AGENTS.md 'Four terms, cutoffs 23-26'; lab/cutoff23-26/README.md",
+   "claim_tested": "beta_4(D) = 11/27 for 23 <= D <= 26: each of the four deposited certificates proves 27*f_{4,D}(n) <= 11n + 166 for every n (rows, visits and leaf look-ups equal the published table); the period-27 word has 11 ones, avoids 4-APs of steps 1..26, fails at step 27 and every prefix of length n has at least 11n/27 ones",
+   "id": "K22",
+   "note": "upper bounds certificate-checked by our own reader; the cutoff-23 file alone suffices",
+   "observed": {
+    "certificates": {
+     "23": {
+      "D": 23,
+      "claimed_cap": 166,
+      "exit_code": 0,
+      "initial_ones": 100,
+      "leaves": 187904,
+      "max_label": 117,
+      "max_surplus_seen": 166,
+      "mode": "verify",
+      "p": 11,
+      "payload_bytes": 2473492,
+      "payload_sha256": "d466cbe6b9766bed040260fb1aae1e0c7383b2282b8003dcda7b142d42fbe4c4",
+      "q": 27,
+      "reason": "",
+      "root_block_leaves": 53961,
+      "root_block_visits": 1070571881,
+      "rows": 154591,
+      "status": "UPPER",
+      "stride_ones": 13,
+      "visits": 1072566147,
+      "wall_seconds": 23.5,
+      "xz_sha256": "6cc1ce5920c0211eae3f78fe9ce38ec27b107adac6a8d4a5f4b4d28d2089f87d"
+     },
+     "24": {
+      "D": 24,
+      "claimed_cap": 166,
+      "exit_code": 0,
+      "initial_ones": 96,
+      "leaves": 14428,
+      "max_label": 115,
+      "max_surplus_seen": 166,
+      "mode": "verify",
+      "p": 11,
+      "payload_bytes": 193300,
+      "payload_sha256": "2349b84471c0fe941d83b8742bd780703e24412daa54bd656e4e394eff824cc7",
+      "q": 27,
+      "reason": "",
+      "root_block_leaves": 2585,
+      "root_block_visits": 783399601,
+      "rows": 12079,
+      "status": "UPPER",
+      "stride_ones": 13,
+      "visits": 783566363,
+      "wall_seconds": 19.2,
+      "xz_sha256": "bd2410238302920e5de5fb07421f963382d0c60a74e72b5ad67e50396e9e958a"
+     },
+     "25": {
+      "D": 25,
+      "claimed_cap": 166,
+      "exit_code": 0,
+      "initial_ones": 88,
+      "leaves": 2123,
+      "max_label": 110,
+      "max_surplus_seen": 166,
+      "mode": "verify",
+      "p": 11,
+      "payload_bytes": 31812,
+      "payload_sha256": "ab0b37630e348720e5a43b1a58453121a13d71d9c9d8ddcea1efcd12cc6cc8cc",
+      "q": 27,
+      "reason": "",
+      "root_block_leaves": 137,
+      "root_block_visits": 702946146,
+      "rows": 1986,
+      "status": "UPPER",
+      "stride_ones": 13,
+      "visits": 702973950,
+      "wall_seconds": 20.3,
+      "xz_sha256": "258c71d139a3911b188c413118b170f01d18d2ab61cb60e3c1e79bce90bdf3c5"
+     },
+     "26": {
+      "D": 26,
+      "claimed_cap": 166,
+      "exit_code": 0,
+      "initial_ones": 72,
+      "leaves": 384,
+      "max_label": 95,
+      "max_surplus_seen": 166,
+      "mode": "verify",
+      "p": 11,
+      "payload_bytes": 4692,
+      "payload_sha256": "fc3bf5a64c0e9743a66a4c8dcbfd8de1e7972020e172075f1ebe563a3104a189",
+      "q": 27,
+      "reason": "",
+      "root_block_leaves": 104,
+      "root_block_visits": 687203110,
+      "rows": 291,
+      "status": "UPPER",
+      "stride_ones": 13,
+      "visits": 687207046,
+      "wall_seconds": 19.5,
+      "xz_sha256": "77df8826a51f574d37de02e04d3493a4e92d5bfc7c044234d8b250d0ad8545a9"
+     }
+    },
+    "lower_word_first_forbidden_step": 27,
+    "lower_word_ones": 11
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "BOUND_ZOO AST422, AST423B; lean/CertificateGap.lean (witness list read as data); OEIS A003003",
+   "claim_tested": "A 20-site subset of [1,34] has no 4-AP of any step, so 39*20 - 16*34 = 236 and 27*20 - 11*34 = 166 are attained (the intercepts are sharp); with the certified upper bounds this gives r_4(34) = 20, the OEIS value",
+   "id": "K23",
+   "note": "",
+   "observed": {
+    "oeis_r4_34": 20,
+    "witness_has_4ap": false
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "BOUND_ZOO AS13F; lab/sparse_formal/one_three_density.md",
+   "claim_tested": "With only the steps 1 and 3 forbidden (three-term progressions), the maximum on n sites is ceil(4n/7) for every n <= 350 except n = 5, where it is 4; the least C with 7 f(n) <= 4n + C on this range is 8",
+   "id": "K24",
+   "note": "own exact dynamic programme for n <= 350 (the register cites a Lean proof for all n, not replayed by us)",
+   "observed": {
+    "attained_at": [
+     5
+    ],
+    "max_7f_minus_4n": 8,
+    "mismatches": []
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "ATLAS 3.5 item 4; PROGRAMS.md P2; seats/astra-cutoff-doubling.md",
+   "claim_tested": "From the certified ladder: 25 exact doubling ratios beta_3(2D)/beta_3(D) for D = 1..25, equal to 81/104 for D = 20..25; at D = 26 the ratio is at most (11/48)/(8/27) = 99/128 < 81/104; D = 26..32 need beta_3(52..64)",
+   "id": "K25",
+   "note": "arithmetic on the ladder values checked above (K01-K06) plus the 11/48 bound (K07U)",
+   "observed": {
+    "ratios_D1_to_25": {
+     "1": "1",
+     "10": "22/27",
+     "11": "8/9",
+     "12": "59/63",
+     "13": "76/81",
+     "14": "76/87",
+     "15": "95/111",
+     "16": "95/111",
+     "17": "95/111",
+     "18": "95/111",
+     "19": "45/52",
+     "2": "2/3",
+     "20": "81/104",
+     "21": "81/104",
+     "22": "81/104",
+     "23": "81/104",
+     "24": "81/104",
+     "25": "81/104",
+     "3": "8/9",
+     "4": "1",
+     "5": "9/11",
+     "6": "42/59",
+     "7": "27/38",
+     "8": "27/38",
+     "9": "15/19"
+    },
+    "upper_bound_at_26": "99/128"
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "BOUND_ZOO shape fields; ATLAS 1, 3.2, 3.5; AGENTS.md",
+   "claim_tested": "Exact arithmetic quoted in the text added after the first run (four-term enclosures, relaxation bounds, the count 71, the N = 74 coefficients, the adjacent-ratio constants)",
+   "id": "K26",
+   "note": "",
+   "observed": {
+    "failed": []
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "ATLAS 3.5 ('Totals through 80 and maximum-set counts through 140 were already public'; N = 74 coefficients 79,166, 278, 1)",
+   "claim_tested": "OEIS A262347 (number of maximum 3-AP-free subsets of [n]) is published to n = 140 and gives 1 at n = 74, where r_3(74) = 22; A051013 is published to n = 80 and the size-refined triangle A334187 to row 70",
+   "id": "K27",
+   "note": "the top coefficient 1 at N = 74 is public; the coefficients 278 and 79,166 are beyond the published triangle and were NOT recomputed by us",
+   "observed": {
+    "A262347_74": 1,
+    "A262347_max_n": 140,
+    "r3_74": 22
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "ATLAS 10.4 'The Lean fence audit (2026-12-01)'",
+   "claim_tested": "At the cut-off the repository tracks 73 .lean files (72 at the intermediate commit 85dec43); none has a line starting with 'axiom', and 'native_decide' occurs only in comments; ATLAS 10.4 still says the fence audit scans 33 Lean files",
+   "id": "K28",
+   "note": "PASS means the census is as stated here: the zero-axiom and zero-native_decide statements hold on our text scan, and the file count in ATLAS 10.4 is stale",
+   "observed": {
+    "axiom_declaration_lines": 0,
+    "lean_files_at_cut": 73,
+    "native_decide_outside_comments": 0
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "BOUND_ZOO ASA1B; ATLAS 1 'An exact answer for the first Sherali-Adams relaxation'",
+   "claim_tested": "Level-1 Sherali-Adams LP for the 3-AP hypergraph on [N] (products of every constraint with x_j and 1 - x_j): the optimum equals 4N/7 for N = 11..20 and 166/29 at N = 10 to solver precision; smaller N give 2, 3, 4, 4, 4, 60/13, 36/7",
+   "id": "K29",
+   "note": "numerical_approximation (HiGHS floating point), N <= 20 only; it does not replay the all-N proof",
+   "observed": {
+    "max_abs_deviation": 3.552713678800501e-15,
+    "scipy": "1.18.1",
+    "values": {
+     "10": 5.724137931,
+     "11": 6.285714286,
+     "12": 6.857142857,
+     "13": 7.428571429,
+     "14": 8.0,
+     "15": 8.571428571,
+     "16": 9.142857143,
+     "17": 9.714285714,
+     "18": 10.285714286,
+     "19": 10.857142857,
+     "20": 11.428571429,
+     "3": 2.0,
+     "4": 3.0,
+     "5": 4.0,
+     "6": 4.0,
+     "7": 4.0,
+     "8": 4.615384615,
+     "9": 5.142857143
+    }
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "BOUND_ZOO NW6B2; neon4-dossier/tsotchke-bridge/k4_roth_escape_cert.cpp (the two words read as data)",
+   "claim_tested": "A period-56 word with 27 ones avoids 4-APs of steps 1..11 and a period-140 word with 66 ones avoids 4-APs of steps 1..13; with the upper bounds of K19 this gives beta_4(11) = 27/56 and beta_4(12) = beta_4(13) = 33/70",
+   "id": "K30",
+   "note": "completes our replay of every four-term cutoff value from 7 to 26",
+   "observed": {
+    "period140_first_forbidden_step": 14,
+    "period140_ones": 66,
+    "period56_first_forbidden_step": 12,
+    "period56_ones": 27
+   },
+   "pass": true
+  },
+  {
+   "claim_source": "ATLAS 3.2 ('adding 34 + 18 + 19 = 71 exact entries relative to that table')",
+   "claim_tested": "The 71 cutoff densities the atlas lists beyond the Raff-Zeilberger table (k = 3: D = 18..51; k = 4: D = 9..26; k = 5: D = 6..24) are each covered by a passing check of this suite or by our earlier files (k = 3, D = 18..26)",
+   "id": "K31",
+   "note": "upper bounds for k = 4, D = 22..26 are certificate-checked (the other team's file, our reader); all others are our own enumerations; the table range of Raff-Zeilberger (k = 3 to D = 17, k = 4 to D = 8, k = 5 to D = 5) was read from arXiv:0907.2831v2 on 2026-12-01 PT",
+   "observed": {
+    "entries_per_k": {
+     "3": 34,
+     "4": 18,
+     "5": 19
+    },
+    "total": 71
+   },
+   "pass": true
   }
  ],
- "cut_commit": "53faf82ac127175390d4e1c64de14ea31bdd8516",
- "n_checks": 20,
- "n_pass": 20,
+ "cut_commit": "ee93511a59c48e3d012e2c9e012a917b5d8029d5",
+ "n_checks": 34,
+ "n_pass": 34,
  "script": "erdos142-opus-computation/delta_d2rb/run_checks.py",
  "toolchain": {
+  "ap4_cert_check_cpp_sha256": "dcd18ea39d57a431ed28f08b9ee287c558d0ff5851041eb0f0facb47c79405f5",
   "gxx": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0",
   "prefix_check_cpp_sha256": "72e3b72cfd6851680de1b4129a5dd0b2813ce3ddaec631f60358334ab068d207",
   "python": "3.12.10"
  },
- "wall_seconds_total": 9.6
+ "wall_seconds_total": 159.5
 }
