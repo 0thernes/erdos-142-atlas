@@ -20,6 +20,7 @@ on:
       - 'lab/out/beta3.csv'
       - 'lab/fixed_index_density/README.md'
       - 'lab/cutoff22-future/README.md'
+      - 'lab/cutoff27-period35/README.md'
       - 'papers/suite/FRONTIER-ADDENDUM.md'
       - 'grok-dossier/pages/contributors.json'
       - 'grok-dossier/lab/g2_k*.jsonl'

@@ -1,6 +1,7 @@
 """Render the dossier's research update from the public attribution register."""
 import csv
 import json
+import re
 from html import escape
 
 
@@ -27,9 +28,11 @@ EXAMPLES = {
 
 ADDITIONAL_SOURCES = {
     "MiniMax (MCode)": [("mcode-lab/results/roth_escape.json", "Roth-escape data")],
-    "Grok / Grok Bot": [("grok-dossier/lab/verified_sat/README.md", "UNSAT checker receipts")],
+    "Grok / Grok Bot": [("grok-dossier/lab/verified_sat/README.md", "UNSAT checker receipts"),
+                        ("grok-dossier/certs/cyclic_k4_d22/results.jsonl", "Fixed-period SAT check excluding weight 15 at period 35")],
     "Codex": [("erdos142-opus-computation/cross_model_audit/README.md", "Independent reconstruction")],
-    "Astra (GPT)": [("lean/Cutoff23Plateau.lean", "Checkpoint theorem for cutoffs 23–26")],
+    "Astra (GPT)": [("lean/Cutoff23Plateau.lean", "Checkpoint theorem for cutoffs 23–26"),
+                    ("lab/cutoff23-26/README.md", "The upper certificate that also bounds cutoffs 27–34")],
     "OpenCode Go / GLM / abliterated GLM": [("DEDUPE.md", "Reconciliation rules"), ("seats/CONFLICTS.tsv", "Disagreements")],
     "Fable": [("seats/fable.md", "Literature and proof-analysis charter")],
     "Opus (Claude)": [("opus-dossier/lean/Opus142Vacuity.lean", "Formal witness")],
@@ -56,6 +59,33 @@ def period_example(root, link):
         + ", ".join(positions) + '. Read across each row, then repeat all 27 sites. At step 27, the same occupied site '
         'in four successive copies gives a forbidden progression. '
         + link(path, "Original search table") + '.</figcaption></figure>'
+    )
+
+
+def period35_figure(root, file_url):
+    source = "lab/cutoff27-period35/README.md"
+    word, = re.findall(r"^([01]{35})$", (root / source).read_text(encoding="utf-8"), re.M)
+    support = [i for i, bit in enumerate(word) if bit == "1"]
+    if len(support) != 14 or any(
+        all(word[(a + j*d) % 35] == "1" for j in range(4))
+        for a in support for d in range(1, 35)
+    ):
+        raise ValueError("The displayed period-35 witness fails its weight or progression check.")
+    cells = "".join(f'<li class="{"occupied" if bit == "1" else "empty"}">{i}</li>'
+                    for i, bit in enumerate(word))
+    return (
+        '<section id="period-35"><h2>The 35-site construction for four-term progressions</h2>'
+        '<p>For each cutoff from 27 to 34, the density lies between 2/5 and 11/27. '
+        'The gap is 1/135. The best density among periods through 81 is exactly 2/5. '
+        'The exact density with no restriction on period remains open.</p>'
+        '<figure class="period-example"><ol aria-hidden="true" style="grid-template-columns:repeat(7,minmax(0,1fr))">'
+        + cells + '</ol><figcaption>Read the five rows from left to right and repeat all 35 sites. '
+        'The filled sites, numbered from zero, are ' + ", ".join(map(str, support))
+        + '. They occupy 14/35 = 2/5 of each period. For every positive step through 34, at least one '
+        'site of each four-term progression is empty. At step 35, the sites 0, 35, 70 and 105 '
+        'are all occupied. The earlier cutoff-23 certificate supplies the upper bound 11/27. '
+        + f'<a href="{escape(file_url(source), quote=True)}">Witness, Lean proof and search receipts</a>.'
+        '</figcaption></figure></section>'
     )
 
 
@@ -109,7 +139,7 @@ def synthesis_html(root, file_url):
         + '.</p><p><strong>Four-term cutoffs 27 through 34 (computer-assisted).</strong> '
         'A 35-site word with 14 occupied positions gives a density of 2/5, and the earlier upper '
         'certificate gives 11/27. The gap is 1/135. An exhaustive search rules out a density greater than '
-        '2/5 for every period through 81. The unrestricted maximum at cutoff 27 remains open. '
+        '2/5 for every period through 81. The unrestricted density remains open at every cutoff from 27 to 34. '
         + link("lab/cutoff27-period35/README.md", "Periodic witness, kernel proof and search receipts")
         + '.</p><p><strong>Finite table arithmetic (proof-checked).</strong> Lean compares 13 affine bounds '
         'with the recorded values at all 212 lengths from 0 through 211. It also checks the strict arithmetic '

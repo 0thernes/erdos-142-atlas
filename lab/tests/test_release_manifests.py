@@ -35,9 +35,17 @@ class ReleaseManifestTests(unittest.TestCase):
             (repo / "VERSION").write_bytes(b"1\n")
             payload = repo / "observations.bin"
             payload.write_bytes(b"original")
-            run("git", "add", "--", "VERSION", payload.name)
+            binary = bytes(range(256)) * 4097
+            for name in ("large.bin", "copy.bin"):
+                (repo / name).write_bytes(binary)
+            (repo / "empty.bin").touch()
+            run("git", "add", "--", "VERSION", payload.name, "large.bin", "copy.bin", "empty.bin")
             commit("Initial observations")
             manifest()
+            lines = (repo / "MANIFEST.sha256").read_text().splitlines()
+            for name in ("large.bin", "copy.bin"):
+                self.assertIn(f"{hashlib.sha256(binary).hexdigest()}  {name}", lines)
+            self.assertIn(f"{hashlib.sha256(b'').hexdigest()}  empty.bin", lines)
             run("git", "add", "--", "MANIFEST.sha256", "RELEASE_MANIFEST.sha256")
             commit("Initial manifests")
             manifest("--check")
