@@ -6,11 +6,12 @@ beats density \(11/27\) while avoiding every 4-term progression of difference
 \(\lfloor 11P/27\rfloor+1\). CaDiCaL (LRAT, no-binary, `--unsat`) returned
 `UNSATISFIABLE` and cake_lpr returned `s VERIFIED UNSAT` on every period.
 
-This does **not** change \(\beta_4(22)=16/39\). It upgrades a previously
-unchecked CaDiCaL search (`grok-dossier/lab/prefix_cert/cyclic_lower.py`)
-to cake_lpr-verified UNSAT. The LRAT traces are not in git: several are
-hundreds of megabytes (P=46 is about 1.09 GiB). Only the receipts, SHA-256
-hashes, and the reproduce command are committed.
+The exact unrestricted density \(\beta_4(22)=16/39\) comes from the
+[period-78 construction and affine upper certificate](../../../lab/cutoff22-future/README.md).
+The finite-period SAT result checks the earlier search in
+`grok-dossier/lab/prefix_cert/cyclic_lower.py`. The largest LRAT trace,
+at period 48, has 1,527,824,995 bytes. The [independent replay](independent-replay/README.md)
+gives the tool revisions, per-period digests, positive verdicts and empty-proof control.
 
 ## Reproduce
 

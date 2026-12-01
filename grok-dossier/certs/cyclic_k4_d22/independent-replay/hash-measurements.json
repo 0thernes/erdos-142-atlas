@@ -1,0 +1,62 @@
+{
+  "input": "first 128 MiB of period 48 LRAT",
+  "bytes": 134217728,
+  "sha256": "cc6011f8e9b36066aff867a37e59a6d21009b95b327d192f3b08867da1c5106a",
+  "runtime": "CPython 3.12.3; WSL2 Linux x86_64 reading a mounted Windows Z: file",
+  "peak_metric": "tracemalloc, maximum live Python allocation during hash",
+  "driver_sha256": "3ea8d1228fcd110b028da62b8ba65ce03a5ab717471a439882c0928cb48f20b3",
+  "runs": [
+    {
+      "algorithm": "prior",
+      "elapsed_seconds": 2.335243,
+      "peak_python_bytes": 134219434
+    },
+    {
+      "algorithm": "current",
+      "elapsed_seconds": 2.750691,
+      "peak_python_bytes": 8389821
+    },
+    {
+      "algorithm": "current",
+      "elapsed_seconds": 3.069399,
+      "peak_python_bytes": 8389821
+    },
+    {
+      "algorithm": "prior",
+      "elapsed_seconds": 6.348773,
+      "peak_python_bytes": 134219130
+    },
+    {
+      "algorithm": "prior",
+      "elapsed_seconds": 2.676156,
+      "peak_python_bytes": 134219130
+    },
+    {
+      "algorithm": "current",
+      "elapsed_seconds": 2.145829,
+      "peak_python_bytes": 8389821
+    },
+    {
+      "algorithm": "current",
+      "elapsed_seconds": 2.067153,
+      "peak_python_bytes": 8389821
+    },
+    {
+      "algorithm": "prior",
+      "elapsed_seconds": 4.579835,
+      "peak_python_bytes": 134219130
+    },
+    {
+      "algorithm": "prior",
+      "elapsed_seconds": 2.466985,
+      "peak_python_bytes": 134219130
+    },
+    {
+      "algorithm": "current",
+      "elapsed_seconds": 1.955866,
+      "peak_python_bytes": 8389821
+    }
+  ],
+  "hash_function_sha256": "f50cec7ff873b1df13a497e499012f9595fd892ffed17aada8cadb879d5b76b0",
+  "source_convention": "SHA-256 of the UTF-8 function source from def through the last statement, LF separators, no trailing newline."
+}
