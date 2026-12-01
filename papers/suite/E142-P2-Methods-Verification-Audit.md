@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** This paper explains how every result in the series was produced and checked: which programs computed it, which independent program or proof assistant re-checked it, what would refute it, and how a reader can reproduce or authenticate the files. It contains no new mathematics.
 
-This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `a5b7dce3476e1a418d02f9b45ecc25e619b833d2`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
+This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `c13b977b9c3e89885325f030f8ff37eeb8ed7e46`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
 
 **Keywords:** research integrity; verification; certificates; Lean 4; Sherali–Adams; reproducibility; provenance; AI-assisted mathematics; falsifiability.
 
@@ -98,7 +98,7 @@ evidence: nothing is deleted, and refuted items stay with status
 Claims live in registers, not in prose (ADR 0002, `docs/adr/`). The main
 registers at this build are:
 
-- `FINDINGS.tsv`: 535 rows, each with an id, one of ten classes, a zone,
+- `FINDINGS.tsv`: 542 rows, each with an id, one of ten classes, a zone,
   the finding, evidence, next step, a status and a label. It is
   generated from `scripts/gen_tables.py` and the seat TSV files, and CI
   checks that regenerating it changes nothing (the “register fixed
@@ -124,7 +124,7 @@ contents.
 `lab/dedupe.py` ingests the registers, normalises each claim into a node
 (stratum, quantifiers, regime, fingerprint hash), merges duplicates only
 when they agree on witness and validity range, and records cycles and
-schema violations. At this build it read 582 claims, merged 0, retained
+schema violations. At this build it read 589 claims, merged 0, retained
 1 conflict and 1 corecursive cycle, and reported 0 schema violations
 (the Fable/Opus rows that put a label in the class column, register row
 GR83). Because merging requires agreement on witness and range, two
@@ -167,7 +167,7 @@ hidden.
 | 2\. Unit and regression tests | 50 tests in `lab/tests/` (schema whitelists, golden tables, negative paths, digest regeneration, manifest content) | `python -m unittest discover -s lab/tests` (CI `lab`, and on Ubuntu, Windows, macOS in `cross-platform`) |
 | 3\. Lab re-run | the canonical lab regenerates `lab/out/` and the claim graph | CI `lab`: `python lab/analysis.py`, `python -B lab/dedupe.py` |
 | 4\. Certificate verifiers | prior certificates, cutoff-28 enumeration, all-length linear relaxation, half-extension, sparse-difference certificates, both sets of second-round Sherali–Adams certificates (zero-float, `--require-below-half`) | CI `lab`, one step each; Table 3 |
-| 5\. Lean | Kernel replay, axiom checks and a falsified test case. The source audit counts 510 theorem and lemma declarations across 51 proved-tier files, with 0 explicit `sorry` sites. The 7 designated open or draft files contain 18 such sites. Since v0.5.0, 70 further finite facts are checked by `decide +kernel` in core Lean with a tamper test (`grok-dossier/lean-core`). | CI `lean 4.35.0 kernel audit`, `scripts/lean_sorry_fence_audit.py`, optional `grok-lean-mathlib.yml` |
+| 5\. Lean | Kernel replay, axiom checks and a falsified test case. The source audit counts 520 theorem and lemma declarations across 52 proved-tier files, with 0 explicit `sorry` sites. The 7 designated open or draft files contain 18 such sites. Since v0.5.0, 70 further finite facts are checked by `decide +kernel` in core Lean with a tamper test (`grok-dossier/lean-core`). | CI `lean 4.35.0 kernel audit`, `scripts/lean_sorry_fence_audit.py`, optional `grok-lean-mathlib.yml` |
 | 6\. Integrity evals | every registered arXiv/DOI identifier resolves with a title; no uncited novelty wording | `evals/citation_integrity.py`; `scripts/novelty_gate.py`, `scripts/novelty_check.py`; CI `novelty-gate` |
 | 7\. Independent cross-check | the MCode seat’s independent probe | CI `lab` step “Independent cross-check (MCode seat)” |
 | 8\. Build Standard audit | 90 items of the maintainer’s Build Standard v1.2.0 | `bash scripts/audit-repo.sh` or `pwsh scripts/Audit-Repo.ps1`; CI step (report only) |
@@ -641,13 +641,13 @@ Zero-One Programming Problems.” *SIAM Journal on Discrete Mathematics*
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`a5b7dce3476e1a418d02f9b45ecc25e619b833d2`. The source commit identifies
+`c13b977b9c3e89885325f030f8ff37eeb8ed7e46`. The source commit identifies
 the input artifacts for this rendering.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`\
-  `afacea0ae973b793154270bd486c5f1206e3131b9bc5c89c44e64add6ac7d390`
+  `7acf3a6fdb23ea9402179ff04b318b345be6d364c083d65c34ce0c60fff14573`
 - `BOUND_ZOO.csv`\
   `59647c9895989466006198e2a0c96057d3fd5f6963920180caf8f5384ebe698f`
 - `ZONES.csv`\
@@ -655,20 +655,20 @@ the input artifacts for this rendering.
 - `PORTALS.csv`\
   `a7f6a59579edf21da172a1d0b453b5187f8ee3f95deb0692565b2e8f8fc35358`
 - `scripts/gen_tables.py`\
-  `cd73943b06c7c2525fc49087def59d8007ec6100d9af02a34a6fa3bcc90271d8`
+  `e2fee67ba891cfafa87fbd6ca6e92b24f79cdd65310afe65e7041f0b9c4570d9`
 - `lab/dedupe.py`\
   `b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8`
 - `lab/out/dedupe.json`\
-  `e69692baae7aa40a541a801251d5af579c9ad6a748ea970a2d2dcbc7ee0d6261`
+  `4df828dc1e7d438ca8d50bc5b31d51d204b35e6e6444755ab365a491f373a46c`
 
 **Manifests.**
 
 - `MANIFEST.sha256`\
-  `853062cb762d052bb8a7e3dbc8abfe1904bfe8c92230d3226d80a62c1184f3c7`
+  `b731563432af4c3f190dbfa242966b77171202626ddb94e43e3467dc9b3e5fc4`
 - `RELEASE_MANIFEST.sha256`\
-  `5c9924def69ef88eed452671dfe87ecb0706770163fc1691185b8289200b4369`
+  `971633617ac1b66eda5b0c425deda5e246f04c540e142cfd6de6697aee1a0a53`
 - `data/MANIFEST.sha256`\
-  `bd3394b4a05e6c8e00d45c24d41a71e89b17a99f93b50d28c48efa28b4c4b672`
+  `c7d9605c0331b6e1bc14fe136e215a6dc80af497d2a2032e54ce631818c241a1`
 - `grok-dossier/MANIFEST.sha256`\
   `79d7094caba9252f6c49edd071c2c6b3f8dfa23bc5bc0df2ca470f7f42c55728`
 - `grok-dossier/lab/MANIFEST.sha256`\
@@ -679,9 +679,9 @@ the input artifacts for this rendering.
 - `neon4-dossier/lab/verify_sa_round2_certs.py`\
   `b1276f341a5bddf32dcbcefc569acdf0116148de06498a94026b3ade77be7f2a`
 - `grok-dossier/beta_ladder/verify.py`\
-  `f0a73e2af0adbce579aaf27225568310179cd7c2259d6292da46ffd8ccd241a1`
+  `d5029d8aadbbce730227986974c1f347a62315a3d01c79bc15dfe96f7053baff`
 - `grok-dossier/beta_ladder/verify_k.py`\
-  `e6c75c0f44c79eba4ab0f1251708fae83093d02a5fc929e4fd03e2c80f950971`
+  `1b53e1427adad96a05bfa172b7028172bc4ba93ec8c3e7ca2c21cf61f0aa9397`
 - `scripts/lean_sorry_fence_audit.py`\
   `ce99271ee2707920e91cd502bda99eabd77f1857d9fc4403feb2433ec5b41b56`
 - `scripts/novelty_gate.py`\
@@ -700,7 +700,7 @@ the input artifacts for this rendering.
 - `repo.yaml`\
   `45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844`
 - `.github/workflows/ci.yml`\
-  `b7c64d8d31135fecc3a54c4c6665e4ed68297959f6aa22e5be5c1e054eb3d934`
+  `823ec7adb490fd9e0ac119a36e7db01c60824014391347116e51b72755ffeb76`
 
 **Build environment.** `pandoc 3.14`, `Tectonic 0.17.0+20260731`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with

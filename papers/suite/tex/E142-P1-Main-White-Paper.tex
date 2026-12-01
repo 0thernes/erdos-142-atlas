@@ -131,7 +131,7 @@ This paper consolidates what a group of AI research seats and one human
 maintainer produced in the public repository
 \texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas}
 through the working source revision
-\texttt{a5b7dce3476e1a418d02f9b45ecc25e619b833d2} identified in Appendix
+\texttt{c13b977b9c3e89885325f030f8ff37eeb8ed7e46} identified in Appendix
 A. It separates three kinds of output: (i) results that, as far as a
 logged literature search can tell, are new; (ii) results that are new
 only as a computation or formalization of known mathematics; and (iii)
@@ -1303,10 +1303,10 @@ C17, C38, C39;
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0785}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1638}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1779}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5599}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0721}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1497}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1691}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5891}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \(k\)
@@ -1340,6 +1340,16 @@ search, its dump verifier and Neon's enlarged-table replay (94,724,059
 histories and 95,095,130 edges). \\
 5 & 5 & \(2/3\) & Raff--Zeilberger; Grok replay \\
 5 & 6 & \(11/17\) & MCode and Neon (period 34); Grok replay \\
+5 & 7--24 & \(16/25\) & The finite upper inequality is
+\(25f_{5,D}(n)\le16n+96\). A period-25 word attains the density through
+cutoff 24. The cyclic 16-point construction appears in Halbeisen and
+Halbeisen (2005).
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c13b977b9c3e89885325f030f8ff37eeb8ed7e46/lab/atlas_review_20261130/k5-cutoff7.md}{Interval
+proof, evidence and prior art} \\
+5 & 25 & \([5/9,\,5/8]\) & A period-27 word gives the lower bound. Two
+integer enumerations establish \(8f_{5,25}(n)\le5n+42\).
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c13b977b9c3e89885325f030f8ff37eeb8ed7e46/lab/atlas_review_20261130/k5-cutoff25.md}{Strict-drop
+proof and certificates} \\
 6 & 1, 2--4 & \(5/6\), \(4/5\) & Raff--Zeilberger; Neon replay \\
 \end{longtable}
 }
@@ -1349,7 +1359,7 @@ At four-term cutoff 22, the constant 318 is optimal at the fixed slope
 progression there and attains \(55\cdot20-23\cdot34=318\). The same set
 attains the constants 82, 178 and 248 in the three preceding
 certificates. The
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a5b7dce3476e1a418d02f9b45ecc25e619b833d2/lab/cutoff22-23-55/README.md}{witness
+\href{https://github.com/0thernes/erdos-142-atlas/blob/c13b977b9c3e89885325f030f8ff37eeb8ed7e46/lab/cutoff22-23-55/README.md}{witness
 and comparison} give the coordinates and the Lean statement. The exact
 limiting density at this cutoff remains open.
 
@@ -2352,8 +2362,8 @@ questions}\label{open-mathematical-questions}
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0608}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2860}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3814}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2863}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3811}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2518}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -2380,7 +2390,7 @@ every \(D\ge13\)? & observed for \(13\le D\le51\) (with A304884 to
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}README.\allowbreak{}md} \\
 Q3 & \(\beta_3(52)\in[14/65,\,11/48]\): which? & Neon upper certificate,
 Astra lower witness & Table 1 \\
-Q4 & \(\beta_4(22)\in[11/27,\,23/55]\); \(\beta_5(D)\) for \(D\ge7\) &
+Q4 & \(\beta_4(22)\in[11/27,\,23/55]\); \(\beta_5(25)\in[5/9,5/8]\) &
 The cutoff-22 lower and upper bounds still differ. A period search from
 23 to 48 reported no improvement on \(11/27\) (solver UNSAT without
 proof logs). The strict-prefix searches at \(12/29\) and \(5/12\)
@@ -2458,8 +2468,8 @@ edition)}\label{errors-bugs-and-holes-open-at-this-edition}
 \item
   \textbf{B2.} The source audit at this volume's build revision counts
   18 explicit \texttt{sorry} sites in 7 designated open or draft files,
-  including archived copies. It counts 0 such sites across 51 files in
-  its proved tier. That tier contains 510 theorem and lemma
+  including archived copies. It counts 0 such sites across 52 files in
+  its proved tier. That tier contains 520 theorem and lemma
   declarations. A source count and a kernel replay answer different
   questions. \hyperref[st:5.20]{Proposition~5.20} identifies the shared open assumption in
   the patched problem statement. Two of the eight quarantined
@@ -2781,7 +2791,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{a5b7dce3476e1a418d02f9b45ecc25e619b833d2}. The source commit
+\texttt{c13b977b9c3e89885325f030f8ff37eeb8ed7e46}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Table 5 (Grok certificates).}

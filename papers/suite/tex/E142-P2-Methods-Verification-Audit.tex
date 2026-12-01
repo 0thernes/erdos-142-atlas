@@ -113,7 +113,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.5.0, build commit
-\texttt{a5b7dce3476e1a418d02f9b45ecc25e619b833d2}) so that a reader can
+\texttt{c13b977b9c3e89885325f030f8ff37eeb8ed7e46}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -264,7 +264,7 @@ this build are:
 \begin{itemize}
 \tightlist
 \item
-  \texttt{FINDINGS.\allowbreak{}tsv}: 535 rows, each with an id, one of
+  \texttt{FINDINGS.\allowbreak{}tsv}: 542 rows, each with an id, one of
   ten classes, a zone, the finding, evidence, next step, a status and a
   label. It is generated from
   \texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py}
@@ -302,7 +302,7 @@ contents.
 normalises each claim into a node (stratum, quantifiers, regime,
 fingerprint hash), merges duplicates only when they agree on witness and
 validity range, and records cycles and schema violations. At this build
-it read 582 claims, merged 0, retained 1 conflict and 1 corecursive
+it read 589 claims, merged 0, retained 1 conflict and 1 corecursive
 cycle, and reported 0 schema violations (the Fable/Opus rows that put a
 label in the class column, register row GR83). Because merging requires
 agreement on witness and range, two claims with the same number but
@@ -382,7 +382,7 @@ certificates, both sets of second-round Sherali--Adams certificates
 \texttt{-\allowbreak{}-\allowbreak{}require-\allowbreak{}below-\allowbreak{}half})
 & CI \texttt{lab}, one step each; Table 3 \\
 5. Lean & Kernel replay, axiom checks and a falsified test case. The
-source audit counts 510 theorem and lemma declarations across 51
+source audit counts 520 theorem and lemma declarations across 52
 proved-tier files, with 0 explicit \texttt{sorry} sites. The 7
 designated open or draft files contain 18 such sites. Since v0.5.0, 70
 further finite facts are checked by \texttt{decide +kernel} in core Lean
@@ -1227,7 +1227,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{a5b7dce3476e1a418d02f9b45ecc25e619b833d2}. The source commit
+\texttt{c13b977b9c3e89885325f030f8ff37eeb8ed7e46}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1236,7 +1236,7 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{afacea0ae973b793154270bd486c5f1206e3131b9bc5c89c44e64add6ac7d390}
+  \texttt{7acf3a6fdb23ea9402179ff04b318b345be6d364c083d65c34ce0c60fff14573}
 \item
   \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv}\\
   \texttt{59647c9895989466006198e2a0c96057d3fd5f6963920180caf8f5384ebe698f}
@@ -1248,13 +1248,13 @@ identifies the input artifacts for this rendering.
   \texttt{a7f6a59579edf21da172a1d0b453b5187f8ee3f95deb0692565b2e8f8fc35358}
 \item
   \texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py}\\
-  \texttt{cd73943b06c7c2525fc49087def59d8007ec6100d9af02a34a6fa3bcc90271d8}
+  \texttt{e2fee67ba891cfafa87fbd6ca6e92b24f79cdd65310afe65e7041f0b9c4570d9}
 \item
   \texttt{lab/\allowbreak{}dedupe.\allowbreak{}py}\\
   \texttt{b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8}
 \item
   \texttt{lab/\allowbreak{}out/\allowbreak{}dedupe.\allowbreak{}json}\\
-  \texttt{e69692baae7aa40a541a801251d5af579c9ad6a748ea970a2d2dcbc7ee0d6261}
+  \texttt{4df828dc1e7d438ca8d50bc5b31d51d204b35e6e6444755ab365a491f373a46c}
 \end{itemize}
 
 \textbf{Manifests.}
@@ -1263,13 +1263,13 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{853062cb762d052bb8a7e3dbc8abfe1904bfe8c92230d3226d80a62c1184f3c7}
+  \texttt{b731563432af4c3f190dbfa242966b77171202626ddb94e43e3467dc9b3e5fc4}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{5c9924def69ef88eed452671dfe87ecb0706770163fc1691185b8289200b4369}
+  \texttt{971633617ac1b66eda5b0c425deda5e246f04c540e142cfd6de6697aee1a0a53}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{bd3394b4a05e6c8e00d45c24d41a71e89b17a99f93b50d28c48efa28b4c4b672}
+  \texttt{c7d9605c0331b6e1bc14fe136e215a6dc80af497d2a2032e54ce631818c241a1}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{79d7094caba9252f6c49edd071c2c6b3f8dfa23bc5bc0df2ca470f7f42c55728}
@@ -1287,10 +1287,10 @@ identifies the input artifacts for this rendering.
   \texttt{b1276f341a5bddf32dcbcefc569acdf0116148de06498a94026b3ade77be7f2a}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}verify.\allowbreak{}py}\\
-  \texttt{f0a73e2af0adbce579aaf27225568310179cd7c2259d6292da46ffd8ccd241a1}
+  \texttt{d5029d8aadbbce730227986974c1f347a62315a3d01c79bc15dfe96f7053baff}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}verify\_\allowbreak{}k.\allowbreak{}py}\\
-  \texttt{e6c75c0f44c79eba4ab0f1251708fae83093d02a5fc929e4fd03e2c80f950971}
+  \texttt{1b53e1427adad96a05bfa172b7028172bc4ba93ec8c3e7ca2c21cf61f0aa9397}
 \item
   \texttt{scripts/\allowbreak{}lean\_\allowbreak{}sorry\_\allowbreak{}fence\_\allowbreak{}audit.\allowbreak{}py}\\
   \texttt{ce99271ee2707920e91cd502bda99eabd77f1857d9fc4403feb2433ec5b41b56}
@@ -1320,7 +1320,7 @@ identifies the input artifacts for this rendering.
   \texttt{45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844}
 \item
   \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}\\
-  \texttt{b7c64d8d31135fecc3a54c4c6665e4ed68297959f6aa22e5be5c1e054eb3d934}
+  \texttt{823ec7adb490fd9e0ac119a36e7db01c60824014391347116e51b72755ffeb76}
 \end{itemize}
 
 \textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},

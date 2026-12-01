@@ -47,8 +47,8 @@
   "bound_zoo_rows": 124,
   "claim_evidence_claims": 36,
   "claim_evidence_lean_files": 16,
-  "commit": "a5b7dce",
-  "commits": 279,
+  "commit": "c13b977",
+  "commits": 287,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -73,8 +73,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 582,
-   "merged_claims": 582,
+   "input_claims": 589,
+   "merged_claims": 589,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -86,19 +86,19 @@
   ],
   "dedupe_schema_violations": [],
   "dedupe_strata": {
-   "asymptotic": 118,
-   "construction": 58,
-   "meta": 162,
-   "object": 244
+   "asymptotic": 119,
+   "construction": 59,
+   "meta": 165,
+   "object": 246
   },
   "findings_by_class": {
    "blindspot": 49,
-   "bug": 19,
+   "bug": 22,
    "concern": 46,
    "conflict": 31,
    "dilemma": 9,
-   "error": 97,
-   "gap": 131,
+   "error": 100,
+   "gap": 132,
    "hole": 13,
    "issue": 95,
    "problem": 45
@@ -106,13 +106,13 @@
   "findings_by_label": {
    "computer-assisted": 120,
    "conjecture": 5,
-   "derived": 136,
+   "derived": 137,
    "paper-only": 1,
-   "proof-checked": 19,
+   "proof-checked": 20,
    "reported": 61,
    "speculation": 6,
    "unverified": 2,
-   "verified": 185
+   "verified": 190
   },
   "findings_by_owner": {
    "Astra lane": 53,
@@ -121,11 +121,11 @@
    "MCode lane": 39,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
-   "Unattributed (shared scripts/gen_tables.py)": 60
+   "Unattributed (shared scripts/gen_tables.py)": 67
   },
   "findings_by_status": {
-   "accepted": 55,
-   "fixed": 88,
+   "accepted": 56,
+   "fixed": 94,
    "open": 379,
    "refuted": 12,
    "unknown": 1
@@ -135,13 +135,13 @@
    "Anything": 7,
    "Bizarre": 10,
    "Creepy": 34,
-   "D-flow": 13,
+   "D-flow": 17,
    "Distorted": 67,
    "Everything": 34,
    "Illogical": 48,
    "Insane": 1,
    "Irrational": 7,
-   "Meta": 99,
+   "Meta": 102,
    "N-flow": 5,
    "Nonsense": 5,
    "Nothing": 5,
@@ -155,7 +155,7 @@
    "Weird": 43,
    "beta-ladder": 2
   },
-  "findings_rows": 535,
+  "findings_rows": 542,
   "inventory": {
    "\"reports": 1,
    "\"research_notes": 186,
@@ -171,13 +171,13 @@
    "examples": 1,
    "google-ai-search": 9,
    "grok-dossier": 223,
-   "lab": 258,
-   "lean": 14,
+   "lab": 262,
+   "lean": 15,
    "mcode-lab": 47,
    "neon4-dossier": 109,
    "opus-dossier": 35,
    "papers": 158,
-   "repo-checklist": 7,
+   "repo-checklist": 8,
    "scripts": 48,
    "seats": 46,
    "tsotchke": 32,
@@ -186,9 +186,9 @@
   "lean_fence": {
    "fenced_files": 7,
    "fenced_sorries": 18,
-   "proved_files": 51,
+   "proved_files": 52,
    "proved_sorries": 0,
-   "proved_theorems": 510
+   "proved_theorems": 520
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,
@@ -235,7 +235,7 @@
    "items": 32,
    "open": 0
   },
-  "register_findings_closed": 155,
+  "register_findings_closed": 162,
   "register_sweep": {
    "closed": 19,
    "handed off": 12,
@@ -248,10 +248,10 @@
    "v0.3.7",
    "v0.4.0"
   ],
-  "tracked_files": 1584,
+  "tracked_files": 1590,
   "version": "0.5.0",
   "xref_corrects_edges": 16,
-  "xref_edges": 318,
+  "xref_edges": 319,
   "xref_group_edges": {
    "Astra lane -> Astra lane": 5,
    "Astra lane -> Grok": 1,
@@ -281,7 +281,7 @@
    "Shared (novelty gate) -> Errata": 3,
    "Shared (novelty gate) -> Grok": 1,
    "Unattributed (shared scripts/gen_tables.py) -> Astra lane": 1,
-   "Unattributed (shared scripts/gen_tables.py) -> Atlas owners (original register)": 3,
+   "Unattributed (shared scripts/gen_tables.py) -> Atlas owners (original register)": 4,
    "Unattributed (shared scripts/gen_tables.py) -> Grok": 6,
    "Unattributed (shared scripts/gen_tables.py) -> MCode lane": 4,
    "Unattributed (shared scripts/gen_tables.py) -> Unattributed (shared scripts/gen_tables.py)": 3
@@ -304,6 +304,10 @@
     5
    ],
    [
+    "B02",
+    4
+   ],
+   [
     "C01",
     4
    ],
@@ -313,10 +317,6 @@
    ],
    [
     "AGRD1",
-    3
-   ],
-   [
-    "B02",
     3
    ],
    [

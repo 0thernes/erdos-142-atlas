@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `a5b7dce3476e1a418d02f9b45ecc25e619b833d2`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,584 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `c13b977b9c3e89885325f030f8ff37eeb8ed7e46`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,590 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -36,20 +36,22 @@ defect exponent converges remains open \[P1, §2\].
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 535 findings rows, a bound zoo of 124 entries,
+At this release it holds 542 findings rows, a bound zoo of 124 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 279 commits.
+between seats, and 287 commits.
 
 **What is new, and how new.** Everything new is finite or method-level
 (\[P1, §7\]): exact bounded-difference densities $`\beta_3(D)`$ through
 $`D=51`$ and $`\beta_4(D)`$ for $`D\le21`$, followed by the certified
-interval $`11/27\le\beta_4(22)\le23/55`$; the first-round Sherali–Adams
-value $`4N/7`$; the exact $`N=15`$ onset of the first semidefinite
-separation; a certified bound below $`N/2`$ for second-round
-Sherali–Adams from $`N=17`$; and three short theorems tying the
-bounded-difference ladder to $`r_3`$ \[P1, §5\]. None of it bears on the
-asymptotic question except as context. Several earlier “new” claims
-turned out to be rediscoveries; they are recorded as such (\[P1, §8\]).
+interval $`11/27\le\beta_4(22)\le23/55`$; the five-term plateau
+$`\beta_5(D)=16/25`$ for $`7\le D\le24`$ and strict drop into
+$`[5/9,5/8]`$ at cutoff 25; the first-round Sherali–Adams value
+$`4N/7`$; the exact $`N=15`$ onset of the first semidefinite separation;
+a certified bound below $`N/2`$ for second-round Sherali–Adams from
+$`N=17`$; and three short theorems tying the bounded-difference ladder
+to $`r_3`$ \[P1, §5\]. None of it bears on the asymptotic question
+except as context. Several earlier “new” claims turned out to be
+rediscoveries; they are recorded as such (\[P1, §8\]).
 
 **How it is checked.** By machine: exact-arithmetic certificates with
 separately written verifiers, SAT proofs checked by `drat-trim` and by
@@ -68,7 +70,7 @@ the owner-only actions (DOI, archival identifiers, signed tags) are in
 
 | paper | title | read it for | length |
 |----|----|----|----|
-| P1 | Main White Paper (edition 3.1) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 28 pp. |
+| P1 | Main White Paper (edition 3.1) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 29 pp. |
 | P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 14 pp. |
 | P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | 8 pp. |
 | P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | 16 pp. |
@@ -201,15 +203,15 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,584 tracked files at build commit
-`a5b7dce3476e1a418d02f9b45ecc25e619b833d2`. Table 3 counts them by
+The repository has 1,590 tracked files at build commit
+`c13b977b9c3e89885325f030f8ff37eeb8ed7e46`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
 | `erdos142-opus-computation`  | 263   |
-| `lab`                        | 258   |
+| `lab`                        | 262   |
 | `grok-dossier`               | 223   |
 | `"research_notes`            | 186   |
 | `papers`                     | 158   |
@@ -222,10 +224,10 @@ need. P4 describes how they relate.
 | `docs`                       | 34    |
 | `tsotchke`                   | 32    |
 | `white-paper`                | 19    |
-| `lean`                       | 14    |
+| `lean`                       | 15    |
 | `.github`                    | 10    |
 | `google-ai-search`           | 9     |
-| `repo-checklist`             | 7     |
+| `repo-checklist`             | 8     |
 | `erdos142-codex-computation` | 6     |
 | `"reports`                   | 1     |
 | `.cursor`                    | 1     |
@@ -372,7 +374,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | Sherali–Adams (SA) | 3, 4, 5.4, 6.3, 7, 8.3, 8.5, 9, 10, 11.1, 11.2, 13 | 3.1, 4.1, 4.2, 4.4, 5.1, 6, 7.3 | 3.2 | 1.1, 4 |
 | Lasserre / PSD lift | 3, 5.4, 6.3, 7, 10, 11.1, 11.2 | 4.1, 6 | · | 1.1 |
 | strict-prefix method | 5.1, 6.1, 10, 11.1, 11.2 | 4.1, 5.1 | · | 1.2 |
-| certificate | 1.4, 4, 5.1, 5.2, 5.4, 5.8, 6.1, 6.3, 7, 8.5, 9, 10 … | 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 … | 3.1, 3.2 | 7 |
+| certificate | 1.4, 4, 5.1, 5.2, 5.4, 5.8, 6.1, 6.3, 7, 8.5, 9, 10 … | 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 … | 3.1, 3.2 | · |
 | Lean / Mathlib | 1.3, 2.1, 4, 5.1, 5.2, 5.3, 5.7, 5.8, 6.1, 6.4, 7, 8.3 … | 1.2, 3.1, 4.1, 4.2, 4.3, 5.1, 5.3, 5.4, 6, 7.1, 8, 9 … | 1.1, 3.2 | · |
 | log-concavity | 3, 6.4, 7, 8.3, 11.1 | 6 | 4 | 1.1, 4 |
 | saturation | 3, 5.6, 6.4, 10 | 5.1 | · | 1.1 |
@@ -383,10 +385,10 @@ complete for the listed terms but blind to synonyms not in the pattern
 | bound zoo | 2.1, 5.2, 8.1, 8.2, 9 | 1.2, 2.2, 3.1 | 1.2, 2 | · |
 | portals | 9 | 2.2, 3.1 | 1.2, 2 | · |
 | zones | 9 | 2.2, 3.1 | 1.2, 2, 3.4 | 5 |
-| conflicts | 10, 11.5 | 1.2, 2.2, 2.3, 5.4 | 1.3, 2, 5 | 4, 5, 7 |
-| errata | 8, 8.2, 8.3, 8.4, 8.5, 9, 11.3, 11.5, 13 | 2.2, 3.2, 4.2, 4.3, 5.4 | 3.2 | 3, 7 |
-| handoff | 8, 8.3, 8.5, 11.3, 11.5 | 2.1 | · | 2.1, 3, 5, 7 |
-| evidence labels | 2.1 | 1.2, 2.1, 2.2, 2.3, 5.2 | 1.2, 1.3 | · |
+| conflicts | 10, 11.5 | 1.2, 2.2, 2.3, 5.4 | 1.3, 2, 5 | 2.1, 4, 5, 7 |
+| errata | 8, 8.2, 8.3, 8.4, 8.5, 9, 11.3, 11.5, 13 | 2.2, 3.2, 4.2, 4.3, 5.4 | 3.2 | 2.1, 3, 7 |
+| handoff | 8, 8.3, 8.5, 11.3, 11.5 | 2.1 | · | 2.1, 3, 5 |
+| evidence labels | 2.1 | 1.2, 2.1, 2.2, 2.3, 5.2 | 1.2, 1.3 | 7 |
 | register classes | 5.5, 7, 8.4, 8.5, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
 | novelty search / gate | 4, 7, 9, 11.4, 12 | 2.5, 3.1, 6, 8, 9, 10 | · | 1.3, 5 |
 | reproducibility | 4, 6, 9, 11.5 | 4.1, 7, 7.1 | · | · |
@@ -399,7 +401,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | threats to validity | 12 | 8 | · | · |
 | falsification | · | 2.4, 3.1, 6 | · | · |
 | peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.5, 11.4, 13 | 1.2, 4.2, 4.3, 8, 9 | 3.1, 3.2, 3.3 | 5 |
-| AI use and disclosure | 1.3, 2.1, 5.5, 7, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13 | 1.2, 1.3, 2.1, 5.2, 5.3, 8, 9, 10 | · | 3, 5, 7 |
+| AI use and disclosure | 1.3, 2.1, 5.5, 7, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13 | 1.2, 1.3, 2.1, 5.2, 5.3, 8, 9, 10 | · | 3, 5 |
 
 Subject index: the numbered sections of each paper whose text matches
 the term (P3 itself excluded). Generated by `tools/navigator.py`.

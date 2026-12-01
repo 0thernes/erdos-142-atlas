@@ -7,9 +7,9 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "ZONES.csv" [label="ZONES.csv"]; "Canonical atlas" -> "ZONES.csv";
 "PORTALS.csv" [label="PORTALS.csv"]; "Canonical atlas" -> "PORTALS.csv";
 "CLAIMS.md" [label="CLAIMS.md"]; "Canonical atlas" -> "CLAIMS.md";
-"lab/" [label="lab/\n258 files"]; "Canonical atlas" -> "lab/";
+"lab/" [label="lab/\n262 files"]; "Canonical atlas" -> "lab/";
 "scripts/" [label="scripts/\n48 files"]; "Canonical atlas" -> "scripts/";
-"lean/" [label="lean/\n14 files"]; "Canonical atlas" -> "lean/";
+"lean/" [label="lean/\n15 files"]; "Canonical atlas" -> "lean/";
 "docs/" [label="docs/\n34 files"]; "Canonical atlas" -> "docs/";
 "Seat dossiers" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Seat dossiers";
 "grok-dossier/" [label="grok-dossier/\n223 files"]; "Seat dossiers" -> "grok-dossier/";
@@ -30,7 +30,7 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "papers/local-density/" [label="papers/local-density/"]; "Papers" -> "papers/local-density/";
 "seats/astra-audit-white-paper/" [label="seats/astra-audit-white-paper/"]; "Papers" -> "seats/astra-audit-white-paper/";
 "Standards and checks" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Standards and checks";
-"repo-checklist/" [label="repo-checklist/\n7 files"]; "Standards and checks" -> "repo-checklist/";
+"repo-checklist/" [label="repo-checklist/\n8 files"]; "Standards and checks" -> "repo-checklist/";
 "repo.yaml" [label="repo.yaml"]; "Standards and checks" -> "repo.yaml";
 ".github/workflows/" [label=".github/workflows/"]; "Standards and checks" -> ".github/workflows/";
 "evals/" [label="evals/\n1 files"]; "Standards and checks" -> "evals/";

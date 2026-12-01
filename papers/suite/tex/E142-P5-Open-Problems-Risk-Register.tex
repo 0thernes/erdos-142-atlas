@@ -131,7 +131,7 @@ mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
 the atlas's error and issue register at release v0.5.0: 33 sweep items,
-32 consolidated errata, 53 distinct conflicts, 535 findings rows and 8
+32 consolidated errata, 53 distinct conflicts, 542 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -163,9 +163,9 @@ is a judgement, not a measurement.
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0485}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0727}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2850}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2851}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2351}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3387}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3386}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -226,7 +226,7 @@ B & Q15 & a non-vacuous formal statement of \#142 accepted upstream &
 makes the problem formally well posed & revise the patch in
 \texttt{neon4-\allowbreak{}dossier/\allowbreak{}upstream-\allowbreak{}proposal/\allowbreak{}} \\
 C & Q3, Q4 & \(\beta_3(52)\in[14/65,11/48]\),
-\(\beta_4(22)\in[11/27,23/55]\), and \(\beta_5(D)\) for \(D\ge7\) &
+\(\beta_4(22)\in[11/27,23/55]\), and \(\beta_5(25)\in[5/9,5/8]\) &
 finite values & Seek a denser periodic cutoff-22 witness or a smaller
 certified upper bound. At \(12/29\) and \(5/12\) the searches reached
 their \(1.05\times10^8\)-history limit. \\
@@ -275,12 +275,13 @@ owner-only, still running, or not yet worked. Table 2 and Figure 1 give
 the counts.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3047}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1244}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1244}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1186}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1061}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2019}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2665}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1088}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1088}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1037}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0928}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1227}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1767}}@{}}
 \caption{Register parts at this build against the v0.3.7 baseline.
 Closed = fixed, decided with a recorded reason, accepted, refuted or not
 fixable; handed off = correction recorded, owner lane must edit its own
@@ -299,6 +300,8 @@ handed off
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 open
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+unknown
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 not closed at v0.3.7
 \end{minipage} \\
 \midrule\noalign{}
@@ -315,26 +318,30 @@ handed off
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 open
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+unknown
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 not closed at v0.3.7
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-sweep items & 33 & 19 & 12 & 2 & 29 \\
-errata & 32 & 19 & 13 & 0 & 16 \\
-conflicts (unique) & 53 & 51 & 2 & 0 & 39 (6 counted twice) \\
-findings rows & 535 & 155 & --- & 380 & 376 \\
-Alex-only actions & 8 & 0 & 0 & 8 & 8 \\
+sweep items & 33 & 19 & 12 & 2 & --- & 29 \\
+errata & 32 & 19 & 13 & 0 & --- & 16 \\
+conflicts (unique) & 53 & 51 & 2 & 0 & --- & 39 (6 counted twice) \\
+findings rows & 542 & 162 & --- & 379 & 1 & 376 \\
+Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 \end{longtable}
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Register
-status by part at this build; the dashed bars are the numbers not closed
-at v0.3.7. Source: register inputs.}]{figures/fig_register.pdf}
-\caption{Register status by part at this build; the dashed bars are the
-numbers not closed at v0.3.7. Source: register inputs.}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Status
+of sweep items, errata and conflicts at this build; the dashed bars are
+the numbers not closed at v0.3.7. Source: register
+inputs.}]{figures/fig_register.pdf}
+\caption{Status of sweep items, errata and conflicts at this build; the
+dashed bars are the numbers not closed at v0.3.7. Source: register
+inputs.}
 \end{figure}
 
 The findings register is a research register as well as an issue list:
@@ -342,23 +349,24 @@ most of its open rows are open questions, gaps and blindspots in the
 mathematics, and many Grok rows are corrections that wait for the owner
 of the base row (sweep item OI22). Its status vocabulary is the
 register's own (open, fixed, accepted, refuted, unknown), and no row is
-closed here on its owner's behalf. Table 3 breaks the open rows down by
-owner and class.
+closed here on its owner's behalf. Table 2 reports unknown findings
+separately. Table 3 breaks down only the findings marked open by owner
+and class.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.2263}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0657}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0657}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0686}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0657}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0714}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0686}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0657}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0657}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0714}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0686}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0767}}@{}}
-\caption{Findings rows not closed, by owning lane and class. Source:
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.2261}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0654}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0654}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0684}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0654}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0711}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0684}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0654}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0684}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0711}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0684}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0764}}@{}}
+\caption{Findings with status open, by owning lane and class. Source:
 \texttt{FINDINGS.\allowbreak{}tsv}.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -418,7 +426,7 @@ total
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Astra lane & 3 & · & 1 & 2 & · & · & 6 & 1 & · & 6 & 19 \\
+Astra lane & 3 & · & 1 & 2 & · & · & 6 & · & · & 6 & 18 \\
 Atlas owners (original register) & 20 & 2 & 24 & 5 & 6 & 4 & 57 & 7 & 25
 & 1 & 151 \\
 Grok & 9 & 2 & 13 & 10 & 1 & 43 & 25 & 4 & 35 & 14 & 156 \\
@@ -1121,15 +1129,14 @@ instead \\
 
 \section{Conclusion}\label{conclusion}
 
-The mathematical agenda is short and honest: the questions that matter
-(Q1, Q11, Q7) are not computational, and the computational ones are
-context. The register is in better order than at v0.3.7: every conflict
-now has a decision or a handoff, every erratum has an owner, and the
-remaining open items are the owner's own actions (two sweep items and
-the owner-only list). What the atlas still lacks is outside scrutiny.
-Until a human mathematician reads {[}P1{]} and the certificates of
-{[}P2{]}, every result in this series stands on machine checks and AI
-review alone, and should be cited that way.
+The register tracks mathematical questions and project actions
+separately. The research findings include 379 open rows. The workflow
+register lists 2 open sweep items, 0 open errata and 0 open conflicts.
+The owner-only register lists 8 actions. Tables 2 and 3 give the
+denominators and the categories. The asymptotic problem, the existence
+of a defect-exponent limit and the power of fixed-degree relaxations
+remain open. The primary mathematical claims in {[}P1{]} retain their
+individual proof and verification labels.
 
 \section*{References}\label{references}
 \addcontentsline{toc}{section}{References}
@@ -1143,7 +1150,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{a5b7dce3476e1a418d02f9b45ecc25e619b833d2}. The source commit
+\texttt{c13b977b9c3e89885325f030f8ff37eeb8ed7e46}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1167,7 +1174,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{afacea0ae973b793154270bd486c5f1206e3131b9bc5c89c44e64add6ac7d390}
+  \texttt{7acf3a6fdb23ea9402179ff04b318b345be6d364c083d65c34ce0c60fff14573}
 \end{itemize}
 
 \textbf{Generators.}
@@ -1176,10 +1183,10 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}tools/\allowbreak{}make\_\allowbreak{}open\_\allowbreak{}issues.\allowbreak{}py}\\
-  \texttt{4a35a39031a37e5a4928bcd19561176be1348ba70166ad869cb1f9b12d43cfd0}
+  \texttt{c3c16dd966a34f6d944ba14d0cc30210e9cbf0ffae35e08f962049eaa9ea9b6f}
 \item
   \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
-  \texttt{16fa97caf2dbe7639ec8ee7332b073580472ea9694013056205a48a73f87fa7f}
+  \texttt{475ef2626255db2ccd42f937593369ef6931c540c2c9983915174304277950fa}
 \end{itemize}
 
 \textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
