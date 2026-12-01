@@ -319,15 +319,20 @@ theorem prefixOK_spec {p q M bound : ℕ} (h : prefixOK p q M bound = true) :
       · exact ih h.2 n hle
       · exact h.1
 
-/-- Native evaluation of the 13 × 212 arithmetic comparisons for each tabulated line.
-`Lean.ofReduceBool` appears only on these 13 facts and on `windowOK_210`. -/
+section PrefixCheck
+set_option maxRecDepth 100000
+set_option maxHeartbeats 8000000
+
+/-- Kernel evaluation of the 13 times 212 arithmetic comparisons for each tabulated line. -/
 theorem prefixOK_211 {p q M : ℕ} (hrow : (p, q, M) ∈ ladderFinset) :
     prefixOK p q M 211 = true := by
   simp only [ladderFinset, Finset.mem_insert, Finset.mem_singleton] at hrow
   rcases hrow with h | h | h | h | h | h | h | h | h | h | h | h | h
   all_goals
     obtain ⟨rfl, rfl, rfl⟩ := h
-    native_decide
+    decide
+
+end PrefixCheck
 
 /-- Kernel check: every tabulated line lies above the claimed table on 0 ≤ n ≤ 211. -/
 theorem lines_hold_on_claim {p q M : ℕ} (hrow : (p, q, M) ∈ ladderFinset)
@@ -344,7 +349,13 @@ def windowOK : ℕ → Bool
         else windowOK n
       else windowOK n
 
-theorem windowOK_210 : windowOK 210 = true := by native_decide
+section WindowCheck
+set_option maxRecDepth 100000
+set_option maxHeartbeats 4000000
+
+theorem windowOK_210 : windowOK 210 = true := by decide
+
+end WindowCheck
 
 theorem windowOK_spec {bound : ℕ} (h : windowOK bound = true) :
     ∀ n, 45 ≤ n → n ≤ bound → n ≤ 210 → r3ClaimAt n + 1 ≤ E n := by
