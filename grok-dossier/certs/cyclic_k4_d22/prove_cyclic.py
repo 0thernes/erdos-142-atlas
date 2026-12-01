@@ -16,17 +16,22 @@ import argparse
 import hashlib
 import json
 import subprocess
+import sys
 import time
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from pysat.card import CardEnc, EncType
 from pysat.formula import CNF
 
 
 def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    h.update(path.read_bytes())
-    return h.hexdigest()
+    digest = hashlib.sha256()
+    buffer = memoryview(bytearray(min(path.stat().st_size, 8 * 1024 * 1024)))
+    with path.open("rb", buffering=0) as stream:
+        while size := stream.readinto(buffer):
+            digest.update(buffer[:size])
+    return digest.hexdigest()
 
 
 def solve_one(P: int, k: int, D: int, out: Path, cadical: Path, cake: Path) -> dict:
@@ -46,33 +51,39 @@ def solve_one(P: int, k: int, D: int, out: Path, cadical: Path, cake: Path) -> d
     lines = [f"p cnf {f.nv} {len(f.clauses)}"]
     for cl in f.clauses:
         lines.append(" ".join(map(str, cl)) + " 0")
-    cnf.write_text("\n".join(lines) + "\n")
+    cnf.write_bytes(("\n".join(lines) + "\n").encode("ascii"))
     lrat = out / f"P{P}_w{w}.lrat"
+    # Publish an empty trace alongside the failed receipt if a solver emits nothing.
+    lrat.write_bytes(b"")
     logp = out / f"P{P}_w{w}.log"
     lim = 300 if P <= 40 else 1200
-    t0 = time.time()
-    proc = subprocess.run(
-        [str(cadical), "--lrat=true", "--no-binary", "--unsat", "-t", str(lim), str(cnf), str(lrat)],
-        stdout=logp.open("w"),
-        stderr=subprocess.STDOUT,
-        check=False,
-    )
-    solve_s = time.time() - t0
-    log = logp.read_text(errors="replace")
-    if "s UNSATISFIABLE" in log:
+    t0 = time.monotonic()
+    with logp.open("wb") as log_stream:
+        proc = subprocess.run(
+            [str(cadical), "--lrat=true", "--no-binary", "--unsat", "-t", str(lim), str(cnf), str(lrat)],
+            stdout=log_stream, stderr=subprocess.STDOUT, check=False,
+        )
+    solve_s = time.monotonic() - t0
+    statuses = [line for line in logp.read_text(errors="replace").splitlines() if line.startswith("s ")]
+    if proc.returncode == 20 and statuses == ["s UNSATISFIABLE"]:
         sat = "UNSATISFIABLE"
-    elif "s SATISFIABLE" in log:
+    elif proc.returncode == 10 and statuses == ["s SATISFIABLE"]:
         sat = "SATISFIABLE"
     else:
         sat = "UNKNOWN"
     cake_line = ""
+    cake_exit = None
     cake_s = 0.0
     if sat == "UNSATISFIABLE" and lrat.exists() and lrat.stat().st_size:
-        t1 = time.time()
+        t1 = time.monotonic()
         cproc = subprocess.run([str(cake), str(cnf), str(lrat)], capture_output=True, text=True, check=False)
-        cake_s = time.time() - t1
-        text = (cproc.stdout + cproc.stderr).strip()
-        cake_line = text.splitlines()[-1] if text else f"exit {cproc.returncode}"
+        cake_s = time.monotonic() - t1
+        cake_exit = cproc.returncode
+        statuses = [line for line in cproc.stdout.splitlines() if line.startswith("s ")]
+        if cake_exit == 0 and statuses == ["s VERIFIED UNSAT"]:
+            cake_line = "s VERIFIED UNSAT"
+        else:
+            cake_line = f"checker rejected proof (exit {cake_exit}): {(cproc.stdout + cproc.stderr).strip()}"
     rec = {
         "k": k,
         "D": D,
@@ -89,6 +100,7 @@ def solve_one(P: int, k: int, D: int, out: Path, cadical: Path, cake: Path) -> d
         "cnf_sha256": sha256(cnf),
         "lrat_sha256": sha256(lrat) if lrat.exists() and lrat.stat().st_size else "",
         "cadical_exit": proc.returncode,
+        "cake_exit": cake_exit,
     }
     return rec
 
@@ -101,14 +113,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--from-P", type=int, default=23)
     ap.add_argument("--to-P", type=int, default=48)
     args = ap.parse_args(argv)
+    if not 23 <= args.from_P <= args.to_P <= 48:
+        ap.error("the period range must satisfy 23 <= from-P <= to-P <= 48")
+    if args.out.resolve() == Path(__file__).resolve().parent:
+        ap.error("use a separate output directory to preserve the archived receipts")
     args.out.mkdir(parents=True, exist_ok=True)
     recs = []
-    for P in range(args.from_P, args.to_P + 1):
-        rec = solve_one(P, 4, 22, args.out, args.cadical, args.cake_lpr)
-        recs.append(rec)
-        print(json.dumps(rec), flush=True)
-    (args.out / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
-    print("DONE", len(recs), file=__import__("sys").stderr)
+    with TemporaryDirectory(dir=args.out) as tmp:
+        stage = Path(tmp)
+        for P in range(args.from_P, args.to_P + 1):
+            rec = solve_one(P, 4, 22, stage, args.cadical, args.cake_lpr)
+            recs.append(rec)
+            print(json.dumps(rec), flush=True)
+            for artifact in stage.iterdir():
+                artifact.replace(args.out / artifact.name)
+        receipt = stage / "results.jsonl"
+        receipt.write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8", newline="\n")
+        receipt.replace(args.out / receipt.name)
+    print("DONE", len(recs), file=sys.stderr)
     return 0 if all(r["cake_lpr"] == "s VERIFIED UNSAT" for r in recs) else 1
 
 

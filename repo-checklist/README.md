@@ -36,3 +36,12 @@ For a Lean result, start from the named declaration and read its hypotheses. The
 ### Independent replay on 1 December 2026
 
 On the clean research revision `0a9305a`, the original SSD checker passed 69 items and classified 21 as inapplicable. The vendored checker passed 70 and classified 20 as inapplicable. Both passed A24 and A25. Only B02 differed. Both tools inspected the same files, and the rule table contained no textual differences. [Per-rule evidence from both scanners](CLEAN_REPLAY_0a9305a.json)
+
+
+## Local research sources outside the release
+
+The December 1 working-tree audit at commit `8e07ff8` covered 1,906 Git-visible paths. Of those, 178 were local research files outside the commit. Together they contained 4,347,377 bytes, 30,656 decoded text lines and 89,177 Python tokens. The files comprised 157 research notes, 20 bounded-difference computation sources or outputs under `erdos142-opus-computation`, and one earlier audit under `docs`. Every local file had a different SHA-256 from every tracked working-tree file at that time.
+
+The per-path index records the original filename, byte count, line and token counts, SHA-256 and structural check. The 43 Python files compiled and tokenized. The parser read 62 CSV, 27 JSON and one JSON-lines file. The remaining 45 went through the text checks. That last group includes three Lean drafts. Their mathematical statements require individual proof review. Those local filenames retain the contributors’ original wording.
+
+The local audit can be repeated with `python scripts/audit_inventory.py --documents --out-dir .tmp/local-audit`. Working-tree counts depend on the editor state at the time of capture. [Snapshot of the 178 local paths](../docs/research/LOCAL_WORKTREE_20261201.tsv) · [Committed-source audit](../AUDIT_REVIEW.md)
