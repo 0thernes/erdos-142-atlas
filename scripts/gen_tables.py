@@ -1068,6 +1068,18 @@ add("ASTROTH", "gap", "Meta",
     "docs/research/HistoricalFindings.lean: maxCard_three_eq_rothNumberNat; docs/research/HISTORICAL_REPLAY.md",
     "The transferred theorem applies to the same finite maximum at each length.", "fixed", "proof-checked")
 
+# LEAN: five rows shipped with the placeholder disposition 'none'.  Give each a real
+# lean will - the smallest concrete move that closes, sharpens or retires the row -
+# without rewriting the rows themselves (their text is another seat's work).
+_LEAN_WILL = {
+    "GR122": "close on the next register sweep: confirm B047 and neon C18 still carry the credits, then retire the row",
+    "GR176": "leave as the validation record: the Moonlab annealer beat no classical bound here, so no further annealer runs are warranted",
+    "GR177": "leave as the validation record: Eshkol QAOA matched the numpy reference and found no advantage, so extend only if a classical bound is at stake",
+    "GR186": "re-read grok-dossier/README.md at every release and keep the push-status sentence current",
+    "GR191": "keep the four-implementation cross-check as the standing witness for rows 58 to 65, and extend it to the next failing rows when they are found",
+}
+F[:] = [(r[0], r[1], r[2], r[3], r[4], _LEAN_WILL.get(r[0], r[5]), r[6], r[7]) for r in F]
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

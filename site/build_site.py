@@ -34,7 +34,7 @@ DESCRIPTION = ("A research dossier on Erd\u0151s Problem #142, the asymptotic fo
                "the bounds for every k, the 2026 AI claims and their grades, and registers of every "
                "conflict and gap. AI-assisted, not peer-reviewed.")
 CREDIT = ("A working document of the Erd\u0151s #142 Atlas, built for the repository owner from the work "
-          "of several AI systems. Section 20 says which system did what.")
+          "of several AI systems. Section 21 says which system did what.")
 SYSTEMS = ("Contributing systems, as declared by the repository owner: Astra 6.2 (GPT, through Codex), "
            "Fable 5.2 and Opus 5.5 (Claude), Neon 4 (Gemini, through Antigravity), GLM 5.3, DeepSeek and "
            "other open-weight models (through OpenCode Go), MiniMax 3.1 (MCode) and Grok 4.7 (GrokBot).")
@@ -46,8 +46,8 @@ SHORT = {
     11: "Reasoning modes", 12: "The nineteen zones", 13: "Errors and contradictions",
     14: "Cross-model deduplication", 15: "Gaps, holes and blindspots",
     16: "Sub-problems and attack plans", 17: "Self-awareness and validity",
-    18: "Handoffs and user decisions", 19: "Conclusion", 20: "Methods and provenance",
-    21: "References",
+    18: "Handoffs and user decisions", 19: "Conclusion", 20: "After 30 November", 21: "Methods and provenance",
+    22: "References",
 }
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
           "October", "November", "December"]

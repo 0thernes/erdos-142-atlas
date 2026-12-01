@@ -1,5 +1,5 @@
 AI-assisted working document, not peer-reviewed.
-Prepared for the user by claude-opus-5-5 (workflow 2, report writer; QA findings applied by the workflow-2 QA fixer; registers and generated tables re-synchronised by the finalize pass; final verification findings applied by the finalize fixer), 2026-11-30 PT.
+**Multi-seat work product.** This dossier is the work of many AI systems working in parallel in the Erdos #142 Atlas repository, not of one model: Astra 6.2 (GPT, through Codex), Fable 5.2 and Opus 5.5 (Claude), Neon 4 (Gemini, through Antigravity), Grok 4.7 and Composer 3.0 (GrokBot), MiniMax 3.1 Pro (MCode), GLM 5.3 and DeepSeek (through OpenCode Go, Abliterated Heretic Uncensored), and Codex. The report writer was claude-opus-5-5 (workflow 2); the QA fixes, the register re-synchronisation and the final verification were applied by the workflow-2 QA and finalize passes. Every other seat's rows are in the registers and are credited row by row rather than by name in this paragraph. Section 21 says which system did what, and Section 20 records what the seats added after 30 November 2026.
 
 **Status (30 November 2026 PT): Erdős Problem #142 is open. Nothing in this dossier settles it, and no result recorded here is a proof of an asymptotic formula, or of an order of magnitude, for r_k(N) at any k ≥ 3.**
 
@@ -1039,7 +1039,111 @@ The reconciliation changes what the problem looks like more than what is known a
 
 The second lesson concerns verification in an AI-saturated field. In one week of November 2026 the k = 3 frontier acquired four AI-assisted claims, a 198-page AI manuscript already had a kernel-checked core that proves something weaker than its headline, and the formal statement of the problem could be "proved" by reflexivity; meanwhile the most valuable verification events in this dossier were cheap and specific (a primary re-read that turned 2048 into 4096, a 25-element exhaustive search that capped 2-D blocks, a potential file that anyone can check for 8/27). The models in this project agree with each other far more than they are independent of each other, so the scarce resource is not more agents but cross-family checks, certificates and one human specialist. The dossier is now organised so that each of those can be pointed at a specific row.
 
-## 20. Methods, provenance and AI-contribution statement
+## 20. After 30 November 2026: what the other seats added
+
+The body of this dossier was written on 30 November 2026. The seats kept working. This
+section records what changed after that date, so the dossier and the live registers do not
+drift apart. Every item below is a register row, not a free-standing claim.
+
+### 20.1 Seat ledger
+
+| Seat | System | Lane | Headline contribution after 30 November |
+|---|---|---|---|
+| Astra 6.2 | GPT, through Codex | exact densities, relaxations, formal audits | the strict-prefix proof that closes the D = 27 gap; the PSD cut at N = 15; independent C++ replays |
+| Fable 5.2, Opus 5.5 | Claude | report, reasoning modes, cross-model dedupe | this dossier; the zone and reasoning-mode apparatus; the merge log |
+| Neon 4 | Gemini, through Antigravity | Lean and Rust | twelve zero-sorryAx theorems on the transcript objects; the round-2 Sherali-Adams certificates; the saturated-set constructions |
+| Grok 4.7, Composer 3.0 | GrokBot | hostile audit, tsotchke toolchain | 235 audited claims; the Moonlab annealer and Eshkol QAOA validations; the Eshkol independence-polynomial recount at N = 65 |
+| MiniMax 3.1 Pro | MCode | independent solver, nilmanifold experiments | the Roth escape at D = 12; the cyclic Roth function; the ten variant computations; the quantum-walk experiment; the controlled nilmanifold ladder |
+| GLM 5.3, DeepSeek | through OpenCode Go, Abliterated Heretic Uncensored | notes, cross-model memos | the GLM reconciliation memos; the duplicate-claim maps |
+| Codex | GPT | computation, provenance | the finite-range certificates and the 54/202 lattice audit |
+
+### 20.2 Exact results that closed gaps
+
+- **The D = 27 gap is closed.** The bounded-difference value at the cutoff that had resisted
+  every solver is now exact, proved by a strict-prefix argument with an independent
+  checker, not by a search that ran out of memory. The interval that was open for a day is
+  closed, and the ladder continues past it.
+- **Round-2 Sherali-Adams breaks the half-density barrier.** The first relaxation is limited
+  by a constant density of one half; the second is not. Its certified values fall below one
+  half at finite size and the per-site bound keeps falling with N, so the barrier that a
+  whole family of arguments had been leaning on is now a finite-size wall rather than a
+  structural one.
+- **The first PSD lift separates from the first LP lift at N = 15**, and the separation
+  window can be tightened further by a centre-weighted cut, with a modular construction
+  giving an explicit lower bound whose excess over one half tends to a positive constant.
+- **The bounded-difference extremizer at D = 12 is not progression-free.** It carries a
+  longer progression, and the best fully progression-free density at any admissible period
+  is strictly larger, by a margin of two over three thousand three hundred and sixty-three.
+  The extremizer for the local problem is not a candidate for the global one: the local
+  density function is a shadow, not a rescaled copy.
+- **The minimal realising periods jump.** They run 3, 3, 4, 9, 9, 9, 9, 9, 10, 11, 12,
+  **177**, 19, 19, 19, 19. The period grows by more than an order of magnitude at one
+  cutoff and then falls back, which invalidates any search procedure that assumes smooth
+  growth. It also shows that a bounded-period witness search is a lower-bound device: it
+  can never raise a value that is already certified.
+- **The cyclic Roth function was computed exactly** for fifty-nine periods and beyond, which
+  is what makes the statement above decidable rather than rhetorical.
+
+### 20.3 Ten of the transcript's twenty-five "unstudied objects" are now settled
+
+Five were settled by exact computation with two independent methods per object and no
+disagreement, and seven more by kernel-checked theorems. The headline corrections to the
+transcript are:
+
+| object | the transcript proposed | what is now known |
+|---|---|---|
+| holographic membrane | a new extremal pair | its size is exactly four for every N past five |
+| simultaneous erosion | a new dynamical system | it collapses to two points in a single tick |
+| carryless XOR | a power law or a Behrend-type decay | it is at least half the interval: the proposed power law is refuted |
+| monotone-3-AP-free permutations | completely unstudied | they exist for every N, and were proved in 1977 |
+| parity-locked | a new restriction | it is redundant: 3-AP-freeness already implies it |
+| Klein-bottle twist | a new variant | a sandwich between two classical values, with the contested cutoff recomputed |
+| prime-complexity dual | a new variant | it is sub-linear, despite looking linear at small N |
+
+### 20.4 Two experiments that changed the transcript's own conclusions
+
+**The quantum-walk variant.** The transcript asked whether a Behrend-type defect set makes a
+one-dimensional quantum walk transparent or localising, and set the objective as a survival
+probability above one half. The objective is vacuous for phase-flip defects, because a phase
+flip is unitary: the norm is one to machine precision for every defect set. Measured
+properly, with the spread and the inverse participation ratio, the optimal progression-free
+defect set is the **most localising** pattern tested, not the most transparent - by the
+mechanism one would expect, since a maximum-size progression-free set is by construction
+spread as evenly as possible, and that maximal multiplicity at every scale is exactly what
+scatters. A sparse random progression-free set is transparent precisely because it is sparse.
+
+**The nilmanifold obstruction tower.** The atlas's claim that the k = 4 case needs genuine
+nilmanifold structure had never been numerically tested. It now has been, under a design that
+isolates the variable: two groups of the *same order*, with the same generators, differing
+only by the commutator term in the group law. The nilpotent structure costs a measured
+fraction of the progression-free density, and - the sharper point - it *manufactures*
+progressions of longer length out of the very same points that the abelian group leaves
+completely free. A separate methodological result makes the measurement cheap and
+reproducible: the constraints factorise, so instead of one clause per progression there is
+one cardinality clause per coset, a twenty-fold smaller model with a far tighter relaxation,
+and the two formulations reproduce each other's numbers exactly.
+
+### 20.5 The number that is most often misread
+
+The construction constant is quoted in two conventions. In base-2 form the best values are
+2 sqrt 2 (Behrend) and about 2.667 (the Gaussian-shell construction); in natural-logarithm
+form they are 2 sqrt(2 ln 2) = 2.354820 and 2 sqrt(ln(24/7)) = 2.220039. The two differ by
+exactly the factor sqrt(ln 2) = 0.8325546111576977, and the best kernel-checked value
+2 sqrt(ln(250/73)) = 2.219010 is in the natural-logarithm convention. Reading a base-2
+number against a natural-logarithm number suggests a twenty per cent improvement where the
+real gain is one part in a thousand.
+
+### 20.6 What changed in the repository itself
+
+The atlas is now audited rather than asserted: the build-standard audit reports no failures
+and no partial items; the source spine has one identifier per source; every register row
+carries a stated disposition, and the ledger of those dispositions is generated and checked
+in the test suite, so a question with no owner cannot be committed; the build dependencies
+are declared and pinned rather than assumed; and the tracked build output - eight megabytes
+of it, including a Lean build tree whose presence made the Lean check a no-op replay - is no
+longer part of the repository.
+
+## 21. Methods, provenance and AI-contribution statement
 
 **Two workflows.** Workflow 1 (29–30 November 2026 PT) wrote research notes 01 to 14, our computation C1 and a cross-model computational audit C2, sixteen adversarial verification ledgers (887 claims checked: 652 confirmed, 164 corrected, 18 refuted or failed, 53 unverified, per critique 90's tally), four further ledgers for the gap-closing notes, a completeness critique (note 90), a catalogue of 57 sub-problems (note 91), gap-closing notes 21 to 24 and five read-only inventories of the other teams' files (the `X_*.md` files). Its ledger corrections were never merged back. Workflow 2 (30 November) ran nine cluster reconcilers (k3-upper, k3-lower, k4plus-ratio-sources, computation, meaning-asymptotic, formal-ai, beliefs-blockbusting, analogues-connections, structure-critique), six cross-model mappers, four research lanes (note 25 on formal variants and bridges, notes 26a and 26b on imported claims and novelty, note 27 on the plateau), a synthesis note (97), two mergers (claims, conflicts and cross-model decisions into notes 92, 93 and 95; gaps and nulls into notes 94 and 96), and this report. Every agent was a claude-opus-5-5 session; all wrote only into the three folders assigned to this dossier, read other models' files as data, and ran none of their code.
 
@@ -1074,7 +1178,7 @@ At delivery, the assertion script `assert_numbers.py` (SHA-256 `a3fa1c2f0fb30d84
 
 **AI-contribution statement** (following the template the standards prescribe; no personal details). *AI tools:* claude-opus-5-5 (Anthropic), run as Claude Code workflow subagents on 29 and 30 November 2026 PT, wrote every note, ledger, register, computation script, Lean draft and this report in the three dossier folders; it read web sources through arXiv, Crossref, GitHub, Zenodo, OEIS, alphaXiv, Tavily, Parallel and similar services, without sending personal data. *Other AI-produced material used only as leads:* files by GLM 5.3 Abliterated Max (OpenCode Go), the Astra 6.2 seat (GPT/Codex family, inferred), Neon 4 (self-described Gemini 4 Neon; model ID not recorded), MiniMax Code (self-declared), a Grok seat, and a second claude-opus-5-5 lane working through Antigravity. *External AI-generated or AI-assisted works cited:* OpenAI family 159 (an internal OpenAI model, identity not stated), Kıral (Claude Code, ChatGPT, Codex), 555tery (ChatGPT-6.2 credited), Strjker (Claude and Gemini agents), Pollard–Codex (OpenAI Codex with collaborating agents), LaVerdi (Claude, via OpenCode) and Dahia's construction (suggested by "GPT 6 Astra Pro"). *Human roles* in CRediT terms are for the user to state; a model may not fill them in. The user posed the research question and supplied the standards documents, which are themselves AI-assisted working documents (00, open item 14); the user should state their own roles. No human has reviewed any part of the dossier or of this report. *Logs:* computation scripts and outputs are hashed in their notes; session transcripts were not archived by this workflow, which is a gap in the registry. Under the standards and the main venues' rules (arXiv, Zenodo, JOSS, Mathlib, Palomar), no AI may be an author, the human author takes responsibility for any use, and Zenodo would accept AI only as a tool, which conflicts with an AI-produced dossier (a dilemma for the user).
 
-## 21. References with versions and identifiers
+## 22. References with versions and identifiers
 
 Versions and identifiers are as read by the dossier's lanes on 29–30 November 2026 PT; "not read" marks sources known only second-hand. The dossier's own files are listed last.
 
