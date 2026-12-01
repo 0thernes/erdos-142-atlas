@@ -647,14 +647,28 @@ def page_atlas() -> str:
                      SITE_URL + "atlas.html")
 
 
+def page_diagrams() -> str:
+    body = companion_body("Diagrams", "diagrams.html", diagrams_inner())
+    return wrap_page("Diagrams \u00b7 Erd\u0151s #142 Atlas", body,
+                     "Live diagrams of the Erd\u0151s #142 Atlas registers.",
+                     SITE_URL + "diagrams.html")
+
+
+def page_principles() -> str:
+    body = companion_body("Principles", "principles.html", principles_inner())
+    return wrap_page("Principles \u00b7 Erd\u0151s #142 Atlas", body,
+                     "The operating principles of the Erd\u0151s #142 Atlas.",
+                     SITE_URL + "principles.html")
+
+
 def companion_pages() -> dict:
     return {
         "papers.html": page_papers(),
         "lean.html": page_lean(),
         "certificates.html": page_certificates(),
         "atlas.html": page_atlas(),
-        "diagrams.html": companion_body("Diagrams", "diagrams.html", diagrams_inner()),
-        "principles.html": companion_body("Principles", "principles.html", principles_inner()),
+        "diagrams.html": page_diagrams(),
+        "principles.html": page_principles(),
     }
 
 
