@@ -1,0 +1,10 @@
+k=4 D=22 14/33 UPPER states=32935645 visits=32973775 max_surplus=184 verified_edges=32965825 secs=35
+k=4 D=22 17/40 UPPER states=28490616 visits=28524972 max_surplus=222 verified_edges=28517734 secs=30
+k=4 D=22 13/31 UPPER states=74260271 visits=74581992 max_surplus=178 verified_edges=74507114 secs=84
+k=4 D=22 25/59 UPPER states=36136687 visits=36187209 max_surplus=330 verified_edges=36177912 secs=38
+k=4 D=22 12/29 LIMIT states=105000000 visits=83250611 max_surplus=172 verified_edges=0 secs=61
+k=4 D=22 5/12 LIMIT states=105000001 visits=105291097 max_surplus=70 verified_edges=0 secs=71
+NEON check_upper_flat k=4 D=22 13/31 -> PROVED states=74260271 max_surplus=178 verified_edges=74507114
+k=4 D=22 13/31 UPPER states=74260271 visits=74581992 max_surplus=178 verified_edges=74507114 secs=78
+1a3060b9df43925b7d9143902dce19f50048395f7f9a88dc9c6a9c3bf355db12  jobs/b4_22_13_31.dump
+VERIFIED k=4 D=22 13/31 histories=74260271 edges=74507114 max_label=178  =>  31*f(n) <= 13*n + 178

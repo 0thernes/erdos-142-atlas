@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 550,
-    "merged_claims": 550,
+    "input_claims": 552,
+    "merged_claims": 552,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 535,
+      "in": 537,
       "out": 13,
       "unknown": 0,
       "conflict": 2
@@ -495,7 +495,7 @@
   "stratification": {
     "counts": {
       "object": 233,
-      "construction": 51,
+      "construction": 53,
       "asymptotic": 116,
       "meta": 150
     },
@@ -16075,6 +16075,45 @@
       "schema_errors": []
     },
     {
+      "id": "GR205",
+      "seat": "Grok",
+      "zone": "beta-ladder",
+      "cls": "problem",
+      "statement": "New upper bound beta_4(22) <= 13/31 (approx 0.419355), improving 7/16 (Neon C38): 31*f_{4,22}(n) <= 13n + 178 for all n (positive-prefix induction, weights 18 per one and -13 per zero). Bracket now 11/27 <= beta_4(22) <= 13/31. Three agreeing checks: Grok grok_prefix (74,260,271 histories, max label 178, 74,507,114 edges); Neon unmodified check_upper_flat (PROVED, same counts); Grok verify_dump re-check of the dumped closed label set (VERIFIED; dump SHA-256 1a3060b9df43925b7d9143902dce19f50048395f7f9a88dc9c6a9c3bf355db12, not committed). Also closed: 3/7, 14/33, 17/40, 25/59. Not closed at 105M histories: 12/29, 5/12. No periodic word beats 11/27 for periods 23-48 (CaDiCaL UNSAT without proof logs; unchecked, not claimed).",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "grok-dossier/lab/prefix_cert/RESULTS.md",
+        "grok-dossier/lab/prefix_cert/grok_prefix.cpp",
+        "grok-dossier/lab/prefix_cert/neon_driver.cpp",
+        "grok-dossier/lab/prefix_cert/runs_k4_D22.txt",
+        "grok-dossier/lab/prefix_cert/verify_dump.cpp",
+        "neon4-dossier/tsotchke-bridge/prefix_k5_and_k4d22.cpp"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:GR205",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "construction",
+      "fingerprint_hash": "6c8e4a2f45082ecd19c7be98436ee1ee0e0f344f80164ff633a685d5651dba95",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
       "id": "MC23",
       "seat": "MCode",
       "zone": "Meta",
@@ -18211,6 +18250,42 @@
       "formula_class_guarded": true,
       "stratum": "construction",
       "fingerprint_hash": "b5468c8982d732210f193869107edcb6a90d385a5b3642e3d335744e65f82a99",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "MC28",
+      "seat": "MCode",
+      "zone": "Strange",
+      "cls": "problem",
+      "statement": "COMB-043 removes the size confound from the COMB-041 torus-versus-nilmanifold comparison by holding everything fixed except the cocycle. A_m = (Z/m)^2 x (Z/m) (abelian, class 1) and H_m = (Z/m)^2 rtimes (Z/m) (class 2) have the SAME number of points, the same generators and the same underlying vector space, and differ only by the term c*x*y' in the group law. At m = 4 and k = 4 the abelian group admits a 4-AP-free subset of 36 of 64 points (density 0.5625) while the Heisenberg group admits only 32 of 64 (density 0.5000) - the nilpotent structure costs exactly 4 points and 1/16 of the density with nothing else changed. At k = 5 the contrast INVERTS for a structural reason: the abelian group has NO 5-term progressions at all, because every element has order dividing 4, so its whole group is 5-AP-free, whereas the Heisenberg group has 1024 of them (its commutator has order 2, so elements have order 8) and admits only 48 of 64. The cocycle is therefore not merely a constraint on progressions: it is the MECHANISM that manufactures longer progressions out of the same 64 points the abelian group leaves completely free.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "BOUND_ZOO MCB16",
+        "mega-atlas research/runs/COMB-043_nilpotent_vs_abelian (COMB-043)",
+        "supersedes the size-confounded comparison in MC25"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:MC28",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "construction",
+      "fingerprint_hash": "7d486494fa45ff77cb3734930019590e0b13a6bbbafe4bb5f8077a1c518eb875",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
