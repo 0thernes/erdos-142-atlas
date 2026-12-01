@@ -14,10 +14,10 @@ AI-assisted working material, not peer-reviewed. Erdős Problem #142 is open, an
 | `/certificates.html` | certificates inventory |
 | `/atlas.html` | claims-atlas figures |
 | `/diagrams.html` | system and evidence-flow diagrams |
-| `/principles.html` | research and release principles |
+| `/principles.html` | research and verification principles |
 | `/papers/` | `papers/suite/E142-P*.pdf` |
 | `/figures/` | `papers/suite/figures/fig_*.png` |
-| `/white-paper/` | the `white-paper/` folder, copied as it is |
+| `/white-paper/ERDOS_142_ATLAS.html` | browser edition of the academic pack, alongside its PDF and data files |
 
 The `pages` workflow (`.github/workflows/pages.yml`) rebuilds the HTML from the report and the live registers, assembles these parts and deploys them. It runs when `site/`, `white-paper/`, `reports/`, the coverage and findings registers, or the paper PDFs change on `main`, and it can be started by hand from the Actions tab. It reports; it never blocks a commit.
 
@@ -37,6 +37,9 @@ python site/build_site.py
 - The 30 November 2026 narrative is not silently rewritten. Later results appear in a generated status preamble, in dated inline updates, and on the companion pages.
 - `python site/build_site.py --check` exits with status 1 when the committed HTML is out of date. The `pages` workflow rebuilds at deploy time so the live site tracks the registers.
 - The build asserts that every table, heading and link of the report reaches the page, so nothing is dropped silently.
+
+To reproduce the deployment locally, choose a new output directory and run `python -B site/assemble_pages.py _site`.
+The assembler renders the dossier, copies the downloadable papers and figures, and checks every HTML document in the deployed tree, including links inside the white-paper edition. It checks local image paths, file destinations, fragment identifiers, and links into the current GitHub source tree. Each SAT count comes from distinct archived certificate receipts with matching formula/proof hashes and both checker verdicts. `python -B -m unittest discover -s site` exercises missing assets and failed, duplicated or absent certificate receipts.
 
 ## What the builder does to the text
 

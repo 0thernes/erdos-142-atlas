@@ -14,8 +14,8 @@ class PagesTests(unittest.TestCase):
         import build_site
         data = json.loads((build_site.ROOT / "grok-dossier/pages/contributors.json").read_bytes())
 
-        page = build_site.current_status_html()
-        self.assertIn("multi-AI research collaboration", build_site.CREDIT)
+        page, _, _ = build_site.build()
+        self.assertIn("multi-AI", build_site.CREDIT)
         self.assertNotIn("Opus", build_site.CREDIT)
         for lane in data["lanes"]:
             with self.subTest(workstream=lane["name"]):
@@ -24,7 +24,7 @@ class PagesTests(unittest.TestCase):
                     self.assertIn(build_site.file_url(path), page)
         self.assertIn("research-synthesis", page)
         self.assertIn("DeepSeek", page)
-        self.assertIn("43 and 44", page)
+        self.assertIn("44-site threshold remains undecided", page)
         self.assertIn("B050", page)
 
     def test_missing_companion_and_anchor_are_rejected(self):
@@ -37,7 +37,7 @@ class PagesTests(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "missing anchor"):
                 check_links(root)
             (root / "diagrams.html").write_text("<h2 id='pipeline'>Pipeline</h2>", encoding="utf-8")
-            check_links(root)
+            self.assertEqual(check_links(root), (2, 1, 0))
 
     def test_missing_main_branch_citation_in_copied_paper(self):
         with TemporaryDirectory() as temp:
@@ -48,10 +48,29 @@ class PagesTests(unittest.TestCase):
             (paper / "atlas.html").write_text(
                 '<a href="https://github.com/0thernes/erdos-142-atlas/blob/main/proof.md">proof</a>',
                 encoding="utf-8")
-            with self.assertRaisesRegex(SystemExit, "white-paper/atlas.html: missing repository blob"):
+            with self.assertRaisesRegex(SystemExit, "white-paper/atlas.html: missing repository source"):
                 check_links(artifact, root)
             (root / "proof.md").touch()
             check_links(artifact, root)
+
+    def test_nested_white_paper_assets_are_checked(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            pack = root / "white-paper"
+            pack.mkdir()
+            (pack / "paper.html").write_text('<img src="figure.png">', encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "missing deployed file"):
+                check_links(root)
+
+    def test_current_repository_sources_are_checked_without_network(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            page = root / "index.html"
+            page.write_text('<a href="https://github.com/0thernes/erdos-142-atlas/blob/main/a%20file.md">Source</a>', encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "missing repository source"):
+                check_links(root, root)
+            (root / "a file.md").touch()
+            self.assertEqual(check_links(root, root), (1, 0, 1))
 
     def test_sat_inventory_cannot_mark_missing_or_failed_replay_verified(self):
         with TemporaryDirectory() as temp, patch.object(live_status, "ROOT", Path(temp)):

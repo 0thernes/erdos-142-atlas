@@ -1,4 +1,5 @@
-"""Assemble the exact Pages artifact and check links emitted by the dossier builder."""
+"""Assemble the public Pages artifact and check each local document, asset and anchor."""
+import argparse
 from html.parser import HTMLParser
 from pathlib import Path
 from shutil import copy2, copytree
@@ -22,24 +23,30 @@ class Document(HTMLParser):
         self.links.extend(value for key, value in attrs if key in {"href", "src"} and value)
 
 
-def check_links(root: Path, repo: Path | None = None) -> None:
+def check_links(root: Path, source_root: Path | None = None) -> tuple[int, int, int]:
     root = root.resolve()
-    docs = {page: Document(page.read_text(encoding="utf-8")) for page in root.rglob("*.html")}
-    repository_prefix = "/0thernes/erdos-142-atlas/"
+    if source_root is not None:
+        source_root = source_root.resolve()
+    docs = {path: Document(path.read_text(encoding="utf-8")) for path in sorted(root.rglob("*.html"))}
     errors = set()
-    for page, doc in docs.items():
+    local_refs = 0
+    source_refs = 0
+    for page, document in docs.items():
         name = page.relative_to(root).as_posix()
-        for ref in doc.links:
+        for ref in document.links:
             url = urlsplit(ref)
+            parts = unquote(url.path).split("/")
+            if (source_root is not None and url.netloc.lower() == "github.com" and
+                parts[1:3] == ["0thernes", "erdos-142-atlas"] and parts[3:4] in (["blob"], ["tree"])
+                and parts[4:5] == ["main"]):
+                source_refs += 1
+                target = source_root.joinpath(*parts[5:]).resolve()
+                correct_type = target.is_dir() if parts[3] == "tree" else target.is_file()
+                if not target.is_relative_to(source_root) or not correct_type:
+                    errors.add(f"{name}: missing repository source: {ref}")
             if url.scheme or url.netloc:
-                if repo is not None and url.hostname == "github.com":
-                    for kind in ("tree", "blob"):
-                        prefix = repository_prefix + kind + "/main/"
-                        if url.path.startswith(prefix):
-                            path = repo / unquote(url.path[len(prefix):])
-                            if not (path.is_dir() if kind == "tree" else path.is_file()):
-                                errors.add(f"{name}: missing repository {kind}: {ref}")
                 continue
+            local_refs += 1
             local = unquote(url.path)
             if local.startswith("/"):
                 errors.add(f"{name}: Pages project links must be relative: {ref}")
@@ -54,10 +61,12 @@ def check_links(root: Path, repo: Path | None = None) -> None:
                 errors.add(f"{name}: missing deployed file: {ref}")
                 continue
             fragment = unquote(url.fragment)
-            if fragment and target in docs and fragment not in docs[target].ids:
-                errors.add(f"{name}: missing anchor: {ref}")
+            if fragment and target.suffix == ".html":
+                if fragment not in docs[target].ids:
+                    errors.add(f"{name}: missing anchor: {ref}")
     if errors:
         raise SystemExit("Pages artifact link check failed:\n" + "\n".join(sorted(errors)))
+    return len(docs), local_refs, source_refs
 
 
 def assemble(root: Path, destination: Path, pages: dict) -> None:
@@ -77,4 +86,16 @@ def assemble(root: Path, destination: Path, pages: dict) -> None:
             copy2(asset, destination / folder / asset.name)
     copytree(root / "white-paper", destination / "white-paper")
     (destination / ".nojekyll").touch()
-    check_links(destination, root)
+    documents, references, sources = check_links(destination, root.resolve())
+    print(f"Checked {documents} HTML documents, {references} local references and "
+          f"{sources} current repository source links in {destination}.")
+
+
+if __name__ == "__main__":
+    from build_site import ROOT, build, companion_pages
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination", type=Path, help="a new directory for the validated Pages artifact")
+    options = parser.parse_args()
+    document, _, _ = build()
+    assemble(ROOT, options.destination, {"index.html": document, **companion_pages()})

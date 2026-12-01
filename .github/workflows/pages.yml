@@ -25,6 +25,7 @@ on:
       - 'grok-dossier/lab/g2_k*.jsonl'
       - 'white-paper/**'
       - 'reports/**'
+      - 'neon4-dossier/tsotchke-bridge/results/beta4_D11_24_ladder.csv'
       - 'BOUND_ZOO.csv'
       - 'FINDINGS.tsv'
       - 'grok-dossier/lean-coverage/coverage.tsv'
@@ -57,10 +58,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Build the dossier and companion pages from the live registers
+      - name: Build and verify the published dossier, papers and companion pages
         run: |
           python -m pip install -r site/requirements.txt
-          python -B -m unittest discover -v -s site -p 'test_pages.py'
+          python -B -m unittest discover -s site
           python -B site/build_site.py --assemble _site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

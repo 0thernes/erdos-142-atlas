@@ -27,10 +27,9 @@ from pathlib import Path
 
 from markdown_it import MarkdownIt
 
-from assemble_pages import assemble
 from live_status import facts as live_facts
-from synthesis import synthesis_html
 from pages_extra import diagrams_inner, principles_inner
+from synthesis import synthesis_html
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "reports" / "Erd\u0151s 142 Opus research dossier.md"
@@ -237,6 +236,11 @@ sub, sup { font-size: .72em; line-height: 0; }
 .prose code { padding: .08em .3em; border-radius: 3px; background: var(--surface-2); font: 400 .84em var(--font-mono); overflow-wrap: anywhere; }
 .prose ul, .prose ol { margin: 0 0 1.05em; padding-left: 1.35em; }
 .prose li { margin: .3em 0; }
+.period-example { margin: 1rem 0 1.4rem; }
+.prose .period-example ol { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); padding: 0; gap: .22rem; list-style: none; }
+.prose .period-example li { margin: 0; text-align: center; border: 1px solid var(--line); font: .8rem/1.9 var(--font-mono); }
+.period-example .occupied { background: var(--fg); color: var(--bg); font-weight: bold; }
+.period-example figcaption { color: var(--fg-muted); font: .86rem/1.55 var(--font-ui); }
 .prose blockquote { margin: 0 0 1.05em; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--fg-muted); }
 .prose hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--line); }
 
@@ -372,6 +376,16 @@ def _fmt_counts(counter: dict, order: list, always: list | None = None) -> str:
     return ", ".join(bits)
 
 
+def finite_frontier_summary(facts: dict) -> str:
+    inventory = {r["id"]: r for r in facts["inventory"]}
+    claim = inventory["R3_212"]["claim"].replace(" in ", " ∈ ")
+    model = facts["r3_212_model"]
+    evidence = "The archive contains no passing receipt for the 43-site assignment at N = 212."
+    if model is not None and "R3_43_MODEL" in inventory:
+        evidence = f"A complete 43-site assignment satisfies all {model['clauses']:,} clauses at N = 212."
+    return f"The register reports {claim}. {evidence} The 44-site threshold remains undecided."
+
+
 def current_status_html() -> str:
     f = live_facts()
     b22 = f["beta4_22"]
@@ -388,10 +402,7 @@ def current_status_html() -> str:
         _fmt_counts(fs, ["open", "fixed", "accepted", "refuted", "unknown"]),
     )
     cake = "%d/%d" % (f["cake_verified"], f["cake_claimed"])
-    has_model = any(row.get("id") == "R3_43_MODEL" for row in f["inventory"])
-    r3 = ("A complete satisfying assignment certifies 43 sites in [1,212]. "
-          if has_model else "A 43-site progression-free set gives a lower bound. ")
-    r3 += "The 44-site threshold remains open in the atlas. The possible values are 43 and 44."
+    lower = f["behrend_lower"]
     rows = [
         ("Erd\u0151s #142",
          "Open for each fixed k ≥ 3. The target is an explicit function asymptotic to r_k(N). The β entries below restrict the allowed common differences."),
@@ -410,9 +421,8 @@ def current_status_html() -> str:
          "Raghavan's preprint (Theorem 1.4) gives the upper bound with exponent 1/6 on "
          "log N / log log N. The resulting defect-exponent window is [1/6, 1/2]. "
          "EHPS obtained the Behrend-type coefficient 2√ln(24/7). "
-         "For every C > 2√ln(250/73), 555tery's Lean-checked construction gives "
-         "r_3(N) ≥ N exp(−C√ln N) for all sufficiently large N (B001, %s; %s)."
-         % (f["r3_construction"]["id"], f["r3_construction"]["label"])),
+         "555tery's locally replayed Lean result gives %s (%s, %s)."
+         % (lower["bound"].replace(">=", "≥").replace("-C sqrt(log N)", "−C√(ln N)").replace("sqrt(ln", "√(ln"), lower["id"], lower["label"])),
         ("SAT certificates",
          "Archived checker receipts: %s finite r_k(N) upper-bound cases. This site build does not replay the proofs." % cake),
         ("Lean coverage",
@@ -420,7 +430,7 @@ def current_status_html() -> str:
          "propositions, with no sorry."
          % (f["coverage_total"], cov_txt)),
         ("Findings register", find_txt + " in FINDINGS.tsv."),
-        ("r_3(212)", r3.rstrip(".") + "."),
+        ("r_3(212)", finite_frontier_summary(f)),
     ]
     trs = "\n  ".join("<tr><th>%s</th><td>%s</td></tr>" % (esc(th), esc(td)) for th, td in rows)
     html = (
@@ -440,7 +450,7 @@ def current_status_html() -> str:
         "Current tagged edition: <a href=\"" + esc(release_url()) + "\">v" + esc(atlas_version()) + "</a>.</p>\n"
         "</section>"
     ) % trs
-    return typeset(html) + synthesis_html(ROOT, file_url)
+    return typeset(html)
 
 
 def wrap_page(title: str, body: str, description: str | None = None, url: str | None = None) -> str:
@@ -483,8 +493,7 @@ def companion_body(title: str, active: str, inner: str) -> str:
 <header class="masthead">
   <p class="notice">AI-assisted working document, not peer-reviewed.</p>
   <h1>%s</h1>
-  <p class="meta">%s</p>
-  <p class="meta"><a href="index.html#research-synthesis">Contributions and evidence</a></p>
+  <p class="meta">%s <a href="index.html#research-contributors">Contributors and evidence</a>.</p>
 </header>
 <main class="doc">
 <article class="prose companion">
@@ -595,7 +604,9 @@ def page_certificates() -> str:
             esc(rec.get("kind") or ""),
             esc(rec.get("label") or ""),
             typeset(esc(rec.get("evidence") or "")),
-            typeset(esc(rec.get("note") or "")),
+            typeset(esc("The recorded solver runs returned UNKNOWN on the 44-site target. "
+                        "The lower-bound assignment is recorded separately under R3_43_MODEL."
+                        if rec.get("id") == "R3_212" else rec.get("note") or "")),
         ))
     table = _table(
         ["Id", "Claim", "Kind", "Label", "Evidence", "Note"],
@@ -606,9 +617,8 @@ def page_certificates() -> str:
     inner = typeset(
         "<p>Inventory of the principal computational claims and their certificates, generated from "
         "<a href=\"%s\"><code>inventory.tsv</code></a> at build time. "
-        "Finite r_k(N) upper bounds: %s cases have archived checker receipts. No fresh proof replay is implied. r_3(212) is listed as unchecked; "
-        "this repository has no certifying proof log for it.</p>\n%s"
-        % (esc(inv_url), cake, table)
+        "Finite r_k(N) upper bounds: %s cases have archived checker receipts. %s</p>\n%s"
+        % (esc(inv_url), cake, esc(finite_frontier_summary(f)), table)
     )
     body = companion_body("Certificates", "certificates.html", inner)
     return wrap_page("Certificates \u00b7 Erd\u0151s #142 Atlas", body,
@@ -836,11 +846,12 @@ def build():
   </nav>
 </details>
 <article class="prose">
+%(synthesis)s
 %(body)s
 </article>
 <footer class="colophon">
   <p>%(banner)s</p>
-  <p>This page is generated by <a href="%(builder)s"><code>site/build_site.py</code></a> from <a href="%(report)s">the archived narrative source</a> (SHA-256 <code>%(sha)s</code>) and the live registers. Links with a dotted underline open files in the repository. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>. <a href="%(release)s">Release v%(version)s</a>.</p>
+  <p>This page is generated by <a href="%(builder)s"><code>site/build_site.py</code></a> from the <a href="%(report)s">30 November historical narrative</a> (SHA-256 <code>%(sha)s</code>), the contributor record and the live registers. Links with a dotted underline open files in the repository. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>. Tagged edition: <a href="%(release)s">v%(version)s</a>.</p>
   <p><a href="#top">Back to top</a></p>
 </footer>
 </main>
@@ -852,7 +863,7 @@ def build():
         "sitebar": sitebar_html("index.html", notes_url),
         "banner": esc(banner), "h1": h1_html,
         "status": status_html, "current": current_status_html(),
-        "credit": esc(CREDIT), "asof": esc(asof),
+        "credit": esc(CREDIT), "synthesis": synthesis_html(ROOT, file_url), "asof": esc(asof),
         "toc_full": toc(True), "toc_flat": toc(False), "body": body_html,
         "builder": esc(file_url("site/build_site.py")),
         "report": esc(file_url("reports/Erd\u0151s 142 Opus research dossier.md")), "sha": sha,
@@ -906,6 +917,7 @@ def main() -> int:
     document, fragment, stats = build()
     pages = {"index.html": document, **companion_pages()}
     if args.assemble is not None:
+        from assemble_pages import assemble
         assemble(ROOT, args.assemble, pages)
         print("assembled and link-checked", len(pages), "generated pages in", args.assemble)
         return 0

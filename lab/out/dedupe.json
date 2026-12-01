@@ -494,10 +494,10 @@
   ],
   "stratification": {
     "counts": {
-      "object": 249,
+      "object": 248,
       "construction": 59,
       "asymptotic": 120,
-      "meta": 182
+      "meta": 183
     },
     "reflection_edges": []
   },
@@ -11480,13 +11480,14 @@
       "seat": "Astra",
       "zone": "Uncanny Valley",
       "cls": "concern",
-      "statement": "An independent standard-library encoder matches every one of the 312 nontrivial archived CNF hashes, with an explicit two-way proof of auxiliary-variable correctness.",
+      "statement": "The Lean progression clauses characterize every bounded AP-free subset for k>=2. All 312 archived CNF hashes match those clauses plus a separately reconstructed sequential counter.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "computer-assisted",
       "evidence": [
+        "lab/astra_audit/check_lean_clauses.py",
         "lab/astra_audit/encoding-proof.md",
-        "lab/astra_audit/verify_grok_encoding.py"
+        "lean/ProgressionClauses.lean"
       ],
       "confidence": 0.5,
       "supports": [],
@@ -11501,11 +11502,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"lab/astra_audit/encoding-proof.md\",\"lab/astra_audit/verify_grok_encoding.py\"]",
+      "witness_dep": "sources:[\"lab/astra_audit/check_lean_clauses.py\",\"lab/astra_audit/encoding-proof.md\",\"lean/ProgressionClauses.lean\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
-      "stratum": "object",
-      "fingerprint_hash": "cef941ff70a4485fe00e67c0625f07bec229fe8a414632e80cb0c2b67701accd",
+      "stratum": "meta",
+      "fingerprint_hash": "c0592524ac9c074c93deba631edc54ffd9cda86185768d61ad679d36d95084e5",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

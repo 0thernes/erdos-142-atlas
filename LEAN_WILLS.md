@@ -14,132 +14,132 @@ rather than editing the file, so no seat's wording is overwritten.
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
-| B021 | bounded-difference |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B022 | bounded-difference |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B023 | bounded-difference |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B043 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B044 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B052 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB01 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB02 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB03 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB04 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB06 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB07 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B032 | bounds |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B032R | bounds |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B035R | bounds |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B036 | bounds |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B037 | bounds |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B037R | bounds |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B038 | bounds |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B038R | bounds |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B041 | conjecture |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B049 | deduction |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B028 | derived |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| NTB14 | empirical |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B045 | entropy |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| AHB01 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| AHB04 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| AS13F | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| ASB03 | exact |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| ASB04 | exact |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| ASB05 | exact |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| ASB06 | exact |  | paper-only | paper-only | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| ASB08 | exact |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| ASB09 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| ASB10 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| ASB11 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| ASB12 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| ASB13 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| ASB14 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| AST422 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| AST423B | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B016 | exact |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B018 | exact |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B019 | exact |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B020 | exact |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B033 | exact |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B047 | exact |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| K5B7 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB05 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB08 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB09 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB10 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB11 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB12 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB15 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB16 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB01 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB03 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB10 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB11 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB12 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB13 | exact |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| NW6B2 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B034 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B035 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| ASA1B | exact relaxation |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| APS2B | exact separation threshold |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B017 | exact-partial |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B025 | finite ratio |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B026 | finite ratio |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B027 | finite ratio |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| APS1B | finite relaxation |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B046 | identity |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| ASB01 | lower |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B008 | lower |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B009 | lower |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B010 | lower |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B015 | lower |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B050 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB02 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB04 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB08 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB13 | numerical |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B042 | open |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB05 | sandwich |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB06 | sandwich |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NTB09 | sandwich |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B014N | strength-note |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B029 | theorem |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B029H | theorem |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B030 | theorem |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B031 | theorem |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B039 | theorem |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B039R | theorem |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B040 | theorem |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B040R | theorem |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| AC422B | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| AGRB210 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| AHB02 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| AHB03 | two-sided |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| ASB02 | two-sided |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| ASB07 | two-sided |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| ASBP1 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| ASBP2 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| GRB205 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| K5B25 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| NW6B1 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| RVB01 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| AGRB1 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| AML2B | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B001 | upper |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B002 | upper |  | unverified | unverified | BOUND_ZOO.csv | Establish the bound from the cited source or record a counterexample. |
-| B003 | upper |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B004 | upper |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B005 | upper |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B006 | upper |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B006R | upper |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B007 | upper |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B011 | upper |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B012 | upper |  | verified | verified | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B013 | upper |  | paper-only | paper-only | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| B014 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| MCB17 | upper |  | reported | reported | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
-| NTB07 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| RVB02 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | Replay the cited proof or certificate and check its hypotheses against the stated bound. |
-| B024 | window |  | derived | derived | BOUND_ZOO.csv | Check the stated bound and its hypotheses against the cited derivation. |
+| B021 | bounded-difference |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: finite_range.json |
+| B022 | bounded-difference |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: finite_range.json |
+| B023 | bounded-difference |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: erdos142-codex-computation |
+| B043 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/out/beta3_D14..18.json |
+| B044 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: erdos142-opus-computation/cross_model_audit/results_period_check_D19.json and period19.py |
+| B052 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/neon_plateau_replay/README.md |
+| MCB01 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mcode-lab/results/frontier.json; mcode-lab/results/extended_cutoffs.json; Raff and Zeilberger (2009), p. 2, https://arxiv.org/pdf/0907.2831 |
+| MCB02 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mcode-lab/results/frontier.json; mcode-lab/results/extended_cutoffs.json |
+| MCB03 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mcode-lab/results/frontier.json; mcode-lab/results/extended_cutoffs.json |
+| MCB04 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mcode-lab/results/frontier.json; mcode-lab/results/extended_cutoffs.json |
+| MCB06 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mcode-lab/results/roth_escape.json |
+| MCB07 | bounded-difference |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mcode-lab/results/roth_escape.json |
+| B032 | bounds |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Annals 2017 |
+| B032R | bounds |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2611.30110; teorth/optimizationproblems constants/4a.md |
+| B035R | bounds |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2510.19718 |
+| B036 | bounds |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
+| B037 | bounds |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Annals 2015 |
+| B037R | bounds |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ann. Math. 181 (2015) |
+| B038 | bounds |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
+| B038R | bounds |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Gowers, GAFA 11 (2001) |
+| B041 | conjecture |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ruzsa 1993 |
+| B049 | deduction |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: arXiv 2603.27045v3 Thm 1.4; seats/astra-formula-audit.md |
+| B028 | derived |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: FRONTIER.md section 3 |
+| NTB14 | empirical |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.2 |
+| B045 | entropy |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/out/entropy.json |
+| AHB01 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_heisenberg/README.md; doi:10.1007/s10623-020-00769-0 |
+| AHB04 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_heisenberg/z8_square.md; grok-dossier/tsotchke-lab/results/py_group_4ap.out |
+| AS13F | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/sparse_formal/OneThreeDensity.lean: SparseSteps.OneThree.maximum_formula |
+| ASB03 | exact |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-pair-formulas.md |
+| ASB04 | exact |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-pair-formulas.md |
+| ASB05 | exact |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-sparse-differences.md A4 |
+| ASB06 | exact |  | paper-only | paper-only | BOUND_ZOO.csv | check the paper's argument and identify the first lemma still needing a formal proof. Source: seats/astra-sparse-differences.md A5 |
+| ASB08 | exact |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-pair-formulas.md |
+| ASB09 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/lab/results/beta_exact_rust.jsonl; lab/neon_plateau_replay/README.md |
+| ASB10 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_cyclic27/README.md; lab/astra_cyclic27/strict_prefix.py; lab/astra_cyclic27/orbits.py |
+| ASB11 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_prefix_crosscheck/README.md; receipt.tsv |
+| ASB12 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_prefix_crosscheck/README.md; receipt.tsv |
+| ASB13 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_prefix_crosscheck/README.md; receipt.tsv |
+| ASB14 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_prefix_crosscheck/cutoff39.md; lab/astra_prefix_crosscheck/cutoff39.tsv |
+| AST422 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/cutoff22-future/README.md; lab/cutoff22-lower/Period78.lean; arXiv:0907.2831; priority: unverified |
+| AST423B | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/cutoff23-26/README.md; lean/Cutoff23Plateau.lean; arXiv:0907.2831; priority: unverified |
+| B016 | exact |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: OEIS b-file |
+| B018 | exact |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: OEIS b-file |
+| B019 | exact |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: OEIS b-file |
+| B020 | exact |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: OEIS b-file |
+| B033 | exact |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: folklore |
+| B047 | exact |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: erdos142-opus-computation/results |
+| K5B7 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/k5-cutoff7.md |
+| MCB05 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mcode-lab/results/roth_caps_cache.json; mcode-lab/results/roth_escape.json; erdos142-opus-computation/delta_d2rb/oeis/b304884.txt |
+| MCB08 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mega-atlas research/runs/COMB-040_erdos142_variants/results/variants.json (commit cb6b6cc) |
+| MCB09 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mega-atlas research/runs/COMB-040_erdos142_variants/results/variants.json (commit cb6b6cc) |
+| MCB10 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mega-atlas research/runs/COMB-040_erdos142_variants/results/variants.json (commit cb6b6cc) |
+| MCB11 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mega-atlas research/runs/COMB-040_erdos142_variants/results/variants.json (commit cb6b6cc) |
+| MCB12 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mega-atlas research/runs/COMB-041_tsotchke_attacks/results/comb041.json; lab/astra_heisenberg/README.md |
+| MCB15 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/comb042_replay/README.md and the pinned COMB-042 source cited there |
+| MCB16 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mega-atlas research/runs/COMB-043_nilpotent_vs_abelian/results/comb043.json; lab/astra_heisenberg/five_term.py |
+| NTB01 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (holographic_membrane_only_boundary_four) |
+| NTB03 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (parity_split_perm_monotone_3ap_free) |
+| NTB10 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (midpoint_erosion_one_step_collapse) |
+| NTB11 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md T02 (probe_behrend_horizon.py) |
+| NTB12 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.2 and 3 |
+| NTB13 | exact |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 3 |
+| NW6B2 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt |
+| B034 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
+| B035 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
+| ASA1B | exact relaxation |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: seats/astra-full-sa.md; lab/astra_sa_blocks/certificates.json |
+| APS2B | exact separation threshold |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_psd_onset/README.md |
+| B017 | exact-partial |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2606.04016 |
+| B025 | finite ratio |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab_results.json E7 |
+| B026 | finite ratio |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab_results.json E7 |
+| B027 | finite ratio |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab_results.json E7 |
+| APS1B | finite relaxation |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-psd-windows.md |
+| B046 | identity |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/out/results.json state_identity |
+| ASB01 | lower |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-sparse-differences.md A2 |
+| B008 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2406.12290 |
+| B009 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2406.12290 |
+| B010 | lower |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: PNAS 32 |
+| B015 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Rankin 1961; O'Bryant 2011; Hunter 2024 |
+| B050 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: seats/astra-constant-replay.md; github.com/555tery/quandle-orbit-series b5741cbf |
+| NTB02 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 and 2.2 |
+| NTB04 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 and 2.2 |
+| NTB08 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (syndetic_gap_size_lb) and 2.2 |
+| MCB13 | numerical |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mega-atlas research/runs/COMB-041_tsotchke_attacks (COMB-041 NOTES.md) |
+| B042 | open |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: erdosproblems.com/142 |
+| NTB05 | sandwich |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (klein_bottle_half_interval_valid) |
+| NTB06 | sandwich |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 and 2.2 |
+| NTB09 | sandwich |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.2 and 3 |
+| B014N | strength-note |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: B011, B012, B013, B014 |
+| B029 | theorem |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv:2007.03528 |
+| B029H | theorem |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: openai/math@adc7f124, lean/docs/159.md and lean/ComparatorChallenges/ErdosReciprocal.lean |
+| B030 | theorem |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: erdosproblems.com/140 |
+| B031 | theorem |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: Acta Arith. 27 |
+| B039 | theorem |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: Annals 2017 |
+| B039R | theorem |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: J. Anal. Math. 57 (1991); Ann. Math. 175 (2012) |
+| B040 | theorem |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: JAMS 2009 |
+| B040R | theorem |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2502.17655 |
+| AC422B | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/cutoff22-23-55/README.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt; grok-dossier/lean-core/GrokFinite.lean; AC422V |
+| AGRB210 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt; grok-dossier/lean-core/GrokFinite.lean; GR210 |
+| AHB02 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_heisenberg/five.md |
+| AHB03 | two-sided |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: doi:10.1007/s10623-010-9398-4, Theorem 7 and spectra; lab/astra_heisenberg/five.md |
+| ASB02 | two-sided |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-sparse-differences.md A1 |
+| ASB07 | two-sided |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-sparse-differences.md A6 |
+| ASBP1 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_phase_breaks/README.md; lab/astra_step27_lower/README.md |
+| ASBP2 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_phase_breaks/README.md |
+| GRB205 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lean-core/GrokFinite.lean; GR205 |
+| K5B25 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/k5-cutoff25.md |
+| NW6B1 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_prefix_crosscheck/cutoff52-lower.md |
+| RVB01 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/verify_witnesses.py |
+| AGRB1 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N23.json; lab/atlas_review_20261130/SA_BLOCKS.md |
+| AML2B | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_multilag/local_result.json; lab/astra_multilag/README.md |
+| B001 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2603.27045v3 Thm 1.4 |
+| B002 | upper |  | unverified | unverified | BOUND_ZOO.csv | check the source argument or record a counterexample before upgrading the claim. Source: Zenodo 24643030 |
+| B003 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2309.02353 |
+| B004 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2302.05537 |
+| B005 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2007.03528 |
+| B006 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: Ann. Math. 174 |
+| B006R | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ann. Math. 174 (2011) 619-636; quoted with (log log N)^6 in arXiv 2302.05537 introduction |
+| B007 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: J. London Math. Soc. 28 |
+| B011 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: Mathematika 63 |
+| B012 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2402.17995 |
+| B013 | upper |  | paper-only | paper-only | BOUND_ZOO.csv | check the paper's argument and identify the first lemma still needing a formal proof. Source: OpenAI Math family 159 |
+| B014 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/OAI/.../Model.lean |
+| MCB17 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: lab/astra_heisenberg/coset_relaxation.md; lab/astra_heisenberg/CosetCounterexample.lean; lab/astra_heisenberg/CosetRelaxation.lean |
+| NTB07 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (omega_dual_fiber_3ap_free) |
+| RVB02 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/SA_BLOCKS.md |
+| B024 | window |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: ATLAS section 1 |
 
 ## certificate - 10 rows
 
@@ -151,7 +151,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | CYC_K4_D22 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
 | R3_212 |  |  | reported | reported | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | R3_43_MODEL |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
-| SAT312 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as the standing certificate for the 312 finite upper bounds; replay it on every release and extend the separate encoding audit to the remaining families |
+| SAT312 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | replay the 312 finite upper-bound certificates; formalize the remaining cardinality and DIMACS obligations after the progression-clause theorem |
 | SA_R2 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates |
 | SA_R2_GROK |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | W20_34 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
@@ -272,7 +272,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | REG01 | bug | Meta | fixed | verified | FINDINGS.tsv | commit the regenerated register; add a CI git-diff fixed-point step |
 | S01 | bug | Illogical | open | verified | FINDINGS.tsv | add 3 <= k |
 | S21 | bug | Illogical | open | proof-checked | FINDINGS.tsv | add 3<=k |
-| AAR10 | concern | Uncanny Valley | accepted | computer-assisted | FINDINGS.tsv | track witness, formula and proof verification separately |
+| AAR10 | concern | Uncanny Valley | accepted | computer-assisted | FINDINGS.tsv | formalize both directions of the sequential counter and its DIMACS serialization |
 | ADBL3 | concern | Distorted | accepted | derived | FINDINGS.tsv | exclude isolated losses using the actual progression constraints |
 | AS06 | concern | Unknown | accepted | paper-only | FINDINGS.tsv | external computation not locally replayed |
 | AX16 | concern | Bizarre | open | computer-assisted | FINDINGS.tsv | extend N; test the GOE ratio and entanglement scaling |
@@ -770,11 +770,11 @@ rather than editing the file, so no seat's wording is overwritten.
 | Cor54_strictness | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | discharge the certificate hypotheses and the 45..210 window, or import the Python finite check as a trusted step |
 | Erdos142_regularly_varying | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | state the intended function class as an explicit hypothesis and check the regularly varying representative against the exact values |
 | Erdos142_unconstrained | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | retire the tautological form: it is not the intended problem, so the placeholder should be dropped in favour of the function-class version |
-| Lemma5_12 | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove the two open conjuncts - subadditivity of U and r_3(N) at most U(N); the two numerical bounds are already proved in GrokU |
+| Lemma5_12 | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | use the checked subadditivity theorem and finish the integral-point comparison r_3(N) at most U(N) |
 | Prop5_8 | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove the analytic claim that r_3(N)/r_m(N) tends to zero for every m at least 65 under the stated Raghavan hypothesis, or restate the row as a conditional statement |
 | Thm5_13 | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove U(N) below N/2 for N at least 17 from the dual certificates, and the limit bound from subadditivity |
 | Thm5_4 | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | state the finite certificate inequality as a decidable proposition and add a kernel checker for the ten-million-state certificates |
-| U_subadditive | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove subadditivity of the second-round Sherali-Adams value in GrokU, or carry it as an explicit hypothesis wherever it is used |
+| U_subadditive | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | replay the subadditivity proof in GrokU and apply it in Lemma 5.12 |
 | beta4_27_eq | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | decide whether the four-term cutoff 27 density is exactly 11/27 by searching for a period-27 equality witness, or record the strict inequality |
 | r3_212_in_window | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | produce a checkable proof for r_3(212) in 43 or 44; both solvers returned UNKNOWN after four hours, so a proof-producing rerun needs a longer budget |
 | r3_le_U | lean-open | Formalisation | open | statement | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove r_3(N) at most U(N) with an integral-point argument for the linear programme value |
@@ -814,7 +814,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | P5.22 | lean | P1 §5 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: game-tree search output; same obstacle as 5.21 |
 | P5.7 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: beta3(12) itself rests on the certificate verifier |
 | P5.8 | lean | P1 §5 | statement | reported | grok-dossier/lean-coverage/coverage.tsv | supply the proof, or state the missing input as an explicit hypothesis and record it as a conditional claim The note says: depends on an unrefereed analytic bound; proof needs real-analysis estimates not yet written |
-| RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: cake_lpr is HOL4-verified but outside Lean; the CNF encoder is trusted |
+| RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Lean proves the progression-clause semantics for subsets of the interval (Erdos142Sat.satisfies_rows_iff_apFree). The cardinality encoding and DIMACS serialization remain outside that proof. The upper-bound receipts use the HOL4-verified cake_lpr. |
 | T5.10 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: the matching dual (upper) certificate is checked in exact rationals by Python, not Lean |
 | T5.11 | lean | P1 §5 | open | reported | grok-dossier/lean-coverage/coverage.tsv | review the row and record the next move The note says: The external rational certificates in lab/astra_psd_onset and lab/astra_psd_cut establish the threshold and bound the first separated value. A Lean proof of the separation theorem is open. |
 | T5.13 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Neon and Eshkol check the rational duals externally. The SA value and subadditivity are defined in Lean (L5.12). A general dual-certificate checker for this LP is open. |
@@ -1320,11 +1320,12 @@ Colliding identifiers: **18**.
 | fix | 31 |
 | extend | 31 |
 | state | 31 |
+| re-derive | 31 |
 | record | 31 |
 | cite | 31 |
-| prove | 31 |
 | search | 31 |
 | compute | 31 |
+| prove | 31 |
 | wait | 31 |
 | test | 31 |
 | build | 31 |

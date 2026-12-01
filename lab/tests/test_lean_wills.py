@@ -84,8 +84,7 @@ class LeanWillTests(unittest.TestCase):
         sections = [line for line in LW.render(rows).splitlines() if line.startswith("## ")]
         self.assertIn(f"## finding - {len(findings)} rows, {count} marked open", sections)
         self.assertFalse(any("open" in h for h in sections if h.startswith("## bound -")))
-        self.assertTrue(all(row["next"].startswith(("Replay ", "Establish ", "Check "))
-                            for row in rows if row["kind"] == "bound"))
+        self.assertTrue(all("Source: " in row["next"] for row in rows if row["kind"] == "bound"))
 
     def test_identifiers_are_unique_within_a_kind(self) -> None:
         """Two registers may share an identifier; one register may not."""
@@ -119,6 +118,13 @@ class LeanWillTests(unittest.TestCase):
         self.assertGreater(len(traces), 300, "the SAT archive was not read")
         for row in traces:
             self.assertIn(row["status"], ("verified", "unverified"))
+
+    def test_bound_actions_use_the_named_source_and_evidence_status(self) -> None:
+        row = {"shape": "power of a logarithm", "source": "Lemma 3", "label": "unverified"}
+        self.assertIn("before upgrading", LW._bound_will(row))
+        self.assertIn("Lemma 3", LW._bound_will(row))
+        self.assertNotEqual(LW._bound_will(row), row["shape"])
+        self.assertIn("replay", LW._bound_will({**row, "label": "proof-checked"}))
 
 
 if __name__ == "__main__":

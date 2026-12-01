@@ -57,6 +57,10 @@ The rate is 5\%, N<=24.""", [(3, "ascii-Erdos"), (4, "ascii-operator")], tex=Tru
                    [(2, "double-question"), (2, "ascii-Erdos"),
                     (3, "replacement-char"), (3, "ascii-operator")])
 
+    def test_typeset_filenames_and_link_labels(self):
+        self.check(r"\texttt{Erdos-\allowbreak{}142.pdf} and \href{Erdos}{Erdos}.",
+                   [(1, "ascii-Erdos")], tex=True)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -53,7 +53,7 @@ VERBS = (
 # Dispositions for sources this seat does not own.
 # ---------------------------------------------------------------------------
 _CERT_WILL = {
-    "SAT312": "keep as the standing certificate for the 312 finite upper bounds; replay it on every release and extend the separate encoding audit to the remaining families",
+    "SAT312": "replay the 312 finite upper-bound certificates; formalize the remaining cardinality and DIMACS obligations after the progression-clause theorem",
     "SA_R2": "keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates",
 }
 
@@ -61,8 +61,8 @@ _CERT_WILL = {
 # Each entry names the smallest move that closes it.
 _CHALLENGE_WILL = {
     "Prop5_8": "prove the analytic claim that r_3(N)/r_m(N) tends to zero for every m at least 65 under the stated Raghavan hypothesis, or restate the row as a conditional statement",
-    "Lemma5_12": "prove the two open conjuncts - subadditivity of U and r_3(N) at most U(N); the two numerical bounds are already proved in GrokU",
-    "U_subadditive": "prove subadditivity of the second-round Sherali-Adams value in GrokU, or carry it as an explicit hypothesis wherever it is used",
+    "Lemma5_12": "use the checked subadditivity theorem and finish the integral-point comparison r_3(N) at most U(N)",
+    "U_subadditive": "replay the subadditivity proof in GrokU and apply it in Lemma 5.12",
     "r3_le_U": "prove r_3(N) at most U(N) with an integral-point argument for the linear programme value",
     "Thm5_4": "state the finite certificate inequality as a decidable proposition and add a kernel checker for the ten-million-state certificates",
     "Cor54_strictness": "discharge the certificate hypotheses and the 45..210 window, or import the Python finite check as a trusted step",
@@ -187,6 +187,21 @@ def _risk_will(row: dict[str, str]) -> str:
     if residual in ("\u2014", "-", ""):
         return "keep as an accepted risk with no residual and re-check it if the mitigation changes"
     return "close the residual - %s - for the risk %s" % (residual, risk)
+
+
+def _bound_will(row: dict[str, str]) -> str:
+    """Tie a next check to the specific bound's evidence and its present status."""
+    actions = {
+        "proof-checked": "replay the cited proof and compare its hypotheses with this bound",
+        "computer-assisted": "replay the finite computation and check which hypotheses extend the bound beyond the computed cases",
+        "reported": "locate the exact source statement and check the quantifiers, constants and range",
+        "paper-only": "check the paper's argument and identify the first lemma still needing a formal proof",
+        "unverified": "check the source argument or record a counterexample before upgrading the claim",
+        "derived": "re-derive the bound from its cited premises, including the direction of each inequality",
+        "verified": "check the stated bound against its cited evidence when its source or scope changes",
+    }
+    action = actions.get(row.get("label"), "review the source and identify the evidence needed for this bound")
+    return f"{action}. Source: {row['source']}"
 
 
 def norm(value: str) -> str:
@@ -381,15 +396,7 @@ def collect() -> tuple[list[dict[str, str]], list[str]]:
             if kind == "finding":
                 nxt = row.get("next") or ""
             elif kind == "bound":
-                # Shape describes the bound (for example "period 177").
-                # The evidence label determines the work still to do.
-                label = norm(row["label"])
-                if label in {"proof-checked", "verified", "computer-assisted"}:
-                    nxt = "Replay the cited proof or certificate and check its hypotheses against the stated bound."
-                elif label in {"conjecture", "speculation", "unverified"}:
-                    nxt = "Establish the bound from the cited source or record a counterexample."
-                else:
-                    nxt = "Check the stated bound and its hypotheses against the cited derivation."
+                nxt = _bound_will(row)
             else:
                 # the certificate inventory has no disposition column of its own; the
                 # ledger assigns one from the kind and the label, so the file is

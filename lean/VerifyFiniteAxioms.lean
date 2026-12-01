@@ -1,7 +1,12 @@
 import FiniteFrontier
 import SatPrefixCounter
+import ProgressionClauses
+import SaturationCensusCriterion
 
--- Kernel-checked finite facts: no `sorryAx`, no axioms beyond the kernel.
+-- These reports distinguish core reductions from the classical foundations of the general lemmas.
+#print axioms Erdos142Sat.satisfies_rows_iff_apFree
+#print axioms Erdos142Sat.outside_interval_counterexample
+#print axioms SaturationCensus.maximal_iff_free_and_blocked
 #print axioms Erdos142Finite.period28_free_27
 #print axioms Erdos142Finite.period28_fails_28
 #print axioms Erdos142Finite.period28_ones
