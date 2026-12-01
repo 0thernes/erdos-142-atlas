@@ -64,6 +64,24 @@ h1 { margin: 0; max-width: 24em; font: 700 clamp(1.75rem, 1.15rem + 2.4vw, 2.75r
 img.fig { display: block; max-width: min(100%, 52rem); height: auto; margin: .6rem 0 1.2rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
 .companion { max-width: var(--measure); }
 .companion h1 { margin-bottom: .4rem; }
+
+.diagram { width: 100%; height: auto; margin: 1.1rem 0 .3rem; display: block; }
+.diagram .axis { stroke: var(--line); stroke-width: 1; }
+.diagram .series { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.diagram .dot { fill: var(--accent); }
+.diagram .tick { fill: var(--fg-muted); font: 400 .68rem var(--font-ui); }
+.diagram .axlabel { fill: var(--fg-muted); font: 400 .74rem var(--font-ui); text-anchor: middle; }
+.tally { list-style: none; margin: .6rem 0 1.5rem; padding: 0; columns: 2; column-gap: 2rem; }
+.tally li { display: flex; gap: .55rem; align-items: baseline; break-inside: avoid; font: 400 .9rem/1.7 var(--font-ui); }
+.tally .n { font-variant-numeric: tabular-nums; color: var(--accent); min-width: 2.8rem; text-align: right; }
+.principles { padding-left: 1.35rem; margin: .8rem 0 1.4rem; }
+.principles li { margin-bottom: .95rem; }
+.principles .head { font-weight: 600; color: var(--fg); margin: 0 0 .15rem; }
+table.ladder { width: 100%; border-collapse: collapse; font: 400 .86rem/1.5 var(--font-ui); margin: .7rem 0 1.3rem; }
+table.ladder th, table.ladder td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.ladder th { color: var(--fg-muted); font-weight: 600; font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; }
+table.ladder caption { caption-side: bottom; color: var(--fg-muted); font: 400 .78rem/1.5 var(--font-ui); padding-top: .55rem; text-align: left; }
+
 .meta { margin: 0; max-width: 92ch; color: var(--fg-muted); font: 400 .82rem/1.55 var(--font-ui); }
 
 .layout { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 2.75rem; align-items: start; }
@@ -146,6 +164,8 @@ table code { font-size: .92em; }
     <a href="lean.html">Lean</a>
     <a href="certificates.html">Certificates</a>
     <a href="atlas.html">Atlas</a>
+    <a href="diagrams.html">Diagrams</a>
+    <a href="principles.html">Principles</a>
     <a href="https://github.com/0thernes/erdos-142-atlas">Repository</a>
     <a href="https://github.com/0thernes/erdos-142-atlas/tree/main/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier">Registers and notes</a>
     <a href="white-paper/ERDOS_142_ATLAS.html">White paper</a>

@@ -38,6 +38,33 @@ VERBS = (
 )
 
 
+_CERT_WILL = {
+    "SAT312": "keep as the standing certificate for the 312 finite upper bounds; replay it on every release and extend the separate encoding audit to the remaining families",
+    "SA_R2": "keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates",
+}
+
+
+def _certificate_will(row: dict[str, str]) -> str:
+    """A disposition for a certificate row, derived from its kind and label.
+
+    The certificate inventory is another seat's file, so the ledger assigns the
+    disposition rather than editing it.  Every row therefore has a lean will
+    without any seat's wording being overwritten.
+    """
+    ident = (row.get("id") or "").strip()
+    if ident in _CERT_WILL:
+        return _CERT_WILL[ident]
+    label = norm(row.get("label") or "")
+    kind = norm(row.get("kind") or "")
+    if label.startswith("verified"):
+        return "keep as a standing certificate; re-verify it on every release and cite it from the bound it supports"
+    if "computer" in label or "computer" in kind:
+        return "keep as a computer-assisted certificate; re-verify it and record the exact claim it supports"
+    if "claimed" in label or "conject" in label:
+        return "promote to a certificate or record it as an open claim with its own lean will"
+    return "review it: decide whether it becomes a standing certificate or is retired, and record the decision"
+
+
 def norm(value: str) -> str:
     return re.sub(r"\s+", " ", (value or "").strip().lower()).rstrip(".")
 
@@ -55,10 +82,19 @@ def collect() -> tuple[list[dict[str, str]], list[str]]:
     for path, delimiter, kind in (
         (ROOT / "FINDINGS.tsv", "\t", "finding"),
         (ROOT / "BOUND_ZOO.csv", ",", "bound"),
+        (ROOT / "grok-dossier" / "certs" / "inventory.tsv", "\t", "certificate"),
     ):
         for row in read_rows(path, delimiter):
             ident = (row.get("id") or "").strip()
-            nxt = row.get("next") if kind == "finding" else (row.get("shape") or "")
+            if kind == "finding":
+                nxt = row.get("next") or ""
+            elif kind == "bound":
+                nxt = row.get("shape") or ""
+            else:
+                # the certificate inventory has no disposition column of its own; the
+                # ledger assigns one from the kind and the label, so the file is
+                # cited rather than rewritten.
+                nxt = _certificate_will(row)
             rows.append({"id": ident, "kind": kind,
                          "cls": (row.get("class") or row.get("type") or ""),
                          "zone": row.get("zone") or "",

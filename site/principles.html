@@ -1,0 +1,49 @@
+<div class="page" id="top" lang="en">
+<div class="inner">
+<div class="sitebar">
+  <a class="brand" href="index.html">Erdős #142 Atlas</a>
+  <nav aria-label="Site">
+    <a href="index.html">Dossier</a>
+    <a href="papers.html">Papers</a>
+    <a href="lean.html">Lean</a>
+    <a href="certificates.html">Certificates</a>
+    <a href="atlas.html">Atlas</a>
+    <a href="diagrams.html">Diagrams</a>
+    <a href="principles.html" aria-current="page">Principles</a>
+    <a href="https://github.com/0thernes/erdos-142-atlas">Repository</a>
+    <a href="https://github.com/0thernes/erdos-142-atlas/tree/main/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier">Registers and notes</a>
+    <a href="white-paper/ERDOS_142_ATLAS.html">White paper</a>
+  </nav>
+</div>
+<header class="masthead">
+  <p class="notice">AI-assisted working document, not peer-reviewed.</p>
+  <h1>Principles</h1>
+  <p class="meta">Directed by Alexander S. Donahue (0thernes). A multi-AI collaboration, not the work of any single model. The 30 November 2026 narrative was drafted in a Claude Opus 5.5 workflow; later results, and the generated status preamble, come from every evidenced lane.</p>
+  <p class="meta">Contributing AI lanes, with evidence in this repository: Grok / Grok Bot; Astra (GPT); Neon 4 (Gemini); Opus (Claude), with Antigravity as the platform for the Opus seat; Fable; OpenCode Go / GLM 5.3 Abliterated Max; MiniMax (MCode); and Codex. DeepSeek is listed per the project director; this repository has no separate DeepSeek research artefacts.</p>
+</header>
+<main class="doc">
+<article class="prose companion">
+<h2>Principles</h2>
+<p>The operating rules of this repository. They are not aspirations: each one is enforced by a script, a test or a build rule.</p>
+<ol class="principles">
+<li><p class="head">The register is the source of truth.</p><p>Every claim about the frontier lives in a generated register row with an id, a class, an evidence pointer, a status and a label. Prose may summarise a register row; it may not contradict one, and it may not introduce a figure that the register does not contain.</p></li>
+<li><p class="head">Nothing is a proof until something replays it.</p><p>A number is a result when a second implementation recomputes it from the same statement, not when one implementation prints it. Two independent routes are the unit of evidence; a third that agrees is a bonus, a disagreement is a finding.</p></li>
+<li><p class="head">Every claim carries a tier and a class.</p><p>The ten classes (bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot) say what kind of thing a row is. The labels (verified, proof-checked, computer-assisted, derived, reported, paper-only, conjecture, speculation, unverified) say how much weight it carries. &#x27;Verified&#x27; on a value means three separate things - the density is right, the certificate is sound, the witness is tight - and the third is checked separately.</p></li>
+<li><p class="head">Every row carries a lean will.</p><p>The next column is the smallest concrete move that would close, sharpen or retire the row. A question with no owner is a question nobody owns, so the ledger is generated and the test suite refuses a register in which any row lacks a disposition.</p></li>
+<li><p class="head">The build never blocks a commit.</p><p>CI reports; it does not gate. A failed audit is information, not a veto, because a gated pipeline gets switched off and then nothing is checked at all.</p></li>
+<li><p class="head">The generators own the generated files.</p><p>Tables, manifests, the paper, the site and the ledger are built from the sources by script. Editing a generated file by hand is a defect, and the fixed-point checks exist to catch it.</p></li>
+<li><p class="head">Fixpoint discipline: commit the inputs, then build.</p><p>A publication artefact records the state it was built from. The build refuses to run against inputs that differ from a committed revision, so a pack can never claim a provenance it does not have.</p></li>
+<li><p class="head">Prior art is credited before novelty is claimed.</p><p>The novelty gate runs before a word like &#x27;new&#x27;, &#x27;first&#x27; or &#x27;unique&#x27; may be written, because the boundary between a rediscovery and a discovery is exactly where these projects go wrong.</p></li>
+<li><p class="head">Negative results are kept, and shown.</p><p>A refuted claim stays in the register with its refutation attached, and the dead ends are listed next to the wins. A method that only reports what worked cannot be audited.</p></li>
+<li><p class="head">Merge by meaning, not by name.</p><p>Two rows are the same finding when they say the same thing about the same object; the merge pass compares content, and every seat&#x27;s row keeps a traceable id so the merge is reversible.</p></li>
+<li><p class="head">The narrative is frozen; the status is live.</p><p>The dossier records the reasoning as it stood on a date. The status shown on the site is regenerated from the registers, so the two can never disagree silently.</p></li>
+<li><p class="head">Nothing here improves a bound on r_k(N).</p><p>The problem is open. The frontier this atlas maintains is a set of exact values, exact certificates and exact gaps - a map of the answer&#x27;s absence, with the errors kept.</p></li>
+</ol>
+</article>
+<footer class="colophon">
+  <p>AI-assisted working document, not peer-reviewed. Generated by <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/site/build_site.py"><code>site/build_site.py</code></a> from the live registers at this revision.</p>
+  <p><a href="index.html">Back to the research dossier</a> · <a href="#top">Back to top</a></p>
+</footer>
+</main>
+</div>
+</div>
