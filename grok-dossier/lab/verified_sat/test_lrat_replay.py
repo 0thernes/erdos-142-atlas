@@ -23,6 +23,15 @@ CASES = {replay.key(SOURCE): SOURCE}
 
 
 class TestReplay(unittest.TestCase):
+    def test_drup_bytes_for_empty_and_nonempty_proofs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "proof.drup"
+            replay.write_drup(path, [])
+            self.assertEqual(path.read_bytes(), b"\n")
+            self.assertEqual(replay.sha(path), replay.rows()[(3, 4, 3)]["proof_sha256"])
+            replay.write_drup(path, ["2 0", "0"])
+            self.assertEqual(path.read_bytes(), b"2 0\n0\n")
+
     def test_exact_success_status_only(self):
         for code, status in [(1, "s VERIFIED"), (0, "s VERIFIED UNSAT"),
                              (0, "s NOT VERIFIED"), (0, "s VERIFIED\ns ERROR"),

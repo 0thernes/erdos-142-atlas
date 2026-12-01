@@ -1,6 +1,6 @@
 # Document map
 
-Source: 73f7bfc8a7fbd32034b96c74e791fae39a622684.
+Source: 502db2bb4c0cab94b21ee2032c8a8cbaca5292db.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -165,6 +165,7 @@ Source: 73f7bfc8a7fbd32034b96c74e791fae39a622684.
 - `grok-dossier/lean-ci/results_box_2026-11-30.txt` — RESULT opus-dossier/lean/Opus142Vacuity.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
 - `grok-dossier/lean-ci/results_box_2026-11-30_r4.txt` — RESULT opus-dossier/lean/Opus142Vacuity.lean rc=0 errors=0 sorry_warnings=0 sorryAx_theorems=0
 - `grok-dossier/lean-coverage/COVERAGE.md` — Lean coverage of P1 statements and errata
+- `grok-dossier/lean-coverage/WILLS.md` — Lean wills for formalizable items still short of a complete proof
 - `grok-dossier/novelty_gate_baseline.txt` — Grok novelty gate baseline: rows grandfathered on creation of the gate (fix them, then delete the line).
 - `grok-dossier/pages/README.md` — Current-status site generator (Grok seat)
 - `grok-dossier/tools/report_table.md` — | id | class | finding | evidence | next | label |
