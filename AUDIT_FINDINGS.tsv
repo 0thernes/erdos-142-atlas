@@ -6,7 +6,7 @@ AU04	concern	Byte-identical copies can have different evidentiary roles.	AUDIT_R
 AU05	error	0 register rows violate the class, status or evidence-label vocabulary.	FINDINGS.tsv and BOUND_ZOO.csv	Replay the registry-schema test.	fixed	computer-assisted
 AU06	blindspot	537 Markdown and text documents indexed. The census measures source coverage; semantic review is claim-specific.	AUDIT_DOC_MAP.md	Review each research claim against its identified evidence.	open	computer-assisted
 AU07	issue	The largest file is white-paper/ERDOS_142_ATLAS.pdf.	Inventory byte counts	Use the document map to navigate the source.	accepted	computer-assisted
-AU08	hole	1202 text lines mention sorry across 263 files, including quotations and reports.	Inventory sorry column	Use the Lean axiom audit to identify proof dependencies.	accepted	computer-assisted
+AU08	hole	1203 text lines mention sorry across 263 files, including quotations and reports.	Inventory sorry column	Use the Lean axiom audit to identify proof dependencies.	accepted	computer-assisted
 AU09	gap	86 standalone TODO, FIXME or XXX markers across 36 text files.	Inventory todo column	Classify open items at their sources.	open	computer-assisted
 AU10	dilemma	The saved claim graph reports 0 schema violations.	lab/out/dedupe.json counts.schema_violations	Regenerate the graph and compare its receipt.	fixed	computer-assisted
 AU11	concern	10 of 10 academic edition formats present.	white-paper/	Run the independent edition verifier to check contents.	fixed	computer-assisted

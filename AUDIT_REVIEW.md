@@ -1,8 +1,8 @@
 # Repository source audit
 
-Source: 49309abc78526137eab4eb482702d2324e851eea.
+Source: 502db2bb4c0cab94b21ee2032c8a8cbaca5292db.
 
-**1,716 paths**, 60,645,201 bytes, 411,938 decoded text lines, 538,220 Python tokens. 4 file diagnostics. The registers contain 569 findings and 126 bounds.
+**1,716 paths**, 60,646,645 bytes, 411,945 decoded text lines, 538,220 Python tokens. 4 file diagnostics. The registers contain 569 findings and 126 bounds.
 
 Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records the original SHA-256. Text-only entries received an encoding and line scan. Python was compiled and tokenized without executing it. CSV and TSV checks establish quoting syntax. The document pass parses YAML streams and walks the PDF page trees. Image assets receive byte hashes here. The [publication checks](docs/research/EDITION_CHECKS.md) and [Lean builds](FORMALIZATION.md) exercise those artifacts separately. A file passing these checks still needs mathematical review of its claims.
 
@@ -10,7 +10,7 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 
 | Folder | Paths | Bytes | Text lines |
 |---|---:|---:|---:|
-| (root) | 75 | 3,383,165 | 21,383 |
+| (root) | 75 | 3,384,609 | 21,390 |
 | .cursor | 1 | 754 | 18 |
 | .github | 12 | 29,101 | 716 |
 | LICENSES | 1 | 149 | 1 |

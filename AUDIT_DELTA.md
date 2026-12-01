@@ -1,6 +1,6 @@
 # Change in inventory coverage
 
-Comparison with the inventory deposited at `49309abc78526137eab4eb482702d2324e851eea`. [New inventory and source revision](AUDIT_REVIEW.md)
+Comparison with the inventory deposited at `502db2bb4c0cab94b21ee2032c8a8cbaca5292db`. [New inventory and source revision](AUDIT_REVIEW.md)
 
 Added and removed paths describe the difference between the two inventories. Earlier working-tree inventories included local files outside the published Git snapshot. A change in coverage can also reflect the scanner's recognition of additional source formats.
 
@@ -8,7 +8,7 @@ Added and removed paths describe the difference between the two inventories. Ear
 |---|---:|---:|---:|
 | Files | 1710 | 1716 | +6 |
 | MB | 60.59 | 60.65 | +0.06 |
-| Text lines | 411,057 | 411,938 | +881 |
+| Text lines | 411,057 | 411,945 | +888 |
 | Added paths | — | 6 | |
 | Removed paths | — | 0 | |
 
