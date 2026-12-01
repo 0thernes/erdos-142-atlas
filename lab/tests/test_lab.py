@@ -22,6 +22,13 @@ class AtlasOutputs(unittest.TestCase):
             raise unittest.SkipTest(f"missing {RESULTS}; run: python lab/analysis.py")
         cls.data = json.loads(RESULTS.read_text(encoding="utf-8"))
 
+    def test_generated_files_use_lf(self) -> None:
+        for name in ("beta3.csv", "results.json", "summary.md"):
+            with self.subTest(name=name):
+                data = (OUT / name).read_bytes()
+                self.assertGreater(data.count(b"\n"), 0)
+                self.assertEqual(data.count(b"\r"), 0, "expected LF line endings")
+
     # -- exact values -----------------------------------------------------
     def test_exact_last_values(self) -> None:
         expected = {"3": (211, 43), "4": (142, 58), "5": (115, 67), "6": (147, 95)}

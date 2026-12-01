@@ -299,9 +299,9 @@ results = {
     "state_identity": state_identity,
     "dedupe": dedupe,
 }
-(OUT / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+(OUT / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8", newline="\n")
 
-with (OUT / "beta3.csv").open("w", encoding="utf-8") as f:
+with (OUT / "beta3.csv").open("w", encoding="utf-8", newline="\n") as f:
     f.write("D,beta,beta_float,period,vertices,edges,first_progression_step\n")
     for row in beta_rows:
         if "beta" in row:
@@ -342,7 +342,7 @@ lines.append("- Naive merge by value collapses 13 distinct constraint families i
 lines.append(f"- Dilates: {dedupe['dilates']}.")
 lines.append("\n## Caveat\n")
 lines.append("The exact values are a finite-size regime; they cannot discriminate between Behrend-type and Kelley–Meka-type growth. The D-flow fit is small-D only (D≤13) and is a signpost, not a proof.")
-(OUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+(OUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 print(json.dumps({"exact": {str(k): {"last_N": exact[k]["last_N"], "last_value": exact[k]["last_value"]} for k in exact},
                   "pre": pre, "dyadic": dyadic, "ratios": ratios, "salem": salem,
