@@ -30,7 +30,10 @@ ROOT = SUITE.parents[1]
 MATH_RULES = [
     ("Unicode symbol in math", re.compile(r"[≤≥−→←≠≈×·…βαδθσπ∞∑√]")),
     ("function name without backslash in math", re.compile(r"(?<![\\a-zA-Z])(?:log|exp|lim|liminf|limsup|inf|sup|max|min)(?![a-zA-Z])")),
+    ("\\ln in math (notation: \\log is natural)", re.compile(r"\\ln(?![a-zA-Z])")),
+    ("ambiguous multi-digit log base (write \\log_{b} x)", re.compile(r"\\log_[0-9][0-9]")),
 ]
+LINK = re.compile(r"\]\(([^)\s]+)\)")
 PLAIN_RULES = [
     ("repeated word", re.compile(r"\b(the|a|an|of|to|in|is|and|for)\s+\1\b", re.I)),
     ("hyphen as minus sign", re.compile(r"(?:^|(?<=[\s(=]))-(?=\d)")),
@@ -80,6 +83,11 @@ def lint(paths, profile="paper"):
             for mtxt in maths(nocode):
                 for name, rx in (MATH_RULES if profile == "paper" else MATH_RULES[1:]):
                     for m in rx.finditer(mtxt): hit(name, mtxt, m)
+            for m in LINK.finditer(line):
+                target = m.group(1).split("#")[0]
+                if not target or target.startswith(("http", "mailto:")): continue
+                if not any((b / target).exists() for b in (p.parent, SUITE, ROOT)):
+                    hits.append((rel, n, "broken relative link", target))
             for m in PATH.finditer(line):
                 path = m.group(1)
                 if "*" in path or path.startswith(("http", "../", "/")): continue  # absolute paths are machine-local

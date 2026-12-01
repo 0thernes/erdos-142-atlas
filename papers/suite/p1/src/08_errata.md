@@ -35,7 +35,7 @@ This section lists every error we know of in the literature as used by the atlas
 | E12 | BOUND_ZOO NTB11 | wrong integer for $27^{11}$ | **fixed** (BOUND_ZOO.csv:88 now prints 5,559,060,566,555,523) |
 | E13 | EXPERIMENTS E2 | twin sets allow $A=B$ | **fixed** (disjoint version now treated) |
 | E14 | FIDELITY row 14 | 11 values for 17 $N$ | **fixed** (full list given) |
-| E15 | ATLAS, HYPOTHESES | Salem–Spencer "two limits" | **fixed** (limit-point set $[1,2^{\log_32}]$ in ATLAS:352, :475, HYPOTHESES:31, :110) |
+| E15 | ATLAS, HYPOTHESES | Salem–Spencer "two limits" | **fixed** (limit-point set $[1,2^{\log_3 2}]$ in ATLAS:352, :475, HYPOTHESES:31, :110) |
 
 Net: 11 of 15 fixed, 4 partly fixed, none wholly open (E07, E08, E10, E11 have residual sentences).
 

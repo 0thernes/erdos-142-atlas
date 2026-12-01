@@ -89,13 +89,13 @@ $$\lim_{N\to\infty}\frac{U(N)}N=\inf_N\frac{U(N)}N\le\frac{U(26)}{26}\le\frac{12
 
 ## Constructions
 
-**Proposition 5.15 (the integer-dimension "ripple" is not real).** Let $g(d)=d\ln2+2\ln N/d$, the leading log-loss of Behrend's construction as a function of the dimension, minimised at $d^*=\sqrt{2\ln N/\ln2}$ with $g(d^*)=2\sqrt{2\ln2\,\ln N}$. For every real $\delta$ with $d^*+\delta>0$,
-$$g(d^*+\delta)-g(d^*)=\frac{\ln2\,\delta^2}{d^*+\delta}.$$
-Hence rounding $d^*$ to the nearest integer ($|\delta|\le1/2$) costs at most $\ln2/(4(d^*-\tfrac12))=(1+o(1))\,0.10202/\sqrt{\ln N}\to0$ in the exponent, a multiplicative factor tending to 1.
+**Proposition 5.15 (the integer-dimension "ripple" is not real).** Let $g(d)=d\log2+2\log N/d$, the leading log-loss of Behrend's construction as a function of the dimension, minimised at $d^*=\sqrt{2\log N/\log2}$ with $g(d^*)=2\sqrt{2\log2\,\log N}$. For every real $\delta$ with $d^*+\delta>0$,
+$$g(d^*+\delta)-g(d^*)=\frac{\log2\,\delta^2}{d^*+\delta}.$$
+Hence rounding $d^*$ to the nearest integer ($|\delta|\le1/2$) costs at most $\log2/(4(d^*-\tfrac12))=(1+o(1))\,0.10202/\sqrt{\log N}\to0$ in the exponent, a multiplicative factor tending to 1.
 
-*Proof.* Using $2\ln N=d^{*2}\ln2$: $g(d^*+\delta)-g(d^*)=\delta\ln2-\frac{2\ln N\,\delta}{d^*(d^*+\delta)}=\delta\ln2\big(1-\frac{d^*}{d^*+\delta}\big)=\frac{\ln2\,\delta^2}{d^*+\delta}$. $\square$
+*Proof.* Using $2\log N=d^{*2}\log2$: $g(d^*+\delta)-g(d^*)=\delta\log2-\frac{2\log N\,\delta}{d^*(d^*+\delta)}=\delta\log2\big(1-\frac{d^*}{d^*+\delta}\big)=\frac{\log2\,\delta^2}{d^*+\delta}$. $\square$
 
-*Status:* P (exact identity), cross-checked numerically by the Grok seat (`seats/grok-google-ai-findings.tsv` GR97) and by Neon's Eshkol automatic differentiation ($0.1020148/\sqrt{\ln N}$, C35). *Source:* Grok seat. It refutes a lead carried from an AI-generated transcript into several atlas files (E07).
+*Status:* P (exact identity), cross-checked numerically by the Grok seat (`seats/grok-google-ai-findings.tsv` GR97) and by Neon's Eshkol automatic differentiation ($0.1020148/\sqrt{\log N}$, C35). *Source:* Grok seat. It refutes a lead carried from an AI-generated transcript into several atlas files (E07).
 
 **Proposition 5.16 (opposite regime, $N\le2k$).** For integers $k\ge3$ and $1\le N\le2k$: $r_k(N)=N$ if $N<k$; $r_k(N)=N-1$ if $k\le N\le2k-2$, or $N=2k-1$ with $k$ odd; $r_k(N)=N-2$ if $N=2k-1$ with $k$ even, or $N=2k$.
 
