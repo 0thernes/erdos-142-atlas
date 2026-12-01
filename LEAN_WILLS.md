@@ -10,7 +10,7 @@ the generator refuses to emit a register in that state.
 Where a source belongs to another seat the ledger assigns the disposition
 rather than editing the file, so no seat's wording is overwritten.
 
-## bound - 130 rows
+## bound - 135 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -35,6 +35,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | B038 | bounds |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
 | B038R | bounds |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Gowers, GAFA 11 (2001) |
 | B041 | conjecture |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ruzsa 1993 |
+| YAB01 | counting |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv:2611.39808v1 Sec. 5.2, Thm 5.2 (read 2026-12-01) |
 | B049 | deduction |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: arXiv 2603.27045v3 Thm 1.4; seats/astra-formula-audit.md |
 | B028 | derived |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: FRONTIER.md section 3 |
 | NTB14 | empirical |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.2 |
@@ -96,6 +97,10 @@ rather than editing the file, so no seat's wording is overwritten.
 | B010 | lower |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: PNAS 32 |
 | B015 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Rankin 1961; O'Bryant 2011; Hunter 2024 |
 | B050 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: seats/astra-constant-replay.md; github.com/555tery/quandle-orbit-series b5741cbf |
+| ERB01 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv:2611.40206v1 Thm 1.2 (abstract and theorem read 2026-12-01); not replayed |
+| ERB02 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv:2611.40206v1 abstract; Thm 1.1(a), Thm 1.2 |
+| ERB03 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv:2611.40206v1 abstract; Thm 1.1(b)-(c) |
+| ERB04 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv:2611.40206v1 Thm 1.3 |
 | NTB02 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 and 2.2 |
 | NTB04 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 and 2.2 |
 | NTB08 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (syndetic_gap_size_lb) and 2.2 |
@@ -1330,7 +1335,7 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 530 |
+| other | 535 |
 | keep | 433 |
 | replay | 83 |
 | close | 30 |
@@ -1360,5 +1365,5 @@ Colliding identifiers: **18**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **1230**.
+Total rows with a stated lean will: **1235**.
 
