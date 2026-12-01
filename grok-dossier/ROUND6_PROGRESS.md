@@ -1,0 +1,111 @@
+# Round 6 progress (Grok seat)
+
+Times US Pacific (PST, UTC−8). Updated after each unit. Started 10:08 PST, 1 December 2026.
+
+This file maps every clause of Alex's t21u prompt (the structured A–E brief and the full raw prompt) to a concrete action and a status. Statuses are honest: not started, in progress, blocked, done, or won't do (with a reason).
+
+## t21u checklist
+
+### A. GitHub Pages (top priority)
+
+| # | Clause | Action | Status |
+|---|---|---|---|
+| A1 | Publish a GitHub Pages site at 0thernes.github.io/erdos-142-atlas | Add a static site generator under `grok-dossier/pages/` (Grok-owned), a `grok-pages.yml` workflow using `actions/deploy-pages`, enable Pages with `gh api`, point the repo homepage at the live URL | in progress — Pages is not enabled (`has_pages: false`, API 404). Site source and workflow not yet added. |
+| A2 | Centrepiece is the existing HTML "Erdős 142 Research Dossier"; find it (`*.html` for "Dossier") | Search the clone, git history (added and deleted `*.html`), and reports | in progress — no HTML file in the repo or in git history is titled "Research Dossier". Closest artefacts: `reports/Erdős 142 Opus research dossier.md` (the research dossier, Markdown, 1,246 lines); `research_notes/Erdős 142 Opus research dossier/` (source notes); `white-paper/ERDOS_142_ATLAS.html` (491 KiB academic atlas HTML, v0.5.0, other lane); two other paper HTMLs (Neon, local-density). The Pages centrepiece will be a generated, updated HTML dossier built from the Markdown dossier plus current register and coverage data, not a copy of the other lane's atlas HTML. |
+| A3 | Check bot attachments folder | List `/cursor/stores/store-72a30084-70ca-4ec1-9a74-f5c930837239/grok-bot/agents/44f37542-9a46-4aa6-bbf4-a62601a2643a/attachments/` | done — that path is empty (the store root has no `grok-bot` subtree). Agent assets under `/cursor/stores/user/grok-bot/agents/44f37542-9a46-4aa6-bbf4-a62601a2643a/assets/` hold PDFs and text extracts, no HTML dossier. |
+| A4 | Check the MSI if needed (read-only) | Only if the HTML cannot be found elsewhere | blocked — MSI tools are not available to this executor. Reported. Not needed if we generate the site from the in-repo Markdown dossier and current data. |
+| A5 | Do not credit the dossier as Opus-authored; credit a multi-AI collaboration directed by Alex Donahue (0thernes) | Site footer and "About / contributors" page use that credit line and list only lanes with repo evidence | not started (copy will follow the provenance table in C-attr) |
+| A6 | Derive the contributor list from provenance (commit authors/trailers, lane folders, register owners); list only lanes that really contributed; note named lanes with no evidence | Build a provenance table in this file and on the site | in progress — inventory started; table not yet complete |
+| A7 | Update dossier content to current truth from every lane | Refresh bounds, Lean coverage, cake_lpr 312/312, findings counts, open-issues, other-lane latest bounds, from registers and recent commits (other lane is 28 commits ahead as of 10:10 PST: 552-finding edition, four-term cutoff plateau through 26, cutoff-22 density) | not started (data pass comes after the provenance table) |
+| A8 | Real site: landing, dossier, papers (PDF links), Lean coverage, SAT certificates, claims atlas with diagrams, changelog | Generate those pages from repo data | not started |
+| A9 | Accessible, fast, static HTML with MathJax or KaTeX and correct glyphs | Semantic HTML, skip link, contrast, KaTeX (faster than MathJax for static pages), UTF-8, `Erdős`, β, r_k, proper minus signs | not started |
+| A10 | Deploy via GitHub Actions (`actions/deploy-pages`), generated from repo data so it stays current | New Grok-owned workflow; do not edit the other lane's `ci.yml` | not started |
+| A11 | Enable Pages via `gh api` if needed | `gh api` to set source to GitHub Actions | not started |
+| A12 | Verify the live URL returns 200; set the repo homepage/About URL to it | `curl -sI` the live URL; `gh api` PATCH homepage | not started |
+
+### B. Lean everywhere
+
+| # | Clause | Action | Status |
+|---|---|---|---|
+| B0 | Baseline coverage (before round 6) | Re-run `lean_coverage.py` on current main after replay | in progress — on ea8b120 (round 5 tip): proved 7, decide 7, partial 11, statement 2, open 1, not formalizable now 8, not formalizable 2 (38 rows). Must be re-read after catching up 28 upstream commits. |
+| B1 | Every theorem, lemma, erratum, challenge and finite claim in the papers and register | Inventory formalizable items still missing a Lean statement | not started |
+| B2 | Add Lean statements for every formalizable item still missing | New Grok Lean files only; no edits to other seats' Lean | not started |
+| B3 | Proofs where feasible | Sorry-free proofs in our files | not started |
+| B4 | Kernel `decide` for finite checks | Extend GrokFinite / decide lemmas where the statement is decidable | not started |
+| B5 | Lean-checkable certificate checkers (witness sets, AP-free checks) | A small Lean verifier if feasible | not started |
+| B6 | L5.12 via an LP definition of U(N) | Attempt a Lean definition of the LP and the lemma, or record why not | not started (round 5 judged this blocked on the LP definition; will try the definition) |
+| B7 | Lean "challenges" file of open statements (sorry-free, defs/Props, not theorems) | a new file GrokChallenges.lean under grok-dossier/lean-ci/proofs | not started |
+| B8 | Report before/after coverage | Update this file and the site | not started |
+
+### C. SAT everywhere
+
+| # | Clause | Action | Status |
+|---|---|---|---|
+| C1 | Inventory every computational claim (r_k(N), β bounds, cutoffs, log-concavity) | A certificates inventory (TSV + site page) with witness / DRAT-LRAT / unchecked | not started |
+| C2 | Each claim gets a checkable certificate or an explicit "unchecked" label | Honest labels only; no claim without a proof log | not started |
+| C3 | Fill gaps that are feasible on the box | Run cheap missing witnesses or verifiers | not started |
+| C4 | Rerun r3(212) with proof output if feasible within ~4 h, or record why not | Current run (kissat PID 457572, CaDiCaL PID 457574) was started without proof output; still running at 10:10 PST (3 h 29 min of a 4 h limit, started ~06:41 PST, limit ~10:41 PST). Even an UNSAT answer from this run is not a certificate. A claim needs a new run with DRAT/LRAT and a cake_lpr check. Will start a proof-producing run only if a core is free and a 4 h window is realistic; otherwise record why not. | in progress — watching the existing run; no claim |
+| C5 | Certificates index page | Part of the Pages site | not started |
+| C6 | CI job that re-verifies the cheap certificates | New Grok-owned workflow; no check dropped | not started |
+
+### D. Full audit
+
+| # | Clause | Action | Status |
+|---|---|---|---|
+| D1 | Audit/review/test every folder, file, line, data structure, token, syntax, LaTeX, glyph, character, math, language and linguistics | Extend and run `lint_text --repo`, `check_numbers`, link checks, glyph checks; sample every top-level folder; record findings in the Grok register (handoffs for other seats' files, fixes only in ours) | not started |
+| D2 | Bugs, errors, issues, problems, concerns, conflicts, dilemmas | Log in `seats/grok-tsotchke-findings.tsv` with evidence; fix ours; hand off theirs | not started |
+| D3 | Gaps, holes, blindspots | Same register, plus the Lean/SAT inventories | not started |
+| D4 | Improve, upgrade, update, advance the repo, papers and files | Pages, Lean, SAT, paper rebuilds, docs we own | not started (continuous with A–C, E) |
+| D5 | Consolidate, minimize, optimize, with no dropped checks | Deduplicate only Grok-owned overlap; keep every CI check; measure before/after | not started |
+| D6 | Speed and power: no regression in either, increase both, and measure it | Time Grok CI jobs and local `just ci-local` / Lean / lint before and after; record wall times in this file | not started (round 5 already has a baseline: lean-core 53–64 s, mathlib 140–145 s, papers-check 16–20 s, novelty 28–31 s, lint 0 findings in 84 files) |
+| D7 | Excellent GitHub repo and build; world-class standards; scaffolding, diagrams, modeling, architecture, systems design, ergonomics, principles, engineering | Pages IA, keep `docs/SYSTEM_DESIGN.md` current, claim-evidence diagrams already in P4 Figure 6; add site diagrams generated from the same data | in progress — diagrams and system design exist from round 5; site not built yet |
+| D8 | Better white papers: journal quality, solid math, English, grammar, syntax, terminology, symbols, glyphs; update with any new results; rebuild | Rebuild P1–P5 only after new Lean/SAT/bounds are in; do not overwrite the other lane's `white-paper/` edition | not started |
+| D9 | Solid Erdős #142 linguistics (terminology and claim language) | Follow `docs/NOTATION.md` / `papers/suite/common/notation.md`; honest labels (computer-assisted, certified, refereed, preprint, unchecked) | not started (already policy; will re-check our pages and papers) |
+| D10 | Dead files, broken links, duplication | Link lint (already in `lint_text`); dead-file survey in Grok-owned trees; hand off the rest | not started |
+
+### E. Release and reporting
+
+| # | Clause | Action | Status |
+|---|---|---|---|
+| E1 | When the work is in and the `ci` workflow is green on a commit, in a quiet window from the other lane, cut v0.5.1 or v0.6.0 if Pages + new Lean/SAT is substantial | Same method as v0.5.0: annotated tag, five PDFs, SHA256SUMS with the CI `find` command, `gh release create`, attestation, accurate notes and About text. Prefer v0.6.0 only if the site and new Lean/SAT land. Do not cut while the other lane is mid-push. DOI/Zenodo/SWHID/ORCID/signing remain Alex-only. | not started — other lane is pushing frequently (28 commits since ea8b120); no quiet window yet |
+| E2 | Report: Pages URL (verified live), contributor list with evidence, Lean and SAT before/after, release URL, CI status, SHAs, what's still open, and this checklist with statuses | Final report to the parent | not started |
+
+### Attribution list Alex named (t21u)
+
+For each named lane: record the contribution with evidence, or "no evidence found in repo". Status of the table itself: in progress.
+
+| Named by Alex | Evidence plan |
+|---|---|
+| MiniMax | lane folders, commits, register |
+| Grok Bot / Grok | this seat: `grok-dossier/`, workflows, Lean, papers suite, 23/55, Thm 5.5, Cor 5.9 |
+| Codex | lane folders, commits, register |
+| Antigravity | lane folders, commits, register |
+| OpenCode Go | mentioned in the atlas HTML contributions line; verify in git/register |
+| GLM | research_notes reconciled XM_glm-*; verify if they landed work in the atlas |
+| Abliterated models / Abliterate | search folders, commits, register |
+| DeepSeek | search folders, commits, register |
+| GPT / Astra | Astra academic edition (`white-paper/`); GPT mentions |
+| Fable | atlas HTML contributions line; verify |
+| Opus | `opus-dossier/`, `reports/Erdős 142 Opus research dossier.md`, research_notes dossier |
+| Neon / Gemini | `neon4-dossier/`, cutoff checkers |
+| (etc.) | any other lane with evidence: MCode, Tsotchke, … |
+
+### Rules in force (not optional)
+
+- Commit on main by pathspec and push; no force, no PRs, no branches pushed.
+- Never overwrite other seats' files; hand off instead.
+- Nothing on Z: or I:; no email; no account creation; no fabricated claims.
+- "Certified" means machine-checked. Claim nothing from r3(212) without a checkable proof.
+- Honest status labels. Times in US Pacific.
+
+## Units done
+
+(none yet in round 6)
+
+## Open
+
+- Catch up 28 upstream commits (replay our unpushed work if any) before the first Pages commit.
+- HTML dossier: no HTML original found in the repo, attachments, or git history; generating from the Markdown dossier and current data.
+- MSI not reachable from this executor.
+- r3(212) existing run has no proof output.
+- Quiet window for a release not yet available.
