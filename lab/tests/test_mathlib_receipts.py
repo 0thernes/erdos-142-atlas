@@ -53,6 +53,7 @@ class MathlibReceiptTests(unittest.TestCase):
         valid = self.good
         target = next(r for r in valid if r.startswith("RESULT grok-dossier/lean-ci/proofs/"))
         tamper = next(r for r in valid if "/TamperMustFail.lean " in r)
+        bridge = next(r for r in valid if "/FV142BridgeA.lean " in r)
 
         def replace(row, new):
             return [new if r == row else r for r in valid]
@@ -66,6 +67,8 @@ class MathlibReceiptTests(unittest.TestCase):
             "bad count": (replace(target, target.replace("errors=0", "errors=0x")), "malformed fields"),
             "failed compile": (replace(target, target.replace("rc=0", "rc=1")), "compilation failed"),
             "hidden axiom": (replace(target, target.replace("sorryAx_theorems=0", "sorryAx_theorems=1")), "unproved declaration"),
+            "admitted bridge": (replace(bridge, bridge.replace("sorry_warnings=0", "sorry_warnings=1")), "unproved declaration"),
+            "bridge using admitted proof": (replace(bridge, bridge.replace("sorryAx_theorems=0", "sorryAx_theorems=1")), "unproved declaration"),
             "accepted tamper": (replace(tamper, tamper.replace("rc=1", "rc=0")), "false-equivalence type mismatch"),
             "infrastructure failure": (replace(tamper, tamper.replace("tamper=type-mismatch", "tamper=unexpected")), "false-equivalence type mismatch"),
         }
