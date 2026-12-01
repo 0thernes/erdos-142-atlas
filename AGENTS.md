@@ -30,7 +30,8 @@ Maintain the most complete, falsifiable, deduplicated map of the possibility spa
 
 - **Defect:** `G_k(N) = log(N/r_k(N))`. For k=3, `1/6 ≤ liminf log G_3/loglog N ≤ limsup ≤ 1/2`.
 - **Upper bound (r):** Raghavan 2026, `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. Kıral 2026 claims removal of the log log loss (AI-generated, unverified).
-- **Lower bound (r):** 555tery’s locally replayed construction gives `r_3(N) ≥ N exp(−C√log N)` eventually for every `C > 2√ln(250/73) ≈ 2.219010`. EHPS previously gave `2√ln(24/7) ≈ 2.220039`. [Source, toolchain and axioms](seats/astra-constant-replay.md)
+- **Lower bound (r), updated December 1:** Elsholtz and Roth report a natural-log coefficient below 2.17035, with the square-root exponent unchanged. Theorem 1.2 is paper-only. [November 30 preprint](https://arxiv.org/html/2611.40206v1)
+- **Lean-replayed lower bound:** 555tery’s locally replayed construction gives `r_3(N) ≥ N exp(−C√log N)` eventually for every `C > 2√ln(250/73) ≈ 2.219010`. EHPS previously gave `2√ln(24/7) ≈ 2.220039`. [Source, toolchain and axioms](seats/astra-constant-replay.md)
 - **The 1/9 of Bloom–Sisask 2023 is superseded for k=3.** The prior dossier's 1/9 is a dated snapshot; correct it in any new text.
 - **k=4:** `r_4(N) ≤ N/(log N)^c` (Green–Tao 2017).
 - **k≥5:** `r_k(N) ≤ N/exp((log log N)^{c_k})` (LSS 2024); OpenAI 2026 paper-only `N exp(−c_k(log N)^{ε_k})`; Lean weaker `exp(−c(log log N)^{1+η})`.

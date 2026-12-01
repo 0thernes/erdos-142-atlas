@@ -103,6 +103,11 @@ jobs:
         run: python -B -m unittest discover -s grok-dossier/tsotchke-lab/eshkol -p test_check_grok_cert.py
       - name: Replay the finite saturation, parity and remainder controls
         run: python -B papers/suite/tools/check_dec01_errata.py
+      - name: Check cyclic supports and the period-54 coset certificate
+        run: |
+          python -B lab/cutoff27-period54/verify.py
+          python -B lab/cutoff27-period54/verify_period54.py
+          python -B papers/suite/tools/check_cyclic_scope.py
       - name: Verify prior certificates
         working-directory: erdos142-codex-computation
         run: |

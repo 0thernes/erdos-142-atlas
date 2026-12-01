@@ -209,6 +209,12 @@ BOUNDS.extend([
 ])
 
 BOUNDS.extend([
+    ("CDX54EX", "four-term cyclic avoidance, period 54, steps 1 through 27", "exact maximum = 18 sites",
+     "Atlas, December 2026", "exact in restricted family", "explicit witness; native threshold-19 exhaustion and independent coset-support enumeration",
+     "computer-assisted", "lab/cutoff27-period54/verify_period54.py; lab/cutoff27-period54/README.md; priority: unverified"),
+    ("CDX54B", "four-term cyclic avoidance, period 54, steps 1 through 27", "occupied sites ≤ 21",
+     "Atlas coset proof, December 2026", "finite upper", "three residue classes, each with at most seven occupied sites",
+     "proof-checked", "lean/Cutoff27Period54.lean: period54_cap; lab/cutoff27-period54/README.md; AST427PER; priority: unverified"),
     ("AST427B", "four-term bounded differences, cutoffs 27 through 34", "2/5 ≤ β₄(D) ≤ 11/27",
      "Atlas, December 2026; bounded-difference framework of Raff and Zeilberger", "two-sided",
      "period-35 lower bound at every length; inherited affine upper bound; width 1/135",
@@ -223,11 +229,11 @@ BOUNDS.extend([
 BOUNDS.extend([
     ("ERB01", "k=3", "r_3(N) >= N exp(-(C'+o(1)) sqrt(ln N)) with C' = C sqrt(ln 2) < 2.17035",
      "Elsholtz-Roth 2026 (preprint, submitted 2026-11-30)", "lower",
-     "natural-log form of ERB02; from the paper's enclosure 0.55499308 <= r_inf <= 0.55499309 the constant is 2.17034489 <= C'_inf <= 2.17034492 (Lane E recomputation); improves EHPS 2.220039 (B008) and 555tery 2.219010 (B050); exponent stays 1/2",
+     "natural-log form of ERB02; from the paper's enclosure 0.55499308 <= r_inf <= 0.55499309 the constant is 2.17034488 <= C'_inf <= 2.17034492 (Lane E recomputation); improves EHPS 2.220039 (B008) and 555tery 2.219010 (B050); exponent stays 1/2",
      "reported", "arXiv:2611.40206v1 Thm 1.2 (abstract and theorem read 2026-12-01); not replayed"),
     ("ERB02", "k=3", "r_3(N) >= N 2^(-(C+o(1)) sqrt(log_2 N)) with C = 2 sqrt(log_2(r_inf^-2)) < 2.60685",
      "Elsholtz-Roth 2026 (preprint, submitted 2026-11-30)", "lower",
-     "base-2 form as printed; previous constant 2 sqrt(log_2(24/7)) = 2.666539 (B009); 2.60684988 <= C_inf <= 2.60684992 from the paper's enclosure of r_inf (Lane E recomputation)",
+     "base-2 form as printed; previous constant 2 sqrt(log_2(24/7)) = 2.666539 (B009); 2.60684987 <= C_inf <= 2.60684992 from the paper's enclosure of r_inf (Lane E recomputation)",
      "reported", "arXiv:2611.40206v1 abstract; Thm 1.1(a), Thm 1.2"),
     ("ERB03", "three-term progression-free subsets of (Z/mZ)^n, fixed m >= 2",
      "r_3((Z/mZ)^n) >= (c m)^(n - O(log n)) with c = 0.554993 (r_inf in [0.55499308, 0.55499309])",
@@ -1208,6 +1214,10 @@ add("AST427W", "gap", "D-flow",
     "One 14-site support modulo 35 avoids every four-term progression of step 1 through 34. Every prefix of the deposited rotation contains at least two fifths of its length in occupied sites. The sharp prefix-length boundary at step 35 is 105. The width between this lower density and the inherited upper bound 11/27 is 1/135.",
     "lean/Cutoff27Period35.lean; lab/cutoff27-period35/README.md; arXiv:0907.2831; priority: unverified",
     "Determine the unrestricted density at cutoff 27 or improve either endpoint.", "accepted", "proof-checked")
+add("CDX54", "gap", "D-flow",
+    "Period 54 can contain at most 21 sites at four-term cutoff 27. Each of three residue classes has at most seven sites. The Lean proof discharges the finite counting step. Separate SAT and exhaustive subset checks certify that seven is sharp in the 18-site subproblem.",
+    "lean/Cutoff27Period54.lean: cap18, witness18_attains, period54_cap; lab/cutoff27-period54/receipt.json; AST427P; priority: unverified",
+    "The native search and an independent coset enumeration give the exact period-54 maximum of 18 (CDX54EX). The unrestricted density at cutoff 27 remains open.", "accepted", "proof-checked")
 add("AST427P", "problem", "D-flow",
     "At each four-term cutoff 27 through 34, the optimum among periods at most 81 equals 2/5. Periods up to 27 cannot have a single occupied residue. The 54 exhaustive cutoff-27 searches at larger periods visited 538,649,154 nodes. Any periodic construction attaining 11/27 at cutoff 27 must have period at least 108.",
     "lab/cutoff27-period35/periods28-81.tsv; lab/cutoff27-period35/verify.py; lab/cutoff22-lower/period_search.cpp; arXiv:0907.2831; priority: unverified",

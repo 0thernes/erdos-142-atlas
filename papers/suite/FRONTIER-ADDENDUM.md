@@ -29,6 +29,8 @@ Let $f_{k,D}(n)$ be the largest size of a subset of $[1,n]$ avoiding $k$-term pr
 
 **Derived count.** These ranges give **71 additional exact $(k,D)$ entries** relative to that particular printed table. A single upper certificate and one periodic construction can cover an entire interval of cutoffs. For example, $\beta_3(18)=6/19$ already follows from the published period-19 word and the bound at 17. The total $34+18+19=71$ counts parameter entries and measures this documented increase in table coverage. Worldwide priority for individual results remains unverified. [Period-19 argument and prior witnesses](../../erdos142-codex-computation/README.md)
 
+**Four-term progressions on 54 sites at cutoff 27.** The exact maximum is 18 (computer-assisted). A support with 18 sites gives the lower bound, and an exhaustive search rules out 19 after 2,594,451 nodes. A separate proof in Lean bounds the size by 21 using three residue classes modulo 3. Each class is an 18-site cyclic problem of maximum seven, checked independently by enumeration and SAT. These statements concern period 54. [Proof, witness and certificates](../../lab/cutoff27-period54/README.md) · [Lean statements](../../lean/Cutoff27Period54.lean)
+
 | $k$ | Exact cutoff ranges beyond the printed table ($D$ followed by density) |
 |---:|---|
 | 3 | 18 gives $6/19$, 19–26 give $8/27$, 27 gives $2/7$, 28 gives $8/29$, 29–36 give $10/37$, 37–38 give $10/39$, and 39–51 give $3/13$. [Neon/Astra replay](../../lab/neon_plateau_replay/README.md) · [Grok ladder](../../grok-dossier/beta_ladder/ladder.json) · [Cutoff 39 proof](../../lab/astra_prefix_crosscheck/cutoff39.md) |

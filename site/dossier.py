@@ -511,7 +511,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["C = 2\u221a(ln(24/7)) \u2248 2.220039", "Elsholtz\u2013Hunter\u2013Proske\u2013Sauermann (arXiv:2406.12290)", "accepted per author pages; unpublished", zlab("B008"), "literature", "B008"],
         ["any C &gt; 2\u221a(ln(250/73)) \u2248 2.219010", "555tery (Lean; credited to ChatGPT-6.2 on Cairn)", "GitHub; Cairn status \u201cproof unverified\u201d", zlab("B050"), "Astra (GPT) local Lean replay, same family as the credited author; constant recomputed in a Claude workflow", "B050"],
         ["C = 2.219927", "Strjker (Zenodo 24664164; Claude and Gemini agents)", "software record; existential Lean v2", lab("reported"), "Claude workflow reproduced the volume; no non-Claude check recorded", "report \u00a74.4"],
-        ['<span class="cd-new">New</span>C &lt; 2.17035 (base-2 form C &lt; 2.60685)', "Elsholtz\u2013Roth, arXiv:2611.40206v1 (30 Nov 2026)", "preprint", lab("reported"), "abstract checked on 1 Dec by the coordinating session; no lane has read the proof", "not yet in BOUND_ZOO"],
+        ['<span class="cd-new">New</span>C &lt; 2.17035 (base-2 form C &lt; 2.60685)', "Elsholtz\u2013Roth, arXiv:2611.40206v1 (30 Nov 2026)", "preprint", lab("reported"), "Theorem 1.2 and the logarithm conversion checked on 1 Dec; the construction is paper-only", "ERB01, ERB02"],
     ]
     rows3u = [[a, b, p, l, chk, '<code>%s</code>' % esc(i) if i.startswith(("B", "A")) else esc(i)] for a, b, p, l, chk, i in k3_upper]
     rows3l = [[a, b, p, l, chk, '<code>%s</code>' % esc(i) if i.startswith("B") else esc(i)] for a, b, p, l, chk, i in k3_lower]
@@ -534,7 +534,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 %s
 %s
 <div class="cd-callout"><p><b>Defect-exponent window (register <code>B024</code>, %s).</b> %s. Refereed work alone gives [1/12, 1/2]. A super-Behrend construction (an exponent below 1/2) or an upper bound with exponent 1/2 would move the central question; further constants of the form above would not.</p>
-<p><span class="cd-new">New</span> <b>Elsholtz\u2013Roth (reported).</b> The abstract of arXiv:2611.40206v1 states <span class="cd-math">r<sub>3</sub>(N) \u2265 N\u00b72<sup>\u2212(C+o(1))\u221a(log<sub>2</sub> N)</sup></span> with C &lt; 2.60685, that is, a natural-log constant below 2.17035. If the proof holds, this improves the natural-log constants 2.219010 (555tery) and 2.220039 (EHPS); the exponent 1/2 is unchanged. Conversion: <span class="cd-math">2.60685\u00b7\u221a(ln 2) \u2248 2.17035</span>. The proof has not been read by any lane; the row is not yet in BOUND_ZOO (finding LC03).</p></div>
+<p><span class="cd-new">New</span> <b>Elsholtz\u2013Roth (reported).</b> Theorem 1.2 of arXiv:2611.40206v1 states <span class="cd-math">r<sub>3</sub>(N) \u2265 N\u00b72<sup>\u2212(C+o(1))\u221a(log<sub>2</sub> N)</sup></span> with C &lt; 2.60685, that is, a natural-log constant below 2.17035. If the proof holds, this improves the natural-log constants 2.219010 (555tery) and 2.220039 (EHPS); the exponent 1/2 is unchanged. Conversion: <span class="cd-math">2.60685\u00b7\u221a(ln 2) \u2248 2.17035</span>. The atlas records the natural-log and base-two statements in ERB01 and ERB02. The external proof has no recorded Lean replay.</p></div>
 <h3 id="c-k4">k = 4</h3>
 %s
 <h3 id="c-k5">k \u2265 5</h3>
@@ -564,7 +564,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["Strjker: C = 2.219927", "Zenodo 24664164, 29 Nov 2026", "partly", "exact volume; 13,833 overlap LPs; 25,345 triples, 0 violations", "Claude (authors include Claude agents)"],
         ["Pollard\u2013Codex: log<sub>2</sub> I<sub>k</sub>(n) = (1+o(1)) r<sub>k</sub>(n) on a log-density-one set", "Project Diderot, 27 Nov 2026", "partly", "elementary steps re-derived; container steps unchecked", "Claude reading of a Codex manuscript"],
         ['<span class="cd-new">New</span>Yang: counting k-AP-free subsets, <span class="cd-math">a<sub>k</sub>(n) = 2<sup>(1+o(1))r<sub>k</sub>(n)</sup></span> on a set of logarithmic density one (outlined application)', "arXiv:2611.39808v1, 29 Nov 2026", "reported", "abstract checked on 1 Dec by the coordinating session; proof unread", "none yet"],
-        ['<span class="cd-new">New</span>Elsholtz\u2013Roth: natural-log constant &lt; 2.17035', "arXiv:2611.40206v1, 30 Nov 2026", "reported", "abstract only", "none yet"],
+        ['<span class="cd-new">New</span>Elsholtz\u2013Roth: natural-log constant &lt; 2.17035', "arXiv:2611.40206v1, 30 Nov 2026", "reported", "Theorem 1.2 and log-base conversion", "register ERB01 / ERB02"],
         ["Cap sets: capacity &gt; 2.22920646813 (Lu) and &gt; 2.2296357841 (LaVerdi)", "arXiv:2611.30110; GitHub aa3817c", "unverified", "listings only; certificates not replayed", "none"],
     ]
     grade_cls = {"partly": "reported", "unverified": "unverified", "reported": "reported"}
