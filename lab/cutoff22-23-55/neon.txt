@@ -1,0 +1,1 @@
+NEON check_upper_flat k=4 D=22 23/55 -> PROVED states=94724059 max_surplus=318 verified_edges=95095130

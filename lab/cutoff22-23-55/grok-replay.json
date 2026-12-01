@@ -1,0 +1,136 @@
+{
+  "label": "computer-assisted",
+  "host": "Windows-11-10.0.29704-SP0",
+  "sources": {
+    "grok-dossier/lab/prefix_cert/grok_prefix.cpp": {
+      "sha256": "9c14cb9d53b77b1785caee29c5b21d22a91a734b0b8ce00f01b67252a7444224",
+      "git_blob": "45dce57cb8edc150062c4f195b69202d73a0c0ea",
+      "executable_sha256": "181201417b417a7423e2696b7c77e4147100299c9b25d1ab33ef7837142e5717"
+    },
+    "grok-dossier/lab/prefix_cert/verify_dump.cpp": {
+      "sha256": "5fd80283f33102d1da56cb3b515b9cd19892aed2372e4a44e1c58da2152f09c5",
+      "git_blob": "a97ee96198ca73b2f47d48b268649fce05ac8227",
+      "executable_sha256": "75c83005a1258c2601243c09773826c956786104d5769519c32192a7767a7124"
+    }
+  },
+  "start_utc": "2026-12-01T06:33:22.039587+00:00",
+  "end_utc": "2026-12-01T06:35:49.463685+00:00",
+  "commands": [
+    {
+      "name": "compiler",
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.0345,
+      "stdout": [
+        "g++.EXE (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0",
+        "Copyright (C) 2026 Free Software Foundation, Inc.",
+        "This is free software; see the source for copying conditions.  There is NO",
+        "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        ""
+      ],
+      "stderr": []
+    },
+    {
+      "name": "build-grok_prefix",
+      "argv": [
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "grok_prefix.cpp",
+        "-o",
+        "grok_prefix.exe"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.8715,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "name": "build-verify_dump",
+      "argv": [
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "verify_dump.cpp",
+        "-o",
+        "verify_dump.exe"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.6787,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "name": "generator",
+      "argv": [
+        "grok_prefix.exe",
+        "4",
+        "22",
+        "23",
+        "55",
+        "27",
+        "105000000",
+        "closed.bin"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 100.283,
+      "stdout": [
+        "k=4 D=22 23/55 UPPER states=94724059 visits=95233431 max_surplus=318 verified_edges=95095130 secs=93"
+      ],
+      "stderr": [
+        "progress visits=4194304 states=7432242 queue=3237938 max=300 t=3s",
+        "progress visits=8388608 states=14225889 queue=5837281 max=318 t=6s",
+        "progress visits=12582912 states=19880742 queue=7297830 max=318 t=8s",
+        "progress visits=16777216 states=24383346 queue=7606130 max=318 t=11s",
+        "progress visits=20971520 states=29067666 queue=8096146 max=318 t=13s",
+        "progress visits=25165824 states=34480804 queue=9314980 max=318 t=16s",
+        "progress visits=29360128 states=39539622 queue=10179494 max=318 t=18s",
+        "progress visits=33554432 states=43798549 queue=10244117 max=318 t=20s",
+        "progress visits=37748736 states=48148628 queue=10399892 max=318 t=23s",
+        "progress visits=41943040 states=52118210 queue=10175170 max=318 t=25s",
+        "progress visits=46137344 states=55760733 queue=9623389 max=318 t=26s",
+        "progress visits=50331648 states=59778632 queue=9446984 max=318 t=29s",
+        "progress visits=54525952 states=64102901 queue=9576949 max=318 t=31s",
+        "progress visits=58720256 states=68165582 queue=9445326 max=318 t=33s",
+        "progress visits=62914560 states=71315115 queue=8400555 max=318 t=35s",
+        "progress visits=67108864 states=74503293 queue=7394429 max=318 t=37s",
+        "progress visits=71303168 states=78275516 queue=6972348 max=318 t=40s",
+        "progress visits=75497472 states=81742865 queue=6245393 max=318 t=42s",
+        "progress visits=79691776 states=84575621 queue=4883845 max=318 t=44s",
+        "progress visits=83886080 states=87199762 queue=3313682 max=318 t=46s",
+        "progress visits=88080384 states=89725396 queue=1813994 max=318 t=48s",
+        "progress visits=92274688 states=92279638 queue=352196 max=318 t=50s"
+      ]
+    },
+    {
+      "name": "verifier",
+      "argv": [
+        "verify_dump.exe",
+        "closed.bin"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 44.6021,
+      "stdout": [
+        "VERIFIED k=4 D=22 23/55 histories=94724059 edges=95095130 max_label=318  =>  55*f(n) <= 23*n + 318"
+      ],
+      "stderr": []
+    }
+  ],
+  "dump": {
+    "file": "closed.bin",
+    "bytes": 1894481204,
+    "sha256": "8c2c7efd7a9aa5d6b2b132352a515c7c6a0ea7cf086cfe6c170014302251e916",
+    "header_little_endian": {
+      "k": 4,
+      "D": 22,
+      "p": 23,
+      "q": 55,
+      "histories": 94724059
+    },
+    "exact_framing": "24-byte header and 20 bytes per history, with no trailing bytes",
+    "matches_historical_grok_sha256": true
+  }
+}
