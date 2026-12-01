@@ -2,10 +2,12 @@
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
-%
 \documentclass[
   10pt]{amsart}
+\usepackage{xcolor}
+\usepackage[margin=2.2cm]{geometry}
 \usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -39,35 +41,35 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
-\usepackage{xcolor}
-\usepackage[margin=2.2cm]{geometry}
 \usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
-\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
-\makeatother
-% Scale images if necessary, so that they will not overflow the page
-% margins by default, and it is still possible to overwrite the defaults
-% using explicit options in \includegraphics[width, height, ...]{}
-\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
 % Set default figure placement to htbp
-\makeatletter
 \def\fps@figure{htbp}
 \makeatother
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{5}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage{etoolbox}
 \usepackage{graphicx}\graphicspath{{../}}
 \usepackage{newunicodechar}\newunicodechar{₀}{\ensuremath{_{0}}}\newunicodechar{₁}{\ensuremath{_{1}}}\newunicodechar{₂}{\ensuremath{_{2}}}\newunicodechar{₃}{\ensuremath{_{3}}}\newunicodechar{₄}{\ensuremath{_{4}}}\newunicodechar{₅}{\ensuremath{_{5}}}\newunicodechar{₆}{\ensuremath{_{6}}}\newunicodechar{₇}{\ensuremath{_{7}}}\newunicodechar{₈}{\ensuremath{_{8}}}\newunicodechar{₉}{\ensuremath{_{9}}}\newunicodechar{ₖ}{\ensuremath{_{k}}}\newunicodechar{ₘ}{\ensuremath{_{m}}}\newunicodechar{ₙ}{\ensuremath{_{n}}}
@@ -83,15 +85,15 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.5.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage[numbers,sort&compress]{natbib}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
-  pdftitle={Open Problems, Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
+  pdftitle={Open Problems{,} Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -129,7 +131,7 @@ mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
 the atlas's error and issue register at release v0.5.0: 33 sweep items,
-32 consolidated errata, 53 distinct conflicts, 518 findings rows and 8
+32 consolidated errata, 53 distinct conflicts, 526 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -145,7 +147,6 @@ register; Erdős problems; arithmetic progressions; research integrity.
 \end{abstract}
 
 {
-\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -160,11 +161,11 @@ assessment of what an answer would change and a first step. ``Impact''
 is a judgement, not a measurement.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0487}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0728}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2898}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2356}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3332}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0487}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0728}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2898}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2356}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3332}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -274,12 +275,12 @@ owner-only, still running, or not yet worked. Table 2 and Figure 1 give
 the counts.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3047}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1244}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1244}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1186}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1061}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2019}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3047}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1244}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1244}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1186}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1061}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2019}}@{}}
 \caption{Register parts at this build against the v0.3.7 baseline.
 Closed = fixed, decided with a recorded reason, accepted, refuted or not
 fixable; handed off = correction recorded, owner lane must edit its own
@@ -323,13 +324,15 @@ not closed at v0.3.7
 sweep items & 33 & 19 & 12 & 2 & 29 \\
 errata & 32 & 19 & 13 & 0 & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & 39 (6 counted twice) \\
-findings rows & 518 & 141 & --- & 377 & 376 \\
+findings rows & 526 & 149 & --- & 377 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & 8 \\
 \end{longtable}
 
 \begin{figure}
 \centering
-\includegraphics[width=1\textwidth,height=\textheight]{figures/fig_register.pdf}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Register
+status by part at this build; the dashed bars are the numbers not closed
+at v0.3.7. Source: register inputs.}]{figures/fig_register.pdf}
 \caption{Register status by part at this build; the dashed bars are the
 numbers not closed at v0.3.7. Source: register inputs.}
 \end{figure}
@@ -343,18 +346,18 @@ closed here on its owner's behalf. Table 3 breaks the open rows down by
 owner and class.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.2263}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0657}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0657}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0686}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0657}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0714}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0686}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0657}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0657}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0714}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0686}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0767}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.2263}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0657}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0657}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0686}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0657}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0686}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0657}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0657}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0686}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0767}}@{}}
 \caption{Findings rows not closed, by owning lane and class. Source:
 \texttt{FINDINGS.\allowbreak{}tsv}.}\tabularnewline
 \toprule\noalign{}
@@ -429,12 +432,12 @@ Unattributed (shared scripts/gen\_tables.py) & · & · & · & · & · & · & 4
 \subsection{Sweep items}\label{sweep-items}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0534}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0869}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0869}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1351}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3271}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2906}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0534}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0869}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0869}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1351}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3271}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2906}}@{}}
 \caption{Every sweep item with its register status and v0.4.0 decision.
 Source:
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}open\_\allowbreak{}issues\_\allowbreak{}sweep.\allowbreak{}tsv},
@@ -484,10 +487,10 @@ directory' are both false (README.md:3 has four badges; docs/ad\ldots{}
 A21 done with true notes and B02 done (pins, lock file, runner images);
 repo.yaml carries the same line\ldots{} \\
 OI03 & conflict & handed off & Astra lane & Astra's white-paper exports
-still carry GR171's superseded text `lim SA\_R2(N)/N ≤ 0.47588195'
-(white-paper/ERDOS\_142\_ATLAS.json:4192, ERDOS\_142\_ATLAS\ldots{} &
-Correction recorded (GR196); Astra regenerates white-paper exports. Grok
-cannot edit Astra files. \\
+still carry GR171's superseded text `lim SA\_R2(N)/N \(\leq\)
+0.47588195' (white-paper/ERDOS\_142\_ATLAS.json:4192,
+ERDOS\_142\_ATLAS\ldots{} & Correction recorded (GR196); Astra
+regenerates white-paper exports. Grok cannot edit Astra files. \\
 OI04 & error & handed off & Google-AI lane; Astra lane (white paper) &
 Errata E07, E08, E11 residual sentences remain at b959f32:
 google-ai-search/IDEAS.md:135 still lists the refuted ripple as an added
@@ -499,11 +502,11 @@ in lab/EXPERIMENTS\_2026-11-30.md: line 75 says `below EHPS 2.219' (EHPS
 is 2.220039; 2.219010 is 555tery), and line 9 still sta\ldots{} &
 Corrections recorded (GR184, GR198); the owning lane has uncommitted
 edits to lab/EXPERIMENTS\_2026-11-30.md on Z:. \\
-OI06 & issue & handed off & Neon lane & E21: Neon C18 states s₃(N) ≤ 4
-sqrt(N); the Lean theorem it cites proves \textbar A\textbar\^{}2 ≤ 4N,
-that is s₃(N) ≤ 2 sqrt(N). Understatement, nothing false. & Correction
-recorded (GR185); Neon has uncommitted edits to neon4-dossier/CLAIMS.md
-on Z:. \\
+OI06 & issue & handed off & Neon lane & E21: Neon C18 states s₃(N)
+\(\leq\) 4 sqrt(N); the Lean theorem it cites proves
+\textbar A\textbar\^{}2 \(\leq\) 4N, that is s₃(N) \(\leq\) 2 sqrt(N).
+Understatement, nothing false. & Correction recorded (GR185); Neon has
+uncommitted edits to neon4-dossier/CLAIMS.md on Z:. \\
 OI07 & conflict & handed off & MCode lane & E22: MC25's `nilpotent is
 harder than abelian' reading depends on the control group at order 64:
 (Z/8)\^{}2 gives 28 (harder than H(\(Z_4\)) at 32), (Z/4\ldots{} &
@@ -596,7 +599,7 @@ and v3 is May 2026 (GR11). & Correction recorded (GR11); the atlas
 owners have an uncommitted README.md line 64 edit on Z:; ATLAS.md:7 is
 theirs. \\
 OI24 & gap & decided & Grok; Neon lane & Top-coefficient log-concavity
-rows beyond OEIS A334187 (n ≤ 70). Rows 71-86 now rest on two
+rows beyond OEIS A334187 (n \(\leq\) 70). Rows 71-86 now rest on two
 independent programs: the Grok C counter apfree\_count and\ldots{} &
 Decision: rows 71-92 are computer-assisted (two counters to 86, one to
 92). No priority wording is used anywhere; P1 says `priority
@@ -626,8 +629,8 @@ OI29 & gap & fixed & Astra lane; Grok & A second Sherali-Adams
 certificate at N = 26 landed upstream
 (lab/atlas\_review\_20261130/sa\_N26.json, 1061 terms, upper bound
 12353687/1000000, so U(2\ldots{} & Compared: both certificates are for
-the pure linear round-two relaxation; Grok's U(26) ≤ 12.3372457 is
-tighter than Astra's 12.353687, and it improves the limit bound
+the pure linear round-two relaxation; Grok's U(26) \(\leq\) 12.3372457
+is tighter than Astra's 12.353687, and it improves the limit bound
 to\ldots{} \\
 OI30 & issue & handed off & Neon lane & The WAVE7 register row says the
 tail log-concavity run covers N = 70..90, but its committed output
@@ -662,11 +665,11 @@ addressing them in the maintainer's working tree; they count as fixed
 only once committed.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0814}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1049}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1259}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2634}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.4045}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0814}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1049}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1259}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2634}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4045}}@{}}
 \caption{Consolidated errata and their status. Source:
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}errata\_\allowbreak{}status.\allowbreak{}tsv}.}\tabularnewline
 \toprule\noalign{}
@@ -700,8 +703,8 @@ note
 \bottomrule\noalign{}
 \endlastfoot
 E01 & 0.3.5 & fixed & Atlas owners; MCode; Neon & priority for
-β₃(13..17), β₄(7..8), β₆(1..4) withdrawn; these are in Raff-Zeilberger
-2009 (GR119) \\
+\(\beta\)₃(13..17), \(\beta\)₄(7..8), \(\beta\)₆(1..4) withdrawn; these
+are in Raff-Zeilberger 2009 (GR119) \\
 E02 & 0.3.5 & fixed & Atlas owners; Neon & \(I_3\) `extended to 52' lies
 inside OEIS A051013 (to 80) (GR120) \\
 E03 & 0.3.5 & fixed & MCode & cap₃(Z\_n) values are in OEIS A304884
@@ -734,18 +737,18 @@ list \\
 E15 & 0.3.5 & fixed & Atlas owners & Salem-Spencer limit-point set {[}1,
 2\^{}(log\_3 2){]} stated \\
 E16 & 0.3.6 & fixed & Grok & top-coefficient data credited to OEIS
-A334187 (rows n ≤ 70) \\
+A334187 (rows n \(\leq\) 70) \\
 E17 & 0.3.6 & fixed & Grok & seat table changed without regenerating
 FINDINGS.tsv broke the register fixed point; regenerated \\
 E18 & 0.3.6 & fixed & Grok (shared script, minimal edit) &
 scripts/make\_standard\_docs.py reads VERSION \\
 E19 & 0.3.6 & handed off & Codex/OpenCode lane & residual:
-lab/EXPERIMENTS\_2026-11-30.md:9 still states rₖ(N) = N-1 for k ≥
+lab/EXPERIMENTS\_2026-11-30.md:9 still states rₖ(N) = N-1 for k \(\geq\)
 ceil((N+1)/2) (OI05) \\
 E20 & 0.3.6 & not fixable & Grok & E12 erratum text quotes the same
 integer twice; the original wrong value is not recoverable; E12 is fixed
 regardless \\
-E21 & 0.3.6 & handed off & Neon lane & C18 should state s₃(N) ≤ 2
+E21 & 0.3.6 & handed off & Neon lane & C18 should state s₃(N) \(\leq\) 2
 sqrt(N) (OI06) \\
 E22 & 0.3.6 & handed off & MCode lane & MC25 reading control-dependent
 at order 64 (OI07) \\
@@ -791,11 +794,11 @@ a later row. Where a decision implies an edit to another lane's file,
 that edit is listed as a residual in the decision text.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3944}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1485}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1443}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1443}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1485}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3944}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1485}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1443}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1443}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1485}}@{}}
 \caption{Conflict rows (unique ids) by type and register status at this
 build. Sources: \texttt{seats/\allowbreak{}CONFLICTS.\allowbreak{}tsv},
 \texttt{seats/\allowbreak{}grok-\allowbreak{}google-\allowbreak{}ai-\allowbreak{}conflicts.\allowbreak{}tsv},
@@ -849,10 +852,10 @@ witness & 1 & 0 & 0 & 1 \\
 \end{longtable}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1080}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1509}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1421}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.5791}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1080}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1509}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1421}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5791}}@{}}
 \caption{Every conflict whose source row is not closed, with its
 recorded decision. Sources: conflict files,
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}resolutions.\allowbreak{}tsv}.}\tabularnewline
@@ -884,11 +887,13 @@ decision
 \endlastfoot
 C01 & range/strength & decided & Keep both: the paper headline is
 paper-only; the Lean bound is kernel-checked and weaker than the
-headline but stronger than Green-Tao (k=4) and LSS (k≥5). See CP04. \\
+headline but stronger than Green-Tao (k=4) and LSS (k\(\geq\)5). See
+CP04. \\
 C02 & status & decided & Keep both: the informal problem is open; the
 formal statement exists in Lean with answer := sorry. \\
 C06 & strength & decided & No D-flow exponent is claimed anywhere; the
-D≤13 fit cannot discriminate (AGENTS.md). Extend D before any claim. \\
+D\(\leq\)13 fit cannot discriminate (AGENTS.md). Extend D before any
+claim. \\
 C07 & logic & decided & The Lean answer := sorry is the open problem,
 not a defect; the formula-class and vacuity proofs bound what a
 meaningful answer is. \\
@@ -900,11 +905,11 @@ are both correct and the limit set is the whole interval, so `two
 limits' should read `liminf/limsup'. Residual: C26 wording (atlas
 owners). \\
 CP03 & strength & decided & D1 is a reformulation of O-C1 via the
-sandwich β(D) ≤ δ(\(L_D\)) ≤ (1+D/\(L_D\)) β(D); D-flow numerics are not
-independent evidence for O-C1. \\
+sandwich \(\beta\)(D) \(\leq\) δ(\(L_D\)) \(\leq\) (1+D/\(L_D\))
+\(\beta\)(D); D-flow numerics are not independent evidence for O-C1. \\
 CP04 & strength & decided & State the strength lattice: paper-only
-headline \textgreater{} OpenAI Lean bound \textgreater{} LSS (k≥5) and
-Green-Tao (k=4). \\
+headline \textgreater{} OpenAI Lean bound \textgreater{} LSS
+(k\(\geq\)5) and Green-Tao (k=4). \\
 CP05 & convention & decided & Tier by artifact: kernel-checked Lean
 statements are tier P for what they prove; AI-generated prose is tier S
 or W and labelled AI-generated. \\
@@ -931,9 +936,9 @@ N)\^{}\{-1/6\}); the abstract form is weaker. \\
 CP17 & strength & decided & Cite Cao Theorem 1.4 (exp(O((log k)\^{}6 log
 log k))); the abstract form is weaker. \\
 MCC01 & status/range & decided & Not a mathematical contradiction:
-β₃(D)=8/27 for 19≤D≤26 rests on the Neon solver, an independent Rust
-verifier and a C++ check (computer-assisted); the canonical lab's own
-D=19 run failed. ATLAS 3.3\ldots{} \\
+\(\beta\)₃(D)=8/27 for 19\(\leq\)D\(\leq\)26 rests on the Neon solver,
+an independent Rust verifier and a C++ check (computer-assisted); the
+canonical lab's own D=19 run failed. ATLAS 3.3\ldots{} \\
 MCC03 & convention & decided & Same words, different objects: O'Bryant's
 \(r_{k,D}\) is not the difference-bounded quantity; reserve αₖ,D\} for
 the latter (P3 notation table). \\
@@ -945,9 +950,9 @@ CP20 & convention & fixed & Fixed at v0.3.6: .gitignore un-ignores
 evidence logs. \\
 CP21 & convention & fixed & Fixed at v0.3.6: just clean removes caches
 only. \\
-CP22 & value & decided & Closed by derivation (GR90): cap₃(Z\_p)/p ≤
-8/27 \textless{} 6/19 for p ≥ 20. Residual: the mcode white-paper
-sentence (MCode lane). \\
+CP22 & value & decided & Closed by derivation (GR90): cap₃(Z\_p)/p
+\(\leq\) 8/27 \textless{} 6/19 for p \(\geq\) 20. Residual: the mcode
+white-paper sentence (MCode lane). \\
 CP24 & version & fixed & Tags v0.3.5, v0.3.6, v0.3.7 and v0.4.0 exist
 with GitHub Releases; VERSION is 0.4.0. \\
 CP25 & value & decided & Grok's resolution adopted: A3 is refuted at the
@@ -993,12 +998,12 @@ Residual text: Google-AI lane and Astra appendix. \\
 \section{Risks}\label{risks}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0631}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2706}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0707}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0481}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2676}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2600}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0631}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2706}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0707}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0481}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2676}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2600}}@{}}
 \caption{Risk register. Likelihood and impact are judgements (L = low, M
 = medium, H = high).}\tabularnewline
 \toprule\noalign{}
@@ -1064,9 +1069,9 @@ AX01--AX04, AX09 \\
 \section{What only the owner can do}\label{what-only-the-owner-can-do}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4758}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3931}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4758}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3931}}@{}}
 \caption{Actions only the owner can take. Source:
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}alex\_\allowbreak{}only.\allowbreak{}tsv}.}\tabularnewline
 \toprule\noalign{}
@@ -1138,7 +1143,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}. The source commit
+\texttt{36456490a5020db99b970fc6af8ad2c83a58af84}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1162,7 +1167,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{77a3bb3eb4fb53c6e630397fa16dd6249c211034e5256c8327a3cfa44423d3f8}
+  \texttt{f5e2a6649d100f341d62ca245852dd1b8acb719ec0031413398cc950a4384639}
 \end{itemize}
 
 \textbf{Generators.}
@@ -1174,17 +1179,15 @@ identifies the input artifacts for this rendering.
   \texttt{4a35a39031a37e5a4928bcd19561176be1348ba70166ad869cb1f9b12d43cfd0}
 \item
   \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
-  \texttt{459692f91f376bb7d4b9eacb30f69c650456cc23efb5786b4c1e6221b648a43d}
+  \texttt{8d8af7c5e33fdf4b6696015c47c5e25e9f44f33f3ebe634bbc5446ffdbe53a71}
 \end{itemize}
 
-\textbf{Build environment.}
-\texttt{pandoc 3.\allowbreak{}1.\allowbreak{}11.\allowbreak{}1},
-\texttt{XeTeX 3.\allowbreak{}141592653-\allowbreak{}2.\allowbreak{}6-\allowbreak{}0.\allowbreak{}999996 (TeX Live 2025/\allowbreak{}dev/\allowbreak{}Debian)},
-\texttt{BibTeX 0.\allowbreak{}99d (TeX Live 2025/\allowbreak{}dev/\allowbreak{}Debian)},
-\texttt{Graphviz dot 2.\allowbreak{}42.\allowbreak{}4 (0)},
-\texttt{Python 3.\allowbreak{}13.\allowbreak{}5}. Rebuild with
+\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
+\texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0+20260731},
+\texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
+\texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with
 \texttt{python papers/\allowbreak{}suite/\allowbreak{}build.\allowbreak{}py}.
 
-  
+
 
 \end{document}

@@ -8,10 +8,10 @@ digraph X { graph [layout=circo, fontsize=9, fontname="DejaVu Serif"]; node [fon
 "Neon lane" [label="Neon lane\n(19 rows)"];
 "Shared (novelty gate)" [label="Shared (novelty gate)\n(1 rows)"];
 "Sweep";
-"Unattributed (shared scripts/gen_tables.py)" [label="Unattributed (shared scripts/gen_tables.py)\n(47 rows)"];
-"Unattributed (shared scripts/gen_tables.py)" -> "Grok" [label="3", penwidth=0.70];
+"Unattributed (shared scripts/gen_tables.py)" [label="Unattributed (shared scripts/gen_tables.py)\n(55 rows)"];
+"Unattributed (shared scripts/gen_tables.py)" -> "Grok" [label="5", penwidth=0.83];
 "Unattributed (shared scripts/gen_tables.py)" -> "MCode lane" [label="4", penwidth=0.77];
-"Unattributed (shared scripts/gen_tables.py)" -> "Atlas owners (original register)" [label="2", penwidth=0.63];
+"Unattributed (shared scripts/gen_tables.py)" -> "Atlas owners (original register)" [label="3", penwidth=0.70];
 "Astra lane" -> "Astra lane" [label="5", penwidth=0.83];
 "Grok" -> "Grok" [label="41", penwidth=3.23];
 "Grok" -> "Neon lane" [label="3", penwidth=0.70];
