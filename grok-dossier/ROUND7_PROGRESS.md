@@ -8,7 +8,7 @@ Round 6 closed the live Pages dossier, cake_lpr receipts for periods 23–48, `G
 
 ## Baseline at the start of round 7 (`9e89175`)
 
-Lean coverage of P1 (`coverage.tsv`, 41 rows including C5.4S): proved 8, decide 7, partial 14, statement 2, open 0, not formalizable now 8, not formalizable 2. L5.12 is **partial**: `U(N)` is defined and `U(1)≤1`, `U(3)≤2` are proved; subadditivity of `U` and `r₃(N)≤U(N)` remain Props. C5.4S / `GrokCor54` is **partial**: the implication is kernel-checked; the line certificates, `r₃(211)≤43` and the 45–210 window remain hypotheses. SAT: cake_lpr 312/312; cyclic k=4 D=22 periods 23–48 receipts (26/26 `s VERIFIED UNSAT`); `r₃(212)` unchecked.
+Lean coverage of P1 (`coverage.tsv`, 41 rows including C5.4S): proved 10, decide 7, partial 14, statement 2, open 1, not formalizable now 5, not formalizable 2. L5.12 is **proved**: `U(1)≤1`, `U(3)≤2`, `U(a+b)≤U(a)+U(b)`, and `r₃(N)≤U(N)` are kernel-checked theorems (standard axioms only; no sorry). Other-lane coverage moves on this main (kept, not claimed as this seat): E07 proved, P5.15 partial, T5.11 open. C5.4S / `GrokCor54` is **partial**: the implication is kernel-checked; the line certificates, `r₃(211)≤43` and the 45–210 window remain hypotheses. SAT: cake_lpr 312/312; cyclic k=4 D=22 periods 23–48 receipts (26/26 `s VERIFIED UNSAT`); `r₃(212)` unchecked.
 
 ## t21u checklist (round 7)
 
@@ -36,12 +36,12 @@ Lean coverage of P1 (`coverage.tsv`, 41 rows including C5.4S): proved 8, decide 
 | B0 | Baseline coverage (before this round) | Recorded above: 41 rows, proved 8, decide 7, partial 14, statement 2, open 0 | done |
 | B1 | Every theorem, lemma, erratum, challenge and finite claim in the papers and register | Re-walk `missing_inventory.tsv` (43 rows) and the disposition ledger; add Lean wills for every erratum/lemma/table claim not yet covered | not started |
 | B2 | Add Lean statements for every formalizable item still missing | Same walk; do not invent proofs | not started |
-| B3 | Proofs where feasible | Priority: L5.12 subadditivity of `U` and `r₃≤U`; discharge `GrokCor54` hypotheses (line certificates via kernel-checkable checkers; `r₃(211)≤43` and the 45–210 window where feasible) | in progress — `U_subadditive` is a kernel-checked theorem (no sorry; axioms propext, Classical.choice, Quot.sound). Helpers for `r₃≤U` compiled (indicator atoms, maxCard witness, Icc-to-range shift). The integral-point theorem and `GrokCor54` hyps are still open. |
+| B3 | Proofs where feasible | Priority: L5.12 subadditivity of `U` and `r₃≤U`; discharge `GrokCor54` hypotheses (line certificates via kernel-checkable checkers; `r₃(211)≤43` and the 45–210 window where feasible) | in progress — L5.12 is closed (`U_one`, `U_three`, `U_subadditive`, `r3_le_U`, `lemma5_12`; no sorry; axioms propext, Classical.choice, Quot.sound). `GrokCor54` hyps are still open. |
 | B4 | Kernel `decide` for finite checks | Use `decide +kernel` for feasible finite facts; no `native_decide` | not started |
 | B5 | Lean-checkable certificate checkers (witness sets, AP-free checks, line certificates) | Needed to discharge `GrokCor54` hyps | not started |
-| B6 | L5.12 via an LP definition of `U(N)` | Close the two remaining Props, or record honestly why not | in progress — subadditivity closed; `Stmt_r3_le_U` remains a Prop |
+| B6 | L5.12 via an LP definition of `U(N)` | Close the two remaining Props, or record honestly why not | done — all four conjuncts are theorems; L5.12 marked **proved** |
 | B7 | Lean "challenges" file of open statements (sorry-free, defs/Props, not theorems) | Keep `GrokChallenges.lean` current | carry-forward — file exists; update as statements are proved |
-| B8 | Report before/after coverage | This file and the final report | in progress — baseline 41 rows, proved 8 / partial 14. L5.12 stays **partial** (r₃ conjunct open). After this unit: same counts; `U_subadditive` now listed on the L5.12 lean column. |
+| B8 | Report before/after coverage | This file and the final report | in progress — v0.6.0 / early-round-7 baseline: 41 rows, proved 8 / partial 14. After L5.12 and concurrent other-lane coverage upgrades: proved 10, decide 7, partial 14, statement 2, open 1, not formalizable now 5, not formalizable 2. |
 
 ### C. SAT everywhere
 
@@ -111,11 +111,12 @@ Re-verify this round against post-v0.6.0 commits. Do not invent DeepSeek work.
 
 1. Checklist opened in this file at the start of round 7 (`04f1394`).
 2. Proved `GrokU.U_subadditive` (`U(a+b)≤U(a)+U(b)`), kernel-checked, no sorry (`c124b52` on origin/main).
-3. Landed sorry-free helpers toward `r₃(N)≤U(N)`: `atomVal_indicator`, `is3AP_isAP`, `exists_maxCard_witness`, `apFree_shift`, `obj_indicator_subset`. The integral-point theorem is not yet a theorem.
+3. Landed sorry-free helpers toward `r₃(N)≤U(N)`: `atomVal_indicator`, `is3AP_isAP`, `exists_maxCard_witness`, `apFree_shift`, `obj_indicator_subset` (`c87785d`).
+4. Proved `GrokU.r3_le_U` and `GrokU.lemma5_12`. L5.12 is now **proved** (all four conjuncts; no sorry; axioms propext, Classical.choice, Quot.sound).
 
 ## Open (carried in)
 
-- L5.12: `U_subadditive` proved; `r₃≤U` still a Prop (helpers landed, theorem not yet).
+- L5.12: **proved**. All four conjuncts are kernel-checked theorems (`U_one`, `U_three`, `U_subadditive`, `r3_le_U` / `lemma5_12`).
 - `GrokCor54` hypotheses not discharged.
 - r₃(212) unchecked.
 - GR217 Neon paper stale (handoff only).
@@ -127,3 +128,5 @@ Re-verify this round against post-v0.6.0 commits. Do not invent DeepSeek work.
 - 1 December 2026, 1:09 PM PST: opened the checklist and recorded the v0.6.0 baseline.
 - 1 December 2026, 1:30 PM PST: `U_subadditive` compiled and was pushed at `c124b52`. r₃ helpers compiled locally; coverage note for L5.12 updated.
 - 1 December 2026, ~1:30 PM PST: origin advanced with other-lane SAT work (`6def512`, finite 43-site models at lengths 211 and 212; inventory row added) and a white-paper edition publish (`6c2e3a6`). This seat did not edit those trees.
+- 1 December 2026, 1:42 PM PST: `r3_le_U` and `lemma5_12` compiled sorry-free (axioms propext, Classical.choice, Quot.sound). L5.12 marked proved in coverage.tsv (proved 9, partial 13).
+- 1 December 2026, 1:42 PM PST: Fast-forwarded past 14 other-lane commits to `0a9305a` before landing L5.12. Kept their coverage upgrades (E07, P5.15, T5.11, RKFIN note, lean_coverage.py identifier checks).
