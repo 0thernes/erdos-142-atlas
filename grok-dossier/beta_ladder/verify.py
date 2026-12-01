@@ -11,13 +11,16 @@ For each row (D, p/q, witness):
     shortest nonpositive prefixes shows every legal word has score <= M; hence beta_3([D]) <= p/q.
 Usage: python -B verify.py [--full]   (default skips rows with more than 600,000 states)
 """
-import json, sys
+import argparse
+import json
 from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
 def witness_ok(word, D):
+    if not isinstance(word, str) or not word or any(bit not in "01" for bit in word):
+        return False
     P = len(word)
     if P <= D:
         return False
@@ -27,6 +30,8 @@ def witness_ok(word, D):
 def positive_language(D, p, q, cap_states=10**8):
     W = 2 * D
     mask = (1 << W) - 1
+    # Bits preceding the word are zero, so unavailable predecessors cannot complete an AP.
+    forbidden = [((1 << (d - 1)) | (1 << (2 * d - 1))) for d in range(1, D + 1)]
     start = (0, 0, 0)
     seen = {start}
     stack = [start]
@@ -37,7 +42,7 @@ def positive_language(D, p, q, cap_states=10**8):
             ns = s + (q - p if b else -p)
             if ns <= 0:
                 continue
-            if b and any((m >> (d - 1)) & 1 and (m >> (2 * d - 1)) & 1 for d in range(1, D + 1) if 2 * d <= ln):
+            if b and any(m & required == required for required in forbidden):
                 continue
             st = (((m << 1) | b) & mask, min(ln + 1, W), ns)
             if st not in seen:
@@ -48,25 +53,38 @@ def positive_language(D, p, q, cap_states=10**8):
                 stack.append(st)
     return len(seen), best
 
-def main():
-    full = "--full" in sys.argv
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--full", action="store_true", help="Include the larger Python state searches.")
+    full = parser.parse_args(argv).full
     rows = json.loads((HERE / "ladder.json").read_text(encoding="utf-8"))["rows"]
-    bad = 0
+    if not isinstance(rows, list) or not rows:
+        raise SystemExit("Expected a nonempty list of certificate rows")
+    bad = lower_passed = upper_passed = skipped = 0
     for r in rows:
         D, beta = r["D"], Fraction(r["beta"])
         w = r["witness"]
+        if type(D) is not int or D < 1 or not 0 < beta < 1:
+            raise SystemExit("Invalid cutoff, progression length or density")
         ok_low = witness_ok(w, D) and Fraction(w.count("1"), len(w)) == beta
+        if "period" in r:
+            ok_low = ok_low and r["period"] == len(w)
+        lower_passed += ok_low
         if r["states"] > 600000 and not full:
             print(f"D={D:2d} beta={beta} lower={'OK' if ok_low else 'FAIL'} upper=skipped ({r['states']} states; use --full)")
+            skipped += 1
             bad += not ok_low
             continue
         n, M = positive_language(D, beta.numerator, beta.denominator)
         ok_up = (n == r["states"] and M == r["max_score"])
+        upper_passed += ok_up
         bad += not (ok_low and ok_up)
         print(f"D={D:2d} beta={beta} lower={'OK' if ok_low else 'FAIL'} upper states={n} max={M} {'OK' if ok_up else 'MISMATCH'}")
+    print(f"rows={len(rows)} lower_passed={lower_passed} python_upper_passed={upper_passed} "
+          f"python_upper_skipped={skipped} c_only_upper=0 failed_rows={bad}")
     if bad:
         raise SystemExit(f"{bad} rows failed")
-    print("ALL LADDER CERTIFICATES REPLAYED")
+
 
 if __name__ == "__main__":
     main()

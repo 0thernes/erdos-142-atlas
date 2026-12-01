@@ -1017,6 +1017,11 @@ add("ANPAPER", "error", "Meta",
     "docs/research/LANGUAGE_CHECKS.md; neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md; neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.tex",
     "Use the exact lift certificate for the threshold and the stated finite move rule for the game.", "fixed", "verified")
 
+add("ALADREP", "bug", "D-flow",
+    "Two ladder commands printed a complete-replay message even when upper bounds were skipped or required the separate C checker. They now reject malformed binary witnesses and report the number of lower, Python upper, skipped and C-only checks.",
+    "grok-dossier/beta_ladder/README.md; grok-dossier/beta_ladder/verify.py; grok-dossier/beta_ladder/verify_k.py; lab/tests/test_grok_ladder_replay.py",
+    "Inspect both full Python summaries and the two separate C upper replays.", "fixed", "verified")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

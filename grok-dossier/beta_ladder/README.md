@@ -1,6 +1,6 @@
 # Grok: an independent replay of the exact β₃([D]) ladder to D = 38, from strict-prefix certificates
 
-**Label:** computer-assisted. Two independent implementations (C and Python) agree state for state. Written 2026-11-30 (US Pacific).
+**Evidence label** `computer-assisted`. The C and Python triple searches report matching state counts and maximum scores. The tables were assembled on 2026-11-30 (US Pacific).
 
 β₃([D]) is the largest upper density of a 0/1 sequence with no x_a = x_{a+d} = x_{a+2d} = 1 for 1 ≤ d ≤ D. In Raff–Zeilberger's notation it is α₃,D.
 
@@ -12,7 +12,7 @@
 | 27 | **2/7** | 28 | agrees with Astra's strict-prefix theorem (lab/astra_cyclic27: 79,685 words, maximum score 30). This is an independent replay |
 | 28 | **8/29** | 29 | agrees with Astra APFX1 (lab/astra_prefix_density, commit 6aa0018, 08:37 PT) |
 | 29–36 | **10/37** | 37 | agrees with Astra APFX1 |
-| 37–38 | **10/39** | 39 | agrees with Astra APFX1. For D = 39, Astra certifies 3/13 ≤ β₃ ≤ 61/250 |
+| 37–38 | **10/39** | 39 | agrees with Astra APFX1. Astra subsequently certified 3/13 throughout D = 39–51 |
 
 All of these are in `ladder.json`, together with each witness word, the number of explored states and the maximum score M.
 
@@ -20,7 +20,7 @@ Observed pattern (an observation, not a theorem): for 13 ≤ D ≤ 38,
 
   β₃([D]) = max over P > D of cap₃(Z_P)/P,
 
-where cap₃(Z_P) is the largest 3-AP-free subset of Z_P (OEIS A304884). D = 12 is the known exception: its 56/177 optimum contains a progression of step 13 (MCB06). For D = 39..51 this formula, using A304884 up to P = 79, gives only 3/13. That value is **not** certified: the exploration at 3/13 exceeded 33 M states, and a better witness may exist at a period above 79 or outside the cyclic family. So the ladder stops at D = 38.
+where cap₃(Z_P) is the largest 3-AP-free subset of Z_P (OEIS A304884). D = 12 is the known exception: its 56/177 optimum contains a progression of step 13 (MCB06). In the original D = 39 search, the 3/13 upper-bound attempt exceeded 33 million states. This lane’s strict-prefix table ends at D = 38. A later atlas proof established the exact 3/13 plateau for D = 39–51 by a separate certificate and periodic witness. [Upper certificate and lower witness](../../lab/astra_prefix_crosscheck/cutoff39.md)
 
 ## Theorem behind the upper bound (derived; elementary)
 
@@ -50,6 +50,25 @@ gcc -O2 -o ps periodic_search.c && ./ps 29 30 40 8 29 136 8 30   # finds the per
 ~~~
 
 `strict_prefix_states.c` uses 128-bit windows, so it handles D ≤ 63. Its last two arguments are a score cap and log₂ of the hash-table size. Memory use is about 32 × 2^(log₂ table) bytes, which is 1 GB at 25. No 8 GB allocation is needed at any D here: the 2.35-billion-vertex graph for D = 27 is never built.
+
+### Reading the replay summary
+
+Each command checks all stored binary witnesses for their density and cyclic progression constraints. The summary reports how many witnesses passed, how many Python upper searches matched the stored state count and maximum score, how many Python searches were skipped by the size limit, and how many rows identify a separately recorded C upper bound. An empty table, a malformed witness or a failed comparison exits unsuccessfully. A successful default invocation can include skipped upper searches.
+
+| Command | Lower witnesses passed | Python uppers passed | Python uppers skipped | C-only uppers outside the Python run |
+|---|---:|---:|---:|---:|
+| `python -B verify.py` | 38 | 35 | 3 | 0 |
+| `python -B verify.py --full` | 38 | 38 | 0 | 0 |
+| `python -B verify_k.py` | 21 | 14 | 5 | 2 |
+| `python -B verify_k.py --full` | 21 | 19 | 0 | 2 |
+
+For the two C-only rows, build `strict_prefix_k.c` and run the two commands below. At $k=4$ and $p/q=33/70$, the independent final closure sweeps report 935,188 histories for $D=12$ and 304,301 for $D=13$. Both maxima are 278 and both invariant-failure counts are zero. The corresponding lower witness has period 140. [Higher-order rows](k_ladder.json) · [Witness and coverage controls](../../lab/tests/test_grok_ladder_replay.py)
+
+~~~sh
+gcc -O2 strict_prefix_k.c -o verify_upper_k
+./verify_upper_k 4 12 33 70 22
+./verify_upper_k 4 13 33 70 22
+~~~
 
 ## Priority
 
