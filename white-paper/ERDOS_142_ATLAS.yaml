@@ -3987,6 +3987,15 @@ sections:
     |
 
 
+    **Finite comparison at four-term cutoff 22 (`proof-checked`).** Neon''s certificate bounds $f_{4,22}(n)$ by $\lfloor(7n+82)/16\rfloor$.
+    Grok''s certificate gives $\lfloor(13n+178)/31\rfloor$. The two affine expressions agree at $n=34$. Their integer parts
+    still agree at $n=77$, when both are 38. At every $n\ge78$ the second integer bound is strictly smaller. For instance,
+    at $n=78$ the two bounds are 39 and 38. Lean checks both thresholds directly. The certificate searches supply the two
+    starting inequalities. [Lean arithmetic](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/CertificateGap.lean)
+    · [Neon''s certificate](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt)
+    · [Grok''s certificate and replay record](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/lab/prefix_cert/RESULTS.md)
+
+
     **Derived count.** These ranges give **66 additional exact $(k,D)$ entries** relative to that particular printed table.
     A single upper certificate and one periodic construction can cover an entire interval of cutoffs. For example, $\beta_3(18)=6/19$
     already follows from the published period-19 word and the bound at 17. The 66 counts parameter entries and measures this
@@ -9627,6 +9636,15 @@ findings:
   next: Check interval containment in the printed tables on each rebuild.
   status: fixed
   label: verified
+- id: ACROSS22
+  class: gap
+  zone: D-flow
+  finding: At four-term cutoff 22 the two certified affine upper bounds cross at length 34. The bound with slope 13/31 gives
+    a strictly smaller integer cap at every length from 78 onwards. Both integer caps are 38 at length 77.
+  evidence: 'lean/CertificateGap.lean: cutoff22_affine_crossover and cutoff22_strict_tail; NW6B2; GR205; papers/suite/FRONTIER-ADDENDUM.md'
+  next: The comparison concerns two upper certificates. The exact cutoff density is open.
+  status: fixed
+  label: proof-checked
 bounds:
 - id: B001
   object: k=3
@@ -10223,6 +10241,14 @@ bounds:
   shape: sharp plateau endpoint 51 and certified width 43/3120 at 52
   label: computer-assisted
   source: lab/astra_prefix_crosscheck/cutoff52-lower.md
+- id: GRB205
+  object: beta_4(22)
+  bound: 11/27 <= beta_4(22) <= 13/31
+  author_year: Neon lower witness and Grok upper certificate, 2026
+  type: two-sided
+  shape: 31 f_{4,22}(n) <= 13n+178; NW6B2 retains the earlier finite certificate
+  label: computer-assisted
+  source: grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lean-core/GrokFinite.lean; GR205
 - id: NW6B2
   object: beta_4(D), D from 11 to 22
   bound: 27/56 at 11, 33/70 at 12..13, 8/17 at 14..16, 5/11 at 17..21, and [11/27,7/16] at 22
