@@ -19,7 +19,7 @@ Write `G_k(N) = log(N/r_k(N))`. The published bounds give, for k=3:
 
 `1/6 ≤ liminf log G_3/loglog N ≤ limsup log G_3/loglog N ≤ 1/2`
 
-— the upper side is Raghavan's May 2026 preprint (arXiv 2603.27045), the lower side is Behrend–EHPS, improved by 555tery's kernel-checked constant `2√ln(250/73)=2.219010` (EHPS was `2.220039`). The 1/9 of Bloom–Sisask 2023 is historical. For k=4 the upper bound is `N/(log N)^c` (Green–Tao 2017); for k≥5, `N/exp((loglog N)^{c_k})` (LSS 2024), plus OpenAI 2026's paper-only `N exp(-c_k(log N)^{ε_k})` (its Lean proves the weaker `exp(-c(loglog N)^{1+η})`).
+— the upper side is Raghavan's May 2026 preprint (arXiv 2603.27045), the lower side is Behrend–EHPS, improved by 555tery's kernel-checked constant `2√ln(250/73)=2.219010` (EHPS was `2.220039`). *Update 2026-12-01:* the Elsholtz–Roth preprint arXiv:2611.40206v1 (reported, unrefereed, not replayed) lowers the natural-log constant to `C√ln 2 < 2.17035` (base 2: `C < 2.60685`); 2.219010 remains the best kernel-checked constant. The 1/9 of Bloom–Sisask 2023 is historical. For k=4 the upper bound is `N/(log N)^c` (Green–Tao 2017); for k≥5, `N/exp((loglog N)^{c_k})` (LSS 2024), plus OpenAI 2026's paper-only `N exp(-c_k(log N)^{ε_k})` (its Lean proves the weaker `exp(-c(loglog N)^{1+η})`).
 
 The four targets, which the literature routinely conflates: exponent → constant → multiplicative → relative `1+o(1)`. Astra's kernel-checked audit refutes the fixed-log-power (T2) shape as a ratio-1 formula for k=3. The five candidate truths remain: T1 Behrend-optimal (1/2), T2 log-power (dead for k=3 as a formula), T3 intermediate, T4 no limit, T5 ill-posed.
 

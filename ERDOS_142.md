@@ -4,6 +4,9 @@ subtitle: "Progression-free sets, local obstructions, and the cost of changing s
 date: "November 29, 2026"
 ---
 
+> **Current status / errata (added 2026-12-01, Lane E audit; the report below is dated evidence from 2026-11-29 and is not rewritten).**
+> The live registers are `BOUND_ZOO.csv`, `FINDINGS.tsv` and `CLAIMS.md`; the current frontier summary is in `ATLAS.md` and in the errata block of `FRONTIER.md`. Since this report the three-term lower-bound constant has become $2\sqrt{\log(250/73)}\approx2.219010$ (555tery, kernel-checked, B050) and, reported only, $C\sqrt{\log2}<2.17035$ (Elsholtz–Roth, arXiv:2611.40206v1, ERB01). The bounded-difference ladder now runs well past the cutoffs discussed here (see `AGENTS.md` and `lab/out/beta3.csv`). Erdős #142 remains open.
+
 ## The question and the result of this investigation
 
 How many integers can we keep from $1$ through $N$ if we must discard at least one term of every $k$-term arithmetic progression? Call the maximum $r_k(N)$. Erdős asked for a formula predicting this number with relative error tending to zero as $N$ grows, with $k$ fixed. Even for three terms the problem remains open. If we write the answer as $N\exp(-g_k(N))$, a relative asymptotic requires an independently specified $g_k$ within additive $o(1)$ of $\log(N/r_k(N))$. Even the limiting exponent of $\log N$ in that deficit is undetermined for $k=3$. [Erdős's problem](https://www.erdosproblems.com/142) · [Google DeepMind's statement and distinct variants](https://github.com/google-deepmind/formal-conjectures/blob/d0fda0934a9d758a213534fe0c14936c4386f777/FormalConjectures/ErdosProblems/142.lean)

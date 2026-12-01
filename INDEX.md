@@ -46,9 +46,9 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `lab/analysis.py` | exact values, defect, D-flow, dedupe; writes `lab/out/` |
 | `mcode-lab/` | MCode independent track: own solver, three-route cross-validation, Roth-function probe, focused white paper |
 | `lab/out/results.json` | full results (exact, defect, dyadic, ratios, β, fits, dedupe) |
-| `lab/out/beta3.csv` | β_3(D), D=1..13 |
+| `lab/out/beta3.csv` | β_3(D), D=1..18 (checked 2026-12-01) |
 | `lab/out/summary.md` | human-readable summary |
-| `lab/tests/test_lab.py` | 12 output-based regression tests |
+| `lab/tests/` | output-based regression tests (`python -B -m unittest discover -s lab/tests`; 137 tests on 2026-12-01, 19 of them in `test_lab.py`) |
 | `scripts/gen_tables.py` | regenerates the four tables |
 
 ## Seats
@@ -69,6 +69,8 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `docs/architecture.md` | repo layout, data flow, provenance |
 | `docs/methods.md` | method zoo, what each method can/cannot do |
 | `docs/glossary.md` | notation and terms |
+| `docs/research/laneE_consistency.py` | read-only checker: constants, log bases, stale frontier text, labels, identifiers, exact values, β ladder, quoted counts |
+| `docs/research/AUDIT_20261201_laneE.md` | Lane E audit of the registers and syntheses (2026-12-01) |
 
 ## Prior work (evidence; do not overwrite)
 
@@ -86,7 +88,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Status legend
 
-- `v0.1.0` — first canonical version.
+- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.7.0 on 2026-12-01).
 - `verified` / `proof-checked` / `computer-assisted` — see `AGENTS.md`.
 - `open` - the finding is not resolved; it stays in `FINDINGS.tsv`.
 
