@@ -223,6 +223,9 @@ jobs:
         run: |
           lake build
           lake env leanchecker IntervalMaximum
+          lake env leanchecker SaturationCensusCriterion
+          lake env leanchecker ProgressionClauses
+          python -B ../lab/astra_audit/check_lean_clauses.py
           lake env leanchecker CutoffWindow
           lake env leanchecker SaturationEndpoints
           lake env leanchecker CertificateGap

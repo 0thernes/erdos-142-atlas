@@ -39,7 +39,7 @@ VERBS = (
 
 
 _CERT_WILL = {
-    "SAT312": "keep as the standing certificate for the 312 finite upper bounds; replay it on every release and extend the separate encoding audit to the remaining families",
+    "SAT312": "replay the 312 finite upper-bound certificates; formalize the remaining cardinality and DIMACS obligations after the progression-clause theorem",
     "SA_R2": "keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates",
 }
 

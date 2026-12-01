@@ -147,12 +147,12 @@ generator refuses to emit a register in that state.
 | B4_23_26 |  |  | computer-assisted | computer-assisted | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | CYC_K4_D22 |  |  | verified | verified | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
 | R3_212 |  |  | reported | reported | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
-| SAT312 |  |  | verified | verified | keep as the standing certificate for the 312 finite upper bounds; replay it on every release and extend the separate encoding audit to the remaining families |
+| SAT312 |  |  | verified | verified | replay the 312 finite upper-bound certificates; formalize the remaining cardinality and DIMACS obligations after the progression-clause theorem |
 | SA_R2 |  |  | computer-assisted | computer-assisted | keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates |
 | SA_R2_GROK |  |  | computer-assisted | computer-assisted | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | W20_34 |  |  | proof-checked | proof-checked | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 
-## finding - 553 rows, 381 still open
+## finding - 557 rows, 382 still open
 
 | id | class | zone | status | label | lean will |
 |---|---|---|---|---|---|
@@ -218,6 +218,7 @@ generator refuses to emit a register in that state.
 | ASTPAPER | bug | Meta | fixed | verified | Replay the rendered-table regressions when changing the parser. |
 | ATEXCLIP | bug | Meta | fixed | verified | Check the four-page TeX rendering separately from the 19-page Markdown edition when changing typography. |
 | GR21 | bug | Meta | open | verified | prefix conflicts as K or X-CONF; this seat uses CP for proposals |
+| GR216 | bug | Meta | fixed | verified | Copy GrokWitness.lean into the shard directory and compile the relative path. Re-run grok-lean-core. |
 | GR48 | bug | Uncanny Valley | fixed | derived | use as gate for any 'proof' submission |
 | GR74 | bug | Nothing | open | verified | owner: derive witness_dep from evidence, not the row id; re-run tests (not edited here: changes outputs) |
 | GR75 | bug | Illogical | fixed | verified | retain the complete authored register alongside inferred edges |
@@ -228,7 +229,7 @@ generator refuses to emit a register in that state.
 | REG01 | bug | Meta | fixed | verified | commit the regenerated register; add a CI git-diff fixed-point step |
 | S01 | bug | Illogical | open | verified | add 3 <= k |
 | S21 | bug | Illogical | open | proof-checked | add 3<=k |
-| AAR10 | concern | Uncanny Valley | accepted | computer-assisted | track witness, formula and proof verification separately |
+| AAR10 | concern | Uncanny Valley | accepted | computer-assisted | formalize both directions of the sequential counter and its DIMACS serialization |
 | ADBL3 | concern | Distorted | accepted | derived | exclude isolated losses using the actual progression constraints |
 | AS06 | concern | Unknown | accepted | paper-only | external computation not locally replayed |
 | AX16 | concern | Bizarre | open | computer-assisted | extend N; test the GOE ratio and entanglement scaling |
@@ -622,7 +623,9 @@ generator refuses to emit a register in that state.
 | GR211 | issue | Meta | open | verified | edition owner: implement the pinned-snapshot comparison; Grok does not edit white-paper/ or scripts/verify_academic_pack.py |
 | GR212 | issue | Meta | fixed | verified | resolved by the CHANGELOG owner lane in 68bb4c4 (one '## Unreleased' heading remains); no Grok edit |
 | GR213 | issue | Meta | open | verified | docs/architecture.md owner: add a link to docs/SYSTEM_DESIGN.md |
-| GR214 | issue | Meta | open | verified | site owner: add a generated current-status preamble and the director's name; treat DeepSeek as unevidenced in-repo unless a source is cited; optional: publish grok-dossier/pages as a companion path. Grok does not edit those files. |
+| GR214 | issue | Meta | fixed | verified | site owner: add a generated current-status preamble and the director's name; treat DeepSeek as unevidenced in-repo unless a source is cited; optional: publish grok-dossier/pages as a companion path. Grok does not edit those files. Resolved 1 December 2026 PT (t22s3, Grok): director credit, generated status preamble from live registers, companion pages (papers, Lean, certificates, atlas), dated inline updates in the report; see GR215. |
+| GR215 | issue | Meta | fixed | verified | Confirm the Pages workflow deploys and https://0thernes.github.io/erdos-142-atlas/ returns 200 with the director credit and 16/39. |
+| GR217 | issue | Meta | open | verified | Fix the Neon white paper and the leftover current-bound wording in the Tsotchke bridge note and seats/neon-report so they record β_4(22)=16/39 as computer-assisted, keep 23/55 and 7/16 as valid weaker certificates, and match the dated C38 update already in CLAIMS.md. |
 | GR31 | issue | Distorted | open | derived | downgrade to convention note |
 | GR33 | issue | Meta | open | verified | pin to upstream SHA |
 | GR37 | issue | Meta | open | verified | fix protocol text |
@@ -646,6 +649,7 @@ generator refuses to emit a register in that state.
 | M29 | issue | Illogical | open | derived | discipline |
 | MC04 | issue | Distorted | open | computer-assisted | add a tightness check to the constraint_cores verifier and refresh the three witnesses |
 | MC23 | issue | Meta | fixed | verified | replay the scanner controls and retain the historical finding |
+| MC30 | issue | Meta | open | verified | either the owning lane re-spells the slug when it commits the map, or the upstream standard grows a data-slug exemption; until then A24 reports one false positive and no other item fails |
 | NOV01 | issue | Meta | open | verified | add the gate to CI; fix the GA16 allow-window false positive |
 | RV01 | issue | N-flow | accepted | computer-assisted | Compare submaximal counts against additional independent enumerators. |
 | S04 | issue | Illogical | open | verified | document schema |
@@ -714,25 +718,25 @@ generator refuses to emit a register in that state.
 
 | leading verb | rows |
 |---|---:|
-| other | 569 |
-| keep | 29 |
+| other | 571 |
+| keep | 28 |
 | extend | 15 |
+| fix | 11 |
 | cite | 10 |
-| fix | 10 |
+| replay | 9 |
 | search | 9 |
 | compute | 8 |
-| replay | 8 |
 | close | 6 |
 | test | 6 |
 | build | 5 |
 | record | 3 |
+| confirm | 2 |
 | leave | 2 |
 | measure | 2 |
 | verify | 2 |
-| confirm | 1 |
 | document | 1 |
 | re-read | 1 |
 | retire | 1 |
 
-Total rows with a stated lean will: **688**.
+Total rows with a stated lean will: **692**.
 
