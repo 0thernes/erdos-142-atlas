@@ -5,7 +5,7 @@ Table: Subject index: the numbered sections of each paper whose text matches the
 | arithmetic progression (AP) | 1.1, 2.3, 3, 5.2, 5.4, 5.5, 5.6, 5.8, 6.1, 6.4, 8.1, 8.3 … | 6 | 4 | 1.1 |
 | $r_k(N)$ | 1.1, 1.2, 2.1, 2.2, 3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 6.2 … | 4.1, 4.2, 8 | · | 1.1 |
 | bounded-difference density $\beta_k(D)$ | 2.3, 3, 5.1, 5.2, 6.1, 6.2, 7, 10, 11.1, 12 | 2.4, 4.1, 4.4, 5.1, 6, 8 | 3.1, 4 | 1.1 |
-| Behrend construction | 1.2, 5.2, 5.5, 7, 8.1, 11.1, 11.6 | 5.2 | · | · |
+| Behrend construction | 1.2, 5.2, 5.5, 7, 8.1, 11.1, 11.6, 12 | 5.2, 8 | · | · |
 | Kelley–Meka bound | 5.2, 5.3, 7, 8.3, 11.7 | 8 | 3.1 | · |
 | Bloom–Sisask bound | 1.2, 2.1, 5.2, 5.3, 5.7, 7, 8.2, 8.3, 11.4, 11.7 | 8 | · | 5 |
 | Raghavan preprint | 2.1, 5.2, 5.3, 8.1, 11.1, 11.4, 11.5, 11.7 | 5.2, 6, 8 | 3.1 | 5 |
@@ -17,7 +17,7 @@ Table: Subject index: the numbered sections of each paper whose text matches the
 | log-concavity | 3, 6.4, 7, 8.3, 11.1 | 6 | 4 | 1.1, 4 |
 | saturation | 3, 5.6, 6.4, 10 | 5.1 | · | 1.1 |
 | Heisenberg group | 3, 5.8, 6.4, 7, 10 | · | · | 1.1 |
-| Maker–Breaker game | 3, 5.8, 6.4, 8.1, 11.1 | 5.1, 6 | · | 1.1 |
+| Maker–Breaker game | 3, 5.8, 6.4, 8.1, 11.1, 12 | 5.1, 6 | · | 1.1 |
 | OEIS | 2.3, 3, 5.2, 5.4, 6.2, 6.4, 7, 8.1, 8.2, 8.3, 8.5, 10 … | 1.2, 2.5, 5.2, 6, 7.3, 8 | 4 | 4 |
 | findings register (FINDINGS.tsv) | 2.1, 8.3, 8.5, 9, 10 | 1.2, 2.2, 3.1, 5.4 | 1.3, 2, 3.3 | 2.1 |
 | bound zoo | 2.1, 5.2, 8.1, 8.2, 9 | 1.2, 2.2, 3.1 | 1.2, 2 | · |
@@ -39,4 +39,4 @@ Table: Subject index: the numbered sections of each paper whose text matches the
 | threats to validity | 12 | 8 | · | · |
 | falsification | · | 2.4, 3.1, 6 | · | · |
 | peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.5, 11.4, 13 | 1.2, 4.2, 4.3, 8, 9 | 3.1, 3.2, 3.3 | 5 |
-| AI use and disclosure | 1.3, 2.1, 5.5, 7, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13 | 1.2, 1.3, 2.1, 5.2, 5.3, 8, 9, 10 | · | 3, 5 |
+| AI use and disclosure | 1.3, 2.1, 5.5, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13 | 1.2, 1.3, 2.1, 5.2, 5.3, 8, 9, 10 | · | 3, 5 |
