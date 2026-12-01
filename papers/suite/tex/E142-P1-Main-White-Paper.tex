@@ -131,7 +131,7 @@ This paper consolidates what a group of AI research seats and one human
 maintainer produced in the public repository
 \texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas}
 through the working source revision
-\texttt{84e9d9210e27f1118352815264b2029dc93f2609} identified in Appendix
+\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6} identified in Appendix
 A. It separates three kinds of output: (i) results that, as far as a
 logged literature search can tell, are new; (ii) results that are new
 only as a computation or formalization of known mathematics; and (iii)
@@ -447,11 +447,13 @@ densities \(\beta_k(D)\) for \(k=3\) up to \(D=17\), \(k=4\) up to
 \section{Definitions and notation}\label{definitions-and-notation}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2897}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6903}}@{}}
-\caption{Notation for the whole series (single source:
-\texttt{papers/\allowbreak{}suite/\allowbreak{}common/\allowbreak{}notation.\allowbreak{}md}).
-Definitions are in {[}P1, §3{]}.}\tabularnewline
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2907}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6893}}@{}}
+\caption{Notation for the whole series. This table is the canonical
+symbol list of the atlas; the prose and glyph conventions (when to write
+≤ or \texttt{\textbackslash{}le}, claim wording, rounding, register ids)
+are in \texttt{docs/\allowbreak{}NOTATION.\allowbreak{}md}. Definitions
+are in {[}P1, §3{]}.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 symbol
@@ -494,8 +496,11 @@ of those with \(j\) elements (A051013, A334187) \\
 \(H_3(N)\) & 3-uniform hypergraph on \([N]\) whose edges are the
 3-APs \\
 \(\mathrm{SA}_1(N)\) & first-round Sherali--Adams value on \(H_3(N)\) \\
-\(G(N)\) & first PSD lift (\(\mathrm{SA}_1\) plus a PSD moment
-matrix) \\
+\(\mathrm{SA}_1^{+}(N)\) & first PSD lift (\(\mathrm{SA}_1\) plus a PSD
+moment matrix); written \(G(N)\) before v0.5.0, renamed because
+\texttt{docs/\allowbreak{}NOTATION.\allowbreak{}md} uses \(G_k(N)\) for
+the defect \\
+\(G_k(N)\) & defect \(\log(N/r_k(N))\) \\
 \(U(N)\) & pure linear second-round Sherali--Adams value, also written
 \(\mathrm{SA}_{R2}(N)\) \\
 \(L_2(n)\) & order-two Lasserre (Boolean SoS of degree 4) value \\
@@ -551,8 +556,8 @@ size of a subset of \(\mathbb Z/n\mathbb Z\) with no nontrivial 3-AP
   inequality \(x_a+x_b+x_c\le2\) and each bound \(0\le x_i\le1\) with
   one further factor \(x_j\) or \(1-x_j\) \citep{sheraliadams1990}.
 \item
-  \emph{First PSD lift} \(G(N)\): \(\mathrm{SA}_1\) plus positive
-  semidefiniteness of the \((N+1)\times(N+1)\) moment matrix
+  \emph{First PSD lift} \(\mathrm{SA}_1^{+}(N)\): \(\mathrm{SA}_1\) plus
+  positive semidefiniteness of the \((N+1)\times(N+1)\) moment matrix
   \citep{burervandenbussche2006}.
 \item
   \emph{Pure linear second-round Sherali--Adams}
@@ -888,8 +893,9 @@ the literature.
 \def\gname{Theorem 5.11}\begin{eplain}[first PSD separation]\label{st:5.11}
 
 The first PSD lift equals the first linear lift for \(N\le14\) and is
-strictly smaller for every \(N\ge15\); \(25/3\le G(15)\le433/51\). For
-all \(N\ge7\) and \(L\ge1\), \((N+1)/2\le G(N)\le(N+L-1)(L+1)/(2L)\), so
+strictly smaller for every \(N\ge15\);
+\(25/3\le\mathrm{SA}_1^{+}(15)\le433/51\). For all \(N\ge7\) and
+\(L\ge1\), \((N+1)/2\le\mathrm{SA}_1^{+}(N)\le(N+L-1)(L+1)/(2L)\), so
 the limiting density is exactly \(1/2\).
 
 \end{eplain}
@@ -1419,7 +1425,7 @@ and Neon's OpenMP counter
 with exact agreement on all 17 rows; rows 58--69 were also computed by
 two Neon C++ counters and 58--60, 70--75 by Astra; the failing rows 58,
 59, 63, 64, 65 were recomputed in Eshkol
-(\texttt{results/\allowbreak{}eshkol\_\allowbreak{}top\_\allowbreak{}coeffs.\allowbreak{}out}).
+(\texttt{grok-\allowbreak{}dossier/\allowbreak{}tsotchke-\allowbreak{}lab/\allowbreak{}results/\allowbreak{}eshkol\_\allowbreak{}top\_\allowbreak{}coeffs.\allowbreak{}out}).
 Rows marked † (87--92) come from Neon's counter alone. Commas group
 digits in every cell.
 
@@ -2044,9 +2050,9 @@ Lean 4.33.1 and the pinned formal-conjectures commit \texttt{72c0a46}.
 \textbf{Verifier commands behind §6.}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2413}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4464}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2923}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2378}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3023}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 claim
@@ -2090,7 +2096,7 @@ LC rows (Grok) &
 LC rows (Neon, independent) &
 \texttt{neon4-\allowbreak{}dossier/\allowbreak{}tsotchke-\allowbreak{}bridge/\allowbreak{}tail\_\allowbreak{}logconcavity\_\allowbreak{}70\_\allowbreak{}92\_\allowbreak{}omp.\allowbreak{}cpp}
 (OpenMP; self-check against A334187 rows 58--63) &
-\texttt{results/\allowbreak{}tail\_\allowbreak{}logconcavity\_\allowbreak{}70\_\allowbreak{}92\_\allowbreak{}omp.\allowbreak{}csv} \\
+\texttt{neon4-\allowbreak{}dossier/\allowbreak{}tsotchke-\allowbreak{}bridge/\allowbreak{}results/\allowbreak{}tail\_\allowbreak{}logconcavity\_\allowbreak{}70\_\allowbreak{}92\_\allowbreak{}omp.\allowbreak{}csv} \\
 open issues and errata &
 \texttt{python grok-\allowbreak{}dossier/\allowbreak{}tools/\allowbreak{}make\_\allowbreak{}open\_\allowbreak{}issues.\allowbreak{}py -\allowbreak{}-\allowbreak{}check}
 & no stale file \\
@@ -2335,8 +2341,8 @@ edition)}\label{errors-bugs-and-holes-open-at-this-edition}
 \item
   \textbf{B2.} The source audit at this volume's build revision counts
   21 explicit \texttt{sorry} sites in 7 designated open or draft files,
-  including archived copies. It counts 0 such sites across 44 files in
-  its proved tier. That tier contains 439 theorem and lemma
+  including archived copies. It counts 0 such sites across 45 files in
+  its proved tier. That tier contains 447 theorem and lemma
   declarations. A source count and a kernel replay answer different
   questions. \hyperref[st:5.20]{Proposition~5.20} identifies the shared open assumption in
   the patched problem statement. Two of the eight quarantined
@@ -2658,7 +2664,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{84e9d9210e27f1118352815264b2029dc93f2609}. The source commit
+\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Table 5 (Grok certificates).}

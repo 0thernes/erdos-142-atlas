@@ -112,10 +112,10 @@ This is the companion and entry point of the five-paper series on Erdős
 Problem \#142 and the multi-seat atlas that studies it
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.5.0, build commit
-\texttt{84e9d9210e27f1118352815264b2029dc93f2609}). It contains no new
+\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}). It contains no new
 mathematics. It gives an executive summary of the whole series; a
 reading guide; the contents of all five papers, generated from their
-sources; a map of the repository (1,534 tracked files); a glossary and a
+sources; a map of the repository (1,549 tracked files); a glossary and a
 table of notation; a subject index generated from the paper sources; and
 the series' conclusions. Erdős \#142 is open. The atlas does not solve
 it and does not claim to; its contribution is a careful consolidation of
@@ -151,9 +151,9 @@ unrefereed preprint claims exponent \(1/6\) up to a \(\log\log\) factor
 \textbf{What the atlas is.} A public repository in which several AI
 ``seats'' (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI
 search and others) and one human maintainer recorded what they found
-about \#142. At this release it holds 517 findings rows, a bound zoo of
+about \#142. At this release it holds 518 findings rows, a bound zoo of
 121 entries, 80 research zones, 88 portals to related problems, 53
-distinct conflicts between seats, and 205 commits.
+distinct conflicts between seats, and 210 commits.
 
 \textbf{What is new, and how new.} Everything new is finite or
 method-level ({[}P1, §7{]}): exact bounded-difference densities
@@ -382,14 +382,14 @@ P5 & 7 & Conclusion \\
 
 \section{Map of the repository}\label{map-of-the-repository}
 
-The repository has 1,534 tracked files at build commit
-\texttt{84e9d9210e27f1118352815264b2029dc93f2609}. Table 3 counts them
+The repository has 1,549 tracked files at build commit
+\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}. Table 3 counts them
 by top-level directory; Table 4 names the files a reader is most likely
 to need. P4 describes how they relate.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6828}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2972}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6806}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2994}}@{}}
 \caption{Tracked files by top-level directory. Source:
 \texttt{git ls-\allowbreak{}files} at the build commit.}\tabularnewline
 \toprule\noalign{}
@@ -412,9 +412,9 @@ files
 \endlastfoot
 \texttt{erdos142-\allowbreak{}opus-\allowbreak{}computation} & 263 \\
 \texttt{lab} & 245 \\
-\texttt{grok-\allowbreak{}dossier} & 214 \\
+\texttt{grok-\allowbreak{}dossier} & 217 \\
 \texttt{research\_\allowbreak{}notes} & 186 \\
-\texttt{papers} & 143 \\
+\texttt{papers} & 154 \\
 \texttt{neon4-\allowbreak{}dossier} & 109 \\
 \texttt{(root files)} & 74 \\
 \texttt{scripts} & 46 \\
@@ -424,8 +424,8 @@ files
 \texttt{tsotchke} & 32 \\
 \texttt{docs} & 31 \\
 \texttt{white-\allowbreak{}paper} & 19 \\
+\texttt{.\allowbreak{}github} & 10 \\
 \texttt{lean} & 10 \\
-\texttt{.\allowbreak{}github} & 9 \\
 \texttt{google-\allowbreak{}ai-\allowbreak{}search} & 9 \\
 \texttt{repo-\allowbreak{}checklist} & 7 \\
 \texttt{erdos142-\allowbreak{}codex-\allowbreak{}computation} & 6 \\
@@ -572,11 +572,13 @@ bounded-difference upper certificates ({[}P1, Lemma 5.2{]}).
 \section{Notation}\label{notation}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2897}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6903}}@{}}
-\caption{Notation for the whole series (single source:
-\texttt{papers/\allowbreak{}suite/\allowbreak{}common/\allowbreak{}notation.\allowbreak{}md}).
-Definitions are in {[}P1, §3{]}.}\tabularnewline
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2907}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6893}}@{}}
+\caption{Notation for the whole series. This table is the canonical
+symbol list of the atlas; the prose and glyph conventions (when to write
+≤ or \texttt{\textbackslash{}le}, claim wording, rounding, register ids)
+are in \texttt{docs/\allowbreak{}NOTATION.\allowbreak{}md}. Definitions
+are in {[}P1, §3{]}.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 symbol
@@ -619,8 +621,11 @@ of those with \(j\) elements (A051013, A334187) \\
 \(H_3(N)\) & 3-uniform hypergraph on \([N]\) whose edges are the
 3-APs \\
 \(\mathrm{SA}_1(N)\) & first-round Sherali--Adams value on \(H_3(N)\) \\
-\(G(N)\) & first PSD lift (\(\mathrm{SA}_1\) plus a PSD moment
-matrix) \\
+\(\mathrm{SA}_1^{+}(N)\) & first PSD lift (\(\mathrm{SA}_1\) plus a PSD
+moment matrix); written \(G(N)\) before v0.5.0, renamed because
+\texttt{docs/\allowbreak{}NOTATION.\allowbreak{}md} uses \(G_k(N)\) for
+the defect \\
+\(G_k(N)\) & defect \(\log(N/r_k(N))\) \\
 \(U(N)\) & pure linear second-round Sherali--Adams value, also written
 \(\mathrm{SA}_{R2}(N)\) \\
 \(L_2(n)\) & order-two Lasserre (Boolean SoS of degree 4) value \\

@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** This paper explains how every result in the series was produced and checked: which programs computed it, which independent program or proof assistant re-checked it, what would refute it, and how a reader can reproduce or authenticate the files. It contains no new mathematics.
 
-This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `84e9d9210e27f1118352815264b2029dc93f2609`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
+This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `6058e1283a034f41d53f94a0e2654e6ea55419f6`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
 
 **Keywords:** research integrity; verification; certificates; Lean 4; Sherali–Adams; reproducibility; provenance; AI-assisted mathematics; falsifiability.
 
@@ -98,7 +98,7 @@ evidence: nothing is deleted, and refuted items stay with status
 Claims live in registers, not in prose (ADR 0002, `docs/adr/`). The main
 registers at this build are:
 
-- `FINDINGS.tsv`: 517 rows, each with an id, one of ten classes, a zone,
+- `FINDINGS.tsv`: 518 rows, each with an id, one of ten classes, a zone,
   the finding, evidence, next step, a status and a label. It is
   generated from `scripts/gen_tables.py` and the seat TSV files, and CI
   checks that regenerating it changes nothing (the “register fixed
@@ -124,7 +124,7 @@ contents.
 `lab/dedupe.py` ingests the registers, normalises each claim into a node
 (stratum, quantifiers, regime, fingerprint hash), merges duplicates only
 when they agree on witness and validity range, and records cycles and
-schema violations. At this build it read 564 claims, merged 0, retained
+schema violations. At this build it read 565 claims, merged 0, retained
 1 conflict and 1 corecursive cycle, and reported 0 schema violations
 (the Fable/Opus rows that put a label in the class column, register row
 GR83). Because merging requires agreement on witness and range, two
@@ -167,7 +167,7 @@ hidden.
 | 2\. Unit and regression tests | 50 tests in `lab/tests/` (schema whitelists, golden tables, negative paths, digest regeneration, manifest content)                                                                                                                                                                                                                                                          | `python -m unittest discover -s lab/tests` (CI `lab`, and on Ubuntu, Windows, macOS in `cross-platform`) |
 | 3\. Lab re-run                | the canonical lab regenerates `lab/out/` and the claim graph                                                                                                                                                                                                                                                                                                                | CI `lab`: `python lab/analysis.py`, `python -B lab/dedupe.py`                                            |
 | 4\. Certificate verifiers     | prior certificates, cutoff-28 enumeration, all-length linear relaxation, half-extension, sparse-difference certificates, both sets of second-round Sherali–Adams certificates (zero-float, `--require-below-half`)                                                                                                                                                          | CI `lab`, one step each; Table 3                                                                         |
-| 5\. Lean                      | Kernel replay, axiom checks and a falsified test case. The source audit counts 439 theorem and lemma declarations across 44 proved-tier files, with 0 explicit `sorry` sites. The 7 designated open or draft files contain 21 such sites. Since v0.5.0, 70 further finite facts are checked by `decide +kernel` in core Lean with a tamper test (`grok-dossier/lean-core`). | CI `lean 4.35.0 kernel audit`, `scripts/lean_sorry_fence_audit.py`, optional `grok-lean-mathlib.yml`     |
+| 5\. Lean                      | Kernel replay, axiom checks and a falsified test case. The source audit counts 447 theorem and lemma declarations across 45 proved-tier files, with 0 explicit `sorry` sites. The 7 designated open or draft files contain 21 such sites. Since v0.5.0, 70 further finite facts are checked by `decide +kernel` in core Lean with a tamper test (`grok-dossier/lean-core`). | CI `lean 4.35.0 kernel audit`, `scripts/lean_sorry_fence_audit.py`, optional `grok-lean-mathlib.yml`     |
 | 6\. Integrity evals           | every registered arXiv/DOI identifier resolves with a title; no uncited novelty wording                                                                                                                                                                                                                                                                                     | `evals/citation_integrity.py`; `scripts/novelty_gate.py`, `scripts/novelty_check.py`; CI `novelty-gate`  |
 | 7\. Independent cross-check   | the MCode seat’s independent probe                                                                                                                                                                                                                                                                                                                                          | CI `lab` step “Independent cross-check (MCode seat)”                                                     |
 | 8\. Build Standard audit      | 90 items of the maintainer’s Build Standard v1.2.0                                                                                                                                                                                                                                                                                                                          | `bash scripts/audit-repo.sh` or `pwsh scripts/Audit-Repo.ps1`; CI step (report only)                     |
@@ -243,7 +243,7 @@ checkout prints.
 | Lean, Mathlib drafts                      | `grok-dossier/lean-ci/run_all.sh`                                                                                                        | 8 drafts and 3 sorry-free Grok proof files compile; `TamperMustFail.lean` fails       |
 | fence audit                               | `python scripts/lean_sorry_fence_audit.py`                                                                                               | 0 violations                                                                          |
 | top-coefficient rows (Table 6), counter 1 | `grok-dossier/tsotchke-lab/c/lc_scan2.sh`                                                                                                | `results/c_lc_*.out`                                                                  |
-| top-coefficient rows, counter 2           | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp`                                                                          | `results/tail_logconcavity_70_92_omp.csv`                                             |
+| top-coefficient rows, counter 2           | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp`                                                                          | `neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv`               |
 | interval CNF encoding                     | `python lab/astra_audit/verify_grok_encoding.py`                                                                                         | the reconstructed CNF matches the Grok logs                                           |
 | register, errata, open issues             | `python grok-dossier/tools/make_open_issues.py --check`                                                                                  | no stale file                                                                         |
 
@@ -256,16 +256,16 @@ build.
 
 Rows: 38 (one row groups the 29 non-mathematical errata). Before v0.5.0:
 proved 3, partial 6, statement 1, open 18, not formalizable now 8, not
-formalizable 2. After v0.5.0: proved 4, decide 7, partial 12, statement
+formalizable 2. After v0.5.0: proved 5, decide 7, partial 11, statement
 4, open 1, not formalizable now 8, not formalizable 2.
 
 | id     | statement                                                                                              | Lean status          | where                                                                                                                                                                                                                              | note                                                                                                                                          |
 |--------|--------------------------------------------------------------------------------------------------------|----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
 | L5.1   | Lemma 5.1, existence of $\beta_k(D)$ (subadditivity, Fekete)                                           | proved               | `grok-dossier/lean-ci/proofs/GrokStatements.lean: GrokStmt.f_subadditive, GrokStmt.tendsto_beta, GrokStmt.beta_le_div`                                                                                                             | Mathlib; CI job grok-lean-ci                                                                                                                  |
 | L5.2   | Lemma 5.2, strict-prefix reduction                                                                     | partial              | `lab/atlas_review_20261130/StrictPrefix28.lean: strictBound_to_all (D = 28 instance); lab/atlas_review_20261130/FiveTermCutoffs.lean (k = 5, D = 7)`                                                                               | general $k,D$ not stated in Lean                                                                                                              |
-| T5.3   | Theorem 5.3, the sandwich bounds for $\beta_3(D)$ in terms of $r_3$                                    | partial              | `GrokStmt.sandwich_upper (upper half proved); GrokStmt.Stmt_Thm5_3 (full statement)`                                                                                                                                               | lower half (periodic block construction) not proved in Lean                                                                                   |
+| T5.3   | Theorem 5.3, the sandwich bounds for $\beta_3(D)$ in terms of $r_3$                                    | proved               | `GrokStmt.thm5_3 (both halves: GrokStmt.sandwich_lower, GrokStmt.sandwich_upper)`                                                                                                                                                  | lower half by the periodic block construction; axioms propext, Classical.choice, Quot.sound                                                   |
 | T5.4   | Theorem 5.4, finite certificate inequality $q\,f_{k,D}(n)\le pn+M$                                     | partial              | `GrokStmt.Stmt_Cert (statement); StrictPrefix28.cutoff28_interval and FiveTermCutoffs.cutoff7_interval (instances, conditional on the enumeration)`                                                                                | certificates themselves checked by C++ verifiers, not in Lean                                                                                 |
-| T5.5   | Theorem 5.5, no power law: $\log(1/\beta_3(D))=o(\log D)$                                              | statement            | `GrokStmt.Stmt_Thm5_5; ingredients proved: GrokFV142Variants.maxCard_three_isLittleO, behrend_maxCard_three, three_noPowerLaw`                                                                                                     | needs the lower half of Thm 5.3                                                                                                               |
+| T5.5   | Theorem 5.5, no power law: $\log(1/\beta_3(D))=o(\log D)$                                              | statement            | `GrokStmt.Stmt_Thm5_5; ingredients proved: GrokFV142Variants.maxCard_three_isLittleO, behrend_maxCard_three, three_noPowerLaw, GrokStmt.sandwich_lower`                                                                            | all ingredients, including the Thm 5.3 lower half, are proved; the final asymptotic assembly is not                                           |
 | T5.6   | Theorem 5.6, certified ladder of $\beta_3(D)$                                                          | partial              | `GrokFinite.beta3_52_lower and beta3_52_bracket (decide); lean/FiniteFrontier.lean: period28_free_27, period52_free_51 (decide, witnesses at D = 27 and 51); CyclicDensity.word19_free (beta3(19) witness); StrictPrefix28 (D=28)` | most rungs are checked by independent C++/Rust verifiers only                                                                                 |
 | P5.7   | Proposition 5.7, the D=12 Roth escape                                                                  | partial              | `GrokFinite.roth_escape_margin (decide; arithmetic margin)`                                                                                                                                                                        | beta3(12) itself rests on the certificate verifier                                                                                            |
 | P5.8   | Proposition 5.8, $r_3/r_m\to0$ for $m\ge65$ under Raghavan’s bound                                     | statement            | `GrokStmt.Stmt_Prop5_8 (hypothesis FV142V.RaghavanBound)`                                                                                                                                                                          | depends on an unrefereed analytic bound; proof needs real-analysis estimates not yet written                                                  |
@@ -630,13 +630,13 @@ Zero-One Programming Problems.” *SIAM Journal on Discrete Mathematics*
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`84e9d9210e27f1118352815264b2029dc93f2609`. The source commit identifies
+`6058e1283a034f41d53f94a0e2654e6ea55419f6`. The source commit identifies
 the input artifacts for this rendering.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`  
-  `95d6a71dc05c50a9e91bfa9019257c95c58c2c1e292e8dd5a9e3cba2c1c21340`
+  `77a3bb3eb4fb53c6e630397fa16dd6249c211034e5256c8327a3cfa44423d3f8`
 - `BOUND_ZOO.csv`  
   `82bf203f79f9474afb7e60706ea11884bc37812858efdcb8c858feaa22a82d93`
 - `ZONES.csv`  
@@ -648,18 +648,18 @@ the input artifacts for this rendering.
 - `lab/dedupe.py`  
   `b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8`
 - `lab/out/dedupe.json`  
-  `71b9702b0d16ea1a83a20e04944062aa5f92ddc45ff16d248de0bb1fe7e86904`
+  `dffedb635acbccd6c16b75066674f30b73257485f4f7c0299afab63e56561890`
 
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `0cf5dad1ad23f8d4d8480cfd73dd69f46da6e1ec69df34c3e3358393ac3c5708`
+  `a9a9753ed1d45853a794f364ac129be7380f14c2732dc03e8ce210bcf1d37933`
 - `RELEASE_MANIFEST.sha256`  
-  `755b6c957726b9f147e95b65714006a2902d74436f1974d3e1475acdccc0a5df`
+  `6df96ce3019f833dc1af0403e92022a0f754a91f791355216f1ca8e4b8cbf9bf`
 - `data/MANIFEST.sha256`  
-  `65c050773c62e5a149227198f9fc61fb6c93132521680ff1176ec16fe493d1be`
+  `36c8448db90a154f4534829c08efbd18bda23a50acdbd20e68ce8f7a67405348`
 - `grok-dossier/MANIFEST.sha256`  
-  `bb2df8c95396a2e641a9dc642f98f6baaa21c8229df932e1b2af95272d75cdb1`
+  `6bf1a9f0c08aa8b85f5f8a111141002f9401e9aadae7d0d96325d3e2705b1d73`
 - `grok-dossier/lab/MANIFEST.sha256`  
   `4be0a840c19c030263142707138d405088ede22db31ac2060589b7bc3fbf09c1`
 

@@ -129,7 +129,7 @@ mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
 the atlas's error and issue register at release v0.5.0: 33 sweep items,
-32 consolidated errata, 53 distinct conflicts, 517 findings rows and 8
+32 consolidated errata, 53 distinct conflicts, 518 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -323,7 +323,7 @@ not closed at v0.3.7
 sweep items & 33 & 19 & 12 & 2 & 29 \\
 errata & 32 & 19 & 13 & 0 & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & 39 (6 counted twice) \\
-findings rows & 517 & 141 & --- & 376 & 376 \\
+findings rows & 518 & 141 & --- & 377 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & 8 \\
 \end{longtable}
 
@@ -343,18 +343,18 @@ closed here on its owner's behalf. Table 3 breaks the open rows down by
 owner and class.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.2266}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0659}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0659}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0689}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0629}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0717}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0689}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0659}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0659}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0717}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0689}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0770}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.2263}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0657}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0657}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0686}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0657}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0686}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0657}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0657}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0686}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0767}}@{}}
 \caption{Findings rows not closed, by owning lane and class. Source:
 \texttt{FINDINGS.\allowbreak{}tsv}.}\tabularnewline
 \toprule\noalign{}
@@ -418,7 +418,7 @@ total
 Astra lane & 3 & · & 1 & 2 & · & · & 6 & 1 & · & 6 & 19 \\
 Atlas owners (original register) & 20 & 2 & 24 & 5 & 6 & 4 & 57 & 7 & 25
 & 1 & 151 \\
-Grok & 9 & 2 & 13 & 9 & 1 & 43 & 25 & 4 & 33 & 13 & 152 \\
+Grok & 9 & 2 & 13 & 10 & 1 & 43 & 25 & 4 & 33 & 13 & 153 \\
 MCode lane & 3 & 1 & 2 & 5 & · & 8 & 5 & 1 & 1 & 4 & 30 \\
 Neon lane & 2 & 1 & 1 & 1 & · & 8 & 6 & · & · & · & 19 \\
 Shared (novelty gate) & · & · & · & · & · & · & · & · & 1 & · & 1 \\
@@ -1138,7 +1138,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{84e9d9210e27f1118352815264b2029dc93f2609}. The source commit
+\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1162,7 +1162,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{95d6a71dc05c50a9e91bfa9019257c95c58c2c1e292e8dd5a9e3cba2c1c21340}
+  \texttt{77a3bb3eb4fb53c6e630397fa16dd6249c211034e5256c8327a3cfa44423d3f8}
 \end{itemize}
 
 \textbf{Generators.}

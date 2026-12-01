@@ -3,7 +3,7 @@ digraph X { graph [layout=circo, fontsize=9, fontname="DejaVu Serif"]; node [fon
 "Atlas owners (original register)" [label="Atlas owners (original register)\n(164 rows)"];
 "Conflicts";
 "Errata";
-"Grok" [label="Grok\n(194 rows)"];
+"Grok" [label="Grok\n(195 rows)"];
 "MCode lane" [label="MCode lane\n(39 rows)"];
 "Neon lane" [label="Neon lane\n(19 rows)"];
 "Shared (novelty gate)" [label="Shared (novelty gate)\n(1 rows)"];

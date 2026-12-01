@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `84e9d9210e27f1118352815264b2029dc93f2609`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,534 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.5.0, build commit `6058e1283a034f41d53f94a0e2654e6ea55419f6`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,549 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -35,9 +35,9 @@ preprint claims exponent $1/6$ up to a $\log\log$ factor (Raghavan
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 517 findings rows, a bound zoo of 121 entries,
+At this release it holds 518 findings rows, a bound zoo of 121 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 205 commits.
+between seats, and 210 commits.
 
 **What is new, and how new.** Everything new is finite or method-level
 (\[P1, §7\]): exact bounded-difference densities $\beta_3(D)$ through
@@ -198,8 +198,8 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,534 tracked files at build commit
-`84e9d9210e27f1118352815264b2029dc93f2609`. Table 3 counts them by
+The repository has 1,549 tracked files at build commit
+`6058e1283a034f41d53f94a0e2654e6ea55419f6`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
@@ -207,9 +207,9 @@ need. P4 describes how they relate.
 |------------------------------|-------|
 | `erdos142-opus-computation`  | 263   |
 | `lab`                        | 245   |
-| `grok-dossier`               | 214   |
+| `grok-dossier`               | 217   |
 | `research_notes`             | 186   |
-| `papers`                     | 143   |
+| `papers`                     | 154   |
 | `neon4-dossier`              | 109   |
 | `(root files)`               | 74    |
 | `scripts`                    | 46    |
@@ -219,8 +219,8 @@ need. P4 describes how they relate.
 | `tsotchke`                   | 32    |
 | `docs`                       | 31    |
 | `white-paper`                | 19    |
+| `.github`                    | 10    |
 | `lean`                       | 10    |
-| `.github`                    | 9     |
 | `google-ai-search`           | 9     |
 | `repo-checklist`             | 7     |
 | `erdos142-codex-computation` | 6     |
@@ -320,32 +320,35 @@ upper certificates (\[P1, Lemma 5.2\]).
 
 # 6 Notation
 
-| symbol                                     | meaning                                                                                                                                     |
-|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| $[N]$                                      | $\{1,\dots,N\}$                                                                                                                             |
-| $k$-AP                                     | a set $\{a,a+d,\dots,a+(k-1)d\}$ of $k$ integers with common difference $d\ge1$                                                             |
-| $r_k(N)$                                   | largest size of a $k$-AP-free subset of $[N]$ (Erdős \#142 asks for its asymptotics)                                                        |
-| $\alpha_k(N)$                              | the density $r_k(N)/N$                                                                                                                      |
-| $f_{k,D}(n)$, $f_D(n)$                     | largest number of ones in a 0/1 word of length $n$ with no $k$ ones in progression with difference $1\le d\le D$; $f_D=f_{3,D}$             |
-| $\beta_k(D)$                               | bounded-difference density $\lim_{n\to\infty}f_{k,D}(n)/n=\inf_n f_{k,D}(n)/n$ (P1 Lemma 5.1); the map $D\mapsto\beta_k(D)$ is the *D-flow* |
-| $\sigma(w)$, $p/q$, $M$                    | certificate score $q\cdot\#\text{ones}(w)-p\,\lvert w\rvert$, target density, maximal score: $q\,f_{k,D}(n)\le pn+M$                        |
-| $\operatorname{cap}_3(\mathbb Z_n)$        | largest size of a subset of $\mathbb Z/n\mathbb Z$ with no nontrivial 3-AP (A304884)                                                        |
-| $I_3(N)$, $T(N,j)$                         | number of 3-AP-free subsets of $[N]$; number of those with $j$ elements (A051013, A334187)                                                  |
-| $Z_N(z)$                                   | independence polynomial $\sum_j T(N,j)z^j$ of $H_3(N)$                                                                                      |
-| $H_3(N)$                                   | 3-uniform hypergraph on $[N]$ whose edges are the 3-APs                                                                                     |
-| $\mathrm{SA}_1(N)$                         | first-round Sherali–Adams value on $H_3(N)$                                                                                                 |
-| $G(N)$                                     | first PSD lift ($\mathrm{SA}_1$ plus a PSD moment matrix)                                                                                   |
-| $U(N)$                                     | pure linear second-round Sherali–Adams value, also written $\mathrm{SA}_{R2}(N)$                                                            |
-| $L_2(n)$                                   | order-two Lasserre (Boolean SoS of degree 4) value                                                                                          |
-| $s_k(N)$                                   | least size of an inclusion-maximal $k$-AP-free subset of $[N]$                                                                              |
-| $H_m$                                      | Heisenberg group over $\mathbb Z/m$                                                                                                         |
-| $\log$                                     | natural logarithm; $\log_2$ when base 2 is meant                                                                                            |
-| $f\sim g$, $f=o(g)$, $f=O(g)$, $f\asymp g$ | $f/g\to1$; $f/g\to0$; $\lvert f\rvert\le Cg$ eventually; $f=O(g)$ and $g=O(f)$                                                              |
-| $x\approx0.4194$                           | decimal shown to the printed digits; upper bounds are rounded up and lower bounds down                                                      |
-| E$nn$, OI$nn$, CP$nn$, AX$nn$, GR$nnn$     | erratum, sweep item, conflict, owner-only action, Grok findings row                                                                         |
+| symbol                                     | meaning                                                                                                                                                  |
+|--------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| $[N]$                                      | $\{1,\dots,N\}$                                                                                                                                          |
+| $k$-AP                                     | a set $\{a,a+d,\dots,a+(k-1)d\}$ of $k$ integers with common difference $d\ge1$                                                                          |
+| $r_k(N)$                                   | largest size of a $k$-AP-free subset of $[N]$ (Erdős \#142 asks for its asymptotics)                                                                     |
+| $\alpha_k(N)$                              | the density $r_k(N)/N$                                                                                                                                   |
+| $f_{k,D}(n)$, $f_D(n)$                     | largest number of ones in a 0/1 word of length $n$ with no $k$ ones in progression with difference $1\le d\le D$; $f_D=f_{3,D}$                          |
+| $\beta_k(D)$                               | bounded-difference density $\lim_{n\to\infty}f_{k,D}(n)/n=\inf_n f_{k,D}(n)/n$ (P1 Lemma 5.1); the map $D\mapsto\beta_k(D)$ is the *D-flow*              |
+| $\sigma(w)$, $p/q$, $M$                    | certificate score $q\cdot\#\text{ones}(w)-p\,\lvert w\rvert$, target density, maximal score: $q\,f_{k,D}(n)\le pn+M$                                     |
+| $\operatorname{cap}_3(\mathbb Z_n)$        | largest size of a subset of $\mathbb Z/n\mathbb Z$ with no nontrivial 3-AP (A304884)                                                                     |
+| $I_3(N)$, $T(N,j)$                         | number of 3-AP-free subsets of $[N]$; number of those with $j$ elements (A051013, A334187)                                                               |
+| $Z_N(z)$                                   | independence polynomial $\sum_j T(N,j)z^j$ of $H_3(N)$                                                                                                   |
+| $H_3(N)$                                   | 3-uniform hypergraph on $[N]$ whose edges are the 3-APs                                                                                                  |
+| $\mathrm{SA}_1(N)$                         | first-round Sherali–Adams value on $H_3(N)$                                                                                                              |
+| $\mathrm{SA}_1^{+}(N)$                     | first PSD lift ($\mathrm{SA}_1$ plus a PSD moment matrix); written $G(N)$ before v0.5.0, renamed because `docs/NOTATION.md` uses $G_k(N)$ for the defect |
+| $G_k(N)$                                   | defect $\log(N/r_k(N))$                                                                                                                                  |
+| $U(N)$                                     | pure linear second-round Sherali–Adams value, also written $\mathrm{SA}_{R2}(N)$                                                                         |
+| $L_2(n)$                                   | order-two Lasserre (Boolean SoS of degree 4) value                                                                                                       |
+| $s_k(N)$                                   | least size of an inclusion-maximal $k$-AP-free subset of $[N]$                                                                                           |
+| $H_m$                                      | Heisenberg group over $\mathbb Z/m$                                                                                                                      |
+| $\log$                                     | natural logarithm; $\log_2$ when base 2 is meant                                                                                                         |
+| $f\sim g$, $f=o(g)$, $f=O(g)$, $f\asymp g$ | $f/g\to1$; $f/g\to0$; $\lvert f\rvert\le Cg$ eventually; $f=O(g)$ and $g=O(f)$                                                                           |
+| $x\approx0.4194$                           | decimal shown to the printed digits; upper bounds are rounded up and lower bounds down                                                                   |
+| E$nn$, OI$nn$, CP$nn$, AX$nn$, GR$nnn$     | erratum, sweep item, conflict, owner-only action, Grok findings row                                                                                      |
 
-Notation for the whole series (single source:
-`papers/suite/common/notation.md`). Definitions are in \[P1, §3\].
+Notation for the whole series. This table is the canonical symbol list
+of the atlas; the prose and glyph conventions (when to write ≤ or `\le`,
+claim wording, rounding, register ids) are in `docs/NOTATION.md`.
+Definitions are in \[P1, §3\].
 
 # 7 Subject index
 

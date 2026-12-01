@@ -17,7 +17,7 @@ Contact: issues at github.com/0thernes/erdos-142-atlas
 
 Erdős Problem #142 asks for an asymptotic formula for $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ with no $k$-term arithmetic progression. **The problem remains open, and nothing in this paper or in the atlas it describes proves an asymptotic formula, or even the order of magnitude, of $r_k(N)$ for any $k\ge 3$.** For $k=3$ the best published bounds are $N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$, with $C=2\sqrt{\log(24/7)}\approx2.2200$ from Elsholtz–Hunter–Proske–Sauermann (2024), a further Lean-checked improvement to $2.219010$ by the external author 555tery, and the upper bound from Raghavan's unrefereed 2026 preprint.
 
-This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `84e9d9210e27f1118352815264b2029dc93f2609` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
+This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `6058e1283a034f41d53f94a0e2654e6ea55419f6` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
 
 This edition (3.1) is the flagship of a five-paper series built from one repository state (`papers/suite/`): P1 (this paper) states the problem, the frontier, the results with their evidential labels, the novelty assessment, the errata and the open questions; P2 documents the methods, the verification and audit process, the certificates and how to check them, falsifiability and reproducibility; P3 is the navigator (contents of the whole suite and repository, index, glossary, notation, executive summary, conclusions); P4 maps the atlas (taxonomy, entity model, dependency graphs, charts generated from the registers); P5 is the open-problems, errata and risk register written as a research agenda. Cross-references of the form [P2, §3] point into the companion papers. Edition 3.1 (v0.5.0) changes one mathematical statement of edition 3.0: a new certificate gives $\beta_4(22)\le13/31$, improving $7/16$, agreed by three programs (Table 2). It also records that all 312 SAT proofs now pass the formally verified checker `cake_lpr`, that Lemma 5.1 and the upper half of Theorem 5.3 are proved in Lean with Mathlib, and that the small finite facts behind several statements and errata are checked by the Lean kernel (§4, §11; [P2, §4]). The PDFs are now typeset from generated `amsart` LaTeX with theorem environments, cross-reference links and a BibTeX bibliography.
 
@@ -170,32 +170,35 @@ up to $D=4$. Ergezer (Ergezer 2026) reports $r_3(212)\in\{43,44\}$.
 
 # 4 Definitions and notation
 
-| symbol                                     | meaning                                                                                                                                     |
-|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| $[N]$                                      | $\{1,\dots,N\}$                                                                                                                             |
-| $k$-AP                                     | a set $\{a,a+d,\dots,a+(k-1)d\}$ of $k$ integers with common difference $d\ge1$                                                             |
-| $r_k(N)$                                   | largest size of a $k$-AP-free subset of $[N]$ (Erdős \#142 asks for its asymptotics)                                                        |
-| $\alpha_k(N)$                              | the density $r_k(N)/N$                                                                                                                      |
-| $f_{k,D}(n)$, $f_D(n)$                     | largest number of ones in a 0/1 word of length $n$ with no $k$ ones in progression with difference $1\le d\le D$; $f_D=f_{3,D}$             |
-| $\beta_k(D)$                               | bounded-difference density $\lim_{n\to\infty}f_{k,D}(n)/n=\inf_n f_{k,D}(n)/n$ (P1 Lemma 5.1); the map $D\mapsto\beta_k(D)$ is the *D-flow* |
-| $\sigma(w)$, $p/q$, $M$                    | certificate score $q\cdot\#\text{ones}(w)-p\,\lvert w\rvert$, target density, maximal score: $q\,f_{k,D}(n)\le pn+M$                        |
-| $\operatorname{cap}_3(\mathbb Z_n)$        | largest size of a subset of $\mathbb Z/n\mathbb Z$ with no nontrivial 3-AP (A304884)                                                        |
-| $I_3(N)$, $T(N,j)$                         | number of 3-AP-free subsets of $[N]$; number of those with $j$ elements (A051013, A334187)                                                  |
-| $Z_N(z)$                                   | independence polynomial $\sum_j T(N,j)z^j$ of $H_3(N)$                                                                                      |
-| $H_3(N)$                                   | 3-uniform hypergraph on $[N]$ whose edges are the 3-APs                                                                                     |
-| $\mathrm{SA}_1(N)$                         | first-round Sherali–Adams value on $H_3(N)$                                                                                                 |
-| $G(N)$                                     | first PSD lift ($\mathrm{SA}_1$ plus a PSD moment matrix)                                                                                   |
-| $U(N)$                                     | pure linear second-round Sherali–Adams value, also written $\mathrm{SA}_{R2}(N)$                                                            |
-| $L_2(n)$                                   | order-two Lasserre (Boolean SoS of degree 4) value                                                                                          |
-| $s_k(N)$                                   | least size of an inclusion-maximal $k$-AP-free subset of $[N]$                                                                              |
-| $H_m$                                      | Heisenberg group over $\mathbb Z/m$                                                                                                         |
-| $\log$                                     | natural logarithm; $\log_2$ when base 2 is meant                                                                                            |
-| $f\sim g$, $f=o(g)$, $f=O(g)$, $f\asymp g$ | $f/g\to1$; $f/g\to0$; $\lvert f\rvert\le Cg$ eventually; $f=O(g)$ and $g=O(f)$                                                              |
-| $x\approx0.4194$                           | decimal shown to the printed digits; upper bounds are rounded up and lower bounds down                                                      |
-| E$nn$, OI$nn$, CP$nn$, AX$nn$, GR$nnn$     | erratum, sweep item, conflict, owner-only action, Grok findings row                                                                         |
+| symbol                                     | meaning                                                                                                                                                  |
+|--------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| $[N]$                                      | $\{1,\dots,N\}$                                                                                                                                          |
+| $k$-AP                                     | a set $\{a,a+d,\dots,a+(k-1)d\}$ of $k$ integers with common difference $d\ge1$                                                                          |
+| $r_k(N)$                                   | largest size of a $k$-AP-free subset of $[N]$ (Erdős \#142 asks for its asymptotics)                                                                     |
+| $\alpha_k(N)$                              | the density $r_k(N)/N$                                                                                                                                   |
+| $f_{k,D}(n)$, $f_D(n)$                     | largest number of ones in a 0/1 word of length $n$ with no $k$ ones in progression with difference $1\le d\le D$; $f_D=f_{3,D}$                          |
+| $\beta_k(D)$                               | bounded-difference density $\lim_{n\to\infty}f_{k,D}(n)/n=\inf_n f_{k,D}(n)/n$ (P1 Lemma 5.1); the map $D\mapsto\beta_k(D)$ is the *D-flow*              |
+| $\sigma(w)$, $p/q$, $M$                    | certificate score $q\cdot\#\text{ones}(w)-p\,\lvert w\rvert$, target density, maximal score: $q\,f_{k,D}(n)\le pn+M$                                     |
+| $\operatorname{cap}_3(\mathbb Z_n)$        | largest size of a subset of $\mathbb Z/n\mathbb Z$ with no nontrivial 3-AP (A304884)                                                                     |
+| $I_3(N)$, $T(N,j)$                         | number of 3-AP-free subsets of $[N]$; number of those with $j$ elements (A051013, A334187)                                                               |
+| $Z_N(z)$                                   | independence polynomial $\sum_j T(N,j)z^j$ of $H_3(N)$                                                                                                   |
+| $H_3(N)$                                   | 3-uniform hypergraph on $[N]$ whose edges are the 3-APs                                                                                                  |
+| $\mathrm{SA}_1(N)$                         | first-round Sherali–Adams value on $H_3(N)$                                                                                                              |
+| $\mathrm{SA}_1^{+}(N)$                     | first PSD lift ($\mathrm{SA}_1$ plus a PSD moment matrix); written $G(N)$ before v0.5.0, renamed because `docs/NOTATION.md` uses $G_k(N)$ for the defect |
+| $G_k(N)$                                   | defect $\log(N/r_k(N))$                                                                                                                                  |
+| $U(N)$                                     | pure linear second-round Sherali–Adams value, also written $\mathrm{SA}_{R2}(N)$                                                                         |
+| $L_2(n)$                                   | order-two Lasserre (Boolean SoS of degree 4) value                                                                                                       |
+| $s_k(N)$                                   | least size of an inclusion-maximal $k$-AP-free subset of $[N]$                                                                                           |
+| $H_m$                                      | Heisenberg group over $\mathbb Z/m$                                                                                                                      |
+| $\log$                                     | natural logarithm; $\log_2$ when base 2 is meant                                                                                                         |
+| $f\sim g$, $f=o(g)$, $f=O(g)$, $f\asymp g$ | $f/g\to1$; $f/g\to0$; $\lvert f\rvert\le Cg$ eventually; $f=O(g)$ and $g=O(f)$                                                                           |
+| $x\approx0.4194$                           | decimal shown to the printed digits; upper bounds are rounded up and lower bounds down                                                                   |
+| E$nn$, OI$nn$, CP$nn$, AX$nn$, GR$nnn$     | erratum, sweep item, conflict, owner-only action, Grok findings row                                                                                      |
 
-Notation for the whole series (single source:
-`papers/suite/common/notation.md`). Definitions are in \[P1, §3\].
+Notation for the whole series. This table is the canonical symbol list
+of the atlas; the prose and glyph conventions (when to write ≤ or `\le`,
+claim wording, rounding, register ids) are in `docs/NOTATION.md`.
+Definitions are in \[P1, §3\].
 
 **Progressions.** A $k$-AP is a set $\{a,a+d,\dots,a+(k-1)d\}$ with
 $d\ge1$. $r_k(N)$ is as in §1; $r_k(N)\le r_{k+1}(N)$ because a
@@ -229,7 +232,7 @@ edges are the 3-APs. All relaxations below maximise $\sum_i y_{\{i\}}$.
   $|S|\le2$ satisfying the products of each edge inequality
   $x_a+x_b+x_c\le2$ and each bound $0\le x_i\le1$ with one further
   factor $x_j$ or $1-x_j$ (Sherali and Adams 1990).
-- *First PSD lift* $G(N)$: $\mathrm{SA}_1$ plus positive
+- *First PSD lift* $\mathrm{SA}_1^{+}(N)$: $\mathrm{SA}_1$ plus positive
   semidefiniteness of the $(N+1)\times(N+1)$ moment matrix (Burer and
   Vandenbussche 2006).
 - *Pure linear second-round Sherali–Adams* $U(N)=\mathrm{SA}_{R2}(N)$:
@@ -475,9 +478,9 @@ found in the literature.
 
 **Theorem 5.11 (first PSD separation).** The first PSD lift equals the
 first linear lift for $N\le14$ and is strictly smaller for every
-$N\ge15$; $25/3\le G(15)\le433/51$. For all $N\ge7$ and $L\ge1$,
-$(N+1)/2\le G(N)\le(N+L-1)(L+1)/(2L)$, so the limiting density is
-exactly $1/2$.
+$N\ge15$; $25/3\le\mathrm{SA}_1^{+}(15)\le433/51$. For all $N\ge7$ and
+$L\ge1$, $(N+1)/2\le\mathrm{SA}_1^{+}(N)\le(N+L-1)(L+1)/(2L)$, so the
+limiting density is exactly $1/2$.
 
 *Status:* C for the threshold (`lab/astra_psd_onset/`,
 `lab/astra_psd_cut/`), P for the window bound
@@ -802,8 +805,9 @@ counter
 with exact agreement on all 17 rows; rows 58–69 were also computed by
 two Neon C++ counters and 58–60, 70–75 by Astra; the failing rows 58,
 59, 63, 64, 65 were recomputed in Eshkol
-(`results/eshkol_top_coeffs.out`). Rows marked † (87–92) come from
-Neon’s counter alone. Commas group digits in every cell.
+(`grok-dossier/tsotchke-lab/results/eshkol_top_coeffs.out`). Rows marked
+† (87–92) come from Neon’s counter alone. Commas group digits in every
+cell.
 
 | $N$  | $r$ | $T(N,r-2)$ | $T(N,r-1)$ | $T(N,r)$ | $\rho$  |          |
 |------|-----|------------|------------|----------|---------|----------|
@@ -1084,7 +1088,7 @@ pinned formal-conjectures commit `72c0a46`.
 | 312 SAT proofs                         | Astra’s replay (CHANGELOG, Unreleased; `docs/research/SCIENTIFIC_REVIEW.md:67`)                                                          | 312 hashes match; `drat-trim` accepts                                       |
 | Lean (Mathlib files)                   | `grok-dossier/lean-ci/run_all.sh`                                                                                                        | 8 files compile; `TamperMustFail.lean` fails (`results_box_2026-11-30.txt`) |
 | LC rows (Grok)                         | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` (calls `apfree_count`)                                                                         | `results/c_lc_*.out`                                                        |
-| LC rows (Neon, independent)            | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` (OpenMP; self-check against A334187 rows 58–63)                          | `results/tail_logconcavity_70_92_omp.csv`                                   |
+| LC rows (Neon, independent)            | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` (OpenMP; self-check against A334187 rows 58–63)                          | `neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv`     |
 | open issues and errata                 | `python grok-dossier/tools/make_open_issues.py --check`                                                                                  | no stale file                                                               |
 
 **Full process.** How each class of claim was produced, checked, audited
@@ -1198,8 +1202,8 @@ has an identifier so that later editions can mark it closed.
   correction and handed off to its owner (\[P5, §3\]).
 - **B2.** The source audit at this volume’s build revision counts 21
   explicit `sorry` sites in 7 designated open or draft files, including
-  archived copies. It counts 0 such sites across 44 files in its proved
-  tier. That tier contains 439 theorem and lemma declarations. A source
+  archived copies. It counts 0 such sites across 45 files in its proved
+  tier. That tier contains 447 theorem and lemma declarations. A source
   count and a kernel replay answer different questions. Proposition 5.20
   identifies the shared open assumption in the patched problem
   statement. Two of the eight quarantined Mathlib-draft `sorry`s (step
@@ -1623,7 +1627,7 @@ Arithmetic Progression.” *Acta Arithmetica* 27: 199–245.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`84e9d9210e27f1118352815264b2029dc93f2609`. The source commit identifies
+`6058e1283a034f41d53f94a0e2654e6ea55419f6`. The source commit identifies
 the input artifacts for this rendering.
 
 **Table 5 (Grok certificates).**

@@ -45,8 +45,8 @@
    "window": 1
   },
   "bound_zoo_rows": 121,
-  "commit": "84e9d92",
-  "commits": 205,
+  "commit": "6058e12",
+  "commits": 210,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -71,8 +71,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 564,
-   "merged_claims": 564,
+   "input_claims": 565,
+   "merged_claims": 565,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -86,14 +86,14 @@
   "dedupe_strata": {
    "asymptotic": 117,
    "construction": 53,
-   "meta": 155,
+   "meta": 156,
    "object": 239
   },
   "findings_by_class": {
    "blindspot": 49,
    "bug": 16,
    "concern": 46,
-   "conflict": 29,
+   "conflict": 30,
    "dilemma": 9,
    "error": 96,
    "gap": 123,
@@ -110,12 +110,12 @@
    "reported": 61,
    "speculation": 6,
    "unverified": 2,
-   "verified": 176
+   "verified": 177
   },
   "findings_by_owner": {
    "Astra lane": 53,
    "Atlas owners (original register)": 164,
-   "Grok": 194,
+   "Grok": 195,
    "MCode lane": 39,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
@@ -124,7 +124,7 @@
   "findings_by_status": {
    "accepted": 53,
    "fixed": 76,
-   "open": 375,
+   "open": 376,
    "refuted": 12,
    "unknown": 1
   },
@@ -139,7 +139,7 @@
    "Illogical": 48,
    "Insane": 1,
    "Irrational": 7,
-   "Meta": 92,
+   "Meta": 93,
    "N-flow": 5,
    "Nonsense": 5,
    "Nothing": 5,
@@ -153,11 +153,11 @@
    "Weird": 43,
    "beta-ladder": 1
   },
-  "findings_rows": 517,
+  "findings_rows": 518,
   "inventory": {
    "(root files)": 74,
    ".cursor": 1,
-   ".github": 9,
+   ".github": 10,
    "LICENSES": 1,
    "data": 1,
    "docs": 31,
@@ -166,13 +166,13 @@
    "evals": 1,
    "examples": 1,
    "google-ai-search": 9,
-   "grok-dossier": 214,
+   "grok-dossier": 217,
    "lab": 245,
    "lean": 10,
    "mcode-lab": 44,
    "neon4-dossier": 109,
    "opus-dossier": 35,
-   "papers": 143,
+   "papers": 154,
    "repo-checklist": 7,
    "reports": 1,
    "research_notes": 186,
@@ -184,9 +184,9 @@
   "lean_fence": {
    "fenced_files": 7,
    "fenced_sorries": 21,
-   "proved_files": 44,
+   "proved_files": 45,
    "proved_sorries": 0,
-   "proved_theorems": 439
+   "proved_theorems": 447
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,
@@ -239,7 +239,7 @@
    "v0.3.7",
    "v0.4.0"
   ],
-  "tracked_files": 1534,
+  "tracked_files": 1549,
   "version": "0.5.0",
   "xref_corrects_edges": 14,
   "xref_edges": 309,

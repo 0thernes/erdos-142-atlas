@@ -113,7 +113,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.5.0, build commit
-\texttt{84e9d9210e27f1118352815264b2029dc93f2609}) so that a reader can
+\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -263,7 +263,7 @@ this build are:
 \begin{itemize}
 \tightlist
 \item
-  \texttt{FINDINGS.\allowbreak{}tsv}: 517 rows, each with an id, one of
+  \texttt{FINDINGS.\allowbreak{}tsv}: 518 rows, each with an id, one of
   ten classes, a zone, the finding, evidence, next step, a status and a
   label. It is generated from
   \texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py}
@@ -301,7 +301,7 @@ contents.
 normalises each claim into a node (stratum, quantifiers, regime,
 fingerprint hash), merges duplicates only when they agree on witness and
 validity range, and records cycles and schema violations. At this build
-it read 564 claims, merged 0, retained 1 conflict and 1 corecursive
+it read 565 claims, merged 0, retained 1 conflict and 1 corecursive
 cycle, and reported 0 schema violations (the Fable/Opus rows that put a
 label in the class column, register row GR83). Because merging requires
 agreement on witness and range, two claims with the same number but
@@ -380,7 +380,7 @@ certificates, both sets of second-round Sherali--Adams certificates
 \texttt{-\allowbreak{}-\allowbreak{}require-\allowbreak{}below-\allowbreak{}half})
 & CI \texttt{lab}, one step each; Table 3 \\
 5. Lean & Kernel replay, axiom checks and a falsified test case. The
-source audit counts 439 theorem and lemma declarations across 44
+source audit counts 447 theorem and lemma declarations across 45
 proved-tier files, with 0 explicit \texttt{sorry} sites. The 7
 designated open or draft files contain 21 such sites. Since v0.5.0, 70
 further finite facts are checked by \texttt{decide +kernel} in core Lean
@@ -484,9 +484,9 @@ checks on every push; the others were last run on the box on 30 November
 checkout prints.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2593}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4110}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3097}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2572}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4076}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3152}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 claim in {[}P1{]}
@@ -554,7 +554,7 @@ top-coefficient rows (Table 6), counter 1 &
 top-coefficient rows, counter 2 &
 \texttt{neon4-\allowbreak{}dossier/\allowbreak{}tsotchke-\allowbreak{}bridge/\allowbreak{}tail\_\allowbreak{}logconcavity\_\allowbreak{}70\_\allowbreak{}92\_\allowbreak{}omp.\allowbreak{}cpp}
 &
-\texttt{results/\allowbreak{}tail\_\allowbreak{}logconcavity\_\allowbreak{}70\_\allowbreak{}92\_\allowbreak{}omp.\allowbreak{}csv} \\
+\texttt{neon4-\allowbreak{}dossier/\allowbreak{}tsotchke-\allowbreak{}bridge/\allowbreak{}results/\allowbreak{}tail\_\allowbreak{}logconcavity\_\allowbreak{}70\_\allowbreak{}92\_\allowbreak{}omp.\allowbreak{}csv} \\
 interval CNF encoding &
 \texttt{python lab/\allowbreak{}astra\_\allowbreak{}audit/\allowbreak{}verify\_\allowbreak{}grok\_\allowbreak{}encoding.\allowbreak{}py}
 & the reconstructed CNF matches the Grok logs \\
@@ -572,15 +572,15 @@ build.
 
 Rows: 38 (one row groups the 29 non-mathematical errata). Before v0.5.0:
 proved 3, partial 6, statement 1, open 18, not formalizable now 8, not
-formalizable 2. After v0.5.0: proved 4, decide 7, partial 12, statement
+formalizable 2. After v0.5.0: proved 5, decide 7, partial 11, statement
 4, open 1, not formalizable now 8, not formalizable 2.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0731}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2438}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1170}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2730}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2730}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0725}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2439}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1171}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2732}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2732}}@{}}
 \caption{Lean coverage of P1's numbered statements and errata
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}coverage/\allowbreak{}COVERAGE.\allowbreak{}md}).}\tabularnewline
 \toprule\noalign{}
@@ -621,17 +621,19 @@ L5.2 & Lemma 5.2, strict-prefix reduction & partial &
 \texttt{lab/\allowbreak{}atlas\_\allowbreak{}review\_\allowbreak{}20261130/\allowbreak{}StrictPrefix28.\allowbreak{}lean: strictBound\_\allowbreak{}to\_\allowbreak{}all (D = 28 instance); lab/\allowbreak{}atlas\_\allowbreak{}review\_\allowbreak{}20261130/\allowbreak{}FiveTermCutoffs.\allowbreak{}lean (k = 5,\allowbreak{} D = 7)}
 & general \(k,D\) not stated in Lean \\
 T5.3 & Theorem 5.3, the sandwich bounds for \(\beta_3(D)\) in terms of
-\(r_3\) & partial &
-\texttt{GrokStmt.\allowbreak{}sandwich\_\allowbreak{}upper (upper half proved); GrokStmt.\allowbreak{}Stmt\_\allowbreak{}Thm5\_\allowbreak{}3 (full statement)}
-& lower half (periodic block construction) not proved in Lean \\
+\(r_3\) & proved &
+\texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}3 (both halves: GrokStmt.\allowbreak{}sandwich\_\allowbreak{}lower,\allowbreak{} GrokStmt.\allowbreak{}sandwich\_\allowbreak{}upper)}
+& lower half by the periodic block construction; axioms propext,
+Classical.choice, Quot.sound \\
 T5.4 & Theorem 5.4, finite certificate inequality
 \(q\,f_{k,D}(n)\le pn+M\) & partial &
 \texttt{GrokStmt.\allowbreak{}Stmt\_\allowbreak{}Cert (statement); StrictPrefix28.\allowbreak{}cutoff28\_\allowbreak{}interval and FiveTermCutoffs.\allowbreak{}cutoff7\_\allowbreak{}interval (instances,\allowbreak{} conditional on the enumeration)}
 & certificates themselves checked by C++ verifiers, not in Lean \\
 T5.5 & Theorem 5.5, no power law: \(\log(1/\beta_3(D))=o(\log D)\) &
 statement &
-\texttt{GrokStmt.\allowbreak{}Stmt\_\allowbreak{}Thm5\_\allowbreak{}5; ingredients proved: GrokFV142Variants.\allowbreak{}maxCard\_\allowbreak{}three\_\allowbreak{}isLittleO,\allowbreak{} behrend\_\allowbreak{}maxCard\_\allowbreak{}three,\allowbreak{} three\_\allowbreak{}noPowerLaw}
-& needs the lower half of Thm 5.3 \\
+\texttt{GrokStmt.\allowbreak{}Stmt\_\allowbreak{}Thm5\_\allowbreak{}5; ingredients proved: GrokFV142Variants.\allowbreak{}maxCard\_\allowbreak{}three\_\allowbreak{}isLittleO,\allowbreak{} behrend\_\allowbreak{}maxCard\_\allowbreak{}three,\allowbreak{} three\_\allowbreak{}noPowerLaw,\allowbreak{} GrokStmt.\allowbreak{}sandwich\_\allowbreak{}lower}
+& all ingredients, including the Thm 5.3 lower half, are proved; the
+final asymptotic assembly is not \\
 T5.6 & Theorem 5.6, certified ladder of \(\beta_3(D)\) & partial &
 \texttt{GrokFinite.\allowbreak{}beta3\_\allowbreak{}52\_\allowbreak{}lower and beta3\_\allowbreak{}52\_\allowbreak{}bracket (decide); lean/\allowbreak{}FiniteFrontier.\allowbreak{}lean: period28\_\allowbreak{}free\_\allowbreak{}27,\allowbreak{} period52\_\allowbreak{}free\_\allowbreak{}51 (decide,\allowbreak{} witnesses at D = 27 and 51); CyclicDensity.\allowbreak{}word19\_\allowbreak{}free (beta3(19) witness); StrictPrefix28 (D=28)}
 & most rungs are checked by independent C++/Rust verifiers only \\
@@ -1194,7 +1196,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{84e9d9210e27f1118352815264b2029dc93f2609}. The source commit
+\texttt{6058e1283a034f41d53f94a0e2654e6ea55419f6}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1203,7 +1205,7 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{95d6a71dc05c50a9e91bfa9019257c95c58c2c1e292e8dd5a9e3cba2c1c21340}
+  \texttt{77a3bb3eb4fb53c6e630397fa16dd6249c211034e5256c8327a3cfa44423d3f8}
 \item
   \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv}\\
   \texttt{82bf203f79f9474afb7e60706ea11884bc37812858efdcb8c858feaa22a82d93}
@@ -1221,7 +1223,7 @@ identifies the input artifacts for this rendering.
   \texttt{b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8}
 \item
   \texttt{lab/\allowbreak{}out/\allowbreak{}dedupe.\allowbreak{}json}\\
-  \texttt{71b9702b0d16ea1a83a20e04944062aa5f92ddc45ff16d248de0bb1fe7e86904}
+  \texttt{dffedb635acbccd6c16b75066674f30b73257485f4f7c0299afab63e56561890}
 \end{itemize}
 
 \textbf{Manifests.}
@@ -1230,16 +1232,16 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{0cf5dad1ad23f8d4d8480cfd73dd69f46da6e1ec69df34c3e3358393ac3c5708}
+  \texttt{a9a9753ed1d45853a794f364ac129be7380f14c2732dc03e8ce210bcf1d37933}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{755b6c957726b9f147e95b65714006a2902d74436f1974d3e1475acdccc0a5df}
+  \texttt{6df96ce3019f833dc1af0403e92022a0f754a91f791355216f1ca8e4b8cbf9bf}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{65c050773c62e5a149227198f9fc61fb6c93132521680ff1176ec16fe493d1be}
+  \texttt{36c8448db90a154f4534829c08efbd18bda23a50acdbd20e68ce8f7a67405348}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{bb2df8c95396a2e641a9dc642f98f6baaa21c8229df932e1b2af95272d75cdb1}
+  \texttt{6bf1a9f0c08aa8b85f5f8a111141002f9401e9aadae7d0d96325d3e2705b1d73}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{4be0a840c19c030263142707138d405088ede22db31ac2060589b7bc3fbf09c1}
