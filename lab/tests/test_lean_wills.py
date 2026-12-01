@@ -16,6 +16,7 @@ from __future__ import annotations
 import importlib.util
 import pathlib
 import unittest
+from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 SCRIPT = ROOT / "scripts" / "lean_wills.py"
@@ -48,6 +49,16 @@ SOURCES = {
 
 
 class LeanWillTests(unittest.TestCase):
+    def test_portfolio_verbs_count_their_own_rows(self) -> None:
+        rows, _ = LW.collect()
+        expected = Counter(LW.verb_of(row["next"]) for row in rows)
+        table = LW.render(rows).split("| leading verb | rows |\n|---|---:|\n", 1)[1]
+        counts = []
+        for line in table.split("\n\n", 1)[0].splitlines():
+            verb, count = line.strip("|").split("|")
+            counts.append((verb.strip(), int(count)))
+        self.assertEqual(counts, sorted(expected.items(), key=lambda item: (-item[1], item[0])))
+
     def test_no_row_lacks_a_disposition(self) -> None:
         rows, gaps = LW.collect()
         self.assertGreater(len(rows), 0)

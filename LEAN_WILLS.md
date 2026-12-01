@@ -790,7 +790,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | B3.22U | lean | P1 Tab. 2 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: C++ checkpoint enumeration and independent coordinate replay establish the all-word upper inequality. Lean proves the conditional density and sharpness. |
 | B3.23L | lean | P1 Tab. 2 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The kernel checks 702 pairs of residues and steps. Every prefix avoids the cutoff-26 patterns and has at least the stated lower density. The first step-27 violation occurs at length 82. |
 | B3.23U | lean | P1 Tab. 2 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: A C++ coordinate checker supplies the cutoff-23 upper inequality. Lean verifies the conditional density, sharp additive constant 166 and drop of 1/351. |
-| C5.4S | lean | P1 §5 (unnamed corollary after T5.4) | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Round 6: the implication from $r_3(211)\le 43$, the 13 distinct certified lines, and the finite comparison on $45\le n\le 210$ is kernel-checked (standard axioms only). The certificate inequalities and the finite window remain hypotheses; they are checked in lab/tests/test_certificate_gap.py. $r_3(212)$ stays open. |
+| C5.4S | lean | P1 §5 (unnamed corollary after T5.4) | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Round 7: the implication from $r_3(211)\le 43$, the 13 distinct certified lines, and the $45\le n\le 210$ window is kernel-checked (standard axioms only). A kernel checker certifies the envelope arithmetic $E(44)=16$, $E(45)=17$, $E(211)=59$, reduces LineCert to a pointwise card bound, and checks the claimed A003002 table against every line on $0\le n\le 211$ and the strict window $45\le n\le 210$ (native_decide on those finite arithmetic facts; CI: grok-dossier/certs/check_r3_claim.py). Agreement of the table with maxCard 3, $r_3(211)\le 43$, and the infinite tail of each line remain hypotheses. $r_3(212)$ stays open. |
 | C5.9 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The pointwise bound allows a varying index. The $j\le64$ liminf uses Prop. 5.8. Published analytic estimates, supplied as Lean hypotheses, give a fixed $j\le4096$ and upper density at least $1/4094$. |
 | E07 | lean | P1 §8 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Uniform for every real offset within one half of the continuous minimizer. |
 | E10 | lean | P1 §8 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: real constant from an analytic optimisation |
@@ -1316,35 +1316,35 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 30 |
-| keep | 30 |
-| replay | 30 |
+| other | 527 |
+| keep | 429 |
+| replay | 78 |
 | close | 30 |
-| fix | 30 |
-| extend | 30 |
-| state | 30 |
-| re-derive | 30 |
-| record | 30 |
-| cite | 30 |
-| search | 30 |
-| compute | 30 |
-| wait | 30 |
-| prove | 30 |
-| test | 30 |
-| build | 30 |
-| finish | 30 |
-| discharge | 30 |
-| split | 30 |
-| confirm | 30 |
-| leave | 30 |
-| measure | 30 |
-| retire | 30 |
-| verify | 30 |
-| write | 30 |
-| apply | 30 |
-| document | 30 |
-| re-read | 30 |
-| repeat | 30 |
+| fix | 16 |
+| extend | 15 |
+| state | 15 |
+| re-derive | 14 |
+| record | 11 |
+| cite | 10 |
+| search | 9 |
+| compute | 8 |
+| wait | 8 |
+| prove | 7 |
+| test | 7 |
+| build | 5 |
+| finish | 5 |
+| discharge | 3 |
+| split | 3 |
+| confirm | 2 |
+| leave | 2 |
+| measure | 2 |
+| retire | 2 |
+| verify | 2 |
+| write | 2 |
+| apply | 1 |
+| document | 1 |
+| re-read | 1 |
+| repeat | 1 |
 
 Total rows with a stated lean will: **1216**.
 

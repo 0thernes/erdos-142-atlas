@@ -568,14 +568,14 @@ def render(rows: list[dict[str, str]]) -> str:
     out.append("")
     verbs: dict[str, int] = {}
     for row in rows:
-        v = verb_of(row["next"])
-        verbs[v] = verbs.get(v, 0) + 1
+        verb = verb_of(row["next"])
+        verbs[verb] = verbs.get(verb, 0) + 1
     out.append("## Portfolio of lean wills")
     out.append("")
     out.append("| leading verb | rows |")
     out.append("|---|---:|")
-    for verb in sorted(verbs, key=lambda v: (-verbs[v], v)):
-        out.append("| %s | %d |" % (verb, verbs[v]))
+    for verb, count in sorted(verbs.items(), key=lambda item: (-item[1], item[0])):
+        out.append("| %s | %d |" % (verb, count))
     out.append("")
     out.append("Total rows with a stated lean will: **%d**." % len(rows))
     out.append("")
