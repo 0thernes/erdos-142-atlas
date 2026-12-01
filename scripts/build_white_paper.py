@@ -90,11 +90,33 @@ def source_links(text: str, parent: str = ".", snapshot: PaperSnapshot | None = 
     return re.sub(pattern, inline, text, flags=re.M)
 
 
-def build_text(snapshot: PaperSnapshot, version, date, appendices, chapters) -> str:
+def build_text(snapshot: PaperSnapshot, version, date, appendices, chapters, findings) -> str:
     def load(name):
         return (snapshot.root / name).read_text(encoding="utf-8")
 
     atlas = strip_first_heading(load("ATLAS.md"))
+    # Include only verification records present in the selected historical edition.
+    verification_sources = {
+        "CDXBLOCK": (
+            "The native readers discharge the two numerical checkpoint obligations. "
+            "[Formal implications](lean/Cutoff23Plateau.lean) · "
+            "[Compression theorem](lab/cutoff22-future/Compression.lean) · "
+            "[Numerical certificates](lab/cutoff23-26/README.md)"
+        ),
+        "CDXMODEL": (
+            "Existence of a 44-site solution at length 212 remains open. "
+            "[Full-assignment replay](grok-dossier/lab/r3_212/model-replay.json) · "
+            "[Independent assignment checks](grok-dossier/lab/r3_212/check_model.py)"
+        ),
+    }
+    verification_notes = []
+    for row in findings:
+        if row["id"] in verification_sources:
+            verification_notes.extend([
+                f"**{row['id']}** (`{row['label']}`). {row['finding']} "
+                f"{verification_sources[row['id']]}",
+                "",
+            ])
     parts = [
         f"# {TITLE}",
         f"### {SUBTITLE}",
@@ -107,6 +129,7 @@ def build_text(snapshot: PaperSnapshot, version, date, appendices, chapters) -> 
         "",
         "**Contributions:** The owner directed the project. OpenCode Go, Astra, Fable/Opus, Neon, MiniMax and Grok contributed drafts, computations or reviews. Appendices S and U identify the evidence for individual contributions. Formal proofs, executable certificates and literature reports have separate evidence labels.",
         "",
+        *verification_notes,
         "## Abstract",
         "",
         source_links(load("docs/research/ATLAS_ABSTRACT.md").strip(), "docs/research", snapshot),
@@ -623,7 +646,8 @@ def generate(directory: Path, snapshot: PaperSnapshot) -> None:
         ("atlas-" + heading.partition(" — ")[0].lower().replace(" ", "-"), heading)
         for _, heading in appendices
     ]
-    text = build_text(snapshot, version, date, appendices, chapters)
+    findings, bounds = read_registers(snapshot.root)
+    text = build_text(snapshot, version, date, appendices, chapters, findings)
     rendered = md_to_html(text)
     def write(ext, content):
         (directory / f"ERDOS_142_ATLAS.{ext}").write_text(content, encoding="utf-8", newline="\n")
@@ -634,7 +658,6 @@ def generate(directory: Path, snapshot: PaperSnapshot) -> None:
 
     data = structure(text, version, date)
     data["meta"]["source_commit"] = snapshot.commit
-    findings, bounds = read_registers(snapshot.root)
     data.update(findings=findings, bounds=bounds)
     write("json", json.dumps(data, indent=2, ensure_ascii=False))
     write("yaml", yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=120))
