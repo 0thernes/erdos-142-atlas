@@ -2,7 +2,7 @@
 """Generate the canonical tables for the Erdős #142 atlas.
 
 Run:  python scripts/gen_tables.py
-Writes: BOUND_ZOO.csv, ZONES.csv, PORTALS.csv, FINDINGS.tsv
+Writes: BOUND_ZOO.csv, ZONES.csv, PORTALS.csv, FINDINGS.tsv, grok-dossier/OPEN_ISSUES_REGISTER.md, docs/ERRATA.md
 """
 from __future__ import annotations
 
@@ -1203,3 +1203,11 @@ print(f"BOUND_ZOO.csv: {len(BOUNDS)} rows")
 print(f"ZONES.csv: {sum(len(z[3]) for z in ZONE_DEFS)} rows")
 print(f"PORTALS.csv: {len(PORTALS)} rows")
 print(f"FINDINGS.tsv: {len(F)} rows")
+
+# Keep the generated issue/errata summaries in lockstep with FINDINGS.tsv and
+# the other TSV inputs. Authors who run this script and commit its diffs then
+# ship a current register. The novelty-gate still requires the committed
+# summaries to match, so a stale copy remains a hard failure.
+import subprocess
+import sys
+subprocess.check_call([sys.executable, str(ROOT / "grok-dossier/tools/make_open_issues.py")])
