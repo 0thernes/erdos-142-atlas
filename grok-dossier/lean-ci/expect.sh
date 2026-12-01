@@ -32,7 +32,8 @@ $1 == "RESULT" {
       reject("expected the false-equivalence type mismatch for " source)
   } else if ($3 != "rc=0" || $4 != "errors=0") {
     reject("compilation failed for " source)
-  } else if ((source ~ /^grok-dossier\/lean-ci\/proofs\// || source == "docs/research/HistoricalFindings.lean") &&
+  } else if ((source ~ /^grok-dossier\/lean-ci\/proofs\// || source == "docs/research/HistoricalFindings.lean" ||
+              source == "erdos142-opus-computation/lean_drafts/FV142BridgeA.lean") &&
              ($5 != "sorry_warnings=0" || $6 != "sorryAx_theorems=0")) {
     reject("unproved declaration in " source)
   }
