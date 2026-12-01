@@ -1,6 +1,6 @@
 # Document map
 
-Source: e57b5aefb1d164ef7469b3db83085304a37b62ef.
+Source: 932ad6b4d619c9638a55dece9cd1ce234cb982c8.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -73,6 +73,7 @@ Source: e57b5aefb1d164ef7469b3db83085304a37b62ef.
 - `docs/research/LANGUAGE_CHECKS.md` — Compiler, reader and typesetting checks
 - `docs/research/RESEARCH_PROVENANCE.md` — Research provenance and evidence for Erdős #142
 - `docs/research/SCIENTIFIC_REVIEW.md` — Certified cutoff densities, size-refined counts and outstanding questions
+- `docs/research/interrupted-audit/README.md` — December 1 interrupted audit and design review
 - `docs/reviews/2026-11-30-redteam-mcode.md` — Red-team review of the MCode seat's contributions
 - `docs/run-log.md` — Audit trail for the Erdős #142 atlas
 - `docs/threat-model.md` — Threat model for the Erdős #142 atlas
@@ -110,6 +111,7 @@ Source: e57b5aefb1d164ef7469b3db83085304a37b62ef.
 - `erdos142-opus-computation/delta_d2rb/oeis/b304884.txt` — A304884 (b-file synthesized from sequence entry)
 - `erdos142-opus-computation/delta_d2rb/oeis/b334187.txt` — 0 1
 - `erdos142-opus-computation/lean_ci_windows/README.md` — Windows replay of the Mathlib Lean CI
+- `erdos142-opus-computation/lean_ci_windows/admission_2026-12-01.txt` — Windows Mathlib manifest admission, 2026-12-01 PT
 - `erdos142-opus-computation/lean_ci_windows/receipts_2026-12-01.txt` — Lean CI replay on Windows (lean_ci_replay.ps1), first complete run
 - `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt` — AI-assisted working document, not peer-reviewed.
 - `erdos142-opus-computation/plateau_d19/README.md` — plateau_d19: upper-bound certificate for β₃(19) ≤ 8/27
