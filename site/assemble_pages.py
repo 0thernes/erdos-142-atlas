@@ -1,4 +1,6 @@
 """Assemble the public Pages artifact and check each local document, asset and anchor."""
+from __future__ import annotations
+
 import argparse
 from html.parser import HTMLParser
 from pathlib import Path
