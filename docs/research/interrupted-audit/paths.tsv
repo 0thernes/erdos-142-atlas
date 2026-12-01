@@ -1,0 +1,1866 @@
+repo_path	base_to_cut	cut_to_audit	csv_records_naming_path	note_or_plan_files_naming_path
+.cursor/rules/build-standard.mdc	same	same	0	41_standards_ergonomics.md
+.editorconfig	same	same	0	35_repo_protocol_baseline.md
+.env.example	added	same	0	39_architecture_diagrams.md;41_standards_ergonomics.md
+.gitattributes	modified	same	0	31_lean_audit_mathlib.md;35_repo_protocol_baseline.md;41_standards_ergonomics.md
+.github/ISSUE_TEMPLATE/bug.yml	same	same	0	-
+.github/ISSUE_TEMPLATE/config.yml	same	same	0	-
+.github/ISSUE_TEMPLATE/feature.yml	same	same	0	-
+.github/ISSUE_TEMPLATE/question.yml	added	same	0	-
+.github/labels.yml	added	same	0	39_architecture_diagrams.md;X2_release-compliance.md
+.github/workflows/ci.yml	modified	modified	10	30_lean_audit_core.md;31_lean_audit_mathlib.md;34_paper_pipeline.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;42_sat_certificates.md
+.github/workflows/grok-certs.yml	absent	added	0	42_sat_certificates.md
+.github/workflows/grok-lean-core.yml	added	same	1	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+.github/workflows/grok-lean-mathlib.yml	added	same	2	31_lean_audit_mathlib.md
+.github/workflows/grok-novelty-gate.yml	added	modified	2	-
+.github/workflows/grok-papers-check.yml	added	modified	0	34_paper_pipeline.md
+.github/workflows/pages.yml	added	modified	1	35_repo_protocol_baseline.md
+.gitignore	modified	same	6	34_paper_pipeline.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md
+.gitleaks.toml	added	same	2	41_standards_ergonomics.md
+.python-version	added	same	1	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+.zenodo.json	added	same	3	35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_release-compliance.md
+AGENTS.md	modified	modified	48	30_lean_audit_core.md;31_lean_audit_mathlib.md;34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;37_notation_terminology_style.md;38_code_audit.md;39_architecture_diagrams.md;41_standards_ergonomics.md;42_sat_certificates.md;X2_grok-seat-tsotchke-google.md;X2_lab-other.md;X2_mcode-opus.md;X2_papers-suite.md;X2_registers-bounds-atlas.md;X2_registers-findings.md;reconciled/DV_plan.md;reconciled/STYLE_lint_spec.md;reconciled/tools/DV_plan_build.py
+ATLAS.md	modified	modified	65	34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;37_notation_terminology_style.md;39_architecture_diagrams.md;X2_grok-dossier.md;X2_grok-seat-tsotchke-google.md;X2_registers-bounds-atlas.md;reconciled/DV_plan.md;reconciled/STYLE_lint_spec.md;reconciled/tools/DV_plan_build.py
+AUDIT_DELTA.md	added	modified	0	35_repo_protocol_baseline.md
+AUDIT_DOC_MAP.md	added	modified	0	35_repo_protocol_baseline.md;36_repo_critique.md;37_notation_terminology_style.md;X2_release-compliance.md
+AUDIT_FINDINGS.tsv	added	modified	1	35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md
+AUDIT_INVENTORY.csv	added	modified	1	35_repo_protocol_baseline.md;39_architecture_diagrams.md;X2_release-compliance.md
+AUDIT_REVIEW.md	added	modified	1	36_repo_critique.md
+BOUND_ZOO.csv	modified	modified	102	32_lean_backlog.md;34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;37_notation_terminology_style.md;39_architecture_diagrams.md;41_standards_ergonomics.md;42_sat_certificates.md;X2_papers-suite.md;X2_registers-bounds-atlas.md;reconciled/DV_plan.md;reconciled/STYLE_lint_spec.md;reconciled/tools/DV_plan_build.py
+CHANGELOG.md	modified	modified	67	34_paper_pipeline.md;35_repo_protocol_baseline.md;41_standards_ergonomics.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+CITATION.cff	modified	modified	6	34_paper_pipeline.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_release-compliance.md
+CLAIMS.md	added	modified	412	34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;37_notation_terminology_style.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_papers-suite.md;X2_release-compliance.md;reconciled/DV_plan.md;reconciled/STYLE_lint_spec.md;reconciled/tools/DV_plan_build.py
+CLAUDE.md	same	same	0	36_repo_critique.md;41_standards_ergonomics.md
+CODE_OF_CONDUCT.md	same	same	0	41_standards_ergonomics.md
+CONTRIBUTING.md	modified	same	2	31_lean_audit_mathlib.md;35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+CROSS_MODEL.md	modified	same	0	34_paper_pipeline.md
+DEDUPE.md	modified	same	2	34_paper_pipeline.md;X2_registers-bounds-atlas.md
+ERDOS_142.md	same	modified	0	34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;37_notation_terminology_style.md;X2_papers-white.md
+Erdos-142-research-packet.zip	same	same	0	34_paper_pipeline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+Erdos-142-research.pdf	same	same	0	34_paper_pipeline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+FINDINGS.tsv	modified	modified	38	32_lean_backlog.md;34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;37_notation_terminology_style.md;39_architecture_diagrams.md;41_standards_ergonomics.md;42_sat_certificates.md;X2_grok-seat-tsotchke-google.md;X2_papers-suite.md;X2_papers-white.md;X2_registers-findings.md;X2_release-compliance.md;reconciled/DV_plan.md;reconciled/STYLE_lint_spec.md;reconciled/tools/DV_plan_build.py
+FORMALIZATION.md	modified	modified	3	34_paper_pipeline.md;36_repo_critique.md;37_notation_terminology_style.md;41_standards_ergonomics.md
+FRONTIER.md	same	modified	1	31_lean_audit_mathlib.md;34_paper_pipeline.md;35_repo_protocol_baseline.md;37_notation_terminology_style.md;X2_grok-seat-tsotchke-google.md;reconciled/STYLE_lint_spec.md
+GEMINI.md	same	same	0	36_repo_critique.md;41_standards_ergonomics.md
+Google AI Search Ideas.txt	modified	same	28	36_repo_critique.md;41_standards_ergonomics.md;X2_grok-seat-tsotchke-google.md
+HARDENING_LOG.md	modified	same	3	-
+HYPOTHESES.md	modified	modified	8	34_paper_pipeline.md;37_notation_terminology_style.md;41_standards_ergonomics.md;X2_registers-bounds-atlas.md;reconciled/STYLE_lint_spec.md
+INDEX.md	modified	modified	7	34_paper_pipeline.md;36_repo_critique.md;39_architecture_diagrams.md;X2_grok-seat-tsotchke-google.md
+LEAN_WILLS.md	absent	added	0	31_lean_audit_mathlib.md;32_lean_backlog.md;35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+LICENSE	modified	same	5	34_paper_pipeline.md;41_standards_ergonomics.md;X2_papers-white.md;X2_registers-findings.md;X2_release-compliance.md
+LICENSES/LicenseRef-Third-Party.txt	added	same	0	-
+LIMITATIONS.md	added	same	4	35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+LINK_STATUS.tsv	same	same	0	34_paper_pipeline.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+MANIFEST.sha256	modified	modified	5	34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_release-compliance.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+MEGA_REPORT.md	added	modified	10	34_paper_pipeline.md;36_repo_critique.md;37_notation_terminology_style.md;X2_papers-suite.md;reconciled/DV_plan.md;reconciled/STYLE_lint_spec.md;reconciled/tools/DV_plan_build.py
+MYTHS.md	modified	modified	3	34_paper_pipeline.md;37_notation_terminology_style.md;X2_registers-bounds-atlas.md
+NOTICE	added	same	11	34_paper_pipeline.md;41_standards_ergonomics.md;X2_grok-seat-tsotchke-google.md;X2_papers-white.md;X2_registers-bounds-atlas.md;X2_registers-findings.md;X2_release-compliance.md
+PORTALS.csv	modified	same	11	35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_papers-white.md;X2_registers-bounds-atlas.md;reconciled/STYLE_lint_spec.md
+PREREGISTRATION.md	added	same	2	35_repo_protocol_baseline.md;39_architecture_diagrams.md;X2_release-compliance.md
+PROGRAMS.md	modified	modified	6	34_paper_pipeline.md;X2_registers-bounds-atlas.md
+README.md	modified	modified	54	32_lean_backlog.md;34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;37_notation_terminology_style.md;39_architecture_diagrams.md;41_standards_ergonomics.md;reconciled/DV_plan.md;reconciled/STYLE_lint_spec.md;reconciled/tools/DV_plan_build.py
+RELEASE_MANIFEST.sha256	modified	modified	4	34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_release-compliance.md
+REPLICATION.md	added	same	4	35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_release-compliance.md
+REPORT FROM ABLITERATED GLM 5.3.txt	same	same	0	35_repo_protocol_baseline.md;36_repo_critique.md;41_standards_ergonomics.md
+RESEARCH_ROUTES.md	same	modified	1	34_paper_pipeline.md;35_repo_protocol_baseline.md
+REUSE.toml	added	same	8	36_repo_critique.md;41_standards_ergonomics.md;X2_grok-dossier.md;X2_registers-findings.md;X2_release-compliance.md
+ROADMAP.md	same	modified	1	-
+SCALE_COMPARISON.md	same	modified	10	34_paper_pipeline.md;35_repo_protocol_baseline.md
+SECURITY.md	modified	same	5	41_standards_ergonomics.md;X2_registers-findings.md;X2_release-compliance.md
+SELF_MODEL.md	modified	same	1	34_paper_pipeline.md;X2_registers-bounds-atlas.md
+SOURCES.md	modified	modified	17	34_paper_pipeline.md;39_architecture_diagrams.md;X2_registers-bounds-atlas.md
+SUPPORT.md	same	same	1	41_standards_ergonomics.md
+THIRD_PARTY_NOTICES.md	added	same	3	35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+VERSION	modified	modified	7	34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+ZONES.csv	modified	same	4	35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_registers-bounds-atlas.md;reconciled/STYLE_lint_spec.md
+build_report.py	same	same	1	34_paper_pipeline.md;36_repo_critique.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+data/MANIFEST.sha256	added	modified	4	35_repo_protocol_baseline.md;39_architecture_diagrams.md
+docs/BUILD_STANDARD_AUDIT.json	added	modified	2	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+docs/BUILD_STANDARD_COMPLIANCE.md	added	modified	3	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+docs/DATA_DICTIONARY.md	added	same	2	35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+docs/ERRATA.md	added	modified	6	35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md
+docs/GROK_COMPLIANCE_REPORT.md	added	same	4	-
+docs/NOTATION.md	added	same	4	34_paper_pipeline.md;37_notation_terminology_style.md;reconciled/STYLE_lint_spec.md
+docs/NOVELTY_CHECKLIST.md	added	same	3	-
+docs/NOVELTY_GATE.md	added	same	1	35_repo_protocol_baseline.md;37_notation_terminology_style.md;reconciled/DV_plan.md;reconciled/STYLE_lint_spec.md;reconciled/tools/DV_plan_build.py
+docs/SYSTEM_DESIGN.md	added	same	3	34_paper_pipeline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_release-compliance.md
+docs/adr/0001-the-d-flow-is-the-computational-laboratory.md	added	same	0	-
+docs/adr/0002-claims-live-in-registers-not-prose.md	added	same	0	-
+docs/ai.md	added	same	4	35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_release-compliance.md
+docs/architecture.md	modified	same	0	39_architecture_diagrams.md
+docs/faq.md	added	same	0	35_repo_protocol_baseline.md
+docs/glossary.md	modified	same	0	34_paper_pipeline.md;37_notation_terminology_style.md
+docs/implementation-language.md	added	same	0	-
+docs/index.md	added	same	3	36_repo_critique.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+docs/media/social-preview.png	added	same	0	41_standards_ergonomics.md
+docs/methods.md	same	same	0	-
+docs/operations.md	added	same	0	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+docs/privacy.md	added	same	3	41_standards_ergonomics.md;X2_release-compliance.md
+docs/research/ATLAS_ABSTRACT.md	added	same	5	-
+docs/research/AUDIT_20261201_laneA.md	absent	added	0	-
+docs/research/AUDIT_20261201_laneA.tsv	absent	added	0	-
+docs/research/AUDIT_20261201_laneC.md	absent	added	0	-
+docs/research/AUDIT_20261201_laneC.tsv	absent	added	0	-
+docs/research/AUDIT_20261201_laneE.md	absent	added	0	-
+docs/research/AUDIT_20261201_laneE.tsv	absent	added	0	-
+docs/research/DELTA_20261201.md	absent	added	0	-
+docs/research/ECOSYSTEM.md	added	modified	8	X2_lab-other.md
+docs/research/EDITION_CHECKS.md	added	same	5	-
+docs/research/FIELD_AUDIT.md	added	same	3	-
+docs/research/FOLLOWUP-2026-12-01.md	absent	added	0	-
+docs/research/HISTORICAL_REPLAY.md	added	same	11	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+docs/research/HistoricalFindings.lean	added	same	7	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md;X2_lab-other.md;X2_release-compliance.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+docs/research/INVENTORY_REPLAY.md	absent	added	0	-
+docs/research/LANGUAGE_CHECKS.md	added	same	6	-
+docs/research/LOCAL_WORKTREE_20261201.tsv	absent	added	0	-
+docs/research/RESEARCH_PROVENANCE.md	added	modified	9	X2_lab-other.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+docs/research/SCIENTIFIC_REVIEW.md	added	same	22	X2_lab-other.md;X2_release-compliance.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+docs/research/endpoint.esk	added	same	0	-
+docs/research/execution.json	added	same	2	X2_release-compliance.md
+docs/research/finding_dispositions.tsv	added	same	3	-
+docs/research/laneE_consistency.py	absent	added	0	-
+docs/research/tsotchke-web-20261201.csv	absent	added	0	-
+docs/research/verify_endpoint.py	added	same	1	-
+docs/reviews/2026-11-30-redteam-mcode.md	added	modified	2	35_repo_protocol_baseline.md
+docs/run-log.md	added	same	0	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+docs/threat-model.md	added	same	1	35_repo_protocol_baseline.md;39_architecture_diagrams.md
+docs/verification.md	added	same	3	-
+e2e-results.txt	same	same	0	41_standards_ergonomics.md
+erdos142-codex-computation/README.md	same	same	0	-
+erdos142-codex-computation/certificates.json	same	same	0	-
+erdos142-codex-computation/constraint_cores.json	same	same	1	-
+erdos142-codex-computation/constraint_cores.py	same	same	1	-
+erdos142-codex-computation/critical_orbit.py	same	same	1	-
+erdos142-codex-computation/finite_range.py	same	same	4	38_code_audit.md
+erdos142-opus-computation/MANIFEST.sha256	same	same	0	39_architecture_diagrams.md
+erdos142-opus-computation/README.md	same	same	2	-
+erdos142-opus-computation/cross_model_audit/MANIFEST.sha256	same	same	0	-
+erdos142-opus-computation/cross_model_audit/README.md	same	same	0	-
+erdos142-opus-computation/cross_model_audit/constraint_cores_independent.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/copies/codex_generate/certificates.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/copies/codex_generate/finite_range.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/copies/codex_verify/certificates.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/copies/codex_verify/critical_orbit.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/copies/codex_verify/finite_range.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regen_timed.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regenerated.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/copies/half_extension_run/verify_halves.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/copies/period19_run/half_extension.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/copies/period19_run/period19.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/doubling_defects.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/half_extension_independent.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/independent_density.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/inventory/inventory_diff.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/inventory/inventory_end.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/inventory/inventory_start.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/literature_downloads/inENDREplus1.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/literature_downloads/oENDREplus1.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/constraint_cores_independent.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/constraint_cores_verify.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/critical_orbit.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/doubling_defects.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/finite_range_generate.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/finite_range_verify.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/finite_range_verify_py39.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/half_extension_independent.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/half_extension_py39.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/half_extension_regen.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/independent_density.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/oeis_crosscheck.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/period19_codex_run.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/period_check_D19.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/prefix_bruteforce_check.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/sandwich_and_prefix.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/table_half_extension.md	same	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/tables_finite_range.md	same	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/uniqueness_check.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/logs/verify_halves.log	added	same	0	-
+erdos142-opus-computation/cross_model_audit/oeis_crosscheck.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b003002.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b003003.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b003004.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b003005.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b051013.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b066369.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/oeis_downloads/b262347.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/period_check_D19.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/prefix_bruteforce_check.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/results_constraint_cores_independent.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/results_doubling_defects.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/results_half_extension_independent.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/results_independent_density.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/results_oeis_crosscheck.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/results_period_check_D19.json	same	same	1	-
+erdos142-opus-computation/cross_model_audit/results_prefix_bruteforce_check.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/results_sandwich_prefix.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/results_uniqueness.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/sandwich_and_prefix.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/uniqueness_check.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/V_MANIFEST.sha256	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/constraint_cores_independent.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/doubling_defects.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/half_extension_independent.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/independent_density.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/oeis_crosscheck.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/period_check_D19.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/prefix_bruteforce_check.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_constraint_cores_independent.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_doubling_defects.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_half_extension_independent.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_independent_density.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_oeis_crosscheck.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_period_check_D19_p40.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_prefix_bruteforce_check.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_sandwich_prefix.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/results_uniqueness.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/sandwich_and_prefix.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/timings_b.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/c2_copy/uniqueness_check.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/certificates.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/finite_range.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension_regen.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/verify_halves.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/half_extension.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/period19.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/certificates.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_orbit.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/finite_range.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/timings.txt	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_cores.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_density.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_enum.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_extras.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_half.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_manifest.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_notes_check.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_notes_check.py	same	same	1	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_orbits.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19ext_41_68.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_p19par_60_68.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_sandwich.json	same	same	0	-
+erdos142-opus-computation/cross_model_audit/verify_rerun/v_verify.py	same	same	1	-
+erdos142-opus-computation/data/oeis/b003002.txt	same	same	1	-
+erdos142-opus-computation/data/oeis/b003003.txt	same	same	0	-
+erdos142-opus-computation/data/oeis/b003004.txt	same	same	0	-
+erdos142-opus-computation/data/oeis/b003005.txt	same	same	0	-
+erdos142-opus-computation/data/oeis/b262347.txt	same	same	0	-
+erdos142-opus-computation/delta_d2lo/ap4block_check.cpp	absent	added	0	X2_lab-other.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+erdos142-opus-computation/delta_d2lo/oeis/README.txt	absent	added	0	-
+erdos142-opus-computation/delta_d2lo/oeis/b003003.txt	absent	added	0	-
+erdos142-opus-computation/delta_d2lo/oeis/b003004.txt	absent	added	0	-
+erdos142-opus-computation/delta_d2lo/oeis/b051013.txt	absent	added	0	-
+erdos142-opus-computation/delta_d2lo/oeis/b262347.txt	absent	added	0	-
+erdos142-opus-computation/delta_d2lo/sat_check.cpp	absent	added	0	-
+erdos142-opus-computation/delta_d2rb/ap4_cert_check.cpp	absent	added	0	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+erdos142-opus-computation/delta_d2rb/oeis/b304884.txt	added	same	2	-
+erdos142-opus-computation/delta_d2rb/oeis/b334187.txt	added	same	0	-
+erdos142-opus-computation/delta_d2rb/prefix_check.cpp	added	same	2	38_code_audit.md
+erdos142-opus-computation/delta_d2rb/results.json	added	modified	0	X2_registers-bounds-atlas.md
+erdos142-opus-computation/delta_d2rb/results_cut_53faf82_2026-11-30.json	absent	added	0	-
+erdos142-opus-computation/delta_d2rb/run_checks.py	added	modified	2	X2_registers-bounds-atlas.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+erdos142-opus-computation/lean_ci_windows/.gitignore	absent	added	0	-
+erdos142-opus-computation/lean_ci_windows/README.md	absent	added	0	-
+erdos142-opus-computation/lean_ci_windows/lean_ci_replay.ps1	absent	added	0	-
+erdos142-opus-computation/lean_ci_windows/lean_elab.ps1	absent	added	0	-
+erdos142-opus-computation/lean_ci_windows/mathlib_lock.ps1	absent	added	0	-
+erdos142-opus-computation/lean_ci_windows/receipts_2026-12-01.txt	absent	added	0	31_lean_audit_mathlib.md
+erdos142-opus-computation/lean_drafts/FV142BridgeA.lean	added	same	4	31_lean_audit_mathlib.md;32_lean_backlog.md;35_repo_protocol_baseline.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+erdos142-opus-computation/lean_drafts/FV142BridgeB.lean	added	same	5	31_lean_audit_mathlib.md;32_lean_backlog.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+erdos142-opus-computation/lean_drafts/FV142Variants.lean	added	same	10	31_lean_audit_mathlib.md;32_lean_backlog.md;36_repo_critique.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean	added	same	0	-
+erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean	added	same	0	-
+erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean	added	same	0	-
+erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt	added	same	0	-
+erdos142-opus-computation/logs/constructions.log	added	same	0	-
+erdos142-opus-computation/logs/inductive.log	added	same	0	-
+erdos142-opus-computation/logs/k3_exact.log	added	same	0	-
+erdos142-opus-computation/logs/k3_maxsets.log	added	same	0	-
+erdos142-opus-computation/logs/k3_maxsets_part2.log	added	same	0	-
+erdos142-opus-computation/logs/k4_exact.log	added	same	0	-
+erdos142-opus-computation/logs/k5_exact.log	added	same	0	-
+erdos142-opus-computation/logs/structure.log	added	same	0	-
+erdos142-opus-computation/logs/uncanny.log	added	same	0	-
+erdos142-opus-computation/logs/verify_exact.log	added	same	0	-
+erdos142-opus-computation/plateau_d19/MANIFEST.sha256	added	same	0	-
+erdos142-opus-computation/plateau_d19/README.md	added	same	0	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+erdos142-opus-computation/plateau_d19/out/run1/check_D12_p56_q177.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/check_D13_p6_q19.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/check_D19_p8_q27.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/cycle_D18_p8_q27_cap1000.txt	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/cycle_D19_p29_q98_cap1000.txt	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/cycle_check_D18_p8_q27_cap1000.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/cycle_check_D19_p29_q98_cap1000.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/gen_D12_p56_q177.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/gen_D13_p6_q19.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/gen_D18_p8_q27_cap1000.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/gen_D19_p29_q98_cap1000.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/gen_D19_p8_q27.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/h_D12_p56_q177.u16le.gz	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/h_D13_p6_q19.u8.gz	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/h_D19_p8_q27.u8.gz	added	same	0	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+erdos142-opus-computation/plateau_d19/out/run1/pipeline_summary.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/timings_seconds.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run1/words_maxstep26.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/check_D12_p56_q177.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/check_D13_p6_q19.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/check_D19_p8_q27.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/cycle_D18_p8_q27_cap1000.txt	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/cycle_D19_p29_q98_cap1000.txt	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/cycle_check_D18_p8_q27_cap1000.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/cycle_check_D19_p29_q98_cap1000.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/gen_D12_p56_q177.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/gen_D13_p6_q19.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/gen_D18_p8_q27_cap1000.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/gen_D19_p29_q98_cap1000.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/gen_D19_p8_q27.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/h_D12_p56_q177.u16le.gz	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/h_D13_p6_q19.u8.gz	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/h_D19_p8_q27.u8.gz	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/pipeline_summary.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/timings_seconds.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/out/run2/words_maxstep26.json	added	same	0	-
+erdos142-opus-computation/plateau_d19/plateau_check.py	added	same	1	-
+erdos142-opus-computation/plateau_d19/plateau_gen.c	added	same	1	38_code_audit.md
+erdos142-opus-computation/plateau_d19/run_pipeline.py	added	same	1	-
+erdos142-opus-computation/results/constructions_large.csv	same	same	0	-
+erdos142-opus-computation/results/constructions_small.csv	same	same	0	-
+erdos142-opus-computation/results/constructions_summary.json	same	same	0	-
+erdos142-opus-computation/results/exact_summary.json	same	same	0	-
+erdos142-opus-computation/results/exact_values.csv	same	same	0	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+erdos142-opus-computation/results/inductive_fits.json	same	same	0	-
+erdos142-opus-computation/results/k3_exact_raw.csv	same	same	0	-
+erdos142-opus-computation/results/k3_inductive_table.csv	same	same	0	-
+erdos142-opus-computation/results/k3_maxsets.csv	same	same	0	-
+erdos142-opus-computation/results/k3_maxsets_raw.csv	same	same	0	-
+erdos142-opus-computation/results/k3_maxsets_raw_part2.csv	same	same	0	-
+erdos142-opus-computation/results/k4_exact_raw.csv	same	same	0	-
+erdos142-opus-computation/results/k4_inductive_table.csv	same	same	0	-
+erdos142-opus-computation/results/k5_exact_raw.csv	same	same	0	-
+erdos142-opus-computation/results/k5_inductive_table.csv	same	same	0	-
+erdos142-opus-computation/results/structure_checks.json	same	same	0	-
+erdos142-opus-computation/results/summary_all.json	same	same	0	-
+erdos142-opus-computation/results/uncanny_bounds.csv	same	same	0	-
+erdos142-opus-computation/results/uncanny_bounds.json	same	same	0	-
+erdos142-opus-computation/rk_exact.exe	removed	absent	0	-
+erdos142-opus-computation/src/constructions.py	same	same	1	-
+erdos142-opus-computation/src/finalize.py	same	same	1	-
+erdos142-opus-computation/src/inductive.py	same	same	1	38_code_audit.md
+erdos142-opus-computation/src/rk_exact.c	same	same	5	38_code_audit.md
+erdos142-opus-computation/src/rk_exact.exe	removed	absent	0	-
+erdos142-opus-computation/src/structure.py	same	same	1	-
+erdos142-opus-computation/src/uncanny.py	same	same	1	-
+erdos142-opus-computation/src/verify_exact.py	same	same	1	-
+erdos142-opus-computation/verify_rerun/data/oeis/b003002.txt	same	same	0	-
+erdos142-opus-computation/verify_rerun/data/oeis/b003003.txt	same	same	0	-
+erdos142-opus-computation/verify_rerun/data/oeis/b003004.txt	same	same	0	-
+erdos142-opus-computation/verify_rerun/data/oeis/b003005.txt	same	same	0	-
+erdos142-opus-computation/verify_rerun/data/oeis/b262347.txt	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/brute_k3.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/brute_k3_long.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/brute_k4.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/brute_k5.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/compare_exact.json	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/k3_count_rerun.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/k3_dec_O2.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/k3_dec_rerun.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/k3_noWa.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/k3_noWa24.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/k3_time.txt	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/k4_dec_rerun.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/k4_time.txt	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/k5_dec_O2.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/k5_dec_rerun.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/k5_time.txt	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/lead_changes.json	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/verify_constructions.json	same	same	0	-
+erdos142-opus-computation/verify_rerun/out/verify_misc.json	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/constructions_large.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/constructions_small.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/constructions_summary.json	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/exact_summary.json	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/exact_values.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/inductive_fits.json	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/k3_exact_raw.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/k3_inductive_table.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/k3_maxsets.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/k3_maxsets_raw.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/k3_maxsets_raw_part2.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/k4_exact_raw.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/k4_inductive_table.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/k5_exact_raw.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/k5_inductive_table.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/structure_checks.json	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/uncanny_bounds.csv	same	same	0	-
+erdos142-opus-computation/verify_rerun/results/uncanny_bounds.json	same	same	0	-
+erdos142-opus-computation/verify_rerun/src/brute_indep.c	same	same	1	-
+erdos142-opus-computation/verify_rerun/src/brute_indep.exe	removed	absent	0	-
+erdos142-opus-computation/verify_rerun/src/compare_exact.py	same	same	1	-
+erdos142-opus-computation/verify_rerun/src/constructions.py	same	same	1	-
+erdos142-opus-computation/verify_rerun/src/inductive.py	same	same	1	-
+erdos142-opus-computation/verify_rerun/src/lead_changes.py	same	same	1	-
+erdos142-opus-computation/verify_rerun/src/rk_exact.c	same	same	2	-
+erdos142-opus-computation/verify_rerun/src/rk_exact_noWa.exe	removed	absent	0	-
+erdos142-opus-computation/verify_rerun/src/rk_exact_o2.exe	removed	absent	0	-
+erdos142-opus-computation/verify_rerun/src/rk_exact_v.exe	removed	absent	0	-
+erdos142-opus-computation/verify_rerun/src/structure.py	same	same	1	-
+erdos142-opus-computation/verify_rerun/src/uncanny.py	same	same	1	-
+erdos142-opus-computation/verify_rerun/src/verify_constructions.py	same	same	1	-
+erdos142-opus-computation/verify_rerun/src/verify_exact.py	same	same	1	-
+erdos142-opus-computation/verify_rerun/src/verify_misc.py	same	same	1	-
+evals/citation_integrity.py	added	same	4	35_repo_protocol_baseline.md;X2_release-compliance.md
+examples/README.md	added	same	0	-
+google-ai-search/DEFINITION_CROSSWALK.tsv	added	same	2	-
+google-ai-search/DIGEST.md	added	same	9	34_paper_pipeline.md;X2_grok-seat-tsotchke-google.md
+google-ai-search/FIDELITY.md	added	same	49	-
+google-ai-search/FINDINGS.tsv	added	same	11	35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md
+google-ai-search/IDEAS.md	added	same	22	X2_grok-seat-tsotchke-google.md
+google-ai-search/INDEX.md	added	same	20	-
+google-ai-search/MARKERS.tsv	added	same	0	-
+google-ai-search/README.md	added	same	3	X2_grok-seat-tsotchke-google.md
+google-ai-search/URLS.tsv	added	same	0	-
+grok-dossier/BETA_DECAY_GROK.md	added	same	2	-
+grok-dossier/CHANGELOG_ENTRY.md	added	same	0	-
+grok-dossier/CONFLICTS_PROPOSED.tsv	added	same	0	39_architecture_diagrams.md
+grok-dossier/FINDINGS_PROPOSED.tsv	added	same	0	39_architecture_diagrams.md
+grok-dossier/MANIFEST.sha256	added	same	3	35_repo_protocol_baseline.md;39_architecture_diagrams.md
+grok-dossier/OPEN_ISSUES_REGISTER.md	added	modified	8	35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+grok-dossier/R3_RJ_REMARK.md	added	same	3	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/README.md	added	same	2	-
+grok-dossier/ROUND4_PROGRESS.md	added	same	0	-
+grok-dossier/ROUND5_PROGRESS.md	added	same	0	-
+grok-dossier/ROUND6_AUDIT.md	absent	added	0	-
+grok-dossier/ROUND6_PROGRESS.md	added	modified	2	-
+grok-dossier/ROUND7_PROGRESS.md	absent	added	0	-
+grok-dossier/SEATS_TODAY.md	added	same	0	-
+grok-dossier/SOURCES.md	added	same	0	-
+grok-dossier/TSOTCHKE_MAP.md	added	same	35	X2_grok-seat-tsotchke-google.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/WHITE_PAPER.md	added	same	7	34_paper_pipeline.md
+grok-dossier/WHITE_PAPER_ERRATA_2026-12-01.md	absent	added	0	-
+grok-dossier/WHITE_PAPER_edition1.md	added	same	0	-
+grok-dossier/WHITE_PAPER_edition1.pdf	added	same	0	-
+grok-dossier/WHITE_PAPER_edition2.0.md	added	same	0	-
+grok-dossier/WHITE_PAPER_edition2.0.pdf	added	same	0	-
+grok-dossier/WHITE_PAPER_edition2.1.md	added	same	36	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/WHITE_PAPER_edition2.1.pdf	added	same	0	-
+grok-dossier/alex_only.tsv	added	same	1	-
+grok-dossier/beta_decay_grok.json	added	same	0	-
+grok-dossier/beta_decay_grok.py	added	same	1	-
+grok-dossier/beta_ladder/K_LADDER.md	added	same	2	-
+grok-dossier/beta_ladder/README.md	added	same	4	-
+grok-dossier/beta_ladder/k_ladder.json	added	same	0	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/beta_ladder/ladder.json	added	same	0	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/beta_ladder/periodic_search.c	added	same	2	-
+grok-dossier/beta_ladder/periodic_search_k.c	added	same	1	-
+grok-dossier/beta_ladder/strict_prefix_k.c	added	same	1	-
+grok-dossier/beta_ladder/strict_prefix_states.c	added	same	1	-
+grok-dossier/beta_ladder/verify.py	added	same	4	-
+grok-dossier/beta_ladder/verify_k.py	added	same	3	-
+grok-dossier/certs/check_lc_certs.py	absent	added	0	-
+grok-dossier/certs/check_r3_claim.py	absent	added	0	-
+grok-dossier/certs/cyclic_k4_d22/README.md	absent	added	0	-
+grok-dossier/certs/cyclic_k4_d22/check_receipts.py	absent	added	0	-
+grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md	absent	added	0	-
+grok-dossier/certs/cyclic_k4_d22/independent-replay/hash-measurements.json	absent	added	0	-
+grok-dossier/certs/cyclic_k4_d22/independent-replay/provenance.json	absent	added	0	-
+grok-dossier/certs/cyclic_k4_d22/independent-replay/results.jsonl	absent	added	0	-
+grok-dossier/certs/cyclic_k4_d22/independent-replay/verify.py	absent	added	0	-
+grok-dossier/certs/cyclic_k4_d22/period35-replay.json	absent	added	0	-
+grok-dossier/certs/cyclic_k4_d22/prove_cyclic.py	absent	added	0	-
+grok-dossier/certs/cyclic_k4_d22/results.jsonl	absent	added	0	-
+grok-dossier/certs/cyclic_k4_d22/test_cyclic_replay.py	absent	added	0	-
+grok-dossier/certs/inventory.py	absent	added	0	39_architecture_diagrams.md;42_sat_certificates.md
+grok-dossier/certs/inventory.tsv	absent	added	0	39_architecture_diagrams.md
+grok-dossier/certs/verify_sa_certs.py	absent	added	0	-
+grok-dossier/errata_status.tsv	added	same	2	-
+grok-dossier/google-ai-verify/README.md	added	same	2	-
+grok-dossier/google-ai-verify/maker_breaker_3ap.py	added	same	2	-
+grok-dossier/google-ai-verify/v1.json	added	same	1	-
+grok-dossier/google-ai-verify/v1.py	added	same	1	-
+grok-dossier/google-ai-verify/v2.json	added	same	0	-
+grok-dossier/google-ai-verify/v2.py	added	same	1	-
+grok-dossier/google-ai-verify/v3.json	added	same	1	-
+grok-dossier/google-ai-verify/v3.py	added	same	2	-
+grok-dossier/google-ai-verify/v4.py	added	same	2	-
+grok-dossier/google-ai-verify/v4_more.txt	added	same	0	-
+grok-dossier/lab/MANIFEST.sha256	added	same	0	-
+grok-dossier/lab/README.md	added	same	1	-
+grok-dossier/lab/bA003002.txt	added	same	0	42_sat_certificates.md
+grok-dossier/lab/bA003003.txt	added	same	0	-
+grok-dossier/lab/bA003004.txt	added	same	0	-
+grok-dossier/lab/bA003005.txt	added	same	0	-
+grok-dossier/lab/g1_consistency.json	added	same	0	-
+grok-dossier/lab/g1_consistency.py	added	same	1	-
+grok-dossier/lab/g2_k3.jsonl	added	same	0	-
+grok-dossier/lab/g2_k3.log	added	same	0	-
+grok-dossier/lab/g2_k4.jsonl	added	same	1	-
+grok-dossier/lab/g2_k4.log	added	same	0	-
+grok-dossier/lab/g2_k5.jsonl	added	same	0	-
+grok-dossier/lab/g2_k5.log	added	same	0	-
+grok-dossier/lab/g2_k6.jsonl	added	same	0	-
+grok-dossier/lab/g2_k6.log	added	same	0	-
+grok-dossier/lab/g2_sat_cert.py	added	same	2	38_code_audit.md;42_sat_certificates.md
+grok-dossier/lab/g3.log	added	same	0	-
+grok-dossier/lab/g3_maker_breaker.json	added	same	0	-
+grok-dossier/lab/g3_maker_breaker.py	added	same	2	-
+grok-dossier/lab/g3_validate.py	added	same	1	-
+grok-dossier/lab/g3b.log	added	same	0	-
+grok-dossier/lab/g3b_k5.py	added	same	1	-
+grok-dossier/lab/g4.log	added	same	0	-
+grok-dossier/lab/g4_supersat.py	added	same	1	-
+grok-dossier/lab/g4_supersat_3_80.json	added	same	0	-
+grok-dossier/lab/g5_salem_spencer_limitset.json	added	same	0	-
+grok-dossier/lab/g5_salem_spencer_limitset.py	added	same	1	-
+grok-dossier/lab/g6_formula_screen.json	added	same	0	-
+grok-dossier/lab/g6_formula_screen.py	added	same	1	-
+grok-dossier/lab/prefix_cert/README.md	added	same	3	-
+grok-dossier/lab/prefix_cert/RESULTS.md	added	modified	6	-
+grok-dossier/lab/prefix_cert/cyclic_lower.py	added	same	1	38_code_audit.md
+grok-dossier/lab/prefix_cert/cyclic_lower_k4_D22.jsonl	added	same	1	-
+grok-dossier/lab/prefix_cert/grok_prefix.cpp	added	same	2	-
+grok-dossier/lab/prefix_cert/neon_driver.cpp	added	same	1	-
+grok-dossier/lab/prefix_cert/runs_k4_D22.txt	added	same	6	-
+grok-dossier/lab/prefix_cert/verify_dump.cpp	added	same	2	-
+grok-dossier/lab/r3_212/README.md	added	modified	0	42_sat_certificates.md
+grok-dossier/lab/r3_212/check_model.py	absent	added	0	-
+grok-dossier/lab/r3_212/gen_cnf.py	added	modified	1	-
+grok-dossier/lab/r3_212/model-replay.json	absent	added	0	-
+grok-dossier/lab/verified_sat/README.md	added	modified	2	36_repo_critique.md
+grok-dossier/lab/verified_sat/lrat_replay.py	added	modified	2	42_sat_certificates.md
+grok-dossier/lab/verified_sat/results.jsonl	added	same	2	36_repo_critique.md;39_architecture_diagrams.md;42_sat_certificates.md
+grok-dossier/lab/verified_sat/test_lrat_replay.py	absent	added	0	-
+grok-dossier/lab/watchdog.log	added	same	0	-
+grok-dossier/lasserre2/README.md	added	same	2	-
+grok-dossier/lasserre2/lasserre2_cvxpy.py	added	same	1	-
+grok-dossier/lasserre2/run_n8_17.txt	added	same	0	-
+grok-dossier/lean-ci/.gitignore	added	same	0	-
+grok-dossier/lean-ci/README.md	added	same	1	-
+grok-dossier/lean-ci/expect.sh	added	same	2	31_lean_audit_mathlib.md
+grok-dossier/lean-ci/lake-manifest.json	added	same	0	-
+grok-dossier/lean-ci/lakefile.toml	added	same	0	39_architecture_diagrams.md
+grok-dossier/lean-ci/lean-toolchain	added	same	0	39_architecture_diagrams.md
+grok-dossier/lean-ci/proofs/BehrendRounding.lean	absent	added	0	-
+grok-dossier/lean-ci/proofs/GrokBeta3.lean	absent	added	0	-
+grok-dossier/lean-ci/proofs/GrokChallenges.lean	absent	added	0	30_lean_audit_core.md;31_lean_audit_mathlib.md
+grok-dossier/lean-ci/proofs/GrokCor54.lean	absent	added	0	-
+grok-dossier/lean-ci/proofs/GrokCor59.lean	added	same	2	31_lean_audit_mathlib.md;32_lean_backlog.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/lean-ci/proofs/GrokFV142A3.lean	added	same	5	31_lean_audit_mathlib.md;32_lean_backlog.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/lean-ci/proofs/GrokFV142Variants.lean	added	same	4	31_lean_audit_mathlib.md;32_lean_backlog.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/lean-ci/proofs/GrokFixedIndex.lean	added	same	3	31_lean_audit_mathlib.md;32_lean_backlog.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/lean-ci/proofs/GrokLogConcave.lean	absent	added	0	-
+grok-dossier/lean-ci/proofs/GrokSandwichLower.lean	added	same	1	31_lean_audit_mathlib.md;32_lean_backlog.md;36_repo_critique.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/lean-ci/proofs/GrokStatements.lean	added	same	4	31_lean_audit_mathlib.md;32_lean_backlog.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/lean-ci/proofs/GrokThm55.lean	added	same	0	31_lean_audit_mathlib.md;32_lean_backlog.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/lean-ci/proofs/GrokU.lean	absent	added	0	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md
+grok-dossier/lean-ci/proofs/HANDOFF.md	added	same	1	31_lean_audit_mathlib.md
+grok-dossier/lean-ci/results_box_2026-11-30.txt	added	same	0	-
+grok-dossier/lean-ci/results_box_2026-11-30_r4.txt	added	same	1	-
+grok-dossier/lean-ci/run_all.sh	added	modified	3	31_lean_audit_mathlib.md;32_lean_backlog.md;39_architecture_diagrams.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/lean-core/GrokFinite.lean	added	same	9	30_lean_audit_core.md;32_lean_backlog.md;35_repo_protocol_baseline.md;42_sat_certificates.md
+grok-dossier/lean-core/GrokWitness.lean	absent	added	0	30_lean_audit_core.md;31_lean_audit_mathlib.md
+grok-dossier/lean-core/TamperMustFail.lean	added	same	2	30_lean_audit_core.md;32_lean_backlog.md
+grok-dossier/lean-core/gen_finite.py	added	same	3	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+grok-dossier/lean-core/run.sh	added	modified	4	30_lean_audit_core.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+grok-dossier/lean-core/shard.py	added	same	1	35_repo_protocol_baseline.md
+grok-dossier/lean-coverage/COVERAGE.md	added	modified	0	35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+grok-dossier/lean-coverage/WILLS.md	absent	added	0	-
+grok-dossier/lean-coverage/coverage.tsv	added	modified	2	39_architecture_diagrams.md;41_standards_ergonomics.md
+grok-dossier/lean-coverage/lean_coverage.py	added	modified	1	34_paper_pipeline.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+grok-dossier/lean-coverage/missing_inventory.tsv	absent	added	0	-
+grok-dossier/novelty_gate_baseline.txt	added	same	1	35_repo_protocol_baseline.md;39_architecture_diagrams.md
+grok-dossier/open_issues_sweep.tsv	added	same	0	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+grok-dossier/pages/README.md	added	same	0	-
+grok-dossier/pages/build.py	added	modified	8	35_repo_protocol_baseline.md;38_code_audit.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+grok-dossier/pages/contributors.json	added	modified	5	-
+grok-dossier/pages/static/style.css	added	same	0	-
+grok-dossier/resolutions.tsv	added	same	0	-
+grok-dossier/tools/assemble_report.py	added	same	1	-
+grok-dossier/tools/build.py	added	same	2	-
+grok-dossier/tools/build_summary.json	added	same	0	-
+grok-dossier/tools/make_open_issues.py	added	same	4	35_repo_protocol_baseline.md;39_architecture_diagrams.md
+grok-dossier/tools/make_pdf.sh	added	same	1	-
+grok-dossier/tools/no_sorry_gate.py	added	same	2	34_paper_pipeline.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+grok-dossier/tools/report_table.md	added	same	0	-
+grok-dossier/tools/rows.py	added	same	1	-
+grok-dossier/tsotchke-lab/README.md	added	same	3	-
+grok-dossier/tsotchke-lab/c/apfree_count.c	added	same	3	38_code_audit.md;X2_grok-seat-tsotchke-google.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/tsotchke-lab/c/apgame.c	added	same	1	-
+grok-dossier/tsotchke-lab/c/lc_check.py	added	same	1	-
+grok-dossier/tsotchke-lab/c/lc_scan.sh	added	same	2	-
+grok-dossier/tsotchke-lab/c/lc_scan2.sh	added	same	1	-
+grok-dossier/tsotchke-lab/c/r3_table.txt	added	same	0	-
+grok-dossier/tsotchke-lab/c/run_games.sh	added	same	1	-
+grok-dossier/tsotchke-lab/eshkol/cert2sexp.py	added	same	1	-
+grok-dossier/tsotchke-lab/eshkol/check_grok_cert.py	added	same	1	38_code_audit.md
+grok-dossier/tsotchke-lab/eshkol/check_grok_cert.sh	added	same	1	-
+grok-dossier/tsotchke-lab/eshkol/check_saturation.esk	added	same	0	-
+grok-dossier/tsotchke-lab/eshkol/fill_header.py	added	same	3	-
+grok-dossier/tsotchke-lab/eshkol/qaoa_ap3.esk	added	same	0	-
+grok-dossier/tsotchke-lab/eshkol/r3.sexp	added	same	0	-
+grok-dossier/tsotchke-lab/eshkol/sat_controls.sexp	added	same	0	-
+grok-dossier/tsotchke-lab/eshkol/sat_witnesses.sexp	added	same	0	-
+grok-dossier/tsotchke-lab/eshkol/test_check_grok_cert.py	added	same	1	-
+grok-dossier/tsotchke-lab/eshkol/top_coeffs.esk	added	same	0	-
+grok-dossier/tsotchke-lab/eshkol/verify_sa2.esk	added	same	2	-
+grok-dossier/tsotchke-lab/moonlab/README.md	added	same	2	-
+grok-dossier/tsotchke-lab/moonlab/RosenbergAP3.lean	added	same	0	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md
+grok-dossier/tsotchke-lab/moonlab/anneal_ap3.c	added	same	1	-
+grok-dossier/tsotchke-lab/moonlab/check_anneal.py	added	same	1	-
+grok-dossier/tsotchke-lab/py/cmp_sat.py	added	same	1	-
+grok-dossier/tsotchke-lab/py/group_4ap.py	added	same	1	X2_grok-seat-tsotchke-google.md
+grok-dossier/tsotchke-lab/py/qaoa_ref.py	added	same	1	-
+grok-dossier/tsotchke-lab/py/sat_milp.py	added	same	1	-
+grok-dossier/tsotchke-lab/results/G17.eshkol.txt	added	same	0	-
+grok-dossier/tsotchke-lab/results/G20.eshkol.txt	added	same	0	-
+grok-dossier/tsotchke-lab/results/G21.eshkol.txt	added	same	0	-
+grok-dossier/tsotchke-lab/results/G22.eshkol.txt	added	same	0	-
+grok-dossier/tsotchke-lab/results/G23.eshkol.txt	added	same	0	-
+grok-dossier/tsotchke-lab/results/G24.eshkol.txt	added	same	0	-
+grok-dossier/tsotchke-lab/results/G25.eshkol.txt	added	same	0	-
+grok-dossier/tsotchke-lab/results/G26.eshkol.txt	added	same	0	-
+grok-dossier/tsotchke-lab/results/c_games.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/c_lc_58_60.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/c_lc_a.out	added	same	2	-
+grok-dossier/tsotchke-lab/results/c_lc_b.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/c_lc_rerun_65_86.out	added	same	2	-
+grok-dossier/tsotchke-lab/results/c_lc_scan.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/c_r3_to100.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/eshkol_eshkol_verify.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/eshkol_qaoa.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/eshkol_top_coeffs.out	added	same	2	-
+grok-dossier/tsotchke-lab/results/moonlab_anneal.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/py_group_4ap.out	added	same	2	-
+grok-dossier/tsotchke-lab/results/py_sat3.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/py_sat3b.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/py_sat4.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/sa_r2_cert.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/sa_r2_cert_b.out	added	same	0	-
+grok-dossier/tsotchke-lab/results/sa_r2_cert_c.out	added	same	2	-
+grok-dossier/tsotchke-lab/results/sa_r2_lp.out	added	same	0	-
+grok-dossier/tsotchke-lab/rosette/out/receipt_N16.json	added	same	0	-
+grok-dossier/tsotchke-lab/rosette/out/receipt_N17.json	added	same	0	-
+grok-dossier/tsotchke-lab/rosette/out/receipt_N17_mutant.json	added	same	0	-
+grok-dossier/tsotchke-lab/rosette/out/receipt_N18.json	added	same	0	-
+grok-dossier/tsotchke-lab/rosette/out/receipt_N19.json	added	same	0	-
+grok-dossier/tsotchke-lab/rosette/out/verification_N16.json	added	same	0	-
+grok-dossier/tsotchke-lab/rosette/out/verification_N17.json	added	same	0	-
+grok-dossier/tsotchke-lab/rosette/out/verification_N17_mutant.json	added	same	0	-
+grok-dossier/tsotchke-lab/rosette/out/verification_N18.json	added	same	0	-
+grok-dossier/tsotchke-lab/rosette/out/verification_N19.json	added	same	0	-
+grok-dossier/tsotchke-lab/rosette/sa2_receipt.lisp	added	same	0	-
+grok-dossier/tsotchke-lab/sa_r2/sa_r2_cert.py	added	same	1	-
+grok-dossier/tsotchke-lab/sa_r2/sa_r2_lp.py	added	same	1	-
+grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N17.json	added	same	0	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N20.json	added	same	0	-
+grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N21.json	added	same	0	-
+grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N22.json	added	same	0	-
+grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N23.json	added	same	2	-
+grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N24.json	added	same	0	-
+grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N25.json	added	same	0	-
+grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N26.json	added	same	2	-
+grok-dossier/white-paper-build/README.md	added	same	0	-
+grok-dossier/white-paper-build/appendix.py	added	same	1	-
+grok-dossier/white-paper-build/build.sh	added	same	1	34_paper_pipeline.md
+grok-dossier/white-paper-build/header.tex	added	same	0	-
+grok-dossier/white-paper-build/lc_table.json	added	same	7	-
+grok-dossier/white-paper-build/refs.py	added	same	3	-
+grok-dossier/white-paper-build/refs_out.txt	added	same	0	-
+grok-dossier/white-paper-build/refs_verified.json	added	same	0	-
+grok-dossier/white-paper-build/src/00_front.md	added	same	1	-
+grok-dossier/white-paper-build/src/01_intro.md	added	same	0	-
+grok-dossier/white-paper-build/src/03_defs.md	added	same	0	-
+grok-dossier/white-paper-build/src/05_thm.md	added	same	1	-
+grok-dossier/white-paper-build/src/06_records.md	added	same	1	-
+grok-dossier/white-paper-build/src/07_novelty.md	added	same	0	-
+grok-dossier/white-paper-build/src/08_errata.md	added	same	0	-
+grok-dossier/white-paper-build/src/09_repro.md	added	same	1	-
+grok-dossier/white-paper-build/src/10_attr.md	added	same	0	-
+grok-dossier/white-paper-build/src/11_open.md	added	same	0	-
+grok-dossier/white-paper-build/src/12_statements.md	added	same	0	-
+grok-dossier/white-paper-build/src/13_refs.md	added	same	0	-
+grok-dossier/white-paper-build/src/14_appendix.md	added	same	0	-
+grok-dossier/white-paper-build/src/refs.bib	added	same	0	34_paper_pipeline.md;41_standards_ergonomics.md
+grok-dossier/white-paper-build/widths.lua	added	same	0	-
+half-extension.png	same	same	0	39_architecture_diagrams.md;41_standards_ergonomics.md
+half_extension.json	same	same	0	39_architecture_diagrams.md;41_standards_ergonomics.md
+half_extension.py	same	same	1	36_repo_critique.md;38_code_audit.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+justfile	modified	modified	11	35_repo_protocol_baseline.md;36_repo_critique.md;38_code_audit.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_release-compliance.md
+lab/BETA_DECAY.md	added	same	7	34_paper_pipeline.md;35_repo_protocol_baseline.md;X2_lab-other.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/CutoffDoubling.lean	added	same	4	30_lean_audit_core.md;31_lean_audit_mathlib.md;X2_astra.md
+lab/EXPERIMENTS_2026-11-30.md	added	same	26	X2_lab-other.md
+lab/RATIO_NOTE.md	added	same	7	34_paper_pipeline.md;X2_lab-other.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/analysis.py	modified	same	9	35_repo_protocol_baseline.md;38_code_audit.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_lab-other.md
+lab/astra_audit/README.md	added	same	3	-
+lab/astra_audit/capture.py	added	same	1	-
+lab/astra_audit/catalog.py	added	same	1	-
+lab/astra_audit/check_diagonal.py	added	same	3	-
+lab/astra_audit/check_lean_clauses.py	absent	added	0	-
+lab/astra_audit/check_review.py	added	same	1	-
+lab/astra_audit/encoding-proof.md	added	modified	3	-
+lab/astra_audit/figures/README.md	added	same	5	-
+lab/astra_audit/figures/behrend-horizon.png	added	same	0	-
+lab/astra_audit/figures/partition-roots.png	added	same	0	-
+lab/astra_audit/figures/relaxation-values.png	added	same	0	-
+lab/astra_audit/figures/render.py	added	same	1	-
+lab/astra_audit/index_snapshot.py	added	same	1	-
+lab/astra_audit/read_entry.py	added	same	1	-
+lab/astra_audit/trace-replay.tsv	added	same	4	-
+lab/astra_audit/verify_grok_encoding.py	added	same	3	-
+lab/astra_audit/verify_grok_proof.py	added	same	3	-
+lab/astra_boundary/check.py	added	same	5	-
+lab/astra_complement/README.md	added	same	4	34_paper_pipeline.md
+lab/astra_complement/census.tsv	added	same	2	X2_astra.md
+lab/astra_complement/count.py	added	same	3	-
+lab/astra_cyclic27/README.md	added	same	15	X2_astra.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/astra_cyclic27/orbits.py	added	same	3	-
+lab/astra_cyclic27/periods.cpp	added	same	1	-
+lab/astra_cyclic27/strict_prefix.cpp	added	same	1	-
+lab/astra_cyclic27/strict_prefix.json	added	same	0	-
+lab/astra_cyclic27/strict_prefix.py	added	same	3	-
+lab/astra_donor_replay/README.md	added	same	5	41_standards_ergonomics.md
+lab/astra_donor_replay/replay_native.py	added	same	1	-
+lab/astra_donor_replay/seams.csv	added	same	0	-
+lab/astra_donor_replay/seams.esk	added	same	0	-
+lab/astra_donor_replay/seams_tensor.cpp	added	same	1	-
+lab/astra_donor_replay/summary.json	added	same	2	-
+lab/astra_donor_replay/verify.py	added	same	1	-
+lab/astra_entropy_tail/README.md	added	same	3	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/astra_entropy_tail/count.cpp	added	same	1	-
+lab/astra_entropy_tail/result.txt	added	same	0	-
+lab/astra_heisenberg/CosetCounterexample.lean	added	same	3	30_lean_audit_core.md
+lab/astra_heisenberg/CosetRelaxation.lean	added	same	1	30_lean_audit_core.md
+lab/astra_heisenberg/FiveTerm.lean	added	same	2	30_lean_audit_core.md;32_lean_backlog.md
+lab/astra_heisenberg/FiveTermIncrements.lean	added	same	0	30_lean_audit_core.md
+lab/astra_heisenberg/OddCoordinates.lean	added	same	3	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md;39_architecture_diagrams.md
+lab/astra_heisenberg/README.md	added	same	10	31_lean_audit_mathlib.md
+lab/astra_heisenberg/check.cpp	added	same	3	-
+lab/astra_heisenberg/controls.py	added	same	1	-
+lab/astra_heisenberg/coset-counterexample.md	added	same	1	-
+lab/astra_heisenberg/coset_cuts.py	added	same	2	-
+lab/astra_heisenberg/coset_relaxation.md	added	same	3	-
+lab/astra_heisenberg/five-receipt.txt	added	same	0	-
+lab/astra_heisenberg/five-term-axioms.txt	added	same	0	-
+lab/astra_heisenberg/five.md	added	same	7	-
+lab/astra_heisenberg/five.py	added	same	3	-
+lab/astra_heisenberg/five_term.py	added	same	5	38_code_audit.md
+lab/astra_heisenberg/odd-axioms.txt	added	same	0	31_lean_audit_mathlib.md
+lab/astra_heisenberg/planar_orbits.py	added	same	1	-
+lab/astra_heisenberg/projective.py	added	same	3	-
+lab/astra_heisenberg/published-spectra.txt	added	same	0	-
+lab/astra_heisenberg/published_spectra.py	added	same	3	-
+lab/astra_heisenberg/receipt.txt	added	same	0	-
+lab/astra_heisenberg/z8_square.cpp	added	same	1	-
+lab/astra_heisenberg/z8_square.md	added	same	4	-
+lab/astra_lasserre2/README.md	added	same	1	-
+lab/astra_lasserre2/block.json	added	same	2	-
+lab/astra_lasserre2/block19.json	added	same	0	-
+lab/astra_lasserre2/block23.json	added	same	0	-
+lab/astra_lasserre2/check.py	added	same	5	38_code_audit.md
+lab/astra_lasserre2/search.py	added	same	1	-
+lab/astra_moonlab/README.md	added	same	3	-
+lab/astra_moonlab/circuit/README.md	added	same	1	-
+lab/astra_moonlab/circuit/circuit.cjs	added	same	0	-
+lab/astra_moonlab/circuit/replay.py	added	same	1	-
+lab/astra_moonlab/circuit/results.json	added	same	0	-
+lab/astra_moonlab/readout.c	added	same	3	-
+lab/astra_multilag/README.md	added	same	9	-
+lab/astra_multilag/local_result.json	added	same	0	-
+lab/astra_multilag/local_test.cpp	added	same	1	-
+lab/astra_multilag/replay.py	added	same	3	-
+lab/astra_multilag/replay_local.py	added	same	1	-
+lab/astra_multilag/result.json	added	same	0	-
+lab/astra_packing/check.py	added	same	3	38_code_audit.md
+lab/astra_packing/expected.txt	added	same	3	-
+lab/astra_phase_breaks/README.md	added	same	8	-
+lab/astra_phase_breaks/phase.cpp	added	same	1	38_code_audit.md
+lab/astra_phase_breaks/replay.py	added	same	1	-
+lab/astra_phase_breaks/result.json	added	same	0	-
+lab/astra_prefix_crosscheck/README.md	added	same	2	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/astra_prefix_crosscheck/check.cpp	added	same	8	38_code_audit.md
+lab/astra_prefix_crosscheck/cutoff39.md	added	same	5	32_lean_backlog.md;34_paper_pipeline.md;37_notation_terminology_style.md;X2_release-compliance.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/astra_prefix_crosscheck/cutoff39.tsv	added	same	3	39_architecture_diagrams.md
+lab/astra_prefix_crosscheck/cutoff52-lower.md	added	same	9	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/astra_prefix_crosscheck/layers39.cpp	added	same	2	-
+lab/astra_prefix_crosscheck/layers39.tsv	added	same	0	-
+lab/astra_prefix_crosscheck/receipt.tsv	added	same	3	-
+lab/astra_prefix_density/README.md	added	same	6	X2_astra.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/astra_prefix_density/check.py	added	same	3	-
+lab/astra_prefix_density/result.json	added	same	0	-
+lab/astra_psd_cut/README.md	added	same	5	-
+lab/astra_psd_cut/center.json	added	same	0	-
+lab/astra_psd_cut/verify.py	added	same	3	-
+lab/astra_psd_onset/README.md	added	same	6	-
+lab/astra_psd_onset/discover.py	added	same	1	-
+lab/astra_psd_onset/dual_bounds.json	added	same	1	-
+lab/astra_psd_onset/small_witnesses.json	added	same	0	-
+lab/astra_psd_onset/verify.py	added	same	1	-
+lab/astra_sa_blocks/README.md	added	same	1	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/astra_sa_blocks/certificates.json	added	same	1	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/astra_sa_blocks/check.py	added	same	3	38_code_audit.md
+lab/astra_sa_blocks/generate.py	added	same	1	-
+lab/astra_sa_blocks/tile_obstruction.py	added	same	3	-
+lab/astra_saturation4.json	added	same	1	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/astra_saturation4.py	added	modified	1	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/astra_sparse/README.md	same	same	0	-
+lab/astra_sparse/census.json	same	same	0	-
+lab/astra_sparse/census.py	same	same	1	35_repo_protocol_baseline.md
+lab/astra_sparse/pair_certificates.json	same	same	0	-
+lab/astra_sparse/pair_check.py	same	same	1	-
+lab/astra_sparse/test_sparse.py	same	same	1	-
+lab/astra_step27/README.md	added	same	6	-
+lab/astra_step27/replay.py	added	same	2	-
+lab/astra_step27/result.json	added	same	1	-
+lab/astra_step27/tight_core.cpp	added	same	1	-
+lab/astra_step27_lower/README.md	added	same	2	-
+lab/astra_step27_lower/search.py	modified	same	3	38_code_audit.md
+lab/astra_transcript_models/README.md	added	same	3	-
+lab/astra_transcript_models/check.py	added	same	1	-
+lab/astra_transcript_models/golden_ratio.tsv	added	same	0	-
+lab/atlas_review_20261130/CutoffDensity.lean	added	same	4	30_lean_audit_core.md
+lab/atlas_review_20261130/CyclicDensity.lean	added	same	7	30_lean_audit_core.md;32_lean_backlog.md;X2_lab-other.md
+lab/atlas_review_20261130/FiveTermCutoffs.lean	added	same	2	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md
+lab/atlas_review_20261130/README.md	added	same	0	-
+lab/atlas_review_20261130/SA_BLOCKS.md	added	same	5	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/atlas_review_20261130/StrictPrefix28.lean	added	same	4	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md
+lab/atlas_review_20261130/ap_profile.cpp	added	same	2	-
+lab/atlas_review_20261130/coeff_wide.cpp	added	same	1	-
+lab/atlas_review_20261130/cover22_26.json	added	same	3	-
+lab/atlas_review_20261130/cover26_no16.json	added	same	0	-
+lab/atlas_review_20261130/cutoff52-witness.json	added	same	2	-
+lab/atlas_review_20261130/k5-cutoff25.md	added	same	2	-
+lab/atlas_review_20261130/k5-cutoff7.md	added	same	3	X2_lab-other.md;X2_release-compliance.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/atlas_review_20261130/propose_sa_block.py	added	same	1	-
+lab/atlas_review_20261130/sa_N10.json	added	same	0	-
+lab/atlas_review_20261130/sa_N12.json	added	same	0	-
+lab/atlas_review_20261130/sa_N20.json	added	same	0	-
+lab/atlas_review_20261130/sa_N26.json	added	same	0	-
+lab/atlas_review_20261130/validated.json	added	same	5	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/atlas_review_20261130/verify_cover22_26.py	added	same	3	-
+lab/atlas_review_20261130/verify_cutoff28_bits.py	added	same	3	35_repo_protocol_baseline.md
+lab/atlas_review_20261130/verify_cyclic_coverage.py	added	same	3	-
+lab/atlas_review_20261130/verify_k5_cutoff25.cpp	added	same	1	-
+lab/atlas_review_20261130/verify_k5_cutoff25.py	added	same	1	-
+lab/atlas_review_20261130/verify_k5_cutoff7.py	added	same	1	-
+lab/atlas_review_20261130/verify_sa_blocks.py	added	same	3	-
+lab/atlas_review_20261130/verify_witnesses.py	added	same	3	-
+lab/atlas_review_20261130/words-28-8-29.json	added	same	2	X2_lab-other.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/beta_decay.py	added	same	4	35_repo_protocol_baseline.md
+lab/cloud_replay_20261201/README.md	absent	added	0	-
+lab/cloud_replay_20261201/out/export.sha256	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/CertificateGap.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/Cutoff22Induction.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/Cutoff23Plateau.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/CutoffWindow.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/Debug.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/Erdos142Patched.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/ExportProgressionClauses.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/FiniteFrontier.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/GapHistory.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/IntervalLaws.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/IntervalMaximum.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/ProgressionClauses.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/SatPrefixCounter.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/SaturationCensusCriterion.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/SaturationEndpoints.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/SaturationIncidence.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/VerifyAxioms.log	absent	added	0	-
+lab/cloud_replay_20261201/out/logs/VerifyFiniteAxioms.log	absent	added	0	-
+lab/cloud_replay_20261201/out/replay.tsv	absent	added	0	-
+lab/cloud_replay_20261201/replay_lean.py	absent	added	0	-
+lab/comb042_replay/README.md	added	same	5	-
+lab/comb042_replay/ReturnCone.lean	added	same	3	30_lean_audit_core.md;32_lean_backlog.md
+lab/comb042_replay/WalkRankings.lean	added	same	1	30_lean_audit_core.md;32_lean_backlog.md
+lab/comb042_replay/crosscheck.py	added	same	1	-
+lab/comb042_replay/extremal_supports.tsv	added	same	2	-
+lab/comb042_replay/source_comb042.json	added	same	0	-
+lab/comb042_replay/verify.py	added	same	1	38_code_audit.md
+lab/cutoff22-23-55/Cutoff22Replay.lean	added	same	2	30_lean_audit_core.md;32_lean_backlog.md
+lab/cutoff22-23-55/README.md	added	same	7	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/cutoff22-23-55/check_lean_replay.py	added	same	1	-
+lab/cutoff22-23-55/gap-history.md	added	same	2	-
+lab/cutoff22-23-55/gap_history_check.cpp	added	same	1	30_lean_audit_core.md
+lab/cutoff22-23-55/grok-replay.json	added	same	0	-
+lab/cutoff22-23-55/lean-replay.json	added	same	2	30_lean_audit_core.md
+lab/cutoff22-23-55/neon-replay.json	added	same	0	-
+lab/cutoff22-23-55/neon.txt	added	same	0	-
+lab/cutoff22-future/BlockInduction.lean	added	modified	3	30_lean_audit_core.md;32_lean_backlog.md
+lab/cutoff22-future/Compression.lean	added	modified	3	30_lean_audit_core.md;32_lean_backlog.md
+lab/cutoff22-future/LEAN-REPLAY.md	added	same	2	30_lean_audit_core.md
+lab/cutoff22-future/README.md	added	same	7	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/cutoff22-future/ReplayBlocks.lean	added	same	1	30_lean_audit_core.md;32_lean_backlog.md
+lab/cutoff22-future/checkpoint.cpp	added	same	1	-
+lab/cutoff22-future/cutoff22.ap4.xz	added	same	1	39_architecture_diagrams.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/cutoff22-future/replay.py	added	same	5	30_lean_audit_core.md;35_repo_protocol_baseline.md;38_code_audit.md
+lab/cutoff22-future/timings.json	added	same	0	-
+lab/cutoff22-future/verify.cpp	added	same	1	-
+lab/cutoff22-lower/Period78.lean	added	same	2	30_lean_audit_core.md;32_lean_backlog.md
+lab/cutoff22-lower/README.md	added	same	4	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/cutoff22-lower/period_search.cpp	added	same	1	38_code_audit.md
+lab/cutoff22-lower/periods.tsv	added	same	0	-
+lab/cutoff22-lower/verify.py	added	same	1	35_repo_protocol_baseline.md;38_code_audit.md
+lab/cutoff23-26/README.md	added	modified	1	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/cutoff23-26/certificates.json	added	same	2	30_lean_audit_core.md
+lab/cutoff23-26/cutoff23.ap4.xz	added	same	0	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/cutoff23-26/cutoff24.ap4.xz	added	same	0	-
+lab/cutoff23-26/cutoff25.ap4.xz	added	same	0	-
+lab/cutoff23-26/cutoff26.ap4.xz	added	same	0	-
+lab/cutoff23-26/verify.py	added	same	3	30_lean_audit_core.md;35_repo_protocol_baseline.md;38_code_audit.md
+lab/cutoff27-period35/README.md	absent	added	0	-
+lab/cutoff27-period35/periods28-81.tsv	absent	added	0	-
+lab/cutoff27-period35/verify.py	absent	added	0	-
+lab/cutoff27-period54/README.md	absent	added	0	-
+lab/cutoff27-period54/cyclic18.cnf	absent	added	0	-
+lab/cutoff27-period54/cyclic18.drup	absent	added	0	-
+lab/cutoff27-period54/cyclic18.lrat	absent	added	0	-
+lab/cutoff27-period54/receipt.json	absent	added	0	-
+lab/cutoff27-period54/verify.py	absent	added	0	-
+lab/cutoff27-period54/verify_period54.py	absent	added	0	-
+lab/dedupe.py	modified	same	18	34_paper_pipeline.md;35_repo_protocol_baseline.md;38_code_audit.md;39_architecture_diagrams.md
+lab/entropy_benchmark.md	absent	added	0	-
+lab/entropy_count.py	same	modified	1	38_code_audit.md
+lab/errata_sat7/r4_7.cnf	absent	added	0	-
+lab/errata_sat7/r4_7.drup	absent	added	0	-
+lab/errata_sat7/r4_7.lrat	absent	added	0	-
+lab/errata_sat7/target-receipt.json	absent	added	0	-
+lab/experiments_2026_11_30.py	added	same	5	38_code_audit.md
+lab/experiments_2026_11_30b.py	added	same	4	-
+lab/fixed_index_density/README.md	added	same	4	X2_lab-other.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/mcode_graph_replay.md	added	same	5	-
+lab/mixed_radix_search.py	added	same	4	-
+lab/neon_plateau_replay/README.md	same	same	0	-
+lab/neon_plateau_replay/audit.cpp	same	same	2	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/neon_plateau_replay/replay.py	same	same	2	-
+lab/neon_plateau_replay/transcript.txt	same	same	0	-
+lab/opus-class-errata.tsv	added	same	1	-
+lab/out/analysis_run.log	added	same	1	-
+lab/out/beta3.csv	modified	same	4	X2_astra.md
+lab/out/beta3_D14.err	same	same	0	-
+lab/out/beta3_D14.json	same	same	0	-
+lab/out/beta3_D15.err	same	same	0	-
+lab/out/beta3_D15.json	same	same	0	-
+lab/out/beta3_D16.err	same	same	0	-
+lab/out/beta3_D16.json	same	same	0	-
+lab/out/beta3_D17.err	same	same	0	-
+lab/out/beta3_D17.json	same	same	0	-
+lab/out/beta3_D18.err	same	same	0	-
+lab/out/beta3_D18.json	same	same	0	-
+lab/out/beta3_D19.err	modified	same	9	X2_lab-other.md
+lab/out/beta3_D19.json	same	same	11	X2_neon.md
+lab/out/beta3_D20.err	same	same	2	-
+lab/out/beta3_D20.json	same	same	3	-
+lab/out/beta3_D27_attempts.md	added	same	7	X2_lab-other.md
+lab/out/beta3_D27_rust.err	added	same	2	-
+lab/out/beta3_D27_rust.json	added	same	0	-
+lab/out/beta_decay.json	added	same	3	35_repo_protocol_baseline.md
+lab/out/beta_extension.log	added	same	1	X2_lab-other.md
+lab/out/coverage.csv	modified	modified	2	35_repo_protocol_baseline.md;39_architecture_diagrams.md
+lab/out/dedupe.json	modified	modified	8	35_repo_protocol_baseline.md;38_code_audit.md;39_architecture_diagrams.md;X2_lab-other.md
+lab/out/entropy.json	same	same	0	-
+lab/out/entropy_53_56.err	added	same	0	-
+lab/out/entropy_53_56.jsonl	added	same	3	-
+lab/out/entropy_57_60.err	added	same	0	-
+lab/out/entropy_57_60.jsonl	added	same	3	-
+lab/out/entropy_check24.json	same	same	0	-
+lab/out/entropy_run.log	added	same	1	-
+lab/out/experiments.json	added	same	4	-
+lab/out/experiments.md	added	same	1	-
+lab/out/experiments_b.json	added	same	4	-
+lab/out/experiments_b.md	added	same	5	-
+lab/out/lean_axioms.log	added	same	6	30_lean_audit_core.md;39_architecture_diagrams.md
+lab/out/mixed_radix.json	added	same	4	-
+lab/out/mixed_radix.md	added	same	1	-
+lab/out/r3_212_milp.json	added	same	3	-
+lab/out/r3_212_milp.log	added	same	1	-
+lab/out/results.json	modified	same	2	-
+lab/out/run_log.json	same	same	0	-
+lab/out/summary.md	modified	same	4	-
+lab/out/tsotchke_fit.json	added	same	3	-
+lab/r3_212_milp.py	added	same	2	38_code_audit.md
+lab/ratio_separation.py	added	same	2	-
+lab/saturation_endpoints/README.md	added	same	3	X2_lab-other.md;X2_release-compliance.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/saturation_endpoints/verify.py	added	same	1	42_sat_certificates.md
+lab/sparse_formal/FormulaAudit.lean	same	same	3	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lab/sparse_formal/LocalWindows.lean	same	same	1	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md
+lab/sparse_formal/OneThreeDensity.lean	added	same	6	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md
+lab/sparse_formal/k6_pair_certificates.json	same	same	0	-
+lab/sparse_formal/one_three_density.md	added	same	2	-
+lab/sparse_formal/replay_constant.py	same	same	1	-
+lab/sparse_formal/verify_k6_pairs.py	same	same	1	-
+lab/szekeres365-neighborhood/README.md	absent	added	0	-
+lab/szekeres365-neighborhood/crosscheck.py	absent	added	0	-
+lab/szekeres365-neighborhood/minisat365.txt	absent	added	0	-
+lab/szekeres365-neighborhood/results.json	absent	added	0	-
+lab/szekeres365-neighborhood/verify.py	absent	added	0	-
+lab/tests/test_audit_dedupe.py	added	same	5	39_architecture_diagrams.md
+lab/tests/test_certificate_gap.py	added	same	5	-
+lab/tests/test_dec01_errata_replay.py	absent	added	0	-
+lab/tests/test_dedupe.py	modified	same	6	38_code_audit.md
+lab/tests/test_entropy_count.py	absent	added	0	-
+lab/tests/test_finding_dispositions.py	added	same	2	-
+lab/tests/test_grok_ladder_replay.py	added	same	2	-
+lab/tests/test_grok_no_sorry.py	added	same	2	-
+lab/tests/test_lab.py	modified	same	10	X2_lab-other.md
+lab/tests/test_lean_wills.py	absent	added	1	35_repo_protocol_baseline.md;39_architecture_diagrams.md
+lab/tests/test_lint_gate.py	absent	added	0	-
+lab/tests/test_lint_math_prose.py	added	modified	1	-
+lab/tests/test_mathlib_receipts.py	added	same	1	-
+lab/tests/test_novelty_gate.py	added	same	2	35_repo_protocol_baseline.md
+lab/tests/test_one_three_maximum.py	added	same	3	-
+lab/tests/test_paper_appendices.py	added	same	1	-
+lab/tests/test_paper_build.py	added	modified	1	-
+lab/tests/test_paper_numbers.py	added	same	1	-
+lab/tests/test_prefix_dump.py	added	same	3	-
+lab/tests/test_printed_inequalities.py	added	modified	1	-
+lab/tests/test_r3_frontier_model.py	absent	added	0	-
+lab/tests/test_r3_prefix_dimacs.py	absent	added	0	-
+lab/tests/test_registry_schema.py	modified	same	2	35_repo_protocol_baseline.md;39_architecture_diagrams.md
+lab/tests/test_release_manifests.py	added	modified	1	39_architecture_diagrams.md
+lab/tests/test_saturation4_bitsets.py	absent	added	0	-
+lab/tests/test_standard_verification.py	added	same	5	35_repo_protocol_baseline.md;36_repo_critique.md;41_standards_ergonomics.md
+lab/tests/test_step27_correlations.py	added	same	1	-
+lab/tsotchke_fit/maximal_spectrum.cpp	added	same	1	-
+lab/tsotchke_fit/maximal_spectrum.tsv	added	same	2	-
+lab/tsotchke_fit/range_seed_control.json	added	same	1	-
+lab/tsotchke_fit/range_seed_control.py	added	same	2	-
+lab/tsotchke_fit/run_fit.py	added	same	8	-
+lab/tsotchke_fit/saturation.md	added	same	4	X2_grok-seat-tsotchke-google.md
+lab/tsotchke_fit/seed_control.json	added	same	3	-
+lab/tsotchke_fit/seed_control.py	added	same	3	-
+lab/tsotchke_fit/seed_sweep_full.json	added	same	1	-
+lab/tsotchke_fit/seed_sweep_full.py	added	same	1	-
+lab/tsotchke_fit/verify_maximal_spectrum.cpp	added	same	1	-
+lab/witness211/N212_K43_witness.json	added	same	0	-
+lab/witness211/README.md	added	same	1	-
+lab/witness211/Witness211.lean	added	same	1	30_lean_audit_core.md;32_lean_backlog.md
+lab/witness211/verify.py	added	same	1	-
+lean/.lake/build/ir/Erdos142Patched.c	removed	absent	0	-
+lean/.lake/build/ir/Erdos142Patched.c.hash	removed	absent	0	-
+lean/.lake/build/ir/Erdos142Patched.setup.json	removed	absent	0	-
+lean/.lake/build/lib/lean/Erdos142Patched.ilean	removed	absent	0	-
+lean/.lake/build/lib/lean/Erdos142Patched.ilean.hash	removed	absent	0	-
+lean/.lake/build/lib/lean/Erdos142Patched.olean	removed	absent	0	-
+lean/.lake/build/lib/lean/Erdos142Patched.olean.hash	removed	absent	0	-
+lean/.lake/build/lib/lean/Erdos142Patched.trace	removed	absent	0	-
+lean/BlockTransfer.lean	absent	added	0	-
+lean/CertificateGap.lean	added	same	12	30_lean_audit_core.md;32_lean_backlog.md;34_paper_pipeline.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lean/Cutoff22Induction.lean	added	modified	5	30_lean_audit_core.md;32_lean_backlog.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lean/Cutoff23Plateau.lean	added	modified	5	30_lean_audit_core.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lean/Cutoff27Period35.lean	absent	added	0	-
+lean/Cutoff27Period54.lean	absent	added	0	-
+lean/CutoffWindow.lean	added	same	7	30_lean_audit_core.md;32_lean_backlog.md
+lean/CutoffWindow.md	added	same	3	30_lean_audit_core.md
+lean/Debug.lean	added	same	3	30_lean_audit_core.md;32_lean_backlog.md;39_architecture_diagrams.md;X2_astra.md
+lean/Erdos142Patched.lean	modified	same	12	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md;36_repo_critique.md;X2_lab-other.md
+lean/ExportG2Counter.lean	absent	added	0	-
+lean/ExportProgressionClauses.lean	absent	added	0	-
+lean/FiniteFrontier.lean	added	same	7	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md;36_repo_critique.md;42_sat_certificates.md
+lean/G2SequentialCounter.lean	absent	added	0	-
+lean/GapHistory.lean	added	same	3	30_lean_audit_core.md
+lean/IntervalLaws.lean	absent	added	0	-
+lean/IntervalMaximum.lean	added	same	4	30_lean_audit_core.md
+lean/ProgressionClauses.lean	absent	added	0	-
+lean/README.md	added	modified	3	30_lean_audit_core.md;36_repo_critique.md;41_standards_ergonomics.md;reconciled/STYLE_lint_spec.md
+lean/SatPrefixCounter.lean	absent	added	0	-
+lean/SaturationCensusCriterion.lean	absent	added	0	-
+lean/SaturationEndpoints.lean	added	modified	6	30_lean_audit_core.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+lean/SaturationIncidence.lean	absent	added	0	-
+lean/VerifyAxioms.lean	modified	same	2	30_lean_audit_core.md;32_lean_backlog.md
+lean/VerifyFiniteAxioms.lean	added	modified	2	-
+lean/lake-manifest.json	same	same	0	41_standards_ergonomics.md
+lean/lakefile.toml	modified	modified	1	30_lean_audit_core.md;36_repo_critique.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+lean/lean-toolchain	same	same	0	30_lean_audit_core.md
+llms.txt	same	same	2	34_paper_pipeline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_release-compliance.md
+mcode-lab/ERDOS_142_INTEGRATION_CHECKLIST.md	added	same	0	-
+mcode-lab/HANDOFF.md	modified	same	1	-
+mcode-lab/WHITE_PAPER_Erdos142.ERRATA_2026-12-01.md	absent	added	0	-
+mcode-lab/WHITE_PAPER_Erdos142.md	modified	same	12	34_paper_pipeline.md
+mcode-lab/notes/REVIEW_REQUEST_ISSUE.md	added	same	2	-
+mcode-lab/notes/pollard_codex.pdf	same	same	0	-
+mcode-lab/notes/pollard_codex_excerpt.txt	same	same	2	35_repo_protocol_baseline.md
+mcode-lab/notes/pollard_codex_transcription.md	added	same	3	-
+mcode-lab/probe/_fix_newlines.py	same	same	1	-
+mcode-lab/probe/_fix_pagecount.py	added	same	1	-
+mcode-lab/probe/_lf_normalize.py	same	same	1	-
+mcode-lab/probe/_patch_ledger.py	added	same	2	-
+mcode-lab/probe/_patch_paper2.py	added	same	1	-
+mcode-lab/probe/_patch_paper3.py	added	same	1	-
+mcode-lab/probe/_split_claims_table.py	added	same	1	-
+mcode-lab/probe/benchmark_graph.py	added	same	2	-
+mcode-lab/probe/certificates.json	same	same	0	-
+mcode-lab/probe/constraint_cores.json	same	same	0	-
+mcode-lab/probe/constraint_cores.py	same	same	1	-
+mcode-lab/probe/diag.py	same	same	1	-
+mcode-lab/probe/diag2.py	same	same	1	-
+mcode-lab/probe/finite_range.py	same	same	1	-
+mcode-lab/probe/half_extension.json	same	same	0	-
+mcode-lab/probe/half_extension.py	same	same	1	-
+mcode-lab/probe/mcode_alpha.py	modified	same	7	38_code_audit.md
+mcode-lab/probe/mcode_atlas_section.py	added	same	2	-
+mcode-lab/probe/mcode_classify.py	modified	same	2	-
+mcode-lab/probe/mcode_conflict.py	modified	same	1	-
+mcode-lab/probe/mcode_fix_conflicts.py	added	same	1	-
+mcode-lab/probe/mcode_frontier.py	modified	same	1	-
+mcode-lab/probe/mcode_integrate.py	added	same	1	-
+mcode-lab/probe/mcode_results.py	added	same	3	-
+mcode-lab/probe/mcode_rk.py	modified	same	4	38_code_audit.md
+mcode-lab/probe/mcode_roth_escape.py	added	same	7	-
+mcode-lab/probe/mcode_seat.py	added	same	3	-
+mcode-lab/probe/mcode_selftest.py	modified	same	3	-
+mcode-lab/probe/mcode_verify.py	modified	same	3	35_repo_protocol_baseline.md
+mcode-lab/probe/requirements.txt	added	same	1	-
+mcode-lab/probe/test_mcode_alpha.py	added	same	8	38_code_audit.md
+mcode-lab/probe/verify_halves.py	same	same	1	-
+mcode-lab/results/bounded_period_sweep.json	added	same	1	-
+mcode-lab/results/extended_cutoffs.json	added	same	1	-
+mcode-lab/results/frontier.json	modified	same	2	-
+mcode-lab/results/frontier_classification.json	modified	same	3	-
+mcode-lab/results/rk_tables.json	added	same	1	-
+mcode-lab/results/rk_validation.json	added	same	0	-
+mcode-lab/results/roth_caps_cache.json	added	same	7	-
+mcode-lab/results/roth_escape.json	added	same	8	-
+neon4-dossier/.gitignore	same	same	0	-
+neon4-dossier/AUDIT_LEDGER_R7.md	same	same	0	-
+neon4-dossier/CLAIMS.md	modified	same	106	36_repo_critique.md;39_architecture_diagrams.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+neon4-dossier/NEON4_MASTER_DOSSIER.md	same	same	1	-
+neon4-dossier/README.md	modified	same	4	-
+neon4-dossier/WAVE3_EXHAUSTIVE_FORENSIC_AUDIT.md	added	same	7	-
+neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md	added	same	43	-
+neon4-dossier/lab/figures/neon4_leeyang_games_horizon.png	modified	same	0	-
+neon4-dossier/lab/figures/neon4_opposite_and_spinglass.png	same	same	0	-
+neon4-dossier/lab/figures/neon4_wave2_beta19_entropy_sat.png	same	same	0	-
+neon4-dossier/lab/figures/neon4_wave3_sat4_games_sa2.png	added	same	0	-
+neon4-dossier/lab/figures/neon4_wave4_transcript_audit_25.png	added	same	0	-
+neon4-dossier/lab/plot_neon4_visuals.py	modified	same	1	-
+neon4-dossier/lab/plot_wave2_visuals.py	same	same	1	-
+neon4-dossier/lab/plot_wave3_visuals.py	added	same	1	-
+neon4-dossier/lab/plot_wave4_visuals.py	added	same	1	-
+neon4-dossier/lab/probe_behrend_horizon.py	same	same	1	-
+neon4-dossier/lab/probe_opposite_duals.py	same	same	1	-
+neon4-dossier/lab/probe_spinglass_fourier_games.py	same	same	1	-
+neon4-dossier/lab/probe_wave2_flows.py	same	same	1	-
+neon4-dossier/lab/probe_wave3_full_sa2.py	added	same	1	-
+neon4-dossier/lab/results/beta_exact_rust.jsonl	same	same	0	-
+neon4-dossier/lab/results/entropy_I3_1_46.jsonl	same	same	0	-
+neon4-dossier/lab/results/entropy_I3_1_52.jsonl	same	same	0	-
+neon4-dossier/lab/results/probe_behrend_horizon.json	same	same	0	-
+neon4-dossier/lab/results/probe_opposite_duals.json	same	same	0	-
+neon4-dossier/lab/results/probe_spinglass_fourier_games.json	same	same	2	-
+neon4-dossier/lab/results/probe_wave2_flows.json	same	same	0	-
+neon4-dossier/lab/results/probe_wave3_full_sa2.json	added	same	0	-
+neon4-dossier/lab/results/sa_round2_cert_N16.json	added	same	2	reconciled/DV_plan.md
+neon4-dossier/lab/results/sa_round2_cert_N17.json	added	same	0	-
+neon4-dossier/lab/results/sa_round2_cert_N18.json	added	same	0	-
+neon4-dossier/lab/results/sa_round2_cert_N19.json	added	same	0	-
+neon4-dossier/lab/results/saturation_s3_1_44.jsonl	same	same	0	-
+neon4-dossier/lab/results/saturation_s3_1_58.jsonl	same	same	0	-
+neon4-dossier/lab/results/saturation_s3_1_64.jsonl	same	same	0	-
+neon4-dossier/lab/results/saturation_s3_1_65.jsonl	same	same	0	-
+neon4-dossier/lab/results/saturation_s4_1_30.jsonl	added	same	0	-
+neon4-dossier/lab/results/saturation_s4_1_38.jsonl	added	same	0	-
+neon4-dossier/lab/results/saturation_s4_1_44.jsonl	added	same	0	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+neon4-dossier/lab/results/verify_beta_independent.log	same	same	0	-
+neon4-dossier/lab/results/wave3_full_repo_inventory.json	added	same	0	-
+neon4-dossier/lab/results/wave3_positional_games.jsonl	added	same	0	-
+neon4-dossier/lab/results/wave4_transcript_objects.jsonl	added	same	1	-
+neon4-dossier/lab/verify_all_probes.py	same	same	1	-
+neon4-dossier/lab/verify_sa_round2_certs.py	added	same	5	38_code_audit.md
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142.c	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142.c.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142.setup.json	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/Core.c	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/Core.c.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/Core.setup.json	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/ExactWitnesses.c	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/ExactWitnesses.c.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/ExactWitnesses.setup.json	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/FormalAudit.c	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/FormalAudit.c.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/FormalAudit.setup.json	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/Reductions.c	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/Reductions.c.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/Reductions.setup.json	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/Saturation.c	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/Saturation.c.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/ir/Neon4Erdos142/Saturation.setup.json	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142.ilean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142.ilean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142.olean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142.olean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142.trace	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Core.ilean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Core.ilean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Core.olean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Core.olean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Core.trace	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/ExactWitnesses.ilean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/ExactWitnesses.ilean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/ExactWitnesses.olean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/ExactWitnesses.olean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/ExactWitnesses.trace	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/FormalAudit.ilean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/FormalAudit.ilean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/FormalAudit.olean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/FormalAudit.olean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/FormalAudit.trace	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Reductions.ilean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Reductions.ilean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Reductions.olean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Reductions.olean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Reductions.trace	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Saturation.ilean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Saturation.ilean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Saturation.olean	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Saturation.olean.hash	removed	absent	0	-
+neon4-dossier/lean/.lake/build/lib/lean/Neon4Erdos142/Saturation.trace	removed	absent	0	-
+neon4-dossier/lean/NegativeTamperTest.lean	same	same	2	32_lean_backlog.md
+neon4-dossier/lean/Neon4Erdos142.lean	modified	same	0	30_lean_audit_core.md
+neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean	same	same	0	30_lean_audit_core.md
+neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean	added	same	0	30_lean_audit_core.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+neon4-dossier/lean/Neon4Erdos142/Core.lean	same	same	3	30_lean_audit_core.md;32_lean_backlog.md
+neon4-dossier/lean/Neon4Erdos142/ExactWitnesses.lean	same	same	1	30_lean_audit_core.md;32_lean_backlog.md
+neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean	same	same	4	30_lean_audit_core.md;32_lean_backlog.md
+neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean	added	same	2	30_lean_audit_core.md;31_lean_audit_mathlib.md
+neon4-dossier/lean/Neon4Erdos142/Reductions.lean	same	same	0	30_lean_audit_core.md
+neon4-dossier/lean/Neon4Erdos142/Saturation.lean	same	same	2	30_lean_audit_core.md
+neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean	modified	same	4	30_lean_audit_core.md
+neon4-dossier/lean/Neon4Erdos142/TranscriptUnstudiedAudits.lean	added	same	2	30_lean_audit_core.md
+neon4-dossier/lean/VerifyAxioms.lean	modified	same	1	30_lean_audit_core.md;32_lean_backlog.md
+neon4-dossier/lean/lake-manifest.json	same	same	0	-
+neon4-dossier/lean/lakefile.toml	same	same	0	39_architecture_diagrams.md
+neon4-dossier/lean/lean-toolchain	same	same	0	30_lean_audit_core.md
+neon4-dossier/notes/BETA_DECAY_AND_D27_MEMORY_ANALYSIS.md	added	same	11	-
+neon4-dossier/notes/RATIO_SEPARATION_NOTE.md	added	same	4	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md	added	modified	3	34_paper_pipeline.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+neon4-dossier/paper/ERRATA_2026-12-01.md	absent	added	0	-
+neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html	added	same	1	-
+neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md	added	same	10	-
+neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf	added	same	0	-
+neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.tex	added	same	3	-
+neon4-dossier/paper/render_paper.py	added	same	3	-
+neon4-dossier/rust/beta_exact.exe	removed	absent	0	-
+neon4-dossier/rust/beta_exact.pdb	removed	absent	0	-
+neon4-dossier/rust/beta_exact.rs	same	same	1	38_code_audit.md
+neon4-dossier/rust/entropy_sat.exe	removed	absent	0	-
+neon4-dossier/rust/entropy_sat.pdb	removed	absent	0	-
+neon4-dossier/rust/entropy_sat.rs	same	same	1	-
+neon4-dossier/rust/verify_beta_independent.exe	removed	absent	0	-
+neon4-dossier/rust/verify_beta_independent.pdb	removed	absent	0	-
+neon4-dossier/rust/verify_beta_independent.rs	same	same	1	-
+neon4-dossier/rust/wave3_sat4_games.rs	added	same	1	-
+neon4-dossier/rust/wave4_transcript_probes.rs	added	same	1	-
+neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md	added	same	10	-
+neon4-dossier/tsotchke-bridge/cyclic_and_prefix_d52.cpp	added	same	2	-
+neon4-dossier/tsotchke-bridge/eshkol_2d_ehps_block.esk	added	same	0	-
+neon4-dossier/tsotchke-bridge/eshkol_behrend_variational.esk	added	same	2	-
+neon4-dossier/tsotchke-bridge/k4_roth_escape_cert.cpp	added	same	3	-
+neon4-dossier/tsotchke-bridge/moonlab_native_entanglement.c	added	same	1	-
+neon4-dossier/tsotchke-bridge/moonlab_qgt_mbl_3ap.py	added	same	3	-
+neon4-dossier/tsotchke-bridge/prefix_k4_exact.cpp	added	same	2	38_code_audit.md
+neon4-dossier/tsotchke-bridge/prefix_k4_ladder.cpp	added	same	1	-
+neon4-dossier/tsotchke-bridge/prefix_k5_and_k4d22.cpp	added	same	3	-
+neon4-dossier/tsotchke-bridge/results/beta3_D39_4_over_17_receipt.tsv	added	same	0	-
+neon4-dossier/tsotchke-bridge/results/beta3_D52_strict_drop.txt	added	same	2	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt	added	same	3	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+neon4-dossier/tsotchke-bridge/results/beta4_D11_24_ladder.csv	added	same	1	-
+neon4-dossier/tsotchke-bridge/results/beta5_D7_10_and_k4d22.txt	added	same	2	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+neon4-dossier/tsotchke-bridge/results/eshkol_2d_ehps_block.txt	added	same	0	-
+neon4-dossier/tsotchke-bridge/results/eshkol_behrend_variational.txt	added	same	1	-
+neon4-dossier/tsotchke-bridge/results/moonlab_native_entanglement_4_14.csv	added	same	1	-
+neon4-dossier/tsotchke-bridge/results/moonlab_qgt_mbl_3ap.json	added	same	2	-
+neon4-dossier/tsotchke-bridge/results/nanoda_config.json	added	same	1	-
+neon4-dossier/tsotchke-bridge/results/neon4_six_kernel_audit.txt	added	same	2	-
+neon4-dossier/tsotchke-bridge/results/spinnn_3ap_rbm.csv	added	same	0	-
+neon4-dossier/tsotchke-bridge/results/tail_logconcavity_58_66.csv	added	same	1	-
+neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv	added	same	2	-
+neon4-dossier/tsotchke-bridge/results/tail_logconcavity_omp_63_69.csv	added	same	0	-
+neon4-dossier/tsotchke-bridge/results/wave7_g7_blindspots.txt	added	same	1	-
+neon4-dossier/tsotchke-bridge/spinnn_3ap_rbm.c	added	same	1	-
+neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp	added	same	1	-
+neon4-dossier/tsotchke-bridge/tail_logconcavity_independent_omp.cpp	added	same	1	-
+neon4-dossier/tsotchke-bridge/tail_logconcavity_probe.cpp	added	same	3	-
+neon4-dossier/tsotchke-bridge/verify_neon4_six_kernels.py	added	same	4	41_standards_ergonomics.md
+neon4-dossier/tsotchke-bridge/wave7_g7_blindspots.cpp	added	same	3	-
+neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean	same	same	1	30_lean_audit_core.md;31_lean_audit_mathlib.md;32_lean_backlog.md
+neon4-dossier/upstream-proposal/UPSTREAM_ISSUE_PROPOSAL.md	modified	same	3	-
+opus-dossier/.gitignore	same	same	0	-
+opus-dossier/DOSSIER.md	same	same	0	-
+opus-dossier/DOSSIER_ROUND2.md	same	same	0	-
+opus-dossier/DOSSIER_ROUND3.md	modified	same	8	X2_mcode-opus.md;X2_neon.md
+opus-dossier/MANIFEST.sha256	same	same	2	-
+opus-dossier/data/b003002.txt	same	same	7	-
+opus-dossier/data/b003003.txt	same	same	0	-
+opus-dossier/data/b003004.txt	same	same	0	-
+opus-dossier/data/b003005.txt	same	same	0	-
+opus-dossier/lab/erdos142_lab.py	same	same	1	38_code_audit.md
+opus-dossier/lab/half_extension_rerun.json	same	same	0	-
+opus-dossier/lab/lab_results.json	same	same	0	-
+opus-dossier/lab/lab_stdout.txt	same	same	0	-
+opus-dossier/lab/round2_lab.py	same	same	1	-
+opus-dossier/lab/round2_results.json	same	same	0	-
+opus-dossier/lab/round3_lab.py	same	same	1	-
+opus-dossier/lab/round3_results.json	same	same	0	-
+opus-dossier/lean/Opus142Bridge.lean	same	same	1	31_lean_audit_mathlib.md;32_lean_backlog.md
+opus-dossier/lean/Opus142Vacuity.lean	same	same	1	31_lean_audit_mathlib.md;32_lean_backlog.md
+opus-dossier/lean/Opus142Variants.lean	same	same	2	31_lean_audit_mathlib.md;32_lean_backlog.md
+opus-dossier/lean/TamperMustFail.lean	same	same	2	31_lean_audit_mathlib.md;32_lean_backlog.md;35_repo_protocol_baseline.md
+opus-dossier/lean/bridge_output.txt	same	same	0	-
+opus-dossier/lean/lean_output.txt	same	same	0	-
+opus-dossier/lean/tamper_output.txt	same	same	0	-
+opus-dossier/lean/variants_output.txt	same	same	0	-
+opus-dossier/round2/SOURCE_AUDIT.md	same	same	0	-
+opus-dossier/round2/sources/apap_README.md	same	same	0	-
+opus-dossier/round2/sources/kiral_zenodo_24643030_record.json	same	same	0	-
+opus-dossier/round3_GITHUB_SUPPORT_REQUEST.txt	same	same	0	-
+opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.json	same	same	0	-
+opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean	same	same	1	31_lean_audit_mathlib.md;36_repo_critique.md
+opus-dossier/sources/openai_Progressions_Main.lean	same	same	0	-
+opus-dossier/sources/openai_Results_Basic.lean	same	same	1	32_lean_backlog.md
+opus-dossier/sources/openai_Results_Conclusions.lean	same	same	0	-
+opus-dossier/sources/openai_Results_Reciprocal.lean	same	same	0	-
+papers/local-density/CHANGELOG.md	added	same	0	-
+papers/local-density/ERDOS_142_WHITE_PAPER.csv	added	same	0	-
+papers/local-density/ERDOS_142_WHITE_PAPER.html	added	same	0	-
+papers/local-density/ERDOS_142_WHITE_PAPER.json	added	same	0	-
+papers/local-density/ERDOS_142_WHITE_PAPER.md	added	same	12	34_paper_pipeline.md
+papers/local-density/ERDOS_142_WHITE_PAPER.pdf	added	same	0	-
+papers/local-density/ERDOS_142_WHITE_PAPER.tex	added	same	0	-
+papers/local-density/ERDOS_142_WHITE_PAPER.txt	added	same	0	-
+papers/local-density/ERDOS_142_WHITE_PAPER.xlsx	added	same	0	-
+papers/local-density/ERDOS_142_WHITE_PAPER.xml	added	same	0	-
+papers/local-density/ERDOS_142_WHITE_PAPER.xsd	added	same	0	-
+papers/local-density/ERDOS_142_WHITE_PAPER.yaml	added	same	0	-
+papers/local-density/ERDOS_142_WHITE_PAPER.zip	added	same	0	-
+papers/local-density/ERRATA_2026-12-01.md	absent	added	0	-
+papers/local-density/HARDENING_LOG.md	added	same	0	-
+papers/local-density/INDEX.md	added	same	1	-
+papers/local-density/LINK_STATUS.tsv	added	same	0	-
+papers/local-density/MANIFEST.sha256	added	same	0	-
+papers/local-density/RELEASE_MANIFEST.sha256	added	same	0	-
+papers/local-density/_source/ERDOS_142_LOCAL_DENSITY.md	added	same	0	-
+papers/local-density/_source/check_group_lines.py	added	same	1	-
+papers/local-density/_source/check_spin_gram.py	added	same	1	-
+papers/local-density/_source/finalize_erdos142.py	added	same	1	34_paper_pipeline.md
+papers/local-density/_source/gen_erdos142.py	added	same	1	34_paper_pipeline.md;38_code_audit.md
+papers/local-density/_source/validate_erdos142.py	added	same	1	34_paper_pipeline.md;35_repo_protocol_baseline.md
+papers/suite/E142-P1-Main-White-Paper.md	added	modified	38	36_repo_critique.md;37_notation_terminology_style.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+papers/suite/E142-P1-Main-White-Paper.pdf	added	modified	0	37_notation_terminology_style.md
+papers/suite/E142-P2-Methods-Verification-Audit.md	added	modified	5	37_notation_terminology_style.md
+papers/suite/E142-P2-Methods-Verification-Audit.pdf	added	modified	0	37_notation_terminology_style.md
+papers/suite/E142-P3-Navigator.md	added	modified	3	37_notation_terminology_style.md
+papers/suite/E142-P3-Navigator.pdf	added	modified	0	37_notation_terminology_style.md;41_standards_ergonomics.md
+papers/suite/E142-P4-Atlas.md	added	modified	3	37_notation_terminology_style.md
+papers/suite/E142-P4-Atlas.pdf	added	modified	0	37_notation_terminology_style.md
+papers/suite/E142-P5-Open-Problems-Risk-Register.md	added	modified	3	37_notation_terminology_style.md
+papers/suite/E142-P5-Open-Problems-Risk-Register.pdf	added	modified	0	37_notation_terminology_style.md
+papers/suite/ERRATA-2026-12-01.md	absent	added	0	-
+papers/suite/ERRATA-v0.4.0.md	added	same	0	34_paper_pipeline.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+papers/suite/FRONTIER-ADDENDUM.md	added	modified	17	34_paper_pipeline.md;37_notation_terminology_style.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+papers/suite/README.md	added	modified	1	34_paper_pipeline.md;36_repo_critique.md;39_architecture_diagrams.md
+papers/suite/build.py	added	same	5	34_paper_pipeline.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md
+papers/suite/common/amsthm.lua	added	modified	2	34_paper_pipeline.md
+papers/suite/common/fonts.conf	absent	added	0	-
+papers/suite/common/notation.md	added	modified	6	37_notation_terminology_style.md;reconciled/STYLE_lint_spec.md
+papers/suite/common/refs.bib	added	modified	0	34_paper_pipeline.md;41_standards_ergonomics.md
+papers/suite/common/widths.lua	added	modified	0	-
+papers/suite/data/lc_table.json	added	same	0	34_paper_pipeline.md
+papers/suite/data/theorem_deps.tsv	added	same	0	-
+papers/suite/figures/fig_beta3.pdf	added	same	0	-
+papers/suite/figures/fig_beta3.png	added	same	0	-
+papers/suite/figures/fig_claim_evidence.dot	added	modified	0	-
+papers/suite/figures/fig_claim_evidence.pdf	added	modified	0	-
+papers/suite/figures/fig_claim_evidence.png	added	modified	0	-
+papers/suite/figures/fig_class_label.pdf	added	modified	0	-
+papers/suite/figures/fig_class_label.png	added	modified	0	-
+papers/suite/figures/fig_coverage.pdf	added	modified	0	-
+papers/suite/figures/fig_coverage.png	added	modified	0	-
+papers/suite/figures/fig_er.dot	added	same	0	-
+papers/suite/figures/fig_er.pdf	added	modified	0	-
+papers/suite/figures/fig_er.png	added	modified	0	-
+papers/suite/figures/fig_lc.pdf	added	same	0	-
+papers/suite/figures/fig_lc.png	added	same	0	-
+papers/suite/figures/fig_owner_status.pdf	added	modified	0	-
+papers/suite/figures/fig_owner_status.png	added	modified	0	-
+papers/suite/figures/fig_register.pdf	added	same	0	-
+papers/suite/figures/fig_register.png	added	same	0	-
+papers/suite/figures/fig_taxonomy.dot	added	modified	0	-
+papers/suite/figures/fig_taxonomy.pdf	added	modified	0	-
+papers/suite/figures/fig_taxonomy.png	added	modified	0	-
+papers/suite/figures/fig_theorem_deps.dot	added	same	0	-
+papers/suite/figures/fig_theorem_deps.pdf	added	modified	0	-
+papers/suite/figures/fig_theorem_deps.png	added	modified	0	-
+papers/suite/figures/fig_xref.dot	added	modified	0	-
+papers/suite/figures/fig_xref.pdf	added	modified	0	-
+papers/suite/figures/fig_xref.png	added	modified	0	-
+papers/suite/generated/facts.json	added	modified	1	34_paper_pipeline.md
+papers/suite/generated/lean_coverage.md	added	modified	1	35_repo_protocol_baseline.md;39_architecture_diagrams.md
+papers/suite/generated/pages.json	added	modified	0	-
+papers/suite/generated/t_alex.md	added	same	0	-
+papers/suite/generated/t_class_label.md	added	modified	0	-
+papers/suite/generated/t_conflict_types.md	added	same	0	-
+papers/suite/generated/t_conflicts.md	added	same	0	-
+papers/suite/generated/t_errata.md	added	same	0	-
+papers/suite/generated/t_index.md	added	modified	0	-
+papers/suite/generated/t_inventory.md	added	modified	0	-
+papers/suite/generated/t_most_cited.md	added	modified	0	-
+papers/suite/generated/t_open_findings.md	added	modified	0	-
+papers/suite/generated/t_owner_status.md	added	modified	0	-
+papers/suite/generated/t_portals.md	added	same	0	-
+papers/suite/generated/t_register_summary.md	added	modified	0	-
+papers/suite/generated/t_suite_toc.md	added	modified	0	-
+papers/suite/generated/t_sweep.md	added	same	0	-
+papers/suite/generated/t_xref.md	added	modified	0	-
+papers/suite/generated/t_zones.md	added	same	0	-
+papers/suite/generated/t_zoo.md	added	modified	0	-
+papers/suite/p1/src/00_front.md	added	modified	1	34_paper_pipeline.md
+papers/suite/p1/src/01_intro.md	added	modified	0	-
+papers/suite/p1/src/03_defs.md	added	modified	2	-
+papers/suite/p1/src/05_thm.md	added	modified	7	-
+papers/suite/p1/src/06_records.md	added	modified	3	-
+papers/suite/p1/src/07_novelty.md	added	modified	0	-
+papers/suite/p1/src/08_errata.md	added	modified	1	41_standards_ergonomics.md
+papers/suite/p1/src/09_repro.md	added	modified	3	-
+papers/suite/p1/src/10_attr.md	added	modified	0	-
+papers/suite/p1/src/11_open.md	added	modified	1	-
+papers/suite/p1/src/12_statements.md	added	modified	0	-
+papers/suite/p1/src/13_refs.md	added	same	0	-
+papers/suite/p1/src/90_appendix.md	added	modified	0	-
+papers/suite/p2/src/00_front.md	added	modified	0	-
+papers/suite/p2/src/01_scope.md	added	same	0	-
+papers/suite/p2/src/02_process.md	added	same	0	-
+papers/suite/p2/src/03_testing.md	added	same	0	-
+papers/suite/p2/src/04_certificates.md	added	modified	0	-
+papers/suite/p2/src/05_review.md	added	modified	0	-
+papers/suite/p2/src/06_falsify.md	added	same	0	-
+papers/suite/p2/src/07_repro.md	added	modified	1	-
+papers/suite/p2/src/08_threats.md	added	modified	0	-
+papers/suite/p2/src/09_ai.md	added	same	0	-
+papers/suite/p2/src/10_conclusion.md	added	same	0	-
+papers/suite/p2/src/90_appendix.md	added	modified	0	-
+papers/suite/p3/src/00_front.md	added	modified	0	-
+papers/suite/p3/src/01_summary.md	added	modified	0	-
+papers/suite/p3/src/02_contents.md	added	same	1	-
+papers/suite/p3/src/03_repo.md	added	same	1	-
+papers/suite/p3/src/04_glossary.md	added	same	0	-
+papers/suite/p3/src/05_notation.md	added	same	0	-
+papers/suite/p3/src/06_index.md	added	same	0	-
+papers/suite/p3/src/07_conclusion.md	added	same	0	-
+papers/suite/p4/src/00_front.md	added	modified	0	-
+papers/suite/p4/src/01_taxonomy.md	added	same	0	-
+papers/suite/p4/src/02_entities.md	added	same	1	-
+papers/suite/p4/src/03_graphs.md	added	same	2	-
+papers/suite/p4/src/04_charts.md	added	same	1	-
+papers/suite/p4/src/90_appendix.md	added	modified	0	-
+papers/suite/p5/src/00_front.md	added	modified	1	-
+papers/suite/p5/src/01_agenda.md	added	modified	0	-
+papers/suite/p5/src/02_register.md	added	same	1	-
+papers/suite/p5/src/03_errata.md	added	same	0	-
+papers/suite/p5/src/04_conflicts.md	added	same	0	-
+papers/suite/p5/src/05_risks.md	added	modified	0	-
+papers/suite/p5/src/90_appendix.md	added	modified	0	-
+papers/suite/requirements.txt	added	modified	0	34_paper_pipeline.md
+papers/suite/tex/E142-P1-Main-White-Paper.bbl	added	modified	0	-
+papers/suite/tex/E142-P1-Main-White-Paper.tex	added	modified	0	35_repo_protocol_baseline.md
+papers/suite/tex/E142-P2-Methods-Verification-Audit.bbl	added	modified	0	-
+papers/suite/tex/E142-P2-Methods-Verification-Audit.tex	added	modified	0	-
+papers/suite/tex/E142-P3-Navigator.bbl	added	modified	0	-
+papers/suite/tex/E142-P3-Navigator.tex	added	modified	0	-
+papers/suite/tex/E142-P4-Atlas.bbl	added	same	0	-
+papers/suite/tex/E142-P4-Atlas.tex	added	modified	0	-
+papers/suite/tex/E142-P5-Open-Problems-Risk-Register.bbl	added	modified	0	-
+papers/suite/tex/E142-P5-Open-Problems-Risk-Register.tex	added	modified	0	-
+papers/suite/tex/refs.bib	added	modified	0	34_paper_pipeline.md
+papers/suite/tools/appendix.py	added	same	1	-
+papers/suite/tools/check_constants.py	absent	added	0	-
+papers/suite/tools/check_cyclic_scope.py	absent	added	0	-
+papers/suite/tools/check_dec01_errata.py	absent	added	0	-
+papers/suite/tools/check_numbers.py	added	same	5	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+papers/suite/tools/lint_text.py	added	same	2	34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;37_notation_terminology_style.md;41_standards_ergonomics.md;reconciled/STYLE_lint_spec.md
+papers/suite/tools/navigator.py	added	same	1	-
+papers/suite/tools/refs.py	added	modified	1	-
+papers/suite/tools/refs_verified.json	added	modified	1	34_paper_pipeline.md
+papers/suite/tools/suite_data.py	added	modified	4	34_paper_pipeline.md;38_code_audit.md;39_architecture_diagrams.md
+papers/suite/tools/verify_appendices.py	added	same	2	34_paper_pipeline.md;35_repo_protocol_baseline.md
+papers/suite/tools/verify_glyphs.py	added	modified	1	34_paper_pipeline.md;35_repo_protocol_baseline.md;reconciled/STYLE_lint_spec.md
+period19.py	same	same	1	36_repo_critique.md;38_code_audit.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+plot_halves.py	same	same	1	36_repo_critique.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+repo-checklist/A25_REPLAY.json	added	same	2	-
+repo-checklist/AUDIT.md	added	same	4	35_repo_protocol_baseline.md
+repo-checklist/BUILD_STANDARD.md	added	same	0	41_standards_ergonomics.md;X2_release-compliance.md
+repo-checklist/CHECKLIST.tsv	added	modified	0	35_repo_protocol_baseline.md
+repo-checklist/CLEAN_REPLAY_0a9305a.json	absent	added	0	-
+repo-checklist/EXTERNAL_REPLAY.json	added	same	0	-
+repo-checklist/EXTERNAL_REPLAY.md	added	same	2	-
+repo-checklist/README.md	added	modified	3	36_repo_critique.md
+repo-checklist/audit-checks.tsv	added	same	0	41_standards_ergonomics.md
+repo-standard.schema.json	added	same	0	-
+repo.yaml	added	same	6	35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_release-compliance.md
+reports/Erdős 142 Opus research dossier.md	added	modified	0	35_repo_protocol_baseline.md;36_repo_critique.md;37_notation_terminology_style.md;39_architecture_diagrams.md
+requirements.lock	added	modified	5	34_paper_pipeline.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;42_sat_certificates.md
+requirements.txt	added	modified	4	34_paper_pipeline.md;41_standards_ergonomics.md;42_sat_certificates.md;X2_mcode-opus.md
+research_notes/Erdős 142 Opus research dossier/00_user_playbook_standards.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/01_primary_sources_history.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/02_k3_upper_bounds.md	same	same	0	-
+research_notes/Erdős 142 Opus research dossier/03_k3_lower_bounds_constructions.md	same	same	0	-
+research_notes/Erdős 142 Opus research dossier/04_k_ge4_bounds_and_ratio_question.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/05_exact_values_and_computation_literature.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/06_analogues_comparative_landscape.md	same	same	0	reconciled/DV_plan.md
+research_notes/Erdős 142 Opus research dossier/07_connections_portal_tunnels.md	same	same	0	reconciled/DV_plan.md
+research_notes/Erdős 142 Opus research dossier/08a_meaning_wellposedness_logic.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/08b_heuristics_beliefs_abduction_game_theory.md	same	same	0	-
+research_notes/Erdős 142 Opus research dossier/09_structure_counting_inverse_opposite_variants.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/10_formalization_ai_and_database.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/12_conceptual_blockbusting_divergent.md	modified	same	0	reconciled/DV_plan.md
+research_notes/Erdős 142 Opus research dossier/13_adversarial_critique_errors_inconsistencies.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/14_openai_2026_quasipolynomial_preprint.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/21_frontier_scan_2026.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/22_asymptotic_existence_regular_variation.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/23_ratio_question_and_erdos_sources.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/24_construction_frontier_compute.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/25_formal_variants_fidelity_bridge.md	added	same	0	31_lean_audit_mathlib.md
+research_notes/Erdős 142 Opus research dossier/26a_imported_lower_bound_claims_novelty.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/26b_imported_upper_structural_claims_novelty.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/27_neon_plateau_certificate.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/90_completeness_critique.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/91_subproblems_attack_plans.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/92_cross_model_dedup.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/92_merge_log.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/93_CLAIMS.md	added	modified	0	reconciled/DV_plan.md
+research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv	added	modified	0	reconciled/DV_plan.md
+research_notes/Erdős 142 Opus research dossier/94_gaps_registry.csv	added	modified	0	-
+research_notes/Erdős 142 Opus research dossier/94_gaps_registry.md	added	modified	0	-
+research_notes/Erdős 142 Opus research dossier/95_conflicts_register.csv	added	modified	0	-
+research_notes/Erdős 142 Opus research dossier/95_conflicts_register.md	added	modified	0	-
+research_notes/Erdős 142 Opus research dossier/96_null_search_register.md	added	modified	0	-
+research_notes/Erdős 142 Opus research dossier/97_synthesis_reasoning_modes.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/99_qa_audit.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/C1_computation_experiments.md	same	same	0	-
+research_notes/Erdős 142 Opus research dossier/C2_cross_model_audit.md	same	same	0	-
+research_notes/Erdős 142 Opus research dossier/DEVIATIONS.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/MANIFEST.sha256	added	modified	0	-
+research_notes/Erdős 142 Opus research dossier/README.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/RUN_LOG.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_analogues.md	same	same	0	reconciled/DV_plan.md
+research_notes/Erdős 142 Opus research dossier/V_beliefs-games.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_blockbusting.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_computation-lit.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_computation.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_connections.md	same	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_critique.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_cross-model-audit.md	same	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_extra-asymptotic-existence-regular-variation.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_extra-construction-frontier-compute.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_extra-frontier-scan-2026.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_extra-ratio-question-and-erdos-sources.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_formal-ai.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_k3-lower.md	same	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_k3-upper.md	same	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_k4plus.md	same	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_meaning-logic.md	same	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_openai-2026-preprint.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_sources.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/V_structure-variants.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/X_codex_astra_top_level.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/X_glm_5_3_atlas_repo.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/X_mcode_lab.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/X_neon_4_dossier.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/X_other_opus_dossier.md	modified	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/AC_claims.csv	added	same	0	reconciled/DV_plan.md
+research_notes/Erdős 142 Opus research dossier/reconciled/AC_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/AC_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/AC_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/BG_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/BG_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/BG_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/BG_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/CO_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/CO_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/CO_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/CO_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/DL_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/DL_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/DL_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/DL_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/FA_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/FA_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/FA_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/FA_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/FV_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/FV_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/FV_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/FV_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/IL_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/IL_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/IL_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/IL_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/IU_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/IU_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/IU_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/IU_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/KR_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/KR_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/KR_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/KR_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/LO_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/LO_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/LO_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/LO_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/ML_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/ML_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/ML_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/ML_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/PL_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/PL_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/PL_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/PL_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/R_analogues-connections_digest.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/R_beliefs-blockbusting_digest.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/R_computation_digest.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/R_formal-ai_digest.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/R_k3-lower_digest.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/R_k3-upper_digest.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/R_k4plus-ratio-sources_digest.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/R_meaning-asymptotic_digest.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/R_structure-critique_digest.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/SC_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/SC_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/SC_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/SC_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/SY_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/SY_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/SY_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/SY_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/UP_claims.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/UP_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/UP_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/UP_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XCA_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XCA_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XCA_map.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XCA_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XG1_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XG1_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XG1_map.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XG1_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XG2_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XG2_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XG2_map.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XG2_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XMC_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XMC_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XMC_map.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XMC_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_codex-astra.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_glm-a.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_glm-b.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_glm_findings_idmap.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_mcode.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_neon.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_other-opus.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XM_post-snapshot-delta.md	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XNE_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XNE_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XNE_map.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XNE_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XOO_conflicts.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XOO_gaps.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XOO_map.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/XOO_nulls.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/merge_decisions.csv	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_qa_section.py	added	same	1	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_registers.py	added	same	1	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_registers_log.json	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_text.py	added	same	1	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_text_log.json	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_verifier_fixes.py	added	same	1	reconciled/DV_plan.md
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/finalize_verifier_fixes_log.json	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/merge_claims.py	added	same	1	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/merge_gaps.py	added	same	1	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/privacy_scrub_w1.py	added	same	1	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/privacy_scrub_w1_log.json	added	same	0	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/report/assert_numbers.py	added	same	1	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/report/check_tables.py	added	same	1	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/report/count_registers.py	added	same	1	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/report/fill_tables.py	added	same	1	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/report/sync_report_prose.py	added	same	1	-
+research_notes/Erdős 142 Opus research dossier/reconciled/tools/report/sync_report_prose_log.json	added	same	0	-
+scripts/Audit-Repo.ps1	added	same	1	35_repo_protocol_baseline.md;38_code_audit.md;41_standards_ergonomics.md
+scripts/analyze_google_ideas.py	added	same	1	-
+scripts/apply_errata_2026-12-01.py	added	modified	4	X2_lab-other.md
+scripts/apply_google_ai_corrections.py	added	same	1	-
+scripts/audit-checks.tsv	added	same	0	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+scripts/audit-repo.sh	added	same	2	35_repo_protocol_baseline.md;38_code_audit.md
+scripts/audit_build_standard.py	added	same	4	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+scripts/audit_delta.py	added	same	1	35_repo_protocol_baseline.md
+scripts/audit_inventory.py	added	modified	3	35_repo_protocol_baseline.md;41_standards_ergonomics.md
+scripts/build_white_paper.py	added	modified	9	34_paper_pipeline.md;35_repo_protocol_baseline.md;38_code_audit.md;39_architecture_diagrams.md
+scripts/check_audit_archive.py	absent	added	0	-
+scripts/close_d27.py	added	same	1	-
+scripts/compare_checklist_sources.py	added	same	1	-
+scripts/finalize_white_paper.py	added	modified	2	X2_lab-other.md
+scripts/fix_latex_ops.py	added	same	1	-
+scripts/fix_release_030.py	added	same	1	-
+scripts/gen_tables.py	modified	modified	13	34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;37_notation_terminology_style.md;38_code_audit.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_lab-other.md;reconciled/STYLE_lint_spec.md
+scripts/lean_sorry_fence_audit.py	added	same	6	31_lean_audit_mathlib.md;35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md;41_standards_ergonomics.md;42_sat_certificates.md
+scripts/lean_source.py	added	same	1	-
+scripts/lean_wills.py	absent	added	1	35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md
+scripts/lint_baseline.json	absent	added	0	-
+scripts/lint_math_prose.py	added	modified	1	35_repo_protocol_baseline.md;37_notation_terminology_style.md;reconciled/STYLE_lint_spec.md
+scripts/make_manifest.py	modified	modified	5	35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+scripts/make_repo_checklist.py	added	same	1	-
+scripts/make_social_preview.py	added	same	3	-
+scripts/make_standard_docs.py	added	same	6	34_paper_pipeline.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+scripts/novelty_check.py	added	same	3	35_repo_protocol_baseline.md
+scripts/novelty_gate.py	added	same	7	34_paper_pipeline.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md;41_standards_ergonomics.md;X2_lab-other.md;reconciled/DV_plan.md;reconciled/STYLE_lint_spec.md;reconciled/tools/DV_plan_build.py
+scripts/paper_snapshot.py	added	same	3	34_paper_pipeline.md;39_architecture_diagrams.md
+scripts/record_d27_and_drift.py	added	same	1	-
+scripts/redact_akia_literal.py	added	same	3	-
+scripts/register_astra_2026_12_01.py	added	same	1	-
+scripts/register_cutoff_39_51.py	added	same	2	-
+scripts/register_neon_notes.py	added	same	1	-
+scripts/register_phase3.py	added	same	1	-
+scripts/register_prefix_ladder.py	added	same	1	-
+scripts/register_round2_fence.py	added	same	1	-
+scripts/register_ts_bridge.py	added	same	1	-
+scripts/register_tsotchke.py	added	same	1	-
+scripts/register_wave7.py	added	same	1	-
+scripts/repair_register_sources.py	added	same	1	-
+scripts/test_academic_pack.py	added	same	6	38_code_audit.md
+scripts/test_lean_fence_sources.py	added	same	2	-
+scripts/test_repo_checklist.py	added	same	7	-
+scripts/test_source_inventory.py	added	modified	2	-
+scripts/update_cutoff_51_docs.py	added	same	1	-
+scripts/update_release_030.py	added	same	1	-
+scripts/update_wp_builder.py	added	same	1	-
+scripts/update_wp_builder_p.py	added	same	1	-
+scripts/verify_academic_pack.py	added	same	8	34_paper_pipeline.md;35_repo_protocol_baseline.md;41_standards_ergonomics.md
+scripts/verify_frontier_lean.py	added	same	1	30_lean_audit_core.md;31_lean_audit_mathlib.md;35_repo_protocol_baseline.md;39_architecture_diagrams.md
+scripts/white_paper_sources.json	added	same	0	34_paper_pipeline.md;39_architecture_diagrams.md
+seats/CONFLICTS.tsv	modified	same	99	35_repo_protocol_baseline.md;36_repo_critique.md;39_architecture_diagrams.md;X2_registers-findings.md
+seats/MERGE_LOG.md	added	same	9	35_repo_protocol_baseline.md;X2_registers-findings.md
+seats/MERGE_PROTOCOL.md	same	same	1	35_repo_protocol_baseline.md
+seats/PROVENANCE.md	modified	same	6	35_repo_protocol_baseline.md;39_architecture_diagrams.md;X2_registers-findings.md
+seats/astra-audit-white-paper/phase-patterns.png	added	same	0	-
+seats/astra-audit-white-paper/white-paper.md	added	same	23	34_paper_pipeline.md
+seats/astra-audit-white-paper/white-paper.pdf	added	same	2	34_paper_pipeline.md
+seats/astra-claim-review.md	added	same	23	X2_astra.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+seats/astra-closure.md	added	same	5	reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+seats/astra-constant-replay.md	same	modified	1	32_lean_backlog.md;37_notation_terminology_style.md
+seats/astra-cutoff-doubling.md	added	same	10	X2_astra.md
+seats/astra-diagonal-limits.md	added	same	12	X2_astra.md
+seats/astra-disjoint-packing.md	added	same	2	X2_astra.md
+seats/astra-formula-audit.md	same	same	0	-
+seats/astra-full-sa.md	added	same	6	X2_astra.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+seats/astra-ledger-repair.md	modified	same	4	-
+seats/astra-pair-formulas.md	modified	same	1	-
+seats/astra-periodic-stability.md	added	same	7	X2_astra.md
+seats/astra-psd-windows.md	added	same	4	-
+seats/astra-research-synthesis.md	added	same	16	34_paper_pipeline.md
+seats/astra-saturation4.md	added	modified	3	-
+seats/astra-short-intervals.md	added	same	6	34_paper_pipeline.md;X2_astra.md
+seats/astra-sparse-differences.md	modified	same	10	X2_astra.md
+seats/astra-tsotchke-catalog.tsv	added	same	2	X2_grok-seat-tsotchke-google.md
+seats/astra.md	same	same	2	35_repo_protocol_baseline.md
+seats/fable.md	same	same	0	-
+seats/glm.md	same	same	0	-
+seats/grok-audit-manifest.tsv	added	same	1	-
+seats/grok-audit.md	added	same	38	X2_grok-seat-tsotchke-google.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+seats/grok-claims.md	added	same	11	39_architecture_diagrams.md;X2_grok-seat-tsotchke-google.md
+seats/grok-corrections-for-google-ai-lane.md	added	same	7	X2_grok-seat-tsotchke-google.md
+seats/grok-google-ai-claims.tsv	added	same	274	X2_grok-seat-tsotchke-google.md
+seats/grok-google-ai-conflicts.tsv	added	same	0	39_architecture_diagrams.md
+seats/grok-google-ai-findings.tsv	added	same	36	35_repo_protocol_baseline.md;39_architecture_diagrams.md;X2_grok-seat-tsotchke-google.md
+seats/grok-google-ai-study.md	added	same	39	X2_grok-seat-tsotchke-google.md
+seats/grok-report.md	added	same	123	-
+seats/grok-results-ledger.tsv	added	same	55	X2_grok-seat-tsotchke-google.md
+seats/grok-round7-report.md	added	same	7	X2_grok-seat-tsotchke-google.md
+seats/grok-state-of-atlas.md	added	same	25	X2_grok-seat-tsotchke-google.md
+seats/grok-tsotchke-findings.tsv	added	modified	50	35_repo_protocol_baseline.md;39_architecture_diagrams.md;X2_grok-seat-tsotchke-google.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+seats/grok.md	added	same	2	-
+seats/mcode-report.md	added	same	67	X2_mcode-opus.md
+seats/mcode.md	added	same	12	X2_mcode-opus.md
+seats/neon-report.md	modified	same	18	X2_neon.md
+seats/neon.md	same	same	0	-
+seats/opus-report.md	same	same	2	-
+site/README.md	added	modified	1	36_repo_critique.md;39_architecture_diagrams.md
+site/assemble_pages.py	absent	added	0	-
+site/atlas.html	absent	added	0	-
+site/build_site.py	added	modified	7	35_repo_protocol_baseline.md;36_repo_critique.md;38_code_audit.md;39_architecture_diagrams.md
+site/certificates.html	absent	added	0	-
+site/diagrams.html	absent	added	0	-
+site/dossier.html	absent	added	0	-
+site/dossier.py	absent	added	0	-
+site/index.html	added	modified	4	34_paper_pipeline.md;35_repo_protocol_baseline.md;36_repo_critique.md;38_code_audit.md;39_architecture_diagrams.md;X2_release-compliance.md
+site/lean.html	absent	added	0	-
+site/live_status.py	absent	added	0	39_architecture_diagrams.md
+site/notation.py	absent	added	0	-
+site/pages_extra.py	absent	added	0	-
+site/papers.html	absent	added	0	-
+site/principles.html	absent	added	0	-
+site/requirements.txt	added	modified	0	35_repo_protocol_baseline.md
+site/synthesis.py	absent	added	0	-
+site/test_coverage_math.py	absent	added	0	-
+site/test_dossier.py	absent	added	0	-
+site/test_pages.py	absent	added	0	-
+site/test_synthesis.py	absent	added	0	-
+tsotchke/FIT_MATRIX.tsv	added	same	3	-
+tsotchke/REPOS.tsv	added	same	0	-
+tsotchke/REPO_MAP.md	added	same	11	34_paper_pipeline.md;36_repo_critique.md;reconciled/STYLE_lint_spec.md
+tsotchke/fetch_readmes.py	added	same	1	-
+tsotchke/make_fit_matrix.py	added	same	2	-
+tsotchke/readmes/Tsotchke-Corporation__.github.md	added	same	0	-
+tsotchke/readmes/Tsotchke-Corporation__GeoRefine.md	added	same	0	-
+tsotchke/readmes/Tsotchke-Corporation__OBLITERATUS.md	added	same	0	-
+tsotchke/readmes/Tsotchke-Corporation__Quantum-RNG-API.md	added	same	0	-
+tsotchke/readmes/Tsotchke-Corporation__SolanaQuantumFlux.md	added	same	0	-
+tsotchke/readmes/Tsotchke-Corporation__bonsai-fidelity-study.md	added	same	0	-
+tsotchke/readmes/Tsotchke-Corporation__logo-lab.md	added	same	0	-
+tsotchke/readmes/Tsotchke-Corporation__pq-consensus-bandwidth.md	added	same	0	-
+tsotchke/readmes/Tsotchke-Corporation__quantum-quake.md	added	same	0	-
+tsotchke/readmes/Tsotchke-Corporation__ulg.md	added	same	0	-
+tsotchke/readmes/tsotchke__PIMC.md	added	same	0	-
+tsotchke/readmes/tsotchke__PINN.md	added	same	0	-
+tsotchke/readmes/tsotchke__asteroids.md	added	same	0	-
+tsotchke/readmes/tsotchke__classical_rng.md	added	same	0	-
+tsotchke/readmes/tsotchke__eshkol.md	added	same	0	-
+tsotchke/readmes/tsotchke__gpt2-basic.md	added	same	0	-
+tsotchke/readmes/tsotchke__homebrew-eshkol.md	added	same	0	-
+tsotchke/readmes/tsotchke__homebrew-moonlab.md	added	same	0	-
+tsotchke/readmes/tsotchke__libirrep.md	added	same	0	-
+tsotchke/readmes/tsotchke__llm-arbitrator.md	added	same	0	-
+tsotchke/readmes/tsotchke__moonlab.md	added	same	0	-
+tsotchke/readmes/tsotchke__quantum_geometric_tensor.md	added	same	0	-
+tsotchke/readmes/tsotchke__quantum_rng.md	added	same	0	-
+tsotchke/readmes/tsotchke__rosette-wire.md	added	same	0	-
+tsotchke/readmes/tsotchke__simple_mnist.md	added	same	0	-
+tsotchke/readmes/tsotchke__spin_based_neural_network.md	added	same	0	-
+tsotchke/readmes/tsotchke__tensorcore.md	added	same	0	-
+tsotchke/verification-2026-12-01.json	absent	added	0	-
+tsotchke_repos.py	added	same	3	39_architecture_diagrams.md;41_standards_ergonomics.md;X2_grok-seat-tsotchke-google.md
+verify_halves.py	same	same	1	35_repo_protocol_baseline.md;36_repo_critique.md;38_code_audit.md;39_architecture_diagrams.md;41_standards_ergonomics.md
+white-paper/CHANGELOG.md	added	modified	1	-
+white-paper/ERDOS_142_ATLAS.csv	added	modified	2	-
+white-paper/ERDOS_142_ATLAS.html	added	modified	0	34_paper_pipeline.md
+white-paper/ERDOS_142_ATLAS.json	added	modified	2	32_lean_backlog.md
+white-paper/ERDOS_142_ATLAS.md	added	modified	111	34_paper_pipeline.md;36_repo_critique.md;37_notation_terminology_style.md;reconciled/DV_plan.md;reconciled/tools/DV_plan_build.py
+white-paper/ERDOS_142_ATLAS.pdf	added	modified	0	34_paper_pipeline.md;37_notation_terminology_style.md
+white-paper/ERDOS_142_ATLAS.txt	added	modified	0	-
+white-paper/ERDOS_142_ATLAS.xlsx	added	modified	0	-
+white-paper/ERDOS_142_ATLAS.xml	added	modified	0	-
+white-paper/ERDOS_142_ATLAS.xsd	added	same	0	-
+white-paper/ERDOS_142_ATLAS.yaml	added	modified	0	-
+white-paper/ERDOS_142_ATLAS.zip	added	modified	0	-
+white-paper/HARDENING_LOG.md	added	modified	3	35_repo_protocol_baseline.md
+white-paper/INDEX.md	added	modified	1	34_paper_pipeline.md;36_repo_critique.md;39_architecture_diagrams.md
+white-paper/LICENSE	added	same	0	-
+white-paper/LINK_STATUS.tsv	added	same	1	-
+white-paper/MANIFEST.sha256	added	modified	2	36_repo_critique.md;39_architecture_diagrams.md
+white-paper/NOTICE	added	same	2	X2_papers-white.md
+white-paper/README.md	added	same	3	34_paper_pipeline.md;35_repo_protocol_baseline.md
