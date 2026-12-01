@@ -1,8 +1,8 @@
 # Repository source audit
 
-Source: c8a8d6d2a9b89fd3eb04248c429c1dced02a186d.
+Source: 423c16e787110d98cee650a17563e1382c63df0e.
 
-**1,582 paths**, 54,569,854 bytes, 381,218 decoded text lines, 473,631 Python tokens. 4 file diagnostics. The registers contain 530 findings and 124 bounds.
+**1,584 paths**, 53,820,113 bytes, 381,642 decoded text lines, 474,169 Python tokens. 4 file diagnostics. The registers contain 533 findings and 124 bounds.
 
 Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records the original SHA-256. Text-only entries received an encoding and line scan. Python was compiled and tokenized without executing it. CSV and TSV checks establish quoting syntax. The document pass parses YAML streams and walks the PDF page trees. Image assets receive byte hashes here. The [publication checks](docs/research/EDITION_CHECKS.md) and [Lean builds](FORMALIZATION.md) exercise those artifacts separately. A file passing these checks still needs mathematical review of its claims.
 
@@ -10,9 +10,9 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 
 | Folder | Paths | Bytes | Text lines |
 |---|---:|---:|---:|
-| (root) | 74 | 3,026,089 | 19,557 |
+| (root) | 74 | 3,027,625 | 19,459 |
 | .cursor | 1 | 754 | 18 |
-| .github | 10 | 22,160 | 554 |
+| .github | 10 | 22,246 | 555 |
 | LICENSES | 1 | 149 | 1 |
 | data | 1 | 2,800 | 29 |
 | docs | 34 | 249,059 | 2,410 |
@@ -21,20 +21,20 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 | evals | 1 | 2,578 | 75 |
 | examples | 1 | 1,142 | 16 |
 | google-ai-search | 9 | 219,010 | 1,029 |
-| grok-dossier | 221 | 2,324,268 | 16,091 |
-| lab | 258 | 2,867,740 | 56,920 |
+| grok-dossier | 223 | 2,335,490 | 16,251 |
+| lab | 258 | 2,874,933 | 57,058 |
 | lean | 14 | 54,977 | 1,230 |
 | mcode-lab | 47 | 571,043 | 10,871 |
 | neon4-dossier | 109 | 7,123,175 | 30,885 |
 | opus-dossier | 35 | 273,300 | 8,046 |
-| papers | 158 | 5,014,785 | 19,627 |
+| papers | 158 | 4,218,228 | 19,753 |
 | repo-checklist | 7 | 179,715 | 3,692 |
 | reports | 1 | 282,105 | 1,246 |
 | research_notes | 186 | 13,803,145 | 67,719 |
 | scripts | 48 | 523,820 | 6,393 |
-| seats | 46 | 1,013,454 | 4,198 |
+| seats | 46 | 1,016,430 | 4,201 |
 | tsotchke | 32 | 534,654 | 9,552 |
-| white-paper | 19 | 11,016,701 | 35,259 |
+| white-paper | 19 | 11,040,504 | 35,353 |
 
 ## Coverage by check
 
@@ -52,7 +52,7 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 | ZIP CRC | 5 |
 | binary | 22 |
 | gzip CRC | 6 |
-| text | 772 |
+| text | 774 |
 
 ## Diagnostics
 
