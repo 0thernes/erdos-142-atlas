@@ -32,3 +32,7 @@ The regression tests exercise each locally available scanner. The Bash implement
 For the working academic edition, `python -B scripts/verify_academic_pack.py . --require-zip` compares the published files with the claim tables and chapter sources. The five companion papers declare their own input revision. Use `python -B papers/suite/tools/verify_appendices.py --pdf` to check all 61 printed digests and all five page counts. [Publication checks](../docs/research/EDITION_CHECKS.md)
 
 For a Lean result, start from the named declaration and read its hypotheses. The frontier replay builds the selected modules and audits their axiom reports. The repository-wide source scan separately counts admissions in open problems, historical drafts and snapshots. The formula-assumption audit records exactly which declarations depend on the open conjecture. On GitHub, inspect the conclusion of each job because several test jobs are configured as informational. [Formalization guide](../FORMALIZATION.md) · [Axiom reports](../lab/out/lean_axioms.log) · [CI workflow](../.github/workflows/ci.yml)
+
+### Independent replay on 1 December 2026
+
+On the clean research revision `0a9305a`, the original SSD checker passed 69 items and classified 21 as inapplicable. The vendored checker passed 70 and classified 20 as inapplicable. Both passed A24 and A25. Only B02 differed. Both tools inspected the same files, and the rule table contained no textual differences. [Per-rule evidence from both scanners](CLEAN_REPLAY_0a9305a.json)

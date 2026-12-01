@@ -618,11 +618,29 @@ def page_certificates() -> str:
         "Certificates inventory",
     )
     inv_url = file_url("grok-dossier/certs/inventory.tsv")
+    coverage_rows = []
+    for rec in f["sat_coverage"]:
+        coverage_rows.append((
+            typeset(esc(rec["family"])),
+            "%d" % rec["cases"],
+            "%d" % rec["verified"],
+            esc(rec["range"]),
+            esc(rec["status"]),
+        ))
+    coverage = _table(
+        ["Family", "Cases", "Verified", "Range", "Status"],
+        coverage_rows,
+        "SAT and CNF trace coverage",
+    )
     inner = typeset(
         "<p>Inventory of the principal computational claims and their certificates, generated from "
         "<a href=\"%s\"><code>inventory.tsv</code></a> at build time. "
         "Finite r_k(N) upper bounds: %s cases have archived checker receipts. %s</p>\n%s"
-        % (esc(inv_url), cake, esc(finite_frontier_summary(f)), table)
+        "<p>SAT and CNF trace coverage, counted from the archived receipts at build time. Every "
+        "verified row was accepted by cake_lpr, the CakeML checker whose correctness is proved in "
+        "HOL4. The trusted base is the CNF encoding itself, which is checked by a separate "
+        "audit, not by the checker.</p>\n%s"
+        % (esc(inv_url), cake, esc(finite_frontier_summary(f)), table, coverage)
     )
     body = companion_body("Certificates", "certificates.html", inner)
     return wrap_page("Certificates \u00b7 Erd\u0151s #142 Atlas", body,

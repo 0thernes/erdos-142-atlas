@@ -193,7 +193,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 563 rows, 381 marked open
+## finding - 566 rows, 383 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -268,6 +268,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | K5F7 | bug | D-flow | fixed | computer-assisted | FINDINGS.tsv | retain the invalid seed as a negative control; literature priority of the interval bound is unverified |
 | MC14 | bug | Meta | fixed | verified | FINDINGS.tsv | add a uniqueness test for the source spine to lab/tests |
 | MC22 | bug | Distorted | open | verified | FINDINGS.tsv | recompute r_3^KB with the defined constant 2N+2 and require the midpoint to differ from both endpoints |
+| MC32 | bug | Meta | fixed | verified | FINDINGS.tsv | keep the call signature add(i, cls, zone, finding, evidence, nxt, status, label) and run python scripts/gen_tables.py before every commit that touches the registers |
 | NT07 | bug | Distorted | open | verified | FINDINGS.tsv | recompute the Klein-bottle curve with the defined constant and a non-degenerate midpoint |
 | REG01 | bug | Meta | fixed | verified | FINDINGS.tsv | commit the regenerated register; add a CI git-diff fixed-point step |
 | S01 | bug | Illogical | open | verified | FINDINGS.tsv | add 3 <= k |
@@ -344,6 +345,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | MC17 | conflict | Distorted | open | verified | FINDINGS.tsv | record the convention beside every constant and state the base in every quoted form |
 | MC20 | conflict | Distorted | open | derived | FINDINGS.tsv | name the two objects separately |
 | MC24 | conflict | Distorted | fixed | computer-assisted | FINDINGS.tsv | cite the computed curve, not the dossier's witness |
+| MC33 | conflict | Meta | open | verified | FINDINGS.tsv | prefix the owner-action, coverage, errata and checklist identifiers with their register, for example AX-O01, C-E07 and R6-D10, or record the scoping rule in AGENTS.md; until then the disposition ledger keys its rows on the pair of kind and identifier and lists the collisions in its own section |
 | MCGA05 | conflict | Illogical | open | derived | FINDINGS.tsv | state the coarse and fine split wherever the dump is quoted |
 | NT10 | conflict | Illogical | open | verified | FINDINGS.tsv | keep the speculation labelled; the arithmetical form is already noted in the transcript |
 | S08 | conflict | Illogical | open | verified | FINDINGS.tsv | tier T1-T4 |
@@ -697,6 +699,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | MC04 | issue | Distorted | open | computer-assisted | FINDINGS.tsv | add a tightness check to the constraint_cores verifier and refresh the three witnesses |
 | MC23 | issue | Meta | fixed | verified | FINDINGS.tsv | replay the scanner controls and retain the historical finding |
 | MC30 | issue | Meta | open | verified | FINDINGS.tsv | Replay both checklist implementations on a clean release, and inspect any separately submitted research map when it enters the tracked tree. |
+| MC31 | issue | Meta | open | verified | FINDINGS.tsv | the owning lane re-spells both slugs when it commits the map, or the upstream standard grows a data-slug exemption; until then A24 reports this one false positive and no other item fails |
 | NOV01 | issue | Meta | open | verified | FINDINGS.tsv | add the gate to CI; fix the GA16 allow-window false positive |
 | RV01 | issue | N-flow | accepted | computer-assisted | FINDINGS.tsv | Compare submaximal counts against additional independent enumerators. |
 | S04 | issue | Illogical | open | verified | FINDINGS.tsv | document schema |
@@ -1343,5 +1346,5 @@ Colliding identifiers: **18**.
 | re-read | 30 |
 | repeat | 30 |
 
-Total rows with a stated lean will: **1213**.
+Total rows with a stated lean will: **1216**.
 

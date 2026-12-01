@@ -1,4 +1,4 @@
-"""Report typography issues in atlas prose. The command is informational."""
+"""Report Markdown and TeX typography and optionally check the tracked prose baseline."""
 from __future__ import annotations
 
 import json
@@ -33,11 +33,34 @@ URL_OR_PATH = re.compile(
 ASCII_OPERATOR = re.compile(r"<=|>=|->")
 ASCII_NAME = re.compile(r"\bErdos\b")
 CURRENCY = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?(?=$|[\s.,;:!?)\]])")
+BASELINE = ROOT / "scripts" / "lint_baseline.json"
+TICKER = re.compile(r"\$[A-Z][A-Z0-9_]{2,}")
+QUOTED = re.compile(r"'[^'\n]*'|\u2018[^\u2019\n]*\u2019|\u201c[^\u201d\n]*\u201d")
+CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+TEX_ENV = re.compile(r"\\(begin|end)\{([A-Za-z*]+)\}")
+STRUCTURAL = {"unclosed-fence", "unbalanced-tex-env", "invalid-character",
+               "replacement-char"}
+PROSE = {"ascii-Erdos", "ascii-operator", "odd-dollar", "double-question"}
+REASONS = [
+    ("research_notes/Erdős 142 Opus research dossier/",
+     "archived research dossier"),
+    ("research_notes/", "research notes of another seat; cite, do not rewrite"),
+    ("tsotchke/", "vendored third-party tree"),
+    ("seats/", "the evidence log of another seat"),
+    ("grok-dossier/", "the lane files of another seat"),
+    ("neon4-dossier/", "the lane files of another seat"),
+    ("mcode-lab/", "the probe notes of this seat"),
+    ("google-ai-search/", "the search dump of another lane"),
+    ("CLAIMS.md", "generated mirror of register rows that quote source text verbatim"),
+    ("AUDIT_DOC_MAP.md", "generated index of the document titles"),
+    ("docs/ERRATA.md", "generated mirror of errata rows that quote source text verbatim"),
+    ("LEAN_WILLS.md", "generated ledger whose rows quote register text verbatim"),
+]
 
 
 def files(all_tracked=False):
     if all_tracked:
-        names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).split(b"\0")
+        names = subprocess.check_output(["git", "ls-files", "--deduplicate", "-z"], cwd=ROOT).split(b"\0")
         for name in names:
             if name:
                 path = ROOT / os.fsdecode(name)
@@ -123,6 +146,7 @@ def lint(text, tex=False):
         # Markdown code spans can cross a line break within the same paragraph.
         prose = "\n\n".join(mask(CODE_SPAN, paragraph) for paragraph in prose.split("\n\n"))
         prose = mask_destinations(prose)
+        prose = mask(QUOTED, prose)
     prose = mask(TEX_BLOCK, prose)
     prose = mask(DISPLAY, prose)
     prose = "\n\n".join(mask(INLINE_MATH, paragraph) for paragraph in prose.split("\n\n"))
@@ -130,6 +154,7 @@ def lint(text, tex=False):
     original = text.splitlines()
     for number, line in enumerate(prose.splitlines(), 1):
         line = re.sub(r"\\[\\$]", " ", line)
+        line = TICKER.sub(' ', line)
         line = CURRENCY.sub(" ", line)
         checks = (
             ("replacement-char", "\ufffd" in line),
@@ -141,6 +166,18 @@ def lint(text, tex=False):
         for kind, hit in checks:
             if hit:
                 yield number, kind, original[number - 1].strip()[:120]
+
+
+    if not tex:
+        number = _fence_balance(mask(COMMENT, text))
+        if number:
+            yield number, "unclosed-fence", original[number - 1].strip()[:120]
+    else:
+        for name, number in _tex_environment_balance(text):
+            yield number, "unbalanced-tex-env", name
+    for number, line in enumerate(original, 1):
+        if CONTROL.search(line):
+            yield number, "invalid-character", line.strip()[:120]
 
 
 def mask_tex_literals(prose):
@@ -167,29 +204,151 @@ def mask_tex_literals(prose):
     return "".join(chunks)
 
 
+def reason_for(path: str) -> str:
+    for prefix, reason in REASONS:
+        if path == prefix or path.startswith(prefix):
+            return reason
+    return "prose debt in a file this seat has not rewritten yet"
+
+
+def _fence_balance(text):
+    """The line number of a code fence that never closes, if any."""
+    marker = ""
+    start = 0
+    for number, line in enumerate(text.split("\n"), 1):
+        fence = FENCE.match(line)
+        if marker:
+            if (fence and fence[1][0] == marker[0] and len(fence[1]) >= len(marker)
+                    and not fence[2].strip()):
+                marker = ""
+        elif fence:
+            marker = fence[1]
+            start = number
+    return start if marker else 0
+
+
+def _tex_environment_balance(text):
+    """Environments opened and never closed, as (name, line) pairs."""
+    problems = []
+    stack = []
+    text = mask(re.compile(r"\\begin\{(verbatim\*?|lstlisting)\}.*?\\end\{\1\}", re.DOTALL), text)
+    text = mask(re.compile(r"\\verb\*?([^\w\s])[^\n]*?\1"), text)
+    for number, line in enumerate(text.split("\n"), 1):
+        line = re.sub(r"(?<!\\)%[^\n]*", "", line)
+        for match in TEX_ENV.finditer(line):
+            if match.group(1) == "begin":
+                stack.append((match.group(2), number))
+            else:
+                name = match.group(2)
+                if stack and stack[-1][0] == name:
+                    stack.pop()
+                elif any(entry[0] == name for entry in stack):
+                    while stack and stack[-1][0] != name:
+                        problems.append(stack.pop())
+                    if stack:
+                        stack.pop()
+                else:
+                    problems.append(("end{" + name + "}", number))
+    problems.extend(stack)
+    return problems
+
+
+def prose_counts(findings) -> dict:
+    counts = {}
+    for path, _, kind, _ in findings:
+        if kind not in PROSE:
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        bucket = counts.setdefault(rel, {})
+        bucket[kind] = bucket.get(kind, 0) + 1
+    return counts
+
+
+def load_baseline() -> dict:
+    if not BASELINE.is_file():
+        return {"note": "", "files": {}}
+    return json.loads(BASELINE.read_text(encoding="utf-8"))
+
+
+def write_baseline(counts) -> None:
+    files = {}
+    for rel in sorted(counts):
+        files[rel] = {"reason": reason_for(rel), "counts": dict(sorted(counts[rel].items()))}
+    payload = {
+        "note": ("Prose findings tolerated in this repository, by file and kind. A file that is "
+                 "not listed fails the lint check, and a listed file whose counts change also "
+                 "fails, so this baseline shrinks only when the prose is fixed deliberately."),
+        "files": files,
+    }
+    BASELINE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+                        encoding="utf-8", newline="\n")
+
+
+def baseline_failures(counts, baseline) -> list:
+    """Files whose prose differs from the recorded baseline."""
+    problems = []
+    recorded = baseline.get("files", {})
+    for rel in sorted(set(counts) | set(recorded)):
+        want = recorded.get(rel, {}).get("counts", {})
+        have = counts.get(rel, {})
+        if rel not in recorded and have:
+            problems.append("%s: %d unrecorded prose finding(s): %s"
+                            % (rel, sum(have.values()), ", ".join(sorted(have))))
+        elif rel in recorded and want != have:
+            problems.append("%s: baseline %s, now %s"
+                            % (rel, json.dumps(want, sort_keys=True),
+                               json.dumps(have, sort_keys=True)))
+    return problems
+
+
+def tracked_files():
+    return list(files(True))
+
+
+def scan():
+    return _scan(files(True))
+
+
+def _scan(paths):
+    findings = []
+    for path in paths:
+        try:
+            source = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError as error:
+            findings.append((path, 1, "invalid-character", f"invalid byte at offset {error.start}"))
+            continue
+        findings.extend((path, *item) for item in lint(source, tex=path.suffix == ".tex"))
+    return findings
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--all-tracked", action="store_true", help="inspect every tracked Markdown and TeX source, including historical material")
     cli.add_argument("--summary", action="store_true", help="print counts without per-line suggestions")
+    cli.add_argument("--check", action="store_true", help="check structure and compare tracked prose against its baseline")
+    cli.add_argument("--update-baseline", action="store_true", help="write current prose counts for tracked sources")
     options = cli.parse_args()
-    findings = []
-    scanned = 0
-    for path in files(options.all_tracked):
-        scanned += 1
-        try:
-            source = path.read_text(encoding="utf-8")
-        except UnicodeDecodeError as error:
-            findings.append((path, 1, "invalid-utf8", f"invalid byte at offset {error.start}"))
-            continue
-        findings.extend((path, *item) for item in lint(source, tex=path.suffix == ".tex"))
+    paths = list(files(options.all_tracked or options.check or options.update_baseline))
+    scanned = len(paths)
+    findings = _scan(paths)
     counts = Counter(kind for _, _, kind, _ in findings)
     print(json.dumps({"files": scanned, "total": len(findings), "by_kind": counts}, indent=2))
-    if options.summary:
-        return
-    for path, n, kind, snippet in findings:
-        print(f"{path.relative_to(ROOT)}:{n}\t{kind}\t{snippet}")
+    if not options.summary:
+        for path, n, kind, snippet in findings:
+            print(f"{path.relative_to(ROOT)}:{n}\t{kind}\t{snippet}")
+    if options.update_baseline or options.check:
+        if any(kind in STRUCTURAL for _, _, kind, _ in findings):
+            return 1
+        if options.update_baseline:
+            write_baseline(prose_counts(findings))
+        else:
+            errors = baseline_failures(prose_counts(findings), load_baseline())
+            for error in errors:
+                print(error)
+            return int(bool(errors))
+    return 0
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    main()
+    raise SystemExit(main())
