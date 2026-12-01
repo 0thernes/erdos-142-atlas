@@ -1,4 +1,4 @@
-\begin{thebibliography}{3}
+\begin{thebibliography}{4}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -11,6 +11,12 @@ Thomas~F. Bloom and Olof Sisask.
   arithmetic progressions, 2023.
 \newblock arXiv:2309.02353.
 
+\bibitem[Elsholtz and Roth(2026)]{elsholtzroth2026}
+Christian Elsholtz and Arnd Roth.
+\newblock A tower of reducible sets and new lower bounds for three-term
+  progression-free sets in $\mathbb{F}_p^n$ and in the integers, 2026.
+\newblock arXiv:2611.40206v1, submitted 30 November 2026, unrefereed preprint.
+
 \bibitem[Kelley and Meka(2023)]{kelleymeka2023}
 Zander Kelley and Raghu Meka.
 \newblock Strong bounds for 3-progressions.
@@ -22,6 +28,6 @@ Zander Kelley and Raghu Meka.
 \bibitem[Raghavan(2026)]{raghavan2026}
 Rushil Raghavan.
 \newblock Improved bounds for 3-progressions, 2026.
-\newblock arXiv:2603.27045, unrefereed preprint.
+\newblock arXiv:2603.27045v3 (Theorem 1.4), unrefereed preprint.
 
 \end{thebibliography}
