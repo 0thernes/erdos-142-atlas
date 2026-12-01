@@ -113,10 +113,11 @@ for r in findings:
 fact("xref_edges", len(edges), "FINDINGS.tsv text: id mentions that resolve to a register id")
 fact("xref_corrects_edges", len(corrects), "FINDINGS.tsv text: 'Corrects:' mentions")
 grp = lambda i: moi.owner(i) if i in {r["id"] for r in findings} else ("Conflicts" if i in {r["id"] for r in conf} else ("Errata" if re.fullmatch(r"E\d+", i) else ("Sweep" if i.startswith("OI") else "Alex-only")))
+edges = sorted(edges); corrects = sorted(corrects)  # deterministic order for ties and graph output
 agg = Counter((grp(a), grp(b)) for a, b in edges)
 fact("xref_group_edges", {f"{a} -> {b}": n for (a, b), n in sorted(agg.items())}, "aggregated from xref_edges")
 indeg = Counter(b for _, b in edges)
-fact("xref_most_cited", indeg.most_common(12), "xref_edges in-degree")
+fact("xref_most_cited", sorted(indeg.items(), key=lambda x: (-x[1], x[0]))[:12], "xref_edges in-degree")
 
 # ---------- generated markdown tables ----------
 def table(head, rows):
@@ -163,9 +164,9 @@ oc = Counter((moi.owner(r["id"]), r["class"]) for r in openf); ocl = sorted({r["
 write("t_open_findings.md", "Table: Findings rows not closed, by owning lane and class. Source: `FINDINGS.tsv`.\n\n" +
       table(["owner"] + ocl + ["total"], [[o] + [oc[(o, c)] or "·" for c in ocl] + [sum(oc[(o, c)] for c in ocl)] for o in sorted({moi.owner(r["id"]) for r in openf})]))
 write("t_xref.md", "Table: Register cross-references aggregated by group (an edge is a row whose text names another register id). Source: `FINDINGS.tsv` text; ids from all register files.\n\n" +
-      table(["from", "to", "edges"], [[a, b, n] for (a, b), n in sorted(agg.items(), key=lambda x: -x[1])[:20]]))
+      table(["from", "to", "edges"], [[a, b, n] for (a, b), n in sorted(agg.items(), key=lambda x: (-x[1], x[0]))[:20]]))
 write("t_most_cited.md", "Table: The register ids most often named by other findings rows. Source: `FINDINGS.tsv` text.\n\n" +
-      table(["id", "named by", "first words of the row"], [[i, n, esc(next((r["finding"] for r in findings if r["id"] == i), next((r.get("claim_a", "") for r in conf if r["id"] == i), next((r["note"] for r in errata if r["id"] == i), ""))), 90)] for i, n in indeg.most_common(12)]))
+      table(["id", "named by", "first words of the row"], [[i, n, esc(next((r["finding"] for r in findings if r["id"] == i), next((r.get("claim_a", "") for r in conf if r["id"] == i), next((r["note"] for r in errata if r["id"] == i), ""))), 90)] for i, n in sorted(indeg.items(), key=lambda x: (-x[1], x[0]))[:12]]))
 inv = Counter()
 for p in git("ls-files").splitlines():
     top = p.split("/")[0] if "/" in p else "(root files)"
