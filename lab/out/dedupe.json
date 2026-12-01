@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 547,
-    "merged_claims": 547,
+    "input_claims": 549,
+    "merged_claims": 549,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 532,
+      "in": 534,
       "out": 13,
       "unknown": 0,
       "conflict": 2
@@ -494,8 +494,8 @@
   ],
   "stratification": {
     "counts": {
-      "object": 232,
-      "construction": 50,
+      "object": 233,
+      "construction": 51,
       "asymptotic": 116,
       "meta": 149
     },
@@ -18101,6 +18101,77 @@
       "formula_class_guarded": true,
       "stratum": "construction",
       "fingerprint_hash": "87ef9e03233d9a43b649da025c4cc7e115fe95d1ce84daa6010759041908b2fd",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "MC26",
+      "seat": "MCode",
+      "zone": "Illogical",
+      "cls": "error",
+      "statement": "The dossier's quantum-walk variant #23 sets its objective as 'the quantum survival probability at step t = N stays strictly above 1/2'. A phase-flip (Z) defect is unitary, so probability is conserved: the norm is 1.000000 in every run of COMB-042, for every defect set. The criterion is satisfied identically by all of them and cannot discriminate between a transparent medium and an Anderson insulator. The meaningful observables for a phase-flip defect are the spread, the inverse participation ratio, the return probability and the mass retained near the origin.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "google-ai-search/INDEX.md block 32 object #23",
+        "mega-atlas research/runs/COMB-042_quantum_walk_defects (COMB-042)"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:MC26",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "cf55e0982af79eb79bbdcf4e86e831af61ae5e4e5e7b2a66432817df265c8f5e",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "MC27",
+      "seat": "MCode",
+      "zone": "Strange",
+      "cls": "problem",
+      "statement": "Dossier variant #23 is answered and the transcript's hypothesis is REFUTED in the phase-flip model. By exact dense state-vector simulation of the 1D Hadamard walk on [-60,60] with defects on {1..40}, the optimal 3-AP-free defect set - which is exactly the base-3 Cantor set, and coincides with the certified r_3(40) = 15 witness - is the MOST localising pattern tested, not the most transparent: IPR 5.3173 against 7.0561 and 7.1124 for two seeded random 3-AP-free sets and 8.1654 for a contiguous control, with the return probability at 0.444009 against 0.0246 and 0.0226, and the spread held about 4.6 times tighter. The mechanism is that a maximum-size progression-free set is by construction spread as evenly as possible, and that maximal multiplicity at every scale is what produces the backscattering. A sparse random progression-free set is transparent precisely because it is sparse. Bonus identity: the base-3 Cantor set of {1..40} IS the certified optimal r_3(40) = 15 set.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "BOUND_ZOO MCB15",
+        "mega-atlas research/runs/COMB-042_quantum_walk_defects (COMB-042)",
+        "the r_3(40) = 15 witness from OEIS A003002 / opus solver"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:MC27",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "construction",
+      "fingerprint_hash": "25b709cdcbf7d78b88b7162271ea6e2b573e608e6bd4cdcfc42580835040010e",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
