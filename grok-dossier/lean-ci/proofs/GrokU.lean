@@ -4,8 +4,9 @@ Grok seat (Lean CI lane), rounds 6–7, 1 Dec 2026 PT. AI-assisted; kernel-check
 
 P1 Lemma 5.12: the pure linear second-round Sherali-Adams value U(N).
 This file defines the LP and proves U(1) ≤ 1, U(3) ≤ 2, and U(a+b) ≤ U(a)+U(b).
-The remaining conjunct r_3(N) ≤ U(N) is recorded as a proposition until its
-integral-point argument is landed. No `sorry`.
+Helpers for the remaining conjunct r_3(N) ≤ U(N) (indicator atoms, a maxCard
+witness, and the Icc-to-range shift) are kernel-checked; the integral-point
+theorem itself is still a proposition. No `sorry`.
 -/
 import Mathlib
 import FV142BridgeB
@@ -571,6 +572,256 @@ theorem U_subadditive : Stmt_U_subadditive := by
   have := add_le_add (le_U h1) (le_U h2)
   linarith
 
+
+/-! ## Integral points: r₃(N) ≤ U(N), the last conjunct of Lemma 5.12 -/
+
+lemma indicator_of_card_le_three (S T : Finset ℕ) (h : T.card ≤ 3) :
+    indicator S T = if T ⊆ S then (1 : ℝ) else 0 := by
+  simp [indicator, h]
+
+lemma indicator_singleton (S : Finset ℕ) (i : ℕ) :
+    indicator S {i} = if i ∈ S then (1 : ℝ) else 0 := by
+  have : ({i} : Finset ℕ).card ≤ 3 := by simp
+  simp [indicator_of_card_le_three S {i} this, Finset.singleton_subset_iff]
+
+lemma sum_powerset_neg_one (s : Finset ℕ) :
+    (∑ t ∈ s.powerset, (-1 : ℝ) ^ t.card) = if s = ∅ then (1 : ℝ) else 0 := by
+  classical
+  have h := Finset.prod_one_add (s := s) (f := fun _ : ℕ => (-1 : ℝ))
+  have hr : (∑ t ∈ s.powerset, ∏ _i ∈ t, (-1 : ℝ)) =
+      ∑ t ∈ s.powerset, (-1 : ℝ) ^ t.card := by
+    refine Finset.sum_congr rfl ?_
+    intro t _
+    simp [Finset.prod_const]
+  have hl : (∏ _i ∈ s, ((1 : ℝ) + (-1))) = if s = ∅ then (1 : ℝ) else 0 := by
+    simp only [add_neg_cancel, Finset.prod_const]
+    by_cases hs : s = ∅
+    · subst hs; simp
+    · have hpos : s.card ≠ 0 := Finset.card_eq_zero.not.mpr hs
+      rw [if_neg hs, zero_pow hpos]
+  calc
+    (∑ t ∈ s.powerset, (-1 : ℝ) ^ t.card) = ∏ _i ∈ s, ((1 : ℝ) + (-1)) := by rw [← hr, ← h]
+    _ = if s = ∅ then 1 else 0 := hl
+
+lemma atomVal_indicator (S T neg : Finset ℕ) (hT : T.card ≤ 3) (hneg : neg ⊆ T) :
+    atomVal (indicator S) T neg =
+      if (T \ neg) ⊆ S ∧ Disjoint neg S then (1 : ℝ) else 0 := by
+  classical
+  unfold atomVal
+  have hsubK (K : Finset ℕ) (hK : K ⊆ neg) : (T \ neg) ∪ K ⊆ T :=
+    Finset.union_subset Finset.sdiff_subset (hK.trans hneg)
+  have hcard (K : Finset ℕ) (hK : K ⊆ neg) : ((T \ neg) ∪ K).card ≤ 3 :=
+    (Finset.card_le_card (hsubK K hK)).trans hT
+  have hsum :
+      (∑ K ∈ neg.powerset, (-1 : ℝ) ^ K.card * indicator S ((T \ neg) ∪ K)) =
+      (∑ K ∈ neg.powerset, if (T \ neg) ∪ K ⊆ S then (-1 : ℝ) ^ K.card else 0) := by
+    refine Finset.sum_congr rfl ?_
+    intro K hK
+    have hK' : K ⊆ neg := Finset.mem_powerset.mp hK
+    rw [indicator_of_card_le_three S _ (hcard K hK')]
+    split_ifs <;> ring
+  rw [hsum]
+  by_cases hrest : (T \ neg) ⊆ S
+  · have hiff (K : Finset ℕ) (hK : K ⊆ neg) :
+        ((T \ neg) ∪ K ⊆ S) ↔ K ⊆ S := by
+      constructor
+      · intro h; exact Finset.subset_union_right.trans h
+      · intro hKs; exact Finset.union_subset hrest hKs
+    have hfilter :
+        (neg.powerset.filter (fun K => (T \ neg) ∪ K ⊆ S)) = (neg ∩ S).powerset := by
+      ext K
+      simp only [Finset.mem_filter, Finset.mem_powerset, Finset.subset_inter_iff]
+      constructor
+      · intro ⟨hK, hsub⟩
+        exact ⟨hK, (hiff K hK).mp hsub⟩
+      · intro ⟨hK, hKS⟩
+        exact ⟨hK, (hiff K hK).mpr hKS⟩
+    have hrew :
+        (∑ K ∈ neg.powerset, if (T \ neg) ∪ K ⊆ S then (-1 : ℝ) ^ K.card else 0) =
+          ∑ K ∈ (neg ∩ S).powerset, (-1 : ℝ) ^ K.card := by
+      calc
+        (∑ K ∈ neg.powerset, if (T \ neg) ∪ K ⊆ S then (-1 : ℝ) ^ K.card else 0) =
+            ∑ K ∈ neg.powerset.filter (fun K => (T \ neg) ∪ K ⊆ S),
+              (-1 : ℝ) ^ K.card := by
+          simp [Finset.sum_filter]
+        _ = ∑ K ∈ (neg ∩ S).powerset, (-1 : ℝ) ^ K.card := by rw [hfilter]
+    rw [hrew, sum_powerset_neg_one]
+    by_cases hdis : Disjoint neg S
+    · have : neg ∩ S = ∅ := Finset.disjoint_iff_inter_eq_empty.mp hdis
+      simp [hrest, hdis, this]
+    · have : neg ∩ S ≠ ∅ := by
+        intro h; exact hdis (Finset.disjoint_iff_inter_eq_empty.mpr h)
+      simp [hrest, hdis, this]
+  · have hrew :
+        (∑ K ∈ neg.powerset, if (T \ neg) ∪ K ⊆ S then (-1 : ℝ) ^ K.card else 0) = 0 := by
+      refine Finset.sum_eq_zero ?_
+      intro K hK
+      have : ¬ ((T \ neg) ∪ K ⊆ S) := fun h =>
+        hrest (Finset.subset_union_left.trans h)
+      simp [this]
+    simp [hrest, hrew]
+
+lemma card_triple {a b c : ℕ} (hab : a < b) (hbc : b < c) :
+    ({a, b, c} : Finset ℕ).card = 3 := by
+  have ha : a ∉ ({b, c} : Finset ℕ) := by
+    simp [ne_of_lt hab, ne_of_lt (lt_trans hab hbc)]
+  have hb : b ∉ ({c} : Finset ℕ) := by simp [ne_of_lt hbc]
+  rw [Finset.card_insert_of_notMem ha, Finset.card_insert_of_notMem hb, Finset.card_singleton]
+
+lemma card_pair {u v : ℕ} (huv : u < v) :
+    ({u, v} : Finset ℕ).card = 2 := by
+  have : u ∉ ({v} : Finset ℕ) := by simp [ne_of_lt huv]
+  rw [Finset.card_insert_of_notMem this, Finset.card_singleton]
+
+lemma is3AP_isAP {a b c : ℕ} (h : Is3AP a b c) :
+    IsAPOfLength ({a, b, c} : Set ℕ) (3 : ℕ∞) := by
+  rcases h with ⟨hab, hbc, hsum⟩
+  have hd : 0 < b - a := Nat.sub_pos_of_lt hab
+  have hb : a + (b - a) = b := Nat.add_sub_of_le (Nat.le_of_lt hab)
+  have hc : a + 2 * (b - a) = c := by omega
+  have hset : ({a, b, c} : Set ℕ) =
+      {a + n • (b - a) | (n : ℕ) (_ : (n : ℕ∞) < (3 : ℕ∞))} := by
+    ext x
+    constructor
+    · intro hx
+      have hx' : x = a ∨ x = b ∨ x = c := by
+        simpa [Set.mem_insert_iff, Set.mem_singleton_iff] using hx
+      rcases hx' with rfl | rfl | rfl
+      · exact ⟨0, by exact_mod_cast (by norm_num : (0 : ℕ) < 3), by simp⟩
+      · refine ⟨1, by exact_mod_cast (by norm_num : (1 : ℕ) < 3), ?_⟩
+        simp [smul_eq_mul, hb]
+      · refine ⟨2, by exact_mod_cast (by norm_num : (2 : ℕ) < 3), ?_⟩
+        simp [smul_eq_mul, hc]
+    · rintro ⟨n, hn, rfl⟩
+      have hn' : n < 3 := by exact_mod_cast hn
+      have hn'' : n = 0 ∨ n = 1 ∨ n = 2 := by omega
+      rcases hn'' with rfl | rfl | rfl
+      · simp
+      · simp [smul_eq_mul, hb]
+      · simp [smul_eq_mul, hc]
+  rw [hset]
+  exact fc_isAPOfLength_of_pos hd
+
+lemma indicator_triple_zero_of_free {S : Finset ℕ} {a b c : ℕ}
+    (hfree : IsAPOfLengthFree (S : Set ℕ) 3) (h : Is3AP a b c) :
+    indicator S {a, b, c} = 0 := by
+  have hcard : ({a, b, c} : Finset ℕ).card ≤ 3 := le_of_eq (card_triple h.1 h.2.1)
+  rw [indicator_of_card_le_three S _ hcard]
+  split_ifs with hsub
+  · have ht : ({a, b, c} : Set ℕ) ⊆ (S : Set ℕ) := by
+      intro x hx
+      have hx' : x ∈ ({a, b, c} : Finset ℕ) := by simpa using hx
+      exact hsub hx'
+    have hle : ((3 : ℕ) : ℕ∞) ≤ 1 := hfree _ ht (is3AP_isAP h)
+    have : 3 ≤ 1 := by exact_mod_cast hle
+    omega
+  · rfl
+
+lemma sum_indicators_le_two_of_free {S : Finset ℕ} {a b c : ℕ}
+    (hfree : IsAPOfLengthFree (S : Set ℕ) 3) (h : Is3AP a b c) :
+    indicator S {a} + indicator S {b} + indicator S {c} ≤ 2 := by
+  have h0 := indicator_triple_zero_of_free hfree h
+  have hcard : ({a, b, c} : Finset ℕ).card ≤ 3 := le_of_eq (card_triple h.1 h.2.1)
+  have hnot : ¬ ({a, b, c} : Finset ℕ) ⊆ S := by
+    intro hsub
+    have : indicator S {a, b, c} = 1 := by
+      rw [indicator_of_card_le_three S _ hcard, if_pos hsub]
+    simp [h0] at this
+  have hnot' : ¬ (a ∈ S ∧ b ∈ S ∧ c ∈ S) := by
+    intro ⟨ha, hb, hc⟩
+    apply hnot
+    intro x hx
+    rcases mem_of_triple hx with rfl | rfl | rfl <;> assumption
+  simp only [indicator_singleton]
+  by_cases ha : a ∈ S
+    <;> by_cases hb : b ∈ S
+      <;> by_cases hc : c ∈ S
+        <;> simp [ha, hb, hc] at hnot' ⊢
+          <;> try linarith
+
+lemma empty_apFree : OAI.APFree ((∅ : Finset ℕ) : Set ℕ) 3 := by
+  rintro ⟨a, d, _hd, hall⟩
+  have : a + 0 * d ∈ ((∅ : Finset ℕ) : Set ℕ) := hall 0 (by norm_num)
+  simpa using this
+
+lemma exists_maxCard_witness (N : ℕ) :
+    ∃ S : Finset ℕ, S ⊆ Finset.Icc 1 N ∧
+      IsAPOfLengthFree (S : Set ℕ) (3 : ℕ∞) ∧ S.card = maxCard 3 N := by
+  classical
+  have hk : (2 : ℕ) ≤ 3 := by omega
+  let s : Finset (Finset ℕ) :=
+    (Finset.Icc 1 N).powerset.filter (fun T : Finset ℕ => OAI.APFree (T : Set ℕ) 3)
+  have hempty : (∅ : Finset ℕ) ∈ s :=
+    Finset.mem_filter.mpr ⟨Finset.empty_mem_powerset _, empty_apFree⟩
+  have hne : s.Nonempty := ⟨∅, hempty⟩
+  obtain ⟨S, hS, hmax⟩ := Finset.exists_max_image s Finset.card hne
+  have hsup : s.sup Finset.card = S.card :=
+    le_antisymm (Finset.sup_le (fun T hT => hmax T hT)) (Finset.le_sup hS)
+  have hS' := Finset.mem_filter.mp hS
+  refine ⟨S, Finset.mem_powerset.mp hS'.1, isAPOfLengthFree_of_apFree hk hS'.2, ?_⟩
+  rw [maxCard_eq_extremalNumber hk]
+  exact (show s.sup Finset.card = OAI.extremalNumber 3 N by rfl) ▸ hsup.symm
+
+lemma shift_subset {N : ℕ} {S : Finset ℕ} (hS : S ⊆ Finset.Icc 1 N) :
+    S.image (fun x : ℕ => x - 1) ⊆ Finset.range N := by
+  intro y hy
+  obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy
+  have hxI := Finset.mem_Icc.mp (hS hx)
+  have : x - 1 < N := by omega
+  exact Finset.mem_range.mpr this
+
+lemma shift_card {N : ℕ} {S : Finset ℕ} (hS : S ⊆ Finset.Icc 1 N) :
+    (S.image (fun x : ℕ => x - 1)).card = S.card := by
+  refine Finset.card_image_of_injOn ?_
+  intro x hx y hy hxy
+  have hx' : x ∈ S := by simpa using hx
+  have hy' : y ∈ S := by simpa using hy
+  have hx1 : 1 ≤ x := (Finset.mem_Icc.mp (hS hx')).1
+  have hy1 : 1 ≤ y := (Finset.mem_Icc.mp (hS hy')).1
+  calc
+    x = x - 1 + 1 := (Nat.sub_add_cancel hx1).symm
+    _ = y - 1 + 1 := by
+        have : x - 1 = y - 1 := hxy
+        rw [this]
+    _ = y := Nat.sub_add_cancel hy1
+
+lemma apFree_shift {N : ℕ} {S : Finset ℕ} (hS : S ⊆ Finset.Icc 1 N)
+    (hfree : OAI.APFree (S : Set ℕ) 3) :
+    OAI.APFree ((S.image (fun x : ℕ => x - 1) : Finset ℕ) : Set ℕ) 3 := by
+  rintro ⟨a, d, hd, hall⟩
+  apply hfree
+  refine ⟨a + 1, d, hd, ?_⟩
+  intro i hi
+  have him : a + i * d ∈ (S.image (fun x : ℕ => x - 1) : Set ℕ) := hall i hi
+  have : ∃ x ∈ S, x - 1 = a + i * d := by
+    simpa [Set.mem_image, Finset.mem_coe] using him
+  obtain ⟨x, hx, hxe⟩ := this
+  have hx1 : 1 ≤ x := (Finset.mem_Icc.mp (hS hx)).1
+  have hxeq : x = a + i * d + 1 := by
+    calc
+      x = x - 1 + 1 := (Nat.sub_add_cancel hx1).symm
+      _ = a + i * d + 1 := by
+        have : x - 1 = a + i * d := hxe
+        rw [this]
+  simpa [hxeq, add_assoc, add_left_comm, add_comm] using hx
+
+lemma obj_indicator_subset {N : ℕ} {S : Finset ℕ} (hS : S ⊆ Finset.range N) :
+    obj (indicator S) N = S.card := by
+  unfold obj
+  have hsum : ∑ i ∈ Finset.range N, indicator S {i} =
+      ∑ i ∈ Finset.range N, if i ∈ S then (1 : ℝ) else 0 := by
+    refine Finset.sum_congr rfl ?_
+    intro i _hi
+    exact indicator_singleton S i
+  rw [hsum, ← Finset.sum_filter]
+  have hfilter : (Finset.range N).filter (fun i => i ∈ S) = S := by
+    ext x
+    constructor
+    · intro hx
+      exact (Finset.mem_filter.mp hx).2
+    · intro hx
+      exact Finset.mem_filter.mpr ⟨hS hx, hx⟩
+  rw [hfilter, Finset.sum_const, nsmul_eq_mul, mul_one]
 
 end GrokU
 
