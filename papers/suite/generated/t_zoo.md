@@ -25,5 +25,5 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | strength-note | · | 1 | · | · | · | · | · | 1 |
 | theorem | · | · | · | · | 3 | · | 5 | 8 |
 | two-sided | 6 | 3 | · | · | · | · | · | 9 |
-| upper | 3 | · | 1 | 2 | 2 | 1 | 7 | 16 |
+| upper | 3 | · | 1 | 2 | 3 | 1 | 7 | 17 |
 | window | · | 1 | · | · | · | · | · | 1 |

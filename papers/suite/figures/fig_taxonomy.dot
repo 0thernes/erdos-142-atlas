@@ -7,7 +7,7 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "ZONES.csv" [label="ZONES.csv"]; "Canonical atlas" -> "ZONES.csv";
 "PORTALS.csv" [label="PORTALS.csv"]; "Canonical atlas" -> "PORTALS.csv";
 "CLAIMS.md" [label="CLAIMS.md"]; "Canonical atlas" -> "CLAIMS.md";
-"lab/" [label="lab/\n238 files"]; "Canonical atlas" -> "lab/";
+"lab/" [label="lab/\n244 files"]; "Canonical atlas" -> "lab/";
 "scripts/" [label="scripts/\n46 files"]; "Canonical atlas" -> "scripts/";
 "lean/" [label="lean/\n9 files"]; "Canonical atlas" -> "lean/";
 "docs/" [label="docs/\n30 files"]; "Canonical atlas" -> "docs/";

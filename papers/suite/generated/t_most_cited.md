@@ -5,7 +5,7 @@ Table: The register ids most often named by other findings rows. Source: `FINDIN
 | C13 | 8 | b-file licence: OEIS data is CC BY-SA 4.0 (OEIS End-User License Agreement), not CC-BY-NC… |
 | C18 | 7 | No RG iteration. |
 | B03 | 6 | 1/9 frontier outdated; Raghavan 1/6. |
-| MC02 | 5 | No exact value of the cyclic Roth function cap_3(Z_p) existed in the atlas, so there was… |
+| MC02 | 5 | MCode attempted all 58 periods from 3 through 60, and separately period 177. HiGHS return… |
 | C01 | 4 | 20-term plateau N=174..193/40. |
 | GR97 | 4 | 'Google AI Search Ideas.txt' claims at L303, 354, 450, 933, 951, 2446, 2647, 2743, 3013,… |
 | AGRD1 | 3 | The new 23-site rational dual yields limiting density at most 109452849/230000000, strict… |

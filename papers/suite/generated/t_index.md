@@ -13,7 +13,7 @@ Table: Subject index: the numbered sections of each paper whose text matches the
 | Lasserre / PSD lift | 3, 5.4, 6.3, 7, 10, 11.1, 11.2 | 4.1, 6 | · | 1.1 |
 | strict-prefix method | 5.1, 6.1, 10, 11.2 | 4.1, 5.1 | · | 1.1, 1.2 |
 | certificate | 1.4, 4, 5.1, 5.2, 5.4, 5.8, 6.1, 6.3, 7, 8.5, 9, 10 … | 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.3, 5.1, 5.3, 6, 8, 9 … | 3.1 | 7 |
-| Lean / Mathlib | 1.3, 2.1, 4, 5.3, 5.8, 6.4, 7, 8.3, 9, 10, 11.3, 11.4 … | 1.2, 3.1, 4.1, 4.2, 5.1, 5.3, 6, 7.1, 8, 9, 10 | 1.1 | · |
+| Lean / Mathlib | 1.3, 2.1, 4, 5.3, 5.7, 5.8, 6.4, 7, 8.3, 9, 10, 11.4 … | 1.2, 3.1, 4.1, 4.2, 5.1, 5.3, 6, 7.1, 8, 9, 10 | 1.1 | · |
 | log-concavity | 3, 6.4, 7, 8.3, 11.1 | 6 | 4 | 1.1, 4 |
 | saturation | 3, 5.6, 6.4, 10 | 5.1 | · | 1.1 |
 | Heisenberg group | 3, 5.8, 6.4, 7, 10 | · | · | 1.1 |
@@ -37,6 +37,6 @@ Table: Subject index: the numbered sections of each paper whose text matches the
 | licence (Apache-2.0) | 8.5, 10, 13 | 2.1, 7.3, 9 | · | 4 |
 | risk | 11, 11.4, 12 | 5.3 | 1.2 | 5 |
 | threats to validity | 12 | 8 | · | · |
-| falsification | · | 2.4, 6 | · | · |
+| falsification | · | 2.4, 3.1, 6 | · | · |
 | peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.5, 11.1, 11.4, 13 | 1.2, 8, 9 | 3.1, 3.2 | 5 |
 | AI use and disclosure | 1.3, 2.1, 5.5, 7, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13 | 1.2, 1.3, 2.1, 5.2, 5.3, 8, 9, 10 | · | 3, 5, 7 |

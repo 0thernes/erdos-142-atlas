@@ -12,7 +12,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 ## Abstract
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.4.0, build commit `26b0d9c`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,530 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.4.0, build commit `60ef2ff8a0cc260415331967cc8428cf3bef3e88`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,522 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -33,9 +33,9 @@ preprint claims exponent $`1/6`$ up to a $`\log\log`$ factor (Raghavan
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 513 findings rows, a bound zoo of 120 entries,
+At this release it holds 515 findings rows, a bound zoo of 121 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 186 commits.
+between seats, and 190 commits.
 
 **What is new, and how new.** Everything new is finite or method-level
 (\[P1, §7\]): exact bounded-difference densities $`\beta_3(D)`$ through
@@ -194,17 +194,18 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,530 tracked files at build commit `26b0d9c`. Table
-3 counts them by top-level directory; Table 4 names the files a reader
-is most likely to need. P4 describes how they relate.
+The repository has 1,522 tracked files at build commit
+`60ef2ff8a0cc260415331967cc8428cf3bef3e88`. Table 3 counts them by
+top-level directory; Table 4 names the files a reader is most likely to
+need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
 | `erdos142-opus-computation`  | 263   |
-| `lab`                        | 238   |
+| `lab`                        | 244   |
 | `grok-dossier`               | 210   |
 | `"research_notes`            | 186   |
-| `papers`                     | 152   |
+| `papers`                     | 138   |
 | `neon4-dossier`              | 109   |
 | `(root files)`               | 74    |
 | `scripts`                    | 46    |
@@ -355,7 +356,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | Lasserre / PSD lift | 3, 5.4, 6.3, 7, 10, 11.1, 11.2 | 4.1, 6 | · | 1.1 |
 | strict-prefix method | 5.1, 6.1, 10, 11.2 | 4.1, 5.1 | · | 1.1, 1.2 |
 | certificate | 1.4, 4, 5.1, 5.2, 5.4, 5.8, 6.1, 6.3, 7, 8.5, 9, 10 … | 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.3, 5.1, 5.3, 6, 8, 9 … | 3.1 | 7 |
-| Lean / Mathlib | 1.3, 2.1, 4, 5.3, 5.8, 6.4, 7, 8.3, 9, 10, 11.3, 11.4 … | 1.2, 3.1, 4.1, 4.2, 5.1, 5.3, 6, 7.1, 8, 9, 10 | 1.1 | · |
+| Lean / Mathlib | 1.3, 2.1, 4, 5.3, 5.7, 5.8, 6.4, 7, 8.3, 9, 10, 11.4 … | 1.2, 3.1, 4.1, 4.2, 5.1, 5.3, 6, 7.1, 8, 9, 10 | 1.1 | · |
 | log-concavity | 3, 6.4, 7, 8.3, 11.1 | 6 | 4 | 1.1, 4 |
 | saturation | 3, 5.6, 6.4, 10 | 5.1 | · | 1.1 |
 | Heisenberg group | 3, 5.8, 6.4, 7, 10 | · | · | 1.1 |
@@ -379,7 +380,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | licence (Apache-2.0) | 8.5, 10, 13 | 2.1, 7.3, 9 | · | 4 |
 | risk | 11, 11.4, 12 | 5.3 | 1.2 | 5 |
 | threats to validity | 12 | 8 | · | · |
-| falsification | · | 2.4, 6 | · | · |
+| falsification | · | 2.4, 3.1, 6 | · | · |
 | peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.5, 11.1, 11.4, 13 | 1.2, 8, 9 | 3.1, 3.2 | 5 |
 | AI use and disclosure | 1.3, 2.1, 5.5, 7, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13 | 1.2, 1.3, 2.1, 5.2, 5.3, 8, 9, 10 | · | 3, 5, 7 |
 

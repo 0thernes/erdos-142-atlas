@@ -12,7 +12,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 ## Abstract
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.4.0: 33 sweep items, 32 consolidated errata, 53 distinct conflicts, 513 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.4.0: 33 sweep items, 32 consolidated errata, 53 distinct conflicts, 515 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -79,7 +79,7 @@ not yet worked. Table 2 and Figure 1 give the counts.
 | sweep items        | 33    | 19     | 12         | 2    | 29                   |
 | errata             | 32    | 19     | 13         | 0    | 16                   |
 | conflicts (unique) | 53    | 51     | 2          | 0    | 39 (6 counted twice) |
-| findings rows      | 513   | 137    | —          | 376  | 376                  |
+| findings rows      | 515   | 140    | —          | 375  | 376                  |
 | Alex-only actions  | 8     | 0      | 0          | 8    | 8                    |
 
 Register parts at this build against the v0.3.7 baseline. Closed =
@@ -107,7 +107,7 @@ owner and class.
 | Astra lane | 3 | · | 1 | 2 | · | · | 6 | 1 | · | 6 | 19 |
 | Atlas owners (original register) | 20 | 2 | 24 | 5 | 6 | 4 | 57 | 7 | 25 | 1 | 151 |
 | Grok | 9 | 2 | 13 | 9 | 1 | 43 | 25 | 4 | 32 | 13 | 151 |
-| MCode lane | 3 | 1 | 2 | 5 | · | 8 | 6 | 1 | 1 | 4 | 31 |
+| MCode lane | 3 | 1 | 2 | 5 | · | 8 | 5 | 1 | 1 | 4 | 30 |
 | Neon lane | 2 | 1 | 1 | 1 | · | 8 | 6 | · | · | · | 19 |
 | Shared (novelty gate) | · | · | · | · | · | · | · | · | 1 | · | 1 |
 | Unattributed (shared scripts/gen_tables.py) | · | · | · | · | · | · | 4 | · | · | · | 4 |
@@ -269,7 +269,6 @@ Sources: `seats/CONFLICTS.tsv`, `seats/grok-google-ai-conflicts.tsv`,
 | CP20 | convention | fixed | Fixed at v0.3.6: .gitignore un-ignores evidence logs. |
 | CP21 | convention | fixed | Fixed at v0.3.6: just clean removes caches only. |
 | CP22 | value | decided | Closed by derivation (GR90): cap_3(Z_p)/p \<= 8/27 \< 6/19 for p \>= 20. Residual: the mcode white-paper sentence (MCode lane). |
-| CP23 | logic | handed off | lean/Erdos142Patched.lean comments say ‘single sorry’ and ‘truncation is harmless’; there are two sorries and the truncation is not RelOne-related. Owners fix the comments. |
 | CP24 | version | fixed | Tags v0.3.5, v0.3.6, v0.3.7 and v0.4.0 exist with GitHub Releases; VERSION is 0.4.0. |
 | CP25 | value | decided | Grok’s resolution adopted: A3 is refuted at the construction level; T4 stays open. Residual text: Google-AI lane (edits pending on Z:). |
 | CP26 | citation | decided | Describe EHPS from the paper; the digit-weight search is an unrelated idea. Residual text: Google-AI lane. |
@@ -380,8 +379,8 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`26b0d9c9ea289b523b9a45eb59c049e4508c2c12`. The release tag also
-contains the rendered papers and finalized manifests.
+`60ef2ff8a0cc260415331967cc8428cf3bef3e88`. The source commit identifies
+the input artifacts for this rendering.
 
 **Register inputs.**
 
@@ -394,17 +393,17 @@ contains the rendered papers and finalized manifests.
 - `grok-dossier/resolutions.tsv`\
   `1ab21ee90090dea1f31b8133e4b5b67b5e73af61d19c987b3a1385db238352e8`
 - `seats/CONFLICTS.tsv`\
-  `de1aa726cbe11d487d1a76f34277c64107e0b110124677233d4756d82e892227`
+  `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`\
-  `278c0c3ece4941306b85e685f893fa1b18bf13fb3b3c88a42775e91aaffc6d64`
+  `a917388cf61b990ae7abd9731bd0aded5520a45ff1d7af6211a12c83cc3ae46b`
 
 **Generators.**
 
 - `grok-dossier/tools/make_open_issues.py`\
   `4a35a39031a37e5a4928bcd19561176be1348ba70166ad869cb1f9b12d43cfd0`
 - `papers/suite/tools/suite_data.py`\
-  `aa9f2a94d2e371e3a9a99ef2218e92b9dab7167352e0e4c167b1120420f86df9`
+  `24d9b420aa32ebc2b0872a2de8f36d1d3981c9d4ee7214ff6a476dd8cdefba86`
 
-**Build environment.** pandoc 3.14, xelatex unavailable, dot - graphviz
+**Build environment.** pandoc 3.14, Tectonic 0.17.0, dot - graphviz
 version 16.1.2 (20261121.0218), Python 3.12.10. Rebuild with
 `python papers/suite/build.py`.

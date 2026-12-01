@@ -27,7 +27,6 @@ Table: Every conflict whose source row is not closed, with the v0.4.0 decision. 
 | CP20 | convention | fixed | Fixed at v0.3.6: .gitignore un-ignores evidence logs. |
 | CP21 | convention | fixed | Fixed at v0.3.6: just clean removes caches only. |
 | CP22 | value | decided | Closed by derivation (GR90): cap_3(Z_p)/p <= 8/27 < 6/19 for p >= 20. Residual: the mcode white-paper sentence (MCode lane). |
-| CP23 | logic | handed off | lean/Erdos142Patched.lean comments say 'single sorry' and 'truncation is harmless'; there are two sorries and the truncation is not RelOne-related. Owners fix the comments. |
 | CP24 | version | fixed | Tags v0.3.5, v0.3.6, v0.3.7 and v0.4.0 exist with GitHub Releases; VERSION is 0.4.0. |
 | CP25 | value | decided | Grok's resolution adopted: A3 is refuted at the construction level; T4 stays open. Residual text: Google-AI lane (edits pending on Z:). |
 | CP26 | citation | decided | Describe EHPS from the paper; the digit-weight search is an unrelated idea. Residual text: Google-AI lane. |
