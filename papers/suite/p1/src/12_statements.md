@@ -15,7 +15,7 @@
 
 **Competing interests.** None. No funding, no employer, no commercial entity.
 
-**Data and code availability.** Everything is in `github.com/0thernes/erdos-142-atlas` at tag `v0.4.0` under the Apache License 2.0 (`LICENSE`, `NOTICE`, `REUSE.toml`; the owner relicensed the repository from MIT/CC-BY-4.0 at v0.4.0, and earlier tags keep their terms). Third-party data and code keep their licences (`NOTICE`, `THIRD_PARTY_NOTICES.md`). OEIS data are CC BY-SA 4.0.
+**Data and code availability.** The source revision printed in Appendix A identifies the data and code for this rendering in `github.com/0thernes/erdos-142-atlas`. The repository uses the Apache License 2.0 (`LICENSE`, `NOTICE`, `REUSE.toml`; the owner relicensed the repository from MIT/CC-BY-4.0 at v0.4.0, and earlier tags keep their terms). Third-party data and code keep their licences (`NOTICE`, `THIRD_PARTY_NOTICES.md`). OEIS data are CC BY-SA 4.0.
 
 **Prompts and logs.** The seats' working logs are in `seats/`, `opus-dossier/cross_model_audit/logs/`, `grok-dossier/tsotchke-lab/results/` and the commit history. No archival DOI or Software Heritage identifier has been minted yet (open item; see `docs/GROK_COMPLIANCE_REPORT.md`).
 
