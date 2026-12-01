@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 562,
-    "merged_claims": 562,
+    "input_claims": 563,
+    "merged_claims": 563,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 545,
+      "in": 546,
       "out": 15,
       "unknown": 0,
       "conflict": 2
@@ -494,7 +494,7 @@
   ],
   "stratification": {
     "counts": {
-      "object": 238,
+      "object": 239,
       "construction": 53,
       "asymptotic": 117,
       "meta": 154
@@ -18584,6 +18584,41 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "2593866839659f79807f21882618eeb0050bbaab874babd432881c3c56ce5cb4",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AIMAX",
+      "seat": "GLM",
+      "zone": "Unknown",
+      "cls": "gap",
+      "statement": "In the patched interval model, for every positive progression length and every interval length, the recursive extremal value is attained and bounds the cardinality of every admissible subset.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/out/lean_axioms.log",
+        "lean/IntervalMaximum.lean: r_is_interval_maximum, interval_r_attained, interval_length_le_r"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:AIMAX",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "2a1a70f9e71c7bede40546f60c1814f7ee81ea3c609da6d553bcb68f679ef816",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

@@ -49,4 +49,4 @@ try {
 }
 ```
 
-Three mutations exercised the proof dependencies in fresh Lean sessions. Lowering the uniform boundary constant from eight to seven broke the small-interval proof. Replacing period mask 45 by mask 51 broke `witness_legal`. Removing the length-five exception from `maximum_formula` failed at the five-site equality witness. A separate dynamic program tracking the previous six binary sites also matched the formula for every length from zero through 700.
+Three mutations exercised the proof dependencies in fresh Lean sessions. Lowering the uniform boundary constant from eight to seven broke the small-interval proof. Replacing period mask 45 by mask 51 broke `witness_legal`. Removing the length-five exception from `maximum_formula` failed at the five-site equality witness. A separate dynamic program tracking the previous six binary sites matched the formula for every length from zero through 700. Run `python -B lab/tests/test_one_three_maximum.py` from the repository root to repeat that comparison. [Independent finite recurrence](../tests/test_one_three_maximum.py)

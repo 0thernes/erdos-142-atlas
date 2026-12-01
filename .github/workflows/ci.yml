@@ -203,6 +203,7 @@ jobs:
         working-directory: lean
         run: |
           lake build
+          lake env leanchecker IntervalMaximum
           lake env lean -DwarningAsError=true VerifyAxioms.lean > "$RUNNER_TEMP/formula-axioms.txt"
           diff -u ../lab/out/lean_axioms.log "$RUNNER_TEMP/formula-axioms.txt"
       - name: Check frontier theorems, axiom reports and a false walk claim

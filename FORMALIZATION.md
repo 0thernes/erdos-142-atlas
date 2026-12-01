@@ -4,6 +4,7 @@ The atlas uses Lean both to audit the formulation of Erdős #142 and to prove au
 
 | Lean declaration | Mathematical content | Evidence supplied separately |
 |---|---|---|
+| `Erdos142Patched.r_is_interval_maximum` | For every $N$ and $k\ge1$, an admissible subset of $[0,N)$ has exactly $r(k,N)$ sites, and every admissible subset has at most that many. | Both directions follow from the recursion in the patched model. [Maximum proof](lean/IntervalMaximum.lean) · [Axiom audit](lab/out/lean_axioms.log) |
 | `CosetCounterexample.heisenberg_four_counterexample`, `heisenberg_counterexample` and `seven_bad_and_good` | In the order-64 Heisenberg group, explicit four- and five-term progressions satisfy the corresponding cardinality bound on every cyclic coset. In the cyclic group of order seven, two three-element sets passing the same bounds differ in whether they contain a triple. | Lean checks the cyclic capacities, the witnesses and the inequalities over all starts and increments. [Formal counterexamples](lab/astra_heisenberg/CosetCounterexample.lean) · [Independent enumeration](lab/astra_heisenberg/coset_cuts.py) |
 | `SparseSteps.OneThree.maximum_formula` | For triples with prescribed steps 1 and 3, the exact maximum at length $n$ is $\lceil 4n/7\rceil$ except at $n=5$, where it is 4. | The finite upper and lower bounds are both proved. [Theorem](lab/sparse_formal/OneThreeDensity.lean) |
 | `HeisenbergFive.support_multiplicity` | Each of the 512 five-point supports has exactly two ordered listings. | The kernel also checks completeness and injectivity of the enumeration. [Classification](lab/astra_heisenberg/FiveTermIncrements.lean) |
@@ -19,7 +20,7 @@ These files use Lean 4.35.0 and the standard library. The Heisenberg maxima are 
 
 ## 1. The upstream statement
 
-`FormalConjectures/ErdosProblems/142.lean` (commit in use: the file imported by the repo; the vacuity proof copies definitions from `FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean` at commit `b33be91e8e889f85f7de0506442871927212ab35`):
+At the audited upstream revision, both the proposed asymptotic equivalent and the order-of-magnitude answer take $k$ as an argument. Each is a function of the interval length once $k$ is fixed. [Pinned problem statement](https://github.com/google-deepmind/formal-conjectures/blob/b33be91e8e889f85f7de0506442871927212ab35/FormalConjectures/ErdosProblems/142.lean)
 
 ```lean
 noncomputable abbrev r := Set.IsAPOfLengthFree.maxCard
@@ -67,19 +68,17 @@ theorem isAPOfLengthFree_zero (s : Set α) : IsAPOfLengthFree s 0 := by
   exact zero_le_one
 ```
 
-**Interpretation.** The literal upstream statement is a *template*. Replacing the `sorry`-valued `answer` by `r k` makes it a one-line theorem. The mathematical content lives in the informal convention that the answer must be an explicit formula; Lean does not encode that convention. The existential reading is also trivially true. The `k=0` case is degenerate (`maxCard 0 N = N`; `IsAPOfLengthFree s 0` always holds).
-
-**What the vacuity proof does not say.** It does not say the problem is trivial; it says the *formal statement* is under-specified. The mathematical problem is real; the formalisation needs a formula class.
+For each fixed $k$, substituting $r_k$ itself for the answer gives equivalence by reflexivity. The upstream project already excludes tautological answers by convention. The local formula grammar makes one possible restriction explicit and checkable. The earlier issue about an answer missing its $k$ parameter had already been corrected at the audited revision. [Opus provenance and prior reports](opus-dossier/DOSSIER_ROUND3.md) · [Pinned statement](https://github.com/google-deepmind/formal-conjectures/blob/b33be91e8e889f85f7de0506442871927212ab35/FormalConjectures/ErdosProblems/142.lean)
 
 ---
 
-## 3. The bugs (verified by reading the files)
+## 3. Interpretation of the upstream declarations
 
-| ID | Class | Bug | Fix |
+| ID | Class | Observation | Local treatment |
 |---|---|---|---|
 | F01 | bug | `erdos_142 (k : ℕ)` lacks `3 ≤ k`; k=0,1,2 degenerate | add `3 ≤ k` (or `2 < k`) |
-| F02 | hole | `answer` is `sorry`; `answer := r` trivialises | formula-class constraint |
-| F03 | hole | The quotient characterization uses eventual nonvanishing. Eventual positivity of the target transfers under equivalence. | [Checked distinction](seats/astra-formula-audit.md) |
+| F02 | specification | Reflexivity accepts the tautological substitution at the level of types. The upstream convention requires an informative answer. | An explicit expression grammar |
+| F03 | proved | The quotient characterization uses eventual nonvanishing. Eventual positivity of the extremal function transfers to every equivalent candidate. | [Proof in the real-valued model](seats/astra-formula-audit.md) |
 | F04 | bug | `variants.isTheta` lacks `3 ≤ k` | add `3 ≤ k` |
 | F05 | issue | `variants.lower` uses `1 < k`; main uses none | unify the hypothesis |
 | F06 | issue | `answer` codomain `ℕ → ℝ`, not `ℝ≥0` | check/document |
@@ -148,6 +147,8 @@ A standalone zero-Mathlib Lean 4.35.0 project (`lean/`) containing the patched s
   - `relOne_zero_iff` characterizes equivalence to the zero candidate exactly as eventual vanishing of the target.
   - `candidate_eventually_pos` proves eventual positivity of every equivalent candidate for $r_k$ when $k\ge2$.
 - The general conjecture `erdos_142_patched` has one explicit admission. Its three-term specialization invokes that declaration. Both accordingly report `sorryAx`. The auxiliary lemmas above use only standard Lean axioms. [Source](lean/Erdos142Patched.lean) · [Declaration-by-declaration audit](lab/out/lean_axioms.log)
+
+The local and upstream predicates make different choices at the smallest lengths. Locally an occupied site already supplies a one-term progression, so $r_1(N)=0$. At length zero even the empty list fails the local avoidance predicate. Upstream, the conclusion `l ≤ 1` makes every set admissible at these two lengths. The $k\ge3$ research question lies entirely within the shared nondegenerate range. [Formal boundary cases](lean/IntervalMaximum.lean) · [Upstream predicate](opus-dossier/lean/Opus142Vacuity.lean)
 
 ### Relation to Astra's `FormulaAudit` (dedupe)
 

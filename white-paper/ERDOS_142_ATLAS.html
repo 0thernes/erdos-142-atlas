@@ -1439,6 +1439,11 @@ This is the concrete implementation of the "keep all gaps" rule: same value, dif
 </thead>
 <tbody>
 <tr>
+<td><code>Erdos142Patched.r_is_interval_maximum</code></td>
+<td>For every <math data-tex="N" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> and <math data-tex="k\ge1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02265;</mo><mn>1</mn></mrow></math>, an admissible subset of <math data-tex="[0,N)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math> has exactly <math data-tex="r(k,N)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo>&#x0002C;</mo><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math> sites, and every admissible subset has at most that many.</td>
+<td>Both directions follow from the recursion in the patched model. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lean/IntervalMaximum.lean">Maximum proof</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/out/lean_axioms.log">Axiom audit</a></td>
+</tr>
+<tr>
 <td><code>CosetCounterexample.heisenberg_four_counterexample</code>, <code>heisenberg_counterexample</code> and <code>seven_bad_and_good</code></td>
 <td>In the order-64 Heisenberg group, explicit four- and five-term progressions satisfy the corresponding cardinality bound on every cyclic coset. In the cyclic group of order seven, two three-element sets passing the same bounds differ in whether they contain a triple.</td>
 <td>Lean checks the cyclic capacities, the witnesses and the inequalities over all starts and increments. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/CosetCounterexample.lean">Formal counterexamples</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/coset_cuts.py">Independent enumeration</a></td>
@@ -1483,7 +1488,7 @@ This is the concrete implementation of the "keep all gaps" rule: same value, dif
 <p>These files use Lean 4.35.0 and the standard library. The Heisenberg maxima are unconditional finite theorems. In the cyclic comparison, repeating a period removes the constant error in each interval inequality. At period 13 the cutoff-12 bound yields at most four occupied sites. Lean checks the period-19 witness directly. The asymptotic formula itself remains an open declaration. <a href="#1-the-upstream-statement">Upstream statement and vacuity audit</a></p>
 <hr />
 <h2 id="1-the-upstream-statement">1. The upstream statement</h2>
-<p><code>FormalConjectures/ErdosProblems/142.lean</code> (commit in use: the file imported by the repo; the vacuity proof copies definitions from <code>FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean</code> at commit <code>b33be91e8e889f85f7de0506442871927212ab35</code>):</p>
+<p>At the audited upstream revision, both the proposed asymptotic equivalent and the order-of-magnitude answer take <math data-tex="k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> as an argument. Each is a function of the interval length once <math data-tex="k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> is fixed. <a href="https://github.com/google-deepmind/formal-conjectures/blob/b33be91e8e889f85f7de0506442871927212ab35/FormalConjectures/ErdosProblems/142.lean">Pinned problem statement</a></p>
 <pre><code class="language-lean">noncomputable abbrev r := Set.IsAPOfLengthFree.maxCard
 
 def erdos_142.answer (k : ℕ) : ℕ → ℝ := sorry
@@ -1520,17 +1525,16 @@ theorem isAPOfLengthFree_zero (s : Set α) : IsAPOfLengthFree s 0 := by
   intro _ _ _
   exact zero_le_one
 </code></pre>
-<p><strong>Interpretation.</strong> The literal upstream statement is a <em>template</em>. Replacing the <code>sorry</code>-valued <code>answer</code> by <code>r k</code> makes it a one-line theorem. The mathematical content lives in the informal convention that the answer must be an explicit formula; Lean does not encode that convention. The existential reading is also trivially true. The <code>k=0</code> case is degenerate (<code>maxCard 0 N = N</code>; <code>IsAPOfLengthFree s 0</code> always holds).</p>
-<p><strong>What the vacuity proof does not say.</strong> It does not say the problem is trivial; it says the <em>formal statement</em> is under-specified. The mathematical problem is real; the formalisation needs a formula class.</p>
+<p>For each fixed <math data-tex="k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math>, substituting <math data-tex="r_k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>k</mi></msub></mrow></math> itself for the answer gives equivalence by reflexivity. The upstream project already excludes tautological answers by convention. The local formula grammar makes one possible restriction explicit and checkable. The earlier issue about an answer missing its <math data-tex="k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> parameter had already been corrected at the audited revision. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/opus-dossier/DOSSIER_ROUND3.md">Opus provenance and prior reports</a> · <a href="https://github.com/google-deepmind/formal-conjectures/blob/b33be91e8e889f85f7de0506442871927212ab35/FormalConjectures/ErdosProblems/142.lean">Pinned statement</a></p>
 <hr />
-<h2 id="3-the-bugs-verified-by-reading-the-files">3. The bugs (verified by reading the files)</h2>
+<h2 id="3-interpretation-of-the-upstream-declarations">3. Interpretation of the upstream declarations</h2>
 <table>
 <thead>
 <tr>
 <th>ID</th>
 <th>Class</th>
-<th>Bug</th>
-<th>Fix</th>
+<th>Observation</th>
+<th>Local treatment</th>
 </tr>
 </thead>
 <tbody>
@@ -1542,15 +1546,15 @@ theorem isAPOfLengthFree_zero (s : Set α) : IsAPOfLengthFree s 0 := by
 </tr>
 <tr>
 <td>F02</td>
-<td>hole</td>
-<td><code>answer</code> is <code>sorry</code>; <code>answer := r</code> trivialises</td>
-<td>formula-class constraint</td>
+<td>specification</td>
+<td>Reflexivity accepts the tautological substitution at the level of types. The upstream convention requires an informative answer.</td>
+<td>An explicit expression grammar</td>
 </tr>
 <tr>
 <td>F03</td>
-<td>hole</td>
-<td>The quotient characterization uses eventual nonvanishing. Eventual positivity of the target transfers under equivalence.</td>
-<td><a href="https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-formula-audit.md">Checked distinction</a></td>
+<td>proved</td>
+<td>The quotient characterization uses eventual nonvanishing. Eventual positivity of the extremal function transfers to every equivalent candidate.</td>
+<td><a href="https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-formula-audit.md">Proof in the real-valued model</a></td>
 </tr>
 <tr>
 <td>F04</td>
@@ -1633,6 +1637,7 @@ theorem isAPOfLengthFree_zero (s : Set α) : IsAPOfLengthFree s 0 := by
 <li><code>candidate_eventually_pos</code> proves eventual positivity of every equivalent candidate for <math data-tex="r_k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>k</mi></msub></mrow></math> when <math data-tex="k\ge2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math>.</li>
 <li>The general conjecture <code>erdos_142_patched</code> has one explicit admission. Its three-term specialization invokes that declaration. Both accordingly report <code>sorryAx</code>. The auxiliary lemmas above use only standard Lean axioms. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lean/Erdos142Patched.lean">Source</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/out/lean_axioms.log">Declaration-by-declaration audit</a></li>
 </ul>
+<p>The local and upstream predicates make different choices at the smallest lengths. Locally an occupied site already supplies a one-term progression, so <math data-tex="r_1(N)=0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>. At length zero even the empty list fails the local avoidance predicate. Upstream, the conclusion <code>l ≤ 1</code> makes every set admissible at these two lengths. The <math data-tex="k\ge3" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02265;</mo><mn>3</mn></mrow></math> research question lies entirely within the shared nondegenerate range. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lean/IntervalMaximum.lean">Formal boundary cases</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/opus-dossier/lean/Opus142Vacuity.lean">Upstream predicate</a></p>
 <h3 id="relation-to-astras-formulaaudit-dedupe">Relation to Astra's <code>FormulaAudit</code> (dedupe)</h3>
 <p>Astra's seat report <code>seats/astra-formula-audit.md</code> (Mathlib, against the host formal-conjectures checkout) goes further on the class question and <strong>supersedes part of P10's motivation</strong>:</p>
 <ol>
@@ -4832,6 +4837,7 @@ five-site supports. Exactly two ordered progressions have each support. The
 Lean declarations use the same group multiplication as
 the extremal theorem.
 <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/FiveTerm.lean">Extremal theorems</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/FiveTermIncrements.lean">Increment classification</a></p>
+<p><strong>What the unrestricted maximum counts.</strong> The patched Lean model defines <math data-tex="r_k(N)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math> recursively. For every <math data-tex="k\ge1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02265;</mo><mn>1</mn></mrow></math> and every interval length <math data-tex="N" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math>, Lean now proves that some admissible subset has exactly that size and that every admissible subset has at most that size. Removing the endpoint can cost at most one occupied site. The recurrence increases exactly when a witness of the next size exists. For <math data-tex="k\ge2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math>, positivity on every nonempty interval then forces any ratio-one candidate to be eventually positive. The separate question of exhibiting a formula for <math data-tex="k\ge3" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02265;</mo><mn>3</mn></mrow></math> remains open. <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lean/IntervalMaximum.lean">Interval maximum</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lean/Erdos142Patched.lean">Candidate positivity</a> · <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/out/lean_axioms.log">Axiom audit</a></p>
 <p><strong>Three open density challenges.</strong> For <math data-tex="(k,D)=(3,52),(4,22),(5,25)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo>&#x0002C;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>52</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>22</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo>&#x0002C;</mo><mn>25</mn><mo stretchy="false">&#x00029;</mo></mrow></math> the Lean
 targets take a proposed numerator and denominator. Acceptance requires a
 positive denominator and, at every precision, an upper bound for every legal

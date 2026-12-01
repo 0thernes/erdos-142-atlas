@@ -915,6 +915,11 @@ add("ACDENS", "gap", "D-flow",
     "lab/atlas_review_20261130/CutoffDensity.lean: of_finite_bounds and density_unique",
     "Supply explicit fractions meeting the specifications at (3,52), (4,22) and (5,25).", "accepted", "proof-checked")
 
+add("AIMAX", "gap", "Unknown",
+    "In the patched interval model, for every positive progression length and every interval length, the recursive extremal value is attained and bounds the cardinality of every admissible subset.",
+    "lean/IntervalMaximum.lean: r_is_interval_maximum, interval_r_attained, interval_length_le_r; lab/out/lean_axioms.log",
+    "The asymptotic formula for fixed k at least three remains open.", "accepted", "proof-checked")
+
 add("MC29", "problem", "Strange",
     "COMB-044 proposed equivalence between progression avoidance and cyclic coset cardinality bounds. The forward implication holds; the converse fails even in H_4 for k=4,5. Five consecutive powers of (1,1,0) pass every k=5 occupancy row while containing a forbidden progression. The order-64 objective values agreed with independently established maxima. On order-five cosets the count criterion is sufficient for k=4 and k=5.",
     "COMB-044 local solver and result hashes: lab/astra_heisenberg/coset_relaxation.md; CosetCounterexample.lean; CosetRelaxation.lean; ACOS29; MCB17",

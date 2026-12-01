@@ -12,6 +12,7 @@
 | File | What it does | Status |
 |---|---|---|
 | `Erdos142Patched.lean` | A proposed formula grammar for fixed `k ≥ 3`. Every equivalent candidate is eventually positive. | One `sorry` marks the general open formula conjecture. The three-term case specializes that same assumption. |
+| `IntervalMaximum.lean` | The recurrence computes exactly the largest size of a progression-free subset of $[0,N)$ for every $k\ge1$. | Lean proves attainment and the upper bound over all admissible subsets, independently of the formula conjecture. |
 | `FiniteFrontier.lean` | decidable finite facts: the period-28 word is 3-AP-free through step 27 and fails at 28; the period-52 word is free through 51 and fails at 52; densities 2/7 and 3/13; selected small opposite-regime values | builds; `decide`, `propext` only |
 | `VerifyFiniteAxioms.lean` | `#print axioms` for every finite theorem | prints `[propext]` or no axioms |
 

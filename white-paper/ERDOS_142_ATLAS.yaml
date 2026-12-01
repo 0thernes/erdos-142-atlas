@@ -1271,7 +1271,10 @@ sections:
 - heading: Appendix D — Formalisation audit and the P10 Lean artifact
   body: "The atlas uses Lean both to audit the formulation of Erdős #142 and to prove auxiliary results. The following statements\
     \ have different mathematical inputs. Each link leads to the declaration with its complete hypotheses.\n\n| Lean declaration\
-    \ | Mathematical content | Evidence supplied separately |\n|---|---|---|\n| `CosetCounterexample.heisenberg_four_counterexample`,\
+    \ | Mathematical content | Evidence supplied separately |\n|---|---|---|\n| `Erdos142Patched.r_is_interval_maximum` |\
+    \ For every $N$ and $k\\ge1$, an admissible subset of $[0,N)$ has exactly $r(k,N)$ sites, and every admissible subset\
+    \ has at most that many. | Both directions follow from the recursion in the patched model. [Maximum proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/IntervalMaximum.lean)\
+    \ · [Axiom audit](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/out/lean_axioms.log) |\n| `CosetCounterexample.heisenberg_four_counterexample`,\
     \ `heisenberg_counterexample` and `seven_bad_and_good` | In the order-64 Heisenberg group, explicit four- and five-term\
     \ progressions satisfy the corresponding cardinality bound on every cyclic coset. In the cyclic group of order seven,\
     \ two three-element sets passing the same bounds differ in whether they contain a triple. | Lean checks the cyclic capacities,\
@@ -1305,8 +1308,8 @@ sections:
     \ cyclic comparison, repeating a period removes the constant error in each interval inequality. At period 13 the cutoff-12\
     \ bound yields at most four occupied sites. Lean checks the period-19 witness directly. The asymptotic formula itself\
     \ remains an open declaration. [Upstream statement and vacuity audit](#1-the-upstream-statement)\n\n\n## 1. The upstream\
-    \ statement\n\n`FormalConjectures/ErdosProblems/142.lean` (commit in use: the file imported by the repo; the vacuity proof\
-    \ copies definitions from `FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean` at commit `b33be91e8e889f85f7de0506442871927212ab35`):\n\
+    \ statement\n\nAt the audited upstream revision, both the proposed asymptotic equivalent and the order-of-magnitude answer\
+    \ take $k$ as an argument. Each is a function of the interval length once $k$ is fixed. [Pinned problem statement](https://github.com/google-deepmind/formal-conjectures/blob/b33be91e8e889f85f7de0506442871927212ab35/FormalConjectures/ErdosProblems/142.lean)\n\
     \n```lean\nnoncomputable abbrev r := Set.IsAPOfLengthFree.maxCard\n\ndef erdos_142.answer (k : ℕ) : ℕ → ℝ := sorry\n\n\
     @[category research open, question value, AMS 11]\ntheorem erdos_142 (k : ℕ) : (fun N => (r k N : ℝ)) ~[atTop] erdos_142.answer\
     \ k := by\n  sorry\n```\n\nVariants:\n\n```lean\ntheorem erdos_142.variants.lower (k : ℕ) (hk : 1 < k) :\n    (fun N =>\
@@ -1318,16 +1321,16 @@ sections:
     \  IsEquivalent.refl\n\ntheorem erdos_142_exists_answer (k : ℕ) :\n    ∃ f : ℕ → ℝ, (fun N => (r k N : ℝ)) ~[atTop] f\
     \ :=\n  ⟨_, IsEquivalent.refl⟩\n\ntheorem erdos_142_isTheta_with_tautological_answer (k : ℕ) :\n    (fun N => (r k N :\
     \ ℝ)) =Θ[atTop] (fun N => (r k N : ℝ)) :=\n  Asymptotics.isTheta_refl _ _\n\ntheorem isAPOfLengthFree_zero (s : Set α)\
-    \ : IsAPOfLengthFree s 0 := by\n  intro _ _ _\n  exact zero_le_one\n```\n\n**Interpretation.** The literal upstream statement\
-    \ is a *template*. Replacing the `sorry`-valued `answer` by `r k` makes it a one-line theorem. The mathematical content\
-    \ lives in the informal convention that the answer must be an explicit formula; Lean does not encode that convention.\
-    \ The existential reading is also trivially true. The `k=0` case is degenerate (`maxCard 0 N = N`; `IsAPOfLengthFree s\
-    \ 0` always holds).\n\n**What the vacuity proof does not say.** It does not say the problem is trivial; it says the *formal\
-    \ statement* is under-specified. The mathematical problem is real; the formalisation needs a formula class.\n\n\n## 3.\
-    \ The bugs (verified by reading the files)\n\n| ID | Class | Bug | Fix |\n|---|---|---|---|\n| F01 | bug | `erdos_142\
-    \ (k : ℕ)` lacks `3 ≤ k`; k=0,1,2 degenerate | add `3 ≤ k` (or `2 < k`) |\n| F02 | hole | `answer` is `sorry`; `answer\
-    \ := r` trivialises | formula-class constraint |\n| F03 | hole | The quotient characterization uses eventual nonvanishing.\
-    \ Eventual positivity of the target transfers under equivalence. | [Checked distinction](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-formula-audit.md)\
+    \ : IsAPOfLengthFree s 0 := by\n  intro _ _ _\n  exact zero_le_one\n```\n\nFor each fixed $k$, substituting $r_k$ itself\
+    \ for the answer gives equivalence by reflexivity. The upstream project already excludes tautological answers by convention.\
+    \ The local formula grammar makes one possible restriction explicit and checkable. The earlier issue about an answer missing\
+    \ its $k$ parameter had already been corrected at the audited revision. [Opus provenance and prior reports](https://github.com/0thernes/erdos-142-atlas/blob/main/opus-dossier/DOSSIER_ROUND3.md)\
+    \ · [Pinned statement](https://github.com/google-deepmind/formal-conjectures/blob/b33be91e8e889f85f7de0506442871927212ab35/FormalConjectures/ErdosProblems/142.lean)\n\
+    \n\n## 3. Interpretation of the upstream declarations\n\n| ID | Class | Observation | Local treatment |\n|---|---|---|---|\n\
+    | F01 | bug | `erdos_142 (k : ℕ)` lacks `3 ≤ k`; k=0,1,2 degenerate | add `3 ≤ k` (or `2 < k`) |\n| F02 | specification\
+    \ | Reflexivity accepts the tautological substitution at the level of types. The upstream convention requires an informative\
+    \ answer. | An explicit expression grammar |\n| F03 | proved | The quotient characterization uses eventual nonvanishing.\
+    \ Eventual positivity of the extremal function transfers to every equivalent candidate. | [Proof in the real-valued model](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-formula-audit.md)\
     \ |\n| F04 | bug | `variants.isTheta` lacks `3 ≤ k` | add `3 ≤ k` |\n| F05 | issue | `variants.lower` uses `1 < k`; main\
     \ uses none | unify the hypothesis |\n| F06 | issue | `answer` codomain `ℕ → ℝ`, not `ℝ≥0` | check/document |\n| F07 |\
     \ convention | The upstream natural-number progression predicate checks the cardinality of the generated set. For length\
@@ -1371,6 +1374,11 @@ sections:
     \ general conjecture `erdos_142_patched` has one explicit admission. Its three-term specialization invokes that declaration.\
     \ Both accordingly report `sorryAx`. The auxiliary lemmas above use only standard Lean axioms. [Source](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/Erdos142Patched.lean)\
     \ · [Declaration-by-declaration audit](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/out/lean_axioms.log)\n\
+    \nThe local and upstream predicates make different choices at the smallest lengths. Locally an occupied site already supplies\
+    \ a one-term progression, so $r_1(N)=0$. At length zero even the empty list fails the local avoidance predicate. Upstream,\
+    \ the conclusion `l ≤ 1` makes every set admissible at these two lengths. The $k\\ge3$ research question lies entirely\
+    \ within the shared nondegenerate range. [Formal boundary cases](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/IntervalMaximum.lean)\
+    \ · [Upstream predicate](https://github.com/0thernes/erdos-142-atlas/blob/main/opus-dossier/lean/Opus142Vacuity.lean)\n\
     \n### Relation to Astra's `FormulaAudit` (dedupe)\n\nAstra's seat report `seats/astra-formula-audit.md` (Mathlib, against\
     \ the host formal-conjectures checkout) goes further on the class question and **supersedes part of P10's motivation**:\n\
     \n1. For both formulations, $0$ is equivalent to itself. In the natural-number model the zero candidate works exactly\
@@ -4237,6 +4245,14 @@ sections:
 
     [Extremal theorems](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/FiveTerm.lean) · [Increment
     classification](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_heisenberg/FiveTermIncrements.lean)
+
+
+    **What the unrestricted maximum counts.** The patched Lean model defines $r_k(N)$ recursively. For every $k\ge1$ and every
+    interval length $N$, Lean now proves that some admissible subset has exactly that size and that every admissible subset
+    has at most that size. Removing the endpoint can cost at most one occupied site. The recurrence increases exactly when
+    a witness of the next size exists. For $k\ge2$, positivity on every nonempty interval then forces any ratio-one candidate
+    to be eventually positive. The separate question of exhibiting a formula for $k\ge3$ remains open. [Interval maximum](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/IntervalMaximum.lean)
+    · [Candidate positivity](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/Erdos142Patched.lean) · [Axiom audit](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/out/lean_axioms.log)
 
 
     **Three open density challenges.** For $(k,D)=(3,52),(4,22),(5,25)$ the Lean
@@ -9365,6 +9381,15 @@ findings:
     and any two accepted rational answers agree by cross multiplication.
   evidence: 'lab/atlas_review_20261130/CutoffDensity.lean: of_finite_bounds and density_unique'
   next: Supply explicit fractions meeting the specifications at (3,52), (4,22) and (5,25).
+  status: accepted
+  label: proof-checked
+- id: AIMAX
+  class: gap
+  zone: Unknown
+  finding: In the patched interval model, for every positive progression length and every interval length, the recursive extremal
+    value is attained and bounds the cardinality of every admissible subset.
+  evidence: 'lean/IntervalMaximum.lean: r_is_interval_maximum, interval_r_attained, interval_length_le_r; lab/out/lean_axioms.log'
+  next: The asymptotic formula for fixed k at least three remains open.
   status: accepted
   label: proof-checked
 - id: MC29

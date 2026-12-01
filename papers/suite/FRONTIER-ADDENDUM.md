@@ -112,6 +112,8 @@ Lean declarations use the same group multiplication as
 the extremal theorem.
 [Extremal theorems](../../lab/astra_heisenberg/FiveTerm.lean) · [Increment classification](../../lab/astra_heisenberg/FiveTermIncrements.lean)
 
+**What the unrestricted maximum counts.** The patched Lean model defines $r_k(N)$ recursively. For every $k\ge1$ and every interval length $N$, Lean now proves that some admissible subset has exactly that size and that every admissible subset has at most that size. Removing the endpoint can cost at most one occupied site. The recurrence increases exactly when a witness of the next size exists. For $k\ge2$, positivity on every nonempty interval then forces any ratio-one candidate to be eventually positive. The separate question of exhibiting a formula for $k\ge3$ remains open. [Interval maximum](../../lean/IntervalMaximum.lean) · [Candidate positivity](../../lean/Erdos142Patched.lean) · [Axiom audit](../../lab/out/lean_axioms.log)
+
 **Three open density challenges.** For $(k,D)=(3,52),(4,22),(5,25)$ the Lean
 targets take a proposed numerator and denominator. Acceptance requires a
 positive denominator and, at every precision, an upper bound for every legal
