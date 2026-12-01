@@ -1,0 +1,518 @@
+#!/usr/bin/env python3
+"""Build the GitHub Pages front page from the research dossier.
+
+Source:  reports/Erdős 142 Opus research dossier.md   (Markdown; the single source of truth)
+Output:  site/index.html                               (one self-contained HTML page)
+
+Usage:
+    python site/build_site.py                 write site/index.html
+    python site/build_site.py --check         exit 1 if site/index.html is out of date
+    python site/build_site.py --fragment OUT  also write a body-only fragment for embedding
+
+The build is deterministic: the same report gives byte-identical output, so the
+committed page can be checked against its source. It needs markdown-it-py
+(see site/requirements.txt) and nothing else.
+"""
+import argparse
+import hashlib
+import html
+import re
+import sys
+import urllib.parse
+from pathlib import Path
+
+from markdown_it import MarkdownIt
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "reports" / "Erd\u0151s 142 Opus research dossier.md"
+OUT = ROOT / "site" / "index.html"
+
+REPO_URL = "https://github.com/0thernes/erdos-142-atlas"
+SITE_URL = "https://0thernes.github.io/erdos-142-atlas/"
+PUBLIC_TITLE = "Erd\u0151s #142 Research Dossier"
+DESCRIPTION = ("A research dossier on Erd\u0151s Problem #142, the asymptotic formula for r_k(N): "
+               "the bounds for every k, the 2026 AI claims and their grades, and registers of every "
+               "conflict and gap. AI-assisted, not peer-reviewed.")
+CREDIT = ("A working document of the Erd\u0151s #142 Atlas, built for the repository owner from the work "
+          "of several AI systems. Section 20 says which system did what.")
+SYSTEMS = ("Contributing systems, as declared by the repository owner: Astra 6.2 (GPT, through Codex), "
+           "Fable 5.2 and Opus 5.5 (Claude), Neon 4 (Gemini, through Antigravity), GLM 5.3, DeepSeek and "
+           "other open-weight models (through OpenCode Go), MiniMax 3.1 (MCode) and Grok 4.7 (GrokBot).")
+
+SHORT = {
+    1: "Bottom line", 2: "The problem, exactly", 3: "Frontier tables", 4: "The 2026 AI wave",
+    5: "Does a formula exist?", 6: "The ratio question", 7: "Constructions and walls",
+    8: "Exact values and certificates", 9: "Formalization", 10: "Analogues and portals",
+    11: "Reasoning modes", 12: "The nineteen zones", 13: "Errors and contradictions",
+    14: "Cross-model deduplication", 15: "Gaps, holes and blindspots",
+    16: "Sub-problems and attack plans", 17: "Self-awareness and validity",
+    18: "Handoffs and user decisions", 19: "Conclusion", 20: "Methods and provenance",
+    21: "References",
+}
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+          "October", "November", "December"]
+
+
+def esc(s: str) -> str:
+    return html.escape(s, quote=True)
+
+
+def file_url(path: str) -> str:
+    """GitHub URL for a project-relative path."""
+    kind = "tree" if path.endswith("/") or "." not in path.rsplit("/", 1)[-1] else "blob"
+    return "%s/%s/main/%s" % (REPO_URL, kind, urllib.parse.quote(path.rstrip("/")))
+
+
+# ---------- text typesetting: plain-text sub- and superscripts, outside <code> and tags ----------
+TAG = re.compile(r"(<[^>]+>)")
+SUB_BRACE = re.compile(r"_\{([^{}]{1,24})\}")
+SUB_SIMPLE = re.compile(
+    r"(?<![A-Za-z0-9_\u0370-\u03FF])([A-Za-z\u0391-\u03A9\u03B1-\u03C9])_([A-Za-z0-9\u221E])(?![A-Za-z0-9_])")
+LOG_SUB = re.compile(r"\blog_(\d+)")
+SUP_BRACE = re.compile(r"\^\{([^{}]{1,40})\}")
+SUP_SIMPLE = re.compile(r"\^([\u2212-]?(?:\d+(?:\.\d+)?|[A-Za-z]))")
+
+
+def typeset(fragment: str) -> str:
+    out, in_code = [], 0
+    for part in TAG.split(fragment):
+        if part.startswith("<") and part.endswith(">"):
+            if re.match(r"<code[\s>]", part):
+                in_code += 1
+            elif part == "</code>":
+                in_code -= 1
+            out.append(part)
+            continue
+        if in_code or not part:
+            out.append(part)
+            continue
+        part = SUB_BRACE.sub(lambda m: "<sub>%s</sub>" % m.group(1), part)
+        part = SUB_SIMPLE.sub(lambda m: "%s<sub>%s</sub>" % (m.group(1), m.group(2)), part)
+        part = LOG_SUB.sub(lambda m: "log<sub>%s</sub>" % m.group(1), part)
+        prev = None
+        while prev != part:
+            prev = part
+            part = SUP_BRACE.sub(lambda m: "<sup>%s</sup>" % m.group(1), part)
+        part = SUP_SIMPLE.sub(lambda m: "<sup>%s</sup>" % m.group(1), part)
+        out.append(part)
+    return "".join(out)
+
+
+FIGURE = """
+<figure class="window" aria-labelledby="win-title">
+  <p class="window-title" id="win-title">The exponent window for k = 3</p>
+  <div class="win-row">
+    <span class="win-label">Refereed results: 1/12 \u2264 \u03b8\u2083 \u2264 1/2</span>
+    <div class="track"><span class="bar solid" style="left:16.6667%"></span></div>
+  </div>
+  <div class="win-row">
+    <span class="win-label">If Raghavan's 2026 preprint holds: 1/6 \u2264 \u03b8\u2083 \u2264 1/2</span>
+    <div class="track"><span class="bar hatched" style="left:33.3333%"></span></div>
+  </div>
+  <div class="axis" aria-hidden="true">
+    <span class="tick first" style="left:0">0</span>
+    <span class="tick" style="left:16.6667%">1/12</span>
+    <span class="tick low" style="left:22.2222%">1/9</span>
+    <span class="tick" style="left:33.3333%">1/6</span>
+    <span class="tick last" style="left:100%">1/2</span>
+  </div>
+  <figcaption>Here \u03b8\u2083 is any limiting value of log log(N/r\u2083(N)) / log log N, the exponent of the shortfall, drawn to scale from 0 to 1/2. Upper bounds on r\u2083 move the left end: 1/12 is Kelley and Meka's refereed bound, 1/9 is an arXiv-only preprint, and 1/6 is Raghavan's unrefereed preprint. Behrend-type constructions fix the right end at 1/2. Whether a single \u03b8\u2083 exists is open, and an asymptotic formula needs far more than this exponent.</figcaption>
+</figure>
+"""
+
+STYLE = r"""
+/* Layout: a reference manual. A contents rail on the left, one reading column,
+   and tables that break out of the measure and scroll inside their own boxes. */
+:root {
+  --bg: #F5F8F6; --surface: #FFFFFF; --surface-2: #EBF0EC; --fg: #14201B; --fg-muted: #52625B;
+  --line: #D3DCD6; --accent: #0E6B4E; --accent-soft: #D8EEE4; --warn: #7A5200; --warn-soft: #F5E9CC;
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-text: "STIX Two Text", Cambria, Georgia, "Times New Roman", serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  --measure: 70ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1714; --surface: #151F1B; --surface-2: #1D2924; --fg: #E4EBE7; --fg-muted: #9DB0A7;
+    --line: #2C3B35; --accent: #6FD3A8; --accent-soft: #17352A; --warn: #E6BA5C; --warn-soft: #3A2E12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1714; --surface: #151F1B; --surface-2: #1D2924; --fg: #E4EBE7; --fg-muted: #9DB0A7;
+  --line: #2C3B35; --accent: #6FD3A8; --accent-soft: #17352A; --warn: #E6BA5C; --warn-soft: #3A2E12;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.65; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+img { max-width: 100%; }
+.page { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.25rem 4rem; }
+.inner { max-width: 84rem; margin-inline: auto; }
+a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sitebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.4rem; margin-bottom: 1.6rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); font: 500 .86rem/1.4 var(--font-ui); }
+.sitebar .brand { color: var(--fg); font: 700 .95rem/1.4 var(--font-display); letter-spacing: -.01em; text-decoration: none; }
+.sitebar nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+.sitebar nav a { color: var(--accent); text-underline-offset: 3px; }
+
+.masthead { display: grid; gap: 1rem; padding-bottom: 1.6rem; margin-bottom: 1.9rem; border-bottom: 1px solid var(--line); }
+.notice { justify-self: start; margin: 0; padding: .4rem .7rem; border-radius: 4px; background: var(--warn-soft); color: var(--warn); font: 600 .76rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
+h1 { margin: 0; max-width: 24em; font: 700 clamp(1.75rem, 1.15rem + 2.4vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.status { margin: 0; max-width: var(--measure); padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; line-height: 1.55; }
+.meta { margin: 0; max-width: 92ch; color: var(--fg-muted); font: 400 .82rem/1.55 var(--font-ui); }
+
+.layout { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 2.75rem; align-items: start; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); max-height: calc(100vh - 2rem); overflow: auto; padding-right: .25rem; font: 400 .82rem/1.35 var(--font-ui); }
+.rail-title { margin: 0 0 .5rem .4rem; color: var(--fg-muted); font: 600 .72rem/1.3 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
+.doc { min-width: 0; }
+.toc-mobile { display: none; margin-bottom: 1.5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font: 400 .9rem/1.35 var(--font-ui); }
+.toc-mobile summary { padding: .7rem .9rem; font-weight: 600; cursor: pointer; }
+.toc-mobile .toc { padding: 0 .5rem .6rem; }
+.toc, .toc-sub { display: grid; gap: .1rem; margin: 0; padding: 0; list-style: none; }
+.toc a { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: .3rem; padding: .3rem .4rem; border-radius: 4px; color: var(--fg); font-weight: 500; text-decoration: none; }
+.toc a:hover { background: var(--surface-2); }
+.toc a[aria-current="true"] { background: var(--accent-soft); color: var(--accent); }
+.tocnum { color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.toc a[aria-current="true"] .tocnum { color: inherit; }
+.toc-sub { display: none; margin: .1rem 0 .4rem 1.3rem; }
+.toc li.open > .toc-sub { display: grid; }
+.toc-sub a { grid-template-columns: 2.1rem minmax(0, 1fr); padding: .2rem .4rem; color: var(--fg-muted); font-size: .78rem; font-weight: 400; }
+
+.prose > p, .prose > ul, .prose > ol, .prose > blockquote { max-width: var(--measure); }
+.prose p { margin: 0 0 1.05em; }
+.prose h2 { max-width: 46rem; margin: 3.2rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font: 700 clamp(1.3rem, 1.08rem + .9vw, 1.7rem)/1.2 var(--font-display); letter-spacing: -.012em; text-wrap: balance; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
+.prose h3 { max-width: 46rem; margin: 2.1rem 0 .7rem; font: 600 1.12rem/1.3 var(--font-ui); text-wrap: balance; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
+.secnum { margin-right: .55em; color: var(--accent); font-variant-numeric: tabular-nums; }
+sub, sup { font-size: .72em; line-height: 0; }
+.prose a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.prose a.fileref { color: inherit; text-decoration: underline dotted var(--fg-muted); text-underline-offset: 3px; }
+.prose a.fileref:hover { color: var(--accent); }
+.prose code { padding: .08em .3em; border-radius: 3px; background: var(--surface-2); font: 400 .84em var(--font-mono); overflow-wrap: anywhere; }
+.prose ul, .prose ol { margin: 0 0 1.05em; padding-left: 1.35em; }
+.prose li { margin: .3em 0; }
+.prose blockquote { margin: 0 0 1.05em; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--fg-muted); }
+.prose hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--line); }
+
+.table-wrap { max-width: 100%; margin: 1.2rem 0 1.7rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { width: max-content; min-width: 100%; border-collapse: collapse; font: 400 .83rem/1.45 var(--font-ui); font-variant-numeric: tabular-nums; }
+th, td { min-width: 7ch; max-width: 44ch; padding: .5rem .7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { background: var(--surface-2); font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+table code { font-size: .92em; }
+
+.window { display: grid; gap: .85rem; max-width: 46rem; margin: 0 0 2rem; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-family: var(--font-ui); }
+.window-title { margin: 0; color: var(--fg-muted); font: 600 .74rem/1.3 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
+.win-row { display: grid; gap: .3rem; }
+.win-label { font-size: .84rem; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: .9rem; border-radius: 2px; background: var(--surface-2); }
+.bar { position: absolute; top: 0; right: 0; bottom: 0; border-radius: 2px; }
+.bar.solid { background: var(--accent); }
+.bar.hatched { background: repeating-linear-gradient(135deg, var(--accent) 0 5px, transparent 5px 9px); outline: 1px solid var(--accent); outline-offset: -1px; }
+.axis { position: relative; height: 2.7rem; border-top: 1px solid var(--fg-muted); }
+.tick { position: absolute; top: 0; display: grid; justify-items: center; gap: .1rem; transform: translateX(-50%); color: var(--fg-muted); font-size: .78rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.tick::before { content: ""; width: 1px; height: .35rem; background: var(--fg-muted); }
+.tick.low::before { height: 1.45rem; }
+.tick.first { justify-items: start; transform: none; }
+.tick.last { justify-items: end; transform: translateX(-100%); }
+.window figcaption { color: var(--fg-muted); font: 400 .84rem/1.5 var(--font-ui); }
+
+.colophon { max-width: 92ch; margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--fg-muted); font: 400 .82rem/1.55 var(--font-ui); }
+.colophon p { margin: 0 0 .6em; }
+.colophon a { color: var(--accent); }
+.colophon code { font: 400 .92em var(--font-mono); overflow-wrap: anywhere; }
+
+@media (max-width: 60rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: none; }
+  .toc-mobile { display: block; }
+  body { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+"""
+
+SCRIPT = r"""
+(function () {
+  var rail = document.querySelector('.rail');
+  var links = {};
+  if (rail) {
+    rail.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.prose h2[id], .prose h3[id]'));
+  var current = null;
+  function mark(id) {
+    if (id === current) { return; }
+    if (current && links[current]) { links[current].removeAttribute('aria-current'); }
+    current = id;
+    var a = links[id];
+    if (!a) { return; }
+    a.setAttribute('aria-current', 'true');
+    rail.querySelectorAll('li.open').forEach(function (li) { li.classList.remove('open'); });
+    var li = a.closest('.toc > li');
+    if (li) { li.classList.add('open'); }
+    var r = a.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+    if (r.top < rr.top + 8 || r.bottom > rr.bottom - 8) { rail.scrollTop += r.top - rr.top - rr.height / 3; }
+  }
+  var queued = false;
+  function update() {
+    queued = false;
+    var best = null;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= 140) { best = heads[i].id; } else { break; }
+    }
+    if (best) { mark(best); }
+  }
+  if (rail && heads.length) {
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+  var mobile = document.querySelector('.toc-mobile');
+  if (mobile) {
+    mobile.addEventListener('click', function (e) { if (e.target.closest('a')) { mobile.removeAttribute('open'); } });
+  }
+})();
+"""
+
+FONTS = ("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600"
+         "&family=JetBrains+Mono:wght@400;500"
+         "&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600"
+         "&family=Space+Grotesk:wght@600;700&display=swap")
+
+
+def build():
+    """Return (full_document, body_fragment, stats)."""
+    raw_bytes = SRC.read_bytes()
+    sha = hashlib.sha256(raw_bytes).hexdigest()
+    lines = raw_bytes.decode("utf-8").replace("\r\n", "\n").split("\n")
+    if not lines[0].startswith("AI-assisted working document, not peer-reviewed."):
+        raise SystemExit("report line 1 must be the banner")
+    banner = lines[0].strip()
+    author = lines[1].strip()
+    i = 2
+    while not lines[i].strip():
+        i += 1
+    status_lines = []
+    while lines[i].strip():
+        status_lines.append(lines[i].strip())
+        i += 1
+    status_md = " ".join(status_lines)
+    while not lines[i].strip():
+        i += 1
+    if not lines[i].startswith("# "):
+        raise SystemExit("expected the H1 after the status paragraph")
+    h1_md = lines[i][2:].strip()
+    body_md = "\n".join(lines[i + 1:])
+    body_md = re.sub(r"(?m)^<!-- (?:BEGIN|END) GEN:[^>]*-->[ \t]*\n", "", body_md)
+
+    src_counts = {
+        "tables": len(re.findall(r"(?m)^\|[ :|-]*-[ :|-]*\|?[ \t]*$", body_md)),
+        "h2": len(re.findall(r"(?m)^## ", body_md)),
+        "h3": len(re.findall(r"(?m)^### ", body_md)),
+        "ext_links": len(re.findall(r"\]\(https?://", body_md)),
+        "file_links": len(re.findall(r"\]\(<", body_md)),
+    }
+
+    md = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
+
+    def link_open(self, tokens, idx, options, env):
+        href = tokens[idx].attrGet("href") or ""
+        if re.match(r"^https?://", href):
+            env["ext_links"] = env.get("ext_links", 0) + 1
+            return '<a href="%s" target="_blank" rel="noopener noreferrer">' % esc(href)
+        if href.startswith("#"):
+            return '<a href="%s">' % esc(href)
+        path = re.sub(r"^(\.\./)+", "", urllib.parse.unquote(href))
+        env["file_links"] = env.get("file_links", 0) + 1
+        return ('<a class="fileref" href="%s" target="_blank" rel="noopener noreferrer" title="%s">'
+                % (esc(file_url(path)), esc("Repository file: " + path)))
+
+    def table_open(self, tokens, idx, options, env):
+        env["tables"] = env.get("tables", 0) + 1
+        return ('<div class="table-wrap" tabindex="0" role="region" '
+                'aria-label="Table %d, scrolls sideways when wide"><table>\n' % env["tables"])
+
+    def table_close(self, tokens, idx, options, env):
+        return "</table></div>\n"
+
+    md.add_render_rule("link_open", link_open)
+    md.add_render_rule("table_open", table_open)
+    md.add_render_rule("table_close", table_close)
+
+    env = {}
+    tokens = md.parse(body_md, env)
+    sections, seen = [], set()
+    for k, tok in enumerate(tokens):
+        if tok.type != "heading_open":
+            continue
+        level = int(tok.tag[1])
+        inline = tokens[k + 1]
+        text = "".join(c.content for c in (inline.children or []) if c.type in ("text", "code_inline"))
+        m2 = re.match(r"^(\d+)\.\s+(.*)$", text) if level == 2 else None
+        m3 = re.match(r"^(\d+)\.(\d+)\s+(.*)$", text) if level == 3 else None
+        if m2:
+            hid, num, title = "s" + m2.group(1), m2.group(1), m2.group(2)
+        elif m3:
+            hid, num, title = "s%s-%s" % (m3.group(1), m3.group(2)), "%s.%s" % (m3.group(1), m3.group(2)), m3.group(3)
+        else:
+            hid = "h-" + (re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40] or "x")
+            num, title = "", text
+        base, n = hid, 2
+        while hid in seen:
+            hid = "%s-%d" % (base, n)
+            n += 1
+        seen.add(hid)
+        tok.attrSet("id", hid)
+        if level == 2:
+            sections.append({"id": hid, "num": num, "title": title, "subs": []})
+        elif level == 3 and sections:
+            sections[-1]["subs"].append({"id": hid, "num": num, "title": title})
+
+    body_html = md.renderer.render(tokens, md.options, env)
+    body_html = re.sub(r'<h2 id="(s\d+)">(\d+)\.\s+', r'<h2 id="\1"><span class="secnum">\2</span>', body_html)
+    body_html = re.sub(r'<h3 id="(s\d+-\d+)">(\d+\.\d+)\s+', r'<h3 id="\1"><span class="secnum">\2</span>', body_html)
+    got = {
+        "tables": env.get("tables", 0),
+        "h2": len(re.findall(r"<h2 ", body_html)),
+        "h3": len(re.findall(r"<h3 ", body_html)),
+        "ext_links": env.get("ext_links", 0),
+        "file_links": env.get("file_links", 0),
+    }
+    if got != src_counts:
+        raise SystemExit("rendered counts differ from the source: %r vs %r" % (got, src_counts))
+    body_html = typeset(FIGURE + "\n" + body_html)
+
+    def toc(with_subs: bool) -> str:
+        out = ['<ol class="toc">']
+        for s in sections:
+            label = SHORT.get(int(s["num"]), s["title"]) if s["num"] else s["title"]
+            out.append('<li><a href="#%s" title="%s"><span class="tocnum">%s</span><span>%s</span></a>'
+                       % (s["id"], esc(s["title"]), esc(s["num"]), esc(label)))
+            if with_subs and s["subs"]:
+                out.append('<ol class="toc-sub">')
+                for sub in s["subs"]:
+                    out.append('<li><a href="#%s"><span class="tocnum">%s</span><span>%s</span></a></li>'
+                               % (sub["id"], esc(sub["num"]), esc(sub["title"])))
+                out.append("</ol>")
+            out.append("</li>")
+        out.append("</ol>")
+        return typeset("\n".join(out))
+
+    dates = re.findall(r"(\d{4})-(\d{2})-(\d{2}) PT", author)
+    asof = ""
+    if dates:
+        y, m, d = dates[-1]
+        asof = "Text as of %d %s %s (Pacific Time). " % (int(d), MONTHS[int(m) - 1], y)
+
+    status_html = typeset(re.sub(r"^<strong>(.*)</strong>$", r"\1", md.renderInline(status_md)))
+    h1_html = typeset(md.renderInline(h1_md))
+    notes_url = file_url("research_notes/Erd\u0151s 142 Opus research dossier/")
+
+    body = """<div class="page" id="top" lang="en">
+<div class="inner">
+<div class="sitebar">
+  <a class="brand" href="%(repo)s">Erd\u0151s #142 Atlas</a>
+  <nav aria-label="Site">
+    <a href="%(repo)s">Repository</a>
+    <a href="%(notes)s">Registers and notes</a>
+    <a href="white-paper/ERDOS_142_ATLAS.html">Atlas white paper</a>
+  </nav>
+</div>
+<header class="masthead">
+  <p class="notice">%(banner)s</p>
+  <h1>%(h1)s</h1>
+  <p class="status">%(status)s</p>
+  <p class="meta">%(credit)s</p>
+  <p class="meta">%(systems)s</p>
+  <p class="meta">%(asof)sThe repository moves quickly; its commit history holds later work.</p>
+</header>
+<div class="layout">
+<nav class="rail" aria-label="Contents">
+  <p class="rail-title">Contents</p>
+%(toc_full)s
+</nav>
+<main class="doc">
+<details class="toc-mobile">
+  <summary>Contents</summary>
+  <nav aria-label="Contents, compact">
+%(toc_flat)s
+  </nav>
+</details>
+<article class="prose">
+%(body)s
+</article>
+<footer class="colophon">
+  <p>%(banner)s</p>
+  <p>This page is generated by <a href="%(builder)s"><code>site/build_site.py</code></a> from <a href="%(report)s"><code>reports/Erd\u0151s 142 Opus research dossier.md</code></a> (SHA-256 <code>%(sha)s</code>). Links with a dotted underline open files in the repository.</p>
+  <p><a href="#top">Back to top</a></p>
+</footer>
+</main>
+</div>
+</div>
+</div>
+<script>%(script)s</script>
+""" % {
+        "repo": esc(REPO_URL), "notes": esc(notes_url), "banner": esc(banner), "h1": h1_html,
+        "status": status_html, "credit": esc(CREDIT), "systems": esc(SYSTEMS), "asof": esc(asof),
+        "toc_full": toc(True), "toc_flat": toc(False), "body": body_html,
+        "builder": esc(file_url("site/build_site.py")),
+        "report": esc(file_url("reports/Erd\u0151s 142 Opus research dossier.md")), "sha": sha,
+        "script": SCRIPT,
+    }
+    head = """<title>%(title)s</title>
+<link rel="stylesheet" href="%(fonts)s">
+<style>%(style)s</style>
+""" % {"title": esc(PUBLIC_TITLE), "fonts": esc(FONTS), "style": STYLE}
+    document = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="%(desc)s">
+<meta property="og:title" content="%(title)s">
+<meta property="og:description" content="%(desc)s">
+<meta property="og:type" content="article">
+<meta property="og:url" content="%(url)s">
+<link rel="canonical" href="%(url)s">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+%(head)s</head>
+<body>
+%(body)s</body>
+</html>
+""" % {"desc": esc(DESCRIPTION), "title": esc(PUBLIC_TITLE), "url": esc(SITE_URL), "head": head, "body": body}
+    fragment = ('<title>%s</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
+                '<link rel="stylesheet" href="%s">\n<style>%s</style>\n%s'
+                % (esc(PUBLIC_TITLE), esc(FONTS), STYLE, body))
+    for bad in ("Z:\\", "C:\\Users", "E:\\Temp"):
+        if bad in document:
+            raise SystemExit("absolute local path in output: " + bad)
+    if document.count("<sub>") != document.count("</sub>") or document.count("<sup>") != document.count("</sup>"):
+        raise SystemExit("unbalanced sub/sup tags")
+    stats = dict(got, sections=len(sections), source_sha256=sha, bytes=len(document.encode("utf-8")))
+    return document, fragment, stats
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--check", action="store_true", help="exit 1 if site/index.html is out of date")
+    ap.add_argument("--fragment", metavar="OUT", help="also write a body-only fragment to OUT")
+    args = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+    document, fragment, stats = build()
+    if args.check:
+        current = OUT.read_text(encoding="utf-8").replace("\r\n", "\n") if OUT.exists() else ""
+        if current != document:
+            print("site/index.html is out of date; run: python site/build_site.py")
+            return 1
+        print("site/index.html is up to date.", stats)
+        return 0
+    OUT.write_text(document, encoding="utf-8", newline="\n")
+    if args.fragment:
+        Path(args.fragment).write_text(fragment, encoding="utf-8", newline="\n")
+    print("wrote site/index.html", stats)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

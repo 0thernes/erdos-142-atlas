@@ -275,10 +275,23 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check that the committed dossier page matches its source (report only)
+        continue-on-error: true
+        run: |
+          python -m pip install -r site/requirements.txt
+          python -B site/build_site.py --check
+      - name: Assemble the site (research dossier at the root, white-paper pack under /white-paper/)
+        run: |
+          mkdir -p _site/white-paper
+          cp site/index.html _site/index.html
+          cp -R white-paper/. _site/white-paper/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: white-paper
+          path: _site
           include-hidden-files: true
       - id: deployment
         uses: actions/deploy-pages@v5
