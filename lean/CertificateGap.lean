@@ -212,4 +212,100 @@ theorem four22_bracket_arithmetic :
 #print axioms floor_gain
 #print axioms row_gap
 
+/-- Compare the 23/55 and 18/43 certificate lines at cutoff 22. Both equal
+20 at length 34. The unrounded 23/55 line is strictly smaller thereafter. -/
+theorem cutoff22_23_55_affine (n : Nat) :
+    (43 * (23*n+318) ≤ 55 * (18*n+248) ↔ 34 ≤ n) ∧
+    (43 * (23*n+318) = 55 * (18*n+248) ↔ n = 34) := by
+  constructor <;> constructor <;> intro h <;> omega
+
+/-- The first integer improvement over GR210 occurs at 77, from 38 to 37. -/
+theorem cutoff22_23_55_first_strict :
+    (∀ n : Nat, n < 77 → (23*n+318)/55 = (18*n+248)/43) ∧
+    (23*77+318)/55 = 37 ∧ (18*77+248)/43 = 38 := by
+  constructor
+  · intro n hn
+    have small : ∀ i : Fin 77, (23*i.val+318)/55 = (18*i.val+248)/43 := by decide
+    exact small ⟨n, hn⟩
+  · decide
+
+/-- The 23/55 integer bound is at least as strong as GR210 at every length. -/
+theorem cutoff22_23_55_dominates (n : Nat) :
+    (23*n+318)/55 ≤ (18*n+248)/43 := by
+  by_cases early : n < 77
+  · exact Nat.le_of_eq (cutoff22_23_55_first_strict.1 n early)
+  · omega
+
+/-- The last tie is 986 at length 2344. At every greater length the
+23/55 integer bound improves the 18/43 bound by at least one. -/
+theorem cutoff22_23_55_strict_tail (N : Nat) :
+    (∀ n, N ≤ n → (23*n+318)/55 < (18*n+248)/43) ↔ 2345 ≤ N := by
+  constructor
+  · intro h
+    by_cases below : N ≤ 2344
+    · have atLastTie := h 2344 below
+      omega
+    · omega
+  · intro h n hn
+    omega
+
+/-- The 20 occupied sites from row 34 of grok-dossier/lab/g2_k4.jsonl.
+    The deposited coordinates start at one, while list indexing starts at zero. -/
+def cutoff22Witness34 : List Bool :=
+  (List.range 34).map fun i =>
+    [1, 2, 3, 5, 6, 8, 9, 14, 15, 16, 18, 19, 25, 26, 27, 29, 30, 32, 33, 34].contains (i+1)
+
+/-- The deposited word attains weight 20 in a legal 34-site interval. -/
+theorem cutoff22_witness34 :
+    cutoff22Witness34.length = 34 ∧ cutoff22Witness34.count true = 20 ∧
+    CutoffDensity.Admissible 4 22 cutoff22Witness34 := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro start d hd hD hall
+  have first : cutoff22Witness34[start]? = some true := by simpa using hall (0 : Fin 4)
+  have hs : start < 34 := by
+    simpa [cutoff22Witness34] using (List.getElem?_eq_some_iff.mp first).1
+  have checked : ∀ a : Fin 34, ∀ e : Fin 23, 0 < e.val →
+      ¬ ∀ j : Fin 4, cutoff22Witness34[a.val + j.val * e.val]? = some true := by decide
+  exact checked ⟨start, hs⟩ ⟨d, by omega⟩ hd hall
+
+/-- A fixed-slope cutoff-22 upper bound covering every admissible word of every length. -/
+def Cutoff22LineHolds (p q c : Nat) : Prop :=
+  ∀ n (w : List Bool), w.length = n → CutoffDensity.Admissible 4 22 w →
+    q * w.count true ≤ p * n + c
+
+theorem cutoff22_intercept_necessary {p q c : Nat} (bound : Cutoff22LineHolds p q c) :
+    q * 20 ≤ p * 34 + c := by
+  obtain ⟨len, weight, legal⟩ := cutoff22_witness34
+  simpa only [weight] using bound 34 cutoff22Witness34 len legal
+
+private theorem cutoff22_sharp_intercept {p q C : Nat} (touch : q * 20 = p * 34 + C)
+    (bound : Cutoff22LineHolds p q C) (c : Nat) : Cutoff22LineHolds p q c ↔ C ≤ c := by
+  constructor
+  · intro other
+    have h := cutoff22_intercept_necessary other
+    omega
+  · intro le n w len legal
+    exact Nat.le_trans (bound n w len legal) (Nat.add_le_add_left le (p*n))
+
+/-- Given each computational upper certificate, its intercept is the least
+    possible at that slope. Each implication uses just its own certificate. -/
+theorem cutoff22_four_sharp_intercepts (c : Nat) :
+    (Cutoff22LineHolds 7 16 82 → (Cutoff22LineHolds 7 16 c ↔ 82 ≤ c)) ∧
+    (Cutoff22LineHolds 13 31 178 → (Cutoff22LineHolds 13 31 c ↔ 178 ≤ c)) ∧
+    (Cutoff22LineHolds 18 43 248 → (Cutoff22LineHolds 18 43 c ↔ 248 ≤ c)) ∧
+    (Cutoff22LineHolds 23 55 318 → (Cutoff22LineHolds 23 55 c ↔ 318 ≤ c)) := by
+  exact ⟨fun h => cutoff22_sharp_intercept (by decide) h c,
+    fun h => cutoff22_sharp_intercept (by decide) h c,
+    fun h => cutoff22_sharp_intercept (by decide) h c,
+    fun h => cutoff22_sharp_intercept (by decide) h c⟩
+
+#print axioms cutoff22_witness34
+#print axioms cutoff22_intercept_necessary
+#print axioms cutoff22_four_sharp_intercepts
+#print axioms cutoff22_23_55_affine
+#print axioms cutoff22_23_55_first_strict
+#print axioms cutoff22_23_55_dominates
+#print axioms cutoff22_23_55_strict_tail
+
+
 end Erdos142Patched.CertificateGap
