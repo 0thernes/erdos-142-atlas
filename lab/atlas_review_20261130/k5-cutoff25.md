@@ -26,6 +26,10 @@ At length 94 the following groups concatenate to an admissible 64-one word of su
 
 ## Lower bound and reproduction
 
+**Boundary consequence (derived).** The longest possible common difference on 94 sites is \(\lfloor93/4\rfloor=23\). Thus the 64-site witness above avoids every five-term progression. Increasing the cutoff beyond 25 preserves the upper inequality by monotonicity and preserves this equality witness. Consequently 42 is the least additive constant for the specified slope \(5/8\) at each cutoff \(D\ge25\), and for the unrestricted function \(r_5(n)\). The known table also gives \(r_5(94)=64\). The limiting density at cutoff 26 lies in the same interval \([5/9,5/8]\) by monotonicity and the period-27 witness. [OEIS A003004](https://oeis.org/A003004)
+
+Lorenz and Stephanie Halbeisen give the exact cyclic maximum of 15 at period 27 in their 2005 table on printed page 119. Their displayed set is $S=\{0,1,2,3,5,6,7,8,10,11,12,13,15,17,25\}$. The occupied residues of the word below are exactly $17S+17\pmod{27}$. Since 17 is a unit modulo 27, this is an affine copy of their construction. Repetition of that published construction already supplies the lower inequality for interval cutoffs 25 and 26. The positive-prefix proof above supplies the upper inequality and sharp boundary constant. [Halbeisen and Halbeisen, §2](https://ems.press/content/serial-article-files/45272)
+
 Repeat `011001010111001101100110110` with period 27. Its 15 occupied residues have density 5/9. The checker tests every starting residue and every step from 1 through 27. The first forbidden step is 27, so the construction also gives a lower bound at cutoff 26. This test proves feasibility; a denser period or a much larger configuration may exist. The cyclic word with period 25 used on the preceding plateau fails at step 25.
 
 The Python replay requires Python 3.10 or later. The second command compiles the independent C++17 checker.

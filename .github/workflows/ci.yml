@@ -57,6 +57,15 @@ jobs:
         run: git diff --exit-code -- FINDINGS.tsv BOUND_ZOO.csv ZONES.csv PORTALS.csv
       - name: Run lab
         run: python lab/analysis.py
+      - name: Reproduce the cutoff doubling table and maximal-set spectra
+        run: |
+          python -B lab/beta_decay.py
+          git diff --exit-code -- lab/BETA_DECAY.md lab/out/beta_decay.json
+          for source in maximal_spectrum verify_maximal_spectrum; do
+            g++ -O3 -std=c++20 "lab/tsotchke_fit/$source.cpp" -o "$RUNNER_TEMP/$source"
+            "$RUNNER_TEMP/$source" > "$RUNNER_TEMP/$source.tsv"
+            diff -u lab/tsotchke_fit/maximal_spectrum.tsv "$RUNNER_TEMP/$source.tsv"
+          done
       - name: Rebuild the claim graph from the generated registers
         run: python -B lab/dedupe.py
       - name: Run tests
@@ -168,6 +177,9 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Check the finite cutoff-doubling theorems
+        working-directory: lean
+        run: lake env lean -DwarningAsError=true ../lab/CutoffDoubling.lean
       - name: Build, leanchecker, axiom audit, and negative tamper test
         working-directory: neon4-dossier/lean
         run: |

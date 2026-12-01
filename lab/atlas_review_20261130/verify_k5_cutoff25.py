@@ -41,6 +41,9 @@ def verify():
         if any(all(attaining[x + t*d] == "1" for t in range(5)) for x in range(len(attaining) - 4*d)):
             raise ValueError("Forbidden progression in the finite witness")
     length = len(LOWER_WORD)
+    published = {0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 17, 25}
+    if {(17*x + 17) % length for x in published} != {i for i, bit in enumerate(LOWER_WORD) if bit == "1"}:
+        raise ValueError("Period-27 support differs from the stated affine copy of the published witness")
     first = next(d for d in range(1, length + 1)
                  if any(all(LOWER_WORD[(x + t*d) % length] == "1" for t in range(5)) for x in range(length)))
     if first != 27 or Fraction(LOWER_WORD.count("1"), length) != Fraction(5, 9):
