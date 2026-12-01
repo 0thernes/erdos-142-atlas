@@ -68,6 +68,14 @@ Write $g=(u,v,w)$. Then $g^4=(0,0,2uv)$ and $g^8=e$. An increment gives five dis
 
 The word “commutator” in MC28 needs a distinction. Every commutator has the form $(0,0,xv-yu)$, and all four central coordinates occur. Hence the commutator subgroup has order **four**. For an order-eight increment it is $g^4=(0,0,2)$ that has order **two**. There are 16 order-eight increments and 64 starting points, giving 1,024 ordered five-term progressions. They yield 512 distinct forbidden five-point sets. The checker enumerates both counts, checks each possible five-point support against the witness and verifies the eight-cycle cover. Worldwide priority for the specific $H_4$ statement remains unverified. [Replay from the root with Python](../../lab/astra_heisenberg/five_term.py)
 
+## COMB-044 — when cyclic coset counts detect a progression
+
+**Derived.** Write $c_k(m)$ for the maximum size of a subset of the cyclic group of order $m$ containing no progression of $k$ distinct terms. If a subset $A$ of a finite group contains no right-power progression $a,ad,\ldots,ad^{k-1}$ of $k$ distinct terms, then every left coset $C$ of every cyclic subgroup satisfies $|A\cap C|\le c_k(|C|)$. Indeed, any cyclic progression in the preimage of $A\cap C$ gives a group progression by left translation. The converse proposed in MC29 fails even for $k=3$ in $\mathbb Z/7$. Every nonzero increment generates the whole group. The set $\{0,1,3\}$ avoids triples, so the capacity is at least three. The set $\{0,1,2\}$ has three members and passes all the count tests, although its elements form a triple.
+
+**Computer-assisted.** The same failure occurs in both order-64 comparisons that motivated MC29. In $H_4$ take $d=(1,1,0)$ of order eight and $A=\{1,d,\ldots,d^{k-1}\}$, where $1$ is the group identity. For each of $k=4,5$, this set passes the occupancy test on **all 640 distinct cyclic cosets**, including cosets of the trivial subgroup. At order eight the capacities are five and six, respectively. Independent enumeration by start and increment gives 832 forbidden four-point supports and 512 forbidden five-point supports. The exact cyclic-coordinate description recovers both families by keeping the positions within each coset and checking all generators of its subgroup. A relaxed optimum can give an upper bound. Attainment requires a progression-free witness. The separate proof of the five-term optimum 48 above supplies both parts. [Coset and progression replay](../../lab/astra_heisenberg/coset_cuts.py) · [Proof of the optimum](../../lab/astra_heisenberg/FiveTerm.lean)
+
+**Derived.** There is a precise exception relevant to the modulus-five experiments. In any group of exponent five, all nontrivial cyclic subgroups have five points. On such a coset any four points are four consecutive terms in a suitable cyclic order, since they omit exactly one point, and all five points form a five-term progression. The occupancy bounds of three for $k=4$ and four for $k=5$ therefore characterize avoidance on these instances. Computing their global optima remains a separate task.
+
 ## Which statements Lean proves
 
 **Two prescribed steps.** Let $f(n)$ be the maximum size of a subset of $[0,n)$
@@ -93,8 +101,10 @@ extremal supports uses the independent exact enumerations described above.
 **Five-term group progressions.** Lean proves both that every admissible subset
 of the 64-element Heisenberg group has at most 48 points and that a 48-point
 subset is admissible. With ordinary addition on the same coordinates all 64
-points are admissible. A separate module characterizes the increments giving
-five distinct terms and counts their ordered progressions.
+points are admissible. In the Heisenberg group exactly 16 increments give five
+distinct terms. There are 1,024 distinct ordered progressions and 512 distinct
+five-site supports. The Lean declarations use the same group multiplication as
+the extremal theorem.
 [Extremal theorems](../../lab/astra_heisenberg/FiveTerm.lean) · [Increment classification](../../lab/astra_heisenberg/FiveTermIncrements.lean)
 
 **Three open density challenges.** For $(k,D)=(3,52),(4,22),(5,25)$ the Lean

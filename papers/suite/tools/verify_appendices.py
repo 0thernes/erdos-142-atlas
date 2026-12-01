@@ -16,25 +16,30 @@ from appendix import ITEMS
 ROOT = Path(__file__).resolve().parents[3]
 SUITE = ROOT / "papers/suite"
 HEADING = "# Appendix A. Artifact digests"
+BUILD_COMMIT = re.compile(r"\bbuild\s+commit\s+`([^`\n]+)`", re.I)
+APPENDIX_COMMIT = re.compile(r"\bGit\s+blob\s+bytes\s+at\s+source\s+commit\s+`([^`\n]+)`", re.I)
 
 
-def digest_rows(text):
+def appendix_lines(text):
     lines = text.splitlines()
     start = next((i for i, line in enumerate(lines)
                   if line in (HEADING, HEADING + " {.unnumbered}")), None)
     if start is None:
         raise ValueError("missing Appendix A heading")
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("# ")), len(lines))
+    return lines[start + 1:end]
+
+
+def digest_rows(text):
+    lines = appendix_lines(text)
     rows = {}
-    for i in range(start + 1, len(lines)):
-        line = lines[i]
-        if line.startswith("# "):
-            break
+    for i, line in enumerate(lines):
         if not line.startswith("- "):
             continue
         path = re.fullmatch(r"- `([^`]+)` *", line)
         digest = re.fullmatch(r" +`([0-9a-f]{64})` *", lines[i + 1]) if i + 1 < len(lines) else None
         if not path or not digest:
-            raise ValueError(f"malformed digest entry on line {i + 1}")
+            raise ValueError(f"malformed digest entry on appendix line {i + 1}")
         if path[1] in rows:
             raise ValueError(f"duplicate entry for {path[1]}")
         rows[path[1]] = digest[1]
@@ -47,8 +52,45 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
+def resolve_commit(ref):
+    return git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
+
+
+def publication_commit(volumes, sources):
+    declarations = {}
+    for paper, text in volumes.items():
+        refs = BUILD_COMMIT.findall(text)
+        if paper in sources:
+            refs += APPENDIX_COMMIT.findall("\n".join(appendix_lines(text)))
+        for ref in refs:
+            declarations.setdefault(ref, set()).add(paper)
+    if not declarations:
+        raise ValueError("No build or appendix source commit is declared in the published volumes")
+    for paper, source in sources.items():
+        for ref in APPENDIX_COMMIT.findall("\n".join(appendix_lines(source))):
+            declarations.setdefault(ref, set()).add(paper + " source appendix")
+    by_commit = {}
+    for ref, locations in declarations.items():
+        if not re.fullmatch(r"[0-9a-fA-F]{7,64}", ref):
+            raise ValueError(f"Invalid declared commit {ref!r} in {', '.join(sorted(locations))}")
+        by_commit.setdefault(resolve_commit(ref), set()).update(locations)
+    if len(by_commit) != 1:
+        detail = "; ".join(f"{sha} in {', '.join(sorted(locations))}"
+                           for sha, locations in sorted(by_commit.items()))
+        raise ValueError("Conflicting publication source commits: " + detail)
+    return next(iter(by_commit))
+
+
 def verify(source_ref, check_pdf):
-    commit = git("rev-parse", "--verify", "--end-of-options", source_ref + "^{commit}").decode().strip()
+    markdowns = {}
+    for number in range(1, 6):
+        markdown, = SUITE.glob(f"E142-P{number}-*.md")
+        markdowns[f"p{number}"] = markdown
+    volumes = {paper: path.read_text(encoding="utf-8") for paper, path in markdowns.items()}
+    sources = {paper: (SUITE / paper / "src/90_appendix.md").read_text(encoding="utf-8")
+               for paper in markdowns if paper != "p3"}
+    declared = publication_commit(volumes, sources)
+    commit = resolve_commit(source_ref) if source_ref is not None else declared
     print(f"Source commit {commit}")
     tracked = git("ls-tree", "-rz", "--name-only", commit).decode("utf-8").split("\0")
     if check_pdf:
@@ -56,12 +98,10 @@ def verify(source_ref, check_pdf):
         page_counts = json.loads((SUITE / "generated/pages.json").read_bytes())
     mismatches = []
     total = 0
-    for number in range(1, 6):
-        paper = f"p{number}"
-        markdown, = SUITE.glob(f"E142-P{number}-*.md")
+    for paper, markdown in markdowns.items():
         rows = {}
-        if number != 3:  # The navigator has no artifact appendix.
-            rows = digest_rows(markdown.read_text(encoding="utf-8"))
+        if paper in sources:  # The navigator has no artifact appendix.
+            rows = digest_rows(volumes[paper])
             expected = set()
             for _, patterns in ITEMS[paper]:
                 for pattern in patterns:
@@ -72,8 +112,7 @@ def verify(source_ref, check_pdf):
             if expected != set(rows):
                 raise ValueError(f"{paper}: appendix membership differs from the declared artifact list "
                                  f"(missing {sorted(expected - set(rows))}, extra {sorted(set(rows) - expected)})")
-            source = (SUITE / paper / "src/90_appendix.md").read_text(encoding="utf-8")
-            if digest_rows(source) != rows:
+            if digest_rows(sources[paper]) != rows:
                 raise ValueError(f"{paper}: source appendix differs from the published Markdown")
             for path, digest in rows.items():
                 blob = git("cat-file", "blob", f"{commit}:{path}")
@@ -102,5 +141,7 @@ if __name__ == "__main__":
     parser.add_argument("--source-ref", help="Compare with another commit or tag (default: the suite's recorded build commit).")
     parser.add_argument("--pdf", action="store_true", help="Check PDF page counts and printed digests (requires pypdf).")
     args = parser.parse_args()
-    source = args.source_ref or json.loads((SUITE / "generated/facts.json").read_bytes())["facts"]["commit"]
-    sys.exit(verify(source, args.pdf))
+    try:
+        sys.exit(verify(args.source_ref, args.pdf))
+    except (ValueError, subprocess.CalledProcessError) as exc:
+        parser.exit(1, f"Appendix verification failed: {exc}\n")

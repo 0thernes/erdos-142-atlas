@@ -48,3 +48,5 @@ python -B lab/astra_heisenberg/published_spectra.py
 ```
 
 As a negative control, `python -B papers/suite/tools/verify_appendices.py --source-ref v0.4.0` reports precisely the two P2 digest mismatches and exits with status 1 for this edition. Matching an artifact digest verifies its identity. The certificate and proof checks above address separate mathematical questions.
+
+The verifier now reads the build commit printed in the published volumes. In later editions it also checks the revision printed in the digest appendices and their Markdown sources. All declarations must resolve to one Git commit. Regenerating the working facts file can change its revision while older volumes are still on disk. The verifier continues to test those volumes against their own declared commit. An explicit `--source-ref` compares the same printed digests with the selected revision. [Appendix verifier](tools/verify_appendices.py)

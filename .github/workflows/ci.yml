@@ -36,7 +36,9 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install --require-hashes -r requirements.lock
       - name: Exercise edition and source-drift controls
-        run: python -B -m unittest discover -s scripts -p test_academic_pack.py
+        run: |
+          python -B -m unittest discover -s scripts -p test_academic_pack.py
+          python -B -m unittest discover -s lab/tests -p test_paper_appendices.py
       - name: Compare committed publication files to the checkout
         run: python -B scripts/verify_academic_pack.py . --require-zip
       - name: Verify all five papers against their recorded build revision
@@ -83,6 +85,8 @@ jobs:
         run: python -B lab/atlas_review_20261130/verify_cyclic_coverage.py
       - name: Verify the five-term Heisenberg coset bound and equality example
         run: python -B lab/astra_heisenberg/five_term.py
+      - name: Check the cyclic-coset counterexamples and exact forbidden supports
+        run: python -B lab/astra_heisenberg/coset_cuts.py
       - name: Verify prior certificates
         working-directory: erdos142-codex-computation
         run: |

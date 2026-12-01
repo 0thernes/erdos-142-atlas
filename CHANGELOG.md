@@ -4,6 +4,8 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Corrected the cyclic-coset criterion in MC29. Its count constraints admit explicit four- and five-term progressions in the order-64 Heisenberg group. The exact cyclic-coordinate test recovers the same 832 and 512 forbidden supports as enumeration by initial point and increment. [Counterexamples and scope](papers/suite/FRONTIER-ADDENDUM.md#comb-044--when-cyclic-coset-counts-detect-a-progression)
+
 - Added Lean 4.35.0 proofs of the 48- and 64-site group maxima, the cyclic-density transfer with its explicit certificate hypotheses, and exact rankings read from the deposited walk table. [Theorems, inputs and replay scope](FORMALIZATION.md)
 
 - Published a [frontier addendum](papers/suite/FRONTIER-ADDENDUM.md) with 66 exact cutoff entries beyond the cited printed table across three progression lengths, contributor attribution and the limits of the priority search.
