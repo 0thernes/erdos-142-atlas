@@ -35,7 +35,7 @@ Table B: Lower-bound constants for $r_3(N)\ge N\exp(-(C+o(1))\sqrt{\log N})$, cu
 
 | construction | base-2 constant $C_2$ | natural-log constant | status |
 |---|---|---|---|
-| Elsholtz–Roth 2026 [@elsholtzroth2026] | $2\sqrt{\log_2(r_\infty^{-2})}<2.60685$ | $<2.17035$ | preprint (arXiv:2611.40206v1); `reported` |
+| Elsholtz–Roth 2026 [@elsholtzroth2026] | $<2.60685$ (their Theorem 1.2) | $<2.17035$ | preprint (arXiv:2611.40206v1); `reported` |
 | 555tery 2026 | $2\sqrt{\log_2(250/73)}\approx2.665303$ | $2\sqrt{\log(250/73)}\approx2.219010$ | Lean-checked; replayed by Astra |
 | Elsholtz–Hunter–Proske–Sauermann 2024 [@ehps2024] | $2\sqrt{\log_2(24/7)}\approx2.666539$ | $2\sqrt{\log(24/7)}\approx2.220039$ | `reported` |
 | Behrend 1946 [@behrend1946] | $2\sqrt2\approx2.828427$ | $2\sqrt{2\log2}\approx2.354820$ | classical |
