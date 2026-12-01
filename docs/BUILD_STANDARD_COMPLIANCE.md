@@ -29,7 +29,7 @@ Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pas
 | pass | A24 | core | No secrets, build output or huge files committed | no big files, build output, .env or obvious secrets |
 | pass | A25 | recommended | Cross-platform CI | matched in .github/workflows/ci.yml |
 | pass | A26 | recommended | Social preview image | found: docs/media/social-preview.png |
-| pass | A27 | advanced | Pages demo or docs site | matched in .github/workflows/ci.yml |
+| pass | A27 | advanced | Pages demo or docs site | matched in .github/workflows/pages.yml |
 | pass | A29 | recommended | ROADMAP.md | found: ROADMAP.md |
 | pass | A30 | recommended | Labels for the finding classes | matched in .github/labels.yml |
 | pass | A31 | core | Task runner with one-word commands | found: justfile |

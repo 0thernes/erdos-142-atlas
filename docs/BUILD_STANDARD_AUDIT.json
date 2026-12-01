@@ -258,7 +258,7 @@
       "source": "auto",
       "applies": "public",
       "name": "Pages demo or docs site",
-      "detail": "matched in .github/workflows/ci.yml"
+      "detail": "matched in .github/workflows/pages.yml"
     },
     {
       "id": "A28",
