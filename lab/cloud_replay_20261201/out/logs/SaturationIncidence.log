@@ -1,0 +1,3 @@
+'Erdos142Patched.Saturation.two_positions_determine' depends on axioms: [propext, Quot.sound]
+'Erdos142Patched.Saturation.saturation_pair_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Patched.Saturation.three_distinct_completions' depends on axioms: [propext, Quot.sound]
