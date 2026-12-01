@@ -9,6 +9,12 @@ SPDX-FileCopyrightText = "2026 Alexander S. Donahue (0thernes)"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
+path = "lab/comb042_replay/source_comb042.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue (0thernes)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
 path = "erdos142-opus-computation/cross_model_audit/oeis_downloads/**"
 precedence = "override"
 SPDX-FileCopyrightText = "The OEIS Foundation Inc."

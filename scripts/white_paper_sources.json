@@ -18,5 +18,6 @@
   ["docs/research/SCIENTIFIC_REVIEW.md", "Appendix Q — Certified densities, coefficient tails and errata"],
   ["docs/research/ECOSYSTEM.md", "Appendix R — Tsotchke repositories, execution and mathematical controls"],
   ["docs/research/RESEARCH_PROVENANCE.md", "Appendix S — Contributor evidence and reproducibility"],
-  ["lab/astra_prefix_crosscheck/cutoff39.md", "Appendix T — Proof of the thirteen-cutoff plateau"]
+  ["lab/astra_prefix_crosscheck/cutoff39.md", "Appendix T — Proof of the thirteen-cutoff plateau"],
+  ["papers/suite/FRONTIER-ADDENDUM.md", "Appendix U — Frontier results, primary benchmarks and contributor evidence"]
 ]

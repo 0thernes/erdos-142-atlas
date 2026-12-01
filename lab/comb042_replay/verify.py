@@ -1,6 +1,7 @@
 """Exact arithmetic for the COMB-042 finite walk; see README.md for conventions."""
 
 import argparse
+import hashlib
 import json
 import sys
 from dataclasses import dataclass
@@ -11,6 +12,11 @@ from pathlib import Path
 
 CANTOR = (1, 3, 4, 9, 10, 12, 13, 27, 28, 30, 31, 36, 37, 39, 40)
 SWAP = (1, 2, 4, 9, 10, 12, 13, 27, 28, 30, 31, 36, 37, 39, 40)
+MIN_SECOND_MOMENT = (1, 2, 4, 5, 10, 12, 13, 27, 28, 30, 31, 36, 37, 39, 40)
+DIRECTORY = Path(__file__).resolve().parent
+SOURCE_JSON = DIRECTORY / "source_comb042.json"
+SOURCE_SHA256 = "110067132e8ebec37039b66f91624822821ed129988e4323dda6f121e6a7a469"
+SUPPORT_TABLE = DIRECTORY / "extremal_supports.tsv"
 CONTROLS = {
     "none": (),
     "optimal_r3_40": CANTOR,
@@ -73,6 +79,15 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def exact_table(results):
+    columns = ["sites", "return_prob", "participation", "second_moment", "mass_within_5", "norm"]
+    rows = ["\t".join(columns)]
+    for sites, result in sorted(results.items()):
+        cells = [",".join(map(str, sites))] + [str(getattr(result, field)) for field in columns[1:]]
+        rows.append("\t".join(cells))
+    return ("\n".join(rows) + "\n").encode("ascii")
+
+
 def check_published(path, controls):
     data = sys.stdin.read() if path == Path("-") else path.read_text(encoding="utf-8-sig")
     rows = json.loads(data)["runs"]
@@ -95,6 +110,7 @@ def check_published(path, controls):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-json", type=Path, help="compare archived source rows from file or '-' for stdin")
+    parser.add_argument("--write-table", action="store_true", help="regenerate the exact 20-support TSV")
     args = parser.parse_args()
 
     # Excluding a 16-set excludes every larger set by deletion.
@@ -118,11 +134,20 @@ def main():
             "Cantor participation rank")
     require(swap.participation == min(r.participation for r in results.values()),
             "one-site swap minimum")
+    require(cantor.second_moment == Fraction(1639363841935, 17179869184), "Cantor second moment")
+    require(sum(r.second_moment < cantor.second_moment for r in results.values()) == 12 and
+            sum(r.second_moment > cantor.second_moment for r in results.values()) == 7,
+            "Cantor second-moment rank")
+    minimum = Fraction(3131033330899, 34359738368)
+    require(results[MIN_SECOND_MOMENT].second_moment == minimum and
+            sum(r.second_moment <= minimum for r in results.values()) == 1,
+            "unique minimum second moment")
     print("All 20 maximum 3-AP-free supports in [1,40], t=40")
     print("return prob.    participation    sites")
     for sites, result in sorted(results.items()):
         print(f"{float(result.return_prob):.10f}    {float(result.participation):.10f}    {sites}")
     print(f"Cantor exact return {cantor.return_prob}, exact participation {cantor.participation}")
+    print(f"Cantor second moment {cantor.second_moment}, rank 13 of 20 in ascending order.")
 
     controls = {(name, t): walk(sites, t) for name, sites in CONTROLS.items() for t in (20, 40, 80)}
     print("Source controls: size, t=40 return and participation, t=80 retained mass")
@@ -132,8 +157,16 @@ def main():
         require(walk(sites, 80, half=80).norm == 1, f"{name} unrestricted 80-step norm")
         print(f"{name:16} {len(sites):2}  {float(early.return_prob):.8f}  "
               f"{float(early.participation):.8f}  {float(late.norm):.8f}")
-    if args.source_json:
+    require(hashlib.sha256(SOURCE_JSON.read_bytes()).hexdigest() == SOURCE_SHA256, "pinned source JSON hash")
+    check_published(SOURCE_JSON, controls)
+    if args.source_json and args.source_json != SOURCE_JSON:
         check_published(args.source_json, controls)
+
+    encoded = exact_table(results)
+    if args.write_table:
+        SUPPORT_TABLE.write_bytes(encoded)
+    require(SUPPORT_TABLE.read_bytes() == encoded, "20-support TSV differs from the exact replay")
+    print(f"Verified {SUPPORT_TABLE.name} (SHA-256 {hashlib.sha256(encoded).hexdigest()}).")
 
 
 if __name__ == "__main__":

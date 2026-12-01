@@ -39,7 +39,7 @@ BOUNDARY = [
     (re.compile(r"beta_?3\s*\(\s*(\d+)", re.I), 17, "Raff-Zeilberger 2009 table (beta_3, D<=17)"),
     (re.compile(r"beta_?4\s*\(\s*(\d+)", re.I), 8, "Raff-Zeilberger 2009 table (beta_4, D<=8)"),
     (re.compile(r"beta_?5\s*\(\s*(\d+)", re.I), 5, "Raff-Zeilberger 2009 table (beta_5, D<=5)"),
-    (re.compile(r"beta_?6\s*\(\s*(\d+)", re.I), 4, "Raff-Zeilberger 2009 table (beta_6, D<=4)"),
+    (re.compile(r"(?:beta_?6|β_?6|β₆)\s*\(\s*(\d+)", re.I), 5, "Raff-Zeilberger 2009 table (beta_6, D<=5)"),
     (re.compile(r"cap_?3\s*\(\s*Z_?\{?(\d+)", re.I), 79, "OEIS A304884 (cap_3(Z_n), n<=79)"),
     (re.compile(r"I_?3\s*\(\s*(\d+)", re.I), 80, "OEIS A051013 (I_3(n), n<=80)"),
 ]
@@ -64,7 +64,7 @@ def check_text(text: str):
         probs.append(f"novelty claim '{m.group(0)}' without a prior-art citation")
     for rx, top, src in BOUNDARY:
         for g in rx.finditer(text):
-            if int(g.group(1)) <= top and not re.search(r"raff|zeilberger|0907\.2831|oeis|A\d{6}", text, re.I):
+            if int(g.group(1)) <= top and not re.search(r"raff|zeilberger|\bRZ ?2009\b|0907\.2831|oeis|A\d{6}", text, re.I):
                 probs.append(f"novelty claim inside published range: {g.group(0)} (see {src})")
                 break
     return probs

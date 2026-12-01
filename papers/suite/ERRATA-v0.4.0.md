@@ -2,6 +2,8 @@
 
 These corrections apply to edition 3.0 of P1 and its four companion papers. The published Markdown and PDFs are preserved at the release tag. The edition identifies the repository state from which its inputs were taken. [Build commit](https://github.com/0thernes/erdos-142-atlas/tree/0849561200d05c8f36f3b224404ab837e8d3c9a3) · [Tagged edition](https://github.com/0thernes/erdos-142-atlas/tree/0e22b634b8d5fb537169c174ad95725936da0a39/papers/suite)
 
+The [frontier addendum](FRONTIER-ADDENDUM.md) updates P1's record and novelty tables with the later computations, corrects the extent of the deposited cyclic sweep, and gives the evidence for the comparison of extremal quantum-walk defects.
+
 ## P1 Tables 4–5 and P2 §7.1 — the completed 26-site certificate
 
 **Evidence label `computer-assisted`.** P1 Theorem 5.13 incorporates the 26-site rational dual. Table 4 still reports the older 25-site bound and Table 5 ends at 25. P2 §7.1 lists the 26-site run among unfinished jobs. The certificate was already in the build commit. The missing Table 5 row is

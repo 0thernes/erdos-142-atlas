@@ -6,22 +6,58 @@ The COMB-042 walk starts at the origin of the integer line. Defects occupy a sub
 |---|---:|---:|---:|
 | Return probability | 0.4440087286 | 0.0185062766 | 0.0160382198 to 0.4440087286 |
 | Participation number | 5.3172653886 | 2.5252653160 | 2.5252653160 to 7.8632647152 |
+| Raw spatial second moment | 95.4235346252 | 91.4450713046 | 91.1250632169 to 129.0181503228 |
 
 The Cantor return probability is exactly $61024094993/137438953472$. Its participation number is exactly $9444732965739290427392/1776238776027333992179$, ranking sixteenth in ascending order. A path that returns in 40 nearest-neighbor moves reaches distance at most 20, so defects on sites 21 through 40 cannot affect this return probability. Participation samples probability throughout the full reachable region and can be small when the mass concentrates away from the origin.
 
+The Cantor pattern has raw spatial second moment $1639363841935/17179869184$, ranking **thirteenth of 20** in increasing order. Twelve sets have a smaller value and seven have a larger value. Moving the Cantor defects at sites 3 and 9 to sites 2 and 5 gives the unique minimum, $3131033330899/34359738368$. Thus the extrema for return probability, participation number and raw second moment are attained on three different supports. Worldwide priority for these finite rankings is unverified. [Five exact observables for every support](extremal_supports.tsv)
+
 ## Reproduction
 
-From the atlas root, run the following command with Python 3.10 or later. The standalone script needs only the standard library. It lists all 20 supports and the source controls, checks both rankings with exact fractions, and checks the effect of the boundary.
+From the atlas root, run the following command with Python 3.10 or later. The standalone script uses only the standard library. It enumerates all maximum supports, checks the three rankings with exact fractions, verifies the committed table byte for byte, and compares six controls at 20, 40 and 80 steps with the archived measurements. The replay works offline.
 
 ```console
 python -B lab/comb042_replay/verify.py
+python -B lab/comb042_replay/crosscheck.py
 ```
 
-To compare the exact values with every published observable, pass the archived `comb042.json` to `--source-json`, or use GitHub CLI to stream the pinned file. The comparison checks 90 numerical entries across six rows, three times and five observables against their eight-decimal rounding tolerance.
+The independent verifier enumerates the two 20-site halves separately, forbids joining halves that contain a crossing triple, and excludes supports of size 16. A second recurrence computes each coin component from its incoming neighbors on a fixed array. It checks all 20 supports and all 100 exact rational entries against the same TSV. [Independent implementation](crosscheck.py)
+
+### Lean 4 kernel verification
+
+Run from the atlas root with Lean 4.35.0. The standalone file imports Lean, reads the TSV with `include_str`, and elaborates its site lists and nonnegative fractions as Lean constructors. Each theorem below uses ordinary kernel reduction with `decide +kernel`. [Lean source](WalkRankings.lean)
+
+```console
+lean +leanprover/lean4:v4.35.0 -DwarningAsError=true lab/comb042_replay/WalkRankings.lean
+```
+
+| Theorem in namespace `Comb042` | Checked proposition |
+|---|---|
+| `supportRows` | All 20 listed supports are distinct, increasing, triple-free 15-subsets of the interval 1 through 40. |
+| `checkedWalk` | For every listed support, the explicit signed-integer recurrence at 40 steps gives all five rational observables in its row. |
+| `cantorObservables`, `uniqueMaxReturn` | The three stated Cantor values are exact, and only the Cantor support reaches its origin return. |
+| `participationRank`, `secondMomentRank` | Respectively 15 and 12 rows have a smaller value, and 4 and 7 have a larger one. |
+| `uniqueMinima` | Each stated minimum value belongs to its single specified support. |
+
+Each of the seven `#print axioms` commands reports `[propext, Classical.choice, Quot.sound]`. In a separate copy of the TSV, replacing only the Cantor return value with zero makes its observable identity, the unique-return claim, and the comparison with the signed recurrence fail. The Lean theorems quantify over the imported rows. The two Python enumerations establish that these exhaust all the maximum supports of the interval and exclude size 16. The boundary comparison at step 80 and the upstream decimal measurements are also checked by Python.
+
+The output table lists supports in lexicographic order using one-based site coordinates. Its other columns give exact rational values at step 40. To regenerate the table, add `--write-table`. To compare a second copy of the source data with the replay, supply the file to `--source-json`, or use GitHub CLI to stream the pinned file. The comparison checks all 90 observations against their eight-decimal rounding tolerance.
 
 ```powershell
 gh api -H 'Accept: application/vnd.github.raw+json' 'repos/0thernes/unsolved-problems-mega-atlas/contents/research/runs/COMB-042_quantum_walk_defects/results/comb042.json?ref=7e693dad729317d829d4544b9166845614bc53e3' | python -B lab/comb042_replay/verify.py --source-json -
 ```
+
+### Evidence receipt
+
+The original model script and numerical data are pinned to revision `7e693dad729317d829d4544b9166845614bc53e3` of the Unsolved Problems Mega-Atlas. The SHA-256 digests below cover file bytes.
+
+| File | Role | SHA-256 |
+|---|---|---|
+| [comb042_quantum_walk.py](https://github.com/0thernes/unsolved-problems-mega-atlas/blob/7e693dad729317d829d4544b9166845614bc53e3/research/runs/COMB-042_quantum_walk_defects/comb042_quantum_walk.py) | Original MCode model | `da5147c19ec43bffd262d50791ca2c690263dec9ee4ca6c1156f9cf9afc4e5eb` |
+| [source_comb042.json](source_comb042.json) | Original numerical observations | `110067132e8ebec37039b66f91624822821ed129988e4323dda6f121e6a7a469` |
+| [extremal_supports.tsv](extremal_supports.tsv) | Atlas exact 20-support replay | `c7583f29a1ffad7a731d3b0a4adfc5bb1b650362f824afa86cfc0e96ab2d1493` |
+
+Alexander Stephen Donahue, *Unsolved Problems Mega-Atlas* (2026), contributed the upstream dataset. This directory reproduces its COMB-042 JSON byte for byte under CC BY 4.0. [Upstream attribution and licensing](https://github.com/0thernes/unsolved-problems-mega-atlas/blob/7e693dad729317d829d4544b9166845614bc53e3/LICENSE) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Enumeration and exact evolution
 

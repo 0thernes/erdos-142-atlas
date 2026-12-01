@@ -4,6 +4,11 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Added Lean 4.35.0 proofs of the 48- and 64-site group maxima, the cyclic-density transfer with its explicit certificate hypotheses, and exact rankings read from the deposited walk table. [Theorems, inputs and replay scope](FORMALIZATION.md)
+
+- Published a [frontier addendum](papers/suite/FRONTIER-ADDENDUM.md) with 66 exact cutoff entries beyond the cited printed table across three progression lengths, contributor attribution and the limits of the priority search.
+- Deposited the [exact 20-support walk table](lab/comb042_replay/extremal_supports.tsv), two independent enumerations and an offline replay of the 90 upstream measurements. Added the raw second-moment ranking and corrected the coverage of the [cyclic sweep](lab/atlas_review_20261130/verify_cyclic_coverage.py).
+
 - Certified the five-term density 16/25 at cutoffs 7–24 and the strict drop to at most 5/8 at cutoff 25. Corrected the invalid period-two seed. [Proof and independent checks](lab/atlas_review_20261130/k5-cutoff7.md) · [Cutoff 25](lab/atlas_review_20261130/k5-cutoff25.md)
 - Updated the academic edition, corrected the five-paper series by erratum, and added release-source checks for the publication and regression controls for the repository checklist. [Edition checks](docs/research/EDITION_CHECKS.md) · [Series erratum](papers/suite/ERRATA-v0.4.0.md) · [Checklist](repo-checklist/README.md)
 

@@ -36,7 +36,7 @@ When the same first lift also requires a positive semidefinite moment matrix, it
 
 The first strict separation occurs at 15 sites and persists at every larger size. At 15 the semidefinite optimum is at most 17/2 and the linear optimum is 60/7. Positive semidefinite witnesses establish equality at every smaller positive length. A center-weighted cut tightens the 15-site interval to `25/3 ≤ G(15) ≤ 433/51` (width 8/51, from 1/2), and a modular construction gives `G(N) ≥ N/2 + N/(2q)` with `q` the least odd integer `> ⌊(N−1)/2⌋`, hence `liminf (G(N)−N/2) ≥ 1`; the upper window is still `N/2+O(√N)` and the density still 1/2. Priority of the refinements is unverified. [Exact separation proof and certificates](lab/astra_psd_onset/README.md) · [Center-weighted cut](lab/astra_psd_cut/README.md)
 
-Round-2 Sherali–Adams is the first **linear** relaxation to break the `1/2` density barrier. At 16 sites the exact integer certificate gives `SA_R2(16) ≤ 8.000009` (per site 0.50000056, still ≥1/2); at 17 sites it gives `SA_R2(17) ≤ 8.2863332` (0.48743136/site), at 18 sites `8.7076514` (0.48375841/site), and at 19 sites `9.1316292` (0.48061206/site). Subadditivity plus Fekete gives `lim SA_R2(N)/N ≤ 22829073/47500000 = 0.4806121 < 1/2`, and the 19-block saving makes `SA_R2(N) < N/2` for every `N ≥ 57`. The Boolean degree-four moment relaxation has limiting density at most 0.403162. Two distinct upper bounds alone do not order the two relaxation optima. Szemerédi's theorem gives the true limiting density zero, while the decay rate of that density remains open. [Linear certificates](neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md) · [Degree-four certificates and model](lab/astra_lasserre2/README.md)
+For the pure linear second-round Sherali–Adams model, write its optimum as U(N). The sharp threshold is U(N) < N/2 for every N ≥ 17. Integral witnesses cover the smaller lengths. Neon certified the crossing at 17, and subsequent block certificates and subadditivity cover all larger lengths. Grok’s 26-site dual gives U(26) ≤ 123372457/10000000, hence limiting density at most 123372457/260000000 = 0.47450945. The separate Boolean degree-four semidefinite relaxation has limiting density at most 0.403162, rounded upward. Both limits remain undetermined. [Threshold argument and certificates](docs/research/SCIENTIFIC_REVIEW.md#an-all-length-improvement-for-a-linear-relaxation) · [Degree-four model](lab/astra_lasserre2/README.md)
 
 ### 1.1 Four targets, not one
 
@@ -153,7 +153,7 @@ Fix `k≥3`, `D≥1`. Let `f_{k,D}(n)` be the largest size of `A⊆[n]` with no 
 - Hence `1 ≤ δ(L_D)/β_k(D) ≤ 1+D/L_D < k/(k−1)`.
 The sandwich is exact at the endpoints; the ratio is the **scale-change cost**.
 
-### 3.2 The published table (Raff–Zeilberger, independently verified)
+### 3.2 Early cutoff densities and their published ranges
 
 | k | D=1..18 (k=3), 1..8 (k=4), 1..6 (k=5) |
 |---|---|
@@ -161,7 +161,7 @@ The sandwich is exact at the endpoints; the ratio is the **scale-change cost**.
 | 4 | 3/4, 2/3, 2/3, 3/5, 4/7, 4/7, **6/11, 6/11** |
 | 5 | 4/5, 4/5, 4/5, 4/5, 2/3, **11/17** |
 
-The k=4 values at D=7,8 (`6/11`, period 11) and the k=5 value at D=6 (`11/17`, period 34) are the first entries past the published ranges (MCode seat, MCB01–MCB03; potential certificate + brute-force re-checked witness). The k=3 sequence is **not** a smooth function of D: a plateau at `2/3` (D=1,2), a drop to `1/2` (D=3), a plateau at `4/9` (D=4..8), then `2/5`, `4/11`, `1/3`, `56/177`, a **6/19 plateau at D=13..18** (14–18 computed 2026-11-29/30 with full certificates: period-19 word `0000000101001100101`, first newly-allowed step 19; D=18 has 7,207,773 states = I₃(36)), and then **β₃(D) = 8/27 exactly for D=19..26** (Neon4 Rust solver + independent Rust verifier + a C++ replay with 14,273,328 vertices and 19,925,242 edges; period-27 word `000001011010001000010000011`, first progression at step 27; the drop `6/19 − 8/27 = 10/513 ≈ 0.0195` is ten times the 56/177 micro-drop). The 4/9 plateau is forced by 54 of the 256 subsets of `{1..8}`; only 13 are inclusion-minimal sufficient families; the two four-step families are `{1,2,3,4}` and its dilate `{2,4,6,8}`. A single density value can represent many different constraint sets.
+Raff and Zeilberger’s printed table ends at D=17 for triples, D=8 for four terms, and D=5 for five terms. Their four-term entries at 7 and 8 already equal 6/11. The atlas reaches 51, 21 and 24 respectively, adding 34 + 13 + 19 = 66 exact entries relative to that table. A plateau contributes an entry for each cutoff. The period-19 construction extends the published triple value to 18. At 19 the drop from 6/19 to 8/27 is 10/513, exactly 295/9 times the earlier drop of 2/3363. The C++ replay checks 19,925,242 upper inequalities, and the same period-27 word works through cutoff 26. Of the 256 subsets of steps 1 through 8, exactly 54 force density 4/9, including 13 inclusion-minimal families. [Printed table, page 2](https://arxiv.org/pdf/0907.2831#page=2) · [Upper replay](lab/neon_plateau_replay/README.md) · [Frontier addendum](papers/suite/FRONTIER-ADDENDUM.md)
 
 ### 3.3 The 56/177 example
 
@@ -191,15 +191,15 @@ At `k=3, D=12`, `β=56/177≈0.316384`. The certificate graph has **96,847 state
 
 **Consequences.**
 1. **The state explosion of the D-flow IS the entropy growth**: `|states(D)| = I_3(2D) ≈ exp(Θ(r_3(2D)))` (Morris–Ortega–Rué). The cost of the finite-range certificates is governed by the counting function — a precise bridge between the entropy results and P1.
-2. **Cost forecast**: the observed per-D state growth (~1.44×, the per-N growth of I₃) means D=17..20 needs ~3.6M–10M states — feasible compiled, infeasible in pure Python beyond ~D=18.
+2. **Observed graph sizes.** The full-history graph has 7,207,773 states at D=18 and 14,273,328 at D=19. Strict-prefix enumeration uses a different state space. Its counts measure the cost of that method and cannot be substituted for I₃(2D). [Full graph at 19](lab/neon_plateau_replay/README.md) · [Strict-prefix certificate at 39](lab/astra_prefix_crosscheck/cutoff39.md)
 3. **The D-flow decay is locked to the N-flow**: the sandwich gives `|log(1/β_k(D)) − G_k(L_D)| ≤ log(k/(k−1))` — an additive constant. So the D-flow cannot independently reveal the exponent; its independent value is the **certificate structure** (periods, unique cycles, exceptional cutoffs), not the decay rate. The small-D power-law fit (slope ≈ 0.34, R² ≈ 0.87) is the pre-asymptotic shape of `G_3` at `N ≈ 2D ≤ 32`, nothing more.
-4. **Slow-variation data**: `β(2D)/β(D)` for D=1..8 is `1, 2/3, 8/9, 1, 9/11, 42/59, 27/38, 27/38` — ≈ 0.711 at D=7,8, far from 1. Slow variation is untestable at this scale; the question moves to compiled D≥17 runs or a proof.
+4. **Slow variation.** The doubling ratios β₃(2D)/β₃(D) are now exact through D=25, including 81/104 for D=20–25. Seven further enclosures cover D=26–32. Finite ratios do not decide whether the limit equals one. [Calculation, enclosures and proof](seats/astra-cutoff-doubling.md)
 
-**Entropy-bridge data (new).** `I_3(N)` is now exact to **N=60** (canonical DFS to 32; Neon4's Rust `entropy_sat` for 33..60, run here for 53..60). The ratio `log₂ I_3(N)/r_3(N)` over N=20..60 oscillates in `[1.60, 1.81]` with no trend to 1 — consistent with the log-density-one claim (exceptional scales allowed) and with the all-N sharp ratio being open. Two structural facts from the extension: the number of maximum 3-AP-free sets is 2 at N=58 and 4 at N=59; and the **independence polynomial is not log-concave at N=58 and N=59** (the coefficient sequence fails at index 18: at N=58, `c17=34,226`, `c18=187`, `c19=2`, so `c18²=34,969 < c17c19=68,452`; at N=59, `85,112, 500, 4` give `250,000 < 340,448`; Neon's Rust and Astra's C++ agree), while it is log-concave for N≤56 and at N=60. Any argument that assumes log-concavity of the independence polynomial must therefore be checked case by case; the failure is a new, concrete counterexample to a natural hope.
+The atlas recomputed total counts I₃(N) through N=60. Totals through 80 and maximum-set counts through 140 were already public. At N=58 the three highest coefficients are 34,226, 187 and 2, giving 187² < 34,226 × 2. The failures at 58, 59, 63, 64 and 65 can all be read from Cariboni’s published triangle. Beyond that triangle, at N=74 the coefficients 79,166, 278 and 1 violate the same inequality by 1,882. The top three coefficients have been tabulated through N=92. Two independent programs agree throughout 70–86. The final six rows have one deposited implementation. These restricted counts leave open whether log-concavity fails infinitely often. [Published totals](https://oeis.org/A051013) · [Maximum-set counts](https://oeis.org/A262347) · [Size-refined triangle](https://oeis.org/A334187) · [Methods and checks](docs/research/SCIENTIFIC_REVIEW.md#a-failure-of-log-concavity-beyond-the-published-triangle)
 
 ### 3.6 The Roth escape: the D-flow is a local shadow (added 2026-11-30)
 
-The D-flow's extremizers are not always globally progression-free. MCode computed the cyclic Roth function `cap_3(Z_p)` (largest 3-AP-free subset of `Z_p`) exactly for `3 ≤ p ≤ 60`, plus `p = 177` (HiGHS MILP; `cap_3(Z_27)=8` matches the Neon period-27 word independently). The comparison gives the sharpest structural fact in the finite-range programme:
+A cutoff extremizer may admit larger steps. For cyclic comparisons the atlas forbids each nonzero step, including a half-turn at even period. MCode’s deposited outputs contain 52 numeric values among the 58 periods 3–60. Periods 53, 55–59 and the extra attempt at 177 have null entries. Other computations and OEIS give values for some of these cases. [Cyclic output](mcode-lab/results/roth_caps_cache.json) · [Coverage check](lab/atlas_review_20261130/verify_cyclic_coverage.py) · [OEIS A304884](https://oeis.org/A304884)
 
 - For **every** cutoff `1 ≤ D ≤ 16` except `D = 12`, the certified extremizer of `β₃(D)` is a genuine 3-AP-free set (its first progression difference equals its period), and its density equals `cap_3(Z_p)/p` at the optimal period.
 - At **D = 12** it is **not**: the `56/177` word contains a 3-term progression of common difference 13, while the best fully progression-free density at any period `p ≥ 13` is `cap_3(Z_19)/19 = 6/19`. The margin is `56/177 − 6/19 = 2/3363`.
@@ -219,7 +219,7 @@ Section 3.3 records that the `D = 12` extremizer's first newly allowed progressi
 
     cap_3(Z_p) := the largest subset of Z_p containing no 3-term progression at all,
 
-computed here exactly for 3 <= p <= 60 (59 periods) by HiGHS integer programming, with p = 177 attempted. It answers the question Section 3.3 left open: **is the bounded-difference extremizer a genuine progression-free set, or only locally free?**
+For p > 13, a fully progression-free residue set lifts periodically to an integer set avoiding each step 1 through 13. Its density therefore cannot exceed β₃(13)=6/19. At p=13 exhaustive enumeration gives 4/13 < 6/19. The cyclically admissible six-site witness at p=19 attains 6/19, so the maximum over **all** p ≥ 13 follows even with gaps in the cyclic sweep. [Two boundary witnesses and exhaustion at 13](lab/atlas_review_20261130/verify_cyclic_coverage.py) · [Cutoff-13 upper certificate](erdos142-codex-computation/certificates.json)
 
 **The dichotomy.** For every cutoff `1 <= D <= 16` **except D = 12**, the certified extremizer of `beta_3(D)` is a genuine 3-term-progression-free set: its first progression difference equals its period, and its density is exactly `cap_3(Z_p)/p` at the optimal period. At **D = 12** it is not. The extremizer has 56 residues in `Z_177` and *contains* a 3-term progression of common difference 13, while the best fully progression-free density at any period `p >= 13` is `cap_3(Z_19)/19 = 6/19`. Hence
 
@@ -444,7 +444,7 @@ The teorth database records #3 as `open (Lean)` with the note: "Linked as the fo
 | 11 | Insane | No-limit; new mathematics; the problem retires; the AI solves it. |
 | 12 | Psycho | AI-generated manuscripts; verification crisis; formal/informal split. |
 | 13 | Creepy | Exact values; plateaus; ratios; hard pocket; tiny drops 2/3363. |
-| 14 | Unusual | Salem–Spencer two limits; function fields; finite groups. |
+| 14 | Unusual | Interval of limit points for the normalized ternary-digit counting function, function fields, finite groups. |
 | 15 | Uncanny Valley | Pre-asymptotic; Behrend normalized constant 2.45–10.97; small-N trap. |
 | 16 | Nonsense | "1/9 frontier" outdated; "shape pinned down" too strong; "AI solved #142" false. |
 | 17 | Illogical | Four targets; gauge; vacuity; countermodel; `3≤k` bug. |

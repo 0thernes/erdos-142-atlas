@@ -2,7 +2,7 @@
 
 Five papers built from one state of this repository. Each is published as Markdown (readable on GitHub) and as PDF. Cross-references have the form [P2, §3]. Every number in the papers is read from a tracked file at build time (`generated/facts.json`, `generated/t_*.md`), or is stated in a source file under `p*/src/` with its repository source.
 
-Read the [v0.4.0 scientific and checksum corrections](ERRATA-v0.4.0.md) with the published volumes. They give the completed 26-site certificate, the general boundary proof, the modulus-five interval and the source commit for all 61 appendix digests.
+Read the [frontier addendum](FRONTIER-ADDENDUM.md) alongside P1 for the expanded density tables, the exact walk comparison, and the contributor and priority record. The [v0.4.0 scientific and checksum corrections](ERRATA-v0.4.0.md) identify the completed 26-site certificate, the general boundary proof, the modulus-five interval and the source commit for all 61 appendix digests.
 
 | | paper | Markdown | PDF |
 |---|---|---|---|

@@ -18,6 +18,8 @@ This repository is a research dossier, a findings register, a computational lab,
 
 **Paper series (v0.4.0).** Five papers built from one repository state, Markdown and PDF, in [`papers/suite/`](papers/suite/README.md): [P1 Main White Paper](papers/suite/E142-P1-Main-White-Paper.pdf) · [P2 Methods, Verification and Audit](papers/suite/E142-P2-Methods-Verification-Audit.pdf) · [P3 Navigator](papers/suite/E142-P3-Navigator.pdf) (start here: contents, index, glossary) · [P4 Atlas maps](papers/suite/E142-P4-Atlas.pdf) · [P5 Open Problems, Errata and Risks](papers/suite/E142-P5-Open-Problems-Risk-Register.pdf).
 
+The [frontier addendum](papers/suite/FRONTIER-ADDENDUM.md) identifies 66 exact cutoff entries beyond Raff and Zeilberger’s printed table, compares the contributions from all six research lanes, and gives the limits of the priority search. Its [quantum-walk table](lab/comb042_replay/extremal_supports.tsv) reports five exact observables for every maximum 15-site support in [1,40].
+
 The [atlas academic edition](white-paper/INDEX.md) contains the full text and machine-readable registers. Its appendices include the [review of certified results](docs/research/SCIENTIFIC_REVIEW.md), [27-repository Tsotchke inventory](docs/research/ECOSYSTEM.md) and [contributor evidence record](docs/research/RESEARCH_PROVENANCE.md). Reproduce the publication checks from the [edition verification record](docs/research/EDITION_CHECKS.md). The [repository checklist](repo-checklist/README.md) records the Build Standard audit and its item-level results.
 
 The [local-density specialist paper](papers/local-density/INDEX.md) includes the eleven-format edition, exact finite inequalities and their replay instructions. The [cutoff-doubling study](seats/astra-cutoff-doubling.md) and the [complete size counts for maximal sets through length 40](lab/tsotchke_fit/saturation.md) give the P2 and P6 research updates. The authoring, rendering and validation commands run in this repository on Z:. The workstation’s two I: collections hold the external standards and finished deliveries.
@@ -135,7 +137,7 @@ If `just` is installed: `just tables`, `just lab`, `just test`, `just verify`, `
 | T1 | `N exp(−(c_k+o(1))(log N)^{p_k})` | `p_3=1/2` | Behrend/EHPS; Kalai 2024 "common belief 1/2"; O-C1 | matching 1/2 exponent upper bound remains open |
 | T2 | `N/(log N)^{θ_k+o(1)}` | finite `θ_3` | historical poll hypothesis | refuted for `k=3` by Raghavan’s Theorem 1.4 |
 | T3 | intermediate | `1/6 ≤ α < 1/2` at `k=3` | current defect window | a matching upper and lower exponent would identify `α` |
-| T4 | no limit | — | jleng01's question; Salem–Spencer two limits | non-convergence proof; subsequence formula |
+| T4 | no limit | — | jleng01's question; interval of limit points in the ternary-digit counting model | non-convergence proof; subsequence formula |
 | T5 | ill-posed | — | formula class unspecified; `answer` hole | formal definition of formula class |
 
 ---

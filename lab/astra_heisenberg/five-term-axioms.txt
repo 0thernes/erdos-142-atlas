@@ -1,0 +1,11 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Input: lab/astra_heisenberg/FiveTerm.lean
+SHA-256: 5ebfc14943ae74eff144f9446850fcb3a98640786d99263d14fbe78e38845599
+Command from repository root: lean +leanprover/lean4:v4.35.0 lab/astra_heisenberg/FiveTerm.lean
+Exit status: 0
+
+'HeisenbergFive.decode_encode' depends on axioms: [propext]
+'HeisenbergFive.heisenberg_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeisenbergFive.heisenberg_witness_free' depends on axioms: [propext]
+'HeisenbergFive.heisenberg_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeisenbergFive.abelian_maximum' depends on axioms: [propext]

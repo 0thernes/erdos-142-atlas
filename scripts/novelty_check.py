@@ -6,7 +6,7 @@ accidentally labels a previously published value or theorem as a "first" or "new
 
 Prior-art boundaries encoded from verified primary sources:
   - Raff & Zeilberger (2009), arXiv:0907.2831v2:
-      beta_3(D) for D <= 17, beta_4(D) for D <= 8, beta_5(D) for D <= 5, beta_6(D) for D <= 4
+      beta_3(D) for D <= 17, beta_4(D) for D <= 8, beta_5(D) for D <= 5, beta_6(D) for D <= 5
   - OEIS A003002-A003005: r_3(<=211), r_4(<=142), r_5(<=115), r_6(<=147)
   - OEIS A051013: I_3(N) for N <= 80
   - OEIS A262347: extremizer counts c_{N, r_3(N)} for N <= 140
@@ -41,9 +41,9 @@ PRIOR_ART_RULES = [
     },
     {
         "id": "PA03_RZ2009_BETA6",
-        "source": "Raff-Zeilberger 2009 (arXiv:0907.2831v2): beta_6(D) published through D=4",
-        "claim_re": re.compile(r"(first|new|past the published|extends).{0,80}(beta_?6|β_?6)\s*\(\s*[1-4]\b", re.I),
-        "allow_re": re.compile(r"Raff|Zeilberger|0907\.2831|E01|prior|known|already|wrong", re.I),
+        "source": "Raff-Zeilberger 2009 (arXiv:0907.2831v2, p. 2): beta_6(5) = 22/30",
+        "claim_re": re.compile(r"(first|new|past the published|extends).{0,80}(beta_?6|β_?6|β₆)\s*\(\s*[1-5]\b", re.I),
+        "allow_re": re.compile(r"Raff|Zeilberger|\bRZ ?2009\b|0907\.2831|E01|prior|known|already|wrong", re.I),
     },
     {
         "id": "PA04_OEIS_A051013",

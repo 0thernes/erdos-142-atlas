@@ -75,8 +75,14 @@ jobs:
           git diff --exit-code -- CLAIMS.md lab/out/dedupe.json lab/out/coverage.csv data/MANIFEST.sha256
       - name: Run tests
         run: python -m unittest discover -s lab/tests -v
-      - name: Verify return and participation across all maximum COMB-042 defect sets
-        run: python -B lab/comb042_replay/verify.py
+      - name: Replay all COMB-042 supports, five observables and original measurements
+        run: |
+          python -B lab/comb042_replay/verify.py
+          python -B lab/comb042_replay/crosscheck.py
+      - name: Check the cyclic sweep coverage and the two exceptional-period controls
+        run: python -B lab/atlas_review_20261130/verify_cyclic_coverage.py
+      - name: Verify the five-term Heisenberg coset bound and equality example
+        run: python -B lab/astra_heisenberg/five_term.py
       - name: Verify prior certificates
         working-directory: erdos142-codex-computation
         run: |
@@ -194,6 +200,11 @@ jobs:
         run: |
           lean +leanprover/lean4:v4.35.0 -o "$RUNNER_TEMP/StrictPrefix28.olean" StrictPrefix28.lean
           LEAN_PATH="$RUNNER_TEMP" lean +leanprover/lean4:v4.35.0 -DwarningAsError=true FiveTermCutoffs.lean
+      - name: Check the cyclic density transfer, both group maxima and the walk rankings
+        run: |
+          lean +leanprover/lean4:v4.35.0 -DwarningAsError=true lab/atlas_review_20261130/CyclicDensity.lean
+          lean +leanprover/lean4:v4.35.0 -DwarningAsError=true lab/astra_heisenberg/FiveTerm.lean
+          lean +leanprover/lean4:v4.35.0 -DwarningAsError=true lab/comb042_replay/WalkRankings.lean
       - name: Build, leanchecker, axiom audit, and negative tamper test
         working-directory: neon4-dossier/lean
         run: |

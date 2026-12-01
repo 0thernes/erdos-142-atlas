@@ -10,7 +10,7 @@
   | β₃(D) | D ≤ 17 |
   | β₄(D) | D ≤ 8 |
   | β₅(D) | D ≤ 5 |
-  | β₆(D) | D ≤ 4 |
+  | β₆(D) | D ≤ 5. At D = 5 the printed entry is 22/30 = 11/15. [Raff and Zeilberger, p. 2](https://arxiv.org/pdf/0907.2831v2#page=2) |
   | cap₃(Z_n) | n ≤ 79 (A304884) |
   | I₃(n) | n ≤ 80 (A051013) |
 
