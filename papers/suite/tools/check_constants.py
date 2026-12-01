@@ -144,4 +144,6 @@ def main():
 
 
 if __name__ == "__main__":
+    # Redirected output on Windows can have a legacy encoding without math glyphs.
+    sys.stdout.reconfigure(errors="backslashreplace")
     sys.exit(main())
