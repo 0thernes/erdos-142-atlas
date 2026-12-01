@@ -3,7 +3,7 @@ Table: Subject index: the numbered sections of each paper whose text matches the
 | term | P1 | P2 | P4 | P5 |
 |---|---|---|---|---|
 | arithmetic progression (AP) | 1.1, 2.3, 3, 5.2, 5.4, 5.5, 5.6, 5.8, 6.1, 6.4, 8.1, 8.3 … | 6 | 4 | 1.1 |
-| $r_k(N)$ | 1.1, 1.2, 2.1, 2.2, 3, 4, 5.3, 5.4, 5.5, 5.7, 6.2, 6.3 … | 4.1, 4.2, 8 | · | 1.1 |
+| $r_k(N)$ | 1.1, 1.2, 2.1, 2.2, 3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 6.2 … | 4.1, 4.2, 8 | · | 1.1 |
 | bounded-difference density $\beta_k(D)$ | 2.3, 3, 5.1, 5.2, 6.1, 6.2, 7, 10, 11.1, 12 | 2.4, 4.1, 4.4, 5.1, 6, 8 | 3.1, 4 | 1.1 |
 | Behrend construction | 1.2, 5.2, 5.5, 7, 8.1, 11.1, 11.6 | 5.2 | · | · |
 | Kelley–Meka bound | 5.2, 5.3, 7, 8.3, 11.7 | 8 | · | · |

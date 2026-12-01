@@ -46,9 +46,9 @@
   },
   "bound_zoo_rows": 124,
   "claim_evidence_claims": 36,
-  "claim_evidence_lean_files": 15,
-  "commit": "d5a9a9e",
-  "commits": 254,
+  "claim_evidence_lean_files": 16,
+  "commit": "bb7a5db",
+  "commits": 259,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -73,8 +73,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 577,
-   "merged_claims": 577,
+   "input_claims": 580,
+   "merged_claims": 580,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -88,7 +88,7 @@
   "dedupe_strata": {
    "asymptotic": 118,
    "construction": 58,
-   "meta": 157,
+   "meta": 160,
    "object": 244
   },
   "findings_by_class": {
@@ -100,7 +100,7 @@
    "error": 97,
    "gap": 130,
    "hole": 13,
-   "issue": 92,
+   "issue": 95,
    "problem": 45
   },
   "findings_by_label": {
@@ -112,12 +112,12 @@
    "reported": 61,
    "speculation": 6,
    "unverified": 2,
-   "verified": 181
+   "verified": 184
   },
   "findings_by_owner": {
    "Astra lane": 53,
    "Atlas owners (original register)": 164,
-   "Grok": 196,
+   "Grok": 199,
    "MCode lane": 39,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
@@ -126,7 +126,7 @@
   "findings_by_status": {
    "accepted": 55,
    "fixed": 85,
-   "open": 377,
+   "open": 380,
    "refuted": 12,
    "unknown": 1
   },
@@ -141,7 +141,7 @@
    "Illogical": 48,
    "Insane": 1,
    "Irrational": 7,
-   "Meta": 94,
+   "Meta": 97,
    "N-flow": 5,
    "Nonsense": 5,
    "Nothing": 5,
@@ -155,7 +155,7 @@
    "Weird": 43,
    "beta-ladder": 2
   },
-  "findings_rows": 530,
+  "findings_rows": 533,
   "inventory": {
    "(root files)": 74,
    ".cursor": 1,
@@ -168,7 +168,7 @@
    "evals": 1,
    "examples": 1,
    "google-ai-search": 9,
-   "grok-dossier": 221,
+   "grok-dossier": 223,
    "lab": 258,
    "lean": 14,
    "mcode-lab": 47,
@@ -186,9 +186,9 @@
   "lean_fence": {
    "fenced_files": 7,
    "fenced_sorries": 18,
-   "proved_files": 49,
+   "proved_files": 51,
    "proved_sorries": 0,
-   "proved_theorems": 504
+   "proved_theorems": 509
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,
@@ -208,8 +208,8 @@
    "data": 29,
    "dossier": 21,
    "lab": 30,
-   "release": 1580,
-   "tree": 1580
+   "release": 1582,
+   "tree": 1582
   },
   "portals_by_distance": {
    "far": 28,
@@ -249,10 +249,10 @@
    "v0.4.0",
    "v0.5.0"
   ],
-  "tracked_files": 1582,
+  "tracked_files": 1584,
   "version": "0.5.0",
   "xref_corrects_edges": 16,
-  "xref_edges": 317,
+  "xref_edges": 318,
   "xref_group_edges": {
    "Astra lane -> Astra lane": 5,
    "Astra lane -> Grok": 1,
@@ -265,7 +265,7 @@
    "Grok -> Atlas owners (original register)": 115,
    "Grok -> Conflicts": 2,
    "Grok -> Errata": 45,
-   "Grok -> Grok": 42,
+   "Grok -> Grok": 43,
    "Grok -> MCode lane": 10,
    "Grok -> Neon lane": 3,
    "Grok -> Sweep": 10,

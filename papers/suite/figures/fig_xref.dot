@@ -3,7 +3,7 @@ digraph X { graph [layout=circo, fontsize=9, fontname="DejaVu Serif"]; node [fon
 "Atlas owners (original register)" [label="Atlas owners (original register)\n(164 rows)"];
 "Conflicts";
 "Errata";
-"Grok" [label="Grok\n(196 rows)"];
+"Grok" [label="Grok\n(199 rows)"];
 "MCode lane" [label="MCode lane\n(39 rows)"];
 "Neon lane" [label="Neon lane\n(19 rows)"];
 "Shared (novelty gate)" [label="Shared (novelty gate)\n(1 rows)"];
@@ -14,7 +14,7 @@ digraph X { graph [layout=circo, fontsize=9, fontname="DejaVu Serif"]; node [fon
 "Unattributed (shared scripts/gen_tables.py)" -> "MCode lane" [label="4", penwidth=0.77];
 "Unattributed (shared scripts/gen_tables.py)" -> "Atlas owners (original register)" [label="3", penwidth=0.70];
 "Astra lane" -> "Astra lane" [label="5", penwidth=0.83];
-"Grok" -> "Grok" [label="42", penwidth=3.30];
+"Grok" -> "Grok" [label="43", penwidth=3.37];
 "Grok" -> "Neon lane" [label="3", penwidth=0.70];
 "Grok" -> "Atlas owners (original register)" [label="115", penwidth=4.00];
 "Grok" -> "Unattributed (shared scripts/gen_tables.py)" [label="10", penwidth=1.17];

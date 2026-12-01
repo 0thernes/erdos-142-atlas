@@ -17,9 +17,9 @@ Contact: issues at github.com/0thernes/erdos-142-atlas
 
 Erdős Problem #142 asks for an asymptotic formula for $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ with no $k$-term arithmetic progression. **The problem remains open, and nothing in this paper or in the atlas it describes proves an asymptotic formula, or even the order of magnitude, of $r_k(N)$ for any $k\ge 3$.** For $k=3$ the best published bounds are $N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$, with $C=2\sqrt{\log(24/7)}\approx2.2200$ from Elsholtz–Hunter–Proske–Sauermann (2024), a further Lean-checked improvement to $2.219010$ by the external author 555tery, and the upper bound from Raghavan's unrefereed 2026 preprint.
 
-This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `d5a9a9ed4e3ecfcddf6cdfeeba394327f1cdcefe` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
+This paper consolidates what a group of AI research seats and one human maintainer produced in the public repository `0thernes/erdos-142-atlas` through the working source revision `bb7a5db4ff6cfb9e9da4fa2ee0da7344fa814ec4` identified in Appendix A. It separates three kinds of output: (i) results that, as far as a logged literature search can tell, are new; (ii) results that are new only as a computation or formalization of known mathematics; and (iii) rediscoveries. Category (i) is entirely finite or method-level. It includes the exact bounded-difference densities $\beta_3(D)=8/27$ for $19\le D\le 26$ and the exact ladder through $D=51$ ($\beta_3(D)=3/13$ for $39\le D\le 51$) with $14/65\le\beta_3(52)\le 11/48$; exact $\beta_4(D)$ for $D\le 21$ with two high-period "Roth escapes"; the first-round Sherali–Adams value $4N/7$; the exact $N=15$ onset of the first semidefinite separation; and a certified statement that the pure linear second-round Sherali–Adams relaxation is strictly below $N/2$ for every $N\ge17$ and has limiting density at most $0.47450945$. We prove three short theorems connecting the bounded-difference ladder to $r_3$: a two-sided sandwich, a finite-length certificate inequality, and the exclusion of every power law $\beta_3(D)\asymp D^{-\alpha}$. We record a two-line consequence of current bounds, $r_3(N)/r_m(N)\to0$ for every $m\ge65$, of uncertain priority. We also publish a complete error register: 15 consolidated errata from earlier rounds, 17 further ones found while preparing editions 2.0 and 2.1 (including that the top-coefficient log-concavity data for $N\le70$ were already derivable from OEIS A334187, that our own release had broken the repository's register fixed-point check, and that the atlas misstates the OEIS licence), three errata to edition 2.0 of this paper, and every open gap, risk, conflict and blindspot we know of; the open items are tracked with owners in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
 
-This edition (3.1) is the flagship of a five-paper series built from one repository state (`papers/suite/`): P1 (this paper) states the problem, the frontier, the results with their evidential labels, the novelty assessment, the errata and the open questions; P2 documents the methods, the verification and audit process, the certificates and how to check them, falsifiability and reproducibility; P3 is the navigator (contents of the whole suite and repository, index, glossary, notation, executive summary, conclusions); P4 maps the atlas (taxonomy, entity model, dependency graphs, charts generated from the registers); P5 is the open-problems, errata and risk register written as a research agenda. Cross-references of the form [P2, §3] point into the companion papers. At four-term cutoff 22 the upper bound advanced from $7/16$ to $13/31$, then $18/43$ and now $23/55$. Three programs agree on the certificate $55f_{4,22}(n)\le23n+318$ (Table 2). The best verified periodic witness has density $11/27$. All 312 SAT proofs passed the formally verified checker `cake_lpr`. Lean with Mathlib checks Lemma 5.1 and both bounds in Theorem 5.3 for three-term progressions (`GrokStmt.thm5_3`). A separate Lean proof gives the sharp finite-window length for every $k\ge2$ and proves the density comparisons under an explicit limiting-density hypothesis (§5). The finite checks behind several statements and errata appear in §4, §11 and [P2, §4]. The PDFs are now typeset from generated `amsart` LaTeX with theorem environments, cross-reference links and a BibTeX bibliography.
+This edition (3.1) is the flagship of a five-paper series built from one repository state (`papers/suite/`): P1 (this paper) states the problem, the frontier, the results with their evidential labels, the novelty assessment, the errata and the open questions; P2 documents the methods, the verification and audit process, the certificates and how to check them, falsifiability and reproducibility; P3 is the navigator (contents of the whole suite and repository, index, glossary, notation, executive summary, conclusions); P4 maps the atlas (taxonomy, entity model, dependency graphs, charts generated from the registers); P5 is the open-problems, errata and risk register written as a research agenda. Cross-references of the form [P2, §3] point into the companion papers. At four-term cutoff 22 the upper bound advanced from $7/16$ to $13/31$, then $18/43$ and now $23/55$. Three programs agree on the certificate $55f_{4,22}(n)\le23n+318$ (Table 2). The best verified periodic witness has density $11/27$. All 312 SAT proofs passed the formally verified checker `cake_lpr`. Lean with Mathlib checks Lemma 5.1, both bounds in Theorem 5.3 for three-term progressions (`GrokStmt.thm5_3`), the qualitative form of Theorem 5.5 (`GrokStmt.thm5_5`), and the deduction of Corollary 5.9 from Proposition 5.8 (`GrokStmt.cor5_9_of_prop5_8`). A separate Lean proof gives the sharp finite-window length for every $k\ge2$ and proves the density comparisons under an explicit limiting-density hypothesis (§5). The finite checks behind several statements and errata appear in §4, §11 and [P2, §4]. The PDFs are now typeset from generated `amsart` LaTeX with theorem environments, cross-reference links and a BibTeX bibliography.
 
 **Keywords:** Erdős problems; arithmetic progressions; Roth's theorem; Szemerédi's theorem; bounded differences; Sherali–Adams hierarchy; Lasserre hierarchy; independence polynomial; Lean 4; AI-assisted mathematics; research integrity.
 
@@ -51,7 +51,7 @@ checked by only one program.
 | 10  | First PSD lift equals the LP for $N\le14$ and is strictly smaller for every $N\ge15$.                                                                                                                                                                | C                                                            | new as far as we can tell                         | Thm 5.11                   |
 | 11  | Pure linear second-round SA: $U(N)<N/2$ for every $N\ge17$, threshold exactly 17; $\lim U(N)/N\le123372457/260000000=0.47450945$.                                                                                                                    | C + P                                                        | new as far as we can tell (relaxation only)       | Thm 5.13                   |
 | 12  | Order-two Lasserre value $L_2(17)<17/2$ (certificate); numerically $L_2(n)=r_3(n)$ for $9\le n\le17$.                                                                                                                                                | C (17, 19, 23) + N                                           | unclear                                           | Prop. 5.14                 |
-| 13  | Rounding Behrend’s dimension costs exactly $\ln2\,\delta^2/(d^*+\delta)\le\ln2/(4(d^*-1/2))\sim0.1020/\sqrt{\ln N}$; the “integer-dimension ripple” is false.                                                                                        | P + N                                                        | new as a refutation                               | Prop. 5.15                 |
+| 13  | Rounding Behrend’s dimension costs exactly $\log2\,\delta^2/(d^*+\delta)\le\log2/(4(d^*-1/2))\sim0.1020/\sqrt{\log N}$; the “integer-dimension ripple” is false.                                                                                     | P + N                                                        | new as a refutation                               | Prop. 5.15                 |
 | 14  | $s_3(N)=\Theta(\sqrt N)$ (Csajbók–Nagy), Lean-formalized; $\sqrt N\le s_4(N)$ and $s_4(5^t)\le3^t$.                                                                                                                                                  | K                                                            | first known; second unclear                       | Thm 5.17                   |
 | 15  | Two Lean libraries’ AP-free predicates agree for $k\ge2$ and differ at $k\in\{0,1\}$; the unconstrained “exists $f$” statement is tautological.                                                                                                      | K                                                            | formal bridge new; math trivial                   | Thm 5.18, Prop. 5.19       |
 | 16  | Top-coefficient log-concavity of the 3-AP independence polynomial fails for $N\in\{58,59,63,64,65,74\}$ and holds for every other $N\le92$; row data for $N\le70$ were already in OEIS A334187.                                                      | C (two independent counters for $N\le86$; one for $87$–$92$) | data $\le70$ known; $71$–$92$ priority unverified | Tab. 6, E16                |
@@ -126,7 +126,7 @@ the full notation table and glossary.
 Table A: Published frontier (sources verified via arXiv and Crossref on
 30 Nov 2026; see References). EHPS state the constant in base 2 as
 $2\sqrt{\log_2(24/7)}$ in $2^{-(C+o(1))\sqrt{\log_2N}}$; converting
-gives $2\sqrt{\ln(24/7)}\approx2.2200$ in natural units. Mixing the two
+gives $2\sqrt{\log(24/7)}\approx2.2200$ in natural units. Mixing the two
 conventions is the source of several errors listed in §8.
 
 | $k$    | lower bound (construction)                                                                                                                                                                                            | upper bound                                                                                                                                                                                                                                                                                                                                  |
@@ -421,8 +421,12 @@ $\sqrt{\log D}$, $\log D$, $(\log D)^{1/6}$ and $\log\log D$ have
 residual sums of squares $0.0292$, $0.0258$, $0.0366$, $0.0419$; the
 best power $(\log D)^g$ has $g=0.93$. Two-parameter fits on 13 points
 cannot separate these shapes; the ladder does not measure the decay
-exponent (`grok-dossier/BETA_DECAY_GROK.md`). *Status:* P. *Source:*
-Grok seat. Probably folklore.
+exponent (`grok-dossier/BETA_DECAY_GROK.md`). *Status:* P + K for the
+qualitative statement: $\log\beta_3(D)/\log D\to0$ is `GrokStmt.thm5_5`
+(`grok-dossier/lean-ci/proofs/GrokThm55.lean`), which uses Theorem 5.3
+at $n=D$ and Mathlib’s Behrend bound $r_3(N)\ge N\exp(-4\sqrt{\log N})$.
+The two-sided quantitative bounds are not in Lean. *Source:* Grok seat.
+Probably folklore.
 
 **Theorem 5.6 (certified ladder).** The values in Table 1 (§6) are
 exact, except where an interval is given. In particular
@@ -470,17 +474,19 @@ $\min_{3\le j\le64}r_j/r_{j+1}\le(r_3/r_{65})^{1/62}$.
 $(0,1]$; if every factor had a positive liminf the product would too.
 The quantitative form is the AM–GM bound for the minimum. $\square$
 
-*Status:* P, conditional on the cited upper bounds; $m\ge65$ depends on
-Raghavan’s unrefereed preprint and $m\ge513$ on Bloom–Sisask’s arXiv
-note, which has no journal record either; refereed work alone
-(Kelley–Meka, FOCS 2023) gives $m\ge4097$ (E26). It does not name $j$
-and gives a liminf, not a limit, so it is a weak form of Erdős’s
-question, not an answer. *Source:* first recorded in the atlas by
-`lab/RATIO_NOTE.md` and by an Opus Lean statement
-(`FV142V.weakRatio_4096`, a `sorry`); restated with exact inputs by the
-Grok seat (`grok-dossier/R3_RJ_REMARK.md`). *Priority:* no published
-statement found (search log in that file); likely folklore. A question
-to Raghavan was drafted but **not sent**.
+*Status:* P, conditional on the cited upper bounds; K for the deduction
+of Corollary 5.9 from Proposition 5.8 (`GrokStmt.cor5_9_of_prop5_8`,
+`grok-dossier/lean-ci/proofs/GrokCor59.lean`), while Proposition 5.8
+itself is only stated in Lean; $m\ge65$ depends on Raghavan’s unrefereed
+preprint and $m\ge513$ on Bloom–Sisask’s arXiv note, which has no
+journal record either; refereed work alone (Kelley–Meka, FOCS 2023)
+gives $m\ge4097$ (E26). It does not name $j$ and gives a liminf, not a
+limit, so it is a weak form of Erdős’s question, not an answer.
+*Source:* first recorded in the atlas by `lab/RATIO_NOTE.md` and by an
+Opus Lean statement (`FV142V.weakRatio_4096`, a `sorry`); restated with
+exact inputs by the Grok seat (`grok-dossier/R3_RJ_REMARK.md`).
+*Priority:* no published statement found (search log in that file);
+likely folklore. A question to Raghavan was drafted but **not sent**.
 
 ## 6.4 Relaxation hierarchies on $H_3(N)$
 
@@ -571,22 +577,22 @@ $n=18$ ran out of memory on the shared box).
 ## 6.5 Constructions
 
 **Proposition 5.15 (the integer-dimension “ripple” is not real).** Let
-$g(d)=d\ln2+2\ln N/d$, the leading log-loss of Behrend’s construction as
-a function of the dimension, minimised at $d^*=\sqrt{2\ln N/\ln2}$ with
-$g(d^*)=2\sqrt{2\ln2\,\ln N}$. For every real $\delta$ with
+$g(d)=d\log2+2\log N/d$, the leading log-loss of Behrend’s construction
+as a function of the dimension, minimised at $d^*=\sqrt{2\log N/\log2}$
+with $g(d^*)=2\sqrt{2\log2\,\log N}$. For every real $\delta$ with
 $d^*+\delta>0$,
-$$g(d^*+\delta)-g(d^*)=\frac{\ln2\,\delta^2}{d^*+\delta}.$$ Hence
+$$g(d^*+\delta)-g(d^*)=\frac{\log2\,\delta^2}{d^*+\delta}.$$ Hence
 rounding $d^*$ to the nearest integer ($|\delta|\le1/2$) costs at most
-$\ln2/(4(d^*-\tfrac12))=(1+o(1))\,0.10202/\sqrt{\ln N}\to0$ in the
+$\log2/(4(d^*-\tfrac12))=(1+o(1))\,0.10202/\sqrt{\log N}\to0$ in the
 exponent, a multiplicative factor tending to 1.
 
-*Proof.* Using $2\ln N=d^{*2}\ln2$:
-$g(d^*+\delta)-g(d^*)=\delta\ln2-\frac{2\ln N\,\delta}{d^*(d^*+\delta)}=\delta\ln2\big(1-\frac{d^*}{d^*+\delta}\big)=\frac{\ln2\,\delta^2}{d^*+\delta}$.
+*Proof.* Using $2\log N=d^{*2}\log2$:
+$g(d^*+\delta)-g(d^*)=\delta\log2-\frac{2\log N\,\delta}{d^*(d^*+\delta)}=\delta\log2\big(1-\frac{d^*}{d^*+\delta}\big)=\frac{\log2\,\delta^2}{d^*+\delta}$.
 $\square$
 
 *Status:* P (exact identity), cross-checked numerically by the Grok seat
 (`seats/grok-google-ai-findings.tsv` GR97) and by Neon’s Eshkol
-automatic differentiation ($0.1020148/\sqrt{\ln N}$, C35). *Source:*
+automatic differentiation ($0.1020148/\sqrt{\log N}$, C35). *Source:*
 Grok seat. It refutes a lead carried from an AI-generated transcript
 into several atlas files (E07).
 
@@ -759,7 +765,7 @@ $23/55$. A 20-site set in $[1,34]$ avoids every four-term progression
 there and attains $55\cdot20-23\cdot34=318$. The same set attains the
 constants 82, 178 and 248 in the three preceding certificates. The
 [witness and
-comparison](https://github.com/0thernes/erdos-142-atlas/blob/d5a9a9ed4e3ecfcddf6cdfeeba394327f1cdcefe/lab/cutoff22-23-55/README.md)
+comparison](https://github.com/0thernes/erdos-142-atlas/blob/bb7a5db4ff6cfb9e9da4fa2ee0da7344fa814ec4/lab/cutoff22-23-55/README.md)
 give the coordinates and the Lean statement. The exact limiting density
 at this cutoff remains open.
 
@@ -1029,7 +1035,7 @@ Line numbers refer to commit `3649ea1`.
 | E12 | BOUND_ZOO NTB11                     | wrong integer for $27^{11}$                                                                    | **fixed** (BOUND_ZOO.csv:88 now prints 5,559,060,566,555,523)                                                                                                                                                                                           |
 | E13 | EXPERIMENTS E2                      | twin sets allow $A=B$                                                                          | **fixed** (disjoint version now treated)                                                                                                                                                                                                                |
 | E14 | FIDELITY row 14                     | 11 values for 17 $N$                                                                           | **fixed** (full list given)                                                                                                                                                                                                                             |
-| E15 | ATLAS, HYPOTHESES                   | Salem–Spencer “two limits”                                                                     | **fixed** (limit-point set $[1,2^{\log_32}]$ in ATLAS:352, :475, HYPOTHESES:31, :110)                                                                                                                                                                   |
+| E15 | ATLAS, HYPOTHESES                   | Salem–Spencer “two limits”                                                                     | **fixed** (limit-point set $[1,2^{\log_3 2}]$ in ATLAS:352, :475, HYPOTHESES:31, :110)                                                                                                                                                                  |
 
 Net: 11 of 15 fixed, 4 partly fixed, none wholly open (E07, E08, E10,
 E11 have residual sentences).
@@ -1243,8 +1249,8 @@ has an identifier so that later editions can mark it closed.
   correction and handed off to its owner (\[P5, §3\]).
 - **B2.** The source audit at this volume’s build revision counts 18
   explicit `sorry` sites in 7 designated open or draft files, including
-  archived copies. It counts 0 such sites across 49 files in its proved
-  tier. That tier contains 504 theorem and lemma declarations. A source
+  archived copies. It counts 0 such sites across 51 files in its proved
+  tier. That tier contains 509 theorem and lemma declarations. A source
   count and a kernel replay answer different questions. Proposition 5.20
   identifies the shared open assumption in the patched problem
   statement. Two of the eight quarantined Mathlib-draft `sorry`s (step
@@ -1669,7 +1675,7 @@ Arithmetic Progression.” *Acta Arithmetica* 27: 199–245.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`d5a9a9ed4e3ecfcddf6cdfeeba394327f1cdcefe`. The source commit identifies
+`bb7a5db4ff6cfb9e9da4fa2ee0da7344fa814ec4`. The source commit identifies
 the input artifacts for this rendering.
 
 **Table 5 (Grok certificates).**

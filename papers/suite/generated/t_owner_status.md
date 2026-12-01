@@ -4,7 +4,7 @@ Table: Findings register rows by owning lane and status. Owner follows the id-pr
 |---|---|---|---|---|---|---|
 | Astra lane | 21 | 10 | 18 | 3 | 1 | 53 |
 | Atlas owners (original register) | 1 | 12 | 151 | · | · | 164 |
-| Grok | 7 | 29 | 154 | 6 | · | 196 |
+| Grok | 7 | 29 | 157 | 6 | · | 199 |
 | MCode lane | · | 8 | 30 | 1 | · | 39 |
 | Neon lane | · | · | 19 | · | · | 19 |
 | Shared (novelty gate) | · | · | 1 | · | · | 1 |
