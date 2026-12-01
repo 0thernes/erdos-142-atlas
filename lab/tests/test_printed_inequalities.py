@@ -23,3 +23,9 @@ class PrintedInequalityTests(unittest.TestCase):
     def test_silently_lost_relation(self):
         with self.assertRaisesRegex(ValueError, "PDF count for ≤ is 1"):
             verifier.check_pages("19≤D≤26", ["19≤D26"], "P5")
+
+    def test_page_geometry_accounts_for_crop_origin_and_rounding(self):
+        bounds = (10, 20, 410, 620)
+        verifier.check_rectangle((9.5, 29, 400, 620.8), bounds, "P4", 7)
+        with self.assertRaisesRegex(ValueError, "P4 page 7: extracted text rectangle"):
+            verifier.check_rectangle((439.7, 1085.9, 444.2, 1091.7), (0, 0, 612, 792), "P4", 7)

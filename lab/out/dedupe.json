@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 616,
-    "merged_claims": 616,
+    "input_claims": 618,
+    "merged_claims": 618,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,8 +18,8 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 599,
-      "out": 15,
+      "in": 600,
+      "out": 16,
       "unknown": 0,
       "conflict": 2
     }
@@ -494,10 +494,10 @@
   ],
   "stratification": {
     "counts": {
-      "object": 248,
+      "object": 249,
       "construction": 59,
       "asymptotic": 120,
-      "meta": 189
+      "meta": 190
     },
     "reflection_edges": []
   },
@@ -20366,6 +20366,78 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "6fb08adbde9300ac7583dcd7551a1c8430729644d9e559b23c2d6a9824209477",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "CDXSATERR",
+      "seat": "GLM",
+      "zone": "Opposite",
+      "cls": "error",
+      "statement": "The assertion that an occupied pair has at most k-1 completions fails at k=3. The pair {3,5} in [7] has completions 1, 4 and 7. Two incidence bounds replace this argument for inclusion-maximal sets.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "ATLAS.md \u00a78.1",
+        "CDXSAT1B and CDXSAT2B in BOUND_ZOO.csv",
+        "papers/suite/tools/check_dec01_errata.py"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "refuted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"ATLAS.md \u00a78.1\",\"CDXSAT1B and CDXSAT2B in BOUND_ZOO.csv\",\"papers/suite/tools/check_dec01_errata.py\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "f5497c4e91410fca3d1fed2d9419f010d519ab9d9e582c3fcc329cada81b50ca",
+      "merged_from": [],
+      "lattice_state": "out",
+      "schema_errors": []
+    },
+    {
+      "id": "CDXSAERR",
+      "seat": "GLM",
+      "zone": "Meta",
+      "cls": "error",
+      "statement": "The asserted uniform remainder excess of at most one in the 19-site Sherali-Adams argument fails. The feasible integral support {0,1,3,4} at length five has excess 3/2. The all-length strict bound uses the replacement block argument.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "docs/research/SCIENTIFIC_REVIEW.md",
+        "neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md",
+        "papers/suite/tools/check_dec01_errata.py"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"docs/research/SCIENTIFIC_REVIEW.md\",\"neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md\",\"papers/suite/tools/check_dec01_errata.py\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "d939d7d8142463b2c5ed83b20b688216d4563ea1b59efb8d7d2a26d89e9bc8de",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

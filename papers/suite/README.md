@@ -28,6 +28,8 @@ python papers/suite/tools/verify_appendices.py --pdf
 python papers/suite/tools/verify_glyphs.py
 ```
 
+The glyph check also uses PDFium to verify the coordinates of each extracted text rectangle against the page's crop and media boxes, with one PDF point of tolerance. In revision `14c59c1`, four embedded Graphviz diagrams in P4 produced twelve misplaced rectangles in extracted text. A controlled replay changed only the ligature replacement metadata in the embedded forms. All twelve rectangles returned to the page and the rendered pixel hashes for pages 7, 12, 13 and 14 stayed identical. The full build checks the geometry before publishing the volumes. [Affected P4 artifact](https://github.com/0thernes/erdos-142-atlas/blob/14c59c1dbaefb34b118fe7337bf5bdccb4a84044/papers/suite/E142-P4-Atlas.pdf)
+
 The builder stages the shared tables, figures and four digest appendices before typesetting. It builds P3 last and repeats that volume if its own page count changes. A full release requires a positive page count for every PDF and a successful comparison of source commits, artifact paths and printed digests. Named-volume previews report their own directory. A failed render leaves the published volumes in place.
 
 | path | what |

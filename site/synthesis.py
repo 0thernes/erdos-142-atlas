@@ -111,6 +111,13 @@ def synthesis_html(root, file_url):
         'comparison at lengths 45 through 210. Using these calculations as statements about the extremal '
         'function requires the recorded values to agree with the true maxima. '
         + link("grok-dossier/lean-ci/proofs/GrokCor54.lean", "Table, comparison theorems and hypotheses")
+        + '.</p><p><strong>Scientific errata.</strong> The pair {3, 5} has three completions to a '
+        'three-term progression in {1, …, 7}. Counting occupied pairs in progressions with one missing '
+        'site repairs the lower bound for the minimum size of a maximal set. At four terms, a maximal '
+        'set of size <var>s</var> in an interval of length <var>N</var> satisfies <var>N</var> ≤ '
+        '<var>s</var><sup>2</sup>. A separate five-site example corrects the remainder estimate '
+        'in a linear relaxation. ' + link("lean/SaturationIncidence.lean", "Lean incidence theorem")
+        + ' · ' + link("papers/suite/ERRATA-2026-12-01.md", "Proofs and finite controls")
         + '.</p><p><strong>Counting progression-free subsets (computer-assisted).</strong> '
         'At length 58 the top three recorded coefficients of the independence polynomial are 34,226, 187 and 2. '
         'Log-concavity would require 187² ≥ 34,226 × 2, but 34,969 is smaller than 68,452. '

@@ -1,6 +1,6 @@
 # Document map
 
-Source: 502db2bb4c0cab94b21ee2032c8a8cbaca5292db.
+Source: a567d7ee0c7ea8641a5de7e51e8b2b157eb56943.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -314,6 +314,7 @@ Source: 502db2bb4c0cab94b21ee2032c8a8cbaca5292db.
 - `papers/suite/E142-P3-Navigator.md` — A Navigator to the Erdős #142 Atlas: Contents, Index, Glossary, Notation and Summary
 - `papers/suite/E142-P4-Atlas.md` — An Atlas of the Erdős #142 Atlas: Taxonomy, Entity Model, Relationship and Dependency Graphs, and Charts of the Research Registers
 - `papers/suite/E142-P5-Open-Problems-Risk-Register.md` — Open Problems, Errata and Risk Register for Erdős #142 and Its Atlas: A Research Agenda
+- `papers/suite/ERRATA-2026-12-01.md` — Scientific errata for the Erdős #142 atlas, December 1, 2026
 - `papers/suite/ERRATA-v0.4.0.md` — Corrections to the v0.4.0 five-paper series
 - `papers/suite/FRONTIER-ADDENDUM.md` — Frontier addendum to the Erdős #142 paper series
 - `papers/suite/README.md` — Erdős #142 Atlas paper series

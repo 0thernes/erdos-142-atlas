@@ -3,6 +3,7 @@ import IntervalLaws
 import SatPrefixCounter
 import ProgressionClauses
 import SaturationCensusCriterion
+import SaturationIncidence
 
 -- These reports distinguish core reductions from the classical foundations of the general lemmas.
 #print axioms Erdos142Patched.interval_r_step_le
@@ -29,3 +30,5 @@ import SaturationCensusCriterion
 #print axioms SatPrefixCounter.canonical_rows
 #print axioms SatPrefixCounter.interval_clauses_iff
 #print axioms SatPrefixCounter.exists_extension_iff
+
+#print axioms Erdos142Patched.Saturation.saturation_pair_incidence

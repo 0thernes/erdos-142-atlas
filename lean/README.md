@@ -18,6 +18,7 @@
 | `FiniteFrontier.lean` | decidable finite facts: the period-28 word is 3-AP-free through step 27 and fails at 28; the period-52 word is free through 51 and fails at 52; densities 2/7 and 3/13; selected small opposite-regime values | builds; `decide`, `propext` only |
 | `SatPrefixCounter.lean` | Exact semantics of the clipped prefix counters, interval bounds and endpoint units of the three-term SAT experiment. | **proof-checked** for every table and threshold. [Generator and replay](../grok-dossier/lab/r3_212/README.md) |
 | `SaturationCensusCriterion.lean` | A free set is inclusion-maximal if and only if every outside point completes a forbidden edge after insertion. | Kernel-checked for any forbidden-edge relation. |
+| `SaturationIncidence.lean` | For a maximal progression-free set of size $s$ in an interval of length $N$, $(k-2)(N-s)\le k\binom{s}{2}$ for $k\ge3$. | Kernel-checked witness selection, injection and finite counting. The interval starts at zero. |
 | `VerifyFiniteAxioms.lean` | Prints the axiom dependencies of the listed finite and general theorems. | The classical results can use `propext`, `Classical.choice` and `Quot.sound`. |
 
 The finite checks are deliberately finite. `period52_free_51` says the *witness word* is free; it does not prove the upper inequality `13 f_39(n) ≤ 3n + 85`, and it says nothing asymptotic about `r_k(N)`.

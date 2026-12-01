@@ -1,4 +1,4 @@
-"""Check the text layer of all five printed volumes for missing math glyphs."""
+"""Check the printed volumes for missing math glyphs and misplaced PDF text."""
 from collections import Counter
 from pathlib import Path
 import argparse
@@ -22,15 +22,48 @@ def check_pages(markdown, page_texts, paper):
     return signs
 
 
+def check_rectangle(rectangle, bounds, paper, page):
+    left, bottom, right, top = bounds
+    x0, y0, x1, y1 = rectangle
+    # PDF points. Permit a one-point rounding or font-bearing discrepancy.
+    if not (left - 1 <= x0 <= x1 <= right + 1 and bottom - 1 <= y0 <= y1 <= top + 1):
+        raise ValueError(f"{paper} page {page}: extracted text rectangle {rectangle} outside {bounds}")
+
+
+def verify_geometry(path):
+    import pypdfium2 as pdfium
+
+    rectangles = 0
+    with pdfium.PdfDocument(path) as document:
+        for page_index in range(len(document)):
+            page = document[page_index]
+            try:
+                bounds = page.get_bbox()
+                text = page.get_textpage()
+                try:
+                    count = text.count_rects()
+                    for index in range(count):
+                        check_rectangle(text.get_rect(index), bounds, path.name, page_index + 1)
+                    rectangles += count
+                finally:
+                    text.close()
+            finally:
+                page.close()
+    return rectangles
+
+
 def verify(suite):
     from pypdf import PdfReader
 
     for number in range(1, 6):
         markdown, = suite.glob(f"E142-P{number}-*.md")
-        pages = PdfReader(markdown.with_suffix(".pdf")).pages
+        path = markdown.with_suffix(".pdf")
+        pages = PdfReader(path).pages
         signs = check_pages(markdown.read_text(encoding="utf-8"),
                             (page.extract_text() or "" for page in pages), f"P{number}")
-        print(f"P{number}: {len(pages)} pages, U+2264={signs['≤']}, U+2265={signs['≥']}")
+        rectangles = verify_geometry(path)
+        print(f"P{number}: {len(pages)} pages, U+2264={signs['≤']}, U+2265={signs['≥']}, "
+              f"{rectangles} text rectangles within the page bounds")
 
 
 if __name__ == "__main__":

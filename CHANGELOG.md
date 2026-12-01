@@ -1,5 +1,10 @@
 # Changelog
 
+## December 1, 2026 · Saturation and relaxation errata
+
+- Corrected the pair-completion argument for maximal progression-free sets. The pair {3,5} in [7] has three possible completions to a three-term progression. Two incidence counts give bounds for every interval length, including $N \le s^2$ at four terms. [Proof](ATLAS.md#81-saturation)
+- Corrected a false bound on the remainder in the second-round Sherali–Adams argument. A four-site support in a five-site interval has excess 3/2. The erratum gives the replacement proof and executable controls. [Scientific errata](papers/suite/ERRATA-2026-12-01.md)
+
 ## December 1, 2026 · Finite proof and SAT replay
 
 - Generalized the Lean proof for compressed four-term histories. For cutoffs 23 through 26, the two checkpoint closure conditions at cutoff 23 imply the exact density. The certificate entries are checked by native readers. [Theorem and scope](lab/cutoff23-26/README.md)

@@ -197,6 +197,17 @@ BOUNDS.append(("APS2B", "first PSD lift versus first linear lift, interval 3-APs
                "Codex audit 2026", "exact separation threshold", "positive moment witnesses through 14 and seven rational separating bounds",
                "computer-assisted", "lab/astra_psd_onset/README.md"))
 
+BOUNDS.extend([
+    ("CDXSAT1B", "inclusion-maximal k-AP-free subset of [N], size s; k ≥ 3",
+     "(k−2)(N−s) ≤ k binom(s,2)", "Atlas incidence proof, 2026",
+     "finite saturation", "count pairs of occupied sites in a progression with one missing site",
+     "proof-checked", "lean/SaturationIncidence.lean: Erdos142Patched.Saturation.saturation_pair_incidence; ATLAS.md §8.1"),
+    ("CDXSAT2B", "inclusion-maximal k-AP-free subset of [N], size s; k ≥ 4",
+     "floor((k−2)/2)(N−s) ≤ 2 binom(s,2)", "Atlas incidence proof, 2026",
+     "finite saturation", "count equally spaced triples with the omitted site at one end",
+     "derived", "ATLAS.md §8.1; papers/suite/ERRATA-2026-12-01.md"),
+])
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
@@ -1118,6 +1129,18 @@ add(
     "The compressed-history block induction now handles arbitrary cutoffs. At cutoff 23 the initial and repeating checkpoint obligations imply the density 11/27 for every cutoff from 23 through 26. For each positive cutoff D the last pending-endpoint bit can affect legal extensions.",
     "lean/Cutoff23Plateau.lean: exact_of_checkpoints; lab/cutoff22-future/Compression.lean: last_pending_bit_necessary; lab/cutoff23-26/README.md",
     "Kernel evaluation of the numerical checkpoint closure remains open.", "fixed", "proof-checked",
+)
+add(
+    "CDXSATERR", "error", "Opposite",
+    "The assertion that an occupied pair has at most k−1 completions fails at k=3. The pair {3,5} in [7] has completions 1, 4 and 7. Two incidence bounds replace this argument for inclusion-maximal sets.",
+    "ATLAS.md §8.1; CDXSAT1B and CDXSAT2B in BOUND_ZOO.csv; papers/suite/tools/check_dec01_errata.py",
+    "Retain the counterexample with the corrected proof in future editions.", "refuted", "verified",
+)
+add(
+    "CDXSAERR", "error", "Meta",
+    "The asserted uniform remainder excess of at most one in the 19-site Sherali–Adams argument fails. The feasible integral support {0,1,3,4} at length five has excess 3/2. The all-length strict bound uses the replacement block argument.",
+    "neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md; docs/research/SCIENTIFIC_REVIEW.md; papers/suite/tools/check_dec01_errata.py",
+    "Keep the five-site control beside the replacement proof.", "fixed", "verified",
 )
 add(
     "CDXMODEL", "bug", "Meta",

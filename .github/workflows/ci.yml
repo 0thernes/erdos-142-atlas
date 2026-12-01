@@ -101,6 +101,8 @@ jobs:
         run: python -B lab/astra_heisenberg/coset_cuts.py
       - name: Exercise Eshkol certificate parsing and false-result controls
         run: python -B -m unittest discover -s grok-dossier/tsotchke-lab/eshkol -p test_check_grok_cert.py
+      - name: Replay the finite saturation, parity and remainder controls
+        run: python -B papers/suite/tools/check_dec01_errata.py
       - name: Verify prior certificates
         working-directory: erdos142-codex-computation
         run: |
@@ -239,6 +241,7 @@ jobs:
           python -B ../lab/astra_audit/check_lean_clauses.py
           lake env leanchecker CutoffWindow
           lake env leanchecker SaturationEndpoints
+          lake env leanchecker SaturationIncidence
           lake env leanchecker CertificateGap
           lake build cutoff22_replay replay_blocks
           python -B ../lab/cutoff22-future/replay.py --lean-checker .lake/build/bin/replay_blocks

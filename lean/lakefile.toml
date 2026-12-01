@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "CutoffWindow", "SaturationEndpoints", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "GapHistory", "FiniteFrontier", "VerifyFiniteAxioms"]
+defaultTargets = ["SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "GapHistory", "FiniteFrontier", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -33,6 +33,9 @@ name = "CutoffWindow"
 
 [[lean_lib]]
 name = "SaturationEndpoints"
+
+[[lean_lib]]
+name = "SaturationIncidence"
 
 [[lean_lib]]
 name = "CertificateGap"

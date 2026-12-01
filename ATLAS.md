@@ -4,7 +4,7 @@
 **Owner:** Alex Donahue (0thernes) · **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
 **Date:** 2026-11-29 · **Status:** working dossier, post-correction · **Prior work:** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt`
 
-> The prior dossier said the three-term frontier was 1/9. It is not. Raghavan's May 2026 theorem gives a deficit of order `(log N / log log N)^{1/6}`, so the exponent window is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the difference cutoff `D` — that the prior dossier did not have.
+> The prior dossier said the three-term frontier was 1/9. It is not. Raghavan's May 2026 theorem gives a lower bound on the deficit proportional to `(log N / log log N)^{1/6}`, so the exponent window is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the difference cutoff `D` — that the prior dossier did not have.
 
 ---
 
@@ -23,6 +23,18 @@ The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a
 7. **The formal vacuity proof.** `Opus142Vacuity.lean` formalises that the upstream `erdos_142` becomes `IsEquivalent.refl` when `answer := r`. The problem's mathematical content lives in an informal "formula must be explicit" convention that Lean does not encode.
 
 ---
+
+### Finite interval laws and verification updates, December 1, 2026
+
+Let $r_k(N)$ be the largest size of a subset of $N$ consecutive integers that contains no arithmetic progression of $k$ terms with positive common difference. Five Lean theorems relate these exact finite maxima (ASTINTERVAL). For $1\le k\le \ell$, every $k$-term-progression-free set also avoids an $\ell$-term progression, so $r_k(N)\le r_\ell(N)$. If $N<k$, all $N$ sites may be taken and $r_k(N)=N$. For $k\ge 1$ and $t\ge 0$ the interval bounds are
+
+$$r_k(N)\le r_k(N+t)\le r_k(N)+t.$$
+
+The lower bound preserves a set when the interval grows. For the upper bound, remove the last $t$ sites from an optimal set. The case $t=1$ shows that each increment is zero or one. Both values occur: $r_3(2)=r_3(3)=2$, while $r_3(4)=3$ with witness $\{1,2,4\}$. The full three-site interval contains a progression, as does the full four-site interval. [Lean proofs](lean/IntervalLaws.lean)
+
+The finite SAT archive records 312 upper certificates. A fresh replay regenerates the encoded formula and the solver trace, checks their digests, and runs the proof checkers. Resuming a run requires that the case, input digests, and checker executable digests match the saved result (ASTSATROW). For cases where unit propagation already gives a contradiction, the historical writer stored a single line feed for an empty list of proof steps. The corrected writer reproduced the original single-byte trace for $k=3$, $N=4$. A fresh replay matched the archived formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and four additional cases. The CakeML checker accepted all 20 LRAT proofs. [Replay driver and historical receipts](grok-dossier/lab/verified_sat/README.md)
+
+The historical errata script also miscounted occurrences of the **correct** value $27^{11}=5{,}559{,}060{,}566{,}555{,}523$ as repairs and treated the next-action field of a finding as its status. ASTERR27 records the correction to both operations. The exponent and its value are unchanged by a second replay. [Errata script](scripts/apply_errata_2026-12-01.py) · [Findings register](FINDINGS.tsv)
 
 ## 1. The defect exponent: the clean formulation
 
@@ -59,7 +71,7 @@ The differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exp
 
 ### 1.2 The unconditional window (k=3)
 
-- **Lower bound on the deficit (upper bound on r):** Raghavan, Theorem 1.4: `G_3(N) ≥ c (log N/log log N)^{1/6}`. Hence `log G_3/log log N ≥ 1/6 − o(1)`.
+- **Lower bound on the deficit (upper bound on r):** Raghavan, Theorem 1.4: `G_3(N) ≥ c (log N/log log N)^{1/6}`. Hence `log G_3/log log N ≥ 1/6 − o(1)`. The abstract gives the weaker factor $(\log N)^{1/6}/\log\log N$. [Theorem 1.4 and abstract, version 3](https://arxiv.org/html/2603.27045v3)
 - **Upper bound on the deficit (lower bound on r):** EHPS/Behrend: `G_3(N) ≤ C (log N)^{1/2}`. Hence `log G_3/log log N ≤ 1/2 + o(1)`.
 - **Therefore:** `1/6 ≤ liminf log G_3/log log N ≤ limsup log G_3/log log N ≤ 1/2`.
 - The interval is genuine: even the exponent limit is open. The 1/9 figure was the exponent in `exp(−c(log N)^{1/9})`; Raghavan's `(log N/log log N)^{1/6}` has exponent 1/6 (the log log factor is lower order). The prior dossier's 1/9 is a dated snapshot.
@@ -371,7 +383,21 @@ Let `I_k(N)` be the number of `k`-AP-free subsets of `[N]`. Every subset of an e
 
 ### 8.1 Saturation
 
-A legal set `A` is **saturated** if adding any point outside `A` creates a `k`-AP. If `|A|=s`, every outside point is a completion of a pair inside; each pair has at most `k−1` completions, so `N−s ≤ (k−1)C(s,2)`, hence `s ≥ c√N`. The ternary `C_t` at `N=3^t` is saturated with `N^{log_3 2}` points, polynomially smaller than the maximum `N^{1−o(1)}`. A greedy algorithm that stops at saturation has a certificate of saturation, not optimality.
+**Lemma (proof-checked).** Let $A\subseteq[1,N]$ contain no $k$-term arithmetic progression with positive common difference, where $k\ge3$. Suppose $A$ is **saturated**, meaning that adjoining any missing site creates such a progression. Write $s=|A|$. Then
+$$
+ (k-2)(N-s)\le k\binom{s}{2}.
+$$
+For every $x\notin A$, choose one progression $P_x$ in $A\cup\{x\}$ containing $x$. Its other $k-1$ sites supply $\binom{k-1}{2}$ occupied pairs. For a fixed occupied pair $u<v$ and two positions $i<j$ in the ordered progression, the step must be $(v-u)/(j-i)$, and the start is then fixed. If that progression occurs among the chosen witnesses, it has exactly one site outside $A$, which determines $x$. A pair can therefore be counted at most $\binom{k}{2}$ times. Counting incidences and cancelling $(k-1)/2$ gives the inequality. For $k=4$ this gives $N\le s^2$.
+
+Lean formalizes the choice of witnesses, the incidence injection and the cardinality bound. Its interval starts at zero. Translating every site by one preserves the step and gives the convention above. [Kernel proof and axiom checks](lean/SaturationIncidence.lean)
+
+**A second count (derived).** For $k\ge4$,
+$$
+ \left\lfloor (k-2)/2\right\rfloor (N-s)\le 2\binom{s}{2}.
+$$
+Let $x$ occupy position $i\in\{0,\ldots,k-1\}$ of its chosen progression, whose step is $d$. Use the pairs $\{x-td,x-2td\}$ to its left and $\{x+td,x+2td\}$ to its right, for positive $t$ with both sites in the progression. These pairs are distinct. Their number is $\lfloor i/2\rfloor+\lfloor(k-1-i)/2\rfloor\ge\lfloor(k-2)/2\rfloor$. An occupied pair $u<v$ can be used only for $x=2u-v$ or $x=2v-u$. Summation gives the second inequality, whose coefficient on $\binom{s}{2}$ after division is smaller than the first count's for $k\ge6$.
+
+Both estimates concern the minimum size of a saturated set and give a square-root lower bound for fixed $k$. For triples, the ternary-digit set $C_t$ in an interval of length $N=3^t$ is saturated with $2^t=N^{\log_3 2}$ sites, while the maximum $r_3(N)$ has size $N^{1-o(1)}$. A greedy construction that stops at saturation can therefore be much smaller than a maximum set. The earlier per-pair claim fails already for $\{3,5\}\subseteq[1,7]$, whose triple completions are $1,4,7$. This example concerns a single pair. [Dated correction and finite replay](papers/suite/ERRATA-2026-12-01.md)
 
 ### 8.2 Hitting set
 
