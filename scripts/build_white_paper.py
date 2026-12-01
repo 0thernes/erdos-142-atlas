@@ -45,7 +45,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "white-paper"
 
 TITLE = "Erdős #142 — The Joint Fixed Point"
-SUBTITLE = "A white paper on the asymptotic formula for r_k(N): three renormalisation flows, the defect exponent, and the 2026 certificate frontier"
+SUBTITLE = "Progression-free sets in intervals: asymptotic bounds, exact finite results and machine-checked proofs"
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 DATE = str(yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))["date-released"])
 AUTHOR = "Alexander S. Donahue (0thernes)"
@@ -103,8 +103,8 @@ def build_text() -> str:
         f"**Author:** {AUTHOR}  ",
         f"**Version:** {VERSION} · **Date:** {DATE}  ",
         "**Distribution:** Original atlas material is available under Apache-2.0. Sequence data from The Online Encyclopedia of Integer Sequences and adaptations retain CC BY-SA 4.0. [OEIS](https://oeis.org/) · [Source and third-party terms](NOTICE)  ",
-        "**Status:** working white paper, not peer reviewed; Erdős #142 remains open  ",
-        "**AI disclosure:** an AI system (OpenCode Go — GLM 5.3 Abliterated Max) drafted this text, the tables and the computations under the owner's direction; the model seats Astra 6.2, Fable 5.2/Opus 5.5, Neon 4, MiniMax 3.1 Pro and Grok 4.7/Composer 3.0 contributed the reports cited in Appendix C. No human has checked every argument.",
+        "**Status:** Unrefereed working paper. Erdős #142 remains open.  ",
+        "**Contributions:** The owner directed the project. OpenCode Go, Astra, Fable/Opus, Neon, MiniMax and Grok contributed drafts, computations or reviews. Appendices S and U identify the evidence for individual contributions. Formal proofs, executable certificates and literature reports have separate evidence labels.",
         "",
         "## Abstract",
         "",

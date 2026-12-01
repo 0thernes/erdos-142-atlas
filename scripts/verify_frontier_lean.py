@@ -14,6 +14,7 @@ SOURCES = (
     "lab/atlas_review_20261130/CutoffDensity.lean",
     "lab/comb042_replay/ReturnCone.lean",
     "lab/astra_heisenberg/FiveTerm.lean",
+    "lab/astra_heisenberg/CosetCounterexample.lean",
     "lab/astra_heisenberg/FiveTermIncrements.lean",
     "lab/atlas_review_20261130/CyclicDensity.lean",
 )
