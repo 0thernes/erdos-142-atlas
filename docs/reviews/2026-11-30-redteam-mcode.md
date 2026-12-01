@@ -19,12 +19,12 @@
 ## Where it is weakest
 
 1. **The headline is a dichotomy on 16 cutoffs.** "D = 12 is the unique Roth-escaping
-   cutoff" is computed for 1 <= D <= 16. It says nothing about D >= 17, and the optimal
+   cutoff" is computed for 1 \u2264 D \u2264 16. It says nothing about D \u2265 17, and the optimal
    period jumps to 177 at D = 12, so the next one may jump again. The claim is bounded
    and the paper says so, but the bound is easy to overlook.
 2. **The cyclic Roth function is computed for 59 periods only.** The comparison against
-   the best fully progression-free density at any period p >= 13 is therefore verified
-   only over 13 <= p <= 60 plus p = 177. For larger p the claim rests on Roth's theorem
+   the best fully progression-free density at any period p \u2265 13 is therefore verified
+   only over 13 \u2264 p \u2264 60 plus p = 177. For larger p the claim rests on Roth's theorem
    (density tends to zero) rather than on a computation, and that threshold is
    ineffective. This is the single most important caveat on the result.
 3. **A self-caught bug sits inside the method (MC01).** Computing cap_3(Z_p) for even p

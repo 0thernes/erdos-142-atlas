@@ -115,6 +115,52 @@ def frontier_witness(root: Path) -> dict | None:
     return row
 
 
+def sat_coverage() -> list[dict]:
+    """Per-family coverage of the formally verified SAT and CNF traces.
+
+    Every number is read from the archived receipts.  Nothing is invented, and
+    a missing archive is an error rather than an empty row.
+    """
+    rows: list[dict] = []
+    base = ROOT / "grok-dossier" / "lab" / "verified_sat" / "results.jsonl"
+    if not base.is_file():
+        raise SystemExit("missing SAT receipt archive: %s" % base.relative_to(ROOT))
+    by_k: dict[int, list[dict]] = {}
+    for number, line in enumerate(base.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        key = row.get("k")
+        if not isinstance(key, int):
+            raise SystemExit("malformed SAT receipt on line %d" % number)
+        by_k.setdefault(key, []).append(row)
+    for k in sorted(by_k):
+        items = by_k[k]
+        verified = sum(1 for r in items if r.get("cake_lpr") == "s VERIFIED UNSAT")
+        sizes = [r["N"] for r in items if isinstance(r.get("N"), int)]
+        rows.append({
+            "family": "r_%d(N) upper bounds" % k,
+            "cases": len(items),
+            "verified": verified,
+            "range": "%d to %d" % (min(sizes), max(sizes)),
+            "status": "verified" if verified == len(items) else "partial",
+        })
+    cyc = ROOT / "grok-dossier" / "certs" / "cyclic_k4_d22" / "results.jsonl"
+    if not cyc.is_file():
+        raise SystemExit("missing cyclic receipt archive: %s" % cyc.relative_to(ROOT))
+    items = [json.loads(line) for line in cyc.read_text(encoding="utf-8").splitlines() if line.strip()]
+    verified = sum(1 for r in items if r.get("cake_lpr") == "s VERIFIED UNSAT")
+    periods = [r["P"] for r in items if isinstance(r.get("P"), int)]
+    rows.append({
+        "family": "four-term cutoff 22, cyclic words",
+        "cases": len(items),
+        "verified": verified,
+        "range": "period %d to %d" % (min(periods), max(periods)),
+        "status": "verified" if verified == len(items) else "partial",
+    })
+    return rows
+
+
 def facts() -> dict:
     zoo = _zoo()
     missing = [zid for zid in ZOO_IDS.values() if zid not in zoo]
@@ -157,6 +203,7 @@ def facts() -> dict:
         "inventory": inventory,
         "cake_verified": verified,
         "cake_claimed": claimed,
+        "sat_coverage": sat_coverage(),
     }
 
 
