@@ -13,9 +13,9 @@ jobs:
       run:
         working-directory: grok-dossier/lean-ci
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Cache the Lean toolchain
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.elan
           key: elan-${{ hashFiles('grok-dossier/lean-ci/lean-toolchain') }}-${{ runner.os }}
@@ -24,7 +24,7 @@ jobs:
           if [ -x "$HOME/.elan/bin/lake" ]; then echo "$HOME/.elan/bin" >> "$GITHUB_PATH"; exit 0; fi
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: grok-dossier/lean-ci/.lake
           key: grok-lean-${{ hashFiles('grok-dossier/lean-ci/lake-manifest.json', 'grok-dossier/lean-ci/lean-toolchain') }}
