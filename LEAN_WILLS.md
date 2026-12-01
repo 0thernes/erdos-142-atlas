@@ -158,7 +158,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | LC_TOP |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | R3_212 |  |  | reported | reported | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | R3_43_MODEL |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
-| SAT312 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | replay the 312 finite upper-bound certificates; formalize the remaining cardinality and DIMACS obligations after the progression-clause theorem |
+| SAT312 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | replay the 312 finite upper-bound certificates; prove that first-use numbering, DIMACS serialization and parsing preserve the typed clause semantics |
 | SA_R2 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates |
 | SA_R2_GROK |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | W20_34 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
@@ -283,7 +283,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | REG01 | bug | Meta | fixed | verified | FINDINGS.tsv | commit the regenerated register; add a CI git-diff fixed-point step |
 | S01 | bug | Illogical | open | verified | FINDINGS.tsv | add 3 <= k |
 | S21 | bug | Illogical | open | proof-checked | FINDINGS.tsv | add 3<=k |
-| AAR10 | concern | Uncanny Valley | accepted | computer-assisted | FINDINGS.tsv | formalize both directions of the sequential counter and its DIMACS serialization |
+| AAR10 | concern | Uncanny Valley | accepted | computer-assisted | FINDINGS.tsv | prove that first-use auxiliary numbering and DIMACS serialization preserve the typed clause interpretation |
 | ADBL3 | concern | Distorted | accepted | derived | FINDINGS.tsv | exclude isolated losses using the actual progression constraints |
 | AS06 | concern | Unknown | accepted | paper-only | FINDINGS.tsv | external computation not locally replayed |
 | AX16 | concern | Bizarre | open | computer-assisted | FINDINGS.tsv | extend N; test the GOE ratio and entanglement scaling |
@@ -310,7 +310,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | GR46 | concern | Uncanny Valley | open | verified | FINDINGS.tsv | label every mention |
 | GR58 | concern | Psycho | open | speculation | FINDINGS.tsv | assign a rotating hostile seat (MERGE_PROTOCOL 6 suggests it but nobody holds it) |
 | GR63 | concern | Creepy | open | derived | FINDINGS.tsv | enforce lower-label-wins |
-| GR70 | concern | Uncanny Valley | open | derived | FINDINGS.tsv | second independent encoder (e.g. totalizer vs seqcounter) and compare CNF-level results |
+| GR70 | concern | Uncanny Valley | open | derived | FINDINGS.tsv | prove correctness of first-use numbering and of DIMACS serialization and parsing |
 | M07 | concern | Unreasonable | open | derived | FINDINGS.tsv | numerics |
 | M19 | concern | Psycho | open | reported | FINDINGS.tsv | audit |
 | M30 | concern | Distorted | open | derived | FINDINGS.tsv | control |
@@ -806,7 +806,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | B3.22U | lean | P1 Tab. 2 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: C++ checkpoint enumeration and independent coordinate replay establish the all-word upper inequality. Lean proves the conditional density and sharpness. |
 | B3.23L | lean | P1 Tab. 2 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The kernel checks 702 pairs of residues and steps. Every prefix avoids the cutoff-26 patterns and has at least the stated lower density. The first step-27 violation occurs at length 82. |
 | B3.23U | lean | P1 Tab. 2 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: A C++ coordinate checker supplies the cutoff-23 upper inequality. Lean verifies the conditional density, sharp additive constant 166 and drop of 1/351. |
-| C5.4S | lean | P1 §5 (unnamed corollary after T5.4) | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Round 7: the implication from $r_3(211)\le 43$, the 13 distinct certified lines, and the $45\le n\le 210$ window is kernel-checked (standard axioms only). A kernel checker certifies the envelope arithmetic $E(44)=16$, $E(45)=17$, $E(211)=59$, reduces LineCert to a pointwise card bound, and checks the claimed A003002 table against every line on $0\le n\le 211$ and the strict window $45\le n\le 210$ (decide on those finite arithmetic facts; standard axioms only; CI: grok-dossier/certs/check_r3_claim.py). Agreement of the table with maxCard 3, $r_3(211)\le 43$, and the infinite tail of each line remain hypotheses. $r_3(212)$ stays open. |
+| C5.4S | lean | P1 §5 (unnamed corollary after T5.4) | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Round 7: the implication from $r_3(211)\le 43$, the 13 distinct certified lines, and the $45\le n\le 210$ window is kernel-checked (standard axioms only). A kernel checker certifies the envelope arithmetic $E(44)=16$, $E(45)=17$, $E(211)=59$, reduces LineCert to a pointwise card bound, and checks the claimed A003002 table against every line on $0\le n\le 211$ and the strict window $45\le n\le 210$ (decide on those finite arithmetic facts; standard axioms only; CI: grok-dossier/certs/check_r3_claim.py). Agreement of the claimed table with maxCard 3 is now a kernel theorem for $0\le n\le 15$ (a free witness and a decide sweep of every $(r_3(n)+1)$-subset of $[n]$; standard axioms only). Agreement at $16\le n\le 211$, $r_3(211)\le 43$, and the infinite tail of each line remain hypotheses. $r_3(212)$ stays open. |
 | C5.9 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The pointwise bound allows a varying index. The $j\le64$ liminf uses Prop. 5.8. Published analytic estimates, supplied as Lean hypotheses, give a fixed $j\le4096$ and upper density at least $1/4094$. |
 | E07 | lean | P1 §8 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Uniform for every real offset within one half of the continuous minimizer. |
 | E10 | lean | P1 §8 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: real constant from an analytic optimisation |
@@ -833,7 +833,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | P5.22 | lean | P1 §5 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: game-tree search output; same obstacle as 5.21 |
 | P5.7 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: beta3(12) itself rests on the certificate verifier |
 | P5.8 | lean | P1 §5 | statement | reported | grok-dossier/lean-coverage/coverage.tsv | supply the proof, or state the missing input as an explicit hypothesis and record it as a conditional claim The note says: depends on an unrefereed analytic bound; proof needs real-analysis estimates not yet written |
-| RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Lean proves the progression-clause semantics for subsets of the interval (Erdos142Sat.satisfies_rows_iff_apFree). The cardinality encoding and DIMACS serialization remain outside that proof. The upper-bound receipts use the HOL4-verified cake_lpr. |
+| RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: G2SequentialCounter.g2_model_iff proves the progression and cardinality semantics for the typed clauses. Numbering and serialization reproduce the 312 archived hashes. General correctness of numbering, byte serialization and parsing remains open. The upper-bound receipts use the HOL4-verified cake_lpr. |
 | T5.10 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: the matching dual (upper) certificate is checked in exact rationals by Python, not Lean |
 | T5.11 | lean | P1 §5 | open | reported | grok-dossier/lean-coverage/coverage.tsv | review the row and record the next move The note says: The external rational certificates in lab/astra_psd_onset and lab/astra_psd_cut establish the threshold and bound the first separated value. A Lean proof of the separation theorem is open. |
 | T5.13 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Neon and Eshkol check the rational duals externally. The SA value and all four conjuncts of L5.12 are proved in Lean. A general dual-certificate checker for this LP is open. |
@@ -842,7 +842,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | T5.3 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: lower half by the periodic block construction; axioms propext, Classical.choice, Quot.sound |
 | T5.4 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: certificates themselves checked by C++ verifiers, not in Lean |
 | T5.5 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The limit is proved. The Behrend estimate gives the upper bound on $\log(1/\beta_3(D))$ with $C=4$. P1 proves the growing lower bound on paper. |
-| T5.6 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: most rungs are checked by independent C++/Rust verifiers only |
+| T5.6 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Round 8: kernel-checked periodic lower words for the 8/27 plateau (period 27, eight sites, free through D=26, first 3-AP at step 27) and the 3/13 plateau (period 52, twelve sites, free through D=51, first 3-AP at step 52). most rungs are checked by independent C++/Rust verifiers only |
 
 ## owner-action - 8 rows
 
@@ -1332,7 +1332,7 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 531 |
+| other | 529 |
 | keep | 433 |
 | replay | 84 |
 | close | 30 |
@@ -1343,9 +1343,9 @@ Colliding identifiers: **18**.
 | record | 11 |
 | cite | 10 |
 | search | 10 |
+| prove | 9 |
 | compute | 8 |
 | wait | 8 |
-| prove | 7 |
 | test | 7 |
 | build | 5 |
 | finish | 5 |
