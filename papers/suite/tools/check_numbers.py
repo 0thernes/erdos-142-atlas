@@ -1,61 +1,122 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Re-check every "a/b ≈ x" (or "a/b = x", "a/b\\approx x") printed in the paper sources and generated
-tables: the decimal must agree with the exact fraction to the printed digits (truncated, rounded, or
-rounded up), and an exact "=" must be exact. Prints one line per occurrence that is wrong.
-Usage: check_numbers.py [-v]"""
-import re, sys
+"""Check the paper's printed rational equalities, decimal approximations and bounds."""
+import re
+import sys
 from fractions import Fraction
 from pathlib import Path
 
 SUITE = Path(__file__).resolve().parents[1]
-PAT = re.compile(r"(?<![\d.])(\d+)\s*/\s*(\d+)\)?\s*(?:\\approx|≈|\\simeq|=)\s*(\d+\.\d+)(\\ldots|…|\.\.\.)?")
+INTEGER = r"[+-]?\d+"
+DECIMAL = r"[+-]?\d+\.\d+"
+POWER = r"10\^(?:\{\d+\}|\d+)"
+DENOMINATOR = rf"(?:\(\s*\d+\s*\\cdot\s*{POWER}\s*\)|{POWER}|{INTEGER})"
+INLINE = re.compile(
+    rf"(?<![\d.])(?:"
+    rf"(?P<n>{INTEGER})\s*/\s*(?P<d>{DENOMINATOR})"
+    rf"|\\frac\{{(?P<tex_n>{INTEGER})\}}\{{(?P<tex_d>{DENOMINATOR})\}})"
+    rf"\s*(?P<relation>\\approx|≈|\\simeq|=)\s*(?P<x>{DECIMAL})"
+    r"(?P<ellipsis>\\ldots|\\dots|…|\.\.\.)?"
+)
+SITE = re.compile(rf"^\|\s*(\d+)\s*\|\s*\$({INTEGER})/({DENOMINATOR})\$\s*\|\s*({DECIMAL})\s*\|")
+CELL = re.compile(rf"\|\s*\$({INTEGER})/({INTEGER})\$\s*\|\s*({DECIMAL})\s*\|")
+IVL = re.compile(
+    rf"\[({INTEGER})/({INTEGER}),\s*(?:\\,)?\s*({INTEGER})/({INTEGER})\]\$?\s*"
+    rf"\|\s*\[({DECIMAL}),\s*({DECIMAL})\]"
+)
 
-SITE = re.compile(r"^\|\s*(\d+)\s*\|\s*\$(\d+)/(\d+|10\^\d+)\$\s*\|\s*(0\.\d{6})\s*\|")
-CELL = re.compile(r"\|\s*\$(\d+)/(\d+)\$\s*\|\s*(\d+\.\d+)\s*\|")
-IVL = re.compile(r"\[(\d+)/(\d+),\\?,?\s*(\d+)/(\d+)\]\$?\s*\|\s*\[(\d+\.\d+),\s*(\d+\.\d+)\]")
+
+def denominator(expression):
+    if "^" not in expression:
+        return int(expression)
+    coefficient, _, power = expression.strip("() ").partition(r"\cdot")
+    base_power = power if power else coefficient
+    exponent = int(base_power.split("^")[1].strip("{} "))
+    return (int(coefficient) if power else 1) * 10 ** exponent
+
+
+def decimal_error(n, d, printed, rule):
+    if d == 0:
+        return "zero denominator"
+    value = Fraction(n, d)
+    places = len(printed.partition(".")[2])
+    unit = Fraction(1, 10**places)
+    error = Fraction(printed) - value
+    if rule == "exact":
+        ok = error == 0
+    elif rule == "nearest":
+        ok = abs(error) <= unit / 2
+    elif rule == "down":
+        ok = -unit < error <= 0
+    elif rule == "up":
+        ok = 0 <= error < unit
+    else:  # An ellipsis specifies a prefix, including for a negative expansion.
+        ok = int(value / unit) * unit == Fraction(printed)
+    return None if ok else f"{value} printed as {printed} (expected {rule})"
+
+
+def check_file(path):
+    bad = checked = 0
+    per_site_table = False
+    for ln, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        def diagnose(message):
+            nonlocal bad
+            bad += 1
+            print(f"{path.relative_to(SUITE)}:{ln}: {message}")
+
+        def check(n, d, decimal, rule):
+            nonlocal checked
+            checked += 1
+            problem = decimal_error(int(n), int(d), decimal, rule)
+            if problem:
+                diagnose(problem)
+            elif "-v" in sys.argv:
+                print(f"{path.relative_to(SUITE)}:{ln}: {n}/{d} -> {decimal} ({rule})")
+
+        line = line.replace("−", "-")
+        for m in INLINE.finditer(line):
+            n = m["n"] or m["tex_n"]
+            d = denominator(m["d"] or m["tex_d"])
+            rule = "prefix" if m["ellipsis"] else "exact" if m["relation"] == "=" else "nearest"
+            check(n, d, m["x"], rule)
+
+        if not line.startswith("|"):
+            per_site_table = False
+        elif "per site" in line and "$U(N)" in line:
+            per_site_table = True
+        if per_site_table:
+            if re.match(r"^\|\s*\d+\s*\|", line):
+                site = SITE.match(line)
+                if not site:
+                    diagnose("unrecognized per-site bound row")
+                    continue
+                size, n, d, decimal = site.groups()
+                if len(decimal.partition(".")[2]) != 6:
+                    diagnose("per-site upper bound must have six decimal places")
+                check(n, denominator(d) * int(size), decimal, "up")
+            continue
+
+        for n, d, decimal in CELL.findall(line):
+            check(n, d, decimal, "nearest")
+        for lo, dlo, hi, dhi, lower, upper in IVL.findall(line):
+            check(lo, dlo, lower, "down")
+            check(hi, dhi, upper, "up")
+            if int(dlo) and int(dhi) and Fraction(int(lo), int(dlo)) > Fraction(int(hi), int(dhi)):
+                diagnose("exact interval endpoints are reversed")
+    return bad, checked
+
 
 def main():
-    bad = 0; n = 0
     files = sorted(SUITE.glob("p*/src/*.md")) + sorted(SUITE.glob("generated/*.md")) + sorted(SUITE.glob("common/*.md"))
-    for p in files:
-        for ln, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
-            for m in PAT.finditer(line):
-                a, b, x = int(m.group(1)), int(m.group(2)), m.group(3)
-                if b == 0: continue
-                n += 1
-                v = Fraction(a, b); d = len(x.split(".")[1]); X = Fraction(x)
-                ulp = Fraction(1, 10 ** d)
-                ok = abs(v - X) < ulp          # truncation, rounding or rounding up
-                kind = "exact" if v == X else ("rounded" if abs(v - X) <= ulp / 2 else ("truncated" if X < v else "rounded up"))
-                if not ok:
-                    bad += 1
-                    print(f"{p.relative_to(SUITE)}:{ln}: {a}/{b} = {float(v):.12f} but printed {x}")
-                elif "-v" in sys.argv:
-                    print(f"{p.relative_to(SUITE)}:{ln}: {a}/{b} ~ {x} ({kind})")
-            ms = SITE.match(line)
-            if ms and int(ms.group(2)) >= 10 ** 6:
-                N = int(ms.group(1)); den = ms.group(3)
-                den = 10 ** int(den[3:]) if den.startswith("10^") else int(den)
-                v = Fraction(int(ms.group(2)), den) / N; X = Fraction(ms.group(4)); n += 1
-                if not (v <= X < v + Fraction(1, 10 ** 6)):
-                    bad += 1; print(f"{p.relative_to(SUITE)}:{ln}: per-site U({N})/{N} = {float(v):.10f} printed {ms.group(4)} (must be rounded up to 6 places)")
-                continue
-            for m in CELL.finditer(line):
-                a, b, x = int(m.group(1)), int(m.group(2)), m.group(3)
-                v = Fraction(a, b); X = Fraction(x); d = len(x.split(".")[1]); n += 1
-                if abs(v - X) > Fraction(1, 2 * 10 ** d):
-                    bad += 1; print(f"{p.relative_to(SUITE)}:{ln}: table cell {a}/{b} = {float(v):.10f} printed {x} (not rounded to nearest)")
-            for m in IVL.finditer(line):
-                lo = Fraction(int(m.group(1)), int(m.group(2))); hi = Fraction(int(m.group(3)), int(m.group(4)))
-                xl, xh = Fraction(m.group(5)), Fraction(m.group(6)); n += 2
-                if xl > lo:
-                    bad += 1; print(f"{p.relative_to(SUITE)}:{ln}: interval lower end {lo} = {float(lo):.10f} printed {m.group(5)} (must round down)")
-                if xh < hi:
-                    bad += 1; print(f"{p.relative_to(SUITE)}:{ln}: interval upper end {hi} = {float(hi):.10f} printed {m.group(6)} (must round up)")
+    bad = n = 0
+    for path in files:
+        failures, checked = check_file(path)
+        bad += failures
+        n += checked
     sb, sn = stale(files)
     print(f"check_numbers: {n} fraction/decimal pairs, {bad} wrong; {sn} repository facts, {sb} stale")
     return 1 if bad or sb else 0
+
 
 ROOT = SUITE.parents[1]
 
