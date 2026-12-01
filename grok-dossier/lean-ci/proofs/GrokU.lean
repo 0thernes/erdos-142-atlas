@@ -1,11 +1,11 @@
 /-
 SPDX-License-Identifier: Apache-2.0
-Grok seat (Lean CI lane), round 6, 1 Dec 2026 PT. AI-assisted; kernel-checked, not peer-reviewed.
+Grok seat (Lean CI lane), rounds 6–7, 1 Dec 2026 PT. AI-assisted; kernel-checked, not peer-reviewed.
 
 P1 Lemma 5.12: the pure linear second-round Sherali-Adams value U(N).
-This file defines the LP and proves U(1) ≤ 1 and U(3) ≤ 2. The remaining
-conjuncts of the lemma (subadditivity, and r_3(N) ≤ U(N)) are recorded as
-propositions, not as unproved theorems. No `sorry`.
+This file defines the LP and proves U(1) ≤ 1, U(3) ≤ 2, and U(a+b) ≤ U(a)+U(b).
+The remaining conjunct r_3(N) ≤ U(N) is recorded as a proposition until its
+integral-point argument is landed. No `sorry`.
 -/
 import Mathlib
 import FV142BridgeB
@@ -184,7 +184,396 @@ def Stmt_Lemma5_12 : Prop :=
 theorem lemma5_12_bounds : U 1 ≤ 1 ∧ U 3 ≤ 2 :=
   ⟨U_one, U_three⟩
 
+/-! ## Restriction, translation, and the two remaining conjuncts of Lemma 5.12 -/
+
+/-- Restrict a moment vector to coordinates in `Finset.range N`. -/
+noncomputable def restrict (y : Moment) (N : ℕ) : Moment :=
+  fun T => if T ⊆ Finset.range N then y T else 0
+
+/-- Translate a block of length `M` starting at offset `off`. -/
+noncomputable def slice (y : Moment) (off M : ℕ) : Moment :=
+  fun T => if T ⊆ Finset.range M then y (T.image (· + off)) else 0
+
+lemma restrict_eq {y : Moment} {N : ℕ} {T : Finset ℕ} (hT : T ⊆ Finset.range N) :
+    restrict y N T = y T := if_pos hT
+
+lemma slice_eq {y : Moment} {off M : ℕ} {T : Finset ℕ} (hT : T ⊆ Finset.range M) :
+    slice y off M T = y (T.image (· + off)) := if_pos hT
+
+lemma add_left_inj_nat (off : ℕ) : Function.Injective (fun n : ℕ => n + off) :=
+  fun _ _ h => Nat.add_right_cancel h
+
+lemma image_add_singleton (off a : ℕ) :
+    ({a} : Finset ℕ).image (· + off) = {a + off} := by
+  simp
+
+lemma image_add_pair (off u v : ℕ) :
+    ({u, v} : Finset ℕ).image (· + off) = {u + off, v + off} := by
+  simp [Finset.image_insert]
+
+lemma image_add_triple (off a b c : ℕ) :
+    ({a, b, c} : Finset ℕ).image (· + off) = {a + off, b + off, c + off} := by
+  simp [Finset.image_insert]
+
+lemma Is3AP_add {a b c off : ℕ} :
+    Is3AP (a + off) (b + off) (c + off) ↔ Is3AP a b c := by
+  constructor
+  · intro h
+    refine ⟨Nat.add_lt_add_iff_right.mp h.1, Nat.add_lt_add_iff_right.mp h.2.1, ?_⟩
+    linarith [h.2.2]
+  · intro h
+    refine ⟨Nat.add_lt_add_right h.1 off, Nat.add_lt_add_right h.2.1 off, ?_⟩
+    linarith [h.2.2]
+
+lemma mem_of_triple {a b c x : ℕ} (hx : x ∈ ({a, b, c} : Finset ℕ)) :
+    x = a ∨ x = b ∨ x = c := by
+  simpa [Finset.mem_insert, Finset.mem_singleton] using hx
+
+lemma triple_subset_range {a b c N : ℕ} (ha : a < N) (hb : b < N) (hc : c < N) :
+    ({a, b, c} : Finset ℕ) ⊆ Finset.range N := by
+  intro x hx
+  rcases mem_of_triple hx with rfl | rfl | rfl <;> exact Finset.mem_range.mpr ‹_›
+
+lemma singleton_subset_range {i N : ℕ} (hi : i < N) :
+    ({i} : Finset ℕ) ⊆ Finset.range N := by
+  intro x hx; simp at hx; subst hx; exact Finset.mem_range.mpr hi
+
+lemma pair_subset_range {u v N : ℕ} (hu : u < N) (hv : v < N) :
+    ({u, v} : Finset ℕ) ⊆ Finset.range N := by
+  intro x hx
+  have : x = u ∨ x = v := by simpa [Finset.mem_insert, Finset.mem_singleton] using hx
+  rcases this with rfl | rfl <;> exact Finset.mem_range.mpr ‹_›
+
+lemma union_singleton_subset_range {p u N : ℕ} (hp : p < N) (hu : u < N) :
+    ({p} ∪ {u} : Finset ℕ) ⊆ Finset.range N :=
+  Finset.union_subset (singleton_subset_range hp) (singleton_subset_range hu)
+
+lemma union_pair_subset_range {p u v N : ℕ} (hp : p < N) (hu : u < N) (hv : v < N) :
+    ({p} ∪ {u, v} : Finset ℕ) ⊆ Finset.range N :=
+  Finset.union_subset (singleton_subset_range hp) (pair_subset_range hu hv)
+
+lemma atomVal_restrict (y : Moment) (N : ℕ) (T neg : Finset ℕ)
+    (hT : T ⊆ Finset.range N) (hneg : neg ⊆ T) :
+    atomVal (restrict y N) T neg = atomVal y T neg := by
+  unfold atomVal
+  refine Finset.sum_congr rfl ?_
+  intro K hK
+  have hK' : K ⊆ neg := Finset.mem_powerset.mp hK
+  have hset : (T \ neg) ∪ K ⊆ Finset.range N :=
+    Finset.union_subset ((Finset.sdiff_subset).trans hT) (hK'.trans (hneg.trans hT))
+  simp [restrict_eq (y := y) hset]
+
+lemma ap2Val_restrict (y : Moment) (N a b c u v kind : ℕ)
+    (ha : a < N) (hb : b < N) (hc : c < N) (hu : u < N) (hv : v < N) :
+    ap2Val (restrict y N) a b c u v kind = ap2Val y a b c u v kind := by
+  have r0 : restrict y N {u, v} = y {u, v} := restrict_eq (y := y) (pair_subset_range hu hv)
+  have rU : restrict y N {u} = y {u} := restrict_eq (y := y) (singleton_subset_range hu)
+  have rV : restrict y N {v} = y {v} := restrict_eq (y := y) (singleton_subset_range hv)
+  have rP (p : ℕ) (hp : p < N) : restrict y N {p} = y {p} :=
+    restrict_eq (y := y) (singleton_subset_range hp)
+  have rPU (p : ℕ) (hp : p < N) : restrict y N ({p} ∪ {u}) = y ({p} ∪ {u}) :=
+    restrict_eq (y := y) (union_singleton_subset_range hp hu)
+  have rPV (p : ℕ) (hp : p < N) : restrict y N ({p} ∪ {v}) = y ({p} ∪ {v}) :=
+    restrict_eq (y := y) (union_singleton_subset_range hp hv)
+  have rPUV (p : ℕ) (hp : p < N) : restrict y N ({p} ∪ {u, v}) = y ({p} ∪ {u, v}) :=
+    restrict_eq (y := y) (union_pair_subset_range hp hu hv)
+  match kind with
+  | 0 =>
+    simp only [ap2Val, r0, rPUV a ha, rPUV b hb, rPUV c hc]
+  | 1 =>
+    simp only [ap2Val, rU, r0, rPU a ha, rPU b hb, rPU c hc, rPUV a ha, rPUV b hb, rPUV c hc]
+  | 2 =>
+    simp only [ap2Val, rV, r0, rPV a ha, rPV b hb, rPV c hc, rPUV a ha, rPUV b hb, rPUV c hc]
+  | 3 =>
+    simp only [ap2Val, rU, rV, r0, rP a ha, rP b hb, rP c hc,
+      rPU a ha, rPU b hb, rPU c hc, rPV a ha, rPV b hb, rPV c hc,
+      rPUV a ha, rPUV b hb, rPUV c hc]
+  | _ + 4 =>
+    simp only [ap2Val]
+
+lemma lt_of_Is3AP_left {a b c N : ℕ} (h : Is3AP a b c) (hc : c < N) : a < N :=
+  lt_trans h.1 (lt_trans h.2.1 hc)
+
+lemma lt_of_Is3AP_mid {a b c N : ℕ} (h : Is3AP a b c) (hc : c < N) : b < N :=
+  lt_trans h.2.1 hc
+
+lemma pair_lt_of_subset {a b c u v N : ℕ} (h3 : Is3AP a b c) (hc : c < N)
+    (hsub : ({u, v} : Finset ℕ) ⊆ {a, b, c}) :
+    u < N ∧ v < N := by
+  have hu : u = a ∨ u = b ∨ u = c :=
+    mem_of_triple (hsub (by simp : u ∈ ({u, v} : Finset ℕ)))
+  have hv : v = a ∨ v = b ∨ v = c :=
+    mem_of_triple (hsub (by simp : v ∈ ({u, v} : Finset ℕ)))
+  refine ⟨?_, ?_⟩
+  · rcases hu with rfl | rfl | rfl <;> first | exact lt_of_Is3AP_left h3 hc | exact lt_of_Is3AP_mid h3 hc | exact hc
+  · rcases hv with rfl | rfl | rfl <;> first | exact lt_of_Is3AP_left h3 hc | exact lt_of_Is3AP_mid h3 hc | exact hc
+
+lemma feasible_restrict {y : Moment} {N M : ℕ} (hNM : N ≤ M) (hy : feasible M y) :
+    feasible N (restrict y N) := by
+  classical
+  obtain ⟨h1, hcard, hsupp, hap, h01, hatom, hedge, hpair⟩ := hy
+  refine ⟨?empty, ?deg, ?supp, ?ap, ?box, ?atom, ?edge, ?pair⟩
+  · simpa [restrict, Finset.empty_subset] using h1
+  · intro S hS
+    by_cases hsub : S ⊆ Finset.range N
+    · exact (restrict_eq (y := y) hsub).trans (hcard S hS)
+    · exact if_neg hsub
+  · intro S hS
+    exact if_neg hS
+  · intro a b c h3 hc
+    have hsub := triple_subset_range (lt_of_Is3AP_left h3 hc) (lt_of_Is3AP_mid h3 hc) hc
+    exact (restrict_eq (y := y) hsub).trans (hap a b c h3 (lt_of_lt_of_le hc hNM))
+  · intro i hi
+    have hsub := singleton_subset_range hi
+    simpa [restrict_eq (y := y) hsub] using h01 i (lt_of_lt_of_le hi hNM)
+  · intro a b c hab hbc hc neg hneg
+    have ha : a < N := lt_trans hab (lt_trans hbc hc)
+    have hb : b < N := lt_trans hbc hc
+    have hT : ({a, b, c} : Finset ℕ) ⊆ Finset.range N := triple_subset_range ha hb hc
+    have := hatom a b c hab hbc (lt_of_lt_of_le hc hNM) neg hneg
+    simpa [atomVal_restrict y N ({a, b, c}) neg hT hneg] using this
+  · intro a b c h3 hc
+    have ha := lt_of_Is3AP_left h3 hc
+    have hb := lt_of_Is3AP_mid h3 hc
+    have := hedge a b c h3 (lt_of_lt_of_le hc hNM)
+    simpa [restrict_eq (y := y) (singleton_subset_range ha),
+      restrict_eq (y := y) (singleton_subset_range hb),
+      restrict_eq (y := y) (singleton_subset_range hc)] using this
+  · intro a b c h3 hc u v huv hsub kind hk
+    obtain ⟨hu, hv⟩ := pair_lt_of_subset h3 hc hsub
+    have ha := lt_of_Is3AP_left h3 hc
+    have hb := lt_of_Is3AP_mid h3 hc
+    have := hpair a b c h3 (lt_of_lt_of_le hc hNM) u v huv hsub kind hk
+    simpa [ap2Val_restrict y N a b c u v kind ha hb hc hu hv] using this
+
+lemma image_sdiff_add (off : ℕ) (s t : Finset ℕ) :
+    (s \ t).image (· + off) = s.image (· + off) \ t.image (· + off) := by
+  classical
+  ext x
+  simp only [Finset.mem_image, Finset.mem_sdiff]
+  constructor
+  · rintro ⟨y, ⟨hys, hnyt⟩, rfl⟩
+    refine ⟨⟨y, hys, rfl⟩, ?_⟩
+    rintro ⟨z, hzt, hz⟩
+    have hzy : z = y := Nat.add_right_cancel hz
+    exact hnyt (hzy ▸ hzt)
+  · rintro ⟨⟨y, hys, rfl⟩, hnot⟩
+    exact ⟨y, ⟨hys, fun hyt => hnot ⟨y, hyt, rfl⟩⟩, rfl⟩
+
+lemma image_union_add (off : ℕ) (s t : Finset ℕ) :
+    (s ∪ t).image (· + off) = s.image (· + off) ∪ t.image (· + off) := by
+  ext x
+  simp only [Finset.mem_image, Finset.mem_union]
+  constructor
+  · rintro ⟨a, (h | h), rfl⟩
+    · exact Or.inl ⟨a, h, rfl⟩
+    · exact Or.inr ⟨a, h, rfl⟩
+  · rintro (⟨a, h, rfl⟩ | ⟨a, h, rfl⟩)
+    · exact ⟨a, Or.inl h, rfl⟩
+    · exact ⟨a, Or.inr h, rfl⟩
+
+lemma image_powerset_add (off : ℕ) (s : Finset ℕ) :
+    s.powerset.image (Finset.image (· + off)) = (s.image (· + off)).powerset := by
+  classical
+  ext t
+  simp only [Finset.mem_image, Finset.mem_powerset]
+  constructor
+  · rintro ⟨u, hu, rfl⟩
+    exact Finset.image_subset_image hu
+  · intro ht
+    have hinj := add_left_inj_nat off
+    let u := s.filter (fun x : ℕ => x + off ∈ t)
+    refine ⟨u, Finset.filter_subset _ _, ?_⟩
+    ext y
+    constructor
+    · intro hy
+      obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy
+      exact (Finset.mem_filter.mp hx).2
+    · intro hy
+      have hy' : y ∈ s.image (· + off) := ht hy
+      obtain ⟨x, hxs, rfl⟩ := Finset.mem_image.mp hy'
+      exact Finset.mem_image.mpr ⟨x, Finset.mem_filter.mpr ⟨hxs, hy⟩, rfl⟩
+
+lemma image_card_add (off : ℕ) (s : Finset ℕ) :
+    (s.image (· + off)).card = s.card :=
+  Finset.card_image_of_injective s (add_left_inj_nat off)
+
+lemma atomVal_slice (y : Moment) (off M : ℕ) (T neg : Finset ℕ)
+    (hT : T ⊆ Finset.range M) (hneg : neg ⊆ T) :
+    atomVal (slice y off M) T neg =
+      atomVal y (T.image (· + off)) (neg.image (· + off)) := by
+  classical
+  unfold atomVal
+  have hinj : Function.Injective (fun n : ℕ => n + off) := add_left_inj_nat off
+  have hsubsetK : ∀ K ⊆ neg, (T \ neg) ∪ K ⊆ Finset.range M :=
+    fun K hK => Finset.union_subset ((Finset.sdiff_subset).trans hT) (hK.trans (hneg.trans hT))
+  have hrew :
+      (∑ K ∈ neg.powerset, (-1 : ℝ) ^ K.card *
+          slice y off M ((T \ neg) ∪ K)) =
+      (∑ K ∈ neg.powerset, (-1 : ℝ) ^ K.card *
+          y (((T \ neg) ∪ K).image (· + off))) := by
+    refine Finset.sum_congr rfl ?_
+    intro K hK
+    have hK' : K ⊆ neg := Finset.mem_powerset.mp hK
+    rw [slice_eq (hT := hsubsetK K hK')]
+  rw [hrew]
+  have hidx :
+      (∑ K ∈ neg.powerset, (-1 : ℝ) ^ K.card *
+          y (((T \ neg) ∪ K).image (· + off))) =
+      (∑ K ∈ neg.powerset, (-1 : ℝ) ^ (K.image (· + off)).card *
+          y ((T.image (· + off) \ neg.image (· + off)) ∪ K.image (· + off))) := by
+    refine Finset.sum_congr rfl ?_
+    intro K _hK
+    rw [image_card_add off K, image_union_add off (T \ neg) K, image_sdiff_add off T neg]
+  rw [hidx, ← image_powerset_add off neg]
+  let g : Finset ℕ → Finset ℕ := fun K => K.image (fun n : ℕ => n + off)
+  let f : Finset ℕ → ℝ := fun S =>
+    (-1 : ℝ) ^ S.card *
+      y ((T.image (fun n : ℕ => n + off) \ neg.image (fun n : ℕ => n + off)) ∪ S)
+  change (∑ K ∈ neg.powerset, f (g K)) = ∑ S ∈ Finset.image g neg.powerset, f S
+  refine (Finset.sum_image (s := neg.powerset) (g := g) (f := f) ?_).symm
+  intro K _hK L _hL hKL
+  exact Finset.image_injective hinj hKL
+
+lemma mem_range_of_add {off M i : ℕ} (hi : i < M) : i + off < off + M := by
+  rw [Nat.add_comm off]
+  exact Nat.add_lt_add_right hi off
+
+lemma ap2Val_slice (y : Moment) (off M a b c u v kind : ℕ)
+    (ha : a < M) (hb : b < M) (hc : c < M) (hu : u < M) (hv : v < M) :
+    ap2Val (slice y off M) a b c u v kind =
+      ap2Val y (a + off) (b + off) (c + off) (u + off) (v + off) kind := by
+  have s0 : slice y off M {u, v} = y (({u, v} : Finset ℕ).image (fun n : ℕ => n + off)) :=
+    slice_eq (y := y) (pair_subset_range hu hv)
+  have sU : slice y off M {u} = y (({u} : Finset ℕ).image (fun n : ℕ => n + off)) :=
+    slice_eq (y := y) (singleton_subset_range hu)
+  have sV : slice y off M {v} = y (({v} : Finset ℕ).image (fun n : ℕ => n + off)) :=
+    slice_eq (y := y) (singleton_subset_range hv)
+  have sP (p : ℕ) (hp : p < M) : slice y off M {p} = y (({p} : Finset ℕ).image (fun n : ℕ => n + off)) :=
+    slice_eq (y := y) (singleton_subset_range hp)
+  have sPU (p : ℕ) (hp : p < M) :
+      slice y off M ({p} ∪ {u}) = y ((({p} ∪ {u}) : Finset ℕ).image (fun n : ℕ => n + off)) :=
+    slice_eq (y := y) (union_singleton_subset_range hp hu)
+  have sPV (p : ℕ) (hp : p < M) :
+      slice y off M ({p} ∪ {v}) = y ((({p} ∪ {v}) : Finset ℕ).image (fun n : ℕ => n + off)) :=
+    slice_eq (y := y) (union_singleton_subset_range hp hv)
+  have sPUV (p : ℕ) (hp : p < M) :
+      slice y off M ({p} ∪ {u, v}) = y ((({p} ∪ {u, v}) : Finset ℕ).image (fun n : ℕ => n + off)) :=
+    slice_eq (y := y) (union_pair_subset_range hp hu hv)
+  match kind with
+  | 0 =>
+    simp only [ap2Val, s0, sPUV a ha, sPUV b hb, sPUV c hc,
+      image_add_pair, image_union_add, image_add_singleton]
+  | 1 =>
+    simp only [ap2Val, sU, s0, sPU a ha, sPU b hb, sPU c hc, sPUV a ha, sPUV b hb, sPUV c hc,
+      image_add_singleton, image_add_pair, image_union_add]
+  | 2 =>
+    simp only [ap2Val, sV, s0, sPV a ha, sPV b hb, sPV c hc, sPUV a ha, sPUV b hb, sPUV c hc,
+      image_add_singleton, image_add_pair, image_union_add]
+  | 3 =>
+    simp only [ap2Val, sU, sV, s0, sP a ha, sP b hb, sP c hc,
+      sPU a ha, sPU b hb, sPU c hc, sPV a ha, sPV b hb, sPV c hc,
+      sPUV a ha, sPUV b hb, sPUV c hc,
+      image_add_singleton, image_add_pair, image_union_add]
+  | _ + 4 =>
+    simp only [ap2Val]
+
+lemma feasible_slice {y : Moment} {off M : ℕ} (hy : feasible (off + M) y) :
+    feasible M (slice y off M) := by
+  classical
+  obtain ⟨h1, hcard, hsupp, hap, h01, hatom, hedge, hpair⟩ := hy
+  refine ⟨?empty, ?deg, ?supp, ?ap, ?box, ?atom, ?edge, ?pair⟩
+  · have : (∅ : Finset ℕ).image (· + off) = ∅ := Finset.image_empty _
+    simpa [slice, Finset.empty_subset, this] using h1
+  · intro S hS
+    by_cases hsub : S ⊆ Finset.range M
+    · have hcard' : 3 < (S.image (· + off)).card := by simpa [image_card_add] using hS
+      exact (slice_eq (y := y) hsub).trans (hcard _ hcard')
+    · exact if_neg hsub
+  · intro S hS
+    exact if_neg hS
+  · intro a b c h3 hc
+    have hsub := triple_subset_range (lt_of_Is3AP_left h3 hc) (lt_of_Is3AP_mid h3 hc) hc
+    have h3' : Is3AP (a + off) (b + off) (c + off) := Is3AP_add.mpr h3
+    have hc' : c + off < off + M := mem_range_of_add (off := off) hc
+    simpa [slice_eq (y := y) hsub, image_add_triple] using hap _ _ _ h3' hc'
+  · intro i hi
+    have hi' : i + off < off + M := mem_range_of_add (off := off) hi
+    simpa [slice_eq (y := y) (singleton_subset_range hi), image_add_singleton] using h01 _ hi'
+  · intro a b c hab hbc hc neg hneg
+    have ha : a < M := lt_trans hab (lt_trans hbc hc)
+    have hb : b < M := lt_trans hbc hc
+    have hT := triple_subset_range ha hb hc
+    have ha' : a + off < off + M := mem_range_of_add (off := off) ha
+    have hb' : b + off < off + M := mem_range_of_add (off := off) hb
+    have hc' : c + off < off + M := mem_range_of_add (off := off) hc
+    have hneg' : neg.image (fun n : ℕ => n + off) ⊆ ({a + off, b + off, c + off} : Finset ℕ) := by
+      have := Finset.image_subset_image (f := fun n : ℕ => n + off) hneg
+      simpa [image_add_triple off a b c] using this
+    have hab' : a + off < b + off := Nat.add_lt_add_right hab off
+    have hbc' : b + off < c + off := Nat.add_lt_add_right hbc off
+    have := hatom (a + off) (b + off) (c + off) hab' hbc' hc'
+      (neg.image (fun n : ℕ => n + off)) hneg'
+    simpa [atomVal_slice y off M ({a, b, c}) neg hT hneg, image_add_triple] using this
+  · intro a b c h3 hc
+    have ha := lt_of_Is3AP_left h3 hc
+    have hb := lt_of_Is3AP_mid h3 hc
+    have h3' : Is3AP (a + off) (b + off) (c + off) := Is3AP_add.mpr h3
+    have hc' : c + off < off + M := mem_range_of_add (off := off) hc
+    have := hedge _ _ _ h3' hc'
+    simpa [slice_eq (y := y) (singleton_subset_range ha),
+      slice_eq (y := y) (singleton_subset_range hb),
+      slice_eq (y := y) (singleton_subset_range hc),
+      image_add_singleton] using this
+  · intro a b c h3 hc u v huv hsub kind hk
+    obtain ⟨hu, hv⟩ := pair_lt_of_subset h3 hc hsub
+    have ha := lt_of_Is3AP_left h3 hc
+    have hb := lt_of_Is3AP_mid h3 hc
+    have h3' : Is3AP (a + off) (b + off) (c + off) := Is3AP_add.mpr h3
+    have hc' : c + off < off + M := mem_range_of_add (off := off) hc
+    have huv' : u + off < v + off := Nat.add_lt_add_right huv _
+    have hsub' : ({u + off, v + off} : Finset ℕ) ⊆ {a + off, b + off, c + off} := by
+      have := Finset.image_subset_image (f := fun n : ℕ => n + off) hsub
+      simpa [image_add_pair off u v, image_add_triple off a b c] using this
+    have := hpair _ _ _ h3' hc' (u + off) (v + off) huv' hsub' kind hk
+    simpa [ap2Val_slice y off M a b c u v kind ha hb hc hu hv] using this
+
+lemma obj_restrict (y : Moment) (N : ℕ) :
+    obj (restrict y N) N = ∑ i ∈ Finset.range N, y {i} := by
+  unfold obj
+  refine Finset.sum_congr rfl ?_
+  intro i hi
+  exact restrict_eq (y := y) (singleton_subset_range (Finset.mem_range.mp hi))
+
+lemma obj_slice (y : Moment) (off M : ℕ) :
+    obj (slice y off M) M = ∑ i ∈ Finset.range M, y {i + off} := by
+  unfold obj
+  refine Finset.sum_congr rfl ?_
+  intro i hi
+  rw [slice_eq (y := y) (singleton_subset_range (Finset.mem_range.mp hi)), image_add_singleton]
+
+lemma obj_split (y : Moment) (a b : ℕ) :
+    obj y (a + b) = obj (restrict y a) a + obj (slice y a b) b := by
+  rw [obj, obj_restrict, obj_slice, Finset.sum_range_add]
+  congr 1
+  refine Finset.sum_congr rfl ?_
+  intro i _hi
+  simp [Nat.add_comm]
+
+/-- Subadditivity of U: restrict and translate a feasible moment on a concatenated interval. -/
+theorem U_subadditive : Stmt_U_subadditive := by
+  intro a b
+  apply csSup_le (U_nonempty (a + b))
+  rintro t ⟨y, hy, rfl⟩
+  have h1 : feasible a (restrict y a) := feasible_restrict (Nat.le_add_right a b) hy
+  have h2 : feasible b (slice y a b) := feasible_slice (off := a) (M := b) hy
+  have hsplit := obj_split y a b
+  have := add_le_add (le_U h1) (le_U h2)
+  linarith
+
+
 end GrokU
 
 #print axioms GrokU.U_one
 #print axioms GrokU.U_three
+#print axioms GrokU.U_subadditive
