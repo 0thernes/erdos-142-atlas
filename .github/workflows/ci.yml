@@ -114,6 +114,7 @@ jobs:
         run: |
           python -B lab/cutoff22-future/replay.py --regenerate
           python -B lab/cutoff23-26/verify.py --regenerate
+          python -B lab/cutoff27-period35/verify.py --replay
           python -B lab/witness211/verify.py
           g++ -O3 -std=c++20 lab/cutoff22-lower/period_search.cpp -o "$RUNNER_TEMP/period-search"
           python -B lab/cutoff22-lower/verify.py --solver "$RUNNER_TEMP/period-search"
