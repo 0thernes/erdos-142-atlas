@@ -6,19 +6,19 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 564,
-    "merged_claims": 564,
+    "input_claims": 565,
+    "merged_claims": 565,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
     "cycles_detected": 1,
-    "schema_violations": 0,
+    "schema_violations": 1,
     "conflict_register_rows": 53
   },
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 547,
+      "in": 548,
       "out": 15,
       "unknown": 0,
       "conflict": 2
@@ -497,11 +497,21 @@
       "object": 239,
       "construction": 53,
       "asymptotic": 117,
-      "meta": 155
+      "meta": 156
     },
     "reflection_edges": []
   },
-  "schema_violations_claims": [],
+  "schema_violations_claims": [
+    {
+      "id": "GR209",
+      "seat": "Grok",
+      "cls": "conflict",
+      "label": "verified",
+      "errors": [
+        "invalid_status:handed off"
+      ]
+    }
+  ],
   "schema_violations_bound_zoo": [],
   "demo_54_202_lattice": {
     "input_minimal_sufficient": 13,
@@ -16231,6 +16241,45 @@
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
+    },
+    {
+      "id": "GR209",
+      "seat": "Grok",
+      "zone": "Meta",
+      "cls": "conflict",
+      "statement": "Two notation sources: docs/NOTATION.md (prose and glyph style guide plus a short object table, added in dd6d3ba by another lane) and papers/suite/common/notation.md (the symbol table built into P1 and P3). Decision: the symbol table in papers/suite/common/notation.md is canonical for symbols, docs/NOTATION.md is canonical for prose, glyph and claim-language rules; the Grok table now says so. Collisions found and fixed on the Grok side: the first PSD lift was written G(N) in P1 while docs/NOTATION.md uses G_k(N) for the defect log(N/r_k(N)); P1 now writes SA_1^+(N) and the table lists both. Handoff to the docs/NOTATION.md owner (not edited here): (1) replace its section 1 object table by a pointer to papers/suite/common/notation.md, or align it: first-round SA is SA_1(N) in the papers, not SA_R1 or F(N); second-round is U(N) = SA_R2(N); (2) its rule \"do not decimalise an exact value in a table\" conflicts with P1 Tables 1 and 2, which print exact fractions with a decimal rounded to nearest next to them (the fraction is always present); suggested wording: \"a decimal may accompany an exact fraction, rounded to nearest; never replace the fraction\".",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "docs/NOTATION.md",
+        "papers/suite/common/notation.md",
+        "papers/suite/p1/src/03_defs.md",
+        "papers/suite/p1/src/05_thm.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "handed off",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"docs/NOTATION.md\",\"papers/suite/common/notation.md\",\"papers/suite/p1/src/03_defs.md\",\"papers/suite/p1/src/05_thm.md\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "9e324c9575c4d95da59107d540c6702c3163ecfa629317e9b2a7459e3f1d54d9",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": [
+        "invalid_status:handed off"
+      ]
     },
     {
       "id": "MC23",

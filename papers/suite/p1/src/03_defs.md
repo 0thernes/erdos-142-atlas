@@ -15,7 +15,7 @@
 **Relaxations.** Let $H_3(N)$ be the 3-uniform hypergraph on $[N]$ whose edges are the 3-APs. All relaxations below maximise $\sum_i y_{\{i\}}$.
 
 * *First-round Sherali–Adams* $\mathrm{SA}_1(N)$: moments $y_S$ for $|S|\le2$ satisfying the products of each edge inequality $x_a+x_b+x_c\le2$ and each bound $0\le x_i\le1$ with one further factor $x_j$ or $1-x_j$ [@sheraliadams1990].
-* *First PSD lift* $G(N)$: $\mathrm{SA}_1$ plus positive semidefiniteness of the $(N+1)\times(N+1)$ moment matrix [@burervandenbussche2006].
+* *First PSD lift* $\mathrm{SA}_1^{+}(N)$: $\mathrm{SA}_1$ plus positive semidefiniteness of the $(N+1)\times(N+1)$ moment matrix [@burervandenbussche2006].
 * *Pure linear second-round Sherali–Adams* $U(N)=\mathrm{SA}_{R2}(N)$: degree-3 moments, constraints are (a) all eight sign patterns $\prod_{i\in T}x_i^{\pm}\ge0$ on triples $T$ ("atoms"), (b) each edge inequality $2-x_a-x_b-x_c\ge0$, and (c) each edge inequality multiplied by $x_ux_v$, $x_u(1-x_v)$, $(1-x_u)x_v$ or $(1-x_u)(1-x_v)$; with $y_T=0$ for every 3-AP $T$. No PSD constraint. This is exactly the formulation reconstructed by `neon4-dossier/lab/verify_sa_round2_certs.py`.
 * *Order-two Lasserre* $L_2(n)$: moments $y_S$ for $|S|\le4$, $y_\varnothing=1$, $y_S=0$ if $S$ contains a 3-AP, and $(y_{I\cup J})_{|I|,|J|\le2}\succeq0$ [@lasserre2001]. (The atlas also calls this "Boolean SoS4".)
 

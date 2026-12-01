@@ -64,7 +64,7 @@ and with Raghavan's unrefereed bound the left side improves to $c(\log D)^{1/6-o
 
 *Status:* C (15 exact rational primal/dual pairs plus a block-restriction argument, `lab/astra_sa_blocks/`, re-checked in CI); the lower bound $\ge4N/7$ for all $N$ is also K (Neon, `SoSBarrier.sa2_full_four_sevenths_barrier`, which names the first round "$\mathrm{SA}_2^{\text{full}}$"). *Source:* Astra with Neon's moment witness. *Prior art:* Dash's 2001 thesis has the $N/2$ barrier for a different (Lovász–Schrijver) hierarchy; the exact value $4N/7$ was not found in the literature.
 
-**Theorem 5.11 (first PSD separation).** The first PSD lift equals the first linear lift for $N\le14$ and is strictly smaller for every $N\ge15$; $25/3\le G(15)\le433/51$. For all $N\ge7$ and $L\ge1$, $(N+1)/2\le G(N)\le(N+L-1)(L+1)/(2L)$, so the limiting density is exactly $1/2$.
+**Theorem 5.11 (first PSD separation).** The first PSD lift equals the first linear lift for $N\le14$ and is strictly smaller for every $N\ge15$; $25/3\le\mathrm{SA}_1^{+}(15)\le433/51$. For all $N\ge7$ and $L\ge1$, $(N+1)/2\le\mathrm{SA}_1^{+}(N)\le(N+L-1)(L+1)/(2L)$, so the limiting density is exactly $1/2$.
 
 *Status:* C for the threshold (`lab/astra_psd_onset/`, `lab/astra_psd_cut/`), P for the window bound (`seats/astra-psd-windows.md`). *Source:* Astra. Burer–Vandenbussche [@burervandenbussche2006] report numerics only.
 

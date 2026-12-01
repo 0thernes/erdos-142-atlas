@@ -1,4 +1,4 @@
-Table: Notation for the whole series (single source: `papers/suite/common/notation.md`). Definitions are in [P1, §3].
+Table: Notation for the whole series. This table is the canonical symbol list of the atlas; the prose and glyph conventions (when to write ≤ or `\le`, claim wording, rounding, register ids) are in `docs/NOTATION.md`. Definitions are in [P1, §3].
 
 | symbol | meaning |
 |---|---|
@@ -14,7 +14,8 @@ Table: Notation for the whole series (single source: `papers/suite/common/notati
 | $Z_N(z)$ | independence polynomial $\sum_j T(N,j)z^j$ of $H_3(N)$ |
 | $H_3(N)$ | 3-uniform hypergraph on $[N]$ whose edges are the 3-APs |
 | $\mathrm{SA}_1(N)$ | first-round Sherali–Adams value on $H_3(N)$ |
-| $G(N)$ | first PSD lift ($\mathrm{SA}_1$ plus a PSD moment matrix) |
+| $\mathrm{SA}_1^{+}(N)$ | first PSD lift ($\mathrm{SA}_1$ plus a PSD moment matrix); written $G(N)$ before v0.5.0, renamed because `docs/NOTATION.md` uses $G_k(N)$ for the defect |
+| $G_k(N)$ | defect $\log(N/r_k(N))$ |
 | $U(N)$ | pure linear second-round Sherali–Adams value, also written $\mathrm{SA}_{R2}(N)$ |
 | $L_2(n)$ | order-two Lasserre (Boolean SoS of degree 4) value |
 | $s_k(N)$ | least size of an inclusion-maximal $k$-AP-free subset of $[N]$ |
