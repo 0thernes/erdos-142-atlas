@@ -93,6 +93,7 @@ BOUNDS.extend([
     ("K5B25", "beta_5(25)", "5/9 <= beta_5(25) <= 5/8 < 16/25", "Atlas strict-prefix enumeration and period-27 witness", "two-sided", "the exact density drops at 25; 8 f_{5,25}(n) <= 5n+42", "computer-assisted", "lab/atlas_review_20261130/k5-cutoff25.md"),
     ("K5B7", "beta_5(D), 7 <= D <= 24", "beta_5(D) = 16/25; 25 f_{5,D}(n) <= 16n+96 with equality at n=19", "Atlas interval check; published cyclic capacity alpha(25,5)=16", "exact", "independent binary and gap-based upper checks; period-25 lower witness", "computer-assisted", "lab/atlas_review_20261130/k5-cutoff7.md"),
     ("NW6B1", "beta_3(D) for 52<=D<=64", "14/65 <= beta_3(D) <= 11/48 < 3/13", "Neon upper; Astra and parallel periodic lower witnesses", "two-sided", "sharp plateau endpoint 51 and certified width 43/3120 at 52", "computer-assisted", "lab/astra_prefix_crosscheck/cutoff52-lower.md"),
+    ("AC422B", "beta_4(22)", "11/27 <= beta_4(22) <= 23/55", "Neon period-27 construction, Grok label search and larger-table Neon replay, 2026", "two-sided", "55 f_{4,22}(n) <= 23n+318 for every interval length; upper endpoint improves on 18/43 by 1/2365", "computer-assisted", "lab/cutoff22-23-55/README.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt; grok-dossier/lean-core/GrokFinite.lean; AC422V"),
     ("AGRB210", "beta_4(22)", "11/27 <= beta_4(22) <= 18/43", "Neon period-27 construction and Grok Round 5, 2026", "two-sided", "43 f_{4,22}(n) <= 18n+248 for every n; the exact density remains open", "computer-assisted", "grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt; grok-dossier/lean-core/GrokFinite.lean; GR210"),
     ("GRB205", "beta_4(22)", "11/27 <= beta_4(22) <= 13/31", "Neon lower witness and Grok upper certificate, 2026", "two-sided", "31 f_{4,22}(n) <= 13n+178; NW6B2 retains the earlier finite certificate", "computer-assisted", "grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lean-core/GrokFinite.lean; GR205"),
     ("NW6B2", "beta_4(D), D from 11 to 22", "27/56 at 11, 33/70 at 12..13, 8/17 at 14..16, 5/11 at 17..21, and [11/27,7/16] at 22", "Neon 2026", "exact and two-sided", "four-term cutoff words and uniform finite surplus inequalities", "computer-assisted", "neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt"),
@@ -959,6 +960,14 @@ add("ARZTAB", "error", "Distorted",
     "Prior-art correction to the printed Raff-Zeilberger table: the last listed cutoffs are 17, 8 and 5 for progression lengths 3, 4 and 5 respectively. The online list of periodic constructions is a separate source. Corrects: D01.",
     "Raff and Zeilberger arXiv:0907.2831, Exact Values table; https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html; ASB09",
     "Consult the table and the online constructions separately when comparing priority.", "fixed", "verified")
+add("AC422V", "gap", "D-flow",
+    "At k=4 and D=22 the larger-table replay of Neon's unchanged transition checker completed the outstanding check of 23/55: 94,724,059 histories, 95,095,130 edges and maximum surplus 318. Together with the period-27 witness this leaves the interval [11/27,23/55]. The earlier capacity stop in GR210 is retained as historical evidence.",
+    "lab/cutoff22-23-55/README.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt; grok-dossier/lab/prefix_cert/RESULTS.md; AC422B; GR210",
+    "Close the remaining interval of width 16/1485. Worldwide priority: unverified.", "fixed", "computer-assisted")
+add("AC422L", "gap", "D-flow",
+    "For any rational density satisfying the four-term cutoff-22 limit specification, the all-word upper inequality with coefficients 55, 23 and offset 318 implies the bracket [11/27,23/55]. The period-27 lower construction is verified for every prefix. The bracket width is 16/1485.",
+    "lean/CertificateGap.lean: four22_density_bracket, four22_period_admissible, four22_bracket_arithmetic; lab/cutoff22-23-55/README.md; AC422V",
+    "Encode or independently check the external graph-certificate hypothesis in Lean.", "accepted", "proof-checked")
 add("ANOTATION", "conflict", "Meta",
     "The prose guide now points to the single paper symbol table. It distinguishes rounding a descriptive approximation to nearest from rounding the endpoints of a rigorous interval outward. Register handoffs use the next-action field. Corrects: GR209.",
     "docs/NOTATION.md; papers/suite/common/notation.md; papers/suite/tools/check_numbers.py; lab/tests/test_registry_schema.py",

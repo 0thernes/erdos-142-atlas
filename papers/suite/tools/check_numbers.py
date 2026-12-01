@@ -135,8 +135,8 @@ def repo_facts():
     }
 
 # claims superseded in v0.5.0: printing them as current is a stale number
-SUPERSEDED = [(re.compile(r"\\beta_4\(22\)\\le\s*7/16|\[11/27,\\?,?\s*7/16\]"), "beta_4(22) upper bound is 18/43 since v0.5.0"),
-              (re.compile(r"\\beta_4\(22\)\\le\s*13/31|\[11/27,\\?,?\s*13/31\]"), "beta_4(22) upper bound is 18/43 since v0.5.0 (13/31 superseded)"),
+SUPERSEDED = [(re.compile(r"\\beta_4\(22\)\\le\s*(?:7/16|13/31|18/43)\b|\[11/27,\s*(?:\\,)?\s*(?:7/16|13/31|18/43)\]"),
+               "beta_4(22) upper bound is 23/55"),
               (re.compile(r"`cake_lpr` has \*\*not\*\* been run|cake_lpr not run"), "cake_lpr was run in v0.5.0 (312/312)")]
 
 def stale(files):

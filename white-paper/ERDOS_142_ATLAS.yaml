@@ -1421,7 +1421,13 @@ sections:
     \ adjoining a missing point to a maximal $k$-progression-free set completes a progression. Two terms on one side of that\
     \ point give $x=2u-v$. Counting representations by parity yields $N\\le s(s-1)+1$ for odd $s$, where $N$ is the interval\
     \ length and $s$ the set size. A three-term counterexample identifies the role of the hypothesis on $k$. The seven declarations\
-    \ have a kernel replay and individual axiom reports. [Statement, assumptions and replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/saturation_endpoints/README.md)"
+    \ have a kernel replay and individual axiom reports. [Statement, assumptions and replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/saturation_endpoints/README.md)\n\
+    \n## The four-term density at cutoff 22\n\n**Proof-checked implication.** For any rational density satisfying the atlas\
+    \ limit specification, `Erdos142Patched.CertificateGap.four22_density_bracket` derives $11/27\\le\\beta_4(22)\\le23/55$\
+    \ from the finite upper inequality $55\\,\\#1(w)\\le23|w|+318$ for every admissible word $w$. The proof checks all prefixes\
+    \ of the period-27 lower witness. The theorem `four22_bracket_arithmetic` checks the exact width $16/1485$ and the improvement\
+    \ $1/2365$ over the previous upper bound. The separate computer programs supply the upper-inequality hypothesis. [Lean\
+    \ declarations](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/CertificateGap.lean) · [Full certificate replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/cutoff22-23-55/README.md)"
 - heading: Appendix E — Myths and corrections
   body: '<a name="atlas-appendix-e"></a>
 
@@ -3438,8 +3444,10 @@ sections:
     For four-term progressions the recorded strict-prefix computation gives β₄(11)=27/56, β₄(12)=β₄(13)=33/70, β₄(D)=8/17
     for 14 ≤ D ≤ 16 and β₄(D)=5/11 for 17 ≤ D ≤ 21. At the next cutoff, a period-27 word of weight 11 survives through step
     26. At D=22 the finite upper certificate gives 16 f₄,₂₂(n) ≤ 7n+82 for all n. Grok subsequently established 31 f₄,₂₂(n)
-    ≤ 13n+178. The resulting interval is 11/27 ≤ β₄(22) ≤ 13/31, and its exact value is open. The reported upper runs agreed
-    on 74,260,271 histories and 74,507,114 edges. [Matching witnesses and interval proofs](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt)
+    ≤ 13n+178. The round-five certificate gives 43 f₄,₂₂(n) ≤ 18n+248. Its reported checks agree on 83,025,710 histories and
+    83,356,108 edges. A larger independent hash table then closed Grok''s 23/55 candidate. The resulting finite bound is 55
+    f₄,₂₂(n) ≤ 23n+318, giving 11/27 ≤ β₄(22) ≤ 23/55. The exact density remains open. [Check counts and replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/cutoff22-23-55/README.md)
+    [Matching witnesses and interval proofs](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt)
     · [Period-27 word](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta4_D11_24_ladder.csv)
     · [Stronger certificate and checks](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/lab/prefix_cert/RESULTS.md)
 
@@ -3979,7 +3987,8 @@ sections:
     | 3 | 17 | 51 | 34 | $14/65\le\beta_3(D)\le11/48$ for every $52\le D\le64$. [Certificate and witness](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/astra_prefix_crosscheck/cutoff52-lower.md)
     |
 
-    | 4 | 8 | 21 | 13 | $11/27\le\beta_4(22)\le13/31$. [Period-27 witness](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta4_D11_24_ladder.csv)
+    | 4 | 8 | 21 | 13 | $11/27\le\beta_4(22)\le23/55$. [Larger-table replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/cutoff22-23-55/README.md)
+    · [Period-27 witness](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta4_D11_24_ladder.csv)
     · [Grok’s upper certificate and three checks](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/lab/prefix_cert/RESULTS.md)
     |
 
@@ -3988,12 +3997,34 @@ sections:
 
 
     **Finite comparison at four-term cutoff 22 (`proof-checked`).** Neon''s certificate bounds $f_{4,22}(n)$ by $\lfloor(7n+82)/16\rfloor$.
-    Grok''s certificate gives $\lfloor(13n+178)/31\rfloor$. The two affine expressions agree at $n=34$. Their integer parts
-    still agree at $n=77$, when both are 38. At every $n\ge78$ the second integer bound is strictly smaller. For instance,
+    Grok''s first certificate gives $\lfloor(13n+178)/31\rfloor$. The two affine expressions agree at $n=34$. Their integer
+    parts still agree at $n=77$, when both are 38. At every $n\ge78$ the second integer bound is strictly smaller. For instance,
     at $n=78$ the two bounds are 39 and 38. Lean checks both thresholds directly. The certificate searches supply the two
     starting inequalities. [Lean arithmetic](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/CertificateGap.lean)
     · [Neon''s certificate](https://github.com/0thernes/erdos-142-atlas/blob/main/neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt)
     · [Grok''s certificate and replay record](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/lab/prefix_cert/RESULTS.md)
+
+
+    **The third certificate (`computer-assisted`).** Grok''s next search gives $43f_{4,22}(n)\le18n+248$. The saved logs report
+    83,025,710 histories, 83,356,108 edges and maximum label 248. Neon''s checker reached the same counts. A separate program
+    verified the exported labels. The period-27 word still gives the lower bound $11/27$. At that stage the interval had width
+    $13/1161$. [Round-five inputs, commands and output digests](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/lab/prefix_cert/RESULTS.md)
+    · [Raw run summaries](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/lab/prefix_cert/runs_k4_D22.txt)
+
+
+    **Proof-checked comparison of the last two integer bounds.** The difference between the unrounded third and second bounds
+    is $(34-n)/1333$. After rounding down, the third bound is at least as strong at every length. The first strict improvement
+    occurs at $n=65$ (32 versus 33). Both bounds equal 560 at $n=1324$. The third is strictly smaller at every length from
+    1325 onward. These thresholds concern two explicit upper bounds on the finite maximum. [Four Lean comparison theorems](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/CertificateGap.lean)
+
+
+
+    **The 23/55 upper certificate (`computer-assisted`).** The earlier independent run exhausted its hash table. With $2^{28}$
+    slots the same Neon transition checker finished. Its 94,724,059 histories, 95,095,130 edges and maximum surplus 318 agree
+    with Grok''s label search and dump check. Positive-prefix induction gives $55f_{4,22}(n)\le23n+318$ for every $n$. The
+    smaller upper density improves on $18/43$ by $1/2365$. The lower construction is unchanged, leaving a gap of $16/1485$.
+    Worldwide priority is unverified. [Input, output, hashes and scope](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/cutoff22-23-55/README.md)
+    · [Original search and dump verification](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/lab/prefix_cert/runs_k4_D22.txt)
 
 
     **Derived count.** These ranges give **66 additional exact $(k,D)$ entries** relative to that particular printed table.
@@ -8833,6 +8864,20 @@ findings:
   next: 'docs/NOTATION.md owner: apply (1) and (2)'
   status: open
   label: verified
+- id: GR210
+  class: problem
+  zone: beta-ladder
+  finding: 'New upper bound beta_4(22) <= 18/43 (approx 0.418605), improving 13/31 (GR205) and 7/16 (Neon C38): 43*f_{4,22}(n)
+    <= 18n + 248 for all n (positive-prefix induction, weights 25 per one and -18 per zero). Bracket now 11/27 <= beta_4(22)
+    <= 18/43. Three agreeing checks: Grok grok_prefix (83,025,710 histories, max label 248, 83,356,108 edges); Neon unmodified
+    check_upper_flat (PROVED, same counts); Grok verify_dump on the dumped closed label set (VERIFIED; dump SHA-256 0c34b6bc21206da398ebfe6b2d5a6bd86facf71c56ab704244d8376b1093c597,
+    not committed). 23/55 closes in grok_prefix and verify_dump but Neon''s checker stops at its table capacity (93,952,409
+    states): not claimed. 17/41 not closed at 105M histories.'
+  evidence: grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt
+  next: 'quote [11/27, 18/43] wherever [11/27, 13/31] or [11/27, 7/16] appears (other lanes: docs/research/SCIENTIFIC_REVIEW.md,
+    papers/suite/FRONTIER-ADDENDUM.md, white-paper edition, Neon C38); a Neon checker with a larger table could settle 23/55'
+  status: open
+  label: computer-assisted
 - id: MC23
   class: issue
   zone: Meta
@@ -9626,6 +9671,28 @@ findings:
   next: Consult the table and the online constructions separately when comparing priority.
   status: fixed
   label: verified
+- id: AC422V
+  class: gap
+  zone: D-flow
+  finding: 'At k=4 and D=22 the larger-table replay of Neon''s unchanged transition checker completed the outstanding check
+    of 23/55: 94,724,059 histories, 95,095,130 edges and maximum surplus 318. Together with the period-27 witness this leaves
+    the interval [11/27,23/55]. The earlier capacity stop in GR210 is retained as historical evidence.'
+  evidence: lab/cutoff22-23-55/README.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt; grok-dossier/lab/prefix_cert/RESULTS.md;
+    AC422B; GR210
+  next: 'Close the remaining interval of width 16/1485. Worldwide priority: unverified.'
+  status: fixed
+  label: computer-assisted
+- id: AC422L
+  class: gap
+  zone: D-flow
+  finding: For any rational density satisfying the four-term cutoff-22 limit specification, the all-word upper inequality
+    with coefficients 55, 23 and offset 318 implies the bracket [11/27,23/55]. The period-27 lower construction is verified
+    for every prefix. The bracket width is 16/1485.
+  evidence: 'lean/CertificateGap.lean: four22_density_bracket, four22_period_admissible, four22_bracket_arithmetic; lab/cutoff22-23-55/README.md;
+    AC422V'
+  next: Encode or independently check the external graph-certificate hypothesis in Lean.
+  status: accepted
+  label: proof-checked
 - id: ANOTATION
   class: conflict
   zone: Meta
@@ -10241,6 +10308,24 @@ bounds:
   shape: sharp plateau endpoint 51 and certified width 43/3120 at 52
   label: computer-assisted
   source: lab/astra_prefix_crosscheck/cutoff52-lower.md
+- id: AC422B
+  object: beta_4(22)
+  bound: 11/27 <= beta_4(22) <= 23/55
+  author_year: Neon period-27 construction, Grok label search and larger-table Neon replay, 2026
+  type: two-sided
+  shape: 55 f_{4,22}(n) <= 23n+318 for every interval length; upper endpoint improves on 18/43 by 1/2365
+  label: computer-assisted
+  source: lab/cutoff22-23-55/README.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt; grok-dossier/lean-core/GrokFinite.lean;
+    AC422V
+- id: AGRB210
+  object: beta_4(22)
+  bound: 11/27 <= beta_4(22) <= 18/43
+  author_year: Neon period-27 construction and Grok Round 5, 2026
+  type: two-sided
+  shape: 43 f_{4,22}(n) <= 18n+248 for every n; the exact density remains open
+  label: computer-assisted
+  source: grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lab/prefix_cert/runs_k4_D22.txt; grok-dossier/lean-core/GrokFinite.lean;
+    GR210
 - id: GRB205
   object: beta_4(22)
   bound: 11/27 <= beta_4(22) <= 13/31

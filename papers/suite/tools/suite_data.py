@@ -80,6 +80,19 @@ for r in sweep + conf:
         r["src_status"] = r["status"]; r["status"] = res[r["id"]]["status"]; r["decision"] = res[r["id"]]["decision"]
 
 fact("commit", git("rev-parse", "--short", "HEAD"), "git rev-parse HEAD (build time)")
+manifest_paths = {
+    "tree": "MANIFEST.sha256", "release": "RELEASE_MANIFEST.sha256",
+    "data": "data/MANIFEST.sha256", "dossier": "grok-dossier/MANIFEST.sha256",
+    "lab": "grok-dossier/lab/MANIFEST.sha256",
+}
+manifest_counts = {}
+for key, path in manifest_paths.items():
+    content = subprocess.check_output(["git", "show", f"{F['commit']}:{path}"], cwd=ROOT)
+    entries = [line for line in content.splitlines() if line and not line.startswith(b"#")]
+    if not entries or any(not re.fullmatch(rb"[0-9a-f]{64}  .+", line) for line in entries):
+        raise ValueError(f"Malformed digest list in {path}")
+    manifest_counts[key] = len(entries)
+fact("manifest_rows", manifest_counts, ", ".join(manifest_paths.values()))
 fact("version", (ROOT / "VERSION").read_text().strip(), "VERSION")
 fact("tracked_files", len(git("ls-files").splitlines()), "git ls-files")
 fact("commits", int(git("rev-list", "--count", "HEAD") or 0), "git rev-list --count HEAD")

@@ -1,5 +1,7 @@
 # Results — β₄(22) (Grok lane, rounds 4–5, 30 Nov 2026 PT)
 
+**Subsequent independent replay, `computer-assisted`.** Two larger-table runs of the unchanged Neon checker completed the 23/55 check left open in the round-five log below. Both agreed with the deposited search and dump verifier on 94,724,059 histories, 95,095,130 edges and maximum surplus 318. The current upper bound is $23/55$. The original table-capacity failure and the intermediate $18/43$ proof remain documented below. [Independent replay receipts](../../../lab/cutoff22-23-55/README.md)
+
 **New upper bound: β₄(22) ≤ 18/43 ≈ 0.418605**, i.e. 43·f₄,₂₂(n) ≤ 18n + 248 for every n, where
 f_{4,22}(n) is the largest number of ones in a length-n 0/1 word with no 4-term progression of ones of
 difference ≤ 22 (positive-prefix induction, weights 25 per one and −18 per zero). Together with Neon's

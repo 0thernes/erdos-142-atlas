@@ -4,20 +4,20 @@
 
 * **One command.** `just reproduce` runs `tables standard lab test verify halves crosscheck pack manifest`. Without `just`: `python scripts/gen_tables.py`, `python scripts/make_standard_docs.py`, `python -m unittest discover -s lab/tests`, then Table 3.
 * **Pinned environment.** Python 3.12 (`.python-version`); `requirements.txt` pins with `==` and `requirements.lock` carries hashes (`pip install --require-hashes -r requirements.lock`); Lean toolchains are pinned by `lean-toolchain` files and `lake-manifest.json`; CI images are pinned (§3). The lab core uses the Python standard library only.
-* **The papers.** `python papers/suite/build.py` rebuilds all five papers, their generated tables and figures (needs pandoc, XeLaTeX, graphviz and `papers/suite/requirements.txt`).
-* **What cannot be reproduced from the repository alone**: the Eshkol and Moonlab runs (they need the Tsotchke toolchains; they are cross-checks, not primary evidence); SDP solver runs (the rational checks are exact, the solver path is not bit-for-bit); the verified SAT chain (`cake_lpr`, not run). Grok's $N=26$ run completed and its committed rational dual can be replayed with the standard-library verifier in Table 3.
+* **The papers.** `python papers/suite/build.py` rebuilds all five papers, tables and figures using Pandoc, Graphviz, the Python dependencies in `papers/suite/requirements.txt` and either Tectonic or XeLaTeX with BibTeX.
+* **External verification tools.** Replaying the Eshkol and Moonlab checks requires their toolchains. Replaying the 312 verified SAT proofs requires `cake_lpr`. The per-proof receipts are in `grok-dossier/lab/verified_sat/results.jsonl` (Table 3). SDP solver trajectories can vary across runs. The committed rational dual for Grok’s $N=26$ run can be checked exactly using the standard-library verifier in Table 3.
 
 ## Checksums
 
-Table 6: Manifests at this release. Each line is `sha256  path`; check with `sha256sum -c` in the stated directory.
+Table 6 counts digest entries at the research-input revision on the title page. Comment lines are excluded. Run `python scripts/make_manifest.py --check` in the release checkout to compare both outer manifests with Git blobs. For an inner manifest, run `sha256sum -c MANIFEST.sha256` from its directory in a checkout with LF line endings.
 
 | file | scope | entries | written by |
 |---|---|---:|---|
-| `MANIFEST.sha256` | tracked Git blobs except the two outer manifests | one per included path | `scripts/make_manifest.py` |
-| `RELEASE_MANIFEST.sha256` | the release tree | as above | `scripts/make_manifest.py` |
-| `data/MANIFEST.sha256` | generated tables and data | 29 | `scripts/make_standard_docs.py` |
-| `grok-dossier/MANIFEST.sha256` | Grok dossier files | 20 | Grok seat |
-| `grok-dossier/lab/MANIFEST.sha256` | Grok lab files and logs | 30 | Grok seat |
+| `MANIFEST.sha256` | tracked Git blobs except the two outer manifests | {{manifest_rows.tree}} | `scripts/make_manifest.py` |
+| `RELEASE_MANIFEST.sha256` | the release tree | {{manifest_rows.release}} | `scripts/make_manifest.py` |
+| `data/MANIFEST.sha256` | generated tables and data | {{manifest_rows.data}} | `scripts/make_standard_docs.py` |
+| `grok-dossier/MANIFEST.sha256` | Grok dossier files | {{manifest_rows.dossier}} | Grok seat |
+| `grok-dossier/lab/MANIFEST.sha256` | Grok lab files and logs | {{manifest_rows.lab}} | Grok seat |
 
 The artifact appendices of P1, P2, P4 and P5 identify their source commit. Release finalization can update the root manifests after those appendices have been assembled.
 

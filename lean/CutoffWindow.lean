@@ -39,7 +39,7 @@ theorem short_window {k D : Nat} {w : List Bool} (hk : 2 ≤ k)
 def periodicWord (S : List Nat) (period n : Nat) : List Bool :=
   (List.range n).map fun i => S.contains (i % period)
 
-private theorem periodic_at {S : List Nat} {p n i : Nat} :
+theorem periodic_at {S : List Nat} {p n i : Nat} :
     (periodicWord S p n)[i]? = some true ↔ i < n ∧ i % p ∈ S := by
   by_cases hi : i < n <;> simp [periodicWord, hi]
 
@@ -104,10 +104,10 @@ private theorem period_count {S : List Nat} {p : Nat} (distinct : S.Nodup)
   rw [← eq]
   congr 1
 
-theorem count_padded_periods {k D L : Nat} {S : List Nat} (h : IntervalAdmissible k L S)
-    (q : Nat) : (periodicWord S (L+D) (q*(L+D))).count true = q*S.length := by
-  let p := L+D
-  change (periodicWord S p (q*p)).count true = q*S.length
+/-- Each complete copy contributes one occupied site for each residue in S. -/
+theorem count_periods {p : Nat} {S : List Nat} (distinct : S.Nodup)
+    (bound : ∀ x ∈ S, x < p) (q : Nat) :
+    (periodicWord S p (q*p)).count true = q*S.length := by
   induction q with
   | zero => simp [periodicWord]
   | succ q ih =>
@@ -116,10 +116,11 @@ theorem count_padded_periods {k D L : Nat} {S : List Nat} (h : IntervalAdmissibl
     rw [Nat.succ_mul, periodicWord, List.range_add, List.map_append, List.map_map]
     change ((periodicWord S p (q*p)) ++
       (List.range p).map (fun x => S.contains ((q*p+x)%p))).count true = _
-    rw [periodic, List.count_append, ih, period_count h.1 (fun x hx => by
-      have := h.2.1 x hx
-      dsimp [p]
-      omega), Nat.succ_mul]
+    rw [periodic, List.count_append, ih, period_count distinct bound, Nat.succ_mul]
+
+theorem count_padded_periods {k D L : Nat} {S : List Nat} (h : IntervalAdmissible k L S)
+    (q : Nat) : (periodicWord S (L+D) (q*(L+D))).count true = q*S.length :=
+  count_periods h.1 (fun x hx => by have := h.2.1 x hx; omega) q
 
 private theorem sites_nodup (w : List Bool) : (sites w).Nodup :=
   List.Nodup.sublist List.filter_sublist List.nodup_range
@@ -172,11 +173,12 @@ private theorem cancel_error {u v e q : Nat} (hq : 0 < q)
     rw [Nat.mul_succ] at inc
     omega
 
-/-- The padding lower bound, cross-multiplied at any accepted rational density. -/
-theorem density_lower {k D L a b : Nat} (hk : 1 ≤ k) (hp : 0 < L+D)
-    (density : CutoffDensity.IsDensity k D a b) : b*r k L ≤ a*(L+D) := by
-  obtain ⟨S, h, rflength⟩ := interval_r_attained hk L
-  let p := L+D
+/-- The density of an admissible periodic word bounds any accepted limiting
+density below. The cross-multiplied form uses integer counts throughout. -/
+theorem density_lower_of_period {k D p a b : Nat} {S : List Nat} (hp : 0 < p)
+    (distinct : S.Nodup) (bound : ∀ x ∈ S, x < p)
+    (legal : ∀ n, CutoffDensity.Admissible k D (periodicWord S p n))
+    (density : CutoffDensity.IsDensity k D a b) : b*S.length ≤ a*p := by
   let t := b*p+1
   obtain ⟨N, every⟩ := density.2 t (by dsimp [t]; omega)
   let q := N+1
@@ -185,14 +187,19 @@ theorem density_lower {k D L a b : Nat} (hk : 1 ≤ k) (hp : 0 < L+D)
     rw [Nat.mul_one] at this
     exact Nat.le_trans (Nat.le_succ N) this
   have high := (every (q*p) big).1 (periodicWord S p (q*p))
-    (by simp [periodicWord]) (padded_admissible h _)
-  have count : (periodicWord S p (q*p)).count true = q*r k L :=
-    (count_padded_periods h q).trans (by rw [rflength])
-  rw [count] at high
+    (by simp [periodicWord]) (legal _)
+  rw [count_periods distinct bound q] at high
   apply cancel_error (e := b*p) (q := q) (by dsimp [q]; omega)
-  calc (t*(b*r k L))*q = t*(b*(q*r k L)) := by ac_rfl
+  calc (t*(b*S.length))*q = t*(b*(q*S.length)) := by ac_rfl
        _ ≤ t*(a*(q*p)) + b*(q*p) := high
        _ = (t*(a*p)+b*p)*q := by rw [Nat.add_mul (t*(a*p)) (b*p) q]; ac_rfl
+
+/-- The padding lower bound, cross-multiplied at any accepted rational density. -/
+theorem density_lower {k D L a b : Nat} (hk : 1 ≤ k) (hp : 0 < L+D)
+    (density : CutoffDensity.IsDensity k D a b) : b*r k L ≤ a*(L+D) := by
+  obtain ⟨S, h, length⟩ := interval_r_attained hk L
+  simpa only [length] using density_lower_of_period hp h.1
+    (fun x hx => by have := h.2.1 x hx; omega) (padded_admissible h) density
 
 /-- Every bounded-step density is at most the ordinary density of a short interval. -/
 theorem density_upper {k D L a b : Nat} (hk : 2 ≤ k) (hL : 0 < L)
@@ -224,7 +231,9 @@ theorem density_sandwich {k D n m a b : Nat} (hk : 2 ≤ k)
 #print axioms short_window
 #print axioms window_threshold
 #print axioms padded_admissible
+#print axioms count_periods
 #print axioms count_padded_periods
+#print axioms density_lower_of_period
 #print axioms density_lower
 #print axioms density_upper
 #print axioms density_sandwich

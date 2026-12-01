@@ -29,3 +29,23 @@ g++ -O3 -std=c++17 grok-dossier/lab/prefix_cert/verify_dump.cpp -o verify_dump
 The expected dump SHA-256 is `8c2c7efd7a9aa5d6b2b132352a515c7c6a0ea7cf086cfe6c170014302251e916`. The explicit-coordinate reader traverses the dumped labelled histories. The independent word construction tests each predecessor in the original 66-bit representation. [Lean comparison](../../lean/CertificateGap.lean) · [Archived dump digest and run counts](../../grok-dossier/lab/prefix_cert/runs_k4_D22.txt)
 
 A clean replay regenerated the full 1,894,481,204-byte dump and reproduced its published SHA-256. The generator visited 95,233,431 queue entries and took 100.28 seconds. The separate dump reader took 44.60 seconds. Repeated visits account for the difference between queue visits and distinct histories. [Generator and dump-verifier receipt](grok-replay.json) · [Independent checker build and run](neon-replay.json)
+
+## Second native replay with a 140-million-visit budget
+
+**computer-assisted.** A separately built executable ran the same source at revision `bc87677102721d8e6e9068e83091d0d7b75487c4` with the larger visit budget. It started December 1, 2026 at 06:32:43 UTC (November 30 Pacific). Its output matched the 105-million-budget result byte for byte, including all three counts. The verdict was `PROVED`, exit status was 0, and standard error was empty. The driver does not print its visit count. [Recorded output](neon.txt)
+
+~~~sh
+g++ -O3 -std=c++20 grok-dossier/lab/prefix_cert/neon_driver.cpp -o neon_driver
+./neon_driver 4 22 23 55 28 140000000
+~~~
+
+The target was `x86_64-w64-mingw32` with GCC 16.1.0, UCRT and POSIX threads. The run took 76.41 seconds. The Windows process peak working set was 8,684,650,496 bytes. Immediately before launch the machine had 12.51 GiB of physical memory available and 16.54 GiB of system commit headroom. Sampling once per second measured minima of 4.09 GiB available and 3.20 GiB of commit headroom.
+
+| SHA-256 input | Digest |
+|---|---|
+| `grok-dossier/lab/prefix_cert/neon_driver.cpp` | `e6ecdf48fa78dfa3fec78c9f9dfd657484e2e11303b9f9b729cec81e0307babb` |
+| `neon4-dossier/tsotchke-bridge/prefix_k5_and_k4d22.cpp` | `243074e5e6dc89585ed244150e1ccccacb062cf157f392ab114ccc01a1f5234e` |
+| ASCII arguments `4 22 23 55 28 140000000` followed by LF | `6ca37ec8abfc55866952b199aabf6ca8fd5c142d6dd3212aa131c0c759ef3a05` |
+| Windows executable used for this replay | `7378ed637c6dd8026c44501c3d0e8c6172e186eb64574a3950b1774ae0b6f129` |
+| Standard output with CRLF (Windows) | `9fa0a851b098307752e9247320eb555e65c220d2a8d1bdfae861827347e52818` |
+| Standard output with LF (portable) | `0c199d012bdf373b0afd90b99cab082852fb14226ad67b31a037d1ccfbfebf33` |

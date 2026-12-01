@@ -40,10 +40,12 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, 
 | 4 | 12–13 | $33/70$ | Neon; period 140, step-14 4-AP (Roth escape); Grok replay (upper bound in C only) |
 | 4 | 14–16 | $8/17$ | Neon; Grok replay |
 | 4 | 17–21 | $5/11$ | Neon; Grok replay |
-| 4 | 22 | $[11/27,\,18/43]$ | lower: Neon (period 27; Lean-checked word, `grok-dossier/lean-core`); upper $18/43$: Grok v0.5.0, $43f_{4,22}(n)\le18n+248$, 83,025,710 histories, agreed by Neon's unmodified checker and an independent dump verifier (GR210); improves $13/31$ (GR205, same release), which improved $7/16$ (Neon C38) |
+| 4 | 22 | $[11/27,\,23/55]$ | Lower bound from Neon’s period-27 word (Lean replay in `grok-dossier/lean-core`). Upper certificate $55f_{4,22}(n)\le23n+318$ from Grok’s strict-prefix search, its dump verifier and Neon’s enlarged-table replay (94,724,059 histories and 95,095,130 edges). |
 | 5 | 5 | $2/3$ | Raff–Zeilberger; Grok replay |
 | 5 | 6 | $11/17$ | MCode and Neon (period 34); Grok replay |
 | 6 | 1, 2–4 | $5/6$, $4/5$ | Raff–Zeilberger; Neon replay |
+
+The earlier upper certificates at cutoff 22 gave $7/16$, $13/31$ and $18/43$ in succession. As bounds on finite intervals, the last two give $\lfloor(13n+178)/31\rfloor$ and $\lfloor(18n+248)/43\rfloor$. The latter first improves on the former at $n=65$ and is strictly smaller for every $n\ge1325$ (Lean verification in `lean/CertificateGap.lean`). The latest integer bound is $\lfloor(23n+318)/55\rfloor$. Its underlying affine expression and the $18/43$ expression both equal 20 at $n=34$. The difference of the earlier expression minus the latest is $(n-34)/2365$. [P2, §4] gives the verification record.
 
 ## Exact values of $r_k$ and counts
 

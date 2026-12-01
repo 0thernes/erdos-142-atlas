@@ -165,3 +165,7 @@ The `3 ≤ k` hypothesis is (as of this artifact) present only here; the upstrea
 ## Maximal sets on integer intervals
 
 **Proof-checked.** For $k\ge4$, adjoining a missing point to a maximal $k$-progression-free set completes a progression. Two terms on one side of that point give $x=2u-v$. Counting representations by parity yields $N\le s(s-1)+1$ for odd $s$, where $N$ is the interval length and $s$ the set size. A three-term counterexample identifies the role of the hypothesis on $k$. The seven declarations have a kernel replay and individual axiom reports. [Statement, assumptions and replay](lab/saturation_endpoints/README.md)
+
+## The four-term density at cutoff 22
+
+**Proof-checked implication.** For any rational density satisfying the atlas limit specification, `Erdos142Patched.CertificateGap.four22_density_bracket` derives $11/27\le\beta_4(22)\le23/55$ from the finite upper inequality $55\,\#1(w)\le23|w|+318$ for every admissible word $w$. The proof checks all prefixes of the period-27 lower witness. The theorem `four22_bracket_arithmetic` checks the exact width $16/1485$ and the improvement $1/2365$ over the previous upper bound. The separate computer programs supply the upper-inequality hypothesis. [Lean declarations](lean/CertificateGap.lean) · [Full certificate replay](lab/cutoff22-23-55/README.md)

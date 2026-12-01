@@ -21,7 +21,7 @@ Table 3: Verifier commands, run from the repository root. CI runs the Sherali–
 | cutoffs 39–51 | `lab/astra_prefix_crosscheck/check.cpp`, `layers39.cpp` (README there) | `cutoff39.tsv`, `receipt.tsv` |
 | finite $r_k$ proofs | `just verify` (Codex `finite_range.py verify`, `constraint_cores.py verify`) | pass |
 | 312 SAT proofs | Astra's replay (`docs/research/SCIENTIFIC_REVIEW.md`); `python grok-dossier/lab/verified_sat/lrat_replay.py` | 312 hashes match; `drat-trim` accepts; `cake_lpr` prints `s VERIFIED UNSAT` 312 times |
-| $\beta_4(22)\le18/43$ (Table 2) | `grok-dossier/lab/prefix_cert/` (`grok_prefix`, `verify_dump`, Neon's `check_upper_flat`; README there) | `UPPER`, `VERIFIED`, `PROVED` with 83,025,710 histories (and 74,260,271 for the earlier $13/31$) |
+| $\beta_4(22)\le23/55$ (Table 2) | `grok-dossier/lab/prefix_cert/` for the generator and dump verifier; independent check by Neon’s `check_upper_flat` with a larger table | `UPPER`, `VERIFIED` and `PROVED` agree on 94,724,059 histories, 95,095,130 verified edges and maximum surplus 318. The earlier smaller-table `LIMIT` run checked zero edges. |
 | Lean, kernel-checked finite facts | `bash grok-dossier/lean-core/run.sh` (required CI job `grok-lean-core.yml`) | 70 theorems; `TamperMustFail.lean` rejected |
 | Lean coverage table | `python grok-dossier/lean-coverage/lean_coverage.py` | `LEANCOV_OK`; no dangling Lean reference |
 | Lean, zero-Mathlib library | CI job `lean 4.35.0 kernel audit` (`neon4-dossier/lean`) | builds; axioms within the standard three; tamper test rejected |
@@ -31,6 +31,8 @@ Table 3: Verifier commands, run from the repository root. CI runs the Sherali–
 | top-coefficient rows, counter 2 | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` | `neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv` |
 | interval CNF encoding | `python lab/astra_audit/verify_grok_encoding.py` | the reconstructed CNF matches the Grok logs |
 | register, errata, open issues | `python grok-dossier/tools/make_open_issues.py --check` | no stale file |
+
+The two larger-table Neon runs used the same checker and different search budgets. Both return the same verified state count, edge count and maximum surplus. The replay record identifies the source, build, command and output for this computer-assisted bound. See `lab/cutoff22-23-55/README.md`.
 
 ## Lean coverage
 

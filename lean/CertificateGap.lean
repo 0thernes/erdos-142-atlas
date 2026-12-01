@@ -1,4 +1,4 @@
-import IntervalMaximum
+import CutoffWindow
 
 /-! A finite block separates a linear certificate from the interval extremum. -/
 namespace Erdos142Patched.CertificateGap
@@ -131,6 +131,80 @@ theorem cutoff22_round5_strict_tail (N : Nat) :
 #print axioms cutoff22_round5_dominates
 #print axioms cutoff22_round5_first_strict
 #print axioms cutoff22_round5_strict_tail
+
+/-- An additive constant in an all-word certificate vanishes in the limiting
+density. No positivity assumption on the numerator is needed. -/
+theorem density_upper_of_affine {k D a b p q C : Nat}
+    (density : CutoffDensity.IsDensity k D a b)
+    (cert : ∀ w, CutoffDensity.Admissible k D w → q*w.count true ≤ p*w.length+C) :
+    a*q ≤ b*p := by
+  let t := q*b+2
+  obtain ⟨N, every⟩ := density.2 t (by dsimp [t]; omega)
+  let n := N + (t*b)*C + 1
+  obtain ⟨w, len, legal, low⟩ := (every n (by dsimp [n]; omega)).2
+  have high := cert w legal
+  rw [len] at high
+  have bound : (t*(a*q))*n ≤ (t*(b*p) + q*b + 1)*n := calc
+    (t*(a*q))*n = q*(t*(a*n)) := by ac_rfl
+    _ ≤ q*(t*(b*w.count true)+b*n) := Nat.mul_le_mul_left q low
+    _ = (t*b)*(q*w.count true) + (q*b)*n := by rw [Nat.mul_add]; ac_rfl
+    _ ≤ (t*b)*(p*n+C) + (q*b)*n :=
+      Nat.add_le_add_right (Nat.mul_le_mul_left (t*b) high) _
+    _ = (t*(b*p) + q*b)*n + (t*b)*C := by
+      rw [Nat.mul_add (t*b) (p*n) C, Nat.add_mul (t*(b*p)) (q*b) n]; ac_rfl
+    _ ≤ (t*(b*p) + q*b)*n + n := Nat.add_le_add_left (by dsimp [n]; omega) _
+    _ = (t*(b*p) + q*b + 1)*n := (Nat.succ_mul (t*(b*p)+q*b) n).symm
+  have h := Nat.le_of_mul_le_mul_right bound (show 0 < n by dsimp [n]; omega)
+  by_cases ok : a*q ≤ b*p
+  · exact ok
+  have inc := Nat.mul_le_mul_left t (show b*p+1 ≤ a*q by omega)
+  rw [Nat.mul_succ] at inc
+  dsimp [t] at h inc
+  omega
+
+/-- The eleven occupied residues of the period-27 word in GrokFinite.beta4_22_lower. -/
+def four22Residues : List Nat := [0, 3, 11, 13, 14, 16, 17, 18, 23, 24, 25]
+
+set_option maxRecDepth 20000 in
+private theorem four22_modular : ∀ x : Fin 27, ∀ j : Fin 22,
+    ¬ ∀ i : Fin 4, (x.val+i.val*(j.val+1))%27 ∈ four22Residues := by decide
+
+/-- Every finite prefix of that word avoids four-term progressions with
+positive step at most 22. Reduction modulo 27 links the finite check to all lengths. -/
+theorem four22_period_admissible (n : Nat) :
+    CutoffDensity.Admissible 4 22 (CutoffWindow.periodicWord four22Residues 27 n) := by
+  intro x d pos small allIn
+  apply four22_modular ⟨x%27, Nat.mod_lt _ (by decide)⟩ ⟨d-1, by omega⟩
+  intro i
+  have hit := (CutoffWindow.periodic_at.mp (allIn i)).2
+  have step : d-1+1 = d := by omega
+  simpa only [step, Nat.mod_add_mod] using hit
+
+/-- The period witness supplies the lower endpoint internally. The upper
+endpoint assumes precisely the all-word certificate with offset 318. -/
+theorem four22_density_bracket {a b : Nat} (density : CutoffDensity.IsDensity 4 22 a b)
+    (cert : ∀ w, CutoffDensity.Admissible 4 22 w → 55*w.count true ≤ 23*w.length+318) :
+    11*b ≤ 27*a ∧ 55*a ≤ 23*b := by
+  have bound : ∀ x ∈ four22Residues, x < 27 := by
+    intro x hx
+    simp [four22Residues] at hx
+    omega
+  have lower := CutoffWindow.density_lower_of_period (by decide : 0 < 27)
+    (by decide : four22Residues.Nodup) bound four22_period_admissible density
+  have upper := density_upper_of_affine density cert
+  change b*11 ≤ a*27 at lower
+  omega
+
+/-- Exact rational improvement over the previous slope and width above the
+periodic lower endpoint. Both constants are positive. -/
+theorem four22_bracket_arithmetic :
+    (23/55 : Rat) < 18/43 ∧ (18/43 : Rat) - 23/55 = 1/2365 ∧
+    (11/27 : Rat) < 23/55 ∧ (23/55 : Rat) - 11/27 = 16/1485 := by decide +kernel
+
+#print axioms density_upper_of_affine
+#print axioms four22_period_admissible
+#print axioms four22_density_bracket
+#print axioms four22_bracket_arithmetic
 
 #print axioms cutoff22_affine_crossover
 #print axioms cutoff22_strict_tail

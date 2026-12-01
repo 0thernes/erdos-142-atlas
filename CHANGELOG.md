@@ -4,6 +4,8 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Closed the independent check of the $23/55$ upper certificate at four-term cutoff 22. The unchanged Neon checker reached 94,724,059 histories, verified 95,095,130 edges and returned maximum surplus 318. The exact density lies between $11/27$ and $23/55$. [Computational evidence and memory requirements](lab/cutoff22-23-55/README.md)
+
 - Proved an odd-cardinality bound for maximal progression-free sets of every length $k\ge4$ and checked all four-term maximal sets through interval length 20. [Theorem and replay](lab/saturation_endpoints/README.md)
 - Fixed overflow in upper-certificate verification and missed wraparound progressions in short periodic words. The graph solver uses less memory and reproduces the archived results. [Counterexamples, timing and output digests](lab/mcode_graph_replay.md)
 
