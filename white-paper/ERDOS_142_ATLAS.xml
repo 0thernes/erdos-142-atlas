@@ -770,22 +770,22 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 ## P1 — The D-flow decay (VOI H, cost M)
 
 **Question.** Does `log(1/β_k(D))` grow like `(log D)^{1/⌈log₂ k⌉}`?
-**First experiment.** Extend the `β_3(D)` table to D=14..20 using the verified transfer-matrix/max-plus certificates; fit against `(log D)^p` for p=1/2, 1/3, 1/6, 1; compute the local slope `d log(1/β)/d log log D`.
-**Success.** A stable exponent with a small confidence interval; a candidate `c_3`.
+**Finite experiment.** Exact values for triples now reach cutoff 51. The recorded fits compare candidate powers on an initial segment. Repeated values on a plateau contribute no independent evidence for an asymptotic exponent. [Exact ladder and fits](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/BETA_DECAY.md)
+**Success criterion.** An eventual estimate with quantified error would distinguish candidate exponents. Finite residuals measure agreement only on the fitted cutoffs.
 **Failure.** The table grows too fast (state explosion) or the fit is unstable; record the obstruction.
 **Dependencies.** `erdos142-codex-computation/finite_range.py`; a faster max-plus/cycle-mean implementation; memory.
-**Why.** The D-flow is the only computable scale that connects the construction to the upper bound. If D1 holds, O-C1 is within reach via the scale comparison.
+**Connection to #142.** The scale comparison relates the cutoff density to interval density on typical scales. A leading estimate for the logarithmic defect can still leave a multiplicative error in the extremal size. [Comparison and exceptional scales](https://github.com/0thernes/erdos-142-atlas/blob/main/SCALE_COMPARISON.md)
 
 ## P2 — Slow variation (VOI H, cost L)
 
 **Experiment completed for triples.** The cutoff-doubling table has 25 exact ratios and seven certified intervals. At 26 the ratio falls strictly below its six preceding values. The dilation criterion and uniform bound on the number of large drops leave the possibility of isolated drops at unbounded cutoffs open. [Rational data](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/BETA_DECAY.md) · [Proofs](https://github.com/0thernes/erdos-142-atlas/blob/main/seats/astra-cutoff-doubling.md)
 
 **Question.** Is `β_k(⌊cD⌋)/β_k(D) → 1`?
-**First experiment.** On the computed table, test `β(2D)/β(D)`; search for persistent dips; compare to the log-density-one prediction. Extend to D=20 if possible.
-**Success.** Ratios →1 with a controlled error; or a persistent dip.
+**Test.** Compare the ratios at exact cutoffs and bound the remaining ratios with certified endpoints. An isolated dip can refute monotonicity of this ratio sequence. To refute convergence to 1 requires dips bounded away from 1 along an unbounded subsequence.
+**Success criterion.** Prove convergence or exhibit such a subsequence.
 **Failure.** The table is too short; the question stays open.
 **Dependencies.** P1.
-**Why.** D2 + the scale comparison gives the N-flow asymptotic. It is the cleanest route from the computable model to #142.
+**What D2 would prove.** Fix $k\ge3$ and let $D_n=\lfloor(n-1)/(k-1)\rfloor$. Slow variation would give $r_k(n)/n\sim\beta_k(D_n)$ along all lengths. Using this transfer for #142 still requires an explicit asymptotic equivalent for the cutoff density. [Pointwise transfer](https://github.com/0thernes/erdos-142-atlas/blob/main/SCALE_COMPARISON.md)
 
 ## P3 — Exceptional cutoffs (VOI H, cost M)
 
@@ -2444,7 +2444,15 @@ Let $f_{k,D}(n)$ be the largest size of a subset of $[1,n]$ avoiding $k$-term pr
 
 **Computer-assisted.** The five-term plateau satisfies $25f_{5,D}(n)\le16n+96$ for $7\le D\le24$. The bound is sharp at $n=19$. At cutoff 25 the inequality $8f_{5,25}(n)\le5n+42$ is sharp at $n=94$. Two exhaustive searches visit 1,017,956 admissible positive-prefix words, including the empty word, and first encounter an empty level at length 103. Halbeisen and Halbeisen had already published the cyclic sizes 16 at period 25 and 15 at period 27 in 2005. The latter atlas word is an affine copy of their displayed construction. The atlas supplies the all-length interval upper bounds and sharp constants. Lean checks the witness statements and the implications from the finite certificate hypotheses. The Python and C++ programs establish the finite hypotheses. [2005 paper, pp. 118–119](https://ems.press/content/serial-article-files/45272) · [Proof at 7](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/k5-cutoff7.md) · [Proof at 25](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/k5-cutoff25.md) · [Lean statements](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/atlas_review_20261130/FiveTermCutoffs.lean)
 
+### What the cutoff verifier checks
+
+**Local rule (`proof-checked`).** For a four-term progression ending at a newly occupied site, the three preceding sites occur at distances $d,2d,3d$. For every cutoff $D\ge1$, the last $3D$ sites suffice for this decision. A suffix of length $3D-1$ can lose information even when the word before extension is admissible. At $D=22$, the supports $\{0,22,44,65\}$ and $\{22,44,65\}$ agree on the last 65 sites. Appending 66 completes a step-22 progression only in the first word. This proves sharpness for contiguous suffix length. It leaves open whether another encoding needs fewer states. [Lean proof and native cross-check](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/cutoff22-23-55/gap-history.md)
+
+**Verifier erratum (`verified`).** A 32-bit intermediate in the older dump reader could overflow for large certificate parameters. At $k=3$, $D=1$, the word `110110110` has six occupied sites and avoids three consecutive ones. A formerly accepted dump claimed an inequality which for this word reduces to $10{,}800{,}000{,}000\le10{,}600{,}000{,}000$. The repaired reader rejects that dump. It also rechecked the archived four-term cutoff-22 dump and recovered its 95,095,130 transitions and additive constant 318. The numerical upper bound retains its computer-assisted evidence label. [Reader and file format](https://github.com/0thernes/erdos-142-atlas/blob/main/grok-dossier/lab/prefix_cert/README.md) · [Regression cases](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/tests/test_prefix_dump.py)
+
 ## Section 7 — finite uniqueness, prior art and evidence
+
+The AS15 priority review compares the prescribed-pair theorem with earlier work on distance graphs, coverings by translates, random step lists and finite fields. The exact pair formula and the fixed-cardinality minimax formulation each retain unverified historical priority. [Source-by-source comparison](https://github.com/0thernes/erdos-142-atlas/blob/main/docs/NOVELTY_GATE.md#as15-and-the-two-meanings-of-a-prescribed-pair)
 
 | Object | Result and evidence | Scope of priority |
 |---|---|---|
@@ -5781,6 +5789,42 @@ leave all three fractions undetermined.
       <evidence>docs/research/LANGUAGE_CHECKS.md: LANG02 follow-up; neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.tex</evidence>
       <zone>Meta</zone>
       <next>Check the four-page TeX rendering separately from the 19-page Markdown edition when changing typography.</next>
+    </finding>
+    <finding id="AREGSTAT" class="error" status="fixed" label="verified">
+      <text>The open-issues summary previously added unknown findings to its Open column. It now displays unknown separately and reports all five raw register statuses.</text>
+      <evidence>grok-dossier/tools/make_open_issues.py; grok-dossier/OPEN_ISSUES_REGISTER.md; .github/workflows/grok-novelty-gate.yml</evidence>
+      <zone>Meta</zone>
+      <next>Compare the generated status table with FINDINGS.tsv on every change.</next>
+    </finding>
+    <finding id="ACIA25" class="bug" status="fixed" label="verified">
+      <text>At 423c16e78711 the repaired original checklist recognizes pinned runner names and passes all 69 applicable items. The vendored checker passes all 70. The B02 dependency-layout applicability decision accounts for the different denominators.</text>
+      <evidence>repo-checklist/A25_REPLAY.json; repo-checklist/README.md; scripts/test_repo_checklist.py</evidence>
+      <zone>Meta</zone>
+      <next>Use rule and scanner hashes when comparing audit editions.</next>
+    </finding>
+    <finding id="AGAPMEM" class="gap" status="accepted" label="proof-checked">
+      <text>For four-term progressions and every positive cutoff D, the final 3D sites determine legality of the next occupied site. For every D there is a pair of admissible words with identical suffixes of length 3D-1 and different extension decisions.</text>
+      <evidence>lean/GapHistory.lean: admissible_appendGap and one_less_age_insufficient; lab/cutoff22-23-55/gap-history.md</evidence>
+      <zone>D-flow</zone>
+      <next>Sharpness concerns contiguous suffix length. Other representations may compress the states.</next>
+    </finding>
+    <finding id="APREFINT" class="bug" status="fixed" label="verified">
+      <text>The prefix dump reader accepted a false affine bound at k=3,D=1 after signed arithmetic overflow. The repaired reader rejects the explicit nine-site counterexample and verifies the retained four-term cutoff-22 dump.</text>
+      <evidence>lab/tests/test_prefix_dump.py; grok-dossier/lab/prefix_cert/README.md; papers/suite/FRONTIER-ADDENDUM.md</evidence>
+      <zone>D-flow</zone>
+      <next>Keep the archived reader identity with its original run and replay large parameter controls.</next>
+    </finding>
+    <finding id="APROGTR" class="error" status="fixed" label="derived">
+      <text>The program description overstated what slow variation would give. Under that hypothesis the comparison identifies interval density with the cutoff density up to relative error tending to zero. An explicit equivalent for either one still requires a separate estimate.</text>
+      <evidence>PROGRAMS.md: P1 and P2; SCALE_COMPARISON.md: converse transfer</evidence>
+      <zone>D-flow</zone>
+      <next>The pointwise slow-variation hypothesis and the explicit equivalent both remain open.</next>
+    </finding>
+    <finding id="ANPAPER" class="error" status="fixed" label="verified">
+      <text>Corrected the Neon paper's PSD threshold, the scope of its Nat.log2 counterexample and the finite game sequence against their mathematical evidence. The standalone and Markdown renderings are separately identified.</text>
+      <evidence>docs/research/LANGUAGE_CHECKS.md; neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md; neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.tex</evidence>
+      <zone>Meta</zone>
+      <next>Use the exact lift certificate for the threshold and the stated finite move rule for the game.</next>
     </finding>
   </findings>
   <bounds>
