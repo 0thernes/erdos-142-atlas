@@ -1185,6 +1185,15 @@ add("AST427P", "problem", "D-flow",
     "lab/cutoff27-period35/periods28-81.tsv; lab/cutoff27-period35/verify.py; lab/cutoff22-lower/period_search.cpp; arXiv:0907.2831; priority: unverified",
     "Search larger periods for a better lower bound or supply an all-period upper certificate.", "accepted", "computer-assisted")
 
+add("ASTFIG01", "bug", "D-flow",
+    "The public three-term density diagram stopped at cutoff 18 while its caption described cutoff 19. The chart and accessible exact-value table now cover all 51 certified integer cutoffs.",
+    "site/pages_extra.py; site/test_pages.py; grok-dossier/beta_ladder/ladder.json; lab/astra_prefix_crosscheck/cutoff39.tsv; ASB14",
+    "Replay the diagram regression when a cutoff certificate changes.", "fixed", "verified")
+add("ASTFIG02", "error", "Everything",
+    "The order-64 group diagram placed five-term densities in a status column. Under the distinct-site convention the abelian maxima are 36 and 64, and the Heisenberg maxima are 32 and 48, for lengths four and five respectively. Each displayed entry now cites the applicable result.",
+    "site/test_pages.py; lab/astra_heisenberg/README.md; lab/astra_heisenberg/FiveTerm.lean; lab/astra_heisenberg/five_term.py",
+    "Check the group operation, distinct-site convention and row and column labels whenever the comparison changes.", "fixed", "verified")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

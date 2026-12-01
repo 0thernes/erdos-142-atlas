@@ -2,6 +2,8 @@
 
 ## December 1, 2026 · Saturation and relaxation errata
 
+- Corrected the public three-term ladder to show all 51 certified cutoffs. Fixed the order-64 group table and linked the four-term computation and five-term proofs. The two corrections are recorded as ASTFIG01 and ASTFIG02.
+
 - Corrected the pair-completion argument for maximal progression-free sets. The pair {3,5} in [7] has three possible completions to a three-term progression. Two incidence counts give bounds for every interval length, including $N \le s^2$ at four terms. [Proof](ATLAS.md#81-saturation)
 - Corrected a false bound on the remainder in the second-round Sherali–Adams argument. A four-site support in a five-site interval has excess 3/2. The erratum gives the replacement proof and executable controls. [Scientific errata](papers/suite/ERRATA-2026-12-01.md)
 
