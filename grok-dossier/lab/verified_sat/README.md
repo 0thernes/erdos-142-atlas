@@ -22,3 +22,30 @@ regenerate them).
 
 Tools: cake_lpr at CakeML commit 033aad5 ("Final release"; `cake_lpr.S` SHA-256 checked, built with
 make; run with `--CML_HEAP_SIZE=2048 --CML_STACK_SIZE=256`); drat-trim 2e3b2dc.
+
+## Check the archive or run a fresh proof
+
+The standard-library command below checks the identities, thresholds, recorded success
+flags and coverage of the 312 archived cases. The historical receipts record agreement
+with the input hashes. The input ledgers hold the actual CNF and DRUP digests.
+
+```sh
+python -B grok-dossier/lab/verified_sat/lrat_replay.py --check-archive
+```
+
+For a fresh replay of $k=3$, $N=4$, install the archived solver version
+(`python-sat==1.9.dev25`), then supply the two checker executables.
+
+```sh
+python -B grok-dossier/lab/verified_sat/lrat_replay.py --case 3 4 \
+  --drat-trim /path/to/drat-trim --cake-lpr /path/to/cake_lpr \
+  --output replay-k3-n4.jsonl
+```
+
+The replay reconstructs the formula at the recorded threshold, requires both input
+digests to match, and runs the checkers on that instance and its proof. A success
+receipt requires a nonempty LRAT, successful checker exits, and a single matching
+verdict from each checker. A timeout aborts that run. New receipts carry the source
+and executable hashes. The driver resumes from successful entries matching the
+current inputs and executables. To replay the full table in partitions, invoke
+`lrat_replay.py WORKER WORKERS` once per worker, using distinct output files.

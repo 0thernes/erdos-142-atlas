@@ -9,7 +9,7 @@ def MaximalFree (k N : Nat) (S : List Nat) : Prop :=
   IntervalAdmissible k N S ∧ ∀ x < N, x ∉ S → ¬ APFreeList k (x :: S)
 
 /-- In a newly completed AP the new site occurs among its terms. -/
-private theorem completed {k : Nat} {S : List Nat} {x : Nat}
+theorem completion_witness {k : Nat} {S : List Nat} {x : Nat}
     (free : APFreeList k S) (blocked : ¬ APFreeList k (x :: S)) :
     ∃ a d i : Nat, 0 < d ∧ i < k ∧ x = a+i*d ∧ ∀ j < k, a+j*d ∈ x :: S := by
   classical
@@ -30,7 +30,7 @@ subtraction at the left boundary. -/
 theorem missing_endpoint {k N : Nat} (hk : 4 ≤ k) {S : List Nat}
     (h : MaximalFree k N S) {x : Nat} (hx : x < N) (absent : x ∉ S) :
     ∃ u ∈ S, ∃ v ∈ S, u ≠ v ∧ x+v = 2*u := by
-  obtain ⟨a, d, i, hd, hi, heq, terms⟩ := completed h.1.2.2 (h.2 x hx absent)
+  obtain ⟨a, d, i, hd, hi, heq, terms⟩ := completion_witness h.1.2.2 (h.2 x hx absent)
   have selected (j : Nat) (hj : j < k) (hne : j ≠ i) : a+j*d ∈ S := by
     apply (List.mem_cons.mp (terms j hj)).resolve_left
     intro eq

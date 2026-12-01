@@ -96,6 +96,11 @@ jobs:
         run: python -B lab/astra_heisenberg/coset_cuts.py
       - name: Exercise Eshkol certificate parsing and false-result controls
         run: python -B -m unittest discover -s grok-dossier/tsotchke-lab/eshkol -p test_check_grok_cert.py
+      - name: Replay the finite scientific errata and audit archived SAT receipts
+        run: |
+          python -B papers/suite/tools/check_dec01_errata.py
+          python -B grok-dossier/lab/verified_sat/lrat_replay.py --check-archive
+          python -B grok-dossier/lab/verified_sat/test_lrat_replay.py
       - name: Verify prior certificates
         working-directory: erdos142-codex-computation
         run: |

@@ -10,7 +10,7 @@ the generator refuses to emit a register in that state.
 Where a source belongs to another seat the ledger assigns the disposition
 rather than editing the file, so no seat's wording is overwritten.
 
-## bound - 126 rows
+## bound - 128 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -86,6 +86,8 @@ rather than editing the file, so no seat's wording is overwritten.
 | B026 | finite ratio |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab_results.json E7 |
 | B027 | finite ratio |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab_results.json E7 |
 | APS1B | finite relaxation |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-psd-windows.md |
+| CDXSAT1B | finite saturation |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/SaturationIncidence.lean: Erdos142Patched.Saturation.saturation_pair_incidence; ATLAS.md §8.1 |
+| CDXSAT2B | finite saturation |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: ATLAS.md §8.1; papers/suite/ERRATA-2026-12-01.md |
 | B046 | identity |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/out/results.json state_identity |
 | ASB01 | lower |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-sparse-differences.md A2 |
 | B008 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2406.12290 |
@@ -141,14 +143,17 @@ rather than editing the file, so no seat's wording is overwritten.
 | RVB02 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/SA_BLOCKS.md |
 | B024 | window |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: ATLAS section 1 |
 
-## certificate - 10 rows
+## certificate - 13 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
 | B4_22 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | B4_22_2355 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | B4_23_26 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| BETA3_3_13 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| BETA3_8_27 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | CYC_K4_D22 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
+| LC_TOP |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | R3_212 |  |  | reported | reported | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | R3_43_MODEL |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | SAT312 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | replay the 312 finite upper-bound certificates; formalize the remaining cardinality and DIMACS obligations after the progression-clause theorem |
@@ -193,7 +198,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 566 rows, 383 marked open
+## finding - 568 rows, 383 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -383,6 +388,8 @@ rather than editing the file, so no seat's wording is overwritten.
 | B01 | error | Everything | open | verified | FINDINGS.tsv | correct statement |
 | B23 | error | Nonsense | open | verified | FINDINGS.tsv | clarify |
 | B26 | error | Everything | fixed | verified | FINDINGS.tsv | correct |
+| CDXSAERR | error | Meta | fixed | verified | FINDINGS.tsv | Keep the five-site control beside the replacement proof. |
+| CDXSATERR | error | Opposite | refuted | verified | FINDINGS.tsv | Retain the counterexample with the corrected proof in future editions. |
 | GA01 | error | Creepy | open | verified | FINDINGS.tsv | correct the dump; do not cite its tables |
 | GA02 | error | Creepy | open | verified | FINDINGS.tsv | correct; the dump contradicts its own blocks 23/25 |
 | GA03 | error | Distorted | open | verified | FINDINGS.tsv | correct in any reuse |
@@ -1316,14 +1323,14 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 527 |
-| keep | 429 |
-| replay | 78 |
+| other | 528 |
+| keep | 433 |
+| replay | 79 |
 | close | 30 |
 | fix | 16 |
 | extend | 15 |
+| re-derive | 15 |
 | state | 15 |
-| re-derive | 14 |
 | record | 11 |
 | cite | 10 |
 | search | 9 |
@@ -1346,5 +1353,5 @@ Colliding identifiers: **18**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **1216**.
+Total rows with a stated lean will: **1223**.
 
