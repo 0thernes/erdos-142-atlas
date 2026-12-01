@@ -14,6 +14,9 @@ n=$(python3 shard.py GrokFinite.lean "$S" "$J")
 (cd "$S" && seq 0 $((J - 1)) | xargs -P "$J" -I{} env LEAN_PATH="$T" lean +leanprover/lean4:v4.35.0 -DwarningAsError=true "GrokFiniteShard{}.lean") \
   || { echo "ERROR: a GrokFinite shard failed"; exit 1; }
 echo "OK: GrokFinite.lean ($n theorems in $J parallel shards, kernel decide)"
+CORE=$(pwd)
+(cd "$S" && env LEAN_PATH="$T" lean +leanprover/lean4:v4.35.0 -DwarningAsError=true -o "$T/GrokWitness.olean" "$CORE/GrokWitness.lean")
+echo "OK: GrokWitness.lean (periodic lower witnesses, kernel decide)"
 if out=$(LEAN_PATH="$T" lean +leanprover/lean4:v4.35.0 TamperMustFail.lean 2>&1); then echo "ERROR: tamper test compiled"; exit 1; fi
 grep -q "(kernel)" <<<"$out" || { echo "ERROR: tamper test failed for an unexpected reason"; echo "$out"; exit 1; }
 echo "OK: TamperMustFail.lean rejected as required"

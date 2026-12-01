@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Build or check the computational-certificate inventory (Grok seat).
+
+A row is a computational claim together with its certificate kind:
+witness, cake_lpr (LRAT checked), computer-assisted (upper certificate /
+periodic word), or unchecked. Run from the repository root:
+
+    python3 -B grok-dossier/certs/inventory.py          # write inventory.tsv
+    python3 -B grok-dossier/certs/inventory.py --check  # exit 1 if stale
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = Path(__file__).resolve().parent / "inventory.tsv"
+FIELDS = ["id", "claim", "kind", "label", "evidence", "note"]
+
+
+def rows() -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    sat = ROOT / "grok-dossier/lab/verified_sat/results.jsonl"
+    recs = [json.loads(line) for line in sat.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if len(recs) != 312:
+        raise SystemExit(f"expected 312 cake_lpr receipts, found {len(recs)}")
+    bad = [r for r in recs if r.get("cake_lpr") != "s VERIFIED UNSAT" or r.get("drat_trim") != "VERIFIED"]
+    if bad:
+        raise SystemExit(f"{len(bad)} SAT receipts are not fully verified")
+    byk: dict[int, int] = {}
+    for r in recs:
+        byk[r["k"]] = byk.get(r["k"], 0) + 1
+    out.append({
+        "id": "SAT312",
+        "claim": "finite r_k(N) upper bounds, 312 cases",
+        "kind": "cake_lpr",
+        "label": "verified",
+        "evidence": "grok-dossier/lab/verified_sat/results.jsonl (commit aad99fa replay)",
+        "note": "counts by k=3,4,5,6: " + ",".join(str(byk[k]) for k in sorted(byk)) +
+                "; cake_lpr returned s VERIFIED UNSAT on every row; encoding audit is separate",
+    })
+    sa_dir = ROOT / "neon4-dossier/lab/results"
+    sa_files = sorted(sa_dir.glob("sa_round2_cert_N*.json"))
+    out.append({
+        "id": "SA_R2",
+        "claim": "pure linear second-round SA dual certificates",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "neon4-dossier/lab/verify_sa_round2_certs.py; " +
+                    ", ".join(p.name for p in sa_files),
+        "note": f"{len(sa_files)} committed JSON certificates; cheap CI re-verifies them",
+    })
+    out.append({
+        "id": "B4_22",
+        "claim": "beta_4(22)=16/39, sharp intercept 236",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/cutoff22-lower/Period78.lean; lab/cutoff22-future; GrokWitness.word78_admissible",
+        "note": "period-78 lower witness (32 sites) plus an all-length upper certificate; Lean checks the word and the density deduction under the upper inequality",
+    })
+    out.append({
+        "id": "B4_23_26",
+        "claim": "beta_4(D)=11/27 for 23<=D<=26, sharp intercept 166",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/cutoff23-26; lean/Cutoff23Plateau.lean; GrokWitness.word27_admissible",
+        "note": "period-27 word of weight 11, admissible through cutoff 26",
+    })
+    out.append({
+        "id": "B4_22_2355",
+        "claim": "beta_4(22)<=23/55 (valid, not tight)",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/cutoff22-23-55; three agreeing programs",
+        "note": "superseded as the density by 16/39; remains a correct weaker upper certificate",
+    })
+    out.append({
+        "id": "W20_34",
+        "claim": "20-site 4-AP-free subset of a 34-site interval, forcing intercept 236",
+        "kind": "witness",
+        "label": "proof-checked",
+        "evidence": "lean/CertificateGap.lean: cutoff22_witness34; GrokWitness.sites20_free",
+        "note": "kernel-checked in both Mathlib and core Lean",
+    })
+    out.append({
+        "id": "R3_212",
+        "claim": "r_3(212) in {43,44}",
+        "kind": "unchecked",
+        "label": "reported",
+        "evidence": "BOUND_ZOO B017 (Ergezer 2026); GrokChallenges.r3_212_in_window",
+        "note": "no DRAT/LRAT proof from this repository; a box run without proof output is not a certificate",
+    })
+    return out
+
+
+def write(path: Path, data: list[dict[str, str]]) -> None:
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(data)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args(argv)
+    data = rows()
+    if args.check:
+        if not OUT.exists():
+            print(f"missing {OUT}", file=sys.stderr)
+            return 1
+        current = OUT.read_text(encoding="utf-8")
+        from io import StringIO
+        buf = StringIO()
+        w = csv.DictWriter(buf, fieldnames=FIELDS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(data)
+        if current != buf.getvalue():
+            print("inventory.tsv is stale; rerun grok-dossier/certs/inventory.py", file=sys.stderr)
+            return 1
+        print(f"CERTS_OK: {len(data)} inventory rows, 312 cake_lpr receipts all VERIFIED")
+        return 0
+    write(OUT, data)
+    print(f"wrote {OUT} ({len(data)} rows)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

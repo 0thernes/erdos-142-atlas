@@ -27,26 +27,26 @@ This file maps every clause of Alex's t21u prompt (the structured A–E brief an
 
 | # | Clause | Action | Status |
 |---|---|---|---|
-| B0 | Baseline coverage (before round 6) | Re-run `lean_coverage.py` on current main after replay | done as a baseline after catching up main: proved 8, decide 7, partial 12, statement 2, open 1, not formalizable now 8, not formalizable 2 (40 rows). The eighth proved row and the extra partial/row count come from the other lane (cutoff-23 plateau and related coverage). Round 5 ended at proved 7. |
+| B0 | Baseline coverage (before round 6) | Re-run `lean_coverage.py` on current main after replay | done as a baseline after catching up main: proved 8, decide 7, partial 12, statement 2, open 1, not formalizable now 8, not formalizable 2 (40 rows). After this chunk: proved 8, decide 7, partial 13, statement 2, open 0. L5.12 moved from open to partial (U(N) defined; U(1)≤1 and U(3)≤2 proved). |
 | B1 | Every theorem, lemma, erratum, challenge and finite claim in the papers and register | Inventory formalizable items still missing a Lean statement | not started |
-| B2 | Add Lean statements for every formalizable item still missing | New Grok Lean files only; no edits to other seats' Lean | not started |
-| B3 | Proofs where feasible | Sorry-free proofs in our files | not started |
+| B2 | Add Lean statements for every formalizable item still missing | New Grok Lean files only; no edits to other seats' Lean | in progress — statements added in GrokU.lean and GrokChallenges.lean for items that were missing; other seats' files untouched. |
+| B3 | Proofs where feasible | Sorry-free proofs in our files | in progress — U_one and U_three proved; GrokWitness kernel-decides the period-27, period-78 and 20-site witnesses. |
 | B4 | Kernel `decide` for finite checks | Extend GrokFinite / decide lemmas where the statement is decidable | not started |
-| B5 | Lean-checkable certificate checkers (witness sets, AP-free checks) | A small Lean verifier if feasible | not started |
-| B6 | L5.12 via an LP definition of U(N) | Attempt a Lean definition of the LP and the lemma, or record why not | not started (round 5 judged this blocked on the LP definition; will try the definition) |
-| B7 | Lean "challenges" file of open statements (sorry-free, defs/Props, not theorems) | a new file GrokChallenges.lean under grok-dossier/lean-ci/proofs | not started |
-| B8 | Report before/after coverage | Update this file and the site | not started |
+| B5 | Lean-checkable certificate checkers (witness sets, AP-free checks) | A small Lean verifier if feasible | done — grok-dossier/lean-core/GrokWitness.lean (setFree / periodicFree, decide +kernel), hooked into lean-core/run.sh. |
+| B6 | L5.12 via an LP definition of U(N) | Attempt a Lean definition of the LP and the lemma, or record why not | partial — GrokU.lean defines the SA_R2 moment LP U(N) and proves U(1)≤1 and U(3)≤2 (propext, Classical.choice, Quot.sound only). Subadditivity and r_3(N)≤U(N) are Props, not sorry-theorems. |
+| B7 | Lean "challenges" file of open statements (sorry-free, defs/Props, not theorems) | a new file GrokChallenges.lean under grok-dossier/lean-ci/proofs | done — sorry-free defs/Props for Prop 5.8, Lemma 5.12, Thm 5.4, Thm 5.13, β₄(27), r₃(212), and two forms of #142. Compiled against Mathlib. |
+| B8 | Report before/after coverage | Update this file and the site | in progress — coverage now proved 8 / partial 13 / open 0, recorded here; the live Pages dossier is not yet regenerated (GR214). |
 
 ### C. SAT everywhere
 
 | # | Clause | Action | Status |
 |---|---|---|---|
-| C1 | Inventory every computational claim (r_k(N), β bounds, cutoffs, log-concavity) | A certificates inventory (TSV + site page) with witness / DRAT-LRAT / unchecked | not started |
-| C2 | Each claim gets a checkable certificate or an explicit "unchecked" label | Honest labels only; no claim without a proof log | not started |
+| C1 | Inventory every computational claim (r_k(N), β bounds, cutoffs, log-concavity) | A certificates inventory (TSV + site page) with witness / DRAT-LRAT / unchecked | in progress — grok-dossier/certs/inventory.tsv (7 headline rows). The live site page is a handoff (GR214). |
+| C2 | Each claim gets a checkable certificate or an explicit "unchecked" label | Honest labels only; no claim without a proof log | in progress — r₃(212) is labelled reported/unchecked in the inventory. |
 | C3 | Fill gaps that are feasible on the box | Run cheap missing witnesses or verifiers | not started |
 | C4 | Rerun r3(212) with proof output if feasible within ~4 h, or record why not | Current run (kissat PID 457572, CaDiCaL PID 457574) was started without proof output; still running at 10:10 PST (3 h 29 min of a 4 h limit, started ~06:41 PST, limit ~10:41 PST). Even an UNSAT answer from this run is not a certificate. A claim needs a new run with DRAT/LRAT and a cake_lpr check. Will start a proof-producing run only if a core is free and a 4 h window is realistic; otherwise record why not. | in progress — watching the existing run; no claim |
 | C5 | Certificates index page | Part of the Pages site | not started |
-| C6 | CI job that re-verifies the cheap certificates | New Grok-owned workflow; no check dropped | not started |
+| C6 | CI job that re-verifies the cheap certificates | New Grok-owned workflow; no check dropped | done — .github/workflows/grok-certs.yml and `just certs` re-verify the inventory and the committed SA_R2 dual certificates. The 312 LRAT traces are not replayed in this job (not cheap). |
 
 ### D. Full audit
 
@@ -104,6 +104,9 @@ For each named lane: record the contribution with evidence, or "no evidence foun
 2. Found the HTML research dossier: it is `site/index.html`, generated from `reports/Erdős 142 Opus research dossier.md` by the other lane (`site/build_site.py`, workflow `pages.yml`). The attachments folder was empty; the MSI was not reachable and was not needed. The live URL https://0thernes.github.io/erdos-142-atlas/ returned HTTP 200 at 10:17 PST (415,048 bytes). The repo homepage already points at it.
 3. Wrote a Grok companion generator (`grok-dossier/pages/`, `just pages`) that emits current bounds (β₄(22)=16/39), Lean, SAT, findings and an evidenced contributor list. Did not add a second deploy-pages workflow (that would overwrite the live site). Handoff GR214 asks the site owner for a generated current-status preamble, the director's name in the credit line, and a correction of the unevidenced DeepSeek credit.
 
+
+4. Lean (this chunk): GrokU.lean defines U(N) (the SA_R2 degree-3 moment LP) and proves U(1)≤1 and U(3)≤2, sorry-free, standard axioms only. GrokChallenges.lean records open statements as defs/Props (no theorems, no sorry). GrokWitness.lean kernel-decides the period-27 word, the period-78 word, and the 20-site intercept witness. Coverage: L5.12 open → partial; now proved 8, decide 7, partial 13, statement 2, open 0 (40 rows). Before this chunk: open 1, partial 12. Before v0.5.0: proved 3, open 18.
+5. SAT (this chunk): certificate inventory at grok-dossier/certs/inventory.tsv (312 cake_lpr receipts all verified UNSAT; β certificates; r₃(212) unchecked). New workflow grok-certs.yml and `just certs` re-verify the cheap SA_R2 JSON certificates. r₃(212) solvers were still running without proof output at 10:35 AM PST (3 h 54 min of a 4 h limit). A proof-producing 4 h rerun was not started while those cores were occupied, and a 4 h budget is unlikely to finish a checked proof if the decision itself has not returned after ~3.5 h. Nothing is claimed.
 
 ## Open
 

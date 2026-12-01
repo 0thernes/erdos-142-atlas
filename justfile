@@ -91,6 +91,11 @@ ci-local: check test lean-core
 pages:
     {{py}} -B grok-dossier/pages/build.py --out _site
 
+# cheap certificate inventory and SA_R2 dual-certificate replay (not the 312 LRAT traces)
+certs:
+    {{py}} -B grok-dossier/certs/inventory.py --check
+    {{py}} -B neon4-dossier/lab/verify_sa_round2_certs.py --require-below-half
+
 # all of the above
 all: tables lab test verify halves
 
