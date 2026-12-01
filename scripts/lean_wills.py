@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """LEAN WILLS - every register row must carry a disposition, and the portfolio of
 those dispositions is generated, not hand-maintained.
 
 The atlas is a list of open questions; a question with no stated next move is a
 question nobody owns.  This script makes that failure mode impossible to ship:
 
-  * it reads the two generated registers;
-  * it refuses to run if any row's next field is empty or a placeholder;
-  * it writes LEAN_WILLS.md - the full ledger of id, class, zone, status, label
+  * it reads every register that records an open item - the findings and bounds
+    registers, the certificate inventory, the Lean coverage table, the open Lean
+    propositions, both SAT trace families, the issue sweep, the errata, the
+    owner-only actions, the round-6 checklist and the paper-suite risk register;
+  * it refuses to run if any row's disposition is empty or a placeholder;
+  * it writes LEAN_WILLS.md - the full ledger of id, kind, class, zone, status
     and the lean will - grouped by kind and summarised by leading verb.
+
+Where a source belongs to another seat, this ledger assigns the disposition
+rather than editing the file, so no seat's wording is overwritten.
 
 Usage:
     python scripts/lean_wills.py            # write LEAN_WILLS.md, exit 1 on a gap
@@ -18,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import pathlib
 import re
 import sys
@@ -29,18 +37,42 @@ PLACEHOLDERS = {
     "", "-", "--", "n/a", "na", "none", "none.", "nothing", "tbd", "todo",
     "no next step", "no further action", "n/a (informational)", "informational",
     "not applicable", "closed", "done", "see above", "as above", "unknown",
+    "\u2014", "\u2013", "tbd.",
 }
 
 VERBS = (
     "compute", "replay", "extend", "close", "retire", "document", "cross-check",
     "record", "keep", "leave", "confirm", "re-derive", "search", "fix", "build",
     "re-read", "watch", "repeat", "cite", "link", "measure", "test", "verify",
+    "prove", "discharge", "state", "apply", "decide", "request", "wait",
+    "replay", "finish", "write", "split", "spelling",
 )
 
 
+# ---------------------------------------------------------------------------
+# Dispositions for sources this seat does not own.
+# ---------------------------------------------------------------------------
 _CERT_WILL = {
     "SAT312": "keep as the standing certificate for the 312 finite upper bounds; replay it on every release and extend the separate encoding audit to the remaining families",
     "SA_R2": "keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates",
+}
+
+# The open propositions of grok-dossier/lean-ci/proofs/GrokChallenges.lean.
+# Each entry names the smallest move that closes it.
+_CHALLENGE_WILL = {
+    "Prop5_8": "prove the analytic claim that r_3(N)/r_m(N) tends to zero for every m at least 65 under the stated Raghavan hypothesis, or restate the row as a conditional statement",
+    "Lemma5_12": "prove the two open conjuncts - subadditivity of U and r_3(N) at most U(N); the two numerical bounds are already proved in GrokU",
+    "U_subadditive": "prove subadditivity of the second-round Sherali-Adams value in GrokU, or carry it as an explicit hypothesis wherever it is used",
+    "r3_le_U": "prove r_3(N) at most U(N) with an integral-point argument for the linear programme value",
+    "Thm5_4": "state the finite certificate inequality as a decidable proposition and add a kernel checker for the ten-million-state certificates",
+    "Cor54_strictness": "discharge the certificate hypotheses and the 45..210 window, or import the Python finite check as a trusted step",
+    "Cor54_hyps_hold": "discharge the 13 certified lines and the bound r_3(211) at most 43 as Lean hypotheses",
+    "Cor54_finite_window": "prove the finite comparison on 45 at most n at most 210 by decide, or import it as a computation",
+    "Thm5_13": "prove U(N) below N/2 for N at least 17 from the dual certificates, and the limit bound from subadditivity",
+    "beta4_27_eq": "decide whether the four-term cutoff 27 density is exactly 11/27 by searching for a period-27 equality witness, or record the strict inequality",
+    "r3_212_in_window": "produce a checkable proof for r_3(212) in 43 or 44; both solvers returned UNKNOWN after four hours, so a proof-producing rerun needs a longer budget",
+    "Erdos142_unconstrained": "retire the tautological form: it is not the intended problem, so the placeholder should be dropped in favour of the function-class version",
+    "Erdos142_regularly_varying": "state the intended function class as an explicit hypothesis and check the regularly varying representative against the exact values",
 }
 
 
@@ -65,6 +97,98 @@ def _certificate_will(row: dict[str, str]) -> str:
     return "review it: decide whether it becomes a standing certificate or is retired, and record the decision"
 
 
+def _coverage_will(row: dict[str, str]) -> str:
+    """A disposition for a Lean coverage row, derived from its status and note."""
+    status = norm(row.get("status") or "")
+    note = (row.get("note") or "").strip()
+    tail = (" The note says: " + note) if note else ""
+    if status.startswith("proved"):
+        return ("keep as a kernel-checked witness and re-run the Lean CI job on every release" + tail)
+    if status.startswith("partial"):
+        return ("close the part the row leaves open, then re-run the Lean CI job" + tail)
+    if status.startswith("decide"):
+        return "keep the kernel decision and re-run it whenever the underlying table changes" + tail
+    if status.startswith("statement"):
+        return ("supply the proof, or state the missing input as an explicit hypothesis and record it as a conditional claim" + tail)
+    if status.startswith("not formalizable"):
+        return ("record why it is not formalizable now and revisit it if an exact certificate appears" + tail)
+    return "review the row and record the next move" + tail
+
+
+def _challenge_will(name: str, statement: str) -> str:
+    """A disposition for an open Lean proposition, cited rather than rewritten."""
+    if name in _CHALLENGE_WILL:
+        return _CHALLENGE_WILL[name]
+    return "prove the proposition as stated, or record the hypothesis it depends on and mark the claim conditional"
+
+
+def _sweep_will(row: dict[str, str]) -> str:
+    """A disposition for a sweep item, taken from the sweep's own next column."""
+    nxt = (row.get("next") or "").strip()
+    owner = (row.get("owner") or "").strip()
+    status = norm(row.get("status") or "")
+    if norm(nxt) not in PLACEHOLDERS:
+        return nxt
+    if status in ("fixed", "closed", "done", "accepted"):
+        return "keep the record as closed and re-check it at the next sweep"
+    if owner:
+        return "hand the item to %s and record the outcome here" % owner
+    return "name an owner for the item and record the next move"
+
+
+def _errata_will(row: dict[str, str]) -> str:
+    """A disposition for an erratum row, derived from its status and owner."""
+    status = norm(row.get("status") or "")
+    owner = (row.get("owner") or "").strip()
+    note = (row.get("note") or "").strip()
+    tail = (" The erratum reads: " + note) if note else ""
+    if status.startswith("fixed"):
+        return "keep the erratum closed and re-check it at the next sweep" + tail
+    if status.startswith("handed off"):
+        return ("the owning lane applies the residual and the register re-checks the edition" + tail)
+    if status.startswith("not fixable"):
+        return "keep the erratum recorded as not fixable with its reason, and cite it wherever the value appears" + tail
+    if owner:
+        return "the owning lane applies the residual and the register re-checks the edition" + tail
+    return "name an owner for the residual and record the next move" + tail
+
+
+def _owner_will(row: dict[str, str]) -> str:
+    """A disposition for an owner-only action."""
+    why = (row.get("why_alex_only") or "").strip()
+    item = (row.get("item") or "").strip()
+    return "wait on the owner: %s%s" % (item, (" - " + why) if why else "")
+
+
+def _round6_will(row: dict[str, str]) -> str:
+    """A disposition for a round-6 checklist line."""
+    status = (row.get("status") or "").strip()
+    action = (row.get("action") or "").strip()
+    head = status.split("\u2014")[0].strip().lower()
+    if head.startswith("done"):
+        return "keep the record of the completed action and re-check it when the artefact it names changes"
+    if head.startswith("blocked"):
+        return ("unblock or record the reason as final: " + (status if status else action))
+    if head.startswith("in progress"):
+        return "finish the action and record the outcome here"
+    if head.startswith("partial"):
+        return "close the part of the action that is still open and record the outcome here"
+    if head.startswith("not started"):
+        return "start the action and record the outcome here"
+    if head.startswith("deferred"):
+        return "revisit when the deferring condition clears"
+    return "record the next move for this checklist line"
+
+
+def _risk_will(row: dict[str, str]) -> str:
+    """A disposition for a paper-suite risk row, derived from its residual."""
+    residual = (row.get("residual") or "").strip()
+    risk = (row.get("risk") or "").strip()
+    if residual in ("\u2014", "-", ""):
+        return "keep as an accepted risk with no residual and re-check it if the mitigation changes"
+    return "close the residual - %s - for the risk %s" % (residual, risk)
+
+
 def norm(value: str) -> str:
     return re.sub(r"\s+", " ", (value or "").strip().lower()).rstrip(".")
 
@@ -74,6 +198,174 @@ def read_rows(path: pathlib.Path, delimiter: str) -> list[dict[str, str]]:
         return []
     with path.open(encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh, delimiter=delimiter))
+
+
+def read_tsv_loose(path: pathlib.Path) -> list[dict[str, str]]:
+    """Read a TSV whose rows may carry fewer columns than the header."""
+    if not path.is_file():
+        return []
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    lines = [ln for ln in text.split("\n") if ln.strip() and not ln.startswith("#")]
+    if not lines:
+        return []
+    header = lines[0].split("\t")
+    rows = []
+    for ln in lines[1:]:
+        parts = ln.split("\t")
+        if len(parts) < len(header):
+            parts = parts + [""] * (len(header) - len(parts))
+        rows.append(dict(zip(header, parts[: len(header)])))
+    return rows
+
+
+def read_jsonl(path: pathlib.Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                continue
+    return out
+
+
+CHALLENGE_RE = re.compile(r"^def\s+(\w+)\s*(?:\([^)]*\))?\s*:\s*Prop\b")
+
+
+def challenge_rows() -> list[dict[str, str]]:
+    """The open propositions of the Grok seat's challenge file, cited as they are."""
+    path = ROOT / "grok-dossier" / "lean-ci" / "proofs" / "GrokChallenges.lean"
+    if not path.is_file():
+        return []
+    rows = []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        match = CHALLENGE_RE.match(line)
+        if not match:
+            continue
+        name = match.group(1)
+        rows.append({
+            "id": name,
+            "cls": "lean-open",
+            "zone": "Formalisation",
+            "status": "open",
+            "label": "statement",
+            "next": _challenge_will(name, line),
+            "src": "grok-dossier/lean-ci/proofs/GrokChallenges.lean:%d" % number,
+        })
+    return rows
+
+
+ROUND6_ROW = re.compile(r"^\|\s*([A-E][0-9]+)\s*\|(.*)$")
+
+
+def round6_rows() -> list[dict[str, str]]:
+    """The round-6 checklist of the Grok seat, cited as it is written."""
+    path = ROOT / "grok-dossier" / "ROUND6_PROGRESS.md"
+    if not path.is_file():
+        return []
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = ROUND6_ROW.match(line)
+        if not match:
+            continue
+        cells = [c.strip() for c in match.group(2).split("|")]
+        cells = [c for c in cells if c != ""]
+        if len(cells) < 3:
+            continue
+        ident = match.group(1)
+        rows.append({
+            "id": ident,
+            "cls": "checklist",
+            "zone": "Round 6",
+            "status": cells[2].split("\u2014")[0].strip(),
+            "label": "reported",
+            "next": _round6_will({"status": cells[2], "action": cells[1]}),
+            "src": "grok-dossier/ROUND6_PROGRESS.md",
+        })
+    return rows
+
+
+RISK_ROW = re.compile(r"^\|\s*(K[0-9]+)\s*\|(.*)$")
+
+
+def risk_rows() -> list[dict[str, str]]:
+    """The paper-suite risk register, cited as it is written."""
+    path = ROOT / "papers" / "suite" / "p5" / "src" / "05_risks.md"
+    if not path.is_file():
+        return []
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = RISK_ROW.match(line)
+        if not match:
+            continue
+        cells = [c.strip() for c in match.group(2).split("|")]
+        if len(cells) < 5:
+            continue
+        rows.append({
+            "id": match.group(1),
+            "cls": "risk",
+            "zone": "Papers",
+            "status": cells[1],
+            "label": "reported",
+            "next": _risk_will({"risk": cells[0], "residual": cells[4]}),
+            "src": "papers/suite/p5/src/05_risks.md",
+        })
+    return rows
+
+
+def sat_trace_rows() -> list[dict[str, str]]:
+    """The formally verified SAT traces, each with its own disposition."""
+    rows = []
+    for rec in read_jsonl(ROOT / "grok-dossier" / "lab" / "verified_sat" / "results.jsonl"):
+        k = rec.get("k")
+        n = rec.get("N")
+        verdict = str(rec.get("cake_lpr") or "").strip()
+        threshold = rec.get("threshold")
+        claimed = rec.get("claimed_r")
+        if k is None or n is None:
+            continue
+        if verdict == "s VERIFIED UNSAT":
+            status = "verified"
+            will = ("keep as the standing proof that no k-term progression-free subset of size %s exists in [1, %s]; "
+                    "re-verify by replaying the chain from the recorded digests, and note that the CNF encoding, not the checker, is the trust boundary"
+                    % (threshold, n))
+        else:
+            status = "unverified"
+            will = ("re-run this instance and record the verdict; the checker reported %r, so nothing is claimed for it"
+                    % verdict)
+        rows.append({
+            "id": "SAT-k%s-N%s" % (k, n),
+            "cls": "sat-trace",
+            "zone": "SAT",
+            "status": status,
+            "label": "proof-checked" if status == "verified" else "unverified",
+            "next": will,
+            "src": "grok-dossier/lab/verified_sat/results.jsonl",
+        })
+    for rec in read_jsonl(ROOT / "grok-dossier" / "certs" / "cyclic_k4_d22" / "results.jsonl"):
+        period = rec.get("P")
+        if period is None:
+            continue
+        verdict = str(rec.get("cake_lpr") or "").strip()
+        if verdict == "s VERIFIED UNSAT":
+            status = "verified"
+            will = ("keep as the standing proof that no word of period %s beats the four-term cutoff-22 density; "
+                    "re-verify from the recorded digests and keep the traces out of the tree because they are large" % period)
+        else:
+            status = "unverified"
+            will = ("re-run this period and record the verdict; the checker reported %r, so nothing is claimed for it" % verdict)
+        rows.append({
+            "id": "CYC-K4-D22-P%s" % period,
+            "cls": "sat-trace",
+            "zone": "SAT",
+            "status": status,
+            "label": "proof-checked" if status == "verified" else "unverified",
+            "next": will,
+            "src": "grok-dossier/certs/cyclic_k4_d22/results.jsonl",
+        })
+    return rows
 
 
 def collect() -> tuple[list[dict[str, str]], list[str]]:
@@ -89,7 +381,15 @@ def collect() -> tuple[list[dict[str, str]], list[str]]:
             if kind == "finding":
                 nxt = row.get("next") or ""
             elif kind == "bound":
-                nxt = row.get("shape") or ""
+                # Shape describes the bound (for example "period 177").
+                # The evidence label determines the work still to do.
+                label = norm(row["label"])
+                if label in {"proof-checked", "verified", "computer-assisted"}:
+                    nxt = "Replay the cited proof or certificate and check its hypotheses against the stated bound."
+                elif label in {"conjecture", "speculation", "unverified"}:
+                    nxt = "Establish the bound from the cited source or record a counterexample."
+                else:
+                    nxt = "Check the stated bound and its hypotheses against the cited derivation."
             else:
                 # the certificate inventory has no disposition column of its own; the
                 # ledger assigns one from the kind and the label, so the file is
@@ -102,7 +402,104 @@ def collect() -> tuple[list[dict[str, str]], list[str]]:
                          "label": row.get("label") or "", "next": nxt or ""})
             if norm(nxt) in PLACEHOLDERS:
                 gaps.append("%s:%s" % (kind, ident))
+
+    for row in read_tsv_loose(ROOT / "grok-dossier" / "lean-coverage" / "coverage.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _coverage_will(row)
+        rows.append({"id": ident, "kind": "lean-coverage",
+                     "cls": "lean", "zone": row.get("source") or "",
+                     "status": row.get("status") or "",
+                     "label": "proof-checked" if norm(row.get("status") or "").startswith("proved") else "reported",
+                     "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("lean-coverage:%s" % ident)
+
+    for row in challenge_rows():
+        rows.append({"id": row["id"], "kind": "lean-challenge", "cls": row["cls"],
+                     "zone": row["zone"], "status": row["status"], "label": row["label"],
+                     "next": row["next"]})
+        if norm(row["next"]) in PLACEHOLDERS:
+            gaps.append("lean-challenge:%s" % row["id"])
+
+    for row in sat_trace_rows():
+        rows.append({"id": row["id"], "kind": "sat-trace", "cls": row["cls"],
+                     "zone": row["zone"], "status": row["status"], "label": row["label"],
+                     "next": row["next"]})
+        if norm(row["next"]) in PLACEHOLDERS:
+            gaps.append("sat-trace:%s" % row["id"])
+
+    for row in read_tsv_loose(ROOT / "grok-dossier" / "open_issues_sweep.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _sweep_will(row)
+        rows.append({"id": ident, "kind": "sweep", "cls": row.get("class") or "",
+                     "zone": row.get("owner") or "", "status": row.get("status") or "",
+                     "label": row.get("label") or "", "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("sweep:%s" % ident)
+
+    for row in read_tsv_loose(ROOT / "grok-dossier" / "errata_status.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _errata_will(row)
+        rows.append({"id": ident, "kind": "errata", "cls": "error",
+                     "zone": row.get("owner") or "", "status": row.get("status") or "",
+                     "label": "reported", "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("errata:%s" % ident)
+
+    for row in read_tsv_loose(ROOT / "grok-dossier" / "alex_only.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _owner_will(row)
+        rows.append({"id": ident, "kind": "owner-action", "cls": "concern",
+                     "zone": "Owner", "status": "open", "label": "reported", "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("owner-action:%s" % ident)
+
+    for row in round6_rows():
+        rows.append({"id": row["id"], "kind": "round6", "cls": row["cls"],
+                     "zone": row["zone"], "status": row["status"], "label": row["label"],
+                     "next": row["next"]})
+        if norm(row["next"]) in PLACEHOLDERS:
+            gaps.append("round6:%s" % row["id"])
+
+    for row in risk_rows():
+        rows.append({"id": row["id"], "kind": "paper-risk", "cls": row["cls"],
+                     "zone": row["zone"], "status": row["status"], "label": row["label"],
+                     "next": row["next"]})
+        if norm(row["next"]) in PLACEHOLDERS:
+            gaps.append("paper-risk:%s" % row["id"])
+
+    sources = {
+        "finding": "FINDINGS.tsv",
+        "bound": "BOUND_ZOO.csv",
+        "certificate": "grok-dossier/certs/inventory.tsv",
+        "lean-coverage": "grok-dossier/lean-coverage/coverage.tsv",
+        "lean-challenge": "grok-dossier/lean-ci/proofs/GrokChallenges.lean",
+        "sat-trace": "grok-dossier/lab/verified_sat/results.jsonl",
+        "sweep": "grok-dossier/open_issues_sweep.tsv",
+        "errata": "grok-dossier/errata_status.tsv",
+        "owner-action": "grok-dossier/alex_only.tsv",
+        "round6": "grok-dossier/ROUND6_PROGRESS.md",
+        "paper-risk": "papers/suite/p5/src/05_risks.md",
+    }
+    for row in rows:
+        row.setdefault("src", sources.get(row["kind"], ""))
     return rows, gaps
+
+
+def collisions(rows: list[dict[str, str]]) -> list[tuple[str, list[str]]]:
+    """Identifiers that two registers use for two different items."""
+    kinds: dict[str, list[str]] = {}
+    for row in rows:
+        kinds.setdefault(row["id"], []).append(row["kind"])
+    return [(ident, sorted(set(ks))) for ident, ks in sorted(kinds.items()) if len(set(ks)) > 1]
 
 
 def verb_of(text: str) -> str:
@@ -117,29 +514,51 @@ def render(rows: list[dict[str, str]]) -> str:
     out: list[str] = []
     out.append("# LEAN WILLS")
     out.append("")
-    out.append("Generated by ~scripts/lean_wills.py~ from the registers. Do not edit by hand.")
+    out.append("Generated by `scripts/lean_wills.py` from the registers. Do not edit by hand.")
     out.append("")
-    out.append("Every row in ~FINDINGS.tsv~ and ~BOUND_ZOO.csv~ carries a disposition: the ~next~")
-    out.append("column is the row's LEAN WILL - the smallest concrete move that would close it,")
-    out.append("sharpen it, or retire it. A row without one is a question nobody owns, and the")
-    out.append("generator refuses to emit a register in that state.")
+    out.append("Every row of every register that records an open item carries a disposition: the")
+    out.append("`next` column is the row's LEAN WILL - the smallest concrete move that would close")
+    out.append("it, sharpen it, or retire it. A row without one is a question nobody owns, and")
+    out.append("the generator refuses to emit a register in that state.")
+    out.append("")
+    out.append("Where a source belongs to another seat the ledger assigns the disposition")
+    out.append("rather than editing the file, so no seat's wording is overwritten.")
     out.append("")
     by_kind: dict[str, list[dict[str, str]]] = {}
     for row in rows:
         by_kind.setdefault(row["kind"], []).append(row)
     for kind in sorted(by_kind):
         items = by_kind[kind]
-        closed = {"fixed", "closed", "refuted", "accepted"}
-        live = [i for i in items if norm(i["status"]) not in closed]
-        out.append("## %s - %d rows, %d still open" % (kind, len(items), len(live)))
+        heading = f"## {kind} - {len(items)} rows"
+        if kind == "finding":
+            open_rows = sum(row["status"] == "open" for row in items)
+            heading += f", {open_rows} marked open"
+        out.append(heading)
         out.append("")
-        out.append("| id | class | zone | status | label | lean will |")
-        out.append("|---|---|---|---|---|---|")
+        out.append("| id | class | zone | status | label | source | lean will |")
+        out.append("|---|---|---|---|---|---|---|")
         for row in sorted(items, key=lambda r: (r["cls"], r["id"])):
             nxt = (row["next"] or "").replace("|", "\\|")
-            out.append("| %s | %s | %s | %s | %s | %s |" % (
-                row["id"], row["cls"], row["zone"], row["status"], row["label"], nxt))
+            out.append("| %s | %s | %s | %s | %s | %s | %s |" % (
+                row["id"], row["cls"], row["zone"], row["status"], row["label"],
+                row.get("src") or "", nxt))
         out.append("")
+    clash = collisions(rows)
+    out.append("## Identifier collisions")
+    out.append("")
+    out.append("Two registers may use the same identifier for two different items. Each row")
+    out.append("keeps the identifier its own register gave it, so the row above stays")
+    out.append("greppable in its source, and the collisions are listed here so that a reader")
+    out.append("who resolves an identifier across registers cannot be misled. The ledger")
+    out.append("keys its rows on the pair of kind and identifier.")
+    out.append("")
+    out.append("| id | kinds |")
+    out.append("|---|---|")
+    for ident, ks in clash:
+        out.append("| %s | %s |" % (ident, ", ".join(ks)))
+    out.append("")
+    out.append("Colliding identifiers: **%d**." % len(clash))
+    out.append("")
     verbs: dict[str, int] = {}
     for row in rows:
         v = verb_of(row["next"])
@@ -149,7 +568,7 @@ def render(rows: list[dict[str, str]]) -> str:
     out.append("| leading verb | rows |")
     out.append("|---|---:|")
     for verb in sorted(verbs, key=lambda v: (-verbs[v], v)):
-        out.append("| %s | %d |" % (verb, verbs[verb]))
+        out.append("| %s | %d |" % (verb, verbs[v]))
     out.append("")
     out.append("Total rows with a stated lean will: **%d**." % len(rows))
     out.append("")

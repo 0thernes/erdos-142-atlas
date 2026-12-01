@@ -102,6 +102,7 @@ table.ladder caption { caption-side: bottom; color: var(--fg-muted); font: 400 .
 .toc-sub a { grid-template-columns: 2.1rem minmax(0, 1fr); padding: .2rem .4rem; color: var(--fg-muted); font-size: .78rem; font-weight: 400; }
 
 .prose > p, .prose > ul, .prose > ol, .prose > blockquote { max-width: var(--measure); }
+.prose p, .prose li { overflow-wrap: anywhere; }
 .prose p { margin: 0 0 1.05em; }
 .prose h2 { max-width: 46rem; margin: 3.2rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font: 700 clamp(1.3rem, 1.08rem + .9vw, 1.7rem)/1.2 var(--font-display); letter-spacing: -.012em; text-wrap: balance; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
 .prose h3 { max-width: 46rem; margin: 2.1rem 0 .7rem; font: 600 1.12rem/1.3 var(--font-ui); text-wrap: balance; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
@@ -175,8 +176,8 @@ table code { font-size: .92em; }
 <header class="masthead">
   <p class="notice">AI-assisted working document, not peer-reviewed.</p>
   <h1>Principles</h1>
-  <p class="meta">Directed by Alexander S. Donahue (0thernes). A multi-AI collaboration, not the work of any single model. The 30 November 2026 narrative was drafted in a Claude Opus 5.5 workflow; later results, and the generated status preamble, come from every evidenced lane.</p>
-  <p class="meta">Contributing AI lanes, with evidence in this repository: Grok / Grok Bot; Astra (GPT); Neon 4 (Gemini); Opus (Claude), with Antigravity as the platform for the Opus seat; Fable; OpenCode Go / GLM 5.3 Abliterated Max; MiniMax (MCode); and Codex. DeepSeek is listed per the project director; this repository has no separate DeepSeek research artefacts.</p>
+  <p class="meta">A multi-AI collaboration directed by Alexander S. Donahue (0thernes).</p>
+  <p class="meta"><a href="index.html#research-synthesis">Contributors and supporting evidence</a></p>
 </header>
 <main class="doc">
 <article class="prose companion">

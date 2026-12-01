@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 ORDER = ["proved", "decide", "partial", "statement", "open", "not formalizable now", "not formalizable"]
-BEFORE = {"L5.12": "open", "L5.1": "open", "T5.3": "open", "T5.5": "open", "P5.7": "open", "P5.8": "open",
+BEFORE = {"P5.15": "not formalizable now", "E07": "not formalizable now", "L5.12": "open", "L5.1": "open", "T5.3": "open", "T5.5": "open", "P5.7": "open", "P5.8": "open",
           "C5.9": "open", "T5.13": "open", "P5.16": "open", "E12": "open", "E19": "open",
           "E24": "open", "E29": "open", "P-2": "open", "P-7": "open", "B3.22L": "open",
           "B3.22U": "open", "B3.23L": None, "B3.23U": None, "RKFIN": "open", "T5.6": "partial"}
@@ -26,10 +26,10 @@ def lean_names():
         if "/.lake/" in f or f.startswith(".lake"):
             continue
         try:
-            txt = (ROOT / f).read_text(errors="replace")
+            txt = (ROOT / f).read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        names.update(re.findall(r"^\s*(?:private\s+)?(?:theorem|lemma|def|abbrev)\s+([A-Za-z_][\w.']*)", txt, re.M))
+        names.update(re.findall(r"^\s*(?:(?:private|noncomputable)\s+)*(?:theorem|lemma|def|abbrev)\s+([A-Za-z_][\w.']*)", txt, re.M))
     return names
 
 def main(paper_output=None):
@@ -39,7 +39,7 @@ def main(paper_output=None):
     short = {n.split(".")[-1] for n in names} | names
     bad = []
     for r in rows:
-        for ident in re.findall(r"\b(?:Cutoff23Plateau|Period78|Cutoff22Block|GrokStmt|GrokFinite|GrokFV142Variants|FormalAudit|StrictPrefix28|FiveTermCutoffs|CyclicDensity)\.([A-Za-z_][\w']*)", r["lean"]):
+        for ident in re.findall(r"\b(?:BehrendRounding|GrokU|Cutoff23Plateau|Period78|Cutoff22Block|GrokStmt|GrokFinite|GrokFV142Variants|FormalAudit|StrictPrefix28|FiveTermCutoffs|CyclicDensity)\.([A-Za-z_][\w']*)", r["lean"]):
             if ident != "lean" and ident not in short:
                 bad.append((r["id"], ident))
         for ident in re.findall(r": ([a-z][A-Za-z0-9_]+)(?![\w*])", r["lean"]):
@@ -58,7 +58,7 @@ def main(paper_output=None):
         lines.append(f"| {r['id']} | {esc(r['statement'])} | {r['status']} | `{esc(lean)}` | {esc(r['note'])} |" if lean != "–"
                      else f"| {r['id']} | {esc(r['statement'])} | {r['status']} | – | {esc(r['note'])} |")
     summary = (f"Rows: {len(rows)} (one row groups the 29 non-mathematical errata). "
-               f"Before v0.5.0: {counts(before)}. Now (after v0.5.0 and rounds 5–6): {counts(after)}.")
+               f"Before v0.5.0: {counts(before)}. Current: {counts(after)}.")
     body = "\n".join(lines)
     if bad:
         print("DANGLING:", bad); return 1

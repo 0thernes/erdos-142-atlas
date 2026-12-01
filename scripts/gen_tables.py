@@ -1096,6 +1096,24 @@ F[:] = [(r[0], r[1], r[2], r[3], r[4], _LEAN_WILL.get(r[0], r[5]), r[6], r[7]) f
 
 add('MC30', 'issue', 'Meta', 'A24 (core) fails again, and the cause is a LABEL rather than a credential. The Grok-lane map file research_notes/Erdos 142 Opus research dossier/reconciled/D2GS_map.csv carries the research slug sk-code-banned-1ull-2b-a-popcount-banned, whose long tail matches the AWS-key pattern in the vendored hygiene check. It is a slug for a comparison label and there is no secret behind it. The earlier instance of this failure, a credential-shaped run of characters inside the Base64 text of an embedded PNG, is closed as MC23; this instance differs in kind, since it lives in a data file as an identifier, and it is still open because the file belongs to another lane and was being generated when the audit ran. The fix is to spell the slug so that it cannot match a credential pattern, or to have the upstream standard skip data slugs, not to weaken the vendored scanner.', 'A24 output of scripts/Audit-Repo.ps1 on this checkout; a byte-level scan of all 1865 tracked and untracked files finds exactly one match, this slug; MC23 for the closed historical instance', 'either the owning lane re-spells the slug when it commits the map, or the upstream standard grows a data-slug exemption; until then A24 reports one false positive and no other item fails', 'open', 'verified')
 
+add("ASTDIMACS", "gap", "Meta",
+    "For every interval length and threshold, SatPrefixCounter.exists_extension_iff characterizes existence of a counter extension for a fixed vector of selected sites in the logical model of the finite SAT encoding. The interval count is clipped at the threshold; for an exactly threshold-sized support clipping is immaterial. The Python emitter has a finite differential test.",
+    "lean/SatPrefixCounter.lean; lean/VerifyFiniteAxioms.lean; lab/tests/test_r3_prefix_dimacs.py; grok-dossier/lab/r3_212/README.md",
+    "Prove that a general DIMACS serializer emits precisely these clauses. The target-44 decision for 212 is open.", "accepted", "proof-checked")
+add("ASTROUND", "gap", "Meta",
+    "For a positive scale t and nearest-integer offset d of magnitude at most one half, the loss in the symmetric Behrend objective is a*d^2/(t+d) when t+d is nonzero. The Lean file also establishes a uniform small-error estimate for sufficiently large t. It formalizes the rounding step of P5.15.",
+    "grok-dossier/lean-ci/proofs/BehrendRounding.lean: rounding_loss, nearest_loss_le, nearest_loss_small; papers/suite/p1/src/05_thm.md",
+    "Formalize the logarithmic substitution that connects the rounding lemma to the complete asymptotic argument.", "accepted", "proof-checked")
+
+add("ASTLEDGER", "bug", "Meta",
+    "The 0.6.0 task ledger used bound shapes as instructions and counted evidence labels as open findings. The regenerated ledger counts the literal open status in FINDINGS.tsv and gives bounds a replay or verification task.",
+    "scripts/lean_wills.py; lab/tests/test_lean_wills.py; GitHub Actions run 46738241114",
+    "Regenerate the ledger and compare its finding IDs and open count with the canonical TSV.", "fixed", "verified")
+add("ASTBLOB", "issue", "Meta",
+    "The pinned inventory used to retain every Git blob in memory. Streaming distinct objects now preserves all four reports byte for byte on c124b52. An independent Git tar export matched the path, byte length and SHA-256 for every one of the 1687 files.",
+    "scripts/audit_inventory.py; scripts/test_source_inventory.py; docs/research/INVENTORY_REPLAY.md",
+    "Repeat the archive comparison when changing Git input handling.", "fixed", "computer-assisted")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

@@ -21,7 +21,7 @@ Table 4: Independent re-implementations behind [P1]'s headline results. Sources 
 
 ## Cross-model review
 
-Seats review each other by re-running, by re-deriving and by reading. The review history is in the registers (every correction is a row) and in `CROSS_MODEL.md`, `docs/reviews/`, `seats/astra-claim-review.md` and the Grok sweep files. Typical outcomes were: a priority claim withdrawn because OEIS already held the data (E16); a decimal that rounded an upper bound down (E24, E29); a false lead from an AI-generated transcript (the Behrend "ripple", refuted by [P1, Prop. 5.15]); a stale label (Raghavan's $1/6$ marked "verified" in one table and "reported" in another, decided "reported", CP01).
+Seats review each other by re-running, by re-deriving and by reading. The review history is in the registers (every correction is a row) and in `CROSS_MODEL.md`, `docs/reviews/`, `seats/astra-claim-review.md` and the Grok sweep files. Typical outcomes were: a priority claim withdrawn because OEIS already held the data (E16); a decimal that rounded an upper bound down (E24, E29); a false lead from an AI-generated transcript (a nonvanishing penalty from rounding the leading Behrend objective, ruled out by [P1, Prop. 5.15]); a stale label (Raghavan's $1/6$ marked "verified" in one table and "reported" in another, decided "reported", CP01).
 
 ## What review by AI seats is worth
 

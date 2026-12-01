@@ -1,8 +1,27 @@
 # r₃(212) ∈ {43, 44} — time-boxed SAT attempt (Grok lane, round 4)
 
-`gen_cnf.py N T bfile out.cnf` encodes "a 3-AP-free S ⊆ [1, N] with |S| ≥ T" with exact order-encoded
-prefix counters, the interval bounds |S ∩ [i+1, j]| ≤ r₃(j−i) for every proper sub-interval (values from
-OEIS A003002, `../bA003002.txt`), and a reflection symmetry break.
+`gen_cnf.py N T bfile out.cnf` asks whether a 3-AP-free subset of $[1,N]$ has size at least $T$.
+Write $P_i=|S\cap[1,i]|$. The auxiliary variables encode thresholds of $P_i$ up to $T$.
+On a proper subinterval $[i+1,j]$, the emitted clauses impose
+$\min(P_j,T)\le P_i+r_3(j-i)$ using [OEIS A003002](https://oeis.org/A003002).
+For a witness of exactly $T$ elements this reduces to the usual interval bound.
+Any larger witness has a $T$-element subset. Reflection can place the smaller of its two
+outer halves first, satisfying the symmetry constraint even when $N$ is odd.
+
+**proof-checked.** For arbitrary primary bits and interval tables,
+`SatPrefixCounter.exists_extension_iff` characterizes exactly when the logical clause
+families admit auxiliary bits. The characterization covers the counters, triple
+exclusions, proper-interval bounds, final threshold and reflection constraint, including
+the primary unit clauses at $T=0$. Replay with `lake build SatPrefixCounter VerifyFiniteAxioms`
+and `lake env leanchecker SatPrefixCounter` from `lean/`.
+[Lean source](../../../lean/SatPrefixCounter.lean)
+
+**verified.** A separate regression parses the actual generator's DIMACS and compares
+4,092 primary assignments across 84 instances for $1\le N\le7$ and $0\le T\le N+1$.
+It includes both exact tables computed by enumeration and deliberately restrictive tables.
+Replay with `python -m unittest discover -s lab/tests -p test_r3_prefix_dimacs.py` from
+the repository root. General correctness of Python serialization remains outside the Lean proof.
+[Regression](../../../lab/tests/test_r3_prefix_dimacs.py)
 
 Calibration with kissat (box, 30 Nov 2026 PT): N=100: T=27 SAT, T=28 UNSAT; N=150: T=35 SAT, T=36 UNSAT
 (r₃(100)=27, r₃(150)=35). N=211, T=43 (known SAT) did not finish within the interactive window.

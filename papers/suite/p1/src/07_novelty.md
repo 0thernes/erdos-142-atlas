@@ -18,7 +18,7 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 | Theorem 5.4 (certificate inequality) | new as a bookkeeping device | — |
 | Theorem 5.5 (no power law) | unclear, likely folklore | two-line consequence of standard bounds |
 | Prop. 5.8 and Cor. 5.9, including the fixed-index upper-density consequence from published bounds | derived, worldwide priority unverified | the Kelley–Meka and O’Bryant estimates suffice at $j\le4096$ [Analytic inputs, proof and Lean statement](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/fixed_index_density/README.md) |
-| Prop. 5.15 (ripple identity) | new as a refutation | the claim refuted comes from an AI transcript, not the literature |
+| Prop. 5.15 (rounding identity) | no priority claim | rules out a nonvanishing rounding penalty for the leading objective only |
 | Prop. 5.16 (opposite regime) | unclear, likely folklore | elementary |
 | Thm 5.17(a) $s_3=\Theta(\sqrt N)$ | **known** (Csajbók–Nagy 2025); Lean formalization new | E05 |
 | Thm 5.17(b) $k=4$ base-5 sandwich | unclear | short search only |

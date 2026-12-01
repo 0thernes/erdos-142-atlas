@@ -293,7 +293,7 @@ def page_dossier(ctx: dict) -> str:
     )
     body = f"""
 <h1>Erdős #142 research dossier</h1>
-<p class="lede">Current truth from the live registers and every evidenced lane, generated {e(pacific_now())} at <code>{e(git_sha())}</code>. A multi-AI collaboration directed by Alexander S. Donahue (0thernes). This dossier is not Opus-authored; Opus wrote the 30 November narrative that this page updates.</p>
+<p class="lede">Current truth from the live registers and every evidenced lane, generated {e(pacific_now())} at <code>{e(git_sha())}</code>. A multi-AI collaboration directed by Alexander S. Donahue (0thernes). The historical narrative records the state on 30 November. Current contributions and supporting documents appear in the <a href="contributors.html">workstream index</a>.</p>
 <div class="banner warn"><strong>Erdős #142 remains open.</strong> Nothing here is a proof of an asymptotic formula, or of an order of magnitude, for $r_k(N)$ at any $k\\ge 3$.</div>
 <nav class="toc" aria-label="On this page">
   <ol>
@@ -509,7 +509,7 @@ def page_contributors(ctx: dict) -> str:
         also = ", ".join(lane.get("also_named") or [])
         lanes.append(f"""
 <article class="card">
-  <h3>{e(lane["name"])}</h3>
+  <h3><a href="{e(repo_href(lane["source"]))}">{e(lane["name"])}</a></h3>
   <p class="muted">Also named: {e(also)}</p>
   <p>{e(lane["contributed"])}</p>
   <p class="meta"><strong>Evidence.</strong> {e(lane["evidence"])}</p>

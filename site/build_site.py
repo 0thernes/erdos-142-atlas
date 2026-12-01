@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the GitHub Pages front page from the research dossier.
 
-Source:  reports/Erdős 142 Opus research dossier.md   (Markdown; the single source of truth)
+Historical source: reports/Erdős 142 Opus research dossier.md
 Output:  site/index.html                               (one self-contained HTML page)
 
 Usage:
@@ -15,6 +15,8 @@ are generated from the live registers so the published site cannot go stale.
 `python site/build_site.py --check` confirms that the committed HTML matches a
 fresh build. Needs markdown-it-py (see site/requirements.txt).
 """
+from __future__ import annotations
+
 import argparse
 import hashlib
 import html
@@ -25,7 +27,9 @@ from pathlib import Path
 
 from markdown_it import MarkdownIt
 
+from assemble_pages import assemble
 from live_status import facts as live_facts
+from synthesis import synthesis_html
 from pages_extra import diagrams_inner, principles_inner
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,13 +51,8 @@ PUBLIC_TITLE = "Erd\u0151s #142 Research Dossier"
 DESCRIPTION = ("A research dossier on Erd\u0151s Problem #142, the asymptotic formula for r_k(N): "
                "the bounds for every k, the 2026 AI claims and their grades, and registers of every "
                "conflict and gap. AI-assisted, not peer-reviewed.")
-CREDIT = ("Directed by Alexander S. Donahue (0thernes). A multi-AI collaboration, not the work of "
-          "any single model. The 30 November 2026 narrative was drafted in a Claude Opus 5.5 workflow; "
-          "later results, and the generated status preamble, come from every evidenced lane.")
-SYSTEMS = ("Contributing AI lanes, with evidence in this repository: Grok / Grok Bot; Astra (GPT); "
-           "Neon 4 (Gemini); Opus (Claude), with Antigravity as the platform for the Opus seat; Fable; "
-           "OpenCode Go / GLM 5.3 Abliterated Max; MiniMax (MCode); and Codex. DeepSeek is listed per "
-           "the project director; this repository has no separate DeepSeek research artefacts.")
+CREDIT = "A multi-AI collaboration directed by Alexander S. Donahue (0thernes)."
+SYSTEMS = '<a href="index.html#research-synthesis">Contributors and supporting evidence</a>'
 SHORT = {
     1: "Bottom line", 2: "The problem, exactly", 3: "Frontier tables", 4: "The 2026 AI wave",
     5: "Does a formula exist?", 6: "The ratio question", 7: "Constructions and walls",
@@ -224,6 +223,7 @@ table.ladder caption { caption-side: bottom; color: var(--fg-muted); font: 400 .
 .toc-sub a { grid-template-columns: 2.1rem minmax(0, 1fr); padding: .2rem .4rem; color: var(--fg-muted); font-size: .78rem; font-weight: 400; }
 
 .prose > p, .prose > ul, .prose > ol, .prose > blockquote { max-width: var(--measure); }
+.prose p, .prose li { overflow-wrap: anywhere; }
 .prose p { margin: 0 0 1.05em; }
 .prose h2 { max-width: 46rem; margin: 3.2rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font: 700 clamp(1.3rem, 1.08rem + .9vw, 1.7rem)/1.2 var(--font-display); letter-spacing: -.012em; text-wrap: balance; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
 .prose h3 { max-width: 46rem; margin: 2.1rem 0 .7rem; font: 600 1.12rem/1.3 var(--font-ui); text-wrap: balance; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
@@ -407,14 +407,15 @@ def current_status_html() -> str:
          "Exact through D = 51 (computer-assisted; register %s). At D = 52 the window is "
          "14/65 \u2264 \u03b2_3(D) \u2264 11/48 (register %s)."
          % (b351["id"], b352["id"])),
-        ("k = 3 literature",
-         "Upper: Kelley\u2013Meka (FOCS 2023, refereed) gives a (log N)^{1/12} defect; "
-         "Raghavan (arXiv:2603.27045, unrefereed preprint) narrows the defect-exponent window to [1/6, 1/2]. "
-         "Lower: Elsholtz\u2013Hunter\u2013Proske\u2013Sauermann (arXiv:2406.12290; "
-         "\u201cDuke Math. J., to appear\u201d per author pages, unpublished, no DOI). "
-         "The refereed Behrend-type constant is 2.354820."),
+        ("k = 3 defect exponent",
+         "The refereed Kelley–Meka bound gives the lower endpoint 1/12. Raghavan’s preprint "
+         "(arXiv:2603.27045) gives 1/6. Behrend-type constructions give the upper endpoint 1/2. "
+         "Existence of an exponent limit remains open."),
+        ("k = 3 construction",
+         "%s (%s, register %s)." % (f["r3_construction"]["bound"],
+                                    f["r3_construction"]["label"], f["r3_construction"]["id"])),
         ("SAT certificates",
-         "cake_lpr %s on the committed finite r_k(N) upper bounds." % cake),
+         "Archived checker receipts: %s finite r_k(N) upper-bound cases. This site build does not replay the proofs." % cake),
         ("Lean coverage",
          "%d rows: %s. Open statements are recorded in GrokChallenges.lean as definitions and "
          "propositions, with no sorry."
@@ -422,7 +423,7 @@ def current_status_html() -> str:
         ("Findings register", find_txt + " in FINDINGS.tsv."),
         ("r_3(212)", r3.rstrip(".") + "."),
     ]
-    trs = "\n  ".join("<tr><th>%s</th><td>%s</td></tr>" % (th, td) for th, td in rows)
+    trs = "\n  ".join("<tr><th>%s</th><td>%s</td></tr>" % (esc(th), esc(td)) for th, td in rows)
     html = (
         '<section class="status current" aria-labelledby="live-status">\n'
         '  <h2 id="live-status">Status as of this revision (generated from the live registers)</h2>\n'
@@ -440,7 +441,7 @@ def current_status_html() -> str:
         "Current tagged edition: <a href=\"" + esc(release_url()) + "\">v" + esc(atlas_version()) + "</a>.</p>\n"
         "</section>"
     ) % trs
-    return typeset(html)
+    return typeset(html) + synthesis_html(ROOT, file_url)
 
 
 def wrap_page(title: str, body: str, description: str | None = None, url: str | None = None) -> str:
@@ -497,7 +498,7 @@ def companion_body(title: str, active: str, inner: str) -> str:
 </main>
 </div>
 </div>
-""" % (sitebar_html(active), typeset(title), esc(CREDIT), esc(SYSTEMS), inner,
+""" % (sitebar_html(active), typeset(title), esc(CREDIT), SYSTEMS, inner,
        esc(file_url("site/build_site.py")), esc(release_url()), esc(atlas_version()))
 
 
@@ -606,7 +607,7 @@ def page_certificates() -> str:
     inner = typeset(
         "<p>Inventory of the principal computational claims and their certificates, generated from "
         "<a href=\"%s\"><code>inventory.tsv</code></a> at build time. "
-        "Finite r_k(N) upper bounds: cake_lpr %s. r_3(212) is listed as unchecked; "
+        "Finite r_k(N) upper bounds: %s cases have archived checker receipts. No fresh proof replay is implied. r_3(212) is listed as unchecked; "
         "this repository has no certifying proof log for it.</p>\n%s"
         % (esc(inv_url), cake, table)
     )
@@ -819,9 +820,8 @@ def build():
   <p class="notice">%(banner)s</p>
   <h1>%(h1)s</h1>
   <p class="status">%(status)s</p>
+  <p class="meta">%(credit)s %(systems)s</p>
   %(current)s
-  <p class="meta">%(credit)s</p>
-  <p class="meta">%(systems)s</p>
   <p class="meta">%(asof)sThe status box above is generated from the live registers at this revision. Later work is also on the companion pages and in the commit history.</p>
 </header>
 <div class="layout">
@@ -841,7 +841,7 @@ def build():
 </article>
 <footer class="colophon">
   <p>%(banner)s</p>
-  <p>This page is generated by <a href="%(builder)s"><code>site/build_site.py</code></a> from <a href="%(report)s"><code>reports/Erdős 142 Opus research dossier.md</code></a> (SHA-256 <code>%(sha)s</code>) and the live registers. Links with a dotted underline open files in the repository. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>. Tagged edition: <a href="%(release)s">v%(version)s</a>.</p>
+  <p>This page is generated by <a href="%(builder)s"><code>site/build_site.py</code></a> from <a href="%(report)s">the archived narrative source</a> (SHA-256 <code>%(sha)s</code>) and the live registers. Links with a dotted underline open files in the repository. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>. Tagged edition: <a href="%(release)s">v%(version)s</a>.</p>
   <p><a href="#top">Back to top</a></p>
 </footer>
 </main>
@@ -853,7 +853,7 @@ def build():
         "sitebar": sitebar_html("index.html", notes_url),
         "banner": esc(banner), "h1": h1_html,
         "status": status_html, "current": current_status_html(),
-        "credit": esc(CREDIT), "systems": esc(SYSTEMS), "asof": esc(asof),
+        "credit": esc(CREDIT), "systems": SYSTEMS, "asof": esc(asof),
         "toc_full": toc(True), "toc_flat": toc(False), "body": body_html,
         "builder": esc(file_url("site/build_site.py")),
         "report": esc(file_url("reports/Erd\u0151s 142 Opus research dossier.md")), "sha": sha,
@@ -900,11 +900,16 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true",
                     help="exit 1 if committed site HTML is out of date")
+    ap.add_argument("--assemble", metavar="DIR", type=Path, help="build and link-check a fresh Pages artifact")
     ap.add_argument("--fragment", metavar="OUT", help="also write a body-only fragment to OUT")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     document, fragment, stats = build()
     pages = {"index.html": document, **companion_pages()}
+    if args.assemble is not None:
+        assemble(ROOT, args.assemble, pages)
+        print("assembled and link-checked", len(pages), "generated pages in", args.assemble)
+        return 0
     outdir = OUT.parent
     if args.check:
         stale = []
@@ -919,9 +924,9 @@ def main() -> int:
         print("site HTML is up to date.", stats, "pages", list(pages))
         return 0
     for name, html in pages.items():
-        (outdir / name).write_text(html, encoding="utf-8", newline="\n")
+        (outdir / name).write_bytes(html.encode("utf-8"))
     if args.fragment:
-        Path(args.fragment).write_text(fragment, encoding="utf-8", newline="\n")
+        Path(args.fragment).write_bytes(fragment.encode("utf-8"))
     print("wrote", ", ".join(sorted(pages)), stats)
     return 0
 

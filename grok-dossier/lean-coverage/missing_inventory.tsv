@@ -11,10 +11,10 @@ P5.8	P1 §5	r_3/r_m→0 for m≥65 under Raghavan	yes	yes	statement	analytic pro
 C5.9	P1 §5	pointwise min, fixed-index liminf, density estimate	yes	yes	proved	none	
 T5.10	P1 §5	SA_1(N)=4N/7 for N≥11	yes	yes	partial	matching dual in Lean	feasible point is proved; dual is Python
 T5.11	P1 §5	first PSD separation	not now	yes	not formalizable now	exact PSD certificate	floating-point SDP
-L5.12	P1 §5	U(a+b)≤U(a)+U(b), U(1)≤1, U(3)≤2, U(N)≥r_3(N)	yes	yes	partial	proofs of subadditivity and r_3≤U	U(N) defined; U(1)≤1 and U(3)≤2 proved; remaining conjuncts are Props
+L5.12	P1 §5	U(a+b)≤U(a)+U(b), U(1)≤1, U(3)≤2, U(N)≥r_3(N)	yes	yes	partial	indicator lower bound r_3≤U	Subadditivity and both base bounds are theorems.
 T5.13	P1 §5	U(N)<N/2 for N≥17, ≥N/2 for N≤16, limit bound	yes	yes	partial	Lean checker using U	depends on L5.12 and dual certificates
 P5.14	P1 §5	order-two Lasserre values	not now	yes	not formalizable now	rational Lasserre certificate	numerical SDP
-P5.15	P1 §5	integer-dimension ripple is not real	not now	yes	not formalizable now	analytic / floating	
+P5.15	P1 §5	rounding the leading Behrend objective	yes	yes	partial	logarithmic substitution and numerical asymptotic	Real identity, half-step bound and uniform epsilon estimate checked.
 P5.16	P1 §5	r_k(N) for N≤2k	yes	yes	partial	general k	instances k≤5 are decide
 T5.17	P1 §5	saturation numbers s_3, s_4	yes	yes	partial	asymptotic packaging	combinatorial constructions proved
 T5.18	P1 §5	library bridge APFree vs IsAPOfLengthFree	yes	yes	proved	none	
@@ -29,7 +29,7 @@ E29	P1 §8	erratum rounding 22829073/47500000	yes	yes	decide	none
 E13	P1 §8	twin sets allow A=B	no	yes	not formalizable now	none	definitional wording
 E14	P1 §8	11 values listed for 17 values of N	no	yes	not formalizable	none	bookkeeping
 E21	P1 §8	s_3(N)≤4√N	yes	yes	partial	see T5.17	
-E07	P1 §8	ripple refuted	not now	yes	not formalizable now	see P5.15	
+E07	P1 §8	nonvanishing half-step rounding penalty in the leading objective excluded	yes	yes	proved	-	BehrendRounding.nearest_loss_small
 E10	P1 §8	EHPS constant	not now	yes	not formalizable now	analytic constant	
 EPROV	P1 §8	priority/citation/licence/process errata	no	yes	not formalizable	none	
 P-2	P1 §8	upper-bound decimals rounded down	yes	yes	decide	none	

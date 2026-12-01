@@ -33,6 +33,8 @@ Table A: Published frontier (sources verified via arXiv and Crossref on 30 Nov 2
 
 Older milestones for $k=3$: Roth $O(N/\log\log N)$ [@roth1953]; Sanders $N(\log\log N)^{6}/\log N$ [@sanders2011] (the atlas's BOUND_ZOO row B006 prints exponent 5; see GR04); Bloom $N(\log\log N)^4/\log N$ [@bloom2016]; Bloom–Sisask $N/(\log N)^{1+c}$ [@bloomsisask2020] (listed as submitted on the authors' pages; superseded).
 
+The Raghavan entry uses the explicit statement of Theorem 1.4 in arXiv:2603.27045v3, which gives a factor of $(\log\log N)^{-1/6}$ in the exponent. The abstract of the same version prints the weaker factor $(\log\log N)^{-1}$; the table records the bound in the theorem.
+
 Two further 2026 items are tracked but **not** relied on: a Zenodo note by Kıral (AI-generated) claiming to remove the $\log\log$ loss in Raghavan's bound (FINDINGS B002, label `unverified`), and an AI-generated 198-page OpenAI manuscript claiming $r_k(N)\le N\exp(-c(\log N)^{\varepsilon})$ for all $k$ (label `paper-only`); its Lean companion proves only the weaker $\exp(-c(\log\log N)^{1+\eta})$ shape (§11).
 
 ## What is not known

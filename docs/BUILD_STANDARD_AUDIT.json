@@ -2,16 +2,16 @@
   "standard_version": "1.2.0",
   "repo": "Erdos #142 Atlas",
   "score": {
-    "structure_percent": 100.0,
-    "completion_percent": 100.0,
-    "core_completion_percent": 100.0,
+    "structure_percent": 98.6,
+    "completion_percent": 98.6,
+    "core_completion_percent": 96.8,
     "checked": 70,
     "core_checked": 31
   },
   "counts": {
-    "pass": 70,
+    "pass": 69,
     "partial": 0,
-    "fail": 0,
+    "fail": 1,
     "na": 20,
     "unknown": 0
   },
@@ -87,7 +87,7 @@
       "source": "auto",
       "applies": "always",
       "name": "Semantic version, tags and a single version source",
-      "detail": "VERSION 0.5.0 matches CHANGELOG and CITATION"
+      "detail": "VERSION 0.6.0 matches CHANGELOG and CITATION"
     },
     {
       "id": "A09",
@@ -227,11 +227,11 @@
     {
       "id": "A24",
       "tier": "core",
-      "result": "pass",
+      "result": "fail",
       "source": "auto",
       "applies": "always",
       "name": "No secrets, build output or huge files committed",
-      "detail": "no big files, build output, .env or obvious secrets"
+      "detail": "possible secret found (run gitleaks for detail); declared done but not detected"
     },
     {
       "id": "A25",

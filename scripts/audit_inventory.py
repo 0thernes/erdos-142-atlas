@@ -14,6 +14,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import tokenize
 import tomllib
 import warnings
@@ -44,7 +45,7 @@ def reject_nonfinite(token):
 
 
 def committed_files(root, revision):
-    entries = []
+    paths_by_oid = defaultdict(list)
     for item in git(root, "ls-tree", "-rz", revision).split(b"\0"):
         if not item:
             continue
@@ -52,18 +53,28 @@ def committed_files(root, revision):
         mode, kind, oid = meta.split()
         if kind != b"blob":
             raise ValueError(f"Cannot inspect non-blob {os.fsdecode(name)!r}")
-        entries.append((os.fsdecode(name), mode, oid))
-    ids = list(dict.fromkeys(oid for _, _, oid in entries))
-    stream = io.BytesIO(git(root, "cat-file", "--batch", data=b"\n".join(ids) + b"\n"))
-    blobs = {}
-    for expected in ids:
-        oid, kind, size = stream.readline().split()
-        raw = stream.read(int(size))
-        if oid != expected or kind != b"blob" or len(raw) != int(size) or stream.read(1) != b"\n":
-            raise ValueError("Incomplete Git batch record")
-        blobs[oid] = raw
-    for name, mode, oid in entries:
-        yield name, blobs[oid], True, ["symlink"] if mode == b"120000" else []
+        paths_by_oid[oid].append((os.fsdecode(name), mode))
+
+    # Feed just the object names through a file. Both sides can then stream
+    # without a pipe deadlock or storing every decompressed blob in memory.
+    with tempfile.TemporaryFile() as requests:
+        requests.writelines(oid + b"\n" for oid in paths_by_oid)
+        requests.seek(0)
+        with subprocess.Popen(["git", "cat-file", "--batch"], cwd=root,
+                              stdin=requests, stdout=subprocess.PIPE) as child:
+            with child.stdout as stream:
+                for oid, paths in paths_by_oid.items():
+                    header = stream.readline().split()
+                    if len(header) != 3 or header[:2] != [oid, b"blob"]:
+                        raise ValueError(f"Invalid Git batch header for {oid!r}")
+                    size = int(header[2])
+                    raw = stream.read(size)
+                    if len(raw) != size or stream.read(1) != b"\n":
+                        raise ValueError(f"Incomplete Git blob {oid!r}")
+                    for name, mode in paths:
+                        yield name, raw, True, ["symlink"] if mode == b"120000" else []
+            if child.wait():
+                raise subprocess.CalledProcessError(child.returncode, child.args)
 
 
 def working_files(root):

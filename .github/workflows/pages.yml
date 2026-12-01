@@ -10,6 +10,18 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'VERSION'
+      - 'CROSS_MODEL.md'
+      - 'CLAIMS.md'
+      - 'docs/ERRATA.md'
+      - 'seats/**'
+      - 'erdos142-codex-computation/README.md'
+      - 'lab/out/beta3.csv'
+      - 'lab/fixed_index_density/README.md'
+      - 'lab/cutoff22-future/README.md'
+      - 'papers/suite/FRONTIER-ADDENDUM.md'
+      - 'grok-dossier/pages/contributors.json'
+      - 'grok-dossier/lab/g2_k*.jsonl'
       - 'white-paper/**'
       - 'reports/**'
       - 'BOUND_ZOO.csv'
@@ -47,31 +59,8 @@ jobs:
       - name: Build the dossier and companion pages from the live registers
         run: |
           python -m pip install -r site/requirements.txt
-          python -B site/build_site.py
-      - name: Assemble the site (dossier at the root, companions, papers, figures, white-paper pack)
-        run: |
-          mkdir -p _site/white-paper _site/papers _site/figures
-          cp site/*.html _site/
-          cp papers/suite/E142-P*.pdf _site/papers/
-          cp papers/suite/figures/fig_*.png _site/figures/ || true
-          cp -R white-paper/. _site/white-paper/
-          touch _site/.nojekyll
-      - name: Check internal links in the assembled site (reports, never blocks)
-        continue-on-error: true
-        run: |
-          python - <<'PY'
-          import pathlib, re, sys
-          root = pathlib.Path('_site')
-          bad = []
-          for page in sorted(root.glob('*.html')):
-              for href in re.findall(r'href="([^"#?]+)', page.read_text(encoding='utf-8')):
-                  if ':' in href or href.startswith('//'):
-                      continue
-                  if not (page.parent / href).exists():
-                      bad.append(page.name + ': ' + href)
-          print('\n'.join(bad) if bad else 'all internal links resolve')
-          sys.exit(1 if bad else 0)
-          PY
+          python -B -m unittest discover -v -s site -p 'test_pages.py'
+          python -B site/build_site.py --assemble _site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

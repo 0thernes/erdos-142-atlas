@@ -12,48 +12,64 @@
   "lanes": [
     {
       "name": "Grok / Grok Bot",
+      "source": "seats/grok-report.md",
+      "summary": "Audited claims, formalized implications for adjacent ratios and replayed finite SAT certificates.",
       "also_named": ["Grok Bot", "Grok"],
       "evidence": "grok-dossier/ (Lean, papers suite, SAT LRAT replay, prefix certificates, lint and CI, this site); seats/grok.md, seats/grok-report.md; docs/research/RESEARCH_PROVENANCE.md §Grok.",
       "contributed": "Machine-checked Lean for P1 Lemmas/Theorems 5.1, 5.3, 5.5 and Corollary 5.9; the 312/312 cake_lpr LRAT replay of finite r_k(N) upper bounds; computer-assisted upper certificates at four-term cutoff 22 (13/31, 18/43, 23/55), later superseded as exact density by 16/39; the five-paper Markdown/PDF suite, text lint, coverage table, system-design diagrams and this Pages site."
     },
     {
       "name": "Astra (GPT)",
+      "source": "seats/astra-research-synthesis.md",
+      "summary": "Audited formal statements and supplied the matching upper and lower certificates for four-term cutoff 22.",
       "also_named": ["Astra", "GPT", "Astra 6.2 (GPT)"],
       "evidence": "seats/PROVENANCE.md (Astra 6.2 (GPT)); seats/astra.md and seats/astra-*.md; white-paper/ academic edition; lab/astra_* and lab/cutoff22-*; BOUND_ZOO rows AST422, AST423B; docs/research/RESEARCH_PROVENANCE.md §Astra.",
       "contributed": "The academic atlas edition; reconstruction and drat-trim replay of the 312 SAT traces; exact four-term cutoff-22 density 16/39 (period-78 lower witness and all-length upper certificate) and the 23–26 plateau certificates; many Lean deductions around certificate gaps and cutoffs."
     },
     {
       "name": "Neon (Gemini)",
+      "source": "seats/neon-report.md",
+      "summary": "Computed periodic words and cutoff densities, including the three-term plateau at cutoffs 19 through 26.",
       "also_named": ["Neon", "Neon 4", "Gemini"],
       "evidence": "neon4-dossier/; seats/neon.md, seats/neon-report.md; BOUND_ZOO rows B052, ASB09, NW6B1, NW6B2 and the NTB* variant series; docs/research/RESEARCH_PROVENANCE.md §Neon 4.",
       "contributed": "Exact three-term plateau β₃(D)=8/27 for 19≤D≤26 and the cutoff-52 window; four-term ladder words and the period-27 word used at cutoffs 22–26; the cutoff-23–26 plateau β₄(D)=11/27; independent C++/Rust verifiers, including the 2^28-slot replay of the 23/55 certificate; Lean formal-audit results (T5.18, P5.19, P5.20)."
     },
     {
       "name": "Opus (Claude)",
+      "source": "seats/opus-report.md",
+      "summary": "Drafted the 30 November historical narrative, examined the formal statement and cross-checked finite computations. The seat report identifies Antigravity as the host.",
       "also_named": ["Opus", "Claude Opus 5.5"],
       "evidence": "opus-dossier/; erdos142-opus-computation/; reports/Erdős 142 Opus research dossier.md; research_notes/Erdős 142 Opus research dossier/; seats/opus-report.md. The seat report names the runtime as Claude Opus 5.5 via Antigravity.",
       "contributed": "The long research dossier and its claim/conflict/gap registers (the centrepiece text, here updated); formal-conjectures audit and Lean bridges; literature synthesis and many finite-ratio experiments. This site does not credit the dossier as Opus-only."
     },
     {
       "name": "Fable",
+      "source": "seats/fable.md",
+      "summary": "Developed the early literature and bounds programme. The provenance register links this seat to the earlier long-form report.",
       "also_named": ["Fable", "Fable 5.2"],
       "evidence": "seats/PROVENANCE.md (Fable 5.2 / Opus 5.5, distinguished from the later Opus/Antigravity seat); seats/fable.md; prior local report ERDOS_142.md listed in Provenance.",
       "contributed": "Early literature and bound-zoo work, seat charter for proof/analysis, and the prior long-form report that the later atlas absorbed. Treated as a distinct early Claude seat from the later Opus/Antigravity dossier."
     },
     {
       "name": "OpenCode Go / GLM / abliterated GLM",
+      "source": "seats/glm.md",
+      "summary": "Coordinated atlas synthesis, deduplication and adversarial review.",
       "also_named": ["OpenCode Go", "GLM", "GLM 5.3 Abliterated Max", "Abliterate", "abliterated models"],
       "evidence": "seats/PROVENANCE.md names the canonical early agent as OpenCode Go — GLM 5.3 Abliterated Max; seats/glm.md; docs/ai.md; docs/research/RESEARCH_PROVENANCE.md §OpenCode Go; google-ai-search/ organised by that seat.",
       "contributed": "Synthesis, orchestration, the claim register, adversarial review, deduplication and early white-paper coordination. Alex named OpenCode Go, GLM and the abliterated models separately; in this repository they are one seat with those aliases, not three independent result folders."
     },
     {
       "name": "MiniMax (MCode)",
+      "source": "seats/mcode-report.md",
+      "summary": "Independently implemented cutoff solvers and cross-checked their certificates.",
       "also_named": ["MiniMax", "MCode", "MiniMax Code"],
       "evidence": "mcode-lab/; seats/mcode.md, seats/mcode-report.md; BOUND_ZOO MCB* rows; docs/research/RESEARCH_PROVENANCE.md §MiniMax Code.",
       "contributed": "Independent re-implementation of cutoff solvers, certificate architecture, Roth-function cross-check, confirmations of early β₃ and β₄ plateaus, and several finite-variant tables."
     },
     {
       "name": "Codex",
+      "source": "erdos142-codex-computation/README.md",
+      "summary": "Produced finite-range automata, exact certificates and forbidden-difference experiments.",
       "also_named": ["Codex"],
       "evidence": "erdos142-codex-computation/; seats/PROVENANCE.md prior-work row; BOUND_ZOO B023, AS13F, AML2B and related computer-assisted rows.",
       "contributed": "Early finite-range certificates (including the 56/177 and 54/202 work), exact interval results such as the 1-and-3 forbidden-step maximum, and several cutoff upper bounds later tightened by other seats."
