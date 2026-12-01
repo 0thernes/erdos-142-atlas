@@ -105,6 +105,12 @@ class DossierNumbers(unittest.TestCase):
         self.assertNotIn("Opus", title)
         self.assertLess(len(self.page.encode("utf-8")), 1_500_000)
 
+    def test_current_review_status_is_limited_to_atlas_records(self):
+        current = self.page.split('id="part-i"', 1)[1].split('id="part-ii"', 1)[0]
+        plain = text_of(current)
+        self.assertIn("the atlas records neither a complete review", plain)
+        self.assertNotIn("unread by any human", plain)
+
     def test_raw_register_notation_is_typeset(self):
         part_one = self.page[self.page.index('id="part-i"'):self.page.index('id="part-ii"')]
         plain = text_of(part_one)
