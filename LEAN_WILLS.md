@@ -801,7 +801,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | EPROV | lean | P1 §8 | not formalizable | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: priority, citation, licence, provenance or process statements, not mathematics |
 | FC142 | lean | P1 §5 | statement | reported | grok-dossier/lean-coverage/coverage.tsv | supply the proof, or state the missing input as an explicit hypothesis and record it as a conditional claim The note says: the open problem |
 | L5.1 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Mathlib; CI job grok-lean-ci |
-| L5.12 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Rounds 6–7: U(N) is defined as the SA_R2 degree-3 moment LP on {0..N-1}. U(1)≤1, U(3)≤2, and U(a+b)≤U(a)+U(b) are proved (standard axioms only; theorem U_subadditive). Helpers for $r_3(N)\le U(N)$ (atomVal_indicator, exists_maxCard_witness, the Icc-to-range shift) are kernel-checked; the integral-point theorem remains GrokU.Stmt_r3_le_U. |
+| L5.12 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Rounds 6–7: U(N) is the SA_R2 degree-3 moment LP on {0..N-1}. All four conjuncts are kernel-checked theorems (standard axioms only: propext, Classical.choice, Quot.sound; no sorry): U(1)≤1, U(3)≤2, U(a+b)≤U(a)+U(b), and r_3(N)≤U(N). The last is the integral-point argument: the indicator of a shifted maxCard witness is a feasible 0-1 moment whose objective equals the card. |
 | L5.2 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: general $k,D$ not stated in Lean |
 | P-2 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes The note says: the five printed per-site bounds are ≥ the certified fractions; every printed bound is also re-checked by papers/suite/tools/check_numbers.py |
 | P-7 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
@@ -817,7 +817,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Lean proves the progression-clause semantics for subsets of the interval (Erdos142Sat.satisfies_rows_iff_apFree). The cardinality encoding and DIMACS serialization remain outside that proof. The upper-bound receipts use the HOL4-verified cake_lpr. |
 | T5.10 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: the matching dual (upper) certificate is checked in exact rationals by Python, not Lean |
 | T5.11 | lean | P1 §5 | open | reported | grok-dossier/lean-coverage/coverage.tsv | review the row and record the next move The note says: The external rational certificates in lab/astra_psd_onset and lab/astra_psd_cut establish the threshold and bound the first separated value. A Lean proof of the separation theorem is open. |
-| T5.13 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Neon and Eshkol check the rational duals externally. The SA value and subadditivity are defined in Lean (L5.12). A general dual-certificate checker for this LP is open. |
+| T5.13 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Neon and Eshkol check the rational duals externally. The SA value and all four conjuncts of L5.12 are proved in Lean. A general dual-certificate checker for this LP is open. |
 | T5.17 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: combinatorial constructions proved; asymptotic packaging not |
 | T5.18 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: core Lean, five kernels (Neon C32) |
 | T5.3 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: lower half by the periodic block construction; axioms propext, Classical.choice, Quot.sound |
@@ -1313,35 +1313,35 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 31 |
-| keep | 31 |
-| replay | 31 |
-| close | 31 |
-| fix | 31 |
-| extend | 31 |
-| state | 31 |
-| re-derive | 31 |
-| record | 31 |
-| cite | 31 |
-| search | 31 |
-| compute | 31 |
-| prove | 31 |
-| wait | 31 |
-| test | 31 |
-| build | 31 |
-| finish | 31 |
-| discharge | 31 |
-| split | 31 |
-| confirm | 31 |
-| leave | 31 |
-| measure | 31 |
-| retire | 31 |
-| verify | 31 |
-| write | 31 |
-| apply | 31 |
-| document | 31 |
-| re-read | 31 |
-| repeat | 31 |
+| other | 30 |
+| keep | 30 |
+| replay | 30 |
+| close | 30 |
+| fix | 30 |
+| extend | 30 |
+| state | 30 |
+| re-derive | 30 |
+| record | 30 |
+| cite | 30 |
+| search | 30 |
+| compute | 30 |
+| prove | 30 |
+| wait | 30 |
+| test | 30 |
+| build | 30 |
+| finish | 30 |
+| discharge | 30 |
+| split | 30 |
+| confirm | 30 |
+| leave | 30 |
+| measure | 30 |
+| retire | 30 |
+| verify | 30 |
+| write | 30 |
+| apply | 30 |
+| document | 30 |
+| re-read | 30 |
+| repeat | 30 |
 
 Total rows with a stated lean will: **1213**.
 
