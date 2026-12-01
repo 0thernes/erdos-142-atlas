@@ -1,0 +1,107 @@
+"""The dossier page's generated numbers must match the registers they come from."""
+import copy
+import csv
+import json
+import re
+import unittest
+from collections import Counter
+from fractions import Fraction
+from html import unescape
+from pathlib import Path
+from unittest.mock import patch
+
+import build_site
+import dossier
+
+ROOT = Path(__file__).resolve().parents[1]
+NOTES = ROOT / "research_notes" / "Erdős 142 Opus research dossier"
+
+
+def text_of(page: str) -> str:
+    page = re.sub(r"<(script|style)\b.*?</\1>", "", page, flags=re.S)
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", page)))
+
+
+class DossierNumbers(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.page = build_site.build("dossier")[0]
+        cls.text = text_of(cls.page)
+
+    def test_counts_are_recounted_independently(self):
+        with (ROOT / "FINDINGS.tsv").open(encoding="utf-8", newline="") as fh:
+            findings = list(csv.DictReader(fh, delimiter="\t"))
+        with (NOTES / "95_conflicts_register.csv").open(encoding="utf-8", newline="") as fh:
+            conflicts = list(csv.DictReader(fh))
+        with (NOTES / "94_gaps_registry.csv").open(encoding="utf-8", newline="") as fh:
+            gaps = list(csv.DictReader(fh))
+        counts = dossier.register_counts()
+        self.assertEqual(counts["findings"]["rows"], len(findings))
+        self.assertEqual(counts["findings"]["status"], dict(Counter(r["status"] for r in findings)))
+        self.assertEqual(counts["conflicts"]["status"], dict(Counter(r["status"] for r in conflicts)))
+        open_gaps = sum(r["status"] in ("open", "unknown") for r in gaps)
+        self.assertEqual(counts["gaps"]["open_or_unknown"], open_gaps)
+        opened = Counter(r["status"] for r in findings)["open"]
+        self.assertIn("%d open rows of %d in FINDINGS.tsv" % (opened, len(findings)), self.text)
+        self.assertIn("%d open conflicts of %d" % (Counter(r["status"] for r in conflicts)["open"], len(conflicts)), self.text)
+        self.assertIn("%d gaps open or unknown of %d" % (open_gaps, len(gaps)), self.text)
+
+    def test_ladder_values_match_their_registers(self):
+        lad = dossier.ladder()
+        with (ROOT / "lab" / "out" / "beta3.csv").open(encoding="utf-8") as fh:
+            beta3 = {int(r["D"]): Fraction(r["beta"]) for r in csv.DictReader(fh)}
+        zoo = dossier.zoo()
+        kl = json.loads((ROOT / "grok-dossier/beta_ladder/k_ladder.json").read_text(encoding="utf-8"))
+        k4 = {r["D"]: Fraction(r["beta"]) for r in kl["rows"] if r["k"] == 4}
+        for k, segments in lad.items():
+            covered = []
+            for s in segments:
+                covered.extend(range(s["lo"], s["hi"] + 1))
+                for d in range(s["lo"], s["hi"] + 1):
+                    if k == 3 and d in beta3:
+                        self.assertEqual(s["low"], beta3[d])
+                    if k == 4 and d in k4:
+                        self.assertEqual(s["low"], k4[d])
+                if s["source"] == "BOUND_ZOO.csv":
+                    bound = zoo[s["ref"]]["bound"].replace(" ", "")
+                    self.assertIn(dossier.fr(s["high"]), bound)
+                    self.assertEqual(zoo[s["ref"]]["label"], s["label"])
+                shown = dossier.fr(s["low"]) if s["exact"] else dossier.fr(s["high"])
+                self.assertIn(shown, self.text)
+            self.assertEqual(covered, sorted(set(covered)), "overlapping cutoffs for k=%d" % k)
+        self.assertEqual({k: dossier.last_consecutive_exact(v) for k, v in lad.items()},
+                         dossier.addendum_last_exact())
+
+    def test_a_changed_register_stops_the_build(self):
+        changed = copy.deepcopy(dossier.zoo())
+        changed["AST422"]["bound"] = "15/39"
+        with patch.object(dossier, "zoo", lambda root=ROOT: changed):
+            with self.assertRaisesRegex(SystemExit, "AST422"):
+                dossier.ladder()
+
+    def test_every_named_system_has_provenance(self):
+        for name in dossier.OWNER_NAMED:
+            self.assertRegex(self.page, r"<td>%s</td><td>" % re.escape(name))
+        self.assertIn("no evidence in the repository", self.text)
+        self.assertIn("platform", self.text)
+
+    def test_status_and_new_preprints(self):
+        self.assertIn("AI-assisted working document, not peer-reviewed", self.text)
+        self.assertIn("is open", self.text)
+        self.assertIn("arXiv:2611.40206v1", self.text)
+        self.assertIn("2.17035", self.text)
+        self.assertIn("arXiv:2611.39808v1", self.text)
+        title = re.search(r"<title>(.*?)</title>", self.page).group(1)
+        self.assertEqual(unescape(title), "Erdős #142 Research Dossier")
+        self.assertNotIn("Opus", title)
+        self.assertLess(len(self.page.encode("utf-8")), 1_500_000)
+
+    def test_raw_register_notation_is_typeset(self):
+        part_one = self.page[self.page.index('id="part-i"'):self.page.index('id="part-ii"')]
+        plain = text_of(part_one)
+        for raw in ("<=", ">=", "beta_", "sqrt(", "$\\"):
+            self.assertNotIn(raw, plain)
+
+
+if __name__ == "__main__":
+    unittest.main()
