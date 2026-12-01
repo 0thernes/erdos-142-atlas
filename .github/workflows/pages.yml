@@ -47,12 +47,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: build and deploy the site
+  build:
+    name: Build the Pages artifact
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -64,9 +63,40 @@ jobs:
           python -B -m unittest discover -s site
           python -B site/build_site.py --assemble _site
       - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      - id: upload
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
           include-hidden-files: true
+  deploy:
+    name: Deploy the verified Pages artifact
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for this run's uploaded Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPLOADED_ID: ${{ needs.build.outputs.artifact_id }}
+        run: |
+          set -eu
+          test -n "$UPLOADED_ID"
+          for attempt in {1..12}; do
+            listed=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" \
+              --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id') || listed=""
+            if [[ "$listed" == "$UPLOADED_ID" ]]; then
+              echo "Artifact $UPLOADED_ID is available for deployment."
+              exit 0
+            fi
+            if (( attempt < 12 )); then sleep 5; fi
+          done
+          echo "::error::The upload returned artifact $UPLOADED_ID, but the run did not list it for deployment."
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v5

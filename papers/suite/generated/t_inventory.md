@@ -4,7 +4,7 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 |---|---|
 | `lab` | 306 |
 | `erdos142-opus-computation` | 278 |
-| `grok-dossier` | 248 |
+| `grok-dossier` | 249 |
 | `"research_notes` | 186 |
 | `papers` | 158 |
 | `neon4-dossier` | 109 |
