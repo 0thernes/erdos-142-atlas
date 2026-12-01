@@ -12,7 +12,9 @@ with "<" must be upper bounds (rounded up).  Exit status 1 on any mismatch.
 Standard library only.
 """
 from decimal import Decimal as Dec, getcontext, ROUND_HALF_EVEN
+import re
 import sys
+from pathlib import Path
 
 getcontext().prec = 30
 LN2 = Dec(2).ln()
@@ -70,7 +72,76 @@ CHECKS.append((er_nat_bound < nat_from_ratio(250, 73) < nat_from_ratio(24, 7),
                "order: Elsholtz-Roth < 555tery < EHPS (natural)"))
 CHECKS.append((250 * 7 < 24 * 73, "250/73 < 24/7 via 250*7 < 24*73"))
 
-failed = [msg for ok, msg in CHECKS if not ok]
-for ok, msg in CHECKS:
-    print("ok  " if ok else "FAIL", msg)
-sys.exit(1 if failed else 0)
+
+# Reject the typo that writes Behrend's natural-log constant as 2\sqrt{\ln 2}
+# (that expression is about 1.66511).  The correct form is 2\sqrt{2\ln 2} ≈ 2.35482.
+# Do not flag the conversion factor \sqrt{\ln 2} or 2\sqrt{\ln 2}·\sqrt{log_2(...)}.
+TYPO_CORE = (
+    r"2\s*(?:"
+    r"\\sqrt\s*\{\s*\{?\s*\\(?:ln|log)\s*2\s*\}?\s*\}"
+    r"|√\s*\(\s*ln\s*2\s*\)"
+    r"|sqrt\(\s*ln\s*2\s*\))"
+)
+TYPO_FORMULA = re.compile(TYPO_CORE, re.I)
+TYPO_DECIMAL = re.compile(r"2\.354|2\.355")
+MULT_AFTER = re.compile(TYPO_CORE + r"\s*(?:·|\\times|\\cdot|\*|×)", re.I)
+
+SKIP_SUFFIX = {
+    ".pdf", ".png", ".jpg", ".jpeg", ".olean", ".pyc", ".woff", ".zip",
+    ".xlsx", ".ttf", ".otf", ".wasm", ".bin",
+}
+SCAN_ROOTS = ("grok-dossier", "papers/suite", "site")
+SKIP_PARTS = {".git", ".lake", "__pycache__", "node_modules", ".tmp", "white-paper-build"}
+SKIP_FILES = {"check_constants.py"}
+
+
+def typo_hits(text):
+    hits = []
+    for i, line in enumerate(text.splitlines(), 1):
+        if not TYPO_FORMULA.search(line):
+            continue
+        stripped = MULT_AFTER.sub("", line)
+        if not TYPO_FORMULA.search(stripped):
+            continue
+        if TYPO_DECIMAL.search(line) or re.search(r"\bBehrend\b", line):
+            hits.append(i)
+    return hits
+
+
+def scan_behrend_typo(repo: Path):
+    findings = []
+    for root_name in SCAN_ROOTS:
+        root = repo / root_name
+        if not root.exists():
+            continue
+        for path in root.rglob("*"):
+            if path.is_dir() or path.suffix.lower() in SKIP_SUFFIX:
+                continue
+            if any(part in SKIP_PARTS for part in path.parts):
+                continue
+            if path.name in SKIP_FILES:
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            for lineno in typo_hits(text):
+                findings.append(f"{path.relative_to(repo)}:{lineno}")
+    return findings
+
+
+def main():
+    repo = Path(__file__).resolve().parents[3]
+    typos = scan_behrend_typo(repo)
+    if typos:
+        CHECKS.append((False, "Behrend typo 2√(ln 2) used as the 2.35482 constant: " + ", ".join(typos)))
+    else:
+        CHECKS.append((True, "Behrend typo scan: no 2√(ln 2)≈2.354/Behrend pairings"))
+    failed = [msg for ok, msg in CHECKS if not ok]
+    for ok, msg in CHECKS:
+        print("ok  " if ok else "FAIL", msg)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

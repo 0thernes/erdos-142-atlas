@@ -78,6 +78,7 @@ papers:
 check:
     {{py}} -B papers/suite/tools/lint_text.py --repo --quiet
     {{py}} -B papers/suite/tools/check_numbers.py
+    {{py}} -B papers/suite/tools/check_constants.py
     {{py}} -B papers/suite/tools/check_cyclic_scope.py
     {{py}} -B grok-dossier/tools/no_sorry_gate.py
     {{py}} -B grok-dossier/lean-coverage/lean_coverage.py
