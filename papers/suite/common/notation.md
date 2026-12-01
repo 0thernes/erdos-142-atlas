@@ -16,11 +16,12 @@ Table: Notation for the whole series. This table is the canonical symbol list of
 | $\mathrm{SA}_1(N)$ | first-round Sherali–Adams value on $H_3(N)$ |
 | $\mathrm{SA}_1^{+}(N)$ | first PSD lift ($\mathrm{SA}_1$ plus a PSD moment matrix); written $G(N)$ before v0.5.0, renamed because `docs/NOTATION.md` uses $G_k(N)$ for the defect |
 | $G_k(N)$ | defect $\log(N/r_k(N))$ |
+| $e_3(N)$ | normalized defect exponent $\log G_3(N)/\log\log N$; the published bounds give $1/6\le\liminf e_3\le\limsup e_3\le1/2$ |
 | $U(N)$ | pure linear second-round Sherali–Adams value, also written $\mathrm{SA}_{R2}(N)$ |
 | $L_2(n)$ | order-two Lasserre (Boolean SoS of degree 4) value |
 | $s_k(N)$ | least size of an inclusion-maximal $k$-AP-free subset of $[N]$ |
-| $H_m$ | Heisenberg group over $\mathbb Z/m$ |
+| $H_m$ | Heisenberg group over $\mathbb Z/m$, of order $m^3$ (subscript only, no argument; not the hypergraph $H_3(N)$) |
 | $\log$ | natural logarithm; $\log_2$ when base 2 is meant |
 | $f\sim g$, $f=o(g)$, $f=O(g)$, $f\asymp g$ | $f/g\to1$; $f/g\to0$; $\lvert f\rvert\le Cg$ eventually; $f=O(g)$ and $g=O(f)$ |
 | $x\approx0.4194$ | decimal shown to the printed digits; upper bounds are rounded up and lower bounds down |
-| E$nn$, OI$nn$, CP$nn$, AX$nn$, GR$nnn$ | erratum, sweep item, conflict, owner-only action, Grok findings row |
+| E$nn$, OI$nn$, CP$nn$, AX$nn$, GR$nnn$ | erratum, sweep item, conflict, owner-only action (in `grok-dossier/alex_only.tsv`; `FINDINGS.tsv` reuses the AX prefix for research rows, see MC33), Grok findings row |
