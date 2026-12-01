@@ -1,8 +1,8 @@
 # Repository source audit
 
-Source: dfd4df86d6c9bde765f842cbce8377532b16c153.
+Source: b91fb75f8e873bf32d300b36e5d080814a15e933.
 
-**1,636 paths**, 58,919,099 bytes, 389,056 decoded text lines, 492,573 Python tokens. 4 file diagnostics. The registers contain 552 findings and 126 bounds.
+**1,636 paths**, 58,919,076 bytes, 389,033 decoded text lines, 492,570 Python tokens. 4 file diagnostics. The registers contain 552 findings and 126 bounds.
 
 Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records the original SHA-256. Text-only entries received an encoding and line scan. Python was compiled and tokenized without executing it. CSV and TSV checks establish quoting syntax. The document pass parses YAML streams and walks the PDF page trees. Image assets receive byte hashes here. The [publication checks](docs/research/EDITION_CHECKS.md) and [Lean builds](FORMALIZATION.md) exercise those artifacts separately. A file passing these checks still needs mathematical review of its claims.
 
@@ -10,7 +10,7 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 
 | Folder | Paths | Bytes | Text lines |
 |---|---:|---:|---:|
-| (root) | 74 | 3,073,063 | 19,733 |
+| (root) | 74 | 3,073,053 | 19,709 |
 | .cursor | 1 | 754 | 18 |
 | .github | 10 | 24,021 | 583 |
 | LICENSES | 1 | 149 | 1 |
@@ -21,7 +21,7 @@ Each row in [the inventory](AUDIT_INVENTORY.csv) names its parser and records th
 | evals | 1 | 2,578 | 75 |
 | examples | 1 | 1,142 | 16 |
 | google-ai-search | 9 | 219,010 | 1,029 |
-| grok-dossier | 226 | 2,401,950 | 17,254 |
+| grok-dossier | 226 | 2,401,937 | 17,255 |
 | lab | 298 | 7,259,806 | 60,738 |
 | lean | 17 | 78,734 | 1,800 |
 | mcode-lab | 47 | 571,043 | 10,871 |

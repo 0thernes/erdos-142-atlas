@@ -8,7 +8,7 @@ Added and removed paths describe the difference between the two inventories. Ear
 |---|---:|---:|---:|
 | Files | 1629 | 1636 | +7 |
 | MB | 58.88 | 58.92 | +0.03 |
-| Text lines | 388,343 | 389,056 | +713 |
+| Text lines | 388,343 | 389,033 | +690 |
 | Added paths | — | 7 | |
 | Removed paths | — | 0 | |
 
