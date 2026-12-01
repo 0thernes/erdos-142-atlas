@@ -1,0 +1,88 @@
+{
+  "label": "computer-assisted",
+  "source_revision": "9e891757618ebbf5232ceabf611d52ecddccb169",
+  "archived_receipts_sha256": "8749481952398d597246b7808e48d48853434ae5041d55610beae3c800131fdb",
+  "replay_receipts_sha256": "4a981910c894016ba7e48278cb887074ba42a0f3121ca90dbf4297c19476688a",
+  "verified_periods": 26,
+  "input_bytes": 561579,
+  "proof_bytes": 4740168696,
+  "solver": {
+    "name": "CaDiCaL",
+    "release": "3.1.0",
+    "source": "6b3d70b9ce00ecbce3f829bab76d185f0e92618c",
+    "executable_sha256": "001892b602b7255c433e89c740a5f2e5ee83ba1ccc9413932fdd82e53a6d0e44",
+    "command": "cadical --lrat=true --no-binary --unsat -t 1500 INPUT.cnf OUTPUT.lrat"
+  },
+  "checker": {
+    "name": "cake_lpr",
+    "source": "033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2",
+    "executable_sha256": "29e02af756c1f0fc4ccac78e9a908e0d8ef01201786f257f1b27b26603390798",
+    "assembly_sha256": "d20ceae0d8fe973a03a1ba8db623b2594161721ab9091305ae60cd581dcc78f7",
+    "command": "cake_lpr INPUT.cnf OUTPUT.lrat --CML_HEAP_SIZE=1024 --CML_STACK_SIZE=128"
+  },
+  "environment": {
+    "host": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "PySAT": "1.9.dev25"
+  },
+  "empty_proof_control": {
+    "period": 23,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cnf_sha256": "ca72172c7c6c96a6160540422c12499cbea53068ea76739dea8b280114db1c13",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "c empty clause not derived at end of proof\n"
+  },
+  "source_sha256": {
+    "grok-dossier/certs/cyclic_k4_d22/results.jsonl": "8749481952398d597246b7808e48d48853434ae5041d55610beae3c800131fdb",
+    "grok-dossier/certs/cyclic_k4_d22/prove_cyclic.py": "f0c9235d98c6fae75d30552541cd3c00ae524bd4ee6ee5d5a0d641644b74c042",
+    "grok-dossier/certs/cyclic_k4_d22/check_receipts.py": "76a18a53572a72d1c4e84e48696892804454dc9c178cad75d610b4d34ff02d9e"
+  },
+  "execution_intervals": [
+    {
+      "phase": "initial",
+      "started_utc": "2026-12-01T22:19:48.993195+00:00",
+      "last_verified_utc": "2026-12-01T22:21:48.079014+00:00",
+      "workers": 3,
+      "completed_periods": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "driver_sha256": "04c3ff6bbde86c1e37bc9c7738d66b6c9cd80e305adf6bdebf20d846d31f7817"
+    },
+    {
+      "phase": "resumed",
+      "started_utc": "2026-12-01T22:34:45.907954+00:00",
+      "last_verified_utc": "2026-12-01T22:56:15.826561+00:00",
+      "workers": 4,
+      "completed_periods": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "driver_sha256": "0933064ab884f2d81b22bd4d0b0dbe8b6c0d4a28d42f29f9ec3c25cccfa0c5fa"
+    }
+  ]
+}
