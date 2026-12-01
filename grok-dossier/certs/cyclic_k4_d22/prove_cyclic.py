@@ -23,6 +23,7 @@ from tempfile import TemporaryDirectory
 
 from pysat.card import CardEnc, EncType
 from pysat.formula import CNF
+import check_receipts
 
 
 def sha256(path: Path) -> str:
@@ -34,7 +35,7 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def solve_one(P: int, k: int, D: int, out: Path, cadical: Path, cake: Path) -> dict:
+def solve_one(P: int, k: int, D: int, out: Path, cadical: Path, cake: Path, archived: dict | None = None) -> dict:
     w = (11 * P) // 27 + 1
     f = CNF()
     seen: set[tuple[int, ...]] = set()
@@ -52,6 +53,9 @@ def solve_one(P: int, k: int, D: int, out: Path, cadical: Path, cake: Path) -> d
     for cl in f.clauses:
         lines.append(" ".join(map(str, cl)) + " 0")
     cnf.write_bytes(("\n".join(lines) + "\n").encode("ascii"))
+    cnf_digest = sha256(cnf)
+    if archived is not None and cnf_digest != archived["cnf_sha256"]:
+        raise ValueError(f"P={P}: generated CNF differs from the archived instance")
     lrat = out / f"P{P}_w{w}.lrat"
     # Publish an empty trace alongside the failed receipt if a solver emits nothing.
     lrat.write_bytes(b"")
@@ -76,7 +80,8 @@ def solve_one(P: int, k: int, D: int, out: Path, cadical: Path, cake: Path) -> d
     cake_s = 0.0
     if sat == "UNSATISFIABLE" and lrat.exists() and lrat.stat().st_size:
         t1 = time.monotonic()
-        cproc = subprocess.run([str(cake), str(cnf), str(lrat)], capture_output=True, text=True, check=False)
+        cproc = subprocess.run([str(cake), str(cnf), str(lrat), "--CML_HEAP_SIZE=2048", "--CML_STACK_SIZE=256"],
+                               capture_output=True, text=True, check=False)
         cake_s = time.monotonic() - t1
         cake_exit = cproc.returncode
         statuses = [line for line in cproc.stdout.splitlines() if line.startswith("s ")]
@@ -97,11 +102,13 @@ def solve_one(P: int, k: int, D: int, out: Path, cadical: Path, cake: Path) -> d
         "cake_s": round(cake_s, 2),
         "cadical": sat,
         "cake_lpr": cake_line,
-        "cnf_sha256": sha256(cnf),
+        "cnf_sha256": cnf_digest,
         "lrat_sha256": sha256(lrat) if lrat.exists() and lrat.stat().st_size else "",
         "cadical_exit": proc.returncode,
         "cake_exit": cake_exit,
     }
+    if archived is not None:
+        rec["archived_lrat_match"] = rec["lrat_sha256"] == archived["lrat_sha256"]
     return rec
 
 
@@ -117,12 +124,17 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("the period range must satisfy 23 <= from-P <= to-P <= 48")
     if args.out.resolve() == Path(__file__).resolve().parent:
         ap.error("use a separate output directory to preserve the archived receipts")
+    archived = check_receipts.load()
+    errors = check_receipts.check(archived)
+    if errors:
+        ap.error("invalid committed archive: " + "; ".join(errors))
+    by_period = {row["P"]: row for row in archived}
     args.out.mkdir(parents=True, exist_ok=True)
     recs = []
     with TemporaryDirectory(dir=args.out) as tmp:
         stage = Path(tmp)
         for P in range(args.from_P, args.to_P + 1):
-            rec = solve_one(P, 4, 22, stage, args.cadical, args.cake_lpr)
+            rec = solve_one(P, 4, 22, stage, args.cadical, args.cake_lpr, by_period[P])
             recs.append(rec)
             print(json.dumps(rec), flush=True)
             for artifact in stage.iterdir():
