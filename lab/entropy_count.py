@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Count all 3-AP-free subsets of [N] (I_3(N)) by depth-first enumeration.
 
-Legality invariant (processing elements in increasing order): when element y is
-added to A, every pair (a, y) with a in A has its completion c = 2y - a marked in
-a counter array; element x is includable iff counter[x] == 0. Undo is exact LIFO.
+When adding y in increasing order, block each future completion c = 2y - a
+for earlier a in the subset. Enumerate each legal subset once and count by its
+maximum; prefix sums recover the count for every smaller interval.
 
 Outputs (per N): N, r_3(N) (from the OEIS b-file), I_3(N), log2 I_3, log2 I_3 / r_3.
 Also cross-checks:
@@ -11,18 +11,16 @@ Also cross-checks:
   * against the finite-range state-space identity |states(beta_3(D))| = I_3(2D)
     using lab/out/results.json (codex certificates) for 2D <= 26.
 
-Usage: python lab/entropy_count.py [--max-n 40] [--out lab/out/entropy.json]
+Usage: python lab/entropy_count.py [--max-n 36] [--out lab/out/entropy.json]
 """
 from __future__ import annotations
 
 import argparse
 import json
 import math
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.setrecursionlimit(100000)
 
 
 def load_r3() -> dict[int, int]:
@@ -38,55 +36,47 @@ def load_r3() -> dict[int, int]:
     return rows
 
 
-def count_all(N: int):
-    """Return (I_3(N), depth_counts list of length N+1)."""
-    pairs = [[] for _ in range(N + 1)]
-    for x in range(1, N + 1):
-        lo = (x + 1 + 1) // 2  # smallest b with a = 2b - x >= 1
-        for b in range(lo, x):
-            a = 2 * b - x
-            if 1 <= a < b:
-                pairs[x].append((b, a))
-    cnt = [0] * (N + 2)
-    depth_counts = [0] * (N + 1)
-    A = 0  # bitmask of chosen elements
+def count_all(N: int) -> list[int]:
+    """Return the exact subset counts for all prefixes [0], ... , [N].
 
-    def dfs(x: int) -> None:
-        nonlocal A
-        if x > N:
-            depth_counts[N] += 1  # one complete legal subset of [N]
-            return
-        depth_counts[x - 1] += 1  # the current partial set is a legal subset of [x-1]
-        # branch 1: exclude x
-        dfs(x + 1)
-        # branch 2: include x (only if legal)
-        legal = True
-        for b, a in pairs[x]:
-            if (A >> b) & 1 and (A >> a) & 1:
-                legal = False
+    Enumerate each legal subset once, in increasing order of chosen elements.
+    The forbidden mask contains every possible future upper endpoint of an
+    arithmetic progression whose first two terms have already been chosen.
+    Counting each subset by its largest element gives all prefix counts in a
+    single traversal, rather than re-enumerating the shorter prefixes.
+    """
+    if N < 0:
+        raise ValueError("N must be nonnegative")
+    universe = (1 << N) - 1
+    by_max = [0] * (N + 1)
+    by_max[0] = 1  # the empty set lies in every prefix
+    first_terms = [0] * N
+    for y in range(N):
+        # With zero-based positions, a >= 2*y-(N-1) keeps c=2*y-a < N.
+        first_terms[y] = ((1 << y) - 1) ^ ((1 << max(0, 2 * y - N + 1)) - 1)
+
+    def visit(chosen: int, forbidden: int, candidates: int) -> None:
+        while candidates:
+            bit = candidates & -candidates
+            candidates ^= bit
+            y = bit.bit_length() - 1
+            by_max[y + 1] += 1
+            if not candidates:
                 break
-        if legal:
-            nonlocal_marks = []
-            aa = A
-            y = x
-            # mark completions 2y - a for a in A
-            m = aa
-            while m:
-                low = m & -m
-                a = low.bit_length() - 1
-                m ^= low
-                c = 2 * y - a
-                if c <= N:
-                    cnt[c] += 1
-                    nonlocal_marks.append(c)
-            A = aa | (1 << y)
-            dfs(x + 1)
-            A = aa
-            for c in nonlocal_marks:
-                cnt[c] -= 1
+            new_forbidden = forbidden
+            earlier = chosen & first_terms[y]
+            while earlier:
+                a = earlier & -earlier
+                earlier ^= a
+                new_forbidden |= 1 << (2 * y + 1 - a.bit_length())
+            remaining = candidates & ~new_forbidden
+            if remaining:
+                visit(chosen | bit, new_forbidden, remaining)
 
-    dfs(1)
-    return depth_counts
+    visit(0, 0, universe)
+    for i in range(1, N + 1):
+        by_max[i] += by_max[i - 1]
+    return by_max
 
 
 def main() -> None:
@@ -95,10 +85,13 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "lab" / "out" / "entropy.json"))
     args = ap.parse_args()
 
+    if args.max_n < 1:
+        ap.error("--max-n must be at least 1")
+
     r3 = load_r3()
     rows = []
+    depth_counts = count_all(args.max_n)
     for n in range(1, args.max_n + 1):
-        depth_counts = count_all(n)
         i3 = depth_counts[n]
         rows.append({
             "n": n,
