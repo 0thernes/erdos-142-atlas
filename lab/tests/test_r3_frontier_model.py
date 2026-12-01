@@ -1,6 +1,7 @@
 """Independent small-instance projection and malformed DIMACS controls."""
 import importlib.util
 import itertools
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +13,10 @@ SPEC.loader.exec_module(model)
 
 
 class FrontierModel(unittest.TestCase):
+    def test_archived_total_models(self):
+        expected = json.loads((SOURCE.parent / "model-replay.json").read_bytes())
+        self.assertEqual(model.replay(), expected)
+
     def test_small_formulas_have_exactly_the_expected_models(self):
         # Enumerate every auxiliary bit as well as the occupied sites. This test
         # does not use the model builder or its clause evaluator.

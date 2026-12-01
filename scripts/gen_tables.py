@@ -1096,6 +1096,19 @@ F[:] = [(r[0], r[1], r[2], r[3], r[4], _LEAN_WILL.get(r[0], r[5]), r[6], r[7]) f
 
 add('MC30', 'issue', 'Meta', 'A24 (core) fails again, and the cause is a LABEL rather than a credential. The Grok-lane map file research_notes/Erdos 142 Opus research dossier/reconciled/D2GS_map.csv carries the research slug sk-code-banned-1ull-2b-a-popcount-banned, whose long tail matches the AWS-key pattern in the vendored hygiene check. It is a slug for a comparison label and there is no secret behind it. The earlier instance of this failure, a credential-shaped run of characters inside the Base64 text of an embedded PNG, is closed as MC23; this instance differs in kind, since it lives in a data file as an identifier, and it is still open because the file belongs to another lane and was being generated when the audit ran. The fix is to spell the slug so that it cannot match a credential pattern, or to have the upstream standard skip data slugs, not to weaken the vendored scanner.', 'A24 output of scripts/Audit-Repo.ps1 on this checkout; a byte-level scan of all 1865 tracked and untracked files finds exactly one match, this slug; MC23 for the closed historical instance', 'either the owning lane re-spells the slug when it commits the map, or the upstream standard grows a data-slug exemption; until then A24 reports one false positive and no other item fails', 'open', 'verified')
 
+add(
+    "CDXBLOCK", "gap", "D-flow",
+    "The compressed-history block induction now handles arbitrary cutoffs. At cutoff 23 the initial and repeating checkpoint obligations imply the density 11/27 for every cutoff from 23 through 26. For each positive cutoff D the last pending-endpoint bit can affect legal extensions.",
+    "lean/Cutoff23Plateau.lean: exact_of_checkpoints; lab/cutoff22-future/Compression.lean: last_pending_bit_necessary; lab/cutoff23-26/README.md",
+    "Kernel evaluation of the numerical checkpoint closure remains open.", "fixed", "proof-checked",
+)
+add(
+    "CDXMODEL", "bug", "Meta",
+    "At target zero the SAT encoder omitted its stated reflection constraint. The repaired encoder passes exhaustive small-model checks. Complete assignments for 43 sites pass all clauses of the production formulas at N=211 and N=212.",
+    "grok-dossier/lab/r3_212/model-replay.json; grok-dossier/lab/r3_212/check_model.py; lab/tests/test_r3_frontier_model.py",
+    "A 44-site model or a checked impossibility certificate is still required to settle r_3(212).", "fixed", "computer-assisted",
+)
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])
