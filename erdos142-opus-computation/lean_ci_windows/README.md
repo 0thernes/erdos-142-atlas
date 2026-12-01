@@ -53,6 +53,8 @@ The December 1 hardening recovers Claude Opus 5.5's staged Job Object and comma-
 
 The cap includes version and environment queries, the Lake prerequisite build and the compiler calls. A file that cannot reserve enough memory receives a skipped receipt and a failing exit status. The runner requires zero admissions in the current Bridge A source. Use `py -3.12 -B test_windows_replay.py -v` from this directory to reproduce the controls. The historical 17-source receipt below predates the caps.
 
+**Verified · gap.** The December 1 attempt on the updated 23-source manifest stopped before the first compiler command. After a one-minute wait the admission check recorded 10.903 GiB of free commit against the required 11 GiB. The full Windows replay remains pending. [Revisions, command and admission record](admission_2026-12-01.txt)
+
 To run a standalone tool with the same cap, put one native argument per line in a UTF-8 file, then pass it with `-ArgsFile`. A blank line represents an empty argument. The runner returns the native exit code, or 3 if no memory slot is available.
 
 ```powershell
