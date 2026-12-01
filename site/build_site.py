@@ -484,6 +484,8 @@ def build():
     fragment = ('<title>%s</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
                 '<link rel="stylesheet" href="%s">\n<style>%s</style>\n%s'
                 % (esc(PUBLIC_TITLE), esc(FONTS), STYLE, body))
+    # An embedded fragment has no /white-paper/ folder beside it: point at the published site.
+    fragment = fragment.replace('href="white-paper/', 'href="%swhite-paper/' % esc(SITE_URL))
     for bad in ("Z:\\", "C:\\Users", "E:\\Temp"):
         if bad in document:
             raise SystemExit("absolute local path in output: " + bad)
