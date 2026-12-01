@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** This paper explains how every result in the series was produced and checked: which programs computed it, which independent program or proof assistant re-checked it, what would refute it, and how a reader can reproduce or authenticate the files. It contains no new mathematics.
 
-This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.6.0, build commit `fd86d2e4916e01a4e8924fea0372868fbfba313a`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
+This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.6.0, build commit `14c59c1dbaefb34b118fe7337bf5bdccb4a84044`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
 
 **Keywords:** research integrity; verification; certificates; Lean 4; Sherali–Adams; reproducibility; provenance; AI-assisted mathematics; falsifiability.
 
@@ -167,7 +167,7 @@ hidden.
 | 2\. Unit and regression tests | 50 tests in `lab/tests/` (schema whitelists, golden tables, negative paths, digest regeneration, manifest content) | `python -m unittest discover -s lab/tests` (CI `lab`, and on Ubuntu, Windows, macOS in `cross-platform`) |
 | 3\. Lab re-run | the canonical lab regenerates `lab/out/` and the claim graph | CI `lab`: `python lab/analysis.py`, `python -B lab/dedupe.py` |
 | 4\. Certificate verifiers | prior certificates, cutoff-28 enumeration, all-length linear relaxation, half-extension, sparse-difference certificates, both sets of second-round Sherali–Adams certificates (zero-float, `--require-below-half`) | CI `lab`, one step each; Table 3 |
-| 5\. Lean | Kernel replay, axiom checks and a falsified test case. The source audit counts 699 theorem and lemma declarations across 71 proved-tier files, with 0 explicit `sorry` sites. The 7 designated open or draft files contain 18 such sites. Since v0.5.0, 70 further finite facts are checked by `decide +kernel` in core Lean with a tamper test (`grok-dossier/lean-core`). | CI `lean 4.35.0 kernel audit`, `scripts/lean_sorry_fence_audit.py`, optional `grok-lean-mathlib.yml` |
+| 5\. Lean | Kernel replay, axiom checks and a falsified test case. The source audit counts 718 theorem and lemma declarations across 71 proved-tier files, with 0 explicit `sorry` sites. The 7 designated open or draft files contain 18 such sites. Since v0.5.0, 70 further finite facts are checked by `decide +kernel` in core Lean with a tamper test (`grok-dossier/lean-core`). | CI `lean 4.35.0 kernel audit`, `scripts/lean_sorry_fence_audit.py`, optional `grok-lean-mathlib.yml` |
 | 6\. Integrity evals | every registered arXiv/DOI identifier resolves with a title; no uncited novelty wording | `evals/citation_integrity.py`; `scripts/novelty_gate.py`, `scripts/novelty_check.py`; CI `novelty-gate` |
 | 7\. Independent cross-check | the MCode seat’s independent probe | CI `lab` step “Independent cross-check (MCode seat)” |
 | 8\. Build Standard audit | 90 items of the maintainer’s Build Standard v1.2.0 | `bash scripts/audit-repo.sh` or `pwsh scripts/Audit-Repo.ps1`; CI step (report only) |
@@ -246,7 +246,7 @@ checkout prints.
 | cutoffs 39–51 | `lab/astra_prefix_crosscheck/check.cpp`, `layers39.cpp` (README there) | `cutoff39.tsv`, `receipt.tsv` |
 | finite $`r_k`$ proofs | `just verify` (Codex `finite_range.py verify`, `constraint_cores.py verify`) | pass |
 | 312 SAT proofs | Astra’s replay (`docs/research/SCIENTIFIC_REVIEW.md`); `python grok-dossier/lab/verified_sat/lrat_replay.py` | 312 hashes match; `drat-trim` accepts; `cake_lpr` prints `s VERIFIED UNSAT` 312 times |
-| $`\beta_4(22)=16/39`$ (Table 2) | [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-future/README.md) | Lean checks admissibility of all prefixes of the period-78 word and their lower counts. An independent C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints for the matching upper bound. A 34-site witness attains the additive constant 236. |
+| $`\beta_4(22)=16/39`$ (Table 2) | [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/14c59c1dbaefb34b118fe7337bf5bdccb4a84044/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/14c59c1dbaefb34b118fe7337bf5bdccb4a84044/lab/cutoff22-future/README.md) | Lean checks admissibility of all prefixes of the period-78 word and their lower counts. An independent C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints for the matching upper bound. A 34-site witness attains the additive constant 236. |
 | Lean, kernel-checked finite facts | `bash grok-dossier/lean-core/run.sh` (required CI job `grok-lean-core.yml`) | 70 theorems; `TamperMustFail.lean` rejected |
 | Lean coverage table | `python grok-dossier/lean-coverage/lean_coverage.py` | `LEANCOV_OK`; no dangling Lean reference |
 | Lean, zero-Mathlib library | CI job `lean 4.35.0 kernel audit` (`neon4-dossier/lean`) | builds; axioms within the standard three; tamper test rejected |
@@ -264,9 +264,9 @@ weight $`s`$ was 166. At cutoffs 24–26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon’s period-27 witness of
 weight 11 give the four exact densities. [Cutoff-23 certificate and
 plateau
-proof](https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff23-26/README.md)
+proof](https://github.com/0thernes/erdos-142-atlas/blob/14c59c1dbaefb34b118fe7337bf5bdccb4a84044/lab/cutoff23-26/README.md)
 · [Lean
-statements](https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lean/Cutoff23Plateau.lean)
+statements](https://github.com/0thernes/erdos-142-atlas/blob/14c59c1dbaefb34b118fe7337bf5bdccb4a84044/lean/Cutoff23Plateau.lean)
 
 The earlier $`23/55`$ upper certificate has its own replay record. Grok
 produced the dump. Neon’s enlarged-table checker and a native Lean
@@ -276,9 +276,9 @@ outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper $`16/39`$ upper
 certificate uses a separate checkpoint file and verifier. [Earlier dump,
 hashes and
-replay](https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-23-55/README.md)
+replay](https://github.com/0thernes/erdos-142-atlas/blob/14c59c1dbaefb34b118fe7337bf5bdccb4a84044/lab/cutoff22-23-55/README.md)
 · [Upper certificate and independent
-replay](https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-future/README.md)
+replay](https://github.com/0thernes/erdos-142-atlas/blob/14c59c1dbaefb34b118fe7337bf5bdccb4a84044/lab/cutoff22-future/README.md)
 
 ## 4.3 Lean coverage
 
@@ -306,7 +306,7 @@ open 1, not formalizable now 5, not formalizable 2.
 | T5.10 | Theorem 5.10, first-round Sherali–Adams value $`4N/7`$ | partial | `neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean: sa2_full_four_sevenths_barrier (feasible point, lower bound)` | the matching dual (upper) certificate is checked in exact rationals by Python, not Lean |
 | T5.11 | Theorem 5.11, first PSD separation | open | – | The external rational certificates in lab/astra_psd_onset and lab/astra_psd_cut establish the threshold and bound the first separated value. A Lean proof of the separation theorem is open. |
 | L5.12 | Lemma 5.12, subadditivity of $`U`$ | proved | `GrokU.U, GrokU.feasible, GrokU.U_one, GrokU.U_three, GrokU.U_subadditive, GrokU.r3_le_U, GrokU.lemma5_12, GrokU.feasible_indicator, GrokChallenges.Lemma5_12` | Rounds 6–7: U(N) is the SA_R2 degree-3 moment LP on {0..N-1}. All four conjuncts are kernel-checked theorems (standard axioms only: propext, Classical.choice, Quot.sound; no sorry): U(1)≤1, U(3)≤2, U(a+b)≤U(a)+U(b), and $`r_3(N)\le U(N)`$. The last is the integral-point argument: the indicator of a shifted maxCard witness is a feasible 0-1 moment whose objective equals the card. |
-| C5.4S | strictness for every $`n\ge45`$: $`E(n+211)-r_3(n+211)\ge11`$, and $`E(n)>r_3(n)`$ for $`n\ge45`$ | partial | `grok-dossier/lean-ci/proofs/GrokCor54.lean: GrokCor54.maxCard_subadditive, row_gap, ladder_slopes, gap11, cor54_strict; GrokChallenges.Cor54_strictness` | Round 6: the implication from $`r_3(211)\le 43`$, the 13 distinct certified lines, and the finite comparison on $`45\le n\le 210`$ is kernel-checked (standard axioms only). The certificate inequalities and the finite window remain hypotheses; they are checked in lab/tests/test_certificate_gap.py. $`r_3(212)`$ stays open. |
+| C5.4S | strictness for every $`n\ge45`$: $`E(n+211)-r_3(n+211)\ge11`$, and $`E(n)>r_3(n)`$ for $`n\ge45`$ | partial | `grok-dossier/lean-ci/proofs/GrokCor54.lean: GrokCor54.maxCard_subadditive, row_gap, ladder_slopes, gap11, cor54_strict; GrokChallenges.Cor54_strictness, GrokCor54.lineCert_of_card_bound, GrokCor54.lines_hold_on_claim, GrokCor54.window_holds_on_claim, GrokCor54.finiteStrict_of_claim, GrokCor54.E_211, GrokCor54.r3_211_le_43_of_claim` | Round 7: the implication from $`r_3(211)\le 43`$, the 13 distinct certified lines, and the $`45\le n\le 210`$ window is kernel-checked (standard axioms only). A kernel checker certifies the envelope arithmetic $`E(44)=16`$, $`E(45)=17`$, $`E(211)=59`$, reduces LineCert to a pointwise card bound, and checks the claimed A003002 table against every line on $`0\le n\le 211`$ and the strict window $`45\le n\le 210`$ (native_decide on those finite arithmetic facts; CI: grok-dossier/certs/check_r3_claim.py). Agreement of the table with maxCard 3, $`r_3(211)\le 43`$, and the infinite tail of each line remain hypotheses. $`r_3(212)`$ stays open. |
 | T5.13 | Theorem 5.13, $`U(N)<N/2`$ for $`N\ge17`$; limit $`\le123372457/260000000`$ | partial | `GrokFinite.sa2_26 (decide; arithmetic of the bound)` | Neon and Eshkol check the rational duals externally. The SA value and all four conjuncts of L5.12 are proved in Lean. A general dual-certificate checker for this LP is open. |
 | P5.14 | Proposition 5.14, order-two Lasserre | not formalizable now | – | numerical SDP equality; no rational certificate |
 | P5.15 | Proposition 5.15, rounding the leading Behrend objective | partial | `BehrendRounding.rounding_loss, BehrendRounding.nearest_loss_le, BehrendRounding.nearest_loss_small` | Exact real identity, half-step bound and uniform epsilon estimate checked. Substitution of the logarithmic minimizer and the decimal coefficient are on paper. |
@@ -437,7 +437,7 @@ Numbers follow the ledger.
 | 1 | \#142 is open | R | a published asymptotic formula or order of magnitude for some $`k\ge3`$ | registry, arXiv |
 | 2 | $`\beta_3(D)=8/27`$, $`19\le D\le26`$ | C | a legal periodic word of density $`>8/27`$ at some $`D\le26`$, or a failing certificate step | run a solver; re-run Neon’s verifier |
 | 3 | exact $`\beta_3`$, $`27\le D\le51`$; $`D=52`$ interval | C | a witness above the stated value, or a history set exceeding $`M_D`$ | `verify.py`; Astra’s C++ checks |
-| 4 | exact $`\beta_4(D)`$ through $`D=26`$ | C | a forbidden progression in a maximizing word, an invalid checkpoint, or an admissible word exceeding the certified score cap 236 at cutoff 22 or 166 at cutoff 23 | [Cutoff-22 upper certificate](https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff22-future/README.md) · [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/lab/cutoff23-26/README.md) |
+| 4 | exact $`\beta_4(D)`$ through $`D=26`$ | C | a forbidden progression in a maximizing word, an invalid checkpoint, or an admissible word exceeding the certified score cap 236 at cutoff 22 or 166 at cutoff 23 | [Cutoff-22 upper certificate](https://github.com/0thernes/erdos-142-atlas/blob/14c59c1dbaefb34b118fe7337bf5bdccb4a84044/lab/cutoff22-future/README.md) · [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/14c59c1dbaefb34b118fe7337bf5bdccb4a84044/lab/cutoff23-26/README.md) |
 | 5 | sandwich | P | any $`D`$, $`n`$, $`m`$ violating either inequality | it holds at all 51 tabulated cutoffs; a counterexample would be a computation |
 | 6 | finite certificate inequality, exact at 29 values | P + C | an $`n`$ with $`r_3(n)>\lfloor(pn+M_D)/q\rfloor`$ | compare with OEIS A003002 |
 | 7 | no power law | P | a proof that $`\beta_3(D)\asymp D^{-\alpha}`$ | — (follows from published bounds) |
@@ -672,7 +672,7 @@ Zero-One Programming Problems.” *SIAM Journal on Discrete Mathematics*
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`fd86d2e4916e01a4e8924fea0372868fbfba313a`. The source commit identifies
+`14c59c1dbaefb34b118fe7337bf5bdccb4a84044`. The source commit identifies
 the input artifacts for this rendering.
 
 **Registers and generators.**
@@ -733,6 +733,6 @@ the input artifacts for this rendering.
 - `.github/workflows/ci.yml`\
   `4bbb24375dbad593423ab37a6688d9df45ca382e8a759597bc6b991ea62052bd`
 
-**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0+20260731`,
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.

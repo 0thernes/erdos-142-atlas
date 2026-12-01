@@ -105,7 +105,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/fd86d2e4916e01a4e8924fea0372868fbfba313a/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/14c59c1dbaefb34b118fe7337bf5bdccb4a84044/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -383,7 +383,7 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`fd86d2e4916e01a4e8924fea0372868fbfba313a`. The source commit identifies
+`14c59c1dbaefb34b118fe7337bf5bdccb4a84044`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
@@ -408,6 +408,6 @@ the input artifacts for this rendering.
 - `papers/suite/tools/suite_data.py`\
   `7acb23270539064008dcfee880e5fea7c5ad4eebfa430b254398eac557a24ffe`
 
-**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0+20260731`,
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.

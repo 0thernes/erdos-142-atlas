@@ -1316,35 +1316,35 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 30 |
-| keep | 30 |
-| replay | 30 |
+| other | 527 |
+| keep | 429 |
+| replay | 78 |
 | close | 30 |
-| fix | 30 |
-| extend | 30 |
-| state | 30 |
-| re-derive | 30 |
-| record | 30 |
-| cite | 30 |
-| search | 30 |
-| compute | 30 |
-| wait | 30 |
-| prove | 30 |
-| test | 30 |
-| build | 30 |
-| finish | 30 |
-| discharge | 30 |
-| split | 30 |
-| confirm | 30 |
-| leave | 30 |
-| measure | 30 |
-| retire | 30 |
-| verify | 30 |
-| write | 30 |
-| apply | 30 |
-| document | 30 |
-| re-read | 30 |
-| repeat | 30 |
+| fix | 16 |
+| extend | 15 |
+| state | 15 |
+| re-derive | 14 |
+| record | 11 |
+| cite | 10 |
+| search | 9 |
+| compute | 8 |
+| wait | 8 |
+| prove | 7 |
+| test | 7 |
+| build | 5 |
+| finish | 5 |
+| discharge | 3 |
+| split | 3 |
+| confirm | 2 |
+| leave | 2 |
+| measure | 2 |
+| retire | 2 |
+| verify | 2 |
+| write | 2 |
+| apply | 1 |
+| document | 1 |
+| re-read | 1 |
+| repeat | 1 |
 
 Total rows with a stated lean will: **1216**.
 
