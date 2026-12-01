@@ -10,12 +10,20 @@ local function breakHeader(word)
   if headerBreaks[word.text] then return pandoc.RawInline("latex", headerBreaks[word.text]) end
 end
 
--- Let TeX split long paths and compound seat names in ordinary table cells.
+-- Let TeX split paths, compound seat names and qualified theorem names in table cells.
 -- The break has no printed character. Markdown and the path itself keep their spelling.
-local function splitTablePath(word)
-  if not word.text:find("/", 1, true) then return end
+local function splitTableToken(word)
+  local separators
+  if word.text:find("/", 1, true) then
+    separators = "()[/]"
+  elseif word.text:match("[%a][%w_]*%.[%a][%w_]*") then
+    -- A qualified name can occur in a plain-text evidence note as well as in code.
+    separators = "()[._]"
+  else
+    return
+  end
   local result, first = {}, 1
-  for stop in word.text:gmatch("()/") do
+  for stop in word.text:gmatch(separators) do
     result[#result+1] = pandoc.Str(word.text:sub(first, stop))
     result[#result+1] = pandoc.RawInline("latex", "\\allowbreak{}")
     first = stop + 1
@@ -55,7 +63,7 @@ function Table(t)
     for _,r in ipairs(t.head.rows) do
       for _,cell in ipairs(r.cells) do cell.contents = cell.contents:walk({Str = breakHeader}) end
     end
-    return t:walk({Str = splitTablePath})
+    return t:walk({Str = splitTableToken})
   end
   return t
 end
