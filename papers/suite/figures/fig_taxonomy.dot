@@ -21,8 +21,8 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "Prior work kept in place" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Prior work kept in place";
 "erdos142-codex-computation/" [label="erdos142-codex-computation/\n6 files"]; "Prior work kept in place" -> "erdos142-codex-computation/";
 "erdos142-opus-computation/" [label="erdos142-opus-computation/\n263 files"]; "Prior work kept in place" -> "erdos142-opus-computation/";
-"research_notes/" [label="research_notes/\n186 files"]; "Prior work kept in place" -> "research_notes/";
-"reports/" [label="reports/\n1 files"]; "Prior work kept in place" -> "reports/";
+"research_notes/" [label="research_notes/"]; "Prior work kept in place" -> "research_notes/";
+"reports/" [label="reports/"]; "Prior work kept in place" -> "reports/";
 "REPORT FROM ABLITERATED GLM 5.3.txt" [label="REPORT FROM ABLITERATED GLM 5.3.txt"]; "Prior work kept in place" -> "REPORT FROM ABLITERATED GLM 5.3.txt";
 "Papers" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Papers";
 "papers/suite/ (P1-P5)" [label="papers/suite/ (P1-P5)"]; "Papers" -> "papers/suite/ (P1-P5)";

@@ -1,11 +1,11 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `d5a9a9ed4e3ecfcddf6cdfeeba394327f1cdcefe`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `2f74ec5cae83e6f87a9aae7215a8ebaf236f1d90`. The source commit identifies the input artifacts for this rendering.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`  
-  `d44f6cf212b63d0ad6e77d955b454dfd69eed9e87c34f4798dc463bfc20d0e61`
+  `14c01f1b33dc5776b363c953ad06899ab804309117a85dca31998a0566d3fe40`
 - `BOUND_ZOO.csv`  
   `59647c9895989466006198e2a0c96057d3fd5f6963920180caf8f5384ebe698f`
 - `ZONES.csv`  
@@ -17,18 +17,18 @@ These SHA-256 values identify Git blob bytes at source commit `d5a9a9ed4e3ecfcdd
 - `lab/dedupe.py`  
   `b6f4d893acb0023034677030573d17ebb6ba835c21dffbb1c2f9e7bafeefa1f8`
 - `lab/out/dedupe.json`  
-  `e0d3cc6baa21ae05b3717f4ceb8480ef8da1885b07bc9ce1b35f58c65b863c79`
+  `009260d3902c5d9c2deaf83a8a0e104d11ebaa6ae07b6ba8671831b7a34d956a`
 
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `2171580db5fd29ec40523c3780c66ca79bf5c83e83ffe2fd79289c6e9fe47b13`
+  `2f51cf7d0113942a2a3fcaa7cbbf67e58c520e1022480c7d396cd3c00295da93`
 - `RELEASE_MANIFEST.sha256`  
-  `cf03b20f659758b86481f8e1f5174dd7df68f73acaa88e12af0522b2406936bf`
+  `5e0bcca26ee4988d7b91a832efe20a9f5991660c9322b3367386884819401eaf`
 - `data/MANIFEST.sha256`  
-  `48f6d0955b690520f5a3c1e8d2e19442f2c3eb9a5791ed313424b77d99d78160`
+  `a82a1cb7cc0cab848629b83f5e7c9fa2799b478886a258b9cbb0bd87dea9e14a`
 - `grok-dossier/MANIFEST.sha256`  
-  `90d6bbfab3ea8bc8ada747730b83f9dfd5516e5cb6730c24393884805a263565`
+  `38d130f2c2dd445b2115cc8a580b32b05b7cd39ce5423318f0b0a3c980595467`
 - `grok-dossier/lab/MANIFEST.sha256`  
   `4be0a840c19c030263142707138d405088ede22db31ac2060589b7bc3fbf09c1`
 
@@ -58,6 +58,6 @@ These SHA-256 values identify Git blob bytes at source commit `d5a9a9ed4e3ecfcdd
 - `repo.yaml`  
   `45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844`
 - `.github/workflows/ci.yml`  
-  `3fa1ec65ee1a73773d5d51ffb3bf14c03b017c9fbdb493487b5b8c10febc24b3`
+  `b7c64d8d31135fecc3a54c4c6665e4ed68297959f6aa22e5be5c1e054eb3d934`
 
-**Build environment.** `pandoc 3.1.11.1`, `XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)`, `BibTeX 0.99d (TeX Live 2025/dev/Debian)`, `Graphviz dot 2.42.4 (0)`, `Python 3.13.5`. Rebuild with `python papers/suite/build.py`.
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0+20260731`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.

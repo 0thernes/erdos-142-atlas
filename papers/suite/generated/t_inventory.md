@@ -5,7 +5,7 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 | `erdos142-opus-computation` | 263 |
 | `lab` | 258 |
 | `grok-dossier` | 221 |
-| `research_notes` | 186 |
+| `"research_notes` | 186 |
 | `papers` | 158 |
 | `neon4-dossier` | 109 |
 | `(root files)` | 74 |
@@ -21,9 +21,9 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 | `google-ai-search` | 9 |
 | `repo-checklist` | 7 |
 | `erdos142-codex-computation` | 6 |
+| `"reports` | 1 |
 | `.cursor` | 1 |
 | `LICENSES` | 1 |
 | `data` | 1 |
 | `evals` | 1 |
 | `examples` | 1 |
-| `reports` | 1 |
