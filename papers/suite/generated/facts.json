@@ -47,8 +47,8 @@
   "bound_zoo_rows": 126,
   "claim_evidence_claims": 39,
   "claim_evidence_lean_files": 21,
-  "commit": "9f8043b",
-  "commits": 374,
+  "commit": "aa6aa7a",
+  "commits": 371,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -73,8 +73,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 610,
-   "merged_claims": 610,
+   "input_claims": 613,
+   "merged_claims": 613,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -88,19 +88,19 @@
   "dedupe_strata": {
    "asymptotic": 120,
    "construction": 59,
-   "meta": 183,
+   "meta": 186,
    "object": 248
   },
   "findings_by_class": {
    "blindspot": 49,
-   "bug": 26,
+   "bug": 27,
    "concern": 46,
-   "conflict": 31,
+   "conflict": 32,
    "dilemma": 9,
    "error": 100,
    "gap": 142,
    "hole": 13,
-   "issue": 101,
+   "issue": 102,
    "problem": 46
   },
   "findings_by_label": {
@@ -112,21 +112,21 @@
    "reported": 61,
    "speculation": 6,
    "unverified": 2,
-   "verified": 199
+   "verified": 202
   },
   "findings_by_owner": {
    "Astra lane": 53,
    "Atlas owners (original register)": 164,
    "Grok": 203,
-   "MCode lane": 40,
+   "MCode lane": 43,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
    "Unattributed (shared scripts/gen_tables.py)": 83
   },
   "findings_by_status": {
    "accepted": 61,
-   "fixed": 108,
-   "open": 381,
+   "fixed": 109,
+   "open": 383,
    "refuted": 12,
    "unknown": 1
   },
@@ -141,7 +141,7 @@
    "Illogical": 48,
    "Insane": 1,
    "Irrational": 7,
-   "Meta": 119,
+   "Meta": 122,
    "N-flow": 6,
    "Nonsense": 5,
    "Nothing": 5,
@@ -155,7 +155,7 @@
    "Weird": 43,
    "beta-ladder": 2
   },
-  "findings_rows": 563,
+  "findings_rows": 566,
   "inventory": {
    "\"reports": 1,
    "\"research_notes": 186,
@@ -171,14 +171,14 @@
    "examples": 1,
    "google-ai-search": 9,
    "grok-dossier": 248,
-   "lab": 305,
+   "lab": 306,
    "lean": 21,
    "mcode-lab": 47,
    "neon4-dossier": 109,
    "opus-dossier": 35,
    "papers": 158,
-   "repo-checklist": 8,
-   "scripts": 51,
+   "repo-checklist": 9,
+   "scripts": 52,
    "seats": 46,
    "site": 16,
    "tsotchke": 32,
@@ -209,8 +209,8 @@
    "data": 29,
    "dossier": 21,
    "lab": 30,
-   "release": 1704,
-   "tree": 1704
+   "release": 1707,
+   "tree": 1707
   },
   "portals_by_distance": {
    "far": 28,
@@ -236,7 +236,7 @@
    "items": 32,
    "open": 0
   },
-  "register_findings_closed": 181,
+  "register_findings_closed": 182,
   "register_sweep": {
    "closed": 19,
    "handed off": 12,
@@ -251,10 +251,10 @@
    "v0.5.0",
    "v0.6.0"
   ],
-  "tracked_files": 1706,
+  "tracked_files": 1709,
   "version": "0.6.0",
   "xref_corrects_edges": 18,
-  "xref_edges": 325,
+  "xref_edges": 349,
   "xref_group_edges": {
    "Astra lane -> Astra lane": 5,
    "Astra lane -> Grok": 1,
@@ -272,11 +272,13 @@
    "Grok -> Neon lane": 3,
    "Grok -> Sweep": 10,
    "Grok -> Unattributed (shared scripts/gen_tables.py)": 10,
-   "MCode lane -> Astra lane": 3,
-   "MCode lane -> Atlas owners (original register)": 4,
+   "MCode lane -> Astra lane": 11,
+   "MCode lane -> Atlas owners (original register)": 5,
    "MCode lane -> Conflicts": 2,
-   "MCode lane -> Grok": 7,
-   "MCode lane -> MCode lane": 4,
+   "MCode lane -> Errata": 9,
+   "MCode lane -> Grok": 9,
+   "MCode lane -> MCode lane": 7,
+   "MCode lane -> Sweep": 1,
    "MCode lane -> Unattributed (shared scripts/gen_tables.py)": 4,
    "Neon lane -> Atlas owners (original register)": 11,
    "Neon lane -> MCode lane": 3,
@@ -315,6 +317,18 @@
     4
    ],
    [
+    "E19",
+    4
+   ],
+   [
+    "E21",
+    4
+   ],
+   [
+    "E24",
+    4
+   ],
+   [
     "GR97",
     4
    ],
@@ -324,18 +338,6 @@
    ],
    [
     "AGRD1",
-    3
-   ],
-   [
-    "B04",
-    3
-   ],
-   [
-    "B28",
-    3
-   ],
-   [
-    "C04",
     3
    ]
   ],

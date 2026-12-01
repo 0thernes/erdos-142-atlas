@@ -112,10 +112,10 @@ This is the companion and entry point of the five-paper series on Erdős
 Problem \#142 and the multi-seat atlas that studies it
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.6.0, build commit
-\texttt{9f8043be9885c9575638710deb9f69c855f41d2c}). It contains no new
+\texttt{aa6aa7a98ecf9802f366218dc11814fabbe8a34a}). It contains no new
 mathematics. It gives an executive summary of the whole series; a
 reading guide; the contents of all five papers, generated from their
-sources; a map of the repository (1,706 tracked files); a glossary and a
+sources; a map of the repository (1,709 tracked files); a glossary and a
 table of notation; a subject index generated from the paper sources; and
 the series' conclusions. Erdős \#142 is open. The atlas does not solve
 it and does not claim to; its contribution is a careful consolidation of
@@ -151,9 +151,9 @@ the normalized defect exponent converges remains open {[}P1, §2{]}.
 \textbf{What the atlas is.} A public repository in which several AI
 ``seats'' (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI
 search and others) and one human maintainer recorded what they found
-about \#142. At this release it holds 563 findings rows, a bound zoo of
+about \#142. At this release it holds 566 findings rows, a bound zoo of
 126 entries, 80 research zones, 88 portals to related problems, 53
-distinct conflicts between seats, and 374 commits.
+distinct conflicts between seats, and 371 commits.
 
 \textbf{What the atlas establishes.} The exact bounded-difference
 densities reach \(D=51\) for three terms, \(D=26\) for four terms and
@@ -188,10 +188,10 @@ tags) are in {[}P5, §6{]}.
 \section{How to read the series}\label{how-to-read-the-series}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0907}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2991}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4541}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1361}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0782}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3067}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4659}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1292}}@{}}
 \caption{The five papers. Each can be read alone; cross-references have
 the form {[}P2, §3{]}.}\tabularnewline
 \toprule\noalign{}
@@ -246,9 +246,9 @@ atlas paper of the earlier release line).
 \section{Contents of the series}\label{contents-of-the-series}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1723}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1832}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6245}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1709}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1831}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6260}}@{}}
 \caption{Every numbered section of the five papers, generated from their
 sources by
 \texttt{tools/\allowbreak{}navigator.\allowbreak{}py}.}\tabularnewline
@@ -388,14 +388,14 @@ P5 & 7 & Conclusion \\
 
 \section{Map of the repository}\label{map-of-the-repository}
 
-The repository has 1,706 tracked files at build commit
-\texttt{9f8043be9885c9575638710deb9f69c855f41d2c}. Table 3 counts them
+The repository has 1,709 tracked files at build commit
+\texttt{aa6aa7a98ecf9802f366218dc11814fabbe8a34a}. Table 3 counts them
 by top-level directory; Table 4 names the files a reader is most likely
 to need. P4 describes how they relate.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6725}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3075}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6788}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3012}}@{}}
 \caption{Tracked files by top-level directory. Source:
 \texttt{git ls-\allowbreak{}files} at the build commit.}\tabularnewline
 \toprule\noalign{}
@@ -416,14 +416,14 @@ files
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{lab} & 305 \\
+\texttt{lab} & 306 \\
 \texttt{erdos142-\allowbreak{}opus-\allowbreak{}computation} & 278 \\
 \texttt{grok-\allowbreak{}dossier} & 248 \\
 \texttt{"research\_\allowbreak{}notes} & 186 \\
 \texttt{papers} & 158 \\
 \texttt{neon4-\allowbreak{}dossier} & 109 \\
 \texttt{(root files)} & 75 \\
-\texttt{scripts} & 51 \\
+\texttt{scripts} & 52 \\
 \texttt{mcode-\allowbreak{}lab} & 47 \\
 \texttt{seats} & 46 \\
 \texttt{docs} & 39 \\
@@ -434,7 +434,7 @@ files
 \texttt{site} & 16 \\
 \texttt{.\allowbreak{}github} & 12 \\
 \texttt{google-\allowbreak{}ai-\allowbreak{}search} & 9 \\
-\texttt{repo-\allowbreak{}checklist} & 8 \\
+\texttt{repo-\allowbreak{}checklist} & 9 \\
 \texttt{erdos142-\allowbreak{}codex-\allowbreak{}computation} & 6 \\
 \texttt{"reports} & 1 \\
 \texttt{.\allowbreak{}cursor} & 1 \\
@@ -445,9 +445,9 @@ files
 \end{longtable}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3381}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4633}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1786}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3398}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4646}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1756}}@{}}
 \caption{Key files. All paths are relative to the repository
 root.}\tabularnewline
 \toprule\noalign{}
@@ -579,8 +579,8 @@ bounded-difference upper certificates ({[}P1, Lemma 5.2{]}).
 \section{Notation}\label{notation}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2925}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6875}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2907}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6893}}@{}}
 \caption{Notation for the whole series. This table is the canonical
 symbol list of the atlas; the prose and glyph conventions (when to write
 \(\leq\) or \texttt{\textbackslash{}le}, claim wording, rounding,
@@ -611,9 +611,9 @@ common difference \(d\ge1\) \\
 \(r_k(N)\) & largest size of a \(k\)-AP-free subset of \([N]\) (Erdős
 \#142 asks for its asymptotics) \\
 \(\alpha_k(N)\) & the density \(r_k(N)/N\) \\
-\(f_{k,D}(n)\), \(f_D(n)\) & largest number of ones in a
-0/\allowbreak{}1 word of length \(n\) with no \(k\) ones in progression
-with difference \(1\le d\le D\); \(f_D=f_{3,D}\) \\
+\(f_{k,D}(n)\), \(f_D(n)\) & largest number of ones in a 0/1 word of
+length \(n\) with no \(k\) ones in progression with difference
+\(1\le d\le D\); \(f_D=f_{3,D}\) \\
 \(\beta_k(D)\) & bounded-difference density
 \(\lim_{n\to\infty}f_{k,D}(n)/n=\inf_n f_{k,D}(n)/n\) (P1 Lemma 5.1);
 the map \(D\mapsto\beta_k(D)\) is the \emph{D-flow} \\
@@ -658,11 +658,11 @@ complete for the listed terms but blind to synonyms not in the pattern
 (\texttt{tools/\allowbreak{}navigator.\allowbreak{}py}).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2295}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2983}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2269}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1189}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1063}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2293}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2987}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2279}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1057}}@{}}
 \caption{Subject index: the numbered sections of each paper whose text
 matches the term (P3 itself excluded). Generated by
 \texttt{tools/\allowbreak{}navigator.\allowbreak{}py}.}\tabularnewline
@@ -697,7 +697,7 @@ P5
 \bottomrule\noalign{}
 \endlastfoot
 arithmetic progression (AP) & 1.1, 2.3, 3, 5.2, 5.4, 5.5, 5.6, 5.8, 6.1,
-6.4, 8.1, 8.3 \ldots{} & 6 & 4 & 1.1 \\
+6.4, 8.1, 8.3 \ldots{} & 4.1, 6 & 4 & 1.1 \\
 \(r_k(N)\) & 1.1, 1.2, 2.1, 2.2, 3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 6.2
 \ldots{} & 4.1, 4.2, 8 & · & 1.1 \\
 bounded-difference density \(\beta_k(D)\) & 2.3, 3, 5.1, 5.2, 6.1, 6.2,
@@ -711,23 +711,23 @@ Raghavan preprint & 2.1, 5.2, 5.3, 8.1, 11.1, 11.4, 11.5, 11.7 & 5.2, 6,
 8 & 3.1 & 5 \\
 Sherali--Adams (SA) & 3, 4, 5.4, 6.3, 7, 8.3, 8.5, 9, 10, 11.1, 11.2, 13
 & 3.1, 4.1, 4.2, 4.4, 5.1, 6, 7.3 & · & 1.1, 4 \\
-Lasserre /\allowbreak{} PSD lift & 3, 5.4, 6.3, 7, 10, 11.1, 11.2 & 4.1,
-6 & · & 1.1 \\
+Lasserre / PSD lift & 3, 5.4, 6.3, 7, 10, 11.1, 11.2 & 4.1, 6 & · &
+1.1 \\
 strict-prefix method & 5.1, 6.1, 10, 11.2 & 4.1, 5.1 & · & 1.2 \\
 certificate & 1.4, 4, 5.1, 5.2, 5.4, 5.8, 6.1, 6.3, 7, 8.5, 9, 10
 \ldots{} & 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 \ldots{} &
 3.1, 3.2 & · \\
-Lean /\allowbreak{} Mathlib & 1.3, 2.1, 4, 5.1, 5.2, 5.3, 5.7, 5.8, 6.1,
-6.4, 7, 8.3 \ldots{} & 1.2, 3.1, 4.1, 4.2, 4.3, 5.1, 5.3, 5.4, 6, 7.1,
-8, 9 \ldots{} & 1.1, 3.1, 3.2 & · \\
+Lean / Mathlib & 1.3, 2.1, 4, 5.1, 5.2, 5.3, 5.4, 5.7, 5.8, 6.1, 6.4, 7
+\ldots{} & 1.2, 3.1, 4.1, 4.2, 4.3, 5.1, 5.3, 5.4, 6, 7.1, 8, 9 \ldots{}
+& 1.1, 3.1, 3.2 & · \\
 log-concavity & 3, 6.4, 7, 8.3, 11.1 & 6 & 4 & 1.1, 4 \\
 saturation & 3, 5.6, 6.4, 10 & 5.1 & · & 1.1 \\
 Heisenberg group & 3, 5.8, 6.4, 7, 10 & · & · & 1.1 \\
 Maker--Breaker game & 3, 5.8, 6.4, 8.1, 11.1, 12 & 5.1, 6 & · & 1.1 \\
 OEIS & 2.3, 3, 5.2, 5.4, 6.2, 6.4, 7, 8.1, 8.2, 8.3, 8.5, 10 \ldots{} &
 1.2, 2.5, 5.2, 6, 7.3, 8 & 4 & 4 \\
-findings register (FINDINGS.\allowbreak{}tsv) & 2.1, 8.3, 8.5, 9, 10 &
-1.2, 2.2, 3.1, 5.4 & 1.3, 2, 3.3 & 2.1 \\
+findings register (FINDINGS.tsv) & 2.1, 8.3, 8.5, 9, 10 & 1.2, 2.2, 3.1,
+5.4 & 1.3, 2, 3.3 & 2.1 \\
 bound zoo & 2.1, 5.2, 8.1, 8.2, 9 & 1.2, 2.2, 3.1 & 1.2, 2 & · \\
 portals & 9 & 2.2, 3.1 & 1.2, 2 & · \\
 zones & 9 & 2.2, 3.1 & 1.2, 2, 3.4 & 5 \\
@@ -738,11 +738,11 @@ handoff & 8, 8.3, 8.5, 11.3, 11.5 & 2.1 & · & 2.1, 3, 5 \\
 evidence labels & 2.1 & 1.2, 2.1, 2.2, 2.3, 5.2 & 1.2, 1.3 & 7 \\
 register classes & 5.5, 7, 8.4, 8.5, 9, 11.5, 13 & 1.1, 1.2, 2.2, 2.3, 6
 & 1.3 & 2.1 \\
-novelty search /\allowbreak{} gate & 4, 7, 9, 11.4, 12 & 2.5, 3.1, 6, 8,
-9, 10 & · & 1.3, 5 \\
+novelty search / gate & 4, 7, 9, 11.4, 12 & 2.5, 3.1, 6, 8, 9, 10 & · &
+1.3, 5 \\
 reproducibility & 4, 6, 9, 11.5 & 4.1, 7, 7.1 & · & · \\
-manifest /\allowbreak{} SHA-256 & 8.3, 9, 11.3 & 3.1, 4.4, 5.4, 7.1,
-7.2, 8 & 2 & 5 \\
+manifest / SHA-256 & 8.3, 9, 11.3 & 3.1, 4.4, 5.4, 7.1, 7.2, 8 & 2 &
+5 \\
 fixed-point CI check & 8.3, 9 & 2.2, 3.1, 8, 9 & 2 & 5 \\
 seat (AI lane) & 1.3, 2.1, 2.3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 8, 8.3, 9
 \ldots{} & 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, 4.4, 5.1, 5.2, 5.3, 5.4, 7.2
