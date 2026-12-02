@@ -40,7 +40,7 @@ def csvr(p):
     with open(ROOT / p, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 def git(*a):
-    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    return subprocess.run(["git", "-c", "core.quotepath=false", *a], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout.strip()
 SUB = str.maketrans("0123456789kKDNmjR", "₀₁₂₃₄₅₆₇₈₉ₖₖDNₘⱼR")
 def typo(s):
     """Register text is ASCII; print it with the paper glyphs (≤ ≥ → ≠, β₃, r₃, Erdős)."""
@@ -384,13 +384,14 @@ dot("fig_taxonomy", "\n".join(s) + "}")
 # Claims of P1 -> the evidence that checks them (Lean modules, certificate verifiers), from the Lean coverage table.
 cov = tsv("grok-dossier/lean-coverage/coverage.tsv")
 lean_def = defaultdict(set)
-for f in git("ls-files", "*.lean").split():
+for f in [p for p in git("ls-files", "*.lean").splitlines() if p]:
     if "/.lake/" in f:
         continue
     for m in re.finditer(r"^\s*(?:private\s+)?(?:theorem|lemma|def|abbrev)\s+([A-Za-z_][\w.']*)", (ROOT / f).read_text(encoding="utf-8", errors="replace"), re.M):
         lean_def[m.group(1).split(".")[-1]].add(f)
-NS_HINT = {"Cutoff23Plateau": "lean/Cutoff23Plateau.lean", "GrokStmt": "grok-dossier/lean-ci/proofs/", "GrokFinite": "grok-dossier/lean-core/", "Period78": "lab/cutoff22-lower/",
+NS_HINT = {"Cutoff23Plateau": "lean/Cutoff23Plateau.lean", "GrokStmt": "grok-dossier/lean-ci/proofs/", "GrokU": "grok-dossier/lean-ci/proofs/", "GrokFinite": "grok-dossier/lean-core/", "Period78": "lab/cutoff22-lower/",
            "Cutoff22Block": "lab/cutoff22-future/BlockInduction.lean", "GrokFV142Variants": "GrokFV142Variants.lean",
+           "MakerBreaker3AP": "lean/MakerBreaker3AP.lean", "Order64Abelian": "lean/Order64Abelian.lean",
            "FormalAudit": "FormalAudit.lean", "StrictPrefix28": "StrictPrefix28.lean", "FiveTermCutoffs": "FiveTermCutoffs.lean", "CyclicDensity": "CyclicDensity.lean"}
 def evidence_files(text):
     base = {Path(f).name: f for fs in lean_def.values() for f in fs}
