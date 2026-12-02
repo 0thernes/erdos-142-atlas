@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 157 |
+| `.lean` files indexed | 156 |
 | Lake projects | 3 |
 | Files in no Lake project | 38 |
-| `theorem` + `lemma` declarations | 2650 |
+| `theorem` + `lemma` declarations | 2649 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 37 |
@@ -42,7 +42,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | Project | Toolchain | Mathlib | Files | Declarations | `sorry` |
 | --- | --- | --- | --- | --- | --- |
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 68 | 1479 | 1 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 67 | 1478 | 1 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 18 | 220 | 0 |
 | _(no Lake project)_ | _(none)_ | yes | 38 | 443 | 61 |
 
@@ -135,14 +135,14 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/NegativeTamperTest.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | in project dir; not a declared lake target |
 | `lean/OppositeRegime.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib OppositeRegime) |
 | `lean/Order64Abelian.lean` | `lean` | `leanprover/lean4:v4.35.0` | 58 | 0 | no | lake target (lean_lib Order64Abelian) |
-| `lean/Order64AbelianExt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 111 | 0 | no | in project dir; not a declared lake target |
+| `lean/Order64AbelianExt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 111 | 0 | no | lake target (lean_lib Order64AbelianExt) |
 | `lean/Order64LRAT.lean` | `lean` | `leanprover/lean4:v4.35.0` | 42 | 0 | no | lake target (lean_lib Order64LRAT) |
 | `lean/PSDSeparation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 39 | 0 | no | lake target (lean_lib PSDSeparation) |
 | `lean/PSDSeparationTheory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib PSDSeparationTheory) |
 | `lean/ProgressionClauses.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib ProgressionClauses) |
 | `lean/RothEscape.lean` | `lean` | `leanprover/lean4:v4.35.0` | 48 | 0 | no | lake target (lean_lib RothEscape) |
-| `lean/RothEscapeD12.lean` | `lean` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | in project dir; not a declared lake target |
-| `lean/RothEscapeD13.lean` | `lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | in project dir; not a declared lake target |
+| `lean/RothEscapeD12.lean` | `lean` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib RothEscapeD12) |
+| `lean/RothEscapeD13.lean` | `lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | lake target (lean_lib RothEscapeD13) |
 | `lean/SA2DualSoundness.lean` | `lean` | `leanprover/lean4:v4.35.0` | 16 | 0 | no | lake target (lean_lib SA2DualSoundness) |
 | `lean/SatPrefixCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib SatPrefixCounter) |
 | `lean/SaturationCensusCriterion.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib SaturationCensusCriterion) |
@@ -150,11 +150,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/SaturationIncidence.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib SaturationIncidence) |
 | `lean/SheraliAdams1.lean` | `lean` | `leanprover/lean4:v4.35.0` | 35 | 0 | no | lake target (lean_lib SheraliAdams1) |
 | `lean/SheraliAdams1Certs.lean` | `lean` | `leanprover/lean4:v4.35.0` | 52 | 0 | no | lake target (lean_lib SheraliAdams1Certs) |
-| `lean/StrictPrefixCertEngine.lean` | `lean` | `leanprover/lean4:v4.35.0` | 42 | 0 | no | in project dir; not a declared lake target |
+| `lean/StrictPrefixCertEngine.lean` | `lean` | `leanprover/lean4:v4.35.0` | 42 | 0 | no | lake target (lean_lib StrictPrefixCertEngine) |
 | `lean/StrictPrefixReduction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 17 | 0 | no | lake target (lean_lib StrictPrefixReduction) |
 | `lean/VerifyAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
 | `lean/VerifyFiniteAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyFiniteAxioms) |
-| `lean/_bench_tmp.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
 | `neon4-dossier/lean/NegativeTamperTest.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
 | `neon4-dossier/lean/Neon4Erdos142.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Neon4Erdos142) |
 | `neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 16 | 0 | no | lake target (lean_lib Neon4Erdos142) |
@@ -345,6 +344,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 157 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 156 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

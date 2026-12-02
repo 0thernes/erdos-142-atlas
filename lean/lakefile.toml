@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "GrokMaxCardBitmaskExt", "GrokMaxCardBitmaskExt46", "GrokMaxCardBitmaskExtTable", "MaxCardFast", "MaxCardR4", "MaxCardR5", "MaxCardR6", "MaxCardHigherK", "MaxCardBitFast", "MaxCardBitFast47", "MaxCardBitFast48", "LratSoundness", "RothEscape", "SA2DualSoundness", "MakerBreaker3AP", "Order64Abelian", "LeanLRAT", "Order64LRAT", "Lasserre2Cert", "VerifyFiniteAxioms"]
+defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "StrictPrefixCertEngine", "RothEscapeD13", "RothEscapeD12", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "GrokMaxCardBitmaskExt", "GrokMaxCardBitmaskExt46", "GrokMaxCardBitmaskExtTable", "MaxCardFast", "MaxCardR4", "MaxCardR5", "MaxCardR6", "MaxCardHigherK", "MaxCardBitFast", "MaxCardBitFast47", "MaxCardBitFast48", "LratSoundness", "RothEscape", "SA2DualSoundness", "MakerBreaker3AP", "Order64Abelian", "Order64AbelianExt", "LeanLRAT", "Order64LRAT", "Lasserre2Cert", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -188,3 +188,15 @@ name = "Order64LRAT"
 
 [[lean_lib]]
 name = "Lasserre2Cert"
+
+[[lean_lib]]
+name = "StrictPrefixCertEngine"
+
+[[lean_lib]]
+name = "RothEscapeD13"
+
+[[lean_lib]]
+name = "RothEscapeD12"
+
+[[lean_lib]]
+name = "Order64AbelianExt"

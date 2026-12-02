@@ -99,7 +99,6 @@ lean/StrictPrefixCertEngine.lean	lean	leanprover/lean4:v4.35.0	no	42	0	0	no	yes
 lean/StrictPrefixReduction.lean	lean	leanprover/lean4:v4.35.0	no	17	0	0	no	yes
 lean/VerifyAxioms.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lean/VerifyFiniteAxioms.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
-lean/_bench_tmp.lean	lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
 neon4-dossier/lean/NegativeTamperTest.lean	neon4-dossier/lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
 neon4-dossier/lean/Neon4Erdos142.lean	neon4-dossier/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean	neon4-dossier/lean	leanprover/lean4:v4.35.0	no	16	0	0	no	yes

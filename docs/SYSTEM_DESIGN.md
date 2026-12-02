@@ -15,7 +15,7 @@ flowchart LR
   R --> D["Seat dossiers<br/>grok-dossier/, neon4-dossier/,<br/>opus-dossier/, mcode-lab/, google-ai-search/"]
   R --> P["papers/<br/>suite/ P1-P5, local-density/"]
   R --> W["white-paper/<br/>academic edition, 10 formats plus ZIP"]
-  R --> LN["lean/<br/>Lake project: cutoffs, MaxCardBitFast48/HigherK,<br/>MakerBreaker3AP, Order64Abelian/LRAT, LeanLRAT,<br/>LratSoundness, RothEscape, SA1/PSD/SA2/Lasserre2"]
+  R --> LN["lean/<br/>Lake project: cutoffs, MaxCardBitFast48/HigherK,<br/>MakerBreaker3AP, Order64Abelian/Ext/LRAT, LeanLRAT,<br/>LratSoundness, RothEscape/D12/D13, SA1/PSD/SA2/Lasserre2"]
   R --> SC["scripts/<br/>generators, gates, manifests,<br/>local-sync.ps1 / local-sync.sh"]
   R --> DOC["docs/<br/>standard documents, TERMINOLOGY.md, notation, ADRs,<br/>LEAN_INDEX.md, LEAN_FENCE.tsv"]
   R --> PR["Prior work kept in place<br/>erdos142-opus-computation/, erdos142-codex-computation/,<br/>research_notes/, tsotchke/"]

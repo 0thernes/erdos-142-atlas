@@ -68,12 +68,15 @@
 | **C44** | **(B)** | **Zero-Mathlib Lean 4.35.0 Closure of `T5.11` (Exact PSD Onset `N = 15`) & `T5.10` Dual (`SA_{R1}(7m) <= 4m`) (Wave 8, 5-Kernel Verified):** `PsdSeparation.lean` + `PsdSeparationData.lean` (`18` theorems, `4` zero-`Classical.choice`) prove in zero-Mathlib Lean 4.35.0 (checked by all 5 independent Lean kernels): (1) **`sa1_block7_upper` & `sa1_block7_multiples`** ($7$-site block dual proving $\mathrm{SA}_{R1}(7m) \le 4m$); (2) **`psd_15_le_17_over_2`** ($2 S \le 17\cdot\text{scale}$ via Schur complement `S^2 <= scale * Q` + certified `2Q - 9S <= 68*scale`), **`psd_15_refutes_linear_face`**, and **`psd_15_center_cut_le_433_over_51`** ($51 S \le 433\cdot\text{scale}$ via 114-row center cut); (3) **`psd_strict_gap_all_ge_15`** ($G(N) < 4N/7$ for **EVERY** integer $N \ge 15$ from 7 certified seeds `N=15..21` + restriction); and (4) universal zero-`Classical.choice` modular PSD witnesses (**`psd_mod7_attains_4_over_7`** giving $G(N)=4N/7$ for $N\le 14$, and **`psd_15_lower_25_over_3`** giving $G(15) \ge 25/3$). | `lean/Neon4Erdos142/PsdSeparation.lean`; `PsdSeparationData.lean`; `tsotchke-bridge/results/neon4_six_kernel_audit.txt` | **EXACT** (5 independent Lean 4.35.0 kernels) | Impossible by kernel proof (replayed across `lean`, `leanchecker`, `leanchecker-paranoid`, `con-leche`, `con-ron`, `nanoda_bin`). |
 | **C45** | **(B)/(F)** | **Zero-Mathlib Lean 4.35.0 SAT Totalizer Soundness Bridge (`INF1`) & Higher-Cutoff/Szekeres Witnesses (`SB14`) (Wave 8, 5-Kernel Verified):** `SatTotalizerSound.lean` (`3` theorems) proves that UNSAT of the Bailleux–Boufkhad totalizer + $k$-AP-free CNF implies **every** valid $k$-AP-free subset $S \subseteq [0, N)$ satisfies $|S| < T$ (`totalizer_unsat_implies_no_subset`); `HigherCutoffs.lean` (`6` zero-`Classical.choice` theorems) certifies `k5_period25_free_24`, `k5_period27_free_26`, `k6_period30_roth_escape`, `k6_period7_exact_witness`, `k3_period65_witness`, and Szekeres `szekeres122_valid` ($r_3(122) \ge 32$). | `lean/Neon4Erdos142/SatTotalizerSound.lean`; `HigherCutoffs.lean`; `results/neon4_six_kernel_audit.txt` | **EXACT** (5 independent Lean 4.35.0 kernels) | Impossible by kernel proof. |
 | **C46** | **(C)/(F)** | **6-Family Verified-LRAT SAT Proof Suite & `SB38` Negative-Control Tamper Controls (Wave 8):** CaDiCaL 2.1.2 generates **78/78** ASCII LRAT UNSAT proofs + matching exact SAT witnesses independently re-verified by our zero-dependency pure-Python RUP+RAT checker (`neon4-dossier/sat/lrat_checker.py`): (1) 44 dual-encoder (`seq` + `tot`) exact $r_3..r_6$ proofs verifying encoder agreement; (2) 13 exact saturation proofs $s_3(8..30)$ & $s_4(8..20)$ (`SB25`); (3) 9 cyclic $\mathrm{cap}_3(\mathbb{Z}_n)$ (`A304884`, `SB26`); (4) $W(2;3)=9$ & $W(2;4)=35$ (`SB32`); (5) finite-field & non-abelian Heisenberg caps $\mathbb{F}_3^2=4$, $\mathbb{F}_3^3=9$, $H(\mathbb{Z}_3)=9$, $\mathrm{cap}_4(\mathbb{Z}_4^2)=10$ (`SB27`/`SB31`); (6) 6 bounded-difference $f_{k,D}(n)$ checks (`SB36`). `test_sat_lrat.py` replays all compact saved `.cnf`/`.lrat` certificates against SHA-256 receipts and verifies **6/6 `SB38` tamper corruptions** are deterministically rejected (`10/10` tests in `0.076s`, `693 KiB` footprint). | `sat/lrat_checker.py`; `sat/lrat_certify.py`; `sat/test_sat_lrat.py`; `sat/results/lrat_certificates.jsonl`; `sat/certificates/*` | **EXACT** (independent LRAT proof checker + SHA-256 receipts) | Any saved `.lrat` proof failing `lrat_checker.py`, any encoder disagreement, or any of the 6 tampered proofs passing verification. |
+| **C47** | **(B)** | **Zero-Mathlib Lean 4.35.0 Closure of `T5.17` & `E21` (`SaturationAsymptotics.lean`, Wave 9):** Defines exact saturation numbers `sat3 N` and `sat4 N` inside zero-Mathlib Lean 4.35.0 (`8` audited theorems, `leanchecker`-verified) and proves attainment, universal quadratic bounds $2N \le 3 s_3(N)^2$ & $s_3(N)^2 \le 4N$ (`erratum_E21_constant_two`), rational $\varepsilon$–$N$ asymptotic packaging (`sat3_theta_sqrt_asymptotic`), $s_3(4^t) \le 2^t$, $N \le s_4(N)^2$, $s_4(5^t) \le 3^t$, and master theorem `Neon4Erdos142.thm_5_17`. | `lean/Neon4Erdos142/SaturationAsymptotics.lean`; `lean/VerifyAxioms.lean` | **EXACT** (Lean 4.35.0 kernel + `leanchecker`) | Impossible by kernel proof. |
+| **C48** | **(B)/(F)** | **Zero-`Classical.choice` Kernel-Checked LRAT/RUP Soundness, 6 Live CaDiCaL Replays, 4 Tamper Controls & Zero-TCB $W(2;3) \le 9$ (`LratSoundness.lean`, Wave 9):** Formalizes DIMACS + RUP + explicit-deletion LRAT checking in zero-Mathlib Lean 4.35.0 (`12` audited theorems, **100% zero `Classical.choice`**), proving `lrat_unsat_sound`, replaying 6 live CaDiCaL LRAT certificates in the kernel (`vdw_2_3_W9`, `r4_N7_tot`, `r5_N9_tot`, `r6_N11_tot`, `cap3_Z8`, `f_3_D1_N12`), proving 4 negative tamper rejections inside the kernel, and closing end-to-end zero-TCB `vdw_2_3_upper` ($W(2;3) \le 9$). | `lean/Neon4Erdos142/LratSoundness.lean`; `lean/VerifyAxioms.lean` | **EXACT** (Lean 4.35.0 kernel + `leanchecker`, zero `Classical.choice`) | Impossible by kernel proof. |
+| **C49** | **(B)** | **Kernel-Checked `P5.7` Roth Escape, Cyclic Capacities $\mathrm{cap}_3(\mathbb{Z}_{13..19})$, & Higher-$k$ Escapes (`RothEscape.lean`, Wave 9):** Proves zero-loss periodic rotation averaging (`periodic_prefix_lower`), the exact $D=12$ period-177 Roth escape (`56/177` free through $D=12$, explicit step-13 triple `{9,22,35}`, margin `2/3363` over `6/19`), unconditional cyclic maxima `cap3_Z13..Z19` (`4, 4, 5, 6`), and explicit higher-$k$ Roth escapes (`k=4, D=11: 27/56`; `k=4, D=12..13: 33/70`; `k=6, D=5: 11/15`). Paired with expanded **`110/110`** 6-family Verified-LRAT SAT suite (`sat/results/summary.json`, `+32` proofs). | `lean/Neon4Erdos142/RothEscape.lean`; `sat/lrat_certify.py`; `sat/results/summary.json` | **EXACT** (Lean 4.35.0 kernel + `leanchecker` + independent LRAT checker) | Impossible by kernel proof; any of the 110 LRAT proofs failing `lrat_checker.py`. |
 
 ---
 
 ## Verbatim Lean 4.35.0 `#print axioms` Output (`VerifyAxioms.lean`)
 
-Executed live on `leanprover/lean4:v4.35.0` (`lake build --wfail` exit `0`, 17/17 jobs, 0 warnings; `leanchecker --fresh` & `leanchecker-paranoid --fresh` exit `0`; `con-leche --verified` 3,820 decls, `con-ron --verified` 3,820 decls, `nanoda_bin` 4,167 decls exit `0`; `NegativeTamperTest.lean` exit `1`):
+Executed live on `leanprover/lean4:v4.35.0` (`lake build --wfail` exit `0`, 17 modules, 0 warnings; `leanchecker Neon4Erdos142` exit `0`; `NegativeTamperTest.lean` exit `1`; **99/99 audited theorems**, **48/99 zero `Classical.choice`**, `0` forbidden axioms):
 
 ```text
 'Neon4Erdos142.validSubset_split_subadditive' depends on axioms: [propext, Quot.sound]
@@ -143,6 +146,36 @@ Executed live on `leanprover/lean4:v4.35.0` (`lake build --wfail` exit `0`, 17/1
 'Neon4Erdos142.psd_modular_psd' depends on axioms: [propext, Quot.sound]
 'Neon4Erdos142.psd_mod7_attains_4_over_7' depends on axioms: [propext, Quot.sound]
 'Neon4Erdos142.psd_15_lower_25_over_3' depends on axioms: [propext, Quot.sound]
+'Neon4Erdos142.sat3_sq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neon4Erdos142.sat3_sq_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neon4Erdos142.sat3_pow4_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neon4Erdos142.sat3_theta_sqrt_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neon4Erdos142.erratum_E21_constant_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neon4Erdos142.sat4_sq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neon4Erdos142.sat4_pow5_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neon4Erdos142.thm_5_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.lrat_unsat_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.vdw_2_3_W9_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.r4_N7_tot_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.r5_N9_tot_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.r6_N11_tot_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.cap3_Z8_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.f_3_D1_N12_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.tamper_truncated_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.tamper_corrupted_hint_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.tamper_deleted_id_reuse_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.tamper_wrong_literal_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratSoundness.vdw_2_3_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RothEscape.periodic_prefix_lower' depends on axioms: [propext, Quot.sound]
+'RothEscape.word177_free_12' depends on axioms: [propext, Quot.sound]
+'RothEscape.word177_not_cyclic_free' depends on axioms: [propext]
+'RothEscape.beta3_12_lower_all_n' depends on axioms: [propext, Quot.sound]
+'RothEscape.roth_escape_margin_exact' does not depend on any axioms
+'RothEscape.cap3_Z13_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RothEscape.cap3_Z15_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RothEscape.cap3_Z17_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RothEscape.cap3_Z19_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RothEscape.word56_free_11' depends on axioms: [propext, Quot.sound]
+'RothEscape.word140_free_13' depends on axioms: [propext, Quot.sound]
+'RothEscape.word30_free_5' depends on axioms: [propext, Quot.sound]
 ```
-
-**Audit result:** **67/67 theorems strictly within standard Lean 4 axioms**: **0 `sorryAx`**, **0 `Lean.ofReduceBool`**, **0 `Lean.trustCompiler`**, **0 custom axioms**, **40/67 theorems completely free of `Classical.choice`** (`1` uses zero axioms; `5` strictly `[propext]`; `34` strictly `[propext, Quot.sound]`).

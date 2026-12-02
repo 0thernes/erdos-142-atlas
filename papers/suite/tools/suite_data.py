@@ -391,8 +391,9 @@ for f in [p for p in git("ls-files", "*.lean").splitlines() if p]:
         lean_def[m.group(1).split(".")[-1]].add(f)
 NS_HINT = {"Cutoff23Plateau": "lean/Cutoff23Plateau.lean", "GrokStmt": "grok-dossier/lean-ci/proofs/", "GrokU": "grok-dossier/lean-ci/proofs/", "GrokThm517": "grok-dossier/lean-ci/proofs/GrokThm517.lean", "GrokConstants": "grok-dossier/lean-ci/proofs/GrokConstants.lean", "GrokProp515": "grok-dossier/lean-ci/proofs/GrokProp515.lean", "GrokSaturation": "grok-dossier/lean-ci/proofs/GrokSaturation.lean", "GrokFinite": "grok-dossier/lean-core/", "Period78": "lab/cutoff22-lower/",
            "Cutoff22Block": "lab/cutoff22-future/BlockInduction.lean", "GrokFV142Variants": "GrokFV142Variants.lean",
-           "MakerBreaker3AP": "lean/MakerBreaker3AP.lean", "Order64Abelian": "lean/Order64Abelian.lean", "Order64LRAT": "lean/Order64LRAT.lean", "LeanLRAT": "lean/LeanLRAT.lean", "Lasserre2Cert": "lean/Lasserre2Cert.lean",
-           "StrictPrefixReduction": "lean/StrictPrefixReduction.lean", "OppositeRegime": "lean/OppositeRegime.lean",
+           "MakerBreaker3AP": "lean/MakerBreaker3AP.lean", "Order64Abelian": "lean/Order64Abelian.lean", "Order64AbelianExt": "lean/Order64AbelianExt.lean", "Order64LRAT": "lean/Order64LRAT.lean", "LeanLRAT": "lean/LeanLRAT.lean", "Lasserre2Cert": "lean/Lasserre2Cert.lean",
+           "StrictPrefixReduction": "lean/StrictPrefixReduction.lean", "StrictPrefixCertEngine": "lean/StrictPrefixCertEngine.lean", "RothEscapeD13": "lean/RothEscapeD13.lean", "RothEscapeD12": "lean/RothEscapeD12.lean", "OppositeRegime": "lean/OppositeRegime.lean",
+           "Neon4Erdos142": "neon4-dossier/lean/Neon4Erdos142/",
            "SheraliAdams1": "lean/SheraliAdams1Certs.lean", "PSDSeparation": "lean/PSDSeparation.lean",
            "MaxCardBitmask": "lean/MaxCardBitmask.lean", "MaxCardBitFast": "lean/MaxCardBitFast.lean", "MaxCardBitFast47": "lean/MaxCardBitFast47.lean", "MaxCardBitFast48": "lean/MaxCardBitFast48.lean", "MaxCardHigherK": "lean/MaxCardHigherK.lean",
            "SA2DualSoundness": "lean/SA2DualSoundness.lean", "LratSoundness": "lean/LratSoundness.lean", "RothEscape": "lean/RothEscape.lean",

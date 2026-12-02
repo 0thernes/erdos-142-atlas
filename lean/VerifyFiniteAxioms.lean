@@ -22,6 +22,14 @@ import MaxCardBitFast47
 import MaxCardBitFast48
 import LratSoundness
 import RothEscape
+import StrictPrefixCertEngine
+import RothEscapeD13
+import RothEscapeD12
+import Order64Abelian
+import Order64AbelianExt
+import LeanLRAT
+import Order64LRAT
+import Lasserre2Cert
 import SA2DualSoundness
 
 -- These reports distinguish core reductions from the classical foundations of the general lemmas.
@@ -165,3 +173,35 @@ import SA2DualSoundness
 #print axioms SA2DualSoundness.sa2_ge_half_le_16
 #print axioms SA2DualSoundness.sa2_below_half_all_ge_17
 #print axioms SA2DualSoundness.sa2_limiting_density_26
+
+-- Unconditional P1 Proposition 5.7 (D=12 Roth escape) and full Raff-Zeilberger ladder β₃(1..18)
+#print axioms StrictPrefixCertEngine.affine_bound_of_bst
+#print axioms StrictPrefixCertEngine.density_D11
+#print axioms RothEscapeD13.density_D13_to_D18
+#print axioms RothEscapeD13.max_cyclic_density_ge_13
+#print axioms RothEscapeD12.density_D12
+#print axioms RothEscapeD12.beta3_ladder_1_to_18
+#print axioms RothEscapeD12.cyclic_attained_except_12
+#print axioms RothEscapeD12.prop_5_7_roth_escape
+
+-- Dual independent zero-Mathlib kernel proofs for 7 of 11 order-64 abelian groups + Z_64 ≤ 26
+#print axioms Order64Abelian.z2_doubling
+#print axioms Order64Abelian.cyclic_index2_upper
+#print axioms Order64AbelianExt.upper_Z32_13
+#print axioms Order64AbelianExt.exact_Z2xZ32
+#print axioms Order64AbelianExt.upper_Z64_26
+#print axioms Order64AbelianExt.upper_Z4xZ8_16
+#print axioms Order64AbelianExt.exact_Z2xZ4xZ8
+#print axioms Order64AbelianExt.seven_of_eleven_order64
+#print axioms LeanLRAT.lrat_unsat_sound
+#print axioms Order64LRAT.exact_Z2xZ32
+#print axioms Order64LRAT.exact_Z2xZ4xZ8
+#print axioms Order64LRAT.upper_Z64_26
+
+-- Order-2 Lasserre soundness, live N=8/10 separation certificates, and N ≥ 17 block cover
+#print axioms Lasserre2Cert.lasserre2_gram_sound
+#print axioms Lasserre2Cert.l2_strict_sep_sa1_8
+#print axioms Lasserre2Cert.l2_strict_sep_sa2_10
+#print axioms Lasserre2Cert.lasserre2_ge_half_le_16
+#print axioms Lasserre2Cert.lasserre2_below_half_all_ge_17
+#print axioms Lasserre2Cert.lasserre2_limiting_density_23
