@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lean 4 source index for the Erdos #142 Atlas.
+"""Lean 4 source index for the Erdős #142 Atlas.
 
 Scans every .lean file in the working tree and records, per file:
 
@@ -175,13 +175,25 @@ def discover_projects(root):
     return projects
 
 
-def module_paths(project):
-    """Map repo-relative module path -> build target description for a project."""
+def module_paths(project, root):
+    """Map repo-relative module path -> build target description for a project.
+
+    Keys are relative to the repository root, not to the project directory:
+    a Lake library may declare a srcDir outside its own project (the "lean"
+    project points at ../lab/...), and those modules are still repo paths.
+    """
     base = project["dir"].resolve()
+    repo = Path(root).resolve()
     modules = {}
 
     def resolve(src_dir):
         return (base / src_dir).resolve() if src_dir else base
+
+    def repo_relative(path):
+        try:
+            return path.resolve().relative_to(repo).as_posix()
+        except ValueError:
+            return None
 
     for lib in project["libs"]:
         name = lib.get("name", "")
@@ -189,29 +201,24 @@ def module_paths(project):
             continue
         src = resolve(lib.get("srcDir", ""))
         root_file = (src / (name + ".lean")).resolve()
-        try:
-            modules[root_file.relative_to(base).as_posix()] = "lean_lib " + name
-        except ValueError:
-            pass
+        rel = repo_relative(root_file)
+        if rel:
+            modules[rel] = "lean_lib " + name
         sub = src / name
         if sub.is_dir():
             for candidate in sorted(sub.rglob("*.lean")):
-                try:
-                    rel = candidate.resolve().relative_to(base).as_posix()
-                except ValueError:
-                    continue
-                modules.setdefault(rel, "lean_lib " + name)
+                rel = repo_relative(candidate)
+                if rel:
+                    modules.setdefault(rel, "lean_lib " + name)
     for exe in project["exes"]:
         root_name = exe.get("root") or exe.get("name", "")
         if not root_name:
             continue
         src = resolve(exe.get("srcDir", ""))
         root_file = (src / (root_name + ".lean")).resolve()
-        try:
-            rel = root_file.relative_to(base).as_posix()
-        except ValueError:
-            continue
-        modules.setdefault(rel, "lean_exe " + exe.get("name", root_name))
+        rel = repo_relative(root_file)
+        if rel:
+            modules.setdefault(rel, "lean_exe " + exe.get("name", root_name))
     return modules
 
 
@@ -353,6 +360,7 @@ def enumerate_lean_files(root):
 CI_DRIVERS = (
     ".github/workflows/ci.yml",
     "grok-dossier/lean-ci/run_all.sh",
+    "grok-dossier/lean-core/run.sh",
     "scripts/verify_frontier_lean.py",
 )
 
@@ -378,17 +386,36 @@ def ci_driver_info(root, projects):
                 if ident in driver:
                     toolchain = value
                     break
-        info[driver] = {"text": text, "toolchain": toolchain}
+        info[driver] = {
+            "text": text,
+            "toolchain": toolchain,
+            "dir": path.parent.relative_to(root).as_posix(),
+        }
     return info
 
 
-def ci_references(driver_text, relative):
-    """True when a CI driver mentions the file (path suffix match)."""
+def ci_references(driver_text, relative, all_paths, driver_dir):
+    """True when a CI driver mentions the file.
+
+    A path suffix of at least two components is accepted.  A bare basename is
+    accepted only when that basename is unique among the indexed files, or
+    when the candidate lives in the driver's own directory - so a driver that
+    says "TamperMustFail.lean" is credited with the copy next to it and not
+    with the other copy of the same name.
+    """
     parts = Path(relative).parts
-    for index in range(len(parts)):
+    for index in range(len(parts) - 1):
         if "/".join(parts[index:]) in driver_text:
             return True
-    return False
+    if len(parts) == 1:
+        return parts[0] in driver_text
+    basename = parts[-1]
+    if basename not in driver_text:
+        return False
+    siblings = [other for other in all_paths if Path(other).name == basename]
+    if len(siblings) == 1:
+        return True
+    return "/".join(parts[:-1]) == driver_dir
 
 
 # ------------------------------------------------------- recorded evidence ----
@@ -473,7 +500,9 @@ def project_of(relative, projects, modules):
 
 
 def build_records(root, files, projects):
-    modules = {project["ident"]: module_paths(project) for project in projects}
+    modules = {
+        project["ident"]: module_paths(project, root) for project in projects
+    }
     drivers = ci_driver_info(root, projects)
     records = []
     for relative in files:
@@ -495,6 +524,7 @@ def build_records(root, files, projects):
             "ci": "",
             "note": "",
             "readable": True,
+            "comment_only": False,
         }
         path = root / relative
         try:
@@ -510,7 +540,9 @@ def build_records(root, files, projects):
             records.append(record)
             continue
 
-        facts = analyse_source(mask_noncode(text))
+        masked = mask_noncode(text)
+        record["comment_only"] = not masked.strip()
+        facts = analyse_source(masked)
         record["mathlib"] = facts["mathlib"]
         record["formal_conjectures"] = facts["formal_conjectures"]
         record["declaration_count"] = len(facts["declarations"])
@@ -521,6 +553,8 @@ def build_records(root, files, projects):
         record["admits"] = facts["admits"]
 
         notes = []
+        if record["comment_only"]:
+            notes.append("no code: every line is inside a block or line comment")
         if target:
             notes.append("lake target (" + target + ")")
         elif record["in_lake_project"]:
@@ -538,7 +572,7 @@ def build_records(root, files, projects):
         if not record["in_lake_project"]:
             hits = []
             for driver, details in drivers.items():
-                if ci_references(details["text"], relative):
+                if ci_references(details["text"], relative, files, details["dir"]):
                     token = details["toolchain"] or "toolchain not pinned here"
                     hits.append(driver + " (" + token + ")")
             record["ci"] = "; ".join(hits)
@@ -589,7 +623,7 @@ def render_markdown(records, projects, recorded_axioms):
     out = []
     add = out.append
 
-    add("# Lean Source Index - Erdos #142 Atlas")
+    add("# Lean Source Index - Erdős #142 Atlas")
     add("")
     add("## What this index is")
     add("")
@@ -836,6 +870,23 @@ def render_markdown(records, projects, recorded_axioms):
                     + " |"
                 )
     add("")
+    add("## Files with no code")
+    add("")
+    comment_only = [record for record in records if record["comment_only"]]
+    if not comment_only:
+        add("Every indexed file contains at least one line of Lean code.")
+    else:
+        add(
+            str(len(comment_only))
+            + " file(s) contain no Lean code at all: every line sits inside a "
+            "block comment or a line comment. Text that looks like a theorem "
+            "or a " + q("sorry") + " in such a file is not Lean code, so this "
+            "index counts neither."
+        )
+        add("")
+        for record in comment_only:
+            add("- " + q(record["path"]))
+    add("")
     add("## Files not in any Lake project")
     add("")
     if not loose:
@@ -856,7 +907,9 @@ def render_markdown(records, projects, recorded_axioms):
             + q("grok-dossier/lean-ci/run_all.sh")
             + " under the "
             + q("grok-dossier/lean-ci")
-            + " toolchain, or by "
+            + " toolchain, by "
+            + q("grok-dossier/lean-core/run.sh")
+            + ", or by "
             + q("scripts/verify_frontier_lean.py")
             + ". Being outside a Lake project means no "
             + q("lakefile.toml")
@@ -946,6 +999,13 @@ def render_markdown(records, projects, recorded_axioms):
         + " evidence files. A declaration with no recorded report is marked "
         "*not recorded*, which is not the same as *axiom-free*."
     )
+    add(
+        "- A recorded axiom report is matched by **declaration name**, not by "
+        "file. The same name can appear in more than one file with different "
+        "proofs, so the report may describe a different file's version of "
+        "that declaration. Each row names the evidence file it came from; "
+        "check that file before relying on the report."
+    )
     add("")
     add("## Provenance")
     add("")
@@ -979,7 +1039,7 @@ def render_markdown(records, projects, recorded_axioms):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Index every Lean source file in the Erdos #142 Atlas."
+        description="Index every Lean source file in the Erdős #142 Atlas."
     )
     parser.add_argument(
         "--root",

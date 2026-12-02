@@ -1,4 +1,4 @@
-# Lean Source Index - Erdos #142 Atlas
+# Lean Source Index - Erdős #142 Atlas
 
 ## What this index is
 
@@ -26,7 +26,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | --- | --- |
 | `.lean` files indexed | 97 |
 | Lake projects | 3 |
-| Files in no Lake project | 45 |
+| Files in no Lake project | 38 |
 | `theorem` + `lemma` declarations | 1039 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
@@ -42,9 +42,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | Project | Toolchain | Mathlib | Files | Declarations | `sorry` |
 | --- | --- | --- | --- | --- | --- |
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 15 | 237 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 24 | 202 | 1 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 31 | 242 | 1 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 13 | 117 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 45 | 483 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 38 | 443 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lean` requires: none
@@ -69,53 +69,60 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `grok-dossier/lean-ci/proofs/GrokStatements.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 8 | 0 | yes | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokThm55.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 3 | 0 | no | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokU.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 78 | 0 | yes | in project dir; not a declared lake target |
-| `lean/BlockTransfer.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | in project dir; not a declared lake target |
-| `lean/CertificateGap.lean` | `lean` | `leanprover/lean4:v4.35.0` | 23 | 0 | no | in project dir; not a declared lake target |
-| `lean/Cutoff19Plateau.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | in project dir; not a declared lake target |
-| `lean/Cutoff22Induction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | in project dir; not a declared lake target |
-| `lean/Cutoff23Plateau.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | in project dir; not a declared lake target |
-| `lean/Cutoff27Period35.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | in project dir; not a declared lake target |
-| `lean/Cutoff27Period54.lean` | `lean` | `leanprover/lean4:v4.35.0` | 24 | 0 | no | in project dir; not a declared lake target |
-| `lean/CutoffWindow.lean` | `lean` | `leanprover/lean4:v4.35.0` | 17 | 0 | no | in project dir; not a declared lake target |
+| `lab/atlas_review_20261130/CutoffDensity.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib CutoffDensity) |
+| `lab/cutoff22-23-55/Cutoff22Replay.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_exe cutoff22_replay) |
+| `lab/cutoff22-future/BlockInduction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib BlockInduction) |
+| `lab/cutoff22-future/Compression.lean` | `lean` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | lake target (lean_lib Compression) |
+| `lab/cutoff22-future/ReplayBlocks.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_exe replay_blocks) |
+| `lab/cutoff22-lower/Period78.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib Period78) |
+| `lab/witness211/Witness211.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib Witness211) |
+| `lean/BlockTransfer.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib BlockTransfer) |
+| `lean/CertificateGap.lean` | `lean` | `leanprover/lean4:v4.35.0` | 23 | 0 | no | lake target (lean_lib CertificateGap) |
+| `lean/Cutoff19Plateau.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Cutoff19Plateau) |
+| `lean/Cutoff22Induction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Cutoff22Induction) |
+| `lean/Cutoff23Plateau.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib Cutoff23Plateau) |
+| `lean/Cutoff27Period35.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib Cutoff27Period35) |
+| `lean/Cutoff27Period54.lean` | `lean` | `leanprover/lean4:v4.35.0` | 24 | 0 | no | lake target (lean_lib Cutoff27Period54) |
+| `lean/CutoffWindow.lean` | `lean` | `leanprover/lean4:v4.35.0` | 17 | 0 | no | lake target (lean_lib CutoffWindow) |
 | `lean/Debug.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
-| `lean/Erdos142Patched.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 1 | no | in project dir; not a declared lake target |
+| `lean/Erdos142Patched.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 1 | no | lake target (lean_lib Erdos142Patched) |
 | `lean/ExportG2Counter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
 | `lean/ExportProgressionClauses.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
-| `lean/FiniteFrontier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | in project dir; not a declared lake target |
-| `lean/G2SequentialCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | in project dir; not a declared lake target |
-| `lean/GapHistory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | in project dir; not a declared lake target |
-| `lean/IntervalLaws.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | in project dir; not a declared lake target |
-| `lean/IntervalMaximum.lean` | `lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | in project dir; not a declared lake target |
-| `lean/ProgressionClauses.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | in project dir; not a declared lake target |
-| `lean/SatPrefixCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | in project dir; not a declared lake target |
-| `lean/SaturationCensusCriterion.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
-| `lean/SaturationEndpoints.lean` | `lean` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | in project dir; not a declared lake target |
-| `lean/SaturationIncidence.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | in project dir; not a declared lake target |
+| `lean/FiniteFrontier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib FiniteFrontier) |
+| `lean/G2SequentialCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib G2SequentialCounter) |
+| `lean/GapHistory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib GapHistory) |
+| `lean/IntervalLaws.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib IntervalLaws) |
+| `lean/IntervalMaximum.lean` | `lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib IntervalMaximum) |
+| `lean/ProgressionClauses.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib ProgressionClauses) |
+| `lean/SatPrefixCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib SatPrefixCounter) |
+| `lean/SaturationCensusCriterion.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib SaturationCensusCriterion) |
+| `lean/SaturationEndpoints.lean` | `lean` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | lake target (lean_lib SaturationEndpoints) |
+| `lean/SaturationIncidence.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib SaturationIncidence) |
 | `lean/VerifyAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
-| `lean/VerifyFiniteAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lean/VerifyFiniteAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyFiniteAxioms) |
 | `neon4-dossier/lean/NegativeTamperTest.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
-| `neon4-dossier/lean/Neon4Erdos142.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
-| `neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 16 | 0 | no | in project dir; not a declared lake target |
-| `neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | in project dir; not a declared lake target |
-| `neon4-dossier/lean/Neon4Erdos142/Core.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | in project dir; not a declared lake target |
-| `neon4-dossier/lean/Neon4Erdos142/ExactWitnesses.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | in project dir; not a declared lake target |
-| `neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | in project dir; not a declared lake target |
-| `neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 3 | 0 | no | in project dir; not a declared lake target |
-| `neon4-dossier/lean/Neon4Erdos142/Reductions.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | in project dir; not a declared lake target |
-| `neon4-dossier/lean/Neon4Erdos142/Saturation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | in project dir; not a declared lake target |
-| `neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | in project dir; not a declared lake target |
-| `neon4-dossier/lean/Neon4Erdos142/TranscriptUnstudiedAudits.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 28 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 16 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/Core.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/ExactWitnesses.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 3 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/Reductions.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/Saturation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/TranscriptUnstudiedAudits.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 28 | 0 | no | lake target (lean_lib Neon4Erdos142) |
 | `neon4-dossier/lean/VerifyAxioms.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
 | `docs/research/HistoricalFindings.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142BridgeA.lean` | _(none)_ | _(none)_ | 14 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142BridgeB.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | _(none)_ | _(none)_ | 14 | 7 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean` | _(none)_ | _(none)_ | 12 | 1 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | _(none)_ | _(none)_ | 14 | 7 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `grok-dossier/lean-core/GrokFinite.lean` | _(none)_ | _(none)_ | 70 | 0 | no | not in any Lake project |
-| `grok-dossier/lean-core/GrokWitness.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
-| `grok-dossier/lean-core/TamperMustFail.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean` | _(none)_ | _(none)_ | 12 | 1 | yes | not in any Lake project |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | _(none)_ | _(none)_ | 14 | 7 | yes | not in any Lake project |
+| `grok-dossier/lean-core/GrokFinite.lean` | _(none)_ | _(none)_ | 70 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
+| `grok-dossier/lean-core/GrokWitness.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
+| `grok-dossier/lean-core/TamperMustFail.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
 | `grok-dossier/tsotchke-lab/moonlab/RosenbergAP3.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/CutoffDoubling.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/astra_heisenberg/CosetCounterexample.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
@@ -123,22 +130,15 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/astra_heisenberg/FiveTerm.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/astra_heisenberg/FiveTermIncrements.lean` | _(none)_ | _(none)_ | 26 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/astra_heisenberg/OddCoordinates.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
-| `lab/atlas_review_20261130/CutoffDensity.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/CyclicDensity.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/FiveTermCutoffs.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/StrictPrefix28.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/ReturnCone.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/WalkRankings.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
-| `lab/cutoff22-23-55/Cutoff22Replay.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
-| `lab/cutoff22-future/BlockInduction.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
-| `lab/cutoff22-future/Compression.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
-| `lab/cutoff22-future/ReplayBlocks.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
-| `lab/cutoff22-lower/Period78.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
 | `lab/sparse_formal/FormulaAudit.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project; imports FormalConjectures; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `lab/sparse_formal/LocalWindows.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/sparse_formal/OneThreeDensity.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/witness211/Witness211.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
-| `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | _(none)_ | _(none)_ | 0 | 0 | no | no code: every line is inside a block or line comment; not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Vacuity.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Variants.lean` | _(none)_ | _(none)_ | 2 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -221,9 +221,15 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 52 | `theorem` `LB.LB_T001_upper_of_unsat` | _not recorded by the repository_ |
 | `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 61 | `theorem` `LB.LB_T003_density_of_affine` | _not recorded by the repository_ |
 
+## Files with no code
+
+1 file(s) contain no Lean code at all: every line sits inside a block comment or a line comment. Text that looks like a theorem or a `sorry` in such a file is not Lean code, so this index counts neither.
+
+- `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean`
+
 ## Files not in any Lake project
 
-45 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+38 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -231,12 +237,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `erdos142-opus-computation/lean_drafts/FV142BridgeA.lean` | 14 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142BridgeB.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 14 | 7 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean` | 12 | 1 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 14 | 7 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `grok-dossier/lean-core/GrokFinite.lean` | 70 | 0 | no | _not referenced by a CI driver_ |
-| `grok-dossier/lean-core/GrokWitness.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
-| `grok-dossier/lean-core/TamperMustFail.lean` | 1 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean` | 12 | 1 | yes | _not referenced by a CI driver_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean` | 16 | 0 | yes | _not referenced by a CI driver_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 14 | 7 | yes | _not referenced by a CI driver_ |
+| `grok-dossier/lean-core/GrokFinite.lean` | 70 | 0 | no | grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
+| `grok-dossier/lean-core/GrokWitness.lean` | 6 | 0 | no | grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
+| `grok-dossier/lean-core/TamperMustFail.lean` | 1 | 0 | no | grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
 | `grok-dossier/tsotchke-lab/moonlab/RosenbergAP3.lean` | 5 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/CutoffDoubling.lean` | 2 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/astra_heisenberg/CosetCounterexample.lean` | 11 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
@@ -244,21 +250,14 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/astra_heisenberg/FiveTerm.lean` | 12 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/astra_heisenberg/FiveTermIncrements.lean` | 26 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/astra_heisenberg/OddCoordinates.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
-| `lab/atlas_review_20261130/CutoffDensity.lean` | 5 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/CyclicDensity.lean` | 8 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/FiveTermCutoffs.lean` | 14 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/StrictPrefix28.lean` | 9 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/ReturnCone.lean` | 5 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/WalkRankings.lean` | 7 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
-| `lab/cutoff22-23-55/Cutoff22Replay.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
-| `lab/cutoff22-future/BlockInduction.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
-| `lab/cutoff22-future/Compression.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
-| `lab/cutoff22-future/ReplayBlocks.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
-| `lab/cutoff22-lower/Period78.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sparse_formal/FormulaAudit.lean` | 9 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `lab/sparse_formal/LocalWindows.lean` | 4 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/sparse_formal/OneThreeDensity.lean` | 24 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/witness211/Witness211.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | 0 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Vacuity.lean` | 12 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -282,6 +281,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 - The enclosing declaration of a `sorry` is resolved with an indentation stack, so it is the innermost declaration open at that point. It is a good approximation, not a parse.
 - Toolchain versions are read from each project's `lean-toolchain` file. They say which compiler the project pins, not which compiler was actually available when the recorded results were produced.
 - Recorded axiom status is only what the repository already wrote down, in `*.log` / `*.txt` evidence files. A declaration with no recorded report is marked *not recorded*, which is not the same as *axiom-free*.
+- A recorded axiom report is matched by **declaration name**, not by file. The same name can appear in more than one file with different proofs, so the report may describe a different file's version of that declaration. Each row names the evidence file it came from; check that file before relying on the report.
 
 ## Provenance
 

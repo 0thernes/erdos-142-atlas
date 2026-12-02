@@ -100,7 +100,7 @@ builtin_check() {
       fi
       if [ -n "$big" ]; then D="file over 5 MB: ${big#./}"; return; fi
       if grep -Eq '(^|/)(node_modules|target|__pycache__|\.venv|venv|\.next|coverage)/|(^|/)\.env$' "$FILES"; then D="build output, dependencies or .env tracked"; return; fi
-      if [ -s "$TMP/scan.z" ] && xargs -0 grep -EIl -- '(^|[^A-Za-z0-9_])AKIA[0-9A-Z]{16}($|[^A-Za-z0-9_])|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9_-]{32,}|xox[baprs]-[A-Za-z0-9-]{10,}' < "$TMP/scan.z" 2>/dev/null | head -n1 | grep -q .; then D="possible secret found (run gitleaks for detail)"; return; fi
+      if [ -s "$TMP/scan.z" ] && xargs -0 grep -EIl -- '(^|[^A-Za-z0-9_])AKIA[0-9A-Z]{16}($|[^A-Za-z0-9_])|-----BEGIN [A-Z ]*PRIVATE KEY-----|(^|[^A-Za-z0-9_])ghp_[A-Za-z0-9]{36}|(^|[^A-Za-z0-9_])github_pat_[A-Za-z0-9_]{40,}|(^|[^A-Za-z0-9_])sk-[A-Za-z0-9_-]{32,}|(^|[^A-Za-z0-9_])xox[baprs]-[A-Za-z0-9-]{10,}' < "$TMP/scan.z" 2>/dev/null | head -n1 | grep -q .; then D="possible secret found (run gitleaks for detail)"; return; fi
       R=pass; D="no big files, build output, .env or obvious secrets" ;;
     manifest)
       if grep -Eq "$MANIFEST_RE" "$FILES"; then R=pass; D="package manifest found"; else D="no package manifest"; fi ;;

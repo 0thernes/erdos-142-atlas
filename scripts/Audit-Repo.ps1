@@ -149,7 +149,7 @@ function Invoke-Builtin([string]$name) {
       $big = $Files | Where-Object { (Test-RepoPath -LiteralPath $_ -PathType Leaf) -and (Get-Size $_) -gt 5242880 } | Select-Object -First 1
       if ($big) { $D = "file over 5 MB: $big"; break }
       if ($Files | Where-Object { $_ -match '(^|/)(node_modules|target|__pycache__|\.venv|venv|\.next|coverage)/|(^|/)\.env$' }) { $D = "build output, dependencies or .env tracked"; break }
-      $secretRe = '(^|[^A-Za-z0-9_])AKIA[0-9A-Z]{16}($|[^A-Za-z0-9_])|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9_-]{32,}|xox[baprs]-[A-Za-z0-9-]{10,}'
+      $secretRe = '(^|[^A-Za-z0-9_])AKIA[0-9A-Z]{16}($|[^A-Za-z0-9_])|-----BEGIN [A-Z ]*PRIVATE KEY-----|(^|[^A-Za-z0-9_])ghp_[A-Za-z0-9]{36}|(^|[^A-Za-z0-9_])github_pat_[A-Za-z0-9_]{40,}|(^|[^A-Za-z0-9_])sk-[A-Za-z0-9_-]{32,}|(^|[^A-Za-z0-9_])xox[baprs]-[A-Za-z0-9-]{10,}'
       $hit = $false
       foreach ($f in ($Files | Where-Object { $_ -cnotmatch '^scripts/(audit-repo\.sh|Audit-Repo\.ps1)$' })) {
         if ((Test-RepoPath -LiteralPath $f -PathType Leaf) -and (Test-TextFile $f) -and (Select-String -LiteralPath (Get-RepoPath $f) -Pattern $secretRe -CaseSensitive -Quiet)) { $hit = $true; break }
