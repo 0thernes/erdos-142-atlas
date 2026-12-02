@@ -374,7 +374,7 @@ def checkSteps : CTree8 → Bool → List LRATStep → Bool
 def checkLRAT (_numVars : Nat) (initialClauses : List Clause) (steps : List LRATStep) : Bool :=
   checkSteps (loadClauses .empty 1 initialClauses) false steps
 
-/-! ## 4. Bitmask Soundness Proof (`lrat_unsat_sound`, Zero `Classical.choice`) -/
+/-! ## 4. Bitmask Soundness Proof (`lrat_unsat_sound`) -/
 
 /-- Semantic meaning of a falsification bitmask `fmask` under assignment `α`:
     at least one bit `b` set in `fmask` is currently FALSE under `α` (meaning its
@@ -1099,7 +1099,7 @@ private theorem evalCNF_intervalAPClauses {k N : Nat} {S : List Nat}
       · exact List.mem_of_elem_eq_true he
   · simp at hinner
 
-/-- Pure zero-`Classical.choice` interval cardinality upper bound from an LRAT proof. -/
+/-- Direct interval cardinality upper bound from an LRAT proof (without invoking `Erdos142Patched.r`). -/
 theorem interval_admissible_card_lt_of_lrat {k N m numVars : Nat} {steps : List LRATStep}
     (hcheck : checkLRAT numVars (intervalAPCNF k N m) steps = true)
     (S : List Nat) (hadm : Erdos142Patched.IntervalAdmissible k N S) :

@@ -231,7 +231,7 @@ private theorem mask16_bit (A : Fin 16 → Bool) (i : Fin 16) :
     (mask16 A).testBit i.val = A i :=
   mask16Aux_bit A 16 (Nat.le_refl 16) i i.isLt
 
-/-- Structural recursion on remaining count `rem` so kernel `decide` reduces with zero overhead. -/
+/-- Structural recursion on remaining count `rem` so kernel `decide` reduces cleanly. -/
 private def countAvail (forb : Nat) : Nat → Nat → Nat
   | 0, _ => 0
   | rem + 1, pos => (if forb.testBit pos then 0 else 1) + countAvail forb rem (pos + 1)
@@ -712,175 +712,165 @@ private def checkOrb16 (cnt m : Nat) : Bool :=
 
 private theorem dfsAll_Z16_orbits : dfsAll byMax16 7 checkOrb16 15 1 1 1 = true := by decide
 
-private def adjZ32At (mE o : Nat) : Nat :=
-  (List.range 16).foldl (fun acc a =>
-    if mE.testBit a then
-      (List.range 16).foldl (fun acc2 k =>
-        if mE.testBit ((a + 2 * k + 1) % 16) then
-          let o1 := (a + k) % 16
-          let o2 := (a + 3 * k + 1) % 16
-          let acc3 := if o == o1 then acc2 ||| (1 <<< o2) else acc2
-          if o == o2 then acc3 ||| (1 <<< o1) else acc3
-        else acc2) acc
-    else acc) 0
+/-- O(1)-depth checker verifying every edge `(p, q)` in `adj` is witnessed by a mixed odd-step 4-AP in `Z_32`. -/
+private def checkAdjZ32 (mE : Nat) (adj : List Nat) : Bool :=
+  (List.range 16).all fun p =>
+    let maskP := adj.getD p 0
+    (List.range 16).all fun q =>
+      if maskP.testBit q then
+        (List.range 16).any fun a =>
+          mE.testBit a &&
+          (List.range 16).any fun k =>
+            mE.testBit ((a + 2 * k + 1) % 16) &&
+            ((p == (a + k) % 16 && q == (a + 3 * k + 1) % 16) ||
+             (p == (a + 3 * k + 1) % 16 && q == (a + k) % 16))
+      else true
 
-private def mkAdjZ32 (mE : Nat) : List Nat :=
-  (List.range 16).map (adjZ32At mE)
-
-private theorem testBit_one_shl_eq {a b : Nat} (h : (1 <<< a).testBit b = true) : b = a := by
-  rw [Nat.testBit_shiftLeft, Bool.and_eq_true] at h
-  have hle : a ≤ b := of_decide_eq_true h.1
-  cases hd : b - a with
-  | zero => omega
-  | succ d =>
-    have hf : (1 : Nat).testBit (d + 1) = false := by simp [Nat.testBit_succ]
-    rw [hd, hf] at h; cases h.2
-
-private theorem adjZ32At_sound (E O : Fin 16 → Bool) (S : Fin 32 → Bool)
+private theorem checkAdjZ32_sound (E O : Fin 16 → Bool) (S : Fin 32 → Bool) (adj : List Nat)
     (hE : ∀ x : Fin 16, E x = S ⟨2 * x.val, by omega⟩)
     (hO : ∀ x : Fin 16, O x = S ⟨2 * x.val + 1, by omega⟩)
     (hfree : Z32.AP4Free S)
+    (hchk : checkAdjZ32 (mask16 E) adj = true)
     (p : Nat) (hp : p < 16) (q : Fin 16)
     (hOp : O ⟨p, hp⟩ = true)
-    (hbit : (adjZ32At (mask16 E) p).testBit q.val = true) : O q = false := by
-  have hstep_inner : ∀ (mE : Nat) (a : Nat) (l : List Nat) (init : Nat),
-      (l.foldl (fun acc2 k =>
-        if mE.testBit ((a + 2 * k + 1) % 16) then
-          let o1 := (a + k) % 16
-          let o2 := (a + 3 * k + 1) % 16
-          let acc3 := if p == o1 then acc2 ||| (1 <<< o2) else acc2
-          if p == o2 then acc3 ||| (1 <<< o1) else acc3
-        else acc2) init).testBit q.val = true →
-      init.testBit q.val = true ∨
-      ∃ k ∈ l, mE.testBit ((a + 2 * k + 1) % 16) = true ∧
-        ((p = (a + k) % 16 ∧ q.val = (a + 3 * k + 1) % 16) ∨
-         (p = (a + 3 * k + 1) % 16 ∧ q.val = (a + k) % 16)) := by
-    intro mE a l
-    induction l with
-    | nil => intro init h; exact Or.inl h
-    | cons k ks ih =>
-      intro init h
-      simp only [List.foldl_cons] at h
-      rcases ih _ h with h1 | ⟨k', hk', hmem, hpair⟩
-      · split at h1
-        · rename_i hm
-          split at h1
-          · rename_i hpo2
-            rw [Nat.testBit_or, Bool.or_eq_true] at h1
-            rcases h1 with h1 | h1
-            · split at h1
-              · rename_i hpo1
-                rw [Nat.testBit_or, Bool.or_eq_true] at h1
-                rcases h1 with h1 | h1
-                · exact Or.inl h1
-                · exact Or.inr ⟨k, List.mem_cons_self, hm, Or.inl ⟨beq_iff_eq.mp hpo1, testBit_one_shl_eq h1⟩⟩
-              · exact Or.inl h1
-            · exact Or.inr ⟨k, List.mem_cons_self, hm, Or.inr ⟨beq_iff_eq.mp hpo2, testBit_one_shl_eq h1⟩⟩
-          · split at h1
-            · rename_i hpo1
-              rw [Nat.testBit_or, Bool.or_eq_true] at h1
-              rcases h1 with h1 | h1
-              · exact Or.inl h1
-              · exact Or.inr ⟨k, List.mem_cons_self, hm, Or.inl ⟨beq_iff_eq.mp hpo1, testBit_one_shl_eq h1⟩⟩
-            · exact Or.inl h1
-        · exact Or.inl h1
-      · exact Or.inr ⟨k', List.mem_cons_of_mem _ hk', hmem, hpair⟩
-  have hstep_outer : ∀ (l : List Nat) (init : Nat),
-      (l.foldl (fun acc a =>
-        if (mask16 E).testBit a then
-          (List.range 16).foldl (fun acc2 k =>
-            if (mask16 E).testBit ((a + 2 * k + 1) % 16) then
-              let o1 := (a + k) % 16
-              let o2 := (a + 3 * k + 1) % 16
-              let acc3 := if p == o1 then acc2 ||| (1 <<< o2) else acc2
-              if p == o2 then acc3 ||| (1 <<< o1) else acc3
-            else acc2) acc
-        else acc) init).testBit q.val = true →
-      init.testBit q.val = true ∨
-      ∃ a ∈ l, ∃ k ∈ List.range 16,
-        (mask16 E).testBit a = true ∧
-        (mask16 E).testBit ((a + 2 * k + 1) % 16) = true ∧
-        ((p = (a + k) % 16 ∧ q.val = (a + 3 * k + 1) % 16) ∨
-         (p = (a + 3 * k + 1) % 16 ∧ q.val = (a + k) % 16)) := by
-    intro l
-    induction l with
-    | nil => intro init h; exact Or.inl h
-    | cons a as ih =>
-      intro init h
-      simp only [List.foldl_cons] at h
-      rcases ih _ h with h1 | ⟨a', ha', k', hk', h1, h2, hp'⟩
-      · split at h1
-        · rename_i hma
-          rcases hstep_inner (mask16 E) a (List.range 16) init h1 with h2 | ⟨k, hk, hmk, hpair⟩
-          · exact Or.inl h2
-          · exact Or.inr ⟨a, List.mem_cons_self, k, hk, hma, hmk, hpair⟩
-        · exact Or.inl h1
-      · exact Or.inr ⟨a', List.mem_cons_of_mem _ ha', k', hk', h1, h2, hp'⟩
-  rcases hstep_outer (List.range 16) 0 hbit with h0 | ⟨a, ha, k, hk, hma, hmk, hpair⟩
-  · simp at h0
-  · have ha16 : a < 16 := List.mem_range.mp ha
-    have hk16 : k < 16 := List.mem_range.mp hk
-    cases hOq : O q
-    · rfl
-    · exfalso
-      have hEa : E ⟨a, ha16⟩ = true := by rw [← mask16_bit E ⟨a, ha16⟩]; exact hma
-      have hEb : E ⟨(a + 2 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩ = true := by
-        rw [← mask16_bit E ⟨(a + 2 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩]; exact hmk
-      have hOo1 : O ⟨(a + k) % 16, Nat.mod_lt _ (by decide)⟩ = true := by
-        rcases hpair with ⟨hp1, hq2⟩ | ⟨hp2, hq1⟩
-        · have : (⟨(a + k) % 16, Nat.mod_lt _ (by decide)⟩ : Fin 16) = ⟨p, hp⟩ := Fin.ext hp1.symm
-          rw [this]; exact hOp
-        · have : (⟨(a + k) % 16, Nat.mod_lt _ (by decide)⟩ : Fin 16) = q := Fin.ext hq1.symm
-          rw [this]; exact hOq
-      have hOo2 : O ⟨(a + 3 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩ = true := by
-        rcases hpair with ⟨hp1, hq2⟩ | ⟨hp2, hq1⟩
-        · have : (⟨(a + 3 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩ : Fin 16) = q := Fin.ext hq2.symm
-          rw [this]; exact hOq
-        · have : (⟨(a + 3 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩ : Fin 16) = ⟨p, hp⟩ := Fin.ext hp2.symm
-          rw [this]; exact hOp
-      let t0 : Fin 32 := ⟨2 * a, by omega⟩
-      let g : Fin 32 := ⟨2 * k + 1, by omega⟩
-      have ht1 : Z32.mul t0 g = ⟨2 * ((a + k) % 16) + 1, by omega⟩ := by
-        apply Fin.ext; simp only [Z32, cyclicGroup, t0, g]; omega
-      have ht2 : Z32.mul (Z32.mul t0 g) g = ⟨2 * ((a + 2 * k + 1) % 16), by omega⟩ := by
-        rw [ht1]; apply Fin.ext; simp only [Z32, cyclicGroup, g]; omega
-      have ht3 : Z32.mul (Z32.mul (Z32.mul t0 g) g) g = ⟨2 * ((a + 3 * k + 1) % 16) + 1, by omega⟩ := by
-        rw [ht2]; apply Fin.ext; simp only [Z32, cyclicGroup, g]; omega
-      apply hfree
-      refine ⟨t0, g, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · rw [← hE ⟨a, ha16⟩]; exact hEa
-      · rw [ht1, ← hO ⟨(a + k) % 16, Nat.mod_lt _ (by decide)⟩]; exact hOo1
-      · rw [ht2, ← hE ⟨(a + 2 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩]; exact hEb
-      · rw [ht3, ← hO ⟨(a + 3 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩]; exact hOo2
-      · intro h; rw [ht1] at h; have := congrArg Fin.val h; simp [t0] at this; omega
-      · intro h; rw [ht2] at h; have := congrArg Fin.val h; simp [t0] at this; omega
-      · intro h; rw [ht3] at h; have := congrArg Fin.val h; simp [t0] at this; omega
-      · intro h; rw [ht2, ht1] at h; have := congrArg Fin.val h; simp at this; omega
-      · intro h; rw [ht3, ht1] at h; have := congrArg Fin.val h; simp at this; omega
-      · intro h; rw [ht3, ht2] at h; have := congrArg Fin.val h; simp at this; omega
+    (hbit : (adj.getD p 0).testBit q.val = true) : O q = false := by
+  unfold checkAdjZ32 at hchk
+  have hpv := List.all_eq_true.mp hchk p (List.mem_range.mpr hp)
+  have hqv := List.all_eq_true.mp hpv q.val (List.mem_range.mpr q.isLt)
+  dsimp only at hqv
+  rw [hbit] at hqv
+  simp only [↓reduceIte] at hqv
+  obtain ⟨a, ha, hany1⟩ := List.any_eq_true.mp hqv
+  simp only [Bool.and_eq_true] at hany1
+  obtain ⟨hma, hany2⟩ := hany1
+  obtain ⟨k, hk, hcond⟩ := List.any_eq_true.mp hany2
+  simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at hcond
+  obtain ⟨hmk, hpair⟩ := hcond
+  have ha16 : a < 16 := List.mem_range.mp ha
+  have hk16 : k < 16 := List.mem_range.mp hk
+  cases hOq : O q
+  · rfl
+  · exfalso
+    have hEa : E ⟨a, ha16⟩ = true := by rw [← mask16_bit E ⟨a, ha16⟩]; exact hma
+    have hEb : E ⟨(a + 2 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩ = true := by
+      rw [← mask16_bit E ⟨(a + 2 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩]; exact hmk
+    have hOo1 : O ⟨(a + k) % 16, Nat.mod_lt _ (by decide)⟩ = true := by
+      rcases hpair with ⟨hp1, hq2⟩ | ⟨hp2, hq1⟩
+      · have : (⟨(a + k) % 16, Nat.mod_lt _ (by decide)⟩ : Fin 16) = ⟨p, hp⟩ := Fin.ext hp1.symm
+        rw [this]; exact hOp
+      · have : (⟨(a + k) % 16, Nat.mod_lt _ (by decide)⟩ : Fin 16) = q := Fin.ext hq1.symm
+        rw [this]; exact hOq
+    have hOo2 : O ⟨(a + 3 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩ = true := by
+      rcases hpair with ⟨hp1, hq2⟩ | ⟨hp2, hq1⟩
+      · have : (⟨(a + 3 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩ : Fin 16) = q := Fin.ext hq2.symm
+        rw [this]; exact hOq
+      · have : (⟨(a + 3 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩ : Fin 16) = ⟨p, hp⟩ := Fin.ext hp2.symm
+        rw [this]; exact hOp
+    let t0 : Fin 32 := ⟨2 * a, by omega⟩
+    let g : Fin 32 := ⟨2 * k + 1, by omega⟩
+    have ht1 : Z32.mul t0 g = ⟨2 * ((a + k) % 16) + 1, by omega⟩ := by
+      apply Fin.ext; simp only [Z32, cyclicGroup, t0, g]; omega
+    have ht2 : Z32.mul (Z32.mul t0 g) g = ⟨2 * ((a + 2 * k + 1) % 16), by omega⟩ := by
+      rw [ht1]; apply Fin.ext; simp only [Z32, cyclicGroup, g]; omega
+    have ht3 : Z32.mul (Z32.mul (Z32.mul t0 g) g) g = ⟨2 * ((a + 3 * k + 1) % 16) + 1, by omega⟩ := by
+      rw [ht2]; apply Fin.ext; simp only [Z32, cyclicGroup, g]; omega
+    apply hfree
+    refine ⟨t0, g, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [← hE ⟨a, ha16⟩]; exact hEa
+    · rw [ht1, ← hO ⟨(a + k) % 16, Nat.mod_lt _ (by decide)⟩]; exact hOo1
+    · rw [ht2, ← hE ⟨(a + 2 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩]; exact hEb
+    · rw [ht3, ← hO ⟨(a + 3 * k + 1) % 16, Nat.mod_lt _ (by decide)⟩]; exact hOo2
+    · intro h; rw [ht1] at h; have := congrArg Fin.val h; simp [t0] at this; omega
+    · intro h; rw [ht2] at h; have := congrArg Fin.val h; simp [t0] at this; omega
+    · intro h; rw [ht3] at h; have := congrArg Fin.val h; simp [t0] at this; omega
+    · intro h; rw [ht2, ht1] at h; have := congrArg Fin.val h; simp at this; omega
+    · intro h; rw [ht3, ht1] at h; have := congrArg Fin.val h; simp at this; omega
+    · intro h; rw [ht3, ht2] at h; have := congrArg Fin.val h; simp at this; omega
 
-private theorem orb16_0 : dfsNoO byMax16 (mkAdjZ32 439) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_1 : dfsNoO byMax16 (mkAdjZ32 823) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_2 : dfsNoO byMax16 (mkAdjZ32 827) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_3 : dfsNoO byMax16 (mkAdjZ32 871) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_4 : dfsNoO byMax16 (mkAdjZ32 1261) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_5 : dfsNoO byMax16 (mkAdjZ32 1335) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_6 : dfsNoO byMax16 (mkAdjZ32 1389) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_7 : dfsNoO byMax16 (mkAdjZ32 1437) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_8 : dfsNoO byMax16 (mkAdjZ32 1447) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_9 : dfsNoO byMax16 (mkAdjZ32 1453) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_10 : dfsNoO byMax16 (mkAdjZ32 1591) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_11 : dfsNoO byMax16 (mkAdjZ32 1639) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_12 : dfsNoO byMax16 (mkAdjZ32 1815) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_13 : dfsNoO byMax16 (mkAdjZ32 1831) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_14 : dfsNoO byMax16 (mkAdjZ32 2461) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_15 : dfsNoO byMax16 (mkAdjZ32 2843) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_16 : dfsNoO byMax16 (mkAdjZ32 2859) 7 16 0 0 0 0 = true := by decide
-private theorem orb16_17 : dfsNoO byMax16 (mkAdjZ32 1847) 6 16 0 0 0 0 = true := by decide
-private theorem orb16_18 : dfsNoO byMax16 (mkAdjZ32 2875) 6 16 0 0 0 0 = true := by decide
+private def orb16Adj_0 : List Nat := [40970, 20485, 43170, 5201, 43560, 5396, 648, 5444, 2720, 1360, 41640, 20756, 10410, 5141, 34818, 17429]
+private theorem orb16AdjOk_0 : checkAdjZ32 439 orb16Adj_0 = true := by decide
+private theorem orb16Ref_0 : dfsNoO byMax16 orb16Adj_0 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_1 : List Nat := [32778, 16453, 41122, 20561, 10280, 21524, 10762, 1284, 2688, 17728, 41632, 20816, 10280, 5204, 2602, 1029]
+private theorem orb16AdjOk_1 : checkAdjZ32 823 orb16Adj_1 = true := by decide
+private theorem orb16Ref_1 : dfsNoO byMax16 orb16Adj_1 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_2 : List Nat := [32802, 16465, 41128, 20564, 10282, 5141, 2570, 1284, 8832, 20800, 43168, 21584, 10792, 5396, 2570, 1029]
+private theorem orb16AdjOk_2 : checkAdjZ32 827 orb16Adj_2 = true := by decide
+private theorem orb16Ref_2 : dfsNoO byMax16 orb16Adj_2 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_3 : List Nat := [34826, 16389, 41090, 20801, 10400, 21584, 10792, 1300, 2696, 1344, 33440, 16721, 41000, 20564, 10282, 5125]
+private theorem orb16AdjOk_3 : checkAdjZ32 871 orb16Adj_3 = true := by decide
+private theorem orb16Ref_3 : dfsNoO byMax16 orb16Adj_3 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_4 : List Nat := [8200, 20500, 10378, 5189, 35490, 17744, 41640, 20564, 2080, 5200, 35368, 17684, 41610, 20549, 43170, 21584]
+private theorem orb16AdjOk_4 : checkAdjZ32 1261 orb16Adj_4 = true := by decide
+private theorem orb16Ref_4 : dfsNoO byMax16 orb16Adj_4 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_5 : List Nat := [32778, 16389, 41122, 4177, 43048, 21524, 8712, 5380, 2688, 1344, 41632, 20752, 10408, 5204, 2082, 1045]
+private theorem orb16AdjOk_5 : checkAdjZ32 1335 orb16Adj_5 = true := by decide
+private theorem orb16Ref_5 : dfsNoO byMax16 orb16Adj_5 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_6 : List Nat := [40, 16404, 8330, 69, 32930, 17489, 41512, 20500, 10240, 5184, 35360, 17664, 41600, 20804, 10402, 5200]
+private theorem orb16AdjOk_6 : checkAdjZ32 1389 orb16Adj_6 = true := by decide
+private theorem orb16Ref_6 : dfsNoO byMax16 orb16Adj_6 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_7 : List Nat := [41000, 20500, 10282, 5141, 35338, 17669, 41600, 20800, 10400, 5200, 10792, 5396, 2698, 1349, 32930, 16465]
+private theorem orb16AdjOk_7 : checkAdjZ32 1437 orb16Adj_7 = true := by decide
+private theorem orb16Ref_7 : dfsNoO byMax16 orb16Adj_7 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_8 : List Nat := [40970, 20485, 10370, 5185, 43520, 21760, 8840, 4420, 2720, 1360, 33320, 16660, 170, 85, 34850, 17425]
+private theorem orb16AdjOk_8 : checkAdjZ32 1447 orb16Adj_8 = true := by decide
+private theorem orb16Ref_8 : dfsNoO byMax16 orb16Adj_8 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_9 : List Nat := [41000, 20500, 10378, 5189, 35330, 17665, 41608, 20804, 10400, 5200, 35368, 17684, 650, 325, 34978, 17489]
+private theorem orb16AdjOk_9 : checkAdjZ32 1453 orb16Adj_9 = true := by decide
+private theorem orb16Ref_9 : dfsNoO byMax16 orb16Adj_9 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_10 : List Nat := [32778, 69, 41122, 20561, 43048, 21524, 10250, 5380, 2688, 17664, 41632, 20816, 10408, 5204, 2600, 1045]
+private theorem orb16AdjOk_10 : checkAdjZ32 1591 orb16Adj_10 = true := by decide
+private theorem orb16Ref_10 : dfsNoO byMax16 orb16Adj_10 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_11 : List Nat := [34826, 5, 41090, 20801, 43168, 21584, 10280, 5396, 2696, 1280, 33440, 16721, 41128, 20564, 10280, 5141]
+private theorem orb16AdjOk_11 : checkAdjZ32 1639 orb16Adj_11 = true := by decide
+private theorem orb16Ref_11 : dfsNoO byMax16 orb16Adj_11 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_12 : List Nat := [32770, 69, 32802, 20480, 10240, 20484, 10242, 1280, 640, 17664, 8832, 80, 40, 1104, 552, 5]
+private theorem orb16AdjOk_12 : checkAdjZ32 1815 orb16Adj_12 = true := by decide
+private theorem orb16Ref_12 : dfsNoO byMax16 orb16Adj_12 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_13 : List Nat := [32778, 16389, 8322, 4161, 43008, 21504, 8712, 4356, 2688, 1344, 33312, 16656, 168, 84, 2082, 1041]
+private theorem orb16AdjOk_13 : checkAdjZ32 1831 orb16Adj_13 = true := by decide
+private theorem orb16Ref_13 : dfsNoO byMax16 orb16Adj_13 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_14 : List Nat := [41120, 20500, 10282, 5140, 35338, 17669, 41600, 20801, 41120, 5200, 10792, 5140, 2698, 1349, 32930, 16721]
+private theorem orb16AdjOk_14 : checkAdjZ32 2461 orb16Adj_14 = true := by decide
+private theorem orb16Ref_14 : dfsNoO byMax16 orb16Adj_14 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_15 : List Nat := [32930, 16465, 41000, 20500, 10250, 5125, 35330, 17665, 41600, 20800, 10400, 5200, 2600, 1300, 650, 325]
+private theorem orb16AdjOk_15 : checkAdjZ32 2843 orb16Adj_15 = true := by decide
+private theorem orb16Ref_15 : dfsNoO byMax16 orb16Adj_15 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_16 : List Nat := [32802, 16401, 8320, 4160, 10242, 5121, 520, 260, 8832, 4416, 32800, 16400, 552, 276, 2050, 1025]
+private theorem orb16AdjOk_16 : checkAdjZ32 2859 orb16Adj_16 = true := by decide
+private theorem orb16Ref_16 : dfsNoO byMax16 orb16Adj_16 7 16 0 0 0 0 = true := by decide
+private def orb16Adj_17 : List Nat := [32778, 16453, 41122, 20561, 43048, 21524, 10762, 5380, 2688, 17728, 41632, 20816, 10408, 5204, 2602, 1045]
+private theorem orb16AdjOk_17 : checkAdjZ32 1847 orb16Adj_17 = true := by decide
+private theorem orb16Ref_17 : dfsNoO byMax16 orb16Adj_17 6 16 0 0 0 0 = true := by decide
+private def orb16Adj_18 : List Nat := [32930, 16465, 41128, 20564, 10282, 5141, 35338, 17669, 41600, 20800, 43168, 21584, 10792, 5396, 2698, 1349]
+private theorem orb16AdjOk_18 : checkAdjZ32 2875 orb16Adj_18 = true := by decide
+private theorem orb16Ref_18 : dfsNoO byMax16 orb16Adj_18 6 16 0 0 0 0 = true := by decide
+private def orb16AdjTable : Nat → List Nat
+  | 439 => orb16Adj_0
+  | 823 => orb16Adj_1
+  | 827 => orb16Adj_2
+  | 871 => orb16Adj_3
+  | 1261 => orb16Adj_4
+  | 1335 => orb16Adj_5
+  | 1389 => orb16Adj_6
+  | 1437 => orb16Adj_7
+  | 1447 => orb16Adj_8
+  | 1453 => orb16Adj_9
+  | 1591 => orb16Adj_10
+  | 1639 => orb16Adj_11
+  | 1815 => orb16Adj_12
+  | 1831 => orb16Adj_13
+  | 2461 => orb16Adj_14
+  | 2843 => orb16Adj_15
+  | 2859 => orb16Adj_16
+  | 1847 => orb16Adj_17
+  | 2875 => orb16Adj_18
+  | _ => []
+private theorem allOrb16_valid :
+    orbits16.all (fun (_, mE) => checkAdjZ32 mE (orb16AdjTable mE)) = true := by
+  simp only [orbits16, orb16AdjTable, List.all_cons, List.all_nil, orb16AdjOk_0, orb16AdjOk_1, orb16AdjOk_2, orb16AdjOk_3, orb16AdjOk_4, orb16AdjOk_5, orb16AdjOk_6, orb16AdjOk_7, orb16AdjOk_8, orb16AdjOk_9, orb16AdjOk_10, orb16AdjOk_11, orb16AdjOk_12, orb16AdjOk_13, orb16AdjOk_14, orb16AdjOk_15, orb16AdjOk_16, orb16AdjOk_17, orb16AdjOk_18, Bool.and_self]
 private theorem allOrb16_refuted :
-    orbits16.all (fun (cnt, mE) => dfsNoO byMax16 (mkAdjZ32 mE) (14 - cnt) 16 0 0 0 0) = true := by
-  simp only [orbits16, List.all_cons, List.all_nil, orb16_0, orb16_1, orb16_2, orb16_3, orb16_4, orb16_5, orb16_6, orb16_7, orb16_8, orb16_9, orb16_10, orb16_11, orb16_12, orb16_13, orb16_14, orb16_15, orb16_16, orb16_17, orb16_18, Bool.and_self]
+    orbits16.all (fun (cnt, mE) => dfsNoO byMax16 (orb16AdjTable mE) (14 - cnt) 16 0 0 0 0) = true := by
+  simp only [orbits16, orb16AdjTable, List.all_cons, List.all_nil, orb16Ref_0, orb16Ref_1, orb16Ref_2, orb16Ref_3, orb16Ref_4, orb16Ref_5, orb16Ref_6, orb16Ref_7, orb16Ref_8, orb16Ref_9, orb16Ref_10, orb16Ref_11, orb16Ref_12, orb16Ref_13, orb16Ref_14, orb16Ref_15, orb16Ref_16, orb16Ref_17, orb16Ref_18, Bool.and_self]
 
 private def oddInv32 (u : Nat) : Nat :=
   match u with
@@ -1078,24 +1068,18 @@ theorem upper_Z32_13 : Z32.UpperBound 13 := by
       have hinOrb : (subsetCard E3, mask16 E3) ∈ orbits16 := by
         rw [hE3card, hE3mask]
         exact List.contains_iff_mem.mp hmemOrb
-      have href : dfsNoO byMax16 (mkAdjZ32 (mask16 E3)) (14 - subsetCard E3) 16 0 0 0 0 = true :=
+      have hadjOk : checkAdjZ32 (mask16 E3) (orb16AdjTable (mask16 E3)) = true :=
+        List.all_eq_true.mp allOrb16_valid (subsetCard E3, mask16 E3) hinOrb
+      have href : dfsNoO byMax16 (orb16AdjTable (mask16 E3)) (14 - subsetCard E3) 16 0 0 0 0 = true :=
         List.all_eq_true.mp allOrb16_refuted (subsetCard E3, mask16 E3) hinOrb
       have hO3free : Z16.AP4Free O3 := z32_coset_ap4Free S3 hfree3 1 (by decide)
       have hO3card : 14 - subsetCard E3 ≤ subsetCard O3 := by
         have hsp := card_z32_even_odd S3
         dsimp only [E3, O3]; omega
-      have hO3adj : ∀ (p : Nat) (hp : p < 16) (q : Fin 16),
-          O3 ⟨p, hp⟩ = true → ((mkAdjZ32 (mask16 E3)).getD p 0).testBit q.val = true → O3 q = false := by
-        intro p hp q hOp hbit
-        have hget : (mkAdjZ32 (mask16 E3)).getD p 0 = adjZ32At (mask16 E3) p := by
-          unfold mkAdjZ32
-          rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hp]
-          rfl
-        rw [hget] at hbit
-        exact adjZ32At_sound E3 O3 S3 (fun _ => rfl) (fun _ => rfl) hfree3 p hp q hOp hbit
-      exact dfsNoO_sound byMax16 (mkAdjZ32 (mask16 E3)) (14 - subsetCard E3) O3
+      exact dfsNoO_sound byMax16 (orb16AdjTable (mask16 E3)) (14 - subsetCard E3) O3
         (byMax_legal_of_ap4Free Z16 byMax16 byMax16_valid O3 hO3free)
-        hO3adj hO3card href
+        (checkAdjZ32_sound E3 O3 S3 (orb16AdjTable (mask16 E3)) (fun _ => rfl) (fun _ => rfl) hfree3 hadjOk)
+        hO3card href
 
 /-- **Exact maximum**: `alpha4(Z_32) = 13`. -/
 theorem exact_Z32 : Z32.ExactMax 13 :=
@@ -1193,40 +1177,6 @@ private def checkOrb28 (cnt m : Nat) : Bool :=
 
 private theorem dfsAll_Z2xZ8_orbits : dfsAll byMax28 9 checkOrb28 15 1 1 1 = true := by decide
 
-private def adjZ48At (mE o : Nat) : Nat :=
-  (List.range 16).foldl (fun acc e1 =>
-    if mE.testBit e1 then
-      let b := e1 / 8
-      let c := e1 % 8
-      [1, 3].foldl (fun acc1 da =>
-        (List.range 8).foldl (fun acc2 dc =>
-          let e2 := ((b + 1) % 2) * 8 + (c + 2 * dc) % 8
-          if mE.testBit e2 then
-            let o1 := (((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8
-            let o2 := (((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8
-            let acc3 := if o == o1 then acc2 ||| (1 <<< o2) else acc2
-            if o == o2 then acc3 ||| (1 <<< o1) else acc3
-          else acc2) acc1) acc
-    else acc) 0
-
-private def mkAdjZ48 (mE : Nat) : List Nat :=
-  (List.range 16).map (adjZ48At mE)
-
-private theorem orb28_0 : dfsNoO byMax28 (mkAdjZ48 5943) 8 16 0 0 0 0 = true := by decide
-private theorem orb28_1 : dfsNoO byMax28 (mkAdjZ48 6003) 8 16 0 0 0 0 = true := by decide
-private theorem orb28_2 : dfsNoO byMax28 (mkAdjZ48 6045) 8 16 0 0 0 0 = true := by decide
-private theorem orb28_3 : dfsNoO byMax28 (mkAdjZ48 6105) 8 16 0 0 0 0 = true := by decide
-private theorem orb28_4 : dfsNoO byMax28 (mkAdjZ48 6971) 8 16 0 0 0 0 = true := by decide
-private theorem orb28_5 : dfsNoO byMax28 (mkAdjZ48 7091) 8 16 0 0 0 0 = true := by decide
-private theorem orb28_6 : dfsNoO byMax28 (mkAdjZ48 10039) 8 16 0 0 0 0 = true := by decide
-private theorem orb28_7 : dfsNoO byMax28 (mkAdjZ48 10099) 8 16 0 0 0 0 = true := by decide
-private theorem orb28_8 : dfsNoO byMax28 (mkAdjZ48 13111) 8 16 0 0 0 0 = true := by decide
-private theorem orb28_9 : dfsNoO byMax28 (mkAdjZ48 14135) 7 16 0 0 0 0 = true := by decide
-private theorem orb28_10 : dfsNoO byMax28 (mkAdjZ48 14195) 7 16 0 0 0 0 = true := by decide
-private theorem allOrb28_refuted :
-    orbits28.all (fun (cnt, mE) => dfsNoO byMax28 (mkAdjZ48 mE) (17 - cnt) 16 0 0 0 0) = true := by
-  simp only [orbits28, List.all_cons, List.all_nil, orb28_0, orb28_1, orb28_2, orb28_3, orb28_4, orb28_5, orb28_6, orb28_7, orb28_8, orb28_9, orb28_10, Bool.and_self]
-
 private def encE48 (x : Fin 16) : Fin 32 := ⟨16 * (x.val / 8) + x.val % 8, by omega⟩
 private def encO48 (x : Fin 16) : Fin 32 := ⟨16 * (x.val / 8) + 8 + x.val % 8, by omega⟩
 
@@ -1249,6 +1199,162 @@ private theorem z48_mul_val (x y : Fin 32) :
 
 private theorem z28_mul_val (x y : Fin 16) :
     (Z2xZ8.mul x y).val = ((x.val / 8 + y.val / 8) % 2) * 8 + (x.val % 8 + y.val % 8) % 8 := rfl
+
+/-- O(1)-depth checker verifying every edge `(p, q)` in `adj` is witnessed by a mixed odd-step 4-AP in `Z_4 × Z_8`. -/
+private def checkAdjZ48 (mE : Nat) (adj : List Nat) : Bool :=
+  (List.range 16).all fun p =>
+    let maskP := adj.getD p 0
+    (List.range 16).all fun q =>
+      if maskP.testBit q then
+        (List.range 16).any fun e1 =>
+          mE.testBit e1 &&
+          let b := e1 / 8
+          let c := e1 % 8
+          [1, 3].any fun da =>
+            (List.range 8).any fun dc =>
+              mE.testBit (((b + 1) % 2) * 8 + (c + 2 * dc) % 8) &&
+              let o1 := (((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8
+              let o2 := (((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8
+              (p == o1 && q == o2) || (p == o2 && q == o1)
+      else true
+
+/-- Finite verification of the 4-term mixed progression arithmetic in `Z_4 × Z_8` (256 cases). -/
+private def checkZ48StepFormula : Bool :=
+  (List.finRange 16).all fun e1 =>
+    let b := e1.val / 8
+    let c := e1.val % 8
+    [1, 3].all fun da =>
+      (List.finRange 8).all fun dc =>
+        let t0 := encE48 e1
+        let g : Fin 32 := ⟨da * 8 + dc.val, by omega⟩
+        let t1 := Z4xZ8.mul t0 g
+        let t2 := Z4xZ8.mul t1 g
+        let t3 := Z4xZ8.mul t2 g
+        (t1 == encO48 ⟨(((2 * b + da) % 4) / 2) * 8 + (c + dc.val) % 8, by omega⟩) &&
+        (t2 == encE48 ⟨((b + 1) % 2) * 8 + (c + 2 * dc.val) % 8, by omega⟩) &&
+        (t3 == encO48 ⟨(((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc.val) % 8, by omega⟩) &&
+        (t0 != t1) && (t0 != t2) && (t0 != t3) && (t1 != t2) && (t1 != t3) && (t2 != t3)
+
+private theorem checkZ48StepFormula_true : checkZ48StepFormula = true := by decide
+
+private theorem checkAdjZ48_sound (E O : Fin 16 → Bool) (S : Fin 32 → Bool) (adj : List Nat)
+    (hE : ∀ x : Fin 16, E x = S (encE48 x))
+    (hO : ∀ x : Fin 16, O x = S (encO48 x))
+    (hfree : Z4xZ8.AP4Free S)
+    (hchk : checkAdjZ48 (mask16 E) adj = true)
+    (p : Nat) (hp : p < 16) (q : Fin 16)
+    (hOp : O ⟨p, hp⟩ = true)
+    (hbit : (adj.getD p 0).testBit q.val = true) : O q = false := by
+  unfold checkAdjZ48 at hchk
+  have hpv := List.all_eq_true.mp hchk p (List.mem_range.mpr hp)
+  have hqv := List.all_eq_true.mp hpv q.val (List.mem_range.mpr q.isLt)
+  dsimp only at hqv
+  rw [hbit] at hqv
+  simp only [↓reduceIte] at hqv
+  obtain ⟨e1, he1, hany1⟩ := List.any_eq_true.mp hqv
+  simp only [Bool.and_eq_true] at hany1
+  obtain ⟨hm1, hany2⟩ := hany1
+  obtain ⟨da, hda, hany3⟩ := List.any_eq_true.mp hany2
+  obtain ⟨dc, hdc, hcond⟩ := List.any_eq_true.mp hany3
+  simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at hcond
+  obtain ⟨hm2, hpair⟩ := hcond
+  have he1lt : e1 < 16 := List.mem_range.mp he1
+  have hdclt : dc < 8 := List.mem_range.mp hdc
+  cases hOq : O q
+  · rfl
+  · exfalso
+    let b := e1 / 8
+    let c := e1 % 8
+    have hEe1 : E ⟨e1, he1lt⟩ = true := by rw [← mask16_bit E ⟨e1, he1lt⟩]; exact hm1
+    have hEe2 : E ⟨((b + 1) % 2) * 8 + (c + 2 * dc) % 8, by omega⟩ = true := by
+      rw [← mask16_bit E ⟨((b + 1) % 2) * 8 + (c + 2 * dc) % 8, by omega⟩]; exact hm2
+    have hOo1 : O ⟨(((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8, by omega⟩ = true := by
+      rcases hpair with ⟨hp1, hq2⟩ | ⟨hp2, hq1⟩
+      · have : (⟨(((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8, by omega⟩ : Fin 16) = ⟨p, hp⟩ :=
+          Fin.ext hp1.symm
+        rw [this]; exact hOp
+      · have : (⟨(((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8, by omega⟩ : Fin 16) = q :=
+          Fin.ext hq1.symm
+        rw [this]; exact hOq
+    have hOo2 : O ⟨(((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8, by omega⟩ = true := by
+      rcases hpair with ⟨hp1, hq2⟩ | ⟨hp2, hq1⟩
+      · have : (⟨(((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8, by omega⟩ : Fin 16) = q :=
+          Fin.ext hq2.symm
+        rw [this]; exact hOq
+      · have : (⟨(((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8, by omega⟩ : Fin 16) = ⟨p, hp⟩ :=
+          Fin.ext hp2.symm
+        rw [this]; exact hOp
+    have hstep := checkZ48StepFormula_true
+    unfold checkZ48StepFormula at hstep
+    have h1 := List.all_eq_true.mp hstep ⟨e1, he1lt⟩ (List.mem_finRange _)
+    have h2 := List.all_eq_true.mp h1 da hda
+    have h3 := List.all_eq_true.mp h2 ⟨dc, hdclt⟩ (List.mem_finRange _)
+    simp only [Bool.and_eq_true, beq_iff_eq, bne_iff_ne, ne_eq] at h3
+    obtain ⟨⟨⟨⟨⟨⟨⟨⟨ht1, ht2⟩, ht3⟩, d01⟩, d02⟩, d03⟩, d12⟩, d13⟩, d23⟩ := h3
+    have hda_le : da ≤ 3 := by
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hda
+      rcases hda with rfl | rfl <;> omega
+    let t0 : Fin 32 := encE48 ⟨e1, he1lt⟩
+    let g : Fin 32 := ⟨da * 8 + dc, by omega⟩
+    apply hfree
+    refine ⟨t0, g, ?_, ?_, ?_, ?_, d01, d02, d03, d12, d13, d23⟩
+    · rw [← hE ⟨e1, he1lt⟩]; exact hEe1
+    · rw [ht1, ← hO _]; exact hOo1
+    · rw [ht2, ← hE _]; exact hEe2
+    · rw [ht3, ← hO _]; exact hOo2
+
+private def orb28Adj_0 : List Nat := [256, 35328, 17408, 41472, 4096, 43008, 17408, 10752, 1, 138, 68, 162, 16, 168, 68, 42]
+private theorem orb28AdjOk_0 : checkAdjZ48 5943 orb28Adj_0 = true := by decide
+private theorem orb28Ref_0 : dfsNoO byMax28 orb28Adj_0 8 16 0 0 0 0 = true := by decide
+private def orb28Adj_1 : List Nat := [4352, 35328, 16384, 41472, 4352, 43008, 1024, 10752, 17, 138, 64, 162, 17, 168, 4, 42]
+private theorem orb28AdjOk_1 : checkAdjZ48 6003 orb28Adj_1 = true := by decide
+private theorem orb28Ref_1 : dfsNoO byMax28 orb28Adj_1 8 16 0 0 0 0 = true := by decide
+private def orb28Adj_2 : List Nat := [17664, 34816, 21760, 8704, 21504, 34816, 21760, 8704, 69, 136, 85, 34, 84, 136, 85, 34]
+private theorem orb28AdjOk_2 : checkAdjZ48 6045 orb28Adj_2 = true := by decide
+private theorem orb28Ref_2 : dfsNoO byMax28 orb28Adj_2 8 16 0 0 0 0 = true := by decide
+private def orb28Adj_3 : List Nat := [21760, 34816, 20736, 8704, 21760, 34816, 5376, 8704, 85, 136, 81, 34, 85, 136, 21, 34]
+private theorem orb28AdjOk_3 : checkAdjZ48 6105 orb28Adj_3 = true := by decide
+private theorem orb28Ref_3 : dfsNoO byMax28 orb28Adj_3 8 16 0 0 0 0 = true := by decide
+private def orb28Adj_4 : List Nat := [17664, 512, 20736, 34816, 21504, 8192, 5376, 34816, 69, 2, 81, 136, 84, 32, 21, 136]
+private theorem orb28AdjOk_4 : checkAdjZ48 6971 orb28Adj_4 = true := by decide
+private theorem orb28Ref_4 : dfsNoO byMax28 orb28Adj_4 8 16 0 0 0 0 = true := by decide
+private def orb28Adj_5 : List Nat := [17664, 8704, 20736, 32768, 21504, 8704, 5376, 2048, 69, 34, 81, 128, 84, 34, 21, 8]
+private theorem orb28AdjOk_5 : checkAdjZ48 7091 orb28Adj_5 = true := by decide
+private theorem orb28Ref_5 : dfsNoO byMax28 orb28Adj_5 8 16 0 0 0 0 = true := by decide
+private def orb28Adj_6 : List Nat := [256, 35328, 17408, 41472, 4096, 43008, 17408, 10752, 1, 138, 68, 162, 16, 168, 68, 42]
+private theorem orb28AdjOk_6 : checkAdjZ48 10039 orb28Adj_6 = true := by decide
+private theorem orb28Ref_6 : dfsNoO byMax28 orb28Adj_6 8 16 0 0 0 0 = true := by decide
+private def orb28Adj_7 : List Nat := [4352, 35328, 16384, 41472, 4352, 43008, 1024, 10752, 17, 138, 64, 162, 17, 168, 4, 42]
+private theorem orb28AdjOk_7 : checkAdjZ48 10099 orb28Adj_7 = true := by decide
+private theorem orb28Ref_7 : dfsNoO byMax28 orb28Adj_7 8 16 0 0 0 0 = true := by decide
+private def orb28Adj_8 : List Nat := [256, 35328, 16384, 41472, 4096, 43008, 1024, 10752, 1, 138, 64, 162, 16, 168, 4, 42]
+private theorem orb28AdjOk_8 : checkAdjZ48 13111 orb28Adj_8 = true := by decide
+private theorem orb28Ref_8 : dfsNoO byMax28 orb28Adj_8 8 16 0 0 0 0 = true := by decide
+private def orb28Adj_9 : List Nat := [256, 35328, 17408, 41472, 4096, 43008, 17408, 10752, 1, 138, 68, 162, 16, 168, 68, 42]
+private theorem orb28AdjOk_9 : checkAdjZ48 14135 orb28Adj_9 = true := by decide
+private theorem orb28Ref_9 : dfsNoO byMax28 orb28Adj_9 7 16 0 0 0 0 = true := by decide
+private def orb28Adj_10 : List Nat := [4352, 35328, 16384, 41472, 4352, 43008, 1024, 10752, 17, 138, 64, 162, 17, 168, 4, 42]
+private theorem orb28AdjOk_10 : checkAdjZ48 14195 orb28Adj_10 = true := by decide
+private theorem orb28Ref_10 : dfsNoO byMax28 orb28Adj_10 7 16 0 0 0 0 = true := by decide
+private def orb28AdjTable : Nat → List Nat
+  | 5943 => orb28Adj_0
+  | 6003 => orb28Adj_1
+  | 6045 => orb28Adj_2
+  | 6105 => orb28Adj_3
+  | 6971 => orb28Adj_4
+  | 7091 => orb28Adj_5
+  | 10039 => orb28Adj_6
+  | 10099 => orb28Adj_7
+  | 13111 => orb28Adj_8
+  | 14135 => orb28Adj_9
+  | 14195 => orb28Adj_10
+  | _ => []
+private theorem allOrb28_valid :
+    orbits28.all (fun (_, mE) => checkAdjZ48 mE (orb28AdjTable mE)) = true := by
+  simp only [orbits28, orb28AdjTable, List.all_cons, List.all_nil, orb28AdjOk_0, orb28AdjOk_1, orb28AdjOk_2, orb28AdjOk_3, orb28AdjOk_4, orb28AdjOk_5, orb28AdjOk_6, orb28AdjOk_7, orb28AdjOk_8, orb28AdjOk_9, orb28AdjOk_10, Bool.and_self]
+private theorem allOrb28_refuted :
+    orbits28.all (fun (cnt, mE) => dfsNoO byMax28 (orb28AdjTable mE) (17 - cnt) 16 0 0 0 0) = true := by
+  simp only [orbits28, orb28AdjTable, List.all_cons, List.all_nil, orb28Ref_0, orb28Ref_1, orb28Ref_2, orb28Ref_3, orb28Ref_4, orb28Ref_5, orb28Ref_6, orb28Ref_7, orb28Ref_8, orb28Ref_9, orb28Ref_10, Bool.and_self]
 
 private theorem z48_coset_ap4Free (S : Fin 32 → Bool) (hfree : Z4xZ8.AP4Free S)
     (r : Nat) (hr : r < 2) :
@@ -1405,183 +1511,6 @@ private theorem z48_affine_equiv (u k sa tc : Nat) (hodd : u % 2 = 1) (hlt : u <
     · rw [hstep, hstep, hstep]
   exact ap4Free_comp_equiv Z4xZ8 f fInv hleft hright hpres hfree
 
-private theorem adjZ48At_sound (E O : Fin 16 → Bool) (S : Fin 32 → Bool)
-    (hE : ∀ x : Fin 16, E x = S (encE48 x))
-    (hO : ∀ x : Fin 16, O x = S (encO48 x))
-    (hfree : Z4xZ8.AP4Free S)
-    (p : Nat) (hp : p < 16) (q : Fin 16)
-    (hOp : O ⟨p, hp⟩ = true)
-    (hbit : (adjZ48At (mask16 E) p).testBit q.val = true) : O q = false := by
-  have hinner : ∀ (b c da : Nat) (l : List Nat) (init : Nat),
-      (l.foldl (fun acc2 dc =>
-        let e2 := ((b + 1) % 2) * 8 + (c + 2 * dc) % 8
-        if (mask16 E).testBit e2 then
-          let o1 := (((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8
-          let o2 := (((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8
-          let acc3 := if p == o1 then acc2 ||| (1 <<< o2) else acc2
-          if p == o2 then acc3 ||| (1 <<< o1) else acc3
-        else acc2) init).testBit q.val = true →
-      init.testBit q.val = true ∨
-      ∃ dc ∈ l,
-        (mask16 E).testBit (((b + 1) % 2) * 8 + (c + 2 * dc) % 8) = true ∧
-        ((p = (((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8 ∧
-          q.val = (((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8) ∨
-         (p = (((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8 ∧
-          q.val = (((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8)) := by
-    intro b c da l
-    induction l with
-    | nil => intro init h; exact Or.inl h
-    | cons dc dcs ih =>
-      intro init h
-      simp only [List.foldl_cons] at h
-      rcases ih _ h with h1 | ⟨dc', hdc', hm, hp'⟩
-      · split at h1
-        · rename_i hm
-          split at h1
-          · rename_i hpo2
-            rw [Nat.testBit_or, Bool.or_eq_true] at h1
-            rcases h1 with h1 | h1
-            · split at h1
-              · rename_i hpo1
-                rw [Nat.testBit_or, Bool.or_eq_true] at h1
-                rcases h1 with h1 | h1
-                · exact Or.inl h1
-                · exact Or.inr ⟨dc, List.mem_cons_self, hm, Or.inl ⟨beq_iff_eq.mp hpo1, testBit_one_shl_eq h1⟩⟩
-              · exact Or.inl h1
-            · exact Or.inr ⟨dc, List.mem_cons_self, hm, Or.inr ⟨beq_iff_eq.mp hpo2, testBit_one_shl_eq h1⟩⟩
-          · split at h1
-            · rename_i hpo1
-              rw [Nat.testBit_or, Bool.or_eq_true] at h1
-              rcases h1 with h1 | h1
-              · exact Or.inl h1
-              · exact Or.inr ⟨dc, List.mem_cons_self, hm, Or.inl ⟨beq_iff_eq.mp hpo1, testBit_one_shl_eq h1⟩⟩
-            · exact Or.inl h1
-        · exact Or.inl h1
-      · exact Or.inr ⟨dc', List.mem_cons_of_mem _ hdc', hm, hp'⟩
-  have hmid : ∀ (b c : Nat) (das : List Nat) (init : Nat),
-      (das.foldl (fun acc1 da =>
-        (List.range 8).foldl (fun acc2 dc =>
-          let e2 := ((b + 1) % 2) * 8 + (c + 2 * dc) % 8
-          if (mask16 E).testBit e2 then
-            let o1 := (((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8
-            let o2 := (((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8
-            let acc3 := if p == o1 then acc2 ||| (1 <<< o2) else acc2
-            if p == o2 then acc3 ||| (1 <<< o1) else acc3
-          else acc2) acc1) init).testBit q.val = true →
-      init.testBit q.val = true ∨
-      ∃ da ∈ das, ∃ dc ∈ List.range 8,
-        (mask16 E).testBit (((b + 1) % 2) * 8 + (c + 2 * dc) % 8) = true ∧
-        ((p = (((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8 ∧
-          q.val = (((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8) ∨
-         (p = (((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8 ∧
-          q.val = (((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8)) := by
-    intro b c das
-    induction das with
-    | nil => intro init h; exact Or.inl h
-    | cons da ds ih =>
-      intro init h
-      simp only [List.foldl_cons] at h
-      rcases ih _ h with h1 | ⟨da', hda', dc', hdc', hm, hp'⟩
-      · rcases hinner b c da (List.range 8) init h1 with h2 | ⟨dc, hdc, hm, hpair⟩
-        · exact Or.inl h2
-        · exact Or.inr ⟨da, List.mem_cons_self, dc, hdc, hm, hpair⟩
-      · exact Or.inr ⟨da', List.mem_cons_of_mem _ hda', dc', hdc', hm, hp'⟩
-  have houter : ∀ (l : List Nat) (init : Nat),
-      (l.foldl (fun acc e1 =>
-        if (mask16 E).testBit e1 then
-          let b := e1 / 8
-          let c := e1 % 8
-          [1, 3].foldl (fun acc1 da =>
-            (List.range 8).foldl (fun acc2 dc =>
-              let e2 := ((b + 1) % 2) * 8 + (c + 2 * dc) % 8
-              if (mask16 E).testBit e2 then
-                let o1 := (((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8
-                let o2 := (((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8
-                let acc3 := if p == o1 then acc2 ||| (1 <<< o2) else acc2
-                if p == o2 then acc3 ||| (1 <<< o1) else acc3
-              else acc2) acc1) acc
-        else acc) init).testBit q.val = true →
-      init.testBit q.val = true ∨
-      ∃ e1 ∈ l, ∃ da ∈ [1, 3], ∃ dc ∈ List.range 8,
-        (mask16 E).testBit e1 = true ∧
-        (mask16 E).testBit (((e1 / 8 + 1) % 2) * 8 + (e1 % 8 + 2 * dc) % 8) = true ∧
-        ((p = (((2 * (e1 / 8) + da) % 4) / 2) * 8 + (e1 % 8 + dc) % 8 ∧
-          q.val = (((2 * (e1 / 8) + 3 * da) % 4) / 2) * 8 + (e1 % 8 + 3 * dc) % 8) ∨
-         (p = (((2 * (e1 / 8) + 3 * da) % 4) / 2) * 8 + (e1 % 8 + 3 * dc) % 8 ∧
-          q.val = (((2 * (e1 / 8) + da) % 4) / 2) * 8 + (e1 % 8 + dc) % 8)) := by
-    intro l
-    induction l with
-    | nil => intro init h; exact Or.inl h
-    | cons e1 es ih =>
-      intro init h
-      simp only [List.foldl_cons] at h
-      rcases ih _ h with h1 | ⟨e1', he1', da', hda', dc', hdc', hm1, hm2, hp'⟩
-      · split at h1
-        · rename_i hm1
-          rcases hmid (e1 / 8) (e1 % 8) [1, 3] init h1 with h2 | ⟨da, hda, dc, hdc, hm2, hpair⟩
-          · exact Or.inl h2
-          · exact Or.inr ⟨e1, List.mem_cons_self, da, hda, dc, hdc, hm1, hm2, hpair⟩
-        · exact Or.inl h1
-      · exact Or.inr ⟨e1', List.mem_cons_of_mem _ he1', da', hda', dc', hdc', hm1, hm2, hp'⟩
-  rcases houter (List.range 16) 0 hbit with h0 | ⟨e1, he1, da, hda, dc, hdc, hm1, hm2, hpair⟩
-  · simp at h0
-  · have he1lt : e1 < 16 := List.mem_range.mp he1
-    have hdclt : dc < 8 := List.mem_range.mp hdc
-    have hda_val : da = 1 ∨ da = 3 := by simpa using hda
-    cases hOq : O q
-    · rfl
-    · exfalso
-      let b := e1 / 8
-      let c := e1 % 8
-      have hb_lt : b < 2 := by dsimp only [b]; omega
-      have hc_lt : c < 8 := by dsimp only [c]; omega
-      have hEe1 : E ⟨e1, he1lt⟩ = true := by rw [← mask16_bit E ⟨e1, he1lt⟩]; exact hm1
-      have hEe2 : E ⟨((b + 1) % 2) * 8 + (c + 2 * dc) % 8, by omega⟩ = true := by
-        rw [← mask16_bit E ⟨((b + 1) % 2) * 8 + (c + 2 * dc) % 8, by omega⟩]; exact hm2
-      have hOo1 : O ⟨(((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8, by omega⟩ = true := by
-        rcases hpair with ⟨hp1, hq2⟩ | ⟨hp2, hq1⟩
-        · have : (⟨(((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8, by omega⟩ : Fin 16) = ⟨p, hp⟩ :=
-            Fin.ext hp1.symm
-          rw [this]; exact hOp
-        · have : (⟨(((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8, by omega⟩ : Fin 16) = q :=
-            Fin.ext hq1.symm
-          rw [this]; exact hOq
-      have hOo2 : O ⟨(((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8, by omega⟩ = true := by
-        rcases hpair with ⟨hp1, hq2⟩ | ⟨hp2, hq1⟩
-        · have : (⟨(((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8, by omega⟩ : Fin 16) = q :=
-            Fin.ext hq2.symm
-          rw [this]; exact hOq
-        · have : (⟨(((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8, by omega⟩ : Fin 16) = ⟨p, hp⟩ :=
-            Fin.ext hp2.symm
-          rw [this]; exact hOp
-      let t0 : Fin 32 := encE48 ⟨e1, he1lt⟩
-      let g : Fin 32 := ⟨da * 8 + dc, by omega⟩
-      have ht1 : Z4xZ8.mul t0 g = encO48 ⟨(((2 * b + da) % 4) / 2) * 8 + (c + dc) % 8, by omega⟩ := by
-        apply Fin.ext; rw [z48_mul_val]; dsimp only [t0, g, encE48, encO48]
-        have hb0 : b = 0 ∨ b = 1 := by omega
-        rcases hda_val with rfl | rfl <;> rcases hb0 with hb0 | hb0 <;> simp [b, c] at hb0 ⊢ <;> omega
-      have ht2 : Z4xZ8.mul (Z4xZ8.mul t0 g) g = encE48 ⟨((b + 1) % 2) * 8 + (c + 2 * dc) % 8, by omega⟩ := by
-        rw [ht1]; apply Fin.ext; rw [z48_mul_val]; dsimp only [g, encE48, encO48]
-        have hb0 : b = 0 ∨ b = 1 := by omega
-        rcases hda_val with rfl | rfl <;> rcases hb0 with hb0 | hb0 <;> simp [b, c] at hb0 ⊢ <;> omega
-      have ht3 : Z4xZ8.mul (Z4xZ8.mul (Z4xZ8.mul t0 g) g) g =
-          encO48 ⟨(((2 * b + 3 * da) % 4) / 2) * 8 + (c + 3 * dc) % 8, by omega⟩ := by
-        rw [ht2]; apply Fin.ext; rw [z48_mul_val]; dsimp only [g, encE48, encO48]
-        have hb0 : b = 0 ∨ b = 1 := by omega
-        rcases hda_val with rfl | rfl <;> rcases hb0 with hb0 | hb0 <;> simp [b, c] at hb0 ⊢ <;> omega
-      apply hfree
-      refine ⟨t0, g, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · rw [← hE ⟨e1, he1lt⟩]; exact hEe1
-      · rw [ht1, ← hO _]; exact hOo1
-      · rw [ht2, ← hE _]; exact hEe2
-      · rw [ht3, ← hO _]; exact hOo2
-      · intro h; rw [ht1] at h; have := congrArg Fin.val h; simp [t0, encE48, encO48, b, c] at this; omega
-      · intro h; rw [ht2] at h; have := congrArg Fin.val h; simp [t0, encE48, b, c] at this; omega
-      · intro h; rw [ht3] at h; have := congrArg Fin.val h; simp [t0, encE48, encO48, b, c] at this; omega
-      · intro h; rw [ht2, ht1] at h; have := congrArg Fin.val h; simp [encE48, encO48, b, c] at this; omega
-      · intro h; rw [ht3, ht1] at h; have := congrArg Fin.val h; simp [encO48, b, c] at this; rcases hda_val with rfl | rfl <;> omega
-      · intro h; rw [ht3, ht2] at h; have := congrArg Fin.val h; simp [encE48, encO48, b, c] at this; omega
-
 /-- **Unconditional Kernel Upper Bound**: `alpha4(Z_4 × Z_8) ≤ 16`. -/
 theorem upper_Z4xZ8_16 : Z4xZ8.UpperBound 16 := by
   intro S hfree
@@ -1716,7 +1645,9 @@ theorem upper_Z4xZ8_16 : Z4xZ8.UpperBound 16 := by
       have hinOrb : (subsetCard E3, mask16 E3) ∈ orbits28 := by
         rw [hE3card, hE3mask]
         exact List.contains_iff_mem.mp hmemOrb
-      have href : dfsNoO byMax28 (mkAdjZ48 (mask16 E3)) (17 - subsetCard E3) 16 0 0 0 0 = true :=
+      have hadjOk : checkAdjZ48 (mask16 E3) (orb28AdjTable (mask16 E3)) = true :=
+        List.all_eq_true.mp allOrb28_valid (subsetCard E3, mask16 E3) hinOrb
+      have href : dfsNoO byMax28 (orb28AdjTable (mask16 E3)) (17 - subsetCard E3) 16 0 0 0 0 = true :=
         List.all_eq_true.mp allOrb28_refuted (subsetCard E3, mask16 E3) hinOrb
       have hO3free : Z2xZ8.AP4Free O3 := by
         have h := z48_coset_ap4Free S3 hfree3 1 (by decide)
@@ -1725,18 +1656,10 @@ theorem upper_Z4xZ8_16 : Z4xZ8.UpperBound 16 := by
       have hO3card : 17 - subsetCard E3 ≤ subsetCard O3 := by
         have hsp := card_z48_even_odd S3
         dsimp only [E3, O3]; omega
-      have hO3adj : ∀ (p : Nat) (hp : p < 16) (q : Fin 16),
-          O3 ⟨p, hp⟩ = true → ((mkAdjZ48 (mask16 E3)).getD p 0).testBit q.val = true → O3 q = false := by
-        intro p hp q hOp hbit
-        have hget : (mkAdjZ48 (mask16 E3)).getD p 0 = adjZ48At (mask16 E3) p := by
-          unfold mkAdjZ48
-          rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hp]
-          rfl
-        rw [hget] at hbit
-        exact adjZ48At_sound E3 O3 S3 (fun _ => rfl) (fun _ => rfl) hfree3 p hp q hOp hbit
-      exact dfsNoO_sound byMax28 (mkAdjZ48 (mask16 E3)) (17 - subsetCard E3) O3
+      exact dfsNoO_sound byMax28 (orb28AdjTable (mask16 E3)) (17 - subsetCard E3) O3
         (byMax_legal_of_ap4Free Z2xZ8 byMax28 byMax28_valid O3 hO3free)
-        hO3adj hO3card href
+        (checkAdjZ48_sound E3 O3 S3 (orb28AdjTable (mask16 E3)) (fun _ => rfl) (fun _ => rfl) hfree3 hadjOk)
+        hO3card href
 
 /-- **Exact maximum**: `alpha4(Z_4 × Z_8) = 16`. -/
 theorem exact_Z4xZ8 : Z4xZ8.ExactMax 16 :=
