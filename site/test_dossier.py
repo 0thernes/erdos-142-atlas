@@ -98,6 +98,9 @@ class DossierNumbers(unittest.TestCase):
         for register_id in ("ERB01", "ERB02", "YAB01"):
             self.assertIn(register_id, self.text)
         self.assertIn("2.17035", self.text)
+        self.assertIn("STR01, STR02", self.text)
+        self.assertIn("Natural-log coefficient C′ ≈ 2.219927 (base-2 coefficient C ≈ 2.666404)",
+                      self.text)
         self.assertNotIn("not yet in BOUND_ZOO", self.text)
         self.assertIn("arXiv:2611.39808v1", self.text)
         title = re.search(r"<title>(.*?)</title>", self.page).group(1)
