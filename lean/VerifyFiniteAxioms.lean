@@ -46,6 +46,13 @@ import GeneralCompression
 import HigherCutoffsFrontier
 import Exponent4GroupBound
 import Z4RankObstruction
+import MakerBreaker4AP
+import CutoffFrontierExt
+import SheraliAdamsUniversal
+import SA2FullCerts
+import H5AffineCap
+import RothEscapeCascade
+import MakerBreaker5APFinal
 
 -- These reports distinguish core reductions from the classical foundations of the general lemmas.
 #print axioms Cutoff19Plateau.admissible
@@ -339,3 +346,51 @@ import Z4RankObstruction
 #print axioms Z4RankObstruction.z4Pow_strict_drop_ge_4
 #print axioms Z4RankObstruction.upper_Z4Pow4_135
 #print axioms Z4RankObstruction.z4Pow_sharp_dichotomy
+
+-- Maker-Breaker 4-AP exact thresholds (Q14: 13/17) + Erdos-Selfridge (1973) potential theorem
+#print axioms MakerBreaker4AP.es_breaker_wins_breakerTurn
+#print axioms MakerBreaker4AP.es_breaker_wins_makerTurn
+#print axioms MakerBreaker4AP.breaker_wins_12_makerFirst
+#print axioms MakerBreaker4AP.maker_wins_13_makerFirst
+#print axioms MakerBreaker4AP.breaker_wins_16_breakerFirst
+#print axioms MakerBreaker4AP.maker_wins_17_breakerFirst
+#print axioms MakerBreaker4AP.maker_first_4ap_threshold
+#print axioms MakerBreaker4AP.breaker_first_4ap_threshold
+
+-- Extended k=6 high-period Roth escapes (P=123 28/41 & minimal-period-412 277/412 coprimality theorem)
+#print axioms CutoffFrontierExt.period_ge_412_of_density_277_412
+#print axioms CutoffFrontierExt.word123_free_7
+#print axioms CutoffFrontierExt.word123_has_step8_6ap
+#print axioms CutoffFrontierExt.beta6_7_lower_all_n
+#print axioms CutoffFrontierExt.word412_free_8
+#print axioms CutoffFrontierExt.word412_has_step9_6ap
+#print axioms CutoffFrontierExt.beta6_8_lower_all_n
+#print axioms CutoffFrontierExt.k6_frontier_strict_ladder
+
+-- Frontier-Chain breakthroughs: independent binary-trie T5.13 (SA2FullCerts), sharper H_5 (+660>186, H5AffineCap),
+-- 3-consecutive-cutoff k=6 hidden Roth-escape cascade + cyclic ceiling (RothEscapeCascade),
+-- and world-first Lean 4.35.0 k=5 Maker-Breaker winning strategy M_MF(5) <= 28 (MakerBreaker5APFinal)
+#print axioms SheraliAdamsUniversal.erratum_E34_certified_blocks_vacuous
+#print axioms SheraliAdamsUniversal.sa2Full_six_thirteenths_lower
+#print axioms SheraliAdamsUniversal.sa_universal_blindness
+#print axioms SheraliAdamsUniversal.sa_universal_blindness_k3
+#print axioms SA2FullCerts.thm_5_13_unconditional
+#print axioms SA2FullCerts.tamper_cert10_tighter_rejected
+#print axioms SA2FullCerts.tamper_cert17_tighter_rejected
+#print axioms SA2FullCerts.tamper_cert26_tighter_rejected
+#print axioms H5AffineCap.h5_ap4Free_iff_ag35_isCap3
+#print axioms H5AffineCap.witness42H5_valid
+#print axioms H5AffineCap.subset_ge_42_has_plane_ge_10
+#print axioms H5AffineCap.h5_exact_42_of_pencil_refutation
+#print axioms RothEscapeCascade.periodic_rotation_lower
+#print axioms RothEscapeCascade.k6D7_roth_escape_lower
+#print axioms RothEscapeCascade.k6D8_record_period412_lower
+#print axioms RothEscapeCascade.k6D9_roth_escape_lower
+#print axioms RothEscapeCascade.cyclic6_ceiling_all_ge_8
+#print axioms RothEscapeCascade.k6_three_consecutive_roth_escapes
+#print axioms MakerBreaker5AP.makerWins5_mono_board
+#print axioms MakerBreaker5AP.makerWins5_mirror28
+#print axioms MakerBreaker5AP.maker_wins_5ap_28_mf
+#print axioms MakerBreaker5AP.maker_wins_5ap_ge_28
+#print axioms MakerBreaker5AP.tamper_empty_branch_rejected
+#print axioms MakerBreaker5AP.tamper_bogus_fork_rejected

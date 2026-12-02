@@ -96,7 +96,13 @@ lean/IntervalLaws.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
 lean/IntervalMaximum.lean	lean	leanprover/lean4:v4.35.0	no	6	0	0	no	yes
 lean/K6RothEscape.lean	lean	leanprover/lean4:v4.35.0	no	39	0	0	no	yes
 lean/Lasserre2Cert.lean	lean	leanprover/lean4:v4.35.0	no	116	0	0	no	yes
-lean/Lasserre3CyclicSOS.lean	lean	leanprover/lean4:v4.35.0	no	73	0	0	no	yes
+lean/Lasserre3CyclicSOS.lean	lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
+lean/Lasserre3DualCerts.lean	lean	leanprover/lean4:v4.35.0	no	8	0	0	no	yes
+lean/Lasserre3PrimalData.lean	lean	leanprover/lean4:v4.35.0	no	4	0	0	no	yes
+lean/Lasserre3PrimalSliceA.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
+lean/Lasserre3PrimalSliceB.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
+lean/Lasserre3PrimalZ13.lean	lean	leanprover/lean4:v4.35.0	no	6	0	0	no	yes
+lean/Lasserre3Theory.lean	lean	leanprover/lean4:v4.35.0	no	67	0	0	no	yes
 lean/LeanLRAT.lean	lean	leanprover/lean4:v4.35.0	no	84	0	0	no	yes
 lean/LratSoundness.lean	lean	leanprover/lean4:v4.35.0	no	28	0	0	no	yes
 lean/MakerBreaker3AP.lean	lean	leanprover/lean4:v4.35.0	no	54	0	0	no	yes
@@ -136,7 +142,7 @@ lean/NonAbelianOrder16Defs.lean	lean	leanprover/lean4:v4.35.0	no	67	0	0	no	yes
 lean/NonAbelianOrder16PartA.lean	lean	leanprover/lean4:v4.35.0	no	27	0	0	no	yes
 lean/OppositeRegime.lean	lean	leanprover/lean4:v4.35.0	no	11	0	0	no	yes
 lean/Order64Abelian.lean	lean	leanprover/lean4:v4.35.0	no	58	0	0	no	yes
-lean/Order64AbelianComplete.lean	lean	leanprover/lean4:v4.35.0	no	90	0	0	no	yes
+lean/Order64AbelianComplete.lean	lean	leanprover/lean4:v4.35.0	no	73	0	0	no	yes
 lean/Order64AbelianExt.lean	lean	leanprover/lean4:v4.35.0	no	111	0	0	no	yes
 lean/Order64CommutatorStaircase.lean	lean	leanprover/lean4:v4.35.0	no	7	0	0	no	yes
 lean/Order64DataZ4xZ16.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
@@ -147,7 +153,11 @@ lean/Order64H4HalfLRAT.lean	lean	leanprover/lean4:v4.35.0	no	24	0	0	no	yes
 lean/Order64H4LRAT.lean	lean	leanprover/lean4:v4.35.0	no	4	0	0	no	yes
 lean/Order64H4Shard0.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
 lean/Order64H4Shard1.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
-lean/Order64H4Shard2.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
+lean/Order64H4Shard2.lean	lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
+lean/Order64H4Shard2aa.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
+lean/Order64H4Shard2ab.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
+lean/Order64H4Shard2ba.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
+lean/Order64H4Shard2bb.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
 lean/Order64H4Shard3.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
 lean/Order64H4Shard4.lean	lean	leanprover/lean4:v4.35.0	no	4	0	0	no	yes
 lean/Order64H4Shard5.lean	lean	leanprover/lean4:v4.35.0	no	4	0	0	no	yes
@@ -161,7 +171,9 @@ lean/Order64Twist2Shard1.lean	lean	leanprover/lean4:v4.35.0	no	4	0	0	no	yes
 lean/Order64Twist2Shard2.lean	lean	leanprover/lean4:v4.35.0	no	4	0	0	no	yes
 lean/Order64Twist2Shard3.lean	lean	leanprover/lean4:v4.35.0	no	4	0	0	no	yes
 lean/Order64Twist2Shard4.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
-lean/Order64Twist2Shard5.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
+lean/Order64Twist2Shard5.lean	lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
+lean/Order64Twist2Shard5a.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
+lean/Order64Twist2Shard5b.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
 lean/Order64VerifyZ4xZ16A.lean	lean	leanprover/lean4:v4.35.0	no	13	0	0	no	yes
 lean/Order64VerifyZ4xZ16B.lean	lean	leanprover/lean4:v4.35.0	no	16	0	0	no	yes
 lean/Order64VerifyZ64.lean	lean	leanprover/lean4:v4.35.0	no	20	0	0	no	yes
@@ -170,6 +182,7 @@ lean/PSDSeparation.lean	lean	leanprover/lean4:v4.35.0	no	39	0	0	no	yes
 lean/PSDSeparationTheory.lean	lean	leanprover/lean4:v4.35.0	no	22	0	0	no	yes
 lean/PrimeBaseSaturation.lean	lean	leanprover/lean4:v4.35.0	no	46	0	0	no	yes
 lean/ProgressionClauses.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
+lean/RookFolnerSA.lean	lean	leanprover/lean4:v4.35.0	no	101	0	0	no	yes
 lean/RothEscape.lean	lean	leanprover/lean4:v4.35.0	no	48	0	0	no	yes
 lean/RothEscapeCascade.lean	lean	leanprover/lean4:v4.35.0	no	44	0	0	no	yes
 lean/RothEscapeD12.lean	lean	leanprover/lean4:v4.35.0	no	9	0	0	no	yes
@@ -201,6 +214,7 @@ lean/SheraliAdams1Certs.lean	lean	leanprover/lean4:v4.35.0	no	52	0	0	no	yes
 lean/SheraliAdamsBarrier.lean	lean	leanprover/lean4:v4.35.0	no	31	0	0	no	yes
 lean/SheraliAdamsHierarchyBarrier.lean	lean	leanprover/lean4:v4.35.0	no	43	0	0	no	yes
 lean/SheraliAdamsUniversal.lean	lean	leanprover/lean4:v4.35.0	no	46	0	0	no	yes
+lean/Staircase64M255Split.lean	lean	leanprover/lean4:v4.35.0	no	6	0	0	no	yes
 lean/Staircase64Q8Z4Z2.lean	lean	leanprover/lean4:v4.35.0	no	15	0	0	no	yes
 lean/Staircase64SplitEngine.lean	lean	leanprover/lean4:v4.35.0	no	29	0	0	no	yes
 lean/Staircase64Z4Cube.lean	lean	leanprover/lean4:v4.35.0	no	8	0	0	no	yes

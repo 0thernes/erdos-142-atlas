@@ -1,0 +1,36 @@
+{
+  "problem": "Open Problem Q14 (Maker-Breaker k=5 Arithmetic Progression Positional Game on [N])",
+  "epistemic_labels": {
+    "M_MF_5_le_28": "proof-checked",
+    "M_MF_5_eq_28": "computer-assisted",
+    "M_BF_5_bracket_31_37": "computer-assisted"
+  },
+  "exact_results": {
+    "k4_baseline_check": {
+      "M_MF_4": 13,
+      "M_BF_4": 17,
+      "verified_by": ["C++20 mb_es_solver_v2.cpp", "Rust 1.94.1 mb_verify_rust.rs (mirror=0)"]
+    },
+    "k5_maker_first": {
+      "exact_threshold": 28,
+      "N24_MF": {"winner": "BREAKER", "cpp_s": 0.524, "bdag_nodes": 43019},
+      "N25_MF": {"winner": "BREAKER", "cpp_s": 1.923, "bdag_nodes": 108752},
+      "N26_MF": {"winner": "BREAKER", "cpp_nodes": 4287706, "cpp_s": 4.580, "rust_nodes": 4845516, "rust_s": 5.055},
+      "N27_MF": {"winner": "BREAKER", "cpp_nodes": 29865615, "cpp_es_prunes": 28314023, "cpp_s": 40.106, "rust_nodes": 35813435, "rust_es_prunes": 41545291, "rust_s": 52.572, "bdag_nodes": 2986784},
+      "N28_MF": {"winner": "MAKER", "cpp_nodes": 7081899, "cpp_s": 6.526, "rust_nodes": 7381224, "rust_s": 8.168, "dag_raw_nodes": 62487, "dag_internal_nodes": 10202, "dag_inline_forks": 52285, "dag_json_sha256": "6b6f29872ea6d51b107503327a790c265207d721521e2fc9eb81cc7ad3698c74", "lean_theorem": "MakerBreaker5AP.maker_wins_5ap_ge_28", "lean_axioms": ["propext", "Classical.choice", "Quot.sound"]},
+      "N29_MF": {"winner": "MAKER", "cpp_nodes": 7646279, "cpp_s": 5.186, "rust_nodes": 6072851, "rust_s": 5.826},
+      "N30_MF": {"winner": "MAKER", "cpp_s": 13.849}
+    },
+    "k5_breaker_first": {
+      "bracket": [31, 37],
+      "N30_BF": {"winner": "BREAKER", "cpp_nodes": 135081348, "cpp_s": 61.623, "rust_nodes": 281796792, "rust_s": 187.410},
+      "N37_BF": {"winner": "MAKER", "cpp_nodes": 91155437, "cpp_s": 30.970, "rust_nodes": 93821916, "rust_s": 34.628}
+    }
+  },
+  "negative_tamper_controls": [
+    "verify_mb5_dag.py: dropping root Breaker reply 27 rejected",
+    "verify_mb5_dag.py: duplicate fork targets rejected",
+    "Lean MakerBreaker5AP.tamper_empty_branch_rejected (by decide)",
+    "Lean MakerBreaker5AP.tamper_bogus_fork_rejected (by decide)"
+  ]
+}

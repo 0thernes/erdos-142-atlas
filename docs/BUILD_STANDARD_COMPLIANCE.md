@@ -1,6 +1,6 @@
 ## Build Standard v1.2.0 audit
 
-Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pass 70, partial 0, fail 0, n/a 20, unknown 0
+Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pass 73, partial 0, fail 0, n/a 17, unknown 0
 
 | Result | ID | Tier | Item | Detail |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pas
 | pass | A04 | core | Usage examples | matched in README.md |
 | pass | A06 | core | LICENSE | found: LICENSE |
 | pass | A07 | core | CHANGELOG | matched in CHANGELOG.md |
-| pass | A08 | core | Semantic version, tags and a single version source | VERSION 0.13.0 matches CHANGELOG and CITATION |
+| pass | A08 | core | Semantic version, tags and a single version source | VERSION 0.14.0 matches CHANGELOG and CITATION |
 | pass | A09 | core | Automated tests that pass | test files found |
 | pass | A10 | core | Informational CI | workflow runs on push |
 | pass | A11 | recommended | Releases | matched in .github/workflows/ci.yml |
@@ -61,6 +61,9 @@ Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pas
 | pass | B24 | advanced | Verified implementation language | declared done in repo.yaml |
 | pass | B25 | advanced | Bounded model checking of real code | evidence found in code or config |
 | pass | B28 | core | Controls and multiple seeds | declared done in repo.yaml |
+| pass | B29 | core | Significance testing | declared done in repo.yaml |
+| pass | B30 | core | Effect sizes and confidence intervals | declared done in repo.yaml |
+| pass | B31 | recommended | Multiple-comparison correction | declared done in repo.yaml |
 | pass | B32 | advanced | Pre-registration of hypotheses | found: PREREGISTRATION.md |
 | pass | B34 | core | AI hallucination and regression evals | found: evals/ |
 | pass | B35 | recommended | Security scanning, report-only, with optional SBOM | matched in .github/workflows/ci.yml |

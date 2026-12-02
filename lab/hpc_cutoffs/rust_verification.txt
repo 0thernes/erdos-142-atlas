@@ -1,0 +1,10 @@
+=== Clean-Room Safe Rust (#![forbid(unsafe_code)]) Independent Cutoff Audit ===
+  [PASS] k=6 D=7 EXACT period-123 Roth escape: 84/123 = 28/41 (0.682927), min_period=123, first_ap=8
+  [PASS] k=6 D=7 period-50 Roth escape:  34/50 = 17/25 (0.680000), first_ap=8
+  [PASS] k=6 D=7 period-37 Roth escape:  25/37 (0.675676), first_ap=8
+  [PASS] k=6 D=8 EXACT period-412 Roth escape: 277/412 (0.672330), min_period=412, first_ap=9
+  [PASS] k=6 D=8 period-180 Roth escape: 121/180 (0.672222), first_ap=9
+  [EXACT MATCH] k=6 D=7 28/41 (0.682927): states=312285 max_surplus=174 verified_edges=329224 (0.091s)
+  [EXACT MATCH] k=6 D=8 39/58 (0.672414): states=2230349 max_surplus=262 verified_edges=2372626 (1.093s)
+  [EXACT MATCH] k=6 D=8 277/412 (0.672330): states=2288742 max_surplus=1862 verified_edges=2435294 (1.606s)
+ALL SAFE RUST VERIFICATIONS PASSED 100% BIT-FOR-BIT (beta_6(7)=28/41 & beta_6(8)=277/412 EXACT)!

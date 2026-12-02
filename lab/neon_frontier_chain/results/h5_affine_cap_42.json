@@ -1,0 +1,38 @@
+{
+  "problem": "Open Problem Q13 (Heisenberg group H_5 / Affine 3-cap in AG(3,5))",
+  "prior_art": "Edel and Landjev (2010), Designs, Codes and Cryptography 56:163-181, DOI 10.1007/s10623-010-9398-4 (established 42 <= m_3(AG(3,5)) <= 44)",
+  "exact_value": 42,
+  "epistemic_labels": {
+    "bijection_witness_double_counting_bridge": "proof-checked",
+    "exhaustive_pencil_refutation_43": "computer-assisted"
+  },
+  "lean_proof": {
+    "file": "lean/H5AffineCap.lean",
+    "theorems": [
+      "H5AffineCap.h5_ap4Free_iff_ag35_isCap3",
+      "H5AffineCap.witness42H5_valid",
+      "H5AffineCap.subset_ge_42_has_plane_ge_10",
+      "H5AffineCap.subset_le_49_of_plane_le_11",
+      "H5AffineCap.h5_exact_42_of_pencil_refutation"
+    ],
+    "plane_double_counting_margin": "+660 > 186 for every |C| >= 42 (zero reliance on Edel-Landjev Thm 8)"
+  },
+  "independent_verifiers": {
+    "cpp20_pencil_solver": {
+      "file": "lab/neon_frontier_chain/h5_pencil_solver_v2.cpp",
+      "alignment": "{0,1,2} affine-pencil algebra",
+      "T42_sanity_s": 1.21,
+      "T44_exhaustive_s": 153.75,
+      "T43_M0_11_2_orbits_s": 65.68,
+      "T43_M0_10_12_orbits_s": 225.17,
+      "verdict": "UNSAT_EXHAUSTIVE (hits=0)"
+    },
+    "rust_u128_verifier": {
+      "file": "lab/neon_frontier_chain/h5_verify_rust.rs",
+      "alignment": "{0,2,4} direct u128 775-line incidence masks",
+      "T42_sanity_s": 0.95,
+      "T43_both_M0_11_and_10_all_14_orbits_s": 775.07,
+      "verdict": "UNSAT_EXHAUSTIVE (hits=0), digit-for-digit node agreement across >50B nodes"
+    }
+  }
+}

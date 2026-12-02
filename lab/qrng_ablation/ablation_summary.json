@@ -1,0 +1,228 @@
+{
+  "periods": {
+    "50": {
+      "arm_stats": {
+        "HW_RDSEED": {
+          "n": 30,
+          "mean": 32.0,
+          "sd": 0.4549,
+          "median": 32,
+          "min": 31,
+          "max": 33,
+          "max_density": 0.66,
+          "beat_two_thirds_count": 0
+        },
+        "MOONLAB_BORN": {
+          "n": 30,
+          "mean": 32.2333,
+          "sd": 0.504,
+          "median": 32,
+          "min": 31,
+          "max": 33,
+          "max_density": 0.66,
+          "beat_two_thirds_count": 0
+        },
+        "SPLITMIX64": {
+          "n": 30,
+          "mean": 32.1333,
+          "sd": 0.4342,
+          "median": 32,
+          "min": 31,
+          "max": 33,
+          "max_density": 0.66,
+          "beat_two_thirds_count": 0
+        },
+        "DET_GREEDY": {
+          "n": 30,
+          "mean": 30.0,
+          "sd": 0.0,
+          "median": 30,
+          "min": 30,
+          "max": 30,
+          "max_density": 0.6,
+          "beat_two_thirds_count": 0
+        }
+      },
+      "pairwise_tests": [
+        {
+          "pair": "HW_RDSEED_vs_SPLITMIX64",
+          "U": 396.0,
+          "p_raw": 0.2562855476083721,
+          "cliffs_delta": -0.12,
+          "mean_diff_ci95": [
+            -0.3667,
+            0.0667
+          ],
+          "p_holm": 0.5125710952167442
+        },
+        {
+          "pair": "MOONLAB_BORN_vs_SPLITMIX64",
+          "U": 493.5,
+          "p_raw": 0.39896495115954983,
+          "cliffs_delta": 0.0967,
+          "mean_diff_ci95": [
+            -0.1333,
+            0.3333
+          ],
+          "p_holm": 0.5125710952167442
+        },
+        {
+          "pair": "HW_RDSEED_vs_MOONLAB_BORN",
+          "U": 355.5,
+          "p_raw": 0.06609044986120195,
+          "cliffs_delta": -0.21,
+          "mean_diff_ci95": [
+            -0.4667,
+            0.0
+          ],
+          "p_holm": 0.19827134958360587
+        },
+        {
+          "pair": "SPLITMIX64_vs_DET_GREEDY",
+          "U": 900.0,
+          "p_raw": 1.5701612774269194e-13,
+          "cliffs_delta": 1.0,
+          "mean_diff_ci95": [
+            2.0,
+            2.3
+          ],
+          "p_holm": 9.420967664561516e-13
+        },
+        {
+          "pair": "HW_RDSEED_vs_DET_GREEDY",
+          "U": 900.0,
+          "p_raw": 1.5881607368665118e-13,
+          "cliffs_delta": 1.0,
+          "mean_diff_ci95": [
+            1.8333,
+            2.1667
+          ],
+          "p_holm": 9.420967664561516e-13
+        },
+        {
+          "pair": "MOONLAB_BORN_vs_DET_GREEDY",
+          "U": 900.0,
+          "p_raw": 2.995959945477763e-13,
+          "cliffs_delta": 1.0,
+          "mean_diff_ci95": [
+            2.0667,
+            2.4333
+          ],
+          "p_holm": 1.1983839781911051e-12
+        }
+      ]
+    },
+    "123": {
+      "arm_stats": {
+        "HW_RDSEED": {
+          "n": 30,
+          "mean": 77.4667,
+          "sd": 0.8604,
+          "median": 78,
+          "min": 76,
+          "max": 79,
+          "max_density": 0.642276,
+          "beat_two_thirds_count": 0
+        },
+        "MOONLAB_BORN": {
+          "n": 30,
+          "mean": 77.9,
+          "sd": 0.8449,
+          "median": 78,
+          "min": 76,
+          "max": 80,
+          "max_density": 0.650407,
+          "beat_two_thirds_count": 0
+        },
+        "SPLITMIX64": {
+          "n": 30,
+          "mean": 77.5,
+          "sd": 1.0086,
+          "median": 78,
+          "min": 75,
+          "max": 79,
+          "max_density": 0.642276,
+          "beat_two_thirds_count": 0
+        },
+        "DET_GREEDY": {
+          "n": 30,
+          "mean": 78.0,
+          "sd": 0.0,
+          "median": 78,
+          "min": 78,
+          "max": 78,
+          "max_density": 0.634146,
+          "beat_two_thirds_count": 0
+        }
+      },
+      "pairwise_tests": [
+        {
+          "pair": "HW_RDSEED_vs_SPLITMIX64",
+          "U": 437.0,
+          "p_raw": 0.8453522595147538,
+          "cliffs_delta": -0.0289,
+          "mean_diff_ci95": [
+            -0.5,
+            0.4667
+          ],
+          "p_holm": 0.8453522595147538
+        },
+        {
+          "pair": "MOONLAB_BORN_vs_SPLITMIX64",
+          "U": 546.0,
+          "p_raw": 0.13475796204125698,
+          "cliffs_delta": 0.2133,
+          "mean_diff_ci95": [
+            -0.0667,
+            0.8667
+          ],
+          "p_holm": 0.4042738861237709
+        },
+        {
+          "pair": "HW_RDSEED_vs_MOONLAB_BORN",
+          "U": 334.5,
+          "p_raw": 0.06903152982188421,
+          "cliffs_delta": -0.2567,
+          "mean_diff_ci95": [
+            -0.8667,
+            0.0
+          ],
+          "p_holm": 0.27612611928753683
+        },
+        {
+          "pair": "SPLITMIX64_vs_DET_GREEDY",
+          "U": 300.0,
+          "p_raw": 0.00811114544638332,
+          "cliffs_delta": -0.3333,
+          "mean_diff_ci95": [
+            -0.8667,
+            -0.1333
+          ],
+          "p_holm": 0.0405557272319166
+        },
+        {
+          "pair": "HW_RDSEED_vs_DET_GREEDY",
+          "U": 270.0,
+          "p_raw": 0.0010014194733366515,
+          "cliffs_delta": -0.4,
+          "mean_diff_ci95": [
+            -0.8333,
+            -0.2333
+          ],
+          "p_holm": 0.006008516840019909
+        },
+        {
+          "pair": "MOONLAB_BORN_vs_DET_GREEDY",
+          "U": 405.0,
+          "p_raw": 0.3857361596779234,
+          "cliffs_delta": -0.1,
+          "mean_diff_ci95": [
+            -0.4,
+            0.2
+          ],
+          "p_holm": 0.7714723193558468
+        }
+      ]
+    }
+  }
+}

@@ -99,9 +99,9 @@ items:
   B26: {status: n/a, note: "not applicable to this repository"}  # Honest benchmarks
   B27: {status: n/a, note: "not applicable to this repository"}  # Performance tracking over time, report-only
   B28: {status: done, note: "exact D-flow computations have independent controls; the annealer uses 3 fixed seeds over N=20..40 (63 trials, 59 exact, misses at N=30,33,36, every witness AP-free) in lab/tsotchke_fit/seed_sweep_full.json; the hard-length control is lab/tsotchke_fit/seed_control.json"}  # Controls and multiple seeds
-  B29: {status: n/a, note: "The mathematical certificates establish exact finite claims. The annealing and spectral studies report descriptive measurements without hypothesis tests."}  # Significance testing
-  B30: {status: n/a, note: "The finite optimum certificates have exact rational values. The exploratory experiments report observations on explicit seeds or finite matrices; their generalization uncertainty is unresolved."}  # Effect sizes and confidence intervals
-  B31: {status: n/a, note: "no multiple comparisons are performed; the atlas reports exact values and recorded conflicts rather than a family of tests"}  # Multiple-comparison correction
+  B29: {status: done, note: "Pre-registered 4-arm QRNG/RDSEED/PRNG/greedy ablation (lab/qrng_ablation/ablation_summary.json) and Wave 11 Kruskal-Wallis study (neon4-dossier/tsotchke-bridge/results/qrng_controlled_study_summary.json) run two-sided Mann-Whitney U and Kruskal-Wallis significance tests."}  # Significance testing
+  B30: {status: done, note: "lab/qrng_ablation/ablation_summary.json reports Cliff's delta effect sizes and 95% bootstrap confidence intervals (5,000 resamples) for every pairwise comparison across P=50 and P=123."}  # Effect sizes and confidence intervals
+  B31: {status: done, note: "lab/qrng_ablation/analyze_ablation.py applies Holm-Bonferroni multiple-comparison correction across all 6 pairwise arm tests per period (p_holm recorded in ablation_summary.json)."}  # Multiple-comparison correction
   B32: {status: done}  # Pre-registration of hypotheses
   B33: {status: n/a, note: "not applicable to this repository"}  # ML evaluation on held-out data
   B34: {status: done}  # AI hallucination and regression evals

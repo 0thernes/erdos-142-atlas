@@ -1,0 +1,248 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "compiled": {
+    "SheraliAdamsUniversal": {
+      "status": "cached_fresh"
+    },
+    "SA2FullCertEngine": {
+      "status": "cached_fresh"
+    },
+    "SA2CertDataA": {
+      "status": "cached_fresh"
+    },
+    "SA2CertDataB": {
+      "status": "cached_fresh"
+    },
+    "SA2CertDataC": {
+      "status": "cached_fresh"
+    },
+    "SA2CertDataD": {
+      "status": "cached_fresh"
+    },
+    "SA2FullCerts": {
+      "status": "cached_fresh"
+    },
+    "H5AffineCap": {
+      "status": "cached_fresh"
+    },
+    "RothEscapeCascade": {
+      "status": "cached_fresh"
+    },
+    "MakerBreaker5AP": {
+      "status": "cached_fresh"
+    },
+    "MakerBreaker5APTable": {
+      "status": "cached_fresh"
+    },
+    "MakerBreaker5APShard0": {
+      "status": "cached_fresh"
+    },
+    "MakerBreaker5APShard1": {
+      "status": "cached_fresh"
+    },
+    "MakerBreaker5APShard2": {
+      "status": "cached_fresh"
+    },
+    "MakerBreaker5APShard3": {
+      "status": "cached_fresh"
+    },
+    "MakerBreaker5APShard4": {
+      "status": "cached_fresh"
+    },
+    "MakerBreaker5APShard5": {
+      "status": "cached_fresh"
+    },
+    "MakerBreaker5APShard6": {
+      "status": "cached_fresh"
+    },
+    "MakerBreaker5APShard7": {
+      "status": "cached_fresh"
+    },
+    "MakerBreaker5APFinal": {
+      "status": "cached_fresh"
+    }
+  },
+  "verify_finite_axioms": {
+    "rc": 0,
+    "seconds": 4.49,
+    "audited_theorems": 287,
+    "forbidden_axioms": 0
+  },
+  "leanchecker": {
+    "SheraliAdamsUniversal": {
+      "rc": 0,
+      "seconds": 5.6
+    },
+    "H5AffineCap": {
+      "rc": 0,
+      "seconds": 8.58
+    },
+    "RothEscapeCascade": {
+      "rc": 0,
+      "seconds": 22.29
+    },
+    "MakerBreaker5AP": {
+      "rc": 0,
+      "seconds": 4.45
+    },
+    "SA2FullCertEngine": {
+      "rc": 0,
+      "seconds": 5.17
+    },
+    "SA2FullCerts": {
+      "rc": 0,
+      "seconds": 33.16
+    },
+    "MakerBreaker5APFinal": {
+      "rc": 0,
+      "seconds": 8.31
+    }
+  },
+  "leanchecker_paranoid": {
+    "SheraliAdamsUniversal": {
+      "rc": 0,
+      "seconds": 5.62
+    },
+    "H5AffineCap": {
+      "rc": 0,
+      "seconds": 9.71
+    },
+    "RothEscapeCascade": {
+      "rc": 0,
+      "seconds": 29.24
+    },
+    "MakerBreaker5AP": {
+      "rc": 0,
+      "seconds": 4.47
+    },
+    "SA2FullCertEngine": {
+      "rc": 0,
+      "seconds": 5.01
+    },
+    "MakerBreaker5APFinal": {
+      "rc": 0,
+      "seconds": 8.92
+    }
+  },
+  "external_kernels": {
+    "SheraliAdamsUniversal": {
+      "theorems": [
+        "SheraliAdamsUniversal.erratum_E34_certified_blocks_vacuous",
+        "SheraliAdamsUniversal.sa2Full_six_thirteenths_lower",
+        "SheraliAdamsUniversal.sa_universal_blindness",
+        "SheraliAdamsUniversal.sa_universal_blindness_k3"
+      ],
+      "export_bytes": 10922017,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 0.78,
+        "summary": "con-leche: accepted 2418 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 1.0,
+        "summary": "con-ron: accepted 2418 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 3.89,
+        "summary": ""
+      }
+    },
+    "H5AffineCap": {
+      "theorems": [
+        "H5AffineCap.h5_ap4Free_iff_ag35_isCap3",
+        "H5AffineCap.witness42H5_valid",
+        "H5AffineCap.subset_ge_42_has_plane_ge_10",
+        "H5AffineCap.h5_exact_42_of_pencil_refutation"
+      ],
+      "export_bytes": 14377322,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 5.01,
+        "summary": "con-leche: accepted 2581 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 2.61,
+        "summary": "con-ron: accepted 2581 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 7.19,
+        "summary": ""
+      }
+    },
+    "RothEscapeCascade": {
+      "theorems": [
+        "RothEscapeCascade.periodic_rotation_lower",
+        "RothEscapeCascade.k6D7_roth_escape_lower",
+        "RothEscapeCascade.k6D8_record_period412_lower",
+        "RothEscapeCascade.k6D9_roth_escape_lower",
+        "RothEscapeCascade.cyclic6_ceiling_all_ge_8",
+        "RothEscapeCascade.k6_three_consecutive_roth_escapes"
+      ],
+      "export_bytes": 6952236,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 24.93,
+        "summary": "con-leche: accepted 1901 declarations (--verified) | con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 10.11,
+        "summary": "con-ron: accepted 1901 declarations (--verified) | con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 15.3,
+        "summary": ""
+      }
+    },
+    "MakerBreaker5AP": {
+      "theorems": [
+        "MakerBreaker5AP.makerWins5_mono_board",
+        "MakerBreaker5AP.makerWins5_mirror28",
+        "MakerBreaker5AP.dag_sound_of_match"
+      ],
+      "export_bytes": 8258697,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 0.8,
+        "summary": "con-leche: accepted 1891 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 0.41,
+        "summary": "con-ron: accepted 1891 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 0.72,
+        "summary": ""
+      }
+    },
+    "SA2FullCertEngine": {
+      "theorems": [
+        "SA2FullCertEngine.sa2Full_upper_of_cert",
+        "SA2FullCertEngine.sa2Full_Q27_of_cert"
+      ],
+      "export_bytes": 10139715,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 0.99,
+        "summary": "con-leche: accepted 2214 declarations (--verified) | con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 0.56,
+        "summary": "con-ron: accepted 2214 declarations (--verified) | con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 1.54,
+        "summary": ""
+      }
+    }
+  }
+}
