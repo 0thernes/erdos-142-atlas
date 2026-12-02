@@ -65,6 +65,33 @@ TARGETS = [
     "Neon4Erdos142.braid_step_ge2_parity_split",
     "Neon4Erdos142.omega_dual_fiber_3ap_free",
     "Neon4Erdos142.syndetic_gap_size_lb",
+    "Neon4Erdos142.k5_period25_free_24",
+    "Neon4Erdos142.k5_period27_free_26",
+    "Neon4Erdos142.k6_period30_roth_escape",
+    "Neon4Erdos142.k6_period7_exact_witness",
+    "Neon4Erdos142.k3_period65_witness",
+    "Neon4Erdos142.szekeres122_valid",
+    "Neon4Erdos142.totalizer_clauses_satisfied",
+    "Neon4Erdos142.apFreeClauses_satisfied",
+    "Neon4Erdos142.totalizer_unsat_implies_no_subset",
+    "Neon4Erdos142.sa1_block7_upper",
+    "Neon4Erdos142.sa1_block7_multiples",
+    "Neon4Erdos142.psd_15_ordinary_quad",
+    "Neon4Erdos142.psd_15_refutes_linear_face",
+    "Neon4Erdos142.psd_15_le_17_over_2",
+    "Neon4Erdos142.psd_15_center_cut_le_433_over_51",
+    "Neon4Erdos142.psd_strict_seed_15",
+    "Neon4Erdos142.psd_strict_seed_16",
+    "Neon4Erdos142.psd_strict_seed_17",
+    "Neon4Erdos142.psd_strict_seed_18",
+    "Neon4Erdos142.psd_strict_seed_19",
+    "Neon4Erdos142.psd_strict_seed_20",
+    "Neon4Erdos142.psd_strict_seed_21",
+    "Neon4Erdos142.psd_strict_gap_all_ge_15",
+    "Neon4Erdos142.psd_modular_feasible",
+    "Neon4Erdos142.psd_modular_psd",
+    "Neon4Erdos142.psd_mod7_attains_4_over_7",
+    "Neon4Erdos142.psd_15_lower_25_over_3",
 ]
 
 
@@ -119,7 +146,7 @@ def main() -> int:
     if res.returncode != 0:
         print("leanexport failed:", res.stderr.decode("utf-8", errors="replace"))
         return res.returncode
-    log.append(f"[5a/6] leanexport (40 targets): exit=0, bytes={export_path.stat().st_size:,}")
+    log.append(f"[5a/6] leanexport ({len(TARGETS)} targets): exit=0, bytes={export_path.stat().st_size:,}")
 
     rc, out, err = run_step(["lake", "env", "con-leche", "--verified", str(export_path)], LEAN_DIR, env)
     log.append(f"[5b/6] con-leche --verified: exit={rc} {out.strip()} {err.strip()}".strip())
@@ -152,7 +179,7 @@ def main() -> int:
     log.append(f"[6/6] NegativeTamperTest.lean: REJECTED cleanly (exit={rc_t})")
 
     export_path.unlink(missing_ok=True)
-    log.append("RESULT: ALL 40 NEON4 ERDOS-142 THEOREMS PASSED 5 INDEPENDENT LEAN KERNELS / 6 RUNS + NEGATIVE TAMPER TEST!")
+    log.append(f"RESULT: ALL {len(TARGETS)} NEON4 ERDOS-142 THEOREMS PASSED 5 INDEPENDENT LEAN KERNELS / 6 RUNS + NEGATIVE TAMPER TEST!")
     full = "\n".join(log) + "\n"
     (OUT_DIR / "neon4_six_kernel_audit.txt").write_text(full, encoding="utf-8", newline="\n")
     print(full)

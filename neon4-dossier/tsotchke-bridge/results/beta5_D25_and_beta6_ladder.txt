@@ -1,0 +1,29 @@
+=== 1. SELF-CHECK k = 6 RAFF-ZEILBERGER (D = 1..4) ===
+k=6 D=1 EXACT 5/6 states=5 max_surplus=5 verified_edges=4 period=6 first_ap=2 word=111110
+k=6 D=2 EXACT 4/5 states=14 max_surplus=6 verified_edges=14 period=5 first_ap=5 word=11110
+k=6 D=3 EXACT 4/5 states=18 max_surplus=6 verified_edges=18 period=5 first_ap=5 word=11110
+k=6 D=4 EXACT 4/5 states=22 max_surplus=6 verified_edges=22 period=5 first_ap=5 word=11110
+
+=== 2. k = 5, D = 25 CERTIFIED WINDOW ===
+k=5 D=25 LOWER 5/9 (15/27, first_ap=27, word=111101111011110101000000010)
+k=5 D=25 UPPER 5/8 PROVED states=424126 max_surplus=42 verified_edges=424125
+
+=== 3. k = 6, D = 5 EXACT = 11/15 (HIDDEN PERIOD-30 ROTH ESCAPE) ===
+k=6 D=5 EXACT 11/15 (22/30=0.733333) states=777 max_surplus=44 verified_edges=824 first_ap=6 word=111110111101111011110111110000
+
+=== 4. k = 6, D = 6 EXACT = 5/7 ===
+k=6 D=6 EXACT 5/7 (5/7=0.714286) states=1801 max_surplus=24 verified_edges=1801 first_ap=7 word=1111100
+
+=== 5. k = 6, D = 7..13 CERTIFIED UPPER BOUNDS & PERIODIC LOWER WITNESSES ===
+k=6 D=7 upper_PROVED 7/10 (0.700000) states=6667 max_surplus=38 verified_edges=6677
+k=6 D=7 upper_PROVED 9/13 (0.692308) states=14231 max_surplus=52 verified_edges=14304
+k=6 D=7 upper_PROVED 11/16 (0.687500) states=37379 max_surplus=66 verified_edges=38457
+k=6 D=7 upper_PROVED 13/19 (0.684211) states=89582 max_surplus=80 verified_edges=94997
+k=6 D=8 upper_PROVED 7/10 (0.700000) states=6589 max_surplus=38 verified_edges=6588
+k=6 D=8 upper_PROVED 11/16 (0.687500) states=25651 max_surplus=66 verified_edges=25708
+k=6 D=8 upper_PROVED 13/19 (0.684211) states=39162 max_surplus=80 verified_edges=39375
+k=6 D=8 upper_PROVED 17/25 (0.680000) states=79472 max_surplus=108 verified_edges=80764
+k=6 D=7..9 LOWER_VERIFIED 2/3 (20/30=0.666667) first_ap=10 word=011000111100011011110111101111
+k=6 D=10..10 LOWER_VERIFIED 17/26 (17/26=0.653846) first_ap=11 word=01011011111000101110111101
+k=6 D=11..13 LOWER_VERIFIED 9/14 (18/28=0.642857) first_ap=14 word=1011110110110100010111100111
+k=6 D=14..24 LOWER_VERIFIED 16/25 (16/25=0.640000) first_ap=25 word=1111011110111101111000000

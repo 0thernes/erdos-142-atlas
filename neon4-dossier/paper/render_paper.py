@@ -58,6 +58,7 @@ def _tex_to_html(expr: str) -> str:
     s = re.sub(r"\\mathbb\{Z\}", "ℤ", s)
     s = re.sub(r"\\mathbb\{Q\}", "ℚ", s)
     s = re.sub(r"\\mathbb\{R\}", "ℝ", s)
+    s = re.sub(r"\\mathbb\{F\}", "𝔽", s)
     s = re.sub(r"\\mathcal\{E\}", "ℰ", s)
     s = re.sub(r"\\mathcal\{F\}", "ℱ", s)
     s = re.sub(r"\\mathcal\{G\}", "𝒢", s)
@@ -76,6 +77,7 @@ def _tex_to_html(expr: str) -> str:
         (r"\setminus", "∖"), (r"\subseteq", "⊆"), (r"\implies", "⇒"),
         (r"\approx", "≈"), (r"\succeq", "⪰"), (r"\mapsto", "↦"),
         (r"\lfloor", "⌊"), (r"\rfloor", "⌋"), (r"\lceil", "⌈"), (r"\rceil", "⌉"),
+        (r"\langle", "⟨"), (r"\rangle", "⟩"),
         (r"\forall", "∀"), (r"\exists", "∃"), (r"\notin", "∉"),
         (r"\leftrightarrow", "↔"), (r"\partial", "∂"), (r"\oplus", "⊕"),
         (r"\varphi", "φ"), (r"\Omega", "Ω"), (r"\delta", "δ"), (r"\tau", "τ"),
