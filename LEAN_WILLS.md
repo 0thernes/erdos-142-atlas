@@ -209,7 +209,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 583 rows, 385 marked open
+## finding - 584 rows, 385 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -553,6 +553,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | C28 | gap | Creepy | open | computer-assisted | FINDINGS.tsv | asymptotic? |
 | CDX54 | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | The native search and an independent coset enumeration give the exact period-54 maximum of 18 (CDX54EX). The unrestricted density at cutoff 27 remains open. |
 | CDXBLOCK | gap | D-flow | fixed | proof-checked | FINDINGS.tsv | Kernel evaluation of the numerical checkpoint closure remains open. |
+| CDXPL19 | gap | D-flow | fixed | computer-assisted | FINDINGS.tsv | Formalize the cutoff-19 interval certificate to discharge the remaining Lean hypothesis. Historical priority remains unverified. |
 | CDXS4E | gap | Opposite | fixed | proof-checked | FINDINGS.tsv | Apply the witness extension in comparisons between interval lengths. |
 | CDXS4R | gap | Opposite | accepted | computer-assisted | FINDINGS.tsv | Separate exhaustive search from proof-trace coverage at each length. |
 | CDXS4U | gap | Opposite | accepted | computer-assisted | FINDINGS.tsv | Use the five archived proof traces for the stated lower bounds and uniqueness cases. |
@@ -1349,7 +1350,7 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 543 |
+| other | 544 |
 | keep | 433 |
 | replay | 86 |
 | close | 30 |
@@ -1379,5 +1380,5 @@ Colliding identifiers: **18**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **1249**.
+Total rows with a stated lean will: **1250**.
 

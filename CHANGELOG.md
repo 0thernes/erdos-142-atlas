@@ -28,6 +28,7 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 - Extended the four-term saturation census through length 54. At lengths 25 and 33 a single labelled minimum set exists. Five archived UNSAT proofs cover the stated thresholds and uniqueness tests. Two core Lean theorems explain how maximal sets extend when sites are appended. [Census, proofs and scope](lab/saturation4_certificates/README.md)
 - Corrected the exponent hypothesis in P1 Proposition 5.8 and supplied the maximum-attainment argument in Theorem 5.3. [Paper source](papers/suite/p1/src/05_thm.md)
+- Identified the published 2005 lower construction for the three-term $8/27$ plateau. Combined it with the cutoff-19 certificate to determine the exact maximum on every interval of length $27q+14$ at cutoffs 19 through 26. [Finite equality, Lean scope and prior art](lab/neon_plateau_replay/README.md#earlier-construction-and-exact-finite-maxima)
 
 - At period 54 and four-term cutoff 27, the exact maximum is 18 occupied sites. Two computations verify it, and an unconditional Lean coset argument gives an upper bound of 21. [Witness, Lean, SAT and search replays](lab/cutoff27-period54/README.md)
 

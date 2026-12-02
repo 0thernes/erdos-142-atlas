@@ -618,12 +618,14 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 %s
 <h3 id="c-ladder-k3">k = 3 (exact through D = %d)</h3>
 %s
+<p>At each cutoff from 19 through 26, the exact maxima on intervals of lengths 14, 41 and 68 are 8, 16 and 24. In general, a length of 27<i>q</i> + 14 gives a maximum of 8(<i>q</i> + 1) for every integer <i>q</i> &ge; 0. Halbeisen and Halbeisen published the eight-residue construction in 2005. The Atlas certificate supplies the matching interval upper bound at cutoff 19. Lean checks the deduction using that bound as a hypothesis. <a href="https://ems.press/content/serial-article-files/45272#page=6">Published construction</a> · %s</p>
 <h3 id="c-ladder-k4">k = 4 (exact through D = %d)</h3>
 %s
 <h3 id="c-ladder-k5">k = 5 (exact for 5 \u2264 D \u2264 %d)</h3>
 %s
 <p class="meta">Every value in these tables is read at build time from the file or BOUND_ZOO row named in the last column; the build stops if a register no longer states it. The last exact cutoffs agree with the %s. At D = 12 the maximizing period-177 word contains a three-term progression of step 13 (the \u201cRoth escape\u201d, MCode MC03); at four-term cutoff 22, the period-78 word contains a four-term progression of step 23.</p>
 """ % (svg_ladder(lad), exact_last[3], table(["D", "\u03b2\u2083(D)", "Label", "Credit (register text)", "Register"], ladder_rows(3), "Three-term ladder"),
+       src("lab/neon_plateau_replay/README.md", "Finite proof and replay"),
        exact_last[4], table(["D", "\u03b2\u2084(D)", "Label", "Credit (register text)", "Register"], ladder_rows(4), "Four-term ladder"),
        exact_last[5], table(["D", "\u03b2\u2085(D)", "Label", "Credit (register text)", "Register"], ladder_rows(5), "Five-term ladder"),
        src("papers/suite/FRONTIER-ADDENDUM.md", "frontier addendum"))))

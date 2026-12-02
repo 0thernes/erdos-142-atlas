@@ -35,6 +35,9 @@ srcDir = "../lab/atlas_review_20261130"
 name = "CutoffWindow"
 
 [[lean_lib]]
+name = "Cutoff19Plateau"
+
+[[lean_lib]]
 name = "SaturationEndpoints"
 
 [[lean_lib]]

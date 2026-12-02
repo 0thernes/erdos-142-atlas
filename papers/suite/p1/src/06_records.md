@@ -27,6 +27,12 @@ Table 1: $\beta_3(D)$, exact unless an interval is shown. Decimals of exact valu
 
 The drop points ($D=3,4,9,10,11,12,13,19,27,28,29,37,39$) are the only informative data for decay fits (13 points). The certificate graph sizes grow from 3 histories at $D=1$ to 2,978,198 at $D=37$ (strict-prefix exploration) and 16,132,384 histories for Neon's $D=52$ upper bound.
 
+**Exact finite lengths at cutoffs 19–26 (computer-assisted, CDXPL19).** For every $19\le D\le26$ and integer $q\ge0$,
+
+$$f_{3,D}(27q+14)=8(q+1).$$
+
+Halbeisen and Halbeisen's published eight-site support modulo 27 lies in the first 14 positions of a period. Its repeated word attains the displayed count. The cutoff-19 certificate gives $27f_{3,19}(n)\le8n+104$. Substituting $n=27q+14$ gives the matching upper bound throughout the cutoff range. Lean verifies the construction and the equality assuming the displayed upper inequality. A separate C++ replay verifies that inequality. [Certificate, prior art and Lean scope](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/neon_plateau_replay/README.md)
+
 Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, C39; `grok-dossier/beta_ladder/k_ladder.json` (Grok replay of $k=4$, $4\le D\le21$; $k=5$, $D=5,6$; $k=6$, $D=4$).
 
 | $k$ | $D$ | $\beta_k(D)$ | note |
