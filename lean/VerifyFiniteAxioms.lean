@@ -20,6 +20,7 @@ import MaxCardHigherK
 import MaxCardBitFast
 import MaxCardBitFast47
 import MaxCardBitFast48
+import GrokMaxCardBitFast49
 import LratSoundness
 import RothEscape
 import StrictPrefixCertEngine
@@ -161,6 +162,7 @@ import MakerBreaker5APFinal
 #print axioms MaxCardBitFast47.r3_47
 #print axioms MaxCardBitFast48.r3_48
 #print axioms MaxCardBitFast48.r3_table_0_to_48
+#print axioms GrokMaxCardBitFast49.r3_49
 
 -- Constructive LRAT/RUP proof-checker soundness, 6 live CaDiCaL replays, 4 tamper controls, and zero-TCB W(2;3) ≤ 9
 #print axioms LratSoundness.lrat_unsat_sound

@@ -322,7 +322,7 @@ def page_dossier(ctx: dict) -> str:
 {beta4_ladder()}
 <h2 id="sat">SAT certificates: 312/312 <code>cake_lpr</code></h2>
 <p>Archived lower witnesses realize 326 known finite $r_k(N)$ values (for $k=3,4,5,6$ the ranges end at $N=77,67,102,80$). Of the complementary upper bounds, 312 have SAT proofs. Astra reconstructed the inputs and regenerated traces; <code>drat-trim</code> accepted all 312. At commit <code>aad99fa</code>, Grok completed a separate LRAT replay: every case matched the archived CNF and DRUP hashes and received <code>s VERIFIED UNSAT</code> from <code>cake_lpr</code> (counts 75, 64, 98, 75 by $k$). The checker certifies the encoded clause sets. The translation from progressions to clauses has a separate encoding audit. See the <a href="certificates.html">certificates index</a>.</p>
-<p>The value of $r_3(212)$ is reported in the literature as lying in $\\{{43,44\\}}$. No checkable DRAT/LRAT proof from this repository’s solvers is on file. It is not claimed here.</p>
+<p>The value of $r_3(212)$ is reported in the literature as lying in $\\{{43,44\\}}$. No checkable DRAT/LRAT proof from this repository’s solvers is on file. It is not claimed here. A 2 December 2026 cube-and-conquer attempt solved 0 of 128 cubes before its deadline (<a href="https://github.com/0thernes/erdos-142-atlas/tree/main/grok-dossier/lab/r3_212/cnc-20261202">receipts</a>).</p>
 <h2 id="lean">Lean coverage</h2>
 <p>Tracked rows: {e(sum(cov.values()))}. Now: proved {e(cov.get("proved",0))}, decide {e(cov.get("decide",0))}, partial {e(cov.get("partial",0))}, statement {e(cov.get("statement",0))}, open {e(cov.get("open",0))}, not formalizable now {e(cov.get("not formalizable now",0))}, not formalizable {e(cov.get("not formalizable",0))}. Before v0.5.0 the same table had 3 rows proved. The full table is on the <a href="lean.html">Lean page</a>.</p>
 <h2 id="findings">Findings and open issues</h2>
@@ -404,7 +404,7 @@ def page_certificates(ctx: dict) -> str:
 </ul>
 <h2>Unchecked or only reported</h2>
 <ul>
-  <li>$r_3(212)\\in\\{{43,44\\}}$: labelled <em>reported</em> in BOUND_ZOO (Ergezer 2026). A 4-hour kissat/CaDiCaL run on this box was started without proof output, so even an UNSAT or SAT answer from that run is not a certificate. {label_span("unchecked")} as a closed value in this repository.</li>
+  <li>$r_3(212)\\in\\{{43,44\\}}$: labelled <em>reported</em> in BOUND_ZOO (Ergezer 2026). A 4-hour kissat/CaDiCaL run (30 Nov–1 Dec) and a 2-hour kissat run on an endpoint-unit strengthening (2 Dec) both returned UNKNOWN. A 128-cube cube-and-conquer farm (2 Dec, 09:00–11:55 PST) left 7 cubes UNKNOWN at about 2 h 39 min each and skipped 121 at its deadline: 0 of 128 solved, no witness, no proof. The cube cover is LRAT-checked; the cubes are not. {label_span("unchecked")} as a closed value in this repository.</li>
 </ul>
 <p>A later pass will attach a per-claim inventory TSV (witness, LRAT, or unchecked) and a CI job for the cheap replays. Until that lands, treat any computational claim not listed above as needing a check of its lab README before use.</p>
 """
