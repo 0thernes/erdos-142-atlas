@@ -570,7 +570,7 @@ def page_papers() -> str:
     items.append("</ul>")
     addendum = file_url("papers/suite/FRONTIER-ADDENDUM.md")
     inner = typeset(
-        "<p>These five papers (Edition 4.0) are built from one repository state. They are unrefereed working papers; "
+        "<p>These five papers (Edition 4.1) are built from one repository state. They are unrefereed working papers; "
         "Erd\u0151s #142 remains open. The current tagged edition is <a href=\"%s\">v%s</a>. "
         "Current cutoff densities — including \u03b2_3(52\u201364) = 14/65, \u03b2_4(27\u201334) = 2/5, \u03b2_5(25\u201326) \u2208 [5/9, 3/5], "
         "\u03b2_6(5\u201310) exact, \u03b1_4(H_5) = m_3(AG(3,5)) = 42, and the all-round Sherali\u2013Adams barrier — "
@@ -961,7 +961,7 @@ def build(variant: str = "index"):
         masthead = """<header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1 id="page-heading" tabindex="-1">%(h1)s</h1>
-  <p class="status"><strong>v0.14.0 Frontier Closures.</strong> Exact bounded-difference densities now reach D = 64 for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65), D = 34 for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5, closing the former 1/135 gap; <a href="diagrams.html#period-35">see the 35-site witness</a>), and D = 10 for six terms (98 additional exact entries beyond Raff\u2013Zeilberger 2009); \u03b1<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42 is closed self-contained; 8/11 order-64 abelian optima plus the infinite (\u2124/4\u2124)<sup>n</sup> sharp dichotomy are 5-kernel Lean-checked; and all-round linear Sherali\u2013Adams barriers settle the SA half of Q7.</p>
+  <p class="status"><strong>v0.15.0 Frontier Closures.</strong> Exact bounded-difference densities now reach D = 64 for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65), D = 34 for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5, closing the former 1/135 gap; <a href="diagrams.html#period-35">see the 35-site witness</a>), and D = 10 for six terms (98 additional exact entries beyond Raff\u2013Zeilberger 2009); \u03b1<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42 is closed self-contained; 8/11 order-64 abelian optima plus the infinite (\u2124/4\u2124)<sup>n</sup> sharp dichotomy are 5-kernel Lean-checked; and all-round linear Sherali\u2013Adams barriers + Erratum E34 settle the SA half of Q7.</p>
   <p class="status">%(status)s</p>
   <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s

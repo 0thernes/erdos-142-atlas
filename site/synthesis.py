@@ -149,7 +149,7 @@ def synthesis_html(root, file_url):
         + link("lab/cutoff27-period35/README.md", "Periodic witness and period-81 receipts")
         + '. A separate proof splits a 54-site word into three 18-site residue classes (bound 21 in Lean; exact period-54 maximum 18). '
         + link("lab/cutoff27-period54/README.md", "Period-54 Lean bound and SAT traces")
-        + '.</p><p><strong>Three-term cutoffs 52–64, six-term cutoffs 5–11, H<sub>5</sub> = 42, (ℤ/4ℤ)<sup>n</sup> dichotomy, and all-round SA<sub>t</sub> barrier (v0.14.0).</strong> '
+        + '.</p><p><strong>Three-term cutoffs 52–64, six-term cutoffs 5–11, H<sub>5</sub> = 42, (ℤ/4ℤ)<sup>n</sup> dichotomy, and all-round SA<sub>t</sub> barrier (v0.14.0–v0.15.0).</strong> '
         'Three-term cutoffs 52–64 close at exact density <strong>14/65</strong> (65<i>f</i><sub>3,D</sub>(<i>n</i>) ≤ 14<i>n</i> + 466; '
         'dual Rust+Go + 5-kernel <code>Cutoff52Plateau.lean</code>), five-term cutoffs 25–26 tighten to [5/9, 3/5] (zero checkpoints, '
         '<code>Cutoff5_25.lean</code>), and six-term cutoffs reach exact D = 10 plus 13/20 ≤ β<sub>6</sub>(11) ≤ 15/23 (98 additional '

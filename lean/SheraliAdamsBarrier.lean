@@ -8,8 +8,8 @@ Lean 4.35.0 formalization constructing an explicit **2-moment exchangeable pseud
 (`y_S = 0` for `|S| ≥ 3`) for every fixed Sherali-Adams round `t ≥ 1` and every `k ≥ 3`:
 * For `k = 3` and ALL `t ≥ 1` (`sa_t_k3_formula`, `beats_uniform_k3`):
   `SA_t(H_3(N)) ≥ (2(t + 1) / (t^2 + 3t + 3)) * N` (`4/7, 6/13, 8/21, 10/31, 12/43, ...`),
-  which **strictly improves** upon the uniform `(k-1)`-subset barrier `2 / (t + 3)` of
-  `SheraliAdamsHierarchyBarrier.lean` for EVERY `t ≥ 1` (margin `2t > 0`) and is exact at `t = 1` (`4/7`).
+  which **strictly improves** upon the uniform `(k-1)`-subset single-moment baseline `2 / (t + 3)`
+  for EVERY `t ≥ 1` (margin `2t > 0`) and is exact at `t = 1` (`4/7`).
 * For `t = 1` and ALL `k ≥ 3` (`sa1_general_k_lower`, `beats_uniform_round1`):
   `SA_1(H_k(N)) ≥ ((k - 1)^2 / (k^2 - k + 1)) * N` (`4/7, 9/13, 16/21, 25/31, 36/43, ...`),
   strictly improving `(k - 1) / (k + 1)` for EVERY `k ≥ 3`.

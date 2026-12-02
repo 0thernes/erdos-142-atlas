@@ -8,7 +8,7 @@ digraph X { graph [layout=circo, fontsize=9, fontname="DejaVu Serif"]; node [fon
 "Neon lane" [label="Neon lane\n(19 rows)"];
 "Shared (novelty gate)" [label="Shared (novelty gate)\n(1 rows)"];
 "Sweep";
-"Unattributed (shared scripts/gen_tables.py)" [label="Unattributed (shared scripts/gen_tables.py)\n(126 rows)"];
+"Unattributed (shared scripts/gen_tables.py)" [label="Unattributed (shared scripts/gen_tables.py)\n(134 rows)"];
 "Unattributed (shared scripts/gen_tables.py)" -> "Unattributed (shared scripts/gen_tables.py)" [label="6", penwidth=0.90];
 "Unattributed (shared scripts/gen_tables.py)" -> "Grok" [label="10", penwidth=1.17];
 "Unattributed (shared scripts/gen_tables.py)" -> "MCode lane" [label="5", penwidth=0.83];

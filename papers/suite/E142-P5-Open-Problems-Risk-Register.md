@@ -1,6 +1,6 @@
 # Open Problems, Errata and Risk Register for Erdős #142 and Its Atlas: A Research Agenda
 
-*Erdős #142 Atlas paper series, P5 (atlas release v0.13.0)*
+*Erdős #142 Atlas paper series, P5 (atlas release v0.14.0)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** Everything that is still open, wrong or risky, written as a research agenda: open mathematical questions with what is known, every erratum with its status, every conflict between seats with its decision, and the risks to the evidence. Nothing here is hidden or closed by fiat.
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.13.0: 33 sweep items, 33 consolidated errata, 53 distinct conflicts, 617 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.14.0: 33 sweep items, 33 consolidated errata, 53 distinct conflicts, 625 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -32,17 +32,17 @@ a judgement, not a measurement.
 |----|----|----|----|----|
 | A | Q1 | an asymptotic formula for $`r_k(N)`$, any fixed $`k\ge3`$ | solves \#142 | out of reach of every method in the atlas; follow the density-increment literature (Kelley and Meka 2023; Bloom and Sisask 2023; Raghavan 2026) |
 | A | Q11 | $`r_3(N)/r_4(N)\to0`$? | answers Erdős’s ratio question for $`k=3`$ | Identify a specific index. Published inputs give a positive upper-density set of small ratios for some $`3\le j\le4096`$. \[P1, Cor. 5.9\] |
-| A | Q7 | does a fixed level of Sherali–Adams or Lasserre give $`o(N)`$ on $`H_3(N)`$? | a “no” (integrality gap) would show that bounded-level relaxations cannot reach \#142 | construct a feasible moment sequence of value $`cN`$ at every $`N`$ for round 2 (the data say $`c<0.475`$) |
+| A | Q7 | does a fixed level of Sherali–Adams or Lasserre give $`o(N)`$ on $`H_3(N)`$? | a “no” (integrality gap) would show that bounded-level relaxations cannot reach \#142 | **Sherali–Adams half settled (`proof-checked`):** `lean/SheraliAdamsBarrier.lean` proves $`\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N`$ for every $`t\ge1`$ (strictly beating $`2/(t+3)`$) and $`\mathrm{SA}_1(H_k(N))\ge\frac{(k-1)^2}{k^2-k+1}N`$ for all $`k\ge3`$; the **Lasserre/SDP** fixed-level question remains open |
 | B | Q5 | decay rate of $`\beta_3(D)`$ | ties the bounded-difference model to $`r_3`$ quantitatively | prove a two-sided bound sharper than \[P1, Thm 5.5\] |
-| B | Q6 | $`\lim U(N)/N`$ for round-2 Sherali–Adams | quantifies the strongest relaxation computed | a positive lower bound via an explicit dual-feasible family |
-| B | Q2 | is $`\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P`$ for $`D\ge13`$? | would reduce the ladder to cyclic caps | test at $`D=52`$ (Q3); look for a proof via periodic optima |
+| B | Q6 | $`\lim U(N)/N`$ for round-2 Sherali–Adams | quantifies the strongest relaxation computed | narrowed to $`[6/13,\,123372457/260000000]`$ (width under $`0.013`$) via kernel-checked `SheraliAdamsBarrier.sa2_full_six_thirteenths` ($`U_{\text{full}}(N)\ge 6N/13`$) and $`N=26`$ dual |
+| B | Q2 | is $`\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P`$ for $`D\ge13`$? | would reduce the ladder to cyclic caps | confirmed through $`D=64`$ by exact $`\beta_3(52\text{--}64)=14/65`$ (`lab/cutoff52-64/`, `lean/Cutoff52Plateau.lean`); general proof and $`D\ge65`$ remain open |
 | B | Q9 | infinitely many failures of top-coefficient log-concavity? | structural fact about AP-free families | extend Table 6 beyond $`N=92`$ with two counters |
 | B | Q15 | a non-vacuous formal statement of \#142 accepted upstream | makes the problem formally well posed | revise the patch in `neon4-dossier/upstream-proposal/` |
-| C | Q3, Q4 | $`\beta_3(52)\in[14/65,11/48]`$, $`\beta_4(D)\in[2/5,11/27]`$ for $`27\le D\le34`$, and $`\beta_5(25)\in[5/9,5/8]`$ | bounded-difference densities | A four-term witness beating $`2/5`$ needs period at least 82. Attaining $`11/27`$ requires a multiple of 27 of size at least 108. An upper certificate below $`11/27`$ would narrow the interval. |
+| C | Q3, Q4 | $`\beta_3(52\text{--}64)`$, $`\beta_4(27\text{--}34)`$, and $`\beta_5(25\text{--}26)`$ | bounded-difference densities | **Q3 and Q4a closed (`computer-assisted` + 5-kernel Lean):** $`\beta_3(52\text{--}64)=14/65`$ (sharp intercept 466; `lab/cutoff52-64/`, `lean/Cutoff52Plateau.lean`), $`\beta_4(27\text{--}34)=2/5`$ (sharp intercept 32; `lab/cutoff27-34/`, `lean/Cutoff27Plateau.lean`); **Q4b tightened:** $`5/9\le\beta_5(25\text{--}26)\le 3/5`$ (sharp intercept 38, zero checkpoints; `lab/cutoff5-25/`, `lean/Cutoff5_25.lean`). Next open cutoffs: $`D=65`$ ($`k=3`$), $`D=35`$ ($`k=4`$), and narrowing $`[5/9,3/5]`$ ($`k=5`$). |
 | C | Q8 | $`L_2(n)`$ for $`n\ge18`$; rational $`L_2(17)=8`$ | finite values | memory-bounded SDP on a larger machine |
 | C | Q10 | $`\lim s_3(N)/\sqrt N`$; order of $`s_4(N)`$ | saturation constant | extend the exact table past $`n=65`$ |
-| C | Q12 | $`r_3(212)\in\{43,44\}`$ | one exact value | Ergezer’s hard pocket (Ergezer 2026) |
-| C | Q13, Q14 | Heisenberg groups $`H_m`$, $`m>4`$; Maker–Breaker $`k\ge5`$ | small structures | $`\mathbb Z_{64}=24`$ and all 11 order-64 abelian controls are now complete (`lab/z64_control/`, `lean/Order64Abelian.lean`) and Maker–Breaker 3-AP is kernel-proved for all $`N`$ (`lean/MakerBreaker3AP.lean`); next: pin $`H_5\in[42,44]`$ and extend Maker–Breaker to $`k\ge5`$ |
+| C | Q12 | $`r_3(212)\in\{43,44\}`$ | one exact value | Ergezer’s hard pocket (Ergezer 2026); 2 Dec 128-cube `march_cu` farm ended undecided (`0/128` cubes decided; `cake_lpr`-verified cube cover; `grok-dossier/lab/r3_212/cnc-20261202/`) |
+| C | Q13, Q14 | Heisenberg groups $`H_m`$, $`m>4`$; Maker–Breaker $`k\ge5`$ | small structures | **Q13 at $`m=5`$ closed self-contained:** $`\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42`$ (`lean/HeisenbergH5.lean` 155-plane $`+606>0`$ double counting + 128.98B-node Rust 10-plane and dual Rust/Go 11-plane exhaustion in `lab/heisenberg_h5/`); all 11 order-64 abelian controls (`lab/z64_control/`) and Maker–Breaker 3-AP (`lean/MakerBreaker3AP.lean`) complete; next: $`H_7`$ and Maker–Breaker $`k\ge5`$ |
 
 Open mathematical questions, ranked within three tiers. Q-numbers follow
 \[P1\].
@@ -81,7 +81,7 @@ not yet worked. Table 2 and Figure 1 give the counts.
 | sweep items        | 33    | 19     | 11         | 3    | —       | 29                   |
 | errata             | 33    | 28     | 5          | 0    | —       | 16                   |
 | conflicts (unique) | 53    | 51     | 2          | 0    | —       | 39 (6 counted twice) |
-| findings rows      | 617   | 230    | —          | 386  | 1       | 376                  |
+| findings rows      | 625   | 237    | —          | 387  | 1       | 376                  |
 | Alex-only actions  | 8     | 0      | 0          | 8    | —       | 8                    |
 
 Register parts at this build against the v0.3.7 baseline. Closed =
@@ -105,7 +105,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -115,7 +115,7 @@ dispositions](https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372
 | MCode lane | 3 | 1 | 2 | 7 | · | 8 | 5 | 1 | 3 | 4 | 34 |
 | Neon lane | 2 | 1 | 1 | 1 | · | 8 | 6 | · | · | · | 19 |
 | Shared (novelty gate) | · | · | · | · | · | · | · | · | 1 | · | 1 |
-| Unattributed (shared scripts/gen_tables.py) | · | · | · | · | · | · | 6 | · | · | · | 6 |
+| Unattributed (shared scripts/gen_tables.py) | · | · | · | · | · | · | 7 | · | · | · | 7 |
 
 Findings with status open, by owning lane and class. Source:
 `FINDINGS.tsv`.
@@ -337,7 +337,7 @@ Actions only the owner can take. Source: `grok-dossier/alex_only.tsv`.
 # 7 Conclusion
 
 The register tracks mathematical questions and project actions
-separately. The research findings include 386 open rows. The workflow
+separately. The research findings include 387 open rows. The workflow
 register lists 3 open sweep items, 0 open errata and 0 open conflicts.
 The owner-only register lists 8 actions. Tables 2 and 3 give the
 denominators and the categories. The asymptotic problem, the existence
@@ -384,7 +384,7 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`a13487c3b21300372182b083b42bb9b11869e974`. The source commit identifies
+`746301a0aa7c41e8d19c72f0148828fbc23780f2`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
@@ -400,15 +400,15 @@ the input artifacts for this rendering.
 - `seats/CONFLICTS.tsv`\
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`\
-  `751f48d35ecb83455b7c3246358bceba360d684b2023629bd85054af69bd5d81`
+  `7213402c960719f4510d40b5e07c1cac90f1e23614bb4a96a30e7cd131ea5d80`
 
 **Generators.**
 
 - `grok-dossier/tools/make_open_issues.py`\
   `98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159`
 - `papers/suite/tools/suite_data.py`\
-  `1f358e334f1387d58abe7f49147ea66d4acb2c656664b853b4b9a3263143b259`
+  `f1238f1a863117fb478e7c69fc28a0d3d857d8a7cd72f98379cb5dc699147d6c`
 
-**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`,
+**Build environment.** `pandoc 3.9`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.

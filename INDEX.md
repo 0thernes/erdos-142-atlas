@@ -46,7 +46,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `lab/analysis.py` | exact values, defect, D-flow, dedupe; writes `lab/out/` |
 | `lab/sat/` | zero-dependency SAT starter kit, CDCL+RUP solver, dual independent DRAT/RUP verifiers, LRAT bridge, and receipts |
 | `lab/z64_control/` | complete 11/11 order-64 abelian 4-AP-free census closing $\mathbb{Z}_{64} = 24$ (OI07) |
-| `lean/` | zero-Mathlib Lean 4.35.0 Lake project: cutoffs, `StrictPrefixReduction`, `SheraliAdams1`, `PSDSeparation`, `MaxCardBitmask`, `SA2DualSoundness`, `MakerBreaker3AP`, `Order64Abelian`, `LeanLRAT`, `Lasserre2Cert` |
+| `lean/` | zero-Mathlib Lean 4.35.0 Lake project: cutoffs (`Cutoff23Plateau`, `Cutoff27Plateau`, `Cutoff52Plateau`, `Cutoff5_25`, `GeneralCompression`, `HigherCutoffsFrontier`), `StrictPrefixReduction`, `StrictPrefixCertEngine`, `RothEscapeD12`/`D13`, `SheraliAdams1`, `SheraliAdamsBarrier`, `SAHierarchyBlindness`, `PSDSeparation`, `MaxCardBitFast48`, `GrokMaxCardBitFast49`, `MaxCardHigherK`, `SA2DualSoundness`, `MakerBreaker3AP`, `Order64Abelian`/`Ext`, `Exponent4GroupBound`, `Z4RankObstruction`, `HeisenbergH5`, `LeanLRAT`, `Order64LRAT`, `Lasserre2Cert` |
 | `site/` | generated GitHub Pages multi-AI research dossier (`https://0thernes.github.io/erdos-142-atlas/`) |
 | `mcode-lab/` | MCode independent track: own solver, three-route cross-validation, Roth-function probe, focused white paper |
 | `lab/out/results.json` | full results (exact, defect, dyadic, ratios, β, fits, dedupe) |
