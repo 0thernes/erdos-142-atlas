@@ -7,7 +7,7 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 ## P1 — The D-flow decay (VOI H, cost M)
 
 **Question.** Does `log(1/β_k(D))` grow like `(log D)^{1/⌈log₂ k⌉}`?
-**Finite experiment.** Exact values for triples now reach cutoff 51. The recorded fits compare candidate powers on an initial segment. Repeated values on a plateau contribute no independent evidence for an asymptotic exponent. [Exact ladder and fits](lab/BETA_DECAY.md)
+**Finite experiment.** Exact values for triples now reach cutoff 64 ($\beta_3(52\text{--}64)=14/65$; next open cutoff $D=65$). The recorded fits compare candidate powers on an initial segment. Repeated values on a plateau contribute no independent evidence for an asymptotic exponent. [Exact ladder and fits](lab/BETA_DECAY.md) · [Cutoffs 52–64](lab/cutoff52-64/README.md)
 **Success criterion.** An eventual estimate with quantified error would distinguish candidate exponents. Finite residuals measure agreement only on the fitted cutoffs.
 **Failure.** The table grows too fast (state explosion) or the fit is unstable; record the obstruction.
 **Dependencies.** `erdos142-codex-computation/finite_range.py`; a faster max-plus/cycle-mean implementation; memory.

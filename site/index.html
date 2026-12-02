@@ -181,7 +181,7 @@ table code { font-size: .92em; }
     <a href="diagrams.html">Diagrams</a>
     <a href="principles.html">Principles</a>
     <a href="https://github.com/0thernes/erdos-142-atlas">Repository</a>
-    <a href="https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.13.0">v0.13.0 release</a>
+    <a href="https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.14.0">v0.14.0 release</a>
     <a href="https://github.com/0thernes/erdos-142-atlas/tree/main/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier">Registers and notes</a>
     <a href="white-paper/ERDOS_142_ATLAS.html">White paper</a>
   </nav>
@@ -201,17 +201,17 @@ table code { font-size: .92em; }
   <tr><th>Erdős #142</th><td>Open for each fixed k ≥ 3. The target is an explicit function asymptotic to r<sub>k</sub>(N). The β entries below restrict the allowed common differences.</td></tr>
   <tr><th>β<sub>4</sub>(22)</th><td>16/39, exact (computer-assisted; register AST422). A weaker 23/55 upper certificate remains valid but is not tight.</td></tr>
   <tr><th>β<sub>4</sub>(D) for 23–26</th><td>11/27, exact (computer-assisted; register AST423B).</td></tr>
-  <tr><th>Four-term cutoffs 27–34</th><td>2/5 ≤ β₄(D) ≤ 11/27 (register AST427B). The maximum among periods through 81 is 2/5 (AST427PER). The unrestricted values remain open.</td></tr>
-  <tr><th>β<sub>3</sub> ladder</th><td>Exact through D = 51 (computer-assisted; register ASB14). At D = 52 the window is 14/65 ≤ β<sub>3</sub>(D) ≤ 11/48 (register NW6B1).</td></tr>
+  <tr><th>Four-term cutoffs 27–34</th><td>Exact 2/5 across cutoffs 27–34 (computer-assisted + 5-kernel Lean; register NW11B2, closing prior bracket AST427B and AST427PER). Sharp finite bound 5 f<sub>4,D</sub>(n) ≤ 2n + 32.</td></tr>
+  <tr><th>β<sub>3</sub> ladder</th><td>Exact through D = 64: β<sub>3</sub>(52–64) = 14/65 (computer-assisted + 5-kernel Lean; register NW11B1, extending ASB14 and closing prior bracket NW6B1). Next open cutoff D = 65.</td></tr>
   <tr><th>k = 3 literature</th><td>The refereed Kelley–Meka bound gives a lower endpoint of 1/12 for the defect exponent. Raghavan&#x27;s preprint (Theorem 1.4) gives the upper bound with exponent 1/6 on log N / log log N. The resulting defect-exponent window is [1/6, 1/2]. EHPS obtained the Behrend-type coefficient 2√ln(24/7). 555tery&#x27;s locally replayed Lean result gives r<sub>3</sub>(N) ≥ N exp(−C√(ln N)) eventually, for every C &gt; 2 √(ln(250/73)) = 2.219010118... (B050, proof-checked). Elsholtz and Roth&#x27;s preprint arXiv:2611.40206v1 (30 November 2026; reported, proof not checked here) states a smaller constant, below 2.17035 in natural logarithms.</td></tr>
   <tr><th>SAT certificates</th><td>Archived checker receipts: 312/312 finite r<sub>k</sub>(N) upper-bound cases. This site build does not replay the proofs.</td></tr>
   <tr><th>Lean coverage</th><td>41 rows in the Grok paper-coverage table: proved 22, decide 6, partial 9, statement 1, open 0, not formalizable now 1, not formalizable 2. Open statements are recorded in GrokChallenges.lean as definitions and propositions, with no sorry.</td></tr>
-  <tr><th>Findings register</th><td>617 rows (open 386, fixed 150, accepted 67, refuted 13, unknown 1) in FINDINGS.tsv.</td></tr>
+  <tr><th>Findings register</th><td>625 rows (open 387, fixed 156, accepted 68, refuted 13, unknown 1) in FINDINGS.tsv.</td></tr>
   <tr><th>r<sub>3</sub>(212)</th><td>The register reports r<sub>3</sub>(212) ∈ {43,44}. A complete 43-site assignment satisfies all 552,951 clauses at N = 212. The 44-site threshold remains undecided.</td></tr>
   </table>
   </div>
   <p><strong>The current, consolidated research dossier is <a href="dossier.html">dossier.html</a>:</strong> bounds for every k, the bounded-difference ladder, formal status, AI-era claims with their checks, register counts and every contributing system.</p>
-  <p>Companion pages: <a href="papers.html">papers (PDFs)</a>, <a href="lean.html">Lean coverage</a>, <a href="certificates.html">certificates inventory</a>, <a href="atlas.html">claims atlas</a>, <a href="diagrams.html">diagrams</a> and <a href="principles.html">principles</a>. Current tagged edition: <a href="https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.13.0">v0.13.0</a>.</p>
+  <p>Companion pages: <a href="papers.html">papers (PDFs)</a>, <a href="lean.html">Lean coverage</a>, <a href="certificates.html">certificates inventory</a>, <a href="atlas.html">claims atlas</a>, <a href="diagrams.html">diagrams</a> and <a href="principles.html">principles</a>. Current tagged edition: <a href="https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.14.0">v0.14.0</a>.</p>
 </section>
   <p class="meta">Historical narrative as of 30 November 2026 (Pacific Time). The status box above is generated from the live registers at this revision. Later work is also on the companion pages and in the commit history.</p>
 </header>
@@ -237,7 +237,7 @@ table code { font-size: .92em; }
 <li><a href="#s3-4"><span class="tocnum">3.4</span><span>k ≥ 5: one refereed improvement on Gowers, at k = 5</span></a></li>
 <li><a href="#s3-5"><span class="tocnum">3.5</span><span>All k: lower bounds are a step function of ⌈log₂ k⌉</span></a></li>
 <li><a href="#s3-6"><span class="tocnum">3.6</span><span>Exact values: the frontier and its provenance</span></a></li>
-<li><a href="#s3-7"><span class="tocnum">3.7</span><span>The bounded-difference D-flow: exact through D = 51</span></a></li>
+<li><a href="#s3-7"><span class="tocnum">3.7</span><span>The bounded-difference D-flow: exact through D = 64</span></a></li>
 </ol>
 </li>
 <li><a href="#s4" title="The November 2026 AI wave moved the frontier onto Zenodo, GitHub and Lean, not into refereed print"><span class="tocnum">4</span><span>The 2026 AI wave</span></a>
@@ -918,7 +918,7 @@ table code { font-size: .92em; }
 </tbody>
 </table></div>
 <p>The maximum set is unique exactly at N ∈ {0, 1, 2, 5, 14, 30, 41, 74, 84, 104, 114, 122} for N ≤ 140, and uniqueness can occur only at jump points, where every maximiser contains both 1 and N (numerical, exact; the structural statement is a paper proof, this dossier, unreviewed); counts of maximisers reach <strong>177,355 at N = 136</strong> and then fall to 8 (<a href="https://oeis.org/A262347" target="_blank" rel="noopener noreferrer">OEIS A262347</a>). The base-3 (&quot;Szekeres&quot;) sets are exactly optimal on the windows {1–8, 10–19, 38–50, 119–136}, with a lone puncture at N = 9, and r₃((3<sup>t</sup>+1)/2) = 2<sup>t</sup> holds for t ≤ 5; the first failure, presumably at t = 6 (is r₃(365) &gt; 64?), is unlocated (<a class="fileref" href="https://github.com/0thernes/erdos-142-atlas/blob/main/research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier/reconciled/R_computation_digest.md" target="_blank" rel="noopener noreferrer" title="Repository file: research_notes/Erdős 142 Opus research dossier/reconciled/R_computation_digest.md">R_computation digest §2.3</a>). Section 8 discusses certification.</p>
-<h3 id="s3-7"><span class="secnum">3.7</span>The bounded-difference D-flow: exact through D = 51</h3>
+<h3 id="s3-7"><span class="secnum">3.7</span>The bounded-difference D-flow: exact through D = 64</h3>
 <p><strong>Update (1 December 2026 PT).</strong> The table and prose in this subsection are the 30 November 2026 frontier and are kept as written. Later computer-assisted work in the Atlas gives exact values β<sub>3</sub>(D) through D = 51, a window [14/65, 11/48] at D = 52, β<sub>4</sub>(22) = 16/39, and β<sub>4</sub>(D) = 11/27 for 23 ≤ D ≤ 26. Those figures, with their labels, are generated from the live registers into the site header and the companion pages; they are not silently substituted into the table below.</p>
 <p>Let β<sub>k</sub>(D) be the largest density of an infinite 0/1 word with no k ones at positions x, x+d, …, x+(k−1)d for any 1 ≤ d ≤ D (also written δ<sub>k</sub>(D), α<sub>k,D</sub> or f(D) in different lanes; one quantity under four names). Each β<sub>k</sub>(D) is rational, being the maximum cycle mean of a finite integer-weighted graph whose vertices are the admissible windows, and β<sub>k</sub> is non-increasing in D.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table 8, scrolls sideways when wide"><table>
@@ -4792,7 +4792,7 @@ table code { font-size: .92em; }
 </article>
 <footer class="colophon">
   <p>AI-assisted working document, not peer-reviewed.</p>
-  <p>This page is generated by <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/site/build_site.py"><code>site/build_site.py</code></a> from the <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/reports/Erd%C5%91s%20142%20Opus%20research%20dossier.md">30 November historical narrative</a> (SHA-256 <code>5d0f77ffa3e76b016482389293d15cc4d9b222f1cc7106770bc0c0efd3d39ebb</code>), the contributor record and the live registers. Links with a dotted underline open files in the repository. Current dossier: <a href="dossier.html">dossier.html</a>. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>, <a href="diagrams.html">diagrams</a>, <a href="principles.html">principles</a>. Tagged edition: <a href="https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.13.0">v0.13.0</a>.</p>
+  <p>This page is generated by <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/site/build_site.py"><code>site/build_site.py</code></a> from the <a href="https://github.com/0thernes/erdos-142-atlas/blob/main/reports/Erd%C5%91s%20142%20Opus%20research%20dossier.md">30 November historical narrative</a> (SHA-256 <code>5d0f77ffa3e76b016482389293d15cc4d9b222f1cc7106770bc0c0efd3d39ebb</code>), the contributor record and the live registers. Links with a dotted underline open files in the repository. Current dossier: <a href="dossier.html">dossier.html</a>. Companion pages: <a href="papers.html">papers</a>, <a href="lean.html">Lean</a>, <a href="certificates.html">certificates</a>, <a href="atlas.html">atlas</a>, <a href="diagrams.html">diagrams</a>, <a href="principles.html">principles</a>. Tagged edition: <a href="https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.14.0">v0.14.0</a>.</p>
   <p><a href="#top">Back to top</a></p>
 </footer>
 </main>

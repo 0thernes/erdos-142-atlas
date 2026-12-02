@@ -83,6 +83,20 @@ Dated record of verification runs, failures, and fixes. Every entry has a comman
 - **MiniMax 3.1 Pro** joined the roster (`seats/PROVENANCE.md`); mcode-lab white paper pending canonical merge (P14).
 
 
+### H16 — Hardening Cycles 1–3: Five Linked Closures, 5-Kernel Lean Audit, CI Regression Fixes (2026-12-02, v0.14.0)
+- **Breakthroughs verified (zero-Mathlib Lean 4.35.0 across 5 independent kernels in 6 runs + independent dual-language Rust & Go raw-coordinate verifiers):**
+  1. `Triple52` exact closure: $\beta_3(52\text{--}64) = 14/65$, sharp bound $65 f_{3,D}(n) \le 14n + 466$ (`lab/cutoff52-64/`, `lean/Cutoff52Plateau.lean`; Rust + Go `236,797` checkpoints, `208,813,335` raw 104-bit visits, `288,414` leaves, `max=466`).
+  2. `Four27` exact closure: $\beta_4(27\text{--}34) = 2/5$, sharp bound $5 f_{4,D}(n) \le 2n + 32$ (`lab/cutoff27-34/`, `lean/Cutoff27Plateau.lean`, `ReplayBlocks27.lean`; Rust + Go `12,892` checkpoints, `2,364,977,034` raw 81-bit visits, `22,498` leaves, `max=32`).
+  3. `Five25` zero-checkpoint tightening: $5/9 \le \beta_5(25\text{--}26) \le 3/5$, sharp bound $5 f_{5,D}(n) \le 3n + 38$, `cp=0` (`lab/cutoff5-25/`, `lean/Cutoff5_25.lean`; Rust + Go exact visit-for-visit `179,812,211` visits, `0` survivors).
+  4. Self-contained `H_5 / AG(3,5)` exact closure: $\alpha_4(H_5) = m_3(\mathrm{AG}(3,5)) = 42$ (`lab/heisenberg_h5/`, `lean/HeisenbergH5.lean` 155-plane $+606>0$ double counting + 128,978,013,388-node Rust 10-plane exhaustion + dual Rust/Go 11-plane exact node match `5,862,973,174` at 44 and `15,170,311,634` at 43 + SAT control at 42).
+  5. All-round linear Sherali–Adams barrier: $\mathrm{SA}_t(H_3(N)) \ge \frac{2(t+1)}{t^2+3t+3} N$ for all $t \ge 1$ (`UFull(N) \ge 6N/13`), $\mathrm{SA}_1(H_k(N)) \ge \frac{(k-1)^2}{k^2-k+1} N$ for all $k \ge 3$ (`lean/SheraliAdamsBarrier.lean`; Lasserre/SDP fixed-level Q7 remains open).
+- **5-Kernel / 6-Run Lean 4.35.0 receipt (`docs/results/six_kernel_audit_v014.txt`):** All 5 new modules (`33` audited theorems, zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only) passed `lake build`, `leanchecker`, `leanchecker-paranoid`, `con-leche --verified`, `con-ron --verified`, and `nanoda_bin` (strict `permitted_axioms`), plus live negative tamper rejection (`NegativeTamperTest.lean` exit 1, `NegativeTamperNeon4.lean` exit 1).
+- **Concrete defects found and repaired across Hardening Cycles 1–3 (`NW11F6`):**
+  - Fixed `grok-dossier/certs/inventory.py` missing `LRAT_NEON` (which caused `just certs` / `inventory.py --check` to exit 1) and added `BETA3_14_65`, `B4_27_34`, `B5_25_3_5`, `H5_CAP42` (`CERTS_OK: 21 inventory rows`).
+  - Fixed `lab/cutoff27-34/ReplayBlocks27.lean:67` Lean 4.35 termination check via structural `Nat` recursion (`lake build replay_blocks_27` exit 0).
+  - Fixed stale `v0.12.0` front-door drift in `README.md`, `INDEX.md`, `docs/index.md` and hardcoded `D = 51` status strings in `site/build_site.py` / `site/dossier.py` (`check_front_door` 10/10 agree, `k=3` exact through `D = 64`).
+  - Fixed ASCII operator lint regressions in new `scripts/gen_tables.py` rows (`lint_math_prose.py --check` exit 0, `lab/tests` 143/143 OK, `site` 26/26 OK, `lab/sat` 54/54 OK, `neon4-dossier/sat` 10/10 OK, `Audit-Repo.ps1` 70/70 100%).
+
 ## Known issues (open)
 
 | ID | Issue | Severity | Next |

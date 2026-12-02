@@ -36,7 +36,7 @@ def _esc(text: str) -> str:
 
 
 def _ladder_points() -> list[tuple[int, Fraction]]:
-    """Join the per-cutoff search results to the certified terminal plateau."""
+    """Join the per-cutoff search results to the certified terminal plateaus through D = 64."""
     register = _csv(ROOT / "BOUND_ZOO.csv")
     plateau, = (row for row in register if row["id"] == "ASB14")
     match = re.fullmatch(r"beta_3\((\d+)\.\.(\d+)\)", plateau["object"])
@@ -52,7 +52,15 @@ def _ladder_points() -> list[tuple[int, Fraction]]:
     points = [(row["D"], Fraction(row["beta"])) for row in ladder["rows"]]
     if ladder["k"] != 3 or [d for d, _ in points] != list(range(1, lo)):
         raise ValueError("Expected one certified three-term value at each preceding cutoff")
-    return points + [(d, density) for d in range(lo, hi + 1)]
+    points = points + [(d, density) for d in range(lo, hi + 1)]
+    p52, = (row for row in register if row["id"] == "NW11B1")
+    m52 = re.search(r"(\d+)\s*(?:\.\.|≤\s*D\s*≤)\s*(\d+)", p52["object"])
+    if m52 is None or p52["type"] != "exact" or "14/65" not in p52["bound"]:
+        raise ValueError("Expected exact 14/65 plateau range for bound NW11B1")
+    lo52, hi52 = map(int, m52.groups())
+    if lo52 != hi + 1:
+        raise ValueError("Expected NW11B1 to follow ASB14 without gap")
+    return points + [(d, Fraction(14, 65)) for d in range(lo52, hi52 + 1)]
 
 
 def _ladder_svg(pts: list[tuple[int, Fraction]]) -> str:
@@ -115,8 +123,9 @@ def diagrams_inner(file_url) -> str:
         return f'<a href="{_esc(file_url(path))}">{_esc(title)}</a>'
 
     parts.append("<p>" + link("grok-dossier/beta_ladder/ladder.json", "Cutoffs 1–38") + " · "
-                 + link("lab/astra_prefix_crosscheck/cutoff39.md", "Cutoffs 39–51") + "</p>")
-    parts.append("<h3>Progression-free sets in two groups of order 64</h3>")
+                 + link("lab/astra_prefix_crosscheck/cutoff39.md", "Cutoffs 39–51") + " · "
+                 + link("lab/cutoff52-64/README.md", "Cutoffs 52–64 (14/65 closure)") + "</p>")
+    parts.append("<h3>Progression-free sets in two groups of order 64 (and modulus five)</h3>")
     parts.append("<p>Start at a group element and repeatedly multiply on the right by a fixed step. "
                  "Count a progression only if all its sites are distinct. Both groups use triples of "
                  "residues modulo four. Their multiplication laws give different progressions.</p>")
@@ -130,9 +139,12 @@ def diagrams_inner(file_url) -> str:
     parts.append("<p>In the abelian group every step returns to its start within four moves. "
                  "In the Heisenberg group a step of order eight partitions the group into eight "
                  "cycles. Each cycle allows at most six occupied sites, and a 48-site set attains the bound. "
+                 "At modulus five (order 125), v0.14.0 closes the exact four-term Heisenberg and affine three-cap optimum "
+                 "self-contained at 42/125 via five-kernel 155-plane double counting (+606 &gt; 0) and 128.98B-node exhaustive search. "
                  + link("lab/astra_heisenberg/README.md", "Four-term proof and computation") + " · "
                  + link("lab/astra_heisenberg/FiveTerm.lean", "Five-term Lean proof") + " · "
                  + link("lab/z64_control/README.md", "Complete 11/11 order-64 abelian census (ℤ/64ℤ = 24)") + " · "
+                 + link("lab/heisenberg_h5/README.md", "Self-contained H₅ = m₃(AG(3,5)) = 42 closure") + " · "
                  + link("lean/Order64Abelian.lean", "Lean ℤ₂-doubling & order-64 proofs") + ".</p>")
     parts.append("<h3>Findings by class</h3>")
     parts.append("<ul class=\"tally\">")

@@ -191,8 +191,6 @@ def rows() -> list[dict[str, str]]:
         "evidence": "lab/cutoff27-period54/verify_period54.py; lab/cutoff27-period54/README.md; lean/Cutoff27Period54.lean",
         "note": "Grok independently re-ran verify_period54.py on 1 December 2026 (US Pacific); it exited 0 and reported period-54 optimum 18, weight 19 excluded in 88452 pairs of coset supports, and legal coset counts by weight {5: 2754, 6: 1836, 7: 324, 8: 0}. This is a periodic/cutoff statement, not an unrestricted r_4 bound. The Lean file is another lane's; it was not recompiled in this pass.",
     })
-
-    # Other lane's row (neon4-dossier), kept verbatim from inventory.tsv; it had been added by hand.
     out.append({
         "id": "LRAT_NEON",
         "claim": "110 Verified-LRAT UNSAT + SAT witness certificates across 6 families and dual encoders (seq + tot), with 6 live Lean kernel replays",
@@ -200,6 +198,38 @@ def rows() -> list[dict[str, str]]:
         "label": "verified",
         "evidence": "neon4-dossier/sat/results/lrat_certificates.jsonl; neon4-dossier/sat/test_sat_lrat.py; neon4-dossier/sat/lrat_checker.py; lean/LratSoundness.lean",
         "note": "110/110 CaDiCaL 2.1.2 LRAT UNSAT proofs independently checked by zero-dependency pure-Python lrat_checker.py (64 dual-encoder r_k(N) for k=3..6 up to r_3(47), r_4(32), r_5(36), r_6(34); 17 s_3/s_4 saturation; 14 cap_3(Z_n); 2 van der Waerden W(2;3)=9 & W(2;4)=35; 4 finite-field/group caps; 9 bounded-difference f_{k,D}(n)), 34 saved compact .cnf/.lrat archives with SHA-256 verification and 6/6 SB38 tamper-rejection tests in CI, plus 6 live proofs replayed inside the Lean 4.35.0 kernel via LratSoundness.lrat_unsat_sound (including zero-TCB W(2;3)<=9).",
+    })
+    out.append({
+        "id": "BETA3_14_65",
+        "claim": "beta_3(D)=14/65 for 52≤D≤64, sharp intercept 466",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/cutoff52-64/README.md; lab/cutoff52-64/cert_k3_d52_14_65.ap3.xz; lab/cutoff52-64/gen_cutoff52.rs; lab/cutoff52-64/verify_cutoff52.go; lean/Cutoff52Plateau.lean",
+        "note": "Closes CutoffDensity.Triple52 and P5 Q3/Q2 through D=64: 236,797 checkpoints, 208,813,335 raw 104-bit coordinate visits, 288,414 leaves, max surplus 466 verified independently in Rust and 16-goroutine Go (plus ISO C++20 mirror); 5-kernel zero-Mathlib Lean 4.35 (Cutoff52Plateau.lean) proves compression, coordinate reader, block induction, period-65 lower witness, and 41-site intercept sharpness 466. Not an unrestricted r_3 bound.",
+    })
+    out.append({
+        "id": "B4_27_34",
+        "claim": "beta_4(D)=2/5 for 27≤D≤34, sharp intercept 32",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/cutoff27-34/README.md; lab/cutoff27-34/cert_k4_d27_2_5.ap4.xz; lab/cutoff27-34/gen_cutoff27.rs; lab/cutoff27-34/verify_cutoff27.go; lean/Cutoff27Plateau.lean",
+        "note": "Closes P5 Q4a: 12,892 checkpoints, 2,364,977,034 raw 81-bit coordinate visits, 22,498 leaves, max surplus 32 verified independently in Rust and 16-goroutine Go (plus ISO C++20 mirror and native Lean ReplayBlocks27.lean); 5-kernel zero-Mathlib Lean 4.35 (Cutoff27Plateau.lean) proves exact density 2/5, 34-site sharpness 32, and drop 1/135. Not an unrestricted r_4 bound.",
+    })
+    out.append({
+        "id": "B5_25_3_5",
+        "claim": "5/9 ≤ beta_5(D) ≤ 3/5 for 25≤D≤26, sharp intercept 38 (cp=0)",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/cutoff5-25/README.md; lab/cutoff5-25/verify_cutoff5_25.rs; lab/cutoff5-25/verify_cutoff5_25.go; lean/Cutoff5_25.lean",
+        "note": "Tightens P5 Q4b from [5/9, 5/8] to [5/9, 3/5] with zero checkpoints (max_depth=64): exact visit-for-visit match (179,812,211 visits, 0 survivors, max surplus 38) between Rust u128 compressed verifier and independent Go raw 100-bit coordinate verifier (plus ISO C++20 mirror); 5-kernel zero-Mathlib Lean 4.35 (Cutoff5_25.lean) proves tree soundness, period-27 witness, and 94-site intercept sharpness 38. Not an unrestricted r_5 bound.",
+    })
+    out.append({
+        "id": "H5_CAP42",
+        "claim": "alpha_4(H_5) = m_3(AG(3,5)) = 42 exact (self-contained)",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/heisenberg_h5/README.md; lab/heisenberg_h5/h5_exact.rs; lab/heisenberg_h5/verify_h5_11plane.go; lab/heisenberg_h5/verify_h5_witness.py; lean/HeisenbergH5.lean",
+        "note": "Closes P5 Q13 and Edel-Landjev 2010 sec 4.1 affine 0-plane cap question self-contained: 5-kernel zero-Mathlib Lean 4.35 (HeisenbergH5.lean) proves h5_iff_ag35 bijection, 42-point cap in AG(3,5) and H_5, and 155-plane double-counting theorem cap43_has_plane_ge_10 (+606 > 0); exhaustive Rust proves UNSAT for size 43 across all 12 AGL(2,5) 10-plane orbits (128,978,013,388 nodes), corroborated node-for-node by Rust and Go on 11-plane exhaustion (5,862,973,174 at 44; 15,170,311,634 at 43; SAT control at 42).",
     })
 
     return out

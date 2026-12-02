@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "StrictPrefixCertEngine", "RothEscapeD13", "RothEscapeD12", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "GrokMaxCardBitmaskExt", "GrokMaxCardBitmaskExt46", "GrokMaxCardBitmaskExtTable", "MaxCardFast", "MaxCardR4", "MaxCardR5", "MaxCardR6", "MaxCardHigherK", "MaxCardBitFast", "MaxCardBitFast47", "MaxCardBitFast48", "GrokMaxCardBitFast49Eq", "GrokMaxCardBitFast49Take01", "GrokMaxCardBitFast49Take0Skip1", "GrokMaxCardBitFast49Take", "GrokMaxCardBitFast49Skip", "GrokMaxCardBitFast49", "LratSoundness", "RothEscape", "SA2DualSoundness", "MakerBreaker3AP", "Order64Abelian", "Order64AbelianExt", "LeanLRAT", "Order64LRAT", "Lasserre2Cert", "VerifyFiniteAxioms"]
+defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "Cutoff27Plateau", "Cutoff52Plateau", "Cutoff5_25", "HeisenbergH5", "SheraliAdamsBarrier", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "StrictPrefixCertEngine", "RothEscapeD13", "RothEscapeD12", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "GrokMaxCardBitmaskExt", "GrokMaxCardBitmaskExt46", "GrokMaxCardBitmaskExtTable", "MaxCardFast", "MaxCardR4", "MaxCardR5", "MaxCardR6", "MaxCardHigherK", "MaxCardBitFast", "MaxCardBitFast47", "MaxCardBitFast48", "GrokMaxCardBitFast49Eq", "GrokMaxCardBitFast49Take01", "GrokMaxCardBitFast49Take0Skip1", "GrokMaxCardBitFast49Take", "GrokMaxCardBitFast49Skip", "GrokMaxCardBitFast49", "LratSoundness", "RothEscape", "SA2DualSoundness", "MakerBreaker3AP", "Order64Abelian", "Order64AbelianExt", "LeanLRAT", "Order64LRAT", "Lasserre2Cert", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -227,3 +227,23 @@ name = "GrokMaxCardBitFast49Take01"
 
 [[lean_lib]]
 name = "GrokMaxCardBitFast49Take0Skip1"
+
+[[lean_lib]]
+name = "Cutoff27Plateau"
+
+[[lean_lib]]
+name = "Cutoff52Plateau"
+
+[[lean_lib]]
+name = "Cutoff5_25"
+
+[[lean_lib]]
+name = "HeisenbergH5"
+
+[[lean_lib]]
+name = "SheraliAdamsBarrier"
+
+[[lean_exe]]
+name = "replay_blocks_27"
+root = "ReplayBlocks27"
+srcDir = "../lab/cutoff27-34"

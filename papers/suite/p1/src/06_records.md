@@ -4,7 +4,7 @@ All values below are reproduced by commands in §9. "Single implementation" mark
 
 ## Bounded-difference densities
 
-Table 1: $\beta_3(D)$, exact unless an interval is shown. Decimals of exact values are rounded to nearest; for an interval the lower end is rounded down and the upper end up (checked by `papers/suite/tools/check_numbers.py`). Sources: `grok-dossier/beta_ladder/ladder.json` ($D\le38$), `lab/astra_prefix_density/`, `lab/astra_prefix_crosscheck/cutoff39.md` ($39$–$51$), `neon4-dossier/CLAIMS.md` C37 and `lab/atlas_review_20261130/cutoff52-witness.json` ($52$).
+Table 1: $\beta_3(D)$, exact unless an interval is shown. Decimals of exact values are rounded to nearest; for an interval the lower end is rounded down and the upper end up (checked by `papers/suite/tools/check_numbers.py`). Sources: `grok-dossier/beta_ladder/ladder.json` ($D\le38$), `lab/astra_prefix_density/`, `lab/astra_prefix_crosscheck/cutoff39.md` ($39$–$51$), and `lab/cutoff52-64/` + `lean/Cutoff52Plateau.lean` ($52$–$64$, closing the earlier $D=52$ bracket $[14/65,11/48]$).
 
 | $D$ | $\beta_3(D)$ | decimal | min. period | first source; replays |
 |---|---|---|---|---|
@@ -23,9 +23,9 @@ Table 1: $\beta_3(D)$, exact unless an interval is shown. Decimals of exact valu
 | 29–36 | $10/37$ | 0.270270 | 37 | Astra (strict prefix); Grok replay |
 | 37–38 | $10/39$ | 0.256410 | 39 | Astra (strict prefix); Grok replay |
 | 39–51 | $3/13$ | 0.230769 | 52 | Astra (closed 39–51); Neon $4/17$ interim |
-| 52 | $[14/65,\,11/48]$ | [0.215384, 0.229167] | 65 (lower) | Neon C37 (upper), Astra (lower witness) |
+| 52–64 | $14/65$ | 0.215385 | 65 | Neon 4 / Antigravity (Rust + Go + 5-kernel Lean `Cutoff52Plateau`, sharp intercept 466; superseded bracket $[14/65,11/48]$) |
 
-The drop points ($D=3,4,9,10,11,12,13,19,27,28,29,37,39$) are the only informative data for decay fits (13 points). The certificate graph sizes grow from 3 histories at $D=1$ to 2,978,198 at $D=37$ (strict-prefix exploration) and 16,132,384 histories for Neon's $D=52$ upper bound.
+The drop points ($D=3,4,9,10,11,12,13,19,27,28,29,37,39,52$) are the only informative data for decay fits (14 points). The certificate graph sizes grow from 3 histories at $D=1$ to 2,978,198 at $D=37$ (strict-prefix exploration) and 236,797 compressed checkpoints / 208,813,335 raw 104-bit coordinate visits closing $\beta_3(52\text{--}64)=14/65$ (`lab/cutoff52-64/`).
 
 **Exact finite lengths at cutoffs 19–26 (computer-assisted, CDXPL19).** For every $19\le D\le26$ and integer $q\ge0$,
 
@@ -48,18 +48,18 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, 
 | 4 | 17–21 | $5/11$ | Neon; Grok replay |
 | 4 | 22 | $16/39$ | A period-78 word has 32 occupied sites. The all-length upper bound is $39f_{4,22}(n)\le16n+236$. [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-future/README.md) |
 | 4 | 23–26 | $11/27$ | Neon's period-27 word of weight 11 avoids every step through 26. The cutoff-23 certificate gives $27f_{4,23}(n)\le11n+166$ for every $n$. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff23-26/README.md) |
-| 4 | 27–34 | $[2/5,\,11/27]$ | A word of period 35 and weight 14 avoids every step through 34. The cutoff-23 upper certificate gives the other endpoint. The width is $1/135$. The maximum density among periods through 81 equals $2/5$. [Witness and proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff27-period35/README.md) |
+| 4 | 27–34 | $2/5$ | Exact across all eight cutoffs: period-35 weight-14 lower witness (`Cutoff27Period35`) and dual Rust+Go upper certificate $5f_{4,27}(n)\le 2n+32$ (12,892 checkpoints, 2,364,977,034 raw 81-bit visits, sharp intercept 32; 5-kernel Lean `Cutoff27Plateau`). [Certificate and proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff27-34/README.md) |
 | 5 | 5 | $2/3$ | Raff–Zeilberger; Grok replay |
 | 5 | 6 | $11/17$ | MCode and Neon (period 34); Grok replay |
 | 5 | 7–24 | $16/25$ | The finite upper inequality is $25f_{5,D}(n)\le16n+96$. A period-25 word attains the density through cutoff 24. The cyclic 16-point construction appears in Halbeisen and Halbeisen (2005). [Interval proof, evidence and prior art](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/atlas_review_20261130/k5-cutoff7.md) |
-| 5 | 25 | $[5/9,\,5/8]$ | A period-27 word gives the lower bound. Two integer enumerations establish $8f_{5,25}(n)\le5n+42$. [Strict-drop proof and certificates](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/atlas_review_20261130/k5-cutoff25.md) |
+| 5 | 25–26 | $[5/9,\,3/5]$ | Period-27 lower witness and dual Rust+Go zero-checkpoint upper tree ($5f_{5,25}(n)\le 3n+38$, 179,812,211 exact visits, sharp intercept 38; 5-kernel Lean `Cutoff5_25`; tightened from earlier $[5/9,5/8]$). [Verification and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff5-25/README.md) |
 | 6 | 1, 2–4 | $5/6$, $4/5$ | Raff–Zeilberger; Neon replay |
 
 For every length $n$, the chosen period-78 rotation gives $16n\le39f_{4,22}(n)$. The independent coordinate-based verifier reconstructed 811,806,470 positive-prefix visits from 1,130,075 checkpoints and checked the upper inequality. A 20-point word of length 34 gives $39\cdot20-16\cdot34=236$, proving optimality of the additive constant at this slope. Lean checks the periodic lower bound and the implication from the all-word upper inequality to this exact density. The finite upper computation remains computer-assisted. [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-future/README.md)
 
 At cutoff 23 the limiting density drops by exactly $1/351$. For $23\le D\le26$ the same upper certificate applies because every admissible word at cutoff $D$ also meets the cutoff-23 constraints. The periodic witness has 11 occupied residues in 27 positions and avoids each of the 26 nonzero step residues. This gives the lower bound simultaneously for all four cutoffs. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff23-26/README.md)
 
-**Period 54 at four-term cutoff 27 (computer-assisted).** An 18-site word attains the maximum for this specified period. Two exhaustive searches excluded a 19-site word. The coset search tested 88,452 pairs of supports. The Lean theorem bounds each of the three residue classes modulo three by seven occupied sites, giving the separate upper bound of 21. The unrestricted cutoff density still lies between $2/5$ and $11/27$. [Witness, searches and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff27-period54/README.md)
+**Period 54 at four-term cutoff 27 (computer-assisted).** An 18-site word attains the maximum for this specified period. Two exhaustive searches excluded a 19-site word. The coset search tested 88,452 pairs of supports. The Lean theorem bounds each of the three residue classes modulo three by seven occupied sites, giving the separate upper bound of 21. In v0.14.0 the unrestricted cutoff density across $27\le D\le 34$ is closed at exactly $2/5$ (`lab/cutoff27-34/`, `lean/Cutoff27Plateau.lean`). [Witness, searches and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff27-period54/README.md)
 
 The earlier cutoff-22 upper certificates gave successive slopes $7/16$, $13/31$, $18/43$ and $23/55$. The length-34 word attained their respective constants 82, 178, 248 and 318. The $18/43$ integer bound first improves the $13/31$ integer bound at $n=65$ and is strictly smaller for every $n\ge1325$. The $23/55$ and $18/43$ affine bounds both equal 20 at $n=34$ and differ by $(n-34)/2365$, with the earlier bound first in the subtraction. [P2, §4] gives the replay of the earlier certificates.
 
@@ -69,9 +69,9 @@ Table 3: exact values and counts, with the published range for comparison.
 
 | quantity | range in atlas | status | prior art |
 |---|---|---|---|
-| $r_k(N)$, finite | 312 DRAT proofs (Grok): $k=3$ to $N=77$, $k=4$ to 67, $k=5$ to 102, $k=6$ to 80; 110 Verified-LRAT proofs (`neon4-dossier/sat/`); default-CI Lean 4.35.0 exact tables $r_3(0..48)$, $r_4(0..30)$, $r_5(0..28)$, $r_6(0..29)$ + 22 LRAT-checked interval equalities (`LeanLRAT.lean`) | K + C (312 `cake_lpr` + 110 Verified-LRAT + Lean kernel, [P2, §4]) | values in A003002–A003005; the proofs are infrastructure |
+| $r_k(N)$, finite | 312 DRAT proofs (Grok): $k=3$ to $N=77$, $k=4$ to 67, $k=5$ to 102, $k=6$ to 80; 110 Verified-LRAT proofs (`neon4-dossier/sat/`); default-CI Lean 4.35.0 exact tables $r_3(0..49)$ (`MaxCardBitFast48`, `GrokMaxCardBitFast49`), $r_4(0..30)$, $r_5(0..28)$, $r_6(0..29)$ (140 exact values) + 22 LRAT-checked interval equalities (`LeanLRAT.lean`) | K + C (312 `cake_lpr` + 110 Verified-LRAT + Lean kernel, [P2, §4]) | values in A003002–A003005; the proofs are infrastructure |
 | $r_3(N)$ | Opus C solver to 152 | R (not replayed past OEIS) | A003002 to 211 |
-| $r_3(212)$ | $\{43,44\}$; HiGHS MILP 600 s inconclusive | X | Ergezer 2026 reports the same interval |
+| $r_3(212)$ | $\{43,44\}$; 43-site model checked; kissat/CaDiCaL 4 h, `r3_212_44_sb.cnf` 2 h, and Dec 2 128-cube C&C (`cnc-20261202`, 0/128 solved) all inconclusive | X | Ergezer 2026 reports the same interval |
 | spot values | $r_3(100)=27$, $r_3(150)=35$, $r_3(211)=43$ | R (OEIS) | A003002 |
 | $I_3(N)$ | to 52 (Neon), $I_3(60)=14{,}052{,}658{,}778$ | C | A051013 to 80 |
 | maximum-set counts | to 108 (Opus) | C | A262347 to 140 |
@@ -89,7 +89,8 @@ Table 4. Per-site values (upper bounds on the limiting density of each relaxatio
 | basic LP ($x_a+x_b+x_c\le2$) | $2/3$ (constant point feasible) | never | elementary |
 | $\mathrm{SA}_1$ | exactly $4/7$ for $N\ge11$ | never | Thm 5.10 |
 | first PSD lift $\mathrm{SA}_1^+$ | exactly $1/2$ | never | Thm 5.11 |
-| $\mathrm{SA}_{R2}=U$ | $\le123372457/260000000=0.47450945$ | 17 | Thm 5.13 |
+| $\mathrm{SA}_{R2}=U$ | $[6/13,\,123372457/260000000]$ (upper $0.47450945$) | 17 | Thm 5.13 (`SheraliAdamsBarrier`, `SA2DualSoundness`) |
+| $\mathrm{SA}_t$ ($t\ge1$) | $\ge 2(t+1)/(t^2+3t+3)$ | never $o(N)$ | `lean/SheraliAdamsBarrier.lean` (5-kernel Lean) |
 | Lasserre $L_2$ | $\le L_2(23)/23\approx0.403162$ | 17 | Prop. 5.14$^{a}$ |
 | $r_3(N)/N$ | $\to0$ | 17 ($8/17$) | Roth |
 
@@ -173,6 +174,8 @@ Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right
 | $\mathbb Z_4\times\mathbb Z_{16}$ | 1,632 | 26 | K (witness) + C (C++20 $y$-parity and orthogonal $x$-parity splits) |
 | $\mathbb Z_{64}$ | 1,936 | 24 | K (witness, `Order64LRAT.upper_Z64_26` $\Rightarrow [24,26]$) + C (C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP proofs) |
 | $H_4$ (Heisenberg mod 4) | 832 | 32 | K (witness) + C (MCode, Astra C++20, Grok HiGHS) |
+
+**Modulus-five Heisenberg and affine three-cap closure (`H_5 / AG(3,5) = 42`, Prop. 5.21).** For modulus 5, the odd-modulus coordinate change maps right-power 4-APs in $H_5$ bijectively to affine lines in $\mathrm{AG}(3,5)$ (`lean/HeisenbergH5.lean: h5_iff_ag35`). Five-kernel zero-Mathlib `lean/HeisenbergH5.lean` kernel-verifies a 42-point cap in both $\mathrm{AG}(3,5)$ and $H_5$ (`witnessAG42_is_3cap`, `witnessH5_42_valid`) and proves the self-contained 155-plane double-counting theorem $\sum_{P}(X_P-7)(X_P-9)=+606>0$ (`cap43_has_plane_ge_10`), forcing any 43-point cap to have a plane of size at least 10. Exhaustive Rust rules out size 43 across all 12 $\mathrm{AGL}(2,5)$ 10-plane orbits in 128,978,013,388 nodes (`lab/heisenberg_h5/h5_exact.rs`), corroborated node-for-node by Rust and Go on 11-plane exhaustion (5,862,973,174 nodes at 44; 15,170,311,634 at 43; SAT control at 42), closing $\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$ self-contained.
 
 Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01; Lean 4.35.0 kernel proof `lean/MakerBreaker3AP.lean` for all $N\in\mathbb N$ in the 3-AP rows).
 

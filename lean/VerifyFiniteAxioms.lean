@@ -31,6 +31,11 @@ import LeanLRAT
 import Order64LRAT
 import Lasserre2Cert
 import SA2DualSoundness
+import Cutoff27Plateau
+import Cutoff52Plateau
+import Cutoff5_25
+import HeisenbergH5
+import SheraliAdamsBarrier
 
 -- These reports distinguish core reductions from the classical foundations of the general lemmas.
 #print axioms Cutoff19Plateau.admissible
@@ -205,3 +210,32 @@ import SA2DualSoundness
 #print axioms Lasserre2Cert.lasserre2_ge_half_le_16
 #print axioms Lasserre2Cert.lasserre2_below_half_all_ge_17
 #print axioms Lasserre2Cert.lasserre2_limiting_density_23
+
+-- Neon4 v0.14.0 breakthroughs: Four27 (27..34 = 2/5), Triple52 (52..64 = 14/65), Five25 ([5/9, 3/5]), H_5 = 42, SA_t 2-moment improvement
+#print axioms Cutoff27Plateau.upper_of_checkpoints
+#print axioms Cutoff27Plateau.exact_of_checkpoints
+#print axioms Cutoff27Plateau.intercept_sharp
+#print axioms Cutoff27Plateau.drop_from_cutoff26
+#print axioms Cutoff27Plateau.no_period_attains_11_27
+#print axioms Cutoff52Plateau.step_compress3
+#print axioms Cutoff52Plateau.affine_of_blocks3
+#print axioms Cutoff52Plateau.exact_of_checkpoints
+#print axioms Cutoff52Plateau.triple52_of_checkpoints
+#print axioms Cutoff52Plateau.intercept_sharp
+#print axioms Cutoff52Plateau.drop_from_cutoff51
+#print axioms Cutoff5_25.all_words5_of_tree
+#print axioms Cutoff5_25.upper_of_tree
+#print axioms Cutoff5_25.bracket_25_26
+#print axioms Cutoff5_25.intercept_sharp
+#print axioms HeisenbergH5.h5_iff_ag35
+#print axioms HeisenbergH5.witnessAG42_is_3cap
+#print axioms HeisenbergH5.witnessH5_42_valid
+#print axioms HeisenbergH5.cap43_has_plane_ge_10
+#print axioms HeisenbergH5.ag35_max_le_42
+#print axioms HeisenbergH5.h5_exact_42
+#print axioms SheraliAdamsBarrier.sa_t_integrality_gap_all_k
+#print axioms SheraliAdamsBarrier.sa_t_k3_formula
+#print axioms SheraliAdamsBarrier.sa1_general_k_lower
+#print axioms SheraliAdamsBarrier.sa2_full_six_thirteenths
+#print axioms SheraliAdamsBarrier.beats_uniform_k3
+#print axioms SheraliAdamsBarrier.beats_uniform_round1

@@ -244,14 +244,15 @@ ax.set_title("Coverage: claims per zone and seat (lab/out/coverage.csv)"); save(
 
 lad = json.loads((ROOT / "grok-dossier/beta_ladder/ladder.json").read_text())["rows"]
 from fractions import Fraction
-Ds = [r["D"] for r in lad]; bs = [float(Fraction(r["beta"])) for r in lad]
+lad_ext = list(lad) + [{"D": d, "beta": "3/13"} for d in range(39, 52)] + [{"D": d, "beta": "14/65"} for d in range(52, 65)]
+Ds = [r["D"] for r in lad_ext]; bs = [float(Fraction(r["beta"])) for r in lad_ext]
 fig, ax = plt.subplots(figsize=(6.2, 2.6))
-ax.step(Ds, bs, where="post", color="#1f78b4"); ax.plot(Ds, bs, "o", ms=2.5, color="#1f78b4")
+ax.step(Ds, bs, where="post", color="#1f78b4"); ax.plot(Ds, bs, "o", ms=2.2, color="#1f78b4")
 prev = None
-for r in lad:
+for r in lad_ext:
     if r["beta"] != prev: ax.annotate(r["beta"], (r["D"], float(Fraction(r["beta"]))), fontsize=5.5, xytext=(2, 3), textcoords="offset points")
     prev = r["beta"]
-ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(r"Exact $\beta_3(D)$, $D\leq38$ (grok-dossier/beta_ladder/ladder.json; Grok replay of Raff–Zeilberger, Neon, Astra)"); save(fig, "fig_beta3")
+ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(r"Exact $\beta_3(D)$, $D\leq 64$ (Raff–Zeilberger, Neon, Astra, Grok; v0.14.0 cutoff52-64)"); save(fig, "fig_beta3")
 
 lc = json.loads((SUITE / "data/lc_table.json").read_text())
 fig, ax = plt.subplots(figsize=(6.2, 2.4))
@@ -395,7 +396,8 @@ NS_HINT = {"Cutoff23Plateau": "lean/Cutoff23Plateau.lean", "GrokStmt": "grok-dos
            "StrictPrefixReduction": "lean/StrictPrefixReduction.lean", "StrictPrefixCertEngine": "lean/StrictPrefixCertEngine.lean", "RothEscapeD13": "lean/RothEscapeD13.lean", "RothEscapeD12": "lean/RothEscapeD12.lean", "OppositeRegime": "lean/OppositeRegime.lean",
            "Neon4Erdos142": "neon4-dossier/lean/Neon4Erdos142/",
            "SheraliAdams1": "lean/SheraliAdams1Certs.lean", "PSDSeparation": "lean/PSDSeparation.lean",
-           "MaxCardBitmask": "lean/MaxCardBitmask.lean", "MaxCardBitFast": "lean/MaxCardBitFast.lean", "MaxCardBitFast47": "lean/MaxCardBitFast47.lean", "MaxCardBitFast48": "lean/MaxCardBitFast48.lean", "MaxCardHigherK": "lean/MaxCardHigherK.lean",
+           "MaxCardBitmask": "lean/MaxCardBitmask.lean", "MaxCardBitFast": "lean/MaxCardBitFast.lean", "MaxCardBitFast47": "lean/MaxCardBitFast47.lean", "MaxCardBitFast48": "lean/MaxCardBitFast48.lean", "GrokMaxCardBitFast49": "lean/GrokMaxCardBitFast49.lean", "MaxCardHigherK": "lean/MaxCardHigherK.lean",
+           "Cutoff27Plateau": "lean/Cutoff27Plateau.lean", "Cutoff52Plateau": "lean/Cutoff52Plateau.lean", "Cutoff5_25": "lean/Cutoff5_25.lean", "HeisenbergH5": "lean/HeisenbergH5.lean", "SheraliAdamsBarrier": "lean/SheraliAdamsBarrier.lean",
            "SA2DualSoundness": "lean/SA2DualSoundness.lean", "LratSoundness": "lean/LratSoundness.lean", "RothEscape": "lean/RothEscape.lean",
            "FormalAudit": "FormalAudit.lean", "StrictPrefix28": "StrictPrefix28.lean", "FiveTermCutoffs": "FiveTermCutoffs.lean", "CyclicDensity": "CyclicDensity.lean"}
 def evidence_files(text):

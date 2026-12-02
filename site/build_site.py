@@ -426,12 +426,15 @@ def current_status_html() -> str:
         ("\u03b2_4(D) for 23\u201326",
          "%s, %s (%s; register %s)."
          % (b2326["bound"], b2326["type"], b2326["label"], b2326["id"])),
-        ("Four-term cutoffs 27–34", "%s (register %s). The maximum among periods through 81 is 2/5 (AST427PER). The unrestricted values remain open."
-         % (b2734["bound"], b2734["id"])),
+        ("Four-term cutoffs 27–34", "Exact 2/5 across cutoffs 27–34 (computer-assisted + 5-kernel Lean; register NW11B2, closing prior bracket %s and AST427PER). Sharp finite bound 5 f_{4,D}(n) ≤ 2n + 32."
+         % b2734["id"]),
         ("\u03b2_3 ladder",
-         "Exact through D = 51 (computer-assisted; register %s). At D = 52 the window is "
-         "14/65 \u2264 \u03b2_3(D) \u2264 11/48 (register %s)."
+         "Exact through D = 64: \u03b2_3(52\u201364) = 14/65 (computer-assisted + 5-kernel Lean; register NW11B1, extending %s and closing prior bracket %s). Next open cutoff D = 65."
          % (b351["id"], b352["id"])),
+        ("Five-term cutoffs 25–26",
+         "5/9 ≤ β_5(25–26) ≤ 3/5 (sharp bound 5 f_{5,D}(n) ≤ 3n + 38, zero checkpoints, exact Rust/Go match 179,812,211 visits, 5-kernel Cutoff5_25.lean; register NW11B3)."),
+        ("H_5 / AG(3,5) & all-round SA_t",
+         "α_4(H_5) = m_3(AG(3,5)) = 42 exact self-contained (HeisenbergH5.lean +606 > 0 + 128.98B-node Rust / dual Go; register NW11B4). All-round linear SA_t(H_3(N)) ≥ 2(t+1)/(t^2+3t+3) N for every t ≥ 1 and U_full(N) ≥ 6N/13 (5-kernel SheraliAdamsBarrier.lean; register NW11B5; fixed-level Lasserre/SDP remains open)."),
         ("k = 3 literature",
          "The refereed Kelley–Meka bound gives a lower endpoint of 1/12 for the defect exponent. "
          "Raghavan's preprint (Theorem 1.4) gives the upper bound with exponent 1/6 on "
@@ -567,8 +570,8 @@ def page_papers() -> str:
     inner = typeset(
         "<p>These five papers are built from one repository state. They are unrefereed working papers; "
         "Erd\u0151s #142 remains open. The current tagged edition is <a href=\"%s\">v%s</a>. "
-        "Current cutoff densities, including \u03b2_4(22) = 16/39, "
-        "are recorded in the <a href=\"%s\">frontier addendum</a> and in the generated status box "
+        "Current cutoff densities—including \u03b2_3(52–64) = 14/65, \u03b2_4(22) = 16/39, \u03b2_4(27–34) = 2/5, and 5/9 ≤ \u03b2_5(25–26) ≤ 3/5—"
+        "along with \u03b1_4(H_5) = 42 and the all-round linear SA_t barrier are recorded in the <a href=\"%s\">frontier addendum</a> and in the generated status box "
         "on the <a href=\"index.html\">dossier</a>.</p>\n"
         "%s\n"
         "<p>A separate academic edition of the atlas is also published at "
@@ -955,8 +958,7 @@ def build(variant: str = "index"):
         masthead = """<header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1 id="page-heading" tabindex="-1">%(h1)s</h1>
-  <p class="status"><strong>Four-term cutoffs 27–34.</strong> A 35-site word gives density 2/5.
-  The upper bound is 11/27, leaving a gap of 1/135. <a href="diagrams.html#period-35">See the word and the period-81 search limit</a>.</p>
+  <p class="status"><strong>v0.14.0 Frontier Closures.</strong> Exact bounded-difference densities now reach D = 64 for triples (β<sub>3</sub>(52–64) = 14/65, sharp intercept 466) and D = 34 for four terms (β<sub>4</sub>(27–34) = 2/5, sharp intercept 32; <a href="diagrams.html#period-35">see the 35-site witness and D = 64 ladder diagram</a>), with β<sub>5</sub>(25–26) tightened to [5/9, 3/5] (zero checkpoints), self-contained α<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42, and all-round linear Sherali–Adams barrier SA<sub>t</sub>(H<sub>3</sub>(N)) ≥ 2(t+1)/(t<sup>2</sup>+3t+3) N verified across five Lean 4.35.0 kernels.</p>
   <p class="status">%(status)s</p>
   <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s
