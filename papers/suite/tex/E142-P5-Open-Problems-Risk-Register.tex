@@ -42,15 +42,15 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
-\usepackage{caption}
-\captionsetup[table]{skip=6pt}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
 \newsavebox\pandoc@box
@@ -83,17 +83,13 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.13.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.14.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
-  pdftitle={Open Problems{,} Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
+  pdftitle={Open Problems, Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -110,7 +106,7 @@ Atlas: A Research Agenda}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.13.0)}
+\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.14.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{2 December 2026 (US Pacific, UTC−8)}
@@ -130,8 +126,8 @@ studies it, and turns it into a research agenda. It has two halves. The
 mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
-the atlas's error and issue register at release v0.13.0: 33 sweep items,
-33 consolidated errata, 53 distinct conflicts, 617 findings rows and 8
+the atlas's error and issue register at release v0.14.0: 33 sweep items,
+33 consolidated errata, 53 distinct conflicts, 625 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -147,6 +143,7 @@ register; Erdős problems; arithmetic progressions; research integrity.
 \end{abstract}
 
 {
+\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -161,11 +158,11 @@ assessment of what an answer would change and a first step. ``Impact''
 is a judgement, not a measurement.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0479}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0684}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2815}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2244}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3578}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0463}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2723}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1969}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4045}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -208,30 +205,50 @@ upper-density set of small ratios for some \(3\le j\le4096\). {[}P1,
 Cor. 5.9{]} \\
 A & Q7 & does a fixed level of Sherali--Adams or Lasserre give \(o(N)\)
 on \(H_3(N)\)? & a ``no'' (integrality gap) would show that
-bounded-level relaxations cannot reach \#142 & construct a feasible
-moment sequence of value \(cN\) at every \(N\) for round 2 (the data say
-\(c<0.475\)) \\
+bounded-level relaxations cannot reach \#142 & \textbf{Sherali--Adams
+half settled (\texttt{proof-\allowbreak{}checked}):}
+\texttt{lean/\allowbreak{}SheraliAdamsBarrier.\allowbreak{}lean} proves
+\(\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N\) for every \(t\ge1\)
+(strictly beating \(2/(t+3)\)) and
+\(\mathrm{SA}_1(H_k(N))\ge\frac{(k-1)^2}{k^2-k+1}N\) for all \(k\ge3\);
+the \textbf{Lasserre/\allowbreak{}SDP} fixed-level question remains
+open \\
 B & Q5 & decay rate of \(\beta_3(D)\) & ties the bounded-difference
 model to \(r_3\) quantitatively & prove a two-sided bound sharper than
 {[}P1, Thm 5.5{]} \\
 B & Q6 & \(\lim U(N)/N\) for round-2 Sherali--Adams & quantifies the
-strongest relaxation computed & a positive lower bound via an explicit
-dual-feasible family \\
+strongest relaxation computed & narrowed to
+\([6/13,\,123372457/260000000]\) (width under \(0.013\)) via
+kernel-checked
+\texttt{SheraliAdamsBarrier.\allowbreak{}sa2\_\allowbreak{}full\_\allowbreak{}six\_\allowbreak{}thirteenths}
+(\(U_{\text{full}}(N)\ge 6N/13\)) and \(N=26\) dual \\
 B & Q2 & is \(\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P\)
-for \(D\ge13\)? & would reduce the ladder to cyclic caps & test at
-\(D=52\) (Q3); look for a proof via periodic optima \\
+for \(D\ge13\)? & would reduce the ladder to cyclic caps & confirmed
+through \(D=64\) by exact \(\beta_3(52\text{--}64)=14/65\)
+(\texttt{lab/\allowbreak{}cutoff52-\allowbreak{}64/\allowbreak{}},
+\texttt{lean/\allowbreak{}Cutoff52Plateau.\allowbreak{}lean}); general
+proof and \(D\ge65\) remain open \\
 B & Q9 & infinitely many failures of top-coefficient log-concavity? &
 structural fact about AP-free families & extend Table 6 beyond \(N=92\)
 with two counters \\
 B & Q15 & a non-vacuous formal statement of \#142 accepted upstream &
 makes the problem formally well posed & revise the patch in
 \texttt{neon4-\allowbreak{}dossier/\allowbreak{}upstream-\allowbreak{}proposal/\allowbreak{}} \\
-C & Q3, Q4 & \(\beta_3(52)\in[14/65,11/48]\),
-\(\beta_4(D)\in[2/5,11/27]\) for \(27\le D\le34\), and
-\(\beta_5(25)\in[5/9,5/8]\) & bounded-difference densities & A four-term
-witness beating \(2/5\) needs period at least 82. Attaining \(11/27\)
-requires a multiple of 27 of size at least 108. An upper certificate
-below \(11/27\) would narrow the interval. \\
+C & Q3, Q4 & \(\beta_3(52\text{--}64)\), \(\beta_4(27\text{--}34)\), and
+\(\beta_5(25\text{--}26)\) & bounded-difference densities & \textbf{Q3
+and Q4a closed (\texttt{computer-\allowbreak{}assisted} + 5-kernel
+Lean):} \(\beta_3(52\text{--}64)=14/65\) (sharp intercept 466;
+\texttt{lab/\allowbreak{}cutoff52-\allowbreak{}64/\allowbreak{}},
+\texttt{lean/\allowbreak{}Cutoff52Plateau.\allowbreak{}lean}),
+\(\beta_4(27\text{--}34)=2/5\) (sharp intercept 32;
+\texttt{lab/\allowbreak{}cutoff27-\allowbreak{}34/\allowbreak{}},
+\texttt{lean/\allowbreak{}Cutoff27Plateau.\allowbreak{}lean});
+\textbf{Q4b tightened:} \(5/9\le\beta_5(25\text{--}26)\le 3/5\) (sharp
+intercept 38, zero checkpoints;
+\texttt{lab/\allowbreak{}cutoff5-\allowbreak{}25/\allowbreak{}},
+\texttt{lean/\allowbreak{}Cutoff5\_\allowbreak{}25.\allowbreak{}lean}).
+Next open cutoffs: \(D=65\) (\(k=3\)), \(D=35\) (\(k=4\)), and narrowing
+\([5/9,3/5]\) (\(k=5\)). \\
 C & Q8 & \(L_2(n)\) for \(n\ge18\); rational \(L_2(17)=8\) & finite
 values & memory-bounded SDP on a larger machine \\
 C & Q10 & \(\lim s_3(N)/\sqrt N\); order of \(s_4(N)\) & saturation
@@ -239,13 +256,17 @@ constant & extend the exact table past \(n=65\) \\
 C & Q12 & \(r_3(212)\in\{43,44\}\) & one exact value & Ergezer's hard
 pocket \citep{ergezer2026} \\
 C & Q13, Q14 & Heisenberg groups \(H_m\), \(m>4\); Maker--Breaker
-\(k\ge5\) & small structures & \(\mathbb Z_{64}=24\) and all 11 order-64
-abelian controls are now complete
-(\texttt{lab/\allowbreak{}z64\_\allowbreak{}control/\allowbreak{}},
-\texttt{lean/\allowbreak{}Order64Abelian.\allowbreak{}lean}) and
-Maker--Breaker 3-AP is kernel-proved for all \(N\)
-(\texttt{lean/\allowbreak{}MakerBreaker3AP.\allowbreak{}lean}); next:
-pin \(H_5\in[42,44]\) and extend Maker--Breaker to \(k\ge5\) \\
+\(k\ge5\) & small structures & \textbf{Q13 at \(m=5\) closed
+self-contained:} \(\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42\)
+(\texttt{lean/\allowbreak{}HeisenbergH5.\allowbreak{}lean} 155-plane
+\(+606>0\) double counting + 128.98B-node Rust 10-plane and dual
+Rust/\allowbreak{}Go 11-plane exhaustion in
+\texttt{lab/\allowbreak{}heisenberg\_\allowbreak{}h5/\allowbreak{}});
+all 11 order-64 abelian controls
+(\texttt{lab/\allowbreak{}z64\_\allowbreak{}control/\allowbreak{}}) and
+Maker--Breaker 3-AP
+(\texttt{lean/\allowbreak{}MakerBreaker3AP.\allowbreak{}lean}) complete;
+next: \(H_7\) and Maker--Breaker \(k\ge5\) \\
 \end{longtable}
 
 \subsection{Problems with the methods}\label{problems-with-the-methods}
@@ -336,16 +357,13 @@ not closed at v0.3.7
 sweep items & 33 & 19 & 11 & 3 & --- & 29 \\
 errata & 33 & 28 & 5 & 0 & --- & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & --- & 39 (6 counted twice) \\
-findings rows & 617 & 230 & --- & 386 & 1 & 376 \\
+findings rows & 625 & 237 & --- & 387 & 1 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 \end{longtable}
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Status
-of sweep items, errata and conflicts at this build; the dashed bars are
-the numbers not closed at v0.3.7. Source: register
-inputs.}]{figures/fig_register.pdf}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/fig_register.pdf}
 \caption{Status of sweep items, errata and conflicts at this build; the
 dashed bars are the numbers not closed at v0.3.7. Source: register
 inputs.}
@@ -360,7 +378,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -444,7 +462,7 @@ MCode lane & 3 & 1 & 2 & 7 & · & 8 & 5 & 1 & 3 & 4 & 34 \\
 Neon lane & 2 & 1 & 1 & 1 & · & 8 & 6 & · & · & · & 19 \\
 Shared (novelty gate) & · & · & · & · & · & · & · & · & 1 & · & 1 \\
 Unattributed (shared scripts/\allowbreak{}gen\_tables.py) & · & · & · &
-· & · & · & 6 & · & · & · & 6 \\
+· & · & · & 7 & · & · & · & 7 \\
 \end{longtable}
 
 \subsection{Sweep items}\label{sweep-items}
@@ -1198,7 +1216,7 @@ instead \\
 \section{Conclusion}\label{conclusion}
 
 The register tracks mathematical questions and project actions
-separately. The research findings include 386 open rows. The workflow
+separately. The research findings include 387 open rows. The workflow
 register lists 3 open sweep items, 0 open errata and 0 open conflicts.
 The owner-only register lists 8 actions. Tables 2 and 3 give the
 denominators and the categories. The asymptotic problem, the existence
@@ -1218,7 +1236,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{a13487c3b21300372182b083b42bb9b11869e974}. The source commit
+\texttt{6708b0717b81b3a9706b99b165f6bdb8019bb3b4}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1242,7 +1260,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{751f48d35ecb83455b7c3246358bceba360d684b2023629bd85054af69bd5d81}
+  \texttt{7213402c960719f4510d40b5e07c1cac90f1e23614bb4a96a30e7cd131ea5d80}
 \end{itemize}
 
 \textbf{Generators.}
@@ -1254,10 +1272,11 @@ identifies the input artifacts for this rendering.
   \texttt{98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159}
 \item
   \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
-  \texttt{1f358e334f1387d58abe7f49147ea66d4acb2c656664b853b4b9a3263143b259}
+  \texttt{c215552bfdcd69dff0e86755378fb0603a46ac35f43db7639e2280501ef46dd9}
 \end{itemize}
 
-\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
+\textbf{Build environment.}
+\texttt{pandoc 3.\allowbreak{}6.\allowbreak{}4},
 \texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
 \texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
 \texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with

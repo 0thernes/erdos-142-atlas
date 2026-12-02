@@ -37,6 +37,7 @@ Table: Every numbered section of the five papers, generated from their sources b
 | P1 | 8.6 | &nbsp;&nbsp;&nbsp;Updates in the audited printing of edition 3.2 (1 December 2026) |
 | P1 | 8.7 | &nbsp;&nbsp;&nbsp;Updates in edition 3.3 (2 December 2026, atlas v0.9.0) |
 | P1 | 8.8 | &nbsp;&nbsp;&nbsp;Updates in editions 3.4–3.5 (2 December 2026, atlas v0.10.0–v0.12.0) |
+| P1 | 8.9 | &nbsp;&nbsp;&nbsp;Updates in edition 3.6 (2 December 2026, atlas v0.14.0) |
 | P1 | 9 | Reproducibility |
 | P1 | 10 | Cross-seat attribution |
 | P1 | 11 | Open questions, problems, risks and gaps |

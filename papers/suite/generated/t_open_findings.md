@@ -8,4 +8,4 @@ Table: Findings with status open, by owning lane and class. Source: `FINDINGS.ts
 | MCode lane | 3 | 1 | 2 | 7 | · | 8 | 5 | 1 | 3 | 4 | 34 |
 | Neon lane | 2 | 1 | 1 | 1 | · | 8 | 6 | · | · | · | 19 |
 | Shared (novelty gate) | · | · | · | · | · | · | · | · | 1 | · | 1 |
-| Unattributed (shared scripts/gen_tables.py) | · | · | · | · | · | · | 6 | · | · | · | 6 |
+| Unattributed (shared scripts/gen_tables.py) | · | · | · | · | · | · | 7 | · | · | · | 7 |
