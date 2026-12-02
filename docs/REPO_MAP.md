@@ -86,7 +86,7 @@ no tracked file and is named with a count of zero.
 | `LICENSES` | config | 1 | 149 | the licence texts of vendored material |
 | `LIMITATIONS.md` | front-door | 1 | 2,842 | what the atlas does not claim |
 | `LINK_STATUS.tsv` | config | 1 | 2,237 | the link-check record of the white-paper pack |
-| `MANIFEST.sha256` | config | 3 | 815,139 | the SHA-256 manifest of every tracked file |
+| `MANIFEST.sha256` | config | 1 | 258,867 | the SHA-256 manifest of every tracked file |
 | `MEGA_REPORT.md` | archive | 1 | 26,439 | retained output or note without a current generator |
 | `MYTHS.md` | register | 1 | 5,831 | the misreadings the atlas corrects |
 | `NOTICE` | config | 1 | 2,538 | the copyright notice and third-party licence summary |
@@ -94,7 +94,7 @@ no tracked file and is named with a count of zero.
 | `PREREGISTRATION.md` | archive | 1 | 2,140 | retained output or note without a current generator |
 | `PROGRAMS.md` | register | 1 | 10,882 | the research programs with first experiments and value of information |
 | `README.md` | front-door | 1 | 35,454 | the front door: the problem, the frontier and the map |
-| `RELEASE_MANIFEST.sha256` | config | 3 | 815,616 | the SHA-256 manifest of the release assets |
+| `RELEASE_MANIFEST.sha256` | config | 1 | 259,026 | the SHA-256 manifest of the release assets |
 | `RELEASE_v0.11.0.md` | archive | 1 | 2,046 | retained output or note without a current generator |
 | `REPLICATION.md` | front-door | 1 | 3,061 | how to reproduce the verification chain |
 | `REPORT FROM ABLITERATED GLM 5.3.txt` | evidence | 1 | 53,564 | the prior GLM atlas sweep |
@@ -113,14 +113,14 @@ no tracked file and is named with a count of zero.
 | `_site` | scratch | 0 | 0 | the generated Pages build output; git-ignored, rebuilt by the site build |
 | `build_report.py` | evidence | 1 | 3,297 | the generator of the prior PDF report |
 | `data` | register | 1 | 2,800 | the machine-readable registers and their manifests |
-| `docs` | front-door | 65 | 1,577,476 | architecture, methods, notation, verification and the research record |
+| `docs` | front-door | 65 | 1,577,477 | architecture, methods, notation, verification and the research record |
 | `e2e-results.txt` | archive | 1 | 3,655 | retained output or note without a current generator |
 | `erdos142-codex-computation` | evidence | 6 | 42,953 | the verified finite-range certificates |
 | `erdos142-opus-computation` | evidence | 304 | 5,611,252 | another lane's code, data and certificates |
 | `evals` | tooling | 1 | 2,578 | the regression evals, including citation integrity |
 | `examples` | evidence | 1 | 1,142 | worked examples kept for reference |
 | `google-ai-search` | evidence | 9 | 219,725 | the owner-supplied search dump and its fidelity table |
-| `grok-dossier` | evidence | 304 | 3,282,933 | another lane's dossier, certificates and Lean project |
+| `grok-dossier` | evidence | 304 | 3,283,026 | another lane's dossier, certificates and Lean project |
 | `half-extension.png` | archive | 1 | 84,041 | retained output or note without a current generator |
 | `half_extension.json` | evidence | 1 | 44,674 | the output of the local-maxima experiment |
 | `half_extension.py` | evidence | 1 | 5,652 | the local-maxima experiment generator |
@@ -131,7 +131,7 @@ no tracked file and is named with a count of zero.
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
 | `neon4-dossier` | evidence | 250 | 16,107,410 | another lane's claims, Lean project and paper |
 | `opus-dossier` | evidence | 35 | 273,509 | another lane's lab, vacuity proof and source captures |
-| `papers` | publication | 168 | 6,476,782 | the five-paper suite and the local-density paper |
+| `papers` | publication | 168 | 6,476,875 | the five-paper suite and the local-density paper |
 | `period19.py` | evidence | 1 | 1,989 | the exhaustive period check at cutoff 19 |
 | `plot_halves.py` | evidence | 1 | 2,266 | the figure generator |
 | `repo-checklist` | config | 11 | 282,666 | the Build Standard audit and its item-level results |
@@ -143,17 +143,17 @@ no tracked file and is named with a count of zero.
 | `research_notes` | evidence | 343 | 18,120,245 | the research notes of another lane, kept as written |
 | `scripts` | tooling | 65 | 895,156 | the generators, checkers and audit scripts |
 | `seats` | seat | 49 | 2,062,343 | one charter and report per contributing lane |
-| `site` | site | 21 | 1,374,811 | the GitHub Pages sources for the research dossier |
+| `site` | site | 21 | 1,366,808 | the GitHub Pages sources for the research dossier |
 | `tsotchke` | evidence | 33 | 545,536 | a vendored third-party tree, mapped but not modified |
 | `tsotchke_repos.py` | tooling | 1 | 632 | the script that maps the vendored third-party repositories |
 | `verify_halves.py` | evidence | 1 | 3,362 | the independent verifier of that experiment |
-| `white-paper` | publication | 19 | 13,603,878 | the canonical multi-format white-paper pack |
+| `white-paper` | publication | 19 | 13,603,872 | the canonical multi-format white-paper pack |
 
 ## Duplicate content
 
 Byte-identical files above 1 KiB are kept where each lane's copy carries
 its own provenance. The groups below are the largest; the tree holds
-3,826,800 redundant bytes in duplicated content.
+2,739,630 redundant bytes in duplicated content.
 
 | Group | Copies | Paths |
 |---|---:|---|
@@ -164,11 +164,11 @@ its own provenance. The groups below are the largest; the tree holds
 | `5b8ce2eadb65` | 4 | `erdos142-codex-computation/constraint_cores.json`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.json`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores.json`<br>`mcode-lab/probe/constraint_cores.json` |
 | `459b26be102f` | 4 | `erdos142-codex-computation/constraint_cores.py`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores.py`<br>`mcode-lab/probe/constraint_cores.py` |
 | `6285238d3db8` | 4 | `erdos142-opus-computation/cross_model_audit/copies/half_extension_run/verify_halves.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/verify_halves.py`<br>`mcode-lab/probe/verify_halves.py`<br>`verify_halves.py` |
-| `7d6a68b90540` | 3 | `MANIFEST.sha256`<br>`MANIFEST.sha256`<br>`MANIFEST.sha256` |
-| `30089e74566c` | 3 | `RELEASE_MANIFEST.sha256`<br>`RELEASE_MANIFEST.sha256`<br>`RELEASE_MANIFEST.sha256` |
 | `ab482bff27f2` | 3 | `erdos142-codex-computation/critical_orbit.py`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_verify/critical_orbit.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_orbit.py` |
 | `823b34d66c10` | 3 | `erdos142-opus-computation/cross_model_audit/copies/period19_run/period19.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/period19.py`<br>`period19.py` |
 | `6efd1e6a5cb9` | 3 | `erdos142-opus-computation/cross_model_audit/oeis_downloads/b003002.txt`<br>`grok-dossier/lab/bA003002.txt`<br>`opus-dossier/data/b003002.txt` |
+| `cfc7749b96f6` | 2 | `LICENSE`<br>`white-paper/LICENSE` |
+| `a30d030b11a7` | 2 | `NOTICE`<br>`white-paper/NOTICE` |
 
 ## Largest files
 
@@ -176,9 +176,9 @@ its own provenance. The groups below are the largest; the tree holds
 |---|---:|
 | `lab/neon_frontier_chain/k5_N28_MF_dag.json` | 5,133,672 |
 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` | 4,878,382 |
-| `white-paper/ERDOS_142_ATLAS.pdf` | 4,813,298 |
+| `white-paper/ERDOS_142_ATLAS.pdf` | 4,813,301 |
 | `lab/cutoff22-future/cutoff22.ap4.xz` | 3,593,468 |
-| `white-paper/ERDOS_142_ATLAS.zip` | 3,308,108 |
+| `white-paper/ERDOS_142_ATLAS.zip` | 3,308,099 |
 | `neon4-dossier/tsotchke-bridge/results/cutoff69_k3_1_5.ap3w` | 2,384,604 |
 | `neon4-dossier/tsotchke-bridge/results/cutoff27_k4_2_5.ap4` | 2,355,636 |
 | `lab/saturation4_certificates/proofs/s4-33-atmost-11-other.drup.gz` | 1,868,819 |

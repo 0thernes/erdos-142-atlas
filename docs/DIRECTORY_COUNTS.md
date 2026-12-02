@@ -15,7 +15,7 @@ the diagram shows the structure and this table shows the size.
 | neon4-dossier | 250 |
 | papers | 168 |
 | lean | 117 |
-| (root files) | 81 |
+| (root files) | 77 |
 | docs | 65 |
 | scripts | 65 |
 | seats | 49 |
@@ -34,4 +34,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **2434** |
+| **total** | **2430** |
