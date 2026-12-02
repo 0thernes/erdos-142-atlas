@@ -19,11 +19,12 @@
 \definecolor{boxbg}{RGB}{246,248,250}
 
 \hypersetup{
+  unicode=true,
   colorlinks=true,
   linkcolor=accentblue,
   citecolor=accentblue,
   urlcolor=accentblue,
-  pdftitle={Chained Structural Breakthroughs Around Erdos Problem 142},
+  pdftitle={Chained Structural Breakthroughs Around Erdős Problem 142},
   pdfauthor={Alexander Stephen Donahue}
 }
 
@@ -358,7 +359,7 @@ Lean Module & Thms & \texttt{lean} & \texttt{lchk} & \texttt{paranoid} & \texttt
 \section{Verification Boundaries, AI-Assistance Disclosure, and Open Problems}
 
 \paragraph{Honest Verification Boundaries.}
-\begin{itemize}[leftmargin=1.6em,itemsep=0.15em]
+\begin{itemize}[leftmargin=1.6em,itemsep=0.08em,topsep=2pt]
   \item \textbf{5-kernel Lean proof-checked (unconditional):} Erratum \code{E34}, symmetric $6/13$ optimality, hypergeometric $\SA_t$ barrier, universal exponent-4 bound $2|S| \le |G|+|G[2]|$, exact $\alpha_4(\Z_4^3)=36$, infinite-dimensional $(\Z/4\Z)^n$ sharp dichotomy ($n\le 3$ vs $n\ge 4$), $\alpha_4(\Z_4^4)\le 135$, uniform $k\ge 3$ lossless compression, and all five $k=6, D=7..11$ periodic Roth-escape lower witnesses.
   \item \textbf{Dual-language computer-assisted (bit-exact Zig + Safe Rust):} Finite upper potential closures for $\beta_6(7..11)$ ($46.72\text{M}$ edges) and \code{Five25}/\code{Triple52} cross-checks ($127.66\text{M}$ total edges), plus exhaustive verification of the $120$-site $\Z_4^4$ witness.
   \item \textbf{Open questions left unresolved:} (1) Erd\H{o}s \#142 itself; (2) exact value of $\alpha_4((\Z/4\Z)^4)$ inside $[120, 135]$ and asymptotic growth of the rank defect $2^{n-1}(2^n+1)-\alpha_4((\Z/4\Z)^n)$; (3) exact value of $\beta_6(11)$ inside $[13/20, 15/23]$; (4) fixed-level Lasserre/SDP integrality gap $L_t(H_3(N)) = \Omega(N)$ (SDP half of \code{Q7}); (5) remaining three order-64 abelian groups in Lean ($\Z_8^2, \Z_4\times\Z_{16}, \Z_{64}$).
@@ -369,7 +370,7 @@ AI coding and proof-engineering assistants (Google Antigravity / Gemini, alongsi
 
 \paragraph{Reproducibility.}
 All sources, receipts, and reproduction scripts reside in \texttt{0thernes/erdos-142-atlas} (\texttt{v0.14.0}):
-\begin{itemize}[leftmargin=1.6em,itemsep=0.1em]
+\begin{itemize}[leftmargin=1.6em,itemsep=0.05em,topsep=2pt]
   \item \texttt{python lab/zig\_dflow\_frontier/verify\_six\_kernels\_chain.py}
   \item \texttt{zig build-exe lab/zig\_dflow\_frontier/dflow\_packed16.zig -O ReleaseFast}
   \item \texttt{rustc -O -D warnings lab/zig\_dflow\_frontier/verify\_dflow.rs}
@@ -377,6 +378,8 @@ All sources, receipts, and reproduction scripts reside in \texttt{0thernes/erdos
 \end{itemize}
 
 \begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
 \bibitem{rz2009} P.~Raff and D.~Zeilberger, \emph{Bounded-difference arithmetic-progression-free sets}, arXiv:0907.2831v2 (2009).
 \bibitem{elsholtzpach2020} C.~Elsholtz and P.~P.~Pach, \emph{Caps and progression-free sets in $\Z_m^n$}, Designs, Codes and Cryptography \textbf{88} (2020), 2133--2170, \href{https://doi.org/10.1007/s10623-020-00769-0}{doi:10.1007/s10623-020-00769-0}.
 \bibitem{edellandjev2010} Y.~Edel and I.~Landjev, \emph{On the maximal size of a cap in $\mathrm{PG}(3,5)$}, Designs, Codes and Cryptography \textbf{56} (2010), 163--175, \href{https://doi.org/10.1007/s10623-010-9398-4}{doi:10.1007/s10623-010-9398-4}.
