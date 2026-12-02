@@ -304,7 +304,7 @@ side by side instead of one being merged away.
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 | E33 | error | Opus/Antigravity lane; Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean |
 
-## finding - 604 rows, 386 marked open
+## finding - 605 rows, 386 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -468,6 +468,7 @@ side by side instead of one being merged away.
 | MC24 | conflict | Distorted | fixed | computer-assisted | FINDINGS.tsv | cite the computed curve, not the dossier's witness |
 | MC33 | conflict | Meta | open | verified | FINDINGS.tsv | prefix the owner-action, coverage, errata and checklist identifiers with their register, for example AX-O01, C-E07 and R6-D10, or record the scoping rule in AGENTS.md; until then the disposition ledger keys its rows on the pair of kind and identifier and lists the collisions in its own section |
 | MC36 | conflict | Everything | open | verified | FINDINGS.tsv | restate the theorem with the sharper bound or annotate it as historical, so the published bracket and the current value cannot be confused |
+| MC40 | conflict | Everything | fixed | verified | FINDINGS.tsv | re-check the two rows that were not opened in this pass, and keep this row as the record of what was checked against what |
 | MCGA05 | conflict | Illogical | open | derived | FINDINGS.tsv | state the coarse and fine split wherever the dump is quoted |
 | NT10 | conflict | Illogical | open | verified | FINDINGS.tsv | keep the speculation labelled; the arithmetical form is already noted in the transcript |
 | S08 | conflict | Illogical | open | verified | FINDINGS.tsv | tier T1-T4 |
@@ -4268,7 +4269,7 @@ Colliding identifiers: **118**.
 |---|---:|
 | keep | 929 |
 | close | 738 |
-| other | 299 |
+| other | 300 |
 | resolve | 296 |
 | correct | 282 |
 | replay | 244 |
@@ -4333,5 +4334,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4019**.
+Total rows with a stated lean will: **4020**.
 
