@@ -22,7 +22,7 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | finite saturation | · | 1 | · | 1 | · | · | · | 2 |
 | finite upper | · | · | · | 1 | · | · | · | 1 |
 | identity | 1 | · | · | · | · | · | · | 1 |
-| lower | · | 1 | · | 4 | 7 | · | 1 | 13 |
+| lower | · | 1 | · | 4 | 9 | · | 1 | 15 |
 | numerical | 1 | · | · | · | · | · | · | 1 |
 | open | · | · | · | · | · | · | 1 | 1 |
 | sandwich | 1 | · | · | 2 | · | · | · | 3 |

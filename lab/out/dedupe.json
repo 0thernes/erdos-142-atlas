@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 629,
-    "merged_claims": 629,
+    "input_claims": 630,
+    "merged_claims": 630,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 611,
+      "in": 612,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -494,7 +494,7 @@
   ],
   "stratification": {
     "counts": {
-      "object": 256,
+      "object": 257,
       "construction": 61,
       "asymptotic": 120,
       "meta": 192
@@ -21100,6 +21100,45 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "a7a9eeb53bec6f28c7b294c24e2732e129dd15826d95e9b258d1ddd05703a5b9",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AST365D7",
+      "seat": "GLM",
+      "zone": "Everything",
+      "cls": "gap",
+      "statement": "Every 65-site set in [365] avoiding three-term progressions would omit at least eight of the 64 ternary seed sites. Two independent searches agreed on all 704,494,193 deletion sets of size at most seven and all 4,893,284 candidate supports.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "AST365",
+        "OEIS A065825",
+        "deletions.cpp",
+        "lab/szekeres365-neighborhood/README.md",
+        "outsider_census.cpp",
+        "outsider_census.tsv"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:AST365D7",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "ab98925c66b234036c4423ef5d2082e1469497d5f6da27b3487faa07208b33b1",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

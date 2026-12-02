@@ -1,5 +1,9 @@
 # Changelog
 
+## December 1, 2026 · The ternary set in [365]
+
+- Two independent searches excluded 65-site progression-free sets sharing 57 or more sites with the 64-site ternary seed. The atlas, P1 and the multi-system dossier record the bound and the open unrestricted question. Finding AST365D7 includes the full histogram. [Counts and reproduction](lab/szekeres365-neighborhood/README.md)
+
 ## December 1, 2026 · Integrated research dossier and paper audit
 
 - Merged the Linux Lean replay, literature update, multi-system dossier, register corrections and paper errata. The live dossier reads the Elsholtz–Roth and Yang evidence labels from the bound register. [Dossier](site/dossier.html) · [Literature update](docs/research/DELTA_20261201.md)

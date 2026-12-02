@@ -1,5 +1,9 @@
 # Grok Lean CI with Mathlib (round 7, item 7)
 
+### December 1 Windows import checks
+
+**Proof-checked.** The Grok period-27 and period-52 plateau computations compile using only Lean core. The four printed cyclic-avoidance declarations depend on `propext`. The compiler used 0.637 GiB of peak job commit. **Verified.** The original Opus vacuity file also compiles with imports for its finite sets, asymptotics and ring tactic, at 2.664 GiB peak. Its definitions and proof bodies are unchanged. Both runs used Lean 4.33.1 and the existing 5 GiB headroom reservation. The original, broader imports and their recorded outcomes remain available at revision `c82f597`. [Historical replay](../../erdos142-opus-computation/lean_ci_windows/windows_mathlib_replay_20261201.json)
+
 This compiles the atlas's Mathlib-dependent Lean files **unmodified**. Each file is copied into `work/` and compiled against a pinned dependency set:
 - formal-conjectures 72c0a4648ab62d881b1d133312509813a348d6fd and its Mathlib, taken from the Mathlib cache;
 - Lean 4.33.1.

@@ -1270,6 +1270,11 @@ add("CDXS4E", "gap", "Opposite",
     "lean/SaturationEndpoints.lean: maximal_one_site_extension, maximal_finite_extension; lab/saturation4_certificates/README.md",
     "Apply the witness extension in comparisons between interval lengths.", "fixed", "proof-checked")
 
+add("AST365D7", "gap", "Everything",
+    "Every 65-site set in [365] avoiding three-term progressions would omit at least eight of the 64 ternary seed sites. Two independent searches agreed on all 704,494,193 deletion sets of size at most seven and all 4,893,284 candidate supports.",
+    "lab/szekeres365-neighborhood/README.md; deletions.cpp; outsider_census.cpp; outsider_census.tsv; AST365; OEIS A065825",
+    "Find a 65-site witness with at most 56 seed sites or certify the unrestricted upper bound.", "open", "computer-assisted")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])
