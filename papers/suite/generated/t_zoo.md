@@ -3,16 +3,16 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | type | computer-assisted | derived | paper-only | proof-checked | reported | unverified | verified | total |
 |---|---|---|---|---|---|---|---|---|
 | bounded-difference | 9 | · | · | · | 1 | · | 2 | 12 |
-| bounds | · | · | · | · | 6 | · | 2 | 8 |
+| bounds | · | · | · | · | 7 | · | 1 | 8 |
 | conjecture | · | · | · | · | 1 | · | · | 1 |
 | counting | · | · | · | · | 1 | · | · | 1 |
 | deduction | · | 1 | · | · | · | · | · | 1 |
 | derived | · | 1 | · | · | · | · | · | 1 |
 | empirical | 1 | · | · | · | · | · | · | 1 |
 | entropy | 1 | · | · | · | · | · | · | 1 |
-| exact | 21 | 5 | 1 | 4 | 1 | · | 5 | 37 |
+| exact | 22 | 5 | 1 | 5 | 1 | · | 5 | 39 |
 | exact and two-sided | 1 | · | · | · | · | · | · | 1 |
-| exact asymptotic | · | · | · | · | · | · | 2 | 2 |
+| exact asymptotic | · | · | · | · | 1 | · | 1 | 2 |
 | exact in restricted family | 2 | · | · | · | · | · | · | 2 |
 | exact relaxation | 1 | · | · | · | · | · | · | 1 |
 | exact separation threshold | 1 | · | · | · | · | · | · | 1 |
@@ -26,8 +26,9 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | numerical | 1 | · | · | · | · | · | · | 1 |
 | open | · | · | · | · | · | · | 1 | 1 |
 | sandwich | 1 | · | · | 2 | · | · | · | 3 |
+| separation | · | · | · | 1 | · | · | · | 1 |
 | strength-note | · | 1 | · | · | · | · | · | 1 |
 | theorem | · | · | · | · | 3 | · | 5 | 8 |
 | two-sided | 10 | 3 | · | · | · | · | · | 13 |
-| upper | 3 | · | 1 | 2 | 3 | 1 | 7 | 17 |
+| upper | 3 | · | 1 | 2 | 4 | 1 | 6 | 17 |
 | window | · | 1 | · | · | · | · | · | 1 |

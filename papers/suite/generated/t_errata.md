@@ -23,7 +23,7 @@ Table: Consolidated errata and their status. Source: `grok-dossier/errata_status
 | E19 | 0.3.6 | handed off | Codex/OpenCode lane | residual: lab/EXPERIMENTS_2026-11-30.md:9 still states rₖ(N) = N-1 for k ≥ ceil((N+1)/2) (OI05) |
 | E20 | 0.3.6 | not fixable | Grok | E12 erratum text quotes the same integer twice; the original wrong value is not recoverable; E12 is fixed regardless |
 | E21 | 0.3.6 | handed off | Neon lane | C18 should state s₃(N) ≤ 2 sqrt(N) (OI06) |
-| E22 | 0.3.6 | handed off | MCode lane | MC25 reading control-dependent at order 64 (OI07) |
+| E22 | 0.3.6 | handed off | MCode lane | MC25 reading control-dependent at order 64; Z_64 control now closed at exact 24/64 with complete 11/11 abelian census in lab/z64_control/ and lean/Order64Abelian.lean (O… |
 | E23 | 0.3.6 | fixed | Grok | grok-dossier/README.md 'nothing was pushed' line replaced |
 | E24 | 0.3.6 | handed off | Grok; Astra lane | fixed in Grok files; Astra exports still print 0.47588195 (OI03, GR196) |
 | E25 | 0.3.6 | fixed | Grok | guessed Kelley-Meka DOI caught before publication; Crossref DOI used |
@@ -34,3 +34,4 @@ Table: Consolidated errata and their status. Source: `grok-dossier/errata_status
 | E30 | 0.3.7 | fixed | Owner of scripts/audit_build_standard.py | fixed at v0.4.0: audit driver and repo.yaml declare A02, A21 and B02 done (OI02) |
 | E31 | 0.3.7 | fixed | Owner of scripts/redact_akia_literal.py | fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | 0.3.7 | handed off | Neon lane | WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
+| E33 | 0.9.0 | fixed | Opus/Antigravity lane; Grok | GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFul… |

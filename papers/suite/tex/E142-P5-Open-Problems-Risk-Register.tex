@@ -21,9 +21,9 @@
 \usepackage{lmodern}
 \ifPDFTeX\else
   % xetex/luatex font selection
-  \setmainfont[]{TeX Gyre Pagella}
-  \setmonofont[]{DejaVu Sans Mono}
-  \setmathfont[]{TeX Gyre Pagella Math}
+  \setmainfont[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+  \setmonofont[]{DejaVuSansMono.ttf}
+  \setmathfont[]{texgyrepagella-math.otf}
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -42,6 +42,7 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -83,13 +84,13 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.8.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.9.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={Open Problems, Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
+  pdftitle={Open Problems{,} Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -106,10 +107,10 @@ Atlas: A Research Agenda}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.8.0)}
+\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.9.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
-\date{1 December 2026 (US Pacific, UTC−8)}
+\date{2 December 2026 (US Pacific, UTC−8)}
 
 \begin{document}
 \maketitle
@@ -126,11 +127,11 @@ studies it, and turns it into a research agenda. It has two halves. The
 mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
-the atlas's error and issue register at release v0.8.0: 33 sweep items,
-32 consolidated errata, 53 distinct conflicts, 584 findings rows and 8
+the atlas's error and issue register at release v0.9.0: 33 sweep items,
+33 consolidated errata, 53 distinct conflicts, 595 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
-build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are
+build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are
 either closed (fixed, or decided with a recorded reason) or handed off
 to the lane that owns the file, with the correction already recorded.
 The paper states every decision taken on a dilemma or conflict, and why.
@@ -143,7 +144,6 @@ register; Erdős problems; arithmetic progressions; research integrity.
 \end{abstract}
 
 {
-\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -158,11 +158,11 @@ assessment of what an answer would change and a first step. ``Impact''
 is a judgement, not a measurement.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0485}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0718}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2849}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2357}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3392}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0479}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0684}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2815}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2244}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3578}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -236,8 +236,13 @@ constant & extend the exact table past \(n=65\) \\
 C & Q12 & \(r_3(212)\in\{43,44\}\) & one exact value & Ergezer's hard
 pocket \citep{ergezer2026} \\
 C & Q13, Q14 & Heisenberg groups \(H_m\), \(m>4\); Maker--Breaker
-\(k\ge5\) & small structures & finish the \(\mathbb Z_{64}\) control
-(E22) \\
+\(k\ge5\) & small structures & \(\mathbb Z_{64}=24\) and all 11 order-64
+abelian controls are now complete
+(\texttt{lab/\allowbreak{}z64\_\allowbreak{}control/\allowbreak{}},
+\texttt{lean/\allowbreak{}Order64Abelian.\allowbreak{}lean}) and
+Maker--Breaker 3-AP is kernel-proved for all \(N\)
+(\texttt{lean/\allowbreak{}MakerBreaker3AP.\allowbreak{}lean}); next:
+pin \(H_5\in[42,44]\) and extend Maker--Breaker to \(k\ge5\) \\
 \end{longtable}
 
 \subsection{Problems with the methods}\label{problems-with-the-methods}
@@ -325,16 +330,16 @@ not closed at v0.3.7
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-sweep items & 33 & 19 & 12 & 2 & --- & 29 \\
-errata & 32 & 19 & 13 & 0 & --- & 16 \\
+sweep items & 33 & 19 & 11 & 3 & --- & 29 \\
+errata & 33 & 20 & 13 & 0 & --- & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & --- & 39 (6 counted twice) \\
-findings rows & 584 & 198 & --- & 385 & 1 & 376 \\
+findings rows & 595 & 208 & --- & 386 & 1 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 \end{longtable}
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/fig_register.pdf}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Status of sweep items, errata and conflicts at this build; the dashed bars are the numbers not closed at v0.3.7. Source: register inputs.}]{figures/fig_register.pdf}
 \caption{Status of sweep items, errata and conflicts at this build; the
 dashed bars are the numbers not closed at v0.3.7. Source: register
 inputs.}
@@ -349,7 +354,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/59e7926fd291033ca78fda0ac1b657c6b2e3e74b/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -429,7 +434,7 @@ Astra lane & 3 & · & 1 & 2 & · & · & 6 & · & · & 6 & 18 \\
 Atlas owners (original register) & 20 & 2 & 24 & 5 & 6 & 4 & 57 & 7 & 25
 & 1 & 151 \\
 Grok & 9 & 2 & 13 & 10 & 1 & 43 & 25 & 4 & 36 & 14 & 157 \\
-MCode lane & 3 & 1 & 2 & 6 & · & 8 & 5 & 1 & 3 & 4 & 33 \\
+MCode lane & 3 & 1 & 2 & 7 & · & 8 & 5 & 1 & 3 & 4 & 34 \\
 Neon lane & 2 & 1 & 1 & 1 & · & 8 & 6 & · & · & · & 19 \\
 Shared (novelty gate) & · & · & · & · & · & · & · & · & 1 & · & 1 \\
 Unattributed (shared scripts/\allowbreak{}gen\_tables.py) & · & · & · &
@@ -439,12 +444,12 @@ Unattributed (shared scripts/\allowbreak{}gen\_tables.py) & · & · & · &
 \subsection{Sweep items}\label{sweep-items}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0537}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0536}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0870}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0870}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1353}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3264}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2906}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3262}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2909}}@{}}
 \caption{Every sweep item with its register status and v0.4.0 decision.
 Source:
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}open\_\allowbreak{}issues\_\allowbreak{}sweep.\allowbreak{}tsv},
@@ -518,12 +523,13 @@ OI06 & issue & handed off & Neon lane & E21: Neon C18 states s₃(N)
 \textbar A\textbar\^{}2 \(\leq\) 4N, that is s₃(N) \(\leq\) 2 sqrt(N).
 Understatement, nothing false. & Correction recorded (GR185); Neon has
 uncommitted edits to neon4-dossier/\allowbreak{}CLAIMS.md on Z:. \\
-OI07 & conflict & handed off & MCode lane & E22: MC25's `nilpotent is
+OI07 & conflict & partly fixed & MCode lane & E22: MC25's `nilpotent is
 harder than abelian' reading depends on the control group at order 64:
 (Z/\allowbreak{}8)\^{}2 gives 28 (harder than H(\(Z_4\)) at 32),
-(Z/\allowbreak{}4\ldots{} & Correction recorded (E22); MCode relabels
-MC25. Decision: until the Z\_64 control is run, MC25 is read as
-control-dependent, not as `nilpotent is harder'. \\
+(Z/\allowbreak{}4\ldots{} & Z\_64 cyclic control is now closed at exact
+optimum 24/\allowbreak{}64 (double-independent: C++20 parity split and
+78 AGL(1,Z\_32) CaDiCaL RUP proofs verified by
+lab/\allowbreak{}sat/\allowbreak{}verify\_rup.py,\ldots{} \\
 OI08 & error & handed off & Atlas owners (ATLAS.\allowbreak{}md,
 FRONTIER.\allowbreak{}md) & E26 and E27: ATLAS.\allowbreak{}md:17 and
 FRONTIER.\allowbreak{}md:23 treat Bloom-Sisask 1/\allowbreak{}9 (arXiv
@@ -562,9 +568,10 @@ release to the minute; no Grok write is known. Recorded, not deleted. \\
 OI14 & dilemma & decided & Alex-only & The path `I:\textbackslash GH
 REPO CHECKLIST' named in the instructions does not exist; the checklist
 used is I:\textbackslash All GH Repos\textbackslash Repo Checklist
-(build-standard v1.\ldots{} & Decision (round-3 brief): the checklist
-folder is I:\textbackslash All GH Repos\textbackslash Repo Checklist;
-I:\textbackslash WHITE PAPERS is I:\textbackslash White Papers. \\
+(build-standard v1.\allowbreak{}\ldots{} & Decision (round-3 brief): the
+checklist folder is I:\textbackslash All GH Repos\textbackslash Repo
+Checklist; I:\textbackslash WHITE PAPERS is I:\textbackslash White
+Papers. \\
 OI15 & blindspot & decided & Grok & I:\textbackslash White
 Papers\textbackslash Erdős 142 White Paper\textbackslash Atlas editions
 holds 5,759 files (release copies) and the \_old* folders hold older
@@ -693,11 +700,11 @@ addressing them in the maintainer's working tree; they count as fixed
 only once committed.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0816}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1066}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1266}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2633}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4019}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0797}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1041}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1231}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2629}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4102}}@{}}
 \caption{Consolidated errata and their status. Source:
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}errata\_\allowbreak{}status.\allowbreak{}tsv}.}\tabularnewline
 \toprule\noalign{}
@@ -780,7 +787,10 @@ regardless \\
 E21 & 0.3.6 & handed off & Neon lane & C18 should state s₃(N) \(\leq\) 2
 sqrt(N) (OI06) \\
 E22 & 0.3.6 & handed off & MCode lane & MC25 reading control-dependent
-at order 64 (OI07) \\
+at order 64; Z\_64 control now closed at exact 24/\allowbreak{}64 with
+complete 11/\allowbreak{}11 abelian census in
+lab/\allowbreak{}z64\_control/\allowbreak{} and
+lean/\allowbreak{}Order64Abelian.lean (O\ldots{} \\
 E23 & 0.3.6 & fixed & Grok & grok-dossier/\allowbreak{}README.md
 `nothing was pushed' line replaced \\
 E24 & 0.3.6 & handed off & Grok; Astra lane & fixed in Grok files; Astra
@@ -809,6 +819,11 @@ redaction script rewritten (repo root, regex, dry run by default)
 (OI28) \\
 E32 & 0.3.7 & handed off & Neon lane & WAVE7 row says 70..90; committed
 output covers 70..92 (OI30) \\
+E33 & 0.9.0 & fixed & Opus/\allowbreak{}Antigravity lane; Grok &
+GrokU.\allowbreak{}lean:51 restricts ap2Val to intra-AP pairs \{u,v\} ⊆
+\{a,b,c\}, so GrokU.\allowbreak{}U N \(\geq\) 4N/\allowbreak{}7 for all
+N and GrokU.\allowbreak{}U 17 \textless{} 17/\allowbreak{}2 is false;
+kernel-proved and repaired via GrokU.\allowbreak{}UFul\ldots{} \\
 \end{longtable}
 
 The paper-level errata of the main white paper (P-1 to P-6) are in
@@ -1160,8 +1175,8 @@ instead \\
 \section{Conclusion}\label{conclusion}
 
 The register tracks mathematical questions and project actions
-separately. The research findings include 385 open rows. The workflow
-register lists 2 open sweep items, 0 open errata and 0 open conflicts.
+separately. The research findings include 386 open rows. The workflow
+register lists 3 open sweep items, 0 open errata and 0 open conflicts.
 The owner-only register lists 8 actions. Tables 2 and 3 give the
 denominators and the categories. The asymptotic problem, the existence
 of a defect-exponent limit and the power of fixed-degree relaxations
@@ -1180,7 +1195,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{37fe4749294bd4d9119511cc8ce0c6725175091b}. The source commit
+\texttt{59e7926fd291033ca78fda0ac1b657c6b2e3e74b}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1192,19 +1207,19 @@ identifies the input artifacts for this rendering.
   \texttt{e4638f42ca8ea5e9a929dd6e2be5911268af2c231ebf592121f8fe881436f820}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}errata\_\allowbreak{}status.\allowbreak{}tsv}\\
-  \texttt{978312aeb66549b0e2ad058293a4f4d0c56534d0a219fce9425468c54414cc51}
+  \texttt{be91c814e1e1b6f1872054bffb3d4d646a35afd165bcd736bccea2443d231060}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}alex\_\allowbreak{}only.\allowbreak{}tsv}\\
   \texttt{e36af10beed9e69c1b027dc01ba9b58d3f3c6c103ef9abadce2d521d6132eaf7}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}resolutions.\allowbreak{}tsv}\\
-  \texttt{1ab21ee90090dea1f31b8133e4b5b67b5e73af61d19c987b3a1385db238352e8}
+  \texttt{17f8ee1442202d1af46451d462ab178383e82d9c8303e6b2b22cf3f9e021cc32}
 \item
   \texttt{seats/\allowbreak{}CONFLICTS.\allowbreak{}tsv}\\
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{736802950719187fd15de674de672dd2383724cb010a9a4ebbea026a125b3ccd}
+  \texttt{5e1896a557eb1fe91afe2b70cf5f7ffc4ab2f098ab90056c617b8487a5e7d73e}
 \end{itemize}
 
 \textbf{Generators.}
@@ -1216,15 +1231,13 @@ identifies the input artifacts for this rendering.
   \texttt{98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159}
 \item
   \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
-  \texttt{4a465df88ce98a796673b9a2056457e4862593315ee8d77e610832c8817b31b5}
+  \texttt{abb6cf2f4af91554311526827bfa043a01191c9577e2e41630447c7565c6c63c}
 \end{itemize}
 
-\textbf{Build environment.}
-\texttt{pandoc 3.\allowbreak{}6.\allowbreak{}4},
-\texttt{XeTeX 3.\allowbreak{}141592653-\allowbreak{}2.\allowbreak{}6-\allowbreak{}0.\allowbreak{}999996 (TeX Live 2025/\allowbreak{}dev/\allowbreak{}Debian)},
-\texttt{BibTeX 0.\allowbreak{}99d (TeX Live 2025/\allowbreak{}dev/\allowbreak{}Debian)},
-\texttt{Graphviz dot 2.\allowbreak{}42.\allowbreak{}4 (0)},
-\texttt{Python 3.\allowbreak{}13.\allowbreak{}5}. Rebuild with
+\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}9},
+\texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
+\texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
+\texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with
 \texttt{python papers/\allowbreak{}suite/\allowbreak{}build.\allowbreak{}py}.
 
 

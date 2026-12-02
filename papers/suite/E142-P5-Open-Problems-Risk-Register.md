@@ -1,6 +1,6 @@
 # Open Problems, Errata and Risk Register for Erdős #142 and Its Atlas: A Research Agenda
 
-*Erdős #142 Atlas paper series, P5 (atlas release v0.8.0)*
+*Erdős #142 Atlas paper series, P5 (atlas release v0.9.0)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -8,13 +8,13 @@ Drafted by the Grok seat (an AI system) of the multi-seat Erdős #142 atlas
 Not peer-reviewed  
 Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
-1 December 2026 (US Pacific, UTC−8)
+2 December 2026 (US Pacific, UTC−8)
 
 ## Abstract
 
 **In brief.** Everything that is still open, wrong or risky, written as a research agenda: open mathematical questions with what is known, every erratum with its status, every conflict between seats with its decision, and the risks to the evidence. Nothing here is hidden or closed by fiat.
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.8.0: 33 sweep items, 32 consolidated errata, 53 distinct conflicts, 584 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 2 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.9.0: 33 sweep items, 33 consolidated errata, 53 distinct conflicts, 595 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -42,7 +42,7 @@ a judgement, not a measurement.
 | C | Q8 | $`L_2(n)`$ for $`n\ge18`$; rational $`L_2(17)=8`$ | finite values | memory-bounded SDP on a larger machine |
 | C | Q10 | $`\lim s_3(N)/\sqrt N`$; order of $`s_4(N)`$ | saturation constant | extend the exact table past $`n=65`$ |
 | C | Q12 | $`r_3(212)\in\{43,44\}`$ | one exact value | Ergezer’s hard pocket (Ergezer 2026) |
-| C | Q13, Q14 | Heisenberg groups $`H_m`$, $`m>4`$; Maker–Breaker $`k\ge5`$ | small structures | finish the $`\mathbb Z_{64}`$ control (E22) |
+| C | Q13, Q14 | Heisenberg groups $`H_m`$, $`m>4`$; Maker–Breaker $`k\ge5`$ | small structures | $`\mathbb Z_{64}=24`$ and all 11 order-64 abelian controls are now complete (`lab/z64_control/`, `lean/Order64Abelian.lean`) and Maker–Breaker 3-AP is kernel-proved for all $`N`$ (`lean/MakerBreaker3AP.lean`); next: pin $`H_5\in[42,44]`$ and extend Maker–Breaker to $`k\ge5`$ |
 
 Open mathematical questions, ranked within three tiers. Q-numbers follow
 \[P1\].
@@ -78,10 +78,10 @@ not yet worked. Table 2 and Figure 1 give the counts.
 
 | part               | items | closed | handed off | open | unknown | not closed at v0.3.7 |
 |--------------------|-------|--------|------------|------|---------|----------------------|
-| sweep items        | 33    | 19     | 12         | 2    | —       | 29                   |
-| errata             | 32    | 19     | 13         | 0    | —       | 16                   |
+| sweep items        | 33    | 19     | 11         | 3    | —       | 29                   |
+| errata             | 33    | 20     | 13         | 0    | —       | 16                   |
 | conflicts (unique) | 53    | 51     | 2          | 0    | —       | 39 (6 counted twice) |
-| findings rows      | 584   | 198    | —          | 385  | 1       | 376                  |
+| findings rows      | 595   | 208    | —          | 386  | 1       | 376                  |
 | Alex-only actions  | 8     | 0      | 0          | 8    | —       | 8                    |
 
 Register parts at this build against the v0.3.7 baseline. Closed =
@@ -105,14 +105,14 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/59e7926fd291033ca78fda0ac1b657c6b2e3e74b/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
 | Astra lane | 3 | · | 1 | 2 | · | · | 6 | · | · | 6 | 18 |
 | Atlas owners (original register) | 20 | 2 | 24 | 5 | 6 | 4 | 57 | 7 | 25 | 1 | 151 |
 | Grok | 9 | 2 | 13 | 10 | 1 | 43 | 25 | 4 | 36 | 14 | 157 |
-| MCode lane | 3 | 1 | 2 | 6 | · | 8 | 5 | 1 | 3 | 4 | 33 |
+| MCode lane | 3 | 1 | 2 | 7 | · | 8 | 5 | 1 | 3 | 4 | 34 |
 | Neon lane | 2 | 1 | 1 | 1 | · | 8 | 6 | · | · | · | 19 |
 | Shared (novelty gate) | · | · | · | · | · | · | · | · | 1 | · | 1 |
 | Unattributed (shared scripts/gen_tables.py) | · | · | · | · | · | · | 6 | · | · | · | 6 |
@@ -130,7 +130,7 @@ Findings with status open, by owning lane and class. Source:
 | OI04 | error | handed off | Google-AI lane; Astra lane (white paper) | Errata E07, E08, E11 residual sentences remain at b959f32: google-ai-search/IDEAS.md:135 still lists the refuted ripple as an added lead; google-ai-s… | Corrections recorded (GR189, GR198); the Google-AI and Astra lanes edit their sentences. On Z: the owning lane already has uncommitted edits to google-ai-search/DIGEST.m… |
 | OI05 | error | handed off | Codex/OpenCode lane | E10 and E19 residuals in lab/EXPERIMENTS_2026-11-30.md: line 75 says ‘below EHPS 2.219’ (EHPS is 2.220039; 2.219010 is 555tery), and line 9 still sta… | Corrections recorded (GR184, GR198); the owning lane has uncommitted edits to lab/EXPERIMENTS_2026-11-30.md on Z:. |
 | OI06 | issue | handed off | Neon lane | E21: Neon C18 states s₃(N) ≤ 4 sqrt(N); the Lean theorem it cites proves \|A\|^2 ≤ 4N, that is s₃(N) ≤ 2 sqrt(N). Understatement, nothing false. | Correction recorded (GR185); Neon has uncommitted edits to neon4-dossier/CLAIMS.md on Z:. |
-| OI07 | conflict | handed off | MCode lane | E22: MC25’s ‘nilpotent is harder than abelian’ reading depends on the control group at order 64: (Z/8)^2 gives 28 (harder than H($`Z_4`$) at 32), (Z/4… | Correction recorded (E22); MCode relabels MC25. Decision: until the Z_64 control is run, MC25 is read as control-dependent, not as ‘nilpotent is harder’. |
+| OI07 | conflict | partly fixed | MCode lane | E22: MC25’s ‘nilpotent is harder than abelian’ reading depends on the control group at order 64: (Z/8)^2 gives 28 (harder than H($`Z_4`$) at 32), (Z/4… | Z_64 cyclic control is now closed at exact optimum 24/64 (double-independent: C++20 parity split and 78 AGL(1,Z_32) CaDiCaL RUP proofs verified by lab/sat/verify_rup.py,… |
 | OI08 | error | handed off | Atlas owners (ATLAS.md, FRONTIER.md) | E26 and E27: ATLAS.md:17 and FRONTIER.md:23 treat Bloom-Sisask 1/9 (arXiv 2309.02353) as refereed; ATLAS.md:136 says the 5/41 exponent ’needs a prima… | Corrections recorded (GR187, GR188); the atlas owners have uncommitted edits to ATLAS.md on Z:. |
 | OI09 | gap | fixed | Alex-only | Five overlapping white papers can diverge (Astra white-paper/, Neon neon4-dossier/paper/, MCode mcode-lab/WHITE_PAPER_Erdos142.md, the Opus research… | Alex decided (t14u): a five-paper suite with one MAIN WHITE PAPER. papers/suite/ holds P1 (canonical flagship, edition 3.0 of the Grok paper), P2 methods/verification do… |
 | OI10 | dilemma | fixed | Owner lanes | The .gitignore negations added in v0.3.6 (!\*\*/results/\*.log, !\*\*/logs/\*.log, !lab/out/\*\*) exposed untracked evidence logs from other lanes in… | None for Grok. |
@@ -195,7 +195,7 @@ only once committed.
 | E19 | 0.3.6 | handed off | Codex/OpenCode lane | residual: lab/EXPERIMENTS_2026-11-30.md:9 still states rₖ(N) = N-1 for k ≥ ceil((N+1)/2) (OI05) |
 | E20 | 0.3.6 | not fixable | Grok | E12 erratum text quotes the same integer twice; the original wrong value is not recoverable; E12 is fixed regardless |
 | E21 | 0.3.6 | handed off | Neon lane | C18 should state s₃(N) ≤ 2 sqrt(N) (OI06) |
-| E22 | 0.3.6 | handed off | MCode lane | MC25 reading control-dependent at order 64 (OI07) |
+| E22 | 0.3.6 | handed off | MCode lane | MC25 reading control-dependent at order 64; Z_64 control now closed at exact 24/64 with complete 11/11 abelian census in lab/z64_control/ and lean/Order64Abelian.lean (O… |
 | E23 | 0.3.6 | fixed | Grok | grok-dossier/README.md ‘nothing was pushed’ line replaced |
 | E24 | 0.3.6 | handed off | Grok; Astra lane | fixed in Grok files; Astra exports still print 0.47588195 (OI03, GR196) |
 | E25 | 0.3.6 | fixed | Grok | guessed Kelley-Meka DOI caught before publication; Crossref DOI used |
@@ -206,6 +206,7 @@ only once committed.
 | E30 | 0.3.7 | fixed | Owner of scripts/audit_build_standard.py | fixed at v0.4.0: audit driver and repo.yaml declare A02, A21 and B02 done (OI02) |
 | E31 | 0.3.7 | fixed | Owner of scripts/redact_akia_literal.py | fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | 0.3.7 | handed off | Neon lane | WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
+| E33 | 0.9.0 | fixed | Opus/Antigravity lane; Grok | GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 \< 17/2 is false; kernel-proved and repaired via GrokU.UFul… |
 
 Consolidated errata and their status. Source:
 `grok-dossier/errata_status.tsv`.
@@ -336,8 +337,8 @@ Actions only the owner can take. Source: `grok-dossier/alex_only.tsv`.
 # 7 Conclusion
 
 The register tracks mathematical questions and project actions
-separately. The research findings include 385 open rows. The workflow
-register lists 2 open sweep items, 0 open errata and 0 open conflicts.
+separately. The research findings include 386 open rows. The workflow
+register lists 3 open sweep items, 0 open errata and 0 open conflicts.
 The owner-only register lists 8 actions. Tables 2 and 3 give the
 denominators and the categories. The asymptotic problem, the existence
 of a defect-exponent limit and the power of fixed-degree relaxations
@@ -346,28 +347,27 @@ individual proof and verification labels.
 
 # References
 
-<div id="refs" class="references csl-bib-body hanging-indent"
-entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 
 <div id="ref-bloomsisask2023b" class="csl-entry">
 
-Bloom, Thomas F., and Olof Sisask. 2023. “An Improvement to the
-Kelley–Meka Bounds on Three-Term Arithmetic Progressions.”
+Bloom, Thomas F., and Olof Sisask. 2023. *An Improvement to the
+Kelley–Meka Bounds on Three-Term Arithmetic Progressions*.
 
 </div>
 
 <div id="ref-ergezer2026" class="csl-entry">
 
-Ergezer, Mehmet. 2026. “Witness-Split + Window-Cardinality Refinement
+Ergezer, Mehmet. 2026. *Witness-Split + Window-Cardinality Refinement
 for $`r_3(N)`$: Architecture, Empirical Results, and a Structural Hard
-Pocket.”
+Pocket*.
 
 </div>
 
 <div id="ref-kelleymeka2023" class="csl-entry">
 
 Kelley, Zander, and Raghu Meka. 2023. “Strong Bounds for
-3-Progressions.” In *2023 IEEE 64th Annual Symposium on Foundations of
+3-Progressions.” *2023 IEEE 64th Annual Symposium on Foundations of
 Computer Science (FOCS)*, 933–73.
 <https://doi.org/10.1109/FOCS57990.2023.00059>.
 
@@ -375,7 +375,7 @@ Computer Science (FOCS)*, 933–73.
 
 <div id="ref-raghavan2026" class="csl-entry">
 
-Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
+Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 
 </div>
 
@@ -384,32 +384,31 @@ Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`37fe4749294bd4d9119511cc8ce0c6725175091b`. The source commit identifies
+`59e7926fd291033ca78fda0ac1b657c6b2e3e74b`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
 
-- `grok-dossier/open_issues_sweep.tsv`  
+- `grok-dossier/open_issues_sweep.tsv`\
   `e4638f42ca8ea5e9a929dd6e2be5911268af2c231ebf592121f8fe881436f820`
-- `grok-dossier/errata_status.tsv`  
-  `978312aeb66549b0e2ad058293a4f4d0c56534d0a219fce9425468c54414cc51`
-- `grok-dossier/alex_only.tsv`  
+- `grok-dossier/errata_status.tsv`\
+  `be91c814e1e1b6f1872054bffb3d4d646a35afd165bcd736bccea2443d231060`
+- `grok-dossier/alex_only.tsv`\
   `e36af10beed9e69c1b027dc01ba9b58d3f3c6c103ef9abadce2d521d6132eaf7`
-- `grok-dossier/resolutions.tsv`  
-  `1ab21ee90090dea1f31b8133e4b5b67b5e73af61d19c987b3a1385db238352e8`
-- `seats/CONFLICTS.tsv`  
+- `grok-dossier/resolutions.tsv`\
+  `17f8ee1442202d1af46451d462ab178383e82d9c8303e6b2b22cf3f9e021cc32`
+- `seats/CONFLICTS.tsv`\
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
-- `FINDINGS.tsv`  
-  `736802950719187fd15de674de672dd2383724cb010a9a4ebbea026a125b3ccd`
+- `FINDINGS.tsv`\
+  `5e1896a557eb1fe91afe2b70cf5f7ffc4ab2f098ab90056c617b8487a5e7d73e`
 
 **Generators.**
 
-- `grok-dossier/tools/make_open_issues.py`  
+- `grok-dossier/tools/make_open_issues.py`\
   `98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159`
-- `papers/suite/tools/suite_data.py`  
-  `4a465df88ce98a796673b9a2056457e4862593315ee8d77e610832c8817b31b5`
+- `papers/suite/tools/suite_data.py`\
+  `abb6cf2f4af91554311526827bfa043a01191c9577e2e41630447c7565c6c63c`
 
-**Build environment.** `pandoc 3.6.4`,
-`XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)`,
-`BibTeX 0.99d (TeX Live 2025/dev/Debian)`, `Graphviz dot 2.42.4 (0)`,
-`Python 3.13.5`. Rebuild with `python papers/suite/build.py`.
+**Build environment.** `pandoc 3.9`, `Tectonic 0.17.0`,
+`Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
+`python papers/suite/build.py`.

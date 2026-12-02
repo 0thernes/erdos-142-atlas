@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 97 |
+| `.lean` files indexed | 115 |
 | Lake projects | 3 |
 | Files in no Lake project | 38 |
-| `theorem` + `lemma` declarations | 1039 |
+| `theorem` + `lemma` declarations | 1355 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
-| Files importing Mathlib | 24 |
+| Files importing Mathlib | 33 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -41,9 +41,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Project | Toolchain | Mathlib | Files | Declarations | `sorry` |
 | --- | --- | --- | --- | --- | --- |
-| `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 15 | 237 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 31 | 242 | 1 |
-| `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 13 | 117 | 0 |
+| `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 27 | 361 | 0 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 33 | 354 | 1 |
+| `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 17 | 197 | 0 |
 | _(no Lake project)_ | _(none)_ | yes | 38 | 443 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
@@ -64,9 +64,21 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `grok-dossier/lean-ci/proofs/GrokFixedIndex.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 7 | 0 | no | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokLogConcave.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 8 | 0 | no | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokMaxCardEnum.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 25 | 0 | yes | in project dir; not a declared lake target |
-| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 20 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 1 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable16.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 1 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable17.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 1 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable18.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 1 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable19.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 1 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable20.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 1 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable21.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 1 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable22.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 1 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable23.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 1 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable24.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 1 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokProp516.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 11 | 0 | no | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokProp58.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 14 | 0 | no | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokSandwichLower.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 8 | 0 | no | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokStatements.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 8 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokThm513.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 109 | 0 | no | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokThm55.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 3 | 0 | no | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokU.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 78 | 0 | yes | in project dir; not a declared lake target |
 | `lab/atlas_review_20261130/CutoffDensity.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib CutoffDensity) |
@@ -93,6 +105,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/GapHistory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib GapHistory) |
 | `lean/IntervalLaws.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib IntervalLaws) |
 | `lean/IntervalMaximum.lean` | `lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib IntervalMaximum) |
+| `lean/MakerBreaker3AP.lean` | `lean` | `leanprover/lean4:v4.35.0` | 54 | 0 | no | in project dir; not a declared lake target |
+| `lean/Order64Abelian.lean` | `lean` | `leanprover/lean4:v4.35.0` | 58 | 0 | no | in project dir; not a declared lake target |
 | `lean/ProgressionClauses.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib ProgressionClauses) |
 | `lean/SatPrefixCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib SatPrefixCounter) |
 | `lean/SaturationCensusCriterion.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib SaturationCensusCriterion) |
@@ -107,8 +121,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `neon4-dossier/lean/Neon4Erdos142/Core.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | lake target (lean_lib Neon4Erdos142) |
 | `neon4-dossier/lean/Neon4Erdos142/ExactWitnesses.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib Neon4Erdos142) |
 | `neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/HigherCutoffs.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib Neon4Erdos142) |
 | `neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 3 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/PsdSeparation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 63 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/PsdSeparationData.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Neon4Erdos142) |
 | `neon4-dossier/lean/Neon4Erdos142/Reductions.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Neon4Erdos142) |
+| `neon4-dossier/lean/Neon4Erdos142/SatTotalizerSound.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib Neon4Erdos142) |
 | `neon4-dossier/lean/Neon4Erdos142/Saturation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Neon4Erdos142) |
 | `neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Neon4Erdos142) |
 | `neon4-dossier/lean/Neon4Erdos142/TranscriptUnstudiedAudits.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 28 | 0 | no | lake target (lean_lib Neon4Erdos142) |
@@ -285,6 +303,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 97 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 115 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
