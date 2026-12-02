@@ -63,7 +63,10 @@ def _tex_to_html(expr: str) -> str:
     s = re.sub(r"\\mathcal\{F\}", "ℱ", s)
     s = re.sub(r"\\mathcal\{G\}", "𝒢", s)
 
-    # \frac and \tfrac (two passes for nested)
+    # Clean grouping braces for thousands separators like 14{,}273 BEFORE \frac parsing
+    s = s.replace("{,}", ",")
+
+    # \frac and \tfrac (three passes for nested)
     for _ in range(3):
         s = re.sub(r"\\t?frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1)/(\2)", s)
         s = re.sub(r"\\binom\{([^{}]+)\}\{([^{}]+)\}", r"C(\1, \2)", s)
@@ -90,7 +93,7 @@ def _tex_to_html(expr: str) -> str:
         (r"\sum", "∑"), (r"\leq", "≤"), (r"\geq", "≥"), (r"\neq", "≠"),
         (r"\neg", "¬"), (r"\sim", "~"), (r"\le", "≤"), (r"\ge", "≥"),
         (r"\infty", "∞"), (r"\in", "∈"), (r"\to", "→"), (r"\gg", "≫"), (r"\ll", "≪"),
-        (r"\pm", "±"), (r"\pi", "π"), (r"\{", "{"), (r"\}", "}"),
+        (r"\pm", "±"), (r"\pi", "π"), (r"\%", "%"), (r"\{", "{"), (r"\}", "}"),
     ]
     for old, new in repls:
         s = s.replace(old, new)

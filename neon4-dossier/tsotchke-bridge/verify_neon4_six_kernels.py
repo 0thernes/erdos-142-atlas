@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""TS-2: Tsotchke 5-Kernel / 6-Run Lean 4.35.0 Verification of Neon4Erdos142 (40 theorems).
+"""TS-2: Tsotchke 5-Kernel / 6-Run Lean 4.35.0 Verification of ALL audited Neon4Erdos142 theorems.
 
-Adapts Z:\\[Vibe Coded (AI)]\\(Tsotchke)\\scripts\\verify_lean_six_kernels.py to verify ALL 40
-audited theorems in neon4-dossier/lean/ across 5 distinct kernel implementations in 6 runs:
+Dynamically parses EVERY `#print axioms` theorem from `neon4-dossier/lean/VerifyAxioms.lean`
+(eliminating any target-list drift) and verifies all of them across 5 distinct kernel
+implementations in 6 runs:
   1. lake build --wfail (Lean 4.35.0)
   2. lake env lean VerifyAxioms.lean (strict axiom audit: 0 sorryAx, 0 ofReduceBool, 0 custom axioms)
   3. leanchecker --fresh Neon4Erdos142
@@ -14,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -24,75 +26,20 @@ TOOLCHAIN_BIN = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35
 ELAN_BIN = Path(r"C:\Users\Alexa\.elan\bin")
 LAKE = str(TOOLCHAIN_BIN / "lake.exe")
 
-TARGETS = [
-    "Neon4Erdos142.validSubset_split_subadditive",
-    "Neon4Erdos142.validSubset_lipschitz_one",
-    "Neon4Erdos142.carryFree_product_valid",
-    "Neon4Erdos142.saturation_quadratic_bound",
-    "Neon4Erdos142.saturation_16_ge_4",
-    "Neon4Erdos142.tautology_exploit_unconstrained_asymptotic",
-    "Neon4Erdos142.oai_eq_fc_of_ge_two",
-    "Neon4Erdos142.oai_vs_fc_diverge_k0",
-    "Neon4Erdos142.oai_vs_fc_diverge_k1",
-    "Neon4Erdos142.cyclic_defA_vs_defB_diverge_mod2",
-    "Neon4Erdos142.dyadic_telescoping_identity",
-    "Neon4Erdos142.pigeonhole_adjacent_ratio",
-    "Neon4Erdos142.monotone_grid_squeeze",
-    "Neon4Erdos142.exact_s3_16_eq_4",
-    "Neon4Erdos142.cantorCrystal14_valid",
-    "Neon4Erdos142.cantorCrystal14_blocks_all_27",
-    "Neon4Erdos142.carryFree_cantor_squared",
-    "Neon4Erdos142.base4SatAt_isMaximal",
-    "Neon4Erdos142.base4Bridge_isMaximal",
-    "Neon4Erdos142.opposite_erdos_142_pow4_exact",
-    "Neon4Erdos142.opposite_erdos_142_theta_sqrt_all_N",
-    "Neon4Erdos142.sos2_moment_matrix_psd",
-    "Neon4Erdos142.sos2_sa2_blindness_barrier",
-    "Neon4Erdos142.sa2_full_four_sevenths_barrier",
-    "Neon4Erdos142.saturation4_quadratic_lower_bound",
-    "Neon4Erdos142.base5Sat4_isMaximal",
-    "Neon4Erdos142.opposite_erdos_142_k4_pow5_sandwich",
-    "Neon4Erdos142.nat_log2_truncation_not_harmless_for_relOne",
-    "Neon4Erdos142.holographic_membrane_no_interior_ge4",
-    "Neon4Erdos142.holographic_membrane_only_boundary_four",
-    "Neon4Erdos142.holographic_membrane_four_achievable",
-    "Neon4Erdos142.midpoint_erosion_one_step_collapse",
-    "Neon4Erdos142.xor_shift_odd_popcount_valid",
-    "Neon4Erdos142.odd_popcount_count_even",
-    "Neon4Erdos142.parity_split_perm_monotone_3ap_free",
-    "Neon4Erdos142.parity_locked_mod4_valid",
-    "Neon4Erdos142.klein_bottle_half_interval_valid",
-    "Neon4Erdos142.braid_step_ge2_parity_split",
-    "Neon4Erdos142.omega_dual_fiber_3ap_free",
-    "Neon4Erdos142.syndetic_gap_size_lb",
-    "Neon4Erdos142.k5_period25_free_24",
-    "Neon4Erdos142.k5_period27_free_26",
-    "Neon4Erdos142.k6_period30_roth_escape",
-    "Neon4Erdos142.k6_period7_exact_witness",
-    "Neon4Erdos142.k3_period65_witness",
-    "Neon4Erdos142.szekeres122_valid",
-    "Neon4Erdos142.totalizer_clauses_satisfied",
-    "Neon4Erdos142.apFreeClauses_satisfied",
-    "Neon4Erdos142.totalizer_unsat_implies_no_subset",
-    "Neon4Erdos142.sa1_block7_upper",
-    "Neon4Erdos142.sa1_block7_multiples",
-    "Neon4Erdos142.psd_15_ordinary_quad",
-    "Neon4Erdos142.psd_15_refutes_linear_face",
-    "Neon4Erdos142.psd_15_le_17_over_2",
-    "Neon4Erdos142.psd_15_center_cut_le_433_over_51",
-    "Neon4Erdos142.psd_strict_seed_15",
-    "Neon4Erdos142.psd_strict_seed_16",
-    "Neon4Erdos142.psd_strict_seed_17",
-    "Neon4Erdos142.psd_strict_seed_18",
-    "Neon4Erdos142.psd_strict_seed_19",
-    "Neon4Erdos142.psd_strict_seed_20",
-    "Neon4Erdos142.psd_strict_seed_21",
-    "Neon4Erdos142.psd_strict_gap_all_ge_15",
-    "Neon4Erdos142.psd_modular_feasible",
-    "Neon4Erdos142.psd_modular_psd",
-    "Neon4Erdos142.psd_mod7_attains_4_over_7",
-    "Neon4Erdos142.psd_15_lower_25_over_3",
-]
+
+def load_targets() -> list[str]:
+    verify_file = LEAN_DIR / "VerifyAxioms.lean"
+    targets: list[str] = []
+    for line in verify_file.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^\s*#print\s+axioms\s+([A-Za-z0-9_.']+)", line)
+        if m:
+            targets.append(m.group(1))
+    if not targets:
+        raise RuntimeError(f"No #print axioms targets found in {verify_file}")
+    return targets
+
+
+TARGETS = load_targets()
 
 
 def make_env() -> dict[str, str]:

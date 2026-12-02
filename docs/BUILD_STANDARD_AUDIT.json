@@ -5,14 +5,14 @@
     "structure_percent": 100.0,
     "completion_percent": 100.0,
     "core_completion_percent": 100.0,
-    "checked": 70,
-    "core_checked": 31
+    "checked": 73,
+    "core_checked": 33
   },
   "counts": {
-    "pass": 70,
+    "pass": 73,
     "partial": 0,
     "fail": 0,
-    "na": 20,
+    "na": 17,
     "unknown": 0
   },
   "placeholder_files": 0,
@@ -87,7 +87,7 @@
       "source": "auto",
       "applies": "always",
       "name": "Semantic version, tags and a single version source",
-      "detail": "VERSION 0.13.0 matches CHANGELOG and CITATION"
+      "detail": "VERSION 0.14.0 matches CHANGELOG and CITATION"
     },
     {
       "id": "A09",
@@ -677,29 +677,29 @@
     {
       "id": "B29",
       "tier": "core",
-      "result": "na",
+      "result": "pass",
       "source": "declared",
       "applies": "experimental",
       "name": "Significance testing",
-      "detail": "declared n/a in repo.yaml"
+      "detail": "declared done in repo.yaml"
     },
     {
       "id": "B30",
       "tier": "core",
-      "result": "na",
+      "result": "pass",
       "source": "declared",
       "applies": "experimental",
       "name": "Effect sizes and confidence intervals",
-      "detail": "declared n/a in repo.yaml"
+      "detail": "declared done in repo.yaml"
     },
     {
       "id": "B31",
       "tier": "recommended",
-      "result": "na",
+      "result": "pass",
       "source": "declared",
       "applies": "experimental",
       "name": "Multiple-comparison correction",
-      "detail": "declared n/a in repo.yaml"
+      "detail": "declared done in repo.yaml"
     },
     {
       "id": "B32",

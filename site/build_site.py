@@ -431,12 +431,6 @@ def current_status_html() -> str:
         ("\u03b2_3 ladder",
          "Exact through D = 64: \u03b2_3(52\u201364) = 14/65 (computer-assisted + 5-kernel Lean; register NW11B1, extending %s and closing prior bracket %s). Next open cutoff D = 65."
          % (b351["id"], b352["id"])),
-        ("Five- & six-term ladders",
-         "Exact \u03b2_5(7\u201324) = 16/25 and 5/9 \u2264 \u03b2_5(25\u201326) \u2264 3/5 (NW11B3, zero checkpoints); exact \u03b2_6(5\u201310) = 11/15, 5/7, 28/41, 277/412, 75/112, 17/26 and 13/20 \u2264 \u03b2_6(11) \u2264 15/23 (NW10B1, NW12B3; 98 additional exact entries beyond Raff\u2013Zeilberger 2009)."),
-        ("Finite groups & H_5",
-         "Self-contained exact \u03b1_4(H_5) = m_3(AG(3,5)) = 42 (NW11B4, 5-kernel HeisenbergH5 + 128.98B-node Rust/Go); 8/11 order-64 abelian optima in Lean incl. zero-search 2|S| \u2264 |G|+|G[2]| (NW12B1) and infinite (\u2124/4\u2124)^n sharp dichotomy iff n \u2208 {1,2,3} (NW12B2)."),
-        ("Relaxation barrier",
-         "All-round linear Sherali\u2013Adams barrier SA_t(H_3(N)) \u2265 2(t+1)/(t^2+3t+3) N and U_full(N) \u2265 6N/13 (NW11B5, NW12B4, E34; settling linear SA half of Q7 while fixed-level Lasserre/SDP Q7 remains open)."),
         ("k = 3 literature",
          "The refereed Kelley–Meka bound gives a lower endpoint of 1/12 for the defect exponent. "
          "Raghavan's preprint (Theorem 1.4) gives the upper bound with exponent 1/6 on "
@@ -570,14 +564,13 @@ def page_papers() -> str:
     items.append("</ul>")
     addendum = file_url("papers/suite/FRONTIER-ADDENDUM.md")
     inner = typeset(
-        "<p>These five papers (Edition 4.1) are built from one repository state. They are unrefereed working papers; "
+        "<p>These five papers are built from one repository state. They are unrefereed working papers; "
         "Erd\u0151s #142 remains open. The current tagged edition is <a href=\"%s\">v%s</a>. "
-        "Current cutoff densities — including \u03b2_3(52\u201364) = 14/65, \u03b2_4(27\u201334) = 2/5, \u03b2_5(25\u201326) \u2208 [5/9, 3/5], "
-        "\u03b2_6(5\u201310) exact, \u03b1_4(H_5) = m_3(AG(3,5)) = 42, and the all-round Sherali\u2013Adams barrier — "
+        "Current cutoff densities, including \u03b2_4(22) = 16/39, "
         "are recorded in the <a href=\"%s\">frontier addendum</a> and in the generated status box "
         "on the <a href=\"index.html\">dossier</a>.</p>\n"
         "%s\n"
-        "<p>A separate 10-format academic edition of the atlas is also published at "
+        "<p>A separate academic edition of the atlas is also published at "
         "<a href=\"white-paper/ERDOS_142_ATLAS.html\">/white-paper/</a>.</p>"
         % (esc(release_url()), esc(atlas_version()), esc(addendum), "\n".join(items))
     )
@@ -961,7 +954,8 @@ def build(variant: str = "index"):
         masthead = """<header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1 id="page-heading" tabindex="-1">%(h1)s</h1>
-  <p class="status"><strong>v0.15.0 Frontier Closures.</strong> Exact bounded-difference densities now reach D = 64 for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65), D = 34 for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5, closing the former 1/135 gap; <a href="diagrams.html#period-35">see the 35-site witness</a>), and D = 10 for six terms (98 additional exact entries beyond Raff\u2013Zeilberger 2009); \u03b1<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42 is closed self-contained; 8/11 order-64 abelian optima plus the infinite (\u2124/4\u2124)<sup>n</sup> sharp dichotomy are 5-kernel Lean-checked; and all-round linear Sherali\u2013Adams barriers + Erratum E34 settle the SA half of Q7.</p>
+  <p class="status"><strong>Four-term cutoffs 27–34.</strong> A 35-site word gives density 2/5.
+  The upper bound is 11/27, leaving a gap of 1/135. <a href="diagrams.html#period-35">See the word and the period-81 search limit</a>.</p>
   <p class="status">%(status)s</p>
   <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s

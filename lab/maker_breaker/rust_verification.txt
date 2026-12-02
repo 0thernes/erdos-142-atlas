@@ -1,0 +1,10 @@
+=== Clean-Room Safe Rust (#![forbid(unsafe_code)]) Maker-Breaker k-AP Audit ===
+  [PASS] k=3 N= 4 Maker-first   => BREAKER (nodes=1, 0.0001s)
+  [PASS] k=3 N= 5 Maker-first   => MAKER   (nodes=12, 0.0003s)
+  [PASS] k=3 N= 9 Breaker-first => BREAKER (nodes=88, 0.0010s)
+  [PASS] k=3 N=10 Breaker-first => MAKER   (nodes=266, 0.0019s)
+  [PASS] k=4 N=12 Maker-first   => BREAKER (nodes=390, 0.0012s)
+  [PASS] k=4 N=13 Maker-first   => MAKER   (nodes=530, 0.0025s)
+  [PASS] k=4 N=16 Breaker-first => BREAKER (nodes=18291, 0.0102s)
+  [PASS] k=4 N=17 Breaker-first => MAKER   (nodes=17685, 0.0133s)
+ALL k=3 (5/10) & k=4 (13/17) MAKER-BREAKER BOUNDARIES VERIFIED IN SAFE RUST!

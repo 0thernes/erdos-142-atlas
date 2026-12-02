@@ -1,0 +1,6 @@
+=== Clean-Room Zig 0.17 Third-Language Cutoff Closure Verifier ===
+  [PASS] k=6 D=7 period-123 witness: 84/123 = 28/41 (min_period=123, first_ap=8)
+  [PASS] k=6 D=8 period-412 witness: 277/412 (min_period=412, first_ap=9)
+  [EXACT MATCH] k=6 D=7 28/41:   states=312285 max_surplus=174 verified_edges=329224 (0.197s)
+  [EXACT MATCH] k=6 D=8 277/412: states=2288742 max_surplus=1862 verified_edges=2435294 (1.126s)
+ALL ZIG 0.17 THIRD-LANGUAGE VERIFICATIONS PASSED 100% BIT-FOR-BIT!

@@ -68,7 +68,7 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.15.0 — P3 Navigator and Companion}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.14.0 — P3 Navigator and Companion}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -95,7 +95,7 @@ Notation and Summary}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P3 (atlas release v0.15.0)}
+\subtitle{Erdős \#142 Atlas paper series, P3 (atlas release v0.14.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{2 December 2026 (US Pacific, UTC−8)}
@@ -111,11 +111,11 @@ contains no new mathematics.
 This is the companion and entry point of the five-paper series on Erdős
 Problem \#142 and the multi-seat atlas that studies it
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
-release v0.15.0, build commit
-\texttt{7758e20a73540f5f42881b3e811824ff72dabb86}). It contains no new
+release v0.14.0, build commit
+\texttt{d7c63056e695222394642b54c52b8269c95606bc}). It contains no new
 mathematics. It gives an executive summary of the whole series; a
 reading guide; the contents of all five papers, generated from their
-sources; a map of the repository (2,296 tracked files); a glossary and a
+sources; a map of the repository (2,410 tracked files); a glossary and a
 table of notation; a subject index generated from the paper sources; and
 the series' conclusions. Erdős \#142 is open. The atlas does not solve
 it and does not claim to; its contribution is a careful consolidation of
@@ -156,9 +156,9 @@ Whether the normalized defect exponent converges remains open {[}P1,
 \textbf{What the atlas is.} A public repository in which several AI
 ``seats'' (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI
 search and others) and one human maintainer recorded what they found
-about \#142. At this release it holds 631 findings rows, a bound zoo of
-155 entries, 80 research zones, 88 portals to related problems, 53
-distinct conflicts between seats, and 651 commits.
+about \#142. At this release it holds 648 findings rows, a bound zoo of
+165 entries, 80 research zones, 88 portals to related problems, 53
+distinct conflicts between seats, and 645 commits.
 
 \textbf{What the atlas establishes.} The exact bounded-difference
 densities reach \textbf{\(D=64\)} for three terms
@@ -240,7 +240,7 @@ length
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-P1 & Main White Paper (edition 4.1) & the problem, the frontier, every
+P1 & Main White Paper (edition 4.0) & the problem, the frontier, every
 result with its evidence label, novelty, errata, open questions & 39
 pp. \\
 P2 & Methods, Verification and Audit Dossier & how each claim was
@@ -266,9 +266,9 @@ atlas paper of the earlier release line).
 \section{Contents of the series}\label{contents-of-the-series}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1690}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1807}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6304}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1692}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1810}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6298}}@{}}
 \caption{Every numbered section of the five papers, generated from their
 sources by
 \texttt{tools/\allowbreak{}navigator.\allowbreak{}py}.}\tabularnewline
@@ -333,8 +333,7 @@ P1 & 8.6 & ~~~Updates in the audited printing of edition 3.2 (1 December
 P1 & 8.7 & ~~~Updates in edition 3.3 (2 December 2026, atlas v0.9.0) \\
 P1 & 8.8 & ~~~Updates in editions 3.4--3.5 (2 December 2026, atlas
 v0.10.0--v0.12.0) \\
-P1 & 8.9 & ~~~Updates in editions 4.0--4.1 (2 December 2026, atlas
-v0.14.0--v0.15.0) \\
+P1 & 8.9 & ~~~Updates in edition 4.0 (2 December 2026, atlas v0.14.0) \\
 P1 & 9 & Reproducibility \\
 P1 & 10 & Cross-seat attribution \\
 P1 & 11 & Open questions, problems, risks and gaps \\
@@ -415,14 +414,14 @@ P5 & 7 & Conclusion \\
 
 \section{Map of the repository}\label{map-of-the-repository}
 
-The repository has 2,296 tracked files at build commit
-\texttt{7758e20a73540f5f42881b3e811824ff72dabb86}. Table 3 counts them
+The repository has 2,410 tracked files at build commit
+\texttt{d7c63056e695222394642b54c52b8269c95606bc}. Table 3 counts them
 by top-level directory; Table 4 names the files a reader is most likely
 to need. P4 describes how they relate.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6698}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3102}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6679}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3121}}@{}}
 \caption{Tracked files by top-level directory. Source:
 \texttt{git ls-\allowbreak{}files} at the build commit.}\tabularnewline
 \toprule\noalign{}
@@ -443,16 +442,16 @@ files
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{lab} & 425 \\
+\texttt{lab} & 488 \\
 \texttt{research\_\allowbreak{}notes} & 343 \\
 \texttt{erdos142-\allowbreak{}opus-\allowbreak{}computation} & 304 \\
-\texttt{grok-\allowbreak{}dossier} & 304 \\
-\texttt{neon4-\allowbreak{}dossier} & 214 \\
-\texttt{papers} & 166 \\
-\texttt{lean} & 85 \\
+\texttt{grok-\allowbreak{}dossier} & 293 \\
+\texttt{neon4-\allowbreak{}dossier} & 250 \\
+\texttt{papers} & 168 \\
+\texttt{lean} & 108 \\
 \texttt{(root files)} & 77 \\
 \texttt{docs} & 65 \\
-\texttt{scripts} & 64 \\
+\texttt{scripts} & 65 \\
 \texttt{seats} & 49 \\
 \texttt{mcode-\allowbreak{}lab} & 48 \\
 \texttt{opus-\allowbreak{}dossier} & 35 \\
@@ -692,11 +691,11 @@ complete for the listed terms but blind to synonyms not in the pattern
 (\texttt{tools/\allowbreak{}navigator.\allowbreak{}py}).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2241}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3079}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2277}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1161}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1042}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2243}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3081}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2271}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1162}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1043}}@{}}
 \caption{Subject index: the numbered sections of each paper whose text
 matches the term (P3 itself excluded). Generated by
 \texttt{tools/\allowbreak{}navigator.\allowbreak{}py}.}\tabularnewline
@@ -756,7 +755,7 @@ Lean /\allowbreak{} Mathlib & 1.3, 2.1, 3, 4, 5.1, 5.2, 5.3, 5.4, 5.5,
 8, 9 \ldots{} & 1.1, 3.1, 3.2 & 1.1 \\
 log-concavity & 3, 6.4, 7, 8.3, 11.1 & 6 & 4 & 1.1, 4 \\
 saturation & 3, 5.6, 6.4, 8.3, 8.8, 10 & 4.2, 5.1 & · & 1.1 \\
-Heisenberg group & 3, 5.8, 6.4, 8.9, 10, 11.1 & 4.2, 6 & · & 1.1 \\
+Heisenberg group & 3, 5.8, 6.4, 8.9, 10, 11.1 & 6 & · & 1.1 \\
 Maker--Breaker game & 3, 5.8, 6.4, 8.1, 8.7, 10, 11.1, 12 & 4.2, 5.1, 6
 & · & 1.1 \\
 OEIS & 2.3, 3, 5.2, 5.4, 6.2, 6.4, 7, 8.1, 8.2, 8.3, 8.5, 10 \ldots{} &

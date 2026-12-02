@@ -55,7 +55,7 @@ Table 2: $\beta_k(D)$ for $k\ge4$. Sources: `neon4-dossier/CLAIMS.md` C17, C38, 
 | 5 | 25–26 | $[5/9,\,3/5]$ | Period-27 lower witness and dual Rust+Go zero-checkpoint upper tree ($5f_{5,25}(n)\le 3n+38$, 179,812,211 exact visits, sharp intercept 38; 5-kernel Lean `Cutoff5_25`; tightened from earlier $[5/9,5/8]$). [Verification and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff5-25/README.md) |
 | 6 | 1, 2–4 | $5/6$, $4/5$ | Raff–Zeilberger; Neon replay |
 | 6 | 5, 6 | $11/15$, $5/7$ | Neon (`NW10B1`, period-30 hidden Roth escape at $D=5$) |
-| 6 | 7, 8, 9, 10 | $28/41$, $277/412$, $75/112$, $17/26$ | Exact (`NW12B3`): dual Zig 0.17.1 + Safe Rust (`127,664,576` total edges) + 5-kernel Lean `GeneralCompression` / `HigherCutoffsFrontier`; hyper-periodic Roth escapes ($P=123,412,112,26$). [Six-term frontier](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/zig_dflow_frontier/README.md) |
+| 6 | 7, 8, 9, 10 | $28/41$, $277/412$, $75/112$, $17/26$ | Exact (`NW12B3`, `AGB03`): dual Zig 0.17.1 + Safe Rust (`127,664,576` total edges) plus 4-language ASM/C++20/Rust/Zig bit-exact cross-check on $D=7,8$ (`lab/hpc_cutoffs/`) + 5-kernel Lean `GeneralCompression` / `HigherCutoffsFrontier` / `CutoffFrontierExt` (proving minimal period $\ge 412$ for $277/412$ via coprimality); hyper-periodic Roth escapes ($P=123,412,112,26$). [Six-term frontier](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/zig_dflow_frontier/README.md) |
 | 6 | 11 | $[13/20,\,15/23]$ | Sharp bracket (width $1/460$; period-60 Roth escape lower witness, dual Zig + Safe Rust upper; `NW12B3`). [Six-term frontier](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/zig_dflow_frontier/README.md) |
 
 For every length $n$, the chosen period-78 rotation gives $16n\le39f_{4,22}(n)$. The independent coordinate-based verifier reconstructed 811,806,470 positive-prefix visits from 1,130,075 checkpoints and checked the upper inequality. A 20-point word of length 34 gives $39\cdot20-16\cdot34=236$, proving optimality of the additive constant at this slope. Lean checks the periodic lower bound and the implication from the all-word upper inequality to this exact density. The finite upper computation remains computer-assisted. [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff22-future/README.md)
@@ -92,8 +92,8 @@ Table 4. Per-site values (upper bounds on the limiting density of each relaxatio
 | basic LP ($x_a+x_b+x_c\le2$) | $2/3$ (constant point feasible) | never | elementary |
 | $\mathrm{SA}_1$ | exactly $4/7$ for $N\ge11$ | never | Thm 5.10 |
 | first PSD lift $\mathrm{SA}_1^+$ | exactly $1/2$ | never | Thm 5.11 |
-| $\mathrm{SA}_{R2}=U$ | $[6/13,\,123372457/260000000]$ (upper $0.47450945$) | 17 | Thm 5.13 (`SheraliAdamsBarrier`, `SA2DualSoundness`) |
-| $\mathrm{SA}_t$ ($t\ge1$) | $\ge 2(t+1)/(t^2+3t+3)$ | never $o(N)$ | `lean/SheraliAdamsBarrier.lean` (5-kernel Lean) |
+| $\mathrm{SA}_{R2}=U$ | $[6/13,\,1137/2423]$ (upper $0.469253$; finite $N=26$ $0.47450945$, $N=40$ $0.471702065$) | 17 | Thm 5.13 (`SheraliAdamsHierarchyBarrier`, `SheraliAdamsBarrier`, `SA2CertsKernel`) |
+| $\mathrm{SA}_t$ ($t\ge1$) | $\ge 2(t+1)/(t^2+3t+3)$ (general $k\ge3$: $\ge (k-1)/(t+k)$) | never $o(N)$ | `SheraliAdamsBarrier.lean`, `SheraliAdamsHierarchyBarrier.lean` (5-kernel Lean) |
 | Lasserre $L_2$ | $\le L_2(23)/23\approx0.403162$ | 17 | Prop. 5.14$^{a}$ |
 | $r_3(N)/N$ | $\to0$ | 17 ($8/17$) | Roth |
 
@@ -119,7 +119,7 @@ Table 5. Second-round SA certificates (exact upper bounds; "per site" is $U(N)/N
 
 Saturation (Neon C07, C18, C22; Grok GR174): $s_3(16)=4$, $s_3(36)=8$, $s_3(4^t)=2^t$ and $s_3(4^t+1)=2^t+1$ for $t\le3$; $s_4(5)=3$, $s_4(25)=9$ with jumps at $N=2,6,26$; $s_3$ is monotone on $n\le65$ and $s_4$ on $n\le44$.
 
-Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence polynomial, $r=r_3(N)$, and the ratio $\rho=T(N,r-1)^2/(T(N,r-2)T(N,r))$; failure of log-concavity means $\rho<1$. Rows $N\le70$ are in OEIS A334187 (Cariboni). Rows 70–86 were computed by two independent programs, the Grok C counter `apfree_count` (`grok-dossier/tsotchke-lab/results/c_lc_*.out`) and Neon's OpenMP counter (`neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv`), with exact agreement on all 17 rows; rows 58–69 were also computed by two Neon C++ counters and 58–60, 70–75 by Astra; the failing rows 58, 59, 63, 64, 65 were recomputed in Eshkol (`grok-dossier/tsotchke-lab/results/eshkol_top_coeffs.out`). Rows 87–96 are single-implementation Neon OpenMP (`neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv`, `neon4-dossier/tsotchke-bridge/results/tail_logconcavity_93_96_omp.csv`, independent replay tracked in OI24). Commas group digits in every cell.
+Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence polynomial, $r=r_3(N)$, and the ratio $\rho=T(N,r-1)^2/(T(N,r-2)T(N,r))$; failure of log-concavity means $\rho<1$. Rows $N\le70$ are in OEIS A334187 (Cariboni). Rows 70–86 were computed by two independent programs, the Grok C counter `apfree_count` (`grok-dossier/tsotchke-lab/results/c_lc_*.out`) and Neon's OpenMP counter (`neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv`), with exact agreement on all 17 rows; rows 58–69 were also computed by two Neon C++ counters and 58–60, 70–75 by Astra; the failing rows 58, 59, 63, 64, 65 were recomputed in Eshkol (`grok-dossier/tsotchke-lab/results/eshkol_top_coeffs.out`). Rows 87–100 and the jump point $N=104$ are independently verified digit-for-digit across Zig 0.17.1 LTR bitshift (`lab/logconcavity_zig/lc_counter.zig`) and Rust 1.94.1 `u128` bit-reversal (`lab/neon_frontier_chain/logconcavity_rust.rs`, `lab/neon_frontier_chain/results/logconcavity_rust_zig_87_104.csv`), resolving OI24 and revealing a new failure at $N=104$. Commas group digits in every cell.
 
 | $N$ | $r$ | $T(N,r-2)$ | $T(N,r-1)$ | $T(N,r)$ | $\rho$ | |
 |---|---|---|---|---|---|---|
@@ -162,8 +162,13 @@ Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence po
 | 94 | 25 | 11,883,556 | 113,907 | 420 | 2.5996 |  |
 | 95 | 26 | 379,064 | 2,840 | 8 | 2.6597 |  |
 | 96 | 26 | 986,577 | 8,714 | 38 | 2.0254 |  |
+| 97 | 26 | 2,335,431 | 21,200 | 86 | 2.2377 |  |
+| 98 | 26 | 5,586,923 | 51,980 | 185 | 2.6141 |  |
+| 99 | 26 | 11,989,204 | 115,952 | 470 | 2.3860 |  |
+| 100 | 27 | 306,224 | 1,378 | 2 | 3.1005 |  |
+| 104 | 28 | 76,618 | 268 | 1 | 0.9374 | **fail** |
 
-Across all indices, not just the top, the full polynomials for $N\le70$ (from A334187) are log-concave except at the top index for $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every observed failure ($N=58,59,63,64,65,74$) lies just after an increase of $r_3$, whereas increases at $N=71$, $82$, $84$, $92$ and $95$ are followed by passes, so "failure after a step" is not a rule. The plateau $r_3=24$ ($84\le N\le91$) passes throughout.
+Across all indices, not just the top, the full polynomials for $N\le70$ (from A334187) are log-concave except at the top index for $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every failure lies just after an increase of $r_3$ (now including the unique-extremizer jump $N=104$, $r_3(104)=28$, $268^2=71{,}824<76{,}618$), whereas increases at $N=71$, $82$, $84$, $92$, $95$ and $100$ are followed by passes, so "failure after a step" is not a rule. The plateaus $r_3=24$ ($84\le N\le91$) and $r_3=26$ ($95\le N\le99$) pass throughout.
 
 Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right-progression terms) across all 11 abelian groups of order 64 (every partition of 6) and the Heisenberg control $H_4$ (Prop. 5.21; `lab/z64_control/order64_census.json`, `lean/Order64Abelian.lean`, `lean/Order64AbelianExt.lean`, `lean/Order64LRAT.lean`, `lean/Exponent4GroupBound.lean`, `lean/Z4RankObstruction.lean`, `grok-dossier/tsotchke-lab/results/py_group_4ap.out`, `lab/astra_heisenberg/`). All 12 witness lower bounds are kernel-checked in `lean/Order64Abelian.lean`; **8 of 11 abelian optima** are exact two-sided Lean kernel proofs via the general $\mathbb Z_2$-doubling law (`Order64Abelian.z2_doubling`), dual independent LRAT and structural-DFS routes (`Order64LRAT`, `Order64AbelianExt`, which also kernel-prove $\alpha_4(\mathbb Z_{64})\le 26$), and the zero-search universal exponent-4 bound $2|S|\le|G|+|G[2]|$ (`Exponent4GroupBound.exact_Z4xZ4xZ4`, extended to the infinite-dimensional sharp dichotomy $\alpha_4((\mathbb Z/4)^n)\le 2^{n-1}(2^n+1)$ with equality iff $n\in\{1,2,3\}$ and order-256 $120\le\alpha_4((\mathbb Z/4)^4)\le 135$ in `Z4RankObstruction`). At modulus five, `lean/HeisenbergH5.lean` and `lab/heisenberg_h5/` close $\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$ self-contained.
 
@@ -182,15 +187,16 @@ Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right
 | $\mathbb Z_{64}$ | 1,936 | 24 | K (witness, `Order64LRAT.upper_Z64_26` $\Rightarrow [24,26]$) + C (C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP proofs) |
 | $H_4$ (Heisenberg mod 4) | 832 | 32 | K (witness) + C (MCode, Astra C++20, Grok HiGHS) |
 
-Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01; Lean 4.35.0 kernel proof `lean/MakerBreaker3AP.lean` for all $N\in\mathbb N$ in the 3-AP rows).
+Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01; zero-Mathlib Lean 4.35.0 kernel proofs `lean/MakerBreaker3AP.lean` and `lean/MakerBreaker4AP.lean` for all $N\in\mathbb N$ in both the 3-AP and 4-AP rows, plus `lean/MakerBreaker5APFinal.lean` for $k=5$ Maker-first $N\ge28$).
 
 | game | result | replay |
 |---|---|---|
 | Maker–Breaker 3-AP, Maker first | Maker wins iff $N\ge5$ | K (all $N$, `MakerBreaker3AP.maker_first_iff`) + Grok ($N\le13$) |
 | Maker–Breaker 3-AP, Maker second | Maker wins iff $N\ge10$ | K (all $N$, `MakerBreaker3AP.breaker_first_iff`) + Grok ($N\le13$) |
-| Maker–Breaker 4-AP, Maker first | Maker wins iff $N\ge13$ | C (Grok minimax & negamax, GR41/GR175) |
-| Maker–Breaker 4-AP, Breaker first | Maker wins iff $N\ge17$ | C (Neon C24 + Grok negamax $N\le18$, GR175) |
-| Maker–Breaker 5-AP, Maker first | Maker loses for $N\le23$ ($>23$) | C (Neon C24; Grok negamax replayed $N\le19$, GR175) |
+| Maker–Breaker 4-AP, Maker first | Maker wins iff $N\ge13$ | K (all $N$, `MakerBreaker4AP.maker_first_4ap_threshold`) + C++20/Rust (`lab/maker_breaker/`) |
+| Maker–Breaker 4-AP, Breaker first | Maker wins iff $N\ge17$ | K (all $N$, `MakerBreaker4AP.breaker_first_4ap_threshold`) + C++20/Rust/Grok |
+| Maker–Breaker 5-AP, Maker first | Maker wins iff $N\ge28$ | K ($N\ge28$, `MakerBreaker5APFinal.maker_wins_5ap_ge_28`) + C ($N\le27$, dual C++20/Rust) |
+| Maker–Breaker 5-AP, Breaker first | $31\le M_{\mathrm{BF}}(5)\le37$ | C (dual C++20/Rust: $N=30$ Breaker, $N=37$ Maker) |
 | Avoider–Enforcer 3-AP | non-monotone at $5\to6$ and $6\to7$, stable from 8 | Grok, $N\le16$ both orders |
 
 The Neon audit covers 40 declarations. All 40 pass its kernel checks and 29 are independent of `Classical.choice`. The patched formulation has one open assumption, shared by the general theorem and its three-term specialization. Astra's odd-modulus coordinate change has seven checked declarations. Section 11 gives the source-wide counts at this volume's build revision.

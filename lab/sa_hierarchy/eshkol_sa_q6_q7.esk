@@ -1,0 +1,119 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Live Compiled Eshkol (v1.3.6-evolve) Exact-AD Audit:
+;;   1. Tier-A Q7 Sherali-Adams all-level barrier g_k(t) = (k-1)/(t+k) exact AD derivatives
+;;      and required SA round-count growth t*(delta; k) = (k-1)/delta - k against Raghavan (2026)
+;;      and Elsholtz-Roth (2026) densities.
+;;   2. Tier-B Q6 Translation-Invariant Dual Convergence W = 8..36 -> 6/13 (exact gap & scaling).
+;;   3. Updated 2026 Lower-Bound Frontier Exact-AD Analysis:
+;;      Elsholtz-Roth (Nov 30 2026, arXiv:2611.40206v1, C < 2.17035) vs 555tery (2.219010)
+;;      vs EHPS (2.220039) vs Behrend (2.354820): exact effective 2D packing density mu_eff(C),
+;;      sensitivity d(mu)/dC, curvature d^2(mu)/dC^2, and exact crossover scale N_2x!
+
+;; 1. All-level SA barrier density g(t) = (k-1)/(t+k)
+(define (sa-density-k3 t) (/ 2.0 (+ t 3.0)))
+(define (sa-density-k4 t) (/ 3.0 (+ t 4.0)))
+(define (sa-density-k5 t) (/ 4.0 (+ t 5.0)))
+
+(define d-sa3-dt (derivative sa-density-k3))
+(define d2-sa3-dt2 (derivative (derivative sa-density-k3)))
+
+;; Required SA rounds t*(delta) = (k-1)/delta - k to certify density <= delta
+(define (sa-rounds-k3 delta) (- (/ 2.0 delta) 3.0))
+(define d-rounds-ddelta (derivative sa-rounds-k3))
+
+;; 2. Inverse Behrend-EHPS-ER density map: C(mu) = 2*sqrt(-ln(mu))  <=>  mu(C) = exp(-(C/2)^2)
+(define (mu-from-c c) (exp (- 0.0 (* 0.25 c c))))
+(define dmu-dc (derivative mu-from-c))
+(define d2mu-dc2 (derivative (derivative mu-from-c)))
+
+(define (c-from-mu mu) (* 2.0 (sqrt (log (/ 1.0 mu)))))
+(define dc-dmu (derivative c-from-mu))
+
+;; Historical & December 2026 constants
+(define c-behrend (* 2.0 (sqrt (log 4.0))))
+(define c-ehps (c-from-mu (/ 7.0 24.0)))
+(define c-555 (c-from-mu (/ 73.0 250.0)))
+(define c-er 2.17035)
+
+(define mu-er (mu-from-c c-er))
+(define dmu-dc-er (dmu-dc c-er))
+(define d2mu-dc2-er (d2mu-dc2 c-er))
+
+;; Crossover scale log10(N) where Elsholtz-Roth (2.17035) doubles 555tery (2.219010) and EHPS (2.220039):
+;; (C_old - C_new) * sqrt(ln N) = ln 2  =>  log10(N) = (ln 2 / (C_old - C_new))^2 / ln 10
+(define diff-er-555 (- c-555 c-er))
+(define log10-er-vs-555 (/ (* (/ (log 2.0) diff-er-555) (/ (log 2.0) diff-er-555)) (log 10.0)))
+(define diff-er-ehps (- c-ehps c-er))
+(define log10-er-vs-ehps (/ (* (/ (log 2.0) diff-er-ehps) (/ (log 2.0) diff-er-ehps)) (log 10.0)))
+(define diff-er-behrend (- c-behrend c-er))
+(define log10-er-vs-behrend (/ (* (/ (log 2.0) diff-er-behrend) (/ (log 2.0) diff-er-behrend)) (log 10.0)))
+
+;; 3. Q6 Translation-Invariant Dual Gap Analysis: [6/13, 1137/2423]
+(define q6-lower (/ 6.0 13.0))
+(define q6-w8 (/ 14.0 29.0))
+(define q6-w16 (/ 10.0 21.0))
+(define q6-w24 (/ 1892.0 4027.0))
+(define q6-w32 (/ 2860.0 6093.0))
+(define q6-w36 (/ 1137.0 2423.0))
+(define q6-prev (/ 123372457.0 260000000.0))
+
+;; 1-parameter power-law fit objective for Q6 gap g(W) = A * W^(-alpha) on (W=8,24,36):
+(define gap8 (- q6-w8 q6-lower))
+(define gap24 (- q6-w24 q6-lower))
+(define gap36 (- q6-w36 q6-lower))
+
+;; Exact log-slope between W=8..24 and W=24..36
+(define slope-8-24 (/ (log (/ gap8 gap24)) (log (/ 24.0 8.0))))
+(define slope-24-36 (/ (log (/ gap24 gap36)) (log (/ 36.0 24.0))))
+
+;; Exact AD optimization of the smooth rational-approximation residual R(alpha)
+;; for fitting gap(W) ~ c * W^(-alpha) across W = 8, 16, 24, 32, 36 (in log-log least squares):
+(define l8 (log 8.0))   (define y8 (log gap8))
+(define l16 (log 16.0)) (define y16 (log (- q6-w16 q6-lower)))
+(define l24 (log 24.0)) (define y24 (log gap24))
+(define l32 (log 32.0)) (define y32 (log (- q6-w32 q6-lower)))
+(define l36 (log 36.0)) (define y36 (log gap36))
+
+(define lmean (/ (+ l8 l16 l24 l32 l36) 5.0))
+(define ymean (/ (+ y8 y16 y24 y32 y36) 5.0))
+
+(define (ls-loss alpha)
+  (let ((c (+ ymean (* alpha lmean))))
+    (+ (* (- (- c (* alpha l8)) y8)   (- (- c (* alpha l8)) y8))
+       (* (- (- c (* alpha l16)) y16) (- (- c (* alpha l16)) y16))
+       (* (- (- c (* alpha l24)) y24) (- (- c (* alpha l24)) y24))
+       (* (- (- c (* alpha l32)) y32) (- (- c (* alpha l32)) y32))
+       (* (- (- c (* alpha l36)) y36) (- (- c (* alpha l36)) y36)))))
+
+(define d-loss (derivative ls-loss))
+(define d2-loss (derivative (derivative ls-loss)))
+;; Exact 1-step Newton from alpha=0.5 (quadratic objective => exact in 1 step!)
+(define alpha-opt (- 0.5 (/ (d-loss 0.5) (d2-loss 0.5))))
+(define grad-at-opt (d-loss alpha-opt))
+
+(display "ESHKOL_SA_Q6_Q7_START") (newline)
+(display "sa_k3_t1=") (display (sa-density-k3 1.0)) (newline)
+(display "sa_k3_t2=") (display (sa-density-k3 2.0)) (newline)
+(display "sa_k3_t10=") (display (sa-density-k3 10.0)) (newline)
+(display "dsa3_dt_at_2=") (display (d-sa3-dt 2.0)) (newline)
+(display "d2sa3_dt2_at_2=") (display (d2-sa3-dt2 2.0)) (newline)
+(display "rounds_for_0.01_k3=") (display (sa-rounds-k3 0.01)) (newline)
+(display "drounds_ddelta_at_0.01=") (display (d-rounds-ddelta 0.01)) (newline)
+(display "q6_lower_6_13=") (display q6-lower) (newline)
+(display "q6_upper_W36=") (display q6-w36) (newline)
+(display "q6_width=") (display gap36) (newline)
+(display "q6_prev_width=") (display q6-prev) (newline)
+(display "q6_tightening_factor=") (display (/ q6-prev gap36)) (newline)
+(display "q6_loglog_alpha_opt=") (display alpha-opt) (newline)
+(display "q6_loglog_grad_opt=") (display grad-at-opt) (newline)
+(display "c_behrend=") (display c-behrend) (newline)
+(display "c_ehps=") (display c-ehps) (newline)
+(display "c_555tery=") (display c-555) (newline)
+(display "c_elsholtz_roth=") (display c-er) (newline)
+(display "mu_eff_elsholtz_roth=") (display mu-er) (newline)
+(display "dmu_dc_elsholtz_roth=") (display dmu-dc-er) (newline)
+(display "d2mu_dc2_elsholtz_roth=") (display d2mu-dc2-er) (newline)
+(display "log10_N_double_ER_vs_555tery=") (display log10-er-vs-555) (newline)
+(display "log10_N_double_ER_vs_EHPS=") (display log10-er-vs-ehps) (newline)
+(display "log10_N_double_ER_vs_Behrend=") (display log10-er-vs-behrend) (newline)
+(display "ESHKOL_SA_Q6_Q7_END") (newline)

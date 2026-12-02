@@ -83,7 +83,7 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.15.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.14.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -110,7 +110,7 @@ Atlas: A Research Agenda}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.15.0)}
+\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.14.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{2 December 2026 (US Pacific, UTC−8)}
@@ -130,8 +130,8 @@ studies it, and turns it into a research agenda. It has two halves. The
 mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
-the atlas's error and issue register at release v0.15.0: 33 sweep items,
-34 consolidated errata, 53 distinct conflicts, 631 findings rows and 8
+the atlas's error and issue register at release v0.14.0: 33 sweep items,
+34 consolidated errata, 53 distinct conflicts, 648 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -161,11 +161,11 @@ assessment of what an answer would change and a first step. ``Impact''
 is a judgement, not a measurement.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0459}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0554}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2697}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1819}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4272}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0531}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2674}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1744}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4396}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -213,18 +213,24 @@ half settled (\texttt{proof-\allowbreak{}checked}):}
 \texttt{lean/\allowbreak{}SheraliAdamsBarrier.\allowbreak{}lean} proves
 \(\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N\) for every \(t\ge1\)
 (strictly beating \(2/(t+3)\)) and
-\(\mathrm{SA}_1(H_k(N))\ge\frac{(k-1)^2}{k^2-k+1}N\) for all \(k\ge3\);
-the \textbf{Lasserre/\allowbreak{}SDP} fixed-level question remains
-open \\
+\(\mathrm{SA}_1(H_k(N))\ge\frac{(k-1)^2}{k^2-k+1}N\) for all \(k\ge3\),
+while 5-kernel
+\texttt{lean/\allowbreak{}SheraliAdamsHierarchyBarrier.\allowbreak{}lean}
+proves \(\mathrm{SA}_t^{\mathrm{full}}(H_k(N))\ge\frac{k-1}{t+k}N\) for
+all \(k\ge3,t\ge1,N\ge1\); the \textbf{Lasserre/\allowbreak{}SDP}
+fixed-level question remains open \\
 B & Q5 & decay rate of \(\beta_3(D)\) & ties the bounded-difference
 model to \(r_3\) quantitatively & prove a two-sided bound sharper than
 {[}P1, Thm 5.5{]} \\
 B & Q6 & \(\lim U(N)/N\) for round-2 Sherali--Adams & quantifies the
-strongest relaxation computed & narrowed to
-\([6/13,\,123372457/260000000]\) (width under \(0.013\)) via
-kernel-checked
-\texttt{SheraliAdamsBarrier.\allowbreak{}sa2\_\allowbreak{}full\_\allowbreak{}six\_\allowbreak{}thirteenths}
-(\(U_{\text{full}}(N)\ge 6N/13\)) and \(N=26\) dual \\
+strongest relaxation computed & narrowed to \([6/13,\,1137/2423]\)
+(width \(243/31499\approx0.007715\), upper \(1137/2423\approx0.469253\))
+via 5-kernel
+\texttt{SheraliAdamsHierarchyBarrier.\allowbreak{}ufull\_\allowbreak{}ti\_\allowbreak{}upper\_\allowbreak{}W36}
+(65-term TI dual improving on both \(N=26\) and \(N=40\)) and exact
+\texttt{ufull\_\allowbreak{}Z7\_\allowbreak{}exact\_\allowbreak{}six\_\allowbreak{}thirteenths}
+/\allowbreak{}
+\texttt{sa2\_\allowbreak{}full\_\allowbreak{}six\_\allowbreak{}thirteenths} \\
 B & Q2 & is \(\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P\)
 for \(D\ge13\)? & would reduce the ladder to cyclic caps & confirmed
 through \(D=64\) by exact \(\beta_3(52\text{--}64)=14/65\)
@@ -232,10 +238,11 @@ through \(D=64\) by exact \(\beta_3(52\text{--}64)=14/65\)
 \texttt{lean/\allowbreak{}Cutoff52Plateau.\allowbreak{}lean}); general
 proof and \(D\ge65\) remain open \\
 B & Q9 & infinitely many failures of top-coefficient log-concavity? &
-structural fact about AP-free families & failures at 58, 59, 63, 64, 65,
-74; passes across \(75\le N\le96\) (dual-verified through 86; 87--96
-single-implementation Neon OpenMP, tracked in OI24); next: independent
-replay of 87--96 and jump points \(N\ge97\) \\
+structural fact about AP-free families & \textbf{extended through
+\(N=100\) (triple-verified C++/\allowbreak{}Zig/\allowbreak{}Rust,
+closing OI24) plus new dual-verified failure at jump \(N=104\)}
+(\(r_3(104)=28\), \(268^2=71{,}824<76{,}618\), \(\rho=0.9374\)); next:
+jump points \(N\ge111\) \\
 B & Q15 & a non-vacuous formal statement of \#142 accepted upstream &
 makes the problem formally well posed & revise the patch in
 \texttt{neon4-\allowbreak{}dossier/\allowbreak{}upstream-\allowbreak{}proposal/\allowbreak{}} \\
@@ -268,22 +275,27 @@ pocket \citep{ergezer2026}; 43-site model verified
 C\&C run undecided (0/\allowbreak{}128 cubes solved,
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}r3\_\allowbreak{}212/\allowbreak{}cnc-\allowbreak{}20261202/\allowbreak{}}) \\
 C & Q13, Q14 & Heisenberg groups \(H_m\), \(m>4\); \((\mathbb Z/4)^n\)
-(\(n\ge4\)); Maker--Breaker \(k\ge4\) & small structures & \textbf{Q13
+(\(n\ge4\)); Maker--Breaker \(k\ge5\) & small structures & \textbf{Q13
 at \(m=5\) closed self-contained:}
 \(\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42\)
 (\texttt{lean/\allowbreak{}HeisenbergH5.\allowbreak{}lean},
-\texttt{lab/\allowbreak{}heisenberg\_\allowbreak{}h5/\allowbreak{}});
+\texttt{lean/\allowbreak{}H5AffineCap.\allowbreak{}lean},
+\texttt{lab/\allowbreak{}heisenberg\_\allowbreak{}h5/\allowbreak{}},
+\texttt{lab/\allowbreak{}neon\_\allowbreak{}frontier\_\allowbreak{}chain/\allowbreak{}});
 all 11 order-64 abelian controls
 (\texttt{lab/\allowbreak{}z64\_\allowbreak{}control/\allowbreak{}},
 8/\allowbreak{}11 in Lean
 incl.\allowbreak{}~\texttt{Exponent4GroupBound} + infinite
 \((\mathbb Z/4)^n\) dichotomy \texttt{Z4RankObstruction}, order-256
-\(120\le\alpha_4((\mathbb Z/4)^4)\le135\)) and Maker--Breaker 3-AP
-(\texttt{lean/\allowbreak{}MakerBreaker3AP.\allowbreak{}lean}) complete;
-Maker--Breaker 4-AP (\texttt{13/\allowbreak{}17}, C) and 5-AP
-(\texttt{>23}, C) remain computational. Next: exact
-\(\alpha_4((\mathbb Z/4)^4)\), \(H_7\), Lean proofs for Maker--Breaker
-4-AP, and exact thresholds for \(k\ge5\) \\
+\(120\le\alpha_4((\mathbb Z/4)^4)\le135\)) and Maker--Breaker
+3-AP/\allowbreak{}4-AP (\texttt{MakerBreaker3AP.\allowbreak{}lean},
+\texttt{MakerBreaker4AP.\allowbreak{}lean}) complete. \textbf{Q14
+Maker-first at \(k=5\) closed:} \(M_{\mathrm{MF}}(5)=28\) exact
+(\texttt{lean/\allowbreak{}MakerBreaker5APFinal.\allowbreak{}lean}
+proves \(N\ge28\); dual C++20/\allowbreak{}Rust proves \(N\le27\)) and
+\(31\le M_{\mathrm{BF}}(5)\le37\) (dual C++20/\allowbreak{}Rust). Next:
+exact \(\alpha_4((\mathbb Z/4)^4)\), \(H_7\), exact
+\(M_{\mathrm{BF}}(5)\), and \(k\ge6\) \\
 \end{longtable}
 
 \subsection{Problems with the methods}\label{problems-with-the-methods}
@@ -374,7 +386,7 @@ not closed at v0.3.7
 sweep items & 33 & 19 & 11 & 3 & --- & 29 \\
 errata & 34 & 29 & 5 & 0 & --- & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & --- & 39 (6 counted twice) \\
-findings rows & 631 & 243 & --- & 387 & 1 & 376 \\
+findings rows & 648 & 260 & --- & 387 & 1 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 \end{longtable}
 
@@ -398,7 +410,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/7758e20a73540f5f42881b3e811824ff72dabb86/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -676,8 +688,8 @@ Correction recorded (GR11); the atlas owners have an uncommitted
 README.\allowbreak{}md line 64 edit on Z:; ATLAS.\allowbreak{}md:7 is
 theirs. \\
 OI24 & gap & decided & Grok; Neon lane & Top-coefficient log-concavity
-rows beyond OEIS A334187 (n \(\leq\) 70). Rows 71-86 now rest on two
-independent programs: the Grok C counter apfree\_count and\ldots{} &
+rows beyond OEIS A334187 (n \(\leq\) 70). Rows 71-86 rest on Grok C
+apfree\_count and Neon OpenMP; rows 87-100 are now verified\ldots{} &
 Decision: rows 71-92 are computer-assisted (two counters to 86, one to
 92). No priority wording is used anywhere; P1 says `priority
 unverified'. \\
@@ -1260,7 +1272,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{7758e20a73540f5f42881b3e811824ff72dabb86}. The source commit
+\texttt{d7c63056e695222394642b54c52b8269c95606bc}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1269,7 +1281,7 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}open\_\allowbreak{}issues\_\allowbreak{}sweep.\allowbreak{}tsv}\\
-  \texttt{79e435bfb1ddea049b68bcd0c16e56f8ca64f83659fe37cfc9b40bcb3aed2956}
+  \texttt{d15720b82848461f94680ce3119e413bb28d6614f5a62707bf3ca848ff6b5934}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}errata\_\allowbreak{}status.\allowbreak{}tsv}\\
   \texttt{bca2d0a84184081fb8f67cced6201a6ae5f4cab026ef581ef88d6f9b3b0fc9b8}
@@ -1284,7 +1296,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{bb27ef20262b71d2a3dbe639a74bc894b1723760b5413b0fb61bd7a73a5290e0}
+  \texttt{d73dc9017f272c6ae968ac8e7355bf75f01f223b7be2ee70887418e8832ef446}
 \end{itemize}
 
 \textbf{Generators.}
@@ -1296,7 +1308,7 @@ identifies the input artifacts for this rendering.
   \texttt{98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159}
 \item
   \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
-  \texttt{4086be5c13a411a4d569fa2de0c7827afb4e288aaaf9c39723b5f62ede34d68a}
+  \texttt{1f358e334f1387d58abe7f49147ea66d4acb2c656664b853b4b9a3263143b259}
 \end{itemize}
 
 \textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},

@@ -5,13 +5,14 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | bounded-difference | 9 | · | · | · | 1 | · | 2 | 12 |
 | bounds | · | · | · | · | 7 | · | 1 | 8 |
 | conjecture | · | · | · | · | 1 | · | · | 1 |
+| counterexample | 1 | · | · | · | · | · | · | 1 |
 | counting | · | · | · | · | 1 | · | · | 1 |
 | deduction | · | 1 | · | · | · | · | · | 1 |
 | derived | · | 1 | · | · | · | · | · | 1 |
 | empirical | 1 | · | · | · | · | · | · | 1 |
 | entropy | 1 | · | · | · | · | · | · | 1 |
-| exact | 25 | 5 | 1 | 7 | 1 | · | 5 | 44 |
-| exact and two-sided | 3 | · | · | · | · | · | · | 3 |
+| exact | 27 | 5 | 1 | 9 | 1 | · | 5 | 48 |
+| exact and two-sided | 5 | · | · | · | · | · | · | 5 |
 | exact asymptotic | · | · | · | · | 1 | · | 1 | 2 |
 | exact in restricted family | 2 | · | · | · | · | · | · | 2 |
 | exact relaxation | 1 | · | · | · | · | · | · | 1 |
@@ -27,9 +28,9 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | numerical | 1 | · | · | · | · | · | · | 1 |
 | open | · | · | · | · | · | · | 1 | 1 |
 | sandwich | 1 | · | · | 2 | · | · | · | 3 |
-| separation | · | · | · | 3 | · | · | · | 3 |
+| separation | 1 | · | · | 3 | · | · | · | 4 |
 | strength-note | · | 1 | · | · | · | · | · | 1 |
 | theorem | · | · | · | · | 3 | · | 5 | 8 |
-| two-sided | 11 | 3 | · | · | · | · | · | 14 |
-| upper | 3 | · | 1 | 2 | 4 | 1 | 7 | 18 |
+| two-sided | 11 | 3 | · | 1 | · | · | · | 15 |
+| upper | 3 | · | 1 | 3 | 4 | 1 | 7 | 19 |
 | window | · | 1 | · | · | · | · | · | 1 |

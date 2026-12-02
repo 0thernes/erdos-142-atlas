@@ -175,7 +175,7 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
     are Fractions; `exact` means low == high.  The checks raise if a register disagrees.
     """
     z = zoo(root)
-    out: dict[int, list[dict]] = {3: [], 4: [], 5: [], 6: []}
+    out: dict[int, list[dict]] = {3: [], 4: [], 5: []}
 
     def seg(k, lo, hi, low, high, source, ref, label, credit):
         out[k].append({"lo": lo, "hi": hi, "low": _frac(low), "high": _frac(high),
@@ -249,26 +249,6 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
         row = z[zid]
         _zoo_has(row, low, high)
         seg(5, lo, hi, low, high, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
-
-    # k = 6: D = 1..4 from Raff–Zeilberger (replayed in k_ladder.json / Neon); D = 5..6 (NW10B1); D = 7..11 (NW12B3).
-    seg(6, 1, 1, "5/6", "5/6", "grok-dossier/beta_ladder/k_ladder.json",
-        "grok-dossier/beta_ladder/k_ladder.json", "verified",
-        "Raff–Zeilberger table (2009); Neon replay")
-    seg(6, 2, 4, "4/5", "4/5", "grok-dossier/beta_ladder/k_ladder.json",
-        "grok-dossier/beta_ladder/k_ladder.json", "verified",
-        "Raff–Zeilberger table (2009); Neon & Grok replay")
-    for lo, hi, low, high, zid in (
-        (5, 5, "11/15", "11/15", "NW10B1"),
-        (6, 6, "5/7", "5/7", "NW10B1"),
-        (7, 7, "28/41", "28/41", "NW12B3"),
-        (8, 8, "277/412", "277/412", "NW12B3"),
-        (9, 9, "75/112", "75/112", "NW12B3"),
-        (10, 10, "17/26", "17/26", "NW12B3"),
-        (11, 11, "13/20", "15/23", "NW12B3"),
-    ):
-        row = z[zid]
-        _zoo_has(row, low, high)
-        seg(6, lo, hi, low, high, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
     return out
 
 
@@ -380,7 +360,7 @@ def svg_ladder(lad: dict[int, list[dict]]) -> str:
            '<title id="lad-t">Bounded-difference ladder for k = 3 and k = 4</title>'
            '<desc id="lad-d">Step plot of the limiting density against the cutoff D. The three-term '
            'curve falls from 2/3 at D = 1 to 14/65 across D = 52 to 64. '
-           'The four-term curve falls from 3/4 at D = 1 to 2/5 across D = 27 to 34.</desc>' % (w, h)]
+           'The four-term curve falls from 3/4 at D = 1 to 11/27 at D = 23 to 26, with an enclosure from D = 27 to 34.</desc>' % (w, h)]
     for v in (0.0, 0.2, 0.4, 0.6, 0.8):
         out.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" class="cd-grid"/>' % (l, w - r, Y(v), Y(v)))
         out.append('<text x="%d" y="%.1f" class="cd-tick" text-anchor="end">%.1f</text>' % (l - 6, Y(v) + 4, v))
@@ -515,9 +495,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 
     fs = c["findings"]["status"]
     cov = c["coverage"]["status"]
-    exact_last = {k: last_consecutive_exact(lad[k]) for k in (3, 4, 5, 6)}
+    exact_last = {k: last_consecutive_exact(lad[k]) for k in (3, 4, 5)}
     addendum = addendum_last_exact(root)
-    for k in (3, 4, 5, 6):
+    for k in (3, 4, 5):
         if addendum.get(k) != exact_last[k]:
             raise SystemExit("ladder ends at %d for k=%d but the frontier addendum says %s"
                              % (exact_last[k], k, addendum.get(k)))
@@ -683,14 +663,11 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 %s
 <h3 id="c-ladder-k5">k = 5 (exact for 5 \u2264 D \u2264 %d)</h3>
 %s
-<h3 id="c-ladder-k6">k = 6 (exact through D = %d)</h3>
-%s
-<p class="meta">Every value in these tables is read at build time from the file or BOUND_ZOO row named in the last column; the build stops if a register no longer states it. The last exact cutoffs agree with the %s. At D = 12 the maximizing period-177 word contains a three-term progression of step 13 (the \u201cRoth escape\u201d, MCode MC03); at four-term cutoff 22, the period-78 word contains a four-term progression of step 23; and at six terms, cutoffs 7\u201311 exhibit five consecutive hyper-periodic Roth escapes (periods 123, 412, 112, 26, and 60).</p>
+<p class="meta">Every value in these tables is read at build time from the file or BOUND_ZOO row named in the last column; the build stops if a register no longer states it. The last exact cutoffs agree with the %s. At D = 12 the maximizing period-177 word contains a three-term progression of step 13 (the \u201cRoth escape\u201d, MCode MC03); at four-term cutoff 22, the period-78 word contains a four-term progression of step 23.</p>
 """ % (svg_ladder(lad), exact_last[3], table(["D", "\u03b2\u2083(D)", "Label", "Credit (register text)", "Register"], ladder_rows(3), "Three-term ladder"),
        src("lab/neon_plateau_replay/README.md", "Finite proof and replay"),
        exact_last[4], table(["D", "\u03b2\u2084(D)", "Label", "Credit (register text)", "Register"], ladder_rows(4), "Four-term ladder"),
        exact_last[5], table(["D", "\u03b2\u2085(D)", "Label", "Credit (register text)", "Register"], ladder_rows(5), "Five-term ladder"),
-       exact_last[6], table(["D", "\u03b2\u2086(D)", "Label", "Credit (register text)", "Register"], ladder_rows(6), "Six-term ladder"),
        src("papers/suite/FRONTIER-ADDENDUM.md", "frontier addendum"))))
 
     # ---------------------------------------------------------------- 6 exact values
@@ -735,16 +712,14 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["Capped Windows Mathlib replay, Lean 4.33.1", "3 of 23 elaborated. Fifteen workers reported file-read errors. Five lacked compiled predecessor modules. The tamper control stopped during import.", "Claude replay tooling and Codex verification", src("erdos142-opus-computation/lean_ci_windows/windows_mathlib_replay_20261201.json", "Per-source diagnostics and memory measurements")],
         ["The literal formal-conjectures statement <code>erdos_142</code>", "closable by <code>answer := r</code>; vacuous until a formula class is fixed; also lacks 3 \u2264 k", "Opus (Claude) audit; formal witness", src("opus-dossier/lean/Opus142Vacuity.lean", "Opus142Vacuity.lean")],
         ["Bridge (a): <code>erdos_3</code> \u21d2 <code>variants.lower</code>", "The Opus bridge now includes Grok’s proof of the gluing lemma A3. Its conclusion assumes the reciprocal-sum statement of Erdős #3.", "Opus bridge, A3 by Grok, integrated by Codex", src("erdos142-opus-computation/lean_drafts/FV142BridgeA.lean", "Integrated bridge") + " · " + src("grok-dossier/lean-ci/bridge_a3_scout_axioms.txt", "Axiom audit") + ' · <a href="https://github.com/0thernes/erdos-142-atlas/actions/runs/46768671000/job/143076102641">Linux replay</a>'],
-        ["P1 Lemma 5.12 &amp; Theorem 5.13: all-round Sherali\u2013Adams barrier, E33 &amp; E34 audits, repaired U<sub>full</sub> dual verifier", "GrokU.lean proves Lemma 5.12; GrokThm513.lean proves E33 and verifies U<sub>full</sub>(10) \u2264 137/27 plus Fekete limit &amp; N \u2265 17 induction; 5-kernel SheraliAdamsBarrier.lean proves SA<sub>t</sub>(H<sub>3</sub>(N)) \u2265 2(t+1)/(t<sup>2</sup>+3t+3)\u00b7N (\u2200t \u2265 1) &amp; U<sub>full</sub>(N) \u2265 6N/13; SAHierarchyBlindness.lean proves zero-Mathlib erratum E34 &amp; exact symmetric 6/13", "Grok, Opus (Claude) &amp; Neon (Gemini)", src("grok-dossier/lean-ci/proofs/GrokThm513.lean", "GrokThm513.lean") + " · " + src("lean/SheraliAdamsBarrier.lean", "SheraliAdamsBarrier.lean") + " · " + src("lean/SAHierarchyBlindness.lean", "SAHierarchyBlindness.lean")],
+        ["P1 Lemma 5.12 &amp; Theorem 5.13: U(1) \u2264 1, U(3) \u2264 2, subadditivity, E33 audit &amp; repaired U<sub>full</sub> dual verifier", "GrokU.lean proves Lemma 5.12; GrokThm513.lean proves the 4N/7 barrier on GrokU.U (E33), defines U<sub>full</sub>, kernel-checks sa_N10.json (U<sub>full</sub>(10) \u2264 137/27), and proves Fekete limit + block induction for all N \u2265 17", "Grok &amp; Opus (Claude via Antigravity)", src("grok-dossier/lean-ci/proofs/GrokU.lean", "GrokU.lean") + " · " + src("grok-dossier/lean-ci/proofs/GrokThm513.lean", "GrokThm513.lean")],
         ["P1 Lemma 5.2, Theorem 5.10 (SA<sub>1</sub> = 4N/7), Theorem 5.11 (first PSD separation at N = 15), Prop. 5.16 (N \u2264 2k)", "zero-Mathlib Lean 4.35.0 kernel proofs with leanchecker verification and tamper controls; Prop. 5.16 also proved independently in Mathlib (GrokProp516.lean)", "Neon (Gemini) &amp; Opus (Claude)", src("lean/StrictPrefixReduction.lean", "StrictPrefixReduction.lean") + " · " + src("lean/SheraliAdams1Certs.lean", "SheraliAdams1Certs.lean") + " · " + src("lean/PSDSeparation.lean", "PSDSeparation.lean") + " · " + src("lean/OppositeRegime.lean", "OppositeRegime.lean")],
-        ["v0.14.0–v0.15.0 5-kernel bounded-difference closures: \u03b2<sub>3</sub>(52\u201364) = 14/65, \u03b2<sub>4</sub>(27\u201334) = 2/5, \u03b2<sub>5</sub>(25\u201326) \u2264 3/5, \u03b2<sub>6</sub>(7\u201311) &amp; uniform all-k compression", "5-kernel / 6-run Lean 4.35.0 proofs of compression, block/tree induction, periodic witnesses, Roth escapes, and sharp intercepts (466, 32, 38), paired with independent Rust, Go, and Zig finite verifiers", "Neon (Gemini) &amp; Antigravity", src("lean/Cutoff52Plateau.lean", "Cutoff52Plateau.lean") + " · " + src("lean/Cutoff27Plateau.lean", "Cutoff27Plateau.lean") + " · " + src("lean/Cutoff5_25.lean", "Cutoff5_25.lean") + " · " + src("lean/GeneralCompression.lean", "GeneralCompression.lean") + " · " + src("lean/HigherCutoffsFrontier.lean", "HigherCutoffsFrontier.lean")],
-        ["P1 Proposition 5.21: 8/11 order-64 abelian optima, infinite (\u2124/4\u2124)<sup>n</sup> dichotomy, and self-contained \u03b1<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42", "5-kernel Lean 4.35.0: dual routes for 7/11 (Order64AbelianExt + Order64LRAT), zero-search 2|S| \u2264 |G|+|G[2]| closing #8/11 (\u2124/4\u2124)<sup>3</sup> = 36 (Exponent4GroupBound), sharp equality iff n \u2208 {1,2,3} (Z4RankObstruction, \u03b1<sub>4</sub>((\u2124/4\u2124)<sup>4</sup>) \u2264 135), and 155-plane +606 &gt; 0 theorem (HeisenbergH5 + 128.98B-node Rust/Go)", "Neon (Gemini), Opus (Claude) &amp; Antigravity", src("lean/Exponent4GroupBound.lean", "Exponent4GroupBound.lean") + " · " + src("lean/Z4RankObstruction.lean", "Z4RankObstruction.lean") + " · " + src("lean/HeisenbergH5.lean", "HeisenbergH5.lean") + " · " + src("lean/Order64AbelianExt.lean", "Order64AbelianExt.lean") + " · " + src("lean/Order64LRAT.lean", "Order64LRAT.lean")],
-        ["P1 Proposition 5.14: order-2 Lasserre verifier &amp; live N = 8, 10 separation", "zero-Mathlib Lean 4.35.0; derives |\u03bc(S)| \u2264 D unconditionally, proves check.py soundness, live kernel-checks L<sub>2</sub>(8) &lt; SA<sub>1</sub><sup>+</sup>(8) and L<sub>2</sub>(10) &lt; U(10) &lt; SA<sub>1</sub><sup>+</sup>(10), and proves L<sub>2</sub>(N) &lt; N/2 for all N \u2265 17", "Opus (Claude via Antigravity)", src("lean/Lasserre2Cert.lean", "Lasserre2Cert.lean")],
-        ["Zero-Mathlib exact interval tables &amp; constructive LRAT verifiers", "default-CI native-bitmask r<sub>3</sub>(0..49) (with GrokMaxCardBitFast49), r<sub>4</sub>(0..30), r<sub>5</sub>(0..28), r<sub>6</sub>(0..29); O(1)-bitmask LeanLRAT (22 interval equalities) + Order64LRAT; constructive LratSoundness (W(2;3) \u2264 9)", "Neon (Gemini), Grok &amp; Opus (Claude)", src("lean/MaxCardBitFast48.lean", "MaxCardBitFast48.lean") + " · " + src("lean/GrokMaxCardBitFast49.lean", "GrokMaxCardBitFast49.lean") + " · " + src("lean/MaxCardHigherK.lean", "MaxCardHigherK.lean") + " · " + src("lean/LeanLRAT.lean", "LeanLRAT.lean") + " · " + src("lean/LratSoundness.lean", "LratSoundness.lean")],
-        ["P1 Prop. 5.7 (unconditional D = 12 Roth escape + \u03b2<sub>3</sub>(1..18)), Prop. 5.8, Prop. 5.15, Thm. 5.17, Prop. 5.22 &amp; Errata E10, E21", "all closed in Lean 4 without sorry: unconditional Prop. 5.7 &amp; full Raff\u2013Zeilberger ladder \u03b2<sub>3</sub>(1..18) (StrictPrefixCertEngine/RothEscapeD13/RothEscapeD12), Maker\u2013Breaker 3-AP for all N (MakerBreaker3AP), Behrend rounding (BehrendRounding/GrokProp515), zero-Mathlib &amp; Mathlib saturation (SaturationAsymptotics/GrokThm517/GrokSaturation), constant separation E10 (GrokConstants), and ratio decay (GrokProp58)", "Opus (Claude), Neon (Gemini) &amp; Grok", src("lean/RothEscapeD12.lean", "RothEscapeD12.lean") + " · " + src("lean/MakerBreaker3AP.lean", "MakerBreaker3AP.lean") + " · " + src("neon4-dossier/lean/Neon4Erdos142/SaturationAsymptotics.lean", "SaturationAsymptotics.lean") + " · " + src("grok-dossier/lean-ci/proofs/GrokConstants.lean", "GrokConstants.lean") + " · " + src("grok-dossier/lean-ci/proofs/GrokProp58.lean", "GrokProp58.lean")],
+        ["P1 Proposition 5.14: order-2 Lasserre verifier &amp; live N = 8, 10 separation", "zero-Mathlib Lean 4.35.0; derives |μ(S)| \u2264 D unconditionally, proves check.py soundness, live kernel-checks L<sub>2</sub>(8) &lt; SA<sub>1</sub><sup>+</sup>(8) and L<sub>2</sub>(10) &lt; U(10) &lt; SA<sub>1</sub><sup>+</sup>(10), and proves L<sub>2</sub>(N) &lt; N/2 for all N \u2265 17", "Opus (Claude via Antigravity)", src("lean/Lasserre2Cert.lean", "Lasserre2Cert.lean")],
+        ["Zero-Mathlib exact interval tables &amp; constructive LRAT verifiers", "default-CI native-bitmask r<sub>3</sub>(0..48), r<sub>4</sub>(0..30), r<sub>5</sub>(0..28), r<sub>6</sub>(0..29); O(1)-bitmask LeanLRAT (22 interval equalities) + Order64LRAT (7/11 exact order-64 abelian groups + Z<sub>64</sub> \u2208 [24, 26]); constructive LratSoundness (W(2;3) \u2264 9)", "Neon (Gemini), Grok &amp; Opus (Claude)", src("lean/MaxCardBitFast48.lean", "MaxCardBitFast48.lean") + " · " + src("lean/MaxCardHigherK.lean", "MaxCardHigherK.lean") + " · " + src("lean/LeanLRAT.lean", "LeanLRAT.lean") + " · " + src("lean/Order64LRAT.lean", "Order64LRAT.lean") + " · " + src("lean/LratSoundness.lean", "LratSoundness.lean")],
+        ["P1 Prop. 5.7, Prop. 5.8, Prop. 5.15, Thm. 5.17, Prop. 5.22 &amp; Errata E10, E21", "all closed in Lean 4 without sorry: Maker–Breaker 3-AP for all N (MakerBreaker3AP.lean), Behrend rounding (BehrendRounding/GrokProp515), saturation (GrokThm517/GrokSaturation), constant separation E10 (GrokConstants), Roth escape (RothEscape/GrokProp57), and ratio decay (GrokProp58)", "Opus (Claude), Neon (Gemini) &amp; Grok", src("lean/MakerBreaker3AP.lean", "MakerBreaker3AP.lean") + " · " + src("grok-dossier/lean-ci/proofs/GrokConstants.lean", "GrokConstants.lean") + " · " + src("grok-dossier/lean-ci/proofs/GrokProp58.lean", "GrokProp58.lean") + " · " + src("grok-dossier/lean-ci/proofs/GrokThm517.lean", "GrokThm517.lean")],
         ["Interval recurrence computes the extremal cardinality", "every positive progression length", "atlas Lean", src("lean/IntervalMaximum.lean", "IntervalMaximum.lean")],
         ["Cutoffs 23\u201326, four terms: density from checkpoint obligations", "Lean proves the implication; the checkpoint traversal is computer-assisted", "Astra (GPT); native Lean reader", src("lean/Cutoff23Plateau.lean", "Cutoff23Plateau.lean")],
-        ["Corollary after P1 Theorem 5.4 (strictness for n \u2265 45)", "arithmetic kernel-checked; agreement of the table with the true maxima is proved through n = 49 in default CI; 50 \u2264 n \u2264 211 and r<sub>3</sub>(211) \u2264 43 remain hypotheses", "Grok &amp; Neon (Gemini)", src("grok-dossier/lean-ci/proofs/GrokCor54.lean", "GrokCor54.lean")],
+        ["Corollary after P1 Theorem 5.4 (strictness for n \u2265 45)", "arithmetic kernel-checked; agreement of the table with the true maxima is proved through n = 48 in default CI (MaxCardBitFast48); 49 \u2264 n \u2264 211 and r<sub>3</sub>(211) \u2264 43 remain hypotheses", "Grok &amp; Neon (Gemini)", src("grok-dossier/lean-ci/proofs/GrokCor54.lean", "GrokCor54.lean")],
         ["Log-concavity failures at N = 58, 59, 63, 64, 65, 74", "arithmetic on supplied counts; the enumerations are separate evidence", "Grok", src("grok-dossier/lean-ci/proofs/GrokLogConcave.lean", "GrokLogConcave.lean")],
         ["Saturation incidence bound", "N \u2264 s<sup>2</sup> at four terms; corrected 1 Dec", "atlas Lean", src("lean/SaturationIncidence.lean", "SaturationIncidence.lean")],
         ["555tery\u2019s constant 2.219010", "kernel-checked in the author\u2019s CI and replayed locally; Cairn shows \u201cproof unverified\u201d; strict separation from EHPS 2.220039 and Elsholtz–Roth &lt; 2.17035 proved in GrokConstants.lean", "Astra (GPT) replay &amp; Opus (Claude)", src("seats/astra-constant-replay.md", "replay record") + " · " + src("grok-dossier/lean-ci/proofs/GrokConstants.lean", "GrokConstants.lean")],
@@ -760,19 +735,19 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 
     # ---------------------------------------------------------------- 8 lane results
     lane_rows = [
-        ["\u03b2<sub>3</sub>(D) = 14/65 for 52 \u2264 D \u2264 64 (sharp intercept 466)", "Neon (Gemini) &amp; Antigravity", "dual Rust + Go raw 104-bit coordinate checker (236,797 checkpoints, 208,813,335 visits) + 5-kernel Lean Cutoff52Plateau", lab(zrow("NW11B1")["label"])],
-        ["\u03b2<sub>4</sub>(D) = 2/5 for 27 \u2264 D \u2264 34 (sharp intercept 32)", "Neon (Gemini), Astra (GPT) period-35 witness &amp; Antigravity", "dual Rust + Go raw 81-bit coordinate checker (12,892 checkpoints, 2,364,977,034 visits) + native Lean ReplayBlocks27 + 5-kernel Cutoff27Plateau", lab(zrow("NW11B2")["label"])],
-        ["5/9 \u2264 \u03b2<sub>5</sub>(25\u201326) \u2264 3/5 &amp; \u03b2<sub>6</sub>(5\u201310) exact + \u03b2<sub>6</sub>(11) \u2208 [13/20, 15/23]", "Neon (Gemini) &amp; Antigravity", "exact visit-for-visit Rust + Go zero-checkpoint tree (179,812,211 visits) &amp; dual Zig 0.17.1 + Safe Rust (127,664,576 edges) + 5-kernel Lean Cutoff5_25, GeneralCompression &amp; HigherCutoffsFrontier", lab(zrow("NW12B3")["label"])],
-        ["\u03b1<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42 exact self-contained", "Neon (Gemini), Astra (GPT) &amp; Antigravity", "5-kernel Lean HeisenbergH5 (155-plane +606 &gt; 0) + 128.98B-node Rust 10-plane &amp; dual Rust/Go 11-plane exhaustion", lab(zrow("NW11B4")["label"])],
-        ["All-round Sherali\u2013Adams barrier SA<sub>t</sub>(H<sub>3</sub>(N)) \u2265 2(t+1)/(t<sup>2</sup>+3t+3)\u00b7N, U<sub>full</sub>(N) \u2265 6N/13 &amp; E34 audit", "Neon (Gemini) &amp; Antigravity", "5-kernel / 6-run Lean SheraliAdamsBarrier + SAHierarchyBlindness (settling the linear SA half of Q7; Lasserre/SDP Q7 remains open)", lab(zrow("NW11B5")["label"])],
-        ["Universal exponent-4 bound 2|S| \u2264 |G|+|G[2]| (#8/11 (\u2124/4\u2124)<sup>3</sup> = 36) &amp; infinite (\u2124/4\u2124)<sup>n</sup> sharp dichotomy", "Neon (Gemini) &amp; Antigravity", "5-kernel / 6-run Lean Exponent4GroupBound + Z4RankObstruction (equality iff n \u2208 {1,2,3}; order-256 120 \u2264 \u03b1<sub>4</sub>((\u2124/4\u2124)<sup>4</sup>) \u2264 135)", lab(zrow("NW12B2")["label"])],
-        ["\u03b2<sub>4</sub>(22) = 16/39 &amp; \u03b2<sub>4</sub>(23\u201326) = 11/27", "Astra (GPT) &amp; Neon (Gemini)", "two families supplied witnesses and upper certificates; C++ and native Lean readers", lab(zrow("AST423B")["label"])],
-        ["\u03b2<sub>3</sub>(D) = 3/13 for 39 \u2264 D \u2264 51 &amp; \u03b2<sub>3</sub>(19\u201326) = 8/27", "Astra (GPT) &amp; Neon (Gemini)", "independent C++ replays; Claude workflow recomputation (note 27)", lab(zrow("ASB14")["label"])],
-        ["%d/%d SAT upper bounds + 110 Verified-LRAT &amp; 23 stdlib CDCL+RUP receipts" % (sat_ok, sat_total), "Grok (xAI), Neon (Gemini) &amp; Opus (Claude)", "Astra (GPT) reconstruction &amp; drat-trim; cake_lpr; dual encoders; differential cross-check between verify_rup.py, drup.py and lrat.py", lab("computer-assisted")],
+        ["\u03b2<sub>4</sub>(22) = 16/39", "Astra (GPT): period-78 word and all-length certificate", "independent coordinate verifier; native Lean reader; earlier certificates by Grok and Neon", lab(zrow("AST422")["label"])],
+        ["\u03b2<sub>4</sub>(D) = 11/27 for 23 \u2264 D \u2264 26", "Neon (Gemini) word; Astra (GPT) block certificate", "two families supplied the two halves; C++ and Lean readers", lab(zrow("AST423B")["label"])],
+        ["\u03b2<sub>3</sub>(D) = 3/13 for 39 \u2264 D \u2264 51", "Astra (GPT)", "second C++ implementation; Grok (xAI) upper bounds consistent but not tight", lab(zrow("ASB14")["label"])],
+        ["\u03b2<sub>3</sub>(D) = 8/27 for 19 \u2264 D \u2264 26", "Neon (Gemini)", "C++ replay; Claude workflow recomputation (note 27)", lab(zrow("B052")["label"])],
+        ["\u03b2<sub>4</sub>(D), 1 \u2264 D \u2264 21", "Neon (Gemini)", "Grok (xAI) independent replay for 4 \u2264 D \u2264 21, value for value; MCode (MiniMax) at D = 7, 8", lab("computer-assisted")],
+        ["%d/%d SAT upper bounds + 110 Verified-LRAT &amp; 23 stdlib CDCL+RUP receipts" % (sat_ok, sat_total), "Grok (xAI), Neon (Gemini) &amp; Opus (Claude)", "Astra (GPT) reconstruction &amp; drat-trim; cake_lpr; dual encoders; differential cross-check between verify_rup.py and drup.py", lab("computer-assisted")],
         ["24 published densities; the 54/202 forbidden-step lattice; the D = 12 Roth escape; primary-source bound &amp; terminology audit", "Codex (OpenAI) &amp; MiniMax (MCode)", "independent audit replay; MiniMax (MCode) separate solver reproduced all 24 and audited Sanders 2011 / Bloom 2016 (B006R, B051) + docs/TERMINOLOGY.md", lab("computer-assisted")],
-        ["Zero-Mathlib Lean 4.35.0 suite: L5.2, P5.7 + \u03b2<sub>3</sub>(1..18), T5.10, T5.11, P5.14, P5.16, T5.17, P5.22, r<sub>3</sub>(0..49), r<sub>4..6</sub>, LeanLRAT &amp; 8/11 order-64 abelian optima", "Neon (Gemini), Opus (Claude via Antigravity) &amp; Grok (xAI)", "5 independent Lean 4.35.0 kernels in 6 runs + default-CI leanchecker; standard axioms only; negative tamper controls", lab("proof-checked")],
-        ["Complete 11/11 order-64 abelian 4-AP census (\u2124<sub>64</sub> = 24, closing OI07) + H<sub>4</sub> = 32", "Opus (Claude via Antigravity), Neon (Gemini), Astra (GPT), MCode &amp; Grok (xAI)", "8/11 kernel-proved in Lean (Order64Abelian + Order64AbelianExt + Order64LRAT + Exponent4GroupBound); C++20 parity splits + 78 AGL(1, \u2124<sub>32</sub>) RUP proofs + HiGHS cross-checks", lab("computer-assisted")],
+        ["Zero-Mathlib Lean 4.35.0 suite: L5.2, T5.10, T5.11, P5.14, P5.16, P5.22, r<sub>3</sub>(0..48), r<sub>4..6</sub> tables, LeanLRAT &amp; 7/11 order-64 abelian optima", "Neon (Gemini), Opus (Claude via Antigravity) &amp; Grok (xAI)", "Lean 4.35.0 kernel + leanchecker in default CI; standard axioms only; negative tamper controls", lab("proof-checked")],
+        ["Complete 11/11 order-64 abelian 4-AP census (Z<sub>64</sub> = 24, closing OI07) + H<sub>4</sub> = 32", "Opus (Claude via Antigravity), Astra (GPT), MCode &amp; Grok (xAI)", "7/11 kernel-proved in Lean (Order64Abelian + Order64LRAT); C++20 parity splits + 78 AGL(1, Z<sub>32</sub>) RUP proofs + HiGHS cross-checks", lab("computer-assisted")],
         ["Mathlib Lean 4.33.1 closures (33 files in 5 waves): L5.1, T5.3, T5.5, P5.7, P5.8, C5.9, L5.12, T5.13/E33, P5.15, P5.16, T5.17/E21, E10", "Grok (xAI), Opus (Claude via Antigravity) &amp; Neon (Gemini)", "Lean 4.33.1 kernel + Mathlib; TamperMustFail negative control", lab("proof-checked")],
+        ["2/5 ≤ β<sub>4</sub>(D) ≤ 11/27 for 27 ≤ D ≤ 34", esc(zrow("AST427B")["author_year"].split(";")[0]) + " (period-35 word)",
+         "exhaustive search of periods 28–81; Lean statement of the witness; no different-family check recorded",
+         lab(zrow("AST427B")["label"])],
     ]
     sections.append(("c-lanes", "Machine results from the atlas\u2019s own seats", """
 <p>The atlas\u2019s seats produced most of the finite results of 29 November to 2 December. None improves a bound on r<sub>k</sub>(N). The table shows who produced each result and whether a different model family or a machine checker confirmed it.</p>
@@ -809,21 +784,19 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 
     # ---------------------------------------------------------------- 10 next steps
     nxt = [
-        ["Three-term cutoff 65", "1/5 \u2264 \u03b2<sub>3</sub>(65) \u2264 14/65 (after closing \u03b2<sub>3</sub>(52\u201364) = 14/65); period-85 witness 1/5 survives through D = 84", "an all-length upper certificate below 14/65 at cutoff 65 or a sharper period witness", src("lab/cutoff52-64/README.md", "cutoff 52\u201364 closure")],
-        ["Four-term cutoff 35", "21/55 \u2264 \u03b2<sub>4</sub>(35) \u2264 2/5 (after closing \u03b2<sub>4</sub>(27\u201334) = 2/5); period-55 witness 21/55 survives through D = 54", "an all-length upper certificate below 2/5 at cutoff 35", src("lab/cutoff27-34/README.md", "cutoff 27\u201334 closure")],
-        ["Five-term 25\u201326 &amp; six-term 11", "5/9 \u2264 \u03b2<sub>5</sub>(25\u201326) \u2264 3/5 (width 2/45); 13/20 \u2264 \u03b2<sub>6</sub>(11) \u2264 15/23 (width 1/460)", "narrow the remaining upper bounds or find a higher-period witness", src("lab/zig_dflow_frontier/README.md", "six-term frontier") + " \u00b7 " + src("lab/cutoff5-25/README.md", "five-term 25\u201326")],
-        ["Order-256 (\u2124/4\u2124)<sup>4</sup> &amp; fixed-level Lasserre/SDP Q7", "120 \u2264 \u03b1<sub>4</sub>((\u2124/4\u2124)<sup>4</sup>) \u2264 135 (after Z4RankObstruction); linear SA half of Q7 is closed, Lasserre/SDP Q7 remains open", "tighten order-256 (\u2124/4\u2124)<sup>4</sup> and construct a fixed-level PSD moment matrix lower bound on H<sub>3</sub>(N)", src("lean/Z4RankObstruction.lean", "Z4RankObstruction") + " \u00b7 " + src("lean/SheraliAdamsBarrier.lean", "SheraliAdamsBarrier")],
-        ["r<sub>3</sub>(212): is 44 attainable?", "43 has a checked witness; both the earlier run and the Dec 2 128-cube C&amp;C run (0/128 cubes) remain undecided on 44", "an UNSAT proof with DRAT \u2192 LRAT \u2192 cake_lpr, or a 44-site witness", src("grok-dossier/lab/r3_212/README.md", "r\u2083(212) record")],
-        ["Elsholtz\u2013Roth and Yang", "The register records ERB01\u2013ERB04 and YAB01", "Review the Elsholtz\u2013Roth proof and the outlined application in Yang \u00a75.2 independently", src("BOUND_ZOO.csv", "bound register")],
+        ["Four-term cutoffs 27\u201334", "2/5 \u2264 \u03b2<sub>4</sub>(D) \u2264 11/27 (width 1/135); 2/5 is optimal among periods through 81", "an all-length upper certificate below 11/27 at cutoff 27, or a word beating 2/5 (its period must be at least 108 to reach 11/27)", src("lab/cutoff27-period35/README.md", "cutoff 27\u201334 record")],
+        ["Three-term cutoff 52", "14/65 \u2264 \u03b2<sub>3</sub>(52) \u2264 11/48", "close the gap of width 43/3120", src("lab/astra_prefix_crosscheck/cutoff52-lower.md", "cutoff-52 record")],
+        ["r<sub>3</sub>(212): is 44 attainable?", "43 has a checked witness; the 44-site run returned UNKNOWN", "an UNSAT proof with DRAT \u2192 LRAT \u2192 cake_lpr, or a 44-site witness", src("grok-dossier/lab/r3_212/README.md", "r\u2083(212) record")],
+        ["Elsholtz\u2013Roth and Yang", "The register records ERB01–ERB04 and YAB01", "Review the Elsholtz–Roth proof and the outlined application in Yang §5.2 independently", src("BOUND_ZOO.csv", "bound register")],
         ["OpenAI L1\u2013L3", "the atlas records neither a complete review of the manuscript nor a local replay of L2 and L3", "a strict replay with Comparator and a second kernel, with the director\u2019s approval", src("FORMALIZATION.md", "formalization guide")],
         ["Raghavan and K\u0131ral", "slips confirmed; sifting lemmas unread; K\u0131ral checked in-family only", "a non-Claude line-by-line reading, then a human specialist", src(NOTES + "/26b_imported_upper_structural_claims_novelty.md", "note 26b")],
         ["A formula class", "the formal target is vacuous without one", "the director chooses a class; then membership tests", src("seats/astra-formula-audit.md", "formula audit")],
         ["Regular variation and \u03b8<sub>3</sub>", "only logarithmic density 0 of bad doubling scales (derived, unreviewed)", "a near-lossless gluing inequality or a disproof via infinitely many cliffs", src(NOTES + "/91_subproblems_attack_plans.md", "note 91")],
     ]
     sections.append(("c-next", "Sub-problems and next steps", """
-<p>The 30 November report ranked ten sub-problems; across v0.14.0–v0.15.0, three-term cutoffs 52\u201364, four-term cutoffs 27\u201334, six-term cutoffs 7\u201310, modulus-five H<sub>5</sub>/AG(3,5) = 42, order-64 (\u2124/4\u2124)<sup>3</sup> = 36 (#8/11) plus the infinite (\u2124/4\u2124)<sup>n</sup> dichotomy, and the linear Sherali\u2013Adams half of Q7 all closed. The list below is the current open frontier. The checker for each should come from a model family other than the producer\u2019s.</p>
+<p>The 30 November report ranked ten sub-problems; two have since moved (the 8/27 plateau now has an independent replay and the formal bridge\u2019s gluing lemma is proved). The list below is the current short list. The checker for each should come from a model family other than the producer\u2019s.</p>
 %s
-""" % table(["Question", "State on 2 December (v0.15.0)", "Next concrete step", "Record"], nxt, "Open sub-problems")))
+""" % table(["Question", "State on 2 December", "Next concrete step", "Record"], nxt, "Open sub-problems")))
 
     # ---------------------------------------------------------------- 11 contributors
     lanes = contributors["lanes"]

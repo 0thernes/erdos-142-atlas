@@ -40,7 +40,7 @@ A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`
 
 ## Papers
 
-- **Canonical five-paper series (v0.14.0):** [papers/suite/](../papers/suite/README.md): P1 main white paper (flagship, decided under OI09), P2 methods, verification and audit, P3 navigator, P4 atlas maps, P5 open problems, errata and risks (Markdown and PDF)
+- **Canonical five-paper series (v0.15.0, Edition 4.1):** [papers/suite/](../papers/suite/README.md): P1 main white paper (flagship, decided under OI09), P2 methods, verification and audit, P3 navigator, P4 atlas maps, P5 open problems, errata and risks (Markdown and PDF)
 - Astra 10-format academic edition: [white-paper/INDEX.md](../white-paper/INDEX.md)
 - Earlier Grok white-paper editions: [grok-dossier/WHITE_PAPER.md](../grok-dossier/WHITE_PAPER.md) (pointer; editions 1, 2.0, 2.1 kept)
 - Seat papers (kept in place): Neon [neon4-dossier/paper/](../neon4-dossier/paper/) · MCode [mcode-lab/WHITE_PAPER_Erdos142.md](../mcode-lab/WHITE_PAPER_Erdos142.md) · Local-density [papers/local-density/INDEX.md](../papers/local-density/INDEX.md)

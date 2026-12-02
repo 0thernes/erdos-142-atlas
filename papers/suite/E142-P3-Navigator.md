@@ -1,6 +1,6 @@
 # A Navigator to the Erdős #142 Atlas: Contents, Index, Glossary, Notation and Summary
 
-*Erdős #142 Atlas paper series, P3 (atlas release v0.15.0)*
+*Erdős #142 Atlas paper series, P3 (atlas release v0.14.0)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.15.0, build commit `7758e20a73540f5f42881b3e811824ff72dabb86`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,296 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.14.0, build commit `d7c63056e695222394642b54c52b8269c95606bc`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,410 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -40,9 +40,9 @@ normalized defect exponent converges remains open \[P1, §2\].
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 631 findings rows, a bound zoo of 155 entries,
+At this release it holds 648 findings rows, a bound zoo of 165 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 651 commits.
+between seats, and 645 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach **$`D=64`$** for three terms ($`\beta_3(52\text{--}64)=14/65`$,
@@ -91,7 +91,7 @@ the owner-only actions (DOI, archival identifiers, signed tags) are in
 
 | paper | title | read it for | length |
 |----|----|----|----|
-| P1 | Main White Paper (edition 4.1) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 39 pp. |
+| P1 | Main White Paper (edition 4.0) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 39 pp. |
 | P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 22 pp. |
 | P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | 8 pp. |
 | P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | 16 pp. |
@@ -145,7 +145,7 @@ this paper’s §4, then P4. Earlier editions of the main paper are kept:
 | P1 | 8.6 |    Updates in the audited printing of edition 3.2 (1 December 2026) |
 | P1 | 8.7 |    Updates in edition 3.3 (2 December 2026, atlas v0.9.0) |
 | P1 | 8.8 |    Updates in editions 3.4–3.5 (2 December 2026, atlas v0.10.0–v0.12.0) |
-| P1 | 8.9 |    Updates in editions 4.0–4.1 (2 December 2026, atlas v0.14.0–v0.15.0) |
+| P1 | 8.9 |    Updates in edition 4.0 (2 December 2026, atlas v0.14.0) |
 | P1 | 9 | Reproducibility |
 | P1 | 10 | Cross-seat attribution |
 | P1 | 11 | Open questions, problems, risks and gaps |
@@ -228,23 +228,23 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 2,296 tracked files at build commit
-`7758e20a73540f5f42881b3e811824ff72dabb86`. Table 3 counts them by
+The repository has 2,410 tracked files at build commit
+`d7c63056e695222394642b54c52b8269c95606bc`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
-| `lab`                        | 425   |
+| `lab`                        | 488   |
 | `research_notes`             | 343   |
 | `erdos142-opus-computation`  | 304   |
-| `grok-dossier`               | 304   |
-| `neon4-dossier`              | 214   |
-| `papers`                     | 166   |
-| `lean`                       | 85    |
+| `grok-dossier`               | 293   |
+| `neon4-dossier`              | 250   |
+| `papers`                     | 168   |
+| `lean`                       | 108   |
 | `(root files)`               | 77    |
 | `docs`                       | 65    |
-| `scripts`                    | 64    |
+| `scripts`                    | 65    |
 | `seats`                      | 49    |
 | `mcode-lab`                  | 48    |
 | `opus-dossier`               | 35    |
@@ -405,7 +405,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | Lean / Mathlib | 1.3, 2.1, 3, 4, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8 … | 1.2, 3.1, 4.1, 4.2, 4.3, 5.1, 5.3, 5.4, 6, 7.1, 8, 9 … | 1.1, 3.1, 3.2 | 1.1 |
 | log-concavity | 3, 6.4, 7, 8.3, 11.1 | 6 | 4 | 1.1, 4 |
 | saturation | 3, 5.6, 6.4, 8.3, 8.8, 10 | 4.2, 5.1 | · | 1.1 |
-| Heisenberg group | 3, 5.8, 6.4, 8.9, 10, 11.1 | 4.2, 6 | · | 1.1 |
+| Heisenberg group | 3, 5.8, 6.4, 8.9, 10, 11.1 | 6 | · | 1.1 |
 | Maker–Breaker game | 3, 5.8, 6.4, 8.1, 8.7, 10, 11.1, 12 | 4.2, 5.1, 6 | · | 1.1 |
 | OEIS | 2.3, 3, 5.2, 5.4, 6.2, 6.4, 7, 8.1, 8.2, 8.3, 8.5, 10 … | 1.2, 2.5, 5.2, 6, 7.3, 8 | 4 | 4 |
 | findings register (FINDINGS.tsv) | 2.1, 8.3, 8.5, 9, 10 | 1.2, 2.2, 3.1, 5.4 | 1.3, 2, 3.3 | 2.1 |

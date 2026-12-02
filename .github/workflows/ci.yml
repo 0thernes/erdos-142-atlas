@@ -333,6 +333,20 @@ jobs:
           lake env leanchecker HigherCutoffsFrontier
           lake env leanchecker Exponent4GroupBound
           lake env leanchecker Z4RankObstruction
+          lake env leanchecker Cutoff65Plateau
+          lake env leanchecker Cutoff69Plateau
+          lake env leanchecker SA2CertsKernel
+          lake env leanchecker K6RothEscape
+          lake env leanchecker SheraliAdamsHierarchyBarrier
+          lake env leanchecker MakerBreaker4AP
+          lake env leanchecker CutoffFrontierExt
+          lake env leanchecker SheraliAdamsUniversal
+          lake env leanchecker SA2FullCertEngine
+          lake env leanchecker SA2FullCerts
+          lake env leanchecker H5AffineCap
+          lake env leanchecker RothEscapeCascade
+          lake env leanchecker MakerBreaker5AP
+          lake env leanchecker MakerBreaker5APFinal
           lake build replay_blocks_27
           lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean

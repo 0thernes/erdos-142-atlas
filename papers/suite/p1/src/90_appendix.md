@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `7758e20a73540f5f42881b3e811824ff72dabb86`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `d7c63056e695222394642b54c52b8269c95606bc`. The source commit identifies the input artifacts for this rendering.
 
 **Table 5 (Grok certificates).**
 

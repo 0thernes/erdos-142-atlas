@@ -1,0 +1,69 @@
+{
+  "problem": "6-Term Bounded-Difference Hidden Roth-Escape Cascade (k=6, D=7,8,9,10) + All-Period Cyclic Ceiling",
+  "all_period_cyclic_ceiling": {
+    "statement": "sup_{P >= 8} cap_6(Z_P) / P <= 2/3",
+    "small_periods_P_8_9_10_lean": ["cap_6(Z_8) <= 4", "cap_6(Z_9) <= 5", "cap_6(Z_10) <= 5"],
+    "large_periods_P_ge_11_bridge": "RothEscapeCascade.cyclic6_ceiling_all_ge_8 (strictly constructive [propext, Quot.sound])",
+    "cutoff10_upper_bound": {
+      "inequality": "3 * f_{6,10}(n) <= 2 * n + 14",
+      "cpp_gap_states": 1801711,
+      "cpp_s": 0.72,
+      "zig_1bit_states": 557453,
+      "zig_1bit_edges": 559573,
+      "zig_rounds": 118,
+      "tamper_rejected": "16/25 diverged"
+    }
+  },
+  "exact_cutoffs_k6": [
+    {
+      "D": 7,
+      "density": "28/41",
+      "decimal": 0.6829268292682927,
+      "period": 123,
+      "weight": 84,
+      "first_ap_step": 8,
+      "roth_escape_over_two_thirds": "2/123",
+      "sharp_bound": "41 * f_{6,7}(n) <= 28 * n + 174",
+      "cpp_states": 139773,
+      "zig_1bit_states": 273124,
+      "zig_1bit_edges": 286704,
+      "lean_theorem": "RothEscapeCascade.k6D7_roth_escape_lower",
+      "tamper_rejected": "83/123 diverged"
+    },
+    {
+      "D": 8,
+      "density": "277/412",
+      "decimal": 0.6723300970873787,
+      "period": 412,
+      "weight": 277,
+      "first_ap_step": 9,
+      "roth_escape_over_two_thirds": "7/1236",
+      "note": "Record hidden Roth-escape period 412 (2.33x Raff-Zeilberger period-177 at k=3, D=12)",
+      "sharp_bound": "412 * f_{6,8}(n) <= 277 * n + 1862",
+      "cpp_states": 1146121,
+      "zig_1bit_states": 2265831,
+      "zig_1bit_edges": 2411028,
+      "lean_theorem": "RothEscapeCascade.k6D8_record_period412_lower",
+      "tamper_rejected": "2/3 diverged"
+    },
+    {
+      "D": 9,
+      "density": "75/112",
+      "decimal": 0.6696428571428571,
+      "period": 112,
+      "weight": 75,
+      "first_ap_step": 10,
+      "roth_escape_over_two_thirds": "1/336",
+      "sharp_bound": "112 * f_{6,9}(n) <= 75 * n + 514",
+      "cpp_states": 1120745,
+      "zig_1bit_states": 2259223,
+      "zig_1bit_edges": 2395483,
+      "lean_theorem": "RothEscapeCascade.k6D9_roth_escape_lower",
+      "tamper_rejected": "2/3 diverged"
+    }
+  ],
+  "lower_bounds_k6": [
+    {"D": 10, "lower": "17/26", "upper": "2/3", "period": 26, "weight": 17, "first_ap_step": 11},
+    {"D_range": "11..24", "lower": "16/25", "period": 25, "weight": 16, "first_ap_step": 25, "cyclic": true}
+  ]
+}

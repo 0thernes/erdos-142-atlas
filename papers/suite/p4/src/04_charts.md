@@ -2,7 +2,7 @@
 
 These two charts redraw tables of [P1] from their source files; they add no data.
 
-![Exact bounded-difference densities $\beta_3(D)$ for $D\le 64$, with the value printed at each drop. Sources: `grok-dossier/beta_ladder/ladder.json` ($1\le D\le 38$), `lab/astra_prefix_crosscheck/cutoff39.md` ($39\le D\le 51$), and `lab/cutoff52-64/` ($52\le D\le 64$) ([P1, Table 1]).](figures/fig_beta3.pdf){width=100%}
+![Exact bounded-difference densities $\beta_3(D)$ for $D\le38$, with the value printed at each drop. Source: `grok-dossier/beta_ladder/ladder.json` ([P1, Table 1]).](figures/fig_beta3.pdf){width=100%}
 
 ![Top-coefficient ratio $\rho(N)=T(N,r-1)^2/(T(N,r-2)T(N,r))$ of the 3-AP independence polynomial, $58\le N\le92$; log-concavity fails where $\rho<1$. Source: `papers/suite/data/lc_table.json` ([P1, Table 6]; rows $N\le70$ from OEIS A334187, rows 71–86 from two independent counters, 87–92 from one).](figures/fig_lc.pdf){width=100%}
 
