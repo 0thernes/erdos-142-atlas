@@ -40,7 +40,7 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 
 **Verify in one command.** With [`just`](https://github.com/casey/just), Python 3.12 and [elan](https://github.com/leanprover/elan) installed, run `just ci-local` from the repository root. It runs the text, number and novelty checks, the regression tests and the kernel checks of the finite Lean facts, which are what the required Grok workflows run. `just papers` rebuilds and verifies the five PDFs, and `just --list` shows every recipe.
 
-**Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Architecture](docs/architecture.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
+**Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Architecture](docs/architecture.md) · [Principles](docs/PRINCIPLES.md) · [Ergonomics](docs/ERGONOMICS.md) · [Lean source index](docs/LEAN_INDEX.md) · [Repository map](docs/REPO_MAP.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
 - **Status:** working atlas, v0.8.0 ([release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.8.0)). Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas

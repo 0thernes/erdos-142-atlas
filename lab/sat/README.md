@@ -61,7 +61,7 @@ and the exact label this work carries.
 
 - r_k(N) is indexed by the interval length N, the same convention as OEIS
   A003002 and the rest of the repository.
-- A progression is non-constant: the common difference satisfies d >= 1. A
+- A progression is non-constant: the common difference satisfies d ≥ 1. A
   constant progression is never a constraint.
 - --max-d D restricts the constraint to progressions whose common difference
   is at most D. That is the finite-interval analogue f_{k,D}(N), not the

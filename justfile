@@ -10,8 +10,18 @@ default:
 tables:
     {{py}} -B scripts/gen_tables.py
     {{py}} -B scripts/make_standard_docs.py --claims-and-data
+    {{py}} -B scripts/opus_register.py
     {{py}} -B scripts/lean_wills.py
     {{py}} -B grok-dossier/tools/make_open_issues.py
+
+# regenerate the directory-count table behind the system-design diagram
+counts:
+    {{py}} -B scripts/directory_counts.py
+
+# run the SAT starter kit: encoder, solver and independent cross-check
+sat:
+    {{py}} -B -m unittest discover -s lab/sat -v
+    {{py}} -B lab/sat/smoke.py
 
 # verify a staged or committed fixed point; runs generators, so use a clean worktree
 verify-generated: tables
@@ -83,6 +93,10 @@ check:
     {{py}} -B grok-dossier/tools/no_sorry_gate.py
     {{py}} -B grok-dossier/lean-coverage/lean_coverage.py
     {{py}} -B scripts/novelty_gate.py
+    {{py}} -B scripts/check_front_door.py
+    {{py}} -B scripts/repo_map.py --check
+    {{py}} -B scripts/lean_index.py
+    git diff --exit-code -- docs/LEAN_INDEX.md docs/LEAN_FENCE.tsv
 
 # core-Lean kernel checks (Lean 4.35.0 via elan; theorems checked in parallel shards)
 lean-core:
@@ -99,6 +113,11 @@ ci-local: check test lean-core
 # Assemble exactly the GitHub Pages artifact (install site/requirements.txt first).
 pages:
     {{py}} -B site/build_site.py --assemble _site
+
+# regenerate the repository map and check that every top-level path is classified
+map:
+    {{py}} -B scripts/repo_map.py
+    {{py}} -B scripts/repo_map.py --check
 
 # run the SAT starter kit: the pinned r_k(N) instances, cross-checked two ways
 sat-smoke:

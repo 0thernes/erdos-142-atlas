@@ -21,6 +21,10 @@ jobs:
         run: python -B papers/suite/tools/check_constants.py
       - name: Front doors agree with the live registers
         run: python -B scripts/check_front_door.py
+      - name: Repository map is current and nothing is unclassified
+        run: |
+          python -B scripts/repo_map.py
+          git diff --exit-code -- docs/REPO_MAP.md
       - name: Lean source index is current
         run: |
           python -B scripts/lean_index.py
