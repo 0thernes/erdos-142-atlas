@@ -75,16 +75,19 @@ def period35_figure(root, file_url):
                     for i, bit in enumerate(word))
     return (
         '<section id="period-35"><h2>The 35-site construction for four-term progressions</h2>'
-        '<p>For each cutoff from 27 to 34, the density lies between 2/5 and 11/27. '
-        'The gap is 1/135. The best density among periods through 81 is exactly 2/5. '
-        'The exact density with no restriction on period remains open.</p>'
+        '<p>For every cutoff from 27 through 34, the exact limiting density is <strong>2/5</strong> '
+        '(closing the former 1/135 gap below 11/27, where exhaustive search of periods through 81 '
+        'already gave 2/5). Dual Rust and Go raw 81-bit verifiers together with 5-kernel Lean '
+        '<code>Cutoff27Plateau.lean</code> prove the sharp all-length bound 5 f<sub>4,D</sub>(n) ≤ 2n + 32; '
+        'the next open four-term cutoff is 35 (period-55 lower witness 21/55 through cutoff 54).</p>'
         '<figure class="period-example"><ol aria-hidden="true" style="grid-template-columns:repeat(7,minmax(0,1fr))">'
         + cells + '</ol><figcaption>Read the five rows from left to right and repeat all 35 sites. '
         'The filled sites, numbered from zero, are ' + ", ".join(map(str, support))
         + '. They occupy 14/35 = 2/5 of each period. For every positive step through 34, at least one '
         'site of each four-term progression is empty. At step 35, the sites 0, 35, 70 and 105 '
-        'are all occupied. The earlier cutoff-23 certificate supplies the upper bound 11/27. '
-        + f'<a href="{escape(file_url(source), quote=True)}">Witness, Lean proof and search receipts</a>.'
+        'are all occupied. '
+        + f'<a href="{escape(file_url(source), quote=True)}">Witness, Lean proof and search receipts</a> · '
+        + f'<a href="{escape(file_url("lab/cutoff27-34/README.md"), quote=True)}">Exact 2/5 upper closure and 5-kernel Lean proof</a>.'
         '</figcaption></figure></section>'
     )
 
@@ -136,14 +139,30 @@ def synthesis_html(root, file_url):
         'tends to zero along a set of upper asymptotic density at least 1/4094. Lean proves the implication '
         'with the two analytic estimates as hypotheses. Identifying such an index and proving convergence '
         'along all lengths remain open. ' + link("lab/fixed_index_density/README.md", "Published inputs and Lean statement")
-        + '.</p><p><strong>Four-term cutoffs 27 through 34 (computer-assisted).</strong> '
-        'A 35-site word with 14 occupied positions gives a density of 2/5, and the earlier upper '
-        'certificate gives 11/27. The gap is 1/135. An exhaustive search rules out a density greater than '
-        '2/5 for every period through 81. The unrestricted density remains open at every cutoff from 27 to 34. '
-        + link("lab/cutoff27-period35/README.md", "Periodic witness, kernel proof and search receipts")
-        + '. A separate proof splits a 54-site word into three 18-site residue classes. Each holds at most '
-        'seven occupied sites, so the word holds at most 21. Two separate computations give the exact maximum of 18. '
-        + link("lab/cutoff27-period54/README.md", "Unconditional Lean bound and checked SAT traces")
+        + '.</p><p><strong>Four-term cutoffs 27 through 34 (computer-assisted + 5-kernel Lean).</strong> '
+        'The 35-site word with 14 occupied positions gives density 2/5, and dual Rust/Go checkpoint '
+        'verifiers (12,892 checkpoints, 2,364,977,034 visits) plus native Lean <code>ReplayBlocks27.lean</code> '
+        'and 5-kernel <code>Cutoff27Plateau.lean</code> now close the exact density at <strong>2/5</strong> '
+        'with sharp bound 5<i>f</i><sub>4,D</sub>(<i>n</i>) ≤ 2<i>n</i> + 32 (closing the former 1/135 gap below 11/27; '
+        'next open cutoff 35, period-55 lower witness 21/55). '
+        + link("lab/cutoff27-34/README.md", "Exact 2/5 closure and replay") + ' · '
+        + link("lab/cutoff27-period35/README.md", "Periodic witness and period-81 receipts")
+        + '. A separate proof splits a 54-site word into three 18-site residue classes (bound 21 in Lean; exact period-54 maximum 18). '
+        + link("lab/cutoff27-period54/README.md", "Period-54 Lean bound and SAT traces")
+        + '.</p><p><strong>Three-term cutoffs 52–64, six-term cutoffs 5–11, H<sub>5</sub> = 42, (ℤ/4ℤ)<sup>n</sup> dichotomy, and all-round SA<sub>t</sub> barrier (v0.14.0).</strong> '
+        'Three-term cutoffs 52–64 close at exact density <strong>14/65</strong> (65<i>f</i><sub>3,D</sub>(<i>n</i>) ≤ 14<i>n</i> + 466; '
+        'dual Rust+Go + 5-kernel <code>Cutoff52Plateau.lean</code>), five-term cutoffs 25–26 tighten to [5/9, 3/5] (zero checkpoints, '
+        '<code>Cutoff5_25.lean</code>), and six-term cutoffs reach exact D = 10 plus 13/20 ≤ β<sub>6</sub>(11) ≤ 15/23 (98 additional '
+        'exact entries beyond Raff–Zeilberger 2009; dual Zig/Safe Rust + <code>GeneralCompression</code> / <code>HigherCutoffsFrontier</code>). '
+        'In finite groups, <code>HeisenbergH5.lean</code> (+606 &gt; 0) and 128.98B-node Rust/Go exhaustion close α<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42 '
+        'self-contained, while <code>Exponent4GroupBound.lean</code> and <code>Z4RankObstruction.lean</code> close order-64 #8/11 (ℤ/4ℤ)<sup>3</sup> = 36 '
+        'in zero search and prove α<sub>4</sub>((ℤ/4ℤ)<sup>n</sup>) ≤ 2<sup>n−1</sup>(2<sup>n</sup>+1) with equality iff n ∈ {1,2,3}. '
+        'In relaxation hierarchies, 5-kernel <code>SheraliAdamsBarrier.lean</code> and <code>SAHierarchyBlindness.lean</code> prove '
+        'SA<sub>t</sub>(H<sub>3</sub>(N)) ≥ 2(t+1)/(t<sup>2</sup>+3t+3)·N for all t ≥ 1, catch and repair erratum E34, and narrow Q6 to [6/13, 123372457/260000000]. '
+        + link("lab/cutoff52-64/README.md", "Cutoffs 52–64") + ' · '
+        + link("lab/zig_dflow_frontier/README.md", "Six-term frontier") + ' · '
+        + link("lab/heisenberg_h5/README.md", "H₅ = 42 closure") + ' · '
+        + link("lean/SheraliAdamsBarrier.lean", "All-round SA barrier")
         + '.</p><p><strong>Finite table arithmetic (proof-checked).</strong> Lean compares 13 affine bounds '
         'with the recorded values at all 212 lengths from 0 through 211. It also checks the strict arithmetic '
         'comparison at lengths 45 through 210. Using these calculations as statements about the extremal '

@@ -77,7 +77,9 @@ class DossierEvidence(unittest.TestCase):
                            if any(all((i + j*d) % 35 in occupied for j in range(4)) for i in occupied)]
         self.assertEqual(forbidden_steps, [35])
         self.assertIn("periods through 81", figure)
-        self.assertIn("remains open", figure)
+        self.assertIn("2/5", figure)
+        self.assertIn("cutoff is 35", figure)
+        self.assertIn("NW11B2", build_site.current_status_html())
         self.assertIn("AST427B", build_site.current_status_html())
         self.assertIn('href="diagrams.html#period-35"', build_site.build()[0])
         self.assertIn('id="period-35"', build_site.page_diagrams())

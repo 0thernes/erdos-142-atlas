@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "SaturationEnergyGap", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "GeneralCompression", "HigherCutoffsFrontier", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "Cutoff27Plateau", "Cutoff52Plateau", "Cutoff65Plateau", "Cutoff69Plateau", "Cutoff5_25", "HeisenbergH5", "SheraliAdamsBarrier", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "StrictPrefixCertEngine", "RothEscapeD13", "RothEscapeD12", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "GrokMaxCardBitmaskExt", "GrokMaxCardBitmaskExt46", "GrokMaxCardBitmaskExtTable", "MaxCardFast", "MaxCardR4", "MaxCardR5", "MaxCardR6", "MaxCardHigherK", "MaxCardBitFast", "MaxCardBitFast47", "MaxCardBitFast48", "LratSoundness", "RothEscape", "SA2DualSoundness", "SA2CertEngine", "SA2CertsPart1", "SA2CertsPart2", "SA2CertsPart3", "SA2Cert40", "SA2CertsKernel", "K6RothEscape", "SAHierarchyBlindness", "SheraliAdamsHierarchyBarrier", "MakerBreaker3AP", "Order64Abelian", "Order64AbelianExt", "Exponent4GroupBound", "Z4RankObstruction", "LeanLRAT", "Order64LRAT", "Lasserre2Cert", "VerifyFiniteAxioms"]
+defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "GeneralCompression", "HigherCutoffsFrontier", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "Cutoff27Plateau", "Cutoff52Plateau", "Cutoff5_25", "HeisenbergH5", "SheraliAdamsBarrier", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "StrictPrefixCertEngine", "RothEscapeD13", "RothEscapeD12", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "GrokMaxCardBitmaskExt", "GrokMaxCardBitmaskExt46", "GrokMaxCardBitmaskExtTable", "MaxCardFast", "MaxCardR4", "MaxCardR5", "MaxCardR6", "MaxCardHigherK", "MaxCardBitFast", "MaxCardBitFast47", "MaxCardBitFast48", "GrokMaxCardBitFast49Eq", "GrokMaxCardBitFast49Take01", "GrokMaxCardBitFast49Take0Skip1", "GrokMaxCardBitFast49Take", "GrokMaxCardBitFast49Skip", "GrokMaxCardBitFast49", "LratSoundness", "RothEscape", "SA2DualSoundness", "SAHierarchyBlindness", "MakerBreaker3AP", "Order64Abelian", "Order64AbelianExt", "Exponent4GroupBound", "Z4RankObstruction", "LeanLRAT", "Order64LRAT", "Lasserre2Cert", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -205,12 +205,6 @@ name = "Order64AbelianExt"
 name = "SAHierarchyBlindness"
 
 [[lean_lib]]
-name = "SheraliAdamsHierarchyBarrier"
-
-[[lean_lib]]
-name = "SaturationEnergyGap"
-
-[[lean_lib]]
 name = "GeneralCompression"
 
 [[lean_lib]]
@@ -229,33 +223,6 @@ name = "Cutoff27Plateau"
 name = "Cutoff52Plateau"
 
 [[lean_lib]]
-name = "Cutoff65Plateau"
-
-[[lean_lib]]
-name = "Cutoff69Plateau"
-
-[[lean_lib]]
-name = "SA2CertEngine"
-
-[[lean_lib]]
-name = "SA2CertsPart1"
-
-[[lean_lib]]
-name = "SA2CertsPart2"
-
-[[lean_lib]]
-name = "SA2CertsPart3"
-
-[[lean_lib]]
-name = "SA2Cert40"
-
-[[lean_lib]]
-name = "SA2CertsKernel"
-
-[[lean_lib]]
-name = "K6RothEscape"
-
-[[lean_lib]]
 name = "Cutoff5_25"
 
 [[lean_lib]]
@@ -268,3 +235,30 @@ name = "SheraliAdamsBarrier"
 name = "replay_blocks_27"
 root = "ReplayBlocks27"
 srcDir = "../lab/cutoff27-34"
+
+[[lean_lib]]
+name = "GrokMaxCardBitFast49"
+
+[[lean_lib]]
+name = "GrokMaxCardBitFast50"
+
+[[lean_lib]]
+name = "GrokMaxCardBitFast51"
+
+[[lean_lib]]
+name = "GrokMaxCardBitFast52"
+
+[[lean_lib]]
+name = "GrokMaxCardBitFast49Eq"
+
+[[lean_lib]]
+name = "GrokMaxCardBitFast49Take"
+
+[[lean_lib]]
+name = "GrokMaxCardBitFast49Skip"
+
+[[lean_lib]]
+name = "GrokMaxCardBitFast49Take01"
+
+[[lean_lib]]
+name = "GrokMaxCardBitFast49Take0Skip1"

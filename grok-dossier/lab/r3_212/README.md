@@ -61,3 +61,7 @@ satisfying assignment. The [regression tests](../../../lab/tests/test_r3_frontie
 enumerate all 27,794 total assignments across every threshold for lengths 1 through 4. They
 also compare 254 exact-size supports at lengths 1 through 7 with an independent midpoint
 test, and reject malformed DIMACS files and a flipped counter bit.
+
+## Cube-and-conquer attempt, 2 Dec 2026 · unchecked
+
+A 2 h kissat run on a sound endpoint-unit strengthening and a 3 h 128-cube `march_cu` farm both left r₃(212) undecided: 0 of 128 cubes solved, no witness, no proof. The cube cover itself is LRAT-checked. Status stays **open**. [Receipts and replay commands](cnc-20261202/README.md).

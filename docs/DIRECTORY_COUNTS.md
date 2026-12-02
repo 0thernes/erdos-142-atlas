@@ -10,13 +10,13 @@ the diagram shows the structure and this table shows the size.
 |---|---:|
 | lab | 425 |
 | research_notes | 343 |
+| grok-dossier | 308 |
 | erdos142-opus-computation | 304 |
-| grok-dossier | 293 |
 | neon4-dossier | 214 |
-| papers | 166 |
-| (root files) | 77 |
-| lean | 76 |
-| docs | 65 |
+| papers | 168 |
+| lean | 87 |
+| (root files) | 81 |
+| docs | 71 |
 | scripts | 64 |
 | seats | 49 |
 | mcode-lab | 48 |
@@ -34,4 +34,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **2276** |
+| **total** | **2314** |

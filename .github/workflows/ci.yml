@@ -305,6 +305,12 @@ jobs:
           lake env leanchecker MaxCardBitFast
           lake env leanchecker MaxCardBitFast47
           lake env leanchecker MaxCardBitFast48
+          lake env leanchecker GrokMaxCardBitFast49Eq
+          lake env leanchecker GrokMaxCardBitFast49Take01
+          lake env leanchecker GrokMaxCardBitFast49Take0Skip1
+          lake env leanchecker GrokMaxCardBitFast49Take
+          lake env leanchecker GrokMaxCardBitFast49Skip
+          lake env leanchecker GrokMaxCardBitFast49
           lake env leanchecker LratSoundness
           lake env leanchecker RothEscape
           lake env leanchecker SA2DualSoundness
@@ -322,6 +328,11 @@ jobs:
           lake env leanchecker Cutoff5_25
           lake env leanchecker HeisenbergH5
           lake env leanchecker SheraliAdamsBarrier
+          lake env leanchecker SAHierarchyBlindness
+          lake env leanchecker GeneralCompression
+          lake env leanchecker HigherCutoffsFrontier
+          lake env leanchecker Exponent4GroupBound
+          lake env leanchecker Z4RankObstruction
           lake build replay_blocks_27
           lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean
