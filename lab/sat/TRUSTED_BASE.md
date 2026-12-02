@@ -44,26 +44,29 @@ agreement meaningful.
 
 ## What is not proved
 
-- **No proof trace.** The bundled DPLL writes none, and python-sat's
-  satisfiability answers are not accompanied by an LRAT or DRAT proof in this
-  kit. An upper bound obtained here is therefore an exhausted search, not a
-  machine-checkable certificate. The repository's archived 312 LRAT proofs
-  are a separate body of evidence; this kit neither reads nor re-checks them.
+- **Bare-DPLL mode writes no proof trace.** The bundled DPLL (`dpll.py`) writes
+  no UNSAT certificate, so bare-machine DPLL runs remain *computer-assisted*.
+  By contrast, `--certify` mode (`solve.py --certify`, `smoke.py --certify`,
+  `certify_suite.py --check`) emits a DRUP/DRAT proof via CaDiCaL/Glucose and
+  independently verifies every RUP/RAT/deletion step through the empty clause
+  with the zero-dependency checker in `drup.py` (while `cdcl_rup.py` and
+  `verify_rup.py` provide a pure-Python CDCL+RUP path). Even in DRAT-certified
+  mode, the encoder (`encode.py`) and Python verifier remain outside a proof
+  assistant kernel (Lean-checked exact values `r_3(0..44)` live in
+  `lean/MaxCardBitmask.lean`).
 - **No asymptotic statement.** Every value here is finite. Nothing in this kit
   says anything about r_k(N) as N grows, and the problem of #142 remains
   open.
-- **Small lengths only.** The enumerator costs up to 2^N, so the cross-check
-  runs at small N. The SAT side alone scales further, but then it has no
-  second opinion.
+- **Small lengths only.** The enumerator cross-check runs at small N (accelerated
+  with precomputed prefix bitmasks and inductive suffix-cap pruning). The SAT
+  side alone scales further, and DRAT verification removes trust in the SAT
+  solver on the UNSAT side.
 
 ## Label
 
-The repository's vocabulary applies. A value confirmed here by two
-independent computations and a pinned table is **computer-assisted**. It is
-not **verified** and not **proof-checked**: no kernel checked it, and no
-certificate accompanies the run. The encoder's correctness rests on the
-argument above, which is a proof obligation discharged by reading, not by
-execution.
-
-A run of this kit therefore supports a claim of the form "r_3(20) = 9 by
-three independent computations", and it supports no stronger claim.
+The repository's vocabulary applies. A bare-DPLL run without proof checking is
+**computer-assisted**. A `--certify` run whose lower bound is checked by
+`bruteforce.is_ap_free` and whose upper/lower UNSAT bound is checked by the
+independent DRAT/RUP verifier (`drup.py` / `verify_rup.py`) is a **verified**
+finite SAT certificate (still distinct from **proof-checked**, which is reserved
+for Lean 4 kernel proofs).

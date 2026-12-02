@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import bruteforce  # noqa: E402
+import drup  # noqa: E402
 import encode  # noqa: E402
 import solve  # noqa: E402
 
@@ -90,6 +91,66 @@ class CrossCheckTests(unittest.TestCase):
             i = bisect.bisect_right(xs, n) - 1
             self.assertGreaterEqual(i, 0, "no lab value for k=%d N=%d" % (k, n))
             self.assertEqual(inst["expected"], recs[i][1], "k=%d N=%d" % (k, n))
+
+    def test_ap_free_accepts_adjacent_pairs_for_k_ge_3(self):
+        # Regression test: prior chain &= mask >> d bug rejected any 2-term step.
+        self.assertTrue(bruteforce.is_ap_free([1, 2, 4, 5], 3))
+        self.assertTrue(bruteforce.is_ap_free([2, 3, 5, 6, 7], 4))
+        self.assertFalse(bruteforce.is_ap_free([1, 2, 3, 5, 6, 7], 4))  # 1,3,5,7 is a 4-AP (E19)
+        self.assertFalse(bruteforce.is_ap_free([1, 2, 3, 4], 4))
+        self.assertFalse(bruteforce.is_ap_free([1, 3, 5, 7], 4))
+
+    def test_every_pinned_witness_passes_ap_free_and_dpll_agrees(self):
+        data = json.loads((HERE / "instances.json").read_text(encoding="utf-8"))
+        for inst in data["instances"]:
+            k, n = inst["k"], inst["n"]
+            max_d = inst.get("max_d")
+            dpll_size, dpll_witness, engine = solve.max_size_sat(n, k, max_d, engine="dpll")
+            self.assertEqual(engine, "dpll")
+            self.assertEqual(dpll_size, inst["expected"], "dpll k=%d N=%d" % (k, n))
+            self.assertTrue(bruteforce.is_ap_free(dpll_witness, k, max_d))
+            brute_size, brute_witness = bruteforce.max_size(n, k, max_d)
+            self.assertEqual(brute_size, inst["expected"])
+            self.assertTrue(bruteforce.is_ap_free(brute_witness, k, max_d))
+
+
+class DratVerificationTests(unittest.TestCase):
+    def test_pure_python_drup_verifier_accepts_valid_and_rejects_tampered(self):
+        # Pigeonhole PHP(2,1): (x1), (x2), (-x1 v -x2)
+        cnf = [[1], [2], [-1, -2]]
+        ok = drup.verify_drup(cnf, ["0"])
+        self.assertTrue(ok["valid"], ok)
+        # Dropping empty clause must fail
+        no_empty = drup.verify_drup(cnf, ["1 2 0"])
+        self.assertFalse(no_empty["valid"])
+        # Bogus unit clause on a satisfiable formula must fail
+        sat_cnf = [[1, 2], [-1, 2]]
+        bad_sat = drup.verify_drat(sat_cnf, ["-2 0", "0"])
+        self.assertFalse(bad_sat["valid"])
+        # Deletion of a required clause makes the remaining formula SAT, so empty clause must fail
+        bad_del = drup.verify_drup(cnf, ["d 1 0", "0"])
+        self.assertFalse(bad_del["valid"])
+
+    @unittest.skipUnless(solve.pysat_available(), "python-sat required for live DRAT emission")
+    def test_live_drat_certification_interval_cyclic_and_saturation(self):
+        val, w, _eng, rep = solve.certify_max_size_sat(14, 3)
+        self.assertEqual(val, 8)
+        self.assertTrue(rep["valid"])
+        self.assertTrue(bruteforce.is_ap_free(w, 3))
+        # Tampering with a real emitted proof must be rejected
+        corrupted = list(rep["proof"])
+        corrupted[0] = "1 2 0"
+        self.assertFalse(drup.verify_drat(encode.build_cnf(14, 3)[1], corrupted)["valid"])
+
+        cval, cw, _ceng, crep = solve.certify_max_cyclic_sat(19, 3)
+        self.assertEqual(cval, 6)
+        self.assertTrue(crep["valid"])
+        self.assertEqual(len(cw), 6)
+
+        sval, sw, _seng, srep = solve.certify_min_saturation_sat(16, 3)
+        self.assertEqual(sval, 4)
+        self.assertTrue(srep["valid"])
+        self.assertTrue(solve.is_maximal_ap_free(sw, 16, 3))
 
 
 if __name__ == "__main__":

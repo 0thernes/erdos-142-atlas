@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "GapHistory", "FiniteFrontier", "VerifyFiniteAxioms"]
+defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "SA2DualSoundness", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -95,3 +95,27 @@ srcDir = "../lab/cutoff22-future"
 
 [[lean_lib]]
 name = "G2SequentialCounter"
+
+[[lean_lib]]
+name = "StrictPrefixReduction"
+
+[[lean_lib]]
+name = "OppositeRegime"
+
+[[lean_lib]]
+name = "SheraliAdams1"
+
+[[lean_lib]]
+name = "SheraliAdams1Certs"
+
+[[lean_lib]]
+name = "PSDSeparationTheory"
+
+[[lean_lib]]
+name = "PSDSeparation"
+
+[[lean_lib]]
+name = "MaxCardBitmask"
+
+[[lean_lib]]
+name = "SA2DualSoundness"

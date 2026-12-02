@@ -8,6 +8,14 @@ import G2SequentialCounter
 import ProgressionClauses
 import SaturationCensusCriterion
 import SaturationIncidence
+import StrictPrefixReduction
+import OppositeRegime
+import SheraliAdams1
+import SheraliAdams1Certs
+import PSDSeparationTheory
+import PSDSeparation
+import MaxCardBitmask
+import SA2DualSoundness
 
 -- These reports distinguish core reductions from the classical foundations of the general lemmas.
 #print axioms Cutoff19Plateau.admissible
@@ -66,3 +74,43 @@ import SaturationIncidence
 #print axioms Cutoff27Period54.period54_counterexample_class
 #print axioms Cutoff27Period54.witness54_attains
 #print axioms Cutoff27Period54.period54_cutoff_equiv
+
+-- P1 Lemma 5.2 (strict-prefix reduction) and Theorem 5.4 (finite certificate inequality)
+#print axioms StrictPrefixReduction.strict_prefix_reduction
+#print axioms StrictPrefixReduction.affine_bound_of_strict_prefix
+#print axioms StrictPrefixReduction.r_bound_of_strict_prefix
+#print axioms StrictPrefixReduction.r_le_div_of_strict_prefix
+#print axioms StrictPrefixReduction.density_le_of_strict_prefix
+#print axioms StrictPrefixReduction.nonvacuity_strict_prefix
+
+-- P1 Proposition 5.16 (opposite regime N ≤ 2k for all k ≥ 3) and E19 refutation
+#print axioms OppositeRegime.prop_5_16
+#print axioms OppositeRegime.refutes_op01_even
+
+-- P1 Theorem 5.10 (first-round Sherali-Adams SA_1(N) = 4N/7 for N ≥ 11, SA_1(10) = 166/29)
+#print axioms SheraliAdams1.dual_sound_linear
+#print axioms SheraliAdams1.dual_sound_psd
+#print axioms SheraliAdams1.primal_sound_sa1
+#print axioms SheraliAdams1.sa1_upper_ge_11
+#print axioms SheraliAdams1.thm_5_10
+
+-- P1 Theorem 5.11 (first PSD lift separation, 15-site bracket, window sandwich, limiting density 1/2)
+#print axioms PSDSeparation.cauchy_schwarz_int
+#print axioms PSDSeparation.integral_psd_feasible
+#print axioms PSDSeparation.mod_odd_psd_feasible
+#print axioms PSDSeparation.sos_psd_feasible
+#print axioms PSDSeparation.uniform_psd_lower
+#print axioms PSDSeparation.psd_window_upper
+#print axioms PSDSeparation.psd_strict_upper_ge_15
+#print axioms PSDSeparation.psd_limiting_density_half
+#print axioms PSDSeparation.thm_5_11
+
+-- Zero-Mathlib suffix-pruned exact r_3(N) table (0 ≤ N ≤ 44, OEIS A003002)
+#print axioms MaxCardBitmask.noExt3_sound
+#print axioms MaxCardBitmask.r3_table_0_to_44
+
+-- Second-round Sherali-Adams U(N) subadditivity, unconditional N ≤ 16 lower half, and N ≥ 17 block cover
+#print axioms SA2DualSoundness.sa2_of_admissible
+#print axioms SA2DualSoundness.sa2_ge_half_le_16
+#print axioms SA2DualSoundness.sa2_below_half_all_ge_17
+#print axioms SA2DualSoundness.sa2_limiting_density_26

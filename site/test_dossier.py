@@ -73,7 +73,21 @@ class DossierNumbers(unittest.TestCase):
         self.assertEqual(counts["lean_fence"]["files"], len(fence))
         self.assertEqual(counts["lean_fence"]["declarations"],
                          sum(int(r["declarations"] or 0) for r in fence))
-        self.assertIn("%d Lean files" % len(fence), self.text)
+        real_projects = len({(r["project"] or "").strip() for r in fence
+                             if (r["project"] or "").strip() not in ("", "(none)")})
+        self.assertEqual(counts["lean_fence"]["projects"], real_projects)
+        self.assertIn("%d Lean files in %d projects" % (len(fence), real_projects), self.text)
+
+    def test_opus_seat_conflicts_distinct_from_atlas_seat_conflicts(self):
+        with (ROOT / "seats" / "CONFLICTS.tsv").open(encoding="utf-8", newline="") as fh:
+            atlas_conflicts = list(csv.DictReader(fh, delimiter="\t"))
+        with (ROOT / "seats" / "opus" / "CONFLICTS.tsv").open(encoding="utf-8", newline="") as fh:
+            opus_conflicts = list(csv.DictReader(fh, delimiter="\t"))
+        counts = dossier.register_counts()
+        self.assertEqual(counts["seat_conflicts"]["rows"], len(atlas_conflicts))
+        self.assertEqual(counts["opus_seat_conflicts"]["rows"], len(opus_conflicts))
+        self.assertNotEqual(len(atlas_conflicts), len(opus_conflicts))
+        self.assertIn(f"seats/opus/CONFLICTS.tsv {len(opus_conflicts)}", self.text)
 
     def test_embedding_uses_the_same_two_part_dossier_body(self):
         body = self.page.split("<body>\n", 1)[1].rsplit("</body>", 1)[0]

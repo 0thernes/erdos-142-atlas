@@ -80,7 +80,7 @@
     {
       "name": "Neon (Gemini)",
       "source": "seats/neon-report.md",
-      "summary": "Computed the three-term density 8/27 for cutoffs 19 through 26. A separate C++ reader checked the upper inequalities at cutoff 19. A different period-27 word supplies the four-term lower bound through cutoff 26.",
+      "summary": "Computed the three-term density 8/27 for cutoffs 19 through 26 and the four-term period-27 plateau witness, and in v0.10.0 closed the last open theorem in COVERAGE.md with eight zero-Mathlib Lean 4.35.0 kernel modules (P1 Lemma 5.2, Theorems 5.10 and 5.11, independent Proposition 5.16, suffix-pruned r₃(0..44) MaxCardBitmask, SA2DualSoundness, and root NegativeTamperTest) plus DRAT certification and 27x DPLL / 6x brute-force speedups in lab/sat/.",
       "references": [
         [
           "Three-term replay",
@@ -89,6 +89,26 @@
         [
           "Four-term word and proof",
           "lab/cutoff23-26/README.md"
+        ],
+        [
+          "Lean Theorem 5.10 (SA₁ = 4N/7)",
+          "lean/SheraliAdams1Certs.lean"
+        ],
+        [
+          "Lean Theorem 5.11 (first PSD separation)",
+          "lean/PSDSeparation.lean"
+        ],
+        [
+          "Lean Lemma 5.2 (strict-prefix reduction)",
+          "lean/StrictPrefixReduction.lean"
+        ],
+        [
+          "Zero-Mathlib exact r₃(0..44)",
+          "lean/MaxCardBitmask.lean"
+        ],
+        [
+          "Zero-dependency DRAT SAT verifier",
+          "lab/sat/drup.py"
         ]
       ],
       "also_named": [
@@ -96,8 +116,8 @@
         "Neon 4",
         "Gemini"
       ],
-      "evidence": "neon4-dossier/; seats/neon.md, seats/neon-report.md; BOUND_ZOO rows B052, ASB09, NW6B1, NW6B2 and the NTB* variant series; docs/research/RESEARCH_PROVENANCE.md §Neon 4.",
-      "contributed": "Exact three-term plateau β₃(D)=8/27 for 19≤D≤26 and the cutoff-52 window; four-term ladder words and the period-27 word used at cutoffs 22–26; the cutoff-23–26 plateau β₄(D)=11/27; independent C++/Rust verifiers, including the 2^28-slot replay of the 23/55 certificate; Lean formal-audit results (T5.18, P5.19, P5.20)."
+      "evidence": "neon4-dossier/; seats/neon.md, seats/neon-report.md; lean/StrictPrefixReduction.lean, OppositeRegime.lean, SheraliAdams1.lean, SheraliAdams1Certs.lean, PSDSeparationTheory.lean, PSDSeparation.lean, MaxCardBitmask.lean, SA2DualSoundness.lean, NegativeTamperTest.lean; lab/sat/drup.py, certify_suite.py, drup_receipts.json; BOUND_ZOO rows B052, ASB09, NW6B1, NW6B2; FINDINGS NW9F1-NW9F7; docs/research/RESEARCH_PROVENANCE.md §Neon 4.",
+      "contributed": "Exact three-term plateau β₃(D)=8/27 for 19≤D≤26 and the cutoff-52 window; four-term ladder words and the period-27 word used at cutoffs 22–26; independent C++/Rust verifiers; Lean formal-audit results (T5.18, P5.19, P5.20); v0.10.0 zero-Mathlib Lean 4.35.0 kernel proofs of Lemma 5.2, Theorem 5.10, Theorem 5.11 (closing the last open coverage row), Proposition 5.16, exact r₃(0..44) (MaxCardBitmask), and SA2DualSoundness; lab/sat/ DRAT verifier, 22 receipts, bruteforce.has_progression bug fix, and site/dossier.py audit fixes."
     },
     {
       "name": "Opus (Claude)",

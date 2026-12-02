@@ -12,7 +12,7 @@ The same job is green on later main (including `fbca28d`). This is the academic 
 
 ## lint_text, 11 findings, all vendored
 
-`python -B papers/suite/tools/lint_text.py --repo` reports 11 broken or missing links, all in `grok-dossier/lean-ci/.lake/packages/` (Batteries, formal_conjectures, importGraph, Mathlib, proofwidgets READMEs). These are upstream checkout files, not atlas sources. Do not patch the Lake packages in this repository. `check_numbers` and `check_constants` exited 0 (0 wrong / 0 stale). `lint_math_prose.py --check` exited 0 against the tracked prose baseline. Remaining typography (ascii-Erdos, ascii-operator) is mostly historical seat prose and vendored readmes; no silent rewrite of other lanes.
+`python -B papers/suite/tools/lint_text.py --repo` reports 11 broken or missing links, all in `grok-dossier/lean-ci/.lake/packages/` (Batteries, formal_conjectures, importGraph, Mathlib, proofwidgets READMEs). These are upstream checkout files, not atlas sources. Do not patch the Lake packages in this repository. `check_numbers` and `check_constants` exited 0 (0 wrong / 0 stale). `lint_math_prose.py --check` exited 0 against the tracked prose baseline. Remaining typography (`ascii-Erdos`, `ascii-operator`) is mostly historical seat prose and vendored readmes; no silent rewrite of other lanes.
 
 ## SYSTEM_DESIGN / diagrams
 

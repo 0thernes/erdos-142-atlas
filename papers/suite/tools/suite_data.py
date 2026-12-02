@@ -392,6 +392,9 @@ for f in [p for p in git("ls-files", "*.lean").splitlines() if p]:
 NS_HINT = {"Cutoff23Plateau": "lean/Cutoff23Plateau.lean", "GrokStmt": "grok-dossier/lean-ci/proofs/", "GrokU": "grok-dossier/lean-ci/proofs/", "GrokFinite": "grok-dossier/lean-core/", "Period78": "lab/cutoff22-lower/",
            "Cutoff22Block": "lab/cutoff22-future/BlockInduction.lean", "GrokFV142Variants": "GrokFV142Variants.lean",
            "MakerBreaker3AP": "lean/MakerBreaker3AP.lean", "Order64Abelian": "lean/Order64Abelian.lean",
+           "StrictPrefixReduction": "lean/StrictPrefixReduction.lean", "OppositeRegime": "lean/OppositeRegime.lean",
+           "SheraliAdams1": "lean/SheraliAdams1Certs.lean", "PSDSeparation": "lean/PSDSeparation.lean",
+           "MaxCardBitmask": "lean/MaxCardBitmask.lean", "SA2DualSoundness": "lean/SA2DualSoundness.lean",
            "FormalAudit": "FormalAudit.lean", "StrictPrefix28": "StrictPrefix28.lean", "FiveTermCutoffs": "FiveTermCutoffs.lean", "CyclicDensity": "CyclicDensity.lean"}
 def evidence_files(text):
     base = {Path(f).name: f for fs in lean_def.values() for f in fs}

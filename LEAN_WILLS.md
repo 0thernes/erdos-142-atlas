@@ -303,7 +303,7 @@ side by side instead of one being merged away.
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 | E33 | error | Opus/Antigravity lane; Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean |
 
-## finding - 595 rows, 386 marked open
+## finding - 602 rows, 386 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -385,6 +385,8 @@ side by side instead of one being merged away.
 | MC32 | bug | Meta | fixed | verified | FINDINGS.tsv | keep the call signature add(i, cls, zone, finding, evidence, nxt, status, label) and run python scripts/gen_tables.py before every commit that touches the registers |
 | MC37 | bug | Meta | fixed | verified | FINDINGS.tsv | keep the spelling rule applied to prose only, and add a file name case to the linter test so the distinction stays explicit |
 | NT07 | bug | Distorted | open | verified | FINDINGS.tsv | recompute the Klein-bottle curve with the defined constant and a non-degenerate midpoint |
+| NW9F1 | bug | Everything | fixed | verified | FINDINGS.tsv | Keep every witness checked by bruteforce.is_ap_free in smoke.py and test_sat_kit.py. |
+| NW9F2 | bug | Meta | fixed | verified | FINDINGS.tsv | Run unittest discover -s site and lint_math_prose.py --check on every site and handoff edit. |
 | OP34 | bug | Formal | fixed | proof-checked | FINDINGS.tsv | Keep GrokU.lean intact as evidence (E33); cite GrokU.UFull for all full round-2 SA theorems and consider kernel-checking larger N=17..26 certificates if a chunked kernel verifier is built. |
 | OP36 | bug | Meta | fixed | verified | FINDINGS.tsv | Keep SYSTEM_DESIGN.md and pages.yml synchronized whenever new Lean waves or certificate folders land. |
 | REG01 | bug | Meta | fixed | verified | FINDINGS.tsv | commit the regenerated register; add a CI git-diff fixed-point step |
@@ -718,6 +720,11 @@ side by side instead of one being merged away.
 | NE17 | gap | Distorted | open | computer-assisted | FINDINGS.tsv | independent replay of beta_4(9,10) |
 | NE24 | gap | Distorted | open | computer-assisted | FINDINGS.tsv | replay the bitmask minimax |
 | NT06 | gap | Distorted | open | verified | FINDINGS.tsv | always pair the exponent with its loglog shape and its label |
+| NW9F3 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Maintain both zero-Mathlib and Mathlib proofs in CI. |
+| NW9F4 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Keep dual_sound_linear and SheraliAdams1Certs in lean-neon4 CI. |
+| NW9F5 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Run leanchecker PSDSeparation and verify NegativeTamperTest.lean fails in CI. |
+| NW9F6 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Extend zero-Mathlib kernel table further if faster bitmask pruning is needed for N ≥ 45. |
+| NW9F7 | gap | Meta | fixed | verified | FINDINGS.tsv | Keep lab/sat/smoke.py --certify and lab/sat/certify_suite.py --check running in CI. |
 | OP30 | gap | Opposite | fixed | proof-checked | FINDINGS.tsv | Extend kernel strategy certificates to Maker-Breaker 4-AP (threshold 17). |
 | OP31 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Keep external RUP/C++20 upper proofs for the six non-doubled order-64 groups or formalize their orbit RUP checker in Lean. |
 | OP32 | gap | Everything | fixed | computer-assisted | FINDINGS.tsv | MCode seat updates MC25 relabeling (E22); extend exact order-125 control for H_5 in [42,44]. |
@@ -1169,14 +1176,14 @@ side by side instead of one being merged away.
 | B3.22U | lean | P1 Tab. 2 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: C++ checkpoint enumeration and independent coordinate replay establish the all-word upper inequality. Lean proves the conditional density and sharpness. |
 | B3.23L | lean | P1 Tab. 2 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The kernel checks 702 pairs of residues and steps. Every prefix avoids the cutoff-26 patterns and has at least the stated lower density. The first step-27 violation occurs at length 82. |
 | B3.23U | lean | P1 Tab. 2 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: A C++ coordinate checker supplies the cutoff-23 upper inequality. Lean verifies the conditional density, sharp additive constant 166 and drop of 1/351. |
-| C5.4S | lean | P1 §5 (unnamed corollary after T5.4) | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Round 7: the implication from $r_3(211)\le 43$, the 13 distinct certified lines, and the $45\le n\le 210$ window is kernel-checked (standard axioms only). A kernel checker certifies the envelope arithmetic $E(44)=16$, $E(45)=17$, $E(211)=59$, reduces LineCert to a pointwise card bound, and checks the claimed A003002 table against every line on $0\le n\le 211$ and the strict window $45\le n\le 210$ (decide on those finite arithmetic facts; standard axioms only; CI: grok-dossier/certs/check_r3_claim.py). Agreement of the claimed table with maxCard 3 is now a kernel theorem for $0\le n\le 24$ (n≤15 by a free witness and a decide sweep of every $(r_3(n)+1)$-subset of $[n]$ in GrokCor54; n=16..24 by GrokMaxCardEnum, a Bool-valued bitmask search with pruning, soundness proved once, then `decide` only on the Bool; standard axioms only; no `native_decide`/`sorry`). The n=16..24 table theorems were kernel-checked locally on 1 December 2026 (US Pacific): a combined compile took 184.4 s at 12.0 GiB RSS; per-n slices (GrokMaxCardEnumTable16..24) took 8.4–99.7 s at 7.22–11.14 GiB (TABLE_SLICE_MEASUREMENTS.tsv) and are not in the default grok-lean-mathlib wave, because none is under the ~5 GiB CI target (a Mathlib load is already about 7 GiB; ubuntu-24.04 has 7 GiB). Agreement at $25\le n\le 211$, $r_3(211)\le 43$, and the infinite tail of each line remain hypotheses. $r_3(212)$ stays open. |
+| C5.4S | lean | P1 §5 (unnamed corollary after T5.4) | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 (`lean/MaxCardBitmask.lean`) proves `Erdos142Patched.r 3 N = A003002(N)` for every $0\le N\le44$ (through the $N=44$ equality boundary) in 23 s and under 300 MB RAM inside default CI, overcoming the 7.22–11.14 GiB Mathlib memory wall of `GrokMaxCardEnumTable16..24` ($0\le n\le24$). In Mathlib, `GrokCor54` proves the implication from $r_3(211)\le43$, the 13 distinct certified lines, and the $45\le n\le210$ window. Agreement at $45\le n\le211$, $r_3(211)\le43$, and the infinite tails of each line remain hypotheses; $r_3(212)$ stays open. |
 | C5.9 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The pointwise bound allows a varying index. The $j\le64$ liminf uses Prop. 5.8. Published analytic estimates, supplied as Lean hypotheses, give a fixed $j\le4096$ and upper density at least $1/4094$. |
 | E07 | lean | P1 §8 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Uniform for every real offset within one half of the continuous minimizer. |
 | E10 | lean | P1 §8 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: real constant from an analytic optimisation |
 | E12 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
 | E13 | lean | P1 §8 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: definitional wording in prose; nothing to check beyond the corrected definition |
 | E14 | lean | P1 §8 | not formalizable | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: bookkeeping error in a table |
-| E19 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
+| E19 | lean | P1 §8 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: General refutation $r_k(2k-1)\ne 2k-2$ for every even $k\ge4$ proved in zero-Mathlib Lean 4.35.0, extending the $k=4$ decide witness. |
 | E21 | lean | P1 §8 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: the corrected bound is part of Thm 5.17 |
 | E24 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
 | E29 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
@@ -1184,26 +1191,26 @@ side by side instead of one being merged away.
 | FC142 | lean | P1 §5 | statement | reported | grok-dossier/lean-coverage/coverage.tsv | supply the proof, or state the missing input as an explicit hypothesis and record it as a conditional claim The note says: the open problem |
 | L5.1 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Mathlib; CI job grok-lean-ci |
 | L5.12 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Rounds 6–7: U(N) is the SA_R2 degree-3 moment LP on {0..N-1}. All four conjuncts are kernel-checked theorems (standard axioms only: propext, Classical.choice, Quot.sound; no sorry): U(1)≤1, U(3)≤2, U(a+b)≤U(a)+U(b), and $r_3(N)\le U(N)$. The last is the integral-point argument: the indicator of a shifted maxCard witness is a feasible 0-1 moment whose objective equals the card. |
-| L5.2 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: general $k,D$ not stated in Lean |
+| L5.2 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Unconditionally proved for arbitrary k, D, p, q, M in zero-Mathlib Lean 4.35.0 (purely constructive, axioms [propext, Quot.sound] only, zero Classical.choice; leanchecker-verified). |
 | P-2 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes The note says: the five printed per-site bounds are ≥ the certified fractions; every printed bound is also re-checked by papers/suite/tools/check_numbers.py |
 | P-7 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
 | P5.14 | lean | P1 §5 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: numerical SDP equality; no rational certificate |
 | P5.15 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Exact real identity, half-step bound and uniform epsilon estimate checked. Substitution of the logarithmic minimizer and the decimal coefficient are on paper. |
-| P5.16 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Unconditionally kernel-proved in Lean 4.33.1 + Mathlib for all k ≥ 3 and 1 ≤ N ≤ 2k directly against FV142B.maxCard (axioms propext, Classical.choice, Quot.sound). |
+| P5.16 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Independently kernel-proved for all k ≥ 3 and 1 ≤ N ≤ 2k in BOTH zero-Mathlib Lean 4.35.0 against Erdos142Patched.r (lean/OppositeRegime.lean, including refutes_op01_even for all even k ≥ 4) AND Lean 4.33.1 + Mathlib against FV142B.maxCard (GrokProp516.lean). Standard axioms only. |
 | P5.19 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release |
 | P5.20 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release |
 | P5.21 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 proves the general Z_2-doubling law, exact two-sided optima for 5 of 11 order-64 abelian groups, and all 12 witness lower bounds (incl. Z_64 ≥ 24 and H_4 ≥ 32). The remaining upper bounds (incl. Z_64 = 24 closing OI07 and Z_4 × Z_16 = 26) are verified by independent C++20 parity splits and 78 AGL(1,Z_32) RUP proofs in lab/z64_control/. |
 | P5.22 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Zero-Mathlib Lean 4.35.0 kernel proof for all N : Nat via explicit strategy trees, determinacy, and board monotonicity (axioms [propext, Quot.sound] only, zero Classical.choice, 11 negative tamper controls). The 4-AP threshold 17 remains computer-assisted. |
 | P5.7 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: beta3(12) itself rests on the certificate verifier |
 | P5.8 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Proved in Lean 4.33.1 + Mathlib from the explicitly supplied analytic bounds (general subpolynomial loss L(N) = (log N)^{o(1)}, plus Raghavan m≥65 → Stmt_Prop5_8 and Stmt_Cor5_9, Bloom–Sisask m≥513, Kelley–Meka m≥4097; axioms propext, Classical.choice, Quot.sound). |
-| RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: G2SequentialCounter.g2_model_iff proves the progression and cardinality semantics for the typed clauses. Numbering and serialization reproduce the 312 archived hashes. General correctness of numbering, byte serialization and parsing remains open. The upper-bound receipts use the HOL4-verified cake_lpr. |
-| T5.10 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: the matching dual (upper) certificate is checked in exact rationals by Python, not Lean |
-| T5.11 | lean | P1 §5 | open | reported | grok-dossier/lean-coverage/coverage.tsv | review the row and record the next move The note says: The external rational certificates in lab/astra_psd_onset and lab/astra_psd_cut establish the threshold and bound the first separated value. A Lean proof of the separation theorem is open. |
-| T5.13 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Kernel-proved general sound rational dual verifier for the repaired full round-2 SA LP (UFull), live kernel check of the 116-term N=10 certificate (UFull 10 ≤ 137/27), Fekete limit, block-cover induction for all N≥17, and unconditional N≤16 lower half. Also kernel-proves bug E33 in GrokU.lean:51 (intra-AP restriction forces GrokU.U N ≥ 4N/7, so UFull 10 < U 10). External Neon/Eshkol verifiers still check the larger N=17..26 rational duals. |
+| RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 proves $r_3(N)=\mathrm{A003002}(N)$ for $0\le N\le44$ inside default CI. `G2SequentialCounter.g2_model_iff` proves the progression and cardinality semantics for the typed clauses. Larger $N$ upper bounds use HOL4-verified `cake_lpr` (312/312) and the zero-dependency DRAT/RUP verifier (`lab/sat/drup.py`, `lab/sat/verify_rup.py`). |
+| T5.10 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Complete zero-Mathlib Lean 4.35.0 kernel proof: all 15 exact rational duals $N=3\dots17$, all 6 non-uniform primals, uniform $4N/7$ witness, and strong induction for all $N\ge11$ plus $\mathrm{SA}_1(10)=166/29$ (`leanchecker`-verified, standard axioms only). |
+| T5.11 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Complete zero-Mathlib Lean 4.35.0 kernel proof (closes the last open coverage row): equality $\mathrm{SA}_1^{+}(N)=\mathrm{SA}_1(N)$ for $1\le N\le14$ (including exact integer SOS witnesses at $N=8,10$), strict separation $\mathrm{SA}_1^{+}(N)<4N/7$ for every $N\ge15$ (7 kernel-checked PSD duals plus stride-7 induction), 15-site bracket $25/3\le\mathrm{SA}_1^{+}(15)\le433/51$, all-size window sandwich $(N+1)/2\le\mathrm{SA}_1^{+}(N)\le(N+L-1)(L+1)/(2L)$, and exact limiting density $1/2$ (`leanchecker`-verified, standard axioms only). |
+| T5.13 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Kernel-proved in both Lean 4.33.1 + Mathlib (GrokThm513.lean, including live kernel check of the 116-term N=10 certificate and E33 proof) and independently in zero-Mathlib Lean 4.35.0 (lean/SA2DualSoundness.lean: unconditional N ≤ 16 lower half via MaxCardBitmask, complete N ≥ 17 block-cover induction, and exact 123372457/260000000 limiting density). External Neon/Eshkol verifiers still check the larger N=17..26 rational duals. |
 | T5.17 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: combinatorial constructions proved; asymptotic packaging not |
 | T5.18 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: core Lean, five kernels (Neon C32) |
 | T5.3 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: lower half by the periodic block construction; axioms propext, Classical.choice, Quot.sound |
-| T5.4 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: certificates themselves checked by C++ verifiers, not in Lean |
+| T5.4 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: General k, D, p, q, M finite certificate inequality proved in zero-Mathlib Lean 4.35.0; the large cutoff-graph enumerations themselves are checked by external C++/Rust verifiers. |
 | T5.5 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The limit is proved. The Behrend estimate gives the upper bound on $\log(1/\beta_3(D))$ with $C=4$. P1 proves the growing lower bound on paper. |
 | T5.6 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Round 8: kernel-checked periodic lower words for the 8/27 plateau (period 27, eight sites, free through D=26, first 3-AP at step 27) and the 3/13 plateau (period 52, twelve sites, free through D=51, first 3-AP at step 52). most rungs are checked by independent C++/Rust verifiers only |
 
@@ -4256,9 +4263,9 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 921 |
-| close | 740 |
-| other | 298 |
+| keep | 927 |
+| close | 738 |
+| other | 299 |
 | resolve | 296 |
 | correct | 282 |
 | replay | 244 |
@@ -4274,19 +4281,19 @@ Colliding identifiers: **118**.
 | locate | 30 |
 | record | 23 |
 | reconcile | 19 |
+| extend | 17 |
 | retain | 17 |
-| extend | 16 |
 | re-derive | 15 |
 | state | 15 |
 | use | 15 |
 | cite | 11 |
 | determine | 11 |
 | start | 11 |
+| run | 10 |
 | search | 10 |
 | wait | 10 |
 | quote | 9 |
 | compute | 8 |
-| run | 8 |
 | label | 7 |
 | test | 7 |
 | compare | 6 |
@@ -4299,13 +4306,13 @@ Colliding identifiers: **118**.
 | relabel | 5 |
 | formalize | 4 |
 | program | 4 |
-| review | 4 |
 | attribute | 3 |
 | audit | 3 |
 | discharge | 3 |
 | fit | 3 |
 | map | 3 |
 | rename | 3 |
+| review | 3 |
 | solve | 3 |
 | split | 3 |
 | confirm | 2 |
@@ -4323,5 +4330,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4009**.
+Total rows with a stated lean will: **4016**.
 

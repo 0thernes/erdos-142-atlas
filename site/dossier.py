@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NOTES = "research_notes/Erd\u0151s 142 Opus research dossier"
 REPORT = "reports/Erd\u0151s 142 Opus research dossier.md"
 TITLE = "Erd\u0151s #142 Research Dossier"
-EDITION = "1 December 2026 (Pacific Time)"
+EDITION = "2 December 2026 (Pacific Time)"
 
 # The systems the director credits, in his words.  Each must resolve to a lane, a platform
 # or an explicit "no evidence" entry in grok-dossier/pages/contributors.json.
@@ -116,12 +116,13 @@ def register_counts(root: Path = ROOT) -> dict:
                        "sorry": sum(int(r.get("sorry") or 0) for r in fence),
                        "sorry_files": len(sorry_files),
                        "mathlib_files": sum(1 for r in fence if (r.get("mathlib") or "").strip() == "yes"),
-                       "projects": len({r.get("project") for r in fence if r.get("project")})},
+                       "projects": len({(r.get("project") or "").strip() for r in fence
+                                        if (r.get("project") or "").strip() not in ("", "(none)")})},
         "seat_gaps": {"rows": len(seat_gaps), "status": count(seat_gaps, "status"),
                       "class": count(seat_gaps, "class"),
                       "severity": count(seat_gaps, "severity"),
                       "open_or_unknown": sum(1 for r in seat_gaps if r["status"] in ("open", "unknown"))},
-        "seat_conflicts": {"rows": len(seat_conflicts), "status": count(seat_conflicts, "status")},
+        "opus_seat_conflicts": {"rows": len(seat_conflicts), "status": count(seat_conflicts, "status")},
         "backlog": {"rows": len(backlog), "level": count(backlog, "level")},
         "findings": {"rows": len(findings), "status": count(findings, "status"),
                      "class": count(findings, "class"), "label": count(findings, "label"),
@@ -759,7 +760,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         [src(NOTES + "/92_merge_log.csv", "92_merge_log.csv"), "%d" % c["merge"]["rows"], esc(", ".join(counts_table("", c["merge"]["verdict"], ["agree", "partly", "disagree", "error-in-model", "unverifiable", "new-to-us"])))],
         [src("BOUND_ZOO.csv", "BOUND_ZOO.csv"), "%d" % c["bounds"]["rows"], esc(", ".join(counts_table("", c["bounds"]["label"])))],
         [src("seats/opus/GAPS.tsv", "seats/opus/GAPS.tsv"), "%d" % c["seat_gaps"]["rows"], esc("%s; open or unknown %d" % (", ".join(counts_table("", c["seat_gaps"]["status"], ["open", "unknown", "fixed", "accepted", "refuted"])), c["seat_gaps"]["open_or_unknown"]))],
-        [src("seats/opus/CONFLICTS.tsv", "seats/opus/CONFLICTS.tsv"), "%d" % c["seat_conflicts"]["rows"], esc(", ".join(counts_table("", c["seat_conflicts"]["status"], ["open", "resolved"])))],
+        [src("seats/opus/CONFLICTS.tsv", "seats/opus/CONFLICTS.tsv"), "%d" % c["opus_seat_conflicts"]["rows"], esc(", ".join(counts_table("", c["opus_seat_conflicts"]["status"], ["open", "resolved"])))],
         [src("seats/opus/LEAN_BACKLOG.tsv", "seats/opus/LEAN_BACKLOG.tsv"), "%d" % c["backlog"]["rows"], esc("by level: " + ", ".join(counts_table("", c["backlog"]["level"])))],
         [src("LEAN_WILLS.md", "LEAN_WILLS.md"), "%d" % c["ledger"]["rows"], esc("%d registers, every row with a disposition: %s" % (len(c["ledger"]["kinds"]), ", ".join(counts_table("", c["ledger"]["kinds"]))))],
         [src("docs/LEAN_FENCE.tsv", "docs/LEAN_FENCE.tsv"), "%d" % c["lean_fence"]["files"], esc("%d Lean files in %d projects; %d declarations; %d sorry in %d files; %d reach Mathlib" % (c["lean_fence"]["files"], c["lean_fence"]["projects"], c["lean_fence"]["declarations"], c["lean_fence"]["sorry"], c["lean_fence"]["sorry_files"], c["lean_fence"]["mathlib_files"]))],

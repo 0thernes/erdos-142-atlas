@@ -1329,6 +1329,34 @@ add("OP36", "bug", "Meta",
     "Repository audit repaired stale counts and claims in docs/SYSTEM_DESIGN.md (coverage row count, Thm 5.5/Cor 5.9/Thm 5.10-5.13/Prop 5.15-5.22, Mathlib wave count), added missing GitHub Pages workflow trigger paths in .github/workflows/pages.yml, and corrected a prose punctuation error in papers/suite/p1/src/11_open.md.",
     "docs/SYSTEM_DESIGN.md; .github/workflows/pages.yml; papers/suite/p1/src/11_open.md",
     "Keep SYSTEM_DESIGN.md and pages.yml synchronized whenever new Lean waves or certificate folders land.", "fixed", "verified")
+add("NW9F1", "bug", "Everything",
+    "Fixed silent false-positive bug in lab/sat/bruteforce.py:39 (has_progression / is_ap_free): the loop shifted by d on every iteration instead of j*d, erroneously flagging any 2-term pair separated by d ≤ (n-1)/(k-1) as a forbidden k-AP for all k ≥ 3. Replaced with mask >> (j * d) and added regression tests in lab/sat/test_sat_kit.py covering k = 3, 4 witnesses and the E19 counterexample.",
+    "lab/sat/bruteforce.py:34-40; lab/sat/test_sat_kit.py:test_ap_free_accepts_adjacent_pairs_for_k_ge_3",
+    "Keep every witness checked by bruteforce.is_ap_free in smoke.py and test_sat_kit.py.", "fixed", "verified")
+add("NW9F2", "bug", "Meta",
+    "Fixed live site and CI defects: (1) duplicate dict key seat_conflicts in site/dossier.py:124,129 caused seats/opus/CONFLICTS.tsv to render 53 rows instead of 570 (renamed to opus_seat_conflicts); (2) lean_fence project count in site/dossier.py:119 counted '(none)' as a 4th Lake project (actual: 3); (3) unbackticked ascii-Erdős tag in grok-dossier/HANDOFF_t28u.md:15 tripped grok-papers-check lint; (4) restored missing diagrams.html and principles.html colophon links in site/build_site.py:988 and initialized best_model = () in lab/sat/solve.py:63.",
+    "site/dossier.py; site/test_dossier.py; site/build_site.py; grok-dossier/HANDOFF_t28u.md; lab/sat/solve.py",
+    "Run unittest discover -s site and lint_math_prose.py --check on every site and handoff edit.", "fixed", "verified")
+add("NW9F3", "gap", "Formal",
+    "Kernel-proved P1 Lemma 5.2 (general strict-prefix reduction for arbitrary k, D, p, q, M; purely constructive axioms [propext, Quot.sound], zero Classical.choice), general Theorem 5.4 finite certificate inequality, and independent zero-Mathlib Proposition 5.16 (r k N for all k ≥ 3 and 1 ≤ N ≤ 2k plus refutes_op01_even refuting E19 for all even k ≥ 4) directly against `Erdos142Patched.r` in Lean 4.35.0, passing leanchecker with zero sorry and zero native_decide.",
+    "lean/StrictPrefixReduction.lean: strict_prefix_reduction, affine_bound_of_strict_prefix, r_bound_of_strict_prefix, density_le_of_strict_prefix; lean/OppositeRegime.lean: prop_5_16, refutes_op01_even; lean/VerifyFiniteAxioms.lean; arXiv:0907.2831; E19",
+    "Maintain both zero-Mathlib and Mathlib proofs in CI.", "fixed", "proof-checked")
+add("NW9F4", "gap", "Formal",
+    "Kernel-proved complete P1 Theorem 5.10 (SA_1(N) = 4N/7 for all N ≥ 11 and SA_1(10) = 166/29) in zero-Mathlib Lean 4.35.0: all 15 exact rational duals N = 3..17, all 6 non-uniform primals, uniform 4N/7 witness, and strong block induction, verified by leanchecker with standard axioms only.",
+    "lean/SheraliAdams1.lean: dual_sound_linear, primal_sound_sa1; lean/SheraliAdams1Certs.lean: sa1_upper_3..17, sa1_upper_ge_11, thm_5_10; lab/astra_sa_blocks/; lean/VerifyFiniteAxioms.lean",
+    "Keep dual_sound_linear and SheraliAdams1Certs in lean-neon4 CI.", "fixed", "proof-checked")
+add("NW9F5", "gap", "Formal",
+    "Kernel-proved complete P1 Theorem 5.11 (closing the last open coverage row in grok-dossier/lean-coverage/coverage.tsv) in zero-Mathlib Lean 4.35.0: equality SA_1^+(N) = SA_1(N) for 1 ≤ N ≤ 14 (rank-1 integral, mod-7 odd-modulus PSD, and exact integer SOS at N = 8, 10), strict separation SA_1^+(N) < 4N/7 for every N ≥ 15 (7 kernel-checked PSD duals plus stride-7 induction), 15-site bracket 25/3 ≤ SA_1^+(15) ≤ 433/51, all-size window sandwich (N+1)/2 ≤ SA_1^+(N) ≤ (N+L-1)(L+1)/(2L), and exact rational limiting density 1/2, verified by leanchecker plus live negative tamper rejection in lean/NegativeTamperTest.lean.",
+    "lean/PSDSeparationTheory.lean: cauchy_schwarz_int, integral_psd_feasible, mod_odd_psd_feasible, sos_psd_feasible, uniform_psd_lower, psd_window_upper; lean/PSDSeparation.lean: thm_5_11; lean/NegativeTamperTest.lean; lab/astra_psd_onset/; lab/astra_psd_cut/",
+    "Run leanchecker PSDSeparation and verify NegativeTamperTest.lean fails in CI.", "fixed", "proof-checked")
+add("NW9F6", "gap", "Formal",
+    "Zero-Mathlib Lean 4.35.0 suffix-pruned exact enumerator (lean/MaxCardBitmask.lean) proves `Erdos142Patched.r` 3 N = A003002(N) for every 0 ≤ N ≤ 44 in 23 s and under 300 MB RAM inside default CI (overcoming the 7.22–11.14 GiB Mathlib memory wall at N = 24), paired with zero-Mathlib core-Lean round-2 Sherali–Adams block reduction (lean/SA2DualSoundness.lean) proving unconditional U(N) ≥ N/2 for 1 ≤ N ≤ 16, U(N) < N/2 for all N ≥ 17 from the 12 certified block bounds, and limiting density ≤ 123372457/260000000.",
+    "lean/MaxCardBitmask.lean: noExt3_sound, r3_table_0_to_44; lean/SA2DualSoundness.lean: sa2_ge_half_le_16, sa2_below_half_all_ge_17, sa2_limiting_density_26; OEIS A003002; grok-dossier/lean-ci/proofs/TABLE_SLICE_MEASUREMENTS.tsv",
+    "Extend zero-Mathlib kernel table further if faster bitmask pruning is needed for N ≥ 45.", "fixed", "proof-checked")
+add("NW9F7", "gap", "Meta",
+    "Upgraded lab/sat/ computational speed and certification: occurrence-list BCP plus cardinality forcing sped up stdlib dpll.py 27.3x on N=20, k=3 (0.0518s to 0.0019s); precomputed prefix bitmasks plus suffix-cap pruning sped up bruteforce.py 6x on N=24 (0.0326s to 0.0055s); added zero-dependency full DRAT (RUP + RAT + deletion) verifier lab/sat/drup.py, cyclic Z/pZ and saturation s_k(N) CNF encoders, solve.py/smoke.py --certify mode, and 22 live-replayable DRAT receipts in lab/sat/drup_receipts.json (33/33 unit and tamper tests passing).",
+    "lab/sat/dpll.py; lab/sat/bruteforce.py; lab/sat/drup.py; lab/sat/encode.py; lab/sat/solve.py; lab/sat/certify_suite.py; lab/sat/drup_receipts.json; lab/sat/test_sat_kit.py",
+    "Keep lab/sat/smoke.py --certify and lab/sat/certify_suite.py --check running in CI.", "fixed", "verified")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

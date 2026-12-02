@@ -6,12 +6,9 @@ clause list and hands it to a solver; this enumerator works directly on
 subsets of {1..N}, represented as bit masks (bit i-1 set <=> i in S), and
 detects forbidden progressions by scanning arithmetic-progression chains.
 
-It is the cross-check for the SAT side of the kit, never the production tool:
-its cost is exponential in N (worst case 2^N subsets), so it is usable only at
-small N.  The search is a depth-first branch and bound over the elements in
-increasing order; because the elements are added in increasing order, any
-progression completed by a newly added element t must end at t, which is what
-makes the incremental test cheap.
+It uses precomputed prefix bitmasks and translation-invariant suffix upper-bound
+pruning (`len(chosen) + caps[rem] <= best`, mirroring `lean/MaxCardBitmask.lean`)
+to keep the independent reference check fast across all starter-kit instances.
 
 Usage
 -----
@@ -35,8 +32,8 @@ def has_progression(mask, n, k, max_d=None):
         largest_step = min(largest_step, max_d)
     for d in range(1, largest_step + 1):
         chain = mask
-        for _ in range(k - 1):
-            chain &= mask >> d
+        for j in range(1, k):
+            chain &= mask >> (j * d)
         if chain:
             return True
     return False
@@ -74,6 +71,62 @@ def _completes_progression(mask, t, k, max_d):
     return False
 
 
+def _precompute_prefix_masks(n, k, max_d):
+    """For each x in 1..n, precompute bitmasks of all (k-1)-element prefixes ending at x."""
+    table = [()] * (n + 1)
+    for x in range(1, n + 1):
+        limit = (x - 1) // (k - 1)
+        if max_d is not None:
+            limit = min(limit, max_d)
+        masks = []
+        for d in range(1, limit + 1):
+            pm = 0
+            for j in range(1, k):
+                pm |= 1 << (x - 1 - j * d)
+            masks.append(pm)
+        table[x] = tuple(masks)
+    return table
+
+
+def _search_fixed_n(n, prev_masks, caps):
+    """Exact maximum size and witness on {1..n} using certified suffix caps[0..n-1]."""
+    best = caps[n - 1] if n > 1 and len(caps) >= n else 0
+    best_witness = ()
+    chosen: list[int] = []
+
+    def search(t: int, mask: int) -> None:
+        nonlocal best, best_witness
+        cur = len(chosen)
+        if cur > best:
+            best = cur
+            best_witness = tuple(chosen)
+        rem = n - t + 1
+        if rem <= 0:
+            return
+        cap_rem = caps[rem] if rem < len(caps) else rem
+        if cur + cap_rem <= best:
+            return
+        for x in range(t, n + 1):
+            tail = n - x
+            cap_tail = caps[tail] if tail < len(caps) else tail
+            if cur + 1 + cap_tail <= best:
+                break
+            bad = False
+            for pm in prev_masks[x]:
+                if (mask & pm) == pm:
+                    bad = True
+                    break
+            if bad:
+                continue
+            chosen.append(x)
+            search(x + 1, mask | (1 << (x - 1)))
+            chosen.pop()
+
+    # First try beating caps[n-1]; if none beats it, witness is inherited from n-1.
+    search(1, 0)
+    return best, best_witness
+
+
 def max_size(n, k, max_d=None):
     """Exact maximum size of a k-AP-free subset of {1..n}.
 
@@ -83,29 +136,25 @@ def max_size(n, k, max_d=None):
         raise ValueError("k must be at least 2")
     if n < 1:
         return 0, ()
-    best = 0
-    best_witness = ()
-    chosen = []
 
-    def search(t, mask):
-        nonlocal best, best_witness
-        if len(chosen) > best:
-            best = len(chosen)
-            best_witness = tuple(chosen)
-        if len(chosen) + (n - t + 1) <= best:
-            return
-        for x in range(t, n + 1):
-            if len(chosen) + 1 + (n - x) <= best:
-                break
-            new_mask = mask | (1 << (x - 1))
-            if _completes_progression(new_mask, x, k, max_d):
-                continue
-            chosen.append(x)
-            search(x + 1, new_mask)
-            chosen.pop()
+    prev_masks = _precompute_prefix_masks(n, k, max_d)
 
-    search(1, 0)
-    return best, best_witness
+    # For small n, direct single-pass search with precomputed bitmasks is instantaneous.
+    if n <= 14:
+        best, witness = _search_fixed_n(n, prev_masks, [0])
+        return best, witness
+
+    # For larger n, build exact suffix caps inductively (translation invariance).
+    caps = [0]
+    best_witness: tuple[int, ...] = ()
+    for m in range(1, n + 1):
+        val, w = _search_fixed_n(m, prev_masks, caps)
+        if w:
+            best_witness = w
+            caps.append(val)
+        else:
+            caps.append(caps[-1])
+    return caps[n], best_witness
 
 
 def main(argv=None):

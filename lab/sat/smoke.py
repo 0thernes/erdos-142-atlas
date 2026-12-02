@@ -70,9 +70,13 @@ def _size(value):
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     quiet = "--quiet" in argv
+    certify = "--certify" in argv
     data = json.loads((HERE / "instances.json").read_text(encoding="utf-8"))
     instances = data["instances"]
     engine_note = "python-sat" if solve.pysat_available() else "stdlib DPLL"
+    if certify and not solve.pysat_available():
+        print("ERROR: --certify requires python-sat", file=sys.stderr)
+        return 1
 
     header = ("k", "N", "expected", "SAT", "brute force", "engine", "sec")
     print("%-3s %-5s %-9s %-4s %-12s %-12s %s" % header)
@@ -85,19 +89,29 @@ def main(argv=None) -> int:
 
         start = time.time()
         with _quiet_solver():
-            sat_size, _model, engine = solve.max_size_sat(n, k, max_d)
+            if certify:
+                sat_size, sat_witness, engine, rep = solve.certify_max_size_sat(n, k, max_d)
+                if not rep.get("valid"):
+                    failures.append((k, n, expected, sat_size, -1))
+            else:
+                sat_size, sat_witness, engine = solve.max_size_sat(n, k, max_d)
         sat_seconds = time.time() - start
 
         start = time.time()
-        brute_size = _size(bruteforce.max_size(n, k, max_d))
+        brute_val = bruteforce.max_size(n, k, max_d)
+        brute_size = _size(brute_val)
         brute_seconds = time.time() - start
 
-        agree = sat_size == brute_size == expected
+        agree = (
+            sat_size == brute_size == expected
+            and bruteforce.is_ap_free(sat_witness, k, max_d)
+        )
         if not agree:
             failures.append((k, n, expected, sat_size, brute_size))
         if not quiet:
+            suffix = "+DRAT" if certify else ""
             print("%-3d %-5d %-9d %-4d %-12d %-12s %.2f"
-                  % (k, n, expected, sat_size, brute_size, engine,
+                  % (k, n, expected, sat_size, brute_size, engine + suffix,
                      sat_seconds + brute_seconds))
 
     print("SAT starter kit: %d instances, engine %s, %d disagreement(s)"

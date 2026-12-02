@@ -155,6 +155,30 @@ function Format-Bytes([int64]$Bytes) {
   return ('{0:N1} GiB' -f ($Bytes / 1GB))
 }
 
+function Start-LocalProcess {
+  param(
+    [string]$File,
+    [string[]]$ArgumentList,
+    [string]$WorkingDirectory,
+    [string]$OutFile,
+    [string]$ErrFile
+  )
+  # Start-Process resolves -WorkingDirectory as a wildcard path, so the Z: checkout path
+  # (which contains [ and ]) never resolves. Set the location literally and let the
+  # child process inherit it instead.
+  $pushed = $false
+  if ($WorkingDirectory) {
+    Push-Location -LiteralPath $WorkingDirectory
+    $pushed = $true
+  }
+  try {
+    return Start-Process -FilePath $File -ArgumentList $ArgumentList -NoNewWindow -PassThru `
+      -RedirectStandardOutput $OutFile -RedirectStandardError $ErrFile
+  } finally {
+    if ($pushed) { Pop-Location }
+  }
+}
+
 function Invoke-GitTimed {
   param(
     [string[]]$GitArgs,
@@ -163,12 +187,12 @@ function Invoke-GitTimed {
   if ($TimeoutSec -le 0) { $TimeoutSec = $GitTimeoutSec }
   if (-not $script:LogDir) { throw 'internal: log directory is not set' }
   $stamp = [guid]::NewGuid().ToString('N')
-  $outFile = Join-Path $script:LogDir ("git-{0}.out" -f $stamp)
-  $errFile = Join-Path $script:LogDir ("git-{0}.err" -f $stamp)
+  $outFile = Join-Path $script:ScratchDir ("git-{0}.out" -f $stamp)
+  $errFile = Join-Path $script:ScratchDir ("git-{0}.err" -f $stamp)
   $all = @('-c', 'core.fsmonitor=false', '-c', 'core.preloadIndex=true', '-c', 'gc.auto=0') + $GitArgs
   Write-SyncLog ('git {0}' -f ($GitArgs -join ' '))
-  $proc = Start-Process -FileName 'git' -ArgumentList $all -WorkingDirectory $script:RepoFull `
-    -RedirectStandardOutput $outFile -RedirectStandardError $errFile -NoNewWindow -PassThru
+  $proc = Start-LocalProcess -File 'git' -ArgumentList $all -WorkingDirectory $script:RepoFull `
+    -OutFile $outFile -ErrFile $errFile
   if (-not $proc.WaitForExit($TimeoutSec * 1000)) {
     try { $proc.Kill() } catch { $null = $_ }
     throw ('git timed out after {0}s (Z: hang guard): git {1}' -f $TimeoutSec, ($GitArgs -join ' '))
@@ -214,10 +238,10 @@ function Invoke-Logged {
   Write-SyncLog ('{0} {1}' -f $File, ($ArgList -join ' '))
   if ($DryRun) { return 0 }
   $stamp = [guid]::NewGuid().ToString('N')
-  $outFile = Join-Path $script:LogDir ("cmd-{0}.out" -f $stamp)
-  $errFile = Join-Path $script:LogDir ("cmd-{0}.err" -f $stamp)
-  $proc = Start-Process -FileName $File -ArgumentList $ArgList -WorkingDirectory $WorkingDirectory `
-    -RedirectStandardOutput $outFile -RedirectStandardError $errFile -NoNewWindow -PassThru
+  $outFile = Join-Path $script:ScratchDir ("cmd-{0}.out" -f $stamp)
+  $errFile = Join-Path $script:ScratchDir ("cmd-{0}.err" -f $stamp)
+  $proc = Start-LocalProcess -File $File -ArgumentList $ArgList -WorkingDirectory $WorkingDirectory `
+    -OutFile $outFile -ErrFile $errFile
   $proc.WaitForExit()
   $stdout = ''
   $stderr = ''
@@ -279,11 +303,11 @@ function Get-ReleaseTag {
 function Invoke-Gh {
   param([string[]]$ArgList)
   $stamp = [guid]::NewGuid().ToString('N')
-  $outFile = Join-Path $script:LogDir ("gh-{0}.out" -f $stamp)
-  $errFile = Join-Path $script:LogDir ("gh-{0}.err" -f $stamp)
+  $outFile = Join-Path $script:ScratchDir ("gh-{0}.out" -f $stamp)
+  $errFile = Join-Path $script:ScratchDir ("gh-{0}.err" -f $stamp)
   Write-SyncLog ('gh {0}' -f ($ArgList -join ' '))
-  $proc = Start-Process -FileName 'gh' -ArgumentList $ArgList -WorkingDirectory $script:RepoFull `
-    -RedirectStandardOutput $outFile -RedirectStandardError $errFile -NoNewWindow -PassThru
+  $proc = Start-LocalProcess -File 'gh' -ArgumentList $ArgList -WorkingDirectory $script:RepoFull `
+    -OutFile $outFile -ErrFile $errFile
   if (-not $proc.WaitForExit(120000)) {
     try { $proc.Kill() } catch { $null = $_ }
     return 'gh timed out after 120s'
@@ -356,6 +380,13 @@ $script:LogDir = Join-Path $script:RepoFull '.tmp\local-sync'
 if (-not (Test-Path -LiteralPath $script:LogDir)) {
   New-Item -ItemType Directory -Path $script:LogDir -Force | Out-Null
 }
+# Start-Process resolves -RedirectStandardOutput with wildcard rules and the Z:
+# checkout path contains [ and ], so the per-command capture files go to a scratch
+# directory outside the repository. The summary log stays under .tmp/local-sync.
+$script:ScratchDir = Join-Path $env:TEMP 'erdos142-local-sync'
+if (-not (Test-Path -LiteralPath $script:ScratchDir)) {
+  New-Item -ItemType Directory -Path $script:ScratchDir -Force | Out-Null
+}
 $stampFile = (Get-PacificStamp) -replace '[: ]', '-' -replace 'US-Pacific', 'PT'
 $script:LogPath = Join-Path $script:LogDir ('local-sync-{0}.log' -f $stampFile)
 Write-SyncLog ('local-sync start; repo={0} dryRun={1} lean={2} certs={3} release={4}' -f $script:RepoFull, [bool]$DryRun, [bool]$Lean, [bool]$Certs, $Release) 'White'
@@ -375,10 +406,10 @@ if (Test-Cmd 'git') {
   exit 2
 }
 if (Test-Cmd 'gh') {
-  $authOut = Join-Path $script:LogDir 'gh-auth.out'
-  $authErr = Join-Path $script:LogDir 'gh-auth.err'
-  $auth = Start-Process -FileName 'gh' -ArgumentList @('auth', 'status') -WorkingDirectory $script:RepoFull `
-    -RedirectStandardOutput $authOut -RedirectStandardError $authErr -NoNewWindow -PassThru
+  $authOut = Join-Path $script:ScratchDir 'gh-auth.out'
+  $authErr = Join-Path $script:ScratchDir 'gh-auth.err'
+  $auth = Start-LocalProcess -File 'gh' -ArgumentList @('auth', 'status') -WorkingDirectory $script:RepoFull `
+    -OutFile $authOut -ErrFile $authErr
   $auth.WaitForExit()
   $authText = ''
   foreach ($f in @($authOut, $authErr)) {
@@ -587,13 +618,24 @@ Write-SyncLog $runs
 
 Write-Host ''
 Write-Host '---- latest release ----'
-$rel = Invoke-Gh @('release', 'view', '--json', 'tagName,url,publishedAt,targetCommitish,name', '--jq', '.name + " " + .tagName + " " + .url + " target=" + .targetCommitish + " published=" + .publishedAt')
+$relJson = Invoke-Gh @('release', 'view', '--json', 'tagName,url,publishedAt,targetCommitish,name')
+$rel = $relJson
+try {
+  $relObj = $relJson | ConvertFrom-Json
+  $rel = ('{0} {1} {2} target={3} published={4}' -f $relObj.name, $relObj.tagName, $relObj.url, $relObj.targetCommitish, $relObj.publishedAt)
+} catch { }
 Write-Host $rel
 Write-SyncLog $rel
 
 Write-Host ''
 Write-Host '---- repository About ----'
-$about = Invoke-Gh @('repo', 'view', '--json', 'description,homepageUrl,url,repositoryTopics', '--jq', '"url: " + .url + "\nhomepage: " + .homepageUrl + "\ndescription: " + .description + "\ntopics: " + ([.repositoryTopics[].name] | join(","))')
+$aboutJson = Invoke-Gh @('repo', 'view', '--json', 'description,homepageUrl,url,repositoryTopics')
+$about = $aboutJson
+try {
+  $aboutObj = $aboutJson | ConvertFrom-Json
+  $topicNames = @($aboutObj.repositoryTopics | ForEach-Object { $_.name }) -join ','
+  $about = ("url: {0}`nhomepage: {1}`ndescription: {2}`ntopics: {3}" -f $aboutObj.url, $aboutObj.homepageUrl, $aboutObj.description, $topicNames)
+} catch { }
 Write-Host $about
 Write-SyncLog $about
 Add-Step 'GitHub status' 'PASS' 'ran gh run list, latest release, and About (read-only)'

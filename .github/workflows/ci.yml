@@ -103,7 +103,8 @@ jobs:
       - name: Run the SAT starter kit and the static indexes
         run: |
           python -B -m unittest discover -s lab/sat -v
-          python -B lab/sat/smoke.py
+          python -B lab/sat/smoke.py --certify
+          python -B lab/sat/certify_suite.py --check
           python -B scripts/directory_counts.py --check
           python -B -m unittest discover -s scripts -p test_documented_commands.py
       - name: Run tests
@@ -221,6 +222,7 @@ jobs:
         run: |
           python -B -m unittest discover -s scripts -p test_repo_checklist.py
           python -B -m unittest discover -s scripts -p test_source_inventory.py
+          python -B -m unittest discover -s scripts -p test_audit_secret_scan.py
       - name: Informational
         run: echo "CI is informational; a red run is a finding, not a barrier."
 
@@ -284,7 +286,17 @@ jobs:
           lake env leanchecker Period78
           python -B ../lab/cutoff22-23-55/check_lean_replay.py .lake/build/bin/cutoff22_replay
           lake env leanchecker GapHistory
+          lake env leanchecker StrictPrefixReduction
+          lake env leanchecker OppositeRegime
+          lake env leanchecker SheraliAdams1
+          lake env leanchecker SheraliAdams1Certs
+          lake env leanchecker PSDSeparationTheory
+          lake env leanchecker PSDSeparation
+          lake env leanchecker MaxCardBitmask
+          lake env leanchecker SA2DualSoundness
           lake env lean -DwarningAsError=true GapHistory.lean
+          lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean
+          if lake env lean NegativeTamperTest.lean; then echo "ERROR: root tamper test unexpectedly passed"; exit 1; else echo "OK: root NegativeTamperTest rejected as required"; fi
           lake env lean -DwarningAsError=true VerifyAxioms.lean > "$RUNNER_TEMP/formula-axioms.txt"
           diff -u ../lab/out/lean_axioms.log "$RUNNER_TEMP/formula-axioms.txt"
       - name: Check frontier theorems, axiom reports and a false walk claim

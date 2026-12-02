@@ -10,12 +10,12 @@ The diagram shows the structure. The sizes are generated from the Git index by `
 flowchart LR
   R["erdos-142-atlas"]
   R --> A["Canonical atlas<br/>ATLAS.md, CLAIMS.md, FINDINGS.tsv,<br/>BOUND_ZOO.csv, ZONES.csv, PORTALS.csv,<br/>LEAN_WILLS.md"]
-  R --> L["lab/<br/>experiments, verifiers, tests,<br/>lab/sat/ CDCL+RUP, lab/z64_control/"]
+  R --> L["lab/<br/>experiments, verifiers, tests,<br/>lab/sat/ CDCL+RUP+DRAT, lab/z64_control/"]
   R --> S["seats/<br/>one findings file per seat,<br/>seats/opus/ holds the Opus seat projection"]
   R --> D["Seat dossiers<br/>grok-dossier/, neon4-dossier/,<br/>opus-dossier/, mcode-lab/, google-ai-search/"]
   R --> P["papers/<br/>suite/ P1-P5, local-density/"]
   R --> W["white-paper/<br/>academic edition, 10 formats plus ZIP"]
-  R --> LN["lean/<br/>Lake project: cutoffs, frontier,<br/>MakerBreaker3AP, Order64Abelian"]
+  R --> LN["lean/<br/>Lake project: cutoffs, frontier,<br/>MakerBreaker3AP, Order64Abelian,<br/>StrictPrefix, SA1/PSD, MaxCardBitmask, SA2"]
   R --> SC["scripts/<br/>generators, gates, manifests,<br/>local-sync.ps1 / local-sync.sh"]
   R --> DOC["docs/<br/>standard documents, notation, ADRs,<br/>LEAN_INDEX.md, LEAN_FENCE.tsv"]
   R --> PR["Prior work kept in place<br/>erdos142-opus-computation/, erdos142-codex-computation/,<br/>research_notes/, tsotchke/"]
@@ -68,14 +68,14 @@ flowchart LR
     num["numerical SDP<br/>Prop 5.14 (L_2 equalities)"]
     rk["finite r_k, f_{k,D}, s_3, Z_64"]
   end
-  fin --> core["core Lean, decide + kernel<br/>grok-dossier/lean-core/GrokFinite.lean<br/>lean/MakerBreaker3AP.lean, lean/Order64Abelian.lean"]
-  str --> ml["Lean + Mathlib proofs<br/>grok-dossier/lean-ci/proofs/"]
+  fin --> core["core Lean, decide + kernel<br/>grok-dossier/lean-core/GrokFinite.lean<br/>lean/MakerBreaker3AP.lean, Order64Abelian.lean,<br/>OppositeRegime.lean, MaxCardBitmask.lean"]
+  str --> ml["Lean + Mathlib proofs<br/>grok-dossier/lean-ci/proofs/<br/>plus lean/StrictPrefixReduction.lean"]
   cert --> cpp["C++ verifiers & order-64 census<br/>grok-dossier/lab/prefix_cert/, lab/z64_control/"]
   sa --> py["exact-rational Python verifiers<br/>lab/astra_sa_blocks/, lab/astra_psd_onset/"]
   sa --> ml
-  sa --> neon["neon4-dossier/lean (SA/PSD kernel proofs)"]
+  sa --> neon["zero-Mathlib SA/PSD kernel proofs<br/>lean/SheraliAdams1Certs.lean, PSDSeparation.lean,<br/>SA2DualSoundness.lean, neon4-dossier/lean/"]
   num --> fp["Clarabel SDP numerics (L_2(17,19,23) rational certs)"]
-  rk --> sat["SAT proofs: cake_lpr + lab/sat/verify_rup.py<br/>grok-dossier/lab/verified_sat/, lab/sat/"]
+  rk --> sat["SAT proofs: cake_lpr + lab/sat/drup.py & verify_rup.py<br/>grok-dossier/lab/verified_sat/, lab/sat/"]
   core --> ci1["CI: grok-lean-core & lean/"]
   ml --> ci2["CI: grok-lean-mathlib"]
 ```
