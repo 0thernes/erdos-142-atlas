@@ -201,7 +201,7 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
         (29, 36, "10/37", "10/37", "ASB12"),
         (37, 38, "10/39", "10/39", "ASB13"),
         (39, 51, "3/13", "3/13", "ASB14"),
-        (52, 64, "14/65", "11/48", "NW6B1"),
+        (52, 64, "14/65", "14/65", "NW11B1"),
     ]
     for lo, hi, low, high, zid in spec3:
         row = z.get(zid)
@@ -232,12 +232,12 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
         row = z[zid]
         _zoo_has(row, value)
         seg(4, lo, hi, value, value, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
-    # D = 27..34: a period-35 lower bound and the inherited affine upper bound; open in between.
-    row = z.get("AST427B")
+    # D = 27..34: exact 2/5 plateau certified by Rust/Go checkpoints and 5-kernel Lean Cutoff27Plateau.
+    row = z.get("NW11B2")
     if row is None:
-        raise SystemExit("BOUND_ZOO.csv is missing AST427B")
-    _zoo_has(row, "2/5", "11/27")
-    seg(4, 27, 34, "2/5", "11/27", "BOUND_ZOO.csv", "AST427B", row["label"], row["author_year"])
+        raise SystemExit("BOUND_ZOO.csv is missing NW11B2")
+    _zoo_has(row, "2/5", "2/5")
+    seg(4, 27, 34, "2/5", "2/5", "BOUND_ZOO.csv", "NW11B2", row["label"], row["author_year"])
 
     # k = 5.
     for d in (5, 6):
@@ -245,7 +245,7 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
             "grok-dossier/beta_ladder/k_ladder.json", "computer-assisted",
             "Raff–Zeilberger (D = 5); MCode (MCB03); Grok replay" if d == 6 else
             "Raff–Zeilberger table; Grok replay")
-    for lo, hi, low, high, zid in ((7, 24, "16/25", "16/25", "K5B7"), (25, 25, "5/9", "5/8", "K5B25")):
+    for lo, hi, low, high, zid in ((7, 24, "16/25", "16/25", "K5B7"), (25, 26, "5/9", "3/5", "NW11B3")):
         row = z[zid]
         _zoo_has(row, low, high)
         seg(5, lo, hi, low, high, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
@@ -359,7 +359,7 @@ def svg_ladder(lad: dict[int, list[dict]]) -> str:
     out = ['<figure class="cd-fig"><svg class="cd-dgm" viewBox="0 0 %d %d" role="img" aria-labelledby="lad-t lad-d">'
            '<title id="lad-t">Bounded-difference ladder for k = 3 and k = 4</title>'
            '<desc id="lad-d">Step plot of the limiting density against the cutoff D. The three-term '
-           'curve falls from 2/3 at D = 1 to 3/13 at D = 51, with an enclosure from D = 52 to 64. '
+           'curve falls from 2/3 at D = 1 to 14/65 across D = 52 to 64. '
            'The four-term curve falls from 3/4 at D = 1 to 11/27 at D = 23 to 26, with an enclosure from D = 27 to 34.</desc>' % (w, h)]
     for v in (0.0, 0.2, 0.4, 0.6, 0.8):
         out.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" class="cd-grid"/>' % (l, w - r, Y(v), Y(v)))

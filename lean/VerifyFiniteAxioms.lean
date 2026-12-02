@@ -31,6 +31,21 @@ import LeanLRAT
 import Order64LRAT
 import Lasserre2Cert
 import SA2DualSoundness
+import SheraliAdamsHierarchyBarrier
+import Cutoff27Plateau
+import Cutoff52Plateau
+import Cutoff5_25
+import HeisenbergH5
+import SheraliAdamsBarrier
+import Cutoff65Plateau
+import Cutoff69Plateau
+import SA2CertsKernel
+import K6RothEscape
+import SAHierarchyBlindness
+import GeneralCompression
+import HigherCutoffsFrontier
+import Exponent4GroupBound
+import Z4RankObstruction
 
 -- These reports distinguish core reductions from the classical foundations of the general lemmas.
 #print axioms Cutoff19Plateau.admissible
@@ -205,3 +220,122 @@ import SA2DualSoundness
 #print axioms Lasserre2Cert.lasserre2_ge_half_le_16
 #print axioms Lasserre2Cert.lasserre2_below_half_all_ge_17
 #print axioms Lasserre2Cert.lasserre2_limiting_density_23
+
+-- Tier-A Q7 all-level Sherali-Adams barrier on H_k(N), Tier-B Q6 [6/13, 1137/2423] sandwich, and Z_7 exact 6/13
+#print axioms SheraliAdamsHierarchyBarrier.sa_full_all_level_barrier
+#print axioms SheraliAdamsHierarchyBarrier.sa_rounds_needed_for_density
+#print axioms SheraliAdamsHierarchyBarrier.ufull_six_thirteenths_lower
+#print axioms SheraliAdamsHierarchyBarrier.ufull_ti_dual_sound
+#print axioms SheraliAdamsHierarchyBarrier.ufull_ti_upper_W8
+#print axioms SheraliAdamsHierarchyBarrier.ufull_ti_upper_W24
+#print axioms SheraliAdamsHierarchyBarrier.ufull_ti_upper_W36
+#print axioms SheraliAdamsHierarchyBarrier.q6_two_sided_limit_sandwich
+#print axioms SheraliAdamsHierarchyBarrier.ufull_Z7_exact_six_thirteenths
+
+-- Neon4 v0.14.0 breakthroughs: Four27 (27..34 = 2/5), Triple52 (52..64 = 14/65), Five25 ([5/9, 3/5]), H_5 = 42, SA_t 2-moment improvement
+#print axioms Cutoff27Plateau.upper_of_checkpoints
+#print axioms Cutoff27Plateau.exact_of_checkpoints
+#print axioms Cutoff27Plateau.intercept_sharp
+#print axioms Cutoff27Plateau.drop_from_cutoff26
+#print axioms Cutoff27Plateau.no_period_attains_11_27
+#print axioms Cutoff52Plateau.step_compress3
+#print axioms Cutoff52Plateau.affine_of_blocks3
+#print axioms Cutoff52Plateau.exact_of_checkpoints
+#print axioms Cutoff52Plateau.triple52_of_checkpoints
+#print axioms Cutoff52Plateau.intercept_sharp
+#print axioms Cutoff52Plateau.drop_from_cutoff51
+#print axioms Cutoff5_25.all_words5_of_tree
+#print axioms Cutoff5_25.upper_of_tree
+#print axioms Cutoff5_25.bracket_25_26
+#print axioms Cutoff5_25.intercept_sharp
+#print axioms HeisenbergH5.h5_iff_ag35
+#print axioms HeisenbergH5.witnessAG42_is_3cap
+#print axioms HeisenbergH5.witnessH5_42_valid
+#print axioms HeisenbergH5.cap43_has_plane_ge_10
+#print axioms HeisenbergH5.ag35_max_le_42
+#print axioms HeisenbergH5.h5_exact_42
+#print axioms SheraliAdamsBarrier.sa_t_integrality_gap_all_k
+#print axioms SheraliAdamsBarrier.sa_t_k3_formula
+#print axioms SheraliAdamsBarrier.sa1_general_k_lower
+#print axioms SheraliAdamsBarrier.sa2_full_six_thirteenths
+#print axioms SheraliAdamsBarrier.beats_uniform_k3
+#print axioms SheraliAdamsBarrier.beats_uniform_round1
+
+-- Neon4 Wave 10 breakthroughs: Cutoff65Plateau (D=65..68 = 14/69), Unconditional T5.13 + N=40 record, Unconditional K6RothEscape (k=6 D=1..6 + D=5 escape)
+#print axioms Cutoff52Plateau.upper_of_checkpoints_compact
+#print axioms Cutoff52Plateau.exact_of_checkpoints_compact
+#print axioms Cutoff65Plateau.modular
+#print axioms Cutoff65Plateau.admissible
+#print axioms Cutoff65Plateau.prefix_lower
+#print axioms Cutoff65Plateau.cutoff69_prefix_iff
+#print axioms Cutoff65Plateau.upper_of_checkpoints
+#print axioms Cutoff65Plateau.exact_of_checkpoints
+#print axioms Cutoff65Plateau.intercept_sharp
+#print axioms Cutoff65Plateau.drop_from_cutoff64
+#print axioms Cutoff65Plateau.no_period_above_14_69
+#print axioms Cutoff69Plateau.modular
+#print axioms Cutoff69Plateau.admissible
+#print axioms Cutoff69Plateau.prefix_lower
+#print axioms Cutoff69Plateau.cutoff85_prefix_iff
+#print axioms Cutoff69Plateau.upper_of_checkpoints
+#print axioms Cutoff69Plateau.exact_of_checkpoints
+#print axioms Cutoff69Plateau.intercept_sharp
+#print axioms Cutoff69Plateau.drop_from_cutoff68
+#print axioms Cutoff69Plateau.no_period_above_1_5
+#print axioms SA2CertsKernel.sa2Full_raw_10
+#print axioms SA2CertsKernel.sa2Full_raw_12
+#print axioms SA2CertsKernel.sa2Full_raw_17
+#print axioms SA2CertsKernel.sa2Full_raw_26
+#print axioms SA2CertsKernel.sa2Full_raw_40
+#print axioms SA2CertsKernel.sa2Full_below_half_unconditional
+#print axioms SA2CertsKernel.sa2Full_limiting_density_26
+#print axioms SA2CertsKernel.sa2Full_limiting_density_40
+#print axioms SA2CertsKernel.record_40_strictly_beats_26
+#print axioms SA2CertsKernel.thm_5_13_unconditional
+#print axioms K6RothEscape.affine_bound_of_bst_k6
+#print axioms K6RothEscape.density_k6_D1
+#print axioms K6RothEscape.density_k6_D2_to_D4
+#print axioms K6RothEscape.density_k6_D5
+#print axioms K6RothEscape.density_k6_D6
+#print axioms K6RothEscape.max_cyclic_density_k6_ge_6
+#print axioms K6RothEscape.k6_d5_roth_escape
+#print axioms K6RothEscape.k6_d7_period50_lower
+#print axioms K6RothEscape.resK6D7_has_step8_ap
+
+-- Chained frontier proofs (SAHierarchyBlindness / E34, GeneralCompression, HigherCutoffsFrontier, Exponent4GroupBound, Z4RankObstruction)
+#print axioms SAHierarchyBlindness.sa2Feasible_vacuity_4_over_7
+#print axioms SAHierarchyBlindness.sa2Feasible_blocks_absurd
+#print axioms SAHierarchyBlindness.sa2Full_symmetric_opt_6_over_13
+#print axioms SAHierarchyBlindness.sa_general_level_blindness
+#print axioms GeneralCompression.step_compress_all_k
+#print axioms GeneralCompression.legal_iff_not_blocked_all_k
+#print axioms GeneralCompression.k3_blocked_shift_formula
+#print axioms GeneralCompression.compressed_potential_sound_all_k
+#print axioms HigherCutoffsFrontier.word123_free_7
+#print axioms HigherCutoffsFrontier.word412_free_8
+#print axioms HigherCutoffsFrontier.word112_free_9
+#print axioms HigherCutoffsFrontier.word26_free_10
+#print axioms HigherCutoffsFrontier.word60_free_11
+#print axioms HigherCutoffsFrontier.word123_step8_escape
+#print axioms HigherCutoffsFrontier.word412_step9_escape
+#print axioms HigherCutoffsFrontier.word112_step10_escape
+#print axioms HigherCutoffsFrontier.word26_step11_escape
+#print axioms HigherCutoffsFrontier.word60_step12_escape
+#print axioms HigherCutoffsFrontier.tamper_mask123_rejected
+#print axioms HigherCutoffsFrontier.frontier_rational_identities
+#print axioms HigherCutoffsFrontier.beta6_7_isDensity
+#print axioms HigherCutoffsFrontier.beta6_8_isDensity
+#print axioms HigherCutoffsFrontier.beta6_9_isDensity
+#print axioms HigherCutoffsFrontier.beta6_10_isDensity
+#print axioms HigherCutoffsFrontier.beta6_11_lower_all_n
+#print axioms Exponent4GroupBound.exponent4_abelian_upper
+#print axioms Exponent4GroupBound.exact_Z4xZ4xZ4
+#print axioms Exponent4GroupBound.upper_Z4_4_136
+#print axioms Exponent4GroupBound.upper_Z2_6_algebraic
+#print axioms Exponent4GroupBound.upper_Z2_4xZ4_algebraic
+#print axioms Exponent4GroupBound.upper_Z2_2xZ4_2_algebraic
+#print axioms Z4RankObstruction.no_skew_tournament_ge_4
+#print axioms Z4RankObstruction.z4Pow_upper
+#print axioms Z4RankObstruction.z4Pow_strict_drop_ge_4
+#print axioms Z4RankObstruction.upper_Z4Pow4_135
+#print axioms Z4RankObstruction.z4Pow_sharp_dichotomy

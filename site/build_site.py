@@ -426,11 +426,10 @@ def current_status_html() -> str:
         ("\u03b2_4(D) for 23\u201326",
          "%s, %s (%s; register %s)."
          % (b2326["bound"], b2326["type"], b2326["label"], b2326["id"])),
-        ("Four-term cutoffs 27–34", "%s (register %s). The maximum among periods through 81 is 2/5 (AST427PER). The unrestricted values remain open."
-         % (b2734["bound"], b2734["id"])),
+        ("Four-term cutoffs 27–34", "Exact 2/5 across cutoffs 27–34 (computer-assisted + 5-kernel Lean; register NW11B2, closing prior bracket %s and AST427PER). Sharp finite bound 5 f_{4,D}(n) ≤ 2n + 32."
+         % b2734["id"]),
         ("\u03b2_3 ladder",
-         "Exact through D = 51 (computer-assisted; register %s). At D = 52 the window is "
-         "14/65 \u2264 \u03b2_3(D) \u2264 11/48 (register %s)."
+         "Exact through D = 64: \u03b2_3(52\u201364) = 14/65 (computer-assisted + 5-kernel Lean; register NW11B1, extending %s and closing prior bracket %s). Next open cutoff D = 65."
          % (b351["id"], b352["id"])),
         ("k = 3 literature",
          "The refereed Kelley–Meka bound gives a lower endpoint of 1/12 for the defect exponent. "

@@ -1,0 +1,98 @@
+# Five-Kernel / Six-Run Independent Verification Audit (Lean 4.35.0, Zero Mathlib)
+Toolchain: C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin
+Modules (5): Cutoff27Plateau, Cutoff52Plateau, Cutoff5_25, HeisenbergH5, SheraliAdamsBarrier
+Audited theorems: 33
+
+## 1. Default Kernel (`lake build`)
+  lake build Cutoff27Plateau: rc=0 (0.27s)
+  lake build Cutoff52Plateau: rc=0 (0.37s)
+  lake build Cutoff5_25: rc=0 (0.30s)
+  lake build HeisenbergH5: rc=0 (0.26s)
+  lake build SheraliAdamsBarrier: rc=0 (0.26s)
+  lake build VerifyFiniteAxioms: rc=0 (0.28s)
+  lake build replay_blocks_27: rc=0 (0.39s)
+
+## 2. Verbatim `#print axioms` Check (`VerifyFiniteAxioms.lean`)
+  VerifyFiniteAxioms.lean: rc=0 (8.05s)
+  'Cutoff27Plateau.upper_of_checkpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Cutoff27Plateau.exact_of_checkpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Cutoff27Plateau.intercept_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Cutoff27Plateau.drop_from_cutoff26' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Cutoff27Plateau.no_period_attains_11_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Cutoff52Plateau.step_compress3' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Cutoff52Plateau.affine_of_blocks3' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Cutoff52Plateau.exact_of_checkpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Cutoff52Plateau.triple52_of_checkpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Cutoff52Plateau.intercept_sharp' depends on axioms: [propext, Quot.sound]
+  'Cutoff52Plateau.drop_from_cutoff51' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Cutoff5_25.all_words5_of_tree' depends on axioms: [propext, Quot.sound]
+  'Cutoff5_25.upper_of_tree' depends on axioms: [propext, Quot.sound]
+  'Cutoff5_25.bracket_25_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Cutoff5_25.intercept_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'HeisenbergH5.h5_iff_ag35' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'HeisenbergH5.witnessAG42_is_3cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'HeisenbergH5.witnessH5_42_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'HeisenbergH5.cap43_has_plane_ge_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'HeisenbergH5.ag35_max_le_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'HeisenbergH5.h5_exact_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SheraliAdamsBarrier.sa_t_integrality_gap_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SheraliAdamsBarrier.sa_t_k3_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SheraliAdamsBarrier.sa1_general_k_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SheraliAdamsBarrier.sa2_full_six_thirteenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SheraliAdamsBarrier.beats_uniform_k3' depends on axioms: [propext, Quot.sound]
+  'SheraliAdamsBarrier.beats_uniform_round1' depends on axioms: [propext, Quot.sound]
+
+## 3. Five-Kernel / Six-Run Independent Matrix (lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda)
+### Module `Cutoff27Plateau` (5 targets)
+  [2/6] leanchecker:           rc=0 (61.76s) 
+  [3/6] leanchecker-paranoid:  rc=0 (8.77s) 
+  [exp] leanexport (10,141,426 B): rc=0 (4.71s) 
+  [4/6] con-leche --verified:  rc=0 (20.20s) con-leche: accepted 2369 declarations (--verified)
+  [5/6] con-ron --verified:    rc=0 (9.26s) con-ron: accepted 2369 declarations (--verified)
+  [6/6] nanoda_bin:            rc=0 (27.33s) Checked 2589 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+### Module `Cutoff52Plateau` (10 targets)
+  [2/6] leanchecker:           rc=0 (35.79s) 
+  [3/6] leanchecker-paranoid:  rc=0 (42.93s) 
+  [exp] leanexport (9,631,469 B): rc=0 (7.69s) 
+  [4/6] con-leche --verified:  rc=0 (53.85s) con-leche: accepted 2356 declarations (--verified)
+  [5/6] con-ron --verified:    rc=0 (12.33s) con-ron: accepted 2356 declarations (--verified)
+  [6/6] nanoda_bin:            rc=0 (20.70s) Checked 2576 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+### Module `Cutoff5_25` (5 targets)
+  [2/6] leanchecker:           rc=0 (28.09s) 
+  [3/6] leanchecker-paranoid:  rc=0 (28.46s) 
+  [exp] leanexport (22,042,301 B): rc=0 (9.45s) 
+  [4/6] con-leche --verified:  rc=0 (22.73s) con-leche: accepted 4055 declarations (--verified)
+  [5/6] con-ron --verified:    rc=0 (14.08s) con-ron: accepted 4055 declarations (--verified)
+  [6/6] nanoda_bin:            rc=0 (23.71s) Checked 4357 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+### Module `HeisenbergH5` (6 targets)
+  [2/6] leanchecker:           rc=0 (54.86s) 
+  [3/6] leanchecker-paranoid:  rc=0 (88.81s) 
+  [exp] leanexport (15,026,569 B): rc=0 (6.71s) 
+  [4/6] con-leche --verified:  rc=0 (48.35s) con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepte
+  [5/6] con-ron --verified:    rc=0 (42.94s) con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 28
+  [6/6] nanoda_bin:            rc=0 (48.46s) Checked 3116 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+### Module `SheraliAdamsBarrier` (7 targets)
+  [2/6] leanchecker:           rc=0 (12.65s) 
+  [3/6] leanchecker-paranoid:  rc=0 (13.36s) 
+  [exp] leanexport (11,779,217 B): rc=0 (9.31s) 
+  [4/6] con-leche --verified:  rc=0 (2.60s) con-leche: accepted 2399 declarations (--verified)
+  [5/6] con-ron --verified:    rc=0 (1.64s) con-ron: accepted 2399 declarations (--verified)
+  [6/6] nanoda_bin:            rc=0 (4.98s) Checked 2697 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+
+## 4. Live Adversarial Negative Tamper Tests (MUST FAIL)
+  NegativeTamperTest.lean: rc=1 (38.72s) [expected != 0 -> PASS]
+  NegativeTamperNeon4.lean: rc=1 (6.74s) [expected != 0 -> PASS]
+
+STATUS: ALL 5 INDEPENDENT LEAN 4.35.0 KERNELS (6 RUNS) + NEGATIVE TAMPER TESTS PASSED (0 ERRORS)

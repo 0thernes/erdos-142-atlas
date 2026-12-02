@@ -7,18 +7,18 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 | id | question | what is known | where |
 |---|---|---|---|
 | Q1 | Erdős #142 itself: an asymptotic formula for $r_k(N)$ for any fixed $k\ge3$ | open. For $k=3$, $(\log N/\log\log N)^{1/6}\ll G_3(N)\ll\sqrt{\log N}$ by Raghavan's preprint (Theorem 1.4) and the Behrend construction. Existence of a limiting exponent remains open. | §2 |
-| Q2 | Is $\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P$ for every $D\ge13$? | observed for $13\le D\le51$ (with A304884 to $P=79$); fails at $D=12$ (Prop. 5.7) | `grok-dossier/beta_ladder/README.md` |
-| Q3 | $\beta_3(52)\in[14/65,\,11/48]$: which? | Neon upper certificate, Astra lower witness | Table 1 |
-| Q4 | What are $\beta_4(D)$ for $27\le D\le34$ and $\beta_5(25)$? | For each of the eight four-term cutoffs the certified interval is $[2/5,11/27]$. The maximum over periods through 81 is $2/5$. The first possible period attaining $11/27$ is 108. Whether any period above 81 improves the lower bound remains open. For five terms the interval is $[5/9,5/8]$. | Table 2 and [P2, §4] |
-| Q5 | The decay rate of $\beta_3(D)$; is $\log(1/\beta_3(D))\asymp\sqrt{\log D}$? | Thm 5.3 ties it to $r_3$; no power law (Thm 5.5); fits on 13 drop points cannot separate $\sqrt{\log D}$ from $\log D$ | §5 |
-| Q6 | $\lim U(N)/N$ for second-round SA | $\le123372457/260000000$ (from $N=26$); no positive lower bound beyond the trivial one is proved | Thm 5.13 |
-| Q7 | Does any fixed level of SA or Lasserre give $o(N)$ on $H_3(N)$? | unknown; a "no" would be an integrality-gap theorem and would explain why relaxations cannot reach #142 | §5 |
+| Q2 | Is $\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P$ for every $D\ge13$? | confirmed through $D=64$ (including exact $\beta_3(52\text{--}64)=14/65$, period 65; fails at $D=12$, Prop. 5.7); $D\ge65$ and general proof remain open | `lab/cutoff52-64/`, `grok-dossier/beta_ladder/README.md` |
+| Q3 | $\beta_3(52\text{--}64)$ (formerly $[14/65,\,11/48]$) | **closed:** $\beta_3(D)=14/65$ for $52\le D\le64$, sharp intercept 466 (`lab/cutoff52-64/`, `lean/Cutoff52Plateau.lean`); next open cutoff is $D=65$ (lower witness $1/5$ through $D=84$) | Table 1 |
+| Q4 | What are $\beta_4(D)$ for $27\le D\le34$ and $\beta_5(25\text{--}26)$? | **Q4a closed:** $\beta_4(D)=2/5$ for $27\le D\le34$, sharp intercept 32 (`lab/cutoff27-34/`, `lean/Cutoff27Plateau.lean`); next open cutoff $D=35$ (lower witness $21/55$ through $D=54$). **Q4b tightened:** $5/9\le\beta_5(25\text{--}26)\le 3/5$, sharp intercept 38, zero checkpoints (`lab/cutoff5-25/`, `lean/Cutoff5_25.lean`). | Table 2 and [P2, §4] |
+| Q5 | The decay rate of $\beta_3(D)$; is $\log(1/\beta_3(D))\asymp\sqrt{\log D}$? | Thm 5.3 ties it to $r_3$; no power law (Thm 5.5); fits on finite drop points cannot separate $\sqrt{\log D}$ from $\log D$ | §5 |
+| Q6 | $\lim U(N)/N$ for second-round SA | narrowed to $[6/13,\,123372457/260000000]$ (width under $0.013$) via 5-kernel `SheraliAdamsBarrier.sa2_full_six_thirteenths` ($U_{\text{full}}(N)\ge 6N/13$) and the $N=26$ dual | Thm 5.13 |
+| Q7 | Does any fixed level of SA or Lasserre give $o(N)$ on $H_3(N)$? | **Sherali–Adams half settled (`proof-checked`):** `lean/SheraliAdamsBarrier.lean` proves $\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N$ for every $t\ge1$ (and $\mathrm{SA}_1(H_k(N))\ge\frac{(k-1)^2}{k^2-k+1}N$ for all $k\ge3$); the **Lasserre/SDP** fixed-level question remains open | §5 |
 | Q8 | $L_2(n)$ for $n\ge18$; a rational certificate for $L_2(17)=8$ | numerical equality $9\le n\le17$; memory limit at 18 | Prop. 5.14 |
 | Q9 | Does top-coefficient log-concavity fail for infinitely many $N$? Is the whole sequence $T(N,\cdot)$ log-concave away from the top? | failures at 58, 59, 63, 64, 65, 74 and none elsewhere among $N\le92$ | Table 6 |
 | Q10 | $\lim s_3(N)/\sqrt N$, if it exists; the order of $s_4(N)$ | $\Theta(\sqrt N)$ for $k=3$; base-5 sandwich for $k=4$ | Thm 5.17 |
 | Q11 | $r_3(N)/r_4(N)\to0$? | Published estimates yield one unidentified $j\le4096$ with zero liminf on the strength of a quantitative upper-density bound. The index $j=3$ and convergence along all lengths remain open. | Prop. 5.8, Cor. 5.9 |
 | Q12 | $r_3(212)\in\{43,44\}$ | Ergezer's hard pocket; the split bound $\min_a r_3(a)+r_3(212-a)=44$ cannot decide it; a time-boxed SAT run (kissat, CaDiCaL, 4 h) was started in v0.5.0 and claims nothing (`grok-dossier/lab/r3_212/`) | [@ergezer2026] |
-| Q13 | 4-AP-free sets in $H_m$ for $m>4$; whether nilpotency helps | order 64 only; control-dependent (E22) | Prop. 5.21 |
+| Q13 | 4-AP-free sets in $H_m$ for $m>4$; whether nilpotency helps | order 64 complete (control-dependent, E22); **$m=5$ closed self-contained:** $\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$ (`lean/HeisenbergH5.lean` + `lab/heisenberg_h5/`); $m\ge7$ open | Prop. 5.21 |
 | Q14 | Maker–Breaker thresholds for $k\ge5$ | $k=3$ exact, $k=4$ one threshold | Prop. 5.22 |
 | Q15 | A non-vacuous formal statement of #142 accepted upstream | patch drafted (`neon4-dossier/upstream-proposal/`), not merged; it still uses `sorry` | Prop. 5.19–5.20 |
 
@@ -63,7 +63,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 * **G2.** Multidimensional analogues (corners), polynomial progressions and the finite-field (cap-set) analogue are mentioned but not studied.
 * **G3.** For $k\ge5$ the atlas has finite values only and no asymptotic commentary beyond the Leng–Sah–Sawhney bounds [@lengsahsawhney2024].
 * **G4.** The Behrend-type construction optimisation (variational constant, digit weights) is numerical exploration with no theorem.
-* **G5.** No integrality-gap lower bound for any relaxation (Q7).
+* **G5.** No fixed-level **Lasserre/SDP** integrality-gap lower bound is yet proved (the linear Sherali–Adams half of Q7 is now proved in `lean/SheraliAdamsBarrier.lean`).
 * **G6.** No experiment tests a hypothesis registered in advance against a held-out range. The closest is the ladder pattern Q2: it was stated at $D\le38$ and stayed consistent through $D=51$, but it was not pre-registered.
 * **G7.** The Google-AI items in GR116 (Klein-bottle sequence, swap graph, bounded-gap sets, smooth-number and digit-reversal variants, golden-ratio near-progressions) remain untested.
 

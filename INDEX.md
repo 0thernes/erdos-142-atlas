@@ -97,7 +97,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Status legend
 
-- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.12.0 on 2026-12-02).
+- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.14.0 on 2026-12-02).
 - `verified` / `proof-checked` / `computer-assisted` — see `AGENTS.md`.
 - `open` - the finding is not resolved; it stays in `FINDINGS.tsv`.
 
