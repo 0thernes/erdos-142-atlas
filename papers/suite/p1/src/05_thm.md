@@ -60,9 +60,9 @@ The exact maximum on 54 sites at cutoff 27 is **18** (computer-assisted). A supp
 
 ## The ratio question
 
-**Proposition 5.8.** Let $\theta$ be such that $r_3(N)\le N\exp(-c(\log N)^{\theta}/L(N))$ with $L(N)=(\log N)^{o(1)}$. If $\lceil\log_2 m\rceil>1/\theta$, then $r_3(N)/r_m(N)\to0$. With $\theta=1/6$ (Raghavan, $L=(\log\log N)^{1/6}$) this holds for $m\ge65$; with $\theta=1/9$ (Bloom–Sisask) for $m\ge513$; with $\theta=1/12$ (Kelley–Meka) for $m\ge4097$.
+**Proposition 5.8.** Fix an integer $m\ge3$ and write $n=\lceil\log_2 m\rceil$. Suppose there are constants $\theta>0$ and $c>0$ and an eventually positive function $L(N)=(\log N)^{o(1)}$ such that $r_3(N)\le N\exp(-c(\log N)^\theta/L(N))$ for all sufficiently large $N$. If $1/n<\theta$, then $r_3(N)/r_m(N)\to0$. With $\theta=1/6$ (Raghavan, $L=(\log\log N)^{1/6}$) this holds for $m\ge65$; with $\theta=1/9$ (Bloom–Sisask) for $m\ge513$; with $\theta=1/12$ (Kelley–Meka) for $m\ge4097$.
 
-*Proof.* Rankin–O'Bryant [@rankin1961; @obryant2011] give $r_m(N)\ge N\exp(-C_m(\log N)^{1/n})$ with $n=\lceil\log_2m\rceil$. Then $\log(r_3/r_m)\le -c(\log N)^\theta/L(N)+C_m(\log N)^{1/n}\to-\infty$ when $1/n<\theta$. For $\theta=1/t$ this means $n\ge t+1$, i.e. $m\ge2^t+1$. $\square$
+*Proof.* Rankin–O'Bryant [@rankin1961; @obryant2011] give $r_m(N)\ge N\exp(-C_m(\log N)^{1/n})$ with $n=\lceil\log_2m\rceil$. Then $\log(r_3/r_m)\le -c(\log N)^\theta/L(N)+C_m(\log N)^{1/n}\to-\infty$ when $1/n<\theta$. For $\theta=1/t$ with $t$ a positive integer, this means $n\ge t+1$, i.e. $m\ge2^t+1$. $\square$
 
 **Corollary 5.9.** Assuming Proposition 5.8, some fixed $j$ with $3\le j\le64$ has $\liminf_{N\to\infty}r_j(N)/r_{j+1}(N)=0$. For every $N\ge1$, the unconditional pointwise inequality is $\min_{3\le j\le64} r_j(N)/r_{j+1}(N)\le \bigl(r_3(N)/r_{65}(N)\bigr)^{1/62}$. An index attaining this minimum can depend on $N$.
 

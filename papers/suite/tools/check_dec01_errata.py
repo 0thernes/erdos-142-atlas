@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Replay the finite counterexamples and the two saturation incidence counts."""
 
+import re
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
 from math import comb
+from pathlib import Path
 
 
 def progressions(n, k):
@@ -110,12 +112,33 @@ def check_short_controls():
         raise ValueError("three-block remainder counterexample failed")
 
 
+def check_ratio_thresholds():
+    """Check the printed m cutoffs against the strict exponent inequality."""
+    source = Path(__file__).resolve().parents[1] / "p1/src/05_thm.md"
+    start = source.read_text(encoding="utf-8").split("**Proposition 5.8.**", 1)[1]
+    statement = start.split("\n\n", 1)[0]
+    if r"\theta>0" not in statement or r"1/n<\theta" not in statement:
+        raise ValueError("Proposition 5.8 lost its positive exponent or strict comparison")
+    applications = re.findall(r"\\theta=1/(\d+).*?m\\ge(\d+)", statement)
+    if len(applications) != 3:
+        raise ValueError("expected three named applications of Proposition 5.8")
+    for denominator, threshold in applications:
+        exponent = Fraction(1, int(denominator))
+        m = int(threshold)
+        # For x >= 2 the bit length of x-1 equals ceil(log2 x), exactly.
+        below = Fraction(1, (m - 2).bit_length())
+        above = Fraction(1, (m - 1).bit_length())
+        if not above < exponent <= below:
+            raise ValueError(f"incorrect first admissible progression length {m}")
+
+
 def main():
+    check_ratio_thresholds()
     check_short_controls()
     total, saturated = saturation_regression()
     if (total, saturated) != (40_950, 726):
         raise ValueError(f"unexpected coverage: {total=}, {saturated=}")
-    print("PASS: three completions, four-window parity boundary, five-site remainder")
+    print("PASS: ratio thresholds, three completions, four-window parity boundary, five-site remainder")
     print(f"PASS: incidence bounds on {saturated} saturated sets in {total} cases")
 
 
