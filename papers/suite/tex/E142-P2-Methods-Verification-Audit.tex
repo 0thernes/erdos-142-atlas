@@ -68,7 +68,7 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.13.0 — P2 Methods, Verification and Audit Dossier}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.14.0 — P2 Methods, Verification and Audit Dossier}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -96,7 +96,7 @@ Be Refuted}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P2 (atlas release v0.13.0)}
+\subtitle{Erdős \#142 Atlas paper series, P2 (atlas release v0.14.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; no human mathematician has checked the arguments it describes; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{2 December 2026 (US Pacific, UTC−8)}
@@ -112,8 +112,8 @@ mathematics.
 
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
-release v0.13.0, build commit
-\texttt{a13487c3b21300372182b083b42bb9b11869e974}) so that a reader can
+release v0.14.0, build commit
+\texttt{d7c63056e695222394642b54c52b8269c95606bc}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -264,14 +264,14 @@ this build are:
 \begin{itemize}
 \tightlist
 \item
-  \texttt{FINDINGS.\allowbreak{}tsv}: 617 rows, each with an id, one of
+  \texttt{FINDINGS.\allowbreak{}tsv}: 648 rows, each with an id, one of
   ten classes, a zone, the finding, evidence, next step, a status and a
   label. It is generated from
   \texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py}
   and the seat TSV files, and CI checks that regenerating it changes
   nothing (the ``register fixed point'').
 \item
-  \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv} (146 rows: every
+  \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv} (165 rows: every
   bound with author, type, shape, label and source),
   \texttt{ZONES.\allowbreak{}csv} (80 lenses) and
   \texttt{PORTALS.\allowbreak{}csv} (88 adjacent problems).
@@ -302,7 +302,7 @@ contents.
 normalises each claim into a node (stratum, quantifiers, regime,
 fingerprint hash), merges duplicates only when they agree on witness and
 validity range, and records cycles and schema violations. At this build
-it read 664 claims, merged 0, retained 1 conflict and 1 corecursive
+it read 695 claims, merged 0, retained 1 conflict and 1 corecursive
 cycle, and reported 0 schema violations (the Fable/Opus rows that put a
 label in the class column, register row GR83). Because merging requires
 agreement on witness and range, two claims with the same number but
@@ -382,7 +382,7 @@ certificates, both sets of second-round Sherali--Adams certificates
 \texttt{-\allowbreak{}-\allowbreak{}require-\allowbreak{}below-\allowbreak{}half})
 & CI \texttt{lab}, one step each; Table 3 \\
 5. Lean & Kernel replay, axiom checks and a falsified test case. The
-source audit counts 2,504 theorem and lemma declarations across 144
+source audit counts 5,041 theorem and lemma declarations across 268
 proved-tier files, with 0 explicit \texttt{sorry} sites. The 8
 designated open or draft files contain 62 such sites. Since v0.5.0, 70
 further finite facts are checked by \texttt{decide +kernel} in core Lean
@@ -498,9 +498,9 @@ proofs matched the archived digests. In a separate four-term calculation
 at cutoff 22, all 26 cyclic cases, one for each period from 23 to 48,
 also reproduced their archived LRAT digests and passed the checker. Each
 cyclic result excludes the weight threshold stated for its own period.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md}{Finite
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md}{Finite
 interval receipts} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md}{Cyclic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md}{Cyclic
 receipts}
 
 \subsection{Commands}\label{commands}
@@ -552,9 +552,9 @@ pass \\
 \texttt{cake\_\allowbreak{}lpr} prints \texttt{s VERIFIED UNSAT} 312
 times \\
 \(\beta_4(22)=16/39\) (Table 2) &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} & Lean checks admissibility of all
 prefixes of the period-78 word and their lower counts. An independent
 C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints
@@ -626,9 +626,9 @@ largest score \(27s-11n\) for admissible words of length \(n\) and
 weight \(s\) was 166. At cutoffs 24--26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon's period-27 witness of
 weight 11 give the four exact densities.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/lean/Cutoff23Plateau.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/lean/Cutoff23Plateau.lean}{Lean
 statements}
 
 The earlier \(23/55\) upper certificate has its own replay record. Grok
@@ -638,9 +638,9 @@ edges and maximum surplus 318. The latter checks the complete instance
 outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper \(16/39\) upper
 certificate uses a separate checkpoint file and verifier.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/lab/cutoff22-23-55/README.md}{Earlier
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/lab/cutoff22-23-55/README.md}{Earlier
 dump, hashes and replay} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 \subsection{Lean coverage}\label{lean-coverage}
@@ -652,15 +652,15 @@ build.
 
 Rows: 41 (one row groups the 29 non-mathematical errata). Before v0.5.0:
 proved 9, partial 5, statement 1, open 18, not formalizable now 4, not
-formalizable 2. Current: proved 22, decide 6, partial 9, statement 1,
+formalizable 2. Current: proved 23, decide 6, partial 8, statement 1,
 not formalizable now 1, not formalizable 2.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0526}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2191}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1052}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2962}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3069}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0515}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2146}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1030}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3070}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3039}}@{}}
 \caption{Lean coverage of P1's numbered statements and errata
 (\texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}coverage/\allowbreak{}COVERAGE.\allowbreak{}md}).}\tabularnewline
 \toprule\noalign{}
@@ -710,10 +710,16 @@ T5.3 & Theorem 5.3, the sandwich bounds for \(\beta_3(D)\) in terms of
 Classical.\allowbreak{}choice, Quot.\allowbreak{}sound \\
 T5.4 & Theorem 5.4, finite certificate inequality
 \(q\,f_{k,D}(n)\le pn+M\) & partial &
-\texttt{lean/\allowbreak{}StrictPrefixReduction.\allowbreak{}lean: StrictPrefixReduction.\allowbreak{}r\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}strict\_\allowbreak{}prefix,\allowbreak{} r\_\allowbreak{}le\_\allowbreak{}div\_\allowbreak{}of\_\allowbreak{}strict\_\allowbreak{}prefix; GrokStmt.\allowbreak{}Stmt\_\allowbreak{}Cert; StrictPrefix28.\allowbreak{}cutoff28\_\allowbreak{}interval; FiveTermCutoffs.\allowbreak{}cutoff7\_\allowbreak{}interval}
-& General k, D, p, q, M finite certificate inequality proved in
+\texttt{lean/\allowbreak{}StrictPrefixReduction.\allowbreak{}lean: StrictPrefixReduction.\allowbreak{}r\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}strict\_\allowbreak{}prefix,\allowbreak{} r\_\allowbreak{}le\_\allowbreak{}div\_\allowbreak{}of\_\allowbreak{}strict\_\allowbreak{}prefix; lean/\allowbreak{}GeneralCompression.\allowbreak{}lean: GeneralCompression.\allowbreak{}step\_\allowbreak{}compress\_\allowbreak{}all\_\allowbreak{}k,\allowbreak{} legal\_\allowbreak{}iff\_\allowbreak{}not\_\allowbreak{}blocked\_\allowbreak{}all\_\allowbreak{}k,\allowbreak{} k3\_\allowbreak{}blocked\_\allowbreak{}shift\_\allowbreak{}formula,\allowbreak{} compressed\_\allowbreak{}potential\_\allowbreak{}sound\_\allowbreak{}all\_\allowbreak{}k; GrokStmt.\allowbreak{}Stmt\_\allowbreak{}Cert; StrictPrefix28.\allowbreak{}cutoff28\_\allowbreak{}interval; FiveTermCutoffs.\allowbreak{}cutoff7\_\allowbreak{}interval}
+& General k, D, p, q, M finite certificate inequality
+(\texttt{StrictPrefixReduction}) and uniform all-k lossless
+\texttt{(recent\_\allowbreak{}\{(k-\allowbreak{}2)D\},\allowbreak{} blocked\_\allowbreak{}D)}
+state-compression potential soundness (\texttt{GeneralCompression},
+5-kernel verified,
+\texttt{[propext,\allowbreak{} Quot.\allowbreak{}sound]} only) proved in
 zero-Mathlib Lean 4.35.0; the large cutoff-graph enumerations themselves
-are checked by external C++/\allowbreak{}Rust verifiers. \\
+are checked by dual-language
+C++/\allowbreak{}Zig/\allowbreak{}Rust/\allowbreak{}Go verifiers. \\
 T5.5 & Theorem 5.5, no power law: \(\log(1/\beta_3(D))=o(\log D)\) &
 proved &
 \texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}5 (from GrokStmt.\allowbreak{}beta\_\allowbreak{}three\_\allowbreak{}lower,\allowbreak{} GrokStmt.\allowbreak{}beta\_\allowbreak{}three\_\allowbreak{}le\_\allowbreak{}one,\allowbreak{} GrokStmt.\allowbreak{}sandwich\_\allowbreak{}lower,\allowbreak{} behrend\_\allowbreak{}maxCard\_\allowbreak{}three)}
@@ -721,22 +727,50 @@ proved &
 \(\log(1/\beta_3(D))\) with \(C=4\). P1 proves the growing lower bound
 on paper. \\
 T5.6 & Theorem 5.6, certified ladder of \(\beta_3(D)\) & partial &
-\texttt{lean/\allowbreak{}StrictPrefixCertEngine.\allowbreak{}lean: StrictPrefixCertEngine.\allowbreak{}affine\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}bst,\allowbreak{} StrictPrefixCertEngine.\allowbreak{}density\_\allowbreak{}D1.\allowbreak{}.\allowbreak{}density\_\allowbreak{}D11; lean/\allowbreak{}RothEscapeD13.\allowbreak{}lean: RothEscapeD13.\allowbreak{}upper\_\allowbreak{}D13,\allowbreak{} RothEscapeD13.\allowbreak{}density\_\allowbreak{}D13\_\allowbreak{}to\_\allowbreak{}D18; lean/\allowbreak{}RothEscapeD12.\allowbreak{}lean: RothEscapeD12.\allowbreak{}upper\_\allowbreak{}D12,\allowbreak{} RothEscapeD12.\allowbreak{}density\_\allowbreak{}D12,\allowbreak{} RothEscapeD12.\allowbreak{}beta3\_\allowbreak{}ladder\_\allowbreak{}1\_\allowbreak{}to\_\allowbreak{}18; GrokFinite.\allowbreak{}beta3\_\allowbreak{}52\_\allowbreak{}lower and beta3\_\allowbreak{}52\_\allowbreak{}bracket (decide); lean/\allowbreak{}FiniteFrontier.\allowbreak{}lean: period28\_\allowbreak{}free\_\allowbreak{}27,\allowbreak{} period52\_\allowbreak{}free\_\allowbreak{}51 (decide,\allowbreak{} witnesses at D = 27 and 51); CyclicDensity.\allowbreak{}word19\_\allowbreak{}free (beta3(19) witness); StrictPrefix28 (D=28); GrokBeta3.\allowbreak{}word27\_\allowbreak{}free\_\allowbreak{}26,\allowbreak{} GrokBeta3.\allowbreak{}word27\_\allowbreak{}fails\_\allowbreak{}27,\allowbreak{} GrokBeta3.\allowbreak{}word27\_\allowbreak{}ones,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}free\_\allowbreak{}51,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}fails\_\allowbreak{}52,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}ones,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}density,\allowbreak{} GrokBeta3.\allowbreak{}cyclicFreeUpTo}
+\texttt{lean/\allowbreak{}StrictPrefixCertEngine.\allowbreak{}lean: StrictPrefixCertEngine.\allowbreak{}affine\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}bst,\allowbreak{} StrictPrefixCertEngine.\allowbreak{}density\_\allowbreak{}D1.\allowbreak{}.\allowbreak{}density\_\allowbreak{}D11; lean/\allowbreak{}RothEscapeD13.\allowbreak{}lean: RothEscapeD13.\allowbreak{}upper\_\allowbreak{}D13,\allowbreak{} RothEscapeD13.\allowbreak{}density\_\allowbreak{}D13\_\allowbreak{}to\_\allowbreak{}D18; lean/\allowbreak{}RothEscapeD12.\allowbreak{}lean: RothEscapeD12.\allowbreak{}upper\_\allowbreak{}D12,\allowbreak{} RothEscapeD12.\allowbreak{}density\_\allowbreak{}D12,\allowbreak{} RothEscapeD12.\allowbreak{}beta3\_\allowbreak{}ladder\_\allowbreak{}1\_\allowbreak{}to\_\allowbreak{}18; lean/\allowbreak{}Cutoff52Plateau.\allowbreak{}lean: Cutoff52Plateau.\allowbreak{}affine\_\allowbreak{}of\_\allowbreak{}blocks3,\allowbreak{} exact\_\allowbreak{}of\_\allowbreak{}checkpoints,\allowbreak{} exact\_\allowbreak{}of\_\allowbreak{}checkpoints\_\allowbreak{}compact,\allowbreak{} triple52\_\allowbreak{}of\_\allowbreak{}checkpoints,\allowbreak{} intercept\_\allowbreak{}sharp; lean/\allowbreak{}Cutoff65Plateau.\allowbreak{}lean: Cutoff65Plateau.\allowbreak{}exact\_\allowbreak{}of\_\allowbreak{}checkpoints,\allowbreak{} intercept\_\allowbreak{}sharp,\allowbreak{} drop\_\allowbreak{}from\_\allowbreak{}cutoff64,\allowbreak{} no\_\allowbreak{}period\_\allowbreak{}above\_\allowbreak{}14\_\allowbreak{}69; lean/\allowbreak{}Cutoff69Plateau.\allowbreak{}lean: Cutoff69Plateau.\allowbreak{}exact\_\allowbreak{}of\_\allowbreak{}checkpoints,\allowbreak{} cutoff85\_\allowbreak{}prefix\_\allowbreak{}iff,\allowbreak{} intercept\_\allowbreak{}sharp,\allowbreak{} drop\_\allowbreak{}from\_\allowbreak{}cutoff68,\allowbreak{} no\_\allowbreak{}period\_\allowbreak{}above\_\allowbreak{}1\_\allowbreak{}5; lean/\allowbreak{}Cutoff27Plateau.\allowbreak{}lean: Cutoff27Plateau.\allowbreak{}exact\_\allowbreak{}of\_\allowbreak{}checkpoints,\allowbreak{} intercept\_\allowbreak{}sharp,\allowbreak{} drop\_\allowbreak{}from\_\allowbreak{}cutoff26; lean/\allowbreak{}Cutoff5\_\allowbreak{}25.\allowbreak{}lean: Cutoff5\_\allowbreak{}25.\allowbreak{}upper\_\allowbreak{}of\_\allowbreak{}tree,\allowbreak{} bracket\_\allowbreak{}25\_\allowbreak{}26,\allowbreak{} intercept\_\allowbreak{}sharp; lean/\allowbreak{}K6RothEscape.\allowbreak{}lean: K6RothEscape.\allowbreak{}density\_\allowbreak{}k6\_\allowbreak{}D1.\allowbreak{}.\allowbreak{}density\_\allowbreak{}k6\_\allowbreak{}D6,\allowbreak{} max\_\allowbreak{}cyclic\_\allowbreak{}density\_\allowbreak{}k6\_\allowbreak{}ge\_\allowbreak{}6,\allowbreak{} k6\_\allowbreak{}d5\_\allowbreak{}roth\_\allowbreak{}escape; lean/\allowbreak{}HigherCutoffsFrontier.\allowbreak{}lean: HigherCutoffsFrontier.\allowbreak{}word123\_\allowbreak{}free\_\allowbreak{}7,\allowbreak{} word412\_\allowbreak{}free\_\allowbreak{}8,\allowbreak{} word112\_\allowbreak{}free\_\allowbreak{}9,\allowbreak{} word26\_\allowbreak{}free\_\allowbreak{}10,\allowbreak{} word60\_\allowbreak{}free\_\allowbreak{}11,\allowbreak{} beta6\_\allowbreak{}7\_\allowbreak{}isDensity,\allowbreak{} beta6\_\allowbreak{}8\_\allowbreak{}isDensity,\allowbreak{} beta6\_\allowbreak{}9\_\allowbreak{}isDensity,\allowbreak{} beta6\_\allowbreak{}10\_\allowbreak{}isDensity,\allowbreak{} beta6\_\allowbreak{}11\_\allowbreak{}lower\_\allowbreak{}all\_\allowbreak{}n; lean/\allowbreak{}CutoffFrontierExt.\allowbreak{}lean: CutoffFrontierExt.\allowbreak{}period\_\allowbreak{}ge\_\allowbreak{}412\_\allowbreak{}of\_\allowbreak{}density\_\allowbreak{}277\_\allowbreak{}412,\allowbreak{} word123\_\allowbreak{}free\_\allowbreak{}7,\allowbreak{} word412\_\allowbreak{}free\_\allowbreak{}8,\allowbreak{} beta6\_\allowbreak{}7\_\allowbreak{}lower\_\allowbreak{}all\_\allowbreak{}n,\allowbreak{} beta6\_\allowbreak{}8\_\allowbreak{}lower\_\allowbreak{}all\_\allowbreak{}n,\allowbreak{} k6\_\allowbreak{}frontier\_\allowbreak{}strict\_\allowbreak{}ladder; GrokFinite.\allowbreak{}beta3\_\allowbreak{}52\_\allowbreak{}lower and beta3\_\allowbreak{}52\_\allowbreak{}bracket (decide); lean/\allowbreak{}FiniteFrontier.\allowbreak{}lean: period28\_\allowbreak{}free\_\allowbreak{}27,\allowbreak{} period52\_\allowbreak{}free\_\allowbreak{}51 (decide,\allowbreak{} witnesses at D = 27 and 51); CyclicDensity.\allowbreak{}word19\_\allowbreak{}free (beta3(19) witness); StrictPrefix28 (D=28); GrokBeta3.\allowbreak{}word27\_\allowbreak{}free\_\allowbreak{}26,\allowbreak{} GrokBeta3.\allowbreak{}word27\_\allowbreak{}fails\_\allowbreak{}27,\allowbreak{} GrokBeta3.\allowbreak{}word27\_\allowbreak{}ones,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}free\_\allowbreak{}51,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}fails\_\allowbreak{}52,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}ones,\allowbreak{} GrokBeta3.\allowbreak{}word52\_\allowbreak{}density,\allowbreak{} GrokBeta3.\allowbreak{}cyclicFreeUpTo}
 & Zero-Mathlib Lean 4.35.0 (\texttt{StrictPrefixCertEngine},
-\texttt{RothEscapeD13}, \texttt{RothEscapeD12},
-\texttt{leanchecker}-verified) now proves exact two-sided
-\texttt{CutoffDensity.\allowbreak{}IsDensity 3 D p q} for the ENTIRE
-Raff--Zeilberger ladder
-\texttt{1 \ensuremath{\leq} D \ensuremath{\leq} 18}
-(\texttt{beta3\_\allowbreak{}ladder\_\allowbreak{}1\_\allowbreak{}to\_\allowbreak{}18},
-including 9,453-state \texttt{D=13} and 18,940-state \texttt{D=12}
-closed strict-prefix potential BSTs). Kernel-checked periodic lower
-words cover the 8/\allowbreak{}27
-(\texttt{D=19.\allowbreak{}.\allowbreak{}26}), 2/\allowbreak{}7
-(\texttt{D=27}), and 3/\allowbreak{}13
-(\texttt{D=39.\allowbreak{}.\allowbreak{}51}) plateaus; the larger upper
-certificates for \texttt{19 \ensuremath{\leq} D \ensuremath{\leq} 52}
-remain verified by independent C++/\allowbreak{}Rust verifiers. \\
+\texttt{RothEscapeD13}, \texttt{RothEscapeD12}) proves exact two-sided
+\texttt{IsDensity 3 D p q} for
+\texttt{1 \ensuremath{\leq} D \ensuremath{\leq} 18}. Five-kernel
+/\allowbreak{} \texttt{leanchecker}-verified zero-Mathlib Lean 4.35.0
+(\texttt{Cutoff52Plateau}, \texttt{Cutoff65Plateau},
+\texttt{Cutoff69Plateau}, \texttt{Cutoff27Plateau},
+\texttt{Cutoff5\_\allowbreak{}25}, \texttt{K6RothEscape},
+\texttt{HigherCutoffsFrontier}, \texttt{CutoffFrontierExt}) proves full
+compression, coordinate-reader equivalence, block/\allowbreak{}tree
+induction, periodic lower witnesses, sharp intercepts (\texttt{466},
+\texttt{530}, \texttt{39}, \texttt{32}, \texttt{38}), exact closure of
+\texttt{\ensuremath{\beta}\_\allowbreak{}3(52.\allowbreak{}.\allowbreak{}64) = 14/\allowbreak{}65}
+(\texttt{Triple52}, incl.\allowbreak{}~166-ckpt compact cert),
+\textbf{\texttt{\ensuremath{\beta}\_\allowbreak{}3(65.\allowbreak{}.\allowbreak{}68) = 14/\allowbreak{}69}}
+(\texttt{3.\allowbreak{}79B} transitions tri-verified
+C++20/\allowbreak{}Safe Rust/\allowbreak{}Zig \texttt{ReleaseSafe}),
+\textbf{\texttt{\ensuremath{\beta}\_\allowbreak{}3(69.\allowbreak{}.\allowbreak{}84) = 1/\allowbreak{}5}}
+(\texttt{5.\allowbreak{}88B} transitions tri-verified
+C++20/\allowbreak{}Safe Rust/\allowbreak{}Zig \texttt{ReleaseSafe}),
+\texttt{\ensuremath{\beta}\_\allowbreak{}4(27.\allowbreak{}.\allowbreak{}34) = 2/\allowbreak{}5}
+(\texttt{Four27}),
+\texttt{5/\allowbreak{}9 \ensuremath{\leq} \ensuremath{\beta}\_\allowbreak{}5(25.\allowbreak{}.\allowbreak{}26) \ensuremath{\leq} 3/\allowbreak{}5}
+(\texttt{Five25}, \texttt{cp=0}; tightened to
+\texttt{\ensuremath{\leq} 11/\allowbreak{}18} in
+\texttt{lab/\allowbreak{}hpc\_\allowbreak{}cutoffs/\allowbreak{}}),
+unconditional
+\texttt{\ensuremath{\beta}\_\allowbreak{}6(1.\allowbreak{}.\allowbreak{}6)}
++ all-period cyclic ceiling \texttt{5/\allowbreak{}7} +
+\texttt{k=6,\allowbreak{} D=5} Roth escape \texttt{2/\allowbreak{}105}
+(\texttt{K6RothEscape}), and the extended six-term Roth-escape ladder
+\texttt{\ensuremath{\beta}\_\allowbreak{}6(7) = 28/\allowbreak{}41},
+\texttt{\ensuremath{\beta}\_\allowbreak{}6(8) = 277/\allowbreak{}412}
+(4-language verified
+ASM/\allowbreak{}C++20/\allowbreak{}Rust/\allowbreak{}Zig in
+\texttt{lab/\allowbreak{}hpc\_\allowbreak{}cutoffs/\allowbreak{}} +
+5-kernel minimal-period coprimality proof
+\texttt{period\_\allowbreak{}ge\_\allowbreak{}412\_\allowbreak{}of\_\allowbreak{}density\_\allowbreak{}277\_\allowbreak{}412}),
+\texttt{\ensuremath{\beta}\_\allowbreak{}6(9) = 75/\allowbreak{}112},
+\texttt{\ensuremath{\beta}\_\allowbreak{}6(10) = 17/\allowbreak{}26},
+\texttt{\ensuremath{\beta}\_\allowbreak{}6(11) \ensuremath{\in} [13/\allowbreak{}20,\allowbreak{} 15/\allowbreak{}23]}
+(dual Zig + Safe Rust 127.66M-edge upper verification in
+\texttt{lab/\allowbreak{}zig\_\allowbreak{}dflow\_\allowbreak{}frontier/\allowbreak{}}). \\
 P5.7 & Proposition 5.7, the D=12 Roth escape & proved &
 \texttt{lean/\allowbreak{}StrictPrefixCertEngine.\allowbreak{}lean: StrictPrefixCertEngine.\allowbreak{}affine\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}bst,\allowbreak{} StrictPrefixCertEngine.\allowbreak{}density\_\allowbreak{}D1.\allowbreak{}.\allowbreak{}density\_\allowbreak{}D11; lean/\allowbreak{}RothEscapeD13.\allowbreak{}lean: RothEscapeD13.\allowbreak{}upper\_\allowbreak{}D13,\allowbreak{} RothEscapeD13.\allowbreak{}density\_\allowbreak{}D13\_\allowbreak{}to\_\allowbreak{}D18,\allowbreak{} RothEscapeD13.\allowbreak{}cap3\_\allowbreak{}Z13\_\allowbreak{}le\_\allowbreak{}4,\allowbreak{} RothEscapeD13.\allowbreak{}max\_\allowbreak{}cyclic\_\allowbreak{}density\_\allowbreak{}ge\_\allowbreak{}13; lean/\allowbreak{}RothEscapeD12.\allowbreak{}lean: RothEscapeD12.\allowbreak{}upper\_\allowbreak{}D12,\allowbreak{} RothEscapeD12.\allowbreak{}density\_\allowbreak{}D12,\allowbreak{} RothEscapeD12.\allowbreak{}pat177\_\allowbreak{}free\_\allowbreak{}D12,\allowbreak{} RothEscapeD12.\allowbreak{}pat177\_\allowbreak{}has\_\allowbreak{}step13\_\allowbreak{}triple,\allowbreak{} RothEscapeD12.\allowbreak{}beta3\_\allowbreak{}ladder\_\allowbreak{}1\_\allowbreak{}to\_\allowbreak{}18,\allowbreak{} RothEscapeD12.\allowbreak{}cyclic\_\allowbreak{}attained\_\allowbreak{}except\_\allowbreak{}12,\allowbreak{} RothEscapeD12.\allowbreak{}prop\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}roth\_\allowbreak{}escape; lean/\allowbreak{}RothEscape.\allowbreak{}lean: RothEscape.\allowbreak{}periodic\_\allowbreak{}prefix\_\allowbreak{}lower,\allowbreak{} RothEscape.\allowbreak{}word177\_\allowbreak{}free\_\allowbreak{}12,\allowbreak{} RothEscape.\allowbreak{}word177\_\allowbreak{}step13\_\allowbreak{}triple,\allowbreak{} RothEscape.\allowbreak{}roth\_\allowbreak{}escape\_\allowbreak{}margin\_\allowbreak{}exact,\allowbreak{} RothEscape.\allowbreak{}cap3\_\allowbreak{}Z13\_\allowbreak{}upper.\allowbreak{}.\allowbreak{}cap3\_\allowbreak{}Z19\_\allowbreak{}upper,\allowbreak{} RothEscape.\allowbreak{}word56\_\allowbreak{}free\_\allowbreak{}11,\allowbreak{} RothEscape.\allowbreak{}word140\_\allowbreak{}free\_\allowbreak{}13,\allowbreak{} RothEscape.\allowbreak{}word30\_\allowbreak{}free\_\allowbreak{}5; grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokProp57.\allowbreak{}lean: GrokStmt.\allowbreak{}prop5\_\allowbreak{}7\_\allowbreak{}roth\_\allowbreak{}escape; lab/\allowbreak{}atlas\_\allowbreak{}review\_\allowbreak{}20261130/\allowbreak{}CyclicDensity.\allowbreak{}lean: CyclicDensity.\allowbreak{}sharp\_\allowbreak{}over\_\allowbreak{}all\_\allowbreak{}periods; GrokFinite.\allowbreak{}roth\_\allowbreak{}escape\_\allowbreak{}margin}
 & Complete UNCONDITIONAL zero-Mathlib Lean 4.35.0 kernel proof
@@ -825,17 +859,36 @@ certified lines, and the
 \texttt{49 \ensuremath{\leq} n \ensuremath{\leq} 211} and
 \texttt{r\_\allowbreak{}3(212)} stay outside Lean. \\
 T5.13 & Theorem 5.13, \(U(N)<N/2\) for \(N\ge17\); limit
-\(\le123372457/260000000\) & partial &
-\texttt{lean/\allowbreak{}SA2DualSoundness.\allowbreak{}lean: SA2DualSoundness.\allowbreak{}sa2\_\allowbreak{}of\_\allowbreak{}admissible,\allowbreak{} sa2\_\allowbreak{}ge\_\allowbreak{}half\_\allowbreak{}le\_\allowbreak{}16,\allowbreak{} sa2\_\allowbreak{}below\_\allowbreak{}half\_\allowbreak{}all\_\allowbreak{}ge\_\allowbreak{}17,\allowbreak{} sa2\_\allowbreak{}limiting\_\allowbreak{}density\_\allowbreak{}26; GrokFinite.\allowbreak{}sa2\_\allowbreak{}26 (decide); grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokThm513.\allowbreak{}lean: GrokU.\allowbreak{}UFull,\allowbreak{} UFull\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}dualCert,\allowbreak{} UFull\_\allowbreak{}ten\_\allowbreak{}le,\allowbreak{} grokU\_\allowbreak{}four\_\allowbreak{}sevenths\_\allowbreak{}barrier,\allowbreak{} thm5\_\allowbreak{}13\_\allowbreak{}below\_\allowbreak{}half\_\allowbreak{}all\_\allowbreak{}N,\allowbreak{} thm5\_\allowbreak{}13\_\allowbreak{}limit\_\allowbreak{}of\_\allowbreak{}N26,\allowbreak{} thm5\_\allowbreak{}13\_\allowbreak{}ge\_\allowbreak{}half\_\allowbreak{}le\_\allowbreak{}16}
-& Kernel-proved in both Lean 4.33.1 + Mathlib
-(GrokThm513.\allowbreak{}lean, including live kernel check of the
-116-term N=10 certificate and E33 proof) and independently in
-zero-Mathlib Lean 4.35.0 (lean/\allowbreak{}SA2DualSoundness.lean:
-unconditional N \(\leq\) 16 lower half via MaxCardBitmask, complete N
-\(\geq\) 17 block-cover induction, and exact
-123372457/\allowbreak{}260000000 limiting density). External
-Neon/\allowbreak{}Eshkol verifiers still check the larger N=17..26
-rational duals. \\
+\(\le123372457/260000000\) & proved &
+\texttt{lean/\allowbreak{}SheraliAdamsHierarchyBarrier.\allowbreak{}lean: SheraliAdamsHierarchyBarrier.\allowbreak{}sa\_\allowbreak{}full\_\allowbreak{}all\_\allowbreak{}level\_\allowbreak{}barrier,\allowbreak{} sa\_\allowbreak{}rounds\_\allowbreak{}needed\_\allowbreak{}for\_\allowbreak{}density,\allowbreak{} ufull\_\allowbreak{}six\_\allowbreak{}thirteenths\_\allowbreak{}lower,\allowbreak{} ufull\_\allowbreak{}ti\_\allowbreak{}dual\_\allowbreak{}sound,\allowbreak{} ufull\_\allowbreak{}ti\_\allowbreak{}upper\_\allowbreak{}W8,\allowbreak{} ufull\_\allowbreak{}ti\_\allowbreak{}upper\_\allowbreak{}W24,\allowbreak{} ufull\_\allowbreak{}ti\_\allowbreak{}upper\_\allowbreak{}W36,\allowbreak{} q6\_\allowbreak{}two\_\allowbreak{}sided\_\allowbreak{}limit\_\allowbreak{}sandwich,\allowbreak{} ufull\_\allowbreak{}Z7\_\allowbreak{}exact\_\allowbreak{}six\_\allowbreak{}thirteenths; lean/\allowbreak{}SA2FullCertEngine.\allowbreak{}lean; lean/\allowbreak{}SA2FullCerts.\allowbreak{}lean: SA2FullCerts.\allowbreak{}thm\_\allowbreak{}5\_\allowbreak{}13\_\allowbreak{}unconditional,\allowbreak{} tamper\_\allowbreak{}cert10\_\allowbreak{}tighter\_\allowbreak{}rejected,\allowbreak{} tamper\_\allowbreak{}cert17\_\allowbreak{}tighter\_\allowbreak{}rejected,\allowbreak{} tamper\_\allowbreak{}cert26\_\allowbreak{}tighter\_\allowbreak{}rejected; lean/\allowbreak{}SA2CertEngine.\allowbreak{}lean; lean/\allowbreak{}SA2CertsPart1.\allowbreak{}.\allowbreak{}3.\allowbreak{}lean; lean/\allowbreak{}SA2Cert40.\allowbreak{}lean; lean/\allowbreak{}SA2CertsKernel.\allowbreak{}lean: SA2CertsKernel.\allowbreak{}thm\_\allowbreak{}5\_\allowbreak{}13\_\allowbreak{}unconditional,\allowbreak{} sa2Full\_\allowbreak{}limiting\_\allowbreak{}density\_\allowbreak{}40,\allowbreak{} record\_\allowbreak{}40\_\allowbreak{}strictly\_\allowbreak{}beats\_\allowbreak{}26; lean/\allowbreak{}SA2DualSoundness.\allowbreak{}lean: SA2DualSoundness.\allowbreak{}sa2\_\allowbreak{}of\_\allowbreak{}admissible,\allowbreak{} sa2\_\allowbreak{}ge\_\allowbreak{}half\_\allowbreak{}le\_\allowbreak{}16,\allowbreak{} sa2\_\allowbreak{}below\_\allowbreak{}half\_\allowbreak{}all\_\allowbreak{}ge\_\allowbreak{}17,\allowbreak{} sa2\_\allowbreak{}limiting\_\allowbreak{}density\_\allowbreak{}26; lean/\allowbreak{}SAHierarchyBlindness.\allowbreak{}lean: SAHierarchyBlindness.\allowbreak{}sa2Feasible\_\allowbreak{}vacuity\_\allowbreak{}4\_\allowbreak{}over\_\allowbreak{}7,\allowbreak{} sa2Feasible\_\allowbreak{}blocks\_\allowbreak{}absurd,\allowbreak{} sa2Full\_\allowbreak{}symmetric\_\allowbreak{}opt\_\allowbreak{}6\_\allowbreak{}over\_\allowbreak{}13,\allowbreak{} sa\_\allowbreak{}general\_\allowbreak{}level\_\allowbreak{}blindness; lean/\allowbreak{}SheraliAdamsBarrier.\allowbreak{}lean: SheraliAdamsBarrier.\allowbreak{}sa\_\allowbreak{}t\_\allowbreak{}integrality\_\allowbreak{}gap\_\allowbreak{}all\_\allowbreak{}k,\allowbreak{} sa\_\allowbreak{}t\_\allowbreak{}k3\_\allowbreak{}formula,\allowbreak{} beats\_\allowbreak{}uniform\_\allowbreak{}k3,\allowbreak{} sa1\_\allowbreak{}general\_\allowbreak{}k\_\allowbreak{}lower,\allowbreak{} beats\_\allowbreak{}uniform\_\allowbreak{}round1,\allowbreak{} sa2\_\allowbreak{}full\_\allowbreak{}six\_\allowbreak{}thirteenths; lean/\allowbreak{}SheraliAdamsUniversal.\allowbreak{}lean: SheraliAdamsUniversal.\allowbreak{}erratum\_\allowbreak{}E34\_\allowbreak{}certified\_\allowbreak{}blocks\_\allowbreak{}vacuous,\allowbreak{} sa2Full\_\allowbreak{}six\_\allowbreak{}thirteenths\_\allowbreak{}lower,\allowbreak{} sa\_\allowbreak{}universal\_\allowbreak{}blindness; GrokFinite.\allowbreak{}sa2\_\allowbreak{}26 (decide); grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokThm513.\allowbreak{}lean: GrokU.\allowbreak{}UFull,\allowbreak{} UFull\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}dualCert,\allowbreak{} UFull\_\allowbreak{}ten\_\allowbreak{}le,\allowbreak{} grokU\_\allowbreak{}four\_\allowbreak{}sevenths\_\allowbreak{}barrier,\allowbreak{} thm5\_\allowbreak{}13\_\allowbreak{}below\_\allowbreak{}half\_\allowbreak{}all\_\allowbreak{}N,\allowbreak{} thm5\_\allowbreak{}13\_\allowbreak{}limit\_\allowbreak{}of\_\allowbreak{}N26,\allowbreak{} thm5\_\allowbreak{}13\_\allowbreak{}ge\_\allowbreak{}half\_\allowbreak{}le\_\allowbreak{}16}
+& UNCONDITIONALLY kernel-proved across three independent zero-Mathlib
+Lean 4.35.0 dual-certificate engines: 5-kernel
+\texttt{lean/\allowbreak{}SheraliAdamsHierarchyBarrier.\allowbreak{}lean}
+(all-level
+\texttt{SA\_\allowbreak{}t\^{}full(H\_\allowbreak{}k(N)) \ensuremath{\geq} ((k-\allowbreak{}1)/\allowbreak{}(t+k)) N},
+exact cyclic
+\texttt{UFull(Z\_\allowbreak{}7)/\allowbreak{}7 = 6/\allowbreak{}13},
+and translation-invariant dual \texttt{W = 36} proving
+\texttt{lim UFull(N)/\allowbreak{}N \ensuremath{\leq} 1137/\allowbreak{}2423 ≈ 0.\allowbreak{}4692530},
+tightening Q6 to
+\texttt{[6/\allowbreak{}13,\allowbreak{} 1137/\allowbreak{}2423]}, width
+\texttt{0.\allowbreak{}007715}),
+\texttt{lean/\allowbreak{}SA2FullCerts.\allowbreak{}lean}
+(\texttt{SA2FullCertEngine.\allowbreak{}lean} +
+\texttt{SA2CertDataA.\allowbreak{}.\allowbreak{}D.\allowbreak{}lean},
+binary-trie checker live-verifying all 12 exact rational duals
+\texttt{N \ensuremath{\in} \{10,\allowbreak{} 12,\allowbreak{} 17.\allowbreak{}.\allowbreak{}26\}}
++ 3 live tamper controls), and
+\texttt{lean/\allowbreak{}SA2CertsKernel.\allowbreak{}lean}
+(\texttt{OctTrie.\allowbreak{}merge} extending finite-\texttt{N} record
+to \texttt{N = 40}: \texttt{0.\allowbreak{}471702065}), corroborated by
+\texttt{GrokThm513.\allowbreak{}lean} (Mathlib), 5-kernel
+\texttt{SAHierarchyBlindness.\allowbreak{}lean} /\allowbreak{}
+\texttt{SheraliAdamsUniversal.\allowbreak{}lean} (Erratum E34 \&
+universal \texttt{k}-AP blindness), and 5-kernel
+\texttt{SheraliAdamsBarrier.\allowbreak{}lean}
+(\texttt{UFull(N) \ensuremath{\geq} 6N/\allowbreak{}13} and
+\texttt{SA\_\allowbreak{}t(H\_\allowbreak{}3(N)) \ensuremath{\geq} 2(t+1)/\allowbreak{}(t\^{}2+3t+3) N}). \\
 P5.14 & Proposition 5.14, order-two Lasserre & partial &
 \texttt{lean/\allowbreak{}Lasserre2Cert.\allowbreak{}lean: Lasserre2Cert.\allowbreak{}lasserre2\_\allowbreak{}gram\_\allowbreak{}sound,\allowbreak{} Lasserre2Cert.\allowbreak{}l2\_\allowbreak{}upper\_\allowbreak{}8,\allowbreak{} Lasserre2Cert.\allowbreak{}l2\_\allowbreak{}strict\_\allowbreak{}sep\_\allowbreak{}sa1\_\allowbreak{}8,\allowbreak{} Lasserre2Cert.\allowbreak{}l2\_\allowbreak{}upper\_\allowbreak{}10,\allowbreak{} Lasserre2Cert.\allowbreak{}l2\_\allowbreak{}strict\_\allowbreak{}sep\_\allowbreak{}sa2\_\allowbreak{}10,\allowbreak{} Lasserre2Cert.\allowbreak{}l2\_\allowbreak{}strict\_\allowbreak{}sep\_\allowbreak{}sa1\_\allowbreak{}10,\allowbreak{} Lasserre2Cert.\allowbreak{}lasserre2\_\allowbreak{}ge\_\allowbreak{}half\_\allowbreak{}le\_\allowbreak{}16,\allowbreak{} Lasserre2Cert.\allowbreak{}lasserre2\_\allowbreak{}below\_\allowbreak{}half\_\allowbreak{}all\_\allowbreak{}ge\_\allowbreak{}17,\allowbreak{} Lasserre2Cert.\allowbreak{}lasserre2\_\allowbreak{}limiting\_\allowbreak{}density\_\allowbreak{}23}
 & Zero-Mathlib Lean 4.35.0
@@ -914,34 +967,57 @@ proved &
 & \\
 P5.21 & Proposition 5.21, Heisenberg versus abelian, order 64 & partial
 &
-\texttt{lean/\allowbreak{}Order64Abelian.\allowbreak{}lean: Order64Abelian.\allowbreak{}z2\_\allowbreak{}doubling,\allowbreak{} Order64Abelian.\allowbreak{}cyclic\_\allowbreak{}index2\_\allowbreak{}upper,\allowbreak{} Order64Abelian.\allowbreak{}exact\_\allowbreak{}Z2\_\allowbreak{}6,\allowbreak{} Order64Abelian.\allowbreak{}exact\_\allowbreak{}Z2\_\allowbreak{}4xZ4,\allowbreak{} Order64Abelian.\allowbreak{}exact\_\allowbreak{}Z2\_\allowbreak{}3xZ8,\allowbreak{} Order64Abelian.\allowbreak{}exact\_\allowbreak{}Z2\_\allowbreak{}2xZ4\_\allowbreak{}2,\allowbreak{} Order64Abelian.\allowbreak{}exact\_\allowbreak{}Z2\_\allowbreak{}2xZ16,\allowbreak{} Order64Abelian.\allowbreak{}lower\_\allowbreak{}Z64\_\allowbreak{}24,\allowbreak{} Order64Abelian.\allowbreak{}lower\_\allowbreak{}Z4xZ16\_\allowbreak{}26,\allowbreak{} Order64Abelian.\allowbreak{}lower\_\allowbreak{}H4\_\allowbreak{}32; lean/\allowbreak{}Order64AbelianExt.\allowbreak{}lean: Order64AbelianExt.\allowbreak{}upper\_\allowbreak{}Z32\_\allowbreak{}13,\allowbreak{} Order64AbelianExt.\allowbreak{}exact\_\allowbreak{}Z32,\allowbreak{} Order64AbelianExt.\allowbreak{}exact\_\allowbreak{}Z2xZ32,\allowbreak{} Order64AbelianExt.\allowbreak{}upper\_\allowbreak{}Z64\_\allowbreak{}26,\allowbreak{} Order64AbelianExt.\allowbreak{}upper\_\allowbreak{}Z4xZ8\_\allowbreak{}16,\allowbreak{} Order64AbelianExt.\allowbreak{}exact\_\allowbreak{}Z4xZ8,\allowbreak{} Order64AbelianExt.\allowbreak{}exact\_\allowbreak{}Z2xZ4xZ8,\allowbreak{} Order64AbelianExt.\allowbreak{}seven\_\allowbreak{}of\_\allowbreak{}eleven\_\allowbreak{}order64; lean/\allowbreak{}Order64LRAT.\allowbreak{}lean: Order64LRAT.\allowbreak{}exact\_\allowbreak{}Z4xZ8,\allowbreak{} Order64LRAT.\allowbreak{}exact\_\allowbreak{}Z2xZ4xZ8,\allowbreak{} Order64LRAT.\allowbreak{}exact\_\allowbreak{}Z32,\allowbreak{} Order64LRAT.\allowbreak{}exact\_\allowbreak{}Z2xZ32,\allowbreak{} Order64LRAT.\allowbreak{}upper\_\allowbreak{}Z64\_\allowbreak{}26}
-& Zero-Mathlib Lean 4.35.0 proves the general Z\_2-doubling law, exact
-two-sided optima for \textbf{7 of 11} order-64 abelian groups
-(\texttt{64,\allowbreak{} 48,\allowbreak{} 40,\allowbreak{} 40,\allowbreak{} 32,\allowbreak{} 32,\allowbreak{} 26},
-adding \texttt{Z\_\allowbreak{}2×Z\_\allowbreak{}4×Z\_\allowbreak{}8=32}
-and \texttt{Z\_\allowbreak{}2×Z\_\allowbreak{}32=26} + unconditional
-\texttt{Z\_\allowbreak{}64 \ensuremath{\in} [24,\allowbreak{} 26]}) by
-\textbf{two independent \texttt{leanchecker}-verified kernel routes}:
-direct structural DFS + affine-orbit canonicalization
-(\texttt{lean/\allowbreak{}Order64AbelianExt.\allowbreak{}lean}) AND
-LRAT SAT proof replay
-(\texttt{lean/\allowbreak{}Order64LRAT.\allowbreak{}lean}), plus all 12
-witness lower bounds
+\texttt{lean/\allowbreak{}Order64Abelian.\allowbreak{}lean: Order64Abelian.\allowbreak{}z2\_\allowbreak{}doubling,\allowbreak{} Order64Abelian.\allowbreak{}cyclic\_\allowbreak{}index2\_\allowbreak{}upper,\allowbreak{} Order64Abelian.\allowbreak{}exact\_\allowbreak{}Z2\_\allowbreak{}6,\allowbreak{} Order64Abelian.\allowbreak{}exact\_\allowbreak{}Z2\_\allowbreak{}4xZ4,\allowbreak{} Order64Abelian.\allowbreak{}exact\_\allowbreak{}Z2\_\allowbreak{}3xZ8,\allowbreak{} Order64Abelian.\allowbreak{}exact\_\allowbreak{}Z2\_\allowbreak{}2xZ4\_\allowbreak{}2,\allowbreak{} Order64Abelian.\allowbreak{}exact\_\allowbreak{}Z2\_\allowbreak{}2xZ16,\allowbreak{} Order64Abelian.\allowbreak{}lower\_\allowbreak{}Z64\_\allowbreak{}24,\allowbreak{} Order64Abelian.\allowbreak{}lower\_\allowbreak{}Z4xZ16\_\allowbreak{}26,\allowbreak{} Order64Abelian.\allowbreak{}lower\_\allowbreak{}H4\_\allowbreak{}32; lean/\allowbreak{}Order64AbelianExt.\allowbreak{}lean: Order64AbelianExt.\allowbreak{}upper\_\allowbreak{}Z32\_\allowbreak{}13,\allowbreak{} Order64AbelianExt.\allowbreak{}exact\_\allowbreak{}Z32,\allowbreak{} Order64AbelianExt.\allowbreak{}exact\_\allowbreak{}Z2xZ32,\allowbreak{} Order64AbelianExt.\allowbreak{}upper\_\allowbreak{}Z64\_\allowbreak{}26,\allowbreak{} Order64AbelianExt.\allowbreak{}upper\_\allowbreak{}Z4xZ8\_\allowbreak{}16,\allowbreak{} Order64AbelianExt.\allowbreak{}exact\_\allowbreak{}Z4xZ8,\allowbreak{} Order64AbelianExt.\allowbreak{}exact\_\allowbreak{}Z2xZ4xZ8,\allowbreak{} Order64AbelianExt.\allowbreak{}seven\_\allowbreak{}of\_\allowbreak{}eleven\_\allowbreak{}order64; lean/\allowbreak{}Order64LRAT.\allowbreak{}lean: Order64LRAT.\allowbreak{}exact\_\allowbreak{}Z4xZ8,\allowbreak{} Order64LRAT.\allowbreak{}exact\_\allowbreak{}Z2xZ4xZ8,\allowbreak{} Order64LRAT.\allowbreak{}exact\_\allowbreak{}Z32,\allowbreak{} Order64LRAT.\allowbreak{}exact\_\allowbreak{}Z2xZ32,\allowbreak{} Order64LRAT.\allowbreak{}upper\_\allowbreak{}Z64\_\allowbreak{}26; lean/\allowbreak{}Exponent4GroupBound.\allowbreak{}lean: Exponent4GroupBound.\allowbreak{}exponent4\_\allowbreak{}abelian\_\allowbreak{}upper,\allowbreak{} exact\_\allowbreak{}Z4xZ4xZ4,\allowbreak{} upper\_\allowbreak{}Z4\_\allowbreak{}4\_\allowbreak{}136; lean/\allowbreak{}Z4RankObstruction.\allowbreak{}lean: Z4RankObstruction.\allowbreak{}no\_\allowbreak{}skew\_\allowbreak{}tournament\_\allowbreak{}ge\_\allowbreak{}4,\allowbreak{} z4Pow\_\allowbreak{}upper,\allowbreak{} z4Pow\_\allowbreak{}strict\_\allowbreak{}drop\_\allowbreak{}ge\_\allowbreak{}4,\allowbreak{} upper\_\allowbreak{}Z4Pow4\_\allowbreak{}135,\allowbreak{} z4Pow\_\allowbreak{}sharp\_\allowbreak{}dichotomy; lean/\allowbreak{}HeisenbergH5.\allowbreak{}lean: HeisenbergH5.\allowbreak{}h5\_\allowbreak{}iff\_\allowbreak{}ag35,\allowbreak{} witnessAG42\_\allowbreak{}is\_\allowbreak{}3cap,\allowbreak{} witnessH5\_\allowbreak{}42\_\allowbreak{}valid,\allowbreak{} cap43\_\allowbreak{}has\_\allowbreak{}plane\_\allowbreak{}ge\_\allowbreak{}10,\allowbreak{} ag35\_\allowbreak{}max\_\allowbreak{}le\_\allowbreak{}42,\allowbreak{} h5\_\allowbreak{}exact\_\allowbreak{}42}
+& Zero-Mathlib Lean 4.35.0 now proves exact two-sided optima for
+\textbf{8 of 11} order-64 abelian groups
+(\texttt{64,\allowbreak{} 48,\allowbreak{} 40,\allowbreak{} 40,\allowbreak{} 36,\allowbreak{} 32,\allowbreak{} 32,\allowbreak{} 26}):
+7/\allowbreak{}11 via two independent routes
+(\texttt{Order64AbelianExt.\allowbreak{}lean},
+\texttt{Order64LRAT.\allowbreak{}lean}), PLUS group \#8/\allowbreak{}11
+(\texttt{Z\_\allowbreak{}4\^{}3 = 36}) in zero search via the universal
+exponent-4 abelian theorem
+\texttt{2\textbackslash{}|S\textbackslash{}| \ensuremath{\leq} \textbackslash{}|G\textbackslash{}| + \textbackslash{}|G[2]\textbackslash{}|}
+(\texttt{Exponent4GroupBound.\allowbreak{}lean}, 5-kernel verified),
+extended to the infinite-dimensional sharp dichotomy
+\texttt{α\_\allowbreak{}4(Z\_\allowbreak{}4\^{}n) \ensuremath{\leq} 2\^{}\{n-\allowbreak{}1\}(2\^{}n + 1)}
+with equality iff
+\texttt{n \ensuremath{\in} \{1,\allowbreak{}2,\allowbreak{}3\}} and
+strict drop for every \texttt{n \ensuremath{\geq} 4} including order-256
+\texttt{α\_\allowbreak{}4(Z\_\allowbreak{}4\^{}4) \ensuremath{\leq} 135}
+(\texttt{Z4RankObstruction.\allowbreak{}lean}, 5-kernel verified), plus
+all 12 order-64 witnesses
 (incl.\allowbreak{}~\texttt{H\_\allowbreak{}4 \ensuremath{\geq} 32}).
-The remaining 4 upper bounds (\texttt{Z\_\allowbreak{}4\^{}3=36},
-\texttt{Z\_\allowbreak{}8\^{}2=28},
+For modulus 5, 5-kernel
+\texttt{lean/\allowbreak{}HeisenbergH5.\allowbreak{}lean} closes
+\texttt{α\_\allowbreak{}4(H\_\allowbreak{}5) = m\_\allowbreak{}3(AG(3,\allowbreak{}5)) = 42}
+self-contained with the 128.98B-node Rust 10-plane and dual
+Rust/\allowbreak{}Go 11-plane verifications
+(\texttt{lab/\allowbreak{}heisenberg\_\allowbreak{}h5/\allowbreak{}}).
+Remaining order-64 upper bounds (\texttt{Z\_\allowbreak{}8\^{}2=28},
 \texttt{Z\_\allowbreak{}4×Z\_\allowbreak{}16=26},
 \texttt{Z\_\allowbreak{}64=24} closing OI07) and
-\texttt{H\_\allowbreak{}4=32} are verified by independent C++20 parity
-splits and 78 AGL(1,Z\_32) RUP proofs in
-\texttt{lab/\allowbreak{}z64\_\allowbreak{}control/\allowbreak{}}. \\
+\texttt{H\_\allowbreak{}4=32} are verified by C++20 parity splits and 78
+RUP proofs
+(\texttt{lab/\allowbreak{}z64\_\allowbreak{}control/\allowbreak{}}). \\
 P5.22 & Proposition 5.22, Maker--Breaker 3-AP game & proved &
-\texttt{lean/\allowbreak{}MakerBreaker3AP.\allowbreak{}lean: MakerBreaker3AP.\allowbreak{}maker\_\allowbreak{}first\_\allowbreak{}iff,\allowbreak{} MakerBreaker3AP.\allowbreak{}breaker\_\allowbreak{}first\_\allowbreak{}iff,\allowbreak{} MakerBreaker3AP.\allowbreak{}game\_\allowbreak{}determined,\allowbreak{} MakerBreaker3AP.\allowbreak{}encyclopedia\_\allowbreak{}12\_\allowbreak{}refuted}
-& Zero-Mathlib Lean 4.35.0 kernel proof for all N : Nat via explicit
-strategy trees, determinacy, and board monotonicity (axioms {[}propext,
-Quot.\allowbreak{}sound{]} only, zero Classical.\allowbreak{}choice, 11
-negative tamper controls). The 4-AP threshold 17 remains
-computer-assisted. \\
+\texttt{lean/\allowbreak{}MakerBreaker3AP.\allowbreak{}lean: MakerBreaker3AP.\allowbreak{}maker\_\allowbreak{}first\_\allowbreak{}iff,\allowbreak{} MakerBreaker3AP.\allowbreak{}breaker\_\allowbreak{}first\_\allowbreak{}iff,\allowbreak{} MakerBreaker3AP.\allowbreak{}game\_\allowbreak{}determined,\allowbreak{} MakerBreaker3AP.\allowbreak{}encyclopedia\_\allowbreak{}12\_\allowbreak{}refuted; lean/\allowbreak{}MakerBreaker4AP.\allowbreak{}lean: MakerBreaker4AP.\allowbreak{}es\_\allowbreak{}breaker\_\allowbreak{}wins\_\allowbreak{}breakerTurn,\allowbreak{} MakerBreaker4AP.\allowbreak{}es\_\allowbreak{}breaker\_\allowbreak{}wins\_\allowbreak{}makerTurn,\allowbreak{} MakerBreaker4AP.\allowbreak{}maker\_\allowbreak{}first\_\allowbreak{}4ap\_\allowbreak{}threshold,\allowbreak{} MakerBreaker4AP.\allowbreak{}breaker\_\allowbreak{}first\_\allowbreak{}4ap\_\allowbreak{}threshold; lean/\allowbreak{}MakerBreaker5AP.\allowbreak{}lean; lean/\allowbreak{}MakerBreaker5APFinal.\allowbreak{}lean: MakerBreaker5AP.\allowbreak{}maker\_\allowbreak{}wins\_\allowbreak{}5ap\_\allowbreak{}28\_\allowbreak{}mf,\allowbreak{} MakerBreaker5AP.\allowbreak{}maker\_\allowbreak{}wins\_\allowbreak{}5ap\_\allowbreak{}ge\_\allowbreak{}28,\allowbreak{} tamper\_\allowbreak{}empty\_\allowbreak{}branch\_\allowbreak{}rejected,\allowbreak{} tamper\_\allowbreak{}bogus\_\allowbreak{}fork\_\allowbreak{}rejected}
+& Zero-Mathlib Lean 4.35.0 kernel proofs for all N : Nat across k = 3
+(\texttt{MakerBreaker3AP.\allowbreak{}lean}, axioms {[}propext,
+Quot.\allowbreak{}sound{]}, 11 tamper controls), k = 4
+(\texttt{MakerBreaker4AP.\allowbreak{}lean}: exact thresholds 13 and 17
+via constructive Erdős-Selfridge 1973 potential theorem + 4 static
+STree8 O(1)-witness DAGs, verified by Lean + leanchecker + paranoid +
+con-ron 2,495 decls + safe Rust
+\texttt{lab/\allowbreak{}maker\_\allowbreak{}breaker/\allowbreak{}verify\_\allowbreak{}mb.\allowbreak{}rs}),
+and k = 5 upper half (\texttt{MakerBreaker5APFinal.\allowbreak{}lean}:
+\texttt{∀ N \ensuremath{\geq} 28,\allowbreak{} MakerWins5 N true 0 0}
+via 10,202 internal canonical DAG nodes + 52,285 inline 2-move fork
+certificates + 2 tamper controls). Independent C++20
+(\texttt{lab/\allowbreak{}maker\_\allowbreak{}breaker/\allowbreak{}mb\_\allowbreak{}kap.\allowbreak{}cpp},
+\texttt{lab/\allowbreak{}neon\_\allowbreak{}frontier\_\allowbreak{}chain/\allowbreak{}})
+and Rust 1.94.1 Erdős-Selfridge solvers close exact
+\texttt{M\_\allowbreak{}MF(5) = 28} and bracket
+\texttt{31 \ensuremath{\leq} M\_\allowbreak{}BF(5) \ensuremath{\leq} 37}. \\
 E12 & erratum E12, the integer \(27^{11}\) & decide &
 \texttt{GrokFinite.\allowbreak{}erratum\_\allowbreak{}E12} & \\
 E19 & erratum E19, \(r_4(7)=5\) refutes the OP01 formula & proved &
@@ -1199,11 +1275,11 @@ Numbers follow the ledger.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0510}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2378}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1189}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3162}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2561}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0458}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2585}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2971}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2585}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \#
@@ -1225,19 +1301,28 @@ magnitude for some \(k\ge3\) & registry, arXiv \\
 2 & \(\beta_3(D)=8/27\), \(19\le D\le26\) & C & a legal periodic word of
 density \(>8/27\) at some \(D\le26\), or a failing certificate step &
 run a solver; re-run Neon's verifier \\
-3 & exact \(\beta_3\), \(27\le D\le51\); \(D=52\) interval & C & a
-witness above the stated value, or a history set exceeding \(M_D\) &
-\texttt{verify.\allowbreak{}py}; Astra's C++ checks \\
-4 & exact \(\beta_4(D)\) through \(D=26\) & C & a forbidden progression
-in a maximizing word, an invalid checkpoint, or an admissible word
-exceeding the certified score cap 236 at cutoff 22 or 166 at cutoff 23 &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/lab/cutoff22-future/README.md}{Cutoff-22
-upper certificate} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/lab/cutoff23-26/README.md}{Cutoff-23
-certificate and plateau proof} \\
-5 & sandwich & P & any \(D\), \(n\), \(m\) violating either inequality &
-it holds at all 51 tabulated cutoffs; a counterexample would be a
-computation \\
+3 & exact \(\beta_3\), \(27\le D\le64\) (closing \(52\text{--}64\) at
+\(14/65\), sharp intercept 466) & K + C & a witness above the stated
+value, an invalid checkpoint, or a legal word exceeding \(M_D\) &
+\texttt{verify.\allowbreak{}py}; Astra C++ checks;
+\texttt{lab/\allowbreak{}cutoff52-\allowbreak{}64/\allowbreak{}}
+(Rust+Go) +
+\texttt{lean/\allowbreak{}Cutoff52Plateau.\allowbreak{}lean} \\
+4 & exact \(\beta_4(D)\) through \(D=34\) (\(2/5\) at \(27\text{--}34\),
+sharp intercept 32), \(5/9\le\beta_5(25\text{--}26)\le 3/5\), and exact
+\(\beta_6(5\text{--}10)\) plus \(\beta_6(11)\in[13/20,15/23]\) & K + C &
+a forbidden progression in a maximizing word, an invalid checkpoint, or
+an admissible word exceeding the certified score cap
+(\(236, 166, 32, 38\)) &
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/lab/cutoff27-34/README.md}{Cutoff
+27--34} ·
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/lab/cutoff5-25/README.md}{Cutoff
+5-term 25--26} ·
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/lab/zig_dflow_frontier/README.md}{Six-term
+frontier} \\
+5 & sandwich & P + K & any \(D\), \(n\), \(m\) violating either
+inequality & it holds at all 64 tabulated three-term cutoffs; a
+counterexample would be a computation \\
 6 & finite certificate inequality, exact at 29 values & P + C & an \(n\)
 with \(r_3(n)>\lfloor(pn+M_D)/q\rfloor\) & compare with OEIS A003002 \\
 7 & no power law & P & a proof that \(\beta_3(D)\asymp D^{-\alpha}\) &
@@ -1250,11 +1335,13 @@ value \(>4N/7\), or a failing dual & Astra's checker; LP solve \\
 10 & first PSD separation at \(N=15\) & C & an exact PSD solution equal
 to the LP at \(N=15\), or a separation at \(N\le14\) &
 \texttt{lab/\allowbreak{}astra\_\allowbreak{}psd\_\allowbreak{}onset/\allowbreak{}} \\
-11 & \(U(N)<N/2\) for \(N\ge17\); limit \(\le0.47450945\) & C + P & a
-certificate that fails exact re-verification, or a feasible point with
-\(U(N)\ge N/2\) at some \(N\ge17\) &
+11 & \(U(N)<N/2\) iff \(N\ge17\); \(6/13\le\lim U(N)/N\le 0.47450945\);
+all-round \(\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N\) & K + C +
+P & a certificate that fails exact re-verification, or a Lean kernel
+error on \texttt{SheraliAdamsBarrier} /\allowbreak{}
+\texttt{SAHierarchyBlindness} &
 \texttt{verify\_\allowbreak{}sa\_\allowbreak{}round2\_\allowbreak{}certs.\allowbreak{}py};
-an exact LP solve \\
+5-kernel Lean audit \\
 12 & \(L_2(17)<17/2\) & C & the rational matrix fails exact PSD check &
 \texttt{lab/\allowbreak{}astra\_\allowbreak{}lasserre2/\allowbreak{}check.\allowbreak{}py} \\
 13 & ripple identity & P & an algebra error in the two-line identity &
@@ -1265,8 +1352,15 @@ extra axiom appears & CI Lean job \\
 16 & log-concavity fails exactly at \(N\in\{58,59,63,64,65,74\}\),
 \(N\le92\) & C & a third counter disagreeing on any row & count with any
 independent program \\
-17 & \(H_4\) value 32 and abelian controls & C & a 4-AP-free set of size
-33 in \(H_4\), or a better abelian set & exhaustive search; MILP \\
+17 & \(H_4=32\), 11/\allowbreak{}11 abelian order-64 (8/\allowbreak{}11
+in Lean), infinite \((\mathbb Z/4)^n\) dichotomy, and
+\(\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42\) & K + C & a 4-AP-free set of
+size 33 in \(H_4\) or 43 in \(H_5/\mathrm{AG}(3,5)\), or a Lean kernel
+error on
+\texttt{Exponent4GroupBound}/\allowbreak{}\texttt{Z4RankObstruction}/\allowbreak{}\texttt{HeisenbergH5}
+& \texttt{lab/\allowbreak{}z64\_\allowbreak{}control/\allowbreak{}},
+\texttt{lab/\allowbreak{}heisenberg\_\allowbreak{}h5/\allowbreak{}},
+5-kernel Lean audit \\
 18 & Maker--Breaker thresholds 5 and 10 & C & a winning Breaker strategy
 at \(N=5\) (Maker first) or \(N=10\) (Maker second) & game-tree
 search \\
@@ -1332,7 +1426,7 @@ formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and
 four further controls. The CakeML checker accepted all 20 LRAT proofs.
 The separate archive check compares the identities and recorded verdicts
 of 312 receipts.
-\href{https://github.com/0thernes/erdos-142-atlas/tree/a13487c3b21300372182b083b42bb9b11869e974/grok-dossier/lab/verified_sat}{Replay
+\href{https://github.com/0thernes/erdos-142-atlas/tree/d7c63056e695222394642b54c52b8269c95606bc/grok-dossier/lab/verified_sat}{Replay
 driver and receipts}
 
 The historical errata script counted occurrences of the correct decimal
@@ -1341,7 +1435,7 @@ as its status (ASTERR27). The corrected script preserves the value
 \(5{,}559{,}060{,}566{,}555{,}523\) and addresses the named fields.
 Applying the script twice to a copy provides a check that the second
 application makes no further edits.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/a13487c3b21300372182b083b42bb9b11869e974/scripts/apply_errata_2026-12-01.py}{Errata
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/scripts/apply_errata_2026-12-01.py}{Errata
 replay}
 
 Table 6 counts digest entries at the research-input revision on the
@@ -1373,10 +1467,10 @@ written by
 \bottomrule\noalign{}
 \endlastfoot
 \texttt{MANIFEST.\allowbreak{}sha256} & tracked Git blobs except the two
-outer manifests & 2,231 &
+outer manifests & 2,408 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256} & the
-release tree & 2,231 &
+release tree & 2,408 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256} & generated
 tables and data & 29 &
@@ -1405,7 +1499,7 @@ provenance}\label{authentication-and-provenance}
 \item
   \textbf{Tags.} Releases are annotated tags
   (\texttt{v0.\allowbreak{}3.\allowbreak{}5} \ldots{}
-  \texttt{v0.\allowbreak{}13.\allowbreak{}0}) with GitHub Releases whose
+  \texttt{v0.\allowbreak{}14.\allowbreak{}0}) with GitHub Releases whose
   notes are taken from \texttt{CHANGELOG.\allowbreak{}md}. \textbf{The
   tags are not cryptographically signed.} Signing needs the owner's own
   key (owner action AX09); no agent creates or uses signing credentials.
@@ -1555,7 +1649,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{a13487c3b21300372182b083b42bb9b11869e974}. The source commit
+\texttt{d7c63056e695222394642b54c52b8269c95606bc}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1564,10 +1658,10 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{751f48d35ecb83455b7c3246358bceba360d684b2023629bd85054af69bd5d81}
+  \texttt{d73dc9017f272c6ae968ac8e7355bf75f01f223b7be2ee70887418e8832ef446}
 \item
   \texttt{BOUND\_\allowbreak{}ZOO.\allowbreak{}csv}\\
-  \texttt{4c35b34e018ad03bb52668f0aea23469f61f59e09a7eec9db338ccf42fea726b}
+  \texttt{cce9f1b3fe18cf09a35a3d5609d3ecbce73b4ae78342f7b3cba1cda3289db096}
 \item
   \texttt{ZONES.\allowbreak{}csv}\\
   \texttt{2541a40ff3364a63a061f47b219dac1e57f64743a46657e88481335a8202a8d1}
@@ -1576,13 +1670,13 @@ identifies the input artifacts for this rendering.
   \texttt{a854ce350d0c95f05cede1a328d947b069c55f74b57639f95a9c3d1cc7d52b5d}
 \item
   \texttt{scripts/\allowbreak{}gen\_\allowbreak{}tables.\allowbreak{}py}\\
-  \texttt{b5c2b6444256115ef340f4988237cd72e76a258a5d67c6f6d98fa67383c26fe8}
+  \texttt{ea02cbb3f503436026b5f2b0d8800ce541aca41e2a9838956fed4fc63f5dfbc8}
 \item
   \texttt{lab/\allowbreak{}dedupe.\allowbreak{}py}\\
   \texttt{b08f2e70d0286b2d78c0bd9160961b32d44c1209189634d222896a2c5084f00d}
 \item
   \texttt{lab/\allowbreak{}out/\allowbreak{}dedupe.\allowbreak{}json}\\
-  \texttt{cce10802765c154f95b01d89f2836d2a94c110b5212e07ff2950ee16d6f376e0}
+  \texttt{dcb3fe4511721e0a2c9ecd42c89a70cdd0454533dcf58e030a0095957a2b5c44}
 \end{itemize}
 
 \textbf{Manifests.}
@@ -1591,13 +1685,13 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{8c83cc104ee818357d7983c21613ffabf78584dbfdc30cc7a83187992d5056db}
+  \texttt{96c354b0618df0ce13f3cb0115803ba36de865aadd653cdc56e03677ddd10257}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{07d0a29e702ad5a3a8d52d93043f8d6388a19f9732ae0b9baa5f7882ac4165ae}
+  \texttt{ce730507c59574a7945d3c68538aad0b3b67165445db92409369e5d564816d1c}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{2b45898f425754e1b7e996d7c4e0c4734483bb2d66e1006e69df156b84c939e8}
+  \texttt{1593a5a897af86ff5791050e277ae7f0be04670e6492377a5d0ddb3ad27f0c64}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{7552bbf67a9f03548090942c42441d7d67587a8d8c3de5e732d55e9072de9121}
@@ -1645,10 +1739,10 @@ identifies the input artifacts for this rendering.
   \texttt{a796c6915f26a2a22c0c2267e6af1acc106153663f807ea180f93a8b6087a032}
 \item
   \texttt{repo.\allowbreak{}yaml}\\
-  \texttt{45791bc20d73c81484e529e982dfb82de201ba50135f5f650c059a904ed4f844}
+  \texttt{eb2d3d8e5c54c078e81f9843e5dc60bc868da1c361f448c9478e6a7587b216fc}
 \item
   \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}\\
-  \texttt{1617d7d2cb0828544b16620f78ea78069a941457cf3a02d06af28e5332fa288e}
+  \texttt{ee491e0fb3624c1860fe7b7db2fb36b5ba48a6dfa17e9be18a7456c0e1a9dd0a}
 \end{itemize}
 
 \textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},

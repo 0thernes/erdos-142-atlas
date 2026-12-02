@@ -11,6 +11,6 @@ Table: The register ids most often named by other findings rows. Source: `FINDIN
 | MC02 | 5 | MCode attempted all 58 periods from 3 through 60, and separately period 177. HiGHS return… |
 | AS20 | 4 | Minimum saturated four-term-free size is 7 throughout [12,16] and 8 throughout [17,20], w… |
 | B02 | 4 | No explicit constants in Raghavan/KM/BS/LSS/OpenAI. |
+| B28 | 4 | OpenAI k=3 exponent not improved; paper claims all k. |
 | C01 | 4 | 20-term plateau N=174..193/40. |
-| E07 | 4 | fixed at v0.11.0: google-ai-search/IDEAS.md:135 and DIGEST.md:24 explicitly mark the ripp… |
-| E24 | 4 | fixed in Grok files; Astra exports still print 0.47588195 (OI03, GR196) |
+| C11 | 4 | No data for N>211. |
