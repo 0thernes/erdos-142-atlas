@@ -17,7 +17,8 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 | direction | bound | source | label |
 |---|---|---|---|
 | upper | $r_3(N)=O(N/\log\log N)$ | Roth 1953, J. London Math. Soc. 28 | verified |
-| upper | $r_3(N)\le N(\log\log N)^6/\log N$ | Sanders 2011, Ann. Math. 174 | reported |
+| upper | $r_3(N)\le N(\log\log N)^6/\log N$ | Sanders 2011, Ann. Math. 174 (exponent 6; paper misprints 5, settled via Bloom 2016) | verified |
+| upper | $r_3(N)\le N(\log\log N)^4/\log N$ | Bloom 2016, J. London Math. Soc. 93 (`B051`) | verified |
 | upper | $r_3(N)\le N/(\log N)^{1+c}$ | Bloom–Sisask 2020, arXiv 2007.03528 | verified |
 | upper | $r_3(N)\le N\exp(-c(\log N)^{1/12})$ | Kelley–Meka 2023, arXiv 2302.05537 | verified |
 | upper | $r_3(N)\le N\exp(-c(\log N)^{1/9})$ | Bloom–Sisask 2023, arXiv 2309.02353 (preprint) | verified |
@@ -36,16 +37,16 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 | $\beta_4(D)$, four terms | exact through $D=26$, including $16/39$ at 22 and $11/27$ for 23–26; $2/5\le\beta_4(D)\le11/27$ for $27\le D\le34$ | [period-35 witness, finite-period optimum and proof scope](lab/cutoff27-period35/README.md) |
 | $\beta_5(D)$, five terms | $16/25$ for $7\le D\le24$; $\beta_5(25)\in[5/9,5/8]$ | computer-assisted |
 | P1 Theorem 5.3, sandwich of $\beta_3(D)$ by $r_3$ | proved for every $D$ | Lean (Mathlib), `GrokStmt.thm5_3` |
-| finite $r_k(N)$ upper bounds | 312 SAT proofs | checked by the formally verified `cake_lpr` |
+| finite $r_k(N)$ & certified SAT | `r_3(0..48)`, `r_4(0..30)`, `r_5(0..28)`, `r_6(0..29)` kernel-checked in default CI (`lean/`); two Lean 4.35.0 LRAT checkers (`LratSoundness`, `LeanLRAT`); 312 `cake_lpr` + 110 Verified-LRAT + dual stdlib DRAT/RUP checkers (`lab/sat/`) | Lean (`proof-checked`) + `cake_lpr` / LRAT / DRAT (`computer-assisted`) |
 
 **Verify in one command.** With [`just`](https://github.com/casey/just), Python 3.12 and [elan](https://github.com/leanprover/elan) installed, run `just ci-local` from the repository root. It runs the text, number and novelty checks, the regression tests and the kernel checks of the finite Lean facts, which are what the required Grok workflows run. `just papers` rebuilds and verifies the five PDFs, and `just --list` shows every recipe.
 
 **Sync a Windows workstation with GitHub.** From PowerShell 7 or Windows PowerShell 5.1, run [`scripts/local-sync.ps1`](scripts/local-sync.ps1). The default `-RepoPath` is `Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142`. The script checks tools and free RAM, stashes local changes, fetches, fast-forwards `main` (`git pull --ff-only`; it never rebases or force-pushes), pushes any local commits, and runs `just ci-local` (or the same Python checks if `just` is missing). Optional `-Lean` compiles the Mathlib Lean files and, when at least 14 GiB of RAM is free, the 12 GiB `GrokMaxCardEnumTable` theorem that default CI cannot run; `-Certs` runs the certificate inventory. It then prints recent Actions runs on `main`, the latest release and the repository About. `-Release vX.Y.Z` creates that GitHub release only after the local checks pass, attaching the five paper PDFs and `SHA256SUMS` (the tag must already exist on origin). `-DryRun` plans the same steps without changing anything. A matching Bash script is [`scripts/local-sync.sh`](scripts/local-sync.sh). Timestamped logs go to `.tmp/local-sync/`.
 
 
-**Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Architecture](docs/architecture.md) · [Principles](docs/PRINCIPLES.md) · [Ergonomics](docs/ERGONOMICS.md) · [Lean source index](docs/LEAN_INDEX.md) · [Repository map](docs/REPO_MAP.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
+**Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Terminology and typography](docs/TERMINOLOGY.md) · [Architecture](docs/architecture.md) · [Principles](docs/PRINCIPLES.md) · [Ergonomics](docs/ERGONOMICS.md) · [Lean source index](docs/LEAN_INDEX.md) · [Repository map](docs/REPO_MAP.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
-- **Status:** working atlas, v0.11.0 ([release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.11.0)). Erdős #142 remains open. The publications are unrefereed.
+- **Status:** working atlas, v0.12.0 ([release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.12.0)). Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max

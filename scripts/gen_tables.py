@@ -277,6 +277,16 @@ BOUNDS.extend([
      "Atlas Opus/Antigravity lane 2026-12-02", "separation",
      "kernel-proved formalization bug E33 in GrokU.lean:51 plus sound general rational dual verifier UFull_le_of_dualCert, live kernel check of 116-term sa_N10.json, Fekete limit, block-cover induction N ≥ 17, and N ≤ 16 lower half",
      "proof-checked", "grok-dossier/lean-ci/proofs/GrokThm513.lean; lab/atlas_review_20261130/sa_N10.json; AGRB1; priority: unverified"),
+    ("OP14L", "Order-2 Lasserre (degree-4 Boolean moment relaxation) L_2(N) on interval 3-APs",
+     "L_2(8) ≤ 402169753/10^8 < 60/13 = SA_1^+(8); L_2(10) ≤ 501849601/10^8 < 137/27 = U(10) < 166/29 = SA_1^+(10); L_2(N) ≥ N/2 for 1 ≤ N ≤ 16; L_2(N) < N/2 for all N ≥ 17 and limsup L_2(N)/N < 4032/10000 from N = 17, 19, 23 certificates",
+     "Atlas Opus/Antigravity lane 2026-12-02", "separation",
+     "zero-Mathlib Lean 4.35.0 kernel proof (lean/Lasserre2Cert.lean, leanchecker-verified): derives |μ(S)| ≤ D from PSD + normalization, proves exact algebraic soundness of check.py (lasserre2_gram_sound), live kernel-checks exact integer Gram certificates at N = 3, 8, 10, proves unconditional lower half N ≤ 16 and all-N ≥ 17 block-cover induction",
+     "proof-checked", "lean/Lasserre2Cert.lean; lab/astra_lasserre2/export_lean_cert.py; lab/astra_lasserre2/check.py; AX04; priority: unverified"),
+    ("OP64L", "Kernel-checked LRAT order-32 and order-64 abelian group 4-AP-free optima",
+     "alpha_4(Z_4 x Z_8) = 16, alpha_4(Z_2 x Z_4 x Z_8) = 32, alpha_4(Z_32) = 13, alpha_4(Z_2 x Z_32) = 26, and alpha_4(Z_64) ≤ 26 (7 of 11 order-64 abelian optima now exact inside the Lean kernel)",
+     "Atlas Opus/Antigravity lane 2026-12-02", "exact",
+     "zero-Mathlib Lean 4.35.0 O(1)-bitmask LRAT SAT verifier (lean/LeanLRAT.lean + lean/Order64LRAT.lean, leanchecker-verified, zero native_decide) kernel-checks 4 trimmed CaDiCaL LRAT proofs (3,511 steps, 64,919 hints) combined with Order64Abelian.z2_doubling and cyclic_index2_upper",
+     "proof-checked", "lean/LeanLRAT.lean; lean/Order64LRAT.lean; lean/Order64Abelian.lean; lab/sat/lrat_bridge.py; OP64A; OP64Z; priority: unverified"),
 ])
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
@@ -1386,6 +1396,26 @@ add("NW10F6", "error", "Meta",
     "Resolved residual errata and open-issue bookkeeping across v0.11.0: closed OI04/E07/E11 (google-ai-search/IDEAS.md, DIGEST.md, FIDELITY.md row 22), OI05/E10/E19 (lab/EXPERIMENTS_2026-11-30.md line 75 555tery vs EHPS), OI23 (README.md:121 and ATLAS.md:7 Raghavan Mar 2026 v1 / May 2026 v3), and synchronized errata_status.tsv + open_issues_sweep.tsv for already-closed E21/OI06, E28/OI31, E29/OI32, E32/OI30; updated grok-dossier/pages/contributors.json across all contributing AI lanes.",
     "README.md; ATLAS.md; google-ai-search/{IDEAS,DIGEST,FIDELITY}.md; lab/EXPERIMENTS_2026-11-30.md; grok-dossier/errata_status.tsv; grok-dossier/open_issues_sweep.tsv; grok-dossier/pages/contributors.json",
     "Keep errata_status.tsv, open_issues_sweep.tsv, and contributors.json synchronized on every release.", "fixed", "verified")
+add("OP37", "gap", "Formal",
+    "Zero-Mathlib Lean 4.35.0 O(1)-bitmask LRAT SAT verifier (lean/LeanLRAT.lean + lean/Order64LRAT.lean, leanchecker-verified, zero native_decide) proves lrat_unsat_sound, framed Sinz sequential-counter soundness, interval r_k(N) and finite-group AP4 CNF bridges, kernel-checks 22 exact interval equalities (r_3(14), r_3(20), full r_4(10..20), full r_5(12..20)) plus 6 negative tamper controls, and upgrades the kernel-checked order-64 abelian census from 5/11 to 7/11 exact groups (adding Z_2 x Z_4 x Z_8 = 32, Z_2 x Z_32 = 26, and Z_64 ≤ 26), paired with lab/sat/lrat_bridge.py (15/15 tests passing).",
+    "lean/LeanLRAT.lean; lean/Order64LRAT.lean; lab/sat/lrat_bridge.py; lab/sat/test_lrat_bridge.py; OP64L; OEIS A003002; OEIS A003003; OEIS A003004; priority: unverified",
+    "Maintain LeanLRAT and Order64LRAT under leanchecker in CI and extend LRAT kernel proofs to remaining order-64 orbits.", "fixed", "proof-checked")
+add("OP38", "gap", "Formal",
+    "Zero-Mathlib Lean 4.35.0 Order-2 Lasserre verifier (lean/Lasserre2Cert.lean, leanchecker-verified, standard axioms only) upgrades P1 Proposition 5.14 out of not formalizable now: derives |μ(S)| ≤ D unconditionally from PSD + normalization, proves exact algebraic soundness of lab/astra_lasserre2/check.py (lasserre2_gram_sound), live kernel-checks exact integer Gram certificates strictly separating L_2(8) ≤ 4.0217 < 60/13 = SA_1^+(8) and L_2(10) ≤ 5.0185 < 137/27 = U(10) < 166/29 = SA_1^+(10), proves unconditional L_2(N) ≥ N/2 for 1 ≤ N ≤ 16, and proves all-N ≥ 17 strict-below-1/2 block-cover induction + limiting density < 0.4032.",
+    "lean/Lasserre2Cert.lean; lab/astra_lasserre2/export_lean_cert.py; lab/astra_lasserre2/check.py; OP14L; AX04; priority: unverified",
+    "Keep Lasserre2Cert under leanchecker in CI; formalize a chunked N = 17 Gram certificate check if desired.", "fixed", "proof-checked")
+add("OP39", "gap", "Formal",
+    "Mathlib Lean 4.33.1 module grok-dossier/lean-ci/proofs/GrokConstants.lean closes Erratum E10 from not formalizable now to proved (axioms [propext, Classical.choice, Quot.sound]): proves exact decimal separation 2.2190 < 2 sqrt(ln(250/73)) < 2.2191 < 2.2200 < 2 sqrt(ln(24/7)) < 2.2201 (refuting 'EHPS 2.219'), strict chain Elsholtz-Roth < 555tery < Strjker < EHPS < Behrend, and exact base-2 conversion 1.2011 < 1/sqrt(ln 2) < 1.2012. Companion modules GrokProp515.lean, GrokSaturation.lean, and GrokProp57.lean provide independent Mathlib verification of P5.15, T5.17, E21, and the all-period Roth-escape transfer for P5.7.",
+    "grok-dossier/lean-ci/proofs/GrokConstants.lean; grok-dossier/lean-ci/proofs/GrokProp515.lean; grok-dossier/lean-ci/proofs/GrokSaturation.lean; grok-dossier/lean-ci/proofs/GrokProp57.lean; E10; E21; priority: unverified",
+    "Keep all 31 Mathlib Lean files compiling in 5 waves under grok-lean-mathlib CI.", "fixed", "proof-checked")
+add("OP40", "gap", "Meta",
+    "Added differential cross-verifier regression suite lab/sat/test_cross_verifier.py proving 100% agreement between the two independent Python stdlib RUP/DRAT verifiers (lab/sat/verify_rup.py 2WL checker and lab/sat/drup.py occurrence-indexed checker) across all 23 CDCL+RUP receipts, 5 multi-family CaDiCaL proofs, and 4 negative tamper controls.",
+    "lab/sat/test_cross_verifier.py; lab/sat/verify_rup.py; lab/sat/drup.py",
+    "Run unittest discover -s lab/sat in CI to exercise all three SAT test suites (test_sat_kit, test_rup_verifier, test_lrat_bridge, test_cross_verifier).", "fixed", "verified")
+add("OP41", "bug", "Meta",
+    "Repaired live v0.11.0 release drift: classified RELEASE_v0.11.0.md in docs/REPO_MAP.md (fixing grok-papers-check Step 8 failure), added MakerBreaker3AP/Order64Abelian/LeanLRAT/Order64LRAT/Lasserre2Cert to lean/lakefile.toml and ci.yml leanchecker, added Bloom 2016 (B051) and docs/TERMINOLOGY.md to README.md/INDEX.md/docs/index.md, and rebuilt P1-P5 (Edition 3.5), the 10-format white-paper pack, and the multi-AI GitHub Pages dossier for v0.12.0.",
+    "docs/REPO_MAP.md; lean/lakefile.toml; .github/workflows/ci.yml; README.md; docs/index.md; INDEX.md; papers/suite/; white-paper/; site/",
+    "Verify all 6 GitHub Actions workflows and live Pages deployment on v0.12.0.", "fixed", "verified")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
