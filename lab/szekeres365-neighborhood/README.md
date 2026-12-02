@@ -9,13 +9,19 @@ therefore gives $r_3(365)\ge64$. The inverse problem records the smallest
 interval length admitting a prescribed number of sites.
 [OEIS A065825](https://oeis.org/A065825/internal) · [Gasarch, Glenn and Kruskal](https://arxiv.org/abs/2501.01634)
 
-**Computer-assisted.** Every 65-element 3-AP-free set in this interval, if one
-exists, shares at most 59 elements with $T$. The [replay](verify.py) checks all
-679,121 ways to remove at most four of its sites. A second implementation
-reproduces the deletion census below. The global question $r_3(365)>64$ remains open in this audit. Earlier
-investigations are recorded under E142-SP-10 in the [atlas gap register](../../research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier/94_gaps_registry.md).
+**Computer-assisted.** Every 65-element progression-free set in this interval would share at most 56 elements with $T$. Two independent C++ searches enumerated the 704,494,193 deletion sets of size at most seven. They agreed in every bin of the [full histogram](outsider_census.tsv). All 4,893,284 candidate supports that passed the individual replacement test contained a progression. The existence of a 65-element progression-free set elsewhere in the interval remains open. [Enumeration and proof of coverage](outsider_census.md) · [Earlier investigations, E142-SP-10](../../research_notes/Erd%C5%91s%20142%20Opus%20research%20dossier/94_gaps_registry.md)
 
-## Why the local search covers the stated family
+The [direct deletion search](deletions.cpp) visits deletion sets in increasing seed-index order. Adding or restoring a seed site updates the number of retained pairs that block each outsider. An outsider can join the retained sites exactly when that number is zero. For $d$ deletions, the program tests every choice of $d+1$ eligible outsiders, scanning all occupied midpoints for a progression. The [independent search](outsider_census.cpp) counts deletions by their intersection with an outsider’s blocking pairs and tests the final supports with shifted bit vectors. Both executables emit the archived TSV with the same columns and row order.
+
+~~~sh
+g++ -std=c++17 -O3 -Wall -Wextra -Werror lab/szekeres365-neighborhood/deletions.cpp -o deletions
+./deletions 7 > direct.tsv
+python -c "from pathlib import Path; assert Path('direct.tsv').read_text() == Path('lab/szekeres365-neighborhood/outsider_census.tsv').read_text()"
+~~~
+
+The [receipt](outsider_census.md) gives the seed and normalized output hashes and the second build command.
+
+## Original Python verification through four deletions
 
 Fix an outside site $x$. Draw an edge between two sites of $T$ when those two
 sites and $x$ form a three-term progression in any order. A deletion set $R$
