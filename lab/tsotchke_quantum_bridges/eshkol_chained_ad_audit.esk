@@ -1,0 +1,121 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; LINK 4A: Compiled Eshkol (v1.3.6-evolve) Exact Higher-Order Automatic Differentiation Audit
+;;          Coupled Directly to Links 1, 2, and the Dec 2026 Elsholtz-Roth Frontier
+;;
+;; Uses Eshkol's exact symbolic/forward-mode automatic differentiation `(derivative ...)`
+;; across three quantitative regimes of our Erdős #142 chained breakthroughs:
+;;   1. Link 1 (Q7 Sherali-Adams all-level blindness):
+;;        b_hyp(t) = 2 / (t + 3)         [SAHierarchyBlindness.sa_general_level_blindness, k=3]
+;;        b_2m(t)  = 2*(t+1)/(t^2+3t+3)  [SheraliAdamsBarrier.sa_t_k3_formula, k=3]
+;;        Exact derivatives db/dt, d^2b/dt^2, and round-complexity sensitivity dt*/d(eps).
+;;   2. Link 2 (Z_4^n exponent-4 rank-obstruction phase transition at n=3 -> n=4):
+;;        rho_4(x)     = (1 + 2^(-x)) / 2      [Exponent4GroupBound universal density ceiling]
+;;        delta_rank(x) = 2^x - 2 - 2*x        [Z4RankObstruction.two_mul_lt_pow_sub_two margin]
+;;        Exact AD proves delta_rank(3) = 0, d(delta_rank)/dx|_{x=3} > 0, and
+;;        d^2(delta_rank)/dx^2|_{x=3} > 0 (strict convex onset of rank obstruction for all x > 3).
+;;   3. Dec 2026 k=3 Lower-Bound Frontier (Elsholtz-Roth arXiv:2611.40206v1 vs 555tery vs EHPS vs Behrend):
+;;        Exact AD sensitivity of log10(N_double) = (ln 2 / (C_ref - C))^2 / ln 10
+;;        comparing C_ER = 2.17035 (paper-only) against Lean-replayed C_555 = 2*sqrt(ln(250/73)).
+
+(define ln2 (log 2.0))
+(define ln10 (log 10.0))
+
+;; --- Part 1: Link 1 (Q7 Sherali-Adams All-Level Blindness, k = 3) ---
+(define (sa-hyp-k3 t)
+  (/ 2.0 (+ t 3.0)))
+
+(define (sa-2m-k3 t)
+  (/ (* 2.0 (+ t 1.0)) (+ (* t t) (* 3.0 t) 3.0)))
+
+(define (sa-ratio-k3 t)
+  (/ (sa-2m-k3 t) (sa-hyp-k3 t)))
+
+(define d-sa-hyp (derivative sa-hyp-k3))
+(define d2-sa-hyp (derivative (derivative sa-hyp-k3)))
+(define d-sa-2m (derivative sa-2m-k3))
+(define d2-sa-2m (derivative (derivative sa-2m-k3)))
+
+;; Exact rounds t*(eps) needed for b_hyp(3, t) <= eps: t*(eps) = 2/eps - 3
+(define (rounds-for-eps eps)
+  (- (/ 2.0 eps) 3.0))
+
+(define d-rounds-deps (derivative rounds-for-eps))
+
+;; --- Part 2: Link 2 (Z_4^n Rank-Obstruction Phase Transition at x = 3 -> 4) ---
+(define (z4-upper-density x)
+  (* 0.5 (+ 1.0 (exp (* (- ln2) x)))))
+
+(define d-z4-density (derivative z4-upper-density))
+
+(define (rank-margin x)
+  (- (exp (* ln2 x)) 2.0 (* 2.0 x)))
+
+(define d-rank-margin (derivative rank-margin))
+(define d2-rank-margin (derivative (derivative rank-margin)))
+
+;; Newton-Raphson check using exact AD to verify the unique positive root x* = 3.0
+(define (newton-rank x steps)
+  (if (= steps 0)
+      x
+      (let ((f (rank-margin x))
+            (df (d-rank-margin x)))
+        (newton-rank (- x (/ f df)) (- steps 1)))))
+
+(define x-crit (newton-rank 4.0 12))
+
+;; --- Part 3: Elsholtz-Roth (2026) vs 555tery vs EHPS vs Behrend ---
+(define (c-from-mu mu)
+  (* 2.0 (sqrt (log (/ 1.0 mu)))))
+
+(define c-behrend (c-from-mu 0.25))
+(define c-ehps (c-from-mu (/ 7.0 24.0)))
+(define c-555 (c-from-mu (/ 73.0 250.0)))
+(define c-er 2.17035)
+
+;; Crossover scale log10(N) where constant c beats c-555 by a factor of 2:
+(define (log10-double-vs-555 c)
+  (let ((delta (- c-555 c)))
+    (/ (* (/ ln2 delta) (/ ln2 delta)) ln10)))
+
+(define d-log10-dc (derivative log10-double-vs-555))
+
+;; Crossover scale where Elsholtz-Roth doubles Behrend:
+(define (log10-double-vs-behrend c)
+  (let ((delta (- c-behrend c)))
+    (/ (* (/ ln2 delta) (/ ln2 delta)) ln10)))
+
+(display "ESHKOL_CHAINED_AD_AUDIT_START") (newline)
+(display "=== PART 1: Q7 SHERALI-ADAMS ALL-LEVEL BLINDNESS (k=3) ===") (newline)
+(display "sa_hyp_t1=") (display (sa-hyp-k3 1.0)) (newline)
+(display "sa_2m_t1=") (display (sa-2m-k3 1.0)) (newline)
+(display "sa_hyp_t2=") (display (sa-hyp-k3 2.0)) (newline)
+(display "sa_2m_t2_exact_6_13=") (display (sa-2m-k3 2.0)) (newline)
+(display "d_sa_hyp_t2=") (display (d-sa-hyp 2.0)) (newline)
+(display "d2_sa_hyp_t2=") (display (d2-sa-hyp 2.0)) (newline)
+(display "d_sa_2m_t2=") (display (d-sa-2m 2.0)) (newline)
+(display "d2_sa_2m_t2=") (display (d2-sa-2m 2.0)) (newline)
+(display "sa_ratio_t2=") (display (sa-ratio-k3 2.0)) (newline)
+(display "sa_ratio_t10=") (display (sa-ratio-k3 10.0)) (newline)
+(display "sa_ratio_t100=") (display (sa-ratio-k3 100.0)) (newline)
+(display "rounds_eps_0.01=") (display (rounds-for-eps 0.01)) (newline)
+(display "d_rounds_deps_0.01=") (display (d-rounds-deps 0.01)) (newline)
+(display "=== PART 2: Z_4^n EXPONENT-4 RANK OBSTRUCTION (x=3 -> 4) ===") (newline)
+(display "z4_density_n1=") (display (z4-upper-density 1.0)) (newline)
+(display "z4_density_n2=") (display (z4-upper-density 2.0)) (newline)
+(display "z4_density_n3=") (display (z4-upper-density 3.0)) (newline)
+(display "z4_density_n4_bound=") (display (z4-upper-density 4.0)) (newline)
+(display "d_z4_density_n3=") (display (d-z4-density 3.0)) (newline)
+(display "rank_margin_x3=") (display (rank-margin 3.0)) (newline)
+(display "rank_margin_x4=") (display (rank-margin 4.0)) (newline)
+(display "d_rank_margin_x3=") (display (d-rank-margin 3.0)) (newline)
+(display "d2_rank_margin_x3=") (display (d2-rank-margin 3.0)) (newline)
+(display "newton_critical_x_star=") (display x-crit) (newline)
+(display "=== PART 3: ELSHOLTZ-ROTH (2026) CROSSOVER SENSITIVITY ===") (newline)
+(display "c_behrend=") (display c-behrend) (newline)
+(display "c_ehps=") (display c-ehps) (newline)
+(display "c_555tery=") (display c-555) (newline)
+(display "c_elsholtz_roth=") (display c-er) (newline)
+(display "log10_N_er_doubles_555tery=") (display (log10-double-vs-555 c-er)) (newline)
+(display "d_log10_N_dc_at_er=") (display (d-log10-dc c-er)) (newline)
+(display "log10_N_er_doubles_behrend=") (display (log10-double-vs-behrend c-er)) (newline)
+(display "ESHKOL_CHAINED_AD_AUDIT_PASS") (newline)

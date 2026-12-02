@@ -11,9 +11,9 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | Part | Source | Items | Closed | Handed off | Open | Unknown | Not closed at v0.3.7 |
 |---|---|---:|---:|---:|---:|---:|---:|
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
-| B. Consolidated errata | grok-dossier/errata_status.tsv | 33 | 28 | 5 | 0 | 0 | 16 |
+| B. Consolidated errata | grok-dossier/errata_status.tsv | 34 | 29 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 625 | 237 | — | 387 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 631 | 243 | — | 387 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -23,8 +23,8 @@ The research register counts historical observations about mathematics, software
 | Finding status | Rows | Interpretation |
 |---|---:|---|
 | open | 387 | The recorded question or action is outstanding in its source row. |
-| fixed | 156 | The row records a repair or a resolved defect. |
-| accepted | 68 | The observation or result is retained under its stated evidence label. |
+| fixed | 161 | The row records a repair or a resolved defect. |
+| accepted | 69 | The observation or result is retained under its stated evidence label. |
 | refuted | 13 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
 
@@ -159,6 +159,7 @@ Re-checked against the tree at the commit named in the table. Recorded = the rel
 | E31 | 0.3.7 | fixed | Owner of scripts/redact_akia_literal.py | fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) | v0.4.0 |
 | E32 | 0.3.7 | fixed | Neon lane | fixed at f7ae8aa: WAVE7 and neon4-dossier outputs aligned to exact gap-free N = 1..96 log-concavity census (70..92 + 93..96) (OI30) | v0.11.0 |
 | E33 | 0.9.0 | fixed | Opus/Antigravity lane; Grok | GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean | v0.9.0 |
+| E34 | 0.14.0 | fixed | Antigravity/Neon lane | lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SA2CertsKernel.lean | v0.14.0 |
 
 ## C. Conflicts
 

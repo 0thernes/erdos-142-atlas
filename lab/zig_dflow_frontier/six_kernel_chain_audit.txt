@@ -1,0 +1,68 @@
+=== ERDOS-142 CHAINED FRONTIER 5-KERNEL / 6-RUN LEAN 4.35.0 AUDIT ===
+Modules (5): SAHierarchyBlindness, GeneralCompression, HigherCutoffsFrontier, Exponent4GroupBound, Z4RankObstruction
+Headline Theorems Audited: 36
+[1/6] lake build (5 modules): exit=0
+[2/6] #print axioms (36/36 theorems): exit=0 (3.22s)
+  'SAHierarchyBlindness.sa2Feasible_vacuity_4_over_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SAHierarchyBlindness.sa2Feasible_blocks_absurd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SAHierarchyBlindness.sa2Full_symmetric_opt_6_over_13' depends on axioms: [propext, Quot.sound]
+  'SAHierarchyBlindness.sa_general_level_blindness' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'GeneralCompression.step_compress_all_k' depends on axioms: [propext, Quot.sound]
+  'GeneralCompression.legal_iff_not_blocked_all_k' does not depend on any axioms
+  'GeneralCompression.k3_blocked_shift_formula' depends on axioms: [propext, Quot.sound]
+  'GeneralCompression.compressed_potential_sound_all_k' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.word123_free_7' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.word412_free_8' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.word112_free_9' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.word26_free_10' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.word60_free_11' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.word123_step8_escape' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.word412_step9_escape' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.word112_step10_escape' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.word26_step11_escape' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.word60_step12_escape' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.tamper_mask123_rejected' depends on axioms: [propext]
+  'HigherCutoffsFrontier.frontier_rational_identities' does not depend on any axioms
+  'HigherCutoffsFrontier.beta6_7_isDensity' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.beta6_8_isDensity' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.beta6_9_isDensity' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.beta6_10_isDensity' depends on axioms: [propext, Quot.sound]
+  'HigherCutoffsFrontier.beta6_11_lower_all_n' depends on axioms: [propext, Quot.sound]
+  'Exponent4GroupBound.exponent4_abelian_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Exponent4GroupBound.exact_Z4xZ4xZ4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Exponent4GroupBound.upper_Z4_4_136' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Exponent4GroupBound.upper_Z2_6_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Exponent4GroupBound.upper_Z2_4xZ4_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Exponent4GroupBound.upper_Z2_2xZ4_2_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4RankObstruction.no_skew_tournament_ge_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4RankObstruction.z4Pow_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4RankObstruction.z4Pow_strict_drop_ge_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4RankObstruction.upper_Z4Pow4_135' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4RankObstruction.z4Pow_sharp_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+[3/6] leanchecker SAHierarchyBlindness: exit=0 (6.89s)
+[4/6] leanchecker-paranoid SAHierarchyBlindness: exit=0 (8.40s)
+[5a/6] con-leche --verified SAHierarchyBlindness (10,346,223 B): exit=0 (1.28s) con-leche: accepted 2446 declarations (--verified)
+[5b/6] con-ron --verified SAHierarchyBlindness: exit=0 (0.66s) con-ron: accepted 2446 declarations (--verified)
+[5c/6] nanoda_bin SAHierarchyBlindness: exit=0 (1.07s) Checked 2747 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker GeneralCompression: exit=0 (5.02s)
+[4/6] leanchecker-paranoid GeneralCompression: exit=0 (5.89s)
+[5a/6] con-leche --verified GeneralCompression (5,321,035 B): exit=0 (0.55s) con-leche: accepted 1453 declarations (--verified)
+[5b/6] con-ron --verified GeneralCompression: exit=0 (0.36s) con-ron: accepted 1453 declarations (--verified)
+[5c/6] nanoda_bin GeneralCompression: exit=0 (0.45s) Checked 1617 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker HigherCutoffsFrontier: exit=0 (7.75s)
+[4/6] leanchecker-paranoid HigherCutoffsFrontier: exit=0 (6.98s)
+[5a/6] con-leche --verified HigherCutoffsFrontier (6,587,981 B): exit=0 (1.97s) con-leche: accepted 1926 declarations (--verified)
+[5b/6] con-ron --verified HigherCutoffsFrontier: exit=0 (0.98s) con-ron: accepted 1926 declarations (--verified)
+[5c/6] nanoda_bin HigherCutoffsFrontier: exit=0 (1.44s) Checked 2169 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker Exponent4GroupBound: exit=0 (15.54s)
+[4/6] leanchecker-paranoid Exponent4GroupBound: exit=0 (36.17s)
+[5a/6] con-leche --verified Exponent4GroupBound (10,133,637 B): exit=0 (9.31s) con-leche: accepted 2583 declarations (--verified)
+[5b/6] con-ron --verified Exponent4GroupBound: exit=0 (3.87s) con-ron: accepted 2583 declarations (--verified)
+[5c/6] nanoda_bin Exponent4GroupBound: exit=0 (11.75s) Checked 2879 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker Z4RankObstruction: exit=0 (9.18s)
+[4/6] leanchecker-paranoid Z4RankObstruction: exit=0 (10.05s)
+[5a/6] con-leche --verified Z4RankObstruction (17,093,963 B): exit=0 (6.15s) con-leche: accepted 3249 declarations (--verified)
+[5b/6] con-ron --verified Z4RankObstruction: exit=0 (2.32s) con-ron: accepted 3249 declarations (--verified)
+[5c/6] nanoda_bin Z4RankObstruction: exit=0 (4.02s) Checked 3593 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[6/6] NegativeTamperChain.lean (type-error tamper): REJECTED cleanly (exit=1)
+RESULT: ALL 36 CHAINED FRONTIER THEOREMS ACROSS 5 MODULES PASSED ALL 5 INDEPENDENT LEAN KERNELS / 6 RUNS + NEGATIVE TAMPER TEST!
