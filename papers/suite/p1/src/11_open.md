@@ -25,7 +25,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 ## Problems with the methods
 
 * **P1. Finite data cannot touch the asymptotics.** Every exact value here concerns bounded $N$, bounded $D$ or a relaxation. Thm 5.5 shows why curve fitting cannot decide the asymptotic form. The paper's results are context for #142, not progress on it.
-* **P2. Relaxations are weak by design.** First-round SA stops at $4N/7$, the PSD lift at $N/2$, second-round SA below $0.475N$, while $r_3(N)/N\to0$. Gaps of this size are expected (Q7).
+* **P2. Relaxations are weak by design.** First-round SA stops at $4N/7$, the PSD lift at $N/2$, and second-round SA inside $[6/13,\,1137/2423]N$ (upper $\approx 0.469253N$), while $r_3(N)/N\to0$. Gaps of this size are expected (Q7).
 * **P3. The strict-prefix method's state count grows quickly.** Compressed-checkpoint induction closed $\beta_3(52\text{--}84)$ ($14/65, 14/69, 1/5$), $\beta_4(27\text{--}34)=2/5$, and $\beta_6(7\text{--}10)$; the next cutoffs ($D=85$ for $k=3$, $D=35$ for $k=4$, narrowing $[5/9,3/5]$ for $k=5$, and $D=11$ for $k=6$) remain open because of search cost, not a known obstruction.
 * **P4. Memory.** $L_2(18)$ needed more than 11.4 GB and failed on the shared box.
 
@@ -64,7 +64,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 * **G3.** For $k\ge5$ the atlas has finite values only and no asymptotic commentary beyond the Leng–Sah–Sawhney bounds [@lengsahsawhney2024].
 * **G4.** The Behrend-type construction optimisation (variational constant, digit weights) is numerical exploration with no theorem.
 * **G5.** No fixed-level **Lasserre/SDP** integrality-gap lower bound is yet proved (the linear Sherali–Adams half of Q7 is now proved in `lean/SheraliAdamsBarrier.lean`).
-* **G6.** No experiment tests a hypothesis registered in advance against a held-out range. The closest is the ladder pattern Q2: it was stated at $D\le38$ and stayed consistent through $D=84$, but it was not pre-registered.
+* **G6.** The pre-registered 4-arm QRNG ablation (`lab/qrng_ablation/`, `PREREGISTRATION.md`, `AG07`, 240 held-out runs, Mann–Whitney U with Holm–Bonferroni correction, honest null $p_{\text{holm}}\ge 0.198$) now satisfies Build Standard `B29`–`B32`; however, the primary mathematical pattern Q2 (stated at $D\le38$ and still consistent through **$D=84$**) was not pre-registered before $D\le38$ and remains open for $D\ge85$.
 * **G7.** The Google-AI items in GR116 (Klein-bottle sequence, swap graph, bounded-gap sets, smooth-number and digit-reversal variants, golden-ratio near-progressions) remain untested.
 
 ## Contemplations
