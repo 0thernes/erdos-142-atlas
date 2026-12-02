@@ -14,10 +14,10 @@ the diagram shows the structure and this table shows the size.
 | grok-dossier | 293 |
 | neon4-dossier | 214 |
 | papers | 164 |
-| (root files) | 75 |
+| (root files) | 77 |
 | lean | 66 |
 | docs | 64 |
-| scripts | 62 |
+| scripts | 64 |
 | seats | 49 |
 | mcode-lab | 48 |
 | opus-dossier | 35 |
@@ -34,4 +34,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **2229** |
+| **total** | **2233** |

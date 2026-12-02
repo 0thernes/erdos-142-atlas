@@ -3,7 +3,7 @@ Table: Register parts at this build against the v0.3.7 baseline. Closed = fixed,
 | part | items | closed | handed off | open | unknown | not closed at v0.3.7 |
 |---|---|---|---|---|---|---|
 | sweep items | 33 | 19 | 11 | 3 | — | 29 |
-| errata | 33 | 20 | 13 | 0 | — | 16 |
+| errata | 33 | 28 | 5 | 0 | — | 16 |
 | conflicts (unique) | 53 | 51 | 2 | 0 | — | 39 (6 counted twice) |
-| findings rows | 602 | 215 | — | 386 | 1 | 376 |
+| findings rows | 616 | 229 | — | 386 | 1 | 376 |
 | Alex-only actions | 8 | 0 | 0 | 8 | — | 8 |

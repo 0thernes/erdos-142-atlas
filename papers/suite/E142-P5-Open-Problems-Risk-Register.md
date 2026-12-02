@@ -1,6 +1,6 @@
 # Open Problems, Errata and Risk Register for Erdős #142 and Its Atlas: A Research Agenda
 
-*Erdős #142 Atlas paper series, P5 (atlas release v0.10.0)*
+*Erdős #142 Atlas paper series, P5 (atlas release v0.12.0)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** Everything that is still open, wrong or risky, written as a research agenda: open mathematical questions with what is known, every erratum with its status, every conflict between seats with its decision, and the risks to the evidence. Nothing here is hidden or closed by fiat.
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.10.0: 33 sweep items, 33 consolidated errata, 53 distinct conflicts, 602 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.12.0: 33 sweep items, 33 consolidated errata, 53 distinct conflicts, 616 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -79,9 +79,9 @@ not yet worked. Table 2 and Figure 1 give the counts.
 | part               | items | closed | handed off | open | unknown | not closed at v0.3.7 |
 |--------------------|-------|--------|------------|------|---------|----------------------|
 | sweep items        | 33    | 19     | 11         | 3    | —       | 29                   |
-| errata             | 33    | 20     | 13         | 0    | —       | 16                   |
+| errata             | 33    | 28     | 5          | 0    | —       | 16                   |
 | conflicts (unique) | 53    | 51     | 2          | 0    | —       | 39 (6 counted twice) |
-| findings rows      | 602   | 215    | —          | 386  | 1       | 376                  |
+| findings rows      | 616   | 229    | —          | 386  | 1       | 376                  |
 | Alex-only actions  | 8     | 0      | 0          | 8    | —       | 8                    |
 
 Register parts at this build against the v0.3.7 baseline. Closed =
@@ -105,7 +105,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/1cff73c34483b8b433416286af63721b5507cc38/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/2854e750f59fabc6f5d100325f43374464575728/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -127,9 +127,9 @@ Findings with status open, by owning lane and class. Source:
 | OI01 | bug | fixed | MCode lane; Neon lane (fixed by the own… | Build Standard A24 failed at b959f32 for two false-positive reasons: Neon’s single-line HTML paper embedded PNG figures as a base64 data URI that con… | None; see OI28 for the redaction script. |
 | OI02 | error | fixed | Grok (repo-wide tooling) | repo.yaml declarations are stale or inaccurate: A02 ‘no badge ribbon’ and A21 ‘no ADR directory’ are both false (README.md:3 has four badges; docs/ad… | Fixed at v0.4.0: scripts/audit_build_standard.py declares A02 and A21 done with true notes and B02 done (pins, lock file, runner images); repo.yaml carries the same line… |
 | OI03 | conflict | handed off | Astra lane | Astra’s white-paper exports still carry GR171’s superseded text ‘lim SA_R2(N)/N ≤ 0.47588195’ (white-paper/ERDOS_142_ATLAS.json:4192, ERDOS_142_ATLAS… | Correction recorded (GR196); Astra regenerates white-paper exports. Grok cannot edit Astra files. |
-| OI04 | error | handed off | Google-AI lane; Astra lane (white paper) | Errata E07, E08, E11 residual sentences remain at b959f32: google-ai-search/IDEAS.md:135 still lists the refuted ripple as an added lead; google-ai-s… | Corrections recorded (GR189, GR198); the Google-AI and Astra lanes edit their sentences. On Z: the owning lane already has uncommitted edits to google-ai-search/DIGEST.m… |
-| OI05 | error | handed off | Codex/OpenCode lane | E10 and E19 residuals in lab/EXPERIMENTS_2026-11-30.md: line 75 says ‘below EHPS 2.219’ (EHPS is 2.220039; 2.219010 is 555tery), and line 9 still sta… | Corrections recorded (GR184, GR198); the owning lane has uncommitted edits to lab/EXPERIMENTS_2026-11-30.md on Z:. |
-| OI06 | issue | handed off | Neon lane | E21: Neon C18 states s₃(N) ≤ 4 sqrt(N); the Lean theorem it cites proves \|A\|^2 ≤ 4N, that is s₃(N) ≤ 2 sqrt(N). Understatement, nothing false. | Correction recorded (GR185); Neon has uncommitted edits to neon4-dossier/CLAIMS.md on Z:. |
+| OI04 | error | handed off | Google-AI lane; Astra lane; Neon/Antigr… | Errata E07, E08, E11 residual sentences in google-ai-search/IDEAS.md:135, DIGEST.md:24/30, and FIDELITY.md row 22 are fixed at v0.11.0; BehrendRoundi… | Corrections recorded (GR189, GR198); the Google-AI and Astra lanes edit their sentences. On Z: the owning lane already has uncommitted edits to google-ai-search/DIGEST.m… |
+| OI05 | error | handed off | Codex/OpenCode lane; Neon/Antigravity l… | E10 and E19 residuals in lab/EXPERIMENTS_2026-11-30.md: line 9 carries the corrected P5.16 theorem (kernel-proved in OppositeRegime.lean and GrokProp… | Corrections recorded (GR184, GR198); the owning lane has uncommitted edits to lab/EXPERIMENTS_2026-11-30.md on Z:. |
+| OI06 | issue | handed off | Neon lane | E21: Neon C18 updated at f7ae8aa to state s₃(N) ≤ 2 sqrt(N), and GrokThm517.sat3_le_two_sqrt (v0.11.0) kernel-proves s₃(N) ≤ 2 sqrt(N) over R for eve… | Correction recorded (GR185); Neon has uncommitted edits to neon4-dossier/CLAIMS.md on Z:. |
 | OI07 | conflict | partly fixed | MCode lane | E22: MC25’s ‘nilpotent is harder than abelian’ reading depends on the control group at order 64: (Z/8)^2 gives 28 (harder than H($`Z_4`$) at 32), (Z/4… | Z_64 cyclic control is now closed at exact optimum 24/64 (double-independent: C++20 parity split and 78 AGL(1,Z_32) CaDiCaL RUP proofs verified by lab/sat/verify_rup.py,… |
 | OI08 | error | handed off | Atlas owners (ATLAS.md, FRONTIER.md) | E26 and E27: ATLAS.md:17 and FRONTIER.md:23 treat Bloom-Sisask 1/9 (arXiv 2309.02353) as refereed; ATLAS.md:136 says the 5/41 exponent ’needs a prima… | Corrections recorded (GR187, GR188); the atlas owners have uncommitted edits to ATLAS.md on Z:. |
 | OI09 | gap | fixed | Alex-only | Five overlapping white papers can diverge (Astra white-paper/, Neon neon4-dossier/paper/, MCode mcode-lab/WHITE_PAPER_Erdos142.md, the Opus research… | Alex decided (t14u): a five-paper suite with one MAIN WHITE PAPER. papers/suite/ holds P1 (canonical flagship, edition 3.0 of the Grok paper), P2 methods/verification do… |
@@ -146,16 +146,16 @@ Findings with status open, by owning lane and class. Source:
 | OI20 | issue | fixed | Atlas owners (fixed by the owners) | B24 (verified implementation language) and B28 (controls and multiple seeds) were partial at b959f32. The owners closed them in f6a94a2 and 9924ab3:… | None. |
 | OI21 | gap | decided | Grok (repo-wide); Alex-only | Repo-template files absent from the repo. Added this round: .github/ISSUE_TEMPLATE/question.yml, docs/index.md, docs/verification.md, docs/DATA_DICTI… | Decision: TEMPLATE.md, New-Repo and template-init are template-bootstrap files and do not apply to a research atlas. docs/privacy.md is added (no personal data collected… |
 | OI22 | concern | handed off | Atlas owners | 126 Grok GR rows remain open in FINDINGS.tsv. Most target base rows that are unchanged: BOUND_ZOO B006 still prints exponent 5 (correction row B006R… | Corrections recorded as GR rows; base-row owners apply them. Grok does not edit base rows. |
-| OI23 | issue | handed off | Atlas owners | README.md:64 and ATLAS.md:7 date Raghavan’s theorem ‘May 2026’; arXiv 2603.27045 v1 is 27 Mar 2026 and v3 is May 2026 (GR11). | Correction recorded (GR11); the atlas owners have an uncommitted README.md line 64 edit on Z:; ATLAS.md:7 is theirs. |
+| OI23 | issue | handed off | Atlas owners; Neon/Antigravity lane | README.md:121 and ATLAS.md:7 now date Raghavan’s preprint ‘Mar 2026 (v1; v3 May 2026)’ (arXiv 2603.27045). | Correction recorded (GR11); the atlas owners have an uncommitted README.md line 64 edit on Z:; ATLAS.md:7 is theirs. |
 | OI24 | gap | decided | Grok; Neon lane | Top-coefficient log-concavity rows beyond OEIS A334187 (n ≤ 70). Rows 71-86 now rest on two independent programs: the Grok C counter apfree_count and… | Decision: rows 71-92 are computer-assisted (two counters to 86, one to 92). No priority wording is used anywhere; P1 says ‘priority unverified’. |
 | OI25 | conflict | fixed | Alex (decision t14u); Grok applied it | Licence statements disagree. README.md ‘License and provenance’ says code MIT and text/docs CC-BY-4.0, but the only licence file is LICENSE (MIT), th… | Fixed at v0.4.0: Alex chose Apache-2.0 for the whole repository. LICENSE is the official Apache-2.0 text, NOTICE and REUSE.toml list the third-party terms (OEIS CC BY-SA… |
 | OI26 | concern | alex-only | Alex-only | repo.yaml declares B44 (independent replication) and B45 (peer and red-team review) done. Every replication and review in the repo is by another AI s… | Human review needs a human reviewer (AX06). |
 | OI27 | gap | decided | Grok | The Grok paper’s references are mechanically checked (30 entries resolved through Crossref or arXiv, refs_verified.json), but preprints cited for the… | Decision: standing procedure. refs.py is re-run for every edition; preprints stay labelled as preprints. |
 | OI28 | bug | fixed | Grok (repo-wide tooling) | scripts/redact_akia_literal.py is now a no-op and would not reach the repo anyway: its OLD and NEW strings are identical (‘AKIA<redacted>’, apparentl… | Fixed at v0.4.0: the script walks the repository root through git ls-files, matches the token shape by regex, honours the .gitleaks.toml allowlist, reports by default an… |
 | OI29 | gap | fixed | Astra lane; Grok | A second Sherali-Adams certificate at N = 26 landed upstream (lab/atlas_review_20261130/sa_N26.json, 1061 terms, upper bound 12353687/1000000, so U(2… | Compared: both certificates are for the pure linear round-two relaxation; Grok’s U(26) ≤ 12.3372457 is tighter than Astra’s 12.353687, and it improves the limit bound to… |
-| OI30 | issue | handed off | Neon lane | The WAVE7 register row says the tail log-concavity run covers N = 70..90, but its committed output tail_logconcavity_70_92_omp.csv covers N = 70..92… | Correction recorded (E32); Neon states 70..92. |
-| OI31 | error | handed off | Neon lane (paper residual) | The atlas says OEIS data are CC-BY-NC 4.0 (AGENTS.md:128, README.md:173, INDEX.md:16, SECURITY.md:15, register row C13, Neon’s paper). The OEIS End-U… | Fixed in all repo-wide licence lines at v0.4.0; residual in Neon’s paper line 43 (GR200). |
-| OI32 | error | handed off | Astra lane; Neon lane | Upper bounds stated with decimals rounded down (same class as AGRD1 and E24): scripts/update_wp_builder.py:31 and the SA hierarchy line of white-pape… | Correction recorded (GR199); Astra and the update_wp_builder owner round upward. |
+| OI30 | issue | handed off | Neon lane | WAVE7 and neon4-dossier outputs aligned at f7ae8aa/v0.11.0 to the exact gap-free N = 1..96 log-concavity census (70..92 + 93..96). | Correction recorded (E32); Neon states 70..92. |
+| OI31 | error | handed off | Neon lane | Fixed at v0.4.0 across AGENTS.md, README.md, INDEX.md, SECURITY.md, row C13, and g1_consistency.py; Neon paper line 43 residual fixed at f7ae8aa (CC… | Fixed in all repo-wide licence lines at v0.4.0; residual in Neon’s paper line 43 (GR200). |
+| OI32 | error | handed off | Astra lane; Neon lane | Upper-bound decimals rounded upward at f7ae8aa/v0.11.0 and superseded by the certified N=26 bound 123372457/260000000 = 0.47450945 (check_numbers.py… | Correction recorded (GR199); Astra and the update_wp_builder owner round upward. |
 | OI33 | bug | fixed | Grok (shared generated file) | data/MANIFEST.sha256 at 9ca97a0 listed digests for 17 of its 24 lab/out files that did not match the committed bytes (for example lab/out/beta3.csv:… | Regenerate the data manifest whenever lab/out changes (just standard). |
 
 Every sweep item with its register status and v0.4.0 decision. Source:
@@ -180,11 +180,11 @@ only once committed.
 | E04 | 0.3.5 | fixed | Atlas owners | A262347 reaches 140, not 108 (GR122) |
 | E05 | 0.3.5 | fixed | Neon | Csajbok-Nagy theorem no longer labelled a new resolution; C18 relabelled and credited |
 | E06 | 0.3.5 | fixed | Atlas owners | MYTHS M20 ‘order of magnitude unknown’ now marked TRUE |
-| E07 | 0.3.5 | handed off | Google-AI lane; Astra lane | residual: google-ai-search/IDEAS.md:135 and DIGEST.md:24 still carry the refuted ripple; white-paper/ERDOS_142_ATLAS.md still lists it (OI04) |
-| E08 | 0.3.5 | handed off | Astra lane | residual: white-paper Gaussian/annulus search lacks the disclaimer (OI04) |
+| E07 | 0.3.5 | fixed | Google-AI lane; Astra lane; Neon/Antigr… | fixed at v0.11.0: google-ai-search/IDEAS.md:135 and DIGEST.md:24 explicitly mark the ripple refuted by P5.15; BehrendRounding.lean (v0.11.0) kernel-proves the full Behre… |
+| E08 | 0.3.5 | handed off | Astra lane | residual: white-paper/ERDOS_142_ATLAS.md Gaussian/annulus search disclaimer (regenerated on rebuild; IDEAS.md & DIGEST.md now carry finite-scale disclaimer) (OI04) |
 | E09 | 0.3.5 | fixed | Google-AI lane | GA rows cited before they existed (0c0638d) |
-| E10 | 0.3.5 | handed off | Codex/OpenCode lane | residual: lab/EXPERIMENTS_2026-11-30.md:75 ‘below EHPS 2.219’ (EHPS 2.220039; 2.219010 is 555tery) (OI05) |
-| E11 | 0.3.5 | handed off | Google-AI lane | residual: google-ai-search/FIDELITY.md row 22 ends ‘Not independently verified here’ against a verified verdict (OI04) |
+| E10 | 0.3.5 | fixed | Codex/OpenCode lane; Neon/Antigravity l… | fixed at v0.11.0: lab/EXPERIMENTS_2026-11-30.md:75 corrected to 555tery 2.219010 (EHPS 2.220039) (OI05) |
+| E11 | 0.3.5 | fixed | Google-AI lane; Neon/Antigravity lane | fixed at v0.11.0: google-ai-search/FIDELITY.md row 22 contradictory ‘Not independently verified here’ tail removed (OI04) |
 | E12 | 0.3.5 | fixed | Atlas owners | BOUND_ZOO NTB11 now prints 27^11 = 5,559,060,566,555,523 |
 | E13 | 0.3.5 | fixed | Codex/OpenCode lane | twin sets: disjoint version now treated |
 | E14 | 0.3.5 | fixed | Google-AI lane | FIDELITY row 14 gives the full list |
@@ -192,20 +192,20 @@ only once committed.
 | E16 | 0.3.6 | fixed | Grok | top-coefficient data credited to OEIS A334187 (rows n ≤ 70) |
 | E17 | 0.3.6 | fixed | Grok | seat table changed without regenerating FINDINGS.tsv broke the register fixed point; regenerated |
 | E18 | 0.3.6 | fixed | Grok (shared script, minimal edit) | scripts/make_standard_docs.py reads VERSION |
-| E19 | 0.3.6 | handed off | Codex/OpenCode lane | residual: lab/EXPERIMENTS_2026-11-30.md:9 still states rₖ(N) = N-1 for k ≥ ceil((N+1)/2) (OI05) |
+| E19 | 0.3.6 | fixed | Codex/OpenCode lane; Neon/Antigravity l… | fixed at v0.11.0: lab/EXPERIMENTS_2026-11-30.md:9 and google-ai-search/DIGEST.md:30 both carry the corrected P5.16 opposite-regime theorem (kernel-proved in OppositeRegi… |
 | E20 | 0.3.6 | not fixable | Grok | E12 erratum text quotes the same integer twice; the original wrong value is not recoverable; E12 is fixed regardless |
-| E21 | 0.3.6 | handed off | Neon lane | C18 should state s₃(N) ≤ 2 sqrt(N) (OI06) |
+| E21 | 0.3.6 | fixed | Neon lane | fixed at f7ae8aa & v0.11.0: neon4-dossier/CLAIMS.md C18 states s₃(N) ≤ 2 sqrt(N), and GrokThm517.sat3_le_two_sqrt kernel-proves s₃(N) ≤ 2 sqrt(N) over R for all N ≥ 1 (O… |
 | E22 | 0.3.6 | handed off | MCode lane | MC25 reading control-dependent at order 64; Z_64 control now closed at exact 24/64 with complete 11/11 abelian census in lab/z64_control/ and lean/Order64Abelian.lean (O… |
 | E23 | 0.3.6 | fixed | Grok | grok-dossier/README.md ‘nothing was pushed’ line replaced |
 | E24 | 0.3.6 | handed off | Grok; Astra lane | fixed in Grok files; Astra exports still print 0.47588195 (OI03, GR196) |
 | E25 | 0.3.6 | fixed | Grok | guessed Kelley-Meka DOI caught before publication; Crossref DOI used |
 | E26 | 0.3.6 | handed off | Atlas owners | ATLAS.md:17 and FRONTIER.md:23 treat Bloom-Sisask 1/9 as refereed (OI08) |
 | E27 | 0.3.6 | handed off | Atlas owners | ATLAS.md:136 5/41 source is the 1/9 note’s remark after Lemma 6 (OI08) |
-| E28 | 0.3.7 | handed off | Atlas owners; Neon lane | fixed at v0.4.0 in AGENTS.md, README.md, INDEX.md, SECURITY.md and row C13 (relicensing pass authorized by Alex); residual: Neon paper line 43 (Neon lane) (OI31, GR199) |
-| E29 | 0.3.7 | handed off | Astra lane | ‘limiting density at most 0.480612’ rounds 0.48061206… down (OI32, GR199) |
+| E28 | 0.3.7 | fixed | Atlas owners; Neon lane | fixed at v0.4.0 in AGENTS.md, README.md, INDEX.md, SECURITY.md and row C13; Neon paper line 43 residual fixed at f7ae8aa (CC BY-SA 4.0 throughout) (OI31, GR199) |
+| E29 | 0.3.7 | fixed | Astra lane; Neon lane | fixed at f7ae8aa & v0.11.0: upper-bound decimals rounded upward and superseded by 123372457/260000000 = 0.47450945 (OI32, GR199) |
 | E30 | 0.3.7 | fixed | Owner of scripts/audit_build_standard.py | fixed at v0.4.0: audit driver and repo.yaml declare A02, A21 and B02 done (OI02) |
 | E31 | 0.3.7 | fixed | Owner of scripts/redact_akia_literal.py | fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
-| E32 | 0.3.7 | handed off | Neon lane | WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
+| E32 | 0.3.7 | fixed | Neon lane | fixed at f7ae8aa: WAVE7 and neon4-dossier outputs aligned to exact gap-free N = 1..96 log-concavity census (70..92 + 93..96) (OI30) |
 | E33 | 0.9.0 | fixed | Opus/Antigravity lane; Grok | GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 \< 17/2 is false; kernel-proved and repaired via GrokU.UFul… |
 
 Consolidated errata and their status. Source:
@@ -384,15 +384,15 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`1cff73c34483b8b433416286af63721b5507cc38`. The source commit identifies
+`2854e750f59fabc6f5d100325f43374464575728`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
 
 - `grok-dossier/open_issues_sweep.tsv`\
-  `e4638f42ca8ea5e9a929dd6e2be5911268af2c231ebf592121f8fe881436f820`
+  `79e435bfb1ddea049b68bcd0c16e56f8ca64f83659fe37cfc9b40bcb3aed2956`
 - `grok-dossier/errata_status.tsv`\
-  `be91c814e1e1b6f1872054bffb3d4d646a35afd165bcd736bccea2443d231060`
+  `5b78b20c61e3f552211a328ed923fa0bbebf2b30657f705eb2f55d1ca5c82b8d`
 - `grok-dossier/alex_only.tsv`\
   `e36af10beed9e69c1b027dc01ba9b58d3f3c6c103ef9abadce2d521d6132eaf7`
 - `grok-dossier/resolutions.tsv`\
@@ -400,15 +400,15 @@ the input artifacts for this rendering.
 - `seats/CONFLICTS.tsv`\
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`\
-  `6303918218192454702ba4f68a6ceb10065892341087580d84f13984846b4532`
+  `9228492f85081100acb402ddd2e82586746017ee194f2e8c011dd91d0628576f`
 
 **Generators.**
 
 - `grok-dossier/tools/make_open_issues.py`\
   `98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159`
 - `papers/suite/tools/suite_data.py`\
-  `5adad1f3c18d852ea2ce27a0f139f475bf00d3f65f3f33666be39216b38eee51`
+  `154054e17c18f234dbb0f9ee3e2c93dc7adbfa3b420e5df518389ac40c08efad`
 
-**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`,
+**Build environment.** `pandoc 3.9`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.

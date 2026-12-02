@@ -42,8 +42,6 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
-\usepackage{caption}
-\captionsetup[table]{skip=6pt}
 \newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
@@ -51,6 +49,9 @@
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
 \newsavebox\pandoc@box
@@ -83,15 +84,11 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.10.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.12.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
   pdftitle={Open Problems{,} Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
@@ -110,7 +107,7 @@ Atlas: A Research Agenda}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.10.0)}
+\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.12.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{2 December 2026 (US Pacific, UTC−8)}
@@ -130,8 +127,8 @@ studies it, and turns it into a research agenda. It has two halves. The
 mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
-the atlas's error and issue register at release v0.10.0: 33 sweep items,
-33 consolidated errata, 53 distinct conflicts, 602 findings rows and 8
+the atlas's error and issue register at release v0.12.0: 33 sweep items,
+33 consolidated errata, 53 distinct conflicts, 616 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -282,13 +279,13 @@ owner-only, still running, or not yet worked. Table 2 and Figure 1 give
 the counts.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2277}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1089}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1122}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1217}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0943}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1247}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1905}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2284}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1092}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1126}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1190}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0946}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1251}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1911}}@{}}
 \caption{Register parts at this build against the v0.3.7 baseline.
 Closed = fixed, decided with a recorded reason, accepted, refuted or not
 fixable; handed off = correction recorded, owner lane must edit its own
@@ -334,18 +331,15 @@ not closed at v0.3.7
 \bottomrule\noalign{}
 \endlastfoot
 sweep items & 33 & 19 & 11 & 3 & --- & 29 \\
-errata & 33 & 20 & 13 & 0 & --- & 16 \\
+errata & 33 & 28 & 5 & 0 & --- & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & --- & 39 (6 counted twice) \\
-findings rows & 602 & 215 & --- & 386 & 1 & 376 \\
+findings rows & 616 & 229 & --- & 386 & 1 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 \end{longtable}
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Status
-of sweep items, errata and conflicts at this build; the dashed bars are
-the numbers not closed at v0.3.7. Source: register
-inputs.}]{figures/fig_register.pdf}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Status of sweep items, errata and conflicts at this build; the dashed bars are the numbers not closed at v0.3.7. Source: register inputs.}]{figures/fig_register.pdf}
 \caption{Status of sweep items, errata and conflicts at this build; the
 dashed bars are the numbers not closed at v0.3.7. Source: register
 inputs.}
@@ -360,7 +354,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/1cff73c34483b8b433416286af63721b5507cc38/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2854e750f59fabc6f5d100325f43374464575728/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -450,12 +444,12 @@ Unattributed (shared scripts/\allowbreak{}gen\_tables.py) & · & · & · &
 \subsection{Sweep items}\label{sweep-items}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0536}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0870}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0870}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1353}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3262}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2909}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0526}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0855}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0855}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1520}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3188}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2855}}@{}}
 \caption{Every sweep item with its register status and v0.4.0 decision.
 Source:
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}open\_\allowbreak{}issues\_\allowbreak{}sweep.\allowbreak{}tsv},
@@ -511,24 +505,27 @@ still carry GR171's superseded text `lim SA\_R2(N)/\allowbreak{}N
 (white-paper/\allowbreak{}ERDOS\_142\_ATLAS.json:4192,
 ERDOS\_142\_ATLAS\ldots{} & Correction recorded (GR196); Astra
 regenerates white-paper exports. Grok cannot edit Astra files. \\
-OI04 & error & handed off & Google-AI lane; Astra lane (white paper) &
-Errata E07, E08, E11 residual sentences remain at b959f32:
-google-ai-search/\allowbreak{}IDEAS.md:135 still lists the refuted
-ripple as an added lead; google-ai-s\ldots{} & Corrections recorded
-(GR189, GR198); the Google-AI and Astra lanes edit their sentences. On
-Z: the owning lane already has uncommitted edits to
+OI04 & error & handed off & Google-AI lane; Astra lane;
+Neon/\allowbreak{}Antigr\ldots{} & Errata E07, E08, E11 residual
+sentences in google-ai-search/\allowbreak{}IDEAS.md:135,
+DIGEST.md:24/\allowbreak{}30, and FIDELITY.\allowbreak{}md row 22 are
+fixed at v0.11.0; BehrendRoundi\ldots{} & Corrections recorded (GR189,
+GR198); the Google-AI and Astra lanes edit their sentences. On Z: the
+owning lane already has uncommitted edits to
 google-ai-search/\allowbreak{}DIGEST.m\ldots{} \\
-OI05 & error & handed off & Codex/\allowbreak{}OpenCode lane & E10 and
-E19 residuals in lab/\allowbreak{}EXPERIMENTS\_2026-11-30.md: line 75
-says `below EHPS 2.219' (EHPS is 2.220039; 2.219010 is 555tery), and
-line 9 still sta\ldots{} & Corrections recorded (GR184, GR198); the
-owning lane has uncommitted edits to
+OI05 & error & handed off & Codex/\allowbreak{}OpenCode lane;
+Neon/\allowbreak{}Antigravity l\ldots{} & E10 and E19 residuals in
+lab/\allowbreak{}EXPERIMENTS\_2026-11-30.md: line 9 carries the
+corrected P5.16 theorem (kernel-proved in
+OppositeRegime.\allowbreak{}lean and GrokProp\ldots{} & Corrections
+recorded (GR184, GR198); the owning lane has uncommitted edits to
 lab/\allowbreak{}EXPERIMENTS\_2026-11-30.md on Z:. \\
-OI06 & issue & handed off & Neon lane & E21: Neon C18 states s₃(N)
-\(\leq\) 4 sqrt(N); the Lean theorem it cites proves
-\textbar A\textbar\^{}2 \(\leq\) 4N, that is s₃(N) \(\leq\) 2 sqrt(N).
-Understatement, nothing false. & Correction recorded (GR185); Neon has
-uncommitted edits to neon4-dossier/\allowbreak{}CLAIMS.md on Z:. \\
+OI06 & issue & handed off & Neon lane & E21: Neon C18 updated at f7ae8aa
+to state s₃(N) \(\leq\) 2 sqrt(N), and
+GrokThm517.\allowbreak{}sat3\_\allowbreak{}le\_\allowbreak{}two\_\allowbreak{}sqrt
+(v0.11.0) kernel-proves s₃(N) \(\leq\) 2 sqrt(N) over R for eve\ldots{}
+& Correction recorded (GR185); Neon has uncommitted edits to
+neon4-dossier/\allowbreak{}CLAIMS.md on Z:. \\
 OI07 & conflict & partly fixed & MCode lane & E22: MC25's `nilpotent is
 harder than abelian' reading depends on the control group at order 64:
 (Z/\allowbreak{}8)\^{}2 gives 28 (harder than H(\(Z_4\)) at 32),
@@ -628,10 +625,10 @@ open in FINDINGS.\allowbreak{}tsv.\allowbreak{} Most target base rows
 that are unchanged: BOUND\_ZOO B006 still prints exponent 5 (correction
 row B006R\ldots{} & Corrections recorded as GR rows; base-row owners
 apply them. Grok does not edit base rows. \\
-OI23 & issue & handed off & Atlas owners & README.\allowbreak{}md:64 and
-ATLAS.\allowbreak{}md:7 date Raghavan's theorem `May 2026'; arXiv
-2603.27045 v1 is 27 Mar 2026 and v3 is May 2026 (GR11). & Correction
-recorded (GR11); the atlas owners have an uncommitted
+OI23 & issue & handed off & Atlas owners; Neon/\allowbreak{}Antigravity
+lane & README.\allowbreak{}md:121 and ATLAS.\allowbreak{}md:7 now date
+Raghavan's preprint `Mar 2026 (v1; v3 May 2026)' (arXiv 2603.27045). &
+Correction recorded (GR11); the atlas owners have an uncommitted
 README.\allowbreak{}md line 64 edit on Z:; ATLAS.\allowbreak{}md:7 is
 theirs. \\
 OI24 & gap & decided & Grok; Neon lane & Top-coefficient log-concavity
@@ -670,22 +667,22 @@ certificate at N = 26 landed upstream
 Compared: both certificates are for the pure linear round-two
 relaxation; Grok's U(26) \(\leq\) 12.3372457 is tighter than Astra's
 12.353687, and it improves the limit bound to\ldots{} \\
-OI30 & issue & handed off & Neon lane & The WAVE7 register row says the
-tail log-concavity run covers N = 70..90, but its committed output
-tail\_\allowbreak{}logconcavity\_\allowbreak{}70\_\allowbreak{}92\_\allowbreak{}omp.\allowbreak{}csv
-covers N = 70..92\ldots{} & Correction recorded (E32); Neon states
-70..92. \\
-OI31 & error & handed off & Neon lane (paper residual) & The atlas says
-OEIS data are CC-BY-NC 4.0 (AGENTS.\allowbreak{}md:128,
-README.\allowbreak{}md:173, INDEX.\allowbreak{}md:16,
-SECURITY.\allowbreak{}md:15, register row C13, Neon's paper). The OEIS
-End-U\ldots{} & Fixed in all repo-wide licence lines at v0.4.0; residual
-in Neon's paper line 43 (GR200). \\
-OI32 & error & handed off & Astra lane; Neon lane & Upper bounds stated
-with decimals rounded down (same class as AGRD1 and E24):
-scripts/\allowbreak{}update\_wp\_builder.py:31 and the SA hierarchy line
-of white-pape\ldots{} & Correction recorded (GR199); Astra and the
-update\_wp\_builder owner round upward. \\
+OI30 & issue & handed off & Neon lane & WAVE7 and neon4-dossier outputs
+aligned at f7ae8aa/\allowbreak{}v0.11.0 to the exact gap-free N = 1..96
+log-concavity census (70..92 + 93..96). & Correction recorded (E32);
+Neon states 70..92. \\
+OI31 & error & handed off & Neon lane & Fixed at v0.4.0 across
+AGENTS.\allowbreak{}md, README.\allowbreak{}md, INDEX.\allowbreak{}md,
+SECURITY.\allowbreak{}md, row C13, and
+g1\_\allowbreak{}consistency.\allowbreak{}py; Neon paper line 43
+residual fixed at f7ae8aa (CC\ldots{} & Fixed in all repo-wide licence
+lines at v0.4.0; residual in Neon's paper line 43 (GR200). \\
+OI32 & error & handed off & Astra lane; Neon lane & Upper-bound decimals
+rounded upward at f7ae8aa/\allowbreak{}v0.11.0 and superseded by the
+certified N=26 bound 123372457/\allowbreak{}260000000 = 0.47450945
+(check\_\allowbreak{}numbers.\allowbreak{}py\ldots{} & Correction
+recorded (GR199); Astra and the update\_wp\_builder owner round
+upward. \\
 OI33 & bug & fixed & Grok (shared generated file) &
 data/\allowbreak{}MANIFEST.sha256 at 9ca97a0 listed digests for 17 of
 its 24 lab/\allowbreak{}out files that did not match the committed bytes
@@ -706,11 +703,11 @@ addressing them in the maintainer's working tree; they count as fixed
 only once committed.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0797}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1041}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1231}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2629}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4102}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0772}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1008}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1089}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2651}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4281}}@{}}
 \caption{Consolidated errata and their status. Source:
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}errata\_\allowbreak{}status.\allowbreak{}tsv}.}\tabularnewline
 \toprule\noalign{}
@@ -756,20 +753,26 @@ E05 & 0.3.5 & fixed & Neon & Csajbok-Nagy theorem no longer labelled a
 new resolution; C18 relabelled and credited \\
 E06 & 0.3.5 & fixed & Atlas owners & MYTHS M20 `order of magnitude
 unknown' now marked TRUE \\
-E07 & 0.3.5 & handed off & Google-AI lane; Astra lane & residual:
+E07 & 0.3.5 & fixed & Google-AI lane; Astra lane;
+Neon/\allowbreak{}Antigr\ldots{} & fixed at v0.11.0:
 google-ai-search/\allowbreak{}IDEAS.md:135 and DIGEST.\allowbreak{}md:24
-still carry the refuted ripple;
-white-paper/\allowbreak{}ERDOS\_142\_ATLAS.md still lists it (OI04) \\
-E08 & 0.3.5 & handed off & Astra lane & residual: white-paper
-Gaussian/\allowbreak{}annulus search lacks the disclaimer (OI04) \\
+explicitly mark the ripple refuted by P5.15;
+BehrendRounding.\allowbreak{}lean (v0.11.0) kernel-proves the full
+Behre\ldots{} \\
+E08 & 0.3.5 & handed off & Astra lane & residual:
+white-paper/\allowbreak{}ERDOS\_142\_ATLAS.md
+Gaussian/\allowbreak{}annulus search disclaimer (regenerated on rebuild;
+IDEAS.\allowbreak{}md \& DIGEST.\allowbreak{}md now carry finite-scale
+disclaimer) (OI04) \\
 E09 & 0.3.5 & fixed & Google-AI lane & GA rows cited before they existed
 (0c0638d) \\
-E10 & 0.3.5 & handed off & Codex/\allowbreak{}OpenCode lane & residual:
-lab/\allowbreak{}EXPERIMENTS\_2026-11-30.md:75 `below EHPS 2.219' (EHPS
-2.220039; 2.219010 is 555tery) (OI05) \\
-E11 & 0.3.5 & handed off & Google-AI lane & residual:
-google-ai-search/\allowbreak{}FIDELITY.md row 22 ends `Not independently
-verified here' against a verified verdict (OI04) \\
+E10 & 0.3.5 & fixed & Codex/\allowbreak{}OpenCode lane;
+Neon/\allowbreak{}Antigravity l\ldots{} & fixed at v0.11.0:
+lab/\allowbreak{}EXPERIMENTS\_2026-11-30.md:75 corrected to 555tery
+2.219010 (EHPS 2.220039) (OI05) \\
+E11 & 0.3.5 & fixed & Google-AI lane; Neon/\allowbreak{}Antigravity lane
+& fixed at v0.11.0: google-ai-search/\allowbreak{}FIDELITY.md row 22
+contradictory `Not independently verified here' tail removed (OI04) \\
 E12 & 0.3.5 & fixed & Atlas owners & BOUND\_ZOO NTB11 now prints
 27\^{}11 = 5,559,060,566,555,523 \\
 E13 & 0.3.5 & fixed & Codex/\allowbreak{}OpenCode lane & twin sets:
@@ -784,14 +787,20 @@ E17 & 0.3.6 & fixed & Grok & seat table changed without regenerating
 FINDINGS.\allowbreak{}tsv broke the register fixed point; regenerated \\
 E18 & 0.3.6 & fixed & Grok (shared script, minimal edit) &
 scripts/\allowbreak{}make\_standard\_docs.py reads VERSION \\
-E19 & 0.3.6 & handed off & Codex/\allowbreak{}OpenCode lane & residual:
-lab/\allowbreak{}EXPERIMENTS\_2026-11-30.md:9 still states rₖ(N) = N-1
-for k \(\geq\) ceil((N+1)/\allowbreak{}2) (OI05) \\
+E19 & 0.3.6 & fixed & Codex/\allowbreak{}OpenCode lane;
+Neon/\allowbreak{}Antigravity l\ldots{} & fixed at v0.11.0:
+lab/\allowbreak{}EXPERIMENTS\_2026-11-30.md:9 and
+google-ai-search/\allowbreak{}DIGEST.md:30 both carry the corrected
+P5.16 opposite-regime theorem (kernel-proved in OppositeRegi\ldots{} \\
 E20 & 0.3.6 & not fixable & Grok & E12 erratum text quotes the same
 integer twice; the original wrong value is not recoverable; E12 is fixed
 regardless \\
-E21 & 0.3.6 & handed off & Neon lane & C18 should state s₃(N) \(\leq\) 2
-sqrt(N) (OI06) \\
+E21 & 0.3.6 & fixed & Neon lane & fixed at f7ae8aa \& v0.11.0:
+neon4-dossier/\allowbreak{}CLAIMS.md C18 states s₃(N) \(\leq\) 2
+sqrt(N), and
+GrokThm517.\allowbreak{}sat3\_\allowbreak{}le\_\allowbreak{}two\_\allowbreak{}sqrt
+kernel-proves s₃(N) \(\leq\) 2 sqrt(N) over R for all N \(\geq\) 1
+(O\ldots{} \\
 E22 & 0.3.6 & handed off & MCode lane & MC25 reading control-dependent
 at order 64; Z\_64 control now closed at exact 24/\allowbreak{}64 with
 complete 11/\allowbreak{}11 abelian census in
@@ -809,12 +818,13 @@ refereed (OI08) \\
 E27 & 0.3.6 & handed off & Atlas owners & ATLAS.\allowbreak{}md:136
 5/\allowbreak{}41 source is the 1/\allowbreak{}9 note's remark after
 Lemma 6 (OI08) \\
-E28 & 0.3.7 & handed off & Atlas owners; Neon lane & fixed at v0.4.0 in
+E28 & 0.3.7 & fixed & Atlas owners; Neon lane & fixed at v0.4.0 in
 AGENTS.\allowbreak{}md, README.\allowbreak{}md, INDEX.\allowbreak{}md,
-SECURITY.\allowbreak{}md and row C13 (relicensing pass authorized by
-Alex); residual: Neon paper line 43 (Neon lane) (OI31, GR199) \\
-E29 & 0.3.7 & handed off & Astra lane & `limiting density at most
-0.480612' rounds 0.48061206\ldots{} down (OI32, GR199) \\
+SECURITY.\allowbreak{}md and row C13; Neon paper line 43 residual fixed
+at f7ae8aa (CC BY-SA 4.0 throughout) (OI31, GR199) \\
+E29 & 0.3.7 & fixed & Astra lane; Neon lane & fixed at f7ae8aa \&
+v0.11.0: upper-bound decimals rounded upward and superseded by
+123372457/\allowbreak{}260000000 = 0.47450945 (OI32, GR199) \\
 E30 & 0.3.7 & fixed & Owner of
 scripts/\allowbreak{}audit\_build\_standard.py & fixed at v0.4.0: audit
 driver and repo.\allowbreak{}yaml declare A02, A21 and B02 done
@@ -823,8 +833,9 @@ E31 & 0.3.7 & fixed & Owner of
 scripts/\allowbreak{}redact\_akia\_literal.py & fixed at v0.4.0:
 redaction script rewritten (repo root, regex, dry run by default)
 (OI28) \\
-E32 & 0.3.7 & handed off & Neon lane & WAVE7 row says 70..90; committed
-output covers 70..92 (OI30) \\
+E32 & 0.3.7 & fixed & Neon lane & fixed at f7ae8aa: WAVE7 and
+neon4-dossier outputs aligned to exact gap-free N = 1..96 log-concavity
+census (70..92 + 93..96) (OI30) \\
 E33 & 0.9.0 & fixed & Opus/\allowbreak{}Antigravity lane; Grok &
 GrokU.\allowbreak{}lean:51 restricts ap2Val to intra-AP pairs \{u,v\} ⊆
 \{a,b,c\}, so GrokU.\allowbreak{}U N \(\geq\) 4N/\allowbreak{}7 for all
@@ -1201,7 +1212,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{1cff73c34483b8b433416286af63721b5507cc38}. The source commit
+\texttt{2854e750f59fabc6f5d100325f43374464575728}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1210,10 +1221,10 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}open\_\allowbreak{}issues\_\allowbreak{}sweep.\allowbreak{}tsv}\\
-  \texttt{e4638f42ca8ea5e9a929dd6e2be5911268af2c231ebf592121f8fe881436f820}
+  \texttt{79e435bfb1ddea049b68bcd0c16e56f8ca64f83659fe37cfc9b40bcb3aed2956}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}errata\_\allowbreak{}status.\allowbreak{}tsv}\\
-  \texttt{be91c814e1e1b6f1872054bffb3d4d646a35afd165bcd736bccea2443d231060}
+  \texttt{5b78b20c61e3f552211a328ed923fa0bbebf2b30657f705eb2f55d1ca5c82b8d}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}alex\_\allowbreak{}only.\allowbreak{}tsv}\\
   \texttt{e36af10beed9e69c1b027dc01ba9b58d3f3c6c103ef9abadce2d521d6132eaf7}
@@ -1225,7 +1236,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{6303918218192454702ba4f68a6ceb10065892341087580d84f13984846b4532}
+  \texttt{9228492f85081100acb402ddd2e82586746017ee194f2e8c011dd91d0628576f}
 \end{itemize}
 
 \textbf{Generators.}
@@ -1237,10 +1248,10 @@ identifies the input artifacts for this rendering.
   \texttt{98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159}
 \item
   \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
-  \texttt{5adad1f3c18d852ea2ce27a0f139f475bf00d3f65f3f33666be39216b38eee51}
+  \texttt{154054e17c18f234dbb0f9ee3e2c93dc7adbfa3b420e5df518389ac40c08efad}
 \end{itemize}
 
-\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
+\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}9},
 \texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
 \texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
 \texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with
