@@ -14,7 +14,12 @@ itself. All mathematical content of the upstream statement therefore lives in an
 informal convention ("the answer must be an explicit formula") that Lean does not
 encode. Same for `erdos_142.variants.isTheta` and `erdos_142.variants.three`.
 -/
-import Mathlib
+import Mathlib.Algebra.Module.NatInt
+import Mathlib.Data.ENat.Lattice
+import Mathlib.Data.Set.Card
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+import Mathlib.Tactic.Ring
 
 open Asymptotics Filter
 

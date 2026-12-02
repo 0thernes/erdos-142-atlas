@@ -14,7 +14,7 @@ combined with the standard monotonicity β₃(D+1) ≤ β₃(D) and the matching
 certificates, which remain computer-assisted (lab/neon_plateau_replay and
 lab/astra_prefix_crosscheck). Not an unrestricted r₃ bound. No `sorry`.
 -/
-import Mathlib
+import Init
 
 namespace GrokBeta3
 
@@ -33,12 +33,12 @@ def word52 : List Bool :=
     false, false, false, false, false, false, false, false]
 
 /-- Whether a cyclic word avoids 3-term progressions of every positive step ≤ D. -/
-def cyclicFreeUpTo (D : ℕ) (w : List Bool) : Bool :=
+def cyclicFreeUpTo (D : Nat) (w : List Bool) : Bool :=
   let P := w.length
   (List.range P).all fun i =>
     (List.range D).all fun d0 =>
       let d := d0 + 1
-      let occ (k : ℕ) := w.getD (k % P) false
+      let occ (k : Nat) := w.getD (k % P) false
       !(occ i && occ (i + d) && occ (i + 2 * d))
 
 theorem word27_length : word27.length = 27 := by decide
