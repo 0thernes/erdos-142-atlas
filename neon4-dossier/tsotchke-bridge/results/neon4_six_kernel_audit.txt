@@ -1,14 +1,14 @@
 === NEON4 ERDOS-142 TSOTCHKE 5-KERNEL / 6-RUN LEAN 4.35.0 AUDIT ===
 [1/6] lake build --wfail: exit=0
-Build completed successfully (17 jobs).
-[2/6] VerifyAxioms.lean: exit=0 (67 audited lines)
+Build completed successfully (18 jobs).
+[2/6] VerifyAxioms.lean: exit=0 (75 audited lines)
 [3/6] leanchecker --fresh Neon4Erdos142: exit=0
 [4/6] leanchecker-paranoid --fresh Neon4Erdos142: exit=0
-[5a/6] leanexport (67 targets): exit=0, bytes=25,344,316
-[5b/6] con-leche --verified: exit=0 con-leche: accepted 3820 declarations (--verified)
-[5c/6] con-ron --verified: exit=0 con-ron: accepted 3820 declarations (--verified)
-[5d/6] nanoda_bin: exit=0 Checked 4167 declarations with no typechecker errors, 1 pretty printer errors: [
+[5a/6] leanexport (75 targets): exit=0, bytes=25,852,494
+[5b/6] con-leche --verified: exit=0 con-leche: accepted 3884 declarations (--verified)
+[5c/6] con-ron --verified: exit=0 con-ron: accepted 3884 declarations (--verified)
+[5d/6] nanoda_bin: exit=0 Checked 4231 declarations with no typechecker errors, 1 pretty printer errors: [
     "Unable to print axioms",
 ]
 [6/6] NegativeTamperTest.lean: REJECTED cleanly (exit=1)
-RESULT: ALL 67 NEON4 ERDOS-142 THEOREMS PASSED 5 INDEPENDENT LEAN KERNELS / 6 RUNS + NEGATIVE TAMPER TEST!
+RESULT: ALL 75 NEON4 ERDOS-142 THEOREMS PASSED 5 INDEPENDENT LEAN KERNELS / 6 RUNS + NEGATIVE TAMPER TEST!

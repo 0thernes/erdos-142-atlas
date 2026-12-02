@@ -1,0 +1,231 @@
+{
+  "study": "TS-12 Pre-Registered Controlled Hardware RDSEED & Moonlab Born-Rule vs Classical PRNG Study",
+  "trials_per_source": 120,
+  "steps_per_trial": 8000,
+  "total_hw_rdseed_retries": 18648182,
+  "epistemic_tag": "numerical_approximation (statistical hypothesis test; exact integer scores)",
+  "ap3_N64": {
+    "metric": "3-AP-free on [0, 64)",
+    "exact_optimum": 20,
+    "kruskal_wallis_H": 5.121150562724106,
+    "kruskal_wallis_p": 0.16313783904847365,
+    "any_holm_significant_0p05": false,
+    "verdict": "NULL_HELD_NO_ENTROPY_ADVANTAGE",
+    "sources": {
+      "HW_RDSEED": {
+        "n": 120,
+        "mean": 17.158333333333335,
+        "std": 0.6216788510457268,
+        "median": 17.0,
+        "min": 16,
+        "max": 19,
+        "hit_exact_opt": 0,
+        "bootstrap_95ci": [
+          17.05,
+          17.266666666666666
+        ]
+      },
+      "MOONLAB_BORN": {
+        "n": 120,
+        "mean": 17.141666666666666,
+        "std": 0.6121436824432497,
+        "median": 17.0,
+        "min": 16,
+        "max": 18,
+        "hit_exact_opt": 0,
+        "bootstrap_95ci": [
+          17.033333333333335,
+          17.25
+        ]
+      },
+      "SPLITMIX64": {
+        "n": 120,
+        "mean": 17.233333333333334,
+        "std": 0.5903044839347753,
+        "median": 17.0,
+        "min": 16,
+        "max": 19,
+        "hit_exact_opt": 0,
+        "bootstrap_95ci": [
+          17.133333333333333,
+          17.341666666666665
+        ]
+      },
+      "XOSHIRO256PP": {
+        "n": 120,
+        "mean": 17.058333333333334,
+        "std": 0.5694731950565848,
+        "median": 17.0,
+        "min": 16,
+        "max": 19,
+        "hit_exact_opt": 0,
+        "bootstrap_95ci": [
+          16.958333333333332,
+          17.158333333333335
+        ]
+      }
+    },
+    "pairwise_mann_whitney_holm": [
+      {
+        "pair": "HW_RDSEED_vs_MOONLAB_BORN",
+        "U": 7215.0,
+        "p_raw": 0.9749725969637533,
+        "cliffs_delta": 0.0020833333333333333,
+        "p_holm": 1.0,
+        "reject_alpha_0p05": false
+      },
+      {
+        "pair": "HW_RDSEED_vs_SPLITMIX64",
+        "U": 6765.0,
+        "p_raw": 0.3390926057211727,
+        "cliffs_delta": -0.06041666666666667,
+        "p_holm": 1.0,
+        "reject_alpha_0p05": false
+      },
+      {
+        "pair": "HW_RDSEED_vs_XOSHIRO256PP",
+        "U": 7777.5,
+        "p_raw": 0.19599560341896372,
+        "cliffs_delta": 0.08020833333333334,
+        "p_holm": 0.9799780170948186,
+        "reject_alpha_0p05": false
+      },
+      {
+        "pair": "MOONLAB_BORN_vs_SPLITMIX64",
+        "U": 6755.0,
+        "p_raw": 0.3337066457827129,
+        "cliffs_delta": -0.06180555555555556,
+        "p_holm": 1.0,
+        "reject_alpha_0p05": false
+      },
+      {
+        "pair": "MOONLAB_BORN_vs_XOSHIRO256PP",
+        "U": 7761.5,
+        "p_raw": 0.21503720956459837,
+        "cliffs_delta": 0.07798611111111112,
+        "p_holm": 0.9799780170948186,
+        "reject_alpha_0p05": false
+      },
+      {
+        "pair": "SPLITMIX64_vs_XOSHIRO256PP",
+        "U": 8233.0,
+        "p_raw": 0.02002527900939346,
+        "cliffs_delta": 0.14347222222222222,
+        "p_holm": 0.12015167405636076,
+        "reject_alpha_0p05": false
+      }
+    ]
+  },
+  "ag35_4ap": {
+    "metric": "4-AP-free cap in AG(3, 5)",
+    "exact_optimum": 42,
+    "kruskal_wallis_H": 3.1008527382277404,
+    "kruskal_wallis_p": 0.37633553623114224,
+    "any_holm_significant_0p05": false,
+    "verdict": "NULL_HELD_NO_ENTROPY_ADVANTAGE",
+    "sources": {
+      "HW_RDSEED": {
+        "n": 120,
+        "mean": 38.25,
+        "std": 1.1170940692993878,
+        "median": 38.0,
+        "min": 36,
+        "max": 41,
+        "hit_exact_opt": 0,
+        "bootstrap_95ci": [
+          38.05,
+          38.45
+        ]
+      },
+      "MOONLAB_BORN": {
+        "n": 120,
+        "mean": 38.35,
+        "std": 1.0179068983858555,
+        "median": 38.0,
+        "min": 36,
+        "max": 41,
+        "hit_exact_opt": 0,
+        "bootstrap_95ci": [
+          38.166666666666664,
+          38.53333333333333
+        ]
+      },
+      "SPLITMIX64": {
+        "n": 120,
+        "mean": 38.208333333333336,
+        "std": 0.9605306073306813,
+        "median": 38.0,
+        "min": 36,
+        "max": 41,
+        "hit_exact_opt": 0,
+        "bootstrap_95ci": [
+          38.041666666666664,
+          38.38333333333333
+        ]
+      },
+      "XOSHIRO256PP": {
+        "n": 120,
+        "mean": 38.40833333333333,
+        "std": 0.9392991606326848,
+        "median": 38.0,
+        "min": 36,
+        "max": 41,
+        "hit_exact_opt": 0,
+        "bootstrap_95ci": [
+          38.24166666666667,
+          38.575
+        ]
+      }
+    },
+    "pairwise_mann_whitney_holm": [
+      {
+        "pair": "HW_RDSEED_vs_MOONLAB_BORN",
+        "U": 6798.0,
+        "p_raw": 0.43742514453455605,
+        "cliffs_delta": -0.05583333333333333,
+        "p_holm": 1.0,
+        "reject_alpha_0p05": false
+      },
+      {
+        "pair": "HW_RDSEED_vs_SPLITMIX64",
+        "U": 7191.0,
+        "p_raw": 0.986815778192766,
+        "cliffs_delta": -0.00125,
+        "p_holm": 1.0,
+        "reject_alpha_0p05": false
+      },
+      {
+        "pair": "HW_RDSEED_vs_XOSHIRO256PP",
+        "U": 6483.0,
+        "p_raw": 0.16496431720236626,
+        "cliffs_delta": -0.09958333333333333,
+        "p_holm": 0.8248215860118313,
+        "reject_alpha_0p05": false
+      },
+      {
+        "pair": "MOONLAB_BORN_vs_SPLITMIX64",
+        "U": 7614.0,
+        "p_raw": 0.4179197940143733,
+        "cliffs_delta": 0.0575,
+        "p_holm": 1.0,
+        "reject_alpha_0p05": false
+      },
+      {
+        "pair": "MOONLAB_BORN_vs_XOSHIRO256PP",
+        "U": 6848.0,
+        "p_raw": 0.49273377684548514,
+        "cliffs_delta": -0.04888888888888889,
+        "p_holm": 1.0,
+        "reject_alpha_0p05": false
+      },
+      {
+        "pair": "SPLITMIX64_vs_XOSHIRO256PP",
+        "U": 6384.0,
+        "p_raw": 0.10895308788787542,
+        "cliffs_delta": -0.11333333333333333,
+        "p_holm": 0.6537185273272526,
+        "reject_alpha_0p05": false
+      }
+    ]
+  }
+}

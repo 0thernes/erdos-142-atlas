@@ -1,0 +1,3 @@
+ZIG_LTR_BITSHIFT_SELF_CHECK_1_16_AND_58_59_63_74: PASS (threads=12)
+N,r3,c_r_minus_2,c_r_minus_1,c_r,c_gt_r,lhs_sq,rhs_prod,verdict,ratio,time_s
+104,28,76618,268,1,0,71824,76618,FAIL_TOP,0.937430,143.444527
