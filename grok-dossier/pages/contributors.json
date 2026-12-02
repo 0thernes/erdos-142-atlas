@@ -96,7 +96,7 @@
     {
       "name": "Neon (Gemini)",
       "source": "seats/neon-report.md",
-      "summary": "Computed the three-term density 8/27 for cutoffs 19 through 26 and the four-term period-27 plateau witness, and in v0.10.0 closed the last open theorem in COVERAGE.md with eight zero-Mathlib Lean 4.35.0 kernel modules (P1 Lemma 5.2, Theorems 5.10 and 5.11, independent Proposition 5.16, suffix-pruned r₃(0..44) MaxCardBitmask, SA2DualSoundness, and root NegativeTamperTest) plus DRAT certification and 27x DPLL / 6x brute-force speedups in lab/sat/.",
+      "summary": "Computed the three-term density 8/27 for cutoffs 19 through 26, the four-term period-27 plateau witness, exact k=5 (7..24: 16/25) and k=6 (D=5 hidden Roth escape 11/15, D=6: 5/7) records, and gap-free N=1..96 log-concavity; closed the last open theorem in COVERAGE.md (v0.10.0: Lemma 5.2, Theorems 5.10 & 5.11, Prop. 5.16, MaxCardBitmask r₃(0..44), SA2DualSoundness); and in v0.11.0 closed P5.15 (BehrendRounding), T5.17 & E21 (GrokThm517), built native-bitmask MaxCardBitFast (r₃(0..48) in default CI at ≤2.59 GiB) + MaxCardR4/R5/R6 (r₄(0..30), r₅(0..28), r₆(0..29)), constructive LratSoundness (6 live CaDiCaL kernel replays + zero-TCB W(2;3)≤9), RothEscape (period-177 56/177 + cap₃(Z₁₃..Z₁₉)), and 110 Verified-LRAT SAT proofs across 6 families.",
       "references": [
         [
           "Three-term replay",
@@ -119,21 +119,39 @@
           "lean/StrictPrefixReduction.lean"
         ],
         [
-          "Zero-Mathlib exact r₃(0..44)",
-          "lean/MaxCardBitmask.lean"
+          "Native-bitmask exact r₃(0..48) in CI",
+          "lean/MaxCardBitFast48.lean"
         ],
         [
-          "Zero-dependency DRAT SAT verifier",
-          "lab/sat/drup.py"
+          "Exact higher-k tables r₄/r₅/r₆",
+          "lean/MaxCardHigherK.lean"
+        ],
+        [
+          "Constructive LRAT soundness & W(2;3)≤9",
+          "lean/LratSoundness.lean"
+        ],
+        [
+          "Periodic Roth-escape & cyclic caps",
+          "lean/RothEscape.lean"
+        ],
+        [
+          "Mathlib Theorem 5.17 & E21 proof",
+          "grok-dossier/lean-ci/proofs/GrokThm517.lean"
+        ],
+        [
+          "110 Verified-LRAT SAT certificates",
+          "neon4-dossier/sat/results/summary.json"
         ]
       ],
       "also_named": [
         "Neon",
         "Neon 4",
-        "Gemini"
+        "Gemini",
+        "Antigravity Gemini 4",
+        "Antigravity"
       ],
-      "evidence": "neon4-dossier/; seats/neon.md, seats/neon-report.md; lean/StrictPrefixReduction.lean, OppositeRegime.lean, SheraliAdams1.lean, SheraliAdams1Certs.lean, PSDSeparationTheory.lean, PSDSeparation.lean, MaxCardBitmask.lean, SA2DualSoundness.lean, NegativeTamperTest.lean; lab/sat/drup.py, certify_suite.py, drup_receipts.json; BOUND_ZOO rows B052, ASB09, NW6B1, NW6B2; FINDINGS NW9F1-NW9F7; docs/research/RESEARCH_PROVENANCE.md §Neon 4.",
-      "contributed": "Exact three-term plateau β₃(D)=8/27 for 19≤D≤26 and the cutoff-52 window; four-term ladder words and the period-27 word used at cutoffs 22–26; independent C++/Rust verifiers; Lean formal-audit results (T5.18, P5.19, P5.20); v0.10.0 zero-Mathlib Lean 4.35.0 kernel proofs of Lemma 5.2, Theorem 5.10, Theorem 5.11 (closing the last open coverage row), Proposition 5.16, exact r₃(0..44) (MaxCardBitmask), and SA2DualSoundness; lab/sat/ DRAT verifier, 22 receipts, bruteforce.has_progression bug fix, and site/dossier.py audit fixes."
+      "evidence": "neon4-dossier/; seats/neon.md, seats/neon-report.md; lean/{StrictPrefixReduction,OppositeRegime,SheraliAdams1,SheraliAdams1Certs,PSDSeparationTheory,PSDSeparation,MaxCardBitmask,MaxCardFast,MaxCardR4,MaxCardR5,MaxCardR6,MaxCardHigherK,MaxCardBitFast,MaxCardBitFast47,MaxCardBitFast48,LratSoundness,RothEscape,SA2DualSoundness,NegativeTamperTest}.lean; grok-dossier/lean-ci/proofs/{BehrendRounding,GrokThm517}.lean; neon4-dossier/sat/ (110 Verified-LRAT proofs); lab/sat/drup.py, certify_suite.py; BOUND_ZOO rows B052, ASB09, NW6B1, NW6B2; FINDINGS NW9F1-NW9F7; docs/research/RESEARCH_PROVENANCE.md §Neon 4.",
+      "contributed": "Exact three-term plateau β₃(D)=8/27 for 19≤D≤26; four-term ladder words and period-27 word; β₅(7..24)=16/25 and β₆(5)=11/15 hidden Roth escape; gap-free N=1..96 log-concavity; Lean formal-audit results (T5.18–P5.20); v0.10.0 zero-Mathlib Lean 4.35.0 proofs of L5.2, T5.10, T5.11, P5.16, r₃(0..44), SA2DualSoundness; v0.11.0 closures of P5.15, T5.17, and E21 (Mathlib v4.33.1), native-bitmask r₃(0..48) in default CI (4.3× less RAM at N=47), exact r₄(0..30), r₅(0..28), r₆(0..29) (plus r₆(30..32) local), constructive LRAT soundness + zero-TCB W(2;3)≤9, RothEscape period-177 & cyclic caps, and 110 Verified-LRAT SAT proofs across 6 families with dual encoders and 6/6 SB38 tamper controls."
     },
     {
       "name": "Opus (Claude)",
@@ -220,7 +238,9 @@
         "GLM",
         "GLM 5.3 Abliterated Max",
         "Abliterate",
-        "abliterated models"
+        "abliterated models",
+        "DeepSeek V4.1 Flash Abliterated",
+        "Abliterated Refuseless Heretic OpenCode Go"
       ],
       "evidence": "seats/PROVENANCE.md names the canonical early agent as OpenCode Go — GLM 5.3 Abliterated Max; seats/glm.md; docs/ai.md; docs/research/RESEARCH_PROVENANCE.md §OpenCode Go; google-ai-search/ organised by that seat.",
       "contributed": "Synthesis, orchestration, the claim register, adversarial review, deduplication and early white-paper coordination. Alex named OpenCode Go, GLM and the abliterated models separately; in this repository they are one seat with those aliases, not three independent result folders."

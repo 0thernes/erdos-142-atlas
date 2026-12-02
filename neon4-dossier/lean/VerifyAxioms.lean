@@ -73,3 +73,11 @@ import Neon4Erdos142
 #print axioms Neon4Erdos142.psd_modular_psd
 #print axioms Neon4Erdos142.psd_mod7_attains_4_over_7
 #print axioms Neon4Erdos142.psd_15_lower_25_over_3
+#print axioms Neon4Erdos142.sat3_sq_lower
+#print axioms Neon4Erdos142.sat3_sq_upper
+#print axioms Neon4Erdos142.sat3_pow4_upper
+#print axioms Neon4Erdos142.sat3_theta_sqrt_asymptotic
+#print axioms Neon4Erdos142.erratum_E21_constant_two
+#print axioms Neon4Erdos142.sat4_sq_lower
+#print axioms Neon4Erdos142.sat4_pow5_upper
+#print axioms Neon4Erdos142.thm_5_17

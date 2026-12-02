@@ -39,7 +39,7 @@ def main(paper_output=None):
     short = {n.split(".")[-1] for n in names} | names
     bad = []
     for r in rows:
-        for ident in re.findall(r"\b(?:BehrendRounding|GrokU|Cutoff23Plateau|Period78|Cutoff22Block|GrokStmt|GrokFinite|GrokFV142Variants|FormalAudit|StrictPrefix28|FiveTermCutoffs|CyclicDensity|MakerBreaker3AP|Order64Abelian)\.([A-Za-z_][\w']*)", r["lean"]):
+        for ident in re.findall(r"\b(?:BehrendRounding|GrokU|GrokThm517|Cutoff23Plateau|Period78|Cutoff22Block|GrokStmt|GrokFinite|GrokFV142Variants|FormalAudit|StrictPrefix28|FiveTermCutoffs|CyclicDensity|MakerBreaker3AP|Order64Abelian|MaxCardFast|MaxCardHigherK|MaxCardBitFast|MaxCardBitFast47|MaxCardBitFast48|LratSoundness|RothEscape)\.([A-Za-z_][\w']*)", r["lean"]):
             if ident != "lean" and ident not in short:
                 bad.append((r["id"], ident))
         for ident in re.findall(r": ([a-z][A-Za-z0-9_]+)(?![\w*])", r["lean"]):

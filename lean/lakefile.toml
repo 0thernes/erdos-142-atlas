@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "GrokMaxCardBitmaskExt", "GrokMaxCardBitmaskExt46", "GrokMaxCardBitmaskExtTable", "SA2DualSoundness", "VerifyFiniteAxioms"]
+defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "GrokMaxCardBitmaskExt", "GrokMaxCardBitmaskExt46", "GrokMaxCardBitmaskExtTable", "MaxCardFast", "MaxCardR4", "MaxCardR5", "MaxCardR6", "MaxCardHigherK", "MaxCardBitFast", "MaxCardBitFast47", "MaxCardBitFast48", "LratSoundness", "RothEscape", "SA2DualSoundness", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -140,3 +140,36 @@ name = "GrokMaxCardBitmaskExt50"
 
 [[lean_lib]]
 name = "GrokMaxCardBitmaskExtTable"
+
+[[lean_lib]]
+name = "MaxCardFast"
+
+[[lean_lib]]
+name = "MaxCardR4"
+
+[[lean_lib]]
+name = "MaxCardR5"
+
+[[lean_lib]]
+name = "MaxCardR6"
+
+[[lean_lib]]
+name = "MaxCardR6Ext"
+
+[[lean_lib]]
+name = "MaxCardHigherK"
+
+[[lean_lib]]
+name = "MaxCardBitFast"
+
+[[lean_lib]]
+name = "MaxCardBitFast47"
+
+[[lean_lib]]
+name = "MaxCardBitFast48"
+
+[[lean_lib]]
+name = "LratSoundness"
+
+[[lean_lib]]
+name = "RothEscape"

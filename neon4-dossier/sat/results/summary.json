@@ -1,15 +1,15 @@
 {
   "cadical_version": "2.1.2",
   "cadical_sha256": "4ad2c6d5baa2eb8dfdf46601063a45345a3cd0c29559252bb7bd3dfc23df4e82",
-  "total_verified": 78,
+  "total_verified": 110,
   "by_family": {
-    "bounded_diff": 6,
-    "cyclic_cap": 9,
+    "bounded_diff": 9,
+    "cyclic_cap": 14,
     "group_and_capset": 4,
-    "rk_dual_encoder": 44,
-    "saturation": 13,
+    "rk_dual_encoder": 64,
+    "saturation": 17,
     "vdw": 2
   },
-  "saved_compact_certs": 43,
+  "saved_compact_certs": 45,
   "all_verified": true
 }

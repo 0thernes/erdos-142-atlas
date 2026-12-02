@@ -420,10 +420,13 @@ def main() -> int:
         # (k, N, exact_r from OEIS b003002..b003005, save_compact_cert)
         (3, 14, 8, True), (3, 16, 8, True), (3, 20, 9, True), (3, 26, 11, False),
         (3, 30, 12, False), (3, 32, 13, False), (3, 36, 14, False), (3, 40, 15, False),
+        (3, 44, 16, False), (3, 47, 16, False),
         (4, 7, 5, True), (4, 12, 8, True), (4, 16, 10, True), (4, 20, 12, False),
-        (4, 24, 14, False), (4, 28, 17, False),
-        (5, 9, 8, True), (5, 16, 13, True), (5, 24, 17, False), (5, 32, 22, False),
+        (4, 24, 14, False), (4, 28, 17, False), (4, 30, 18, False), (4, 32, 18, False),
+        (5, 9, 8, True), (5, 16, 13, True), (5, 24, 17, False), (5, 28, 20, False),
+        (5, 32, 22, False), (5, 34, 24, False), (5, 36, 25, False),
         (6, 11, 9, True), (6, 16, 13, True), (6, 22, 18, False), (6, 28, 22, False),
+        (6, 30, 23, False), (6, 32, 24, False), (6, 34, 25, False),
     ]
     for k, n, exact, save in rk_cases:
         for enc in ("seq", "tot"):
@@ -445,8 +448,9 @@ def main() -> int:
         # (k, N, exact_s from saturation_s3_1_65.jsonl & saturation_s4_1_44.jsonl, save_compact_cert)
         (3, 8, 4, True), (3, 12, 4, True), (3, 16, 4, True), (3, 17, 5, True),
         (3, 20, 6, True), (3, 24, 6, False), (3, 28, 7, False), (3, 30, 7, False),
+        (3, 32, 7, False), (3, 33, 8, False),
         (4, 8, 5, True), (4, 12, 7, True), (4, 16, 7, True), (4, 17, 8, False),
-        (4, 20, 8, False),
+        (4, 20, 8, False), (4, 22, 8, False), (4, 23, 9, False),
     ]
     for k, n, ex_s, save in sat_cases:
         cnf_u = encode_saturation(k, n, ex_s - 1)
@@ -465,8 +469,9 @@ def main() -> int:
     print("\n--- Family 3: Cyclic 3-AP Capacities cap_3(Z_n) (SB26) ---", flush=True)
     cyc_cases = [
         # Exact OEIS A304884 values (with even-period order-2 step included per MC01)
-        (8, 3, True), (13, 4, True), (14, 4, True), (19, 6, True),
-        (20, 5, True), (23, 6, False), (26, 7, False), (29, 8, False), (31, 8, False),
+        (8, 3, True), (13, 4, True), (14, 4, True), (15, 4, True), (17, 5, True),
+        (19, 6, True), (20, 5, True), (23, 6, False), (25, 7, False), (26, 7, False),
+        (27, 8, False), (29, 8, False), (31, 8, False), (33, 8, False),
     ]
     for n, cap, save in cyc_cases:
         cnf_u = encode_cyclic_cap3(n, cap + 1)
@@ -522,8 +527,11 @@ def main() -> int:
         (3, 3, 16, 8, True),
         (3, 4, 18, 9, True),
         (4, 4, 15, 10, True),
+        (4, 11, 20, 12, False),
         (5, 5, 15, 12, True),
+        (5, 7, 18, 15, False),
         (6, 5, 15, 13, True),
+        (6, 5, 20, 17, False),
     ]:
         cnf_u = encode_bounded_diff(k, D, n, exact + 1)
         cnf_s = encode_bounded_diff(k, D, n, exact)

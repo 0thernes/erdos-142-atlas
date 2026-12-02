@@ -17,7 +17,7 @@ only the projection is read here. A seat-gap row that the canonical
 register also carries names that identifier, so the two lanes stay visible
 side by side instead of one being merged away.
 
-## bound - 143 rows
+## bound - 144 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -86,6 +86,7 @@ side by side instead of one being merged away.
 | NTB13 | exact |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 3 |
 | OP64A | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Order64Abelian.lean: z2_doubling, exact_Z2_6, exact_Z2_4xZ4, exact_Z2_3xZ8, exact_Z2_2xZ4_2, exact_Z2_2xZ16; lab/z64_control/README.md; AHB04; priority: unverified |
 | OP64Z | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/z64_control/order64_census.json; lab/z64_control/order64_parity_solver.cpp; lean/Order64Abelian.lean; AHB04; priority: unverified |
+| NW10B1 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/CLAIMS.md C40; lean/RothEscape.lean: word30_free_5, beta6_5_lower_all_n; arXiv:0907.2831; priority: unverified |
 | NW6B2 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt |
 | B034 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
 | B035 | exact asymptotic |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: classical |
@@ -165,7 +166,7 @@ side by side instead of one being merged away.
 | RVB02 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/SA_BLOCKS.md |
 | B024 | window |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: ATLAS section 1 |
 
-## certificate - 16 rows
+## certificate - 17 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -177,6 +178,7 @@ side by side instead of one being merged away.
 | CUTOFF27_P54 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | CYC_K4_D22 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
 | LC_TOP |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| LRAT_NEON |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
 | R3_212 |  |  | reported | reported | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | R3_43_MODEL |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | S4_CERTS |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
@@ -276,11 +278,11 @@ side by side instead of one being merged away.
 | E04 | error | Atlas owners | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: A262347 reaches 140, not 108 (GR122) |
 | E05 | error | Neon | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: Csajbok-Nagy theorem no longer labelled a new resolution; C18 relabelled and credited |
 | E06 | error | Atlas owners | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: MYTHS M20 'order of magnitude unknown' now marked TRUE |
-| E07 | error | Google-AI lane; Astra lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: residual: google-ai-search/IDEAS.md:135 and DIGEST.md:24 still carry the refuted ripple; white-paper/ERDOS_142_ATLAS.md still lists it (OI04) |
-| E08 | error | Astra lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: residual: white-paper Gaussian/annulus search lacks the disclaimer (OI04) |
+| E07 | error | Google-AI lane; Astra lane; Neon/Antigravity lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.11.0: google-ai-search/IDEAS.md:135 and DIGEST.md:24 explicitly mark the ripple refuted by P5.15; BehrendRounding.lean (v0.11.0) kernel-proves the full Behrend substitution, limit -> 0, and coefficient 0.1020148 < c < 0.1020149 (OI04) |
+| E08 | error | Astra lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: residual: white-paper/ERDOS_142_ATLAS.md Gaussian/annulus search disclaimer (regenerated on rebuild; IDEAS.md & DIGEST.md now carry finite-scale disclaimer) (OI04) |
 | E09 | error | Google-AI lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: GA rows cited before they existed (0c0638d) |
-| E10 | error | Codex/OpenCode lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: residual: lab/EXPERIMENTS_2026-11-30.md:75 'below EHPS 2.219' (EHPS 2.220039; 2.219010 is 555tery) (OI05) |
-| E11 | error | Google-AI lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: residual: google-ai-search/FIDELITY.md row 22 ends 'Not independently verified here' against a verified verdict (OI04) |
+| E10 | error | Codex/OpenCode lane; Neon/Antigravity lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.11.0: lab/EXPERIMENTS_2026-11-30.md:75 corrected to 555tery 2.219010 (EHPS 2.220039) (OI05) |
+| E11 | error | Google-AI lane; Neon/Antigravity lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.11.0: google-ai-search/FIDELITY.md row 22 contradictory 'Not independently verified here' tail removed (OI04) |
 | E12 | error | Atlas owners | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: BOUND_ZOO NTB11 now prints 27^11 = 5,559,060,566,555,523 |
 | E13 | error | Codex/OpenCode lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: twin sets: disjoint version now treated |
 | E14 | error | Google-AI lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: FIDELITY row 14 gives the full list |
@@ -288,23 +290,23 @@ side by side instead of one being merged away.
 | E16 | error | Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: top-coefficient data credited to OEIS A334187 (rows n <= 70) |
 | E17 | error | Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: seat table changed without regenerating FINDINGS.tsv broke the register fixed point; regenerated |
 | E18 | error | Grok (shared script, minimal edit) | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: scripts/make_standard_docs.py reads VERSION |
-| E19 | error | Codex/OpenCode lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: residual: lab/EXPERIMENTS_2026-11-30.md:9 still states r_k(N) = N-1 for k >= ceil((N+1)/2) (OI05) |
+| E19 | error | Codex/OpenCode lane; Neon/Antigravity lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.11.0: lab/EXPERIMENTS_2026-11-30.md:9 and google-ai-search/DIGEST.md:30 both carry the corrected P5.16 opposite-regime theorem (kernel-proved in OppositeRegime.lean and GrokProp516.lean) (OI05) |
 | E20 | error | Grok | not fixable | reported | grok-dossier/errata_status.tsv | keep the erratum recorded as not fixable with its reason, and cite it wherever the value appears The erratum reads: E12 erratum text quotes the same integer twice; the original wrong value is not recoverable; E12 is fixed regardless |
-| E21 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: C18 should state s_3(N) <= 2 sqrt(N) (OI06) |
+| E21 | error | Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at f7ae8aa & v0.11.0: neon4-dossier/CLAIMS.md C18 states s_3(N) <= 2 sqrt(N), and GrokThm517.sat3_le_two_sqrt kernel-proves s_3(N) <= 2 sqrt(N) over R for all N >= 1 (OI06) |
 | E22 | error | MCode lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: MC25 reading control-dependent at order 64; Z_64 control now closed at exact 24/64 with complete 11/11 abelian census in lab/z64_control/ and lean/Order64Abelian.lean (OI07); MCode MC25 relabel residual remains |
 | E23 | error | Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: grok-dossier/README.md 'nothing was pushed' line replaced |
 | E24 | error | Grok; Astra lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: fixed in Grok files; Astra exports still print 0.47588195 (OI03, GR196) |
 | E25 | error | Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: guessed Kelley-Meka DOI caught before publication; Crossref DOI used |
 | E26 | error | Atlas owners | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: ATLAS.md:17 and FRONTIER.md:23 treat Bloom-Sisask 1/9 as refereed (OI08) |
 | E27 | error | Atlas owners | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: ATLAS.md:136 5/41 source is the 1/9 note's remark after Lemma 6 (OI08) |
-| E28 | error | Atlas owners; Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: fixed at v0.4.0 in AGENTS.md, README.md, INDEX.md, SECURITY.md and row C13 (relicensing pass authorized by Alex); residual: Neon paper line 43 (Neon lane) (OI31, GR199) |
-| E29 | error | Astra lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: 'limiting density at most 0.480612' rounds 0.48061206... down (OI32, GR199) |
+| E28 | error | Atlas owners; Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0 in AGENTS.md, README.md, INDEX.md, SECURITY.md and row C13; Neon paper line 43 residual fixed at f7ae8aa (CC BY-SA 4.0 throughout) (OI31, GR199) |
+| E29 | error | Astra lane; Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at f7ae8aa & v0.11.0: upper-bound decimals rounded upward and superseded by 123372457/260000000 = 0.47450945 (OI32, GR199) |
 | E30 | error | Owner of scripts/audit_build_standard.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: audit driver and repo.yaml declare A02, A21 and B02 done (OI02) |
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
-| E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
+| E32 | error | Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at f7ae8aa: WAVE7 and neon4-dossier outputs aligned to exact gap-free N = 1..96 log-concavity census (70..92 + 93..96) (OI30) |
 | E33 | error | Opus/Antigravity lane; Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean |
 
-## finding - 605 rows, 386 marked open
+## finding - 611 rows, 386 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -583,6 +585,7 @@ side by side instead of one being merged away.
 | NT08 | error | Distorted | open | verified | FINDINGS.tsv | correct the counts |
 | NT09 | error | Illogical | open | verified | FINDINGS.tsv | describe the file as it is |
 | NT11 | error | Illogical | open | verified | FINDINGS.tsv | correct the circuit description |
+| NW10F6 | error | Meta | fixed | verified | FINDINGS.tsv | Keep errata_status.tsv, open_issues_sweep.tsv, and contributors.json synchronized on every release. |
 | S07 | error | Illogical | open | verified | FINDINGS.tsv | cite $10000 + note |
 | X31 | error | Strange | fixed | verified | FINDINGS.tsv | correct |
 | X32 | error | Nonsense | fixed | verified | FINDINGS.tsv | correct |
@@ -724,6 +727,11 @@ side by side instead of one being merged away.
 | NE17 | gap | Distorted | open | computer-assisted | FINDINGS.tsv | independent replay of beta_4(9,10) |
 | NE24 | gap | Distorted | open | computer-assisted | FINDINGS.tsv | replay the bitmask minimax |
 | NT06 | gap | Distorted | open | verified | FINDINGS.tsv | always pair the exponent with its loglog shape and its label |
+| NW10F1 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Keep all 10 new zero-Mathlib modules checked by leanchecker and VerifyFiniteAxioms in CI. |
+| NW10F2 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Keep leanchecker LratSoundness in lean-neon4 CI. |
+| NW10F3 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Maintain RothEscape in lean-neon4 CI. |
+| NW10F4 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Keep GrokThm517.lean and BehrendRounding.lean in grok-lean-mathlib CI. |
+| NW10F5 | gap | Meta | fixed | verified | FINDINGS.tsv | Run test_sat_lrat.py in CI on every commit. |
 | NW9F3 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Maintain both zero-Mathlib and Mathlib proofs in CI. |
 | NW9F4 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Keep dual_sound_linear and SheraliAdams1Certs in lean-neon4 CI. |
 | NW9F5 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Run leanchecker PSDSeparation and verify NegativeTamperTest.lean fails in CI. |
@@ -1180,7 +1188,7 @@ side by side instead of one being merged away.
 | B3.22U | lean | P1 Tab. 2 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: C++ checkpoint enumeration and independent coordinate replay establish the all-word upper inequality. Lean proves the conditional density and sharpness. |
 | B3.23L | lean | P1 Tab. 2 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The kernel checks 702 pairs of residues and steps. Every prefix avoids the cutoff-26 patterns and has at least the stated lower density. The first step-27 violation occurs at length 82. |
 | B3.23U | lean | P1 Tab. 2 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: A C++ coordinate checker supplies the cutoff-23 upper inequality. Lean verifies the conditional density, sharp additive constant 166 and drop of 1/351. |
-| C5.4S | lean | P1 §5 (unnamed corollary after T5.4) | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 (`lean/MaxCardBitmask.lean`) proves `Erdos142Patched.r 3 N = A003002(N)` for every $0\le N\le44$ (through the $N=44$ equality boundary) in 23 s and under 300 MB RAM inside default CI, overcoming the 7.22–11.14 GiB Mathlib memory wall of `GrokMaxCardEnumTable16..24` ($0\le n\le24$). In Mathlib, `GrokCor54` proves the implication from $r_3(211)\le43$, the 13 distinct certified lines, and the $45\le n\le210$ window. Agreement at $45\le n\le211$, $r_3(211)\le43$, and the infinite tails of each line remain hypotheses; $r_3(212)$ stays open. |
+| C5.4S | lean | P1 §5 (unnamed corollary after T5.4) | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 now extends the default-CI kernel-checked exact `r_3(N) = A003002(N)` table through `0 ≤ N ≤ 48` via the native-bitmask forward-checked engine `MaxCardBitFast` (O(1) shift forward checking, packed caps, byte-table `pop64`, parity split, reflection symmetry): `r_3(47) = 16` drops from 8.86 GiB / 137.7 s to 2.05 GiB / 34.4 s (`MaxCardBitFast47`), and `r_3(48) = 16` completes in 2.59 GiB / 38.7 s (`MaxCardBitFast48`), both `leanchecker`-verified well under the 5 GiB CI budget. In Mathlib, `GrokCor54` proves the implication from `r_3(211) ≤ 43`, the 13 distinct certified lines, and the `45 ≤ n ≤ 210` window; `49 ≤ n ≤ 211` and `r_3(212)` stay outside Lean. |
 | C5.9 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The pointwise bound allows a varying index. The $j\le64$ liminf uses Prop. 5.8. Published analytic estimates, supplied as Lean hypotheses, give a fixed $j\le4096$ and upper density at least $1/4094$. |
 | E07 | lean | P1 §8 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Uniform for every real offset within one half of the continuous minimizer. |
 | E10 | lean | P1 §8 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: real constant from an analytic optimisation |
@@ -1188,7 +1196,7 @@ side by side instead of one being merged away.
 | E13 | lean | P1 §8 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: definitional wording in prose; nothing to check beyond the corrected definition |
 | E14 | lean | P1 §8 | not formalizable | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: bookkeeping error in a table |
 | E19 | lean | P1 §8 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: General refutation $r_k(2k-1)\ne 2k-2$ for every even $k\ge4$ proved in zero-Mathlib Lean 4.35.0, extending the $k=4$ decide witness. |
-| E21 | lean | P1 §8 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: the corrected bound is part of Thm 5.17 |
+| E21 | lean | P1 §8 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Kernel-proved over `ℝ` for every `N ≥ 1` in `GrokThm517.sat3_le_two_sqrt` (`s_3(N) ≤ 2 √N`, strengthening the older C18 `4 √N` statement). |
 | E24 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
 | E29 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
 | EPROV | lean | P1 §8 | not formalizable | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: priority, citation, licence, provenance or process statements, not mathematics |
@@ -1199,19 +1207,19 @@ side by side instead of one being merged away.
 | P-2 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes The note says: the five printed per-site bounds are ≥ the certified fractions; every printed bound is also re-checked by papers/suite/tools/check_numbers.py |
 | P-7 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
 | P5.14 | lean | P1 §5 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: numerical SDP equality; no rational certificate |
-| P5.15 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Exact real identity, half-step bound and uniform epsilon estimate checked. Substitution of the logarithmic minimizer and the decimal coefficient are on paper. |
+| P5.15 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Complete Lean 4.33.1 + Mathlib kernel proof: exact real identity, half-step bound, uniform epsilon threshold, explicit Behrend substitution `a = log 2` and `d*(N) = sqrt(2 log N / log 2)`, limit `g(d_N) - g(d*_N) → 0` and `exp(...) → 1`, and certified numerical enclosure `0.1020148 < (log 2)^(3/2)/(4 sqrt 2) < 0.1020149` (axioms `[propext, Classical.choice, Quot.sound]`). |
 | P5.16 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Independently kernel-proved for all k ≥ 3 and 1 ≤ N ≤ 2k in BOTH zero-Mathlib Lean 4.35.0 against Erdos142Patched.r (lean/OppositeRegime.lean, including refutes_op01_even for all even k ≥ 4) AND Lean 4.33.1 + Mathlib against FV142B.maxCard (GrokProp516.lean). Standard axioms only. |
 | P5.19 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release |
 | P5.20 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release |
 | P5.21 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 proves the general Z_2-doubling law, exact two-sided optima for 5 of 11 order-64 abelian groups, and all 12 witness lower bounds (incl. Z_64 ≥ 24 and H_4 ≥ 32). The remaining upper bounds (incl. Z_64 = 24 closing OI07 and Z_4 × Z_16 = 26) are verified by independent C++20 parity splits and 78 AGL(1,Z_32) RUP proofs in lab/z64_control/. |
 | P5.22 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Zero-Mathlib Lean 4.35.0 kernel proof for all N : Nat via explicit strategy trees, determinacy, and board monotonicity (axioms [propext, Quot.sound] only, zero Classical.choice, 11 negative tamper controls). The 4-AP threshold 17 remains computer-assisted. |
-| P5.7 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: beta3(12) itself rests on the certificate verifier |
+| P5.7 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 (`lean/RothEscape.lean`, `leanchecker`-verified) proves the period-177 `D=12` lower bound `56/177` for all lengths `n`, step-13 non-cyclic witness `{9,22,35}`, exact margin `2/3363`, unconditional cyclic maxima `cap_3(Z_13)=4`, `Z_15=4`, `Z_17=5`, `Z_19=6`, plus higher-`k` hidden escapes (`k=4` `27/56`, `33/70`; `k=6` `11/15`). The all-length `D=12` and `D=13` upper certificates (`β_3(12) ≤ 56/177`, `β_3(13) ≤ 6/19`) remain externally verified. |
 | P5.8 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Proved in Lean 4.33.1 + Mathlib from the explicitly supplied analytic bounds (general subpolynomial loss L(N) = (log N)^{o(1)}, plus Raghavan m≥65 → Stmt_Prop5_8 and Stmt_Cor5_9, Bloom–Sisask m≥513, Kelley–Meka m≥4097; axioms propext, Classical.choice, Quot.sound). |
-| RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 proves $r_3(N)=\mathrm{A003002}(N)$ for $0\le N\le44$ inside default CI. `G2SequentialCounter.g2_model_iff` proves the progression and cardinality semantics for the typed clauses. Larger $N$ upper bounds use HOL4-verified `cake_lpr` (312/312) and the zero-dependency DRAT/RUP verifier (`lab/sat/drup.py`, `lab/sat/verify_rup.py`). |
+| RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 now proves exact tables inside default CI for `r_3(0..48)` (`MaxCardBitFast47/48`, 2.05–2.59 GiB), `r_4(0..30)` (`MaxCardR4`), `r_5(0..28)` (`MaxCardR5`), and `r_6(0..29)` (`MaxCardR6`; `30..32` local-verified in `MaxCardR6Ext`) — 139 default-CI exact `(k,N)` values (`+66` past `v0.10.0`, all under 2.6 GiB RAM), all `leanchecker`-verified. `lean/LratSoundness.lean` additionally proves full DIMACS+RUP+deletion LRAT soundness constructively, replays 6 live CaDiCaL proofs inside the kernel, and bridges zero-TCB `W(2;3) ≤ 9`. Larger `N` use HOL4-verified `cake_lpr` (312/312) and the 110-proof Verified-LRAT suite (`neon4-dossier/sat/`, dual encoders + 6/6 SB38 tamper tests in CI). |
 | T5.10 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Complete zero-Mathlib Lean 4.35.0 kernel proof: all 15 exact rational duals $N=3\dots17$, all 6 non-uniform primals, uniform $4N/7$ witness, and strong induction for all $N\ge11$ plus $\mathrm{SA}_1(10)=166/29$ (`leanchecker`-verified, standard axioms only). |
 | T5.11 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Complete zero-Mathlib Lean 4.35.0 kernel proof (closes the last open coverage row): equality $\mathrm{SA}_1^{+}(N)=\mathrm{SA}_1(N)$ for $1\le N\le14$ (including exact integer SOS witnesses at $N=8,10$), strict separation $\mathrm{SA}_1^{+}(N)<4N/7$ for every $N\ge15$ (7 kernel-checked PSD duals plus stride-7 induction), 15-site bracket $25/3\le\mathrm{SA}_1^{+}(15)\le433/51$, all-size window sandwich $(N+1)/2\le\mathrm{SA}_1^{+}(N)\le(N+L-1)(L+1)/(2L)$, and exact limiting density $1/2$ (`leanchecker`-verified, standard axioms only). |
 | T5.13 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Kernel-proved in both Lean 4.33.1 + Mathlib (GrokThm513.lean, including live kernel check of the 116-term N=10 certificate and E33 proof) and independently in zero-Mathlib Lean 4.35.0 (lean/SA2DualSoundness.lean: unconditional N ≤ 16 lower half via MaxCardBitmask, complete N ≥ 17 block-cover induction, and exact 123372457/260000000 limiting density). External Neon/Eshkol verifiers still check the larger N=17..26 rational duals. |
-| T5.17 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: combinatorial constructions proved; asymptotic packaging not |
+| T5.17 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Complete kernel proof of both combinatorial constructions (zero-Mathlib Lean 4.35.0 across 5 kernels) AND full real/asymptotic packaging over `ℝ` (`GrokThm517.lean`, Lean 4.33.1 + Mathlib): `√(2/3) ≤ s_3(N)/√N ≤ 2` for all `N ≥ 1`, `s_3(4^t) ≤ 2^t = √(4^t)`, `√N ≤ s_4(N)`, and `s_4(5^t) ≤ 3^t = (5^t)^(log 3 / log 5)` (axioms `[propext, Classical.choice, Quot.sound]`). |
 | T5.18 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: core Lean, five kernels (Neon C32) |
 | T5.3 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: lower half by the periodic block construction; axioms propext, Classical.choice, Quot.sound |
 | T5.4 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: General k, D, p, q, M finite certificate inequality proved in zero-Mathlib Lean 4.35.0; the large cutoff-graph enumerations themselves are checked by external C++/Rust verifiers. |
@@ -4115,22 +4123,22 @@ side by side instead of one being merged away.
 | OI11 | dilemma | Other seats (Opus/MSI) | deferred | verified | grok-dossier/open_issues_sweep.tsv | Owner lanes commit or discard their own edits. |
 | OI14 | dilemma | Alex-only | open | verified | grok-dossier/open_issues_sweep.tsv | Alex confirms the intended folder. |
 | OI02 | error | Grok (repo-wide tooling) | fixed | verified | grok-dossier/open_issues_sweep.tsv | Fixed at v0.4.0: scripts/audit_build_standard.py declares A02 and A21 done with true notes and B02 done (pins, lock file, runner images); repo.yaml carries the same lines the driver writes. |
-| OI04 | error | Google-AI lane; Astra lane (white paper) | open | verified | grok-dossier/open_issues_sweep.tsv | Owner lanes edit the sentences; Grok re-checks each edition. |
-| OI05 | error | Codex/OpenCode lane | open | verified | grok-dossier/open_issues_sweep.tsv | Owner lane corrects lines 9 and 75. |
+| OI04 | error | Google-AI lane; Astra lane; Neon/Antigravity lane | fixed | verified | grok-dossier/open_issues_sweep.tsv | None (rebuilt white-paper exports carry updated text). |
+| OI05 | error | Codex/OpenCode lane; Neon/Antigravity lane | fixed | verified | grok-dossier/open_issues_sweep.tsv | keep the record as closed and re-check it at the next sweep |
 | OI08 | error | Atlas owners (ATLAS.md, FRONTIER.md) | open | verified | grok-dossier/open_issues_sweep.tsv | Atlas owners mark 1/9 as a preprint and cite the remark for 5/41. |
-| OI31 | error | Neon lane (paper residual) | partly fixed | verified | grok-dossier/open_issues_sweep.tsv | Fixed at v0.4.0 in AGENTS.md, README.md, INDEX.md, SECURITY.md, row C13 and grok-dossier/lab/g1_consistency.py as part of the owner-authorized relicensing. Residual: neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md line 43 (Neon edits; GR200). |
-| OI32 | error | Astra lane; Neon lane | open | verified | grok-dossier/open_issues_sweep.tsv | Round upward wherever a decimal is stated as an upper bound, or write '≈'. The 0.480612 bound is superseded by 0.47478931 anyway. |
+| OI31 | error | Neon lane | fixed | verified | grok-dossier/open_issues_sweep.tsv | keep the record as closed and re-check it at the next sweep |
+| OI32 | error | Astra lane; Neon lane | fixed | verified | grok-dossier/open_issues_sweep.tsv | keep the record as closed and re-check it at the next sweep |
 | OI09 | gap | Alex-only | open | verified | grok-dossier/open_issues_sweep.tsv | Alex names a canonical paper, or a single errata file that every paper cites (docs/ERRATA.md, added this round, is a candidate index). |
 | OI17 | gap | Grok | open | computer-assisted | grok-dossier/open_issues_sweep.tsv | Record the N = 26 result with its label when it finishes and compare it with OI29; rerun 87 and 88 only with a longer time-out if a third check is wanted. |
 | OI21 | gap | Grok (repo-wide); Alex-only | partly fixed | verified | grok-dossier/open_issues_sweep.tsv | Template-bootstrap files (TEMPLATE.md, New-Repo, template-init) do not apply to a research atlas. A release workflow and docs/privacy.md need Alex's choice. |
 | OI24 | gap | Grok; Neon lane | partly fixed | computer-assisted | grok-dossier/open_issues_sweep.tsv | Check OEIS again before any priority wording. |
 | OI27 | gap | Grok | open | verified | grok-dossier/open_issues_sweep.tsv | Re-run refs.py each edition. |
 | OI29 | gap | Astra lane; Grok | open | computer-assisted | grok-dossier/open_issues_sweep.tsv | Compare when Grok's run finishes; check which relaxation each certificate uses before comparing numbers. |
-| OI06 | issue | Neon lane | open | verified | grok-dossier/open_issues_sweep.tsv | Neon states 2 sqrt(N). |
+| OI06 | issue | Neon lane | fixed | verified | grok-dossier/open_issues_sweep.tsv | keep the record as closed and re-check it at the next sweep |
 | OI19 | issue | Grok (decision delegated by Alex, t15u) | fixed | verified | grok-dossier/open_issues_sweep.tsv | Fixed at v0.4.0: every runs-on is pinned (ubuntu-24.04; matrix ubuntu-24.04, windows-2025, macos-15). The A25 audit check now accepts pinned Windows/macOS labels. Bump the pins deliberately when GitHub retires an image. |
 | OI20 | issue | Atlas owners (fixed by the owners) | fixed | verified | grok-dossier/open_issues_sweep.tsv | keep the record as closed and re-check it at the next sweep |
-| OI23 | issue | Atlas owners | open | verified | grok-dossier/open_issues_sweep.tsv | Write 'Mar 2026 (v1); v3 May 2026'. |
-| OI30 | issue | Neon lane | open | verified | grok-dossier/open_issues_sweep.tsv | Neon states 70..92 (or the range of the final file). |
+| OI23 | issue | Atlas owners; Neon/Antigravity lane | fixed | verified | grok-dossier/open_issues_sweep.tsv | keep the record as closed and re-check it at the next sweep |
+| OI30 | issue | Neon lane | fixed | verified | grok-dossier/open_issues_sweep.tsv | keep the record as closed and re-check it at the next sweep |
 
 ## Identifier collisions
 
@@ -4267,12 +4275,12 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 929 |
-| close | 738 |
-| other | 300 |
+| keep | 951 |
+| close | 735 |
 | resolve | 296 |
+| other | 289 |
 | correct | 282 |
-| replay | 244 |
+| replay | 245 |
 | apply | 208 |
 | check | 183 |
 | address | 152 |
@@ -4281,7 +4289,7 @@ Colliding identifiers: **118**.
 | merge | 73 |
 | add | 36 |
 | decide | 32 |
-| fix | 32 |
+| fix | 31 |
 | locate | 30 |
 | record | 23 |
 | reconcile | 19 |
@@ -4292,8 +4300,8 @@ Colliding identifiers: **118**.
 | use | 15 |
 | cite | 11 |
 | determine | 11 |
+| run | 11 |
 | start | 11 |
-| run | 10 |
 | search | 10 |
 | wait | 10 |
 | quote | 9 |
@@ -4304,10 +4312,10 @@ Colliding identifiers: **118**.
 | define | 6 |
 | preserve | 6 |
 | replace | 6 |
-| write | 6 |
 | build | 5 |
 | finish | 5 |
 | relabel | 5 |
+| write | 5 |
 | formalize | 4 |
 | program | 4 |
 | attribute | 3 |
@@ -4334,5 +4342,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4020**.
+Total rows with a stated lean will: **4028**.
 

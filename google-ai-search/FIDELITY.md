@@ -25,7 +25,7 @@ Every row is a claim from `Google AI Search Ideas.txt` (block/line), a verdict, 
 | 19 | The optimal constant is an infinite-dimensional convex optimization over probability measures | **speculative but coherent** | new lead; the variational/measure-optimization lens; first experiment in `IDEAS.md` |
 | 20 | Hardy-field `L`-functions (exp/log closure) as the formula class | correct framework | matches Astra's grammar; `FORMALIZATION.md` §8 |
 | 21 | "ZFC independence / Gödelian uncomputability / Layer 17 Void" | **speculation** | no evidence; label speculation. The `Π₂` arithmetical form is noted correctly in block 19 |
-| 22 | "Left to Solve 24-hour AI challenge; Bloom flagged the trivial loophole" | **verified** (X post fetched; still social) | x.com/thomasfbloom; explainx.ai; mlq.ai. Not independently verified here |
+| 22 | "Left to Solve 24-hour AI challenge; Bloom flagged the trivial loophole" | **verified** (X post fetched; social source) | x.com/thomasfbloom (28 Nov 2026 post fetched and archived in `grok-dossier/`); explainx.ai; mlq.ai |
 | 23 | "Bloom–Sisask announced 5/41" | **reported** | from the white-whale page; between 1/9 and 1/6; needs a primary source. Do not cite as a bound |
 | 24 | "Szekeres 1936 conjectured a formula; disproven six years later" | **reported** | white-whale page; historical caution; no primary check yet |
 | 25 | "Fekete subadditivity is provably useless at the √log N scale" | **reported/derived** | white-whale page (Opus 5); add as Q2; this is a statement about the tool, not about `r_k` |

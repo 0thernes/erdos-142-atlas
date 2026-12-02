@@ -98,7 +98,7 @@ def lint(paths, profile="paper"):
 
 REPO_GLOBS = ["grok-dossier/*.md", "grok-dossier/lab/**/*.md", "grok-dossier/lean-*/**/*.md", "grok-dossier/lean-*/*.md",
               "papers/suite/README.md", "docs/SYSTEM_DESIGN.md"]
-REPO_SKIP = ("edition", "OPEN_ISSUES_REGISTER", "SOURCES.md", "tools/report_table")  # frozen or generated from registers
+REPO_SKIP = ("edition", "OPEN_ISSUES_REGISTER", "SOURCES.md", "tools/report_table", ".lake")  # frozen, vendored or generated from registers
 
 if __name__ == "__main__":
     paths = sorted(SUITE.glob("p*/src/*.md")) + sorted(SUITE.glob("common/*.md")) + sorted(SUITE.glob("generated/*.md"))

@@ -39,16 +39,20 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `DEDUPE.md` | — | corecursive dedupe spec + 54/202 case |
 | `SELF_MODEL.md` | — | three fixed points, self-audit |
 
-## Lab
+## Lab, SAT, Lean and Site
 
 | File | Role |
 |---|---|
 | `lab/analysis.py` | exact values, defect, D-flow, dedupe; writes `lab/out/` |
+| `lab/sat/` | zero-dependency SAT starter kit, CDCL+RUP solver, dual independent DRAT/RUP verifiers, LRAT bridge, and receipts |
+| `lab/z64_control/` | complete 11/11 order-64 abelian 4-AP-free census closing $\mathbb{Z}_{64} = 24$ (OI07) |
+| `lean/` | zero-Mathlib Lean 4.35.0 Lake project: cutoffs, `StrictPrefixReduction`, `SheraliAdams1`, `PSDSeparation`, `MaxCardBitmask`, `SA2DualSoundness`, `MakerBreaker3AP`, `Order64Abelian`, `LeanLRAT`, `Lasserre2Cert` |
+| `site/` | generated GitHub Pages multi-AI research dossier (`https://0thernes.github.io/erdos-142-atlas/`) |
 | `mcode-lab/` | MCode independent track: own solver, three-route cross-validation, Roth-function probe, focused white paper |
 | `lab/out/results.json` | full results (exact, defect, dyadic, ratios, β, fits, dedupe) |
 | `lab/out/beta3.csv` | β_3(D), D=1..18 (checked 2026-12-01) |
 | `lab/out/summary.md` | human-readable summary |
-| `lab/tests/` | output-based regression tests (`python -B -m unittest discover -s lab/tests`; 137 tests on 2026-12-01, 19 of them in `test_lab.py`) |
+| `lab/tests/` | output-based regression tests (`python -B -m unittest discover -s lab/tests`) |
 | `scripts/gen_tables.py` | regenerates the four tables |
 
 ## Seats
@@ -67,6 +71,11 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | File | Role |
 |---|---|
 | `docs/architecture.md` | repo layout, data flow, provenance |
+| `docs/SYSTEM_DESIGN.md` | Mermaid architecture, pipeline, Lean-coverage, entity and CI diagrams |
+| `docs/TERMINOLOGY.md` | canonical symbols, log bases, colliding terms and typography register |
+| `docs/LEAN_INDEX.md` | generated static Lean 4 source and sorry-fence index (`docs/LEAN_FENCE.tsv`) |
+| `docs/REPO_MAP.md` | generated top-level taxonomy and tracked directory counts (`docs/DIRECTORY_COUNTS.md`) |
+| `docs/PRINCIPLES.md` | engineering principles and verification standards (`docs/ERGONOMICS.md`) |
 | `docs/methods.md` | method zoo, what each method can/cannot do |
 | `docs/glossary.md` | notation and terms |
 | `docs/research/laneE_consistency.py` | read-only checker: constants, log bases, stale frontier text, labels, identifiers, exact values, β ladder, quoted counts |
@@ -88,7 +97,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Status legend
 
-- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.7.0 on 2026-12-01).
+- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.11.0 on 2026-12-02).
 - `verified` / `proof-checked` / `computer-assisted` — see `AGENTS.md`.
 - `open` - the finding is not resolved; it stays in `FINDINGS.tsv`.
 

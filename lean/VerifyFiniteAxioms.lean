@@ -15,6 +15,13 @@ import SheraliAdams1Certs
 import PSDSeparationTheory
 import PSDSeparation
 import MaxCardBitmask
+import MaxCardFast
+import MaxCardHigherK
+import MaxCardBitFast
+import MaxCardBitFast47
+import MaxCardBitFast48
+import LratSoundness
+import RothEscape
 import SA2DualSoundness
 
 -- These reports distinguish core reductions from the classical foundations of the general lemmas.
@@ -108,6 +115,50 @@ import SA2DualSoundness
 -- Zero-Mathlib suffix-pruned exact r_3(N) table (0 ≤ N ≤ 44, OEIS A003002)
 #print axioms MaxCardBitmask.noExt3_sound
 #print axioms MaxCardBitmask.r3_table_0_to_44
+
+-- Native-bitmask forward-checked r_3(0..48) extension (default CI) & general-k r_4(0..30), r_5(0..28), r_6(0..29)
+#print axioms MaxCardFast.noExtFast_sound
+#print axioms MaxCardFast.upper_of_noExtFast
+#print axioms MaxCardFast.exists_left_heavy
+#print axioms MaxCardHigherK.r4_table_0_to_30
+#print axioms MaxCardHigherK.r5_table_0_to_28
+#print axioms MaxCardHigherK.r6_table_0_to_29
+#print axioms MaxCardBitFast.length_le_pop64
+#print axioms MaxCardBitFast.le_msb64
+#print axioms MaxCardBitFast.lsb64_le
+#print axioms MaxCardBitFast.noExtBit3_sound
+#print axioms MaxCardBitFast.upper_of_noExtBit3
+#print axioms MaxCardBitFast47.r3_47
+#print axioms MaxCardBitFast48.r3_48
+#print axioms MaxCardBitFast48.r3_table_0_to_48
+
+-- Constructive LRAT/RUP proof-checker soundness, 6 live CaDiCaL replays, 4 tamper controls, and zero-TCB W(2;3) ≤ 9
+#print axioms LratSoundness.lrat_unsat_sound
+#print axioms LratSoundness.vdw_2_3_W9_unsat
+#print axioms LratSoundness.r4_N7_tot_unsat
+#print axioms LratSoundness.r5_N9_tot_unsat
+#print axioms LratSoundness.r6_N11_tot_unsat
+#print axioms LratSoundness.cap3_Z8_unsat
+#print axioms LratSoundness.f_3_D1_N12_unsat
+#print axioms LratSoundness.tamper_truncated_rejected
+#print axioms LratSoundness.tamper_corrupted_hint_rejected
+#print axioms LratSoundness.tamper_deleted_id_reuse_rejected
+#print axioms LratSoundness.tamper_wrong_literal_rejected
+#print axioms LratSoundness.vdw_2_3_upper
+
+-- Periodic Roth-escape witnesses (P5.7 period-177 56/177, k=4 27/56 & 33/70, k=6 11/15) and unconditional cap_3(Z_13..Z_19)
+#print axioms RothEscape.periodic_prefix_lower
+#print axioms RothEscape.word177_free_12
+#print axioms RothEscape.word177_not_cyclic_free
+#print axioms RothEscape.beta3_12_lower_all_n
+#print axioms RothEscape.roth_escape_margin_exact
+#print axioms RothEscape.cap3_Z13_upper
+#print axioms RothEscape.cap3_Z15_upper
+#print axioms RothEscape.cap3_Z17_upper
+#print axioms RothEscape.cap3_Z19_upper
+#print axioms RothEscape.word56_free_11
+#print axioms RothEscape.word140_free_13
+#print axioms RothEscape.word30_free_5
 
 -- Second-round Sherali-Adams U(N) subadditivity, unconditional N ≤ 16 lower half, and N ≥ 17 block cover
 #print axioms SA2DualSoundness.sa2_of_admissible

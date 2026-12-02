@@ -132,7 +132,7 @@ Details: `lab/EXPERIMENTS_2026-11-30.md`; raw: `lab/out/experiments*.json`.
 
 
 1. It **confirms** the formula-class and Lean-loophole analysis (already canonical).
-2. It **adds** four leads: the ripple `ψ(√log N)`, the variational constant, the Gaussian/annulus construction search, and the monster hybrid.
+2. It **adds** four leads: the ripple `ψ(√log N)` (**refuted** in P1 Proposition 5.15 / `BehrendRounding.lean`: nearest-integer rounding loss is `≤ 0.1020149 / √(log N) → 0`), the variational constant, the Gaussian/annulus construction search (finite-scale heuristic only; asymptotic constant invisible at computational scales), and the monster hybrid.
 3. It **contributes** two new portals from its own sources: the Fekete obstruction and the opposite regime (N bounded by k).
 4. It **supplies** a cautionary set of stale numbers that the fidelity audit now blocks.
 

@@ -24,8 +24,13 @@ A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`
 ## Reference
 
 - [DATA_DICTIONARY.md](DATA_DICTIONARY.md) — every tracked table, its columns and its generator
-- [glossary.md](glossary.md) - notation and terms
-- [NOTATION.md](NOTATION.md) - symbols, glyphs, LaTeX operators and claim language
+- [TERMINOLOGY.md](TERMINOLOGY.md) — canonical objects, logarithm bases, colliding terms and typography rules
+- [glossary.md](glossary.md) — notation and terms
+- [NOTATION.md](NOTATION.md) — symbols, glyphs, LaTeX operators and claim language
+- [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) — Mermaid architecture, data-pipeline, Lean-coverage, entity and CI diagrams
+- [LEAN_INDEX.md](LEAN_INDEX.md) and [LEAN_FENCE.tsv](LEAN_FENCE.tsv) — static Lean 4 source and sorry-fence index
+- [REPO_MAP.md](REPO_MAP.md) and [DIRECTORY_COUNTS.md](DIRECTORY_COUNTS.md) — top-level taxonomy and tracked file counts
+- [PRINCIPLES.md](PRINCIPLES.md) and [ERGONOMICS.md](ERGONOMICS.md) — engineering principles and contributor ergonomics
 - [ERRATA.md](ERRATA.md) — versioned errata (generated)
 - [implementation-language.md](implementation-language.md) — languages and verification commands
 - [methods.md](methods.md), [architecture.md](architecture.md), [operations.md](operations.md), [threat-model.md](threat-model.md), [ai.md](ai.md), [faq.md](faq.md)
@@ -35,9 +40,7 @@ A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`
 
 ## Papers
 
-- Astra academic edition: [white-paper/INDEX.md](../white-paper/INDEX.md)
-- **Paper series (v0.4.0)**: [papers/suite/](../papers/suite/README.md): P1 main white paper, P2 methods, verification and audit, P3 navigator, P4 atlas maps, P5 open problems, errata and risks (Markdown and PDF)
+- **Canonical five-paper series (v0.11.0):** [papers/suite/](../papers/suite/README.md): P1 main white paper (flagship, decided under OI09), P2 methods, verification and audit, P3 navigator, P4 atlas maps, P5 open problems, errata and risks (Markdown and PDF)
+- Astra 10-format academic edition: [white-paper/INDEX.md](../white-paper/INDEX.md)
 - Earlier Grok white-paper editions: [grok-dossier/WHITE_PAPER.md](../grok-dossier/WHITE_PAPER.md) (pointer; editions 1, 2.0, 2.1 kept)
-- Neon: [neon4-dossier/paper/](../neon4-dossier/paper/) · MCode: [mcode-lab/WHITE_PAPER_Erdos142.md](../mcode-lab/WHITE_PAPER_Erdos142.md)
-
-Five papers overlap; no canonical one is declared (open issue OI09 in [grok-dossier/OPEN_ISSUES_REGISTER.md](../grok-dossier/OPEN_ISSUES_REGISTER.md)).
+- Seat papers (kept in place): Neon [neon4-dossier/paper/](../neon4-dossier/paper/) · MCode [mcode-lab/WHITE_PAPER_Erdos142.md](../mcode-lab/WHITE_PAPER_Erdos142.md) · Local-density [papers/local-density/INDEX.md](../papers/local-density/INDEX.md)

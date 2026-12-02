@@ -4,7 +4,7 @@
 **Owner:** Alex Donahue (0thernes) · **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
 **Date:** 2026-11-29 · **Status:** working dossier, post-correction · **Prior work:** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt`
 
-> The prior dossier said the three-term frontier was 1/9. It is not. Raghavan's May 2026 theorem gives a lower bound on the deficit proportional to `(log N / log log N)^{1/6}`, so the exponent window is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the difference cutoff `D` — that the prior dossier did not have.
+> The prior dossier said the three-term frontier was 1/9. It is not. Raghavan's Mar 2026 (v1; v3 May 2026) theorem gives a lower bound on the deficit proportional to `(log N / log log N)^{1/6}`, so the exponent window is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the difference cutoff `D` — that the prior dossier did not have.
 
 ---
 

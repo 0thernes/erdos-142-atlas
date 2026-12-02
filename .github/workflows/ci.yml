@@ -74,6 +74,7 @@ jobs:
           python -B -m unittest discover -s grok-dossier/lab/verified_sat -p test_lrat_replay.py -v
           python -B -m unittest discover -s grok-dossier/certs/cyclic_k4_d22 -p test_cyclic_replay.py -v
           python -B grok-dossier/certs/cyclic_k4_d22/independent-replay/verify.py
+          python -B -m unittest discover -s neon4-dossier/sat -p test_sat_lrat.py -v
       - name: Reproduce the cutoff doubling table and maximal-set spectra
         run: |
           python -B lab/beta_decay.py
@@ -296,6 +297,16 @@ jobs:
           lake env leanchecker GrokMaxCardBitmaskExt
           lake env leanchecker GrokMaxCardBitmaskExt46
           lake env leanchecker GrokMaxCardBitmaskExtTable
+          lake env leanchecker MaxCardFast
+          lake env leanchecker MaxCardR4
+          lake env leanchecker MaxCardR5
+          lake env leanchecker MaxCardR6
+          lake env leanchecker MaxCardHigherK
+          lake env leanchecker MaxCardBitFast
+          lake env leanchecker MaxCardBitFast47
+          lake env leanchecker MaxCardBitFast48
+          lake env leanchecker LratSoundness
+          lake env leanchecker RothEscape
           lake env leanchecker SA2DualSoundness
           lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean

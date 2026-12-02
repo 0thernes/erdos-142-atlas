@@ -4,16 +4,16 @@
 # Files compile in dependency waves; files within a wave run in parallel (JOBS, default: number of CPUs).
 set -u
 # wave 1: no local imports; wave n+1: imports earlier waves only
-WAVE1="grok-dossier/lean-ci/proofs/GrokLogConcave.lean grok-dossier/lean-ci/proofs/GrokBeta3.lean grok-dossier/lean-ci/proofs/BehrendRounding.lean opus-dossier/lean/Opus142Vacuity.lean opus-dossier/lean/Opus142Bridge.lean opus-dossier/lean/Opus142Variants.lean
+WAVE1="grok-dossier/lean-ci/proofs/GrokLogConcave.lean grok-dossier/lean-ci/proofs/GrokBeta3.lean grok-dossier/lean-ci/proofs/GrokBeta3Upper.lean grok-dossier/lean-ci/proofs/BehrendRounding.lean grok-dossier/lean-ci/proofs/GrokThm517.lean grok-dossier/lean-ci/proofs/GrokConstants.lean grok-dossier/lean-ci/proofs/GrokSaturation.lean opus-dossier/lean/Opus142Vacuity.lean opus-dossier/lean/Opus142Bridge.lean opus-dossier/lean/Opus142Variants.lean
 erdos142-opus-computation/lean_drafts/FV142BridgeB.lean lab/sparse_formal/FormulaAudit.lean
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean opus-dossier/lean/TamperMustFail.lean"
 WAVE2="erdos142-opus-computation/lean_drafts/FV142BridgeA.lean erdos142-opus-computation/lean_drafts/FV142Variants.lean
 grok-dossier/lean-ci/proofs/GrokStatements.lean grok-dossier/lean-ci/proofs/GrokU.lean
-grok-dossier/lean-ci/proofs/GrokCor54.lean"
+grok-dossier/lean-ci/proofs/GrokCor54.lean grok-dossier/lean-ci/proofs/GrokProp515.lean"
 WAVE3="grok-dossier/lean-ci/proofs/GrokFV142A3.lean grok-dossier/lean-ci/proofs/GrokFV142Variants.lean
 grok-dossier/lean-ci/proofs/GrokSandwichLower.lean grok-dossier/lean-ci/proofs/GrokCor59.lean
 grok-dossier/lean-ci/proofs/GrokChallenges.lean grok-dossier/lean-ci/proofs/GrokProp516.lean
-grok-dossier/lean-ci/proofs/GrokThm513.lean"
+grok-dossier/lean-ci/proofs/GrokThm513.lean grok-dossier/lean-ci/proofs/GrokProp57.lean"
 WAVE4="grok-dossier/lean-ci/proofs/GrokThm55.lean grok-dossier/lean-ci/proofs/GrokFixedIndex.lean
 grok-dossier/lean-ci/proofs/GrokProp58.lean docs/research/HistoricalFindings.lean"
 # Soundness of the n≥16 bitmask enumerator (imports WAVE2 GrokCor54). The

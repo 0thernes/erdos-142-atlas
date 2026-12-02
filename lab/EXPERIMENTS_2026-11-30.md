@@ -72,7 +72,7 @@ The ratio still oscillates in `[1.73, 1.81]` with no trend to 1. **Log-concavity
 
 ## E7 — Mixed-radix search (Google lead #3)
 
-Types `(4,2),(6,3),(8,4),(10,5)`, `d ≤ 12`, exact digit DP. Best `c` per decade: 1.749 (10³), 2.032 (10⁶), 2.193 (10⁹, **below** EHPS 2.219), 2.236 (10¹⁰, **above**), 2.328 (10¹²). No asymptotic improvement; the finite-size crossing repeats.
+Types `(4,2),(6,3),(8,4),(10,5)`, `d ≤ 12`, exact digit DP. Best `c` per decade: 1.749 (10³), 2.032 (10⁶), 2.193 (10⁹, **below** 555tery's 2.219010; EHPS is 2.220039), 2.236 (10¹⁰, **above**), 2.328 (10¹²). No asymptotic improvement; the finite-size crossing repeats.
 
 ---
 
