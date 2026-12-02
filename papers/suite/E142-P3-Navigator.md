@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.7.0, build commit `7a4e679f92967f49dcd42805c26594322354b922`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,808 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.7.0, build commit `ae12290b723ebd81cfcf7bad089233556026c4bd`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,822 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -40,9 +40,9 @@ normalized defect exponent converges remains open \[P1, §2\].
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 578 findings rows, a bound zoo of 137 entries,
+At this release it holds 580 findings rows, a bound zoo of 139 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 534 commits.
+between seats, and 565 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach $`D=51`$ for three terms, $`D=26`$ for four terms and $`D=24`$ for
@@ -211,22 +211,22 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,808 tracked files at build commit
-`7a4e679f92967f49dcd42805c26594322354b922`. Table 3 counts them by
+The repository has 1,822 tracked files at build commit
+`ae12290b723ebd81cfcf7bad089233556026c4bd`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
-| `lab`                        | 348   |
-| `erdos142-opus-computation`  | 282   |
-| `grok-dossier`               | 268   |
+| `lab`                        | 352   |
+| `erdos142-opus-computation`  | 284   |
+| `grok-dossier`               | 269   |
 | `"research_notes`            | 186   |
 | `papers`                     | 164   |
 | `neon4-dossier`              | 110   |
 | `(root files)`               | 75    |
+| `docs`                       | 56    |
 | `scripts`                    | 52    |
-| `docs`                       | 50    |
 | `mcode-lab`                  | 48    |
 | `seats`                      | 46    |
 | `opus-dossier`               | 35    |
@@ -235,7 +235,7 @@ need. P4 describes how they relate.
 | `site`                       | 21    |
 | `white-paper`                | 19    |
 | `.github`                    | 12    |
-| `repo-checklist`             | 10    |
+| `repo-checklist`             | 11    |
 | `google-ai-search`           | 9     |
 | `erdos142-codex-computation` | 6     |
 | `"reports`                   | 1     |
