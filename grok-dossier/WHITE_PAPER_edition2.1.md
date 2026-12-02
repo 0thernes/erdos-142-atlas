@@ -955,6 +955,10 @@ E25 is recorded because the playbook’s red-team table lists hallucinated
 references as an error class; the only defence was mechanical resolution
 of every identifier (References).
 
+## 8.5 Post-publication erratum (1 December 2026, US Pacific)
+
+The abstract and the $k=3$ row of Table A in this frozen edition stated that the best published lower-bound constant in the Behrend shape was $2.219010$ (555tery, Lean-checked). That was the best constant known to the authors at the edition date (30 November 2026). It is superseded by the preprint of Elsholtz and Roth, arXiv:2611.40206v1, submitted 30 November 2026, which states a natural-log constant $C'<2.17035$ (base-2 $C<2.60685$). The atlas records this as BOUND_ZOO ERB01–ERB02 with label `reported` (unrefereed; the proof has not been re-derived here). The original sentences are left unchanged.
+
 # 9 Reproducibility
 
 **Repository.** `github.com/0thernes/erdos-142-atlas`, branch `main`.

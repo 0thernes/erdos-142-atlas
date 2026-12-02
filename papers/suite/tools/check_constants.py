@@ -72,6 +72,14 @@ CHECKS.append((er_nat_bound < nat_from_ratio(250, 73) < nat_from_ratio(24, 7),
                "order: Elsholtz-Roth < 555tery < EHPS (natural)"))
 CHECKS.append((250 * 7 < 24 * 73, "250/73 < 24/7 via 250*7 < 24*73"))
 
+# Strjker 2026 (doi:10.5281/zenodo.24664164): C' = sqrt(2 ln(1/mu))
+_mu = Dec(44111015246018168349116613089) / Dec(518400000000000000000000000000)
+near("Strjker natural", (2 * (1 / _mu).ln()).sqrt(), "2.219927")
+near("Strjker base 2", (2 * ((1 / _mu).ln() / LN2)).sqrt(), "2.666404")
+CHECKS.append((_mu > Dec(49) / Dec(576), "Strjker volume exceeds (7/24)^2"))
+CHECKS.append((nat_from_ratio(250, 73) < (2 * (1 / _mu).ln()).sqrt() < nat_from_ratio(24, 7),
+               "order: 555tery < Strjker < EHPS (natural)"))
+
 
 # Reject the typo that writes Behrend's natural-log constant as 2\sqrt{\ln 2}
 # (that expression is about 1.66511).  The correct form is 2\sqrt{2\ln 2} ≈ 2.35482.
