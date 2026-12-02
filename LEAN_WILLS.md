@@ -17,7 +17,7 @@ only the projection is read here. A seat-gap row that the canonical
 register also carries names that identifier, so the two lanes stay visible
 side by side instead of one being merged away.
 
-## bound - 139 rows
+## bound - 142 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -84,6 +84,8 @@ side by side instead of one being merged away.
 | NTB11 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md T02 (probe_behrend_horizon.py) |
 | NTB12 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.2 and 3 |
 | NTB13 | exact |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 3 |
+| OP64A | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Order64Abelian.lean: z2_doubling, exact_Z2_6, exact_Z2_4xZ4, exact_Z2_3xZ8, exact_Z2_2xZ4_2, exact_Z2_2xZ16; lab/z64_control/README.md; AHB04; priority: unverified |
+| OP64Z | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/z64_control/order64_census.json; lab/z64_control/order64_parity_solver.cpp; lean/Order64Abelian.lean; AHB04; priority: unverified |
 | NW6B2 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt |
 | B034 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
 | B035 | exact asymptotic |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: classical |
@@ -120,6 +122,7 @@ side by side instead of one being merged away.
 | NTB05 | sandwich |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (klein_bottle_half_interval_valid) |
 | NTB06 | sandwich |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 and 2.2 |
 | NTB09 | sandwich |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.2 and 3 |
+| OP513U | separation |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: grok-dossier/lean-ci/proofs/GrokThm513.lean; lab/atlas_review_20261130/sa_N10.json; AGRB1; priority: unverified |
 | B014N | strength-note |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: B011, B012, B013, B014 |
 | B029 | theorem |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv:2007.03528 |
 | B029H | theorem |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: openai/math@adc7f124, lean/docs/159.md and lean/ComparatorChallenges/ErdosReciprocal.lean |
@@ -262,7 +265,7 @@ side by side instead of one being merged away.
 | CP16 | conflict | strength | open | strength | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: cite the theorem; abstract is weaker |
 | CP17 | conflict | strength | open | strength | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: cite the theorem |
 
-## errata - 32 rows
+## errata - 33 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -287,7 +290,7 @@ side by side instead of one being merged away.
 | E19 | error | Codex/OpenCode lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: residual: lab/EXPERIMENTS_2026-11-30.md:9 still states r_k(N) = N-1 for k >= ceil((N+1)/2) (OI05) |
 | E20 | error | Grok | not fixable | reported | grok-dossier/errata_status.tsv | keep the erratum recorded as not fixable with its reason, and cite it wherever the value appears The erratum reads: E12 erratum text quotes the same integer twice; the original wrong value is not recoverable; E12 is fixed regardless |
 | E21 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: C18 should state s_3(N) <= 2 sqrt(N) (OI06) |
-| E22 | error | MCode lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: MC25 reading control-dependent at order 64 (OI07) |
+| E22 | error | MCode lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: MC25 reading control-dependent at order 64; Z_64 control now closed at exact 24/64 with complete 11/11 abelian census in lab/z64_control/ and lean/Order64Abelian.lean (OI07); MCode MC25 relabel residual remains |
 | E23 | error | Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: grok-dossier/README.md 'nothing was pushed' line replaced |
 | E24 | error | Grok; Astra lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: fixed in Grok files; Astra exports still print 0.47588195 (OI03, GR196) |
 | E25 | error | Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: guessed Kelley-Meka DOI caught before publication; Crossref DOI used |
@@ -298,8 +301,9 @@ side by side instead of one being merged away.
 | E30 | error | Owner of scripts/audit_build_standard.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: audit driver and repo.yaml declare A02, A21 and B02 done (OI02) |
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
+| E33 | error | Opus/Antigravity lane; Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean |
 
-## finding - 588 rows, 386 marked open
+## finding - 595 rows, 386 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -381,6 +385,8 @@ side by side instead of one being merged away.
 | MC32 | bug | Meta | fixed | verified | FINDINGS.tsv | keep the call signature add(i, cls, zone, finding, evidence, nxt, status, label) and run python scripts/gen_tables.py before every commit that touches the registers |
 | MC37 | bug | Meta | fixed | verified | FINDINGS.tsv | keep the spelling rule applied to prose only, and add a file name case to the linter test so the distinction stays explicit |
 | NT07 | bug | Distorted | open | verified | FINDINGS.tsv | recompute the Klein-bottle curve with the defined constant and a non-degenerate midpoint |
+| OP34 | bug | Formal | fixed | proof-checked | FINDINGS.tsv | Keep GrokU.lean intact as evidence (E33); cite GrokU.UFull for all full round-2 SA theorems and consider kernel-checking larger N=17..26 certificates if a chunked kernel verifier is built. |
+| OP36 | bug | Meta | fixed | verified | FINDINGS.tsv | Keep SYSTEM_DESIGN.md and pages.yml synchronized whenever new Lean waves or certificate folders land. |
 | REG01 | bug | Meta | fixed | verified | FINDINGS.tsv | commit the regenerated register; add a CI git-diff fixed-point step |
 | S01 | bug | Illogical | open | verified | FINDINGS.tsv | add 3 <= k |
 | S21 | bug | Illogical | open | proof-checked | FINDINGS.tsv | add 3<=k |
@@ -712,6 +718,11 @@ side by side instead of one being merged away.
 | NE17 | gap | Distorted | open | computer-assisted | FINDINGS.tsv | independent replay of beta_4(9,10) |
 | NE24 | gap | Distorted | open | computer-assisted | FINDINGS.tsv | replay the bitmask minimax |
 | NT06 | gap | Distorted | open | verified | FINDINGS.tsv | always pair the exponent with its loglog shape and its label |
+| OP30 | gap | Opposite | fixed | proof-checked | FINDINGS.tsv | Extend kernel strategy certificates to Maker-Breaker 4-AP (threshold 17). |
+| OP31 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Keep external RUP/C++20 upper proofs for the six non-doubled order-64 groups or formalize their orbit RUP checker in Lean. |
+| OP32 | gap | Everything | fixed | computer-assisted | FINDINGS.tsv | MCode seat updates MC25 relabeling (E22); extend exact order-125 control for H_5 in [42,44]. |
+| OP33 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Run grok-lean-mathlib CI across all 27 files in 5 waves. |
+| OP35 | gap | Meta | fixed | verified | FINDINGS.tsv | Run python -B lab/sat/certified_proofs.py --verify and python -B -m unittest discover -s lab/sat in CI. |
 | RV05 | gap | D-flow | open | computer-assisted | FINDINGS.tsv | Determine the exact density at cutoff 52. |
 | S05 | gap | Illogical | open | verified | FINDINGS.tsv | define class |
 | S09 | gap | Illogical | open | reported | FINDINGS.tsv | state DEC and log-power |
@@ -1178,17 +1189,17 @@ side by side instead of one being merged away.
 | P-7 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
 | P5.14 | lean | P1 §5 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: numerical SDP equality; no rational certificate |
 | P5.15 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Exact real identity, half-step bound and uniform epsilon estimate checked. Substitution of the logarithmic minimizer and the decimal coefficient are on paper. |
-| P5.16 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: general $k$ by paper proof only |
+| P5.16 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Unconditionally kernel-proved in Lean 4.33.1 + Mathlib for all k ≥ 3 and 1 ≤ N ≤ 2k directly against FV142B.maxCard (axioms propext, Classical.choice, Quot.sound). |
 | P5.19 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release |
 | P5.20 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release |
-| P5.21 | lean | P1 §5 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: exhaustive search over subsets of a 64-element group; kernel check needs a compact certificate format (none yet) |
-| P5.22 | lean | P1 §5 | not formalizable now | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: game-tree search output; same obstacle as 5.21 |
+| P5.21 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 proves the general Z_2-doubling law, exact two-sided optima for 5 of 11 order-64 abelian groups, and all 12 witness lower bounds (incl. Z_64 ≥ 24 and H_4 ≥ 32). The remaining upper bounds (incl. Z_64 = 24 closing OI07 and Z_4 × Z_16 = 26) are verified by independent C++20 parity splits and 78 AGL(1,Z_32) RUP proofs in lab/z64_control/. |
+| P5.22 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Zero-Mathlib Lean 4.35.0 kernel proof for all N : Nat via explicit strategy trees, determinacy, and board monotonicity (axioms [propext, Quot.sound] only, zero Classical.choice, 11 negative tamper controls). The 4-AP threshold 17 remains computer-assisted. |
 | P5.7 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: beta3(12) itself rests on the certificate verifier |
-| P5.8 | lean | P1 §5 | statement | reported | grok-dossier/lean-coverage/coverage.tsv | supply the proof, or state the missing input as an explicit hypothesis and record it as a conditional claim The note says: depends on an unrefereed analytic bound; proof needs real-analysis estimates not yet written |
+| P5.8 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Proved in Lean 4.33.1 + Mathlib from the explicitly supplied analytic bounds (general subpolynomial loss L(N) = (log N)^{o(1)}, plus Raghavan m≥65 → Stmt_Prop5_8 and Stmt_Cor5_9, Bloom–Sisask m≥513, Kelley–Meka m≥4097; axioms propext, Classical.choice, Quot.sound). |
 | RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: G2SequentialCounter.g2_model_iff proves the progression and cardinality semantics for the typed clauses. Numbering and serialization reproduce the 312 archived hashes. General correctness of numbering, byte serialization and parsing remains open. The upper-bound receipts use the HOL4-verified cake_lpr. |
 | T5.10 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: the matching dual (upper) certificate is checked in exact rationals by Python, not Lean |
 | T5.11 | lean | P1 §5 | open | reported | grok-dossier/lean-coverage/coverage.tsv | review the row and record the next move The note says: The external rational certificates in lab/astra_psd_onset and lab/astra_psd_cut establish the threshold and bound the first separated value. A Lean proof of the separation theorem is open. |
-| T5.13 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Neon and Eshkol check the rational duals externally. The SA value and all four conjuncts of L5.12 are proved in Lean. A general dual-certificate checker for this LP is open. |
+| T5.13 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Kernel-proved general sound rational dual verifier for the repaired full round-2 SA LP (UFull), live kernel check of the 116-term N=10 certificate (UFull 10 ≤ 137/27), Fekete limit, block-cover induction for all N≥17, and unconditional N≤16 lower half. Also kernel-proves bug E33 in GrokU.lean:51 (intra-AP restriction forces GrokU.U N ≥ 4N/7, so UFull 10 < U 10). External Neon/Eshkol verifiers still check the larger N=17..26 rational duals. |
 | T5.17 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: combinatorial constructions proved; asymptotic packaging not |
 | T5.18 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: core Lean, five kernels (Neon C32) |
 | T5.3 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: lower half by the periodic block construction; axioms propext, Classical.choice, Quot.sound |
@@ -1316,7 +1327,7 @@ side by side instead of one being merged away.
 | OI04 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Corrections recorded (GR189, GR198); the Google-AI and Astra lanes edit their sentences. On Z: the owning lane already has uncommitted edits to google-ai-search/DIGEST.md, FIDELITY.md and IDEAS.md (seen 2026-12-01 08:00 Manila). |
 | OI05 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Corrections recorded (GR184, GR198); the owning lane has uncommitted edits to lab/EXPERIMENTS_2026-11-30.md on Z:. |
 | OI06 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Correction recorded (GR185); Neon has uncommitted edits to neon4-dossier/CLAIMS.md on Z:. |
-| OI07 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Correction recorded (E22); MCode relabels MC25. Decision: until the Z_64 control is run, MC25 is read as control-dependent, not as 'nilpotent is harder'. |
+| OI07 | concern | sweep | partly fixed | reported | grok-dossier/resolutions.tsv | record the decision for this item: Z_64 cyclic control is now closed at exact optimum 24/64 (double-independent: C++20 parity split and 78 AGL(1,Z_32) CaDiCaL RUP proofs verified by lab/sat/verify_rup.py, plus complete 11/11 order-64 abelian census in lab/z64_control/ and Lean z2_doubling + 5 exact order-64 equalities in lean/Order64Abelian.lean). Residual: MCode relabeling of MC25 stays handed off (E22). |
 | OI08 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Corrections recorded (GR187, GR188); the atlas owners have uncommitted edits to ATLAS.md on Z:. |
 | OI09 | concern | sweep | fixed | reported | grok-dossier/resolutions.tsv | keep the record of the applied decision |
 | OI11 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Owner lanes commit or discard their own Z: edits. Grok never stages them. At v0.4.0 the Z: tree has 17 modified and 5 untracked files from other lanes, so Z: cannot fast-forward until they commit. |
@@ -4245,12 +4256,12 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 914 |
+| keep | 921 |
 | close | 740 |
 | other | 298 |
 | resolve | 296 |
 | correct | 282 |
-| replay | 241 |
+| replay | 244 |
 | apply | 208 |
 | check | 182 |
 | address | 152 |
@@ -4261,10 +4272,10 @@ Colliding identifiers: **118**.
 | decide | 32 |
 | fix | 32 |
 | locate | 30 |
-| record | 24 |
+| record | 23 |
 | reconcile | 19 |
 | retain | 17 |
-| extend | 15 |
+| extend | 16 |
 | re-derive | 15 |
 | state | 15 |
 | use | 15 |
@@ -4275,13 +4286,13 @@ Colliding identifiers: **118**.
 | wait | 10 |
 | quote | 9 |
 | compute | 8 |
+| run | 8 |
 | label | 7 |
 | test | 7 |
 | compare | 6 |
 | define | 6 |
 | preserve | 6 |
 | replace | 6 |
-| run | 6 |
 | write | 6 |
 | build | 5 |
 | finish | 5 |
@@ -4297,7 +4308,6 @@ Colliding identifiers: **118**.
 | rename | 3 |
 | solve | 3 |
 | split | 3 |
-| supply | 3 |
 | confirm | 2 |
 | extract | 2 |
 | leave | 2 |
@@ -4305,6 +4315,7 @@ Colliding identifiers: **118**.
 | name | 2 |
 | prefix | 2 |
 | retire | 2 |
+| supply | 2 |
 | update | 2 |
 | verify | 2 |
 | document | 1 |
@@ -4312,5 +4323,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **3998**.
+Total rows with a stated lean will: **4009**.
 

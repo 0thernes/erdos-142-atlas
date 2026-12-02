@@ -12,8 +12,10 @@ grok-dossier/lean-ci/proofs/GrokStatements.lean grok-dossier/lean-ci/proofs/Grok
 grok-dossier/lean-ci/proofs/GrokCor54.lean"
 WAVE3="grok-dossier/lean-ci/proofs/GrokFV142A3.lean grok-dossier/lean-ci/proofs/GrokFV142Variants.lean
 grok-dossier/lean-ci/proofs/GrokSandwichLower.lean grok-dossier/lean-ci/proofs/GrokCor59.lean
-grok-dossier/lean-ci/proofs/GrokChallenges.lean"
-WAVE4="grok-dossier/lean-ci/proofs/GrokThm55.lean grok-dossier/lean-ci/proofs/GrokFixedIndex.lean docs/research/HistoricalFindings.lean"
+grok-dossier/lean-ci/proofs/GrokChallenges.lean grok-dossier/lean-ci/proofs/GrokProp516.lean
+grok-dossier/lean-ci/proofs/GrokThm513.lean"
+WAVE4="grok-dossier/lean-ci/proofs/GrokThm55.lean grok-dossier/lean-ci/proofs/GrokFixedIndex.lean
+grok-dossier/lean-ci/proofs/GrokProp58.lean docs/research/HistoricalFindings.lean"
 # Soundness of the n≥16 bitmask enumerator (imports WAVE2 GrokCor54). The
 # TableEq files GrokMaxCardEnumTable.lean and GrokMaxCardEnumTable16..24.lean
 # are compiled locally only. Per-n decide peaked at 7.22..11.14 GiB RSS

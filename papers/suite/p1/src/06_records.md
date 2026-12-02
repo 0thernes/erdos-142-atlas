@@ -157,23 +157,29 @@ Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence po
 
 Across all indices, not just the top, the full polynomials for $N\le70$ (from A334187) are log-concave except at the top index for $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every failure lies just after an increase of $r_3$, but the increases at $N=71$, $82$, $84$ and $92$ are followed by passes, so "failure after a step" is not a rule. The plateau $r_3=24$ for $84\le N\le91$ passes throughout.
 
-Table 7. Maximum 4-AP-free subsets (four distinct right-progression terms) in groups of order 64 (Prop. 5.21; `grok-dossier/tsotchke-lab/results/py_group_4ap.out`, `lab/astra_heisenberg/`).
+Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right-progression terms) across all 11 abelian groups of order 64 (every partition of 6) and the Heisenberg control $H_4$ (Prop. 5.21; `lab/z64_control/order64_census.json`, `lean/Order64Abelian.lean`, `grok-dossier/tsotchke-lab/results/py_group_4ap.out`, `lab/astra_heisenberg/`). All 12 witness lower bounds are kernel-checked in `lean/Order64Abelian.lean`; five abelian optima are exact two-sided Lean kernel proofs via the general $\mathbb Z_2$-doubling law `Order64Abelian.z2_doubling`.
 
-| group | max | status |
-|---|---|---|
-| $H_4$ (Heisenberg mod 4) | 32 | C (MCode, Astra, Grok) |
-| $(\mathbb Z/4)^3$ | 36 | C, previously published value |
-| $(\mathbb Z/8)^2$ | 28 | C (Grok MILP; Astra integer exhaustion) |
-| $\mathbb Z_2^2\times\mathbb Z_{16}$ | 32 | C (Grok MILP, single) |
-| $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$ | 32 | C (Grok MILP, single) |
-| $\mathbb Z_{64}$ | $\ge24$ | time limit |
+| group | 4-APs | max | status |
+|---|---:|---:|---|
+| $\mathbb Z_2^6$ | 0 | 64 | K (`Order64Abelian.exact_Z2_6`) |
+| $\mathbb Z_2^4\times\mathbb Z_4$ | 256 | 48 | K (`Order64Abelian.exact_Z2_4xZ4`) + RUP($\mathbb Z_4\le3$) |
+| $\mathbb Z_2^3\times\mathbb Z_8$ | 1,152 | 40 | K (`Order64Abelian.exact_Z2_3xZ8`) + RUP($\mathbb Z_8\le5$) |
+| $\mathbb Z_2^2\times\mathbb Z_4^2$ | 384 | 40 | K (`Order64Abelian.exact_Z2_2xZ4_2`) + RUP($\mathbb Z_4^2\le10$) |
+| $(\mathbb Z/4)^3$ | 448 | 36 | K (witness) + C (CaDiCaL SAT, Grok HiGHS) |
+| $\mathbb Z_2^2\times\mathbb Z_{16}$ | 1,600 | 32 | K (`Order64Abelian.exact_Z2_2xZ16`) + RUP($\mathbb Z_{16}\le8$) |
+| $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$ | 1,216 | 32 | K (`z2_doubling`) + C (RUP($\mathbb Z_4\times\mathbb Z_8\le16$), Grok HiGHS) |
+| $(\mathbb Z/8)^2$ | 1,632 | 28 | K (witness) + C (Astra C++20, independent C++20, Grok HiGHS) |
+| $\mathbb Z_2\times\mathbb Z_{32}$ | 1,824 | 26 | K (`z2_doubling`) + C (RUP($\mathbb Z_{32}\le13$)) |
+| $\mathbb Z_4\times\mathbb Z_{16}$ | 1,632 | 26 | K (witness) + C (C++20 $y$-parity and orthogonal $x$-parity splits) |
+| $\mathbb Z_{64}$ | 1,936 | 24 | K (witness, `upper_Z64_26_of_Z32`) + C (C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP proofs) |
+| $H_4$ (Heisenberg mod 4) | 832 | 32 | K (witness) + C (MCode, Astra C++20, Grok HiGHS) |
 
-Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01).
+Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01; Lean 4.35.0 kernel proof `lean/MakerBreaker3AP.lean` for all $N\in\mathbb N$ in the 3-AP rows).
 
 | game | result | replay |
 |---|---|---|
-| Maker–Breaker 3-AP, Maker first | Maker wins iff $N\ge5$ | Grok, $N\le13$ |
-| Maker–Breaker 3-AP, Maker second | Maker wins iff $N\ge10$ | Grok, $N\le13$ |
+| Maker–Breaker 3-AP, Maker first | Maker wins iff $N\ge5$ | K (all $N$, `MakerBreaker3AP.maker_first_iff`) + Grok ($N\le13$) |
+| Maker–Breaker 3-AP, Maker second | Maker wins iff $N\ge10$ | K (all $N$, `MakerBreaker3AP.breaker_first_iff`) + Grok ($N\le13$) |
 | Maker–Breaker 4-AP, Breaker first | threshold 17 | Grok, $12\le N\le18$ |
 | Maker–Breaker 5-AP, Maker first | Maker loses for $N\le23$ (Neon); $N=19$ both orders (Grok) | partial |
 | Avoider–Enforcer 3-AP | non-monotone at $5\to6$ and $6\to7$, stable from 8 | Grok, $N\le16$ both orders |

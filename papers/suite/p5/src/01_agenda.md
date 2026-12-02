@@ -18,7 +18,7 @@ The fifteen questions of [P1, §11] are restated here with an assessment of what
 | C | Q8 | $L_2(n)$ for $n\ge18$; rational $L_2(17)=8$ | finite values | memory-bounded SDP on a larger machine |
 | C | Q10 | $\lim s_3(N)/\sqrt N$; order of $s_4(N)$ | saturation constant | extend the exact table past $n=65$ |
 | C | Q12 | $r_3(212)\in\{43,44\}$ | one exact value | Ergezer's hard pocket [@ergezer2026] |
-| C | Q13, Q14 | Heisenberg groups $H_m$, $m>4$; Maker–Breaker $k\ge5$ | small structures | finish the $\mathbb Z_{64}$ control (E22) |
+| C | Q13, Q14 | Heisenberg groups $H_m$, $m>4$; Maker–Breaker $k\ge5$ | small structures | $\mathbb Z_{64}=24$ and all 11 order-64 abelian controls are now complete (`lab/z64_control/`, `lean/Order64Abelian.lean`) and Maker–Breaker 3-AP is kernel-proved for all $N$ (`lean/MakerBreaker3AP.lean`); next: pin $H_5\in[42,44]$ and extend Maker–Breaker to $k\ge5$ |
 
 Table: Open mathematical questions, ranked within three tiers. Q-numbers follow [P1].
 

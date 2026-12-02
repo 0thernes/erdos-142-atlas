@@ -260,6 +260,21 @@ BOUNDS.extend([
      "Strjker 2026 (Zenodo software record, 29 Nov 2026)", "lower",
      "base-2 form of STR01; previous EHPS constant 2.666539 (B009); weaker than Elsholtz-Roth C < 2.60685 (ERB02)",
      "reported", "doi:10.5281/zenodo.24664164 (v1.0.0); same volume as STR01"),
+    ("OP64Z", "Four distinct sites in a four-term progression of Z_64",
+     "maximum 24 of 64 (3/8 exact; unique minimum among all 11 abelian groups of order 64)",
+     "Atlas Opus/Antigravity lane 2026-12-02", "exact",
+     "double-independent proof closing OI07: standalone C++20 bitmask parity split (14,768 size-13 even cosets) and 78 AGL(1,Z_32) CaDiCaL DRAT/RUP proofs (73,067 RUP lines) verified by stdlib lab/sat/verify_rup.py + RUP(Z_32 ≤ 13); witness and upper_Z64_26_of_Z32 kernel-checked in lean/Order64Abelian.lean",
+     "computer-assisted", "lab/z64_control/order64_census.json; lab/z64_control/order64_parity_solver.cpp; lean/Order64Abelian.lean; AHB04; priority: unverified"),
+    ("OP64A", "Four distinct sites in a four-term progression across all 11 abelian groups of order 64",
+     "exact spectrum {64, 48, 40, 40, 36, 32, 32, 28, 26, 26, 24}; Z_2-factor doubling alpha_4(Z_2 x G) = 2 alpha_4(G) for any group with no element of order 3",
+     "Atlas Opus/Antigravity lane 2026-12-02", "exact",
+     "5 of 11 exact equalities proved in zero-Mathlib Lean 4.35.0 via z2_doubling; all 12 witnesses (incl. H_4 = 32) kernel-checked; Z_4 x Z_16 = 26 < 28 = Z_8^2 proved via dual orthogonal y- and x-parity C++20 splits despite equal 1,632 4-AP count",
+     "proof-checked", "lean/Order64Abelian.lean: z2_doubling, exact_Z2_6, exact_Z2_4xZ4, exact_Z2_3xZ8, exact_Z2_2xZ4_2, exact_Z2_2xZ16; lab/z64_control/README.md; AHB04; priority: unverified"),
+    ("OP513U", "Full vs intra-AP round-2 Sherali-Adams on interval 3-APs (GrokU.UFull vs GrokU.U)",
+     "GrokU.U N ≥ 4N/7 for all N (so U(17) < 17/2 fails for GrokU.U); repaired GrokU.UFull satisfies UFull 10 ≤ 137/27 < 40/7 ≤ U 10 and UFull_lim ≤ 137/270 unconditionally",
+     "Atlas Opus/Antigravity lane 2026-12-02", "separation",
+     "kernel-proved formalization bug E33 in GrokU.lean:51 plus sound general rational dual verifier UFull_le_of_dualCert, live kernel check of 116-term sa_N10.json, Fekete limit, block-cover induction N ≥ 17, and N ≤ 16 lower half",
+     "proof-checked", "grok-dossier/lean-ci/proofs/GrokThm513.lean; lab/atlas_review_20261130/sa_N10.json; AGRB1; priority: unverified"),
 ])
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
@@ -1285,6 +1300,35 @@ add('MC35', 'problem', 'Meta', 'The formally verified SAT evidence existed in th
 add('MC36', 'conflict', 'Everything', "The kernel-checked theorem Erdos142Patched.CertificateGap.four22_density_bracket still derives the superseded bracket 11/27 \u2264 beta_4(22) \u2264 23/55, while the atlas has since established beta_4(22) = 16/39. The theorem is true of the certificate it was stated over and remains a valid statement about that certificate; it is not the current value. A front door that quotes it as the cutoff-22 bracket reads a superseded bound as current.", "lean/CertificateGap.lean:185 four22_density_bracket; lean/Cutoff22Induction.lean:185; BOUND_ZOO.csv AST422 (16/39); lab/cutoff22-future/README.md", "restate the theorem with the sharper bound or annotate it as historical, so the published bracket and the current value cannot be confused", "open", "verified")
 
 add('MC37', 'bug', 'Meta', 'The spelling rule asked for the typeset Erdős in prose, and it also asked for it in a file name. The Lean index lists lean/Erdos142Patched.lean, neon4-dossier/lean/Neon4Erdos142 and the lake target lean_lib Erdos142Patched, and a rule that wanted to rename those would break the paths it names. The rule now applies to prose and to a link label, and skips a name that carries digits or an underscore, which is what a file or a module is. The regression tests for a link label and for prose after a code span were kept and pass.', 'scripts/lint_math_prose.py ASCII_NAME; docs/LEAN_INDEX.md; lab/tests/test_lint_math_prose.py', 'keep the spelling rule applied to prose only, and add a file name case to the linter test so the distinction stays explicit', 'fixed', 'verified')
+
+add("OP30", "gap", "Opposite",
+    "P1 Proposition 5.22 (Maker-Breaker 3-AP game) is now kernel-proved for all N in zero-Mathlib Lean 4.35.0: Maker moving first wins iff N ≥ 5 and Maker moving second wins iff N ≥ 10, with game determinacy, board monotonicity, and a kernel refutation of the online encyclopedia threshold-12 claim (axioms [propext, Quot.sound] only, zero Classical.choice, 11 negative tamper controls).",
+    "lean/MakerBreaker3AP.lean: maker_first_iff, breaker_first_iff, game_determined, encyclopedia_12_refuted; GR175; priority: unverified",
+    "Extend kernel strategy certificates to Maker-Breaker 4-AP (threshold 17).", "fixed", "proof-checked")
+add("OP31", "gap", "Everything",
+    "Zero-Mathlib Lean 4.35.0 proves the general Z_2-factor doubling law alpha_4(Z_2 x G) = 2 alpha_4(G) for any finite group with no element of order 3, the cyclic index-2 upper bound alpha_4(Z_{2m}) ≤ 2 alpha_4(Z_m), exact two-sided optima for five of the eleven order-64 abelian groups (64, 48, 40, 40, 32), and kernel-checked witness lower bounds for all twelve order-64 groups including Z_64 ≥ 24 and H_4 ≥ 32.",
+    "lean/Order64Abelian.lean: z2_doubling, cyclic_index2_upper, exact_Z2_6, exact_Z2_4xZ4, exact_Z2_3xZ8, exact_Z2_2xZ4_2, exact_Z2_2xZ16, lower_Z64_24, lower_H4_32; AHB04; priority: unverified",
+    "Keep external RUP/C++20 upper proofs for the six non-doubled order-64 groups or formalize their orbit RUP checker in Lean.", "fixed", "proof-checked")
+add("OP32", "gap", "Everything",
+    "Complete exact 4-AP-free census across all 11 abelian groups of order 64 closes open issue OI07: alpha_4(Z_64) = 24 (unique minimum across all partitions of 6), verified by two independent routes (C++20 bitmask parity split over 14,768 size-13 even cosets and 78 AGL(1,Z_32) CaDiCaL DRAT/RUP proofs totaling 73,067 lines checked by stdlib lab/sat/verify_rup.py, plus RUP(Z_32 ≤ 13)). Also proves alpha_4(Z_4 x Z_16) = 26 via dual orthogonal y- and x-parity C++20 splits, separating it from Z_8^2 = 28 despite equal 1,632 4-AP count.",
+    "lab/z64_control/order64_census.json; lab/z64_control/order64_parity_solver.cpp; lab/z64_control/verify_order64_census.py; OP64Z; OP64A; AHB04; priority: unverified",
+    "MCode seat updates MC25 relabeling (E22); extend exact order-125 control for H_5 in [42,44].", "fixed", "computer-assisted")
+add("OP33", "gap", "Everything",
+    "P1 Proposition 5.8 (general stretched-exponential ratio r_3/r_m → 0 for 1/ceil(log_2 m) < theta with subpolynomial loss L(N) = (log N)^{o(1)}, specializing to Raghavan m ≥ 65, Bloom-Sisask m ≥ 513, Kelley-Meka m ≥ 4097) and P1 Proposition 5.16 (unconditional exact formula for FV142B.maxCard k N for all k ≥ 3 and 1 ≤ N ≤ 2k) are kernel-proved in Lean 4.33.1 + Mathlib with standard axioms only.",
+    "grok-dossier/lean-ci/proofs/GrokProp58.lean: prop5_8_general, prop5_8_raghavan, prop5_8_bloom_sisask, prop5_8_kelley_meka, cor5_9_raghavan; grok-dossier/lean-ci/proofs/GrokProp516.lean: prop5_16; GR184",
+    "Run grok-lean-mathlib CI across all 27 files in 5 waves.", "fixed", "proof-checked")
+add("OP34", "bug", "Formal",
+    "Kernel-proved formalization bug E33 in grok-dossier/lean-ci/proofs/GrokU.lean:51: GrokU.feasible restricted pair-lifted ap2Val constraints to intra-AP pairs {u,v} ⊆ {a,b,c} instead of all pairs u < v < N. Because the 4/7 symmetric moment vector satisfies GrokU.feasible for every N, GrokU.U N ≥ 4N/7 and GrokU.U 17 < 17/2 is false for GrokU.U as written. GrokThm513.lean proves this barrier, defines the repaired full round-2 SA LP GrokU.UFull with all four Lemma 5.12 properties, proves a general sound rational dual-certificate verifier UFull_le_of_dualCert, kernel-checks the 116-term sa_N10.json certificate (UFull 10 ≤ 137/27 < 40/7 ≤ U 10), and proves the Fekete limit, block-cover induction for all N ≥ 17, and N ≤ 16 lower half.",
+    "grok-dossier/lean-ci/proofs/GrokThm513.lean: grokU_four_sevenths_barrier, grokU_not_below_half, UFull_le_of_dualCert, UFull_ten_le, UFull_strictly_lt_GrokU_at_10, thm5_13_below_half_all_N, thm5_13_limit_of_N26, thm5_13_ge_half_le_16; grok-dossier/lean-ci/proofs/GrokU.lean:51; OP513U",
+    "Keep GrokU.lean intact as evidence (E33); cite GrokU.UFull for all full round-2 SA theorems and consider kernel-checking larger N=17..26 certificates if a chunked kernel verifier is built.", "fixed", "proof-checked")
+add("OP35", "gap", "Meta",
+    "Pure-Python stdlib certified CDCL SAT solver (2-watched literals, 1-UIP clause learning, Sörensson-Biere minimization, EVSIDS, Luby restarts, RUP proof logging) paired with a completely independent 147-line stdlib RUP/DRAT verifier and 23 certified Erdős #142 receipts across r_k(N), f_{k,D}(n), and s_3(N), verified by 20 unit/cross-solver/negative tamper tests (29/29 in lab/sat/).",
+    "lab/sat/cdcl_rup.py; lab/sat/verify_rup.py; lab/sat/certified_proofs.py; lab/sat/receipts.jsonl; lab/sat/test_rup_verifier.py",
+    "Run python -B lab/sat/certified_proofs.py --verify and python -B -m unittest discover -s lab/sat in CI.", "fixed", "verified")
+add("OP36", "bug", "Meta",
+    "Repository audit repaired stale counts and claims in docs/SYSTEM_DESIGN.md (coverage row count, Thm 5.5/Cor 5.9/Thm 5.10-5.13/Prop 5.15-5.22, Mathlib wave count), added missing GitHub Pages workflow trigger paths in .github/workflows/pages.yml, and corrected a prose punctuation error in papers/suite/p1/src/11_open.md.",
+    "docs/SYSTEM_DESIGN.md; .github/workflows/pages.yml; papers/suite/p1/src/11_open.md",
+    "Keep SYSTEM_DESIGN.md and pages.yml synchronized whenever new Lean waves or certificate folders land.", "fixed", "verified")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

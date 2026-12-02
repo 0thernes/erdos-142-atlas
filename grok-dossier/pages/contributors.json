@@ -102,11 +102,31 @@
     {
       "name": "Opus (Claude)",
       "source": "seats/opus-report.md",
-      "summary": "Audited the formal problem statement and independently replayed finite computations. The project's provenance records Antigravity as a working platform.",
+      "summary": "Audited the formal problem statement, kernel-proved P1 Propositions 5.8, 5.16, and 5.22, proved general Z_2-doubling and five exact order-64 abelian optima in Lean while closing Z_64 = 24 across all 11 abelian groups of order 64, uncovered and repaired the GrokU.lean:51 intra-AP bug (E33) with a sound Lean dual verifier in GrokThm513.lean, and built the stdlib CDCL+RUP SAT verifier. The project's provenance records Antigravity as a working platform.",
       "references": [
         [
           "Formal audit and sources",
           "opus-dossier/DOSSIER.md"
+        ],
+        [
+          "Maker-Breaker 3-AP Lean proof",
+          "lean/MakerBreaker3AP.lean"
+        ],
+        [
+          "Order-64 abelian Lean proof",
+          "lean/Order64Abelian.lean"
+        ],
+        [
+          "Complete order-64 census (Z_64 = 24)",
+          "lab/z64_control/README.md"
+        ],
+        [
+          "GrokU audit and dual verifier",
+          "grok-dossier/lean-ci/proofs/GrokThm513.lean"
+        ],
+        [
+          "Certified CDCL+RUP SAT engine",
+          "lab/sat/verify_rup.py"
         ],
         [
           "Research provenance",
@@ -117,8 +137,8 @@
         "Opus",
         "Claude Opus 5.5"
       ],
-      "evidence": "opus-dossier/; erdos142-opus-computation/; reports/Erdős 142 Opus research dossier.md; research_notes/Erdős 142 Opus research dossier/; seats/opus-report.md. The seat report names the runtime as Claude Opus 5.5 via Antigravity.",
-      "contributed": "The long research dossier and its claim/conflict/gap registers (the centrepiece text, here updated); formal-conjectures audit and Lean bridges; literature synthesis and many finite-ratio experiments. This site does not credit the dossier as Opus-only."
+      "evidence": "opus-dossier/; erdos142-opus-computation/; reports/Erdős 142 Opus research dossier.md; research_notes/Erdős 142 Opus research dossier/; seats/opus-report.md; lean/MakerBreaker3AP.lean; lean/Order64Abelian.lean; grok-dossier/lean-ci/proofs/GrokProp58.lean, GrokProp516.lean, GrokThm513.lean; lab/z64_control/; lab/sat/cdcl_rup.py, verify_rup.py. The seat report names the runtime as Claude Opus 5.5 via Antigravity.",
+      "contributed": "The long research dossier and its claim/conflict/gap registers (the centrepiece text, here updated); formal-conjectures audit and Lean bridges; v0.9.0 Lean 4 proofs of Prop. 5.8, unconditional Prop. 5.16, Prop. 5.22 (all N), general Z_2-doubling and five exact order-64 optima, and the kernel-proved E33 audit + repaired UFull dual verifier (GrokThm513.lean); complete 11/11 order-64 abelian census closing Z_64 = 24 with 78 RUP orbit proofs; pure-stdlib CDCL+RUP SAT verifier. This site does not credit the dossier as Opus-only."
     },
     {
       "name": "Fable",

@@ -131,7 +131,9 @@ def diagrams_inner(file_url) -> str:
                  "In the Heisenberg group a step of order eight partitions the group into eight "
                  "cycles. Each cycle allows at most six occupied sites, and a 48-site set attains the bound. "
                  + link("lab/astra_heisenberg/README.md", "Four-term proof and computation") + " · "
-                 + link("lab/astra_heisenberg/FiveTerm.lean", "Five-term Lean proof") + ".</p>")
+                 + link("lab/astra_heisenberg/FiveTerm.lean", "Five-term Lean proof") + " · "
+                 + link("lab/z64_control/README.md", "Complete 11/11 order-64 abelian census (ℤ/64ℤ = 24)") + " · "
+                 + link("lean/Order64Abelian.lean", "Lean ℤ₂-doubling & order-64 proofs") + ".</p>")
     parts.append("<h3>Findings by class</h3>")
     parts.append("<ul class=\"tally\">")
     for name, count in classes.most_common():

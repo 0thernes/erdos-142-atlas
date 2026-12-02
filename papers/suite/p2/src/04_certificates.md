@@ -28,7 +28,10 @@ Table 3: Verifier commands, run from the repository root. CI runs the Sherali–
 | Lean, kernel-checked finite facts | `bash grok-dossier/lean-core/run.sh` (required CI job `grok-lean-core.yml`) | 70 theorems; `TamperMustFail.lean` rejected |
 | Lean coverage table | `python grok-dossier/lean-coverage/lean_coverage.py` | `LEANCOV_OK`; no dangling Lean reference |
 | Lean, zero-Mathlib library | CI job `lean 4.35.0 kernel audit` (`neon4-dossier/lean`) | builds; axioms within the standard three; tamper test rejected |
-| Lean, Mathlib drafts | `grok-dossier/lean-ci/run_all.sh` | 8 drafts and 3 sorry-free Grok proof files compile; `TamperMustFail.lean` fails |
+| Lean, Mathlib drafts & proofs | `grok-dossier/lean-ci/run_all.sh` | 27 files in 5 dependency waves (incl. `GrokProp58.lean`, `GrokProp516.lean`, `GrokThm513.lean`) compile; `TamperMustFail.lean` fails |
+| Lean, Maker–Breaker & order-64 groups | `cd lean && lake env lean MakerBreaker3AP.lean && lake env lean Order64Abelian.lean` | zero errors, zero `sorry`, standard axioms (`[propext, Quot.sound]` for Maker–Breaker) |
+| stdlib CDCL + RUP SAT verifier | `python -B lab/sat/certified_proofs.py --verify && python -B -m unittest discover -s lab/sat` | 23/23 receipts verified; 29/29 unit + tamper tests pass |
+| order-64 abelian census & $\mathbb Z_{64}=24$ | `python -B lab/z64_control/verify_order64_census.py --verify` | all 11 abelian groups + $H_4$ verified; 6 base RUP + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP proofs accepted by `verify_rup.py` |
 | fence audit | `python scripts/lean_sorry_fence_audit.py` | 0 violations |
 | top-coefficient rows (Table 6), counter 1 | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` | `results/c_lc_*.out` |
 | top-coefficient rows, counter 2 | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` | `neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv` |

@@ -60,6 +60,7 @@ Net: 11 of 15 fixed, 4 partly fixed, none wholly open (E07, E08, E10, E11 have r
 | E30 | `repo.yaml`, written from `scripts/audit_build_standard.py` | A02 "no badge ribbon", A21 "no ADR directory"; B02 n/a | both exist; B02 has pins and, since v0.3.7, a hash lockfile | fixed at v0.4.0 (OI02) |
 | E31 | `scripts/redact_akia_literal.py` | redaction script: its old and new strings are identical and its root is `scripts/` | a no-op; the tree was already clean (A24 passes) | fixed at v0.4.0 (OI28) |
 | E32 | register row WAVE7 | tail run said to cover $N=70..90$ | committed output covers $70..92$ | handoff (OI30) |
+| E33 | `grok-dossier/lean-ci/proofs/GrokU.lean:51` | `GrokU.feasible` restricted pair-lifted `ap2Val` inequalities to intra-AP pairs $\{u,v\}\subseteq\{a,b,c\}$ rather than all pairs $u<v<N$, forcing `GrokU.U N ≥ 4N/7` for all $N$ (so `U(17)<17/2` fails for `GrokU.U`) | kernel-proved barrier (`grokU_four_sevenths_barrier`) and repaired full LP `GrokU.UFull` with sound dual verifier, live `UFull 10 ≤ 137/27 < 40/7 ≤ U 10`, Fekete limit, and block induction in `GrokThm513.lean` | **fixed** at v0.9.0 (OP34) |
 
 ## Errata to edition 2.0 of this paper
 
@@ -86,5 +87,15 @@ Net: 11 of 15 fixed, 4 partly fixed, none wholly open (E07, E08, E10, E11 have r
 | U-2 | Thm 5.13, proof | "$U(N)<N/2$ for $N=17,\dots,26$: $N=16$–$19$ by Neon" | Neon's certificates separate $N=17$–$19$; its $N=16$ certificate gives $U(16)\le8.000009$, consistent with $U(16)\ge8$ (error, fixed) |
 | U-3 | Thm 5.5, proof | "Behrend–EHPS gives $r_3(D)/D\ge\exp(-C\sqrt{\log D})$" | names the hypothesis: Behrend gives it for large $D$ and every $C>2\sqrt{2\log2}$ |
 | U-4 | Prop. 5.8 | The reciprocal threshold $\lceil\log_2m\rceil>1/\theta$ lacked the hypothesis $\theta>0$. | The comparison uses $1/\lceil\log_2m\rceil<\theta$ with $c>0$ and eventually positive $L$. For $\theta=-1$, $c=L=1$, $m=3$, the old threshold holds and $r_3(N)/r_3(N)=1$. Disjoint triples give $r_3(N)\le N-\lfloor N/3\rfloor\le3N/4$ for $N\ge8$, so the upper-bound hypothesis holds when $\log N\ge4$, since $e^{-1/\log N}\ge1-1/\log N\ge3/4$. |
+
+## Updates in edition 3.3 (2 December 2026, atlas v0.9.0)
+
+| id | where | before | after |
+|---|---|---|---|
+| U-5 | Prop. 5.8, Prop. 5.16 | Prop. 5.8 was statement-only and Prop. 5.16 was kernel-checked only for $k\le5$ | `GrokProp58.lean` proves general Prop. 5.8 (plus Raghavan $m\ge65$, Bloom–Sisask $m\ge513$, Kelley–Meka $m\ge4097$) and `GrokProp516.lean` unconditionally proves `Stmt_Prop5_16` against `FV142B.maxCard` for all $k\ge3$, $1\le N\le2k$ |
+| U-6 | Thm 5.13, E33 | `GrokU.lean:51` restricted `ap2Val` to intra-AP pairs and no Lean dual verifier existed | `GrokThm513.lean` kernel-proves the $4N/7$ barrier on `GrokU.U`, defines `GrokU.UFull`, proves the general sound rational dual verifier (`UFull_le_of_dualCert`), kernel-checks `sa_N10.json` ($U_{\text{full}}(10)\le137/27<40/7\le U(10)$), and proves the Fekete limit and block-cover induction for all $N\ge17$ |
+| U-7 | Prop. 5.21, Tab. 7, OI07 | $\mathbb Z_{64}$ unfinished (`≥ 24`, time limit); only 5 of 11 abelian order-64 groups listed | Complete 11/11 abelian order-64 census closes $\mathbb Z_{64}=24$ (`lab/z64_control/`, C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP proofs); `lean/Order64Abelian.lean` proves general $\mathbb Z_2$-doubling, 5 exact order-64 equalities, and all 12 witnesses |
+| U-8 | Prop. 5.22, Tab. 8 | Maker–Breaker 3-AP thresholds were solver-only for $N\le13$ | `lean/MakerBreaker3AP.lean` kernel-proves `maker_first_iff` ($5\le N$), `breaker_first_iff` ($10\le N$), determinacy, monotonicity, and `encyclopedia_12_refuted` for all $N\in\mathbb N$ (`[propext, Quot.sound]`, zero `Classical.choice`) |
+| U-9 | [P2, §4], `lab/sat/` | `lab/sat/` had a basic DPLL script without proof logging | Adds pure-stdlib CDCL+RUP solver (`lab/sat/cdcl_rup.py`), independent 147-line RUP/DRAT verifier (`lab/sat/verify_rup.py`), 23 certified Erdős #142 receipts (`receipts.jsonl`), and 20 positive/cross-solver/tamper tests (`test_rup_verifier.py`) |
 
 E25 is recorded because the playbook's red-team table lists hallucinated references as an error class; the only defence was mechanical resolution of every identifier (References).

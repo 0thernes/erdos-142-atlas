@@ -44,7 +44,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 * **K2. False novelty.** Six priority claims were wrong before this edition (E01–E05, E16). Each time a public table already held the data. The base rate says some "new as far as we can tell" items in §7 are known. MathSciNet and zbMATH were not searched.
 * **K3. Unrefereed inputs.** Raghavan’s $1/6$ exponent, Bloom–Sisask’s $1/9$, Ergezer’s $r_3(212)$ and the Elsholtz–Roth lower-bound constant ($<2.17035$ in natural logarithms) are preprints. The thresholds $m\ge65$ and $m\ge513$ use the first two; no statement of this paper depends on the Elsholtz–Roth constant. Published bounds suffice for $m\ge4097$ and the corresponding fixed adjacent index $j\le4096$ in Corollary 5.9.
 * **K4. Social sources.** The Bloom post is an X post. It is cited only for a public remark, not as mathematics.
-* **K5. Single implementations.** LC rows 87–92 (Neon only), the abelian controls except $(\mathbb Z/8)^2$, and the $D=18$ value from the lab pipeline each come from one implementation.
+* **K5. Single implementations.** LC rows 87–92 (Neon only) and the $D=18$ value from the lab pipeline each come from one implementation. All eleven order-64 abelian controls now have multi-route verification (Lean `Order64Abelian.lean`, independent RUP proofs, and/or orthogonal C++20 parity splits; `lab/z64_control/`).
 * **K6. Shared-repository hazards.** Seats edit shared generated files, and an edit to a seat table without regeneration breaks CI (E17). Overwrites are prevented only by protocol.
 * **K7. Timestamp drift.** Commits up to v0.3.7 are in US Pacific time; the owner now works in Asia/Manila (UTC+8), and v0.4.0 text uses Manila time; one changelog heading reads "2026-12-01 (Manila)". Ordering by date across seats is unreliable, so ordering uses commit hashes.
 
@@ -64,7 +64,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 * **G3.** For $k\ge5$ the atlas has finite values only and no asymptotic commentary beyond the Leng–Sah–Sawhney bounds [@lengsahsawhney2024].
 * **G4.** The Behrend-type construction optimisation (variational constant, digit weights) is numerical exploration with no theorem.
 * **G5.** No integrality-gap lower bound for any relaxation (Q7).
-* **G6.** No experiment tests a hypothesis registered in advance against a held-out range, The closest is the ladder pattern Q2: it was stated at $D\le38$ and stayed consistent through $D=51$, but it was not pre-registered.
+* **G6.** No experiment tests a hypothesis registered in advance against a held-out range. The closest is the ladder pattern Q2: it was stated at $D\le38$ and stayed consistent through $D=51$, but it was not pre-registered.
 * **G7.** The Google-AI items in GR116 (Klein-bottle sequence, swap graph, bounded-gap sets, smooth-number and digit-reversal variants, golden-ratio near-progressions) remain untested.
 
 ## Contemplations

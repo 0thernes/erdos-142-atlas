@@ -20,7 +20,7 @@ E18	0.3.6	fixed	Grok (shared script, minimal edit)	scripts/make_standard_docs.py
 E19	0.3.6	handed off	Codex/OpenCode lane	residual: lab/EXPERIMENTS_2026-11-30.md:9 still states r_k(N) = N-1 for k >= ceil((N+1)/2) (OI05)	v0.4.0
 E20	0.3.6	not fixable	Grok	E12 erratum text quotes the same integer twice; the original wrong value is not recoverable; E12 is fixed regardless	b959f32
 E21	0.3.6	handed off	Neon lane	C18 should state s_3(N) <= 2 sqrt(N) (OI06)	v0.4.0
-E22	0.3.6	handed off	MCode lane	MC25 reading control-dependent at order 64 (OI07)	v0.4.0
+E22	0.3.6	handed off	MCode lane	MC25 reading control-dependent at order 64; Z_64 control now closed at exact 24/64 with complete 11/11 abelian census in lab/z64_control/ and lean/Order64Abelian.lean (OI07); MCode MC25 relabel residual remains	v0.9.0
 E23	0.3.6	fixed	Grok	grok-dossier/README.md 'nothing was pushed' line replaced	b959f32
 E24	0.3.6	handed off	Grok; Astra lane	fixed in Grok files; Astra exports still print 0.47588195 (OI03, GR196)	v0.4.0
 E25	0.3.6	fixed	Grok	guessed Kelley-Meka DOI caught before publication; Crossref DOI used	b959f32
@@ -31,3 +31,4 @@ E29	0.3.7	handed off	Astra lane	'limiting density at most 0.480612' rounds 0.480
 E30	0.3.7	fixed	Owner of scripts/audit_build_standard.py	fixed at v0.4.0: audit driver and repo.yaml declare A02, A21 and B02 done (OI02)	v0.4.0
 E31	0.3.7	fixed	Owner of scripts/redact_akia_literal.py	fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28)	v0.4.0
 E32	0.3.7	handed off	Neon lane	WAVE7 row says 70..90; committed output covers 70..92 (OI30)	v0.4.0
+E33	0.9.0	fixed	Opus/Antigravity lane; Grok	GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean	v0.9.0

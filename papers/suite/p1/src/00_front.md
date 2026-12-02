@@ -1,14 +1,14 @@
 ---
 title: "Erdős Problem #142 at the Finite Frontier: Certified Bounded-Difference Densities, Relaxation Thresholds, a Ratio Remark, and a Complete Error Register"
-subtitle: "Erdős #142 Atlas paper series, P1: Main White Paper. Edition 3.2 of the Grok-seat white paper (atlas release v{{version}})"
+subtitle: "Erdős #142 Atlas paper series, P1: Main White Paper. Edition 3.3 of the multi-seat white paper (atlas release v{{version}})"
 author:
   - "Alexander S. Donahue (0thernes), maintainer"
   - "Independent researcher (no institution); ORCID 0009-0006-8168-9648"
-  - "Drafted by the Grok seat (an AI system) of the multi-seat Erdős #142 atlas"
+  - "Drafted by the Grok seat and updated across the multi-seat Erdős #142 atlas (AI-assisted)"
   - "Not reviewed line by line by the maintainer or by any outside mathematician; not peer-reviewed"
   - "Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0"
   - "Contact: issues at github.com/0thernes/erdos-142-atlas"
-date: "1 December 2026 (US Pacific, UTC−8)"
+date: "2 December 2026 (US Pacific, UTC−8)"
 abstract: |
   **In brief.** Erdős Problem #142 asks how large a set of integers up to $N$ can be without a $k$-term arithmetic progression. It is open, and this paper does not solve it. It collects what the atlas computed and proved around it: exact values of a bounded-difference version of the problem, exact values of standard linear and semidefinite relaxations, three short theorems linking these to $r_3(N)$, and a complete list of the errors we found in our own work. Every claim carries a label saying how it was checked (Lean kernel, independent certificate checker, paper proof, numerics or citation).
 
@@ -37,18 +37,18 @@ Every headline claim of this paper is listed here with its evidential tag, follo
 | 4 | Exact $\beta_4(D)$ for $1\le D\le26$, with $\beta_4(22)=16/39$ and $\beta_4(D)=11/27$ for $23\le D\le26$. Roth escapes at $D=11,12,13$. | C | Raff–Zeilberger printed results through $D=8$. Worldwide priority unverified. | Tab. 2 |
 | 5 | Sandwich $\max_n r_3(n)/(n+D)\le\beta_3(D)\le\min_{m\le2D+1}r_3(m)/m$. | P + K | elementary; likely folklore | Thm 5.3 |
 | 6 | Finite certificate $r_3(n)\le\lfloor(pn+M_D)/q\rfloor$, exact for 29 values $n\le44$. | P + C | new as a bookkeeping device | Thm 5.4 |
-| 7 | $\beta_3(D)=D^{-o(1)}$: no power law fits asymptotically. | P | probably folklore | Thm 5.5 |
+| 7 | $\beta_3(D)=D^{-o(1)}$: no power law fits asymptotically. | P + K | probably folklore | Thm 5.5 |
 | 8 | For some fixed $3\le j\le4096$, the ratio $r_j/r_{j+1}$ decays along lengths of upper density at least $1/4094$. Raghavan’s preprint narrows the index range to $3\le j\le64$. | P + K (analytic estimates supplied) | priority unverified | Prop. 5.8, Cor. 5.9 |
 | 9 | First-round Sherali–Adams optimum on interval 3-APs is exactly $4N/7$ for $N\ge11$. | C + K (lower bound) | new as far as we can tell | Thm 5.10 |
 | 10 | First PSD lift equals the LP for $N\le14$ and is strictly smaller for every $N\ge15$. | C | new as far as we can tell | Thm 5.11 |
-| 11 | Pure linear second-round SA: $U(N)<N/2$ for every $N\ge17$, threshold exactly 17; $\lim U(N)/N\le123372457/260000000=0.47450945$. | C + P | new as far as we can tell (relaxation only) | Thm 5.13 |
+| 11 | Pure linear second-round SA (`GrokU.UFull`): $U(N)<N/2$ for every $N\ge17$, threshold exactly 17; $\lim U(N)/N\le123372457/260000000=0.47450945$; general dual checker, $U(10)\le137/27$, Fekete limit, and block induction in Lean (fixing bug E33 in `GrokU.lean:51`). | C + P + K | new as far as we can tell (relaxation only) | Thm 5.13, E33 |
 | 12 | Order-two Lasserre value $L_2(17)<17/2$ (certificate); numerically $L_2(n)=r_3(n)$ for $9\le n\le17$. | C (17, 19, 23) + N | unclear | Prop. 5.14 |
-| 13 | Rounding Behrend's dimension costs exactly $\log2\,\delta^2/(d^*+\delta)\le\log2/(4(d^*-1/2))\sim(\log 2)^{3/2}/(4\sqrt{2\log N})$; this excludes a nonvanishing nearest-integer penalty in the leading objective. | P + N | elementary identity; no priority claim | Prop. 5.15 |
+| 13 | Rounding Behrend's dimension costs exactly $\log2\,\delta^2/(d^*+\delta)\le\log2/(4(d^*-1/2))\sim(\log 2)^{3/2}/(4\sqrt{2\log N})$; this excludes a nonvanishing nearest-integer penalty in the leading objective. | P + K + N | elementary identity; no priority claim | Prop. 5.15 |
 | 14 | $s_3(N)=\Theta(\sqrt N)$ (Csajbók–Nagy), Lean-formalized; $\sqrt N\le s_4(N)$ and $s_4(5^t)\le3^t$. | K | first known; second unclear | Thm 5.17 |
 | 15 | Two Lean libraries' AP-free predicates agree for $k\ge2$ and differ at $k\in\{0,1\}$; the unconstrained "exists $f$" statement is tautological. | K | formal bridge new; math trivial | Thm 5.18, Prop. 5.19 |
 | 16 | Top-coefficient log-concavity of the 3-AP independence polynomial fails for $N\in\{58,59,63,64,65,74\}$ and holds for every other $N\le92$; row data for $N\le70$ were already in OEIS A334187. | C (two independent counters for $N\le86$; one for $87$–$92$) | data $\le70$ known; $71$–$92$ priority unverified | Tab. 6, E16 |
-| 17 | Maximum 4-AP-free (right progressions) set in the Heisenberg group $H_4$ is 32 of 64, against 36 for $(\mathbb Z/4)^3$, 28 for $(\mathbb Z/8)^2$ and 32 for $\mathbb Z_2^2\times\mathbb Z_{16}$ and $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$. | C | unclear | Prop. 5.21, Tab. 7 |
-| 18 | Maker-Breaker 3-AP game on $[N]$: Maker first wins iff $N\ge5$; Maker second iff $N\ge10$. | C (two solvers) | unclear (folklore-level) | Prop. 5.22, Tab. 8 |
-| 19 | Finite Lean checks: the period-28 word is 3-AP-free through step 27 and fails at 28; the period-52 word is free through 51 and fails at 52; the densities are 2/7 and 3/13; selected small opposite-regime values are exact. | K | new as formalization | `lean/FiniteFrontier.lean` |
+| 17 | Complete order-64 4-AP-free census: $H_4=32$ sits in the middle of the 11 abelian optima $\{64,48,40,40,36,32,32,28,26,26,24\}$, closing $\mathbb Z_{64}=24$ (`OI07`), with general $\mathbb Z_2$-doubling $\alpha_4(\mathbb Z_2\times G)=2\alpha_4(G)$ and 5 exact optima in Lean. | K + C | priority unverified | Prop. 5.21, Tab. 7 |
+| 18 | Maker–Breaker 3-AP game on $[N]$: Maker first wins iff $N\ge5$; Maker second iff $N\ge10$ (kernel-proved for all $N\in\mathbb N$ in `lean/MakerBreaker3AP.lean`, refuting threshold 12). | K + C | folklore-level; Lean proof new | Prop. 5.22, Tab. 8 |
+| 19 | Finite Lean checks & certified SAT: `lean/FiniteFrontier.lean` (cutoffs 27 and 51), unconditional `GrokProp516.lean` ($N\le2k$ for all $k\ge3$), and pure-stdlib CDCL+RUP engine (`lab/sat/cdcl_rup.py`, `verify_rup.py`, 23 certified Erdős #142 receipts). | K + C | new as formalization/tooling | `lean/`, `lab/sat/` |
 
 \newpage
