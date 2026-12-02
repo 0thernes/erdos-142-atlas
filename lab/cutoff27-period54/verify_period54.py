@@ -1,5 +1,7 @@
 """Determine the optimum at period 54 by joining three 18-site support tables."""
+import argparse
 from itertools import combinations
+from math import gcd
 
 PERIOD = 54
 WITNESS = "111011011000011011000001010000100100101000000000000100"
@@ -20,7 +22,28 @@ def representatives(words):
             if all(w <= ((w >> i) | ((w << (18 - i)) & 0x3ffff)) for i in range(1, 18))]
 
 
-def check():
+def affine_representatives(words):
+    # On class zero, x -> ux + 3v on Z/54Z acts as t -> ut + v on Z/18Z.
+    # Every nonzero step is forbidden at D=27, up to reading the AP backwards.
+    units = [u for u in range(18) if gcd(u, 18) == 1]
+    if not all(gcd(u, PERIOD) == 1 for u in units):
+        raise ValueError("a local affine multiplier does not lift to a unit")
+    seen = set()
+    first = []
+    for tail in (8, 12, 15):
+        representative = (0, 1, 2, 4, 5, 7, tail)
+        first.append(mask(representative))
+        orbit = {mask((u*x + v) % 18 for x in representative)
+                 for u in units for v in range(18)}
+        if len(orbit) != 108 or seen & orbit:
+            raise ValueError("affine representatives overlap or have a stabilizer")
+        seen.update(orbit)
+    if seen != set(words):
+        raise ValueError("affine representatives do not cover all legal supports")
+    return first
+
+
+def check(affine=False):
     rows = progressions(PERIOD, 27)
     witness = {i for i, x in enumerate(WITNESS) if x == "1"}
     if len(WITNESS) != PERIOD or len(witness) != 18 or any(set(r) <= witness for r in rows):
@@ -46,13 +69,14 @@ def check():
 
     # Every exact weight-19 word has a seven-site class. Translation puts it
     # first. The other ordered weights sum to 12 and each lies in [5,7].
+    first_supports = affine_representatives(legal[7]) if affine else representatives(legal[7])
     tested = 0
     for third_weight in (5, 6, 7):
         third = legal[third_weight]
         # A bit here indexes one whole support in the third class.
         forbidden = {c: mask(i for i, w in enumerate(third) if w & c == c)
                      for _, _, c in cross}
-        for first in representatives(legal[7]):
+        for first in first_supports:
             constraints = [(b, forbidden[c]) for a, b, c in sorted(cross)
                            if first & a == a]
             for second in legal[12 - third_weight]:
@@ -70,4 +94,7 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--affine", action="store_true",
+                        help="use all affine units and translations on the seven-site class")
+    check(parser.parse_args().affine)

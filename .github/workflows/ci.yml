@@ -112,6 +112,7 @@ jobs:
         run: |
           python -B lab/cutoff27-period54/verify.py
           python -B lab/cutoff27-period54/verify_period54.py
+          python -B lab/cutoff27-period54/verify_period54.py --affine
           python -B papers/suite/tools/check_cyclic_scope.py
       - name: Verify prior certificates
         working-directory: erdos142-codex-computation

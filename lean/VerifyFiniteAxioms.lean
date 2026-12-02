@@ -54,3 +54,10 @@ import SaturationIncidence
 #print axioms Cutoff27Period54.cap18
 #print axioms Cutoff27Period54.witness18_attains
 #print axioms Cutoff27Period54.period54_cap
+#print axioms Cutoff27Period54.units18_complete
+#print axioms Cutoff27Period54.cap18_equality_cases
+#print axioms Cutoff27Period54.distinct_affine_masks
+#print axioms Cutoff27Period54.affine_masks_attain
+#print axioms Cutoff27Period54.period54_counterexample_class
+#print axioms Cutoff27Period54.witness54_attains
+#print axioms Cutoff27Period54.period54_cutoff_equiv
