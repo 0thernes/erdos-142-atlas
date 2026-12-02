@@ -17,12 +17,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = Path("docs/REPO_MAP.md")
 SKIP_DIRS = {".git", ".lake", ".tmp", "__pycache__", "node_modules", ".ruff_cache", ".cache"}
+# Directories that hold build output. They are git-ignored, so they hold no
+# tracked file, but the rule table classifies them and the map names them.
+IGNORED_PATHS = {"_site"}
 # The map counts the files in the tree, and it is itself one of them.  It is
 # excluded so that the count does not depend on the previous run's output.
 SELF = Path("docs/REPO_MAP.md")
@@ -170,49 +174,59 @@ def walk(root):
         yield Path(dirpath), dirnames, filenames
 
 
+def tracked_paths(root):
+    """The tracked files, as paths relative to the root.
+
+    The map describes the repository as it is published, so it counts the
+    files in the Git index and not the files that happen to lie on the
+    machine. A build output such as the Pages staging directory is
+    git-ignored: counting it made the map depend on whether that directory
+    had been built, so a reader on a fresh clone and a reader on a working
+    machine saw different tables.
+    """
+    out = subprocess.check_output(["git", "ls-files", "-z"], cwd=root)
+    return [name for name in out.decode("utf-8", "surrogateescape").split("\0") if name]
+
+
 def entries(root):
-    out = []
-    for name in sorted(os.listdir(root)):
-        if name in SKIP_DIRS:
+    """One row per top-level path: its role, its size and what to read first.
+
+    The sizes count the tracked files, so the table is the same on a fresh
+    clone and on a working machine. IGNORED_PATHS names the directories that
+    hold build output; they carry no tracked file, and the table says so.
+    """
+    per = {}
+    for name in tracked_paths(root):
+        top = name.split("/", 1)[0] if "/" in name else name
+        bucket = per.setdefault(top, {"files": 0, "bytes": 0})
+        bucket["files"] += 1
+        if name == SELF.as_posix():
             continue
-        path = root / name
-        is_dir = path.is_dir()
+        try:
+            bucket["bytes"] += (root / name).stat().st_size
+        except OSError:
+            pass
+    out = []
+    for name in sorted(set(per) | IGNORED_PATHS):
         role = classify(name)
-        files = 0
-        size = 0
-        if is_dir:
-            for dirpath, dirnames, filenames in walk(path):
-                dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
-                files += len(filenames)
-                for f in filenames:
-                    candidate = Path(dirpath) / f
-                    if candidate.relative_to(root).as_posix() == SELF.as_posix():
-                        continue
-                    try:
-                        size += candidate.stat().st_size
-                    except OSError:
-                        pass
-        else:
-            files = 1
-            size = path.stat().st_size
+        bucket = per.get(name, {"files": 0, "bytes": 0})
         out.append({"name": name, "role": role[0] if role else None,
-                    "purpose": role[1] if role else "", "files": files, "bytes": size})
+                    "purpose": role[1] if role else "",
+                    "files": bucket["files"], "bytes": bucket["bytes"]})
     return out
 
 
 def duplicate_groups(root, limit=12):
     by_hash = {}
-    for dirpath, dirnames, filenames in walk(root):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
-        for name in filenames:
-            path = Path(dirpath) / name
-            try:
-                if path.stat().st_size < 1024:
-                    continue
-                digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            except OSError:
+    for name in tracked_paths(root):
+        path = root / name
+        try:
+            if path.stat().st_size < 1024:
                 continue
-            by_hash.setdefault(digest, []).append(path.relative_to(root).as_posix())
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError:
+            continue
+        by_hash.setdefault(digest, []).append(name)
     groups = []
     redundant = 0
     for digest, paths in by_hash.items():
@@ -229,14 +243,12 @@ def duplicate_groups(root, limit=12):
 
 def largest_files(root, limit=15):
     rows = []
-    for dirpath, dirnames, filenames in walk(root):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
-        for name in filenames:
-            path = Path(dirpath) / name
-            try:
-                rows.append((path.relative_to(root).as_posix(), path.stat().st_size))
-            except OSError:
-                pass
+    for name in tracked_paths(root):
+        path = root / name
+        try:
+            rows.append((name, path.stat().st_size))
+        except OSError:
+            pass
     rows.sort(key=lambda r: -r[1])
     return rows[:limit]
 
@@ -261,6 +273,10 @@ def render(root):
     out.append("carries several narrower indexes; this one is the complete one, and it")
     out.append("fails when a path is unmapped, so the map cannot quietly fall behind the")
     out.append("tree.")
+    out.append("")
+    out.append("The sizes count the files in the Git index, so the table is the same on a")
+    out.append("fresh clone and on a working machine. A git-ignored build directory holds")
+    out.append("no tracked file and is named with a count of zero.")
     out.append("")
     out.append("## The classification rule")
     out.append("")
