@@ -16,7 +16,7 @@ the diagram shows the structure and this table shows the size.
 | neon4-dossier | 110 |
 | (root files) | 75 |
 | docs | 63 |
-| scripts | 59 |
+| scripts | 61 |
 | seats | 49 |
 | mcode-lab | 48 |
 | opus-dossier | 35 |
@@ -34,4 +34,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **2044** |
+| **total** | **2046** |
