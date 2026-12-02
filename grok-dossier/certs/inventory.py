@@ -112,7 +112,7 @@ def rows() -> list[dict[str, str]]:
         "kind": "unchecked",
         "label": "reported",
         "evidence": "BOUND_ZOO B017 (Ergezer 2026); GrokChallenges.r3_212_in_window",
-        "note": "no DRAT/LRAT proof from this repository. kissat and CaDiCaL both returned UNKNOWN after a 14400s wall-clock limit (started 02:50–02:51 UTC, exited 18:41 UTC, 1 Dec 2026) on r3_212_44.cnf (8594 vars, 575257 clauses), without proof output. A proof-producing rerun is not feasible in a comparable ~4h window: the decision itself did not finish. Nothing is claimed.",
+        "note": "Still open: r_3(212) is in {43,44}; nothing is claimed, no SAT witness, no verified UNSAT proof. 30 Nov–1 Dec 2026: kissat and CaDiCaL both returned UNKNOWN after a 14400 s wall-clock limit on r3_212_44.cnf (8594 vars, 575257 clauses), without proof output. 2 Dec 2026 (US Pacific): kissat --unsat on r3_212_44_sb.cnf (that encoding plus the r_3(211)=43 endpoint units x_1, x_212; 8594 vars, 575259 clauses; SHA-256 411c4be14ee53cd2343bba7c12998928d48d90b274b4d5578c11a85c64c958ef) returned s UNKNOWN after 7193.15 s (06:20:47 to about 08:20 PST); its incomplete DRAT was deleted. Cube-and-conquer on 128 march_cu cubes (SHA-256 353491fc3a08052d913e986454907d8d183a37d0e64eb3bfe3fbfb2046ed800f; cover of all assignments verified by cake_lpr on cover.lrat): the hybrid farm ran 09:00:31 to 11:55:28 PST against an 11:40 AM PST deadline. Cubes 0–6 each returned UNKNOWN at the 9567 s per-cube limit; the other 121 were skipped after the deadline. Solved 0/128 (UNSAT 0, SAT 0, proofs 0). Parallel proof logging was not used because a 7-wide DRAT farm grew about 2.2 MB/s per job and was aborted at 09:00:19 PST to protect disk. Receipts: grok-dossier/lab/r3_212/cnc-20261202/.",
     })
 
     # Period 23-48 cyclic words vs 11/27 at cutoff 22 (cake_lpr receipts; no LRAT in git).
@@ -190,6 +190,16 @@ def rows() -> list[dict[str, str]]:
         "label": "computer-assisted",
         "evidence": "lab/cutoff27-period54/verify_period54.py; lab/cutoff27-period54/README.md; lean/Cutoff27Period54.lean",
         "note": "Grok independently re-ran verify_period54.py on 1 December 2026 (US Pacific); it exited 0 and reported period-54 optimum 18, weight 19 excluded in 88452 pairs of coset supports, and legal coset counts by weight {5: 2754, 6: 1836, 7: 324, 8: 0}. This is a periodic/cutoff statement, not an unrestricted r_4 bound. The Lean file is another lane's; it was not recompiled in this pass.",
+    })
+
+    # Other lane's row (neon4-dossier), kept verbatim from inventory.tsv; it had been added by hand.
+    out.append({
+        "id": "LRAT_NEON",
+        "claim": "110 Verified-LRAT UNSAT + SAT witness certificates across 6 families and dual encoders (seq + tot), with 6 live Lean kernel replays",
+        "kind": "lrat",
+        "label": "verified",
+        "evidence": "neon4-dossier/sat/results/lrat_certificates.jsonl; neon4-dossier/sat/test_sat_lrat.py; neon4-dossier/sat/lrat_checker.py; lean/LratSoundness.lean",
+        "note": "110/110 CaDiCaL 2.1.2 LRAT UNSAT proofs independently checked by zero-dependency pure-Python lrat_checker.py (64 dual-encoder r_k(N) for k=3..6 up to r_3(47), r_4(32), r_5(36), r_6(34); 17 s_3/s_4 saturation; 14 cap_3(Z_n); 2 van der Waerden W(2;3)=9 & W(2;4)=35; 4 finite-field/group caps; 9 bounded-difference f_{k,D}(n)), 34 saved compact .cnf/.lrat archives with SHA-256 verification and 6/6 SB38 tamper-rejection tests in CI, plus 6 live proofs replayed inside the Lean 4.35.0 kernel via LratSoundness.lrat_unsat_sound (including zero-TCB W(2;3)<=9).",
     })
 
     return out
