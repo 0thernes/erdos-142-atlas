@@ -129,7 +129,7 @@ no tracked file and is named with a count of zero.
 | `lean` | tooling | 71 | 2,688,881 | the canonical Lean project and its finite theorems |
 | `llms.txt` | archive | 1 | 1,777 | retained output or note without a current generator |
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
-| `neon4-dossier` | evidence | 214 | 8,593,622 | another lane's claims, Lean project and paper |
+| `neon4-dossier` | evidence | 214 | 8,745,262 | another lane's claims, Lean project and paper |
 | `opus-dossier` | evidence | 35 | 278,406 | another lane's lab, vacuity proof and source captures |
 | `papers` | publication | 164 | 5,597,425 | the five-paper suite and the local-density paper |
 | `period19.py` | evidence | 1 | 1,989 | the exhaustive period check at cutoff 19 |
@@ -147,7 +147,7 @@ no tracked file and is named with a count of zero.
 | `tsotchke` | evidence | 33 | 554,874 | a vendored third-party tree, mapped but not modified |
 | `tsotchke_repos.py` | tooling | 1 | 632 | the script that maps the vendored third-party repositories |
 | `verify_halves.py` | evidence | 1 | 3,362 | the independent verifier of that experiment |
-| `white-paper` | publication | 19 | 12,622,463 | the canonical multi-format white-paper pack |
+| `white-paper` | publication | 19 | 12,733,258 | the canonical multi-format white-paper pack |
 
 ## Duplicate content
 
@@ -174,16 +174,16 @@ its own provenance. The groups below are the largest; the tree holds
 
 | Path | Bytes |
 |---|---:|
-| `white-paper/ERDOS_142_ATLAS.pdf` | 4,455,565 |
-| `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` | 3,922,246 |
+| `white-paper/ERDOS_142_ATLAS.pdf` | 4,464,795 |
+| `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` | 4,061,186 |
 | `lab/cutoff22-future/cutoff22.ap4.xz` | 3,593,468 |
-| `white-paper/ERDOS_142_ATLAS.zip` | 3,089,699 |
+| `white-paper/ERDOS_142_ATLAS.zip` | 3,114,475 |
 | `lab/saturation4_certificates/proofs/s4-33-atmost-11-other.drup.gz` | 1,868,819 |
 | `erdos142-opus-computation/plateau_d19/out/run1/h_D19_p8_q27.u8.gz` | 1,556,102 |
 | `erdos142-opus-computation/plateau_d19/out/run2/h_D19_p8_q27.u8.gz` | 1,556,102 |
 | `research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv` | 1,476,618 |
 | `lab/cutoff52-64/cert_k3_d52_14_65.ap3.xz` | 1,356,392 |
-| `white-paper/ERDOS_142_ATLAS.xlsx` | 1,115,467 |
+| `white-paper/ERDOS_142_ATLAS.xlsx` | 1,135,879 |
 | `research_notes/Erdős 142 Opus research dossier/92_merge_log.csv` | 960,966 |
 | `lab/out/dedupe.json` | 927,452 |
 | `docs/research/interrupted-audit/rows.tsv` | 860,327 |
