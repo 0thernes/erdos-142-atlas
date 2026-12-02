@@ -102,18 +102,40 @@ def write_refutation(n, cap, directory, except_witness=None):
     base.with_suffix(".drup").write_bytes(("\n".join(proof) + "\n").encode("ascii"))
 
 
+def decide(n, cap, conflict_budget):
+    """Check a larger threshold without generating a proof trace."""
+    from pysat.solvers import Solver
+
+    if conflict_budget <= 0:
+        raise ValueError("The conflict budget must be positive.")
+    with Solver(name="cadical195", bootstrap_with=formula(n, cap).clauses) as solver:
+        solver.conf_budget(conflict_budget)
+        result = solver.solve_limited()
+        verdict = "UNKNOWN" if result is None else ("SAT" if result else "UNSAT")
+        row = dict(n=n, atmost=cap, decision=verdict, **solver.accum_stats())
+        if result:
+            sites = sorted(x for x in solver.get_model() if 1 <= x <= n)
+            if len(sites) > cap or not maximal(n, sites):
+                raise ValueError(f"Invalid maximal support at length {n}.")
+            row["witness"] = sites
+        return row
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=["count", "prove"])
+    p.add_argument("action", choices=["count", "prove", "decide"])
     p.add_argument("n", type=int)
     p.add_argument("cap", type=int)
     p.add_argument("--out", type=Path)
+    p.add_argument("--conflicts", type=int, default=2000000, help="Conflict budget for decide")
     p.add_argument("--except-witness", nargs="+", type=int,
                    help="For prove, refute all supports except this checked witness.")
     args = p.parse_args()
-    if args.action == "count":
-        if args.except_witness is not None:
-            p.error("--except-witness is only valid for prove")
+    if args.action != "prove" and args.except_witness is not None:
+        p.error("--except-witness is only valid for prove")
+    if args.action == "decide":
+        print(json.dumps(decide(args.n, args.cap, args.conflicts)))
+    elif args.action == "count":
         print(json.dumps(enumerate_supports(args.n, args.cap)))
     elif args.out is None:
         p.error("provide --out to store the CNF and DRUP trace")

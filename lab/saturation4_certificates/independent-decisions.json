@@ -1,0 +1,42 @@
+{
+  "solver": "python-sat 1.9.dev25 / cadical195",
+  "conflict_budget": 2000000,
+  "cases": [
+    {
+      "n": 45,
+      "atmost": 12,
+      "decision": "UNSAT",
+      "restarts": 12384,
+      "conflicts": 431416,
+      "decisions": 536343,
+      "propagations": 62359902
+    },
+    {
+      "n": 46,
+      "atmost": 13,
+      "decision": "UNSAT",
+      "restarts": 34232,
+      "conflicts": 1267582,
+      "decisions": 1569317,
+      "propagations": 156544546
+    },
+    {
+      "n": 47,
+      "atmost": 13,
+      "decision": "UNSAT",
+      "restarts": 45510,
+      "conflicts": 1366239,
+      "decisions": 1743749,
+      "propagations": 192476986
+    },
+    {
+      "n": 48,
+      "atmost": 14,
+      "decision": "UNKNOWN",
+      "restarts": 93075,
+      "conflicts": 2000000,
+      "decisions": 2838507,
+      "propagations": 260334025
+    }
+  ]
+}

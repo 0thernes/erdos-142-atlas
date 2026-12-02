@@ -1,6 +1,6 @@
 # Document map
 
-Source: f45fa5d09b546b199fa4f4036ed790e46440fda6.
+Source: 15c39703e82a87890a783928c99eb2516dd089ee.
 
 - `AGENTS.md` — AGENTS.md — Erdős #142 Atlas
 - `ATLAS.md` — ERDŐS #142 — THE JOINT FIXED POINT
@@ -269,10 +269,12 @@ Source: f45fa5d09b546b199fa4f4036ed790e46440fda6.
 - `lab/out/experiments_b.md` — Experiments 2026-11-30 — batch B
 - `lab/out/mixed_radix.md` — Mixed-radix digit search
 - `lab/out/summary.md` — Lab summary — Erdős #142
+- `lab/saturation4_certificates/README.md` — Four-term saturation on integer intervals
 - `lab/saturation_endpoints/README.md` — Endpoint coverage for maximal progression-free sets
 - `lab/sparse_formal/one_three_density.md` — Exact finite extremum for the two steps 1 and 3
 - `lab/szekeres365-neighborhood/README.md` — The 65-site question at interval length 365
 - `lab/szekeres365-neighborhood/minisat365.txt` — WARNING: for repeatability, setting FPU to use double precision
+- `lab/szekeres365-neighborhood/outsider_census.md` — Independent seven-deletion census for the ternary seed
 - `lab/tsotchke_fit/saturation.md` — Sizes of inclusion-maximal triple-free sets on intervals through 40
 - `lab/witness211/README.md` — The 43-site witness at length 211
 - `lean/CutoffWindow.md` — Comparing finite intervals with bounded differences
