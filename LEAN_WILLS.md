@@ -10,7 +10,7 @@ the generator refuses to emit a register in that state.
 Where a source belongs to another seat the ledger assigns the disposition
 rather than editing the file, so no seat's wording is overwritten.
 
-## bound - 137 rows
+## bound - 139 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -106,6 +106,8 @@ rather than editing the file, so no seat's wording is overwritten.
 | NTB02 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 and 2.2 |
 | NTB04 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 and 2.2 |
 | NTB08 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (syndetic_gap_size_lb) and 2.2 |
+| STR01 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: doi:10.5281/zenodo.24664164 (v1.0.0, record and title read 2026-12-01); github.com/dhrstrijker/erdos-142-d4-block |
+| STR02 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: doi:10.5281/zenodo.24664164 (v1.0.0); same volume as STR01 |
 | MCB13 | numerical |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mega-atlas research/runs/COMB-041_tsotchke_attacks (COMB-041 NOTES.md) |
 | B042 | open |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: erdosproblems.com/142 |
 | NTB05 | sandwich |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (klein_bottle_half_interval_valid) |
@@ -207,7 +209,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 579 rows, 384 marked open
+## finding - 580 rows, 384 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -572,6 +574,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | GR180 | gap | Meta | open | verified | FINDINGS.tsv | use Eshkol/Rosette for future single-implementation certificates |
 | GR19 | gap | Meta | open | verified | FINDINGS.tsv | record which artifact, axioms used |
 | GR192 | gap | Meta | open | verified | FINDINGS.tsv | owner decides on a canonical paper, or on a single errata file that every paper cites |
+| GR218 | gap | Bounds | fixed | reported | FINDINGS.tsv | none for the zoo row; an independent Lean replay of the construction remains open |
 | GR27 | gap | Illogical | open | derived | FINDINGS.tsv | delete the T2 scenario or mark refuted |
 | GR39 | gap | Unknown | open | computer-assisted | FINDINGS.tsv | extend runs on bigger hardware |
 | GR41 | gap | Bizarre | open | computer-assisted | FINDINGS.tsv | validate 17; push k=5 |
@@ -1343,7 +1346,7 @@ Colliding identifiers: **18**.
 
 | leading verb | rows |
 |---|---:|
-| other | 538 |
+| other | 541 |
 | keep | 433 |
 | replay | 86 |
 | close | 30 |
@@ -1373,5 +1376,5 @@ Colliding identifiers: **18**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **1243**.
+Total rows with a stated lean will: **1246**.
 

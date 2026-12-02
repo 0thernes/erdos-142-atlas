@@ -18,6 +18,8 @@ abstract: |
   **MSC 2020:** 11B25 (primary); 11B30, 05D10, 11Y55, 90C05, 90C22, 91A46, 68V15 (secondary).
 ---
 
+**Post-publication erratum (1 December 2026, US Pacific).** The abstract's statement that $2.219010$ (555tery) was among the best published $k=3$ lower-bound constants was correct at the 30 November 2026 edition date. It is superseded by the preprint of Elsholtz and Roth (arXiv:2611.40206v1, submitted 30 November 2026; label `reported`, not refereed): natural-log constant $C'<2.17035$. The original abstract is left unchanged.
+
 \newpage
 
 # Claims ledger {.unnumbered}

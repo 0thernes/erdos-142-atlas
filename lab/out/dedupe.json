@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 626,
-    "merged_claims": 626,
+    "input_claims": 627,
+    "merged_claims": 627,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 608,
+      "in": 609,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 255,
       "construction": 60,
       "asymptotic": 120,
-      "meta": 191
+      "meta": 192
     },
     "reflection_edges": []
   },
@@ -20152,6 +20152,44 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "e3aed9e25761405be798bf41b4313b532edb2137a64c9cbc0e2e717713e996c4",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "GR218",
+      "seat": "Grok",
+      "zone": "Bounds",
+      "cls": "gap",
+      "statement": "LC03 (docs/research/AUDIT_20261201_laneC.tsv) recorded that BOUND_ZOO had no row for Elsholtz-Roth arXiv:2611.40206v1 or for Strjker C=2.219927. Elsholtz-Roth is already in the zoo as ERB01-ERB04 (reported). This row adds Strjker. The Zenodo software record doi:10.5281/zenodo.24664164 (v1.0.0, published 29 Nov 2026; title and DOI confirmed on 1 Dec 2026; the GitHub repo dhrstrijker/erdos-142-d4-block returns HTTP 200) states an 18-cell 4-D block of exact volume mu=44111015246018168349116613089/518400000000000000000000000000. Independent 30-digit arithmetic gives sqrt(2 ln(1/mu))=2.21992685... printed 2.219927 and the base-2 form sqrt(2 log_2(1/mu))=2.66640388... printed 2.666404, and mu>49/576. The construction, overlap certificates and Lean claims were not re-derived here. The constant sits between 555tery 2.219010 (B050, better) and EHPS 2.220039 (B008, worse), and is superseded as best by ERB01. Label reported. Corrects: LC03.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "reported",
+      "evidence": [
+        "BOUND_ZOO STR01-STR02",
+        "doi:10.5281/zenodo.24664164",
+        "github.com/dhrstrijker/erdos-142-d4-block",
+        "papers/suite/tools/check_constants.py",
+        "reports/Erd\u0151s 142 Opus research dossier.md \u00a74.4"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:GR218",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "bf19721e9a41ab1f4f189378674577623da59dbeb9213a75629d2778304511d3",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
