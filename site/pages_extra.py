@@ -206,4 +206,14 @@ def principles_inner() -> str:
     for head, body in PRINCIPLES:
         parts.append("<li><p class=\"head\">%s</p><p>%s</p></li>" % (_esc(head), _esc(body)))
     parts.append("</ol>")
+    base = "https://github.com/0thernes/erdos-142-atlas/blob/main/"
+    docs = [("docs/PRINCIPLES.md", "the principles with the file that enforces each"),
+            ("docs/ERGONOMICS.md", "how to read, run, verify and extend the repository"),
+            ("docs/REPO_MAP.md", "the map of every top-level path and its role"),
+            ("docs/LEAN_INDEX.md", "every Lean file, its toolchain and its admitted holes"),
+            ("lab/sat/README.md", "the SAT starter kit and its trusted base")]
+    parts.append("<p>The written version of these rules, with the command that checks each: "
+                 + " · ".join('<a href="%s%s">%s</a>' % (base, path, title)
+                              for path, title in docs)
+                 + ".</p>")
     return "\n".join(parts)
