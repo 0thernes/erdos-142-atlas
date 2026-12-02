@@ -1,9 +1,10 @@
 digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.06, ranksep=0.9]; node [fontsize=7, fontname="DejaVu Serif", shape=box, style="rounded,filled", height=0.2]; edge [arrowsize=0.4, color="#555555"];
 "L5.1" [fillcolor="#1b9e77", label="L5.1 (proved)"];
 "L5.1" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
-"L5.2" [fillcolor="#fdb863", label="L5.2 (partial)"];
+"L5.2" [fillcolor="#1b9e77", label="L5.2 (proved)"];
 "L5.2" -> "lab/atlas_review_20261130/FiveTermCutoffs.lean";
 "L5.2" -> "lab/atlas_review_20261130/StrictPrefix28.lean";
+"L5.2" -> "lean/StrictPrefixReduction.lean";
 "T5.3" [fillcolor="#1b9e77", label="T5.3 (proved)"];
 "T5.3" -> "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean";
 "T5.3" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
@@ -11,6 +12,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.4" -> "grok-dossier/lean-ci/proofs/GrokStatements.lean";
 "T5.4" -> "lab/atlas_review_20261130/FiveTermCutoffs.lean";
 "T5.4" -> "lab/atlas_review_20261130/StrictPrefix28.lean";
+"T5.4" -> "lean/StrictPrefixReduction.lean";
 "T5.4" -> "C++ certificate verifiers" [style=dashed];
 "T5.5" [fillcolor="#1b9e77", label="T5.5 (proved)"];
 "T5.5" -> "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean";
@@ -29,20 +31,24 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "C5.9" -> "grok-dossier/lean-ci/proofs/GrokFixedIndex.lean";
 "C5.9" -> "published analytic bounds
 (Kelley-Meka and O'Bryant)" [style=dashed];
-"T5.10" [fillcolor="#fdb863", label="T5.10 (partial)"];
+"T5.10" [fillcolor="#1b9e77", label="T5.10 (proved)"];
+"T5.10" -> "lean/SheraliAdams1.lean";
+"T5.10" -> "lean/SheraliAdams1Certs.lean";
 "T5.10" -> "neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean";
-"T5.10" -> "exact-rational Python verifiers" [style=dashed];
-"T5.11" [fillcolor="#e66101", label="T5.11 (open)"];
+"T5.11" [fillcolor="#1b9e77", label="T5.11 (proved)"];
+"T5.11" -> "lean/PSDSeparation.lean";
+"T5.11" -> "lean/PSDSeparationTheory.lean";
 "L5.12" [fillcolor="#1b9e77", label="L5.12 (proved)"];
 "L5.12" -> "grok-dossier/lean-ci/proofs/GrokChallenges.lean";
 "L5.12" -> "grok-dossier/lean-ci/proofs/GrokU.lean";
 "C5.4S" [fillcolor="#fdb863", label="C5.4S (partial)"];
 "C5.4S" -> "grok-dossier/lean-ci/proofs/GrokCor54.lean";
-"C5.4S" -> "grok-dossier/lean-ci/proofs/GrokMaxCardEnum.lean";
 "C5.4S" -> "grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable.lean";
+"C5.4S" -> "lean/MaxCardBitmask.lean";
 "T5.13" [fillcolor="#fdb863", label="T5.13 (partial)"];
 "T5.13" -> "grok-dossier/lean-ci/proofs/GrokThm513.lean";
 "T5.13" -> "grok-dossier/lean-core/GrokFinite.lean";
+"T5.13" -> "lean/SA2DualSoundness.lean";
 "P5.14" [fillcolor="#d9d9d9", label="P5.14 (not formalizable now)"];
 "P5.14" -> "floating-point solver output
 (no certificate)" [style=dashed];
@@ -51,6 +57,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "P5.16" -> "grok-dossier/lean-ci/proofs/GrokProp516.lean";
 "P5.16" -> "grok-dossier/lean-core/GrokFinite.lean";
 "P5.16" -> "lean/FiniteFrontier.lean";
+"P5.16" -> "lean/OppositeRegime.lean";
 "T5.17" [fillcolor="#fdb863", label="T5.17 (partial)"];
 "T5.17" -> "neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean";
 "T5.17" -> "neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean";
@@ -69,8 +76,9 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "P5.22" -> "lean/MakerBreaker3AP.lean";
 "E12" [fillcolor="#66c2a5", label="E12 (decide)"];
 "E12" -> "grok-dossier/lean-core/GrokFinite.lean";
-"E19" [fillcolor="#66c2a5", label="E19 (decide)"];
+"E19" [fillcolor="#1b9e77", label="E19 (proved)"];
 "E19" -> "grok-dossier/lean-core/GrokFinite.lean";
+"E19" -> "lean/OppositeRegime.lean";
 "E24" [fillcolor="#66c2a5", label="E24 (decide)"];
 "E24" -> "grok-dossier/lean-core/GrokFinite.lean";
 "E29" [fillcolor="#66c2a5", label="E29 (decide)"];
@@ -95,20 +103,19 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "B3.23U" -> "lean/Cutoff23Plateau.lean";
 "B3.23U" -> "C++ certificate verifiers" [style=dashed];
 "RKFIN" [fillcolor="#fdb863", label="RKFIN (partial)"];
+"RKFIN" -> "lean/MaxCardBitmask.lean";
 "RKFIN" -> "SAT proofs checked by cake_lpr
 (formally verified checker)" [style=dashed];
 "FC142" [fillcolor="#fee0b6", label="FC142 (statement)"];
 "C++ certificate verifiers" [shape=cylinder, fillcolor="#f7f7f7"];
 "SAT proofs checked by cake_lpr
 (formally verified checker)" [shape=cylinder, fillcolor="#f7f7f7"];
-"exact-rational Python verifiers" [shape=cylinder, fillcolor="#f7f7f7"];
 "floating-point solver output
 (no certificate)" [shape=cylinder, fillcolor="#f7f7f7"];
 "grok-dossier/lean-ci/proofs/GrokChallenges.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokCor54.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokCor59.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokFixedIndex.lean" [shape=component, fillcolor="#e8f0fe"];
-"grok-dossier/lean-ci/proofs/GrokMaxCardEnum.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokProp516.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokProp58.lean" [shape=component, fillcolor="#e8f0fe"];
@@ -126,7 +133,15 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lean/Cutoff23Plateau.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/FiniteFrontier.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/MakerBreaker3AP.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/MaxCardBitmask.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/OppositeRegime.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64Abelian.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/PSDSeparation.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/PSDSeparationTheory.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/SA2DualSoundness.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/SheraliAdams1.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/SheraliAdams1Certs.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/StrictPrefixReduction.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/ExactWitnesses.lean" [shape=component, fillcolor="#e8f0fe"];

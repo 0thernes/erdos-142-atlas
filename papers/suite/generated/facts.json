@@ -51,9 +51,9 @@
   },
   "bound_zoo_rows": 142,
   "claim_evidence_claims": 39,
-  "claim_evidence_lean_files": 30,
-  "commit": "59e7926",
-  "commits": 608,
+  "claim_evidence_lean_files": 37,
+  "commit": "1cff73c",
+  "commits": 610,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -78,8 +78,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 642,
-   "merged_claims": 642,
+   "input_claims": 649,
+   "merged_claims": 649,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -92,18 +92,18 @@
   "dedupe_schema_violations": [],
   "dedupe_strata": {
    "asymptotic": 120,
-   "construction": 62,
-   "meta": 201,
+   "construction": 63,
+   "meta": 207,
    "object": 259
   },
   "findings_by_class": {
    "blindspot": 49,
-   "bug": 34,
+   "bug": 36,
    "concern": 46,
    "conflict": 33,
    "dilemma": 9,
    "error": 103,
-   "gap": 158,
+   "gap": 163,
    "hole": 13,
    "issue": 102,
    "problem": 48
@@ -113,11 +113,11 @@
    "conjecture": 5,
    "derived": 138,
    "paper-only": 1,
-   "proof-checked": 34,
+   "proof-checked": 38,
    "reported": 62,
    "speculation": 6,
    "unverified": 2,
-   "verified": 214
+   "verified": 217
   },
   "findings_by_owner": {
    "Astra lane": 53,
@@ -126,11 +126,11 @@
    "MCode lane": 47,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
-   "Unattributed (shared scripts/gen_tables.py)": 107
+   "Unattributed (shared scripts/gen_tables.py)": 114
   },
   "findings_by_status": {
    "accepted": 67,
-   "fixed": 128,
+   "fixed": 135,
    "open": 386,
    "refuted": 13,
    "unknown": 1
@@ -143,12 +143,12 @@
    "Creepy": 34,
    "D-flow": 25,
    "Distorted": 67,
-   "Everything": 41,
-   "Formal": 1,
+   "Everything": 42,
+   "Formal": 5,
    "Illogical": 48,
    "Insane": 1,
    "Irrational": 7,
-   "Meta": 131,
+   "Meta": 133,
    "N-flow": 7,
    "Nonsense": 5,
    "Nothing": 5,
@@ -162,7 +162,7 @@
    "Weird": 43,
    "beta-ladder": 2
   },
-  "findings_rows": 595,
+  "findings_rows": 602,
   "inventory": {
    "(root files)": 75,
    ".cursor": 1,
@@ -176,8 +176,8 @@
    "examples": 1,
    "google-ai-search": 9,
    "grok-dossier": 285,
-   "lab": 386,
-   "lean": 31,
+   "lab": 389,
+   "lean": 40,
    "mcode-lab": 48,
    "neon4-dossier": 209,
    "opus-dossier": 35,
@@ -194,9 +194,9 @@
   "lean_fence": {
    "fenced_files": 8,
    "fenced_sorries": 62,
-   "proved_files": 103,
+   "proved_files": 112,
    "proved_sorries": 0,
-   "proved_theorems": 1210
+   "proved_theorems": 1507
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,
@@ -216,8 +216,8 @@
    "data": 29,
    "dossier": 21,
    "lab": 30,
-   "release": 2055,
-   "tree": 2055
+   "release": 2168,
+   "tree": 2168
   },
   "portals_by_distance": {
    "far": 28,
@@ -243,7 +243,7 @@
    "items": 33,
    "open": 0
   },
-  "register_findings_closed": 208,
+  "register_findings_closed": 215,
   "register_sweep": {
    "closed": 19,
    "handed off": 11,
@@ -258,12 +258,13 @@
    "v0.5.0",
    "v0.6.0",
    "v0.7.0",
-   "v0.8.0"
+   "v0.8.0",
+   "v0.9.0"
   ],
-  "tracked_files": 2170,
-  "version": "0.9.0",
+  "tracked_files": 2182,
+  "version": "0.10.0",
   "xref_corrects_edges": 18,
-  "xref_edges": 359,
+  "xref_edges": 361,
   "xref_group_edges": {
    "Astra lane -> Astra lane": 5,
    "Astra lane -> Grok": 1,
@@ -296,7 +297,7 @@
    "Shared (novelty gate) -> Grok": 1,
    "Unattributed (shared scripts/gen_tables.py) -> Astra lane": 3,
    "Unattributed (shared scripts/gen_tables.py) -> Atlas owners (original register)": 4,
-   "Unattributed (shared scripts/gen_tables.py) -> Errata": 2,
+   "Unattributed (shared scripts/gen_tables.py) -> Errata": 4,
    "Unattributed (shared scripts/gen_tables.py) -> Grok": 10,
    "Unattributed (shared scripts/gen_tables.py) -> MCode lane": 5,
    "Unattributed (shared scripts/gen_tables.py) -> Sweep": 1,
@@ -316,6 +317,10 @@
     6
    ],
    [
+    "E19",
+    6
+   ],
+   [
     "MC02",
     5
    ],
@@ -329,10 +334,6 @@
    ],
    [
     "C01",
-    4
-   ],
-   [
-    "E19",
     4
    ],
    [

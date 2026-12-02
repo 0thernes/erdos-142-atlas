@@ -1,6 +1,6 @@
 # A Navigator to the Erdős #142 Atlas: Contents, Index, Glossary, Notation and Summary
 
-*Erdős #142 Atlas paper series, P3 (atlas release v0.9.0)*
+*Erdős #142 Atlas paper series, P3 (atlas release v0.10.0)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.9.0, build commit `59e7926fd291033ca78fda0ac1b657c6b2e3e74b`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,170 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.10.0, build commit `1cff73c34483b8b433416286af63721b5507cc38`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,182 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -40,9 +40,9 @@ normalized defect exponent converges remains open \[P1, §2\].
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 595 findings rows, a bound zoo of 142 entries,
+At this release it holds 602 findings rows, a bound zoo of 142 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 608 commits.
+between seats, and 610 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach $`D=51`$ for three terms, $`D=26`$ for four terms and $`D=24`$ for
@@ -212,14 +212,14 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 2,170 tracked files at build commit
-`59e7926fd291033ca78fda0ac1b657c6b2e3e74b`. Table 3 counts them by
+The repository has 2,182 tracked files at build commit
+`1cff73c34483b8b433416286af63721b5507cc38`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
-| `lab`                        | 386   |
+| `lab`                        | 389   |
 | `research_notes`             | 343   |
 | `erdos142-opus-computation`  | 304   |
 | `grok-dossier`               | 285   |
@@ -230,9 +230,9 @@ need. P4 describes how they relate.
 | `scripts`                    | 61    |
 | `seats`                      | 49    |
 | `mcode-lab`                  | 48    |
+| `lean`                       | 40    |
 | `opus-dossier`               | 35    |
 | `tsotchke`                   | 33    |
-| `lean`                       | 31    |
 | `site`                       | 21    |
 | `white-paper`                | 19    |
 | `.github`                    | 12    |
@@ -386,7 +386,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | Lasserre / PSD lift | 3, 5.4, 6.3, 7, 10, 11.1, 11.2 | 4.1, 6 | · | 1.1 |
 | strict-prefix method | 5.1, 6.1, 10, 11.2 | 4.1, 5.1 | · | 1.2 |
 | certificate | 1.4, 4, 5.1, 5.2, 5.4, 5.6, 5.8, 6.1, 6.3, 7, 8.5, 8.6 … | 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 … | 3.1, 3.2 | 1.1 |
-| Lean / Mathlib | 1.3, 2.1, 3, 4, 5.1, 5.2, 5.3, 5.4, 5.7, 5.8, 6.1, 6.4 … | 1.2, 3.1, 4.1, 4.2, 4.3, 5.1, 5.3, 5.4, 6, 7.1, 8, 9 … | 1.1, 3.1, 3.2 | · |
+| Lean / Mathlib | 1.3, 2.1, 3, 4, 5.1, 5.2, 5.3, 5.4, 5.5, 5.7, 5.8, 6.1 … | 1.2, 3.1, 4.1, 4.2, 4.3, 5.1, 5.3, 5.4, 6, 7.1, 8, 9 … | 1.1, 3.1, 3.2 | · |
 | log-concavity | 3, 6.4, 7, 8.3, 11.1 | 6 | 4 | 1.1, 4 |
 | saturation | 3, 5.6, 6.4, 10 | 5.1 | · | 1.1 |
 | Heisenberg group | 3, 5.8, 6.4, 7, 10 | · | · | 1.1 |

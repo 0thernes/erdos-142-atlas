@@ -8,7 +8,7 @@ digraph X { graph [layout=circo, fontsize=9, fontname="DejaVu Serif"]; node [fon
 "Neon lane" [label="Neon lane\n(19 rows)"];
 "Shared (novelty gate)" [label="Shared (novelty gate)\n(1 rows)"];
 "Sweep";
-"Unattributed (shared scripts/gen_tables.py)" [label="Unattributed (shared scripts/gen_tables.py)\n(107 rows)"];
+"Unattributed (shared scripts/gen_tables.py)" [label="Unattributed (shared scripts/gen_tables.py)\n(114 rows)"];
 "Unattributed (shared scripts/gen_tables.py)" -> "Unattributed (shared scripts/gen_tables.py)" [label="6", penwidth=0.90];
 "Unattributed (shared scripts/gen_tables.py)" -> "Grok" [label="10", penwidth=1.17];
 "Unattributed (shared scripts/gen_tables.py)" -> "MCode lane" [label="5", penwidth=0.83];
@@ -35,4 +35,4 @@ digraph X { graph [layout=circo, fontsize=9, fontname="DejaVu Serif"]; node [fon
 "Shared (novelty gate)" -> "Atlas owners (original register)" [label="2", penwidth=0.63];
 "Shared (novelty gate)" -> "Errata" [label="3", penwidth=0.70];
 "Neon lane" -> "MCode lane" [label="3", penwidth=0.70];
-"Unattributed (shared scripts/gen_tables.py)" -> "Errata" [label="2", penwidth=0.63];}
+"Unattributed (shared scripts/gen_tables.py)" -> "Errata" [label="4", penwidth=0.77];}
