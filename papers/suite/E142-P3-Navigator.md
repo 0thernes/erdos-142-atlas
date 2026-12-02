@@ -1,6 +1,6 @@
 # A Navigator to the Erdős #142 Atlas: Contents, Index, Glossary, Notation and Summary
 
-*Erdős #142 Atlas paper series, P3 (atlas release v0.7.0)*
+*Erdős #142 Atlas paper series, P3 (atlas release v0.8.0)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.7.0, build commit `ae12290b723ebd81cfcf7bad089233556026c4bd`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,822 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.8.0, build commit `37fe4749294bd4d9119511cc8ce0c6725175091b`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (1,841 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -40,9 +40,9 @@ normalized defect exponent converges remains open \[P1, §2\].
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 580 findings rows, a bound zoo of 139 entries,
+At this release it holds 584 findings rows, a bound zoo of 139 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 565 commits.
+between seats, and 587 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach $`D=51`$ for three terms, $`D=26`$ for four terms and $`D=24`$ for
@@ -78,8 +78,8 @@ the owner-only actions (DOI, archival identifiers, signed tags) are in
 | paper | title | read it for | length |
 |----|----|----|----|
 | P1 | Main White Paper (edition 3.2) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 33 pp. |
-| P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 15 pp. |
-| P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | 8 pp. |
+| P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 16 pp. |
+| P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | 9 pp. |
 | P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | 16 pp. |
 | P5 | Open Problems, Errata and Risk Register | what is open, wrong, uncertain or risky, as a research agenda | 12 pp. |
 
@@ -211,17 +211,17 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 1,822 tracked files at build commit
-`ae12290b723ebd81cfcf7bad089233556026c4bd`. Table 3 counts them by
+The repository has 1,841 tracked files at build commit
+`37fe4749294bd4d9119511cc8ce0c6725175091b`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
-| `lab`                        | 352   |
+| `lab`                        | 368   |
 | `erdos142-opus-computation`  | 284   |
-| `grok-dossier`               | 269   |
-| `"research_notes`            | 186   |
+| `grok-dossier`               | 271   |
+| `research_notes`             | 186   |
 | `papers`                     | 164   |
 | `neon4-dossier`              | 110   |
 | `(root files)`               | 75    |
@@ -231,19 +231,19 @@ need. P4 describes how they relate.
 | `seats`                      | 46    |
 | `opus-dossier`               | 35    |
 | `tsotchke`                   | 33    |
-| `lean`                       | 28    |
+| `lean`                       | 29    |
 | `site`                       | 21    |
 | `white-paper`                | 19    |
 | `.github`                    | 12    |
 | `repo-checklist`             | 11    |
 | `google-ai-search`           | 9     |
 | `erdos142-codex-computation` | 6     |
-| `"reports`                   | 1     |
 | `.cursor`                    | 1     |
 | `LICENSES`                   | 1     |
 | `data`                       | 1     |
 | `evals`                      | 1     |
 | `examples`                   | 1     |
+| `reports`                    | 1     |
 
 Tracked files by top-level directory. Source: `git ls-files` at the
 build commit.
@@ -384,7 +384,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | Sherali–Adams (SA) | 3, 4, 5.4, 6.3, 7, 8.3, 8.5, 9, 10, 11.1, 11.2, 13 | 3.1, 4.1, 4.2, 4.4, 5.1, 6, 7.3 | · | 1.1, 4 |
 | Lasserre / PSD lift | 3, 5.4, 6.3, 7, 10, 11.1, 11.2 | 4.1, 6 | · | 1.1 |
 | strict-prefix method | 5.1, 6.1, 10, 11.2 | 4.1, 5.1 | · | 1.2 |
-| certificate | 1.4, 4, 5.1, 5.2, 5.4, 5.8, 6.1, 6.3, 7, 8.5, 8.6, 9 … | 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 … | 3.1, 3.2 | 1.1 |
+| certificate | 1.4, 4, 5.1, 5.2, 5.4, 5.6, 5.8, 6.1, 6.3, 7, 8.5, 8.6 … | 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 … | 3.1, 3.2 | 1.1 |
 | Lean / Mathlib | 1.3, 2.1, 3, 4, 5.1, 5.2, 5.3, 5.4, 5.7, 5.8, 6.1, 6.4 … | 1.2, 3.1, 4.1, 4.2, 4.3, 5.1, 5.3, 5.4, 6, 7.1, 8, 9 … | 1.1, 3.1, 3.2 | · |
 | log-concavity | 3, 6.4, 7, 8.3, 11.1 | 6 | 4 | 1.1, 4 |
 | saturation | 3, 5.6, 6.4, 10 | 5.1 | · | 1.1 |
@@ -442,27 +442,28 @@ the term (P3 itself excluded). Generated by `tools/navigator.py`.
 
 # References
 
-<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="refs" class="references csl-bib-body hanging-indent"
+entry-spacing="0">
 
 <div id="ref-bloomsisask2023b" class="csl-entry">
 
-Bloom, Thomas F., and Olof Sisask. 2023. *An Improvement to the
-Kelley–Meka Bounds on Three-Term Arithmetic Progressions*.
+Bloom, Thomas F., and Olof Sisask. 2023. “An Improvement to the
+Kelley–Meka Bounds on Three-Term Arithmetic Progressions.”
 
 </div>
 
 <div id="ref-elsholtzroth2026" class="csl-entry">
 
-Elsholtz, Christian, and Arnd Roth. 2026. *A Tower of Reducible Sets and
+Elsholtz, Christian, and Arnd Roth. 2026. “A Tower of Reducible Sets and
 New Lower Bounds for Three-Term Progression-Free Sets in
-$`\mathbb{F}_p^n`$ and in the Integers*.
+$`\mathbb{F}_p^n`$ and in the Integers.”
 
 </div>
 
 <div id="ref-kelleymeka2023" class="csl-entry">
 
 Kelley, Zander, and Raghu Meka. 2023. “Strong Bounds for
-3-Progressions.” *2023 IEEE 64th Annual Symposium on Foundations of
+3-Progressions.” In *2023 IEEE 64th Annual Symposium on Foundations of
 Computer Science (FOCS)*, 933–73.
 <https://doi.org/10.1109/FOCS57990.2023.00059>.
 
@@ -470,7 +471,7 @@ Computer Science (FOCS)*, 933–73.
 
 <div id="ref-raghavan2026" class="csl-entry">
 
-Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
+Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
 
 </div>
 

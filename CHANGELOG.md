@@ -26,12 +26,15 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+## 0.8.0 — 2026-12-01 (US Pacific)
+
+- Kernel-checked `maxCard 3 n = r3ClaimAt n` through $n=24$ with a Bool-valued bitmask enumerator (soundness in CI; the $n=16..24$ table theorems were compiled locally in 184.4 s at peak RSS 12.0 GiB and are not in default CI, because a single $n=16$ decide already peaked at 7.3 GiB). [Enumerator](grok-dossier/lean-ci/proofs/GrokMaxCardEnum.lean) · [Table](grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable.lean)
+- Independently replayed the five archived $s_4$ DRUP traces with both `drat-trim` and `cake_lpr` (`s VERIFIED UNSAT`). The $s_4$ census counts and the untraced $n=45,46$ solver decisions remain computer-assisted. Certificate inventory is now 16 rows. [Replay](lab/saturation4_certificates/replay.py) · [Inventory](grok-dossier/certs/inventory.tsv)
+- Rebuilt the five-paper suite with Pandoc 3.6.4 from this tree (P1 33 pp, P2 16 pp, P3 9 pp, P4 16 pp, P5 12 pp). [Site](https://0thernes.github.io/erdos-142-atlas/) · [Release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.8.0)
 - Extended the four-term saturation census through length 54. At lengths 25 and 33 a single labelled minimum set exists. Five archived UNSAT proofs cover the stated thresholds and uniqueness tests. Two core Lean theorems explain how maximal sets extend when sites are appended. [Census, proofs and scope](lab/saturation4_certificates/README.md)
 - Corrected the exponent hypothesis in P1 Proposition 5.8 and supplied the maximum-attainment argument in Theorem 5.3. [Paper source](papers/suite/p1/src/05_thm.md)
 - Identified the published 2005 lower construction for the three-term $8/27$ plateau. Combined it with the cutoff-19 certificate to determine the exact maximum on every interval of length $27q+14$ at cutoffs 19 through 26. [Finite equality, Lean scope and prior art](lab/neon_plateau_replay/README.md#earlier-construction-and-exact-finite-maxima)
-
 - At period 54 and four-term cutoff 27, the exact maximum is 18 occupied sites. Two computations verify it, and an unconditional Lean coset argument gives an upper bound of 21. [Witness, Lean, SAT and search replays](lab/cutoff27-period54/README.md)
-
 - A period-35 witness gives $2/5\le\beta_4(D)\le11/27$ at four-term cutoffs 27 through 34. The maximum over all periods through 81 is $2/5$, and any period attaining $11/27$ at cutoff 27 is at least 108. [Proof, exhaustive checks and limitations](lab/cutoff27-period35/README.md)
 
 ## 0.7.0 — 2026-12-01 (US Pacific)

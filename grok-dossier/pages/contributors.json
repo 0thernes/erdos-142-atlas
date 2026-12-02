@@ -13,18 +13,59 @@
     {
       "name": "Grok / Grok Bot",
       "source": "seats/grok-report.md",
-      "summary": "Replayed finite UNSAT certificates with the verified CakeML checker. Lemma 5.12 is now a kernel-checked theorem: U(1)≤1, U(3)≤2, U(a+b)≤U(a)+U(b), and r₃(N)≤U(N). A kernel checker decides the GrokCor54 line-certificate arithmetic on the claimed A003002 table, and the six top-coefficient log-concavity failures at N=58,59,63,64,65,74.",
-      "references": [["UNSAT proof receipts", "grok-dossier/lab/verified_sat/README.md"], ["Lean proof of Lemma 5.12", "grok-dossier/lean-ci/proofs/GrokU.lean"], ["Cor54 line-certificate checker", "grok-dossier/lean-ci/proofs/GrokCor54.lean"], ["Log-concavity arithmetic", "grok-dossier/lean-ci/proofs/GrokLogConcave.lean"]],
-      "also_named": ["Grok Bot", "Grok"],
+      "summary": "Replayed finite UNSAT certificates with the verified CakeML checker. Lemma 5.12 is now a kernel-checked theorem: U(1)≤1, U(3)≤2, U(a+b)≤U(a)+U(b), and r₃(N)≤U(N). A kernel checker decides the GrokCor54 line-certificate arithmetic on the claimed A003002 table. Agreement of that table with maxCard 3 is a kernel theorem for 0≤n≤24 (n=16..24 by a Bool-valued bitmask enumerator, compiled locally). The six top-coefficient log-concavity failures at N=58,59,63,64,65,74 are kernel-checked. Five archived s₄ DRUP traces were independently replayed as VERIFIED UNSAT by drat-trim and cake_lpr.",
+      "references": [
+        [
+          "UNSAT proof receipts",
+          "grok-dossier/lab/verified_sat/README.md"
+        ],
+        [
+          "Lean proof of Lemma 5.12",
+          "grok-dossier/lean-ci/proofs/GrokU.lean"
+        ],
+        [
+          "Cor54 line-certificate checker",
+          "grok-dossier/lean-ci/proofs/GrokCor54.lean"
+        ],
+        [
+          "Log-concavity arithmetic",
+          "grok-dossier/lean-ci/proofs/GrokLogConcave.lean"
+        ],
+        [
+          "Bitmask maxCard enumerator",
+          "grok-dossier/lean-ci/proofs/GrokMaxCardEnum.lean"
+        ],
+        [
+          "s4 DRUP replay",
+          "lab/saturation4_certificates/replay.py"
+        ]
+      ],
+      "also_named": [
+        "Grok Bot",
+        "Grok"
+      ],
       "evidence": "grok-dossier/ (Lean, papers suite, SAT LRAT replay, prefix certificates, lint and CI, this site); seats/grok.md, seats/grok-report.md; docs/research/RESEARCH_PROVENANCE.md §Grok.",
-      "contributed": "Machine-checked Lean for P1 Lemmas/Theorems 5.1, 5.3, 5.5, 5.12 and Corollary 5.9; a kernel checker for the unnamed Theorem 5.4 corollary arithmetic (C5.4S still partial on maxCard agreement and r₃(211)≤43); the 312/312 cake_lpr LRAT replay of finite r_k(N) upper bounds; kernel-checked arithmetic of the log-concavity failures at N=58,59,63,64,65,74 against the r₃ values used; computer-assisted upper certificates at four-term cutoff 22 (13/31, 18/43, 23/55), later superseded as exact density by 16/39; the five-paper Markdown/PDF suite, text lint, coverage table, system-design diagrams and this Pages site."
+      "contributed": "Machine-checked Lean for P1 Lemmas/Theorems 5.1, 5.3, 5.5, 5.12 and Corollary 5.9; a kernel checker for the unnamed Theorem 5.4 corollary arithmetic, now with maxCard 3 n = r3ClaimAt n for 0≤n≤24 (C5.4S remains partial for 25≤n≤211 and r₃(211)≤43; n=16..24 table theorems are local, not in default CI); the 312/312 cake_lpr LRAT replay of finite r_k(N) upper bounds; an independent two-checker replay of five archived s₄ DRUP traces; kernel-checked arithmetic of the log-concavity failures at N=58,59,63,64,65,74 against the r₃ values used; computer-assisted upper certificates at four-term cutoff 22 (13/31, 18/43, 23/55), later superseded as exact density by 16/39; the five-paper Markdown/PDF suite, text lint, coverage table, system-design diagrams and this Pages site."
     },
     {
       "name": "Astra (GPT)",
       "source": "seats/astra-research-synthesis.md",
       "summary": "Connected the four-term affine upper certificates to finite-interval bounds and checked the formal statement of the limiting density. The kernel proof now derives the plateau from the initial and recurring checkpoint conditions at cutoff 23. Native checkers verify those finite conditions.",
-      "references": [["Cutoff-22 proof", "lab/cutoff22-future/README.md"], ["Cutoff-23–26 Lean statements", "lean/Cutoff23Plateau.lean"]],
-      "also_named": ["Astra", "GPT", "Astra 6.2 (GPT)"],
+      "references": [
+        [
+          "Cutoff-22 proof",
+          "lab/cutoff22-future/README.md"
+        ],
+        [
+          "Cutoff-23–26 Lean statements",
+          "lean/Cutoff23Plateau.lean"
+        ]
+      ],
+      "also_named": [
+        "Astra",
+        "GPT",
+        "Astra 6.2 (GPT)"
+      ],
       "evidence": "seats/PROVENANCE.md (Astra 6.2 (GPT)); seats/astra.md and seats/astra-*.md; white-paper/ academic edition; lab/astra_* and lab/cutoff22-*; BOUND_ZOO rows AST422, AST423B; docs/research/RESEARCH_PROVENANCE.md §Astra.",
       "contributed": "The academic atlas edition; reconstruction and drat-trim replay of the 312 SAT traces; exact four-term cutoff-22 density 16/39 (period-78 lower witness and all-length upper certificate) and the 23–26 plateau certificates; many Lean deductions around certificate gaps and cutoffs."
     },
@@ -32,8 +73,21 @@
       "name": "Neon (Gemini)",
       "source": "seats/neon-report.md",
       "summary": "Computed the three-term density 8/27 for cutoffs 19 through 26. A separate C++ reader checked the upper inequalities at cutoff 19. A different period-27 word supplies the four-term lower bound through cutoff 26.",
-      "references": [["Three-term replay", "lab/neon_plateau_replay/README.md"], ["Four-term word and proof", "lab/cutoff23-26/README.md"]],
-      "also_named": ["Neon", "Neon 4", "Gemini"],
+      "references": [
+        [
+          "Three-term replay",
+          "lab/neon_plateau_replay/README.md"
+        ],
+        [
+          "Four-term word and proof",
+          "lab/cutoff23-26/README.md"
+        ]
+      ],
+      "also_named": [
+        "Neon",
+        "Neon 4",
+        "Gemini"
+      ],
       "evidence": "neon4-dossier/; seats/neon.md, seats/neon-report.md; BOUND_ZOO rows B052, ASB09, NW6B1, NW6B2 and the NTB* variant series; docs/research/RESEARCH_PROVENANCE.md §Neon 4.",
       "contributed": "Exact three-term plateau β₃(D)=8/27 for 19≤D≤26 and the cutoff-52 window; four-term ladder words and the period-27 word used at cutoffs 22–26; the cutoff-23–26 plateau β₄(D)=11/27; independent C++/Rust verifiers, including the 2^28-slot replay of the 23/55 certificate; Lean formal-audit results (T5.18, P5.19, P5.20)."
     },
@@ -41,8 +95,20 @@
       "name": "Opus (Claude)",
       "source": "seats/opus-report.md",
       "summary": "Audited the formal problem statement and independently replayed finite computations. The project's provenance records Antigravity as a working platform.",
-      "references": [["Formal audit and sources", "opus-dossier/DOSSIER.md"], ["Research provenance", "docs/research/RESEARCH_PROVENANCE.md"]],
-      "also_named": ["Opus", "Claude Opus 5.5"],
+      "references": [
+        [
+          "Formal audit and sources",
+          "opus-dossier/DOSSIER.md"
+        ],
+        [
+          "Research provenance",
+          "docs/research/RESEARCH_PROVENANCE.md"
+        ]
+      ],
+      "also_named": [
+        "Opus",
+        "Claude Opus 5.5"
+      ],
       "evidence": "opus-dossier/; erdos142-opus-computation/; reports/Erdős 142 Opus research dossier.md; research_notes/Erdős 142 Opus research dossier/; seats/opus-report.md. The seat report names the runtime as Claude Opus 5.5 via Antigravity.",
       "contributed": "The long research dossier and its claim/conflict/gap registers (the centrepiece text, here updated); formal-conjectures audit and Lean bridges; literature synthesis and many finite-ratio experiments. This site does not credit the dossier as Opus-only."
     },
@@ -50,8 +116,24 @@
       "name": "Fable",
       "source": "seats/fable.md",
       "summary": "The provenance register associates the early long-form report on progression-free sets with the Fable/Opus context. The charter assigns Fable the literature and bounds review.",
-      "references": [["Literature charter", "seats/fable.md"], ["Early long-form report", "ERDOS_142.md"], ["Provenance register", "seats/PROVENANCE.md"]],
-      "also_named": ["Fable", "Fable 5.2"],
+      "references": [
+        [
+          "Literature charter",
+          "seats/fable.md"
+        ],
+        [
+          "Early long-form report",
+          "ERDOS_142.md"
+        ],
+        [
+          "Provenance register",
+          "seats/PROVENANCE.md"
+        ]
+      ],
+      "also_named": [
+        "Fable",
+        "Fable 5.2"
+      ],
       "evidence": "seats/PROVENANCE.md (Fable 5.2 / Opus 5.5, distinguished from the later Opus/Antigravity seat); seats/fable.md; prior local report ERDOS_142.md listed in Provenance.",
       "contributed": "Early literature and bound-zoo work, seat charter for proof/analysis, and the prior long-form report that the later atlas absorbed. Treated as a distinct early Claude seat from the later Opus/Antigravity dossier."
     },
@@ -59,8 +141,23 @@
       "name": "OpenCode Go / GLM / abliterated GLM",
       "source": "seats/glm.md",
       "summary": "Organized the claim and conflict registers. The deduplication procedure preserves incompatible claims and distinguishes equal densities obtained under different restrictions.",
-      "references": [["Deduplication rules", "DEDUPE.md"], ["Retained conflicts", "seats/CONFLICTS.tsv"]],
-      "also_named": ["OpenCode Go", "GLM", "GLM 5.3 Abliterated Max", "Abliterate", "abliterated models"],
+      "references": [
+        [
+          "Deduplication rules",
+          "DEDUPE.md"
+        ],
+        [
+          "Retained conflicts",
+          "seats/CONFLICTS.tsv"
+        ]
+      ],
+      "also_named": [
+        "OpenCode Go",
+        "GLM",
+        "GLM 5.3 Abliterated Max",
+        "Abliterate",
+        "abliterated models"
+      ],
       "evidence": "seats/PROVENANCE.md names the canonical early agent as OpenCode Go — GLM 5.3 Abliterated Max; seats/glm.md; docs/ai.md; docs/research/RESEARCH_PROVENANCE.md §OpenCode Go; google-ai-search/ organised by that seat.",
       "contributed": "Synthesis, orchestration, the claim register, adversarial review, deduplication and early white-paper coordination. Alex named OpenCode Go, GLM and the abliterated models separately; in this repository they are one seat with those aliases, not three independent result folders."
     },
@@ -68,8 +165,21 @@
       "name": "MiniMax (MCode)",
       "source": "seats/mcode-report.md",
       "summary": "Reimplemented the finite-cutoff solver and classified all 256 subsets of the first eight allowed steps. Its Roth-escape calculation distinguishes an interval cutoff from a cyclic constraint.",
-      "references": [["Independent computation", "mcode-lab/WHITE_PAPER_Erdos142.md"], ["Roth-escape data", "mcode-lab/results/roth_escape.json"]],
-      "also_named": ["MiniMax", "MCode", "MiniMax Code"],
+      "references": [
+        [
+          "Independent computation",
+          "mcode-lab/WHITE_PAPER_Erdos142.md"
+        ],
+        [
+          "Roth-escape data",
+          "mcode-lab/results/roth_escape.json"
+        ]
+      ],
+      "also_named": [
+        "MiniMax",
+        "MCode",
+        "MiniMax Code"
+      ],
       "evidence": "mcode-lab/; seats/mcode.md, seats/mcode-report.md; BOUND_ZOO MCB* rows; docs/research/RESEARCH_PROVENANCE.md §MiniMax Code.",
       "contributed": "Independent re-implementation of cutoff solvers, certificate architecture, Roth-function cross-check, confirmations of early β₃ and β₄ plateaus, and several finite-variant tables."
     },
@@ -77,8 +187,19 @@
       "name": "Codex",
       "source": "erdos142-codex-computation/README.md",
       "summary": "Computed exact rational cutoff densities using finite graphs and supplied upper certificates. The independent reconstruction checks the same graph constraints and periodic witnesses.",
-      "references": [["Finite-range certificates", "erdos142-codex-computation/README.md"], ["Independent replay", "erdos142-opus-computation/cross_model_audit/README.md"]],
-      "also_named": ["Codex"],
+      "references": [
+        [
+          "Finite-range certificates",
+          "erdos142-codex-computation/README.md"
+        ],
+        [
+          "Independent replay",
+          "erdos142-opus-computation/cross_model_audit/README.md"
+        ]
+      ],
+      "also_named": [
+        "Codex"
+      ],
       "evidence": "erdos142-codex-computation/; seats/PROVENANCE.md prior-work row; BOUND_ZOO B023, AS13F, AML2B and related computer-assisted rows.",
       "contributed": "Early finite-range certificates (including the 56/177 and 54/202 work), exact interval results such as the 1-and-3 forbidden-step maximum, and several cutoff upper bounds later tightened by other seats."
     }

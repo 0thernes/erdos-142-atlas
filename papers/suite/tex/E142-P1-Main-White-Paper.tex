@@ -21,9 +21,9 @@
 \usepackage{lmodern}
 \ifPDFTeX\else
   % xetex/luatex font selection
-  \setmainfont[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
-  \setmonofont[]{DejaVuSansMono.ttf}
-  \setmathfont[]{texgyrepagella-math.otf}
+  \setmainfont[]{TeX Gyre Pagella}
+  \setmonofont[]{DejaVu Sans Mono}
+  \setmathfont[]{TeX Gyre Pagella Math}
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -42,15 +42,15 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
-\usepackage{caption}
-\captionsetup[table]{skip=6pt}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -68,17 +68,13 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.7.0 — P1 Main White Paper}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.8.0 — P1 Main White Paper}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
-  pdftitle={Erdős Problem \#142 at the Finite Frontier: Certified Bounded-Difference Densities{,} Relaxation Thresholds{,} a Ratio Remark{,} and a Complete Error Register},
+  pdftitle={Erdős Problem \#142 at the Finite Frontier: Certified Bounded-Difference Densities, Relaxation Thresholds, a Ratio Remark, and a Complete Error Register},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not reviewed line by line by the maintainer or by any outside mathematician; not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0; Contact: issues at github.com/0thernes/erdos-142-atlas},
   colorlinks=true,
   linkcolor={blue},
@@ -97,7 +93,7 @@ a Complete Error Register}
 }
 \makeatother
 \subtitle{Erdős \#142 Atlas paper series, P1: Main White Paper. Edition
-3.2 of the Grok-seat white paper (atlas release v0.7.0)}
+3.2 of the Grok-seat white paper (atlas release v0.8.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not reviewed line by line by the maintainer or by any outside mathematician; not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0; Contact: issues at github.com/0thernes/erdos-142-atlas.}
 \date{1 December 2026 (US Pacific, UTC−8)}
@@ -137,7 +133,7 @@ This paper consolidates what a group of AI research seats and one human
 maintainer produced in the public repository
 \texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas}
 through the working source revision
-\texttt{ae12290b723ebd81cfcf7bad089233556026c4bd} identified in Appendix
+\texttt{37fe4749294bd4d9119511cc8ce0c6725175091b} identified in Appendix
 A. It separates three kinds of output: (i) results that, as far as a
 logged literature search can tell, are new; (ii) results that are new
 only as a computation or formalization of known mathematics; and (iii)
@@ -210,6 +206,7 @@ AI-assisted mathematics; research integrity.
 \end{abstract}
 
 {
+\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -229,7 +226,6 @@ external source and not re-derived here; \textbf{X} = conjecture or
 open. A result marked ``single implementation'' has been checked by only
 one program.
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0472}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4033}}
@@ -316,7 +312,6 @@ the densities are 2/\allowbreak{}7 and 3/\allowbreak{}13; selected small
 opposite-regime values are exact. & K & new as formalization &
 \texttt{lean/\allowbreak{}FiniteFrontier.\allowbreak{}lean} \\
 \end{longtable}
-}
 
 \newpage
 
@@ -397,7 +392,6 @@ constant \(C\) corresponds to the natural-log constant
 \(C\sqrt{\log 2}\), here \(2\sqrt{\log(24/7)}\approx2.220039\). Mixing
 the two conventions is the source of several errors listed in §8.
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0578}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4953}}
@@ -435,7 +429,6 @@ factors, Rankin \citep{rankin1961}, O'Bryant \citep{obryant2011} &
 \(N\exp(-(\log\log N)^{c_k})\), Leng--Sah--Sawhney
 \citep{lengsahsawhney2024} \\
 \end{longtable}
-}
 
 Table B: Lower-bound constants for
 \(r_3(N)\ge N\exp(-(C+o(1))\sqrt{\log N})\), current first. Natural-log
@@ -445,7 +438,6 @@ decimals are rounded to nearest except where an inequality is printed
 \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}check\_\allowbreak{}constants.\allowbreak{}py},
 which also checks the inequalities).
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2613}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2613}}
@@ -477,7 +469,6 @@ Elsholtz--Hunter--Proske--Sauermann 2024 \citep{ehps2024} &
 Behrend 1946 \citep{behrend1946} & \(2\sqrt2\approx2.828427\) &
 \(2\sqrt{2\log2}\approx2.354820\) & classical \\
 \end{longtable}
-}
 
 Elsholtz and Roth obtain their constant from a three-term
 progression-free subset of \((\mathbb Z/m\mathbb Z)^n\) of size
@@ -621,7 +612,7 @@ with one of length \(k\), so \(r_k(N)\le r_\ell(N)\). These five
 statements are proved in Lean (ASTINTERVAL). For example,
 \(r_3(2)=r_3(3)=2\) and \(r_3(4)=3\). The set \(\{1,2,4\}\) gives the
 last lower bound, and the full four-site interval contains \(1,2,3\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lean/IntervalLaws.lean}{Formal
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lean/IntervalLaws.lean}{Formal
 statements and proofs}
 
 \textbf{Progressions.} A \(k\)-AP is a set \(\{a,a+d,\dots,a+(k-1)d\}\)
@@ -842,11 +833,14 @@ Lower bound: let \(A\subseteq[n]\) be 3-AP-free with \(|A|=r_3(n)\) and
 repeat the block ``indicator of \(A\), then \(D\) zeros'' with period
 \(n+D\). Two ones in different blocks are more than \(D\) apart, so a
 forbidden triple with step \(d\le D\) lies in one block and hence in
-\(A\), which is impossible. The word has density \(r_3(n)/(n+D)\). Upper
-bound: a window of length \(m\le2D+1\) in a legal word contains no 3-AP
-at all, since any 3-AP inside it has step \(\le(m-1)/2\le D\); so it
-holds at most \(r_3(m)\) ones. Tile a long word by such windows and use
-\hyperref[st:5.1]{Lemma~5.1}.
+\(A\), which is impossible. The word has density \(r_3(n)/(n+D)\). This
+gives the bound for every \(n\). For fixed \(D\), Roth's theorem
+\citep{roth1953} gives \(r_3(n)=o(n)\), so these ratios tend to zero.
+Their first value is positive, hence their maximum is attained among
+finitely many initial terms. Upper bound: a window of length
+\(m\le2D+1\) in a legal word contains no 3-AP at all, since any 3-AP
+inside it has step \(\le(m-1)/2\le D\); so it holds at most \(r_3(m)\)
+ones. Tile a long word by such windows and use \hyperref[st:5.1]{Lemma~5.1}.
 \end{proof}
 
 \emph{Status:} The padding and finite-window bounds are proved in Lean
@@ -859,7 +853,8 @@ maximum size. For the originally tabulated windows, the comparison at
 \(D=51\) gives \(32/173\le3/13\le27/103\). Grok and Opus supplied the
 earlier finite comparisons. The hypotheses and proof are in
 \texttt{lean/\allowbreak{}CutoffWindow.\allowbreak{}lean}. The
-independent three-term formalization proves both bounds as
+independent three-term formalization proves the pointwise bounds for
+each admissible \(n\) and \(m\) as
 \texttt{GrokStmt.\allowbreak{}thm5\_\allowbreak{}3} in
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lean-\allowbreak{}ci/\allowbreak{}proofs/\allowbreak{}GrokSandwichLower.\allowbreak{}lean}.
 
@@ -1022,13 +1017,14 @@ transfer. For four terms, Neon C39 records analogous escapes at \(D=11\)
 
 \def\gname{Proposition 5.8}\begin{eplain}\label{st:5.8}
 
-Let \(\theta\) be such that
-\(r_3(N)\le N\exp(-c(\log N)^{\theta}/L(N))\) with
-\(L(N)=(\log N)^{o(1)}\). If \(\lceil\log_2 m\rceil>1/\theta\), then
-\(r_3(N)/r_m(N)\to0\). With \(\theta=1/6\) (Raghavan,
-\(L=(\log\log N)^{1/6}\)) this holds for \(m\ge65\); with \(\theta=1/9\)
-(Bloom--Sisask) for \(m\ge513\); with \(\theta=1/12\) (Kelley--Meka) for
-\(m\ge4097\).
+Fix an integer \(m\ge3\) and write \(n=\lceil\log_2 m\rceil\). Suppose
+there are constants \(\theta>0\) and \(c>0\) and an eventually positive
+function \(L(N)=(\log N)^{o(1)}\) such that
+\(r_3(N)\le N\exp(-c(\log N)^\theta/L(N))\) for all sufficiently large
+\(N\). If \(1/n<\theta\), then \(r_3(N)/r_m(N)\to0\). With
+\(\theta=1/6\) (Raghavan, \(L=(\log\log N)^{1/6}\)) this holds for
+\(m\ge65\); with \(\theta=1/9\) (Bloom--Sisask) for \(m\ge513\); with
+\(\theta=1/12\) (Kelley--Meka) for \(m\ge4097\).
 
 \end{eplain}
 
@@ -1037,8 +1033,8 @@ Rankin--O'Bryant \citep{rankin1961, obryant2011} give
 \(r_m(N)\ge N\exp(-C_m(\log N)^{1/n})\) with \(n=\lceil\log_2m\rceil\).
 Then
 \(\log(r_3/r_m)\le -c(\log N)^\theta/L(N)+C_m(\log N)^{1/n}\to-\infty\)
-when \(1/n<\theta\). For \(\theta=1/t\) this means \(n\ge t+1\),
-i.e.~\(m\ge2^t+1\).
+when \(1/n<\theta\). For \(\theta=1/t\) with \(t\) a positive integer,
+this means \(n\ge t+1\), i.e.~\(m\ge2^t+1\).
 \end{proof}
 
 \def\gname{Corollary 5.9}\begin{eplain}\label{st:5.9}
@@ -1084,8 +1080,10 @@ sent}.
 There exist a fixed \(j\) with \(3\le j\le4096\) and a constant \(d>0\)
 such that
 
-\[E_j=\{N\ge1:r_j(N)/r_{j+1}(N)\le\exp(-d(\log N)^{1/12})\},
-\qquad \limsup_{M\to\infty}\frac{|E_j\cap[1,M]|}{M}\ge\frac{1}{4094}.\]
+\[
+E_j=\{N\ge1:r_j(N)/r_{j+1}(N)\le\exp(-d(\log N)^{1/12})\},
+\qquad \limsup_{M\to\infty}\frac{|E_j\cap[1,M]|}{M}\ge\frac{1}{4094}.
+\]
 
 \emph{Proof.} Put \(L=\log N\). The Kelley--Meka upper bound and
 O'Bryant's lower construction give \(r_3(N)\le N\exp(-cL^{1/12})\) and
@@ -1105,7 +1103,7 @@ derives both conclusions from the two analytic estimates supplied as
 Lean hypotheses. The mathematical conclusion uses the published
 estimates. The identity of the index and convergence along all lengths
 remain open.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/fixed_index_density/README.md}{Analytic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/fixed_index_density/README.md}{Analytic
 inputs, proof and Lean statement}
 
 \subsection{\texorpdfstring{Relaxation hierarchies on
@@ -1175,7 +1173,7 @@ maximum 3-AP-free set from \(\{1,\ldots,N\}\) to \(\{0,\ldots,N-1\}\),
 constructs its feasible indicator moments and identifies their objective
 with the original cardinality. The rational dual bounds used in Theorem
 5.13 are checked by the external certificate programs.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/grok-dossier/lean-ci/proofs/GrokU.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/grok-dossier/lean-ci/proofs/GrokU.lean}{Lean
 proof and axiom queries}
 
 \def\gname{Theorem 5.13}\begin{eplain}[second-round SA is strictly below one half from 17 on]\label{st:5.13}
@@ -1344,6 +1342,23 @@ no source for it, but the search was short. Exact values: \(s_3(n)\) for
 re-proved by MILP for \(s_3\), \(n\le49\), and \(s_4\), \(n\le39\), with
 all 109 witnesses re-checked in Eshkol (Grok, GR174).
 
+\textbf{Finite saturation records (computer-assisted).} The Neon Rust
+enumeration gives \(s_4(N)=13,14,14,15,15\) in order for
+\(45\le N\le49\), followed by \(s_4(N)=16\) for \(50\le N\le54\). At
+lengths 45 and 46, CaDiCaL independently returned UNSAT for maximal sets
+of size at most 12 and 13, respectively. A separate SAT enumeration
+counts the minimum-size maximal sets as labelled subsets of \([N]\) for
+\(25\le N\le35\). At \(N=25\) the unique minimizer is
+\(\{7,8,9,12,13,14,17,18,19\}\). At \(N=33\) it is
+\(\{6,10,12,14,15,17,19,20,22,24,28\}\). Positions start at one. Direct
+enumeration checks that each displayed set avoids four-term progressions
+and that adding any missing site creates one. At these two lengths,
+blocking the displayed minimizer at the certified minimum size leaves an
+unsatisfiable instance. Both drat-trim and CakeML accepted the
+uniqueness proofs.
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/saturation4_certificates/README.md}{Witnesses,
+counts and proof replays}
+
 \subsection{Formal statements}\label{formal-statements}
 
 \def\gname{Theorem 5.18}\begin{eplain}[library bridge]\label{st:5.18}
@@ -1445,7 +1460,6 @@ C37 and
 \texttt{lab/\allowbreak{}atlas\_\allowbreak{}review\_\allowbreak{}20261130/\allowbreak{}cutoff52-\allowbreak{}witness.\allowbreak{}json}
 (\(52\)).
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1157}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1515}}
@@ -1499,12 +1513,26 @@ interim \\
 52 & \([14/65,\,11/48]\) & {[}0.215384, 0.229167{]} & 65 (lower) & Neon
 C37 (upper), Astra (lower witness) \\
 \end{longtable}
-}
 
 The drop points (\(D=3,4,9,10,11,12,13,19,27,28,29,37,39\)) are the only
 informative data for decay fits (13 points). The certificate graph sizes
 grow from 3 histories at \(D=1\) to 2,978,198 at \(D=37\) (strict-prefix
 exploration) and 16,132,384 histories for Neon's \(D=52\) upper bound.
+
+\textbf{Exact finite lengths at cutoffs 19--26 (computer-assisted,
+CDXPL19).} For every \(19\le D\le26\) and integer \(q\ge0\),
+
+\[f_{3,D}(27q+14)=8(q+1).\]
+
+Halbeisen and Halbeisen's published eight-site support modulo 27 lies in
+the first 14 positions of a period. Its repeated word attains the
+displayed count. The cutoff-19 certificate gives
+\(27f_{3,19}(n)\le8n+104\). Substituting \(n=27q+14\) gives the matching
+upper bound throughout the cutoff range. Lean verifies the construction
+and the equality assuming the displayed upper inequality. A separate C++
+replay verifies that inequality.
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/neon_plateau_replay/README.md}{Certificate,
+prior art and Lean scope}
 
 Table 2: \(\beta_k(D)\) for \(k\ge4\). Sources:
 \texttt{neon4-\allowbreak{}dossier/\allowbreak{}CLAIMS.\allowbreak{}md}
@@ -1513,7 +1541,6 @@ C17, C38, C39;
 (Grok replay of \(k=4\), \(4\le D\le21\); \(k=5\), \(D=5,6\); \(k=6\),
 \(D=4\)).
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0701}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1475}}
@@ -1546,20 +1573,20 @@ Grok replay (upper bound in C only) \\
 4 & 17--21 & \(5/11\) & Neon; Grok replay \\
 4 & 22 & \(16/39\) & A period-78 word has 32 occupied sites. The
 all-length upper bound is \(39f_{4,22}(n)\le16n+236\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} \\
 4 & 23--26 & \(11/27\) & Neon's period-27 word of weight 11 avoids every
 step through 26. The cutoff-23 certificate gives
 \(27f_{4,23}(n)\le11n+166\) for every \(n\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} \\
 4 & 27--34 & \([2/5,\,11/27]\) & A word of period 35 and weight 14
 avoids every step through 34. The cutoff-23 upper certificate gives the
 other endpoint. The width is \(1/135\). The maximum density among
 periods through 81 equals \(2/5\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/cutoff27-period35/README.md}{Witness
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/cutoff27-period35/README.md}{Witness
 and proof} \\
 5 & 5 & \(2/3\) & Raff--Zeilberger; Grok replay \\
 5 & 6 & \(11/17\) & MCode and Neon (period 34); Grok replay \\
@@ -1567,15 +1594,14 @@ and proof} \\
 \(25f_{5,D}(n)\le16n+96\). A period-25 word attains the density through
 cutoff 24. The cyclic 16-point construction appears in Halbeisen and
 Halbeisen (2005).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/atlas_review_20261130/k5-cutoff7.md}{Interval
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/atlas_review_20261130/k5-cutoff7.md}{Interval
 proof, evidence and prior art} \\
 5 & 25 & \([5/9,\,5/8]\) & A period-27 word gives the lower bound. Two
 integer enumerations establish \(8f_{5,25}(n)\le5n+42\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/atlas_review_20261130/k5-cutoff25.md}{Strict-drop
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/atlas_review_20261130/k5-cutoff25.md}{Strict-drop
 proof and certificates} \\
 6 & 1, 2--4 & \(5/6\), \(4/5\) & Raff--Zeilberger; Neon replay \\
 \end{longtable}
-}
 
 For every length \(n\), the chosen period-78 rotation gives
 \(16n\le39f_{4,22}(n)\). The independent coordinate-based verifier
@@ -1585,9 +1611,9 @@ checkpoints and checked the upper inequality. A 20-point word of length
 constant at this slope. Lean checks the periodic lower bound and the
 implication from the all-word upper inequality to this exact density.
 The finite upper computation remains computer-assisted.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 At cutoff 23 the limiting density drops by exactly \(1/351\). For
@@ -1596,7 +1622,7 @@ admissible word at cutoff \(D\) also meets the cutoff-23 constraints.
 The periodic witness has 11 occupied residues in 27 positions and avoids
 each of the 26 nonzero step residues. This gives the lower bound
 simultaneously for all four cutoffs.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof}
 
 \textbf{Period 54 at four-term cutoff 27 (computer-assisted).} An
@@ -1606,7 +1632,7 @@ exhaustive searches excluded a 19-site word. The coset search tested
 residue classes modulo three by seven occupied sites, giving the
 separate upper bound of 21. The unrestricted cutoff density still lies
 between \(2/5\) and \(11/27\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/cutoff27-period54/README.md}{Witness,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/cutoff27-period54/README.md}{Witness,
 searches and Lean proof}
 
 The earlier cutoff-22 upper certificates gave successive slopes
@@ -1624,7 +1650,6 @@ counts}{Exact values of r\_k and counts}}\label{exact-values-of-r_k-and-counts}
 Table 3: exact values and counts, with the published range for
 comparison.
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2636}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2997}}
@@ -1663,7 +1688,6 @@ state identity & \(\#\)states of the \(\beta_3(D)\) automaton
 \(=I_3(2D)\), \(D\le19\) & C (two implementations) & elementary
 bijection \\
 \end{longtable}
-}
 
 \textbf{A neighbourhood of the Szekeres set in \([365]\)
 (computer-assisted).} The 64 integers of the form
@@ -1676,7 +1700,7 @@ the deleted sites, 4,893,284 pass the test for progressions involving
 two retained sites and one replacement. Each of these supports contains
 a progression involving at least two replacements. Whether any 65-site
 set exists elsewhere in the interval remains open in the atlas.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/szekeres365-neighborhood/README.md}{Search,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/szekeres365-neighborhood/README.md}{Search,
 witness and scope}
 
 \subsection{\texorpdfstring{Relaxation hierarchy on
@@ -1685,7 +1709,6 @@ witness and scope}
 Table 4. Per-site values (upper bounds on the limiting density of each
 relaxation).
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2845}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3132}}
@@ -1716,7 +1739,6 @@ Lasserre \(L_2\) & \(\le L_2(23)/23\approx0.403162\) & 17 & Prop.
 5.14\(^{a}\) \\
 \(r_3(N)/N\) & \(\to0\) & 17 (\(8/17\)) & Roth \\
 \end{longtable}
-}
 
 \(^{a}\) \hyperref[st:5.12]{Lemma~5.12}'s restriction argument applies to \(L_2\) (principal
 submatrices of a PSD matrix are PSD), so \(L_2\) is subadditive and its
@@ -1728,7 +1750,6 @@ itself an upper bound; all pass
 \texttt{verify\_\allowbreak{}sa\_\allowbreak{}round2\_\allowbreak{}certs.\allowbreak{}py -\allowbreak{}-\allowbreak{}require-\allowbreak{}below-\allowbreak{}half};
 CI runs both sets).
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1272}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3375}}
@@ -1761,7 +1782,6 @@ producer
 25 & \(118697327/10^7\) & 0.474790 & Grok \\
 26 & \(123372457/10^7\) & 0.474510 & Grok \\
 \end{longtable}
-}
 
 \subsection{Saturation, log-concavity, groups and
 games}\label{saturation-log-concavity-groups-and-games}
@@ -1787,7 +1807,6 @@ two Neon C++ counters and 58--60, 70--75 by Astra; the failing rows 58,
 Rows marked † (87--92) come from Neon's counter alone. Commas group
 digits in every cell.
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1230}}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1065}}
@@ -1851,7 +1870,6 @@ digits in every cell.
 91 † & 24 & 53,401,799 & 634,842 & 2,879 & 2.6214 & \\
 92 † & 25 & 1,786,292 & 9,476 & 14 & 3.5906 & \\
 \end{longtable}
-}
 
 Across all indices, not just the top, the full polynomials for
 \(N\le70\) (from A334187) are log-concave except at the top index for
@@ -1866,7 +1884,6 @@ terms) in groups of order 64 (\hyperref[st:5.21]{Prop.~5.21};
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}tsotchke-\allowbreak{}lab/\allowbreak{}results/\allowbreak{}py\_\allowbreak{}group\_\allowbreak{}4ap.\allowbreak{}out},
 \texttt{lab/\allowbreak{}astra\_\allowbreak{}heisenberg/\allowbreak{}}).
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4166}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1483}}
@@ -1891,11 +1908,9 @@ status
 single) \\
 \(\mathbb Z_{64}\) & \(\ge24\) & time limit \\
 \end{longtable}
-}
 
 Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01).
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3641}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3608}}
@@ -1923,7 +1938,6 @@ Maker--Breaker 5-AP, Maker first & Maker loses for \(N\le23\) (Neon);
 Avoider--Enforcer 3-AP & non-monotone at \(5\to6\) and \(6\to7\), stable
 from 8 & Grok, \(N\le16\) both orders \\
 \end{longtable}
-}
 
 The Neon audit covers 40 declarations. All 40 pass its kernel checks and
 29 are independent of \texttt{Classical.\allowbreak{}choice}. The
@@ -1959,7 +1973,6 @@ reference lists of the papers cited in §2, on 29--30 November 2026. They
 were not exhaustive; MathSciNet and zbMATH were \textbf{not} searched
 (no access).
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3473}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2821}}
@@ -2010,7 +2023,7 @@ consequence of standard bounds \\
 consequence from published bounds & derived, worldwide priority
 unverified & the Kelley--Meka and O'Bryant estimates suffice at
 \(j\le4096\)
-\href{https://github.com/0thernes/erdos-142-atlas/blob/ae12290b723ebd81cfcf7bad089233556026c4bd/lab/fixed_index_density/README.md}{Analytic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/37fe4749294bd4d9119511cc8ce0c6725175091b/lab/fixed_index_density/README.md}{Analytic
 inputs, proof and Lean statement} \\
 \hyperref[st:5.15]{Prop.~5.15} (rounding identity) & no priority claim & rules out a
 nonvanishing rounding penalty for the leading objective only \\
@@ -2038,7 +2051,6 @@ computation & elementary once set up \\
 312 DRAT proofs for finite \(r_k\) & new only as infrastructure & values
 known \\
 \end{longtable}
-}
 
 \textbf{Summary.} The documented contributions are finite exact values
 in a bounded-difference model, certificates for specified relaxations,
@@ -2061,7 +2073,6 @@ Line numbers refer to commit \texttt{3649ea1}.
 and corrected in the
 atlas)}\label{errors-about-the-literature-made-in-ai-generated-sources-and-corrected-in-the-atlas}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0943}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3234}}
@@ -2105,13 +2116,11 @@ is the open problem & E06 \\
 L-10 & Grokipedia: MB 3-AP threshold 12 & Maker-first 5, Maker-second 10
 (\hyperref[st:5.22]{Prop.~5.22}) & GM01 \\
 \end{longtable}
-}
 
 \subsection{Consolidated atlas errata E01--E15 (status re-checked for
 this
 edition)}\label{consolidated-atlas-errata-e01e15-status-re-checked-for-this-edition}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0844}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2132}}
@@ -2175,7 +2184,6 @@ E15 & ATLAS, HYPOTHESES & Salem--Spencer ``two limits'' & \textbf{fixed}
 (limit-point set \([1,2^{\log_3 2}]\) in ATLAS:352, :475, HYPOTHESES:31,
 :110) \\
 \end{longtable}
-}
 
 Net: 11 of 15 fixed, 4 partly fixed, none wholly open (E07, E08, E10,
 E11 have residual sentences).
@@ -2183,7 +2191,6 @@ E11 have residual sentences).
 \subsection{New errata found while preparing this
 edition}\label{new-errata-found-while-preparing-this-edition}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0502}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2576}}
@@ -2293,12 +2300,10 @@ is \texttt{scripts/\allowbreak{}} & a no-op; the tree was already clean
 E32 & register row WAVE7 & tail run said to cover \(N=70..90\) &
 committed output covers \(70..92\) & handoff (OI30) \\
 \end{longtable}
-}
 
 \subsection{Errata to edition 2.0 of this
 paper}\label{errata-to-edition-2.0-of-this-paper}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0772}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2005}}
@@ -2330,12 +2335,10 @@ caption states the rule \\
 P-3 & §9, box jobs & \(N=85\) reported as not done & done; passes (Table
 6) \\
 \end{longtable}
-}
 
 \subsection{Errata to edition 2.1 of this
 paper}\label{errata-to-edition-2.1-of-this-paper}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0786}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1734}}
@@ -2372,17 +2375,15 @@ P-7 & \hyperref[st:5.13]{Thm~5.13}, abstract, ledger row 11 & limit bound from \
 computed'' & not an error but an update: the \(N=26\) certificate gives
 \(\lim U(N)/N\le0.47450945\) \\
 \end{longtable}
-}
 
 \subsection{Updates in the audited printing of edition 3.2 (1 December
 2026)}\label{updates-in-the-audited-printing-of-edition-3.2-1-december-2026}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0707}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1756}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2833}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4504}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0651}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1532}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2838}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4778}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 id
@@ -2411,8 +2412,15 @@ consistent with \(U(16)\ge8\) (error, fixed) \\
 U-3 & \hyperref[st:5.5]{Thm~5.5}, proof & ``Behrend--EHPS gives
 \(r_3(D)/D\ge\exp(-C\sqrt{\log D})\)'' & names the hypothesis: Behrend
 gives it for large \(D\) and every \(C>2\sqrt{2\log2}\) \\
+U-4 & \hyperref[st:5.8]{Prop.~5.8} & The reciprocal threshold
+\(\lceil\log_2m\rceil>1/\theta\) lacked the hypothesis \(\theta>0\). &
+The comparison uses \(1/\lceil\log_2m\rceil<\theta\) with \(c>0\) and
+eventually positive \(L\). For \(\theta=-1\), \(c=L=1\), \(m=3\), the
+old threshold holds and \(r_3(N)/r_3(N)=1\). Disjoint triples give
+\(r_3(N)\le N-\lfloor N/3\rfloor\le3N/4\) for \(N\ge8\), so the
+upper-bound hypothesis holds when \(\log N\ge4\), since
+\(e^{-1/\log N}\ge1-1/\log N\ge3/4\). \\
 \end{longtable}
-}
 
 E25 is recorded because the playbook's red-team table lists hallucinated
 references as an error class; the only defence was mechanical resolution
@@ -2479,7 +2487,6 @@ Lean 4.33.1 and the pinned formal-conjectures commit \texttt{72c0a46}.
 
 \textbf{Verifier commands behind §6.}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2237}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4125}}
@@ -2537,7 +2544,6 @@ open issues and errata &
 \texttt{python grok-\allowbreak{}dossier/\allowbreak{}tools/\allowbreak{}make\_\allowbreak{}open\_\allowbreak{}issues.\allowbreak{}py -\allowbreak{}-\allowbreak{}check}
 & no stale file \\
 \end{longtable}
-}
 
 \textbf{Full process.} How each class of claim was produced, checked,
 audited and cross-reviewed, what would refute it, and how to
@@ -2590,7 +2596,6 @@ artifacts that support each contribution. The \texttt{evidence} field of
 dates document the sequence of work in this repository. Worldwide
 priority requires a separate comparison with published work (§7).
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1633}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5512}}
@@ -2661,7 +2666,6 @@ bounds and proof strategies &
 \texttt{seats/\allowbreak{}PROVENANCE.\allowbreak{}md},
 \texttt{ERDOS\_\allowbreak{}142.\allowbreak{}md} \\
 \end{longtable}
-}
 
 The contributor record also lists DeepSeek as an owner-reported
 participant. Attribution of a specific theorem or certificate to
@@ -2693,7 +2697,6 @@ has an identifier so that later editions can mark it closed.
 \subsection{Open mathematical
 questions}\label{open-mathematical-questions}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0606}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2793}}
@@ -2767,7 +2770,6 @@ drafted
 (\texttt{neon4-\allowbreak{}dossier/\allowbreak{}upstream-\allowbreak{}proposal/\allowbreak{}}),
 not merged; it still uses \texttt{sorry} & \hyperref[st:5.19]{Prop.~5.19}--5.20 \\
 \end{longtable}
-}
 
 \subsection{Problems with the methods}\label{problems-with-the-methods}
 
@@ -2804,8 +2806,8 @@ edition)}\label{errors-bugs-and-holes-open-at-this-edition}
 \item
   \textbf{B2.} The source audit at this volume's build revision counts
   17 explicit \texttt{sorry} sites in 6 designated open or draft files,
-  including archived copies. It counts 0 such sites across 81 files in
-  its proved tier. That tier contains 828 theorem and lemma
+  including archived copies. It counts 0 such sites across 84 files in
+  its proved tier. That tier contains 894 theorem and lemma
   declarations. A source count and a kernel replay answer different
   questions. \hyperref[st:5.20]{Proposition~5.20} identifies the shared open assumption in
   the patched problem statement. Two of the eight quarantined
@@ -3138,7 +3140,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{ae12290b723ebd81cfcf7bad089233556026c4bd}. The source commit
+\texttt{37fe4749294bd4d9119511cc8ce0c6725175091b}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Table 5 (Grok certificates).}
@@ -3225,10 +3227,12 @@ identifies the input artifacts for this rendering.
   \texttt{65b5b84bad4c0dcf9c1364135a959a39d009ca443f4a933cb780ecb2128cea6b}
 \end{itemize}
 
-\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
-\texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
-\texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
-\texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with
+\textbf{Build environment.}
+\texttt{pandoc 3.\allowbreak{}6.\allowbreak{}4},
+\texttt{XeTeX 3.\allowbreak{}141592653-\allowbreak{}2.\allowbreak{}6-\allowbreak{}0.\allowbreak{}999996 (TeX Live 2025/\allowbreak{}dev/\allowbreak{}Debian)},
+\texttt{BibTeX 0.\allowbreak{}99d (TeX Live 2025/\allowbreak{}dev/\allowbreak{}Debian)},
+\texttt{Graphviz dot 2.\allowbreak{}42.\allowbreak{}4 (0)},
+\texttt{Python 3.\allowbreak{}13.\allowbreak{}5}. Rebuild with
 \texttt{python papers/\allowbreak{}suite/\allowbreak{}build.\allowbreak{}py}.
 
 

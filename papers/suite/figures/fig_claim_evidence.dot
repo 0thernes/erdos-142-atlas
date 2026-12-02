@@ -37,6 +37,8 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "L5.12" [fillcolor="#1b9e77", label="L5.12 (proved)"];
 "C5.4S" [fillcolor="#fdb863", label="C5.4S (partial)"];
 "C5.4S" -> "grok-dossier/lean-ci/proofs/GrokCor54.lean";
+"C5.4S" -> "grok-dossier/lean-ci/proofs/GrokMaxCardEnum.lean";
+"C5.4S" -> "grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable.lean";
 "T5.13" [fillcolor="#fdb863", label="T5.13 (partial)"];
 "T5.13" -> "grok-dossier/lean-core/GrokFinite.lean";
 "P5.14" [fillcolor="#d9d9d9", label="P5.14 (not formalizable now)"];
@@ -100,6 +102,8 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "grok-dossier/lean-ci/proofs/GrokCor54.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokCor59.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokFixedIndex.lean" [shape=component, fillcolor="#e8f0fe"];
+"grok-dossier/lean-ci/proofs/GrokMaxCardEnum.lean" [shape=component, fillcolor="#e8f0fe"];
+"grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokStatements.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokThm55.lean" [shape=component, fillcolor="#e8f0fe"];

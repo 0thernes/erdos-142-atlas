@@ -173,7 +173,15 @@ def rows() -> list[dict[str, str]]:
         "kind": "computer-assisted",
         "label": "computer-assisted",
         "evidence": "lab/saturation4_certificates/README.md; lab/saturation4_certificates/receipts.json; lab/saturation4_certificates/check_data.py; lab/saturation4_certificates/replay.py; lab/saturation4_certificates/proofs/",
-        "note": "Grok independently re-ran check_data.py --recount and digest-only replay.py on 1 December 2026 (US Pacific); both exited 0 (11 reflection counts and 21 witnesses; five DRUP formula/trace hashes match receipts). A full drat-trim/cake_lpr replay of the five archived traces was not run here (checkers not on PATH). The two CaDiCaL decisions excluding size <=12 on 45 sites and <=13 on 46 sites have no archived proof trace, as the lane README states. Historical priority is unverified. Not an r_4 bound.",
+        "note": "Grok independently re-ran check_data.py --recount and digest-only replay.py on 1 December 2026 (US Pacific); both exited 0 (11 reflection counts and 21 witnesses; five DRUP formula/trace hashes match receipts). The five archived traces now have a separate cake_lpr row (S4_DRUP). The two CaDiCaL decisions excluding size <=12 on 45 sites and <=13 on 46 sites have no archived proof trace, as the lane README states. Historical priority is unverified. Not an r_4 bound.",
+    })
+    out.append({
+        "id": "S4_DRUP",
+        "claim": "five archived s_4 DRUP traces are UNSAT: s4-25-atmost-8, s4-25-atmost-9-other, s4-26-atmost-9, s4-27-atmost-9, s4-33-atmost-11-other",
+        "kind": "cake_lpr",
+        "label": "verified",
+        "evidence": "lab/saturation4_certificates/proofs/; lab/saturation4_certificates/receipts.json; lab/saturation4_certificates/replay.py",
+        "note": "Grok independently re-ran replay.py --drat-trim/--cake-lpr on 1 December 2026 (US Pacific). All five traces printed 'VERIFIED UNSAT (two checkers)' and the process exited 0. Local checker SHA-256: drat-trim b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74, cake_lpr 688e465d65451c089fb6509785b4e929e8725d81e3cb1d689b3ec5c600f96ea9 (these differ from the lane README pins d1305faa... and 29e02af7...). This does not certify the s_4(45) and s_4(46) solver decisions, which have no archived traces, nor the Python census counts (see S4_CERTS). Not an r_4 bound.",
     })
     out.append({
         "id": "CUTOFF27_P54",
