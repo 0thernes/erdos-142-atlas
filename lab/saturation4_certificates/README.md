@@ -6,7 +6,7 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | \(s_4(n)\) | 13 | 14 | 14 | 15 | 15 | 16 | 16 | 16 | 16 | 16 |
 
-These ten rows continue [Neon's Rust census through 44](../../neon4-dossier/lab/results/saturation_s4_1_44.jsonl). At an uncovered site its branch-and-bound solver branches on selecting that site or completing a blocking triple. Every maximal extension must satisfy one of those choices. The [ten witnesses](intervals.json) passed independent checks for avoidance and for a progression upon adding each omitted site. A separate SAT encoding excluded size at most 12 on 45 sites and at most 13 on 46 sites with CaDiCaL 1.9.5. Those two solver decisions have no archived proof trace. Historical priority for the numerical results is unverified.
+These ten rows continue [Neon's Rust census through 44](../../neon4-dossier/lab/results/saturation_s4_1_44.jsonl). At an uncovered site its branch-and-bound solver branches on selecting that site or completing a blocking triple. Every maximal extension must satisfy one of those choices. The [ten witnesses](intervals.json) passed independent checks for avoidance and for a progression upon adding each omitted site. A separate SAT encoding excluded size at most 12 on 45 sites and at most 13 on 46 and 47 sites with CaDiCaL 1.9.5. The same two-million-conflict budget expired at length 48, cap 14. The [solver receipt](independent-decisions.json) distinguishes the three decisions from the inconclusive run. None of these four runs produced an archived proof trace. Historical priority for the numerical results is unverified.
 
 ## Multiplicity and reflection
 
@@ -48,6 +48,7 @@ Use Python 3.12 and python-sat 1.9.dev25. Run from the repository root. The Rust
 rustc -O neon4-dossier/rust/wave3_sat4_games.rs -o wave3
 ./wave3 sat4 45 54
 python lab/saturation4_certificates/check_data.py --recount
+python lab/saturation4_certificates/verify.py decide 47 13 --conflicts 2000000
 python lab/saturation4_certificates/replay.py --drat-trim /path/to/drat-trim --cake-lpr /path/to/cake_lpr
 python -m unittest discover -s lab/tests -p test_saturation4_projection.py
 (cd lean && lake build SaturationEndpoints && lake env leanchecker SaturationEndpoints)
