@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 from html.parser import HTMLParser
 from pathlib import Path
-from shutil import copy2, copytree
+from shutil import copy2, copytree, rmtree
 from urllib.parse import unquote, urlsplit
 
 
@@ -72,7 +72,12 @@ def check_links(root: Path, source_root: Path | None = None) -> tuple[int, int, 
 
 
 def assemble(root: Path, destination: Path, pages: dict) -> None:
-    # No recursive deletion. A fresh staging directory cannot retain stale pages.
+    # The staging directory is a build artifact, not tracked content, so a
+    # previous run's pages are removed before the new ones are written: a
+    # fresh staging directory cannot retain stale pages. Without this the
+    # second run of the build failed on an existing directory.
+    if destination.exists():
+        rmtree(destination)
     destination.mkdir(parents=True)
     for name, markup in pages.items():
         (destination / name).write_bytes(markup.encode("utf-8"))

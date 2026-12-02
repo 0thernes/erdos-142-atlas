@@ -1,0 +1,290 @@
+# Lean Source Index - Erdos #142 Atlas
+
+## What this index is
+
+A complete, deterministic inventory of every Lean source file in this repository: which Lake project owns it, which toolchain pins it, whether it reaches Mathlib or FormalConjectures, how many `theorem`/`lemma` declarations it contains, and where the real `sorry` holes are.
+
+Every count is computed on **comment-stripped** source. Lean comments (`--` to end of line, `/- ... -/` blocks including nested ones, `/-! ... -/` doc blocks) and string, character and raw-string literals are masked out before anything is counted, using the shared lexer `scripts/lean_source.py` that the CI fence audit (`scripts/lean_sorry_fence_audit.py`) also uses. A `sorry` mentioned in a docstring is therefore not a `sorry`; a `sorry` inside a string literal is not a `sorry`.
+
+## How to regenerate
+
+```
+python -B scripts/lean_index.py
+```
+
+The script is stdlib-only, needs neither Lean nor `lake`, and is deterministic: two runs produce byte-identical `docs/LEAN_INDEX.md` and `docs/LEAN_FENCE.tsv`. Rows are sorted by project, then by path; files that belong to no Lake project are listed last.
+
+## The claim this index supports
+
+> This index reports what the repository contains; it does not re-run the kernel.
+
+Read this as an inventory of the source tree, not as a proof of anything. A file listed with zero `sorry` here has not been elaborated, type-checked or kernel-checked by this script.
+
+## Summary
+
+| Metric | Value |
+| --- | --- |
+| `.lean` files indexed | 97 |
+| Lake projects | 3 |
+| Files in no Lake project | 45 |
+| `theorem` + `lemma` declarations | 1039 |
+| Files with at least one real `sorry` | 7 |
+| Real `sorry` occurrences | 62 |
+| Files importing Mathlib | 24 |
+| Files importing FormalConjectures | 1 |
+| Files using `native_decide` | 0 |
+| Files declaring a custom `axiom` | 0 |
+| Files using `admit` | 0 |
+| Files that could not be read | 0 |
+
+## Per-project summary
+
+| Project | Toolchain | Mathlib | Files | Declarations | `sorry` |
+| --- | --- | --- | --- | --- | --- |
+| `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 15 | 237 | 0 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 24 | 202 | 1 |
+| `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 13 | 117 | 0 |
+| _(no Lake project)_ | _(none)_ | yes | 45 | 483 | 61 |
+
+- `grok-dossier/lean-ci` requires: formal_conjectures
+- `lean` requires: none
+- `neon4-dossier/lean` requires: none
+
+## Per-file index
+
+| Path | Project | Toolchain | Declarations | `sorry` | Mathlib | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `grok-dossier/lean-ci/proofs/BehrendRounding.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 3 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokBeta3.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 9 | 0 | no | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokChallenges.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 0 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokCor54.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 53 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokCor59.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 4 | 0 | no | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokFV142A3.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 5 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokFV142Variants.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 6 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokFixedIndex.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 7 | 0 | no | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokLogConcave.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 8 | 0 | no | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnum.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 25 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 20 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokSandwichLower.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 8 | 0 | no | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokStatements.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 8 | 0 | yes | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokThm55.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 3 | 0 | no | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokU.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 78 | 0 | yes | in project dir; not a declared lake target |
+| `lean/BlockTransfer.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | in project dir; not a declared lake target |
+| `lean/CertificateGap.lean` | `lean` | `leanprover/lean4:v4.35.0` | 23 | 0 | no | in project dir; not a declared lake target |
+| `lean/Cutoff19Plateau.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | in project dir; not a declared lake target |
+| `lean/Cutoff22Induction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | in project dir; not a declared lake target |
+| `lean/Cutoff23Plateau.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | in project dir; not a declared lake target |
+| `lean/Cutoff27Period35.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | in project dir; not a declared lake target |
+| `lean/Cutoff27Period54.lean` | `lean` | `leanprover/lean4:v4.35.0` | 24 | 0 | no | in project dir; not a declared lake target |
+| `lean/CutoffWindow.lean` | `lean` | `leanprover/lean4:v4.35.0` | 17 | 0 | no | in project dir; not a declared lake target |
+| `lean/Debug.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lean/Erdos142Patched.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 1 | no | in project dir; not a declared lake target |
+| `lean/ExportG2Counter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lean/ExportProgressionClauses.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lean/FiniteFrontier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | in project dir; not a declared lake target |
+| `lean/G2SequentialCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | in project dir; not a declared lake target |
+| `lean/GapHistory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | in project dir; not a declared lake target |
+| `lean/IntervalLaws.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | in project dir; not a declared lake target |
+| `lean/IntervalMaximum.lean` | `lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | in project dir; not a declared lake target |
+| `lean/ProgressionClauses.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | in project dir; not a declared lake target |
+| `lean/SatPrefixCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | in project dir; not a declared lake target |
+| `lean/SaturationCensusCriterion.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
+| `lean/SaturationEndpoints.lean` | `lean` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | in project dir; not a declared lake target |
+| `lean/SaturationIncidence.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | in project dir; not a declared lake target |
+| `lean/VerifyAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lean/VerifyFiniteAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/NegativeTamperTest.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 16 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142/Core.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142/ExactWitnesses.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 3 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142/Reductions.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142/Saturation.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/Neon4Erdos142/TranscriptUnstudiedAudits.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 28 | 0 | no | in project dir; not a declared lake target |
+| `neon4-dossier/lean/VerifyAxioms.lean` | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `docs/research/HistoricalFindings.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/FV142BridgeA.lean` | _(none)_ | _(none)_ | 14 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/FV142BridgeB.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | _(none)_ | _(none)_ | 14 | 7 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean` | _(none)_ | _(none)_ | 12 | 1 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | _(none)_ | _(none)_ | 14 | 7 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `grok-dossier/lean-core/GrokFinite.lean` | _(none)_ | _(none)_ | 70 | 0 | no | not in any Lake project |
+| `grok-dossier/lean-core/GrokWitness.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `grok-dossier/lean-core/TamperMustFail.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `grok-dossier/tsotchke-lab/moonlab/RosenbergAP3.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/CutoffDoubling.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/CosetCounterexample.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/CosetRelaxation.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/FiveTerm.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/FiveTermIncrements.lean` | _(none)_ | _(none)_ | 26 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/OddCoordinates.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
+| `lab/atlas_review_20261130/CutoffDensity.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/atlas_review_20261130/CyclicDensity.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/atlas_review_20261130/FiveTermCutoffs.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/atlas_review_20261130/StrictPrefix28.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/comb042_replay/ReturnCone.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/comb042_replay/WalkRankings.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/cutoff22-23-55/Cutoff22Replay.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/cutoff22-future/BlockInduction.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/cutoff22-future/Compression.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
+| `lab/cutoff22-future/ReplayBlocks.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/cutoff22-lower/Period78.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
+| `lab/sparse_formal/FormulaAudit.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project; imports FormalConjectures; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `lab/sparse_formal/LocalWindows.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/sparse_formal/OneThreeDensity.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/witness211/Witness211.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/Opus142Bridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/Opus142Vacuity.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/Opus142Variants.lean` | _(none)_ | _(none)_ | 2 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/TamperMustFail.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean` | _(none)_ | _(none)_ | 1 | 1 | yes | not in any Lake project |
+| `opus-dossier/sources/openai_Progressions_Main.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `opus-dossier/sources/openai_Results_Basic.lean` | _(none)_ | _(none)_ | 13 | 0 | yes | not in any Lake project |
+| `opus-dossier/sources/openai_Results_Conclusions.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `opus-dossier/sources/openai_Results_Reciprocal.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | _(none)_ | _(none)_ | 57 | 40 | yes | not in any Lake project |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | _(none)_ | _(none)_ | 13 | 5 | no | not in any Lake project |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBTamper.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+
+## Every real `sorry`
+
+62 real `sorry` occurrence(s) in 7 file(s). Every one is listed below with its line number and the declaration that encloses it.
+
+| File | Line | Enclosing declaration | Recorded axiom status |
+| --- | --- | --- | --- |
+| `lean/Erdos142Patched.lean` | 160 | `theorem` `Erdos142Patched.erdos_142_patched` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `lab/cloud_replay_20261201/out/logs/VerifyAxioms.log`)_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 82 | `theorem` `FV142V.window_three_refereed` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt`)_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 93 | `theorem` `FV142V.window_three_of_raghavan` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 99 | `theorem` `FV142V.limsup_rankin` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 128 | `theorem` `FV142V.weakRatio_4096` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 183 | `theorem` `FV142V.three_noPowerLaw` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 188 | `theorem` `FV142V.three_noPolylog` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 194 | `theorem` `FV142V.three_noStretchedExp_outside` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean` | 176 | `theorem` `FV142A.exists_free_not_summable` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `grok-dossier/lean-ci/bridge_a3_scout_axioms.txt`)_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 82 | `theorem` `FV142V.window_three_refereed` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt`)_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 93 | `theorem` `FV142V.window_three_of_raghavan` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 99 | `theorem` `FV142V.limsup_rankin` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 128 | `theorem` `FV142V.weakRatio_4096` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 183 | `theorem` `FV142V.three_noPowerLaw` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 188 | `theorem` `FV142V.three_noPolylog` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 194 | `theorem` `FV142V.three_noStretchedExp_outside` | _not recorded by the repository_ |
+| `opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean` | 32 | `theorem` `OAI.Erdos3.manuscriptReciprocalProgressionTheorem` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 36 | `theorem` `LB.rd_eq_rO` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 95 | `theorem` `LB.LB_E004_maxCard_one` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 96 | `theorem` `LB.LB_E004_extremalNumber_one` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 97 | `theorem` `LB.LB_E004_disagree` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 102 | `theorem` `LB.LB_E005_opposite_regime` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 117 | `theorem` `LB.LB_E008_r3_100` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 118 | `theorem` `LB.LB_E008_r3_150` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 121 | `theorem` `LB.LB_V001_r3_211` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 122 | `theorem` `LB.LB_V002_r3_212` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 124 | `theorem` `LB.LB_V003_szekeres_lower` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 125 | `theorem` `LB.LB_V003_szekeres_122` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 126 | `theorem` `LB.LB_V004_frontier` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 128 | `theorem` `LB.LB_V005_pegg_false` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 132 | `theorem` `LB.LB_D001_fb_subadditive` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 137 | `theorem` `LB.LB_D002_upper` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 141 | `theorem` `LB.LB_D003_roth_escape` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 146 | `theorem` `LB.LB_D004_upper` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 152 | `theorem` `LB.LB_D005_upper` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 158 | `theorem` `LB.LB_D006_upper` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 164 | `theorem` `LB.LB_D007_beta4_22` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 168 | `theorem` `LB.LB_D008_beta4_23_26` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 171 | `theorem` `LB.LB_D011_steps13` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 172 | `theorem` `LB.LB_D011_n5` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 175 | `theorem` `LB.LB_L001_mono` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 176 | `theorem` `LB.LB_L001_succ` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 177 | `theorem` `LB.LB_L001_subadd` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 180 | `theorem` `LB.LB_L002_lemmaG` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 186 | `theorem` `LB.LB_L003_dyadic_criterion` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 198 | `theorem` `LB.LB_L004_weak_ratio` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 202 | `theorem` `LB.LB_L005_threshold` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 215 | `theorem` `LB.LB_L007_rv_equiv` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 218 | `theorem` `LB.LB_L008_digit_product` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 221 | `theorem` `LB.LB_L010_no_power_law` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 224 | `theorem` `LB.LB_L010_no_polylog` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 231 | `theorem` `LB.LB_F001_bridgeA` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 234 | `theorem` `LB.LB_F002_bridgeB` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 236 | `theorem` `LB.LB_F003_maxCard_eq_rO` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 238 | `theorem` `LB.LB_F004_roth_bridge` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 243 | `theorem` `LB.LB_F005_behrend_sharp` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 272 | `theorem` `LB.LB_B001_window_lower` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 20 | `theorem` `LB.LB_F007_paper_implies_lean` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 24 | `theorem` `LB.LB_F007_infinitely_many_j` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 28 | `theorem` `LB.LB_F013_555tery` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 52 | `theorem` `LB.LB_T001_upper_of_unsat` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 61 | `theorem` `LB.LB_T003_density_of_affine` | _not recorded by the repository_ |
+
+## Files not in any Lake project
+
+45 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+
+| Path | Declarations | `sorry` | Mathlib | Compiled by |
+| --- | --- | --- | --- | --- |
+| `docs/research/HistoricalFindings.lean` | 4 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/FV142BridgeA.lean` | 14 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/FV142BridgeB.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 14 | 7 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean` | 12 | 1 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 14 | 7 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `grok-dossier/lean-core/GrokFinite.lean` | 70 | 0 | no | _not referenced by a CI driver_ |
+| `grok-dossier/lean-core/GrokWitness.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `grok-dossier/lean-core/TamperMustFail.lean` | 1 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `grok-dossier/tsotchke-lab/moonlab/RosenbergAP3.lean` | 5 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/CutoffDoubling.lean` | 2 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/CosetCounterexample.lean` | 11 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/CosetRelaxation.lean` | 8 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/FiveTerm.lean` | 12 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/FiveTermIncrements.lean` | 26 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/OddCoordinates.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/atlas_review_20261130/CutoffDensity.lean` | 5 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/atlas_review_20261130/CyclicDensity.lean` | 8 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/atlas_review_20261130/FiveTermCutoffs.lean` | 14 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/atlas_review_20261130/StrictPrefix28.lean` | 9 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/comb042_replay/ReturnCone.lean` | 5 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/comb042_replay/WalkRankings.lean` | 7 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/cutoff22-23-55/Cutoff22Replay.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/cutoff22-future/BlockInduction.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/cutoff22-future/Compression.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
+| `lab/cutoff22-future/ReplayBlocks.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/cutoff22-lower/Period78.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
+| `lab/sparse_formal/FormulaAudit.lean` | 9 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `lab/sparse_formal/LocalWindows.lean` | 4 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/sparse_formal/OneThreeDensity.lean` | 24 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/witness211/Witness211.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | 0 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/Opus142Bridge.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/Opus142Vacuity.lean` | 12 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/Opus142Variants.lean` | 2 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/TamperMustFail.lean` | 1 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean` | 1 | 1 | yes | _not referenced by a CI driver_ |
+| `opus-dossier/sources/openai_Progressions_Main.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `opus-dossier/sources/openai_Results_Basic.lean` | 13 | 0 | yes | _not referenced by a CI driver_ |
+| `opus-dossier/sources/openai_Results_Conclusions.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `opus-dossier/sources/openai_Results_Reciprocal.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 57 | 40 | yes | _not referenced by a CI driver_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 13 | 5 | no | _not referenced by a CI driver_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBTamper.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+
+## Limits
+
+- This is a **static lexical scan**, not a kernel run. Nothing here was elaborated, type-checked, or replayed by the Lean kernel.
+- A file listed as clean (no `sorry`, no custom `axiom`, no `native_decide`) may still fail to compile. Absence of `sorry` is a necessary, not a sufficient, condition for a checked proof.
+- A `sorry` that is not visible to this scan - for example one introduced by a macro, a `variable` elaboration, or a syntax extension Lean can only resolve by elaborating - would not be reported. The scan reads source text, not the elaborated term.
+- Declaration counting is lexical: a `theorem` or `lemma` written at the start of a line is counted, and `example` statements are not counted as declarations. Macro-generated declarations are not counted.
+- The enclosing declaration of a `sorry` is resolved with an indentation stack, so it is the innermost declaration open at that point. It is a good approximation, not a parse.
+- Toolchain versions are read from each project's `lean-toolchain` file. They say which compiler the project pins, not which compiler was actually available when the recorded results were produced.
+- Recorded axiom status is only what the repository already wrote down, in `*.log` / `*.txt` evidence files. A declaration with no recorded report is marked *not recorded*, which is not the same as *axiom-free*.
+
+## Provenance
+
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 97 files.
+- Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
+- Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
