@@ -10,12 +10,13 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | derived | · | 1 | · | · | · | · | · | 1 |
 | empirical | 1 | · | · | · | · | · | · | 1 |
 | entropy | 1 | · | · | · | · | · | · | 1 |
-| exact | 25 | 5 | 1 | 6 | 1 | · | 5 | 43 |
-| exact and two-sided | 2 | · | · | · | · | · | · | 2 |
+| exact | 25 | 5 | 1 | 7 | 1 | · | 5 | 44 |
+| exact and two-sided | 3 | · | · | · | · | · | · | 3 |
 | exact asymptotic | · | · | · | · | 1 | · | 1 | 2 |
 | exact in restricted family | 2 | · | · | · | · | · | · | 2 |
 | exact relaxation | 1 | · | · | · | · | · | · | 1 |
 | exact separation threshold | 1 | · | · | · | · | · | · | 1 |
+| exact-dichotomy | · | · | · | 1 | · | · | · | 1 |
 | exact-partial | · | · | · | · | 1 | · | · | 1 |
 | finite ratio | 3 | · | · | · | · | · | · | 3 |
 | finite relaxation | · | 1 | · | · | · | · | · | 1 |
@@ -26,7 +27,7 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | numerical | 1 | · | · | · | · | · | · | 1 |
 | open | · | · | · | · | · | · | 1 | 1 |
 | sandwich | 1 | · | · | 2 | · | · | · | 3 |
-| separation | · | · | · | 2 | · | · | · | 2 |
+| separation | · | · | · | 3 | · | · | · | 3 |
 | strength-note | · | 1 | · | · | · | · | · | 1 |
 | theorem | · | · | · | · | 3 | · | 5 | 8 |
 | two-sided | 11 | 3 | · | · | · | · | · | 14 |

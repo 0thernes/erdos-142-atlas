@@ -1,6 +1,6 @@
 # Open Problems, Errata and Risk Register for Erdős #142 and Its Atlas: A Research Agenda
 
-*Erdős #142 Atlas paper series, P5 (atlas release v0.14.0)*
+*Erdős #142 Atlas paper series, P5 (atlas release v0.15.0)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** Everything that is still open, wrong or risky, written as a research agenda: open mathematical questions with what is known, every erratum with its status, every conflict between seats with its decision, and the risks to the evidence. Nothing here is hidden or closed by fiat.
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.14.0: 33 sweep items, 33 consolidated errata, 53 distinct conflicts, 625 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.15.0: 33 sweep items, 34 consolidated errata, 53 distinct conflicts, 631 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -36,13 +36,13 @@ a judgement, not a measurement.
 | B | Q5 | decay rate of $`\beta_3(D)`$ | ties the bounded-difference model to $`r_3`$ quantitatively | prove a two-sided bound sharper than \[P1, Thm 5.5\] |
 | B | Q6 | $`\lim U(N)/N`$ for round-2 Sherali–Adams | quantifies the strongest relaxation computed | narrowed to $`[6/13,\,123372457/260000000]`$ (width under $`0.013`$) via kernel-checked `SheraliAdamsBarrier.sa2_full_six_thirteenths` ($`U_{\text{full}}(N)\ge 6N/13`$) and $`N=26`$ dual |
 | B | Q2 | is $`\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P`$ for $`D\ge13`$? | would reduce the ladder to cyclic caps | confirmed through $`D=64`$ by exact $`\beta_3(52\text{--}64)=14/65`$ (`lab/cutoff52-64/`, `lean/Cutoff52Plateau.lean`); general proof and $`D\ge65`$ remain open |
-| B | Q9 | infinitely many failures of top-coefficient log-concavity? | structural fact about AP-free families | extend Table 6 beyond $`N=92`$ with two counters |
+| B | Q9 | infinitely many failures of top-coefficient log-concavity? | structural fact about AP-free families | failures at 58, 59, 63, 64, 65, 74; passes across $`75\le N\le96`$ (dual-verified through 86; 87–96 single-implementation Neon OpenMP, tracked in OI24); next: independent replay of 87–96 and jump points $`N\ge97`$ |
 | B | Q15 | a non-vacuous formal statement of \#142 accepted upstream | makes the problem formally well posed | revise the patch in `neon4-dossier/upstream-proposal/` |
-| C | Q3, Q4 | $`\beta_3(52\text{--}64)`$, $`\beta_4(27\text{--}34)`$, and $`\beta_5(25\text{--}26)`$ | bounded-difference densities | **Q3 and Q4a closed (`computer-assisted` + 5-kernel Lean):** $`\beta_3(52\text{--}64)=14/65`$ (sharp intercept 466; `lab/cutoff52-64/`, `lean/Cutoff52Plateau.lean`), $`\beta_4(27\text{--}34)=2/5`$ (sharp intercept 32; `lab/cutoff27-34/`, `lean/Cutoff27Plateau.lean`); **Q4b tightened:** $`5/9\le\beta_5(25\text{--}26)\le 3/5`$ (sharp intercept 38, zero checkpoints; `lab/cutoff5-25/`, `lean/Cutoff5_25.lean`). Next open cutoffs: $`D=65`$ ($`k=3`$), $`D=35`$ ($`k=4`$), and narrowing $`[5/9,3/5]`$ ($`k=5`$). |
+| C | Q3, Q4 | $`\beta_3(52\text{--}64)`$, $`\beta_4(27\text{--}34)`$, $`\beta_5(25\text{--}26)`$, and $`\beta_6(7\text{--}11)`$ | bounded-difference densities | **Q3, Q4a, and $`k=6`$ through $`D=10`$ closed (`computer-assisted` + 5-kernel Lean):** $`\beta_3(52\text{--}64)=14/65`$ (sharp intercept 466; `lab/cutoff52-64/`, `Cutoff52Plateau`), $`\beta_4(27\text{--}34)=2/5`$ (sharp intercept 32; `lab/cutoff27-34/`, `Cutoff27Plateau`), and $`\beta_6(7\text{--}10)=28/41, 277/412, 75/112, 17/26`$ (`lab/zig_dflow_frontier/`, `HigherCutoffsFrontier`); **Q4b tightened:** $`5/9\le\beta_5(25\text{--}26)\le 3/5`$ (`lab/cutoff5-25/`, `Cutoff5_25`), and $`13/20\le\beta_6(11)\le 15/23`$. Next open cutoffs: $`D=65`$ ($`k=3`$), $`D=35`$ ($`k=4`$), narrowing $`[5/9,3/5]`$ ($`k=5`$), and $`D=11`$ ($`k=6`$). |
 | C | Q8 | $`L_2(n)`$ for $`n\ge18`$; rational $`L_2(17)=8`$ | finite values | memory-bounded SDP on a larger machine |
 | C | Q10 | $`\lim s_3(N)/\sqrt N`$; order of $`s_4(N)`$ | saturation constant | extend the exact table past $`n=65`$ |
-| C | Q12 | $`r_3(212)\in\{43,44\}`$ | one exact value | Ergezer’s hard pocket (Ergezer 2026); 2 Dec 128-cube `march_cu` farm ended undecided (`0/128` cubes decided; `cake_lpr`-verified cube cover; `grok-dossier/lab/r3_212/cnc-20261202/`) |
-| C | Q13, Q14 | Heisenberg groups $`H_m`$, $`m>4`$; Maker–Breaker $`k\ge5`$ | small structures | **Q13 at $`m=5`$ closed self-contained:** $`\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42`$ (`lean/HeisenbergH5.lean` 155-plane $`+606>0`$ double counting + 128.98B-node Rust 10-plane and dual Rust/Go 11-plane exhaustion in `lab/heisenberg_h5/`); all 11 order-64 abelian controls (`lab/z64_control/`) and Maker–Breaker 3-AP (`lean/MakerBreaker3AP.lean`) complete; next: $`H_7`$ and Maker–Breaker $`k\ge5`$ |
+| C | Q12 | $`r_3(212)\in\{43,44\}`$ | one exact value | Ergezer’s hard pocket (Ergezer 2026); 43-site model verified (`model-replay.json`), Dec 2 128-cube C&C run undecided (0/128 cubes solved, `grok-dossier/lab/r3_212/cnc-20261202/`) |
+| C | Q13, Q14 | Heisenberg groups $`H_m`$, $`m>4`$; $`(\mathbb Z/4)^n`$ ($`n\ge4`$); Maker–Breaker $`k\ge4`$ | small structures | **Q13 at $`m=5`$ closed self-contained:** $`\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42`$ (`lean/HeisenbergH5.lean`, `lab/heisenberg_h5/`); all 11 order-64 abelian controls (`lab/z64_control/`, 8/11 in Lean incl. `Exponent4GroupBound` + infinite $`(\mathbb Z/4)^n`$ dichotomy `Z4RankObstruction`, order-256 $`120\le\alpha_4((\mathbb Z/4)^4)\le135`$) and Maker–Breaker 3-AP (`lean/MakerBreaker3AP.lean`) complete; Maker–Breaker 4-AP (`13/17`, C) and 5-AP (`>23`, C) remain computational. Next: exact $`\alpha_4((\mathbb Z/4)^4)`$, $`H_7`$, Lean proofs for Maker–Breaker 4-AP, and exact thresholds for $`k\ge5`$ |
 
 Open mathematical questions, ranked within three tiers. Q-numbers follow
 \[P1\].
@@ -79,9 +79,9 @@ not yet worked. Table 2 and Figure 1 give the counts.
 | part               | items | closed | handed off | open | unknown | not closed at v0.3.7 |
 |--------------------|-------|--------|------------|------|---------|----------------------|
 | sweep items        | 33    | 19     | 11         | 3    | —       | 29                   |
-| errata             | 33    | 28     | 5          | 0    | —       | 16                   |
+| errata             | 34    | 29     | 5          | 0    | —       | 16                   |
 | conflicts (unique) | 53    | 51     | 2          | 0    | —       | 39 (6 counted twice) |
-| findings rows      | 625   | 237    | —          | 387  | 1       | 376                  |
+| findings rows      | 631   | 243    | —          | 387  | 1       | 376                  |
 | Alex-only actions  | 8     | 0      | 0          | 8    | —       | 8                    |
 
 Register parts at this build against the v0.3.7 baseline. Closed =
@@ -105,7 +105,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/7758e20a73540f5f42881b3e811824ff72dabb86/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -207,6 +207,7 @@ only once committed.
 | E31 | 0.3.7 | fixed | Owner of scripts/redact_akia_literal.py | fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | 0.3.7 | fixed | Neon lane | fixed at f7ae8aa: WAVE7 and neon4-dossier outputs aligned to exact gap-free N = 1..96 log-concavity census (70..92 + 93..96) (OI30) |
 | E33 | 0.9.0 | fixed | Opus/Antigravity lane; Grok | GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 \< 17/2 is false; kernel-proved and repaired via GrokU.UFul… |
+| E34 | 0.14.0 | fixed | Antigravity/Neon lane | lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False… |
 
 Consolidated errata and their status. Source:
 `grok-dossier/errata_status.tsv`.
@@ -384,7 +385,7 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`746301a0aa7c41e8d19c72f0148828fbc23780f2`. The source commit identifies
+`7758e20a73540f5f42881b3e811824ff72dabb86`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
@@ -392,7 +393,7 @@ the input artifacts for this rendering.
 - `grok-dossier/open_issues_sweep.tsv`\
   `79e435bfb1ddea049b68bcd0c16e56f8ca64f83659fe37cfc9b40bcb3aed2956`
 - `grok-dossier/errata_status.tsv`\
-  `5b78b20c61e3f552211a328ed923fa0bbebf2b30657f705eb2f55d1ca5c82b8d`
+  `bca2d0a84184081fb8f67cced6201a6ae5f4cab026ef581ef88d6f9b3b0fc9b8`
 - `grok-dossier/alex_only.tsv`\
   `e36af10beed9e69c1b027dc01ba9b58d3f3c6c103ef9abadce2d521d6132eaf7`
 - `grok-dossier/resolutions.tsv`\
@@ -400,15 +401,15 @@ the input artifacts for this rendering.
 - `seats/CONFLICTS.tsv`\
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`\
-  `7213402c960719f4510d40b5e07c1cac90f1e23614bb4a96a30e7cd131ea5d80`
+  `bb27ef20262b71d2a3dbe639a74bc894b1723760b5413b0fb61bd7a73a5290e0`
 
 **Generators.**
 
 - `grok-dossier/tools/make_open_issues.py`\
   `98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159`
 - `papers/suite/tools/suite_data.py`\
-  `f1238f1a863117fb478e7c69fc28a0d3d857d8a7cd72f98379cb5dc699147d6c`
+  `4086be5c13a411a4d569fa2de0c7827afb4e288aaaf9c39723b5f62ede34d68a`
 
-**Build environment.** `pandoc 3.9`, `Tectonic 0.17.0`,
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.

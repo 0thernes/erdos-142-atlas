@@ -2,13 +2,13 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 
 | directory | files |
 |---|---|
-| `lab` | 414 |
+| `lab` | 425 |
 | `research_notes` | 343 |
 | `erdos142-opus-computation` | 304 |
 | `grok-dossier` | 304 |
 | `neon4-dossier` | 214 |
-| `papers` | 164 |
-| `lean` | 80 |
+| `papers` | 166 |
+| `lean` | 85 |
 | `(root files)` | 77 |
 | `docs` | 65 |
 | `scripts` | 64 |
