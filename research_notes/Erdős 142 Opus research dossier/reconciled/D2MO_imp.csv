@@ -1,0 +1,31 @@
+id,file,location,class,severity,problem,fix,effort,change_kind
+D2MO-I-001,mcode-lab/probe/mcode_roth_escape.py,stage B L170; docstring L25; PERIOD_MAX L45,hole,medium,Null caps are skipped silently; Stage C docstring describes an unrun sweep; layout points to probe/reference and probe/results,Record unresolved periods in the JSON; add a resolver for the vendored layout; fix the docstring,S,edit
+D2MO-I-002,mcode-lab/results/roth_caps_cache.json,"keys 53,55,56,57,58,59,177",gap,medium,Seven null entries,"Fill 53,55,56,57,58,59 with 11,11,11,12,11,12 (own search and OEIS A304884); keep 177 null with a note",S,generate
+D2MO-I-003,seats/mcode.md,L24-26,error,medium,"'exactly for 59 periods' (52 resolved, 7 null)",Write '52 of 58 periods in 3..60; period 177 unresolved',S,edit
+D2MO-I-004,seats/mcode-report.md,L37,error,medium,'computed exactly for 59 periods',Same correction,S,edit
+D2MO-I-005,seats/mcode-report.md,L29,error,medium,"alpha_{5,6} row: first progression difference 34 (true 7)",Replace by 7,S,edit
+D2MO-I-006,seats/mcode-report.md,"L119 and L135 (MC19, MCC11)",error,high,Certified wall stated as at least 212; r_3(212) is not proved,State 211 and cite arXiv:2606.04016 as supporting evidence only,S,edit
+D2MO-I-007,seats/mcode-report.md,L122 (MC22),issue,low,"Triple list omits (2,13,14)",Add it or say 'at least five',S,edit
+D2MO-I-008,seats/mcode-report.md,L116 (MC16),issue,low,'28 portals' is stale; the file has 88,Update,S,edit
+D2MO-I-009,seats/mcode.md,L37-45,conflict,medium,Constraint contradicts what the integration scripts do,Reword or stop editing shared files,S,edit
+D2MO-I-010,seats/mcode.md; seats/mcode-report.md,model line,issue,low,M3.1-Flash against MiniMax 3.1 Pro elsewhere,Record the exact model ID and version once,S,edit
+D2MO-I-011,scripts/gen_tables.py (generates FINDINGS.tsv),"MC03, MC08, MC13, MC24 statuses",error,low,Status values stale: MC03 closure exists; MC08 fixed in ATLAS; MC13 fixed by requirements.txt,"Update statuses in the generator, not in the TSV",S,edit
+D2MO-I-012,mcode-lab/probe/mcode_selftest.py,L14,bug,medium,Path still points to probe/reference/certificates.json,Use the layout detection of mcode_verify.py,S,edit
+D2MO-I-013,mcode-lab/probe/mcode_rk.py; mcode_classify.py; mcode_conflict.py; mcode_frontier.py; mcode_results.py,REFERENCE and RESULTS constants,bug,medium,Directories absent in the committed layout,One resolver module imported by all scripts,M,edit
+D2MO-I-014,mcode-lab/probe/mcode_results.py,"L90, L120",error,medium,Embeds the false finite-N inequality in the residual-gap list,"Replace by r_k(N) <= (1+D/N) alpha_{k,D} N",S,edit
+D2MO-I-015,mcode-lab/RESULTS.json,"documented, absent",gap,low,Verifier output named in the docs does not exist,Generate and commit it with its hash,S,generate
+D2MO-I-016,mcode-lab/results/frontier.json,whole file,issue,low,"Certificate flags, state counts and the cyclic-cap table were dropped",Emit them from stage 2 or restore the previous parts,S,generate
+D2MO-I-017,mcode-lab/probe/mcode_alpha.py,L21-31 docstring,error,low,Routes called mutually independent; M2 and M3 share code,Reword,S,edit
+D2MO-I-018,mcode-lab/probe/mcode_alpha.py and 7 other probe files,line 2 copyright,concern,medium,Personal name in a public file,Neutral copyright line,S,edit
+D2MO-I-019,mcode-lab/WHITE_PAPER_Erdos142.md,author block L5,concern,medium,"Personal name, place and an ORCID pattern in a public document",Use 'the repository owner' or remove,S,edit
+D2MO-I-020,"mcode-lab/probe/ (nine one-off scripts: _patch_ledger, _patch_paper2, _patch_paper3, _split_claims_table, _fix_pagecount, mcode_seat, mcode_integrate, mcode_atlas_section, mcode_fix_conflicts)",hard-coded absolute paths,issue,medium,Drive-letter paths; five act on another repository,"Move to an archive folder with a README, or delete after review",S,move
+D2MO-I-021,mcode-lab/WHITE_PAPER_Erdos142.md,L132 (Table 1),error,high,"alpha_{5,5}=4/5",2/3,S,edit
+D2MO-I-022,mcode-lab/WHITE_PAPER_Erdos142.md,"L88-89, L238-239",error,medium,(F1) threshold wrong for even p; labels (F1)/(F2) defined twice,D >= floor(p/2); rename the second pair,S,edit
+D2MO-I-023,mcode-lab/probe/test_mcode_alpha.py,module,hole,medium,"No test of Roth caps, tightness or headline values; the Lean theorem in a comment is not identified",Add tests that compare against an independent exhaustive search for p<=40 and the six headline densities; cite the Lean file,M,add
+D2MO-I-024,mcode-lab/notes/pollard_codex_transcription.md,whole,gap,low,Only the Theorem 1 passage was compared by us,Add a rendered-page comparison log,S,add
+D2MO-I-025,opus-dossier/MANIFEST.sha256,whole,issue,medium,Stale hash for DOSSIER_ROUND3.md; 9 tracked files missing,Regenerate,S,generate
+D2MO-I-026,opus-dossier/DOSSIER_ROUND3.md,TRUSTED_BUILD_PLACEHOLDER; APAP_PLACEHOLDER; two e-mail-like strings,issue,medium,Placeholders and personal strings in a public ledger,Replace or delete,S,edit
+D2MO-I-027,opus-dossier/DOSSIER_ROUND3.md,G78 L106,gap,low,No run log behind the memory claim,Attach counters and the command,S,add
+D2MO-I-028,AGENTS.md,L39,issue,low,"'Certified by an independent route (MCode seat, MC04/MCB04)' cites ids that do not carry the claim",Cite MCB04 for D=14..16 and the Codex certificates for the rest,S,edit
+D2MO-I-029,seats/mcode-report.md,end of section 11,concern,low,'Independent re-derivation' of an audit the seat had read,Say 'second derivation',S,edit
+D2MO-I-030,mcode-lab/probe/mcode_atlas_section.py; mcode_integrate.py; mcode_seat.py,generator text,error,low,Embedded text still says 59 periods; a rerun would rewrite the corrected registers,Fix the strings or delete the scripts,S,edit

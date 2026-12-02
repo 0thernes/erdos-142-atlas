@@ -1,0 +1,42 @@
+[
+ {
+  "name": "Z4^3 k=4",
+  "supports": 448,
+  "status": 0,
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "obj": 36,
+  "dual_bound": -35.99999999999994,
+  "gap": 0.0,
+  "seconds": 0.9
+ },
+ {
+  "name": "Z8^2 k=4",
+  "supports": 1632,
+  "status": 0,
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "obj": 28,
+  "dual_bound": -28.000000000000387,
+  "gap": 0.0,
+  "seconds": 92.7
+ },
+ {
+  "name": "H4 k=4",
+  "supports": 832,
+  "status": 0,
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "obj": 32,
+  "dual_bound": -32.0000000000001,
+  "gap": 0.0,
+  "seconds": 28.2
+ },
+ {
+  "name": "H4 k=5",
+  "supports": 512,
+  "status": 0,
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "obj": 48,
+  "dual_bound": -48.00000000000234,
+  "gap": 0.0,
+  "seconds": 0.3
+ }
+]

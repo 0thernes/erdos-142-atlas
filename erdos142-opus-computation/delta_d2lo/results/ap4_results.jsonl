@@ -1,0 +1,4 @@
+{"status": "ACCEPTED", "D": 25, "p": 11, "q": 27, "first": 88, "stride": 13, "cap": 166, "rows": 1986, "visits": 702973950, "leaves": 2123, "max_score_seen": 166, "max_row_label": 110, "threads": 16, "wall_seconds": 27.62, "why": ""}
+{"status": "ACCEPTED", "D": 24, "p": 11, "q": 27, "first": 96, "stride": 13, "cap": 166, "rows": 12079, "visits": 783566363, "leaves": 14428, "max_score_seen": 166, "max_row_label": 115, "threads": 16, "wall_seconds": 30.75, "why": ""}
+{"status": "ACCEPTED", "D": 23, "p": 11, "q": 27, "first": 100, "stride": 13, "cap": 166, "rows": 154591, "visits": 1072566147, "leaves": 187904, "max_score_seen": 166, "max_row_label": 117, "threads": 16, "wall_seconds": 41.54, "why": ""}
+{"status": "ACCEPTED", "D": 22, "p": 16, "q": 39, "first": 112, "stride": 13, "cap": 236, "rows": 1130075, "visits": 811806470, "leaves": 1654840, "max_score_seen": 236, "max_row_label": 190, "threads": 16, "wall_seconds": 33.18, "why": ""}

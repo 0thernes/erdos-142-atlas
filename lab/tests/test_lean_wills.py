@@ -45,6 +45,11 @@ SOURCES = {
     "owner-action": "grok-dossier/alex_only.tsv",
     "round6": "grok-dossier/ROUND6_PROGRESS.md",
     "paper-risk": "papers/suite/p5/src/05_risks.md",
+    "conflict": "seats/CONFLICTS.tsv",
+    "lean-missing": "grok-dossier/lean-coverage/missing_inventory.tsv",
+    "resolution": "grok-dossier/resolutions.tsv",
+    "conflict-proposed": "grok-dossier/CONFLICTS_PROPOSED.tsv",
+    "finding-proposed": "grok-dossier/FINDINGS_PROPOSED.tsv",
 }
 
 
@@ -137,6 +142,26 @@ class LeanWillTests(unittest.TestCase):
         self.assertGreater(len(traces), 300, "the SAT archive was not read")
         for row in traces:
             self.assertIn(row["status"], ("verified", "unverified"))
+
+    def test_the_conflict_register_is_covered(self) -> None:
+        """A conflict is one of the ten classes, so the conflict register is in."""
+        rows, _ = LW.collect()
+        conflicts = [r for r in rows if r["kind"] == "conflict"]
+        source = LW.read_tsv_loose(ROOT / "seats" / "CONFLICTS.tsv")
+        self.assertEqual(len(source), len(conflicts))
+        for row in conflicts:
+            self.assertTrue(row["next"].startswith(("apply", "decide", "keep")),
+                            "conflict %s has no usable disposition" % row["id"])
+
+    def test_every_unsettled_proposed_row_carries_its_move(self) -> None:
+        """A row another lane proposed but did not merge is still an open item."""
+        rows, _ = LW.collect()
+        for kind in ("conflict-proposed", "finding-proposed", "lean-missing", "resolution"):
+            subset = [r for r in rows if r["kind"] == kind]
+            self.assertTrue(subset, "the ledger no longer covers %s" % kind)
+            for row in subset:
+                self.assertTrue(row["next"].strip(),
+                                "%s row %s has no disposition" % (kind, row["id"]))
 
     def test_bound_actions_use_the_named_source_and_evidence_status(self) -> None:
         row = {"shape": "power of a logarithm", "source": "Lemma 3", "label": "unverified"}

@@ -1,0 +1,181 @@
+{
+ "_author": "Prepared for the user by claude-sonnet-5-5 (delta update, reader papers-white), 2026-12-01 PT.",
+ "_banner": "AI-assisted working document, not peer-reviewed.",
+ "_seconds": 61.5,
+ "closure_D19_8_27": {
+  "D": 19,
+  "k": 3,
+  "max_score": 104,
+  "p": 8,
+  "q": 27,
+  "relaxations": 33380,
+  "seconds": 0.05,
+  "states": 32269,
+  "status": "CLOSED"
+ },
+ "closure_D26_8_27": {
+  "D": 26,
+  "k": 3,
+  "max_score": 104,
+  "p": 8,
+  "q": 27,
+  "relaxations": 26094,
+  "seconds": 0.04,
+  "states": 26094,
+  "status": "CLOSED"
+ },
+ "closure_D26_control_5_19": {
+  "D": 26,
+  "k": 3,
+  "max_score": null,
+  "p": 5,
+  "q": 19,
+  "relaxations": 454656,
+  "seconds": 0.88,
+  "states": 504386,
+  "status": "LIMIT"
+ },
+ "closure_D52_11_48": {
+  "D": 52,
+  "k": 3,
+  "max_score": null,
+  "p": 11,
+  "q": 48,
+  "relaxations": 12013568,
+  "seconds": 39.32,
+  "states": 14001585,
+  "status": "LIMIT"
+ },
+ "cyclic_capacities_halbeisen_definition": {
+  "cap_3_Z13": [
+   4,
+   81,
+   "EXACT",
+   0.0
+  ],
+  "cap_3_Z19": [
+   6,
+   444,
+   "EXACT",
+   0.0
+  ],
+  "cap_3_Z27": [
+   8,
+   7184,
+   "EXACT",
+   0.0
+  ],
+  "cap_3_Z28": [
+   8,
+   3480,
+   "EXACT",
+   0.0
+  ],
+  "cap_3_Z29": [
+   8,
+   8425,
+   "EXACT",
+   0.1
+  ],
+  "cap_3_Z37": [
+   10,
+   59699,
+   "EXACT",
+   0.4
+  ],
+  "cap_3_Z39": [
+   10,
+   127261,
+   "EXACT",
+   1.0
+  ],
+  "cap_3_Z52": [
+   12,
+   1265284,
+   "EXACT",
+   11.4
+  ],
+  "cap_3_Z7": [
+   3,
+   9,
+   "EXACT",
+   0.0
+  ],
+  "cap_5_Z25": [
+   16,
+   53085,
+   "EXACT",
+   0.1
+  ],
+  "cap_5_Z27": [
+   15,
+   197194,
+   "EXACT",
+   0.6
+  ]
+ },
+ "enum_D19_8_27_level_mode": {
+  "D": 19,
+  "count_at_last_length": 140,
+  "first_length_at_max": 14,
+  "k": 3,
+  "last_nonempty_length": 3000,
+  "max_layer": 1311,
+  "max_score": null,
+  "max_score_seen": 104,
+  "mode": "dom",
+  "p": 8,
+  "q": 27,
+  "seconds": 0.26,
+  "status": "LIMIT",
+  "total_incl_empty": 486057
+ },
+ "enum_D26_control_5_19_must_not_close": {
+  "D": 26,
+  "count_at_last_length": 210602,
+  "first_length_at_max": 68,
+  "k": 3,
+  "last_nonempty_length": 81,
+  "max_layer": 290060,
+  "max_score": null,
+  "max_score_seen": 116,
+  "mode": "dom",
+  "p": 5,
+  "q": 19,
+  "seconds": 3.98,
+  "status": "LIMIT",
+  "total_incl_empty": 4492523
+ },
+ "enum_D36_10_37": {
+  "D": 36,
+  "count_at_last_length": 1,
+  "first_length_at_max": 41,
+  "k": 3,
+  "last_nonempty_length": 77,
+  "max_layer": 30630,
+  "max_score": 182,
+  "max_score_seen": 182,
+  "mode": "dom",
+  "p": 10,
+  "q": 37,
+  "seconds": 0.35,
+  "status": "CLOSED",
+  "total_incl_empty": 548838
+ },
+ "enum_D38_10_39": {
+  "D": 38,
+  "count_at_last_length": 1,
+  "first_length_at_max": 41,
+  "k": 3,
+  "last_nonempty_length": 85,
+  "max_layer": 173927,
+  "max_score": 214,
+  "max_score_seen": 214,
+  "mode": "dom",
+  "p": 10,
+  "q": 39,
+  "seconds": 2.34,
+  "status": "CLOSED",
+  "total_incl_empty": 2978198
+ }
+}

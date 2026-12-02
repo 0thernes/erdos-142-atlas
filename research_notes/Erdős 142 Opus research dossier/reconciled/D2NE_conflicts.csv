@@ -1,0 +1,14 @@
+local_id,topic,side_a,side_b,resolution,status,evidence,cluster
+D2NE-X-001,beta_4(22),"Neon C38: 11/27 <= beta_4(22) <= 7/16; paper 11.1: [11/27, 23/55]","Atlas GR210: beta_4(22)=16/39 exact (period-78 witness, 39 f<=16n+236)",16/39 lies in both brackets; exact value supersedes; Neon text stale,moving-target,lab/cutoff22-future/README.md; CLAIMS header note,neon-delta
+D2NE-X-002,Number of independent Lean kernels,Neon: 5 independent kernels in 6 runs,Reader: three checkers share one kernel family; three read one exporter file; nanoda axiom printer failed,Wording corrected to 'multi-checker replay'; independence not established,open,neon4_six_kernel_audit.txt,neon-delta
+D2NE-X-003,Evidence file for beta_4(11..13),CLAIMS cites beta4_D11_24_ladder.csv,That csv says 8/17 LOWER_ONLY at D=11..13; beta4_D11_22_exact_cert.txt says 27/56 and 33/70,"Certificate txt and Grok replay agree with 27/56, 33/70; csv is stale",resolved,grok-dossier/beta_ladder; our witness check,neon-delta
+D2NE-X-004,Theorem counts inside Neon,"17 (MASTER), 23, 28 (WAVE3), 40 (CLAIMS, README)",,Dated snapshots; 40 is the count at CUT (11 with Classical.choice),resolved,VerifyAxioms.lean listing,neon-delta
+D2NE-X-005,Matching Grundy pairs G_3(2m)=G_3(2m+1),CLAIMS C13: 8 pairs,Figure annotation and our exact computation: 7 pairs (m=1..7),7,resolved,chk_grundy.py,neon-delta
+D2NE-X-006,C_eff(19),Note: 0.608,Recomputed: 0.6355,0.6355,resolved,exact arithmetic,neon-delta
+D2NE-X-007,Base-3 limsup percentage,C14: 16.60% above 1.29152,19.90% above (16.60% of the true value),Recomputed,resolved,1.54856265/1.29152023,neon-delta
+D2NE-X-008,Csajbok-Nagy theorem number,Neon: Theorem 4.13 (v3),arXiv v4 abstract: Theorem 4.14 and Corollary 4.15 revised,Needs a read of v4,open,arxiv.org/abs/2401.06283,neon-delta
+D2NE-X-009,GLM Patched.lean line 101,Neon C23: line 101 claims truncation harmless,File at CUT has no such sentence,Target text removed; refutation is a dated correction,resolved,git log lean/Erdos142Patched.lean,neon-delta
+D2NE-X-010,Priority of beta_3(18)=6/19 and beta_3(13..18),Neon: genuinely post-RZ Neon value,Our ledger: C2 audit also computed 13..18 (E142-C-0464),Simultaneous work; RZ stops at 17 (E142-C-1183),source-dependent,ledger rows,neon-delta
+D2NE-X-011,DEGS 1977 page range,Neon: 81-89,Secondary sources: 81-90,81-90,resolved,arXiv:1004.1740 reference list,neon-delta
+D2NE-X-012,Ordering of limiting SA_R2 and Boolean Lasserre-2 optima,caps 123372457/260000000 vs <0.403162 say Lasserre cap is lower,Upper caps alone do not order the optima,Undetermined,open,paper 12.1,neon-delta
+D2NE-X-013,Existence of the upstream filing,Proposal: pushed to a differently named repository,no upstream PR opened,Publishing action belongs to the owner,open,UPSTREAM_ISSUE_PROPOSAL.md,neon-delta

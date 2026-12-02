@@ -1,0 +1,28 @@
+{
+ "broken_links": [
+  [
+   "repo-checklist/BUILD_STANDARD.md",
+   "url"
+  ]
+ ],
+ "broken_ticks": [
+  [
+   "docs/GROK_COMPLIANCE_REPORT.md",
+   "pyproject.toml"
+  ],
+  [
+   "docs/research/HISTORICAL_REPLAY.md",
+   "FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean"
+  ],
+  [
+   "docs/verification.md",
+   "pyproject.toml"
+  ]
+ ],
+ "cut": "ee93511a59c48e3d012e2c9e012a917b5d8029d5",
+ "links_checked": 372,
+ "md_files_scanned": 49,
+ "n_broken_links": 1,
+ "n_broken_ticks": 3,
+ "ticks_checked": 284
+}

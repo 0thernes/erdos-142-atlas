@@ -18,13 +18,13 @@
       "reason": "generated mirror of register rows that quote source text verbatim",
       "counts": {
         "ascii-Erdos": 8,
-        "ascii-operator": 199
+        "ascii-operator": 200
       }
     },
     "LEAN_WILLS.md": {
       "reason": "generated ledger whose rows quote register text verbatim",
       "counts": {
-        "ascii-operator": 17
+        "ascii-operator": 18
       }
     },
     "PREREGISTRATION.md": {

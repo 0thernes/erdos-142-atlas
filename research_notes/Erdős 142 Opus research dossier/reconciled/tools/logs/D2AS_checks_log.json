@@ -1,0 +1,476 @@
+{
+ "all_ok": true,
+ "checks": {
+  "A304884_periods_53_79": {
+   "best_period": 65,
+   "best_ratio": "14/65",
+   "ok": true,
+   "terms_available": 27
+  },
+  "H4_five_term_48": {
+   "cycle_cap": 6,
+   "ok": true,
+   "ordered": 1024,
+   "supports": 512,
+   "upper": 48,
+   "witness": 48
+  },
+  "H4_four_term_witness": {
+   "ok": true,
+   "ordered": 3584,
+   "supports": 832,
+   "witness": 32
+  },
+  "H5_four_term_witness_42": {
+   "affine_lines": 775,
+   "max_points_on_line": 3,
+   "ok": true,
+   "ordered": 15500,
+   "supports": 3875,
+   "witness": 42
+  },
+  "H5_upper_49_identity": {
+   "ok": true,
+   "value": 130
+  },
+  "Z4cubed_four_term_witness": {
+   "ok": true,
+   "supports": 448,
+   "witness": 36
+  },
+  "Z8squared_four_term_witness": {
+   "ok": true,
+   "supports": 1632,
+   "witness": 28
+  },
+  "complement_census_small": {
+   "census": {
+    "1": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "10": [
+     5,
+     24,
+     1,
+     4
+    ],
+    "11": [
+     6,
+     7,
+     2,
+     4
+    ],
+    "12": [
+     6,
+     25,
+     2,
+     5
+    ],
+    "13": [
+     7,
+     6,
+     4,
+     5
+    ],
+    "14": [
+     8,
+     1,
+     4,
+     4
+    ],
+    "15": [
+     8,
+     4,
+     6,
+     7
+    ],
+    "16": [
+     8,
+     14,
+     7,
+     10
+    ],
+    "17": [
+     8,
+     43,
+     9,
+     14
+    ],
+    "18": [
+     8,
+     97,
+     11,
+     18
+    ],
+    "19": [
+     8,
+     220,
+     14,
+     23
+    ],
+    "2": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "20": [
+     9,
+     2,
+     15,
+     15
+    ],
+    "21": [
+     9,
+     18,
+     18,
+     22
+    ],
+    "22": [
+     9,
+     62,
+     20,
+     28
+    ],
+    "23": [
+     9,
+     232,
+     24,
+     36
+    ],
+    "24": [
+     10,
+     2,
+     31,
+     31
+    ],
+    "3": [
+     2,
+     3,
+     0,
+     0
+    ],
+    "4": [
+     3,
+     2,
+     0,
+     0
+    ],
+    "5": [
+     4,
+     1,
+     0,
+     0
+    ],
+    "6": [
+     4,
+     4,
+     0,
+     0
+    ],
+    "7": [
+     4,
+     10,
+     0,
+     1
+    ],
+    "8": [
+     4,
+     25,
+     0,
+     2
+    ],
+    "9": [
+     5,
+     4,
+     1,
+     2
+    ]
+   },
+   "costs_7": [
+    0,
+    1
+   ],
+   "determining_pairs": [
+    [
+     3,
+     5
+    ]
+   ],
+   "maximizers_7": 10,
+   "ok": true
+  },
+  "cutoff27_two_orbits_affine": {
+   "image": [
+    5,
+    9,
+    10,
+    14,
+    20,
+    22,
+    25,
+    27
+   ],
+   "ok": true
+  },
+  "cyclic_caps_small": {
+   "c13": 4,
+   "ok": true
+  },
+  "doubling_arithmetic": {
+   "Q26": [
+    "189/260",
+    "99/128"
+   ],
+   "ok": true
+  },
+  "first_lift_7_identity_and_10_point": {
+   "identity_7": true,
+   "objective_10": "166/29",
+   "ok": true,
+   "rows_checked": 555,
+   "ten_site_feasible": true
+  },
+  "four_term_period27_words": {
+   "density": "11/27",
+   "free_through": 26,
+   "ok": true,
+   "ones": 11
+  },
+  "integral_lengths_of_first_lift": {
+   "lengths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    14
+   ],
+   "ok": true
+  },
+  "ladder_consistent_with_A003002": {
+   "cutoffs": 64,
+   "interval_maxima_through": 211,
+   "ok": true,
+   "padding_bound_attained_at": [
+    1,
+    3,
+    4
+   ],
+   "violations": []
+  },
+  "lower_word_D27_p28": {
+   "density": "2/7",
+   "free_through": 27,
+   "hits_at_next_step": 8,
+   "ok": true,
+   "ones": 8,
+   "period": 28
+  },
+  "lower_word_D28_p29": {
+   "density": "8/29",
+   "free_through": 28,
+   "hits_at_next_step": 8,
+   "ok": true,
+   "ones": 8,
+   "period": 29
+  },
+  "lower_word_D29_36_p37": {
+   "density": "10/37",
+   "free_through": 36,
+   "hits_at_next_step": 10,
+   "ok": true,
+   "ones": 10,
+   "period": 37
+  },
+  "lower_word_D37_38_p39": {
+   "density": "10/39",
+   "free_through": 38,
+   "hits_at_next_step": 10,
+   "ok": true,
+   "ones": 10,
+   "period": 39
+  },
+  "lower_word_D39_51_p52": {
+   "density": "3/13",
+   "free_through": 51,
+   "hits_at_next_step": 12,
+   "ok": true,
+   "ones": 12,
+   "period": 52
+  },
+  "lower_word_D52_64_p65": {
+   "density": "14/65",
+   "free_through": 64,
+   "hits_at_next_step": 14,
+   "ok": true,
+   "ones": 14,
+   "period": 65
+  },
+  "multilag_97_cycle": {
+   "births21": 18,
+   "births27": 18,
+   "ok": true,
+   "ones": 28,
+   "period": 97
+  },
+  "multilag_multipliers": {
+   "lambda21": "1/344",
+   "lambda27": "7/344",
+   "ok": true
+  },
+  "multilag_three_orbit_mixture": {
+   "density": "25/86",
+   "length": 172,
+   "ok": true,
+   "ones": 50,
+   "surplus_vector_matches": true
+  },
+  "oeis_A334187_tail_and_logconcavity": {
+   "A262347_39": 307,
+   "A262347_40": 20,
+   "logconcavity_failures": [
+    58,
+    59,
+    63,
+    64,
+    65
+   ],
+   "ok": true,
+   "row58_tail": [
+    34226,
+    187,
+    2
+   ],
+   "row59_tail": [
+    85112,
+    500,
+    4
+   ],
+   "triangle_rows_through": 70
+  },
+  "pair_1_3_exact_extremum": {
+   "checked_through": 22,
+   "ok": true
+  },
+  "psd_cut_arithmetic": {
+   "ok": true,
+   "width": "8/51"
+  },
+  "saturation4_census_1_20": {
+   "ok": true,
+   "seconds": 0.8,
+   "values": {
+    "1": [
+     1,
+     1
+    ],
+    "10": [
+     6,
+     17
+    ],
+    "11": [
+     6,
+     10
+    ],
+    "12": [
+     7,
+     26
+    ],
+    "13": [
+     7,
+     25
+    ],
+    "14": [
+     7,
+     14
+    ],
+    "15": [
+     7,
+     6
+    ],
+    "16": [
+     7,
+     2
+    ],
+    "17": [
+     8,
+     70
+    ],
+    "18": [
+     8,
+     26
+    ],
+    "19": [
+     8,
+     10
+    ],
+    "2": [
+     2,
+     1
+    ],
+    "20": [
+     8,
+     3
+    ],
+    "3": [
+     3,
+     1
+    ],
+    "4": [
+     3,
+     4
+    ],
+    "5": [
+     3,
+     1
+    ],
+    "6": [
+     4,
+     3
+    ],
+    "7": [
+     4,
+     2
+    ],
+    "8": [
+     5,
+     10
+    ],
+    "9": [
+     5,
+     3
+    ]
+   }
+  },
+  "sharp_word_41": {
+   "length": 41,
+   "ok": true,
+   "ones": 16,
+   "surplus_2_7": 30,
+   "surplus_3_13": 85
+  },
+  "short_interval_table_k3_to_8": {
+   "mismatches": [],
+   "ok": true,
+   "pairs_checked": 66,
+   "r4_7": 5,
+   "r6_11": 9
+  },
+  "z27_fully_free_sets": {
+   "P_xor_Q": 14,
+   "disagreement_lower_bound": "7/27",
+   "max_size": 8,
+   "ok": true,
+   "rotation_classes": 81,
+   "sets": 2187
+  }
+ },
+ "finished": "2026-12-01 10:40:53",
+ "started": "2026-12-01 10:40:51"
+}

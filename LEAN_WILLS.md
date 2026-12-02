@@ -32,7 +32,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | B036 | bounds |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
 | B037 | bounds |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Annals 2015 |
 | B037R | bounds |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ann. Math. 181 (2015) |
-| B038 | bounds |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
+| B038 | bounds |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: classical |
 | B038R | bounds |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Gowers, GAFA 11 (2001) |
 | B041 | conjecture |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ruzsa 1993 |
 | YAB01 | counting |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv:2611.39808v1 Sec. 5.2, Thm 5.2 (read 2026-12-01) |
@@ -79,7 +79,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | NTB13 | exact |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 3 |
 | NW6B2 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/tsotchke-bridge/results/beta4_D11_22_exact_cert.txt |
 | B034 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
-| B035 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
+| B035 | exact asymptotic |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: classical |
 | AST427PER | exact in restricted family |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/cutoff27-period35/periods28-81.tsv; lab/cutoff27-period35/verify.py; arXiv:0907.2831; priority: unverified |
 | CDX54EX | exact in restricted family |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/cutoff27-period54/verify_period54.py; lab/cutoff27-period54/README.md; priority: unverified |
 | ASA1B | exact relaxation |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: seats/astra-full-sa.md; lab/astra_sa_blocks/certificates.json |
@@ -118,7 +118,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | B029H | theorem |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: openai/math@adc7f124, lean/docs/159.md and lean/ComparatorChallenges/ErdosReciprocal.lean |
 | B030 | theorem |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: erdosproblems.com/140 |
 | B031 | theorem |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: Acta Arith. 27 |
-| B039 | theorem |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: Annals 2017 |
+| B039 | theorem |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: J. Anal. Math. 57 (1991); Ann. Math. 175 (2012) |
 | B039R | theorem |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: J. Anal. Math. 57 (1991); Ann. Math. 175 (2012) |
 | B040 | theorem |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: JAMS 2009 |
 | B040R | theorem |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2502.17655 |
@@ -142,7 +142,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | B003 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2309.02353 |
 | B004 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2302.05537 |
 | B005 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2007.03528 |
-| B006 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: Ann. Math. 174 |
+| B006 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ann. Math. 174 |
 | B006R | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ann. Math. 174 (2011) 619-636; quoted with (log log N)^6 in arXiv 2302.05537 introduction |
 | B007 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: J. London Math. Soc. 28 |
 | B011 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: Mathematika 63 |
@@ -174,6 +174,86 @@ rather than editing the file, so no seat's wording is overwritten.
 | SA_R2 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates |
 | SA_R2_GROK |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | W20_34 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
+
+## conflict - 53 rows
+
+| id | class | zone | status | label | source | lean will |
+|---|---|---|---|---|---|---|
+| AS-C1 | conflict | value | refuted | value | seats/CONFLICTS.tsv | keep the record of how this value disagreement was settled and re-check it when either claim changes |
+| AS-C2 | conflict | revision | fixed | revision | seats/CONFLICTS.tsv | keep the record of how this revision disagreement was settled and re-check it when either claim changes |
+| AS-C3 | conflict | witness | refuted | witness | seats/CONFLICTS.tsv | keep the record of how this witness disagreement was settled and re-check it when either claim changes |
+| C01 | conflict | range/strength | open | range/strength | seats/CONFLICTS.tsv | apply the recorded resolution: paper-only headline; Lean weaker; label separately |
+| C02 | conflict | status | open | status | seats/CONFLICTS.tsv | apply the recorded resolution: teorth note: not human-digested; keep both |
+| C03 | conflict | value | closed | value | seats/CONFLICTS.tsv | keep the record of how this value disagreement was settled and re-check it when either claim changes |
+| C04 | conflict | strength | closed | strength | seats/CONFLICTS.tsv | keep the record of how this strength disagreement was settled and re-check it when either claim changes |
+| C05 | conflict | value | refuted | value | seats/CONFLICTS.tsv | keep the record of how this value disagreement was settled and re-check it when either claim changes |
+| C06 | conflict | strength | open | strength | seats/CONFLICTS.tsv | apply the recorded resolution: do not overfit; extend D |
+| C07 | conflict | logic | open | logic | seats/CONFLICTS.tsv | apply the recorded resolution: formula class; vacuity proof |
+| C08 | conflict | value | closed | value | seats/CONFLICTS.tsv | keep the record of how this value disagreement was settled and re-check it when either claim changes |
+| CP01 | conflict | status | open | status | seats/CONFLICTS.tsv | apply the recorded resolution: lower label wins (MERGE_PROTOCOL 3): reported until a human digest of v3; keep both rows |
+| CP02 | conflict | value | open | value | seats/CONFLICTS.tsv | apply the recorded resolution: Proposed resolution (Grok seat): liminf=1 and limsup=1.548563 both correct; 'two limits' wrong; rename to liminf/limsup, add limit-set test |
+| CP03 | conflict | strength | open | strength | seats/CONFLICTS.tsv | apply the recorded resolution: Proposed resolution (Grok seat): D1 is a reformulation; D-flow numerics are not independent evidence |
+| CP04 | conflict | strength | open | strength | seats/CONFLICTS.tsv | apply the recorded resolution: keep: weaker than the paper-only headline, stronger than the refereed frontier; state the lattice |
+| CP05 | conflict | convention | open | convention | seats/CONFLICTS.tsv | apply the recorded resolution: document a tier criterion; split by artifact (kernel-checked Lean vs prose) |
+| CP06 | conflict | convention | open | convention | seats/CONFLICTS.tsv | apply the recorded resolution: crosswalk in grok-dossier/WHITE_PAPER.md sec 2; AGENTS wins inside the repo |
+| CP07 | conflict | convention | open | convention | seats/CONFLICTS.tsv | apply the recorded resolution: score only post-dedupe canonical claims |
+| CP08 | conflict | convention | open | convention | seats/CONFLICTS.tsv | apply the recorded resolution: fix protocol text to match the file |
+| CP09 | conflict | value | closed | value | seats/CONFLICTS.tsv | keep the record of how this value disagreement was settled and re-check it when either claim changes |
+| CP10 | conflict | range | fixed | range | seats/CONFLICTS.tsv | keep the record of how this range disagreement was settled and re-check it when either claim changes |
+| CP11 | conflict | range | open | range | seats/CONFLICTS.tsv | apply the recorded resolution: Proposed resolution (Grok seat): in-repo vs external; restrict C04 |
+| CP12 | conflict | value | closed | value | seats/CONFLICTS.tsv | keep the record of how this value disagreement was settled and re-check it when either claim changes |
+| CP13 | conflict | strength | open | strength | seats/CONFLICTS.tsv | apply the recorded resolution: mark type=metaphor except the sandwich |
+| CP14 | conflict | range | open | range | seats/CONFLICTS.tsv | apply the recorded resolution: keep both move orders; add k=4 (13,17) |
+| CP15 | conflict | convention | open | convention | seats/CONFLICTS.tsv | apply the recorded resolution: pin to upstream SHA |
+| CP16 | conflict | strength | open | strength | seats/CONFLICTS.tsv | apply the recorded resolution: cite the theorem; abstract is weaker |
+| CP17 | conflict | strength | open | strength | seats/CONFLICTS.tsv | apply the recorded resolution: cite the theorem |
+| CP18 | conflict | label | open | label | seats/CONFLICTS.tsv | apply the recorded resolution: relabel derived; extend range |
+| CP19 | conflict | logic | open | logic | seats/CONFLICTS.tsv | apply the recorded resolution: fix code or docstring |
+| CP20 | conflict | convention | open | convention | seats/CONFLICTS.tsv | apply the recorded resolution: un-ignore evidence logs |
+| CP21 | conflict | convention | open | convention | seats/CONFLICTS.tsv | apply the recorded resolution: narrow clean to caches |
+| CP22 | conflict | value | open | value | seats/CONFLICTS.tsv | apply the recorded resolution: closed by derivation, pending mcode lane |
+| CP23 | conflict | logic | closed | logic | seats/CONFLICTS.tsv | keep the record of how this logic disagreement was settled and re-check it when either claim changes |
+| CP24 | conflict | version | open | version | seats/CONFLICTS.tsv | apply the recorded resolution: bump or tag |
+| CP25 | conflict | value | open | value | seats/CONFLICTS.tsv | apply the recorded resolution: Proposed resolution (Grok seat): relabel A3 refuted at the construction level; T4 (no-limit for r_3) stays open |
+| CP26 | conflict | citation | open | citation | seats/CONFLICTS.tsv | apply the recorded resolution: Proposed resolution (Grok seat): describe EHPS from the paper; keep the digit-weight search as an unrelated idea |
+| CP27 | conflict | value | open | value | seats/CONFLICTS.tsv | apply the recorded resolution: Proposed resolution (Grok seat): relabel #6 as answered asymptotically; keep exact disjoint values |
+| CP28 | conflict | logic | open | logic | seats/CONFLICTS.tsv | apply the recorded resolution: Proposed resolution (Grok seat): drop that caution |
+| CP29 | conflict | status | open | status | seats/CONFLICTS.tsv | apply the recorded resolution: Proposed resolution (Grok seat): upgrade to verified |
+| CP30 | conflict | provenance | open | provenance | seats/CONFLICTS.tsv | apply the recorded resolution: Proposed resolution (Grok seat): add GA rows or repoint to GR88/GR97-GR118 |
+| MCC01 | conflict | status/range | open | status/range | seats/CONFLICTS.tsv | apply the recorded resolution: Not a contradiction in the mathematics: the canonical lab's own D=19 solve failed (lab/out/beta3_D19.json empty, lab/out/beta3_D19.err present) and the value comes from a different engine. Reword ATLAS sec 3.3 to say 'not computed by the canonical lab' rather than 'open'. Seat MC08. |
+| MCC02 | conflict | value | closed | value | seats/CONFLICTS.tsv | keep the record of how this value disagreement was settled and re-check it when either claim changes |
+| MCC03 | conflict | convention | open | convention | seats/CONFLICTS.tsv | apply the recorded resolution: Same words, different objects; they coincide only at D = 1. Add a crosswalk row and reserve alpha_{k,D} for the difference-bounded quantity. Seat MC09. |
+| MCC04 | conflict | convention | resolved | convention | seats/CONFLICTS.tsv | keep the record of how this convention disagreement was settled and re-check it when either claim changes |
+| MCC05 | conflict | citation | resolved | citation | seats/CONFLICTS.tsv | keep the record of how this citation disagreement was settled and re-check it when either claim changes |
+| MCC06 | conflict | value | resolved | value | seats/CONFLICTS.tsv | keep the record of how this value disagreement was settled and re-check it when either claim changes |
+| MCC07 | conflict | value | resolved | value | seats/CONFLICTS.tsv | keep the record of how this value disagreement was settled and re-check it when either claim changes |
+| MCC08 | conflict | value | resolved | value | seats/CONFLICTS.tsv | keep the record of how this value disagreement was settled and re-check it when either claim changes |
+| MCC09 | conflict | range/strength | resolved | range/strength | seats/CONFLICTS.tsv | keep the record of how this range/strength disagreement was settled and re-check it when either claim changes |
+| MCC10 | conflict | definition | resolved | definition | seats/CONFLICTS.tsv | keep the record of how this definition disagreement was settled and re-check it when either claim changes |
+| MCC11 | conflict | value | resolved | value | seats/CONFLICTS.tsv | keep the record of how this value disagreement was settled and re-check it when either claim changes |
+| MCC12 | conflict | method | closed | method | seats/CONFLICTS.tsv | keep the record of how this method disagreement was settled and re-check it when either claim changes |
+
+## conflict-proposed - 17 rows
+
+| id | class | zone | status | label | source | lean will |
+|---|---|---|---|---|---|---|
+| CP01 | conflict | status | open | status | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: lower label wins (MERGE_PROTOCOL 3): reported until a human digest of v3; keep both rows |
+| CP02 | conflict | value | proposed-resolved | value | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: liminf=1 and limsup=1.548563 both correct; 'two limits' wrong; rename to liminf/limsup, add limit-set test |
+| CP03 | conflict | strength | proposed-resolved | strength | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: D1 is a reformulation; D-flow numerics are not independent evidence |
+| CP04 | conflict | strength | open | strength | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: keep: weaker than the paper-only headline, stronger than the refereed frontier; state the lattice |
+| CP05 | conflict | convention | open | convention | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: document a tier criterion; split by artifact (kernel-checked Lean vs prose) |
+| CP06 | conflict | convention | open | convention | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: crosswalk in grok-dossier/WHITE_PAPER.md sec 2; AGENTS wins inside the repo |
+| CP07 | conflict | convention | open | convention | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: score only post-dedupe canonical claims |
+| CP08 | conflict | convention | open | convention | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: fix protocol text to match the file |
+| CP09 | conflict | value | proposed-resolved | value | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: T2 refuted; keep row with status refuted |
+| CP10 | conflict | range | proposed-resolved | range | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: update D01 range |
+| CP11 | conflict | range | proposed-resolved | range | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: in-repo vs external; restrict C04 |
+| CP12 | conflict | value | proposed-resolved | value | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: read 'EHPS' for 'Behrend'; constant-level falsifier only |
+| CP13 | conflict | strength | open | strength | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: mark type=metaphor except the sandwich |
+| CP14 | conflict | range | open | range | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: keep both move orders; add k=4 (13,17) |
+| CP15 | conflict | convention | open | convention | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: pin to upstream SHA |
+| CP16 | conflict | strength | open | strength | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: cite the theorem; abstract is weaker |
+| CP17 | conflict | strength | open | strength | grok-dossier/CONFLICTS_PROPOSED.tsv | apply the proposed resolution: cite the theorem |
 
 ## errata - 32 rows
 
@@ -212,7 +292,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 584 rows, 385 marked open
+## finding - 586 rows, 385 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -614,6 +694,7 @@ rather than editing the file, so no seat's wording is overwritten.
 | MC13 | gap | Meta | open | verified | FINDINGS.tsv | write the dependencies into requirements.txt with pins |
 | MC15 | gap | Meta | fixed | verified | FINDINGS.tsv | add a test that every identifier cited in prose exists in the register it names |
 | MC16 | gap | Meta | fixed | verified | FINDINGS.tsv | add the missing portals; they are now present in scripts/gen_tables.py |
+| MC34 | gap | Meta | fixed | verified | FINDINGS.tsv | keep the ledger reading every register that records an open item, and add each new register to the ledger test so a dropped register fails the suite |
 | MCGA07 | gap | Opposite | open | reported | FINDINGS.tsv | solve the finite-dimensional version for small d and compare the constant with 2.219010 |
 | MCGA08 | gap | Distorted | open | reported | FINDINGS.tsv | search digit-weight vectors for d <= 8 and M <= 64 and compare with the uniform sphere |
 | NE07 | gap | Creepy | open | computer-assisted | FINDINGS.tsv | replay the 1..36 witness checks in the canonical lab |
@@ -795,11 +876,88 @@ rather than editing the file, so no seat's wording is overwritten.
 | MC27 | problem | Strange | open | computer-assisted | FINDINGS.tsv | Determine how the rankings change with observation time and with the transport observable. |
 | MC28 | problem | Strange | open | computer-assisted | FINDINGS.tsv | Determine which other even moduli and progression lengths give different maxima for these two coordinate laws. |
 | MC29 | problem | Strange | refuted | computer-assisted | FINDINGS.tsv | Retain the cyclic positions or verify proposed witnesses directly. For m=5 compare against the published geometric bounds. |
+| MC35 | problem | Meta | accepted | computer-assisted | FINDINGS.tsv | cite the replay archive beside the original receipts wherever the 312 upper bounds are claimed, and keep the certificates page counting all three archives |
 | MCGA09 | problem | Opposite | open | computer-assisted | FINDINGS.tsv | solve the level-2 and level-3 Lasserre relaxation for N <= 20 |
 | NW6F1 | problem | Unknown | accepted | computer-assisted | FINDINGS.tsv | exact value at 52 remains open |
 | NW6F2 | problem | Strange | accepted | computer-assisted | FINDINGS.tsv | global priority and all maximizing configurations remain undetermined |
 | RV03 | problem | N-flow | accepted | computer-assisted | FINDINGS.tsv | Determine the finite status at 22 through 26 or improve the limiting upper bound. |
 | RV04 | problem | N-flow | accepted | computer-assisted | FINDINGS.tsv | Check direct degree-three certificates on the remaining five lengths. |
+
+## finding-proposed - 71 rows
+
+| id | class | zone | status | label | source | lean will |
+|---|---|---|---|---|---|---|
+| R34 | blindspot | Uncanny Valley | closed | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: none; record as checked |
+| R40 | blindspot | Opposite | open | computer-assisted | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: extend; compare with Croot-type supersaturation |
+| R43 | blindspot | Unusual | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: owner decides |
+| R60 | blindspot | Unknown | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: promote to FINDINGS as gap |
+| R21 | bug | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: prefix conflicts as K or X-CONF; this seat uses CP for proposals |
+| R48 | bug | Uncanny Valley | closed | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: use as gate for any 'proof' submission |
+| R12 | concern | Unknown | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: ask Raghavan / referee; keep Thm 1.4 at 'reported' until a human digest |
+| R38 | concern | Psycho | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: score only post-dedupe canonical claims |
+| R46 | concern | Uncanny Valley | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: label every mention |
+| R58 | concern | Psycho | open | speculation | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: assign a rotating hostile seat (MERGE_PROTOCOL 6 suggests it but nobody holds it) |
+| R63 | concern | Creepy | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: enforce lower-label-wins |
+| R70 | concern | Uncanny Valley | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: second independent encoder (e.g. totalizer vs seqcounter) and compare CNF-level results |
+| R13 | conflict | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: set both to reported (or paper-only); conflict row CP01 |
+| R35 | conflict | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: apply tier rule |
+| R36 | conflict | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add crosswalk table (this dossier WHITE_PAPER sec 2) |
+| R68 | conflict | Meta | open | computer-assisted | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: keep both conventions |
+| R59 | dilemma | Irrational | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: split label by artifact type |
+| R62 | dilemma | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: owner merges mechanical rows first |
+| R01 | error | Unknown | refuted | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: mark T2 refuted in HYPOTHESES/FINDINGS; keep the row |
+| R02 | error | Unknown | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: rewrite B09 as historical |
+| R03 | error | Distorted | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: state the strength lattice explicitly: paper-only > Lean(kernel) > LSS > GT |
+| R04 | error | Everything | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: fix B006 exponent; already noted in research notes rn/02 |
+| R05 | error | Distorted | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: replace ~ by Theta with both constants |
+| R06 | error | Distorted | open | reported | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: fix B038 shape |
+| R07 | error | Distorted | open | reported | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: update B032; flag 2.2296 as reported |
+| R08 | error | Distorted | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: restrict B040 to n>=4 |
+| R09 | error | Distorted | open | reported | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: fix attribution |
+| R11 | error | Everything | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: use 'Mar 2026 (v1); v3 May 2026' |
+| R22 | error | Everything | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: correct the rows |
+| R23 | error | Insane | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: update D01 range |
+| R24 | error | Strange | open | computer-assisted | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: rename to 'subsequence values'; add limsup and limit-set test; FO12 label to computer-assisted |
+| R25 | error | Nothing | open | computer-assisted | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: replace 0.003 and the exponent |
+| R26 | error | Illogical | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: merge D1 into O-C1 as a reformulation |
+| R28 | error | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: fix at the source (scripts/gen_tables.py), not by hand |
+| R29 | error | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: relabel |
+| R30 | error | Nothing | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: confirm with a 5-line Lean lemma (no Lean on box) |
+| R32 | error | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add dated history to FORMALIZATION |
+| R47 | error | Unreasonable | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: fix wording in ATLAS 'Behrend optimal' passages |
+| R55 | error | Illogical | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: rewrite falsifiers by strength level |
+| R56 | error | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: restrict C04 to in-repo; cite 2606.04016 |
+| R14 | gap | Distorted | open | reported | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add to SOURCES as tier P, label reported |
+| R15 | gap | Distorted | open | reported | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add BOUND_ZOO row |
+| R17 | gap | Opposite | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add a DUAL row to ZONES/PORTALS with type=theorem |
+| R18 | gap | Distorted | open | reported | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add PORTALS/BOUND_ZOO row |
+| R19 | gap | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: record which artifact, axioms used |
+| R27 | gap | Illogical | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: delete the T2 scenario or mark refuted |
+| R39 | gap | Unknown | partial | computer-assisted | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: extend runs on bigger hardware |
+| R41 | gap | Bizarre | open | computer-assisted | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: validate 17; push k=5 |
+| R53 | gap | Weird | open | reported | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: promote to PORTALS with type=theorem |
+| R61 | gap | Opposite | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add saturation table |
+| R65 | gap | Anything | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add caveat |
+| R69 | gap | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add SOURCES row (tier P, 2026-08-24) |
+| R42 | hole | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add g1 checks to CI |
+| R51 | hole | Nothing | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: define a class (e.g. Hardy L-functions / exp-log terms) and test membership |
+| R52 | hole | Strange | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: state dependency in FINDINGS/FO09 |
+| R67 | hole | Unknown | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: label fits speculation |
+| R10 | issue | Distorted | open | reported | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: fix status |
+| R16 | issue | Distorted | open | reported | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: cite theorem form |
+| R20 | issue | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: owner may report upstream (owner decision only) |
+| R31 | issue | Distorted | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: downgrade to convention note |
+| R33 | issue | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: pin to upstream SHA |
+| R37 | issue | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: fix protocol text |
+| R44 | issue | Bizarre | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add positional-games row type=theorem |
+| R45 | issue | Meta | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: reclass |
+| R50 | issue | Meta | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: drop the axiom |
+| R54 | issue | Weird | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: mark type=metaphor |
+| R57 | issue | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: store UTC + local |
+| R64 | issue | Everything | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: add Behrend constant row |
+| R71 | issue | Anything | open | derived | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: compute Avoider-Enforcer thresholds |
+| R49 | problem | Meta | open | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: rerun on bigger machine with Lean |
+| R66 | problem | Meta | closed | verified | grok-dossier/FINDINGS_PROPOSED.tsv | merge or retire this proposed finding with its stated move: accept or rebuild with pandoc |
 
 ## lean-challenge - 13 rows
 
@@ -865,6 +1023,57 @@ rather than editing the file, so no seat's wording is overwritten.
 | T5.5 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The limit is proved. The Behrend estimate gives the upper bound on $\log(1/\beta_3(D))$ with $C=4$. P1 proves the growing lower bound on paper. |
 | T5.6 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Round 8: kernel-checked periodic lower words for the 8/27 plateau (period 27, eight sites, free through D=26, first 3-AP at step 27) and the 3/13 plateau (period 52, twelve sites, free through D=51, first 3-AP at step 52). most rungs are checked by independent C++/Rust verifiers only |
 
+## lean-missing - 46 rows
+
+| id | class | zone | status | label | source | lean will |
+|---|---|---|---|---|---|---|
+| B3.22L | gap | P1 Tab. 2 | decide | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| B3.22U | gap | P1 Tab. 2 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: upper enumeration in Lean |
+| B3.23L | gap | P1 Tab. 2 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| B3.23U | gap | P1 Tab. 2 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: upper checker in Lean |
+| BETA3_3_13 | gap | P1 Thm 5.6 / lab/astra_prefix_crosscheck | partial overlap with T5.6; plateaus themselves not in Lean | yes | grok-dossier/lean-coverage/missing_inventory.tsv | add this statement to the Lean coverage table with its gap closed: Lean checkers for the prefix certificates and periodic witnesses |
+| BETA3_8_27 | gap | P1 Thm 5.6 / lab/neon_plateau_replay | statement not yet; certificate is computer-assisted C++/Python | yes | grok-dossier/lean-coverage/missing_inventory.tsv | add this statement to the Lean coverage table with its gap closed: Lean checker for the cutoff-19 potential and the period-27 word |
+| C5.4S | gap | P1 §5 (unnamed corollary after T5.4) | partial (implication proved; arithmetic checker landed) | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: agreement of r3Claim with maxCard 3, r_3(211)≤43, and the infinite tail of each LineCert |
+| C5.9 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| CH_212 | gap | challenges | statement (challenges file) | yes | grok-dossier/lean-coverage/missing_inventory.tsv | add this statement to the Lean coverage table with its gap closed: certificate |
+| CH_B427 | gap | challenges | statement (challenges file) | yes | grok-dossier/lean-coverage/missing_inventory.tsv | add this statement to the Lean coverage table with its gap closed: open mathematically |
+| E07 | gap | P1 §8 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: - |
+| E10 | gap | P1 §8 | not formalizable now | not now | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: analytic constant |
+| E12 | gap | P1 §8 | decide | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| E13 | gap | P1 §8 | not formalizable now | no | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining part of this statement: definitional wording |
+| E14 | gap | P1 §8 | not formalizable | no | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining part of this statement: bookkeeping |
+| E19 | gap | P1 §8 | decide | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| E21 | gap | P1 §8 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: see T5.17 |
+| E24 | gap | P1 §8 | decide | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| E29 | gap | P1 §8 | decide | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| EPROV | gap | P1 §8 | not formalizable | no | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| FC142 | gap | P1 §5 | statement | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: sorry-free intended statement |
+| L5.1 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining part of this statement: GrokStmt.f_subadditive, tendsto_beta |
+| L5.12 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: — |
+| L5.2 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: general k,D statement |
+| LC_TOP | gap | computational; CHANGELOG / papers/suite/data/lc_table.json | decide (arithmetic of claimed coefficients) | yes | grok-dossier/lean-coverage/missing_inventory.tsv | add this statement to the Lean coverage table with its gap closed: coefficient counts themselves; lower witnesses for the r3 values used |
+| P-2 | gap | P1 §8 | decide | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| P-7 | gap | P1 §8 | decide | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| P5.14 | gap | P1 §5 | not formalizable now | not now | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: rational Lasserre certificate |
+| P5.15 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: logarithmic substitution and numerical asymptotic |
+| P5.16 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: general k |
+| P5.19 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| P5.20 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining part of this statement: the patched conjecture still has sorry in another seat's file |
+| P5.21 | gap | P1 §5 | not formalizable now | not now | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: compact certificate format |
+| P5.22 | gap | P1 §5 | not formalizable now | not now | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: game-tree certificate |
+| P5.7 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: β_3(12) certificate in Lean |
+| P5.8 | gap | P1 §5 | statement | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: analytic proof |
+| RKFIN | gap | P1 Tab. 3 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: Lean checker for cake_lpr traces |
+| T5.10 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: matching dual in Lean |
+| T5.11 | gap | P1 §5 | open | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: formal replay of the separation proof and rational certificates |
+| T5.13 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: Lean checker using U |
+| T5.17 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: asymptotic packaging |
+| T5.18 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| T5.3 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
+| T5.4 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: Lean checker for a certificate |
+| T5.5 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: paper lower bound not in Lean |
+| T5.6 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: per-rung Lean |
+
 ## owner-action - 8 rows
 
 | id | class | zone | status | label | source | lean will |
@@ -892,6 +1101,69 @@ rather than editing the file, so no seat's wording is overwritten.
 | K7 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - mixed US Pacific / Manila headings - for the risk timestamp drift across time zones |
 | K8 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - C01–C08 and Neon C-ids collide (GR202) - for the risk id collisions across registers |
 | K9 | risk | Papers | H | reported | papers/suite/p5/src/05_risks.md | close the residual - owner lanes must commit (OI11) - for the risk uncommitted edits in the maintainer's working tree block fast-forward and can conflict with pushed fixes |
+
+## resolution - 58 rows
+
+| id | class | zone | status | label | source | lean will |
+|---|---|---|---|---|---|---|
+| C01 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| C02 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| C06 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| C07 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP01 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP02 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP03 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP04 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP05 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP06 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP07 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP08 | concern | conflict | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: seats/MERGE_PROTOCOL.md text should match the file header and the passes actually listed; protocol owners edit it. |
+| CP11 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP13 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP14 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP15 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP16 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP17 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP18 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP19 | concern | conflict | fixed | reported | grok-dossier/resolutions.tsv | keep the record of the applied decision |
+| CP20 | concern | conflict | fixed | reported | grok-dossier/resolutions.tsv | keep the record of the applied decision |
+| CP21 | concern | conflict | fixed | reported | grok-dossier/resolutions.tsv | keep the record of the applied decision |
+| CP22 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP23 | concern | conflict | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: lean/Erdos142Patched.lean comments say 'single sorry' and 'truncation is harmless'; there are two sorries and the truncation is not RelOne-related. Owners fix the comments. |
+| CP24 | concern | conflict | fixed | reported | grok-dossier/resolutions.tsv | keep the record of the applied decision |
+| CP25 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP26 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP27 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP28 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP29 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| CP30 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| MCC01 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| MCC03 | concern | conflict | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| OI03 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Correction recorded (GR196); Astra regenerates white-paper exports. Grok cannot edit Astra files. |
+| OI04 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Corrections recorded (GR189, GR198); the Google-AI and Astra lanes edit their sentences. On Z: the owning lane already has uncommitted edits to google-ai-search/DIGEST.md, FIDELITY.md and IDEAS.md (seen 2026-12-01 08:00 Manila). |
+| OI05 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Corrections recorded (GR184, GR198); the owning lane has uncommitted edits to lab/EXPERIMENTS_2026-11-30.md on Z:. |
+| OI06 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Correction recorded (GR185); Neon has uncommitted edits to neon4-dossier/CLAIMS.md on Z:. |
+| OI07 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Correction recorded (E22); MCode relabels MC25. Decision: until the Z_64 control is run, MC25 is read as control-dependent, not as 'nilpotent is harder'. |
+| OI08 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Corrections recorded (GR187, GR188); the atlas owners have uncommitted edits to ATLAS.md on Z:. |
+| OI09 | concern | sweep | fixed | reported | grok-dossier/resolutions.tsv | keep the record of the applied decision |
+| OI11 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Owner lanes commit or discard their own Z: edits. Grok never stages them. At v0.4.0 the Z: tree has 17 modified and 5 untracked files from other lanes, so Z: cannot fast-forward until they commit. |
+| OI12 | concern | sweep | alex-only | reported | grok-dossier/resolutions.tsv | wait on the owner: Alex keeps or removes the release copies on I:. |
+| OI13 | concern | sweep | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| OI14 | concern | sweep | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| OI15 | concern | sweep | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| OI16 | concern | sweep | fixed | reported | grok-dossier/resolutions.tsv | keep the record of the applied decision |
+| OI17 | concern | sweep | fixed | reported | grok-dossier/resolutions.tsv | keep the record of the applied decision |
+| OI18 | concern | sweep | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| OI21 | concern | sweep | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| OI22 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Corrections recorded as GR rows; base-row owners apply them. Grok does not edit base rows. |
+| OI23 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Correction recorded (GR11); the atlas owners have an uncommitted README.md line 64 edit on Z:; ATLAS.md:7 is theirs. |
+| OI24 | concern | sweep | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| OI26 | concern | sweep | alex-only | reported | grok-dossier/resolutions.tsv | wait on the owner: Human review needs a human reviewer (AX06). |
+| OI27 | concern | sweep | decided | reported | grok-dossier/resolutions.tsv | keep the decision and re-check it when the register it settles changes |
+| OI29 | concern | sweep | fixed | reported | grok-dossier/resolutions.tsv | keep the record of the applied decision |
+| OI30 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Correction recorded (E32); Neon states 70..92. |
+| OI31 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Fixed in all repo-wide licence lines at v0.4.0; residual in Neon's paper line 43 (GR200). |
+| OI32 | concern | sweep | handed off | reported | grok-dossier/resolutions.tsv | the owning lane applies the decision and the register re-checks it: Correction recorded (GR199); Astra and the update_wp_builder owner round upward. |
 
 ## round6 - 39 rows
 
@@ -1336,43 +1608,143 @@ keys its rows on the pair of kind and identifier.
 | AX07 | finding, owner-action |
 | AX08 | finding, owner-action |
 | AX09 | finding, owner-action |
+| B3.22L | lean-coverage, lean-missing |
+| B3.22U | lean-coverage, lean-missing |
+| B3.23L | lean-coverage, lean-missing |
+| B3.23U | lean-coverage, lean-missing |
+| BETA3_3_13 | certificate, lean-missing |
+| BETA3_8_27 | certificate, lean-missing |
+| C01 | conflict, finding, resolution |
+| C02 | conflict, finding, resolution |
+| C03 | conflict, finding |
+| C04 | conflict, finding |
+| C05 | conflict, finding |
+| C06 | conflict, finding, resolution |
+| C07 | conflict, finding, resolution |
+| C08 | conflict, finding |
+| C5.4S | lean-coverage, lean-missing |
+| C5.9 | lean-coverage, lean-missing |
+| CP01 | conflict, conflict-proposed, resolution |
+| CP02 | conflict, conflict-proposed, resolution |
+| CP03 | conflict, conflict-proposed, resolution |
+| CP04 | conflict, conflict-proposed, resolution |
+| CP05 | conflict, conflict-proposed, resolution |
+| CP06 | conflict, conflict-proposed, resolution |
+| CP07 | conflict, conflict-proposed, resolution |
+| CP08 | conflict, conflict-proposed, resolution |
+| CP09 | conflict, conflict-proposed |
+| CP10 | conflict, conflict-proposed |
+| CP11 | conflict, conflict-proposed, resolution |
+| CP12 | conflict, conflict-proposed |
+| CP13 | conflict, conflict-proposed, resolution |
+| CP14 | conflict, conflict-proposed, resolution |
+| CP15 | conflict, conflict-proposed, resolution |
+| CP16 | conflict, conflict-proposed, resolution |
+| CP17 | conflict, conflict-proposed, resolution |
+| CP18 | conflict, resolution |
+| CP19 | conflict, resolution |
+| CP20 | conflict, resolution |
+| CP21 | conflict, resolution |
+| CP22 | conflict, resolution |
+| CP23 | conflict, resolution |
+| CP24 | conflict, resolution |
+| CP25 | conflict, resolution |
+| CP26 | conflict, resolution |
+| CP27 | conflict, resolution |
+| CP28 | conflict, resolution |
+| CP29 | conflict, resolution |
+| CP30 | conflict, resolution |
 | D10 | finding, round6 |
-| E07 | errata, lean-coverage |
-| E10 | errata, lean-coverage |
-| E12 | errata, lean-coverage |
-| E13 | errata, lean-coverage |
-| E14 | errata, lean-coverage |
-| E19 | errata, lean-coverage |
-| E21 | errata, lean-coverage |
-| E24 | errata, lean-coverage |
-| E29 | errata, lean-coverage |
+| E07 | errata, lean-coverage, lean-missing |
+| E10 | errata, lean-coverage, lean-missing |
+| E12 | errata, lean-coverage, lean-missing |
+| E13 | errata, lean-coverage, lean-missing |
+| E14 | errata, lean-coverage, lean-missing |
+| E19 | errata, lean-coverage, lean-missing |
+| E21 | errata, lean-coverage, lean-missing |
+| E24 | errata, lean-coverage, lean-missing |
+| E29 | errata, lean-coverage, lean-missing |
+| EPROV | lean-coverage, lean-missing |
+| FC142 | lean-coverage, lean-missing |
+| L5.1 | lean-coverage, lean-missing |
+| L5.12 | lean-coverage, lean-missing |
+| L5.2 | lean-coverage, lean-missing |
+| LC_TOP | certificate, lean-missing |
+| MCC01 | conflict, resolution |
+| MCC03 | conflict, resolution |
+| OI03 | resolution, sweep |
+| OI04 | resolution, sweep |
+| OI05 | resolution, sweep |
+| OI06 | resolution, sweep |
+| OI07 | resolution, sweep |
+| OI08 | resolution, sweep |
+| OI09 | resolution, sweep |
+| OI11 | resolution, sweep |
+| OI12 | resolution, sweep |
+| OI13 | resolution, sweep |
+| OI14 | resolution, sweep |
+| OI15 | resolution, sweep |
+| OI16 | resolution, sweep |
+| OI17 | resolution, sweep |
+| OI18 | resolution, sweep |
+| OI21 | resolution, sweep |
+| OI22 | resolution, sweep |
+| OI23 | resolution, sweep |
+| OI24 | resolution, sweep |
+| OI26 | resolution, sweep |
+| OI27 | resolution, sweep |
+| OI29 | resolution, sweep |
+| OI30 | resolution, sweep |
+| OI31 | resolution, sweep |
+| OI32 | resolution, sweep |
+| P-2 | lean-coverage, lean-missing |
+| P-7 | lean-coverage, lean-missing |
+| P5.14 | lean-coverage, lean-missing |
+| P5.15 | lean-coverage, lean-missing |
+| P5.16 | lean-coverage, lean-missing |
+| P5.19 | lean-coverage, lean-missing |
+| P5.20 | lean-coverage, lean-missing |
+| P5.21 | lean-coverage, lean-missing |
+| P5.22 | lean-coverage, lean-missing |
+| P5.7 | lean-coverage, lean-missing |
+| P5.8 | lean-coverage, lean-missing |
+| RKFIN | lean-coverage, lean-missing |
+| T5.10 | lean-coverage, lean-missing |
+| T5.11 | lean-coverage, lean-missing |
+| T5.13 | lean-coverage, lean-missing |
+| T5.17 | lean-coverage, lean-missing |
+| T5.18 | lean-coverage, lean-missing |
+| T5.3 | lean-coverage, lean-missing |
+| T5.4 | lean-coverage, lean-missing |
+| T5.5 | lean-coverage, lean-missing |
+| T5.6 | lean-coverage, lean-missing |
 
-Colliding identifiers: **18**.
+Colliding identifiers: **118**.
 
 ## Portfolio of lean wills
 
 | leading verb | rows |
 |---|---:|
-| other | 544 |
-| keep | 436 |
+| other | 634 |
+| keep | 500 |
 | replay | 86 |
-| close | 30 |
+| close | 58 |
+| apply | 51 |
+| record | 24 |
 | fix | 16 |
 | extend | 15 |
 | re-derive | 15 |
 | state | 15 |
-| record | 11 |
-| cite | 10 |
+| cite | 11 |
 | search | 10 |
+| wait | 10 |
 | prove | 9 |
 | compute | 8 |
-| wait | 8 |
 | test | 7 |
 | build | 5 |
 | finish | 5 |
 | discharge | 3 |
 | split | 3 |
-| apply | 2 |
 | confirm | 2 |
 | leave | 2 |
 | measure | 2 |
@@ -1383,5 +1755,5 @@ Colliding identifiers: **18**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **1253**.
+Total rows with a stated lean will: **1500**.
 

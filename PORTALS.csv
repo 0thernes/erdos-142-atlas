@@ -1,5 +1,5 @@
 domain,tunnel,distance,type,risk,first_experiment
-cap sets F_3^n,polynomial method; slice rank; 2.2^n vs 2.756^n,near,theorem,low,compare exponent bases
+cap sets F_3^n,polynomial method; slice rank; 2.2292^n vs 2.756^n,near,theorem,low,compare exponent bases
 sum-free sets,exact N/2; top-half construction,near,theorem,low,Ruzsa comparison
 Sidon sets,sqrt(N); Erdos-Turan; greedy/Singer,near,theorem,low,energy comparison
 difference sets,Singer difference sets; cyclic codes,near,theorem,low,AP code scheme

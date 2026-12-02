@@ -154,6 +154,27 @@ def sat_coverage(interval_cases: dict[tuple[int, int, int], bool] | None = None)
             "range": "%d to %d" % (min(sizes), max(sizes)),
             "status": "verified" if verified == len(cases) else "partial",
         })
+    replay = ROOT / "grok-dossier" / "lab" / "verified_sat" / "replay-2026-12-01" / "cases.tsv"
+    if replay.is_file():
+        cases = []
+        for line in replay.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            parts = line.split("\t")
+            if len(parts) < 9 or parts[0] == "k":
+                continue
+            cases.append(parts)
+        verdicts = {}
+        for parts in cases:
+            verdicts[parts[8]] = verdicts.get(parts[8], 0) + 1
+        verified = verdicts.get("s VERIFIED UNSAT", 0)
+        rows.append({
+            "family": "finite upper bounds, independent replay",
+            "cases": len(cases),
+            "verified": verified,
+            "range": "%d cases" % len(cases),
+            "status": "verified" if cases and verified == len(cases) else "partial",
+        })
     cyc = ROOT / "grok-dossier" / "certs" / "cyclic_k4_d22" / "results.jsonl"
     periods = range(23, 49)
     reported = {}

@@ -1,0 +1,28 @@
+args: 39 3 13 26 2000
+39	3	13	UPPER	11481450	11504656	85	11503082
+
+real	0m12.009s
+user	0m0.000s
+sys	0m0.031s
+exit=0
+args: 52 11 48 27 2000
+52	11	48	UPPER	16132384	16132386	317	16132384
+
+real	0m19.693s
+user	0m0.030s
+sys	0m0.015s
+exit=0
+args: 26 2 7 24 400
+table overflow: raise log2_capacity
+
+real	0m14.665s
+user	0m0.030s
+sys	0m0.031s
+exit=1
+args: 27 5 18 24 400
+table overflow: raise log2_capacity
+
+real	0m12.805s
+user	0m0.015s
+sys	0m0.031s
+exit=1

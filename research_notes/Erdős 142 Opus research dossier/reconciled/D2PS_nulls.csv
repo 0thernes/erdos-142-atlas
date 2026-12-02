@@ -1,0 +1,11 @@
+local_id,query_or_target,where_searched,date_pt,result,implication,cluster
+D2PS-N-001,DeepSeek and Antigravity in papers/suite and the two root files,grep of the 136 files at CUT,2026-12-01,Antigravity once (Addendum contributor table); DeepSeek not at all,no DeepSeek artefact in this scope; consistent with GR214,papers-suite
+D2PS-N-002,"our dossier, report, Pages site or github.io in papers/suite, MEGA_REPORT, CLAIMS",grep at CUT,2026-12-01,"only 'the Opus research dossier' (P1 D1), 'research_notes' in inventories and a 'Prior work kept in place' list; GR214 mentions the site",our work is not credited by name in the papers,papers-suite
+D2PS-N-003,journal publication of Bloom-Sisask arXiv:2309.02353,arXiv abstract page; web search,2026-12-01,none found,preprint status stands (absence of evidence),papers-suite
+D2PS-N-004,journal publication of Raghavan arXiv:2603.27045,arXiv abstract page,2026-12-01,none listed,unrefereed,papers-suite
+D2PS-N-005,exact beta_3(D) values for D>=18 in the literature,web search on Raff-Zeilberger table and supplement,2026-12-01,no table beyond D=17 found; the author page supplement is cited by the Addendum (up to D=13 with 12 omitted),k=3 ladder 18..51 not found elsewhere; priority unverified,papers-suite
+D2PS-N-006,"prior statement of the fixed-index liminf/upper-density ratio result (j<=4096, 1/4094)",web search,2026-12-01,none found,our note 23 and lab/fixed_index_density are independent derivations,papers-suite
+D2PS-N-007,a table or statement of 4-AP/5-AP-free maxima in Heisenberg groups,not searched beyond the cited Elsholtz-Pach and Edel-Landjev,2026-12-01,unsearched,priority unverified (their claim),papers-suite
+D2PS-N-008,Annals text of Sanders Theorem 1.1,not read (arXiv v3 read),2026-12-01,unsearched,exponent conflict stays source-dependent,papers-suite
+D2PS-N-009,A334187 rows 71-92 in OEIS,b-file reconstruction available to n=70 only,2026-12-01,no data beyond 70,rows 71..92 rest on two counters (one for 87..92),papers-suite
+D2PS-N-010,beta_4 and beta_5 upper certificates by a third implementation,plain strict-prefix DFS (own code),2026-12-01,does not terminate at the exact optimum (infinite tree),needs the checkpoint method; not done here,papers-suite

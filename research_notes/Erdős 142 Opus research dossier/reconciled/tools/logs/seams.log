@@ -1,0 +1,6 @@
+(0, 0) pairs 784 legal 40 min 0 max 52 sum 12544
+(0, 1) pairs 784 legal 0 min 3 max 32 sum 12544
+(1, 0) pairs 784 legal 0 min 3 max 32 sum 12544
+(1, 1) pairs 784 legal 28 min 0 max 33 sum 12544
+same-family legal: 68
+legal with left==right phase: 56

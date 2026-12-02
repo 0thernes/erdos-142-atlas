@@ -1,0 +1,17 @@
+local_id,topic,side_a,side_b,resolution,status,evidence,cluster
+D2PS-X-001,Sanders 2011 exponent of loglog N,P1 L-8 and BOUND_ZOO B006R: (log log N)^6,arXiv 1011.0104v3 Theorem 1.1 and B006: (log log N)^5,Primary arXiv text says 5; published Annals text not read,source-dependent,arXiv PDF text read 2026-12-01; ledger C-0153; Kelley-Meka intro quotes 6,papers-suite
+D2PS-X-002,cake_lpr chain run or not,P1 s10 (iii): has not been run,"P1 abstract, s5, B3, P2 s4.1, Addendum: 312/312 verified (aad99fa)",Stale paragraph in s10,resolved,papers/suite/p1/src/09_repro.md vs 03_defs.md,papers-suite
+D2PS-X-003,PSD onset certificate exists or not,"P1 Thm 5.11: tag C, rational certificates",P2 coverage row T5.11: no exact PSD certificate,lab READMEs describe exact rational duals; P2 row stale,resolved,lab/astra_psd_onset/README.md; lab/astra_psd_cut/README.md,papers-suite
+D2PS-X-004,Lean fence counts,"MEGA_REPORT: 33 files, 22 proved, 193 theorems, 22 sorries","P1/P2 at 7ed9318: 61 proved files, 579 theorems, 18 sorries in 7 files",different audit dates,moving-target,MEGA s3.2; P2 s3.1 rung 5,papers-suite
+D2PS-X-005,Register sizes,MEGA_REPORT 485/115 and 427 rows,CLAIMS.md at CUT 553/126; papers 552/126 at 7ed9318,numbers belong to different dates,moving-target,CLAIMS.md; facts.json,papers-suite
+D2PS-X-006,beta_4(22) status,"CLAIMS rows AC422B/AGRB210/GRB205/NW6B2: intervals with upper 23/55, 18/43, 13/31, 7/16",AST422 and P1: exactly 16/39,intervals superseded by the exact value,moving-target,FRONTIER-ADDENDUM; lab/cutoff22-future,papers-suite
+D2PS-X-007,Limit bound for second-round SA,RVB02 0.4792844; AGRB1 0.47588...,P1 Thm 5.13 0.47450945,"each valid, newest strongest",moving-target,papers P-7; E24,papers-suite
+D2PS-X-008,Findings count,papers: 552 findings,CLAIMS.md at CUT: 553,GR214 added in ee93511,moving-target,chk2.py,papers-suite
+D2PS-X-009,Section numbering,Markdown headings: Theorems = section 6,PDF and text: section 5,numbering filter bug,open,papers/suite/build.py,papers-suite
+D2PS-X-010,Which dossier is current,Live site: frozen 30 Nov report,main: beta_4(22)=16/39 etc.,GR214 proposes a companion page,open,GR214,papers-suite
+D2PS-X-011,Seat inventory,"Owner list: DeepSeek, Antigravity, other lanes",GR214: no DeepSeek artefacts; Antigravity is a platform,to be checked by repository grep,open,GR214,papers-suite
+D2PS-X-012,Dedupe zero merges,P4: no exact duplicates,CLAIMS.md: overlapping ladder and relaxation rows,criterion strictness,equivocation,"P4 s2; CLAIMS ASB11-14, AX11, AX17",papers-suite
+D2PS-X-013,OEIS licence,earlier files: CC-BY-NC,OEIS EULA: CC BY-SA 4.0,EULA read today,resolved,oeis.org wiki,papers-suite
+D2PS-X-014,Bloom-Sisask 1/9 'verified' vs preprint,BOUND_ZOO B003 tier verified,"P1 E26: preprint, no journal record",'verified' means checked against its source,equivocation,arXiv abs 2309.02353,papers-suite
+D2PS-X-015,Table 5 caption vs N=16 row,Caption: all rows pass --require-below-half,Row N=16: U<=8000009/10^6 > 8,caption overstated,open,papers P1 Table 5,papers-suite
+D2PS-X-016,Raghavan statement forms,abstract: loglog^(-1),Theorem 1.4: loglog^(-1/6),known; cite Thm 1.4 (CP16),source-dependent,arXiv abs 2603.27045; C-0115,papers-suite

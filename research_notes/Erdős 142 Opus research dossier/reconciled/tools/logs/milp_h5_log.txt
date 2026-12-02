@@ -1,0 +1,1 @@
+H_5 four-term MILP (125 sites, 3,875 supports, scipy/HiGHS, 1500 s limit) aborted with MemoryError std::bad_alloc after about 25 minutes; no result. Traceback omitted because it contained absolute local paths.

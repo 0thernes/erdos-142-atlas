@@ -1,0 +1,39 @@
+id,file,location,class,severity,problem,fix,effort,change_kind
+D2NE-I-001,neon4-dossier/CLAIMS.md,C13,error,medium,'8 pairs' of equal Grundy values,write 7 (m=1..7); figure code already says seven,S,edit
+D2NE-I-002,neon4-dossier/CLAIMS.md,C14,error,medium,'16.60% above' wrong base,"write 19.90% above, or 16.60% of the true value below",S,edit
+D2NE-I-003,neon4-dossier/CLAIMS.md,"C10, C11, C12",error,medium,"Lee-Yang zeros said to approach R>0; '1.80x' not the maximum; spectral ranges misreported (see E142-G-0083, 0087, 0088)",apply the corrections already in our register,M,edit
+D2NE-I-004,neon4-dossier/CLAIMS.md,"C38, C39 evidence column",error,high,cites beta4_D11_24_ladder.csv which contradicts the claimed values,"cite beta4_D11_22_exact_cert.txt only, or regenerate the csv",S,edit
+D2NE-I-005,neon4-dossier/tsotchke-bridge/results/beta4_D11_24_ladder.csv,"rows D=11..13, 22..24",error,high,stale LOWER_ONLY rows,regenerate from the final run,S,generate
+D2NE-I-006,neon4-dossier/notes/BETA_DECAY_AND_D27_MEMORY_ANALYSIS.md,section 2 item 2,error,medium,C_eff(19)=0.608 and '3.6x' wrong,0.6355 and 3.49; compute by script,S,edit
+D2NE-I-007,neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md,section 11.1 item 2,issue,medium,"beta_4(22) shown open with [11/27, 23/55]",state exact 16/39 with the atlas certificate link,S,edit
+D2NE-I-008,"neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.html, .tex, .pdf",whole,issue,low,generated copies share the stale text and a 3.6 MB pdf,rerun render_paper.py after the md fix,S,generate
+D2NE-I-009,neon4-dossier/README.md,navigation and CLAIMS line,issue,medium,"says C01-C30; omits notes/, tsotchke-bridge/, Rust and bridge quickstart",update list and quickstart,S,edit
+D2NE-I-010,neon4-dossier/WAVE3_EXHAUSTIVE_FORENSIC_AUDIT.md,table rows for neon4-dossier,issue,low,"28 theorems, 51 files are stale",add 'as of 2026-11-30' stamp,S,edit
+D2NE-I-011,neon4-dossier/NEON4_MASTER_DOSSIER.md,whole (unchanged),error,medium,"17 theorems, 5 modules, Sidon 'exact', arithmetical-hierarchy slips, stale omega (E142-G-0089..0099)",apply our register corrections,M,edit
+D2NE-I-012,neon4-dossier/tsotchke-bridge/verify_neon4_six_kernels.py,lines 23-24 and result handling,bug,high,hard-coded user-profile path; prints ALL PASSED despite nanoda pretty-printer error,read paths from env or relative; fail on any error text,S,edit
+D2NE-I-013,neon4-dossier/tsotchke-bridge/results/nanoda_config.json,export_file_path,concern,low,absolute project path,relative path,S,edit
+D2NE-I-014,neon4-dossier/CLAIMS.md; paper abstract and 11.3; bridge TS-2; seats/neon-report.md,C32 and copies,concern,medium,'5 independent kernels' not supported,say multi-checker replay; list tools and what each checks,S,edit
+D2NE-I-015,neon4-dossier/tsotchke-bridge/results,upper-bound proofs,gap,high,"no stored checkable certificate for beta_3(39), beta_3(52), beta_4(11..22) upper bounds",store potential tables or SAT/Lean proofs; add a small stdlib checker,L,add
+D2NE-I-016,neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean,SA2Feasible3AP,issue,medium,structure is a hand-written constraint list,define SA_2 for H_3(N) and prove the symmetric vector feasible,M,edit
+D2NE-I-017,neon4-dossier/CLAIMS.md,C29,issue,low,(B) label for elementary sandwiches; o(N) from external theorems,relabel and cite KM/BS,S,edit
+D2NE-I-018,neon4-dossier/CLAIMS.md,C35,issue,medium,'proving' and doubling crossover interpretation,restate as model calculation; drop or caveat crossover,S,edit
+D2NE-I-019,neon4-dossier/CLAIMS.md,"C36, C40",issue,low,GOE/MBL conclusions from N=9..11; RBM 'discovery',mark exploratory,S,edit
+D2NE-I-020,"neon4-dossier/tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md; CLAIMS C34, C37-C39; notes",headings and rows,issue,medium,"'WORLD RECORD', 'MAJOR DISCOVERY', 'Breakthrough' wording",neutral wording; name the variant,S,edit
+D2NE-I-021,neon4-dossier/CLAIMS.md,"C18, C28",issue,low,Csajbok-Nagy v3 numbering; DEGS pages 81-89,read v4; use 81-90,S,edit
+D2NE-I-022,neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean,header,issue,low,target sentence no longer in GLM file,cite commit 0bdf2c9 where it appeared,S,edit
+D2NE-I-023,neon4-dossier/tsotchke-bridge/wave7_g7_blindspots.cpp and results/wave7_g7_blindspots.txt,files,gap,low,unregistered deliverable,add claim rows or move to an orphan folder,S,move
+D2NE-I-024,"lab/out/beta3_D19.json, lab/out/beta3_D20.json",files,bug,low,0-byte JSON,regenerate or delete,S,delete
+D2NE-I-025,opus-dossier/DOSSIER_ROUND3.md,lines 109-110,issue,low,placeholder stubs (other Opus lane),fill or remove,S,edit
+D2NE-I-026,neon4-dossier/upstream-proposal/UPSTREAM_ISSUE_PROPOSAL.md,status line,concern,low,'pushed to' a differently named repository,name the real location or remove,S,edit
+D2NE-I-027,neon4-dossier/CLAIMS.md; paper; notes,atlas-inserted blocks,concern,medium,insertions by another seat without attribution,prefix each block with seat and commit hash,S,edit
+D2NE-I-028,neon4-dossier/README.md; paper header and 11.3,AI-use text,concern,medium,model identity not recorded; one human named as author of model text,"record exact model IDs, interface and human role",S,edit
+D2NE-I-029,neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.md,header,concern,medium,"owner contact e-mail, web page, ORCID, city on a public repository",owner decision; at least drop e-mail and city,S,edit
+D2NE-I-030,neon4-dossier/rust/,directory,issue,medium,binaries removed but no Cargo.toml or pinned rustc,add Cargo.toml and build script; document hashes,S,add
+D2NE-I-031,neon4-dossier/README.md,quickstart,issue,low,"omits Rust, bridge and wave 5-6 tools; absolute drive paths in bridge text",add commands with relative paths,S,edit
+D2NE-I-032,neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md,N>=57 claim,hole,medium,"needs SA_R2(r)<=r/2+1 for r<=18, shown for r=14 only",tabulate r=1..18 with certificates,M,generate
+D2NE-I-033,neon4-dossier/tsotchke-bridge/results/tail_logconcavity_*.csv,N=66..75,gap,low,second implementation covers 63..69; 70..75 from Astra only,publish second-run outputs and hashes for 66..75,M,generate
+D2NE-I-034,neon4-dossier/tsotchke-bridge/results/beta5_D7_10_and_k4d22.txt,file name,issue,low,name says D=7..10; content is D=7 only,rename or complete,S,move
+D2NE-I-035,neon4-dossier/CLAIMS.md,C24,issue,low,Avoider-Enforcer and Waiter-Client rules not stated,state rules in the claim,S,edit
+D2NE-I-036,neon4-dossier/CLAIMS.md,C39,gap,low,'invisible to period<=36 searches' has no data,add exhaustive period<=36 maximum for D=11..13,M,generate
+D2NE-I-037,neon4-dossier/CLAIMS.md,C27,issue,low,odd_pop_lb 16 versus floor(N/2)=15,say which bound,S,edit
+D2NE-I-038,seats/neon-report.md,N01-N24 ids,issue,low,ids collide with other registers' C and N prefixes,use NE- prefix consistently,S,edit

@@ -1,0 +1,45 @@
+id,file,location,class,severity,problem,fix,effort,change_kind
+D2GD-I-001,grok-dossier/pages/build.py,"lines 233, 314",error,high,Behrend constant printed as 2*sqrt(ln 2),write 2\sqrt{2\ln 2},S,edit
+D2GD-I-002,grok-dossier/pages/build.py,line 235,error,high,Bloom-Sisask 1/9 labelled 'verified refereed' and the row title is garbled English,label preprint; title 'Bloom-Sisask 2023 (arXiv preprint)',S,edit
+D2GD-I-003,grok-dossier/pages/build.py,KATEX and MERMAID constants,concern,medium,CDN scripts without SRI; mermaid@11 floating,"pin exact versions, add integrity hashes or vendor",S,edit
+D2GD-I-004,grok-dossier/pages/build.py,page_dossier historical banner,issue,low,self-contradicting sentence about Opus authorship and a banner that corrects another lane's header without asking,reword; link to the lanes' own headers,S,edit
+D2GD-I-005,grok-dossier/pages/build.py,shell() credit line and meta description,concern,medium,personal name and handle on every page,owner decision; default multi-AI line without a name,S,edit
+D2GD-I-006,grok-dossier/pages/build.py,beta4_ladder/beta3_ladder hard-coded rows,issue,medium,ladder values typed by hand (13 rows) instead of generated from BOUND_ZOO or the ladder JSON,generate from ladder.json plus the other lane's registers and assert,M,generate
+D2GD-I-007,grok-dossier/pages/contributors.json,lane 'Opus (Claude)',error,medium,merges two Claude lanes and adds Antigravity to ours,two rows; cite each header,S,edit
+D2GD-I-008,grok-dossier/pages/contributors.json,"director, credit_line",concern,medium,real name in a public JSON,owner decision,S,edit
+D2GD-I-009,grok-dossier/lab/prefix_cert/README.md,'The precise value of beta_4(22) remains open',issue,medium,stale since 2026-12-01 09:38 PT,point to lab/cutoff22-future exact 16/39,S,edit
+D2GD-I-010,grok-dossier/lean-core/GrokFinite.lean (gen_finite.py),docstring of beta4_22_bracket,issue,low,"'current interval [11/27, 23/55]' is stale",regenerate with the supersession note,S,generate
+D2GD-I-011,grok-dossier/WHITE_PAPER_edition2.1.md,"Table 2 row 22, Q4, claims ledger row 4",issue,low,"[11/27, 7/16] superseded",add an erratum line; keep the edition frozen,S,add
+D2GD-I-012,grok-dossier/lean-ci/proofs/GrokStatements.lean,Stmt_Prop5_8,issue,medium,unconditional statement documented as conditional,add the Raghavan hypothesis as an argument,S,edit
+D2GD-I-013,grok-dossier/lean-coverage/coverage.tsv,"T5.5, B3.22L, B3.23L, T5.18-P5.20",issue,low,scope of 'proved' differs from the paper theorem; other lanes' Lean counted as Grok's; inconsistent proved/decide,add owner and scope columns,S,edit
+D2GD-I-014,grok-dossier/lab/verified_sat/,results.jsonl and README,concern,high,"312 UNSAT proofs checked once, files deleted, claim 'verified'","archive proofs (hash-addressed) or add a CI job that replays a sample (k=3, N<=30 takes seconds) and states 'logged, not archived'",L,add
+D2GD-I-015,grok-dossier/lab/g2_sat_cert.py,cnf() encoder,hole,high,CNF encoder is the trusted base of all SAT claims and has no formal or differential check,add a differential test against the Lean rk definition for N<=12 and a DRAT-independent brute force for N<=40,M,add
+D2GD-I-016,grok-dossier/lab/prefix_cert/,"grok_prefix.cpp, verify_dump.cpp",hole,medium,the 'independent' verifier shares author and design with the producer and had a 32-bit overflow,a third verifier written from the Lemma 5.2 statement alone (own sp.cpp reproduces all small ladders),M,add
+D2GD-I-017,grok-dossier/lab/prefix_cert/,"4,22,23/55 and 16/39 certificates",gap,medium,no machine-checkable proof object (Lean or SAT) of the all-length inequalities; only C++ closures,"encode the strict-prefix induction as a Lean theorem over a hash-checked state table, or SAT with DRAT",L,add
+D2GD-I-018,grok-dossier/beta_ladder/,"verify.py, verify_k.py",issue,low,three D rows skipped by default; C-only rows outside the Python run,default to --full in CI nightly; add my sp.cpp as a second checker,S,edit
+D2GD-I-019,grok-dossier/MANIFEST.sha256,whole file,concern,low,17 of 145 files hashed; two paths outside the folder,generate for all tracked files (git ls-files) in CI,S,generate
+D2GD-I-020,grok-dossier/OPEN_ISSUES_REGISTER.md,"header, OI12 row",concern,medium,generated file edited by two lanes; contains a local user-profile path,strip paths; record editing lane,S,edit
+D2GD-I-021,grok-dossier/TSOTCHKE_MAP.md,section 1 'Local mirror on the MSI',concern,low,local Windows drive and folder path of the owner's machine,replace by a relative description,S,edit
+D2GD-I-022,grok-dossier/white-paper-build/src/00_front.md and 12_statements.md,author block,concern,medium,owner's full name and ORCID in every edition,owner decision; do not regenerate editions with them,S,edit
+D2GD-I-023,grok-dossier/alex_only.tsv,AX03,concern,low,ORCID identifier written in the item text,remove the identifier,S,edit
+D2GD-I-024,grok-dossier/WHITE_PAPER_edition1.* and edition2.0.*,six files,issue,low,"superseded editions 1 and 2.0 in the working tree (0.5 MB, md and pdf)",move to archive/ or rely on git tags,S,move
+D2GD-I-025,grok-dossier/novelty_gate_baseline.txt,whole file,issue,low,file contains only a comment line,delete or document that the baseline is empty,S,delete
+D2GD-I-026,grok-dossier/tools/make_open_issues.py,status counts,issue,low,'Not closed at v0.3.7' column mixes snapshots,derive from git show of the tag,M,edit
+D2GD-I-027,grok-dossier/lean-ci/README.md,'Quarantined sorries (8)',issue,low,count stays 8 although two have replacement proofs,add a column 'replacement in GrokFV*',S,edit
+D2GD-I-028,grok-dossier/lean-ci/.github workflow grok-lean-mathlib.yml (repo root .github),print axioms,concern,medium,CI log does not print #print axioms for the Grok proofs,add a step that greps 'depends on axioms' and fails on sorryAx,S,add
+D2GD-I-029,"grok-dossier/lean-ci/proofs/GrokFV142A3.lean, GrokFV142Variants.lean",whole files,gap,high,proofs of our two sorries not yet applied in erdos142-opus-computation/lean_drafts,"apply after a local Mathlib build, then lower FENCED_SORRY_CAPS",M,edit
+D2GD-I-030,grok-dossier/tools/no_sorry_gate.py,BAD regex,concern,low,"bans sorry, admit, native_decide, axiom only; not opaque, unsafe, implemented_by, #eval side effects",extend the pattern or run lake with --wfail plus #print axioms,S,edit
+D2GD-I-031,grok-dossier/ROUND6_PROGRESS.md and GR214,'552 rows',issue,low,stale count (553),compute at build time,S,edit
+D2GD-I-032,grok-dossier/R3_RJ_REMARK.md,abstract-vs-theorem note,issue,low,"correct (abstract loglog^-1, Theorem 1.4 loglog^-1/6 confirmed in arXiv v3) but cites no version of the HTML page",cite arXiv v3 and the theorem number,S,edit
+D2GD-I-033,BOUND_ZOO.csv,"B003, B006, B035",error,medium,labels and statements Grok corrected still wrong at the cut,atlas owners,S,edit
+D2GD-I-034,REUSE.toml,path overrides,error,medium,OEIS copies outside oeis_downloads/ carry Apache-2.0 instead of CC BY-SA 4.0,"add overrides for **/b[0-9]*.txt, **/bA[0-9]*.txt, opus-dossier/data/**, erdos142-opus-computation/data/oeis/**",S,edit
+D2GD-I-035,NOTICE,COMB-042 paragraph,issue,low,the owner's own data listed as third-party,clarify or remove,S,edit
+D2GD-I-036,grok-dossier/white-paper-build/src/09_repro.md,table of verifier commands,issue,low,commands depend on box paths and tsotchke-lab outputs that are out of the default clone,add a minimal replay that runs in a clean checkout,M,add
+D2GD-I-037,grok-dossier/lab/README.md,G2 row,issue,low,says 'The large CNF and proof files lived in /tmp and are not shipped' with no archive pointer,add a hash-addressed archive location,S,edit
+D2GD-I-038,"grok-dossier/beta_ladder/periodic_search*.c, strict_prefix*.c",headers,issue,low,no usage tests in CI; build flags undocumented for MinGW,add a tiny test and flags,S,add
+D2GD-I-039,grok-dossier/lasserre2/,"lasserre2_cvxpy.py, run_n8_17.txt",gap,low,numerical equality L_2(n)=r_3(n) for 9<=n<=17 without rational certificate,produce an exact rational dual at n=17 or label numerical only,L,add
+D2GD-I-040,grok-dossier/white-paper-build/src/05_thm.md,Thm 5.13 proof,gap,medium,N>=27 depends on Astra's block cover file; not self-contained,include the block table and a 20-line verification script,M,add
+D2GD-I-041,grok-dossier/white-paper-build/src/06_records.md,Table 6 caption,issue,low,'just after an increase' not a rule,reword,S,edit
+D2GD-I-042,SOURCES.md (repository root),entries,issue,low,no entry for Ergezer arXiv 2606.04016 although BOUND_ZOO B017 cites it (GR69); grok-dossier/SOURCES.md has it as G-S22,copy the G-S22 row after re-reading the paper,S,edit
+D2GD-I-043,grok-dossier/lab/g3_maker_breaker.py,k=4 Breaker-first,gap,low,no independent cross-check in the lab (later added by another script); own solver agrees (13 and 17 for N<=18),add own result as test,S,add
+D2GD-I-044,grok-dossier/lab/prefix_cert/cyclic_lower_k4_D22.jsonl,UNSAT answers,gap,low,CaDiCaL UNSAT for periods 23-48 with no proof logs; not used as a claim,emit DRAT or drop the file,M,edit

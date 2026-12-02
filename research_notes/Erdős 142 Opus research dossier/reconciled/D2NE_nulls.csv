@@ -1,0 +1,11 @@
+local_id,query_or_target,where_searched,date_pt,result,implication,cluster
+D2NE-N-001,prior art for saturation numbers of 4-term AP-free sets,arXiv:2401.06283 abstract (v4); Tavily web search (6 results),2026-12-01 PT,no k=4 saturation paper found; C-N is 3-term only,"priority of C22 stays unverified, not refuted",neon-delta
+D2NE-N-002,Firecrawl search for DEGS 1977 and k=4 saturation,firecrawl_search,2026-12-01 PT,tool failed: out of credits; Tavily used instead,recorded tool failure,neon-delta
+D2NE-N-003,independent solver run for beta_3(52) upper bound,git grep '11/48' outside neon4-dossier at CUT,2026-12-01 PT,"only atlas registers that restate Neon's value (ATLAS.md, BOUND_ZOO.csv, CLAIMS.md, FINDINGS.tsv, LIMITATIONS.md, docs)",no separate solver run found,neon-delta
+D2NE-N-004,independent replay of s_4(1..44),git grep 's_4(1..4' / 's_4(1..2' at CUT,2026-12-01 PT,"hits only in registers, dedupe.py, grok SEATS_TODAY; no separate table",our own run covers 1..34,neon-delta
+D2NE-N-005,"stored upper-bound certificate files for beta_3(39), beta_3(52), beta_4(11..22)",neon4-dossier/tsotchke-bridge/results at CUT,2026-12-01 PT,only logs and tsv receipts; no potential table,claim is checkable only by rerunning the solver,neon-delta
+D2NE-N-006,"mentions of 'wave7' in README, CLAIMS, bridge note, paper",git grep -i 'wave ?7|wave7_g7' at CUT,2026-12-01 PT,0 hits,wave7 deliverable unregistered,neon-delta
+D2NE-N-007,"sorry, custom axiom, native_decide in Neon Lean code",git grep over neon4-dossier/lean at CUT,2026-12-01 PT,only a comment line in ExactWitnesses.lean,no hits in code,neon-delta
+D2NE-N-008,tracked binaries or build artefacts under neon4-dossier,git ls-tree at CUT for .lake .exe .pdb .pyc .olean,2026-12-01 PT,0 files,tracked artefacts removed at the tip,neon-delta
+D2NE-N-009,Neon commits after CUT,git log ee93511a59..HEAD for neon4-dossier and seats/neon-report.md,2026-12-01 PT,"none (HEAD fb4c61d, 10:54 PT, touches other paths)",scope stable,neon-delta
+D2NE-N-010,explicit mention of 'Wave 7' or tsotchke notes in our dossier registers,own registers,2026-12-01 PT,not searched beyond the neon rows,coverage note,neon-delta

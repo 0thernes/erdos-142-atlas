@@ -1,0 +1,94 @@
+{
+ "checks": {
+  "arith": {
+   "109452849/230000000": "0.4758819522",
+   "4097-3": 4094,
+   "U26/26": "9490189/20000000",
+   "U26/26_decimal": "0.47450945",
+   "factors_j3_to_64": 62,
+   "fraction_chain": "True"
+  },
+  "r3_plateau": {
+   "N_with_value_40_min_max_count": [
+    174,
+    193,
+    20
+   ],
+   "r3_173": 39,
+   "r3_194": 41
+  },
+  "saturation": {
+   "agrees_with_AS20_on_N4_17": true,
+   "cases_k_N": 39,
+   "k4_min_maximal_size_N4_17": {
+    "4": 3,
+    "5": 3,
+    "6": 4,
+    "7": 4,
+    "8": 5,
+    "9": 5,
+    "10": 6,
+    "11": 6,
+    "12": 7,
+    "13": 7,
+    "14": 7,
+    "15": 7,
+    "16": 7,
+    "17": 8
+   },
+   "violations": []
+  },
+  "steps_1_3": {
+   "all_match_README": true,
+   "mismatches": [],
+   "range": "1<=n<=60",
+   "values_1_12": [
+    1,
+    2,
+    2,
+    3,
+    4,
+    4,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7
+   ]
+  },
+  "w27_k4": {
+   "free_steps_1_26": true,
+   "violation_found_at_step_27": true,
+   "weight": 11
+  },
+  "w78": {
+   "density": "16/39",
+   "first_violation_step_23": [
+    16,
+    23
+   ],
+   "intercept_39*20-16*34": 236,
+   "k4_free_steps_1_22": true,
+   "length": 78,
+   "no_proper_period": true,
+   "pairs_checked": 1716,
+   "prefix_property_of_printed_rotation": true,
+   "weight": 32
+  },
+  "xz_files": {
+   "cutoff22_decompressed_bytes": 18081236,
+   "cutoff22_xz_bytes": 3593468,
+   "cutoff23_26_xz_bytes": {
+    "23": 564208,
+    "24": 44356,
+    "25": 8220,
+    "26": 1480
+   },
+   "magic": "AP4BLOCK"
+  }
+ },
+ "cut": "ee93511a59c48e3d012e2c9e012a917b5d8029d5",
+ "python": "3.12.10",
+ "script": "reconciled/tools/D2RC_checks/D2RC_extra_checks.py"
+}

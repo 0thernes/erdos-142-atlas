@@ -1,0 +1,502 @@
+{
+ "base": "d987d4dc2e20fb2fe99de6f43d66ee288b38039f",
+ "checks": {
+  "A_reuse": {
+   "files_in_LICENSES": [
+    "LICENSES/LicenseRef-Third-Party.txt"
+   ],
+   "oeis_bfiles_inside_override": 7,
+   "oeis_bfiles_outside_override": [
+    "erdos142-opus-computation/data/oeis/b003002.txt",
+    "erdos142-opus-computation/data/oeis/b003003.txt",
+    "erdos142-opus-computation/data/oeis/b003004.txt",
+    "erdos142-opus-computation/data/oeis/b003005.txt",
+    "erdos142-opus-computation/data/oeis/b262347.txt",
+    "erdos142-opus-computation/delta_d2rb/oeis/b304884.txt",
+    "erdos142-opus-computation/delta_d2rb/oeis/b334187.txt",
+    "erdos142-opus-computation/verify_rerun/data/oeis/b003002.txt",
+    "erdos142-opus-computation/verify_rerun/data/oeis/b003003.txt",
+    "erdos142-opus-computation/verify_rerun/data/oeis/b003004.txt",
+    "erdos142-opus-computation/verify_rerun/data/oeis/b003005.txt",
+    "erdos142-opus-computation/verify_rerun/data/oeis/b262347.txt",
+    "opus-dossier/data/b003002.txt",
+    "opus-dossier/data/b003003.txt",
+    "opus-dossier/data/b003004.txt",
+    "opus-dossier/data/b003005.txt"
+   ],
+   "oeis_bfiles_total": 23,
+   "outside_in_opus_dossier": 4,
+   "outside_in_our_computation_folder": 12,
+   "pollard_files": [
+    "mcode-lab/notes/pollard_codex.pdf",
+    "mcode-lab/notes/pollard_codex_excerpt.txt",
+    "mcode-lab/notes/pollard_codex_transcription.md"
+   ],
+   "pollard_files_named_in_REUSE_toml": [
+    "mcode-lab/notes/pollard_codex.pdf"
+   ],
+   "spdx_ids_in_REUSE_toml": [
+    "Apache-2.0",
+    "CC-BY-4.0",
+    "CC-BY-SA-4.0",
+    "LicenseRef-Third-Party"
+   ],
+   "spdx_ids_without_LICENSES_file": [
+    "Apache-2.0",
+    "CC-BY-4.0",
+    "CC-BY-SA-4.0"
+   ]
+  },
+  "B_our_manifest_vs_blobs": {
+   "manifest_lines": 495,
+   "match": 237,
+   "mismatch": 207,
+   "mismatch_by_extension": {
+    "csv": 102,
+    "json": 56,
+    "lean": 6,
+    "log": 27,
+    "md": 8,
+    "py": 3,
+    "txt": 5
+   },
+   "mismatch_explained_by_crlf": 182,
+   "mismatch_sample": [
+    [
+     "erdos142-opus-computation/cross_model_audit/copies/codex_generate/certificates.json",
+     true
+    ],
+    [
+     "erdos142-opus-computation/cross_model_audit/copies/codex_verify/certificates.json",
+     true
+    ],
+    [
+     "erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.json",
+     true
+    ],
+    [
+     "erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension.json",
+     true
+    ],
+    [
+     "erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regen_timed.json",
+     true
+    ],
+    [
+     "erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regenerated.json",
+     true
+    ],
+    [
+     "erdos142-opus-computation/cross_model_audit/inventory/inventory_diff.txt",
+     true
+    ],
+    [
+     "erdos142-opus-computation/cross_model_audit/inventory/inventory_end.txt",
+     true
+    ],
+    [
+     "erdos142-opus-computation/cross_model_audit/inventory/inventory_start.txt",
+     true
+    ],
+    [
+     "erdos142-opus-computation/cross_model_audit/logs/constraint_cores_independent.log",
+     false
+    ],
+    [
+     "erdos142-opus-computation/cross_model_audit/logs/constraint_cores_verify.log",
+     false
+    ],
+    [
+     "erdos142-opus-computation/cross_model_audit/logs/critical_orbit.log",
+     false
+    ]
+   ],
+   "path_not_tracked_at_cut": 51
+  },
+  "C_data_manifest": {
+   "entries": 29,
+   "match": 29,
+   "mismatch": 0,
+   "zero_byte_entries": [
+    "lab/out/beta3_D19.json",
+    "lab/out/beta3_D20.json",
+    "lab/out/beta3_D27_rust.json"
+   ]
+  },
+  "D_endpoint_receipt": {
+   "match": false,
+   "own_table": [
+    [
+     7,
+     4,
+     128,
+     103,
+     5,
+     9
+    ],
+    [
+     9,
+     5,
+     512,
+     456,
+     8,
+     1
+    ],
+    [
+     11,
+     6,
+     2048,
+     1912,
+     9,
+     18
+    ],
+    [
+     15,
+     8,
+     32768,
+     32084,
+     13,
+     30
+    ]
+   ],
+   "program_sha256_in_receipt": "b42d89123a1d6ed2ff55fc7313932172ae0d10a4f9c22e10f4c98536c3ce9150",
+   "sha256_CRLF": "d9cf7bf9bae6fdc1416717ced4b6c9c73320241974c57548523445c425d6c4b0",
+   "sha256_of_committed_endpoint_esk_LF": "ddc06c05670ce4289a0ab8fe7f361ceaf71bed0e1fef9764a2f29309424006e1",
+   "table_equals_receipt": true,
+   "total_subsets": 35456
+  },
+  "D_opposite_regime": {
+   "all_match_claim": true,
+   "cases": 25,
+   "range": "3<=k<=7, k<=N<=2k-1"
+  },
+  "E_audit_counts": {
+   "folder_table_byte_sum": 59377233,
+   "folder_table_path_sum": 1642,
+   "inventory_rows": 1642,
+   "our_share_of_bytes_percent": 32.9,
+   "our_share_of_paths": "450/1642",
+   "our_three_folders_bytes": {
+    "erdos142-opus-computation": 5420278,
+    "reports": 282105,
+    "research_notes": 13803145
+   },
+   "our_three_folders_paths": {
+    "erdos142-opus-computation": 263,
+    "reports": 1,
+    "research_notes": 186
+   },
+   "source_revision": "fd1c3a2f3342bdd3e33fc7389321e2696bd79a7b",
+   "tracked_paths_at_cut": 1646,
+   "tracked_paths_at_source_revision": 1642
+  },
+  "E_build_standard_json": {
+   "pass_by_evidence_kind": {
+    "auto": 58,
+    "declared": 12
+   },
+   "status_counts": {
+    "na": 20,
+    "pass": 70
+   }
+  },
+  "E_gold_checklist": {
+   "v0.3.7": {
+    "n/a": 4,
+    "no": 12,
+    "partial": 12,
+    "unknown": 1,
+    "yes": 14
+   },
+   "v0.4.0": {
+    "n/a": 4,
+    "no": 11,
+    "partial": 11,
+    "unknown": 1,
+    "yes": 16
+   },
+   "v0.5.0": {
+    "n/a": 4,
+    "no": 9,
+    "partial": 12,
+    "unknown": 1,
+    "yes": 17
+   }
+  },
+  "F_versions": {
+   "CHANGELOG_headings": [
+    "Unreleased",
+    "0.5.0 \u2014 2026-11-30 (US Pacific)",
+    "0.4.0 \u2014 2026-12-01 (Asia/Manila)",
+    "0.3.7 \u2014 2026-11-30 (US Pacific)",
+    "0.3.6 \u2014 2026-11-30 (US Pacific; 2026-12-01 Manila)",
+    "0.3.5 \u2014 2026-12-01 (Manila)"
+   ],
+   "CITATION_date_released": "2026-12-01",
+   "CITATION_version": "0.5.0",
+   "INDEX_mentions_of_0.1.0": 14,
+   "VERSION": "0.5.0",
+   "audit_review_findings_bounds": [
+    "552",
+    "126"
+   ],
+   "data_dictionary_rowcounts_at": "v0.3.7.",
+   "docs_index_paper_series_label": "v0.4.0",
+   "docs_verification_declared_at": "v0.4.0",
+   "grok_compliance_title_version": "v0.4.0",
+   "llms_txt_findings": "154"
+  },
+  "G_arithmetic": {
+   "109452849/230000000": "0.4758819522",
+   "11/48-14/65": "43/3120",
+   "14/65<11/48<3/13": true,
+   "16/39-11/27": "1/351",
+   "4/17-3/13": "1/221",
+   "5/9<5/8<16/25": true,
+   "56/177-6/19": "2/3363",
+   "ATLAS_ABSTRACT_says_71": true,
+   "LIMITATIONS_says_21_for_four_terms": true,
+   "N74_logconcavity_gap": 1882,
+   "README_says_66_entries": true,
+   "README_says_k4_exact_through_26": true,
+   "U26_over_26": "9490189/20000000",
+   "cantor_return_probability": "0.444009",
+   "chain_11/27<16/39<23/55<18/43<13/31<7/16": true,
+   "entries_beyond_RZ_with_k4_to_21": 66,
+   "entries_beyond_RZ_with_k4_to_26": 71,
+   "lasserre_N23_bound_below_0.404": true
+  },
+  "H_witnesses": {
+   "k3_p27": [
+    8,
+    true,
+    false
+   ],
+   "k3_p28_p29": [
+    true,
+    true
+   ],
+   "k3_p52": [
+    "3/13",
+    true,
+    false,
+    2652
+   ],
+   "k3_p65": [
+    "14/65",
+    true,
+    false
+   ],
+   "k4_Z27_search_seconds": 0.0,
+   "k4_Z27_weight11_free_1_26": true,
+   "k4_Z27_weight11_own_search": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    15,
+    17,
+    19
+   ],
+   "k5_interval19": [
+    16,
+    true,
+    96
+   ],
+   "k5_p25": [
+    16,
+    true,
+    false
+   ]
+  },
+  "I_strict_prefix_upper": {
+   "k3_D27_2_7": {
+    "D": 27,
+    "complete": true,
+    "constant_in_docs": 30,
+    "k": 3,
+    "max_excess": 30,
+    "max_length": 62,
+    "nodes_including_empty": 79685,
+    "seconds": 0.08,
+    "target": "2/7",
+    "words_at_max_length": 1
+   },
+   "k3_D28_8_29": {
+    "D": 28,
+    "complete": true,
+    "constant_in_docs": 136,
+    "k": 3,
+    "max_excess": 136,
+    "max_length": 68,
+    "nodes_including_empty": 285079,
+    "seconds": 0.27,
+    "target": "8/29",
+    "words_at_max_length": 3
+   }
+  },
+  "J_oeis": {
+   "A003002_at_100_123_150_211": [
+    27,
+    32,
+    35,
+    43
+   ],
+   "A003002_extent": [
+    0,
+    211
+   ],
+   "A262347_at_45_and_r3_45": [
+    99,
+    16
+   ],
+   "A262347_extent": [
+    0,
+    140
+   ],
+   "A304884_at_19_and_max_ratio_13_to_end": [
+    6,
+    "6/19"
+   ],
+   "A304884_extent": [
+    1,
+    79
+   ],
+   "A334187_logconcavity_failures": [
+    [
+     58,
+     18
+    ],
+    [
+     59,
+     18
+    ],
+    [
+     63,
+     19
+    ],
+    [
+     64,
+     19
+    ],
+    [
+     65,
+     19
+    ]
+   ],
+   "A334187_rows_parsed": [
+    0,
+    70
+   ],
+   "A334187_top_coefficient_equals_A262347": true,
+   "A334187_unparsed_tail_values": 0,
+   "A334187_values_in_bfile": 957,
+   "A334187_values_in_rows_up_to_70": 957,
+   "b003003_extent_and_last_value": [
+    1,
+    142,
+    58
+   ],
+   "b003004_extent_and_last_value": [
+    1,
+    115,
+    67
+   ],
+   "b003005_extent_and_last_value": [
+    1,
+    147,
+    95
+   ]
+  },
+  "K_register_sizes": {
+   "BOUND_ZOO_rows": 126,
+   "FINDINGS_rows": 553,
+   "INDEX_ZONES_PORTALS_text": [
+    [
+     "ZONES",
+     "80"
+    ],
+    [
+     "PORTALS",
+     "88"
+    ]
+   ],
+   "PORTALS_rows": 88,
+   "ZONES_rows": 80,
+   "llms_txt_text": [
+    [
+     "154",
+     "findings"
+    ],
+    [
+     "154",
+     "findings"
+    ],
+    [
+     "42",
+     "bounds"
+    ],
+    [
+     "80",
+     "lenses"
+    ]
+   ],
+   "tracked_paths_at_cut": 1646
+  },
+  "L_repo_manifests": {
+   "MANIFEST.sha256": {
+    "lines": 1640,
+    "match": 1629,
+    "mismatch": 11,
+    "mismatch_sample": [
+     ".gitignore",
+     "CLAIMS.md",
+     "FINDINGS.tsv",
+     "data/MANIFEST.sha256",
+     "grok-dossier/MANIFEST.sha256",
+     "grok-dossier/OPEN_ISSUES_REGISTER.md",
+     "grok-dossier/ROUND6_PROGRESS.md",
+     "justfile"
+    ],
+    "not_tracked": 0
+   },
+   "RELEASE_MANIFEST.sha256": {
+    "lines": 1642,
+    "match": 1629,
+    "mismatch": 11,
+    "mismatch_sample": [
+     ".gitignore",
+     "CLAIMS.md",
+     "FINDINGS.tsv",
+     "data/MANIFEST.sha256",
+     "grok-dossier/MANIFEST.sha256",
+     "grok-dossier/OPEN_ISSUES_REGISTER.md",
+     "grok-dossier/ROUND6_PROGRESS.md",
+     "justfile"
+    ],
+    "not_tracked": 0
+   },
+   "white-paper/MANIFEST.sha256": {
+    "lines": 18,
+    "match": 18,
+    "mismatch": 0,
+    "mismatch_sample": [],
+    "not_tracked": 0
+   }
+  },
+  "M_spdx": {
+   "code_files_in_our_computation_folder": 66,
+   "code_files_in_our_computation_folder_with_SPDX": 0,
+   "files_with_SPDX_header": 79,
+   "sampled": 470
+  }
+ },
+ "cut": "ee93511a59c48e3d012e2c9e012a917b5d8029d5",
+ "heavy": false,
+ "python": "3.12.10",
+ "script": "reconciled/tools/d2rc_checks/D2RC_checks.py"
+}

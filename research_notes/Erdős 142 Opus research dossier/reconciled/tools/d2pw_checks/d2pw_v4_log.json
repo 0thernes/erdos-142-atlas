@@ -1,0 +1,166 @@
+{
+ "I3_values": {
+  "24": 96847,
+  "25": 140840,
+  "36": 7207773,
+  "37": 10159163,
+  "38": 14273328,
+  "39": 19925242
+ },
+ "_author": "Prepared for the user by claude-sonnet-5-5 (delta update, reader papers-white), 2026-12-01 PT.",
+ "_banner": "AI-assisted working document, not peer-reviewed.",
+ "cutoff27_orbits": {
+  "w1_first_bad": 28,
+  "w1_is_translate_of_P_0_1_3_4_9_10_12_13": true,
+  "w1_ones": 8,
+  "w2_first_bad": 28,
+  "w2_ones": 8,
+  "x23_maps_w1_exactly_to_w2": true,
+  "x23_maps_w1_to_a_translate_of_w2": true
+ },
+ "edges_equal_I3_2D_plus_1_for_D12_D18_D19": [
+  true,
+  10159163,
+  19925242
+ ],
+ "k4_closure": {
+  "k3_D10_4_11": {
+   "max_score": 32,
+   "status": "CLOSED"
+  },
+  "k3_D12_56_177": {
+   "max_score": 632,
+   "status": "CLOSED"
+  },
+  "k3_D13_6_19": {
+   "max_score": 68,
+   "status": "CLOSED"
+  },
+  "k4_D11_27_56": {
+   "max_score": 215,
+   "status": "CLOSED"
+  },
+  "k4_D11_control_26_55": {
+   "max_score": null,
+   "status": "LIMIT"
+  },
+  "k4_D12_33_70": {
+   "max_score": 278,
+   "status": "CLOSED"
+  },
+  "k4_D14_8_17": {
+   "max_score": 68,
+   "status": "CLOSED"
+  },
+  "k4_D17_5_11": {
+   "max_score": 50,
+   "status": "CLOSED"
+  },
+  "k4_D7_6_11": {
+   "max_score": 28,
+   "status": "CLOSED"
+  },
+  "k4_D9_6_11": {
+   "max_score": 28,
+   "status": "CLOSED"
+  },
+  "k5_D7_16_25": {
+   "max_score": 96,
+   "status": "CLOSED"
+  },
+  "k5_D7_control_5_8": {
+   "max_score": null,
+   "status": "LIMIT"
+  }
+ },
+ "k4_intercept_lower_bounds": {
+  "k3_D12_56_177": 632,
+  "k3_D13_6_19": 68,
+  "k4_D11_27_56": 202,
+  "k4_D12_33_70": 278,
+  "k4_D14_8_17": 68,
+  "k4_D17_5_11": 50,
+  "k4_D9_6_11": 28,
+  "k5_D7_16_25": 96
+ },
+ "relaxation_arithmetic": {
+  "comb042_denominator_is_2^37": true,
+  "grok23_limit": [
+   "109452849/230000000",
+   0.47588195217391305,
+   true
+  ],
+  "lasserre_23": [
+   0.40316194018871826,
+   true
+  ],
+  "masks_127_proper": 127,
+  "moonlab_pairs_21": 21,
+  "ratio_61024094993_over_2^37": 0.444008728612971,
+  "sa1_n15_60_over_7": [
+   "60/7",
+   "60/7"
+  ],
+  "sa2_n26_limit": [
+   "9490189/20000000",
+   true
+  ]
+ },
+ "script_sha256": "d49dc0736264334de9b2805d987acfcbf9680e7da8b084f5e1fb8f2c2631631c",
+ "steps_1_3_f_n": {
+  "ceil_4n_over_7_except_5": [
+   1,
+   2,
+   2,
+   3,
+   4,
+   4,
+   4,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   10,
+   10,
+   11,
+   11,
+   12,
+   12,
+   13,
+   14,
+   14
+  ],
+  "computed": [
+   1,
+   2,
+   2,
+   3,
+   4,
+   4,
+   4,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   10,
+   10,
+   11,
+   11,
+   12,
+   12,
+   13,
+   14,
+   14
+  ],
+  "match_all_n_le_40": true,
+  "mismatch": []
+ }
+}

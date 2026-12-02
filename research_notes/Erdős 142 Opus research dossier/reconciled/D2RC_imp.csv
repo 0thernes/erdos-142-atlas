@@ -1,0 +1,52 @@
+id,file,location,class,severity,problem,fix,effort,change_kind
+D2RC-I-001,llms.txt,lines 3-30,issue,medium,"Counts 154 findings, 42 bounds, 60 domains, 12 tests; actual 553, 126, 88, 101.",Generate from the registers in scripts/make_standard_docs.py.,S,generate
+D2RC-I-002,ROADMAP.md,Now/Next lists,issue,medium,Still lists the v0.1.0 plan ('Extend beta_3(D) to D=14..20').,Rewrite from the current frontier; generate counts.,S,edit
+D2RC-I-003,INDEX.md,status column,issue,low,14 mentions of v0.1.0 against VERSION 0.5.0.,Generate the column from VERSION and git dates.,S,generate
+D2RC-I-004,README.md,"Key numbers, beta_3 line",error,medium,'(14-18 computed here)' contradicts erratum E01 (Raff-Zeilberger to D<=17).,Delete the parenthesis.,S,edit
+D2RC-I-005,README.md,frontier addendum paragraph,error,medium,'66 exact cutoff entries' is stale; 71 with four terms to 26.,Edit to 71 or generate it.,S,edit
+D2RC-I-006,LIMITATIONS.md,table row beta_k(D),error,medium,'21 for four terms' contradicts README (26).,Edit to 26.,S,edit
+D2RC-I-007,README.md,"front table, first row",error,medium,"'proof (literature)' for Raghavan 2026, an unrefereed arXiv v3 preprint.","Write 'preprint (arXiv v3, unrefereed)'.",S,edit
+D2RC-I-008,README.md; CITATION.cff; VERSION,"status line, version",error,high,"v0.5.0 label on content from 84 later commits; release PDFs state 18/43, README 16/39.",Cut v0.6.0 with rebuilt PDFs and SHA256SUMS.,M,generate
+D2RC-I-009,README.md,'Key numbers (2026-11-29)',issue,low,Dated heading holds later items (D=19..26 plateau).,Re-date or split.,S,edit
+D2RC-I-010,MANIFEST.sha256; RELEASE_MANIFEST.sha256,11 lines each,error,high,"11 digests differ from blobs at ee93511 (FINDINGS.tsv, CLAIMS.md, justfile, .gitignore, data and grok manifests, OPEN_ISSUES_REGISTER.md, ROUND6_PROGRESS.md, +3).",Run make_manifest.py last in the commit or in ci.,S,generate
+D2RC-I-011,docs/research/execution.json,program_sha256,error,medium,"Digest b42d8912... is not the SHA-256 of the committed endpoint.esk (LF ddc06c05..., CRLF d9cf7bf9...).",Regenerate; add '*.esk text eol=lf' to .gitattributes.,S,generate
+D2RC-I-012,REUSE.toml,annotations,concern,high,16 OEIS b-files (CC BY-SA 4.0) and two Pollard-derived files fall under the Apache-2.0 aggregate.,"Add overrides for **/oeis/** , opus-dossier/data/b*.txt, mcode-lab/notes/pollard_codex_*.",S,edit
+D2RC-I-013,LICENSES/,directory,gap,medium,"No Apache-2.0.txt, CC-BY-4.0.txt, CC-BY-SA-4.0.txt; LicenseRef file is a pointer.",Add the texts; write a LicenseRef text.,S,add
+D2RC-I-014,NOTICE,item 1,concern,medium,Names only oeis_downloads/ as OEIS location.,List all four directories.,S,edit
+D2RC-I-015,docs/ai.md,Components table,gap,medium,"No Grok seat, no model IDs, budget text contradicts practice.","Add all seats with model ID, dates and role.",S,edit
+D2RC-I-016,THIRD_PARTY_NOTICES.md,attribution rules,error,low,'docs/ai.md lists every model seat' is false.,Fix after ai.md.,S,edit
+D2RC-I-017,PREREGISTRATION.md,title and change control,error,medium,Registered after its computations (07:07 PT versus 06:28-06:30 PT).,Retitle 'Refutation conditions' and list commit dates.,S,edit
+D2RC-I-018,SECURITY.md,line 3,error,medium,'no personal data' versus owner name and ORCID.,Match docs/privacy.md.,S,edit
+D2RC-I-019,justfile,line 3 comment,concern,medium,Absolute Windows user-profile path in a public file.,Replace by a placeholder.,S,edit
+D2RC-I-020,repo-checklist/README.md; repo-checklist/EXTERNAL_REPLAY.md,paragraph 1; command,concern,low,Workstation checkout and reference-folder paths.,Use placeholders.,S,edit
+D2RC-I-021,evals/citation_integrity.py,main(),hole,medium,Does not compare titles; --offline does nothing; B34 passes on file presence.,Compare normalised titles; run online in ci.,S,edit
+D2RC-I-022,repo.yaml,"flags, A09, A45",issue,low,deployed false; A45 n/a; '50 tests' (101).,Regenerate declarations.,S,generate
+D2RC-I-023,docs/DATA_DICTIONARY.md,row counts,issue,low,489 and 115 at v0.3.7; now 553 and 126.,Generate counts.,S,generate
+D2RC-I-024,docs/index.md; docs/verification.md; docs/GROK_COMPLIANCE_REPORT.md,version labels,issue,low,v0.4.0 labels on v0.5.0 content.,Read VERSION.,S,generate
+D2RC-I-025,docs/ERRATA.md,"GR123, GR199 rows",issue,low,Shown open; finding_dispositions.tsv says fixed.,Generate both from one table.,S,generate
+D2RC-I-026,HARDENING_LOG.md,Known issues table,issue,low,I01-I10 not closed (I01 'beta_3 only to D=13').,Close with dates.,S,edit
+D2RC-I-027,.github/workflows/ci.yml,permissions; actions; elan step,concern,medium,Workflow-level pages/id-token/attestations write; actions by tag; curl-to-sh from master.,Job-level permissions; SHA pins; pinned installer.,M,edit
+D2RC-I-028,.github/workflows/ci.yml,concurrency,problem,medium,34 of 47 ci runs up to the cut cancelled; most commits have no finished ci result.,Per-commit group or a scheduled full run.,S,edit
+D2RC-I-029,CITATION.cff; CHANGELOG.md,dates,issue,low,"Manila, PT and UTC mixed for one release.",State Pacific time with the other zone in parentheses.,S,edit
+D2RC-I-030,GitHub repository settings,security_and_analysis,conflict,medium,Push protection and Dependabot on against Build Standard R1 and R4.,Owner decides; document the choice.,S,edit
+D2RC-I-031,GitHub repository labels,.github/labels.yml,hole,low,Nine of ten class labels do not exist on GitHub.,Create them (gh label create loop).,S,generate
+D2RC-I-032,docs/research/RESEARCH_PROVENANCE.md,'Claude Opus' section,error,medium,"Attributes erdos142-opus-computation (and by omission reports, research_notes) to the FO/Antigravity seat; omits our lane.",Add a separate lane entry with model IDs.,S,edit
+D2RC-I-033,grok-dossier/pages/contributors.json,evidence strings,bug,medium,Double-encoded UTF-8 in paths and dashes; links built from it break.,Re-encode and regenerate.,S,generate
+D2RC-I-034,README.md; INDEX.md; docs/index.md,map tables,gap,medium,"research_notes/, reports/, site/ and erdos142-opus-computation/ are not listed.",Add the four paths and the Pages URL.,S,edit
+D2RC-I-035,research_notes/Erdos 142 Opus research dossier/MANIFEST.sha256,all,error,low,207 of 495 digests differ from LF blobs; 51 paths untracked.,Hash LF bytes of tracked files only.,S,generate
+D2RC-I-036,reports/ and research_notes/ names; site/index.html links,file names,issue,low,'Opus' in the public file names against the owner's no-single-brand request.,"Rename with stubs, update 20+ links.",M,move
+D2RC-I-037,site/index.html; site/build_site.py,"head, footer",gap,medium,"Google Fonts, no licence line, 'as of 30 November', links to blob/main.",Self-host fonts; add footer; pin links to a commit.,M,edit
+D2RC-I-038,docs/research/HISTORICAL_REPLAY.md,Lean versions,issue,low,"Lean 4.33.1 in one file, 4.35.0 elsewhere without a bridge statement.",State the pinned version per claim.,S,edit
+D2RC-I-039,data/MANIFEST.sha256,three e3b0c442... lines,gap,low,Hashes empty failed-run captures as data.,Mark them as failed-run stubs.,S,edit
+D2RC-I-040,SUPPORT.md,Where to ask,issue,low,Mentions Discussions; disabled.,Remove.,S,edit
+D2RC-I-041,docs/verification.md; docs/BUILD_STANDARD_COMPLIANCE.md,"B44, B45, B32",concern,medium,"Pass on file presence; replication internal only, review a self-review, pre-registration post-hoc.",Relabel 'internal'; print declared versus automatic.,S,edit
+D2RC-I-042,CHANGELOG.md,1/4094 bullet,issue,low,'two published estimates' while Bloom-Sisask 1/9 is an unrefereed preprint (E26).,Name the two estimates and their status.,S,edit
+D2RC-I-043,lab/cutoff22-future/cutoff22.ap4.xz; lab/cutoff23-26/*.ap4.xz,certificates,gap,medium,Finite all-word upper bounds (about 1e8 to 1e9 visits) have no kernel-checked proof in the tree; the Lean replay reads the files.,Prove the checker sound in Lean once and publish the verified checker's output hash.,L,add
+D2RC-I-044,papers/suite (beta_3 ladder 29..51),strict-prefix enumerations,gap,medium,"Constants 182, 214, 85 rest on one family of programs; no independent family.",Write a second implementation (different language and author) and publish both outputs.,M,add
+D2RC-I-045,lab/astra_heisenberg; README group maxima,"order-64 maxima 28, 32, 36",gap,medium,Exhaustive claims with no SAT proof log or Lean statement.,"Encode as SAT with DRAT/LRAT and check with cake_lpr, as for r_k.",M,add
+D2RC-I-046,lab/saturation_endpoints,maximal-set census to 20/40,gap,low,Exhaustive counts without proof logs; my run reproduces N<=17.,Add a second counter and publish hashes.,S,add
+D2RC-I-047,README.md,r_3(212) item,gap,medium,"r_3(212) in {43,44} still open; solver runs have no proof log.",Run CaDiCaL with LRAT and check with cake_lpr.,L,add
+D2RC-I-048,docs/research/SCIENTIFIC_REVIEW.md,k=4 N=28 saturation row,gap,low,"'minimum 11, 218 minimizers' not covered by the N<=20 replay.",Extend the verifier to N=28 or cite its output.,S,add
+D2RC-I-049,erdos142-opus-computation/README.md,first paragraph,issue,low,'Opus computational-experiments agent' brand; provenance unclear.,Say 'Claude lane' and list session model IDs.,S,edit
+D2RC-I-050,erdos142-opus-computation/delta_d2rb/oeis/,"b304884.txt, b334187.txt",concern,medium,Two OEIS b-files added by our lane sit outside every REUSE override.,Add the override (see REUSE row) or keep them untracked.,S,edit
+D2RC-I-051,grok-dossier/pages/contributors.json; site,credit_line,issue,low,'directed by [the owner's name]' repeats a personal name on a public page.,Owner decides.,S,edit

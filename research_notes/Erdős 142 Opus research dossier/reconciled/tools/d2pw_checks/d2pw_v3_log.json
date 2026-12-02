@@ -1,0 +1,232 @@
+{
+ "_author": "Prepared for the user by claude-sonnet-5-5 (delta update, reader papers-white), 2026-12-01 PT.",
+ "_banner": "AI-assisted working document, not peer-reviewed.",
+ "cut": "ee93511a59",
+ "cut_commit": "ee93511a59c48e3d012e2c9e012a917b5d8029d5",
+ "inputs_sha256": {
+  "b003002.txt": "c953337666c33419f854211bb057d6d22995a6fcab038bed594bade3c1b95168",
+  "b003003.txt": "d6c2fd25967bbaaf9637432270232aaf6edc282794daa2c94e45c1d4d3e87337",
+  "b003004.txt": "4411f3d82de622fa845981dd773793aa65989f7d5b7b02e94f54a93af451f310"
+ },
+ "python": "3.12.10",
+ "script": "d2pw_checks_v3.py",
+ "script_sha256": "f9845da80dece96c737cc1f1362ae7c369378a3290969021211fc9b686eea46c",
+ "sections": {
+  "appL_exponent": {
+   "E_at_N_1e200": 0.347,
+   "E_at_N_exp_1e9": true,
+   "E_negative_for_N_below": [
+    24,
+    25,
+    26
+   ],
+   "L_crossover_numerical_approximation": 2099467158.6105182,
+   "_seconds": 0.0,
+   "claim_positive_for_26_lt_N_lt_exp(2.0995e9)": [
+    27,
+    2.0995
+   ],
+   "smallest_N_with_E_positive_N<2000": 27
+  },
+  "appM_blocks": {
+   "_seconds": 0.01,
+   "bound_at_62": [
+    "150614771/5000000",
+    30.1229542,
+    "half=31"
+   ],
+   "claim_every_N_ge_57_strictly_below_half_follows_from_table_blocks": true,
+   "claim_max_excess_equals_1_is_false": true,
+   "fail_N_between_20_and_400_using_only_table_blocks": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    32
+   ],
+   "fail_N_ge_57": [],
+   "first_n_with_bound_below_half": [
+    17,
+    18,
+    19,
+    25,
+    26,
+    27
+   ],
+   "last_failing_N_up_to_400": 32,
+   "max_excess_lower_from_r3": [
+    "3/2",
+    5
+   ],
+   "max_excess_upper_table": [
+    "3/2",
+    5
+   ]
+  },
+  "beta_arith": {
+   "1/4094_factors": 4094,
+   "1/62_factors": 62,
+   "11/48-14/65": "43/3120",
+   "16/39-11/27": "1/351",
+   "3/13-11/48": "1/624",
+   "5/9..5/8..16/25": [
+    "5/72",
+    true
+   ],
+   "6/19-8/27": "10/513",
+   "7/16-11/27": "13/432",
+   "_seconds": 0.0,
+   "monotone_chain_k4": true,
+   "ratio_10/513_to_2/3363": "295/9",
+   "sum_71": 71
+  },
+  "integrity": {
+   "_seconds": 17.94,
+   "index_table_mismatch": [],
+   "ld_MANIFEST.sha256": {
+    "entries": 11,
+    "mismatch": [],
+    "missing": []
+   },
+   "ld_RELEASE_MANIFEST.sha256": {
+    "entries": 17,
+    "mismatch": [],
+    "missing": []
+   },
+   "ld_zip": {
+    "differs": [],
+    "extra": [],
+    "members": 12
+   },
+   "manifest_entries": 18,
+   "mismatch": [],
+   "missing_file": [],
+   "not_in_manifest": [],
+   "zip": {
+    "files_not_in_zip": [
+     "ERDOS_142_ATLAS.zip",
+     "MANIFEST.sha256"
+    ],
+    "member_differs_from_file": [],
+    "member_not_in_repo": [],
+    "members": 17
+   }
+  },
+  "maker_breaker": {
+   "_seconds": 0.01,
+   "claim_5_and_10": true,
+   "first_N_maker_wins_moving_first": 5,
+   "first_N_maker_wins_moving_second": 10,
+   "maker_first_second_win_by_N": {
+    "10": [
+     true,
+     true
+    ],
+    "11": [
+     true,
+     true
+    ],
+    "3": [
+     false,
+     false
+    ],
+    "4": [
+     false,
+     false
+    ],
+    "5": [
+     true,
+     false
+    ],
+    "6": [
+     true,
+     false
+    ],
+    "7": [
+     true,
+     false
+    ],
+    "8": [
+     true,
+     false
+    ],
+    "9": [
+     true,
+     false
+    ]
+   },
+   "monotone_after_threshold": true
+  },
+  "pinned_link_audit": {
+   "_seconds": 66.39,
+   "astra_paper_relative_links": {
+    "broken": [
+     "grok-dossier/WHITE_PAPER.pdf"
+    ],
+    "ok": 30,
+    "total": 31
+   },
+   "distinct_pinned_links_checked": 255,
+   "links_per_doc": {
+    "papers/local-density/ERDOS_142_WHITE_PAPER.md": 38,
+    "seats/astra-audit-white-paper/white-paper.md": 0,
+    "white-paper/ERDOS_142_ATLAS.md": 383
+   },
+   "missing_count": 0,
+   "missing_in_local_history": []
+  },
+  "sec8_pair_completions": {
+   "_seconds": 0.0,
+   "appendix_O_says_codegree_at_most_three": true,
+   "claim_at_most_k_minus_1_equals_2_is_false": true,
+   "examples": [
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "k3_max_completions_per_pair_in_[1,60]": 3
+  },
+  "snippets": {
+   "_seconds": 0.0,
+   "appT_assert_holds": true,
+   "cyclic_checks_52_65": [
+    2652,
+    4160
+   ],
+   "ok": true,
+   "period65_zero_through_64_and_14_at_65": true,
+   "sat_receipts_arithmetic": {
+    "312": 312,
+    "326": 326,
+    "counts_75_64_98_75_sum": 312,
+    "fourteen": 14,
+    "pairs_2544": 2544
+   }
+  },
+  "values_from_oeis": {
+   "_seconds": 0.0,
+   "claims_agents_r4_142_58_r5_115_67": true,
+   "claims_r3_100_27_r3_150_35_r3_211_43": true,
+   "r3_100_150_211": [
+    27,
+    35,
+    43
+   ],
+   "r3_max_index": 211,
+   "r4_142": 58,
+   "r4_max_index": 142,
+   "r5_115": 67,
+   "r5_max_index": 115
+  }
+ }
+}

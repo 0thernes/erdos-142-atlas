@@ -1,0 +1,34 @@
+id,file,location,class,severity,problem,fix,effort,change_kind
+D2RB-I-001,BOUND_ZOO.csv,row B006,error,high,"Exponent 5 on log log N labelled verified; Sanders's printed 5 is a calculation error (Bloom 2016), correction exists only as B006R.","Edit B006 shape to say 5 as printed, 6 corrected; add Bloom (arXiv 1405.5800) to SOURCES.",S,edit
+D2RB-I-002,BOUND_ZOO.csv,rows B032 B035 B037 B038 B039 B040,issue,medium,Uncorrected originals sit beside R rows with contradicting content; no status column.,Add status and supersedes columns; regenerate tables.,M,edit
+D2RB-I-003,BOUND_ZOO.csv,rows AGRB210 GRB205 AC422B ASBP1 ASBP2,issue,medium,Superseded bounds stated as current (exact density remains open).,Mark superseded by AST422 / ASB10.,S,edit
+D2RB-I-004,BOUND_ZOO.csv,row B015,error,medium,Hunter 2024 credited for the k-AP staircase; Hunter's paper is a 3-AP paper (our G-0338).,Remove Hunter from author_year or add a note.,S,edit
+D2RB-I-005,BOUND_ZOO.csv,row B035,error,medium,"R(3,k) ~ k^2/log k with constant 1 labelled verified.","Edit to the (1/2,1) window or mark superseded.",S,edit
+D2RB-I-006,BOUND_ZOO.csv,row B032R,issue,low,Row names Lu 2026 for 2.2292 but LaVerdi 2026 for the starred 2.2296 inside the bound field; author_year lists only Lu.,Split into two rows with one author each.,S,edit
+D2RB-I-007,BOUND_ZOO.csv,row ASA1B,issue,medium,Label computer-assisted for an all-N equality (N>=11).,Label paper-only beyond N=20 or add an exact-rational block check.,S,edit
+D2RB-I-008,BOUND_ZOO.csv,rows NTB01-NTB14,gap,medium,Neon variant definitions are in another file; rows cannot be understood alone.,Add the definition to the shape field or a link.,M,edit
+D2RB-I-009,BOUND_ZOO.csv,row NTB14,issue,low,"1.22 N^0.6309 at N=5000 is about 262, not 259; the fit is loose.",Say about 1.2 N^0.63 or quote the exact fit.,S,edit
+D2RB-I-010,BOUND_ZOO.csv,row AHB03,problem,medium,"Edel-Landjev 2010 is about (k,3)-caps in PG(3,5); the H_5 reduction is not written.",Add the reduction and theorem number.,M,edit
+D2RB-I-011,BOUND_ZOO.csv,"rows MCB08-MCB11, MCB15",gap,medium,Evidence points to a separate mega-atlas repository.,Import the pinned JSON or hash into lab/.,M,add
+D2RB-I-012,ATLAS.md,3.4 bullets 'can distinguish' and 'D1 and D2 give O-C1',error,medium,"Contradicts AGENTS trap (D-flow cannot discriminate) and the four-target table (O-C1 is T-constant, #142 needs T-relative); our G-0372, G-0036.",Rewrite to match the sandwich equivalence.,S,edit
+D2RB-I-013,ATLAS.md,"3.5 heading '(new, 2026-11-29)'",issue,low,"State-space identity credited as new; present in our C2 audit and OEIS A051013 (G-0369, X-373).",Add A051013 and drop 'new'.,S,edit
+D2RB-I-014,ATLAS.md,section 7 log-concavity bullet,issue,medium,"No citation of OEIS A334187, which already holds N=58,59.",Cite it; move the claim to 'recomputed'.,S,edit
+D2RB-I-015,ATLAS.md,10.4 fence audit,issue,medium,Scans 33 of 73 tracked Lean files; scope not stated.,State scope or scan all.,S,edit
+D2RB-I-016,ATLAS.md,first-round SA paragraph,issue,low,Cites Burer-Vandenbussche Table 2 rows at 60 and 70 only; rows 80-100 differ (non-terminated).,Add one sentence: the larger rows did not terminate.,S,edit
+D2RB-I-017,AGENTS.md,Known traps,error,medium,"'random ~0.003 at N=211' remains (G-0057, G-0038); MYTHS M11 holds the N^(-2/k) form.",Replace by N^(-1/(k-1)) and the computed figure.,S,edit
+D2RB-I-018,AGENTS.md,Identity and Commands,issue,medium,Dated 2026-11-29 though edited through 2026-12-01; embeds a local profile path with a user name.,Update date; use py -3.12 and environment-variable paths.,S,edit
+D2RB-I-019,AGENTS.md,"Known traps, OEIS licence line",concern,medium,Says keep share-alike but the repository is relicensed Apache-2.0 with OEIS-derived b-files inside.,Add a NOTICE carve-out or remove the files.,M,edit
+D2RB-I-020,NOTICE,licence scope paragraph,concern,medium,Covers all tables and certificates without excepting OEIS data.,Add OEIS attribution and SA text.,S,edit
+D2RB-I-021,MYTHS.md,M15,error,low,'2.667 is the best known constant' - 555tery gives 2.6653 in base 2 (B050).,Update to 2.2190 natural (2.6653 base 2).,S,edit
+D2RB-I-022,PROGRAMS.md,P12,error,low,Success criterion 'constant < 2.667' predates B050.,Use the current 2.665303 / 2.219010.,S,edit
+D2RB-I-023,MYTHS.md,M16,error,medium,Calls the statement Pi^0_2; r_k ~ f is Pi^0_3 (note 08a).,Correct the level.,S,edit
+D2RB-I-024,ZONES.csv,key_findings column,issue,low,20 distinct strings repeated 4x each.,Fill per lens or drop the column.,M,edit
+D2RB-I-025,PORTALS.csv,rows 61-88,concern,low,Numerology-like metaphors without sources (10^4343 horizon).,Add sources or move to a leads file.,S,edit
+D2RB-I-026,SOURCES.md,"S53, S54",issue,low,Social post and issue thread as sources of status; dates and archive links missing.,Add archive links and retrieval dates.,S,edit
+D2RB-I-027,SOURCES.md,S50,issue,low,"erdosproblemaday page cited for Fekete, Szekeres, 5/41; reported only.",Add the independent primary check for 5/41 (Bloom-Sisask v1 remark).,S,edit
+D2RB-I-028,lab/,no machine-checkable closure certificate for any cutoff value,gap,high,"All ladder values (D=27..51, k=4 D=22..26, k=5 D=7..25) rest on bespoke programs and compressed word lists.","Emit DRAT/LRAT or a Lean certificate for the D=27 rung (79,685 words) as a template.",L,generate
+D2RB-I-029,lab/,sherali-adams duals,gap,medium,"Rational duals (23, 26 sites) are JSON; no independent exact checker in the repository.",Add an exact rational dual checker and run it in CI.,M,add
+D2RB-I-030,lean/,finite frontier module,gap,medium,Covers witnesses and small values; the strict-prefix closure bounds are not formalized.,Formalize the D=27 weight inequality 7|w|_1-2|w|<=30 as a decide-style lemma.,M,add
+D2RB-I-031,docs/,model identity,blindspot,medium,"No file maps seats to model IDs; owner-declared lanes (MiniMax, Grok, abliterated models, DeepSeek) lack records.",Add seats/MODELS.md.,S,add
+D2RB-I-032,erdos142-opus-computation/delta_d2rb/,oeis/ folder,concern,low,Our folder stores OEIS b-files under the repository licence.,Add a README line with attribution and CC BY-SA terms.,S,edit
+D2RB-I-033,BOUND_ZOO.csv,row AC422B source field,issue,low,"Cites AC422V, which is not a row id in the register (dangling cross-reference).",Add the row or remove the reference.,S,edit

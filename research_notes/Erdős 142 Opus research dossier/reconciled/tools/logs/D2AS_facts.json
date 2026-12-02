@@ -1,0 +1,150 @@
+{
+ "verifier": {
+  "27:2/7": {
+   "states": 13609,
+   "pops": 13609,
+   "label": 30,
+   "checks": 13608
+  },
+  "28:8/29": {
+   "states": 45380,
+   "pops": 45381,
+   "label": 136,
+   "checks": 45380
+  },
+  "29:10/37": {
+   "states": 84914,
+   "pops": 84914,
+   "label": 182,
+   "checks": 84914
+  },
+  "36:10/37": {
+   "states": 84848,
+   "pops": 84848,
+   "label": 182,
+   "checks": 84847
+  },
+  "37:10/39": {
+   "states": 426213,
+   "pops": 426213,
+   "label": 214,
+   "checks": 426212
+  },
+  "38:10/39": {
+   "states": 426213,
+   "pops": 426213,
+   "label": 214,
+   "checks": 426212
+  },
+  "39:3/13": {
+   "states": 11481450,
+   "pops": 11504656,
+   "label": 85,
+   "checks": 11503082
+  },
+  "52:11/48": {
+   "states": 16132384,
+   "pops": 16132386,
+   "label": 317,
+   "checks": 16132384
+  }
+ },
+ "negative_controls": {
+  "26:2/7": "no certificate (table overflow)",
+  "27:5/18": "no certificate (table overflow)"
+ },
+ "strict_prefix": {
+  "words": 79685,
+  "max_weight": 30,
+  "last_level": 62,
+  "level_lists_equal": true
+ },
+ "cyclic_orbits": {
+  "7": {
+   "ones": 2,
+   "sets": 21,
+   "classes": 3
+  },
+  "14": {
+   "ones": 4,
+   "sets": 112,
+   "classes": 8
+  },
+  "21": {
+   "ones": 6,
+   "sets": 987,
+   "classes": 47
+  },
+  "28": {
+   "ones": 8,
+   "sets": 56,
+   "classes": 2
+  },
+  "35": {
+   "ones": 10,
+   "sets": 0,
+   "classes": 0
+  },
+  "42": {
+   "ones": 12,
+   "sets": 0,
+   "classes": 0
+  },
+  "49": {
+   "ones": 14,
+   "sets": 0,
+   "classes": 0
+  }
+ },
+ "full_lift_lp": {
+  "n_checked": 31,
+  "all_match": true
+ },
+ "seams": {
+  "same_family_legal": 68,
+  "identity_continuations": 56,
+  "genuine_seams": 12
+ },
+ "complement": {
+  "rows": 40,
+  "mismatches": 0
+ },
+ "linkcheck": {
+  "links": 374,
+  "missing": 1
+ },
+ "checks": {
+  "n": 31,
+  "all_ok": true
+ },
+ "milp": {
+  "Z4^3 k=4": {
+   "obj": 36,
+   "dual": -35.99999999999994,
+   "seconds": 0.9,
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  "Z8^2 k=4": {
+   "obj": 28,
+   "dual": -28.000000000000387,
+   "seconds": 92.7,
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  "H4 k=4": {
+   "obj": 32,
+   "dual": -32.0000000000001,
+   "seconds": 28.2,
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  "H4 k=5": {
+   "obj": 48,
+   "dual": -48.00000000000234,
+   "seconds": 0.3,
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  }
+ }
+}

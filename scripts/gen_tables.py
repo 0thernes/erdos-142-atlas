@@ -21,7 +21,7 @@ BOUNDS = [
     ("B003", "k=3", "r_3(N) <= N exp(-c (log N)^(1/9))", "Bloom-Sisask 2023", "upper", "superseded by Raghavan", "verified", "arXiv 2309.02353"),
     ("B004", "k=3", "r_3(N) <= N exp(-c (log N)^(1/12))", "Kelley-Meka 2023", "upper", "first quasipolynomial", "verified", "arXiv 2302.05537"),
     ("B005", "k=3", "r_3(N) <= N / (log N)^(1+c)", "Bloom-Sisask 2020", "upper", "broke log barrier", "verified", "arXiv 2007.03528"),
-    ("B006", "k=3", "r_3(N) <= N (log log N)^5 / log N", "Sanders 2011", "upper", "log barrier", "verified", "Ann. Math. 174"),
+    ("B006", "k=3", "r_3(N) <= N (log log N)^5 / log N [exponent on log log misprinted; superseded by B006R]", "Sanders 2011", "upper", "superseded by B006R: Sanders' bound has exponent 6 on log log", "reported", "Ann. Math. 174"),
     ("B007", "k=3", "r_3(N) = O(N / log log N)", "Roth 1953", "upper", "first nontrivial", "verified", "J. London Math. Soc. 28"),
     ("B008", "k=3", "r_3(N) >= N exp(-(2 sqrt(ln(24/7))+o(1)) sqrt(ln N))", "EHPS 2024", "lower", "EHPS construction, natural logs; superseded as best by ERB01/ERB02 (Elsholtz-Roth, arXiv:2611.40206v1, 2026-11-30, reported); row kept 2026-12-01 (Lane E, LE02)", "reported", "arXiv 2406.12290"),
     ("B009", "k=3", "r_3(N) >= N 2^(-(2 sqrt(log_2(24/7))+o(1)) sqrt(log_2 N))", "EHPS 2024", "lower", "base-2 form of B008; superseded as best by ERB01/ERB02 (Elsholtz-Roth, arXiv:2611.40206v1, 2026-11-30, reported); row kept 2026-12-01 (Lane E, LE02)", "reported", "arXiv 2406.12290"),
@@ -48,15 +48,15 @@ BOUNDS = [
     ("B029H", "#3, fixed k>=4", "A set of positive integers with divergent reciprocal sum contains a k-AP of positive common difference for every fixed k>=4", "OpenAI 2026, family 159", "theorem", "upstream Lean reciprocal-sum conclusion using the weaker quantitative input B014; the stronger B013 bound is paper-only", "reported", "openai/math@adc7f124, lean/docs/159.md and lean/ComparatorChallenges/ErdosReciprocal.lean"),
     ("B030", "#140", "r_3(N) << N/(log N)^C for all C", "Kelley-Meka 2023", "theorem", "k=3", "verified", "erdosproblems.com/140"),
     ("B031", "#139", "r_k(N)=o(N)", "Szemerédi 1975", "theorem", "all fixed k", "verified", "Acta Arith. 27"),
-    ("B032", "cap set F_3^n", "2.2^n <= r_3(F_3^n) <= 2.756^n", "Edell; Ellenberg-Gijswijt", "bounds", "exact base open", "reported", "Annals 2017"),
+    ("B032", "cap set F_3^n", "2.2^n <= r_3(F_3^n) <= 2.756^n [lower base stale; superseded by B032R]", "Edel; Ellenberg-Gijswijt", "bounds", "superseded by B032R: the lower base 2.2 is stale (Edel 2004 gives 2.2173)", "reported", "Annals 2017"),
     ("B033", "sum-free", "max = ceil(N/2)", "classical", "exact", "top half / odds", "verified", "folklore"),
     ("B034", "Sidon", "F_2(N) ~ sqrt(N)", "Erdős-Turán", "exact asymptotic", "constant 1", "verified", "classical"),
-    ("B035", "R(3,k)", "R(3,k) ~ k^2/log k", "Ajtai-Komlós-Szemerédi", "exact asymptotic", "constant 1", "verified", "classical"),
+    ("B035", "R(3,k)", "R(3,k) ~ k^2/log k [the leading constant is not 1; superseded by B035R]", "Ajtai-Komlós-Szemerédi", "exact asymptotic", "superseded by B035R: the order k^2/log k is known but the constant is open", "reported", "classical"),
     ("B036", "no-three-in-line", "n <= max <= 2n", "classical", "bounds", "exact open", "verified", "classical"),
-    ("B037", "distinct distances", "Omega(N/log N) <= D(N) <= O(N/sqrt(log N))", "Guth-Katz etc.", "bounds", "exponent open", "reported", "Annals 2015"),
-    ("B038", "van der Waerden W(2,k)", "exponential bounds", "classical", "bounds", "exact open", "verified", "classical"),
-    ("B039", "Hales-Jewett density", "solved (qualitative)", "Polymath 2016", "theorem", "exact open", "verified", "Annals 2017"),
-    ("B040", "Kakeya finite field", "solved", "Dvir 2009", "theorem", "real case open", "verified", "JAMS 2009"),
+    ("B037", "distinct distances", "Omega(N/log N) <= D(N) <= O(N/sqrt(log N))", "Guth-Katz etc.", "bounds", "superseded by B037R: exponent 1 is settled in the plane; only the power of log N is open", "reported", "Annals 2015"),
+    ("B038", "van der Waerden W(2,k)", "exponential bounds [the upper bound is not exponential; superseded by B038R]", "classical", "bounds", "superseded by B038R: the upper bound is tower-type, not exponential", "reported", "classical"),
+    ("B039", "Hales-Jewett density", "solved (qualitative)", "Furstenberg-Katznelson 1991 (ergodic); Polymath 2012 (combinatorial)", "theorem", "superseded by B039R: the author and year fields were wrong", "verified", "J. Anal. Math. 57 (1991); Ann. Math. 175 (2012)"),
+    ("B040", "Kakeya finite field", "solved over finite fields [the real case is solved in R^3 and open for n >= 4; superseded by B040R]", "Dvir 2009", "theorem", "superseded by B040R: the finite-field case is solved (Dvir 2009); the real case is solved in R^3 and open for n >= 4", "verified", "JAMS 2009"),
     ("B041", "Ruzsa translation-invariant", "generic power-law", "Ruzsa", "conjecture", "AP equation degenerate", "reported", "Ruzsa 1993"),
     ("B042", "order of magnitude", "unknown for any k", "open", "open", "fine log-power open", "verified", "erdosproblems.com/142"),
     ("B043", "k=3,D=14..18", "beta_3(14)=beta_3(15)=beta_3(16)=beta_3(17)=beta_3(18)=6/19", "canonical lab 2026-11-29/30", "bounded-difference", "new exact certificates; 6/19 plateau D=13..18; D=18 graph has 7,207,773 states = I_3(36)", "computer-assisted", "lab/out/beta3_D14..18.json"),
@@ -325,7 +325,7 @@ with (ROOT / "ZONES.csv").open("w", newline="", encoding="utf-8") as f:
 # PORTALS
 # ---------------------------------------------------------------------------
 PORTALS = [
-    ("cap sets F_3^n", "polynomial method; slice rank; 2.2^n vs 2.756^n", "near", "theorem", "low", "compare exponent bases"),
+    ("cap sets F_3^n", "polynomial method; slice rank; 2.2292^n vs 2.756^n", "near", "theorem", "low", "compare exponent bases"),
     ("sum-free sets", "exact N/2; top-half construction", "near", "theorem", "low", "Ruzsa comparison"),
     ("Sidon sets", "sqrt(N); Erdos-Turan; greedy/Singer", "near", "theorem", "low", "energy comparison"),
     ("difference sets", "Singer difference sets; cyclic codes", "near", "theorem", "low", "AP code scheme"),
@@ -1279,6 +1279,9 @@ add("CDXPL19", "gap", "D-flow",
     "For three-term cutoffs 19 through 26, every interval length 27q+14 has finite maximum 8(q+1). The period-27 lower construction was published by Halbeisen and Halbeisen in 2005. The cutoff-19 interval certificate gives the matching upper bound and sharp additive constant 104.",
     "Halbeisen and Halbeisen (2005), p. 119; lab/neon_plateau_replay/README.md; lean/Cutoff19Plateau.lean; B052",
     "Formalize the cutoff-19 interval certificate to discharge the remaining Lean hypothesis. Historical priority remains unverified.", "fixed", "computer-assisted")
+
+add('MC34', 'gap', 'Meta', 'The disposition ledger did not reach five registers that record open items, so 149 unsettled questions had no owner: the 53-row conflict register (32 still open), the 46-row Lean missing inventory (23 not settled), the 58-row decisions register (16 handed off or owner-only), and the 88 rows other lanes have proposed but not merged. A conflict is one of the ten classes, so a conflict without a disposition was a question nobody owned. The ledger now reads all five and assigns each row a move taken from its own source text.', 'seats/CONFLICTS.tsv; grok-dossier/lean-coverage/missing_inventory.tsv; grok-dossier/resolutions.tsv; grok-dossier/CONFLICTS_PROPOSED.tsv; grok-dossier/FINDINGS_PROPOSED.tsv; LEAN_WILLS.md', 'keep the ledger reading every register that records an open item, and add each new register to the ledger test so a dropped register fails the suite', 'fixed', 'verified')
+add('MC35', 'problem', 'Meta', 'The formally verified SAT evidence existed in three independent archives, and only two were in the ledger and the certificates page. The third, the 1 December replay archive with 312 portable receipts, was not counted anywhere. Its 312 rows were compared against the original CakeML receipts: every k and N key matches, all 312 LRAT digests are identical, and every verdict is s VERIFIED UNSAT. The finite upper bounds are therefore confirmed by a third independent run.', 'grok-dossier/lab/verified_sat/replay-2026-12-01/cases.tsv compared row by row with grok-dossier/lab/verified_sat/results.jsonl: 312 keys matched, 0 missing, 312 identical LRAT digests, 312 VERIFIED UNSAT verdicts; the replay driver grok-dossier/lab/verified_sat/replay-2026-12-01/verify.py', 'cite the replay archive beside the original receipts wherever the 312 upper bounds are claimed, and keep the certificates page counting all three archives', 'accepted', 'computer-assisted')
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

@@ -9,7 +9,9 @@ question nobody owns.  This script makes that failure mode impossible to ship:
   * it reads every register that records an open item - the findings and bounds
     registers, the certificate inventory, the Lean coverage table, the open Lean
     propositions, both SAT trace families, the issue sweep, the errata, the
-    owner-only actions, the round-6 checklist and the paper-suite risk register;
+    owner-only actions, the round-6 checklist, the paper-suite risk register,
+    the conflict register, the Lean missing inventory, the recorded decisions,
+    and the rows other lanes have proposed but not yet merged;
   * it refuses to run if any row's disposition is empty or a placeholder;
   * it writes LEAN_WILLS.md - the full ledger of id, kind, class, zone, status
     and the lean will - grouped by kind and summarised by leading verb.
@@ -200,6 +202,73 @@ def _bound_will(row: dict[str, str]) -> str:
     action = actions.get(row.get("label"), "review the source and identify the evidence needed for this bound")
     return f"{action}. Source: {row['source']}"
 
+
+def _conflict_will(row):
+    """A disposition for a conflict row, taken from the conflict's own resolution.
+
+    The conflict register states, for each disagreement between two claims, what
+    the disagreement is and how it is settled.  A conflict that is still open
+    keeps its recorded resolution as the move.
+    """
+    resolution = (row.get("resolution") or "").strip()
+    status = norm(row.get("status") or "")
+    kind = (row.get("type") or "").strip()
+    if status in ("closed", "resolved", "fixed", "refuted"):
+        return "keep the record of how this %s disagreement was settled and re-check it when either claim changes" % (kind or "scope")
+    if resolution:
+        return "apply the recorded resolution: %s" % resolution
+    return "decide this %s disagreement between the two claims, record which claim holds and why" % (kind or "scope")
+
+
+def _missing_will(row):
+    """A disposition for a Lean item that is not yet covered.
+
+    The missing inventory names the gap for each claim that has no Lean
+    statement yet.  The gap is the move.
+    """
+    gap = (row.get("gap") or "").strip()
+    note = (row.get("note") or "").strip()
+    if norm(row.get("in_coverage") or "") == "no":
+        return "add this statement to the Lean coverage table with its gap closed: %s" % (gap or "state the general claim")
+    if gap and norm(gap) != "none":
+        return "close the remaining gap for this statement: %s" % gap
+    if note:
+        return "close the remaining part of this statement: %s" % note
+    return "record what remains open for this statement and who proves it"
+
+
+def _resolution_will(row):
+    """A disposition for a decision recorded in the resolutions register."""
+    status = norm(row.get("status") or "")
+    decision = (row.get("decision") or "").strip()
+    if status == "decided":
+        return "keep the decision and re-check it when the register it settles changes"
+    if status == "handed off":
+        return "the owning lane applies the decision and the register re-checks it: %s" % decision
+    if status == "alex-only":
+        return "wait on the owner: %s" % decision
+    if status == "fixed":
+        return "keep the record of the applied decision"
+    return "record the decision for this item: %s" % (decision or "state which way the question is settled")
+
+
+def _proposed_will(row):
+    """A disposition for a proposed row that has not been merged yet."""
+    resolution = (row.get("resolution") or "").strip()
+    if resolution:
+        return "apply the proposed resolution: %s" % resolution
+    nxt = (row.get("next") or "").strip()
+    if nxt:
+        return "merge or retire this proposed row with its stated move: %s" % nxt
+    return "merge or retire this proposed row, and record which"
+
+
+def _proposed_finding_will(row):
+    """A disposition for a finding proposed by another lane but not merged."""
+    nxt = (row.get("next") or "").strip()
+    if nxt:
+        return "merge or retire this proposed finding with its stated move: %s" % nxt
+    return "merge or retire this proposed finding, and record which"
 
 def norm(value: str) -> str:
     return re.sub(r"\s+", " ", (value or "").strip().lower()).rstrip(".")
@@ -469,6 +538,61 @@ def collect() -> tuple[list[dict[str, str]], list[str]]:
         if norm(nxt) in PLACEHOLDERS:
             gaps.append("owner-action:%s" % ident)
 
+    for row in read_tsv_loose(ROOT / "seats" / "CONFLICTS.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _conflict_will(row)
+        rows.append({"id": ident, "kind": "conflict", "cls": "conflict",
+                     "zone": row.get("type") or "", "status": row.get("status") or "",
+                     "label": row.get("type") or "", "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("conflict:%s" % ident)
+
+    for row in read_tsv_loose(ROOT / "grok-dossier" / "lean-coverage" / "missing_inventory.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _missing_will(row)
+        rows.append({"id": ident, "kind": "lean-missing", "cls": "gap",
+                     "zone": row.get("source") or "", "status": row.get("lean_status") or "",
+                     "label": row.get("formalizable") or "", "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("lean-missing:%s" % ident)
+
+    for row in read_tsv_loose(ROOT / "grok-dossier" / "resolutions.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _resolution_will(row)
+        rows.append({"id": ident, "kind": "resolution", "cls": "concern",
+                     "zone": row.get("part") or "", "status": row.get("status") or "",
+                     "label": "reported", "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("resolution:%s" % ident)
+
+    for row in read_tsv_loose(ROOT / "grok-dossier" / "CONFLICTS_PROPOSED.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _proposed_will(row)
+        rows.append({"id": ident, "kind": "conflict-proposed", "cls": "conflict",
+                     "zone": row.get("type") or "", "status": row.get("status") or "",
+                     "label": row.get("type") or "", "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("conflict-proposed:%s" % ident)
+
+    for row in read_tsv_loose(ROOT / "grok-dossier" / "FINDINGS_PROPOSED.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _proposed_finding_will(row)
+        rows.append({"id": ident, "kind": "finding-proposed", "cls": row.get("class") or "",
+                     "zone": row.get("zone") or "", "status": row.get("status") or "",
+                     "label": row.get("label") or "", "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("finding-proposed:%s" % ident)
+
     for row in round6_rows():
         rows.append({"id": row["id"], "kind": "round6", "cls": row["cls"],
                      "zone": row["zone"], "status": row["status"], "label": row["label"],
@@ -495,6 +619,12 @@ def collect() -> tuple[list[dict[str, str]], list[str]]:
         "owner-action": "grok-dossier/alex_only.tsv",
         "round6": "grok-dossier/ROUND6_PROGRESS.md",
         "paper-risk": "papers/suite/p5/src/05_risks.md",
+        "conflict": "seats/CONFLICTS.tsv",
+        "lean-missing": "grok-dossier/lean-coverage/missing_inventory.tsv",
+        "resolution": "grok-dossier/resolutions.tsv",
+        "conflict-proposed": "grok-dossier/CONFLICTS_PROPOSED.tsv",
+        "finding-proposed": "grok-dossier/FINDINGS_PROPOSED.tsv",
+
     }
     for row in rows:
         row.setdefault("src", sources.get(row["kind"], ""))

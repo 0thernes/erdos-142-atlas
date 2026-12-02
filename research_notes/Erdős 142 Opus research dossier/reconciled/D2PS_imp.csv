@@ -1,0 +1,36 @@
+id,file,location,class,severity,problem,fix,effort,change_kind
+D2PS-I-001,papers/suite/p1/src/09_repro.md,s10 item (iii),error,high,states the cake_lpr chain has not been run,replace by the B3 closed text,S,edit
+D2PS-I-002,grok-dossier/lean-coverage/coverage.tsv,row T5.11 note,error,medium,claims no exact PSD certificate,cite lab/astra_psd_onset rational duals,S,edit
+D2PS-I-003,papers/suite/build.py,lines 78-82 and pandoc --number-sections,error,medium,Markdown headings numbered one higher than PDF; cross-references wrong in md,keep {.unnumbered} for the claims ledger in gfm output,S,edit
+D2PS-I-004,papers/suite/tools/suite_data.py,"lines 98, 207, 343",bug,medium,git ls-files without -z: quoted non-ASCII paths and whitespace splitting,use ls-files -z and split on NUL,S,edit
+D2PS-I-005,papers/suite/p3/src/03_repo.md,key files table,error,low,BOUND_ZOO.tsv etc.,write .csv,S,edit
+D2PS-I-006,papers/suite/p1/src/08_errata.md,L-8,error,high,Sanders exponent corrected from 5 to 6 against the arXiv v3 text,re-read Annals Thm 1.1; retract or source,S,edit
+D2PS-I-007,BOUND_ZOO.csv,"rows B006, B006R",conflict,medium,two exponents for one theorem,"keep both, add status refuted/fixed after reading Annals",S,edit
+D2PS-I-008,papers/suite/p1/src/06_records.md,Table 5 caption,error,low,N=16 row cannot pass --require-below-half,reword caption,S,edit
+D2PS-I-009,papers/suite/*/src/00_front.md,date line,error,low,all volumes dated 30 November 2026,generate from build commit time,S,generate
+D2PS-I-010,papers/suite/generated/facts.json,inventory keys,bug,low,keys with stray quote characters,regenerate after the -z fix,S,generate
+D2PS-I-011,papers/suite/p4/src/04_charts.md,beta_3 figure,gap,low,only D<=38 plotted,plot D<=51 and the D=52 interval,S,generate
+D2PS-I-012,papers/suite/generated/lean_coverage.md,intro line,issue,low,'before' counts sum to 38 of 40,add the two later rows to the before column,S,generate
+D2PS-I-013,papers/suite/FRONTIER-ADDENDUM.md,whole file,issue,medium,outside build and digest checks; cites edition 3.0 and 53faf82,build into P1 appendix; refresh references,M,edit
+D2PS-I-014,MEGA_REPORT.md,"s0, s9, s3.2, header",error,medium,"stale and self-contradicting counts, edition 0.3.6",generate counts from registers,M,generate
+D2PS-I-015,CLAIMS.md,bound register,concern,medium,superseded rows have no status,add superseded_by column in scripts/make_standard_docs.py,M,generate
+D2PS-I-016,scripts/make_standard_docs.py,CLAIMS header,issue,low,"header date fixed at build, owner name and handle printed",stamp date from commit; use role text,S,edit
+D2PS-I-017,papers/suite/p2/src/07_repro.md,s7.3 authentication,concern,medium,prints the commit author e-mail,remove address,S,edit
+D2PS-I-018,papers/suite/p5/src/02_register.md,OI12-OI15 rows,concern,low,drive letters and local paths in a public paper,use relative wording,S,edit
+D2PS-I-019,papers/suite/p1/src/00_front.md,byline,concern,medium,human listed as author of AI-drafted unreviewed text,owner decision on byline and ORCID,S,edit
+D2PS-I-020,lean/,"T5.10, T5.13, P5.14 coverage",gap,medium,relaxation certificates only checked in Python,Lean check of exact rational dual feasibility (finite arithmetic),L,add
+D2PS-I-021,lean/,"Lemma 5.2 general k, D",gap,medium,strict-prefix reduction only instantiated,"prove for all k, D",L,add
+D2PS-I-022,"lab/ (four-term cutoffs 22, 23)",checkpoint certificates,gap,high,upper bounds rest on two same-seat C++ verifiers,third verifier and a SAT or Lean-checkable encoding of the checkpoint cover,L,add
+D2PS-I-023,papers/suite/tools/check_numbers.py,rounding checks,gap,low,"does not check node-count claims such as 2,978,198",add a replay of the strict-prefix counts for D<=38,M,add
+D2PS-I-024,lab/ (new),strict-prefix replay,gap,medium,no repository-side independent DFS for the k=3 ladder,"add a 40-line C++ DFS like build2/sp.cpp (reproduces 79,685; 285,079; 549,182; 2,978,198; 90,973,750; 129,080,890 nodes)",S,add
+D2PS-I-025,lab/ (new),cyclic capacity table,gap,low,Q2 rule has no committed test,add cap_3(Z_P) table P<=70 and the Q2 check,S,add
+D2PS-I-026,papers/suite/p1/src/05_thm.md,Thm 5.3 statement,issue,low,window bound m<=2D+1 is weaker than the Lean m<=2(D+1),state the sharper range,S,edit
+D2PS-I-027,papers/suite/p1/src/06_records.md,Table 6,gap,low,rows 75..92 rest on two counters only; no committed third check,add own counter or Lean-free recount script,M,add
+D2PS-I-028,papers/suite/p4/src/02_entities.md,dedupe paragraph,concern,low,'registers contain no exact duplicates' overstated,report near-duplicate clusters,S,edit
+D2PS-I-029,papers/suite/p1/src/11_open.md,12.3 B2,issue,low,mixes source counts and kernel replay in one sentence,split into two bullets,S,edit
+D2PS-I-030,papers/suite/p1/src/09_repro.md,box-job paragraphs,issue,low,edition 3.0 and 2.1 text inside edition 3.2,move to an appendix or drop,S,move
+D2PS-I-031,papers/suite/README.md,table row P1,issue,low,'edition 3.2 of the Grok-seat paper' while ERRATA-v0.4.0 describes edition 3.0,add an edition map,S,edit
+D2PS-I-032,papers/suite/tools/refs_verified.json,Bloom-Sisask entry,issue,low,check that the entry keeps 'preprint' status,assert in refs.py,S,edit
+D2PS-I-033,papers/suite/p5/src/00_front.md,abstract wording,concern,low,'0 errata open' while 13 are handed off,"say '13 handed off, 0 unassigned'",S,edit
+D2PS-I-034,papers/suite/p3/src/02_contents.md,generated contents,issue,low,contents list numbers differ from Markdown headings,fix with the numbering item above,S,generate
+D2PS-I-035,papers/suite/p1/src/06_records.md,Table 1 D=52 row,gap,low,no committed replay for the 11/48 upper bound outside Neon's file,link the replay command,S,edit

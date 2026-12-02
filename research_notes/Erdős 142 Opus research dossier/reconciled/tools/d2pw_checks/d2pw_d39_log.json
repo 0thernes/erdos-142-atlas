@@ -1,0 +1,51 @@
+{
+ "D39_3_13_dom": {
+  "D": 39,
+  "count_at_last_length": 2,
+  "first_length_at_max": 41,
+  "k": 3,
+  "last_nonempty_length": 242,
+  "max_layer": 4252842,
+  "max_score": 85,
+  "max_score_seen": 85,
+  "mode": "dom",
+  "p": 3,
+  "q": 13,
+  "seconds": 102.48,
+  "status": "CLOSED",
+  "total_incl_empty": 90815969
+ },
+ "D39_4_17_dom": {
+  "D": 39,
+  "count_at_last_length": 1,
+  "first_length_at_max": 41,
+  "k": 3,
+  "last_nonempty_length": 182,
+  "max_layer": 2344052,
+  "max_score": 108,
+  "max_score_seen": 108,
+  "mode": "dom",
+  "p": 4,
+  "q": 17,
+  "seconds": 71.26,
+  "status": "CLOSED",
+  "total_incl_empty": 45876550
+ },
+ "D39_control_2_9_must_not_close": {
+  "D": 39,
+  "count_at_last_length": 1302129,
+  "first_length_at_max": 41,
+  "k": 3,
+  "last_nonempty_length": 43,
+  "max_layer": 1302129,
+  "max_score": null,
+  "max_score_seen": 62,
+  "mode": "dom",
+  "p": 2,
+  "q": 9,
+  "seconds": 10.92,
+  "status": "LIMIT",
+  "total_incl_empty": 6499257
+ },
+ "_seconds": 184.9
+}

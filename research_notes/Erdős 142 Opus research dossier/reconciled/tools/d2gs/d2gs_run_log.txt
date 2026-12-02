@@ -1,0 +1,91 @@
+# AI-assisted working document, not peer-reviewed.
+# Prepared for the user by claude-sonnet-5-5 (delta update, reader grok-seat-tsotchke-google, file prefix D2GS), 2026-12-01 PT. Captured output of the own check scripts in tools/d2gs (run 2026-12-01 about 11:20 PT, Windows, Python 3.12, g++ 16.1.0).
+## my_sa2_verify.py (certificates from the CUT blobs of grok-dossier/tsotchke-lab/sa_r2)
+17 500 82863234 86 0 2071583/250000 0.4874312941176471 True True
+20 670 95855640 119 0 95855759/10000000 0.479278795 True True
+21 681 100402526 151 0 100402677/10000000 0.4781079857142857 True True
+22 693 104806254 122 0 13100797/1250000 0.47639261818181816 True True
+23 753 109452688 161 0 109452849/10000000 0.47588195217391305 True True
+24 860 114089680 174 0 57044927/5000000 0.4753743916666667 True True
+25 950 118697104 223 0 118697327/10000000 0.474789308 True True
+26 1023 123372272 185 0 123372457/10000000 0.47450945 True True
+U24<=U23+1 119452849/10000000 True
+U25<=U22+U3 15600797/1250000 True
+U26<=U23+U3 129452849/10000000 True
+best per-site 9490189/20000000 0.47450945 N= [26]
+0.47478931 bound for N=25 claim: True
+## my_sa2_lp.py 3 16 17 18
+3 20 2.0 0.0
+16 31360 7.999999999999999 13.1
+17 40256 8.286323725794439 28.9
+18 50592 8.707640352233067 86.5
+## my_sa2_closure.py (uses lp_small.json from my_sa2_dp.py)
+N>=17 failing U*(N)<N/2 (range to 199): []
+min slack N/2-U*(N) for 17..199: (0.2136680000000002, 17)
+per-site best (cert, N<=26): (0.47450945, 26)
+closure per-site best N<=199 (0.47450944999999994, 156)
+## checks_misc.py
+r3(100),r3(150),r3(123),r3(211): 27 35 32 43 max n 211
+r3 top endpoint mismatches vs b003002 n<=40: []
+max-set counts vs A262347 mismatches n<=40: [] [(5, 1), (7, 10), (14, 1), (19, 220), (23, 232), (29, 106), (30, 1)]
+unique-optimum n<=40: [1, 2, 5, 14, 30]
+27^11 = 5559060566555523 5,559,060,566,555,523 16
+2sqrt(2ln2)= 2.3548200450309493  EHPS nat 2.220039352167103  555 2.219010118691535  EHPS base2 2.66653901427566  2sqrt2 2.8284271247461903
+2.667*sqrt(ln2)= 2.22042314795758  ratio 2.667/2.219= 1.201887328132816
+beh nat crossover vs Cantor: log10 N = 17.679976756293893
+EHPS nat crossover vs Cantor: log10 N = 15.714030336291737
+555 crossover vs Cantor: log10 N = 15.699463335970533
+2.667 as nat crossover vs Cantor: log10 N = 22.678392792514355
+2.828 as nat crossover vs Cantor: log10 N = 25.506814789337344
+rounding loss const sqrt2*(ln2)^1.5/8 = 0.10201480468370287  ln2/(4 d*) coeff (ln2)^1.5/(4 sqrt2)= 0.10201480468370286
+log10N 10 max loss factor over worst d* position <= 1.021484057204924  actual at this N: exp(best-g*)= 1.0019771242815823
+log10N 100 max loss factor over worst d* position <= 1.006744547040167  actual at this N: exp(best-g*)= 1.001342406312356
+log10N 100000 max loss factor over worst d* position <= 1.000212587872743  actual at this N: exp(best-g*)= 1.000008257254179
+Raghavan 1/6 -> smallest m with 1/ceil(log2 m) < 1/6 is 65
+Bloom-Sisask 1/9 -> smallest m with 1/ceil(log2 m) < 1/9 is 513
+Kelley-Meka 1/12 -> smallest m with 1/ceil(log2 m) < 1/12 is 4097
+cap3 primes: [(3, 2), (5, 2), (7, 3), (11, 4), (13, 4), (17, 5), (19, 6), (23, 6), (29, 8), (31, 8), (37, 10), (41, 9), (43, 9), (47, 10), (53, 11), (59, 12), (61, 13)]
+GR124 observation mismatches (P<80 only): []
+D=12: max cap/P= 6/19 0.3157894736842105  vs 56/177= 0.3163841807909605
+D=39..51 vs 3/13 mismatches (P<80): []
+cap[52]= 12 7 8 10
+## my_maxspec (totals, then diff against the committed TSV)
+total[38]=14273328
+total[39]=19925242
+total[40]=27893419
+tokens equal: True 510
+## my_topcoef (N=58 17; the others from topcoef_run2.txt)
+N=58 r3=19 c17=34226 c18=187 c19=2 rho=0.5109
+N=59 r3=19 c17=85112 c18=500 c19=4 rho=0.7343
+N=60 r3=19 c17=200848 c18=1535 c19=6 rho=1.9552
+N=63 r3=20 c18=33485 c19=162 c20=2 rho=0.3919
+N=64 r3=20 c18=86719 c19=408 c20=4 rho=0.4799
+## my_mb
+3	0	0
+4	0	0
+5	1	0
+6	1	0
+7	1	0
+8	1	0
+9	1	0
+10	1	1
+11	1	1
+12	1	1
+13	1	1
+## my_opp.py
+old blanket claim fails at [(7, 4, 5), (11, 6, 9)]
+corrected claim fails at []
+r_4(7)= 5
+## my_kb.py (N=23..25 distinct convention; N<=22 earlier: 1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,8,8,8,8,8)
+N23-25 distinct [9, 9, 10]
+## my_opt_sets.py
+24 2 palindromic count 0 contain 1&2: 2 lack 4: 2 lack 2: 0
+   [(1, 2, 5, 7, 11, 16, 18, 19, 23, 24), (1, 2, 6, 7, 9, 14, 18, 20, 23, 24)]
+30 1 palindromic count 1 contain 1&2: 0 lack 4: 0 lack 2: 1
+   [(1, 3, 4, 8, 9, 11, 20, 22, 23, 27, 28, 30)]
+40 20 palindromic count 0 contain 1&2: 14 lack 4: 0 lack 2: 6
+41 1 palindromic count 1 contain 1&2: 1 lack 4: 0 lack 2: 0
+   [(1, 2, 4, 5, 10, 11, 13, 14, 28, 29, 31, 32, 37, 38, 40, 41)]
+42 4 palindromic count 2 contain 1&2: 2 lack 4: 1 lack 2: 1
+14 1 palindromic count 1 contain 1&2: 1 lack 4: 0 lack 2: 0
+20 2 palindromic count 0 contain 1&2: 1 lack 4: 2 lack 2: 1
