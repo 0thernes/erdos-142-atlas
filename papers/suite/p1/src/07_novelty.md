@@ -5,15 +5,15 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 | result | class | prior-art evidence |
 |---|---|---|
 | $\beta_3(D)=8/27$, $19\le D\le26$; drop at 19 | new as far as we can tell | RZ 2009 v2 stops at $D=17$; no later table found |
-| exact $\beta_3(D)$, $27\le D\le64$ (closing $\beta_3(52\text{--}64)=14/65$, sharp intercept 466) | new as far as we can tell | as above; 47 exact entries beyond RZ ($18\le D\le64$) |
+| exact $\beta_3(D)$, $27\le D\le84$ (closing $52\text{--}64$ at $14/65$, $65\text{--}68$ at $14/69$, $69\text{--}84$ at $1/5$) | new as far as we can tell | as above; **67 exact entries beyond RZ** ($18\le D\le84$) |
 | $\beta_3(18)=6/19$ | elementary extension and independent replay; no priority claim | Raff–Zeilberger give $\beta_3(17)=6/19$ [@raffzeilberger2009]. Monotonicity and the cyclic six-of-19 witness in Proposition 5.7 give the next equality. |
 | $\beta_4(D)$ exact for $9\le D\le34$, including $16/39$ at 22, $11/27$ at 23–26, $2/5$ at 27–34, and escapes at 11–13 | 26 exact parameter entries beyond the printed table, priority unverified | Raff–Zeilberger’s printed table stops at $D=8$ |
 | $\beta_5(6)=11/17$, $\beta_5(7\text{--}24)=16/25$, and $5/9\le\beta_5(25\text{--}26)\le 3/5$ | 19 exact entries + tightened bracket, priority unverified | RZ stops at $D=5$; Halbeisen–Halbeisen 2005 gave the cyclic witnesses at periods 25 and 27 |
-| $\beta_6(5\text{--}10)$ exact ($11/15, 5/7, 28/41, 277/412, 75/112, 17/26$) and $13/20\le\beta_6(11)\le 15/23$ | 6 exact entries + five Roth escapes, priority unverified | RZ stops at $D=4$; total **98 additional exact $(k,D)$ entries** beyond RZ 2009 |
+| $\beta_6(5\text{--}10)$ exact ($11/15, 5/7, 28/41, 277/412, 75/112, 17/26$), cyclic ceiling $\sup_{P\ge8}\operatorname{cap}_6(\mathbb Z_P)/P\le 2/3$, and $13/20\le\beta_6(11)\le 15/23$ | 6 exact entries + Roth escapes & constructive ceiling, priority unverified | RZ stops at $D=4$; total **118 additional exact $(k,D)$ entries** beyond RZ 2009 |
 | $\beta_3(13..17)$, $\beta_4(7..8)$, $\beta_6(1..4)$ | **known** | RZ 2009 (E01) |
 | $\mathrm{SA}_1=4N/7$ for $N\ge11$ | new as far as we can tell | Dash 2001 (thesis, as cited in `lab/astra_sa_blocks/`; not re-read) gives only an $N/2$ barrier for another hierarchy |
 | PSD onset at 15 | new as far as we can tell | Burer–Vandenbussche 2006: numerics only |
-| $U(N)<N/2$ for all $N\ge17$; $6/13\le\lim U(N)/N\le 0.47450945$; all-round $\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N$ | new as far as we can tell | no prior quantitative all-round Sherali–Adams gap on $H_3(N)$ found |
+| $U(N)<N/2$ for all $N\ge17$ (dual unconditional Lean `T5.13`); $6/13\le\lim U(N)/N\le 1137/2423\approx0.469253$; all-round $\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N$ | new as far as we can tell | no prior quantitative all-round Sherali–Adams gap or TI-dual limit on $H_3(N)$ found |
 | $L_2$ certificates; numerical exactness $9\le n\le17$ | unclear | not searched beyond arXiv |
 | Theorem 5.3 (sandwich) | unclear, likely folklore | elementary |
 | Theorem 5.4 (certificate inequality) | new as a bookkeeping device | — |
@@ -26,9 +26,9 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 | Thm 5.18 (library bridge) | new as formalization; math trivial | — |
 | Prop. 5.19 (tautology) | known (flagged publicly by Bloom) | X post 28 Nov 2026 |
 | Prop. 5.21 (order-64 11/11 abelian census + $H_4=32$, zero-search $2|S|\le|G|+|G[2]|$, infinite $(\mathbb Z/4)^n$ dichotomy, self-contained $\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$) | priority unverified (algebraic dichotomy & self-contained $H_5=42$ closure new as far as we can tell) | $(\mathbb Z/4)^3=36$ is published (Elsholtz–Pach); Edel–Landjev 2010 §4.1 left the affine 0-plane question on $\mathrm{AG}(3,5)$ open; $H_4=32$ and the $n\ge4$ strict-drop dichotomy (`Z4RankObstruction`) were not found in prior tables |
-| Prop. 5.22 (MB thresholds 5, 10) | unclear, folklore-level | tiny exact values not found tabulated |
+| Prop. 5.22 (MB thresholds: $k=3$ `5/10`, $k=4$ `13/17` all-$N$ Lean, $k=5$ exact $M_{\mathrm{MF}}(5)=28$ + $31\le M_{\mathrm{BF}}(5)\le37$) | $k=3,4$ folklore-level; all-$N$ Lean formalizations and $k=5$ exact $28$ new as far as we can tell | no prior exact $M_{\mathrm{MF}}(5)=28$ or Lean 4 Maker–Breaker $k$-AP proofs found |
 | top-coefficient log-concavity failures, $N\le70$ | **data known** | derivable from A334187 rows $\le70$ (E16); the observation itself was not found stated |
-| rows $71\le N\le84$ | new only as computation | beyond A334187 |
+| rows $71\le N\le100$ (OI24 closed) + new top-coefficient failure at $N=104$ ($\rho=0.9374$) | new only as computation | beyond A334187; triple/quadruple verified across C++20, Zig 0.17, Rust 1.94 |
 | $I_3(N)$ to 60, $\operatorname{cap}_3(\mathbb Z_n)$, max-set counts, $r_3(N)$ | **known** | A051013, A304884, A262347, A003002 (E02–E04) |
 | $r_3(212)\in\{43,44\}$ | **known** | Ergezer 2026 |
 | Behrend vs Salem–Spencer crossover at $N=27^{11}$ | new only as computation | elementary once set up |

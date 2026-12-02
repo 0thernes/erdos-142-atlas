@@ -46,7 +46,9 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `lab/analysis.py` | exact values, defect, D-flow, dedupe; writes `lab/out/` |
 | `lab/sat/` | zero-dependency SAT starter kit, CDCL+RUP solver, dual independent DRAT/RUP verifiers, LRAT bridge, and receipts |
 | `lab/z64_control/` | complete 11/11 order-64 abelian 4-AP-free census closing $\mathbb{Z}_{64} = 24$ (OI07) |
-| `lean/` | zero-Mathlib Lean 4.35.0 Lake project: cutoffs, `StrictPrefixReduction`, `SheraliAdams1`, `PSDSeparation`, `MaxCardBitmask`, `SA2DualSoundness`, `MakerBreaker3AP`, `Order64Abelian`, `LeanLRAT`, `Lasserre2Cert` |
+| `lean/` | zero-Mathlib Lean 4.35.0 Lake project: `Cutoff19..69Plateau`, `Cutoff5_25`, `GeneralCompression`, `HigherCutoffsFrontier`, `CutoffFrontierExt`, `K6RothEscape`, `RothEscapeCascade`, `StrictPrefixReduction`, `SheraliAdams1`, `PSDSeparation`, `SA2CertsKernel`, `SA2FullCerts`, `SheraliAdamsBarrier`, `SAHierarchyBlindness`, `SheraliAdamsHierarchyBarrier`, `SheraliAdamsUniversal`, `MaxCardBitFast48`, `GrokMaxCardBitFast49`, `MaxCardHigherK`, `MakerBreaker3AP`, `MakerBreaker4AP`, `MakerBreaker5APFinal`, `HeisenbergH5`, `H5AffineCap`, `Order64AbelianExt`, `Order64LRAT`, `Exponent4GroupBound`, `Z4RankObstruction`, `LeanLRAT`, `Lasserre2Cert` |
+| `papers/frontier_chain/` | standalone AMS-LaTeX specialist monograph (`erdos142_q14_q9_k6_frontier.pdf`): `Q14 M_MF(5) = 28`, `Q9 N = 104` break, `k = 6` cyclic ceiling `≤ 2/3`, dual `T5.13`, `H_5 = 42` |
+| `papers/chained_frontier/` | standalone AMS-LaTeX technical monograph (`erdos142_chained_breakthroughs.pdf`): `E34`, `Z_4^n` rank dichotomy, `β_6(7..11)`, Eshkol/Moonlab/QRNG bridges |
 | `site/` | generated GitHub Pages multi-AI research dossier (`https://0thernes.github.io/erdos-142-atlas/`) |
 | `mcode-lab/` | MCode independent track: own solver, three-route cross-validation, Roth-function probe, focused white paper |
 | `lab/out/results.json` | full results (exact, defect, dyadic, ratios, β, fits, dedupe) |
@@ -97,7 +99,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Status legend
 
-- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.14.0 on 2026-12-02).
+- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.15.0 on 2026-12-02).
 - `verified` / `proof-checked` / `computer-assisted` — see `AGENTS.md`.
 - `open` - the finding is not resolved; it stays in `FINDINGS.tsv`.
 

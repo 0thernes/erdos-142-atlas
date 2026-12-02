@@ -1,6 +1,6 @@
 ## Build Standard v1.2.0 audit
 
-Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pass 73, partial 0, fail 0, n/a 17, unknown 0
+Structure **98.6%** · Completion **98.6%** · Core complete **97.0%** · pass 72, partial 0, fail 1, n/a 17, unknown 0
 
 | Result | ID | Tier | Item | Detail |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pas
 | pass | A21 | recommended | Architecture Decision Records | found: docs/adr/0001-the-d-flow-is-the-computational-laboratory.md |
 | pass | A22 | advanced | CITATION.cff | found: CITATION.cff |
 | pass | A23 | core | Clean history and correct identity | on main; author identities look real |
-| pass | A24 | core | No secrets, build output or huge files committed | no big files, build output, .env or obvious secrets |
+| fail | A24 | core | No secrets, build output or huge files committed | file over 5 MB: lab/affine_folner_suite/certs/order64/q64_z32_anti/z32_anti_ge12.lrat; declared done but not detected |
 | pass | A25 | recommended | Cross-platform CI | matched in .github/workflows/ci.yml |
 | pass | A26 | recommended | Social preview image | found: docs/media/social-preview.png |
 | pass | A27 | advanced | Pages demo or docs site | matched in .github/workflows/pages.yml |

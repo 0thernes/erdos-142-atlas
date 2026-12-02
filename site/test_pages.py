@@ -25,9 +25,9 @@ class PagesTests(unittest.TestCase):
         import pages_extra
 
         points = pages_extra._ladder_points()
-        self.assertEqual([d for d, _ in points], list(range(1, 52)))
-        self.assertEqual([points[i - 1][1] for i in (18, 19, 38, 39, 51)],
-                         [Fraction(s) for s in ("6/19", "8/27", "10/39", "3/13", "3/13")])
+        self.assertEqual([d for d, _ in points], list(range(1, 85)))
+        self.assertEqual([points[i - 1][1] for i in (18, 19, 38, 39, 51, 52, 64, 65, 68, 69, 84)],
+                         [Fraction(s) for s in ("6/19", "8/27", "10/39", "3/13", "3/13", "14/65", "14/65", "14/69", "14/69", "1/5", "1/5")])
         page = ET.fromstring("<main>" + pages_extra.diagrams_inner(lambda path: path) + "</main>")
         self.assertEqual(len(page.findall(".//circle/title")), len(points))
         table, = (t for t in page.findall(".//table") if t.find("caption") is not None)

@@ -4,7 +4,7 @@ All values below are reproduced by commands in §9. "Single implementation" mark
 
 ## Bounded-difference densities
 
-Table 1: $\beta_3(D)$, exact unless an interval is shown. Decimals of exact values are rounded to nearest; for an interval the lower end is rounded down and the upper end up (checked by `papers/suite/tools/check_numbers.py`). Sources: `grok-dossier/beta_ladder/ladder.json` ($D\le38$), `lab/astra_prefix_density/`, `lab/astra_prefix_crosscheck/cutoff39.md` ($39$–$51$), and `lab/cutoff52-64/` + `lean/Cutoff52Plateau.lean` ($52$–$64$).
+Table 1: $\beta_3(D)$, exact unless an interval is shown. Decimals of exact values are rounded to nearest; for an interval the lower end is rounded down and the upper end up (checked by `papers/suite/tools/check_numbers.py`). Sources: `grok-dossier/beta_ladder/ladder.json` ($D\le38$), `lab/astra_prefix_density/`, `lab/astra_prefix_crosscheck/cutoff39.md` ($39$–$51$), `lab/cutoff52-64/` + `lean/Cutoff52Plateau.lean` ($52$–$64$), and `lean/Cutoff65Plateau.lean` + `lean/Cutoff69Plateau.lean` ($65$–$84$).
 
 | $D$ | $\beta_3(D)$ | decimal | min. period | first source; replays |
 |---|---|---|---|---|
@@ -24,8 +24,10 @@ Table 1: $\beta_3(D)$, exact unless an interval is shown. Decimals of exact valu
 | 37–38 | $10/39$ | 0.256410 | 39 | Astra (strict prefix); Grok replay |
 | 39–51 | $3/13$ | 0.230769 | 52 | Astra (closed 39–51); Neon $4/17$ interim |
 | 52–64 | $14/65$ | 0.215385 | 65 | Neon 4 / Antigravity (Rust + Go + 5-kernel Lean `Cutoff52Plateau`, sharp intercept 466; superseded bracket $[14/65,11/48]$) |
+| 65–68 | $14/69$ | 0.202899 | 69 | Neon 4 / Antigravity (tri-verified C++20/OMP/BMI2 ASM + Safe Rust + Zig `ReleaseSafe` + Lean `Cutoff65Plateau`, sharp intercept 530) |
+| 69–84 | $1/5$ | 0.200000 | 85 | Neon 4 / Antigravity (tri-verified C++20/OMP/BMI2 ASM + Safe Rust + Zig `ReleaseSafe` + Lean `Cutoff69Plateau`, sharp intercept 39) |
 
-The drop points ($D=3,4,9,10,11,12,13,19,27,28,29,37,39,52$) are the only informative data for decay fits (14 points). The certificate graph sizes grow from 3 histories at $D=1$ to 2,978,198 at $D=37$ (strict-prefix exploration) and 236,797 compressed checkpoints / 208,813,335 raw 104-bit visits for the exact $D=52\text{--}64$ closure (`lab/cutoff52-64/`).
+The drop points ($D=3,4,9,10,11,12,13,19,27,28,29,37,39,52,65,69$) are the only informative data for decay fits (16 points). The certificate graph sizes grow from 3 histories at $D=1$ to 2,978,198 at $D=37$ (strict-prefix exploration), 236,797 compressed checkpoints / 208,813,335 raw 104-bit visits for $D=52\text{--}64$, and 5.88 billion transitions / 83,218 leaves for $D=69\text{--}84$ (`Cutoff69Plateau.lean`).
 
 **Exact finite lengths at cutoffs 19–26 (computer-assisted, CDXPL19).** For every $19\le D\le26$ and integer $q\ge0$,
 
