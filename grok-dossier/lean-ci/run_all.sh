@@ -14,7 +14,11 @@ WAVE3="grok-dossier/lean-ci/proofs/GrokFV142A3.lean grok-dossier/lean-ci/proofs/
 grok-dossier/lean-ci/proofs/GrokSandwichLower.lean grok-dossier/lean-ci/proofs/GrokCor59.lean
 grok-dossier/lean-ci/proofs/GrokChallenges.lean"
 WAVE4="grok-dossier/lean-ci/proofs/GrokThm55.lean grok-dossier/lean-ci/proofs/GrokFixedIndex.lean docs/research/HistoricalFindings.lean"
-FILES="$WAVE1 $WAVE2 $WAVE3 $WAVE4"
+# Soundness of the n≥16 bitmask enumerator (imports WAVE2 GrokCor54). The
+# TableEq file GrokMaxCardEnumTable.lean is compiled locally only: decide
+# for n=16..24 peaked at 12.0 GiB RSS, above the 7 GiB ubuntu-24.04 runner.
+WAVE5="grok-dossier/lean-ci/proofs/GrokMaxCardEnum.lean"
+FILES="$WAVE1 $WAVE2 $WAVE3 $WAVE4 $WAVE5"
 if [[ ${1:-} == --list ]]; then
   printf '%s\n' $FILES
   exit 0
@@ -44,7 +48,7 @@ compile() {
   echo "RESULT $f rc=$rc errors=$ne sorry_warnings=$ns sorryAx_theorems=$na$tamper" > "$W/$b.result"
 }
 export -f compile; export W
-for wave in "$WAVE1" "$WAVE2" "$WAVE3" "$WAVE4"; do
+for wave in "$WAVE1" "$WAVE2" "$WAVE3" "$WAVE4" "$WAVE5"; do
   printf '%s\n' $wave | xargs -P "$JOBS" -I{} bash -c 'compile "$@"' _ {}
 done
 for f in $FILES; do cat "$W/$(basename "$f" .lean).result"; done
