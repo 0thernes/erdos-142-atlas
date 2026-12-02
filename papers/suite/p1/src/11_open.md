@@ -64,7 +64,7 @@ Everything here is kept on purpose. The playbook asks for limitations to be stat
 * **G3.** For $k\ge5$ the atlas has finite values only and no asymptotic commentary beyond the Leng–Sah–Sawhney bounds [@lengsahsawhney2024].
 * **G4.** The Behrend-type construction optimisation (variational constant, digit weights) is numerical exploration with no theorem.
 * **G5.** No fixed-level **Lasserre/SDP** integrality-gap lower bound is yet proved (the linear Sherali–Adams half of Q7 is now proved in `lean/SheraliAdamsBarrier.lean`).
-* **G6.** No experiment tests a hypothesis registered in advance against a held-out range. The closest is the ladder pattern Q2: it was stated at $D\le38$ and stayed consistent through $D=64$, but it was not pre-registered.
+* **G6.** No experiment tests a hypothesis registered in advance against a held-out range. The closest is the ladder pattern Q2: it was stated at $D\le38$ and stayed consistent through $D=84$, but it was not pre-registered.
 * **G7.** The Google-AI items in GR116 (Klein-bottle sequence, swap graph, bounded-gap sets, smooth-number and digit-reversal variants, golden-ratio near-progressions) remain untested.
 
 ## Contemplations
