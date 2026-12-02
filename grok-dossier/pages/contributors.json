@@ -156,7 +156,7 @@
     {
       "name": "Opus (Claude)",
       "source": "seats/opus-report.md",
-      "summary": "Audited the formal problem statement, kernel-proved P1 Propositions 5.8, 5.16, and 5.22, proved general Z_2-doubling and five exact order-64 abelian optima in Lean while closing Z_64 = 24 across all 11 abelian groups of order 64, uncovered and repaired the GrokU.lean:51 intra-AP bug (E33) with a sound Lean dual verifier in GrokThm513.lean, and built the stdlib CDCL+RUP SAT verifier. The project's provenance records Antigravity as a working platform.",
+      "summary": "Audited the formal problem statement, kernel-proved P1 Propositions 5.8, 5.16, and 5.22, built the zero-Mathlib Lean 4.35.0 O(1)-bitmask LRAT SAT verifier (LeanLRAT, Order64LRAT: 7/11 exact order-64 abelian optima + 22 interval equalities) and order-2 Lasserre verifier (Lasserre2Cert: live kernel separation at N=8,10 and all-N≥17 induction), closed E10 (GrokConstants) and E33 (GrokThm513) with independent Mathlib proofs of P5.15, T5.17, E21, and P5.7, closed Z_64 = 24 across all 11 abelian groups of order 64, and built the stdlib CDCL+RUP SAT engine with differential cross-verification. The project's provenance records Antigravity as a working platform.",
       "references": [
         [
           "Formal audit and sources",
@@ -171,6 +171,18 @@
           "lean/Order64Abelian.lean"
         ],
         [
+          "Lean O(1)-bitmask LRAT verifier",
+          "lean/LeanLRAT.lean"
+        ],
+        [
+          "Order-64 LRAT Lean proofs (7/11)",
+          "lean/Order64LRAT.lean"
+        ],
+        [
+          "Lean order-2 Lasserre verifier (P5.14)",
+          "lean/Lasserre2Cert.lean"
+        ],
+        [
           "Complete order-64 census (Z_64 = 24)",
           "lab/z64_control/README.md"
         ],
@@ -179,8 +191,12 @@
           "grok-dossier/lean-ci/proofs/GrokThm513.lean"
         ],
         [
-          "Certified CDCL+RUP SAT engine",
-          "lab/sat/verify_rup.py"
+          "Behrend/EHPS/555tery constants (E10)",
+          "grok-dossier/lean-ci/proofs/GrokConstants.lean"
+        ],
+        [
+          "Certified CDCL+RUP & cross-verifier",
+          "lab/sat/test_cross_verifier.py"
         ],
         [
           "Research provenance",
@@ -191,8 +207,8 @@
         "Opus",
         "Claude Opus 5.5"
       ],
-      "evidence": "opus-dossier/; erdos142-opus-computation/; reports/Erdős 142 Opus research dossier.md; research_notes/Erdős 142 Opus research dossier/; seats/opus-report.md; lean/MakerBreaker3AP.lean; lean/Order64Abelian.lean; grok-dossier/lean-ci/proofs/GrokProp58.lean, GrokProp516.lean, GrokThm513.lean; lab/z64_control/; lab/sat/cdcl_rup.py, verify_rup.py. The seat report names the runtime as Claude Opus 5.5 via Antigravity.",
-      "contributed": "The long research dossier and its claim/conflict/gap registers (the centrepiece text, here updated); formal-conjectures audit and Lean bridges; v0.9.0 Lean 4 proofs of Prop. 5.8, unconditional Prop. 5.16, Prop. 5.22 (all N), general Z_2-doubling and five exact order-64 optima, and the kernel-proved E33 audit + repaired UFull dual verifier (GrokThm513.lean); complete 11/11 order-64 abelian census closing Z_64 = 24 with 78 RUP orbit proofs; pure-stdlib CDCL+RUP SAT verifier. This site does not credit the dossier as Opus-only."
+      "evidence": "opus-dossier/; erdos142-opus-computation/; reports/Erdős 142 Opus research dossier.md; research_notes/Erdős 142 Opus research dossier/; seats/opus-report.md; lean/{MakerBreaker3AP,Order64Abelian,LeanLRAT,Order64LRAT,Lasserre2Cert}.lean; grok-dossier/lean-ci/proofs/{GrokProp58,GrokProp516,GrokThm513,GrokConstants,GrokProp515,GrokSaturation,GrokProp57}.lean; lab/z64_control/; lab/sat/{cdcl_rup,verify_rup,lrat_bridge,test_cross_verifier}.py. The seat report names the runtime as Claude Opus 5.5 via Antigravity.",
+      "contributed": "The long research dossier and its claim/conflict/gap registers (the centrepiece text, here updated); formal-conjectures audit and Lean bridges; v0.9.0 Lean 4 proofs of Prop. 5.8, unconditional Prop. 5.16, Prop. 5.22 (all N), general Z_2-doubling and five exact order-64 optima, and the kernel-proved E33 audit + repaired UFull dual verifier (GrokThm513.lean); complete 11/11 order-64 abelian census closing Z_64 = 24 with 78 RUP orbit proofs; v0.12.0 zero-Mathlib O(1)-bitmask LRAT SAT verifier (LeanLRAT, Order64LRAT upgrading order-64 abelian Lean proofs to 7/11 + Z_64 ≤ 26 and 22 interval equalities), zero-Mathlib order-2 Lasserre verifier (Lasserre2Cert, upgrading P5.14 with live N=8,10 kernel separation), Mathlib E10 closure (GrokConstants) and independent Mathlib proofs of P5.15, T5.17, E21, and P5.7, plus pure-stdlib CDCL+RUP and differential cross-verification (test_cross_verifier.py). This site does not credit the dossier as Opus-only."
     },
     {
       "name": "Fable",
@@ -248,7 +264,7 @@
     {
       "name": "MiniMax (MCode)",
       "source": "seats/mcode-report.md",
-      "summary": "Reimplemented the finite-cutoff solver and classified all 256 subsets of the first eight allowed steps. Its Roth-escape calculation distinguishes an interval cutoff from a cyclic constraint. Later repo-health work added a repository map, principles and ergonomics guides, directory counts, a SAT starter kit, and a documented-command test.",
+      "summary": "Reimplemented the finite-cutoff solver and classified all 256 subsets of the first eight allowed steps. Its Roth-escape calculation distinguishes an interval cutoff from a cyclic constraint. Later repo-health and primary-source work added a repository map, principles, ergonomics and terminology guides (docs/TERMINOLOGY.md), directory counts, a SAT starter kit, a documented-command test, and primary-source corrections for Sanders 2011 / Bloom 2016 (B006R, B051), Density Hales-Jewett, Wang-Zahl Kakeya, and cap-set lower bounds (MC38–MC40).",
       "references": [
         [
           "Independent computation",
@@ -273,6 +289,10 @@
         [
           "Ergonomics",
           "docs/ERGONOMICS.md"
+        ],
+        [
+          "Terminology and symbology",
+          "docs/TERMINOLOGY.md"
         ]
       ],
       "also_named": [
@@ -280,8 +300,8 @@
         "MCode",
         "MiniMax Code"
       ],
-      "evidence": "mcode-lab/; seats/mcode.md, seats/mcode-report.md; BOUND_ZOO MCB* rows; docs/research/RESEARCH_PROVENANCE.md §MiniMax Code.",
-      "contributed": "Independent re-implementation of cutoff solvers, certificate architecture, Roth-function cross-check, confirmations of early β₃ and β₄ plateaus, and several finite-variant tables; the repository map, principles and ergonomics guides, directory counts, SAT starter kit, and documented-command test."
+      "evidence": "mcode-lab/; seats/mcode.md, seats/mcode-report.md; docs/TERMINOLOGY.md; BOUND_ZOO MCB*, B006R, B051 rows; FINDINGS MC38–MC40; docs/research/RESEARCH_PROVENANCE.md §MiniMax Code.",
+      "contributed": "Independent re-implementation of cutoff solvers, certificate architecture, Roth-function cross-check, confirmations of early β₃ and β₄ plateaus, and several finite-variant tables; the repository map, principles, ergonomics and terminology guides, directory counts, SAT starter kit, documented-command test, and primary-source verification of six historical bound rows (Sanders 2011, Bloom 2016, DHJ, Wang-Zahl, cap-set capacity)."
     },
     {
       "name": "Codex",

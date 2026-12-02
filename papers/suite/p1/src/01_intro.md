@@ -16,7 +16,7 @@ The atlas is a public, multi-author working repository in which several AI syste
 
 ## Conventions
 
-Logarithms are natural unless written $\log_2$. "Certificate" means a file that an independent program re-checks in exact integer or rational arithmetic; every certificate named here is re-checked by the repository's CI or by a command in §9. Every number in this paper is traceable to a file in the repository; the file is named next to the number or in the table caption. Times in editions up to 2.1 were US Pacific; times added in edition 3.0 are Asia/Manila (UTC+8), and each is labelled. The companion papers P2–P5 use the same conventions; P3 has the full notation table and glossary.
+Logarithms are natural unless written $\log_2$. "Certificate" means a file that an independent program re-checks in exact integer or rational arithmetic; every certificate named here is re-checked by the repository's CI or by a command in §9. Every number in this paper is traceable to a file in the repository; the file is named next to the number or in the table caption. Times in editions up to 2.1 were US Pacific; times added in edition 3.0 are Asia/Manila (UTC+8), and each is labelled. The companion papers P2–P5 use the same conventions; P3 and `docs/TERMINOLOGY.md` provide the canonical notation table, terminology audit, and glossary.
 
 # State of the art
 
@@ -42,7 +42,7 @@ Table B: Lower-bound constants for $r_3(N)\ge N\exp(-(C+o(1))\sqrt{\log N})$, cu
 
 Elsholtz and Roth obtain their constant from a three-term progression-free subset of $(\mathbb Z/m\mathbb Z)^n$ of size $(cm)^{n-O(\log n)}$ with $c=0.554993$; the corresponding EHPS value is $\sqrt{7/24}\approx0.540062$. A larger $c$ improves the finite-group lower bound. In the integer bound, a smaller coefficient of $\sqrt{\log N}$ improves the lower bound for $r_3(N)$. None of these constants changes the exponent $1/2$ of $\log N$, and none identifies the true leading constant.
 
-Older milestones for $k=3$: Roth $O(N/\log\log N)$ [@roth1953]; Sanders $N(\log\log N)^{6}/\log N$ [@sanders2011] (the atlas's BOUND_ZOO row B006 prints exponent 5; see GR04); Bloom $N(\log\log N)^4/\log N$ [@bloom2016]; Bloom–Sisask $N/(\log N)^{1+c}$ [@bloomsisask2020] (listed as submitted on the authors' pages; superseded).
+Older milestones for $k=3$: Roth $O(N/\log\log N)$ [@roth1953]; Sanders $N(\log\log N)^{6}/\log N$ [@sanders2011] (Sanders' Annals Theorem 1.1 prints $(\log\log N)^5$, preserved historically in `BOUND_ZOO.csv` row `B006`, while Bloom 2016 notes a calculation error correcting the exponent to 6, recorded in `B006R` and `MC40`; see GR04); Bloom $N(\log\log N)^4/\log N$ [@bloom2016] (`BOUND_ZOO.csv` row `B051`); Bloom–Sisask $N/(\log N)^{1+c}$ [@bloomsisask2020] (listed as submitted on the authors' pages; superseded).
 
 The Raghavan entry uses the explicit statement of Theorem 1.4 in arXiv:2603.27045v3, which gives a factor of $(\log\log N)^{-1/6}$ in the exponent. The abstract of the same version prints the weaker factor $(\log\log N)^{-1}$; the table records the bound in the theorem.
 

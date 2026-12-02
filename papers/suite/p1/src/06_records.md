@@ -69,7 +69,7 @@ Table 3: exact values and counts, with the published range for comparison.
 
 | quantity | range in atlas | status | prior art |
 |---|---|---|---|
-| $r_k(N)$, finite | 312 DRAT proofs (Grok): $k=3$ to $N=77$, $k=4$ to 67, $k=5$ to 102, $k=6$ to 80 | C (312 regenerated LRAT proofs checked by `cake_lpr`, [P2, §4]) | values in A003002–A003005; the proofs are infrastructure |
+| $r_k(N)$, finite | 312 DRAT proofs (Grok): $k=3$ to $N=77$, $k=4$ to 67, $k=5$ to 102, $k=6$ to 80; 110 Verified-LRAT proofs (`neon4-dossier/sat/`); default-CI Lean 4.35.0 exact tables $r_3(0..48)$, $r_4(0..30)$, $r_5(0..28)$, $r_6(0..29)$ + 22 LRAT-checked interval equalities (`LeanLRAT.lean`) | K + C (312 `cake_lpr` + 110 Verified-LRAT + Lean kernel, [P2, §4]) | values in A003002–A003005; the proofs are infrastructure |
 | $r_3(N)$ | Opus C solver to 152 | R (not replayed past OEIS) | A003002 to 211 |
 | $r_3(212)$ | $\{43,44\}$; HiGHS MILP 600 s inconclusive | X | Ergezer 2026 reports the same interval |
 | spot values | $r_3(100)=27$, $r_3(150)=35$, $r_3(211)=43$ | R (OEIS) | A003002 |
@@ -157,7 +157,7 @@ Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence po
 
 Across all indices, not just the top, the full polynomials for $N\le70$ (from A334187) are log-concave except at the top index for $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every failure lies just after an increase of $r_3$, but the increases at $N=71$, $82$, $84$ and $92$ are followed by passes, so "failure after a step" is not a rule. The plateau $r_3=24$ for $84\le N\le91$ passes throughout.
 
-Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right-progression terms) across all 11 abelian groups of order 64 (every partition of 6) and the Heisenberg control $H_4$ (Prop. 5.21; `lab/z64_control/order64_census.json`, `lean/Order64Abelian.lean`, `grok-dossier/tsotchke-lab/results/py_group_4ap.out`, `lab/astra_heisenberg/`). All 12 witness lower bounds are kernel-checked in `lean/Order64Abelian.lean`; five abelian optima are exact two-sided Lean kernel proofs via the general $\mathbb Z_2$-doubling law `Order64Abelian.z2_doubling`.
+Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right-progression terms) across all 11 abelian groups of order 64 (every partition of 6) and the Heisenberg control $H_4$ (Prop. 5.21; `lab/z64_control/order64_census.json`, `lean/Order64Abelian.lean`, `lean/Order64LRAT.lean`, `grok-dossier/tsotchke-lab/results/py_group_4ap.out`, `lab/astra_heisenberg/`). All 12 witness lower bounds are kernel-checked in `lean/Order64Abelian.lean`; **7 of 11 abelian optima** are exact two-sided Lean kernel proofs via the general $\mathbb Z_2$-doubling law `Order64Abelian.z2_doubling` together with live LRAT SAT verification in `lean/Order64LRAT.lean` (which also kernel-proves $\alpha_4(\mathbb Z_{64})\le 26$).
 
 | group | 4-APs | max | status |
 |---|---:|---:|---|
@@ -167,11 +167,11 @@ Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right
 | $\mathbb Z_2^2\times\mathbb Z_4^2$ | 384 | 40 | K (`Order64Abelian.exact_Z2_2xZ4_2`) + RUP($\mathbb Z_4^2\le10$) |
 | $(\mathbb Z/4)^3$ | 448 | 36 | K (witness) + C (CaDiCaL SAT, Grok HiGHS) |
 | $\mathbb Z_2^2\times\mathbb Z_{16}$ | 1,600 | 32 | K (`Order64Abelian.exact_Z2_2xZ16`) + RUP($\mathbb Z_{16}\le8$) |
-| $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$ | 1,216 | 32 | K (`z2_doubling`) + C (RUP($\mathbb Z_4\times\mathbb Z_8\le16$), Grok HiGHS) |
+| $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$ | 1,216 | 32 | K (`Order64LRAT.exact_Z2xZ4xZ8`) + C (RUP($\mathbb Z_4\times\mathbb Z_8\le16$), Grok HiGHS) |
 | $(\mathbb Z/8)^2$ | 1,632 | 28 | K (witness) + C (Astra C++20, independent C++20, Grok HiGHS) |
-| $\mathbb Z_2\times\mathbb Z_{32}$ | 1,824 | 26 | K (`z2_doubling`) + C (RUP($\mathbb Z_{32}\le13$)) |
+| $\mathbb Z_2\times\mathbb Z_{32}$ | 1,824 | 26 | K (`Order64LRAT.exact_Z2xZ32`) + C (RUP($\mathbb Z_{32}\le13$)) |
 | $\mathbb Z_4\times\mathbb Z_{16}$ | 1,632 | 26 | K (witness) + C (C++20 $y$-parity and orthogonal $x$-parity splits) |
-| $\mathbb Z_{64}$ | 1,936 | 24 | K (witness, `upper_Z64_26_of_Z32`) + C (C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP proofs) |
+| $\mathbb Z_{64}$ | 1,936 | 24 | K (witness, `Order64LRAT.upper_Z64_26` $\Rightarrow [24,26]$) + C (C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP proofs) |
 | $H_4$ (Heisenberg mod 4) | 832 | 32 | K (witness) + C (MCode, Astra C++20, Grok HiGHS) |
 
 Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01; Lean 4.35.0 kernel proof `lean/MakerBreaker3AP.lean` for all $N\in\mathbb N$ in the 3-AP rows).

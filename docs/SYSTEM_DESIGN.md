@@ -69,7 +69,7 @@ flowchart LR
     rk["finite r_k, f_{k,D}, s_3, Z_64"]
   end
   fin --> core["core Lean, decide + kernel<br/>grok-dossier/lean-core/GrokFinite.lean<br/>lean/MakerBreaker3AP.lean, Order64Abelian.lean, Order64LRAT.lean,<br/>OppositeRegime.lean, MaxCardBitFast48.lean, MaxCardHigherK.lean, RothEscape.lean"]
-  str --> ml["Lean + Mathlib proofs (31 files in 5 waves)<br/>grok-dossier/lean-ci/proofs/ (incl. GrokConstants, GrokProp515,<br/>GrokSaturation, GrokThm517, GrokProp57) + lean/StrictPrefixReduction.lean"]
+  str --> ml["Lean + Mathlib proofs (33 files in 5 waves)<br/>grok-dossier/lean-ci/proofs/ (incl. GrokConstants, GrokProp515,<br/>GrokSaturation, GrokThm517, GrokProp57) + lean/StrictPrefixReduction.lean"]
   cert --> cpp["C++ verifiers & order-64 census<br/>grok-dossier/lab/prefix_cert/, lab/z64_control/"]
   sa --> py["exact-rational Python verifiers<br/>lab/astra_sa_blocks/, lab/astra_psd_onset/, lab/astra_lasserre2/"]
   sa --> ml
@@ -121,7 +121,7 @@ The workflows run in parallel. Inside the Lean workflows, files compile in paral
 flowchart LR
   push["push / pull request"] --> ci["ci (informational)<br/>edition check, lab, cross-platform x3,<br/>Neon Lean kernel audit, release attestation"]
   push --> core["grok-lean-core (required)<br/>elan cache; GrokFinite in parallel shards;<br/>tamper test; coverage table"]
-  push --> mlib["grok-lean-mathlib (optional, path-filtered)<br/>31 files in 5 dependency waves (+ local per-n slices)<br/>one receipt per file and the expected tamper diagnostic"]
+  push --> mlib["grok-lean-mathlib (optional, path-filtered)<br/>33 files in 5 dependency waves (+ local per-n slices)<br/>one receipt per file and the expected tamper diagnostic"]
   push --> pc["grok-papers-check (required)<br/>lint_text, check_numbers, no-sorry gate, coverage"]
   push --> ng["grok-novelty-gate (required)<br/>registers, novelty gate, beta ladder replay"]
   push --> pg["pages<br/>rebuilds the site and the white-paper pack,<br/>assembles the artifact, deploys it"]

@@ -1407,11 +1407,11 @@ add("OP38", "gap", "Formal",
 add("OP39", "gap", "Formal",
     "Mathlib Lean 4.33.1 module grok-dossier/lean-ci/proofs/GrokConstants.lean closes Erratum E10 from not formalizable now to proved (axioms [propext, Classical.choice, Quot.sound]): proves exact decimal separation 2.2190 < 2 sqrt(ln(250/73)) < 2.2191 < 2.2200 < 2 sqrt(ln(24/7)) < 2.2201 (refuting 'EHPS 2.219'), strict chain Elsholtz-Roth < 555tery < Strjker < EHPS < Behrend, and exact base-2 conversion 1.2011 < 1/sqrt(ln 2) < 1.2012. Companion modules GrokProp515.lean, GrokSaturation.lean, and GrokProp57.lean provide independent Mathlib verification of P5.15, T5.17, E21, and the all-period Roth-escape transfer for P5.7.",
     "grok-dossier/lean-ci/proofs/GrokConstants.lean; grok-dossier/lean-ci/proofs/GrokProp515.lean; grok-dossier/lean-ci/proofs/GrokSaturation.lean; grok-dossier/lean-ci/proofs/GrokProp57.lean; E10; E21; priority: unverified",
-    "Keep all 31 Mathlib Lean files compiling in 5 waves under grok-lean-mathlib CI.", "fixed", "proof-checked")
+    "Keep all 33 Mathlib Lean files compiling in 5 waves under grok-lean-mathlib CI.", "fixed", "proof-checked")
 add("OP40", "gap", "Meta",
     "Added differential cross-verifier regression suite lab/sat/test_cross_verifier.py proving 100% agreement between the two independent Python stdlib RUP/DRAT verifiers (lab/sat/verify_rup.py 2WL checker and lab/sat/drup.py occurrence-indexed checker) across all 23 CDCL+RUP receipts, 5 multi-family CaDiCaL proofs, and 4 negative tamper controls.",
     "lab/sat/test_cross_verifier.py; lab/sat/verify_rup.py; lab/sat/drup.py",
-    "Run unittest discover -s lab/sat in CI to exercise all three SAT test suites (test_sat_kit, test_rup_verifier, test_lrat_bridge, test_cross_verifier).", "fixed", "verified")
+    "Run unittest discover -s lab/sat in CI to exercise all four SAT test suites (test_sat_kit, test_rup_verifier, test_lrat_bridge, test_cross_verifier).", "fixed", "verified")
 add("OP41", "bug", "Meta",
     "Repaired live v0.11.0 release drift: classified RELEASE_v0.11.0.md in docs/REPO_MAP.md (fixing grok-papers-check Step 8 failure), added MakerBreaker3AP/Order64Abelian/LeanLRAT/Order64LRAT/Lasserre2Cert to lean/lakefile.toml and ci.yml leanchecker, added Bloom 2016 (B051) and docs/TERMINOLOGY.md to README.md/INDEX.md/docs/index.md, and rebuilt P1-P5 (Edition 3.5), the 10-format white-paper pack, and the multi-AI GitHub Pages dossier for v0.12.0.",
     "docs/REPO_MAP.md; lean/lakefile.toml; .github/workflows/ci.yml; README.md; docs/index.md; INDEX.md; papers/suite/; white-paper/; site/",

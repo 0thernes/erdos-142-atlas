@@ -747,8 +747,8 @@ side by side instead of one being merged away.
 | OP35 | gap | Meta | fixed | verified | FINDINGS.tsv | Run python -B lab/sat/certified_proofs.py --verify and python -B -m unittest discover -s lab/sat in CI. |
 | OP37 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Maintain LeanLRAT and Order64LRAT under leanchecker in CI and extend LRAT kernel proofs to remaining order-64 orbits. |
 | OP38 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Keep Lasserre2Cert under leanchecker in CI; formalize a chunked N = 17 Gram certificate check if desired. |
-| OP39 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Keep all 31 Mathlib Lean files compiling in 5 waves under grok-lean-mathlib CI. |
-| OP40 | gap | Meta | fixed | verified | FINDINGS.tsv | Run unittest discover -s lab/sat in CI to exercise all three SAT test suites (test_sat_kit, test_rup_verifier, test_lrat_bridge, test_cross_verifier). |
+| OP39 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Keep all 33 Mathlib Lean files compiling in 5 waves under grok-lean-mathlib CI. |
+| OP40 | gap | Meta | fixed | verified | FINDINGS.tsv | Run unittest discover -s lab/sat in CI to exercise all four SAT test suites (test_sat_kit, test_rup_verifier, test_lrat_bridge, test_cross_verifier). |
 | RV05 | gap | D-flow | open | computer-assisted | FINDINGS.tsv | Determine the exact density at cutoff 52. |
 | S05 | gap | Illogical | open | verified | FINDINGS.tsv | define class |
 | S09 | gap | Illogical | open | reported | FINDINGS.tsv | state DEC and log-power |
