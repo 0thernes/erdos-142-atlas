@@ -1,6 +1,7 @@
 path	project	toolchain	mathlib	declarations	sorry	native_decide	custom_axiom	in_lake_project
 grok-dossier/lean-ci/proofs/BehrendRounding.lean	grok-dossier/lean-ci	leanprover/lean4:v4.33.1	yes	3	0	0	no	yes
 grok-dossier/lean-ci/proofs/GrokBeta3.lean	grok-dossier/lean-ci	leanprover/lean4:v4.33.1	no	9	0	0	no	yes
+grok-dossier/lean-ci/proofs/GrokBeta3Upper.lean	grok-dossier/lean-ci	leanprover/lean4:v4.33.1	no	3	0	0	no	yes
 grok-dossier/lean-ci/proofs/GrokChallenges.lean	grok-dossier/lean-ci	leanprover/lean4:v4.33.1	yes	0	0	0	no	yes
 grok-dossier/lean-ci/proofs/GrokCor54.lean	grok-dossier/lean-ci	leanprover/lean4:v4.33.1	yes	53	0	0	no	yes
 grok-dossier/lean-ci/proofs/GrokCor59.lean	grok-dossier/lean-ci	leanprover/lean4:v4.33.1	no	4	0	0	no	yes
@@ -48,6 +49,13 @@ lean/ExportProgressionClauses.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lean/FiniteFrontier.lean	lean	leanprover/lean4:v4.35.0	no	12	0	0	no	yes
 lean/G2SequentialCounter.lean	lean	leanprover/lean4:v4.35.0	no	15	0	0	no	yes
 lean/GapHistory.lean	lean	leanprover/lean4:v4.35.0	no	10	0	0	no	yes
+lean/GrokMaxCardBitmaskExt.lean	lean	leanprover/lean4:v4.35.0	no	11	0	0	no	yes
+lean/GrokMaxCardBitmaskExt46.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
+lean/GrokMaxCardBitmaskExt47.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
+lean/GrokMaxCardBitmaskExt48.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
+lean/GrokMaxCardBitmaskExt49.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
+lean/GrokMaxCardBitmaskExt50.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
+lean/GrokMaxCardBitmaskExtTable.lean	lean	leanprover/lean4:v4.35.0	no	3	0	0	no	yes
 lean/IntervalLaws.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
 lean/IntervalMaximum.lean	lean	leanprover/lean4:v4.35.0	no	6	0	0	no	yes
 lean/MakerBreaker3AP.lean	lean	leanprover/lean4:v4.35.0	no	54	0	0	no	yes

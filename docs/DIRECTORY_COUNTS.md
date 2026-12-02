@@ -11,15 +11,15 @@ the diagram shows the structure and this table shows the size.
 | lab | 389 |
 | research_notes | 343 |
 | erdos142-opus-computation | 304 |
-| grok-dossier | 285 |
+| grok-dossier | 288 |
 | neon4-dossier | 209 |
 | papers | 164 |
 | (root files) | 75 |
-| docs | 63 |
+| docs | 64 |
 | scripts | 61 |
 | seats | 49 |
 | mcode-lab | 48 |
-| lean | 40 |
+| lean | 47 |
 | opus-dossier | 35 |
 | tsotchke | 33 |
 | site | 21 |
@@ -34,4 +34,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **2182** |
+| **total** | **2193** |

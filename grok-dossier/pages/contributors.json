@@ -13,7 +13,7 @@
     {
       "name": "Grok / Grok Bot",
       "source": "seats/grok-report.md",
-      "summary": "Replayed finite UNSAT certificates with the verified CakeML checker. Lemma 5.12 is now a kernel-checked theorem: U(1)≤1, U(3)≤2, U(a+b)≤U(a)+U(b), and r₃(N)≤U(N). A kernel checker decides the GrokCor54 line-certificate arithmetic on the claimed A003002 table. Agreement of that table with maxCard 3 is a kernel theorem for 0≤n≤24 (n=16..24 by a Bool-valued bitmask enumerator, compiled locally in per-n slices at 7.22–11.14 GiB; none fits default CI). The six top-coefficient log-concavity failures at N=58,59,63,64,65,74 are kernel-checked. Five archived s₄ DRUP traces were independently replayed as VERIFIED UNSAT by drat-trim and cake_lpr built from source. v0.8.0 of the five-paper suite and the workstation local-sync scripts were cut from this lane.",
+      "summary": "Replayed finite UNSAT certificates with the verified CakeML checker. Lemma 5.12 is now a kernel-checked theorem: U(1)≤1, U(3)≤2, U(a+b)≤U(a)+U(b), and r₃(N)≤U(N). A kernel checker decides the GrokCor54 line-certificate arithmetic on the claimed A003002 table. Agreement of that table with maxCard 3 is a kernel theorem for 0≤n≤24 (n=16..24 by a Bool-valued bitmask enumerator, compiled locally in per-n slices at 7.22–11.14 GiB; none fits default CI). After another lane landed a zero-Mathlib bitmask table through N=44 in default CI, this lane extended it to N=46 inside the 5 GiB budget (N=45: 1.41 GiB / 11.5 s; N=46: 2.82 GiB / 31.6 s) and recorded a potential-telescoping schema for the unpublished β₃ uppers; N=47 compiled locally at 8.86 GiB and is not a default CI target. The six top-coefficient log-concavity failures at N=58,59,63,64,65,74 are kernel-checked. Five archived s₄ DRUP traces were independently replayed as VERIFIED UNSAT by drat-trim and cake_lpr built from source. v0.8.0 of the five-paper suite and the workstation local-sync scripts were cut from this lane.",
       "references": [
         [
           "UNSAT proof receipts",
@@ -46,6 +46,22 @@
         [
           "Workstation sync scripts",
           "scripts/local-sync.ps1"
+        ],
+        [
+          "Core-Lean r3 table extension (N=45..46 in CI)",
+          "lean/GrokMaxCardBitmaskExtTable.lean"
+        ],
+        [
+          "Per-n extension RSS measurements",
+          "grok-dossier/lean-coverage/GROK_MAXCARD_EXT_MEASUREMENTS.tsv"
+        ],
+        [
+          "β₃ potential-certificate schema",
+          "grok-dossier/lean-ci/proofs/GrokBeta3Upper.lean"
+        ],
+        [
+          "t30u handoff",
+          "grok-dossier/HANDOFF_t30u.md"
         ]
       ],
       "also_named": [

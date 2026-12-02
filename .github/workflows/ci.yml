@@ -293,6 +293,9 @@ jobs:
           lake env leanchecker PSDSeparationTheory
           lake env leanchecker PSDSeparation
           lake env leanchecker MaxCardBitmask
+          lake env leanchecker GrokMaxCardBitmaskExt
+          lake env leanchecker GrokMaxCardBitmaskExt46
+          lake env leanchecker GrokMaxCardBitmaskExtTable
           lake env leanchecker SA2DualSoundness
           lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean

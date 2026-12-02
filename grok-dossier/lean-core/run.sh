@@ -20,3 +20,8 @@ echo "OK: GrokWitness.lean (periodic lower witnesses, kernel decide)"
 if out=$(LEAN_PATH="$T" lean +leanprover/lean4:v4.35.0 TamperMustFail.lean 2>&1); then echo "ERROR: tamper test compiled"; exit 1; fi
 grep -q "(kernel)" <<<"$out" || { echo "ERROR: tamper test failed for an unexpected reason"; echo "$out"; exit 1; }
 echo "OK: TamperMustFail.lean rejected as required"
+
+# Abstract β₃ potential-certificate schema (Init only). The period-27 / period-52
+# plateau *uppers* remain computer-assisted; this checks the telescoping lemma.
+lean +leanprover/lean4:v4.35.0 -DwarningAsError=true ../lean-ci/proofs/GrokBeta3Upper.lean
+echo "OK: GrokBeta3Upper.lean (potential telescoping schema; plateau Props uninhabited)"

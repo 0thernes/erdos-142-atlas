@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "SA2DualSoundness", "VerifyFiniteAxioms"]
+defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "GrokMaxCardBitmaskExt", "GrokMaxCardBitmaskExt46", "GrokMaxCardBitmaskExtTable", "SA2DualSoundness", "VerifyFiniteAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -119,3 +119,24 @@ name = "MaxCardBitmask"
 
 [[lean_lib]]
 name = "SA2DualSoundness"
+
+[[lean_lib]]
+name = "GrokMaxCardBitmaskExt"
+
+[[lean_lib]]
+name = "GrokMaxCardBitmaskExt46"
+
+[[lean_lib]]
+name = "GrokMaxCardBitmaskExt47"
+
+[[lean_lib]]
+name = "GrokMaxCardBitmaskExt48"
+
+[[lean_lib]]
+name = "GrokMaxCardBitmaskExt49"
+
+[[lean_lib]]
+name = "GrokMaxCardBitmaskExt50"
+
+[[lean_lib]]
+name = "GrokMaxCardBitmaskExtTable"

@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 124 |
+| `.lean` files indexed | 132 |
 | Lake projects | 3 |
 | Files in no Lake project | 38 |
-| `theorem` + `lemma` declarations | 1652 |
+| `theorem` + `lemma` declarations | 1694 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 33 |
@@ -41,8 +41,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Project | Toolchain | Mathlib | Files | Declarations | `sorry` |
 | --- | --- | --- | --- | --- | --- |
-| `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 27 | 361 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 42 | 651 | 1 |
+| `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 28 | 364 | 0 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 49 | 690 | 1 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 17 | 197 | 0 |
 | _(no Lake project)_ | _(none)_ | yes | 38 | 443 | 61 |
 
@@ -56,6 +56,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | --- | --- | --- | --- | --- | --- | --- |
 | `grok-dossier/lean-ci/proofs/BehrendRounding.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 3 | 0 | yes | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokBeta3.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 9 | 0 | no | in project dir; not a declared lake target |
+| `grok-dossier/lean-ci/proofs/GrokBeta3Upper.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 3 | 0 | no | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokChallenges.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 0 | 0 | yes | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokCor54.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 53 | 0 | yes | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokCor59.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 4 | 0 | no | in project dir; not a declared lake target |
@@ -103,6 +104,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/FiniteFrontier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib FiniteFrontier) |
 | `lean/G2SequentialCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib G2SequentialCounter) |
 | `lean/GapHistory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib GapHistory) |
+| `lean/GrokMaxCardBitmaskExt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib GrokMaxCardBitmaskExt) |
+| `lean/GrokMaxCardBitmaskExt46.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib GrokMaxCardBitmaskExt46) |
+| `lean/GrokMaxCardBitmaskExt47.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib GrokMaxCardBitmaskExt47) |
+| `lean/GrokMaxCardBitmaskExt48.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib GrokMaxCardBitmaskExt48) |
+| `lean/GrokMaxCardBitmaskExt49.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib GrokMaxCardBitmaskExt49) |
+| `lean/GrokMaxCardBitmaskExt50.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib GrokMaxCardBitmaskExt50) |
+| `lean/GrokMaxCardBitmaskExtTable.lean` | `lean` | `leanprover/lean4:v4.35.0` | 3 | 0 | no | lake target (lean_lib GrokMaxCardBitmaskExtTable) |
 | `lean/IntervalLaws.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib IntervalLaws) |
 | `lean/IntervalMaximum.lean` | `lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib IntervalMaximum) |
 | `lean/MakerBreaker3AP.lean` | `lean` | `leanprover/lean4:v4.35.0` | 54 | 0 | no | in project dir; not a declared lake target |
@@ -312,6 +320,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 124 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 132 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

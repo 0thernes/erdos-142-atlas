@@ -1,0 +1,6 @@
+target	rc	wall_s	peak_kib	peak_gib	peak_mib
+GrokMaxCardBitmaskExt	0	11.5	1480840	1.41	1446.1
+GrokMaxCardBitmaskExt46	0	31.6	2953744	2.82	2884.5
+GrokMaxCardBitmaskExt47	0	137.7	9289260	8.86	9071.5
+GrokMaxCardBitmaskExt48	killed				# not measured; Ext47 already 8.86 GiB
+GrokMaxCardBitmaskExtTable	0	1.7	625808	0.60	611.1
