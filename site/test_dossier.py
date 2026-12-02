@@ -46,6 +46,35 @@ class DossierNumbers(unittest.TestCase):
         self.assertIn("%d open conflicts of %d" % (Counter(r["status"] for r in conflicts)["open"], len(conflicts)), self.text)
         self.assertIn("%d gaps open or unknown of %d" % (open_gaps, len(gaps)), self.text)
 
+    def test_the_disposition_ledger_is_read_completely(self):
+        # The page reports how many rows the disposition ledger holds. Every
+        # section of the ledger carries a count, and the ledger states its own
+        # total, so the page must agree with both. A register whose name holds
+        # a digit, such as round6, must not be dropped while reading the
+        # headings.
+        ledger = (ROOT / "LEAN_WILLS.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+        sections = [int(m.group(1)) for m in
+                    re.finditer(r"^## [a-z0-9-]+ - (\d+) rows", ledger, re.M)]
+        self.assertTrue(sections, "no ledger sections were found")
+        stated = re.search(r"Total rows with a stated lean will: \*\*(\d+)\*\*", ledger)
+        self.assertIsNotNone(stated, "the ledger states no total")
+        self.assertEqual(sum(sections), int(stated.group(1)))
+        counts = dossier.register_counts()
+        self.assertEqual(counts["ledger"]["rows"], sum(sections))
+        self.assertEqual(counts["ledger"]["rows"], int(stated.group(1)))
+        self.assertIn("%d registers, every row with a disposition" % len(sections), self.text)
+
+    def test_the_lean_source_index_is_reported(self):
+        # The Lean source index counts the Lean files in the tree and the real
+        # sorry holes in them. The page must report the counts from the index.
+        with (ROOT / "docs" / "LEAN_FENCE.tsv").open(encoding="utf-8", newline="") as fh:
+            fence = list(csv.DictReader(fh, delimiter="\t"))
+        counts = dossier.register_counts()
+        self.assertEqual(counts["lean_fence"]["files"], len(fence))
+        self.assertEqual(counts["lean_fence"]["declarations"],
+                         sum(int(r["declarations"] or 0) for r in fence))
+        self.assertIn("%d Lean files" % len(fence), self.text)
+
     def test_embedding_uses_the_same_two_part_dossier_body(self):
         body = self.page.split("<body>\n", 1)[1].rsplit("</body>", 1)[0]
         self.assertEqual(self.fragment.split("</style>\n", 1)[1], body)

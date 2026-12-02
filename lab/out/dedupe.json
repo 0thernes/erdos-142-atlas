@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 634,
-    "merged_claims": 634,
+    "input_claims": 635,
+    "merged_claims": 635,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 616,
+      "in": 617,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 258,
       "construction": 62,
       "asymptotic": 120,
-      "meta": 194
+      "meta": 195
     },
     "reflection_edges": []
   },
@@ -21287,6 +21287,42 @@
       "formula_class_guarded": true,
       "stratum": "construction",
       "fingerprint_hash": "071a666ddbfbab0662532f27ab8b80e45250c3eadc690c5644e040a9ced7b3a3",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "MC37",
+      "seat": "MCode",
+      "zone": "Meta",
+      "cls": "bug",
+      "statement": "The spelling rule asked for the typeset Erd\u0151s in prose, and it also asked for it in a file name. The Lean index lists lean/Erdos142Patched.lean, neon4-dossier/lean/Neon4Erdos142 and the lake target lean_lib Erdos142Patched, and a rule that wanted to rename those would break the paths it names. The rule now applies to prose and to a link label, and skips a name that carries digits or an underscore, which is what a file or a module is. The regression tests for a link label and for prose after a code span were kept and pass.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "docs/LEAN_INDEX.md",
+        "lab/tests/test_lint_math_prose.py",
+        "scripts/lint_math_prose.py ASCII_NAME"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"docs/LEAN_INDEX.md\",\"lab/tests/test_lint_math_prose.py\",\"scripts/lint_math_prose.py ASCII_NAME\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "764f3e90f069576f44816587bf89a156ca063906f27e28278433eab8eef33ec5",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

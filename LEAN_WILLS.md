@@ -299,7 +299,7 @@ side by side instead of one being merged away.
 | E31 | error | Owner of scripts/redact_akia_literal.py | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 
-## finding - 587 rows, 386 marked open
+## finding - 588 rows, 386 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -379,6 +379,7 @@ side by side instead of one being merged away.
 | MC14 | bug | Meta | fixed | verified | FINDINGS.tsv | add a uniqueness test for the source spine to lab/tests |
 | MC22 | bug | Distorted | open | verified | FINDINGS.tsv | recompute r_3^KB with the defined constant 2N+2 and require the midpoint to differ from both endpoints |
 | MC32 | bug | Meta | fixed | verified | FINDINGS.tsv | keep the call signature add(i, cls, zone, finding, evidence, nxt, status, label) and run python scripts/gen_tables.py before every commit that touches the registers |
+| MC37 | bug | Meta | fixed | verified | FINDINGS.tsv | keep the spelling rule applied to prose only, and add a file name case to the linter test so the distinction stays explicit |
 | NT07 | bug | Distorted | open | verified | FINDINGS.tsv | recompute the Klein-bottle curve with the defined constant and a non-degenerate midpoint |
 | REG01 | bug | Meta | fixed | verified | FINDINGS.tsv | commit the regenerated register; add a CI git-diff fixed-point step |
 | S01 | bug | Illogical | open | verified | FINDINGS.tsv | add 3 <= k |
@@ -4244,7 +4245,7 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 913 |
+| keep | 914 |
 | close | 740 |
 | other | 298 |
 | resolve | 296 |
@@ -4311,5 +4312,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **3997**.
+Total rows with a stated lean will: **3998**.
 

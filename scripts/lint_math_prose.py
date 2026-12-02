@@ -31,7 +31,11 @@ URL_OR_PATH = re.compile(
     r"|(?<![\w$])(?:[\w.-]+/)+[\w./-]+"
 )
 ASCII_OPERATOR = re.compile(r"<=|>=|->")
-ASCII_NAME = re.compile(r"\bErdos\b")
+# A file name or a Lean identifier is not prose: the repository keeps
+# Erdos142Patched.lean and Neon4Erdos142.lean as they are, so the spelling
+# check applies to prose and never to a name that carries digits or an
+# underscore, which is what a file or a module is.
+ASCII_NAME = re.compile(r"\bErdos\b(?![\w])(?![0-9])(?![_])")
 CURRENCY = re.compile(
     r"\$\d+(?:,\d{3})*(?:\.\d+)?(?:[KMB])?"
     r"(?=$|[\s.,;:!?/)\]\"'”’*_–—-])"

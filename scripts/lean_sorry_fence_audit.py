@@ -20,6 +20,7 @@ Separates every .lean file in the repository into two explicitly fenced tiers:
        - erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean (7 mirror copy)
        - opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean (1 pinned upstream template)
        - opus-dossier/sources/openai_*.lean (pinned external source snapshots)
+       - research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches*.lean (sketches of another lane)
 
 Fails with exit code 1 if:
   - ANY proved-tier file contains sorry, admit, custom axiom, or native_decide;
@@ -52,6 +53,8 @@ FENCED_SORRY_CAPS: dict[str, tuple[int, str]] = {
     "erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean": (1, "historical scratch_elab draft preceding the Grok block-gluing proof"),
     "erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean": (7, "scratch_elab mirror of FV142Variants.lean"),
     "opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean": (1, "pinned external ComparatorChallenges template"),
+    "research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean": (40, "Lean backlog sketches of another lane; every open statement is admitted on purpose"),
+    "research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean": (5, "Lean backlog sketches of another lane; every open statement is admitted on purpose"),
 }
 
 

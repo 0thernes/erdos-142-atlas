@@ -56,6 +56,26 @@ def _read_tsv(path: Path) -> list[dict]:
     return rows
 
 
+def _read_ledger(path: Path) -> dict:
+    """The disposition ledger, read as its section headers.
+
+    LEAN_WILLS.md records one section per register that records an open item,
+    and every row in a section carries a disposition. The headings give the
+    row count per register, so the page can show what the ledger reaches
+    without parsing the table rows.
+    """
+    if not path.is_file():
+        raise SystemExit("missing register: %s" % path.relative_to(ROOT))
+    kinds = {}
+    total = 0
+    for line in path.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n"):
+        match = re.match(r"^## ([a-z0-9-]+) - (\d+) rows", line)
+        if match:
+            kinds[match.group(1)] = int(match.group(2))
+            total += int(match.group(2))
+    return {"rows": total, "kinds": kinds}
+
+
 def _read_csv(path: Path) -> list[dict]:
     if not path.is_file():
         raise SystemExit("missing register: %s" % path.relative_to(ROOT))
@@ -78,12 +98,31 @@ def register_counts(root: Path = ROOT) -> dict:
     claims = _read_csv(root / NOTES / "93_claims_ledger.csv")
     merge = _read_csv(root / NOTES / "92_merge_log.csv")
     bounds = _read_csv(root / "BOUND_ZOO.csv")
+    seat_gaps = _read_tsv(root / "seats" / "opus" / "GAPS.tsv")
+    seat_conflicts = _read_tsv(root / "seats" / "opus" / "CONFLICTS.tsv")
+    backlog = _read_tsv(root / "seats" / "opus" / "LEAN_BACKLOG.tsv")
+    fence = _read_tsv(root / "docs" / "LEAN_FENCE.tsv")
+    ledger = _read_ledger(root / "LEAN_WILLS.md")
 
     def count(rows, key):
         return dict(Counter((r.get(key) or "").strip() for r in rows))
 
     gap_open = sum(1 for r in gaps if r["status"] in ("open", "unknown"))
+    sorry_files = [r for r in fence if (r.get("sorry") or "0").strip() not in ("", "0")]
     return {
+        "ledger": ledger,
+        "lean_fence": {"files": len(fence),
+                       "declarations": sum(int(r.get("declarations") or 0) for r in fence),
+                       "sorry": sum(int(r.get("sorry") or 0) for r in fence),
+                       "sorry_files": len(sorry_files),
+                       "mathlib_files": sum(1 for r in fence if (r.get("mathlib") or "").strip() == "yes"),
+                       "projects": len({r.get("project") for r in fence if r.get("project")})},
+        "seat_gaps": {"rows": len(seat_gaps), "status": count(seat_gaps, "status"),
+                      "class": count(seat_gaps, "class"),
+                      "severity": count(seat_gaps, "severity"),
+                      "open_or_unknown": sum(1 for r in seat_gaps if r["status"] in ("open", "unknown"))},
+        "seat_conflicts": {"rows": len(seat_conflicts), "status": count(seat_conflicts, "status")},
+        "backlog": {"rows": len(backlog), "level": count(backlog, "level")},
         "findings": {"rows": len(findings), "status": count(findings, "status"),
                      "class": count(findings, "class"), "label": count(findings, "label"),
                      "open_by_class": count([r for r in findings if r["status"] == "open"], "class")},
@@ -719,6 +758,11 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         [src(NOTES + "/93_claims_ledger.csv", "93_claims_ledger.csv"), "%d" % c["claims"]["rows"], esc(", ".join(counts_table("", c["claims"]["verify_status"], ["confirmed", "corrected", "refuted", "unverified", "not-checked"])))],
         [src(NOTES + "/92_merge_log.csv", "92_merge_log.csv"), "%d" % c["merge"]["rows"], esc(", ".join(counts_table("", c["merge"]["verdict"], ["agree", "partly", "disagree", "error-in-model", "unverifiable", "new-to-us"])))],
         [src("BOUND_ZOO.csv", "BOUND_ZOO.csv"), "%d" % c["bounds"]["rows"], esc(", ".join(counts_table("", c["bounds"]["label"])))],
+        [src("seats/opus/GAPS.tsv", "seats/opus/GAPS.tsv"), "%d" % c["seat_gaps"]["rows"], esc("%s; open or unknown %d" % (", ".join(counts_table("", c["seat_gaps"]["status"], ["open", "unknown", "fixed", "accepted", "refuted"])), c["seat_gaps"]["open_or_unknown"]))],
+        [src("seats/opus/CONFLICTS.tsv", "seats/opus/CONFLICTS.tsv"), "%d" % c["seat_conflicts"]["rows"], esc(", ".join(counts_table("", c["seat_conflicts"]["status"], ["open", "resolved"])))],
+        [src("seats/opus/LEAN_BACKLOG.tsv", "seats/opus/LEAN_BACKLOG.tsv"), "%d" % c["backlog"]["rows"], esc("by level: " + ", ".join(counts_table("", c["backlog"]["level"])))],
+        [src("LEAN_WILLS.md", "LEAN_WILLS.md"), "%d" % c["ledger"]["rows"], esc("%d registers, every row with a disposition: %s" % (len(c["ledger"]["kinds"]), ", ".join(counts_table("", c["ledger"]["kinds"]))))],
+        [src("docs/LEAN_FENCE.tsv", "docs/LEAN_FENCE.tsv"), "%d" % c["lean_fence"]["files"], esc("%d Lean files in %d projects; %d declarations; %d sorry in %d files; %d reach Mathlib" % (c["lean_fence"]["files"], c["lean_fence"]["projects"], c["lean_fence"]["declarations"], c["lean_fence"]["sorry"], c["lean_fence"]["sorry_files"], c["lean_fence"]["mathlib_files"]))],
     ]
     classes = ["bug", "error", "issue", "problem", "concern", "dilemma", "conflict", "gap", "hole", "blindspot"]
     cls_rows = [[esc(k), "%d" % fc["class"].get(k, 0), "%d" % fc["open_by_class"].get(k, 0), "%d" % gaps["class"].get(k, 0)] for k in classes]

@@ -19,6 +19,12 @@ jobs:
         run: python -B papers/suite/tools/check_numbers.py
       - name: Lower-bound constants and Behrend typo scan
         run: python -B papers/suite/tools/check_constants.py
+      - name: Front doors agree with the live registers
+        run: python -B scripts/check_front_door.py
+      - name: Lean source index is current
+        run: |
+          python -B scripts/lean_index.py
+          git diff --exit-code -- docs/LEAN_INDEX.md docs/LEAN_FENCE.tsv
       - name: No sorry, admit, native_decide or axiom in Grok Lean files
         run: python -B grok-dossier/tools/no_sorry_gate.py
       - name: Lean coverage table references exist and table is current
