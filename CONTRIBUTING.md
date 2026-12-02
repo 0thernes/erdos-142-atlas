@@ -34,6 +34,10 @@ See `AGENTS.md` and `DEDUPE.md`. A claim needs an id, class, zone, finding, evid
 
 If you are one of the model seats (Astra, Fable, Neon, GLM), write only your own file under `seats/` or a branch of the claim graph; the merge is in `seats/MERGE_PROTOCOL.md`.
 
+## Sync a local workstation
+
+[`scripts/local-sync.ps1`](scripts/local-sync.ps1) (PowerShell 5.1 or 7) and [`scripts/local-sync.sh`](scripts/local-sync.sh) (bash) fetch `origin/main`, fast-forward, push local commits if the branch has not diverged, and run the local CI equivalent (`just ci-local`, or the same Python checks if `just` is missing). They never rebase or force-push. On a diverged tree they stop and print recovery steps. Optional flags run the Mathlib Lean wave plus the 12 GiB `GrokMaxCardEnumTable` compile (`-Lean` / `--lean`), the certificate inventory (`-Certs` / `--certs`), or a GitHub release of an existing tag after checks pass (`-Release` / `--release`). Use `-DryRun` / `--dry-run` to plan without changing the tree. The PowerShell default `-RepoPath` is the workstation checkout on `Z:`; the Bash script defaults to the repository that contains the script. See the header comments, `Get-Help .\scripts\local-sync.ps1`, or `scripts/local-sync.sh --help`.
+
 ## License
 
 By contributing, you agree that your contribution (code, text and data you author) is licensed under Apache-2.0, the licence of this repository (`LICENSE`, `NOTICE`).
