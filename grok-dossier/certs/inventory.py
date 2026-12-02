@@ -167,6 +167,23 @@ def rows() -> list[dict[str, str]]:
         "note": "Astra's prefix certificates; Grok ladder.json agrees through D=38. The receipt records exact upper/lower meetings at 8/29, 10/37 and 10/39, and the 3/13 meeting for D=39-51 is documented in cutoff39.md. Not an unrestricted r3 bound.",
     })
 
+    out.append({
+        "id": "S4_CERTS",
+        "claim": "s_4(n) census certificates: unique minima at n=25 (size 9) and n=33 (size 11); SAT projection counts for n=25..35; s_4(n) table for n=45..54",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/saturation4_certificates/README.md; lab/saturation4_certificates/receipts.json; lab/saturation4_certificates/check_data.py; lab/saturation4_certificates/replay.py; lab/saturation4_certificates/proofs/",
+        "note": "Grok independently re-ran check_data.py --recount and digest-only replay.py on 1 December 2026 (US Pacific); both exited 0 (11 reflection counts and 21 witnesses; five DRUP formula/trace hashes match receipts). A full drat-trim/cake_lpr replay of the five archived traces was not run here (checkers not on PATH). The two CaDiCaL decisions excluding size <=12 on 45 sites and <=13 on 46 sites have no archived proof trace, as the lane README states. Historical priority is unverified. Not an r_4 bound.",
+    })
+    out.append({
+        "id": "CUTOFF27_P54",
+        "claim": "period-54 cutoff-27 optimum is 18 (weight 19 excluded)",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/cutoff27-period54/verify_period54.py; lab/cutoff27-period54/README.md; lean/Cutoff27Period54.lean",
+        "note": "Grok independently re-ran verify_period54.py on 1 December 2026 (US Pacific); it exited 0 and reported period-54 optimum 18, weight 19 excluded in 88452 pairs of coset supports, and legal coset counts by weight {5: 2754, 6: 1836, 7: 324, 8: 0}. This is a periodic/cutoff statement, not an unrestricted r_4 bound. The Lean file is another lane's; it was not recompiled in this pass.",
+    })
+
     return out
 
 
