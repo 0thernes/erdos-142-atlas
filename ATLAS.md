@@ -284,7 +284,8 @@ Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOU
 | Year | Bound | Method |
 |---|---|---|
 | 1953 | `O(N/log log N)` | Roth density increment |
-| 2011 | `O(N(log log N)^5/log N)` | Sanders |
+| 2011 | `O(N(log log N)^6/log N)` | Sanders (the paper prints exponent 5; a calculation error in that paper, [B006R](BOUND_ZOO.csv)) |
+| 2016 | `O(N(log log N)^4/log N)` | Bloom, quantitative improvement for Roth's theorem ([B051](BOUND_ZOO.csv)) |
 | 2020 | `O(N/(log N)^{1+c})` | Bloom–Sisask almost periodicity |
 | 2023 | `N exp(−c(log N)^{1/12})` | Kelley–Meka sifting |
 | 2023 | `N exp(−c(log N)^{1/9})` | Bloom–Sisask modification (arXiv note; no journal record found, GR187) |

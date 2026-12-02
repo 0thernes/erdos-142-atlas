@@ -17,7 +17,7 @@ only the projection is read here. A seat-gap row that the canonical
 register also carries names that identifier, so the two lanes stay visible
 side by side instead of one being merged away.
 
-## bound - 142 rows
+## bound - 143 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -152,13 +152,14 @@ side by side instead of one being merged away.
 | B003 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2309.02353 |
 | B004 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2302.05537 |
 | B005 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2007.03528 |
-| B006 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ann. Math. 174 |
-| B006R | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ann. Math. 174 (2011) 619-636; quoted with (log log N)^6 in arXiv 2302.05537 introduction |
+| B006 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ann. Math. 174 (2011) 619-636 Thm 1.1 (prints exponent 5; see B006R) |
+| B006R | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Ann. Math. 174 (2011) 619-636 Thm 1.1 prints exponent 5; the corrected exponent 6 is recorded in Bloom 2016, J. London Math. Soc. 93(3) 643-663 Thm 1.1 and its table of the history of upper bounds for R(N), with the note that the exponent-5 claim is due to a calculation error; also quoted with (log log N)^6 in the arXiv 2302.05537 introduction |
 | B007 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: J. London Math. Soc. 28 |
 | B011 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: Mathematika 63 |
 | B012 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2402.17995 |
 | B013 | upper |  | paper-only | paper-only | BOUND_ZOO.csv | check the paper's argument and identify the first lemma still needing a formal proof. Source: OpenAI Math family 159 |
 | B014 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/OAI/.../Model.lean |
+| B051 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: J. London Math. Soc. 93(3) (2016) 643-663 Thm 1.1; doi 10.1112/jlms/jdw010 |
 | MCB17 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: lab/astra_heisenberg/coset_relaxation.md; lab/astra_heisenberg/CosetCounterexample.lean; lab/astra_heisenberg/CosetRelaxation.lean |
 | NTB07 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (omega_dual_fiber_3ap_free) |
 | RVB02 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/SA_BLOCKS.md |
@@ -303,7 +304,7 @@ side by side instead of one being merged away.
 | E32 | error | Neon lane | handed off | reported | grok-dossier/errata_status.tsv | the owning lane applies the residual and the register re-checks the edition The erratum reads: WAVE7 row says 70..90; committed output covers 70..92 (OI30) |
 | E33 | error | Opus/Antigravity lane; Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean |
 
-## finding - 602 rows, 386 marked open
+## finding - 604 rows, 386 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -424,6 +425,7 @@ side by side instead of one being merged away.
 | M19 | concern | Psycho | open | reported | FINDINGS.tsv | audit |
 | M30 | concern | Distorted | open | derived | FINDINGS.tsv | control |
 | MC12 | concern | Creepy | open | derived | FINDINGS.tsv | split the label: density, certificate, tightness |
+| MC38 | concern | Everything | fixed | verified | FINDINGS.tsv | keep both rows and cite Bloom 2016 for the corrected exponent, so that a later reader who checks only the Annals paper does not reverse the correction |
 | MCGA10 | concern | Weird | open | derived | FINDINGS.tsv | keep the count but always mark formalizable against proved |
 | NE12 | concern | Creepy | open | computer-assisted | FINDINGS.tsv | test the opposite direction on the same E_3(N) ensemble |
 | RV02 | concern | D-flow | accepted | computer-assisted | FINDINGS.tsv | Build a kernel-checked enumeration for the two finite premises. |
@@ -712,6 +714,7 @@ side by side instead of one being merged away.
 | MC15 | gap | Meta | fixed | verified | FINDINGS.tsv | add a test that every identifier cited in prose exists in the register it names |
 | MC16 | gap | Meta | fixed | verified | FINDINGS.tsv | add the missing portals; they are now present in scripts/gen_tables.py |
 | MC34 | gap | Meta | fixed | verified | FINDINGS.tsv | keep the ledger reading every register that records an open item, and add each new register to the ledger test so a dropped register fails the suite |
+| MC39 | gap | Everything | fixed | verified | FINDINGS.tsv | keep the three-term upper-bound sequence complete in the bound register and in the ATLAS chronology |
 | MCGA07 | gap | Opposite | open | reported | FINDINGS.tsv | solve the finite-dimensional version for small d and compare the constant with 2.219010 |
 | MCGA08 | gap | Distorted | open | reported | FINDINGS.tsv | search digit-weight vectors for d <= 8 and M <= 64 and compare with the uniform sphere |
 | NE07 | gap | Creepy | open | computer-assisted | FINDINGS.tsv | replay the 1..36 witness checks in the canonical lab |
@@ -4263,14 +4266,14 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 927 |
+| keep | 929 |
 | close | 738 |
 | other | 299 |
 | resolve | 296 |
 | correct | 282 |
 | replay | 244 |
 | apply | 208 |
-| check | 182 |
+| check | 183 |
 | address | 152 |
 | prove | 91 |
 | reduce | 75 |
@@ -4330,5 +4333,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4016**.
+Total rows with a stated lean will: **4019**.
 

@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 649,
-    "merged_claims": 649,
+    "input_claims": 651,
+    "merged_claims": 651,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 631,
+      "in": 633,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -494,9 +494,9 @@
   ],
   "stratification": {
     "counts": {
-      "object": 259,
+      "object": 260,
       "construction": 63,
-      "asymptotic": 120,
+      "asymptotic": 121,
       "meta": 207
     },
     "reflection_edges": []
@@ -21323,6 +21323,80 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "764f3e90f069576f44816587bf89a156ca063906f27e28278433eab8eef33ec5",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "MC38",
+      "seat": "MCode",
+      "zone": "Everything",
+      "cls": "concern",
+      "statement": "The Sanders exponent has two values that each look right, and the register must keep them apart. Sanders' 2011 Annals paper prints (log log N)^5 in its Theorem 1.1, and that is the exponent a reader of the PDF sees. It is a calculation error in that paper: the bound the method proves has exponent 6, which Bloom 2016 records in its table of the history of upper bounds for R(N) and in an explicit note that the exponent-5 claim is due to a calculation error. B006 keeps what the paper printed and B006R keeps the corrected exponent; ATLAS section 4.1 states exponent 6. Checking only the Annals PDF makes a reader believe the exponent is 5, and that reader will 'fix' the register in the wrong direction.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "ATLAS.md section 4.1",
+        "BOUND_ZOO B006, B006R, B051",
+        "Bloom 2016, J. London Math. Soc. 93(3) 643-663: Theorem 1.1 and the table of the history of upper bounds for R(N)",
+        "Sanders 2011, Ann. Math. 174 619-636 Theorem 1.1",
+        "seat R04, FINDINGS GR04"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:MC38",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "asymptotic",
+      "fingerprint_hash": "1247dcafbed64670c863132ca33346bcfb4d4030597886edd7e91f141c7ed839",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "MC39",
+      "seat": "MCode",
+      "zone": "Everything",
+      "cls": "gap",
+      "statement": "The bound register had no row for the 2016 improvement of Roth's theorem by Bloom, which gives r_3(N) <= N (log log N)^4 / log N. That is the strongest published log-barrier bound between Sanders 2011 and the Bloom-Sisask 2020 result, so the register's three-term upper-bound sequence skipped a published step. The row B051 now carries it and the ATLAS chronology carries the year.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "ATLAS.md section 4.1",
+        "BOUND_ZOO B051",
+        "Bloom 2016, J. London Math. Soc. 93(3) 643-663 Theorem 1.1"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:MC39",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "7972ea0ca5d9ef411a663f8d79f578d6f163654db18f1dba116e916e0fad9694",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
