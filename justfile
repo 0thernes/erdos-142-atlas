@@ -100,6 +100,11 @@ ci-local: check test lean-core
 pages:
     {{py}} -B site/build_site.py --assemble _site
 
+# run the SAT starter kit: the pinned r_k(N) instances, cross-checked two ways
+sat-smoke:
+    {{py}} -B lab/sat/smoke.py
+    {{py}} -B -m unittest discover -s lab/sat
+
 # cheap certificate inventory and SA_R2 dual-certificate replay (not the 312 LRAT traces)
 certs:
     {{py}} -B grok-dossier/certs/inventory.py --check

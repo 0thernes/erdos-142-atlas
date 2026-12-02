@@ -1,0 +1,89 @@
+{
+  "note": "r_k(N) instances for the SAT starter kit. Every expected value is copied from the canonical lab table lab/out/results.json, itself derived from the OEIS A003002 series and the Codex certificates. The lab table stores jump points only, so the value at N is the value of the last jump at or before N. The kit re-derives each value twice, by SAT and by an independent brute-force enumerator, and checks it against this file.",
+  "instances": [
+    {
+      "k": 3,
+      "n": 10,
+      "max_d": null,
+      "expected": 5,
+      "source": "lab/out/results.json exact[3] (jump-point table, value at the last jump not after N)"
+    },
+    {
+      "k": 3,
+      "n": 12,
+      "max_d": null,
+      "expected": 6,
+      "source": "lab/out/results.json exact[3] (jump-point table, value at the last jump not after N)"
+    },
+    {
+      "k": 3,
+      "n": 14,
+      "max_d": null,
+      "expected": 8,
+      "source": "lab/out/results.json exact[3] (jump-point table, value at the last jump not after N)"
+    },
+    {
+      "k": 3,
+      "n": 16,
+      "max_d": null,
+      "expected": 8,
+      "source": "lab/out/results.json exact[3] (jump-point table, value at the last jump not after N)"
+    },
+    {
+      "k": 3,
+      "n": 18,
+      "max_d": null,
+      "expected": 8,
+      "source": "lab/out/results.json exact[3] (jump-point table, value at the last jump not after N)"
+    },
+    {
+      "k": 3,
+      "n": 20,
+      "max_d": null,
+      "expected": 9,
+      "source": "lab/out/results.json exact[3] (jump-point table, value at the last jump not after N)"
+    },
+    {
+      "k": 4,
+      "n": 10,
+      "max_d": null,
+      "expected": 8,
+      "source": "lab/out/results.json exact[4] (jump-point table, value at the last jump not after N)"
+    },
+    {
+      "k": 4,
+      "n": 12,
+      "max_d": null,
+      "expected": 8,
+      "source": "lab/out/results.json exact[4] (jump-point table, value at the last jump not after N)"
+    },
+    {
+      "k": 4,
+      "n": 14,
+      "max_d": null,
+      "expected": 9,
+      "source": "lab/out/results.json exact[4] (jump-point table, value at the last jump not after N)"
+    },
+    {
+      "k": 5,
+      "n": 8,
+      "max_d": null,
+      "expected": 7,
+      "source": "lab/out/results.json exact[5] (jump-point table, value at the last jump not after N)"
+    },
+    {
+      "k": 5,
+      "n": 10,
+      "max_d": null,
+      "expected": 8,
+      "source": "lab/out/results.json exact[5] (jump-point table, value at the last jump not after N)"
+    },
+    {
+      "k": 5,
+      "n": 12,
+      "max_d": null,
+      "expected": 10,
+      "source": "lab/out/results.json exact[5] (jump-point table, value at the last jump not after N)"
+    }
+  ]
+}
