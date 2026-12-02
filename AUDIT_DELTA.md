@@ -1,21 +1,36 @@
 # Change in inventory coverage
 
-Comparison with the inventory deposited at `f45fa5d09b546b199fa4f4036ed790e46440fda6`. [New inventory and source revision](AUDIT_REVIEW.md)
+Comparison with the inventory deposited at `15c39703e82a87890a783928c99eb2516dd089ee`. [New inventory and source revision](AUDIT_REVIEW.md)
 
 Added and removed paths describe the difference between the two inventories. Earlier working-tree inventories included local files outside the published Git snapshot. A change in coverage can also reflect the scanner's recognition of additional source formats.
 
 | Metric | Previous inventory | New inventory | Delta |
 |---|---:|---:|---:|
-| Files | 1816 | 1818 | +2 |
-| MB | 64.33 | 64.37 | +0.03 |
-| Text lines | 440,839 | 441,376 | +537 |
-| Added paths | — | 2 | |
+| Files | 1818 | 1835 | +17 |
+| MB | 64.37 | 67.31 | +2.94 |
+| Text lines | 441,376 | 443,349 | +1,973 |
+| Added paths | — | 17 | |
 | Removed paths | — | 0 | |
 
 ## Added paths (first 80)
 
-- `erdos142-opus-computation/lean_ci_windows/windows_mathlib_replay_20261201.json`
-- `grok-dossier/lean-ci/grok-logconcave-windows-20261201.json`
+- `lab/saturation4_certificates/README.md`
+- `lab/saturation4_certificates/check_data.py`
+- `lab/saturation4_certificates/counts.json`
+- `lab/saturation4_certificates/intervals.json`
+- `lab/saturation4_certificates/proofs/s4-25-atmost-8.drup.gz`
+- `lab/saturation4_certificates/proofs/s4-25-atmost-9-other.drup.gz`
+- `lab/saturation4_certificates/proofs/s4-26-atmost-9.drup.gz`
+- `lab/saturation4_certificates/proofs/s4-27-atmost-9.drup.gz`
+- `lab/saturation4_certificates/proofs/s4-33-atmost-11-other.drup.gz`
+- `lab/saturation4_certificates/receipts.json`
+- `lab/saturation4_certificates/replay.py`
+- `lab/saturation4_certificates/verify.py`
+- `lab/szekeres365-neighborhood/deletions.cpp`
+- `lab/szekeres365-neighborhood/outsider_census.cpp`
+- `lab/szekeres365-neighborhood/outsider_census.md`
+- `lab/szekeres365-neighborhood/outsider_census.tsv`
+- `lab/tests/test_saturation4_projection.py`
 
 ## Removed paths
 
@@ -32,12 +47,12 @@ Added and removed paths describe the difference between the two inventories. Ear
 | `data` | 1 | 1 | +0 |
 | `docs` | 56 | 56 | +0 |
 | `erdos142-codex-computation` | 6 | 6 | +0 |
-| `erdos142-opus-computation` | 283 | 284 | +1 |
+| `erdos142-opus-computation` | 284 | 284 | +0 |
 | `evals` | 1 | 1 | +0 |
 | `examples` | 1 | 1 | +0 |
 | `google-ai-search` | 9 | 9 | +0 |
-| `grok-dossier` | 268 | 269 | +1 |
-| `lab` | 348 | 348 | +0 |
+| `grok-dossier` | 269 | 269 | +0 |
+| `lab` | 348 | 365 | +17 |
 | `lean` | 28 | 28 | +0 |
 | `mcode-lab` | 48 | 48 | +0 |
 | `neon4-dossier` | 110 | 110 | +0 |
