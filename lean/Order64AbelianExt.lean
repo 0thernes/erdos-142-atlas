@@ -737,7 +737,6 @@ private theorem checkAdjZ32_sound (E O : Fin 16 → Bool) (S : Fin 32 → Bool) 
   unfold checkAdjZ32 at hchk
   have hpv := List.all_eq_true.mp hchk p (List.mem_range.mpr hp)
   have hqv := List.all_eq_true.mp hpv q.val (List.mem_range.mpr q.isLt)
-  dsimp only at hqv
   rw [hbit] at hqv
   simp only [↓reduceIte] at hqv
   obtain ⟨a, ha, hany1⟩ := List.any_eq_true.mp hqv
@@ -789,61 +788,61 @@ private theorem checkAdjZ32_sound (E O : Fin 16 → Bool) (S : Fin 32 → Bool) 
 
 private def orb16Adj_0 : List Nat := [40970, 20485, 43170, 5201, 43560, 5396, 648, 5444, 2720, 1360, 41640, 20756, 10410, 5141, 34818, 17429]
 private theorem orb16AdjOk_0 : checkAdjZ32 439 orb16Adj_0 = true := by decide
-private theorem orb16Ref_0 : dfsNoO byMax16 orb16Adj_0 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_0 : dfsNoO byMax16 orb16Adj_0 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_1 : List Nat := [32778, 16453, 41122, 20561, 10280, 21524, 10762, 1284, 2688, 17728, 41632, 20816, 10280, 5204, 2602, 1029]
 private theorem orb16AdjOk_1 : checkAdjZ32 823 orb16Adj_1 = true := by decide
-private theorem orb16Ref_1 : dfsNoO byMax16 orb16Adj_1 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_1 : dfsNoO byMax16 orb16Adj_1 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_2 : List Nat := [32802, 16465, 41128, 20564, 10282, 5141, 2570, 1284, 8832, 20800, 43168, 21584, 10792, 5396, 2570, 1029]
 private theorem orb16AdjOk_2 : checkAdjZ32 827 orb16Adj_2 = true := by decide
-private theorem orb16Ref_2 : dfsNoO byMax16 orb16Adj_2 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_2 : dfsNoO byMax16 orb16Adj_2 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_3 : List Nat := [34826, 16389, 41090, 20801, 10400, 21584, 10792, 1300, 2696, 1344, 33440, 16721, 41000, 20564, 10282, 5125]
 private theorem orb16AdjOk_3 : checkAdjZ32 871 orb16Adj_3 = true := by decide
-private theorem orb16Ref_3 : dfsNoO byMax16 orb16Adj_3 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_3 : dfsNoO byMax16 orb16Adj_3 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_4 : List Nat := [8200, 20500, 10378, 5189, 35490, 17744, 41640, 20564, 2080, 5200, 35368, 17684, 41610, 20549, 43170, 21584]
 private theorem orb16AdjOk_4 : checkAdjZ32 1261 orb16Adj_4 = true := by decide
-private theorem orb16Ref_4 : dfsNoO byMax16 orb16Adj_4 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_4 : dfsNoO byMax16 orb16Adj_4 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_5 : List Nat := [32778, 16389, 41122, 4177, 43048, 21524, 8712, 5380, 2688, 1344, 41632, 20752, 10408, 5204, 2082, 1045]
 private theorem orb16AdjOk_5 : checkAdjZ32 1335 orb16Adj_5 = true := by decide
-private theorem orb16Ref_5 : dfsNoO byMax16 orb16Adj_5 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_5 : dfsNoO byMax16 orb16Adj_5 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_6 : List Nat := [40, 16404, 8330, 69, 32930, 17489, 41512, 20500, 10240, 5184, 35360, 17664, 41600, 20804, 10402, 5200]
 private theorem orb16AdjOk_6 : checkAdjZ32 1389 orb16Adj_6 = true := by decide
-private theorem orb16Ref_6 : dfsNoO byMax16 orb16Adj_6 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_6 : dfsNoO byMax16 orb16Adj_6 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_7 : List Nat := [41000, 20500, 10282, 5141, 35338, 17669, 41600, 20800, 10400, 5200, 10792, 5396, 2698, 1349, 32930, 16465]
 private theorem orb16AdjOk_7 : checkAdjZ32 1437 orb16Adj_7 = true := by decide
-private theorem orb16Ref_7 : dfsNoO byMax16 orb16Adj_7 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_7 : dfsNoO byMax16 orb16Adj_7 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_8 : List Nat := [40970, 20485, 10370, 5185, 43520, 21760, 8840, 4420, 2720, 1360, 33320, 16660, 170, 85, 34850, 17425]
 private theorem orb16AdjOk_8 : checkAdjZ32 1447 orb16Adj_8 = true := by decide
-private theorem orb16Ref_8 : dfsNoO byMax16 orb16Adj_8 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_8 : dfsNoO byMax16 orb16Adj_8 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_9 : List Nat := [41000, 20500, 10378, 5189, 35330, 17665, 41608, 20804, 10400, 5200, 35368, 17684, 650, 325, 34978, 17489]
 private theorem orb16AdjOk_9 : checkAdjZ32 1453 orb16Adj_9 = true := by decide
-private theorem orb16Ref_9 : dfsNoO byMax16 orb16Adj_9 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_9 : dfsNoO byMax16 orb16Adj_9 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_10 : List Nat := [32778, 69, 41122, 20561, 43048, 21524, 10250, 5380, 2688, 17664, 41632, 20816, 10408, 5204, 2600, 1045]
 private theorem orb16AdjOk_10 : checkAdjZ32 1591 orb16Adj_10 = true := by decide
-private theorem orb16Ref_10 : dfsNoO byMax16 orb16Adj_10 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_10 : dfsNoO byMax16 orb16Adj_10 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_11 : List Nat := [34826, 5, 41090, 20801, 43168, 21584, 10280, 5396, 2696, 1280, 33440, 16721, 41128, 20564, 10280, 5141]
 private theorem orb16AdjOk_11 : checkAdjZ32 1639 orb16Adj_11 = true := by decide
-private theorem orb16Ref_11 : dfsNoO byMax16 orb16Adj_11 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_11 : dfsNoO byMax16 orb16Adj_11 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_12 : List Nat := [32770, 69, 32802, 20480, 10240, 20484, 10242, 1280, 640, 17664, 8832, 80, 40, 1104, 552, 5]
 private theorem orb16AdjOk_12 : checkAdjZ32 1815 orb16Adj_12 = true := by decide
-private theorem orb16Ref_12 : dfsNoO byMax16 orb16Adj_12 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_12 : dfsNoO byMax16 orb16Adj_12 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_13 : List Nat := [32778, 16389, 8322, 4161, 43008, 21504, 8712, 4356, 2688, 1344, 33312, 16656, 168, 84, 2082, 1041]
 private theorem orb16AdjOk_13 : checkAdjZ32 1831 orb16Adj_13 = true := by decide
-private theorem orb16Ref_13 : dfsNoO byMax16 orb16Adj_13 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_13 : dfsNoO byMax16 orb16Adj_13 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_14 : List Nat := [41120, 20500, 10282, 5140, 35338, 17669, 41600, 20801, 41120, 5200, 10792, 5140, 2698, 1349, 32930, 16721]
 private theorem orb16AdjOk_14 : checkAdjZ32 2461 orb16Adj_14 = true := by decide
-private theorem orb16Ref_14 : dfsNoO byMax16 orb16Adj_14 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_14 : dfsNoO byMax16 orb16Adj_14 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_15 : List Nat := [32930, 16465, 41000, 20500, 10250, 5125, 35330, 17665, 41600, 20800, 10400, 5200, 2600, 1300, 650, 325]
 private theorem orb16AdjOk_15 : checkAdjZ32 2843 orb16Adj_15 = true := by decide
-private theorem orb16Ref_15 : dfsNoO byMax16 orb16Adj_15 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_15 : dfsNoO byMax16 orb16Adj_15 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_16 : List Nat := [32802, 16401, 8320, 4160, 10242, 5121, 520, 260, 8832, 4416, 32800, 16400, 552, 276, 2050, 1025]
 private theorem orb16AdjOk_16 : checkAdjZ32 2859 orb16Adj_16 = true := by decide
-private theorem orb16Ref_16 : dfsNoO byMax16 orb16Adj_16 7 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_16 : dfsNoO byMax16 orb16Adj_16 (14 - 7) 16 0 0 0 0 = true := by decide
 private def orb16Adj_17 : List Nat := [32778, 16453, 41122, 20561, 43048, 21524, 10762, 5380, 2688, 17728, 41632, 20816, 10408, 5204, 2602, 1045]
 private theorem orb16AdjOk_17 : checkAdjZ32 1847 orb16Adj_17 = true := by decide
-private theorem orb16Ref_17 : dfsNoO byMax16 orb16Adj_17 6 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_17 : dfsNoO byMax16 orb16Adj_17 (14 - 8) 16 0 0 0 0 = true := by decide
 private def orb16Adj_18 : List Nat := [32930, 16465, 41128, 20564, 10282, 5141, 35338, 17669, 41600, 20800, 43168, 21584, 10792, 5396, 2698, 1349]
 private theorem orb16AdjOk_18 : checkAdjZ32 2875 orb16Adj_18 = true := by decide
-private theorem orb16Ref_18 : dfsNoO byMax16 orb16Adj_18 6 16 0 0 0 0 = true := by decide
+private theorem orb16Ref_18 : dfsNoO byMax16 orb16Adj_18 (14 - 8) 16 0 0 0 0 = true := by decide
 private def orb16AdjTable : Nat → List Nat
   | 439 => orb16Adj_0
   | 823 => orb16Adj_1
@@ -1226,7 +1225,7 @@ private def checkZ48StepFormula : Bool :=
     [1, 3].all fun da =>
       (List.finRange 8).all fun dc =>
         let t0 := encE48 e1
-        let g : Fin 32 := ⟨da * 8 + dc.val, by omega⟩
+        let g : Fin 32 := ⟨(da % 4) * 8 + dc.val, by omega⟩
         let t1 := Z4xZ8.mul t0 g
         let t2 := Z4xZ8.mul t1 g
         let t3 := Z4xZ8.mul t2 g
@@ -1248,7 +1247,6 @@ private theorem checkAdjZ48_sound (E O : Fin 16 → Bool) (S : Fin 32 → Bool) 
   unfold checkAdjZ48 at hchk
   have hpv := List.all_eq_true.mp hchk p (List.mem_range.mpr hp)
   have hqv := List.all_eq_true.mp hpv q.val (List.mem_range.mpr q.isLt)
-  dsimp only at hqv
   rw [hbit] at hqv
   simp only [↓reduceIte] at hqv
   obtain ⟨e1, he1, hany1⟩ := List.any_eq_true.mp hqv
@@ -1291,11 +1289,8 @@ private theorem checkAdjZ48_sound (E O : Fin 16 → Bool) (S : Fin 32 → Bool) 
     have h3 := List.all_eq_true.mp h2 ⟨dc, hdclt⟩ (List.mem_finRange _)
     simp only [Bool.and_eq_true, beq_iff_eq, bne_iff_ne, ne_eq] at h3
     obtain ⟨⟨⟨⟨⟨⟨⟨⟨ht1, ht2⟩, ht3⟩, d01⟩, d02⟩, d03⟩, d12⟩, d13⟩, d23⟩ := h3
-    have hda_le : da ≤ 3 := by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hda
-      rcases hda with rfl | rfl <;> omega
     let t0 : Fin 32 := encE48 ⟨e1, he1lt⟩
-    let g : Fin 32 := ⟨da * 8 + dc, by omega⟩
+    let g : Fin 32 := ⟨(da % 4) * 8 + dc, by omega⟩
     apply hfree
     refine ⟨t0, g, ?_, ?_, ?_, ?_, d01, d02, d03, d12, d13, d23⟩
     · rw [← hE ⟨e1, he1lt⟩]; exact hEe1
@@ -1305,37 +1300,37 @@ private theorem checkAdjZ48_sound (E O : Fin 16 → Bool) (S : Fin 32 → Bool) 
 
 private def orb28Adj_0 : List Nat := [256, 35328, 17408, 41472, 4096, 43008, 17408, 10752, 1, 138, 68, 162, 16, 168, 68, 42]
 private theorem orb28AdjOk_0 : checkAdjZ48 5943 orb28Adj_0 = true := by decide
-private theorem orb28Ref_0 : dfsNoO byMax28 orb28Adj_0 8 16 0 0 0 0 = true := by decide
+private theorem orb28Ref_0 : dfsNoO byMax28 orb28Adj_0 (17 - 9) 16 0 0 0 0 = true := by decide
 private def orb28Adj_1 : List Nat := [4352, 35328, 16384, 41472, 4352, 43008, 1024, 10752, 17, 138, 64, 162, 17, 168, 4, 42]
 private theorem orb28AdjOk_1 : checkAdjZ48 6003 orb28Adj_1 = true := by decide
-private theorem orb28Ref_1 : dfsNoO byMax28 orb28Adj_1 8 16 0 0 0 0 = true := by decide
+private theorem orb28Ref_1 : dfsNoO byMax28 orb28Adj_1 (17 - 9) 16 0 0 0 0 = true := by decide
 private def orb28Adj_2 : List Nat := [17664, 34816, 21760, 8704, 21504, 34816, 21760, 8704, 69, 136, 85, 34, 84, 136, 85, 34]
 private theorem orb28AdjOk_2 : checkAdjZ48 6045 orb28Adj_2 = true := by decide
-private theorem orb28Ref_2 : dfsNoO byMax28 orb28Adj_2 8 16 0 0 0 0 = true := by decide
+private theorem orb28Ref_2 : dfsNoO byMax28 orb28Adj_2 (17 - 9) 16 0 0 0 0 = true := by decide
 private def orb28Adj_3 : List Nat := [21760, 34816, 20736, 8704, 21760, 34816, 5376, 8704, 85, 136, 81, 34, 85, 136, 21, 34]
 private theorem orb28AdjOk_3 : checkAdjZ48 6105 orb28Adj_3 = true := by decide
-private theorem orb28Ref_3 : dfsNoO byMax28 orb28Adj_3 8 16 0 0 0 0 = true := by decide
+private theorem orb28Ref_3 : dfsNoO byMax28 orb28Adj_3 (17 - 9) 16 0 0 0 0 = true := by decide
 private def orb28Adj_4 : List Nat := [17664, 512, 20736, 34816, 21504, 8192, 5376, 34816, 69, 2, 81, 136, 84, 32, 21, 136]
 private theorem orb28AdjOk_4 : checkAdjZ48 6971 orb28Adj_4 = true := by decide
-private theorem orb28Ref_4 : dfsNoO byMax28 orb28Adj_4 8 16 0 0 0 0 = true := by decide
+private theorem orb28Ref_4 : dfsNoO byMax28 orb28Adj_4 (17 - 9) 16 0 0 0 0 = true := by decide
 private def orb28Adj_5 : List Nat := [17664, 8704, 20736, 32768, 21504, 8704, 5376, 2048, 69, 34, 81, 128, 84, 34, 21, 8]
 private theorem orb28AdjOk_5 : checkAdjZ48 7091 orb28Adj_5 = true := by decide
-private theorem orb28Ref_5 : dfsNoO byMax28 orb28Adj_5 8 16 0 0 0 0 = true := by decide
+private theorem orb28Ref_5 : dfsNoO byMax28 orb28Adj_5 (17 - 9) 16 0 0 0 0 = true := by decide
 private def orb28Adj_6 : List Nat := [256, 35328, 17408, 41472, 4096, 43008, 17408, 10752, 1, 138, 68, 162, 16, 168, 68, 42]
 private theorem orb28AdjOk_6 : checkAdjZ48 10039 orb28Adj_6 = true := by decide
-private theorem orb28Ref_6 : dfsNoO byMax28 orb28Adj_6 8 16 0 0 0 0 = true := by decide
+private theorem orb28Ref_6 : dfsNoO byMax28 orb28Adj_6 (17 - 9) 16 0 0 0 0 = true := by decide
 private def orb28Adj_7 : List Nat := [4352, 35328, 16384, 41472, 4352, 43008, 1024, 10752, 17, 138, 64, 162, 17, 168, 4, 42]
 private theorem orb28AdjOk_7 : checkAdjZ48 10099 orb28Adj_7 = true := by decide
-private theorem orb28Ref_7 : dfsNoO byMax28 orb28Adj_7 8 16 0 0 0 0 = true := by decide
+private theorem orb28Ref_7 : dfsNoO byMax28 orb28Adj_7 (17 - 9) 16 0 0 0 0 = true := by decide
 private def orb28Adj_8 : List Nat := [256, 35328, 16384, 41472, 4096, 43008, 1024, 10752, 1, 138, 64, 162, 16, 168, 4, 42]
 private theorem orb28AdjOk_8 : checkAdjZ48 13111 orb28Adj_8 = true := by decide
-private theorem orb28Ref_8 : dfsNoO byMax28 orb28Adj_8 8 16 0 0 0 0 = true := by decide
+private theorem orb28Ref_8 : dfsNoO byMax28 orb28Adj_8 (17 - 9) 16 0 0 0 0 = true := by decide
 private def orb28Adj_9 : List Nat := [256, 35328, 17408, 41472, 4096, 43008, 17408, 10752, 1, 138, 68, 162, 16, 168, 68, 42]
 private theorem orb28AdjOk_9 : checkAdjZ48 14135 orb28Adj_9 = true := by decide
-private theorem orb28Ref_9 : dfsNoO byMax28 orb28Adj_9 7 16 0 0 0 0 = true := by decide
+private theorem orb28Ref_9 : dfsNoO byMax28 orb28Adj_9 (17 - 10) 16 0 0 0 0 = true := by decide
 private def orb28Adj_10 : List Nat := [4352, 35328, 16384, 41472, 4352, 43008, 1024, 10752, 17, 138, 64, 162, 17, 168, 4, 42]
 private theorem orb28AdjOk_10 : checkAdjZ48 14195 orb28Adj_10 = true := by decide
-private theorem orb28Ref_10 : dfsNoO byMax28 orb28Adj_10 7 16 0 0 0 0 = true := by decide
+private theorem orb28Ref_10 : dfsNoO byMax28 orb28Adj_10 (17 - 10) 16 0 0 0 0 = true := by decide
 private def orb28AdjTable : Nat → List Nat
   | 5943 => orb28Adj_0
   | 6003 => orb28Adj_1
