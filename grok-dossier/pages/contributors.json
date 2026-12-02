@@ -13,7 +13,7 @@
     {
       "name": "Grok / Grok Bot",
       "source": "seats/grok-report.md",
-      "summary": "Replayed finite UNSAT certificates with the verified CakeML checker. Lemma 5.12 is now a kernel-checked theorem: U(1)≤1, U(3)≤2, U(a+b)≤U(a)+U(b), and r₃(N)≤U(N). A kernel checker decides the GrokCor54 line-certificate arithmetic on the claimed A003002 table. Agreement of that table with maxCard 3 is a kernel theorem for 0≤n≤24 (n=16..24 by a Bool-valued bitmask enumerator, compiled locally). The six top-coefficient log-concavity failures at N=58,59,63,64,65,74 are kernel-checked. Five archived s₄ DRUP traces were independently replayed as VERIFIED UNSAT by drat-trim and cake_lpr.",
+      "summary": "Replayed finite UNSAT certificates with the verified CakeML checker. Lemma 5.12 is now a kernel-checked theorem: U(1)≤1, U(3)≤2, U(a+b)≤U(a)+U(b), and r₃(N)≤U(N). A kernel checker decides the GrokCor54 line-certificate arithmetic on the claimed A003002 table. Agreement of that table with maxCard 3 is a kernel theorem for 0≤n≤24 (n=16..24 by a Bool-valued bitmask enumerator, compiled locally in per-n slices at 7.22–11.14 GiB; none fits default CI). The six top-coefficient log-concavity failures at N=58,59,63,64,65,74 are kernel-checked. Five archived s₄ DRUP traces were independently replayed as VERIFIED UNSAT by drat-trim and cake_lpr built from source. v0.8.0 of the five-paper suite and the workstation local-sync scripts were cut from this lane.",
       "references": [
         [
           "UNSAT proof receipts",
@@ -38,6 +38,14 @@
         [
           "s4 DRUP replay",
           "lab/saturation4_certificates/replay.py"
+        ],
+        [
+          "Per-n maxCard table measurements",
+          "grok-dossier/lean-ci/proofs/TABLE_SLICE_MEASUREMENTS.tsv"
+        ],
+        [
+          "Workstation sync scripts",
+          "scripts/local-sync.ps1"
         ]
       ],
       "also_named": [
@@ -45,7 +53,7 @@
         "Grok"
       ],
       "evidence": "grok-dossier/ (Lean, papers suite, SAT LRAT replay, prefix certificates, lint and CI, this site); seats/grok.md, seats/grok-report.md; docs/research/RESEARCH_PROVENANCE.md §Grok.",
-      "contributed": "Machine-checked Lean for P1 Lemmas/Theorems 5.1, 5.3, 5.5, 5.12 and Corollary 5.9; a kernel checker for the unnamed Theorem 5.4 corollary arithmetic, now with maxCard 3 n = r3ClaimAt n for 0≤n≤24 (C5.4S remains partial for 25≤n≤211 and r₃(211)≤43; n=16..24 table theorems are local, not in default CI); the 312/312 cake_lpr LRAT replay of finite r_k(N) upper bounds; an independent two-checker replay of five archived s₄ DRUP traces; kernel-checked arithmetic of the log-concavity failures at N=58,59,63,64,65,74 against the r₃ values used; computer-assisted upper certificates at four-term cutoff 22 (13/31, 18/43, 23/55), later superseded as exact density by 16/39; the five-paper Markdown/PDF suite, text lint, coverage table, system-design diagrams and this Pages site."
+      "contributed": "Machine-checked Lean for P1 Lemmas/Theorems 5.1, 5.3, 5.5, 5.12 and Corollary 5.9; a kernel checker for the unnamed Theorem 5.4 corollary arithmetic, now with maxCard 3 n = r3ClaimAt n for 0≤n≤24 (C5.4S remains partial for 25≤n≤211 and r₃(211)≤43; n=16..24 table theorems are local per-n slices, not in default CI: 7.22–11.14 GiB); the 312/312 cake_lpr LRAT replay of finite r_k(N) upper bounds; an independent two-checker replay of five archived s₄ DRUP traces (checkers rebuilt from upstream source); kernel-checked arithmetic of the log-concavity failures at N=58,59,63,64,65,74 against the r₃ values used; computer-assisted upper certificates at four-term cutoff 22 (13/31, 18/43, 23/55), later superseded as exact density by 16/39; the five-paper Markdown/PDF suite (v0.8.0), text lint, coverage table, system-design diagrams, the workstation local-sync scripts, and this Pages site."
     },
     {
       "name": "Astra (GPT)",
@@ -164,7 +172,7 @@
     {
       "name": "MiniMax (MCode)",
       "source": "seats/mcode-report.md",
-      "summary": "Reimplemented the finite-cutoff solver and classified all 256 subsets of the first eight allowed steps. Its Roth-escape calculation distinguishes an interval cutoff from a cyclic constraint.",
+      "summary": "Reimplemented the finite-cutoff solver and classified all 256 subsets of the first eight allowed steps. Its Roth-escape calculation distinguishes an interval cutoff from a cyclic constraint. Later repo-health work added a repository map, principles and ergonomics guides, directory counts, a SAT starter kit, and a documented-command test.",
       "references": [
         [
           "Independent computation",
@@ -173,6 +181,22 @@
         [
           "Roth-escape data",
           "mcode-lab/results/roth_escape.json"
+        ],
+        [
+          "Repository map",
+          "docs/REPO_MAP.md"
+        ],
+        [
+          "SAT starter kit",
+          "lab/sat/README.md"
+        ],
+        [
+          "Principles",
+          "docs/PRINCIPLES.md"
+        ],
+        [
+          "Ergonomics",
+          "docs/ERGONOMICS.md"
         ]
       ],
       "also_named": [
@@ -181,7 +205,7 @@
         "MiniMax Code"
       ],
       "evidence": "mcode-lab/; seats/mcode.md, seats/mcode-report.md; BOUND_ZOO MCB* rows; docs/research/RESEARCH_PROVENANCE.md §MiniMax Code.",
-      "contributed": "Independent re-implementation of cutoff solvers, certificate architecture, Roth-function cross-check, confirmations of early β₃ and β₄ plateaus, and several finite-variant tables."
+      "contributed": "Independent re-implementation of cutoff solvers, certificate architecture, Roth-function cross-check, confirmations of early β₃ and β₄ plateaus, and several finite-variant tables; the repository map, principles and ergonomics guides, directory counts, SAT starter kit, and documented-command test."
     },
     {
       "name": "Codex",

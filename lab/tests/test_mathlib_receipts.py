@@ -44,10 +44,15 @@ class MathlibReceiptTests(unittest.TestCase):
         self.assertIn("grok-dossier/lean-ci/proofs/GrokFixedIndex.lean", self.sources)
         self.assertIn("docs/research/HistoricalFindings.lean", self.sources)
         # Local high-memory table theorems are kernel-checked off CI.
-        # A single n=16 decide peaked at 7.3 GiB RSS (1 Dec 2026, US Pacific);
-        # n=16..24 together peaked at 12.0 GiB, above the 7 GiB ubuntu-24.04 runner.
+        # Per-n slices peaked at 7.22 GiB (n=16) through 11.14 GiB (n=24) on
+        # 1 Dec 2026, US Pacific; n=16..24 together peaked at 12.0 GiB. None
+        # is under the ~5 GiB CI target (Mathlib load already ~7 GiB).
         local_highmem = {
             "grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable.lean",
+            *[
+                "grok-dossier/lean-ci/proofs/GrokMaxCardEnumTable%d.lean" % n
+                for n in range(16, 25)
+            ],
         }
         proof_sources = {p.relative_to(ROOT).as_posix() for p in (CI / "proofs").glob("*.lean")}
         wave_proofs = {p for p in self.sources if p.startswith("grok-dossier/lean-ci/proofs/")}

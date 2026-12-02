@@ -1,0 +1,17 @@
+# Per-n compiles of GrokMaxCardEnumTableN.lean on 1 December 2026 (US Pacific).
+# Lean 4.33.1 (lean-ci toolchain), formal-conjectures + Mathlib already cached.
+# Peak RSS is the process tree (lake env + lean). Wall time is wall-clock seconds.
+# Combined n=16..24 in one process previously: 184.4 s, 12.0 GiB.
+# Aggregator GrokMaxCardEnumTable.lean, loading the nine oleans: 7.5 s, 7.06 GiB.
+# Axioms for every theorem: propext, Classical.choice, Quot.sound. No sorry, no native_decide.
+# None of these slices is under the ~5 GiB CI target (Mathlib load already ~7 GiB).
+n	exit	wall_s	peak_gib
+16	0	8.4	7.22
+17	0	8.5	7.35
+18	0	12.7	7.51
+19	0	18.1	7.91
+20	0	19.6	8.16
+21	0	31.5	8.46
+22	0	58.4	10.13
+23	0	99.7	11.09
+24	0	99.7	11.14

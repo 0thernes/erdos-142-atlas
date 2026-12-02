@@ -15,8 +15,10 @@ grok-dossier/lean-ci/proofs/GrokSandwichLower.lean grok-dossier/lean-ci/proofs/G
 grok-dossier/lean-ci/proofs/GrokChallenges.lean"
 WAVE4="grok-dossier/lean-ci/proofs/GrokThm55.lean grok-dossier/lean-ci/proofs/GrokFixedIndex.lean docs/research/HistoricalFindings.lean"
 # Soundness of the n≥16 bitmask enumerator (imports WAVE2 GrokCor54). The
-# TableEq file GrokMaxCardEnumTable.lean is compiled locally only: decide
-# for n=16..24 peaked at 12.0 GiB RSS, above the 7 GiB ubuntu-24.04 runner.
+# TableEq files GrokMaxCardEnumTable.lean and GrokMaxCardEnumTable16..24.lean
+# are compiled locally only. Per-n decide peaked at 7.22..11.14 GiB RSS
+# (1 Dec 2026, US Pacific; TABLE_SLICE_MEASUREMENTS.tsv), and the combined
+# file at 12.0 GiB, all above the ~5 GiB target and the 7 GiB runner.
 WAVE5="grok-dossier/lean-ci/proofs/GrokMaxCardEnum.lean"
 FILES="$WAVE1 $WAVE2 $WAVE3 $WAVE4 $WAVE5"
 if [[ ${1:-} == --list ]]; then
