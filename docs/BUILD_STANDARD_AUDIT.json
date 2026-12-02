@@ -87,7 +87,7 @@
       "source": "auto",
       "applies": "always",
       "name": "Semantic version, tags and a single version source",
-      "detail": "VERSION 0.12.0 matches CHANGELOG and CITATION"
+      "detail": "VERSION 0.13.0 matches CHANGELOG and CITATION"
     },
     {
       "id": "A09",

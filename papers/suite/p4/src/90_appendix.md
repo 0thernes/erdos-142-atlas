@@ -1,11 +1,11 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `2854e750f59fabc6f5d100325f43374464575728`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `a13487c3b21300372182b083b42bb9b11869e974`. The source commit identifies the input artifacts for this rendering.
 
 **Register sources of every chart and table.**
 
 - `FINDINGS.tsv`  
-  `9228492f85081100acb402ddd2e82586746017ee194f2e8c011dd91d0628576f`
+  `751f48d35ecb83455b7c3246358bceba360d684b2023629bd85054af69bd5d81`
 - `BOUND_ZOO.csv`  
   `4c35b34e018ad03bb52668f0aea23469f61f59e09a7eec9db338ccf42fea726b`
 - `ZONES.csv`  
@@ -17,9 +17,9 @@ These SHA-256 values identify Git blob bytes at source commit `2854e750f59fabc6f
 - `seats/grok-google-ai-conflicts.tsv`  
   `244f50c971072d423370c9d4be94fa2215037bcfc98663bceb8cd732cccd4794`
 - `lab/out/coverage.csv`  
-  `dca6a74163771c1a4b35e230adb3929f636a06be451893b9fb65afa3fd49c8b7`
+  `188dbeb9bfbea74e9a2f00dc0a399f4dae563a54f2864f5e1398138d5aa80ade`
 - `lab/out/dedupe.json`  
-  `a4905fc681f63adba619b848c4478ba7aba7ab7071001f7aff53db1885f09aa1`
+  `cce10802765c154f95b01d89f2836d2a94c110b5212e07ff2950ee16d6f376e0`
 - `grok-dossier/beta_ladder/ladder.json`  
   `b51f740d10218a8cd5d734bc49dae55e7b457021ed861ca2bc8c188359f4697a`
 - `papers/suite/data/lc_table.json`  
@@ -30,6 +30,6 @@ These SHA-256 values identify Git blob bytes at source commit `2854e750f59fabc6f
 **Generator.**
 
 - `papers/suite/tools/suite_data.py`  
-  `154054e17c18f234dbb0f9ee3e2c93dc7adbfa3b420e5df518389ac40c08efad`
+  `1f358e334f1387d58abe7f49147ea66d4acb2c656664b853b4b9a3263143b259`
 
-**Build environment.** `pandoc 3.9`, `Tectonic 0.17.0`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.

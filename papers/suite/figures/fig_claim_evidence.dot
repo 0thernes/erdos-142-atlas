@@ -21,12 +21,18 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.6" -> "grok-dossier/lean-core/GrokFinite.lean";
 "T5.6" -> "lab/atlas_review_20261130/CyclicDensity.lean";
 "T5.6" -> "lean/FiniteFrontier.lean";
+"T5.6" -> "lean/RothEscapeD12.lean";
+"T5.6" -> "lean/RothEscapeD13.lean";
+"T5.6" -> "lean/StrictPrefixCertEngine.lean";
 "T5.6" -> "C++ certificate verifiers" [style=dashed];
-"P5.7" [fillcolor="#fdb863", label="P5.7 (partial)"];
+"P5.7" [fillcolor="#1b9e77", label="P5.7 (proved)"];
 "P5.7" -> "grok-dossier/lean-ci/proofs/GrokProp57.lean";
 "P5.7" -> "grok-dossier/lean-core/GrokFinite.lean";
 "P5.7" -> "lab/atlas_review_20261130/CyclicDensity.lean";
 "P5.7" -> "lean/RothEscape.lean";
+"P5.7" -> "lean/RothEscapeD12.lean";
+"P5.7" -> "lean/RothEscapeD13.lean";
+"P5.7" -> "lean/StrictPrefixCertEngine.lean";
 "P5.8" [fillcolor="#1b9e77", label="P5.8 (proved)"];
 "P5.8" -> "grok-dossier/lean-ci/proofs/GrokProp58.lean";
 "C5.9" [fillcolor="#1b9e77", label="C5.9 (proved)"];
@@ -76,6 +82,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.17" -> "neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean";
 "T5.17" -> "neon4-dossier/lean/Neon4Erdos142/ExactWitnesses.lean";
 "T5.17" -> "neon4-dossier/lean/Neon4Erdos142/Saturation.lean";
+"T5.17" -> "neon4-dossier/lean/Neon4Erdos142/SaturationAsymptotics.lean";
 "T5.18" [fillcolor="#1b9e77", label="T5.18 (proved)"];
 "T5.18" -> "neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean";
 "P5.19" [fillcolor="#1b9e77", label="P5.19 (proved)"];
@@ -84,6 +91,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "P5.20" -> "neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean";
 "P5.21" [fillcolor="#fdb863", label="P5.21 (partial)"];
 "P5.21" -> "lean/Order64Abelian.lean";
+"P5.21" -> "lean/Order64AbelianExt.lean";
 "P5.21" -> "lean/Order64LRAT.lean";
 "P5.21" -> "C++ certificate verifiers" [style=dashed];
 "P5.22" [fillcolor="#1b9e77", label="P5.22 (proved)"];
@@ -101,6 +109,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "E21" [fillcolor="#1b9e77", label="E21 (proved)"];
 "E21" -> "grok-dossier/lean-ci/proofs/GrokSaturation.lean";
 "E21" -> "grok-dossier/lean-ci/proofs/GrokThm517.lean";
+"E21" -> "neon4-dossier/lean/Neon4Erdos142/SaturationAsymptotics.lean";
 "E07" [fillcolor="#1b9e77", label="E07 (proved)"];
 "E10" [fillcolor="#1b9e77", label="E10 (proved)"];
 "E10" -> "grok-dossier/lean-ci/proofs/GrokConstants.lean";
@@ -171,13 +180,17 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lean/MaxCardHigherK.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/OppositeRegime.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64Abelian.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/Order64AbelianExt.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64LRAT.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/PSDSeparation.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/PSDSeparationTheory.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/RothEscape.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/RothEscapeD12.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/RothEscapeD13.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/SA2DualSoundness.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/SheraliAdams1.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/SheraliAdams1Certs.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/StrictPrefixCertEngine.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/StrictPrefixReduction.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/Base4Saturation.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/Base5Saturation4.lean" [shape=component, fillcolor="#e8f0fe"];
@@ -185,6 +198,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/Saturation.lean" [shape=component, fillcolor="#e8f0fe"];
+"neon4-dossier/lean/Neon4Erdos142/SaturationAsymptotics.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean" [shape=component, fillcolor="#e8f0fe"];
 "published analytic bounds
 (Kelley-Meka and O'Bryant)" [shape=cylinder, fillcolor="#f7f7f7"];}

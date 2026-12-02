@@ -131,7 +131,7 @@ no tracked file and is named with a count of zero.
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
 | `neon4-dossier` | evidence | 214 | 8,576,246 | another lane's claims, Lean project and paper |
 | `opus-dossier` | evidence | 35 | 278,406 | another lane's lab, vacuity proof and source captures |
-| `papers` | publication | 164 | 5,529,502 | the five-paper suite and the local-density paper |
+| `papers` | publication | 164 | 5,591,746 | the five-paper suite and the local-density paper |
 | `period19.py` | evidence | 1 | 1,989 | the exhaustive period check at cutoff 19 |
 | `plot_halves.py` | evidence | 1 | 2,266 | the figure generator |
 | `repo-checklist` | config | 11 | 282,657 | the Build Standard audit and its item-level results |
@@ -143,11 +143,11 @@ no tracked file and is named with a count of zero.
 | `research_notes` | evidence | 343 | 18,134,015 | the research notes of another lane, kept as written |
 | `scripts` | tooling | 64 | 828,638 | the generators, checkers and audit scripts |
 | `seats` | seat | 49 | 2,062,649 | one charter and report per contributing lane |
-| `site` | site | 21 | 1,346,502 | the GitHub Pages sources for the research dossier |
+| `site` | site | 21 | 1,348,406 | the GitHub Pages sources for the research dossier |
 | `tsotchke` | evidence | 33 | 554,874 | a vendored third-party tree, mapped but not modified |
 | `tsotchke_repos.py` | tooling | 1 | 632 | the script that maps the vendored third-party repositories |
 | `verify_halves.py` | evidence | 1 | 3,362 | the independent verifier of that experiment |
-| `white-paper` | publication | 19 | 12,611,763 | the canonical multi-format white-paper pack |
+| `white-paper` | publication | 19 | 12,622,463 | the canonical multi-format white-paper pack |
 
 ## Duplicate content
 
@@ -174,20 +174,20 @@ its own provenance. The groups below are the largest; the tree holds
 
 | Path | Bytes |
 |---|---:|
-| `white-paper/ERDOS_142_ATLAS.pdf` | 4,455,572 |
+| `white-paper/ERDOS_142_ATLAS.pdf` | 4,455,565 |
 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` | 3,922,246 |
 | `lab/cutoff22-future/cutoff22.ap4.xz` | 3,593,468 |
-| `white-paper/ERDOS_142_ATLAS.zip` | 3,087,493 |
+| `white-paper/ERDOS_142_ATLAS.zip` | 3,089,699 |
 | `lab/saturation4_certificates/proofs/s4-33-atmost-11-other.drup.gz` | 1,868,819 |
 | `erdos142-opus-computation/plateau_d19/out/run1/h_D19_p8_q27.u8.gz` | 1,556,102 |
 | `erdos142-opus-computation/plateau_d19/out/run2/h_D19_p8_q27.u8.gz` | 1,556,102 |
 | `research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv` | 1,476,618 |
-| `white-paper/ERDOS_142_ATLAS.xlsx` | 1,113,410 |
+| `white-paper/ERDOS_142_ATLAS.xlsx` | 1,115,467 |
 | `research_notes/Erdős 142 Opus research dossier/92_merge_log.csv` | 960,966 |
 | `lab/out/dedupe.json` | 912,030 |
 | `docs/research/interrupted-audit/rows.tsv` | 860,327 |
 | `LEAN_WILLS.md` | 850,907 |
 | `research_notes/Erdős 142 Opus research dossier/94_gaps_registry.csv` | 831,544 |
-| `white-paper/ERDOS_142_ATLAS.json` | 802,268 |
+| `white-paper/ERDOS_142_ATLAS.json` | 803,928 |
 
 Every top-level path is classified.

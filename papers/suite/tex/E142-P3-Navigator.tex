@@ -42,6 +42,8 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
 \newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
@@ -49,9 +51,6 @@
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -69,11 +68,15 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.12.0 — P3 Navigator and Companion}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.13.0 — P3 Navigator and Companion}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
   pdftitle={A Navigator to the Erdős \#142 Atlas: Contents{,} Index{,} Glossary{,} Notation and Summary},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
@@ -92,7 +95,7 @@ Notation and Summary}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P3 (atlas release v0.12.0)}
+\subtitle{Erdős \#142 Atlas paper series, P3 (atlas release v0.13.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{2 December 2026 (US Pacific, UTC−8)}
@@ -108,11 +111,11 @@ contains no new mathematics.
 This is the companion and entry point of the five-paper series on Erdős
 Problem \#142 and the multi-seat atlas that studies it
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
-release v0.12.0, build commit
-\texttt{2854e750f59fabc6f5d100325f43374464575728}). It contains no new
+release v0.13.0, build commit
+\texttt{a13487c3b21300372182b083b42bb9b11869e974}). It contains no new
 mathematics. It gives an executive summary of the whole series; a
 reading guide; the contents of all five papers, generated from their
-sources; a map of the repository (2,233 tracked files); a glossary and a
+sources; a map of the repository (2,232 tracked files); a glossary and a
 table of notation; a subject index generated from the paper sources; and
 the series' conclusions. Erdős \#142 is open. The atlas does not solve
 it and does not claim to; its contribution is a careful consolidation of
@@ -153,9 +156,9 @@ Whether the normalized defect exponent converges remains open {[}P1,
 \textbf{What the atlas is.} A public repository in which several AI
 ``seats'' (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI
 search and others) and one human maintainer recorded what they found
-about \#142. At this release it holds 616 findings rows, a bound zoo of
+about \#142. At this release it holds 617 findings rows, a bound zoo of
 146 entries, 80 research zones, 88 portals to related problems, 53
-distinct conflicts between seats, and 632 commits.
+distinct conflicts between seats, and 634 commits.
 
 \textbf{What the atlas establishes.} The exact bounded-difference
 densities reach \(D=51\) for three terms, \(D=26\) for four terms and
@@ -226,7 +229,7 @@ P1 & Main White Paper (edition 3.5) & the problem, the frontier, every
 result with its evidence label, novelty, errata, open questions & 37
 pp. \\
 P2 & Methods, Verification and Audit Dossier & how each claim was
-produced, tested, certified and can be falsified or reproduced & 19
+produced, tested, certified and can be falsified or reproduced & 20
 pp. \\
 P3 & Navigator (this paper) & contents, repository map, glossary,
 notation, index, summary & 8 pp. \\
@@ -395,8 +398,8 @@ P5 & 7 & Conclusion \\
 
 \section{Map of the repository}\label{map-of-the-repository}
 
-The repository has 2,233 tracked files at build commit
-\texttt{2854e750f59fabc6f5d100325f43374464575728}. Table 3 counts them
+The repository has 2,232 tracked files at build commit
+\texttt{a13487c3b21300372182b083b42bb9b11869e974}. Table 3 counts them
 by top-level directory; Table 4 names the files a reader is most likely
 to need. P4 describes how they relate.
 
@@ -430,7 +433,7 @@ files
 \texttt{neon4-\allowbreak{}dossier} & 214 \\
 \texttt{papers} & 164 \\
 \texttt{(root files)} & 77 \\
-\texttt{lean} & 66 \\
+\texttt{lean} & 65 \\
 \texttt{docs} & 64 \\
 \texttt{scripts} & 64 \\
 \texttt{seats} & 49 \\
@@ -672,9 +675,9 @@ complete for the listed terms but blind to synonyms not in the pattern
 (\texttt{tools/\allowbreak{}navigator.\allowbreak{}py}).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2251}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3055}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2281}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3060}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2279}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1166}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1046}}@{}}
 \caption{Subject index: the numbered sections of each paper whose text
@@ -727,7 +730,7 @@ Sherali--Adams (SA) & 3, 4, 5.4, 6.3, 7, 8.3, 8.5, 8.8, 9, 10, 11.1,
 11.2 \ldots{} & 3.1, 4.1, 4.2, 4.4, 5.1, 6, 7.3 & · & 1.1, 4 \\
 Lasserre /\allowbreak{} PSD lift & 3, 5.4, 6.3, 7, 8.8, 10, 11.1, 11.2 &
 4.1, 4.2, 6 & · & 1.1 \\
-strict-prefix method & 5.1, 6.1, 10, 11.2 & 4.1, 5.1 & · & 1.2 \\
+strict-prefix method & 5.1, 5.2, 6.1, 10, 11.2 & 4.1, 5.1 & · & 1.2 \\
 certificate & 1.4, 4, 5.1, 5.2, 5.4, 5.6, 5.8, 6.1, 6.3, 7, 8.5, 8.6
 \ldots{} & 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 \ldots{} &
 3.1, 3.2 & 1.1 \\
