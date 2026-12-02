@@ -155,6 +155,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "B3.23U" -> "lean/Cutoff23Plateau.lean";
 "B3.23U" -> "C++ certificate verifiers" [style=dashed];
 "RKFIN" [fillcolor="#fdb863", label="RKFIN (partial)"];
+"RKFIN" -> "lean/GrokMaxCardBitFast49.lean";
 "RKFIN" -> "lean/GrokMaxCardBitmaskExtTable.lean";
 "RKFIN" -> "lean/LeanLRAT.lean";
 "RKFIN" -> "lean/LratSoundness.lean";
@@ -202,6 +203,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lean/Exponent4GroupBound.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/FiniteFrontier.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/GeneralCompression.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/GrokMaxCardBitFast49.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/GrokMaxCardBitmaskExtTable.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/HeisenbergH5.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/HigherCutoffsFrontier.lean" [shape=component, fillcolor="#e8f0fe"];

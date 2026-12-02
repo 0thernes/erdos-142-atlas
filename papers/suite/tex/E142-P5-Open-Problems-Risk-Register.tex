@@ -42,15 +42,15 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
-\usepackage{caption}
-\captionsetup[table]{skip=6pt}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
 \newsavebox\pandoc@box
@@ -83,17 +83,13 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.14.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.15.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
-  pdftitle={Open Problems{,} Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
+  pdftitle={Open Problems, Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -110,7 +106,7 @@ Atlas: A Research Agenda}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.14.0)}
+\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.15.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{2 December 2026 (US Pacific, UTC−8)}
@@ -130,7 +126,7 @@ studies it, and turns it into a research agenda. It has two halves. The
 mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
-the atlas's error and issue register at release v0.14.0: 33 sweep items,
+the atlas's error and issue register at release v0.15.0: 33 sweep items,
 34 consolidated errata, 53 distinct conflicts, 648 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
@@ -147,6 +143,7 @@ register; Erdős problems; arithmetic progressions; research integrity.
 \end{abstract}
 
 {
+\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -161,11 +158,11 @@ assessment of what an answer would change and a first step. ``Impact''
 is a judgement, not a measurement.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0455}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0531}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2674}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1744}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4396}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0454}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0524}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1721}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4435}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -233,38 +230,37 @@ via 5-kernel
 \texttt{sa2\_\allowbreak{}full\_\allowbreak{}six\_\allowbreak{}thirteenths} \\
 B & Q2 & is \(\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P\)
 for \(D\ge13\)? & would reduce the ladder to cyclic caps & confirmed
-through \(D=64\) by exact \(\beta_3(52\text{--}64)=14/65\)
-(\texttt{lab/\allowbreak{}cutoff52-\allowbreak{}64/\allowbreak{}},
-\texttt{lean/\allowbreak{}Cutoff52Plateau.\allowbreak{}lean}); general
-proof and \(D\ge65\) remain open \\
+through \textbf{\(D=84\)} by exact \(\beta_3(52\text{--}64)=14/65\),
+\(\beta_3(65\text{--}68)=14/69\), \(\beta_3(69\text{--}84)=1/5\)
+(\texttt{lean/\allowbreak{}Cutoff52Plateau.\allowbreak{}lean},
+\texttt{lean/\allowbreak{}Cutoff65Plateau.\allowbreak{}lean},
+\texttt{lean/\allowbreak{}Cutoff69Plateau.\allowbreak{}lean}); general
+proof and \(D\ge85\) remain open \\
 B & Q9 & infinitely many failures of top-coefficient log-concavity? &
 structural fact about AP-free families & \textbf{extended through
 \(N=100\) (triple-verified C++/\allowbreak{}Zig/\allowbreak{}Rust,
-closing OI24) plus new dual-verified failure at jump \(N=104\)}
+closing OI24) plus new quadruple-corroborated failure at jump \(N=104\)}
 (\(r_3(104)=28\), \(268^2=71{,}824<76{,}618\), \(\rho=0.9374\)); next:
 jump points \(N\ge111\) \\
 B & Q15 & a non-vacuous formal statement of \#142 accepted upstream &
 makes the problem formally well posed & revise the patch in
 \texttt{neon4-\allowbreak{}dossier/\allowbreak{}upstream-\allowbreak{}proposal/\allowbreak{}} \\
-C & Q3, Q4 & \(\beta_3(52\text{--}64)\), \(\beta_4(27\text{--}34)\),
+C & Q3, Q4 & \(\beta_3(52\text{--}84)\), \(\beta_4(27\text{--}34)\),
 \(\beta_5(25\text{--}26)\), and \(\beta_6(7\text{--}11)\) &
-bounded-difference densities & \textbf{Q3, Q4a, and \(k=6\) through
-\(D=10\) closed (\texttt{computer-\allowbreak{}assisted} + 5-kernel
-Lean):} \(\beta_3(52\text{--}64)=14/65\) (sharp intercept 466;
-\texttt{lab/\allowbreak{}cutoff52-\allowbreak{}64/\allowbreak{}},
-\texttt{Cutoff52Plateau}), \(\beta_4(27\text{--}34)=2/5\) (sharp
-intercept 32;
-\texttt{lab/\allowbreak{}cutoff27-\allowbreak{}34/\allowbreak{}},
-\texttt{Cutoff27Plateau}), and
-\(\beta_6(7\text{--}10)=28/41, 277/412, 75/112, 17/26\)
-(\texttt{lab/\allowbreak{}zig\_\allowbreak{}dflow\_\allowbreak{}frontier/\allowbreak{}},
+bounded-difference densities & \textbf{Q3 (through \(D=84\)), Q4a, and
+\(k=6\) through \(D=10\) closed (\texttt{computer-\allowbreak{}assisted}
++ 5/\allowbreak{}6-kernel Lean):} \(\beta_3(52\text{--}64)=14/65\),
+\(\beta_3(65\text{--}68)=14/69\), \(\beta_3(69\text{--}84)=1/5\)
+(\texttt{Cutoff52/\allowbreak{}65/\allowbreak{}69Plateau}),
+\(\beta_4(27\text{--}34)=2/5\) (\texttt{Cutoff27Plateau}), and
+\(\beta_6(7\text{--}10)=28/41, 277/412, 75/112, 17/26\) + constructive
+all-period cyclic ceiling \(\le 2/3\) (\texttt{RothEscapeCascade},
 \texttt{HigherCutoffsFrontier}); \textbf{Q4b tightened:}
 \(5/9\le\beta_5(25\text{--}26)\le 3/5\)
-(\texttt{lab/\allowbreak{}cutoff5-\allowbreak{}25/\allowbreak{}},
-\texttt{Cutoff5\_\allowbreak{}25}), and
-\(13/20\le\beta_6(11)\le 15/23\). Next open cutoffs: \(D=65\) (\(k=3\)),
-\(D=35\) (\(k=4\)), narrowing \([5/9,3/5]\) (\(k=5\)), and \(D=11\)
-(\(k=6\)). \\
+(\texttt{Cutoff5\_\allowbreak{}25}), and
+\(13/20\le\beta_6(11)\le 15/23\). Next open cutoffs: \textbf{\(D=85\)
+(\(k=3\))}, \(D=35\) (\(k=4\)), narrowing \([5/9,3/5]\) (\(k=5\)), and
+\(D=11\) (\(k=6\)). \\
 C & Q8 & \(L_2(n)\) for \(n\ge18\); rational \(L_2(17)=8\) & finite
 values & memory-bounded SDP on a larger machine \\
 C & Q10 & \(\lim s_3(N)/\sqrt N\); order of \(s_4(N)\) & saturation
@@ -392,10 +388,7 @@ Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Status
-of sweep items, errata and conflicts at this build; the dashed bars are
-the numbers not closed at v0.3.7. Source: register
-inputs.}]{figures/fig_register.pdf}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/fig_register.pdf}
 \caption{Status of sweep items, errata and conflicts at this build; the
 dashed bars are the numbers not closed at v0.3.7. Source: register
 inputs.}
@@ -410,7 +403,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/d7c63056e695222394642b54c52b8269c95606bc/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -1272,7 +1265,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{d7c63056e695222394642b54c52b8269c95606bc}. The source commit
+\texttt{3ee671df909fc595d5a2fe22958efb97ff00f552}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1311,7 +1304,8 @@ identifies the input artifacts for this rendering.
   \texttt{1f358e334f1387d58abe7f49147ea66d4acb2c656664b853b4b9a3263143b259}
 \end{itemize}
 
-\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
+\textbf{Build environment.}
+\texttt{pandoc 3.\allowbreak{}6.\allowbreak{}4},
 \texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
 \texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
 \texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with

@@ -5,10 +5,10 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 | `lab` | 488 |
 | `research_notes` | 343 |
 | `erdos142-opus-computation` | 304 |
-| `grok-dossier` | 293 |
+| `grok-dossier` | 304 |
 | `neon4-dossier` | 250 |
 | `papers` | 168 |
-| `lean` | 108 |
+| `lean` | 117 |
 | `(root files)` | 77 |
 | `docs` | 65 |
 | `scripts` | 65 |
