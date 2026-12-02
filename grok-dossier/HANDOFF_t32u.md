@@ -42,7 +42,7 @@ Nothing is claimed. Inventory row `R3_212` was refreshed:
 - 30 Nov–1 Dec 2026: kissat and CaDiCaL UNKNOWN after a 14400 s limit on `r3_212_44.cnf`.
 - 2 Dec 2026: kissat `--unsat` on `r3_212_44_sb.cnf` (endpoint units `x_1`, `x_212` from `r_3(211)=43` plus existing reflection SB) returned `s UNKNOWN` after 7193.15 s (started 06:20:47 PST, ended about 08:20 PST; RSS 54 MB). The incomplete DRAT was deleted, not archived.
 - A 128-cube `march_cu` split of that SB instance is a tautological cover (`cover.cnf` is exactly the 128 negated cubes; `cake_lpr`: `s VERIFIED UNSAT` on `cover.lrat`). SHA-256: `cover.cnf=456d29cc72edcbd2d222e0084faec8c9bc90e15d022a0f070b9efea62334c005`, `cover.lrat=7f48538e814b24d604ecb38b0fd6b9f205c76ecba71f36ed5a515243f1ae4fe9`, `r3_212_44_sb.cnf=411c4be14ee53cd2343bba7c12998928d48d90b274b4d5578c11a85c64c958ef`, `march_cubes.icnf=353491fc3a08052d913e986454907d8d183a37d0e64eb3bfe3fbfb2046ed800f`.
-- A time-boxed cube-and-conquer farm on those cubes (deadline 11:40 AM PST) was **pending** when this was written; this seat did not inspect it.
+- A time-boxed cube-and-conquer farm on those cubes (deadline 11:40 AM PST) was pending when this section was first written. Its outcome is in §7.
 
 ## 4. β₃ upper Lean schema
 
@@ -60,3 +60,8 @@ Grok coverage (`coverage.tsv`, `COVERAGE.md`, regenerated `papers/suite/generate
 - Other-lane CI: no visible Actions runs on `8e2ede5`; `grok-papers-check` / white-paper / lab failures on the v0.11.0 wave.
 - Mathlib `maxCard` bridge across 4.33.1 vs 4.35.0 remains a will.
 - #142 remains open.
+
+## 7. Cube-and-conquer outcome (collected 12:00 PM PST, 2 Dec 2026)
+
+The hybrid farm ended at 11:55:28 PST. Of 128 cubes, 7 (cubes 0–6) were attempted and each returned UNKNOWN at the 9,567 s per-cube limit; the other 121 were skipped after the 11:40 AM PST deadline (about 929 s past). UNSAT 0, SAT 0, verified proofs 0. Parallel DRAT logging was not used because a 7-wide DRAT farm grew about 2.2 MB/s per job and was aborted at 09:00:19 PST to protect disk. `base_sha256` `411c4be14ee53cd2343bba7c12998928d48d90b274b4d5578c11a85c64c958ef`, `cubes_sha256` `353491fc3a08052d913e986454907d8d183a37d0e64eb3bfe3fbfb2046ed800f`. At 12:01 PM PST no kissat or CaDiCaL process was running, the work directory was empty, and no DRAT/LRAT file other than the 4,995-byte `cover.lrat` remained under the SAT notes (the 7.4 GB DRAT from the 2 h run was deleted earlier). `R3_212` stays **unchecked / open**. Receipts: `grok-dossier/lab/r3_212/cnc-20261202/`.
+

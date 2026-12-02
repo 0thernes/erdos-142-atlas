@@ -1,0 +1,5 @@
+# Excerpt of r3_212_44_sb.kissat.log (kissat --unsat, 2 Dec 2026, US Pacific start 06:20:47 PST). Full log not archived (335,474 bytes).
+s UNKNOWN
+c maximum-resident-set-size:         56799232 bytes         54 MB
+c process-time:                     1h 59m 53s            7193.15 seconds
+c exit 0
