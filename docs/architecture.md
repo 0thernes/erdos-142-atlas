@@ -24,6 +24,8 @@ flowchart TD
 | Computational lab | Interval data, state graphs, periodic constructions and certificate files. Each experiment declares which differences and boundary convention it uses. | [Lab entry point](../lab/analysis.py) · [Independent MCode verifier](../mcode-lab/probe/mcode_verify.py) |
 | Formal proofs | A Lean theorem quantifies over the objects in its type. Hypotheses and printed axiom reports identify any external inputs or open dependencies. | [Lean project](../lean/README.md) · [Frontier replay](../scripts/verify_frontier_lean.py) |
 | Claim register and graph | The table generator writes the four root registers. The graph computes support relationships, conflicts and coverage. Distinct constraint families can have the same numerical value. | [Table generator](../scripts/gen_tables.py) · [Graph implementation](../lab/dedupe.py) · [Published claims](../CLAIMS.md) |
+| Seat registers and the disposition ledger | A seat keeps its own evidence and its own register. The projection puts it in the canonical schema without editing the seat's files, and the ledger gives every recorded open row a move. A row that the canonical register also carries names that identifier, so the lanes stay visible side by side. | [Projection](../scripts/opus_register.py) · [Projected registers](../seats/opus/GAPS.tsv) · [Disposition ledger](../LEAN_WILLS.md) |
+| Lean source index | A static scan reads every Lean file with the same lexer the fence audit uses, so the index and the CI gate cannot disagree about what counts as code. It reports what the tree contains; it does not re-run the kernel. | [Index generator](../scripts/lean_index.py) · [Index](../docs/LEAN_INDEX.md) · [Fence table](../docs/LEAN_FENCE.tsv) |
 | Working edition | The builder combines the current registers and the chapters listed in its source manifest. The independent verifier checks structured exports, chapter text, equations and ZIP membership. | [Chapter manifest](../scripts/white_paper_sources.json) · [Edition verifier](../scripts/verify_academic_pack.py) |
 | Companion papers | The five volumes declare the Git revision supplying their research inputs. Their printed artifact digests and page counts can be checked together. | [Series guide](../papers/suite/README.md) · [Appendix verifier](../papers/suite/tools/verify_appendices.py) |
 | Whole-tree inventory | A pinned scan reads Git blobs. A working scan includes tracked paths and visible untracked files. Both identify the exact bytes and the type of check each file received. | [Audit results](../AUDIT_REVIEW.md) · [Per-file inventory](../AUDIT_INVENTORY.csv) · [Compiler and typesetting checks](research/LANGUAGE_CHECKS.md) |
@@ -34,10 +36,15 @@ Run these commands from the root of a full-history checkout with Python 3.12. Th
 
 ```sh
 python -B scripts/gen_tables.py
+python -B scripts/opus_register.py
 python -B lab/dedupe.py
 python -B scripts/make_standard_docs.py --claims-and-data
+python -B scripts/lean_wills.py --check
+python -B scripts/lean_index.py
+python -B scripts/directory_counts.py --check
 python -B -m unittest discover -s lab/tests
-python -B scripts/verify_academic_pack.py . --require-zip
+python -B site/build_site.py --check
+python -B scripts/verify_academic_pack.py . --require-zip --strict-current
 python -B papers/suite/tools/verify_appendices.py --pdf
 python -B scripts/audit_inventory.py --ref HEAD --documents --out-dir .tmp/source-audit
 ```

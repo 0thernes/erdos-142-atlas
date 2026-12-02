@@ -100,6 +100,12 @@ jobs:
         run: python -B scripts/lint_math_prose.py --check
       - name: Enforce the disposition ledger
         run: python -B scripts/lean_wills.py --check
+      - name: Run the SAT starter kit and the static indexes
+        run: |
+          python -B -m unittest discover -s lab/sat -v
+          python -B lab/sat/smoke.py
+          python -B scripts/directory_counts.py --check
+          python -B -m unittest discover -s scripts -p test_documented_commands.py
       - name: Run tests
         run: python -m unittest discover -s lab/tests -v
       - name: Replay all COMB-042 supports, five observables and original measurements

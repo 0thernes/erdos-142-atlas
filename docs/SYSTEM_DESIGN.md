@@ -4,22 +4,22 @@ Grok seat, round 5, 30 November 2026 (US Pacific). This page holds diagrams only
 
 ## 1. Directory layout
 
-The counts are tracked files per top-level directory at the round-5 build (`git ls-files`).
+The diagram shows the structure. The sizes are generated from the Git index by `scripts/directory_counts.py` and live in [the directory count table](DIRECTORY_COUNTS.md), so they cannot drift from the tree they describe.
 
 ```mermaid
 flowchart LR
   R["erdos-142-atlas"]
-  R --> A["Canonical atlas<br/>ATLAS.md, CLAIMS.md, FINDINGS.tsv,<br/>BOUND_ZOO.csv, ZONES.csv, PORTALS.csv"]
-  R --> L["lab/ (258)<br/>experiments, verifiers, tests"]
-  R --> S["seats/ (46)<br/>one findings file per seat"]
-  R --> D["Seat dossiers<br/>grok-dossier/ (221), neon4-dossier/ (109),<br/>opus-dossier/, mcode-lab/, google-ai-search/"]
-  R --> P["papers/ (155)<br/>suite/ P1-P5, local-density/"]
-  R --> W["white-paper/ (19)<br/>academic edition, 10 formats plus ZIP"]
-  R --> LN["lean/ (14)<br/>Lake project: cutoff window, frontier"]
-  R --> SC["scripts/ (48)<br/>generators, gates, manifests"]
-  R --> DOC["docs/ (33)<br/>standard documents, notation, ADRs"]
+  R --> A["Canonical atlas<br/>ATLAS.md, CLAIMS.md, FINDINGS.tsv,<br/>BOUND_ZOO.csv, ZONES.csv, PORTALS.csv,<br/>LEAN_WILLS.md"]
+  R --> L["lab/<br/>experiments, verifiers, tests"]
+  R --> S["seats/<br/>one findings file per seat,<br/>seats/opus/ holds the Opus seat projection"]
+  R --> D["Seat dossiers<br/>grok-dossier/, neon4-dossier/,<br/>opus-dossier/, mcode-lab/, google-ai-search/"]
+  R --> P["papers/<br/>suite/ P1-P5, local-density/"]
+  R --> W["white-paper/<br/>academic edition, 10 formats plus ZIP"]
+  R --> LN["lean/<br/>Lake project: cutoff window, frontier"]
+  R --> SC["scripts/<br/>generators, gates, manifests"]
+  R --> DOC["docs/<br/>standard documents, notation, ADRs,<br/>LEAN_INDEX.md, LEAN_FENCE.tsv"]
   R --> PR["Prior work kept in place<br/>erdos142-opus-computation/, erdos142-codex-computation/,<br/>research_notes/, tsotchke/"]
-  R --> CI[".github/workflows/<br/>ci, grok-lean-core, grok-lean-mathlib,<br/>grok-papers-check, grok-novelty-gate"]
+  R --> CI[".github/workflows/<br/>ci, pages, grok-lean-core, grok-lean-mathlib,<br/>grok-papers-check, grok-novelty-gate, grok-certs"]
 ```
 
 ## 2. Data and claim pipeline
@@ -44,6 +44,14 @@ flowchart TD
   pdf --> va["verify_appendices.py --pdf<br/>verify_glyphs.py"]
   reg --> wp["scripts/build_white_paper.py"] --> wpo["white-paper/ edition"] --> vap["scripts/verify_academic_pack.py"]
   reg --> man["scripts/make_manifest.py"] --> m["MANIFEST.sha256,<br/>RELEASE_MANIFEST.sha256"]
+  seat["research_notes/ Opus seat registers<br/>94_gaps_registry.csv, 95_conflicts_register.csv,<br/>reconciled/LB_backlog.csv"] --> orp["scripts/opus_register.py<br/>projection into the canonical schema"] --> oreg["seats/opus/GAPS.tsv,<br/>CONFLICTS.tsv, LEAN_BACKLOG.tsv"]
+  reg --> lw["scripts/lean_wills.py<br/>disposition ledger"]
+  oreg --> lw
+  lw --> lwm["LEAN_WILLS.md<br/>every recorded open row carries a move"]
+  lwm --> site["site/build_site.py<br/>dossier and front page"]
+  site --> pg["pages workflow<br/>GitHub Pages artifact"]
+  lf["every .lean file in the tree"] --> li["scripts/lean_index.py<br/>static scan, shared lexer"] --> lidx["docs/LEAN_INDEX.md,<br/>docs/LEAN_FENCE.tsv"]
+  dc["git ls-files"] --> dcc["scripts/directory_counts.py"] --> dct["docs/DIRECTORY_COUNTS.md"]
 ```
 
 ## 3. Claims to Lean and certificates
@@ -99,6 +107,11 @@ erDiagram
   PORTAL }o--|| ZONE : "adjacent to"
   ALEXACTION }o--o{ SWEEPITEM : unblocks
   LEANTHEOREM }o--o{ CLAIM : formalizes
+  SEATGAP }o--|| FINDING : "also carried as"
+  SEATCONFLICT }o--|| CONFLICT : "also carried as"
+  BACKLOGITEM }o--o{ LEANTHEOREM : "states as"
+  LEDGER }o--o{ FINDING : "gives a disposition"
+  LEDGER }o--o{ SEATGAP : "gives a disposition"
 ```
 
 ## 5. CI topology
@@ -112,7 +125,11 @@ flowchart LR
   push --> mlib["grok-lean-mathlib (optional, path-filtered)<br/>16 files in 4 dependency waves<br/>one receipt per file and the expected tamper diagnostic"]
   push --> pc["grok-papers-check (required)<br/>lint_text, check_numbers, no-sorry gate, coverage"]
   push --> ng["grok-novelty-gate (required)<br/>registers, novelty gate, beta ladder replay"]
+  push --> pg["pages<br/>rebuilds the site and the white-paper pack,<br/>assembles the artifact, deploys it"]
+  push --> ct["grok-certs<br/>certificate inventory and dual-certificate replay"]
 ```
+
+The `pages` workflow is separate from `ci` so that a deployment takes about a minute and does not wait behind the long CI run or be cancelled with it. Every workflow reports; none of them blocks a commit.
 
 ## 6. One command
 

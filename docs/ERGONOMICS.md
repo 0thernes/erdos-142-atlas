@@ -125,13 +125,13 @@ reader can check the encoding against one small case.
   most D. It is not the atlas's difference-bounded beta_k(D), and the two
   coincide only at D = 1.
 - The formal conjecture erdos_142 is vacuous until a formula class is fixed:
-  its answer is a placeholder, and the file also omits the hypothesis 3 <= k.
+  its answer is a placeholder, and the file also omits the hypothesis 3 ≤ k.
 - A bounded-period witness search is a lower-bound device. Widening it can
   never raise a certified optimum.
 - An evidence log is not a claim. A transcript, a scratch directory or a
   failed run records what happened; it does not establish a bound.
 - A small exact value is not the asymptotic. Do not fit an asymptotic to
-  N <= 211.
+  N ≤ 211.
 - The D-flow fit cannot discriminate: several exponents fit the same data
   equally well.
 
