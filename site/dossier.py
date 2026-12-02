@@ -512,13 +512,23 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
             raise ValueError(f"Missing constant ceiling in bound register row {zid}")
         return match.group(1)
 
+    def printed_constant(zid: str) -> str:
+        match = re.search(r"\(printed ([0-9]+\.[0-9]+)\)$", zrow(zid)["bound"])
+        if not match:
+            raise ValueError(f"Missing printed coefficient in bound register row {zid}")
+        return match.group(1)
+
+    strjker_natural = printed_constant("STR01")
+    strjker_binary = printed_constant("STR02")
+    strjker_coefficients = (f"Natural-log coefficient C′ ≈ {strjker_natural} "
+                            f"(base-2 coefficient C ≈ {strjker_binary})")
     natural_ceiling = constant_ceiling("ERB01")
     binary_ceiling = constant_ceiling("ERB02")
     k3_lower = [
         ["C = 2\u221a(2 ln 2) \u2248 2.354820", "Behrend 1946", "refereed", zlab("B010"), "literature", "B010"],
         ["C = 2\u221a(ln(24/7)) \u2248 2.220039", "Elsholtz\u2013Hunter\u2013Proske\u2013Sauermann (arXiv:2406.12290)", "accepted per author pages; unpublished", zlab("B008"), "literature", "B008"],
         ["any C &gt; 2\u221a(ln(250/73)) \u2248 2.219010", "555tery (Lean; credited to ChatGPT-6.2 on Cairn)", "GitHub; Cairn status \u201cproof unverified\u201d", zlab("B050"), "Astra (GPT) local Lean replay, same family as the credited author; constant recomputed in a Claude workflow", "B050"],
-        ["C = 2.219927", "Strjker (Zenodo 24664164; Claude and Gemini agents)", "software record; existential Lean v2", lab("reported"), "volume-to-constant arithmetic checked 1 Dec 2026 (Grok); construction not re-derived here", "STR01, STR02"],
+        [strjker_coefficients, "Strjker (Zenodo 24664164; Claude and Gemini agents)", "software record; existential Lean v2", zlab("STR01"), "volume-to-constant arithmetic checked 1 Dec 2026 (Grok); construction not re-derived here", "STR01, STR02"],
         [f"Natural-log coefficient C′ &lt; {natural_ceiling} (base-2 coefficient C &lt; {binary_ceiling})", "Elsholtz\u2013Roth, arXiv:2611.40206v1 (30 Nov 2026)", "preprint", zlab("ERB01"), "Lane E read the abstract and theorem statements and checked the conversion", "ERB01, ERB02"],
     ]
     rows3u = [[a, b, p, l, chk, '<code>%s</code>' % esc(i) if i.startswith(("B", "A")) else esc(i)] for a, b, p, l, chk, i in k3_upper]
@@ -569,7 +579,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["Raghavan v3 Theorem 1.4", "arXiv:2603.27045v3", "partly", "four printed slips confirmed; Lemmas 4.5\u20134.8 unchecked", "Claude reading"],
         ["K\u0131ral: clean (log N)<sup>1/6</sup>", "Zenodo 24643030, 28 Nov 2026", "partly", "repaired lemmas and bookkeeping re-derived", "in-family: Claude checked a Claude Code argument"],
         ["555tery: any C &gt; 2.219010", "GitHub b5741cbf, 27 Nov 2026", "partly", "statement fidelity; constant; 98,649 random triples, 0 violations; local Lean replay", "Astra (GPT) replay; Claude arithmetic"],
-        ["Strjker: C = 2.219927", "Zenodo 24664164, 29 Nov 2026", "partly", "exact volume; 13,833 overlap LPs; 25,345 triples, 0 violations", "Claude (authors include Claude agents)"],
+        ["Strjker: " + strjker_coefficients, "Zenodo 24664164, 29 Nov 2026", "partly", "exact volume; 13,833 overlap LPs; 25,345 triples, 0 violations", "Claude (authors include Claude agents)"],
         ["Pollard\u2013Codex: log<sub>2</sub> I<sub>k</sub>(n) = (1+o(1)) r<sub>k</sub>(n) on a log-density-one set", "Project Diderot, 27 Nov 2026", "partly", "elementary steps re-derived; container steps unchecked", "Claude reading of a Codex manuscript"],
         ['<span class="cd-new">New</span>Yang: counting k-AP-free subsets, <span class="cd-math">a<sub>k</sub>(n) = 2<sup>(1+o(1))r<sub>k</sub>(n)</sup></span> on a set of logarithmic density one (outlined application)', "arXiv:2611.39808v1, 29 Nov 2026", zrow("YAB01")["label"], "Lane E read the outlined application in §5.2, Theorem 5.2 (YAB01)", "none yet"],
         ['<span class="cd-new">New</span>Elsholtz\u2013Roth: natural-log constant &lt; 2.17035', "arXiv:2611.40206v1, 30 Nov 2026", zrow("ERB01")["label"], "Lane E checked the theorem statement and base conversion (ERB01, ERB02)", "none yet"],
