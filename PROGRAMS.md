@@ -7,7 +7,7 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 ## P1 — The D-flow decay (VOI H, cost M)
 
 **Question.** Does `log(1/β_k(D))` grow like `(log D)^{1/⌈log₂ k⌉}`?
-**Finite experiment.** Exact values for triples now reach cutoff 51. The recorded fits compare candidate powers on an initial segment. Repeated values on a plateau contribute no independent evidence for an asymptotic exponent. [Exact ladder and fits](lab/BETA_DECAY.md)
+**Finite experiment (updated v0.15.0).** Exact values now reach cutoff **84** for triples ($\beta_3(52\text{--}64)=14/65$, $\beta_3(65\text{--}68)=14/69$, $\beta_3(69\text{--}84)=1/5$; `Cutoff52Plateau.lean`, `Cutoff65Plateau.lean`, `Cutoff69Plateau.lean`), **34** for 4-APs ($\beta_4(27\text{--}34)=2/5$), **24** for 5-APs ($5/9\le\beta_5(25\text{--}26)\le 3/5$), and **10** for 6-APs ($13/20\le\beta_6(11)\le 15/23$; **118 additional exact entries** beyond Raff–Zeilberger 2009). The recorded fits compare candidate powers on an initial segment; repeated values on a plateau contribute no independent evidence for an asymptotic exponent. [Exact ladder and fits](lab/BETA_DECAY.md) · [Frontier addendum](papers/suite/FRONTIER-ADDENDUM.md)
 **Success criterion.** An eventual estimate with quantified error would distinguish candidate exponents. Finite residuals measure agreement only on the fitted cutoffs.
 **Failure.** The table grows too fast (state explosion) or the fit is unstable; record the obstruction.
 **Dependencies.** `erdos142-codex-computation/finite_range.py`; a faster max-plus/cycle-mean implementation; memory.
@@ -67,7 +67,8 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 ## P7 — LP/SDP hierarchy (VOI M, cost M)
 
 **Question.** What is the integrality gap of the level-1/2/3 Lasserre relaxation?
-**First experiment.** Solve the level-1 LP (linear, useless), then level-2/3 SDP for N≤20; compare to `r_3(N)`.
+**Status (v0.15.0).** The linear Sherali–Adams half is now proved across all rounds in 5/6-kernel zero-Mathlib Lean 4.35.0: $\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N$ (`SheraliAdamsBarrier.lean`), $\mathrm{SA}_t^{\mathrm{full}}(H_k(N))\ge\frac{k-1}{t+k}N$ (`SheraliAdamsHierarchyBarrier.lean`, `SAHierarchyBlindness.lean`), dual unconditional closures of P1 Theorem 5.13 (`SA2CertsKernel.lean`, `SA2FullCerts.lean`), and the 65-term TI-dual record $6/13\le\lim U_{\mathrm{full}}(N)/N\le 1137/2423\approx 0.469253$ (`Q6`). First-round PSD separation holds for all $N\ge 15$ (`PSDSeparation.lean`), and degree-4 Boolean Lasserre $L_2(N)$ is exact through $N=17$ with limit $<0.403162$ (`Lasserre2Cert.lean`). Fixed-level **Lasserre/SDP** linear-gap blindness (`Q7`) and $L_2(n)$ for $n\ge 18$ (`Q8`) remain open.
+**First experiment.** Extend memory-bounded level-2/3 SDP beyond $N=17$ and construct feasible PSD moment matrices for fixed level $t\ge 2$; compare to `r_3(N)`.
 **Success.** A new upper bound or a vanishing gap.
 **Failure.** The hierarchy is too large; the gap stays large.
 **Dependencies.** An SDP solver (cvxpy/MOSEK/SCS); small N.

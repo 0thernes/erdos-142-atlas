@@ -79,7 +79,7 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 ## D1 — Bounded-difference decay
 
 **Statement.** For every fixed k≥3, `log(1/β_k(D)) = (c_k+o(1))(log D)^{1/⌈log₂ k⌉}`.
-**Evidence.** The D-flow table for k=3: `β` decays from 2/3 to 6/19 over D=1..13; the period grows; the exponent is plausible.
+**Evidence.** The D-flow table for k=3 now reaches **D=84** (`β_3` decays from `2/3` down to `1/5`, with exact cutoffs `D=52..64: 14/65`, `D=65..68: 14/69`, `D=69..84: 1/5` and 118 additional exact entries across `k=3..6` beyond Raff–Zeilberger 2009); the period grows, yet finite drop fits still cannot separate candidate exponents.
 **Falsification.** A fit at larger D with a different exponent; a proof that `β` has a different shape; a persistent plateau.
 **Status.** Open. **Label.** Conjecture (ours).
 
