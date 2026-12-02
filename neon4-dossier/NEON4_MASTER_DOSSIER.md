@@ -1,9 +1,11 @@
 # Erdős Problem #142 — Conceptual-Blockbusting Research Dossier & Trans-Domain Atlas
 
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID `0009-0006-8168-9648`, lab handle `0thernes`)  
-**Engine:** Gemini 4 Neon (`neon4-dossier`)  
-**Date:** November 29, 2026  
-**Epistemic Disclosure:** Independent AI-assisted mathematical & computational research. **Not peer reviewed.** Erdős Problem #142 ($10,000 prize) remains **OPEN** (`0` grand Mega-Atlas problems retired here). Every theorem, number, and figure below is explicitly separated into Epistemic Classes `(A)`–`(F)` and backed by executable exact-integer oracles and/or machine-checked zero-Mathlib Lean 4.35.0 kernel proofs.
+**Engine:** Gemini 4 Neon (`neon4-dossier`, **`v1.9.0`**)  
+**Date:** December 2, 2026 *(original Wave 1 treatise November 29, 2026; continuously synchronized through Wave 11 below)*  
+**Epistemic Disclosure:** Independent AI-assisted mathematical & computational research. **Not peer reviewed.** Erdős Problem #142 (\$10,000 prize) remains **OPEN** (`0` grand Mega-Atlas problems retired here). Every theorem, number, and figure below is explicitly separated into Epistemic Classes `(A)`–`(F)` and backed by executable exact-integer oracles and/or machine-checked zero-Mathlib Lean 4.35.0 kernel proofs.
+
+> **Current Frontier Synchronization Notice (`v1.9.0`, December 2, 2026):** Sections 0–7 below preserve the verbatim Wave 1 conceptual-blockbusting foundation (Hard Rule `R7`). For the **current Waves 1–11 closed frontier** — including our **world-record $\beta_3(1..84)$ ladder** (`β_3(52..64)=14/65`, `β_3(65..68)=14/69`, `β_3(69..84)=1/5`, tri-verified C++20/ASM + Safe Rust + Zig `ReleaseSafe` + `leanchecker` Lean), **unconditional Lean `T5.13` closure & `SA_R2` `N=40` record** (`94,340,413/200,000,000 = 0.471702065`, shrinking `Q6` width by 21.6%), **unconditional Lean `K6RothEscape`** (`β_6(1..6)`, cyclic ceiling `5/7`, margin `2/105`), **triple-language verified `N=104` `Q9` log-concavity resurgence** (`c_{26}=76,618, c_{27}=268, c_{28}=1`, `ratio=0.937430`), **132 verbatim-audited zero-Mathlib Lean 4.35.0 theorems** (`75/75` `Neon4Erdos142` across 5 independent Lean kernels in 6 runs), **110/110 Verified-LRAT SAT proofs**, and native Eshkol/Moonlab/Intel-`RDSEED` audits — see [`paper/NEON4_ERDOS142_WHITE_PAPER.md`](paper/NEON4_ERDOS142_WHITE_PAPER.md) (`v1.9.0`), [`CLAIMS.md`](CLAIMS.md) (`C01`–`C61`), and [`AUDIT_LEDGER_R7.md`](AUDIT_LEDGER_R7.md) (`F01`–`F57`).
 
 ---
 
