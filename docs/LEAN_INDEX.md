@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 156 |
+| `.lean` files indexed | 165 |
 | Lake projects | 3 |
 | Files in no Lake project | 38 |
-| `theorem` + `lemma` declarations | 2649 |
+| `theorem` + `lemma` declarations | 2671 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 37 |
@@ -42,7 +42,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | Project | Toolchain | Mathlib | Files | Declarations | `sorry` |
 | --- | --- | --- | --- | --- | --- |
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 67 | 1478 | 1 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 76 | 1500 | 1 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 18 | 220 | 0 |
 | _(no Lake project)_ | _(none)_ | yes | 38 | 443 | 61 |
 
@@ -109,6 +109,15 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/FiniteFrontier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib FiniteFrontier) |
 | `lean/G2SequentialCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib G2SequentialCounter) |
 | `lean/GapHistory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib GapHistory) |
+| `lean/GrokMaxCardBitFast49.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib GrokMaxCardBitFast49) |
+| `lean/GrokMaxCardBitFast49Eq.lean` | `lean` | `leanprover/lean4:v4.35.0` | 3 | 0 | no | lake target (lean_lib GrokMaxCardBitFast49Eq) |
+| `lean/GrokMaxCardBitFast49Skip.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib GrokMaxCardBitFast49Skip) |
+| `lean/GrokMaxCardBitFast49Take.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib GrokMaxCardBitFast49Take) |
+| `lean/GrokMaxCardBitFast49Take01.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib GrokMaxCardBitFast49Take01) |
+| `lean/GrokMaxCardBitFast49Take0Skip1.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib GrokMaxCardBitFast49Take0Skip1) |
+| `lean/GrokMaxCardBitFast50.lean` | `lean` | `leanprover/lean4:v4.35.0` | 3 | 0 | no | lake target (lean_lib GrokMaxCardBitFast50) |
+| `lean/GrokMaxCardBitFast51.lean` | `lean` | `leanprover/lean4:v4.35.0` | 3 | 0 | no | lake target (lean_lib GrokMaxCardBitFast51) |
+| `lean/GrokMaxCardBitFast52.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib GrokMaxCardBitFast52) |
 | `lean/GrokMaxCardBitmaskExt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib GrokMaxCardBitmaskExt) |
 | `lean/GrokMaxCardBitmaskExt46.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib GrokMaxCardBitmaskExt46) |
 | `lean/GrokMaxCardBitmaskExt47.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib GrokMaxCardBitmaskExt47) |
@@ -344,6 +353,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 156 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 165 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

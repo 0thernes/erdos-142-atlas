@@ -54,6 +54,15 @@ lean/ExportProgressionClauses.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lean/FiniteFrontier.lean	lean	leanprover/lean4:v4.35.0	no	12	0	0	no	yes
 lean/G2SequentialCounter.lean	lean	leanprover/lean4:v4.35.0	no	15	0	0	no	yes
 lean/GapHistory.lean	lean	leanprover/lean4:v4.35.0	no	10	0	0	no	yes
+lean/GrokMaxCardBitFast49.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
+lean/GrokMaxCardBitFast49Eq.lean	lean	leanprover/lean4:v4.35.0	no	3	0	0	no	yes
+lean/GrokMaxCardBitFast49Skip.lean	lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
+lean/GrokMaxCardBitFast49Take.lean	lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
+lean/GrokMaxCardBitFast49Take01.lean	lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
+lean/GrokMaxCardBitFast49Take0Skip1.lean	lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
+lean/GrokMaxCardBitFast50.lean	lean	leanprover/lean4:v4.35.0	no	3	0	0	no	yes
+lean/GrokMaxCardBitFast51.lean	lean	leanprover/lean4:v4.35.0	no	3	0	0	no	yes
+lean/GrokMaxCardBitFast52.lean	lean	leanprover/lean4:v4.35.0	no	4	0	0	no	yes
 lean/GrokMaxCardBitmaskExt.lean	lean	leanprover/lean4:v4.35.0	no	11	0	0	no	yes
 lean/GrokMaxCardBitmaskExt46.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
 lean/GrokMaxCardBitmaskExt47.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes

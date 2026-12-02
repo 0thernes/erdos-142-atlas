@@ -305,6 +305,12 @@ jobs:
           lake env leanchecker MaxCardBitFast
           lake env leanchecker MaxCardBitFast47
           lake env leanchecker MaxCardBitFast48
+          lake env leanchecker GrokMaxCardBitFast49Eq
+          lake env leanchecker GrokMaxCardBitFast49Take01
+          lake env leanchecker GrokMaxCardBitFast49Take0Skip1
+          lake env leanchecker GrokMaxCardBitFast49Take
+          lake env leanchecker GrokMaxCardBitFast49Skip
+          lake env leanchecker GrokMaxCardBitFast49
           lake env leanchecker LratSoundness
           lake env leanchecker RothEscape
           lake env leanchecker SA2DualSoundness

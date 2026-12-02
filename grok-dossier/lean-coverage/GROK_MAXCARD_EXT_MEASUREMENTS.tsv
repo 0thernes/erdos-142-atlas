@@ -4,3 +4,9 @@ GrokMaxCardBitmaskExt46	0	31.6	2953744	2.82	2884.5
 GrokMaxCardBitmaskExt47	0	137.7	9289260	8.86	9071.5
 GrokMaxCardBitmaskExt48	killed				# not measured; Ext47 already 8.86 GiB
 GrokMaxCardBitmaskExtTable	0	1.7	625808	0.60	611.1
+GrokMaxCardBitFast49_monolithic	0	118.1	5476284	5.22	5347.9
+GrokMaxCardBitFast49Eq	0	1.2	594664	0.57	580.7
+GrokMaxCardBitFast49Skip	0	0.6	554912	0.53	541.9
+GrokMaxCardBitFast49Take0Skip1	0	64.6	3380820	3.22	3301.6
+GrokMaxCardBitFast49Take01	0	49.4	2675700	2.55	2613.0
+GrokMaxCardBitFast49	0	0.9	612924	0.58	598.6
