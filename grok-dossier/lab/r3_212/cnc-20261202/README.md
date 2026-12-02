@@ -42,7 +42,7 @@ The hybrid farm ran up to 7 no-proof kissat jobs and would have re-solved any UN
 time, checked it with `drat-trim`, hashed it and deleted it. No cube reached UNSAT, so no proof was written.
 [summary.json](summary.json): `A_counts` `{"UNKNOWN": 7, "SKIPPED": 121}`; `A_unsat`, `A_sat`, `B_verified`, `B_sat`,
 `B_other` all empty. Per-cube rows are in [receipts.jsonl](receipts.jsonl) (including the 21 probe rows) and the event
-log is [run.log](run.log). The script records the box paths it ran with.
+log is [run_log.txt](run_log.txt) (the box's `kissat_run.log`, renamed because `.gitignore` drops `*.log`). The script records the box paths it ran with.
 
 ## Bottom line
 
