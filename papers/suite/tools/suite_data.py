@@ -244,15 +244,14 @@ ax.set_title("Coverage: claims per zone and seat (lab/out/coverage.csv)"); save(
 
 lad = json.loads((ROOT / "grok-dossier/beta_ladder/ladder.json").read_text())["rows"]
 from fractions import Fraction
-lad_ext = list(lad) + [{"D": d, "beta": "3/13"} for d in range(39, 52)] + [{"D": d, "beta": "14/65"} for d in range(52, 65)]
-Ds = [r["D"] for r in lad_ext]; bs = [float(Fraction(r["beta"])) for r in lad_ext]
+Ds = [r["D"] for r in lad]; bs = [float(Fraction(r["beta"])) for r in lad]
 fig, ax = plt.subplots(figsize=(6.2, 2.6))
-ax.step(Ds, bs, where="post", color="#1f78b4"); ax.plot(Ds, bs, "o", ms=2.2, color="#1f78b4")
+ax.step(Ds, bs, where="post", color="#1f78b4"); ax.plot(Ds, bs, "o", ms=2.5, color="#1f78b4")
 prev = None
-for r in lad_ext:
+for r in lad:
     if r["beta"] != prev: ax.annotate(r["beta"], (r["D"], float(Fraction(r["beta"]))), fontsize=5.5, xytext=(2, 3), textcoords="offset points")
     prev = r["beta"]
-ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(r"Exact $\beta_3(D)$, $D\leq 64$ (Raff–Zeilberger, Neon, Astra, Grok; v0.14.0 cutoff52-64)"); save(fig, "fig_beta3")
+ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(r"Exact $\beta_3(D)$, $D\leq38$ (grok-dossier/beta_ladder/ladder.json; Grok replay of Raff–Zeilberger, Neon, Astra)"); save(fig, "fig_beta3")
 
 lc = json.loads((SUITE / "data/lc_table.json").read_text())
 fig, ax = plt.subplots(figsize=(6.2, 2.4))
@@ -390,14 +389,14 @@ for f in [p for p in git("ls-files", "*.lean").splitlines() if p]:
         continue
     for m in re.finditer(r"^\s*(?:private\s+)?(?:theorem|lemma|def|abbrev)\s+([A-Za-z_][\w.']*)", (ROOT / f).read_text(encoding="utf-8", errors="replace"), re.M):
         lean_def[m.group(1).split(".")[-1]].add(f)
-NS_HINT = {"Cutoff23Plateau": "lean/Cutoff23Plateau.lean", "GrokStmt": "grok-dossier/lean-ci/proofs/", "GrokU": "grok-dossier/lean-ci/proofs/", "GrokThm517": "grok-dossier/lean-ci/proofs/GrokThm517.lean", "GrokConstants": "grok-dossier/lean-ci/proofs/GrokConstants.lean", "GrokProp515": "grok-dossier/lean-ci/proofs/GrokProp515.lean", "GrokSaturation": "grok-dossier/lean-ci/proofs/GrokSaturation.lean", "GrokFinite": "grok-dossier/lean-core/", "Period78": "lab/cutoff22-lower/",
+NS_HINT = {"Cutoff23Plateau": "lean/Cutoff23Plateau.lean", "Cutoff27Plateau": "lean/Cutoff27Plateau.lean", "Cutoff52Plateau": "lean/Cutoff52Plateau.lean", "Cutoff5_25": "lean/Cutoff5_25.lean", "HeisenbergH5": "lean/HeisenbergH5.lean", "SheraliAdamsBarrier": "lean/SheraliAdamsBarrier.lean",
+           "GrokStmt": "grok-dossier/lean-ci/proofs/", "GrokU": "grok-dossier/lean-ci/proofs/", "GrokThm517": "grok-dossier/lean-ci/proofs/GrokThm517.lean", "GrokConstants": "grok-dossier/lean-ci/proofs/GrokConstants.lean", "GrokProp515": "grok-dossier/lean-ci/proofs/GrokProp515.lean", "GrokSaturation": "grok-dossier/lean-ci/proofs/GrokSaturation.lean", "GrokBeta3": "grok-dossier/lean-ci/proofs/GrokBeta3.lean", "GrokBeta3Upper": "grok-dossier/lean-ci/proofs/GrokBeta3Upper.lean", "BehrendRounding": "grok-dossier/lean-ci/proofs/BehrendRounding.lean", "GrokFinite": "grok-dossier/lean-core/", "Period78": "lab/cutoff22-lower/",
            "Cutoff22Block": "lab/cutoff22-future/BlockInduction.lean", "GrokFV142Variants": "GrokFV142Variants.lean",
            "MakerBreaker3AP": "lean/MakerBreaker3AP.lean", "Order64Abelian": "lean/Order64Abelian.lean", "Order64AbelianExt": "lean/Order64AbelianExt.lean", "Order64LRAT": "lean/Order64LRAT.lean", "LeanLRAT": "lean/LeanLRAT.lean", "Lasserre2Cert": "lean/Lasserre2Cert.lean",
            "StrictPrefixReduction": "lean/StrictPrefixReduction.lean", "StrictPrefixCertEngine": "lean/StrictPrefixCertEngine.lean", "RothEscapeD13": "lean/RothEscapeD13.lean", "RothEscapeD12": "lean/RothEscapeD12.lean", "OppositeRegime": "lean/OppositeRegime.lean",
            "Neon4Erdos142": "neon4-dossier/lean/Neon4Erdos142/",
            "SheraliAdams1": "lean/SheraliAdams1Certs.lean", "PSDSeparation": "lean/PSDSeparation.lean",
-           "MaxCardBitmask": "lean/MaxCardBitmask.lean", "MaxCardBitFast": "lean/MaxCardBitFast.lean", "MaxCardBitFast47": "lean/MaxCardBitFast47.lean", "MaxCardBitFast48": "lean/MaxCardBitFast48.lean", "GrokMaxCardBitFast49": "lean/GrokMaxCardBitFast49.lean", "MaxCardHigherK": "lean/MaxCardHigherK.lean",
-           "Cutoff27Plateau": "lean/Cutoff27Plateau.lean", "Cutoff52Plateau": "lean/Cutoff52Plateau.lean", "Cutoff5_25": "lean/Cutoff5_25.lean", "HeisenbergH5": "lean/HeisenbergH5.lean", "SheraliAdamsBarrier": "lean/SheraliAdamsBarrier.lean",
+           "MaxCardBitmask": "lean/MaxCardBitmask.lean", "MaxCardBitFast": "lean/MaxCardBitFast.lean", "MaxCardBitFast47": "lean/MaxCardBitFast47.lean", "MaxCardBitFast48": "lean/MaxCardBitFast48.lean", "GrokMaxCardBitFast49": "lean/GrokMaxCardBitFast49.lean", "GrokMaxCardBitFast49Take01": "lean/GrokMaxCardBitFast49Take01.lean", "GrokMaxCardBitFast49Take0Skip1": "lean/GrokMaxCardBitFast49Take0Skip1.lean", "MaxCardHigherK": "lean/MaxCardHigherK.lean",
            "SA2DualSoundness": "lean/SA2DualSoundness.lean", "LratSoundness": "lean/LratSoundness.lean", "RothEscape": "lean/RothEscape.lean",
            "FormalAudit": "FormalAudit.lean", "StrictPrefix28": "StrictPrefix28.lean", "FiveTermCutoffs": "FiveTermCutoffs.lean", "CyclicDensity": "CyclicDensity.lean"}
 def evidence_files(text):

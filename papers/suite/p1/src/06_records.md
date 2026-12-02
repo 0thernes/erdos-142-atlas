@@ -4,7 +4,7 @@ All values below are reproduced by commands in §9. "Single implementation" mark
 
 ## Bounded-difference densities
 
-Table 1: $\beta_3(D)$, exact unless an interval is shown. Decimals of exact values are rounded to nearest; for an interval the lower end is rounded down and the upper end up (checked by `papers/suite/tools/check_numbers.py`). Sources: `grok-dossier/beta_ladder/ladder.json` ($D\le38$), `lab/astra_prefix_density/`, `lab/astra_prefix_crosscheck/cutoff39.md` ($39$–$51$), and `lab/cutoff52-64/` + `lean/Cutoff52Plateau.lean` ($52$–$64$, closing the earlier $D=52$ bracket $[14/65,11/48]$).
+Table 1: $\beta_3(D)$, exact through $D=64$. Decimals of exact values are rounded to nearest (checked by `papers/suite/tools/check_numbers.py`). Sources: `grok-dossier/beta_ladder/ladder.json` ($D\le38$), `lab/astra_prefix_density/`, `lab/astra_prefix_crosscheck/cutoff39.md` ($39$–$51$), and `lab/cutoff52-64/README.md` + `lean/Cutoff52Plateau.lean` ($52$–$64$, superseding the earlier $[14/65, 11/48]$ bracket; next open cutoff $D=65$ has period-85 lower witness $1/5$ through $D=84$).
 
 | $D$ | $\beta_3(D)$ | decimal | min. period | first source; replays |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ Table 1: $\beta_3(D)$, exact unless an interval is shown. Decimals of exact valu
 | 39–51 | $3/13$ | 0.230769 | 52 | Astra (closed 39–51); Neon $4/17$ interim |
 | 52–64 | $14/65$ | 0.215385 | 65 | Neon 4 / Antigravity (Rust + Go + 5-kernel Lean `Cutoff52Plateau`, sharp intercept 466; superseded bracket $[14/65,11/48]$) |
 
-The drop points ($D=3,4,9,10,11,12,13,19,27,28,29,37,39,52$) are the only informative data for decay fits (14 points). The certificate graph sizes grow from 3 histories at $D=1$ to 2,978,198 at $D=37$ (strict-prefix exploration) and 236,797 compressed checkpoints / 208,813,335 raw 104-bit coordinate visits closing $\beta_3(52\text{--}64)=14/65$ (`lab/cutoff52-64/`).
+The drop points ($D=3,4,9,10,11,12,13,19,27,28,29,37,39,52$) are the only informative data for decay fits (14 points through $D=64$). The certificate graph sizes grow from 3 histories at $D=1$ to 2,978,198 at $D=37$ (strict-prefix exploration) and 236,797 checkpoints / 208,813,335 raw 104-bit visits for the exact $D=52\text{--}64$ closure (`lab/cutoff52-64/`).
 
 **Exact finite lengths at cutoffs 19–26 (computer-assisted, CDXPL19).** For every $19\le D\le26$ and integer $q\ge0$,
 
@@ -59,7 +59,7 @@ For every length $n$, the chosen period-78 rotation gives $16n\le39f_{4,22}(n)$.
 
 At cutoff 23 the limiting density drops by exactly $1/351$. For $23\le D\le26$ the same upper certificate applies because every admissible word at cutoff $D$ also meets the cutoff-23 constraints. The periodic witness has 11 occupied residues in 27 positions and avoids each of the 26 nonzero step residues. This gives the lower bound simultaneously for all four cutoffs. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff23-26/README.md)
 
-**Period 54 at four-term cutoff 27 (computer-assisted).** An 18-site word attains the maximum for this specified period. Two exhaustive searches excluded a 19-site word. The coset search tested 88,452 pairs of supports. The Lean theorem bounds each of the three residue classes modulo three by seven occupied sites, giving the separate upper bound of 21. In v0.14.0 the unrestricted cutoff density across $27\le D\le 34$ is closed at exactly $2/5$ (`lab/cutoff27-34/`, `lean/Cutoff27Plateau.lean`). [Witness, searches and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff27-period54/README.md)
+**Period 54 at four-term cutoff 27 (computer-assisted).** An 18-site word attains the maximum for this specified period. Two exhaustive searches excluded a 19-site word. The coset search tested 88,452 pairs of supports. The Lean theorem bounds each of the three residue classes modulo three by seven occupied sites, giving the separate upper bound of 21. The unrestricted cutoff density across $27\le D\le 34$ is now closed exact at $2/5$ (`lab/cutoff27-34/`, `lean/Cutoff27Plateau.lean`). [Witness, searches and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/cutoff27-period54/README.md)
 
 The earlier cutoff-22 upper certificates gave successive slopes $7/16$, $13/31$, $18/43$ and $23/55$. The length-34 word attained their respective constants 82, 178, 248 and 318. The $18/43$ integer bound first improves the $13/31$ integer bound at $n=65$ and is strictly smaller for every $n\ge1325$. The $23/55$ and $18/43$ affine bounds both equal 20 at $n=34$ and differ by $(n-34)/2365$, with the earlier bound first in the subtraction. [P2, §4] gives the replay of the earlier certificates.
 
@@ -69,9 +69,9 @@ Table 3: exact values and counts, with the published range for comparison.
 
 | quantity | range in atlas | status | prior art |
 |---|---|---|---|
-| $r_k(N)$, finite | 312 DRAT proofs (Grok): $k=3$ to $N=77$, $k=4$ to 67, $k=5$ to 102, $k=6$ to 80; 110 Verified-LRAT proofs (`neon4-dossier/sat/`); default-CI Lean 4.35.0 exact tables $r_3(0..49)$ (`MaxCardBitFast48`, `GrokMaxCardBitFast49`), $r_4(0..30)$, $r_5(0..28)$, $r_6(0..29)$ (140 exact values) + 22 LRAT-checked interval equalities (`LeanLRAT.lean`) | K + C (312 `cake_lpr` + 110 Verified-LRAT + Lean kernel, [P2, §4]) | values in A003002–A003005; the proofs are infrastructure |
+| $r_k(N)$, finite | 312 DRAT proofs (Grok): $k=3$ to $N=77$, $k=4$ to 67, $k=5$ to 102, $k=6$ to 80; 110 Verified-LRAT proofs (`neon4-dossier/sat/`); default-CI Lean 4.35.0 exact tables $r_3(0..49)$ (`MaxCardBitFast48`, split `GrokMaxCardBitFast49`), $r_4(0..30)$, $r_5(0..28)$, $r_6(0..29)$ + 22 LRAT-checked interval equalities (`LeanLRAT.lean`) | K + C (312 `cake_lpr` + 110 Verified-LRAT + Lean kernel, [P2, §4]) | values in A003002–A003005; the proofs are infrastructure |
 | $r_3(N)$ | Opus C solver to 152 | R (not replayed past OEIS) | A003002 to 211 |
-| $r_3(212)$ | $\{43,44\}$; 43-site model checked; kissat/CaDiCaL 4 h, `r3_212_44_sb.cnf` 2 h, and Dec 2 128-cube C&C (`cnc-20261202`, 0/128 solved) all inconclusive | X | Ergezer 2026 reports the same interval |
+| $r_3(212)$ | $\{43,44\}$; 43-site model checked; HiGHS MILP 600 s, 2 h kissat, and 2 Dec 128-cube `march_cu` farm (`cnc-20261202`: 0/128 cubes decided, `cake_lpr`-checked cover) all inconclusive | X | Ergezer 2026 reports the same interval |
 | spot values | $r_3(100)=27$, $r_3(150)=35$, $r_3(211)=43$ | R (OEIS) | A003002 |
 | $I_3(N)$ | to 52 (Neon), $I_3(60)=14{,}052{,}658{,}778$ | C | A051013 to 80 |
 | maximum-set counts | to 108 (Opus) | C | A262347 to 140 |
@@ -158,7 +158,7 @@ Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence po
 
 Across all indices, not just the top, the full polynomials for $N\le70$ (from A334187) are log-concave except at the top index for $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every failure lies just after an increase of $r_3$, but the increases at $N=71$, $82$, $84$ and $92$ are followed by passes, so "failure after a step" is not a rule. The plateau $r_3=24$ for $84\le N\le91$ passes throughout.
 
-Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right-progression terms) across all 11 abelian groups of order 64 (every partition of 6) and the Heisenberg control $H_4$ (Prop. 5.21; `lab/z64_control/order64_census.json`, `lean/Order64Abelian.lean`, `lean/Order64LRAT.lean`, `grok-dossier/tsotchke-lab/results/py_group_4ap.out`, `lab/astra_heisenberg/`). All 12 witness lower bounds are kernel-checked in `lean/Order64Abelian.lean`; **7 of 11 abelian optima** are exact two-sided Lean kernel proofs via the general $\mathbb Z_2$-doubling law `Order64Abelian.z2_doubling` together with live LRAT SAT verification in `lean/Order64LRAT.lean` (which also kernel-proves $\alpha_4(\mathbb Z_{64})\le 26$).
+Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right-progression terms) across all 11 abelian groups of order 64 (every partition of 6), the Heisenberg control $H_4$, and the modulus-five closure $H_5$ (Prop. 5.21; `lab/z64_control/order64_census.json`, `lean/Order64Abelian.lean`, `lean/Order64AbelianExt.lean`, `lean/Order64LRAT.lean`, `lean/HeisenbergH5.lean`, `lab/heisenberg_h5/`, `grok-dossier/tsotchke-lab/results/py_group_4ap.out`, `lab/astra_heisenberg/`). All 12 order-64 witness lower bounds are kernel-checked in `lean/Order64Abelian.lean`; **7 of 11 abelian optima** are exact two-sided Lean kernel proofs by two independent `leanchecker`-verified routes (`Order64LRAT.lean` and structural-DFS `Order64AbelianExt.lean`, both also proving $\alpha_4(\mathbb Z_{64})\le 26$); and at modulus 5, **$\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$** is closed self-contained (`HeisenbergH5.lean` + `lab/heisenberg_h5/`).
 
 | group | 4-APs | max | status |
 |---|---:|---:|---|
@@ -168,14 +168,13 @@ Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right
 | $\mathbb Z_2^2\times\mathbb Z_4^2$ | 384 | 40 | K (`Order64Abelian.exact_Z2_2xZ4_2`) + RUP($\mathbb Z_4^2\le10$) |
 | $(\mathbb Z/4)^3$ | 448 | 36 | K (witness) + C (CaDiCaL SAT, Grok HiGHS) |
 | $\mathbb Z_2^2\times\mathbb Z_{16}$ | 1,600 | 32 | K (`Order64Abelian.exact_Z2_2xZ16`) + RUP($\mathbb Z_{16}\le8$) |
-| $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$ | 1,216 | 32 | K (`Order64LRAT.exact_Z2xZ4xZ8`) + C (RUP($\mathbb Z_4\times\mathbb Z_8\le16$), Grok HiGHS) |
+| $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$ | 1,216 | 32 | K (`Order64LRAT` & `Order64AbelianExt`) + C (RUP($\mathbb Z_4\times\mathbb Z_8\le16$), Grok HiGHS) |
 | $(\mathbb Z/8)^2$ | 1,632 | 28 | K (witness) + C (Astra C++20, independent C++20, Grok HiGHS) |
-| $\mathbb Z_2\times\mathbb Z_{32}$ | 1,824 | 26 | K (`Order64LRAT.exact_Z2xZ32`) + C (RUP($\mathbb Z_{32}\le13$)) |
+| $\mathbb Z_2\times\mathbb Z_{32}$ | 1,824 | 26 | K (`Order64LRAT` & `Order64AbelianExt`) + C (RUP($\mathbb Z_{32}\le13$)) |
 | $\mathbb Z_4\times\mathbb Z_{16}$ | 1,632 | 26 | K (witness) + C (C++20 $y$-parity and orthogonal $x$-parity splits) |
-| $\mathbb Z_{64}$ | 1,936 | 24 | K (witness, `Order64LRAT.upper_Z64_26` $\Rightarrow [24,26]$) + C (C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP proofs) |
+| $\mathbb Z_{64}$ | 1,936 | 24 | K (witness, `Order64LRAT` & `Order64AbelianExt` $\Rightarrow [24,26]$) + C (C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP proofs) |
 | $H_4$ (Heisenberg mod 4) | 832 | 32 | K (witness) + C (MCode, Astra C++20, Grok HiGHS) |
-
-**Modulus-five Heisenberg and affine three-cap closure (`H_5 / AG(3,5) = 42`, Prop. 5.21).** For modulus 5, the odd-modulus coordinate change maps right-power 4-APs in $H_5$ bijectively to affine lines in $\mathrm{AG}(3,5)$ (`lean/HeisenbergH5.lean: h5_iff_ag35`). Five-kernel zero-Mathlib `lean/HeisenbergH5.lean` kernel-verifies a 42-point cap in both $\mathrm{AG}(3,5)$ and $H_5$ (`witnessAG42_is_3cap`, `witnessH5_42_valid`) and proves the self-contained 155-plane double-counting theorem $\sum_{P}(X_P-7)(X_P-9)=+606>0$ (`cap43_has_plane_ge_10`), forcing any 43-point cap to have a plane of size at least 10. Exhaustive Rust rules out size 43 across all 12 $\mathrm{AGL}(2,5)$ 10-plane orbits in 128,978,013,388 nodes (`lab/heisenberg_h5/h5_exact.rs`), corroborated node-for-node by Rust and Go on 11-plane exhaustion (5,862,973,174 nodes at 44; 15,170,311,634 at 43; SAT control at 42), closing $\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$ self-contained.
+| $H_5 \cong \mathrm{AG}(3,5)$ (order 125) | 3,875 lines | 42 | K (`HeisenbergH5.lean` $+606>0$ 155-plane bound + witness) + C (128.98B-node Rust 10-plane + dual Rust/Go 11-plane, `lab/heisenberg_h5/`) |
 
 Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01; Lean 4.35.0 kernel proof `lean/MakerBreaker3AP.lean` for all $N\in\mathbb N$ in the 3-AP rows).
 

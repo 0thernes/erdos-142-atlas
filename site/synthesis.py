@@ -32,7 +32,7 @@ ADDITIONAL_SOURCES = {
                         ("grok-dossier/certs/cyclic_k4_d22/results.jsonl", "Fixed-period SAT check excluding weight 15 at period 35")],
     "Codex": [("erdos142-opus-computation/cross_model_audit/README.md", "Independent reconstruction")],
     "Astra (GPT)": [("lean/Cutoff23Plateau.lean", "Checkpoint theorem for cutoffs 23–26"),
-                    ("lab/cutoff23-26/README.md", "The upper certificate that also bounds cutoffs 27–34")],
+                    ("lab/cutoff23-26/README.md", "Cutoff-23–26 upper certificate and replay")],
     "OpenCode Go / GLM / abliterated GLM": [("DEDUPE.md", "Reconciliation rules"), ("seats/CONFLICTS.tsv", "Disagreements")],
     "Fable": [("seats/fable.md", "Literature and proof-analysis charter")],
     "Opus (Claude)": [("opus-dossier/lean/Opus142Vacuity.lean", "Formal witness")],
@@ -74,19 +74,20 @@ def period35_figure(root, file_url):
     cells = "".join(f'<li class="{"occupied" if bit == "1" else "empty"}">{i}</li>'
                     for i, bit in enumerate(word))
     return (
-        '<section id="period-35"><h2>The 35-site construction for four-term progressions (exact 2/5 closure)</h2>'
-        '<p>For every cutoff from 27 to 34, the exact density is 2/5 (closing the earlier [2/5, 11/27] gap of width 1/135). '
-        'The period-35 word attains 2/5 (previously confirmed optimal among periods through 81), and dual Rust + Go '
-        'compressed checkpoint verification (12,892 checkpoints, 2,364,977,034 raw 81-bit visits, max surplus 32) plus '
-        'five-kernel Lean (<code>Cutoff27Plateau.lean</code>) establish the sharp all-length upper bound 5 f<sub>4,D</sub>(n) ≤ 2n + 32.</p>'
+        '<section id="period-35"><h2>The 35-site construction for four-term progressions</h2>'
+        '<p>For every cutoff from 27 through 34, the exact limiting density is now proved to be 2/5 (NW11B2), '
+        'closing the prior 1/135 bracket [2/5, 11/27]. An exhaustive search first established 2/5 as optimal '
+        'among periods through 81; an all-length checkpoint certificate (5 f<sub>4,D</sub>(n) ≤ 2n + 32, '
+        'dual-verified in Rust, Go, C++20, and native Lean) and 5-kernel Lean theorem then proved the '
+        'unrestricted upper bound 2/5. The next four-term cutoff D = 35 remains open.</p>'
         '<figure class="period-example"><ol aria-hidden="true" style="grid-template-columns:repeat(7,minmax(0,1fr))">'
         + cells + '</ol><figcaption>Read the five rows from left to right and repeat all 35 sites. '
         'The filled sites, numbered from zero, are ' + ", ".join(map(str, support))
         + '. They occupy 14/35 = 2/5 of each period. For every positive step through 34, at least one '
         'site of each four-term progression is empty. At step 35, the sites 0, 35, 70 and 105 '
-        'are all occupied. The v0.14.0 cutoff-27 checkpoint certificate supplies the matching upper bound 2/5. '
-        + f'<a href="{escape(file_url("lab/cutoff27-34/README.md"), quote=True)}">Exact 2/5 closure, dual replays and Lean proof</a> · '
-        + f'<a href="{escape(file_url(source), quote=True)}">Witness and period-81 search receipts</a>.'
+        'are all occupied. '
+        + f'<a href="{escape(file_url(source), quote=True)}">Period-35 witness and period-81 search receipts</a> · '
+        + f'<a href="{escape(file_url("lab/cutoff27-34/README.md"), quote=True)}">All-length 2/5 certificate and 5-kernel Lean closure</a>.'
         '</figcaption></figure></section>'
     )
 
@@ -138,25 +139,28 @@ def synthesis_html(root, file_url):
         'tends to zero along a set of upper asymptotic density at least 1/4094. Lean proves the implication '
         'with the two analytic estimates as hypotheses. Identifying such an index and proving convergence '
         'along all lengths remain open. ' + link("lab/fixed_index_density/README.md", "Published inputs and Lean statement")
-        + '.</p><p><strong>v0.14.0 linked frontier closures (computer-assisted + five-kernel Lean 4.35.0).</strong> '
-        'For three-term cutoffs 52 through 64, a period-65 witness and compressed checkpoint certificate '
-        '(236,797 checkpoints, 208,813,335 raw 104-bit visits, sharp intercept 466) close exact density 14/65 '
-        + link("lab/cutoff52-64/README.md", "Cutoffs 52–64 closure")
-        + '. For four-term cutoffs 27 through 34, the 35-site word of weight 14 and a dual Rust + Go + native Lean '
-        'checkpoint certificate (12,892 checkpoints, 2,364,977,034 raw 81-bit visits, sharp intercept 32) close exact density 2/5, '
-        'resolving the earlier [2/5, 11/27] gap '
-        + link("lab/cutoff27-34/README.md", "Cutoffs 27–34 exact 2/5 closure")
-        + ' · ' + link("lab/cutoff27-period35/README.md", "Periodic witness and period-81 search receipts")
-        + '. Five-term cutoffs 25–26 tighten to [5/9, 3/5] with zero checkpoints (179,812,211 exact visits, sharp intercept 38) '
-        + link("lab/cutoff5-25/README.md", "Five-term cutoffs 25–26")
-        + '; modulus-five Heisenberg and affine three-caps close self-contained at 42 via 155-plane double counting (+606 &gt; 0) '
-        'and 128.98B-node exhaustive search '
-        + link("lab/heisenberg_h5/README.md", "Self-contained H₅ = 42 closure")
-        + '; and five-kernel Lean proves the all-round linear Sherali–Adams barrier SA<sub>t</sub>(H<sub>3</sub>(N)) ≥ 2(t+1)/(t<sup>2</sup>+3t+3) N '
-        '(narrowing round-2 lim U(N)/N to [6/13, 123372457/260000000] while leaving fixed-level Lasserre/SDP open) '
-        + link("lean/SheraliAdamsBarrier.lean", "SheraliAdamsBarrier.lean")
-        + '. Separately at period 54, splitting into three 18-site residue classes bounds occupancy by 21, and two computations give exact maximum 18 '
-        + link("lab/cutoff27-period54/README.md", "Period-54 Lean bound and checked SAT traces")
+        + '.</p><p><strong>Four-term cutoffs 27 through 34 closed at 2/5 (computer-assisted + 5-kernel Lean).</strong> '
+        'The 35-site word with 14 occupied positions gives the exact density 2/5 for every cutoff from 27 through 34 '
+        '(closing the prior 1/135 bracket [2/5, 11/27], register NW11B2): a 12,892-checkpoint upper certificate '
+        '(2,364,977,034 raw 81-bit visits, sharp finite bound 5 f<sub>4,D</sub>(n) ≤ 2n + 32) is dual-verified by Rust, '
+        'Go, ISO C++20, and native Lean, with 5-kernel induction and sharpness proved in Lean. The next open four-term '
+        'cutoff is D = 35. '
+        + link("lab/cutoff27-34/README.md", "All-length 2/5 closure") + ' · '
+        + link("lab/cutoff27-period35/README.md", "Period-35 witness and period-81 receipts") + ' · '
+        + link("lab/cutoff27-period54/README.md", "Period-54 Lean bound and SAT traces")
+        + '.</p><p><strong>Three-term cutoffs 52 through 64 closed at 14/65, five-term 25–26 tightened to [5/9, 3/5], '
+        'H<sub>5</sub> = 42, and all-round Sherali–Adams barrier (v0.14.0).</strong> '
+        'Three-term exact cutoffs now reach D = 64 with β<sub>3</sub>(52..64) = 14/65 (65 f<sub>3,D</sub>(n) ≤ 14n + 466; '
+        '236,797 checkpoints, 208,813,335 visits, dual Rust/Go/C++20 + 5-kernel Lean; next open D = 65); five-term cutoffs '
+        '25–26 tighten to 5/9 ≤ β<sub>5</sub>(25..26) ≤ 3/5 (zero checkpoints, 179,812,211 visits); the Heisenberg / affine '
+        'cap problem at modulus 5 closes self-contained at α<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42 '
+        '(5-kernel 155-plane +606 &gt; 0 double counting + 128.98B-node Rust 10-plane and dual Rust/Go 11-plane exhaustion); '
+        'and 5-kernel Lean proves the all-round linear Sherali–Adams barrier SA<sub>t</sub>(H<sub>3</sub>(N)) ≥ 2(t+1)/(t<sup>2</sup>+3t+3) N '
+        '(with U<sub>full</sub>(N) ≥ 6N/13, settling the linear SA half of Q7 while fixed-level Lasserre/SDP Q7 stays open). '
+        + link("lab/cutoff52-64/README.md", "Cutoffs 52–64 (14/65)") + ' · '
+        + link("lab/cutoff5-25/README.md", "Five-term 25–26 (≤ 3/5)") + ' · '
+        + link("lab/heisenberg_h5/README.md", "Heisenberg H₅ = 42") + ' · '
+        + link("lean/SheraliAdamsBarrier.lean", "All-round SAₜ barrier")
         + '.</p><p><strong>Finite table arithmetic (proof-checked).</strong> Lean compares 13 affine bounds '
         'with the recorded values at all 212 lengths from 0 through 211. It also checks the strict arithmetic '
         'comparison at lengths 45 through 210. Using these calculations as statements about the extremal '
