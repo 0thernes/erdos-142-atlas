@@ -18,6 +18,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.5" -> "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean";
 "T5.5" -> "grok-dossier/lean-ci/proofs/GrokThm55.lean";
 "T5.6" [fillcolor="#fdb863", label="T5.6 (partial)"];
+"T5.6" -> "grok-dossier/lean-ci/proofs/GrokBeta3.lean";
 "T5.6" -> "grok-dossier/lean-ci/proofs/GrokBeta3Upper.lean";
 "T5.6" -> "grok-dossier/lean-core/GrokFinite.lean";
 "T5.6" -> "lab/atlas_review_20261130/CyclicDensity.lean";
@@ -119,6 +120,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "E21" -> "grok-dossier/lean-ci/proofs/GrokThm517.lean";
 "E21" -> "neon4-dossier/lean/Neon4Erdos142/SaturationAsymptotics.lean";
 "E07" [fillcolor="#1b9e77", label="E07 (proved)"];
+"E07" -> "grok-dossier/lean-ci/proofs/BehrendRounding.lean";
 "E10" [fillcolor="#1b9e77", label="E10 (proved)"];
 "E10" -> "grok-dossier/lean-ci/proofs/GrokConstants.lean";
 "P-2" [fillcolor="#66c2a5", label="P-2 (decide)"];
@@ -153,6 +155,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "floating-point solver output
 (no certificate)" [shape=cylinder, fillcolor="#f7f7f7"];
 "grok-dossier/lean-ci/proofs/BehrendRounding.lean" [shape=component, fillcolor="#e8f0fe"];
+"grok-dossier/lean-ci/proofs/GrokBeta3.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokBeta3Upper.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokChallenges.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokConstants.lean" [shape=component, fillcolor="#e8f0fe"];

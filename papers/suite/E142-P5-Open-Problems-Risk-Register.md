@@ -41,7 +41,7 @@ a judgement, not a measurement.
 | C | Q3, Q4 | $`\beta_3(52\text{--}64)`$, $`\beta_4(27\text{--}34)`$, and $`\beta_5(25\text{--}26)`$ | bounded-difference densities | **Q3 and Q4a closed (`computer-assisted` + 5-kernel Lean):** $`\beta_3(52\text{--}64)=14/65`$ (sharp intercept 466; `lab/cutoff52-64/`, `lean/Cutoff52Plateau.lean`), $`\beta_4(27\text{--}34)=2/5`$ (sharp intercept 32; `lab/cutoff27-34/`, `lean/Cutoff27Plateau.lean`); **Q4b tightened:** $`5/9\le\beta_5(25\text{--}26)\le 3/5`$ (sharp intercept 38, zero checkpoints; `lab/cutoff5-25/`, `lean/Cutoff5_25.lean`). Next open cutoffs: $`D=65`$ ($`k=3`$), $`D=35`$ ($`k=4`$), and narrowing $`[5/9,3/5]`$ ($`k=5`$). |
 | C | Q8 | $`L_2(n)`$ for $`n\ge18`$; rational $`L_2(17)=8`$ | finite values | memory-bounded SDP on a larger machine |
 | C | Q10 | $`\lim s_3(N)/\sqrt N`$; order of $`s_4(N)`$ | saturation constant | extend the exact table past $`n=65`$ |
-| C | Q12 | $`r_3(212)\in\{43,44\}`$ | one exact value | Ergezer’s hard pocket (Ergezer 2026) |
+| C | Q12 | $`r_3(212)\in\{43,44\}`$ | one exact value | Ergezer’s hard pocket (Ergezer 2026); 2 Dec 128-cube `march_cu` farm ended undecided (`0/128` cubes decided; `cake_lpr`-verified cube cover; `grok-dossier/lab/r3_212/cnc-20261202/`) |
 | C | Q13, Q14 | Heisenberg groups $`H_m`$, $`m>4`$; Maker–Breaker $`k\ge5`$ | small structures | **Q13 at $`m=5`$ closed self-contained:** $`\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42`$ (`lean/HeisenbergH5.lean` 155-plane $`+606>0`$ double counting + 128.98B-node Rust 10-plane and dual Rust/Go 11-plane exhaustion in `lab/heisenberg_h5/`); all 11 order-64 abelian controls (`lab/z64_control/`) and Maker–Breaker 3-AP (`lean/MakerBreaker3AP.lean`) complete; next: $`H_7`$ and Maker–Breaker $`k\ge5`$ |
 
 Open mathematical questions, ranked within three tiers. Q-numbers follow
@@ -105,7 +105,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -347,28 +347,27 @@ individual proof and verification labels.
 
 # References
 
-<div id="refs" class="references csl-bib-body hanging-indent"
-entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 
 <div id="ref-bloomsisask2023b" class="csl-entry">
 
-Bloom, Thomas F., and Olof Sisask. 2023. “An Improvement to the
-Kelley–Meka Bounds on Three-Term Arithmetic Progressions.”
+Bloom, Thomas F., and Olof Sisask. 2023. *An Improvement to the
+Kelley–Meka Bounds on Three-Term Arithmetic Progressions*.
 
 </div>
 
 <div id="ref-ergezer2026" class="csl-entry">
 
-Ergezer, Mehmet. 2026. “Witness-Split + Window-Cardinality Refinement
+Ergezer, Mehmet. 2026. *Witness-Split + Window-Cardinality Refinement
 for $`r_3(N)`$: Architecture, Empirical Results, and a Structural Hard
-Pocket.”
+Pocket*.
 
 </div>
 
 <div id="ref-kelleymeka2023" class="csl-entry">
 
 Kelley, Zander, and Raghu Meka. 2023. “Strong Bounds for
-3-Progressions.” In *2023 IEEE 64th Annual Symposium on Foundations of
+3-Progressions.” *2023 IEEE 64th Annual Symposium on Foundations of
 Computer Science (FOCS)*, 933–73.
 <https://doi.org/10.1109/FOCS57990.2023.00059>.
 
@@ -376,7 +375,7 @@ Computer Science (FOCS)*, 933–73.
 
 <div id="ref-raghavan2026" class="csl-entry">
 
-Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
+Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 
 </div>
 
@@ -385,31 +384,31 @@ Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`6708b0717b81b3a9706b99b165f6bdb8019bb3b4`. The source commit identifies
+`746301a0aa7c41e8d19c72f0148828fbc23780f2`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
 
-- `grok-dossier/open_issues_sweep.tsv`  
+- `grok-dossier/open_issues_sweep.tsv`\
   `79e435bfb1ddea049b68bcd0c16e56f8ca64f83659fe37cfc9b40bcb3aed2956`
-- `grok-dossier/errata_status.tsv`  
+- `grok-dossier/errata_status.tsv`\
   `5b78b20c61e3f552211a328ed923fa0bbebf2b30657f705eb2f55d1ca5c82b8d`
-- `grok-dossier/alex_only.tsv`  
+- `grok-dossier/alex_only.tsv`\
   `e36af10beed9e69c1b027dc01ba9b58d3f3c6c103ef9abadce2d521d6132eaf7`
-- `grok-dossier/resolutions.tsv`  
+- `grok-dossier/resolutions.tsv`\
   `17f8ee1442202d1af46451d462ab178383e82d9c8303e6b2b22cf3f9e021cc32`
-- `seats/CONFLICTS.tsv`  
+- `seats/CONFLICTS.tsv`\
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
-- `FINDINGS.tsv`  
+- `FINDINGS.tsv`\
   `7213402c960719f4510d40b5e07c1cac90f1e23614bb4a96a30e7cd131ea5d80`
 
 **Generators.**
 
-- `grok-dossier/tools/make_open_issues.py`  
+- `grok-dossier/tools/make_open_issues.py`\
   `98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159`
-- `papers/suite/tools/suite_data.py`  
-  `c215552bfdcd69dff0e86755378fb0603a46ac35f43db7639e2280501ef46dd9`
+- `papers/suite/tools/suite_data.py`\
+  `f1238f1a863117fb478e7c69fc28a0d3d857d8a7cd72f98379cb5dc699147d6c`
 
-**Build environment.** `pandoc 3.6.4`, `Tectonic 0.17.0`,
+**Build environment.** `pandoc 3.9`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.

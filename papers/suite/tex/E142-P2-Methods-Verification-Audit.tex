@@ -42,6 +42,7 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -74,7 +75,7 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={Methods, Verification and Audit Dossier for the Erdős \#142 Atlas: How Every Claim Was Produced, Checked, Cross-Reviewed, and Could Be Refuted},
+  pdftitle={Methods{,} Verification and Audit Dossier for the Erdős \#142 Atlas: How Every Claim Was Produced{,} Checked{,} Cross-Reviewed{,} and Could Be Refuted},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; no human mathematician has checked the arguments it describes; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -109,7 +110,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.14.0, build commit
-\texttt{6708b0717b81b3a9706b99b165f6bdb8019bb3b4}) so that a reader can
+\texttt{746301a0aa7c41e8d19c72f0148828fbc23780f2}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -136,7 +137,6 @@ falsifiability.
 \end{abstract}
 
 {
-\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -172,6 +172,7 @@ Table 1: Evidential vocabulary. ``Independent'' means a different
 program, written separately, reading the same certificate or recomputing
 the same value.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0765}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1947}}
@@ -213,6 +214,7 @@ a registry page) by a seat & the cited source \\
 --- & paper-only, unverified & asserted in a source whose argument
 nobody here has checked & --- \\
 \end{longtable}
+}
 
 \textbf{``Certified''} is used only for K and C. \textbf{``Verified''}
 in the register means ``checked against its primary source'', not
@@ -337,6 +339,7 @@ the command; CI is informational by the maintainer's rule (``a red run
 is a finding, not a barrier''), so a failing run is recorded and fixed,
 never hidden.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1855}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4486}}
@@ -408,6 +411,7 @@ per-directory manifests (§7) \\
 \texttt{SHA256SUMS} for the papers and the Astra edition & CI
 \texttt{release hashes and attestation}, on a published release \\
 \end{longtable}
+}
 
 Since v0.4.0 every CI runner image is pinned
 (\texttt{ubuntu-\allowbreak{}24.\allowbreak{}04},
@@ -491,9 +495,9 @@ proofs matched the archived digests. In a separate four-term calculation
 at cutoff 22, all 26 cyclic cases, one for each period from 23 to 48,
 also reproduced their archived LRAT digests and passed the checker. Each
 cyclic result excludes the weight threshold stated for its own period.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md}{Finite
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md}{Finite
 interval receipts} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md}{Cyclic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md}{Cyclic
 receipts}
 
 \subsection{Commands}\label{commands}
@@ -504,10 +508,11 @@ checks on every push; the others were last run on the box on 30 November
 (US Pacific) or 1 December 2026 (Manila). ``Expected'' is what a correct
 checkout prints.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2355}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3815}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3630}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2442}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3564}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3794}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 claim in {[}P1{]}
@@ -533,41 +538,6 @@ cutoffs 39--51 &
 \texttt{lab/\allowbreak{}astra\_\allowbreak{}prefix\_\allowbreak{}crosscheck/\allowbreak{}check.\allowbreak{}cpp},
 \texttt{layers39.\allowbreak{}cpp} (README there) &
 \texttt{cutoff39.\allowbreak{}tsv}, \texttt{receipt.\allowbreak{}tsv} \\
-cutoffs 52--64 (\(\beta_3=14/65\), Table 1) &
-\texttt{lab/\allowbreak{}cutoff52-\allowbreak{}64/\allowbreak{}} (Rust
-\texttt{gen\_\allowbreak{}cutoff52.\allowbreak{}rs}, Go
-\texttt{verify\_\allowbreak{}cutoff52.\allowbreak{}go}, ISO C++20
-\texttt{verify\_\allowbreak{}cutoff52.\allowbreak{}cpp}, 5-kernel
-\texttt{lean/\allowbreak{}Cutoff52Plateau.\allowbreak{}lean}) & 236,797
-checkpoints, 208,813,335 raw 104-bit visits, 288,414 leaves, max surplus
-466 \\
-\(k=4\) cutoffs 27--34 (\(\beta_4=2/5\), Table 2) &
-\texttt{lab/\allowbreak{}cutoff27-\allowbreak{}34/\allowbreak{}} (Rust
-\texttt{gen\_\allowbreak{}cutoff27.\allowbreak{}rs}, Go
-\texttt{verify\_\allowbreak{}cutoff27.\allowbreak{}go}, native Lean
-\texttt{ReplayBlocks27.\allowbreak{}lean}, 5-kernel
-\texttt{lean/\allowbreak{}Cutoff27Plateau.\allowbreak{}lean}) & 12,892
-checkpoints, 2,364,977,034 raw 81-bit visits, 22,498 leaves, max surplus
-32 \\
-\(k=5\) cutoffs 25--26 (\(\beta_5\le 3/5\), Table 2) &
-\texttt{lab/\allowbreak{}cutoff5-\allowbreak{}25/\allowbreak{}} (Rust
-\texttt{verify\_\allowbreak{}cutoff5\_\allowbreak{}25.\allowbreak{}rs},
-Go
-\texttt{verify\_\allowbreak{}cutoff5\_\allowbreak{}25.\allowbreak{}go},
-5-kernel
-\texttt{lean/\allowbreak{}Cutoff5\_\allowbreak{}25.\allowbreak{}lean}) &
-zero checkpoints (\texttt{cp=0}), exact visit-for-visit match
-179,812,211 visits, 0 survivors, max surplus 38 \\
-\(H_5/\mathrm{AG}(3,5)=42\) \& \(\mathrm{SA}_t\) barrier &
-\texttt{lab/\allowbreak{}heisenberg\_\allowbreak{}h5/\allowbreak{}}
-(\texttt{h5\_\allowbreak{}exact.\allowbreak{}rs},
-\texttt{verify\_\allowbreak{}h5\_\allowbreak{}11plane.\allowbreak{}go},
-\texttt{verify\_\allowbreak{}h5\_\allowbreak{}witness.\allowbreak{}py}),
-\texttt{lean/\allowbreak{}HeisenbergH5.\allowbreak{}lean},
-\texttt{lean/\allowbreak{}SheraliAdamsBarrier.\allowbreak{}lean} &
-128,978,013,388-node 10-plane UNSAT, dual Rust/\allowbreak{}Go 11-plane
-exact node match, 5-kernel/\allowbreak{}6-run audit
-(\texttt{docs/\allowbreak{}results/\allowbreak{}six\_\allowbreak{}kernel\_\allowbreak{}audit\_\allowbreak{}v014.\allowbreak{}txt}) \\
 finite \(r_k\) proofs & \texttt{just verify} (Codex
 \texttt{finite\_\allowbreak{}range.\allowbreak{}py verify},
 \texttt{constraint\_\allowbreak{}cores.\allowbreak{}py verify}) &
@@ -579,9 +549,9 @@ pass \\
 \texttt{cake\_\allowbreak{}lpr} prints \texttt{s VERIFIED UNSAT} 312
 times \\
 \(\beta_4(22)=16/39\) (Table 2) &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} & Lean checks admissibility of all
 prefixes of the period-78 word and their lower counts. An independent
 C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints
@@ -608,12 +578,43 @@ Lean, Mathlib drafts \& proofs &
 \texttt{GrokProp57}) compile; \texttt{TamperMustFail.\allowbreak{}lean}
 fails \\
 Lean 4.35.0 zero-Mathlib kernel suite &
-\texttt{cd lean \&\& lake build \&\& lake env leanchecker MakerBreaker3AP Order64Abelian LeanLRAT Order64LRAT Lasserre2Cert StrictPrefixReduction SheraliAdams1Certs PSDSeparation OppositeRegime MaxCardBitFast48 GrokMaxCardBitFast49 MaxCardHigherK LratSoundness RothEscape Cutoff52Plateau Cutoff27Plateau Cutoff5\_\allowbreak{}25 HeisenbergH5 SheraliAdamsBarrier}
+\texttt{cd lean \&\& lake build \&\& lake env leanchecker MakerBreaker3AP Order64Abelian Order64AbelianExt LeanLRAT Order64LRAT Lasserre2Cert StrictPrefixReduction StrictPrefixCertEngine RothEscapeD12 RothEscapeD13 SheraliAdams1Certs PSDSeparation OppositeRegime MaxCardBitFast48 GrokMaxCardBitFast49 MaxCardHigherK LratSoundness RothEscape Cutoff52Plateau Cutoff27Plateau Cutoff5\_\allowbreak{}25 HeisenbergH5 SheraliAdamsBarrier}
 & zero errors, zero \texttt{sorry}, zero
 \texttt{native\_\allowbreak{}decide}, standard axioms only
-(\texttt{leanchecker} exit 0 across all default targets;
-\texttt{NegativeTamperTest} and \texttt{NegativeTamperNeon4}
-rejected) \\
+(\texttt{leanchecker} exit 0 across all default targets; 5-kernel
+verified on the v0.14.0 frontier modules) \\
+\texttt{Triple52} (\(\beta_3(52..64)=14/65\)), \texttt{Four27}
+(\(\beta_4(27..34)=2/5\)), \texttt{Five25} (\(\beta_5(25..26)\le 3/5\))
+&
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff52-64/README.md}{Cutoff
+52--64 replay} ·
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff27-34/README.md}{Cutoff
+27--34 replay} ·
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff5-25/README.md}{Cutoff
+5--25 replay} & Dual Rust + independent 16-goroutine Go + ISO C++20
+verifiers agree visit-for-visit
+(\texttt{208,\allowbreak{}813,\allowbreak{}335} /\allowbreak{}
+\texttt{2,\allowbreak{}364,\allowbreak{}977,\allowbreak{}034}
+/\allowbreak{} \texttt{179,\allowbreak{}812,\allowbreak{}211} visits;
+sharp constants \texttt{466}, \texttt{32}, \texttt{38}; plus native Lean
+\texttt{ReplayBlocks27.\allowbreak{}lean} at \(k=4, D=27\)); 5-kernel
+Lean proves induction and witnesses \\
+Heisenberg \(H_5 \cong \mathrm{AG}(3,5)\) (\(\alpha_4(H_5)=42\)) &
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/heisenberg_h5/README.md}{Heisenberg
+\(H_5\) proof and replay} ·
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lean/HeisenbergH5.lean}{\texttt{lean/\allowbreak{}HeisenbergH5.\allowbreak{}lean}}
+& 5-kernel Lean proves odd-coordinate bijection, 42-cap, and 155-plane
+\(+606>0\) double-counting; Rust 10-plane exhaustion
+(\texttt{128,\allowbreak{}978,\allowbreak{}013,\allowbreak{}388} nodes)
++ exact Rust/\allowbreak{}Go 11-plane agreement prove UNSAT at size
+43 \\
+\(r_3(212)\) 128-cube cover (undecided farm) &
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/grok-dossier/lab/r3_212/cnc-20261202/README.md}{\texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}r3\_\allowbreak{}212/\allowbreak{}cnc-\allowbreak{}20261202/\allowbreak{}README.\allowbreak{}md}}
+& \texttt{march\_\allowbreak{}cu} 128-cube cover verified via
+\texttt{cake\_\allowbreak{}lpr}; \texttt{0/\allowbreak{}128} cubes
+decided by deadline
+(\texttt{r\_\allowbreak{}3(212) \textbackslash{}in \textbackslash{}\{43,\allowbreak{}44\textbackslash{}\}}
+stays open) \\
 stdlib CDCL + RUP/\allowbreak{}DRAT/\allowbreak{}LRAT \& cross-verifier
 &
 \texttt{python -\allowbreak{}B lab/\allowbreak{}sat/\allowbreak{}certified\_\allowbreak{}proofs.\allowbreak{}py -\allowbreak{}-\allowbreak{}verify \&\& python -\allowbreak{}B -\allowbreak{}m unittest discover -\allowbreak{}s lab/\allowbreak{}sat}
@@ -647,6 +648,7 @@ register, errata, open issues &
 \texttt{python grok-\allowbreak{}dossier/\allowbreak{}tools/\allowbreak{}make\_\allowbreak{}open\_\allowbreak{}issues.\allowbreak{}py -\allowbreak{}-\allowbreak{}check}
 & no stale file \\
 \end{longtable}
+}
 
 The cutoff-23 certificate uses 154,591 checkpoints. Coordinate-based
 replay visited 1,072,566,147 nodes and checked 187,904 block leaves. The
@@ -654,9 +656,9 @@ largest score \(27s-11n\) for admissible words of length \(n\) and
 weight \(s\) was 166. At cutoffs 24--26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon's period-27 witness of
 weight 11 give the four exact densities.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/lean/Cutoff23Plateau.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lean/Cutoff23Plateau.lean}{Lean
 statements}
 
 The earlier \(23/55\) upper certificate has its own replay record. Grok
@@ -666,9 +668,9 @@ edges and maximum surplus 318. The latter checks the complete instance
 outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper \(16/39\) upper
 certificate uses a separate checkpoint file and verifier.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/lab/cutoff22-23-55/README.md}{Earlier
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff22-23-55/README.md}{Earlier
 dump, hashes and replay} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 \subsection{Lean coverage}\label{lean-coverage}
@@ -1144,6 +1146,7 @@ main ones. ``Agree'' means exact agreement on every overlapping value.
 Table 4: Independent re-implementations behind {[}P1{]}'s headline
 results. Sources are the files named in {[}P1, §§5--6{]}.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2480}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2194}}
@@ -1188,6 +1191,7 @@ codex finite-range certificates & Codex
 \texttt{finite\_\allowbreak{}range.\allowbreak{}py} & Opus cross-model
 audit & 24 of 24 \\
 \end{longtable}
+}
 
 \subsection{Cross-model review}\label{cross-model-review}
 
@@ -1249,6 +1253,7 @@ with class \texttt{error}, and the claim's status becomes
 Table 5: What would refute each claim of the {[}P1{]} claims ledger.
 Numbers follow the ledger.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0466}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2567}}
@@ -1288,13 +1293,13 @@ Go + \texttt{Cutoff52Plateau.\allowbreak{}lean} \\
 progression in a maximizing word, an invalid checkpoint, or an
 admissible word exceeding score cap 236 (\(D=22\)), 166 (\(D=23\)), 32
 (\(D=27\)), or 38 (\(k=5, D=25\)) &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/lab/cutoff22-future/README.md}{Cutoff-22}
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff22-future/README.md}{Cutoff-22}
 ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/lab/cutoff23-26/README.md}{Cutoff-23}
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff23-26/README.md}{Cutoff-23}
 ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/lab/cutoff27-34/README.md}{Cutoff-27}
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff27-34/README.md}{Cutoff-27}
 ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/lab/cutoff5-25/README.md}{Five-term
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/lab/cutoff5-25/README.md}{Five-term
 25} \\
 5 & sandwich & P + K & any \(D\), \(n\), \(m\) violating either
 inequality & it holds at all 64 tabulated cutoffs; a counterexample
@@ -1339,6 +1344,7 @@ self-contained \(\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42\) & K + C & a
 at \(N=5\) (Maker first) or \(N=10\) (Maker second) & game-tree
 search \\
 \end{longtable}
+}
 
 Novelty statements are falsifiable too: a single earlier publication of
 a value marked ``new as far as we can tell'' refutes the novelty (not
@@ -1399,7 +1405,7 @@ formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and
 four further controls. The CakeML checker accepted all 20 LRAT proofs.
 The separate archive check compares the identities and recorded verdicts
 of 312 receipts.
-\href{https://github.com/0thernes/erdos-142-atlas/tree/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/grok-dossier/lab/verified_sat}{Replay
+\href{https://github.com/0thernes/erdos-142-atlas/tree/746301a0aa7c41e8d19c72f0148828fbc23780f2/grok-dossier/lab/verified_sat}{Replay
 driver and receipts}
 
 The historical errata script counted occurrences of the correct decimal
@@ -1408,7 +1414,7 @@ as its status (ASTERR27). The corrected script preserves the value
 \(5{,}559{,}060{,}566{,}555{,}523\) and addresses the named fields.
 Applying the script twice to a copy provides a check that the second
 application makes no further edits.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/6708b0717b81b3a9706b99b165f6bdb8019bb3b4/scripts/apply_errata_2026-12-01.py}{Errata
+\href{https://github.com/0thernes/erdos-142-atlas/blob/746301a0aa7c41e8d19c72f0148828fbc23780f2/scripts/apply_errata_2026-12-01.py}{Errata
 replay}
 
 Table 6 counts digest entries at the research-input revision on the
@@ -1419,6 +1425,7 @@ For an inner manifest, run
 \texttt{sha256sum -\allowbreak{}c MANIFEST.\allowbreak{}sha256} from its
 directory in a checkout with LF line endings.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2813}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2940}}
@@ -1452,6 +1459,7 @@ tables and data & 29 &
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}MANIFEST.\allowbreak{}sha256}
 & Grok lab files and logs & 30 & Grok seat \\
 \end{longtable}
+}
 
 The artifact appendices of P1, P2, P4 and P5 identify their source
 commit. Release finalization can update the root manifests after those
@@ -1620,7 +1628,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{6708b0717b81b3a9706b99b165f6bdb8019bb3b4}. The source commit
+\texttt{746301a0aa7c41e8d19c72f0148828fbc23780f2}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1656,10 +1664,10 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{cf68cf277ec3ffa545bc2ab9459b122ee30745695d3d6785b55912c9237cb63b}
+  \texttt{0d26f8734d38ef5e5692ba017ce416e888a09afbe97dba7c5ffad83c81917abc}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{6534265867d5277035cae24cc22e062daeafee2e75ef8f4e66912b6d7ad31a63}
+  \texttt{028b1ade5244f1657a7aa77fb2a9985d995edf65d87b465c3cf8ab7c3e573607}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{ba6be2d4cfcb4e408fe5c0f481667013e173f80da159cb75d4129b139e78e663}
@@ -1716,8 +1724,7 @@ identifies the input artifacts for this rendering.
   \texttt{539aa0a0ad85734837e583dd8e10d0f6f680a7a42fa24bdf02d1319927258c7b}
 \end{itemize}
 
-\textbf{Build environment.}
-\texttt{pandoc 3.\allowbreak{}6.\allowbreak{}4},
+\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}9},
 \texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
 \texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
 \texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with
