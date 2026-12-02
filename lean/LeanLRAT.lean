@@ -1289,7 +1289,7 @@ theorem subsetCard_eq_countTrue {n : Nat} (S : Fin n → Bool) :
     cases S ⟨k, hklt⟩ <;> simp
 
 /-- **Finite-Group 4-AP-Free LRAT Bridge (`group_ap4_cnf_sound`)**:
-    Connects `checkLRAT` directly to `Order64Abelian.FinGroup.UpperBound`. Zero `Classical.choice`. -/
+    Connects `checkLRAT` directly to `Order64Abelian.FinGroup.UpperBound`. -/
 theorem group_ap4_cnf_sound {n m numVars : Nat} (G : Order64Abelian.FinGroup n)
     {steps : List LRATStep}
     (hcheck : checkLRAT numVars (groupAP4CNF G m) steps = true) :

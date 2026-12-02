@@ -1,6 +1,6 @@
 ## Build Standard v1.2.0 audit
 
-Structure **98.6%** · Completion **98.6%** · Core complete **96.8%** · pass 69, partial 0, fail 1, n/a 20, unknown 0
+Structure **100.0%** · Completion **100.0%** · Core complete **100.0%** · pass 70, partial 0, fail 0, n/a 20, unknown 0
 
 | Result | ID | Tier | Item | Detail |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Structure **98.6%** · Completion **98.6%** · Core complete **96.8%** · pass 6
 | pass | A04 | core | Usage examples | matched in README.md |
 | pass | A06 | core | LICENSE | found: LICENSE |
 | pass | A07 | core | CHANGELOG | matched in CHANGELOG.md |
-| fail | A08 | core | Semantic version, tags and a single version source | CHANGELOG.md has no section for 0.11.0; declared done but not detected |
+| pass | A08 | core | Semantic version, tags and a single version source | VERSION 0.11.0 matches CHANGELOG and CITATION |
 | pass | A09 | core | Automated tests that pass | test files found |
 | pass | A10 | core | Informational CI | workflow runs on push |
 | pass | A11 | recommended | Releases | matched in .github/workflows/ci.yml |
