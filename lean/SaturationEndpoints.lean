@@ -184,6 +184,50 @@ theorem three_term_boundary :
       omega
   · decide
 
+/-- A maximal set on [0,N) extends to one on [0,N+1) by keeping its list
+or adjoining just N. Previously blocked sites stay blocked. -/
+theorem maximal_one_site_extension {k N : Nat} {S : List Nat} (h : MaximalFree k N S) :
+    ∃ T, MaximalFree k (N+1) T ∧ (T = S ∨ T = N :: S) := by
+  classical
+  have fresh : N ∉ S := fun hm => (Nat.lt_irrefl N) (h.1.2.1 N hm)
+  by_cases added : APFreeList k (N :: S)
+  · refine ⟨N :: S, ⟨⟨List.nodup_cons.mpr ⟨fresh, h.1.1⟩, ?_, added⟩, ?_⟩, Or.inr rfl⟩
+    · intro x hx
+      rcases List.mem_cons.mp hx with rfl | hs
+      · omega
+      · exact Nat.lt_succ_of_lt (h.1.2.1 x hs)
+    · intro x hx absent free
+      have ne : x ≠ N := fun eq => absent (eq ▸ List.mem_cons_self)
+      have old : x ∉ S := fun hs => absent (List.mem_cons_of_mem _ hs)
+      apply h.2 x (by omega) old
+      intro a d hd terms
+      apply free a d hd
+      intro i hi
+      rcases List.mem_cons.mp (terms i hi) with eq | hs
+      · exact List.mem_cons.mpr (Or.inl eq)
+      · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hs)
+  · refine ⟨S, ⟨⟨h.1.1, fun x hx => Nat.lt_succ_of_lt (h.1.2.1 x hx), h.1.2.2⟩, ?_⟩,
+      Or.inl rfl⟩
+    intro x hx absent
+    by_cases eq : x = N
+    · simpa [eq] using added
+    · exact h.2 x (by omega) absent
+
+/-- Any maximal set can be extended over m extra sites at a cost of at most m. -/
+theorem maximal_finite_extension {k N : Nat} {S : List Nat} (h : MaximalFree k N S) (m : Nat) :
+    ∃ T, MaximalFree k (N+m) T ∧ (∀ x ∈ S, x ∈ T) ∧ T.length ≤ S.length + m := by
+  induction m with
+  | zero => exact ⟨S, h, fun _ hx => hx, Nat.le_refl _⟩
+  | succ m ih =>
+    obtain ⟨U, hu, incl, bound⟩ := ih
+    obtain ⟨T, ht, rfl | rfl⟩ := maximal_one_site_extension hu
+    · exact ⟨_, ht, incl, by omega⟩
+    · exact ⟨_, ht, fun x hx => List.mem_cons_of_mem _ (incl x hx), by simp; omega⟩
+
+#print axioms maximal_one_site_extension
+#print axioms maximal_finite_extension
+
+
 #print axioms missing_endpoint
 #print axioms interval_covered
 #print axioms square_bound

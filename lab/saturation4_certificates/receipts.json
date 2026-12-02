@@ -1,0 +1,84 @@
+[
+  {
+    "name": "s4-25-atmost-8",
+    "n": 25,
+    "cap": 8,
+    "except_witness": null,
+    "cnf_sha256": "3a4aaf327e81b8f782b129ede5cf1ce7c75fbdfb9c229b75be0bc2a0430223f7",
+    "cnf_bytes": 15089,
+    "drup_sha256": "ec9434cfc16c9bb71d99aee0ac88b23593b32842f1a02e7e199d5274b93159b7",
+    "drup_bytes": 387422,
+    "lrat_sha256": "1fb33ee31a35ad23e74597a92859a89242eeb74c9271a841d2610e1f96d9dc2a",
+    "lrat_bytes": 605382
+  },
+  {
+    "name": "s4-25-atmost-9-other",
+    "n": 25,
+    "cap": 9,
+    "except_witness": [
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      17,
+      18,
+      19
+    ],
+    "cnf_sha256": "d77958f6f673806aacaa3f89b9a793f0fe40df40838cdd3a729914bd80ee9f9f",
+    "cnf_bytes": 15357,
+    "drup_sha256": "b477e3a2cade7b81aa0e85f46200e1f1be3cb1db246344643666b2cf3e2fdcd9",
+    "drup_bytes": 769471,
+    "lrat_sha256": "6e326fea377c2dd04978e7d74afb9d0af013be6c47e82b1008496754a8e32325",
+    "lrat_bytes": 1340653
+  },
+  {
+    "name": "s4-26-atmost-9",
+    "n": 26,
+    "cap": 9,
+    "except_witness": null,
+    "cnf_sha256": "6f50e747deb7045fbf78e7405c56d22fe1ea92b5e54891a818f741f5e44aa992",
+    "cnf_bytes": 16570,
+    "drup_sha256": "e93a0e274105b0edcdf7a9d7eb54f77f714a6bca73037ea89dec1888de7ea762",
+    "drup_bytes": 1092522,
+    "lrat_sha256": "fa6132ba358dccc918e6ff22204178e80e19db26ddd5d3d7a81cb9cd8f3d7109",
+    "lrat_bytes": 1917925
+  },
+  {
+    "name": "s4-27-atmost-9",
+    "n": 27,
+    "cap": 9,
+    "except_witness": null,
+    "cnf_sha256": "e13fa3f4f2c79945e4206efd50c3cba3f422b44276752214ef09c22009f45ccd",
+    "cnf_bytes": 17860,
+    "drup_sha256": "493de2298488b12dbea6d5ea1d4b55354a675d004c312b7c4db86e0ae192d1f0",
+    "drup_bytes": 1184989,
+    "lrat_sha256": "266bcd0f5682646b53d6780e719ad86cfd5aaf1a0b04397739c58376627801ba",
+    "lrat_bytes": 1769591
+  },
+  {
+    "name": "s4-33-atmost-11-other",
+    "n": 33,
+    "cap": 11,
+    "except_witness": [
+      6,
+      10,
+      12,
+      14,
+      15,
+      17,
+      19,
+      20,
+      22,
+      24,
+      28
+    ],
+    "cnf_sha256": "689bda3066b3d53ecff0454eb51d0608f9bdfc63978ce3eb5eabd415d5b66aa2",
+    "cnf_bytes": 27549,
+    "drup_sha256": "115c2b9a876b9ac1f281716a3fa69160276c6c667b220a51721ac8a78a81434c",
+    "drup_bytes": 6296607,
+    "lrat_sha256": "d541b2fed5add3b7cb1e55e6e7ebf93f94db5bcb92a28c60fa9c65f8f8296b7a",
+    "lrat_bytes": 10818720
+  }
+]

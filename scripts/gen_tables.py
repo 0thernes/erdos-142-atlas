@@ -1257,6 +1257,19 @@ add("AST365", "gap", "Everything",
     "lab/szekeres365-neighborhood/README.md; crosscheck.py; results.json; minisat365.txt; d00127a",
     "Find a 65-site witness on the full interval or certify its exclusion.", "open", "computer-assisted")
 
+add("CDXS4R", "gap", "Opposite",
+    "The exact minimum size of an inclusion-maximal four-term-free set on intervals of lengths 45 to 54 is respectively 13, 14, 14, 15, 15, 16, 16, 16, 16, 16. The ten native witnesses pass an independent direct maximality test.",
+    "lab/saturation4_certificates/intervals.json; neon4-dossier/rust/wave3_sat4_games.rs; lab/saturation4_certificates/README.md; AS20; priority: unverified",
+    "Separate exhaustive search from proof-trace coverage at each length.", "accepted", "computer-assisted")
+add("CDXS4U", "gap", "Opposite",
+    "The minimum maximal four-term-free set is unique at interval lengths 25 and 33, with sizes nine and eleven. At length 27 the two minimizers are reflections. Projected SAT gives all labelled minimizer counts for lengths 25 to 35.",
+    "lab/saturation4_certificates/counts.json; lab/saturation4_certificates/receipts.json; lab/saturation4_certificates/replay.py; AS20; priority: unverified",
+    "Use the five archived proof traces for the stated lower bounds and uniqueness cases.", "accepted", "computer-assisted")
+add("CDXS4E", "gap", "Opposite",
+    "A maximal progression-free set on an interval extends to any longer interval by adding at most one point per extra site. Hence the minimum maximal size can rise by at most m on extension by m sites.",
+    "lean/SaturationEndpoints.lean: maximal_one_site_extension, maximal_finite_extension; lab/saturation4_certificates/README.md",
+    "Apply the witness extension in comparisons between interval lengths.", "fixed", "proof-checked")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

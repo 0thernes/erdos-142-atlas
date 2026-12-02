@@ -22,6 +22,9 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Extended the four-term saturation census through length 54. At lengths 25 and 33 a single labelled minimum set exists. Five archived UNSAT proofs cover the stated thresholds and uniqueness tests. Two core Lean theorems explain how maximal sets extend when sites are appended. [Census, proofs and scope](lab/saturation4_certificates/README.md)
+- Corrected the exponent hypothesis in P1 Proposition 5.8 and supplied the maximum-attainment argument in Theorem 5.3. [Paper source](papers/suite/p1/src/05_thm.md)
+
 - At period 54 and four-term cutoff 27, the exact maximum is 18 occupied sites. Two computations verify it, and an unconditional Lean coset argument gives an upper bound of 21. [Witness, Lean, SAT and search replays](lab/cutoff27-period54/README.md)
 
 - A period-35 witness gives $2/5\le\beta_4(D)\le11/27$ at four-term cutoffs 27 through 34. The maximum over all periods through 81 is $2/5$, and any period attaining $11/27$ at cutoff 27 is at least 108. [Proof, exhaustive checks and limitations](lab/cutoff27-period35/README.md)

@@ -67,6 +67,8 @@ jobs:
       - name: Check the archived SAT receipts and finite CNF projection
         run: |
           python -m pip install python-sat==1.9.dev25
+          python -B lab/saturation4_certificates/replay.py
+          python -B lab/saturation4_certificates/check_data.py --recount
           python -B grok-dossier/lab/verified_sat/lrat_replay.py --check-archive
           python -B grok-dossier/lab/verified_sat/replay-2026-12-01/verify.py
           python -B -m unittest discover -s grok-dossier/lab/verified_sat -p test_lrat_replay.py -v
