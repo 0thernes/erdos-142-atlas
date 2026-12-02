@@ -1,3 +1,4 @@
+import Cutoff19Plateau
 import Cutoff27Period35
 import Cutoff27Period54
 import FiniteFrontier
@@ -9,6 +10,10 @@ import SaturationCensusCriterion
 import SaturationIncidence
 
 -- These reports distinguish core reductions from the classical foundations of the general lemmas.
+#print axioms Cutoff19Plateau.admissible
+#print axioms Cutoff19Plateau.prefix_count
+#print axioms Cutoff19Plateau.threshold_iff_of_upper
+#print axioms Cutoff19Plateau.intercept_necessary
 #print axioms Erdos142Patched.interval_r_step_le
 #print axioms Erdos142Patched.interval_r_extension_le
 #print axioms Erdos142Patched.interval_r_mono

@@ -18,6 +18,32 @@ The C++ verifier enumerates every admissible 38-bit history, in lexicographic or
 
 The lower verifier reads the word **000001011010001000010000011** from Neon's pinned record. Its eight occupied positions modulo 27 are **5, 7, 8, 10, 14, 19, 25, 26**. It checks all $27\cdot26=702$ starts and allowed positive steps through 26 by modular indexing. The repeated word first contains a progression at step 27. It therefore attains $8/27$ through cutoff 26. Increasing the cutoff can only reduce the optimum, so the two endpoint checks prove every equality in the stated interval.
 
+## Earlier construction and exact finite maxima
+
+In 2005 Lorenz and Stephanie Halbeisen proved that the largest three-term-progression-free subset of the cyclic group of order 27 has eight elements. Their table gives the residues $T=\{0,1,3,4,9,10,12,13\}$. Repeating $T$ every 27 sites gives a lower bound of $8/27$ for each cutoff through 26. The missing ingredient for equality on arbitrary intervals is an upper bound that also applies to sets of other periods and sets with no period. The cutoff-19 graph above supplies that bound. [Halbeisen and Halbeisen, witness table and Proposition 2.7](https://ems.press/content/serial-article-files/45272#page=6)
+
+Let $f_{3,D}(n)$ denote the largest number of sites that can be occupied in a length-$n$ interval while avoiding triples with steps from 1 through $D$. For every integer $q\ge0$ and every $19\le D\le26$,
+
+$$
+f_{3,D}(27q+14)=8(q+1).
+$$
+
+**Proof.** Number the sites from zero. Each of the first $q$ full periods contributes eight sites of $T$. The remaining 14 sites contain every residue in $T$, since its largest residue is 13. Any forbidden triple would reduce to a nonconstant triple modulo 27. Thus the prefix contains $8(q+1)$ admissible sites. Conversely, any set legal at cutoff $D$ is legal at cutoff 19. Substituting $n=27q+14$ into the verified inequality $27f_{3,19}(n)\le8n+104$ gives $27f_{3,D}(n)\le216(q+1)$. The bounds agree. Already at $n=14$, the excess $27\cdot8-8\cdot14=104$ shows that 104 is the smallest possible additive constant at this slope for each of the eight cutoffs.
+
+**Formal scope.** Lean proves the construction admissible, counts its occupied sites for every $q$, and proves the exact threshold given the cutoff-19 upper inequality. The C++ replay above establishes that hypothesis. [Lean declarations](../../lean/Cutoff19Plateau.lean)
+
+**Priority as of 1 December 2026.** Raff's thesis and the Raff–Zeilberger table stop at cutoff 17 for triples. The authors' 2024 supplement gives periodic words through 13, skipping 12. A search of the public citation trail and of work on bounded common differences, forbidden patterns and periodic words found no earlier proof of the cutoff-19 interval upper bound. Worldwide priority remains unverified. [Raff's thesis, Figure 2.6](https://sites.math.rutgers.edu/~zeilberg/Theses/PaulRaffThesis.pdf) · [Raff–Zeilberger, table on p. 2](https://arxiv.org/pdf/0907.2831v2#page=2) · [Authors' 2024 supplement](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html)
+
+### SAT checks at lengths 14, 41 and 68
+
+Glucose 4 found admissible sets of sizes 8, 16 and 24 at cutoff 26. A second check tested every pair of occupied endpoints for an occupied midpoint. At cutoff 19, drat-trim verified three unsatisfiability proofs excluding sizes 9, 17 and 25. These two endpoint cutoffs cover the whole plateau at each tested length by monotonicity. The saved receipt includes the actual sites, input hashes, proof hashes and checker verdicts. [Six-case receipt](prefix_thresholds.jsonl) · [SAT replay](check_thresholds.py)
+
+With python-sat installed and drat-trim on the executable search path, run the following from the repository root. The archived receipt used python-sat 1.9.dev21. The script writes its six JSON records to standard output and keeps the proof traces in a temporary directory.
+
+~~~text
+python -B lab/neon_plateau_replay/check_thresholds.py
+~~~
+
 ## Provenance and SHA-256
 
 Neon's exact solver, separate upstream verifier and JSONL output are pinned to commit **e8e976c9fa157e8b7c5eb99f097176b361640400**. The local C++ code constructs its own graph and potential. Its original audit source digest is preserved byte for byte. The JSON row digest below includes its terminating LF. The binary word digest uses its 27 ASCII digits alone. The transcript digest uses LF line endings. [Neon solver](https://github.com/0thernes/erdos-142-atlas/blob/e8e976c9fa157e8b7c5eb99f097176b361640400/neon4-dossier/rust/beta_exact.rs) · [Neon verifier](https://github.com/0thernes/erdos-142-atlas/blob/e8e976c9fa157e8b7c5eb99f097176b361640400/neon4-dossier/rust/verify_beta_independent.rs) · [Pinned JSONL](https://github.com/0thernes/erdos-142-atlas/blob/e8e976c9fa157e8b7c5eb99f097176b361640400/neon4-dossier/lab/results/beta_exact_rust.jsonl)

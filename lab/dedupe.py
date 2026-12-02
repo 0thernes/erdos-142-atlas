@@ -636,6 +636,11 @@ def read_conflict_register(path: Path) -> dict:
 def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
     claims: List[Claim] = []
     bound_zoo_violations: List[dict] = []
+    # A bounded-step interval theorem needs its domain in the claim fingerprint.
+    finding_scopes = {
+        "CDXPL19": dict(forbidden_steps="1..D", quantifiers="for all q and D",
+                        conditions="q a nonnegative integer, 19 <= D <= 26, n = 27q + 14"),
+    }
 
     # 1. FINDINGS.tsv. The AS and GR prefixes retain the originating seat.
     findings_path = ROOT / "FINDINGS.tsv"
@@ -652,7 +657,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
                     seat={
                         "AS": "Astra", "ASPB": "Astra", "ADL": "Astra", "AML": "Astra",
                         "AAR": "Astra", "ASA": "Astra", "APS": "Astra", "GR": "Grok",
-                        "MC": "MCode", "MCGA": "MCode",
+                        "MC": "MCode", "MCGA": "MCode", "CDXPL": "Codex",
                     }.get(cid.rstrip("0123456789"), "GLM"),
                     zone=(row.get("zone") or "Meta").strip(),
                     cls=(row.get("class") or "").strip(),
@@ -661,6 +666,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
                     evidence=ev,
                     status=(row.get("status") or "open").strip(),
                     witness_dep=registry_witness(ev, f"FINDINGS:{cid}"),
+                    **finding_scopes.get(cid, {}),
                 ))
 
     # 2. seats/opus-report.md (Fable/Opus markdown table)

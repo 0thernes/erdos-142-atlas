@@ -1241,6 +1241,11 @@ add("AST365", "gap", "Everything",
     "lab/szekeres365-neighborhood/README.md; crosscheck.py; results.json; minisat365.txt; d00127a",
     "Find a 65-site witness on the full interval or certify its exclusion.", "open", "computer-assisted")
 
+add("CDXPL19", "gap", "D-flow",
+    "For three-term cutoffs 19 through 26, every interval length 27q+14 has finite maximum 8(q+1). The period-27 lower construction was published by Halbeisen and Halbeisen in 2005. The cutoff-19 interval certificate gives the matching upper bound and sharp additive constant 104.",
+    "Halbeisen and Halbeisen (2005), p. 119; lab/neon_plateau_replay/README.md; lean/Cutoff19Plateau.lean; B052",
+    "Formalize the cutoff-19 interval certificate to discharge the remaining Lean hypothesis. Historical priority remains unverified.", "fixed", "computer-assisted")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

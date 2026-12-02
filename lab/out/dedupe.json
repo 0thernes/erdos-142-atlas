@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 625,
-    "merged_claims": 625,
+    "input_claims": 626,
+    "merged_claims": 626,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 607,
+      "in": 608,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -494,7 +494,7 @@
   ],
   "stratification": {
     "counts": {
-      "object": 254,
+      "object": 255,
       "construction": 60,
       "asymptotic": 120,
       "meta": 191
@@ -20951,6 +20951,43 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "a70ffc70cbdd425645d588dc2a473fefec2c34c734a2b25aee17d3e3ebd12a5c",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "CDXPL19",
+      "seat": "Codex",
+      "zone": "D-flow",
+      "cls": "gap",
+      "statement": "For three-term cutoffs 19 through 26, every interval length 27q+14 has finite maximum 8(q+1). The period-27 lower construction was published by Halbeisen and Halbeisen in 2005. The cutoff-19 interval certificate gives the matching upper bound and sharp additive constant 104.",
+      "quantifiers": "for all q and D",
+      "conditions": "q a nonnegative integer, 19 <= D <= 26, n = 27q + 14",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "B052",
+        "Halbeisen and Halbeisen (2005), p. 119",
+        "lab/neon_plateau_replay/README.md",
+        "lean/Cutoff19Plateau.lean"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "1..D",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:CDXPL19",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "c2cf9df963fc5422b0f132cef53e2c95a6d245482f3ac1c2b1cfd99bb00b738c",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

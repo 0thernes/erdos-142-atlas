@@ -22,6 +22,8 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 ## Unreleased
 
+- Identified the published 2005 lower construction for the three-term $8/27$ plateau. Combined it with the cutoff-19 certificate to determine the exact maximum on every interval of length $27q+14$ at cutoffs 19 through 26. [Finite equality, Lean scope and prior art](lab/neon_plateau_replay/README.md#earlier-construction-and-exact-finite-maxima)
+
 - At period 54 and four-term cutoff 27, the exact maximum is 18 occupied sites. Two computations verify it, and an unconditional Lean coset argument gives an upper bound of 21. [Witness, Lean, SAT and search replays](lab/cutoff27-period54/README.md)
 
 - A period-35 witness gives $2/5\le\beta_4(D)\le11/27$ at four-term cutoffs 27 through 34. The maximum over all periods through 81 is $2/5$, and any period attaining $11/27$ at cutoff 27 is at least 108. [Proof, exhaustive checks and limitations](lab/cutoff27-period35/README.md)
