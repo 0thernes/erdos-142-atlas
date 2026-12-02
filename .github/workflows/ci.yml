@@ -308,6 +308,11 @@ jobs:
           lake env leanchecker LratSoundness
           lake env leanchecker RothEscape
           lake env leanchecker SA2DualSoundness
+          lake env leanchecker MakerBreaker3AP
+          lake env leanchecker Order64Abelian
+          lake env leanchecker LeanLRAT
+          lake env leanchecker Order64LRAT
+          lake env leanchecker Lasserre2Cert
           lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean
           if lake env lean NegativeTamperTest.lean; then echo "ERROR: root tamper test unexpectedly passed"; exit 1; else echo "OK: root NegativeTamperTest rejected as required"; fi
