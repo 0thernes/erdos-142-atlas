@@ -82,6 +82,14 @@ jobs:
             "$RUNNER_TEMP/$source" > "$RUNNER_TEMP/$source.tsv"
             diff -u lab/tsotchke_fit/maximal_spectrum.tsv "$RUNNER_TEMP/$source.tsv"
           done
+      - name: Replay both seven-deletion censuses of the ternary set in [365]
+        run: |
+          census=lab/szekeres365-neighborhood
+          for source in deletions outsider_census; do
+            g++ -std=c++20 -O3 "$census/$source.cpp" -o "$RUNNER_TEMP/$source"
+            "$RUNNER_TEMP/$source" 7 > "$RUNNER_TEMP/$source.tsv"
+            diff -u "$census/outsider_census.tsv" "$RUNNER_TEMP/$source.tsv"
+          done
       - name: Rebuild the claim graph from the generated registers
         run: |
           python -B scripts/make_standard_docs.py --claims-and-data
