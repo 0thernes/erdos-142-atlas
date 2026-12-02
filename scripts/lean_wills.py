@@ -48,6 +48,15 @@ VERBS = (
     "re-read", "watch", "repeat", "cite", "link", "measure", "test", "verify",
     "prove", "discharge", "state", "apply", "decide", "request", "wait",
     "replay", "finish", "write", "split", "spelling",
+    "correct", "reduce", "address", "reconcile", "check", "resolve",
+    # The imperatives the registers actually use. Without these the portfolio
+    # counted a third of the ledger under "other" and could not be filtered by
+    # the move a row asks for.
+    "add", "merge", "locate", "retain", "use", "determine", "start", "quote",
+    "label", "define", "preserve", "run", "compare", "replace", "relabel",
+    "review", "formalize", "program", "map", "fit", "audit", "attribute",
+    "rename", "supply", "solve", "derive", "note", "mark", "name", "order",
+    "update", "publish", "deploy", "tag", "prefix", "number", "extract",
 )
 
 
@@ -218,6 +227,67 @@ def _conflict_will(row):
     if resolution:
         return "apply the recorded resolution: %s" % resolution
     return "decide this %s disagreement between the two claims, record which claim holds and why" % (kind or "scope")
+
+
+# The verb each class of seat gap asks for. Every disposition in this ledger
+# opens with one, so a reader can filter the ledger by the move it requests.
+_SEAT_GAP_VERB = {
+    "bug": "fix",
+    "error": "correct",
+    "issue": "resolve",
+    "problem": "reduce",
+    "concern": "address",
+    "conflict": "reconcile",
+    "gap": "close",
+    "hole": "prove",
+    "blindspot": "check",
+    "dilemma": "decide",
+}
+
+
+def _seat_gap_will(row):
+    """A disposition for a gap the Opus seat recorded in its own register.
+
+    The seat wrote its own next step for every row, and the ledger cites that
+    step rather than restating it. The disposition opens with the verb the
+    class asks for, so the ledger can be filtered by the move it requests.
+    A row that links to a canonical identifier is already listed under the
+    finding or bound kind, so the canonical link is named here instead of
+    merging the two lanes away: AGENTS.md rule 4 keeps every gap, and a
+    disagreement is never removed by deduplication.
+    """
+    nxt = (row.get("next") or "").strip()
+    verb = _SEAT_GAP_VERB.get(norm(row.get("class") or ""), "resolve")
+    if norm(nxt) in PLACEHOLDERS:
+        disposition = verb + " this row and record the move in the seat's register"
+    else:
+        disposition = verb + " this row and apply the seat's step: " + nxt
+    canonical = (row.get("canonical_ids") or "").strip()
+    if canonical:
+        disposition += " (the canonical register also carries this row as " + canonical + ")"
+    return disposition
+
+
+def _seat_conflict_will(row):
+    """A disposition for a disagreement the Opus seat recorded."""
+    resolution = (row.get("resolution") or "").strip()
+    status = norm(row.get("status") or "")
+    if status in ("resolved", "closed", "fixed"):
+        return "keep both sides and the resolution, and re-check the row when either side changes"
+    if resolution:
+        return "apply the recorded resolution: " + resolution
+    return "state the precise disagreement between the two sides and mark the row resolved only with evidence"
+
+
+def _backlog_will(row):
+    """A disposition for a Lean backlog row that carries a statement sketch."""
+    nxt = (row.get("next") or "").strip()
+    sketch = (row.get("lean_sketch") or "").strip()
+    if norm(nxt) in PLACEHOLDERS:
+        if sketch:
+            return "write the Lean statement for this row and record the method that would close it"
+        return "state the row as a Lean proposition, record its method, and give it a disposition"
+    return nxt
 
 
 def _missing_will(row):
@@ -607,8 +677,53 @@ def collect() -> tuple[list[dict[str, str]], list[str]]:
         if norm(row["next"]) in PLACEHOLDERS:
             gaps.append("paper-risk:%s" % row["id"])
 
+    # The Opus seat keeps its own evidence in its own folder. The projection
+    # in scripts/opus_register.py puts it in the canonical schema so that each
+    # of its rows carries a disposition here too.
+    for row in read_tsv_loose(ROOT / "seats" / "opus" / "GAPS.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _seat_gap_will(row)
+        rows.append({"id": ident, "kind": "seat-gap",
+                     "cls": row.get("class") or "",
+                     "zone": row.get("zone") or "",
+                     "status": row.get("status") or "",
+                     "label": row.get("label") or "",
+                     "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("seat-gap:%s" % ident)
+
+    for row in read_tsv_loose(ROOT / "seats" / "opus" / "CONFLICTS.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _seat_conflict_will(row)
+        rows.append({"id": ident, "kind": "seat-conflict", "cls": "conflict",
+                     "zone": row.get("topic") or "",
+                     "status": row.get("status") or "",
+                     "label": "reported", "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("seat-conflict:%s" % ident)
+
+    for row in read_tsv_loose(ROOT / "seats" / "opus" / "LEAN_BACKLOG.tsv"):
+        ident = (row.get("id") or "").strip()
+        if not ident:
+            continue
+        nxt = _backlog_will(row)
+        rows.append({"id": ident, "kind": "lean-backlog",
+                     "cls": row.get("class") or "lean-open",
+                     "zone": row.get("zone") or "Formalisation",
+                     "status": row.get("status") or "open",
+                     "label": row.get("label") or "reported", "next": nxt})
+        if norm(nxt) in PLACEHOLDERS:
+            gaps.append("lean-backlog:%s" % ident)
+
     sources = {
         "finding": "FINDINGS.tsv",
+        "seat-gap": "seats/opus/GAPS.tsv",
+        "seat-conflict": "seats/opus/CONFLICTS.tsv",
+        "lean-backlog": "seats/opus/LEAN_BACKLOG.tsv",
         "bound": "BOUND_ZOO.csv",
         "certificate": "grok-dossier/certs/inventory.tsv",
         "lean-coverage": "grok-dossier/lean-coverage/coverage.tsv",
@@ -660,6 +775,13 @@ def render(rows: list[dict[str, str]]) -> str:
     out.append("")
     out.append("Where a source belongs to another seat the ledger assigns the disposition")
     out.append("rather than editing the file, so no seat's wording is overwritten.")
+    out.append("")
+    out.append("The seat-gap, seat-conflict and lean-backlog sections carry the Opus seat's")
+    out.append("own registers, projected into the canonical schema by")
+    out.append("scripts/opus_register.py. The seat's evidence stays in its own folder;")
+    out.append("only the projection is read here. A seat-gap row that the canonical")
+    out.append("register also carries names that identifier, so the two lanes stay visible")
+    out.append("side by side instead of one being merged away.")
     out.append("")
     by_kind: dict[str, list[dict[str, str]]] = {}
     for row in rows:

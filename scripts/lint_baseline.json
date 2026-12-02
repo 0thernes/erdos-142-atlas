@@ -24,7 +24,8 @@
     "LEAN_WILLS.md": {
       "reason": "generated ledger whose rows quote register text verbatim",
       "counts": {
-        "ascii-operator": 18
+        "ascii-Erdos": 10,
+        "ascii-operator": 77
       }
     },
     "PREREGISTRATION.md": {
@@ -152,6 +153,43 @@
         "ascii-Erdos": 1
       }
     },
+    "research_notes/Erdős 142 Opus research dossier/32_lean_backlog.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-Erdos": 5,
+        "ascii-operator": 61
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/34_paper_pipeline.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-operator": 11
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/35_repo_protocol_baseline.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-Erdos": 1
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/37_notation_terminology_style.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-Erdos": 1
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/38_code_audit.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-operator": 8
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/42_sat_certificates.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-operator": 31
+      }
+    },
     "research_notes/Erdős 142 Opus research dossier/91_subproblems_attack_plans.md": {
       "reason": "archived research dossier",
       "counts": {
@@ -217,6 +255,70 @@
         "ascii-operator": 1
       }
     },
+    "research_notes/Erdős 142 Opus research dossier/X2_astra.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-operator": 11
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/X2_grok-dossier.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-Erdos": 1,
+        "ascii-operator": 15
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/X2_grok-seat-tsotchke-google.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-Erdos": 1,
+        "ascii-operator": 22
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/X2_lab-other.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-operator": 16
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/X2_mcode-opus.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-operator": 6
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/X2_neon.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-Erdos": 1,
+        "ascii-operator": 45
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/X2_papers-white.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-Erdos": 2,
+        "ascii-operator": 23
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/X2_registers-bounds-atlas.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-operator": 32
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/X2_registers-findings.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-operator": 22
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/X2_release-compliance.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-operator": 1
+      }
+    },
     "research_notes/Erdős 142 Opus research dossier/X_codex_astra_top_level.md": {
       "reason": "archived research dossier",
       "counts": {
@@ -241,6 +343,19 @@
       "reason": "archived research dossier",
       "counts": {
         "ascii-Erdos": 1
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/reconciled/DV_plan.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-operator": 87
+      }
+    },
+    "research_notes/Erdős 142 Opus research dossier/reconciled/STYLE_lint_spec.md": {
+      "reason": "archived research dossier",
+      "counts": {
+        "ascii-Erdos": 1,
+        "ascii-operator": 1
       }
     },
     "research_notes/Erdős 142 Opus research dossier/reconciled/XM_post-snapshot-delta.md": {

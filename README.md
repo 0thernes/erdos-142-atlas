@@ -4,15 +4,34 @@
 
 For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic progression. Erdős #142 asks for an explicit function $g_k$ for which $r_k(N)/g_k(N)\to1$. The problem remains open.
 
-This atlas studies what happens when the allowable differences are restricted, computes finite extrema, and records which arguments extend to every interval length. Each entry in the claim register identifies its mathematical object, evidence and scope. [Claim register](CLAIMS.md) · [Lean statements and assumptions](FORMALIZATION.md)
+**What this repository is.** An atlas of the possibility space around #142: the live bound register, the bounded-difference variant $\beta_k(D)$, finite exact values, the formal statements, and the arguments that do and do not extend to every interval length. Every entry names its mathematical object, its evidence and its scope.
+
+**What it is not.** Nothing here improves a bound on $r_k(N)$ for large $N$. The rows below are the field's published frontier, this repository's own finite and variant results, and the open questions between them. The gap between the upper and lower bounds on $r_k(N)$ is untouched, and Erdős #142 remains open. [Claim register](CLAIMS.md) · [Lean statements and assumptions](FORMALIZATION.md)
 
 ## Start here
 
-**Status labels.** A *proof* is a published or Lean-checked argument. *Lean* means checked by the Lean kernel. *Computer-assisted* means a finite certificate accepted by independent programs that are not formally verified. *Open* means unresolved. Nothing below solves Erdős #142.
+**Status labels.** A *proof* is a published argument or a Lean-checked one. *Lean* means checked by the Lean kernel. *Computer-assisted* means a finite certificate accepted by independent programs that are not formally verified. *Reported* means the bound is attributed to a source this repository has not itself verified. *Open* means unresolved. Nothing below solves Erdős #142.
+
+**The field's frontier for $r_3(N)$, before any atlas result.** Upper bounds on the size of a three-term-progression-free set; lower bounds from constructions. The labels are the repository's own.
+
+| direction | bound | source | label |
+|---|---|---|---|
+| upper | $r_3(N)=O(N/\log\log N)$ | Roth 1953, J. London Math. Soc. 28 | verified |
+| upper | $r_3(N)\le N(\log\log N)^6/\log N$ | Sanders 2011, Ann. Math. 174 | reported |
+| upper | $r_3(N)\le N/(\log N)^{1+c}$ | Bloom–Sisask 2020, arXiv 2007.03528 | verified |
+| upper | $r_3(N)\le N\exp(-c(\log N)^{1/12})$ | Kelley–Meka 2023, arXiv 2302.05537 | verified |
+| upper | $r_3(N)\le N\exp(-c(\log N)^{1/9})$ | Bloom–Sisask 2023, arXiv 2309.02353 (preprint) | verified |
+| upper | $r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$ | Raghavan 2026, arXiv 2603.27045v3 (preprint) | reported |
+| lower | $r_3(N)\ge N\,2^{-(2\sqrt{\log_2 N}+o(1))}$ | Behrend 1946, PNAS 32 | verified |
+| lower | $r_3(N)\ge N\exp(-(2\sqrt{\ln(24/7)}+o(1))\sqrt{\ln N})$ | EHPS 2024, arXiv 2406.12290 | reported |
+| lower | $r_3(N)\ge N\exp(-C\sqrt{\log N})$ for every $C>2\sqrt{\ln(250/73)}$ | 555tery 2026, replayed by this repository | proof-checked |
+| lower | $r_3(N)\ge N\exp(-(C'+o(1))\sqrt{\ln N})$, $C'=C\sqrt{\ln 2}<2.17035$ | Elsholtz–Roth 2026, arXiv 2611.40206v1 (preprint) | reported |
+
+With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\liminf\frac{\log G_3(N)}{\log\log N}\le\limsup\frac{\log G_3(N)}{\log\log N}\le\frac12$, which is open.
 
 | quantity | current statement | label |
 |---|---|---|
-| $r_3(N)$, defect exponent window | $r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$ (Raghavan 2026); lower bound $N\exp(-C\sqrt{\log N})$ (Behrend type) | proof (literature); window $[1/6,1/2]$, open |
+| $r_3(N)$, defect exponent window | $r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$ (Raghavan 2026, preprint); lower bound $N\exp(-C\sqrt{\log N})$ (555tery, kernel-checked) | upper `reported`, lower `proof-checked`; window $[1/6,1/2]$, open |
 | $\beta_3(D)$, three terms, differences at most $D$ | exact through $D=51$; $\beta_3(52)\in[14/65,11/48]$ | computer-assisted; witnesses Lean-checked |
 | $\beta_4(D)$, four terms | exact through $D=26$, including $16/39$ at 22 and $11/27$ for 23–26; $2/5\le\beta_4(D)\le11/27$ for $27\le D\le34$ | [period-35 witness, finite-period optimum and proof scope](lab/cutoff27-period35/README.md) |
 | $\beta_5(D)$, five terms | $16/25$ for $7\le D\le24$; $\beta_5(25)\in[5/9,5/8]$ | computer-assisted |
@@ -159,11 +178,11 @@ The `just tables`, `just lab` and `just verify` recipes regenerate the registers
 
 ---
 
-## Key numbers (2026-11-29)
+## Key numbers (2026-12-01)
 
 - `r_3(211) = 43` ([43-site lower witness, independent enumeration and Lean proof](lab/witness211/README.md)); `r_3(212) ∈ {43,44}`; `r_4(142)=58`; `r_5(115)=67`; `r_6(147)=95`.
 - Longest k=3 plateau: `N=174..193`, value 40, 20 terms.
-- `β_3(D)`: `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19, 6/19, 6/19, 6/19, 6/19, 6/19` for `D=1..18` (14–18 computed here); **`β₃(D) = 8/27` exactly for D=19..26** (Neon4 Rust + C++ replay).
+- `β_3(D)`: `2/3, 2/3, 1/2, 4/9, 4/9, 4/9, 4/9, 4/9, 2/5, 4/11, 1/3, 56/177, 6/19, 6/19, 6/19, 6/19, 6/19, 6/19` for `D=1..18` (14–18 computed here); `8/27` for `D=19..26`; `2/7` at 27; `8/29` at 28; `10/37` for `29..36`; `10/39` for `37..38`; **`3/13` for `39..51`**; `β_3(52)∈[14/65,11/48]` is the first unresolved cutoff.
 - **State-space identity**: `|states(β₃(D))| = I₃(2D)` for D=1..16, two independent implementations — the D-flow's cost is the entropy growth.
 - The 56/177 certificate: 96,847 states, 140,840 edges, unique 177-cycle; reoptimising at cutoff 13 gives 6/19; the drop is `2/3363`.
 - The 4/9 lattice: 54 of 256 subsets force 4/9; 13 inclusion-minimal sufficient families; 19 inclusion-maximal insufficient.

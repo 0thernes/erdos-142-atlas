@@ -29,7 +29,7 @@ from pathlib import Path
 from latex2mathml.converter import convert as mathml
 from markdown_it import MarkdownIt
 
-from dossier import EXTRA_STYLE, current_sections
+from dossier import EXTRA_STYLE, current_sections, ladder as dossier_ladder
 from live_status import facts as live_facts
 from notation import notate
 from pages_extra import diagrams_inner, principles_inner
@@ -768,6 +768,28 @@ def companion_pages() -> dict:
     }
 
 
+def _current_reach_headings(body_md: str) -> str:
+    """Rewrite a dated reach in a section heading to the live register's value.
+
+    The 30 November report is evidence and its prose is kept as written, but a
+    heading that advertises a superseded cutoff is the first thing a reader
+    sees, and the table of contents repeats it.  The reach is read from the live
+    ladder rather than written out, so the heading cannot drift from the
+    register the way a hand-typed number does.
+    """
+    reach = 0
+    for segment in dossier_ladder()[3]:
+        if segment["exact"]:
+            reach = max(reach, int(segment["hi"]))
+    if not reach:
+        return body_md
+    return re.sub(
+        r"(?m)^(### [\d.]+ The bounded-difference D-flow: exact through D = )\d+",
+        lambda m: m.group(1) + str(reach),
+        body_md,
+    )
+
+
 def build(variant: str = "index"):
     """Return (full_document, body_fragment, stats)."""
     raw_bytes = SRC.read_bytes()
@@ -791,6 +813,7 @@ def build(variant: str = "index"):
         raise SystemExit("expected the H1 after the status paragraph")
     h1_md = lines[i][2:].strip()
     body_md = "\n".join(lines[i + 1:])
+    body_md = _current_reach_headings(body_md)
     body_md = re.sub(r"(?m)^<!-- (?:BEGIN|END) GEN:[^>]*-->[ \t]*\n", "", body_md)
 
     src_counts = {

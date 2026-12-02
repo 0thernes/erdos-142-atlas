@@ -121,14 +121,25 @@ def violations(fact: dict) -> list[tuple[str, str, int, str]]:
                             "the register reaches D = %d"
                             % (stated, fact["k3_exact_reach"])))
 
-        # R4  The superseded 1/9 defect-exponent frontier must not reappear.
+        # R4  The superseded 1/9 defect-exponent frontier must not be asserted.
+        #     A line that mentions the old window in order to correct it is fine.
         for number, line in lines_with(text, r"\[1/9,\s*1/2\]"):
+            lowered = line.lower()
+            if any(word in lowered for word in ("not", "prior", "superseded",
+                                                "stale", "instead", "was")):
+                continue
             out.append((name, "R4", number,
-                        "quotes the superseded 1/9 defect-exponent window: %s" % line[:90]))
+                        "asserts the superseded 1/9 defect-exponent window: %s" % line[:90]))
 
-        # R5  The four-term cutoff-22 value is 16/39, not the old bracket.
+        # R5  The four-term cutoff-22 value is 16/39, not the old bracket.  A
+        #     line that names the kernel-checked theorem which still states the
+        #     old bracket is describing what the kernel proves, not asserting a
+        #     current value; the divergence is registered as a finding instead.
         for number, line in lines_with(
                 text, r"(?:beta_4|\\beta_4)\(22\)[^.\n]{0,60}23/55"):
+            if any(word in line for word in ("four22", "CertificateGap",
+                                             "Erdos142Patched")):
+                continue
             out.append((name, "R5", number,
                         "quotes the superseded cutoff-22 bracket 23/55: %s" % line[:90]))
     return out

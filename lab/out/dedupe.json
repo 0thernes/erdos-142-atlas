@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 633,
-    "merged_claims": 633,
+    "input_claims": 634,
+    "merged_claims": 634,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 615,
+      "in": 616,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -495,7 +495,7 @@
   "stratification": {
     "counts": {
       "object": 258,
-      "construction": 61,
+      "construction": 62,
       "asymptotic": 120,
       "meta": 194
     },
@@ -21250,6 +21250,43 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "ea6450f09ac4c28a53cd844f6fa5cd6e84b51f85c7f25883e76fcdf6498a363d",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "MC36",
+      "seat": "MCode",
+      "zone": "Everything",
+      "cls": "conflict",
+      "statement": "The kernel-checked theorem Erdos142Patched.CertificateGap.four22_density_bracket still derives the superseded bracket 11/27 <= beta_4(22) <= 23/55, while the atlas has since established beta_4(22) = 16/39. The theorem is true of the certificate it was stated over and remains a valid statement about that certificate; it is not the current value. A front door that quotes it as the cutoff-22 bracket reads a superseded bound as current.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "BOUND_ZOO.csv AST422 (16/39)",
+        "lab/cutoff22-future/README.md",
+        "lean/CertificateGap.lean:185 four22_density_bracket",
+        "lean/Cutoff22Induction.lean:185"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"BOUND_ZOO.csv AST422 (16/39)\",\"lab/cutoff22-future/README.md\",\"lean/CertificateGap.lean:185 four22_density_bracket\",\"lean/Cutoff22Induction.lean:185\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "construction",
+      "fingerprint_hash": "071a666ddbfbab0662532f27ab8b80e45250c3eadc690c5644e040a9ced7b3a3",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
