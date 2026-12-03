@@ -1,11 +1,11 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `bbea072147da131925409c600b717a83294e494e`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `14282164397da1e5e30a3ae3b0ffc1e7f378b2be`. The source commit identifies the input artifacts for this rendering.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`  
-  `2cc5205b75ca9437c8c454fac69d77268fa469be0461347207662d45b024252d`
+  `35bf508c5c71e0def4a58975a5b1eb5c0b2a2f46059b417e0141a5667eddd957`
 - `BOUND_ZOO.csv`  
   `90ccc50d6c705a588f956dcdb5389833b0434e932bf86107d66ca1b2b71d8706`
 - `ZONES.csv`  
@@ -13,20 +13,20 @@ These SHA-256 values identify Git blob bytes at source commit `bbea072147da13192
 - `PORTALS.csv`  
   `a854ce350d0c95f05cede1a328d947b069c55f74b57639f95a9c3d1cc7d52b5d`
 - `scripts/gen_tables.py`  
-  `624b86a831b4bcdd53c5d2debc274682fca54da692400ae72a6cc0d871761da1`
+  `d67fd08b0a531276e8d20d40c0afee36c3cadb586583c41747018ea2569ba74b`
 - `lab/dedupe.py`  
   `b08f2e70d0286b2d78c0bd9160961b32d44c1209189634d222896a2c5084f00d`
 - `lab/out/dedupe.json`  
-  `a9d58f541a5490bdf228a926c154a9faa34c0bbf3aa0844c153f5cfb2ebe1d93`
+  `a44c18f3861be43165ab6eca736aaee76b30eb878c1780a7ed766a04b623301b`
 
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `33f38bdd3995f2e363e0f30c128eec147210e1e765a42720ed32896c52747ea2`
+  `43acce3fe25f3d3d041459c19b30aecfde7b804dd660c84b74f298fe6ed8033c`
 - `RELEASE_MANIFEST.sha256`  
-  `1a218a52b58757d490bbe9719bb322cbca3f023fe25c2ce141c70e98a6820d15`
+  `ea27d838c43858b49d04ee98a89973c69fed65abb4ab8b3e66703caa1feb611d`
 - `data/MANIFEST.sha256`  
-  `83d2b2d68c4a14b90867daf9e2d8bc9d5da33e74bdaff34315cbbf68ade6001e`
+  `379af28799490b3b742e565890590c60b5c8e86aa63f70de0da63d35bac75e2f`
 - `grok-dossier/MANIFEST.sha256`  
   `7552bbf67a9f03548090942c42441d7d67587a8d8c3de5e732d55e9072de9121`
 - `grok-dossier/lab/MANIFEST.sha256`  
@@ -45,7 +45,7 @@ These SHA-256 values identify Git blob bytes at source commit `bbea072147da13192
 - `scripts/novelty_gate.py`  
   `573830d928c69fa8114aed1c08ca5e48c2acd805ae1dd023904a7b2cd316e21c`
 - `evals/citation_integrity.py`  
-  `518f2e4d6da6dbd2f51bbe57a2eb902012423b54932333563986f894b5e51799`
+  `2da7fd997c7fa4f7a28ddde40fc1a28ba886a41ddd9d99a7d55287adb77befe0`
 - `lab/astra_audit/verify_grok_encoding.py`  
   `31a0838cc4b9fe7f55b970db5f3f935387f076c9419b66a8227299316a37cbc8`
 

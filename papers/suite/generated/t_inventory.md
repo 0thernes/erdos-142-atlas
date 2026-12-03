@@ -9,8 +9,8 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 | `neon4-dossier` | 250 |
 | `lean` | 210 |
 | `papers` | 182 |
-| `(root files)` | 77 |
-| `docs` | 69 |
+| `(root files)` | 78 |
+| `docs` | 71 |
 | `scripts` | 65 |
 | `seats` | 50 |
 | `mcode-lab` | 48 |
