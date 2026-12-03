@@ -17,6 +17,9 @@ last.
 | 2026-11-30 | scripts/audit_build_standard.py | two-pass audit: declarations set from the mechanical result | repo.yaml, docs/BUILD_STANDARD_COMPLIANCE.md |
 | 2026-11-30 | scripts/make_standard_docs.py | generated the standard document set | CLAIMS.md, LIMITATIONS.md, REPLICATION.md, docs/* |
 | 2026-11-30 | python -m unittest discover -s lab/tests | all tests pass | - |
+| 2026-12-01 | fresh SAT replay (`replay-2026-12-01/`) | 312/312 finite + 26/26 cyclic LRAT digests match (`cake_lpr` VERIFIED) | `grok-dossier/lab/verified_sat/` |
+| 2026-12-02 | multi-language + 5/6-kernel Lean audits (`v0.14`–`v0.19.0`) | 126 default Lean targets (`313` proved-tier files, `5,619` theorems, `411 + 43` audited axioms, 0 sorry), 36 cert rows, 345 pure-RUP + 30 `s_4` LRAT proofs, QRNG 4-arm ablation (`73/73` Build Standard) | `lean/`, `lab/`, `FINDINGS.tsv` (666), `BOUND_ZOO.csv` (181) |
+| 2026-12-02 | `v0.19.2` (Edition 7.2) 23-gate publication, AMS LaTeX, live P4 chart & dual-checklist polish | 246+ unit tests pass (`lab/tests`, `lab/sat`, `site`), `0` Overfull `\hbox` in P1/P3/P4/P5, `61/61` digests, `0` misplaced glyphs, `17/17` pack checks (`ERDOS_142_ATLAS.pdf` $\le 5\,\mathrm{MiB}$), `MANIFEST.sha256` verified | `papers/suite/`, `white-paper/`, `site/`, `llms.txt`, `docs/*` |
 
 ## Reading the trail
 

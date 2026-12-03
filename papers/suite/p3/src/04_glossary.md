@@ -16,7 +16,7 @@
 
 **dilemma.** A choice with costs either way, recorded with the decision taken.
 
-**errata.** Recorded errors with their corrections; never deleted (E01–E34, paper errata P-1 to P-7, and edition updates U-1 to U-41).
+**errata.** Recorded errors with their corrections; never deleted (E01–E34, paper errata P-1 to P-7, and edition updates U-1 to U-42).
 
 **evidence label.** How a claim is supported: verified, derived, computer-assisted, reported, proof-checked, speculation, conjecture, unverified or paper-only (`AGENTS.md`).
 

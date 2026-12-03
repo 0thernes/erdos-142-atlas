@@ -35,12 +35,6 @@
         "ascii-operator": 2
       }
     },
-    "REPLICATION.md": {
-      "reason": "prose debt in a file this seat has not rewritten yet",
-      "counts": {
-        "ascii-operator": 1
-      }
-    },
     "THIRD_PARTY_NOTICES.md": {
       "reason": "prose debt in a file this seat has not rewritten yet",
       "counts": {

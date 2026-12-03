@@ -262,14 +262,14 @@ prev = None
 for r in lad_ext:
     if r["beta"] != prev: ax.annotate(r["beta"], (r["D"], float(Fraction(r["beta"]))), fontsize=5.2, xytext=(2, 3), textcoords="offset points")
     prev = r["beta"]
-ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(rf"Exact $\beta_3(D)$, $D\leq 84$ (Raff–Zeilberger, Neon, Astra, Grok; v{F['version']} Edition 7.0)"); save(fig, "fig_beta3")
+ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(rf"Exact $\beta_3(D)$, $D\leq 84$ (Raff–Zeilberger, Neon, Astra, Grok; v{F['version']} Edition 7.2)"); save(fig, "fig_beta3")
 
 lc = json.loads((SUITE / "data/lc_table.json").read_text())
 fig, ax = plt.subplots(figsize=(6.2, 2.4))
 for row in lc:
     ax.plot(row[0], row[5], "o", ms=3, color="#d95f02" if row[6] == "FAIL" else "#1b9e77")
 ax.axhline(1, color="k", lw=0.6); ax.set_yscale("log"); ax.set_xlabel("N"); ax.set_ylabel(r"$\rho$ (log scale)")
-ax.set_title(r"Top-coefficient ratio $\rho(N)$; orange = log-concavity fails (papers/suite/data/lc_table.json)"); save(fig, "fig_lc")
+ax.set_title(r"Top-coefficient ratio $\rho(N)$, $58\leq N\leq 100$ & $N=104$; orange = log-concavity fails (lc_table.json)"); save(fig, "fig_lc")
 
 fig, ax = plt.subplots(figsize=(6.2, 2.3))
 parts = [("sweep", F["register_sweep"]), ("errata", F["register_errata"]), ("conflicts", F["register_conflicts"])]

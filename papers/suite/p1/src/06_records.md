@@ -74,7 +74,7 @@ Table 3: exact values and counts, with the published range for comparison.
 
 | quantity | range in atlas | status | prior art |
 |---|---|---|---|
-| $r_k(N)$, finite | 312 DRAT proofs (Grok): $k=3$ to $N=77$, $k=4$ to 67, $k=5$ to 102, $k=6$ to 80; 110 Verified-LRAT proofs (`neon4-dossier/sat/`); default-CI Lean 4.35.0 exact tables $r_3(0..49)$ (`MaxCardBitFast48` + `GrokMaxCardBitFast49`), $r_4(0..30)$, $r_5(0..28)$, $r_6(0..29)$ + 22 LRAT-checked interval equalities (`LeanLRAT.lean`) | K + C (312 `cake_lpr` + 110 Verified-LRAT + Lean kernel, [P2, §4]) | values in A003002–A003005; the proofs are infrastructure |
+| $r_k(N)$, finite | 312 DRAT proofs (Grok): $k=3$ to $N=77$, $k=4$ to 67, $k=5$ to 102, $k=6$ to 80; 110 Verified-LRAT proofs (`neon4-dossier/sat/`); default-CI Lean 4.35.0 exact tables $r_3(0\text{--}49)$ (`MaxCardBitFast48` + `GrokMaxCardBitFast49`), $r_4(0\text{--}30)$, $r_5(0\text{--}28)$, $r_6(0\text{--}29)$ + 22 LRAT-checked interval equalities (`LeanLRAT.lean`) | K + C (312 `cake_lpr` + 110 Verified-LRAT + Lean kernel, [P2, §4]) | values in A003002–A003005; the proofs are infrastructure |
 | $r_3(N)$ | Opus C solver to 152 | R (not replayed past OEIS) | A003002 to 211 |
 | $r_3(212)$ | $\{43,44\}$; 43-site model replayed (`model-replay.json`); HiGHS MILP 600 s and Dec 2 128-cube C&C run (`cnc-20261202/`, 0/128 cubes solved) both undecided on 44 | X | Ergezer 2026 reports the same interval |
 | spot values | $r_3(100)=27$, $r_3(150)=35$, $r_3(211)=43$ | R (OEIS) | A003002 |

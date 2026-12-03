@@ -26,7 +26,7 @@ Maintain the most complete, falsifiable, deduplicated map of the possibility spa
 7. **Do not overwrite prior work.** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt` are evidence. Cite them; do not silently rewrite them.
 8. **Precedence.** Owner's explicit instruction > these rules > the build-standard > ecosystem conventions.
 
-## Current frontier (2026-12-02, v0.19.1) — do not use the stale 1/9
+## Current frontier (2026-12-02, v0.19.2) — do not use the stale 1/9
 
 - **Defect:** `G_k(N) = log(N/r_k(N))`. For k=3, `1/6 ≤ liminf log G_3/loglog N ≤ limsup ≤ 1/2`.
 - **Upper bound (r):** Raghavan 2026, `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. Kıral 2026 claims removal of the log log loss (AI-generated, unverified).

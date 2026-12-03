@@ -297,7 +297,7 @@
   18,
   2.5309095134491333,
   "pass",
-  "Neon OpenMP counter (single implementation)"
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
  ],
  [
   88,
@@ -307,7 +307,7 @@
   58,
   3.066546621735879,
   "pass",
-  "Neon OpenMP counter (single implementation)"
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
  ],
  [
   89,
@@ -317,7 +317,7 @@
   300,
   2.161238534959316,
   "pass",
-  "Neon OpenMP counter (single implementation)"
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
  ],
  [
   90,
@@ -327,7 +327,7 @@
   893,
   2.4158273545605278,
   "pass",
-  "Neon OpenMP counter (single implementation)"
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
  ],
  [
   91,
@@ -337,7 +337,7 @@
   2879,
   2.62140274386341,
   "pass",
-  "Neon OpenMP counter (single implementation)"
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
  ],
  [
   92,
@@ -347,6 +347,96 @@
   14,
   3.590621402163972,
   "pass",
-  "Neon OpenMP counter (single implementation)"
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
+ ],
+ [
+  93,
+  25,
+  4193216,
+  25138,
+  44,
+  3.425007548989953,
+  "pass",
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
+ ],
+ [
+  94,
+  25,
+  11883556,
+  113907,
+  420,
+  2.5995915718686033,
+  "pass",
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
+ ],
+ [
+  95,
+  26,
+  379064,
+  2840,
+  8,
+  2.6597091783973155,
+  "pass",
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
+ ],
+ [
+  96,
+  26,
+  986577,
+  8714,
+  38,
+  2.025445342303423,
+  "pass",
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
+ ],
+ [
+  97,
+  26,
+  2335431,
+  21200,
+  86,
+  2.2377225067355475,
+  "pass",
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
+ ],
+ [
+  98,
+  26,
+  5586923,
+  51980,
+  185,
+  2.614135747912605,
+  "pass",
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
+ ],
+ [
+  99,
+  26,
+  11989204,
+  115952,
+  470,
+  2.3859881372565632,
+  "pass",
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
+ ],
+ [
+  100,
+  27,
+  306224,
+  1378,
+  2,
+  3.1004820001044986,
+  "pass",
+  "Triple-verified (Neon OpenMP, Zig 0.17.1 & Rust 1.94.1; OI24 closed)"
+ ],
+ [
+  104,
+  28,
+  76618,
+  268,
+  1,
+  0.9374298467722989,
+  "FAIL",
+  "Quadruple-corroborated (Rust 1.94.1, Zig 0.17.1, C++20/OMP & Lean Order64AndN104)"
  ]
 ]
