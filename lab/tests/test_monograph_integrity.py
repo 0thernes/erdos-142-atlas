@@ -174,5 +174,18 @@ class MonographIntegrityTests(unittest.TestCase):
         self.assertIsNone(prose_iff_rx.search(r"A \iff B and maker_iff_check"))
 
 
+    def test_11_four_pillar_readme_sha_and_zero_deprecated_inputenc_or_hbang(self):
+        fp_pdf = ROOT / "papers/four-pillar-frontier/four_pillar_frontier.pdf"
+        fp_readme = (ROOT / "papers/four-pillar-frontier/README.md").read_text(encoding="utf-8")
+        actual_sha = hashlib.sha256(fp_pdf.read_bytes()).hexdigest()
+        actual_sz = f"{fp_pdf.stat().st_size:,} B"
+        self.assertIn(actual_sha, fp_readme, "four-pillar-frontier/README.md PDF SHA-256 drift")
+        self.assertIn(actual_sz, fp_readme, "four-pillar-frontier/README.md PDF byte-size drift")
+        for tex_rel, _ in MONOGRAPHS:
+            txt = (ROOT / tex_rel).read_text(encoding="utf-8")
+            self.assertNotIn(r"\usepackage[utf8]{inputenc}", txt, f"{tex_rel}: deprecated inputenc under XeTeX/Tectonic")
+            self.assertNotIn(r"\begin{table}[h!]", txt, f"{tex_rel}: fragile [h!] float specifier (use [ht])")
+
+
 if __name__ == "__main__":
     unittest.main()

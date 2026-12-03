@@ -51,7 +51,7 @@ Non-Abelian / LRAT Group Caps}
 \email{0\_0@0thernes.art}
 \thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Repository and full verification artifacts: \url{https://github.com/0thernes/erdos-142-atlas} (research brand: 0thernes).}
 
-\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.7}, Edition~7.7; Unrefereed Technical Preprint)}
+\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.10}, Edition~7.10; Unrefereed Technical Preprint)}
 
 \subjclass[2020]{Primary 11B25, 05D10; Secondary 90C05, 91A46, 20D60, 68V15}
 \keywords{Erd\H{o}s Problem \#142, arithmetic progressions, Sherali--Adams hierarchy, multiplicative F\o lner averaging, rook polynomials, Maker--Breaker games, dihedral and dicyclic groups, LRAT SAT certification, Lean 4}
@@ -77,7 +77,7 @@ Let $r_k(N)$ denote the maximum cardinality of a subset $A \subseteq \{0, 1, \do
 At the current frontier (December~2026), writing the defect $G_k(N) = \log(N/r_k(N))$, for $k=3$ the upper bound of Kelley--Meka~\cite{KelleyMeka2023} and Bloom--Sisask~\cite{BloomSisask2023} ($1/12$ and $1/9$) has been superseded by Raghavan~\cite{Raghavan2026}, giving $r_3(N) \le N\exp(-c(\log N/\log\log N)^{1/6})$, while the Behrend-type lower bound~\cite{Behrend1946,EHPS2024} gives $r_3(N) \ge N\exp(-C\sqrt{\log N})$ with recent paper-only constant improvement $C < 2.17035$ by Elsholtz--Roth~\cite{ElsholtzRoth2026} (and Lean-replayed $C > 2\sqrt{\ln(250/73)} \approx 2.219010$). For $k=4$, Green--Tao~\cite{GreenTao2017} prove $r_4(N) \le N/(\log N)^c$; for $k \ge 5$, Leng--Sah--Sawhney~\cite{LengSahSawhney2024} prove $r_k(N) \le N/\exp((\log\log N)^{c_k})$.
 
 \medskip
-\noindent\textbf{Explicit Epistemic Boundary.} \emph{Nothing in this paper solves Erd\H{o}s Problem~\#142 or improves the asymptotic upper or lower bounds on $r_k(N)$.} Instead, our work isolates and resolves five concrete, interconnected structural problems on the \emph{progression hypergraphs} $H_k(N)$ and their finite-group analogues $H_4(G)$:
+\noindent\textbf{Explicit Epistemic Boundary.} \emph{Nothing in this paper solves Erd\H{o}s Problem~\#142 or improves the asymptotic upper or lower bounds on $r_k(N)$.} Instead, our work isolates and resolves five concrete, interconnected structural problems on the \emph{progression hypergraphs} $H_k(N)$ and their finite-group analogs $H_4(G)$:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
 \item \textbf{LP Hierarchy Limits (Links~I--II):} Exact asymptotic limits and level separations of the Sherali--Adams~\cite{SheraliAdams1990} hierarchy $\SA_r(H_k(N))$ on the $k$-AP-free independent-set polytope.
 \item \textbf{Positional Game Thresholds (Link~III):} Exact Maker--Breaker thresholds $M_{\mathrm{MF}}(k), M_{\mathrm{BF}}(k)$ on $H_k(N)$ via the Erd\H{o}s--Selfridge potential~\cite{ErdosSelfridge1973} and kernel-checked strategy DAGs.
@@ -497,7 +497,7 @@ Closing the remaining five values $N \in \{31, 32, 33, 34, 35\}$ for Breaker-Fir
 \noindent\textbf{Human Contributions (CRediT):} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author.\\
 \textbf{AI-Assistance Statement:} AI coding and formalization tools (Google Antigravity / Gemini, alongside sibling lanes in \code{erdos-142-atlas}) assisted with proof search, Lean~4.35.0 tactic synthesis, multi-language verifier implementation, and \LaTeX{} typesetting. Every formal claim rests on Lean~4.35.0 + \code{leanchecker}, and every computational claim is backed by open-source verifiers, raw certificates, and SHA-256 checksums (\code{lab/affine_folner_suite/verification_manifest.json} and \code{dist/SHA256SUMS}).\\
 \textbf{Competing Interests:} None. No external funding, employer, or sponsor influence.\\
-\textbf{Licensing:} Code, Lean formalizations, and certificates in \url{https://github.com/0thernes/erdos-142-atlas} (Edition~7.7, \code{v0.19.7}) are licensed under Apache-2.0; referenced OEIS data retain CC BY-SA~4.0. No external peer review or minted DOI is claimed.
+\textbf{Licensing:} Code, Lean formalizations, and certificates in \url{https://github.com/0thernes/erdos-142-atlas} (Edition~7.10, \code{v0.19.10}) are licensed under Apache-2.0; referenced OEIS data retain CC BY-SA~4.0. No external peer review or minted DOI is claimed.
 
 \clearpage
 \bibliographystyle{amsplain}
