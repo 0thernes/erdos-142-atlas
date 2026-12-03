@@ -1,6 +1,6 @@
 # Open Problems, Errata and Risk Register for Erdős #142 and Its Atlas: A Research Agenda
 
-*Erdős #142 Atlas paper series, P5 (atlas release v0.19.0)*
+*Erdős #142 Atlas paper series, P5 (atlas release v0.19.1)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** Everything that is still open, wrong or risky, written as a research agenda: open mathematical questions with what is known, every erratum with its status, every conflict between seats with its decision, and the risks to the evidence. Nothing here is hidden or closed by fiat.
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.19.0: 33 sweep items, 34 consolidated errata, 53 distinct conflicts, 666 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.19.1: 33 sweep items, 34 consolidated errata, 53 distinct conflicts, 666 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -105,7 +105,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/d3f09406b6f7f9d18e007644f3633a8a8f488d46/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -178,7 +178,7 @@ only once committed.
 | E02 | 0.3.5 | fixed | Atlas owners; Neon | $`I_3`$ ‘extended to 52’ lies inside OEIS A051013 (to 80) (GR120) |
 | E03 | 0.3.5 | fixed | MCode | cap₃(Z_n) values are in OEIS A304884 (GR121) |
 | E04 | 0.3.5 | fixed | Atlas owners | A262347 reaches 140, not 108 (GR122) |
-| E05 | 0.3.5 | fixed | Neon | Csajbok-Nagy theorem no longer labelled a new resolution; C18 relabelled and credited |
+| E05 | 0.3.5 | fixed | Neon | Csajbók–Nagy theorem no longer labelled a new resolution; C18 relabelled and credited |
 | E06 | 0.3.5 | fixed | Atlas owners | MYTHS M20 ‘order of magnitude unknown’ now marked TRUE |
 | E07 | 0.3.5 | fixed | Google-AI lane; Astra lane; Neon/Antigr… | fixed at v0.11.0: google-ai-search/IDEAS.md:135 and DIGEST.md:24 explicitly mark the ripple refuted by P5.15; BehrendRounding.lean (v0.11.0) kernel-proves the full Behre… |
 | E08 | 0.3.5 | handed off | Astra lane | residual: white-paper/ERDOS_142_ATLAS.md Gaussian/annulus search disclaimer (regenerated on rebuild; IDEAS.md & DIGEST.md now carry finite-scale disclaimer) (OI04) |
@@ -385,7 +385,7 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`d3f09406b6f7f9d18e007644f3633a8a8f488d46`. The source commit identifies
+`0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
@@ -393,9 +393,9 @@ the input artifacts for this rendering.
 - `grok-dossier/open_issues_sweep.tsv`\
   `d15720b82848461f94680ce3119e413bb28d6614f5a62707bf3ca848ff6b5934`
 - `grok-dossier/errata_status.tsv`\
-  `ca9a45b036a986990ab386fcfc9d39108c2b737eed338f0cf5732dd8827e27cd`
+  `21c11b73c8dc42fc5d65eaa4bc25e41fbf239e67b4c1d48be7bc2a6c1b2cda8d`
 - `grok-dossier/alex_only.tsv`\
-  `e36af10beed9e69c1b027dc01ba9b58d3f3c6c103ef9abadce2d521d6132eaf7`
+  `d3bb6922bf46b49cc79ab7412eced0a3e07a2f4ce0ffc62961e004cef8458841`
 - `grok-dossier/resolutions.tsv`\
   `17f8ee1442202d1af46451d462ab178383e82d9c8303e6b2b22cf3f9e021cc32`
 - `seats/CONFLICTS.tsv`\
@@ -410,6 +410,6 @@ the input artifacts for this rendering.
 - `papers/suite/tools/suite_data.py`\
   `9627779b160712ff437e39f4eb5122efe782cb0bcaf867ddfd0bbac2e629cac8`
 
-**Build environment.** `pandoc 3.9`, `Tectonic 0.17.0`,
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.

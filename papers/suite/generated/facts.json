@@ -59,8 +59,8 @@
   "bound_zoo_rows": 181,
   "claim_evidence_claims": 39,
   "claim_evidence_lean_files": 92,
-  "commit": "d3f09406",
-  "commits": 702,
+  "commit": "0f72cc67",
+  "commits": 706,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -186,7 +186,7 @@
    "examples": 1,
    "google-ai-search": 9,
    "grok-dossier": 304,
-   "lab": 734,
+   "lab": 735,
    "lean": 210,
    "mcode-lab": 48,
    "neon4-dossier": 250,
@@ -226,8 +226,8 @@
    "data": 31,
    "dossier": 21,
    "lab": 30,
-   "release": 2631,
-   "tree": 2631
+   "release": 2786,
+   "tree": 2786
   },
   "portals_by_distance": {
    "far": 28,
@@ -272,6 +272,7 @@
    "v0.17.1",
    "v0.17.2",
    "v0.18.0",
+   "v0.19.0",
    "v0.3.5",
    "v0.3.6",
    "v0.3.7",
@@ -282,8 +283,8 @@
    "v0.8.0",
    "v0.9.0"
   ],
-  "tracked_files": 2787,
-  "version": "0.19.0",
+  "tracked_files": 2788,
+  "version": "0.19.1",
   "xref_corrects_edges": 18,
   "xref_edges": 397,
   "xref_group_edges": {

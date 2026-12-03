@@ -6,7 +6,7 @@ Table: Consolidated errata and their status. Source: `grok-dossier/errata_status
 | E02 | 0.3.5 | fixed | Atlas owners; Neon | $I_3$ 'extended to 52' lies inside OEIS A051013 (to 80) (GR120) |
 | E03 | 0.3.5 | fixed | MCode | cap₃(Z_n) values are in OEIS A304884 (GR121) |
 | E04 | 0.3.5 | fixed | Atlas owners | A262347 reaches 140, not 108 (GR122) |
-| E05 | 0.3.5 | fixed | Neon | Csajbok-Nagy theorem no longer labelled a new resolution; C18 relabelled and credited |
+| E05 | 0.3.5 | fixed | Neon | Csajbók–Nagy theorem no longer labelled a new resolution; C18 relabelled and credited |
 | E06 | 0.3.5 | fixed | Atlas owners | MYTHS M20 'order of magnitude unknown' now marked TRUE |
 | E07 | 0.3.5 | fixed | Google-AI lane; Astra lane; Neon/Antigr… | fixed at v0.11.0: google-ai-search/IDEAS.md:135 and DIGEST.md:24 explicitly mark the ripple refuted by P5.15; BehrendRounding.lean (v0.11.0) kernel-proves the full Behre… |
 | E08 | 0.3.5 | handed off | Astra lane | residual: white-paper/ERDOS_142_ATLAS.md Gaussian/annulus search disclaimer (regenerated on rebuild; IDEAS.md & DIGEST.md now carry finite-scale disclaimer) (OI04) |
