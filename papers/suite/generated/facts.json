@@ -53,9 +53,9 @@
   },
   "bound_zoo_rows": 169,
   "claim_evidence_claims": 39,
-  "claim_evidence_lean_files": 90,
-  "commit": "c9dc927",
-  "commits": 690,
+  "claim_evidence_lean_files": 93,
+  "commit": "9a92cc9",
+  "commits": 693,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -220,8 +220,8 @@
    "data": 29,
    "dossier": 21,
    "lab": 30,
-   "release": 2428,
-   "tree": 2428
+   "release": 2443,
+   "tree": 2443
   },
   "portals_by_distance": {
    "far": 28,
@@ -262,6 +262,7 @@
    "v0.14.0",
    "v0.15.0",
    "v0.16.0",
+   "v0.17.0",
    "v0.3.5",
    "v0.3.6",
    "v0.3.7",
@@ -273,7 +274,7 @@
    "v0.9.0"
   ],
   "tracked_files": 2445,
-  "version": "0.17.0",
+  "version": "0.17.1",
   "xref_corrects_edges": 18,
   "xref_edges": 395,
   "xref_group_edges": {

@@ -19,6 +19,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.5" -> "grok-dossier/lean-ci/proofs/GrokSandwichLower.lean";
 "T5.5" -> "grok-dossier/lean-ci/proofs/GrokThm55.lean";
 "T5.6" [fillcolor="#fdb863", label="T5.6 (partial)"];
+"T5.6" -> "grok-dossier/lean-ci/proofs/GrokBeta3Upper.lean";
 "T5.6" -> "grok-dossier/lean-core/GrokFinite.lean";
 "T5.6" -> "lab/atlas_review_20261130/CyclicDensity.lean";
 "T5.6" -> "lean/Cutoff27Plateau.lean";
@@ -30,6 +31,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.6" -> "lean/FiniteFrontier.lean";
 "T5.6" -> "lean/HigherCutoffsFrontier.lean";
 "T5.6" -> "lean/K6RothEscape.lean";
+"T5.6" -> "lean/RothEscapeCascade.lean";
 "T5.6" -> "lean/RothEscapeD12.lean";
 "T5.6" -> "lean/RothEscapeD13.lean";
 "T5.6" -> "lean/StrictPrefixCertEngine.lean";
@@ -61,6 +63,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "L5.12" -> "grok-dossier/lean-ci/proofs/GrokU.lean";
 "C5.4S" [fillcolor="#fdb863", label="C5.4S (partial)"];
 "C5.4S" -> "grok-dossier/lean-ci/proofs/GrokCor54.lean";
+"C5.4S" -> "lean/GrokMaxCardBitFast49.lean";
 "C5.4S" -> "lean/GrokMaxCardBitmaskExtTable.lean";
 "C5.4S" -> "lean/MaxCardBitFast.lean";
 "C5.4S" -> "lean/MaxCardBitFast47.lean";
@@ -114,6 +117,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "P5.21" [fillcolor="#fdb863", label="P5.21 (partial)"];
 "P5.21" -> "lean/Exponent4GroupBound.lean";
 "P5.21" -> "lean/Extraspecial3APEscape.lean";
+"P5.21" -> "lean/H5AffineCap.lean";
 "P5.21" -> "lean/HeisenbergH5.lean";
 "P5.21" -> "lean/NonAbelianOrder16Atlas.lean";
 "P5.21" -> "lean/Order64Abelian.lean";
@@ -144,6 +148,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "E21" -> "grok-dossier/lean-ci/proofs/GrokThm517.lean";
 "E21" -> "neon4-dossier/lean/Neon4Erdos142/SaturationAsymptotics.lean";
 "E07" [fillcolor="#1b9e77", label="E07 (proved)"];
+"E07" -> "grok-dossier/lean-ci/proofs/BehrendRounding.lean";
 "E10" [fillcolor="#1b9e77", label="E10 (proved)"];
 "E10" -> "grok-dossier/lean-ci/proofs/GrokConstants.lean";
 "P-2" [fillcolor="#66c2a5", label="P-2 (decide)"];
@@ -178,6 +183,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "floating-point solver output
 (no certificate)" [shape=cylinder, fillcolor="#f7f7f7"];
 "grok-dossier/lean-ci/proofs/BehrendRounding.lean" [shape=component, fillcolor="#e8f0fe"];
+"grok-dossier/lean-ci/proofs/GrokBeta3Upper.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokChallenges.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokConstants.lean" [shape=component, fillcolor="#e8f0fe"];
 "grok-dossier/lean-ci/proofs/GrokCor54.lean" [shape=component, fillcolor="#e8f0fe"];
@@ -214,6 +220,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lean/GeneralCompression.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/GrokMaxCardBitFast49.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/GrokMaxCardBitmaskExtTable.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/H5AffineCap.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/HeisenbergH5.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/HigherCutoffsFrontier.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/K6RothEscape.lean" [shape=component, fillcolor="#e8f0fe"];
@@ -238,6 +245,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lean/PSDSeparation.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/PSDSeparationTheory.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/RothEscape.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/RothEscapeCascade.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/RothEscapeD12.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/RothEscapeD13.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/SA2Cert40.lean" [shape=component, fillcolor="#e8f0fe"];
