@@ -44,7 +44,7 @@ and Complete $11/11$ Order-$64$ Abelian $4$-AP Closure}
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 2, 2026 (Working preprint --- not peer reviewed; Version 1.2, aligned with Atlas v0.19.7)}
+\date{December 2, 2026 (Working preprint --- not peer reviewed; Version 1.1, aligned with Atlas v0.19.0)}
 
 \subjclass[2020]{Primary 11B25, 05D10; Secondary 05B10, 68V20, 90C05}
 \keywords{Erd\H{o}s \#142, arithmetic progressions, Sherali--Adams hierarchy, saturation number, finite abelian groups, Lean 4 formal verification, LRAT certificates}
@@ -113,6 +113,29 @@ C6 & Infinite sub-$N^{4/5}$ $k=5$ saturation family: $s_5(43^t)\le 20^t$ with $(
 C7 & Structural parity obstruction \tcode{z2x16_no_7_7}: no $4$-AP-free $T\subseteq \Z_2\times\Z_{16}$ has $|E|\ge 7$ and $|O|\ge 7$ & \tcode{proof+cert} & \tcode{Order64AbelianComplete.lean} + CaDiCaL LRAT ($2{,}214$ adds) \\
 C8 & Complete $11/11$ order-$64$ abelian closure: $\alpha_4(\Z_{64})=24$, $\alpha_4(\Z_8^2)=28$, $\alpha_4(\Z_4\times\Z_{16})=26$ & \tcode{proof+cert} & \tcode{Order64AbelianComplete.lean} + $345/345$ LRAT proofs \\
 C9 & Erd\H{o}s~\#142 asymptotic formula, fixed-round Lasserre/SDP \tcode{Q7}, and exact $\lim s_3(N)/\sqrt{N}$ & \tcode{open} & Not claimed; explicitly scoped in Section~\ref{sec:limits} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Glossary of Notation, Constants, Algorithms, and Data Structures}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Canonical symbols, structural constants, algorithms, and verified data structures.}
+\label{tab:eb-glossary}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbol / Object} & \textbf{Category} & \textbf{Definition / Verification Role} \\
+\midrule
+$\Ufull(N)$, $\SA_t(H_3(N))$ & LP relaxations & Full pair-lifted round-$2$ and level-$t$ Sherali--Adams values on the $3$-AP hypergraph $H_3(N)$. \\
+$T_{1,1}, T_{1,2}, T_{2,1}$, $E_{u,w}(A)$ & Saturation triples / energy & Ordered linear triple counts and weighted additive energy $\lvert\{(a_1,a_2,c_1,c_2)\in A^4 : u a_1+w c_1=u a_2+w c_2\}\rvert$. \\
+$s_k(N)$ & Saturation function & Minimum size of an inclusion-maximal $k$-AP-free subset of $[0,N)$; sub-$N^{4/5}$ witness $s_5(43^t)\le 20^t$ ($20^5 < 43^4$). \\
+$\alpha_4(G)$ & Group $4$-AP cap & Maximum $4$-AP-free subset size in a finite group $G$ (complete $11/11$ order-$64$ abelian census). \\
+$\{1,2,4,9\}$ F\o lner grid & Dual telescoping & $2$D $\{2^a 9^b\}$ averaging grid certifying $\lim \Ufull(N)/N = 6/13$ without any LP solver. \\
+Signed carry-free lifting & Prime-base construction & Base-$b$ digit lifting proving $s_k((k+1)^t)\le (k-1)^t$ ($k+1$ prime) and $s_5(43^t)\le 20^t$. \\
+\tcode{Order64TreeEngine} & Sharded kernel search & $8$-shard pure-kernel search tree + $345/345$ CaDiCaL~2.1.2 pure-RUP LRAT proofs ($464{,}086$ adds, $0$ RAT). \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -595,13 +618,13 @@ T.~F. Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on th
 B.~Csajb\'ok and Z.~L. Nagy, \emph{Complete $3$-term arithmetic progression free sets of small size in vector spaces and other abelian groups}, J.\ Combin.\ Theory Ser.\ A \textbf{215} (2025), 106061, \href{https://doi.org/10.1016/j.jcta.2025.106061}{doi:10.1016/j.jcta.2025.106061}.
 
 \bibitem{ErdosAtlasRepo}
-A.~S. Donahue et al., \emph{Erd\H{o}s \#142 Atlas} (v0.19.7, Edition~7.7), GitHub repository, \url{https://github.com/0thernes/erdos-142-atlas}.
+A.~S. Donahue, \emph{Erd\H{o}s \#142 Atlas} (v0.19.7, Edition~7.7), GitHub repository, \url{https://github.com/0thernes/erdos-142-atlas}.
 
 \bibitem{EHPS2024}
 C.~Elsholtz, Z.~Hunter, L.~Proske, and L.~Sauermann, \emph{Improving Behrend's construction: Sets without arithmetic progressions in integers and over finite fields}, preprint (2024), \href{https://arxiv.org/abs/2406.12290}{arXiv:2406.12290}.
 
 \bibitem{ElsholtzRoth2026}
-C.~Elsholtz and M.~Roth, \emph{A tower of reducible sets and new lower bounds for three-term progression-free sets in $\mathbb{F}_p^n$ and in the integers}, preprint (Nov.\ 2026), \href{https://arxiv.org/abs/2611.40206}{arXiv:2611.40206}.
+C.~Elsholtz and A.~Roth, \emph{A tower of reducible sets and new lower bounds for three-term progression-free sets in $\mathbb{F}_p^n$ and in the integers}, unrefereed preprint (Nov.~30, 2026), \href{https://arxiv.org/abs/2611.40206}{arXiv:2611.40206v1}.
 
 \bibitem{GreenTao2017}
 B.~Green and T.~Tao, \emph{New bounds for Szemer\'edi's theorem, III: A polylogarithmic bound for $r_4(N)$}, Mathematika \textbf{63} (2017), no.~3, 944--1040, \href{https://doi.org/10.1112/S0025579317000316}{doi:10.1112/S0025579317000316}.
@@ -616,7 +639,7 @@ J.~B. Lasserre, \emph{Global optimization with polynomials and the problem of mo
 J.~Leng, A.~Sah, and M.~Sawhney, \emph{Improved bounds for Szemer\'edi's theorem}, preprint (2024), \href{https://arxiv.org/abs/2402.17995}{arXiv:2402.17995}.
 
 \bibitem{Raghavan2026}
-S.~Raghavan, \emph{Improved bounds for three-term arithmetic progressions}, preprint (2026), \href{https://arxiv.org/abs/2603.27045}{arXiv:2603.27045}.
+R.~Raghavan, \emph{Improved bounds for $3$-progressions}, unrefereed preprint (2026; Theorem~1.4), \href{https://arxiv.org/abs/2603.27045}{arXiv:2603.27045v3}.
 
 \bibitem{Roth1953}
 K.~F. Roth, \emph{On certain sets of integers}, J.\ London Math.\ Soc.\ \textbf{s1-28} (1953), no.~1, 104--109, \href{https://doi.org/10.1112/jlms/s1-28.1.104}{doi:10.1112/jlms/s1-28.1.104}.

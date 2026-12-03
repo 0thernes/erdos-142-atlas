@@ -6,7 +6,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,multirow,tabularx}
-\usepackage{xurl}
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 \usepackage{xcolor}
@@ -39,7 +40,7 @@
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 2, 2026}
+\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.7}, Edition~7.7; Unrefereed Technical Preprint)}
 
 \begin{document}
 
@@ -68,36 +69,63 @@ Erd\H{o}s Problem \#142 itself remains \textbf{open}; nothing in this note impro
 
 The Erd\H{o}s \#142 Atlas tracks fifteen structured subproblems Q1--Q15 spanning analytic density increment, bounded-difference transfer limits $\beta_k(D)$, lift-and-project LP/SDP relaxations on the 3-AP hypergraph $H_3(N)$, finite-group and affine-geometry caps, independence-polynomial log-concavity, and Maker--Breaker positional games. While Q1 (the asymptotic formula for $r_k(N)$) lies beyond finite or fixed-level algebraic methods, several sharply defined open questions in the agenda admit exact resolution when structural combinatorics is coupled with certificate-producing search and formal kernel verification.
 
-Table~\ref{tab:summary} summarizes the five linked closures documented in this paper and their exact verification chains inside the repository \texttt{erdos-142-atlas}.
+Table~\ref{tab:summary} provides our numbered Claims Ledger (\texttt{FC1}--\texttt{FC6}) and exact verification chains inside \texttt{erdos-142-atlas}, while Table~\ref{tab:fc-glossary} fixes canonical notation, constants, algorithms, and data structures.
+
+\subsection{Numbered Claims Ledger}
 
 \begin{table}[ht]
 \centering
-\footnotesize
-\caption{Summary of linked frontier closures, epistemic classes, and independent verification artifacts.}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Numbered Claims Ledger (\texttt{FC1}--\texttt{FC6}), epistemic classes, and independent verification artifacts.}
 \label{tab:summary}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.75cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{3.20cm}>{\raggedright\arraybackslash}p{2.60cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Target} & \textbf{Result} & \textbf{Label} & \textbf{Verification Chain} \\
+\textbf{ID} & \textbf{Target} & \textbf{Result} & \textbf{Label} & \textbf{Verification Chain} \\
 \midrule
-Q14 ($k=5$ MF) & $M_{\mathrm{MF}}(5) = 28$ exact ($N\le 27$ Breaker; $N\ge 28$ Maker) & \texttt{proof-checked} ($\le 28$); \texttt{computer-assisted} ($=28$) & Lean \path{MakerBreaker5APFinal.lean} ($10{,}202$ internal DAG nodes + $52{,}285$ inline forks) + C++20 + Rust~1.94.1 + Python DAG verifier \\
-\addlinespace[3pt]
-Q14 ($k=5$ BF) & $31 \le M_{\mathrm{BF}}(5) \le 37$ & \texttt{computer-assisted} & Dual C++20 + Rust~1.94.1 ($N=30$ Breaker, $N=37$ Maker) \\
-\addlinespace[3pt]
-Q9 / OI24      & $N=104$ \textbf{FAIL\_TOP} ($\rho = 0.937430$); $N=87\dots 100$ exact match & \texttt{computer-assisted} & Dual Rust \texttt{u128} bit-reversal + Zig LTR bitshift (triple-verified C++20/Zig/Rust on $87\dots 100$) \\
-\addlinespace[3pt]
-$k=6$ Cascade  & $\sup_{P\ge 8}\capk_6(\Z_P)/P \le 2/3 < \beta_6(9) < \beta_6(8) < \beta_6(7)$ & \texttt{proof-checked} (bridge); \texttt{computer-assisted} (UB) & Lean \path{RothEscapeCascade.lean} (\texttt{[propext, Quot.sound]}) + C++20 gap-DP + Zig~0.17.1 1-bit DP + 4 tamper rejections \\
-\addlinespace[3pt]
-P1 Thm~5.13    & Unconditional $U(N) < N/2$ ($N\ge 17$) & \texttt{proof-checked} & Lean \path{SA2FullCerts.lean} (12 exact rational duals + 3 live tamper controls) \\
-\addlinespace[3pt]
-Q13 ($H_5$)    & $\alpha_4(H_5) = m_3(\AG(3,5)) = 42$ (closes $[42,44]$) & \texttt{proof-checked} (bridge); \texttt{computer-assisted} (refut.) & Lean \path{H5AffineCap.lean} ($+660 > 186$ for $|C|\ge 42$) + C++20 $\{0,1,2\}$ + Rust \texttt{u128} $\{0,2,4\}$ \\
+\textbf{FC1} & Q14 ($k=5$ MF) & $M_{\mathrm{MF}}(5) = 28$ exact ($N\le 27$ Breaker; $N\ge 28$ Maker) & \texttt{proof-checked} ($\le 28$); \texttt{computer-assisted} ($=28$) & Lean \path{MakerBreaker5APFinal.lean} ($10{,}202$ internal DAG nodes + $52{,}285$ inline forks) + C++20 + Rust~1.94.1 + Python DAG verifier \\
+\addlinespace[2pt]
+\textbf{FC2} & Q14 ($k=5$ BF) & $31 \le M_{\mathrm{BF}}(5) \le 37$ (tightened to $\le 36$ in Edition~7.7) & \texttt{computer-assisted} & Dual C++20 + Rust~1.94.1 ($N=30$ Breaker, $N=37$ Maker; $N=36$ C++20 in \path{mb_k5_omp.cpp}) \\
+\addlinespace[2pt]
+\textbf{FC3} & Q9 / OI24      & $N=104$ \textbf{FAIL\_TOP} ($\rho = 0.937430$); $N=87,\dots,100$ exact match & \texttt{computer-assisted} & Dual Rust \texttt{u128} bit-reversal + Zig LTR bitshift (triple-verified C++20/Zig/Rust on $87\text{--}100$) \\
+\addlinespace[2pt]
+\textbf{FC4} & $k=6$ Cascade  & $\sup_{P\ge 8}\capk_6(\Z_P)/P \le 2/3 < \beta_6(9) < \beta_6(8) < \beta_6(7)$ & \texttt{proof-checked} (bridge); \texttt{computer-assisted} (UB) & Lean \path{RothEscapeCascade.lean} (\texttt{[propext, Quot.sound]}) + C++20 gap-DP + Zig~0.17.1 1-bit DP + 4 tamper rejections \\
+\addlinespace[2pt]
+\textbf{FC5} & P1 Thm~5.13    & Unconditional $U(N) < N/2$ ($N\ge 17$) & \texttt{proof-checked} & Lean \path{SA2FullCerts.lean} (12 exact rational duals + 3 live tamper controls) \\
+\addlinespace[2pt]
+\textbf{FC6} & Q13 ($H_5$)    & $\alpha_4(H_5) = m_3(\AG(3,5)) = 42$ (closes $[42,44]$) & \texttt{proof-checked} (bridge); \texttt{computer-assisted} (refut.) & Lean \path{H5AffineCap.lean} ($+660 > 186$ for $\lvert C\rvert\ge 42$) + C++20 $\{0,1,2\}$ + Rust \texttt{u128} $\{0,2,4\}$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Open Problem Q14: Exact 5-AP Maker--Breaker Threshold ($M_{\mathrm{MF}}(5)=28$)}
+\subsection{Glossary of Notation, Constants, Algorithms, and Data Structures}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Canonical notation, constants, algorithms, and verified data structures.}
+\label{tab:fc-glossary}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbol / Object} & \textbf{Category} & \textbf{Definition / Verification Role} \\
+\midrule
+$\mathcal{H}_k(N)$, $M_{\mathrm{MF}}(k), M_{\mathrm{BF}}(k)$ & Positional game & $k$-AP hypergraph on $[N]=\{0,\dots,N-1\}$; exact Maker-First and Breaker-First winning thresholds. \\
+$\Phi(M,B)$, $w(v)$ & Erd\H{o}s--Selfridge potential & $\sum_{A\cap B=\emptyset} 2^{\lvert A\cap M\rvert}$; $\Phi < 2^k$ on Breaker's turn certifies greedy Breaker win~\cite{erdosselfridge1973}. \\
+$T(N,m)$, $\rho(N)$ & Log-concavity tail & Number of $3$-AP-free $m$-subsets of $[N]$ (OEIS~A334187); ratio $T(N,r-1)^2/(T(N,r-2)T(N,r))$. \\
+$f_{k,D}(n)$, $\beta_k(D)$ & Bounded-difference flow & Max $k$-AP-free subset of $[n]$ avoiding steps $1\le d\le D$, and limiting density $\lim f_{k,D}(n)/n$~\cite{raffzeilberger2009}. \\
+$\capk_k(\Z_P)$ & Cyclic capacity & Maximum subset of $\Z_P$ avoiding all nontrivial cyclic $k$-APs ($1\le d\le P-1$). \\
+$\alpha_4(H_5)$, $m_3(\AG(3,5))$ & Group / affine cap & Right-power $4$-AP-free cap of Heisenberg $H_5$, equated via $\varphi(z,x,y)=(z+2xy,x,y)$ to affine $3$-cap size in $\AG(3,5)$. \\
+Inline-fork 16-BST DAG & Strategy certificate & $10{,}202$ internal states in a depth-$\le 14$ BST with $52{,}285$ $O(1)$ inline two-move fork leaves (\path{MakerBreaker5APFinal.lean}). \\
+\texttt{u128} bit-reversal counter & Exact enumerator & Independent Rust/Zig counters evaluating $\{2x-y : y\in S\}$ via single \texttt{u128} reversed-mask shifts. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Open Problem Q14: Exact 5-AP Maker--Breaker Threshold (\texorpdfstring{$M_{\mathrm{MF}}(5)=28$}{M\_MF(5)=28})}
 
 \subsection{Game Model and Erd\H{o}s--Selfridge Potential Pruning}
-Consider the Maker--Breaker positional game on the $k$-uniform hypergraph $\mathcal{H}_k(N)$ whose vertices are $[N] = \{0,1,\dots,N-1\}$ and whose winning sets are all $k$-term arithmetic progressions $\{a, a+d, \dots, a+(k-1)d\} \subseteq [N]$ with $d \ge 1$. Two players, Maker and Breaker, alternately claim unclaimed vertices; Maker wins iff Maker claims all $k$ vertices of some progression in $\mathcal{H}_k(N)$, and Breaker wins otherwise. Let $M_{\mathrm{MF}}(k)$ (resp.\ $M_{\mathrm{BF}}(k)$) denote the smallest $N$ for which Maker has a winning strategy when Maker moves first (resp.\ second).
+Consider the Maker--Breaker positional game on the $k$-uniform hypergraph $\mathcal{H}_k(N)$ whose vertices are $[N] = \{0,1,\dots,N-1\}$ and whose winning sets are all $k$-term arithmetic progressions $\{a, a+d, \dots, a+(k-1)d\} \subseteq [N]$ with $d \ge 1$. Two players, Maker and Breaker, alternately claim unclaimed vertices; Maker wins if and only if Maker claims all $k$ vertices of some progression in $\mathcal{H}_k(N)$, and Breaker wins otherwise. Let $M_{\mathrm{MF}}(k)$ (resp.\ $M_{\mathrm{BF}}(k)$) denote the smallest $N$ for which Maker has a winning strategy when Maker moves first (resp.\ second).
 
 Previously, exact thresholds were known for $k=3$ ($M_{\mathrm{MF}}(3)=5$, $M_{\mathrm{BF}}(3)=10$) and $k=4$ ($M_{\mathrm{MF}}(4)=13$, $M_{\mathrm{BF}}(4)=17$), while for $k=5$ only $M_{\mathrm{MF}}(5) \ge 24$ had been certified in the atlas. The game tree for $k=5$ around $N=27,28$ is intractable for naive minimax search, so we combine three mathematically sound reductions:
 \begin{enumerate}
@@ -111,7 +139,7 @@ Previously, exact thresholds were known for $k=3$ ($M_{\mathrm{MF}}(3)=5$, $M_{\
   \item \textbf{Mirror-Symmetry Canonicalization:} The reflection $v \mapsto N - 1 - v$ is an automorphism of $\mathcal{H}_k(N)$, allowing canonical lookup on $\min((M,B),(\mathrm{rev}(M),\mathrm{rev}(B)))$.
 \end{enumerate}
 
-\subsection{Unconditional Lean~4.35.0 Proof of $M_{\mathrm{MF}}(5) \le 28$}
+\subsection{Unconditional Lean~4.35.0 Proof of \texorpdfstring{$M_{\mathrm{MF}}(5) \le 28$}{M\_MF(5) at most 28}}
 
 \begin{theorem}[Upper Half of Q14, \texttt{proof-checked}]
 \label{thm:mb5-lean}
@@ -127,10 +155,10 @@ We formalize $\mathrm{MakerWins}_5(N,\mathrm{turn},M,B)$ inductively in zero-Mat
   \item \emph{Board-Enlargement Monotonicity} (\texttt{makerWins5\_mono\_board}): Using a fuel-indexed height predicate $\mathrm{MakerWins5H}$ and lexicographic induction on $(\text{height}, \text{freeCount})$, we prove that $N_1 \le N_2$ and $\mathrm{MakerWins}_5(N_1,\mathrm{turn},0,0)$ imply $\mathrm{MakerWins}_5(N_2,\mathrm{turn},0,0)$.
   \item \emph{Mirror-Symmetry Invariance} (\texttt{makerWins5\_mirror28}): Reversing all 28 bits via \texttt{revMask28} preserves 5-APs and winning strategies.
 \end{itemize}
-From our C++20 solver (\texttt{mb\_k5\_dag\_and\_bf.cpp}), we extract a canonical topologically-ordered winning Maker strategy DAG for $N = 28$ comprising $62{,}487$ raw nodes (\texttt{k5\_N28\_MF\_dag.json}, SHA-256 \texttt{6b6f29872ea6d51b\dots 3698c74}), of which $52{,}285$ are two-move fork leaves, $6{,}344$ are forced-block nodes, and $3{,}858$ are full branch nodes. By inlining all $52{,}285$ fork leaves as explicit $O(1)$ witnesses $(m_2, f_1, f_2, a_1, d_1, a_2, d_2)$ (checked in ten bit tests with no scan over the 84 progressions) and storing the $10{,}202$ internal canonical states in a 16-subtree balanced binary search tree (\texttt{lean/MakerBreaker5APTable.lean}, lookup depth $\le 14$), the DAG verification splits cleanly across eight independent shard modules (\texttt{MakerBreaker5APShard0..7.lean}) checked by pure kernel reduction (\texttt{by decide}, zero \texttt{native\_decide}). Final assembly (\texttt{MakerBreaker5APFinal.lean}) verifies an $O(S)$ accumulator inorder match between the BST and the eight shards, applies strong induction on node ID to derive \texttt{maker\_wins\_5ap\_28\_mf}, and lifts to all $N \ge 28$ via \texttt{makerWins5\_mono\_board}. Two live negative tamper controls (\texttt{tamper\_empty\_branch\_rejected} and \texttt{tamper\_bogus\_fork\_rejected}) confirm that missing Breaker replies or invalid 5-AP fork witnesses are rejected by \texttt{checkNode}.
+From our C++20 solver (\texttt{mb\_k5\_dag\_and\_bf.cpp}), we extract a canonical topologically-ordered winning Maker strategy DAG for $N = 28$ comprising $62{,}487$ raw nodes (\texttt{k5\_N28\_MF\_dag.json}, SHA-256 \texttt{6b6f29872ea6d51b\dots 3698c74}), of which $52{,}285$ are two-move fork leaves, $6{,}344$ are forced-block nodes, and $3{,}858$ are full branch nodes. By inlining all $52{,}285$ fork leaves as explicit $O(1)$ witnesses $(m_2, f_1, f_2, a_1, d_1, a_2, d_2)$ (checked in ten bit tests with no scan over the 84 progressions) and storing the $10{,}202$ internal canonical states in a 16-subtree balanced binary search tree (\texttt{lean/MakerBreaker5APTable.lean}, lookup depth $\le 14$), the DAG verification splits cleanly across eight independent shard modules (\texttt{MakerBreaker5APShard0}--\texttt{7.lean}) checked by pure kernel reduction (\texttt{by decide}, zero \texttt{native\_decide}). Final assembly (\texttt{MakerBreaker5APFinal.lean}) verifies an $O(S)$ accumulator inorder match between the BST and the eight shards, applies strong induction on node ID to derive \texttt{maker\_wins\_5ap\_28\_mf}, and lifts to all $N \ge 28$ via \texttt{makerWins5\_mono\_board}. Two live negative tamper controls (\texttt{tamper\_empty\_branch\_rejected} and \texttt{tamper\_bogus\_fork\_rejected}) confirm that missing Breaker replies or invalid 5-AP fork witnesses are rejected by \texttt{checkNode}.
 \end{proof}
 
-\subsection{Dual-Language Exact Closure $M_{\mathrm{MF}}(5) = 28$ and Breaker-First Bracket}
+\subsection{Dual-Language Exact Closure \texorpdfstring{$M_{\mathrm{MF}}(5) = 28$}{M\_MF(5) = 28} and Breaker-First Bracket}
 
 \begin{theorem}[Exact 5-AP Maker-First Threshold and Breaker-First Bracket, \texttt{computer-assisted}]
 \label{thm:mb5-exact}
@@ -167,7 +195,7 @@ $k=5, N=29$ MF & 91  & Maker   & 7{,}646{,}279   & 5.186  & 6{,}072{,}851    & 5
 \end{tabular}
 \end{table}
 
-\section{Open Problem Q9 and OI24: A New Top-Coefficient Log-Concavity Failure at $N=104$}
+\section{Open Problem Q9 and OI24: A New Top-Coefficient Log-Concavity Failure at \texorpdfstring{$N=104$}{N=104}}
 
 Let $T(N, m)$ denote the number of 3-AP-free subsets of $[N]$ of exact cardinality $m$ (OEIS~A334187 for $N \le 70$), and let $r = r_3(N)$ (OEIS~A003002). The top-coefficient log-concavity ratio is
 \[
@@ -241,11 +269,11 @@ Whereas for $k=3$ the cutoff $D=12$ ($\beta_3(12) = 56/177$ via period 177 vs.\ 
 
 All four Zig~0.17.1 bit-by-bit potential proofs (\texttt{verify\_cutoffs.zig}) confirm the exact intercepts $M = 174, 1862, 514, 14$ across $273{,}124$, $2{,}265{,}831$, $2{,}259{,}223$, and $557{,}453$ 1-bit states respectively, while all four tightened tamper controls ($83/123$ at $D=7$, $2/3$ at $D=8,9$, and $16/25$ at $D=10$) diverge cleanly.
 
-\section{Independent Cross-Certifications of P1 Theorem~5.13 and Q13 ($H_5$)}
+\section{Independent Cross-Certifications of P1 Theorem~5.13 and Q13 (\texorpdfstring{$H_5$}{H5})}
 
 To eliminate single-formalization risk in the atlas's two major structural theorems:
 \begin{enumerate}
-  \item \textbf{Binary-Trie Closure of P1 Theorem~5.13 (\texttt{proof-checked}):} In \texttt{lean/SA2FullCertEngine.lean}, \texttt{SA2CertDataA..D.lean}, and \texttt{SA2FullCerts.lean}, we build an independent zero-Mathlib binary-trie exact rational dual verifier for the full round-2 Sherali--Adams relaxation $\SA_2(H_3(N))$ (all four lifted 3-AP families and all eight Boolean 3-atoms) and live-verify all 12 exact rational dual certificates $N \in \{10, 12, 17, \dots, 26\}$ plus three live negative tamper controls (\texttt{tamper\_cert10/17/26\_tighter\_rejected}), proving \texttt{SA2FullCerts.thm\_5\_13\_unconditional} with zero external hypotheses. Alongside \texttt{lean/SheraliAdamsUniversal.lean} (Erratum~E34 and $\SA_t(H_k(N)) \ge \frac{k-1}{t+k}N$), this upgrades coverage row \texttt{T5.13} from \texttt{partial} to \texttt{proved}.
+  \item \textbf{Binary-Trie Closure of P1 Theorem~5.13 (\texttt{proof-checked}):} In \texttt{lean/SA2FullCertEngine.lean}, \texttt{SA2CertDataA}--\texttt{D.lean}, and \texttt{SA2FullCerts.lean}, we build an independent zero-Mathlib binary-trie exact rational dual verifier for the full round-2 Sherali--Adams relaxation $\SA_2(H_3(N))$ (all four lifted 3-AP families and all eight Boolean 3-atoms) and live-verify all 12 exact rational dual certificates $N \in \{10, 12, 17, \dots, 26\}$ plus three live negative tamper controls (\texttt{tamper\_cert10/17/26\_tighter\_rejected}), proving \texttt{SA2FullCerts.thm\_5\_13\_unconditional} with zero external hypotheses. Alongside \texttt{lean/SheraliAdamsUniversal.lean} (Erratum~E34 and $\SA_t(H_k(N)) \ge \frac{k-1}{t+k}N$), this upgrades coverage row \texttt{T5.13} from \texttt{partial} to \texttt{proved}.
   \item \textbf{Sharper Self-Contained $H_5$ Affine 3-Cap Closure (\texttt{proof-checked} + \texttt{computer-assisted}):} In \texttt{lean/H5AffineCap.lean}, we independently prove the odd-modulus bijection $\varphi(z,x,y)=(z+2xy,x,y)$ equating $\alpha_4(H_5)$ with the affine 3-cap number $m_3(\AG(3,5))$, verify an explicit 42-point cap and its $H_5$ pullback by \texttt{decide}, and prove a sharper 155-plane double-counting bound
   \[
     \sum_{P \in \mathcal{P}} (X_P - 8)(X_P - 9) \;=\; 6|C|^2 - 502|C| + 11{,}160 \;\ge\; 660 \;>\; 186 \qquad (\forall |C| \ge 42),
@@ -255,35 +283,40 @@ To eliminate single-formalization risk in the atlas's two major structural theor
 
 \section{Six-Kernel Verification, Tamper Controls, and Limitations}
 
-Every Lean~4.35.0 module introduced above passes \texttt{lean} (v4.35.0), \texttt{VerifyFiniteAxioms.lean} (strict axiom whitelist $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}), standalone \texttt{leanchecker}, and \texttt{leanchecker-paranoid}; all five core theorem modules (\texttt{SheraliAdamsUniversal}, \texttt{H5AffineCap}, \texttt{RothEscapeCascade}, \texttt{MakerBreaker5AP}, and \texttt{SA2FullCertEngine}) are additionally exported via \texttt{leanexport} and independently re-typechecked by three external kernels (\texttt{con-leche -\!-verified}, \texttt{con-ron -\!-verified}, and \texttt{nanoda\_bin} with \texttt{unpermitted\_axiom\_hard\_error=true}), with machine-readable receipts stored in \path{lab/neon_frontier_chain/results/six_kernel_audit.json}.
+Every Lean~4.35.0 module introduced above passes \texttt{lean} (v4.35.0), \texttt{VerifyFiniteAxioms.lean} (strict axiom whitelist $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}), standalone \texttt{leanchecker}, and \texttt{leanchecker-paranoid}; all five core theorem modules (\texttt{SheraliAdamsUniversal}, \texttt{H5AffineCap}, \texttt{RothEscapeCascade}, \texttt{MakerBreaker5AP}, and \texttt{SA2FullCertEngine}) are additionally exported via \texttt{leanexport} and independently re-typechecked by three external kernels (\texttt{con-leche {-}{-}verified}, \texttt{con-ron {-}{-}verified}, and \texttt{nanoda\_bin} with \texttt{unpermitted\_axiom\_hard\_error=true}), with machine-readable receipts stored in \path{lab/neon_frontier_chain/results/six_kernel_audit.json}.
 
-\textbf{Limitations and Open Frontiers.}
-(1) While $M_{\mathrm{MF}}(5) \le 28$ is kernel-checked in Lean~4.35.0, the lower bound $M_{\mathrm{MF}}(5) \ge 28$ ($N=27$ Breaker win, whose canonical Breaker DAG has $2{,}986{,}784$ nodes) and the Breaker-first bracket $31 \le M_{\mathrm{BF}}(5) \le 37$ remain \texttt{computer-assisted} (dual C++20 + Rust~1.94.1). (2) For Q9, the new failure at $N=104$ demonstrates that top-coefficient failures persist well past $N=74$, but deciding whether infinitely many failures exist remains open. (3) For the $k=6$ Roth-escape cascade, $D=10$ ($\beta_6(10) = 17/26$ vs.\ $2/3$) requires tightening the cyclic ceiling past $P=11$ to separate $17/26$ from $\sup_{P \ge 11}\capk_6(\Z_P)/P$. (4) All computations and formalizations were AI-assisted and await independent human peer review.
+\subsection{Limitations, Edition~7.7 Sync Note, and Threats to Validity}
+(1) While $M_{\mathrm{MF}}(5) \le 28$ is kernel-checked in Lean~4.35.0, the lower bound $M_{\mathrm{MF}}(5) \ge 28$ ($N=27$ Breaker win, whose canonical Breaker DAG has $2{,}986{,}784$ nodes) and the dual-verified Breaker-first bracket $31 \le M_{\mathrm{BF}}(5) \le 37$ remain \texttt{computer-assisted} (note: in Atlas Edition~7.7, \path{mb_k5_omp.cpp} further tightened the upper bound to $M_{\mathrm{BF}}(5) \le 36$ on a single $16$-thread C++20/BMI2 solver, not yet independently replayed in Rust). (2) For Q9, the new failure at $N=104$ demonstrates that top-coefficient failures persist well past $N=74$, but deciding whether infinitely many failures exist remains open. (3) For the $k=6$ Roth-escape cascade, subsequent Edition~7.7 closures in \path{HigherCutoffsFrontier.lean} and \path{lab/zig_dflow_frontier/} closed $\beta_6(10) = 17/26$ exactly and bracketed $13/20 \le \beta_6(11) \le 15/23$; tightening the cyclic ceiling past $P=11$ remains open. (4) For P1 Theorem~5.13, subsequent Edition~7.7 closures (\path{SA2ExactLimit.lean} and \path{SA2ExactSixThirteenths.lean}) closed Open Problem~Q6 to the exact zero-gap limit $\lim U_{\mathrm{full}}(N)/N = 6/13$. (5) All computations and formalizations were AI-assisted and await independent human peer review; worldwide priority beyond cited sources remains \texttt{priority: unverified}.
+
+\subsection{AI-Contribution, CRediT, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Project administration, Resources, Supervision, and Final acceptance responsibility. No AI system is listed as an author.\\
+\textbf{AI-Contribution Disclosure:} AI tools (Google Antigravity / Gemini, alongside multi-seat collaborators in \texttt{erdos-142-atlas}) assisted with Lean~4.35.0 proof engineering, C++20/Rust/Zig solver implementation, and manuscript drafting. All formal claims are verified across six Lean~4.35.0 kernel runs, and all computational receipts are archived with SHA-256 digests in \url{https://github.com/0thernes/erdos-142-atlas} (Edition~7.7, \texttt{v0.19.7}).\\
+\textbf{Competing Interests \& Licensing:} No competing interests, funding, or employer influence. Repository code and proofs are licensed under Apache-2.0; referenced OEIS sequences (\texttt{A003002}, \texttt{A334187}) retain CC BY-SA~4.0.
 
 \begin{thebibliography}{9}
 \bibitem{bloomsisask2023}
-T.~F. Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, arXiv:2309.02353 (2023).
+T.~F. Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, arXiv:2309.02353 (2023; unrefereed preprint).
 
 \bibitem{edellandjev2010}
-Y.~Edel and I.~Landjev, \emph{On multiple caps in finite projective spaces}, Designs, Codes and Cryptography \textbf{56} (2010), 163--181, \href{https://doi.org/10.1007/s10623-010-9398-4}{doi:10.1007/s10623-010-9398-4}.
+Y.~Edel and I.~Landjev, \emph{On multiple caps in finite projective spaces}, Designs, Codes and Cryptography \textbf{56} (2010), 163--175, \href{https://doi.org/10.1007/s10623-010-9398-4}{doi:10.1007/s10623-010-9398-4}.
 
 \bibitem{erdosselfridge1973}
 P.~Erd\H{o}s and J.~L. Selfridge, \emph{On a combinatorial game}, Journal of Combinatorial Theory, Series A \textbf{14} (1973), 298--301, \href{https://doi.org/10.1016/0097-3165(73)90005-8}{doi:10.1016/0097-3165(73)90005-8}.
 
 \bibitem{kelleymeka2023}
-Z.~Kelley and R.~Meka, \emph{Strong bounds for 3-progressions}, FOCS 2023, arXiv:2302.05537 (2023).
+Z.~Kelley and R.~Meka, \emph{Strong bounds for $3$-progressions}, Proc.\ 64th IEEE FOCS (2023), 933--973, arXiv:2302.05537.
 
 \bibitem{lengsahsawhney2024}
-J.~Leng, A.~Sah, and M.~Sawhney, \emph{Improved bounds for Szemer\'edi's theorem}, arXiv:2402.17995 (2024).
+J.~Leng, A.~Sah, and M.~Sawhney, \emph{Improved bounds for Szemer\'edi's theorem}, arXiv:2402.17995 (2024; unrefereed preprint).
 
 \bibitem{oeis}
 OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequences \href{https://oeis.org/A003002}{A003002} ($r_3(N)$) and \href{https://oeis.org/A334187}{A334187} ($T(N,m)$), licensed CC BY-SA~4.0.
 
 \bibitem{raffzeilberger2009}
-P.~Raff and D.~Zeilberger, \emph{Sparse sequences avoiding arithmetic progressions of bounded difference}, arXiv:0907.2831 (2009).
+P.~Raff and D.~Zeilberger, \emph{Finite analogs of Szemer\'edi's theorem}, arXiv:0907.2831 (2009).
 
 \bibitem{raghavan2026}
-R.~Raghavan, \emph{Improved upper bounds for three-term arithmetic progressions}, arXiv:2603.27045v3 (2026).
+R.~Raghavan, \emph{Improved bounds for $3$-progressions}, arXiv:2603.27045v3 (2026; Theorem~1.4, unrefereed preprint).
 \end{thebibliography}
 
 \end{document}

@@ -2,11 +2,12 @@
 
 \usepackage[margin=0.95in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,array,graphicx}
+\usepackage{booktabs,array,graphicx,tabularx}
 \usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{xcolor}
-\usepackage{xurl}
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
 \usepackage{hyperref}
 \usepackage{fancyhdr}
 
@@ -41,7 +42,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{gray}Erd\H{o}s \#142 Atlas — Chained Frontier Monograph (v0.19.7)}
+\fancyhead[L]{\small\color{gray}Erd\H{o}s \#142 Atlas — Chained Frontier Monograph (v0.19.7, Edition~7.7)}
 \fancyhead[R]{\small\color{gray}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -59,7 +60,7 @@ Six-Term Hyper-Periodic Roth Escapes, and Multi-Kernel Native Audits}
 \small Independent Researcher, Spokane, WA, USA \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}\\
 \small \texttt{0\_0@0thernes.art} \quad $\cdot$ \quad \href{https://github.com/0thernes/erdos-142-atlas}{\texttt{github.com/0thernes/erdos-142-atlas}}}
 
-\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.7}, originally introduced in \texttt{v0.15.0}; Unrefereed Technical Preprint)}
+\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.7}, Edition~7.7; Unrefereed Technical Preprint)}
 
 \begin{document}
 \maketitle
@@ -77,7 +78,7 @@ Erd\H{o}s Problem \#142 asks for an asymptotic formula for $r_k(N)$, the largest
   \item \textbf{Link 3 — Uniform All-$k$ Lossless State Compression \& Six-Term Roth-Escape Ladder} (\code{lean/GeneralCompression.lean}, \code{lean/HigherCutoffsFrontier.lean}, \code{lab/zig_dflow_frontier/}): We prove lossless $(\mathrm{recent}_{(k-2)D}, \mathrm{blocked}_D)$ state compression uniformly for every $k\ge 3, D\ge 1$ (\code{[propext, Quot.sound]} only) and extend the exact six-term bounded-difference ladder $\beta_6(D)$ from $D=6$ through $D=10$ plus a width-$1/460$ bracket at $D=11$:
   $\beta_6(7)=28/41$, $\beta_6(8)=277/412$, $\beta_6(9)=75/112$, $\beta_6(10)=17/26$, and $13/20 \le \beta_6(11) \le 15/23$.
   Every single cutoff $D \in \{7,8,9,10,11\}$ exhibits a kernel-verified hyper-periodic Roth escape ($P=123,412,112,26,60$). Finite upper potential closures ($127{,}664{,}576$ total edges including independent \code{Five25}/\code{Triple52} cross-checks) agree bit-for-bit across native Zig 0.17.1 (inline x86\_64 \code{tzcntq}) and independent Safe Rust 1.94.1 (\texttt{\#![forbid(unsafe\_code)]}).
-  \item \textbf{Link 4 — Native Diagnostic Bridges \& Five-Kernel Certification}: Compiled Eshkol v1.3.6 exact automatic differentiation, native C11 links to Moonlab (\texttt{libquantumsim.dll}, exact $16$-qubit partial traces to error $\le 5.55\times 10^{-17}$) and \texttt{tsotchke/quantum\_rng} (\texttt{quantum\_rng.o}) quantify QGTL Fubini--Study susceptibility ($5.66\times$ peak separation between cyclic $\Z_{16}$ and exponent-4 $\Z_4^2$, where $S_2=3.00000000$ bits exact) and an honest null-advantage QRNG control study on $\Z_4^4$. All 36 headline theorems across all 5 new zero-Mathlib Lean 4.35.0 modules pass \textbf{5 independent Lean kernels in 6 runs} (\texttt{lean}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, \texttt{nanoda\_bin}) plus live negative tamper rejection.
+  \item \textbf{Link 4 — Native Diagnostic Bridges \& Five-Kernel Certification}: Compiled Eshkol v1.3.6 exact automatic differentiation, native C11 links to Moonlab (\texttt{libquantumsim.dll}, exact $16$-qubit partial traces to error $\le 5.55\times 10^{-17}$) and \texttt{tsotchke/quantum\_rng} (\texttt{quantum\_rng.o}) quantify QGTL Fubini--Study susceptibility ($5.66\times$ peak separation between cyclic $\Z_{16}$ and exponent-4 $\Z_4^2$, where $S_2=3.00000000$ bits exact) and an honest null-advantage QRNG control study on $\Z_4^4$. All 36 headline theorems across all 5 new zero-Mathlib Lean 4.35.0 modules pass \textbf{5 independent Lean kernels in 6 runs} (\texttt{lean}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche {-}{-}verified}, \texttt{con-ron {-}{-}verified}, \texttt{nanoda\_bin}) plus live negative tamper rejection.
 \end{enumerate}
 \end{abstract}
 
@@ -99,6 +100,55 @@ This monograph links four open questions from the \texttt{erdos-142-atlas} open-
   \item \textbf{Link 3 (Bounded-Difference Compression \& Hyper-Periodic Escapes):} Moving from finite groups to infinite periodic words on $\N$, uniform lossless compression $(\mathrm{recent}_{(k-2)D}, \mathrm{blocked}_D)$ unlocks exact computation of $\beta_6(7\text{--}10)$ and $\beta_6(11) \in [13/20, 15/23]$, revealing five consecutive hyper-periodic Roth escapes ($P \in \{123, 412, 112, 26, 60\}$) completely invisible to cyclic-group capacities.
   \item \textbf{Link 4 (Native Diagnostic Bridges \& Multi-Kernel Certification):} Exact higher-order automatic differentiation (Eshkol), exact $16$-qubit reduced density matrices (Moonlab \texttt{libquantumsim.dll}) + Fubini--Study quantum geometric susceptibility (QGTL), and pre-registered \texttt{quantum\_rng} randomized controls provide independent numerical/structural diagnostics, while 5 independent Lean 4.35.0 kernels seal all 36 formal theorems.
 \end{itemize}
+
+\subsection{Numbered Claims Ledger}
+
+\begin{table}[htb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Numbered Claims Ledger (\texttt{CF1}--\texttt{CF6}) and epistemic verification classes.}
+\label{tab:cf-claims}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{ID} & \textbf{Claim Statement} & \textbf{Label} & \textbf{Lean / Native Artifact} \\
+\midrule
+\textbf{CF1} & Formal Erratum \code{E34} ($4N/7$ vacuity of \code{SA2Feasible}), exact symmetric round-$2$ optimum $6/13$ on repaired \code{SA2FullFeasible}, and all-level barrier $\SA_t(H_k(N)) \ge \frac{k-1}{t+k}N$ & \code{proof-checked} & \code{lean/SAHierarchyBlindness.lean} (5 kernels / 6 runs) \\
+\addlinespace[2pt]
+\textbf{CF2} & Universal exponent-$4$ abelian bound $2\lvert S\rvert \le \lvert G\rvert + \lvert G[2]\rvert$ and zero-search $\alpha_4((\Z/4\Z)^3) = 36$ & \code{proof-checked} & \code{lean/Exponent4GroupBound.lean} (5 kernels / 6 runs) \\
+\addlinespace[2pt]
+\textbf{CF3} & Infinite-dimensional dichotomy: $\alpha_4((\Z/4\Z)^n) \le 2^{n-1}(2^n+1)$ with equality if and only if $n\in\{1,2,3\}$, strict drop for all $n\ge 4$, and $\alpha_4((\Z/4\Z)^4) \le 135$ & \code{proof-checked} & \code{lean/Z4RankObstruction.lean} (5 kernels / 6 runs) \\
+\addlinespace[2pt]
+\textbf{CF4} & Uniform all-$k$ lossless state compression $(\mathrm{recent}_{(k-2)D}, \mathrm{blocked}_D)$ ($\forall k\ge 3, D\ge 1$) and five $k=6$ periodic Roth-escape lower witnesses ($D=7\text{--}11$) & \code{proof-checked} & \code{lean/GeneralCompression.lean}, \code{lean/HigherCutoffsFrontier.lean} (\code{[propext, Quot.sound]}) \\
+\addlinespace[2pt]
+\textbf{CF5} & Exact $\beta_6(7)=28/41$, $\beta_6(8)=277/412$, $\beta_6(9)=75/112$, $\beta_6(10)=17/26$, and $\beta_6(11)\in[13/20, 15/23]$ ($127.66\text{M}$ total DP edges) & \code{computer-assisted} & Dual Zig~0.17.1 (\code{dflow_packed16.zig}) + Safe Rust~1.94.1 (\code{verify_dflow.rs}) + 4 tamper controls \\
+\addlinespace[2pt]
+\textbf{CF6} & Exhaustively verified $120$-site $4$-AP-free subset of $(\Z/4\Z)^4$, exact $16$-qubit Moonlab entanglement ($S_2(\Z_4^2)=3$ bits), Eshkol AD, and null-advantage QRNG RCT ($0.14\sigma$) & \code{verified} (diagnostic) & \code{lab/tsotchke_quantum_bridges/} (\code{eshkol_chained_ad_audit.esk}, \code{moonlab_group_qgt_qrng.c}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Glossary of Notation, Constants, Algorithms, and Data Structures}
+
+\begin{table}[htb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Canonical symbols, constants, algorithms, and verified data structures.}
+\label{tab:cf-glossary}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbol / Object} & \textbf{Category} & \textbf{Definition / Verification Role} \\
+\midrule
+$\SA_t(H_k(N))$, $U_{\mathrm{full}}(N)$ & LP hierarchy & Level-$t$ Sherali--Adams relaxation on $H_k(N)$ and full pair-lifted round-$2$ value on $H_3(N)$ (closed at $6/13$ in Edition~7.7). \\
+$G[2]$, $F_s$, $H(A_c)$ & Group / fiber invariants & $2$-torsion subgroup, squaring fibers $\{x:x^2=s\}$, and avoided-direction set $\{d\in\F_2^n : A_c\cap(A_c\oplus d)=\emptyset\}$. \\
+$\Delta_{\mathrm{rank}}(n) = 2^n - 2 - 2n$ & Rank-obstruction margin & Strictly positive for all $n\ge 4$ ($\Delta_{\mathrm{rank}}(3)=0$, $\Delta'_{\mathrm{rank}}(3)=8\ln 2 - 2\approx 3.545$). \\
+$\mathrm{compress}_{k,D}(h)$ & State compression & Lossless map $(\mathrm{recent}_{(k-2)D}(h), \mathrm{blocked}_{k,D}(h))$ preserving legal transitions and surplus inequalities. \\
+$S_2(\rho_L)$, $g_{\beta\beta}$ & Diagnostic observables & R\'enyi-$2$ entanglement entropy $-\log_2\mathrm{Tr}(\rho_L^2)$ and Fubini--Study susceptibility $\mathrm{Var}_\beta(H)/4$. \\
+Single-\code{u128} DP hash table & Native DP engine & $16$-byte packed state table using x86\_64 \code{tzcntq} in Zig~0.17.1, cross-checked bit-for-bit in Safe Rust~1.94.1. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Link 1: Convex Hierarchy Blindness, Erratum \texttt{E34}, and Exact Symmetric Optimality}
 
@@ -125,10 +175,11 @@ Axioms: \texttt{[propext, Quot.sound]} only (zero \texttt{Classical.choice}).
 \end{enumerate}
 \end{theorem}
 
-Combined with the 5-kernel verified 65-term translation-invariant dual at window $W=36$ in \texttt{lean/SheraliAdamsHierarchyBarrier.lean} (which strictly supersedes the finite-$N$ certificates at $N=26$, $123372457/260000000\approx 0.474509$, and $N=40$, $94340413/200000000\approx 0.471702$, alongside dual unconditional Lean closures of Theorem 5.13 in \texttt{SA2CertsKernel.lean} and \texttt{SA2FullCerts.lean}), this pins the open round-2 limiting density (P5 \texttt{Q6}) inside
+Combined with the 5-kernel verified 65-term translation-invariant dual at window $W=36$ in \texttt{lean/SheraliAdamsHierarchyBarrier.lean} (which strictly supersedes the finite-$N$ certificates at $N=26$, $123372457/260000000\approx 0.474509$, and $N=40$, $94340413/200000000\approx 0.471702$, alongside dual unconditional Lean closures of Theorem 5.13 in \texttt{SA2CertsKernel.lean} and \texttt{SA2FullCerts.lean}), this initially pinned the round-2 limiting density (P5 \texttt{Q6}) inside
 \[
-  \frac{6}{13} \approx 0.461538 \;\le\; \lim_{N\to\infty} \frac{U_{\mathrm{full}}(N)}{N} \;\le\; \frac{1137}{2423} \approx 0.469253 \qquad (\text{width } \tfrac{243}{31499} \approx 0.007715).
+  \frac{6}{13} \approx 0.461538 \;\le\; \lim_{N\to\infty} \frac{U_{\mathrm{full}}(N)}{N} \;\le\; \frac{1137}{2423} \approx 0.469253 \qquad (\text{width } \tfrac{243}{31499} \approx 0.007715);
 \]
+subsequent Edition~7.7 closures (\texttt{SA2ExactLimit.lean} and 5-kernel \texttt{SA2ExactSixThirteenths.lean}) collapsed this corridor completely to the exact zero-gap limit $6/13$.
 
 \begin{theorem}[Independent Hypergeometric All-Level Sherali--Adams Barrier — \texttt{sa\_general\_level\_blindness}]
 For every progression length $k \ge 3$, every Sherali--Adams round $t \ge 0$ (universe size $r = t + k$), and every interval length $N \ge 1$, defining exact \texttt{kSubsets U (k-1)} yields a consistent family of local probability distributions supported strictly on $k$-AP-free $(k-1)$-subsets whose marginals depend solely on subset cardinality $|S|$ via the exact hypergeometric identity
@@ -147,7 +198,7 @@ Together with \texttt{lean/SheraliAdamsBarrier.lean} (which sharpens the $k=3$ c
 
 \section{Link 2: Universal Exponent-4 Group Bound and the Infinite-Dimensional $(\Z/4\Z)^n$ Rank-Obstruction Dichotomy}
 
-In P1 Proposition 5.21, the order-64 abelian 4-AP-free census spans from $\alpha_4(\Z_2^6)=64$ down to $\alpha_4(\Z_{64})=24$ (with Heisenberg $H_4=32$). Prior Lean modules (\texttt{Order64AbelianExt.lean}, \texttt{Order64LRAT.lean}) closed $7/11$ order-64 abelian groups inside the kernel, leaving $(\Z/4\Z)^3 = 36$, $(\Z/8\Z)^2 = 28$, $\Z_4 \times \Z_{16} = 26$, and $\Z_{64} = 24$ outside the kernel. We close $(\Z/4\Z)^3 = 36$ (\#8/11) via a completely search-free universal algebraic theorem, and then prove that its equality case suffers an \emph{infinite-dimensional phase transition} at $n = 4$.
+In P1 Proposition 5.21, the order-64 abelian 4-AP-free census spans from $\alpha_4(\Z_2^6)=64$ down to $\alpha_4(\Z_{64})=24$ (with Heisenberg $H_4=32$, alongside the affine $3$-cap context of Edel--Landjev~\cite{edellandjev2010} at modulus~$5$). Prior Lean modules (\texttt{Order64AbelianExt.lean}, \texttt{Order64LRAT.lean}) closed $7/11$ order-64 abelian groups inside the kernel, leaving $(\Z/4\Z)^3 = 36$, $(\Z/8\Z)^2 = 28$, $\Z_4 \times \Z_{16} = 26$, and $\Z_{64} = 24$ outside the kernel at v0.15.0 (all $11/11$ are now closed inside Lean~4.35.0 by Edition~7.7 via \texttt{Order64AbelianComplete.lean} and \texttt{Order64\_Z8xZ8\_LRAT.lean}). We close $(\Z/4\Z)^3 = 36$ (\#8/11) via a completely search-free universal algebraic theorem, and then prove that its equality case suffers an \emph{infinite-dimensional phase transition} at $n = 4$.
 
 \subsection{Universal Squaring-Fiber Double Counting (\texttt{lean/Exponent4GroupBound.lean})}
 
@@ -202,7 +253,7 @@ so $2(c, v) = (0, c)$ and the squaring fibers are $F_c = \{(c, v) : v \in \F_2^n
 \]
 \textbf{Step 1 (Cross-fiber 4-AP characterization).} For any $c_1 \neq c_2$, setting $d = c_1 \oplus c_2$, if $A_{c_1}$ contains a $d$-pair $\{v_1, v_1 \oplus d\}$ and $A_{c_2}$ contains a $d$-pair $\{v_2, v_2 \oplus d\}$, then taking $g = (c_2, v_2) - (c_1, v_1)$ gives $2g = (0, d)$ and a $4$-distinct-term AP inside $T$. Hence $T$ is $4$-AP-free if and only if for every $c_1 \neq c_2$, at least one of $c_1 \oplus c_2 \in H(A_{c_1})$ or $c_1 \oplus c_2 \in H(A_{c_2})$ holds.
 
-\textbf{Step 2 (Normalization \& zero-slack double counting).} Suppose $|S| = 2^{n-1}(2^n + 1)$. By pigeonhole, some fiber $c_0$ has $|A_{c_0}| > 2^{n-1}$; translating by $(c_0, 0)$ yields a $4$-AP-free set $T$ with $|A_0| > 2^{n-1}$, so $H(A_0) = \emptyset$ and hence $c \in H(A_c)$ and $|A_c| \le 2^{n-1}$ for every $c \neq 0$. Since $|T| = 2^n + (2^n - 1)2^{n-1}$, equality forces $|A_0| = 2^n$ and $|A_c| = 2^{n-1}$ for every $c \neq 0$. Now for any half-cube $A \subseteq \F_2^n$ ($|A| = 2^{n-1}$) with $H(A) \neq \emptyset$, every $d \in H(A)$ satisfies $A \oplus d = \F_2^n \setminus A$, so $H(A)$ is a coset of the stabilizer $\mathrm{Stab}(A)$ and $|H(A)| \le |\mathrm{Stab}(A)| \le |A| = 2^{n-1}$, with equality iff $H(A) \cup \mathrm{Stab}(A) = \F_2^n$---making the indicator $\chi_A(x) = \mathbf{1}[x \in H(A)]$ a linear functional $\chi_A(x) = \langle a, x\rangle_{\F_2}$!
+\textbf{Step 2 (Normalization \& zero-slack double counting).} Suppose $|S| = 2^{n-1}(2^n + 1)$. By pigeonhole, some fiber $c_0$ has $|A_{c_0}| > 2^{n-1}$; translating by $(c_0, 0)$ yields a $4$-AP-free set $T$ with $|A_0| > 2^{n-1}$, so $H(A_0) = \emptyset$ and hence $c \in H(A_c)$ and $|A_c| \le 2^{n-1}$ for every $c \neq 0$. Since $|T| = 2^n + (2^n - 1)2^{n-1}$, equality forces $|A_0| = 2^n$ and $|A_c| = 2^{n-1}$ for every $c \neq 0$. Now for any half-cube $A \subseteq \F_2^n$ ($|A| = 2^{n-1}$) with $H(A) \neq \emptyset$, every $d \in H(A)$ satisfies $A \oplus d = \F_2^n \setminus A$, so $H(A)$ is a coset of the stabilizer $\mathrm{Stab}(A)$ and $|H(A)| \le |\mathrm{Stab}(A)| \le |A| = 2^{n-1}$, with equality if and only if $H(A) \cup \mathrm{Stab}(A) = \F_2^n$---making the indicator $\chi_A(x) = \mathbf{1}[x \in H(A)]$ a linear functional $\chi_A(x) = \langle a, x\rangle_{\F_2}$!
 
 Counting directed pairs $(c_1, c_2)$ with $c_1 \neq c_2 \in \F_2^n \setminus \{0\}$ and $c_1 \oplus c_2 \in H(A_{c_1})$:
 \begin{itemize}[leftmargin=1.6em,itemsep=0.1em]
@@ -240,9 +291,9 @@ At $n = 3$, $2n = 6 = 2^3 - 2$ sits at the exact critical boundary (verified by 
 \]
 \end{remark}
 
-\section{Link 3: Uniform All-$k$ Lossless State Compression and Six-Term Hyper-Periodic Roth Escapes ($7 \le D \le 11$)}
+\section{Link 3: Uniform All-\texorpdfstring{$k$}{k} Lossless State Compression and Six-Term Hyper-Periodic Roth Escapes (\texorpdfstring{$D=7\text{--}11$}{D=7--11})}
 
-\subsection{Uniform Lossless Compression for All $k \ge 3$ (\texttt{lean/GeneralCompression.lean})}
+\subsection{Uniform Lossless Compression for All \texorpdfstring{$k \ge 3$}{k at least 3} (\texttt{lean/GeneralCompression.lean})}
 
 Naive strict-prefix potential graphs for bounded-difference $k$-AP-free words track $(k-1)D$ recent bits ($5D$ bits for $k=6$). In \texttt{lean/GeneralCompression.lean} (5-kernel verified, axioms \texttt{[propext, Quot.sound]} only, zero \texttt{Classical.choice}), we generalize the $k=3$ compression of \texttt{Cutoff52Plateau.lean} uniformly to \emph{every} $k \ge 3$ and $D \ge 1$:
 
@@ -253,9 +304,9 @@ For every $k \ge 3$ and $D \ge 1$, the map $\mathrm{compress}_{k,D}(h) = (\mathr
 \]
 \end{theorem}
 
-\subsection{Extended Six-Term Ladder ($7 \le D \le 11$) and Dual Zig/Safe-Rust Verification}
+\subsection{Extended Six-Term Ladder (\texorpdfstring{$D=7\text{--}11$}{D=7--11}) and Dual Zig/Safe-Rust Verification}
 
-Combining \texttt{GeneralCompression.lean} with a 16-byte single-\texttt{u128} hash-table engine in native Zig 0.17.1 with inline x86\_64 \texttt{tzcntq} (\texttt{lab/zig\_dflow\_frontier/dflow\_packed16.zig}) and a completely independent Safe Rust 1.94.1 cross-verifier (\texttt{verify\_dflow.rs}, \texttt{\#![forbid(unsafe\_code)]}, zero crates, compiled cleanly with \texttt{-D warnings}), we extend the six-term ladder beyond prior art ($\beta_6(1\text{--}5)$ in Raff--Zeilberger \cite{rz2009}, $\beta_6(6)=5/7$ and $17/25 \le \beta_6(7) \le 13/19$ in Wave 10) across five consecutive cutoffs $7 \le D \le 11$. All five lower witnesses, their \texttt{CutoffFree} admissibility, explicit step-$(D+1)$ Roth-escape progressions, \texttt{IsDensity} transfer theorems, rational dominance chains, and a single-bit negative tamper control (\texttt{tamper\_mask123\_rejected}) are 5-kernel verified in \texttt{lean/HigherCutoffsFrontier.lean} (\texttt{[propext, Quot.sound]} only).
+Combining \texttt{GeneralCompression.lean} with a 16-byte single-\texttt{u128} hash-table engine in native Zig 0.17.1 with inline x86\_64 \texttt{tzcntq} (\texttt{lab/zig\_dflow\_frontier/dflow\_packed16.zig}) and a completely independent Safe Rust 1.94.1 cross-verifier (\texttt{verify\_dflow.rs}, \texttt{\#![forbid(unsafe\_code)]}, zero crates, compiled cleanly with \texttt{-D warnings}), we extend the six-term ladder beyond prior art ($\beta_6(1\text{--}5)$ in Raff--Zeilberger \cite{rz2009}, $\beta_6(6)=5/7$ and $17/25 \le \beta_6(7) \le 13/19$ in Wave 10) across five consecutive cutoffs $D = 7,\dots,11$. All five lower witnesses, their \texttt{CutoffFree} admissibility, explicit step-$(D+1)$ Roth-escape progressions, \texttt{IsDensity} transfer theorems, rational dominance chains, and a single-bit negative tamper control (\texttt{tamper\_mask123\_rejected}) are 5-kernel verified in \texttt{lean/HigherCutoffsFrontier.lean} (\texttt{[propext, Quot.sound]} only).
 
 \begin{table}[h!]
 \centering
@@ -279,7 +330,7 @@ $\beta_6(11)$ & $[13/20,\; 15/23]$ (w.\ $1/460$) & \textbf{Sharp (NEW)} & 60  & 
 \bottomrule
 \end{tabular}}
 \\[0.35em]
-\parbox{0.98\linewidth}{\footnotesize $^\dagger$Independent multi-language compressed-DP cross-validation runs of the \code{GeneralCompression} engine, reported transparently alongside the sharper sibling Lean closures \code{Cutoff5_25.lean} ($\beta_5(25\text{--}26)\le 3/5$) and \code{Cutoff52Plateau.lean} ($\beta_3(52\text{--}64)=14/65$). Both engines also reject all four adversarial negative controls ($27/40$ at $D=7$, $121/180$ at $D=8$, $2/3$ at $D=9$, and single-bit flip of \code{mask123}).}
+\parbox{0.98\linewidth}{\footnotesize $^\dagger$Independent multi-language compressed-DP cross-validation runs of the \code{GeneralCompression} engine, reported transparently alongside the sharper sibling Lean closures \code{Cutoff5_25.lean} ($\beta_5(25\text{--}26)\le 3/5$) and \code{Cutoff52Plateau.lean} ($\beta_3(52\text{--}64)=14/65$, later extended through $D=84$ in \code{Cutoff69Plateau.lean}). Both engines also reject all four adversarial negative controls ($27/40$ at $D=7$, $121/180$ at $D=8$, $2/3$ at $D=9$, and single-bit flip of \code{mask123}).}
 \end{table}
 
 Notably, every single cutoff $D \in \{7,8,9,10,11\}$ escapes the globally $6$-AP-free cyclic regime via an explicit step-$(D+1)$ progression: $\beta_6(7) = 28/41$ beats Wave 10's period-50 lower bound $17/25$ by $3/1025$; $\beta_6(8) = 277/412$ is attained by an irreducible period-412 word beating the intermediate period-180 cycle $121/180$ by $1/9270$; $\beta_6(9) = 75/112$ beats $2/3$ by $1/336$; and the new period-60 witness $39/60 = 13/20$ at $D=11$ beats $9/14$ by $1/140$.
@@ -324,7 +375,7 @@ $\Z_2^4$          & 16 & 0   & 16 & 1   & 1.000000000 & 0.00000000 & 0.9994 & $0
 \end{tabular}}
 \end{table}
 
-Table~\ref{tab:moonlab} uncovers a clean structural contrast at order $16$: $\Z_4^2$ (at our Link 2 exact saturation $n=2$) exhibits an exact integer Renyi-2 entanglement entropy $S_2 = 3.00000000$ bits ($\mathrm{Tr}(\rho_L^2) = 1/8$ exact, reflecting the rigid choice of $1$ heavy fiber and $3$ half-cubes across the fiber cut), whereas cyclic $\Z_{16}$ displays $S_2 = 5.41503750$ bits and a $5.66\times$ larger peak QGTL susceptibility ($27.407$ vs $4.842$).
+Table~\ref{tab:moonlab} uncovers a clean structural contrast at order $16$: $\Z_4^2$ (at our Link 2 exact saturation $n=2$) exhibits an exact integer R\'enyi-2 entanglement entropy $S_2 = 3.00000000$ bits ($\mathrm{Tr}(\rho_L^2) = 1/8$ exact, reflecting the rigid choice of $1$ heavy fiber and $3$ half-cubes across the fiber cut), whereas cyclic $\Z_{16}$ displays $S_2 = 5.41503750$ bits and a $5.66\times$ larger peak QGTL susceptibility ($27.407$ vs.\ $4.842$).
 
 In Part 2 of the same binary, a pre-registered 40-vs-40 simulated-annealing RCT on $(\Z/4\Z)^4$ (order 256) driven by \texttt{tsotchke/quantum\_rng} vs deterministic SplitMix64 yields $98.950 \pm 7.169$ (best $116$) vs $99.175 \pm 7.155$ (best $120$)---statistically indistinguishable ($0.14\sigma$), transparently confirming that entropy provenance aids reproducible exploration rather than proof power, while producing the exhaustively verified $120$-site witness (\texttt{EXHAUSTIVE\_4AP\_FREE=TRUE}) below our Link 2 ceiling $\le 135$.
 
@@ -356,20 +407,21 @@ Lean Module & Thms & \texttt{lean} & \texttt{lchk} & \texttt{paranoid} & \texttt
 \end{table}
 
 \clearpage
-\section{Verification Boundaries, AI-Assistance Disclosure, and Open Problems}
+\section{Limitations, Verification Boundaries, CRediT/AI Disclosure, and Open Problems}
 
-\paragraph{Honest Verification Boundaries.}
+\paragraph{Honest Verification Boundaries and Limitations.}
 \begin{itemize}[leftmargin=1.6em,itemsep=0.08em,topsep=2pt]
-  \item \textbf{5-kernel Lean proof-checked (unconditional):} Erratum \code{E34}, symmetric $6/13$ optimality, hypergeometric $\SA_t$ barrier, universal exponent-4 bound $2|S| \le |G|+|G[2]|$, exact $\alpha_4(\Z_4^3)=36$, infinite-dimensional $(\Z/4\Z)^n$ sharp dichotomy ($n\le 3$ vs $n\ge 4$), $\alpha_4(\Z_4^4)\le 135$, uniform $k\ge 3$ lossless compression, and all five $k=6, 7 \le D \le 11$ periodic Roth-escape lower witnesses.
+  \item \textbf{5-kernel Lean proof-checked (unconditional):} Erratum \code{E34}, symmetric $6/13$ optimality, hypergeometric $\SA_t$ barrier, universal exponent-4 bound $2|S| \le |G|+|G[2]|$, exact $\alpha_4(\Z_4^3)=36$, infinite-dimensional $(\Z/4\Z)^n$ sharp dichotomy ($n\le 3$ vs.\ $n\ge 4$), $\alpha_4(\Z_4^4)\le 135$, uniform $k\ge 3$ lossless compression, and all five $k=6, D=7\text{--}11$ periodic Roth-escape lower witnesses.
   \item \textbf{Dual-language computer-assisted (bit-exact Zig + Safe Rust):} Finite upper potential closures for $\beta_6(7\text{--}11)$ ($46.72\text{M}$ edges) and \code{Five25}/\code{Triple52} cross-checks ($127.66\text{M}$ total edges), plus exhaustive verification of the $120$-site $\Z_4^4$ witness.
-  \item \textbf{Open questions left unresolved:} (1) Erd\H{o}s \#142 itself; (2) exact value of $\alpha_4((\Z/4\Z)^4)$ inside $[120, 135]$ and asymptotic growth of the rank defect $2^{n-1}(2^n+1)-\alpha_4((\Z/4\Z)^n)$; (3) exact value of $\beta_6(11)$ inside $[13/20, 15/23]$; (4) fixed-level Lasserre/SDP integrality gap $L_t(H_3(N)) = \Omega(N)$ (SDP half of \code{Q7}); (5) remaining three order-64 abelian groups in Lean ($\Z_8^2, \Z_4\times\Z_{16}, \Z_{64}$).
+  \item \textbf{Threats to validity and subsequent Edition~7.7 status:} (a) Link~4 diagnostic observables (Eshkol AD, Moonlab entanglement, QGTL susceptibility, QRNG RCT) carry no proof power on $r_k(N)$ and are reported strictly as diagnostics. (b) No external human mathematician has refereed this preprint, and priority beyond cited references remains \code{priority: unverified}. (c) Two questions originally open at v0.15.0 have since been closed in Edition~7.7: Open Problem~\code{Q6} ($\lim U_{\mathrm{full}}(N)/N = 6/13$ exact in \code{SA2ExactLimit.lean} and \code{SA2ExactSixThirteenths.lean}) and all remaining order-64 abelian groups in Lean (\code{Order64AbelianComplete.lean} and \code{Order64_Z8xZ8_LRAT.lean}).
+  \item \textbf{Open questions still unresolved:} (1) Erd\H{o}s \#142 itself; (2) exact value of $\alpha_4((\Z/4\Z)^4)$ inside $[120, 135]$ and asymptotic growth of the rank defect $2^{n-1}(2^n+1)-\alpha_4((\Z/4\Z)^n)$; (3) exact value of $\beta_6(11)$ inside $[13/20, 15/23]$; (4) fixed-level Lasserre/SDP integrality gap $L_t(H_3(N)) = \Omega(N)$ (SDP half of \code{Q7}).
 \end{itemize}
 
-\paragraph{AI-Assistance Disclosure.}
-AI coding and proof-engineering assistants (Google Antigravity / Gemini, alongside the multi-lane \code{erdos-142-atlas} collaborator ecosystem) were used to draft code, explore SAT/DP search spaces, construct Lean 4 proofs, and author prose. Every formal claim is independently checked by five distinct Lean typecheckers with zero \code{sorry} and zero custom axioms, and every computational upper bound is verified bit-for-bit across independent Zig and Safe Rust implementations. Responsibility for all claims, boundaries, and publication decisions rests with the human author.
+\paragraph{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing.}
+Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Project administration, Resources, Supervision, and Final acceptance responsibility. AI coding and proof-engineering assistants (Google Antigravity / Gemini, alongside the multi-lane \code{erdos-142-atlas} collaborator ecosystem) were used to draft code, explore SAT/DP search spaces, construct Lean~4 proofs, and author prose; no AI system is listed as an author. Every formal claim is independently checked by five distinct Lean typecheckers with zero \code{sorry} and zero custom axioms, and every computational upper bound is verified bit-for-bit across independent Zig and Safe Rust implementations. Competing interests: none. Code, Lean proofs, and receipts are licensed under Apache-2.0; referenced OEIS data retain CC BY-SA~4.0.
 
 \paragraph{Reproducibility.}
-All sources, receipts, and reproduction scripts reside in \texttt{0thernes/erdos-142-atlas} (\texttt{v0.19.7}, originally introduced in \texttt{v0.15.0}):
+All sources, receipts, and reproduction scripts reside in \texttt{0thernes/erdos-142-atlas} (Edition~7.7, \texttt{v0.19.7}):
 \begin{itemize}[leftmargin=1.6em,itemsep=0.05em,topsep=2pt]
   \item \texttt{python lab/zig\_dflow\_frontier/verify\_six\_kernels\_chain.py}
   \item \texttt{zig build-exe lab/zig\_dflow\_frontier/dflow\_packed16.zig -O ReleaseFast}
@@ -380,12 +432,12 @@ All sources, receipts, and reproduction scripts reside in \texttt{0thernes/erdos
 \begin{thebibliography}{9}
 \setlength{\itemsep}{2pt}
 \setlength{\parskip}{0pt}
-\bibitem{rz2009} P.~Raff and D.~Zeilberger, \emph{Bounded-difference arithmetic-progression-free sets}, arXiv:0907.2831v2 (2009).
+\bibitem{rz2009} P.~Raff and D.~Zeilberger, \emph{Finite analogs of Szemer\'edi's theorem}, arXiv:0907.2831 (2009).
 \bibitem{elsholtzpach2020} C.~Elsholtz and P.~P.~Pach, \emph{Caps and progression-free sets in $\Z_m^n$}, Designs, Codes and Cryptography \textbf{88} (2020), 2133--2170, \href{https://doi.org/10.1007/s10623-020-00769-0}{doi:10.1007/s10623-020-00769-0}.
-\bibitem{edellandjev2010} Y.~Edel and I.~Landjev, \emph{On the maximal size of a cap in $\mathrm{PG}(3,5)$}, Designs, Codes and Cryptography \textbf{56} (2010), 163--175, \href{https://doi.org/10.1007/s10623-010-9398-4}{doi:10.1007/s10623-010-9398-4}.
-\bibitem{raghavan2026} R.~Raghavan, \emph{An improved upper bound on Roth's theorem}, arXiv:2603.27045v3 (2026, preprint).
-\bibitem{elsholtzroth2026} C.~Elsholtz and S.~Roth, \emph{New lower bounds for three-term progression-free sets}, arXiv:2611.40206v1 (2026, preprint).
-\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequences \texttt{A003002}, \texttt{A003003}, \texttt{A003004}, \texttt{A003005}, \texttt{A304884}, \texttt{A334187}, CC BY-SA 4.0.
+\bibitem{edellandjev2010} Y.~Edel and I.~Landjev, \emph{On multiple caps in finite projective spaces}, Designs, Codes and Cryptography \textbf{56} (2010), 163--175, \href{https://doi.org/10.1007/s10623-010-9398-4}{doi:10.1007/s10623-010-9398-4}.
+\bibitem{raghavan2026} R.~Raghavan, \emph{Improved bounds for $3$-progressions}, arXiv:2603.27045v3 (2026; Theorem~1.4, unrefereed preprint).
+\bibitem{elsholtzroth2026} C.~Elsholtz and A.~Roth, \emph{A tower of reducible sets and new lower bounds for three-term progression-free sets in $\F_p^n$ and in the integers}, arXiv:2611.40206v1 (November 30, 2026; unrefereed preprint).
+\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequences \texttt{A003002}, \texttt{A003003}, \texttt{A003004}, \texttt{A003005}, \texttt{A304884}, \texttt{A334187}, CC BY-SA~4.0.
 \end{thebibliography}
 
 \end{document}

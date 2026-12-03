@@ -5,7 +5,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,multirow,tabularx,graphicx}
-\usepackage{xurl}
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 \usepackage{xcolor}
@@ -39,7 +40,7 @@
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 2, 2026}
+\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.7}, Edition~7.7; Unrefereed Technical Preprint)}
 
 \begin{document}
 
@@ -72,23 +73,59 @@ A recurring tension in additive combinatorics is that structural obstruction wor
   \item At order~$64$, earlier work in the atlas (\cc{COMB-043}, Paper~I Proposition~5.21) highlighted $\alpha_4(H_4) = 32 < 36 = \alpha_4(\Z_4^3)$. Is that drop genuinely driven by non-abelian commutator structure, or is it confounded by the appearance of order-$8$ elements and a near-doubling of $4$-AP hyperedges ($832$ vs.\ $448$)?
 \end{itemize}
 
-Table~\ref{tab:chain} summarizes how our three formally verified domains resolve each question and link together into a unified picture of progression-free rigidity.
+Table~\ref{tab:chain} presents our numbered Claims Ledger (\cc{S1}--\cc{S7}) linking all three formally verified domains, and Table~\ref{tab:glossary} fixes the notation, constants, algorithms, and data structures used throughout.
+
+\subsection{Numbered Claims Ledger}
 
 \begin{table}[ht]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Overview of the linked three-domain theorem chain and exact Lean~4.35.0 / native artifacts.}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Numbered Claims Ledger (\texttt{S1}--\texttt{S7}) for the three-domain structural chain and exact Lean~4.35.0 / native verification artifacts.}
 \label{tab:chain}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{4.15cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.65cm}>{\raggedright\arraybackslash}p{4.15cm}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Link} & \textbf{Headline Result} & \textbf{Label} & \textbf{Primary Lean / Native Artifacts} \\
+\textbf{ID} & \textbf{Claim Statement} & \textbf{Label} & \textbf{Primary Lean / Native Artifact} \\
 \midrule
-\textbf{Link A} & $(N-|A|)^2 \le k^2 |A| \max(E_{1,1}, E_{2,1})$ unconditionally; $s_k(N)/\sqrt{N} \to \infty$ ($\forall k \ge 4$) from BSG--Freiman + Szemer\'edi; sharp $k=4, N=5$ \& $k=3, N=4$ boundary & \cc{proof-checked} & \code{lean/SaturationEnergyGap.lean} (\code{saturation_forces_dense_energy}, \code{super_sqrt_saturation_all_k_ge_4}, \code{nonvacuity_k4_N5}, \code{k3_boundary_counterexample}) \\
-\addlinespace[3pt]
-\textbf{Link B} & $\alpha_3(E_d^\pm) \ge 2^{2d}$ and $\alpha_4(E_d^\pm) \ge 2^{2d}$ ($\forall d \ge 1$, $|E_d^\pm|=2^{2d+1}$); all $28$ exact $(\alpha_3,\alpha_4)$ at order~$16$; $k=3$ boost vs.\ $k=4$ drop sign-flip & \cc{proof-checked} & \code{lean/Extraspecial3APEscape.lean} (\code{extraspecial_half_density_escape}, \code{nonabelian_sign_flip_k3_vs_k4}); Zig/Rust/C++20 check through $E_3^\pm$ ($|G|=128$) \\
-\addlinespace[3pt]
-\textbf{Link C} & Unconfounded order-$64$ staircase at identical spec $(1,7,56,0)$ \& $448$ edges: $\Z_4^3 = H_4^{(2)} = \Z_2 \times Q_8 \times \Z_4 = 36 > \mathrm{Twist2} = 34 > H_4 = 32$ (exp~$8$, $832$ edges); $Q_8 \times Q_8 = 28$ control & \cc{proof-checked} (5 groups); \cc{computer-assisted} ($Q_8^2$) & \code{lean/Order64CommutatorStaircase.lean} + \code{Order64N8Engine.lean} + \code{Staircase64SplitEngine.lean} + 5 LRAT modules; Zig + Safe Rust + C++20/BMI2 (30 LRATs, $151{,}271$ steps) \\
+\textbf{S1} & Unconditional triple-coverage bound $N-\lvert A\rvert \le (k-2)\lvert T_{012}\rvert + \lvert T_{013}\rvert + \lvert T_{023}\rvert$ and energy barrier $(N-\lvert A\rvert)^2 \le k^2 \lvert A\rvert \max(E_{1,1}, E_{2,1})$ ($\forall k\ge 4$; sharpened to $16$ in \code{PrimeBaseSaturation}) & \cc{proof-checked} & \code{lean/SaturationEnergyGap.lean} (\code{saturation_triple_coverage}, \code{saturation_forces_dense_energy}) \\
+\addlinespace[2pt]
+\textbf{S2} & Conditional super-$\sqrt{N}$ saturation separation $s_k(N)/\sqrt{N} \to \infty$ ($\forall k \ge 4$) from explicit \cc{BSGFreimanPrinciple} + \cc{SzemerediPrinciple k}, plus exact sharpness ($k=4,N=5$) and boundary counterexample ($k=3,N=4$) & \cc{proof-checked} & \code{lean/SaturationEnergyGap.lean} (\code{super_sqrt_saturation_all_k_ge_4}, \code{nonvacuity_k4_N5}, \code{k3_boundary_counterexample}) \\
+\addlinespace[2pt]
+\textbf{S3} & Infinite extraspecial $2$-group half-density escape: $\alpha_3(E_d^\pm) \ge 2^{2d}$ and $\alpha_4(E_d^\pm) \ge 2^{2d}$ for all $d \ge 1$ ($\lvert E_d^\pm\rvert = 2^{2d+1}$) & \cc{proof-checked} & \code{lean/Extraspecial3APEscape.lean} (\code{extraspecial_half_density_escape}); Zig/Rust/C++20 through $E_3^\pm$ ($\lvert G\rvert = 128$) \\
+\addlinespace[2pt]
+\textbf{S4} & Complete order-$16$ $(\alpha_3, \alpha_4)$ census ($14$ groups, $28$ exact constants) and opposite-sign non-abelian effect at identical order spectrum ($k=3$ boost $8>6$ vs.\ $k=4$ drop $10<12$) & \cc{proof-checked} & \code{lean/Extraspecial3APEscape.lean} (\code{nonabelian_sign_flip_k3_vs_k4}) \\
+\addlinespace[2pt]
+\textbf{S5} & Unconfounded order-$64$ commutator staircase at identical spectrum $(1,7,56,0)$ and $448$ hyperedges: $\alpha_4(\Z_4^3)=\alpha_4(H_4^{(2)})=\alpha_4(\Z_2\times Q_8\times \Z_4)=36 > \alpha_4(\mathrm{Twist2})=34$ & \cc{proof-checked} & \code{lean/Order64CommutatorStaircase.lean}, \code{Order64N8Engine.lean}, \code{Staircase64SplitEngine.lean} + 4 LRAT suites \\
+\addlinespace[2pt]
+\textbf{S6} & Confounded mod-$4$ Heisenberg cap $\alpha_4(H_4) = 32$ (exponent~$8$, spectrum $(1,7,40,16)$, $832$ hyperedges) & \cc{proof-checked} & \code{lean/Order64H4LRAT.lean} ($51{,}950$ Binary-Totalizer LRAT steps across $11$ shards) \\
+\addlinespace[2pt]
+\textbf{S7} & Central-square decoupling control $\alpha_4(Q_8\times Q_8) = 28 < 32 = \lvert G\rvert/2$ (spectrum $(1,3,60,0)$, $480$ hyperedges) & \cc{computer-assisted} & Zig~0.17.1 + Safe Rust~1.94.1 + C++20/BMI2 ($30$ LRATs, $151{,}271$ total steps + tamper check) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Glossary of Notation, Constants, Algorithms, and Data Structures}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Canonical symbols, structural constants, algorithms, and verified data structures.}
+\label{tab:glossary}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbol / Object} & \textbf{Category} & \textbf{Definition / Verification Role} \\
+\midrule
+$r_k(N)$, $s_k(N)$ & Extremal / saturation functions & Maximum $k$-AP-free subset size and minimum inclusion-maximal $k$-AP-free subset size in $[0,N)=\{0,\dots,N-1\}$. \\
+$T_{012}, T_{013}, T_{023}(A)$ & Linear triple families & Ordered triples $(a,b,c)\in A^3$ ($a<b<c$) solving $a+c=2b$, $2a+c=3b$, and $a+2c=3b$, respectively. \\
+$E_{u,w}(A)$ & Weighted additive energy & $\lvert\{(a_1,a_2,c_1,c_2)\in A^4 : u a_1 + w c_1 = u a_2 + w c_2\}\rvert$; symmetry yields $E_{1,2}(A)=E_{2,1}(A)$. \\
+$\alpha_k(G)$ & Group progression cap & Maximum size of $S\subseteq G$ containing no $k$ pairwise distinct right-power terms $a, ag, \dots, ag^{k-1}$. \\
+$E_d^+, E_d^-$ & Extraspecial $2$-groups & Central products $D_8^{*d}$ and $D_8^{*(d-1)}*Q_8$ of order $2^{2d+1}$, exponent~$4$, and unique central involution $z\in Z(G)=G'$. \\
+$H_4, H_4^{(2)}, \mathrm{Twist2}$ & Order-$64$ $2$-groups & Mod-$4$ Heisenberg group (exp.~$8$, $832$ $4$-APs) and two exp.-$4$ $2$-cocycle twists on $(\Z/4\Z)^3$ ($448$ $4$-APs). \\
+Binary Totalizer & Cardinality encoding & Verified Bailleux--Boufkhad binary merge network (\code{totEncode_extend}) cutting CNF width from $1{,}549$ to $328\text{--}336$ vars. \\
+\cc{CTree8} & Deduplication trie & $24$-bit radix trie deduplicating unordered $4$-AP hyperedges in $O(1)$ per step inside \code{Order64N8Engine.lean}. \\
+$N_8$-Orbit Reduction & Symmetry reduction & Action of $\Stab_{\Aut(G)}(N_8)$ on $256$ masks of $N_8=(2\Z/4\Z)^3$, bit-packed into Lean \cc{Nat} GMP tables. \\
+\cc{LeanLRAT.checkLRAT} & Kernel SAT verifier & Pure-kernel RUP/LRAT checker (zero \cc{native\_decide}) replaying $112{,}319$ steps across $23$ sharded files ($<1.0$~MB each). \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -139,8 +176,8 @@ Constructing the explicit blocker list \cc{saturationCover k A} of length $|A| +
 Assume the formalized literature principles \cc{BSGFreimanPrinciple} (dense additive energy $E_{1,1}(A)$ or $E_{2,1}(A) \ge |A|^3/\eta$ implies a fibered proper generalized arithmetic progression of arbitrary length $L \ge L_0$ on which $A$ has density $\ge 1/K$) and \cc{SzemerediPrinciple k} ($r_k(L)/L \to 0$). Then for every $k \ge 4$ and every integer $C \ge 1$, there exists $N_0 \in \N$ such that every inclusion-maximal $k$-AP-free subset $A \subseteq [0,N)$ with $N \ge N_0$ satisfies $C^2 N < |A|^2$ (\code{SaturationEnergyGap.super_sqrt_saturation_all_k_ge_4}). Equivalently, $s_k(N)/\sqrt{N} \to \infty$ as $N \to \infty$.
 \end{theorem}
 
-\begin{remark}[Sharpness and Exact $k=3$ Boundary]
-Both boundary behaviors are kernel-certified in \code{lean/SaturationEnergyGap.lean}:
+\begin{remark}[Sharpness, Uniform Constant-$16$ Sharpening, and Exact $k=3$ Boundary]
+Both boundary behaviors are kernel-certified in \code{lean/SaturationEnergyGap.lean}, and a subsequent refinement in \code{lean/PrimeBaseSaturation.lean} (\code{k_ge_4_uniform_energy_lower}) sharpens the $k^2$ factor in Theorem~\ref{thm:sat-energy}(2) to the $k$-independent constant~$16$, giving $(N-|A|)^2 \le 16|A|\max(E_{1,1}(A), E_{2,1}(A))$ for every $k \ge 4$:
 \begin{itemize}
   \item At $k=4, N=5$, $A = \{1,2,3\}$ is inclusion-maximal $4$-AP-free with $|T_{012}|=1$ and $|T_{013}|=|T_{023}|=0$, attaining Theorem~\ref{thm:sat-energy}(1) with equality: $5 = 3 + 2\cdot 1 + 0 + 0$ (\code{nonvacuity_k4_N5}).
   \item At $k=3, N=4$, $A = \{1,2\}$ is inclusion-maximal $3$-AP-free yet has $|T_{012}|=|T_{013}|=|T_{023}|=0$, strictly violating Theorem~\ref{thm:sat-energy}(1) ($4 > 2$) and demonstrating the exact algebraic reason why $s_3(N) = \Theta(\sqrt{N})$ fails to lift to $k \ge 4$ (\code{k3_boundary_counterexample}).
@@ -309,9 +346,9 @@ Every result in this paper is backed by two orthogonal verification stacks:
 \toprule
 \textbf{Verifier} & \textbf{Order-64 / Extraspecial} & \textbf{LRAT Pairs \& Steps} & \textbf{Live Tamper Control} \\
 \midrule
-Zig~0.17.1 (\cc{ReleaseFast}) & 6/6 Order-64 + 6/6 $E_1^\pm\text{--}E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{RUPCheckFailed}) \\
-Safe Rust~1.94.1 (\cc{forbid(unsafe)}) & 6/6 Order-64 + 6/6 $E_1^\pm\text{--}E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{RUPCheckFailed}) \\
-C++20/BMI2 (\cc{zig c++ -O3}) & 6/6 Order-64 + 6/6 $E_1^\pm\text{--}E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{rc=-5}) \\
+Zig~0.17.1 (\cc{ReleaseFast}) & 6/6 Order-64 + 6/6 $E_1^\pm, \dots, E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{RUPCheckFailed}) \\
+Safe Rust~1.94.1 (\cc{forbid(unsafe)}) & 6/6 Order-64 + 6/6 $E_1^\pm, \dots, E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{RUPCheckFailed}) \\
+C++20/BMI2 (\cc{zig c++ -O3}) & 6/6 Order-64 + 6/6 $E_1^\pm, \dots, E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{rc=-5}) \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -364,30 +401,36 @@ All formal proofs and native verifications reported here were executed locally u
   \item \textbf{Effective Super-$\sqrt{N}$ Growth Rate for $s_4(N)$:} Can Kelley--Meka / Leng--Sah--Sawhney-type quantitative bounds coupled with Theorem~\ref{thm:sat-energy} yield an explicit unconditional lower bound $s_4(N) \ge \sqrt{N} \cdot \omega(N)$ with concrete $\omega(N) \to \infty$?
 \end{enumerate}
 
+\subsection{Reproducibility, AI-Contribution \& CRediT Disclosure, COI, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no commercial entity claimed): Conceptualization, Project administration, Resources, Supervision, and Final publication responsibility. No human mathematician has externally peer-reviewed the proofs; no AI system is listed as an author.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (Google Antigravity / Gemini, alongside multi-seat collaborators in \code{erdos-142-atlas}) assisted with Lean~4.35.0 tactic synthesis, SAT/LRAT sharding, Zig/Rust/C++20 verifier engineering, and \LaTeX{} composition. Every formal theorem is independently checked by five Lean~4.35.0 kernels (zero \cc{sorry}, zero \cc{native\_decide}, strictly standard axioms) and every computational receipt is reproduced across three compiled languages with live tamper controls.\\
+\textbf{Competing Interests:} None. No external funding, employer, or commercial interest.\\
+\textbf{Data, Code, and Licensing:} All Lean modules, CNF/LRAT certificates, native verifiers, and SHA-256 manifests are archived in \url{https://github.com/0thernes/erdos-142-atlas} (Edition~7.7, \cc{v0.19.7}) under the Apache License~2.0; any referenced OEIS data retain CC BY-SA~4.0 attribution.
+
 \begin{thebibliography}{9}
 \bibitem{bailleuxboufkhad2003}
-O.~Bailleux and Y.~Boufkhad, \emph{Efficient CNF encoding of Boolean cardinality constraints}, Principles and Practice of Constraint Programming (CP 2003), LNCS 2833, Springer (2003), 108--122.
+O.~Bailleux and Y.~Boufkhad, \emph{Efficient CNF encoding of Boolean cardinality constraints}, Principles and Practice of Constraint Programming (CP 2003), LNCS 2833, Springer (2003), 108--122, \href{https://doi.org/10.1007/978-3-540-45193-8_8}{doi:10.1007/978-3-540-45193-8\_8}.
 
 \bibitem{bloomsisask2023}
-T.~F.~Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, arXiv:2309.02353 (2023).
+T.~F.~Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, arXiv:2309.02353 (2023; unrefereed preprint).
 
 \bibitem{csajboknagy2025}
-B.~Csajb\'ok and Z.~L.~Nagy, \emph{On the saturation number of $k$-term arithmetic progressions}, Constr.\ 4.12 and Thm.\ 4.13 (2025).
+B.~Csajb\'ok and Z.~L.~Nagy, \emph{Complete $3$-term arithmetic progression free sets of small size in vector spaces and other abelian groups}, J.\ Combin.\ Theory Ser.\ A \textbf{215} (2025), 106061, \href{https://doi.org/10.1016/j.jcta.2025.106061}{doi:10.1016/j.jcta.2025.106061}, arXiv:2401.06283.
 
 \bibitem{elsholtzpach2020}
-C.~Elsholtz and P.~P.~Pach, \emph{Caps and progression-free sets in $\Z_m^n$}, Designs, Codes and Cryptography \textbf{88} (2020), 2133--2170.
+C.~Elsholtz and P.~P.~Pach, \emph{Caps and progression-free sets in $\Z_m^n$}, Designs, Codes and Cryptography \textbf{88} (2020), 2133--2170, \href{https://doi.org/10.1007/s10623-020-00769-0}{doi:10.1007/s10623-020-00769-0}.
 
 \bibitem{elsholtzroth2026}
-C.~Elsholtz and M.~Roth, \emph{New lower bounds for $r_3(N)$}, arXiv:2611.40206v1 (2026; unrefereed preprint).
+C.~Elsholtz and A.~Roth, \emph{A tower of reducible sets and new lower bounds for three-term progression-free sets in $\F_p^n$ and in the integers}, arXiv:2611.40206v1 (November 30, 2026; unrefereed preprint).
 
 \bibitem{kelleymeka2023}
-Z.~Kelley and R.~Meka, \emph{Strong bounds for $3$-progressions}, Proc.\ 64th IEEE FOCS (2023), arXiv:2302.05537.
+Z.~Kelley and R.~Meka, \emph{Strong bounds for $3$-progressions}, Proc.\ 64th IEEE FOCS (2023), 933--973, arXiv:2302.05537.
 
 \bibitem{lengsahsawhney2024}
-J.~Leng, A.~Sah, and M.~Sawhney, \emph{Improved bounds for Szemer\'edi's theorem}, arXiv:2402.17995 (2024).
+J.~Leng, A.~Sah, and M.~Sawhney, \emph{Improved bounds for Szemer\'edi's theorem}, arXiv:2402.17995 (2024; unrefereed preprint).
 
 \bibitem{raghavan2026}
-S.~Raghavan, \emph{Improved upper bounds for three-term arithmetic progressions}, arXiv:2603.27045v3 (2026; unrefereed preprint).
+R.~Raghavan, \emph{Improved bounds for $3$-progressions}, arXiv:2603.27045v3 (2026; Theorem~1.4, unrefereed preprint).
 \end{thebibliography}
 
 \end{document}

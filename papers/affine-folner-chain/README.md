@@ -7,7 +7,7 @@
 
 ## Deliverables (`dist/`)
 
-- `dist/Donahue_2026_erdos142_affine_folner_chain.pdf` — 10-page AMS-LaTeX preprint compiled with Tectonic 0.17.0 (`0` warnings, `0` overfull/underfull boxes, all 10 pages visually audited).
+- `dist/Donahue_2026_erdos142_affine_folner_chain.pdf` — 13-page AMS-LaTeX preprint compiled with Tectonic 0.17.0 (`0` warnings, `0` overfull/underfull boxes, all 13 pages verified).
 - `dist/arxiv_submission.tar.gz` — Clean-room arXiv source bundle containing `main.tex`, `refs.bib`, and `main.bbl` (verified via clean-room unpack + recompile).
 - `dist/SHA256SUMS` — Cryptographic SHA-256 digests of the frozen PDF and arXiv bundle.
 
