@@ -40,7 +40,7 @@
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.7}, Edition~7.7; Unrefereed Technical Preprint)}
+\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.11}, Edition~7.11; Unrefereed Technical Preprint)}
 
 \begin{document}
 
@@ -48,7 +48,7 @@
 Erd\H{o}s Problem \#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of a $k$-term arithmetic-progression-free subset of $[N] = \{0,1,\dots,N-1\}$, and remains open for every fixed $k \ge 3$. Within the \cc{erdos-142-atlas} research program, we investigate when algebraic and additive structure accelerates or obstructs $k$-AP avoidance across three linked domains, certifying every claim with zero-Mathlib Lean~4.35.0 kernel proofs (zero \cc{sorry}, zero \cc{admit}, zero \cc{native\_decide}, strictly standard axioms \cc{[propext, Classical.choice, Quot.sound]}) audited across five independent Lean kernels and corroborated by three independent compiled systems-language verifiers (Zig~0.17.1, Safe Rust~1.94.1 \cc{\#![forbid(unsafe\_code)]}, and C++20/BMI2 via \cc{zig c++}) with live negative tamper controls:
 \begin{enumerate}
   \item \textbf{Super-Square-Root Saturation Separation ($k \ge 4$ vs.\ $k=3$):} While inclusion-maximal $3$-AP-free sets obey $s_3(N) = \Theta(\sqrt{N})$, we prove unconditionally in Lean~4.35.0 (\code{lean/SaturationEnergyGap.lean}) that every inclusion-maximal $k$-AP-free set $A \subseteq [0,N)$ for $k \ge 4$ satisfies the exact triple-coverage bound $N - |A| \le (k-2)|T_{012}(A)| + |T_{013}(A)| + |T_{023}(A)|$ and the Cauchy--Schwarz additive-energy lower bound $(N-|A|)^2 \le k^2 |A| \max(E_{1,1}(A), E_{2,1}(A))$. Coupling this with formalized Balog--Szemer\'edi--Gowers/Freiman and Szemer\'edi principles proves $s_k(N)/\sqrt{N} \to \infty$ for every $k \ge 4$, paired with exact sharpness ($[1,2,3] \subset [0,5)$ at $k=4$) and boundary-counterexample ($[1,2] \subset [0,4)$ at $k=3$) witnesses.
-  \item \textbf{Infinite Extraspecial $2$-Group Half-Density Escape \& Complete Order-16 Sign-Flip Census:} We prove in Lean~4.35.0 (\code{lean/Extraspecial3APEscape.lean}) that for \emph{every} $d \ge 1$ and \emph{both} isomorphism types of extraspecial $2$-groups $E_d^+ = D_8^{*d}$ and $E_d^- = D_8^{*(d-1)} * Q_8$ (order $2^{2d+1}$, exponent~$4$, nilpotency class~$2$, $|G'|=2$), there exists an explicit subset $S \subset E_d^\pm$ of size $2^{2d} = |E_d^\pm|/2$ that is \emph{simultaneously} $3$-AP-free and $4$-AP-free under right-power progressions $a, ag, ag^2, \dots, ag^{k-1}$. Completing the exact $(\alpha_3, \alpha_4)$ census of all $14$ groups of order~$16$ ($28$ kernel-checked exact values) reveals an opposite-sign non-abelian effect at identical order spectrum: a $k=3$ \emph{boost} ($\alpha_3(Q_8 \times \Z_2) = \alpha_3(\Z_4 \rtimes \Z_4) = 8 > 6 = \alpha_3(\Z_4^2)$ at spectrum $(1,3,12,0,0)$) versus a $k=4$ \emph{drop} ($\alpha_4(\mathrm{SG}(16,3)) = \alpha_4(D_8 * \Z_4) = 10 < 12 = \alpha_4(\Z_4 \times \Z_2^2)$ at spectrum $(1,7,8,0,0)$).
+  \item \textbf{Infinite Extraspecial $2$-Group Half-Density Escape \& Complete Order-16 Sign-Flip Census:} We prove in Lean~4.35.0 (\code{lean/Extraspecial3APEscape.lean}) that for \emph{every} $d \ge 1$ and \emph{both} isomorphism types of extraspecial $2$-groups $E_d^+ = D_8^{*d}$ and $E_d^- = D_8^{*(d-1)} * Q_8$ (order $2^{2d+1}$, exponent~$4$, nilpotency class~$2$, $|G'|=2$), there exists an explicit subset $S \subset E_d^\pm$ of size $2^{2d} = |E_d^\pm|/2$ that is \emph{simultaneously} $3$-AP-free and $4$-AP-free under right-power progressions $a, ag, ag^2, \dots, ag^{k-1}$. Pairing this with the pairwise-non-isomorphism-certified $14$-group order-$16$ atlas (\code{lean/NonAbelianOrder16Atlas.lean}; see Remark~\ref{rem:sg163-erratum}) reveals an opposite-sign non-abelian effect at identical order spectrum: a $k=3$ \emph{boost} ($\alpha_3(Q_8 \times \Z_2) = \alpha_3(\Z_4 \rtimes \Z_4) = 8 > 6 = \alpha_3(\Z_4^2)$ at spectrum $(1,3,12,0,0)$) versus a $k=4$ \emph{drop} ($\alpha_4(D_8 * \Z_4) = 10 < 12 = \alpha_4(\Z_4 \times \Z_2^2) = \alpha_4(\mathrm{SG}(16,3))$ at spectrum $(1,7,8,0,0)$).
   \item \textbf{Unconfounded Order-64 Commutator Rigidity Staircase:} Earlier comparisons between the mod-$4$ Heisenberg group $\alpha_4(H_4) = 32$ and the abelian cube $\alpha_4(\Z_4^3) = 36$ are confounded because $H_4$ has exponent~$8$ ($16$ order-$8$ elements) and $832$ unordered $4$-AP hyperedges versus $\Z_4^3$'s exponent~$4$ and $448$ hyperedges. Using a newly verified zero-Mathlib Binary Totalizer cardinality network (\code{lean/Order64N8Engine.lean}), $N_8$-orbit decomposition, and stabilizer symmetry reduction (\code{lean/Staircase64SplitEngine.lean}), we kernel-certify all five exact optima in \code{lean/Order64CommutatorStaircase.lean}:
   \[
     \alpha_4(\Z_4^3) = \alpha_4(H_4^{(2)}) = \alpha_4(\Z_2 \times Q_8 \times \Z_4) = 36 \;>\; \alpha_4(\mathrm{Twist2}) = 34 \;>\; \alpha_4(H_4) = 32.
@@ -87,13 +87,13 @@ Table~\ref{tab:chain} presents our numbered Claims Ledger (\cc{S1}--\cc{S7}) lin
 \toprule
 \textbf{ID} & \textbf{Claim Statement} & \textbf{Label} & \textbf{Primary Lean / Native Artifact} \\
 \midrule
-\textbf{S1} & Unconditional triple-coverage bound $N-\lvert A\rvert \le (k-2)\lvert T_{012}\rvert + \lvert T_{013}\rvert + \lvert T_{023}\rvert$ and energy barrier $(N-\lvert A\rvert)^2 \le k^2 \lvert A\rvert \max(E_{1,1}, E_{2,1})$ ($\forall k\ge 4$; sharpened to $16$ in \code{PrimeBaseSaturation}) & \cc{proof-checked} & \code{lean/SaturationEnergyGap.lean} (\code{saturation_triple_coverage}, \code{saturation_forces_dense_energy}) \\
+\textbf{S1} & Unconditional triple-coverage bound $N-\lvert A\rvert \le (k-2)\lvert T_{012}\rvert + \lvert T_{013}\rvert + \lvert T_{023}\rvert$ and energy barrier $(N-\lvert A\rvert)^2 \le k^2 \lvert A\rvert \max(E_{1,1}, E_{2,1})$ (for all $k\ge 4$; sharpened to $16$ in \code{PrimeBaseSaturation}) & \cc{proof-checked} & \code{lean/SaturationEnergyGap.lean} (\code{saturation_triple_coverage}, \code{saturation_forces_dense_energy}) \\
 \addlinespace[2pt]
-\textbf{S2} & Conditional super-$\sqrt{N}$ saturation separation $s_k(N)/\sqrt{N} \to \infty$ ($\forall k \ge 4$) from explicit \cc{BSGFreimanPrinciple} + \cc{SzemerediPrinciple k}, plus exact sharpness ($k=4,N=5$) and boundary counterexample ($k=3,N=4$) & \cc{proof-checked} & \code{lean/SaturationEnergyGap.lean} (\code{super_sqrt_saturation_all_k_ge_4}, \code{nonvacuity_k4_N5}, \code{k3_boundary_counterexample}) \\
+\textbf{S2} & Conditional super-$\sqrt{N}$ saturation separation $s_k(N)/\sqrt{N} \to \infty$ (for all $k \ge 4$) from explicit \cc{BSGFreimanPrinciple} + \cc{SzemerediPrinciple k}, plus exact sharpness ($k=4,N=5$) and boundary counterexample ($k=3,N=4$) & \cc{proof-checked} & \code{lean/SaturationEnergyGap.lean} (\code{super_sqrt_saturation_all_k_ge_4}, \code{nonvacuity_k4_N5}, \code{k3_boundary_counterexample}) \\
 \addlinespace[2pt]
 \textbf{S3} & Infinite extraspecial $2$-group half-density escape: $\alpha_3(E_d^\pm) \ge 2^{2d}$ and $\alpha_4(E_d^\pm) \ge 2^{2d}$ for all $d \ge 1$ ($\lvert E_d^\pm\rvert = 2^{2d+1}$) & \cc{proof-checked} & \code{lean/Extraspecial3APEscape.lean} (\code{extraspecial_half_density_escape}); Zig/Rust/C++20 through $E_3^\pm$ ($\lvert G\rvert = 128$) \\
 \addlinespace[2pt]
-\textbf{S4} & Complete order-$16$ $(\alpha_3, \alpha_4)$ census ($14$ groups, $28$ exact constants) and opposite-sign non-abelian effect at identical order spectrum ($k=3$ boost $8>6$ vs.\ $k=4$ drop $10<12$) & \cc{proof-checked} & \code{lean/Extraspecial3APEscape.lean} (\code{nonabelian_sign_flip_k3_vs_k4}) \\
+\textbf{S4} & Complete pairwise-non-isomorphic order-$16$ $(\alpha_3, \alpha_4)$ census ($14$ groups, $28$ exact constants) and opposite-sign non-abelian effect at identical order spectrum ($k=3$ boost $8>6$ vs.\ $k=4$ Pauli drop $10<12$; Remark~\ref{rem:sg163-erratum}) & \cc{proof-checked} & \code{lean/NonAbelianOrder16Atlas.lean}, \code{lean/Extraspecial3APEscape.lean} (\code{nonabelian_sign_flip_k3_vs_k4}) \\
 \addlinespace[2pt]
 \textbf{S5} & Unconfounded order-$64$ commutator staircase at identical spectrum $(1,7,56,0)$ and $448$ hyperedges: $\alpha_4(\Z_4^3)=\alpha_4(H_4^{(2)})=\alpha_4(\Z_2\times Q_8\times \Z_4)=36 > \alpha_4(\mathrm{Twist2})=34$ & \cc{proof-checked} & \code{lean/Order64CommutatorStaircase.lean}, \code{Order64N8Engine.lean}, \code{Staircase64SplitEngine.lean} + 4 LRAT suites \\
 \addlinespace[2pt]
@@ -213,12 +213,12 @@ Represent elements of $E_d^\pm$ as bit-vectors $u = (z, x, y) \in \{0,1\} \times
 and multiplication $u \cdot v = (u \oplus v) \oplus \omega_d^\pm(u,v)$. Lean proves the full \cc{FinGroup} axioms for arbitrary $d \in \N$ by bitwise induction (\code{extraspecialGroup}), verifies non-abelianity for all $d \ge 1$ (\code{extraspecial_nonabelian}), and verifies that every $g$ satisfies $g^2 \in \{0, 1\}$ with central element $z = 1$. Selecting the even-bit transversal $S = \{u : u \bmod 2 = 0\}$ gives $|S| = 2^{2d}$ and invokes Lemma~\ref{lem:unique-sq}.
 \end{proof}
 
-To map how non-abelian structure affects $\alpha_3$ versus $\alpha_4$ at small orders before stepping to order~$64$, \code{lean/Extraspecial3APEscape.lean} completely classifies all $14$ isomorphism classes of groups of order~$16$ using kernel-checked lower witnesses and verified refutation trees (\cc{RefuteTree}). Table~\ref{tab:order16} presents all $28$ exact optima alongside their commutator subgroup orders and element order spectra.
+To map how non-abelian structure affects $\alpha_3$ versus $\alpha_4$ at small orders before stepping to order~$64$, \code{lean/NonAbelianOrder16Atlas.lean} (certifying all $\binom{14}{2} = 91$ pairwise non-isomorphisms alongside \code{lean/Extraspecial3APEscape.lean}; see Remark~\ref{rem:sg163-erratum}) completely classifies all $14$ isomorphism classes of groups of order~$16$ using kernel-checked lower witnesses and verified refutation trees. Table~\ref{tab:order16} presents all $28$ exact optima alongside their commutator subgroup orders and element order spectra.
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\caption{Complete kernel-checked $(\alpha_3, \alpha_4)$ census across all $14$ groups of order~$16$ (\texttt{lean/Extraspecial3APEscape.lean}). Highlighted rows exhibit the opposite-sign non-abelian effect at identical order spectrum.}
+\caption{Complete kernel-checked $(\alpha_3, \alpha_4)$ census across all $14$ isomorphism classes of groups of order~$16$ (\texttt{lean/NonAbelianOrder16Atlas.lean} and \texttt{lean/Extraspecial3APEscape.lean}; see Remark~\ref{rem:sg163-erratum}). Highlighted rows exhibit the opposite-sign non-abelian effect at identical order spectrum.}
 \label{tab:order16}
 \begin{tabular}{@{}lccccrr@{}}
 \toprule
@@ -237,20 +237,25 @@ $M_{16}$ & non-abelian & 2 & 8 & $(1, 3, 4, 8, 0)$ & 8 & 10 \\
 $D_8 \times \Z_2$ & non-abelian & 2 & 4 & $(1, 11, 4, 0, 0)$ & 8 & 12 \\
 $Q_8 \times \Z_2$ & non-abelian & 2 & 4 & $(1, 3, 12, 0, 0)$ & \textbf{8} ($\uparrow$) & 10 \\
 $\Z_4 \rtimes \Z_4$ & non-abelian & 2 & 4 & $(1, 3, 12, 0, 0)$ & \textbf{8} ($\uparrow$) & 10 \\
-$\mathrm{SG}(16,3)$ & non-abelian & 2 & 4 & $(1, 7, 8, 0, 0)$ & 8 & \textbf{10} ($\downarrow$) \\
-$D_8 * \Z_4$ & non-abelian & 2 & 4 & $(1, 7, 8, 0, 0)$ & 8 & \textbf{10} ($\downarrow$) \\
+$\mathrm{SG}(16,3) = (\Z_4\times\Z_2)\rtimes\Z_2$ & non-abelian & 2 & 4 & $(1, 7, 8, 0, 0)$ & 8 & \textbf{12} \\
+$D_8 * \Z_4 = \mathrm{SG}(16,13)$ & non-abelian & 2 & 4 & $(1, 7, 8, 0, 0)$ & 8 & \textbf{10} ($\downarrow$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{theorem}[Non-Abelian Sign-Flip at Identical Order Spectrum, \cc{proof-checked}]
 \label{thm:sign-flip}
-In \code{Extraspecial3APEscape.nonabelian_sign_flip_k3_vs_k4}:
+In \code{lean/NonAbelianOrder16Atlas.lean} and \code{Extraspecial3APEscape.nonabelian_sign_flip_k3_vs_k4}:
 \begin{enumerate}
   \item \textbf{$k=3$ Non-Abelian Boost:} $Q_8 \times \Z_2$ and $\Z_4 \rtimes \Z_4$ share the exact order spectrum $(1,3,12,0,0)$ with abelian $\Z_4 \times \Z_4$, yet strictly exceed it: $\alpha_3(Q_8 \times \Z_2) = \alpha_3(\Z_4 \rtimes \Z_4) = 8 > 6 = \alpha_3(\Z_4 \times \Z_4)$.
-  \item \textbf{$k=4$ Non-Abelian Drop:} $\mathrm{SG}(16,3)$ and $D_8 * \Z_4$ share the exact order spectrum $(1,7,8,0,0)$ with abelian $\Z_4 \times \Z_2^2$, yet strictly drop below it: $\alpha_4(\mathrm{SG}(16,3)) = \alpha_4(D_8 * \Z_4) = 10 < 12 = \alpha_4(\Z_4 \times \Z_2^2)$.
+  \item \textbf{$k=4$ Non-Abelian Pauli Drop:} The single-qubit Pauli group $D_8 * \Z_4 = \mathrm{SG}(16,13)$ (cyclic center $Z \cong \Z_4$) shares the exact order spectrum $(1,7,8,0,0)$ and $16$ unordered $4$-APs with both abelian $\Z_4 \times \Z_2^2$ and non-abelian $\mathrm{SG}(16,3) = (\Z_4 \times \Z_2) \rtimes \Z_2$ (center $Z \cong \Z_2^2$), yet strictly drops below both: $\alpha_4(D_8 * \Z_4) = 10 < 12 = \alpha_4(\Z_4 \times \Z_2^2) = \alpha_4(\mathrm{SG}(16,3))$.
 \end{enumerate}
 \end{theorem}
+
+\begin{remark}[Encoding-Identity Erratum on \code{Extraspecial3APEscape.G16_SG16_3}]
+\label{rem:sg163-erratum}
+A cross-module isomorphism audit established that the multiplication table \code{m_SG16_3} in the earlier file \code{lean/Extraspecial3APEscape.lean} has cyclic center $\Z_4$ and is literally isomorphic to \code{m_D8cpZ4} ($\cong D_8 * \Z_4 = \mathrm{SG}(16,13)$) via the explicit bijection $[0,5,2,15,1,12,3,6,8,13,10,7,9,4,11,14]$. Thus \code{Extraspecial3APEscape.lean} covered $13$ distinct isomorphism classes of order~$16$ (encoding $D_8 * \Z_4$ twice) rather than all~$14$. The complete $14$-class census with all $\binom{14}{2} = 91$ pairwise non-isomorphisms and the true value $\alpha_4(\mathrm{SG}(16,3)) = 12$ is kernel-certified in \code{lean/NonAbelianOrder16Atlas.lean}; \code{Extraspecial3APEscape.lean} is preserved intact as historical evidence (\cc{AGENTS.md} Rule~7), and both Theorem~\ref{thm:extraspecial} and the Pauli $k=4$ drop $\alpha_4(D_8 * \Z_4) = 10 < 12$ remain unaffected.
+\end{remark}
 
 \section{Link C: Order-64 Commutator Rigidity Staircase and Elimination of the \texorpdfstring{$H_4$}{H4} Confounder}
 
@@ -405,7 +410,7 @@ All formal proofs and native verifications reported here were executed locally u
 \noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no commercial entity claimed): Conceptualization, Project administration, Resources, Supervision, and Final publication responsibility. No human mathematician has externally peer-reviewed the proofs; no AI system is listed as an author.\\
 \textbf{AI-Contribution Statement:} AI coding and formalization assistants (Google Antigravity / Gemini, alongside multi-seat collaborators in \code{erdos-142-atlas}) assisted with Lean~4.35.0 tactic synthesis, SAT/LRAT sharding, Zig/Rust/C++20 verifier engineering, and \LaTeX{} composition. Every formal theorem is independently checked by five Lean~4.35.0 kernels (zero \cc{sorry}, zero \cc{native\_decide}, strictly standard axioms) and every computational receipt is reproduced across three compiled languages with live tamper controls.\\
 \textbf{Competing Interests:} None. No external funding, employer, or commercial interest.\\
-\textbf{Data, Code, and Licensing:} All Lean modules, CNF/LRAT certificates, native verifiers, and SHA-256 manifests are archived in \url{https://github.com/0thernes/erdos-142-atlas} (Edition~7.7, \cc{v0.19.7}) under the Apache License~2.0; any referenced OEIS data retain CC BY-SA~4.0 attribution.
+\textbf{Data, Code, and Licensing:} All Lean modules, CNF/LRAT certificates, native verifiers, and SHA-256 manifests are archived in \url{https://github.com/0thernes/erdos-142-atlas} (Edition~7.11, \cc{v0.19.11}) under the Apache License~2.0; any referenced OEIS data retain CC BY-SA~4.0 attribution.
 
 \begin{thebibliography}{9}
 \bibitem{bailleuxboufkhad2003}

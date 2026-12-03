@@ -41,16 +41,16 @@ def main() -> None:
     ax.axis("off")
     ax.add_patch(FancyBboxPatch((0.0, 0.0), 1.0, 1.0, boxstyle="square,pad=0",
                                 facecolor="#0d1117", edgecolor="none"))
-    ax.text(0.06, 0.79, f"Erdős #142  (v{version})", color="#f0f6fc", fontsize=56, weight="bold")
-    ax.text(0.06, 0.65, "The Joint Fixed Point — Frontier Atlas & Formal Verification Suite", color="#8b949e", fontsize=26)
-    ax.text(0.06, 0.52, r"$r_k(N)$: asymptotic formula for the largest $k$-AP-free subset of $\{1,\ldots,N\}$",
-            color="#c9d1d9", fontsize=22)
+    ax.text(0.05, 0.79, f"Erdős #142  (v{version})", color="#f0f6fc", fontsize=54, weight="bold")
+    ax.text(0.05, 0.65, "The Joint Fixed Point — Frontier Atlas & Formal Verification Suite", color="#8b949e", fontsize=25)
+    ax.text(0.05, 0.52, r"$r_k(N)$: asymptotic formula for the largest $k$-AP-free subset of $\{1,\ldots,N\}$",
+            color="#c9d1d9", fontsize=21)
     line = (f"{c['findings']} findings  |  {c['bounds']} bounds  |  "
             f"5,619 Lean 4 thms (0 sorry)  |  100% Build Standard  |  OPEN ($10,000)")
-    ax.text(0.06, 0.35, line, color="#58a6ff", fontsize=18, weight="bold")
-    ax.text(0.06, 0.21, "erdos-142-atlas — D=84/34/24/10, exact Q6=6/13 & Rook-SA, "
-                         "L₃⁺<L₂⁺ & L₂≥N²/³/2, Order-64 Staircase & s₄(1–46)", color="#8b949e", fontsize=16)
-    ax.text(0.06, 0.08, "Not a solution. Not peer-reviewed. Erdős #142 remains open.",
+    ax.text(0.05, 0.35, line, color="#58a6ff", fontsize=14.5, weight="bold")
+    ax.text(0.05, 0.21, "erdos-142-atlas — D=84/34/24/10, exact Q6=6/13 & Rook-SA, "
+                         "L₃⁺<L₂⁺ & L₂≥N²/³/2, Order-64 Staircase & s₄(1–46)", color="#8b949e", fontsize=13.5)
+    ax.text(0.05, 0.08, "Not a solution. Not peer-reviewed. Erdős #142 remains open.",
             color="#f85149", fontsize=20, weight="bold")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT, facecolor="#0d1117")

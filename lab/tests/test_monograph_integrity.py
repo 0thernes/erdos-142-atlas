@@ -194,5 +194,35 @@ class MonographIntegrityTests(unittest.TestCase):
                 self.assertIsNone(re.search(pat, txt), f"{rel}: forbidden register pattern ({reason})")
 
 
+    def test_13_sg163_cross_monograph_consistency(self):
+        """Guard the order-16 isomorphism erratum: commutator staircase & README must
+        agree with NonAbelianOrder16Atlas.lean (genuine SG(16,3) has alpha_4 = 12,
+        whereas Extraspecial3APEscape.G16_SG16_3 is isomorphic to D_8 * Z_4 = SG(16,13))."""
+        stair_tex = (ROOT / "papers/nonabelian_staircase/erdos142_commutator_staircase.tex").read_text(encoding="utf-8")
+        stair_readme = (ROOT / "lab/order64_staircase/README.md").read_text(encoding="utf-8")
+        self.assertNotIn(r"\alpha_4(\mathrm{SG}(16,3)) = \alpha_4(D_8 * \Z_4) = 10", stair_tex)
+        self.assertNotRegex(stair_tex, r"\\mathrm\{SG\}\(16,3\)[^\n]*\\textbf\{10\}")
+        self.assertIn("rem:sg163-erratum", stair_tex)
+        self.assertIn("NonAbelianOrder16Atlas.lean", stair_tex)
+        self.assertIn("NonAbelianOrder16Atlas.lean", stair_readme)
+        self.assertNotIn("`SG(16,3)`, `D_8 * Z_4` at `10 < 12", stair_readme)
+
+    def test_14_social_preview_unclipped_margins(self):
+        """Guard scripts/make_social_preview.py against right-edge clipping and
+        verify docs/media/social-preview.png has exact 1280x640 PNG dimensions."""
+        src = (ROOT / "scripts/make_social_preview.py").read_text(encoding="utf-8")
+        m_stats = re.search(r'ax\.text\([^)]*line,\s*color="#58a6ff",\s*fontsize=([0-9.]+)', src)
+        m_front = re.search(r"Order-64 Staircase[^\n]*fontsize=([0-9.]+)", src)
+        self.assertIsNotNone(m_stats, "Could not parse stats line fontsize in make_social_preview.py")
+        self.assertIsNotNone(m_front, "Could not parse frontier line fontsize in make_social_preview.py")
+        self.assertLessEqual(float(m_stats.group(1)), 15.0, "Stats line fontsize > 15 clips right edge")
+        self.assertLessEqual(float(m_front.group(1)), 14.5, "Frontier line fontsize > 14.5 clips right edge")
+        png = (ROOT / "docs/media/social-preview.png").read_bytes()
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n", "social-preview.png is not a valid PNG")
+        width = int.from_bytes(png[16:20], "big")
+        height = int.from_bytes(png[20:24], "big")
+        self.assertEqual((width, height), (1280, 640))
+
+
 if __name__ == "__main__":
     unittest.main()
