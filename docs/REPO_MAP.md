@@ -49,22 +49,22 @@ no tracked file and is named with a count of zero.
 | `.editorconfig` | scratch | 1 | 355 | not part of the record |
 | `.env.example` | scratch | 1 | 521 | not part of the record |
 | `.gitattributes` | scratch | 1 | 623 | not part of the record |
-| `.github` | config | 12 | 37,143 | the workflows, issue templates and labels |
-| `.gitignore` | scratch | 1 | 1,036 | not part of the record |
+| `.github` | config | 12 | 38,261 | the workflows, issue templates and labels |
+| `.gitignore` | scratch | 1 | 1,304 | not part of the record |
 | `.gitleaks.toml` | scratch | 1 | 845 | not part of the record |
 | `.python-version` | scratch | 1 | 5 | not part of the record |
 | `.zenodo.json` | scratch | 1 | 1,228 | not part of the record |
-| `AGENTS.md` | front-door | 1 | 15,484 | the canonical agent entry point and the hard rules |
-| `ATLAS.md` | front-door | 1 | 73,821 | the master synthesis: the long read |
+| `AGENTS.md` | front-door | 1 | 14,786 | the canonical agent entry point and the hard rules |
+| `ATLAS.md` | front-door | 1 | 74,172 | the master synthesis: the long read |
 | `AUDIT_DELTA.md` | register | 1 | 2,614 | the change in inventory coverage |
 | `AUDIT_DOC_MAP.md` | generated | 1 | 58,934 | the generated index of document titles |
 | `AUDIT_FINDINGS.tsv` | register | 1 | 2,412 | the audit's own classified findings |
 | `AUDIT_INVENTORY.csv` | config | 1 | 302,058 | the dated source inventory |
 | `AUDIT_REVIEW.md` | front-door | 1 | 5,272 | the source audit: folder statistics and findings |
-| `BOUND_ZOO.csv` | generated | 1 | 65,300 | the live bound register with proof status |
-| `CHANGELOG.md` | front-door | 1 | 80,134 | the version history |
+| `BOUND_ZOO.csv` | generated | 1 | 77,456 | the live bound register with proof status |
+| `CHANGELOG.md` | front-door | 1 | 88,319 | the version history |
 | `CITATION.cff` | config | 1 | 2,220 | the citation metadata |
-| `CLAIMS.md` | generated | 1 | 336,201 | the falsifiable claim ledger |
+| `CLAIMS.md` | generated | 1 | 358,046 | the falsifiable claim ledger |
 | `CLAUDE.md` | front-door | 1 | 11 | agent entry point for Claude-family tools |
 | `CODE_OF_CONDUCT.md` | config | 1 | 1,583 | the contributor covenant |
 | `CONTRIBUTING.md` | front-door | 1 | 3,182 | the direct-to-main contribution workflow |
@@ -73,34 +73,34 @@ no tracked file and is named with a count of zero.
 | `ERDOS_142.md` | evidence | 1 | 15,290 | the prior long-form report, kept as evidence |
 | `Erdos-142-research-packet.zip` | evidence | 1 | 433,769 | the prior research packet |
 | `Erdos-142-research.pdf` | evidence | 1 | 472,197 | the prior PDF report |
-| `FINDINGS.tsv` | generated | 1 | 315,560 | the live findings register in ten classes |
-| `FORMALIZATION.md` | register | 1 | 26,921 | the formalisation audit: vacuity, bugs, statement status |
+| `FINDINGS.tsv` | generated | 1 | 330,652 | the live findings register in ten classes |
+| `FORMALIZATION.md` | register | 1 | 33,058 | the formalisation audit: vacuity, bugs, statement status |
 | `FRONTIER.md` | evidence | 1 | 11,787 | the prior frontier note |
 | `GEMINI.md` | front-door | 1 | 13 | agent entry point for Gemini-family tools |
 | `Google AI Search Ideas.txt` | evidence | 1 | 373,523 | the raw owner-supplied research dump |
-| `HARDENING_LOG.md` | register | 1 | 12,422 | the record of hardening runs and issues |
+| `HARDENING_LOG.md` | register | 1 | 13,997 | the record of hardening runs and issues |
 | `HYPOTHESES.md` | register | 1 | 11,978 | the hypotheses T1-T5, O-C1, D1/D2 and the conjectures |
-| `INDEX.md` | front-door | 1 | 7,190 | index of canonical files and their roles |
-| `LEAN_WILLS.md` | generated | 1 | 865,941 | the disposition ledger: a lean will for every open item |
+| `INDEX.md` | front-door | 1 | 7,203 | index of canonical files and their roles |
+| `LEAN_WILLS.md` | generated | 1 | 876,588 | the disposition ledger: a lean will for every open item |
 | `LICENSE` | config | 1 | 11,358 | the Apache-2.0 licence for the whole repository |
 | `LICENSES` | config | 1 | 149 | the licence texts of vendored material |
-| `LIMITATIONS.md` | front-door | 1 | 3,307 | what the atlas does not claim |
+| `LIMITATIONS.md` | front-door | 1 | 3,167 | what the atlas does not claim |
 | `LINK_STATUS.tsv` | config | 1 | 2,237 | the link-check record of the white-paper pack |
-| `MANIFEST.sha256` | config | 1 | 274,834 | the SHA-256 manifest of every tracked file |
+| `MANIFEST.sha256` | config | 1 | 295,982 | the SHA-256 manifest of every tracked file |
 | `MEGA_REPORT.md` | archive | 1 | 26,439 | retained output or note without a current generator |
 | `MYTHS.md` | register | 1 | 5,831 | the misreadings the atlas corrects |
 | `NOTICE` | config | 1 | 2,538 | the copyright notice and third-party licence summary |
 | `PORTALS.csv` | generated | 1 | 9,012 | the 88 adjacent domains |
 | `PREREGISTRATION.md` | archive | 1 | 2,140 | retained output or note without a current generator |
-| `PROGRAMS.md` | register | 1 | 12,348 | the research programs with first experiments and value of information |
-| `README.md` | front-door | 1 | 40,796 | the front door: the problem, the frontier and the map |
-| `RELEASE_MANIFEST.sha256` | config | 1 | 274,993 | the SHA-256 manifest of the release assets |
+| `PROGRAMS.md` | register | 1 | 12,686 | the research programs with first experiments and value of information |
+| `README.md` | front-door | 1 | 45,285 | the front door: the problem, the frontier and the map |
+| `RELEASE_MANIFEST.sha256` | config | 1 | 296,141 | the SHA-256 manifest of the release assets |
 | `RELEASE_v0.11.0.md` | archive | 1 | 2,046 | retained output or note without a current generator |
 | `REPLICATION.md` | front-door | 1 | 3,061 | how to reproduce the verification chain |
 | `REPORT FROM ABLITERATED GLM 5.3.txt` | evidence | 1 | 53,564 | the prior GLM atlas sweep |
 | `RESEARCH_ROUTES.md` | evidence | 1 | 18,715 | the prior research routes note |
 | `REUSE.toml` | config | 1 | 1,192 | the REUSE licence-compliance metadata |
-| `ROADMAP.md` | front-door | 1 | 3,583 | now, next and later |
+| `ROADMAP.md` | front-door | 1 | 3,939 | now, next and later |
 | `SCALE_COMPARISON.md` | evidence | 1 | 10,934 | the prior scale-comparison note |
 | `SECURITY.md` | config | 1 | 790 | how to report a security issue |
 | `SELF_MODEL.md` | register | 1 | 6,098 | the three fixed points and the self-audit |
@@ -112,42 +112,42 @@ no tracked file and is named with a count of zero.
 | `ZONES.csv` | generated | 1 | 10,058 | the 80 views: 20 zones by 4 lenses |
 | `_site` | scratch | 0 | 0 | the generated Pages build output; git-ignored, rebuilt by the site build |
 | `build_report.py` | evidence | 1 | 3,297 | the generator of the prior PDF report |
-| `data` | register | 1 | 2,800 | the machine-readable registers and their manifests |
-| `docs` | front-door | 65 | 1,585,298 | architecture, methods, notation, verification and the research record |
+| `data` | register | 1 | 3,023 | the machine-readable registers and their manifests |
+| `docs` | front-door | 68 | 1,657,968 | architecture, methods, notation, verification and the research record |
 | `e2e-results.txt` | archive | 1 | 3,655 | retained output or note without a current generator |
 | `erdos142-codex-computation` | evidence | 6 | 42,953 | the verified finite-range certificates |
 | `erdos142-opus-computation` | evidence | 304 | 5,611,252 | another lane's code, data and certificates |
 | `evals` | tooling | 1 | 2,578 | the regression evals, including citation integrity |
 | `examples` | evidence | 1 | 1,142 | worked examples kept for reference |
 | `google-ai-search` | evidence | 9 | 219,725 | the owner-supplied search dump and its fidelity table |
-| `grok-dossier` | evidence | 304 | 3,297,978 | another lane's dossier, certificates and Lean project |
+| `grok-dossier` | evidence | 304 | 3,305,829 | another lane's dossier, certificates and Lean project |
 | `half-extension.png` | archive | 1 | 84,041 | retained output or note without a current generator |
 | `half_extension.json` | evidence | 1 | 44,674 | the output of the local-maxima experiment |
 | `half_extension.py` | evidence | 1 | 5,652 | the local-maxima experiment generator |
 | `justfile` | tooling | 1 | 5,486 | the one-word command recipes |
-| `lab` | tooling | 488 | 19,066,087 | the computational lab: exact values, certificates and regression tests |
-| `lean` | tooling | 132 | 9,678,761 | the canonical Lean project and its finite theorems |
+| `lab` | tooling | 734 | 45,430,654 | the computational lab: exact values, certificates and regression tests |
+| `lean` | tooling | 210 | 33,019,149 | the canonical Lean project and its finite theorems |
 | `llms.txt` | archive | 1 | 1,777 | retained output or note without a current generator |
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
 | `neon4-dossier` | evidence | 250 | 16,120,212 | another lane's claims, Lean project and paper |
 | `opus-dossier` | evidence | 35 | 273,509 | another lane's lab, vacuity proof and source captures |
-| `papers` | publication | 168 | 6,590,728 | the five-paper suite and the local-density paper |
+| `papers` | publication | 182 | 7,712,603 | the five-paper suite and the local-density paper |
 | `period19.py` | evidence | 1 | 1,989 | the exhaustive period check at cutoff 19 |
 | `plot_halves.py` | evidence | 1 | 2,266 | the figure generator |
 | `repo-checklist` | config | 11 | 282,666 | the Build Standard audit and its item-level results |
 | `repo-standard.schema.json` | config | 1 | 5,417 | the schema of the declarations above |
-| `repo.yaml` | config | 1 | 9,428 | the Build Standard declarations |
+| `repo.yaml` | config | 1 | 9,528 | the Build Standard declarations |
 | `reports` | evidence | 1 | 283,878 | the long-form reports of the contributing lanes |
 | `requirements.lock` | config | 1 | 24,027 | the hash-locked dependency set |
 | `requirements.txt` | config | 1 | 969 | the pinned build and audit dependencies |
 | `research_notes` | evidence | 343 | 18,120,245 | the research notes of another lane, kept as written |
-| `scripts` | tooling | 65 | 901,861 | the generators, checkers and audit scripts |
-| `seats` | seat | 49 | 2,062,343 | one charter and report per contributing lane |
-| `site` | site | 21 | 1,421,066 | the GitHub Pages sources for the research dossier |
+| `scripts` | tooling | 65 | 930,263 | the generators, checkers and audit scripts |
+| `seats` | seat | 50 | 2,070,123 | one charter and report per contributing lane |
+| `site` | site | 21 | 1,437,123 | the GitHub Pages sources for the research dossier |
 | `tsotchke` | evidence | 33 | 545,536 | a vendored third-party tree, mapped but not modified |
 | `tsotchke_repos.py` | tooling | 1 | 632 | the script that maps the vendored third-party repositories |
 | `verify_halves.py` | evidence | 1 | 3,362 | the independent verifier of that experiment |
-| `white-paper` | publication | 19 | 10,336,945 | the canonical multi-format white-paper pack |
+| `white-paper` | publication | 19 | 10,827,373 | the canonical multi-format white-paper pack |
 
 ## Duplicate content
 
@@ -174,20 +174,20 @@ its own provenance. The groups below are the largest; the tree holds
 
 | Path | Bytes |
 |---|---:|
-| `lab/neon_frontier_chain/k5_N28_MF_dag.json` | 5,196,161 |
+| `lab/neon_frontier_chain/k5_N28_MF_dag.json` | 5,133,672 |
 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` | 4,889,168 |
+| `lab/neon_spectral_sos/results/lrat/z4_3_ge37.lrat.xz` | 3,618,488 |
 | `lab/cutoff22-future/cutoff22.ap4.xz` | 3,593,468 |
-| `white-paper/ERDOS_142_ATLAS.zip` | 3,012,759 |
+| `lab/neon_spectral_sos/results/lrat/z2_z4_z8_ge33.lrat.xz` | 3,324,112 |
+| `white-paper/ERDOS_142_ATLAS.zip` | 3,158,182 |
+| `lab/nonabelian_atlas/order32_z0_lrat.json` | 2,769,967 |
 | `neon4-dossier/tsotchke-bridge/results/cutoff69_k3_1_5.ap3w` | 2,384,604 |
 | `neon4-dossier/tsotchke-bridge/results/cutoff27_k4_2_5.ap4` | 2,355,636 |
+| `lean/Order64DataZ4xZ16.lean` | 2,052,773 |
+| `lab/affine_folner_suite/certs/order64/q64_z32_anti/z32_anti_ge12.lrat.xz` | 1,947,096 |
 | `lab/saturation4_certificates/proofs/s4-33-atmost-11-other.drup.gz` | 1,868,819 |
-| `white-paper/ERDOS_142_ATLAS.pdf` | 1,655,067 |
+| `white-paper/ERDOS_142_ATLAS.pdf` | 1,736,268 |
+| `lab/neon_spectral_sos/results/lrat/cap3_z43_ge10.lrat` | 1,718,091 |
 | `erdos142-opus-computation/plateau_d19/out/run1/h_D19_p8_q27.u8.gz` | 1,556,102 |
-| `erdos142-opus-computation/plateau_d19/out/run2/h_D19_p8_q27.u8.gz` | 1,556,102 |
-| `research_notes/Erdős 142 Opus research dossier/93_claims_ledger.csv` | 1,476,618 |
-| `lab/cutoff52-64/cert_k3_d52_14_65.ap3.xz` | 1,356,392 |
-| `white-paper/ERDOS_142_ATLAS.xlsx` | 1,234,712 |
-| `lab/out/dedupe.json` | 979,053 |
-| `papers/suite/figures/fig_claim_evidence.png` | 964,690 |
 
 Every top-level path is classified.

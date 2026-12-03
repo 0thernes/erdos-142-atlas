@@ -98,6 +98,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.17" -> "grok-dossier/lean-ci/proofs/GrokThm517.lean";
 "T5.17" -> "lean/PrimeBaseSaturation.lean";
 "T5.17" -> "lean/SaturationEnergyGap.lean";
+"T5.17" -> "lean/SaturationK4Exact.lean";
 "T5.17" -> "neon4-dossier/lean/Neon4Erdos142/SaturationAsymptotics.lean";
 "T5.18" [fillcolor="#1b9e77", label="T5.18 (proved)"];
 "T5.18" -> "neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean";
@@ -116,13 +117,14 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "P5.21" -> "lean/Order64Abelian.lean";
 "P5.21" -> "lean/Order64AbelianComplete.lean";
 "P5.21" -> "lean/Order64AbelianExt.lean";
+"P5.21" -> "lean/Order64CommutatorStaircase.lean";
 "P5.21" -> "lean/Order64LRAT.lean";
 "P5.21" -> "lean/Z4RankObstruction.lean";
 "P5.22" [fillcolor="#1b9e77", label="P5.22 (proved)"];
+"P5.22" -> "lean/AvoiderEnforcerOscillation.lean";
 "P5.22" -> "lean/ErdosSelfridgeKAP.lean";
 "P5.22" -> "lean/MakerBreaker3AP.lean";
 "P5.22" -> "lean/MakerBreaker4AP.lean";
-"P5.22" -> "lean/MakerBreaker5AP.lean";
 "P5.22" -> "lean/MakerBreaker5APFinal.lean";
 "P5.22" -> "lean/MakerBreakerKAPMaster.lean";
 "P5.22" -> "C++ certificate verifiers" [style=dashed];
@@ -199,6 +201,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lab/atlas_review_20261130/StrictPrefix28.lean" [shape=component, fillcolor="#e8f0fe"];
 "lab/cutoff22-future/BlockInduction.lean" [shape=component, fillcolor="#e8f0fe"];
 "lab/cutoff22-lower/Period78.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/AvoiderEnforcerOscillation.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Cutoff23Plateau.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Cutoff27Plateau.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Cutoff52Plateau.lean" [shape=component, fillcolor="#e8f0fe"];
@@ -223,7 +226,6 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lean/LratSoundness.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/MakerBreaker3AP.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/MakerBreaker4AP.lean" [shape=component, fillcolor="#e8f0fe"];
-"lean/MakerBreaker5AP.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/MakerBreaker5APFinal.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/MakerBreakerKAPMaster.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/MaxCardBitFast.lean" [shape=component, fillcolor="#e8f0fe"];
@@ -238,6 +240,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lean/Order64Abelian.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64AbelianComplete.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64AbelianExt.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/Order64CommutatorStaircase.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64LRAT.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/PSDSeparation.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/PSDSeparationTheory.lean" [shape=component, fillcolor="#e8f0fe"];
@@ -254,6 +257,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lean/SAHierarchyBlindness.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/SAHierarchyExact.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/SaturationEnergyGap.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/SaturationK4Exact.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/SheraliAdams1.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/SheraliAdams1Certs.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/SheraliAdamsBarrier.lean" [shape=component, fillcolor="#e8f0fe"];

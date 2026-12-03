@@ -9,10 +9,10 @@
    "E": 8
   },
   "bound_zoo_by_label": {
-   "computer-assisted": 69,
+   "computer-assisted": 70,
    "derived": 15,
    "paper-only": 2,
-   "proof-checked": 36,
+   "proof-checked": 41,
    "reported": 29,
    "unverified": 1,
    "verified": 23
@@ -27,7 +27,8 @@
    "derived": 1,
    "empirical": 1,
    "entropy": 1,
-   "exact": 52,
+   "exact": 56,
+   "exact and lower": 1,
    "exact and separation": 1,
    "exact and two-sided": 6,
    "exact asymptotic": 2,
@@ -49,17 +50,17 @@
    "separation": 4,
    "strength-note": 1,
    "theorem": 8,
-   "two-sided": 15,
+   "two-sided": 16,
    "two-sided separation": 1,
    "upper": 19,
    "upper and lower": 1,
    "window": 1
   },
-  "bound_zoo_rows": 175,
+  "bound_zoo_rows": 181,
   "claim_evidence_claims": 39,
-  "claim_evidence_lean_files": 90,
-  "commit": "b495eaf",
-  "commits": 700,
+  "claim_evidence_lean_files": 92,
+  "commit": "d3f09406",
+  "commits": 702,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -84,8 +85,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 705,
-   "merged_claims": 705,
+   "input_claims": 713,
+   "merged_claims": 713,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -99,31 +100,31 @@
   "dedupe_strata": {
    "asymptotic": 124,
    "construction": 64,
-   "meta": 254,
-   "object": 263
+   "meta": 261,
+   "object": 264
   },
   "findings_by_class": {
    "blindspot": 53,
-   "bug": 39,
+   "bug": 41,
    "concern": 47,
    "conflict": 34,
    "dilemma": 9,
    "error": 104,
-   "gap": 207,
+   "gap": 213,
    "hole": 13,
    "issue": 104,
    "problem": 48
   },
   "findings_by_label": {
-   "computer-assisted": 149,
+   "computer-assisted": 150,
    "conjecture": 5,
    "derived": 138,
    "paper-only": 1,
-   "proof-checked": 65,
+   "proof-checked": 70,
    "reported": 62,
    "speculation": 6,
    "unverified": 2,
-   "verified": 230
+   "verified": 232
   },
   "findings_by_owner": {
    "Astra lane": 53,
@@ -132,11 +133,11 @@
    "MCode lane": 50,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
-   "Unattributed (shared scripts/gen_tables.py)": 167
+   "Unattributed (shared scripts/gen_tables.py)": 175
   },
   "findings_by_status": {
    "accepted": 69,
-   "fixed": 188,
+   "fixed": 196,
    "open": 387,
    "refuted": 13,
    "unknown": 1
@@ -149,13 +150,13 @@
    "Counting": 3,
    "Creepy": 34,
    "D-flow": 25,
-   "Distorted": 69,
-   "Everything": 56,
-   "Formal": 19,
+   "Distorted": 70,
+   "Everything": 57,
+   "Formal": 20,
    "Illogical": 48,
    "Insane": 1,
    "Irrational": 7,
-   "Meta": 141,
+   "Meta": 143,
    "N-flow": 7,
    "Nonsense": 5,
    "Nothing": 5,
@@ -167,35 +168,35 @@
    "Uncanny Valley": 21,
    "Unknown": 38,
    "Unreasonable": 9,
-   "Unusual": 8,
-   "Weird": 44,
+   "Unusual": 10,
+   "Weird": 45,
    "beta-ladder": 2
   },
-  "findings_rows": 658,
+  "findings_rows": 666,
   "inventory": {
    "(root files)": 77,
    ".cursor": 1,
    ".github": 12,
    "LICENSES": 1,
    "data": 1,
-   "docs": 65,
+   "docs": 68,
    "erdos142-codex-computation": 6,
    "erdos142-opus-computation": 304,
    "evals": 1,
    "examples": 1,
    "google-ai-search": 9,
    "grok-dossier": 304,
-   "lab": 649,
-   "lean": 159,
+   "lab": 734,
+   "lean": 210,
    "mcode-lab": 48,
    "neon4-dossier": 250,
    "opus-dossier": 35,
-   "papers": 168,
+   "papers": 182,
    "repo-checklist": 11,
    "reports": 1,
    "research_notes": 343,
    "scripts": 65,
-   "seats": 49,
+   "seats": 50,
    "site": 21,
    "tsotchke": 33,
    "white-paper": 19
@@ -203,9 +204,9 @@
   "lean_fence": {
    "fenced_files": 8,
    "fenced_sorries": 62,
-   "proved_files": 262,
+   "proved_files": 313,
    "proved_sorries": 0,
-   "proved_theorems": 5112
+   "proved_theorems": 5619
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,
@@ -222,11 +223,11 @@
   },
   "ledger_rows": 53,
   "manifest_rows": {
-   "data": 29,
+   "data": 31,
    "dossier": 21,
    "lab": 30,
-   "release": 2443,
-   "tree": 2443
+   "release": 2631,
+   "tree": 2631
   },
   "portals_by_distance": {
    "far": 28,
@@ -252,7 +253,7 @@
    "items": 34,
    "open": 0
   },
-  "register_findings_closed": 270,
+  "register_findings_closed": 278,
   "register_sweep": {
    "closed": 19,
    "handed off": 11,
@@ -270,6 +271,7 @@
    "v0.17.0",
    "v0.17.1",
    "v0.17.2",
+   "v0.18.0",
    "v0.3.5",
    "v0.3.6",
    "v0.3.7",
@@ -280,10 +282,10 @@
    "v0.8.0",
    "v0.9.0"
   ],
-  "tracked_files": 2633,
-  "version": "0.18.0",
+  "tracked_files": 2787,
+  "version": "0.19.0",
   "xref_corrects_edges": 18,
-  "xref_edges": 395,
+  "xref_edges": 397,
   "xref_group_edges": {
    "Astra lane -> Astra lane": 5,
    "Astra lane -> Grok": 1,
@@ -315,7 +317,7 @@
    "Shared (novelty gate) -> Errata": 3,
    "Shared (novelty gate) -> Grok": 1,
    "Unattributed (shared scripts/gen_tables.py) -> Astra lane": 4,
-   "Unattributed (shared scripts/gen_tables.py) -> Atlas owners (original register)": 9,
+   "Unattributed (shared scripts/gen_tables.py) -> Atlas owners (original register)": 11,
    "Unattributed (shared scripts/gen_tables.py) -> Errata": 19,
    "Unattributed (shared scripts/gen_tables.py) -> Grok": 10,
    "Unattributed (shared scripts/gen_tables.py) -> MCode lane": 5,
@@ -344,6 +346,10 @@
     6
    ],
    [
+    "C11",
+    6
+   ],
+   [
     "E10",
     5
    ],
@@ -365,10 +371,6 @@
    ],
    [
     "C01",
-    4
-   ],
-   [
-    "C11",
     4
    ]
   ],
