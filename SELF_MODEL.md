@@ -44,7 +44,7 @@ Edges go upward or are marked "reflection". The stratification avoids Russell-st
 
 ## 4. The self-audit (coverage matrix)
 
-Rows: the 20 zones. Columns: the source tiers (P/S/W), the lab, the formalisation, the seats. The cells are `filled`, `partial`, `empty`.
+Rows: the 20 zones. Columns: the source tiers (P/S/W), the lab, the formalization, the seats. The cells are `filled`, `partial`, `empty`.
 
 | Zone | P sources | S sources | W sources | Lab | Formal | Seats |
 |---|---|---|---|---|---|---|

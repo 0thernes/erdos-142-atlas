@@ -1,7 +1,7 @@
-# Playbook v1.3 Gold Standard Release Checklist — Atlas v0.19.7 (Edition 7.7)
+# Playbook v1.3 Gold Standard Release Checklist — Atlas v0.19.9 (Edition 7.9)
 
 **Date:** 3 December 2026 (US Pacific, UTC−8)  
-**Target release:** `0thernes/erdos-142-atlas` `v0.19.7` (Edition 7.7, five-paper series `papers/suite/` + 10-format pack `white-paper/` + 7 standalone AMS-LaTeX monographs + `neon4-dossier/` `v2.0.0`)  
+**Target release:** `0thernes/erdos-142-atlas` `v0.19.9` (Edition 7.9, five-paper series `papers/suite/` + 10-format pack `white-paper/` + 7 standalone AMS-LaTeX monographs + `neon4-dossier/` `v2.0.0`)  
 **Standard:** *Defensible Independent AI Research: Playbook for Alex Donahue (0thernes)*, merged edition 1.3 (§8 Gold Standard Release Checklist, 43 items; §9 10-pass review protocol)  
 **Author & responsibility:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`; ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648)). No AI system is listed as an author. Erdős Problem #142 remains **OPEN**, and nothing in this release has undergone external human peer review.
 
@@ -13,7 +13,7 @@
 
 Status vocabulary: **yes** = satisfied with verifiable repository evidence; **partial** = real progress recorded, with explicit remaining gap; **no** = not yet satisfied (including owner-only external-account items); **n/a** = not applicable under the maintainer's recorded scope.
 
-| # | Checklist item | `v0.19.7` status | Evidence & honest boundary |
+| # | Checklist item | `v0.19.9` status | Evidence & honest boundary |
 |---|---|---|---|
 | 1 | Claims ledger lists every claim with its evidential tag | **yes** | P1 Claims ledger (`papers/suite/p1/src/00_front.md`, 19 headline rows tagged `K`/`C`/`P`/`N`/`R`/`X`), `CLAIMS.md`, `BOUND_ZOO.csv` (181 rows), `FINDINGS.tsv` (667 rows), and P2 Table 1 vocabulary crosswalk. |
 | 2 | Zero `sorry`, `admit`, `native_decide`, or custom `axiom` in proved tier | **yes** (proved tier; fenced drafts explicitly separated) | `scripts/lean_sorry_fence_audit.py` + `docs/LEAN_FENCE.tsv`: **0** `sorry`, **0** `admit`, **0** `native_decide`, **0** custom `axiom`, **0** fence violations across the proved tier (`325` tracked `.lean` files, `313` proved-tier files, `126` default CI targets, `5,619` proved-tier theorems). Designated open/draft files remain quarantined in `docs/LEAN_FENCE.tsv` and never enter proved-tier claims. |
@@ -32,7 +32,7 @@ Status vocabulary: **yes** = satisfied with verifiable repository evidence; **pa
 | 15 | Literature search logged with dates | **yes** | Logged searches in `papers/suite/p1/src/07_novelty.md`, `papers/suite/FRONTIER-ADDENDUM.md`, `docs/NOVELTY_CHECKLIST.md`, `grok-dossier/R3_RJ_REMARK.md`, and `SOURCES.md`, with explicit blindspots (`G1`: MathSciNet/zbMATH/non-English not searched). |
 | 16 | Every reference resolves; DOIs checked; retraction awareness | **yes** | `papers/suite/tools/refs_verified.json` and `evals/citation_integrity.py` resolve every arXiv/DOI bibliography entry across P1–P5; unrefereed preprints (Raghavan 2026, Bloom–Sisask 2023, Elsholtz–Roth 2026, Ergezer 2026) are explicitly labeled. |
 | 17 | Pre-registration hash cited before data collection | **yes** | `PREREGISTRATION.md` pre-registers the 4-arm QRNG ablation (`lab/qrng_ablation/`, `AG07`) prior to data collection; non-pre-registered mathematical patterns (`Q2`) are explicitly disclosed in P1 §11 (`G6`). |
-| 18 | Deviations log included | **yes** | Append-only `docs/ERRATA.md` (`E01`–`E34`), P1 §8 (`P-1`–`P-7`, `U-1`–`U-53`), `grok-dossier/resolutions.tsv`, and `CHANGELOG.md`. |
+| 18 | Deviations log included | **yes** | Append-only `docs/ERRATA.md` (`E01`–`E34`), P1 §8 (`P-1`–`P-7`, `U-1`–`U-55`), `grok-dossier/resolutions.tsv`, and `CHANGELOG.md`. |
 | 19 | Negative results and losses reported with equal prominence | **yes** | Honest null QRNG ablation (`p_holm ≥ 0.198`, `NULL_HELD_NO_ENTROPY_ADVANTAGE`), `r_3(212)` undecided `0/128` C&C run, `E01`–`E34` errors, `E33`/`E34` caught formalization bugs, and all refuted seat claims retained with `status: refuted`. |
 | 20 | Pre-specified statistics (paired/non-parametric test, Holm, effect sizes, CIs) | **yes** | `lab/qrng_ablation/` & `neon4-dossier/tsotchke-bridge/results/qrng_controlled_study_summary.json` report Mann–Whitney / Kruskal–Wallis tests, Holm–Bonferroni correction, Cliff's delta effect sizes, and bootstrap CIs (`B28`–`B31` pass). |
 | 21 | Scoring blinded where applicable | **n/a** | Deterministic exact-arithmetic proofs and automated statistical scripts; no subjective human scoring. |
@@ -40,8 +40,8 @@ Status vocabulary: **yes** = satisfied with verifiable repository evidence; **pa
 | 23 | Container/Nix pinned by digest; lockfiles committed | **partial** | Python hash-locked `requirements.lock`, pinned `lean-toolchain` / `lake-manifest.json`, and pinned GitHub runner images (`ubuntu-24.04`, `windows-2025`, `macos-15`); no separate OCI container digest shipped. |
 | 24 | Third-party material credited with licenses (REUSE/SPDX) | **yes** | `LICENSE` (Apache-2.0), `NOTICE`, `THIRD_PARTY_NOTICES.md`, `REUSE.toml`, and explicit OEIS `CC BY-SA 4.0` (`E28`) and Build Standard `CC BY 4.0` attribution across all packs and papers. |
 | 25 | `MANIFEST.sha256` of all artifacts | **yes** | Root `MANIFEST.sha256`, `RELEASE_MANIFEST.sha256`, `data/MANIFEST.sha256`, and `white-paper/MANIFEST.sha256`, verified in CI via `scripts/make_manifest.py --check` and `scripts/verify_academic_pack.py --require-zip --strict-current`. |
-| 26 | OpenTimestamps proof and RFC 3161 token | **no** | Owner-only external timestamping step for `v0.19.7` (`AX01`–`AX04`; prior archive timestamps exist externally in `0thernes-research-archive`). |
-| 27 | Plain unsigned release tag (per Build Standard R1 / Playbook Finding 5) | **yes** (policy-aligned; `v0.19.0`–`v0.19.7` tags) | Plain annotated unsigned tags (`v0.3.5`–`v0.19.7` published; unsigned per Build Standard R1 and Playbook v1.3 Finding 5). |
+| 26 | OpenTimestamps proof and RFC 3161 token | **no** | Owner-only external timestamping step for `v0.19.9` (`AX01`–`AX04`; prior archive timestamps exist externally in `0thernes-research-archive`). |
+| 27 | Plain unsigned release tag (per Build Standard R1 / Playbook Finding 5) | **yes** (policy-aligned; `v0.19.0`–`v0.19.9` tags) | Plain annotated unsigned tags (`v0.3.5`–`v0.19.9` published; unsigned per Build Standard R1 and Playbook v1.3 Finding 5). |
 | 28 | GitHub artifact attestation (`actions/attest-build-provenance`) | **yes** | Configured in `.github/workflows/ci.yml` (`release` job attests `SHA256SUMS` and release artifacts via Sigstore). |
 | 29 | Zenodo DOI (if eligible) and Software Heritage SWHID | **no** | Owner-only external deposit (`AX01`–`AX04`); subject to Zenodo's April 2026 generative-AI depositor policy check (Playbook Finding 2). |
 | 30 | `CITATION.cff` validates and carries DOI/SWHID | **partial** | `CITATION.cff` validates at version `0.19.6` (`2026-12-03`, Apache-2.0, `Independent researcher`, ORCID `0009-0006-8168-9648`); DOI/SWHID fields await owner deposit (#29). |
@@ -52,20 +52,20 @@ Status vocabulary: **yes** = satisfied with verifiable repository evidence; **pa
 | 35 | Open licenses (`Apache-2.0` / `CC-BY-4.0`) + SPDX headers | **yes** | Owner chose Apache-2.0 repository-wide (`LICENSE`, `NOTICE`, `REUSE.toml`, SPDX metadata), preserving OEIS `CC BY-SA 4.0` and Build Standard `CC BY 4.0`. |
 | 36 | Limitations and threats-to-validity section | **yes** | Dedicated `LIMITATIONS.md`, `P1 §11`, `P2 §8`, `P5 §§1,5`, and `neon4-dossier/paper/` §11.1. |
 | 37 | Export-control self-screen | **n/a** | Pure additive combinatorics and open mathematical formalization (public fundamental research). |
-| 38 | Title and abstract claim no more than the ledger supports | **yes** | Audited in `U-40`–`U-53`: removed hype phrasing (`breakthroughs`, `world-record`) across P1 and `neon4-dossier/`, explicitly stating Erdős #142 remains OPEN in every title/abstract/front door. |
-| 39 | Versioning, errata (`ERRATA.md`), and correction/withdrawal policy | **yes** | Unified `VERSION = 0.19.6` across `CITATION.cff`, `CHANGELOG.md`, `P1–P5` Edition 7.7, `white-paper/`, and `docs/BUILD_STANDARD_COMPLIANCE.md`; append-only `docs/ERRATA.md` (`E01`–`E34`). |
+| 38 | Title and abstract claim no more than the ledger supports | **yes** | Audited in `U-40`–`U-55`: removed hype phrasing (`breakthroughs`, `world-record`) across P1 and `neon4-dossier/`, explicitly stating Erdős #142 remains OPEN in every title/abstract/front door. |
+| 39 | Versioning, errata (`ERRATA.md`), and correction/withdrawal policy | **yes** | Unified `VERSION = 0.19.6` across `CITATION.cff`, `CHANGELOG.md`, `P1–P5` Edition 7.9, `white-paper/`, and `docs/BUILD_STANDARD_COMPLIANCE.md`; append-only `docs/ERRATA.md` (`E01`–`E34`). |
 | 40 | Venue-specific AI disclosure aligned | **yes** | Disclosed consistently across arXiv, COPE, ICMJE, Zenodo, and JOSS norms without rewriting contribution history (Playbook Finding 2). |
 | 41 | Independent outside human reproduction from scratch | **no** | Internally cross-checked across multiple independent languages and kernels, but **no external human researcher** has yet reproduced the build or reviewed the mathematics (`REPLICATION.md`). |
-| 42 | All 10 review passes recorded with date and outcome | **partial** | Mechanical and multi-seat AI passes 1–9 recorded across `HARDENING_LOG.md` (`H1`–`H25`), `docs/HARDENING_AUDIT_3CYCLES.md`, `docs/reviews/`, `AUDIT_REVIEW.md`, and `U-1`–`U-53`; external human hostile-expert Pass 10 remains open. |
+| 42 | All 10 review passes recorded with date and outcome | **partial** | Mechanical and multi-seat AI passes 1–9 recorded across `HARDENING_LOG.md` (`H1`–`H25`), `docs/HARDENING_AUDIT_3CYCLES.md`, `docs/reviews/`, `AUDIT_REVIEW.md`, and `U-1`–`U-55`; external human hostile-expert Pass 10 remains open. |
 | 43 | Ordered external venue release sequence followed | **no** | Owner-controlled external submission pipeline (Zenodo/OSF → GitHub Release → Blueprint → Palomar → Zulip → preprint/journal → ai.viXra last); not executed autonomously by agents. |
 
 ---
 
-## Part B. 10-Pass Review Protocol Status at `v0.19.7` (Playbook v1.3 §9)
+## Part B. 10-Pass Review Protocol Status at `v0.19.9` (Playbook v1.3 §9)
 
-| Pass | Lens | `v0.19.7` status | Key verification artifact |
+| Pass | Lens | `v0.19.9` status | Key verification artifact |
 |---|---|---|---|
-| 1 | Claims ledger & scope | **completed (AI-audited)** | `P1` 19-row ledger, `CLAIMS.md`, `U-31` & `U-40`–`U-53` zero-stale/tone sweeps |
+| 1 | Claims ledger & scope | **completed (AI-audited)** | `P1` 19-row ledger, `CLAIMS.md`, `U-31` & `U-40`–`U-55` zero-stale/tone sweeps |
 | 2 | Statement fidelity | **completed (AI-audited; human open)** | `FORMALIZATION.md`, `COVERAGE.md`, `FormalAudit.lean`, `E33`/`E34` repairs |
 | 3 | Formal trust base | **completed (machine-verified)** | `lean_sorry_fence_audit.py` (0 violations), `VerifyFiniteAxioms.lean` (`411`) & `VerifyStaircaseAxioms.lean` (`43`), 5/6-kernel audits (`H17`–`H23`) |
 | 4 | Novelty & literature | **completed (English/arXiv/OEIS; G1 open)** | `scripts/novelty_gate.py` (0 hits), `P1 §7`, `FRONTIER-ADDENDUM.md` |

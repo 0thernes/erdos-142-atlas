@@ -4,6 +4,10 @@
 
 - Ongoing external venue submissions (Palomar Registry, Zenodo/OSF DOI, Software Heritage snapshot, independent human replication) and open mathematical fronts (Erdős #142, fixed-level Lasserre Q7, $r_3(212) \in \{43, 44\}$, $D = 85$).
 
+## v0.19.9 (Edition 7.9) — 2026-12-03
+
+- **Canonical notation expansion, prose-lint baseline closure & remaining zero-stale / US-English sync (`U-55`).** Expanded `papers/suite/common/notation.md` (embedded in P1 & P3) and `docs/NOTATION.md` with asymmetric additive energies $E_{1,1}(A), E_{2,1}(A)$ (replacing unqualified $E(A)$), Rook-Placement polynomials $R(k,r), B(m,n)$, top-coefficient log-concavity ratio $\rho(N)$, anti-progression cap $\alpha_k^{\mathrm{anti}}(\mathbb{Z}_n)$, affine cap $m_3(\mathrm{AG}(3,5))$, and `O64*`/`FP*`/`NW*`/`AG19*` register prefixes (preserving `\sqrt{N}` and `\lvert\cdot\rvert` AMS bracing); synchronized remaining stale `v0.19.2`/`v0.19.6`/`666`/`36`/`198` references in `REPLICATION.md`, `docs/run-log.md`, `docs/GROK_COMPLIANCE_REPORT.md`, `papers/suite/tools/suite_data.py` (`fig_beta3`), and `repo-checklist/README.md`; tightened math spacing in `papers/suite/p1/src/06_records.md`; moved the `E25` footnote to the end of P1 §8; expanded remaining prose `iff` in `FORMALIZATION.md` and `docs/research/ATLAS_ABSTRACT.md`; standardized residual UK spellings to US academic English across 11 active editorial docs; eliminated all 9 prose-lint debt items in `CHANGELOG.md`, `PREREGISTRATION.md`, and `THIRD_PARTY_NOTICES.md` (removing all three from `scripts/lint_baseline.json`); and rebuilt Edition 7.9 P1–P5 (`0` Overfull `\hbox`), A24 10-format white-paper pack, HTML site, social preview, Build Standard (`73/73`), and sealed SHA-256 manifests (`H26`).
+
 ## v0.19.7 (Edition 7.7) — 2026-12-03
 
 - **Playbook v1.3 §5.6 zero-hype & AMS-LaTeX upgrade across all standalone monographs and Neon 4 dossier (`U-51`).** Removed all remaining hype wording (`Chained Structural Breakthroughs` → `Chained Structural Theorems` in `papers/chained_frontier/erdos142_chained_breakthroughs.tex`; `breakthrough` in `papers/affine-folner-chain/main.tex` and `papers/nonabelian_staircase/erdos142_commutator_staircase.tex`; `stunning`, `world-record`, and `Nuclear Breakthroughs` in `neon4-dossier/`), fixed all 19 math-mode `..` ranges across standalone `.tex`/`.md` files, synchronized stale `v0.15.0`/`v0.19.0`/`v0.19.3` stamps to `v0.19.7`, recompiled all five standalone AMS-LaTeX PDFs with Tectonic (`0` Overfull `\hbox`), refreshed `papers/affine-folner-chain/dist/{arxiv_submission.tar.gz,SHA256SUMS}` and `papers/exact-barriers-order64-saturation/MANIFEST.sha256`, and re-rendered `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.{html,pdf}` (`3.41 MiB`, `0` raw LaTeX leaks).
@@ -387,7 +391,7 @@ All notable changes to the Erdős #142 atlas. Format: Keep a Changelog. Versioni
 
 - Exact `beta_3(D)` for `D = 27..38` by the strict-prefix method: `2/7`, `8/29`, `10/37`, `10/39`; `3/13 <= beta_3(39) <= 4/17` (width 1/221). The D=27 theorem has two maximizing period-28 orbits; the method bypasses the raw De Bruijn memory wall.
 - Round-2 Sherali-Adams breaks `1/2` at N=17 and its limit is at most `0.480612`; the five-tier hierarchy is LP1 > SA_R1 > SoS2 > SA_R2 > SoS4 >> r3.
-- Opposite-regime boundary correction: at N=7,k=4 two deletions are needed; exact counts for 1 <= N <= 2k. Complement-triple census; r3/r65 positive-density form (1/62 at Raghavan 1/6).
+- Opposite-regime boundary correction: at N=7,k=4 two deletions are needed; exact counts for `1 ≤ N ≤ 2k`. Complement-triple census; r3/r65 positive-density form (1/62 at Raghavan 1/6).
 - Tsotchke stack audit: 27 public repos mapped to #142 gaps; 3-body annealer baseline matches r3(N) at 19/21 lengths; Lee-Yang zero fit N^-0.627 (R^2 0.9988).
 - Google-AI corrections C1-C19 applied; 427 findings / 104 bounds; white paper 0.3.0 with Appendices J-P.
 

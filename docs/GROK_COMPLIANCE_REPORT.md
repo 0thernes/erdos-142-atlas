@@ -120,7 +120,7 @@ No automatic check changed state. Details changed for A08 (VERSION 0.4.0). The G
 | 13 | drat-trim → LRAT → cake_lpr | no | no | yes | v0.5.0: all 312 nontrivial UNSAT proofs converted by `drat-trim -L` and accepted by `cake_lpr` (GR206, `grok-dossier/lab/verified_sat/`); the CNF encoder stays trusted (item 14) |
 | 14 | CNF encoder tested two ways | yes | yes | yes | unchanged |
 | 15 | Literature search logged with dates | yes (Grok paper) | yes (Grok paper) | yes (Grok paper) | unchanged |
-| 16 | Every reference resolves; retraction check | yes | yes | yes | P1–P5 share one bibliography resolved against Crossref and arXiv (`papers/suite/tools/refs_verified.json`); preprints labelled |
+| 16 | Every reference resolves; retraction check | yes | yes | yes | P1–P5 share one bibliography resolved against Crossref and arXiv (`papers/suite/tools/refs_verified.json`); preprints labeled |
 | 17 | Pre-registration hash | partial | partial | partial | unchanged |
 | 18 | Deviations log | partial | partial | partial | errata to edition 2.1 (P-4–P-7) and `docs/ERRATA.md`; decisions logged in `grok-dossier/resolutions.tsv`; still no separate deviations-from-plan log |
 | 19 | Negative results reported | yes | yes | yes | unchanged |
@@ -128,18 +128,18 @@ No automatic check changed state. Details changed for A08 (VERSION 0.4.0). The G
 | 21 | Blinded scoring | n/a | n/a | n/a | unchanged |
 | 22 | Seeds, hardware, run counts | partial | partial | partial | appendices of P1, P2, P4, P5 record the build environment and artifact digests; per-run hardware still not recorded |
 | 23 | Container/Nix by digest; lockfiles | partial | partial | partial | CI runner images pinned (OI19); `papers/suite/requirements.txt` pinned; no container digest |
-| 24 | Third-party credit and licences | yes | yes | yes | `NOTICE` and `THIRD_PARTY_NOTICES.md` list third-party licences (OEIS CC BY-SA 4.0, Build Standard CC BY 4.0, quoted works) |
+| 24 | Third-party credit and licenses | yes | yes | yes | `NOTICE` and `THIRD_PARTY_NOTICES.md` list third-party licenses (OEIS CC BY-SA 4.0, Build Standard CC BY 4.0, quoted works) |
 | 25 | MANIFEST.sha256 | yes | yes | yes | regenerated (repo, release, `grok-dossier/MANIFEST.sha256` with the renamed edition files) |
 | 26 | OpenTimestamps / RFC 3161 | no | no | no | unchanged |
 | 27 | Release tag | yes | yes | yes | annotated tag `v0.4.0` (not signed; AX09) |
 | 28 | Artifact attestation | partial | yes ← | yes ← | GitHub Release v0.4.0 published; the CI release job (run 46548599814) attested `SHA256SUMS` with build provenance, and the `SHA256SUMS` asset attached to the release verifies with `gh attestation verify --repo 0thernes/erdos-142-atlas` |
 | 29 | Zenodo DOI and SWHID | no | no | no | unchanged |
-| 30 | CITATION.cff valid with DOI/SWHID | partial | partial | partial | valid; version 0.4.0, date-released 2026-12-01; licence Apache-2.0; no DOI/SWHID |
+| 30 | CITATION.cff valid with DOI/SWHID | partial | partial | partial | valid; version 0.4.0, date-released 2026-12-01; license Apache-2.0; no DOI/SWHID |
 | 31 | ORCID by DOI | no | no | no | unchanged |
 | 32 | AI statement + CRediT; no AI authors | yes (Grok paper) | yes (Grok paper) | yes (Grok paper) | unchanged |
 | 33 | Prompt/transcript logs archived with hash | partial | partial | partial | unchanged |
 | 34 | COI statement | yes (Grok paper) | yes (Grok paper) | yes (Grok paper) | unchanged |
-| 35 | CC-BY-4.0 text / Apache-2.0 code, SPDX | no | yes ← | yes ← | owner chose Apache-2.0 for the whole repository (code and text) at v0.4.0: official `LICENSE`, `NOTICE`, `REUSE.toml`, SPDX headers on Grok code; third-party data keep their own licences. The checklist's CC-BY-4.0-for-text option was not chosen |
+| 35 | CC-BY-4.0 text / Apache-2.0 code, SPDX | no | yes ← | yes ← | owner chose Apache-2.0 for the whole repository (code and text) at v0.4.0: official `LICENSE`, `NOTICE`, `REUSE.toml`, SPDX headers on Grok code; third-party data keep their own licenses. The checklist's CC-BY-4.0-for-text option was not chosen |
 | 36 | Limitations section | yes | yes | yes | unchanged |
 | 37 | Export-control screen | n/a | n/a | n/a | unchanged |
 | 38 | Title/abstract within ledger | yes | yes | yes | unchanged |
@@ -149,13 +149,13 @@ No automatic check changed state. Details changed for A08 (VERSION 0.4.0). The G
 | 42 | 10 review passes recorded | partial | partial | partial | Grok passes 1, 4, 8 and the numbers pass (v0.3.7), plus a mechanical check that every [Pn, §m] cross-reference in the series points to an existing section (v0.4.0); no human passes |
 | 43 | Release order | no | no | no | unchanged |
 
-Count at v0.4.0: 4 n/a, 11 no, 11 partial, 1 unknown, 16 yes (43 items). At v0.3.7: 4 n/a, 12 no, 12 partial, 1 unknown, 14 yes. Changed state: item 35 (licence, no → yes) and item 28 (attestation, partial → yes). Improved within their state: 1, 16, 18, 22, 23, 24, 25, 27, 30, 39, 42.
+Count at v0.4.0: 4 n/a, 11 no, 11 partial, 1 unknown, 16 yes (43 items). At v0.3.7: 4 n/a, 12 no, 12 partial, 1 unknown, 14 yes. Changed state: item 35 (license, no → yes) and item 28 (attestation, partial → yes). Improved within their state: 1, 16, 18, 22, 23, 24, 25, 27, 30, 39, 42.
 
 ## What this release changed
 
 | change | files | logged |
 |---|---|---|
-| Relicence to Apache-2.0; NOTICE; REUSE.toml; SPDX headers | `LICENSE`, `NOTICE`, `REUSE.toml`, licence lines in README, CONTRIBUTING, INDEX, SECURITY, AGENTS, CITATION.cff, .zenodo.json | MERGE_LOG part 1 |
+| Relicense to Apache-2.0; NOTICE; REUSE.toml; SPDX headers | `LICENSE`, `NOTICE`, `REUSE.toml`, license lines in README, CONTRIBUTING, INDEX, SECURITY, AGENTS, CITATION.cff, .zenodo.json | MERGE_LOG part 1 |
 | Pinned CI runner images; redaction script; audit-driver declarations; restored lab logs | `.github/workflows/*`, `scripts/redact_akia_literal.py`, `scripts/audit_build_standard.py`, `repo.yaml`, `grok-dossier/lab/*.log` | MERGE_LOG part 1 |
 | Register decisions; closed / handed off / open counts; conflict de-duplication | `grok-dossier/resolutions.tsv`, `tools/make_open_issues.py`, `errata_status.tsv` | MERGE_LOG part 2 |
 | Paper series P1–P5 | `papers/suite/` | MERGE_LOG part 3, CHANGELOG |
@@ -176,11 +176,11 @@ Tag `v0.4.0` (annotated, not signed) on commit `0e22b63`, CI green on that commi
 
 ---
 
-## Current status update (`v0.19.2` / Edition 7.2, 2 December 2026)
+## Current status update (`v0.19.9` / Edition 7.9, 3 December 2026)
 
-The historical `v0.3.7`–`v0.5.0` tables above are preserved verbatim as an audit trail. By `v0.19.2` (Edition 7.2), both checklists advanced substantially (see also [`docs/CHECKLIST_AUDIT.md`](CHECKLIST_AUDIT.md)):
+The historical `v0.3.7`–`v0.5.0` tables above are preserved verbatim as an audit trail. By `v0.19.9` (Edition 7.9), both checklists advanced substantially (see also [`docs/CHECKLIST_AUDIT.md`](CHECKLIST_AUDIT.md)):
 
-- **Part A — Build Standard v1.2.0 (`docs/BUILD_STANDARD_COMPLIANCE.md`, `repo-checklist/CHECKLIST.tsv`):** **73 / 73 (100.0%)** applicable items passing (`0` partial, `0` fail, `17` n/a). Items `A05` (reproducible README figures), `B02` (pinned `requirements.lock` + `.python-version` + `lean-toolchain`), `B29`–`B31` (pre-registered 4-arm QRNG ablation in `lab/qrng_ablation/`, Mann–Whitney U / Kruskal–Wallis, Cliff's $\delta$ + 95% bootstrap CIs, Holm–Bonferroni correction, honest null $p_{\mathrm{holm}} \ge 0.198$), and `B42` (falsifiability table) are **`done`/`pass`**, `A24` passes with `ERDOS_142_ATLAS.pdf` compressed losslessly to $\approx 1.65\,\mathrm{MiB} \le 5\,\mathrm{MiB}$, and `A32` (`llms.txt`) and `A09` (`246+` passing unit tests) are synchronized to `v0.19.2`.
+- **Part A — Build Standard v1.2.0 (`docs/BUILD_STANDARD_COMPLIANCE.md`, `repo-checklist/CHECKLIST.tsv`):** **73 / 73 (100.0%)** applicable items passing (`0` partial, `0` fail, `17` n/a). Items `A05` (reproducible README figures), `B02` (pinned `requirements.lock` + `.python-version` + `lean-toolchain`), `B29`–`B31` (pre-registered 4-arm QRNG ablation in `lab/qrng_ablation/`, Mann–Whitney U / Kruskal–Wallis, Cliff's $\delta$ + 95% bootstrap CIs, Holm–Bonferroni correction, honest null $p_{\mathrm{holm}} \ge 0.198$), and `B42` (falsifiability table) are **`done`/`pass`**, `A24` passes with `ERDOS_142_ATLAS.pdf` compressed losslessly to $\approx 1.65\,\mathrm{MiB} \le 5\,\mathrm{MiB}$, and `A32` (`llms.txt`) and `A09` (`246+` passing unit tests) are synchronized to `v0.19.9`.
 - **Part B — 43-Item Gold Standard Release Checklist (`I:\White Papers\DEFENSIBLE_INDEPENDENT_AI_RESEARCH_PLAYBOOK.md`):**
-  - **Closed since `v0.5.0`:** Item 2 (proved-tier fence audit: **`313` proved-tier files, `5,619` theorems, `0` sorries, `0` custom axioms, `0` admits, `0` `native_decide`, `0` violations** across 4 Lake projects; 8 quarantined open-conjecture/draft files remain fenced); Item 3 (`lean/VerifyFiniteAxioms.lean` (`411`) & `VerifyStaircaseAxioms.lean` (`43`) audited live with `-DwarningAsError=true` strictly within `[propext, Classical.choice, Quot.sound]`); Item 4 (5-second Lean axiom verification block in `README.md`); Item 7 (5/6 independent Lean 4.35.0 kernels run across all frontier modules: `lean`, `leanchecker`, `leanchecker-paranoid`, `con-leche`, `con-ron`, `nanoda_bin`); Items 17–20 (pre-registered QRNG ablation with honest null reporting, effect sizes, CIs, and Holm–Bonferroni correction); Item 38 (Edition 7.2 typography, AMS LaTeX zero-overfull P1, notation, glossary, live P4 charts, and Playbook §5 tone audit across P1–P5).
+  - **Closed since `v0.5.0`:** Item 2 (proved-tier fence audit: **`313` proved-tier files, `5,619` theorems, `0` sorries, `0` custom axioms, `0` admits, `0` `native_decide`, `0` violations** across 4 Lake projects; 8 quarantined open-conjecture/draft files remain fenced); Item 3 (`lean/VerifyFiniteAxioms.lean` (`411`) & `VerifyStaircaseAxioms.lean` (`43`) audited live with `-DwarningAsError=true` strictly within `[propext, Classical.choice, Quot.sound]`); Item 4 (5-second Lean axiom verification block in `README.md`); Item 7 (5/6 independent Lean 4.35.0 kernels run across all frontier modules: `lean`, `leanchecker`, `leanchecker-paranoid`, `con-leche`, `con-ron`, `nanoda_bin`); Items 17–20 (pre-registered QRNG ablation with honest null reporting, effect sizes, CIs, and Holm–Bonferroni correction); Item 38 (Edition 7.9 typography, AMS LaTeX zero-overfull P1, notation, glossary, live P4 charts, and Playbook §5 tone audit across P1–P5).
   - **Still honestly open (owner-only or external human review):** Item 10 (human maintainer sign-off on statement-fidelity table), Item 26 (OpenTimestamps / RFC 3161), Item 29 (Zenodo DOI & Software Heritage SWHID), Item 31 (ORCID auto-update via DOI), Item 41 (independent outside human reproduction), Item 42 (human passes of the 10-pass protocol), and Item 43 (external venue submission order). No false LLC claim appears in canonical publications or `CITATION.cff`.

@@ -1,6 +1,6 @@
 # Verification
 
-How this atlas checks itself, rung by rung, following Part B of Build Standard v1.2.0 (`73/73 = 100.0%` passing at `v0.19.7` / Edition 7.7). Statuses reflect [repo.yaml](../repo.yaml), [BUILD_STANDARD_COMPLIANCE.md](BUILD_STANDARD_COMPLIANCE.md), and [CHECKLIST_AUDIT.md](CHECKLIST_AUDIT.md); run `bash scripts/audit-repo.sh` or `pwsh scripts/Audit-Repo.ps1` to score a checkout directly. A red CI run is a finding, not a barrier (CI is informational).
+How this atlas checks itself, rung by rung, following Part B of Build Standard v1.2.0 (`73/73 = 100.0%` passing at `v0.19.9` / Edition 7.9). Statuses reflect [repo.yaml](../repo.yaml), [BUILD_STANDARD_COMPLIANCE.md](BUILD_STANDARD_COMPLIANCE.md), and [CHECKLIST_AUDIT.md](CHECKLIST_AUDIT.md); run `bash scripts/audit-repo.sh` or `pwsh scripts/Audit-Repo.ps1` to score a checkout directly. A red CI run is a finding, not a barrier (CI is informational).
 
 | Rung | What | Command or artifact | Status |
 |---|---|---|---|

@@ -40,4 +40,4 @@ If you are one of the model seats (Astra, Fable, Neon, GLM), write only your own
 
 ## License
 
-By contributing, you agree that your contribution (code, text and data you author) is licensed under Apache-2.0, the licence of this repository (`LICENSE`, `NOTICE`).
+By contributing, you agree that your contribution (code, text and data you author) is licensed under Apache-2.0, the license of this repository (`LICENSE`, `NOTICE`).

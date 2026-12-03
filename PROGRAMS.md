@@ -77,7 +77,7 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 ## P8 — The countermodel (VOI M, cost L)
 
 **Question.** Which proof strategies does the `Φ/U` countermodel kill?
-**First experiment.** Formalise the construction; test monotonicity, subadditivity, almost multiplicativity, the leading deficit; identify the minimal extra property that rules it out.
+**First experiment.** Formalize the construction; test monotonicity, subadditivity, almost multiplicativity, the leading deficit; identify the minimal extra property that rules it out.
 **Success.** A no-go theorem for a class of proofs.
 **Failure.** The countermodel is too artificial; the extra property is not known for `r_k`.
 **Dependencies.** `RESEARCH_ROUTES.md`.

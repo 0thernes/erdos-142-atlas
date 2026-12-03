@@ -72,7 +72,7 @@ The source spine. Tiers: **P** primary (the actor's own record / the paper / the
 - **W** sources support `unverified`; the Kıral claim is the canonical example.
 - A claim that depends on a **P** source but is not recomputed is `reported`, not `verified`.
 - The atlas's own derivations (the three flows, the defect window, D1/D2) are `derived`, not `verified`.
-- The AI-generated sources are labelled: S21/S22 (OpenAI), S26 (Pollard–Codex), S28 (Kıral), and the local AI work.
+- The AI-generated sources are labeled: S21/S22 (OpenAI), S26 (Pollard–Codex), S28 (Kıral), and the local AI work.
 
 ---
 

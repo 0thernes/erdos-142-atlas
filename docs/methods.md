@@ -21,7 +21,7 @@ What each method gives, what it costs, and what it cannot do. The method zoo beh
 | Convex geometry / Brunn–Minkowski | Behrend optimality (proposed) | medium | carry/parity |
 | Coding theory / Delsarte LP | upper bounds (proposed) | medium | AP-specific scheme |
 | LP/SDP / Lasserre | integrality gap (proposed) | medium | level-1 is linear |
-| Renormalisation group | critical exponent (proposed) | medium | rigour |
+| Renormalisation group | critical exponent (proposed) | medium | rigor |
 | Finite-size scaling | exponent fitting | low | asymptotic data |
 | SAT/ILP/CP | exact values; hard pocket | high | asymptotic |
 | DRAT/LRAT | certificates | medium | mathematical insight |

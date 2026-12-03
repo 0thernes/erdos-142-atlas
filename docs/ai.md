@@ -24,8 +24,8 @@ repository's AI components are model seats, not a runtime dependency.
   ceiling 10M states, about 6 GB resident).
 - **A seat killed by its budget reports the timeout, not a guess.** See
   lab/out/beta3_D19.err and lab/out/beta3_D20.err.
-- **Model-generated sources are labelled, not trusted.** A manuscript produced by a model
-  is labelled paper-only or weaker until a human digests it; the tier is the lower label.
+- **Model-generated sources are labeled, not trusted.** A manuscript produced by a model
+  is labeled paper-only or weaker until a human digests it; the tier is the lower label.
 
 ## Evaluation
 

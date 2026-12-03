@@ -8,12 +8,6 @@
         "ascii-operator": 3
       }
     },
-    "CHANGELOG.md": {
-      "reason": "prose debt in a file this seat has not rewritten yet",
-      "counts": {
-        "ascii-operator": 1
-      }
-    },
     "CLAIMS.md": {
       "reason": "generated mirror of register rows that quote source text verbatim",
       "counts": {
@@ -26,20 +20,6 @@
       "counts": {
         "ascii-Erdos": 10,
         "ascii-operator": 77
-      }
-    },
-    "PREREGISTRATION.md": {
-      "reason": "prose debt in a file this seat has not rewritten yet",
-      "counts": {
-        "ascii-Erdos": 1,
-        "ascii-operator": 2
-      }
-    },
-    "THIRD_PARTY_NOTICES.md": {
-      "reason": "prose debt in a file this seat has not rewritten yet",
-      "counts": {
-        "ascii-Erdos": 4,
-        "ascii-operator": 1
       }
     },
     "docs/ERRATA.md": {

@@ -46,8 +46,8 @@ papers/suite/requirements.txt and the LaTeX toolchain.
 Two of these deserve a warning. just crosscheck is the only route to the
 bounded-difference table that does not go through the canonical lab, so it is
 the one worth running when the table is in doubt. just pack and just papers
-write committed artefacts, so run them only when the registers have moved and
-the artefacts are meant to follow.
+write committed artifacts, so run them only when the registers have moved and
+the artifacts are meant to follow.
 
 ## Verifying a claim end to end
 
@@ -116,7 +116,7 @@ reader can check the encoding against one small case.
 ## The traps this repository has already hit
 
 - The 1/9 exponent is not the k = 3 frontier. It was superseded; the current
-  window is [1/6, 1/2]. A bound that is labelled reported has not been checked
+  window is [1/6, 1/2]. A bound that is labeled reported has not been checked
   here.
 - Natural-log and base-2 constants differ by the factor sqrt(ln 2). The
   natural-log Behrend coefficient is 2.354820 and the base-2 one is 2.828427;
@@ -138,7 +138,7 @@ reader can check the encoding against one small case.
 ## What a newcomer must not assume
 
 - That the repository improves a bound on r_k(N). It does not.
-- That a row labelled verified was checked by this repository. Check the
+- That a row labeled verified was checked by this repository. Check the
   evidence cell.
 - That the commit you are reading is the current frontier. The registers
   move faster than the prose; read the registers.
@@ -146,4 +146,4 @@ reader can check the encoding against one small case.
   provenance, and the duplicate-content section of docs/REPO_MAP.md lists
   them deliberately.
 - That CI passing means the mathematics is right. CI checks that the
-  artefacts agree with the registers.
+  artifacts agree with the registers.

@@ -149,3 +149,8 @@ Dated record of verification runs, failures, and fixes. Every entry has a comman
 | I08 | no-limit theorem open | high | P3/P8 |
 | I09 | k≥4 1/6 transfer open | high | P1/P11 |
 | I10 | `Unusual` zone under-sourced | medium | P15 |
+
+### H26 — 2026-12-03 — v0.19.9 (Edition 7.9) Canonical Notation Expansion, Prose-Lint Baseline Closure & Zero-Stale Sync
+- **Prose-lint debt shrink & US academic English (`U-55`):** Eliminated all 9 prose-lint findings in `CHANGELOG.md`, `PREREGISTRATION.md`, and `THIRD_PARTY_NOTICES.md` (removing all three from `scripts/lint_baseline.json`); expanded prose `iff` in `FORMALIZATION.md` and `docs/research/ATLAS_ABSTRACT.md`; standardized residual UK spellings across 11 active docs (`ATLAS.md`, `CONTRIBUTING.md`, `PROGRAMS.md`, `SELF_MODEL.md`, `SOURCES.md`, `docs/{ai,ERGONOMICS,GROK_COMPLIANCE_REPORT,methods,operations,PRINCIPLES,threat-model}.md`).
+- **Canonical notation & zero-stale sync:** Expanded `papers/suite/common/notation.md` and `docs/NOTATION.md` with $E_{1,1}(A), E_{2,1}(A)$, $R(k,r), B(m,n)$, $\rho(N)$, $\alpha_k^{\mathrm{anti}}(\mathbb{Z}_n)$, $m_3(\mathrm{AG}(3,5))$, `D ≤ 84`, and `Q1–Q15`; synced `REPLICATION.md`, `docs/run-log.md`, `docs/GROK_COMPLIANCE_REPORT.md`, `papers/suite/tools/suite_data.py`, and `repo-checklist/README.md` to live `v0.19.9` (`667` findings, `181` bounds, `37` cert rows, `201` `lean_lib`); rebuilt Edition 7.9 P1–P5 (`0` Overfull `\hbox`), 10-format A24 pack, HTML site, social preview, Build Standard (`73/73`), and sealed SHA-256 manifests (`24/24` gates pass).
+

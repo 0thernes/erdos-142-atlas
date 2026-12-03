@@ -47,7 +47,7 @@ Enforced by: the generator writes correction rows beside the original rows
 (B006R beside B006); AGENTS.md rule 4; the OPEN_ISSUES_REGISTER keeps closed
 items with their outcomes.
 
-## 4. Derived artefacts are generated, never hand-edited
+## 4. Derived artifacts are generated, never hand-edited
 
 The registers, the claim ledger, the disposition ledger, the papers, the site
 and the manifests all have a generator.
@@ -61,7 +61,7 @@ the CI job regenerates and then runs git diff --exit-code over the outputs.
 
 ## 5. Every count is recomputed, never typed
 
-A count on a front door is generated from the register it summarises.
+A count on a front door is generated from the register it summarizes.
 
 Forces: a typed count is wrong as soon as the register moves, and the error
 is invisible to both the writer and the reader.
@@ -70,11 +70,11 @@ Enforced by: site/dossier.py refuses to print a value the register disagrees
 with; scripts/check_front_door.py recomputes the findings count, the bounds
 count and the three-term reach and fails when a front door disagrees.
 
-## 6. One canonical entry point per artefact kind
+## 6. One canonical entry point per artifact kind
 
 There is one canonical pack, one canonical register set, one canonical site.
 
-Forces: two live copies of the same artefact cannot both be correct, and the
+Forces: two live copies of the same artifact cannot both be correct, and the
 reader cannot tell which to trust.
 
 Enforced by: INDEX.md names the canonical files; the Build Standard audit
