@@ -16,7 +16,7 @@ The document a reviewer follows to reproduce every number, formal proof, certifi
 
 Writes `FINDINGS.tsv` (667 rows), `BOUND_ZOO.csv` (181 rows), `ZONES.csv` (80 rows), `PORTALS.csv` (88 rows), `CLAIMS.md`, `data/MANIFEST.sha256`, `grok-dossier/OPEN_ISSUES_REGISTER.md`, and `docs/ERRATA.md`.
 
-## 2. Run the lab and test suites (246+ unit tests)
+## 2. Run the lab and test suites (282 unit tests across 7 suites)
 
     python -B lab/analysis.py
     python -B -m unittest discover -s lab/tests -v
@@ -41,7 +41,7 @@ Expected: `0` sorries, `0` custom axioms, `0` admits, `0` `native_decide`, `0` v
     cd .. && python -B verify_halves.py
     python -B mcode-lab/probe/mcode_verify.py --all
 
-The MCode verifier re-derives the bounded-difference densities with an independent tropical max-cycle-mean solver and cross-checks against a HiGHS integer program. `inventory.py --check` audits all 36 verified certificate rows, including the 312 `cake_lpr`, 110 Verified-LRAT, 345 pure-RUP LRAT, and 30 `s_4` LRAT suites.
+The MCode verifier re-derives the bounded-difference densities with an independent tropical max-cycle-mean solver and cross-checks against a HiGHS integer program. `inventory.py --check` audits all 37 verified certificate rows, including the 312 `cake_lpr`, 110 Verified-LRAT, 345 pure-RUP LRAT, `Order64_Z8xZ8_LRAT`, and 30 `s_4` LRAT suites.
 
 ## 5. Verify publications, typography, and SHA-256 manifests
 

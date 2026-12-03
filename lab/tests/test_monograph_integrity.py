@@ -5,6 +5,7 @@ file-size bounds across all seven standalone AMS-LaTeX monographs."""
 import hashlib
 from pathlib import Path
 import re
+import tarfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -123,6 +124,54 @@ class MonographIntegrityTests(unittest.TestCase):
                 self.assertTrue(target.exists(), f"Manifest target missing: {target}")
                 actual = hashlib.sha256(target.read_bytes()).hexdigest()
                 self.assertEqual(actual, digest, f"SHA-256 mismatch in {mf.name} for {fname}")
+
+    def test_07_zero_uncited_and_zero_missing_citations(self):
+        for tex_rel, _ in MONOGRAPHS:
+            p = ROOT / tex_rel
+            body = "\n".join(re.sub(r"(?<!\\)%.*", "", ln) for ln in p.read_text(encoding="utf-8").splitlines())
+            cites = set()
+            for m in re.finditer(r"\\cite(?:\[[^\]]*\])?\{([^}]+)\}", body):
+                for key in m.group(1).split(","):
+                    cites.add(key.strip())
+            bibs = set(re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", body))
+            if not bibs and (p.parent / "refs.bib").is_file():
+                btxt = (p.parent / "refs.bib").read_text(encoding="utf-8")
+                bibs = set(re.findall(r"@\w+\{([^,]+),", btxt))
+            self.assertTrue(bibs, f"{tex_rel}: no bibliography entries found")
+            self.assertEqual(sorted(bibs - cites), [], f"{tex_rel}: uncited bibliography entries")
+            self.assertEqual(sorted(cites - bibs), [], f"{tex_rel}: undefined citation keys")
+
+    def test_08_ams_map_colons_diacritics_and_no_prose_iff(self):
+        map_colon_rx = re.compile(r"[A-Za-z0-9\}]\s+:\s+[^$\n]*\\(?:to|rightarrow|longrightarrow)\b")
+        unbraced_bb_rx = re.compile(r"\\mathbb\s+[A-Z]")
+        bad_diac_rx = re.compile(r"\b(?:Folner|Renyi-2)\b")
+        prose_iff_rx = re.compile(r"(?<![\\A-Za-z_])iff(?![A-Za-z_])")
+        for tex_rel, _ in MONOGRAPHS:
+            txt = (ROOT / tex_rel).read_text(encoding="utf-8")
+            body = "\n".join(re.sub(r"(?<!\\)%.*", "", ln) for ln in txt.splitlines())
+            body = re.sub(r"\\(?:url|href|path|code|codesm|nolinkurl)\{[^}]*\}", "", body)
+            self.assertIsNone(map_colon_rx.search(body), f"{tex_rel}: bare map ':' before arrow (use \\colon)")
+            self.assertIsNone(unbraced_bb_rx.search(body), f"{tex_rel}: unbraced \\mathbb")
+            self.assertIsNone(bad_diac_rx.search(body), f"{tex_rel}: missing diacritic (Folner/Renyi-2)")
+            self.assertIsNone(prose_iff_rx.search(body), f"{tex_rel}: prose 'iff' abbreviation")
+
+    def test_09_affine_folner_arxiv_tarball_members(self):
+        tar_p = ROOT / "papers/affine-folner-chain/dist/arxiv_submission.tar.gz"
+        self.assertTrue(tar_p.is_file(), "Missing affine-folner-chain arXiv bundle")
+        with tarfile.open(tar_p, "r:gz") as tf:
+            members = sorted(m.name for m in tf.getmembers())
+        self.assertEqual(members, ["main.bbl", "main.tex", "refs.bib"])
+
+    def test_10_negative_tamper_controls_nonvacuous(self):
+        self.assertTrue(any(re.search(p, r"S.~Raghavan and M.~Roth") for p, _ in FORBIDDEN_BIB_PATTERNS))
+        self.assertTrue(any(re.search(p, r"Raghavan, Anirudh and Roth, Florian") for p, _ in FORBIDDEN_BIB_PATTERNS))
+        self.assertFalse(any(re.search(p, r"R.~Raghavan and A.~Roth") for p, _ in FORBIDDEN_BIB_PATTERNS))
+        map_colon_rx = re.compile(r"[A-Za-z0-9\}]\s+:\s+[^$\n]*\\(?:to|rightarrow|longrightarrow)\b")
+        prose_iff_rx = re.compile(r"(?<![\\A-Za-z_])iff(?![A-Za-z_])")
+        self.assertIsNotNone(map_colon_rx.search(r"\Phi : 2^V \longrightarrow \F_2^n"))
+        self.assertIsNone(map_colon_rx.search(r"\Phi \colon 2^V \longrightarrow \F_2^n"))
+        self.assertIsNotNone(prose_iff_rx.search(r"Maker wins iff $N \ge 13$."))
+        self.assertIsNone(prose_iff_rx.search(r"A \iff B and maker_iff_check"))
 
 
 if __name__ == "__main__":

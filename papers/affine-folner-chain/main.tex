@@ -10,7 +10,7 @@
 \usepackage{xcolor}
 \usepackage[margin=1.0in]{geometry}
 \usepackage[obeyspaces,spaces]{url}
-\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={The Affine-Folner Chain for Progression-Free Hypergraphs}]{hyperref}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={The Affine-Følner Chain for Progression-Free Hypergraphs}]{hyperref}
 
 \raggedbottom
 \emergencystretch=1.5em
@@ -152,7 +152,7 @@ Framed Sinz / \codesm{LeanLRAT} & SAT proof stack & Framed sequential cardinalit
 
 \section{Link I: Exact Round-1 and Round-2 Sherali--Adams Asymptotics}\label{sec:link1}
 
-For $k \ge 3$, $r \ge 0$, and $N \in \N$, the Round-$r$ Sherali--Adams relaxation~\cite{SheraliAdams1990} of the $k$-AP-free independent-set polytope on $H_k(N)$ is parameterized in exact integer-scaled form (scaling all pseudo-moments by a positive denominator $D \in \N_{>0}$) by a map $y : \mathrm{List}\,\N \to \Z$ representing $D \cdot \tilde{\mathbb{E}}[\prod_{i\in S} x_i]$ for $|S| \le r+1$. For disjoint sets $I, J \subseteq [0, N)$ with $|I|+|J| \le r$, define the inclusion--exclusion atom
+For $k \ge 3$, $r \ge 0$, and $N \in \N$, the Round-$r$ Sherali--Adams relaxation~\cite{SheraliAdams1990} of the $k$-AP-free independent-set polytope on $H_k(N)$ is parameterized in exact integer-scaled form (scaling all pseudo-moments by a positive denominator $D \in \N_{>0}$) by a map $y \colon \mathrm{List}\,\N \to \Z$ representing $D \cdot \tilde{\mathbb{E}}[\prod_{i\in S} x_i]$ for $|S| \le r+1$. For disjoint sets $I, J \subseteq [0, N)$ with $|I|+|J| \le r$, define the inclusion--exclusion atom
 \[
   \mathrm{atom}_y(I, J) \;=\; \sum_{T \subseteq J} (-1)^{|T|} \, y(I \cup T),
 \]

@@ -91,7 +91,7 @@ All claims below are strictly separated into \emph{5-kernel Lean proof-checked},
 
 \section{Introduction and Chained Problem Architecture}
 
-Progress around Erd\H{o}s Problem \#142 splits along three orthogonal flows: the interval scale $N$ ($r_k(N)$), the bounded-difference cutoff $D$ ($\beta_k(D) = \lim_{n\to\infty} f_{k,D}(n)/n$ introduced by Raff and Zeilberger \cite{rz2009}), and the ambient algebraic structure (cyclic groups $\Z/m\Z$, finite exponent-4 abelian groups $(\Z/4\Z)^n$, and nilpotent Heisenberg groups $H_m$). Alongside these flows sits a meta-question: \emph{why do polynomial-size convex relaxations and bounded-period heuristics systematically fail to detect global progression-free thresholds?}
+Progress around Erd\H{o}s Problem \#142 splits along three orthogonal flows: the interval scale $N$ ($r_k(N)$, tracked on small scales in OEIS~\cite{oeis}), the bounded-difference cutoff $D$ ($\beta_k(D) = \lim_{n\to\infty} f_{k,D}(n)/n$ introduced by Raff and Zeilberger \cite{rz2009}), and the ambient algebraic structure (cyclic groups $\Z/m\Z$, finite exponent-4 abelian groups $(\Z/4\Z)^n$, and nilpotent Heisenberg groups $H_m$). Alongside these flows sits a meta-question: \emph{why do polynomial-size convex relaxations and bounded-period heuristics systematically fail to detect global progression-free thresholds?}
 
 This monograph links four open questions from the \texttt{erdos-142-atlas} open-problem register (P5) into a unified four-link verification chain:
 \begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
@@ -269,7 +269,7 @@ Zero slack therefore forces \emph{both} $|H(A_c)| = 2^{n-1}$ (so $\chi_{A_c}(x) 
 
 \textbf{Step 3 ($\F_2$-rank pigeonhole-parity obstruction for all $n \ge 4$).} Let $V = \{2, 3, \dots, 2^n - 1\} \subseteq \F_2^n \setminus \{0, 1\}$, so $|V| = 2^n - 2$. For every $n \ge 4$, $2n < 2^n - 2$, so the linear map
 \[
-  \Phi : 2^V \longrightarrow \F_2^n \times \F_2^n, \qquad \Phi(M) = \Bigl(\bigoplus_{c \in M} c,\; \bigoplus_{c \in M} a_c\Bigr)
+  \Phi \colon 2^V \longrightarrow \F_2^n \times \F_2^n, \qquad \Phi(M) = \Bigl(\bigoplus_{c \in M} c,\; \bigoplus_{c \in M} a_c\Bigr)
 \]
 has domain size $2^{2^n - 2} > 2^{2n}$ and collides on distinct subsets $M_1 \neq M_2 \subseteq V$. Their nonempty symmetric difference $\Delta = M_1 \triangle M_2 \subseteq V$ satisfies $\bigoplus_{c \in \Delta} c = 0$ and $\bigoplus_{c \in \Delta} a_c = 0$, while $1 \notin \Delta$. Evaluating the bilinear form
 \[

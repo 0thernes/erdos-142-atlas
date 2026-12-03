@@ -197,17 +197,17 @@ $k=5, N=29$ MF & 91  & Maker   & 7{,}646{,}279   & 5.186  & 6{,}072{,}851    & 5
 
 \section{Open Problem Q9 and OI24: A New Top-Coefficient Log-Concavity Failure at \texorpdfstring{$N=104$}{N=104}}
 
-Let $T(N, m)$ denote the number of 3-AP-free subsets of $[N]$ of exact cardinality $m$ (OEIS~A334187 for $N \le 70$), and let $r = r_3(N)$ (OEIS~A003002). The top-coefficient log-concavity ratio is
+Let $T(N, m)$ denote the number of 3-AP-free subsets of $[N]$ of exact cardinality $m$ (OEIS~A334187~\cite{oeis} for $N \le 70$), and let $r = r_3(N)$ (OEIS~A003002~\cite{oeis}). The top-coefficient log-concavity ratio is
 \[
   \rho(N) \;=\; \frac{T(N, r-1)^2}{T(N, r-2)\, T(N, r)}.
 \]
-Prior work in the atlas identified top-coefficient failures ($\rho(N) < 1$) at $N \in \{58, 59, 63, 64, 65, 74\}$, followed by an unbroken streak of passes across $75 \le N \le 92$ (with rows $87\dots 92$ previously coming from a single C++/OpenMP implementation, tracked as open issue OI24).
+Prior work in the atlas identified top-coefficient failures ($\rho(N) < 1$) at $N \in \{58, 59, 63, 64, 65, 74\}$, followed by an unbroken streak of passes across $75 \le N \le 92$ (with rows $87 \le N \le 92$ previously coming from a single C++/OpenMP implementation, tracked as open issue OI24).
 
 To close OI24 and probe Q9 beyond $N=100$, we implemented an independent 24-thread Rust~1.94.1 \texttt{u128} bit-reversal counter (\texttt{lab/neon\_frontier\_chain/logconcavity\_rust.rs}) that computes all newly forbidden targets $\{2x - y : y \in S\}$ upon adding $x$ via a single \texttt{u128} shift of the bit-reversed selection mask, cross-checked against the independent multithreaded Zig~0.17.1 counter (\texttt{lab/logconcavity\_zig/lc\_counter.zig}). Both counters pass mandatory brute-force ($N \le 16$) and OEIS~A334187 ($N \in \{58,59,63,74\}$) self-checks on every execution.
 
 \begin{theorem}[Closing OI24 and New Top-Coefficient Failure at $N=104$, \texttt{computer-assisted}]
 \label{thm:lc104}
-For every $N \in \{87, 88, \dots, 100\}$, the exact counts $(T(N, r-2), T(N, r-1), T(N, r))$ match digit-for-digit across independent Rust~1.94.1 and Zig~0.17.1 implementations (and Neon's OpenMP counter for $87\dots 92$) and satisfy $\rho(N) > 1$. At the jump point $N = 104$ ($r_3(104) = 28$), both independent counters agree exactly on
+For every $N \in \{87, 88, \dots, 100\}$, the exact counts $(T(N, r-2), T(N, r-1), T(N, r))$ match digit-for-digit across independent Rust~1.94.1 and Zig~0.17.1 implementations (and Neon's OpenMP counter for $87 \le N \le 92$) and satisfy $\rho(N) > 1$. At the jump point $N = 104$ ($r_3(104) = 28$), both independent counters agree exactly on
 \[
   T(104, 26) = 76{,}618, \qquad T(104, 27) = 268, \qquad T(104, 28) = 1, \qquad T(104, >28) = 0,
 \]
@@ -219,7 +219,7 @@ Table~\ref{tab:lc} displays the complete dual-verified frontier table from $N=87
 \begin{table}[ht]
 \centering
 \small
-\caption{Exact dual-verified (Rust~1.94.1 + Zig~0.17.1) top-tail counts for $N=87\dots 100$ and the new failure at $N=104$.}
+\caption{Exact dual-verified (Rust~1.94.1 + Zig~0.17.1) top-tail counts for $87 \le N \le 100$ and the new failure at $N=104$.}
 \label{tab:lc}
 \begin{tabular}{@{}rrrrrrl@{}}
 \toprule
