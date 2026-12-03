@@ -22,7 +22,7 @@ Logarithms are natural unless written $\log_2$. "Certificate" means a file that 
 
 ## Upper and lower bounds
 
-Table A: Published frontier (sources verified via arXiv and Crossref on 30 Nov 2026; the Elsholtz–Roth abstract and Theorem 1.2 were read on 1 Dec 2026; see References). EHPS state the constant in base 2 as $2\sqrt{\log_2(24/7)}\approx2.666539$ in $2^{-(C+o(1))\sqrt{\log_2 N}}$; since $2^{-C\sqrt{\log_2 N}}=\exp(-C\sqrt{\log 2}\,\sqrt{\log N})$, a base-2 constant $C$ corresponds to the natural-log constant $C\sqrt{\log 2}$, here $2\sqrt{\log(24/7)}\approx2.220039$. Mixing the two conventions is the source of several errors listed in §8.
+Table A: Published frontier (sources verified via arXiv and Crossref on 30 November 2026; the Elsholtz–Roth abstract and Theorem 1.2 were read on 1 December 2026; see References). EHPS state the constant in base 2 as $2\sqrt{\log_2(24/7)}\approx2.666539$ in $2^{-(C+o(1))\sqrt{\log_2 N}}$; since $2^{-C\sqrt{\log_2 N}}=\exp(-C\sqrt{\log 2}\,\sqrt{\log N})$, a base-2 constant $C$ corresponds to the natural-log constant $C\sqrt{\log 2}$, here $2\sqrt{\log(24/7)}\approx2.220039$. Mixing the two conventions is the source of several errors listed in §8.
 
 | $k$ | lower bound (construction) | upper bound |
 |---|---|---|
@@ -54,4 +54,4 @@ Even a limit $e_3(N)\to1/2$ would leave open the finer question of whether $G_3(
 
 ## Exact finite data in the literature
 
-The OEIS holds the most relevant exact data, and several seats initially claimed as new values that were already there (§8.1). The relevant sequences, verified on 30 Nov 2026: A003002 ($r_3(n)$, b-file to $n=211$), A003003 ($r_4$), A051013 (number of 3-AP-free subsets, to $n=80$), A262347 (number of maximum 3-AP-free subsets, to $n=140$), A304884 (cyclic $\operatorname{cap}_3(\mathbb{Z}_n)$), and A334187 (the full triangle $T(n,k)$ of $k$-element 3-AP-free subsets of $[n]$, rows $n\le70$ by Cariboni, rows $\le40$ by Heinz). Raff and Zeilberger [@raffzeilberger2009] tabulated bounded-difference densities $\beta_k(D)$ for $k=3$ up to $D=17$, $k=4$ up to $D=8$, $k=5$ up to $D=5$ and $k=6$ up to $D=4$. Ergezer [@ergezer2026] reports $r_3(212)\in\{43,44\}$.
+The OEIS holds the most relevant exact data, and several seats initially claimed as new values that were already there (§8.1). The relevant sequences, verified on 30 November 2026: A003002 ($r_3(n)$, b-file to $n=211$), A003003 ($r_4$), A051013 (number of 3-AP-free subsets, to $n=80$), A262347 (number of maximum 3-AP-free subsets, to $n=140$), A304884 (cyclic $\operatorname{cap}_3(\mathbb{Z}_n)$), and A334187 (the full triangle $T(n,k)$ of $k$-element 3-AP-free subsets of $[n]$, rows $n\le70$ by Cariboni, rows $\le40$ by Heinz). Raff and Zeilberger [@raffzeilberger2009] tabulated bounded-difference densities $\beta_k(D)$ for $k=3$ up to $D=17$, $k=4$ up to $D=8$, $k=5$ up to $D=5$ and $k=6$ up to $D=4$. Ergezer [@ergezer2026] reports $r_3(212)\in\{43,44\}$.

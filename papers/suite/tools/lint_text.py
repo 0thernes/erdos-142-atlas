@@ -25,6 +25,10 @@ RULES = [
     ("subscript outside math", re.compile(r"\b(?:r|beta|f|alpha|SA|L)_\{?[0-9kKDNmj]")),
     ("ASCII Greek", re.compile(r"\b(?:beta|alpha|theta|delta|sigma)\((?:\d|[kDN])")),
 ]
+SOURCE_PROSE_RULES = [
+    ("abbreviated versus in prose (write 'versus')", re.compile(r"\bvs\.?(?=\s|$|[,;:\)])")),
+    ("abbreviated iff in prose (write 'if and only if')", re.compile(r"\biff\b")),
+]
 
 ROOT = SUITE.parents[1]
 MATH_RULES = [
@@ -32,6 +36,8 @@ MATH_RULES = [
     ("function name without backslash in math", re.compile(r"(?<![\\a-zA-Z])(?:log|exp|lim|liminf|limsup|inf|sup|max|min)(?![a-zA-Z])")),
     ("\\ln in math (notation: \\log is natural)", re.compile(r"\\ln(?![a-zA-Z])")),
     ("ambiguous multi-digit log base (write \\log_{b} x)", re.compile(r"\\log_[0-9][0-9]")),
+    ("unbraced math font macro (use \\mathcal{X}/\\mathbb{X})", re.compile(r"\\math(?:bb|cal|frak|rm|bf)\s+[A-Za-z]")),
+    ("ASCII double-dot range in math (use \\text{--} or \\dots)", re.compile(r"(?<!\.)\.\.(?!\.)")),
 ]
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 PLAIN_RULES = [
@@ -77,6 +83,8 @@ def lint(paths, profile="paper"):
                 for m in rx.finditer(s): hit(name, s, m)
             if profile == "paper" and not str(rel).startswith("generated"):
                 for m in SUBSCRIPT[1].finditer(s): hit(SUBSCRIPT[0], s, m)
+                for name, rx in SOURCE_PROSE_RULES:
+                    for m in rx.finditer(s): hit(name, s, m)
             nocode = re.sub(r"`[^`]*`", " ", line)
             if len(re.findall(r"(?<!\\)\$", nocode)) % 2:
                 hits.append((rel, n, "odd number of $", nocode[:60].strip()))

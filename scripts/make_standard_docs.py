@@ -327,7 +327,7 @@ DOCS["docs/operations.md"] = """# Operations for the Erdős #142 atlas
 - **Derived data:** lab/out/, white-paper/ and outputs/ are regenerated, never edited by
   hand.
 - **Checksums:** MANIFEST.sha256 and RELEASE_MANIFEST.sha256 hash the committed
-  (LF-normalised) content, so they verify on a fresh clone. data/MANIFEST.sha256 covers
+  (LF-normalized) content, so they verify on a fresh clone. data/MANIFEST.sha256 covers
   the tracked data files.
 - **Offsite mirror:** the GitHub remote 0thernes/erdos-142-atlas is the offsite mirror
   of this bundle; the white-paper bundle is also mirrored as a release bundle so the pack

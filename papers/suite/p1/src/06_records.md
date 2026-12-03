@@ -76,7 +76,7 @@ Table 3: exact values and counts, with the published range for comparison.
 |---|---|---|---|
 | $r_k(N)$, finite | 312 DRAT proofs (Grok): $k=3$ to $N=77$, $k=4$ to 67, $k=5$ to 102, $k=6$ to 80; 110 Verified-LRAT proofs (`neon4-dossier/sat/`); default-CI Lean 4.35.0 exact tables $r_3(0\text{--}49)$ (`MaxCardBitFast48` + `GrokMaxCardBitFast49`), $r_4(0\text{--}30)$, $r_5(0\text{--}28)$, $r_6(0\text{--}29)$ + 22 LRAT-checked interval equalities (`LeanLRAT.lean`) | K + C (312 `cake_lpr` + 110 Verified-LRAT + Lean kernel, [P2, §4]) | values in A003002–A003005; the proofs are infrastructure |
 | $r_3(N)$ | Opus C solver to 152 | R (not replayed past OEIS) | A003002 to 211 |
-| $r_3(212)$ | $\{43,44\}$; 43-site model replayed (`model-replay.json`); HiGHS MILP 600 s and Dec 2 128-subproblem C&C run (`cnc-20261202/`, 0/128 cubes solved) both undecided on 44 | X | Ergezer 2026 reports the same interval |
+| $r_3(212)$ | $\{43,44\}$; 43-site model replayed (`model-replay.json`); HiGHS MILP 600 s and 2 December 2026 128-subproblem C&C run (`cnc-20261202/`, 0/128 cubes solved) both undecided on 44 | X | Ergezer 2026 reports the same interval |
 | spot values | $r_3(100)=27$, $r_3(150)=35$, $r_3(211)=43$ | R (OEIS) | A003002 |
 | $I_3(N)$ | to 52 (Neon), $I_3(60)=14{,}052{,}658{,}778$ | C | A051013 to 80 |
 | maximum-set counts | to 108 (Opus) | C | A262347 to 140 |
@@ -99,7 +99,7 @@ Table 4. Per-site values (upper bounds on the limiting density of each relaxatio
 | $\mathrm{SA}_3(H_3)$ | $[8/21,\,8/19]$ ($\approx [0.380952,\,0.421053]$, strictly below $6/13$) | $\le 17$ | `RookFolnerSA.lean` (5-kernel Lean) |
 | $\mathrm{SA}_t$ ($t\ge1$) | $\ge 2(t+1)/(t^2+3t+3)$ (general $k\ge3$: $\ge (k-1)/(t+k)$) | never $o(N)$ | `SheraliAdamsBarrier.lean`, `SheraliAdamsHierarchyBarrier.lean` (5-kernel Lean) |
 | Lasserre $L_2$ | $\ge N^{-1/3}/2$ ($\forall N\ge 1000$); $\le 0.400$ ($N=28,29$); cyclic $L_2(\mathbb{Z}_p)=\operatorname{cap}_3(\mathbb{Z}_p)$ ($p\le 37$), first gap at $p=41$ | 17 | Prop. 5.14$^{a}$ (`Lasserre2Cert`, `lab/neon_spectral_sos/`) |
-| Lasserre $L_3^+$ vs $L_2^+$ | strict $4\le L_3^+(\mathbb{Z}_{13})\le 40001/10000 < 40859/10000\le L_2^+(\mathbb{Z}_{13})$ | — | `Lasserre3CyclicSOS.lean` (Lean) + Rust `i128` ($p=23,29$) |
+| Lasserre $L_3^+$ versus $L_2^+$ | strict $4\le L_3^+(\mathbb{Z}_{13})\le 40001/10000 < 40859/10000\le L_2^+(\mathbb{Z}_{13})$ | — | `Lasserre3CyclicSOS.lean` (Lean) + Rust `i128` ($p=23,29$) |
 | $r_3(N)/N$ | $\to0$ | 17 ($8/17$) | Roth |
 
 $^{a}$ Lemma 5.12's restriction argument applies to $L_2$ (principal submatrices of a PSD matrix are PSD), so $L_2$ is subadditive and its limit is at most $L_2(23)/23$.
@@ -175,7 +175,7 @@ Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence po
 
 Across all indices, not just the top, the full polynomials for $N\le70$ (from A334187) are log-concave except at the top index for $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every failure lies just after an increase of $r_3$ (now including the unique-extremizer jump $N=104$, $r_3(104)=28$, $268^2=71{,}824<76{,}618$), whereas increases at $N=71$, $82$, $84$, $92$, $95$ and $100$ are followed by passes, so "failure after a step" is not a rule. The plateaus $r_3=24$ ($84\le N\le91$) and $r_3=26$ ($95\le N\le99$) pass throughout.
 
-Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right-progression terms) across all 11 abelian groups of order 64 (every partition of 6) and the Heisenberg control $H_4$ (Prop. 5.21; `lab/z64_control/order64_census.json`, `lean/Order64AbelianComplete.lean` + 8 shards, `lab/order64_lrat/` 345/345 pure-RUP LRAT proofs, `lean/Exponent4GroupBound.lean`, `lean/Z4RankObstruction.lean`, `lab/astra_heisenberg/`). **All 11 of 11 abelian optima** are exact two-sided Lean 4.35.0 kernel proofs (`Order64AbelianComplete.all_eleven_order64_abelian_exact`, `12/12` `leanchecker` DAG), alongside the infinite-dimensional sharp dichotomy $\alpha_4((\mathbb{Z}/4)^n)\le 2^{n-1}(2^n+1)$ with equality if and only if $n\in\{1,2,3\}$ (`Z4RankObstruction`), self-contained $\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$ (`HeisenbergH5`, `H5AffineCap`), infinite $D_{2n}/Q_{4n}$ 4-AP laws (`NonAbelianInfiniteAP4`: $D_{64}=26, Q_{64}=24$), and the complete 51-group order-32 non-abelian atlas (`NonAbelianOrder32Splitting`: $Q_{32}=8<9\le\alpha_3(A)$).
+Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right-progression terms) across all 11 abelian groups of order 64 (every partition of 6) and the Heisenberg control $H_4$ (Prop. 5.21; `lab/z64_control/order64_census.json`, `lean/Order64AbelianComplete.lean` + 8 shards, `lab/order64_lrat/` 345/345 pure-RUP LRAT proofs, `lean/Exponent4GroupBound.lean`, `lean/Z4RankObstruction.lean`, `lab/astra_heisenberg/`). **All 11 of 11 abelian optima** are exact two-sided Lean 4.35.0 kernel proofs (`Order64AbelianComplete.all_eleven_order64_abelian_exact`, `12/12` `leanchecker` DAG), alongside the infinite-dimensional sharp dichotomy $\alpha_4((\mathbb{Z}/4\mathbb{Z})^n)\le 2^{n-1}(2^n+1)$ with equality if and only if $n\in\{1,2,3\}$ (`Z4RankObstruction`), self-contained $\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$ (`HeisenbergH5`, `H5AffineCap`), infinite $D_{2n}/Q_{4n}$ 4-AP laws (`NonAbelianInfiniteAP4`: $D_{64}=26, Q_{64}=24$), and the complete 51-group order-32 non-abelian atlas (`NonAbelianOrder32Splitting`: $Q_{32}=8<9\le\alpha_3(A)$).
 
 | group | 4-APs | max | status |
 |---|---:|---:|---|
@@ -183,10 +183,10 @@ Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right
 | $\mathbb{Z}_2^4\times\mathbb{Z}_4$ | 256 | 48 | K (`Order64Abelian.exact_Z2_4xZ4`) + RUP($\mathbb{Z}_4\le3$) |
 | $\mathbb{Z}_2^3\times\mathbb{Z}_8$ | 1,152 | 40 | K (`Order64Abelian.exact_Z2_3xZ8`) + RUP($\mathbb{Z}_8\le5$) |
 | $\mathbb{Z}_2^2\times\mathbb{Z}_4^2$ | 384 | 40 | K (`Order64Abelian.exact_Z2_2xZ4_2`) + RUP($\mathbb{Z}_4^2\le10$) |
-| $(\mathbb{Z}/4)^3$ | 448 | 36 | K (`Exponent4GroupBound.exact_Z4xZ4xZ4`, zero-search) + C (CaDiCaL SAT, Grok HiGHS) |
+| $(\mathbb{Z}/4\mathbb{Z})^3$ | 448 | 36 | K (`Exponent4GroupBound.exact_Z4xZ4xZ4`, zero-search) + C (CaDiCaL SAT, Grok HiGHS) |
 | $\mathbb{Z}_2^2\times\mathbb{Z}_{16}$ | 1,600 | 32 | K (`Order64Abelian.exact_Z2_2xZ16`) + RUP($\mathbb{Z}_{16}\le8$) |
 | $\mathbb{Z}_2\times\mathbb{Z}_4\times\mathbb{Z}_8$ | 1,216 | 32 | K (`Order64LRAT.exact_Z2xZ4xZ8`, `Order64AbelianExt.exact_Z2xZ4xZ8`) + C (RUP, Grok HiGHS) |
-| $(\mathbb{Z}/8)^2$ | 1,632 | 28 | K (`Order64AbelianComplete.exact_Z8xZ8`) + C (pure-RUP LRAT, Astra/independent C++20, Grok HiGHS) |
+| $(\mathbb{Z}/8\mathbb{Z})^2$ | 1,632 | 28 | K (`Order64AbelianComplete.exact_Z8xZ8`) + C (pure-RUP LRAT, Astra/independent C++20, Grok HiGHS) |
 | $\mathbb{Z}_2\times\mathbb{Z}_{32}$ | 1,824 | 26 | K (`Order64LRAT.exact_Z2xZ32`, `Order64AbelianExt.exact_Z2xZ32`) + C (RUP($\mathbb{Z}_{32}\le13$)) |
 | $\mathbb{Z}_4\times\mathbb{Z}_{16}$ | 1,632 | 26 | K (`Order64AbelianComplete.exact_Z4xZ16`) + C (pure-RUP LRAT, orthogonal C++20 parity splits) |
 | $\mathbb{Z}_{64}$ | 1,936 | 24 | K (`Order64AbelianComplete.exact_Z64`) + C (pure-RUP LRAT, C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb{Z}_{32})$ RUP) |

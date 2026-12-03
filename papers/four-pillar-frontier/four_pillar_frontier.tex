@@ -131,7 +131,7 @@ When a central extremal problem resists direct asymptotic resolution, concrete s
 
 \node[pillar, below=0.5cm of B] (D) {%
   \textbf{\color{AccentBlue}Pillar D: Exact 4-AP Saturation (Q10)}\\
-  Universal $N\le |S|^2$ ($k\ge 4$) vs.\ $2N\le 3|S|^2-|S|$ ($k=3$);\\
+  Universal $N\le |S|^2$ ($k\ge 4$) versus $2N\le 3|S|^2-|S|$ ($k=3$);\\
   \code{LeanLRAT} $s_4(1\text{--}22)$, palindrome $N=33$, census $s_4(1\text{--}46)$\\
   \emph{6 Lean modules + Zig 0.17.0 (30/30 LRAT, 6.04M hints)}};
 
@@ -339,7 +339,7 @@ In \code{lean/AvoiderEnforcerK4Base.lean} and \code{AvoiderEnforcerOscillation.l
 \end{enumerate}
 \end{theorem}
 
-\noindent\textbf{Dual Clean-Room Closure of $N = 16$ (\textsc{verified}).}
+\noindent\textbf{Dual Clean-Room Closure of $N = 16$ ({\normalfont\scshape verified}).}
 Both our independent Zig 0.17.0 verifier (\code{lab/maker_breaker_k4/verify_mb4.zig}, 26/26 checks passed) and our C++20 alpha-beta solver (\code{mb_k4_solver.cpp}, \code{min_ae16.cpp}) certify $\mathsf{EnforcerWins}(16, 4, \mathrm{AF})$ (and $\mathsf{EnforcerWins}(17, 4, \mathrm{EF})$), extracting a minimized 31,729-node canonical winning strategy DAG archived in \code{lab/maker_breaker_k4/ae16_min_dag.json}. Because a 31,729-node DAG exceeds our single-file kernel compile budget, Theorem~\ref{thm:B4}(3) remains explicitly conditional in Lean while $N = 16$ is recorded as dual-language \textsc{verified} (Figure~\ref{fig:ae}).
 
 \begin{figure}[htbp]
@@ -492,10 +492,10 @@ C.5 & \texttt{\#9}  \code{NA_Z8_D2} & No  & $(1,7,24,0,0,0)$  & \textbf{10} & 18
 C.5 & \texttt{\#7}  $C_4\times C_4\times C_2$ & Yes & $(1,7,24,0,0,0)$  & \textbf{12} & 20 & \code{LeanLRAT} (CaDiCaL) \\
 C.5 & \texttt{\#36} \code{NA_Z8_D2} & No  & $(1,7,24,0,0,0)$  & \textbf{16} & 20 & Exact witness (size 16) \\
 \midrule
-C.6 & \texttt{\#38} \code{NA_Z4_D4} vs.\ \texttt{\#33} $C_4\times C_2^3$ & N/Y & $(1,15,16,0,0,0)$ & 16 / 16 & $\mathbf{20} < \mathbf{24}$ & \code{PackEngine32} (5.51 s) \\
-C.6 & \texttt{\#12} \code{NA_Z8_D2} vs.\ \texttt{\#8} $C_8\times C_4$ & N/Y & $(1,3,12,16,0,0)$ & 9 / 9   & $\mathbf{17} > \mathbf{16}$ & \code{PackEngine32} (13.64 s) \\
+C.6 & \texttt{\#38} \code{NA_Z4_D4} versus \texttt{\#33} $C_4\times C_2^3$ & N/Y & $(1,15,16,0,0,0)$ & 16 / 16 & $\mathbf{20} < \mathbf{24}$ & \code{PackEngine32} (5.51 s) \\
+C.6 & \texttt{\#12} \code{NA_Z8_D2} versus \texttt{\#8} $C_8\times C_4$ & N/Y & $(1,3,12,16,0,0)$ & 9 / 9   & $\mathbf{17} > \mathbf{16}$ & \code{PackEngine32} (13.64 s) \\
 \midrule
-C.7 & \texttt{\#51} $2_-^{1+4}$ vs.\ \texttt{\#50} \code{NA_Z2_D4} & N/N & $(1,11,20,0,0,0)$ & 16 / 16 & $\mathbf{18} < \mathbf{20}$ & \code{LeanLRAT} + tamper \\
+C.7 & \texttt{\#51} $2_-^{1+4}$ versus \texttt{\#50} \code{NA_Z2_D4} & N/N & $(1,11,20,0,0,0)$ & 16 / 16 & $\mathbf{18} < \mathbf{20}$ & \code{LeanLRAT} + tamper \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -548,7 +548,7 @@ In \code{lean/SaturationK4Exact.lean}:
 \end{enumerate}
 \end{theorem}
 
-\noindent\textbf{Independent Zig 0.17.0 Verification (\textsc{verified}).}
+\noindent\textbf{Independent Zig 0.17.0 Verification ({\normalfont\scshape verified}).}
 Our clean-room Zig 0.17.0 verifier (\code{lab/saturation_k4/verify_s4.zig}, verbatim SHA-256 receipt \code{s4_lrat_zig_receipt.txt}) independently verifies all 46/46 maximal 4-AP-free witnesses ($1 \le N \le 46$), the $N = 33$ palindrome, all 30/30 native CaDiCaL LRAT UNSAT proofs for $4 \le N \le 33$ ($\approx 6.04 \times 10^6$ hints), and two negative tamper controls (non-maximal witness rejection and cross-instance $N = 22$ LRAT on $N = 23$ CNF rejection).
 
 \begin{table}[htbp]
@@ -697,7 +697,7 @@ Table~\ref{tab:s4} exhibits repeated 6-point plateaus through $N = 45$. Extendin
   \end{quote}
   \item \textbf{AI-Contribution Statement \& CRediT Roles:} Alexander Stephen Donahue (human author; zero AI authors) performed conceptualization, problem selection, verification architecture, methodology direction, adversarial audit review, and final publication responsibility. AI coding and theorem-proving assistants (including Antigravity / Gemini, OpenCode, Claude, and Codex lanes documented in the repository atlas) assisted with software synthesis, certificate search, Lean 4 proof engineering, and LaTeX drafting under strict multi-kernel and multi-language falsification gates.
   \item \textbf{Conflict of Interest \& Funding:} The author declares no competing financial or institutional interests and received no external funding. No corporate entity is claimed.
-  \item \textbf{Licensing \& Third-Party Attribution:} Repository source code is licensed under Apache-2.0; prose and mathematical documentation are licensed under CC BY 4.0. Integer sequence references from OEIS (\code{A003002}, \code{A304884}) remain attributed under OEIS's CC BY-SA 4.0 terms~\cite{oeis}.
+  \item \textbf{Licensing \& Third-Party Attribution:} All repository source code, proofs, figures, and manuscript prose are licensed under Apache-2.0 (see repository \texttt{LICENSE} and \texttt{NOTICE}). Integer sequence references from OEIS (\code{A003002}, \code{A304884}) remain attributed under OEIS's CC BY-SA 4.0 terms~\cite{oeis}.
   \item \textbf{Data, Checksums, \& Corrections Policy:} All 27 Lean files, 6 verifier source files, JSON certificates, and SHA-256 receipts (\code{lab/out/four_pillar_six_kernel_receipt.txt}, \code{lab/saturation_k4/s4_lrat_zig_receipt.txt}) are archived in the public repository. Post-release errata are logged permanently in \code{docs/ERRATA.md} and \code{CHANGELOG.md}.
 \end{itemize}
 

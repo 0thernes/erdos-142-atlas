@@ -78,7 +78,7 @@ EXPLICIT = {
     "RESEARCH_ROUTES.md": ("evidence", "the prior research routes note"),
     "HYPOTHESES.md": ("register", "the hypotheses T1-T5, O-C1, D1/D2 and the conjectures"),
     "PROGRAMS.md": ("register", "the research programs with first experiments and value of information"),
-    "FORMALIZATION.md": ("register", "the formalisation audit: vacuity, bugs, statement status"),
+    "FORMALIZATION.md": ("register", "the formalization audit: vacuity, bugs, statement status"),
     "MYTHS.md": ("register", "the misreadings the atlas corrects"),
     "SOURCES.md": ("register", "the source spine with dates, tiers and links"),
     "CROSS_MODEL.md": ("register", "the cross-model dedupe register"),

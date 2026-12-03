@@ -35,7 +35,25 @@ class PagesTests(unittest.TestCase):
                          ["Group", "Four terms", "Five terms"])
         self.assertEqual([[c.text.split()[0] for c in row.findall("td")]
                           for row in table.findall("./tbody/tr")],
-                         [["36/64", "64/64"], ["32/64", "48/64"]])
+                         [["36/64", "64/64"], ["36/64", "64/64"], ["36/64", "64/64"],
+                          ["34/64", "64/64"], ["32/64", "48/64"], ["28/64", "64/64"]])
+
+    def test_rendered_pages_have_no_raw_latex_or_stray_backticks(self):
+        import re
+        import build_site
+
+        main, _, _ = build_site.build()
+        pages = {"index.html": main, **build_site.companion_pages()}
+        raw_rx = re.compile(r"(?:\^\{|\_\{|H_4=|s_4\(|43\^t|20\^t|(?<![A-Za-z0-9_])r_k\(N\)|`[^`<]*`)")
+        for name, doc in pages.items():
+            with self.subTest(page=name):
+                body = doc.split("<body", 1)[1]
+                body = re.sub(r"<code\b[^>]*>.*?</code>", " ", body, flags=re.S)
+                body = re.sub(r"<style\b[^>]*>.*?</style>", " ", body, flags=re.S)
+                body = re.sub(r"<script\b[^>]*>.*?</script>", " ", body, flags=re.S)
+                body = re.sub(r"<[^>]+>", " ", body)
+                hits = raw_rx.findall(body)
+                self.assertEqual(hits, [], f"Raw unrendered math or backticks in {name}: {hits[:8]}")
 
     def test_public_credit_and_evidence(self):
         import build_site

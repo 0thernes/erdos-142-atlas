@@ -203,7 +203,7 @@ In P1 Proposition 5.21, the order-64 abelian 4-AP-free census spans from $\alpha
 \subsection{Universal Squaring-Fiber Double Counting (\texttt{lean/Exponent4GroupBound.lean})}
 
 \begin{theorem}[Universal Exponent-4 Abelian Upper Bound — \texttt{exponent4\_abelian\_upper}]
-Let $G$ be any finite abelian group of exponent dividing $4$ (i.e., $g^4 = 1$ for all $g \in G$), and let $G[2] = \{h \in G : h^2 = 1\}$ be its $2$-torsion subgroup. Then every $4$-distinct-term arithmetic-progression-free subset $S \subseteq G$ satisfies
+Let $G$ be any finite abelian group of exponent dividing $4$ (that is, $g^4 = 1$ for all $g \in G$), and let $G[2] = \{h \in G : h^2 = 1\}$ be its $2$-torsion subgroup. Then every $4$-distinct-term arithmetic-progression-free subset $S \subseteq G$ satisfies
 \[
   2\,|S| \;\le\; |G| + |G[2]|.
 \]
@@ -239,7 +239,7 @@ Equality holds \textbf{if and only if} $n \in \{1, 2, 3\}$ ($\alpha_4 = 3, 10, 3
 \[
   \alpha_4\!\left((\Z/4\Z)^n\right) \;<\; 2^{n-1}(2^n + 1),
 \]
-i.e., $\alpha_4((\Z/4\Z)^n) \le 2^{n-1}(2^n + 1) - 1$. In particular, at order $256$, $\alpha_4((\Z/4\Z)^4) \le 135$ (\texttt{upper\_Z4Pow4\_135}).
+that is, $\alpha_4((\Z/4\Z)^n) \le 2^{n-1}(2^n + 1) - 1$. In particular, at order $256$, $\alpha_4((\Z/4\Z)^4) \le 135$ (\texttt{upper\_Z4Pow4\_135}).
 \end{theorem}
 
 \begin{proof}[Complete Proof (5-kernel formalized in \texttt{lean/Z4RankObstruction.lean})]
@@ -279,7 +279,7 @@ has domain size $2^{2^n - 2} > 2^{2n}$ and collides on distinct subsets $M_1 \ne
 gives:
 \begin{itemize}[leftmargin=1.6em,itemsep=0.1em]
   \item At $x = 1 \notin \Delta$: every term equals $1$, so $|\Delta| \equiv 0 \pmod{2}$.
-  \item At any $x_0 \in \Delta$: the $c = x_0$ term equals $0$ and the other $|\Delta|-1$ terms equal $1$, so $|\Delta| - 1 \equiv 0 \pmod{2}$, i.e., $|\Delta| \equiv 1 \pmod{2}$.
+  \item At any $x_0 \in \Delta$: the $c = x_0$ term equals $0$ and the other $|\Delta|-1$ terms equal $1$, so $|\Delta| - 1 \equiv 0 \pmod{2}$, that is, $|\Delta| \equiv 1 \pmod{2}$.
 \end{itemize}
 Contradiction! Thus no subset of size $2^{n-1}(2^n + 1)$ exists for any $n \ge 4$.
 \end{proof}
@@ -375,9 +375,9 @@ $\Z_2^4$          & 16 & 0   & 16 & 1   & 1.000000000 & 0.00000000 & 0.9994 & $0
 \end{tabular}}
 \end{table}
 
-Table~\ref{tab:moonlab} uncovers a clean structural contrast at order $16$: $\Z_4^2$ (at our Link 2 exact saturation $n=2$) exhibits an exact integer R\'enyi-2 entanglement entropy $S_2 = 3.00000000$ bits ($\mathrm{Tr}(\rho_L^2) = 1/8$ exact, reflecting the rigid choice of $1$ heavy fiber and $3$ half-cubes across the fiber cut), whereas cyclic $\Z_{16}$ displays $S_2 = 5.41503750$ bits and a $5.66\times$ larger peak QGTL susceptibility ($27.407$ vs.\ $4.842$).
+Table~\ref{tab:moonlab} uncovers a clean structural contrast at order $16$: $\Z_4^2$ (at our Link 2 exact saturation $n=2$) exhibits an exact integer R\'enyi-2 entanglement entropy $S_2 = 3.00000000$ bits ($\mathrm{Tr}(\rho_L^2) = 1/8$ exact, reflecting the rigid choice of $1$ heavy fiber and $3$ half-cubes across the fiber cut), whereas cyclic $\Z_{16}$ displays $S_2 = 5.41503750$ bits and a $5.66\times$ larger peak QGTL susceptibility ($27.407$ versus $4.842$).
 
-In Part 2 of the same binary, a pre-registered 40-vs-40 simulated-annealing RCT on $(\Z/4\Z)^4$ (order 256) driven by \texttt{tsotchke/quantum\_rng} vs deterministic SplitMix64 yields $98.950 \pm 7.169$ (best $116$) vs $99.175 \pm 7.155$ (best $120$)---statistically indistinguishable ($0.14\sigma$), transparently confirming that entropy provenance aids reproducible exploration rather than proof power, while producing the exhaustively verified $120$-site witness (\texttt{EXHAUSTIVE\_4AP\_FREE=TRUE}) below our Link 2 ceiling $\le 135$.
+In Part 2 of the same binary, a pre-registered 40-versus-40 simulated-annealing RCT on $(\Z/4\Z)^4$ (order 256) driven by \texttt{tsotchke/quantum\_rng} versus deterministic SplitMix64 yields $98.950 \pm 7.169$ (best $116$) versus $99.175 \pm 7.155$ (best $120$)---statistically indistinguishable ($0.14\sigma$), transparently confirming that entropy provenance aids reproducible exploration rather than proof power, while producing the exhaustively verified $120$-site witness (\texttt{EXHAUSTIVE\_4AP\_FREE=TRUE}) below our Link 2 ceiling $\le 135$.
 
 \section{Five-Independent-Kernel Lean 4.35.0 Certification Audit}
 \label{sec:sixkernel}
@@ -411,7 +411,7 @@ Lean Module & Thms & \texttt{lean} & \texttt{lchk} & \texttt{paranoid} & \texttt
 
 \paragraph{Honest Verification Boundaries and Limitations.}
 \begin{itemize}[leftmargin=1.6em,itemsep=0.08em,topsep=2pt]
-  \item \textbf{5-kernel Lean proof-checked (unconditional):} Erratum \code{E34}, symmetric $6/13$ optimality, hypergeometric $\SA_t$ barrier, universal exponent-4 bound $2|S| \le |G|+|G[2]|$, exact $\alpha_4(\Z_4^3)=36$, infinite-dimensional $(\Z/4\Z)^n$ sharp dichotomy ($n\le 3$ vs.\ $n\ge 4$), $\alpha_4(\Z_4^4)\le 135$, uniform $k\ge 3$ lossless compression, and all five $k=6, D=7\text{--}11$ periodic Roth-escape lower witnesses.
+  \item \textbf{5-kernel Lean proof-checked (unconditional):} Erratum \code{E34}, symmetric $6/13$ optimality, hypergeometric $\SA_t$ barrier, universal exponent-4 bound $2|S| \le |G|+|G[2]|$, exact $\alpha_4(\Z_4^3)=36$, infinite-dimensional $(\Z/4\Z)^n$ sharp dichotomy ($n\le 3$ versus $n\ge 4$), $\alpha_4(\Z_4^4)\le 135$, uniform $k\ge 3$ lossless compression, and all five $k=6, D=7\text{--}11$ periodic Roth-escape lower witnesses.
   \item \textbf{Dual-language computer-assisted (bit-exact Zig + Safe Rust):} Finite upper potential closures for $\beta_6(7\text{--}11)$ ($46.72\text{M}$ edges) and \code{Five25}/\code{Triple52} cross-checks ($127.66\text{M}$ total edges), plus exhaustive verification of the $120$-site $\Z_4^4$ witness.
   \item \textbf{Threats to validity and subsequent Edition~7.10 status:} (a) Link~4 diagnostic observables (Eshkol AD, Moonlab entanglement, QGTL susceptibility, QRNG RCT) carry no proof power on $r_k(N)$ and are reported strictly as diagnostics. (b) No external human mathematician has refereed this preprint, and priority beyond cited references remains \code{priority: unverified}. (c) Two questions originally open at v0.15.0 have since been closed in Edition~7.10: Open Problem~\code{Q6} ($\lim U_{\mathrm{full}}(N)/N = 6/13$ exact in \code{SA2ExactLimit.lean} and \code{SA2ExactSixThirteenths.lean}) and all remaining order-64 abelian groups in Lean (\code{Order64AbelianComplete.lean} and \code{Order64_Z8xZ8_LRAT.lean}).
   \item \textbf{Open questions still unresolved:} (1) Erd\H{o}s \#142 itself; (2) exact value of $\alpha_4((\Z/4\Z)^4)$ inside $[120, 135]$ and asymptotic growth of the rank defect $2^{n-1}(2^n+1)-\alpha_4((\Z/4\Z)^n)$; (3) exact value of $\beta_6(11)$ inside $[13/20, 15/23]$; (4) fixed-level Lasserre/SDP integrality gap $L_t(H_3(N)) = \Omega(N)$ (SDP half of \code{Q7}).

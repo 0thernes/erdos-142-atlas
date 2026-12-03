@@ -31,6 +31,17 @@ def _tex(match: re.Match) -> str:
 
 
 def notate(text: str) -> str:
+    parts = re.split(r"(`[^`]+`)", text)
+    out = []
+    for part in parts:
+        if part.startswith("`") and part.endswith("`") and len(part) >= 2:
+            out.append("<code>%s</code>" % html.escape(part[1:-1], quote=True))
+        else:
+            out.append(_notate_prose(part))
+    return "".join(out)
+
+
+def _notate_prose(text: str) -> str:
     """Escape ``text`` and typeset its plain or inline-TeX mathematics as HTML."""
     s = html.escape(text or "", quote=True)
     s = _TEX_SPAN.sub(_tex, s)
@@ -47,7 +58,7 @@ def notate(text: str) -> str:
     s = re.sub(r"(?<![A-Za-z0-9_.])(M)_(MF|BF)" + _END, r"\1<sub>\2</sub>", s)
     s = re.sub(r"(?<![A-Za-z0-9_.])(A)_(AF|EF)" + _END, r"\1<sub>\2</sub>", s)
     s = re.sub(r"(?<![A-Za-z0-9_.\u2124])([A-Za-z\u03b1-\u03c9\u2124])_([0-9]+|[A-Za-z])" + _END, r"\1<sub>\2</sub>", s)
-    s = re.sub(r"\^\{([^{}]{1,30})\}", r"<sup>\1</sup>", s)
+    s = re.sub(r"\^\{([^{}]{1,80})\}", r"<sup>\1</sup>", s)
     s = re.sub(r"\^\(([^()]{1,30})\)", r"<sup>\1</sup>", s)
     s = re.sub(r"\^(full|[0-9]+|[a-zA-Z]|\+)" + _END, r"<sup>\1</sup>", s)
     return s

@@ -24,14 +24,14 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 | Thm 5.17(a) $s_3=\Theta(\sqrt{N})$ | **known** (Csajbók–Nagy 2025); Lean formalization new | E05 |
 | Thm 5.17(b)–(c) $k=4$ base-5 sandwich, $k\ge 4$ energy gap (`SaturationEnergyGap`), & prime-base sub-$N^{4/5}$ $s_5(43^t)\le 20^t$ (`PrimeBaseSaturation`) | priority unverified | short search only; no prior $k=5$ sub-$N^{4/5}$ saturation construction found |
 | Thm 5.18 (library bridge) | new as formalization; math trivial | — |
-| Prop. 5.19 (tautology) | known (flagged publicly by Bloom) | X post 28 Nov 2026 |
-| Prop. 5.21 (all **11/11 order-64 abelian Lean** + 345 pure-RUP LRAT, $H_4=32$, infinite $(\mathbb{Z}/4)^n$ / $D_{2n}$ / $Q_{4n}$ laws, self-contained $\alpha_4(H_5)=42$, extraspecial 2-groups, order-16 & **51-group order-32 non-abelian atlas** $Q_{32}=8<9$) | priority unverified (algebraic dichotomies, $H_5=42$, & order-32 non-abelian splitting new as far as we can tell) | $(\mathbb{Z}/4)^3=36$ is published (Elsholtz–Pach); Edel–Landjev 2010 §4.1 left the affine 0-plane question on $\mathrm{AG}(3,5)$ open; 11/11 Lean formalization, $D_{2n}/Q_{4n}$ laws, and order-32 non-abelian splitting were not found in prior tables |
+| Prop. 5.19 (tautology) | known (flagged publicly by Bloom) | X post 28 November 2026 |
+| Prop. 5.21 (all **11/11 order-64 abelian Lean** + 345 pure-RUP LRAT, $H_4=32$, infinite $(\mathbb{Z}/4\mathbb{Z})^n$ / $D_{2n}$ / $Q_{4n}$ laws, self-contained $\alpha_4(H_5)=42$, extraspecial 2-groups, order-16 & **51-group order-32 non-abelian atlas** $Q_{32}=8<9$) | priority unverified (algebraic dichotomies, $H_5=42$, & order-32 non-abelian splitting new as far as we can tell) | $(\mathbb{Z}/4\mathbb{Z})^3=36$ is published (Elsholtz–Pach); Edel–Landjev 2010 §4.1 left the affine 0-plane question on $\mathrm{AG}(3,5)$ open; 11/11 Lean formalization, $D_{2n}/Q_{4n}$ laws, and order-32 non-abelian splitting were not found in prior tables |
 | Prop. 5.22 (MB thresholds: $k=3$ `5/10`, $k=4$ `13/17` all-$N$ Lean, $k=5$ exact $M_{\mathrm{MF}}(5)=28$ + $31\le M_{\mathrm{BF}}(5)\le37$) | $k=3,4$ folklore-level; all-$N$ Lean formalizations and $k=5$ exact $28$ new as far as we can tell | no prior exact $M_{\mathrm{MF}}(5)=28$ or Lean 4 Maker–Breaker $k$-AP proofs found |
 | top-coefficient log-concavity failures, $N\le70$ | **data known** | derivable from A334187 rows $\le70$ (E16); the observation itself was not found stated |
 | rows $71\le N\le100$ (OI24 closed) + new top-coefficient failure at $N=104$ ($\rho=0.9374$) | new only as computation | beyond A334187; triple/quadruple verified across C++20, Zig 0.17, Rust 1.94 |
 | $I_3(N)$ to 60, $\operatorname{cap}_3(\mathbb{Z}_n)$, max-set counts, $r_3(N)$ | **known** | A051013, A304884, A262347, A003002 (E02–E04) |
 | $r_3(212)\in\{43,44\}$ | **known** | Ergezer 2026 |
-| Behrend vs Salem–Spencer crossover at $N=27^{11}$ | new only as computation | elementary once set up |
+| Behrend versus Salem–Spencer crossover at $N=27^{11}$ | new only as computation | elementary once set up |
 | 312 DRAT proofs for finite $r_k$ | new only as infrastructure | values known |
 
 **Summary.** The documented contributions are finite exact values in a bounded-difference model, certificates for specified relaxations, and formal-methods infrastructure. These do not establish an asymptotic equivalent for the unrestricted problem. Where the search was incomplete, priority remains unverified.

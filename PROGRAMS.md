@@ -104,7 +104,7 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 ## P11 — O-C1 staircase (VOI H, cost M)
 
 **Question.** Do the construction constants follow the `1/⌈log₂ k⌉` staircase?
-**First experiment.** Compute the best known construction size for k=3..16; fit `−log(r/N)` vs `(log N)^{1/⌈log₂ k⌉}`; test data collapse.
+**First experiment.** Compute the best known construction size for k=3..16; fit `−log(r/N)` versus `(log N)^{1/⌈log₂ k⌉}`; test data collapse.
 **Success.** A clean staircase; a candidate `c_k`.
 **Failure.** The exponent changes continuously; O-C1 is false.
 **Dependencies.** EHPS/Rankin/O'Bryant; large-N arithmetic.

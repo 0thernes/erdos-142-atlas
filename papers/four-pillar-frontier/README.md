@@ -6,8 +6,8 @@ Standalone AMS-LaTeX preprint unifying Pillars A–D of the Erdős #142 Atlas (`
 - **Release:** `v0.20.0` (Edition 8.0, December 3, 2026)
 - **Status:** Unrefereed independent preprint; Erdős Problem #142 remains **OPEN**.
 - **Source:** `four_pillar_frontier.tex` (AMS-LaTeX, Playbook v1.3 Gold Standard: Numbered Claims Ledger `C1`–`C12`, Notation/Algorithm Glossary, Limitations, CRediT & AI Disclosure, verified bibliography)
-- **Compiled PDF:** `four_pillar_frontier.pdf` (`240,777 B`, 13 pages, Tectonic 0.17.0)
-- **PDF SHA-256:** `f1d83c785fccaab74dcbd2adca8e129495886cacdfc9d5245e5128877766794c`
+- **Compiled PDF:** `four_pillar_frontier.pdf` (`240,863 B`, 13 pages, Tectonic 0.17.0)
+- **PDF SHA-256:** `f6ee7a3b60a74dd381581785226727f18d34c1c0fa2c7a8fc1fe890eac72660c`
 
 ## Deterministic Rebuild
 

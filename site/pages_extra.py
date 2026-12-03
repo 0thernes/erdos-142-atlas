@@ -135,28 +135,42 @@ def diagrams_inner(file_url) -> str:
                  + link("lab/cutoff52-64/README.md", "Cutoffs 52–64 (14/65)") + " · "
                  + link("lean/Cutoff65Plateau.lean", "Cutoffs 65–68 (14/69)") + " · "
                  + link("lean/Cutoff69Plateau.lean", "Cutoffs 69–84 (1/5)") + "</p>")
-    parts.append("<h3>Progression-free sets in two groups of order 64</h3>")
+    parts.append("<h3>Order-64 commutator rigidity staircase and progression-free sets</h3>")
     parts.append("<p>Start at a group element and repeatedly multiply on the right by a fixed step. "
-                 "Count a progression only if all its sites are distinct. Both groups use triples of "
-                 "residues modulo four. Their multiplication laws give different progressions.</p>")
-    parts.append('<table class="ladder"><caption>Maximum occupied sites out of 64</caption>'
+                 "Count a progression only if all its sites are distinct. Controlling for the element-order "
+                 "spectrum and hyperedge count isolates a strict three-tier commutator drop across "
+                 "groups of order 64, verified in zero-Mathlib Lean 4.35.0 via 23 Binary-Totalizer LRAT "
+                 "proofs (112,319 steps) and paired with the central-square decoupling control Q<sub>8</sub> × Q<sub>8</sub>.</p>")
+    parts.append('<table class="ladder"><caption>Order-64 Commutator Rigidity Staircase and decoupling control (maximum occupied sites out of 64)</caption>'
                  '<thead><tr><th scope="col">Group</th><th scope="col">Four terms</th>'
                  '<th scope="col">Five terms</th></tr></thead><tbody>'
                  '<tr><th scope="row">(ℤ/4ℤ)³</th><td>36/64 (proof-checked, Exponent4GroupBound)</td>'
                  '<td>64/64 (proof-checked)</td></tr>'
-                 '<tr><th scope="row">Heisenberg H₄</th><td>32/64 (proof-checked, Order64CommutatorStaircase)</td>'
-                 '<td>48/64 (proof-checked)</td></tr></tbody></table>')
-    parts.append("<p>In the abelian group every step returns to its start within four moves; the "
+                 '<tr><th scope="row">H₄⁽²⁾ (448 hyperedges)</th><td>36/64 (proof-checked, Order64H4HalfLRAT)</td>'
+                 '<td>64/64 (exponent 4)</td></tr>'
+                 '<tr><th scope="row">ℤ₂ × Q₈ × ℤ₄ (448 hyperedges)</th><td>36/64 (proof-checked, Staircase64Q8Z4Z2)</td>'
+                 '<td>64/64 (exponent 4)</td></tr>'
+                 '<tr><th scope="row">Twist2 (448 hyperedges)</th><td>34/64 (proof-checked, Order64Twist2LRAT)</td>'
+                 '<td>64/64 (exponent 4)</td></tr>'
+                 '<tr><th scope="row">Heisenberg H₄ (832 hyperedges)</th><td>32/64 (proof-checked, Order64H4LRAT)</td>'
+                 '<td>48/64 (proof-checked)</td></tr>'
+                 '<tr><th scope="row">Q₈ × Q₈ (control, 448 hyperedges)</th><td>28/64 (computer-assisted, 412,676 LRAT steps)</td>'
+                 '<td>64/64 (exponent 4)</td></tr></tbody></table>')
+    parts.append("<p>In the abelian group (ℤ/4ℤ)³ every step returns to its start within four moves; the "
                  "zero-search theorem 2|S| ≤ |G| + |G[2]| closes (ℤ/4ℤ)³ = 36 and extends to the "
                  "infinite-dimensional sharp phase transition on (ℤ/4ℤ)ⁿ (equality if and only if n ≤ 3), while "
                  "Order64AbelianComplete closes all 11/11 order-64 abelian groups in zero-Mathlib Lean "
-                 "cross-checked by 345/345 pure-RUP LRAT proofs. "
-                 "In the Heisenberg group a step of order eight partitions the group into eight "
-                 "cycles. Each cycle allows at most six occupied sites, and a 48-site set attains the bound; "
-                 "at modulus five, α₄(H₅) = m₃(AG(3,5)) = 42 is closed self-contained, while infinite "
-                 "dihedral/quaternion laws (D₂ₙ, Q₄ₙ) and the complete 51-group order-32 non-abelian atlas "
-                 "(Q₃₂ = 8 &lt; 9 ≤ α₃(A)) separate abelian from non-abelian optima. "
-                 + link("lab/astra_heisenberg/README.md", "Four-term proof and computation") + " · "
+                 "cross-checked by 345/345 pure-RUP LRAT proofs and independent Order64_Z8xZ8_LRAT. "
+                 "Order64CommutatorStaircase separates the exponent-8 confounder in H₄ by matching "
+                 "spectrum (1,7,56,0) and 448 hyperedges across the first four staircase groups "
+                 "(36 = 36 = 36 &gt; 34 &gt; 32), while Q₈ × Q₈ = 28 decouples commutator drop from "
+                 "cyclic-order expansion. In the Heisenberg group H₄ a step of order eight partitions "
+                 "the group into eight cycles of length eight, yielding α₅(H₄) = 48; at modulus five, "
+                 "α₄(H₅) = m₃(AG(3,5)) = 42 is closed self-contained, while infinite dihedral/quaternion "
+                 "laws (D₂ₙ, Q₄ₙ) and the complete 14-group order-16 and 51-group order-32 non-abelian "
+                 "atlases (Q₃₂ = 8 &lt; 9 ≤ α₃(A)) separate abelian from non-abelian optima. "
+                 + link("lean/Order64CommutatorStaircase.lean", "Order-64 Commutator Staircase Lean") + " · "
+                 + link("papers/nonabelian_staircase/erdos142_commutator_staircase.pdf", "Staircase Monograph PDF") + " · "
                  + link("lean/Order64AbelianComplete.lean", "Complete 11/11 order-64 abelian Lean") + " · "
                  + link("lab/order64_lrat/README.md", "345/345 pure-RUP LRAT proofs") + " · "
                  + link("lean/Z4RankObstruction.lean", "Infinite (ℤ/4ℤ)ⁿ dichotomy") + " · "

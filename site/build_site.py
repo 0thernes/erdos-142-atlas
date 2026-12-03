@@ -96,7 +96,7 @@ SUB_MULTI = re.compile(
 SUB_SIMPLE = re.compile(
     r"(?<![A-Za-z0-9_\u0370-\u03FF\u2124])([A-Za-z\u0391-\u03A9\u03B1-\u03C9\u2124])_([A-Za-z0-9\u221E])(?![A-Za-z0-9_])")
 LOG_SUB = re.compile(r"\blog_(\d+)")
-SUP_BRACE = re.compile(r"\^\{([^{}]{1,40})\}")
+SUP_BRACE = re.compile(r"\^\{([^{}]{1,80})\}")
 SUP_SIMPLE = re.compile(r"\^([\u2212-]?(?:\d+(?:\.\d+)?|[A-Za-z])|\+)")
 
 
@@ -629,6 +629,17 @@ def page_papers() -> str:
                      SITE_URL + "papers.html")
 
 
+def _prose_with_code(chunk: str) -> str:
+    parts = re.split(r"(`[^`]+`)", chunk)
+    out = []
+    for part in parts:
+        if part.startswith("`") and part.endswith("`") and len(part) >= 2:
+            out.append("<code>%s</code>" % esc(part[1:-1]))
+        else:
+            out.append(esc(part))
+    return "".join(out)
+
+
 def coverage_prose(text: str) -> str:
     """Render the coverage ledger's inline TeX. A literal dollar is written as \\$."""
     parts = re.split(r"(?<!\\)\$", text)
@@ -636,7 +647,7 @@ def coverage_prose(text: str) -> str:
         raise ValueError(f"Unclosed math delimiter in coverage ledger: {text}")
     return "".join(
         mathml(part, display="inline") if index % 2
-        else typeset(esc(part.replace(r"\$", "$")))
+        else typeset(_prose_with_code(part.replace(r"\$", "$")))
         for index, part in enumerate(parts)
     )
 
@@ -787,14 +798,14 @@ def page_atlas() -> str:
 
 
 def page_diagrams() -> str:
-    body = companion_body("Diagrams", "diagrams.html", period35_figure(ROOT, file_url) + diagrams_inner(file_url))
+    body = companion_body("Diagrams", "diagrams.html", period35_figure(ROOT, file_url) + typeset(diagrams_inner(file_url)))
     return wrap_page("Diagrams \u00b7 Erd\u0151s #142 Atlas", body,
                      "Live diagrams of the Erd\u0151s #142 Atlas registers.",
                      SITE_URL + "diagrams.html")
 
 
 def page_principles() -> str:
-    body = companion_body("Principles", "principles.html", principles_inner())
+    body = companion_body("Principles", "principles.html", typeset(principles_inner()))
     return wrap_page("Principles \u00b7 Erd\u0151s #142 Atlas", body,
                      "The operating principles of the Erd\u0151s #142 Atlas.",
                      SITE_URL + "principles.html")
@@ -974,10 +985,10 @@ def build(variant: str = "index"):
             for i, (cid, title, inner) in enumerate(current, 1))
         article = (
             '<p class="part" id="part-i">Part I \u00b7 Current status, generated from the registers at this revision</p>\n'
-            + part_one
+            + typeset(part_one)
             + '<p class="part" id="part-ii">Part II \u00b7 The 30 November 2026 narrative, kept as written with dated updates</p>\n'
             + '<h2 id="h-narrative-title">' + h1_html + '</h2>\n<p class="status">' + status_html + "</p>\n"
-            + synthesis_html(ROOT, file_url) + "\n" + body_html)
+            + typeset(synthesis_html(ROOT, file_url)) + "\n" + body_html)
         masthead = """<header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1 id="page-heading" tabindex="-1">%(title)s</h1>
@@ -993,7 +1004,7 @@ def build(variant: str = "index"):
                      "counts, and the work of every contributing system." % esc(EDITION)),
         }
     else:
-        article = synthesis_html(ROOT, file_url) + "\n" + body_html
+        article = typeset(synthesis_html(ROOT, file_url)) + "\n" + body_html
         masthead = """<header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1 id="page-heading" tabindex="-1">%(h1)s</h1>

@@ -224,5 +224,15 @@ class MonographIntegrityTests(unittest.TestCase):
         self.assertEqual((width, height), (1280, 640))
 
 
+    def test_15_all_seven_monographs_have_apache2_and_readme(self):
+        apache_rx = re.compile(r"Apache(?:[- ]License[~ ]|-)2\.0")
+        for tex_rel, _ in MONOGRAPHS:
+            tex_path = ROOT / tex_rel
+            txt = tex_path.read_text(encoding="utf-8")
+            self.assertIsNotNone(apache_rx.search(txt), f"{tex_rel}: missing Apache-2.0 repository license notice")
+            readme = tex_path.parent / "README.md"
+            self.assertTrue(readme.exists(), f"Missing monograph README: {readme.relative_to(ROOT)}")
+
+
 if __name__ == "__main__":
     unittest.main()

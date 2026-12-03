@@ -191,7 +191,7 @@ Formalized as \code{SA2ExactLimit.sa2Full_exact_limit_6_over_13}. The full Round
 \item For all $N \in \N$, there exists a Round-$2$ feasible $(13, y)$ with $\sum_{i=0}^{N-1} y(\{i\}) = 6N$.
 \item For every $m \ge 1$ and every $N \ge 1060 \cdot 6^{3m}$, every Round-$2$ feasible $(D, y)$ on $H_3(N)$ satisfies
 \[
-  13 m \sum_{i=0}^{N-1} y(\{i\}) \;\le\; (6m + 13)\,N D, \qquad\text{i.e.,}\qquad \frac{\SA_2^{\mathrm{full}}(H_3(N))}{N} \;\le\; \frac{6}{13} + \frac{1}{m}.
+  13 m \sum_{i=0}^{N-1} y(\{i\}) \;\le\; (6m + 13)\,N D, \qquad\text{that is,}\qquad \frac{\SA_2^{\mathrm{full}}(H_3(N))}{N} \;\le\; \frac{6}{13} + \frac{1}{m}.
 \]
 \end{enumerate}
 \end{theorem}
@@ -452,7 +452,7 @@ Safe Rust~1.94.1 (\codesm{forbid(unsafe_code)}) & Q6, $W{=}19/37$, $72$ Rook pai
 \addlinespace[3pt]
 Zig~0.17.0 (\codesm{-OReleaseSafe}) & Zero-alloc $72$ Rook pairs, $\SA_2(H_4/H_5)$, $\SA_3(H_3)$, exhaustive $D_8, Q_8, D_{16}, Q_{16}$, order-$64$ caps & $2/2$ tampers rejected \\
 \addlinespace[3pt]
-C++20 / OpenMP / BMI2 & Exact $M_{\mathrm{MF}}(5)=28$; new record $M_{\mathrm{BF}}(5)\le 36$ ($1.43\times 10^9$ nodes) & Parity vs $k=4$ DAGs \\
+C++20 / OpenMP / BMI2 & Exact $M_{\mathrm{MF}}(5)=28$; new record $M_{\mathrm{BF}}(5)\le 36$ ($1.43\times 10^9$ nodes) & Parity versus $k=4$ DAGs \\
 \addlinespace[3pt]
 Eshkol~v1.3.6-evolve (LLVM) & Exact Rook recurrence + higher-order AD peak gain ($m^*=1.575284$) & Residual $3.6\times 10^{-16}$ \\
 \addlinespace[3pt]

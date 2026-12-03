@@ -69,7 +69,7 @@ In the opposite direction, we prove a universal signed carry-free base-$b$ lifti
 \smallskip
 \noindent\textbf{3. Complete $11/11$ order-$64$ abelian $4$-AP closure and co-count twin separation (\texttt{P1 Prop.~5.21}).}
 We complete the formal census of all $11$ finite abelian groups of order~$64$ by proving the final three exact maxima in pure-kernel Lean~4.35.0: $\alpha_4(\Z_{64})=24$, $\alpha_4(\Z_8\times\Z_8)=28$, and $\alpha_4(\Z_4\times\Z_{16})=26$.
-Notably, $\Z_8\times\Z_8$ and $\Z_4\times\Z_{16}$ are \emph{co-count twins} having the exact same $64$ vertices and $1{,}632$ four-term progression hyperedges, yet distinct maxima ($28$ vs.\ $26$), separated by a kernel-proved subgroup parity obstruction in $\Z_2\times\Z_{16}$ (\texttt{z2x16\_no\_7\_7}).
+Notably, $\Z_8\times\Z_8$ and $\Z_4\times\Z_{16}$ are \emph{co-count twins} having the exact same $64$ vertices and $1{,}632$ four-term progression hyperedges, yet distinct maxima ($28$ versus $26$), separated by a kernel-proved subgroup parity obstruction in $\Z_2\times\Z_{16}$ (\texttt{z2x16\_no\_7\_7}).
 All $3$ base lemmas and all $342$ canonical even-coset orbits ($345/345$ UNSAT instances, $464{,}086$ pure-RUP clause additions, $0$ RAT steps) are independently dual-verified via CaDiCaL~2.1.2 ASCII LRAT proofs checked by a standalone zero-dependency Rust RUP+RAT verifier.
 
 \smallskip
@@ -215,7 +215,7 @@ Then for every $N\ge 0$ (\texttt{sa3\_all\_rounds\_quadratic\_ladder}):
   \[
     \frac{2(t+1)}{t^2+3t+3} - \frac{2}{t+3} \;=\; \frac{2t(t+1)}{(t+3)(t^2+3t+3)} \;>\; 0.
   \]
-  \item Consequently, any Sherali--Adams round $t$ achieving density $\le p/q$ on $H_3(N)$ ($N\ge 1$) must satisfy $2(t+1)q \le p(t^2+3t+3)$, i.e., $t = \Omega(q/p)$ (\texttt{sa3\_rounds\_lower\_bound}).
+  \item Consequently, any Sherali--Adams round $t$ achieving density $\le p/q$ on $H_3(N)$ ($N\ge 1$) must satisfy $2(t+1)q \le p(t^2+3t+3)$, that is, $t = \Omega(q/p)$ (\texttt{sa3\_rounds\_lower\_bound}).
 \end{enumerate}
 \end{theorem}
 
@@ -601,7 +601,7 @@ python lab/three_pillars_audit/verify_five_kernels.py
 \textbf{Human contributions (CRediT):} Conceptualization; Methodology; Project direction; Validation oversight; Final acceptance responsibility.\\
 \textbf{AI tools used:} Google Antigravity / Gemini agentic workflows (December~2026) assisted with proof search, Lean~4.35.0 formalization, Rust/Python certificate generation and verification scripts, and manuscript drafting. All formal theorems are machine-checked by Lean~4.35.0 and independent external kernels; all SAT refutations are checked by an independent Rust LRAT verifier. No AI system is listed as an author; the human author takes full responsibility for all content.\\
 \textbf{Conflict of Interest:} The author declares no competing financial interests, institutional funding, or external sponsor influence.\\
-\textbf{Licensing:} Code and Lean formalizations are licensed under Apache-2.0; this manuscript and documentation are licensed under CC-BY-4.0; OEIS data referenced in the broader repository retains CC BY-SA 4.0 attribution.
+\textbf{Licensing:} Code and Lean formalizations are licensed under Apache-2.0; this manuscript and documentation are licensed under Apache-2.0; OEIS data referenced in the broader repository retains CC BY-SA 4.0 attribution.
 
 \begin{thebibliography}{99}
 

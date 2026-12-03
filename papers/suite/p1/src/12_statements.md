@@ -21,7 +21,7 @@
 
 **Tone.** This paper does not claim to solve or advance Erdős #142. Where it says "new", it means one of the four classes of §7.
 
-**How to cite.** Use `CITATION.cff`. To cite a specific claim, give the register identifier (e.g., GR171) and the tag.
+**How to cite.** Use `CITATION.cff`. To cite a specific claim, give the register identifier (for example, GR171) and the tag.
 
 **Corrections.** Report an error by opening an issue (the repository has a `question` issue form for this). Errata are kept in §8 of each edition, in `docs/ERRATA.md` (versioned, generated) and in the register (`class = error`), and are never deleted. Every open item, with its owner and next step, is in `grok-dossier/OPEN_ISSUES_REGISTER.md`.
 

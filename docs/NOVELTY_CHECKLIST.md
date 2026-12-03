@@ -6,9 +6,9 @@ Before **any** seat labels a computation, bound, or theorem as `"new"`, `"first"
 
 | Domain | Published / OEIS Boundary | Primary Source | What Counts as Genuinely New Past It |
 |---|---|---|---|
-| **Bounded-difference $\beta_k(D)$** | $\beta_3(1..17)$, $\beta_4(1..8)$, $\beta_5(1..5)$, $\beta_6(1..4)$ | Raff & Zeilberger (2009), [`arXiv:0907.2831v2`](https://arxiv.org/abs/0907.2831) | $\beta_3(D \ge 18)$, $\beta_4(D \ge 9)$, $\beta_5(D \ge 6)$, $\beta_6(D \ge 5)$, plus structural theorems (Roth escape at $D=12$, 81 orbit classification, scalar-marker obstruction). |
+| **Bounded-difference $\beta_k(D)$** | $\beta_3(1\text{--}17)$, $\beta_4(1\text{--}8)$, $\beta_5(1\text{--}5)$, $\beta_6(1\text{--}4)$ | Raff & Zeilberger (2009), [`arXiv:0907.2831v2`](https://arxiv.org/abs/0907.2831) | $\beta_3(D \ge 18)$, $\beta_4(D \ge 9)$, $\beta_5(D \ge 6)$, $\beta_6(D \ge 5)$, plus structural theorems (Roth escape at $D=12$, 81 orbit classification, scalar-marker obstruction). |
 | **Exact $r_k(N)$** | $r_3(\le 211)$, $r_4(\le 142)$, $r_5(\le 115)$, $r_6(\le 147)$ | OEIS `A003002`–`A003005`; Ergezer `arXiv:2606.04016` ($r_3(212) \in \{43, 44\}$) | $r_3(N \ge 212)$, independent DRAT/LRAT certifications past $N = 186$. |
-| **AP-free set count $I_3(N)$** | $N \le 80$ | OEIS `A051013` | $I_3(N \ge 81)$, or **coefficient-level** properties (e.g., $Z_N(z)$ log-concavity failure at $N=58, 59$). |
+| **AP-free set count $I_3(N)$** | $N \le 80$ | OEIS `A051013` | $I_3(N \ge 81)$, or **coefficient-level** properties (for example, $Z_N(z)$ log-concavity failure at $N=58, 59$). |
 | **Extremizer count $c_{N, r_3(N)}$** | $N \le 140$ | OEIS `A262347` | $N \ge 141$, or graph-structural properties (2-swap shattering, overlap gaps). |
 | **Cyclic Roth cap $\mathrm{cap}_3(\mathbb{Z}_n)$** | $n \le 79$ | OEIS `A304884` | $n \ge 80$. |
 | **Opposite saturation $s_3(N)$** | $s_3(N) = \Theta(\sqrt{N})$ (proved!) | Csajbók & Nagy (2024/2025), [`arXiv:2401.06283`](https://arxiv.org/abs/2401.06283) / JCTA 215, Thm 4.13 | Zero-Mathlib Lean formalization counts as **Class (E)**; **$k \ge 4$ saturation** ($s_4(N) \in [\sqrt{N}, N^{\log_5 3}]$) had no prior source located. |

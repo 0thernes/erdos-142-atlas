@@ -23,7 +23,7 @@ The canonical spellings, symbols, constants, proof-kernel conventions, and LaTeX
 | Maker–Breaker thresholds | $M_{\mathrm{MF}}(k)$, $M_{\mathrm{BF}}(k)$ | $W^*(k)$ without first-player tag | smallest $N$ where Maker forces a $k$-AP in $[N]$ (Maker-first / Breaker-first) |
 | strict Avoider–Enforcer outcomes | $A_{\mathrm{AF}}(k)$, $A_{\mathrm{EF}}(k)$ | monotone threshold | Avoider-first / Enforcer-first winners; non-monotone in $N$ with Step-2 parity monotonicity |
 | independence polynomial & tail ratio | $T(N,m)$, $\rho(N) = \frac{T(N,r_3-1)^2}{T(N,r_3-2)\,T(N,r_3)}$ | $c_m$ without $N$ | count of $m$-element 3-AP-free subsets of $[N]$ and top-coefficient log-concavity ratio ($\rho < 1$ fails) |
-| finite non-abelian benchmarks | $H_p = \mathrm{Heis}_3(\mathbb{Z}/p\mathbb{Z})$, $E_d^\pm = 2_\pm^{1+2d}$, $D_{2n}$, $Q_{4n}$, $\mathrm{Twist}_2$ | ambiguous $H_4$ vs $H_4^{(2)}$ | modulus-$p$ Heisenberg group, extraspecial 2-groups, dihedral/quaternion families, and exponent-4 commutator-rank-2 order-64 control |
+| finite non-abelian benchmarks | $H_p = \mathrm{Heis}_3(\mathbb{Z}/p\mathbb{Z})$, $E_d^\pm = 2_\pm^{1+2d}$, $D_{2n}$, $Q_{4n}$, $\mathrm{Twist}_2$ | ambiguous $H_4$ versus $H_4^{(2)}$ | modulus-$p$ Heisenberg group, extraspecial 2-groups, dihedral/quaternion families, and exponent-4 commutator-rank-2 order-64 control |
 
 Subscripts are set with `<sub>` in HTML and LaTeX subscripts inside `$...$` math spans. Unicode subscript characters appear only in plain-text prose, never inside LaTeX math delimiters.
 
@@ -63,12 +63,12 @@ A lower-bound constant quoted without its logarithmic base is an error, enforced
 | $r_{k,D}$ | O'Bryant's *polynomial* progression bound of degree at most $D$ (arXiv:0811.3057) | difference-bounded $\beta_k(D)$ (coincides only at $D=1$) |
 | “asymptotic formula” | an explicit function $g_k$ with $r_k(N)/g_k(N) \to 1$ | unconstrained existential `∃ f, r ~ f` (tautological via `f := r`) |
 | “exact” | an exact rational density or exact finite integer optimum | an unrounded decimal approximation |
-| “proved” vs “proof-checked” | `proved` = published or paper argument; `proof-checked` = Lean kernel accepted | `computer-assisted` = independent non-verified checker accepted |
-| “certified” vs “verified” | `certified` = finite certificate accepted by independent programs; `verified` = checked directly by this repository | `reported` = attributed to an external source without local re-derivation |
-| “witness” vs “certificate” | `witness` attains a lower bound; `certificate` proves an upper bound or UNSAT refutation | using a period-bounded search to claim an upper bound (MC05) |
+| “proved” versus “proof-checked” | `proved` = published or paper argument; `proof-checked` = Lean kernel accepted | `computer-assisted` = independent non-verified checker accepted |
+| “certified” versus “verified” | `certified` = finite certificate accepted by independent programs; `verified` = checked directly by this repository | `reported` = attributed to an external source without local re-derivation |
+| “witness” versus “certificate” | `witness` attains a lower bound; `certificate` proves an upper bound or UNSAT refutation | using a period-bounded search to claim an upper bound (MC05) |
 | “asymptotic” | behavior as $N \to \infty$ | finite values $N \le 211$, which do not determine the asymptotic regime |
-| $H_k(N)$ vs $H_m$ | $H_k(N)$ is the $k$-AP hypergraph on $\{1,\dots,N\}$; $H_m = \mathrm{Heis}_3(\mathbb{Z}/m\mathbb{Z})$ is the modulus-$m$ Heisenberg group of order $m^3$ | dropping the argument $(N)$ on the hypergraph or conflating $H_4$ with $H_4(N)$ |
-| $\alpha_k(G)$ vs $r_k(N)$ | $\alpha_k(G)$ is the maximum $k$-AP-free subset of a finite group $G$; $r_k(N)$ acts on integer intervals $\{1,\dots,N\}$ | conflating interval, cyclic ($\operatorname{cap}_k(\mathbb{Z}_P)$), and group maxima |
+| $H_k(N)$ versus $H_m$ | $H_k(N)$ is the $k$-AP hypergraph on $\{1,\dots,N\}$; $H_m = \mathrm{Heis}_3(\mathbb{Z}/m\mathbb{Z})$ is the modulus-$m$ Heisenberg group of order $m^3$ | dropping the argument $(N)$ on the hypergraph or conflating $H_4$ with $H_4(N)$ |
+| $\alpha_k(G)$ versus $r_k(N)$ | $\alpha_k(G)$ is the maximum $k$-AP-free subset of a finite group $G$; $r_k(N)$ acts on integer intervals $\{1,\dots,N\}$ | conflating interval, cyclic ($\operatorname{cap}_k(\mathbb{Z}_P)$), and group maxima |
 
 ## 5. Mathematical English, diacritics, punctuation, and LaTeX house style
 
