@@ -1,0 +1,87 @@
+;; eshkol_spectral_barrier_audit.esk
+;; Exact Compiler-Native Forward-Mode Automatic Differentiation & Taylor-Tower Audit
+;; of the Lean-Proved Biased-Fourier Order-2 Lasserre Barrier (Lasserre2BernoulliBarrier.lean)
+;;
+;; Margin condition proved in Lasserre2BernoulliBarrier.lean:
+;;   F_N(p) = (1 - p)^3 - 3 * N * p^3 - 6 * p * (1 - p) * (1 + p) >= 0,  0 < p <= 1/2
+;; Whenever F_N(p) >= 0, the Bernoulli-p biased-Fourier pseudodistribution is strictly
+;; Order-2 Lasserre feasible on H_3(N) with objective L_2(H_3(N)) >= N * p.
+;;
+;; Uses Eshkol's compiler-native (derivative f x) and (derivative-n f x k) — zero finite diffs.
+
+(define (margin N p)
+  (let ((q (- 1.0 p)))
+    (- (* q q q)
+       (+ (* 3.0 N p p p)
+          (* 6.0 p q (+ 1.0 p))))))
+
+;; Exact Newton-Raphson solver using Eshkol compiler AD (derivative f x)
+(define (newton-solve f x steps)
+  (if (= steps 0)
+      x
+      (let* ((fx (f x))
+             (dfx (derivative f x)))
+        (newton-solve f (- x (/ fx dfx)) (- steps 1)))))
+
+(define (audit-N N)
+  (let* ((f (lambda (p) (margin N p)))
+         (p0 (/ 1.0 (+ (expt (* 3.0 N) (/ 1.0 3.0)) 4.0)))
+         (pstar (newton-solve f p0 25))
+         (res (f pstar))
+         (df1 (derivative-n f pstar 1))
+         (df2 (derivative-n f pstar 2))
+         (obj (* N pstar))
+         (ratio (/ obj (expt N (/ 2.0 3.0))))
+         (lean-lb (* 0.5 (expt N (/ 2.0 3.0)))))
+    (display "N=") (display N)
+    (display " | p*=") (display pstar)
+    (display " | F(p*)=") (display res)
+    (display " | F'(p*)=") (display df1)
+    (display " | F''(p*)=") (display df2)
+    (display " | L2_bern=") (display obj)
+    (display " | L2_bern/N^(2/3)=") (display ratio)
+    (display " | Lean_0.5*N^(2/3)=") (display lean-lb)
+    (newline)))
+
+(display "=== ESHKOL COMPILER-NATIVE AD AUDIT: LASSERRE-2 BERNOULLI N^(2/3) BARRIER ===") (newline)
+(display "Asymptotic constant 3^(-1/3) = ") (display (expt 3.0 (/ -1.0 3.0))) (newline)
+(audit-N 100.0)
+(audit-N 1000.0)
+(audit-N 10000.0)
+(audit-N 100000.0)
+(audit-N 1000000.0)
+(audit-N 1000000000.0)
+
+;; Exact AD slope check on certified prime cyclic L_2(Z_p) power law L_2(Z_p) ~ c * p^alpha
+;; Data from Lean-certified Lasserre2CertsA..41 (p=5..41):
+(define cyclic-data
+  '((5.0 2.000888) (7.0 3.000000) (11.0 4.044696) (13.0 4.284953)
+    (17.0 5.008635) (19.0 6.011600) (23.0 6.931029) (29.0 8.484630)
+    (31.0 8.873054) (37.0 10.064558) (41.0 10.848255)))
+
+;; Minimize log-log least squares L(a, b) = sum (log(y) - (a + b*log(x)))^2 via AD gradient descent
+(define (log-loss-b a b)
+  (fold-left
+    (lambda (acc pair)
+      (let* ((lx (log (car pair)))
+             (ly (log (cadr pair)))
+             (err (- ly (+ a (* b lx)))))
+        (+ acc (* err err))))
+    0.0 cyclic-data))
+
+(define (fit-power a b lr steps)
+  (if (= steps 0)
+      (list a b)
+      (let ((ga (derivative (lambda (x) (log-loss-b x b)) a))
+            (gb (derivative (lambda (y) (log-loss-b a y)) b)))
+        (fit-power (- a (* lr ga)) (- b (* lr gb)) lr (- steps 1)))))
+
+(let* ((ab (fit-power -0.2 0.75 0.005 800))
+       (a (car ab))
+       (b (cadr ab)))
+  (display "=== CYCLIC L_2(Z_p) LOG-LOG POWER LAW (p=5..41, Eshkol AD) ===") (newline)
+  (display "intercept a=") (display a)
+  (display " | pref exp(a)=") (display (exp a))
+  (display " | exponent alpha=") (display b)
+  (display " | residual_ss=") (display (log-loss-b a b))
+  (newline))

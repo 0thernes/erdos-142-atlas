@@ -1,0 +1,34 @@
+{
+  "1": {
+    "passed": true,
+    "lines": [
+      "[STAGE 1] lake build --wfail NeonSpectralSos Challenge Solution + warningAsError check",
+      "  PASS: lake build --wfail NeonSpectralSos Challenge Solution (0.27s)",
+      "  PASS: lean -D warningAsError=true NeonSpectralSos.lean (2.45s, 0 warnings)",
+      "  PASS: lean -D warningAsError=true Challenge.lean (2.36s, 0 warnings)",
+      "  PASS: lean -D warningAsError=true Solution.lean (2.11s, 0 warnings)"
+    ]
+  },
+  "2": {
+    "passed": true,
+    "audited": 46,
+    "zero_axiom": 8,
+    "lines": [
+      "[STAGE 2] Exhaustive #print axioms audit (VerifyAxioms.lean)",
+      "  PASS: VerifyAxioms.lean (1.96s) | audited=46 theorems (8 with ZERO axioms [], rest strictly subset of ['Classical.choice', 'Quot.sound', 'propext'])"
+    ]
+  },
+  "6": {
+    "passed": true,
+    "lines": [
+      "[STAGE 6] Live Negative Tamper Control (NegativeTamperTest.lean MUST FAIL)",
+      "  PASS: NegativeTamperTest.lean cleanly REJECTED (rc=1, 2.35s): NegativeTamperTest.lean:11:2: error: Type mismatch"
+    ]
+  },
+  "5_sub": {
+    "export_line": "  PASS: leanexport NeonSpectralSos (51.24s, 375.89 MB, 7404022 NDJSON records)",
+    "Core16_p5_31": {
+      "export": "  PASS: leanexport Core16_p5_31 (163.29s, 369.27 MB, 7259498 records)"
+    }
+  }
+}

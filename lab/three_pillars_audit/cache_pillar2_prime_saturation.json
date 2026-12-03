@@ -1,0 +1,151 @@
+{
+  "id": "pillar2_prime_saturation",
+  "module": "PrimeBaseSaturation",
+  "targets_count": 17,
+  "targets": [
+    "PrimeBaseSaturation.k_ge_4_uniform_four_term_incidence",
+    "PrimeBaseSaturation.k_ge_4_uniform_energy_lower",
+    "PrimeBaseSaturation.base_generator_saturation_lift",
+    "PrimeBaseSaturation.prime_k_plus_one_saturation",
+    "PrimeBaseSaturation.k4_base5_saturation",
+    "PrimeBaseSaturation.k6_base7_saturation",
+    "PrimeBaseSaturation.k10_base11_saturation",
+    "PrimeBaseSaturation.k12_base13_saturation",
+    "PrimeBaseSaturation.k16_base17_saturation",
+    "PrimeBaseSaturation.k18_base19_saturation",
+    "PrimeBaseSaturation.k5_base23_saturation",
+    "PrimeBaseSaturation.k5_base31_saturation",
+    "PrimeBaseSaturation.k5_base37_saturation",
+    "PrimeBaseSaturation.k5_base43_saturation",
+    "PrimeBaseSaturation.k5_base43_sub_four_fifths",
+    "PrimeBaseSaturation.neg_control_k3_violates_four_term",
+    "PrimeBaseSaturation.neg_control_base6_k5_fails"
+  ],
+  "steps": {
+    "axioms_audit": {
+      "exit": 0,
+      "seconds": 2.71,
+      "axioms": {
+        "PrimeBaseSaturation.k_ge_4_uniform_four_term_incidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k_ge_4_uniform_energy_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.base_generator_saturation_lift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.prime_k_plus_one_saturation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k4_base5_saturation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k6_base7_saturation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k10_base11_saturation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k12_base13_saturation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k16_base17_saturation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k18_base19_saturation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k5_base23_saturation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k5_base31_saturation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k5_base37_saturation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k5_base43_saturation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.k5_base43_sub_four_fifths": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.neg_control_k3_violates_four_term": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PrimeBaseSaturation.neg_control_base6_k5_fails": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    "negative_tamper": {
+      "rejected": true,
+      "exit": 1,
+      "seconds": 1.313,
+      "first_error": "<stdin>:5:2: error: omega could not prove the goal:"
+    },
+    "leanexport": {
+      "exit": 0,
+      "seconds": 2.534,
+      "bytes": 14199842
+    },
+    "con_leche": {
+      "exit": 0,
+      "seconds": 14.354,
+      "output": "con-leche: accepted 2763 declarations (--verified)"
+    },
+    "con_ron": {
+      "exit": 0,
+      "seconds": 7.013,
+      "output": "con-ron: accepted 2763 declarations (--verified)"
+    },
+    "nanoda_bin": {
+      "exit": 0,
+      "seconds": 13.953,
+      "output": "Checked 3071 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "leanchecker": {
+      "exit": 0,
+      "mode": "fresh",
+      "seconds": 71.274
+    },
+    "leanchecker_paranoid": {
+      "exit": 0,
+      "mode": "fresh",
+      "seconds": 92.294
+    }
+  },
+  "all_passed": true
+}

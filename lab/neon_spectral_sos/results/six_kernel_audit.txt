@@ -1,0 +1,15 @@
+=== NEON SPECTRAL SOS — 6-RUN / 5-INDEPENDENT-KERNEL LEAN 4.35.0 AUDIT ===
+Toolchain: C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin
+Lean dir:  Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\lab\neon_spectral_sos\lean
+
+[STAGE 1] lake build --wfail NeonSpectralSos Challenge Solution + warningAsError check
+  PASS: lake build --wfail NeonSpectralSos Challenge Solution (0.27s)
+  PASS: lean -D warningAsError=true NeonSpectralSos.lean (2.45s, 0 warnings)
+  PASS: lean -D warningAsError=true Challenge.lean (2.36s, 0 warnings)
+  PASS: lean -D warningAsError=true Solution.lean (2.11s, 0 warnings)
+
+[STAGE 2] Exhaustive #print axioms audit (VerifyAxioms.lean)
+  PASS: VerifyAxioms.lean (1.96s) | audited=46 theorems (8 with ZERO axioms [], rest strictly subset of ['Classical.choice', 'Quot.sound', 'propext'])
+
+[STAGE 6] Live Negative Tamper Control (NegativeTamperTest.lean MUST FAIL)
+  PASS: NegativeTamperTest.lean cleanly REJECTED (rc=1, 2.35s): NegativeTamperTest.lean:11:2: error: Type mismatch

@@ -1,0 +1,16 @@
+name = "neon-spectral-sos"
+version = "0.1.0"
+defaultTargets = ["NeonSpectralSos"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "NeonSpectralSos"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

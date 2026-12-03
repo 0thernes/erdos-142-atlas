@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "root_module": "NeonSpectralSos",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "require_zero_warnings": true,
+  "require_negative_tamper_failure": true
+}

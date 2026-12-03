@@ -1,0 +1,29 @@
+schema: palomar-formalization-v1
+package: neon-spectral-sos
+root_module: NeonSpectralSos
+lean_toolchain: leanprover/lean4:v4.35.0
+dependencies: []
+author:
+  name: Alexander S. Donahue
+  orcid: 0009-0006-8168-9648
+  affiliation: Independent Researcher, Spokane, WA, USA
+license: Apache-2.0
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+forbid:
+  - sorryAx
+  - Lean.ofReduceBool
+  - Lean.trustCompiler
+challenge_file: Challenge.lean
+solution_file: Solution.lean
+axiom_audit_file: VerifyAxioms.lean
+negative_tamper_file: NegativeTamperTest.lean
+kernels:
+  - lean (lake build --wfail)
+  - leanchecker --fresh
+  - leanchecker-paranoid --fresh
+  - con-leche --verified (via leanexport)
+  - con-ron --verified (via leanexport)
+  - nanoda_bin (via leanexport)

@@ -145,15 +145,20 @@ def diagrams_inner(file_url) -> str:
                  '<tr><th scope="row">Heisenberg H₄</th><td>32/64 (computer-assisted)</td>'
                  '<td>48/64 (proof-checked)</td></tr></tbody></table>')
     parts.append("<p>In the abelian group every step returns to its start within four moves; the "
-                 "zero-search theorem 2|S| ≤ |G| + |G[2]| closes (ℤ/4ℤ)³ = 36 (#8/11 in Lean) and "
-                 "extends to the infinite-dimensional sharp phase transition on (ℤ/4ℤ)ⁿ (equality iff n ≤ 3). "
+                 "zero-search theorem 2|S| ≤ |G| + |G[2]| closes (ℤ/4ℤ)³ = 36 and extends to the "
+                 "infinite-dimensional sharp phase transition on (ℤ/4ℤ)ⁿ (equality iff n ≤ 3), while "
+                 "Order64AbelianComplete closes all 11/11 order-64 abelian groups in zero-Mathlib Lean "
+                 "cross-checked by 345/345 pure-RUP LRAT proofs. "
                  "In the Heisenberg group a step of order eight partitions the group into eight "
                  "cycles. Each cycle allows at most six occupied sites, and a 48-site set attains the bound; "
-                 "at modulus five, α₄(H₅) = m₃(AG(3,5)) = 42 is closed self-contained. "
+                 "at modulus five, α₄(H₅) = m₃(AG(3,5)) = 42 is closed self-contained, while infinite "
+                 "dihedral/quaternion laws (D₂ₙ, Q₄ₙ) and the complete 51-group order-32 non-abelian atlas "
+                 "(Q₃₂ = 8 &lt; 9 ≤ α₃(A)) separate abelian from non-abelian optima. "
                  + link("lab/astra_heisenberg/README.md", "Four-term proof and computation") + " · "
-                 + link("lab/astra_heisenberg/FiveTerm.lean", "Five-term Lean proof") + " · "
-                 + link("lab/z64_control/README.md", "Complete 11/11 order-64 abelian census (ℤ/64ℤ = 24)") + " · "
+                 + link("lean/Order64AbelianComplete.lean", "Complete 11/11 order-64 abelian Lean") + " · "
+                 + link("lab/order64_lrat/README.md", "345/345 pure-RUP LRAT proofs") + " · "
                  + link("lean/Z4RankObstruction.lean", "Infinite (ℤ/4ℤ)ⁿ dichotomy") + " · "
+                 + link("lab/nonabelian_atlas/README.md", "Order-32 non-abelian atlas") + " · "
                  + link("lab/heisenberg_h5/README.md", "Self-contained H₅ = 42 closure") + ".</p>")
     parts.append("<h3>Findings by class</h3>")
     parts.append("<ul class=\"tally\">")

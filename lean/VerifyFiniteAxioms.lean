@@ -61,6 +61,11 @@ import MakerBreakerKAPMaster
 import SaturationEnergyGap
 import Extraspecial3APEscape
 import NonAbelianOrder16Atlas
+import SA2ExactSixThirteenths
+import RookFolnerSA
+import PrimeBaseSaturation
+import Lasserre3CyclicSOS
+import NonAbelianInfiniteAP4
 
 -- These reports distinguish core reductions from the classical foundations of the general lemmas.
 #print axioms Cutoff19Plateau.admissible
@@ -417,3 +422,23 @@ import NonAbelianOrder16Atlas
 #print axioms Extraspecial3APEscape.central_unique_square_escape
 #print axioms Extraspecial3APEscape.nonabelian_sign_flip_k3_vs_k4
 #print axioms NonAbelianOrder16Atlas.exact_alpha3_G_C4semiC4
+
+-- v0.18.0 Edition 6.0: independent 2D Følner Q6=6/13 (SA2ExactSixThirteenths), universal Rook-Placement SA law (RookFolnerSA),
+-- prime-base sub-N^{4/5} saturation (PrimeBaseSaturation), first pure-kernel L3<L2 separation (Lasserre3CyclicSOS),
+-- and infinite non-abelian dihedral/quaternion 4-AP laws (NonAbelianInfiniteAP4)
+#print axioms SA2ExactSixThirteenths.sa2Full_exact_limit_six_thirteenths
+#print axioms SA2ExactSixThirteenths.sa3_all_rounds_quadratic_ladder
+#print axioms RookFolnerSA.rookBoard_symm
+#print axioms RookFolnerSA.rook_sa_lower_all_k_r
+#print axioms RookFolnerSA.sa2_H4_exact_limit_21_over_34
+#print axioms RookFolnerSA.sa2_H5_exact_limit_52_over_73
+#print axioms RookFolnerSA.sa3_H3_strict_separation_from_sa2
+#print axioms PrimeBaseSaturation.k_ge_4_uniform_energy_lower
+#print axioms PrimeBaseSaturation.prime_k_plus_one_saturation
+#print axioms PrimeBaseSaturation.k5_base43_sub_four_fifths
+#print axioms PrimeBaseSaturation.neg_control_base6_k5_fails
+#print axioms Lasserre3CyclicSOS.strict_L3_lt_L2_separation_Z13
+#print axioms NonAbelianInfiniteAP4.dihedral_ap4_exact_all_n
+#print axioms NonAbelianInfiniteAP4.exact_D64
+#print axioms NonAbelianInfiniteAP4.quaternion_ap4_exact_all_n
+#print axioms NonAbelianInfiniteAP4.exact_Q64

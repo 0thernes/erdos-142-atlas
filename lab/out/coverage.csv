@@ -7,7 +7,7 @@ Counting,0,0,0,3,0,0,0,3
 Creepy,2,0,0,28,3,1,1,35
 D-flow,0,1,0,24,0,0,0,25
 Distorted,6,0,0,26,25,12,4,73
-Everything,1,0,26,42,8,4,0,81
+Everything,1,0,26,43,8,4,0,82
 Formal,0,0,0,19,0,0,0,19
 Illogical,2,0,0,32,5,9,2,50
 Insane,0,0,0,1,0,0,0,1
@@ -19,10 +19,11 @@ Nothing,0,0,0,0,5,0,0,5
 Opposite,8,0,0,17,7,2,2,36
 Positional,0,0,0,2,0,0,0,2
 Psycho,0,0,0,20,5,0,0,25
+Relaxations,0,0,0,3,0,0,0,3
 Strange,4,0,0,9,4,5,1,23
 Uncanny Valley,3,0,0,12,6,0,1,22
 Unknown,5,0,0,23,9,1,0,38
 Unreasonable,1,0,0,6,2,0,0,9
-Unusual,0,0,0,3,3,0,0,6
+Unusual,0,0,0,5,3,0,0,8
 Weird,5,0,0,28,9,2,1,45
 beta-ladder,0,0,0,0,2,0,0,2

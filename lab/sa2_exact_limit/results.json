@@ -1,0 +1,121 @@
+{
+  "status": "VERIFIED",
+  "pointwise_exact_6_13": {
+    "w_D": 18,
+    "w_y1": 39,
+    "exact_limit": "6/13",
+    "diff_weights": {
+      "1": 2,
+      "2": -12,
+      "4": 2,
+      "9": 8
+    },
+    "telescoping_decomposition": "10*(G(d)-G(2d)) + 2*(G(4d)-G(2d)) + 8*(G(9d)-G(d))"
+  },
+  "all_round_quadratic_ladder_t0_to_20": [
+    {
+      "t": 0,
+      "D": 3,
+      "y1": 2,
+      "density": "2/3",
+      "density_float": 0.66666667,
+      "complete_hypergraph_bound": "2/3",
+      "strict_margin": "0"
+    },
+    {
+      "t": 1,
+      "D": 7,
+      "y1": 4,
+      "density": "4/7",
+      "density_float": 0.57142857,
+      "complete_hypergraph_bound": "1/2",
+      "strict_margin": "1/14"
+    },
+    {
+      "t": 2,
+      "D": 13,
+      "y1": 6,
+      "density": "6/13",
+      "density_float": 0.46153846,
+      "complete_hypergraph_bound": "2/5",
+      "strict_margin": "4/65"
+    },
+    {
+      "t": 3,
+      "D": 21,
+      "y1": 8,
+      "density": "8/21",
+      "density_float": 0.38095238,
+      "complete_hypergraph_bound": "1/3",
+      "strict_margin": "1/21"
+    },
+    {
+      "t": 4,
+      "D": 31,
+      "y1": 10,
+      "density": "10/31",
+      "density_float": 0.32258065,
+      "complete_hypergraph_bound": "2/7",
+      "strict_margin": "8/217"
+    },
+    {
+      "t": 5,
+      "D": 43,
+      "y1": 12,
+      "density": "12/43",
+      "density_float": 0.27906977,
+      "complete_hypergraph_bound": "1/4",
+      "strict_margin": "5/172"
+    },
+    {
+      "t": 6,
+      "D": 57,
+      "y1": 14,
+      "density": "14/57",
+      "density_float": 0.24561404,
+      "complete_hypergraph_bound": "2/9",
+      "strict_margin": "4/171"
+    },
+    {
+      "t": 7,
+      "D": 73,
+      "y1": 16,
+      "density": "16/73",
+      "density_float": 0.21917808,
+      "complete_hypergraph_bound": "1/5",
+      "strict_margin": "7/365"
+    },
+    {
+      "t": 8,
+      "D": 91,
+      "y1": 18,
+      "density": "18/91",
+      "density_float": 0.1978022,
+      "complete_hypergraph_bound": "2/11",
+      "strict_margin": "16/1001"
+    },
+    {
+      "t": 9,
+      "D": 111,
+      "y1": 20,
+      "density": "20/111",
+      "density_float": 0.18018018,
+      "complete_hypergraph_bound": "1/6",
+      "strict_margin": "1/74"
+    }
+  ],
+  "t20_entry": {
+    "t": 20,
+    "D": 463,
+    "y1": 42,
+    "density": "42/463",
+    "density_float": 0.09071274,
+    "complete_hypergraph_bound": "2/23",
+    "strict_margin": "40/10649"
+  },
+  "negative_controls": {
+    "drop_C4_surviving_triples": 1,
+    "tamper_D13_to_12_lift_value": -2,
+    "legacy_E34_ap2_violation": -2
+  }
+}

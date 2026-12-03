@@ -1,0 +1,12 @@
+{
+  "seed": "ERDOS142-NEON-SOS-2026",
+  "trials_per_N": 500,
+  "rows": [
+    {"N": 20, "r3_exact": 9, "p_alter": 0.158114, "qrng_alter_mean": 2.8560, "qrng_alter_sd": 1.3443, "qrng_alter_max": 7, "bern_L2_exact": 2.1477, "ratio_L2_over_alter": 0.7520},
+    {"N": 40, "r3_exact": 15, "p_alter": 0.111803, "qrng_alter_mean": 4.0840, "qrng_alter_sd": 1.5521, "qrng_alter_max": 9, "bern_L2_exact": 4.0505, "ratio_L2_over_alter": 0.9918},
+    {"N": 60, "r3_exact": 19, "p_alter": 0.091287, "qrng_alter_mean": 4.9400, "qrng_alter_sd": 1.7789, "qrng_alter_max": 9, "bern_L2_exact": 5.7998, "ratio_L2_over_alter": 1.1740},
+    {"N": 100, "r3_exact": 27, "p_alter": 0.070711, "qrng_alter_mean": 6.4000, "qrng_alter_sd": 2.0649, "qrng_alter_max": 12, "bern_L2_exact": 8.9952, "ratio_L2_over_alter": 1.4055},
+    {"N": 150, "r3_exact": 35, "p_alter": 0.057735, "qrng_alter_mean": 8.0620, "qrng_alter_sd": 2.4621, "qrng_alter_max": 15, "bern_L2_exact": 12.6118, "ratio_L2_over_alter": 1.5644},
+    {"N": 200, "r3_exact": 41, "p_alter": 0.050000, "qrng_alter_mean": 9.0000, "qrng_alter_sd": 2.4779, "qrng_alter_max": 16, "bern_L2_exact": 15.9453, "ratio_L2_over_alter": 1.7717}
+  ]
+}

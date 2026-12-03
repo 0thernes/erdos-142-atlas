@@ -94,9 +94,12 @@ Table 4. Per-site values (upper bounds on the limiting density of each relaxatio
 | basic LP ($x_a+x_b+x_c\le2$) | $2/3$ (constant point feasible) | never | elementary |
 | $\mathrm{SA}_1$ | exactly $4/7$ for $N\ge11$ | never | Thm 5.10 |
 | first PSD lift $\mathrm{SA}_1^+$ | exactly $1/2$ | never | Thm 5.11 |
-| $\mathrm{SA}_{R2}=U$ | **exactly $6/13$** ($\approx 0.461538$; finite $N=26$ $0.47450945$, $N=40$ $0.471702065$, TI-dual $W=36$ $1137/2423\approx 0.469253$) | 17 | Thm 5.13 (`SA2ExactLimit`, `SheraliAdamsHierarchyBarrier`, `SA2CertsKernel`, `SA2FullCerts`) |
+| $\mathrm{SA}_{R2}=U$ | **exactly $6/13$** ($\approx 0.461538$; dual independent Lean proofs; finite $N=26$ $0.47450945$, $N=40$ $0.471702065$, TI-dual $W=36$ $1137/2423\approx 0.469253$) | 17 | Thm 5.13 (`SA2ExactLimit`, `SA2ExactSixThirteenths`, `SA2CertsKernel`, `SA2FullCerts`) |
+| $\mathrm{SA}_2(H_4), \mathrm{SA}_2(H_5)$ | **exactly $21/34$** ($\approx 0.617647$) and **exactly $52/73$** ($\approx 0.712329$) | — | `RookFolnerSA.lean` (5-kernel Lean) |
+| $\mathrm{SA}_3(H_3)$ | $[8/21,\,8/19]$ ($\approx [0.380952,\,0.421053]$, strictly below $6/13$) | $\le 17$ | `RookFolnerSA.lean` (5-kernel Lean) |
 | $\mathrm{SA}_t$ ($t\ge1$) | $\ge 2(t+1)/(t^2+3t+3)$ (general $k\ge3$: $\ge (k-1)/(t+k)$) | never $o(N)$ | `SheraliAdamsBarrier.lean`, `SheraliAdamsHierarchyBarrier.lean` (5-kernel Lean) |
-| Lasserre $L_2$ | $\le L_2(23)/23\approx0.403162$ | 17 | Prop. 5.14$^{a}$ |
+| Lasserre $L_2$ | $\ge N^{-1/3}/2$ ($\forall N\ge 1000$); $\le 0.400$ ($N=28,29$); cyclic $L_2(\mathbb Z_p)=\operatorname{cap}_3(\mathbb Z_p)$ ($p\le 37$), first gap at $p=41$ | 17 | Prop. 5.14$^{a}$ (`Lasserre2Cert`, `lab/neon_spectral_sos/`) |
+| Lasserre $L_3^+$ vs $L_2^+$ | strict $4\le L_3^+(\mathbb Z_{13})\le 40001/10000 < 40859/10000\le L_2^+(\mathbb Z_{13})$ | — | `Lasserre3CyclicSOS.lean` (Lean) + Rust `i128` ($p=23,29$) |
 | $r_3(N)/N$ | $\to0$ | 17 ($8/17$) | Roth |
 
 $^{a}$ Lemma 5.12's restriction argument applies to $L_2$ (principal submatrices of a PSD matrix are PSD), so $L_2$ is subadditive and its limit is at most $L_2(23)/23$.
@@ -172,7 +175,7 @@ Table 6. Top coefficients $T(N,r-2),T(N,r-1),T(N,r)$ of the 3-AP independence po
 
 Across all indices, not just the top, the full polynomials for $N\le70$ (from A334187) are log-concave except at the top index for $N=58,59,63,64,65$ (Grok check of the OEIS b-file). Every failure lies just after an increase of $r_3$ (now including the unique-extremizer jump $N=104$, $r_3(104)=28$, $268^2=71{,}824<76{,}618$), whereas increases at $N=71$, $82$, $84$, $92$, $95$ and $100$ are followed by passes, so "failure after a step" is not a rule. The plateaus $r_3=24$ ($84\le N\le91$) and $r_3=26$ ($95\le N\le99$) pass throughout.
 
-Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right-progression terms) across all 11 abelian groups of order 64 (every partition of 6) and the Heisenberg control $H_4$ (Prop. 5.21; `lab/z64_control/order64_census.json`, `lean/Order64Abelian.lean`, `lean/Order64AbelianExt.lean`, `lean/Order64LRAT.lean`, `lean/Exponent4GroupBound.lean`, `lean/Z4RankObstruction.lean`, `grok-dossier/tsotchke-lab/results/py_group_4ap.out`, `lab/astra_heisenberg/`). All 12 witness lower bounds are kernel-checked in `lean/Order64Abelian.lean`; **8 of 11 abelian optima** are exact two-sided Lean kernel proofs via the general $\mathbb Z_2$-doubling law (`Order64Abelian.z2_doubling`), dual independent LRAT and structural-DFS routes (`Order64LRAT`, `Order64AbelianExt`, which also kernel-prove $\alpha_4(\mathbb Z_{64})\le 26$), and the zero-search universal exponent-4 bound $2|S|\le|G|+|G[2]|$ (`Exponent4GroupBound.exact_Z4xZ4xZ4`, extended to the infinite-dimensional sharp dichotomy $\alpha_4((\mathbb Z/4)^n)\le 2^{n-1}(2^n+1)$ with equality iff $n\in\{1,2,3\}$ and order-256 $120\le\alpha_4((\mathbb Z/4)^4)\le 135$ in `Z4RankObstruction`). At modulus five, `lean/HeisenbergH5.lean` and `lab/heisenberg_h5/` close $\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$ self-contained.
+Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right-progression terms) across all 11 abelian groups of order 64 (every partition of 6) and the Heisenberg control $H_4$ (Prop. 5.21; `lab/z64_control/order64_census.json`, `lean/Order64AbelianComplete.lean` + 8 shards, `lab/order64_lrat/` 345/345 pure-RUP LRAT proofs, `lean/Exponent4GroupBound.lean`, `lean/Z4RankObstruction.lean`, `lab/astra_heisenberg/`). **All 11 of 11 abelian optima** are exact two-sided Lean 4.35.0 kernel proofs (`Order64AbelianComplete.all_eleven_order64_abelian_exact`, `12/12` `leanchecker` DAG), alongside the infinite-dimensional sharp dichotomy $\alpha_4((\mathbb Z/4)^n)\le 2^{n-1}(2^n+1)$ with equality iff $n\in\{1,2,3\}$ (`Z4RankObstruction`), self-contained $\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$ (`HeisenbergH5`, `H5AffineCap`), infinite $D_{2n}/Q_{4n}$ 4-AP laws (`NonAbelianInfiniteAP4`: $D_{64}=26, Q_{64}=24$), and the complete 51-group order-32 non-abelian atlas (`NonAbelianOrder32Splitting`: $Q_{32}=8<9\le\alpha_3(A)$).
 
 | group | 4-APs | max | status |
 |---|---:|---:|---|
@@ -183,23 +186,23 @@ Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right
 | $(\mathbb Z/4)^3$ | 448 | 36 | K (`Exponent4GroupBound.exact_Z4xZ4xZ4`, zero-search) + C (CaDiCaL SAT, Grok HiGHS) |
 | $\mathbb Z_2^2\times\mathbb Z_{16}$ | 1,600 | 32 | K (`Order64Abelian.exact_Z2_2xZ16`) + RUP($\mathbb Z_{16}\le8$) |
 | $\mathbb Z_2\times\mathbb Z_4\times\mathbb Z_8$ | 1,216 | 32 | K (`Order64LRAT.exact_Z2xZ4xZ8`, `Order64AbelianExt.exact_Z2xZ4xZ8`) + C (RUP, Grok HiGHS) |
-| $(\mathbb Z/8)^2$ | 1,632 | 28 | K (witness) + C (Astra C++20, independent C++20, Grok HiGHS) |
+| $(\mathbb Z/8)^2$ | 1,632 | 28 | K (`Order64AbelianComplete.exact_Z8xZ8`) + C (pure-RUP LRAT, Astra/independent C++20, Grok HiGHS) |
 | $\mathbb Z_2\times\mathbb Z_{32}$ | 1,824 | 26 | K (`Order64LRAT.exact_Z2xZ32`, `Order64AbelianExt.exact_Z2xZ32`) + C (RUP($\mathbb Z_{32}\le13$)) |
-| $\mathbb Z_4\times\mathbb Z_{16}$ | 1,632 | 26 | K (witness) + C (C++20 $y$-parity and orthogonal $x$-parity splits) |
-| $\mathbb Z_{64}$ | 1,936 | 24 | K (witness, `Order64LRAT.upper_Z64_26` $\Rightarrow [24,26]$) + C (C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP proofs) |
+| $\mathbb Z_4\times\mathbb Z_{16}$ | 1,632 | 26 | K (`Order64AbelianComplete.exact_Z4xZ16`) + C (pure-RUP LRAT, orthogonal C++20 parity splits) |
+| $\mathbb Z_{64}$ | 1,936 | 24 | K (`Order64AbelianComplete.exact_Z64`) + C (pure-RUP LRAT, C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP) |
 | $H_4$ (Heisenberg mod 4) | 832 | 32 | K (witness) + C (MCode, Astra C++20, Grok HiGHS) |
 
-Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01; zero-Mathlib Lean 4.35.0 kernel proofs `lean/MakerBreaker3AP.lean` and `lean/MakerBreaker4AP.lean` for all $N\in\mathbb N$ in both the 3-AP and 4-AP rows, plus `lean/MakerBreaker5APFinal.lean` for $k=5$ Maker-first $N\ge28$).
+Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01; zero-Mathlib Lean 4.35.0 kernel proofs `lean/MakerBreaker3AP.lean`, `lean/MakerBreaker4AP.lean`, `lean/ErdosSelfridgeKAP.lean`, and `lean/MakerBreakerKAPMaster.lean` for all $N\in\mathbb N$, `lean/MakerBreaker5APFinal.lean` for $k=5$ Maker-first $N\ge28$, and 0-axiom 3-AP Avoider–Enforcer parity paradox in `lab/neon_spectral_sos/`).
 
 | game | result | replay |
 |---|---|---|
 | Maker–Breaker 3-AP, Maker first | Maker wins iff $N\ge5$ | K (all $N$, `MakerBreaker3AP.maker_first_iff`) + Grok ($N\le13$) |
 | Maker–Breaker 3-AP, Maker second | Maker wins iff $N\ge10$ | K (all $N$, `MakerBreaker3AP.breaker_first_iff`) + Grok ($N\le13$) |
-| Maker–Breaker 4-AP, Maker first | Maker wins iff $N\ge13$ | K (all $N$, `MakerBreaker4AP.maker_first_4ap_threshold`) + C++20/Rust (`lab/maker_breaker/`) |
-| Maker–Breaker 4-AP, Breaker first | Maker wins iff $N\ge17$ | K (all $N$, `MakerBreaker4AP.breaker_first_4ap_threshold`) + C++20/Rust/Grok |
+| Maker–Breaker 4-AP, Maker first | Maker wins iff $N\ge13$ | K (dual Lean: `MakerBreaker4AP`, `MakerBreakerKAPMaster`) + C++20/Rust |
+| Maker–Breaker 4-AP, Breaker first | Maker wins iff $N\ge17$ | K (dual Lean: `MakerBreaker4AP`, `MakerBreakerKAPMaster`) + C++20/Rust/Grok |
 | Maker–Breaker 5-AP, Maker first | Maker wins iff $N\ge28$ | K ($N\ge28$, `MakerBreaker5APFinal.maker_wins_5ap_ge_28`) + C ($N\le27$, dual C++20/Rust) |
 | Maker–Breaker 5-AP, Breaker first | $31\le M_{\mathrm{BF}}(5)\le37$ | C (dual C++20/Rust: $N=30$ Breaker, $N=37$ Maker) |
-| Avoider–Enforcer 3-AP | non-monotone at $5\to6$ and $6\to7$, stable from 8 | Grok, $N\le16$ both orders |
+| Avoider–Enforcer 3-AP | non-monotone at $5\to6$ and $6\to7$, stable from 8 | K (0-axiom parity paradox, `lab/neon_spectral_sos/`) + Grok ($N\le16$) |
 
 The Neon audit covers 40 declarations. All 40 pass its kernel checks and 29 are independent of `Classical.choice`. The patched formulation has one open assumption, shared by the general theorem and its three-term specialization. Astra's odd-modulus coordinate change has seven checked declarations. Section 11 gives the source-wide counts at this volume's build revision.
 

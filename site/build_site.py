@@ -434,11 +434,11 @@ def current_status_html() -> str:
         ("Five- & six-term ladders",
          "Exact \u03b2_5(7\u201324) = 16/25 and 5/9 \u2264 \u03b2_5(25\u201326) \u2264 3/5 (NW11B3, zero checkpoints); exact \u03b2_6(5\u201310) = 11/15, 5/7, 28/41, 277/412 (min. period \u2265 412), 75/112, 17/26, 13/20 \u2264 \u03b2_6(11) \u2264 15/23, and constructive cyclic ceiling sup_{P \u2265 8} cap_6(\u2124_P)/P \u2264 2/3 (NW10B1, NW12B3, NW13B3; 118 additional exact entries beyond Raff\u2013Zeilberger 2009)."),
         ("Finite groups & H_5",
-         "Self-contained exact \u03b1_4(H_5) = m_3(AG(3,5)) = 42 (NW11B4, HeisenbergH5 + sharper +660 > 186 H5AffineCap); 8/11 order-64 abelian optima in Lean incl. zero-search 2|S| \u2264 |G|+|G[2]| (NW12B1) and infinite (\u2124/4\u2124)^n sharp dichotomy iff n \u2208 {1,2,3} (NW12B2)."),
-        ("Relaxation barrier & exact Q6",
-         "Exact zero-gap Q6 closure lim U_full(N)/N = 6/13 (SA2ExactLimit, NW15B1), exact all-k SA_1(H_k(N))/N \u2192 (k\u22121)^2/(k^2\u2212k+1) (SAHierarchyExact), all-round linear Sherali\u2013Adams barrier SA_t(H_3(N)) \u2265 2(t+1)/(t^2+3t+3) N, and dual unconditional Lean T5.13 (SA2CertsKernel + SA2FullCerts; Q10 SaturationEnergyGap + 14-group Order-16 atlas; Lasserre/SDP Q7 open)."),
-        ("Q14 Maker\u2013Breaker & Q9",
-         "All-N Lean thresholds for k = 3 (5/10) and k = 4 (13/17 + Erd\u0151s\u2013Selfridge 1973, MakerBreaker4AP), exact k = 5 Maker-first M_MF(5) = 28 (MakerBreaker5APFinal for N \u2265 28 + dual C++20/Rust) & 31 \u2264 M_BF(5) \u2264 37 (NW13B1); Q9 triple-verified N = 87\u2013100 (OI24 closed) + quadruple-corroborated failure at N = 104 (\u03c1 = 0.937430, NW13B2)."),
+         "Self-contained exact \u03b1_4(H_5) = m_3(AG(3,5)) = 42 (NW11B4, HeisenbergH5 + H5AffineCap); complete 11/11 order-64 abelian optima in Lean + 345/345 pure-RUP LRAT proofs (Order64AbelianComplete, NW18B4), infinite (\u2124/4\u2124)^n sharp dichotomy iff n \u2208 {1,2,3} (NW12B2), infinite D_{2n}/Q_{4n} 4-AP laws, and complete 51-group order-32 non-abelian atlas (Q_{32} = 8 < 9; NW18B6)."),
+        ("Relaxations, Q6 & Spectral SoS",
+         "Exact zero-gap Q6 closure lim U_full(N)/N = 6/13 via two independent Lean proofs (SA2ExactLimit + 5-kernel SA2ExactSixThirteenths, NW15B1), Rook-Placement SA (exact SA_2(H_4) \u2192 21/34, SA_2(H_5) \u2192 52/73, strict 8/21 \u2264 SA_3(H_3)/N \u2264 8/19 < 6/13; NW18B1), strict L_3^+ < L_2^+ on \u2124_{13} (Lasserre3CyclicSOS, NW18B5), and all-N L_2(H_3(N)) \u2265 N^{2/3}/2 + cyclic p=41 gap + 0-axiom AE parity paradox (lab/neon_spectral_sos/, NW18B2)."),
+        ("Saturation, Q14 & Q9",
+         "Q10 super-\u221aN energy gap for all k \u2265 4 (SaturationEnergyGap) & prime-base sub-N^{4/5} s_5(43^t) \u2264 20^t (PrimeBaseSaturation, NW18B3); Q14 Maker\u2013Breaker k = 3 (5/10), k = 4 (13/17 + Erd\u0151s\u2013Selfridge 1973), exact k = 5 M_MF(5) = 28 & 31 \u2264 M_BF(5) \u2264 37 (NW13B1); Q9 N = 87\u2013100 (OI24 closed) + N = 104 failure (\u03c1 = 0.937430, NW13B2)."),
         ("k = 3 literature",
          "The refereed Kelley–Meka bound gives a lower endpoint of 1/12 for the defect exponent. "
          "Raghavan's preprint (Theorem 1.4) gives the upper bound with exponent 1/6 on "
@@ -572,20 +572,24 @@ def page_papers() -> str:
     items.append("</ul>")
     addendum = file_url("papers/suite/FRONTIER-ADDENDUM.md")
     inner = typeset(
-        "<p>These five papers (Edition 5.3) are built from one repository state. They are unrefereed working papers; "
+        "<p>These five papers (Edition 6.0) are built from one repository state. They are unrefereed working papers; "
         "Erd\u0151s #142 remains open. The current tagged edition is <a href=\"%s\">v%s</a>. "
         "Current frontier closures — including \u03b2_3(1\u201384) exact, \u03b2_4(1\u201334) exact, \u03b2_5(25\u201326) \u2208 [5/9, 3/5], "
-        "\u03b2_6(1\u201310) exact + cyclic ceiling \u2264 2/3, \u03b1_4(H_5) = 42, exact Q6 = 6/13 (SA2ExactLimit), Q10 SaturationEnergyGap, 14-group Order-16 atlas, "
+        "\u03b2_6(1\u201310) exact + cyclic ceiling \u2264 2/3, \u03b1_4(H_5) = 42, complete 11/11 order-64 abelian Lean + 345 pure-RUP LRAT, "
+        "exact Q6 = 6/13 (two independent proofs) + Rook-Placement SA (21/34, 52/73, SA_3 < SA_2), strict L_3^+ < L_2^+ on \u2124_{13}, "
+        "all-N L_2(H_3(N)) \u2265 N^{2/3}/2 &amp; p = 41 prime gap, sub-N^{4/5} s_5(43^t) \u2264 20^t, complete 51-group order-32 non-abelian atlas, "
         "Q14 Maker\u2013Breaker k = 4 (13/17) &amp; k = 5 (M_MF(5) = 28), and Q9 N = 104 failure — "
         "are recorded in the <a href=\"%s\">frontier addendum</a> and in the generated status box "
         "on the <a href=\"index.html\">dossier</a>.</p>\n"
         "%s\n"
         "<p>Standalone AMS-LaTeX specialist monographs: "
-        "<a href=\"%s\">Q14 / Q9 / k = 6 Cyclic Ceiling Monograph</a> and "
+        "<a href=\"%s\">Spectral/SoS L_2 \u2265 N^{2/3}/2 &amp; p = 41 Prime Gap Preprint</a>, "
+        "<a href=\"%s\">Q14 / Q9 / k = 6 Cyclic Ceiling Monograph</a>, and "
         "<a href=\"%s\">Chained Frontier Technical Monograph</a>. "
         "A separate 10-format academic edition of the atlas is also published at "
         "<a href=\"white-paper/ERDOS_142_ATLAS.html\">/white-paper/</a>.</p>"
         % (esc(release_url()), esc(atlas_version()), esc(addendum), "\n".join(items),
+           esc(file_url("lab/neon_spectral_sos/paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf")),
            esc(file_url("papers/frontier_chain/erdos142_q14_q9_k6_frontier.pdf")),
            esc(file_url("papers/chained_frontier/erdos142_chained_breakthroughs.pdf")))
     )
@@ -969,7 +973,7 @@ def build(variant: str = "index"):
         masthead = """<header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1 id="page-heading" tabindex="-1">%(h1)s</h1>
-  <p class="status"><strong>v0.17.2 Grand Unification Frontier Closures.</strong> Exact bounded-difference densities now reach <strong>D = 84</strong> for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65, \u03b2<sub>3</sub>(65\u201368) = 14/69, \u03b2<sub>3</sub>(69\u201384) = 1/5), <strong>D = 34</strong> for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5; <a href="diagrams.html#period-35">see the 35-site witness</a>), and <strong>D = 10</strong> for six terms (118 additional exact entries beyond Raff\u2013Zeilberger 2009, plus constructive cyclic ceiling sup<sub>P\u22658</sub> cap<sub>6</sub>(\u2124<sub>P</sub>)/P \u2264 2/3); \u03b1<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42 is closed self-contained; 8/11 order-64 abelian optima plus the infinite (\u2124/4\u2124)<sup>n</sup> sharp dichotomy, dual unconditional T5.13, exact Q6 = 6/13 (SA2ExactLimit), exact all-k SA<sub>1</sub>, Q10 SaturationEnergyGap, 14-group Order-16 atlas, all-N Maker\u2013Breaker k = 4 (13/17), and k = 5 Maker-first M<sub>MF</sub>(5) = 28 (Lean N \u2265 28 + dual C++20/Rust) are certified; and Q9 records a new quadruple-corroborated log-concavity failure at N = 104 (OI24 closed; 73/73 = 100%% Build Standard).</p>
+  <p class="status"><strong>v0.18.0 Edition 6.0 Frontier Closures.</strong> Exact bounded-difference densities reach <strong>D = 84</strong> for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65, \u03b2<sub>3</sub>(65\u201368) = 14/69, \u03b2<sub>3</sub>(69\u201384) = 1/5), <strong>D = 34</strong> for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5; <a href="diagrams.html#period-35">see the 35-site witness</a>), and <strong>D = 10</strong> for six terms (118 additional exact entries beyond Raff\u2013Zeilberger 2009 + cyclic ceiling \u2264 2/3); all <strong>11/11 order-64 abelian optima</strong> (plus 345/345 pure-RUP LRAT proofs), \u03b1<sub>4</sub>(H<sub>5</sub>) = 42, infinite (\u2124/4\u2124)<sup>n</sup> / D<sub>2n</sub> / Q<sub>4n</sub> laws, and the complete <strong>51-group order-32 non-abelian atlas</strong> (Q<sub>32</sub> = 8 &lt; 9) are kernel-certified; exact Q6 = 6/13 (two independent Lean proofs), Rook-Placement SA (SA<sub>2</sub>(H<sub>4</sub>) \u2192 21/34, SA<sub>2</sub>(H<sub>5</sub>) \u2192 52/73, strict SA<sub>3</sub> &lt; SA<sub>2</sub>), strict L<sub>3</sub><sup>+</sup> &lt; L<sub>2</sub><sup>+</sup> on \u2124<sub>13</sub>, all-N L<sub>2</sub>(H<sub>3</sub>(N)) \u2265 N<sup>2/3</sup>/2 + p = 41 prime gap, sub-N<sup>4/5</sup> saturation s<sub>5</sub>(43<sup>t</sup>) \u2264 20<sup>t</sup>, and Maker\u2013Breaker k = 4 (13/17) / k = 5 (M<sub>MF</sub>(5) = 28) are verified across 116 default Lean 4.35.0 targets (5,112 proved-tier theorems, 0 sorry; 73/73 = 100%% Build Standard).</p>
   <p class="status">%(status)s</p>
   <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s

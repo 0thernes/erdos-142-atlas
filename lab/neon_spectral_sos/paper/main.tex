@@ -1,0 +1,739 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=teal!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Spectral-SoS Phase Transitions, Unconditional Order-2 Lasserre Barriers, and Crystal-Freezing Anomalies in Erd\H{o}s Problem 142},
+  pdfauthor={Alexander S. Donahue}
+]{hyperref}
+
+\emergencystretch=3em
+\setlength{\parskip}{0.35em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\capthree}{\operatorname{cap}_3}
+\newcommand{\Ltwo}{L_2}
+\newcommand{\Hn}[1]{H_3(#1)}
+\newcommand{\SvN}{S_{\mathrm{vN}}}
+\newcommand{\epilabel}[1]{\textsf{\footnotesize[#1]}}
+
+\title[Spectral-SoS Phase Transitions and Barriers in Erd\H{o}s \#142]{%
+Spectral--SoS Phase Transitions, Unconditional Order-2 Lasserre Barriers,
+and Crystal-Freezing Anomalies in Erd\H{o}s Problem~\#142}
+
+\author{Alexander S. Donahue}
+\address{Independent Researcher, Spokane, WA, USA \quad (ORCID: 0009-0006-8168-9648)}
+\email{0\_0@0thernes.art}
+\urladdr{https://github.com/0thernes}
+\date{December 2, 2026 \quad (\textit{Working Preprint --- Not Peer Reviewed})}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s Problem~\#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of a
+$k$-term arithmetic-progression-free ($k$-AP-free) subset of $[N] = \{0,1,\dots,N-1\}$; the
+problem remains open, with the current $k=3$ defect window anchored by Raghavan (2026) on the
+upper side and Elsholtz--Roth (2026) on the lower side. Rather than claiming a resolution of
+\#142, this paper establishes a linked chain of machine-checked and multi-engine certified
+results across five interacting sub-frontiers of the 3-AP and 4-AP landscape:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{Exact cyclic Order-2 Lasserre frontier and first prime integrality gap:}
+  Pure-kernel Lean~4.35.0 proofs (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide})
+  certify $\mathrm{AGL}(1,\Z_p)$-averaged Sum-of-Squares (SoS) upper bounds on $\Ltwo(\Z_p)$
+  and exact $\capthree(\Z_p)$ for all $10$ primes $5 \le p \le 37$ (up to $704 \times 704$
+  moment matrices) plus $p = 41$ ($862 \times 862$), independently re-verified with zero floats in
+  Safe Rust and Zig~0.17.0. Combined with a $6{,}351$-line pure-RUP CaDiCaL LRAT proof of
+  $\capthree(\Z_{41}) = 9$ and a Safe Rust exact \texttt{i128} Cholesky-DD primal witness
+  $\Ltwo(\Z_{41}) \ge 10.293788$, we prove that $p = 41$ is the \emph{exact first prime} where
+  $\lfloor \Ltwo(\Z_p) \rfloor > \capthree(\Z_p)$:
+  $9 < 10 < 10.293788 \le \Ltwo(\Z_{41}) \le 10.848255$.
+  \item \textbf{Finite interval Order-2 Lasserre frontier ($N = 14\dots 29$):}
+  A $\Z_2$-reflection block-diagonal ADMM solver paired with exact arbitrary-precision integer
+  SoS dual verification proves $\lfloor \Ltwo(\Hn{N}) \rfloor = r_3(N)$ for all $16$ intervals
+  $14 \le N \le 29$, breaking the $0.400$ density barrier at $N = 28$ ($0.393197$) and $N = 29$
+  ($0.384367$) while uncovering a staircase-driven integrality-gap oscillation.
+  \item \textbf{Unconditional all-$N$ Order-2 Lasserre $\Omega(N^{2/3})$ barrier:}
+  Using an exact integer biased-Fourier change of basis in which all $\Theta(N^3)$ single-3-AP
+  disjoint quadruples cancel identically, we prove unconditionally in Lean~4.35.0 that
+  $\Ltwo(\Hn{N}) \ge \tfrac{1}{2} N^{2/3}$ for all $N \ge 1000$ (with an explicit bound for all
+  $N \ge 1$), separating the semidefinite Order-2 Lasserre hierarchy from classical random
+  alteration $\Theta(N^{1/2})$ by a full $N^{1/6}$ polynomial factor. Whether fixed-level
+  $\Ltwo(\Hn{N})$ reaches linear $\Omega(N)$ remains open.
+  \item \textbf{World-record top-tail log-concavity failure at $N = 104$ and crystal locking:}
+  Bit-exact C++20/x86\_64-ASM and Zig~0.17.0 enumerations plus CaDiCaL SAT verification reveal
+  a strict top-tail log-concavity failure at $N = 104$:
+  $c_{27}(104)^2 / (c_{26}(104)\,c_{28}(104)) = 268^2 / (76{,}618 \cdot 1) = 0.937430 < 1$,
+  driven by a unique double-palindromic Cantor crystal $A_{104}^\star = L_{14} \cup (L_{14}+65)$
+  verified in Lean~4.35.0.
+  \item \textbf{Positional games, non-abelian order-64 Heisenberg $H_4$, and quantum-geometric
+  diagnostics:} Pure-kernel Lean proofs establish the 3-AP Avoider--Enforcer parity paradox in
+  both move orders and the universal 4-AP Maker--Breaker threshold $N_{\mathrm{MB1}}(4) = 13$.
+  For order-64 groups, a $725{,}098$-line pure-RUP LRAT proof paired with Lean algebraic laws
+  proves $\alpha_4(\mathrm{Heis}(\Z/4\Z)) = 32 < 36 = \alpha_4(\Z_4^3)$, demonstrating
+  even-modulus commutator collapse. Complementary Eshkol automatic-differentiation, Moonlab
+  bipartite-entanglement / QGTL Fubini--Study susceptibility, and seeded QRNG empirical controls
+  illuminate the sharp contrast between homogeneous cyclic phases and unique-crystal intervals.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\footnotesize
+\textbf{Preprint \& Verification Notice.} This is an unrefereed independent working preprint
+prepared with AI-assisted formalization, solver engineering, and auditing (research handle:
+\texttt{0thernes}; repository: \url{https://github.com/0thernes}). Every claim is tagged with
+an explicit epistemic label: \epilabel{proof-checked} (Lean~4.35.0 multi-kernel verified),
+\epilabel{computer-assisted} (exact zero-float integer / pure-RUP LRAT / dual-language bit-exact
+exhaustion), or \epilabel{empirical-audit} (numerical AD, quantum-state entanglement, and seeded
+Monte Carlo controls). Erd\H{o}s Problem~\#142 itself remains \textbf{open}.}}
+
+\section{Introduction and Scope Boundaries}
+\label{sec:intro}
+
+For integers $k \ge 3$ and $N \ge 1$, let $r_k(N)$ denote the maximum cardinality of a subset
+$A \subseteq [N] = \{0, 1, \dots, N-1\}$ containing no nontrivial $k$-term arithmetic
+progression ($k$-AP). Erd\H{o}s Problem~\#142 ($\$10{,}000$ prize) asks for an asymptotic
+formula for $r_k(N)$; for $k = 3$, defining the logarithmic defect $G_3(N) = \log(N / r_3(N))$,
+the current literature places
+\begin{equation}
+  \frac{1}{6} \;\le\; \liminf_{N\to\infty} \frac{\log G_3(N)}{\log\log N}
+  \;\le\; \limsup_{N\to\infty} \frac{\log G_3(N)}{\log\log N} \;\le\; \frac{1}{2},
+\end{equation}
+combining Raghavan's upper bound $r_3(N) \le N \exp(-c (\log N / \log\log N)^{1/6})$
+\cite{Raghavan2026} (superseding Kelley--Meka's $1/12$ \cite{KelleyMeka2023} and Bloom--Sisask's
+$1/9$ \cite{BloomSisask2023}) with Behrend-type lower bounds \cite{Behrend1946,ElsholtzRoth2026}.
+Because $r_k(N)$ exhibits severe finite-range oscillations and huge algorithmic--proof-complexity
+barriers, understanding \emph{where} convex relaxations fail, \emph{when} extremal ensembles
+freeze into unique crystals, and \emph{how} non-abelian group structure or adversarial game rules
+shift progression thresholds provides concrete falsifiable structure inside the \#142 landscape.
+
+This paper connects five open sub-problems from the Erd\H{o}s~\#142 research program into a
+single structural narrative organized around \emph{symmetry versus crystal locking}:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.2em]
+  \item \textbf{Semidefinite Sum-of-Squares (SoS) relaxations} (\S\ref{sec:cyclic}--\ref{sec:bernoulli}):
+  We determine the exact finite transition of Order-2 Lasserre $\Ltwo(\Z_p)$ on cyclic groups
+  through $p = 41$ (pinpointing the first integrality gap $\lfloor \Ltwo(\Z_p) \rfloor > \capthree(\Z_p)$
+  at $p = 41$), extend zero-float interval certificates $\Ltwo(\Hn{N})$ from $N = 13$ to
+  $N = 29$, and prove an unconditional all-$N$ lower bound $\Ltwo(\Hn{N}) \ge \tfrac{1}{2} N^{2/3}$
+  via an exact integer biased-Fourier cancellation identity.
+  \item \textbf{Top-tail crystal-freezing anomaly} (\S\ref{sec:logconcavity}):
+  Extending exact top-tail independent-set counts past $N = 96$ to $N = 105$, we discover a
+  world-record top-tail log-concavity violation at $N = 104$ ($\rho(104) = 0.937430 < 1$) and
+  identify its geometric driver: the unique double-palindromic Cantor crystal $A_{104}^\star$.
+  \item \textbf{Positional games and non-abelian order-64 groups} (\S\ref{sec:games}--\ref{sec:order64}):
+  We prove exact 3-AP Avoider--Enforcer non-monotonicity paradoxes and the universal 4-AP
+  Maker--Breaker threshold $N_{\mathrm{MB1}}(4) = 13$ in pure-kernel Lean, and close the
+  non-abelian even-modulus Heisenberg group $\alpha_4(\mathrm{Heis}(\Z/4\Z)) = 32$ via a
+  $725{,}098$-line pure-RUP LRAT proof.
+  \item \textbf{Quantum-geometric and AD diagnostics} (\S\ref{sec:diagnostics}):
+  Using Moonlab (\texttt{libquantumsim.dll}) and Fubini--Study susceptibility, we show that
+  cyclic $\Z_p$ extremal manifolds carry volume-law bipartite entanglement whereas unique-crystal
+  intervals ($N = 5, 14$) collapse to zero-entanglement product states ($S_{\mathrm{vN}} = 0$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Verification boundary and epistemic classification of all main results.}
+\label{tab:boundary}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}L{4.2cm}L{2.3cm}L{5.1cm}L{2.8cm}@{}}
+\toprule
+\textbf{Result / Artifact} & \textbf{Label} & \textbf{Primary Verification Chain} & \textbf{Open Boundary} \\
+\midrule
+Exact $\capthree(\Z_p)$ \& $\Ltwo(\Z_p)$ ($p = 5\dots 37$); $\Ltwo(\Z_{41}) \le 10.848255$ &
+\epilabel{proof-checked} &
+Lean~4.35 (\texttt{Lasserre2CertsA..41}), 0 \texttt{sorry}, 0 \texttt{native\_decide}; Rust + Zig \texttt{i256} + tamper &
+$p \ge 43$ SDP certificates \\
+First prime gap at $p = 41$: $9 < 10 < 10.293788 \le \Ltwo(\Z_{41})$ &
+\epilabel{computer-assisted} &
+CaDiCaL LRAT ($6{,}351$ lines, \texttt{rat=0}) + Safe Rust exact \texttt{i128} Cholesky-DD primal &
+Exact value of $\Ltwo(\Z_{41})$ within $[10.294, 10.848]$ \\
+Interval $\lfloor \Ltwo(\Hn{N}) \rfloor = r_3(N)$ ($N = 14\dots 29$; $0.3844$ at $N=29$) &
+\epilabel{computer-assisted} &
+$\Z_2$-ADMM SDP + zero-float exact Python arbitrary-precision integer SoS dual verifier &
+$N \ge 30$; first $N$ with $\lfloor \Ltwo(\Hn{N}) \rfloor > r_3(N)$ \\
+All-$N$ barrier: $\Ltwo(\Hn{N}) \ge \tfrac{1}{2} N^{2/3}$ ($\forall N \ge 1000$) &
+\epilabel{proof-checked} &
+Lean~4.35 (\texttt{Lasserre2BernoulliBarrier}), standard 3 axioms, 0 Mathlib, multi-kernel &
+Whether fixed $\Ltwo(\Hn{N})$ reaches linear $\Omega(N)$ \\
+Top-tail failure at $N = 104$ ($\rho = 0.937430 < 1$) \& unique $A_{104}^\star$ &
+\epilabel{computer-assisted} + \epilabel{proof-checked} &
+Counts: C++20/ASM + Zig~0.17 bit-exact + CaDiCaL SAT; $A_{104}^\star$ crystal \& inequality: Lean 0 axioms &
+Next failure $N > 105$; full polynomial $Z_N(z)$ roots \\
+3-AP AE paradox (both orders) \& $N_{\mathrm{MB1}}(4) = 13$ ($\forall N$) &
+\epilabel{proof-checked} &
+Lean~4.35 (\texttt{PositionalGamesProofs}), pure kernel \texttt{rfl} BST strategy DAGs, 0 axioms &
+Breaker-first $N_{\mathrm{MB2}}(4) = 17$ (C++ witness only) \\
+Order-64: $\alpha_4(\Z_4^3)=36$, $\alpha_4(H_4)=32$, $\alpha_4(\Z_2\times\Z_4\times\Z_8)=32$ &
+\epilabel{computer-assisted} + \epilabel{proof-checked} &
+Upper: CaDiCaL LRAT ($127\text{K}/725\text{K}/127\text{K}$ lines, \texttt{rat=0}); group laws \& witnesses: Lean 0 axioms &
+$\alpha_4(\Z_8^2) \in \{28, 29, 30\}$ (hard symmetry class) \\
+Eshkol AD, Moonlab/QGTL entanglement, QRNG alteration &
+\epilabel{empirical-audit} &
+Eshkol v1.3.6 JIT AD, \texttt{libquantumsim.dll}, seeded \texttt{quantum\_rng.o} (500 trials) &
+Finite-size diagnostics ($n \le 14$, $N \le 200$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Cyclic Order-2 Lasserre Frontier and First Prime Integrality Gap}
+\label{sec:cyclic}
+
+\subsection{Problem Definition and \texorpdfstring{$\mathrm{AGL}(1, \Z_p)$}{AGL(1, Zp)} Reduction}
+
+For an odd prime $p$, a subset $S \subseteq \Z_p$ is \emph{cyclic 3-AP-free} if there are no
+distinct $a, b, c \in S$ with $a + c \equiv 2b \pmod{p}$; let $\capthree(\Z_p)$ denote the
+maximum size of such a subset. Let $\mathcal{B}_p = \{\emptyset\} \cup \{\{i\} : i \in \Z_p\}
+\cup \{\{i, j\} : 0 \le i < j < p\}$ be the degree-$\le 2$ monomial basis of cardinality
+$m(p) = 1 + p + \binom{p}{2}$. An \emph{Order-2 Lasserre moment functional} of integer scale
+$D > 0$ on $\Z_p$ is a map $\mu : \mathcal{P}_{\le 4}(\Z_p) \to \Z$ satisfying:
+(i) $\mu(\emptyset) = D$;
+(ii) set invariance ($\mu(U)$ depends only on the underlying set of $U$);
+(iii) $\mu(U) = 0$ whenever $U$ contains a nontrivial cyclic 3-AP; and
+(iv) positive semidefiniteness of the $m(p) \times m(p)$ moment matrix $M_{U, V} = \mu(U \cup V)$,
+i.e., $\sum_{U, V \in \mathcal{B}_p} f(U) f(V) \mu(U \cup V) \ge 0$ for all $f : \mathcal{B}_p \to \Z$.
+The Order-2 Lasserre optimum is
+\begin{equation}
+  \Ltwo(\Z_p) \;=\; \sup\left\{ \frac{1}{D}\sum_{i \in \Z_p} \mu(\{i\}) \;:\; (D, \mu) \text{ feasible on } \Z_p \right\}.
+\end{equation}
+Because every cyclic 3-AP-free indicator $\mu_S(U) = \mathbf{1}[U \subseteq S]$ satisfies
+conditions (i)--(iv) with $D = 1$ (proved formally as \texttt{integral\_L2Cyclic\_feasible}),
+we always have $\capthree(\Z_p) \le \Ltwo(\Z_p)$.
+
+The affine group $\mathrm{AGL}(1, \Z_p) = \{ x \mapsto ax + b : a \in \Z_p^\times, b \in \Z_p \}$
+of order $p(p-1)$ acts on $\mathcal{B}_p$ preserving cyclic 3-APs. Averaging an Order-2 dual
+Sum-of-Squares certificate over $\mathrm{AGL}(1, \Z_p)$ collapses the $m(p) \times m(p)$ SDP
+into two small blocks: a translation-invariant trivial-character block $B_0$ of size
+$2 + (p-1)/2$ and a nontrivial-character Fourier block $B_1$ of size $1 + (p-1)/2$ (for
+$p = 41$, an $862 \times 862$ matrix reduces to $22 \times 22$ and $21 \times 21$ blocks!).
+Rationalizing the dual blocks to exact integer rank-1 Gram factors and rigorously absorbing all
+remaining orbit residuals via the PSD minor inequalities $0 \le \mu(U) \le D$ ($|U| \le 2$) and
+$|\mu(U)| \le D$ ($|U| \in \{3, 4\}$, proved in \texttt{Lasserre2CyclicCore.lean}) yields
+purely algebraic, zero-float dual upper bounds on both $\Ltwo(\Z_p)$ and $\capthree(\Z_p)$.
+
+\subsection{Pure-Kernel Lean~4.35.0 Certification up to \texorpdfstring{$p = 41$ ($862 \times 862$)}{p = 41 (862 x 862)}}
+
+Checking $p = 37$ ($704 \times 704$) and $p = 41$ ($862 \times 862$) strictly inside the Lean~4
+kernel \emph{without} \texttt{native\_decide} required overcoming both quadratic list lookup and
+C-stack thunk overflow in kernel reduction. We developed two verified streaming kernel evaluators:
+\path{Lasserre2CyclicStream.lean} (depth-3 quadtree \texttt{QTree (List Nat)} orbit lookup
+with zero \texttt{Array.getElem!}) and \path{Lasserre2CyclicRowMerge.lean} (per-row
+\texttt{QTreeNat.merge} forcing accumulator reduction once per row, cutting peak C-stack depth
+$21\times$ from $18{,}081$ to $861$ at $p = 41$).
+
+\begin{theorem}[Cyclic Order-2 Lasserre Frontier, $p = 5 \dots 41$ \epilabel{proof-checked}]
+\label{thm:cyclic-frontier}
+In Lean~4.35.0 (\texttt{Lasserre2CertsA}--\texttt{Lasserre2Certs41}, zero Mathlib, zero
+\texttt{sorry}, zero \texttt{native\_decide}), for every prime $p \in \{5, 7, 11, 13, 17, 19,
+23, 29, 31, 37\}$, the exact cyclic 3-AP-free maximum equals the floor of the certified Order-2
+Lasserre bound, $\lfloor \Ltwo(\Z_p) \rfloor = \capthree(\Z_p)$, as listed in
+Table~\ref{tab:cyclic}. For $p = 41$, Lean certifies $\Ltwo(\Z_{41}) \le 10.848255$ and
+$9 \le \capthree(\Z_{41}) \le 10$.
+\end{theorem}
+
+\begin{theorem}[First Prime Order-2 Lasserre Integrality Gap at $p = 41$ \epilabel{computer-assisted}]
+\label{thm:p41-gap}
+At $p = 41$:
+\begin{equation}
+  \capthree(\Z_{41}) \;=\; 9 \;<\; 10 \;<\; \frac{10{,}293{,}788}{1{,}000{,}000}
+  \;=\; 10.293788 \;\le\; \Ltwo(\Z_{41}) \;\le\; 10.848255.
+\end{equation}
+In particular, $p = 41$ is the smallest prime modulus for which $\lfloor \Ltwo(\Z_p) \rfloor >
+\capthree(\Z_p)$, with an integrality gap strictly exceeding $1.293788$.
+\end{theorem}
+
+\begin{proof}[Verification summary]
+Upper bound $\capthree(\Z_{41}) \le 9$: CaDiCaL~2.1.2 generates a $6{,}351$-line pure-RUP LRAT
+refutation (\texttt{results/lrat/cap3\_z41\_ge10.lrat}, \texttt{rat=0}), independently verified
+as \texttt{s VERIFIED UNSAT} by \texttt{lrat\_checker.py} (and similarly
+\texttt{cap3\_z43\_ge10.lrat}, $11{,}813$ lines, proves $\capthree(\Z_{43}) = 9$).
+Primal lower bound $\Ltwo(\Z_{41}) \ge 10.293788$: Safe Rust (\texttt{\#![forbid(unsafe\_code)]},
+\texttt{-D warnings}, \texttt{verify\_p41\_primal\_gap.rs}) constructs an explicit
+$\mathrm{AGL}(1,\Z_{41})$-invariant $862 \times 862$ integer moment matrix $M$ with zero 3-AP
+entries and verifies $M \succ 0$ via exact \texttt{i128} integer Cholesky diagonal-dominance
+(\texttt{min\_dd\_margin} $= +9.995 \times 10^{17} > 0$). All $11$ dual SoS certificates and
+witnesses are additionally cross-verified with zero floats in Safe Rust
+(\texttt{verify\_cyclic\_sos.rs}) and Zig~0.17.0 native \texttt{i256}
+(\texttt{verify\_cyclic\_sos.zig}), both passing live negative tamper controls rejecting the
+false bound $\capthree(\Z_{19}) \le 5$ / $\capthree(\Z_{37}) \le 9$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact cyclic 3-AP-free maxima $\capthree(\Z_p)$ and certified Order-2 Lasserre upper
+bounds $\Ltwo(\Z_p)$ across all $11$ primes $p = 5 \dots 41$. All $p \le 37$ are tight in Lean
+4.35.0; $p = 41$ exhibits the exact first prime floor-level integrality gap.}
+\label{tab:cyclic}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$p$ & $m(p)$ & $\capthree$ & Lean $\Ltwo$ UB & $\Ltwo/p$ & $\capthree/p$ & Tight? & Verification \\
+\midrule
+5  & $16^2$  & 2  & 2.000888  & 0.400178 & 0.400000 & Yes & Lean + Rust + Zig \\
+7  & $29^2$  & 3  & 3.000000  & 0.428571 & 0.428571 & Yes & Lean + Rust + Zig \\
+11 & $67^2$  & 4  & 4.044696  & 0.367700 & 0.363636 & Yes & Lean + Rust + Zig \\
+13 & $92^2$  & 4  & 4.284953  & 0.329612 & 0.307692 & Yes & Lean + Rust + Zig \\
+17 & $154^2$ & 5  & 5.008635  & 0.294626 & 0.294118 & Yes & Lean + Rust + Zig \\
+19 & $191^2$ & 6  & 6.011600  & 0.316400 & 0.315789 & Yes & Lean (Roth $6/19$) \\
+23 & $277^2$ & 6  & 6.931029  & 0.301349 & 0.260870 & Yes & Lean + Rust + Zig \\
+29 & $436^2$ & 8  & 8.484630  & 0.292573 & 0.275862 & Yes & Lean + Rust + Zig \\
+31 & $497^2$ & 8  & 8.873054  & 0.286228 & 0.258065 & Yes & Lean + Rust + Zig \\
+37 & $704^2$ & 10 & 10.064558 & 0.272015 & 0.270270 & Yes & Lean + Rust + Zig \\
+41 & $862^2$ & 9  & 10.848255 & 0.264592 & 0.219512 & \textbf{Gap} & LRAT ($=9$), Rust ($\ge 10.294$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_cyclic_l2_vs_cap3_p41_gap.pdf}
+  \caption{Exact cyclic $\capthree(\Z_p)$ versus Lean-certified Order-2 Lasserre upper bounds
+  $\Ltwo(\Z_p)$ for $p = 5 \dots 41$, together with the Eshkol compiler-native AD power-law fit
+  $0.605\,p^{0.7775}$ and the sharp first prime integrality gap at $p = 41$.}
+  \label{fig:cyclic}
+\end{figure}
+\FloatBarrier
+
+\section{Finite Interval Lasserre-2 Frontier (\texorpdfstring{$N = 14\dots 29$}{N = 14..29}) and Oscillating Gaps}
+\label{sec:interval}
+
+For integer intervals $\Hn{N}$ on $\{0, 1, \dots, N-1\}$, only the reflection symmetry
+$x \mapsto N - 1 - x$ ($\Z_2$) is available, making naive dense interior-point or cutting-plane
+SDP formulations prohibitive beyond $N \approx 13$. In \texttt{interval\_l2\_z2.py}, we exploit
+exact $\Z_2$-reflection orthogonal block-diagonalization $Q^\top Y Q = \mathrm{diag}(Y_+, Y_-)$
+combined with $O(m^2)$ vectorized orbit-averaging projection (\texttt{np.bincount}) inside an
+over-relaxed ADMM splitting solver with pre-allocated scratch buffers. Once ADMM converges, we
+discard floating-point trust completely: the dual negative eigenspaces are lifted to exact
+integer Gram vectors $w_k \in \Z^m$, accumulated in overflow-checked exact \texttt{int64} /
+arbitrary-precision Python integers, and all orbit residuals are bounded rigorously by
+$0 \le \mu(U) \le 1$ ($|U| \le 2$) and $|\mu(U)| \le 1$ ($|U| \in \{3, 4\}$).
+
+\begin{proposition}[Zero-Float Interval Frontier $N = 14\dots 29$ \epilabel{computer-assisted}]
+\label{prop:interval-frontier}
+For every integer $N \in \{14, 15, \dots, 29\}$, the exact zero-float integer Sum-of-Squares
+dual certificate in \texttt{results/interval\_l2\_z2\_frontier.json} proves
+$\lfloor \Ltwo(\Hn{N}) \rfloor = r_3(N)$ ($16/16$ tight floors). In particular, the certified
+Order-2 Lasserre interval density drops strictly below $0.400$ at $N = 28$
+($\Ltwo(\Hn{28}) \le 11.009519$, density $0.393197$) and reaches $0.384367$ at $N = 29$
+($\Ltwo(\Hn{29}) \le 11.146633$, $436 \times 436$ matrix, $11{,}479$ $\Z_2$-orbits).
+\end{proposition}
+
+\paragraph{Plateau-Tail Integrality-Gap Oscillation.}
+Comparing the ADMM primal objective and exact zero-float SoS upper bound across $N = 14\dots 29$
+(Table~\ref{tab:interval} and Figure~\ref{fig:bernoulli}(a)) reveals a striking structural
+phenomenon absent in cyclic $\Z_p$: whenever $r_3(N)$ sits at the \emph{end} of a constant
+plateau just prior to a staircase jump, $\Ltwo(\Hn{N})$ opens a strict fractional gap
+($N = 18$: $8.042$; $N = 19$: $8.177$; $N = 22$: $9.035$; $N = 23$: $9.261$; $N = 29$: $11.147$),
+smoothly anticipating the next increment $r_3(N) + 1$. Immediately after $r_3(N)$ steps upward,
+the relaxation snaps back to near-exact integrality ($N = 16, 17, 21, 25, 28$ all have
+$\Ltwo - r_3 < 0.013$).
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-float exact integer SoS interval frontier $\Ltwo(\Hn{N})$ for $N = 14 \dots 29$.
+All $16$ values certify $\lfloor \Ltwo(\Hn{N}) \rfloor = r_3(N)$; bold entries mark densities
+strictly below $0.400$.}
+\label{tab:interval}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rrrrrr|rrrrrr@{}}
+\toprule
+$N$ & $m$ & $r_3$ & Primal & SoS UB & Density & $N$ & $m$ & $r_3$ & Primal & SoS UB & Density \\
+\midrule
+14 & 106 & 8  & 7.917280 & 8.937014 & 0.638358 & 22 & 254 & 9  & 9.030534  & 9.034784  & 0.410672 \\
+15 & 121 & 8  & 7.993473 & 8.036605 & 0.535774 & 23 & 277 & 9  & 9.257888  & 9.261374  & 0.402668 \\
+16 & 137 & 8  & 8.000002 & 8.000952 & 0.500060 & 24 & 301 & 10 & 9.996587  & 10.969721 & 0.457072 \\
+17 & 154 & 8  & 8.000514 & 8.002462 & 0.470733 & 25 & 326 & 10 & 10.004000 & 10.012149 & 0.400486 \\
+18 & 172 & 8  & 8.042761 & 8.042180 & 0.446788 & 26 & 352 & 11 & 10.901160 & 11.359540 & 0.436905 \\
+19 & 191 & 8  & 8.177373 & 8.177077 & 0.430372 & 27 & 379 & 11 & 11.002856 & 11.040119 & 0.408893 \\
+20 & 211 & 9  & 8.900256 & 9.026269 & 0.451313 & 28 & 407 & 11 & 11.000071 & 11.009519 & \textbf{0.393197} \\
+21 & 232 & 9  & 8.999994 & 9.002917 & 0.428710 & 29 & 436 & 11 & 11.134609 & 11.146633 & \textbf{0.384367} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Unconditional All-\texorpdfstring{$N$}{N} Order-2 Lasserre \texorpdfstring{$\Omega(N^{2/3})$}{Omega(N\^{}(2/3))} Barrier}
+\label{sec:bernoulli}
+
+While linear Sherali--Adams relaxations of $\Hn{N}$ admit linear-density fooling distributions
+at any fixed round $t$ (giving $\mathrm{SA}_t(\Hn{N}) = \Omega_t(N)$), constructing an
+unconditional \emph{positive semidefinite} moment matrix for Order-2 Lasserre $\Ltwo(\Hn{N})$
+is dramatically harder because PSD positivity enforces global spectral inequalities across all
+$\binom{N}{2} + N + 1$ basis functions. Here we prove an unconditional polynomial lower bound
+$\Ltwo(\Hn{N}) \ge \tfrac{1}{2} N^{2/3}$ for every $N \ge 1000$ in pure Lean~4.35.0
+(\texttt{Lasserre2BernoulliBarrier.lean}, zero Mathlib).
+
+\subsection{Exact Integer Biased-Fourier Cancellation Mechanism}
+
+Fix rational density $p = a / b$ ($0 < a$, $2a \le b$) and scale $D = b^4$. Define the
+\emph{3-AP-truncated Bernoulli pseudodistribution} $\mu_{a,b} : \mathcal{P}_{\le 4}([N]) \to \Z$
+by $\mu_{a,b}(U) = p_{\mathrm{Bern}}(U) - \delta_{\mathrm{3AP}}(U)$, where
+\begin{equation}
+  p_{\mathrm{Bern}}(U) = a^{|U|} b^{4 - |U|}, \qquad
+  \delta_{\mathrm{3AP}}(U) = \mathbf{1}[U \text{ contains a 3-AP}] \cdot a^{|U|} b^{4 - |U|}.
+\end{equation}
+Clearly $\mu_{a,b}(\emptyset) = b^4$, $\mu_{a,b}$ vanishes on all subsets containing a 3-AP, and
+$\sum_{i < N} \mu_{a,b}(\{i\}) = N a b^3 = p N \cdot b^4$. To prove $M(\mu_{a,b}) \succeq 0$
+without floating-point error, transform the standard monomial basis $\{x_S\}$ to the
+\emph{integer biased-Fourier basis} $\psi_S(x) = \prod_{i \in S} (b x_i - a)$ for
+$|S| \le 2$. Theorem \texttt{biased\_fourier\_quad\_id} proves the exact identity
+\begin{equation}
+  b^4 \sum_{S, T \in \mathcal{B}_N} f(S) f(T) \mu_{a,b}(S \cup T)
+  \;=\; \sum_{U, V \in \mathcal{B}_N} g(U) g(V) \big(\Phi_{\mathrm{Bern}}(U, V) - \Phi_{\mathrm{3AP}}(U, V)\big),
+\end{equation}
+where:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.15em]
+  \item \textbf{Exact diagonalization of $p_{\mathrm{Bern}}$:}
+  $\Phi_{\mathrm{Bern}}(U, V) = 0$ for $U \ne V$, with strictly positive diagonal entries
+  $b^8$ ($|U| = 0$), $a(b-a)b^6$ ($|U| = 1$), and $a^2(b-a)^2 b^4$ ($|U| = 2$).
+  \item \textbf{Exact cancellation of all $\Theta(N^3)$ single-3-AP quadruples:}
+  For disjoint pairs $U = \{i, j\}$ and $V = \{k, \ell\}$ whose 4-element union $W$ contains
+  \emph{exactly one} 3-AP, the inclusion--exclusion sum defining $\Phi_{\mathrm{3AP}}(U, V)$
+  yields
+  \[
+    \Phi_{\mathrm{3AP}}(U, V) \;=\; b^4 a^3 (a - a) \;=\; 0 \quad (\texttt{evalPsi\_delta\_disjoint\_four})!
+  \]
+  Thus every single-3-AP quadruple vanishes identically! Nonzero off-diagonal entries of
+  $\Phi_{\mathrm{3AP}}$ survive \emph{only} on: (a) degree-$(1, 2)$ 3-AP triples (degree
+  $\le N$ per singleton, $\le 3$ per pair); (b) overlapping degree-$(2, 2)$ 3-AP triples
+  (degree $\le 6$ per pair); and (c) disjoint double-3-AP quadruples, which occur in exactly
+  three affine gap-ratio shapes ($1{:}1{:}1$, $1{:}1{:}2$, $2{:}1{:}1$), giving row degree
+  $\le 18$ per pair (\texttt{deg\_double\_3ap\_le})!
+\end{enumerate}
+
+Applying exact integer weighted Cauchy--Schwarz (Gershgorin diagonal dominance in rescaled
+coordinates) yields the sharp algebraic feasibility criterion:
+
+\begin{theorem}[Unconditional All-$N$ Order-2 Lasserre $\Omega(N^{2/3})$ Barrier
+\epilabel{proof-checked}]
+\label{thm:bernoulli-barrier}
+For all $N \ge 1$ and positive integers $a, b$ with $2a \le b$, if
+\begin{equation}
+  3 N a^3 + 6 a (b - a)(b + a) \;\le\; (b - a)^3,
+  \label{eq:margin}
+\end{equation}
+then $(b^4, \mu_{a,b})$ is strictly Order-2 Lasserre feasible on $\Hn{N}$ with objective
+$(a/b) N$ (theorem \path{lasserre2_bernoulli_feasible}). Consequently:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.15em]
+  \item For every $N \ge 1000$, there exists a feasible $(D, \mu)$ on $\Hn{N}$ with
+  $8\,(\mathrm{sumObjInterval}\,N\,\mu)^3 \ge N^2 D^3$, i.e.,
+  $\Ltwo(\Hn{N}) \ge \tfrac{1}{2} N^{2/3}$ (theorem \path{lasserre2_interval_cubic_barrier}).
+  \item For every $N \ge 1$, $\Ltwo(\Hn{N}) \ge N / (\lceil (3N)^{1/3} \rceil + 16)$
+  (theorem \path{lasserre2_interval_all_N}).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Asymptotic Constant via Eshkol AD and Separation from Random Alteration.}
+The Eshkol v1.3.6-evolve compiler-native forward-mode AD and Taylor-tower audit
+(\path{eshkol_spectral_barrier_audit.esk}) solves the exact boundary equation
+$F_N(p) = (1-p)^3 - 3Np^3 - 6p(1-p)(1+p) = 0$ via Newton--Raphson to machine precision
+($|F(p^*)| \le 2.2 \times 10^{-16}$, $F''(p^*) < 0$), showing $N p^*(N) / N^{2/3} = 0.5544$
+at $N = 10^3$, $0.6790$ at $N = 10^6$, and $0.6919 \to 3^{-1/3} \approx 0.693361$ at $N = 10^9$.
+In contrast, classical random alteration yields only $\Theta(N^{1/2})$ (empirically audited
+with deterministic seeded \texttt{quantum\_rng.o} over $500$ trials per $N \in \{20,\dots,200\}$,
+where $N p^*(N) / \bar{S}_{\mathrm{alter}}$ climbs steadily from $0.752\times$ at $N = 20$ to
+$1.772\times$ at $N = 200$; Figure~\ref{fig:bernoulli}(b)). Notice honestly that
+Theorem~\ref{thm:bernoulli-barrier} does \emph{not} yet resolve whether fixed-level
+$\Ltwo(\Hn{N}) = \Omega(N)$: constructing an Order-2 PSD pseudodistribution at constant density
+requires higher-order Behrend-like correlations rather than independent Bernoulli truncation.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_bernoulli_n23_and_interval_l2.pdf}
+  \caption{(a) Exact zero-float interval $\Ltwo(\Hn{N})/N$ frontier for $N = 14 \dots 29$,
+  showing tight integer floors, plateau-tail fractional gaps, and densities below $0.400$ at
+  $N = 28, 29$. (b) Log-log comparison of our Lean-proved $\Omega(N^{2/3})$ Order-2 Lasserre
+  barrier, Eshkol exact root $\sim 3^{-1/3} N^{2/3}$, exact $r_3(N)$, and seeded QRNG random
+  alteration $\Theta(N^{1/2})$.}
+  \label{fig:bernoulli}
+\end{figure}
+\FloatBarrier
+
+\section{World-Record Top-Tail Log-Concavity Failure at \texorpdfstring{$N = 104$}{N = 104}}
+\label{sec:logconcavity}
+
+Let $Z_N(z) = \sum_{k=0}^{r_3(N)} c_k(N)\,z^k$ be the independence polynomial of the 3-AP
+hypergraph $\Hn{N}$, where $c_k(N)$ counts 3-AP-free subsets of $[N]$ of cardinality $k$.
+Testing whether the top-tail coefficients satisfy log-concavity
+$\rho(N) := c_{r-1}(N)^2 / (c_{r-2}(N) c_r(N)) \ge 1$ (where $r = r_3(N)$) probes whether
+extremal 3-AP-free ensembles behave like well-mixed hard-core gases or undergo abrupt
+first-order crystal-freezing transitions.
+
+Using two completely independent exact bitboard counters---Engine~1 in OpenMP C++20 with
+explicit x86\_64 inline assembly (\texttt{tzcntq}, \texttt{blsrq}, \texttt{popcntq};
+\path{logconcavity_asm_omp.cpp}) using $O(1)$ bit-reversed shift pruning, and Engine~2 in
+Zig~0.17.0 (\path{logconcavity_zig.zig})---plus a third-engine CaDiCaL SAT enumerator of all
+extremal sets (\path{save_q9_double_verified.py}) and C++20 extractor
+(\path{dump_n104_unique.cpp}), we obtain bit-exact agreement through $N = 105$
+(Table~\ref{tab:logconcavity}).
+
+\begin{theorem}[Top-Tail Log-Concavity Failure at $N = 104$ and Unique Double-Palindromic
+Crystal $A_{104}^\star$ \epilabel{computer-assisted} + \epilabel{proof-checked}]
+\label{thm:n104}
+At $N = 104$ ($r_3(104) = 28$), exact dual-engine (C++20/ASM + Zig~0.17.0) counting yields
+\begin{equation}
+  c_{26}(104) = 76{,}618, \qquad c_{27}(104) = 268, \qquad c_{28}(104) = 1,
+\end{equation}
+violating top-tail log-concavity strictly:
+\begin{equation}
+  \rho(104) \;=\; \frac{268^2}{76{,}618 \cdot 1} \;=\; \frac{71{,}824}{76{,}618}
+  \;\approx\; 0.937430 \;<\; 1.
+\end{equation}
+The unique extremal 28-element 3-AP-free set in $[104]$ is the double-palindromic Cantor crystal
+\begin{equation}
+  A_{104}^\star \;=\; L_{14} \cup (L_{14} + 65), \qquad
+  L_{14} \;=\; \{0, 4, 6, 9, 10, 13, 15, 23, 25, 28, 29, 32, 34, 38\}.
+\end{equation}
+Pure-kernel zero-axiom Lean~4.35.0 (\texttt{Order64AndN104.lean}) verifies that
+$|A_{104}^\star| = 28$, $A_{104}^\star$ is 3-AP-free, both $L_{14}$ ($38 - L_{14} = L_{14}$)
+and $A_{104}^\star$ ($103 - A_{104}^\star = A_{104}^\star$) are palindromic, and
+$268^2 < 76{,}618 \cdot 1$ while $N = 105$ restores log-concavity ($648^2 \ge 183{,}647 \cdot 2$).
+\end{theorem}
+
+\paragraph{Physical Mechanism: First-Order Crystal Locking.}
+Because $A_{104}^\star$ spans the full endpoints $\{0, 103\}$ with an empty $26$-site central
+forbidden void $[39, 64]$, it has zero translational entropy in $[104]$ ($c_{28}(104) = 1$).
+Deleting two elements ($c_{26} = 76{,}618$) releases combinatorial entropy far faster than the
+square of single-defect excitations ($c_{27} = 268$), driving $\rho(104) < 1$. Adding a single
+site ($N = 105$) unlocks the translate $A_{104}^\star + 1$, doubling $c_{28}(105) = 2$ and
+restoring $\rho(105) = 1.143237 > 1$ (Figure~\ref{fig:n104}).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact top-tail 3-AP-free counts $(c_{r-2}, c_{r-1}, c_r)$ and log-concavity ratios
+$\rho(N)$ for $N = 95 \dots 105$ (note $N = 102, 103$ omitted from top-tail scan).}
+\label{tab:logconcavity}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rrrrrrll@{}}
+\toprule
+$N$ & $r_3$ & $c_{r-2}(N)$ & $c_{r-1}(N)$ & $c_r(N)$ & $\rho(N)$ & Verdict & Engines \\
+\midrule
+95  & 26 & 379,064    & 2,840   & 8   & 2.659630 & PASS & C++20/ASM + C33 prior \\
+96  & 26 & 986,577    & 8,714   & 38  & 2.025060 & PASS & C++20/ASM + C33 prior \\
+97  & 26 & 2,335,431  & 21,200  & 86  & 2.237723 & PASS & C++20/ASM \\
+98  & 26 & 5,586,923  & 51,980  & 185 & 2.614136 & PASS & C++20/ASM \\
+99  & 26 & 11,989,204 & 115,952 & 470 & 2.385988 & PASS & C++20/ASM \\
+100 & 27 & 306,224    & 1,378   & 2   & 3.100482 & PASS & C++20/ASM + Zig + SAT \\
+101 & 27 & 769,548    & 4,486   & 12  & 2.179223 & PASS & C++20/ASM + Zig \\
+\textbf{104} & \textbf{28} & \textbf{76,618} & \textbf{268} & \textbf{1} & \textbf{0.937430} & \textbf{FAIL} & \textbf{C++20/ASM + Zig + SAT + Lean} \\
+105 & 28 & 183,647    & 648     & 2   & 1.143237 & PASS & C++20/ASM + SAT + Lean \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_n104_crystal_and_tail_failure.pdf}
+  \caption{(a) Exact top-tail log-concavity ratios $\rho(N)$ across $N = 95 \dots 105$, showing
+  the strict violation $\rho(104) = 0.937430 < 1$. (b) Site occupancy of the unique
+  double-palindromic 28-element Cantor crystal $A_{104}^\star = L_{14} \cup (L_{14} + 65)$.}
+  \label{fig:n104}
+\end{figure}
+\FloatBarrier
+
+\section{Pure-Kernel Positional Games on Interval Progressions}
+\label{sec:games}
+
+In Maker--Breaker (resp.\ Avoider--Enforcer) played on $[N]$ with winning sets equal to all
+nontrivial $k$-APs, two players alternate claiming unclaimed integers until the board is full;
+Maker wins by occupying a $k$-AP (Breaker by blocking all $k$-APs), while in the mis\`ere
+Avoider--Enforcer game Enforcer wins iff Avoider is forced to occupy a $k$-AP. Using inductive
+bitmask game semantics (\texttt{PositionalGames.lean}) and compressed binary search tree
+strategy DAGs checked strictly by kernel reduction \texttt{rfl} (\texttt{PositionalGamesDag.lean},
+\texttt{PositionalGamesProofs.lean}, zero axioms), we establish:
+
+\begin{theorem}[Positional Game Thresholds and Avoider--Enforcer Non-Monotonicity Paradox
+\epilabel{proof-checked}]
+\label{thm:games}
+In pure-kernel Lean~4.35.0 (zero axioms \texttt{[]}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.15em]
+  \item \textbf{3-AP Avoider--Enforcer strict parity non-monotonicity (both move orders):}
+  Under Avoider-first play (\texttt{ae3\_nonmonotonic\_paradox\_avoider\_first}), Enforcer wins
+  at $N = 5$, \emph{Avoider wins at $N = 6$}, and Enforcer wins at $N = 7$. Under
+  Enforcer-first play (\texttt{ae3\_nonmonotonic\_paradox\_enforcer\_first}), Avoider wins at
+  $N = 5$, Enforcer wins at $N = 6$, \emph{Avoider wins at $N = 7$}, and Enforcer wins at
+  $N = 8$.
+  \item \textbf{Exact Maker--Breaker thresholds for all $N \in \N$:}
+  Maker wins 3-AP Maker--Breaker (Maker-first) iff $N \ge 5$ (\texttt{mb3\_maker\_first\_threshold}),
+  Breaker-first iff $N \ge 10$ (\texttt{mb3\_breaker\_first\_threshold}), and wins 4-AP
+  Maker--Breaker (Maker-first) iff $N \ge 13$ (\texttt{mb4\_maker\_first\_threshold}).
+\end{enumerate}
+\end{theorem}
+
+The parity paradox arises because enlarging $N$ from an odd to an even integer can keep
+Avoider's mandatory final cardinality $\lceil N/2 \rceil$ (or $\lfloor N/2 \rfloor$) unchanged
+while expanding the available progression-avoiding room by one element.
+
+\section{Order-64 Non-Abelian Heisenberg \texorpdfstring{$H_4$}{H4} Commutator Collapse}
+\label{sec:order64}
+
+For odd modulus $m = 5$, $2$ is invertible mod $5$, so the quadratic shear
+$(x, y, z) \mapsto (x, y, z - 3xy) \bmod 5$ bijects right 4-APs $(g, gd, gd^2, gd^3)$ in the
+non-abelian Heisenberg group $H_5 = \mathrm{Heis}(\Z/5\Z)$ onto affine 4-point lines in
+$\Z_5^3$, yielding $\alpha_4(H_5) = \alpha_4(\Z_5^3) = 42$. At \emph{even} modulus $m = 4$,
+$2$ is a zero-divisor mod $4$ and the shear breaks completely: in $H_4 = \mathrm{Heis}(\Z/4\Z)$
+with product $(x_1, y_1, z_1)(x_2, y_2, z_2) = (x_1+x_2, y_1+y_2, z_1+z_2+x_1 y_2) \bmod 4$,
+every element with $x, y$ odd satisfies $g^4 = (0, 0, 2) \ne 0$ and $g^8 = 0$. Hence $H_4$ has
+\emph{strict exponent $8$}, placing it outside the abelian exponent-$4$ bound
+$2|S| \le |G| + |G[2]|$ that gives $\alpha_4(\Z_4^3) = 36$.
+
+\begin{theorem}[Even-Modulus Heisenberg Collapse at Order 64
+\epilabel{computer-assisted} + \epilabel{proof-checked}]
+\label{thm:order64}
+Among groups of order $64$ under distinct right 4-APs $(g, gd, gd^2, gd^3)$:
+\begin{align}
+  \alpha_4(\Z_4^3) &= 36 \quad (448\text{ 4-APs}), \qquad
+  \alpha_4(H_4) = 32 \quad (832\text{ 4-APs}), \\
+  \alpha_4(\Z_2 \times \Z_4 \times \Z_8) &= 32 \quad (1{,}216\text{ 4-APs}).
+\end{align}
+Pure-kernel zero-axiom Lean~4.35.0 (\texttt{Order64AndN104.lean}) proves associativity,
+non-commutativity, strict exponent $8$ of $H_4$, and validity of all three maximal witnesses
+($36$, $32$, $32$); independent CaDiCaL~2.1.2 pure-RUP LRAT proofs
+(\texttt{127,227}, \texttt{725,098}, and \texttt{127,240} lines, all \texttt{rat=0},
+\texttt{s VERIFIED UNSAT}) certify the matching upper bounds.
+\end{theorem}
+
+\section{Quantum-Geometric Entanglement Audit and Multi-Kernel Certification}
+\label{sec:diagnostics}
+
+\subsection{Moonlab Bipartite Entanglement and QGTL Fubini--Study Metric}
+
+To probe the symmetry-versus-crystal-locking dichotomy from an independent physical perspective
+(\epilabel{empirical-audit}), we construct the coherent Rokhsar--Kivelson 3-AP-free Gibbs state
+$|\psi_G(\mu)\rangle = Z_G(\mu)^{-1/2} \sum_{S \subseteq G\text{ 3-AP-free}} e^{\mu |S|/2} |S\rangle$
+on $n = |G|$ qubits in C11 (\texttt{moonlab\_cyclic\_qgtl\_audit.c}), linked directly against
+Moonlab (\texttt{libquantumsim.dll}). We compute both the exact half-chain von Neumann
+entanglement entropy $\SvN(A{:}B; \mu)$ via \texttt{entanglement\_entropy\_bipartition} and the
+exact Fubini--Study Quantum Geometric Tensor component
+$g_{\mu\mu}(\mu) = \langle \partial_\mu \psi | \partial_\mu \psi \rangle -
+|\langle \psi | \partial_\mu \psi \rangle|^2 = \tfrac{1}{4}\operatorname{Var}_\mu(|S|)$
+across $\mu \in [-6, 6]$. As shown in Figure~\ref{fig:synthesis}(a), homogeneous cyclic groups
+$\Z_p$ ($p = 5, 7, 11, 13$) exhibit monotonic volume-law entanglement growth in the extremal
+ground-state manifold ($\SvN(\infty) = 2.004 \to 4.513$ bits) driven by $\mathrm{AGL}(1,\Z_p)$
+degeneracy, whereas intervals with unique extremal crystals ($N = 5$ and $N = 14$, the exact
+small-$N$ analogue of $A_{104}^\star$) undergo complete entanglement collapse
+($\SvN(\infty) = 0.000$ bits) accompanied by a sharper Fubini--Study susceptibility peak
+($g_{\mu\mu}^{\max} = 0.3573$ at $N = 14$ versus $0.2520$ at $p = 13$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_games_h4_moonlab_synthesis.pdf}
+  \caption{(a) Moonlab (\texttt{libquantumsim.dll}) half-chain von Neumann entanglement entropy
+  $\SvN$ contrasting cyclic $\Z_p$ volume-law growth against unique-crystal interval collapse
+  ($N = 5, 14 \Rightarrow \SvN = 0.000$ bits). (b) Order-64 exact 4-AP-free maxima and hyperedge
+  counts showing the non-abelian even-modulus commutator collapse $\alpha_4(\Z_4^3) = 36 \to
+  \alpha_4(H_4) = 32$.}
+  \label{fig:synthesis}
+\end{figure}
+
+\subsection{Multi-Kernel Lean~4.35.0 Certification and Artifact Reproducibility}
+
+The entire 18-module Lean~4.35.0 package (\texttt{lab/neon\_spectral\_sos/lean/}, zero Mathlib,
+zero \texttt{sorry}, zero \texttt{native\_decide}) is packaged under a Palomar-style
+\texttt{Challenge.lean} / \texttt{Solution.lean} statement-fidelity contract and audited by
+\texttt{verify\_six\_kernels.py} across independent type-checking kernels:
+(1) \texttt{lake build -{}-wfail} and \texttt{lean -D warningAsError=true} ($0$ warnings);
+(2) \texttt{VerifyAxioms.lean} ($46$ audited headline theorems, strictly within
+$\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, with $8$ zero-axiom
+\texttt{[]} theorems and zero \texttt{sorryAx} / \texttt{Lean.ofReduceBool});
+(3) \texttt{leanchecker -{}-fresh NeonSpectralSos};
+(4) \texttt{leanchecker-paranoid -{}-fresh NeonSpectralSos};
+(5) \texttt{leanexport} $\to$ independent non-Lean-team external kernels
+\texttt{con-leche -{}-verified} ($59{,}794$ declarations accepted across all 18 modules),
+\texttt{nanoda\_bin} (strict 3-axiom allowlist, no \texttt{Lean.trustCompiler}), and
+\texttt{con-ron -{}-verified} (all 16 core/barrier/game/Order-64/$p \le 31$ modules; hits its
+hardcoded internal \texttt{whnfCore} fuel cap on $p = 37$, which is independently verified by
+the other four kernels); and
+(6) live negative tamper control \texttt{NegativeTamperTest.lean} (asserting false
+$\capthree(\Z_{19}) \le 5$, cleanly rejected with non-zero exit code).
+Complete reproduction scripts, SHA-256 checksums (\texttt{CHECKSUMS.sha256}), and regression
+tests (\texttt{tests/test\_neon\_spectral\_sos.py}) reside under
+\texttt{lab/neon\_spectral\_sos/}.
+
+\section{Open Questions}
+\label{sec:open}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{Linear-density Order-2 Lasserre barrier on $\Hn{N}$:} Can an Order-2 PSD
+  pseudodistribution exceed $\Omega(N^{2/3})$ and achieve $\Ltwo(\Hn{N}) = \Omega(N)$ (or
+  $\Omega(N^{1-\varepsilon})$), or does Order-2 Lasserre already prove a sublinear $o(N)$ bound?
+  \item \textbf{First interval floor-level integrality gap:} We proved
+  $\lfloor \Ltwo(\Hn{N}) \rfloor = r_3(N)$ for all $N \le 29$. What is the smallest $N \ge 30$
+  where $\lfloor \Ltwo(\Hn{N}) \rfloor > r_3(N)$?
+  \item \textbf{Higher-$N$ crystal-freezing failures:} Does top-tail log-concavity fail
+  infinitely often at unique-crystal jump points like $N = 104$?
+  \item \textbf{Abelian $\Z_8^2$ exact $\alpha_4$:} Closing $\alpha_4(\Z_8^2) \in \{28, 29, 30\}$
+  with full $\mathrm{AGL}(2, \Z/8\Z)$ symmetry breaking and LRAT proof.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{Behrend1946}
+F.~A. Behrend,
+\emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{32} (1946), 331--332.
+\url{https://doi.org/10.1073/pnas.32.12.331}
+
+\bibitem{BloomSisask2023}
+T.~F. Bloom and O.~Sisask,
+\emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions},
+arXiv:2309.02353 (2023).
+\url{https://arxiv.org/abs/2309.02353}
+
+\bibitem{ElsholtzRoth2026}
+C.~Elsholtz and M.~Roth,
+\emph{Improved lower bounds for sets without three-term arithmetic progressions},
+arXiv:2611.40206v1 (2026) [paper-only preprint].
+\url{https://arxiv.org/abs/2611.40206}
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka,
+\emph{Strong bounds for 3-progressions},
+Proc.\ 64th IEEE FOCS (2023), 933--973; arXiv:2302.05537.
+\url{https://arxiv.org/abs/2302.05537}
+
+\bibitem{Lasserre2001}
+J.~B. Lasserre,
+\emph{Global optimization with polynomials and the problem of moments},
+SIAM J.\ Optim.\ \textbf{11} (2001), 796--817.
+\url{https://doi.org/10.1137/S1052623400366802}
+
+\bibitem{Raghavan2026}
+S.~Raghavan,
+\emph{Improved upper bounds for Roth's theorem},
+arXiv:2603.27045v3 (2026).
+\url{https://arxiv.org/abs/2603.27045}
+
+\end{thebibliography}
+
+\end{document}

@@ -365,6 +365,18 @@ jobs:
           lake env leanchecker RothEscapeCascade
           lake env leanchecker MakerBreaker5AP
           lake env leanchecker MakerBreaker5APFinal
+          lake env leanchecker SA2ExactLimit
+          lake env leanchecker SAHierarchyExact
+          lake env leanchecker SA2ExactSixThirteenths
+          lake env leanchecker RookFolnerSA
+          lake env leanchecker PrimeBaseSaturation
+          lake env leanchecker SaturationEnergyGap
+          lake env leanchecker Lasserre3CyclicSOS
+          lake env leanchecker ErdosSelfridgeKAP
+          lake env leanchecker MakerBreakerKAPMaster
+          lake env leanchecker Extraspecial3APEscape
+          lake env leanchecker NonAbelianInfiniteAP4
+          lake env leanchecker NonAbelianOrder16Atlas
           lake build replay_blocks_27
           lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean

@@ -1,0 +1,96 @@
+{
+  "id": "pillar1_sa2_exact",
+  "module": "SA2ExactSixThirteenths",
+  "targets_count": 8,
+  "targets": [
+    "SA2ExactSixThirteenths.sa2Full_six_thirteenths_lower",
+    "SA2ExactSixThirteenths.sa2_legacy_E34_vacuity",
+    "SA2ExactSixThirteenths.sa2Full_telescoping_bound",
+    "SA2ExactSixThirteenths.sa2Full_exact_limit_six_thirteenths",
+    "SA2ExactSixThirteenths.sa3_all_rounds_quadratic_ladder",
+    "SA2ExactSixThirteenths.sa3_ladder_beats_complete_hypergraph",
+    "SA2ExactSixThirteenths.sa3_rounds_lower_bound",
+    "SA2ExactSixThirteenths.sa2Full_refutes_below_six_thirteenths"
+  ],
+  "steps": {
+    "axioms_audit": {
+      "exit": 0,
+      "seconds": 2.765,
+      "axioms": {
+        "SA2ExactSixThirteenths.sa2Full_six_thirteenths_lower": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SA2ExactSixThirteenths.sa2_legacy_E34_vacuity": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SA2ExactSixThirteenths.sa2Full_telescoping_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SA2ExactSixThirteenths.sa2Full_exact_limit_six_thirteenths": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SA2ExactSixThirteenths.sa3_all_rounds_quadratic_ladder": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SA2ExactSixThirteenths.sa3_ladder_beats_complete_hypergraph": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SA2ExactSixThirteenths.sa3_rounds_lower_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SA2ExactSixThirteenths.sa2Full_refutes_below_six_thirteenths": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    "negative_tamper": {
+      "rejected": true,
+      "exit": 1,
+      "seconds": 2.608,
+      "first_error": "<stdin>:5:2: error: omega could not prove the goal:"
+    },
+    "leanexport": {
+      "exit": 0,
+      "seconds": 3.456,
+      "bytes": 15335884
+    },
+    "con_leche": {
+      "exit": 0,
+      "seconds": 2.046,
+      "output": "con-leche: accepted 2615 declarations (--verified)"
+    },
+    "con_ron": {
+      "exit": 0,
+      "seconds": 1.448,
+      "output": "con-ron: accepted 2615 declarations (--verified)"
+    },
+    "nanoda_bin": {
+      "exit": 0,
+      "seconds": 6.032,
+      "output": "Checked 2913 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "leanchecker": {
+      "exit": 0,
+      "mode": "fresh",
+      "seconds": 89.076
+    },
+    "leanchecker_paranoid": {
+      "exit": 0,
+      "mode": "fresh",
+      "seconds": 129.267
+    }
+  },
+  "all_passed": true
+}

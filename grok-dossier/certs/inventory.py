@@ -290,6 +290,46 @@ def rows() -> list[dict[str, str]]:
         "evidence": "lab/logconcavity_zig/README.md; lab/logconcavity_zig/lc_counter.zig; lab/neon_frontier_chain/logconcavity_rust.rs; lab/neon_frontier_chain/results/logconcavity_rust_zig_87_104.csv",
         "note": "Independent C++20/OpenMP descending RTL, Rust 1.94.1 u128 bit-reversal, and clean-room Zig 0.17.1 ascending LTR counters agree digit-for-digit across N=87..100 (all PASS, closing OI24) and confirm the first top-coefficient failure above N=74 at jump N=104: T(104,26)=76,618, T(104,27)=268, T(104,28)=1, 268^2=71,824 < 76,618.",
     })
+    out.append({
+        "id": "ROOK_FOLNER_SA",
+        "claim": "universal Rook-Placement SA law (SA_2(H_4)=21/34, SA_2(H_5)=52/73, SA_3(H_3) in [8/21, 8/19]) & independent 2D Folner Q6=6/13",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/RookFolnerSA.lean; lean/SA2ExactSixThirteenths.lean; lab/sa2_exact_limit/verify_sa2_exact_limit.py; lab/three_pillars_audit/cache_pillar1_sa2_exact.json",
+        "note": "5-kernel zero-Mathlib Lean 4.35.0: RookFolnerSA proves universal Rook-Placement SA lower bounds, Rook Transpose Duality (rookBoard_symm), exact SA_2(H_4)=21/34 and SA_2(H_5)=52/73, and strict round-3 separation SA_3(H_3) <= 8/19 < 6/13; SA2ExactSixThirteenths gives an independent 5-inequality 2^a 9^b telescoping closure of Q6 = 6/13.",
+    })
+    out.append({
+        "id": "PRIME_BASE_SATURATION",
+        "claim": "prime-base p=k+1 saturation lifting s_k((k+1)^t) <= (k-1)^t & first infinite sub-N^{4/5} k=5 bound s_5(43^t) <= 20^t",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/PrimeBaseSaturation.lean; lab/prime_base_saturation/verify_prime_base_saturation.py; lab/three_pillars_audit/cache_pillar2_prime_saturation.json",
+        "note": "5-kernel zero-Mathlib Lean 4.35.0 + exact Python checker: proves uniform k-independent 4-term energy bounds, universal prime-base lifting, and s_5(43^t) <= 20^t (20^5 = 3,200,000 < 3,418,801 = 43^4, exponent ~0.796483 < 4/5) with live negative controls.",
+    })
+    out.append({
+        "id": "ORDER64_ABELIAN_11_11",
+        "claim": "all 11/11 order-64 abelian 4-AP-free optima kernel-proved in zero-Mathlib Lean + 345/345 CaDiCaL pure-RUP LRAT proofs",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/Order64AbelianComplete.lean; lab/order64_lrat/results.json; lab/three_pillars_audit/cache_pillar3_order64_complete.json",
+        "note": "12/12 leanchecker DAG on Order64AbelianComplete + 8 shards closes final Z_64=24, Z_8xZ_8=28, Z_4xZ_16=26 inside zero-Mathlib Lean 4.35.0 (all_eleven_order64_abelian_exact, negative tamper rejected), cross-checked by 345/345 CaDiCaL 2.1.2 pure-RUP LRAT proofs (464,086 adds, 0 RAT).",
+    })
+    out.append({
+        "id": "LASSERRE3_AND_SPECTRAL_SOS",
+        "claim": "first pure-kernel strict L_3^+(Z_13) < L_2^+(Z_13) separation; all-N L_2(H_3(N)) >= N^{2/3}/2 & cyclic p=5..37 / p=41 gap",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/Lasserre3CyclicSOS.lean; lab/lasserre3_agl/verify_l3_sos.rs; lab/neon_spectral_sos/results/six_kernel_audit.txt",
+        "note": "Lean Lasserre3CyclicSOS proves 4 <= L_3^+(Z_13) <= 4.0001 < 4.0859 <= L_2^+(Z_13) (Safe Rust i128 extends to Z_23 three-way split & Z_29); standalone 18-module 5-kernel lab/neon_spectral_sos/ (46 theorems, 0 warnings) proves L_2(H_3(N)) >= N^{2/3}/2 (N>=1000), exact cyclic p=5..37, p=41 gap (>10.293788 > 9), interval L_2 < 0.400 (N=28,29), and 0-axiom 3-AP AE parity paradox.",
+    })
+    out.append({
+        "id": "NONABELIAN_ORDER32",
+        "claim": "infinite non-abelian alpha_4(D_{2n})=2 alpha_4(Z_n) & Q_{4n} laws; complete 51-group order-32 atlas (Q_32=8 < 9 <= alpha_3(A))",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/NonAbelianInfiniteAP4.lean; lean/NonAbelianOrder32Splitting.lean; lab/nonabelian_atlas/verify_order32.zig; lab/nonabelian_atlas/verify_nonabelian.rs",
+        "note": "Lean NonAbelianInfiniteAP4 ([propext, Quot.sound] only) proves D_{2n} (D_64=26) and Q_{4n} (Q_64=24) for all n; NonAbelianOrder32Splitting + Zig 0.17.0 (51/51 groups, 102 witnesses, 7 LRAT proofs + tamper) prove Q_32=8 strictly beats all 7 abelian order-32 groups on 3-APs, 2.0x quadruple 3-AP split, bidirectional 4-AP split, and Pauli 2_-^{1+4}=18<20.",
+    })
 
     return out
 

@@ -1,0 +1,161 @@
+{
+  "id": "pillar3_order64_complete",
+  "module": "Order64AbelianComplete",
+  "targets_count": 9,
+  "targets": [
+    "Order64AbelianComplete.exact_Z64",
+    "Order64AbelianComplete.exact_Z8xZ8",
+    "Order64AbelianComplete.z2x16_no_7_7",
+    "Order64AbelianComplete.exact_Z4xZ16",
+    "Order64AbelianComplete.all_eleven_order64_abelian_exact",
+    "Order64AbelianComplete.neg_control_Z64_not_23",
+    "Order64AbelianComplete.neg_control_Z8xZ8_not_27",
+    "Order64AbelianComplete.neg_control_Z4xZ16_not_25",
+    "Order64AbelianComplete.neg_control_tampered_clique_rejected"
+  ],
+  "steps": {
+    "axioms_audit": {
+      "exit": 0,
+      "seconds": 3.858,
+      "axioms": {
+        "Order64AbelianComplete.exact_Z64": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Order64AbelianComplete.exact_Z8xZ8": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Order64AbelianComplete.z2x16_no_7_7": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Order64AbelianComplete.exact_Z4xZ16": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Order64AbelianComplete.all_eleven_order64_abelian_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Order64AbelianComplete.neg_control_Z64_not_23": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Order64AbelianComplete.neg_control_Z8xZ8_not_27": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Order64AbelianComplete.neg_control_Z4xZ16_not_25": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Order64AbelianComplete.neg_control_tampered_clique_rejected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "negative_tamper": {
+      "rejected": true,
+      "exit": 1,
+      "seconds": 2.402,
+      "first_error": "<stdin>:4:2: error: Type mismatch"
+    },
+    "leanexport": {
+      "exit": 0,
+      "seconds": 8.666,
+      "bytes": 78447336
+    },
+    "leanchecker_dag": {
+      "Order64TreeEngine": {
+        "exit": 0,
+        "seconds": 16.381
+      },
+      "Order64DataZ64": {
+        "exit": 0,
+        "seconds": 7.419
+      },
+      "Exponent4GroupBound": {
+        "exit": 0,
+        "seconds": 24.795
+      },
+      "Order64Abelian": {
+        "exit": 0,
+        "seconds": 27.26
+      },
+      "Order64DataZ8xZ8": {
+        "exit": 0,
+        "seconds": 7.091
+      },
+      "Order64DataZ4xZ16": {
+        "exit": 0,
+        "seconds": 7.103
+      },
+      "Order64AbelianExt": {
+        "exit": 0,
+        "seconds": 57.151
+      },
+      "Order64VerifyZ64": {
+        "exit": 0,
+        "seconds": 158.024
+      },
+      "Order64VerifyZ4xZ16A": {
+        "exit": 0,
+        "seconds": 192.555
+      },
+      "Order64AbelianComplete": {
+        "exit": 0,
+        "seconds": 46.966
+      },
+      "Order64VerifyZ4xZ16B": {
+        "exit": 0,
+        "seconds": 239.247
+      },
+      "Order64VerifyZ8xZ8": {
+        "exit": 0,
+        "seconds": 296.109
+      }
+    },
+    "leanchecker": {
+      "exit": 0,
+      "mode": "full_dag_parallel",
+      "modules_count": 12
+    },
+    "leanchecker_paranoid_dag": {
+      "Order64TreeEngine": {
+        "exit": 0,
+        "seconds": 13.851
+      },
+      "Order64DataZ64": {
+        "exit": 0,
+        "seconds": 10.067
+      },
+      "Exponent4GroupBound": {
+        "exit": 0,
+        "seconds": 27.871
+      },
+      "Order64Abelian": {
+        "exit": 0,
+        "seconds": 32.058
+      },
+      "Order64DataZ8xZ8": {
+        "exit": 0,
+        "seconds": 8.546
+      },
+      "Order64DataZ4xZ16": {
+        "exit": 0,
+        "seconds": 7.69
+      }
+    }
+  }
+}

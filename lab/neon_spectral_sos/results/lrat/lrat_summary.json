@@ -1,0 +1,28 @@
+[
+  {
+    "p": 41,
+    "proved_bound": "cap_3(Z_41) <= 9",
+    "refuted_target": 10,
+    "nvars": 351,
+    "nclauses": 1421,
+    "lrat_lines": 6351,
+    "cadical_seconds": 0.1963,
+    "lrat_check_seconds": 0.2315,
+    "cnf_sha256": "a3c1df6a49a90b4e509c3d4ee555824701ff477dacad8be764d29d726311cd54",
+    "lrat_sha256": "a7211f39d4dfb79d20a026e8e6fc7f1f6a5472bb3845724347e56fb4c5b7971d",
+    "lrat_checker_stdout": "s VERIFIED UNSAT (orig=1421, added=4577, del=4935, rat=0)"
+  },
+  {
+    "p": 43,
+    "proved_bound": "cap_3(Z_43) <= 9",
+    "refuted_target": 10,
+    "nvars": 373,
+    "nclauses": 1542,
+    "lrat_lines": 11813,
+    "cadical_seconds": 0.1487,
+    "lrat_check_seconds": 0.3183,
+    "cnf_sha256": "152f8f7deba6067707304fef146ccbe57a3bbd9090372bb277858ce8fbed4154",
+    "lrat_sha256": "8398874dd49d790ddd45b8b08c2b917dc7ae9ffdedc5b3cade69aac5233eb1c4",
+    "lrat_checker_stdout": "s VERIFIED UNSAT (orig=1542, added=8955, del=8582, rat=0)"
+  }
+]

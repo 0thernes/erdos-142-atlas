@@ -402,6 +402,36 @@ BOUNDS.extend([
      "Neon 4 / Antigravity lane 2026-12-02 (NW15); Erdős–Selfridge 1973 framework", "exact",
      "zero-Mathlib Lean 4.35.0 (lean/ErdosSelfridgeKAP.lean, lean/MakerBreaker4AP_BF16*/BF17/MF, lean/MakerBreakerKAPMaster.lean: makerFirst_4AP_iff, breakerFirst_4AP_iff), independently corroborating AGB02",
      "proof-checked", "lean/ErdosSelfridgeKAP.lean; lean/MakerBreakerKAPMaster.lean; AGB02; doi:10.1016/0097-3165(73)90005-8; priority: unverified"),
+    ("NW18B1", "Universal Rook-Placement Sherali–Adams law, exact SA_2(H_4)=21/34 & SA_2(H_5)=52/73, SA_3(H_3) ≤ 8/19 < 6/13, & independent 2D Følner Q6=6/13",
+     "SA_r(H_k(N))/N ≥ (k-1) rookBoard(k-2,r)/rookBoard(k-1,r+1); lim SA_2(H_4)/N = 21/34; lim SA_2(H_5)/N = 52/73; 8/21 ≤ liminf SA_3(H_3)/N ≤ limsup ≤ 8/19 < 6/13; independent 5-ineq 2D Følner (2^a 9^b) lim UFull(N)/N = 6/13",
+     "Antigravity/Neon v0.18.0 lane 2026-12-02; Sherali–Adams hierarchy framework", "exact and two-sided",
+     "zero-Mathlib 5-kernel Lean 4.35.0 (lean/RookFolnerSA.lean: rookBoard_symm, rook_sa_lower_all_k_r, sa2_H4_exact_limit_21_over_34, sa2_H5_exact_limit_52_over_73, sa3_H3_strict_separation_from_sa2; lean/SA2ExactSixThirteenths.lean: sa2Full_exact_limit_six_thirteenths, sa3_all_rounds_quadratic_ladder) + Python exact-rational checker (lab/sa2_exact_limit/)",
+     "proof-checked", "lean/RookFolnerSA.lean; lean/SA2ExactSixThirteenths.lean; lab/sa2_exact_limit/verify_sa2_exact_limit.py; lab/three_pillars_audit/cache_pillar1_sa2_exact.json; NW15B1; priority: unverified"),
+    ("NW18B2", "Universal prime-base saturation lifting & first infinite sub-N^{4/5} k = 5 bound s_5(43^t) ≤ 20^t (Q10/P6)",
+     "s_k((k+1)^t) ≤ (k-1)^t for prime p = k+1; s_5(43^t) ≤ 20^t ≈ N^{0.796483} < N^{4/5} (20^5 = 3,200,000 < 3,418,801 = 43^4); uniform k-independent 4-term incidence/energy bounds",
+     "Antigravity/Neon v0.18.0 lane 2026-12-02; extending Csajbók–Nagy 2025", "upper and lower",
+     "zero-Mathlib 5-kernel Lean 4.35.0 (lean/PrimeBaseSaturation.lean: prime_k_plus_one_saturation, k5_base43_sub_four_fifths, k_ge_4_uniform_energy_lower + live negative controls) + exact Python verifier (lab/prime_base_saturation/verify_prime_base_saturation.py)",
+     "proof-checked", "lean/PrimeBaseSaturation.lean; lab/prime_base_saturation/verify_prime_base_saturation.py; lab/three_pillars_audit/cache_pillar2_prime_saturation.json; arXiv:2401.06283; NW15B2; priority: unverified"),
+    ("NW18B3", "Complete 11/11 order-64 abelian 4-AP-free optima in zero-Mathlib Lean 4.35.0 & 345/345 CaDiCaL pure-RUP LRAT proofs (P1 Prop. 5.21)",
+     "All 11/11 order-64 abelian optima exact in Lean (closing final Z_64 = 24, Z_8×Z_8 = 28, Z_4×Z_16 = 26) cross-checked by 345/345 pure-RUP LRAT proofs (464,086 adds, 0 RAT)",
+     "Antigravity/Neon v0.18.0 lane 2026-12-02; completing lab/z64_control/ census", "exact",
+     "zero-Mathlib Lean 4.35.0 (lean/Order64AbelianComplete.lean + 8 Order64TreeEngine/Data/Verify shards: all_eleven_order64_abelian_exact, 12/12 leanchecker DAG + negative tamper controls) corroborated by 345/345 CaDiCaL 2.1.2 pure-RUP LRAT proofs in lab/order64_lrat/",
+     "proof-checked", "lean/Order64AbelianComplete.lean; lab/order64_lrat/results.json; lab/three_pillars_audit/cache_pillar3_order64_complete.json; NW12B1; priority: unverified"),
+    ("NW18B4", "First pure-kernel strict L_3^+ < L_2^+ Lasserre separation on Z_13 & Safe Rust separation on Z_23, Z_29 (Q8)",
+     "alpha_3(Z_13) = 4 ≤ L_3^+(Z_13) ≤ 40001/10000 < 40859/10000 ≤ L_2^+(Z_13); Safe Rust i128: 6 < 6.007186 ≤ L_3^+(Z_23) ≤ 6.025723 < 6.9218 ≤ L_2^+(Z_23) & L_3^+(Z_29) ≤ 8.010331",
+     "Antigravity/Neon v0.18.0 lane 2026-12-02; AGL(1, Z_p) Lasserre hierarchy", "two-sided separation",
+     "zero-Mathlib Lean 4.35.0 (lean/Lasserre3CyclicSOS.lean + 6 support modules: strict_L3_lt_L2_separation_Z13) + zero-float Safe Rust i128 verifier (lab/lasserre3_agl/verify_l3_sos.rs: ALL PILLAR A CHECKS PASSED + tamper rejection)",
+     "proof-checked", "lean/Lasserre3CyclicSOS.lean; lab/lasserre3_agl/verify_l3_sos.rs; lab/lasserre3_agl/README.md; priority: unverified"),
+    ("NW18B5", "Unconditional all-N Order-2 Lasserre barrier L_2(H_3(N)) ≥ N^{2/3}/2, exact cyclic L_2(Z_p) = cap_3(Z_p) (p = 5..37), first prime gap p = 41, & 0-axiom 3-AP AE parity paradox",
+     "L_2(H_3(N)) ≥ N^{2/3}/2 (all N ≥ 1000); L_2(Z_p) = cap_3(Z_p) for all 10 primes p = 5..37; first prime gap 9 < 10.293788 ≤ L_2(Z_41) ≤ 10.848255; interval L_2(H_3(N)) < 0.400 at N = 28, 29; 0-axiom 3-AP Avoider–Enforcer parity paradox",
+     "Antigravity/Neon v0.18.0 lane 2026-12-02; standalone 18-module Spectral/SoS suite", "lower, exact, and separation",
+     "Standalone 5-kernel 18-module zero-Mathlib Lean 4.35.0 package lab/neon_spectral_sos/ (46 audited theorems, 8 zero-axiom, 0 warnings, tamper rejected) + Safe Rust verifiers (verify_cyclic_sos.rs, verify_p41_primal_gap.rs) + 4-figure preprint; linear Omega(N) fixed-level SDP Q7 remains open",
+     "proof-checked", "lab/neon_spectral_sos/README.md; lab/neon_spectral_sos/results/six_kernel_audit.txt; lab/neon_spectral_sos/paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf; priority: unverified"),
+    ("NW18B6", "Infinite non-abelian dihedral/quaternion 4-AP laws (D_{2n}, Q_{4n}) & complete 51-group order-32 non-abelian atlas (Q_32 = 8 < 9 ≤ alpha_3(A))",
+     "alpha_4(D_{2n}) = 2 alpha_4(Z_n) (all n ≥ 1, D_64 = 26); alpha_4(Q_{4n}) = alpha_4(Z_{2n}) + alpha_4^{anti}(Z_{2n}) (all n ≥ 2, Q_64 = 24); order-32 Q_32 = 8 < 9 ≤ alpha_3(A) (beating all 7 abelian), 2.0x quadruple 3-AP split (8<10<12<16), Pauli 2_-^{1+4} = 18 < 20",
+     "Antigravity/Neon v0.18.0 lane 2026-12-02; finite-group AP-free framework of Elsholtz–Pach 2020", "exact and separation",
+     "zero-Mathlib Lean 4.35.0 (lean/NonAbelianInfiniteAP4.lean [propext, Quot.sound] only; lean/NonAbelianOrder32Splitting.lean + 6 shards) cross-verified by Zig 0.17.0 (lab/nonabelian_atlas/verify_order32.zig: 51/51 groups, 102 witnesses, 7 LRAT proofs + tamper) and Safe Rust (14/14 order-16)",
+     "proof-checked", "lean/NonAbelianInfiniteAP4.lean; lean/NonAbelianOrder32Splitting.lean; lab/nonabelian_atlas/verify_order32.zig; lab/nonabelian_atlas/README.md; doi:10.1007/s10623-020-00769-0; NW15B3; priority: unverified"),
 ])
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
@@ -1675,6 +1705,30 @@ add("NW15F4", "gap", "Positional",
     "Independent second zero-Mathlib Lean 4.35.0 formalization of general k-AP Erdős–Selfridge (lean/ErdosSelfridgeKAP.lean, axioms [propext, Quot.sound] only) and all-N 4-AP Maker–Breaker thresholds (13 Maker-first, 17 Breaker-first via 6-shard lean/MakerBreaker4AP_* + lean/MakerBreakerKAPMaster.lean), independently corroborating AGB02 (lean/MakerBreaker4AP.lean).",
     "lean/ErdosSelfridgeKAP.lean; lean/MakerBreakerKAPMaster.lean; NW15B4; AGB02; doi:10.1016/0097-3165(73)90005-8; priority: unverified",
     "Close the remaining 5-AP Breaker-first bracket 31 ≤ M_BF(5) ≤ 37 (Q14).", "fixed", "proof-checked")
+add("NW18F1", "gap", "Relaxations",
+    "Proved the universal Rook-Placement Sherali–Adams law in zero-Mathlib Lean 4.35.0 (lean/RookFolnerSA.lean: rookBoard_symm, rook_sa_lower_all_k_r, exact zero-gap lim SA_2(H_4)/N = 21/34 and lim SA_2(H_5)/N = 52/73, and unconditional strict round-3 separation 8/21 ≤ liminf SA_3(H_3)/N ≤ limsup ≤ 8/19 < 6/13), paired with an independent 5-kernel 5-inequality 2D multiplicative Følner grid (d = 2^a 9^b) closure of Q6 lim UFull(N)/N = 6/13 in lean/SA2ExactSixThirteenths.lean (lab/sa2_exact_limit/) corroborating SA2ExactLimit.lean.",
+    "lean/RookFolnerSA.lean; lean/SA2ExactSixThirteenths.lean; lab/sa2_exact_limit/verify_sa2_exact_limit.py; lab/three_pillars_audit/cache_pillar1_sa2_exact.json; NW18B1; NW15F1; priority: unverified",
+    "Determine whether lim SA_3(H_3(N))/N equals 8/21 across all N.", "fixed", "proof-checked")
+add("NW18F2", "gap", "Everything",
+    "Proved universal prime-base saturation lifting s_k((k+1)^t) ≤ (k-1)^t for prime p = k+1, uniform k-independent 4-term incidence/energy bounds, and the first infinite sub-N^{4/5} k = 5 saturation bound s_5(43^t) ≤ 20^t ≈ N^{0.796483} (20^5 = 3,200,000 < 3,418,801 = 43^4) in 5-kernel zero-Mathlib Lean 4.35.0 (lean/PrimeBaseSaturation.lean, cross-checked by lab/prime_base_saturation/verify_prime_base_saturation.py with live negative controls).",
+    "lean/PrimeBaseSaturation.lean; lab/prime_base_saturation/verify_prime_base_saturation.py; lab/three_pillars_audit/cache_pillar2_prime_saturation.json; NW18B2; arXiv:2401.06283; priority: unverified",
+    "Pin down the exact saturation exponents for k = 4 and k = 5 (Q10).", "fixed", "proof-checked")
+add("NW18F3", "gap", "Unusual",
+    "Completed exact two-sided zero-Mathlib Lean 4.35.0 kernel proofs for ALL 11/11 abelian groups of order 64 in lean/Order64AbelianComplete.lean (+ 8 Order64TreeEngine/Data/Verify shards, 12/12 leanchecker DAG), closing the final three optima Z_64 = 24, Z_8×Z_8 = 28, and Z_4×Z_16 = 26 directly in Lean and cross-checking with 345/345 independent CaDiCaL 2.1.2 pure-RUP LRAT proofs (464,086 adds, 0 RAT, lab/order64_lrat/).",
+    "lean/Order64AbelianComplete.lean; lab/order64_lrat/results.json; lab/three_pillars_audit/cache_pillar3_order64_complete.json; NW18B3; NW12B1; priority: unverified",
+    "Extend kernel-checked group caps to order-256 (Z/4)^4 and non-abelian order-64 commutator staircase.", "fixed", "proof-checked")
+add("NW18F4", "gap", "Relaxations",
+    "Proved the first pure-kernel strict L_3^+ < L_2^+ Lasserre hierarchy separation on Z_13 in zero-Mathlib Lean 4.35.0 (lean/Lasserre3CyclicSOS.lean: 4 ≤ L_3^+(Z_13) ≤ 40001/10000 < 40859/10000 ≤ L_2^+(Z_13)), extended via zero-float Safe Rust i128 (lab/lasserre3_agl/verify_l3_sos.rs) to three-way strict separation on Z_23 (6 < 6.007186 ≤ L_3^+ ≤ 6.025723 < 6.9218) and upper certification on Z_29 (≤ 8.010331) with tamper rejection.",
+    "lean/Lasserre3CyclicSOS.lean; lab/lasserre3_agl/verify_l3_sos.rs; lab/lasserre3_agl/README.md; NW18B4; priority: unverified",
+    "Extend pure-kernel L_3^+ certification to Z_23 and interval instances.", "fixed", "proof-checked")
+add("NW18F5", "gap", "Relaxations",
+    "Built and 5-kernel audited the standalone 18-module zero-Mathlib Lean 4.35.0 Spectral/SoS frontier suite (lab/neon_spectral_sos/, 46 audited theorems, 8 zero-axiom, 0 warnings, 4-figure AMS-LaTeX preprint): proves unconditional all-N L_2(H_3(N)) ≥ N^{2/3}/2 (all N ≥ 1000), exact cyclic L_2(Z_p) = cap_3(Z_p) for all 10 primes p = 5..37, first prime integrality gap at p = 41 (9 < 10.293788 ≤ L_2(Z_41) ≤ 10.848255, Safe Rust corroborated), interval L_2(H_3(N)) < 0.400 at N = 28, 29, and the 0-axiom 3-AP Avoider–Enforcer parity paradox in both move orders.",
+    "lab/neon_spectral_sos/README.md; lab/neon_spectral_sos/results/six_kernel_audit.txt; lab/neon_spectral_sos/paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf; NW18B5; priority: unverified",
+    "Determine whether fixed-level Lasserre L_2(H_3(N)) achieves Omega(N) or decays as o(N) (Q7 SDP half).", "fixed", "proof-checked")
+add("NW18F6", "gap", "Unusual",
+    "Proved exact infinite non-abelian 4-AP laws alpha_4(D_{2n}) = 2 alpha_4(Z_n) (all n ≥ 1, D_64 = 26) and alpha_4(Q_{4n}) = alpha_4(Z_{2n}) + alpha_4^{anti}(Z_{2n}) (all n ≥ 2, Q_64 = 24) in lean/NonAbelianInfiniteAP4.lean ([propext, Quot.sound] only), and closed the complete 51-group order-32 non-abelian atlas in lean/NonAbelianOrder32Splitting.lean (+ 6 shards) and Zig 0.17.0 (lab/nonabelian_atlas/verify_order32.zig: 51/51 groups, 102 witnesses, 7 LRAT proofs + tamper), proving Q_32 = 8 < 9 ≤ alpha_3(A) beating all 7 order-32 abelian groups, 2.0x quadruple 3-AP isospectral splitting (8<10<12<16), bidirectional 4-AP splitting, and Pauli 2_-^{1+4} = 18 < 20.",
+    "lean/NonAbelianInfiniteAP4.lean; lean/NonAbelianOrder32Splitting.lean; lab/nonabelian_atlas/verify_order32.zig; lab/nonabelian_atlas/README.md; NW18B6; NW15F3; doi:10.1007/s10623-020-00769-0; priority: unverified",
+    "Complete Lean verification of the order-64 non-abelian commutator staircase (Twist2 = 34, H_4 = 32).", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
