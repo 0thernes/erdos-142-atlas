@@ -14,7 +14,7 @@ License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** This paper explains how every result in the series was produced and checked: which programs computed it, which independent program or proof assistant re-checked it, what would refute it, and how a reader can reproduce or authenticate the files. It contains no new mathematics.
 
-This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.20.0, build commit `c8af1af81d81265657d0087dc89e5fd09ee002fd`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
+This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.20.0, build commit `03b6b0d5292375b9037ee698c0baef6e1590b0ef`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
 
 **Keywords:** research integrity; verification; certificates; Lean 4; Sherali–Adams; reproducibility; provenance; AI-assisted mathematics; falsifiability.
 
@@ -242,9 +242,9 @@ archived digests. In a separate four-term calculation at cutoff 22, all
 their archived LRAT digests and passed the checker. Each cyclic result
 excludes the weight threshold stated for its own period. [Finite
 interval
-receipts](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md)
+receipts](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md)
 · [Cyclic
-receipts](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md)
+receipts](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md)
 
 ## 4.2 Commands
 
@@ -262,13 +262,13 @@ checkout prints.
 | cutoffs 39–51 | `lab/astra_prefix_crosscheck/check.cpp`, `layers39.cpp` (README there) | `cutoff39.tsv`, `receipt.tsv` |
 | finite $`r_k`$ proofs | `just verify` (Codex `finite_range.py verify`, `constraint_cores.py verify`) | pass |
 | 312 SAT proofs | Astra’s replay (`docs/research/SCIENTIFIC_REVIEW.md`); `python grok-dossier/lab/verified_sat/lrat_replay.py` | 312 hashes match; `drat-trim` accepts; `cake_lpr` prints `s VERIFIED UNSAT` 312 times |
-| $`\beta_4(22)=16/39`$ (Table 2) | [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/lab/cutoff22-future/README.md) | Lean checks admissibility of all prefixes of the period-78 word and their lower counts. An independent C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints for the matching upper bound. A 34-site witness attains the additive constant 236. |
+| $`\beta_4(22)=16/39`$ (Table 2) | [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/lab/cutoff22-future/README.md) | Lean checks admissibility of all prefixes of the period-78 word and their lower counts. An independent C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints for the matching upper bound. A 34-site witness attains the additive constant 236. |
 | Lean, kernel-checked finite facts | `bash grok-dossier/lean-core/run.sh` (required CI job `grok-lean-core.yml`) | 70 theorems; `TamperMustFail.lean` rejected |
 | Lean coverage table | `python grok-dossier/lean-coverage/lean_coverage.py` | `LEANCOV_OK`; no dangling Lean reference |
 | Lean, zero-Mathlib library | CI job `lean 4.35.0 kernel audit` (`neon4-dossier/lean`) | builds; axioms within the standard three; tamper test rejected |
 | Lean, Mathlib drafts & proofs | `grok-dossier/lean-ci/run_all.sh` | 33 files in 5 dependency waves (incl. `GrokProp58`, `GrokProp516`, `GrokThm513`, `BehrendRounding`, `GrokProp515`, `GrokThm517`, `GrokSaturation`, `GrokConstants`, `GrokProp57`) compile; `TamperMustFail.lean` fails |
 | Lean 4.35.0 zero-Mathlib kernel suite | `cd lean && lake build && lake env leanchecker SA2ExactLimit SA2ExactSixThirteenths SAHierarchyExact RookFolnerSA PrimeBaseSaturation SaturationEnergyGap SaturationK4Exact Lasserre3CyclicSOS Extraspecial3APEscape NonAbelianInfiniteAP4 NonAbelianOrder16Atlas NonAbelianOrder32Splitting Order64CommutatorStaircase ErdosSelfridgeKAP MakerBreakerKAPMaster MakerBreaker4AP MakerBreaker5APFinal AvoiderEnforcerOscillation Cutoff69Plateau RothEscapeCascade SheraliAdamsHierarchyBarrier` | zero errors, zero `sorry`, zero `native_decide`, standard axioms only (`126` default targets, `325` `.lean` files / `313` proved-tier, `5,619` proved-tier theorems, `411 + 39` audited axioms across 4 Lake projects, `leanchecker` exit 0) |
-| stdlib CDCL + RUP/DRAT/LRAT & cross-verifier | `python -B lab/sat/certified_proofs.py --verify && python -B -m unittest discover -s lab/sat` | 23/23 receipts verified; all `test_sat_kit`, `test_rup_verifier`, `test_lrat_bridge`, and `test_cross_verifier` (differential `verify_rup.py` vs `drup.py`) tests pass |
+| stdlib CDCL + RUP/DRAT/LRAT & cross-verifier | `python -B lab/sat/certified_proofs.py --verify && python -B -m unittest discover -s lab/sat` | 23/23 receipts verified; all `test_sat_kit`, `test_rup_verifier`, `test_lrat_bridge`, and `test_cross_verifier` (differential `verify_rup.py` versus `drup.py`) tests pass |
 | order-64 abelian census & $`\mathbb{Z}_{64}=24`$ | `python -B lab/z64_control/verify_order64_census.py --verify` | all 11 abelian groups + $`H_4`$ verified; 6 base RUP + 78 $`\mathrm{AGL}(1,\mathbb{Z}_{32})`$ RUP proofs accepted by `verify_rup.py` |
 | fence audit | `python scripts/lean_sorry_fence_audit.py` | 0 violations |
 | top-coefficient rows (Table 6), counter 1 | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` | `results/c_lc_*.out` |
@@ -283,9 +283,9 @@ weight $`s`$ was 166. At cutoffs 24–26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon’s period-27 witness of
 weight 11 give the four exact densities. [Cutoff-23 certificate and
 plateau
-proof](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/lab/cutoff23-26/README.md)
+proof](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/lab/cutoff23-26/README.md)
 · [Lean
-statements](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/lean/Cutoff23Plateau.lean)
+statements](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/lean/Cutoff23Plateau.lean)
 
 The earlier $`23/55`$ upper certificate has its own replay record. Grok
 produced the dump. Neon’s enlarged-table checker and a native Lean
@@ -295,9 +295,9 @@ outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper $`16/39`$ upper
 certificate uses a separate checkpoint file and verifier. [Earlier dump,
 hashes and
-replay](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/lab/cutoff22-23-55/README.md)
+replay](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/lab/cutoff22-23-55/README.md)
 · [Upper certificate and independent
-replay](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/lab/cutoff22-future/README.md)
+replay](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/lab/cutoff22-future/README.md)
 
 ## 4.3 Lean coverage
 
@@ -456,7 +456,7 @@ Numbers follow the ledger.
 | 1 | \#142 is open | R | a published asymptotic formula or order of magnitude for some $`k\ge3`$ | registry, arXiv |
 | 2 | $`\beta_3(D)=8/27`$, $`19\le D\le26`$ | C | a legal periodic word of density $`>8/27`$ at some $`D\le26`$, or a failing certificate step | run a solver; re-run Neon’s verifier |
 | 3 | exact $`\beta_3`$, $`27\le D\le84`$ ($`52\text{--}64`$ at $`14/65`$, $`65\text{--}68`$ at $`14/69`$, $`69\text{--}84`$ at $`1/5`$; intercepts $`466, 530, 39`$) | K + C | a witness above the stated value, an invalid checkpoint, or a legal word exceeding $`M_D`$ | `verify.py`; `lab/cutoff52-64/`; tri-verified ASM/Rust/Zig + `lean/Cutoff52Plateau.lean`, `lean/Cutoff65Plateau.lean`, `lean/Cutoff69Plateau.lean` |
-| 4 | exact $`\beta_4(D)`$ through $`D=34`$ ($`2/5`$ at $`27\text{--}34`$, sharp intercept 32), $`5/9\le\beta_5(25\text{--}26)\le 3/5`$, and exact $`\beta_6(5\text{--}10)`$ + cyclic ceiling $`\le 2/3`$ + $`\beta_6(11)\in[13/20,15/23]`$ | K + C | a forbidden progression in a maximizing word, an invalid checkpoint, or an admissible word exceeding the certified score cap | [Cutoff 27–34](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/lab/cutoff27-34/README.md) · [Cutoff 5-term 25–26](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/lab/cutoff5-25/README.md) · [Six-term frontier](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/lab/zig_dflow_frontier/README.md) · [Frontier-chain lab](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/lab/neon_frontier_chain/README.md) |
+| 4 | exact $`\beta_4(D)`$ through $`D=34`$ ($`2/5`$ at $`27\text{--}34`$, sharp intercept 32), $`5/9\le\beta_5(25\text{--}26)\le 3/5`$, and exact $`\beta_6(5\text{--}10)`$ + cyclic ceiling $`\le 2/3`$ + $`\beta_6(11)\in[13/20,15/23]`$ | K + C | a forbidden progression in a maximizing word, an invalid checkpoint, or an admissible word exceeding the certified score cap | [Cutoff 27–34](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/lab/cutoff27-34/README.md) · [Cutoff 5-term 25–26](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/lab/cutoff5-25/README.md) · [Six-term frontier](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/lab/zig_dflow_frontier/README.md) · [Frontier-chain lab](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/lab/neon_frontier_chain/README.md) |
 | 5 | sandwich | P + K | any $`D`$, $`n`$, $`m`$ violating either inequality | it holds at all 84 tabulated three-term cutoffs; a counterexample would be a computation |
 | 6 | finite certificate inequality, exact at 29 values | P + C | an $`n`$ with $`r_3(n)>\lfloor(pn+M_D)/q\rfloor`$ | compare with OEIS A003002 |
 | 7 | no power law | P | a proof that $`\beta_3(D)\asymp D^{-\alpha}`$ | — (follows from published bounds) |
@@ -469,8 +469,8 @@ Numbers follow the ledger.
 | 14 | $`s_3(N)=\Theta(\sqrt{N})`$, universal $`k`$-independent $`k\ge 4`$ energy barrier (constant 16), $`s_k((k+1)^t)\le(k-1)^t`$ ($`k+1`$ prime), sub-$`N^{4/5}`$ $`s_5(43^t)\le 20^t`$, & exact $`s_4(1\text{--}46)`$ (Lean + 30/30 LRAT) | K + C | the Lean build fails, an extra axiom appears, or a base-43 / $`s_4`$ witness violates maximality/AP-freeness | CI Lean job (`SaturationEnergyGap`, `PrimeBaseSaturation`, `SaturationK4Exact`) |
 | 15 | library bridge; tautology | K | as for 14 | CI Lean job |
 | 16 | log-concavity fails at $`N\in\{58,59,63,64,65,74,104\}`$ and passes for all other $`N\le100`$ | C | an independent counter disagreeing on any row | triple/quadruple check across C++20, Zig (`lab/logconcavity_zig/`), Rust (`lab/neon_frontier_chain/`) |
-| 17 | **all 11/11 order-64 abelian optima** + **5-group Order-64 Commutator Rigidity Staircase** (`36,36,36,34,32`, $`Q_8\times Q_8=28`$) + 345 pure-RUP LRAT, infinite $`(\mathbb{Z}/4)^n`$ / $`D_{2n}`$ / $`Q_{4n}`$ laws, $`\alpha_4(H_5)=42`$, and **51-group order-32 non-abelian atlas** ($`Q_{32}=8<9`$) | K + C | a 4-AP-free set above any stated cap, a failing LRAT step, or a Lean kernel error on `Order64AbelianComplete`/`Order64CommutatorStaircase`/`Z4RankObstruction`/`HeisenbergH5`/`NonAbelianInfiniteAP4`/`NonAbelianOrder32Splitting` | `lab/order64_lrat/`, `lab/nonabelian_atlas/`, `lab/heisenberg_h5/`, 5/6-kernel Lean audit |
-| 18 | Maker–Breaker thresholds ($`k=3,4`$ dual all-$`N`$ Lean, $`k=5`$ exact $`M_{\mathrm{MF}}(5)=28`$ & $`31\le M_{\mathrm{BF}}(5)\le37`$) & complete Avoider–Enforcer parity oscillations ($`k=3`$ all-$`N`$, $`k=4`$ quadruple `10..15` AF) | K + C | a winning Breaker strategy at $`N=5,13,28`$ (MF) or $`10,17,37`$ (BF), a Maker win at $`N=27`$ (MF) or $`30`$ (BF), or an Avoider/Enforcer counter-strategy | `MakerBreaker3AP`, `MakerBreaker4AP`, `MakerBreakerKAPMaster`, `MakerBreaker5APFinal`, `AvoiderEnforcerOscillation`, `lab/neon_spectral_sos/`, dual C++20/Rust/Zig |
+| 17 | **all 11/11 order-64 abelian optima** + **5-group Order-64 Commutator Rigidity Staircase** (`36,36,36,34,32`, $`Q_8\times Q_8=28`$) + 345 pure-RUP LRAT, infinite $`(\mathbb{Z}/4\mathbb{Z})^n`$ / $`D_{2n}`$ / $`Q_{4n}`$ laws, $`\alpha_4(H_5)=42`$, and **51-group order-32 non-abelian atlas** ($`Q_{32}=8<9`$) | K + C | a 4-AP-free set above any stated cap, a failing LRAT step, or a Lean kernel error on `Order64AbelianComplete`/`Order64CommutatorStaircase`/`Z4RankObstruction`/`HeisenbergH5`/`NonAbelianInfiniteAP4`/`NonAbelianOrder32Splitting` | `lab/order64_lrat/`, `lab/nonabelian_atlas/`, `lab/heisenberg_h5/`, 5/6-kernel Lean audit |
+| 18 | Maker–Breaker thresholds ($`k=3,4`$ dual all-$`N`$ Lean, $`k=5`$ exact $`M_{\mathrm{MF}}(5)=28`$ & $`31\le M_{\mathrm{BF}}(5)\le37`$) & complete Avoider–Enforcer parity oscillations ($`k=3`$ all-$`N`$, $`k=4`$ quadruple $`10\text{--}15`$ (AF)) | K + C | a winning Breaker strategy at $`N=5,13,28`$ (MF) or $`10,17,37`$ (BF), a Maker win at $`N=27`$ (MF) or $`30`$ (BF), or an Avoider/Enforcer counter-strategy | `MakerBreaker3AP`, `MakerBreaker4AP`, `MakerBreakerKAPMaster`, `MakerBreaker5APFinal`, `AvoiderEnforcerOscillation`, `lab/neon_spectral_sos/`, dual C++20/Rust/Zig |
 
 Novelty statements are falsifiable too: a single earlier publication of
 a value marked “new as far as we can tell” refutes the novelty (not the
@@ -515,7 +515,7 @@ formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and
 four further controls. The CakeML checker accepted all 20 LRAT proofs.
 The separate archive check compares the identities and recorded verdicts
 of 312 receipts. [Replay driver and
-receipts](https://github.com/0thernes/erdos-142-atlas/tree/c8af1af81d81265657d0087dc89e5fd09ee002fd/grok-dossier/lab/verified_sat)
+receipts](https://github.com/0thernes/erdos-142-atlas/tree/03b6b0d5292375b9037ee698c0baef6e1590b0ef/grok-dossier/lab/verified_sat)
 
 The historical errata script counted occurrences of the correct decimal
 for $`27^{11}`$ as replacements and used a finding’s next-action field
@@ -523,7 +523,7 @@ as its status (ASTERR27). The corrected script preserves the value
 $`5{,}559{,}060{,}566{,}555{,}523`$ and addresses the named fields.
 Applying the script twice to a copy provides a check that the second
 application makes no further edits. [Errata
-replay](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/scripts/apply_errata_2026-12-01.py)
+replay](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/scripts/apply_errata_2026-12-01.py)
 
 Table 6 counts digest entries at the research-input revision on the
 title page. Comment lines are excluded. Run
@@ -659,27 +659,28 @@ verify the first kind without trusting the seats, and can find, in
 
 # References
 
-<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="refs" class="references csl-bib-body hanging-indent"
+entry-spacing="0">
 
 <div id="ref-bloomsisask2023b" class="csl-entry">
 
-Bloom, Thomas F., and Olof Sisask. 2023. *An Improvement to the
-Kelley–Meka Bounds on Three-Term Arithmetic Progressions*.
+Bloom, Thomas F., and Olof Sisask. 2023. “An Improvement to the
+Kelley–Meka Bounds on Three-Term Arithmetic Progressions.”
 
 </div>
 
 <div id="ref-elsholtzroth2026" class="csl-entry">
 
-Elsholtz, Christian, and Arnd Roth. 2026. *A Tower of Reducible Sets and
+Elsholtz, Christian, and Arnd Roth. 2026. “A Tower of Reducible Sets and
 New Lower Bounds for Three-Term Progression-Free Sets in
-$`\mathbb{F}_p^n`$ and in the Integers*.
+$`\mathbb{F}_p^n`$ and in the Integers.”
 
 </div>
 
 <div id="ref-kelleymeka2023" class="csl-entry">
 
 Kelley, Zander, and Raghu Meka. 2023. “Strong Bounds for
-3-Progressions.” *2023 IEEE 64th Annual Symposium on Foundations of
+3-Progressions.” In *2023 IEEE 64th Annual Symposium on Foundations of
 Computer Science (FOCS)*, 933–73.
 <https://doi.org/10.1109/FOCS57990.2023.00059>.
 
@@ -695,14 +696,14 @@ Problem of Moments.” *SIAM Journal on Optimization* 11: 796–817.
 
 <div id="ref-raffzeilberger2009" class="csl-entry">
 
-Raff, Paul, and Doron Zeilberger. 2009. *Finite Analogs of Szemerédi’s
-Theorem*.
+Raff, Paul, and Doron Zeilberger. 2009. “Finite Analogs of Szemerédi’s
+Theorem.”
 
 </div>
 
 <div id="ref-raghavan2026" class="csl-entry">
 
-Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
+Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
 
 </div>
 
@@ -720,67 +721,67 @@ Zero-One Programming Problems.” *SIAM Journal on Discrete Mathematics*
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`c8af1af81d81265657d0087dc89e5fd09ee002fd`. The source commit identifies
+`03b6b0d5292375b9037ee698c0baef6e1590b0ef`. The source commit identifies
 the input artifacts for this rendering.
 
 **Registers and generators.**
 
-- `FINDINGS.tsv`\
+- `FINDINGS.tsv`  
   `324bdca836d549222a1f3c80ee3e5abfdec58452fc7b85440dcfcf3a44db8aad`
-- `BOUND_ZOO.csv`\
+- `BOUND_ZOO.csv`  
   `969ce1827e7c96192b2f7772b5fab7347adfbb553ccd5abcbd2c7b000242c27b`
-- `ZONES.csv`\
+- `ZONES.csv`  
   `2541a40ff3364a63a061f47b219dac1e57f64743a46657e88481335a8202a8d1`
-- `PORTALS.csv`\
+- `PORTALS.csv`  
   `a854ce350d0c95f05cede1a328d947b069c55f74b57639f95a9c3d1cc7d52b5d`
-- `scripts/gen_tables.py`\
+- `scripts/gen_tables.py`  
   `96ce58cea31b2c20eb9c44ec908000061a5dcc2e6f47db1c541e2121b64bde7a`
-- `lab/dedupe.py`\
+- `lab/dedupe.py`  
   `b08f2e70d0286b2d78c0bd9160961b32d44c1209189634d222896a2c5084f00d`
-- `lab/out/dedupe.json`\
+- `lab/out/dedupe.json`  
   `c5544f4b41ac1444a2b057ad5f870d52e09de38941b7c7d7bf3533cfdf33de3b`
 
 **Manifests.**
 
-- `MANIFEST.sha256`\
-  `4e227a38ad85d3e039bd453c6601eb42223c61130484327976660b3427adbaa9`
-- `RELEASE_MANIFEST.sha256`\
-  `a0dcb87d2115dfc54e34ea8385e1a27440de9ad5998dddf8169a5a6ac263d88a`
-- `data/MANIFEST.sha256`\
+- `MANIFEST.sha256`  
+  `bdd0a11fac6c49bd14cdbfb433ae29e4a6b260f475f4abbc76074ae836d31720`
+- `RELEASE_MANIFEST.sha256`  
+  `592022c8555b583bcce5b9ff6a6b511527c58b5a241dbe299889e35629ba93bc`
+- `data/MANIFEST.sha256`  
   `5a9c6e3b60387ab38cf9c605b1345295ec50d88f0bf6fd39ff06f3389552a2fd`
-- `grok-dossier/MANIFEST.sha256`\
+- `grok-dossier/MANIFEST.sha256`  
   `7552bbf67a9f03548090942c42441d7d67587a8d8c3de5e732d55e9072de9121`
-- `grok-dossier/lab/MANIFEST.sha256`\
+- `grok-dossier/lab/MANIFEST.sha256`  
   `4be0a840c19c030263142707138d405088ede22db31ac2060589b7bc3fbf09c1`
 
 **Verifiers.**
 
-- `neon4-dossier/lab/verify_sa_round2_certs.py`\
+- `neon4-dossier/lab/verify_sa_round2_certs.py`  
   `9c0614d94c410afaae5cd3f78fd1d8793ca8378ac0dca560d9e0ba4ff8b4b282`
-- `grok-dossier/beta_ladder/verify.py`\
+- `grok-dossier/beta_ladder/verify.py`  
   `d5029d8aadbbce730227986974c1f347a62315a3d01c79bc15dfe96f7053baff`
-- `grok-dossier/beta_ladder/verify_k.py`\
+- `grok-dossier/beta_ladder/verify_k.py`  
   `1b53e1427adad96a05bfa172b7028172bc4ba93ec8c3e7ca2c21cf61f0aa9397`
-- `scripts/lean_sorry_fence_audit.py`\
+- `scripts/lean_sorry_fence_audit.py`  
   `23df72e985fa92d56752caf0fd99f027589b97b1efd2d97565b13b1ec4d6ddd1`
-- `scripts/novelty_gate.py`\
+- `scripts/novelty_gate.py`  
   `573830d928c69fa8114aed1c08ca5e48c2acd805ae1dd023904a7b2cd316e21c`
-- `evals/citation_integrity.py`\
+- `evals/citation_integrity.py`  
   `2da7fd997c7fa4f7a28ddde40fc1a28ba886a41ddd9d99a7d55287adb77befe0`
-- `lab/astra_audit/verify_grok_encoding.py`\
+- `lab/astra_audit/verify_grok_encoding.py`  
   `31a0838cc4b9fe7f55b970db5f3f935387f076c9419b66a8227299316a37cbc8`
 
 **Audit.**
 
-- `scripts/audit-repo.sh`\
+- `scripts/audit-repo.sh`  
   `5608dfc5d90ebd2cd2480b005c80496149071ccd5585e6d9943342d1661585a3`
-- `scripts/audit-checks.tsv`\
+- `scripts/audit-checks.tsv`  
   `a796c6915f26a2a22c0c2267e6af1acc106153663f807ea180f93a8b6087a032`
-- `repo.yaml`\
+- `repo.yaml`  
   `32c8816ed391574fa8f433235317a640093ea8ad2277578c53cd71b14e111225`
-- `.github/workflows/ci.yml`\
+- `.github/workflows/ci.yml`  
   `78566d7cccb7050b9de07c81b1963a8ae4453cac35e7cd8b5296f357945e189a`
 
-**Build environment.** `pandoc 3.9`, `Tectonic 0.17.0`,
+**Build environment.** `pandoc 3.6.4`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.

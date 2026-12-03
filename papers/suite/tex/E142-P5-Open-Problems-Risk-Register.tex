@@ -42,7 +42,6 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -90,7 +89,7 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={Open Problems{,} Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
+  pdftitle={Open Problems, Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -144,6 +143,7 @@ register; Erdős problems; arithmetic progressions; research integrity.
 \end{abstract}
 
 {
+\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -160,9 +160,9 @@ is a judgment, not a measurement.
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0478}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0478}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2603}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1673}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4568}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2601}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1672}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4571}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -261,7 +261,7 @@ all-period cyclic ceiling \(\le 2/3\) (\texttt{RothEscapeCascade},
 \(13/20\le\beta_6(11)\le 15/23\). Next open cutoffs: \textbf{\(D=85\)
 (\(k=3\))}, \(D=35\) (\(k=4\)), narrowing \([5/9,3/5]\) (\(k=5\)), and
 \(D=11\) (\(k=6\)). \\
-C & Q8 & \(L_2(n)\) (\(n\ge18\)); \(L_3^+\) vs \(L_2^+\); rational
+C & Q8 & \(L_2(n)\) (\(n\ge18\)); \(L_3^+\) versus \(L_2^+\); rational
 \(L_2(17)=8\) & finite SoS values & strict
 \(L_3^+(\mathbb{Z}_{13})<L_2^+(\mathbb{Z}_{13})\) proved
 (\texttt{Lasserre3CyclicSOS}, Rust to \(p=23,29\)); interval
@@ -278,20 +278,21 @@ proves the universal \(k\)-independent barrier
 proves \(s_k((k+1)^t)\le(k-1)^t\) whenever \(k+1\) is prime, and
 \texttt{PrimeBaseSaturation} proves sub-\(N^{4/5}\)
 \(s_5(43^t)\le 20^t\); \texttt{SaturationK4Exact} proves universal
-\(N\le\lvert S\rvert^2\) vs \(2N\le 3\lvert S\rvert^2-\lvert S\rvert\),
-LeanLRAT \(s_4(1\text{--}22)\), and Zig \(s_4(1\text{--}46)\) +
+\(N\le\lvert S\rvert^2\) versus
+\(2N\le 3\lvert S\rvert^2-\lvert S\rvert\), LeanLRAT
+\(s_4(1\text{--}22)\), and Zig \(s_4(1\text{--}46)\) +
 30/\allowbreak{}30 CaDiCaL LRAT; next: extend exact tables and sharpen
 \(s_4\) \\
 C & Q12 & \(r_3(212)\in\{43,44\}\) & one exact value & Ergezer's hard
 pocket \citep{ergezer2026}; 43-site model verified
-(\texttt{model-\allowbreak{}replay.\allowbreak{}json}), Dec 2
+(\texttt{model-\allowbreak{}replay.\allowbreak{}json}), 2 December 2026
 128-subproblem C\&C run undecided (0/\allowbreak{}128 cubes solved,
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}r3\_\allowbreak{}212/\allowbreak{}cnc-\allowbreak{}20261202/\allowbreak{}}) \\
 C & Q13, Q14 & Heisenberg \(H_m\) (\(m>4\)), non-abelian \&
-\((\mathbb{Z}/4)^n\); Maker--Breaker \& Avoider--Enforcer \(k\ge4\) &
-small structures & \textbf{Q13 at \(m=5\), all 11/\allowbreak{}11
-order-64 abelian groups \& Order-64 Commutator Rigidity Staircase closed
-in Lean:} \(\alpha_4(H_5)=42\)
+\((\mathbb{Z}/4\mathbb{Z})^n\); Maker--Breaker \& Avoider--Enforcer
+\(k\ge4\) & small structures & \textbf{Q13 at \(m=5\), all
+11/\allowbreak{}11 order-64 abelian groups \& Order-64 Commutator
+Rigidity Staircase closed in Lean:} \(\alpha_4(H_5)=42\)
 (\texttt{HeisenbergH5}/\allowbreak{}\texttt{H5AffineCap}), all
 11/\allowbreak{}11 order-64 abelian groups
 (\texttt{Order64AbelianComplete} + 345 pure-RUP LRAT in
@@ -299,18 +300,18 @@ in Lean:} \(\alpha_4(H_5)=42\)
 5-group staircase
 \texttt{36,\allowbreak{}36,\allowbreak{}36,\allowbreak{}34,\allowbreak{}32}
 + \(Q_8\times Q_8=28\) (\texttt{Order64CommutatorStaircase} +
-112,319-step Binary-Totalizer LRAT), infinite \((\mathbb{Z}/4)^n\)
-/\allowbreak{} \(D_{2n}\) /\allowbreak{} \(Q_{4n}\) laws, and
-\textbf{51-group order-32 non-abelian atlas} (\(Q_{32}=8<9\),
-\texttt{NonAbelianOrder32Splitting}). \textbf{Q14:} \(k=3,4\)
-Maker--Breaker dual Lean + exact \(M_{\mathrm{MF}}(5)=28\)
+112,319-step Binary-Totalizer LRAT), infinite
+\((\mathbb{Z}/4\mathbb{Z})^n\) /\allowbreak{} \(D_{2n}\) /\allowbreak{}
+\(Q_{4n}\) laws, and \textbf{51-group order-32 non-abelian atlas}
+(\(Q_{32}=8<9\), \texttt{NonAbelianOrder32Splitting}). \textbf{Q14:}
+\(k=3,4\) Maker--Breaker dual Lean + exact \(M_{\mathrm{MF}}(5)=28\)
 (\texttt{MakerBreaker5APFinal} + dual C++20/\allowbreak{}Rust),
 \(31\le M_{\mathrm{BF}}(5)\le37\), and 5-kernel
 \texttt{AvoiderEnforcerOscillation} (all-\(N,k\) Step-2 parity
 monotonicity, all-\(N\) \(k=3\), quadruple \(k=4\) oscillation
-\texttt{10.\allowbreak{}.\allowbreak{}15} AF /\allowbreak{}
-\texttt{11.\allowbreak{}.\allowbreak{}16} EF + Zig/\allowbreak{}C++20
-\(N=16\)). Next: exact \(\alpha_4((\mathbb{Z}/4)^4)\), \(H_7\), exact
+\(10\text{--}15\) (AF) and \(11\text{--}16\) (EF) +
+Zig/\allowbreak{}C++20 \(N=16\)). Next: exact
+\(\alpha_4((\mathbb{Z}/4\mathbb{Z})^4)\), \(H_7\), exact
 \(M_{\mathrm{BF}}(5)\), and \(k\ge6\) \\
 \end{longtable}
 
@@ -414,7 +415,7 @@ Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Status of sweep items, errata and conflicts at this build; the dashed bars are the numbers not closed at v0.3.7. Source: register inputs.}]{figures/fig_register.pdf}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/fig_register.pdf}
 \caption{Status of sweep items, errata and conflicts at this build; the
 dashed bars are the numbers not closed at v0.3.7. Source: register
 inputs.}
@@ -429,7 +430,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -1144,12 +1145,12 @@ Residual text: Google-AI lane and Astra appendix. \\
 \section{Risks}\label{risks}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0557}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2504}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0556}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2501}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0961}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0742}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2369}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2667}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2366}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2675}}@{}}
 \caption{Risk register. Likelihood and impact are judgments (L = low, M
 = medium, H = high).}\tabularnewline
 \toprule\noalign{}
@@ -1193,7 +1194,7 @@ K2 & false novelty & H & M & logged searches; novelty gate &
 MathSciNet/\allowbreak{}zbMATH not searched; six past failures \\
 K3 & unrefereed inputs & M & M & conditional statements; refereed
 fallback stated & Raghavan, Bloom--Sisask, Ergezer and Elsholtz--Roth
-(lower-bound constant, 30 Nov 2026) are preprints \\
+(lower-bound constant, 30 November 2026) are preprints \\
 K4 & social-media sources & L & L & cited only for public remarks &
 --- \\
 K5 & single implementations & M & M & marked in every table & \(D=18\)
@@ -1295,7 +1296,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{c8af1af81d81265657d0087dc89e5fd09ee002fd}. The source commit
+\texttt{03b6b0d5292375b9037ee698c0baef6e1590b0ef}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1334,7 +1335,8 @@ identifies the input artifacts for this rendering.
   \texttt{873b00fc29ae88796cf9f57df8358cf06f9e9f2c3740e9c578df4afa56bcb2b2}
 \end{itemize}
 
-\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}9},
+\textbf{Build environment.}
+\texttt{pandoc 3.\allowbreak{}6.\allowbreak{}4},
 \texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
 \texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
 \texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with

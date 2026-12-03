@@ -39,10 +39,10 @@ a judgment, not a measurement.
 | B | Q9 | infinitely many failures of top-coefficient log-concavity? | structural fact about AP-free families | **extended through $`N=100`$ (triple-verified C++/Zig/Rust, closing OI24) plus new quadruple-corroborated failure at jump $`N=104`$** ($`r_3(104)=28`$, $`268^2=71{,}824<76{,}618`$, $`\rho=0.9374`$); next: jump points $`N\ge111`$ |
 | B | Q15 | a non-vacuous formal statement of \#142 accepted upstream | makes the problem formally well posed | revise the patch in `neon4-dossier/upstream-proposal/` |
 | C | Q3, Q4 | $`\beta_3(52\text{--}84)`$, $`\beta_4(27\text{--}34)`$, $`\beta_5(25\text{--}26)`$, and $`\beta_6(7\text{--}11)`$ | bounded-difference densities | **Q3 (through $`D=84`$), Q4a, and $`k=6`$ through $`D=10`$ closed (`computer-assisted` + 5/6-kernel Lean):** $`\beta_3(52\text{--}64)=14/65`$, $`\beta_3(65\text{--}68)=14/69`$, $`\beta_3(69\text{--}84)=1/5`$ (`Cutoff52/65/69Plateau`), $`\beta_4(27\text{--}34)=2/5`$ (`Cutoff27Plateau`), and $`\beta_6(7\text{--}10)=28/41, 277/412, 75/112, 17/26`$ + constructive all-period cyclic ceiling $`\le 2/3`$ (`RothEscapeCascade`, `HigherCutoffsFrontier`); **Q4b tightened:** $`5/9\le\beta_5(25\text{--}26)\le 3/5`$ (`Cutoff5_25`), and $`13/20\le\beta_6(11)\le 15/23`$. Next open cutoffs: **$`D=85`$ ($`k=3`$)**, $`D=35`$ ($`k=4`$), narrowing $`[5/9,3/5]`$ ($`k=5`$), and $`D=11`$ ($`k=6`$). |
-| C | Q8 | $`L_2(n)`$ ($`n\ge18`$); $`L_3^+`$ vs $`L_2^+`$; rational $`L_2(17)=8`$ | finite SoS values | strict $`L_3^+(\mathbb{Z}_{13})<L_2^+(\mathbb{Z}_{13})`$ proved (`Lasserre3CyclicSOS`, Rust to $`p=23,29`$); interval $`L_2<0.400`$ ($`N=28,29`$) & cyclic $`p=41`$ gap proved (`lab/neon_spectral_sos/`); next: rational $`L_2(17)=8`$ and $`L_2(18)`$ |
-| C | Q10 | $`\lim s_3(N)/\sqrt{N}`$; order of $`s_4(N)`$ and $`s_5(N)`$ | saturation constant | `PrimeBaseSaturation.k_ge_4_uniform_energy_lower` proves the universal $`k`$-independent barrier $`(N-\lvert A\rvert)^2\le 16\lvert A\rvert\max(E_{1,1}, E_{2,1})`$ (sharpening `SaturationEnergyGap`’s $`k^2`$), `prime_k_plus_one_saturation` proves $`s_k((k+1)^t)\le(k-1)^t`$ whenever $`k+1`$ is prime, and `PrimeBaseSaturation` proves sub-$`N^{4/5}`$ $`s_5(43^t)\le 20^t`$; `SaturationK4Exact` proves universal $`N\le\lvert S\rvert^2`$ vs $`2N\le 3\lvert S\rvert^2-\lvert S\rvert`$, LeanLRAT $`s_4(1\text{--}22)`$, and Zig $`s_4(1\text{--}46)`$ + 30/30 CaDiCaL LRAT; next: extend exact tables and sharpen $`s_4`$ |
-| C | Q12 | $`r_3(212)\in\{43,44\}`$ | one exact value | Ergezer’s hard pocket (Ergezer 2026); 43-site model verified (`model-replay.json`), Dec 2 128-subproblem C&C run undecided (0/128 cubes solved, `grok-dossier/lab/r3_212/cnc-20261202/`) |
-| C | Q13, Q14 | Heisenberg $`H_m`$ ($`m>4`$), non-abelian & $`(\mathbb{Z}/4)^n`$; Maker–Breaker & Avoider–Enforcer $`k\ge4`$ | small structures | **Q13 at $`m=5`$, all 11/11 order-64 abelian groups & Order-64 Commutator Rigidity Staircase closed in Lean:** $`\alpha_4(H_5)=42`$ (`HeisenbergH5`/`H5AffineCap`), all 11/11 order-64 abelian groups (`Order64AbelianComplete` + 345 pure-RUP LRAT in `lab/order64_lrat/`), 5-group staircase `36,36,36,34,32` + $`Q_8\times Q_8=28`$ (`Order64CommutatorStaircase` + 112,319-step Binary-Totalizer LRAT), infinite $`(\mathbb{Z}/4)^n`$ / $`D_{2n}`$ / $`Q_{4n}`$ laws, and **51-group order-32 non-abelian atlas** ($`Q_{32}=8<9`$, `NonAbelianOrder32Splitting`). **Q14:** $`k=3,4`$ Maker–Breaker dual Lean + exact $`M_{\mathrm{MF}}(5)=28`$ (`MakerBreaker5APFinal` + dual C++20/Rust), $`31\le M_{\mathrm{BF}}(5)\le37`$, and 5-kernel `AvoiderEnforcerOscillation` (all-$`N,k`$ Step-2 parity monotonicity, all-$`N`$ $`k=3`$, quadruple $`k=4`$ oscillation `10..15` AF / `11..16` EF + Zig/C++20 $`N=16`$). Next: exact $`\alpha_4((\mathbb{Z}/4)^4)`$, $`H_7`$, exact $`M_{\mathrm{BF}}(5)`$, and $`k\ge6`$ |
+| C | Q8 | $`L_2(n)`$ ($`n\ge18`$); $`L_3^+`$ versus $`L_2^+`$; rational $`L_2(17)=8`$ | finite SoS values | strict $`L_3^+(\mathbb{Z}_{13})<L_2^+(\mathbb{Z}_{13})`$ proved (`Lasserre3CyclicSOS`, Rust to $`p=23,29`$); interval $`L_2<0.400`$ ($`N=28,29`$) & cyclic $`p=41`$ gap proved (`lab/neon_spectral_sos/`); next: rational $`L_2(17)=8`$ and $`L_2(18)`$ |
+| C | Q10 | $`\lim s_3(N)/\sqrt{N}`$; order of $`s_4(N)`$ and $`s_5(N)`$ | saturation constant | `PrimeBaseSaturation.k_ge_4_uniform_energy_lower` proves the universal $`k`$-independent barrier $`(N-\lvert A\rvert)^2\le 16\lvert A\rvert\max(E_{1,1}, E_{2,1})`$ (sharpening `SaturationEnergyGap`’s $`k^2`$), `prime_k_plus_one_saturation` proves $`s_k((k+1)^t)\le(k-1)^t`$ whenever $`k+1`$ is prime, and `PrimeBaseSaturation` proves sub-$`N^{4/5}`$ $`s_5(43^t)\le 20^t`$; `SaturationK4Exact` proves universal $`N\le\lvert S\rvert^2`$ versus $`2N\le 3\lvert S\rvert^2-\lvert S\rvert`$, LeanLRAT $`s_4(1\text{--}22)`$, and Zig $`s_4(1\text{--}46)`$ + 30/30 CaDiCaL LRAT; next: extend exact tables and sharpen $`s_4`$ |
+| C | Q12 | $`r_3(212)\in\{43,44\}`$ | one exact value | Ergezer’s hard pocket (Ergezer 2026); 43-site model verified (`model-replay.json`), 2 December 2026 128-subproblem C&C run undecided (0/128 cubes solved, `grok-dossier/lab/r3_212/cnc-20261202/`) |
+| C | Q13, Q14 | Heisenberg $`H_m`$ ($`m>4`$), non-abelian & $`(\mathbb{Z}/4\mathbb{Z})^n`$; Maker–Breaker & Avoider–Enforcer $`k\ge4`$ | small structures | **Q13 at $`m=5`$, all 11/11 order-64 abelian groups & Order-64 Commutator Rigidity Staircase closed in Lean:** $`\alpha_4(H_5)=42`$ (`HeisenbergH5`/`H5AffineCap`), all 11/11 order-64 abelian groups (`Order64AbelianComplete` + 345 pure-RUP LRAT in `lab/order64_lrat/`), 5-group staircase `36,36,36,34,32` + $`Q_8\times Q_8=28`$ (`Order64CommutatorStaircase` + 112,319-step Binary-Totalizer LRAT), infinite $`(\mathbb{Z}/4\mathbb{Z})^n`$ / $`D_{2n}`$ / $`Q_{4n}`$ laws, and **51-group order-32 non-abelian atlas** ($`Q_{32}=8<9`$, `NonAbelianOrder32Splitting`). **Q14:** $`k=3,4`$ Maker–Breaker dual Lean + exact $`M_{\mathrm{MF}}(5)=28`$ (`MakerBreaker5APFinal` + dual C++20/Rust), $`31\le M_{\mathrm{BF}}(5)\le37`$, and 5-kernel `AvoiderEnforcerOscillation` (all-$`N,k`$ Step-2 parity monotonicity, all-$`N`$ $`k=3`$, quadruple $`k=4`$ oscillation $`10\text{--}15`$ (AF) and $`11\text{--}16`$ (EF) + Zig/C++20 $`N=16`$). Next: exact $`\alpha_4((\mathbb{Z}/4\mathbb{Z})^4)`$, $`H_7`$, exact $`M_{\mathrm{BF}}(5)`$, and $`k\ge6`$ |
 
 Open mathematical questions, ranked within three tiers. Q-numbers follow
 \[P1\].
@@ -111,7 +111,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/c8af1af81d81265657d0087dc89e5fd09ee002fd/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -312,7 +312,7 @@ decision. Sources: conflict files, `grok-dossier/resolutions.tsv`.
 |----|----|----|----|----|----|
 | K1 | common-mode AI error in generators and verifiers | M | H | separately written verifiers, exact arithmetic, kernel checks (\[P2, §5\]) | no human has checked any argument |
 | K2 | false novelty | H | M | logged searches; novelty gate | MathSciNet/zbMATH not searched; six past failures |
-| K3 | unrefereed inputs | M | M | conditional statements; refereed fallback stated | Raghavan, Bloom–Sisask, Ergezer and Elsholtz–Roth (lower-bound constant, 30 Nov 2026) are preprints |
+| K3 | unrefereed inputs | M | M | conditional statements; refereed fallback stated | Raghavan, Bloom–Sisask, Ergezer and Elsholtz–Roth (lower-bound constant, 30 November 2026) are preprints |
 | K4 | social-media sources | L | L | cited only for public remarks | — |
 | K5 | single implementations | M | M | marked in every table | $`D=18`$ lab value and isolated numeric SDP runs (LC rows $`N=87\text{--}100`$ are now triple-verified and all 11/11 order-64 abelian groups are Lean + 345-LRAT verified) |
 | K6 | shared-repository hazards (concurrent edits, drift of generated files) | H | M | fixed-point CI; pathspec commits; handoffs | prose and secondary manifests are not fixed-point checked |
@@ -354,27 +354,28 @@ verification labels.
 
 # References
 
-<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="refs" class="references csl-bib-body hanging-indent"
+entry-spacing="0">
 
 <div id="ref-bloomsisask2023b" class="csl-entry">
 
-Bloom, Thomas F., and Olof Sisask. 2023. *An Improvement to the
-Kelley–Meka Bounds on Three-Term Arithmetic Progressions*.
+Bloom, Thomas F., and Olof Sisask. 2023. “An Improvement to the
+Kelley–Meka Bounds on Three-Term Arithmetic Progressions.”
 
 </div>
 
 <div id="ref-ergezer2026" class="csl-entry">
 
-Ergezer, Mehmet. 2026. *Witness-Split + Window-Cardinality Refinement
+Ergezer, Mehmet. 2026. “Witness-Split + Window-Cardinality Refinement
 for $`r_3(N)`$: Architecture, Empirical Results, and a Structural Hard
-Pocket*.
+Pocket.”
 
 </div>
 
 <div id="ref-kelleymeka2023" class="csl-entry">
 
 Kelley, Zander, and Raghu Meka. 2023. “Strong Bounds for
-3-Progressions.” *2023 IEEE 64th Annual Symposium on Foundations of
+3-Progressions.” In *2023 IEEE 64th Annual Symposium on Foundations of
 Computer Science (FOCS)*, 933–73.
 <https://doi.org/10.1109/FOCS57990.2023.00059>.
 
@@ -382,7 +383,7 @@ Computer Science (FOCS)*, 933–73.
 
 <div id="ref-raghavan2026" class="csl-entry">
 
-Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
+Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
 
 </div>
 
@@ -391,31 +392,31 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`c8af1af81d81265657d0087dc89e5fd09ee002fd`. The source commit identifies
+`03b6b0d5292375b9037ee698c0baef6e1590b0ef`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
 
-- `grok-dossier/open_issues_sweep.tsv`\
+- `grok-dossier/open_issues_sweep.tsv`  
   `d15720b82848461f94680ce3119e413bb28d6614f5a62707bf3ca848ff6b5934`
-- `grok-dossier/errata_status.tsv`\
+- `grok-dossier/errata_status.tsv`  
   `21c11b73c8dc42fc5d65eaa4bc25e41fbf239e67b4c1d48be7bc2a6c1b2cda8d`
-- `grok-dossier/alex_only.tsv`\
+- `grok-dossier/alex_only.tsv`  
   `d3bb6922bf46b49cc79ab7412eced0a3e07a2f4ce0ffc62961e004cef8458841`
-- `grok-dossier/resolutions.tsv`\
+- `grok-dossier/resolutions.tsv`  
   `17f8ee1442202d1af46451d462ab178383e82d9c8303e6b2b22cf3f9e021cc32`
-- `seats/CONFLICTS.tsv`\
+- `seats/CONFLICTS.tsv`  
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
-- `FINDINGS.tsv`\
+- `FINDINGS.tsv`  
   `324bdca836d549222a1f3c80ee3e5abfdec58452fc7b85440dcfcf3a44db8aad`
 
 **Generators.**
 
-- `grok-dossier/tools/make_open_issues.py`\
+- `grok-dossier/tools/make_open_issues.py`  
   `98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159`
-- `papers/suite/tools/suite_data.py`\
+- `papers/suite/tools/suite_data.py`  
   `873b00fc29ae88796cf9f57df8358cf06f9e9f2c3740e9c578df4afa56bcb2b2`
 
-**Build environment.** `pandoc 3.9`, `Tectonic 0.17.0`,
+**Build environment.** `pandoc 3.6.4`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.
