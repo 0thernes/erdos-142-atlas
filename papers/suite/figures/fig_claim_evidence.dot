@@ -50,7 +50,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "C5.9" -> "grok-dossier/lean-ci/proofs/GrokCor59.lean";
 "C5.9" -> "grok-dossier/lean-ci/proofs/GrokFixedIndex.lean";
 "C5.9" -> "published analytic bounds
-(Kelley-Meka and O'Bryant)" [style=dashed];
+(Kelley–Meka and O'Bryant)" [style=dashed];
 "T5.10" [fillcolor="#1b9e77", label="T5.10 (proved)"];
 "T5.10" -> "lean/SheraliAdams1.lean";
 "T5.10" -> "lean/SheraliAdams1Certs.lean";
@@ -272,4 +272,4 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "neon4-dossier/lean/Neon4Erdos142/SaturationAsymptotics.lean" [shape=component, fillcolor="#e8f0fe"];
 "neon4-dossier/lean/Neon4Erdos142/SoSBarrier.lean" [shape=component, fillcolor="#e8f0fe"];
 "published analytic bounds
-(Kelley-Meka and O'Bryant)" [shape=cylinder, fillcolor="#f7f7f7"];}
+(Kelley–Meka and O'Bryant)" [shape=cylinder, fillcolor="#f7f7f7"];}
