@@ -8,12 +8,14 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/bet
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/beta3_D20.json
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/beta3_D27_rust.json
 983b2defbdc842fe5c1a70a16b5680dd32eac97252acf2fb180fff02b42e03c0  ../lab/out/beta_decay.json
-c3a6d4356d03fe8ea28e6dd7a8bf317e197308cd943a32f572aef4920ab50a81  ../lab/out/coverage.csv
-beb60d515163a53cb86185dec8be2882dbf26022fa4d7902e659d140ff63d154  ../lab/out/dedupe.json
+307928b5735521186fa73e4e3e3bdcfba8011841e9c77d64b38ec17e628e4c34  ../lab/out/coverage.csv
+3f6fdcfbf48d9e47a85297f445756dc6551993fc7c7788eaa086e372d37f382d  ../lab/out/dedupe.json
 43536e5097a9c20590d34fbf70fed5ab872023b10fde5a6746a187af5d04ede7  ../lab/out/entropy.json
 cddf1993e3be454249665158c0d7d2658bcbd3bcd830d80146154ca7469e17d9  ../lab/out/entropy_check24.json
 a8543c1784668efef0a0a5bd34c52dab1c6a4677afe5c525704f72861eb8cfb0  ../lab/out/experiments.json
 6bf542d9baa4c8f80436dc60c49d8df8cccfa6ffd98b20ab0e62b265ab8bcfb9  ../lab/out/experiments_b.json
+df9ee097ad184b3259e1ed044b521167e8451f1ff4050281cb34f698c24cd5c7  ../lab/out/four_pillar_six_kernel_receipt.txt
+c9d97d5277a7bf82bd3a30821bf83d2965f60ee63dfe2429a70a217a16632996  ../lab/out/four_pillar_six_kernel_state.json
 c69d8ae2ac3807a40f0f17093bce58f3a12f917ac6fe6e5571cf05158d693abb  ../lab/out/mixed_radix.json
 d39e101a197a1de18439bd0a9d55e0ca1ef1b5f04cf08e93df983197193efe53  ../lab/out/r3_212_milp.json
 38ffd40ff1054a446ef595763fc9b8b10492f8f1123a9c8a975c01e87752ae0a  ../lab/out/results.json

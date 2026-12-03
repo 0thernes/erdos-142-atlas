@@ -190,7 +190,11 @@ Table 7. Complete exact census of maximum 4-AP-free subsets (four distinct right
 | $\mathbb Z_2\times\mathbb Z_{32}$ | 1,824 | 26 | K (`Order64LRAT.exact_Z2xZ32`, `Order64AbelianExt.exact_Z2xZ32`) + C (RUP($\mathbb Z_{32}\le13$)) |
 | $\mathbb Z_4\times\mathbb Z_{16}$ | 1,632 | 26 | K (`Order64AbelianComplete.exact_Z4xZ16`) + C (pure-RUP LRAT, orthogonal C++20 parity splits) |
 | $\mathbb Z_{64}$ | 1,936 | 24 | K (`Order64AbelianComplete.exact_Z64`) + C (pure-RUP LRAT, C++20 parity split + 78 $\mathrm{AGL}(1,\mathbb Z_{32})$ RUP) |
-| $H_4$ (Heisenberg mod 4) | 832 | 32 | K (witness) + C (MCode, Astra C++20, Grok HiGHS) |
+| $H_4^{(2)}$ (exp 4, $G'=\mathbb Z_2$) | 448 | 36 | K (`Order64CommutatorStaircase`, 5 kernels) |
+| $\mathbb Z_2\times Q_8\times\mathbb Z_4$ (exp 4) | 448 | 36 | K (`Staircase64Q8Z4Z2`, 5 kernels) |
+| $\mathrm{Twist}_2$ (exp 4, $G'=\mathbb Z_2^2$) | 448 | 34 | K (`Order64Twist2LRAT`, Binary-Totalizer Lean LRAT, 5 kernels) |
+| $H_4$ (Heisenberg mod 4, exp 8) | 832 | 32 | K (`Order64H4LRAT`, Binary-Totalizer Lean LRAT, 5 kernels) + C (MCode/Astra/Grok) |
+| $Q_8\times Q_8$ (decoupled square) | 480 | 28 | C (CaDiCaL LRAT + Zig/Safe Rust/C++20 3-lang replay; $28<32$) |
 
 Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01; zero-Mathlib Lean 4.35.0 kernel proofs `lean/MakerBreaker3AP.lean`, `lean/MakerBreaker4AP.lean`, `lean/ErdosSelfridgeKAP.lean`, and `lean/MakerBreakerKAPMaster.lean` for all $N\in\mathbb N$, `lean/MakerBreaker5APFinal.lean` for $k=5$ Maker-first $N\ge28$, and 0-axiom 3-AP Avoider–Enforcer parity paradox in `lab/neon_spectral_sos/`).
 
@@ -202,7 +206,8 @@ Table 8. Positional games (Neon C13, C24; Grok GR175 and GM01; zero-Mathlib Lean
 | Maker–Breaker 4-AP, Breaker first | Maker wins iff $N\ge17$ | K (dual Lean: `MakerBreaker4AP`, `MakerBreakerKAPMaster`) + C++20/Rust/Grok |
 | Maker–Breaker 5-AP, Maker first | Maker wins iff $N\ge28$ | K ($N\ge28$, `MakerBreaker5APFinal.maker_wins_5ap_ge_28`) + C ($N\le27$, dual C++20/Rust) |
 | Maker–Breaker 5-AP, Breaker first | $31\le M_{\mathrm{BF}}(5)\le37$ | C (dual C++20/Rust: $N=30$ Breaker, $N=37$ Maker) |
-| Avoider–Enforcer 3-AP | non-monotone at $5\to6$ and $6\to7$, stable from 8 | K (0-axiom parity paradox, `lab/neon_spectral_sos/`) + Grok ($N\le16$) |
+| Avoider–Enforcer 3-AP | Enforcer wins AF iff $N=5$ or $N\ge7$ (EF iff $N=6$ or $N\ge8$) | K (all $N$, `AvoiderEnforcerOscillation` + 0-axiom `lab/neon_spectral_sos/`) |
+| Avoider–Enforcer 4-AP | quadruple parity oscillation `10..15` AF (`11..16` EF); odd $N\ge11$ AF / even $N\ge12$ EF Enforcer | K (`AvoiderEnforcerOscillation`, 5 kernels) + C (Zig 26/26 & C++20 $N=16$ AF) |
 
 The Neon audit covers 40 declarations. All 40 pass its kernel checks and 29 are independent of `Classical.choice`. The patched formulation has one open assumption, shared by the general theorem and its three-term specialization. Astra's odd-modulus coordinate change has seven checked declarations. Section 11 gives the source-wide counts at this volume's build revision.
 

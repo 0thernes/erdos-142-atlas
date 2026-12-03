@@ -10,7 +10,7 @@ Read the [frontier addendum](FRONTIER-ADDENDUM.md) alongside P1 for the expanded
 
 | | paper | Markdown | PDF |
 |---|---|---|---|
-| P1 | Main White Paper (edition 6.0, atlas v0.18.0): problem, frontier, results with evidence labels, novelty, errata, open questions | [md](E142-P1-Main-White-Paper.md) | [pdf](E142-P1-Main-White-Paper.pdf) |
+| P1 | Main White Paper (edition 7.0, atlas v0.19.0): problem, frontier, results with evidence labels, novelty, errata, open questions | [md](E142-P1-Main-White-Paper.md) | [pdf](E142-P1-Main-White-Paper.pdf) |
 | P2 | Methods, Verification and Audit Dossier: how claims were produced, tested, certified, and how to falsify or reproduce them | [md](E142-P2-Methods-Verification-Audit.md) | [pdf](E142-P2-Methods-Verification-Audit.pdf) |
 | P3 | Navigator: executive summary, reading guide, contents of all five papers, repository map, glossary, notation, subject index, conclusions | [md](E142-P3-Navigator.md) | [pdf](E142-P3-Navigator.pdf) |
 | P4 | Atlas: taxonomy, entity-relationship model, dependency and cross-reference graphs, charts generated from the registers | [md](E142-P4-Atlas.md) | [pdf](E142-P4-Atlas.pdf) |

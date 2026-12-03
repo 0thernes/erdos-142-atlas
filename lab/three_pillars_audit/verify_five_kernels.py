@@ -248,13 +248,12 @@ def run_ext_kernels_on_cone(
         if "nanoda_bin" not in done:
             jobs.append(run_nanoda)
         if jobs:
-            with ThreadPoolExecutor(max_workers=len(jobs)) as kex:
-                futs = [kex.submit(fn) for fn in jobs]
-                for fut in futs:
-                    kname, kres = fut.result()
-                    done[kname] = kres
-                    save_cb(done)
-                    print(f"[{pid}:{cone_name}] {kname}: PASS ({kres['seconds']}s)", flush=True)
+            # Run external kernels sequentially to avoid 3x peak RAM spikes on large proof cones
+            for fn in jobs:
+                kname, kres = fn()
+                done[kname] = kres
+                save_cb(done)
+                print(f"[{pid}:{cone_name}] {kname}: PASS ({kres['seconds']}s)", flush=True)
     return done
 
 

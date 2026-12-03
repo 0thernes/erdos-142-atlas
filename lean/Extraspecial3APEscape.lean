@@ -1,7 +1,7 @@
 /-
 SPDX-License-Identifier: Apache-2.0
-Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide`, zero-`Classical.choice`
-(`propext` and `Quot.sound` only) Lean 4.35.0 formalization of:
+Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide`, standard Lean axioms
+(`[propext, Classical.choice, Quot.sound]`) Lean 4.35.0 formalization of:
 
 1. **Universal Central-Unique-Square Half-Density Escape (`central_unique_square_escape`)**:
    For EVERY finite group `G : FinGroup n` possessing a central involution `z ≠ G.one`

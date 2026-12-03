@@ -149,7 +149,7 @@ def synthesis_html(root, file_url):
         + link("lab/cutoff27-period35/README.md", "Periodic witness and period-81 receipts")
         + '. A separate proof splits a 54-site word into three 18-site residue classes (bound 21 in Lean; exact period-54 maximum 18). '
         + link("lab/cutoff27-period54/README.md", "Period-54 Lean bound and SAT traces")
-        + '.</p><p><strong>v0.18.0 (Edition 6.0): Bounded-difference frontier, exact Q6 &amp; Rook-Placement SA, Spectral/SoS L<sub>2</sub> ≥ N<sup>2/3</sup>/2, sub-N<sup>4/5</sup> saturation, complete 11/11 order-64 Lean, and 51-group order-32 non-abelian atlas.</strong> '
+        + '.</p><p><strong>v0.19.0 (Edition 7.0): Bounded-difference frontier, exact Q6 &amp; Rook-Placement SA, Spectral/SoS L<sub>2</sub> ≥ N<sup>2/3</sup>/2, sub-N<sup>4/5</sup> saturation, complete 11/11 order-64 Lean, and 51-group order-32 non-abelian atlas.</strong> '
         'Three-term cutoffs close through <strong>D = 84</strong> (14/65 for 52–64, 14/69 for 65–68, <strong>1/5 for 69–84</strong>; '
         'tri-verified ASM/Rust/Zig + <code>Cutoff52/65/69Plateau.lean</code>), five-term cutoffs 25–26 tighten to [5/9, 3/5] (zero checkpoints, '
         '<code>Cutoff5_25.lean</code>), and six-term cutoffs reach exact D = 10 + constructive all-period cyclic ceiling ≤ 2/3 (<code>RothEscapeCascade.lean</code>) plus 13/20 ≤ β<sub>6</sub>(11) ≤ 15/23 (<strong>118 additional '
@@ -160,7 +160,7 @@ def synthesis_html(root, file_url):
         'In saturation, games, and counting, <code>SaturationEnergyGap.lean</code> + <code>PrimeBaseSaturation.lean</code> prove the k ≥ 4 super-√N energy gap and sub-N<sup>4/5</sup> s<sub>5</sub>(43<sup>t</sup>) ≤ 20<sup>t</sup>, <code>MakerBreaker4AP.lean</code> / <code>MakerBreaker5APFinal.lean</code> close Q14 k = 4 (13/17) and k = 5 (M<sub>MF</sub>(5) = 28), and dual Rust/Zig counters close OI24 and find N = 104 failure (116 default Lean targets, 5,112 proved-tier theorems, 0 sorry). '
         + link("lean/RookFolnerSA.lean", "Rook-Placement SA") + ' · '
         + link("lab/neon_spectral_sos/README.md", "Spectral/SoS L₂ ≥ N^{2/3}/2") + ' · '
-        + link("lean/Order64AbelianComplete.lean", "11/11 Order-64 Lean") + ' · '
+        + link("lean/Order64AbelianComplete.lean", "11/11 Order-64 Lean") + ' · ' + link("lean/Order64CommutatorStaircase.lean", "Order-64 Staircase (H_4=32)") + ' · ' + link("lean/AvoiderEnforcerOscillation.lean", "Avoider–Enforcer Oscillations") + ' · ' + link("lean/SaturationK4Exact.lean", "Exact s_4(1..46)") + ' · '
         + link("lab/prime_base_saturation/README.md", "Sub-N^{4/5} s₅(43^t)") + ' · '
         + link("lab/nonabelian_atlas/README.md", "Order-32 Non-Abelian Atlas")
         + '.</p><p><strong>Finite table arithmetic (proof-checked).</strong> Lean compares 13 affine bounds '

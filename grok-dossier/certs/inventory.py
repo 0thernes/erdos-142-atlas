@@ -331,6 +331,31 @@ def rows() -> list[dict[str, str]]:
         "note": "Lean NonAbelianInfiniteAP4 ([propext, Quot.sound] only) proves D_{2n} (D_64=26) and Q_{4n} (Q_64=24) for all n; NonAbelianOrder32Splitting + Zig 0.17.0 (51/51 groups, 102 witnesses, 7 LRAT proofs + tamper) prove Q_32=8 strictly beats all 7 abelian order-32 groups on 3-APs, 2.0x quadruple 3-AP split, bidirectional 4-AP split, and Pauli 2_-^{1+4}=18<20.",
     })
 
+    out.append({
+        "id": "O64_STAIRCASE",
+        "claim": "5-group Order-64 Commutator Rigidity Staircase (36,36,36,34,32) in zero-Mathlib Lean + central-square decoupling alpha_4(Q_8 x Q_8)=28 < 32",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/Order64CommutatorStaircase.lean; lean/Order64N8Engine.lean; lean/Staircase64Q8Z4Z2.lean; lean/Order64H4LRAT.lean; lean/Order64Twist2LRAT.lean; lean/VerifyStaircaseAxioms.lean; lab/order64_staircase/six_kernel_staircase_audit.txt",
+        "note": "Four exponent-4 order-64 groups with identical spectrum (1,7,56,0) and 448 4-APs isolate an unconfounded commutator-rank drop alpha_4(Z_4^3)=alpha_4(H_4^(2))=alpha_4(Z_2 x Q_8 x Z_4)=36 > alpha_4(Twist2)=34 while separating exponent-8 H_4=32 via 112,319 Binary-Totalizer Lean LRAT steps across 23 <1 MB files audited on 5 kernels + Zig/Rust/C++20; Q_8 x Q_8 = 28 < 32 verified by CaDiCaL LRAT + 3-language replay.",
+    })
+    out.append({
+        "id": "AE_OSCILLATION",
+        "claim": "strict Avoider-Enforcer k-AP Step-2 parity monotonicity, all-N k=3 complete, and k=4 quadruple parity oscillation (10..15 AF, 11..16 EF)",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/AvoiderEnforcerOscillation.lean; lean/AvoiderEnforcerTheory.lean; lean/AvoiderEnforcerK3AllN.lean; lean/AvoiderEnforcerK4Base.lean; lab/maker_breaker_k4/verify_mb4.zig; lab/maker_breaker_k4/ae16_min_dag.json; lab/out/four_pillar_six_kernel_receipt.txt",
+        "note": "5-kernel zero-Mathlib Lean 4.35.0 (leanchecker/paranoid + con-leche/con-ron 2,692 decls + nanoda_bin 2,944 decls): proves universal Step-2 parity monotonicity, exact all-N k=3 AF/EF, quadruple k=4 parity oscillation (10:AV,11:ENF,12:AV,13:ENF,14:AV,15:ENF), all odd N>=11 AF & even N>=12 EF Enforcer wins, and conditional all-N k=4 closure paired with Zig 0.17.0 (26/26) & C++20 N=16 AF Enforcer DAG.",
+    })
+    out.append({
+        "id": "S4_EXACT_46",
+        "claim": "exact 4-AP saturation census s_4(1..46), LeanLRAT exact s_4(1..22), palindromic N=33 witness, & universal sqrt(3/2) k=3 vs k>=4 separation",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/SaturationK4Exact.lean; lean/SaturationK4Theory.lean; lab/saturation_k4/s4_exact.json; lab/saturation_k4/verify_s4.zig; lab/out/four_pillar_six_kernel_receipt.txt",
+        "note": "5-kernel zero-Mathlib Lean 4.35.0 (6-module DAG, nanoda_bin 3,129 decls): proves N <= |S|^2 for all k>=4 vs 2N <= 3|S|^2 - |S| for k=3, LeanLRAT-certified exact s_4(1..22), maximal witnesses N=23..46, and N=33 palindromic symmetry; independently corroborated by Zig 0.17.0 across all 46 maximal witnesses and 30/30 CaDiCaL LRAT proofs N=4..33 (~6.04M hints + 2 tamper controls).",
+    })
+
     return out
 
 

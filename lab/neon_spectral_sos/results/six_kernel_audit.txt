@@ -11,5 +11,19 @@ Lean dir:  Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 
 [STAGE 2] Exhaustive #print axioms audit (VerifyAxioms.lean)
   PASS: VerifyAxioms.lean (1.96s) | audited=46 theorems (8 with ZERO axioms [], rest strictly subset of ['Classical.choice', 'Quot.sound', 'propext'])
 
+[STAGE 3] Independent standalone kernel: leanchecker --fresh NeonSpectralSos
+  PASS: leanchecker --fresh NeonSpectralSos (503.33s)
+
+[STAGE 4] Paranoid kernel: leanchecker-paranoid --fresh NeonSpectralSos
+  PASS: leanchecker-paranoid --fresh NeonSpectralSos (529.44s)
+
+[STAGE 5] External independent kernels (leanexport -> con-leche --verified, con-ron --verified, nanoda_bin)
+  PASS: con-leche --verified FULL 18/18 modules (export=30.16s/375.9MB, check=182.66s) | con-leche: accepted 59794 declarations (--verified)
+  PASS: con-ron --verified Core16 (16/18 modules: theory, N^(2/3) barrier, games, Order64/N104, p=5..31) (51.86s) | con-ron: accepted 59775 declarations (--verified)
+  PASS: nanoda_bin strict-3-axiom (Bernoulli N^(2/3), Games, Order64/N104, CertsA) (117.37s) | Checked 60867 declarations with no typechecker errors, 1 pretty printer errors: [
+  NOTE: con-ron hits its hardcoded internal whnfCore fuel cap on p=37, and nanoda_bin overflows Windows 1 MB main-thread stack on p=37/41 lists; p=37 & p=41 are independently verified by lean, leanchecker, leanchecker-paranoid, and con-leche --verified.
+
 [STAGE 6] Live Negative Tamper Control (NegativeTamperTest.lean MUST FAIL)
   PASS: NegativeTamperTest.lean cleanly REJECTED (rc=1, 2.35s): NegativeTamperTest.lean:11:2: error: Type mismatch
+
+=== ALL 6 STAGES COMPLETED SUCCESSFULLY ===

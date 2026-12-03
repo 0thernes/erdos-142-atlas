@@ -233,7 +233,12 @@
       "lrat_lines": 127227,
       "cadical_s": 0.0,
       "checker_s": 1.632,
-      "checker_out": "s VERIFIED UNSAT (orig=3159, added=103574, del=91508, rat=0)"
+      "checker_out": "s VERIFIED UNSAT (orig=3159, added=103574, del=91508, rat=0)",
+      "raw_lrat_sha256": "9c0e53c74fd755c6641ad3f81d5d960e5121a881f254a8ec3764ce6d6b06d6f9",
+      "raw_lrat_bytes": 15827302,
+      "lrat_archive": "results\\lrat\\z4_3_ge37.lrat.xz",
+      "lrat_archive_bytes": 3618488,
+      "lrat_archive_sha256": "c5818a224acf0478f3e8a785144a8b8ef3fe6287c6da9ac73d291fbae58905d6"
     }
   },
   {
@@ -446,7 +451,11 @@
       "lrat_lines": 725098,
       "cadical_s": 0.0,
       "checker_s": 13.44,
-      "checker_out": "s VERIFIED UNSAT (orig=3811, added=597792, del=584217, rat=0)"
+      "checker_out": "s VERIFIED UNSAT (orig=3811, added=597792, del=584217, rat=0)",
+      "raw_lrat_sha256": "3e9cc953a5aaa535a7f082111f2c664c4ec9bb1b7112e3a1ae85a763800c4d46",
+      "raw_lrat_bytes": 108050147,
+      "lrat_archive": null,
+      "reproduction_note": "Raw 108.05 MB (23.45 MB .xz) proof exceeds Build Standard A24 5 MB cap; pinned via raw_lrat_sha256 and regenerated in ~15s from tracked 65 KB CNF via prove_order64_lrat.py."
     }
   },
   {
@@ -659,7 +668,12 @@
       "lrat_lines": 127240,
       "cadical_s": 0.0,
       "checker_s": 1.651,
-      "checker_out": "s VERIFIED UNSAT (orig=4195, added=104143, del=102112, rat=0)"
+      "checker_out": "s VERIFIED UNSAT (orig=4195, added=104143, del=102112, rat=0)",
+      "raw_lrat_sha256": "d66ee0d901b94c8c514976c88b4342c3e0eafda5e27a6ea5f9b29667a358d540",
+      "raw_lrat_bytes": 14706062,
+      "lrat_archive": "results\\lrat\\z2_z4_z8_ge33.lrat.xz",
+      "lrat_archive_bytes": 3324112,
+      "lrat_archive_sha256": "9b340f5a16d7739b94bc961539f3a9d752588a18c768f9df525b923d2ec3e095"
     }
   }
 ]

@@ -2,7 +2,7 @@
 # AGL(1, F_p)-Invariant Lasserre Level-3 (Degree-6 SOS) & Strict L_3 < L_2 Separation on Z_p
 
 Standalone zero-Mathlib Lean 4.35.0 formalization (zero `sorry`, zero `native_decide`,
-zero `Classical.choice`, strictly `[propext, Quot.sound]`):
+strictly standard axioms `[propext, Classical.choice, Quot.sound]`):
 
 1. Literal non-symmetric Lasserre-`r` relaxation `CyclicLasserrePos p r D μ` on `Z_p`
    (NO symmetry assumed on `μ`), with `indicator_feasible` and unconditional `AGL(1, F_p)`

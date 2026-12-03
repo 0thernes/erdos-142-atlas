@@ -1,0 +1,143 @@
+{
+  "schema": "erdos142.sa2_folner_dual.v1",
+  "theorem": "SA2ExactLimit.sa2Full_exact_limit_6_over_13",
+  "exact_limit": "6/13",
+  "max_span_multiplier": 10,
+  "boundary_constant": 1060,
+  "templates": [
+    {
+      "name": "T1f",
+      "weight": 5,
+      "ap": [
+        0,
+        1,
+        2
+      ],
+      "pair": [
+        0,
+        4
+      ],
+      "kind": 1
+    },
+    {
+      "name": "T1r",
+      "weight": 5,
+      "ap": [
+        2,
+        3,
+        4
+      ],
+      "pair": [
+        0,
+        4
+      ],
+      "kind": 2
+    },
+    {
+      "name": "T2f",
+      "weight": 3,
+      "ap": [
+        0,
+        1,
+        2
+      ],
+      "pair": [
+        1,
+        3
+      ],
+      "kind": 1
+    },
+    {
+      "name": "T2r",
+      "weight": 3,
+      "ap": [
+        1,
+        2,
+        3
+      ],
+      "pair": [
+        0,
+        2
+      ],
+      "kind": 2
+    },
+    {
+      "name": "T3f",
+      "weight": 1,
+      "ap": [
+        0,
+        1,
+        2
+      ],
+      "pair": [
+        3,
+        4
+      ],
+      "kind": 3
+    },
+    {
+      "name": "T3r",
+      "weight": 1,
+      "ap": [
+        2,
+        3,
+        4
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "kind": 3
+    },
+    {
+      "name": "T4f",
+      "weight": 2,
+      "ap": [
+        0,
+        5,
+        10
+      ],
+      "pair": [
+        1,
+        4
+      ],
+      "kind": 3
+    },
+    {
+      "name": "T4r",
+      "weight": 2,
+      "ap": [
+        0,
+        5,
+        10
+      ],
+      "pair": [
+        6,
+        9
+      ],
+      "kind": 3
+    }
+  ],
+  "aggregated_shift_invariant": {
+    "const": 12,
+    "y1_sum": -26,
+    "y2_by_distance": {
+      "1": -8,
+      "2": -12,
+      "3": 12,
+      "6": 4,
+      "9": 4
+    },
+    "y3_by_gap_pair": {
+      "1,2": 2,
+      "2,1": 2,
+      "3,6": -2,
+      "6,3": -2
+    },
+    "telescoping_identity": {
+      "y2": "4*(P(9s)-P(3s)) + 4*(P(6s)-P(2s)) + 16*(P(3s)-P(s)) + 8*(P(s)-P(2s))",
+      "y3": "2*(Q12(s)-Q12(3s)) + 2*(Q21(s)-Q21(3s))"
+    }
+  },
+  "finite_bound_formula": "26*A*B*sumY1 <= (12*A*B + 28*A + 8*B)*N*D + 1060*2^A*3^B*D for all N >= 10*2^A*3^B"
+}

@@ -30,7 +30,7 @@ items:
   A02: {status: done, note: "README.md line 3 carries the CI, Build Standard audit and licence badges"}  # Badge ribbon
   A03: {status: done, note: "README Quickstart: python lab/analysis.py; python -m unittest discover -s lab/tests"}  # Quickstart that works from a clean clone
   A04: {status: done}  # Usage examples
-  A05: {status: partial, note: "no demo media; the white-paper PDF is the only rendered artefact"}  # Demo media
+  A05: {status: done, note: "README.md embeds reproducible script-generated figures (papers/suite/figures/fig_beta3.png, fig_claim_evidence.png; <= 500 KB) produced by python papers/suite/build.py"}  # Demo media
   A06: {status: done}  # LICENSE
   A07: {status: done}  # CHANGELOG
   A08: {status: done}  # Semantic version, tags and a single version source

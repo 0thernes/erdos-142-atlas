@@ -1,0 +1,12 @@
+=== Zig 0.17.0 Clean-Room 4-AP Saturation Verification Receipt ===
+s4_lrat_certs.json size: 47,756,242 B
+s4_lrat_certs.json SHA-256: df5fd0adf0de8c13ace52fa7429a3b0c6f905a2d316a55b3017d6c7ce8fb5797
+Regenerate: python lab/saturation_k4/build_s4_lrat.py (uses native CaDiCaL)
+Exit code: 0
+
+=== ZIG 0.17.0 INDEPENDENT 4-AP SATURATION s_4(N) VERIFIER ===
+  [1/4] Maximal 4-AP-free witnesses N=1..46: 46/46 PASS
+  [2/4] N=33 palindrome check: PASS | Tamper non-maximal rejected: PASS
+  [3/4] Native CaDiCaL LRAT proofs N=4..33: 30/30 PASS
+  [4/4] Negative tamper control (N=22 LRAT on N=23 CNF): REJECTED (PASS)
+OVERALL ZIG s_4 VERIFICATION: ALL 46 WITNESSES + ALL 30 LRAT PROOFS + 2 TAMPERS PASSED!

@@ -35,13 +35,6 @@
         "ascii-operator": 2
       }
     },
-    "README.md": {
-      "reason": "prose debt in a file this seat has not rewritten yet",
-      "counts": {
-        "ascii-Erdos": 1,
-        "ascii-operator": 2
-      }
-    },
     "REPLICATION.md": {
       "reason": "prose debt in a file this seat has not rewritten yet",
       "counts": {

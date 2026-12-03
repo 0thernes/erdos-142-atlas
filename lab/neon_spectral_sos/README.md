@@ -60,12 +60,12 @@ lab/neon_spectral_sos/
 │   └── Donahue_2026_erdos142_spectral_sos_frontier.pdf
 ├── results/
 │   ├── cyclic_l2_sos_certs.json       # All 11 AGL(1, Z_p) integer SoS dual certificates
-│   ├── p41_primal_gap_cert.json       # 862x862 exact i128 Cholesky-DD primal witness
+│   ├── p41_first_integrality_gap_witness.json # 862x862 exact i128 Cholesky-DD primal witness
 │   ├── interval_l2_z2_frontier.json   # Zero-float interval L_2(H_3(N)) certs, N=14..29
 │   ├── tail_logconcavity_double_verified.csv
 │   ├── extremal_sets_100_104_105.json # Unique palindromic A_104* and N=100, 105 sets
-│   ├── order64_lrat_results.json      # Z_4^3 (36), H_4 (32), Z_2 x Z_4 x Z_8 (32)
-│   ├── lrat/                          # Standalone DIMACS CNFs + pure-RUP LRAT proofs (997K lines)
+│   ├── order64_lrat_results.json      # Z_4^3 (36), H_4 (32), Z_2 x Z_4 x Z_8 (32) + SHA-256 pins
+│   ├── lrat/                          # DIMACS CNFs, p=41/43 LRATs, .lrat.xz archives (all <5 MB)
 │   ├── eshkol_audit.txt               # Eshkol v1.3.6 compiler-native AD output
 │   ├── moonlab_qgtl_audit.json        # Moonlab entanglement + QGTL Fubini-Study output
 │   ├── qrng_alteration_control.json   # Seeded QRNG alteration benchmark
@@ -94,7 +94,10 @@ The Lean package under [`lean/`](lean/) has **zero external dependencies** (no M
 2. `VerifyAxioms.lean` auditing `46` headline theorems (`0` `sorryAx`, `0` `Lean.ofReduceBool`, `0` `Lean.trustCompiler`, strictly within `[propext, Classical.choice, Quot.sound]`, with `8` zero-axiom `[]` theorems).
 3. `leanchecker --fresh NeonSpectralSos`.
 4. `leanchecker-paranoid --fresh NeonSpectralSos`.
-5. `leanexport` $\to$ external non-Lean-team kernels `con-leche --verified`, `nanoda_bin` (strict 3-axiom allowlist), and `con-ron --verified` (all 16/18 non-fuel-capped modules through $p = 31$, plus all theory, $N^{2/3}$ barrier, games, and Order-64/$N=104$; `con-ron` hits its hardcoded internal `whnfCore` fuel cap on $p = 37$, which is independently verified by the other four kernels).
+5. `leanexport` $\to$ external non-Lean-team kernels:
+   - `con-leche --verified`: **`59,794` declarations accepted across all 18/18 modules** (including $p = 37, 41$);
+   - `con-ron --verified`: **`59,775` declarations accepted across all 16/18 modules** (core, $N^{2/3}$ barrier, games, Order-64/$N=104$, $p = 5 \dots 31$; hits its hardcoded internal `whnfCore` fuel cap on $p = 37$);
+   - `nanoda_bin`: **`60,867` declarations checked with zero typechecker errors** (strict 3-axiom allowlist, zero `Lean.trustCompiler`, covering core theory, `Lasserre2BernoulliBarrier`, `PositionalGamesProofs`, `Order64AndN104`, and `Lasserre2CertsA`; larger $p = 37, 41$ lists overflow Windows's 1 MB main-thread stack in `nanoda_bin` and are independently certified by `lean`, `leanchecker`, `leanchecker-paranoid`, and `con-leche --verified`).
 6. `NegativeTamperTest.lean` live negative control (cleanly rejected with non-zero exit code).
 
 ---

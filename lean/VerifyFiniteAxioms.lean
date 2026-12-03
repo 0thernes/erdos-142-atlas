@@ -66,6 +66,14 @@ import RookFolnerSA
 import PrimeBaseSaturation
 import Lasserre3CyclicSOS
 import NonAbelianInfiniteAP4
+import Order64N8Engine
+import Staircase64SplitEngine
+import Staircase64M255Split
+import Staircase64Q8Z4Z2
+import Order64AbelianComplete
+import AvoiderEnforcerOscillation
+import NonAbelianOrder32Splitting
+import SaturationK4Exact
 
 -- These reports distinguish core reductions from the classical foundations of the general lemmas.
 #print axioms Cutoff19Plateau.admissible
@@ -442,3 +450,93 @@ import NonAbelianInfiniteAP4
 #print axioms NonAbelianInfiniteAP4.exact_D64
 #print axioms NonAbelianInfiniteAP4.quaternion_ap4_exact_all_n
 #print axioms NonAbelianInfiniteAP4.exact_Q64
+
+-- v0.19.0 Unified Grand Audit: Order-64 Commutator Staircase Core Engines, Complete 11/11 Order-64,
+-- Avoider-Enforcer Parity Oscillations, Order-32 Non-Abelian Splittings, & Exact 4-AP Saturation Census
+#print axioms SaturationEnergyGap.nonvacuity_k4_N5
+#print axioms SaturationEnergyGap.k3_boundary_counterexample
+#print axioms Extraspecial3APEscape.extraspecial_half_density_escape
+#print axioms Extraspecial3APEscape.extraspecial_nonabelian
+#print axioms Extraspecial3APEscape.exact_Q8_ap3
+#print axioms Extraspecial3APEscape.exact_Q8_ap4
+#print axioms Order64N8Engine.totEncode_extend
+#print axioms Order64N8Engine.evalCNF_ap4ClausesOfWits
+#print axioms Order64N8Engine.upperBound_of_n8_orbits
+#print axioms Staircase64SplitEngine.n8_orbit_lrat_sound_ext
+#print axioms Staircase64SplitEngine.n8_m255_extra_unit_sound
+#print axioms Staircase64SplitEngine.upperBound_of_n8_orbits_gen
+#print axioms Staircase64M255Split.n8_m255_reduce_v0
+#print axioms Staircase64Q8Z4Z2.Q8xZ4xZ2_nonabelian
+#print axioms Staircase64Q8Z4Z2.Q8xZ4xZ2_spectrum
+#print axioms Staircase64Q8Z4Z2.Q8xZ4xZ2_ap4_cnt
+#print axioms Staircase64Q8Z4Z2.exact_Q8xZ4
+#print axioms Staircase64Q8Z4Z2.exact_Q8xZ4xZ2
+#print axioms SA2ExactSixThirteenths.sa2Full_six_thirteenths_lower
+#print axioms SA2ExactSixThirteenths.sa2_legacy_E34_vacuity
+#print axioms SA2ExactSixThirteenths.sa2Full_telescoping_bound
+#print axioms SA2ExactSixThirteenths.sa3_ladder_beats_complete_hypergraph
+#print axioms SA2ExactSixThirteenths.sa3_rounds_lower_bound
+#print axioms SA2ExactSixThirteenths.sa2Full_refutes_below_six_thirteenths
+#print axioms PrimeBaseSaturation.k_ge_4_uniform_four_term_incidence
+#print axioms PrimeBaseSaturation.base_generator_saturation_lift
+#print axioms PrimeBaseSaturation.k4_base5_saturation
+#print axioms PrimeBaseSaturation.k6_base7_saturation
+#print axioms PrimeBaseSaturation.k10_base11_saturation
+#print axioms PrimeBaseSaturation.k12_base13_saturation
+#print axioms PrimeBaseSaturation.k16_base17_saturation
+#print axioms PrimeBaseSaturation.k18_base19_saturation
+#print axioms PrimeBaseSaturation.k5_base23_saturation
+#print axioms PrimeBaseSaturation.k5_base31_saturation
+#print axioms PrimeBaseSaturation.k5_base37_saturation
+#print axioms PrimeBaseSaturation.k5_base43_saturation
+#print axioms PrimeBaseSaturation.neg_control_k3_violates_four_term
+#print axioms Order64AbelianComplete.exact_Z64
+#print axioms Order64AbelianComplete.exact_Z8xZ8
+#print axioms Order64AbelianComplete.z2x16_no_7_7
+#print axioms Order64AbelianComplete.exact_Z4xZ16
+#print axioms Order64AbelianComplete.all_eleven_order64_abelian_exact
+#print axioms Order64AbelianComplete.neg_control_Z64_not_23
+#print axioms Order64AbelianComplete.neg_control_Z8xZ8_not_27
+#print axioms Order64AbelianComplete.neg_control_Z4xZ16_not_25
+#print axioms Order64AbelianComplete.neg_control_tampered_clique_rejected
+#print axioms Lasserre3CyclicSOS.l3_upper_Z11
+#print axioms Lasserre3CyclicSOS.alpha3_Z11_le_4
+#print axioms Lasserre3CyclicSOS.l3_upper_Z13
+#print axioms Lasserre3CyclicSOS.alpha3_Z13_le_4
+#print axioms Lasserre3CyclicSOS.l2_lower_Z13
+#print axioms Lasserre3CyclicSOS.tamper_Z13_tighter_bound_rejected
+#print axioms Lasserre3CyclicSOS.tamper_Z13_dropped_square_rejected
+#print axioms Lasserre3CyclicSOS.tamper_mu13_psd_perturbation_rejected
+#print axioms AvoiderEnforcer.enforcer_step2_monotonicity
+#print axioms AvoiderEnforcer.enforcer_shift1_af_to_ef
+#print axioms AvoiderEnforcer.ae_k3_avoiderFirst_complete
+#print axioms AvoiderEnforcer.ae_k3_enforcerFirst_complete
+#print axioms AvoiderEnforcer.ae_k3_nonmonotonic_parity_flip
+#print axioms AvoiderEnforcer.ae_k4_quadruple_parity_oscillation
+#print axioms AvoiderEnforcer.ae_k4_odd_allN_enforcer
+#print axioms AvoiderEnforcer.ae_k4_even_allN_ef_enforcer
+#print axioms AvoiderEnforcer.ae_k4_complete_of_N16
+#print axioms AvoiderEnforcer.tamper_k3_N6_not_enforcer
+#print axioms AvoiderEnforcer.tamper_k4_N14_not_enforcer
+#print axioms AvoiderEnforcer.tamper_k3_N5_dag_rejected_on_N6
+#print axioms NonAbelianOrder16Atlas.all14_are_groups
+#print axioms NonAbelianOrder16Atlas.all14_pairwise_noniso
+#print axioms NonAbelianOrder16Atlas.pauli_isospectral_4ap_drop
+#print axioms NonAbelianOrder16Atlas.opposite_sign_3ap_isospectral_lift
+#print axioms NonAbelianOrder16Atlas.modular_two_sided_4ap_splitting
+#print axioms NonAbelianOrder16Atlas.tamper_pauli_alpha4_9_impossible
+#print axioms NonAbelianOrder16Atlas.tamper_c4xc4_alpha3_5_impossible
+#print axioms NonAbelianOrder16Atlas.tamper_m16_alpha4_2s_7_impossible
+#print axioms NonAbelianOrder32.nonabelian_Q32_beats_all7_abelian32_on_3ap
+#print axioms NonAbelianOrder32.quadruple_isospectral_3ap_splitting_order32
+#print axioms NonAbelianOrder32.bidirectional_isospectral_4ap_splitting_order32
+#print axioms NonAbelianOrder32.pauli2_extraspecial_isospectral_4ap_drop
+#print axioms NonAbelianOrder32.tamper_Q32_cannot_be_le_7
+#print axioms NonAbelianOrder32.tamper_Pauli2_lrat_rejected_on_G50
+#print axioms SaturationK4.saturation_lower_sqrt_all_k_ge_4
+#print axioms SaturationK4.saturation_k3_lower_all_N
+#print axioms SaturationK4.exact_s4_1_to_22
+#print axioms SaturationK4.upper_s4_23_to_46
+#print axioms SaturationK4.palindromic_maximal_s4_33
+#print axioms SaturationK4.tamper_s4_16_cannot_be_le_6
+#print axioms SaturationK4.tamper_s4_16_lrat_rejected_on_17

@@ -6,7 +6,8 @@ set_option autoImplicit false
 namespace Lasserre3CyclicSOS
 
 /-- **HEADLINE THEOREM A.1 (Unconditional Strict Lasserre Hierarchy Separation `L_3^+ < L_2^+` on `Z_13`):**
-    With ZERO symmetry assumptions, ZERO floats, ZERO Mathlib, and ZERO `Classical.choice`:
+    With ZERO symmetry assumptions, ZERO floats, ZERO Mathlib, ZERO `sorry`, ZERO `native_decide`,
+    and strictly standard Lean 4 axioms `[propext, Classical.choice, Quot.sound]`:
       `α_3(Z_13) = 4 ≤ L_3^+(Z_13) ≤ 40001/10000 < 40859/10000 ≤ L_2^+(Z_13)`! -/
 theorem strict_L3_lt_L2_separation_Z13 :
     (∀ A : Nat, is3APFreeMod 13 A → popcountP 13 A ≤ 4) ∧

@@ -49,6 +49,10 @@ def typo(s):
     s = re.sub(r"\b(beta|alpha)_\{?([0-9k])\}?", lambda m: {"beta": "β", "alpha": "α"}[m.group(1)] + m.group(2).translate(SUB), s)
     s = re.sub(r"\b(r|s|cap)_\{?([0-9k])\}?(?![\w,])", lambda m: m.group(1) + m.group(2).translate(SUB), s)
     s = re.sub(r"\bErdos\b(?! 142\\)", "Erdős", s)
+    s = re.sub(r"\bSzemeredi\b", "Szemerédi", s)
+    s = re.sub(r"\bFolner\b", "Følner", s)
+    s = re.sub(r"\bRenyi\b", "Rényi", s)
+    s = re.sub(r"\bKiral\b", "Kıral", s)
     s = re.sub(r"\b(beta|delta|alpha)\(", lambda m: {"beta": "β(", "delta": "δ(", "alpha": "α("}[m.group(1)], s)
     s = re.sub(r"\b([A-Za-z]+)_\{([^}]*)\}", r"⟦\1_{\2}⟧", s)
     s = re.sub(r"\b([A-Z])_([A-Z0-9])\b", r"⟦\1_\2⟧", s)
@@ -258,7 +262,7 @@ prev = None
 for r in lad_ext:
     if r["beta"] != prev: ax.annotate(r["beta"], (r["D"], float(Fraction(r["beta"]))), fontsize=5.2, xytext=(2, 3), textcoords="offset points")
     prev = r["beta"]
-ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(r"Exact $\beta_3(D)$, $D\leq 84$ (Raff–Zeilberger, Neon, Astra, Grok; v0.17.0 Edition 5.1)"); save(fig, "fig_beta3")
+ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(rf"Exact $\beta_3(D)$, $D\leq 84$ (Raff–Zeilberger, Neon, Astra, Grok; v{F['version']} Edition 7.0)"); save(fig, "fig_beta3")
 
 lc = json.loads((SUITE / "data/lc_table.json").read_text())
 fig, ax = plt.subplots(figsize=(6.2, 2.4))
@@ -411,7 +415,7 @@ NS_HINT = {"Cutoff23Plateau": "lean/Cutoff23Plateau.lean", "GrokStmt": "grok-dos
            "SA2DualSoundness": "lean/SA2DualSoundness.lean", "SA2CertsKernel": "lean/SA2CertsKernel.lean", "SA2FullCerts": "lean/SA2FullCerts.lean",
            "MaxCardBitmask": "lean/MaxCardBitmask.lean", "MaxCardBitFast": "lean/MaxCardBitFast.lean", "MaxCardBitFast47": "lean/MaxCardBitFast47.lean", "MaxCardBitFast48": "lean/MaxCardBitFast48.lean", "GrokMaxCardBitFast49": "lean/GrokMaxCardBitFast49.lean", "MaxCardHigherK": "lean/MaxCardHigherK.lean",
            "LratSoundness": "lean/LratSoundness.lean", "RothEscape": "lean/RothEscape.lean",
-           "SA2ExactLimit": "lean/SA2ExactLimit.lean", "SA2ExactSixThirteenths": "lean/SA2ExactSixThirteenths.lean", "SAHierarchyExact": "lean/SAHierarchyExact.lean", "RookFolnerSA": "lean/RookFolnerSA.lean", "PrimeBaseSaturation": "lean/PrimeBaseSaturation.lean", "Lasserre3CyclicSOS": "lean/Lasserre3CyclicSOS.lean", "Order64AbelianComplete": "lean/Order64AbelianComplete.lean", "NonAbelianInfiniteAP4": "lean/NonAbelianInfiniteAP4.lean", "NonAbelianOrder32": "lean/NonAbelianOrder32Splitting.lean", "ErdosSelfridgeKAP": "lean/ErdosSelfridgeKAP.lean", "MakerBreakerKAPMaster": "lean/MakerBreakerKAPMaster.lean", "SaturationEnergyGap": "lean/SaturationEnergyGap.lean", "Extraspecial3APEscape": "lean/Extraspecial3APEscape.lean", "NonAbelianOrder16Atlas": "lean/NonAbelianOrder16Atlas.lean", "FormalAudit": "FormalAudit.lean", "StrictPrefix28": "StrictPrefix28.lean", "FiveTermCutoffs": "FiveTermCutoffs.lean", "CyclicDensity": "CyclicDensity.lean"}
+           "SA2ExactLimit": "lean/SA2ExactLimit.lean", "SA2ExactSixThirteenths": "lean/SA2ExactSixThirteenths.lean", "SAHierarchyExact": "lean/SAHierarchyExact.lean", "RookFolnerSA": "lean/RookFolnerSA.lean", "PrimeBaseSaturation": "lean/PrimeBaseSaturation.lean", "Lasserre3CyclicSOS": "lean/Lasserre3CyclicSOS.lean", "Order64AbelianComplete": "lean/Order64AbelianComplete.lean", "NonAbelianInfiniteAP4": "lean/NonAbelianInfiniteAP4.lean", "NonAbelianOrder32": "lean/NonAbelianOrder32Splitting.lean", "ErdosSelfridgeKAP": "lean/ErdosSelfridgeKAP.lean", "MakerBreakerKAPMaster": "lean/MakerBreakerKAPMaster.lean", "SaturationEnergyGap": "lean/SaturationEnergyGap.lean", "Extraspecial3APEscape": "lean/Extraspecial3APEscape.lean", "NonAbelianOrder16Atlas": "lean/NonAbelianOrder16Atlas.lean", "Order64CommutatorStaircase": "lean/Order64CommutatorStaircase.lean", "Order64N8Engine": "lean/Order64N8Engine.lean", "Staircase64Q8Z4Z2": "lean/Staircase64Q8Z4Z2.lean", "AvoiderEnforcerOscillation": "lean/AvoiderEnforcerOscillation.lean", "AvoiderEnforcerTheory": "lean/AvoiderEnforcerTheory.lean", "SaturationK4Exact": "lean/SaturationK4Exact.lean", "SaturationK4Theory": "lean/SaturationK4Theory.lean", "FormalAudit": "FormalAudit.lean", "StrictPrefix28": "StrictPrefix28.lean", "FiveTermCutoffs": "FiveTermCutoffs.lean", "CyclicDensity": "CyclicDensity.lean"}
 def evidence_files(text):
     base = {Path(f).name: f for fs in lean_def.values() for f in fs}
     out = {f if "/" in f else base.get(f, f) for f in re.findall(r"[\w./-]+\.lean", text)}

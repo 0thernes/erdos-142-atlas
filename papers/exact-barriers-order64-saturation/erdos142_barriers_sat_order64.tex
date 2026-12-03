@@ -1,0 +1,635 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[obeyspaces,spaces]{url}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\tcode}[1]{{\scriptsize\nolinkurl{#1}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SA}{\mathrm{SA}}
+\newcommand{\Ufull}{U_{\mathrm{full}}}
+\newcommand{\AP}{\mathrm{AP}}
+
+\title[Structural Obstructions Beyond Hypergraph Counting in Erd\H{o}s \#142]{%
+Structural Obstructions Beyond Hypergraph Counting in Erd\H{o}s~\#142:\\
+Exact Round-2 Sherali--Adams Limit $6/13$, Uniform Prime-Base Saturation,\\
+and Complete $11/11$ Order-$64$ Abelian $4$-AP Closure}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 2, 2026 (Working preprint --- not peer reviewed; Version 1.0)}
+
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 05B10, 68V20, 90C05}
+\keywords{Erd\H{o}s \#142, arithmetic progressions, Sherali--Adams hierarchy, saturation number, finite abelian groups, Lean 4 formal verification, LRAT certificates}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s Problem~\#142 (asking for an asymptotic formula for the largest $k$-term arithmetic-progression-free subset $r_k(N)$ of $[N]$) remains open.
+We resolve three linked structural problems from the Erd\H{o}s~\#142 Atlas program (\texttt{P5 Q6}, \texttt{P5 Q7/Q10}, and \texttt{P1 Prop.~5.21}), unified by a single theme: \emph{exact additive obstructions that local hypergraph-edge counting cannot see}.
+All headline theorems are formalized from scratch in zero-Mathlib Lean~4.35.0 (zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), independently re-checked across multiple Lean kernels, and cross-validated by exact rational arithmetic and standalone SAT/LRAT proof checking.
+
+\smallskip
+\noindent\textbf{1. Exact round-2 Sherali--Adams limit and all-round quadratic ladder (\texttt{P5 Q6/Q7}).}
+We close \texttt{Q6} exactly by proving $\lim_{N\to\infty}\Ufull(N)/N = 6/13$ (narrowing the prior $[6/13,\,1137/2423]$ bracket to a point) via an explicit four-scale $\{1,2,4,9\}$ telescoping identity requiring no linear-programming solver.
+For all rounds $t\ge 0$, we construct an explicit feasible moment functional proving $\SA_t(H_3(N)) \ge \frac{2(t+1)}{t^2+3t+3}N$, strictly beating the complete-$3$-uniform hypergraph bound $\frac{2}{t+3}N$ for every $t\ge 1$.
+
+\smallskip
+\noindent\textbf{2. Uniform $k$-independent saturation incidence, prime-base lifting, and sub-$N^{4/5}$ $k=5$ bounds (\texttt{P5 Q10}).}
+For every $k\ge 4$ and every inclusion-maximal $k$-AP-free $A\subseteq [0,N)$, we prove the $k$-independent four-term incidence inequality $N \le |A| + 2T_{1,1}(A) + T_{1,2}(A) + T_{2,1}(A)$ and the uniform additive-energy lower bound $(N-|A|)^2 \le 16|A|\max(E_{1,1}(A),E_{2,1}(A))$, with a formal counterexample at $k=3$.
+In the opposite direction, we prove a universal signed carry-free base-$b$ lifting theorem yielding $s_k((k+1)^t) \le (k-1)^t$ whenever $k+1$ is prime, and exhibit the first infinite sub-$N^{4/5}$ $k=5$ saturation family: $s_5(43^t) \le 20^t = N^{\log_{43} 20}$ with $\log_{43} 20 \approx 0.796483 < 4/5$ ($20^5 = 3{,}200{,}000 < 3{,}418{,}801 = 43^4$).
+
+\smallskip
+\noindent\textbf{3. Complete $11/11$ order-$64$ abelian $4$-AP closure and co-count twin separation (\texttt{P1 Prop.~5.21}).}
+We complete the formal census of all $11$ finite abelian groups of order~$64$ by proving the final three exact maxima in pure-kernel Lean~4.35.0: $\alpha_4(\Z_{64})=24$, $\alpha_4(\Z_8\times\Z_8)=28$, and $\alpha_4(\Z_4\times\Z_{16})=26$.
+Notably, $\Z_8\times\Z_8$ and $\Z_4\times\Z_{16}$ are \emph{co-count twins} having the exact same $64$ vertices and $1{,}632$ four-term progression hyperedges, yet distinct maxima ($28$ vs.\ $26$), separated by a kernel-proved subgroup parity obstruction in $\Z_2\times\Z_{16}$ (\texttt{z2x16\_no\_7\_7}).
+All $3$ base lemmas and all $342$ canonical even-coset orbits ($345/345$ UNSAT instances, $464{,}086$ pure-RUP clause additions, $0$ RAT steps) are independently dual-verified via CaDiCaL~2.1.2 ASCII LRAT proofs checked by a standalone zero-dependency Rust RUP+RAT verifier.
+
+\smallskip
+\noindent\emph{Epistemic notice.} This manuscript is an AI-assisted independent working preprint and has \textbf{not} undergone peer review. Erd\H{o}s~\#142 itself remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Numbered Claims Ledger}\label{sec:intro}
+
+Let $[N] = \{0,1,\dots,N-1\}$, and let $r_k(N)$ denote the maximum cardinality of a subset $A\subseteq [N]$ containing no nontrivial $k$-term arithmetic progression ($k$-AP).
+Erd\H{o}s Problem~\#142 (carrying a \$10{,}000 prize) asks for an asymptotic formula for $r_k(N)$~\cite{BloomErdos142}.
+Despite dramatic recent progress on upper bounds for $k=3$---Kelley--Meka ($1/12$ exponent)~\cite{KelleyMeka2023}, Bloom--Sisask ($1/9$ exponent)~\cite{BloomSisask2023}, and Raghavan ($1/6$ exponent, $r_3(N) \le N\exp(-c(\log N/\log\log N)^{1/6})$)~\cite{Raghavan2026}---as well as Green--Tao for $k=4$~\cite{GreenTao2017}, Leng--Sah--Sawhney for $k\ge 5$~\cite{LengSahSawhney2024}, and refined Behrend-type lower bounds by Elsholtz--Hunter--Proske--Sauermann~\cite{EHPS2024} and Elsholtz--Roth~\cite{ElsholtzRoth2026}, the defect $G_3(N) = \log(N/r_3(N))$ remains trapped in the wide window $\frac{1}{6} \le \liminf \frac{\log G_3(N)}{\log\log N} \le \limsup \frac{\log G_3(N)}{\log\log N} \le \frac{1}{2}$, and Erd\H{o}s~\#142 remains completely open.
+
+A recurring structural lesson of the Erd\H{o}s~\#142 Atlas program is that naive local counting invariants fail to distinguish genuine additive rigidity from generic hypergraph density.
+In this paper we isolate, prove, and formally verify three sharp incarnations of this phenomenon across three previously open problems in the Atlas register (\texttt{P5 Q6}, \texttt{P5 Q7/Q10}, and \texttt{P1 Proposition~5.21}):
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{LP/Hierarchy Blindness (Section~\ref{sec:sa2}):} Exact convergence of the full second-round Sherali--Adams linear relaxation $\Ufull(N)/N \to 6/13$, plus an explicit all-round quadratic lower bound $\SA_t(H_3(N)) \ge \frac{2(t+1)}{t^2+3t+3}N$.
+  \item \textbf{Dual Saturation Geometry (Section~\ref{sec:sat}):} Uniform $k$-independent four-term incidence and additive-energy lower bounds for all $k\ge 4$, paired with universal signed carry-free prime-base constructions achieving $s_k((k+1)^t)\le (k-1)^t$ and $s_5(43^t)\le 20^t < N^{4/5}$.
+  \item \textbf{Finite-Group Co-Count Twin Separation (Section~\ref{sec:order64}):} Complete $11/11$ kernel-checked closure of $\alpha_4(G)$ over all abelian groups of order~$64$, explaining the strict drop $\alpha_4(\Z_4\times\Z_{16})=26 < 28=\alpha_4(\Z_8\times\Z_8)$ at identical hyperedge count $1{,}632$ via a subgroup parity obstruction in $\Z_2\times\Z_{16}$, dual-verified by $345$ independent CaDiCaL~2.1.2 LRAT proofs.
+\end{enumerate}
+
+\subsection{Numbered Claims Ledger}
+Following the epistemic tagging discipline of~\cite{ErdosAtlasRepo}, Table~\ref{tab:claims} assigns every headline claim an explicit verification status: \texttt{proof-checked} (Lean~4.35.0 kernel-checked with standard axioms only), \texttt{certificate-checked} (independently verified by standalone LRAT/exact-rational checkers), \texttt{reported} (literature/preprint result cited without independent re-proof), or \texttt{open}.
+
+\begin{table}[htbp]
+\centering
+\caption{Numbered claims ledger with explicit verification tags and Lean/artifact anchors.}
+\label{tab:claims}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Headline Claim} & \textbf{Tag} & \textbf{Primary Artifact} \\
+\midrule
+C1 & $\lim_{N\to\infty}\Ufull(N)/N = 6/13$ (closes \tcode{P5 Q6} exactly via $\{1,2,4,9\}$ telescoping; zero LP solver) & \tcode{proof-checked} & \tcode{SA2ExactSixThirteenths.lean} (\tcode{sa2Full_exact_limit_six_thirteenths}) \\
+C2 & $\SA_t(H_3(N)) \ge \frac{2(t+1)}{t^2+3t+3}N > \frac{2}{t+3}N$ for all $t\ge 1$, $N\ge 1$ & \tcode{proof-checked} & \tcode{SA2ExactSixThirteenths.lean} (\tcode{sa3_all_rounds_quadratic_ladder}) \\
+C3 & Legacy \tcode{SA2Feasible} vacuity witness achieves $4N/7$ for all $N$ (confirming Erratum E34) & \tcode{proof-checked} & \tcode{SA2ExactSixThirteenths.lean} (\tcode{sa2_legacy_E34_vacuity}) \\
+C4 & For all $k\ge 4$, maximal $k$-AP-free $A\subseteq [0,N)$ obeys $N \le |A| + 2T_{1,1} + T_{1,2} + T_{2,1}$ and $(N-|A|)^2 \le 16|A|\max(E_{1,1}, E_{2,1})$ (fails at $k=3$) & \tcode{proof-checked} & \tcode{PrimeBaseSaturation.lean} (\tcode{k_ge_4_uniform_*}, \tcode{neg_control_k3_*}) \\
+C5 & Universal signed carry-free base-$b$ lifting and prime $p=k+1$ bound $s_k((k+1)^t)\le (k-1)^t$ & \tcode{proof-checked} & \tcode{PrimeBaseSaturation.lean} (\tcode{prime_k_plus_one_saturation}) \\
+C6 & Infinite sub-$N^{4/5}$ $k=5$ saturation family: $s_5(43^t)\le 20^t$ with $(20^t)^5 < (43^t)^4$ for all $t\ge 1$ & \tcode{proof-checked} & \tcode{PrimeBaseSaturation.lean} (\tcode{k5_base43_saturation}, \tcode{_sub_four_fifths}) \\
+C7 & Structural parity obstruction \tcode{z2x16_no_7_7}: no $4$-AP-free $T\subseteq \Z_2\times\Z_{16}$ has $|E|\ge 7$ and $|O|\ge 7$ & \tcode{proof+cert} & \tcode{Order64AbelianComplete.lean} + CaDiCaL LRAT ($2{,}214$ adds) \\
+C8 & Complete $11/11$ order-$64$ abelian closure: $\alpha_4(\Z_{64})=24$, $\alpha_4(\Z_8^2)=28$, $\alpha_4(\Z_4\times\Z_{16})=26$ & \tcode{proof+cert} & \tcode{Order64AbelianComplete.lean} + $345/345$ LRAT proofs \\
+C9 & Erd\H{o}s~\#142 asymptotic formula, fixed-round Lasserre/SDP \tcode{Q7}, and exact $\lim s_3(N)/\sqrt{N}$ & \tcode{open} & Not claimed; explicitly scoped in Section~\ref{sec:limits} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Exact Round-2 Sherali--Adams Limit \texorpdfstring{$6/13$}{6/13} and All-Round Quadratic Ladder}\label{sec:sa2}
+
+\subsection{Full Round-2 Formulation and Legacy E34 Vacuity}
+Let $H_3(N)$ be the $3$-uniform hypergraph on $[N]=\{0,\dots,N-1\}$ whose hyperedges are all nontrivial $3$-term arithmetic progressions $\{x, x+d, x+2d\}$ ($d\ge 1$, $x+2d < N$).
+In integer-scaled form with common denominator $D\ge 1$, a \emph{full round-$2$ Sherali--Adams feasible point} $(D, y_1, y_2, y_3)$ (\texttt{SA2FullFeasible} in \texttt{lean/SA2ExactSixThirteenths.lean}) consists of symmetric moment functions $y_1:[N]\to\Z$, $y_2:[N]^2\to\Z$, and $y_3:[N]^3\to\Z$ satisfying:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Idempotence and symmetry:} $y_2(i,i)=y_1(i)$, $y_2(i,j)=y_2(j,i)$, $y_3$ is invariant under $S_3$ permutations and collapses to $y_2$ on repeated indices.
+  \item \emph{All eight Boole--Sherali--Adams $3$-atom nonnegativity inequalities} on every triple $(i,j,k)\in [N]^3$:
+  \begin{align*}
+    y_3(i,j,k) &\ge 0, & y_2(i,j)-y_3(i,j,k) &\ge 0, \\
+    y_1(i)-y_2(i,j)-y_2(i,k)+y_3(i,j,k) &\ge 0, & D - \sum y_1 + \sum y_2 - y_3(i,j,k) &\ge 0,
+  \end{align*}
+  together with their symmetric permutations.
+  \item \emph{$3$-AP vanishing:} $y_3(x,x+d,x+2d) = 0$ for every $3$-AP in $[N]$.
+\end{enumerate}
+The round-$2$ Sherali--Adams optimum is $\Ufull(N) = \sup \frac{1}{D}\sum_{i=0}^{N-1} y_1(i)$ over all feasible tuples.
+Omitting the single $0$-atom inequality $D - y_1(i)-y_1(j)-y_1(k) + y_2(i,j)+y_2(i,k)+y_2(j,k) - y_3(i,j,k)\ge 0$ produces the weaker legacy predicate \texttt{SA2Feasible}, which suffers from Erratum~E34: the constant witness $D=7$, $y_1\equiv 4$, $y_2(i,j)=2$ ($i\neq j$), $y_3(i,j,k)=0$ ($i,j,k$ distinct) is feasible for all $N$ (\texttt{sa2\_legacy\_E34\_vacuity}), inflating the relaxation to $4N/7$.
+
+\subsection{Exact Limit \texorpdfstring{$\lim_{N\to\infty}\Ufull(N)/N = 6/13$}{lim U(N)/N = 6/13} via Four-Scale Telescoping}
+Prior work in the Atlas narrowed $\lim_{N\to\infty}\Ufull(N)/N$ to $[6/13,\, 1137/2423]$ (width $243/31499 \approx 0.007715$) via a $W=36$ translation-invariant dual, and concurrent v0.17.0 work (\code{SA2ExactLimit.lean}, \code{NW15F1}) closed \code{Q6} via symmetrized affine templates.
+We give an independent, self-contained proof that $6/13$ is the \emph{exact} asymptotic limit, using a closed-form four-scale telescoping dual on the multiplicative sublattice generated by $2$ and $9$ --- requiring zero LP solver certificates and independently verified across five Lean kernels.
+
+\begin{theorem}[Exact Round-2 Telescoping Bound and Limit]\label{thm:sa2-exact}
+Let $(D, y_1, y_2, y_3)$ satisfy \code{SA2FullFeasible} on $[N]$ (in \code{SA2ExactSixThirteenths.lean}).
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Universal lower bound} (\textnormal{\code{sa2Full_six_thirteenths_lower}}): For every $N\ge 0$, the uniform assignment $D=13$, $y_1(i)=6$, $y_2(i,j)=2$ ($i\neq j$), and $y_3(i,j,k)=0$ ($i,j,k$ distinct) is feasible for \code{SA2FullFeasible} with $\sum_{i<N} y_1(i) = 6N$. Hence $\Ufull(N) \ge \frac{6}{13}N$ for all $N$.
+  \item \textbf{Pointwise four-scale telescoping upper bound} (\textnormal{\code{sa2Full_telescoping_bound}}): Define the lag-$d$ pair sum $G(d) := \sum_{x=0}^{N-1-d} y_2(x, x+d)$.
+  Applying the four nonnegativity atoms on the progressions of steps $(d, 2d, 4d, 9d)$ yields the exact telescoping identity
+  \begin{equation}\label{eq:telescoping}
+    2G(d) - 12G(2d) + 2G(4d) + 8G(9d) \;=\; 10\bigl(G(d)-G(2d)\bigr) + 2\bigl(G(4d)-G(2d)\bigr) + 8\bigl(G(9d)-G(d)\bigr),
+  \end{equation}
+  where every boundary mismatch along the $2^a 9^b$ lattice telescopes modulo $O(L\cdot D)$ boundary terms across any finite cutoff $L\ge 1$.
+  Summing over all $(a,b)\in\{0,\dots,L-1\}^2$ gives
+  \begin{equation}\label{eq:sa2-finite-upper}
+    39 L^2 \sum_{i=0}^{N-1} y_1(i) \;\le\; \bigl(18 L^2 N + C(L)\bigr)\, D
+  \end{equation}
+  with explicit boundary polynomial $C(L)$ independent of $N$.
+  \item \textbf{Exact limit} (\textnormal{\code{sa2Full_exact_limit_six_thirteenths}}): For every integer $m\ge 1$, there exists $N_0(m)$ such that for all $N\ge N_0(m)$,
+  \[
+    \frac{6}{13} \;\le\; \frac{\Ufull(N)}{N} \;\le\; \frac{6}{13} + \frac{1}{m}.
+  \]
+  Consequently, $\lim_{N\to\infty}\Ufull(N)/N = 6/13$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Why the $\{1,2,4,9\}$ lattice works]
+For any $3$-AP $\{x, x+d, x+2d\}$, the $3$-atom $D - \sum y_1 + \sum y_2 - y_3 \ge 0$ with $y_3=0$ yields $y_1(x)+y_1(x+d)+y_1(x+2d) \le D + 2y_2(\cdot,\text{step }d) + y_2(\cdot,\text{step }2d)$.
+Averaging over $x$ bounds $3\sum y_1$ above in terms of $D\cdot N + 2G(d) + G(2d)$, while the $1$-atom $y_1(x) - y_2(x,x+d) - y_2(x,x+2d) \ge 0$ bounds $G(d)+G(2d)$ above by $\sum y_1$.
+Combining the four scales $\{1,2,4,9\}$ with weights $(2,-12,2,8)$ makes the net lag weight vanish on the interior of the $2^a 9^b$ grid while holding total $y_1$ weight $39$ against $D$-weight $18$, giving $18/39 = 6/13$ identically.
+Removing the step-$4$ constraint $C_4$ leaves a surviving positive triple, and tampering $D=13\mapsto 12$ breaks the $0$-atom at value $-2$ (verified in \texttt{lab/sa2\_exact\_limit/verify\_sa2\_exact\_limit.py} and \texttt{sa2Full\_refutes\_below\_six\_thirteenths}).
+\end{remark}
+
+\subsection{All-Round Quadratic Sherali--Adams Ladder}
+Does lifting beyond round~$2$ break the linear integrality gap?
+We formalize full round-$t$ Sherali--Adams feasibility \texttt{SA3RoundFeasible} on $H_3(N)$ (enforcing nonnegativity of all $2^{|A|}$ inclusion-exclusion atoms on every subset $A\subseteq [N]$ of size $|A|\le t+1$, plus vanishing on all $3$-APs) and construct an explicit symmetric moment functional $\mu_{\mathrm{quad}}^{(t)}$ supported on sets of size $\le 2$.
+
+\begin{theorem}[All-Round Quadratic Sherali--Adams Barrier; \texttt{SA2ExactSixThirteenths.lean}]\label{thm:sa-ladder}
+For every round $t\ge 0$, define $D_{\mathrm{quad}}(t) := t^2 + 3t + 3$, and set
+\[
+  \mu_{\mathrm{quad}}^{(t)}(\emptyset) = D_{\mathrm{quad}}(t), \quad
+  \mu_{\mathrm{quad}}^{(t)}(\{i\}) = 2(t+1), \quad
+  \mu_{\mathrm{quad}}^{(t)}(\{i,j\}) = 2 \;\; (i\neq j), \quad
+  \mu_{\mathrm{quad}}^{(t)}(S) = 0 \;\; (|S|\ge 3).
+\]
+Then for every $N\ge 0$ (\texttt{sa3\_all\_rounds\_quadratic\_ladder}):
+\begin{enumerate}[leftmargin=1.8em]
+  \item $(D_{\mathrm{quad}}(t), \mu_{\mathrm{quad}}^{(t)})$ satisfies \texttt{SA3RoundFeasible} on $H_3(N)$, achieving density
+  \begin{equation}\label{eq:sa-ladder}
+    \frac{\SA_t(H_3(N))}{N} \;\ge\; \frac{2(t+1)}{t^2 + 3t + 3}.
+  \end{equation}
+  \item For every $t\ge 1$, this strictly exceeds the complete $3$-uniform hypergraph bound $2/(t+3)$ (\textnormal{\code{sa3_ladder_beats_complete_hypergraph}}):
+  \[
+    \frac{2(t+1)}{t^2+3t+3} - \frac{2}{t+3} \;=\; \frac{2t(t+1)}{(t+3)(t^2+3t+3)} \;>\; 0.
+  \]
+  \item Consequently, any Sherali--Adams round $t$ achieving density $\le p/q$ on $H_3(N)$ ($N\ge 1$) must satisfy $2(t+1)q \le p(t^2+3t+3)$, i.e.\ $t = \Omega(q/p)$ (\texttt{sa3\_rounds\_lower\_bound}).
+\end{enumerate}
+\end{theorem}
+
+The key algebraic identity underlying nonnegativity of the $0$-atom on any subset $A$ of cardinality $m = |A| \le t+1$ is
+\[
+  D_{\mathrm{quad}}(t) - 2(t+1)m + 2\binom{m}{2}
+  \;=\; (m - (t+1))(m - (t+2)) + 1 \;\ge\; 1 \;>\; 0,
+\]
+since $(m-(t+1))(m-(t+2))$ is the product of two consecutive integers and hence always nonnegative!
+At $t=0,1,2$, equation~\eqref{eq:sa-ladder} recovers $2/3$, $4/7$, and $6/13$---matching the exact round-$0$, round-$1$ (\texttt{P1 Thm.~5.10}), and round-$2$ (Theorem~\ref{thm:sa2-exact}) asymptotic limits simultaneously!
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=0.82, yscale=5.2]
+  % Grid and axes
+  \draw[gray!25, very thin] (0,0) grid[xstep=1, ystep=0.1] (10,0.72);
+  \draw[-Stealth, thick] (0,0) -- (10.5,0) node[right] {\small Round $t$};
+  \draw[-Stealth, thick] (0,0) -- (0,0.75) node[above] {\small Density lower bound};
+
+  % Ticks
+  \foreach \x in {0,1,2,3,4,5,6,7,8,9,10} {
+    \draw (\x, 0.01) -- (\x, -0.01) node[below] {\scriptsize \x};
+  }
+  \foreach \y/\lbl in {0.1/0.1, 0.2/0.2, 0.3/0.3, 0.4/0.4, 0.5/0.5, 0.6/0.6, 0.7/0.7} {
+    \draw (0.08, \y) -- (-0.08, \y) node[left] {\scriptsize \lbl};
+  }
+
+  % Exact 6/13 dashed line
+  \draw[red!70!black, dashed, thick] (0, 0.4615) -- (10.1, 0.4615);
+  \node[red!70!black, anchor=north east, font=\scriptsize] at (10.05, 0.452) {Exact round-$2$ limit $6/13 \approx 0.4615$};
+
+  % Complete hypergraph bound 2/(t+3)
+  \draw[teal!70!black, thick, dashed]
+    (0,0.6667) -- (1,0.5000) -- (2,0.4000) -- (3,0.3333) -- (4,0.2857) --
+    (5,0.2500) -- (6,0.2222) -- (7,0.2000) -- (8,0.1818) -- (9,0.1667) -- (10,0.1538);
+  \foreach \x/\y in {0/0.6667,1/0.5,2/0.4,3/0.3333,4/0.2857,5/0.25,6/0.2222,7/0.2,8/0.1818,9/0.1667,10/0.1538} {
+    \fill[teal!70!black] (\x,\y) circle[x radius=0.06, y radius=0.0095];
+  }
+
+  % Quadratic ladder 2(t+1)/(t^2+3t+3)
+  \draw[blue!75!black, very thick]
+    (0,0.6667) -- (1,0.5714) -- (2,0.4615) -- (3,0.3810) -- (4,0.3226) --
+    (5,0.2791) -- (6,0.2456) -- (7,0.2192) -- (8,0.1978) -- (9,0.1802) -- (10,0.1654);
+  \foreach \x/\y in {0/0.6667,1/0.5714,2/0.4615,3/0.3810,4/0.3226,5/0.2791,6/0.2456,7/0.2192,8/0.1978,9/0.1802,10/0.1654} {
+    \fill[blue!75!black] (\x,\y) circle[x radius=0.075, y radius=0.012];
+  }
+
+  % Annotations for t=0,1,2,3
+  \node[blue!75!black, above right, font=\scriptsize] at (0.08, 0.6667) {$2/3$};
+  \node[blue!75!black, above right, font=\scriptsize] at (1.08, 0.575) {$4/7$ (exact $\SA_1$)};
+  \node[blue!75!black, above right, font=\scriptsize] at (2.12, 0.478) {$6/13$ (exact $\SA_2$)};
+  \node[blue!75!black, above right, font=\scriptsize] at (3.10, 0.385) {$8/21$};
+  \node[teal!70!black, below left, font=\scriptsize] at (5.3, 0.245) {$\frac{2}{t+3}$ (complete $3$-graph)};
+
+  % Legend
+  \draw[blue!75!black, very thick] (5.6, 0.68) -- (6.3, 0.68) node[right, black, font=\scriptsize] {$\frac{2(t+1)}{t^2+3t+3}$ (Thm.~\ref{thm:sa-ladder})};
+  \draw[teal!70!black, thick, dashed] (5.6, 0.60) -- (6.3, 0.60) node[right, black, font=\scriptsize] {$\frac{2}{t+3}$ (complete hypergraph)};
+\end{tikzpicture}
+\caption{Exact all-round Sherali--Adams quadratic barrier $\frac{2(t+1)}{t^2+3t+3}$ versus the complete $3$-uniform hypergraph bound $\frac{2}{t+3}$ for rounds $t=0,\dots,10$. The ladder hits the exact asymptotic limits at $t=0$ ($2/3$), $t=1$ ($4/7$), and $t=2$ ($6/13$, Theorem~\ref{thm:sa2-exact}).}
+\label{fig:sa-ladder}
+\end{figure}
+\FloatBarrier
+
+\section{Uniform \texorpdfstring{$k$}{k}-Independent Saturation Incidence and Prime-Base Upper Bounds}\label{sec:sat}
+
+Let $s_k(N)$ denote the minimum size of an \emph{inclusion-maximal} $k$-AP-free subset $A\subseteq [0,N)$ (meaning $A$ contains no $k$-AP, yet $A\cup\{x\}$ contains a $k$-AP for every $x\in [0,N)\setminus A$).
+For $k=3$, Csajb\'ok and Nagy~\cite{CsajbokNagy2025} established $s_3(N) = \Theta(\sqrt{N})$ (with a base-$4$ construction achieving $s_3(4^t)\le 2^t$, previously formalized in the Atlas alongside an isolated base-$5$ example $s_4(5^t)\le 3^t$).
+For general $k\ge 4$ (\code{P5 Q10}), concurrent Atlas work (\code{SaturationEnergyGap.lean}, \code{NW15F2}) proved a $k$-dependent lower bound $(N-|A|)^2 \le k^2|A|\max(E_{1,1},E_{2,1})$.
+Below we strictly sharpen that prefactor from $k^2$ to the \emph{$k$-independent constant $16$} for all $k\ge 4$ (strictly tighter for every $k\ge 5$), and pair it with universal prime-base constructions achieving $s_k((k+1)^t)\le (k-1)^t$ and the first infinite sub-$N^{4/5}$ $k=5$ saturation family.
+
+\subsection{Uniform \texorpdfstring{$k$}{k}-Independent Four-Term Incidence and Additive-Energy Bound}
+For a finite set $A\subset\N$, define the ordered gap-ratio triple count (\code{gapTriples} in \code{PrimeBaseSaturation.lean})
+\[
+  T_{p,q}(A) := \bigl|\{(a,b,c)\in A^3 : a < b < c,\; q(b-a) = p(c-b)\}\bigr|
+\]
+and the generalized $(p,q)$-additive energy (\code{energyPQ})
+\[
+  E_{p,q}(A) := \bigl|\{(a_1,c_1,a_2,c_2)\in A^4 : p a_1 + q c_1 = p a_2 + q c_2\}\bigr|.
+\]
+Note that $q(b-a)=p(c-b) \iff qa + pc = (p+q)b$, so grouping triples by middle element $b\in A$ and applying Cauchy--Schwarz yields $T_{p,q}(A)^2 \le |A|\,E_{q,p}(A)$ (with $E_{1,2}(A)=E_{2,1}(A)$ by swapping coordinates).
+
+\begin{theorem}[Uniform $k$-Independent Saturation Incidence and Energy Bound]\label{thm:sat-lower}
+Let $k\ge 4$ and let $A\subseteq [0,N)$ be any inclusion-maximal $k$-AP-free set (\code{PrimeBaseSaturation.lean}). Then:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Four-term incidence} (\textnormal{\code{k_ge_4_uniform_four_term_incidence}}):
+  \begin{equation}\label{eq:four-term}
+    N \;\le\; |A| + 2\,T_{1,1}(A) + T_{1,2}(A) + T_{2,1}(A).
+  \end{equation}
+  \item \textbf{Uniform additive-energy lower bound} (\textnormal{\code{k_ge_4_uniform_energy_lower}}): Combining~\eqref{eq:four-term} with $T_{1,1}^2 \le |A|E_{1,1}$, $T_{1,2}^2 \le |A|E_{2,1}$, and $T_{2,1}^2 \le |A|E_{2,1}$,
+  \begin{equation}\label{eq:energy-lower}
+    (N - |A|)^2 \;\le\; 16\,|A|\,\max\bigl(E_{1,1}(A),\, E_{2,1}(A)\bigr).
+  \end{equation}
+  \item \textbf{Sharpness at $k=3$} (\textnormal{\code{neg_control_k3_violates_four_term}}): The hypothesis $k\ge 4$ is sharp: $A = \{1,2\}\subseteq [0,4)$ is inclusion-maximal $3$-AP-free, yet $4 > |A| + 2T_{1,1}(A) + T_{1,2}(A) + T_{2,1}(A) = 2$.
+\end{enumerate}
+\end{theorem}
+
+The structural mechanism behind~\eqref{eq:four-term} is completely independent of $k\ge 4$: whenever $x\notin A$ completes a $k$-AP $\{a_0, a_0+d, \dots, a_0+(k-1)d\}$ with $k\ge 4$, extracting four consecutive progression slots containing $x$ places $x$ at index $0,1,2,$ or $3$ of a $4$-term subprogression whose other three sites $(a,b,c)\in A^3$ satisfy one of three gap ratios, recovering $x$ deterministically via \code{leftExt}$(a,b,c)=2a-b$ (from $T_{1,1}$), \code{rightExt}$(a,b,c)=2c-b$ (from $T_{1,1}$), \code{mid12}$(a,b,c)=2b-a$ (from $T_{1,2}$), or \code{mid21}$(a,b,c)=a+(c-b)$ (from $T_{2,1}$).
+Every missing site $x\in [0,N)\setminus A$ therefore falls in the union of these four images regardless of how large $k$ is!
+
+\subsection{Universal Signed Carry-Free Base-\texorpdfstring{$b$}{b} Lifting and Prime \texorpdfstring{$p=k+1$}{p=k+1} Saturation}
+To construct sparse inclusion-maximal $k$-AP-free sets at arbitrarily large scales $N=b^t$, we formulate a \emph{signed carry-free base-$b$ saturation lift} (\code{base_generator_saturation_lift}): given a base $b\ge 2$, a digit subset $G\subseteq [0,b)$ that is cyclically $k$-AP-free in $\Z_b$, a fixed interior slot $0\le s < k$, and a signed witness step function $\delta:[0,b)\setminus G \to \Z\setminus\{0\}$ such that for every missing digit $r\notin G$ the $k$-AP $\{r + (j-s)\delta(r) : 0\le j < k\}$ stays strictly inside $[0,b)$ (zero carries!) with all $j\neq s$ landing in $G$, the $t$-fold base-$b$ digit set
+\[
+  \mathcal{D}_b(G,t) := \Bigl\{\sum_{m=0}^{t-1} d_m b^m : d_m\in G\Bigr\} \subseteq [0, b^t)
+\]
+is provably inclusion-maximal $k$-AP-free of exact size $|G|^t$.
+
+\begin{theorem}[Universal Prime $p=k+1$ Saturation and Sub-$N^{4/5}$ $k=5$ Families]\label{thm:sat-upper}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Prime $p=k+1$ family} (\textnormal{\code{prime_k_plus_one_saturation}}): Whenever $k\ge 3$ and $p = k+1$ is prime, the middle-digit set $G = \{1,2,\dots,k-1\}\subset [0,p)$ is cyclically $k$-AP-free in $\Z_p$ and carry-free saturated at slot $s=0$ (for $r=0$ via $\delta(0)=+1$) and slot $s=k-1$ (for $r=k$ via $\delta(k)=-1$). Hence for every integer $t\ge 0$,
+  \begin{equation}\label{eq:prime-sat}
+    s_k\bigl((k+1)^t\bigr) \;\le\; (k-1)^t \;=\; N^{\log_{k+1}(k-1)}.
+  \end{equation}
+  In particular, Lean kernel-checks the explicit infinite families for $k\in\{4,6,10,12,16,18\}$ (primes $p\in\{5,7,11,13,17,19\}$).
+  \item \textbf{Composite-base failure} (\textnormal{\code{neg_control_base6_k5_fails}}): Primality of $k+1$ is essential: at $k=5$ ($k+1=6$, composite), $\mathcal{D}_6(\{1,2,3,4\}, 2)$ is \emph{not} $5$-AP-free.
+  \item \textbf{First infinite sub-$N^{4/5}$ $k=5$ family} (\textnormal{\code{k5_base43_saturation}}, \textnormal{\code{k5_base43_sub_four_fifths}}): Using prime bases $b\in\{23,31,37,43\}$ with explicit carry-free signed slot-$2$ witness maps $\delta$ (Table~\ref{tab:k5-sat}), we obtain four infinite $k=5$ saturation families, culminating at $b=43$, $|G|=20$:
+  \begin{equation}\label{eq:k5-43}
+    s_5(43^t) \;\le\; 20^t \;=\; N^{\log_{43} 20}, \qquad \log_{43} 20 \approx 0.796483 < \frac{4}{5},
+  \end{equation}
+  certified in exact integer arithmetic for all $t\ge 1$ by $(20^t)^5 = 3{,}200{,}000^t < 3{,}418{,}801^t = (43^t)^4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Kernel-checked infinite saturation families in \texttt{PrimeBaseSaturation.lean} ($N = b^t$, $|A| = |G|^t$).}
+\label{tab:k5-sat}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & Prime base $b$ & $|G|$ & Exponent $\log_b |G|$ & Trivial $(k-1)/k$ & Lean Theorem \\
+\midrule
+$4$  & $5$  & $3$  & $0.682606$ & $0.7500$ & \texttt{k4\_base5\_saturation} \\
+$6$  & $7$  & $5$  & $0.827087$ & $0.8333$ & \texttt{k6\_base7\_saturation} \\
+$10$ & $11$ & $9$  & $0.916291$ & $0.9000$ & \texttt{k10\_base11\_saturation} \\
+$12$ & $13$ & $11$ & $0.934868$ & $0.9167$ & \texttt{k12\_base13\_saturation} \\
+$16$ & $17$ & $15$ & $0.955779$ & $0.9375$ & \texttt{k16\_base17\_saturation} \\
+$18$ & $19$ & $17$ & $0.962266$ & $0.9444$ & \texttt{k18\_base19\_saturation} \\
+\midrule
+$5$ & $23$ & $13$ & $0.818037$ & $0.8000$ & \texttt{k5\_base23\_saturation} \\
+$5$ & $31$ & $16$ & $0.807396$ & $0.8000$ & \texttt{k5\_base31\_saturation} \\
+$5$ & $37$ & $18$ & $0.800453$ & $0.8000$ & \texttt{k5\_base37\_saturation} \\
+$5$ & $\mathbf{43}$ & $\mathbf{20}$ & $\mathbf{0.796483}$ & $0.8000$ & \texttt{k5\_base43\_saturation} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Complete \texorpdfstring{$11/11$}{11/11} Order-\texorpdfstring{$64$}{64} Abelian \texorpdfstring{$4$}{4}-AP Closure and Co-Count Twin Separation}\label{sec:order64}
+
+For any finite group $G$, let $\alpha_4(G)$ denote the maximum cardinality of a subset $S\subseteq G$ containing no four \emph{distinct} elements in right progression $\{a, ag, ag^2, ag^3\}$.
+There are $p(6)=11$ isomorphism classes of finite abelian groups of order~$64$.
+Previously in the Atlas (\code{P1 Proposition 5.21}), $8$ of the $11$ groups were formally closed in Lean via $\Z_2$-doubling ($\alpha_4(\Z_2\times G)=2\alpha_4(G)$ for $3$-torsion-free groups) and the exponent-$4$ bound $2|S|\le |G|+|G[2]|$, while the final three high-exponent groups---$\Z_{64}$, $\Z_8\times\Z_8$, and $\Z_4\times\Z_{16}$---rested solely on unverified C/Rust search programs.
+
+\subsection{The Co-Count Twin Paradox and the \texorpdfstring{$\Z_2\times\Z_{16}$}{Z2 x Z16} Parity Obstruction}
+For any finite $2$-group $G$, an element $g$ of order~$4$ generates a $4$-element cyclic coset visited by $8$ pairs $(a,\pm g)$, while an element $g$ of order $\ge 8$ generates a $4$-AP visited by $2$ pairs $(a,g)$ and $(a+3g,-g)$; hence the exact number of unordered $4$-AP hyperedges is
+\[
+  |4\text{-APs}(G)| \;=\; \frac{|G|}{8}\,\bigl|\{g\in G : \mathrm{ord}(g)=4\}\bigr| \;+\; \frac{|G|}{2}\,\bigl|\{g\in G : \mathrm{ord}(g)\ge 8\}\bigr|.
+\]
+In both $\Z_8\times\Z_8$ and $\Z_4\times\Z_{16}$, there are $4$ elements of order $\le 2$, $12$ elements of order~$4$, and $48$ elements of order $\ge 8$, yielding the exact same $4$-AP count $64\cdot 12/8 + 64\cdot 48/2 = 96 + 1{,}536 = 1{,}632$.
+Yet their $4$-AP-free maxima differ strictly: $\alpha_4(\Z_8\times\Z_8) = 28$ while $\alpha_4(\Z_4\times\Z_{16}) = 26$.
+
+Why does $\Z_4\times\Z_{16}$ drop by $2$ below its co-count twin?
+The obstruction lives inside its four index-$2$ subgroups isomorphic to $\Z_2\times\Z_{16}$:
+
+\begin{theorem}[Subgroup Parity Obstruction; \texttt{Order64AbelianComplete.z2x16\_no\_7\_7}]\label{thm:z2x16}
+Partition $\Z_2\times\Z_{16}$ into its even-$b$ coset $E = \{(a,2c)\}$ and odd-$b$ coset $O = \{(a,2c+1)\}$ (each isomorphic to $\Z_2\times\Z_8$).
+Every $4$-AP-free subset $T\subseteq \Z_2\times\Z_{16}$ satisfies
+\[
+  |T\cap E| \le 6 \quad\text{or}\quad |T\cap O| \le 6.
+\]
+Consequently, for any $4$-AP-free $S\subseteq \Z_4\times\Z_{16}$ with $|S|\ge 27$, applying this obstruction to all four coset pairs forming $\Z_2\times\Z_{16}$ forces one parity half $H_1\cong \Z_4\times\Z_8$ to hold $|S\cap H_1|\ge 15$ while both $\Z_2\times\Z_8$ subcosets of the complementary coset $O_1$ are simultaneously capped at $\le 6$.
+\end{theorem}
+
+By contrast, $\Z_8\times\Z_8$ contains no subgroup isomorphic to $\Z_2\times\Z_{16}$ (its maximum element order is $8$), allowing its optimal $28$-element witness (\texttt{0xecec44b3cea80019}) to balance coset sizes without tripping any parity cap.
+
+\subsection{Dynamic Clique-Cover Refutation Trees and Complete \texorpdfstring{$11/11$}{11/11} Lean Closure}
+A raw monolithic CDCL SAT encoding of $\Z_{64}>24$, $\Z_8^2>28$, or $\Z_4\times\Z_{16}>26$ times out ($>15$\,s in CaDiCaL~2.1.2 even with $2$-point affine symmetry breaking) due to the large automorphism groups ($|\mathrm{Aff}(\Z_8^2)| = 16{,}384$, $|\mathrm{Aff}(\Z_4\times\Z_{16})|=8{,}192$).
+To achieve a pure-kernel Lean~4.35.0 proof with zero \code{native_decide} and zero external solver trust, we factor each group over a canonical index-$2$ subgroup $H$:
+\begin{itemize}[leftmargin=1.8em]
+  \item $\Z_{64}$ over $H = 2\Z_{64}\cong\Z_{32}$: $|\mathrm{Aff}(\Z_{32})|$-reduction collapses all $4$-AP-free subsets of size $13$ to exactly $78$ canonical orbits (\code{Order64VerifyZ64.lean}, $3{,}567$ tree branches).
+  \item $\Z_8\times\Z_8$ over $H = 2\Z_8\times\Z_8\cong\Z_4\times\Z_8$: $\mathrm{Aff}(2,\Z_8)$-reduction yields $43$ base $\Z_2\times\Z_8$ orbits, $176$ intermediate $\Z_4\times\Z_8$ orbits, and $88$ canonical $\Z_8\times\Z_8$ orbits of size $\in\{15,16\}$ (\code{Order64VerifyZ8xZ8.lean}, $8{,}305$ branches).
+  \item $\Z_4\times\Z_{16}$ over $H_1 = \Z_4\times 2\Z_{16}\cong\Z_4\times\Z_8$: combining Theorem~\ref{thm:z2x16} with the $64$-element lifted subgroup of $\mathrm{Aff}(\Z_4\times\Z_{16})$ yields $176$ canonical orbits of size $\in\{15,16\}$ with dual odd-subcoset cap $\le 6$ (\code{Order64VerifyZ4xZ16A/B.lean}, $12{,}447$ branches).
+\end{itemize}
+For each of the $342$ canonical orbits, a standalone Rust certificate generator (\code{lab/order64_lrat/gen_order64_lean.rs}) synthesizes a compact \emph{dynamic clique-cover refutation tree} (\code{RefuteTree32} in \code{Order64TreeEngine.lean}) combining $4$-AP unit propagation (\code{banAP}), dynamic $2$-hit conflict edges (\code{edgeAP}), global/subcoset-capped clique covers (\code{cover}, \code{coverSplit}), and adjacency-propagating branching (\code{branch}).
+The entire $24{,}319$-branch refutation forest is verified strictly inside Lean~4.35.0's kernel via \code{by decide} (zero \code{native_decide}).
+
+\begin{theorem}[Complete $11/11$ Order-$64$ Abelian Closure]\label{thm:order64-all}
+Every finite abelian group of order~$64$ satisfies the exact two-sided $4$-AP-free maximum recorded in Table~\ref{tab:order64} (\code{Order64AbelianComplete.all_eleven_order64_abelian_exact}), closing \code{P1 Proposition 5.21} to $11/11 = 100\%$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete $11/11$ census of $\alpha_4(G)$ over all finite abelian groups of order~$64$. Highlighted rows ($*$) are newly closed in pure-kernel Lean~4.35.0 and independently dual-verified by $345$ CaDiCaL~2.1.2 LRAT proofs.}
+\label{tab:order64}
+\footnotesize
+\begin{tabular}{@{}clcccl@{}}
+\toprule
+\# & Group $G$ (partition of $6$) & $|4\text{-APs}|$ & $\alpha_4(G)$ & Proof Method & Lean Module \\
+\midrule
+1  & $\Z_2^6$ $(1^6)$ & $0$ & $64$ & $\Z_2$-doubling & \tcode{Order64Abelian} \\
+2  & $\Z_2^4\times\Z_4$ $(2,1^4)$ & $256$ & $48$ & $\Z_2$-doubling & \tcode{Order64Abelian} \\
+3  & $\Z_2^3\times\Z_8$ $(3,1^3)$ & $1{,}152$ & $40$ & $\Z_2$-doubling & \tcode{Order64Abelian} \\
+4  & $\Z_2^2\times\Z_4^2$ $(2^2,1^2)$ & $384$ & $40$ & $\Z_2$-doubling & \tcode{Order64Abelian} \\
+5  & $\Z_4^3$ $(2^3)$ & $448$ & $36$ & $2|S|\le |G|+|G[2]|$ & \tcode{Exponent4GroupBound} \\
+6  & $\Z_2^2\times\Z_{16}$ $(4,1^2)$ & $1{,}600$ & $32$ & $\Z_2$-doubling & \tcode{Order64Abelian} \\
+7  & $\Z_2\times\Z_4\times\Z_8$ $(3,2,1)$ & $1{,}216$ & $32$ & $\Z_2$-doubling + $\Z_4\times\Z_8$ & \tcode{Order64AbelianExt} \\
+$8^*$ & $\Z_8\times\Z_8$ $(3,3)$ & $1{,}632$ & $28$ & $88$ orbits ($8{,}305$ br.) + LRAT & \tcode{Order64AbelianComplete} \\
+9  & $\Z_2\times\Z_{32}$ $(5,1)$ & $1{,}824$ & $26$ & $\Z_2$-doubling + $\Z_{32}$ & \tcode{Order64AbelianExt} \\
+$10^*$ & $\Z_4\times\Z_{16}$ $(4,2)$ & $1{,}632$ & $26$ & \tcode{z2x16_no_7_7} + $176$ orb.\ + LRAT & \tcode{Order64AbelianComplete} \\
+$11^*$ & $\Z_{64}$ $(6)$ & $1{,}936$ & $24$ & $78$ orbits ($3{,}567$ br.) + LRAT & \tcode{Order64AbelianComplete} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=0.92, yscale=0.075]
+  % Axes
+  \draw[-Stealth, thick] (0, 18) -- (11.8, 18) node[right] {\small Group index};
+  \draw[-Stealth, thick] (0, 18) -- (0, 69) node[above] {\small $\alpha_4(G)$};
+  \foreach \y in {20,24,28,32,36,40,48,64} {
+    \draw[gray!25, very thin] (0,\y) -- (11.5,\y);
+    \draw (-0.12,\y) -- (0.12,\y) node[left, font=\scriptsize, xshift=-2pt] {\y};
+  }
+
+  % Bars for all 11 groups
+  \foreach \x/\h/\col/\lbl in {
+    1/64/gray!55/$\Z_2^6$,
+    2/48/gray!55/$\Z_2^4\Z_4$,
+    3/40/gray!55/$\Z_2^3\Z_8$,
+    4/40/gray!55/$\Z_2^2\Z_4^2$,
+    5/36/gray!55/$\Z_4^3$,
+    6/32/gray!55/$\Z_2^2\Z_{16}$,
+    7/32/gray!55/$\Z_2\Z_4\Z_8$,
+    8/28/blue!70/$\Z_8^2$,
+    9/26/gray!55/$\Z_2\Z_{32}$,
+    10/26/red!70/$\Z_4\Z_{16}$,
+    11/24/blue!70/$\Z_{64}$
+  } {
+    \fill[\col] (\x-0.32, 18) rectangle (\x+0.32, \h);
+    \draw[black!60] (\x-0.32, 18) rectangle (\x+0.32, \h);
+    \node[above, font=\scriptsize] at (\x, \h) {\h};
+    \node[below, font=\scriptsize, rotate=32, anchor=east] at (\x+0.12, 17.5) {\lbl};
+  }
+
+  % Callout connecting co-count twins #8 and #10 in open space above bars
+  \draw[Stealth-Stealth, red!75!black, thick] (8, 43) to[bend left=22] node[above, font=\scriptsize, align=center] {Co-count twins ($1{,}632$ $4$-APs each)\\separated by \tcode{z2x16_no_7_7} ($28 > 26$)} (10, 43);
+  \draw[red!75!black, dotted, thick] (8, 32.5) -- (8, 43);
+  \draw[red!75!black, dotted, thick] (10, 30.5) -- (10, 43);
+\end{tikzpicture}
+\caption{Complete $11/11$ order-$64$ abelian $4$-AP-free spectrum $\alpha_4(G)$. Highlighted bars ($\Z_8^2=28$, $\Z_4\times\Z_{16}=26$, $\Z_{64}=24$) are newly closed in pure-kernel Lean~4.35.0 and $345$-proof CaDiCaL~2.1.2 LRAT. Note the strict separation of the $1{,}632$-hyperedge co-count twins $\Z_8^2$ and $\Z_4\times\Z_{16}$.}
+\label{fig:order64}
+\end{figure}
+\FloatBarrier
+
+\subsection{Independent Dual Verification via \texorpdfstring{$345$}{345} CaDiCaL~2.1.2 LRAT Proofs}
+To eliminate any shared-code risk with the dynamic clique-cover engine, \code{lab/order64_lrat/verify_order64_suite.py} independently generates DIMACS CNF formulas directly from group arithmetic and Sinz~(2005) sequential cardinality counters~\cite{Sinz2005}, solves them with CaDiCaL~2.1.2 (\code{--lrat --no-binary}), and checks every emitted ASCII LRAT proof using a standalone zero-dependency Rust strict RUP + complete RAT verifier (\code{lab/order64_lrat/lrat_verify.rs}, compiled with \code{rustc -O -D warnings}).
+Table~\ref{tab:lrat} summarizes the live run ($9.56$\,s wall time, $345/345$ proofs verified, $464{,}086$ pure-RUP additions, $0$ RAT steps).
+Three live negative tamper controls on \code{lrat_verify.rs} (truncated empty clause, dropped RUP hint, and nonexistent clause ID \code{999999999}) all failed with exit code~$1$, and all three optimal witnesses (\code{0x400268ed401728ed}, \code{0xecec44b3cea80019}, \code{0xd8d48cc51c1084cd}) passed direct exhaustive $4$-AP checks.
+
+\begin{table}[htbp]
+\centering
+\caption{Independent CaDiCaL~2.1.2 SAT + standalone Rust LRAT verification summary (\tcode{lab/order64_lrat/results.json}). All $345$ proofs are $100\%$ pure RUP ($0$ RAT steps).}
+\label{tab:lrat}
+\footnotesize
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Suite / Instance & Proofs & LRAT Adds & LRAT Bytes & Wall (s) & SHA-256 Prefix (LRAT / Chained) \\
+\midrule
+\tcode{z2x16_no_7_7} (zero sym.) & $1$ & $2{,}214$ & $197{,}655$ & $0.11$ & \tcode{30d6128b1d30e408...} \\
+\tcode{z32_gt13} (zero sym.) & $1$ & $116{,}113$ & $17{,}638{,}219$ & $2.35$ & \tcode{8a122b622c8a8d37...} \\
+\tcode{z4x8_gt16} (zero sym.) & $1$ & $25{,}302$ & $3{,}232{,}885$ & $0.42$ & \tcode{f85ab5adc3c3827c...} \\
+$\Z_{64} \le 24$ ($78$ orbit cubes) & $78$ & $71{,}219$ & $4{,}691{,}167$ & $0.86$ & \tcode{2b2a41482c085e47...} \\
+$\Z_8^2 \le 28$ ($88$ orbit cubes) & $88$ & $84{,}733$ & $6{,}341{,}455$ & $1.31$ & \tcode{5981f07710e33e20...} \\
+$\Z_4\times\Z_{16} \le 26$ ($176$ cubes) & $176$ & $164{,}505$ & $9{,}667{,}908$ & $2.21$ & \tcode{3bc281ee64dae508...} \\
+\midrule
+\textbf{Total} & $\mathbf{345}$ & $\mathbf{464{,}086}$ & $\mathbf{41{,}769{,}289}$ & $\mathbf{9.56}$ & $3/3$ tamper controls rejected \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Formal Verification, Multi-Kernel Audit, and Statement-Fidelity Table}\label{sec:formal}
+
+All $11$ new Lean~4.35.0 modules ($9{,}753$ total source lines, zero Mathlib dependency) compile with \code{-DwarningAsError=true} and pass code-only static scanning with $0$ occurrences of \code{sorry}, \code{admit}, \code{native_decide}, \code{axiom}, \code{implemented_by}, or \code{extern}.
+
+\subsection{Verbatim \texorpdfstring{\texttt{\#print axioms}}{\#print axioms} Output and Multi-Kernel Replay}
+Running \code{lake env lean} directly against the compiled \code{.olean} artifacts prints strictly standard axioms (zero \code{sorryAx}, zero \code{_native}, zero custom axioms):
+{\scriptsize
+\begin{verbatim}
+'SA2ExactSixThirteenths.sa2Full_exact_limit_six_thirteenths': [propext, Classical.choice, Quot.sound]
+'SA2ExactSixThirteenths.sa3_all_rounds_quadratic_ladder'    : [propext, Classical.choice, Quot.sound]
+'SA2ExactSixThirteenths.sa3_ladder_beats_complete_hypergraph': [propext, Quot.sound]
+'PrimeBaseSaturation.k_ge_4_uniform_four_term_incidence'    : [propext, Classical.choice, Quot.sound]
+'PrimeBaseSaturation.k_ge_4_uniform_energy_lower'           : [propext, Classical.choice, Quot.sound]
+'PrimeBaseSaturation.prime_k_plus_one_saturation'           : [propext, Classical.choice, Quot.sound]
+'PrimeBaseSaturation.k5_base43_saturation'                  : [propext, Classical.choice, Quot.sound]
+'PrimeBaseSaturation.k5_base43_sub_four_fifths'             : [propext, Quot.sound]
+'Order64AbelianComplete.exact_Z64'                          : [propext, Classical.choice, Quot.sound]
+'Order64AbelianComplete.exact_Z8xZ8'                        : [propext, Classical.choice, Quot.sound]
+'Order64AbelianComplete.z2x16_no_7_7'                       : [propext, Classical.choice, Quot.sound]
+'Order64AbelianComplete.exact_Z4xZ16'                       : [propext, Classical.choice, Quot.sound]
+'Order64AbelianComplete.all_eleven_order64_abelian_exact'   : [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 5-independent-kernel Lean~4.35.0 audit across all $34$ headline theorems (\tcode{lab/three_pillars_audit/results.json}). All $3$ live false-claim negative tamper tests were rejected by the Lean kernel (exit code~$1$).}
+\label{tab:kernels}
+\scriptsize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Pillar / Theorem Cone & \tcode{lean} & \tcode{leanchecker} & \tcode{paranoid} & \tcode{con-leche} & \tcode{con-ron} & \tcode{nanoda_bin} \\
+\midrule
+\tcode{SA2ExactSixThirteenths} ($8$ thms) & PASS & $89.1$\,s & $129.3$\,s & $2.0$\,s & $1.4$\,s & $6.0$\,s \\
+\tcode{PrimeBaseSaturation} ($17$ thms) & PASS & $71.3$\,s & $92.3$\,s & $14.4$\,s & $7.0$\,s & $14.0$\,s \\
+\midrule
+\tcode{Order64AbelianComplete} (12-mod.\ DAG) & PASS & 12/12 PASS & 12/12 PASS & --- & --- & --- \\
+\quad cone \tcode{Order64TreeEngine} ($5$ thms) & PASS & $16.4$\,s & $13.9$\,s & $1.0$\,s & $0.6$\,s & $1.2$\,s \\
+\quad cone \tcode{z2x16_no_7_7} + $4$ neg.\ ctrls & PASS & $47.0$\,s & $58.4$\,s & $21.4$\,s & $12.7$\,s & $26.4$\,s \\
+\quad cone \tcode{exact_Z64} ($\Z_{64}=24$) & PASS & $158.0$\,s & $193.1$\,s & $49.8$\,s & $31.4$\,s & $146.8$\,s \\
+\quad cone \tcode{exact_Z8xZ8} ($\Z_8^2=28$) & PASS & $296.1$\,s & $360.6$\,s & $70.8$\,s & $31.0$\,s & $226.1$\,s \\
+\quad cone \tcode{exact_Z4xZ16} ($\Z_4\Z_{16}=26$) & PASS & $192.6/239.2$\,s & $238.2/296.7$\,s & $230.0$\,s & $74.2$\,s & $448.0$\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statement-Fidelity Audit}
+Following the Playbook~v1.3 statement-fidelity protocol, Table~\ref{tab:fidelity} maps each headline Lean declaration to its mathematical statement, non-vacuity check, and boundary scope so that weakened or vacuous statements are ruled out by direct inspection.
+
+\begin{table}[htbp]
+\centering
+\caption{Line-by-line statement-fidelity audit across all three pillars.}
+\label{tab:fidelity}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.1cm} l@{}}
+\toprule
+\textbf{Lean Declaration} & \textbf{Mathematical Meaning} & \textbf{Non-Vacuity / Negative Control} & \textbf{Status} \\
+\midrule
+\tcode{sa2Full_exact_limit_six_thirteenths} & $\forall m\ge 1,\;\exists N_0,\;\forall N\ge N_0$: $\frac{6}{13}N \le \Ufull(N) \le (\frac{6}{13}+\frac{1}{m})N$ & \tcode{sa2Full_six_thirteenths_lower} ($\forall N$); \tcode{sa2Full_refutes_below_six_thirteenths} & Match \\
+\tcode{sa3_all_rounds_quadratic_ladder} & $\forall t,N\ge 0$: explicit feasible $\mu_{\mathrm{quad}}^{(t)}$ achieving $\frac{2(t+1)}{t^2+3t+3}N$ & Strictly beats $\frac{2}{t+3}N$ for all $t\ge 1$; hits exact $t=0,1,2$ limits & Match \\
+\tcode{k_ge_4_uniform_four_term_incidence} & $\forall k\ge 4$, maximal $k$-AP-free $A\subseteq [0,N)$ obeys $N\le |A|+2T_{1,1}+T_{1,2}+T_{2,1}$ & \tcode{neg_control_k3_violates_four_term} proves false at $k=3$ ($A=\{1,2\}\subset [0,4)$) & Match \\
+\tcode{prime_k_plus_one_saturation} & $\forall k\ge 3$ ($k+1$ prime) and $\forall t$: $\mathcal{D}_{k+1}(\{1,\dots,k-1\},t)$ is maximal $k$-AP-free of size $(k-1)^t$ & \tcode{neg_control_base6_k5_fails} proves composite base $b=6$ fails at $k=5$ & Match \\
+\tcode{k5_base43_saturation} \& \tcode{_sub_four_fifths} & $\forall t\ge 1$: maximal $5$-AP-free subset of $[0,43^t)$ of size $20^t$ with $(20^t)^5 < (43^t)^4$ & Exact integer check $3{,}200{,}000^t < 3{,}418{,}801^t$; Python $t=2$ check on $[0,1849)$ & Match \\
+\tcode{z2x16_no_7_7} & Every $4$-AP-free $T\subseteq\Z_2\times\Z_{16}$ has $|E|\le 6 \lor |O|\le 6$ & Zero-symmetry-breaking CaDiCaL LRAT proof ($2{,}214$ adds) & Match \\
+\tcode{all_eleven_order64_abelian_exact} & Exact two-sided \tcode{ExactMax} for all $11$ abelian groups of order~$64$ & $3$ negative controls (\tcode{not_23/27/25}) + tampered clique rejected + $345$ LRAT proofs & Match \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Limitations, Threats to Validity, and Open Questions}\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Erd\H{o}s~\#142 remains open.} Nothing in this paper resolves the asymptotic behavior of $r_k(N)$ for any $k\ge 3$. Theorem~\ref{thm:sa-ladder} is a \emph{barrier} against fixed-round linear Sherali--Adams relaxations, not a lower bound on $r_3(N)$.
+  \item \textbf{Lasserre / Sum-of-Squares half of \texttt{P5 Q7} remains open.} Our quadratic barrier applies to the linear Sherali--Adams hierarchy $\SA_t(H_3(N))$. Whether a constant round of the positive-semidefinite Lasserre/SoS hierarchy~\cite{Lasserre2001} achieves $o(N)$ on $H_3(N)$ remains open.
+  \item \textbf{Exact asymptotic saturation exponents for $k\ge 4$ remain open.} Theorem~\ref{thm:sat-lower} gives a uniform additive-energy floor and Theorem~\ref{thm:sat-upper} beats $N^{4/5}$ at $k=5$ ($N^{0.796483}$), but the exact exponent $\lim_{N\to\infty} \log s_k(N)/\log N$ (and $\lim s_3(N)/\sqrt{N}$) remains unknown.
+  \item \textbf{Non-abelian order-$64$ groups.} Theorem~\ref{thm:order64-all} closes all $11$ \emph{abelian} groups of order~$64$; the $256$ non-abelian isomorphism classes of order~$64$ lie outside the scope of \texttt{P1 Proposition~5.21}.
+  \item \textbf{What would prove us wrong.} Any counterexample to C1--C8 would require either (a) a semantic mismatch in our Lean definitions (guarded against by Table~\ref{tab:fidelity} and live negative controls), or (b) a simultaneous soundness bug across all independent Lean~4.35.0 kernels \emph{and} our independent Python/Rust/CaDiCaL~2.1.2 LRAT checkers.
+\end{itemize}
+
+\clearpage
+\enlargethispage{3.2\baselineskip}
+\section{Reproducibility, AI-Contribution Disclosure, and Governance}\label{sec:repro}
+
+\subsection{Reproducibility}
+\noindent All Lean modules, exact rational checkers, and the Rust/CaDiCaL LRAT suite live in \code{0thernes/erdos-142-atlas} under pinned Lean toolchain \code{leanprover/lean4:v4.35.0} (zero external Lake dependencies):
+\vspace{-4pt}
+{\scriptsize
+\begin{verbatim}
+cd lean && lake build SA2ExactSixThirteenths PrimeBaseSaturation Order64AbelianComplete
+python lab/sa2_exact_limit/verify_sa2_exact_limit.py
+python lab/prime_base_saturation/verify_prime_base_saturation.py
+python lab/order64_lrat/verify_order64_suite.py
+python lab/three_pillars_audit/verify_five_kernels.py
+\end{verbatim}
+}
+
+\subsection{AI-Contribution Statement, CRediT, Conflict of Interest, and Licensing}
+\noindent\textbf{Author:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}), Independent Researcher, Spokane, WA, USA. No legal corporate entity is claimed.\\
+\textbf{Human contributions (CRediT):} Conceptualization; Methodology; Project direction; Validation oversight; Final acceptance responsibility.\\
+\textbf{AI tools used:} Google Antigravity / Gemini agentic workflows (December~2026) assisted with proof search, Lean~4.35.0 formalization, Rust/Python certificate generation and verification scripts, and manuscript drafting. All formal theorems are machine-checked by Lean~4.35.0 and independent external kernels; all SAT refutations are checked by an independent Rust LRAT verifier. No AI system is listed as an author; the human author takes full responsibility for all content.\\
+\textbf{Conflict of Interest:} The author declares no competing financial interests, institutional funding, or external sponsor influence.\\
+\textbf{Licensing:} Code and Lean formalizations are licensed under Apache-2.0; this manuscript and documentation are licensed under CC-BY-4.0; OEIS data referenced in the broader repository retains CC BY-SA 4.0 attribution.
+
+\begin{thebibliography}{99}
+
+\bibitem{Behrend1946}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{32} (1946), no.~12, 331--332, \href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+
+\bibitem{BloomErdos142}
+T.~F. Bloom, \emph{Erd\H{o}s Problem \#142}, Erd\H{o}s Problems Website (accessed Dec.\ 2026), \url{https://www.erdosproblems.com/142}.
+
+\bibitem{BloomSisask2023}
+T.~F. Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, preprint (2023), \href{https://arxiv.org/abs/2309.02353}{arXiv:2309.02353}.
+
+\bibitem{CsajbokNagy2025}
+B.~Csajb\'ok and Z.~L. Nagy, \emph{Complete $3$-term arithmetic progression free sets of small size in vector spaces and other abelian groups}, J.\ Combin.\ Theory Ser.\ A \textbf{215} (2025), 106061, \href{https://doi.org/10.1016/j.jcta.2025.106061}{doi:10.1016/j.jcta.2025.106061}.
+
+\bibitem{ErdosAtlasRepo}
+A.~S. Donahue et al., \emph{Erd\H{o}s \#142 Atlas} (v0.15.0+), GitHub repository, \url{https://github.com/0thernes/erdos-142-atlas}.
+
+\bibitem{EHPS2024}
+C.~Elsholtz, Z.~Hunter, L.~Proske, and L.~Sauermann, \emph{Improving Behrend's construction: Sets without arithmetic progressions in integers and over finite fields}, preprint (2024), \href{https://arxiv.org/abs/2406.12290}{arXiv:2406.12290}.
+
+\bibitem{ElsholtzRoth2026}
+C.~Elsholtz and M.~Roth, \emph{A tower of reducible sets and new lower bounds for three-term progression-free sets in $\mathbb{F}_p^n$ and in the integers}, preprint (Nov.\ 2026), \href{https://arxiv.org/abs/2611.40206}{arXiv:2611.40206}.
+
+\bibitem{GreenTao2017}
+B.~Green and T.~Tao, \emph{New bounds for Szemer\'edi's theorem, III: A polylogarithmic bound for $r_4(N)$}, Mathematika \textbf{63} (2017), no.~3, 944--1040, \href{https://doi.org/10.1112/S0025579317000316}{doi:10.1112/S0025579317000316}.
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for $3$-progressions}, Proc.\ 64th IEEE FOCS (2023), \href{https://arxiv.org/abs/2302.05537}{arXiv:2302.05537}.
+
+\bibitem{Lasserre2001}
+J.~B. Lasserre, \emph{Global optimization with polynomials and the problem of moments}, SIAM J.\ Optim.\ \textbf{11} (2001), no.~3, 796--817, \href{https://doi.org/10.1137/S1052623400366802}{doi:10.1137/S1052623400366802}.
+
+\bibitem{LengSahSawhney2024}
+J.~Leng, A.~Sah, and M.~Sawhney, \emph{Improved bounds for Szemer\'edi's theorem}, preprint (2024), \href{https://arxiv.org/abs/2402.17995}{arXiv:2402.17995}.
+
+\bibitem{Raghavan2026}
+S.~Raghavan, \emph{Improved bounds for three-term arithmetic progressions}, preprint (2026), \href{https://arxiv.org/abs/2603.27045}{arXiv:2603.27045}.
+
+\bibitem{Roth1953}
+K.~F. Roth, \emph{On certain sets of integers}, J.\ London Math.\ Soc.\ \textbf{s1-28} (1953), no.~1, 104--109, \href{https://doi.org/10.1112/jlms/s1-28.1.104}{doi:10.1112/jlms/s1-28.1.104}.
+
+\bibitem{SheraliAdams1990}
+H.~D. Sherali and W.~P. Adams, \emph{A hierarchy of relaxations between the continuous and convex hull representations for zero-one programming problems}, SIAM J.\ Discrete Math.\ \textbf{3} (1990), no.~3, 411--430, \href{https://doi.org/10.1137/0403036}{doi:10.1137/0403036}.
+
+\bibitem{Sinz2005}
+C.~Sinz, \emph{Towards an optimal CNF encoding of Boolean cardinality constraints}, Principles and Practice of Constraint Programming (CP 2005), LNCS \textbf{3709}, Springer, 2005, pp.~827--831, \href{https://doi.org/10.1007/11564751_73}{doi:10.1007/11564751\_73}.
+
+\bibitem{Szemeredi1975}
+E.~Szemer\'edi, \emph{On sets of integers containing no $k$ elements in arithmetic progression}, Acta Arith.\ \textbf{27} (1975), 199--245, \href{https://doi.org/10.4064/aa-27-1-199-245}{doi:10.4064/aa-27-1-199-245}.
+
+\end{thebibliography}
+
+\end{document}

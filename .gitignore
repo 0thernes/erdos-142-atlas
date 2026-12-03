@@ -57,3 +57,8 @@ node_modules/
 
 # Generated GitHub Pages preview (Grok seat). CI builds this; do not commit it.
 _site/
+
+# Regenerable >5 MB raw CaDiCaL LRAT trace (A24; receipt + SHA-256 tracked in lab/saturation_k4/s4_lrat_zig_receipt.txt)
+lab/saturation_k4/s4_lrat_certs.json
+lab/nonabelian_atlas/order32_lrat.json
+lab/affine_folner_suite/certs/order64/q64_z32_anti/z32_anti_ge12.lrat

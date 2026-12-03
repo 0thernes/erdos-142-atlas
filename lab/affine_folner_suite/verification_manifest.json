@@ -1,0 +1,269 @@
+{
+  "author": "Alexander Stephen Donahue",
+  "files": {
+    "lab/affine_folner_suite/certs/mb_k4_N12_mf_breaker.json": {
+      "bytes": 22153,
+      "sha256": "054150a279c352558448137559ab08dc2b286b0b8be1ce57dd2982f01c5a4ed8"
+    },
+    "lab/affine_folner_suite/certs/mb_k4_N13_mf_maker.json": {
+      "bytes": 13089,
+      "sha256": "494f3aa5f2a31c7ddf6334e6a1df8efaf862a3a19264d21941572e233d5549f9"
+    },
+    "lab/affine_folner_suite/certs/mb_k4_N16_bf_breaker.json": {
+      "bytes": 615702,
+      "sha256": "603ab0b43f35a8180de3679515e6205e3db53b82b1833e8310b814531cec834a"
+    },
+    "lab/affine_folner_suite/certs/mb_k4_N17_bf_maker.json": {
+      "bytes": 329147,
+      "sha256": "072e6e0b485d3af7cebceb29699fa1c2f9022baef38f0266e675e7ee79c1c562"
+    },
+    "lab/affine_folner_suite/certs/order64/manifest.json": {
+      "bytes": 4221,
+      "sha256": "bad1aa78c7330c10ff998586cdd724a98f8b041b9743527c76d41ee92ec12f33"
+    },
+    "lab/affine_folner_suite/certs/order64/q64_z32_anti/z32_anti_ge12.cnf": {
+      "bytes": 23151,
+      "sha256": "8fa89cac0808f5da6d5adcedd7e8049418a08d14e1dbc30c50844ae3aac230b0"
+    },
+    "lab/affine_folner_suite/certs/order64/q64_z32_anti/z32_anti_ge12.lrat": {
+      "bytes": 8668232,
+      "sha256": "5f8160518efabfe4ec927b8800c19b18e3332a8e1c621aa119f831f276dca47b"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_00_sz10_17e7.cnf": {
+      "bytes": 69022,
+      "sha256": "aa45965c55cf79be330a7befb4ad620608131d6c4ce02c3a2659b89cc46deb89"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_00_sz10_17e7.lrat": {
+      "bytes": 39779,
+      "sha256": "43ad93672679fcd4673651dbd98c228373dd474efc5c6959fe15a1600fa52e20"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_01_sz9_0777.cnf": {
+      "bytes": 65790,
+      "sha256": "7cb8f7eced7e97fe918f1264e980384d7d5cdc72b39864485a2bd543ec92b8d7"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_01_sz9_0777.lrat": {
+      "bytes": 56855,
+      "sha256": "a141518a5451e42859b2af3ef83dabf35dc1ffbab40e5747274097bb6f100f8c"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_02_sz9_077d.cnf": {
+      "bytes": 65790,
+      "sha256": "02e10e46da18ffb68fc4daa6d1bf389cf4d31964c8c969ebea9b0ef26b15078f"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_02_sz9_077d.lrat": {
+      "bytes": 41456,
+      "sha256": "4bc81d30e4a08b4d9a3ed232ad4b3274b891898dc126778150f71e983b5eb730"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_03_sz9_13be.cnf": {
+      "bytes": 65948,
+      "sha256": "935941dbe8b738d2b76ec53a08709fe2fcb68fe652d0fd7f3565d0c1474a784b"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_03_sz9_13be.lrat": {
+      "bytes": 39750,
+      "sha256": "67767a6a7938ee9783399ca65a498cbc62b0286225720f5290a454ee9453a12a"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_04_sz8_0377.cnf": {
+      "bytes": 62796,
+      "sha256": "a9c5d85698bd4aad0ac592998940c7fb046a76932051bc9ff2f483aaa8c15e76"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_04_sz8_0377.lrat": {
+      "bytes": 51447,
+      "sha256": "aa08c6403bab921c062bb8fcb83c19b5dd37591a8352aab9d9d8b34de6ea2901"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_05_sz8_037b.cnf": {
+      "bytes": 62796,
+      "sha256": "da0b597a537b7fb0c9b32e8dcee6f5cdb0d7963e3937ccfe01beaf3aa7103172"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_05_sz8_037b.lrat": {
+      "bytes": 35717,
+      "sha256": "3510e8b450cb0b04ab16588da86feb981423e73bb58e14569088b89e6cf55621"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_06_sz8_0577.cnf": {
+      "bytes": 62654,
+      "sha256": "6dfc59097dbb7e4dcd93a9b126a6c93631385df31cf9a79e622c3b5109d258cd"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_06_sz8_0577.lrat": {
+      "bytes": 36417,
+      "sha256": "0789d243ba56db9402a08538316552b5e22b9c7c80a2c72feeb895a8299eb3dd"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_07_sz8_0757.cnf": {
+      "bytes": 62554,
+      "sha256": "986e6219354d1616a2e66d85ac46d9762b6993ef4b159d1cc417c7b902d576ce"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_07_sz8_0757.lrat": {
+      "bytes": 128699,
+      "sha256": "06f7b43545737e57c9febad0558576bb89c317fc7780e1105cbbacb61d15fb4d"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_08_sz8_075d.cnf": {
+      "bytes": 62554,
+      "sha256": "5970bbde9414a2ec4dfc41710a5e2790715eed4e4db93c34311f0bf2a29e084e"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_08_sz8_075d.lrat": {
+      "bytes": 129172,
+      "sha256": "f39dfb95508178cb1e6f5d6d574a766abe435d456ac82d9f996f6578fdce8c84"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_09_sz8_11be.cnf": {
+      "bytes": 62874,
+      "sha256": "62348145da2563148d353e2f6aeee218c0ee569d802a021a56010ec1065a1d8b"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_09_sz8_11be.lrat": {
+      "bytes": 34371,
+      "sha256": "06c5b8c06fb9dc16b88d0d0a333e9207d0b1e8e2e20891b3e93d215ee3858eaf"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_10_sz8_11ee.cnf": {
+      "bytes": 62874,
+      "sha256": "fd52a9197cf41e549af82d7956106076a15428e64bfc951cd81d3ff4471eb46f"
+    },
+    "lab/affine_folner_suite/certs/order64/z8x8/orbit_10_sz8_11ee.lrat": {
+      "bytes": 34990,
+      "sha256": "fdf9288819e00e584db529c94d1d0141a6bdc9f35559984ed7217ae98d0471d4"
+    },
+    "lab/affine_folner_suite/certs/sa2_folner_6_13.json": {
+      "bytes": 2276,
+      "sha256": "cae3b1fbb322c629a87c6bc1bf12df86a871aca9e689974baf07e2de30672b69"
+    },
+    "lab/affine_folner_suite/certs/sa2_window_W19.json": {
+      "bytes": 7688,
+      "sha256": "5d52242a5d328a1c2e70f5b60ccd2858fc71e70e9d1d1960ddd7004314fe49cc"
+    },
+    "lab/affine_folner_suite/certs/sa2_window_W37.json": {
+      "bytes": 12257,
+      "sha256": "5e1b83175aaff79ddcd6555c0604db68fd0863ddedefac689e566f163743b1e2"
+    },
+    "lab/affine_folner_suite/eshkol_rook_folner_receipt.txt": {
+      "bytes": 1132,
+      "sha256": "5ae5b23e7e79a5e5e06b9af56dcd54291557bc954d9b3eb3197c95e162cf00d4"
+    },
+    "lab/affine_folner_suite/export_sa2_certs.py": {
+      "bytes": 15171,
+      "sha256": "5e8d1b921edf436fdf34c843eee311c77be266aaaba6551ce46d4499b8105e83"
+    },
+    "lab/affine_folner_suite/gen_lean_mb4.py": {
+      "bytes": 7540,
+      "sha256": "8f71d52b4d8a01eb8dde48f475f58311d472f24d09dd73973ac6c9b0073c12be"
+    },
+    "lab/affine_folner_suite/gen_lean_mb4_bf16.py": {
+      "bytes": 7411,
+      "sha256": "9993fbc69f24762c419720f39357957fbb929e42540fae10158a5a5e58930038"
+    },
+    "lab/affine_folner_suite/gen_lean_z8x8_lrat.py": {
+      "bytes": 7294,
+      "sha256": "90f680d9bcbe7d7c30ba0daea54b245ce511753f806d27227274489ad2aa6089"
+    },
+    "lab/affine_folner_suite/gen_order64_lrat_certs.py": {
+      "bytes": 10619,
+      "sha256": "08104758e8dddfa9c8cfcd8fe4ff65a290a263a29e8568770e7b4d497801d335"
+    },
+    "lab/affine_folner_suite/mb_k5_omp.cpp": {
+      "bytes": 9728,
+      "sha256": "c51fbe53775811582e6b8c3a347a257ea48072c840059726ea748ecd82af3c33"
+    },
+    "lab/affine_folner_suite/mb_kap_solver.cpp": {
+      "bytes": 20786,
+      "sha256": "1d381792c5f69dd2cb638a0a30ac2bfbf7d1f7b92d9d06d9627e9f51ee49a763"
+    },
+    "lab/affine_folner_suite/rust_verifier/Cargo.toml": {
+      "bytes": 144,
+      "sha256": "2d336e73b96a904a747cee4579c48878e74e8b93f761c98c80df681cb5cac10c"
+    },
+    "lab/affine_folner_suite/rust_verifier/src/main.rs": {
+      "bytes": 45349,
+      "sha256": "7e52e4f56e1311130632f15570c2faaee8bde23f547c999ba7d1ac0eabcdaf20"
+    },
+    "lab/affine_folner_suite/test_suite.py": {
+      "bytes": 10777,
+      "sha256": "3082ccd4fcfc7d1cf7152eae2a388109761d01544a614856e7eb8bf65025962e"
+    },
+    "lab/affine_folner_suite/verify_rook_folner.esk": {
+      "bytes": 4725,
+      "sha256": "043243c5a850f3100806e79b0119fca1e18f596657256219261ca405d1c2980e"
+    },
+    "lab/affine_folner_suite/zig_verifier/verify.zig": {
+      "bytes": 18454,
+      "sha256": "0128452f75ab1a5ad418524ae22637dfaf5c467bb78816dadeb0d76e01f7b8e1"
+    },
+    "lean/ErdosSelfridgeKAP.lean": {
+      "bytes": 99397,
+      "sha256": "8c35c9c9dd8ebbabd04be94452475cefddb1a3a59722b9830aca8588a9f4acef"
+    },
+    "lean/MakerBreaker4AP_BF16.lean": {
+      "bytes": 883,
+      "sha256": "07f5b85400dfe98bf2190490ce71f5678a89274a505cb07b2403c213e013ea51"
+    },
+    "lean/MakerBreaker4AP_BF16_A.lean": {
+      "bytes": 9248,
+      "sha256": "5fda886d91a8051a01cd92c793921f045374a22a1518e39711f67ab7dc1c3272"
+    },
+    "lean/MakerBreaker4AP_BF16_B.lean": {
+      "bytes": 9583,
+      "sha256": "27e995710824245c80e39996bfdf7e729799828d10f283c2b77e4e1d1eefeede"
+    },
+    "lean/MakerBreaker4AP_BF16_Data.lean": {
+      "bytes": 632221,
+      "sha256": "0779200e0f0a8140f9da07b2c8dd9908996c1b3374346d04b0e9e32b0bf5a609"
+    },
+    "lean/MakerBreaker4AP_BF17.lean": {
+      "bytes": 298092,
+      "sha256": "cc1a755fb08e6bc803699407e01c8125487754d2392ef4f5df272127f4e7d7ed"
+    },
+    "lean/MakerBreaker4AP_MF.lean": {
+      "bytes": 36841,
+      "sha256": "12a7c22009c68306165e21e191897861e783842a903c8797e60f849f673d3361"
+    },
+    "lean/MakerBreakerKAPMaster.lean": {
+      "bytes": 4828,
+      "sha256": "cf622cc723e834f31da520dd124b9c76435ed955e09b0d4bb56b021a1b949410"
+    },
+    "lean/NonAbelianInfiniteAP4.lean": {
+      "bytes": 114556,
+      "sha256": "318616e93fc384189178499f686c24e772b96f932a7e7cc98ce4e6bfdb00212b"
+    },
+    "lean/Order64_Z8xZ8_LRAT.lean": {
+      "bytes": 93306,
+      "sha256": "acf942ed79d8ec255fca6c65ec3831b7b66aea810e16e9f089a491404d240ad8"
+    },
+    "lean/Order64_Z8xZ8_LRAT_Certs.lean": {
+      "bytes": 4959,
+      "sha256": "0d1e96a91c9df66d720e637931b7b6569447da43f0aa599ab48bd2383f545fb9"
+    },
+    "lean/Order64_Z8xZ8_LRAT_Data.lean": {
+      "bytes": 677863,
+      "sha256": "a82c00a333c744f217b50acd280d8488a5a624dadae54dc37a2a952f765b0719"
+    },
+    "lean/RookFolnerSA.lean": {
+      "bytes": 139568,
+      "sha256": "f672204603d6864751f65ecfbb7f018c33698550c58d3dcade401500e4d6568d"
+    },
+    "lean/SA2ExactLimit.lean": {
+      "bytes": 68578,
+      "sha256": "95a040648a8e5ab5bfc87d1761a02a8658e59135b60245fafdca226e3a1bee42"
+    },
+    "lean/SAHierarchyExact.lean": {
+      "bytes": 88997,
+      "sha256": "92c509aa4efcfc49d7ae2b4d0c5fadde66e6a404bb1c64e62ac1bebbe3c4346d"
+    }
+  },
+  "files_count": 60,
+  "frontier_results": {
+    "NonAbelian_D2n_Q4n": "infinite exact alpha_4(D_{2n})=2*alpha_4(Z_n) & alpha_4(Q_{4n})=alpha_4(Z_{2n})+alpha_4^anti(Z_{2n}), closing D_64=26 & Q_64=24 (Lean + Rust + Zig + WSL lrat-check)",
+    "Order64_Z8xZ8_LRAT": "independent pure-kernel SAT/LRAT proof alpha_4(Z_8 x Z_8)=28 across all 11 AGL(2,Z_4) orbits (4,786 LRAT steps, Lean + Rust + WSL lrat-check)",
+    "Q14_k4_MB": "exact M_MF(4)=13, M_BF(4)=17 + general k-AP Erdos-Selfridge Potential Theorem (Lean + Rust + C++20)",
+    "Q14_k5_MB": "exact M_MF(5)=28 (C++20/OpenMP) and tightened M_BF(5) in [31, 36] (C++20/OpenMP: N=36 BF => Maker, 1,431,820,887 nodes, 116.32s)",
+    "Q6_SA2_H3": "exact limit 6/13 (Lean + Rust + Eshkol)",
+    "Rook_Law_all_k_r": "Rook(r+1, k-1) lower bound + Transpose Duality D(k,r)=D(r+2,k-2) + Strict Dominance over Binomial for k>=4, r>=2 (Lean + Rust + Zig + Eshkol)",
+    "SA1_all_k": "exact limit (k-1)^2/(k^2-k+1) for all k>=3 (Lean)",
+    "SA2_H4": "exact zero-gap limit 21/34 (Lean + Rust + Zig + Eshkol)",
+    "SA2_H5": "exact zero-gap limit 52/73 (Lean + Rust + Zig + Eshkol)",
+    "SA3_H3": "unconditional strict separation [8/21, 8/19] < 6/13 (Lean + Rust + Zig + Eshkol)"
+  },
+  "lean_modules_count": 15,
+  "orcid": "0009-0006-8168-9648",
+  "schema": "erdos142.affine_folner_chain_manifest.v1",
+  "verifiers": {
+    "cpp20": "g++ WinLibs UCRT C++20/OpenMP/BMI2/POPCNT (exact M_MF(5)=28 + new record M_BF(5)<=36)",
+    "eshkol": "Eshkol v1.3.6-evolve LLVM native (exact Rook recurrence + higher-order AD)",
+    "lean4": "4.35.0 (zero Mathlib, zero sorry, zero native_decide, -DwarningAsError=true, leanchecker EXIT=0)",
+    "lrat_check": "WSL Ubuntu /root/sat42/lrat-check (12/12 UNSAT certificates = 76,090 LRAT steps)",
+    "rust": "rustc/cargo 1.94.1 (#![forbid(unsafe_code)], zero external crates, 5 tracks + 76,090 LRAT steps + 5 tampers)",
+    "zig": "zig 0.17.0 (-OReleaseSafe, zero-alloc exact u128/i64, 4 tracks + 2 tampers)"
+  }
+}

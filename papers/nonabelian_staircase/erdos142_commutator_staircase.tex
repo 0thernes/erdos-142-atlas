@@ -1,0 +1,393 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow,tabularx,graphicx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\sloppy
+
+\urlstyle{tt}
+\newcommand{\code}[1]{{\upshape\path{#1}}}
+\newcommand{\cc}[1]{{\upshape\texttt{#1}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Stab}{\operatorname{Stab}}
+
+\title[Commutator Rigidity, Extraspecial Escapes, and Saturation Separation]{%
+  Commutator Rigidity, Infinite Extraspecial Half-Density Escapes,\\
+  and Super-Square-Root Saturation Separation in the Erd\H{o}s \#142 Program}
+
+\author{Alexander S. Donahue}
+\address{Independent Researcher (0thernes research lab), Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 2, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s Problem \#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of a $k$-term arithmetic-progression-free subset of $[N] = \{0,1,\dots,N-1\}$, and remains open for every fixed $k \ge 3$. Within the \cc{erdos-142-atlas} research program, we investigate when algebraic and additive structure accelerates or obstructs $k$-AP avoidance across three linked domains, certifying every claim with zero-Mathlib Lean~4.35.0 kernel proofs (zero \cc{sorry}, zero \cc{admit}, zero \cc{native\_decide}, strictly standard axioms \cc{[propext, Classical.choice, Quot.sound]}) audited across five independent Lean kernels and corroborated by three independent compiled systems-language verifiers (Zig~0.17.1, Safe Rust~1.94.1 \cc{\#![forbid(unsafe\_code)]}, and C++20/BMI2 via \cc{zig c++}) with live negative tamper controls:
+\begin{enumerate}
+  \item \textbf{Super-Square-Root Saturation Separation ($k \ge 4$ vs.\ $k=3$):} While inclusion-maximal $3$-AP-free sets obey $s_3(N) = \Theta(\sqrt{N})$, we prove unconditionally in Lean~4.35.0 (\code{lean/SaturationEnergyGap.lean}) that every inclusion-maximal $k$-AP-free set $A \subseteq [0,N)$ for $k \ge 4$ satisfies the exact triple-coverage bound $N - |A| \le (k-2)|T_{012}(A)| + |T_{013}(A)| + |T_{023}(A)|$ and the Cauchy--Schwarz additive-energy lower bound $(N-|A|)^2 \le k^2 |A| \max(E_{1,1}(A), E_{2,1}(A))$. Coupling this with formalized Balog--Szemer\'edi--Gowers/Freiman and Szemer\'edi principles proves $s_k(N)/\sqrt{N} \to \infty$ for every $k \ge 4$, paired with exact sharpness ($[1,2,3] \subset [0,5)$ at $k=4$) and boundary-counterexample ($[1,2] \subset [0,4)$ at $k=3$) witnesses.
+  \item \textbf{Infinite Extraspecial $2$-Group Half-Density Escape \& Complete Order-16 Sign-Flip Census:} We prove in Lean~4.35.0 (\code{lean/Extraspecial3APEscape.lean}) that for \emph{every} $d \ge 1$ and \emph{both} isomorphism types of extraspecial $2$-groups $E_d^+ = D_8^{*d}$ and $E_d^- = D_8^{*(d-1)} * Q_8$ (order $2^{2d+1}$, exponent~$4$, nilpotency class~$2$, $|G'|=2$), there exists an explicit subset $S \subset E_d^\pm$ of size $2^{2d} = |E_d^\pm|/2$ that is \emph{simultaneously} $3$-AP-free and $4$-AP-free under right-power progressions $a, ag, ag^2, \dots, ag^{k-1}$. Completing the exact $(\alpha_3, \alpha_4)$ census of all $14$ groups of order~$16$ ($28$ kernel-checked exact values) reveals an opposite-sign non-abelian effect at identical order spectrum: a $k=3$ \emph{boost} ($\alpha_3(Q_8 \times \Z_2) = \alpha_3(\Z_4 \rtimes \Z_4) = 8 > 6 = \alpha_3(\Z_4^2)$ at spectrum $(1,3,12,0,0)$) versus a $k=4$ \emph{drop} ($\alpha_4(\mathrm{SG}(16,3)) = \alpha_4(D_8 * \Z_4) = 10 < 12 = \alpha_4(\Z_4 \times \Z_2^2)$ at spectrum $(1,7,8,0,0)$).
+  \item \textbf{Unconfounded Order-64 Commutator Rigidity Staircase:} Earlier comparisons between the mod-$4$ Heisenberg group $\alpha_4(H_4) = 32$ and the abelian cube $\alpha_4(\Z_4^3) = 36$ are confounded because $H_4$ has exponent~$8$ ($16$ order-$8$ elements) and $832$ unordered $4$-AP hyperedges versus $\Z_4^3$'s exponent~$4$ and $448$ hyperedges. Using a newly verified zero-Mathlib Binary Totalizer cardinality network (\code{lean/Order64N8Engine.lean}), $N_8$-orbit decomposition, and stabilizer symmetry reduction (\code{lean/Staircase64SplitEngine.lean}), we kernel-certify all five exact optima in \code{lean/Order64CommutatorStaircase.lean}:
+  \[
+    \alpha_4(\Z_4^3) = \alpha_4(H_4^{(2)}) = \alpha_4(\Z_2 \times Q_8 \times \Z_4) = 36 \;>\; \alpha_4(\mathrm{Twist2}) = 34 \;>\; \alpha_4(H_4) = 32.
+  \]
+  All four exponent-$4$ groups share the \emph{exact same} element order spectrum $(1,7,56,0)$ and \emph{exact same} $448$ unordered $4$-AP hyperedges, isolating an unconfounded pure commutator-rank drop ($36 \to 34$) at the transition from $|G'| \le 2$ to $G' \cong \Z_2^2$. A sixth SAT/LRAT-certified control, $Q_8 \times Q_8$ ($\alpha_4 = 28 < 32 = |G|/2$), shows that decoupling the shared central square of $Q_8 * Q_8 = E_2^+$ immediately collapses $\alpha_4$ strictly below half density.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{Epistemic Boundary, Priority Scope, and AI-Assistance Disclosure.}
+Erd\H{o}s Problem \#142 itself remains \textbf{open}; nothing in this paper proves an asymptotic formula or improves the asymptotic upper/lower bounds on $r_k(N)$ of Kelley--Meka~\cite{kelleymeka2023}, Bloom--Sisask~\cite{bloomsisask2023}, Leng--Sah--Sawhney~\cite{lengsahsawhney2024}, Raghavan~\cite{raghavan2026}, or Elsholtz--Roth~\cite{elsholtzroth2026}. This manuscript is \textbf{not human peer-reviewed} and was produced in an AI-assisted workflow directed by the author. Every result is explicitly labeled \cc{proof-checked} (zero-Mathlib Lean~4.35.0 kernel verified, zero \cc{sorry}, zero \cc{native\_decide}, axioms strictly within \cc{[propext, Classical.choice, Quot.sound]}) or \cc{computer-assisted} (verified independently in Zig~0.17.1, Safe Rust~1.94.1, and C++20/BMI2 with live tamper rejection). Worldwide historical priority for the new saturation formalization, infinite extraspecial escape, order-16 sign-flip census, and unconfounded order-64 commutator staircase remains \cc{priority: unverified}.%
+}}
+
+\section{Introduction: Three Linked Questions on Algebraic Structure and \texorpdfstring{$k$}{k}-AP Avoidance}
+
+A recurring tension in additive combinatorics is that structural obstruction works in opposite directions depending on whether one seeks \emph{maximum} $k$-AP-free sets, \emph{minimum inclusion-maximal} (saturated) $k$-AP-free sets, or \emph{non-abelian} finite-group progression-free sets:
+\begin{itemize}
+  \item For interval saturation $s_k(N)$, moving from $k=3$ to $k \ge 4$ forces every blocked site outside a maximal set $A \subseteq [0,N)$ to be witnessed by an internal \emph{triple} of $A$ satisfying a linear equation, rather than a mere pair. Does this qualitative jump force $s_k(N)$ to separate super-linearly above $\sqrt{N}$ for every $k \ge 4$?
+  \item In abelian groups of exponent~$4$, Roth/Ellenberg--Gijswijt and Green--Tao-type rigidity drives $\alpha_k(\Z_4^n)/4^n \to 0$ (and even at order $256$, $\alpha_4(\Z_4^4) \le 135 < 2^3(2^4+1)$). Does passing to nilpotency class~$2$ always tighten progression avoidance, or can a central commutator \emph{destroy} $3$-APs and $4$-APs across an infinite family?
+  \item At order~$64$, earlier work in the atlas (\cc{COMB-043}, Paper~I Proposition~5.21) highlighted $\alpha_4(H_4) = 32 < 36 = \alpha_4(\Z_4^3)$. Is that drop genuinely driven by non-abelian commutator structure, or is it confounded by the appearance of order-$8$ elements and a near-doubling of $4$-AP hyperedges ($832$ vs.\ $448$)?
+\end{itemize}
+
+Table~\ref{tab:chain} summarizes how our three formally verified domains resolve each question and link together into a unified picture of progression-free rigidity.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Overview of the linked three-domain breakthrough chain and exact Lean~4.35.0 / native artifacts.}
+\label{tab:chain}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{4.15cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Link} & \textbf{Headline Result} & \textbf{Label} & \textbf{Primary Lean / Native Artifacts} \\
+\midrule
+\textbf{Link A} & $(N-|A|)^2 \le k^2 |A| \max(E_{1,1}, E_{2,1})$ unconditionally; $s_k(N)/\sqrt{N} \to \infty$ ($\forall k \ge 4$) from BSG--Freiman + Szemer\'edi; sharp $k=4, N=5$ \& $k=3, N=4$ boundary & \cc{proof-checked} & \code{lean/SaturationEnergyGap.lean} (\code{saturation_forces_dense_energy}, \code{super_sqrt_saturation_all_k_ge_4}, \code{nonvacuity_k4_N5}, \code{k3_boundary_counterexample}) \\
+\addlinespace[3pt]
+\textbf{Link B} & $\alpha_3(E_d^\pm) \ge 2^{2d}$ and $\alpha_4(E_d^\pm) \ge 2^{2d}$ ($\forall d \ge 1$, $|E_d^\pm|=2^{2d+1}$); all $28$ exact $(\alpha_3,\alpha_4)$ at order~$16$; $k=3$ boost vs.\ $k=4$ drop sign-flip & \cc{proof-checked} & \code{lean/Extraspecial3APEscape.lean} (\code{extraspecial_half_density_escape}, \code{nonabelian_sign_flip_k3_vs_k4}); Zig/Rust/C++20 check through $E_3^\pm$ ($|G|=128$) \\
+\addlinespace[3pt]
+\textbf{Link C} & Unconfounded order-$64$ staircase at identical spec $(1,7,56,0)$ \& $448$ edges: $\Z_4^3 = H_4^{(2)} = \Z_2 \times Q_8 \times \Z_4 = 36 > \mathrm{Twist2} = 34 > H_4 = 32$ (exp~$8$, $832$ edges); $Q_8 \times Q_8 = 28$ control & \cc{proof-checked} (5 groups); \cc{computer-assisted} ($Q_8^2$) & \code{lean/Order64CommutatorStaircase.lean} + \code{Order64N8Engine.lean} + \code{Staircase64SplitEngine.lean} + 5 LRAT modules; Zig + Safe Rust + C++20/BMI2 (30 LRATs, $151{,}271$ steps) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Link A: Triple-Coverage Energy Gap and Super-\texorpdfstring{$\sqrt{N}$}{sqrt(N)} Saturation Separation}
+
+For integers $k \ge 3$ and $N \ge 1$, a subset $A \subseteq [0,N) = \{0,1,\dots,N-1\}$ is \emph{inclusion-maximal $k$-AP-free} (\cc{IsMaximalAPFree k N A}) if $A$ contains no nontrivial $k$-term arithmetic progression $a, a+d, \dots, a+(k-1)d$ ($d > 0$) and for every $x \in [0,N) \setminus A$, the set $A \cup \{x\}$ contains a nontrivial $k$-AP. Let $s_k(N)$ denote the minimum cardinality of such a set. For $k=3$, Csajb\'ok--Nagy~\cite{csajboknagy2025} established $s_3(N) = \Theta(\sqrt{N})$ (formalized in \code{Base4Saturation.lean} and \code{GrokThm517.lean}: $\sqrt{2/3} \le s_3(N)/\sqrt{N} \le 2$).
+
+For every $k \ge 4$, however, adding a single missing site $x \notin A$ produces a $k$-AP of which at least $k-1 \ge 3$ elements already lie in $A$. Define the three ordered linear triple families inside $A$:
+\begin{align*}
+  T_{012}(A) &= \{(a,b,c) \in A^3 : a < b < c,\; a + c = 2b\}, \\
+  T_{013}(A) &= \{(a,b,c) \in A^3 : a < b < c,\; 2a + c = 3b\}, \\
+  T_{023}(A) &= \{(a,b,c) \in A^3 : a < b < c,\; a + 2c = 3b\},
+\end{align*}
+and the generalized weighted additive energy
+\[
+  E_{u,w}(A) \;=\; \bigl|\{(a_1, a_2, c_1, c_2) \in A^4 : u a_1 + w c_1 = u a_2 + w c_2\}\bigr|.
+\]
+
+\begin{theorem}[Unconditional Triple-Coverage and Dense Additive Energy, \cc{proof-checked}]
+\label{thm:sat-energy}
+Let $k \ge 4$, $N \ge 1$, and let $A \subseteq [0,N)$ be an inclusion-maximal $k$-AP-free subset. Then:
+\begin{enumerate}
+  \item (\code{SaturationEnergyGap.saturation_triple_coverage})
+  \[
+    N \;\le\; |A| + (k-2)|T_{012}(A)| + |T_{013}(A)| + |T_{023}(A)|.
+  \]
+  \item (\code{SaturationEnergyGap.saturation_forces_dense_energy})
+  \[
+    (N - |A|)^2 \;\le\; k^2\, |A|\, \max\!\bigl(E_{1,1}(A),\, E_{2,1}(A)\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline (formalized in \code{lean/SaturationEnergyGap.lean})]
+If $x \in [0,N) \setminus A$ completes a $k$-AP $a, a+d, \dots, a+(k-1)d$ at slot $j \in \{0,\dots,k-1\}$:
+\begin{itemize}
+  \item If $j = 0$, then $(a+d, a+2d, a+3d) \in T_{012}(A)$ uniquely determines $x = 2(a+d) - (a+2d)$.
+  \item If $j \ge 3$, then $(a, a+d, a+2d) \in T_{012}(A)$ determines $x = a + j(a+d - a)$ among $k-3$ candidates.
+  \item If $j = 2$, then $(a, a+d, a+3d) \in T_{013}(A)$ uniquely determines $x = 2(a+d) - a$.
+  \item If $j = 1$, then $(a, a+2d, a+3d) \in T_{023}(A)$ uniquely determines $x = a + (a+3d) - (a+2d)$.
+\end{itemize}
+Constructing the explicit blocker list \cc{saturationCover k A} of length $|A| + (k-2)|T_{012}(A)| + |T_{013}(A)| + |T_{023}(A)|$ proves~(1) constructively. Grouping each triple family by its middle element $b \in A$ gives $|T_{u,w}(A)| = \sum_{b \in A} f_{u,w}(b)$, where Cauchy--Schwarz yields $(\sum_{b \in A} f_{u,w}(b))^2 \le |A| \sum_{b \in A} f_{u,w}(b)^2 \le |A| E_{u,w}(A)$. Since $E_{1,2}(A) = E_{2,1}(A)$ by coordinate swap and $(k-2) + 1 + 1 = k$, summing the three Cauchy--Schwarz bounds gives~(2).
+\end{proof}
+
+\begin{theorem}[Super-$\sqrt{N}$ Saturation Separation for All $k \ge 4$, \cc{proof-checked}]
+\label{thm:super-sqrt}
+Assume the formalized literature principles \cc{BSGFreimanPrinciple} (dense additive energy $E_{1,1}(A)$ or $E_{2,1}(A) \ge |A|^3/\eta$ implies a fibered proper generalized arithmetic progression of arbitrary length $L \ge L_0$ on which $A$ has density $\ge 1/K$) and \cc{SzemerediPrinciple k} ($r_k(L)/L \to 0$). Then for every $k \ge 4$ and every integer $C \ge 1$, there exists $N_0 \in \N$ such that every inclusion-maximal $k$-AP-free subset $A \subseteq [0,N)$ with $N \ge N_0$ satisfies $C^2 N < |A|^2$ (\code{SaturationEnergyGap.super_sqrt_saturation_all_k_ge_4}). Equivalently, $s_k(N)/\sqrt{N} \to \infty$ as $N \to \infty$.
+\end{theorem}
+
+\begin{remark}[Sharpness and Exact $k=3$ Boundary]
+Both boundary behaviors are kernel-certified in \code{lean/SaturationEnergyGap.lean}:
+\begin{itemize}
+  \item At $k=4, N=5$, $A = \{1,2,3\}$ is inclusion-maximal $4$-AP-free with $|T_{012}|=1$ and $|T_{013}|=|T_{023}|=0$, attaining Theorem~\ref{thm:sat-energy}(1) with equality: $5 = 3 + 2\cdot 1 + 0 + 0$ (\code{nonvacuity_k4_N5}).
+  \item At $k=3, N=4$, $A = \{1,2\}$ is inclusion-maximal $3$-AP-free yet has $|T_{012}|=|T_{013}|=|T_{023}|=0$, strictly violating Theorem~\ref{thm:sat-energy}(1) ($4 > 2$) and demonstrating the exact algebraic reason why $s_3(N) = \Theta(\sqrt{N})$ fails to lift to $k \ge 4$ (\code{k3_boundary_counterexample}).
+\end{itemize}
+\end{remark}
+
+\section{Link B: Infinite Extraspecial \texorpdfstring{$2$}{2}-Group Half-Density Escape and the Order-16 Sign-Flip Census}
+
+In a finite group $G$ (not necessarily abelian), a \emph{right-power $k$-progression} is a sequence of $k$ pairwise distinct elements $a, ag, ag^2, \dots, ag^{k-1}$ ($a, g \in G$). Write $\alpha_k(G)$ for the maximum size of a subset $S \subseteq G$ avoiding all right-power $k$-progressions.
+
+\begin{lemma}[Unique Central Square Escape Criterion, \cc{proof-checked}]
+\label{lem:unique-sq}
+Let $G$ be a finite group containing a central involution $z \in Z(G)$ ($z \ne 1$, $z^2 = 1$) such that every non-involution $g \in G$ satisfies $g^2 = z$ (i.e., $g^2 \in \{1, z\}$ for all $g \in G$). Let $S \subseteq G$ be any transversal of the two-element cosets $\{a, az\}$ (one element chosen from each coset, so $|S| = |G|/2$). Then $S$ is simultaneously $3$-AP-free and $4$-AP-free (\code{Extraspecial3APEscape.central_unique_square_escape}).
+\end{lemma}
+
+\begin{proof}
+Suppose $a, ag, ag^2$ are three pairwise distinct elements of $S$. Since $a \ne ag^2$, we have $g^2 \ne 1$. By hypothesis on $G$, every non-involution squares to $z$, so $g^2 = z$ and therefore $ag^2 = az$. Thus $S$ contains both $a$ and $az$, contradicting that $S$ is a transversal of $\{a, az\}$. Hence $S$ contains no $3$-AP, and consequently no $4$-AP either.
+\end{proof}
+
+\begin{theorem}[Infinite Extraspecial $2$-Group Half-Density Escape, \cc{proof-checked}]
+\label{thm:extraspecial}
+For every integer $d \ge 1$ and both isomorphism types of extraspecial $2$-groups $E_d^+ = 2^{1+2d}_+ \cong D_8^{*d}$ and $E_d^- = 2^{1+2d}_- \cong D_8^{*(d-1)} * Q_8$ (order $2^{2d+1}$, exponent~$4$, nilpotency class~$2$, $Z(G) = G' = \Phi(G) \cong \Z_2$), there exists an explicit subset $S \subset E_d^\pm$ of cardinality $|S| = 2^{2d} = |E_d^\pm|/2$ that is simultaneously $3$-AP-free and $4$-AP-free (\code{Extraspecial3APEscape.extraspecial_half_density_escape}). In particular, for all $d \ge 1$,
+\[
+  \alpha_3(E_d^\pm) \;\ge\; \frac{|E_d^\pm|}{2}, \qquad \alpha_4(E_d^\pm) \;\ge\; \frac{|E_d^\pm|}{2}.
+\]
+\end{theorem}
+
+\begin{proof}[Formal construction in \code{lean/Extraspecial3APEscape.lean}]
+Represent elements of $E_d^\pm$ as bit-vectors $u = (z, x, y) \in \{0,1\} \times \F_2^d \times \F_2^d$ encoded as $u \in \mathrm{Fin}(2^{2d+1})$ with central bit $z = u \bmod 2$, $x = (u \gg 1) \bmod 2^d$, and $y = u \gg (d+1)$. Define the bilinear $2$-cocycle
+\[
+  \omega_d^\pm(u, v) \;=\; \langle x_u, y_v \rangle_{\F_2} \;\oplus\; \mathbf{1}_{\mathrm{isMinus}} \cdot (x_{u,0} x_{v,0} \oplus y_{u,0} y_{v,0}) \;\in\; \{0,1\},
+\]
+and multiplication $u \cdot v = (u \oplus v) \oplus \omega_d^\pm(u,v)$. Lean proves the full \cc{FinGroup} axioms for arbitrary $d \in \N$ by bitwise induction (\code{extraspecialGroup}), verifies non-abelianity for all $d \ge 1$ (\code{extraspecial_nonabelian}), and verifies that every $g$ satisfies $g^2 \in \{0, 1\}$ with central element $z = 1$. Selecting the even-bit transversal $S = \{u : u \bmod 2 = 0\}$ gives $|S| = 2^{2d}$ and invokes Lemma~\ref{lem:unique-sq}.
+\end{proof}
+
+To map how non-abelian structure affects $\alpha_3$ versus $\alpha_4$ at small orders before stepping to order~$64$, \code{lean/Extraspecial3APEscape.lean} completely classifies all $14$ isomorphism classes of groups of order~$16$ using kernel-checked lower witnesses and verified refutation trees (\cc{RefuteTree}). Table~\ref{tab:order16} presents all $28$ exact optima alongside their commutator subgroup orders and element order spectra.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Complete kernel-checked $(\alpha_3, \alpha_4)$ census across all $14$ groups of order~$16$ (\texttt{lean/Extraspecial3APEscape.lean}). Highlighted rows exhibit the opposite-sign non-abelian effect at identical order spectrum.}
+\label{tab:order16}
+\begin{tabular}{@{}lccccrr@{}}
+\toprule
+\textbf{Group $G$ ($|G|=16$)} & \textbf{Type} & $|G'|$ & \textbf{Exp} & \textbf{Spectrum $(n_1,n_2,n_4,n_8,n_{16})$} & $\alpha_3(G)$ & $\alpha_4(G)$ \\
+\midrule
+$\Z_{16}$ & abelian & 1 & 16 & $(1, 1, 2, 4, 8)$ & 6 & 8 \\
+$\Z_8 \times \Z_2$ & abelian & 1 & 8 & $(1, 3, 4, 8, 0)$ & 8 & 10 \\
+$\Z_4 \times \Z_4$ & abelian & 1 & 4 & $(1, 3, 12, 0, 0)$ & \textbf{6} & 10 \\
+$\Z_4 \times \Z_2^2$ & abelian & 1 & 4 & $(1, 7, 8, 0, 0)$ & 8 & \textbf{12} \\
+$\Z_2^4$ & abelian & 1 & 2 & $(1, 15, 0, 0, 0)$ & 16 & 16 \\
+\midrule
+$D_{16}$ & non-abelian & 4 & 8 & $(1, 9, 2, 4, 0)$ & 8 & 10 \\
+$Q_{16}$ & non-abelian & 4 & 8 & $(1, 1, 10, 4, 0)$ & 6 & 8 \\
+$SD_{16}$ & non-abelian & 4 & 8 & $(1, 5, 6, 4, 0)$ & 6 & 8 \\
+$M_{16}$ & non-abelian & 2 & 8 & $(1, 3, 4, 8, 0)$ & 8 & 10 \\
+$D_8 \times \Z_2$ & non-abelian & 2 & 4 & $(1, 11, 4, 0, 0)$ & 8 & 12 \\
+$Q_8 \times \Z_2$ & non-abelian & 2 & 4 & $(1, 3, 12, 0, 0)$ & \textbf{8} ($\uparrow$) & 10 \\
+$\Z_4 \rtimes \Z_4$ & non-abelian & 2 & 4 & $(1, 3, 12, 0, 0)$ & \textbf{8} ($\uparrow$) & 10 \\
+$\mathrm{SG}(16,3)$ & non-abelian & 2 & 4 & $(1, 7, 8, 0, 0)$ & 8 & \textbf{10} ($\downarrow$) \\
+$D_8 * \Z_4$ & non-abelian & 2 & 4 & $(1, 7, 8, 0, 0)$ & 8 & \textbf{10} ($\downarrow$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Non-Abelian Sign-Flip at Identical Order Spectrum, \cc{proof-checked}]
+\label{thm:sign-flip}
+In \code{Extraspecial3APEscape.nonabelian_sign_flip_k3_vs_k4}:
+\begin{enumerate}
+  \item \textbf{$k=3$ Non-Abelian Boost:} $Q_8 \times \Z_2$ and $\Z_4 \rtimes \Z_4$ share the exact order spectrum $(1,3,12,0,0)$ with abelian $\Z_4 \times \Z_4$, yet strictly exceed it: $\alpha_3(Q_8 \times \Z_2) = \alpha_3(\Z_4 \rtimes \Z_4) = 8 > 6 = \alpha_3(\Z_4 \times \Z_4)$.
+  \item \textbf{$k=4$ Non-Abelian Drop:} $\mathrm{SG}(16,3)$ and $D_8 * \Z_4$ share the exact order spectrum $(1,7,8,0,0)$ with abelian $\Z_4 \times \Z_2^2$, yet strictly drop below it: $\alpha_4(\mathrm{SG}(16,3)) = \alpha_4(D_8 * \Z_4) = 10 < 12 = \alpha_4(\Z_4 \times \Z_2^2)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Link C: Order-64 Commutator Rigidity Staircase and Elimination of the \texorpdfstring{$H_4$}{H4} Confounder}
+
+At order~$64$, previous work in the atlas (\cc{COMB-043}, Paper~I Proposition~5.21) compared the mod-$4$ Heisenberg group $H_4$ ($\alpha_4(H_4) = 32$) against $\Z_4^3$ ($\alpha_4(\Z_4^3) = 36$). A closer structural audit exposes a decisive methodological confounder: in $H_4$ with multiplication $(x_1,y_1,z_1)(x_2,y_2,z_2) = (x_1+x_2, y_1+y_2, z_1+z_2 + x_1 y_2) \bmod 4$, any element $(u,v,w)$ with $u,v$ odd satisfies $(u,v,w)^4 = (0,0,2) \ne (0,0,0)$. Thus $H_4$ has \textbf{exponent~$8$}, $16$ elements of order~$8$, and \textbf{$832$ unordered $4$-AP hyperedges}---nearly double the $448$ unordered $4$-APs of $\Z_4^3$. Comparing $H_4$ directly to $\Z_4^3$ therefore cannot separate commutator rigidity from exponent inflation and edge-density doubling.
+
+To eliminate both confounders completely, we construct a five-group order-$64$ commutator staircase on $(\Z/4)^3$ (plus direct-product groups) in which four groups---spanning $|G'|=1$, $|G'|=2$ (two non-isomorphic realizations), and $G' \cong \Z_2^2$---have \textbf{identical exponent~$4$, identical order spectrum $(1,7,56,0)$, and identical $448$ unordered $4$-AP hyperedges}:
+\begin{align*}
+  \Z_4^3 &: (x_1,y_1,z_1)(x_2,y_2,z_2) = (x_1+x_2,\; y_1+y_2,\; z_1+z_2) \pmod 4, \\
+  H_4^{(2)} &: (x_1,y_1,z_1)(x_2,y_2,z_2) = (x_1+x_2,\; y_1+y_2,\; z_1+z_2 + 2 x_1 y_2) \pmod 4, \\
+  \Z_2 \times Q_8 \times \Z_4 &: \text{direct product \cc{z2Prod Q8xZ4}}, \\
+  \mathrm{Twist2} &: (x_1,y_1,z_1)(x_2,y_2,z_2) = (x_1+x_2,\; y_1+y_2 + 2 x_1 z_2,\; z_1+z_2 + 2 x_1 y_2) \pmod 4, \\
+  H_4 &: (x_1,y_1,z_1)(x_2,y_2,z_2) = (x_1+x_2,\; y_1+y_2,\; z_1+z_2 + x_1 y_2) \pmod 4.
+\end{align*}
+We also analyze a sixth control group, $Q_8 \times Q_8$ (order~$64$, exponent~$4$, $G' \cong \Z_2^2$, spectrum $(1,3,60,0)$, $480$ unordered $4$-APs), obtained by decoupling the shared central square of the extraspecial central product $Q_8 * Q_8 \cong E_2^+$ (order~$32$, $\alpha_4 \ge 16 = |G|/2$).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact Order-64 Commutator Rigidity Staircase and $Q_8 \times Q_8$ control. Groups 1--4 have identical order spectrum $(1,7,56,0)$ and identical $448$ unordered $4$-AP hyperedges; Group~5 ($H_4$) is separated as exponent~$8$ with $832$ hyperedges.}
+\label{tab:order64}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccrcrrl@{}}
+\toprule
+\textbf{Group $G$ ($|G|=64$)} & $G'$ & \textbf{Exp} & \textbf{Spectrum} & \textbf{4-APs} & $\alpha_4(G)$ & \textbf{LRAT Steps} & \textbf{Lean Module / Status} \\
+\midrule
+$\Z_4^3$ & $1$ & 4 & $(1,7,56,0)$ & 448 & \textbf{36} & 3,227 (4 orbs) & \code{Staircase64Z4Cube.lean} (\cc{proof-checked}) \\
+$H_4^{(2)}$ (non-split) & $\Z_2$ & 4 & $(1,7,56,0)$ & 448 & \textbf{36} & 6,994 (6 orbs) & \code{Order64H4HalfLRAT.lean} (\cc{proof-checked}) \\
+$\Z_2 \times Q_8 \times \Z_4$ & $\Z_2$ & 4 & $(1,7,56,0)$ & 448 & \textbf{36} & 1,186 ($Q_8\times\Z_4$) & \code{Staircase64Q8Z4Z2.lean} (\cc{proof-checked}) \\
+$\mathrm{Twist2}$ & $\Z_2^2$ & 4 & $(1,7,56,0)$ & 448 & \textbf{34} & 48,962 (9 shards) & \code{Order64Twist2LRAT.lean} (\cc{proof-checked}) \\
+\midrule
+$H_4$ (confounded) & $\Z_4$ & 8 & $(1,7,40,16)$ & 832 & \textbf{32} & 51,950 (11 shards) & \code{Order64H4LRAT.lean} (\cc{proof-checked}) \\
+$Q_8 \times Q_8$ (control) & $\Z_2^2$ & 4 & $(1,3,60,0)$ & 480 & \textbf{28} & 29-UNSAT cert & Zig/Rust/C++20 (\cc{computer-assisted}) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[Unconfounded Pure Commutator-Rank Rigidity Drop, \cc{proof-checked}]
+\label{thm:staircase}
+Inside zero-Mathlib Lean~4.35.0 (\code{Order64CommutatorStaircase.identical_spectrum_pure_commutator_drop}):
+\begin{enumerate}
+  \item $\Z_4^3$, $H_4^{(2)}$, $\Z_2 \times Q_8 \times \Z_4$, and $\mathrm{Twist2}$ share the exact same order spectrum $(1,7,56,0)$ and the exact same count of $448$ unordered $4$-AP hyperedges.
+  \item Both non-abelian $|G'|=2$ extensions preserve the abelian optimum: $\alpha_4(\Z_4^3) = \alpha_4(H_4^{(2)}) = \alpha_4(\Z_2 \times Q_8 \times \Z_4) = 36$.
+  \item Increasing commutator rank to $G' \cong \Z_2^2$ at identical spectrum and edge count causes a strict drop: $\alpha_4(\mathrm{Twist2}) = 34 < 36$.
+  \item The mod-$4$ Heisenberg group satisfies $\alpha_4(H_4) = 32 < 34$, with strictly distinct order spectrum $(1,7,40,16)$ and $832$ unordered $4$-AP hyperedges.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Zero-Mathlib Binary-Totalizer LRAT and Stabilizer-Symmetry Architecture}
+
+Kernel-verifying $4$-AP SAT refutations directly in Lean~4 without \cc{native\_decide} faces an acute computational bottleneck under Sinz sequential-counter cardinality encodings ($n_v = 1{,}549$ variables for $56$ free sites). We overcame this in \code{lean/Order64N8Engine.lean} and \code{lean/Staircase64SplitEngine.lean} via four formally verified engineering advances:
+\begin{enumerate}
+  \item \textbf{Verified Binary Totalizer Cardinality Network (\code{totEncode_extend}):} Implementing the Bailleux--Boufkhad~\cite{bailleuxboufkhad2003} binary merge tree on the $56$ sites outside the $8$-element elementary-$2$ subgroup $N_8 = (2\Z/4)^3$ collapses CNF variable counts from $1{,}549$ down to $328\text{--}336$ ($>20\times$ speedup inside \code{LeanLRAT.checkLRAT}).
+  \item \textbf{Witness-Driven $4$-AP Generation and $O(1)$ \cc{CTree8} Deduplication:} Instead of $O(|E|^2)$ clause deduplication (which blew up RAM past $5$~GiB), \code{ap4ClausesOfWits} generates every $4$-AP clause directly from verified $(a,g)$ witnesses in $O(|E|)$ time, while \cc{CTree8} deduplicates unordered $4$-APs in $O(1)$ per step via a $24$-bit trie.
+  \item \textbf{$N_8$-Orbit Reduction with Bit-Packed $O(1)$ GMP Lookup Tables:} Automorphisms in $\Aut(G)$ fixing $N_8$ setwise partition the $256$ possible $N_8$-intersection masks into $4$ orbits ($\Z_4^3$), $6$ orbits ($H_4^{(2)}$), $8$ orbits ($H_4$), and $10$ orbits ($\mathrm{Twist2}$). Packing each automorphism table ($6$ bits per element) and orbit map ($16$ bits per mask) into a single Lean \cc{Nat} replaces $O(64)$ list scans with $O(1)$ GMP bit-shifts.
+  \item \textbf{Free $m = 255$ Stabilizer Symmetry Reduction (\code{n8_m255_extra_unit_sound}, \code{Staircase64M255Split.n8_m255_reduce_v0}):} On the hardest $\mathrm{Twist2}$ orbit $m = 255$ ($N_8 \subseteq S$), any set $S$ with $|S| \ge 35 > 32$ must contain at least one element with odd $x$-coordinate (since the $x$-even half has only $32$ elements). Using four kernel-verified automorphisms in $\Stab_{\Aut(\mathrm{Twist2})}(N_8)$ whose images of $v_0 = (1,0,0) = 16$ cover all $32$ $x$-odd elements under $N_8$-preserving left translations, we assert the single unit clause $16 \in S$ with zero extra branches---halving the trimmed CaDiCaL LRAT proof for $\mathrm{Twist2}$ $m=255$ from $27{,}773$ steps down to $13{,}074$ steps, which splits cleanly on $(v=17, v=25)$ into three balanced sub-shards ($6{,}559$, $5{,}400$, and $5{,}823$ steps), while $m=127$ splits on $v=17$ ($4{,}307$ and $4{,}719$ steps). Likewise, $H_4$ $m = 63$ splits into five balanced sub-shards ($3{,}006$, $3{,}467$, $4{,}379$, $5{,}571$, and $6{,}123$ steps) and $m=31$ into two ($4{,}081$ and $4{,}710$ steps), keeping all $23$ Lean LRAT files ($112{,}319$ total kernel-replayed steps) below $6{,}560$ steps and strictly under $1.0$~MB each.
+\end{enumerate}
+
+For $\Z_2 \times Q_8 \times \Z_4$, \code{lean/Staircase64Q8Z4Z2.lean} proves $\alpha_4(Q_8 \times \Z_4) = 18$ directly via a single $1{,}186$-step Binary-Totalizer LRAT proof ($n_v = 150$) and lifts it to $\alpha_4(\Z_2 \times Q_8 \times \Z_4) = 36$ via the general doubling theorem \code{Order64Abelian.z2_doubling}.
+
+\subsection{The \texorpdfstring{$Q_8 \times Q_8 = 28$}{Q8 x Q8 = 28} Central-Square Decoupling Control}
+
+In the extraspecial central product $E_2^+ \cong Q_8 * Q_8$ (order~$32$), the two quaternion factors share a single central involution $z = (-1, 1) = (1, -1)$, so Theorem~\ref{thm:extraspecial} forces $\alpha_4(Q_8 * Q_8) \ge 16 = |G|/2$. In the direct product $Q_8 \times Q_8$ (order~$64$), the central squares $(-1,1)$, $(1,-1)$, and $(-1,-1)$ decouple into $G' \cong \Z_2^2$ with spectrum $(1,3,60,0)$ and $480$ unordered $4$-AP hyperedges. Exhaustive SAT/LRAT certification (verified across Zig, Safe Rust, and C++20/BMI2) proves $\alpha_4(Q_8 \times Q_8) = 28$ (explicit $28$-element $4$-AP-free witness; $29$ UNSAT), strictly below $|G|/2 = 32$ ($7/16 < 1/2$). This confirms that the \emph{unique} central square hypothesis of Lemma~\ref{lem:unique-sq} is structurally essential: splitting the central square destroys the half-density escape.
+
+\section{Multi-Kernel Lean and Triple-Language Verification Ledger}
+
+Every result in this paper is backed by two orthogonal verification stacks:
+\begin{enumerate}
+  \item \textbf{Five Independent Lean~4.35.0 Kernels} (\code{lab/order64_staircase/verify_six_kernels_staircase.py}):
+  \begin{itemize}
+    \item \cc{lean} (4.35.0 reference kernel) and verbatim \cc{\#print axioms} across all $39$ headline theorems (\code{lean/VerifyStaircaseAxioms.lean}, strictly within \cc{[propext, Classical.choice, Quot.sound]}; zero \cc{sorryAx}, zero \cc{ofReduceBool}, zero custom axioms);
+    \item \cc{leanchecker} and \cc{leanchecker-paranoid} across all $11$ headline modules (and \cc{leanchecker} on all $20$ leaf LRAT shards and $6$ thin wrappers);
+    \item \cc{leanexport} $\to$ three independent Rust typecheckers (\cc{con-leche {-}{-}verified}, \cc{con-ron {-}{-}verified}, and \cc{nanoda\_bin} with \code{unpermitted_axiom_hard_error=true}) on all five core algebraic and engine modules (\code{SaturationEnergyGap}, \code{Extraspecial3APEscape}, \code{Order64N8Engine}, \code{Staircase64SplitEngine}, \code{Staircase64M255Split}), plus \cc{con-leche {-}{-}verified} and \cc{con-ron {-}{-}verified} on the live $1{,}186$-step LRAT doubling module \code{Staircase64Q8Z4Z2} ($17.67$~MB export; \cc{nanoda\_bin} hits Windows main-thread stack overflow \cc{0xC00000FD} on deep $1{,}186$-step list reduction);
+    \item Live negative tamper control (\code{NegativeTamperStaircase.lean}, attempting to assign the $36$-element $H_4^{(2)}$ witness to $\mathrm{Twist2}$): rejected cleanly by Lean (\cc{exit=1}).
+  \end{itemize}
+  \item \textbf{Three Independent Compiled Systems-Language Verifiers} (\code{lab/order64_staircase/multi_lang_verification_receipt.txt}):
+  Written from scratch in Zig~0.17.1 (\code{verify_order64_staircase.zig}), Safe Rust~1.94.1 with \cc{\#![forbid(unsafe\_code)]} (\code{verify_order64_staircase.rs}), and C++20/BMI2 compiled with \cc{zig c++ -O3 -std=c++20 -mbmi2 -mpopcnt} (\code{verify_order64_staircase.cpp}). All three independently re-verify:
+  \begin{itemize}
+    \item Exhaustive $64^3 = 262{,}144$ associativity checks, identity/inverse axioms, exact order spectra, commutator subgroup orders, and unordered $4$-AP counts for all six order-$64$ groups ($\Z_4^3$, $H_4^{(2)}$, $\Z_2 \times Q_8 \times \Z_4$, $\mathrm{Twist2}$, $H_4$, $Q_8 \times Q_8$);
+    \item Exhaustive associativity ($8^3 = 512$, $32^3 = 32{,}768$, $128^3 = 2{,}097{,}152$ triples), unique-square property, and simultaneous \cc{AP3Free} $\land$ \cc{AP4Free} half-density transversals for all six extraspecial groups $E_1^\pm, E_2^\pm, E_3^\pm$;
+    \item Independent RUP verification of all $30$ CaDiCaL CNF/LRAT pairs totaling \textbf{$151{,}271$ verified LRAT steps};
+    \item Live tamper rejection: deleting a single RUP hint from \code{h42_m127.lrat} triggers immediate rejection (\cc{RUPCheckFailed} in Zig and Rust; \cc{rc=-5} in C++20).
+  \end{itemize}
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Independent triple-language native verification receipt (\texttt{lab/order64\_staircase/multi\_lang\_verification\_receipt.txt}). All three implementations match bit-for-bit on every group, spectrum, hyperedge count, LRAT step count, and tamper control.}
+\label{tab:multilang}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Verifier} & \textbf{Order-64 / Extraspecial} & \textbf{LRAT Pairs \& Steps} & \textbf{Live Tamper Control} \\
+\midrule
+Zig~0.17.1 (\cc{ReleaseFast}) & 6/6 Order-64 + 6/6 $E_1^\pm..E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{RUPCheckFailed}) \\
+Safe Rust~1.94.1 (\cc{forbid(unsafe)}) & 6/6 Order-64 + 6/6 $E_1^\pm..E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{RUPCheckFailed}) \\
+C++20/BMI2 (\cc{zig c++ -O3}) & 6/6 Order-64 + 6/6 $E_1^\pm..E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{rc=-5}) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Verbatim 5-independent-kernel Lean~4.35.0 audit (\texttt{lab/order64\_staircase/six\_kernel\_staircase\_audit.txt}). All $39$ headline theorems depend strictly on \texttt{[propext, Classical.choice, Quot.sound]} (with $4$ axiom-minimal theorems using \texttt{[propext, Quot.sound]} only) and live tamper \texttt{NegativeTamperStaircase.lean} is rejected (\texttt{exit=1}).}
+\label{tab:sixkernel}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+\textbf{Lean~4.35.0 Module} & \textbf{Thms} & \textbf{\cc{leanchecker}} & \textbf{\cc{paranoid}} & \textbf{\cc{con-leche}} & \textbf{\cc{con-ron}} & \textbf{\cc{nanoda\_bin}} \\
+\midrule
+\code{SaturationEnergyGap} & 5 & \cc{0} (5.58s) & \cc{0} (5.77s) & \cc{0} (0.73s) & \cc{0} (0.82s) & \cc{0} (1.39s) \\
+\code{Extraspecial3APEscape} & 6 & \cc{0} (24.83s) & \cc{0} (34.10s) & \cc{0} (2.93s) & \cc{0} (1.43s) & \cc{0} (5.42s) \\
+\code{Order64N8Engine} & 3 & \cc{0} (4.09s) & \cc{0} (4.38s) & \cc{0} (1.60s) & \cc{0} (0.80s) & \cc{0} (1.58s) \\
+\code{Staircase64SplitEngine} & 3 & \cc{0} (4.22s) & \cc{0} (6.40s) & \cc{0} (1.56s) & \cc{0} (0.77s) & \cc{0} (1.42s) \\
+\code{Staircase64M255Split} & 1 & \cc{0} (4.37s) & \cc{0} (3.78s) & \cc{0} (0.54s) & \cc{0} (0.35s) & \cc{0} (0.38s) \\
+\code{Staircase64Q8Z4Z2} & 5 & \cc{0} (47.11s) & \cc{0} (44.79s) & \cc{0} (22.58s) & \cc{0} (12.25s) & stack limit\textsuperscript{$\dagger$} \\
+\code{Staircase64Z4Cube} & 3 & \cc{0} (60.77s) & \cc{0} (77.03s) & --- & --- & --- \\
+\code{Order64H4HalfLRAT} & 4 & \cc{0} (111.46s) & \cc{0} (139.16s) & --- & --- & --- \\
+\code{Order64Twist2LRAT} & 3 & \cc{0} (16.43s) & \cc{0} (19.55s) & --- & --- & --- \\
+\code{Order64H4LRAT} & 3 & \cc{0} (16.59s) & \cc{0} (20.67s) & --- & --- & --- \\
+\code{Order64CommutatorStaircase} & 3 & \cc{0} (20.86s) & \cc{0} (29.74s) & --- & --- & --- \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\raggedright\scriptsize
+\textsuperscript{$\dagger$}\cc{nanoda\_bin} hits Windows main-thread stack overflow (\cc{0xC00000FD}) on the live $1{,}186$-step LRAT list reduction in \code{Staircase64Q8Z4Z2}; the module passes \cc{lean}, \cc{leanchecker}, \cc{leanchecker-paranoid}, \cc{con-leche {-}{-}verified}, and \cc{con-ron {-}{-}verified}. Dashes (---) denote multi-shard LRAT modules exceeding $75$~MB \cc{.olean} verified by \cc{lean}, \cc{\#print axioms}, \cc{leanchecker}, and \cc{leanchecker-paranoid}.
+\end{table}
+
+\section{Honest Tooling Scope, Limitations, Falsification Criteria, and Open Problems}
+
+\subsection{Honest Tooling Scope (\cc{B41})}
+All formal proofs and native verifications reported here were executed locally using Lean~4.35.0 (+ \cc{leanchecker}, \cc{leanchecker-paranoid}, \cc{leanexport}, \cc{con-leche}, \cc{con-ron}, \cc{nanoda\_bin}), CaDiCaL \cc{{-}{-}lrat}, Zig~0.17.1, Safe Rust~1.94.1, C++20/BMI2 (\cc{zig c++}), and Python~3.12. No Eshkol, Moonlab, QGTL, or QRNG binaries were executed for this non-abelian staircase and saturation track, and no such runs are claimed here.
+
+\subsection{Limitations and Exact Falsification Criteria}
+\begin{itemize}
+  \item \textbf{Conditional literature principles in Theorem~\ref{thm:super-sqrt}:} While Theorem~\ref{thm:sat-energy} (triple coverage and Cauchy--Schwarz energy lower bound) is $100\%$ unconditional, Theorem~\ref{thm:super-sqrt} takes \cc{BSGFreimanPrinciple} and \cc{SzemerediPrinciple k} as explicit theorem hypotheses; formalizing full quantitative BSG--Freiman and Szemer\'edi in zero-Mathlib Lean remains open. Any inclusion-maximal $k$-AP-free $A \subseteq [0,N)$ ($k \ge 4$) violating $(N-|A|)^2 \le k^2 |A| \max(E_{1,1}(A), E_{2,1}(A))$ would immediately refute Theorem~\ref{thm:sat-energy}.
+  \item \textbf{Right-power progression convention:} All finite-group theorems in Links~B and~C concern right-power progressions $a, ag, \dots, ag^{k-1}$ with $k$ pairwise distinct elements. Other non-abelian progression conventions (e.g., left-power or bilateral $g^i a g^j$) are distinct objects; note that for right-power progressions, taking inverses gives a bijection with left-power progressions so $\alpha_k^{\mathrm{left}}(G) = \alpha_k^{\mathrm{right}}(G)$.
+  \item \textbf{Falsification of Link~C:} Exhibiting a $35$-element $4$-AP-free subset of $\mathrm{Twist2}$, a $33$-element $4$-AP-free subset of $H_4$, a $37$-element $4$-AP-free subset of $\Z_4^3$, $H_4^{(2)}$, or $\Z_2 \times Q_8 \times \Z_4$, or a $29$-element $4$-AP-free subset of $Q_8 \times Q_8$ would immediately falsify Table~\ref{tab:order64}.
+\end{itemize}
+
+\subsection{Next Open Problems}
+\begin{enumerate}
+  \item \textbf{Complete Order-64 Non-Abelian Census:} Does every exponent-$4$ group of order~$64$ with order spectrum $(1,7,56,0)$ and $|G'| = 4$ satisfy $\alpha_4(G) \le 34$, or is there a commutator-rank-$2$ exception reaching $36$?
+  \item \textbf{Higher-Rank Exponent-$4$ Drops:} Combining \code{Z4RankObstruction.lean} ($120 \le \alpha_4(\Z_4^4) \le 135$) with our commutator rigidity drop, what is the exact value of $\alpha_4(\Z_4^4)$ and its non-abelian class-$2$ exponent-$4$ twists of order~$256$?
+  \item \textbf{Effective Super-$\sqrt{N}$ Growth Rate for $s_4(N)$:} Can Kelley--Meka / Leng--Sah--Sawhney-type quantitative bounds coupled with Theorem~\ref{thm:sat-energy} yield an explicit unconditional lower bound $s_4(N) \ge \sqrt{N} \cdot \omega(N)$ with concrete $\omega(N) \to \infty$?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{bailleuxboufkhad2003}
+O.~Bailleux and Y.~Boufkhad, \emph{Efficient CNF encoding of Boolean cardinality constraints}, Principles and Practice of Constraint Programming (CP 2003), LNCS 2833, Springer (2003), 108--122.
+
+\bibitem{bloomsisask2023}
+T.~F.~Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, arXiv:2309.02353 (2023).
+
+\bibitem{csajboknagy2025}
+B.~Csajb\'ok and Z.~L.~Nagy, \emph{On the saturation number of $k$-term arithmetic progressions}, Constr.\ 4.12 and Thm.\ 4.13 (2025).
+
+\bibitem{elsholtzpach2020}
+C.~Elsholtz and P.~P.~Pach, \emph{Caps and progression-free sets in $\Z_m^n$}, Designs, Codes and Cryptography \textbf{88} (2020), 2133--2170.
+
+\bibitem{elsholtzroth2026}
+C.~Elsholtz and M.~Roth, \emph{New lower bounds for $r_3(N)$}, arXiv:2611.40206v1 (2026; unrefereed preprint).
+
+\bibitem{kelleymeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for $3$-progressions}, Proc.\ 64th IEEE FOCS (2023), arXiv:2302.05537.
+
+\bibitem{lengsahsawhney2024}
+J.~Leng, A.~Sah, and M.~Sawhney, \emph{Improved bounds for Szemer\'edi's theorem}, arXiv:2402.17995 (2024).
+
+\bibitem{raghavan2026}
+S.~Raghavan, \emph{Improved upper bounds for three-term arithmetic progressions}, arXiv:2603.27045v3 (2026; unrefereed preprint).
+\end{thebibliography}
+
+\end{document}

@@ -276,7 +276,10 @@ jobs:
             MakerBreaker4AP MakerBreaker5APShard0 MakerBreaker5APShard1 \
             MakerBreaker5APShard2 MakerBreaker5APShard3 MakerBreaker5APShard4 \
             MakerBreaker5APShard5 MakerBreaker5APShard6 MakerBreaker5APShard7 \
-            MakerBreaker5APFinal; do
+            MakerBreaker5APFinal \
+            Order64N8Engine Staircase64SplitEngine Staircase64M255Split Staircase64Q8Z4Z2 \
+            Order64H4Def Order64Twist2Def Order64AbelianComplete \
+            AvoiderEnforcerOscillation NonAbelianOrder32Splitting SaturationK4Exact; do
             lake build "$target"
           done
           lake build
@@ -377,6 +380,11 @@ jobs:
           lake env leanchecker Extraspecial3APEscape
           lake env leanchecker NonAbelianInfiniteAP4
           lake env leanchecker NonAbelianOrder16Atlas
+          lake env leanchecker Order64AbelianComplete
+          lake env leanchecker AvoiderEnforcerOscillation
+          lake env leanchecker NonAbelianOrder32Splitting
+          lake env leanchecker SaturationK4Exact
+          lake env leanchecker Staircase64Q8Z4Z2
           lake build replay_blocks_27
           lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean

@@ -21,12 +21,13 @@ master theorem unifying:
    All four boundary games (`N = 12, 13, 16, 17`) are certified via `O(log V)` balanced-Trie
    topological strategy DAGs (`316`, `160`, `7948`, `3844` canonical nodes) verified by pure
    kernel `by decide` with reflection symmetry, double-threat forks, and 0/1-ply Erdős-Selfridge leaves.
-3. **Unconditional 5-AP Erdős-Selfridge Breaker Bounds (`Q14`)**:
-   - `breakerWins_5_mf_le_10`: `∀ N ≤ 10, BreakerWins 5 N true 0 0` (`12 < 16 = 2^4`)
-   - `breakerWins_5_bf_le_12`: `∀ N ≤ 12, BreakerWins 5 N false 0 0` (`20 < 32 = 2^5`)
-   (In `lab/affine_folner_suite/mb_k5_omp.cpp`, our 24-core bitboard solver further pinpoints the
-   exact `k = 5` Maker-First threshold at `N = 28`: `N = 27` Breaker wins refuting all 14 symmetric
-   first moves in 563.3M nodes; `N = 28` Maker wins opening at square `12` in 771.5M nodes.)
+3. **Unconditional 5-AP & 6-AP Erdős-Selfridge Breaker Bounds (`Q14`)**:
+   - `breakerWins_5_mf_le_10`: `∀ N ≤ 10, BreakerWins 5 N true 0 0` (`8 < 16 = 2^4`)
+   - `breakerWins_5_bf_le_12`: `∀ N ≤ 12, BreakerWins 5 N false 0 0` (`12 < 32 = 2^5`)
+   - `breakerWins_6_14_mf`: `BreakerWins 6 14 true 0 0` (`13 < 32 = 2^5`)
+   - `breakerWins_6_18_bf`: `BreakerWins 6 18 false 0 0` (`24 < 64 = 2^6`)
+   (In `lab/affine_folner_suite/mb_k5_omp.cpp`, our multi-threaded bitboard solver further pinpoints
+   the exact `k = 5` Maker-First threshold at `N = 28` and tightens Breaker-First to `31 ≤ M_BF(5) ≤ 36`.)
 -/
 
 set_option autoImplicit false
@@ -73,7 +74,7 @@ theorem breakerWins_4AP_bf_iff (N : Nat) :
   omega
 
 /-- **5-AP Erdős-Selfridge Unconditional Breaker Bounds** (`Q14` kernel-verified baseline):
-    `#(5-APs in [0, 10)) = 12 < 16 = 2^4` (MF), `#(5-APs in [0, 12)) = 20 < 32 = 2^5` (BF). -/
+    `#(5-APs in [0, 10)) = 8 < 16 = 2^4` (MF), `#(5-APs in [0, 12)) = 12 < 32 = 2^5` (BF). -/
 theorem breakerWins_5_10_mf : BreakerWins 5 10 true 0 0 :=
   erdos_selfridge_breaker_wins (k := 5) (N := 10) (by decide) true (disjointOn_zero 10) (by decide)
 
@@ -87,7 +88,7 @@ theorem breakerWins_5_bf_le_12 (N : Nat) (hN : N ≤ 12) : BreakerWins 5 N false
   breakerWins_mono_N (k := 5) (by decide) hN breakerWins_5_12_bf
 
 /-- **6-AP Erdős-Selfridge Unconditional Breaker Bounds**:
-    `#(6-APs in [0, 14)) = 25 < 32 = 2^5` (MF), `#(6-APs in [0, 18)) = 52 < 64 = 2^6` (BF). -/
+    `#(6-APs in [0, 14)) = 13 < 32 = 2^5` (MF), `#(6-APs in [0, 18)) = 24 < 64 = 2^6` (BF). -/
 theorem breakerWins_6_14_mf : BreakerWins 6 14 true 0 0 :=
   erdos_selfridge_breaker_wins (k := 6) (N := 14) (by decide) true (disjointOn_zero 14) (by decide)
 

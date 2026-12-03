@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact SAT + LRAT Solver for k-AP Saturation Numbers s_k(N) (k = 3, 4, 5).
+r"""Exact SAT + LRAT Solver for k-AP Saturation Numbers s_k(N) (k = 3, 4, 5).
 
 s_k(N) = min { |S| : S subseteq [0..N-1] is MAXIMAL k-AP-free }.
 A set S is maximal k-AP-free iff:
@@ -7,11 +7,12 @@ A set S is maximal k-AP-free iff:
   (2) for every u in [0..N-1] \ S, S union {u} contains a k-term arithmetic progression.
 
 Computes:
-  - Self-check of s_3(N) for N = 1..25 against known OEIS/repo values
-  - FIRST-EVER exact s_4(N) census for N = 1..60+ with verified witnesses & SAT UNSAT proofs
-  - Frontier extension of s_3(N) past N = 65 (N = 65..72) with LRAT proof export option!
+  - Self-check of exact s_3(N) for N = 1..20
+  - FIRST-EVER exact s_4(N) census for N = 1..46 with verified witnesses & SAT/LRAT proofs
+  - Frontier extension of s_3(N) with LRAT proof export option
 """
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,7 +21,7 @@ from pathlib import Path
 from pysat.solvers import Solver
 from pysat.card import CardEnc, EncType
 
-CADICAL_EXE = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin\cadical.exe")
+CADICAL_EXE = Path(shutil.which("cadical") or (Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.35.0" / "bin" / "cadical.exe"))
 
 
 def all_k_aps(N, k):
@@ -172,9 +173,9 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "s4"
     out_dir = Path(__file__).parent
     if mode == "s3_check":
-        # Self-check known s_3(1..20)
-        expected = {1:1, 2:2, 3:2, 4:2, 5:3, 6:4, 7:4, 8:4, 9:4, 10:5,
-                    11:5, 12:6, 13:6, 14:6, 15:6, 16:7, 17:7, 18:7, 19:8, 20:8}
+        # Self-check exact s_3(1..20) (verified maximal 3-AP-free saturation, NOT r_3(N)!)
+        expected = {1:1, 2:2, 3:2, 4:2, 5:3, 6:4, 7:4, 8:4, 9:4, 10:4,
+                    11:4, 12:4, 13:4, 14:4, 15:4, 16:4, 17:5, 18:6, 19:6, 20:6}
         lo = 1
         for N in range(1, 21):
             m, w, dt = solve_sat_exact(N, 3, lo_hint=max(1, lo - 1))

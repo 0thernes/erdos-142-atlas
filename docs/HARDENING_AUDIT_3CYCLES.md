@@ -1,0 +1,133 @@
+# Three-Cycle Hardening Audit — The Affine–Følner Chain (`erdos-142-atlas`)
+
+- **Author:** Alexander Stephen Donahue (`0_0@0thernes.art`, ORCID `0009-0006-8168-9648`)
+- **Affiliation:** Independent Researcher, Spokane, WA, USA (Research Brand: `0thernes`)
+- **Audit Date:** December 2, 2026
+- **Standards Applied (Read-Only Reference):**
+  - Build Standard v1.2.0 (`A01–A45`, `B01–B45`, R1–R8, 10 finding classes)
+  - Defensible Independent AI Research Playbook v1.3 (6-Layer Verification Bar, Legal Hygiene, Palomar Readiness)
+  - Erdős #142 Atlas Evidence Discipline (9 labels: `verified`, `proof-checked`, `paper-only`, `computer-assisted`, `conjecture`, `speculation`, `reported`, `derived`, `unverified`; 10 classes: `bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`)
+
+---
+
+## Index & Table of Contents
+
+1. [Scope & Artifact Inventory](#1-scope--artifact-inventory)
+2. [Cycle 1 — Structural, Legal Hygiene, Axiom & Symbol-Parity Audit](#2-cycle-1--structural-legal-hygiene-axiom--symbol-parity-audit)
+3. [Cycle 2 — Dual-Kernel, Live Negative Tamper & 6-Language Verification Audit](#3-cycle-2--dual-kernel-live-negative-tamper--6-language-verification-audit)
+4. [Cycle 3 — Epistemic Boundaries, Multi-Agent Workspace Hygiene & Open Frontier Audit](#4-cycle-3--epistemic-boundaries-multi-agent-workspace-hygiene--open-frontier-audit)
+5. [Master 10-Class Findings Register (`AF-H01`–`AF-H18`)](#5-master-10-class-findings-register-af-h01af-h18)
+6. [Verbatim Verification Receipts](#6-verbatim-verification-receipts)
+
+---
+
+## 1. Scope & Artifact Inventory
+
+> **Explicit Epistemic Boundary:** Nothing in the Affine–Følner Chain solves Erdős Problem #142 (`$10,000`, open) or improves the asymptotic upper/lower bounds on $r_k(N)$ (currently Raghavan 2026 exponent $1/6$ upper and Behrend/EHPS/Elsholtz–Roth lower). This chain resolves five concrete, interconnected structural subproblems on $H_k(N)$ and $H_4(G)$.
+
+| Scope Group | Artifact Paths | Verification Tier |
+|---|---|---|
+| **Link I (Exact `SA_1` all-$k$ & Q6 `6/13`)** | `lean/SA2ExactLimit.lean`, `lean/SAHierarchyExact.lean`, `lab/affine_folner_suite/certs/sa2_*.json` | `proof-checked` + `verified` |
+| **Link II (Universal Rook Law, `SA_2(H_4)=21/34`, `SA_2(H_5)=52/73`, `SA_3(H_3) \le 8/19`)** | `lean/RookFolnerSA.lean`, `lab/affine_folner_suite/verify_rook_folner.esk`, `eshkol_rook_folner_receipt.txt` | `proof-checked` + `verified` |
+| **Link III (`k`-AP Erdős–Selfridge, `4`-AP `MF=13/BF=17`, `5`-AP `MF=28`, `M_BF(5) \le 36`)** | `lean/ErdosSelfridgeKAP.lean`, `lean/MakerBreaker4AP_{MF,BF17,BF16_Data,BF16_A,BF16_B,BF16}.lean`, `lean/MakerBreakerKAPMaster.lean`, `lab/affine_folner_suite/mb_k5_omp.cpp`, `certs/mb_k4_*.json` | `proof-checked` (`k=4`, ES) + `computer-assisted` (`k=5`) |
+| **Link IV (Infinite $D_{2n}$, $Q_{4n}$ Caps & Order-64 $D_{64}=26, Q_{64}=24$)** | `lean/NonAbelianInfiniteAP4.lean`, `lab/affine_folner_suite/certs/order64/q64_z32_anti/*` | `proof-checked` + `verified` |
+| **Link V (Independent Pure-Kernel SAT/LRAT $\alpha_4(\Z_8^2)=28$)** | `lean/Order64_Z8xZ8_LRAT_{Data,Certs,}.lean`, `lab/affine_folner_suite/certs/order64/z8x8/*` | `proof-checked` + `verified` |
+| **6-Language Independent Verifiers & Tamper Suite** | `lab/affine_folner_suite/{rust_verifier,zig_verifier,verify_rook_folner.esk,test_suite.py,verification_manifest.json}` | `verified` |
+| **AMS-LaTeX Monograph & Clean-Room Bundle** | `papers/affine-folner-chain/{main.tex,refs.bib,README.md,dist/Donahue_2026_erdos142_affine_folner_chain.pdf,dist/arxiv_submission.tar.gz,dist/SHA256SUMS}` | `verified` |
+
+---
+
+## 2. Cycle 1 — Structural, Legal Hygiene, Axiom & Symbol-Parity Audit
+
+### Checks Executed
+1. **Legal Hygiene Scan (Playbook v1.3):** Automated case-insensitive scan across all 43 tracked source/doc/LaTeX files (`15` Lean modules, `lab/affine_folner_suite/`, `papers/affine-folner-chain/`) plus full extracted text of `main.pdf` (`31,430` characters): **0 occurrences of `"0thernes LLC"`**. Canonical affiliation `Independent Researcher, Spokane, WA, USA` and ORCID `0009-0006-8168-9648` verified across headers, metadata, and monograph.
+2. **Mechanical Lean Symbol & Constant Parity Audit:** Cross-checked all 26 dotted identifiers and file citations in `papers/affine-folner-chain/main.tex` against `lean/*.lean` and ran live `#print axioms` on every theorem in Table 2.
+3. **Word-Boundary Zero-Escape Proof Audit:** Stripped Lean block/line comments (`/- ... -/`, `-- ...`) across all 15 modules and scanned for `\bsorry\b`, `\badmit\b`, `\bnative_decide\b`, `^\s*axiom\b`: **0 matches**.
+4. **LaTeX Typography, Visual QA & Clean-Room Packaging:** Eliminated every Tectonic error and overfull `\hbox` warning (`0` warnings, `0` overfull/underfull boxes), rendered and visually inspected all **10/10 PDF pages** via `pypdfium2`, fixed 5 visual polish items (title balance, nested parens in Prop. 4.3, Table 3 row spacing, orphan reference 1 moved cleanly to Page 10, `howpublished = {arXiv:...}` added to all 6 `@misc` preprints), removed temporary `build/`, and verified clean-room extraction + Tectonic recompile of `dist/arxiv_submission.tar.gz` (`EXIT=0`, `0` warnings).
+5. **Binary Artifact Hygiene:** Detected and removed two compiled Windows `.exe` binaries (`lab/affine_folner_suite/mb_k5_omp.exe`, `lab/affine_folner_suite/mb_kap_solver.exe`) so zero unverified binaries enter git; reproducible `.cpp` sources and compiler flags remain tracked.
+
+### Findings Discovered & Resolved in Cycle 1
+- **`AF-H01` (`error`, fixed):** Docstring comments in `lean/MakerBreakerKAPMaster.lean` overstated `#(k-APs in [0, N))` as `12, 20, 25, 52` instead of the exact counts `8, 12, 13, 24` (the Lean theorems themselves were kernel-valid since $8<16, 12<32, 13<32, 24<64$). Fixed docstrings and rebuilt `MakerBreakerKAPMaster` (`638ms`, `EXIT=0`).
+- **`AF-H02` (`error`, fixed):** Draft `papers/affine-folner-chain/main.tex` cited non-existent symbol `MakerBreakerKAPMaster.mb_4ap_complete_iff` and misstated the Lean-certified ES bounds as `12, 17, 18, 26` instead of `11, 13, 15, 19`. Fixed to exact verbatim Lean symbols `makerFirst_4AP_iff`, `breakerFirst_4AP_iff` and exact bounds `11, 13, 15, 19`.
+- **`AF-H03` (`error`, fixed):** Draft Open Problem 8.3 wrote "six values $N \in \{31,32,33,34,35\}$" (there are five values since $N=36$ was proved Maker-winning). Fixed to "five values".
+- **`AF-H04` (`bug`, fixed):** Fragile `\codesm` (`\DeclareUrlCommand`) inside moving `\caption{...}` and `#` characters triggered XeTeX catcode errors plus 6 overfull `\hbox`es. Fixed with `\texttt` inside `\caption`, escaped `\#`, `\UrlBreaks` on `_` and `.`, and clean theorem phrasing → `0` warnings.
+- **`AF-H05` (`issue`, fixed):** `amsplain.bst` omitted arXiv identifiers from `@misc` entries lacking `howpublished`. Added `howpublished = {arXiv:...}` to all 6 preprint entries; verified `ARXIV COUNT IN REFS: 6` in extracted PDF text.
+- **`AF-H06` (`issue`, fixed):** Two compiled `.exe` binaries sat in `lab/affine_folner_suite/`. Removed prior to staging.
+- **`AF-H07` (`bug`, fixed):** Earlier verifier bugs caught during Step 6 integration (Rust `SA2(H4)` duplicate `(prim, scale)` cost aggregation `218` vs `134`, `SA3(H3)` subset-3-AP filtering on `[0,2,3,6]`, `Q_64` witness hex `0x0088e517`, Python `test_suite.py` docstring comment `sorry` false positive, Eshkol `cudart64_12.dll` PATH + Newton seed `1.2`) were all resolved and regression-tested.
+
+---
+
+## 3. Cycle 2 — Dual-Kernel, Live Negative Tamper & 6-Language Verification Audit
+
+### Checks Executed
+1. **Windows Lean 4.35.0 External Kernel Checker (`leanchecker`):** Passed **15/15** modules with `EXIT=0`.
+2. **Live Lean Kernel Negative Tamper Controls:** Fed three falsified theorems (`T1_Q6_5_over_13`, `T2_Z8xZ8_27`, `T3_Rook_Duality_Wrong`) into `lake env lean --stdin` — **3/3 actively rejected (`EXIT=1`)** by Lean's typechecker.
+3. **WSL Linux Toolchain & Independent LRAT Kernel Check:**
+   - Checked `/root/.elan/toolchains` on WSL: only `leanprover--lean4---v4.34.1` is installed locally while `lean/lean-toolchain` pins `v4.35.0`, and WSL cannot reach `release.lean-lang.org` offline (`Timeout 135s`). Logged honestly as **`AF-H10` (`gap`, open)** — no fabricated WSL `leanchecker` pass is claimed.
+   - Executed independent Linux C binary `/root/sat42/lrat-check` on WSL across **all 12/12** DIMACS `.cnf` + `.lrat` UNSAT certificates (`q64_z32_anti/z32_anti_ge12.cnf` + `z8x8/orbit_00..10`): **`WSL_LRAT_VERIFIED=12/12`** (`76,090` total LRAT steps, `EXIT=0` on every file).
+4. **Independent Multi-Language Replay (Fresh Post-Cycle-1):**
+   - **Safe Rust 1.94.1 (`#![forbid(unsafe_code)]`, zero external crates):** `EXIT=0` — ALL 5 tracks + **5/5** negative tamper controls passed in **`0.166s`**.
+   - **Zig 0.17.0 (`-OReleaseSafe`, zero heap allocation):** `BUILD=0`, `RUN=0` — ALL 4 tracks + **2/2** negative tamper controls passed.
+   - **Compiled Eshkol v1.3.6-evolve (LLVM native binary):** `COMPILE=0`, `RUN=0` (`ESHKOL_ROOK_FOLNER_AUDIT_PASS`, higher-order AD peak $m^* = 1.575284327$, $|f'(m^*)| = 3.61 \times 10^{-16}$, $f''(m^*) = -0.131583 < 0$).
+   - **Python 3.12 (`lab/affine_folner_suite/test_suite.py`):** `6/6` tests `OK` (`0.112s`), refreshing `verification_manifest.json` with SHA-256 digests across **60 tracked files**.
+5. **Full Repository Regression Gates:**
+   - `python scripts/novelty_gate.py`: `EXIT=0` (`0 hits in registers, 0 grandfathered, 0 new`).
+   - `python lab/analysis.py`: `EXIT=0`.
+   - `python -m unittest discover -s lab/tests -v`: `EXIT=0` (**`156 tests OK`**, `9` skipped).
+
+---
+
+## 4. Cycle 3 — Epistemic Boundaries, Multi-Agent Workspace Hygiene & Open Frontier Audit
+
+1. **Multi-Agent Concurrency & Conflict Avoidance (`AF-H11`, `conflict`/`concern`, accepted):** `git status --short` revealed `113` active sibling-agent working-tree entries (`FINDINGS.tsv`, `README.md`, `CHANGELOG.md`, `lean/lakefile.toml`, `Lasserre3*.lean`, `Order64H4*.lean`, etc.). Per workspace isolation protocol, **zero sibling files were modified or staged**; our findings are logged in the dedicated non-colliding ledger `seats/affine-folner-chain-ledger.tsv`, and git staging uses strictly explicit pathspecs for our own verified files directly on `main`.
+2. **Remaining Mathematical Gaps, Holes, Problems, Dilemmas & Blindspots (Honest Register):**
+   - **`AF-H12` (`gap`, open):** Round-3 $3$-AP Sherali–Adams remains bracketed in $[8/21, 8/19]$ (strictly below $6/13$, margin $10/247$), leaving whether $\lim \SA_3(H_3(N))/N = 8/21$ open.
+   - **`AF-H13` (`problem`, open):** Exact Round-2 limit $\lim \SA_2(H_k(N))/N = \rho_{\Rook}(k,2)$ for $k \ge 6$ (starting at $\SA_2(H_6) = 105/136$) remains open above our universal Rook lower bound.
+   - **`AF-H14` (`hole`, open):** Lasserre/SOS SDP hierarchy (Atlas Q7) is not addressed by linear Sherali–Adams Følner duals because PSD moment matrices break symmetric rook feasibility.
+   - **`AF-H15` (`problem`, open):** Breaker-First $5$-AP Maker–Breaker remains open on the 5 values $N \in \{31, 32, 33, 34, 35\}$ (`31 ≤ M_BF(5) ≤ 36`), and our $M_{\mathrm{MF}}(5)=28$ / $M_{\mathrm{BF}}(5) \le 36$ C++20 results are currently `computer-assisted` (not yet DAG-extracted to Lean).
+   - **`AF-H16` (`dilemma`, accepted):** Sherali–Adams Round-2 exactness requires exponentially growing Følner box thresholds ($N \ge 295921 \cdot 210^{8462m}$ for $k=5$); compressing effective constants vs. keeping clean zero-Mathlib kernel arithmetic is an inherent formalization trade-off that does not affect the asymptotic limit.
+   - **`AF-H17` (`concern`, accepted):** `Order64_Z8xZ8_LRAT_Certs.lean` takes `~255s` to compile from scratch because all 11 pure-kernel `decide` LRAT proofs live in one cached `.olean`; isolating them from `Order64_Z8xZ8_LRAT.lean` (`34.8s`) keeps proof iteration fast, though cold CI rebuilds must budget ~4.5 min for that single certificate cache.
+   - **`AF-H18` (`blindspot`, open):** Symmetric permutation-invariant pseudo-distributions ($\Rook(r+1,k-1)$) are provably blind to Fourier / additive-energy structure of $H_k(N)$ and therefore cannot by themselves resolve $r_k(N) = o(N)$ or Erdős #142; similarly, non-abelian order-64 classification beyond $D_{64}, Q_{64}$ covers only 2 of the 256 non-abelian groups of order 64 (the remaining 254 require separate structural or SAT decompositions).
+
+---
+
+## 5. Master 10-Class Findings Register (`AF-H01`–`AF-H18`)
+
+All 10 required finding classes (`bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot`) are represented and tracked cleanly in [`seats/affine-folner-chain-ledger.tsv`](../seats/affine-folner-chain-ledger.tsv):
+
+| ID | Class | Cycle | Status | Label | Summary |
+|---|---|---|---|---|---|
+| `AF-H01` | `error` | 1 | `fixed` | `verified` | `MakerBreakerKAPMaster.lean` docstring $k$-AP counts corrected (`12/20/25/52` → `8/12/13/24`) |
+| `AF-H02` | `error` | 1 | `fixed` | `verified` | `main.tex` Theorem 4.2 / Table 2 exact Lean names (`makerFirst_4AP_iff`, `breakerFirst_4AP_iff`) & ES bounds (`11/13/15/19`) |
+| `AF-H03` | `error` | 1 | `fixed` | `verified` | `main.tex` Open Problem 8.3 count fixed (`six` → `five` values in $\{31..35\}$) |
+| `AF-H04` | `bug` | 1 | `fixed` | `verified` | LaTeX `\caption` `#`/url catcode error and 6 overfull `\hbox`es fixed (`0` warnings) |
+| `AF-H05` | `issue` | 1 | `fixed` | `verified` | `refs.bib` `howpublished = {arXiv:...}` added so `amsplain` prints all 6 arXiv IDs |
+| `AF-H06` | `issue` | 1 | `fixed` | `verified` | Removed 2 compiled `.exe` binaries from `lab/affine_folner_suite/` before staging |
+| `AF-H07` | `bug` | 1 | `fixed` | `verified` | Rust `SA2(H4)` dedupe / `SA3(H3)` subset filter / Python comment-stripper / Eshkol DLL PATH fixes verified |
+| `AF-H08` | `issue` | 1 | `fixed` | `verified` | Legal hygiene verified across all 43 text files + 10-page PDF: `0` `"0thernes LLC"` hits |
+| `AF-H09` | `bug` | 2 | `fixed` | `verified` | Live Lean kernel negative tamper harness verified `3/3` falsified claims rejected (`EXIT=1`) |
+| `AF-H10` | `gap` | 2 | `open` | `verified` | WSL carries Lean `v4.34.1` offline while repo pins `v4.35.0`; Windows `leanchecker` `15/15` + WSL `lrat-check` `12/12` passed |
+| `AF-H11` | `conflict` | 3 | `accepted` | `verified` | 113 live sibling-agent dirty entries on `main`; resolved via dedicated `seats/affine-folner-chain-ledger.tsv` + explicit pathspec commit |
+| `AF-H12` | `gap` | 3 | `open` | `proof-checked` | Exact $\SA_3(H_3)$ limit bracketed in $[8/21, 8/19] < 6/13$; closing the $16/399$ gap remains open |
+| `AF-H13` | `problem` | 3 | `open` | `conjecture` | Exact Round-2 Rook limit $\SA_2(H_k) = \rho_{\Rook}(k,2)$ for $k \ge 6$ (starting at $105/136$) open |
+| `AF-H14` | `hole` | 3 | `open` | `reported` | Lasserre/SOS SDP hierarchy (Atlas Q7) lies outside linear Sherali–Adams Følner duals |
+| `AF-H15` | `problem` | 3 | `open` | `computer-assisted` | $M_{\mathrm{BF}}(5) \in [31, 36]$ open for $N \in \{31..35\}$; $k=5$ C++20 proofs not yet DAG-extracted to Lean |
+| `AF-H16` | `dilemma` | 3 | `accepted` | `proof-checked` | Large effective Følner threshold constants vs. compact zero-Mathlib kernel proofs (asymptotic limit unaffected) |
+| `AF-H17` | `concern` | 3 | `accepted` | `verified` | `Order64_Z8xZ8_LRAT_Certs.lean` cold compile takes `~255s`; cached in `.olean` separate from `Order64_Z8xZ8_LRAT.lean` (`34.8s`) |
+| `AF-H18` | `blindspot` | 3 | `open` | `reported` | Permutation-invariant Rook barriers do not capture Fourier energy of $r_k(N)$; 254 non-abelian order-64 groups outside $\{D_{64}, Q_{64}\}$ remain unclosed |
+
+---
+
+## 6. Verbatim Verification Receipts
+
+- **Windows Lean 4.35.0 `leanchecker` (`15/15`):** `SA2ExactLimit`, `SAHierarchyExact`, `RookFolnerSA`, `ErdosSelfridgeKAP`, `MakerBreaker4AP_MF`, `MakerBreaker4AP_BF17`, `MakerBreaker4AP_BF16_Data`, `MakerBreaker4AP_BF16_A`, `MakerBreaker4AP_BF16_B`, `MakerBreaker4AP_BF16`, `MakerBreakerKAPMaster`, `NonAbelianInfiniteAP4`, `Order64_Z8xZ8_LRAT_Data`, `Order64_Z8xZ8_LRAT_Certs`, `Order64_Z8xZ8_LRAT` — all `EXIT=0`.
+- **Live Lean Negative Tamper Tests (`3/3` rejected):** `T1_Q6_5_over_13` (`EXIT=1`), `T2_Z8xZ8_27` (`EXIT=1`), `T3_Rook_Duality_Wrong` (`EXIT=1`).
+- **Safe Rust 1.94.1 (`#![forbid(unsafe_code)]`):** `SAFE_RUST_VERIFIER: ALL 5 TRACKS + 5 NEGATIVE TAMPER CONTROLS PASSED in 0.166s` (`EXIT=0`).
+- **Zig 0.17.0 (`-OReleaseSafe`):** `BUILD=0`, `RUN=0` (`4` tracks + `2/2` tampers rejected).
+- **Compiled Eshkol v1.3.6-evolve (LLVM):** `COMPILE=0`, `RUN=0`, `ESHKOL_ROOK_FOLNER_AUDIT_PASS`.
+- **WSL Linux `/root/sat42/lrat-check`:** `WSL_LRAT_VERIFIED=12/12` (`76,090` LRAT steps, `EXIT=0`).
+- **Python `lab/affine_folner_suite/test_suite.py`:** `Ran 6 tests in 0.112s — OK` (`60` files hashed in `verification_manifest.json`).
+- **Repo Gates:** `novelty_gate.py` `EXIT=0`, `lab/analysis.py` `EXIT=0`, `unittest discover -s lab/tests -v` `Ran 156 tests — OK (skipped=9)`.
+- **AMS-LaTeX Monograph & Clean-Room Tarball:**
+  - `Donahue_2026_erdos142_affine_folner_chain.pdf`: SHA-256 `d5037e9b5d485e604f36fb725257c1bdd8b5bee9429218ce6b40caf0a9d72edd` (`195,046` bytes, 10 pages, `0` warnings).
+  - `arxiv_submission.tar.gz`: SHA-256 `f56c3761f2c9bf4b143f10c9bf885afcd2c18a8606fd5e372b0b41b66ab94dec` (`17,253` bytes, clean-room recompile `EXIT=0`, `0` warnings).

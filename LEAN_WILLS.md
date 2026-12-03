@@ -17,7 +17,7 @@ only the projection is read here. A seat-gap row that the canonical
 register also carries names that identifier, so the two lanes stay visible
 side by side instead of one being merged away.
 
-## bound - 175 rows
+## bound - 181 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -71,6 +71,8 @@ side by side instead of one being merged away.
 | B020 | exact |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: OEIS b-file |
 | B033 | exact |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: folklore |
 | B047 | exact |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: erdos142-opus-computation/results |
+| FPB2 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/AvoiderEnforcerOscillation.lean; lean/AvoiderEnforcerTheory.lean; lean/AvoiderEnforcerK3AllN.lean; lean/AvoiderEnforcerK4Base.lean; lab/maker_breaker_k4/verify_mb4.zig; lab/maker_breaker_k4/ae16_min_dag.json; lab/out/four_pillar_six_kernel_receipt.txt; priority: unverified |
+| FPB3 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/NonAbelianOrder16Atlas.lean; lean/NonAbelianOrder32Splitting.lean; lab/nonabelian_atlas/verify_nonabelian.rs; lab/nonabelian_atlas/asm_verify_order16.c; lab/nonabelian_atlas/verify_order32.zig; lab/nonabelian_atlas/order32_results.json; lab/out/four_pillar_six_kernel_receipt.txt; NW15B3; doi:10.1007/s10623-020-00769-0; priority: unverified |
 | K5B7 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/k5-cutoff7.md |
 | MCB05 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mcode-lab/results/roth_caps_cache.json; mcode-lab/results/roth_escape.json; erdos142-opus-computation/delta_d2rb/oeis/b304884.txt |
 | MCB08 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: mega-atlas research/runs/COMB-040_erdos142_variants/results/variants.json (commit cb6b6cc) |
@@ -97,9 +99,12 @@ side by side instead of one being merged away.
 | NW15B3 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Extraspecial3APEscape.lean; lean/NonAbelianOrder16Atlas.lean; NW12B2; priority: unverified |
 | NW15B4 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/ErdosSelfridgeKAP.lean; lean/MakerBreakerKAPMaster.lean; AGB02; doi:10.1016/0097-3165(73)90005-8; priority: unverified |
 | NW18B3 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Order64AbelianComplete.lean; lab/order64_lrat/results.json; lab/three_pillars_audit/cache_pillar3_order64_complete.json; NW12B1; priority: unverified |
+| O64B1 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Order64CommutatorStaircase.lean; lean/Order64N8Engine.lean; lean/Staircase64SplitEngine.lean; lean/Order64Twist2LRAT.lean; lean/Order64H4LRAT.lean; lab/order64_staircase/six_kernel_staircase_audit.txt; AHB01; AHB04; doi:10.1007/s10623-020-00769-0; priority: unverified |
+| O64B2 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/order64_staircase/multi_lang_verification_receipt.txt; lab/order64_staircase/README.md; NW15B3; priority: unverified |
 | OP64A | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Order64Abelian.lean: z2_doubling, exact_Z2_6, exact_Z2_4xZ4, exact_Z2_3xZ8, exact_Z2_2xZ4_2, exact_Z2_2xZ16; lab/z64_control/README.md; AHB04; priority: unverified |
 | OP64L | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/LeanLRAT.lean; lean/Order64LRAT.lean; lean/Order64Abelian.lean; lab/sat/lrat_bridge.py; OP64A; OP64Z; priority: unverified |
 | OP64Z | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/z64_control/order64_census.json; lab/z64_control/order64_parity_solver.cpp; lean/Order64Abelian.lean; AHB04; priority: unverified |
+| FPB4 | exact and lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/SaturationK4Exact.lean; lean/SaturationK4Theory.lean; lab/saturation_k4/s4_exact.json; lab/saturation_k4/verify_s4.zig; lab/out/four_pillar_six_kernel_receipt.txt; arXiv:2401.06283; priority: unverified |
 | NW18B6 | exact and separation |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/NonAbelianInfiniteAP4.lean; lean/NonAbelianOrder32Splitting.lean; lab/nonabelian_atlas/verify_order32.zig; lab/nonabelian_atlas/README.md; doi:10.1007/s10623-020-00769-0; NW15B3; priority: unverified |
 | AGB03 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/hpc_cutoffs/hpc_cutoff_engine.cpp; lab/hpc_cutoffs/verify_cutoffs.rs; lab/hpc_cutoffs/verify_cutoffs.zig; lean/CutoffFrontierExt.lean; lab/sa_hierarchy/six_kernel_audit_receipt.txt; K5B25; NW10B1; arXiv:0907.2831; priority: unverified |
 | NW10B1 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/CLAIMS.md C40; lean/RothEscape.lean: word30_free_5, beta6_5_lower_all_n; arXiv:0907.2831; priority: unverified |
@@ -169,6 +174,7 @@ side by side instead of one being merged away.
 | ASBP1 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_phase_breaks/README.md; lab/astra_step27_lower/README.md |
 | ASBP2 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_phase_breaks/README.md |
 | AST427B | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lean/Cutoff27Period35.lean; lab/cutoff27-period35/README.md; arXiv:0907.2831; priority: unverified |
+| FPB1 | two-sided |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre3CyclicSOS.lean; lean/Lasserre3Theory.lean; lean/Lasserre3DualCerts.lean; lean/Lasserre3PrimalZ13.lean; lab/lasserre3_agl/verify_l3_sos.rs; lab/lasserre3_agl/l3_exact_certs.json; lab/out/four_pillar_six_kernel_receipt.txt; OEIS A304884; priority: unverified |
 | GRB205 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: grok-dossier/lab/prefix_cert/RESULTS.md; grok-dossier/lean-core/GrokFinite.lean; GR205 |
 | K5B25 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/k5-cutoff25.md |
 | NW11B3 | two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/cutoff5-25/README.md; lean/Cutoff5_25.lean; K5B25; arXiv:0907.2831; priority: unverified |
@@ -197,10 +203,11 @@ side by side instead of one being merged away.
 | NW18B2 | upper and lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/PrimeBaseSaturation.lean; lab/prime_base_saturation/verify_prime_base_saturation.py; lab/three_pillars_audit/cache_pillar2_prime_saturation.json; arXiv:2401.06283; NW15B2; priority: unverified |
 | B024 | window |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: ATLAS section 1 |
 
-## certificate - 33 rows
+## certificate - 36 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
+| AE_OSCILLATION |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | B4_22 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | B4_22_2355 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | B4_23_26 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
@@ -221,6 +228,7 @@ side by side instead of one being merged away.
 | LRAT_NEON |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
 | MB_4AP_5AP |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | NONABELIAN_ORDER32 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
+| O64_STAIRCASE |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | ORDER64_ABELIAN_11_11 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | PRIME_BASE_SATURATION |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | R3_212 |  |  | reported | reported | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
@@ -228,6 +236,7 @@ side by side instead of one being merged away.
 | ROOK_FOLNER_SA |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | S4_CERTS |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | S4_DRUP |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
+| S4_EXACT_46 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | SA2_EXACT_6_13 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | SAT312 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | replay the 312 finite upper-bound certificates; prove that first-use numbering, DIMACS serialization and parsing preserve the typed clause semantics |
 | SA_R2 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates |
@@ -354,7 +363,7 @@ side by side instead of one being merged away.
 | E33 | error | Opus/Antigravity lane; Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean |
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 
-## finding - 658 rows, 387 marked open
+## finding - 666 rows, 387 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -429,6 +438,7 @@ side by side instead of one being merged away.
 | ASTSATROW | bug | Meta | fixed | verified | FINDINGS.tsv | Replay the malformed and mismatched receipt controls whenever the resume format changes. |
 | ATEXCLIP | bug | Meta | fixed | verified | FINDINGS.tsv | Check the four-page TeX rendering separately from the 19-page Markdown edition when changing typography. |
 | CDXMODEL | bug | Meta | fixed | computer-assisted | FINDINGS.tsv | A 44-site model or a checked impossibility certificate is still required to settle r_3(212). |
+| FPF5 | bug | Meta | fixed | verified | FINDINGS.tsv | Keep all 27 Four-Pillar Lean modules, multi-language tests, and Build Standard v1.2.0 / Playbook v1.3 checks green. |
 | GR21 | bug | Meta | open | verified | FINDINGS.tsv | prefix conflicts as K or X-CONF; this seat uses CP for proposals |
 | GR216 | bug | Meta | fixed | verified | FINDINGS.tsv | Copy GrokWitness.lean into the shard directory and compile the relative path. Re-run grok-lean-core. |
 | GR48 | bug | Uncanny Valley | fixed | derived | FINDINGS.tsv | use as gate for any 'proof' submission |
@@ -444,6 +454,7 @@ side by side instead of one being merged away.
 | NW12F1 | bug | Formal | fixed | proof-checked | FINDINGS.tsv | Keep SA2DualSoundness.lean intact as evidence (E34); cite SAHierarchyBlindness.SA2FullFeasible and SA2CertsKernel.lean for repaired zero-Mathlib round-2 SA proofs. |
 | NW9F1 | bug | Everything | fixed | verified | FINDINGS.tsv | Keep every witness checked by bruteforce.is_ap_free in smoke.py and test_sat_kit.py. |
 | NW9F2 | bug | Meta | fixed | verified | FINDINGS.tsv | Run unittest discover -s site and lint_math_prose.py --check on every site and handoff edit. |
+| O64F3 | bug | Meta | fixed | verified | FINDINGS.tsv | Maintain 100% pass across all 5 Lean kernels, triple-language verifiers, and Build Standard v1.2.0 / Playbook v1.3 checks. |
 | OP34 | bug | Formal | fixed | proof-checked | FINDINGS.tsv | Keep GrokU.lean intact as evidence (E33); cite GrokU.UFull for all full round-2 SA theorems and consider kernel-checking larger N=17..26 certificates if a chunked kernel verifier is built. |
 | OP36 | bug | Meta | fixed | verified | FINDINGS.tsv | Keep SYSTEM_DESIGN.md and pages.yml synchronized whenever new Lean waves or certificate folders land. |
 | OP41 | bug | Meta | fixed | verified | FINDINGS.tsv | Verify all 6 GitHub Actions workflows and live Pages deployment on v0.12.0. |
@@ -730,6 +741,10 @@ side by side instead of one being merged away.
 | D07 | gap | Distorted | open | derived | FINDINGS.tsv | control exceptions |
 | D08 | gap | Unknown | open | derived | FINDINGS.tsv | program |
 | D11 | gap | Distorted | fixed | computer-assisted | FINDINGS.tsv | extend to D=17..20 |
+| FPF1 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Determine whether fixed-level Lasserre L_r^+(Z_p) maintains an asymptotic density gap as p grows (Q7 SDP). |
+| FPF2 | gap | Weird | fixed | proof-checked | FINDINGS.tsv | Classify Avoider-Enforcer parity oscillation length for k=5 and test whether k-AP oscillation depth grows with k. |
+| FPF3 | gap | Unusual | fixed | proof-checked | FINDINGS.tsv | Investigate whether the 2-qubit Pauli extraspecial drop persists across higher extraspecial families 2_-^{1+2d} for d ≥ 3. |
+| FPF4 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Extend exact CaDiCaL LRAT verification of s_4(N) beyond N=46 and search for first super-sqrt(N) asymptotic crossover. |
 | GA24 | gap | Unknown | open | computer-assisted | FINDINGS.tsv | warm-start from a 43-witness plus Ergezer witness-splitting/endpoint forcing |
 | GR106 | gap | Distorted | open | computer-assisted | FINDINGS.tsv | second-method check for 59 and 61; then continue to 67+ |
 | GR107 | gap | Weird | open | computer-assisted | FINDINGS.tsv | OEIS search before calling it new |
@@ -825,6 +840,8 @@ side by side instead of one being merged away.
 | NW9F5 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Run leanchecker PSDSeparation and verify NegativeTamperTest.lean fails in CI. |
 | NW9F6 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Extend zero-Mathlib kernel table further if faster bitmask pruning is needed for N ≥ 45. |
 | NW9F7 | gap | Meta | fixed | verified | FINDINGS.tsv | Keep lab/sat/smoke.py --certify and lab/sat/certify_suite.py --check running in CI. |
+| O64F1 | gap | Unusual | fixed | proof-checked | FINDINGS.tsv | Determine whether every order-64 exponent-4 group with spectrum (1,7,56,0) and \|G'\|=4 obeys alpha_4(G) ≤ 34. |
+| O64F2 | gap | Distorted | fixed | computer-assisted | FINDINGS.tsv | Keep multi-language receipt and unit suite passing in CI. |
 | OP30 | gap | Opposite | fixed | proof-checked | FINDINGS.tsv | Extend kernel strategy certificates to Maker-Breaker 4-AP (threshold 17). |
 | OP31 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Keep external RUP/C++20 upper proofs for the six non-doubled order-64 groups or formalize their orbit RUP checker in Lean. |
 | OP32 | gap | Everything | fixed | computer-assisted | FINDINGS.tsv | MCode seat updates MC25 relabeling (E22); extend exact order-125 control for H_5 in [42,44]. |
@@ -1306,15 +1323,15 @@ side by side instead of one being merged away.
 | P5.16 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Independently kernel-proved for all k ≥ 3 and 1 ≤ N ≤ 2k in BOTH zero-Mathlib Lean 4.35.0 against Erdos142Patched.r (lean/OppositeRegime.lean, including refutes_op01_even for all even k ≥ 4) AND Lean 4.33.1 + Mathlib against FV142B.maxCard (GrokProp516.lean). Standard axioms only. |
 | P5.19 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release |
 | P5.20 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release |
-| P5.21 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 now proves exact two-sided optima for **all 11 of 11** order-64 abelian groups (`Order64AbelianComplete`, 12/12 `leanchecker` DAG, cross-checked by 345/345 CaDiCaL pure-RUP LRAT proofs in `lab/order64_lrat/`), infinite `(Z/4)^n` dichotomy (`Z4RankObstruction`), self-contained `H_5 = 42` (`HeisenbergH5`/`H5AffineCap` + Rust/Go), infinite non-abelian `D_{2n}/Q_{4n}/E_d^±` (`NonAbelianInfiniteAP4`, `Extraspecial3APEscape`), and complete order-16/32 non-abelian atlases (`NonAbelianOrder16Atlas`, `NonAbelianOrder32Splitting`, `Q_32=8 < 9 ≤ α_3(A)`). `H_4 = 32` upper bound remains computer-assisted (`lab/z64_control/`, MCode, Astra, Grok). |
-| P5.22 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Zero-Mathlib Lean 4.35.0 kernel proofs for all N : Nat across k = 3 (`MakerBreaker3AP.lean`, axioms [propext, Quot.sound], 11 tamper controls), k = 4 (`MakerBreaker4AP.lean`: exact thresholds 13 and 17 via constructive Erdős-Selfridge 1973 potential theorem + 4 static STree8 O(1)-witness DAGs, verified by Lean + leanchecker + paranoid + con-ron 2,495 decls + safe Rust `lab/maker_breaker/verify_mb.rs`), and k = 5 upper half (`MakerBreaker5APFinal.lean`: `∀ N ≥ 28, MakerWins5 N true 0 0` via 10,202 internal canonical DAG nodes + 52,285 inline 2-move fork certificates + 2 tamper controls). Independent C++20 (`lab/maker_breaker/mb_kap.cpp`, `lab/neon_frontier_chain/`) and Rust 1.94.1 Erdős-Selfridge solvers close exact `M_MF(5) = 28` and bracket `31 ≤ M_BF(5) ≤ 37`. In v0.17.0, `ErdosSelfridgeKAP` and `MakerBreakerKAPMaster` provide an independent second zero-Mathlib Lean formalization of `k`-AP Erdős–Selfridge and all-`N` 4-AP Maker–Breaker (`13`/`17`). |
+| P5.21 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 proves exact two-sided optima for **all 11/11** order-64 abelian groups (`Order64AbelianComplete` + 345/345 pure-RUP LRAT) AND the **5-group Order-64 Commutator Rigidity Staircase** (`36,36,36,34,32`, closing `H_4 = 32` & `Twist2 = 34` via 112,319-step Binary-Totalizer Lean LRAT in `Order64CommutatorStaircase`), plus `Q_8 × Q_8 = 28 < 32` (3-lang LRAT), `(Z/4)^n` dichotomy (`Z4RankObstruction`), self-contained `H_5 = 42` (`HeisenbergH5`/`H5AffineCap`), infinite `D_{2n}/Q_{4n}/E_d^±`, and complete order-16/32 atlases (`Q_32=8 < 9`). |
+| P5.22 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Zero-Mathlib Lean 4.35.0 proves all-`N` Maker–Breaker thresholds for `k=3` (`5/10`), `k=4` (`13/17`, dual independent proofs + constructive Erdős–Selfridge), and `k=5` (`∀ N ≥ 28` in `MakerBreaker5APFinal`, paired with dual C++20/Rust proving `M_MF(5)=28` & `31 ≤ M_BF(5) ≤ 37`), PLUS complete 5-kernel strict Avoider–Enforcer (`AvoiderEnforcerOscillation`): all-`N,k` Step-2 parity monotonicity, exact all-`N` `k=3`, quadruple `k=4` parity oscillation (`10..15` AF, `11..16` EF), odd `N≥11` AF / even `N≥12` EF Enforcer wins, and Zig/C++20 `N=16` AF closure. |
 | P5.7 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Complete UNCONDITIONAL zero-Mathlib Lean 4.35.0 kernel proof (`lean/RothEscapeD12.lean: prop_5_7_roth_escape`, `leanchecker`-verified, standard axioms only, zero external certificates): proves all-length `D=12` upper bound `177 * ones ≤ 56 * len + 632` (18,940-state closed strict-prefix BST) giving `β_3(12) = 56/177`, all-length `D=13` upper bound `19 * ones ≤ 6 * len + 68` (9,453-state BST) giving `β_3(13..18) = 6/19`, exhaustive `cap_3(Z_13) ≤ 4`, unconditional all-period cyclic optimum `max_{p ≥ 13} \|A\|/p = 6/19` (`max_cyclic_density_ge_13`), exact gap `2/3363`, explicit step-13 triple `{9,22,35}` in the period-177 witness, and cyclic attainment for every other `1 ≤ D ≤ 16` (`cyclic_attained_except_12`); independently corroborated by `lean/RothEscape.lean` and Mathlib `GrokProp57.lean`. |
 | P5.8 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Proved in Lean 4.33.1 + Mathlib from the explicitly supplied analytic bounds (general subpolynomial loss L(N) = (log N)^{o(1)}, plus Raghavan m≥65 → Stmt_Prop5_8 and Stmt_Cor5_9, Bloom–Sisask m≥513, Kelley–Meka m≥4097; axioms propext, Classical.choice, Quot.sound). |
 | RKFIN | lean | P1 Tab. 3 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 proves exact tables inside default CI for `r_3(0..49)` (`MaxCardBitFast47/48`, `GrokMaxCardBitFast49`), `r_4(0..30)` (`MaxCardR4`), `r_5(0..28)` (`MaxCardR5`), and `r_6(0..29)` (`MaxCardR6`; `30..32` local-verified in `MaxCardR6Ext`) — 140 default-CI exact `(k,N)` values, all `leanchecker`-verified. Two independent zero-Mathlib Lean 4.35.0 LRAT SAT checkers (`lean/LratSoundness.lean` and O(1)-bitmask `lean/LeanLRAT.lean`, both `leanchecker`-verified) prove full LRAT soundness + Sinz/AP/group bridges and kernel-check live CaDiCaL LRAT proofs (22 exact interval equalities `r_3(14), r_3(20), r_4(10..20), r_5(12..20)` plus `W(2;3) ≤ 9`). Larger `N` use HOL4-verified `cake_lpr` (312/312), the 110-proof Verified-LRAT suite (`neon4-dossier/sat/`), and dual stdlib checkers (`lab/sat/drup.py`, `verify_rup.py`, `lrat_bridge.py`). |
 | T5.10 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Complete zero-Mathlib Lean 4.35.0 kernel proof: all 15 exact rational duals $N=3\dots17$, all 6 non-uniform primals, uniform $4N/7$ witness, and strong induction for all $N\ge11$ plus $\mathrm{SA}_1(10)=166/29$ (`leanchecker`-verified, standard axioms only). |
 | T5.11 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Complete zero-Mathlib Lean 4.35.0 kernel proof (closes the last open coverage row): equality $\mathrm{SA}_1^{+}(N)=\mathrm{SA}_1(N)$ for $1\le N\le14$ (including exact integer SOS witnesses at $N=8,10$), strict separation $\mathrm{SA}_1^{+}(N)<4N/7$ for every $N\ge15$ (7 kernel-checked PSD duals plus stride-7 induction), 15-site bracket $25/3\le\mathrm{SA}_1^{+}(15)\le433/51$, all-size window sandwich $(N+1)/2\le\mathrm{SA}_1^{+}(N)\le(N+L-1)(L+1)/(2L)$, and exact limiting density $1/2$ (`leanchecker`-verified, standard axioms only). |
 | T5.13 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: UNCONDITIONALLY kernel-proved across zero-Mathlib Lean 4.35.0 engines: two independent exact zero-gap closures of Q6 `lim UFull(N)/N = 6/13` (`SA2ExactLimit`, `SA2ExactSixThirteenths` 2D Følner `2^a 9^b`), exact all-`k` `SA_1` (`SAHierarchyExact`), universal Rook-Placement SA law (`RookFolnerSA`: `SA_2(H_4)=21/34`, `SA_2(H_5)=52/73`, `SA_3(H_3) ∈ [8/21, 8/19] < 6/13`), dual unconditional `T5.13` (`SA2CertsKernel`, `SA2FullCerts`), all-round linear barriers (`SheraliAdamsBarrier`, `SheraliAdamsHierarchyBarrier`, `SAHierarchyBlindness`), and `GrokThm513`. |
-| T5.17 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Complete kernel proof across independent formalizations (`SaturationAsymptotics`, `GrokThm517`, `GrokSaturation`), extended by zero-Mathlib 5-kernel `SaturationEnergyGap` (`s_k(N)/√N → ∞` for `k ≥ 4`) and `PrimeBaseSaturation` (prime-base `p=k+1` lifting and first infinite sub-`N^{4/5}` `k=5` bound `s_5(43^t) ≤ 20^t ≈ N^{0.796483}`). |
+| T5.17 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Complete kernel proof across independent formalizations (`SaturationAsymptotics`, `GrokThm517`, `GrokSaturation`), extended by zero-Mathlib 5-kernel `SaturationEnergyGap` (`s_k(N)/√N → ∞` for `k ≥ 4`), `PrimeBaseSaturation` (`p=k+1` lifting & sub-`N^{4/5}` `s_5(43^t) ≤ 20^t`), and `SaturationK4Exact` (`N ≤ \|S\|^2` vs `2N ≤ 3\|S\|^2-\|S\|`, LeanLRAT exact `s_4(1..22)`, Zig `s_4(1..46)` + 30/30 LRAT). |
 | T5.18 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: core Lean, five kernels (Neon C32) |
 | T5.3 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: lower half by the periodic block construction; axioms propext, Classical.choice, Quot.sound |
 | T5.4 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: General k, D, p, q, M finite certificate inequality (`StrictPrefixReduction`) and uniform all-k lossless `(recent_{(k-2)D}, blocked_D)` state-compression potential soundness (`GeneralCompression`, 5-kernel verified, `[propext, Quot.sound]` only) proved in zero-Mathlib Lean 4.35.0; the large cutoff-graph enumerations themselves are checked by dual-language C++/Zig/Rust/Go verifiers. |
@@ -4370,12 +4387,12 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 976 |
+| keep | 978 |
 | close | 737 |
-| other | 312 |
+| other | 315 |
 | resolve | 296 |
 | correct | 282 |
-| replay | 276 |
+| replay | 282 |
 | apply | 208 |
 | check | 182 |
 | address | 152 |
@@ -4386,18 +4403,18 @@ Colliding identifiers: **118**.
 | decide | 32 |
 | fix | 31 |
 | locate | 30 |
-| extend | 22 |
+| extend | 23 |
 | record | 21 |
 | reconcile | 19 |
 | retain | 17 |
+| determine | 15 |
 | re-derive | 15 |
 | state | 15 |
 | use | 15 |
-| determine | 13 |
+| review | 13 |
 | run | 13 |
 | cite | 11 |
 | start | 11 |
-| review | 10 |
 | search | 10 |
 | wait | 10 |
 | quote | 9 |
@@ -4437,5 +4454,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4123**.
+Total rows with a stated lean will: **4140**.
 

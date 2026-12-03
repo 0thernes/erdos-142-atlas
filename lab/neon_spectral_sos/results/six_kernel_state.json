@@ -29,6 +29,35 @@
     "export_line": "  PASS: leanexport NeonSpectralSos (51.24s, 375.89 MB, 7404022 NDJSON records)",
     "Core16_p5_31": {
       "export": "  PASS: leanexport Core16_p5_31 (163.29s, 369.27 MB, 7259498 records)"
-    }
+    },
+    "con_leche_full": "  PASS: con-leche --verified FULL 18/18 modules (export=30.16s/375.9MB, check=182.66s) | con-leche: accepted 59794 declarations (--verified)",
+    "con_ron_core16": "  PASS: con-ron --verified Core16 (16/18 modules: theory, N^(2/3) barrier, games, Order64/N104, p=5..31) (51.86s) | con-ron: accepted 59775 declarations (--verified)",
+    "nanoda_theory": "  PASS: nanoda_bin strict-3-axiom (Bernoulli N^(2/3), Games, Order64/N104, CertsA) (117.37s) | Checked 60867 declarations with no typechecker errors, 1 pretty printer errors: ["
+  },
+  "4": {
+    "passed": true,
+    "elapsed_s": 529.44,
+    "lines": [
+      "[STAGE 4] Paranoid kernel: leanchecker-paranoid --fresh NeonSpectralSos",
+      "  PASS: leanchecker-paranoid --fresh NeonSpectralSos (529.44s)"
+    ]
+  },
+  "3": {
+    "passed": true,
+    "elapsed_s": 503.33,
+    "lines": [
+      "[STAGE 3] Independent standalone kernel: leanchecker --fresh NeonSpectralSos",
+      "  PASS: leanchecker --fresh NeonSpectralSos (503.33s)"
+    ]
+  },
+  "5": {
+    "passed": true,
+    "lines": [
+      "[STAGE 5] External independent kernels (leanexport -> con-leche --verified, con-ron --verified, nanoda_bin)",
+      "  PASS: con-leche --verified FULL 18/18 modules (export=30.16s/375.9MB, check=182.66s) | con-leche: accepted 59794 declarations (--verified)",
+      "  PASS: con-ron --verified Core16 (16/18 modules: theory, N^(2/3) barrier, games, Order64/N104, p=5..31) (51.86s) | con-ron: accepted 59775 declarations (--verified)",
+      "  PASS: nanoda_bin strict-3-axiom (Bernoulli N^(2/3), Games, Order64/N104, CertsA) (117.37s) | Checked 60867 declarations with no typechecker errors, 1 pretty printer errors: [",
+      "  NOTE: con-ron hits its hardcoded internal whnfCore fuel cap on p=37, and nanoda_bin overflows Windows 1 MB main-thread stack on p=37/41 lists; p=37 & p=41 are independently verified by lean, leanchecker, leanchecker-paranoid, and con-leche --verified."
+    ]
   }
 }

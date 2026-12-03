@@ -1,0 +1,436 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={The Affine-Folner Chain for Progression-Free Hypergraphs}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\SA}{\mathrm{SA}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Rook}{\mathrm{Rook}}
+\newcommand{\pot}{\Phi}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[The Affine--F\o lner Chain for Progression-Free Hypergraphs]{The Affine--F\o lner Chain for Progression-Free Hypergraphs:\\
+Exact Sherali--Adams Limits, Rook-Placement Duality,\\
+Maker--Breaker Thresholds, and\\
+Non-Abelian / LRAT Group Caps}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Repository and full verification artifacts: \url{https://github.com/0thernes/erdos-142-atlas} (research brand: 0thernes).}
+
+\date{December 2, 2026}
+
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 90C05, 91A46, 20D60, 68V15}
+\keywords{Erd\H{o}s Problem \#142, arithmetic progressions, Sherali--Adams hierarchy, multiplicative F\o lner averaging, rook polynomials, Maker--Breaker games, dihedral and dicyclic groups, LRAT SAT certification, Lean 4}
+
+\begin{abstract}
+Erd\H{o}s Problem \#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of a $k$-term arithmetic-progression-free subset of $\{1,\dots,N\}$, and remains wide open. Rather than claiming any breakthrough on $r_k(N)$ itself, this monograph establishes a five-link chain of machine-checked structural theorems across five open subproblems governing the progression hypergraph $H_k(N)$ and finite-group $4$-AP hypergraphs $H_4(G)$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Link I (Round-1 \& Round-2 Sherali--Adams Asymptotics).} We prove for every $k \ge 3$ the exact Round-1 limit $\lim_{N\to\infty}\SA_1(H_k(N))/N = (k-1)^2/(k^2-k+1)$, and close Open Problem~Q6 by proving $\lim_{N\to\infty} \SA_2^{\mathrm{full}}(H_3(N))/N = 6/13$ via a $4$-template symmetrized dual telescoped over a $2$D $\{2,3\}$-multiplicative F\o lner box.
+\item \textbf{Link II (Universal Rook-Placement Law, Exact $\SA_2(H_4), \SA_2(H_5)$, and Round-3 Separation).} We discover and formalize the universal permutation-invariant Round-$r$ Sherali--Adams pseudo-distribution $\Rook(r+1, k-1)$, prove \emph{Rook Transpose Duality} $D(k,r) = D(r+2,k-2)$, prove strict dominance over the classical binomial barrier for all $k \ge 4, r \ge 2$, establish the exact zero-gap limits $\lim_{N\to\infty}\SA_2(H_4(N))/N = 21/34$ ($3$D $\{2,3,5\}$-F\o lner dual) and $\lim_{N\to\infty}\SA_2(H_5(N))/N = 52/73$ ($4$D $\{2,3,5,7\}$-F\o lner dual), and prove the unconditional strict Round-3 separation $\SA_3(H_3) \in [8/21, 8/19] < 6/13$.
+\item \textbf{Link III ($k$-AP Maker--Breaker Games).} We formalize the general $k$-AP Erd\H{o}s--Selfridge potential theorem, prove the complete $4$-AP threshold characterization $M_{\mathrm{MF}}(4)=13$ and $M_{\mathrm{BF}}(4)=17$ via $12{,}268$-node compact DAG certificates inside Lean's kernel, and use a $16$-thread C++20/BMI2/POPCNT solver to verify $M_{\mathrm{MF}}(5)=28$ and tighten the Breaker-First threshold to $31 \le M_{\mathrm{BF}}(5) \le 36$.
+\item \textbf{Link IV (Infinite Non-Abelian $4$-AP Group Classifications).} We prove for \emph{all} $n \ge 1$ that $\alpha_4(D_{2n}) = 2\alpha_4(\Z_n)$ and for \emph{all} $n \ge 2$ that $\alpha_4(Q_{4n}) = \alpha_4(\Z_{2n}) + \alpha_4^{\mathrm{anti}}(\Z_{2n})$, closing the order-$64$ non-abelian caps $\alpha_4(D_{64})=26$ and $\alpha_4(Q_{64})=24$ (via $\alpha_4^{\mathrm{anti}}(\Z_{32})=11$).
+\item \textbf{Link V (Pure-Kernel SAT/LRAT Proof of $\alpha_4(\Z_8 \times \Z_8)=28$).} Via $2(\Z_8^2)$ coset decomposition, a $14$-bit sorted-cursor classification of $1{,}214$ subsets into $11$ $\AGL(2,\Z_4)$ orbits, explicit $\AGL(2,\Z_8)$ lifting, and kernel-checked \codesm{LeanLRAT} verification of $4{,}786$ RUP/LRAT steps, we give an independent pure-kernel proof that $\alpha_4(\Z_8\times\Z_8)=28$.
+\end{enumerate}
+All $15$ Lean~4.35.0 modules compile with zero Mathlib, zero \codesm{sorry}, zero \codesm{admit}, zero \codesm{native_decide}, zero custom axioms, \codesm{-DwarningAsError=true}, and pass \codesm{leanchecker} with exit code~$0$. Every quantitative certificate is independently cross-verified across Safe Rust (\texttt{\scriptsize \#![forbid(unsafe\_code)]}), Zig~0.17.0 (\codesm{ReleaseSafe}), C++20/BMI2, Compiled Eshkol~v1.3.6-evolve, WSL \codesm{lrat-check} ($76{,}090$ LRAT steps), and Python~3.12 with negative tamper controls.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Scope}\label{sec:intro}
+
+Let $r_k(N)$ denote the maximum cardinality of a subset $A \subseteq \{0, 1, \dots, N-1\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP) $a, a+d, \dots, a+(k-1)d$ with $d \ge 1$. Erd\H{o}s and Tur\'{a}n~\cite{ErdosTuran1936} conjectured $r_k(N) = o(N)$, proved by Roth~\cite{Roth1953} for $k=3$ and Szemer\'{e}di~\cite{Szemeredi1975} for all $k \ge 3$. Erd\H{o}s Problem~\#142 asks for a true asymptotic formula for $r_k(N)$ and remains completely open.
+
+At the current frontier (December~2026), writing the defect $G_k(N) = \log(N/r_k(N))$, for $k=3$ the upper bound of Kelley--Meka~\cite{KelleyMeka2023} and Bloom--Sisask~\cite{BloomSisask2023} ($1/12$ and $1/9$) has been superseded by Raghavan~\cite{Raghavan2026}, giving $r_3(N) \le N\exp(-c(\log N/\log\log N)^{1/6})$, while the Behrend-type lower bound~\cite{Behrend1946,EHPS2024} gives $r_3(N) \ge N\exp(-C\sqrt{\log N})$ with recent paper-only constant improvement $C < 2.17035$ by Elsholtz--Roth~\cite{ElsholtzRoth2026} (and Lean-replayed $C > 2\sqrt{\ln(250/73)} \approx 2.219010$). For $k=4$, Green--Tao~\cite{GreenTao2017} prove $r_4(N) \le N/(\log N)^c$; for $k \ge 5$, Leng--Sah--Sawhney~\cite{LengSahSawhney2024} prove $r_k(N) \le N/\exp((\log\log N)^{c_k})$.
+
+\medskip
+\noindent\textbf{Explicit Epistemic Boundary.} \emph{Nothing in this paper solves Erd\H{o}s Problem~\#142 or improves the asymptotic upper or lower bounds on $r_k(N)$.} Instead, our work isolates and resolves five concrete, interconnected structural problems on the \emph{progression hypergraphs} $H_k(N)$ and their finite-group analogues $H_4(G)$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{LP Hierarchy Limits (Links~I--II):} Exact asymptotic limits and level separations of the Sherali--Adams~\cite{SheraliAdams1990} hierarchy $\SA_r(H_k(N))$ on the $k$-AP-free independent-set polytope.
+\item \textbf{Positional Game Thresholds (Link~III):} Exact Maker--Breaker thresholds $M_{\mathrm{MF}}(k), M_{\mathrm{BF}}(k)$ on $H_k(N)$ via the Erd\H{o}s--Selfridge potential~\cite{ErdosSelfridge1973} and kernel-checked strategy DAGs.
+\item \textbf{Finite-Group $4$-AP Extremal Caps (Links~IV--V):} Infinite exact structural reductions for non-abelian dihedral $D_{2n}$ and dicyclic/generalized quaternion $Q_{4n}$ groups, plus an independent pure-kernel SAT/LRAT~\cite{Sinz2005,CruzFilipe2017} closure of the abelian group $\Z_8 \times \Z_8$.
+\end{itemize}
+
+The unifying mathematical thread across all five links is \emph{symmetry-reduced affine invariance}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item In Links~I--II, dilation invariance of $H_k(N)$ allows multi-dimensional multiplicative F\o lner averaging over smooth boxes $\prod_{j} p_j^{a_j}$ ($a_j < L$) to cancel every higher-order moment exactly, matching the permutation-invariant \emph{Rook-Placement} pseudo-distribution $\Rook(r+1,k-1)$ with zero asymptotic gap.
+\item In Link~III, reflection symmetry $x \mapsto N-1-x$ and $1$-ply Erd\H{o}s--Selfridge cutoffs compress complete Maker--Breaker winning strategies on $H_4(N)$ into balanced-trie DAGs verifiable directly inside Lean~4's kernel.
+\item In Links~IV--V, index-$2$ coset decompositions (for $D_{2n}$ and $Q_{4n}$) and index-$4$ coset decompositions with lifted $\AGL(2,\Z_8)$ affine automorphisms (for $\Z_8 \times \Z_8$) collapse exponential search spaces into exact infinite reductions or $11$ compact LRAT unsatisfiability certificates.
+\end{enumerate}
+
+\section{Link I: Exact Round-1 and Round-2 Sherali--Adams Asymptotics}\label{sec:link1}
+
+For $k \ge 3$, $r \ge 0$, and $N \in \N$, the Round-$r$ Sherali--Adams relaxation~\cite{SheraliAdams1990} of the $k$-AP-free independent-set polytope on $H_k(N)$ is parameterized in exact integer-scaled form (scaling all pseudo-moments by a positive denominator $D \in \N_{>0}$) by a map $y : \mathrm{List}\,\N \to \Z$ representing $D \cdot \tilde{\mathbb{E}}[\prod_{i\in S} x_i]$ for $|S| \le r+1$. For disjoint sets $I, J \subseteq [0, N)$ with $|I|+|J| \le r$, define the inclusion--exclusion atom
+\[
+  \mathrm{atom}_y(I, J) \;=\; \sum_{T \subseteq J} (-1)^{|T|} \, y(I \cup T),
+\]
+and the multiplied atom $\mathrm{atomMulX}_y(I, J, x) = 0$ if $x \in J$, $\mathrm{atom}_y(I, J)$ if $x \in I$, and $\mathrm{atom}_y(I \cup \{x\}, J)$ otherwise. A pair $(D, y)$ is \emph{Round-$r$ symmetric Sherali--Adams feasible} (\code{SARoundSymFeasible}) if $D > 0$, $y(\emptyset)=D$, $y$ is permutation-invariant on duplicate-free subsets of $[0, N)$ of size $\le r+1$, $\mathrm{atom}_y(I, J) \ge 0$ for all disjoint $I, J$ with $|I|+|J| \le r+1$, and for every nontrivial $k$-AP $A = \{a + t d : 0 \le t < k\} \subseteq [0, N)$ ($d \ge 1$) and disjoint $I, J$ with $|I|+|J| \le r$,
+\begin{equation}\label{eq:sa-lift}
+  (k-1)\,\mathrm{atom}_y(I, J) \;-\; \sum_{t=0}^{k-1} \mathrm{atomMulX}_y(I, J, a + t d) \;\ge\; 0.
+\end{equation}
+The normalized objective value is $\frac{1}{D}\sum_{i=0}^{N-1} y(\{i\})$.
+
+\begin{theorem}[All-$k$ Round-1 Exact Limit]\label{thm:sa1-all-k}
+Formalized as \code{SAHierarchyExact.sa1_exact_limit_all_k}. For every $k \ge 3$,
+\[
+  \lim_{N \to \infty} \frac{\SA_1(H_k(N))}{N} \;=\; \frac{(k-1)^2}{k^2 - k + 1}.
+\]
+More precisely:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{(Exact lower bound for all $N$.)} The uniform pseudo-moment $y(\emptyset)=k^2-k+1$, $y(\{i\})=(k-1)^2$, $y(\{i,j\})=(k-1)(k-2)$ is Round-$1$ feasible for every $N \in \N$, giving $\SA_1(H_k(N)) \ge \frac{(k-1)^2}{k^2-k+1}N$.
+\item \emph{(Effective upper convergence.)} For every $m \ge 1$ and every $N \ge N_0(k, m)$, every Round-$1$ feasible $(D, y)$ satisfies
+\[
+  (k^2-k+1)\,m \sum_{i=0}^{N-1} y(\{i\}) \;\le\; \bigl((k-1)^2 m + (k^2-k+1)\bigr)\,N D.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof structure]
+The lower bound follows directly by checking the three Round-$1$ atom classes $(|I|,|J|) \in \{(1,0),(0,1)\}$ against~\eqref{eq:sa-lift}. For the upper bound, summing the lifted constraints $(k-1)y(\{x\}) - \sum_{u \in A} y(\{x, u\}) \ge 0$ and $(k-1)(D - y(\{x\})) - \sum_{u \in A}(y(\{u\}) - y(\{x,u\})) \ge 0$ with exact positive weights $(k-1)$ and $1$ over translates of a $k$-AP of step $s$ produces pure pair-moment differences of the form $y(\{t, t + j s\}) - y(\{t, t + s\})$ ($1 \le j \le k-1$), whose average over a multi-dimensional multiplicative F\o lner box $\prod_{p \le k-1} p^{a_p}$ telescopes with boundary error $O(N D / L)$.
+\end{proof}
+
+\subsection{Closure of Open Problem Q6: \texorpdfstring{$\lim_{N\to\infty} \SA_2^{\mathrm{full}}(H_3(N))/N = 6/13$}{lim SA2(H3(N))/N = 6/13}}
+
+Prior to this work, the Round-$2$ full-pair Sherali--Adams density on $3$-APs ($U_{\mathrm{full}}(N) = \SA_2^{\mathrm{full}}(H_3(N))$, Open Problem~Q6 in the Erd\H{o}s~\#142 Atlas) was bracketed only by finite shift-window LP duals ($6/13 \le \lim U_{\mathrm{full}}(N)/N \le 1137/2423 \approx 0.469253$ at window $W=36, 37$; $269/572 \approx 0.470280$ at $W=19$).
+
+\begin{theorem}[Exact Q6 Limit]\label{thm:q6}
+Formalized as \code{SA2ExactLimit.sa2Full_exact_limit_6_over_13}. The full Round-$2$ Sherali--Adams density on $3$-APs converges to $6/13$ with zero gap:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item For all $N \in \N$, there exists a Round-$2$ feasible $(13, y)$ with $\sum_{i=0}^{N-1} y(\{i\}) = 6N$.
+\item For every $m \ge 1$ and every $N \ge 1060 \cdot 6^{3m}$, every Round-$2$ feasible $(D, y)$ on $H_3(N)$ satisfies
+\[
+  13 m \sum_{i=0}^{N-1} y(\{i\}) \;\le\; (6m + 13)\,N D, \qquad\text{i.e.,}\qquad \frac{\SA_2^{\mathrm{full}}(H_3(N))}{N} \;\le\; \frac{6}{13} + \frac{1}{m}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof structure]
+At scale $s \ge 1$, form the reflection-symmetrized nonnegative combination of four lifted $3$-AP template pairs with exact integer weights $(5, 3, 3, 2)$ over offsets in $\{0,\dots,4\}$ (spanning maximum distance $10s$ after inclusion--exclusion on $\{0,1,2,3,4\}$). Because $y(\{u,v,w\}) = 0$ on every $3$-AP triple, all triple moments cancel algebraically into pure pair-moment differences across dilations $s, 2s, 3s, 4s, 6s$. Averaging over the $2$D multiplicative F\o lner box $s = 2^a 3^b$ ($0 \le a, b < L = 3m$) telescopes every pair-moment term up to boundary error bounded explicitly by $1060 \cdot 6^{3m} D \le N D$, yielding $13 m \sum y(\{i\}) \le (6m + 13) N D$.
+\end{proof}
+
+We also proved in \code{SAHierarchyExact.lean} the general binomial Round-$r$ lower barrier
+\begin{equation}\label{eq:binom-barrier}
+  B(k, r) \;=\; \frac{(k-1)\binom{r+k-2}{k-2}}{(k-1)\binom{r+k-1}{k-1} + 1},
+\end{equation}
+strictly improving the naive $(k-1)/(r+k)$ hypergraph barrier for every $r \ge 1, k \ge 3$ (\code{sa_round_r_strictly_beats_naive}). Remarkably, as Link~II reveals, even~\eqref{eq:binom-barrier} is \emph{not} tight for $k \ge 4, r \ge 2$.
+
+\section{Link II: The Universal Rook-Placement Pseudo-Distribution Law}\label{sec:link2}
+
+The central discovery of this monograph is that the extremal permutation-invariant Round-$r$ Sherali--Adams pseudo-distribution for $H_k(N)$ is governed not by binomial coefficients, but by \emph{rook polynomials} of rectangular chessboards.
+
+\begin{definition}[Rook-Board Numbers and $\Rook(r+1, k-1)$]\label{def:rook}
+For $m, n \in \N$, let $R(m, n)$ denote the number of placements of non-attacking rooks on an $m \times n$ chessboard:
+\[
+  R(m, n) \;=\; \sum_{j=0}^{\min(m, n)} \binom{m}{j}\binom{n}{j}\, j!.
+\]
+For $k \ge 3$ and $r \ge 0$, define the scaled moment denominator $D(k, r) = R(k-1, r+1)$ and the symmetric Round-$r$ pseudo-moment function $y_{k,r}^{\Rook}(S) = \mu_{k,r}(|S|)$ where
+\[
+  \mu_{k,r}(s) \;=\; \begin{cases}
+    (k-1)^{\underline{s}} \, R(k-1-s,\, r+1-s), & 0 \le s \le \min(k-1, r+1),\\
+    0, & \text{otherwise},
+  \end{cases}
+\]
+with falling factorial $a^{\underline{s}} = a(a-1)\cdots(a-s+1)$. The associated density is
+\[
+  \rho_{\Rook}(k, r) \;=\; \frac{(k-1)\, R(k-2, r)}{R(k-1, r+1)}.
+\]
+\end{definition}
+
+\begin{theorem}[Universal Rook-Placement Law, Transpose Duality, and Strict Dominance]\label{thm:rook-master}
+Formalized in \code{RookFolnerSA.lean}. For every $k \ge 3$, $r \ge 0$, and $N \in \N$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Feasibility} (\code{rook_sa_lower_all_k_r}): The pair $(D(k, r), y_{k,r}^{\Rook})$ is full permutation-invariant Round-$r$ Sherali--Adams feasible on $H_k(N)$ with objective $\rho_{\Rook}(k, r) \cdot N$.
+\item \textbf{Rook Transpose Duality} (\code{rookBoard_symm}): The chessboard symmetry $R(m, n) = R(n, m)$ induces the exact progression-length / SA-round duality
+\[
+  D(k, r) \;=\; D(r + 2,\, k - 2),
+\]
+so for instance $D(4, 1) = D(3, 2) = 13$ and $D(5, 2) = D(4, 3) = 73$.
+\item \textbf{Strict Dominance over the Binomial Barrier} (\code{rook_strictly_beats_binomial}): For every $k \ge 4$ and $r \ge 2$,
+\[
+  \rho_{\Rook}(k, r) \;>\; B(k, r) \;=\; \frac{(k-1)\binom{r+k-2}{k-2}}{(k-1)\binom{r+k-1}{k-1} + 1}.
+\]
+\item \textbf{Closed-Form Round-$2$ Law:} For $r = 2$ and $m = k - 1 \ge 2$,
+\[
+  \rho_{\Rook}(k, 2) \;=\; \frac{m(m^2 - m + 1)}{m^3 + 2m + 1},
+\]
+yielding $6/13$ ($k=3$), $21/34$ ($k=4$), $52/73$ ($k=5$), and $105/136$ ($k=6$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea]
+The key algebraic step is the exact finite-difference identity (\code{diffIter_rookMoment}):
+\[
+  \Delta_v \mu_{k,r}(u) \;=\; \begin{cases}
+    (k-1)^{\underline{u}} \, R(k-1-u,\, r+1-u-v), & u \le k-1 \text{ and } u+v \le r+1,\\
+    0, & \text{otherwise},
+  \end{cases}
+\]
+proved by induction on $v$ directly from the rook chessboard recurrence $R(m+1, n+1) = R(m+1, n) + (m+1)R(m, n)$. Nonnegativity of every atom $\mathrm{atom}_y(I, J) = \Delta_{|J|}\mu_{k,r}(|I|) \ge 0$ is immediate. For the lifted $k$-AP constraint~\eqref{eq:sa-lift} on $A$ with $|I|=u, |J|=v$, let $c_I = |A \cap I| \le u$ and $c_J = |A \cap J|$. The left-hand side of~\eqref{eq:sa-lift} equals
+\[
+  (k - 1 - c_I)\,A_0 - (k - c_I - c_J)\,A_1 \;\ge\; (k - 1 - u)\,A_0 - (k - u)\,A_1,
+\]
+where $A_0 = \Delta_v \mu_{k,r}(u)$ and $A_1 = \Delta_v \mu_{k,r}(u+1)$. Applying $R(m, n) = R(m, n-1) + m R(m-1, n-1)$ cancels the leading term and leaves $(k-1-u)\,R(k-1-u, r-u-v) \ge 0$ identically. For strict dominance over~\eqref{eq:binom-barrier}, writing $m=k-1$, one proves $R(m, r) \le r R(m-1, r)$ for all $m \ge 3, r \ge 2$ (\code{rookBoard_le_mul}), from which $B(k,r) < \rho_{\Rook}(k,r)$ follows by Pascal's identity.
+\end{proof}
+
+\subsection{Exact Zero-Gap Limits for \texorpdfstring{$\SA_2(H_4)$}{SA2(H4)}, \texorpdfstring{$\SA_2(H_5)$}{SA2(H5)}, and Strict Round-3 Separation}
+
+Building a general verified multi-dimensional multiplicative F\o lner dual engine (\code{certified_folner_upper_limit}) inside \code{RookFolnerSA.lean}, we prove that $\Rook(3, k-1)$ is \emph{exact} with zero asymptotic gap for $k=4$ and $k=5$, and that Round-$3$ strictly separates from Round-$2$ on $3$-APs:
+
+\begin{theorem}[Exact $\SA_2(H_4)$, Exact $\SA_2(H_5)$, and Strict $\SA_3(H_3)$ Separation]\label{thm:rook-folner-exact}
+Formalized in \code{RookFolnerSA.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Exact $\SA_2(H_4)$} (\code{sa2_H4_exact_limit_21_over_34}): $\lim_{N\to\infty} \SA_2(H_4(N))/N = 21/34$, certified by $10$ symmetrized templates over the $3$D $\{2,3,5\}$-F\o lner box (telescoping cost~$134$, effective threshold $N \ge 7547 \cdot 30^{270m}$).
+\item \textbf{Exact $\SA_2(H_5)$} (\code{sa2_H5_exact_limit_52_over_73}): $\lim_{N\to\infty} \SA_2(H_5(N))/N = 52/73$, certified by $22$ step-$2$ symmetrized templates over the $4$D $\{2,3,5,7\}$-F\o lner box (telescoping cost~$4230$, effective threshold $N \ge 295921 \cdot 210^{8462m}$).
+\item \textbf{Strict Round-$3$ Separation} (\code{sa3_H3_strict_separation_from_sa2}): For every $m \ge 1$ and $N \ge 10801 \cdot 210^{250m}$,
+\[
+  \frac{8}{21} \;\le\; \frac{\SA_3(H_3(N))}{N} \;\le\; \frac{8}{19} + \frac{1}{m},
+\]
+certified by $18$ templates over $\{2,3,5,7\}$ (cost~$124$). Since $8/19 < 6/13$ ($104 < 114$, strict margin $10/247 \approx 0.040486$), Round-$3$ Sherali--Adams strictly improves Round-$2$ asymptotically on $3$-APs.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Compiled Eshkol Higher-Order AD Peak-Gain Audit]
+Evaluating the continuous Round-$1 \to$ Round-$2$ tightening gain $\Delta_{1\to 2}(m) = \frac{m^2}{m^2+m+1} - \frac{m(m^2-m+1)}{m^3+2m+1}$ ($m = k-1$) via exact forward/higher-order automatic differentiation in Compiled Eshkol~v1.3.6-evolve (\code{verify_rook_folner.esk}) locates the unique concave interior peak at $m^* = 1.575284327$ ($\Delta'(m^*) = -3.61\times 10^{-16}$, $\Delta''(m^*) = -0.131583 < 0$, $\Delta(m^*) = 0.118150$), proving that $k=3$ ($m=2$, gain $10/91 \approx 0.109890$) achieves the unique integer maximum over all $k \ge 3$.
+\end{remark}
+
+\begin{table}[htb]
+\centering
+\caption{Summary of verified Sherali--Adams asymptotic limits and bounds on $H_k(N)$.}
+\label{tab:sa-summary}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$(k, r)$ & Binomial $B(k,r)$ & Rook $\rho_{\Rook}(k,r)$ & Certified Upper & F\o lner Primes & Status \\
+\midrule
+$(k, 1)$ & $\frac{(k-1)^2}{k^2-k+1}$ & $\frac{(k-1)^2}{k^2-k+1}$ & $\frac{(k-1)^2}{k^2-k+1}$ & $\{p \le k-1\}$ & Exact all $k\ge 3$ \\
+$(3, 2)$ & $6/13$ & $6/13$ & $6/13$ & $\{2,3\}$ & Exact (Q6 closed) \\
+$(4, 2)$ & $18/31 \approx 0.5806$ & $21/34 \approx 0.6176$ & $21/34$ & $\{2,3,5\}$ & Exact (zero gap) \\
+$(5, 2)$ & $40/61 \approx 0.6557$ & $52/73 \approx 0.7123$ & $52/73$ & $\{2,3,5,7\}$ & Exact (zero gap) \\
+$(3, 3)$ & $8/21 \approx 0.3810$ & $8/21 \approx 0.3810$ & $8/19 \approx 0.4211$ & $\{2,3,5,7\}$ & Strict $< 6/13$ \\
+$(6, 2)$ & $75/106 \approx 0.7075$ & $105/136 \approx 0.7721$ & open & --- & Rook lower bound \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Link III: General \texorpdfstring{$k$}{k}-AP Erd\H{o}s--Selfridge and Maker--Breaker Thresholds}\label{sec:link3}
+
+In the $k$-AP Maker--Breaker positional game on $[0, N)$~\cite{Beck1981}, Maker and Breaker alternate claiming unclaimed elements of $\{0, \dots, N-1\}$; Maker wins iff Maker's claimed set $M$ contains a nontrivial $k$-AP, and Breaker wins otherwise. Let $M_{\mathrm{MF}}(k)$ (resp.\ $M_{\mathrm{BF}}(k)$) denote the smallest $N$ for which Maker has a winning strategy when Maker (resp.\ Breaker) moves first.
+
+\begin{theorem}[General $k$-AP Erd\H{o}s--Selfridge Potential Theorem]\label{thm:es-kap}
+For every $k \ge 2$, $N \in \N$, and disjoint board state $(M, B)$ on $[0, N)$, define the potential
+\[
+  \pot_{k,N}(M, B) \;=\; \sum_{\substack{L \in \mathcal{L}_{k,N} \\ L \cap B = \emptyset}} 2^{|L \cap M|},
+\]
+where $\mathcal{L}_{k,N}$ is the family of all nontrivial $k$-APs in $[0, N)$. If $\pot_{k,N}(M, B) < 2^{k-1}$ when it is Maker's turn, or $\pot_{k,N}(M, B) < 2^k$ when it is Breaker's turn, then Breaker has an explicit greedy winning strategy (formalized as \code{ErdosSelfridgeKAP.erdos_selfridge_breaker_wins} using only constructive axioms \code{[propext, Quot.sound]}).
+\end{theorem}
+
+Combining Theorem~\ref{thm:es-kap} with reflection symmetry $x \mapsto N-1-x$, $1$-ply Erd\H{o}s--Selfridge cutoffs, and balanced-trie DAG certificates verified directly inside Lean~4's kernel (zero \code{native_decide}) completely classifies the $4$-AP game and establishes exact lower bounds for $k=5, 6$:
+
+\begin{theorem}[Complete $4$-AP Maker--Breaker Classification]\label{thm:mb4}
+For all $N \in \N$ (formalized as \code{MakerBreakerKAPMaster.makerFirst_4AP_iff} and \code{breakerFirst_4AP_iff}):
+\[
+  \mathrm{MakerWins}_{\mathrm{MF}}(4, N) \iff 13 \le N, \qquad
+  \mathrm{MakerWins}_{\mathrm{BF}}(4, N) \iff 17 \le N.
+\]
+Hence $M_{\mathrm{MF}}(4) = 13$ and $M_{\mathrm{BF}}(4) = 17$, certified by four compact strategy DAGs ($316$ nodes for $N=12$ MF Breaker, $160$ for $N=13$ MF Maker, $7{,}948$ for $N=16$ BF Breaker, $3{,}844$ for $N=17$ BF Maker; $12{,}268$ nodes total). Furthermore, Theorem~\ref{thm:es-kap} certifies inside \code{MakerBreakerKAPMaster.lean} that $M_{\mathrm{MF}}(5) \ge 11$, $M_{\mathrm{BF}}(5) \ge 13$, $M_{\mathrm{MF}}(6) \ge 15$, and $M_{\mathrm{BF}}(6) \ge 19$.
+\end{theorem}
+
+\begin{proposition}[$5$-AP Computational Frontier, \emph{computer-assisted}]\label{prop:mb5}
+Implemented in \code{mb_k5_omp.cpp}. Using our $16$-thread C++20/OpenMP/BMI2/POPCNT exact alpha-beta solver with reflection canonicalization, transposition hashing, and $1$-ply Erd\H{o}s--Selfridge pruning:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item Exact Maker-First threshold: $M_{\mathrm{MF}}(5) = 28$ ($N=27$ MF $\Rightarrow$ Breaker; $N=28$ MF $\Rightarrow$ Maker with winning first move $x=12$, corroborating the Lean lower bound $\forall N \ge 28$ in the Atlas).
+\item \textbf{Tightened Breaker-First upper bound:} $N=36$ BF $\Rightarrow$ Maker (all $18$ symmetry-reduced Breaker openings refuted; $1{,}431{,}820{,}887$ nodes in $116.32\,\mathrm{s}$), tightening the open bracket from $[31, 37]$ to
+\[
+  31 \;\le\; M_{\mathrm{BF}}(5) \;\le\; 36.
+\]
+\end{enumerate}
+\end{proposition}
+
+\section{Link IV: Infinite Non-Abelian \texorpdfstring{$4$}{4}-AP-Free Group Classifications}\label{sec:link4}
+
+For any finite group $(G, \cdot)$, a subset $S \subseteq G$ is \emph{$4$-AP-free} if there do not exist $a, g \in G$ such that $a, ag, ag^2, ag^3$ are four distinct elements all in $S$; let $\alpha_4(G)$ denote the maximum size of a $4$-AP-free subset of $G$. For $n \ge 2$, call $T \subseteq \Z_{2n}$ \emph{antipodal-free} if $T \cap (T + n) = \emptyset$, and let $\alpha_4^{\mathrm{anti}}(\Z_{2n})$ denote the maximum size of a $4$-AP-free, antipodal-free subset of $\Z_{2n}$.
+
+Consider the dihedral group $D_{2n} = \langle r, s \mid r^n = s^2 = 1,\, srs = r^{-1}\rangle$ ($n \ge 1$) and the dicyclic / generalized quaternion group $Q_{4n} = \langle r, s \mid r^{2n}=1,\, s^2 = r^n,\, srs^{-1} = r^{-1}\rangle$ ($n \ge 2$). Both decompose into a cyclic rotation coset $C_0 = \langle r\rangle$ and a reflection/cross coset $C_1 = \langle r\rangle s$.
+
+\begin{theorem}[Infinite Dihedral Classification]\label{thm:dihedral}
+Formalized as \code{NonAbelianInfiniteAP4.dihedral_ap4_exact_all_n}. For \emph{every} integer $n \ge 1$,
+\[
+  \alpha_4(D_{2n}) \;=\; 2\,\alpha_4(\Z_n),
+\]
+proved purely constructively (axioms \code{[propext, Quot.sound]}).
+\end{theorem}
+
+\begin{proof}
+Every element $g \in C_1$ of $D_{2n}$ is an involution ($g^2 = 1$), so any progression $a, ag, ag^2, ag^3$ with $g \in C_1$ satisfies $ag^2 = a$ and therefore never has four distinct elements. Thus only rotational steps $g \in C_0$ generate $4$-distinct progressions, and right multiplication by $g \in C_0$ preserves $C_0$ and $C_1$ independently (with step $g$ on $C_0$ and step $g^{-1}$ on $C_1$, both isomorphic to $\Z_n$). Hence $S = S_0 \sqcup S_1 s$ is $4$-AP-free in $D_{2n}$ iff $S_0$ and $S_1$ are independently $4$-AP-free in $\Z_n$.
+\end{proof}
+
+\begin{theorem}[Infinite Generalized Quaternion / Dicyclic Classification]\label{thm:quat}
+For \emph{every} integer $n \ge 2$, a subset $S = S_0 \sqcup S_1 s \subseteq Q_{4n}$ ($S_0, S_1 \subseteq \Z_{2n}$) is $4$-AP-free if and only if:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item both $S_0$ and $S_1$ are $4$-AP-free in $\Z_{2n}$, and
+\item at least one of $S_0, S_1$ is antipodal-free in $\Z_{2n}$.
+\end{enumerate}
+Consequently, for \emph{every} $n \ge 2$ (formalized as \code{NonAbelianInfiniteAP4.quaternion_ap4_exact_all_n} using only \code{[propext, Quot.sound]}),
+\[
+  \alpha_4(Q_{4n}) \;=\; \alpha_4(\Z_{2n}) + \alpha_4^{\mathrm{anti}}(\Z_{2n}).
+\]
+\end{theorem}
+
+\begin{proof}
+Every cross element $g = r^k s \in C_1$ satisfies $g^2 = r^n$ (the unique central involution). Hence any $4$-AP with step $g \in C_1$ starting at $a = r^x \in C_0$ takes the form
+\[
+  r^x,\quad r^y s,\quad r^{x+n},\quad r^{y+n} s \qquad (y \equiv k - x \pmod{2n}),
+\]
+which automatically has four distinct elements (since $n \not\equiv 0 \pmod{2n}$ and $C_0 \cap C_1 = \emptyset$). Conversely, given \emph{any} antipodal pair $\{x, x+n\} \subseteq S_0$ and \emph{any} antipodal pair $\{y, y+n\} \subseteq S_1$, choosing $k \equiv x + y \pmod{2n}$ realizes $\{r^x, r^y s, r^{x+n}, r^{y+n} s\}$ as a valid $4$-AP in $S$ with step $g = r^k s$. Thus $S$ avoids cross-coset $4$-APs iff at least one of $S_0, S_1$ is antipodal-free, and since rotational steps act independently on $C_0 \cong \Z_{2n}$ and $C_1 \cong \Z_{2n}$, the exact sum formula follows.
+\end{proof}
+
+Applying Theorems~\ref{thm:dihedral} and~\ref{thm:quat} to the exact cyclic values $\alpha_4(\Z_4)=3$, $\alpha_4(\Z_8)=5$, $\alpha_4(\Z_{16})=8$, $\alpha_4(\Z_{32})=13$ and proving $\alpha_4^{\mathrm{anti}}(\Z_{32}) = 11$ (via even/odd $\Z_{16}$ coset decomposition, $3$-orbit canonicalization of size-$7$ antipodal-free subsets of $\Z_{16}$, and witness $\{0,1,2,4,8,10,13,14,15,19,23\}$, mask \code{0x0088e517}; independently corroborated by a $71{,}304$-step LRAT certificate verified by WSL \code{lrat-check} and Safe Rust) closes the complete $2$-power dihedral and quaternion towers through order~$64$:
+
+\begin{corollary}[Order-$8$ to Order-$64$ Non-Abelian Exact Caps]\label{cor:nonabelian64}
+Inside \code{NonAbelianInfiniteAP4.lean}, the complete $2$-power dihedral and dicyclic towers through order~$64$ evaluate to:
+\begin{align*}
+  \alpha_4(D_8) &= 6, & \alpha_4(D_{16}) &= 10, & \alpha_4(D_{32}) &= 16, & \alpha_4(D_{64}) &= 26,\\
+  \alpha_4(Q_8) &= 5, & \alpha_4(Q_{16}) &= 8,  & \alpha_4(Q_{32}) &= 14, & \alpha_4(Q_{64}) &= 24.
+\end{align*}
+\end{corollary}
+
+\section{Link V: Independent Pure-Kernel SAT/LRAT Proof of \texorpdfstring{$\alpha_4(\Z_8 \times \Z_8) = 28$}{alpha4(Z8 x Z8) = 28}}\label{sec:link5}
+
+The order-$64$ abelian group $\Z_8 \times \Z_8$ admits an exact $4$-AP-free witness of size~$28$ (bitmask \code{0xecec44b3cea80019} in \code{Order64Abelian.lean}). To provide an independent, pure-kernel SAT/LRAT proof of the matching upper bound $\alpha_4(\Z_8 \times \Z_8) \le 28$, we couple coset affine orbit reduction with the verified linear-time bitmask LRAT checker \code{LeanLRAT.checkLRAT}~\cite{CruzFilipe2017} and framed Sinz sequential counters~\cite{Sinz2005}.
+
+\begin{theorem}[Independent Pure-Kernel SAT/LRAT Closure]\label{thm:z8x8-lrat}
+Formalized as \code{Order64Z8xZ8LRAT.exact_Z8xZ8_lrat}. $\alpha_4(\Z_8 \times \Z_8) = 28$.
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+Suppose $S \subseteq \Z_8 \times \Z_8$ is $4$-AP-free with $|S| \ge 29$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Coset Partition \& Max-Coset Normalization.} Decompose $\Z_8^2$ into the four cosets $C_{p,q} = \{(2u+p, 2v+q) : u,v \in \Z_4\}$ of $2\Z_8^2 \cong \Z_4^2$. Since $\sum |C_{p,q} \cap S| \ge 29$, translating $S$ places a maximum coset into $C_{0,0}$ with $|C_{0,0}\cap S| \ge 8$ and $|C_{p,q}\cap S| \le |C_{0,0}\cap S|$. Because $C_{0,0}\cap S$ is $4$-AP-free in $\Z_4^2$ and nonempty, it omits at least one vertical step, so an even translation inside $2\Z_8^2$ preserves all four coset cardinalities while fixing $(0,0) \in C_{0,0}\cap S$ and $(0,1) \notin C_{0,0}\cap S$.
+\item \textbf{$14$-Bit Sorted-Cursor Orbit Classification.} A pure-kernel recursion (\code{checkZ4x4Cursor}) over the remaining $14$ bits of $C_{0,0}$ proves that every $4$-AP-free subset of $\Z_4^2$ with size $\ge 8$ and $(0,0)\in S, (0,1)\notin S$ (exactly $1{,}214$ masks) lies in the $\AGL(2, \Z_4)$ orbit of one of $11$ canonical representatives (one of size~$10$, three of size~$9$, seven of size~$8$).
+\item \textbf{Explicit $\AGL(2, \Z_8)$ Lifting.} Every $(A, t) \in \AGL(2, \Z_4)$ has odd determinant $\det A \equiv 1 \pmod{2}$, whence $(\det A)^2 \equiv 1 \pmod{8}$ unconditionally. Lifting $(A, t)$ to $\phi(x, y) = (A(x,y)^{\mathsf{T}} + 2t) \bmod 8$ defines a group automorphism plus even shift of $\Z_8^2$ with explicit closed-form inverse $\phi^{-1}$ (requiring zero search). Pulling $S$ back along $\phi$ preserves $4$-AP-freeness and $|S| \ge 29$, maps $C_{0,0}\cap S$ identically onto the canonical orbit representative, and permutes $\{C_{0,1}, C_{1,0}, C_{1,1}\}$ via $A \bmod 2 \in \GL(2, \F_2)$, preserving all three coset caps $|C_{p,q}| \le |C_{0,0}|$.
+\item \textbf{Kernel-Checked Projected LRAT Refutations.} Fixing $C_{0,0}$ projects the $64$-variable $4$-AP CNF to $48$ free variables plus four framed Sinz cardinality blocks ($\sum_{v<48} x_v \ge 29 - |C_{0,0}|$ and three coset caps $\le |C_{0,0}|$, total $1{,}677$--$1{,}861$ variables). All $11$ CaDiCaL/drat-trim LRAT refutations ($4{,}786$ total RUP/LRAT steps, $185$--$1{,}102$ steps per orbit) are verified by pure kernel \code{decide} in \code{Order64_Z8xZ8_LRAT_Certs.lean} and bridged to a contradiction via \code{LeanLRAT.lrat_unsat_sound}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Formalization Fidelity, Axiom Audit, and Cross-Verification}\label{sec:verification}
+
+Every formal proof in this monograph is written in zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} using pure kernel reduction (\code{decide}), with zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, zero custom axioms, and \code{-DwarningAsError=true}. Every compiled \code{.olean} passes the independent Lean external kernel checker \code{leanchecker} with exit code~$0$.
+
+\begin{table}[htb]
+\centering
+\caption{Verbatim \texttt{\#print axioms} audit and \texttt{leanchecker} status for all primary theorems.}
+\label{tab:axioms}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.47\textwidth} >{\raggedright\arraybackslash}X l @{}}
+\toprule
+Module \& Main Theorem & Verbatim \texttt{\scriptsize \#print axioms} & \codesm{leanchecker} \\
+\midrule
+\codesm{SA2ExactLimit.sa2Full_exact_limit_6_over_13} & \codesm{[propext, Classical.choice, Quot.sound]} & EXIT 0 \\
+\codesm{SAHierarchyExact.sa1_exact_limit_all_k} & \codesm{[propext, Classical.choice, Quot.sound]} & EXIT 0 \\
+\codesm{SAHierarchyExact.sa_round_r_strictly_beats_naive} & \codesm{[propext, Quot.sound]} & EXIT 0 \\
+\codesm{RookFolnerSA.rookBoard_symm} & \codesm{[propext, Quot.sound]} & EXIT 0 \\
+\codesm{RookFolnerSA.rook_strictly_beats_binomial} & \codesm{[propext, Quot.sound]} & EXIT 0 \\
+\codesm{RookFolnerSA.rook_sa_lower_all_k_r} & \codesm{[propext, Classical.choice, Quot.sound]} & EXIT 0 \\
+\codesm{RookFolnerSA.sa2_H4_exact_limit_21_over_34} & \codesm{[propext, Classical.choice, Quot.sound]} & EXIT 0 \\
+\codesm{RookFolnerSA.sa2_H5_exact_limit_52_over_73} & \codesm{[propext, Classical.choice, Quot.sound]} & EXIT 0 \\
+\codesm{RookFolnerSA.sa3_H3_strict_separation_from_sa2} & \codesm{[propext, Classical.choice, Quot.sound]} & EXIT 0 \\
+\codesm{ErdosSelfridgeKAP.erdos_selfridge_breaker_wins} & \codesm{[propext, Quot.sound]} & EXIT 0 \\
+\codesm{MakerBreakerKAPMaster.makerFirst_4AP_iff}, \codesm{breakerFirst_4AP_iff} & \codesm{[propext, Classical.choice, Quot.sound]} & EXIT 0 \\
+\codesm{NonAbelianInfiniteAP4.dihedral_ap4_exact_all_n} & \codesm{[propext, Quot.sound]} & EXIT 0 \\
+\codesm{NonAbelianInfiniteAP4.quaternion_ap4_exact_all_n} & \codesm{[propext, Quot.sound]} & EXIT 0 \\
+\codesm{NonAbelianInfiniteAP4.exact_D64}, \codesm{exact_Q64} & \codesm{[propext, Classical.choice, Quot.sound]} & EXIT 0 \\
+\codesm{Order64Z8xZ8LRAT.exact_Z8xZ8_lrat} & \codesm{[propext, Classical.choice, Quot.sound]} & EXIT 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htb]
+\centering
+\caption{Six-language independent verification and negative tamper control matrix (\texttt{lab/affine\_folner\_suite/}).}
+\label{tab:multilang}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.21\textwidth} @{}}
+\toprule
+Language / Tool & Independent Verification Scope & Tamper Controls \\
+\midrule
+Lean~4.35.0 + \codesm{leanchecker} & All $15$ kernel-checked modules (Links~I--V) & Live kernel tamper reject \\
+\addlinespace[3pt]
+Safe Rust~1.94.1 (\codesm{forbid(unsafe_code)}) & Q6, $W{=}19/37$, $72$ Rook pairs, $\SA_2(H_4/H_5)$, $\SA_3(H_3)$, $12{,}268$ DAG nodes, $76{,}090$ LRAT steps, $D_{64}/Q_{64}/\Z_8^2$ ($0.167\,\mathrm{s}$) & $5/5$ tampers rejected \\
+\addlinespace[3pt]
+Zig~0.17.0 (\codesm{-OReleaseSafe}) & Zero-alloc $72$ Rook pairs, $\SA_2(H_4/H_5)$, $\SA_3(H_3)$, exhaustive $D_8, Q_8, D_{16}, Q_{16}$, order-$64$ caps & $2/2$ tampers rejected \\
+\addlinespace[3pt]
+C++20 / OpenMP / BMI2 & Exact $M_{\mathrm{MF}}(5)=28$; new record $M_{\mathrm{BF}}(5)\le 36$ ($1.43\times 10^9$ nodes) & Parity vs $k=4$ DAGs \\
+\addlinespace[3pt]
+Eshkol~v1.3.6-evolve (LLVM) & Exact Rook recurrence + higher-order AD peak gain ($m^*=1.575284$) & Residual $3.6\times 10^{-16}$ \\
+\addlinespace[3pt]
+WSL \codesm{lrat-check} + Python~3.12 & $12/12$ DIMACS/LRAT UNSAT proofs ($76{,}090$ steps) + $60$-file SHA-256 manifest & Word-boundary sorry audit \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Honest Epistemic Boundaries, Open Problems, and Disclosure}\label{sec:boundaries}
+
+\subsection{Explicit Epistemic Classification}
+Following the nine-label evidence discipline of the Erd\H{o}s~\#142 Atlas:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{\code{proof-checked}} (Lean~4 kernel + \code{leanchecker}): Theorems~\ref{thm:sa1-all-k}, \ref{thm:q6}, \ref{thm:rook-master}, \ref{thm:rook-folner-exact}, \ref{thm:es-kap}, \ref{thm:mb4}, \ref{thm:dihedral}, \ref{thm:quat}, Corollary~\ref{cor:nonabelian64}, and Theorem~\ref{thm:z8x8-lrat}.
+\item \textbf{\code{computer-assisted}} ($16$-thread C++20/BMI2/POPCNT, not yet DAG-extracted to Lean): Proposition~\ref{prop:mb5} ($M_{\mathrm{MF}}(5)=28$ and $M_{\mathrm{BF}}(5) \le 36$).
+\item \textbf{\code{verified}} (multi-language exact replay + tamper rejection): All rational dual certificates, $12{,}268$ Maker--Breaker DAG nodes, $76{,}090$ LRAT steps, and $60$ SHA-256 file digests in \code{verification_manifest.json}.
+\end{itemize}
+
+\subsection{Open Problems Motivated by the Chain}
+\begin{problem}[Exact Round-$2$ Conjecture for All $k \ge 6$]
+Does $\lim_{N\to\infty}\SA_2(H_k(N))/N = \rho_{\Rook}(k, 2) = \frac{m(m^2-m+1)}{m^3+2m+1}$ ($m = k-1$) hold for every $k \ge 6$ (starting at $\SA_2(H_6) = 105/136$)?
+\end{problem}
+
+\begin{problem}[Exact Round-$3$ Limit $\SA_3(H_3)$ and Lasserre/SDP Question Q7]
+Our Theorem~\ref{thm:rook-folner-exact}(3) brackets $\lim_{N\to\infty}\SA_3(H_3(N))/N \in [8/21, 8/19]$. Is the exact limit $8/21$ (attained by $\Rook(4, 2)$), or does a non-symmetric pseudo-distribution strictly exceed $8/21$? Furthermore, what is the asymptotic behavior of Round-$r$ Lasserre/SOS relaxations (Atlas~Q7), where positive-semidefiniteness breaks symmetric rook constructions?
+\end{problem}
+
+\begin{problem}[Pinpointing $M_{\mathrm{BF}}(5) \in {[31, 36]}$]
+Closing the remaining five values $N \in \{31, 32, 33, 34, 35\}$ for Breaker-First $5$-AP Maker--Breaker and extracting Lean-checkable strategy DAGs for $M_{\mathrm{MF}}(5)=28$ and $M_{\mathrm{BF}}(5)$.
+\end{problem}
+
+\subsection{AI-Assistance and Provenance Disclosure}
+This research was directed, designed, and audited by Alexander Stephen Donahue using AI-assisted formalization and software engineering tools (Antigravity / Gemini, alongside independent sibling agents in the Erd\H{o}s~\#142 Atlas repository) for proof search, Lean~4 tactic synthesis, multi-language verifier implementation, and \LaTeX{} typesetting. Every formal claim rests exclusively on machine-checked Lean~4.35.0 kernel derivations verified by \code{leanchecker}, and every computational claim is backed by reproducible open-source code, raw certificates, and SHA-256 checksums. No external peer review, journal acceptance, or minted DOI is claimed.
+
+\clearpage
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,16 @@
+# Compiled native binaries, debug symbols, and build caches (reproducible from source)
+*.exe
+*.pdb
+*.o
+*.obj
+*.lib
+*.exp
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+lean/.lake/
+# Regenerable >5 MB raw LRAT proofs (tracked via .lrat.xz archives or CNF + SHA-256 to satisfy A24 <5 MB cap)
+results/lrat/heisenberg_h4_ge33.lrat
+results/lrat/z4_3_ge37.lrat
+results/lrat/z2_z4_z8_ge33.lrat

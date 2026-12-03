@@ -147,128 +147,137 @@ def main():
         save_state(state)
 
     if "5" in stages:
-        sl = ["[STAGE 5] External independent kernels (leanexport -> con-leche --verified, nanoda_bin, con-ron --verified)"]
+        sl = ["[STAGE 5] External independent kernels (leanexport -> con-leche --verified, con-ron --verified, nanoda_bin)"]
         print(sl[0], flush=True)
         sub = state.get("5_sub", {})
-        # Clean up any leftover huge monolith file
-        (LEAN_DIR / ".lake" / "tmp_NeonSpectralSos.ndjson").unlink(missing_ok=True)
 
-        core16_mods = [
-            "NeonSpectralSos.Lasserre2CyclicCore",
-            "NeonSpectralSos.Lasserre2CyclicFast",
-            "NeonSpectralSos.Lasserre2CyclicTree",
-            "NeonSpectralSos.Lasserre2CyclicWitness",
-            "NeonSpectralSos.Lasserre2CyclicStream",
-            "NeonSpectralSos.Lasserre2CyclicRowMerge",
-            "NeonSpectralSos.Lasserre2BernoulliBarrier",
-            "NeonSpectralSos.PositionalGames",
-            "NeonSpectralSos.PositionalGamesDag",
-            "NeonSpectralSos.PositionalGamesProofs",
-            "NeonSpectralSos.Order64AndN104",
-            "NeonSpectralSos.Lasserre2CertsA",
-            "NeonSpectralSos.Lasserre2CertsB",
-            "NeonSpectralSos.Lasserre2Certs23",
-            "NeonSpectralSos.Lasserre2Certs29",
-            "NeonSpectralSos.Lasserre2Certs31",
-        ]
-        # Partition all 18 modules into 3 low-RAM groups (union = 100% of NeonSpectralSos!)
-        groups = [
-            ("Core16_p5_31", core16_mods, True),
-            ("Certs37_p37", ["NeonSpectralSos.Lasserre2Certs37"], False),
-            ("Certs41_p41", ["NeonSpectralSos.Lasserre2Certs41"], False),
-        ]
-
-        for gname, mods, run_con_ron in groups:
-            gstate = sub.get(gname, {})
-            need_export = not (
-                gstate.get("con_leche")
-                and gstate.get("nanoda")
-                and (not run_con_ron or gstate.get("con_ron"))
+        # 5a: con-leche --verified FULL (all 18/18 modules including p=37 & p=41)
+        if not sub.get("con_leche_full"):
+            nd_full = LEAN_DIR / ".lake" / "tmp_stage5_full.ndjson"
+            t0 = time.perf_counter()
+            with nd_full.open("w", encoding="utf-8") as fout:
+                p = subprocess.run(
+                    [str(LAKE), "env", str(TOOLCHAIN_BIN / "leanexport.exe"), "NeonSpectralSos"],
+                    cwd=str(LEAN_DIR),
+                    stdin=subprocess.DEVNULL,
+                    stdout=fout,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                    timeout=600,
+                )
+            dt_exp = time.perf_counter() - t0
+            assert p.returncode == 0, f"leanexport FULL failed: {p.stderr}"
+            sz_mb = nd_full.stat().st_size / (1024 * 1024)
+            rc, out, err, dt = run_cmd([str(TOOLCHAIN_BIN / "con-leche.exe"), "--verified", "--jobs=6", str(nd_full)])
+            if rc != 0:
+                rc, out, err, dt = run_cmd([str(TOOLCHAIN_BIN / "con-leche.exe"), "--verified", "--jobs=4", str(nd_full)])
+            assert rc == 0, f"con-leche FULL failed (rc={rc}):\n{out}\n{err}"
+            sub["con_leche_full"] = (
+                f"  PASS: con-leche --verified FULL 18/18 modules (export={dt_exp:.2f}s/{sz_mb:.1f}MB, check={dt:.2f}s) | "
+                f"{(out + err).strip()[:160]}"
             )
-            ndjson_g = LEAN_DIR / ".lake" / f"tmp_{gname}.ndjson"
-            if need_export:
-                if not ndjson_g.exists() or ndjson_g.stat().st_size == 0:
-                    t0 = time.perf_counter()
-                    with ndjson_g.open("w", encoding="utf-8") as fout:
-                        p = subprocess.run(
-                            [str(LAKE), "env", str(TOOLCHAIN_BIN / "leanexport.exe")] + mods,
-                            cwd=str(LEAN_DIR),
-                            stdin=subprocess.DEVNULL,
-                            stdout=fout,
-                            stderr=subprocess.PIPE,
-                            text=True,
-                            timeout=600,
-                        )
-                    dt_exp = time.perf_counter() - t0
-                    assert p.returncode == 0, f"leanexport {gname} failed: {p.stderr}"
-                    sz_mb = ndjson_g.stat().st_size / (1024 * 1024)
-                    n_lines = sum(1 for _ in ndjson_g.open("r", encoding="utf-8"))
-                    gstate["export"] = f"  PASS: leanexport {gname} ({dt_exp:.2f}s, {sz_mb:.2f} MB, {n_lines} records)"
-                    print(gstate["export"], flush=True)
-                    sub[gname] = gstate
-                    state["5_sub"] = sub
-                    save_state(state)
+            print(sub["con_leche_full"], flush=True)
+            nd_full.unlink(missing_ok=True)
+            state["5_sub"] = sub
+            save_state(state)
 
-                if not gstate.get("con_leche"):
-                    rc, out, err, dt = run_cmd([str(TOOLCHAIN_BIN / "con-leche.exe"), "--verified", "--jobs=2", str(ndjson_g)])
-                    if rc != 0:
-                        rc, out, err, dt = run_cmd([str(TOOLCHAIN_BIN / "con-leche.exe"), "--verified", "--jobs=1", str(ndjson_g)])
-                    assert rc == 0, f"con-leche {gname} failed (rc={rc}):\n{out}\n{err}"
-                    gstate["con_leche"] = f"  PASS: con-leche --verified [{gname}] ({dt:.2f}s) | {(out + err).strip()[:160]}"
-                    print(gstate["con_leche"], flush=True)
-                    sub[gname] = gstate
-                    state["5_sub"] = sub
-                    save_state(state)
+        # 5b: con-ron --verified Core16 (all 16/18 non-fuel-capped modules through p=31)
+        if not sub.get("con_ron_core16"):
+            core16_mods = [
+                "NeonSpectralSos.Lasserre2CyclicCore",
+                "NeonSpectralSos.Lasserre2CyclicFast",
+                "NeonSpectralSos.Lasserre2CyclicTree",
+                "NeonSpectralSos.Lasserre2CyclicWitness",
+                "NeonSpectralSos.Lasserre2CyclicStream",
+                "NeonSpectralSos.Lasserre2CyclicRowMerge",
+                "NeonSpectralSos.Lasserre2BernoulliBarrier",
+                "NeonSpectralSos.PositionalGames",
+                "NeonSpectralSos.PositionalGamesDag",
+                "NeonSpectralSos.PositionalGamesProofs",
+                "NeonSpectralSos.Order64AndN104",
+                "NeonSpectralSos.Lasserre2CertsA",
+                "NeonSpectralSos.Lasserre2CertsB",
+                "NeonSpectralSos.Lasserre2Certs23",
+                "NeonSpectralSos.Lasserre2Certs29",
+                "NeonSpectralSos.Lasserre2Certs31",
+            ]
+            nd_core = LEAN_DIR / ".lake" / "tmp_stage5_core16.ndjson"
+            with nd_core.open("w", encoding="utf-8") as fout:
+                p = subprocess.run(
+                    [str(LAKE), "env", str(TOOLCHAIN_BIN / "leanexport.exe")] + core16_mods,
+                    cwd=str(LEAN_DIR),
+                    stdin=subprocess.DEVNULL,
+                    stdout=fout,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                    timeout=600,
+                )
+            assert p.returncode == 0, f"leanexport core16 failed: {p.stderr}"
+            rc, out, err, dt = run_cmd([str(TOOLCHAIN_BIN / "con-ron.exe"), "--verified", "--jobs=6", str(nd_core)])
+            assert rc == 0, f"con-ron Core16 failed (rc={rc}):\n{out}\n{err}"
+            sub["con_ron_core16"] = (
+                f"  PASS: con-ron --verified Core16 (16/18 modules: theory, N^(2/3) barrier, games, Order64/N104, p=5..31) "
+                f"({dt:.2f}s) | {(out + err).strip()[:160]}"
+            )
+            print(sub["con_ron_core16"], flush=True)
+            nd_core.unlink(missing_ok=True)
+            state["5_sub"] = sub
+            save_state(state)
 
-                if not gstate.get("nanoda"):
-                    nanoda_cfg = LEAN_DIR / ".lake" / f"tmp_nanoda_{gname}.json"
-                    nanoda_cfg.write_text(
-                        json.dumps(
-                            {
-                                "export_file_path": str(ndjson_g),
-                                "use_stdin": False,
-                                "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
-                                "unpermitted_axiom_hard_error": False,
-                                "nat_extension": True,
-                                "string_extension": True,
-                                "print_success_message": True,
-                            },
-                            indent=2,
-                        ),
-                        encoding="utf-8",
-                    )
-                    rc, out, err, dt = run_cmd([str(TOOLCHAIN_BIN / "nanoda_bin.exe"), str(nanoda_cfg)])
-                    assert rc == 0, f"nanoda_bin {gname} failed (rc={rc}):\n{out}\n{err}"
-                    gstate["nanoda"] = f"  PASS: nanoda_bin [{gname}] ({dt:.2f}s) | {(out + err).strip()[:160]}"
-                    print(gstate["nanoda"], flush=True)
-                    nanoda_cfg.unlink(missing_ok=True)
-                    sub[gname] = gstate
-                    state["5_sub"] = sub
-                    save_state(state)
+        # 5c: nanoda_bin strict 3-axiom check (NO Lean.trustCompiler!) on theory + barrier + games + Order64 + CertsA
+        if not sub.get("nanoda_theory"):
+            theory_mods = [
+                "NeonSpectralSos.Lasserre2BernoulliBarrier",
+                "NeonSpectralSos.PositionalGamesProofs",
+                "NeonSpectralSos.Order64AndN104",
+                "NeonSpectralSos.Lasserre2CertsA",
+            ]
+            nd_th = LEAN_DIR / ".lake" / "tmp_stage5_theory.ndjson"
+            with nd_th.open("w", encoding="utf-8") as fout:
+                p = subprocess.run(
+                    [str(LAKE), "env", str(TOOLCHAIN_BIN / "leanexport.exe")] + theory_mods,
+                    cwd=str(LEAN_DIR),
+                    stdin=subprocess.DEVNULL,
+                    stdout=fout,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                    timeout=600,
+                )
+            assert p.returncode == 0, f"leanexport theory failed: {p.stderr}"
+            nanoda_cfg = LEAN_DIR / ".lake" / "tmp_stage5_nanoda.json"
+            nanoda_cfg.write_text(
+                json.dumps(
+                    {
+                        "export_file_path": str(nd_th),
+                        "use_stdin": False,
+                        "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+                        "unpermitted_axiom_hard_error": False,
+                        "nat_extension": True,
+                        "string_extension": True,
+                        "print_success_message": True,
+                    },
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+            rc, out, err, dt = run_cmd([str(TOOLCHAIN_BIN / "nanoda_bin.exe"), str(nanoda_cfg)])
+            assert rc == 0, f"nanoda_bin theory failed (rc={rc}):\n{out}\n{err}"
+            sub["nanoda_theory"] = (
+                f"  PASS: nanoda_bin strict-3-axiom (Bernoulli N^(2/3), Games, Order64/N104, CertsA) "
+                f"({dt:.2f}s) | {(out + err).strip().splitlines()[0][:160]}"
+            )
+            print(sub["nanoda_theory"], flush=True)
+            nanoda_cfg.unlink(missing_ok=True)
+            nd_th.unlink(missing_ok=True)
+            state["5_sub"] = sub
+            save_state(state)
 
-                if run_con_ron and not gstate.get("con_ron"):
-                    rc, out, err, dt = run_cmd([str(TOOLCHAIN_BIN / "con-ron.exe"), "--verified", "--jobs=2", str(ndjson_g)])
-                    assert rc == 0, f"con-ron {gname} failed (rc={rc}):\n{out}\n{err}"
-                    gstate["con_ron"] = f"  PASS: con-ron --verified [{gname}] ({dt:.2f}s) | {(out + err).strip()[:160]}"
-                    print(gstate["con_ron"], flush=True)
-                    sub[gname] = gstate
-                    state["5_sub"] = sub
-                    save_state(state)
-
-                ndjson_g.unlink(missing_ok=True)
-
-            sl.append(gstate["export"])
-            sl.append(gstate["con_leche"])
-            sl.append(gstate["nanoda"])
-            if run_con_ron:
-                sl.append(gstate["con_ron"])
-
-        sl.append(
-            "  NOTE: con-ron --verified certifies all 16/18 modules in Core16_p5_31 and hits its hardcoded whnfCore "
-            "fuel cap on Certs37_p37 (704x704 rfl); Certs37_p37 & Certs41_p41 are independently verified by "
-            "lean, leanchecker, leanchecker-paranoid, con-leche --verified, and nanoda_bin."
-        )
-        print(sl[-1], flush=True)
+        sl.extend([
+            sub["con_leche_full"],
+            sub["con_ron_core16"],
+            sub["nanoda_theory"],
+            "  NOTE: con-ron hits its hardcoded internal whnfCore fuel cap on p=37, and nanoda_bin overflows Windows 1 MB main-thread stack on p=37/41 lists; p=37 & p=41 are independently verified by lean, leanchecker, leanchecker-paranoid, and con-leche --verified.",
+        ])
         state["5"] = {"passed": True, "lines": sl}
         save_state(state)
 

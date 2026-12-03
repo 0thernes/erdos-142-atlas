@@ -1,100 +1,88 @@
-# Terminology and typography
+# Terminology, mathematical notation, constants, algorithms and typography
 
-The canonical spellings, symbols and conventions of the atlas, with the check
-that holds each one in place. This is the register the papers, the site and
-the white-paper pack are written against.
+The canonical spellings, symbols, constants, proof-kernel conventions, and LaTeX rules of the Erdős #142 Atlas (v0.19.0, Edition 7.0), together with the automated checks that enforce them. Every paper volume, static register, site page, and specialist monograph is written against this register.
 
-## The canonical objects
+## 1. Canonical mathematical objects
 
-| Object | Canonical form | Not | Meaning |
+| Object | Canonical form | Avoid | Meaning and domain |
 |---|---|---|---|
-| the extremal function | $r_k(N)$ | $r(k)$, $R_k(N)$ | the largest size of a subset of $\{1,\dots,N\}$ with no non-constant $k$-term progression |
-| the bounded-difference density | $\beta_k(D)$ | $\alpha_{k,D}$, $f(D)$, $\delta_k(D)$ | the limiting density when the common difference is restricted to $1..D$ |
-| the defect | $G_k(N)=\log(N/r_k(N))$ | the deficit | the shortfall of the extremal function from $N$ |
-| the defect exponent window | $1/6 \le \liminf \frac{\log G_3(N)}{\log\log N} \le \limsup \frac{\log G_3(N)}{\log\log N} \le 1/2$ | "the shape is pinned down" | open; the bounds allow the limit not to exist |
-| the finite interval bound | $f_{k,D}(N)$ | $\beta_k(D)$ | the maximum on one interval of length $N$ with differences at most $D$; a different quantity from $\beta_k(D)$ |
-| the cutoffs | $D$ | the cutoff $d$ | the largest forbidden common difference |
-| the levels | $k$ | $K$ | the number of terms in the forbidden progression |
+| extremal function | $r_k(N)$ | $r(k)$, $R_k(N)$ | largest cardinality of a subset of $\{1,\dots,N\}$ containing no nonconstant $k$-term arithmetic progression ($k \ge 3$) |
+| bounded-difference finite maximum | $f_{k,D}(n)$ | $\beta_k(D)$ | largest $k$-AP-free subset of $\{1,\dots,n\}$ forbidding common differences $1 \le d \le D$ |
+| bounded-difference limiting density | $\beta_k(D)$ | $\alpha_{k,D}$, $f(D)$, $\delta_k(D)$ | Fekete limit $\lim_{n\to\infty} f_{k,D}(n)/n = \inf_{n\ge 1} f_{k,D}(n)/n$ |
+| extremal defect | $G_k(N) = \log(N/r_k(N))$ | deficit | logarithmic shortfall from $N$ (natural logarithm) |
+| defect-exponent window | $1/6 \le \liminf \frac{\log G_3(N)}{\log\log N} \le \limsup \frac{\log G_3(N)}{\log\log N} \le 1/2$ | “shape is pinned down” | open; allows oscillation without a limiting exponent |
+| forbidden cutoff / progression length | $D$ (cutoff), $k$ (length) | cutoff $d$, length $K$ | $D \ge 1$ is maximum forbidden step; $d$ is a single progression step; $k \ge 3$ is progression length |
+| cyclic cap | $\operatorname{cap}_k(\mathbb{Z}_P)$ | $r_k(\mathbb{Z}_P)$ without modulus note | maximum subset of $\mathbb{Z}/P\mathbb{Z}$ avoiding nonconstant modular $k$-APs |
+| group $k$-AP-free maximum | $\alpha_k(G)$ (standard / one-sided), $\alpha_4^{2\mathrm{s}}(G)$ (two-sided) | conflating one- and two-sided | maximum subset of a finite group $G$ avoiding $\{g, gd, \dots, gd^{k-1}\}$ (distinct terms; right progressions; two-sided adds left progressions) |
+| saturation number | $s_k(N)$ | $r_k^{\min}(N)$ | minimum cardinality of an inclusion-maximal $k$-AP-free subset of $\{1,\dots,N\}$ |
+| asymmetric additive energies | $E_{1,1}(A)$, $E_{2,1}(A)$ | $E(A)$ unqualified | pair-collision counts bounding $(N - \lvert A\rvert)^2 \le k^2 \lvert A\rvert \max(E_{1,1}(A), E_{2,1}(A))$ |
+| $k$-AP hypergraph | $H_k(N)$ | $G_k(N)$ | $k$-uniform hypergraph of nonconstant $k$-APs on $\{1,\dots,N\}$ |
+| Sherali–Adams hierarchy | $\mathrm{SA}_r(H_k(N))$, $\mathrm{SA}_1^+(N)$, $U_{\mathrm{full}}(N)$ | bare $\mathrm{SA}$ without level | round-$r$ linear lift, round-1 PSD lift, and full degree-3 round-2 moment LP $\mathrm{SA}_2^{\mathrm{full}}(H_3(N))$ |
+| Lasserre / SoS hierarchy | $L_r(H_k(N))$, $L_r^+(\mathbb{Z}_p)$ | confusing with $\mathrm{SA}_r$ | degree-$2r$ sum-of-squares / PSD moment relaxation on intervals or cyclic groups $\mathbb{Z}_p$ |
+| Maker–Breaker thresholds | $M_{\mathrm{MF}}(k)$, $M_{\mathrm{BF}}(k)$ | $W^*(k)$ without first-player tag | smallest $N$ where Maker forces a $k$-AP in $[N]$ (Maker-first / Breaker-first) |
+| strict Avoider–Enforcer outcomes | $A_{\mathrm{AF}}(k)$, $A_{\mathrm{EF}}(k)$ | monotone threshold | Avoider-first / Enforcer-first winners; non-monotone in $N$ with Step-2 parity monotonicity |
+| independence polynomial & tail ratio | $T(N,m)$, $\rho(N) = \frac{T(N,r_3-1)^2}{T(N,r_3-2)\,T(N,r_3)}$ | $c_m$ without $N$ | count of $m$-element 3-AP-free subsets of $[N]$ and top-coefficient log-concavity ratio ($\rho < 1$ fails) |
+| finite non-abelian benchmarks | $H_p = \mathrm{Heis}_3(\mathbb{Z}/p\mathbb{Z})$, $E_d^\pm = 2_\pm^{1+2d}$, $D_{2n}$, $Q_{4n}$, $\mathrm{Twist}_2$ | ambiguous $H_4$ vs $H_4^{(2)}$ | modulus-$p$ Heisenberg group, extraspecial 2-groups, dihedral/quaternion families, and exponent-4 commutator-rank-2 order-64 control |
 
-Subscripts are set in prose with a subscript in HTML and with a subscript in
-LaTeX. The Unicode subscript forms are used only in prose, never inside
-math: write $\beta_3$, not the Unicode subscript form, wherever a LaTeX
-renderer or a math parser will see it.
+Subscripts are set with `<sub>` in HTML and LaTeX subscripts inside `$...$` math spans. Unicode subscript characters appear only in plain-text prose, never inside LaTeX math delimiters.
 
-## Logarithms
+## 2. Logarithms and sharp constants
 
-Every logarithm states its base. The repository writes $\log N$ for the
-natural logarithm and $\log_2 N$ for base 2, and the registers follow the
-same rule.
+Every logarithm states its base. The repository writes $\log N$ or $\ln N$ for the natural logarithm and $\log_2 N$ for base 2. Lower-bound Behrend-family constants convert between natural log and base 2 by the exact factor $1/\sqrt{\ln 2} \approx 1.201122408786$ (`GrokConstants.base2_nat_conversion`).
 
-The lower-bound constants are the place this matters most, because the two
-conventions differ by a factor of $1/\sqrt{\ln 2} \approx 1.20112$: the
-base-2 coefficient is the natural-log coefficient multiplied by that factor.
+| Construction / law | Natural log (or exact rational) | Base-2 / decimal enclosure | Epistemic tag |
+|---|---|---|---|
+| Behrend (1946) | $2\sqrt{2\ln 2} = 2.354820\dots$ | $2\sqrt{2} = 2.828427\dots$ | `verified` / `proof-checked` |
+| Elsholtz–Hunter–Proske–Sauermann (2024) | $2\sqrt{\ln(24/7)} = 2.220039\dots$ | $2\sqrt{\log_2(24/7)} = 2.666539\dots$ | `reported` / `proof-checked` (`GrokConstants`) |
+| 555tery (2026) | $2\sqrt{\ln(250/73)} = 2.219010\dots$ | $2.665303\dots$ | `proof-checked` (Lean replay) |
+| Elsholtz–Roth (arXiv:2611.40206v1, 2026) | $< 2.17035$ ($2.60685\sqrt{\ln 2}$) | $< 2.60685$ | `reported` (unrefereed preprint) |
+| Behrend rounding coefficient (Prop. 5.15) | $(\ln 2)^{3/2}/(4\sqrt{2})$ | $(0.1020148, 0.1020149)$ | `proof-checked` (`BehrendRounding`, `GrokProp515`) |
+| Round-1 & round-2 Sherali–Adams limits | $\mathrm{SA}_1(H_k)/N \to \frac{(k-1)^2}{k^2-k+1}$; $U_{\mathrm{full}}/N \to 6/13$ | $4/7$ ($k=3$); $6/13 \approx 0.461538$ | `proof-checked` (`SAHierarchyExact`, `SA2ExactLimit`, `SA2ExactSixThirteenths`) |
+| Rook-Placement SA limits | $\mathrm{SA}_2(H_4) \to 21/34$; $\mathrm{SA}_2(H_5) \to 52/73$; $\mathrm{SA}_3(H_3) \in [8/21, 8/19]$ | $0.617647$; $0.712329$; $[0.380952, 0.421053]$ | `proof-checked` (`RookFolnerSA`) |
+| Prime-base $k=5$ saturation exponent | $\log_{43}(20)$ ($20^5 = 3{,}200{,}000 < 3{,}418{,}801 = 43^4$) | $0.796483 < 4/5$ | `proof-checked` (`PrimeBaseSaturation`) |
+| Saturation universal lower separation | $k \ge 4$: $s_k(N) \ge \lceil\sqrt{N}\rceil$; $k = 3$: $2N \le 3 s_3^2 - s_3$ | exact factor $\sqrt{3/2} \approx 1.224745$ | `proof-checked` (`SaturationK4Theory`) |
 
-| construction | natural log | base 2 |
+A lower-bound constant quoted without its logarithmic base is an error, enforced automatically by `papers/suite/tools/check_constants.py`.
+
+## 3. Algorithms, data structures, and proof-kernel stack
+
+| Layer | Algorithm / structure | Verification trust base |
 |---|---|---|
-| Behrend 1946 | $2\sqrt{2\ln 2} = 2.354820$ | $2\sqrt{2} = 2.828427$ |
-| Elsholtz–Hunter–Proske–Sauermann 2024 | $2\sqrt{\ln(24/7)} = 2.220039$ | $2\sqrt{\log_2(24/7)} = 2.666539$ |
-| 555tery 2026 | $2\sqrt{\ln(250/73)} = 2.219010$ | $2.665303$ |
+| SAT / UNSAT refutation | CDCL (`CaDiCaL 2.1.2`, `Kissat`), Sinz sequential counters, Binary-Totalizer cardinality encoders, symmetry-breaking orbit splits | `drat-trim` $\to$ LRAT $\to$ HOL4-verified `cake_lpr`, plus zero-Mathlib Lean 4.35.0 LRAT checkers (`LratSoundness`, `LeanLRAT`, `Order64N8Engine`, `Staircase64SplitEngine`) |
+| Bounded-difference upper bounds | Strict-prefix reduction (`StrictPrefixReduction`) and lossless $(k-2)D$-window `(recent, blocked)` bit-compressed DP/DAG traversal (`GeneralCompression`) | Bit-for-bit cross-language replay (x86-64 BMI2 ASM, ISO C++20, `#![forbid(unsafe_code)]` Safe Rust, Zig `ReleaseSafe`, Go) + live peak-tamper rejection + Lean induction |
+| Convex relaxation duals | 2D multiplicative Følner grids ($2^a 3^b$, $2^a 9^b$), Rook-Placement transpose duality, $\mathrm{AGL}(1,\mathbb{F}_p)$-invariant degree-6 SOS duals, exact rational `Int`/`Nat` Gram checks | Zero-float exact arithmetic inside Lean 4.35.0 (`SA2ExactLimit`, `SA2ExactSixThirteenths`, `RookFolnerSA`, `Lasserre2Cert`, `Lasserre3CyclicSOS`, `lab/neon_spectral_sos/`) |
+| Positional game trees | Retrograde alpha-beta bitboard search with canonical DAG compression (`STree8` balanced tries, 2-move fork certificates, Erdős–Selfridge potential leaves) | Pure kernel `by decide` replay (`MakerBreaker3AP`, `MakerBreaker4AP`, `MakerBreaker5APFinal`, `MakerBreakerKAPMaster`, `AvoiderEnforcerOscillation`) + Rust/Zig verifiers |
+| Independent Lean kernel auditing | 5/6-kernel validation: default `lean` (4.35.0), `leanchecker`, `leanchecker --paranoid`, `con-leche`, `con-ron`, `nanoda_bin`, plus Mathlib Lean 4.33.1 | Strictly standard axioms within `[propext, Classical.choice, Quot.sound]`; zero `sorry`, `admit`, `native_decide`, or custom `axiom` in proved tier (`scripts/lean_sorry_fence_audit.py`) |
 
-A constant quoted without its base is wrong, not merely unclear. Enforced by
-`papers/suite/tools/check_constants.py`, which recomputes all of them and
-scans for the Behrend pairing mistakes that have occurred in this project.
+## 4. Terms that collide (do not conflate)
 
-## Terms that collide
-
-These are different objects that share a name. The distinction is preserved
-deliberately; do not unify them.
-
-| the term | means here | must not be confused with |
+| Term | Canonical meaning in this atlas | Must not be confused with |
 |---|---|---|
-| $r_{k,D}$ | O'Bryant's quantity: sets with no $k$-term *polynomial* progression of degree at most $D$ (arXiv:0811.3057) | the atlas's difference-bounded $\beta_k(D)$; the two coincide only at $D=1$ |
-| "asymptotic formula" | an explicit $g_k$ with $r_k(N)/g_k(N)\to1$ | "asymptotic equivalence", which the formal conjecture does not fix |
-| "exact" | an exact rational density | "exact rational", which the phrase usually carries in the registers |
-| "proved" | a published argument | "proof-checked", which means the Lean kernel accepted it |
-| "certified" | a finite certificate accepted by an independent program | "verified", which the atlas reserves for statements it checked itself |
-| "asymptotic" | a statement about $N$ growing | the finite values at $N\le211$, which are not an asymptotic |
-| "witness" | a set that attains a bound | "certificate", which proves the bound rather than attaining it |
+| $r_{k,D}$ | O'Bryant's *polynomial* progression bound of degree at most $D$ (arXiv:0811.3057) | difference-bounded $\beta_k(D)$ (coincides only at $D=1$) |
+| “asymptotic formula” | an explicit function $g_k$ with $r_k(N)/g_k(N) \to 1$ | unconstrained existential `∃ f, r ~ f` (tautological via `f := r`) |
+| “exact” | an exact rational density or exact finite integer optimum | an unrounded decimal approximation |
+| “proved” vs “proof-checked” | `proved` = published or paper argument; `proof-checked` = Lean kernel accepted | `computer-assisted` = independent non-verified checker accepted |
+| “certified” vs “verified” | `certified` = finite certificate accepted by independent programs; `verified` = checked directly by this repository | `reported` = attributed to an external source without local re-derivation |
+| “witness” vs “certificate” | `witness` attains a lower bound; `certificate` proves an upper bound or UNSAT refutation | using a period-bounded search to claim an upper bound (MC05) |
+| “asymptotic” | behavior as $N \to \infty$ | finite values $N \le 211$, which do not determine the asymptotic regime |
 
-## House style
+## 5. Mathematical English, diacritics, punctuation, and LaTeX house style
 
-- Quotation marks are typographic in prose: curly double and single quotes.
-  Straight quotes appear only inside code spans.
-- Dashes: an en dash for ranges and a minus sign for arithmetic. A Unicode
-  minus inside a math span is written as a LaTeX minus.
-- Spacing around binary operators follows the surrounding convention:
-  $k \ge 3$, not an ASCII comparison operator. ASCII comparison operators
-  inside prose are a lint finding.
-- Headings are sentence case.
-- Numbers in running prose keep the decimal precision the source supports;
-  a rounded figure is labelled as an approximation.
-- The label vocabulary is exactly nine: verified, proof-checked, paper-only,
-  computer-assisted, conjecture, speculation, reported, derived, unverified.
-  The finding vocabulary is exactly ten: bug, error, issue, problem, concern,
-  dilemma, conflict, gap, hole, blindspot.
-- Every paper and page states that Erdős #142 remains open.
+- **Diacritics (mandatory in prose and citations):** write **Erdős** (`Erd\H{o}s`), **Szemerédi** (`Szemer\'edi`), **Følner** (`F\o lner`), **Kıral** (`K\i ral`), **Rényi** (`R\'enyi`), **Turán** (`Tur\'an`), and **Csajbók–Nagy** (`Csajb\'ok--Nagy`).
+- **En-dashes for joint authors and numeric ranges:** write `Bloom–Sisask`, `Kelley–Meka`, `Green–Tao`, `Raff–Zeilberger`, `Sherali–Adams`, `Maker–Breaker`, `Avoider–Enforcer`, `Erdős–Selfridge`, `Cauchy–Schwarz`, `Elsholtz–Roth`, `Leng–Sah–Sawhney`, and ranges `52–64` (never ASCII hyphens between co-authors).
+- **Upright mathematical operators and blackboards:** set `\lim`, `\liminf`, `\limsup`, `\inf`, `\sup`, `\max`, `\min`, `\log`, `\ln`, `\exp`, `\gcd`, `\operatorname{cap}`, `\mathrm{AG}`, `\mathrm{AGL}`, `\mathrm{SA}`, `\mathrm{Heis}`, `\mathbb{Z}`, `\mathbb{F}`, `\mathbb{N}`, `\mathbb{R}`, `\mathbb{Q}` upright/blackboard in all math expressions.
+- **Comparison and arrow glyphs in prose:** use Unicode `≤`, `≥`, `→`, `≠`, `×`, `−` (or LaTeX `\le`, `\ge`, `\to`, `\neq`, `\times`) — never raw ASCII `<=`, `>=`, `->`, `!=` outside code spans or verbatim quotes.
+- **Quotation marks and headings:** typographic quotes in prose; straight quotes only inside code spans; sentence-case headings.
+- **Vocabulary discipline:** exactly nine epistemic labels (`verified`, `proof-checked`, `paper-only`, `computer-assisted`, `conjecture`, `speculation`, `reported`, `derived`, `unverified`) and exactly ten finding classes (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`).
+- **Epistemic banner:** every paper, release note, and site page states plainly that **Erdős #142 remains open** for every $k \ge 3$ and that all publications are AI-assisted and unrefereed.
 
-## The typography audit
-
-A scan of the canonical tree found no mojibake, no unbalanced math
-delimiter and no stray non-printing byte. The apparent exceptions are
-legitimate: a money amount, a shell variable such as `$out` or `$python`,
-and one deliberate mention of the character Â in another lane's evidence log.
-
-The prose gate is `scripts/lint_math_prose.py --check`, which runs against
-the recorded baseline in `scripts/lint_baseline.json`. The baseline records
-the findings that are deliberately kept: third-party trees, another lane's
-evidence, and the generated mirrors of register rows that quote source text
-verbatim. Update the baseline only when the change is intended.
-
-## Checking a document against this register
+## 6. Automated enforcement commands
 
     python -B papers/suite/tools/lint_text.py --repo
     python -B papers/suite/tools/check_numbers.py
     python -B papers/suite/tools/check_constants.py
     python -B scripts/lint_math_prose.py --check
     python -B scripts/check_front_door.py
+    python -B scripts/lean_sorry_fence_audit.py
 
-The first three are typography, number and constant checks; the fourth is the
-prose gate; the fifth is the front-door consistency check, which recomputes
-the counts and the ladder reach that every front door quotes.
+The first four verify typography, numerical rounding, logarithmic base constants, and math-prose/LaTeX structural integrity; the fifth verifies front-door register synchronization; the sixth enforces the Lean zero-sorry/zero-forbidden-axiom fence.

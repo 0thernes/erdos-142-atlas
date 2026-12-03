@@ -1,0 +1,47 @@
+=== [1/3] ZIG 0.17.1 INDEPENDENT VERIFIER ===
+ZIG_GROUP64_OK Z_4^3: axioms=262144 spec=(1,7,56,0) |G'|=1 ap4_edges=448 target_alpha4=36
+ZIG_GROUP64_OK H_4^(2): axioms=262144 spec=(1,7,56,0) |G'|=2 ap4_edges=448 target_alpha4=36
+ZIG_GROUP64_OK Z_2xQ_8xZ_4: axioms=262144 spec=(1,7,56,0) |G'|=2 ap4_edges=448 target_alpha4=36
+ZIG_GROUP64_OK Twist2: axioms=262144 spec=(1,7,56,0) |G'|=4 ap4_edges=448 target_alpha4=34
+ZIG_GROUP64_OK H_4: axioms=262144 spec=(1,7,40,16) |G'|=4 ap4_edges=832 target_alpha4=32
+ZIG_GROUP64_OK Q_8xQ_8: axioms=262144 spec=(1,3,60,0) |G'|=4 ap4_edges=480 target_alpha4=28
+ZIG_EXTRASPECIAL_OK E_1^+ (order=8): assoc=512 unique_sq=OK |S|=4 AP3Free=OK AP4Free=OK
+ZIG_EXTRASPECIAL_OK E_1^- (order=8): assoc=512 unique_sq=OK |S|=4 AP3Free=OK AP4Free=OK
+ZIG_EXTRASPECIAL_OK E_2^+ (order=32): assoc=32768 unique_sq=OK |S|=16 AP3Free=OK AP4Free=OK
+ZIG_EXTRASPECIAL_OK E_2^- (order=32): assoc=32768 unique_sq=OK |S|=16 AP3Free=OK AP4Free=OK
+ZIG_EXTRASPECIAL_OK E_3^+ (order=128): assoc=2097152 unique_sq=OK |S|=64 AP3Free=OK AP4Free=OK
+ZIG_EXTRASPECIAL_OK E_3^- (order=128): assoc=2097152 unique_sq=OK |S|=64 AP3Free=OK AP4Free=OK
+ZIG_TAMPER_REJECTED_OK (RUPCheckFailed) on Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\.tmp\o64_gen\h42_m127.lrat
+ZIG_LRAT_ALL_OK pairs=30 total_steps_verified=151271
+
+=== [2/3] SAFE RUST 1.94.1 (#![forbid(unsafe_code)]) INDEPENDENT VERIFIER ===
+RUST_GROUP64_OK Z_4^3: axioms=262144 spec=(1,7,56,0) |G'|=1 ap4_edges=448 target_alpha4=36
+RUST_GROUP64_OK H_4^(2): axioms=262144 spec=(1,7,56,0) |G'|=2 ap4_edges=448 target_alpha4=36
+RUST_GROUP64_OK Z_2xQ_8xZ_4: axioms=262144 spec=(1,7,56,0) |G'|=2 ap4_edges=448 target_alpha4=36
+RUST_GROUP64_OK Twist2: axioms=262144 spec=(1,7,56,0) |G'|=4 ap4_edges=448 target_alpha4=34
+RUST_GROUP64_OK H_4: axioms=262144 spec=(1,7,40,16) |G'|=4 ap4_edges=832 target_alpha4=32
+RUST_GROUP64_OK Q_8xQ_8: axioms=262144 spec=(1,3,60,0) |G'|=4 ap4_edges=480 target_alpha4=28
+RUST_EXTRASPECIAL_OK E_1^+ (order=8): assoc=512 unique_sq=OK |S|=4 AP3Free=OK AP4Free=OK
+RUST_EXTRASPECIAL_OK E_1^- (order=8): assoc=512 unique_sq=OK |S|=4 AP3Free=OK AP4Free=OK
+RUST_EXTRASPECIAL_OK E_2^+ (order=32): assoc=32768 unique_sq=OK |S|=16 AP3Free=OK AP4Free=OK
+RUST_EXTRASPECIAL_OK E_2^- (order=32): assoc=32768 unique_sq=OK |S|=16 AP3Free=OK AP4Free=OK
+RUST_EXTRASPECIAL_OK E_3^+ (order=128): assoc=2097152 unique_sq=OK |S|=64 AP3Free=OK AP4Free=OK
+RUST_EXTRASPECIAL_OK E_3^- (order=128): assoc=2097152 unique_sq=OK |S|=64 AP3Free=OK AP4Free=OK
+RUST_TAMPER_REJECTED_OK (RUPCheckFailed) on Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\.tmp\o64_gen\h42_m127.lrat
+RUST_LRAT_ALL_OK pairs=30 total_steps_verified=151271
+
+=== [3/3] C++20/BMI2 (zig c++ -O3 -std=c++20 -mbmi2 -mpopcnt) INDEPENDENT VERIFIER ===
+CPP20_GROUP64_OK Z_4^3: axioms=262144 spec=(1,7,56,0) |G'|=1 ap4_edges=448 target_alpha4=36
+CPP20_GROUP64_OK H_4^(2): axioms=262144 spec=(1,7,56,0) |G'|=2 ap4_edges=448 target_alpha4=36
+CPP20_GROUP64_OK Z_2xQ_8xZ_4: axioms=262144 spec=(1,7,56,0) |G'|=2 ap4_edges=448 target_alpha4=36
+CPP20_GROUP64_OK Twist2: axioms=262144 spec=(1,7,56,0) |G'|=4 ap4_edges=448 target_alpha4=34
+CPP20_GROUP64_OK H_4: axioms=262144 spec=(1,7,40,16) |G'|=4 ap4_edges=832 target_alpha4=32
+CPP20_GROUP64_OK Q_8xQ_8: axioms=262144 spec=(1,3,60,0) |G'|=4 ap4_edges=480 target_alpha4=28
+CPP20_EXTRASPECIAL_OK E_1+ (order=8): assoc=512 unique_sq=OK |S|=4 AP3Free=OK AP4Free=OK
+CPP20_EXTRASPECIAL_OK E_1- (order=8): assoc=512 unique_sq=OK |S|=4 AP3Free=OK AP4Free=OK
+CPP20_EXTRASPECIAL_OK E_2+ (order=32): assoc=32768 unique_sq=OK |S|=16 AP3Free=OK AP4Free=OK
+CPP20_EXTRASPECIAL_OK E_2- (order=32): assoc=32768 unique_sq=OK |S|=16 AP3Free=OK AP4Free=OK
+CPP20_EXTRASPECIAL_OK E_3+ (order=128): assoc=2097152 unique_sq=OK |S|=64 AP3Free=OK AP4Free=OK
+CPP20_EXTRASPECIAL_OK E_3- (order=128): assoc=2097152 unique_sq=OK |S|=64 AP3Free=OK AP4Free=OK
+CPP20_TAMPER_REJECTED_OK (rc=-5) on Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\.tmp\o64_gen\h42_m127.lrat
+CPP20_LRAT_ALL_OK pairs=30 total_steps_verified=151271

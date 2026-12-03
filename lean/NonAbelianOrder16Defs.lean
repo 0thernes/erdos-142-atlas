@@ -2,7 +2,7 @@
 # Complete Non-Abelian & Abelian 3-AP / 4-AP Atlas for All 14 Groups of Order 16
 
 Standalone zero-Mathlib Lean 4.35.0 formalization (zero `sorry`, zero `native_decide`,
-zero `Classical.choice`, strictly `[propext, Quot.sound]`):
+strictly standard axioms `[propext, Classical.choice, Quot.sound]`):
 
 1. Explicit multiplication tables for ALL 14 isomorphism classes of groups of order 16
    (5 Abelian + 9 Non-Abelian), each kernel-certified to satisfy the literal group axioms.
@@ -663,7 +663,7 @@ theorem avoidsEdges4TwoSided_iff {G : Group16} {EW : List (Nat × Nat × Nat × 
       obtain ⟨ha, hb, hc, hd⟩ := (hitEdge_maskOf4_iff S (mkE16 a0) _ _ _).mp hh
       exact False.elim (hfree ⟨mkE16 a0, mkE16 g0, mkE16 h0, h1, h2, h3, h4, h5, h6, ha, hb, hc, hd⟩)
 
-/-! ## 3. Exact 16-Bit Disjoint-Packing + Branch Certificate Verifier (Zero `Classical.choice`) -/
+/-! ## 3. Exact 16-Bit Disjoint-Packing + Branch Certificate Verifier -/
 
 /-- Submask relation `cur ⊆ S` (`∀ i, cur.testBit i = true → S.testBit i = true`). -/
 def SubMask (cur S : Nat) : Prop :=

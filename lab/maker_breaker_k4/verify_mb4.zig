@@ -288,6 +288,11 @@ pub fn main() u8 {
         .{ .k = 4, .n = 13, .af = true, .exp = true },
         .{ .k = 4, .n = 14, .af = true, .exp = false },
         .{ .k = 4, .n = 15, .af = true, .exp = true },
+        .{ .k = 4, .n = 16, .af = true, .exp = true },
+        .{ .k = 4, .n = 14, .af = false, .exp = true },
+        .{ .k = 4, .n = 15, .af = false, .exp = false },
+        .{ .k = 4, .n = 16, .af = false, .exp = true },
+        .{ .k = 4, .n = 17, .af = false, .exp = true },
     };
     for (ae_checks) |c| {
         build_aps(c.n, c.k);
@@ -304,6 +309,6 @@ pub fn main() u8 {
         _ = fflush(null);
     }
 
-    _ = printf("OVERALL ZIG VERIFICATION: %s\n", if (ok) @as([*:0]const u8, "ALL 21 CHECKS PASSED") else @as([*:0]const u8, "FAILED"));
+    _ = printf("OVERALL ZIG VERIFICATION: %s\n", if (ok) @as([*:0]const u8, "ALL 26 CHECKS PASSED") else @as([*:0]const u8, "FAILED"));
     return if (ok) 0 else 1;
 }

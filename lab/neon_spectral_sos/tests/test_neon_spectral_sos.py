@@ -6,6 +6,7 @@ for `lab/neon_spectral_sos/` (Erdos #142 Spectral-SoS & Crystal-Freezing Chain).
 import csv
 import hashlib
 import json
+import lzma
 import re
 import unittest
 from pathlib import Path
@@ -46,7 +47,8 @@ class TestNeonSpectralSos(unittest.TestCase):
         self.assertLess(by_n[29]["exact_density"], 0.39)
 
     def test_03_n104_top_tail_failure_and_unique_palindromic_crystal(self):
-        rows = list(csv.DictReader((RES / "tail_logconcavity_double_verified.csv").open("r", encoding="utf-8")))
+        with (RES / "tail_logconcavity_double_verified.csv").open("r", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
         by_n = {int(r["N"]): r for r in rows}
         # Verify exact r3 labels (caught & fixed N=95, 96 -> 26!)
         self.assertEqual(int(by_n[95]["r3"]), 26)
@@ -93,7 +95,19 @@ class TestNeonSpectralSos(unittest.TestCase):
             lrat = by_g[g]["lrat"]
             self.assertIn("s VERIFIED UNSAT", lrat["checker_out"])
             self.assertIn("rat=0", lrat["checker_out"])
-            self.assertTrue((ROOT / lrat["lrat"]).exists())
+            self.assertTrue((ROOT / lrat["cnf"]).exists(), f"Missing CNF for {g}")
+            self.assertEqual(len(lrat["raw_lrat_sha256"]), 64)
+            arch = lrat.get("lrat_archive")
+            if arch:
+                arch_path = ROOT / arch
+                self.assertTrue(arch_path.exists(), f"Missing archive {arch}")
+                self.assertLess(arch_path.stat().st_size, 5_000_000)
+                rt_sha = hashlib.sha256(lzma.decompress(arch_path.read_bytes())).hexdigest()
+                self.assertEqual(rt_sha, lrat["raw_lrat_sha256"])
+        # Verify p=41/43 LRAT proofs & p=41 primal witness exist
+        self.assertTrue((RES / "lrat" / "cap3_z41_ge10.lrat").exists())
+        self.assertTrue((RES / "lrat" / "cap3_z43_ge10.lrat").exists())
+        self.assertTrue((RES / "p41_first_integrality_gap_witness.json").exists())
 
     def test_05_eshkol_moonlab_qrng_artifacts_valid(self):
         esh = (RES / "eshkol_audit.txt").read_text(encoding="utf-8")
@@ -138,9 +152,12 @@ class TestNeonSpectralSos(unittest.TestCase):
 
         pdf = PAPER / "Donahue_2026_erdos142_spectral_sos_frontier.pdf"
         self.assertTrue(pdf.exists() and pdf.stat().st_size > 200_000)
-        log_txt = (PAPER / "main.log").read_text(encoding="utf-8", errors="ignore")
-        self.assertNotIn("Overfull \\hbox", log_txt)
-        self.assertNotIn("Overfull \\vbox", log_txt)
+        self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
+        log_path = PAPER / "main.log"
+        if log_path.exists():
+            log_txt = log_path.read_text(encoding="utf-8", errors="ignore")
+            self.assertNotIn("Overfull \\hbox", log_txt)
+            self.assertNotIn("Overfull \\vbox", log_txt)
 
     def test_08_checksums_manifest_integrity(self):
         manifest = ROOT / "CHECKSUMS.sha256"
@@ -153,6 +170,26 @@ class TestNeonSpectralSos(unittest.TestCase):
             self.assertTrue(fpath.exists(), f"Missing checksummed file: {rel}")
             actual_hex = hashlib.sha256(fpath.read_bytes()).hexdigest()
             self.assertEqual(actual_hex, expected_hex, f"SHA-256 mismatch on {rel}")
+
+    def test_09_build_standard_a24_file_size_and_legal_hygiene(self):
+        # Every non-ignored source/proof/result file must be strictly < 5 MB (Build Standard A24)
+        # and no new public file may assert '0thernes LLC' as legal entity.
+        skip_suffixes = {".exe", ".pdb", ".o", ".obj", ".pyc", ".tmp", ".bak"}
+        for p in ROOT.rglob("*"):
+            if ".lake" in p.parts or "__pycache__" in p.parts or not p.is_file():
+                continue
+            if p.suffix.lower() in skip_suffixes:
+                continue
+            if p.name in {"heisenberg_h4_ge33.lrat", "z4_3_ge37.lrat", "z2_z4_z8_ge33.lrat"}:
+                continue
+            self.assertLess(
+                p.stat().st_size,
+                5_000_000,
+                f"Build Standard A24 violation (>5 MB): {p.relative_to(ROOT)}",
+            )
+            if p.suffix.lower() in {".md", ".tex", ".lean", ".rs", ".zig", ".c", ".cpp", ".esk", ".yaml"}:
+                txt = p.read_text(encoding="utf-8", errors="ignore")
+                self.assertNotIn("0thernes llc", txt.lower(), f"Legal entity hygiene violation in {p.name}")
 
 
 if __name__ == "__main__":

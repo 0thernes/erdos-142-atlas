@@ -4,6 +4,7 @@ Non-Abelian Splitting Theorems (Theorems C.4, C.5, C.6, C.7) matching LeanLRAT's
 exact Sinz sequential counter clause numbering.
 """
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from order32_atlas import enumerate_all_51_order32, classify_famous_name
 from order16_atlas import extract_aps
 
-CADICAL = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin\cadical.exe")
+CADICAL = Path(shutil.which("cadical") or (Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.35.0" / "bin" / "cadical.exe"))
 
 
 def sinz_at_most_lits(lits, k, aux_base):

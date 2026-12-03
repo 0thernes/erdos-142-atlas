@@ -1,0 +1,146 @@
+{
+  "z32_antipodal_free": {
+    "label": "Z_32 antipodal-free >= 12",
+    "num_vars": 652,
+    "num_clauses": 1747,
+    "drat_steps": 113633,
+    "lrat_steps": 71304,
+    "cnf": "certs\\order64\\q64_z32_anti\\z32_anti_ge12.cnf",
+    "lrat": "certs\\order64\\q64_z32_anti\\z32_anti_ge12.lrat"
+  },
+  "z8x8_orbits": [
+    {
+      "label": "Z_8^2 orb 00 sz=10 0x17e7",
+      "num_vars": 1861,
+      "num_clauses": 5003,
+      "drat_steps": 2484,
+      "lrat_steps": 248,
+      "cnf": "certs\\order64\\z8x8\\orbit_00_sz10_17e7.cnf",
+      "lrat": "certs\\order64\\z8x8\\orbit_00_sz10_17e7.lrat",
+      "orbit_idx": 0,
+      "size": 10,
+      "mask": 6119
+    },
+    {
+      "label": "Z_8^2 orb 01 sz=9 0x0777",
+      "num_vars": 1769,
+      "num_clauses": 4759,
+      "drat_steps": 3280,
+      "lrat_steps": 486,
+      "cnf": "certs\\order64\\z8x8\\orbit_01_sz9_0777.cnf",
+      "lrat": "certs\\order64\\z8x8\\orbit_01_sz9_0777.lrat",
+      "orbit_idx": 1,
+      "size": 9,
+      "mask": 1911
+    },
+    {
+      "label": "Z_8^2 orb 02 sz=9 0x077d",
+      "num_vars": 1769,
+      "num_clauses": 4759,
+      "drat_steps": 3041,
+      "lrat_steps": 295,
+      "cnf": "certs\\order64\\z8x8\\orbit_02_sz9_077d.cnf",
+      "lrat": "certs\\order64\\z8x8\\orbit_02_sz9_077d.lrat",
+      "orbit_idx": 2,
+      "size": 9,
+      "mask": 1917
+    },
+    {
+      "label": "Z_8^2 orb 03 sz=9 0x13be",
+      "num_vars": 1769,
+      "num_clauses": 4775,
+      "drat_steps": 2792,
+      "lrat_steps": 281,
+      "cnf": "certs\\order64\\z8x8\\orbit_03_sz9_13be.cnf",
+      "lrat": "certs\\order64\\z8x8\\orbit_03_sz9_13be.lrat",
+      "orbit_idx": 3,
+      "size": 9,
+      "mask": 5054
+    },
+    {
+      "label": "Z_8^2 orb 04 sz=8 0x0377",
+      "num_vars": 1677,
+      "num_clauses": 4539,
+      "drat_steps": 2317,
+      "lrat_steps": 427,
+      "cnf": "certs\\order64\\z8x8\\orbit_04_sz8_0377.cnf",
+      "lrat": "certs\\order64\\z8x8\\orbit_04_sz8_0377.lrat",
+      "orbit_idx": 4,
+      "size": 8,
+      "mask": 887
+    },
+    {
+      "label": "Z_8^2 orb 05 sz=8 0x037b",
+      "num_vars": 1677,
+      "num_clauses": 4539,
+      "drat_steps": 1365,
+      "lrat_steps": 214,
+      "cnf": "certs\\order64\\z8x8\\orbit_05_sz8_037b.cnf",
+      "lrat": "certs\\order64\\z8x8\\orbit_05_sz8_037b.lrat",
+      "orbit_idx": 5,
+      "size": 8,
+      "mask": 891
+    },
+    {
+      "label": "Z_8^2 orb 06 sz=8 0x0577",
+      "num_vars": 1677,
+      "num_clauses": 4523,
+      "drat_steps": 2686,
+      "lrat_steps": 235,
+      "cnf": "certs\\order64\\z8x8\\orbit_06_sz8_0577.cnf",
+      "lrat": "certs\\order64\\z8x8\\orbit_06_sz8_0577.lrat",
+      "orbit_idx": 6,
+      "size": 8,
+      "mask": 1399
+    },
+    {
+      "label": "Z_8^2 orb 07 sz=8 0x0757",
+      "num_vars": 1677,
+      "num_clauses": 4515,
+      "drat_steps": 4763,
+      "lrat_steps": 1102,
+      "cnf": "certs\\order64\\z8x8\\orbit_07_sz8_0757.cnf",
+      "lrat": "certs\\order64\\z8x8\\orbit_07_sz8_0757.lrat",
+      "orbit_idx": 7,
+      "size": 8,
+      "mask": 1879
+    },
+    {
+      "label": "Z_8^2 orb 08 sz=8 0x075d",
+      "num_vars": 1677,
+      "num_clauses": 4515,
+      "drat_steps": 4763,
+      "lrat_steps": 1102,
+      "cnf": "certs\\order64\\z8x8\\orbit_08_sz8_075d.cnf",
+      "lrat": "certs\\order64\\z8x8\\orbit_08_sz8_075d.lrat",
+      "orbit_idx": 8,
+      "size": 8,
+      "mask": 1885
+    },
+    {
+      "label": "Z_8^2 orb 09 sz=8 0x11be",
+      "num_vars": 1677,
+      "num_clauses": 4547,
+      "drat_steps": 1393,
+      "lrat_steps": 185,
+      "cnf": "certs\\order64\\z8x8\\orbit_09_sz8_11be.cnf",
+      "lrat": "certs\\order64\\z8x8\\orbit_09_sz8_11be.lrat",
+      "orbit_idx": 9,
+      "size": 8,
+      "mask": 4542
+    },
+    {
+      "label": "Z_8^2 orb 10 sz=8 0x11ee",
+      "num_vars": 1677,
+      "num_clauses": 4547,
+      "drat_steps": 1068,
+      "lrat_steps": 211,
+      "cnf": "certs\\order64\\z8x8\\orbit_10_sz8_11ee.cnf",
+      "lrat": "certs\\order64\\z8x8\\orbit_10_sz8_11ee.lrat",
+      "orbit_idx": 10,
+      "size": 8,
+      "mask": 4590
+    }
+  ],
+  "z8x8_total_lrat_steps": 4786
+}

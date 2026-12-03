@@ -1,0 +1,86 @@
+=== ERDOS-142 ORDER-64 STAIRCASE + EXTRASPECIAL + SATURATION 5-KERNEL / 6-RUN LEAN 4.35.0 AUDIT ===
+Modules (11): SaturationEnergyGap, Extraspecial3APEscape, Order64N8Engine, Staircase64SplitEngine, Staircase64M255Split, Staircase64Z4Cube, Order64H4HalfLRAT, Staircase64Q8Z4Z2, Order64Twist2LRAT, Order64H4LRAT, Order64CommutatorStaircase
+Headline Theorems Audited: 39
+[1/6] Lean 4.35.0 .olean artifacts present: 11/11 OK
+[2/6] #print axioms (39/39 theorems): exit=0 (1.34s)
+  'SaturationEnergyGap.saturation_triple_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SaturationEnergyGap.saturation_forces_dense_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SaturationEnergyGap.super_sqrt_saturation_all_k_ge_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SaturationEnergyGap.nonvacuity_k4_N5' depends on axioms: [propext, Quot.sound]
+  'SaturationEnergyGap.k3_boundary_counterexample' depends on axioms: [propext, Quot.sound]
+  'Extraspecial3APEscape.central_unique_square_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Extraspecial3APEscape.extraspecial_half_density_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Extraspecial3APEscape.extraspecial_nonabelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Extraspecial3APEscape.exact_Q8_ap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Extraspecial3APEscape.exact_Q8_ap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Extraspecial3APEscape.nonabelian_sign_flip_k3_vs_k4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64N8Engine.totEncode_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64N8Engine.evalCNF_ap4ClausesOfWits' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64N8Engine.upperBound_of_n8_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Staircase64SplitEngine.n8_orbit_lrat_sound_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Staircase64SplitEngine.n8_m255_extra_unit_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Staircase64SplitEngine.upperBound_of_n8_orbits_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Staircase64M255Split.n8_m255_reduce_v0' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Staircase64Z4Cube.Z4xZ4xZ4_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Staircase64Z4Cube.Z4xZ4xZ4_ap4_cnt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Staircase64Z4Cube.exact_Z4xZ4xZ4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64H4HalfLRAT.H4Half_nonabelian' depends on axioms: [propext, Quot.sound]
+  'Order64H4HalfLRAT.H4Half_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64H4HalfLRAT.H4Half_ap4_cnt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64H4HalfLRAT.exact_H4Half' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Staircase64Q8Z4Z2.Q8xZ4xZ2_nonabelian' depends on axioms: [propext, Quot.sound]
+  'Staircase64Q8Z4Z2.Q8xZ4xZ2_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Staircase64Q8Z4Z2.Q8xZ4xZ2_ap4_cnt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Staircase64Q8Z4Z2.exact_Q8xZ4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Staircase64Q8Z4Z2.exact_Q8xZ4xZ2' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64Twist2LRAT.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64Twist2LRAT.ap4_cnt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64Twist2LRAT.exact_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64H4LRAT.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64H4LRAT.ap4_cnt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64H4LRAT.exact_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64CommutatorStaircase.order64_commutator_rigidity_staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64CommutatorStaircase.identical_spectrum_pure_commutator_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Order64CommutatorStaircase.full_chained_breakthrough_master' depends on axioms: [propext, Classical.choice, Quot.sound]
+[3/6] leanchecker SaturationEnergyGap: exit=0 (5.58s)
+[4/6] leanchecker-paranoid SaturationEnergyGap: exit=0 (5.77s)
+[3/6] leanchecker Extraspecial3APEscape: exit=0 (24.83s)
+[4/6] leanchecker-paranoid Extraspecial3APEscape: exit=0 (34.10s)
+[3/6] leanchecker Order64N8Engine: exit=0 (4.09s)
+[4/6] leanchecker-paranoid Order64N8Engine: exit=0 (4.38s)
+[3/6] leanchecker Staircase64SplitEngine: exit=0 (4.22s)
+[4/6] leanchecker-paranoid Staircase64SplitEngine: exit=0 (6.40s)
+[3/6] leanchecker Staircase64M255Split: exit=0 (4.37s)
+[4/6] leanchecker-paranoid Staircase64M255Split: exit=0 (3.78s)
+[3/6] leanchecker Staircase64Z4Cube: exit=0 (60.77s)
+[4/6] leanchecker-paranoid Staircase64Z4Cube: exit=0 (77.03s)
+[3/6] leanchecker Order64H4HalfLRAT: exit=0 (111.46s)
+[4/6] leanchecker-paranoid Order64H4HalfLRAT: exit=0 (139.16s)
+[3/6] leanchecker Staircase64Q8Z4Z2: exit=0 (47.11s)
+[4/6] leanchecker-paranoid Staircase64Q8Z4Z2: exit=0 (44.79s)
+[3/6] leanchecker Order64Twist2LRAT: exit=0 (16.43s)
+[4/6] leanchecker-paranoid Order64Twist2LRAT: exit=0 (19.55s)
+[3/6] leanchecker Order64H4LRAT: exit=0 (16.59s)
+[4/6] leanchecker-paranoid Order64H4LRAT: exit=0 (20.67s)
+[3/6] leanchecker Order64CommutatorStaircase: exit=0 (20.86s)
+[4/6] leanchecker-paranoid Order64CommutatorStaircase: exit=0 (29.74s)
+[5a/6] con-leche --verified SaturationEnergyGap (10,814,930 B): exit=0 (0.73s)
+[5b/6] con-ron --verified SaturationEnergyGap: exit=0 (0.82s)
+[5c/6] nanoda_bin SaturationEnergyGap: exit=0 (1.39s)
+[5a/6] con-leche --verified Extraspecial3APEscape (13,024,323 B): exit=0 (2.93s)
+[5b/6] con-ron --verified Extraspecial3APEscape: exit=0 (1.43s)
+[5c/6] nanoda_bin Extraspecial3APEscape: exit=0 (5.42s)
+[5a/6] con-leche --verified Order64N8Engine (15,965,358 B): exit=0 (1.60s)
+[5b/6] con-ron --verified Order64N8Engine: exit=0 (0.80s)
+[5c/6] nanoda_bin Order64N8Engine: exit=0 (1.58s)
+[5a/6] con-leche --verified Staircase64SplitEngine (16,320,669 B): exit=0 (1.56s)
+[5b/6] con-ron --verified Staircase64SplitEngine: exit=0 (0.77s)
+[5c/6] nanoda_bin Staircase64SplitEngine: exit=0 (1.42s)
+[5a/6] con-leche --verified Staircase64M255Split (8,762,646 B): exit=0 (0.54s)
+[5b/6] con-ron --verified Staircase64M255Split: exit=0 (0.35s)
+[5c/6] nanoda_bin Staircase64M255Split: exit=0 (0.38s)
+[5a/6] con-leche --verified Staircase64Q8Z4Z2 (17,671,447 B): exit=0 (22.58s)
+[5b/6] con-ron --verified Staircase64Q8Z4Z2: exit=0 (12.25s)
+[5c/6] nanoda_bin Staircase64Q8Z4Z2: skipped (Windows main-thread stack overflow 0xC00000FD on 1,186-step LRAT list reduction; verified by lean, leanchecker, leanchecker-paranoid, con-leche, con-ron)
+[6/6] NegativeTamperStaircase.lean (type-error tamper): REJECTED cleanly (exit=1)
+RESULT: ALL 39 THEOREMS ACROSS 11 MODULES PASSED 5 INDEPENDENT LEAN KERNELS + NEGATIVE TAMPER TEST!

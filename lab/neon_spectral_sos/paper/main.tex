@@ -302,7 +302,7 @@ $p$ & $m(p)$ & $\capthree$ & Lean $\Ltwo$ UB & $\Ltwo/p$ & $\capthree/p$ & Tight
 11 & $67^2$  & 4  & 4.044696  & 0.367700 & 0.363636 & Yes & Lean + Rust + Zig \\
 13 & $92^2$  & 4  & 4.284953  & 0.329612 & 0.307692 & Yes & Lean + Rust + Zig \\
 17 & $154^2$ & 5  & 5.008635  & 0.294626 & 0.294118 & Yes & Lean + Rust + Zig \\
-19 & $191^2$ & 6  & 6.011600  & 0.316400 & 0.315789 & Yes & Lean (Roth $6/19$) \\
+19 & $191^2$ & 6  & 6.011600  & 0.316400 & 0.315789 & Yes & Lean + Rust + Zig ($6/19$) \\
 23 & $277^2$ & 6  & 6.931029  & 0.301349 & 0.260870 & Yes & Lean + Rust + Zig \\
 29 & $436^2$ & 8  & 8.484630  & 0.292573 & 0.275862 & Yes & Lean + Rust + Zig \\
 31 & $497^2$ & 8  & 8.873054  & 0.286228 & 0.258065 & Yes & Lean + Rust + Zig \\
@@ -360,7 +360,9 @@ $\Ltwo - r_3 < 0.013$).
 \centering
 \caption{Zero-float exact integer SoS interval frontier $\Ltwo(\Hn{N})$ for $N = 14 \dots 29$.
 All $16$ values certify $\lfloor \Ltwo(\Hn{N}) \rfloor = r_3(N)$; bold entries mark densities
-strictly below $0.400$.}
+strictly below $0.400$. Here ``Primal'' is the unverified floating-point ADMM iterate (subject to
+$\sim 10^{-4}$ feasibility residual, which can slightly exceed the exact dual at $N = 18, 19$),
+whereas ``SoS UB'' is a rigorous zero-float integer dual upper bound.}
 \label{tab:interval}
 \footnotesize
 \setlength{\tabcolsep}{3.2pt}
@@ -658,32 +660,38 @@ small-$N$ analogue of $A_{104}^\star$) undergo complete entanglement collapse
 
 \subsection{Multi-Kernel Lean~4.35.0 Certification and Artifact Reproducibility}
 
-The entire 18-module Lean~4.35.0 package (\texttt{lab/neon\_spectral\_sos/lean/}, zero Mathlib,
+The entire 18-module Lean~4.35.0 package (\path{lab/neon_spectral_sos/lean/}, zero Mathlib,
 zero \texttt{sorry}, zero \texttt{native\_decide}) is packaged under a Palomar-style
-\texttt{Challenge.lean} / \texttt{Solution.lean} statement-fidelity contract and audited by
-\texttt{verify\_six\_kernels.py} across independent type-checking kernels:
-(1) \texttt{lake build -{}-wfail} and \texttt{lean -D warningAsError=true} ($0$ warnings);
-(2) \texttt{VerifyAxioms.lean} ($46$ audited headline theorems, strictly within
-$\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, with $8$ zero-axiom
-\texttt{[]} theorems and zero \texttt{sorryAx} / \texttt{Lean.ofReduceBool});
-(3) \texttt{leanchecker -{}-fresh NeonSpectralSos};
-(4) \texttt{leanchecker-paranoid -{}-fresh NeonSpectralSos};
-(5) \texttt{leanexport} $\to$ independent non-Lean-team external kernels
-\texttt{con-leche -{}-verified} ($59{,}794$ declarations accepted across all 18 modules),
-\texttt{nanoda\_bin} (strict 3-axiom allowlist, no \texttt{Lean.trustCompiler}), and
-\texttt{con-ron -{}-verified} (all 16 core/barrier/game/Order-64/$p \le 31$ modules; hits its
-hardcoded internal \texttt{whnfCore} fuel cap on $p = 37$, which is independently verified by
-the other four kernels); and
-(6) live negative tamper control \texttt{NegativeTamperTest.lean} (asserting false
-$\capthree(\Z_{19}) \le 5$, cleanly rejected with non-zero exit code).
-Complete reproduction scripts, SHA-256 checksums (\texttt{CHECKSUMS.sha256}), and regression
-tests (\texttt{tests/test\_neon\_spectral\_sos.py}) reside under
-\texttt{lab/neon\_spectral\_sos/}.
+\path{Challenge.lean} / \path{Solution.lean} statement-fidelity contract and audited by
+\path{verify_six_kernels.py} across independent type-checking kernels:
+\begin{enumerate}[leftmargin=1.6em,topsep=0.2em,itemsep=0.08em]
+  \item \texttt{lake build -{}-wfail} and \texttt{lean -D warningAsError=true} ($0$ warnings);
+  \item \path{VerifyAxioms.lean} ($46$ audited headline theorems, including $8$ zero-axiom
+  \texttt{[]} theorems and the rest within \texttt{propext}, \texttt{Classical.choice}, and
+  \texttt{Quot.sound}, with zero \texttt{sorryAx} or \path{Lean.ofReduceBool});
+  \item \texttt{leanchecker -{}-fresh NeonSpectralSos} ($503.33$\,s, all $18$ modules);
+  \item \path{leanchecker-paranoid} \texttt{-{}-fresh NeonSpectralSos} ($529.44$\,s, all $18$ modules);
+  \item \texttt{leanexport} $\to$ independent non-Lean-team external kernels:
+  \texttt{con-leche -{}-verified} ($59{,}794$ declarations accepted across all $18$ modules,
+  $182.66$\,s), \texttt{con-ron -{}-verified} ($59{,}775$ declarations across all $16$ core,
+  barrier, game, Order-64, and $p \le 31$ modules, $51.86$\,s; hits its hardcoded internal
+  \texttt{whnfCore} fuel cap on $p = 37$), and \texttt{nanoda\_bin} ($60{,}867$ declarations
+  across core theory, \path{Lasserre2BernoulliBarrier}, \path{PositionalGamesProofs},
+  \path{Order64AndN104}, and \path{Lasserre2CertsA} under a strict 3-axiom allowlist with no
+  \path{Lean.trustCompiler}, $117.37$\,s; larger $p = 37, 41$ lists overflow
+  \texttt{nanoda\_bin}'s 1\,MB Windows main-thread stack and are independently verified by
+  \texttt{lean}, \texttt{leanchecker}, \path{leanchecker-paranoid}, and
+  \texttt{con-leche -{}-verified});
+  \item Live negative tamper control \path{NegativeTamperTest.lean} (asserting false
+  $\capthree(\Z_{19}) \le 5$, cleanly rejected with non-zero exit code).
+\end{enumerate}
+Complete reproduction scripts, SHA-256 checksums (\path{CHECKSUMS.sha256}), and regression
+tests (\path{tests/test_neon_spectral_sos.py}) reside under \path{lab/neon_spectral_sos/}.
 
 \section{Open Questions}
 \label{sec:open}
 
-\begin{enumerate}[leftmargin=1.6em,itemsep=0.2em]
+\begin{enumerate}[leftmargin=1.6em,topsep=0.2em,itemsep=0.1em]
   \item \textbf{Linear-density Order-2 Lasserre barrier on $\Hn{N}$:} Can an Order-2 PSD
   pseudodistribution exceed $\Omega(N^{2/3})$ and achieve $\Ltwo(\Hn{N}) = \Omega(N)$ (or
   $\Omega(N^{1-\varepsilon})$), or does Order-2 Lasserre already prove a sublinear $o(N)$ bound?
@@ -696,7 +704,9 @@ tests (\texttt{tests/test\_neon\_spectral\_sos.py}) reside under
   with full $\mathrm{AGL}(2, \Z/8\Z)$ symmetry breaking and LRAT proof.
 \end{enumerate}
 
+\vspace{-0.3em}
 \begin{thebibliography}{9}
+\setlength{\itemsep}{0.1em}
 
 \bibitem{Behrend1946}
 F.~A. Behrend,
