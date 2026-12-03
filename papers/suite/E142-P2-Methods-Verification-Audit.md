@@ -1,6 +1,6 @@
 # Methods, Verification and Audit Dossier for the Erdős #142 Atlas: How Every Claim Was Produced, Checked, Cross-Reviewed, and Could Be Refuted
 
-*Erdős #142 Atlas paper series, P2 (atlas release v0.19.4)*
+*Erdős #142 Atlas paper series, P2 (atlas release v0.19.5)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** This paper explains how every result in the series was produced and checked: which programs computed it, which independent program or proof assistant re-checked it, what would refute it, and how a reader can reproduce or authenticate the files. It contains no new mathematics.
 
-This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.19.4, build commit `7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
+This paper documents the process behind the Erdős #142 atlas (`0thernes/erdos-142-atlas`, release v0.19.5, build commit `6c4484eb4825f6806fa669940fd4e0445f4eebba`) so that a reader can decide how far to trust each result reported in the main white paper [P1] without trusting any of the AI systems that produced it. It defines the evidential vocabulary precisely; in particular, **"certified" means that a machine-checkable certificate exists in the repository and an independent program re-checks it in exact arithmetic, or that the Lean kernel accepts a proof. It never means human peer review, which no result in the atlas has had.** It then describes the research process (seats, registers, merge and deduplication), the test and continuous-integration ladder, the certificate formats and the exact commands that re-check them, the cross-model and independent-implementation reviews, a falsification table that states for every headline claim what observation would refute it, the reproducibility and authentication chain (file manifests, release tags, build-provenance attestation), the threats to validity, and a full disclosure of AI use. Counts quoted from the registers are generated from the repository at build time (`papers/suite/generated/facts.json`).
 
 **Keywords:** research integrity; verification; certificates; Lean 4; Sherali–Adams; reproducibility; provenance; AI-assisted mathematics; falsifiability.
 
@@ -98,7 +98,7 @@ evidence: nothing is deleted, and refuted items stay with status
 Claims live in registers, not in prose (ADR 0002, `docs/adr/`). The main
 registers at this build are:
 
-- `FINDINGS.tsv`: 666 rows, each with an id, one of ten classes, a zone,
+- `FINDINGS.tsv`: 667 rows, each with an id, one of ten classes, a zone,
   the finding, evidence, next step, a status and a label. It is
   generated from `scripts/gen_tables.py` and the seat TSV files, and CI
   checks that regenerating it changes nothing (the “register fixed
@@ -124,7 +124,7 @@ contents.
 `lab/dedupe.py` ingests the registers, normalises each claim into a node
 (stratum, quantifiers, regime, fingerprint hash), merges duplicates only
 when they agree on witness and validity range, and records cycles and
-schema violations. At this build it read 713 claims, merged 0, retained
+schema violations. At this build it read 714 claims, merged 0, retained
 1 conflict and 1 corecursive cycle, and reported 0 schema violations
 (the Fable/Opus rows that put a label in the class column, register row
 GR83). Because merging requires agreement on witness and range, two
@@ -176,12 +176,12 @@ hidden.
 
 Since v0.4.0 every CI runner image is pinned (`ubuntu-24.04`,
 `windows-2025`, `macos-15`) so that a silent image upgrade cannot change
-outputs (OI19). The Build Standard v1.2.0 audit at `v0.19.4` passes **73
+outputs (OI19). The Build Standard v1.2.0 audit at `v0.19.5` passes **73
 items**, with 0 partial, 0 failing, and 17 not applicable
 (`docs/BUILD_STANDARD_COMPLIANCE.md`); the dual Build Standard +
 Playbook v1.3 summary is in `docs/CHECKLIST_AUDIT.md` and the full
 43-item Gold Standard Release Checklist of *Defensible Independent AI
-Research Playbook* (v1.3) is scored at `v0.19.4` in
+Research Playbook* (v1.3) is scored at `v0.19.5` in
 `docs/PLAYBOOK_V13_COMPLIANCE.md` (with the historical `v0.4.0`–`v0.5.0`
 Grok baseline kept unchanged in `docs/GROK_COMPLIANCE_REPORT.md`).
 
@@ -242,9 +242,9 @@ archived digests. In a separate four-term calculation at cutoff 22, all
 their archived LRAT digests and passed the checker. Each cyclic result
 excludes the weight threshold stated for its own period. [Finite
 interval
-receipts](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md)
+receipts](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md)
 · [Cyclic
-receipts](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md)
+receipts](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md)
 
 ## 4.2 Commands
 
@@ -262,7 +262,7 @@ checkout prints.
 | cutoffs 39–51 | `lab/astra_prefix_crosscheck/check.cpp`, `layers39.cpp` (README there) | `cutoff39.tsv`, `receipt.tsv` |
 | finite $`r_k`$ proofs | `just verify` (Codex `finite_range.py verify`, `constraint_cores.py verify`) | pass |
 | 312 SAT proofs | Astra’s replay (`docs/research/SCIENTIFIC_REVIEW.md`); `python grok-dossier/lab/verified_sat/lrat_replay.py` | 312 hashes match; `drat-trim` accepts; `cake_lpr` prints `s VERIFIED UNSAT` 312 times |
-| $`\beta_4(22)=16/39`$ (Table 2) | [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/lab/cutoff22-future/README.md) | Lean checks admissibility of all prefixes of the period-78 word and their lower counts. An independent C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints for the matching upper bound. A 34-site witness attains the additive constant 236. |
+| $`\beta_4(22)=16/39`$ (Table 2) | [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/lab/cutoff22-future/README.md) | Lean checks admissibility of all prefixes of the period-78 word and their lower counts. An independent C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints for the matching upper bound. A 34-site witness attains the additive constant 236. |
 | Lean, kernel-checked finite facts | `bash grok-dossier/lean-core/run.sh` (required CI job `grok-lean-core.yml`) | 70 theorems; `TamperMustFail.lean` rejected |
 | Lean coverage table | `python grok-dossier/lean-coverage/lean_coverage.py` | `LEANCOV_OK`; no dangling Lean reference |
 | Lean, zero-Mathlib library | CI job `lean 4.35.0 kernel audit` (`neon4-dossier/lean`) | builds; axioms within the standard three; tamper test rejected |
@@ -283,9 +283,9 @@ weight $`s`$ was 166. At cutoffs 24–26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon’s period-27 witness of
 weight 11 give the four exact densities. [Cutoff-23 certificate and
 plateau
-proof](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/lab/cutoff23-26/README.md)
+proof](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/lab/cutoff23-26/README.md)
 · [Lean
-statements](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/lean/Cutoff23Plateau.lean)
+statements](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/lean/Cutoff23Plateau.lean)
 
 The earlier $`23/55`$ upper certificate has its own replay record. Grok
 produced the dump. Neon’s enlarged-table checker and a native Lean
@@ -295,9 +295,9 @@ outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper $`16/39`$ upper
 certificate uses a separate checkpoint file and verifier. [Earlier dump,
 hashes and
-replay](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/lab/cutoff22-23-55/README.md)
+replay](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/lab/cutoff22-23-55/README.md)
 · [Upper certificate and independent
-replay](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/lab/cutoff22-future/README.md)
+replay](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/lab/cutoff22-future/README.md)
 
 ## 4.3 Lean coverage
 
@@ -334,7 +334,7 @@ not formalizable now 1, not formalizable 2.
 | T5.18 | Theorem 5.18, library bridge (`APFree` and `IsAPOfLength`) | proved | `neon4-dossier/lean/Neon4Erdos142/FormalAudit.lean: oai_eq_fc_of_ge_two` | core Lean, five kernels (Neon C32) |
 | P5.19 | Proposition 5.19, the unconstrained statement is a tautology | proved | `FormalAudit.tautology_exploit_unconstrained_asymptotic` |  |
 | P5.20 | Proposition 5.20, false comment in the patched statement | proved | `neon4-dossier/lean/Neon4Erdos142/PatchedGrammarRefutation.lean: nat_log2_truncation_not_harmless_for_relOne` |  |
-| P5.21 | Proposition 5.21, Heisenberg versus abelian (order 64) & non-abelian atlases | partial | `lean/Order64AbelianComplete.lean: Order64AbelianComplete.all_eleven_order64_abelian_exact, Order64AbelianComplete.exact_Z64, Order64AbelianComplete.exact_Z8xZ8, Order64AbelianComplete.exact_Z4xZ16; lean/Order64Abelian.lean: Order64Abelian.z2_doubling; lean/Order64AbelianExt.lean: Order64AbelianExt.seven_of_eleven_order64; lean/Order64LRAT.lean: Order64LRAT.exact_Z2xZ32; lean/Exponent4GroupBound.lean: Exponent4GroupBound.exact_Z4xZ4xZ4; lean/Z4RankObstruction.lean: Z4RankObstruction.z4Pow_sharp_dichotomy; lean/HeisenbergH5.lean: HeisenbergH5.h5_exact_42; lean/H5AffineCap.lean: H5AffineCap.h5_exact_42_of_pencil_refutation; lean/NonAbelianInfiniteAP4.lean: NonAbelianInfiniteAP4.dihedral_ap4_exact_all_n, NonAbelianInfiniteAP4.quaternion_ap4_exact_all_n; lean/Extraspecial3APEscape.lean: Extraspecial3APEscape.central_unique_square_escape; lean/NonAbelianOrder16Atlas.lean: NonAbelianOrder16Atlas.exact_alpha3_G_C4semiC4; lean/NonAbelianOrder32Splitting.lean: NonAbelianOrder32.nonabelian_Q32_beats_all7_abelian32_on_3ap; lean/Order64CommutatorStaircase.lean: Order64CommutatorStaircase.five_group_commutator_rigidity_staircase` | Zero-Mathlib Lean 4.35.0 proves exact two-sided optima for **all 11/11** order-64 abelian groups (`Order64AbelianComplete` + 345/345 pure-RUP LRAT) AND the **5-group Order-64 Commutator Rigidity Staircase** (`36,36,36,34,32`, closing `H_4 = 32` & `Twist2 = 34` via 112,319-step Binary-Totalizer Lean LRAT in `Order64CommutatorStaircase`), plus `Q_8 × Q_8 = 28 < 32` (3-lang LRAT), `(Z/4)^n` dichotomy (`Z4RankObstruction`), self-contained `H_5 = 42` (`HeisenbergH5`/`H5AffineCap`), infinite `D_{2n}/Q_{4n}/E_d^±`, and complete order-16/32 atlases (`Q_32=8 < 9`). |
+| P5.21 | Proposition 5.21, Heisenberg versus abelian (order 64) & non-abelian atlases | partial | `lean/Order64AbelianComplete.lean: Order64AbelianComplete.all_eleven_order64_abelian_exact, Order64AbelianComplete.exact_Z64, Order64AbelianComplete.exact_Z8xZ8, Order64AbelianComplete.exact_Z4xZ16; lean/Order64_Z8xZ8_LRAT.lean: Order64Z8xZ8LRAT.exact_Z8xZ8; lean/Order64Abelian.lean: Order64Abelian.z2_doubling; lean/Order64AbelianExt.lean: Order64AbelianExt.seven_of_eleven_order64; lean/Order64LRAT.lean: Order64LRAT.exact_Z2xZ32; lean/Exponent4GroupBound.lean: Exponent4GroupBound.exact_Z4xZ4xZ4; lean/Z4RankObstruction.lean: Z4RankObstruction.z4Pow_sharp_dichotomy; lean/HeisenbergH5.lean: HeisenbergH5.h5_exact_42; lean/H5AffineCap.lean: H5AffineCap.h5_exact_42_of_pencil_refutation; lean/NonAbelianInfiniteAP4.lean: NonAbelianInfiniteAP4.dihedral_ap4_exact_all_n, NonAbelianInfiniteAP4.quaternion_ap4_exact_all_n; lean/Extraspecial3APEscape.lean: Extraspecial3APEscape.central_unique_square_escape; lean/NonAbelianOrder16Atlas.lean: NonAbelianOrder16Atlas.exact_alpha3_G_C4semiC4; lean/NonAbelianOrder32Splitting.lean: NonAbelianOrder32.nonabelian_Q32_beats_all7_abelian32_on_3ap; lean/Order64CommutatorStaircase.lean: Order64CommutatorStaircase.five_group_commutator_rigidity_staircase` | Zero-Mathlib Lean 4.35.0 proves exact two-sided optima for **all 11/11** order-64 abelian groups (`Order64AbelianComplete` + independent 4,786-step `Order64_Z8xZ8_LRAT` + 345/345 pure-RUP LRAT) AND the **5-group Order-64 Commutator Rigidity Staircase** (`36,36,36,34,32`, closing `H_4 = 32` & `Twist2 = 34` via 112,319-step Binary-Totalizer Lean LRAT in `Order64CommutatorStaircase`), plus `Q_8 × Q_8 = 28 < 32` (3-lang LRAT), `(Z/4)^n` dichotomy (`Z4RankObstruction`), self-contained `H_5 = 42` (`HeisenbergH5`/`H5AffineCap`), infinite `D_{2n}/Q_{4n}/E_d^±`, and complete order-16/32 atlases (`Q_32=8 < 9`). |
 | P5.22 | Proposition 5.22, Maker–Breaker & Avoider–Enforcer $`k`$-AP games | proved | `lean/MakerBreaker3AP.lean: MakerBreaker3AP.maker_first_iff, MakerBreaker3AP.breaker_first_iff; lean/MakerBreaker4AP.lean: MakerBreaker4AP.maker_first_4ap_threshold, MakerBreaker4AP.breaker_first_4ap_threshold; lean/MakerBreaker5APFinal.lean: MakerBreaker5AP.maker_wins_5ap_ge_28; lean/ErdosSelfridgeKAP.lean: ErdosSelfridgeKAP.erdos_selfridge_breaker_wins; lean/MakerBreakerKAPMaster.lean: MakerBreakerKAPMaster.makerFirst_4AP_iff, MakerBreakerKAPMaster.breakerFirst_4AP_iff; lean/AvoiderEnforcerOscillation.lean: AvoiderEnforcerOscillation.enforcer_step2_monotonicity, AvoiderEnforcerOscillation.ae_k3_avoiderFirst_complete, AvoiderEnforcerOscillation.ae_k4_quadruple_parity_oscillation` | Zero-Mathlib Lean 4.35.0 proves all-`N` Maker–Breaker thresholds for `k=3` (`5/10`), `k=4` (`13/17`, dual independent proofs + constructive Erdős–Selfridge), and `k=5` (`∀ N ≥ 28` in `MakerBreaker5APFinal`, paired with dual C++20/Rust proving `M_MF(5)=28` & `31 ≤ M_BF(5) ≤ 37`), PLUS complete 5-kernel strict Avoider–Enforcer (`AvoiderEnforcerOscillation`): all-`N,k` Step-2 parity monotonicity, exact all-`N` `k=3`, quadruple `k=4` parity oscillation (`10..15` AF, `11..16` EF), odd `N≥11` AF / even `N≥12` EF Enforcer wins, and Zig/C++20 `N=16` AF closure. |
 | E12 | erratum E12, the integer $`27^{11}`$ | decide | `GrokFinite.erratum_E12` |  |
 | E19 | erratum E19, $`r_4(7)=5`$ refutes the OP01 formula | proved | `lean/OppositeRegime.lean: OppositeRegime.refutes_op01_even; GrokFinite.erratum_E19` | General refutation $`r_k(2k-1)\ne 2k-2`$ for every even $`k\ge4`$ proved in zero-Mathlib Lean 4.35.0, extending the $`k=4`$ decide witness. |
@@ -456,7 +456,7 @@ Numbers follow the ledger.
 | 1 | \#142 is open | R | a published asymptotic formula or order of magnitude for some $`k\ge3`$ | registry, arXiv |
 | 2 | $`\beta_3(D)=8/27`$, $`19\le D\le26`$ | C | a legal periodic word of density $`>8/27`$ at some $`D\le26`$, or a failing certificate step | run a solver; re-run Neon’s verifier |
 | 3 | exact $`\beta_3`$, $`27\le D\le84`$ ($`52\text{--}64`$ at $`14/65`$, $`65\text{--}68`$ at $`14/69`$, $`69\text{--}84`$ at $`1/5`$; intercepts $`466, 530, 39`$) | K + C | a witness above the stated value, an invalid checkpoint, or a legal word exceeding $`M_D`$ | `verify.py`; `lab/cutoff52-64/`; tri-verified ASM/Rust/Zig + `lean/Cutoff52Plateau.lean`, `lean/Cutoff65Plateau.lean`, `lean/Cutoff69Plateau.lean` |
-| 4 | exact $`\beta_4(D)`$ through $`D=34`$ ($`2/5`$ at $`27\text{--}34`$, sharp intercept 32), $`5/9\le\beta_5(25\text{--}26)\le 3/5`$, and exact $`\beta_6(5\text{--}10)`$ + cyclic ceiling $`\le 2/3`$ + $`\beta_6(11)\in[13/20,15/23]`$ | K + C | a forbidden progression in a maximizing word, an invalid checkpoint, or an admissible word exceeding the certified score cap | [Cutoff 27–34](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/lab/cutoff27-34/README.md) · [Cutoff 5-term 25–26](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/lab/cutoff5-25/README.md) · [Six-term frontier](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/lab/zig_dflow_frontier/README.md) · [Frontier-chain lab](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/lab/neon_frontier_chain/README.md) |
+| 4 | exact $`\beta_4(D)`$ through $`D=34`$ ($`2/5`$ at $`27\text{--}34`$, sharp intercept 32), $`5/9\le\beta_5(25\text{--}26)\le 3/5`$, and exact $`\beta_6(5\text{--}10)`$ + cyclic ceiling $`\le 2/3`$ + $`\beta_6(11)\in[13/20,15/23]`$ | K + C | a forbidden progression in a maximizing word, an invalid checkpoint, or an admissible word exceeding the certified score cap | [Cutoff 27–34](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/lab/cutoff27-34/README.md) · [Cutoff 5-term 25–26](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/lab/cutoff5-25/README.md) · [Six-term frontier](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/lab/zig_dflow_frontier/README.md) · [Frontier-chain lab](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/lab/neon_frontier_chain/README.md) |
 | 5 | sandwich | P + K | any $`D`$, $`n`$, $`m`$ violating either inequality | it holds at all 84 tabulated three-term cutoffs; a counterexample would be a computation |
 | 6 | finite certificate inequality, exact at 29 values | P + C | an $`n`$ with $`r_3(n)>\lfloor(pn+M_D)/q\rfloor`$ | compare with OEIS A003002 |
 | 7 | no power law | P | a proof that $`\beta_3(D)\asymp D^{-\alpha}`$ | — (follows from published bounds) |
@@ -515,7 +515,7 @@ formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and
 four further controls. The CakeML checker accepted all 20 LRAT proofs.
 The separate archive check compares the identities and recorded verdicts
 of 312 receipts. [Replay driver and
-receipts](https://github.com/0thernes/erdos-142-atlas/tree/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/grok-dossier/lab/verified_sat)
+receipts](https://github.com/0thernes/erdos-142-atlas/tree/6c4484eb4825f6806fa669940fd4e0445f4eebba/grok-dossier/lab/verified_sat)
 
 The historical errata script counted occurrences of the correct decimal
 for $`27^{11}`$ as replacements and used a finding’s next-action field
@@ -523,7 +523,7 @@ as its status (ASTERR27). The corrected script preserves the value
 $`5{,}559{,}060{,}566{,}555{,}523`$ and addresses the named fields.
 Applying the script twice to a copy provides a check that the second
 application makes no further edits. [Errata
-replay](https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/scripts/apply_errata_2026-12-01.py)
+replay](https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/scripts/apply_errata_2026-12-01.py)
 
 Table 6 counts digest entries at the research-input revision on the
 title page. Comment lines are excluded. Run
@@ -550,7 +550,7 @@ appendices have been assembled.
   `0thernes <0_0@0thernes.art>`; the audit’s identity check (A23)
   passes. Seat provenance is recorded per artifact and per commit
   message, not by Git identity.
-- **Tags.** Releases are annotated tags (`v0.3.5` … `v0.19.4`) with
+- **Tags.** Releases are annotated tags (`v0.3.5` … `v0.19.5`) with
   GitHub Releases whose notes are taken from `CHANGELOG.md`. **The tags
   are not cryptographically signed.** Signing needs the owner’s own key
   (owner action AX09); no agent creates or uses signing credentials.
@@ -720,13 +720,13 @@ Zero-One Programming Problems.” *SIAM Journal on Discrete Mathematics*
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a`. The source commit identifies
+`6c4484eb4825f6806fa669940fd4e0445f4eebba`. The source commit identifies
 the input artifacts for this rendering.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`\
-  `f15b3d3e75fd277aad428168393e3f2b1f6afb593e735650f43bd517dd2ed8d6`
+  `2cc5205b75ca9437c8c454fac69d77268fa469be0461347207662d45b024252d`
 - `BOUND_ZOO.csv`\
   `90ccc50d6c705a588f956dcdb5389833b0434e932bf86107d66ca1b2b71d8706`
 - `ZONES.csv`\
@@ -734,20 +734,20 @@ the input artifacts for this rendering.
 - `PORTALS.csv`\
   `a854ce350d0c95f05cede1a328d947b069c55f74b57639f95a9c3d1cc7d52b5d`
 - `scripts/gen_tables.py`\
-  `c976ae21f9b4d5188ac17d28951589022825b6617fd1cc3923b03d630a79c7f2`
+  `624b86a831b4bcdd53c5d2debc274682fca54da692400ae72a6cc0d871761da1`
 - `lab/dedupe.py`\
   `b08f2e70d0286b2d78c0bd9160961b32d44c1209189634d222896a2c5084f00d`
 - `lab/out/dedupe.json`\
-  `3f6fdcfbf48d9e47a85297f445756dc6551993fc7c7788eaa086e372d37f382d`
+  `a9d58f541a5490bdf228a926c154a9faa34c0bbf3aa0844c153f5cfb2ebe1d93`
 
 **Manifests.**
 
 - `MANIFEST.sha256`\
-  `2076e048cd7e388c066932319ef6fc4fab41577dcb28c9eced70130e10e77e67`
+  `e6df6efc52f28633e5957796d7055b0fc9df02ab21c5677786593449e3771d73`
 - `RELEASE_MANIFEST.sha256`\
-  `5353b70540b853a89bc26f928fb02a973adcbf75c509e01e0d68678b1b59c333`
+  `fa627458ba4fa5eac4c5b408e4cfb733f9ce76ad0a7fdc1664a421964bfde4ec`
 - `data/MANIFEST.sha256`\
-  `f9ed98b2475362f769a10f60525601fe35a3af28207c2aef30d601d34cc87427`
+  `83d2b2d68c4a14b90867daf9e2d8bc9d5da33e74bdaff34315cbbf68ade6001e`
 - `grok-dossier/MANIFEST.sha256`\
   `7552bbf67a9f03548090942c42441d7d67587a8d8c3de5e732d55e9072de9121`
 - `grok-dossier/lab/MANIFEST.sha256`\

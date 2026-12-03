@@ -1,6 +1,6 @@
 # A Navigator to the Erdős #142 Atlas: Contents, Index, Glossary, Notation and Summary
 
-*Erdős #142 Atlas paper series, P3 (atlas release v0.19.4)*
+*Erdős #142 Atlas paper series, P3 (atlas release v0.19.5)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.19.4, build commit `7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,789 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.19.5, build commit `6c4484eb4825f6806fa669940fd4e0445f4eebba`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,789 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -40,9 +40,9 @@ normalized defect exponent converges remains open \[P1, §2\].
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 666 findings rows, a bound zoo of 181 entries,
+At this release it holds 667 findings rows, a bound zoo of 181 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 721 commits.
+between seats, and 724 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach **$`D=84`$** for three terms ($`\beta_3(52\text{--}64)=14/65`$,
@@ -118,8 +118,8 @@ release tags per Build Standard R1) are in \[P5, §6\].
 
 | paper | title | read it for | length |
 |----|----|----|----|
-| P1 | Main White Paper (edition 7.3) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 47 pp. |
-| P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 21 pp. |
+| P1 | Main White Paper (edition 7.5) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 47 pp. |
+| P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 22 pp. |
 | P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | 9 pp. |
 | P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | 16 pp. |
 | P5 | Open Problems, Errata and Risk Register | what is open, wrong, uncertain or risky, as a research agenda | 13 pp. |
@@ -132,7 +132,7 @@ should read P2, then P5 §§2–4. A newcomer to the repository should read
 this paper’s §4, then P4. Historical editions of the main paper are
 preserved in `grok-dossier/WHITE_PAPER_edition2.1.md` (edition 2.1),
 while `white-paper/` holds the current 10-format consolidated academic
-white-paper edition rebuilt at each release (`v0.19.4`).
+white-paper edition rebuilt at each release (`v0.19.5`).
 
 # 3 Contents of the series
 
@@ -184,6 +184,7 @@ white-paper edition rebuilt at each release (`v0.19.4`).
 | P1 | 8.17 |    Updates in edition 7.2 (2 December 2026, atlas v0.19.2) |
 | P1 | 8.18 |    Updates in edition 7.3 (3 December 2026, atlas v0.19.3) |
 | P1 | 8.19 |    Updates in edition 7.4 (3 December 2026, atlas v0.19.4) |
+| P1 | 8.20 |    Updates in edition 7.5 (3 December 2026, atlas v0.19.5) |
 | P1 | 9 | Reproducibility |
 | P1 | 10 | Cross-seat attribution |
 | P1 | 11 | Open questions, problems, risks and gaps |
@@ -267,7 +268,7 @@ by `tools/navigator.py`.
 # 4 Map of the repository
 
 The repository has 2,789 tracked files at build commit
-`7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a`. Table 3 counts them by
+`6c4484eb4825f6806fa669940fd4e0445f4eebba`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
@@ -436,7 +437,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | arithmetic progression (AP) | 1.1, 2.3, 3, 5.2, 5.4, 5.5, 5.6, 5.8, 6.1, 6.4, 7, 8.1 … | 4.1, 6 | 4 | 1.1, 1.3 |
 | $`r_k(N)`$ | 1.1, 1.2, 2.1, 2.2, 3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 6.2 … | 4.1, 4.2, 8 | · | 1.1, 1.3 |
 | bounded-difference density $`\beta_k(D)`$ | 2.3, 3, 5.1, 5.2, 6.1, 6.2, 7, 10, 11.1, 11.6, 12 | 2.4, 4.1, 4.4, 5.1, 6, 8 | 3.1, 4 | 1.1, 1.3 |
-| Behrend construction | 1.2, 2.1, 5.2, 5.5, 7, 8.1, 8.6, 8.8, 11.1, 11.6, 12 | 4.2, 5.2, 8 | · | · |
+| Behrend construction | 1.2, 2.1, 5.2, 5.5, 7, 8.1, 8.6, 8.8, 8.20, 11.1, 11.6, 12 | 4.2, 5.2, 8 | · | · |
 | Kelley–Meka bound | 5.2, 5.3, 7, 8.3, 8.7, 11.7 | 8 | 3.1 | · |
 | Bloom–Sisask bound | 1.2, 2.1, 5.2, 5.3, 5.7, 7, 8.2, 8.3, 8.7, 8.8, 10, 11.4 … | 8 | · | 5 |
 | Raghavan preprint | 2.1, 5.2, 5.3, 8.1, 8.7, 8.18, 11.1, 11.4, 11.5, 11.7 | 5.2, 6, 8 | 3.1 | 5 |
@@ -455,7 +456,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | portals | 8.16, 9 | 2.2, 3.1 | 1.2, 2 | · |
 | zones | 8.16, 9 | 2.2, 3.1 | 1.2, 2, 3.4 | 5 |
 | conflicts | 8.16, 10, 11.5 | 1.2, 2.2, 2.3, 5.4 | 1.3, 2, 5 | 2.1, 4, 5, 7 |
-| errata | 5.4, 8, 8.2, 8.3, 8.4, 8.5, 8.9, 8.16, 8.17, 8.18, 9, 11.3 … | 2.2, 3.2, 4.2, 4.3, 5.4, 7.2 | 3.2 | 2.1, 3, 7 |
+| errata | 5.4, 8, 8.2, 8.3, 8.4, 8.5, 8.9, 8.16, 8.17, 8.18, 8.20, 9 … | 2.2, 3.2, 4.2, 4.3, 5.4, 7.2 | 3.2 | 2.1, 3, 7 |
 | handoff | 8, 8.3, 8.5, 11.3, 11.5 | 2.1 | · | 2.1, 3, 5 |
 | evidence labels | 2.1, 8.6 | 1.2, 2.1, 2.2, 2.3, 5.2 | 1.2, 1.3 | 7 |
 | register classes | 5.2, 5.5, 6.1, 7, 8.4, 8.17, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
@@ -469,7 +470,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | risk | 11, 11.4, 12 | 5.3 | 1.2 | 5 |
 | threats to validity | 12 | 8 | · | · |
 | falsification | 8.13 | 2.4, 3.1, 6 | · | · |
-| peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.17, 8.18, 11.4, 13 | 1.2, 4.2, 4.3, 8, 9 | 3.1, 3.2, 3.3 | 5 |
+| peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.17, 8.18, 8.20, 11.4, 13 | 1.2, 4.2, 4.3, 8, 9 | 3.1, 3.2, 3.3 | 5 |
 | AI use and disclosure | 1.3, 2.1, 5.5, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13 | 1.2, 1.3, 2.1, 3.1, 5.2, 5.3, 8, 9, 10 | · | 3, 5 |
 
 Subject index: the numbered sections of each paper whose text matches

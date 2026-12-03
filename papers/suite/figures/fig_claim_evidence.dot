@@ -119,6 +119,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "P5.21" -> "lean/Order64AbelianExt.lean";
 "P5.21" -> "lean/Order64CommutatorStaircase.lean";
 "P5.21" -> "lean/Order64LRAT.lean";
+"P5.21" -> "lean/Order64_Z8xZ8_LRAT.lean";
 "P5.21" -> "lean/Z4RankObstruction.lean";
 "P5.22" [fillcolor="#1b9e77", label="P5.22 (proved)"];
 "P5.22" -> "lean/AvoiderEnforcerOscillation.lean";
@@ -242,6 +243,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lean/Order64AbelianExt.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64CommutatorStaircase.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64LRAT.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/Order64_Z8xZ8_LRAT.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/PSDSeparation.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/PSDSeparationTheory.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/PrimeBaseSaturation.lean" [shape=component, fillcolor="#e8f0fe"];

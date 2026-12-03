@@ -58,9 +58,9 @@
   },
   "bound_zoo_rows": 181,
   "claim_evidence_claims": 39,
-  "claim_evidence_lean_files": 92,
-  "commit": "7a979bd2",
-  "commits": 721,
+  "claim_evidence_lean_files": 93,
+  "commit": "6c4484eb",
+  "commits": 724,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -85,8 +85,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 713,
-   "merged_claims": 713,
+   "input_claims": 714,
+   "merged_claims": 714,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -100,7 +100,7 @@
   "dedupe_strata": {
    "asymptotic": 124,
    "construction": 64,
-   "meta": 261,
+   "meta": 262,
    "object": 264
   },
   "findings_by_class": {
@@ -109,7 +109,7 @@
    "concern": 47,
    "conflict": 34,
    "dilemma": 9,
-   "error": 104,
+   "error": 105,
    "gap": 213,
    "hole": 13,
    "issue": 104,
@@ -124,7 +124,7 @@
    "reported": 62,
    "speculation": 6,
    "unverified": 2,
-   "verified": 232
+   "verified": 233
   },
   "findings_by_owner": {
    "Astra lane": 53,
@@ -133,11 +133,11 @@
    "MCode lane": 50,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
-   "Unattributed (shared scripts/gen_tables.py)": 175
+   "Unattributed (shared scripts/gen_tables.py)": 176
   },
   "findings_by_status": {
    "accepted": 69,
-   "fixed": 196,
+   "fixed": 197,
    "open": 387,
    "refuted": 13,
    "unknown": 1
@@ -156,7 +156,7 @@
    "Illogical": 48,
    "Insane": 1,
    "Irrational": 7,
-   "Meta": 143,
+   "Meta": 144,
    "N-flow": 7,
    "Nonsense": 5,
    "Nothing": 5,
@@ -172,7 +172,7 @@
    "Weird": 45,
    "beta-ladder": 2
   },
-  "findings_rows": 666,
+  "findings_rows": 667,
   "inventory": {
    "(root files)": 77,
    ".cursor": 1,
@@ -253,7 +253,7 @@
    "items": 34,
    "open": 0
   },
-  "register_findings_closed": 278,
+  "register_findings_closed": 279,
   "register_sweep": {
    "closed": 19,
    "handed off": 11,
@@ -276,6 +276,7 @@
    "v0.19.1",
    "v0.19.2",
    "v0.19.3",
+   "v0.19.4",
    "v0.3.5",
    "v0.3.6",
    "v0.3.7",
@@ -287,7 +288,7 @@
    "v0.9.0"
   ],
   "tracked_files": 2789,
-  "version": "0.19.4",
+  "version": "0.19.5",
   "xref_corrects_edges": 18,
   "xref_edges": 397,
   "xref_group_edges": {

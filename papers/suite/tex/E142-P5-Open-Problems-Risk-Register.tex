@@ -83,7 +83,7 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.4 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.5 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -110,7 +110,7 @@ Atlas: A Research Agenda}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.19.4)}
+\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.19.5)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{3 December 2026 (US Pacific, UTC−8)}
@@ -130,8 +130,8 @@ studies it, and turns it into a research agenda. It has two halves. The
 mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
-the atlas's error and issue register at release v0.19.4: 33 sweep items,
-34 consolidated errata, 53 distinct conflicts, 666 findings rows and 8
+the atlas's error and issue register at release v0.19.5: 33 sweep items,
+34 consolidated errata, 53 distinct conflicts, 667 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -162,10 +162,10 @@ is a judgment, not a measurement.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0480}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0484}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2615}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1681}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4538}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0482}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2612}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1679}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4548}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -223,7 +223,7 @@ model to \(r_3\) quantitatively & prove a two-sided bound sharper than
 {[}P1, Thm 5.5{]} \\
 B & Q6 & \(\lim U(N)/N\) for round-2 Sherali--Adams & quantifies the
 strongest relaxation computed & \textbf{CLOSED
-(\texttt{proof-\allowbreak{}checked}, v0.17.0--v0.19.3):} two
+(\texttt{proof-\allowbreak{}checked}, v0.17.0--v0.19.5):} two
 independent Lean proofs (\texttt{SA2ExactLimit} + 5-kernel
 \texttt{SA2ExactSixThirteenths}) prove
 \(\lim U_{\mathrm{full}}(N)/N = 6/13\); \texttt{SAHierarchyExact} proves
@@ -273,13 +273,15 @@ C & Q8 & \(L_2(n)\) (\(n\ge18\)); \(L_3^+\) vs \(L_2^+\); rational
 next: rational \(L_2(17)=8\) and \(L_2(18)\) \\
 C & Q10 & \(\lim s_3(N)/\sqrt N\); order of \(s_4(N)\) and \(s_5(N)\) &
 saturation constant & \texttt{SaturationEnergyGap} proves
-\((N-|A|)^2\le k^2|A|\max(E_{1,1}, E_{2,1})\) separating \(k\ge 4\) from
-\(\sqrt N\); 5-kernel \texttt{PrimeBaseSaturation} proves
-\(s_k((k+1)^t)\le(k-1)^t\) and sub-\(N^{4/5}\) \(s_5(43^t)\le 20^t\);
-\texttt{SaturationK4Exact} proves universal \(N\le|S|^2\) vs
-\(2N\le 3|S|^2-|S|\), LeanLRAT \(s_4(1\text{--}22)\), and Zig
-\(s_4(1\text{--}46)\) + 30/\allowbreak{}30 CaDiCaL LRAT; next: extend
-exact tables and sharpen \(s_4\) \\
+\((N-\lvert A\rvert)^2\le k^2\lvert A\rvert\max(E_{1,1}, E_{2,1})\)
+separating \(k\ge 4\) from \(\sqrt N\); 5-kernel
+\texttt{PrimeBaseSaturation} proves \(s_k((k+1)^t)\le(k-1)^t\) and
+sub-\(N^{4/5}\) \(s_5(43^t)\le 20^t\); \texttt{SaturationK4Exact} proves
+universal \(N\le\lvert S\rvert^2\) vs
+\(2N\le 3\lvert S\rvert^2-\lvert S\rvert\), LeanLRAT
+\(s_4(1\text{--}22)\), and Zig \(s_4(1\text{--}46)\) +
+30/\allowbreak{}30 CaDiCaL LRAT; next: extend exact tables and sharpen
+\(s_4\) \\
 C & Q12 & \(r_3(212)\in\{43,44\}\) & one exact value & Ergezer's hard
 pocket \citep{ergezer2026}; 43-site model verified
 (\texttt{model-\allowbreak{}replay.\allowbreak{}json}), Dec 2 128-cube
@@ -406,7 +408,7 @@ not closed at v0.3.7
 sweep items & 33 & 19 & 11 & 3 & --- & 29 \\
 errata & 34 & 29 & 5 & 0 & --- & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & --- & 39 (6 counted twice) \\
-findings rows & 666 & 278 & --- & 387 & 1 & 376 \\
+findings rows & 667 & 279 & --- & 387 & 1 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 \end{longtable}
 
@@ -430,7 +432,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/6c4484eb4825f6806fa669940fd4e0445f4eebba/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -1295,7 +1297,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a}. The source commit
+\texttt{6c4484eb4825f6806fa669940fd4e0445f4eebba}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1319,7 +1321,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{f15b3d3e75fd277aad428168393e3f2b1f6afb593e735650f43bd517dd2ed8d6}
+  \texttt{2cc5205b75ca9437c8c454fac69d77268fa469be0461347207662d45b024252d}
 \end{itemize}
 
 \textbf{Generators.}
