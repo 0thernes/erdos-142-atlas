@@ -42,15 +42,15 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
 \newsavebox\pandoc@box
@@ -83,13 +83,17 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.3 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.4 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
-  pdftitle={Open Problems, Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
+  pdftitle={Open Problems{,} Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -106,7 +110,7 @@ Atlas: A Research Agenda}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.19.3)}
+\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.19.4)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{3 December 2026 (US Pacific, UTC−8)}
@@ -126,7 +130,7 @@ studies it, and turns it into a research agenda. It has two halves. The
 mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
-the atlas's error and issue register at release v0.19.3: 33 sweep items,
+the atlas's error and issue register at release v0.19.4: 33 sweep items,
 34 consolidated errata, 53 distinct conflicts, 666 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
@@ -143,7 +147,6 @@ register; Erdős problems; arithmetic progressions; research integrity.
 \end{abstract}
 
 {
-\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -409,7 +412,10 @@ Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/fig_register.pdf}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Status
+of sweep items, errata and conflicts at this build; the dashed bars are
+the numbers not closed at v0.3.7. Source: register
+inputs.}]{figures/fig_register.pdf}
 \caption{Status of sweep items, errata and conflicts at this build; the
 dashed bars are the numbers not closed at v0.3.7. Source: register
 inputs.}
@@ -424,7 +430,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/846546284fcdc76b31ba348fd9f28cdca9c19923/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -1289,7 +1295,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{846546284fcdc76b31ba348fd9f28cdca9c19923}. The source commit
+\texttt{7a979bd23221e54ff05186ae3fe6fbe1f5bf2c7a}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1325,11 +1331,10 @@ identifies the input artifacts for this rendering.
   \texttt{98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159}
 \item
   \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
-  \texttt{f290d37e01eb38933b5038a84d8f30a6dad66acc9edc3eef35fa57ef82ca8ad5}
+  \texttt{6f38be395c7bbc9dcf7fc0a41d3f9fa128c24c8692725511e0b6c52344aaff00}
 \end{itemize}
 
-\textbf{Build environment.}
-\texttt{pandoc 3.\allowbreak{}6.\allowbreak{}4},
+\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
 \texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
 \texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
 \texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with

@@ -28,6 +28,7 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "papers/suite/ (P1-P5)" [label="papers/suite/ (P1-P5)"]; "Papers" -> "papers/suite/ (P1-P5)";
 "white-paper/ (Astra edition)" [label="white-paper/ (Astra edition)"]; "Papers" -> "white-paper/ (Astra edition)";
 "papers/local-density/" [label="papers/local-density/"]; "Papers" -> "papers/local-density/";
+"7 standalone AMS-LaTeX monographs" [label="7 standalone AMS-LaTeX monographs"]; "Papers" -> "7 standalone AMS-LaTeX monographs";
 "seats/astra-audit-white-paper/" [label="seats/astra-audit-white-paper/"]; "Papers" -> "seats/astra-audit-white-paper/";
 "Standards and checks" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Standards and checks";
 "repo-checklist/" [label="repo-checklist/\n11 files"]; "Standards and checks" -> "repo-checklist/";

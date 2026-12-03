@@ -16,13 +16,13 @@ digraph T { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.08
 "MCode cyclic MILP (computed)" [label="MCode cyclic MILP (computed)", shape=cylinder, style=filled, fillcolor="#eeeeee"];
 "Neon Lean library (kernel)" [label="Neon Lean library (kernel)", shape=component, style=filled, fillcolor="#eeeeee"];
 "OEIS A003002 (external)" [label="OEIS A003002 (external)", shape=note, style=filled, fillcolor="#eeeeee"];
-"P5.14" [label="Prop 5.14\norder-2 Lasserre", shape=box];
+"P5.14" [label="Prop 5.14\nLasserre L_2 & L_3", shape=box];
 "P5.15" [label="Prop 5.15\nripple identity", shape=box];
 "P5.16" [label="Prop 5.16\nopposite regime N<=2k", shape=box];
 "P5.19" [label="Prop 5.19\ntautology", shape=box];
-"P5.20" [label="Prop 5.20\nfalse comment", shape=box];
-"P5.21" [label="Prop 5.21\nHeisenberg vs abelian", shape=box];
-"P5.22" [label="Prop 5.22\nMaker-Breaker", shape=box];
+"P5.20" [label="Prop 5.20\nrounding & error", shape=box];
+"P5.21" [label="Prop 5.21\nOrder-64 & non-abelian", shape=box];
+"P5.22" [label="Prop 5.22\nMB & AE games", shape=box];
 "P5.7" [label="Prop 5.7\nD=12 Roth escape", shape=box];
 "P5.8" [label="Prop 5.8\nratio r_3/r_m", shape=box];
 "PSD onset certificates (computed)" [label="PSD onset certificates (computed)", shape=cylinder, style=filled, fillcolor="#eeeeee"];
@@ -31,7 +31,7 @@ digraph T { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.08
 "SA round-2 dual certificates (computed)" [label="SA round-2 dual certificates (computed)", shape=cylinder, style=filled, fillcolor="#eeeeee"];
 "T5.10" [label="Thm 5.10\nSA_1 = 4N/7", shape=box];
 "T5.11" [label="Thm 5.11\nfirst PSD separation", shape=box];
-"T5.13" [label="Thm 5.13\nSA_2 < N/2 from 17", shape=box];
+"T5.13" [label="Thm 5.13\nSA_2 = 6/13 & Rook-SA", shape=box];
 "T5.17" [label="Thm 5.17\nsaturation", shape=box];
 "T5.18" [label="Thm 5.18\nlibrary bridge", shape=box];
 "T5.3" [label="Thm 5.3\nsandwich", shape=box];
