@@ -16,7 +16,7 @@ Table: The five papers. Each can be read alone; cross-references have the form [
 
 | paper | title | read it for | length |
 |---|---|---|---|
-| P1 | Main White Paper (edition 5.0) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | {{pages.p1}} pp. |
+| P1 | Main White Paper (edition 5.1) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | {{pages.p1}} pp. |
 | P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | {{pages.p2}} pp. |
 | P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | {{pages.p3}} pp. |
 | P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | {{pages.p4}} pp. |

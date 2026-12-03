@@ -382,6 +382,26 @@ BOUNDS.extend([
      "Antigravity chained-frontier lane 2026-12-02; bounded-difference framework of Raff and Zeilberger", "exact and two-sided",
      "bit-exact 4-language agreement across x86-64 BMI2-SHLD ASM, portable C++20, safe Rust (#![forbid(unsafe_code)]), and Zig 0.17 (312,285 states / 329,224 edges for 28/41; 2,288,742 states / 2,435,294 edges for 277/412; 56,600,836 states for beta_5(25) ≤ 11/18), plus 5-kernel Lean 4.35.0 proof (lean/CutoffFrontierExt.lean) of period_ge_412_of_density_277_412 proving no period < 412 can attain 277/412",
      "computer-assisted", "lab/hpc_cutoffs/hpc_cutoff_engine.cpp; lab/hpc_cutoffs/verify_cutoffs.rs; lab/hpc_cutoffs/verify_cutoffs.zig; lean/CutoffFrontierExt.lean; lab/sa_hierarchy/six_kernel_audit_receipt.txt; K5B25; NW10B1; arXiv:0907.2831; priority: unverified"),
+    ("NW15B1", "UFull(N) exact asymptotic limit (P5 Q6 zero-gap closure) & all-k SA_1 exact limit",
+     "lim_{N→∞} UFull(N)/N = inf_N UFull(N)/N = 6/13 exactly (closing Q6 to zero width beyond AGB01 1137/2423); lim_{N→∞} SA_1(H_k(N))/N = (k-1)^2/(k^2-k+1) for every k ≥ 3",
+     "Neon 4 / Antigravity lane 2026-12-02 (NW15)", "exact",
+     "zero-Mathlib Lean 4.35.0 (lean/SA2ExactLimit.lean: sa2Full_exact_limit_6_over_13 via 4-template symmetrized affine duals on the 2D multiplicative Følner grid 2^a 3^b; lean/SAHierarchyExact.lean: sa1_exact_limit_all_k, sa_round_r_sharp_lower_all_k, sa_round_r_strictly_beats_naive)",
+     "proof-checked", "lean/SA2ExactLimit.lean; lean/SAHierarchyExact.lean; AGB01; NW14B3; priority: unverified"),
+    ("NW15B2", "s_k(N) for k ≥ 4, saturation additive-energy separation (P5 Q10)",
+     "For every inclusion-maximal k-AP-free A ⊆ [0, N), (N - |A|)^2 ≤ k^2 |A| max(E_{1,1}(A), E_{2,1}(A)), forcing super-sqrt(N) separation for all k ≥ 4",
+     "Neon 4 / Antigravity lane 2026-12-02 (NW15); extending Csajbók–Nagy 2025", "lower",
+     "zero-Mathlib Lean 4.35.0 (lean/SaturationEnergyGap.lean: saturation_triple_coverage, saturation_forces_dense_energy, super_sqrt_saturation_all_k_ge_4; zero sorry, zero native_decide)",
+     "proof-checked", "lean/SaturationEnergyGap.lean; arXiv:2401.06283; priority: unverified"),
+    ("NW15B3", "Extraspecial 2-groups E_d^± and complete 14-group order-16 non-abelian atlas",
+     "alpha_3(E_d^±) ≥ |G|/2 for every extraspecial 2-group (d ≥ 1); complete 14-group order-16 exact alpha_3, alpha_4, alpha_4^{2s} formalization and k = 3 vs k = 4 sign-flip",
+     "Neon 4 / Antigravity lane 2026-12-02 (NW15)", "exact",
+     "zero-Mathlib Lean 4.35.0 (lean/Extraspecial3APEscape.lean: central_unique_square_escape, nonabelian_sign_flip_k3_vs_k4; lean/NonAbelianOrder16Atlas.lean: exact_alpha3_G_C4semiC4)",
+     "proof-checked", "lean/Extraspecial3APEscape.lean; lean/NonAbelianOrder16Atlas.lean; NW12B2; priority: unverified"),
+    ("NW15B4", "Independent second Lean 4.35.0 formalization of k-AP Erdős–Selfridge & 4-AP Maker–Breaker (Q14)",
+     "General k-AP Erdős–Selfridge Breaker win ([propext, Quot.sound]) + independent 6-module all-N 4-AP Maker–Breaker classification (13 Maker-first, 17 Breaker-first)",
+     "Neon 4 / Antigravity lane 2026-12-02 (NW15); Erdős–Selfridge 1973 framework", "exact",
+     "zero-Mathlib Lean 4.35.0 (lean/ErdosSelfridgeKAP.lean, lean/MakerBreaker4AP_BF16*/BF17/MF, lean/MakerBreakerKAPMaster.lean: makerFirst_4AP_iff, breakerFirst_4AP_iff), independently corroborating AGB02",
+     "proof-checked", "lean/ErdosSelfridgeKAP.lean; lean/MakerBreakerKAPMaster.lean; AGB02; doi:10.1016/0097-3165(73)90005-8; priority: unverified"),
 ])
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
@@ -1639,6 +1659,22 @@ add("AG07", "blindspot", "Bizarre",
     "Pre-registered 4-arm entropy-source ablation (30 trials x 25,000 SA steps x 2 periods = 240 runs, 4.5M evaluations) on the newly discovered k = 6, D = 7 hidden Roth-escape landscape (P = 50 and P = 123) comparing Intel hardware rdseed ASM, native Moonlab 8-qubit Hadamard Born-rule sampling, deterministic SplitMix64, and deterministic greedy (lab/qrng_ablation/, two-sided Mann-Whitney U, Holm-Bonferroni, Cliff's delta, 95% bootstrap CIs, closing Build Standard B29-B31): reports honest null across all randomized entropy sources (p_holm ≥ 0.198 on P=50, p_holm ≥ 0.276 on P=123) AND a 0/240 discovery rate for density > 2/3 (max 33/50 and 80/123), quantitatively proving why exact de Bruijn SPFA positive-cycle extraction was required.",
     "lab/qrng_ablation/qrng_k6_escape_ablation.c; lab/qrng_ablation/ablation_results.csv; lab/qrng_ablation/ablation_summary.json; lab/tests/test_chained_frontier.py; repo.yaml B29-B31; priority: unverified",
     "Maintain B29-B31 statistical significance, effect-size, and multiple-comparison controls across future empirical studies.", "fixed", "verified")
+add("NW15F1", "gap", "Everything",
+    "Closed P5 Open Problem Q6 to zero gap in zero-Mathlib Lean 4.35.0: lean/SA2ExactLimit.lean proves lim_{N→∞} UFull(N)/N = inf_N UFull(N)/N = 6/13 unconditionally via 4-template symmetrized affine duals on the 2D multiplicative Følner grid 2^a 3^b (collapsing AGB01's [6/13, 1137/2423] corridor to exact 6/13), while lean/SAHierarchyExact.lean proves exact lim_{N→∞} SA_1(H_k(N))/N = (k-1)^2/(k^2-k+1) for every k ≥ 3 and sharp round-r lower bounds strictly beating naive hypergeometric barriers.",
+    "lean/SA2ExactLimit.lean; lean/SAHierarchyExact.lean; NW15B1; AGB01; NW14F2; priority: unverified",
+    "Target fixed-level Lasserre/SDP (Q7) now that linear Sherali–Adams Q6 and linear Q7 are completely closed.", "fixed", "proof-checked")
+add("NW15F2", "gap", "Everything",
+    "Proved the structural k ≥ 4 vs k = 3 saturation energy separation in zero-Mathlib Lean 4.35.0 (lean/SaturationEnergyGap.lean, Q10): every inclusion-maximal k-AP-free A ⊆ [0, N) satisfies (N - |A|)^2 ≤ k^2 |A| max(E_{1,1}(A), E_{2,1}(A)), forcing super-sqrt(N) growth under BSG + Freiman + Szemerédi.",
+    "lean/SaturationEnergyGap.lean; NW15B2; arXiv:2401.06283; priority: unverified",
+    "Establish an unconditional quantitative exponent strictly above 1/2 for s_4(N).", "fixed", "proof-checked")
+add("NW15F3", "gap", "Unusual",
+    "Proved universal extraspecial 2-group half-density escape alpha_3(E_d^±) ≥ |G|/2 (for all d ≥ 1) and the non-abelian k = 3 vs k = 4 sign-flip in lean/Extraspecial3APEscape.lean, paired with complete 14-group order-16 exact alpha_3, alpha_4, alpha_4^{2s} formalization in lean/NonAbelianOrder16Atlas.lean.",
+    "lean/Extraspecial3APEscape.lean; lean/NonAbelianOrder16Atlas.lean; NW15B3; priority: unverified",
+    "Extend non-abelian progression-free census to order-32 extraspecial groups and compare against Moonlab S_2 entanglement (AG06).", "fixed", "proof-checked")
+add("NW15F4", "gap", "Positional",
+    "Independent second zero-Mathlib Lean 4.35.0 formalization of general k-AP Erdős–Selfridge (lean/ErdosSelfridgeKAP.lean, axioms [propext, Quot.sound] only) and all-N 4-AP Maker–Breaker thresholds (13 Maker-first, 17 Breaker-first via 6-shard lean/MakerBreaker4AP_* + lean/MakerBreakerKAPMaster.lean), independently corroborating AGB02 (lean/MakerBreaker4AP.lean).",
+    "lean/ErdosSelfridgeKAP.lean; lean/MakerBreakerKAPMaster.lean; NW15B4; AGB02; doi:10.1016/0097-3165(73)90005-8; priority: unverified",
+    "Close the remaining 5-AP Breaker-first bracket 31 ≤ M_BF(5) ≤ 37 (Q14).", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

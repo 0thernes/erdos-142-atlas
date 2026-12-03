@@ -54,6 +54,13 @@ import SA2FullCerts
 import H5AffineCap
 import RothEscapeCascade
 import MakerBreaker5APFinal
+import SA2ExactLimit
+import SAHierarchyExact
+import ErdosSelfridgeKAP
+import MakerBreakerKAPMaster
+import SaturationEnergyGap
+import Extraspecial3APEscape
+import NonAbelianOrder16Atlas
 
 -- These reports distinguish core reductions from the classical foundations of the general lemmas.
 #print axioms Cutoff19Plateau.admissible
@@ -396,3 +403,17 @@ import MakerBreaker5APFinal
 #print axioms MakerBreaker5AP.maker_wins_5ap_ge_28
 #print axioms MakerBreaker5AP.tamper_empty_branch_rejected
 #print axioms MakerBreaker5AP.tamper_bogus_fork_rejected
+
+-- v0.17.0 Grand Unification: SA2ExactLimit (Q6 = 6/13), SAHierarchyExact, ErdosSelfridgeKAP, 4-AP Maker-Breaker, Q10 SaturationEnergyGap, Extraspecial3APEscape & NonAbelianOrder16Atlas
+#print axioms SA2ExactLimit.sa2Full_exact_limit_6_over_13
+#print axioms SAHierarchyExact.sa1_exact_limit_all_k
+#print axioms SAHierarchyExact.sa_round_r_sharp_lower_all_k
+#print axioms ErdosSelfridgeKAP.erdos_selfridge_breaker_wins
+#print axioms MakerBreakerKAPMaster.makerFirst_4AP_iff
+#print axioms MakerBreakerKAPMaster.breakerFirst_4AP_iff
+#print axioms SaturationEnergyGap.saturation_triple_coverage
+#print axioms SaturationEnergyGap.saturation_forces_dense_energy
+#print axioms SaturationEnergyGap.super_sqrt_saturation_all_k_ge_4
+#print axioms Extraspecial3APEscape.central_unique_square_escape
+#print axioms Extraspecial3APEscape.nonabelian_sign_flip_k3_vs_k4
+#print axioms NonAbelianOrder16Atlas.exact_alpha3_G_C4semiC4

@@ -244,14 +244,21 @@ ax.set_title("Coverage: claims per zone and seat (lab/out/coverage.csv)"); save(
 
 lad = json.loads((ROOT / "grok-dossier/beta_ladder/ladder.json").read_text())["rows"]
 from fractions import Fraction
-Ds = [r["D"] for r in lad]; bs = [float(Fraction(r["beta"])) for r in lad]
-fig, ax = plt.subplots(figsize=(6.2, 2.6))
-ax.step(Ds, bs, where="post", color="#1f78b4"); ax.plot(Ds, bs, "o", ms=2.5, color="#1f78b4")
+lad_ext = (
+    list(lad)
+    + [{"D": d, "beta": "3/13"} for d in range(39, 52)]
+    + [{"D": d, "beta": "14/65"} for d in range(52, 65)]
+    + [{"D": d, "beta": "14/69"} for d in range(65, 69)]
+    + [{"D": d, "beta": "1/5"} for d in range(69, 85)]
+)
+Ds = [r["D"] for r in lad_ext]; bs = [float(Fraction(r["beta"])) for r in lad_ext]
+fig, ax = plt.subplots(figsize=(6.4, 2.7))
+ax.step(Ds, bs, where="post", color="#1f78b4"); ax.plot(Ds, bs, "o", ms=2.0, color="#1f78b4")
 prev = None
-for r in lad:
-    if r["beta"] != prev: ax.annotate(r["beta"], (r["D"], float(Fraction(r["beta"]))), fontsize=5.5, xytext=(2, 3), textcoords="offset points")
+for r in lad_ext:
+    if r["beta"] != prev: ax.annotate(r["beta"], (r["D"], float(Fraction(r["beta"]))), fontsize=5.2, xytext=(2, 3), textcoords="offset points")
     prev = r["beta"]
-ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(r"Exact $\beta_3(D)$, $D\leq38$ (grok-dossier/beta_ladder/ladder.json; Grok replay of Raff–Zeilberger, Neon, Astra)"); save(fig, "fig_beta3")
+ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(r"Exact $\beta_3(D)$, $D\leq 84$ (Raff–Zeilberger, Neon, Astra, Grok; v0.17.0 Edition 5.1)"); save(fig, "fig_beta3")
 
 lc = json.loads((SUITE / "data/lc_table.json").read_text())
 fig, ax = plt.subplots(figsize=(6.2, 2.4))
@@ -397,7 +404,7 @@ NS_HINT = {"Cutoff23Plateau": "lean/Cutoff23Plateau.lean", "GrokStmt": "grok-dos
            "SheraliAdams1": "lean/SheraliAdams1Certs.lean", "PSDSeparation": "lean/PSDSeparation.lean",
            "MaxCardBitmask": "lean/MaxCardBitmask.lean", "MaxCardBitFast": "lean/MaxCardBitFast.lean", "MaxCardBitFast47": "lean/MaxCardBitFast47.lean", "MaxCardBitFast48": "lean/MaxCardBitFast48.lean", "MaxCardHigherK": "lean/MaxCardHigherK.lean",
            "SA2DualSoundness": "lean/SA2DualSoundness.lean", "LratSoundness": "lean/LratSoundness.lean", "RothEscape": "lean/RothEscape.lean",
-           "FormalAudit": "FormalAudit.lean", "StrictPrefix28": "StrictPrefix28.lean", "FiveTermCutoffs": "FiveTermCutoffs.lean", "CyclicDensity": "CyclicDensity.lean"}
+           "SA2ExactLimit": "lean/SA2ExactLimit.lean", "SAHierarchyExact": "lean/SAHierarchyExact.lean", "ErdosSelfridgeKAP": "lean/ErdosSelfridgeKAP.lean", "MakerBreakerKAPMaster": "lean/MakerBreakerKAPMaster.lean", "SaturationEnergyGap": "lean/SaturationEnergyGap.lean", "Extraspecial3APEscape": "lean/Extraspecial3APEscape.lean", "NonAbelianOrder16Atlas": "lean/NonAbelianOrder16Atlas.lean", "FormalAudit": "FormalAudit.lean", "StrictPrefix28": "StrictPrefix28.lean", "FiveTermCutoffs": "FiveTermCutoffs.lean", "CyclicDensity": "CyclicDensity.lean"}
 def evidence_files(text):
     base = {Path(f).name: f for fs in lean_def.values() for f in fs}
     out = {f if "/" in f else base.get(f, f) for f in re.findall(r"[\w./-]+\.lean", text)}
