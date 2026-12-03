@@ -232,7 +232,7 @@ def rows() -> list[dict[str, str]]:
         "kind": "computer-assisted",
         "label": "computer-assisted",
         "evidence": "lab/heisenberg_h5/README.md; lab/heisenberg_h5/h5_exact.rs; lab/heisenberg_h5/verify_h5_11plane.go; lab/heisenberg_h5/verify_h5_witness.py; lean/HeisenbergH5.lean; lean/H5AffineCap.lean",
-        "note": "Closes P5 Q13 and Edel-Landjev 2010 sec 4.1 affine 0-plane cap question self-contained: 5/6-kernel zero-Mathlib Lean 4.35 (HeisenbergH5.lean + sharper +660 > 186 H5AffineCap.lean) proves h5_iff_ag35 bijection, 42-point cap in AG(3,5) and H_5, and 155-plane double-counting theorem cap43_has_plane_ge_10 (+606 > 0); exhaustive Rust proves UNSAT for size 43 across all 12 AGL(2,5) 10-plane orbits (128,978,013,388 nodes), corroborated node-for-node by C++20, Rust, and Go on 11-plane exhaustion (5,862,973,174 at 44; 15,170,311,634 at 43; SAT control at 42).",
+        "note": "Closes P5 Q13 and Edel–Landjev 2010 sec 4.1 affine 0-plane cap question self-contained: 5/6-kernel zero-Mathlib Lean 4.35 (HeisenbergH5.lean + sharper +660 > 186 H5AffineCap.lean) proves h5_iff_ag35 bijection, 42-point cap in AG(3,5) and H_5, and 155-plane double-counting theorem cap43_has_plane_ge_10 (+606 > 0); exhaustive Rust proves UNSAT for size 43 across all 12 AGL(2,5) 10-plane orbits (128,978,013,388 nodes), corroborated node-for-node by C++20, Rust, and Go on 11-plane exhaustion (5,862,973,174 at 44; 15,170,311,634 at 43; SAT control at 42).",
     })
     out.append({
         "id": "BETA3_14_69",
@@ -248,7 +248,7 @@ def rows() -> list[dict[str, str]]:
         "kind": "computer-assisted",
         "label": "computer-assisted",
         "evidence": "lean/Cutoff69Plateau.lean; neon4-dossier/rust/verify_dflow_cert.rs; neon4-dossier/tsotchke-bridge/results/cutoff69_k3_1_5.ap3w",
-        "note": "Extends exact beta_3 through D=84 (+67 entries beyond Raff-Zeilberger 2009; next open D=85): 5,877,671,102 transitions and 83,218 leaves with max surplus 39 bit-for-bit tri-verified by C++20/OpenMP/BMI2 ASM, Safe Rust, and Zig ReleaseSafe with live peak-tamper rejection; 5-kernel Lean 4.35 (Cutoff69Plateau.lean) proves compression, block induction, period-85 witness, drop 1/345, and 41-site sharpness 39. Not an unrestricted r_3 bound.",
+        "note": "Extends exact beta_3 through D=84 (+67 entries beyond Raff–Zeilberger 2009; next open D=85): 5,877,671,102 transitions and 83,218 leaves with max surplus 39 bit-for-bit tri-verified by C++20/OpenMP/BMI2 ASM, Safe Rust, and Zig ReleaseSafe with live peak-tamper rejection; 5-kernel Lean 4.35 (Cutoff69Plateau.lean) proves compression, block induction, period-85 witness, drop 1/345, and 41-site sharpness 39. Not an unrestricted r_3 bound.",
     })
     out.append({
         "id": "BETA6_7_11",
@@ -272,15 +272,15 @@ def rows() -> list[dict[str, str]]:
         "kind": "lean-kernel",
         "label": "proof-checked",
         "evidence": "lean/SA2ExactLimit.lean; lean/SAHierarchyExact.lean; lean/SaturationEnergyGap.lean; lean/Extraspecial3APEscape.lean; lean/NonAbelianOrder16Atlas.lean",
-        "note": "Zero-Mathlib Lean 4.35.0 (v0.17.0): SA2ExactLimit.lean collapses the TI-dual corridor [6/13, 1137/2423] to exact zero gap 6/13 via 4-template symmetrized affine duals on the 2D multiplicative Folner grid 2^a 3^b; SAHierarchyExact.lean proves exact all-k SA_1 limits and sharp round-r lower bounds; companion modules prove the Q10 k>=4 saturation energy gap and extraspecial/order-16 non-abelian atlas. Fixed-level Lasserre/SDP Q7 remains open.",
+        "note": "Zero-Mathlib Lean 4.35.0 (v0.17.0): SA2ExactLimit.lean collapses the TI-dual corridor [6/13, 1137/2423] to exact zero gap 6/13 via 4-template symmetrized affine duals on the 2D multiplicative Følner grid 2^a 3^b; SAHierarchyExact.lean proves exact all-k SA_1 limits and sharp round-r lower bounds; companion modules prove the Q10 k>=4 saturation energy gap and extraspecial/order-16 non-abelian atlas. Fixed-level Lasserre/SDP Q7 remains open.",
     })
     out.append({
         "id": "MB_4AP_5AP",
-        "claim": "Maker-Breaker k=4 exact thresholds 13/17 (dual all-N Lean); k=5 Maker-first exact M_MF(5)=28 (Lean N>=28 + dual C++20/Rust N<=27), 31 <= M_BF(5) <= 37",
+        "claim": "Maker–Breaker k=4 exact thresholds 13/17 (dual all-N Lean); k=5 Maker-first exact M_MF(5)=28 (Lean N>=28 + dual C++20/Rust N<=27), 31 <= M_BF(5) <= 37",
         "kind": "computer-assisted",
         "label": "computer-assisted",
         "evidence": "lean/MakerBreaker4AP.lean; lean/ErdosSelfridgeKAP.lean; lean/MakerBreakerKAPMaster.lean; lean/MakerBreaker5APFinal.lean; lab/maker_breaker/README.md; lab/neon_frontier_chain/README.md",
-        "note": "Two independent zero-Mathlib Lean 4.35.0 formalizations (MakerBreaker4AP.lean and ErdosSelfridgeKAP.lean + MakerBreakerKAPMaster.lean) prove constructive Erdos-Selfridge (1973) and both exact all-N 4-AP thresholds (13/17), verified by Safe Rust lab/maker_breaker/verify_mb.rs; MakerBreaker5APFinal.lean proves all N >= 28 Maker wins via 10,202 internal canonical BST states + 52,285 inline 2-move forks + 2 tamper controls, paired with orthogonal C++20 and Rust 1.94.1 solvers proving N <= 27 Breaker win and bracketing 31 <= M_BF(5) <= 37.",
+        "note": "Two independent zero-Mathlib Lean 4.35.0 formalizations (MakerBreaker4AP.lean and ErdosSelfridgeKAP.lean + MakerBreakerKAPMaster.lean) prove constructive Erdős–Selfridge (1973) and both exact all-N 4-AP thresholds (13/17), verified by Safe Rust lab/maker_breaker/verify_mb.rs; MakerBreaker5APFinal.lean proves all N >= 28 Maker wins via 10,202 internal canonical BST states + 52,285 inline 2-move forks + 2 tamper controls, paired with orthogonal C++20 and Rust 1.94.1 solvers proving N <= 27 Breaker win and bracketing 31 <= M_BF(5) <= 37.",
     })
     out.append({
         "id": "LC_104",
@@ -292,11 +292,11 @@ def rows() -> list[dict[str, str]]:
     })
     out.append({
         "id": "ROOK_FOLNER_SA",
-        "claim": "universal Rook-Placement SA law (SA_2(H_4)=21/34, SA_2(H_5)=52/73, SA_3(H_3) in [8/21, 8/19]) & independent 2D Folner Q6=6/13",
+        "claim": "universal Rook-Placement SA law (SA_2(H_4)=21/34, SA_2(H_5)=52/73, SA_3(H_3) in [8/21, 8/19]) & independent 2D Følner Q6=6/13",
         "kind": "lean-kernel",
         "label": "proof-checked",
-        "evidence": "lean/RookFolnerSA.lean; lean/SA2ExactSixThirteenths.lean; lab/sa2_exact_limit/verify_sa2_exact_limit.py; lab/three_pillars_audit/cache_pillar1_sa2_exact.json",
-        "note": "5-kernel zero-Mathlib Lean 4.35.0: RookFolnerSA proves universal Rook-Placement SA lower bounds, Rook Transpose Duality (rookBoard_symm), exact SA_2(H_4)=21/34 and SA_2(H_5)=52/73, and strict round-3 separation SA_3(H_3) <= 8/19 < 6/13; SA2ExactSixThirteenths gives an independent 5-inequality 2^a 9^b telescoping closure of Q6 = 6/13.",
+        "evidence": "lean/RookFølnerSA.lean; lean/SA2ExactSixThirteenths.lean; lab/sa2_exact_limit/verify_sa2_exact_limit.py; lab/three_pillars_audit/cache_pillar1_sa2_exact.json",
+        "note": "5-kernel zero-Mathlib Lean 4.35.0: RookFølnerSA proves universal Rook-Placement SA lower bounds, Rook Transpose Duality (rookBoard_symm), exact SA_2(H_4)=21/34 and SA_2(H_5)=52/73, and strict round-3 separation SA_3(H_3) <= 8/19 < 6/13; SA2ExactSixThirteenths gives an independent 5-inequality 2^a 9^b telescoping closure of Q6 = 6/13.",
     })
     out.append({
         "id": "PRIME_BASE_SATURATION",
@@ -341,7 +341,7 @@ def rows() -> list[dict[str, str]]:
     })
     out.append({
         "id": "AE_OSCILLATION",
-        "claim": "strict Avoider-Enforcer k-AP Step-2 parity monotonicity, all-N k=3 complete, and k=4 quadruple parity oscillation (10..15 AF, 11..16 EF)",
+        "claim": "strict Avoider–Enforcer k-AP Step-2 parity monotonicity, all-N k=3 complete, and k=4 quadruple parity oscillation (10..15 AF, 11..16 EF)",
         "kind": "lean-kernel",
         "label": "proof-checked",
         "evidence": "lean/AvoiderEnforcerOscillation.lean; lean/AvoiderEnforcerTheory.lean; lean/AvoiderEnforcerK3AllN.lean; lean/AvoiderEnforcerK4Base.lean; lab/maker_breaker_k4/verify_mb4.zig; lab/maker_breaker_k4/ae16_min_dag.json; lab/out/four_pillar_six_kernel_receipt.txt",

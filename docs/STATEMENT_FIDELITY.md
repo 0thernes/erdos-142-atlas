@@ -1,4 +1,4 @@
-# Master Statement Fidelity Audit — Erdős #142 Atlas (`v0.19.11`, Edition 7.11)
+# Master Statement Fidelity Audit — Erdős #142 Atlas (`v0.20.0`, Edition 8.0)
 
 **Purpose.** Following Layer 2 of the Six-Layer Verification Stack and §8 #10 of the *Defensible Independent AI Research Playbook* (edition 1.3), this document maps every headline proved-tier Lean 4 theorem across all four Lake projects (`325` tracked `.lean` files, `313` proved-tier files, `126` default CI targets, `5,619` proved theorems, `0` `sorry`, `0` `admit`, `0` custom `axiom`, `0` `native_decide`) directly to its mathematical definition, literature or P1 statement, non-vacuity and negative tamper controls, audited axiom class, and explicit scope boundary (**what is NOT proved**).
 
@@ -63,7 +63,7 @@
 # 1. Verify zero sorry / zero custom axiom / zero admit / zero native_decide in proved tier
 python -B scripts/lean_sorry_fence_audit.py
 
-# 2. Live Lean 4.35.0 axiom audit (411 + 43 = 454 headline declarations, -DwarningAsError=true)
+# 2. Live Lean 4.35.0 axiom audit (411 + 39 = 450 headline declarations, -DwarningAsError=true)
 cd lean
 lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean
 lake env lean -DwarningAsError=true VerifyStaircaseAxioms.lean

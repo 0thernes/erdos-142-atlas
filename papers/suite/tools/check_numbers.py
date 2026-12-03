@@ -128,6 +128,10 @@ def repo_facts():
     cov = (ROOT / "grok-dossier/lean-coverage/coverage.tsv").read_text(encoding="utf-8").splitlines()[1:]
     plateau = json.loads((ROOT / "lab/cutoff23-26/certificates.json").read_bytes())
     cutoff23 = next(row for row in plateau if row["cutoff"] == 23)
+    vfa = (ROOT / "lean/VerifyFiniteAxioms.lean").read_text(encoding="utf-8")
+    vsa = (ROOT / "lean/VerifyStaircaseAxioms.lean").read_text(encoding="utf-8")
+    vfa_n = len(re.findall(r"^#print axioms\b", vfa, re.M))
+    vsa_n = len(re.findall(r"^#print axioms\b", vsa, re.M))
     return {
         "cutoff-23 distinct checkpoints": (cutoff23["checkpoints"], re.compile(r"cutoff-23 certificate uses ([\d,]+) checkpoints", re.I)),
         "cutoff-23 coordinate visits": (cutoff23["visits"], re.compile(r"coordinate-based replay visited ([\d,]+) nodes", re.I)),
@@ -137,6 +141,8 @@ def repo_facts():
         "cake_lpr verified": (sum(r.get("cake_lpr") == "s VERIFIED UNSAT" for r in sat),
                               re.compile(r"(\d+) (?:of|/) ?312\b|(?:\b312 of |312/)(\d+)")),
         "coverage rows": (len(cov), re.compile(r"Rows: (\d+)")),
+        "VerifyFiniteAxioms count": (vfa_n, re.compile(r"(?<!\d)(\d+)\s*\+\s*\d+\s+audited axioms")),
+        "VerifyStaircaseAxioms count": (vsa_n, re.compile(r"(?<!\d)\d+\s*\+\s*(\d+)\s+audited axioms")),
     }
 
 # An earlier cutoff-22 upper certificate can only be cited as historical.
@@ -151,6 +157,8 @@ def stale(files):
     for p in files:
         for ln, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
             for name, (val, rx) in facts.items():
+                if p.name == "08_errata.md" and name in ("VerifyFiniteAxioms count", "VerifyStaircaseAxioms count"):
+                    continue
                 for m in rx.finditer(line):
                     got = int(next(g for g in m.groups() if g).replace(",", "")); n += 1
                     if got != val:

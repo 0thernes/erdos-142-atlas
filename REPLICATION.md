@@ -14,9 +14,9 @@ The document a reviewer follows to reproduce every number, formal proof, certifi
     python -B scripts/gen_tables.py
     python -B scripts/make_standard_docs.py --claims-and-data
 
-Writes `FINDINGS.tsv` (668 rows), `BOUND_ZOO.csv` (181 rows), `ZONES.csv` (80 rows), `PORTALS.csv` (88 rows), `CLAIMS.md`, `data/MANIFEST.sha256`, `grok-dossier/OPEN_ISSUES_REGISTER.md`, and `docs/ERRATA.md`.
+Writes `FINDINGS.tsv` (669 rows), `BOUND_ZOO.csv` (181 rows), `ZONES.csv` (80 rows), `PORTALS.csv` (88 rows), `CLAIMS.md`, `data/MANIFEST.sha256`, `grok-dossier/OPEN_ISSUES_REGISTER.md`, and `docs/ERRATA.md`.
 
-## 2. Run the lab and test suites (282 unit tests across 7 suites)
+## 2. Run the lab and test suites (287 core unit tests across 7 suites; 301+ incl. script suites)
 
     python -B lab/analysis.py
     python -B -m unittest discover -s lab/tests -v
@@ -31,7 +31,7 @@ Expected: all unit tests pass, including registry-schema whitelists, prose lint 
     cd lean && lake build && lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean && lake env lean -DwarningAsError=true VerifyStaircaseAxioms.lean
     cd ../lab/neon_spectral_sos/lean && lake build && lake env lean -DwarningAsError=true VerifyAxioms.lean
 
-Expected: `0` sorries, `0` custom axioms, `0` admits, `0` `native_decide`, `0` violations across `313` proved-tier files (`5,619` theorems); every audited theorem (`411 + 43`) depends strictly on subsets of `[propext, Classical.choice, Quot.sound]`; negative tamper controls fail as required.
+Expected: `0` sorries, `0` custom axioms, `0` admits, `0` `native_decide`, `0` violations across `313` proved-tier files (`5,619` theorems); every audited theorem (`411 + 39`, `450` total) depends strictly on subsets of `[propext, Classical.choice, Quot.sound]`; negative tamper controls fail as required.
 
 ## 4. Verify finite-range, SAT/LRAT, and independent solver certificates
 

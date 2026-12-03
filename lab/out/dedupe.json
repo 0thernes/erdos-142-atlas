@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 715,
-    "merged_claims": 715,
+    "input_claims": 716,
+    "merged_claims": 716,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 697,
+      "in": 698,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 264,
       "construction": 64,
       "asymptotic": 124,
-      "meta": 263
+      "meta": 264
     },
     "reflection_edges": []
   },
@@ -24497,6 +24497,52 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "c385d123146aa358e7995ff966b86a9005684726044a05ce8c2bdb069e7d0d15",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AG20F1",
+      "seat": "GLM",
+      "zone": "Meta",
+      "cls": "error",
+      "statement": "v0.20.0 (Edition 8.0) live-tip audited-axiom, lean_lib, monograph, typography, and permanent regression-guard audit: corrected the VerifyStaircaseAxioms.lean audited-theorem count from 43 (a wrapped-stdout line count) to its exact 39 #print axioms declarations across 11 imports (411 + 39 = 450 audited headline theorems across VerifyFiniteAxioms.lean and VerifyStaircaseAxioms.lean) across every front door, formalization.yaml (454 -> 450), docs/STATEMENT_FIDELITY.md, checklists, contributors.json, paper volumes, white-paper pack builder, and site generator; fixed residual 198 lean_lib in AGENTS.md (lakefile.toml holds 201), broken table blank line in docs/run-log.md, stale s_4(1..44) in ROADMAP.md, stale U-1 to U-56 in papers/suite/p5/src/03_errata.md, and Kelley-Meka hyphen in papers/suite/tools/suite_data.py; added permanent live-parsed axiom-count and lean_lib-count regression guards in scripts/check_front_door.py (Rule R6) and papers/suite/tools/check_numbers.py plus unit tests in lab/tests/test_paper_numbers.py; recompiled standalone AMS-LaTeX monographs four_pillar_frontier.pdf (updating README.md SHA-256) and erdos142_barriers_sat_order64.pdf (fixing stale December 2 / v0.19.0 date header and re-sealing MANIFEST.sha256) to v0.20.0 / Edition 8.0 with 0 Overfull hbox; and standardized residual UK spellings (renormalization, license) and co-author/diacritic typography (Kelley-Meka, Sherali-Adams, F\u00f8lner, Edel-Landjev, Raff-Zeilberger, Erd\u0151s-Selfridge, Avoider-Enforcer, Maker-Breaker, shrinking LEAN_WILLS.md prose debt).",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "docs/STATEMENT_FIDELITY.md",
+        "formalization.yaml",
+        "grok-dossier/certs/inventory.py",
+        "grok-dossier/pages/contributors.json",
+        "lab/tests/test_paper_numbers.py",
+        "lean/VerifyFiniteAxioms.lean",
+        "lean/VerifyStaircaseAxioms.lean",
+        "lean/lakefile.toml",
+        "papers/exact-barriers-order64-saturation/erdos142_barriers_sat_order64.pdf",
+        "papers/four-pillar-frontier/four_pillar_frontier.pdf",
+        "papers/suite/tools/check_numbers.py",
+        "papers/suite/tools/suite_data.py",
+        "scripts/check_front_door.py"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:AG20F1",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "d28cc556342536582f543b0b84f49cc0f5606312700ed1abf72583e32ee1a993",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

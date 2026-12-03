@@ -3,8 +3,8 @@
 # Playbook v1.3 §8 #9 / Gemini 6-Layer Verification Stack Layer 2
 schema: palomar-formalization-v1
 package: erdos-142-atlas
-version: "0.19.11"
-edition: "Edition 7.11"
+version: "0.20.0"
+edition: "Edition 8.0"
 date: "2026-12-03"
 repository: "https://github.com/0thernes/erdos-142-atlas"
 homepage: "https://0thernes.github.io/erdos-142-atlas/"
@@ -65,7 +65,7 @@ corpus_metrics:
   proved_tier_custom_axioms: 0
   proved_tier_admits: 0
   proved_tier_native_decide: 0
-  audited_axioms_root: 454
+  audited_axioms_root: 450
   fence_audit_script: "scripts/lean_sorry_fence_audit.py"
   statement_fidelity_table: "docs/STATEMENT_FIDELITY.md"
   algorithms_reference: "docs/ALGORITHMS_AND_COMPLEXITY.md"

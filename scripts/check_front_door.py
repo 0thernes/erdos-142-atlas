@@ -66,11 +66,17 @@ def facts(root: Path = ROOT) -> dict:
     for segment in ladder(root)[3]:
         if segment["exact"]:
             reach = max(reach, int(segment["hi"]))
+    vfa = (root / "lean" / "VerifyFiniteAxioms.lean").read_text(encoding="utf-8")
+    vsa = (root / "lean" / "VerifyStaircaseAxioms.lean").read_text(encoding="utf-8")
+    lake = (root / "lean" / "lakefile.toml").read_text(encoding="utf-8")
     return {
         "findings_total": len(findings),
         "findings_open": status.get("open", 0),
         "bounds_total": len(bounds),
         "k3_exact_reach": reach,
+        "verify_finite_axioms": len(re.findall(r"^#print axioms\b", vfa, re.M)),
+        "verify_staircase_axioms": len(re.findall(r"^#print axioms\b", vsa, re.M)),
+        "lean_lib_count": len(re.findall(r"^\[\[lean_lib\]\]", lake, re.M)),
     }
 
 
@@ -142,6 +148,21 @@ def violations(fact: dict) -> list[tuple[str, str, int, str]]:
                 continue
             out.append((name, "R5", number,
                         "quotes the superseded cutoff-22 bracket 23/55: %s" % line[:90]))
+        # R6  Audited Lean #print axioms and lean_lib counts must match live Lean sources.
+        for number, line in lines_with(text, r"\b(\d+)\s*\+\s*(\d+)\s+audited\s+(?:`#print axioms`|axioms)"):
+            m = re.search(r"\b(\d+)\s*\+\s*(\d+)\s+audited\s+(?:`#print axioms`|axioms)", line)
+            a, b = int(m.group(1)), int(m.group(2))
+            if (a, b) != (fact["verify_finite_axioms"], fact["verify_staircase_axioms"]):
+                out.append((name, "R6", number,
+                            "states %d + %d audited axioms; live Lean files have %d + %d"
+                            % (a, b, fact["verify_finite_axioms"], fact["verify_staircase_axioms"])))
+        for number, line in lines_with(text, r"\b(\d+)\s*`?\s*lean_lib"):
+            m = re.search(r"\b(\d+)\s*`?\s*lean_lib", line)
+            stated_lib = int(m.group(1))
+            if stated_lib != fact["lean_lib_count"]:
+                out.append((name, "R6", number,
+                            "states %d lean_lib targets; lean/lakefile.toml has %d"
+                            % (stated_lib, fact["lean_lib_count"])))
     return out
 
 

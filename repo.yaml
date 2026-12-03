@@ -27,14 +27,14 @@ flags:
   formal: true
 items:
   A01: {status: done}  # README with a one-line purpose
-  A02: {status: done, note: "README.md line 3 carries the CI, Build Standard audit and licence badges"}  # Badge ribbon
+  A02: {status: done, note: "README.md line 3 carries the CI, Build Standard audit and license badges"}  # Badge ribbon
   A03: {status: done, note: "README Quickstart: python lab/analysis.py; python -m unittest discover -s lab/tests"}  # Quickstart that works from a clean clone
   A04: {status: done}  # Usage examples
   A05: {status: done, note: "README.md embeds reproducible script-generated figures (papers/suite/figures/fig_beta3.png, fig_claim_evidence.png; <= 500 KB) produced by python papers/suite/build.py"}  # Demo media
   A06: {status: done}  # LICENSE
   A07: {status: done}  # CHANGELOG
   A08: {status: done}  # Semantic version, tags and a single version source
-  A09: {status: done, note: "lab/tests, lab/sat, and site: 243 unit and regression tests (site 26, lab/sat 54, lab/tests 163) plus domain test suites, all passing"}  # Automated tests that pass
+  A09: {status: done, note: "287 core unit and regression tests across 7 suites (lab/tests 178, lab/sat 54, site 26, neon4-dossier/sat 10, lab/neon_spectral_sos 10, lab/affine_folner_suite 6, scripts/test_repo_checklist.py 3) plus additional script suites (301+ total), all passing"}  # Automated tests that pass
   A10: {status: done, note: ".github/workflows/ci.yml runs the tests on every push and reports only"}  # Informational CI
   A11: {status: done}  # Releases
   A12: {status: done}  # .gitignore

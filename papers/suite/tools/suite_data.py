@@ -262,7 +262,7 @@ prev = None
 for r in lad_ext:
     if r["beta"] != prev: ax.annotate(r["beta"], (r["D"], float(Fraction(r["beta"]))), fontsize=5.2, xytext=(2, 3), textcoords="offset points")
     prev = r["beta"]
-ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(rf"Exact $\beta_3(D)$, $D\leq 84$ (Raff–Zeilberger, Neon, Astra, Grok; v{F['version']} Edition 7.11)"); save(fig, "fig_beta3")
+ax.set_xlabel("cutoff D"); ax.set_ylabel(r"$\beta_3(D)$"); ax.set_title(rf"Exact $\beta_3(D)$, $D\leq 84$ (Raff–Zeilberger, Neon, Astra, Grok; v{F['version']} Edition 8.0)"); save(fig, "fig_beta3")
 
 lc = json.loads((SUITE / "data/lc_table.json").read_text())
 fig, ax = plt.subplots(figsize=(6.2, 2.4))
@@ -427,7 +427,7 @@ STATUS_COL = {"proved": "#1b9e77", "decide": "#66c2a5", "partial": "#fdb863", "s
 CHECKERS = [("C++", "C++ certificate verifiers"), ("Python", "exact-rational Python verifiers"),
             ("cake_lpr", "SAT proofs checked by cake_lpr\n(formally verified checker)"), ("floating-point", "floating-point solver output\n(no certificate)"),
             ("numerical", "floating-point solver output\n(no certificate)"), ("unrefereed", "external unrefereed bound"),
-            ("Published analytic estimates", "published analytic bounds\n(Kelley-Meka and O'Bryant)")]
+            ("Published analytic estimates", "published analytic bounds\n(Kelley–Meka and O'Bryant)")]
 s = ['digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.06, ranksep=0.9]; node [fontsize=7, fontname="DejaVu Serif", shape=box, style="rounded,filled", height=0.2]; edge [arrowsize=0.4, color="#555555"];']
 ev_nodes = {}
 for r in cov:

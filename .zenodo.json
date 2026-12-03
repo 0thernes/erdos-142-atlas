@@ -10,7 +10,7 @@
     }
   ],
   "license": "Apache-2.0",
-  "keywords": ["Erdős problems", "arithmetic progressions", "additive combinatorics", "Roth's theorem", "Szemerédi's theorem", "bounded differences", "Sherali-Adams", "Lean 4"],
+  "keywords": ["Erdős problems", "arithmetic progressions", "additive combinatorics", "Roth's theorem", "Szemerédi's theorem", "bounded differences", "Sherali–Adams", "Lean 4"],
   "related_identifiers": [
     {"identifier": "https://github.com/0thernes/erdos-142-atlas", "relation": "isSupplementTo", "scheme": "url"},
     {"identifier": "https://www.erdosproblems.com/142", "relation": "references", "scheme": "url"}

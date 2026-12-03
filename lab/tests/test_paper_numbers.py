@@ -60,3 +60,16 @@ class PaperNumbers(unittest.TestCase):
         self.assertEqual(self.scan(header + "| 3 | missing | 0.333334 |")[0], (1, 0))
         self.assertEqual(self.scan(header + "\n| 3 | $1/3$ | 0.333333 |")[0], (0, 1))
 
+    def test_audited_axiom_count_regression_guard(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            good = root / "good.md"
+            bad = root / "bad.md"
+            good.write_text("Backed by 411 + 39 audited axioms.\n", encoding="utf-8")
+            bad.write_text("Backed by 411 + 43 audited axioms.\n", encoding="utf-8")
+            out = io.StringIO()
+            with patch.object(checker, "SUITE", root), contextlib.redirect_stdout(out):
+                b_good, n_good = checker.stale([good])
+                b_bad, n_bad = checker.stale([bad])
+            self.assertEqual((b_good, n_good), (0, 2))
+            self.assertEqual((b_bad, n_bad), (1, 2))

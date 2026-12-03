@@ -364,7 +364,7 @@ side by side instead of one being merged away.
 | E33 | error | Opus/Antigravity lane; Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean |
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 
-## finding - 668 rows, 387 marked open
+## finding - 669 rows, 387 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -562,6 +562,7 @@ side by side instead of one being merged away.
 | ADL1 | error | All | accepted | derived | FINDINGS.tsv | ordinary limit-order interpretation refuted |
 | AG19F1 | error | Meta | fixed | verified | FINDINGS.tsv | Keep check_constants.py, lean/lakefile.toml, inventory.py, and front doors locked at 0 stale claims. |
 | AG19F2 | error | Meta | fixed | verified | FINDINGS.tsv | Keep ci lab fixed-point, evals/citation_integrity.py monograph guard, test_monograph_integrity.py, and site HTML zero-raw-math checks green on every push. |
+| AG20F1 | error | Meta | fixed | verified | FINDINGS.tsv | Keep check_front_door.py R6, check_numbers.py, formalization.yaml, and all standalone monograph manifests synchronized on every release. |
 | AGR130 | error | Distorted | fixed | verified | FINDINGS.tsv | retain the dated GR130 observations and original transcript |
 | AGRD1 | error | Distorted | fixed | derived | FINDINGS.tsv | use the rational or round outward in upper inequalities |
 | AH5T1 | error | Strange | fixed | computer-assisted | FINDINGS.tsv | Use the five-distinct-terms convention and distinguish the fourth power from the commutator subgroup. |
@@ -1314,7 +1315,7 @@ side by side instead of one being merged away.
 | E21 | lean | P1 §8 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Independently kernel-proved for every `N ≥ 1` across zero-Mathlib Lean 4.35.0 (`Neon4Erdos142.erratum_E21_constant_two`, `s_3(N)^2 ≤ 4N`) and two Mathlib Lean 4.33.1 modules (`GrokThm517.sat3_le_two_sqrt` and `GrokSaturation.sat3_all_N_upper`, `s_3(N) ≤ 2 √N`, strengthening the older C18 `4 √N` statement). |
 | E24 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
 | E29 | lean | P1 §8 | decide | reported | grok-dossier/lean-coverage/coverage.tsv | keep the kernel decision and re-run it whenever the underlying table changes |
-| EPROV | lean | P1 §8 | not formalizable | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: priority, citation, licence, provenance or process statements, not mathematics |
+| EPROV | lean | P1 §8 | not formalizable | reported | grok-dossier/lean-coverage/coverage.tsv | record why it is not formalizable now and revisit it if an exact certificate appears The note says: priority, citation, license, provenance or process statements, not mathematics |
 | FC142 | lean | P1 §5 | statement | reported | grok-dossier/lean-coverage/coverage.tsv | supply the proof, or state the missing input as an explicit hypothesis and record it as a conditional claim The note says: the open problem |
 | L5.1 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Mathlib; CI job grok-lean-ci |
 | L5.12 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Rounds 6–7: U(N) is the SA_R2 degree-3 moment LP on {0..N-1}. All four conjuncts are kernel-checked theorems (standard axioms only: propext, Classical.choice, Quot.sound; no sorry): U(1)≤1, U(3)≤2, U(a+b)≤U(a)+U(b), and $r_3(N)\le U(N)$. The last is the integral-point argument: the indicator of a shifted maxCard witness is a feasible 0-1 moment whose objective equals the card. |
@@ -4390,7 +4391,7 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 980 |
+| keep | 981 |
 | close | 737 |
 | other | 315 |
 | resolve | 296 |
@@ -4457,5 +4458,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4143**.
+Total rows with a stated lean will: **4144**.
 
