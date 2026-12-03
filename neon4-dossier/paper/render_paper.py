@@ -2,7 +2,7 @@
 """Render NEON4_ERDOS142_WHITE_PAPER.md to self-contained publication HTML + PDF.
 
 Zero external CDN dependencies: converts LaTeX math notation cleanly to Unicode/HTML
-subscripts/superscripts and links all 5 visually audited PNG figures as relative files
+subscripts/superscripts and links all 6 visually audited PNG figures as relative files
 (no base64).
 """
 
@@ -50,6 +50,7 @@ def _tex_to_html(expr: str) -> str:
         s = s.replace(tok, " " if tok in (r"\;", r"\quad", r"\qquad", r"\ ") else "")
 
     # Text / operator wrappers (insert boundary space after a preceding control word like \cdot\text{scale})
+    s = s.replace(r"\text{--}", "–")
     s = re.sub(r"(\\[A-Za-z]+)(?=\\(?:mathrm|text|operatorname)\{)", r"\1 ", s)
     s = re.sub(r"\\pmod\{([^{}]*)\}", r" (mod \1)", s)
     s = re.sub(r"\\pmod\s+([A-Za-z0-9]+)", r" (mod \1)", s)
@@ -86,6 +87,8 @@ def _tex_to_html(expr: str) -> str:
         (r"\coloneqq", "≔"), (r"\colon", ":"),
         (r"\approx", "≈"), (r"\succeq", "⪰"), (r"\mapsto", "↦"),
         (r"\lfloor", "⌊"), (r"\rfloor", "⌋"), (r"\lceil", "⌈"), (r"\rceil", "⌉"),
+        (r"\lvert", "|"), (r"\rvert", "|"), (r"\lVert", "‖"), (r"\rVert", "‖"),
+        (r"\varnothing", "∅"), (r"\emptyset", "∅"),
         (r"\langle", "⟨"), (r"\rangle", "⟩"),
         (r"\forall", "∀"), (r"\exists", "∃"), (r"\notin", "∉"),
         (r"\leftrightarrow", "↔"), (r"\partial", "∂"), (r"\oplus", "⊕"),

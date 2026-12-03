@@ -1,9 +1,9 @@
 # Spectral–SoS Phase Transitions, Unconditional Order-2 Lasserre Barriers, and Crystal-Freezing Anomalies in Erdős Problem #142
 
 **Author:** Alexander S. Donahue (`ORCID: 0009-0006-8168-9648`, Independent Researcher, Spokane, WA, USA · research handle: `0thernes`)
-**License:** Apache-2.0 (repository code and proofs); OEIS reference data remains CC BY-SA 4.0.
-**Preprint (v2.0):** [`paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf`](paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf) *(14-page AMS-LaTeX Working Preprint — Not Peer Reviewed; `0` overfull boxes, `0` LaTeX warnings, `0` math-prose lint hits)*
-**Status of Erdős #142:** **OPEN.** No claim is made of solving Erdős Problem #142; this module certifies a linked five-frontier research chain inside the #142 landscape and cross-references companion closures in `erdos-142-atlas`.
+**License:** Apache-2.0 (repository code and proofs); CC-BY-4.0 (manuscript prose); OEIS reference data remains CC BY-SA 4.0.
+**Preprint (v2.1):** [`paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf`](paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf) *(14-page AMS-LaTeX Working Preprint, synced with Atlas `v0.19.7` Edition 7.7 — Not Peer Reviewed; `0` overfull boxes, `0` LaTeX warnings, `0` math-prose lint hits)*
+**Status of Erdős #142:** **OPEN.** No claim is made of solving Erdős Problem #142; this module certifies a linked five-frontier research chain inside the #142 landscape and cross-references companion closures in `erdos-142-atlas` (`v0.19.7`).
 
 ---
 
@@ -69,7 +69,7 @@ Per Playbook v1.3 (§1, item 8), the full verbatim output of `lake env lean Veri
 lab/neon_spectral_sos/
 ├── README.md                          # This guide, 5-second axiom proof & index
 ├── CHECKSUMS.sha256                   # LF-canonical SHA-256 manifest for frozen proofs, certs, data & PDF
-├── HARDENING_LOG.md                   # 3-cycle 10-class hardening audit log (Cycles 1–3 + v2.0 pass)
+├── HARDENING_LOG.md                   # 3-cycle 10-class hardening audit log (Cycles 1–3 + v2.0/v2.1 passes)
 ├── lean/                              # Standalone Lean 4.35.0 package (zero Mathlib)
 │   ├── lakefile.toml / lean-toolchain # Pin: leanprover/lean4:v4.35.0
 │   ├── NeonSpectralSos.lean           # Root aggregator (imports all 18 modules)
@@ -81,7 +81,7 @@ lab/neon_spectral_sos/
 │   ├── comparator.json                # Multi-kernel comparator config
 │   └── NeonSpectralSos/               # 18 self-contained Lean modules
 ├── paper/
-│   ├── main.tex                       # AMS-LaTeX v2.0 preprint source (0.00 pt overfull, 0 warnings)
+│   ├── main.tex                       # AMS-LaTeX v2.1 preprint source (0.00 pt overfull, 0 warnings)
 │   ├── build_paper.py                 # Bracket-safe Tectonic compiler & log auditor
 │   ├── make_figures.py                # Reproducible 300-DPI PNG + vector PDF figure generator
 │   ├── fig1_cyclic_l2_vs_cap3_p41_gap.{png,pdf}
@@ -155,7 +155,7 @@ Pop-Location
 # 3. Regression & integrity test suite (including SHA-256 manifest, A24 <5 MB, and axiom audit)
 & $py -m unittest discover -s lab\neon_spectral_sos\tests -v
 
-# 4. Regenerate figures and compile v2.0 AMS-LaTeX preprint (0.00 pt overfull, 0 warnings)
+# 4. Regenerate figures and compile v2.1 AMS-LaTeX preprint (0.00 pt overfull, 0 warnings)
 & $py lab\neon_spectral_sos\paper\make_figures.py
 & $py lab\neon_spectral_sos\paper\build_paper.py
 ```

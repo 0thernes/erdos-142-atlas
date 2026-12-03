@@ -1,7 +1,7 @@
 # Three-Cycle 10-Class Hardening Audit Log (`lab/neon_spectral_sos/`)
 
 **Author:** Alexander S. Donahue (`ORCID: 0009-0006-8168-9648`, Independent Researcher, Spokane, WA, USA · research handle: `0thernes`)
-**Date:** December 2, 2026
+**Date:** December 3, 2026 (v2.1 / Atlas `v0.19.7`, Edition 7.7)
 **Standards Applied:** Repository Build Standard v1.2.0 (`I:\All GH Repos\Repo Checklist`, read-only) & Defensible Independent AI Research Playbook v1.3 (`I:\White Papers`, read-only)
 **Scope:** Complete end-to-end audit across all source files, 18 Lean 4.35.0 modules, Palomar statement-fidelity contracts, multi-kernel transcripts, native C/C++/ASM/Rust/Zig/Eshkol verifiers, LRAT certificates, figures, and AMS-LaTeX preprint under `lab/neon_spectral_sos/`.
 
@@ -91,6 +91,12 @@ An additional Playbook v1.3 Pass #5 / Pass #10 audit caught and resolved four fu
 
 Every verification gate below was executed **fresh after the final edit** before committing:
 1. `tests/test_neon_spectral_sos.py` (`10/10` tests PASS — covers cyclic L2 certs, interval L2 `N=14..29`, `N=104` failure & `A_104*` crystal, Order-64 LRAT `.xz` round-trip SHA-256, Eshkol/Moonlab/QRNG outputs, zero-`sorry`/zero-`native_decide` Lean scan, 6-kernel audit & 0-overfull PDF check, `CHECKSUMS.sha256` integrity, Build Standard `A24 < 5 MB` + legal-entity hygiene, and `results/AXIOMS.txt` + `paper/main.tex` citation/math-prose integrity).
-2. `scripts/lint_math_prose.py` reports `0` hits on `paper/main.tex`; Tectonic reports `0` overfull boxes and `0` LaTeX warnings on the 14-page v2.0 PDF.
+2. `scripts/lint_math_prose.py` reports `0` hits on `paper/main.tex`; Tectonic reports `0` overfull boxes and `0` LaTeX warnings on the 14-page v2.1 PDF.
 3. Safe Rust (`verify_cyclic_sos_rs.exe`, `--tamper`, `verify_p41_primal_gap_rs.exe`) and Zig 0.17.0 `i256` (`verify_cyclic_sos.exe`) zero-float verifiers + live tamper controls PASS.
 4. Existing repository test suite (`lab/tests`), `scripts/lean_sorry_fence_audit.py` (`0` violations), and `scripts/novelty_gate.py` (`0` hits) PASS with zero regressions.
+
+---
+
+## v2.1 Playbook v1.3 & `TERMINOLOGY.md` (`v0.19.7` Edition 7.7) Pass (December 3, 2026)
+
+- **H-ISS-07 (`paper/main.tex` v2.1 — AMS em-dash, US `analogs`, Behrend base-2 precision, & Playbook v1.3 §5 closing disclosures, fixed):** Eliminated the spaced em-dash in `\date` (`Version~2.1---Not Peer Reviewed`), standardized `analogues` to US `analogs` (`U-53`), added exact base-$2$ Behrend lower-bound constant $2^{-(2\sqrt{2}+o(1))\sqrt{\log_2 N}}$ ($2\sqrt{2} \approx 2.828427$) and 555tery/Strjker lower-bound context alongside Elsholtz–Roth in Section 1, synchronized all Atlas cross-references to `v0.19.7` (Edition 7.7, December 3, 2026), explicitly stated dual Apache-2.0 (code/proofs) + CC-BY-4.0 (manuscript prose) licensing, and added Playbook v1.3 §5 Item 7 Versioning, Errata, and Withdrawal Policy plus Lean 4.35.0 `_native` axiom-semantics documentation. Added automated regression assertions in `tests/test_neon_spectral_sos.py` (`test_10`).

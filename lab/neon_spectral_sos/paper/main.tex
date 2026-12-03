@@ -59,7 +59,7 @@ and Crystal-Freezing Anomalies in Erd\H{o}s Problem~\#142}
 \address{Independent Researcher, Spokane, WA, USA \quad (ORCID: 0009-0006-8168-9648)}
 \email{0\_0@0thernes.art}
 \urladdr{https://github.com/0thernes}
-\date{December 2, 2026 \quad (\textit{Working Preprint, Version 2.0 --- Not Peer Reviewed})}
+\date{December 3, 2026 \quad (\textit{Working Preprint, Version~2.1---Not Peer Reviewed})}
 
 \subjclass[2020]{Primary 11B25, 05D10; Secondary 90C22, 91A46, 20D15, 68V15}
 \keywords{Erd\H{o}s Problem~\#142, arithmetic progressions, Lasserre sum-of-squares hierarchy, biased-Fourier analysis, independence polynomials, positional games, Heisenberg groups, Lean~4 formal verification, LRAT certificates}
@@ -150,8 +150,13 @@ Here the lower endpoint $1/6$ rests on Raghavan's unrefereed preprint~\cite{Ragh
 proves $r_3(N) \le N \exp\bigl(-c(\log N / \log\log N)^{1/6}\bigr)$ and improves upon the
 refereed Kelley--Meka exponent $1/12$~\cite{KelleyMeka2023} and the Bloom--Sisask $1/9$
 refinement~\cite{BloomSisask2023a,BloomSisask2023b}, whereas the upper endpoint $1/2$ derives from
-Behrend's spherical-shell construction~\cite{Behrend1946} and its recent refinements by Elsholtz,
-Hunter, Proske, and Sauermann~\cite{EHPS2024} and by Elsholtz and Roth~\cite{ElsholtzRoth2026}.
+Behrend's spherical-shell construction~\cite{Behrend1946}---giving
+$r_3(N) \ge N \cdot 2^{-(2\sqrt{2}+o(1))\sqrt{\log_2 N}}$ ($2\sqrt{2} \approx 2.828427$, or
+$2\sqrt{2\log 2} \approx 2.354820$ in natural logarithms)---and its recent refinements by
+Elsholtz, Hunter, Proske, and Sauermann~\cite{EHPS2024} ($2\sqrt{\log(24/7)} \approx 2.220039$),
+by Strjker (2026, $\approx 2.219927$), by 555tery's locally Lean-replayed construction
+($2\sqrt{\log(250/73)} \approx 2.219010$), and by Elsholtz and Roth~\cite{ElsholtzRoth2026}
+($< 2.17035$, unrefereed).
 For $k = 4$, Green and Tao~\cite{GreenTao2017} established $r_4(N) \le N / (\log N)^c$, and for
 $k \ge 5$, Leng, Sah, and Sawhney~\cite{LengSahSawhney2024} proved
 $r_k(N) \le N \exp\bigl(-(\log\log N)^{c_k}\bigr)$. Inequality~\eqref{eq:defect-window} does not
@@ -163,9 +168,10 @@ ensembles freeze into unique rigid crystals, and \emph{how} non-abelian group st
 adversarial game rules alter progression thresholds provides falsifiable structural insight across
 the Problem~\#142 landscape. This manuscript links five interacting sub-frontiers organized around
 a single unifying dichotomy---\emph{group symmetry versus crystal locking}---and cross-references
-companion closures in the collaborative \texttt{erdos-142-atlas} repository, including dual
-saturation laws extending Csajb\'ok--Nagy~\cite{CsajbokNagy2025}, exact Sherali--Adams limits,
-Level-3 Lasserre separations, and order-$64$ finite-group classifications.
+companion closures in the collaborative \texttt{erdos-142-atlas} repository (\texttt{v0.19.7},
+Edition~7.7), including dual saturation laws extending Csajb\'ok--Nagy~\cite{CsajbokNagy2025},
+exact Sherali--Adams limits, Level-3 Lasserre separations, and order-$64$ finite-group
+classifications.
 
 \subsection{Conventions, Notation, and Constants}
 To eliminate ambiguity between $0$-indexed intervals, cyclic residues, hypergraphs, and algebraic
@@ -200,8 +206,8 @@ $\SvN(A{:}B; \mu)$, $g_{\mu\mu}(\mu)$ & Half-chain von Neumann entanglement entr
 
 \subsection{Numbered Claims Ledger and Current Synchronization}
 Table~\ref{tab:boundary} assigns every principal result in this module an explicit verification
-tier, its primary mechanical audit chain, and its current open boundary as of December~2, 2026
-(explicitly noting companion closures in \texttt{erdos-142-atlas} so no retired open problem is
+tier, its primary mechanical audit chain, and its current open boundary as of December~3, 2026
+(synchronized with \texttt{erdos-142-atlas v0.19.7}, Edition~7.7, so no retired open problem is
 misreported as open).
 
 \begin{table}[htbp]
@@ -829,7 +835,7 @@ component $g_{\mu\mu}(\mu) = \langle \partial_\mu \psi \mid \partial_\mu \psi \r
 Figure~\ref{fig:synthesis}(a), homogeneous cyclic groups $\Z_p$ ($p \in \{5, 7, 11, 13\}$) exhibit
 monotonic volume-law entanglement growth in the extremal ground-state manifold ($\SvN(\infty)$
 rising from $2.004$ to $4.513$ bits) sustained by $\AGL(1, \Z_p)$ degeneracy, whereas intervals
-possessing unique extremal crystals ($N = 5$ and $N = 14$, the small-$N$ analogues of
+possessing unique extremal crystals ($N = 5$ and $N = 14$, the small-$N$ analogs of
 $A_{104}^\star$) undergo complete entanglement collapse ($\SvN(\infty) = 0.000$ bits) paired with
 a sharper Fubini--Study susceptibility peak ($g_{\mu\mu}^{\max} = 0.3573$ at $N = 14$ versus
 $0.2520$ at $p = 13$).
@@ -891,12 +897,20 @@ and regenerates via \path{prove_order64_lrat.py} in roughly $15$\,s (while compa
 Eshkol AD, Moonlab entanglement, and QRNG controls (\epilabel{empirical-audit}) are strictly
 finite-size diagnostics and supply no asymptotic proofs.
 
-\paragraph{Reproducibility, CRediT Authorship, AI Disclosure, and Competing Interests.}
-All Lean sources, native verifiers, compressed LRAT archives, figures, SHA-256 digests
-(\path{CHECKSUMS.sha256}), hardening logs (\path{HARDENING_LOG.md}), and automated regression
-tests (\path{tests/test_neon_spectral_sos.py}) are publicly archived under
-\path{lab/neon_spectral_sos/} in \url{https://github.com/0thernes/erdos-142-atlas} (code and
-proofs under Apache-2.0; OEIS reference sequences attributed under CC~BY-SA~4.0).
+\paragraph{Reproducibility, Licensing, Versioning, CRediT, AI Disclosure, and Competing Interests.}
+All Lean sources, native verifiers, compressed LRAT archives, figures, verbatim Lean~4.35.0
+\texttt{\#print axioms} receipts (\path{results/AXIOMS.txt}: zero \texttt{sorryAx}, zero
+\texttt{\_native} native-evaluation axioms, and zero custom axioms), statement-fidelity mappings
+(\path{lean/STATEMENT_FIDELITY.md}), LF-canonical SHA-256 digests (\path{CHECKSUMS.sha256}),
+hardening logs (\path{HARDENING_LOG.md}), and automated regression tests
+(\path{tests/test_neon_spectral_sos.py}) are publicly archived under \path{lab/neon_spectral_sos/}
+in \url{https://github.com/0thernes/erdos-142-atlas} (\texttt{v0.19.7}, Edition~7.7).
+\emph{Licensing:} Code and formal proofs are released under Apache-2.0; manuscript prose is
+released under CC-BY-4.0; OEIS reference sequences remain attributed under CC~BY-SA~4.0.
+\emph{Versioning, Errata, and Withdrawal Policy:} This working preprint is Version~2.1 (December~3,
+2026); all post-release corrections are recorded append-only in \path{HARDENING_LOG.md}, and any
+subsequent archival deposit follows the target archive's permanent withdrawal-notice policy rather
+than silent removal.
 \emph{CRediT:} Alexander S.~Donahue (ORCID \texttt{0009-0006-8168-9648}) contributed
 Conceptualization, Methodology, Supervision, Validation, Statement-Fidelity Auditing, and
 Writing---review \& editing. \emph{AI Disclosure:} AI formalization and software-engineering tools

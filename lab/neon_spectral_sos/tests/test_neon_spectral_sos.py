@@ -211,7 +211,7 @@ class TestNeonSpectralSos(unittest.TestCase):
                 self.assertTrue(used.issubset(allowed), f"Disallowed axiom in: {ln}")
         self.assertEqual(zero_ax, 8)
 
-        # Paper v2.0 citation integrity: every bibitem cited, zero undefined cites, verified authors
+        # Paper v2.1 citation, AMS-LaTeX, U-53, and Playbook v1.3 §5 integrity
         tex = (PAPER / "main.tex").read_text(encoding="utf-8")
         bibs = set(re.findall(r"\\bibitem\{([^}]+)\}", tex))
         cites = {k.strip() for m in re.findall(r"\\cite\{([^}]+)\}", tex) for k in m.split(",")}
@@ -222,6 +222,12 @@ class TestNeonSpectralSos(unittest.TestCase):
         self.assertIn("C.~Elsholtz and A.~Roth", tex)
         self.assertNotIn("S.~Raghavan", tex)
         self.assertNotIn("M.~Roth", tex)
+        self.assertNotIn(" --- ", tex, "Spaced em-dash found in main.tex (AMS style uses unspaced ---)")
+        self.assertNotIn("analogue", tex.lower(), "UK spelling 'analogue' in main.tex")
+        self.assertIn("CC-BY-4.0", tex)
+        self.assertIn("Apache-2.0", tex)
+        self.assertIn("Withdrawal", tex)
+        self.assertIn("2\\sqrt{2}", tex)
 
 
 if __name__ == "__main__":
