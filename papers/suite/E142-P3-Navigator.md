@@ -1,6 +1,6 @@
 # A Navigator to the Erdős #142 Atlas: Contents, Index, Glossary, Notation and Summary
 
-*Erdős #142 Atlas paper series, P3 (atlas release v0.19.1)*
+*Erdős #142 Atlas paper series, P3 (atlas release v0.19.2)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.19.1, build commit `4760be26ef566046f3013f2be0c7d18373b3dd61`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,789 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.19.2, build commit `f52958eab835aef1951ad2e5c4792f019ffc78c5`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,789 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -42,7 +42,7 @@ normalized defect exponent converges remains open \[P1, §2\].
 others) and one human maintainer recorded what they found about \#142.
 At this release it holds 666 findings rows, a bound zoo of 181 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 709 commits.
+between seats, and 712 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach **$`D=84`$** for three terms ($`\beta_3(52\text{--}64)=14/65`$,
@@ -118,7 +118,7 @@ release tags per Build Standard R1) are in \[P5, §6\].
 
 | paper | title | read it for | length |
 |----|----|----|----|
-| P1 | Main White Paper (edition 7.1) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 45 pp. |
+| P1 | Main White Paper (edition 7.2) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 46 pp. |
 | P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 21 pp. |
 | P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | 9 pp. |
 | P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | 16 pp. |
@@ -132,7 +132,7 @@ should read P2, then P5 §§2–4. A newcomer to the repository should read
 this paper’s §4, then P4. Historical editions of the main paper are
 preserved in `grok-dossier/WHITE_PAPER_edition2.1.md` (edition 2.1),
 while `white-paper/` holds the current 10-format consolidated academic
-white-paper edition rebuilt at each release (`v0.19.1`).
+white-paper edition rebuilt at each release (`v0.19.2`).
 
 # 3 Contents of the series
 
@@ -181,6 +181,7 @@ white-paper edition rebuilt at each release (`v0.19.1`).
 | P1 | 8.14 |    Updates in edition 6.0 (2 December 2026, atlas v0.18.0) |
 | P1 | 8.15 |    Updates in edition 7.0 (2 December 2026, atlas v0.19.0) |
 | P1 | 8.16 |    Updates in edition 7.1 (2 December 2026, atlas v0.19.1) |
+| P1 | 8.17 |    Updates in edition 7.2 (2 December 2026, atlas v0.19.2) |
 | P1 | 9 | Reproducibility |
 | P1 | 10 | Cross-seat attribution |
 | P1 | 11 | Open questions, problems, risks and gaps |
@@ -264,7 +265,7 @@ by `tools/navigator.py`.
 # 4 Map of the repository
 
 The repository has 2,789 tracked files at build commit
-`4760be26ef566046f3013f2be0c7d18373b3dd61`. Table 3 counts them by
+`f52958eab835aef1951ad2e5c4792f019ffc78c5`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
@@ -349,7 +350,7 @@ densities.
 taken.
 
 **errata.** Recorded errors with their corrections; never deleted
-(E01–E34, paper errata P-1 to P-7, and edition updates U-1 to U-41).
+(E01–E34, paper errata P-1 to P-7, and edition updates U-1 to U-42).
 
 **evidence label.** How a claim is supported: verified, derived,
 computer-assisted, reported, proof-checked, speculation, conjecture,
@@ -408,7 +409,7 @@ upper certificates (\[P1, Lemma 5.2\]).
 | $`e_3(N)`$ | normalized defect exponent $`\log G_3(N)/\log\log N`$; Raghavan’s preprint and the construction lower bound give $`1/6\le\liminf e_3\le\limsup e_3\le1/2`$ |
 | $`U_{\mathrm{full}}(N)`$, $`U(N)`$ | full pure linear second-round Sherali–Adams value on $`H_3(N)`$ (also written $`\mathrm{SA}_{R2}(N)`$); exact zero-gap limit $`\lim_{N\to\infty}U_{\mathrm{full}}(N)/N = 6/13`$ (Q6 closed) |
 | $`L_2(n)`$, $`L_t^+(G)`$ | order-2 (degree-4 Boolean SoS) and order-$`t`$ PSD Lasserre relaxation values; $`L_2(H_3(N))\ge N^{2/3}/2`$ ($`N\ge1000`$) and strict $`L_3^+(\mathbb Z_{13}) < L_2^+(\mathbb Z_{13})`$ |
-| $`s_k(N)`$, $`E(A)`$ | least size of an inclusion-maximal $`k`$-AP-free subset of $`[N]`$ and additive energy ($`s_3(N)=\Theta(\sqrt N)`$, $`s_k(N)/\sqrt N\to\infty`$ for $`k\ge4`$, exact $`s_4(1..46)`$ + 30/30 LRAT, prime-base $`s_5(43^t)\le 20^t < N^{4/5}`$) |
+| $`s_k(N)`$, $`E(A)`$ | least size of an inclusion-maximal $`k`$-AP-free subset of $`[N]`$ and additive energy ($`s_3(N)=\Theta(\sqrt N)`$, $`s_k(N)/\sqrt N\to\infty`$ for $`k\ge4`$, exact $`s_4(1\text{--}46)`$ + 30/30 LRAT, prime-base $`s_5(43^t)\le 20^t < N^{4/5}`$) |
 | $`M_{\mathrm{MF}}(k)`$, $`M_{\mathrm{BF}}(k)`$ | Maker-first and Breaker-first $`k`$-AP Maker–Breaker thresholds on $`[N]`$ ($`k=3`$: $`5/10`$; $`k=4`$: $`13/17`$; $`k=5`$: $`M_{\mathrm{MF}}(5)=28`$, $`31\le M_{\mathrm{BF}}(5)\le 37`$); paired with strict Avoider–Enforcer parity monotonicity and quadruple $`k=4`$ oscillation (`10..15` AF / `11..16` EF) |
 | $`H_m`$, $`D_{2n}`$, $`Q_{4n}`$, $`E_d^\pm`$ | Heisenberg group over $`\mathbb Z/m`$ (order $`m^3`$, subscript only; not $`H_k(N)`$), dihedral group, generalized quaternion/dicyclic group, and extraspecial 2-group |
 | $`\log`$ | natural logarithm; $`\log_2`$ when base 2 is meant |
@@ -452,13 +453,13 @@ complete for the listed terms but blind to synonyms not in the pattern
 | portals | 8.16, 9 | 2.2, 3.1 | 1.2, 2 | · |
 | zones | 8.16, 9 | 2.2, 3.1 | 1.2, 2, 3.4 | 5 |
 | conflicts | 8.16, 10, 11.5 | 1.2, 2.2, 2.3, 5.4 | 1.3, 2, 5 | 2.1, 4, 5, 7 |
-| errata | 5.4, 8, 8.2, 8.3, 8.4, 8.5, 8.9, 8.16, 9, 11.3, 11.5, 13 | 2.2, 3.2, 4.2, 4.3, 5.4, 7.2 | 3.2 | 2.1, 3, 7 |
+| errata | 5.4, 8, 8.2, 8.3, 8.4, 8.5, 8.9, 8.16, 8.17, 9, 11.3, 11.5 … | 2.2, 3.2, 4.2, 4.3, 5.4, 7.2 | 3.2 | 2.1, 3, 7 |
 | handoff | 8, 8.3, 8.5, 11.3, 11.5 | 2.1 | · | 2.1, 3, 5 |
 | evidence labels | 2.1, 8.6 | 1.2, 2.1, 2.2, 2.3, 5.2 | 1.2, 1.3 | 7 |
-| register classes | 5.2, 5.5, 6.1, 7, 8.4, 8.14, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
-| novelty search / gate | 4, 7, 9, 11.4, 12 | 2.5, 3.1, 6, 8, 9, 10 | · | 1.3, 5 |
+| register classes | 5.2, 5.5, 6.1, 7, 8.4, 8.17, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
+| novelty search / gate | 4, 7, 8.17, 9, 11.4, 12 | 2.5, 3.1, 6, 8, 9, 10 | · | 1.3, 5 |
 | reproducibility | 4, 6, 8.15, 9, 11.5 | 4.1, 7, 7.1 | · | · |
-| manifest / SHA-256 | 8.3, 8.16, 9, 11.3 | 3.1, 4.4, 5.4, 7.1, 7.2, 8 | 2 | 5 |
+| manifest / SHA-256 | 8.3, 8.16, 8.17, 9, 11.3 | 3.1, 4.4, 5.4, 7.1, 7.2, 8 | 2 | 5 |
 | fixed-point CI check | 8.3, 9 | 2.2, 3.1, 8, 9 | 2 | 5 |
 | seat (AI lane) | 1.3, 2.1, 2.3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 8, 8.3, 10 … | 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, 4.4, 5.1, 5.2, 5.3, 5.4, 7.2 … | 1.1, 2, 3.3, 3.4 | 2.1, 3, 4, 5 |
 | owner-only actions | · | 2.2 | · | 2.1, 7 |
@@ -466,7 +467,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | risk | 11, 11.4, 12 | 5.3 | 1.2 | 5 |
 | threats to validity | 12 | 8 | · | · |
 | falsification | 8.13 | 2.4, 3.1, 6 | · | · |
-| peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.14, 11.4, 13 | 1.2, 4.2, 4.3, 8, 9 | 3.1, 3.2, 3.3 | 5 |
+| peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.17, 11.4, 13 | 1.2, 4.2, 4.3, 8, 9 | 3.1, 3.2, 3.3 | 5 |
 | AI use and disclosure | 1.3, 2.1, 5.5, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13 | 1.2, 1.3, 2.1, 3.1, 5.2, 5.3, 8, 9, 10 | · | 3, 5 |
 
 Subject index: the numbered sections of each paper whose text matches

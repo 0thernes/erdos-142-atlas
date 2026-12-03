@@ -68,7 +68,7 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.1 — P2 Methods, Verification and Audit Dossier}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.2 — P2 Methods, Verification and Audit Dossier}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -96,7 +96,7 @@ Be Refuted}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P2 (atlas release v0.19.1)}
+\subtitle{Erdős \#142 Atlas paper series, P2 (atlas release v0.19.2)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; no human mathematician has checked the arguments it describes; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{2 December 2026 (US Pacific, UTC−8)}
@@ -112,8 +112,8 @@ mathematics.
 
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
-release v0.19.1, build commit
-\texttt{4760be26ef566046f3013f2be0c7d18373b3dd61}) so that a reader can
+release v0.19.2, build commit
+\texttt{f52958eab835aef1951ad2e5c4792f019ffc78c5}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -422,7 +422,7 @@ Since v0.4.0 every CI runner image is pinned
 (\texttt{ubuntu-\allowbreak{}24.\allowbreak{}04},
 \texttt{windows-\allowbreak{}2025}, \texttt{macos-\allowbreak{}15}) so
 that a silent image upgrade cannot change outputs (OI19). The Build
-Standard v1.2.0 audit at \texttt{v0.\allowbreak{}19.\allowbreak{}1}
+Standard v1.2.0 audit at \texttt{v0.\allowbreak{}19.\allowbreak{}2}
 passes \textbf{73 items}, with 0 partial, 0 failing, and 17 not
 applicable
 (\texttt{docs/\allowbreak{}BUILD\_\allowbreak{}STANDARD\_\allowbreak{}COMPLIANCE.\allowbreak{}md});
@@ -430,7 +430,7 @@ the dual Build Standard + Playbook v1.3 summary is in
 \texttt{docs/\allowbreak{}CHECKLIST\_\allowbreak{}AUDIT.\allowbreak{}md}
 and the full 43-item Gold Standard Release Checklist of \emph{Defensible
 Independent AI Research Playbook} (v1.3) is scored at
-\texttt{v0.\allowbreak{}19.\allowbreak{}1} in
+\texttt{v0.\allowbreak{}19.\allowbreak{}2} in
 \texttt{docs/\allowbreak{}PLAYBOOK\_\allowbreak{}V13\_\allowbreak{}COMPLIANCE.\allowbreak{}md}
 (with the historical
 \texttt{v0.\allowbreak{}4.\allowbreak{}0}--\texttt{v0.\allowbreak{}5.\allowbreak{}0}
@@ -508,9 +508,9 @@ proofs matched the archived digests. In a separate four-term calculation
 at cutoff 22, all 26 cyclic cases, one for each period from 23 to 48,
 also reproduced their archived LRAT digests and passed the checker. Each
 cyclic result excludes the weight threshold stated for its own period.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md}{Finite
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md}{Finite
 interval receipts} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md}{Cyclic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md}{Cyclic
 receipts}
 
 \subsection{Commands}\label{commands}
@@ -562,9 +562,9 @@ pass \\
 \texttt{cake\_\allowbreak{}lpr} prints \texttt{s VERIFIED UNSAT} 312
 times \\
 \(\beta_4(22)=16/39\) (Table 2) &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} & Lean checks admissibility of all
 prefixes of the period-78 word and their lower counts. An independent
 C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints
@@ -637,9 +637,9 @@ largest score \(27s-11n\) for admissible words of length \(n\) and
 weight \(s\) was 166. At cutoffs 24--26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon's period-27 witness of
 weight 11 give the four exact densities.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lean/Cutoff23Plateau.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/lean/Cutoff23Plateau.lean}{Lean
 statements}
 
 The earlier \(23/55\) upper certificate has its own replay record. Grok
@@ -649,9 +649,9 @@ edges and maximum surplus 318. The latter checks the complete instance
 outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper \(16/39\) upper
 certificate uses a separate checkpoint file and verifier.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff22-23-55/README.md}{Earlier
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/lab/cutoff22-23-55/README.md}{Earlier
 dump, hashes and replay} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 \subsection{Lean coverage}\label{lean-coverage}
@@ -1287,13 +1287,13 @@ sharp intercept 32), \(5/9\le\beta_5(25\text{--}26)\le 3/5\), and exact
 \(\beta_6(11)\in[13/20,15/23]\) & K + C & a forbidden progression in a
 maximizing word, an invalid checkpoint, or an admissible word exceeding
 the certified score cap &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff27-34/README.md}{Cutoff
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/lab/cutoff27-34/README.md}{Cutoff
 27--34} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff5-25/README.md}{Cutoff
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/lab/cutoff5-25/README.md}{Cutoff
 5-term 25--26} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/zig_dflow_frontier/README.md}{Six-term
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/lab/zig_dflow_frontier/README.md}{Six-term
 frontier} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/neon_frontier_chain/README.md}{Frontier-chain
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/lab/neon_frontier_chain/README.md}{Frontier-chain
 lab} \\
 5 & sandwich & P + K & any \(D\), \(n\), \(m\) violating either
 inequality & it holds at all 84 tabulated three-term cutoffs; a
@@ -1427,7 +1427,7 @@ formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and
 four further controls. The CakeML checker accepted all 20 LRAT proofs.
 The separate archive check compares the identities and recorded verdicts
 of 312 receipts.
-\href{https://github.com/0thernes/erdos-142-atlas/tree/4760be26ef566046f3013f2be0c7d18373b3dd61/grok-dossier/lab/verified_sat}{Replay
+\href{https://github.com/0thernes/erdos-142-atlas/tree/f52958eab835aef1951ad2e5c4792f019ffc78c5/grok-dossier/lab/verified_sat}{Replay
 driver and receipts}
 
 The historical errata script counted occurrences of the correct decimal
@@ -1436,7 +1436,7 @@ as its status (ASTERR27). The corrected script preserves the value
 \(5{,}559{,}060{,}566{,}555{,}523\) and addresses the named fields.
 Applying the script twice to a copy provides a check that the second
 application makes no further edits.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/scripts/apply_errata_2026-12-01.py}{Errata
+\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/scripts/apply_errata_2026-12-01.py}{Errata
 replay}
 
 Table 6 counts digest entries at the research-input revision on the
@@ -1468,10 +1468,10 @@ written by
 \bottomrule\noalign{}
 \endlastfoot
 \texttt{MANIFEST.\allowbreak{}sha256} & tracked Git blobs except the two
-outer manifests & 2,786 &
+outer manifests & 2,787 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256} & the
-release tree & 2,786 &
+release tree & 2,787 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256} & generated
 tables and data & 31 &
@@ -1500,7 +1500,7 @@ provenance}\label{authentication-and-provenance}
 \item
   \textbf{Tags.} Releases are annotated tags
   (\texttt{v0.\allowbreak{}3.\allowbreak{}5} \ldots{}
-  \texttt{v0.\allowbreak{}19.\allowbreak{}1}) with GitHub Releases whose
+  \texttt{v0.\allowbreak{}19.\allowbreak{}2}) with GitHub Releases whose
   notes are taken from \texttt{CHANGELOG.\allowbreak{}md}. \textbf{The
   tags are not cryptographically signed.} Signing needs the owner's own
   key (owner action AX09); no agent creates or uses signing credentials.
@@ -1650,7 +1650,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{4760be26ef566046f3013f2be0c7d18373b3dd61}. The source commit
+\texttt{f52958eab835aef1951ad2e5c4792f019ffc78c5}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1686,10 +1686,10 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{90f839574bca8b4c06e3a570c48fa79d062c75bdd14195d5e5a2906345683b47}
+  \texttt{d04de04199b3df2e59b79d9aadf6ba8b70d67d73fc25f3cb81ccad4a4d784f10}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{494ca0751d67a2dbbfd58dabfd5073003ab4ba6efdcce3c19a495c7b3641519b}
+  \texttt{8d95f679d271448fe4b3b70968a9767746ce7d1b1b427c64b6c1ae6925934015}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{f9ed98b2475362f769a10f60525601fe35a3af28207c2aef30d601d34cc87427}
@@ -1740,7 +1740,7 @@ identifies the input artifacts for this rendering.
   \texttt{a796c6915f26a2a22c0c2267e6af1acc106153663f807ea180f93a8b6087a032}
 \item
   \texttt{repo.\allowbreak{}yaml}\\
-  \texttt{9a2927b14ada2961d88a3d4f786534f199652bd447686c774a8deebb3e5ea403}
+  \texttt{ab6e650850bbed124738991633a07c3084cce21ac39f6b8888578d7d1a339235}
 \item
   \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}\\
   \texttt{78566d7cccb7050b9de07c81b1963a8ae4453cac35e7cd8b5296f357945e189a}
