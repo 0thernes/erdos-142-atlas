@@ -46,10 +46,43 @@ def fetch_title(arxiv_id: str):
     return (m.group(1) if m else ""), "200"
 
 
+BAD_MONOGRAPH_PATTERNS = [
+    (re.compile(r"Raghavan,\s*Anirudh|S\.\s*~?Raghavan"), "wrong Raghavan first name/initial (expected Rushil / R. Raghavan)"),
+    (re.compile(r"Roth,\s*Florian|[MS]\.\s*~?Roth"), "wrong Elsholtz-Roth coauthor name/initial (expected Arnd / A. Roth)"),
+    (re.compile(r"On the saturation number of \$?k\$?-term"), "wrong Csajbok-Nagy 2025 title (expected Complete 3-term arithmetic progression free sets...)"),
+    (re.compile(r"Sparse sequences avoiding arithmetic|Bounded-difference arithmetic-progression-free|On the density of sets of integers avoiding"), "wrong Raff-Zeilberger 2009 title (expected Finite Analogs of Szemeredi's Theorem)"),
+    (re.compile(r"On the maximal size of a cap in .*PG\(3,5\)"), "wrong Edel-Landjev 2010 title (expected On multiple caps in finite projective spaces)"),
+    (re.compile(r"Edel.*Landjev.*163--181"), "wrong Edel-Landjev 2010 page range (expected 163--175)"),
+]
+
+
+def check_monograph_citations() -> list[str]:
+    hits = []
+    scan_paths = list((ROOT / "papers").rglob("*.tex")) + list((ROOT / "papers").rglob("*.bib"))
+    spec_tex = ROOT / "lab/neon_spectral_sos/paper/main.tex"
+    if spec_tex.exists():
+        scan_paths.append(spec_tex)
+    for path in sorted(scan_paths):
+        if "tex" in path.parts and "suite" in path.parts:
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for lineno, line in enumerate(text.splitlines(), 1):
+            for pat, reason in BAD_MONOGRAPH_PATTERNS:
+                if pat.search(line):
+                    hits.append(f"{path.relative_to(ROOT)}:{lineno}: {reason}")
+    return hits
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="only check internal consistency")
     args = ap.parse_args()
+    bib_hits = check_monograph_citations()
+    if bib_hits:
+        print("FAIL: monograph bibliography errors detected:")
+        for h in bib_hits:
+            print("  " + h)
+        return 1
     ids = registered_ids()
     if not ids:
         print("FAIL: no arXiv identifiers found in the registers")

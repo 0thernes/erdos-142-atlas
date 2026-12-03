@@ -1,13 +1,13 @@
 # Verification
 
-How this atlas checks itself, rung by rung, following Part B of Build Standard v1.2.0 (`73/73 = 100.0%` passing at `v0.19.9` / Edition 7.9). Statuses reflect [repo.yaml](../repo.yaml), [BUILD_STANDARD_COMPLIANCE.md](BUILD_STANDARD_COMPLIANCE.md), [CHECKLIST_AUDIT.md](CHECKLIST_AUDIT.md), [PLAYBOOK_V13_COMPLIANCE.md](PLAYBOOK_V13_COMPLIANCE.md), [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md), [ALGORITHMS_AND_COMPLEXITY.md](ALGORITHMS_AND_COMPLEXITY.md), and [formalization.yaml](../formalization.yaml); run `bash scripts/audit-repo.sh` or `pwsh scripts/Audit-Repo.ps1` to score a checkout directly. A red CI run is a finding, not a barrier (CI is informational).
+How this atlas checks itself, rung by rung, following Part B of Build Standard v1.2.0 (`73/73 = 100.0%` passing at `v0.19.10` / Edition 7.10). Statuses reflect [repo.yaml](../repo.yaml), [BUILD_STANDARD_COMPLIANCE.md](BUILD_STANDARD_COMPLIANCE.md), [CHECKLIST_AUDIT.md](CHECKLIST_AUDIT.md), [PLAYBOOK_V13_COMPLIANCE.md](PLAYBOOK_V13_COMPLIANCE.md), [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md), [ALGORITHMS_AND_COMPLEXITY.md](ALGORITHMS_AND_COMPLEXITY.md), and [formalization.yaml](../formalization.yaml); run `bash scripts/audit-repo.sh` or `pwsh scripts/Audit-Repo.ps1` to score a checkout directly. A red CI run is a finding, not a barrier (CI is informational).
 
 | Rung | What | Command or artifact | Status |
 |---|---|---|---|
 | B01 | Reproducible build from a clean clone | `just reproduce`; `python -B lab/analysis.py` | done |
 | B02 | Pinned toolchains and lockfiles | `requirements.txt` (`==`), `requirements.lock` (SHA-256 hashes), `.python-version`, `lean/lean-toolchain` (`v4.35.0`), `grok-dossier/lean-ci/lean-toolchain` (`v4.33.1`) + `lake-manifest.json`, `papers/suite/requirements.txt`; CI runner images pinned (`ubuntu-24.04`, `windows-2025`, `macos-15`) | done |
 | B03 | Determinism | `lab/tests/test_standard_verification.py`; CI "Register fixed point" (`python scripts/gen_tables.py && git diff --exit-code -- FINDINGS.tsv BOUND_ZOO.csv ZONES.csv PORTALS.csv`) | done |
-| B04–B05 | Claims ledger and falsifiable tests | [CLAIMS.md](../CLAIMS.md) (667 findings, 181 bounds); `lab/tests/test_registry_schema.py` | done |
+| B04–B05 | Claims ledger and falsifiable tests | [CLAIMS.md](../CLAIMS.md) (668 findings, 181 bounds); `lab/tests/test_registry_schema.py` | done |
 | B06–B08 | Negative, regression, golden tests | `python -B -m unittest discover -s lab/tests`, `discover -s lab/sat` (54 tests), `discover -s site` (26 tests), `lab/affine_folner_suite` (6 tests), `lab/neon_spectral_sos/tests` (10 tests), `scripts` (33 tests) — 282+ tests total | done |
 | B09 | Contract and API tests | no API | n/a |
 | B10–B14 | Property-based, differential, reference oracle, mutation, metamorphic | multi-language independent verifiers (C++20/ASM, Safe Rust, Zig 0.17, Go, Python, Eshkol) across `lab/`, `grok-dossier/`, and `mcode-lab/`; differential SAT checks (`lab/sat/test_cross_verifier.py`) | done |

@@ -364,7 +364,7 @@ side by side instead of one being merged away.
 | E33 | error | Opus/Antigravity lane; Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean |
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 
-## finding - 667 rows, 387 marked open
+## finding - 668 rows, 387 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -561,6 +561,7 @@ side by side instead of one being merged away.
 | ACOS29 | error | Strange | refuted | proof-checked | FINDINGS.tsv | Use the retained cyclic positions to test feasibility. Treat occupancy relaxation maxima as upper bounds and check lower witnesses independently. |
 | ADL1 | error | All | accepted | derived | FINDINGS.tsv | ordinary limit-order interpretation refuted |
 | AG19F1 | error | Meta | fixed | verified | FINDINGS.tsv | Keep check_constants.py, lean/lakefile.toml, inventory.py, and front doors locked at 0 stale claims. |
+| AG19F2 | error | Meta | fixed | verified | FINDINGS.tsv | Keep ci lab fixed-point, evals/citation_integrity.py monograph guard, test_monograph_integrity.py, and site HTML zero-raw-math checks green on every push. |
 | AGR130 | error | Distorted | fixed | verified | FINDINGS.tsv | retain the dated GR130 observations and original transcript |
 | AGRD1 | error | Distorted | fixed | derived | FINDINGS.tsv | use the rational or round outward in upper inequalities |
 | AH5T1 | error | Strange | fixed | computer-assisted | FINDINGS.tsv | Use the five-distinct-terms convention and distinguish the fourth power from the commutator subgroup. |
@@ -4389,7 +4390,7 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 979 |
+| keep | 980 |
 | close | 737 |
 | other | 315 |
 | resolve | 296 |
@@ -4456,5 +4457,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4142**.
+Total rows with a stated lean will: **4143**.
 

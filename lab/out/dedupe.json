@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 714,
-    "merged_claims": 714,
+    "input_claims": 715,
+    "merged_claims": 715,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 696,
+      "in": 697,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 264,
       "construction": 64,
       "asymptotic": 124,
-      "meta": 262
+      "meta": 263
     },
     "reflection_edges": []
   },
@@ -24455,6 +24455,48 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "c6b9936196f205f27a7574b85fa8e44ace295e0c302894af0f41891be299299b",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AG19F2",
+      "seat": "GLM",
+      "zone": "Meta",
+      "cls": "error",
+      "statement": "v0.19.10 (Edition 7.10) live CI lab fixed-point repair, permanent monograph citation guard, and zero raw-math HTML dossier upgrade: repaired live GitHub Actions ci lab (ubuntu, python 3.12) date-drift failure by updating STAMP in scripts/make_standard_docs.py from 2026-12-02 to 2026-12-03 so CLAIMS.md and data/MANIFEST.sha256 reproduce with 0 diff; added permanent check_monograph_citations() guard in evals/citation_integrity.py scanning all 7 standalone AMS-LaTeX monographs alongside lab/tests/test_monograph_integrity.py; escaped raw < comparison operators in site/build_site.py:595 and upgraded site/{notation,build_site,dossier,synthesis}.py to eliminate all 65 raw ASCII-math leaks across the 8 live GitHub Pages; updated Neon's Editions 6.0-7.10 summary in grok-dossier/pages/contributors.json; added Edition 7.0-7.10 entries to docs/glossary.md; synced REPLICATION.md (668 findings, 37 verified certificate rows), GitHub Release v0.19.10 (17 frozen assets incl. all 7 Playbook v1.3 Gold Standard monographs, Spectral-SoS v2.1 & Neon 4 v2.1.0), and GitHub Repo About.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "REPLICATION.md",
+        "docs/glossary.md",
+        "evals/citation_integrity.py",
+        "grok-dossier/pages/contributors.json",
+        "scripts/make_standard_docs.py",
+        "site/build_site.py",
+        "site/dossier.py",
+        "site/notation.py",
+        "site/synthesis.py"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"REPLICATION.md\",\"docs/glossary.md\",\"evals/citation_integrity.py\",\"grok-dossier/pages/contributors.json\",\"scripts/make_standard_docs.py\",\"site/build_site.py\",\"site/dossier.py\",\"site/notation.py\",\"site/synthesis.py\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "c385d123146aa358e7995ff966b86a9005684726044a05ce8c2bdb069e7d0d15",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

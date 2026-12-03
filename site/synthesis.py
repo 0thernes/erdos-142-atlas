@@ -3,6 +3,7 @@ import csv
 import json
 import re
 from html import escape
+from notation import notate
 
 
 # The register supplies the contributor names. Each example points to the
@@ -99,7 +100,7 @@ def synthesis_html(root, file_url):
     def link(path, label):
         if not (root / path).is_file():
             raise ValueError(f"Missing research source: {path}")
-        return f'<a class="fileref" href="{escape(file_url(path), quote=True)}">{escape(label)}</a>'
+        return f'<a class="fileref" href="{escape(file_url(path), quote=True)}">{notate(label)}</a>'
 
     items = []
     for row in register["lanes"]:
@@ -110,7 +111,7 @@ def synthesis_html(root, file_url):
         for title, target in row["references"]:
             citations.setdefault(target, title)
         links = [link(target, title) for target, title in citations.items()]
-        items.append(f"<li><strong>{escape(name)}.</strong> {escape(summary)} {' · '.join(links)}.</li>")
+        items.append(f"<li><strong>{escape(name)}.</strong> {notate(summary)} {' · '.join(links)}.</li>")
     platform = ", ".join(item["name"] for item in register["platforms_not_separate_lanes"])
     unassigned = ", ".join(item["name"] for item in register["no_evidence"])
     notes = []
@@ -149,7 +150,7 @@ def synthesis_html(root, file_url):
         + link("lab/cutoff27-period35/README.md", "Periodic witness and period-81 receipts")
         + '. A separate proof splits a 54-site word into three 18-site residue classes (bound 21 in Lean; exact period-54 maximum 18). '
         + link("lab/cutoff27-period54/README.md", "Period-54 Lean bound and SAT traces")
-        + '.</p><p><strong>v0.19.9 (Edition 7.9): Bounded-difference frontier, exact Q6 &amp; Rook-Placement SA, Spectral/SoS L<sub>2</sub> ≥ N<sup>2/3</sup>/2, sub-N<sup>4/5</sup> saturation, complete 11/11 order-64 Lean, and 51-group order-32 non-abelian atlas.</strong> '
+        + '.</p><p><strong>v0.19.10 (Edition 7.10): Bounded-difference frontier, exact Q6 &amp; Rook-Placement SA, Spectral/SoS L<sub>2</sub> ≥ N<sup>2/3</sup>/2, sub-N<sup>4/5</sup> saturation, complete 11/11 order-64 Lean, and 51-group order-32 non-abelian atlas.</strong> '
         'Three-term cutoffs close through <strong>D = 84</strong> (14/65 for 52–64, 14/69 for 65–68, <strong>1/5 for 69–84</strong>; '
         'tri-verified ASM/Rust/Zig + <code>Cutoff52/65/69Plateau.lean</code>), five-term cutoffs 25–26 tighten to [5/9, 3/5] (zero checkpoints, '
         '<code>Cutoff5_25.lean</code>), and six-term cutoffs reach exact D = 10 + constructive all-period cyclic ceiling ≤ 2/3 (<code>RothEscapeCascade.lean</code>) plus 13/20 ≤ β<sub>6</sub>(11) ≤ 15/23 (<strong>118 additional '

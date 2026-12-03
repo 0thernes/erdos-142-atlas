@@ -14,7 +14,7 @@ The document a reviewer follows to reproduce every number, formal proof, certifi
     python -B scripts/gen_tables.py
     python -B scripts/make_standard_docs.py --claims-and-data
 
-Writes `FINDINGS.tsv` (667 rows), `BOUND_ZOO.csv` (181 rows), `ZONES.csv` (80 rows), `PORTALS.csv` (88 rows), `CLAIMS.md`, `data/MANIFEST.sha256`, `grok-dossier/OPEN_ISSUES_REGISTER.md`, and `docs/ERRATA.md`.
+Writes `FINDINGS.tsv` (668 rows), `BOUND_ZOO.csv` (181 rows), `ZONES.csv` (80 rows), `PORTALS.csv` (88 rows), `CLAIMS.md`, `data/MANIFEST.sha256`, `grok-dossier/OPEN_ISSUES_REGISTER.md`, and `docs/ERRATA.md`.
 
 ## 2. Run the lab and test suites (282 unit tests across 7 suites)
 

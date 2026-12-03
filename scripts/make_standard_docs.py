@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-STAMP = "2026-12-02"
+STAMP = "2026-12-03"
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()  # GR183: was hard-coded 0.1.0
 
 FINDINGS = list(csv.DictReader((ROOT / "FINDINGS.tsv").open(encoding="utf-8"), delimiter="\t"))

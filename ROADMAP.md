@@ -1,6 +1,6 @@
 # Roadmap
 
-*Status refreshed 2026-12-03 (**v0.19.9**). The original v0.1 checklist is kept below as history; each item now carries its live outcome. Live state is in `FINDINGS.tsv` (667 rows), `BOUND_ZOO.csv` (181 rows), `CHANGELOG.md`, and `papers/suite/` (Edition 7.9).*
+*Status refreshed 2026-12-03 (**v0.19.10**). The original v0.1 checklist is kept below as history; each item now carries its live outcome. Live state is in `FINDINGS.tsv` (668 rows), `BOUND_ZOO.csv` (181 rows), `CHANGELOG.md`, and `papers/suite/` (Edition 7.10).*
 
 ## Now
 
@@ -30,7 +30,7 @@
 - [ ] Countermodel formalization (P8).
 - [x] Constant search below 2.220 (P12). Met externally: 555tery 2.219010 (kernel-checked), Elsholtz–Roth < 2.17035 (reported). The open target is below 2.17035.
 - [ ] Belief market with four seats and experts (P13).
-- [x] Full PDF/HTML pack with manifests: `white-paper/` (10-format v0.19.9 academic pack, A24 `≤ 5 MiB`) and `papers/suite/` (5-volume Edition 7.9 PDFs), built and verified with `scripts/build_white_paper.py` and `papers/suite/build.py`.
+- [x] Full PDF/HTML pack with manifests: `white-paper/` (10-format v0.19.10 academic pack, A24 `≤ 5 MiB`) and `papers/suite/` (5-volume Edition 7.10 PDFs), built and verified with `scripts/build_white_paper.py` and `papers/suite/build.py`.
 
 ## Not planned
 

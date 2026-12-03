@@ -40,9 +40,14 @@ def notate(text: str) -> str:
     s = re.sub(r"\bloglog\b", "log log", s)
     s = re.sub(r"\b(beta|alpha|theta)(?=[_(\[])", lambda m: {"beta": "\u03b2", "alpha": "\u03b1",
                                                          "theta": "\u03b8"}[m.group(1)], s)
+    s = re.sub(r"(?<![A-Za-z0-9_.])Z_(\d+)xZ_(\d+)" + _END, "\u2124<sub>\\1</sub>\u00d7\u2124<sub>\\2</sub>", s)
     s = re.sub(r"_\{([^{}]{1,30})\}", r"<sub>\1</sub>", s)
-    s = re.sub(r"(?<![A-Za-z0-9_.])([A-Za-z\u03b1-\u03c9])_([0-9]+|[A-Za-z])" + _END, r"\1<sub>\2</sub>", s)
+    s = re.sub(r"(?<![A-Za-z0-9_.])(SA|cap|log)_([0-9krt]+)" + _END, r"\1<sub>\2</sub>", s)
+    s = re.sub(r"(?<![A-Za-z0-9_.])(U)_(full)" + _END, r"\1<sub>\2</sub>", s)
+    s = re.sub(r"(?<![A-Za-z0-9_.])(M)_(MF|BF)" + _END, r"\1<sub>\2</sub>", s)
+    s = re.sub(r"(?<![A-Za-z0-9_.])(A)_(AF|EF)" + _END, r"\1<sub>\2</sub>", s)
+    s = re.sub(r"(?<![A-Za-z0-9_.\u2124])([A-Za-z\u03b1-\u03c9\u2124])_([0-9]+|[A-Za-z])" + _END, r"\1<sub>\2</sub>", s)
     s = re.sub(r"\^\{([^{}]{1,30})\}", r"<sup>\1</sup>", s)
     s = re.sub(r"\^\(([^()]{1,30})\)", r"<sup>\1</sup>", s)
-    s = re.sub(r"\^([0-9]+)" + _END, r"<sup>\1</sup>", s)
+    s = re.sub(r"\^(full|[0-9]+|[a-zA-Z]|\+)" + _END, r"<sup>\1</sup>", s)
     return s

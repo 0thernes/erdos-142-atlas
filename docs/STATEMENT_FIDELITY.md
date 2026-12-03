@@ -1,4 +1,4 @@
-# Master Statement Fidelity Audit — Erdős #142 Atlas (`v0.19.9`, Edition 7.9)
+# Master Statement Fidelity Audit — Erdős #142 Atlas (`v0.19.10`, Edition 7.10)
 
 **Purpose.** Following Layer 2 of the Six-Layer Verification Stack and §8 #10 of the *Defensible Independent AI Research Playbook* (edition 1.3), this document maps every headline proved-tier Lean 4 theorem across all four Lake projects (`325` tracked `.lean` files, `313` proved-tier files, `126` default CI targets, `5,619` proved theorems, `0` `sorry`, `0` `admit`, `0` custom `axiom`, `0` `native_decide`) directly to its mathematical definition, literature or P1 statement, non-vacuity and negative tamper controls, audited axiom class, and explicit scope boundary (**what is NOT proved**).
 

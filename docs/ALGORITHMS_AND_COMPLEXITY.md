@@ -1,4 +1,4 @@
-# Algorithms, Data Structures, Proof Encodings & Complexity Reference (`v0.19.9`, Edition 7.9)
+# Algorithms, Data Structures, Proof Encodings & Complexity Reference (`v0.19.10`, Edition 7.10)
 
 **Purpose.** Technical specification of every computational algorithm, bit-level data structure, SAT/LRAT proof encoding, convex-relaxation duality architecture, and verification complexity bound across all six implementation languages in `0thernes/erdos-142-atlas` (Lean 4.35.0, x86-64 BMI2-SHLD ASM, ISO C++20, `#![forbid(unsafe_code)]` Safe Rust, Zig 0.17 `ReleaseSafe`, Go, and Python 3.12 stdlib). For high-level mathematical method limits (Roth, Kelley–Meka, Raghavan, LSS), see [`docs/methods.md`](methods.md).
 

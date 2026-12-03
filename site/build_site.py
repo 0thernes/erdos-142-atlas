@@ -86,11 +86,26 @@ def file_url(path: str) -> str:
 # ---------- text typesetting: plain-text sub- and superscripts, outside <code> and tags ----------
 TAG = re.compile(r"(<[^>]+>)")
 SUB_BRACE = re.compile(r"_\{([^{}]{1,24})\}")
+SUB_MULTI = re.compile(
+    r"(?<![A-Za-z0-9_.])(SA|cap|log)_([0-9krt]+)(?![A-Za-z0-9_])"
+    r"|(?<![A-Za-z0-9_.])(U)_(full)(?![A-Za-z0-9_])"
+    r"|(?<![A-Za-z0-9_.])(M)_(MF|BF)(?![A-Za-z0-9_])"
+    r"|(?<![A-Za-z0-9_.])(A)_(AF|EF)(?![A-Za-z0-9_])"
+    r"|(?<![A-Za-z0-9_.\u2124])([ZQHD\u2124])_(\d{1,3})(?![A-Za-z0-9_])"
+)
 SUB_SIMPLE = re.compile(
-    r"(?<![A-Za-z0-9_\u0370-\u03FF])([A-Za-z\u0391-\u03A9\u03B1-\u03C9])_([A-Za-z0-9\u221E])(?![A-Za-z0-9_])")
+    r"(?<![A-Za-z0-9_\u0370-\u03FF\u2124])([A-Za-z\u0391-\u03A9\u03B1-\u03C9\u2124])_([A-Za-z0-9\u221E])(?![A-Za-z0-9_])")
 LOG_SUB = re.compile(r"\blog_(\d+)")
 SUP_BRACE = re.compile(r"\^\{([^{}]{1,40})\}")
-SUP_SIMPLE = re.compile(r"\^([\u2212-]?(?:\d+(?:\.\d+)?|[A-Za-z]))")
+SUP_SIMPLE = re.compile(r"\^([\u2212-]?(?:\d+(?:\.\d+)?|[A-Za-z])|\+)")
+
+
+def _sub_multi(m: re.Match) -> str:
+    pairs = [(1, 2), (3, 4), (5, 6), (7, 8), (9, 10)]
+    for a, b in pairs:
+        if m.group(a) is not None:
+            return "%s<sub>%s</sub>" % (m.group(a), m.group(b))
+    return m.group(0)
 
 
 def typeset(fragment: str) -> str:
@@ -107,6 +122,7 @@ def typeset(fragment: str) -> str:
             out.append(part)
             continue
         part = SUB_BRACE.sub(lambda m: "<sub>%s</sub>" % m.group(1), part)
+        part = SUB_MULTI.sub(_sub_multi, part)
         part = SUB_SIMPLE.sub(lambda m: "%s<sub>%s</sub>" % (m.group(1), m.group(2)), part)
         part = LOG_SUB.sub(lambda m: "log<sub>%s</sub>" % m.group(1), part)
         prev = None
@@ -572,11 +588,11 @@ def page_papers() -> str:
     items.append("</ul>")
     addendum = file_url("papers/suite/FRONTIER-ADDENDUM.md")
     inner = typeset(
-        "<p>These five papers (Edition 7.9) are built from one repository state. They are unrefereed working papers; "
+        "<p>These five papers (Edition 7.10) are built from one repository state. They are unrefereed working papers; "
         "Erd\u0151s #142 remains open. The current tagged edition is <a href=\"%s\">v%s</a>. "
         "Current frontier closures — including \u03b2_3(1\u201384) exact, \u03b2_4(1\u201334) exact, \u03b2_5(25\u201326) \u2208 [5/9, 3/5], "
         "\u03b2_6(1\u201310) exact + cyclic ceiling \u2264 2/3, \u03b1_4(H_5) = 42, complete 11/11 order-64 abelian Lean + 345 pure-RUP LRAT, "
-        "exact Q6 = 6/13 (two independent proofs) + Rook-Placement SA (21/34, 52/73, SA_3 < SA_2), strict L_3^+ < L_2^+ on \u2124_{13}, "
+        "exact Q6 = 6/13 (two independent proofs) + Rook-Placement SA (21/34, 52/73, SA_3 &lt; SA_2), strict L_3^+ &lt; L_2^+ on \u2124_{13}, "
         "all-N L_2(H_3(N)) \u2265 N^{2/3}/2 &amp; p = 41 prime gap, sub-N^{4/5} s_5(43^t) \u2264 20^t, complete 51-group order-32 non-abelian atlas, "
         "Q14 Maker\u2013Breaker k = 4 (13/17) &amp; k = 5 (M_MF(5) = 28), and Q9 N = 104 failure — "
         "are recorded in the <a href=\"%s\">frontier addendum</a> and in the generated status box "
@@ -981,7 +997,7 @@ def build(variant: str = "index"):
         masthead = """<header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1 id="page-heading" tabindex="-1">%(h1)s</h1>
-  <p class="status"><strong>v0.19.9 Edition 7.9 Grand Unification Closures.</strong> Exact bounded-difference densities reach <strong>D = 84</strong> for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65, \u03b2<sub>3</sub>(65\u201368) = 14/69, \u03b2<sub>3</sub>(69\u201384) = 1/5), <strong>D = 34</strong> for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5; <a href="diagrams.html#period-35">see the 35-site witness</a>), and <strong>D = 10</strong> for six terms (118 additional exact entries beyond Raff\u2013Zeilberger 2009 + cyclic ceiling \u2264 2/3); all <strong>11/11 order-64 abelian optima</strong> (plus 345/345 pure-RUP LRAT proofs and independent <code>Order64_Z8xZ8_LRAT</code>), \u03b1<sub>4</sub>(H<sub>5</sub>) = 42, infinite (\u2124/4\u2124)<sup>n</sup> / D<sub>2n</sub> / Q<sub>4n</sub> laws, and the complete <strong>51-group order-32 non-abelian atlas</strong> (Q<sub>32</sub> = 8 &lt; 9) are kernel-certified; exact Q6 = 6/13 (two independent Lean proofs), Rook-Placement SA (SA<sub>2</sub>(H<sub>4</sub>) \u2192 21/34, SA<sub>2</sub>(H<sub>5</sub>) \u2192 52/73, strict SA<sub>3</sub> &lt; SA<sub>2</sub>), strict L<sub>3</sub><sup>+</sup> &lt; L<sub>2</sub><sup>+</sup> on \u2124<sub>13</sub>, all-N L<sub>2</sub>(H<sub>3</sub>(N)) \u2265 N<sup>2/3</sup>/2 + p = 41 prime gap, sub-N<sup>4/5</sup> saturation s<sub>5</sub>(43<sup>t</sup>) \u2264 20<sup>t</sup>, and Maker\u2013Breaker k = 4 (13/17) / k = 5 (M<sub>MF</sub>(5) = 28) are verified across 126 default Lean 4.35.0 targets (313 proved-tier files, 5,619 proved theorems, 411 + 43 audited axioms, 0 sorry; 73/73 = 100%% Build Standard).</p>
+  <p class="status"><strong>v0.19.10 Edition 7.10 Grand Unification Closures.</strong> Exact bounded-difference densities reach <strong>D = 84</strong> for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65, \u03b2<sub>3</sub>(65\u201368) = 14/69, \u03b2<sub>3</sub>(69\u201384) = 1/5), <strong>D = 34</strong> for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5; <a href="diagrams.html#period-35">see the 35-site witness</a>), and <strong>D = 10</strong> for six terms (118 additional exact entries beyond Raff\u2013Zeilberger 2009 + cyclic ceiling \u2264 2/3); all <strong>11/11 order-64 abelian optima</strong> (plus 345/345 pure-RUP LRAT proofs and independent <code>Order64_Z8xZ8_LRAT</code>), \u03b1<sub>4</sub>(H<sub>5</sub>) = 42, infinite (\u2124/4\u2124)<sup>n</sup> / D<sub>2n</sub> / Q<sub>4n</sub> laws, and the complete <strong>51-group order-32 non-abelian atlas</strong> (Q<sub>32</sub> = 8 &lt; 9) are kernel-certified; exact Q6 = 6/13 (two independent Lean proofs), Rook-Placement SA (SA<sub>2</sub>(H<sub>4</sub>) \u2192 21/34, SA<sub>2</sub>(H<sub>5</sub>) \u2192 52/73, strict SA<sub>3</sub> &lt; SA<sub>2</sub>), strict L<sub>3</sub><sup>+</sup> &lt; L<sub>2</sub><sup>+</sup> on \u2124<sub>13</sub>, all-N L<sub>2</sub>(H<sub>3</sub>(N)) \u2265 N<sup>2/3</sup>/2 + p = 41 prime gap, sub-N<sup>4/5</sup> saturation s<sub>5</sub>(43<sup>t</sup>) \u2264 20<sup>t</sup>, and Maker\u2013Breaker k = 4 (13/17) / k = 5 (M<sub>MF</sub>(5) = 28) are verified across 126 default Lean 4.35.0 targets (313 proved-tier files, 5,619 proved theorems, 411 + 43 audited axioms, 0 sorry; 73/73 = 100%% Build Standard).</p>
   <p class="status">%(status)s</p>
   <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s
