@@ -3,10 +3,11 @@
 Standalone AMS-LaTeX preprint unifying Pillars A–D of the Erdős #142 Atlas (`FPB1`–`FPB4`, `FPF1`–`FPF5`).
 
 - **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID `0009-0006-8168-9648`)
+- **Release:** `v0.19.3` (Edition 7.3, December 2, 2026)
 - **Status:** Unrefereed independent preprint; Erdős Problem #142 remains **OPEN**.
-- **Source:** `four_pillar_frontier.tex`
-- **Compiled PDF:** `four_pillar_frontier.pdf` (`225,982 B`, 11 pages, Tectonic 0.17.0)
-- **PDF SHA-256:** `d53c9465f8426dbdfb03f7d0342c15da615085ea7e17f22de04c2ecb4b1b38f8`
+- **Source:** `four_pillar_frontier.tex` (AMS-LaTeX, Playbook v1.3 Gold Standard: Numbered Claims Ledger `C1`–`C12`, Notation/Algorithm Glossary, Limitations, CRediT & AI Disclosure, verified bibliography)
+- **Compiled PDF:** `four_pillar_frontier.pdf` (`241,250 B`, 13 pages, Tectonic 0.17.0)
+- **PDF SHA-256:** `df23d5694f1de01b0464a26ce9ae472bed65fbc108e7aee03c6a16922cea9716`
 
 ## Deterministic Rebuild
 
