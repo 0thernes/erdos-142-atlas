@@ -58,7 +58,7 @@ Non-Abelian Isospectral Splitting, and Exact 4-AP Saturation}
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 2, 2026 \quad (Version \texttt{v0.19.3} / Edition 7.3; Unrefereed Independent Preprint)}
+\date{December 3, 2026 \quad (Version \texttt{v0.19.7} / Edition 7.7; Unrefereed Independent Preprint)}
 
 \subjclass[2020]{Primary 11B25, 05D10; Secondary 90C22, 91A46, 20D15, 68V15}
 \keywords{Erd\H{o}s Problem \#142, arithmetic progressions, Lasserre sum-of-squares hierarchy, Avoider--Enforcer positional games, non-abelian progression-free subsets, saturation numbers, Lean 4 formal verification}
@@ -84,7 +84,7 @@ We establish four interconnected, machine-verified structural phenomena surround
 \vspace{3pt}
 \begin{enumerate}
   \item \textbf{Grand conjecture status:} \textbf{Erd\H{o}s Problem \#142 remains OPEN.} No grand conjecture is retired by this paper. The logarithmic defect $G_3(N) = \log(N / r_3(N))$ currently lies in the asymptotic window $1/6 \le \liminf_{N\to\infty} \frac{\log G_3(N)}{\log\log N} \le \limsup_{N\to\infty} \frac{\log G_3(N)}{\log\log N} \le 1/2$ (Raghavan 2026~\cite{raghavan2026} upper bound; Behrend and Elsholtz--Roth 2026~\cite{elsholtz2026} lower bound).
-  \item \textbf{Peer-review \& authorship status:} This document is an \emph{unrefereed independent preprint} authored by Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID \code{0009-0006-8168-9648}; repository \url{https://github.com/0thernes/erdos-142-atlas}, release \texttt{v0.19.3}). AI coding and proof-engineering systems assisted with certificate search, verifier synthesis, and Lean 4 formalization under human problem architecture, verification rules, and multi-kernel auditing (see Section~\ref{sec:repro} for full CRediT and AI-use statements).
+  \item \textbf{Peer-review \& authorship status:} This document is an \emph{unrefereed independent preprint} authored by Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID \code{0009-0006-8168-9648}; repository \url{https://github.com/0thernes/erdos-142-atlas}, release \texttt{v0.19.7}). AI coding and proof-engineering systems assisted with certificate search, verifier synthesis, and Lean 4 formalization under human problem architecture, verification rules, and multi-kernel auditing (see Section~\ref{sec:repro} for full CRediT and AI-use statements).
   \item \textbf{Strict claim tagging:} Every claim in this paper carries an explicit verification tier in Table~\ref{tab:claims}: \textsc{proof-checked} (Lean 4.35.0 kernel plus independent kernels \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche {-}{-}verified}, \texttt{con-ron {-}{-}verified}, and \code{nanoda_bin} where documented), \textsc{verified / computer-assisted} (clean-room compiled Rust, Zig, C++20, and C11+ASM verifiers and native CaDiCaL LRAT proofs), \textsc{numerical}, or \textsc{open}.
 \end{enumerate}
 \end{minipage}}
@@ -634,7 +634,7 @@ To eliminate single-kernel trust and guard against vacuous definitions, every on
 \bottomrule
 \end{tabularx}
 \smallskip
-\parbox{\textwidth}{\scriptsize \textbf{Audit summary:} All 27/27 DAG modules pass \texttt{leanchecker} (\texttt{lc}) and \texttt{leanchecker-paranoid} (\texttt{lcp}) with exit 0; all 42/42 headline theorems and tamper controls pass \texttt{\#print axioms} strictly within \texttt{[propext, Classical.choice, Quot.sound]} inside \code{lean/VerifyFiniteAxioms.lean} (411 total audited repository theorems in \texttt{v0.19.3}, 0 forbidden axioms); live compilation of the deliberately false claim \code{NegativeTamperFourPillars.lean} (\texttt{EnforcerWins 6 3 true}) is rejected with exit 1. *On Windows, \code{nanoda_bin.exe} has a fixed 1\,MB PE main-thread stack that overflows (\texttt{0xC00000FD}) on $>1000$-element flat list literals; both \texttt{con-leche {-}{-}verified} and \texttt{con-ron {-}{-}verified} verify 100\% of those full transitive exports, while \code{nanoda_bin} verifies the soundness engine and per-theorem sub-cones listed above. The \code{lean4lean.exe} binary shipped with Lean 4.35.0 rejects 4.35.0 \texttt{.olean} headers and is not claimed.}
+\parbox{\textwidth}{\scriptsize \textbf{Audit summary:} All 27/27 DAG modules pass \texttt{leanchecker} (\texttt{lc}) and \texttt{leanchecker-paranoid} (\texttt{lcp}) with exit 0; all 42/42 headline theorems and tamper controls pass \texttt{\#print axioms} strictly within \texttt{[propext, Classical.choice, Quot.sound]} inside \code{lean/VerifyFiniteAxioms.lean} (411 total audited repository theorems in \texttt{v0.19.7}, 0 forbidden axioms); live compilation of the deliberately false claim \code{NegativeTamperFourPillars.lean} (\texttt{EnforcerWins 6 3 true}) is rejected with exit 1. *On Windows, \code{nanoda_bin.exe} has a fixed 1\,MB PE main-thread stack that overflows (\texttt{0xC00000FD}) on $>1000$-element flat list literals; both \texttt{con-leche {-}{-}verified} and \texttt{con-ron {-}{-}verified} verify 100\% of those full transitive exports, while \code{nanoda_bin} verifies the soundness engine and per-theorem sub-cones listed above. The \code{lean4lean.exe} binary shipped with Lean 4.35.0 rejects 4.35.0 \texttt{.olean} headers and is not claimed.}
 \end{table}
 
 \begin{itemize}
@@ -687,7 +687,7 @@ Table~\ref{tab:s4} exhibits repeated 6-point plateaus through $N = 45$. Extendin
 % ============================================================================
 
 \begin{itemize}
-  \item \textbf{Deterministic Replay:} From a clean clone of \url{https://github.com/0thernes/erdos-142-atlas} (release \texttt{v0.19.3}), all pure-Python, native verifier, and Lean 4 checks replay via:
+  \item \textbf{Deterministic Replay:} From a clean clone of \url{https://github.com/0thernes/erdos-142-atlas} (release \texttt{v0.19.7}), all pure-Python, native verifier, and Lean 4 checks replay via:
   \begin{quote}\footnotesize\ttfamily\raggedright
   python -m unittest lab/tests/test\_four\_pillar\_frontier.py -v\\
   cd lean \&\& lake build Lasserre3CyclicSOS AvoiderEnforcerOscillation \textbackslash\\

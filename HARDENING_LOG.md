@@ -4,6 +4,10 @@ Dated record of verification runs, failures, and fixes. Every entry has a comman
 
 ## 2026-11-29 — initial hardening
 
+### H25 — 2026-12-03 (v0.19.7 / Edition 7.7: Standalone Monograph Playbook §5.6 Zero-Hype Rebuilds, Exact `201 lean_lib` / `667` Count Sync & Fine-Grained AMS LaTeX Polish)
+- **Standalone monographs & Neon 4 dossier (`U-51`):** Eliminated Playbook v1.3 §5.6 hype terms (`Breakthroughs`, `breakthrough`, `stunning`, `world-record`, `Nuclear Breakthroughs`) and math-mode `..` across `papers/chained_frontier/`, `papers/affine-folner-chain/`, `papers/nonabelian_staircase/`, `papers/exact-barriers-order64-saturation/`, `papers/four-pillar-frontier/`, and `neon4-dossier/`; recompiled all 5 standalone AMS-LaTeX PDFs cleanly with Tectonic (`0` Overfull `\hbox`), refreshed `arxiv_submission.tar.gz`, `dist/SHA256SUMS`, `MANIFEST.sha256`, and re-rendered `NEON4_ERDOS142_WHITE_PAPER.{html,pdf}` (`3.41 MiB`, `0` raw LaTeX leaks).
+- **Exact count sync & fine-grained AMS polish (`U-52`–`U-53`):** Updated `docs/verification.md` (`v0.19.7` / Edition 7.7, `667` findings, `201` `lean_lib`, `37` cert rows, `282+` tests), synced `201` `lean_lib` in `README.md` & `AGENTS.md`, fixed math-mode `..` in `INDEX.md`, `LIMITATIONS.md`, and `docs/NOTATION.md`, braced all 11 `\sqrt{N}` and 25 `\lvert\cdot\rvert` delimiters across `papers/suite/`, standardized `analog`/`analogs` & `i.e.,`/`e.g.,`, expanded `docs/TERMINOLOGY.md` §5, and rebuilt Edition 7.7 P1–P5 PDFs (`0` overfull boxes), 10-format A24 pack, live site, social preview, Build Standard `73/73 = 100.0%`, and sealed SHA-256 manifests.
+
 ### H01 — Prior half-extension verification
 **Command:** `python -B verify_halves.py`
 **Result:** `Verified all 50 interval optima, extension histograms, and witnesses.`

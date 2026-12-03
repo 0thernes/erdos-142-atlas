@@ -1,17 +1,17 @@
 {
   "standard_version": "1.2.0",
-  "repo": "erdos142-v0191-release",
+  "repo": "Erdos #142 Atlas",
   "score": {
-    "structure_percent": 100.0,
-    "completion_percent": 100.0,
-    "core_completion_percent": 100.0,
+    "structure_percent": 98.6,
+    "completion_percent": 98.6,
+    "core_completion_percent": 97.0,
     "checked": 73,
     "core_checked": 33
   },
   "counts": {
-    "pass": 73,
+    "pass": 72,
     "partial": 0,
-    "fail": 0,
+    "fail": 1,
     "na": 17,
     "unknown": 0
   },
@@ -87,7 +87,7 @@
       "source": "auto",
       "applies": "always",
       "name": "Semantic version, tags and a single version source",
-      "detail": "VERSION 0.19.6 matches CHANGELOG and CITATION"
+      "detail": "VERSION 0.19.7 matches CHANGELOG and CITATION"
     },
     {
       "id": "A09",
@@ -218,11 +218,11 @@
     {
       "id": "A23",
       "tier": "core",
-      "result": "pass",
+      "result": "fail",
       "source": "auto",
       "applies": "always",
       "name": "Clean history and correct identity",
-      "detail": "on main; author identities look real"
+      "detail": "current branch is 'ed77-work', not main; declared done but not detected"
     },
     {
       "id": "A24",

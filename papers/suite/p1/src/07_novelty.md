@@ -21,7 +21,7 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 | Prop. 5.8 and Cor. 5.9, including the fixed-index upper-density consequence from published bounds | derived, worldwide priority unverified | the Kelley–Meka and O’Bryant estimates suffice at $j\le4096$ [Analytic inputs, proof and Lean statement](https://github.com/0thernes/erdos-142-atlas/blob/{{commit}}/lab/fixed_index_density/README.md) |
 | Prop. 5.15 (rounding identity) | no priority claim | rules out a nonvanishing rounding penalty for the leading objective only |
 | Prop. 5.16 (opposite regime) | unclear, likely folklore | elementary |
-| Thm 5.17(a) $s_3=\Theta(\sqrt N)$ | **known** (Csajbók–Nagy 2025); Lean formalization new | E05 |
+| Thm 5.17(a) $s_3=\Theta(\sqrt{N})$ | **known** (Csajbók–Nagy 2025); Lean formalization new | E05 |
 | Thm 5.17(b)–(c) $k=4$ base-5 sandwich, $k\ge 4$ energy gap (`SaturationEnergyGap`), & prime-base sub-$N^{4/5}$ $s_5(43^t)\le 20^t$ (`PrimeBaseSaturation`) | priority unverified | short search only; no prior $k=5$ sub-$N^{4/5}$ saturation construction found |
 | Thm 5.18 (library bridge) | new as formalization; math trivial | — |
 | Prop. 5.19 (tautology) | known (flagged publicly by Bloom) | X post 28 Nov 2026 |

@@ -78,7 +78,7 @@ Table~\ref{tab:chain} summarizes how our three formally verified domains resolve
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Overview of the linked three-domain breakthrough chain and exact Lean~4.35.0 / native artifacts.}
+\caption{Overview of the linked three-domain theorem chain and exact Lean~4.35.0 / native artifacts.}
 \label{tab:chain}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{4.15cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -309,9 +309,9 @@ Every result in this paper is backed by two orthogonal verification stacks:
 \toprule
 \textbf{Verifier} & \textbf{Order-64 / Extraspecial} & \textbf{LRAT Pairs \& Steps} & \textbf{Live Tamper Control} \\
 \midrule
-Zig~0.17.1 (\cc{ReleaseFast}) & 6/6 Order-64 + 6/6 $E_1^\pm..E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{RUPCheckFailed}) \\
-Safe Rust~1.94.1 (\cc{forbid(unsafe)}) & 6/6 Order-64 + 6/6 $E_1^\pm..E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{RUPCheckFailed}) \\
-C++20/BMI2 (\cc{zig c++ -O3}) & 6/6 Order-64 + 6/6 $E_1^\pm..E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{rc=-5}) \\
+Zig~0.17.1 (\cc{ReleaseFast}) & 6/6 Order-64 + 6/6 $E_1^\pm\text{--}E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{RUPCheckFailed}) \\
+Safe Rust~1.94.1 (\cc{forbid(unsafe)}) & 6/6 Order-64 + 6/6 $E_1^\pm\text{--}E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{RUPCheckFailed}) \\
+C++20/BMI2 (\cc{zig c++ -O3}) & 6/6 Order-64 + 6/6 $E_1^\pm\text{--}E_3^\pm$ & 30/30 pairs, $151{,}271$ steps & Rejected (\cc{rc=-5}) \\
 \bottomrule
 \end{tabular}}
 \end{table}

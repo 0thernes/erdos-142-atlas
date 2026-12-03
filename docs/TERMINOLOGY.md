@@ -1,6 +1,6 @@
 # Terminology, mathematical notation, constants, algorithms and typography
 
-The canonical spellings, symbols, constants, proof-kernel conventions, and LaTeX rules of the Erdős #142 Atlas (v0.19.6, Edition 7.6), together with the automated checks that enforce them. Every paper volume, static register, site page, and specialist monograph is written against this register.
+The canonical spellings, symbols, constants, proof-kernel conventions, and LaTeX rules of the Erdős #142 Atlas (v0.19.7, Edition 7.7), together with the automated checks that enforce them. Every paper volume, static register, site page, and specialist monograph is written against this register.
 
 ## 1. Canonical mathematical objects
 
@@ -93,3 +93,4 @@ A lower-bound constant quoted without its logarithmic base is an error, enforced
     python -B scripts/lean_sorry_fence_audit.py
 
 The first four verify typography, numerical rounding, logarithmic base constants, and math-prose/LaTeX structural integrity; the fifth verifies front-door register synchronization; the sixth enforces the Lean zero-sorry/zero-forbidden-axiom fence.
+- **Braced radicals, AMS delimiters, Latin abbreviations & standalone-monograph sobriety (`v0.19.7`):** Always brace radical arguments (`\sqrt{N}`, never `\sqrt N`); prefer AMS paired cardinality/modulus delimiters `\lvert S\rvert` over bare `|S|` in prose LaTeX; follow US academic English commas after `i.e.,` and `e.g.,` and US spellings (`analog`/`analogs`, `formalization`, `license`, `neighborhood`); and enforce Playbook v1.3 §5.6 sober non-hype titles and prose across every standalone AMS-LaTeX monograph and dossier as well as `papers/suite/`.
