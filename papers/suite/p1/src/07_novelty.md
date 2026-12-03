@@ -13,7 +13,7 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 | $\beta_3(13..17)$, $\beta_4(7..8)$, $\beta_6(1..4)$ | **known** | RZ 2009 (E01) |
 | $\mathrm{SA}_1=4N/7$ for $N\ge11$ | new as far as we can tell | Dash 2001 (thesis, as cited in `lab/astra_sa_blocks/`; not re-read) gives only an $N/2$ barrier for another hierarchy |
 | PSD onset at 15 | new as far as we can tell | Burer–Vandenbussche 2006: numerics only |
-| $U(N)<N/2$ for all $N\ge17$ (dual unconditional Lean `T5.13`); $6/13\le\lim U(N)/N\le 1137/2423\approx0.469253$; all-round $\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N$ | new as far as we can tell | no prior quantitative all-round Sherali–Adams gap or TI-dual limit on $H_3(N)$ found |
+| $U(N)<N/2$ for all $N\ge17$ (dual unconditional Lean `T5.13`); **exact $\lim_{N\to\infty} U(N)/N = 6/13$** (`SA2ExactLimit`); exact all-$k$ $\mathrm{SA}_1$ (`SAHierarchyExact`); all-round $\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N$ | new as far as we can tell | no prior exact round-2 limit $6/13$, all-$k$ $\mathrm{SA}_1$ limit, or quantitative all-round Sherali–Adams gap on $H_k(N)$ found |
 | $L_2$ certificates; numerical exactness $9\le n\le17$ | unclear | not searched beyond arXiv |
 | Theorem 5.3 (sandwich) | unclear, likely folklore | elementary |
 | Theorem 5.4 (certificate inequality) | new as a bookkeeping device | — |
@@ -22,11 +22,11 @@ Following pass 4 of the playbook's review protocol ("assume it is already known,
 | Prop. 5.15 (rounding identity) | no priority claim | rules out a nonvanishing rounding penalty for the leading objective only |
 | Prop. 5.16 (opposite regime) | unclear, likely folklore | elementary |
 | Thm 5.17(a) $s_3=\Theta(\sqrt N)$ | **known** (Csajbók–Nagy 2025); Lean formalization new | E05 |
-| Thm 5.17(b) $k=4$ base-5 sandwich | unclear | short search only |
+| Thm 5.17(b)–(c) $k=4$ base-5 sandwich & $k\ge 4$ saturation energy gap (`SaturationEnergyGap`) | new as far as we can tell (priority unverified) | short search only; no prior Lean-formalized $(N-\lvert A\rvert)^2\le k^2\lvert A\rvert\max(E_{1,1},E_{2,1})$ separation found |
 | Thm 5.18 (library bridge) | new as formalization; math trivial | — |
 | Prop. 5.19 (tautology) | known (flagged publicly by Bloom) | X post 28 Nov 2026 |
-| Prop. 5.21 (order-64 11/11 abelian census + $H_4=32$, zero-search $2|S|\le|G|+|G[2]|$, infinite $(\mathbb Z/4)^n$ dichotomy, self-contained $\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$) | priority unverified (algebraic dichotomy & self-contained $H_5=42$ closure new as far as we can tell) | $(\mathbb Z/4)^3=36$ is published (Elsholtz–Pach); Edel–Landjev 2010 §4.1 left the affine 0-plane question on $\mathrm{AG}(3,5)$ open; $H_4=32$ and the $n\ge4$ strict-drop dichotomy (`Z4RankObstruction`) were not found in prior tables |
-| Prop. 5.22 (MB thresholds: $k=3$ `5/10`, $k=4$ `13/17` all-$N$ Lean, $k=5$ exact $M_{\mathrm{MF}}(5)=28$ + $31\le M_{\mathrm{BF}}(5)\le37$) | $k=3,4$ folklore-level; all-$N$ Lean formalizations and $k=5$ exact $28$ new as far as we can tell | no prior exact $M_{\mathrm{MF}}(5)=28$ or Lean 4 Maker–Breaker $k$-AP proofs found |
+| Prop. 5.21 (order-64 11/11 abelian census + $H_4=32$, zero-search $2\lvert S\rvert\le\lvert G\rvert+\lvert G[2]\rvert$, infinite $(\mathbb Z/4)^n$ dichotomy, extraspecial 2-group escape + 14-group order-16 non-abelian atlas, self-contained $\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$) | priority unverified (algebraic dichotomy, extraspecial/order-16 atlas & self-contained $H_5=42$ closure new as far as we can tell) | $(\mathbb Z/4)^3=36$ is published (Elsholtz–Pach); Edel–Landjev 2010 §4.1 left the affine 0-plane question on $\mathrm{AG}(3,5)$ open; $H_4=32$, `Z4RankObstruction`, `Extraspecial3APEscape`, and `NonAbelianOrder16Atlas` were not found in prior tables |
+| Prop. 5.22 (MB thresholds: $k=3$ `5/10`, $k=4$ `13/17` dual all-$N$ Lean + general $k$-AP Erdős–Selfridge `ErdosSelfridgeKAP`, $k=5$ exact $M_{\mathrm{MF}}(5)=28$ + $31\le M_{\mathrm{BF}}(5)\le37$) | $k=3,4$ folklore-level; all-$N$ Lean formalizations and $k=5$ exact $28$ new as far as we can tell | no prior exact $M_{\mathrm{MF}}(5)=28$ or Lean 4 Maker–Breaker $k$-AP proofs found |
 | top-coefficient log-concavity failures, $N\le70$ | **data known** | derivable from A334187 rows $\le70$ (E16); the observation itself was not found stated |
 | rows $71\le N\le100$ (OI24 closed) + new top-coefficient failure at $N=104$ ($\rho=0.9374$) | new only as computation | beyond A334187; triple/quadruple verified across C++20, Zig 0.17, Rust 1.94 |
 | $I_3(N)$ to 60, $\operatorname{cap}_3(\mathbb Z_n)$, max-set counts, $r_3(N)$ | **known** | A051013, A304884, A262347, A003002 (E02–E04) |

@@ -572,7 +572,7 @@ def page_papers() -> str:
     items.append("</ul>")
     addendum = file_url("papers/suite/FRONTIER-ADDENDUM.md")
     inner = typeset(
-        "<p>These five papers (Edition 5.2) are built from one repository state. They are unrefereed working papers; "
+        "<p>These five papers (Edition 5.3) are built from one repository state. They are unrefereed working papers; "
         "Erd\u0151s #142 remains open. The current tagged edition is <a href=\"%s\">v%s</a>. "
         "Current frontier closures — including \u03b2_3(1\u201384) exact, \u03b2_4(1\u201334) exact, \u03b2_5(25\u201326) \u2208 [5/9, 3/5], "
         "\u03b2_6(1\u201310) exact + cyclic ceiling \u2264 2/3, \u03b1_4(H_5) = 42, exact Q6 = 6/13 (SA2ExactLimit), Q10 SaturationEnergyGap, 14-group Order-16 atlas, "
@@ -969,7 +969,7 @@ def build(variant: str = "index"):
         masthead = """<header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1 id="page-heading" tabindex="-1">%(h1)s</h1>
-  <p class="status"><strong>v0.17.1 Grand Unification Frontier Closures.</strong> Exact bounded-difference densities now reach <strong>D = 84</strong> for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65, \u03b2<sub>3</sub>(65\u201368) = 14/69, \u03b2<sub>3</sub>(69\u201384) = 1/5), <strong>D = 34</strong> for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5; <a href="diagrams.html#period-35">see the 35-site witness</a>), and <strong>D = 10</strong> for six terms (118 additional exact entries beyond Raff\u2013Zeilberger 2009, plus constructive cyclic ceiling sup<sub>P\u22658</sub> cap<sub>6</sub>(\u2124<sub>P</sub>)/P \u2264 2/3); \u03b1<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42 is closed self-contained; 8/11 order-64 abelian optima plus the infinite (\u2124/4\u2124)<sup>n</sup> sharp dichotomy, dual unconditional T5.13, exact Q6 = 6/13 (SA2ExactLimit), exact all-k SA<sub>1</sub>, Q10 SaturationEnergyGap, 14-group Order-16 atlas, all-N Maker\u2013Breaker k = 4 (13/17), and k = 5 Maker-first M<sub>MF</sub>(5) = 28 (Lean N \u2265 28 + dual C++20/Rust) are certified; and Q9 records a new quadruple-corroborated log-concavity failure at N = 104 (OI24 closed; 73/73 = 100%% Build Standard).</p>
+  <p class="status"><strong>v0.17.2 Grand Unification Frontier Closures.</strong> Exact bounded-difference densities now reach <strong>D = 84</strong> for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65, \u03b2<sub>3</sub>(65\u201368) = 14/69, \u03b2<sub>3</sub>(69\u201384) = 1/5), <strong>D = 34</strong> for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5; <a href="diagrams.html#period-35">see the 35-site witness</a>), and <strong>D = 10</strong> for six terms (118 additional exact entries beyond Raff\u2013Zeilberger 2009, plus constructive cyclic ceiling sup<sub>P\u22658</sub> cap<sub>6</sub>(\u2124<sub>P</sub>)/P \u2264 2/3); \u03b1<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42 is closed self-contained; 8/11 order-64 abelian optima plus the infinite (\u2124/4\u2124)<sup>n</sup> sharp dichotomy, dual unconditional T5.13, exact Q6 = 6/13 (SA2ExactLimit), exact all-k SA<sub>1</sub>, Q10 SaturationEnergyGap, 14-group Order-16 atlas, all-N Maker\u2013Breaker k = 4 (13/17), and k = 5 Maker-first M<sub>MF</sub>(5) = 28 (Lean N \u2265 28 + dual C++20/Rust) are certified; and Q9 records a new quadruple-corroborated log-concavity failure at N = 104 (OI24 closed; 73/73 = 100%% Build Standard).</p>
   <p class="status">%(status)s</p>
   <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s

@@ -6,21 +6,21 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 | File | Status | Role |
 |---|---|---|
-| `README.md` | v0.17.1 | one-line purpose, corrected frontier, quickstart, map |
-| `AGENTS.md` | v0.17.1 | canonical agent entry point; identity; rules; traps |
-| `ATLAS.md` | v0.17.1 | master synthesis (the long read) |
-| `INDEX.md` | v0.17.1 | this file |
-| `VERSION` | 0.17.1 | single version source |
-| `CHANGELOG.md` | v0.17.1 | history |
-| `HARDENING_LOG.md` | v0.17.1 | verification runs, issues |
+| `README.md` | v0.17.2 | one-line purpose, corrected frontier, quickstart, map |
+| `AGENTS.md` | v0.17.2 | canonical agent entry point; identity; rules; traps |
+| `ATLAS.md` | v0.17.2 | master synthesis (the long read) |
+| `INDEX.md` | v0.17.2 | this file |
+| `VERSION` | 0.17.2 | single version source |
+| `CHANGELOG.md` | v0.17.2 | history |
+| `HARDENING_LOG.md` | v0.17.2 | verification runs, issues |
 | `LICENSE` | Apache-2.0 | whole repository (v0.4.0); OEIS data CC BY-SA 4.0; third-party terms in `NOTICE` |
 | `NOTICE` | Apache-2.0 | copyright and third-party licences |
-| `CITATION.cff` | v0.17.1 | citation metadata |
-| `SECURITY.md` | v0.17.1 | private reporting |
-| `CONTRIBUTING.md` | v0.17.1 | direct-to-main workflow |
-| `CODE_OF_CONDUCT.md` | v0.17.1 | Contributor Covenant |
-| `SUPPORT.md` | v0.17.1 | where to ask |
-| `ROADMAP.md` | v0.17.1 | now/next/later |
+| `CITATION.cff` | v0.17.2 | citation metadata |
+| `SECURITY.md` | v0.17.2 | private reporting |
+| `CONTRIBUTING.md` | v0.17.2 | direct-to-main workflow |
+| `CODE_OF_CONDUCT.md` | v0.17.2 | Contributor Covenant |
+| `SUPPORT.md` | v0.17.2 | where to ask |
+| `ROADMAP.md` | v0.17.2 | now/next/later |
 
 ## Research registers
 
@@ -99,7 +99,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Status legend
 
-- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.15.0 on 2026-12-02).
+- `v0.1.0` — the version in which a file first became canonical; `VERSION` holds the live release (`0.17.2` on 2026-12-02).
 - `verified` / `proof-checked` / `computer-assisted` — see `AGENTS.md`.
 - `open` - the finding is not resolved; it stays in `FINDINGS.tsv`.
 
