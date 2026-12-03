@@ -42,15 +42,15 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -68,13 +68,17 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.7 — P3 Navigator and Companion}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.8 — P3 Navigator and Companion}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
-  pdftitle={A Navigator to the Erdős \#142 Atlas: Contents, Index, Glossary, Notation and Summary},
+  pdftitle={A Navigator to the Erdős \#142 Atlas: Contents{,} Index{,} Glossary{,} Notation and Summary},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -91,7 +95,7 @@ Notation and Summary}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P3 (atlas release v0.19.7)}
+\subtitle{Erdős \#142 Atlas paper series, P3 (atlas release v0.19.8)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{3 December 2026 (US Pacific, UTC−8)}
@@ -107,8 +111,8 @@ contains no new mathematics.
 This is the companion and entry point of the five-paper series on Erdős
 Problem \#142 and the multi-seat atlas that studies it
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
-release v0.19.7, build commit
-\texttt{4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e}). It contains no new
+release v0.19.8, build commit
+\texttt{624a74f8477214206c15f675e9240fed9bf808a3}). It contains no new
 mathematics. It gives an executive summary of the whole series; a
 reading guide; the contents of all five papers, generated from their
 sources; a map of the repository (2,790 tracked files); a glossary and a
@@ -126,7 +130,6 @@ atlas; glossary; index.
 \end{abstract}
 
 {
-\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -155,7 +158,7 @@ Whether the normalized defect exponent converges remains open {[}P1,
 search and others) and one human maintainer recorded what they found
 about \#142. At this release it holds 667 findings rows, a bound zoo of
 181 entries, 80 research zones, 88 portals to related problems, 53
-distinct conflicts between seats, and 734 commits.
+distinct conflicts between seats, and 736 commits.
 
 \textbf{What the atlas establishes.} The exact bounded-difference
 densities reach \textbf{\(D=84\)} for three terms
@@ -273,7 +276,7 @@ length
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-P1 & Main White Paper (edition 7.7) & the problem, the frontier, every
+P1 & Main White Paper (edition 7.8) & the problem, the frontier, every
 result with its evidence label, novelty, errata, open questions & 50
 pp. \\
 P2 & Methods, Verification and Audit Dossier & how each claim was
@@ -295,14 +298,14 @@ paper are preserved in
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}WHITE\_\allowbreak{}PAPER\_\allowbreak{}edition2.\allowbreak{}1.\allowbreak{}md}
 (edition 2.1), while \texttt{white-\allowbreak{}paper/\allowbreak{}}
 holds the current 10-format consolidated academic white-paper edition
-rebuilt at each release (\texttt{v0.\allowbreak{}19.\allowbreak{}7}).
+rebuilt at each release (\texttt{v0.\allowbreak{}19.\allowbreak{}8}).
 
 \section{Contents of the series}\label{contents-of-the-series}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1617}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1794}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6389}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1613}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1793}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6394}}@{}}
 \caption{Every numbered section of the five papers, generated from their
 sources by
 \texttt{tools/\allowbreak{}navigator.\allowbreak{}py}.}\tabularnewline
@@ -394,6 +397,8 @@ P1 & 8.21 & ~~~Updates in edition 7.6 (3 December 2026, atlas
 v0.19.6) \\
 P1 & 8.22 & ~~~Updates in edition 7.7 (3 December 2026, atlas
 v0.19.7) \\
+P1 & 8.23 & ~~~Updates in edition 7.8 (3 December 2026, atlas
+v0.19.8) \\
 P1 & 9 & Reproducibility \\
 P1 & 10 & Cross-seat attribution \\
 P1 & 11 & Open questions, problems, risks and gaps \\
@@ -475,7 +480,7 @@ P5 & 7 & Conclusion \\
 \section{Map of the repository}\label{map-of-the-repository}
 
 The repository has 2,790 tracked files at build commit
-\texttt{4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e}. Table 3 counts them
+\texttt{624a74f8477214206c15f675e9240fed9bf808a3}. Table 3 counts them
 by top-level directory; Table 4 names the files a reader is most likely
 to need. P4 describes how they relate.
 
@@ -781,11 +786,11 @@ complete for the listed terms but blind to synonyms not in the pattern
 (\texttt{tools/\allowbreak{}navigator.\allowbreak{}py}).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2140}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3253}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2186}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1116}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1106}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2137}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3262}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2182}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1114}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1104}}@{}}
 \caption{Subject index: the numbered sections of each paper whose text
 matches the term (P3 itself excluded). Generated by
 \texttt{tools/\allowbreak{}navigator.\allowbreak{}py}.}\tabularnewline
@@ -854,8 +859,8 @@ OEIS & 2.3, 3, 5.2, 5.4, 6.2, 6.4, 7, 8.1, 8.2, 8.3, 8.5, 8.18 \ldots{}
 & 1.2, 2.5, 5.2, 6, 7.3, 8 & 4 & 4 \\
 findings register (FINDINGS.\allowbreak{}tsv) & 2.1, 8.3, 8.5, 8.14, 9,
 10 & 1.2, 2.2, 3.1, 5.4 & 1.3, 2, 3.3 & 2.1 \\
-bound zoo & 2.1, 5.2, 8.1, 8.2, 8.14, 8.16, 9 & 1.2, 2.2, 3.1 & 1.2, 2 &
-· \\
+bound zoo & 2.1, 5.2, 8.1, 8.2, 8.14, 8.16, 8.23, 9 & 1.2, 2.2, 3.1 &
+1.2, 2 & · \\
 portals & 8.16, 9 & 2.2, 3.1 & 1.2, 2 & · \\
 zones & 8.16, 9 & 2.2, 3.1 & 1.2, 2, 3.4 & 5 \\
 conflicts & 8.16, 10, 11.5 & 1.2, 2.2, 2.3, 5.4 & 1.3, 2, 5 & 2.1, 4, 5,
@@ -865,13 +870,13 @@ errata & 5.4, 8, 8.2, 8.3, 8.4, 8.5, 8.9, 8.16, 8.17, 8.18, 8.20, 8.21
 handoff & 8, 8.3, 8.5, 8.21, 11.3, 11.5 & 2.1 & · & 2.1, 3, 5 \\
 evidence labels & 2.1, 8.6, 8.21 & 1.2, 2.1, 2.2, 2.3, 5.2 & 1.2, 1.3 &
 7 \\
-register classes & 5.2, 5.5, 6.1, 7, 8.4, 8.21, 9, 11.5, 13 & 1.1, 1.2,
+register classes & 5.2, 5.5, 6.1, 7, 8.4, 8.23, 9, 11.5, 13 & 1.1, 1.2,
 2.2, 2.3, 6 & 1.3 & 2.1 \\
 novelty search /\allowbreak{} gate & 4, 7, 8.17, 8.22, 9, 11.4, 12 &
 2.5, 3.1, 6, 8, 9, 10 & · & 1.3, 5 \\
 reproducibility & 4, 6, 8.15, 9, 11.5 & 4.1, 7, 7.1 & · & · \\
 manifest /\allowbreak{} SHA-256 & 8.3, 8.16, 8.17, 8.18, 8.19, 8.21,
-8.22, 9, 11.3 & 3.1, 4.4, 5.4, 7.1, 7.2, 8 & 2 & 5 \\
+8.22, 8.23, 9, 11.3 & 3.1, 4.4, 5.4, 7.1, 7.2, 8 & 2 & 5 \\
 fixed-point CI check & 8.3, 9 & 2.2, 3.1, 8, 9 & 2 & 5 \\
 seat (AI lane) & 1.3, 2.1, 2.3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 8, 8.3, 10
 \ldots{} & 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, 4.4, 5.1, 5.2, 5.3, 5.4, 7.2
@@ -881,7 +886,7 @@ licence (Apache-2.0) & 8.5, 10, 13 & 2.1, 7.3, 9 & · & 4 \\
 risk & 11, 11.4, 12 & 5.3 & 1.2 & 5 \\
 threats to validity & 8.21, 12 & 8 & · & · \\
 falsification & 8.13, 8.21, 8.22 & 2.4, 3.1, 6 & · & · \\
-peer review (absence of) & 2.1, 5, 5.2, 5.3, 7, 8.3, 8.18, 8.20, 8.21,
+peer review (absence of) & 2.1, 5, 5.2, 5.3, 7, 8.3, 8.18, 8.20, 8.23,
 11.4, 13 & 1.2, 4.2, 4.3, 8, 9 & 3.1, 3.2, 3.3 & 5 \\
 AI use and disclosure & 1.3, 2.1, 5.5, 8.1, 8.22, 10, 11.4, 11.5, 11.6,
 11.7, 12, 13 & 1.2, 1.3, 2.1, 3.1, 5.2, 5.3, 8, 9, 10 & · & 5 \\
