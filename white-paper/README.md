@@ -30,7 +30,7 @@ The repository's original work uses Apache-2.0 from v0.4.0. Sequence data taken 
 - **A–H:** hypotheses, programs, cross-model register, formalisation audit, myths, dedupe, self-model, sources.
 - **I:** the Google AI search mine.
 - **J:** the Tsotchke 27-repo fit matrix.
-- **K:** the `β₃(D)` ladder (exact to 51; D=52 open).
+- **K:** the historical `β₃(D)` ladder through D=51 (extended through D=84 for k=3, D=34 for k=4, D=24 with 5/9 ≤ β₅(25..26) ≤ 3/5 for k=5, and D=10 with 13/20 ≤ β₆(11) ≤ 15/23 for k=6 in Appendix U).
 - **L:** the `r₃/r_j` separation and the 1/62 density.
 - **M:** round-2 Sherali–Adams and the five-tier hierarchy.
 - **N:** the opposite-regime boundary table.

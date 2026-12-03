@@ -623,6 +623,8 @@ def write_pdf(path: Path, rendered_html: str, chapters, date: str) -> None:
         for field in ("/CreationDate", "/ModDate"):
             metadata[field] = "D:" + date.replace("-", "") + "000000Z"
         writer.metadata = metadata
+        for page in writer.pages:
+            page.compress_content_streams(level=9)
         with path.open("wb") as out:
             writer.write(out)
 
