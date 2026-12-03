@@ -1,6 +1,6 @@
 # Roadmap
 
-*Status refreshed 2026-12-02 (**v0.16.0**). The original v0.1 checklist is kept below as history; each item now carries its live outcome. Live state is in `FINDINGS.tsv` (648 rows), `BOUND_ZOO.csv` (165 rows), `CHANGELOG.md`, and `papers/suite/` (Edition 5.0).*
+*Status refreshed 2026-12-02 (**v0.17.1**). The original v0.1 checklist is kept below as history; each item now carries its live outcome. Live state is in `FINDINGS.tsv` (652 rows), `BOUND_ZOO.csv` (169 rows), `CHANGELOG.md`, and `papers/suite/` (Edition 5.2).*
 
 ## Now
 
@@ -24,13 +24,13 @@
 
 ## Later
 
-- [ ] Lasserre level-2/3 for N≤20 (P7). Linear Sherali–Adams all-round barrier proved in 5/6-kernel Lean (`SheraliAdamsHierarchyBarrier.lean`, Q6 narrowed to `[6/13, 1137/2423]`); `L_2` exact through `N=17` (`Lasserre2Cert.lean`); `L_2(18+)` and fixed-level Lasserre Q7 remain open.
+- [ ] Lasserre level-2/3 for N≤20 (P7). Linear Sherali–Adams all-round barrier proved in 5/6-kernel Lean (`SheraliAdamsHierarchyBarrier.lean`, Q6 closed to exact `6/13` in `SA2ExactLimit.lean` + exact `SA_1(H_k)` in `SAHierarchyExact.lean`); `L_2` exact through `N=17` (`Lasserre2Cert.lean`); `L_2(18+)` and fixed-level Lasserre Q7 remain open.
 - [ ] Half-extension table beyond 50 cases (P5).
 - [ ] Saturation minimum for N≤100 (P6). Exact `s_3(1..65)` and `s_4(1..44)` computed in Safe Rust; Lean proves `√(2N/3) ≤ s_3(N) ≤ 2√N` (`SaturationAsymptotics.lean`) and `s_4(N) ≥ ⌈√N⌉` (`Base5Saturation4.lean`).
 - [ ] Countermodel formalisation (P8).
 - [x] Constant search below 2.220 (P12). Met externally: 555tery 2.219010 (kernel-checked), Elsholtz–Roth < 2.17035 (reported). The open target is below 2.17035.
 - [ ] Belief market with four seats and experts (P13).
-- [x] Full PDF/HTML pack with manifests: `white-paper/` (10-format v0.15.0 academic pack) and `papers/suite/` (5-volume Edition 4.1 PDFs), built and verified with `scripts/build_white_paper.py` and `papers/suite/build.py`.
+- [x] Full PDF/HTML pack with manifests: `white-paper/` (10-format v0.17.1 academic pack) and `papers/suite/` (5-volume Edition 5.2 PDFs), built and verified with `scripts/build_white_paper.py` and `papers/suite/build.py`.
 
 ## Not planned
 

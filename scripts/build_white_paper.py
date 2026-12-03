@@ -590,7 +590,8 @@ def write_pdf(path: Path, rendered_html: str, chapters, date: str) -> None:
                         if c in expected.signs)
         if expected.signs - signs:
             raise ValueError(f"Mathematical signs lost in print: {expected.signs - signs}")
-        writer = PdfWriter(clone_from=reader)
+        writer = PdfWriter()
+        writer.append(reader)
         destinations = {str(name).lstrip("/"): dest for name, dest in reader.named_destinations.items()}
         linked_chapters = [(anchor, title) for anchor, title in chapters if anchor in expected.fragments]
         if linked_chapters:
@@ -625,6 +626,7 @@ def write_pdf(path: Path, rendered_html: str, chapters, date: str) -> None:
         writer.metadata = metadata
         for page in writer.pages:
             page.compress_content_streams(level=9)
+        writer.compress_identical_objects(remove_duplicates=True, remove_unreferenced=True)
         with path.open("wb") as out:
             writer.write(out)
 

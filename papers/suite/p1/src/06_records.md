@@ -94,7 +94,7 @@ Table 4. Per-site values (upper bounds on the limiting density of each relaxatio
 | basic LP ($x_a+x_b+x_c\le2$) | $2/3$ (constant point feasible) | never | elementary |
 | $\mathrm{SA}_1$ | exactly $4/7$ for $N\ge11$ | never | Thm 5.10 |
 | first PSD lift $\mathrm{SA}_1^+$ | exactly $1/2$ | never | Thm 5.11 |
-| $\mathrm{SA}_{R2}=U$ | $[6/13,\,1137/2423]$ (upper $0.469253$; finite $N=26$ $0.47450945$, $N=40$ $0.471702065$) | 17 | Thm 5.13 (`SheraliAdamsHierarchyBarrier`, `SheraliAdamsBarrier`, `SA2CertsKernel`) |
+| $\mathrm{SA}_{R2}=U$ | **exactly $6/13$** ($\approx 0.461538$; finite $N=26$ $0.47450945$, $N=40$ $0.471702065$, TI-dual $W=36$ $1137/2423\approx 0.469253$) | 17 | Thm 5.13 (`SA2ExactLimit`, `SheraliAdamsHierarchyBarrier`, `SA2CertsKernel`, `SA2FullCerts`) |
 | $\mathrm{SA}_t$ ($t\ge1$) | $\ge 2(t+1)/(t^2+3t+3)$ (general $k\ge3$: $\ge (k-1)/(t+k)$) | never $o(N)$ | `SheraliAdamsBarrier.lean`, `SheraliAdamsHierarchyBarrier.lean` (5-kernel Lean) |
 | Lasserre $L_2$ | $\le L_2(23)/23\approx0.403162$ | 17 | Prop. 5.14$^{a}$ |
 | $r_3(N)/N$ | $\to0$ | 17 ($8/17$) | Roth |

@@ -191,7 +191,7 @@ side by side instead of one being merged away.
 | RVB02 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/atlas_review_20261130/SA_BLOCKS.md |
 | B024 | window |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: ATLAS section 1 |
 
-## certificate - 21 rows
+## certificate - 28 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -201,20 +201,27 @@ side by side instead of one being merged away.
 | B4_27_34 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | B5_25_3_5 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | BETA3_14_65 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| BETA3_14_69 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| BETA3_1_5 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | BETA3_3_13 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | BETA3_8_27 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| BETA6_7_11 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | CUTOFF27_P54 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | CYC_K4_D22 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
 | H5_CAP42 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| LC_104 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | LC_TOP |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | LRAT_NEON |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
+| MB_4AP_5AP |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | R3_212 |  |  | reported | reported | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | R3_43_MODEL |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | S4_CERTS |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | S4_DRUP |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
+| SA2_EXACT_6_13 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | SAT312 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | replay the 312 finite upper-bound certificates; prove that first-use numbering, DIMACS serialization and parsing preserve the typed clause semantics |
 | SA_R2 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates |
 | SA_R2_GROK |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| SA_R2_TI36 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 | W20_34 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
 
 ## conflict - 53 rows
@@ -1259,7 +1266,7 @@ side by side instead of one being merged away.
 | B3.22U | lean | P1 Tab. 2 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: C++ checkpoint enumeration and independent coordinate replay establish the all-word upper inequality. Lean proves the conditional density and sharpness. |
 | B3.23L | lean | P1 Tab. 2 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The kernel checks 702 pairs of residues and steps. Every prefix avoids the cutoff-26 patterns and has at least the stated lower density. The first step-27 violation occurs at length 82. |
 | B3.23U | lean | P1 Tab. 2 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: A C++ coordinate checker supplies the cutoff-23 upper inequality. Lean verifies the conditional density, sharp additive constant 166 and drop of 1/351. |
-| C5.4S | lean | P1 §5 (unnamed corollary after T5.4) | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 now extends the default-CI kernel-checked exact `r_3(N) = A003002(N)` table through `0 ≤ N ≤ 48` via the native-bitmask forward-checked engine `MaxCardBitFast` (O(1) shift forward checking, packed caps, byte-table `pop64`, parity split, reflection symmetry): `r_3(47) = 16` drops from 8.86 GiB / 137.7 s to 2.05 GiB / 34.4 s (`MaxCardBitFast47`), and `r_3(48) = 16` completes in 2.59 GiB / 38.7 s (`MaxCardBitFast48`), both `leanchecker`-verified well under the 5 GiB CI budget. In Mathlib, `GrokCor54` proves the implication from `r_3(211) ≤ 43`, the 13 distinct certified lines, and the `45 ≤ n ≤ 210` window; `49 ≤ n ≤ 211` and `r_3(212)` stay outside Lean. |
+| C5.4S | lean | P1 §5 (unnamed corollary after T5.4) | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 now extends the default-CI kernel-checked exact `r_3(N) = A003002(N)` table through `0 ≤ N ≤ 49` via the native-bitmask engine `MaxCardBitFast` (`r_3(47)=16` in 2.05 GiB, `r_3(48)=16` in 2.59 GiB) plus site-split `GrokMaxCardBitFast49` (`r_3(49)=16`, ≤ 3.22 GiB), all `leanchecker`-verified under 5 GiB CI budget. In Mathlib, `GrokCor54` proves the implication from `r_3(211) ≤ 43`, 13 certified lines, and `45 ≤ n ≤ 210`; `50 ≤ n ≤ 211` and `r_3(212)` stay outside Lean. |
 | C5.9 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The pointwise bound allows a varying index. The $j\le64$ liminf uses Prop. 5.8. Published analytic estimates, supplied as Lean hypotheses, give a fixed $j\le4096$ and upper density at least $1/4094$. |
 | E07 | lean | P1 §8 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Uniform for every real offset within one half of the continuous minimizer. |
 | E10 | lean | P1 §8 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: Proved in Lean 4.33.1 + Mathlib (`GrokConstants.lean`, axioms `[propext, Classical.choice, Quot.sound]`): exact decimal separation `2.2190 < c555teryNat < 2.2191 < 2.2200 < cEHPSNat < 2.2201` (refuting `"EHPS 2.219"`), full strict ordering `Elsholtz–Roth < 555tery < Strjker < EHPS < Behrend`, and exact base-2 conversion `1.2011 < 1/√(ln 2) < 1.2012`. |
@@ -1295,7 +1302,7 @@ side by side instead of one being merged away.
 | T5.3 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: lower half by the periodic block construction; axioms propext, Classical.choice, Quot.sound |
 | T5.4 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: General k, D, p, q, M finite certificate inequality (`StrictPrefixReduction`) and uniform all-k lossless `(recent_{(k-2)D}, blocked_D)` state-compression potential soundness (`GeneralCompression`, 5-kernel verified, `[propext, Quot.sound]` only) proved in zero-Mathlib Lean 4.35.0; the large cutoff-graph enumerations themselves are checked by dual-language C++/Zig/Rust/Go verifiers. |
 | T5.5 | lean | P1 §5 | proved | proof-checked | grok-dossier/lean-coverage/coverage.tsv | keep as a kernel-checked witness and re-run the Lean CI job on every release The note says: The limit is proved. The Behrend estimate gives the upper bound on $\log(1/\beta_3(D))$ with $C=4$. P1 proves the growing lower bound on paper. |
-| T5.6 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 (`StrictPrefixCertEngine`, `RothEscapeD13`, `RothEscapeD12`) proves exact two-sided `IsDensity 3 D p q` for `1 ≤ D ≤ 18`. Five-kernel / `leanchecker`-verified zero-Mathlib Lean 4.35.0 (`Cutoff52Plateau`, `Cutoff65Plateau`, `Cutoff69Plateau`, `Cutoff27Plateau`, `Cutoff5_25`, `K6RothEscape`, `HigherCutoffsFrontier`, `CutoffFrontierExt`) proves full compression, coordinate-reader equivalence, block/tree induction, periodic lower witnesses, sharp intercepts (`466`, `530`, `39`, `32`, `38`), exact closure of `β_3(52..64) = 14/65` (`Triple52`, incl. 166-ckpt compact cert), **`β_3(65..68) = 14/69`** (`3.79B` transitions tri-verified C++20/Safe Rust/Zig `ReleaseSafe`), **`β_3(69..84) = 1/5`** (`5.88B` transitions tri-verified C++20/Safe Rust/Zig `ReleaseSafe`), `β_4(27..34) = 2/5` (`Four27`), `5/9 ≤ β_5(25..26) ≤ 3/5` (`Five25`, `cp=0`; tightened to `≤ 11/18` in `lab/hpc_cutoffs/`), unconditional `β_6(1..6)` + all-period cyclic ceiling `5/7` + `k=6, D=5` Roth escape `2/105` (`K6RothEscape`), and the extended six-term Roth-escape ladder `β_6(7) = 28/41`, `β_6(8) = 277/412` (4-language verified ASM/C++20/Rust/Zig in `lab/hpc_cutoffs/` + 5-kernel minimal-period coprimality proof `period_ge_412_of_density_277_412`), `β_6(9) = 75/112`, `β_6(10) = 17/26`, `β_6(11) ∈ [13/20, 15/23]` (dual Zig + Safe Rust 127.66M-edge upper verification in `lab/zig_dflow_frontier/`). |
+| T5.6 | lean | P1 §5 | partial | reported | grok-dossier/lean-coverage/coverage.tsv | close the part the row leaves open, then re-run the Lean CI job The note says: Zero-Mathlib Lean 4.35.0 (`StrictPrefixCertEngine`, `RothEscapeD13`, `RothEscapeD12`) proves exact `IsDensity 3 D p q` for `1 ≤ D ≤ 18`. Five/six-kernel verified Lean (`Cutoff52/65/69Plateau`, `Cutoff27Plateau`, `Cutoff5_25`, `K6RothEscape`, `RothEscapeCascade`, `HigherCutoffsFrontier`, `CutoffFrontierExt`) proves compression, block/tree induction, periodic witnesses, sharp intercepts (`466, 530, 39, 32, 38`), exact `β_3(52..64) = 14/65`, `β_3(65..68) = 14/69` (`3.79B` transitions), `β_3(69..84) = 1/5` (`5.88B` transitions; tri-verified C++20/Safe Rust/Zig), `β_4(27..34) = 2/5`, `5/9 ≤ β_5(25..26) ≤ 3/5` (`cp=0`; 4-language corroborated `≤ 11/18` in `lab/hpc_cutoffs/`), unconditional `β_6(1..6)` + `5/7` ceiling + `D=5` escape `2/105`, constructive all-period cyclic ceiling `≤ 2/3` (`[propext, Quot.sound]` only), and `β_6(7..10) = 28/41, 277/412` (minimal period `≥ 412`), `75/112, 17/26` + `β_6(11) ∈ [13/20, 15/23]` (dual Zig/Rust 127.66M edges), plus `GrokBeta3Upper` potential schema. |
 
 ## lean-missing - 46 rows
 
@@ -4346,7 +4353,7 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 971 |
+| keep | 976 |
 | close | 737 |
 | other | 310 |
 | resolve | 296 |
@@ -4386,6 +4393,7 @@ Colliding identifiers: **118**.
 | build | 5 |
 | finish | 5 |
 | relabel | 5 |
+| review | 5 |
 | write | 5 |
 | formalize | 4 |
 | program | 4 |
@@ -4395,7 +4403,6 @@ Colliding identifiers: **118**.
 | fit | 3 |
 | map | 3 |
 | rename | 3 |
-| review | 3 |
 | solve | 3 |
 | split | 3 |
 | verify | 3 |
@@ -4413,5 +4420,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4099**.
+Total rows with a stated lean will: **4106**.
 

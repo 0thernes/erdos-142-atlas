@@ -149,7 +149,7 @@ def synthesis_html(root, file_url):
         + link("lab/cutoff27-period35/README.md", "Periodic witness and period-81 receipts")
         + '. A separate proof splits a 54-site word into three 18-site residue classes (bound 21 in Lean; exact period-54 maximum 18). '
         + link("lab/cutoff27-period54/README.md", "Period-54 Lean bound and SAT traces")
-        + '.</p><p><strong>Three-term cutoffs 52–84, six-term cutoffs 5–11, H<sub>5</sub> = 42, (ℤ/4ℤ)<sup>n</sup> dichotomy, TI-dual Q6, Q14 k = 4/5, and Q9 N = 104 (v0.16.0).</strong> '
+        + '.</p><p><strong>Three-term cutoffs 52–84, six-term cutoffs 5–11, H<sub>5</sub> = 42, (ℤ/4ℤ)<sup>n</sup> dichotomy, exact Q6 = 6/13, Q10 energy gap, Order-16 atlas, Q14 k = 4/5, and Q9 N = 104 (v0.17.1).</strong> '
         'Three-term cutoffs close through <strong>D = 84</strong> (14/65 for 52–64, 14/69 for 65–68, <strong>1/5 for 69–84</strong>; '
         'tri-verified ASM/Rust/Zig + <code>Cutoff52/65/69Plateau.lean</code>), five-term cutoffs 25–26 tighten to [5/9, 3/5] (zero checkpoints, '
         '<code>Cutoff5_25.lean</code>), and six-term cutoffs reach exact D = 10 + constructive all-period cyclic ceiling ≤ 2/3 (<code>RothEscapeCascade.lean</code>) plus 13/20 ≤ β<sub>6</sub>(11) ≤ 15/23 (<strong>118 additional '
@@ -158,7 +158,7 @@ def synthesis_html(root, file_url):
         'self-contained, while <code>Exponent4GroupBound.lean</code> and <code>Z4RankObstruction.lean</code> close order-64 #8/11 (ℤ/4ℤ)<sup>3</sup> = 36 '
         'in zero search and prove α<sub>4</sub>((ℤ/4ℤ)<sup>n</sup>) ≤ 2<sup>n−1</sup>(2<sup>n</sup>+1) with equality iff n ∈ {1,2,3}. '
         'In relaxation hierarchies, dual unconditional Lean <code>SA2CertsKernel.lean</code> + <code>SA2FullCerts.lean</code> upgrade T5.13 to proved, while '
-        '<code>SheraliAdamsHierarchyBarrier.lean</code> narrows Q6 to <strong>[6/13, 1137/2423]</strong> (≈ 0.469253) and settles the linear SA half of Q7. '
+        '<code>SA2ExactLimit.lean</code> closes Q6 to <strong>exact 6/13</strong> (collapsing the <code>W = 36</code> TI-dual corridor [6/13, 1137/2423]), <code>SAHierarchyExact.lean</code> proves exact all-k SA<sub>1</sub> limits, and <code>SaturationEnergyGap.lean</code> + <code>NonAbelianOrder16Atlas.lean</code> extend Q10 and non-abelian order-16 groups (105 default Lean targets, 4,027 proved theorems). '
         'In positional games and counting, <code>MakerBreaker4AP.lean</code> (13/17 + Erdős–Selfridge 1973) and <code>MakerBreaker5APFinal.lean</code> (exact M<sub>MF</sub>(5) = 28 + 31 ≤ M<sub>BF</sub>(5) ≤ 37) advance Q14, while dual Rust/Zig counters close OI24 (87–100) and find a new top-coefficient failure at N = 104 (ρ = 0.937430). '
         + link("lab/cutoff52-64/README.md", "Cutoffs 52–64") + ' · '
         + link("lean/Cutoff69Plateau.lean", "Cutoffs 65–84 Lean") + ' · '

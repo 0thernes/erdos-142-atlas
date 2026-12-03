@@ -228,8 +228,64 @@ def rows() -> list[dict[str, str]]:
         "claim": "alpha_4(H_5) = m_3(AG(3,5)) = 42 exact (self-contained)",
         "kind": "computer-assisted",
         "label": "computer-assisted",
-        "evidence": "lab/heisenberg_h5/README.md; lab/heisenberg_h5/h5_exact.rs; lab/heisenberg_h5/verify_h5_11plane.go; lab/heisenberg_h5/verify_h5_witness.py; lean/HeisenbergH5.lean",
-        "note": "Closes P5 Q13 and Edel-Landjev 2010 sec 4.1 affine 0-plane cap question self-contained: 5-kernel zero-Mathlib Lean 4.35 (HeisenbergH5.lean) proves h5_iff_ag35 bijection, 42-point cap in AG(3,5) and H_5, and 155-plane double-counting theorem cap43_has_plane_ge_10 (+606 > 0); exhaustive Rust proves UNSAT for size 43 across all 12 AGL(2,5) 10-plane orbits (128,978,013,388 nodes), corroborated node-for-node by Rust and Go on 11-plane exhaustion (5,862,973,174 at 44; 15,170,311,634 at 43; SAT control at 42).",
+        "evidence": "lab/heisenberg_h5/README.md; lab/heisenberg_h5/h5_exact.rs; lab/heisenberg_h5/verify_h5_11plane.go; lab/heisenberg_h5/verify_h5_witness.py; lean/HeisenbergH5.lean; lean/H5AffineCap.lean",
+        "note": "Closes P5 Q13 and Edel-Landjev 2010 sec 4.1 affine 0-plane cap question self-contained: 5/6-kernel zero-Mathlib Lean 4.35 (HeisenbergH5.lean + sharper +660 > 186 H5AffineCap.lean) proves h5_iff_ag35 bijection, 42-point cap in AG(3,5) and H_5, and 155-plane double-counting theorem cap43_has_plane_ge_10 (+606 > 0); exhaustive Rust proves UNSAT for size 43 across all 12 AGL(2,5) 10-plane orbits (128,978,013,388 nodes), corroborated node-for-node by C++20, Rust, and Go on 11-plane exhaustion (5,862,973,174 at 44; 15,170,311,634 at 43; SAT control at 42).",
+    })
+    out.append({
+        "id": "BETA3_14_69",
+        "claim": "beta_3(D)=14/69 for 65≤D≤68, sharp intercept 530",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lean/Cutoff65Plateau.lean; neon4-dossier/rust/verify_dflow_cert.rs; neon4-dossier/tsotchke-bridge/results/cutoff65_k3_14_69.ap3w",
+        "note": "Extends exact beta_3 beyond D=64: 3,788,346,719 transitions and 2,929 leaves with max surplus 530 bit-for-bit tri-verified by C++20/OpenMP/BMI2 ASM, Safe Rust (#![forbid(unsafe_code)]), and Zig ReleaseSafe with live peak-tamper rejection; 5-kernel Lean 4.35 (Cutoff65Plateau.lean) proves compression, block induction, period-69 witness, drop 56/4485, and 41-site sharpness 530. Not an unrestricted r_3 bound.",
+    })
+    out.append({
+        "id": "BETA3_1_5",
+        "claim": "beta_3(D)=1/5 for 69≤D≤84, sharp intercept 39",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lean/Cutoff69Plateau.lean; neon4-dossier/rust/verify_dflow_cert.rs; neon4-dossier/tsotchke-bridge/results/cutoff69_k3_1_5.ap3w",
+        "note": "Extends exact beta_3 through D=84 (+67 entries beyond Raff-Zeilberger 2009; next open D=85): 5,877,671,102 transitions and 83,218 leaves with max surplus 39 bit-for-bit tri-verified by C++20/OpenMP/BMI2 ASM, Safe Rust, and Zig ReleaseSafe with live peak-tamper rejection; 5-kernel Lean 4.35 (Cutoff69Plateau.lean) proves compression, block induction, period-85 witness, drop 1/345, and 41-site sharpness 39. Not an unrestricted r_3 bound.",
+    })
+    out.append({
+        "id": "BETA6_7_11",
+        "claim": "beta_6(7..10) = 28/41, 277/412, 75/112, 17/26 exact; beta_6(11) in [13/20, 15/23]; sup_{P>=8} cap_6(Z_P)/P <= 2/3",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/zig_dflow_frontier/README.md; lab/hpc_cutoffs/README.md; lean/HigherCutoffsFrontier.lean; lean/CutoffFrontierExt.lean; lean/RothEscapeCascade.lean",
+        "note": "Dual Zig 0.17.1 + Safe Rust (127,664,576 edges) and 4-language ASM/C++20/Rust/Zig verification close beta_6(7..10) exact (minimal period >= 412 at D=8 proved via Nat.Coprime 277 412 in CutoffFrontierExt.lean) and bracket beta_6(11) to width 1/460; constructive RothEscapeCascade.lean ([propext, Quot.sound] only) proves all-period cyclic ceiling <= 2/3 separating D=7,8,9. Not an unrestricted r_6 bound.",
+    })
+    out.append({
+        "id": "SA_R2_TI36",
+        "claim": "6/13 <= lim UFull(N)/N <= 1137/2423 (approx 0.469253), width 0.007715; dual unconditional T5.13",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/SheraliAdamsHierarchyBarrier.lean; lean/SA2CertsKernel.lean; lean/SA2FullCerts.lean; lab/sa_hierarchy/six_kernel_audit_receipt.txt",
+        "note": "5/6-kernel zero-Mathlib Lean 4.35.0: SheraliAdamsHierarchyBarrier.lean verifies the 65-term W=36 translation-invariant dual (1137/2423, beating both N=26 and N=40), exact cyclic UFull(Z_7)/7 = 6/13, and all-level SA_t^full(H_k(N)) >= ((k-1)/(t+k)) N; SA2CertsKernel.lean (oct-trie + N=40 record 0.471702065) and SA2FullCerts.lean (binary-trie + 3 tamper controls) unconditionally prove P1 Theorem 5.13.",
+    })
+    out.append({
+        "id": "SA2_EXACT_6_13",
+        "claim": "lim_{N->inf} UFull(N)/N = inf_N UFull(N)/N = 6/13 exact (P5 Q6 closed to zero gap) & lim SA_1(H_k(N))/N = (k-1)^2/(k^2-k+1)",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/SA2ExactLimit.lean; lean/SAHierarchyExact.lean; lean/SaturationEnergyGap.lean; lean/Extraspecial3APEscape.lean; lean/NonAbelianOrder16Atlas.lean",
+        "note": "Zero-Mathlib Lean 4.35.0 (v0.17.0): SA2ExactLimit.lean collapses the TI-dual corridor [6/13, 1137/2423] to exact zero gap 6/13 via 4-template symmetrized affine duals on the 2D multiplicative Folner grid 2^a 3^b; SAHierarchyExact.lean proves exact all-k SA_1 limits and sharp round-r lower bounds; companion modules prove the Q10 k>=4 saturation energy gap and extraspecial/order-16 non-abelian atlas. Fixed-level Lasserre/SDP Q7 remains open.",
+    })
+    out.append({
+        "id": "MB_4AP_5AP",
+        "claim": "Maker-Breaker k=4 exact thresholds 13/17 (dual all-N Lean); k=5 Maker-first exact M_MF(5)=28 (Lean N>=28 + dual C++20/Rust N<=27), 31 <= M_BF(5) <= 37",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lean/MakerBreaker4AP.lean; lean/ErdosSelfridgeKAP.lean; lean/MakerBreakerKAPMaster.lean; lean/MakerBreaker5APFinal.lean; lab/maker_breaker/README.md; lab/neon_frontier_chain/README.md",
+        "note": "Two independent zero-Mathlib Lean 4.35.0 formalizations (MakerBreaker4AP.lean and ErdosSelfridgeKAP.lean + MakerBreakerKAPMaster.lean) prove constructive Erdos-Selfridge (1973) and both exact all-N 4-AP thresholds (13/17), verified by Safe Rust lab/maker_breaker/verify_mb.rs; MakerBreaker5APFinal.lean proves all N >= 28 Maker wins via 10,202 internal canonical BST states + 52,285 inline 2-move forks + 2 tamper controls, paired with orthogonal C++20 and Rust 1.94.1 solvers proving N <= 27 Breaker win and bracketing 31 <= M_BF(5) <= 37.",
+    })
+    out.append({
+        "id": "LC_104",
+        "claim": "top-coefficient log-concavity verified N=87..100 (OI24 closed) and new FAIL_TOP at N=104 (r_3(104)=28, rho=0.937430)",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lab/logconcavity_zig/README.md; lab/logconcavity_zig/lc_counter.zig; lab/neon_frontier_chain/logconcavity_rust.rs; lab/neon_frontier_chain/results/logconcavity_rust_zig_87_104.csv",
+        "note": "Independent C++20/OpenMP descending RTL, Rust 1.94.1 u128 bit-reversal, and clean-room Zig 0.17.1 ascending LTR counters agree digit-for-digit across N=87..100 (all PASS, closing OI24) and confirm the first top-coefficient failure above N=74 at jump N=104: T(104,26)=76,618, T(104,27)=268, T(104,28)=1, 268^2=71,824 < 76,618.",
     })
 
     return out
