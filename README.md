@@ -104,22 +104,27 @@ python -B ../scripts/lean_sorry_fence_audit.py                   # 313 proved-ti
 Every audited theorem depends strictly on a subset of `[propext, Classical.choice, Quot.sound]` (`95` constructive `[propext, Quot.sound]`, `19` `[propext]`, `8` axiom-free, `0` `sorryAx`, `0` custom axioms, `0` `_native` axioms).
 
 <details>
-<summary>Verbatim Lean 4.35.0 <code>#print axioms</code> output for 15 Edition 7.0–7.3 headline theorems (zero <code>sorryAx</code>, zero custom axioms)</summary>
+<summary>Verbatim Lean 4.35.0 <code>#print axioms</code> output for 20 Edition 7.0–7.3 headline theorems (captured live from <code>VerifyFiniteAxioms.lean</code> and <code>VerifyStaircaseAxioms.lean</code>; zero <code>sorryAx</code>, zero custom axioms)</summary>
 
 ```text
-'SA2ExactSixThirteenths.exact_six_thirteenths_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA2ExactLimit.sa2Full_exact_limit_6_over_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA2ExactSixThirteenths.sa2Full_exact_limit_six_thirteenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RookFolnerSA.sa2_H4_exact_limit_21_over_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RookFolnerSA.sa2_H5_exact_limit_52_over_73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RookFolnerSA.sa3_H3_strict_separation_from_sa2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Lasserre3CyclicSOS.strict_L3_lt_L2_separation_Z13' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PrimeBaseSaturation.sub_four_fifths_s5_base43' depends on axioms: [propext, Quot.sound]
-'Order64AbelianComplete.order64_abelian_all11_exact' depends on axioms: [propext, Quot.sound]
-'Order64CommutatorStaircase.order64_commutator_rigidity_staircase' depends on axioms: [propext, Quot.sound]
-'Order64CommutatorStaircase.identical_spectrum_pure_commutator_drop' depends on axioms: [propext, Quot.sound]
-'AvoiderEnforcer.enforcer_step2_monotonicity' depends on axioms: [propext, Quot.sound]
+'PrimeBaseSaturation.k5_base43_sub_four_fifths' depends on axioms: [propext, Quot.sound]
+'Order64AbelianComplete.all_eleven_order64_abelian_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order64CommutatorStaircase.order64_commutator_rigidity_staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order64CommutatorStaircase.identical_spectrum_pure_commutator_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianOrder32.nonabelian_Q32_beats_all7_abelian32_on_3ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AvoiderEnforcer.enforcer_step2_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AvoiderEnforcer.enforcer_shift1_af_to_ef' depends on axioms: [propext, Quot.sound]
-'AvoiderEnforcer.ae_k3_avoiderFirst_complete' depends on axioms: [propext, Quot.sound]
-'AvoiderEnforcer.ae_k4_quadruple_parity_oscillation' depends on axioms: [propext, Quot.sound]
-'AvoiderEnforcer.ae_k4_complete_of_N16' depends on axioms: [propext, Quot.sound]
+'AvoiderEnforcer.ae_k3_avoiderFirst_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AvoiderEnforcer.ae_k4_quadruple_parity_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AvoiderEnforcer.ae_k4_complete_of_N16' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SaturationK4.saturation_lower_sqrt_all_k_ge_4' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SaturationK4.exact_s4_1_to_22' depends on axioms: [propext, Quot.sound]
+'SaturationK4.exact_s4_1_to_22' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SaturationK4.upper_s4_23_to_46' depends on axioms: [propext, Quot.sound]
 'SaturationK4.palindromic_maximal_s4_33' depends on axioms: [propext, Quot.sound]
 ```
