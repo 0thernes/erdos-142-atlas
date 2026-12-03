@@ -28,4 +28,4 @@ The atlas's methods have four structural limits ([P1, §11]): finite data cannot
 
 ## Blind spots of the literature search
 
-The novelty search did not cover MathSciNet, zbMATH, non-English literature, theses or conference abstracts (G1). Multidimensional analogues, polynomial progressions and the finite-field analogue are mentioned but not studied (G2). For $k\ge5$ the atlas has finite values only (G3).
+The novelty search did not cover MathSciNet, zbMATH, non-English literature, theses or conference abstracts (G1). Multidimensional analogues, polynomial progressions and the finite-field analogue are mentioned but not studied (G2). For $k\ge5$, unrestricted $r_k(N)$ and bounded-difference cutoffs $\beta_k(D)$ remain finite-only beyond Leng–Sah–Sawhney, although Editions 6.0–7.0 add all-$N$ theorems for $\mathrm{SA}_1(H_k(N))$, $\mathrm{SA}_2(H_5(N))/N\to 52/73$, infinite sub-$N^{4/5}$ saturation $s_5(43^t)\le 20^t$, general $k$-AP Erdős–Selfridge and Avoider–Enforcer monotonicity, and the all-period cyclic ceiling $\sup_{P\ge 8}\operatorname{cap}_6(\mathbb Z_P)/P\le 2/3$ (G3).

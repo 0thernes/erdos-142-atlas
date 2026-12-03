@@ -10,7 +10,7 @@ Table: Key files. All paths are relative to the repository root.
 |---|---|---|
 | `README.md`, `INDEX.md` | entry points; index of every lane | atlas |
 | `ATLAS.md`, `FINDINGS.tsv` | the consolidated atlas and the findings register | atlas owners |
-| `BOUND_ZOO.tsv`, `ZONES.tsv`, `PORTALS.tsv` | bounds, research zones, related problems | atlas owners |
+| `BOUND_ZOO.csv`, `ZONES.csv`, `PORTALS.csv` | bounds, research zones, related problems | atlas owners |
 | `AGENTS.md` | rules for every seat: classes, labels, no editing another seat's files | owner |
 | `seats/CONFLICTS.tsv`, `seats/MERGE_LOG.md` | conflicts between seats; the merge log | shared |
 | `grok-dossier/OPEN_ISSUES_REGISTER.md` | generated register of open items (sweep, errata, conflicts, findings, owner-only) | Grok |

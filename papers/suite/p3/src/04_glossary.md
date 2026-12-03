@@ -2,7 +2,7 @@
 
 **atlas.** The repository as a whole, and in particular the consolidated `ATLAS.md` with its registers.
 
-**bound zoo.** `BOUND_ZOO.tsv`: every known upper or lower bound on $r_k(N)$ and related quantities, with source and label.
+**bound zoo.** `BOUND_ZOO.csv`: every known upper or lower bound on $r_k(N)$ and related quantities, with source and label.
 
 **certificate.** A finite object (integer potential, rational dual solution, periodic word, SAT proof) that a short, separately written program checks exactly. In this series *certified* means *machine-checked certificate*; it never means human review.
 
@@ -16,7 +16,7 @@
 
 **dilemma.** A choice with costs either way, recorded with the decision taken.
 
-**errata.** Recorded errors with their corrections; never deleted (E01–E32, and paper errata P-1 to P-6).
+**errata.** Recorded errors with their corrections; never deleted (E01–E34, paper errata P-1 to P-7, and edition updates U-1 to U-41).
 
 **evidence label.** How a claim is supported: verified, derived, computer-assisted, reported, proof-checked, speculation, conjecture, unverified or paper-only (`AGENTS.md`).
 
@@ -30,12 +30,12 @@
 
 **novelty gate.** A check that every claim marked new cites a logged literature search.
 
-**owner-only action.** An action needing the maintainer's own accounts or keys: DOI, Zenodo, Software Heritage, ORCID works, signed tags.
+**owner-only action.** An action needing the maintainer's own accounts or release controls: DOI, Zenodo, Software Heritage, ORCID works, and plain annotated release tags (unsigned by Build Standard hard rule R1 and Playbook v1.3 Finding 5).
 
-**portal.** A related problem whose methods or results might bear on #142 (`PORTALS.tsv`).
+**portal.** A related problem whose methods or results might bear on #142 (`PORTALS.csv`).
 
 **Roth escape.** A bounded-difference optimum whose period exceeds the difference bound $D$, so that the cyclic-cap formula fails ([P1, Prop. 5.7]).
 
 **strict-prefix method.** The exact search behind the bounded-difference upper certificates ([P1, Lemma 5.2]).
 
-**zone.** A research direction with a status (`ZONES.tsv`).
+**zone.** A research direction with a status (`ZONES.csv`).

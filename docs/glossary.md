@@ -21,7 +21,7 @@
 - **54/202** — 54 of 256 subsets of `{1..8}` force 4/9; 202 admit higher.
 - **Minimal sufficient family** — a set of forbidden steps that forces the target density; 13 at 4/9.
 - **Maximal insufficient family** — a set that still admits higher density; 19 at 4/9.
-- **Saturated set** — every outside point completes a `k`-AP; smallest is `~√N`.
+- **Saturated set** — every outside point completes a `k`-AP; `s_3(N) = Θ(√N)` for triples, whereas `s_k(N)/√N → ∞` for every `k ≥ 4` (`SaturationEnergyGap.lean`), with `s_5(43^t) ≤ 20^t ≈ N^{0.796483}` (`PrimeBaseSaturation.lean`).
 - **Hitting set** — `τ = N − r`; the minimum deletions.
 - **Entropy bridge** — `log_2 I_k(N)` vs `r_k(N)`; `I_k` counts all AP-free subsets.
 - **Salem–Spencer model** — the self-similar 0/1 ternary set; two counting limits.
@@ -39,11 +39,18 @@
 
 - **`f_{k,D}(n)`** — finite-interval analogue: largest size of a subset of `[n]` with no `k`-term AP of difference at most `D`; `beta_k(D) = lim f_{k,D}(n)/n`.
 - **`cap_3(Z_p)`** — the Roth function of the cyclic group: the largest subset of `Z_p` containing no 3-term progression at all. Computed exactly for 59 periods by the MCode seat.
-- **Roth escape** — a cutoff whose extremizer is locally but not globally progression-free. `D = 12` is the only one found for `k = 3`, `D <= 16`: its extremizer has 56 residues in `Z_177` and contains a step-13 triple.
+- **Roth escape** — a cutoff whose extremizer is locally but not globally progression-free. At `k = 3`, `D = 12` is the only escape found through `D ≤ 84`: its extremizer has 56 residues in `ℤ/177ℤ` and contains a step-13 triple. Higher-`k` escapes occur at `k = 4` (`D = 11, 12, 13`) and `k = 6` (`D = 5, 7, 8, 9`, separated by the constructive all-period cyclic ceiling `≤ 2/3`).
 - **Tight cycle** — the cycle in the constraint graph on which the potential certificate is exactly tight; it carries the extremal periodic word.
-- **Potential certificate** — an integer-valued function `h` on the constraint graph with `h[v] >= h[u] + q*bit(v) - p` on every edge; summing around a cycle bounds the density by `p/q`.
+- **Potential certificate** — an integer-valued function `h` on the constraint graph with `h[v] ≥ h[u] + q·bit(v) − p` on every edge; summing around a cycle bounds the density by `p/q`.
 - **Commutation** — the proposed formulation of #142 as the commutation of the three flows. A metaphor, not a theorem (FINDINGS GR54).
-- **O'Bryant `r_{k,D}`** — no `k`-term *polynomial* progression of degree at most `D`. **Not** the same object as `beta_k(D)`; the two coincide only at `D = 1` (FINDINGS MC09).
+- **O'Bryant `r_{k,D}`** — no `k`-term *polynomial* progression of degree at most `D`. **Not** the same object as `β_k(D)`; the two coincide only at `D = 1` (FINDINGS MC09).
 - **Seat** — one model lane with a charter, a report and a claim table. The merge is by claim graph, not by text merge.
 - **Tier** — `verified`, `computer-assisted`, `proof-checked`, `reported`, `derived`, `conjecture`, `speculation`, `paper-only`, `unverified`.
 - **Class** — one of the ten finding classes: bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot.
+
+## Additions (v0.17.0–v0.18.0, Edition 6.0)
+
+- **Rook-Placement SA / Følner dual** — non-overlapping affine progression coverings on multiplicative grids (e.g. `2^a 3^b` and `2^a 9^b`) proving exact `lim U_full(N)/N = 6/13`, `lim SA_2(H_4)/N = 21/34`, `lim SA_2(H_5)/N = 52/73`, and `8/21 ≤ SA_3(H_3)/N ≤ 8/19 < 6/13` (`SA2ExactLimit.lean`, `SA2ExactSixThirteenths.lean`, `RookFolnerSA.lean`).
+- **Lasserre / Boolean SoS hierarchy (`L_t`, `L_t^+`)** — degree-`2t` positive-semidefinite moment relaxation on `H_3(N)` or cyclic groups `ℤ/pℤ`. Proved strictly separated at level 3 vs level 2 on `ℤ_13` (`Lasserre3CyclicSOS.lean`) and unconditionally bounded below by `N^{2/3}/2` for all `N ≥ 1000` at level 2 (`lab/neon_spectral_sos/`).
+- **Avoider–Enforcer (`AE`)** — the misère dual of Maker–Breaker in which Avoider tries to avoid completing a `k`-AP while Enforcer tries to force one; exhibits a 0-axiom parity paradox on 3-APs (`lab/neon_spectral_sos/`).
+- **Finite-group capacity (`α_k(G)`)** — largest subset cardinality of a finite group `G` containing no `k` distinct elements in right progression `{a, ag, …, ag^{k−1}}`; kept distinct from interval density `α_k(N) = r_k(N)/N`.

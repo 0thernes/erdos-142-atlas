@@ -16,7 +16,7 @@ the diagram shows the structure and this table shows the size.
 | lean | 210 |
 | papers | 182 |
 | (root files) | 77 |
-| docs | 68 |
+| docs | 69 |
 | scripts | 65 |
 | seats | 50 |
 | mcode-lab | 48 |
@@ -34,4 +34,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **2788** |
+| **total** | **2789** |

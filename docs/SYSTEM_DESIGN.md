@@ -13,9 +13,9 @@ flowchart LR
   R --> L["lab/<br/>experiments, verifiers, tests,<br/>lab/sat/ CDCL+RUP+DRAT+LRAT, lab/z64_control/"]
   R --> S["seats/<br/>one findings file per seat,<br/>seats/opus/ holds the Opus seat projection"]
   R --> D["Seat dossiers<br/>grok-dossier/, neon4-dossier/,<br/>opus-dossier/, mcode-lab/, google-ai-search/"]
-  R --> P["papers/<br/>suite/ P1-P5, local-density/"]
+  R --> P["papers/<br/>suite/ P1-P5 (Ed 7.0), local-density/,<br/>four-pillar-frontier/, nonabelian_staircase/,<br/>affine-folner-chain/, exact-barriers-order64-saturation/"]
   R --> W["white-paper/<br/>academic edition, 10 formats plus ZIP"]
-  R --> LN["lean/<br/>Lake project: cutoffs, MaxCardBitFast48/HigherK,<br/>MakerBreaker3AP, Order64Abelian/Ext/LRAT, LeanLRAT,<br/>LratSoundness, RothEscape/D12/D13, SA1/PSD/SA2/Lasserre2"]
+  R --> LN["lean/ (325 files, 126 default targets, 5,619 thms)<br/>Cutoffs (D≤84/34/24/10), MaxCardBitFast48/49/HigherK,<br/>SA2ExactLimit/SixThirteenths, RookFolnerSA, Lasserre2/3,<br/>Order64AbelianComplete, Order64CommutatorStaircase,<br/>NonAbelianInfiniteAP4/Order32, AvoiderEnforcerOscillation,<br/>SaturationK4Exact, PrimeBaseSaturation, MakerBreaker3/4/5AP"]
   R --> SC["scripts/<br/>generators, gates, manifests,<br/>local-sync.ps1 / local-sync.sh"]
   R --> DOC["docs/<br/>standard documents, TERMINOLOGY.md, notation, ADRs,<br/>LEAN_INDEX.md, LEAN_FENCE.tsv"]
   R --> PR["Prior work kept in place<br/>erdos142-opus-computation/, erdos142-codex-computation/,<br/>research_notes/, tsotchke/"]
@@ -68,12 +68,12 @@ flowchart LR
     num["numerical SDP equalities<br/>Prop 5.14 (9 ≤ n ≤ 17 Clarabel)"]
     rk["finite r_k, f_{k,D}, s_3, Z_64"]
   end
-  fin --> core["core Lean, decide + kernel<br/>grok-dossier/lean-core/GrokFinite.lean<br/>lean/MakerBreaker3AP/4AP/5APFinal, Order64Abelian/Ext/LRAT, Exponent4GroupBound,<br/>Z4RankObstruction, OppositeRegime, MaxCardBitFast48, GrokMaxCardBitFast49, MaxCardHigherK, RothEscapeD12/13, K6RothEscape, RothEscapeCascade"]
+  fin --> core["core Lean, decide + kernel (126 default targets)<br/>grok-dossier/lean-core/GrokFinite.lean<br/>lean/MakerBreaker3AP/4AP/5APFinal/KAPMaster, ErdosSelfridgeKAP,<br/>AvoiderEnforcerTheory/K3AllN/Oscillation, Order64CommutatorStaircase,<br/>Order64AbelianComplete/Ext/LRAT, Exponent4GroupBound, Z4RankObstruction,<br/>NonAbelianInfiniteAP4, Extraspecial3APEscape, NonAbelianOrder16/32,<br/>OppositeRegime, SaturationK4Exact, PrimeBaseSaturation, SaturationEnergyGap,<br/>MaxCardBitFast48/49, MaxCardHigherK, RothEscapeD12/13, K6RothEscape, RothEscapeCascade"]
   str --> ml["Lean + Mathlib proofs (33 files in 5 waves)<br/>grok-dossier/lean-ci/proofs/ (incl. GrokConstants, GrokProp515,<br/>GrokSaturation, GrokThm517, GrokProp57) + lean/StrictPrefixReduction.lean"]
-  cert --> cpp["C++/ASM/Rust/Go/Zig verifiers & 5/6-kernel cutoff/H_5 Lean<br/>lab/cutoff52-64/, lab/cutoff65-84/, lab/cutoff27-34/, lab/cutoff5-25/, lab/zig_dflow_frontier/,<br/>lab/heisenberg_h5/, lab/z64_control/, lean/Cutoff52/65/69Plateau, Cutoff27Plateau, Cutoff5_25, HeisenbergH5, H5AffineCap"]
-  sa --> py["exact-rational Python verifiers<br/>lab/astra_sa_blocks/, lab/astra_psd_onset/, lab/astra_lasserre2/, lab/sa_hierarchy/"]
+  cert --> cpp["C++/ASM/Rust/Go/Zig verifiers & 5/6-kernel cutoff/H_5 Lean<br/>lab/cutoff52-64/, lab/cutoff65-84/, lab/cutoff27-34/, lab/cutoff5-25/, lab/zig_dflow_frontier/,<br/>lab/heisenberg_h5/, lab/z64_control/, lab/order64_lrat/, lab/nonabelian_atlas/,<br/>lean/Cutoff52/65/69Plateau, Cutoff27Plateau, Cutoff5_25, HeisenbergH5, H5AffineCap"]
+  sa --> py["exact-rational Python/Rust verifiers<br/>lab/astra_sa_blocks/, lab/astra_psd_onset/, lab/astra_lasserre2/,<br/>lab/sa_hierarchy/, lab/sa2_exact_limit/, lab/lasserre3_agl/"]
   sa --> ml
-  sa --> neon["zero-Mathlib SA/PSD/Lasserre kernel proofs<br/>lean/SheraliAdams1Certs, PSDSeparation, SA2DualSoundness, SAHierarchyBlindness,<br/>SheraliAdamsBarrier, SheraliAdamsHierarchyBarrier, SA2CertsKernel, SA2FullCerts, Lasserre2Cert"]
+  sa --> neon["zero-Mathlib SA/PSD/Lasserre kernel proofs<br/>lean/SheraliAdams1Certs, PSDSeparation, SA2DualSoundness, SAHierarchyBlindness,<br/>SheraliAdamsBarrier, SheraliAdamsHierarchyBarrier, SA2CertsKernel, SA2FullCerts,<br/>SA2ExactLimit, SA2ExactSixThirteenths, SAHierarchyExact, RookFolnerSA,<br/>Lasserre2Cert, Lasserre3CyclicSOS + lab/neon_spectral_sos/ (18 modules, 46 thms)"]
   num --> fp["Clarabel SDP numerics (L_2(8,10) in Lean; 17,19,23 in check.py)"]
   rk --> sat["SAT proofs: LeanLRAT + LratSoundness + cake_lpr + lab/sat/<br/>grok-dossier/lab/verified_sat/, neon4-dossier/sat/, lab/sat/"]
   core --> ci1["CI: grok-lean-core & lean/"]
@@ -120,10 +120,10 @@ The workflows run in parallel. Inside the Lean workflows, files compile in paral
 ```mermaid
 flowchart LR
   push["push / pull request"] --> ci["ci (informational)<br/>edition check, lab, cross-platform x3,<br/>Neon Lean kernel audit, release attestation"]
-  push --> core["grok-lean-core (required)<br/>elan cache; GrokFinite in parallel shards;<br/>tamper test; coverage table"]
+  push --> core["grok-lean-core (informational)<br/>elan cache; GrokFinite in parallel shards;<br/>tamper test; coverage table"]
   push --> mlib["grok-lean-mathlib (optional, path-filtered)<br/>33 files in 5 dependency waves (+ local per-n slices)<br/>one receipt per file and the expected tamper diagnostic"]
-  push --> pc["grok-papers-check (required)<br/>lint_text, check_numbers, no-sorry gate, coverage"]
-  push --> ng["grok-novelty-gate (required)<br/>registers, novelty gate, beta ladder replay"]
+  push --> pc["grok-papers-check (informational)<br/>lint_text, check_numbers, no-sorry gate, coverage"]
+  push --> ng["grok-novelty-gate (informational)<br/>registers, novelty gate, beta ladder replay"]
   push --> pg["pages<br/>rebuilds the site and the white-paper pack,<br/>assembles the artifact, deploys it"]
   push --> ct["grok-certs<br/>certificate inventory and dual-certificate replay"]
 ```

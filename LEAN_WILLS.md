@@ -1407,11 +1407,11 @@ side by side instead of one being merged away.
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
 | K1 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - no human has checked any argument - for the risk common-mode AI error in generators and verifiers |
-| K10 | risk | Papers | certain | reported | papers/suite/p5/src/05_risks.md | close the residual - owner actions AX01–AX04, AX09 - for the risk no signed tags, no DOI or archival identifier |
+| K10 | risk | Papers | certain | reported | papers/suite/p5/src/05_risks.md | close the residual - owner actions AX01–AX04, AX09 - for the risk no DOI or external archival identifier yet (unsigned tags are intentional per Build Standard R1 / Playbook v1.3 Finding 5) |
 | K2 | risk | Papers | H | reported | papers/suite/p5/src/05_risks.md | close the residual - MathSciNet/zbMATH not searched; six past failures - for the risk false novelty |
 | K3 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - Raghavan, Bloom–Sisask, Ergezer and Elsholtz–Roth (lower-bound constant, 30 Nov 2026) are preprints - for the risk unrefereed inputs |
 | K4 | risk | Papers | L | reported | papers/suite/p5/src/05_risks.md | keep as an accepted risk with no residual and re-check it if the mitigation changes |
-| K5 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - LC rows 87–92, abelian controls, $D=18$ lab value - for the risk single implementations |
+| K5 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - $D=18$ lab value and isolated numeric SDP runs (LC rows $N=87\text{--}100$ are now triple-verified and all 11/11 order-64 abelian groups are Lean + 345-LRAT verified) - for the risk single implementations |
 | K6 | risk | Papers | H | reported | papers/suite/p5/src/05_risks.md | close the residual - prose and secondary manifests are not fixed-point checked - for the risk shared-repository hazards (concurrent edits, drift of generated files) |
 | K7 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - mixed US Pacific / Manila headings - for the risk timestamp drift across time zones |
 | K8 | risk | Papers | M | reported | papers/suite/p5/src/05_risks.md | close the residual - C01–C08 and Neon C-ids collide (GR202) - for the risk id collisions across registers |
