@@ -1,6 +1,6 @@
-# Erdős #142 — The Joint Fixed Point (v0.19.10 / Edition 7.10)
+# Erdős #142 — The Joint Fixed Point (v0.19.11 / Edition 7.11)
 
-> A working research atlas of the open Erdős Problem #142: proving an asymptotic formula for $r_k(N)$, the largest $k$-AP-free subset of $\{1,\dots,N\}$. Erdős #142 remains open for every $k \ge 3$. This repository consolidates the 2026 frontier (Raghavan's $1/6$ upper exponent, 555tery's Lean-checked $2.219010$ and Elsholtz–Roth's reported $< 2.17035$ natural-log lower constants), records **668 findings** across ten classes and **181 bounds** across 80 zones and 88 portals, ships **126 default Lean 4.35.0 targets** (**325** `.lean` files across 4 Lake projects, **313** proved-tier files, **5,619** proved theorems, `411 + 43` audited axioms, 0 sorry / 0 custom axioms / 0 `native_decide`), **37 verified certificate inventory rows** (312 `cake_lpr` + 110 Verified-LRAT + 345 pure-RUP LRAT + `Order64_Z8xZ8_LRAT` + 30 `s_4` LRAT proofs), **272 unit tests** across 7 suites (`lab/tests`, `lab/sat`, `site`, `neon4-dossier/sat`, `lab/neon_spectral_sos`, `lab/affine_folner_suite`, `scripts/test_repo_checklist.py`), a five-volume AMS-LaTeX paper series (Edition 7.10), seven standalone AMS-LaTeX monographs, a 10-format A24 academic pack, and a live static site (**73/73 = 100.0%** Build Standard v1.2.0).
+> A working research atlas of the open Erdős Problem #142: proving an asymptotic formula for $r_k(N)$, the largest $k$-AP-free subset of $\{1,\dots,N\}$. Erdős #142 remains open for every $k \ge 3$. This repository consolidates the 2026 frontier (Raghavan's $1/6$ upper exponent, 555tery's Lean-checked $2.219010$ and Elsholtz–Roth's reported $< 2.17035$ natural-log lower constants), records **668 findings** across ten classes and **181 bounds** across 80 zones and 88 portals, ships **126 default Lean 4.35.0 targets** (**325** `.lean` files across 4 Lake projects, **313** proved-tier files, **5,619** proved theorems, `411 + 43` audited axioms, 0 sorry / 0 custom axioms / 0 `native_decide`), **37 verified certificate inventory rows** (312 `cake_lpr` + 110 Verified-LRAT + 345 pure-RUP LRAT + `Order64_Z8xZ8_LRAT` + 30 `s_4` LRAT proofs), **272 unit tests** across 7 suites (`lab/tests`, `lab/sat`, `site`, `neon4-dossier/sat`, `lab/neon_spectral_sos`, `lab/affine_folner_suite`, `scripts/test_repo_checklist.py`), a five-volume AMS-LaTeX paper series (Edition 7.11), seven standalone AMS-LaTeX monographs, a 10-format A24 academic pack, and a live static site (**73/73 = 100.0%** Build Standard v1.2.0).
 
 ## Canonical Entry Points
 
@@ -24,7 +24,7 @@
 
 ## Publications & Verification
 
-- [papers/suite/README.md](papers/suite/README.md): five-volume AMS-LaTeX working paper series (Edition 7.10: P1 Main White Paper, P2 Methods & Audit, P3 Navigator, P4 Atlas Maps & Charts, P5 Open Problems & Risk Register)
+- [papers/suite/README.md](papers/suite/README.md): five-volume AMS-LaTeX working paper series (Edition 7.11: P1 Main White Paper, P2 Methods & Audit, P3 Navigator, P4 Atlas Maps & Charts, P5 Open Problems & Risk Register)
 - [white-paper/INDEX.md](white-paper/INDEX.md): 10-format A24 academic pack (`ERDOS_142_ATLAS.{md,html,pdf,txt,csv,json,xml,xsd,yaml,xlsx,zip}`)
 - [site/index.html](site/index.html): live 8-page static research dossier (`site/build_site.py`, 26 tests)
 - [formalization.yaml](formalization.yaml): Palomar-compatible root formalization provenance, Lean trust base, and explicit scope limitations

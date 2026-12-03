@@ -187,5 +187,12 @@ class MonographIntegrityTests(unittest.TestCase):
             self.assertNotIn(r"\begin{table}[h!]", txt, f"{tex_rel}: fragile [h!] float specifier (use [ht])")
 
 
+    def test_12_zero_unverified_oeis_or_hallucinated_authors_in_registers(self):
+        for rel in ("scripts/gen_tables.py", "BOUND_ZOO.csv", "CLAIMS.md"):
+            txt = (ROOT / rel).read_text(encoding="utf-8")
+            for pat, reason in FORBIDDEN_BIB_PATTERNS[:3]:
+                self.assertIsNone(re.search(pat, txt), f"{rel}: forbidden register pattern ({reason})")
+
+
 if __name__ == "__main__":
     unittest.main()

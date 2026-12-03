@@ -4,6 +4,10 @@
 
 - Ongoing external venue submissions (Palomar Registry, Zenodo/OSF DOI, Software Heritage snapshot, independent human replication) and open mathematical fronts (Erdős #142, fixed-level Lasserre Q7, $r_3(212) \in \{43, 44\}$, $D = 85$).
 
+## v0.19.11 (Edition 7.11) — 2026-12-03
+
+- **Register `A381964` removal, `four-pillar-frontier/README.md` SHA-256 sync, zero-warning 7/7 monographs, AMS/US polish & 12-test CI guard (`U-57`, `H28`).** Removed residual unverified `OEIS A381964` from `scripts/gen_tables.py` (`FPB4`) and regenerated `BOUND_ZOO.csv` and `CLAIMS.md` (escaping `\lvert S\rvert` and `$s_4(1\text{--}22)$`/`$s_4(1\text{--}46)$`); synchronized `papers/four-pillar-frontier/README.md` to the exact live `four_pillar_frontier.pdf` byte count and SHA-256 digest and eliminated remaining hyperref PDF-string warnings (`\texorpdfstring`), fragile `[h!]` floats, deprecated `inputenc`, and UK `analogue` spellings across `chained_frontier`, `frontier_chain`, and `affine-folner-chain` (`77abd2ca`, `0` Overfull `\hbox`, `0` LaTeX/package warnings); braced all 6 `\mathcal{P}` tokens in `papers/suite/p1/src/05_thm.md`, standardized `renormalization` in `ATLAS.md`, expanded `lab/tests/test_monograph_integrity.py` to `12/12` permanent CI guards (`test_11`–`test_12`), and rebuilt Edition 7.11 P1–P5 PDFs, 10-format A24 pack, live 8-page site, Build Standard `73/73 = 100.0%`, and sealed SHA-256 manifests.
+
 ## v0.19.10 (Edition 7.10) — 2026-12-03
 
 - **Live GitHub Actions `ci` `lab` fixed-point repair (`scripts/make_standard_docs.py`, `AG19F2`, `U-56`).** Updated `STAMP = "2026-12-03"` so `python -B scripts/make_standard_docs.py --claims-and-data` reproduces `CLAIMS.md`, `lab/out/dedupe.json`, `lab/out/coverage.csv`, and `data/MANIFEST.sha256` with zero git diff.

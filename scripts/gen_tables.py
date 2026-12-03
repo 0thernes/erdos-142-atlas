@@ -459,7 +459,7 @@ BOUNDS.extend([
      "proof-checked", "lean/NonAbelianOrder16Atlas.lean; lean/NonAbelianOrder32Splitting.lean; lab/nonabelian_atlas/verify_nonabelian.rs; lab/nonabelian_atlas/asm_verify_order16.c; lab/nonabelian_atlas/verify_order32.zig; lab/nonabelian_atlas/order32_results.json; lab/out/four_pillar_six_kernel_receipt.txt; NW15B3; doi:10.1007/s10623-020-00769-0; priority: unverified"),
     ("FPB4", "Exact 4-AP saturation census s_4(1..46) & universal sqrt(N) vs sqrt(2N/3) saturation barriers (Q10)",
      "Universal: N ≤ |S|^2 for all k ≥ 4 vs 2N ≤ 3|S|^2 − |S| for k=3 (exact sqrt(3/2) factor); exact s_4(1..22) in Lean 4 + palindromic N=33 witness (|S|=11); exact s_4(1..46) = 1,2,3^3,4^2,5^2,6^2,7^5,8^6,9^3,10^2,11^6,12^6,13^6,14 (CaDiCaL LRAT N=4..33 in Zig)",
-     "Four-Pillar lane 2026-12-02; extending Csajbok-Nagy 2025 / OEIS A381964 saturation framework", "exact and lower",
+     "Four-Pillar lane 2026-12-02; extending Csajbók–Nagy 2025 saturation framework", "exact and lower",
      "5-independent-kernel zero-Mathlib Lean 4.35.0 proof (lean/SaturationK4Exact.lean: saturation_lower_sqrt_all_k_ge_4, saturation_k3_lower_all_N, exact_s4_1_to_22 via LeanLRAT, upper_s4_23_to_46, palindromic_maximal_s4_33 + 2 tamper controls; all 6 modules leanchecker/paranoid + con-leche/con-ron 2,877 decls + nanoda_bin 3,129 decls), corroborated by Zig 0.17.0 verify_s4.zig (46/46 maximal witnesses + 30/30 CaDiCaL LRAT proofs N=4..33, ~6.04M hints)",
      "proof-checked", "lean/SaturationK4Exact.lean; lean/SaturationK4Theory.lean; lab/saturation_k4/s4_exact.json; lab/saturation_k4/verify_s4.zig; lab/out/four_pillar_six_kernel_receipt.txt; arXiv:2401.06283; priority: unverified"),
 ])
