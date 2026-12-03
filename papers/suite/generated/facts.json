@@ -59,8 +59,8 @@
   "bound_zoo_rows": 181,
   "claim_evidence_claims": 39,
   "claim_evidence_lean_files": 92,
-  "commit": "13bb3ee8",
-  "commits": 714,
+  "commit": "84654628",
+  "commits": 719,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -275,6 +275,7 @@
    "v0.19.0",
    "v0.19.1",
    "v0.19.2",
+   "v0.19.3",
    "v0.3.5",
    "v0.3.6",
    "v0.3.7",
