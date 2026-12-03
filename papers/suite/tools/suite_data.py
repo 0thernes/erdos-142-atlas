@@ -357,8 +357,8 @@ s = ['digraph T { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodese
 nodes = {d["src"] for d in deps} | {d["dst"] for d in deps}
 NAMES = {"L5.1": "Lemma 5.1\\nexistence of beta_k(D)", "L5.2": "Lemma 5.2\\nstrict-prefix reduction", "T5.3": "Thm 5.3\\nsandwich", "T5.4": "Thm 5.4\\nfinite certificate", "T5.5": "Thm 5.5\\nno power law",
          "T5.6": "Thm 5.6\\ncertified ladder", "P5.7": "Prop 5.7\\nD=12 Roth escape", "P5.8": "Prop 5.8\\nratio r_3/r_m", "C5.9": "Cor 5.9\\nsome liminf r_j/r_(j+1) = 0", "T5.10": "Thm 5.10\\nSA_1 = 4N/7",
-         "T5.11": "Thm 5.11\\nfirst PSD separation", "L5.12": "Lemma 5.12\\nsubadditivity of U", "T5.13": "Thm 5.13\\nSA_2 < N/2 from 17", "P5.14": "Prop 5.14\\norder-2 Lasserre", "P5.15": "Prop 5.15\\nripple identity",
-         "P5.16": "Prop 5.16\\nopposite regime N<=2k", "T5.17": "Thm 5.17\\nsaturation", "T5.18": "Thm 5.18\\nlibrary bridge", "P5.19": "Prop 5.19\\ntautology", "P5.20": "Prop 5.20\\nfalse comment", "P5.21": "Prop 5.21\\nHeisenberg vs abelian", "P5.22": "Prop 5.22\\nMaker-Breaker"}
+         "T5.11": "Thm 5.11\\nfirst PSD separation", "L5.12": "Lemma 5.12\\nsubadditivity of U", "T5.13": "Thm 5.13\\nSA_2 = 6/13 & Rook-SA", "P5.14": "Prop 5.14\\nLasserre L_2 & L_3", "P5.15": "Prop 5.15\\nripple identity",
+         "P5.16": "Prop 5.16\\nopposite regime N<=2k", "T5.17": "Thm 5.17\\nsaturation", "T5.18": "Thm 5.18\\nlibrary bridge", "P5.19": "Prop 5.19\\ntautology", "P5.20": "Prop 5.20\\nrounding & error", "P5.21": "Prop 5.21\\nOrder-64 & non-abelian", "P5.22": "Prop 5.22\\nMB & AE games"}
 for n in sorted(nodes):
     ext = "(external)" in n or "(computed)" in n or "(kernel)" in n
     shape = "note" if "(external)" in n else ("cylinder" if "(computed)" in n else ("component" if "(kernel)" in n else ("octagon" if n.startswith("E") and "(" in n else "box")))
@@ -380,7 +380,7 @@ dot("fig_xref", "\n".join(s) + "}")
 lanes = [("Canonical atlas", ["ATLAS.md", "FINDINGS.tsv", "BOUND_ZOO.csv", "ZONES.csv", "PORTALS.csv", "CLAIMS.md", "lab/", "scripts/", "lean/", "docs/"]),
          ("Seat dossiers", ["grok-dossier/", "neon4-dossier/", "mcode-lab/", "opus-dossier/", "google-ai-search/", "seats/"]),
          ("Prior work kept in place", ["erdos142-codex-computation/", "erdos142-opus-computation/", "research_notes/", "reports/", "REPORT FROM ABLITERATED GLM 5.3.txt"]),
-         ("Papers", ["papers/suite/ (P1-P5)", "white-paper/ (Astra edition)", "papers/local-density/", "seats/astra-audit-white-paper/"]),
+         ("Papers", ["papers/suite/ (P1-P5)", "white-paper/ (Astra edition)", "papers/local-density/", "7 standalone AMS-LaTeX monographs", "seats/astra-audit-white-paper/"]),
          ("Standards and checks", ["repo-checklist/", "repo.yaml", ".github/workflows/", "evals/", "MANIFEST.sha256"])]
 s = ['digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4, nodesep=0.12]; node [fontsize=7.5, fontname="DejaVu Serif", shape=box]; edge [arrowsize=0.4];', '"0thernes/erdos-142-atlas" [shape=doubleoctagon];']
 for lane, items in lanes:
