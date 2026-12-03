@@ -191,6 +191,38 @@ class TestNeonSpectralSos(unittest.TestCase):
                 txt = p.read_text(encoding="utf-8", errors="ignore")
                 self.assertNotIn("0thernes llc", txt.lower(), f"Legal entity hygiene violation in {p.name}")
 
+    def test_10_axioms_txt_and_paper_v2_citation_integrity(self):
+        ax_path = RES / "AXIOMS.txt"
+        self.assertTrue(ax_path.exists(), "results/AXIOMS.txt missing")
+        ax_lines = [l.strip() for l in ax_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        self.assertEqual(len(ax_lines), 46)
+        allowed = {"propext", "Classical.choice", "Quot.sound"}
+        zero_ax = 0
+        for ln in ax_lines:
+            self.assertNotIn("sorryAx", ln)
+            self.assertNotIn("_native", ln)
+            self.assertNotIn("ofReduceBool", ln)
+            if "does not depend on any axioms" in ln:
+                zero_ax += 1
+            else:
+                m = re.search(r"depends on axioms: \[([^\]]*)\]", ln)
+                self.assertIsNotNone(m, f"Unexpected axiom line: {ln}")
+                used = {x.strip() for x in m.group(1).split(",") if x.strip()}
+                self.assertTrue(used.issubset(allowed), f"Disallowed axiom in: {ln}")
+        self.assertEqual(zero_ax, 8)
+
+        # Paper v2.0 citation integrity: every bibitem cited, zero undefined cites, verified authors
+        tex = (PAPER / "main.tex").read_text(encoding="utf-8")
+        bibs = set(re.findall(r"\\bibitem\{([^}]+)\}", tex))
+        cites = {k.strip() for m in re.findall(r"\\cite\{([^}]+)\}", tex) for k in m.split(",")}
+        self.assertGreaterEqual(len(bibs), 15)
+        self.assertEqual(bibs - cites, set(), "Uncited bibitems in main.tex")
+        self.assertEqual(cites - bibs, set(), "Undefined citations in main.tex")
+        self.assertIn("R.~Raghavan", tex)
+        self.assertIn("C.~Elsholtz and A.~Roth", tex)
+        self.assertNotIn("S.~Raghavan", tex)
+        self.assertNotIn("M.~Roth", tex)
+
 
 if __name__ == "__main__":
     unittest.main()

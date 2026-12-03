@@ -49,8 +49,10 @@ def _tex_to_html(expr: str) -> str:
     ]:
         s = s.replace(tok, " " if tok in (r"\;", r"\quad", r"\qquad", r"\ ") else "")
 
-    # Text / operator wrappers
-    s = re.sub(r"\\pmod\{([^{}]*)\}", r"(mod \1)", s)
+    # Text / operator wrappers (insert boundary space after a preceding control word like \cdot\text{scale})
+    s = re.sub(r"(\\[A-Za-z]+)(?=\\(?:mathrm|text|operatorname)\{)", r"\1 ", s)
+    s = re.sub(r"\\pmod\{([^{}]*)\}", r" (mod \1)", s)
+    s = re.sub(r"\\pmod\s+([A-Za-z0-9]+)", r" (mod \1)", s)
     s = re.sub(r"\\(?:mathrm|text|operatorname)\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\\mathbf\{([^{}]*)\}", r"<b>\1</b>", s)
     s = re.sub(r"\\tilde\{\\mathbb\{E\}\}", "Ẽ", s)
@@ -59,9 +61,12 @@ def _tex_to_html(expr: str) -> str:
     s = re.sub(r"\\mathbb\{Q\}", "ℚ", s)
     s = re.sub(r"\\mathbb\{R\}", "ℝ", s)
     s = re.sub(r"\\mathbb\{F\}", "𝔽", s)
+    s = re.sub(r"\\mathbb\{E\}", "𝔼", s)
     s = re.sub(r"\\mathcal\{E\}", "ℰ", s)
     s = re.sub(r"\\mathcal\{F\}", "ℱ", s)
     s = re.sub(r"\\mathcal\{G\}", "𝒢", s)
+    s = re.sub(r"\\mathcal\{H\}", "ℋ", s)
+    s = re.sub(r"\\mathcal\{L\}", "ℒ", s)
 
     # Clean grouping braces for thousands separators like 14{,}273 BEFORE \frac parsing
     s = s.replace("{,}", ",")
@@ -78,15 +83,18 @@ def _tex_to_html(expr: str) -> str:
         (r"\varepsilon", "ε"), (r"\epsilon", "ε"),
         (r"\limsup", "lim sup"), (r"\liminf", "lim inf"),
         (r"\setminus", "∖"), (r"\subseteq", "⊆"), (r"\implies", "⇒"),
+        (r"\coloneqq", "≔"), (r"\colon", ":"),
         (r"\approx", "≈"), (r"\succeq", "⪰"), (r"\mapsto", "↦"),
         (r"\lfloor", "⌊"), (r"\rfloor", "⌋"), (r"\lceil", "⌈"), (r"\rceil", "⌉"),
         (r"\langle", "⟨"), (r"\rangle", "⟩"),
         (r"\forall", "∀"), (r"\exists", "∃"), (r"\notin", "∉"),
         (r"\leftrightarrow", "↔"), (r"\partial", "∂"), (r"\oplus", "⊕"),
         (r"\varphi", "φ"), (r"\Omega", "Ω"), (r"\delta", "δ"), (r"\tau", "τ"),
-        (r"\land", "∧"), (r"\lor", "∨"),
+        (r"\land", "∧"), (r"\lor", "∨"), (r"\cup", "∪"), (r"\cap", "∩"),
         (r"\equiv", "≡"), (r"\times", "×"), (r"\Theta", "Θ"),
-        (r"\Delta", "Δ"), (r"\alpha", "α"), (r"\beta", "β"), (r"\dots", "…"),
+        (r"\Delta", "Δ"), (r"\alpha", "α"), (r"\beta", "β"),
+        (r"\ldots", "…"), (r"\dots", "…"), (r"\cdots", "⋯"),
+        (r"\star", "⋆"), (r"\rho", "ρ"), (r"\mid", "|"),
         (r"\cdot", "·"), (r"\text", ""), (r"\max", "max"), (r"\min", "min"),
         (r"\log", "log"), (r"\exp", "exp"),
         (r"\lim", "lim"), (r"\ln", "ln"), (r"\eta", "η"), (r"\top", "ᵀ"),
@@ -96,14 +104,17 @@ def _tex_to_html(expr: str) -> str:
         (r"\pm", "±"), (r"\pi", "π"), (r"\%", "%"), (r"\{", "{"), (r"\}", "}"),
     ]
     for old, new in repls:
-        s = s.replace(old, new)
+        if old.startswith("\\") and len(old) > 2 and old[1:].isalpha():
+            s = re.sub(re.escape(old) + r"(?![A-Za-z])", new, s)
+        else:
+            s = s.replace(old, new)
 
     # Braced superscripts / subscripts (two passes)
     for _ in range(3):
         s = re.sub(r"\^\{([^{}]+)\}", r"<sup>\1</sup>", s)
         s = re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", s)
     # Single-char superscripts / subscripts (including Greek & operators)
-    s = re.sub(r"\^([A-Za-z0-9\*'αβεηΔ⊕∂τΩφδ∞])", r"<sup>\1</sup>", s)
+    s = re.sub(r"\^([A-Za-z0-9\*⋆'αβεηΔ⊕∂τΩφδ∞±+-])", r"<sup>\1</sup>", s)
     s = re.sub(r"_([A-Za-z0-9αβεητΩφδ∞])", r"<sub>\1</sub>", s)
     # Clean grouping braces for thousands separators like 14{,}273
     s = s.replace("{,}", ",")
@@ -230,9 +241,10 @@ pre {
 pre code { background: none; padding: 0; font-size: inherit; }
 table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
   margin: 9px 0 12px 0;
-  font-size: 8.6pt;
+  font-size: 8.3pt;
   line-height: 1.32;
   break-inside: avoid;
 }
@@ -241,18 +253,23 @@ th {
   color: #ffffff;
   font-weight: 600;
   text-align: left;
-  padding: 5px 7px;
+  padding: 5px 6px;
   border: 1px solid #1b4965;
+  overflow-wrap: break-word;
 }
 td {
-  padding: 4.5px 7px;
+  padding: 4.5px 6px;
   border: 1px solid #cbd5e1;
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 tr:nth-child(even) td { background: #f8fafc; }
 .math {
   font-family: "Cambria Math", Georgia, serif;
   white-space: nowrap;
+}
+td .math, th .math {
+  white-space: normal;
 }
 .math-display {
   text-align: center;
@@ -341,7 +358,32 @@ def main() -> int:
     if res.returncode != 0 or not PDF_PATH.exists():
         print(f"Chrome PDF failed ({res.returncode}): {res.stderr}", file=sys.stderr)
         return 1
-    print(f"Wrote {PDF_PATH} ({PDF_PATH.stat().st_size:,} bytes)")
+    raw_size = PDF_PATH.stat().st_size
+
+    # Strip Chromium StructTreeRoot bloat and compress content streams so PDF stays well below A24 (5 MiB)
+    try:
+        from pypdf import PdfReader, PdfWriter
+
+        reader = PdfReader(str(PDF_PATH))
+        writer = PdfWriter()
+        for page in reader.pages:
+            writer.add_page(page)
+        for page in writer.pages:
+            page.compress_content_streams()
+        if reader.metadata:
+            writer.add_metadata(
+                {k: str(v) for k, v in reader.metadata.items() if isinstance(k, str) and v is not None}
+            )
+        tmp_pdf = PDF_PATH.with_suffix(".clean.pdf")
+        with tmp_pdf.open("wb") as fh:
+            writer.write(fh)
+        tmp_pdf.replace(PDF_PATH)
+        clean_size = PDF_PATH.stat().st_size
+        print(
+            f"Wrote {PDF_PATH} ({clean_size:,} bytes; stripped {raw_size - clean_size:,} bytes of Chromium StructTreeRoot bloat; pages={len(writer.pages)})"
+        )
+    except Exception as exc:
+        print(f"Wrote {PDF_PATH} ({raw_size:,} bytes; pypdf cleanup skipped: {exc})")
     return 0
 
 

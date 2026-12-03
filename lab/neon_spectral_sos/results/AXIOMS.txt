@@ -1,0 +1,46 @@
+'NeonSpectralSos.lasserre2_cyclic_ub_p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_exact_p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_cyclic_ub_p7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_exact_p7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_cyclic_ub_p11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_exact_p11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_cyclic_ub_p13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_exact_p13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_cyclic_ub_p17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_exact_p17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_cyclic_ub_p19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_exact_p19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_cyclic_ub_p23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_exact_p23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_cyclic_ub_p29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_exact_p29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_cyclic_ub_p31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_exact_p31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_cyclic_ub_p37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_exact_p37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_cyclic_ub_p41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_ub_p41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.cap3_cyclic_lb_p41' depends on axioms: [propext, Quot.sound]
+'NeonSpectralSos.integral_L2Interval_feasible' depends on axioms: [propext, Quot.sound]
+'NeonSpectralSos.biased_fourier_quad_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_bernoulli_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_interval_cubic_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.lasserre2_interval_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.Order64AndN104.A104_length' does not depend on any axioms
+'NeonSpectralSos.Order64AndN104.A104_palindromic' does not depend on any axioms
+'NeonSpectralSos.Order64AndN104.L14_palindromic' does not depend on any axioms
+'NeonSpectralSos.Order64AndN104.A104_no_3ap' depends on axioms: [propext]
+'NeonSpectralSos.Order64AndN104.n104_tail_logconcavity_failure' does not depend on any axioms
+'NeonSpectralSos.Order64AndN104.n105_tail_logconcavity_restored' does not depend on any axioms
+'NeonSpectralSos.Order64AndN104.h4_assoc' depends on axioms: [propext, Quot.sound]
+'NeonSpectralSos.Order64AndN104.h4_nonabelian' does not depend on any axioms
+'NeonSpectralSos.Order64AndN104.h4_exponent_gt_4' does not depend on any axioms
+'NeonSpectralSos.Order64AndN104.h4_exponent_dvd_8' does not depend on any axioms
+'NeonSpectralSos.Order64AndN104.witnessH4_32_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.Order64AndN104.witnessZ4_3_36_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.Order64AndN104.witnessZ2Z4Z8_32_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.ae3_nonmonotonic_paradox_avoider_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.ae3_nonmonotonic_paradox_enforcer_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.mb3_maker_first_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.mb3_breaker_first_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeonSpectralSos.mb4_maker_first_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

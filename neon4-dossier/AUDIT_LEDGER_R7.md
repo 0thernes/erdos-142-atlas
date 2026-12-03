@@ -239,3 +239,20 @@ Across three full hardening cycles inspecting all repository folders, Lean modul
   - *Status:* **HONESTLY LABELED.** Our compiled Eshkol exact-AD audit (`C59`) explicitly tags Elsholtz–Roth Theorem 1.2 as `paper-only` while contrasting it cleanly against the locally Lean-replayed 555tery constant (`2.219010`).
 - **`F57` [`hole` — Multi-Agent Shared Working Tree Integrity (`R7`)]: Concurrent co-worker commits and untracked work directories in the same repository risk accidental overwrite or dirty staging.**
   - *Status:* **PROTECTED.** Every edit and commit strictly respects Hard Rule `R7` (zero deletion or overwriting of prior seats' protected evidence or co-worker work directories; explicit selective staging of verified files only).
+
+---
+
+## 12. Wave 12 & `v2.0.0` Publication Hardening Pass (`F58`–`F62`, December 2, 2026)
+
+Auditing the standalone Wave 12 Spectral–SoS package (`lab/neon_spectral_sos/`, v2.0 preprint) and synchronizing `neon4-dossier/` against Build Standard v1.2.0 (`A01`–`A45`, `B01`–`B45`), Playbook v1.3, verified primary bibliography (`papers/suite/tools/refs_verified.json`), and Atlas `v0.19.0`:
+
+- **`F58` [`error` — Primary Bibliography Attribution in v1.0 `lab/neon_spectral_sos/paper/main.tex`]: Author initials/titles for `Raghavan2026` and `ElsholtzRoth2026` drifted from verified arXiv/Crossref metadata.**
+  - *Status:* **FIXED.** Quote-checked all `15` references against `papers/suite/tools/refs_verified.json` (`R. Raghavan`, *"Improved bounds for 3-progressions"*; `C. Elsholtz and A. Roth`, *"A tower of reducible sets and new lower bounds..."*) and locked citation integrity into `test_10_axioms_txt_and_paper_v2_citation_integrity`.
+- **`F59` [`error` — Axiom-Tier Overstatement in v1.0 `lab/neon_spectral_sos/` Documentation]: Prose labeled `PositionalGamesProofs` and Order-64 witness proofs as zero-axiom rather than standard 3-axiom `[propext, Classical.choice, Quot.sound]`.**
+  - *Status:* **FIXED.** Archived full verbatim output of `lake env lean VerifyAxioms.lean` in `lab/neon_spectral_sos/results/AXIOMS.txt` (`46/46` theorems: `8` `[]`, `1` `[propext]`, `3` `[propext, Quot.sound]`, `34` `[propext, Classical.choice, Quot.sound]`; `0` `sorryAx`/`_native`/custom axioms) and reconciled `main.tex`, `README.md`, `STATEMENT_FIDELITY.md`, and `CLAIMS.md` identically.
+- **`F60` [`issue` — Stale `v1.9.0 / Atlas v0.15.0` Open-Question Sync in `neon4-dossier/`]: Prior edition still listed `P5 Q6` (`[6/13, 1137/2423]`), $\alpha_4(\mathbb{Z}_8^2)$, $N_{\mathrm{MB2}}(4)$, all-$N$ $3$-AP AE, and Order-64 commutator deconfounding as open.**
+  - *Status:* **FIXED.** Upgraded `neon4-dossier/` (`README.md`, `NEON4_MASTER_DOSSIER.md`, `CLAIMS.md`, `NEON4_ERDOS142_WHITE_PAPER.{md,tex,html,pdf}`) to **`v2.0.0` (Atlas `v0.19.0`)**, preserving Waves 1–11 verbatim (`R7`), appending Wave 12 (`C62`–`C67`), and retiring every closed open-question entry.
+- **`F61` [`bug` — Chrome `StructTreeRoot` PDF Size Bloat Near `A24` (`5 MiB`) Ceiling]: `NEON4_ERDOS142_WHITE_PAPER.pdf` reached `4,889,168` bytes (`4.66 MiB`), leaving only `111 KB` headroom before violating Build Standard `A24`.**
+  - *Status:* **FIXED.** Integrated clean `pypdf.PdfWriter` page rewriting and content-stream compression inside `neon4-dossier/paper/render_paper.py`, stripping Chromium accessibility-tree bloat so the expanded `v2.0.0` PDF sits safely well below `5,000,000` bytes.
+- **`F62` [`gap` — Fixed-Level Order-2 Lasserre Linear-Density Barrier & Interval Gap Onset]: Wave 12 proves $L_2(H_3(N)) \ge \frac{1}{2} N^{2/3}$ ($\forall N \ge 1000$) and $\lfloor L_2(H_3(N)) \rfloor = r_3(N)$ for $14 \le N \le 29$; linear $\Omega(N)$ fixed-level SDP (`Q7`) and the smallest interval $N \ge 30$ with a floor-level gap remain genuinely open.**
+  - *Status:* **OPEN (HONESTLY PRESERVED).** Clearly delineated across both `lab/neon_spectral_sos/` and `neon4-dossier/` v2.0.0 preprints.
