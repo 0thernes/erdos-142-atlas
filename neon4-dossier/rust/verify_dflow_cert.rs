@@ -6,6 +6,7 @@
 //! Compile: rustc -O neon4-dossier/rust/verify_dflow_cert.rs -o .tmp/verify_dflow_cert_rs.exe
 #![forbid(unsafe_code)]
 
+use std::convert::TryInto;
 use std::env;
 use std::fs;
 use std::process;

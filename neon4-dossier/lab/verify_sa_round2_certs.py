@@ -152,7 +152,10 @@ def main() -> int:
         paths = [Path(f) for f in args.files]
     else:
         res_dir = Path(__file__).resolve().parent / "results"
-        paths = sorted(res_dir.glob("sa_round2_cert_N*.json"))
+        paths = sorted(
+            res_dir.glob("sa_round2_cert_*.json"),
+            key=lambda p: (int(json.loads(p.read_text(encoding="utf-8"))["n"]), p.name),
+        )
 
     if not paths:
         print("No certificate files found.", file=sys.stderr)

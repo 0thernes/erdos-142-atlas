@@ -77,7 +77,7 @@ no tracked file and is named with a count of zero.
 | `FORMALIZATION.md` | register | 1 | 26,921 | the formalisation audit: vacuity, bugs, statement status |
 | `FRONTIER.md` | evidence | 1 | 11,787 | the prior frontier note |
 | `GEMINI.md` | front-door | 1 | 13 | agent entry point for Gemini-family tools |
-| `Google AI Search Ideas.txt` | evidence | 1 | 377,166 | the raw owner-supplied research dump |
+| `Google AI Search Ideas.txt` | evidence | 1 | 373,523 | the raw owner-supplied research dump |
 | `HARDENING_LOG.md` | register | 1 | 9,629 | the record of hardening runs and issues |
 | `HYPOTHESES.md` | register | 1 | 11,769 | the hypotheses T1-T5, O-C1, D1/D2 and the conjectures |
 | `INDEX.md` | front-door | 1 | 7,190 | index of canonical files and their roles |
@@ -97,14 +97,14 @@ no tracked file and is named with a count of zero.
 | `RELEASE_MANIFEST.sha256` | config | 1 | 271,381 | the SHA-256 manifest of the release assets |
 | `RELEASE_v0.11.0.md` | archive | 1 | 2,046 | retained output or note without a current generator |
 | `REPLICATION.md` | front-door | 1 | 3,061 | how to reproduce the verification chain |
-| `REPORT FROM ABLITERATED GLM 5.3.txt` | evidence | 1 | 54,097 | the prior GLM atlas sweep |
+| `REPORT FROM ABLITERATED GLM 5.3.txt` | evidence | 1 | 53,564 | the prior GLM atlas sweep |
 | `RESEARCH_ROUTES.md` | evidence | 1 | 18,715 | the prior research routes note |
 | `REUSE.toml` | config | 1 | 1,192 | the REUSE licence-compliance metadata |
 | `ROADMAP.md` | front-door | 1 | 2,437 | now, next and later |
 | `SCALE_COMPARISON.md` | evidence | 1 | 10,934 | the prior scale-comparison note |
 | `SECURITY.md` | config | 1 | 790 | how to report a security issue |
 | `SELF_MODEL.md` | register | 1 | 6,098 | the three fixed points and the self-audit |
-| `SHA256SUMS.txt` | archive | 1 | 570 | retained output or note without a current generator |
+| `SHA256SUMS.txt` | archive | 1 | 564 | retained output or note without a current generator |
 | `SOURCES.md` | register | 1 | 10,530 | the source spine with dates, tiers and links |
 | `SUPPORT.md` | front-door | 1 | 987 | where to ask a question |
 | `THIRD_PARTY_NOTICES.md` | archive | 1 | 3,499 | retained output or note without a current generator |
@@ -115,14 +115,14 @@ no tracked file and is named with a count of zero.
 | `data` | register | 1 | 2,800 | the machine-readable registers and their manifests |
 | `docs` | front-door | 65 | 1,599,789 | architecture, methods, notation, verification and the research record |
 | `e2e-results.txt` | archive | 1 | 3,655 | retained output or note without a current generator |
-| `erdos142-codex-computation` | evidence | 6 | 43,790 | the verified finite-range certificates |
-| `erdos142-opus-computation` | evidence | 304 | 5,678,439 | another lane's code, data and certificates |
+| `erdos142-codex-computation` | evidence | 6 | 42,953 | the verified finite-range certificates |
+| `erdos142-opus-computation` | evidence | 304 | 5,611,252 | another lane's code, data and certificates |
 | `evals` | tooling | 1 | 2,578 | the regression evals, including citation integrity |
 | `examples` | evidence | 1 | 1,142 | worked examples kept for reference |
 | `google-ai-search` | evidence | 9 | 220,423 | the owner-supplied search dump and its fidelity table |
 | `grok-dossier` | evidence | 304 | 3,283,220 | another lane's dossier, certificates and Lean project |
 | `half-extension.png` | archive | 1 | 84,041 | retained output or note without a current generator |
-| `half_extension.json` | evidence | 1 | 48,052 | the output of the local-maxima experiment |
+| `half_extension.json` | evidence | 1 | 44,674 | the output of the local-maxima experiment |
 | `half_extension.py` | evidence | 1 | 5,652 | the local-maxima experiment generator |
 | `justfile` | tooling | 1 | 5,486 | the one-word command recipes |
 | `lab` | tooling | 488 | 19,074,443 | the computational lab: exact values, certificates and regression tests |
@@ -153,17 +153,17 @@ no tracked file and is named with a count of zero.
 
 Byte-identical files above 1 KiB are kept where each lane's copy carries
 its own provenance. The groups below are the largest; the tree holds
-2,717,914 redundant bytes in duplicated content.
+2,739,630 redundant bytes in duplicated content.
 
 | Group | Copies | Paths |
 |---|---:|---|
-| `edf5b8fbccf7` | 7 | `erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension.json`<br>`erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regen_timed.json`<br>`erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regenerated.json`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension.json`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension_regen.json`<br>`half_extension.json` |
+| `930767a4e29d` | 8 | `erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension.json`<br>`erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regen_timed.json`<br>`erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension_regenerated.json`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension.json`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension_regen.json`<br>`half_extension.json` |
+| `4accc4a03196` | 6 | `erdos142-codex-computation/certificates.json`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_generate/certificates.json`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_verify/certificates.json`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/certificates.json`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/certificates.json`<br>`mcode-lab/probe/certificates.json` |
 | `c1c95374f121` | 6 | `erdos142-codex-computation/finite_range.py`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_generate/finite_range.py`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_verify/finite_range.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/finite_range.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/finite_range.py`<br>`mcode-lab/probe/finite_range.py` |
 | `d7d11b6bb0fb` | 6 | `erdos142-opus-computation/cross_model_audit/copies/half_extension_run/half_extension.py`<br>`erdos142-opus-computation/cross_model_audit/copies/period19_run/half_extension.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/half_extension.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/half_extension.py`<br>`half_extension.py`<br>`mcode-lab/probe/half_extension.py` |
-| `d22686884a5c` | 5 | `erdos142-codex-computation/certificates.json`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_generate/certificates.json`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_verify/certificates.json`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_generate/certificates.json`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/certificates.json` |
+| `5b8ce2eadb65` | 4 | `erdos142-codex-computation/constraint_cores.json`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.json`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores.json`<br>`mcode-lab/probe/constraint_cores.json` |
 | `459b26be102f` | 4 | `erdos142-codex-computation/constraint_cores.py`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores.py`<br>`mcode-lab/probe/constraint_cores.py` |
 | `6285238d3db8` | 4 | `erdos142-opus-computation/cross_model_audit/copies/half_extension_run/verify_halves.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/verify_halves.py`<br>`mcode-lab/probe/verify_halves.py`<br>`verify_halves.py` |
-| `48d3029b7204` | 3 | `erdos142-codex-computation/constraint_cores.json`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_verify/constraint_cores.json`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/constraint_cores.json` |
 | `ab482bff27f2` | 3 | `erdos142-codex-computation/critical_orbit.py`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_verify/critical_orbit.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_orbit.py` |
 | `823b34d66c10` | 3 | `erdos142-opus-computation/cross_model_audit/copies/period19_run/period19.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/period19.py`<br>`period19.py` |
 | `6efd1e6a5cb9` | 3 | `erdos142-opus-computation/cross_model_audit/oeis_downloads/b003002.txt`<br>`grok-dossier/lab/bA003002.txt`<br>`opus-dossier/data/b003002.txt` |
