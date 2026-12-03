@@ -24,12 +24,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 301 |
-| Lake projects | 4 |
+| `.lean` files indexed | 209 |
+| Lake projects | 3 |
 | Files in no Lake project | 38 |
-| `theorem` + `lemma` declarations | 5399 |
-| Files with at least one real `sorry` | 8 |
-| Real `sorry` occurrences | 64 |
+| `theorem` + `lemma` declarations | 3601 |
+| Files with at least one real `sorry` | 7 |
+| Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 37 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
@@ -42,8 +42,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | Project | Toolchain | Mathlib | Files | Declarations | `sorry` |
 | --- | --- | --- | --- | --- | --- |
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
-| `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | no | 23 | 412 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 189 | 3816 | 3 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 120 | 2430 | 1 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 18 | 220 | 0 |
 | _(no Lake project)_ | _(none)_ | yes | 38 | 443 | 61 |
 
@@ -88,29 +87,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `grok-dossier/lean-ci/proofs/GrokThm517.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 42 | 0 | yes | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokThm55.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 3 | 0 | no | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokU.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 78 | 0 | yes | in project dir; not a declared lake target |
-| `lab/neon_spectral_sos/lean/Challenge.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
-| `lab/neon_spectral_sos/lean/NegativeTamperTest.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2BernoulliBarrier.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 106 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2Certs23.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2Certs29.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2Certs31.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2Certs37.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2Certs41.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2CertsA.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 20 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2CertsB.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2CyclicCore.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 79 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2CyclicFast.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 21 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2CyclicRowMerge.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2CyclicStream.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 18 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2CyclicTree.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2CyclicWitness.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 13 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/Order64AndN104.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 30 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/PositionalGames.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 28 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/PositionalGamesDag.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/NeonSpectralSos/PositionalGamesProofs.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 18 | 0 | no | lake target (lean_lib NeonSpectralSos) |
-| `lab/neon_spectral_sos/lean/Solution.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Solution) |
-| `lab/neon_spectral_sos/lean/VerifyAxioms.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
 | `lab/atlas_review_20261130/CutoffDensity.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib CutoffDensity) |
 | `lab/cutoff22-23-55/Cutoff22Replay.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_exe cutoff22_replay) |
 | `lab/cutoff22-future/BlockInduction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib BlockInduction) |
@@ -192,24 +168,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/MaxCardR6Ext.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib MaxCardR6Ext) |
 | `lean/NegativeTamperNeon4.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | in project dir; not a declared lake target |
 | `lean/NegativeTamperTest.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | in project dir; not a declared lake target |
-| `lean/NonAbelianInfiniteAP4.lean` | `lean` | `leanprover/lean4:v4.35.0` | 50 | 2 | no | in project dir; not a declared lake target |
-| `lean/NonAbelianOrder16Atlas.lean` | `lean` | `leanprover/lean4:v4.35.0` | 32 | 0 | no | in project dir; not a declared lake target |
-| `lean/NonAbelianOrder16Defs.lean` | `lean` | `leanprover/lean4:v4.35.0` | 67 | 0 | no | in project dir; not a declared lake target |
-| `lean/NonAbelianOrder16PartA.lean` | `lean` | `leanprover/lean4:v4.35.0` | 27 | 0 | no | in project dir; not a declared lake target |
-| `lean/NonAbelianOrder32CertsA.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | in project dir; not a declared lake target |
-| `lean/NonAbelianOrder32CertsB.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | in project dir; not a declared lake target |
-| `lean/NonAbelianOrder32CertsC.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | in project dir; not a declared lake target |
-| `lean/NonAbelianOrder32Defs.lean` | `lean` | `leanprover/lean4:v4.35.0` | 57 | 0 | no | in project dir; not a declared lake target |
-| `lean/NonAbelianOrder32Splitting.lean` | `lean` | `leanprover/lean4:v4.35.0` | 21 | 0 | no | in project dir; not a declared lake target |
 | `lean/OppositeRegime.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib OppositeRegime) |
 | `lean/Order64Abelian.lean` | `lean` | `leanprover/lean4:v4.35.0` | 58 | 0 | no | lake target (lean_lib Order64Abelian) |
-| `lean/Order64AbelianComplete.lean` | `lean` | `leanprover/lean4:v4.35.0` | 76 | 0 | no | lake target (lean_lib Order64AbelianComplete) |
 | `lean/Order64AbelianExt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 111 | 0 | no | lake target (lean_lib Order64AbelianExt) |
 | `lean/Order64LRAT.lean` | `lean` | `leanprover/lean4:v4.35.0` | 42 | 0 | no | lake target (lean_lib Order64LRAT) |
 | `lean/PSDSeparation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 39 | 0 | no | lake target (lean_lib PSDSeparation) |
 | `lean/PSDSeparationTheory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib PSDSeparationTheory) |
 | `lean/ProgressionClauses.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib ProgressionClauses) |
-| `lean/RookFolnerSA.lean` | `lean` | `leanprover/lean4:v4.35.0` | 102 | 0 | no | in project dir; not a declared lake target |
 | `lean/RothEscape.lean` | `lean` | `leanprover/lean4:v4.35.0` | 48 | 0 | no | lake target (lean_lib RothEscape) |
 | `lean/RothEscapeCascade.lean` | `lean` | `leanprover/lean4:v4.35.0` | 44 | 0 | no | lake target (lean_lib RothEscapeCascade) |
 | `lean/RothEscapeD12.lean` | `lean` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib RothEscapeD12) |
@@ -301,13 +266,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Every real `sorry`
 
-64 real `sorry` occurrence(s) in 8 file(s). Every one is listed below with its line number and the declaration that encloses it.
+62 real `sorry` occurrence(s) in 7 file(s). Every one is listed below with its line number and the declaration that encloses it.
 
 | File | Line | Enclosing declaration | Recorded axiom status |
 | --- | --- | --- | --- |
 | `lean/Erdos142Patched.lean` | 160 | `theorem` `Erdos142Patched.erdos_142_patched` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `lab/cloud_replay_20261201/out/logs/VerifyAxioms.log`)_ |
-| `lean/NonAbelianInfiniteAP4.lean` | 1669 | `theorem` `NonAbelianInfiniteAP4.anti_upper_Z32` | _not recorded by the repository_ |
-| `lean/NonAbelianInfiniteAP4.lean` | 1670 | `theorem` `NonAbelianInfiniteAP4.anti_upper_Z32` | _not recorded by the repository_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 82 | `theorem` `FV142V.window_three_refereed` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt`)_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 93 | `theorem` `FV142V.window_three_of_raghavan` | _not recorded by the repository_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 99 | `theorem` `FV142V.limsup_rankin` | _not recorded by the repository_ |
@@ -434,6 +397,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 301 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 209 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

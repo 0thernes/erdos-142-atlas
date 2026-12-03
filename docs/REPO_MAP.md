@@ -81,7 +81,7 @@ no tracked file and is named with a count of zero.
 | `HARDENING_LOG.md` | register | 1 | 9,629 | the record of hardening runs and issues |
 | `HYPOTHESES.md` | register | 1 | 11,978 | the hypotheses T1-T5, O-C1, D1/D2 and the conjectures |
 | `INDEX.md` | front-door | 1 | 7,190 | index of canonical files and their roles |
-| `LEAN_WILLS.md` | generated | 1 | 862,813 | the disposition ledger: a lean will for every open item |
+| `LEAN_WILLS.md` | generated | 1 | 867,222 | the disposition ledger: a lean will for every open item |
 | `LICENSE` | config | 1 | 11,358 | the Apache-2.0 licence for the whole repository |
 | `LICENSES` | config | 1 | 149 | the licence texts of vendored material |
 | `LIMITATIONS.md` | front-door | 1 | 3,307 | what the atlas does not claim |
@@ -113,14 +113,14 @@ no tracked file and is named with a count of zero.
 | `_site` | scratch | 0 | 0 | the generated Pages build output; git-ignored, rebuilt by the site build |
 | `build_report.py` | evidence | 1 | 3,297 | the generator of the prior PDF report |
 | `data` | register | 1 | 2,800 | the machine-readable registers and their manifests |
-| `docs` | front-door | 65 | 1,591,778 | architecture, methods, notation, verification and the research record |
+| `docs` | front-door | 65 | 1,581,730 | architecture, methods, notation, verification and the research record |
 | `e2e-results.txt` | archive | 1 | 3,655 | retained output or note without a current generator |
 | `erdos142-codex-computation` | evidence | 6 | 42,953 | the verified finite-range certificates |
 | `erdos142-opus-computation` | evidence | 304 | 5,611,252 | another lane's code, data and certificates |
 | `evals` | tooling | 1 | 2,578 | the regression evals, including citation integrity |
 | `examples` | evidence | 1 | 1,142 | worked examples kept for reference |
 | `google-ai-search` | evidence | 9 | 219,725 | the owner-supplied search dump and its fidelity table |
-| `grok-dossier` | evidence | 304 | 3,285,388 | another lane's dossier, certificates and Lean project |
+| `grok-dossier` | evidence | 304 | 3,285,389 | another lane's dossier, certificates and Lean project |
 | `half-extension.png` | archive | 1 | 84,041 | retained output or note without a current generator |
 | `half_extension.json` | evidence | 1 | 44,674 | the output of the local-maxima experiment |
 | `half_extension.py` | evidence | 1 | 5,652 | the local-maxima experiment generator |
@@ -134,16 +134,16 @@ no tracked file and is named with a count of zero.
 | `papers` | publication | 168 | 6,541,891 | the five-paper suite and the local-density paper |
 | `period19.py` | evidence | 1 | 1,989 | the exhaustive period check at cutoff 19 |
 | `plot_halves.py` | evidence | 1 | 2,266 | the figure generator |
-| `repo-checklist` | config | 11 | 282,732 | the Build Standard audit and its item-level results |
+| `repo-checklist` | config | 11 | 282,666 | the Build Standard audit and its item-level results |
 | `repo-standard.schema.json` | config | 1 | 5,417 | the schema of the declarations above |
 | `repo.yaml` | config | 1 | 9,428 | the Build Standard declarations |
 | `reports` | evidence | 1 | 283,878 | the long-form reports of the contributing lanes |
 | `requirements.lock` | config | 1 | 24,027 | the hash-locked dependency set |
 | `requirements.txt` | config | 1 | 969 | the pinned build and audit dependencies |
 | `research_notes` | evidence | 343 | 18,120,245 | the research notes of another lane, kept as written |
-| `scripts` | tooling | 65 | 895,156 | the generators, checkers and audit scripts |
+| `scripts` | tooling | 65 | 896,041 | the generators, checkers and audit scripts |
 | `seats` | seat | 49 | 2,062,343 | one charter and report per contributing lane |
-| `site` | site | 21 | 1,411,939 | the GitHub Pages sources for the research dossier |
+| `site` | site | 21 | 1,411,933 | the GitHub Pages sources for the research dossier |
 | `tsotchke` | evidence | 33 | 545,536 | a vendored third-party tree, mapped but not modified |
 | `tsotchke_repos.py` | tooling | 1 | 632 | the script that maps the vendored third-party repositories |
 | `verify_halves.py` | evidence | 1 | 3,362 | the independent verifier of that experiment |
