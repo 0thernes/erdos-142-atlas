@@ -1,6 +1,6 @@
 # Open Problems, Errata and Risk Register for Erdős #142 and Its Atlas: A Research Agenda
 
-*Erdős #142 Atlas paper series, P5 (atlas release v0.17.1)*
+*Erdős #142 Atlas paper series, P5 (atlas release v0.17.2)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** Everything that is still open, wrong or risky, written as a research agenda: open mathematical questions with what is known, every erratum with its status, every conflict between seats with its decision, and the risks to the evidence. Nothing here is hidden or closed by fiat.
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.17.1: 33 sweep items, 34 consolidated errata, 53 distinct conflicts, 652 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.17.2: 33 sweep items, 34 consolidated errata, 53 distinct conflicts, 652 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -105,7 +105,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/9a92cc98435b9d244ce5bfa90ed61d8dc8dd70d5/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/f56289e42c99f51bbeba2341ed5a3af763717bba/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -348,27 +348,28 @@ individual proof and verification labels.
 
 # References
 
-<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="refs" class="references csl-bib-body hanging-indent"
+entry-spacing="0">
 
 <div id="ref-bloomsisask2023b" class="csl-entry">
 
-Bloom, Thomas F., and Olof Sisask. 2023. *An Improvement to the
-Kelley–Meka Bounds on Three-Term Arithmetic Progressions*.
+Bloom, Thomas F., and Olof Sisask. 2023. “An Improvement to the
+Kelley–Meka Bounds on Three-Term Arithmetic Progressions.”
 
 </div>
 
 <div id="ref-ergezer2026" class="csl-entry">
 
-Ergezer, Mehmet. 2026. *Witness-Split + Window-Cardinality Refinement
+Ergezer, Mehmet. 2026. “Witness-Split + Window-Cardinality Refinement
 for $`r_3(N)`$: Architecture, Empirical Results, and a Structural Hard
-Pocket*.
+Pocket.”
 
 </div>
 
 <div id="ref-kelleymeka2023" class="csl-entry">
 
 Kelley, Zander, and Raghu Meka. 2023. “Strong Bounds for
-3-Progressions.” *2023 IEEE 64th Annual Symposium on Foundations of
+3-Progressions.” In *2023 IEEE 64th Annual Symposium on Foundations of
 Computer Science (FOCS)*, 933–73.
 <https://doi.org/10.1109/FOCS57990.2023.00059>.
 
@@ -376,7 +377,7 @@ Computer Science (FOCS)*, 933–73.
 
 <div id="ref-raghavan2026" class="csl-entry">
 
-Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
+Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
 
 </div>
 
@@ -385,31 +386,31 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`9a92cc98435b9d244ce5bfa90ed61d8dc8dd70d5`. The source commit identifies
+`f56289e42c99f51bbeba2341ed5a3af763717bba`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
 
-- `grok-dossier/open_issues_sweep.tsv`\
+- `grok-dossier/open_issues_sweep.tsv`  
   `d15720b82848461f94680ce3119e413bb28d6614f5a62707bf3ca848ff6b5934`
-- `grok-dossier/errata_status.tsv`\
+- `grok-dossier/errata_status.tsv`  
   `ca9a45b036a986990ab386fcfc9d39108c2b737eed338f0cf5732dd8827e27cd`
-- `grok-dossier/alex_only.tsv`\
+- `grok-dossier/alex_only.tsv`  
   `e36af10beed9e69c1b027dc01ba9b58d3f3c6c103ef9abadce2d521d6132eaf7`
-- `grok-dossier/resolutions.tsv`\
+- `grok-dossier/resolutions.tsv`  
   `17f8ee1442202d1af46451d462ab178383e82d9c8303e6b2b22cf3f9e021cc32`
-- `seats/CONFLICTS.tsv`\
+- `seats/CONFLICTS.tsv`  
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
-- `FINDINGS.tsv`\
+- `FINDINGS.tsv`  
   `932bb88234b0f607b525adb368728adf378b9054e45c16719f687f5e2ff076d0`
 
 **Generators.**
 
-- `grok-dossier/tools/make_open_issues.py`\
+- `grok-dossier/tools/make_open_issues.py`  
   `98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159`
-- `papers/suite/tools/suite_data.py`\
+- `papers/suite/tools/suite_data.py`  
   `1ee0f4115864e33b293d769c7484096188061766cb84b79a1297070663bb9201`
 
-**Build environment.** `pandoc 3.9`, `Tectonic 0.17.0`,
+**Build environment.** `pandoc 3.6.4`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.

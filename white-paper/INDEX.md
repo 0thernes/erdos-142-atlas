@@ -1,25 +1,25 @@
 # Erdős #142 white-paper pack
 
-Version 0.17.1 · 2026-12-02 · 652 findings and 169 bounds.
+Version 0.17.2 · 2026-12-02 · 652 findings and 169 bounds.
 
-Research input revision `9a92cc98435b9d244ce5bfa90ed61d8dc8dd70d5`.
+Research input revision `f56289e42c99f51bbeba2341ed5a3af763717bba`.
 
-The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. For three-term cutoffs, exact densities now reach **D = 84** (`2/7` at 27, `3/13` through 39–51, `14/65` through 52–64, `14/69` through 65–68, and `1/5` through 69–84), contributing **118 additional exact entries** across `k = 3..6` beyond Raff–Zeilberger 2009 alongside TI-dual Q6 `[6/13, 1137/2423]`, all-$N$ Maker–Breaker `k = 3,4` and `M_MF(5) = 28`, and quadruple-verified `N = 104` Q9 log-concavity failure. [Frontier addendum](https://github.com/0thernes/erdos-142-atlas/blob/9a92cc98435b9d244ce5bfa90ed61d8dc8dd70d5/papers/suite/FRONTIER-ADDENDUM.md) · [D=69..84 Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/9a92cc98435b9d244ce5bfa90ed61d8dc8dd70d5/lean/Cutoff69Plateau.lean) · [Cutoff 39–51 proof](https://github.com/0thernes/erdos-142-atlas/blob/9a92cc98435b9d244ce5bfa90ed61d8dc8dd70d5/lab/astra_prefix_crosscheck/cutoff39.md)
+The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. For three-term cutoffs, exact densities now reach **D = 84** (`2/7` at 27, `3/13` through 39–51, `14/65` through 52–64, `14/69` through 65–68, and `1/5` through 69–84), contributing **118 additional exact entries** across `k = 3..6` beyond Raff–Zeilberger 2009 alongside **exact zero-gap Q6 `lim UFull(N)/N = 6/13`** (`SA2ExactLimit.lean`), exact all-$k$ `SA₁` (`SAHierarchyExact.lean`), `Q10` saturation energy gap (`SaturationEnergyGap.lean`), extraspecial 2-group escape & 14-group order-16 atlas, dual all-$N$ Maker–Breaker `k = 3,4` and `M_MF(5) = 28`, and quadruple-verified `N = 104` Q9 log-concavity failure (`105` default Lean targets, `4,027` proved theorems). [Frontier addendum](https://github.com/0thernes/erdos-142-atlas/blob/f56289e42c99f51bbeba2341ed5a3af763717bba/papers/suite/FRONTIER-ADDENDUM.md) · [Exact Q6 = 6/13 Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/f56289e42c99f51bbeba2341ed5a3af763717bba/lean/SA2ExactLimit.lean) · [D=69..84 Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/f56289e42c99f51bbeba2341ed5a3af763717bba/lean/Cutoff69Plateau.lean)
 
-Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/9a92cc98435b9d244ce5bfa90ed61d8dc8dd70d5/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/9a92cc98435b9d244ce5bfa90ed61d8dc8dd70d5/BOUND_ZOO.csv)
+Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/f56289e42c99f51bbeba2341ed5a3af763717bba/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/f56289e42c99f51bbeba2341ed5a3af763717bba/BOUND_ZOO.csv)
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
 | [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 316,818 | `3335350690d7de24` |
-| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 665,002 | `195578282995e49c` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 897,976 | `3a74eecb8dfe7a4d` |
-| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 383,608 | `773fc24da38f2e0a` |
-| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 1,640,889 | `ea4fcc4cf50a68b8` |
-| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 376,561 | `3caa0c3f6acb2d19` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 1,232,474 | `fdfd2fde3abf1378` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 891,240 | `ac92133a7f4954d4` |
+| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 671,919 | `2c8a9ad2567c309c` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 900,248 | `e62e0f1b44a1ccb6` |
+| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 385,856 | `526163a20d21d74e` |
+| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 1,655,067 | `3af0f10003f27c20` |
+| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 378,747 | `7dc6a64ebb2d3df9` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 1,234,712 | `90a91e53df79c197` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 893,478 | `a1df891a2a814240` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 852,869 | `30853791791dbbaa` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 855,202 | `af61702278435f32` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 
