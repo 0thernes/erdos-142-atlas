@@ -27,6 +27,8 @@ A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`
 - [TERMINOLOGY.md](TERMINOLOGY.md) — canonical objects, logarithm bases, sharp constants, algorithms, proof kernels, colliding terms, diacritics and LaTeX rules
 - [CHECKLIST_AUDIT.md](CHECKLIST_AUDIT.md) — live dual audit against Build Standard v1.2.0 (73/73) and Defensible Independent AI Research Playbook v1.3 (43 items)
 - [PLAYBOOK_V13_COMPLIANCE.md](PLAYBOOK_V13_COMPLIANCE.md) — full item-by-item 43-row Playbook v1.3 Gold Standard Release Checklist and 10-pass review scorecard (`v0.19.9`, Edition 7.9)
+- [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md) — theorem-by-theorem Lean 4 statement fidelity, tamper controls, axiom classes, and explicit non-claims across all 4 Lake projects (paired with [formalization.yaml](../formalization.yaml))
+- [ALGORITHMS_AND_COMPLEXITY.md](ALGORITHMS_AND_COMPLEXITY.md) — algorithms, data structures, proof encodings, and complexity bounds across 6 implementation languages
 - [glossary.md](glossary.md) — notation and terms
 - [NOTATION.md](NOTATION.md) — symbols, glyphs, LaTeX operators and claim language
 - [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) — Mermaid architecture, data-pipeline, Lean-coverage, entity and CI diagrams

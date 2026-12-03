@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: Apache-2.0
+# Palomar-compatible formalization provenance & trust-base disclosure
+# Playbook v1.3 §8 #9 / Gemini 6-Layer Verification Stack Layer 2
+schema: palomar-formalization-v1
+package: erdos-142-atlas
+version: "0.19.9"
+edition: "Edition 7.9"
+date: "2026-12-03"
+repository: "https://github.com/0thernes/erdos-142-atlas"
+homepage: "https://0thernes.github.io/erdos-142-atlas/"
+problem_reference: "https://www.erdosproblems.com/142"
+problem_status: "OPEN — no asymptotic formula or order of magnitude for r_k(N) is claimed."
+review_status: "Working research atlas; AI-assisted; not human peer-reviewed."
+
+author:
+  name: "Alexander S. Donahue"
+  alias: "0thernes"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent researcher, Spokane, WA, USA"
+  role: "Problem selection, direction, repository maintenance, release governance"
+
+license:
+  repository: "Apache-2.0"
+  oeis_data: "CC-BY-SA-4.0"
+  build_standard: "CC-BY-4.0"
+
+lean_projects:
+  - path: "lean/"
+    toolchain: "leanprover/lean4:v4.35.0"
+    dependencies: []
+    default_targets: 126
+    lean_lib_targets: 201
+    axiom_audit_files:
+      - "lean/VerifyFiniteAxioms.lean"
+      - "lean/VerifyStaircaseAxioms.lean"
+    negative_tamper_files:
+      - "lean/NegativeTamperTest.lean"
+  - path: "lab/neon_spectral_sos/lean/"
+    toolchain: "leanprover/lean4:v4.35.0"
+    dependencies: []
+    challenge_file: "lab/neon_spectral_sos/lean/Challenge.lean"
+    solution_file: "lab/neon_spectral_sos/lean/Solution.lean"
+    comparator_config: "lab/neon_spectral_sos/lean/comparator.json"
+    statement_fidelity_file: "lab/neon_spectral_sos/lean/STATEMENT_FIDELITY.md"
+  - path: "neon4-dossier/lean/"
+    toolchain: "leanprover/lean4:v4.35.0"
+    dependencies: []
+    axiom_audit_files:
+      - "neon4-dossier/lean/VerifyAxioms.lean"
+    negative_tamper_files:
+      - "neon4-dossier/lean/NegativeTamperTest.lean"
+  - path: "grok-dossier/lean-ci/"
+    toolchain: "leanprover/lean4:v4.33.1"
+    dependencies:
+      - "mathlib (pinned in grok-dossier/lean-ci/lake-manifest.json)"
+    negative_tamper_files:
+      - "grok-dossier/lean-ci/proofs/TamperMustFail.lean"
+
+corpus_metrics:
+  tracked_lean_files: 325
+  proved_tier_files: 313
+  proved_tier_theorems: 5619
+  fenced_open_draft_files: 8
+  proved_tier_sorries: 0
+  proved_tier_custom_axioms: 0
+  proved_tier_admits: 0
+  proved_tier_native_decide: 0
+  audited_axioms_root: 454
+  fence_audit_script: "scripts/lean_sorry_fence_audit.py"
+  statement_fidelity_table: "docs/STATEMENT_FIDELITY.md"
+  algorithms_reference: "docs/ALGORITHMS_AND_COMPLEXITY.md"
+  coverage_table: "grok-dossier/lean-coverage/COVERAGE.md"
+
+allowed_axioms:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+
+forbidden_tokens_in_proved_tier:
+  - "sorry"
+  - "sorryAx"
+  - "admit"
+  - "axiom"
+  - "native_decide"
+  - "Lean.ofReduceBool"
+  - "Lean.trustCompiler"
+
+kernels_and_checkers:
+  - "lean 4.35.0 (lake build --wfail / -DwarningAsError=true)"
+  - "leanchecker --fresh"
+  - "leanchecker-paranoid --fresh"
+  - "con-leche --verified (via leanexport)"
+  - "con-ron --verified (via leanexport)"
+  - "nanoda_bin (via leanexport)"
+  - "Mathlib Lean 4.33.1 (grok-dossier/lean-ci/)"
+  - "drat-trim -> LRAT -> HOL4-verified cake_lpr (312 interval proofs)"
+  - "Zero-Mathlib Lean 4.35.0 LRAT checkers (LratSoundness, LeanLRAT, Order64N8Engine, Staircase64SplitEngine)"
+
+ai_provenance:
+  disclosure: "Substantial drafting, proof engineering, certificate generation, and verification scripting were produced by multiple AI model seats under maintainer direction; no AI system is listed as an author."
+  recorded_lanes:
+    - "Grok / Grok Bot"
+    - "Astra (GPT)"
+    - "Neon (Gemini)"
+    - "Opus (Claude)"
+    - "Fable"
+    - "OpenCode Go / GLM"
+    - "MiniMax (MCode)"
+    - "Codex"
+  provenance_ledger: "grok-dossier/pages/contributors.json"
+
+limitations:
+  - "Erdős Problem #142 remains open for every k >= 3."
+  - "Fixed-level Lasserre/SDP linear vs o(N) asymptotics (Q7) remain open."
+  - "Exact r_3(212) in {43, 44}, next cutoffs beta_3(85), beta_4(35), beta_5(25..26) in [5/9, 3/5], beta_6(11) in [13/20, 15/23], and asymptotic order of s_k(N) for k >= 4 remain open."
+  - "Worldwide priority for finite cutoff, group, and game computations is unverified outside the logged English/arXiv/OEIS searches."
+  - "No external human mathematician has yet completed an independent line-by-line review."

@@ -63,7 +63,7 @@ no tracked file and is named with a count of zero.
 | `AUDIT_REVIEW.md` | front-door | 1 | 5,272 | the source audit: folder statistics and findings |
 | `BOUND_ZOO.csv` | generated | 1 | 77,456 | the live bound register with proof status |
 | `CHANGELOG.md` | front-door | 1 | 108,175 | the version history |
-| `CITATION.cff` | config | 1 | 2,220 | the citation metadata |
+| `CITATION.cff` | config | 1 | 2,280 | the citation metadata |
 | `CLAIMS.md` | generated | 1 | 359,315 | the falsifiable claim ledger |
 | `CLAUDE.md` | front-door | 1 | 11 | agent entry point for Claude-family tools |
 | `CODE_OF_CONDUCT.md` | config | 1 | 1,583 | the contributor covenant |
@@ -100,7 +100,7 @@ no tracked file and is named with a count of zero.
 | `REPORT FROM ABLITERATED GLM 5.3.txt` | evidence | 1 | 53,564 | the prior GLM atlas sweep |
 | `RESEARCH_ROUTES.md` | evidence | 1 | 18,715 | the prior research routes note |
 | `REUSE.toml` | config | 1 | 1,192 | the REUSE licence-compliance metadata |
-| `ROADMAP.md` | front-door | 1 | 3,939 | now, next and later |
+| `ROADMAP.md` | front-door | 1 | 3,979 | now, next and later |
 | `SCALE_COMPARISON.md` | evidence | 1 | 10,934 | the prior scale-comparison note |
 | `SECURITY.md` | config | 1 | 790 | how to report a security issue |
 | `SELF_MODEL.md` | register | 1 | 6,098 | the three fixed points and the self-audit |
@@ -108,30 +108,31 @@ no tracked file and is named with a count of zero.
 | `SOURCES.md` | register | 1 | 10,529 | the source spine with dates, tiers and links |
 | `SUPPORT.md` | front-door | 1 | 987 | where to ask a question |
 | `THIRD_PARTY_NOTICES.md` | archive | 1 | 3,508 | retained output or note without a current generator |
-| `VERSION` | config | 1 | 7 | the single source of the version number |
+| `VERSION` | config | 1 | 8 | the single source of the version number |
 | `ZONES.csv` | generated | 1 | 10,058 | the 80 views: 20 zones by 4 lenses |
 | `_site` | scratch | 0 | 0 | the generated Pages build output; git-ignored, rebuilt by the site build |
 | `build_report.py` | evidence | 1 | 3,297 | the generator of the prior PDF report |
 | `data` | register | 1 | 3,023 | the machine-readable registers and their manifests |
-| `docs` | front-door | 69 | 1,716,743 | architecture, methods, notation, verification and the research record |
+| `docs` | front-door | 71 | 1,750,195 | architecture, methods, notation, verification and the research record |
 | `e2e-results.txt` | archive | 1 | 3,655 | retained output or note without a current generator |
 | `erdos142-codex-computation` | evidence | 6 | 42,953 | the verified finite-range certificates |
 | `erdos142-opus-computation` | evidence | 304 | 5,611,252 | another lane's code, data and certificates |
 | `evals` | tooling | 1 | 2,578 | the regression evals, including citation integrity |
 | `examples` | evidence | 1 | 1,142 | worked examples kept for reference |
+| `formalization.yaml` | config | 1 | 4,525 | Palomar-compatible formalization provenance and trust-base disclosure |
 | `google-ai-search` | evidence | 9 | 219,725 | the owner-supplied search dump and its fidelity table |
-| `grok-dossier` | evidence | 304 | 3,307,643 | another lane's dossier, certificates and Lean project |
+| `grok-dossier` | evidence | 304 | 3,307,661 | another lane's dossier, certificates and Lean project |
 | `half-extension.png` | archive | 1 | 84,041 | retained output or note without a current generator |
 | `half_extension.json` | evidence | 1 | 44,674 | the output of the local-maxima experiment |
 | `half_extension.py` | evidence | 1 | 5,652 | the local-maxima experiment generator |
 | `justfile` | tooling | 1 | 5,486 | the one-word command recipes |
 | `lab` | tooling | 736 | 45,501,982 | the computational lab: exact values, certificates and regression tests |
 | `lean` | tooling | 210 | 33,019,286 | the canonical Lean project and its finite theorems |
-| `llms.txt` | archive | 1 | 5,118 | retained output or note without a current generator |
+| `llms.txt` | archive | 1 | 5,660 | retained output or note without a current generator |
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
 | `neon4-dossier` | evidence | 250 | 14,902,065 | another lane's claims, Lean project and paper |
 | `opus-dossier` | evidence | 35 | 273,509 | another lane's lab, vacuity proof and source captures |
-| `papers` | publication | 182 | 8,129,241 | the five-paper suite and the local-density paper |
+| `papers` | publication | 182 | 8,117,917 | the five-paper suite and the local-density paper |
 | `period19.py` | evidence | 1 | 1,989 | the exhaustive period check at cutoff 19 |
 | `plot_halves.py` | evidence | 1 | 2,266 | the figure generator |
 | `repo-checklist` | config | 11 | 283,317 | the Build Standard audit and its item-level results |
@@ -141,9 +142,9 @@ no tracked file and is named with a count of zero.
 | `requirements.lock` | config | 1 | 24,027 | the hash-locked dependency set |
 | `requirements.txt` | config | 1 | 969 | the pinned build and audit dependencies |
 | `research_notes` | evidence | 343 | 18,120,245 | the research notes of another lane, kept as written |
-| `scripts` | tooling | 65 | 933,871 | the generators, checkers and audit scripts |
+| `scripts` | tooling | 65 | 934,360 | the generators, checkers and audit scripts |
 | `seats` | seat | 50 | 2,070,123 | one charter and report per contributing lane |
-| `site` | site | 21 | 1,444,888 | the GitHub Pages sources for the research dossier |
+| `site` | site | 21 | 1,447,132 | the GitHub Pages sources for the research dossier |
 | `tsotchke` | evidence | 33 | 545,536 | a vendored third-party tree, mapped but not modified |
 | `tsotchke_repos.py` | tooling | 1 | 632 | the script that maps the vendored third-party repositories |
 | `verify_halves.py` | evidence | 1 | 3,362 | the independent verifier of that experiment |

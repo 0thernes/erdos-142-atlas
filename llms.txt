@@ -27,6 +27,9 @@
 - [papers/suite/README.md](papers/suite/README.md): five-volume AMS-LaTeX working paper series (Edition 7.9: P1 Main White Paper, P2 Methods & Audit, P3 Navigator, P4 Atlas Maps & Charts, P5 Open Problems & Risk Register)
 - [white-paper/INDEX.md](white-paper/INDEX.md): 10-format A24 academic pack (`ERDOS_142_ATLAS.{md,html,pdf,txt,csv,json,xml,xsd,yaml,xlsx,zip}`)
 - [site/index.html](site/index.html): live 8-page static research dossier (`site/build_site.py`, 26 tests)
+- [formalization.yaml](formalization.yaml): Palomar-compatible root formalization provenance, Lean trust base, and explicit scope limitations
+- [docs/STATEMENT_FIDELITY.md](docs/STATEMENT_FIDELITY.md): theorem-by-theorem Lean 4 statement fidelity, tamper controls, axiom classes, and explicit non-claims across all 4 Lake projects
+- [docs/ALGORITHMS_AND_COMPLEXITY.md](docs/ALGORITHMS_AND_COMPLEXITY.md): algorithms, data structures, proof encodings, and complexity bounds across 6 languages
 - [lean/VerifyFiniteAxioms.lean](lean/VerifyFiniteAxioms.lean) & [lean/VerifyStaircaseAxioms.lean](lean/VerifyStaircaseAxioms.lean): Lean 4.35.0 `#print axioms` audit (`411 + 43` headline theorems)
 - [lab/neon_spectral_sos/README.md](lab/neon_spectral_sos/README.md): standalone 18-module 5-kernel Lean project (`L_2(H_3(N)) ≥ N^{2/3}/2`, cyclic `p = 41` gap, 0-axiom 3-AP AE parity paradox) + 4-figure preprint
 - [grok-dossier/certs/inventory.tsv](grok-dossier/certs/inventory.tsv): 37 verified certificate rows

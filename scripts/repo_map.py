@@ -93,6 +93,7 @@ EXPLICIT = {
     "LICENSE": ("config", "the Apache-2.0 licence for the whole repository"),
     "NOTICE": ("config", "the copyright notice and third-party licence summary"),
     "CITATION.cff": ("config", "the citation metadata"),
+    "formalization.yaml": ("config", "Palomar-compatible formalization provenance and trust-base disclosure"),
     "SECURITY.md": ("config", "how to report a security issue"),
     "CONTRIBUTING.md": ("front-door", "the direct-to-main contribution workflow"),
     "CODE_OF_CONDUCT.md": ("config", "the contributor covenant"),
