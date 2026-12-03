@@ -35,4 +35,4 @@ Table: Consolidated errata and their status. Source: `grok-dossier/errata_status
 | E31 | 0.3.7 | fixed | Owner of scripts/redact_akia_literal.py | fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | 0.3.7 | fixed | Neon lane | fixed at f7ae8aa: WAVE7 and neon4-dossier outputs aligned to exact gap-free N = 1..96 log-concavity census (70..92 + 93..96) (OI30) |
 | E33 | 0.9.0 | fixed | Opus/Antigravity lane; Grok | GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFul… |
-| E34 | 0.14.0 | fixed | Antigravity/Neon lane | lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False… |
+| E34 | 0.15.0 | fixed | Antigravity/Neon lane | lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False… |

@@ -105,7 +105,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -207,7 +207,7 @@ only once committed.
 | E31 | 0.3.7 | fixed | Owner of scripts/redact_akia_literal.py | fixed at v0.4.0: redaction script rewritten (repo root, regex, dry run by default) (OI28) |
 | E32 | 0.3.7 | fixed | Neon lane | fixed at f7ae8aa: WAVE7 and neon4-dossier outputs aligned to exact gap-free N = 1..96 log-concavity census (70..92 + 93..96) (OI30) |
 | E33 | 0.9.0 | fixed | Opus/Antigravity lane; Grok | GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 \< 17/2 is false; kernel-proved and repaired via GrokU.UFul… |
-| E34 | 0.14.0 | fixed | Antigravity/Neon lane | lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False… |
+| E34 | 0.15.0 | fixed | Antigravity/Neon lane | lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False… |
 
 Consolidated errata and their status. Source:
 `grok-dossier/errata_status.tsv`.
@@ -348,28 +348,27 @@ individual proof and verification labels.
 
 # References
 
-<div id="refs" class="references csl-bib-body hanging-indent"
-entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 
 <div id="ref-bloomsisask2023b" class="csl-entry">
 
-Bloom, Thomas F., and Olof Sisask. 2023. “An Improvement to the
-Kelley–Meka Bounds on Three-Term Arithmetic Progressions.”
+Bloom, Thomas F., and Olof Sisask. 2023. *An Improvement to the
+Kelley–Meka Bounds on Three-Term Arithmetic Progressions*.
 
 </div>
 
 <div id="ref-ergezer2026" class="csl-entry">
 
-Ergezer, Mehmet. 2026. “Witness-Split + Window-Cardinality Refinement
+Ergezer, Mehmet. 2026. *Witness-Split + Window-Cardinality Refinement
 for $`r_3(N)`$: Architecture, Empirical Results, and a Structural Hard
-Pocket.”
+Pocket*.
 
 </div>
 
 <div id="ref-kelleymeka2023" class="csl-entry">
 
 Kelley, Zander, and Raghu Meka. 2023. “Strong Bounds for
-3-Progressions.” In *2023 IEEE 64th Annual Symposium on Foundations of
+3-Progressions.” *2023 IEEE 64th Annual Symposium on Foundations of
 Computer Science (FOCS)*, 933–73.
 <https://doi.org/10.1109/FOCS57990.2023.00059>.
 
@@ -377,7 +376,7 @@ Computer Science (FOCS)*, 933–73.
 
 <div id="ref-raghavan2026" class="csl-entry">
 
-Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
+Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 
 </div>
 
@@ -386,31 +385,31 @@ Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`3ee671df909fc595d5a2fe22958efb97ff00f552`. The source commit identifies
+`53a69730448d39374e98892fcc96ab33c3cd2fc4`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
 
-- `grok-dossier/open_issues_sweep.tsv`  
+- `grok-dossier/open_issues_sweep.tsv`\
   `d15720b82848461f94680ce3119e413bb28d6614f5a62707bf3ca848ff6b5934`
-- `grok-dossier/errata_status.tsv`  
-  `bca2d0a84184081fb8f67cced6201a6ae5f4cab026ef581ef88d6f9b3b0fc9b8`
-- `grok-dossier/alex_only.tsv`  
+- `grok-dossier/errata_status.tsv`\
+  `ca9a45b036a986990ab386fcfc9d39108c2b737eed338f0cf5732dd8827e27cd`
+- `grok-dossier/alex_only.tsv`\
   `e36af10beed9e69c1b027dc01ba9b58d3f3c6c103ef9abadce2d521d6132eaf7`
-- `grok-dossier/resolutions.tsv`  
+- `grok-dossier/resolutions.tsv`\
   `17f8ee1442202d1af46451d462ab178383e82d9c8303e6b2b22cf3f9e021cc32`
-- `seats/CONFLICTS.tsv`  
+- `seats/CONFLICTS.tsv`\
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
-- `FINDINGS.tsv`  
+- `FINDINGS.tsv`\
   `d73dc9017f272c6ae968ac8e7355bf75f01f223b7be2ee70887418e8832ef446`
 
 **Generators.**
 
-- `grok-dossier/tools/make_open_issues.py`  
+- `grok-dossier/tools/make_open_issues.py`\
   `98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159`
-- `papers/suite/tools/suite_data.py`  
+- `papers/suite/tools/suite_data.py`\
   `1f358e334f1387d58abe7f49147ea66d4acb2c656664b853b4b9a3263143b259`
 
-**Build environment.** `pandoc 3.6.4`, `Tectonic 0.17.0`,
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with
 `python papers/suite/build.py`.

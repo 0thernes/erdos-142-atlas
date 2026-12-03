@@ -42,15 +42,15 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -73,8 +73,12 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
-  pdftitle={Methods, Verification and Audit Dossier for the Erdős \#142 Atlas: How Every Claim Was Produced, Checked, Cross-Reviewed, and Could Be Refuted},
+  pdftitle={Methods{,} Verification and Audit Dossier for the Erdős \#142 Atlas: How Every Claim Was Produced{,} Checked{,} Cross-Reviewed{,} and Could Be Refuted},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; no human mathematician has checked the arguments it describes; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -109,7 +113,7 @@ mathematics.
 This paper documents the process behind the Erdős \#142 atlas
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
 release v0.15.0, build commit
-\texttt{3ee671df909fc595d5a2fe22958efb97ff00f552}) so that a reader can
+\texttt{53a69730448d39374e98892fcc96ab33c3cd2fc4}) so that a reader can
 decide how far to trust each result reported in the main white paper
 {[}P1{]} without trusting any of the AI systems that produced it. It
 defines the evidential vocabulary precisely; in particular,
@@ -136,7 +140,6 @@ falsifiability.
 \end{abstract}
 
 {
-\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -172,6 +175,7 @@ Table 1: Evidential vocabulary. ``Independent'' means a different
 program, written separately, reading the same certificate or recomputing
 the same value.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0765}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1947}}
@@ -213,6 +217,7 @@ a registry page) by a seat & the cited source \\
 --- & paper-only, unverified & asserted in a source whose argument
 nobody here has checked & --- \\
 \end{longtable}
+}
 
 \textbf{``Certified''} is used only for K and C. \textbf{``Verified''}
 in the register means ``checked against its primary source'', not
@@ -337,6 +342,7 @@ the command; CI is informational by the maintainer's rule (``a red run
 is a finding, not a barrier''), so a failing run is recorded and fixed,
 never hidden.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1855}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4486}}
@@ -376,7 +382,7 @@ certificates, both sets of second-round Sherali--Adams certificates
 \texttt{-\allowbreak{}-\allowbreak{}require-\allowbreak{}below-\allowbreak{}half})
 & CI \texttt{lab}, one step each; Table 3 \\
 5. Lean & Kernel replay, axiom checks and a falsified test case. The
-source audit counts 5,252 theorem and lemma declarations across 290
+source audit counts 3,455 theorem and lemma declarations across 197
 proved-tier files, with 0 explicit \texttt{sorry} sites. The 8
 designated open or draft files contain 62 such sites. Since v0.5.0, 70
 further finite facts are checked by \texttt{decide +kernel} in core Lean
@@ -408,6 +414,7 @@ per-directory manifests (§7) \\
 \texttt{SHA256SUMS} for the papers and the Astra edition & CI
 \texttt{release hashes and attestation}, on a published release \\
 \end{longtable}
+}
 
 Since v0.4.0 every CI runner image is pinned
 (\texttt{ubuntu-\allowbreak{}24.\allowbreak{}04},
@@ -491,9 +498,9 @@ proofs matched the archived digests. In a separate four-term calculation
 at cutoff 22, all 26 cyclic cases, one for each period from 23 to 48,
 also reproduced their archived LRAT digests and passed the checker. Each
 cyclic result excludes the weight threshold stated for its own period.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md}{Finite
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/grok-dossier/lab/verified_sat/replay-2026-12-01/README.md}{Finite
 interval receipts} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md}{Cyclic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/grok-dossier/certs/cyclic_k4_d22/independent-replay/README.md}{Cyclic
 receipts}
 
 \subsection{Commands}\label{commands}
@@ -504,6 +511,7 @@ checks on every push; the others were last run on the box on 30 November
 (US Pacific) or 1 December 2026 (Manila). ``Expected'' is what a correct
 checkout prints.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2362}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3758}}
@@ -544,9 +552,9 @@ pass \\
 \texttt{cake\_\allowbreak{}lpr} prints \texttt{s VERIFIED UNSAT} 312
 times \\
 \(\beta_4(22)=16/39\) (Table 2) &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} & Lean checks admissibility of all
 prefixes of the period-78 word and their lower counts. An independent
 C++ reader reconstructed 811,806,470 visits from 1,130,075 checkpoints
@@ -610,6 +618,7 @@ register, errata, open issues &
 \texttt{python grok-\allowbreak{}dossier/\allowbreak{}tools/\allowbreak{}make\_\allowbreak{}open\_\allowbreak{}issues.\allowbreak{}py -\allowbreak{}-\allowbreak{}check}
 & no stale file \\
 \end{longtable}
+}
 
 The cutoff-23 certificate uses 154,591 checkpoints. Coordinate-based
 replay visited 1,072,566,147 nodes and checked 187,904 block leaves. The
@@ -617,9 +626,9 @@ largest score \(27s-11n\) for admissible words of length \(n\) and
 weight \(s\) was 166. At cutoffs 24--26, admissibility implies cutoff-23
 admissibility. The same upper bound and Neon's period-27 witness of
 weight 11 give the four exact densities.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/lean/Cutoff23Plateau.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lean/Cutoff23Plateau.lean}{Lean
 statements}
 
 The earlier \(23/55\) upper certificate has its own replay record. Grok
@@ -629,9 +638,9 @@ edges and maximum surplus 318. The latter checks the complete instance
 outside the kernel. Lean proves the symbolic induction from closure to
 the inequality for all admissible words. The sharper \(16/39\) upper
 certificate uses a separate checkpoint file and verifier.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/lab/cutoff22-23-55/README.md}{Earlier
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lab/cutoff22-23-55/README.md}{Earlier
 dump, hashes and replay} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 \subsection{Lean coverage}\label{lean-coverage}
@@ -1158,6 +1167,7 @@ main ones. ``Agree'' means exact agreement on every overlapping value.
 Table 4: Independent re-implementations behind {[}P1{]}'s headline
 results. Sources are the files named in {[}P1, §§5--6{]}.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2480}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2194}}
@@ -1202,6 +1212,7 @@ codex finite-range certificates & Codex
 \texttt{finite\_\allowbreak{}range.\allowbreak{}py} & Opus cross-model
 audit & 24 of 24 \\
 \end{longtable}
+}
 
 \subsection{Cross-model review}\label{cross-model-review}
 
@@ -1263,6 +1274,7 @@ with class \texttt{error}, and the claim's status becomes
 Table 5: What would refute each claim of the {[}P1{]} claims ledger.
 Numbers follow the ledger.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0449}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2661}}
@@ -1306,13 +1318,13 @@ sharp intercept 32), \(5/9\le\beta_5(25\text{--}26)\le 3/5\), and exact
 \(\beta_6(11)\in[13/20,15/23]\) & K + C & a forbidden progression in a
 maximizing word, an invalid checkpoint, or an admissible word exceeding
 the certified score cap &
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/lab/cutoff27-34/README.md}{Cutoff
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lab/cutoff27-34/README.md}{Cutoff
 27--34} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/lab/cutoff5-25/README.md}{Cutoff
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lab/cutoff5-25/README.md}{Cutoff
 5-term 25--26} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/lab/zig_dflow_frontier/README.md}{Six-term
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lab/zig_dflow_frontier/README.md}{Six-term
 frontier} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/lab/neon_frontier_chain/README.md}{Frontier-chain
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lab/neon_frontier_chain/README.md}{Frontier-chain
 lab} \\
 5 & sandwich & P + K & any \(D\), \(n\), \(m\) violating either
 inequality & it holds at all 84 tabulated three-term cutoffs; a
@@ -1372,6 +1384,7 @@ strategy at \(N=5,13,28\) (MF) or \(10,17,37\) (BF), or a Maker win at
 C++20/\allowbreak{}Rust
 (\texttt{lab/\allowbreak{}neon\_\allowbreak{}frontier\_\allowbreak{}chain/\allowbreak{}}) \\
 \end{longtable}
+}
 
 Novelty statements are falsifiable too: a single earlier publication of
 a value marked ``new as far as we can tell'' refutes the novelty (not
@@ -1432,7 +1445,7 @@ formula, DRUP and LRAT digests for all 16 cases with no DRUP steps and
 four further controls. The CakeML checker accepted all 20 LRAT proofs.
 The separate archive check compares the identities and recorded verdicts
 of 312 receipts.
-\href{https://github.com/0thernes/erdos-142-atlas/tree/3ee671df909fc595d5a2fe22958efb97ff00f552/grok-dossier/lab/verified_sat}{Replay
+\href{https://github.com/0thernes/erdos-142-atlas/tree/53a69730448d39374e98892fcc96ab33c3cd2fc4/grok-dossier/lab/verified_sat}{Replay
 driver and receipts}
 
 The historical errata script counted occurrences of the correct decimal
@@ -1441,7 +1454,7 @@ as its status (ASTERR27). The corrected script preserves the value
 \(5{,}559{,}060{,}566{,}555{,}523\) and addresses the named fields.
 Applying the script twice to a copy provides a check that the second
 application makes no further edits.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/scripts/apply_errata_2026-12-01.py}{Errata
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/scripts/apply_errata_2026-12-01.py}{Errata
 replay}
 
 Table 6 counts digest entries at the research-input revision on the
@@ -1452,6 +1465,7 @@ For an inner manifest, run
 \texttt{sha256sum -\allowbreak{}c MANIFEST.\allowbreak{}sha256} from its
 directory in a checkout with LF line endings.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2813}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2940}}
@@ -1472,10 +1486,10 @@ written by
 \bottomrule\noalign{}
 \endlastfoot
 \texttt{MANIFEST.\allowbreak{}sha256} & tracked Git blobs except the two
-outer manifests & 2,408 &
+outer manifests & 2,428 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256} & the
-release tree & 2,408 &
+release tree & 2,428 &
 \texttt{scripts/\allowbreak{}make\_\allowbreak{}manifest.\allowbreak{}py} \\
 \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256} & generated
 tables and data & 29 &
@@ -1485,6 +1499,7 @@ tables and data & 29 &
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}MANIFEST.\allowbreak{}sha256}
 & Grok lab files and logs & 30 & Grok seat \\
 \end{longtable}
+}
 
 The artifact appendices of P1, P2, P4 and P5 identify their source
 commit. Release finalization can update the root manifests after those
@@ -1653,7 +1668,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{3ee671df909fc595d5a2fe22958efb97ff00f552}. The source commit
+\texttt{53a69730448d39374e98892fcc96ab33c3cd2fc4}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Registers and generators.}
@@ -1689,10 +1704,10 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{MANIFEST.\allowbreak{}sha256}\\
-  \texttt{b902e88ca0cb86f51a70a2654c2a79b2e75d39648b5eefdb86de418a0859e882}
+  \texttt{85472dc367fee52ccd15f9d6a75cfd624aeb7343c380ad0e99986e0d497e086c}
 \item
   \texttt{RELEASE\_\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
-  \texttt{7bc17b255002041dfe467b997c1207fd9852ba7f7f5f4362451d3d383390cf1c}
+  \texttt{86e3cb639442a8e24244f9fe3742f7032f98b8dc6dc66a74c141f00631421a22}
 \item
   \texttt{data/\allowbreak{}MANIFEST.\allowbreak{}sha256}\\
   \texttt{1593a5a897af86ff5791050e277ae7f0be04670e6492377a5d0ddb3ad27f0c64}
@@ -1710,7 +1725,7 @@ identifies the input artifacts for this rendering.
 \tightlist
 \item
   \texttt{neon4-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}verify\_\allowbreak{}sa\_\allowbreak{}round2\_\allowbreak{}certs.\allowbreak{}py}\\
-  \texttt{b1276f341a5bddf32dcbcefc569acdf0116148de06498a94026b3ade77be7f2a}
+  \texttt{9c0614d94c410afaae5cd3f78fd1d8793ca8378ac0dca560d9e0ba4ff8b4b282}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}beta\_\allowbreak{}ladder/\allowbreak{}verify.\allowbreak{}py}\\
   \texttt{d5029d8aadbbce730227986974c1f347a62315a3d01c79bc15dfe96f7053baff}
@@ -1749,8 +1764,7 @@ identifies the input artifacts for this rendering.
   \texttt{75a18c0f2c1d5c9296eae3f92a78e05fc3549eaf15d0529e93c77604008badb6}
 \end{itemize}
 
-\textbf{Build environment.}
-\texttt{pandoc 3.\allowbreak{}6.\allowbreak{}4},
+\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
 \texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
 \texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
 \texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with

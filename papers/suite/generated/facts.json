@@ -54,8 +54,8 @@
   "bound_zoo_rows": 165,
   "claim_evidence_claims": 39,
   "claim_evidence_lean_files": 83,
-  "commit": "3ee671d",
-  "commits": 664,
+  "commit": "53a6973",
+  "commits": 677,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -198,9 +198,9 @@
   "lean_fence": {
    "fenced_files": 8,
    "fenced_sorries": 62,
-   "proved_files": 290,
+   "proved_files": 197,
    "proved_sorries": 0,
-   "proved_theorems": 5252
+   "proved_theorems": 3455
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,
@@ -220,8 +220,8 @@
    "data": 29,
    "dossier": 21,
    "lab": 30,
-   "release": 2408,
-   "tree": 2408
+   "release": 2428,
+   "tree": 2428
   },
   "portals_by_distance": {
    "far": 28,

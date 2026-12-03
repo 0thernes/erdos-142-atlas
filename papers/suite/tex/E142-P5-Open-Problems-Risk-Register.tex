@@ -42,15 +42,15 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
 \newsavebox\pandoc@box
@@ -88,8 +88,12 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
-  pdftitle={Open Problems, Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
+  pdftitle={Open Problems{,} Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -143,7 +147,6 @@ register; Erdős problems; arithmetic progressions; research integrity.
 \end{abstract}
 
 {
-\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -388,7 +391,10 @@ Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/fig_register.pdf}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Status
+of sweep items, errata and conflicts at this build; the dashed bars are
+the numbers not closed at v0.3.7. Source: register
+inputs.}]{figures/fig_register.pdf}
 \caption{Status of sweep items, errata and conflicts at this build; the
 dashed bars are the numbers not closed at v0.3.7. Source: register
 inputs.}
@@ -403,7 +409,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3ee671df909fc595d5a2fe22958efb97ff00f552/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -890,7 +896,7 @@ GrokU.\allowbreak{}lean:51 restricts ap2Val to intra-AP pairs \{u,v\} ⊆
 \{a,b,c\}, so GrokU.\allowbreak{}U N \(\geq\) 4N/\allowbreak{}7 for all
 N and GrokU.\allowbreak{}U 17 \textless{} 17/\allowbreak{}2 is false;
 kernel-proved and repaired via GrokU.\allowbreak{}UFul\ldots{} \\
-E34 & 0.14.0 & fixed & Antigravity/\allowbreak{}Neon lane &
+E34 & 0.15.0 & fixed & Antigravity/\allowbreak{}Neon lane &
 lean/\allowbreak{}SA2DualSoundness.lean SA2Feasible omitted degree-3
 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all
 N so CertifiedSA2Blocks SA2Upper → False\ldots{} \\
@@ -1265,7 +1271,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{3ee671df909fc595d5a2fe22958efb97ff00f552}. The source commit
+\texttt{53a69730448d39374e98892fcc96ab33c3cd2fc4}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1277,7 +1283,7 @@ identifies the input artifacts for this rendering.
   \texttt{d15720b82848461f94680ce3119e413bb28d6614f5a62707bf3ca848ff6b5934}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}errata\_\allowbreak{}status.\allowbreak{}tsv}\\
-  \texttt{bca2d0a84184081fb8f67cced6201a6ae5f4cab026ef581ef88d6f9b3b0fc9b8}
+  \texttt{ca9a45b036a986990ab386fcfc9d39108c2b737eed338f0cf5732dd8827e27cd}
 \item
   \texttt{grok-\allowbreak{}dossier/\allowbreak{}alex\_\allowbreak{}only.\allowbreak{}tsv}\\
   \texttt{e36af10beed9e69c1b027dc01ba9b58d3f3c6c103ef9abadce2d521d6132eaf7}
@@ -1304,8 +1310,7 @@ identifies the input artifacts for this rendering.
   \texttt{1f358e334f1387d58abe7f49147ea66d4acb2c656664b853b4b9a3263143b259}
 \end{itemize}
 
-\textbf{Build environment.}
-\texttt{pandoc 3.\allowbreak{}6.\allowbreak{}4},
+\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
 \texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
 \texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
 \texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with

@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `3ee671df909fc595d5a2fe22958efb97ff00f552`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `53a69730448d39374e98892fcc96ab33c3cd2fc4`. The source commit identifies the input artifacts for this rendering.
 
 **Registers and generators.**
 
@@ -22,9 +22,9 @@ These SHA-256 values identify Git blob bytes at source commit `3ee671df909fc595d
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `b902e88ca0cb86f51a70a2654c2a79b2e75d39648b5eefdb86de418a0859e882`
+  `85472dc367fee52ccd15f9d6a75cfd624aeb7343c380ad0e99986e0d497e086c`
 - `RELEASE_MANIFEST.sha256`  
-  `7bc17b255002041dfe467b997c1207fd9852ba7f7f5f4362451d3d383390cf1c`
+  `86e3cb639442a8e24244f9fe3742f7032f98b8dc6dc66a74c141f00631421a22`
 - `data/MANIFEST.sha256`  
   `1593a5a897af86ff5791050e277ae7f0be04670e6492377a5d0ddb3ad27f0c64`
 - `grok-dossier/MANIFEST.sha256`  
@@ -35,7 +35,7 @@ These SHA-256 values identify Git blob bytes at source commit `3ee671df909fc595d
 **Verifiers.**
 
 - `neon4-dossier/lab/verify_sa_round2_certs.py`  
-  `b1276f341a5bddf32dcbcefc569acdf0116148de06498a94026b3ade77be7f2a`
+  `9c0614d94c410afaae5cd3f78fd1d8793ca8378ac0dca560d9e0ba4ff8b4b282`
 - `grok-dossier/beta_ladder/verify.py`  
   `d5029d8aadbbce730227986974c1f347a62315a3d01c79bc15dfe96f7053baff`
 - `grok-dossier/beta_ladder/verify_k.py`  
@@ -60,4 +60,4 @@ These SHA-256 values identify Git blob bytes at source commit `3ee671df909fc595d
 - `.github/workflows/ci.yml`  
   `75a18c0f2c1d5c9296eae3f92a78e05fc3549eaf15d0529e93c77604008badb6`
 
-**Build environment.** `pandoc 3.6.4`, `Tectonic 0.17.0`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.
+**Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`, `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with `python papers/suite/build.py`.
