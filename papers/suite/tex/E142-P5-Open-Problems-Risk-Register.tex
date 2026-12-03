@@ -42,15 +42,15 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
-\usepackage{caption}
-\captionsetup[table]{skip=6pt}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
 \newsavebox\pandoc@box
@@ -83,18 +83,14 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.2 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.3 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
-  pdftitle={Open Problems{,} Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
-  pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
+  pdftitle={Open Problems, Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
+  pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
   filecolor={Maroon},
@@ -110,10 +106,10 @@ Atlas: A Research Agenda}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.19.2)}
+\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.19.3)}
 \author{Alexander S. Donahue}
-\thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
-\date{2 December 2026 (US Pacific, UTC−8)}
+\thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
+\date{3 December 2026 (US Pacific, UTC−8)}
 
 \begin{document}
 \maketitle
@@ -130,7 +126,7 @@ studies it, and turns it into a research agenda. It has two halves. The
 mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
-the atlas's error and issue register at release v0.19.2: 33 sweep items,
+the atlas's error and issue register at release v0.19.3: 33 sweep items,
 34 consolidated errata, 53 distinct conflicts, 666 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
@@ -147,6 +143,7 @@ register; Erdős problems; arithmetic progressions; research integrity.
 \end{abstract}
 
 {
+\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -158,12 +155,12 @@ register; Erdős problems; arithmetic progressions; research integrity.
 
 The fifteen questions of {[}P1, §11{]} are restated here with an
 assessment of what an answer would change and a first step. ``Impact''
-is a judgement, not a measurement.
+is a judgment, not a measurement.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0485}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0506}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2641}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0505}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2642}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1698}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4470}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
@@ -230,9 +227,10 @@ independent Lean proofs (\texttt{SA2ExactLimit} + 5-kernel
 all-\(k\) \(\mathrm{SA}_1\); \texttt{RookFolnerSA} proves exact
 \(\mathrm{SA}_2(H_4)\to 21/34\), \(\mathrm{SA}_2(H_5)\to 52/73\), and
 strict \(8/21\le\mathrm{SA}_3(H_3)/N\le 8/19<6/13\) \\
-B & Q2 & is \(\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P\)
-for \(D\ge13\)? & would reduce the ladder to cyclic caps & confirmed
-through \textbf{\(D=84\)} by exact \(\beta_3(52\text{--}64)=14/65\),
+B & Q2 & is
+\(\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb{Z}_P)/P\) for
+\(D\ge13\)? & would reduce the ladder to cyclic caps & confirmed through
+\textbf{\(D=84\)} by exact \(\beta_3(52\text{--}64)=14/65\),
 \(\beta_3(65\text{--}68)=14/69\), \(\beta_3(69\text{--}84)=1/5\)
 (\texttt{lean/\allowbreak{}Cutoff52Plateau.\allowbreak{}lean},
 \texttt{lean/\allowbreak{}Cutoff65Plateau.\allowbreak{}lean},
@@ -265,7 +263,7 @@ all-period cyclic ceiling \(\le 2/3\) (\texttt{RothEscapeCascade},
 \(D=11\) (\(k=6\)). \\
 C & Q8 & \(L_2(n)\) (\(n\ge18\)); \(L_3^+\) vs \(L_2^+\); rational
 \(L_2(17)=8\) & finite SoS values & strict
-\(L_3^+(\mathbb Z_{13})<L_2^+(\mathbb Z_{13})\) proved
+\(L_3^+(\mathbb{Z}_{13})<L_2^+(\mathbb{Z}_{13})\) proved
 (\texttt{Lasserre3CyclicSOS}, Rust to \(p=23,29\)); interval
 \(L_2<0.400\) (\(N=28,29\)) \& cyclic \(p=41\) gap proved
 (\texttt{lab/\allowbreak{}neon\_\allowbreak{}spectral\_\allowbreak{}sos/\allowbreak{}});
@@ -282,21 +280,21 @@ pocket \citep{ergezer2026}; 43-site model verified
 C\&C run undecided (0/\allowbreak{}128 cubes solved,
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}r3\_\allowbreak{}212/\allowbreak{}cnc-\allowbreak{}20261202/\allowbreak{}}) \\
 C & Q13, Q14 & Heisenberg \(H_m\) (\(m>4\)), non-abelian \&
-\((\mathbb Z/4)^n\); Maker--Breaker \(k\ge5\) & small structures &
+\((\mathbb{Z}/4)^n\); Maker--Breaker \(k\ge5\) & small structures &
 \textbf{Q13 at \(m=5\) \& all 11/\allowbreak{}11 order-64 abelian groups
 closed in Lean:} \(\alpha_4(H_5)=42\)
 (\texttt{HeisenbergH5}/\allowbreak{}\texttt{H5AffineCap}), all
 11/\allowbreak{}11 order-64 abelian groups
 (\texttt{Order64AbelianComplete} + 345 pure-RUP LRAT in
 \texttt{lab/\allowbreak{}order64\_\allowbreak{}lrat/\allowbreak{}}),
-infinite \((\mathbb Z/4)^n\) /\allowbreak{} \(D_{2n}\) /\allowbreak{}
+infinite \((\mathbb{Z}/4)^n\) /\allowbreak{} \(D_{2n}\) /\allowbreak{}
 \(Q_{4n}\) laws, and \textbf{51-group order-32 non-abelian atlas}
 (\(Q_{32}=8<9\), \texttt{NonAbelianOrder32Splitting}). \textbf{Q14:}
 \(k=3,4\) dual Lean + exact \(M_{\mathrm{MF}}(5)=28\)
 (\texttt{MakerBreaker5APFinal} + dual C++20/\allowbreak{}Rust),
 \(31\le M_{\mathrm{BF}}(5)\le37\), and 0-axiom 3-AP AE parity paradox
 (\texttt{lab/\allowbreak{}neon\_\allowbreak{}spectral\_\allowbreak{}sos/\allowbreak{}}).
-Next: exact \(\alpha_4((\mathbb Z/4)^4)\), \(H_7\), exact
+Next: exact \(\alpha_4((\mathbb{Z}/4)^4)\), \(H_7\), exact
 \(M_{\mathrm{BF}}(5)\), and \(k\ge6\) \\
 \end{longtable}
 
@@ -322,7 +320,7 @@ for \(\mathrm{SA}_1(H_k(N))\), \(\mathrm{SA}_2(H_5(N))/N\to 52/73\),
 infinite sub-\(N^{4/5}\) saturation \(s_5(43^t)\le 20^t\), general
 \(k\)-AP Erdős--Selfridge and Avoider--Enforcer monotonicity, and the
 all-period cyclic ceiling
-\(\sup_{P\ge 8}\operatorname{cap}_6(\mathbb Z_P)/P\le 2/3\) (G3).
+\(\sup_{P\ge 8}\operatorname{cap}_6(\mathbb{Z}_P)/P\le 2/3\) (G3).
 
 \section{The register at this
 release}\label{the-register-at-this-release}
@@ -400,10 +398,7 @@ Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Status
-of sweep items, errata and conflicts at this build; the dashed bars are
-the numbers not closed at v0.3.7. Source: register
-inputs.}]{figures/fig_register.pdf}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/fig_register.pdf}
 \caption{Status of sweep items, errata and conflicts at this build; the
 dashed bars are the numbers not closed at v0.3.7. Source: register
 inputs.}
@@ -418,7 +413,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/f52958eab835aef1951ad2e5c4792f019ffc78c5/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/13bb3ee87006f6ae1e41a967877e2d5c29670ddd/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -1118,7 +1113,7 @@ Residual text: Google-AI lane and Astra appendix. \\
   \emph{CI runner pinning} (OI19): decided by the Grok seat on the
   owner's delegation; images pinned.
 \item
-  \emph{Licence} (OI25): the owner chose Apache-2.0 for the whole
+  \emph{License} (OI25): the owner chose Apache-2.0 for the whole
   repository; OEIS data keep CC BY-SA 4.0.
 \item
   \emph{Residual uncertainty about early writes to the read-only
@@ -1283,7 +1278,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{f52958eab835aef1951ad2e5c4792f019ffc78c5}. The source commit
+\texttt{13bb3ee87006f6ae1e41a967877e2d5c29670ddd}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1322,7 +1317,8 @@ identifies the input artifacts for this rendering.
   \texttt{f290d37e01eb38933b5038a84d8f30a6dad66acc9edc3eef35fa57ef82ca8ad5}
 \end{itemize}
 
-\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
+\textbf{Build environment.}
+\texttt{pandoc 3.\allowbreak{}6.\allowbreak{}4},
 \texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
 \texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
 \texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with

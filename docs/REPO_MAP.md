@@ -131,7 +131,7 @@ no tracked file and is named with a count of zero.
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
 | `neon4-dossier` | evidence | 250 | 14,877,495 | another lane's claims, Lean project and paper |
 | `opus-dossier` | evidence | 35 | 273,509 | another lane's lab, vacuity proof and source captures |
-| `papers` | publication | 182 | 7,791,881 | the five-paper suite and the local-density paper |
+| `papers` | publication | 182 | 7,805,115 | the five-paper suite and the local-density paper |
 | `period19.py` | evidence | 1 | 1,989 | the exhaustive period check at cutoff 19 |
 | `plot_halves.py` | evidence | 1 | 2,266 | the figure generator |
 | `repo-checklist` | config | 11 | 282,666 | the Build Standard audit and its item-level results |
@@ -143,11 +143,11 @@ no tracked file and is named with a count of zero.
 | `research_notes` | evidence | 343 | 18,120,245 | the research notes of another lane, kept as written |
 | `scripts` | tooling | 65 | 932,432 | the generators, checkers and audit scripts |
 | `seats` | seat | 50 | 2,070,123 | one charter and report per contributing lane |
-| `site` | site | 21 | 1,441,578 | the GitHub Pages sources for the research dossier |
+| `site` | site | 21 | 1,442,301 | the GitHub Pages sources for the research dossier |
 | `tsotchke` | evidence | 33 | 545,536 | a vendored third-party tree, mapped but not modified |
 | `tsotchke_repos.py` | tooling | 1 | 632 | the script that maps the vendored third-party repositories |
 | `verify_halves.py` | evidence | 1 | 3,362 | the independent verifier of that experiment |
-| `white-paper` | publication | 19 | 10,860,878 | the canonical multi-format white-paper pack |
+| `white-paper` | publication | 19 | 10,860,560 | the canonical multi-format white-paper pack |
 
 ## Duplicate content
 
@@ -179,14 +179,14 @@ its own provenance. The groups below are the largest; the tree holds
 | `lab/cutoff22-future/cutoff22.ap4.xz` | 3,593,468 |
 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` | 3,579,274 |
 | `lab/neon_spectral_sos/results/lrat/z2_z4_z8_ge33.lrat.xz` | 3,324,112 |
-| `white-paper/ERDOS_142_ATLAS.zip` | 3,170,428 |
+| `white-paper/ERDOS_142_ATLAS.zip` | 3,170,293 |
 | `lab/nonabelian_atlas/order32_z0_lrat.json` | 2,769,967 |
 | `neon4-dossier/tsotchke-bridge/results/cutoff69_k3_1_5.ap3w` | 2,384,604 |
 | `neon4-dossier/tsotchke-bridge/results/cutoff27_k4_2_5.ap4` | 2,355,636 |
 | `lean/Order64DataZ4xZ16.lean` | 2,052,773 |
 | `lab/affine_folner_suite/certs/order64/q64_z32_anti/z32_anti_ge12.lrat.xz` | 1,947,096 |
 | `lab/saturation4_certificates/proofs/s4-33-atmost-11-other.drup.gz` | 1,868,819 |
-| `white-paper/ERDOS_142_ATLAS.pdf` | 1,743,970 |
+| `white-paper/ERDOS_142_ATLAS.pdf` | 1,744,042 |
 | `lab/neon_spectral_sos/results/lrat/cap3_z43_ge10.lrat` | 1,718,091 |
 | `erdos142-opus-computation/plateau_d19/out/run1/h_D19_p8_q27.u8.gz` | 1,556,102 |
 

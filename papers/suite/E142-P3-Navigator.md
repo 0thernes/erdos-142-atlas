@@ -1,20 +1,20 @@
 # A Navigator to the Erdős #142 Atlas: Contents, Index, Glossary, Notation and Summary
 
-*Erdős #142 Atlas paper series, P3 (atlas release v0.19.2)*
+*Erdős #142 Atlas paper series, P3 (atlas release v0.19.3)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
 Drafted by the Grok seat (an AI system) of the multi-seat Erdős #142 atlas  
 Not peer-reviewed  
-Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
+License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
-2 December 2026 (US Pacific, UTC−8)
+3 December 2026 (US Pacific, UTC−8)
 
 ## Abstract
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.19.2, build commit `f52958eab835aef1951ad2e5c4792f019ffc78c5`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,789 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.19.3, build commit `13bb3ee87006f6ae1e41a967877e2d5c29670ddd`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,789 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -42,7 +42,7 @@ normalized defect exponent converges remains open \[P1, §2\].
 others) and one human maintainer recorded what they found about \#142.
 At this release it holds 666 findings rows, a bound zoo of 181 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 712 commits.
+between seats, and 714 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach **$`D=84`$** for three terms ($`\beta_3(52\text{--}64)=14/65`$,
@@ -54,7 +54,7 @@ intercept 32), **$`D=24`$** for five terms
 $`5/9\le\beta_5(25\text{--}26)\le 3/5`$, sharp intercept 38), and
 **$`D=10`$** for six terms ($`\beta_6(5\text{--}10)`$ exact, minimal
 period $`\ge412`$ at $`D=8`$, constructive all-period cyclic ceiling
-$`\sup_{P\ge8}\operatorname{cap}_6(\mathbb Z_P)/P\le 2/3`$, and
+$`\sup_{P\ge8}\operatorname{cap}_6(\mathbb{Z}_P)/P\le 2/3`$, and
 $`13/20\le\beta_6(11)\le 15/23`$) — **118 additional exact entries**
 beyond Raff–Zeilberger 2009. In finite groups, `Order64AbelianComplete`
 closes **all 11/11 order-64 abelian optima directly in Lean** (345/345
@@ -65,7 +65,7 @@ $`\mathrm{Twist}_2=34`$, plus $`\alpha_4(Q_8\times Q_8)=28<32`$) in
 Lean, `HeisenbergH5`/`H5AffineCap` close
 $`\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42`$ self-contained,
 `Z4RankObstruction` proves
-$`\alpha_4((\mathbb Z/4)^n)\le 2^{n-1}(2^n+1)`$ sharp iff
+$`\alpha_4((\mathbb{Z}/4)^n)\le 2^{n-1}(2^n+1)`$ sharp iff
 $`n\in\{1,2,3\}`$, and `Extraspecial3APEscape`,
 `NonAbelianOrder16Atlas`, `NonAbelianInfiniteAP4` ($`D_{2n}/Q_{4n}`$),
 and `NonAbelianOrder32Splitting` map all 51 order-32 groups
@@ -78,9 +78,9 @@ $`\mathrm{SA}_2(H_4)\to 21/34`$, $`\mathrm{SA}_2(H_5)\to 52/73`$, strict
 $`\mathrm{SA}_3(H_3)\in[8/21, 8/19]<6/13`$), exact all-$`k`$
 $`\mathrm{SA}_1`$ (`SAHierarchyExact`), all-round
 $`\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N`$, **strict
-$`L_3^+(\mathbb Z_{13})<L_2^+(\mathbb Z_{13})`$** (`Lasserre3CyclicSOS`,
-Rust to $`p=23,29`$), and standalone 18-module 5-kernel
-`lab/neon_spectral_sos/` proving unconditional
+$`L_3^+(\mathbb{Z}_{13})<L_2^+(\mathbb{Z}_{13})`$**
+(`Lasserre3CyclicSOS`, Rust to $`p=23,29`$), and standalone 18-module
+5-kernel `lab/neon_spectral_sos/` proving unconditional
 $`L_2(H_3(N))\ge N^{2/3}/2`$ ($`\forall N\ge1000`$), cyclic $`p=41`$
 prime gap, interval $`L_2<0.400`$, and 0-axiom 3-AP Avoider–Enforcer
 parity paradox. In saturation, `SaturationK4Exact` proves $`N\le |S|^2`$
@@ -118,7 +118,7 @@ release tags per Build Standard R1) are in \[P5, §6\].
 
 | paper | title | read it for | length |
 |----|----|----|----|
-| P1 | Main White Paper (edition 7.2) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 46 pp. |
+| P1 | Main White Paper (edition 7.3) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 46 pp. |
 | P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 21 pp. |
 | P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | 9 pp. |
 | P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | 16 pp. |
@@ -132,7 +132,7 @@ should read P2, then P5 §§2–4. A newcomer to the repository should read
 this paper’s §4, then P4. Historical editions of the main paper are
 preserved in `grok-dossier/WHITE_PAPER_edition2.1.md` (edition 2.1),
 while `white-paper/` holds the current 10-format consolidated academic
-white-paper edition rebuilt at each release (`v0.19.2`).
+white-paper edition rebuilt at each release (`v0.19.3`).
 
 # 3 Contents of the series
 
@@ -182,6 +182,7 @@ white-paper edition rebuilt at each release (`v0.19.2`).
 | P1 | 8.15 |    Updates in edition 7.0 (2 December 2026, atlas v0.19.0) |
 | P1 | 8.16 |    Updates in edition 7.1 (2 December 2026, atlas v0.19.1) |
 | P1 | 8.17 |    Updates in edition 7.2 (2 December 2026, atlas v0.19.2) |
+| P1 | 8.18 |    Updates in edition 7.3 (3 December 2026, atlas v0.19.3) |
 | P1 | 9 | Reproducibility |
 | P1 | 10 | Cross-seat attribution |
 | P1 | 11 | Open questions, problems, risks and gaps |
@@ -265,7 +266,7 @@ by `tools/navigator.py`.
 # 4 Map of the repository
 
 The repository has 2,789 tracked files at build commit
-`f52958eab835aef1951ad2e5c4792f019ffc78c5`. Table 3 counts them by
+`13bb3ee87006f6ae1e41a967877e2d5c29670ddd`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
@@ -315,7 +316,7 @@ build commit.
 | `lab/`, `lab/out/coverage.csv` | the shared lab and its claim de-duplication output | shared |
 | `neon4-dossier/lean`, `lean/` | Lean 4 projects | Neon, atlas |
 | `CHANGELOG.md`, `VERSION`, `CITATION.cff` | release history, version, citation | owner |
-| `LICENSE`, `NOTICE`, `REUSE.toml` | Apache-2.0; third-party licences | owner |
+| `LICENSE`, `NOTICE`, `REUSE.toml` | Apache-2.0; third-party licenses | owner |
 
 Key files. All paths are relative to the repository root.
 
@@ -398,7 +399,7 @@ upper certificates (\[P1, Lemma 5.2\]).
 | $`f_{k,D}(n)`$, $`f_D(n)`$ | largest number of ones in a 0/1 word of length $`n`$ with no $`k`$ ones in progression with difference $`1\le d\le D`$; $`f_D=f_{3,D}`$ |
 | $`\beta_k(D)`$ | bounded-difference density $`\lim_{n\to\infty}f_{k,D}(n)/n=\inf_n f_{k,D}(n)/n`$ (P1 Lemma 5.1); the map $`D\mapsto\beta_k(D)`$ is the *D-flow* |
 | $`\sigma(w)`$, $`p/q`$, $`M`$ | certificate score $`q\cdot\#\text{ones}(w)-p\,\lvert w\rvert`$, target density, maximal score: $`q\,f_{k,D}(n)\le pn+M`$ |
-| $`\operatorname{cap}_k(\mathbb Z_P)`$ | largest size of a subset of $`\mathbb Z/P\mathbb Z`$ with no nontrivial $`k`$-AP ($`k=3`$ is A304884; for $`k=6`$, $`\sup_{P\ge 8}\operatorname{cap}_6(\mathbb Z_P)/P\le 2/3`$) |
+| $`\operatorname{cap}_k(\mathbb{Z}_P)`$ | largest size of a subset of $`\mathbb{Z}/P\mathbb{Z}`$ with no nontrivial $`k`$-AP ($`k=3`$ is A304884; for $`k=6`$, $`\sup_{P\ge 8}\operatorname{cap}_6(\mathbb{Z}_P)/P\le 2/3`$) |
 | $`\alpha_k(G)`$ | largest size of a subset of a finite group $`G`$ avoiding nontrivial right-power progressions $`a,ad,\dots,ad^{k-1}`$ (complete 11/11 order-64 abelian atlas, 5-group Order-64 Commutator Rigidity Staircase $`36>34>32`$, $`Q_8\times Q_8=28`$, $`H_m`$, dihedral $`D_{2n}`$, dicyclic $`Q_{4n}`$, extraspecial $`E_d^\pm`$, and 51-group order-32 non-abelian atlas) |
 | $`I_3(N)`$, $`T(N,j)`$ | number of 3-AP-free subsets of $`[N]`$; number of those with $`j`$ elements (A051013, A334187) |
 | $`Z_N(z)`$ | independence polynomial $`\sum_j T(N,j)z^j`$ of $`H_3(N)`$ |
@@ -408,10 +409,10 @@ upper certificates (\[P1, Lemma 5.2\]).
 | $`G_k(N)`$ | defect $`\log(N/r_k(N))`$ |
 | $`e_3(N)`$ | normalized defect exponent $`\log G_3(N)/\log\log N`$; Raghavan’s preprint and the construction lower bound give $`1/6\le\liminf e_3\le\limsup e_3\le1/2`$ |
 | $`U_{\mathrm{full}}(N)`$, $`U(N)`$ | full pure linear second-round Sherali–Adams value on $`H_3(N)`$ (also written $`\mathrm{SA}_{R2}(N)`$); exact zero-gap limit $`\lim_{N\to\infty}U_{\mathrm{full}}(N)/N = 6/13`$ (Q6 closed) |
-| $`L_2(n)`$, $`L_t^+(G)`$ | order-2 (degree-4 Boolean SoS) and order-$`t`$ PSD Lasserre relaxation values; $`L_2(H_3(N))\ge N^{2/3}/2`$ ($`N\ge1000`$) and strict $`L_3^+(\mathbb Z_{13}) < L_2^+(\mathbb Z_{13})`$ |
+| $`L_2(n)`$, $`L_t^+(G)`$ | order-2 (degree-4 Boolean SoS) and order-$`t`$ PSD Lasserre relaxation values; $`L_2(H_3(N))\ge N^{2/3}/2`$ ($`N\ge1000`$) and strict $`L_3^+(\mathbb{Z}_{13}) < L_2^+(\mathbb{Z}_{13})`$ |
 | $`s_k(N)`$, $`E(A)`$ | least size of an inclusion-maximal $`k`$-AP-free subset of $`[N]`$ and additive energy ($`s_3(N)=\Theta(\sqrt N)`$, $`s_k(N)/\sqrt N\to\infty`$ for $`k\ge4`$, exact $`s_4(1\text{--}46)`$ + 30/30 LRAT, prime-base $`s_5(43^t)\le 20^t < N^{4/5}`$) |
 | $`M_{\mathrm{MF}}(k)`$, $`M_{\mathrm{BF}}(k)`$ | Maker-first and Breaker-first $`k`$-AP Maker–Breaker thresholds on $`[N]`$ ($`k=3`$: $`5/10`$; $`k=4`$: $`13/17`$; $`k=5`$: $`M_{\mathrm{MF}}(5)=28`$, $`31\le M_{\mathrm{BF}}(5)\le 37`$); paired with strict Avoider–Enforcer parity monotonicity and quadruple $`k=4`$ oscillation (`10..15` AF / `11..16` EF) |
-| $`H_m`$, $`D_{2n}`$, $`Q_{4n}`$, $`E_d^\pm`$ | Heisenberg group over $`\mathbb Z/m`$ (order $`m^3`$, subscript only; not $`H_k(N)`$), dihedral group, generalized quaternion/dicyclic group, and extraspecial 2-group |
+| $`H_m`$, $`D_{2n}`$, $`Q_{4n}`$, $`E_d^\pm`$ | Heisenberg group over $`\mathbb{Z}/m`$ (order $`m^3`$, subscript only; not $`H_k(N)`$), dihedral group, generalized quaternion/dicyclic group, and extraspecial 2-group |
 | $`\log`$ | natural logarithm; $`\log_2`$ when base 2 is meant |
 | $`f\sim g`$, $`f=o(g)`$, $`f=O(g)`$, $`f\asymp g`$ | $`f/g\to1`$; $`f/g\to0`$; $`\lvert f\rvert\le Cg`$ eventually; $`f=O(g)`$ and $`g=O(f)`$ |
 | $`x\approx0.4194`$ | decimal shown to the printed digits; upper bounds are rounded up and lower bounds down |
@@ -459,7 +460,7 @@ complete for the listed terms but blind to synonyms not in the pattern
 | register classes | 5.2, 5.5, 6.1, 7, 8.4, 8.17, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
 | novelty search / gate | 4, 7, 8.17, 9, 11.4, 12 | 2.5, 3.1, 6, 8, 9, 10 | · | 1.3, 5 |
 | reproducibility | 4, 6, 8.15, 9, 11.5 | 4.1, 7, 7.1 | · | · |
-| manifest / SHA-256 | 8.3, 8.16, 8.17, 9, 11.3 | 3.1, 4.4, 5.4, 7.1, 7.2, 8 | 2 | 5 |
+| manifest / SHA-256 | 8.3, 8.16, 8.17, 8.18, 9, 11.3 | 3.1, 4.4, 5.4, 7.1, 7.2, 8 | 2 | 5 |
 | fixed-point CI check | 8.3, 9 | 2.2, 3.1, 8, 9 | 2 | 5 |
 | seat (AI lane) | 1.3, 2.1, 2.3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 8, 8.3, 10 … | 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, 4.4, 5.1, 5.2, 5.3, 5.4, 7.2 … | 1.1, 2, 3.3, 3.4 | 2.1, 3, 4, 5 |
 | owner-only actions | · | 2.2 | · | 2.1, 7 |
@@ -499,27 +500,28 @@ the term (P3 itself excluded). Generated by `tools/navigator.py`.
 
 # References
 
-<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="refs" class="references csl-bib-body hanging-indent"
+entry-spacing="0">
 
 <div id="ref-bloomsisask2023b" class="csl-entry">
 
-Bloom, Thomas F., and Olof Sisask. 2023. *An Improvement to the
-Kelley–Meka Bounds on Three-Term Arithmetic Progressions*.
+Bloom, Thomas F., and Olof Sisask. 2023. “An Improvement to the
+Kelley–Meka Bounds on Three-Term Arithmetic Progressions.”
 
 </div>
 
 <div id="ref-elsholtzroth2026" class="csl-entry">
 
-Elsholtz, Christian, and Arnd Roth. 2026. *A Tower of Reducible Sets and
+Elsholtz, Christian, and Arnd Roth. 2026. “A Tower of Reducible Sets and
 New Lower Bounds for Three-Term Progression-Free Sets in
-$`\mathbb{F}_p^n`$ and in the Integers*.
+$`\mathbb{F}_p^n`$ and in the Integers.”
 
 </div>
 
 <div id="ref-kelleymeka2023" class="csl-entry">
 
 Kelley, Zander, and Raghu Meka. 2023. “Strong Bounds for
-3-Progressions.” *2023 IEEE 64th Annual Symposium on Foundations of
+3-Progressions.” In *2023 IEEE 64th Annual Symposium on Foundations of
 Computer Science (FOCS)*, 933–73.
 <https://doi.org/10.1109/FOCS57990.2023.00059>.
 
@@ -527,7 +529,7 @@ Computer Science (FOCS)*, 933–73.
 
 <div id="ref-raghavan2026" class="csl-entry">
 
-Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
+Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
 
 </div>
 
