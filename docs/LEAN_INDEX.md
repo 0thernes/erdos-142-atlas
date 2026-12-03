@@ -270,9 +270,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/Order64VerifyZ4xZ16B.lean` | `lean` | `leanprover/lean4:v4.35.0` | 16 | 0 | no | lake target (lean_lib Order64VerifyZ4xZ16B) |
 | `lean/Order64VerifyZ64.lean` | `lean` | `leanprover/lean4:v4.35.0` | 20 | 0 | no | lake target (lean_lib Order64VerifyZ64) |
 | `lean/Order64VerifyZ8xZ8.lean` | `lean` | `leanprover/lean4:v4.35.0` | 29 | 0 | no | lake target (lean_lib Order64VerifyZ8xZ8) |
-| `lean/Order64_Z8xZ8_LRAT.lean` | `lean` | `leanprover/lean4:v4.35.0` | 54 | 0 | no | in project dir; not a declared lake target |
-| `lean/Order64_Z8xZ8_LRAT_Certs.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | in project dir; not a declared lake target |
-| `lean/Order64_Z8xZ8_LRAT_Data.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lean/Order64_Z8xZ8_LRAT.lean` | `lean` | `leanprover/lean4:v4.35.0` | 54 | 0 | no | lake target (lean_lib Order64_Z8xZ8_LRAT) |
+| `lean/Order64_Z8xZ8_LRAT_Certs.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib Order64_Z8xZ8_LRAT_Certs) |
+| `lean/Order64_Z8xZ8_LRAT_Data.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Order64_Z8xZ8_LRAT_Data) |
 | `lean/PSDSeparation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 39 | 0 | no | lake target (lean_lib PSDSeparation) |
 | `lean/PSDSeparationTheory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib PSDSeparationTheory) |
 | `lean/PrimeBaseSaturation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 46 | 0 | no | lake target (lean_lib PrimeBaseSaturation) |

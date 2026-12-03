@@ -619,3 +619,12 @@ name = "SaturationK4CertsB3"
 
 [[lean_lib]]
 name = "SaturationK4Exact"
+
+[[lean_lib]]
+name = "Order64_Z8xZ8_LRAT_Data"
+
+[[lean_lib]]
+name = "Order64_Z8xZ8_LRAT_Certs"
+
+[[lean_lib]]
+name = "Order64_Z8xZ8_LRAT"

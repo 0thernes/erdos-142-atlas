@@ -1,6 +1,6 @@
 # Erdős #142 — The Joint Fixed Point
 
-[![CI](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml) [![Build Standard audit](https://img.shields.io/badge/build%20standard-v1.2.0-0075ca)](docs/BUILD_STANDARD_COMPLIANCE.md) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Erdős #142](https://img.shields.io/badge/erdos%20%23142-%2310%2C000%20open-7057ff)](https://www.erdosproblems.com/142) [![grok-lean-core](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml) [![grok-papers-check](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml) [![grok-novelty-gate](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml)
+[![CI](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml) [![Build Standard audit](https://img.shields.io/badge/build%20standard-v1.2.0-0075ca)](docs/BUILD_STANDARD_COMPLIANCE.md) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Erdős #142](https://img.shields.io/badge/Erd%C5%91s%20%23142-%2410%2C000%20open-7057ff)](https://www.erdosproblems.com/142) [![grok-lean-core](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml) [![grok-papers-check](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml) [![grok-novelty-gate](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml)
 
 For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic progression. Erdős #142 asks for an explicit function $g_k$ for which $r_k(N)/g_k(N)\to1$. The problem remains open.
 
@@ -23,7 +23,7 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 | upper | $r_3(N)\le N\exp(-c(\log N)^{1/12})$ | Kelley–Meka 2023, arXiv 2302.05537 | verified |
 | upper | $r_3(N)\le N\exp(-c(\log N)^{1/9})$ | Bloom–Sisask 2023, arXiv 2309.02353 (preprint) | verified |
 | upper | $r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$ | Raghavan 2026, arXiv 2603.27045v3 (preprint) | reported |
-| lower | $r_3(N)\ge N\,2^{-(2\sqrt{\log_2 N}+o(1))}$ | Behrend 1946, PNAS 32 | verified |
+| lower | $r_3(N)\ge N\,2^{-(2\sqrt{2}+o(1))\sqrt{\log_2 N}}$ | Behrend 1946, PNAS 32 | verified |
 | lower | $r_3(N)\ge N\exp(-(2\sqrt{\ln(24/7)}+o(1))\sqrt{\ln N})$ | EHPS 2024, arXiv 2406.12290 | reported |
 | lower | $r_3(N)\ge N\exp(-C\sqrt{\log N})$ for every $C>2\sqrt{\ln(250/73)}$ | 555tery 2026, replayed by this repository | proof-checked |
 | lower | $r_3(N)\ge N\exp(-(C'+o(1))\sqrt{\ln N})$, $C'=C\sqrt{\ln 2}<2.17035$ | Elsholtz–Roth 2026, arXiv 2611.40206v1 (preprint) | reported |
@@ -49,7 +49,7 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 
 **Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Terminology, notation and LaTeX style](docs/TERMINOLOGY.md) · [Dual checklist audit (Build Standard + Playbook)](docs/CHECKLIST_AUDIT.md) · [Architecture](docs/architecture.md) · [Principles](docs/PRINCIPLES.md) · [Ergonomics](docs/ERGONOMICS.md) · [Lean source index](docs/LEAN_INDEX.md) · [Repository map](docs/REPO_MAP.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
-- **Status:** working atlas, v0.19.4 ([release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.19.4)). Erdős #142 remains open. The publications are unrefereed.
+- **Status:** working atlas, v0.19.5 ([release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.19.5)). Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
@@ -59,7 +59,7 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 
 ---
 
-**Paper series (v0.19.4, Edition 7.4).** Five papers built from one repository state, Markdown and PDF, in [`papers/suite/`](papers/suite/README.md): [P1 Main White Paper](papers/suite/E142-P1-Main-White-Paper.pdf) · [P2 Methods, Verification and Audit](papers/suite/E142-P2-Methods-Verification-Audit.pdf) · [P3 Navigator](papers/suite/E142-P3-Navigator.pdf) (start here: contents, index, glossary) · [P4 Atlas maps](papers/suite/E142-P4-Atlas.pdf) · [P5 Open Problems, Errata and Risks](papers/suite/E142-P5-Open-Problems-Risk-Register.pdf).
+**Paper series (v0.19.5, Edition 7.5).** Five papers built from one repository state, Markdown and PDF, in [`papers/suite/`](papers/suite/README.md): [P1 Main White Paper](papers/suite/E142-P1-Main-White-Paper.pdf) · [P2 Methods, Verification and Audit](papers/suite/E142-P2-Methods-Verification-Audit.pdf) · [P3 Navigator](papers/suite/E142-P3-Navigator.pdf) (start here: contents, index, glossary) · [P4 Atlas maps](papers/suite/E142-P4-Atlas.pdf) · [P5 Open Problems, Errata and Risks](papers/suite/E142-P5-Open-Problems-Risk-Register.pdf).
 
 The [frontier addendum](papers/suite/FRONTIER-ADDENDUM.md) identifies **118 exact cutoff entries** beyond Raff and Zeilberger’s printed table (closing $\beta_3(52\text{--}64)=14/65$, $\beta_3(65\text{--}68)=14/69$, and **$\beta_3(69\text{--}84)=1/5$**; $\beta_4(27\text{--}34)=2/5$; tightening $\beta_5(25\text{--}26)\in[5/9, 3/5]$; closing $\beta_6(5\text{--}10)$ + all-period cyclic ceiling $\sup_{P\ge 8}\operatorname{cap}_6(\mathbb{Z}_P)/P \le 2/3$; **closing P5 Q6 with zero gap at $\lim U_{\mathrm{full}}(N)/N = 6/13$** across [`SA2ExactLimit.lean`](lean/SA2ExactLimit.lean) and [`SA2ExactSixThirteenths.lean`](lean/SA2ExactSixThirteenths.lean) + universal Rook-Placement SA limits in [`SAHierarchyExact.lean`](lean/SAHierarchyExact.lean)/[`RookFolnerSA.lean`](lean/RookFolnerSA.lean); proving **strict $L_3^+(\mathbb{Z}_{13})<L_2^+(\mathbb{Z}_{13})$** in [`Lasserre3CyclicSOS.lean`](lean/Lasserre3CyclicSOS.lean) + **$L_2(H_3(N))\ge N^{2/3}/2$** & cyclic `p=5..37`/`p=41` gap in [`lab/neon_spectral_sos/`](lab/neon_spectral_sos/README.md); closing **all 11/11 order-64 abelian optima in Lean** in [`Order64AbelianComplete.lean`](lean/Order64AbelianComplete.lean) + $\alpha_4(H_5)=42$ + infinite non-abelian $D_{2n}/Q_{4n}/E_d^\pm$ and order-16/32 atlases; and proving **$s_5(43^t)\le 20^t < N^{4/5}$** + super-$\sqrt{N}$ separation in [`PrimeBaseSaturation.lean`](lean/PrimeBaseSaturation.lean)/[`SaturationEnergyGap.lean`](lean/SaturationEnergyGap.lean)), compares the contributions from all six research lanes, and gives the limits of the priority search. Its [quantum-walk table](lab/comb042_replay/extremal_supports.tsv) reports five exact observables for every maximum 15-site support in [1,40].
 
@@ -233,7 +233,7 @@ The `just tables`, `just lab` and `just verify` recipes regenerate the registers
 
 ---
 
-## Key numbers (2026-12-03, v0.19.4)
+## Key numbers (2026-12-03, v0.19.5)
 
 - `r_3(211) = 43` ([43-site lower witness, independent enumeration and Lean proof](lab/witness211/README.md)); `r_3(212) ∈ {43,44}` (Dec 2 128-cube C&C archive in `grok-dossier/lab/r3_212/cnc-20261202/`); `r_4(142)=58`; `r_5(115)=67`; `r_6(147)=95`. Default-CI Lean exact tables reach **`r_3(0..49)`**, `r_4(0..30)`, `r_5(0..28)`, `r_6(0..29)` (`140` exact values).
 - Longest k=3 plateau: `N=174..193`, value 40, 20 terms.

@@ -98,14 +98,19 @@ SKIP_SUFFIX = {
     ".pdf", ".png", ".jpg", ".jpeg", ".olean", ".pyc", ".woff", ".zip",
     ".xlsx", ".ttf", ".otf", ".wasm", ".bin",
 }
-SCAN_ROOTS = ("grok-dossier", "papers/suite", "site")
+SCAN_ROOTS = ("README.md", "grok-dossier", "papers/suite", "site")
 SKIP_PARTS = {".git", ".lake", "__pycache__", "node_modules", ".tmp", "white-paper-build"}
 SKIP_FILES = {"check_constants.py"}
+# Reject the Behrend base-2 typo 2^{-(2\sqrt{\log_2 N}+o(1))} missing \sqrt{2} (actual exponent is -(2\sqrt{2}+o(1))\sqrt{\log_2 N}).
+BASE2_MISSING_SQRT2 = re.compile(r"2\^\s*\{\s*-\s*\(\s*2\s*\\sqrt\s*\{\s*\\log_2\s*N\s*\}", re.I)
 
 
 def typo_hits(text):
     hits = []
     for i, line in enumerate(text.splitlines(), 1):
+        if BASE2_MISSING_SQRT2.search(line):
+            hits.append(i)
+            continue
         if not TYPO_FORMULA.search(line):
             continue
         stripped = MULT_AFTER.sub("", line)
@@ -122,7 +127,8 @@ def scan_behrend_typo(repo: Path):
         root = repo / root_name
         if not root.exists():
             continue
-        for path in root.rglob("*"):
+        paths = [root] if root.is_file() else root.rglob("*")
+        for path in paths:
             if path.is_dir() or path.suffix.lower() in SKIP_SUFFIX:
                 continue
             if any(part in SKIP_PARTS for part in path.parts):

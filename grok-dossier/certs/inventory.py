@@ -355,6 +355,14 @@ def rows() -> list[dict[str, str]]:
         "evidence": "lean/SaturationK4Exact.lean; lean/SaturationK4Theory.lean; lab/saturation_k4/s4_exact.json; lab/saturation_k4/verify_s4.zig; lab/out/four_pillar_six_kernel_receipt.txt",
         "note": "5-kernel zero-Mathlib Lean 4.35.0 (6-module DAG, nanoda_bin 3,129 decls): proves N <= |S|^2 for all k>=4 vs 2N <= 3|S|^2 - |S| for k=3, LeanLRAT-certified exact s_4(1..22), maximal witnesses N=23..46, and N=33 palindromic symmetry; independently corroborated by Zig 0.17.0 across all 46 maximal witnesses and 30/30 CaDiCaL LRAT proofs N=4..33 (~6.04M hints + 2 tamper controls).",
     })
+    out.append({
+        "id": "ORDER64_Z8X8_LRAT",
+        "claim": "independent second pure-kernel LeanLRAT proof of alpha_4(Z_8 x Z_8) = 28 via AGL(2,Z_4)->AGL(2,Z_8) lifting and 4,786 RUP/LRAT steps",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/Order64_Z8xZ8_LRAT.lean; lean/Order64_Z8xZ8_LRAT_Certs.lean; lean/Order64_Z8xZ8_LRAT_Data.lean; lean/LeanLRAT.lean",
+        "note": "Registered in lean/lakefile.toml and verified live by Lean 4.35.0 + leanchecker (standard axioms only, zero sorry/native_decide): independent of Order64AbelianComplete's RefuteTree32 proof, reducing Z_8 x Z_8 to 11 AGL(2,Z_4) coset orbits lifted to AGL(2,Z_8) and refuted by 11 embedded 48-variable LeanLRAT proofs (4,786 RUP/LRAT steps).",
+    })
 
     return out
 

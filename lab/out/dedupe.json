@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 713,
-    "merged_claims": 713,
+    "input_claims": 714,
+    "merged_claims": 714,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 695,
+      "in": 696,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 264,
       "construction": 64,
       "asymptotic": 124,
-      "meta": 261
+      "meta": 262
     },
     "reflection_edges": []
   },
@@ -24413,6 +24413,48 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "54232666717464cb84eb82ca4a36c1ead9a140ddd6353ff918dac95e2429babd",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AG19F1",
+      "seat": "GLM",
+      "zone": "Meta",
+      "cls": "error",
+      "statement": "v0.19.5 (Edition 7.5) live-tip mathematical, Lean-target, and register audit: corrected Behrend 1946 base-2 lower bound in README.md:26 (was missing sqrt(2) and misplacing o(1), now 2^(-(2 sqrt(2)+o(1)) sqrt(log_2 N))) and added permanent BASE2_MISSING_SQRT2 regression guard over README.md in papers/suite/tools/check_constants.py; fixed README.md:3 prize badge (#10,000 -> $10,000 open); repaired unproved strict inequality 1137/2423 < U(26)/26 in P1 Theorem 5.13 (05_thm.md:101) with aligned finite-window upper-bound comparison; registered missing Order64_Z8xZ8_LRAT{_Data,_Certs,} targets in lean/lakefile.toml (live Lean 4.35.0 + leanchecker verified), inventory.py (37 verified rows), and coverage.tsv (P5.21); fixed cyclic NW18B2/B3/B4 ID permutation in 08_errata.md, site/build_site.py, and site/dossier.py; escaped table math |A| and |S| delimiters in P1 11_open.md and P5 01_agenda.md; and synced ROADMAP.md counts, GitHub Release v0.19.5, and Repo About.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "verified",
+      "evidence": [
+        "README.md",
+        "grok-dossier/certs/inventory.py",
+        "grok-dossier/lean-coverage/coverage.tsv",
+        "lean/lakefile.toml",
+        "papers/suite/p1/src/05_thm.md",
+        "papers/suite/p1/src/08_errata.md",
+        "papers/suite/tools/check_constants.py",
+        "site/build_site.py",
+        "site/dossier.py"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:AG19F1",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "c6b9936196f205f27a7574b85fa8e44ace295e0c302894af0f41891be299299b",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

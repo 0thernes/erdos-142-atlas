@@ -3,7 +3,7 @@
 From atlas release v0.4.0 (1 December 2026, Asia/Manila) the Grok-seat white paper continues as
 **P1, the main white paper of the Erdős #142 Atlas paper series**:
 
-- [`papers/suite/E142-P1-Main-White-Paper.md`](../papers/suite/E142-P1-Main-White-Paper.md) and `.pdf` (currently **edition 7.1, atlas release v0.19.3**; initiated at edition 3.0 / v0.4.0)
+- [`papers/suite/E142-P1-Main-White-Paper.md`](../papers/suite/E142-P1-Main-White-Paper.md) and `.pdf` (currently **edition 7.1, atlas release v0.19.5**; initiated at edition 3.0 / v0.4.0)
 - the other four papers and the build: [`papers/suite/`](../papers/suite/README.md)
 
 Earlier editions are kept unchanged beside this file:
