@@ -131,7 +131,7 @@ no tracked file and is named with a count of zero.
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
 | `neon4-dossier` | evidence | 250 | 16,120,212 | another lane's claims, Lean project and paper |
 | `opus-dossier` | evidence | 35 | 273,509 | another lane's lab, vacuity proof and source captures |
-| `papers` | publication | 168 | 6,541,891 | the five-paper suite and the local-density paper |
+| `papers` | publication | 168 | 6,541,906 | the five-paper suite and the local-density paper |
 | `period19.py` | evidence | 1 | 1,989 | the exhaustive period check at cutoff 19 |
 | `plot_halves.py` | evidence | 1 | 2,266 | the figure generator |
 | `repo-checklist` | config | 11 | 282,666 | the Build Standard audit and its item-level results |
@@ -147,7 +147,7 @@ no tracked file and is named with a count of zero.
 | `tsotchke` | evidence | 33 | 545,536 | a vendored third-party tree, mapped but not modified |
 | `tsotchke_repos.py` | tooling | 1 | 632 | the script that maps the vendored third-party repositories |
 | `verify_halves.py` | evidence | 1 | 3,362 | the independent verifier of that experiment |
-| `white-paper` | publication | 19 | 14,317,028 | the canonical multi-format white-paper pack |
+| `white-paper` | publication | 19 | 14,318,187 | the canonical multi-format white-paper pack |
 
 ## Duplicate content
 
@@ -174,11 +174,11 @@ its own provenance. The groups below are the largest; the tree holds
 
 | Path | Bytes |
 |---|---:|
-| `white-paper/ERDOS_142_ATLAS.pdf` | 5,242,922 |
+| `white-paper/ERDOS_142_ATLAS.pdf` | 5,242,913 |
 | `lab/neon_frontier_chain/k5_N28_MF_dag.json` | 5,133,672 |
 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` | 4,889,168 |
 | `lab/cutoff22-future/cutoff22.ap4.xz` | 3,593,468 |
-| `white-paper/ERDOS_142_ATLAS.zip` | 3,463,489 |
+| `white-paper/ERDOS_142_ATLAS.zip` | 3,464,063 |
 | `neon4-dossier/tsotchke-bridge/results/cutoff69_k3_1_5.ap3w` | 2,384,604 |
 | `neon4-dossier/tsotchke-bridge/results/cutoff27_k4_2_5.ap4` | 2,355,636 |
 | `lab/saturation4_certificates/proofs/s4-33-atmost-11-other.drup.gz` | 1,868,819 |

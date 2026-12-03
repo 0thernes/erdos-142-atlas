@@ -105,7 +105,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/d80fdc16d29d36de47c702e37fadbfb437864f7b/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -385,7 +385,7 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`53a69730448d39374e98892fcc96ab33c3cd2fc4`. The source commit identifies
+`d80fdc16d29d36de47c702e37fadbfb437864f7b`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**

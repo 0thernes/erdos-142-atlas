@@ -2,24 +2,24 @@
 
 Version 0.15.0 · 2026-12-02 · 648 findings and 165 bounds.
 
-Research input revision `53a69730448d39374e98892fcc96ab33c3cd2fc4`.
+Research input revision `d80fdc16d29d36de47c702e37fadbfb437864f7b`.
 
-The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. At cutoff 27, the earlier upper bounds 517/1746, 16/55 and 25/86 remain valid. The exact scalar-relaxation optimum is 25/86. A later exact proof gives 2/7 at 27 and 3/13 throughout 39–51. [Latest proof](https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lab/astra_prefix_crosscheck/cutoff39.md) [Scalar and conditioned certificates](https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/lab/astra_multilag/README.md)
+The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. For three-term cutoffs, exact densities now reach **D = 84** (`2/7` at 27, `3/13` through 39–51, `14/65` through 52–64, `14/69` through 65–68, and `1/5` through 69–84), contributing **118 additional exact entries** across `k = 3..6` beyond Raff–Zeilberger 2009 alongside TI-dual Q6 `[6/13, 1137/2423]`, all-$N$ Maker–Breaker `k = 3,4` and `M_MF(5) = 28`, and quadruple-verified `N = 104` Q9 log-concavity failure. [Frontier addendum](https://github.com/0thernes/erdos-142-atlas/blob/d80fdc16d29d36de47c702e37fadbfb437864f7b/papers/suite/FRONTIER-ADDENDUM.md) · [D=69..84 Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/d80fdc16d29d36de47c702e37fadbfb437864f7b/lean/Cutoff69Plateau.lean) · [Cutoff 39–51 proof](https://github.com/0thernes/erdos-142-atlas/blob/d80fdc16d29d36de47c702e37fadbfb437864f7b/lab/astra_prefix_crosscheck/cutoff39.md)
 
-Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/53a69730448d39374e98892fcc96ab33c3cd2fc4/BOUND_ZOO.csv)
+Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/d80fdc16d29d36de47c702e37fadbfb437864f7b/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/d80fdc16d29d36de47c702e37fadbfb437864f7b/BOUND_ZOO.csv)
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
 | [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 314,358 | `303795b6239594fb` |
-| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 662,501 | `96a48d5bee5c86e4` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 890,953 | `362f53a640545adb` |
-| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 382,882 | `0bb33aca05d8645b` |
-| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 5,242,922 | `6fc38f9a1c7bf0b9` |
-| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 375,867 | `d1db161a8cacf44a` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 1,222,335 | `b3f73bf7f4fc90ff` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 884,209 | `4eda19517424123c` |
+| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 662,501 | `58489aa502553f05` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 890,953 | `f11afbc24c78450c` |
+| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 382,882 | `07a6849d9f0d9b22` |
+| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 5,242,913 | `e9ca34ce779e03e2` |
+| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 375,867 | `86aece20b635f10c` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 1,222,335 | `ca1435780368de76` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 884,209 | `7408f37565014d15` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 846,369 | `271b2a98df47fd2e` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 846,369 | `8dcab7b4653a5037` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 

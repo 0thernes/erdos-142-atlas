@@ -16,8 +16,8 @@
 - Not peer reviewed. No human has checked every argument.
 - Erdős #142 remains open: no asymptotic formula, order of magnitude, or exponent
   limit is proved.
-- The three-term cutoff density is known exactly through 51. At cutoff 52 the certified interval [14/65, 11/48] leaves its exact value open.
-- The r_3/r_65 density form depends on Raghavan's unrefereed 1/6 preprint.
+- The three-term cutoff density is known exactly through 84 (`β_3(52..64)=14/65`, `β_3(65..68)=14/69`, `β_3(69..84)=1/5`); the next open cutoffs are `D=85` ($k=3$), `D=35` ($k=4$), narrowing `[5/9, 3/5]` at `D=25..26` ($k=5$), and `D=11` (`[13/20, 15/23]`, $k=6$).
+- The r_3/r_65 density form depends on Raghavan's unrefereed 1/6 preprint; fixed-level Lasserre/SDP blindness (`Q7`) and `r_3(212) ∈ {43, 44}` (`Q12`) remain open.
 - The Lee–Yang fit describes a finite power law for N ≤ 24. A phase-transition interpretation remains unproved.
 - The annealer baseline is a heuristic and misses N=36,37.
 
