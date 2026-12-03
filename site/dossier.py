@@ -175,7 +175,7 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
     are Fractions; `exact` means low == high.  The checks raise if a register disagrees.
     """
     z = zoo(root)
-    out: dict[int, list[dict]] = {3: [], 4: [], 5: []}
+    out: dict[int, list[dict]] = {3: [], 4: [], 5: [], 6: []}
 
     def seg(k, lo, hi, low, high, source, ref, label, credit):
         out[k].append({"lo": lo, "hi": hi, "low": _frac(low), "high": _frac(high),
@@ -249,6 +249,25 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
         row = z[zid]
         _zoo_has(row, low, high)
         seg(5, lo, hi, low, high, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
+
+    # k = 6: D = 1..6 unconditional Lean (K6RothEscape, NW14B4); D = 7..11 dual Zig/Rust + 5-kernel Lean (NW12B3).
+    spec6 = [
+        (1, 1, "5/6", "5/6", "NW14B4"),
+        (2, 4, "4/5", "4/5", "NW14B4"),
+        (5, 5, "11/15", "11/15", "NW14B4"),
+        (6, 6, "5/7", "5/7", "NW14B4"),
+        (7, 7, "28/41", "28/41", "NW12B3"),
+        (8, 8, "277/412", "277/412", "NW12B3"),
+        (9, 9, "75/112", "75/112", "NW12B3"),
+        (10, 10, "17/26", "17/26", "NW12B3"),
+        (11, 11, "13/20", "15/23", "NW12B3"),
+    ]
+    for lo, hi, low, high, zid in spec6:
+        row = z.get(zid)
+        if row is None:
+            raise SystemExit("BOUND_ZOO.csv is missing " + zid)
+        _zoo_has(row, low, high)
+        seg(6, lo, hi, low, high, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
     return out
 
 
@@ -495,9 +514,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 
     fs = c["findings"]["status"]
     cov = c["coverage"]["status"]
-    exact_last = {k: last_consecutive_exact(lad[k]) for k in (3, 4, 5)}
+    exact_last = {k: last_consecutive_exact(lad[k]) for k in (3, 4, 5, 6)}
     addendum = addendum_last_exact(root)
-    for k in (3, 4, 5):
+    for k in (3, 4, 5, 6):
         if addendum.get(k) != exact_last[k]:
             raise SystemExit("ladder ends at %d for k=%d but the frontier addendum says %s"
                              % (exact_last[k], k, addendum.get(k)))
@@ -663,11 +682,14 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 %s
 <h3 id="c-ladder-k5">k = 5 (exact for 5 \u2264 D \u2264 %d)</h3>
 %s
+<h3 id="c-ladder-k6">k = 6 (exact through D = %d)</h3>
+%s
 <p class="meta">Every value in these tables is read at build time from the file or BOUND_ZOO row named in the last column; the build stops if a register no longer states it. The last exact cutoffs agree with the %s. At D = 12 the maximizing period-177 word contains a three-term progression of step 13 (the \u201cRoth escape\u201d, MCode MC03); at four-term cutoff 22, the period-78 word contains a four-term progression of step 23.</p>
 """ % (svg_ladder(lad), exact_last[3], table(["D", "\u03b2\u2083(D)", "Label", "Credit (register text)", "Register"], ladder_rows(3), "Three-term ladder"),
        src("lab/neon_plateau_replay/README.md", "Finite proof and replay"),
        exact_last[4], table(["D", "\u03b2\u2084(D)", "Label", "Credit (register text)", "Register"], ladder_rows(4), "Four-term ladder"),
        exact_last[5], table(["D", "\u03b2\u2085(D)", "Label", "Credit (register text)", "Register"], ladder_rows(5), "Five-term ladder"),
+       exact_last[6], table(["D", "\u03b2\u2086(D)", "Label", "Credit (register text)", "Register"], ladder_rows(6), "Six-term ladder"),
        src("papers/suite/FRONTIER-ADDENDUM.md", "frontier addendum"))))
 
     # ---------------------------------------------------------------- 6 exact values
