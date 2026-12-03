@@ -8,4 +8,4 @@ Table: Findings register rows by owning lane and status. Owner follows the id-pr
 | MCode lane | 1 | 14 | 34 | 1 | · | 50 |
 | Neon lane | · | · | 19 | · | · | 19 |
 | Shared (novelty gate) | · | · | 1 | · | · | 1 |
-| Unattributed (shared scripts/gen_tables.py) | 39 | 112 | 7 | 3 | · | 161 |
+| Unattributed (shared scripts/gen_tables.py) | 39 | 118 | 7 | 3 | · | 167 |

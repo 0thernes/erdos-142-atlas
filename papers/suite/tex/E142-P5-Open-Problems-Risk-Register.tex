@@ -42,15 +42,15 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
 \newsavebox\pandoc@box
@@ -83,13 +83,17 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.17.2 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.18.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
-  pdftitle={Open Problems, Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
+  pdftitle={Open Problems{,} Errata and Risk Register for Erdős \#142 and Its Atlas: A Research Agenda},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -106,7 +110,7 @@ Atlas: A Research Agenda}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.17.2)}
+\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.18.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{2 December 2026 (US Pacific, UTC−8)}
@@ -126,8 +130,8 @@ studies it, and turns it into a research agenda. It has two halves. The
 mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
-the atlas's error and issue register at release v0.17.2: 33 sweep items,
-34 consolidated errata, 53 distinct conflicts, 652 findings rows and 8
+the atlas's error and issue register at release v0.18.0: 33 sweep items,
+34 consolidated errata, 53 distinct conflicts, 658 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -143,7 +147,6 @@ register; Erdős problems; arithmetic progressions; research integrity.
 \end{abstract}
 
 {
-\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -158,11 +161,11 @@ assessment of what an answer would change and a first step. ``Impact''
 is a judgement, not a measurement.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0452}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0519}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2660}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1710}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4458}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0451}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0508}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2651}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1704}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4486}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -206,27 +209,27 @@ Cor. 5.9{]} \\
 A & Q7 & does a fixed level of Sherali--Adams or Lasserre give \(o(N)\)
 on \(H_3(N)\)? & a ``no'' (integrality gap) would show that
 bounded-level relaxations cannot reach \#142 & \textbf{Sherali--Adams
-half settled (\texttt{proof-\allowbreak{}checked}):}
-\texttt{lean/\allowbreak{}SheraliAdamsBarrier.\allowbreak{}lean} proves
-\(\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N\) for every \(t\ge1\)
-(strictly beating \(2/(t+3)\)) and
-\(\mathrm{SA}_1(H_k(N))\ge\frac{(k-1)^2}{k^2-k+1}N\) for all \(k\ge3\),
-while 5-kernel
-\texttt{lean/\allowbreak{}SheraliAdamsHierarchyBarrier.\allowbreak{}lean}
-proves \(\mathrm{SA}_t^{\mathrm{full}}(H_k(N))\ge\frac{k-1}{t+k}N\) for
-all \(k\ge3,t\ge1,N\ge1\); the \textbf{Lasserre/\allowbreak{}SDP}
-fixed-level question remains open \\
+half settled (\texttt{proof-\allowbreak{}checked}) +
+\(L_2\ge N^{2/3}/2\) proved:} \texttt{SheraliAdamsBarrier},
+\texttt{SheraliAdamsHierarchyBarrier}, \& \texttt{RookFolnerSA} prove
+\(\mathrm{SA}_t(H_k(N))=\Omega_{k,t}(N)\) (\(\forall k\ge3, t\ge1\));
+standalone 18-module 5-kernel
+\texttt{lab/\allowbreak{}neon\_\allowbreak{}spectral\_\allowbreak{}sos/\allowbreak{}}
+proves \(L_2(H_3(N))\ge N^{2/3}/2\) (\(\forall N\ge1000\)); whether
+fixed-level \(L_t(H_3(N))\) stays \(\Omega(N)\) or drops to \(o(N)\)
+remains open \\
 B & Q5 & decay rate of \(\beta_3(D)\) & ties the bounded-difference
 model to \(r_3\) quantitatively & prove a two-sided bound sharper than
 {[}P1, Thm 5.5{]} \\
 B & Q6 & \(\lim U(N)/N\) for round-2 Sherali--Adams & quantifies the
 strongest relaxation computed & \textbf{CLOSED
-(\texttt{proof-\allowbreak{}checked}, v0.17.0):}
-\texttt{lean/\allowbreak{}SA2ExactLimit.\allowbreak{}lean} proves
-\(\lim_{N\to\infty} U_{\mathrm{full}}(N)/N = 6/13\) unconditionally
-(collapsing \([6/13, 1137/2423]\) to zero gap), paired with exact
-all-\(k\) \(\mathrm{SA}_1\) in
-\texttt{lean/\allowbreak{}SAHierarchyExact.\allowbreak{}lean} \\
+(\texttt{proof-\allowbreak{}checked}, v0.17.0--v0.18.0):} two
+independent Lean proofs (\texttt{SA2ExactLimit} + 5-kernel
+\texttt{SA2ExactSixThirteenths}) prove
+\(\lim U_{\mathrm{full}}(N)/N = 6/13\); \texttt{SAHierarchyExact} proves
+all-\(k\) \(\mathrm{SA}_1\); \texttt{RookFolnerSA} proves exact
+\(\mathrm{SA}_2(H_4)\to 21/34\), \(\mathrm{SA}_2(H_5)\to 52/73\), and
+strict \(8/21\le\mathrm{SA}_3(H_3)/N\le 8/19<6/13\) \\
 B & Q2 & is \(\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb Z_P)/P\)
 for \(D\ge13\)? & would reduce the ladder to cyclic caps & confirmed
 through \textbf{\(D=84\)} by exact \(\beta_3(52\text{--}64)=14/65\),
@@ -260,40 +263,40 @@ all-period cyclic ceiling \(\le 2/3\) (\texttt{RothEscapeCascade},
 \(13/20\le\beta_6(11)\le 15/23\). Next open cutoffs: \textbf{\(D=85\)
 (\(k=3\))}, \(D=35\) (\(k=4\)), narrowing \([5/9,3/5]\) (\(k=5\)), and
 \(D=11\) (\(k=6\)). \\
-C & Q8 & \(L_2(n)\) for \(n\ge18\); rational \(L_2(17)=8\) & finite
-values & memory-bounded SDP on a larger machine \\
-C & Q10 & \(\lim s_3(N)/\sqrt N\); order of \(s_4(N)\) & saturation
-constant &
-\texttt{lean/\allowbreak{}SaturationEnergyGap.\allowbreak{}lean} proves
+C & Q8 & \(L_2(n)\) (\(n\ge18\)); \(L_3^+\) vs \(L_2^+\); rational
+\(L_2(17)=8\) & finite SoS values & strict
+\(L_3^+(\mathbb Z_{13})<L_2^+(\mathbb Z_{13})\) proved
+(\texttt{Lasserre3CyclicSOS}, Rust to \(p=23,29\)); interval
+\(L_2<0.400\) (\(N=28,29\)) \& cyclic \(p=41\) gap proved
+(\texttt{lab/\allowbreak{}neon\_\allowbreak{}spectral\_\allowbreak{}sos/\allowbreak{}});
+next: rational \(L_2(17)=8\) and \(L_2(18)\) \\
+C & Q10 & \(\lim s_3(N)/\sqrt N\); order of \(s_4(N)\) and \(s_5(N)\) &
+saturation constant & \texttt{SaturationEnergyGap} proves
 \((N-|A|)^2\le k^2|A|\max(E_{1,1}, E_{2,1})\) separating \(k\ge 4\) from
-\(\sqrt N\); next: extend exact table past \(n=65\) and sharpen
-\(s_4\) \\
+\(\sqrt N\); 5-kernel \texttt{PrimeBaseSaturation} proves
+\(s_k((k+1)^t)\le(k-1)^t\) and sub-\(N^{4/5}\) \(s_5(43^t)\le 20^t\);
+next: extend exact tables and sharpen \(s_4\) \\
 C & Q12 & \(r_3(212)\in\{43,44\}\) & one exact value & Ergezer's hard
 pocket \citep{ergezer2026}; 43-site model verified
 (\texttt{model-\allowbreak{}replay.\allowbreak{}json}), Dec 2 128-cube
 C\&C run undecided (0/\allowbreak{}128 cubes solved,
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}r3\_\allowbreak{}212/\allowbreak{}cnc-\allowbreak{}20261202/\allowbreak{}}) \\
-C & Q13, Q14 & Heisenberg groups \(H_m\), \(m>4\); \((\mathbb Z/4)^n\)
-(\(n\ge4\)); Maker--Breaker \(k\ge5\) & small structures & \textbf{Q13
-at \(m=5\) closed self-contained:}
-\(\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42\)
-(\texttt{lean/\allowbreak{}HeisenbergH5.\allowbreak{}lean},
-\texttt{lean/\allowbreak{}H5AffineCap.\allowbreak{}lean},
-\texttt{lab/\allowbreak{}heisenberg\_\allowbreak{}h5/\allowbreak{}},
-\texttt{lab/\allowbreak{}neon\_\allowbreak{}frontier\_\allowbreak{}chain/\allowbreak{}});
-all 11 order-64 abelian controls
-(\texttt{lab/\allowbreak{}z64\_\allowbreak{}control/\allowbreak{}},
-8/\allowbreak{}11 in Lean
-incl.\allowbreak{}~\texttt{Exponent4GroupBound} + infinite
-\((\mathbb Z/4)^n\) dichotomy \texttt{Z4RankObstruction}, order-256
-\(120\le\alpha_4((\mathbb Z/4)^4)\le135\)) and Maker--Breaker
-3-AP/\allowbreak{}4-AP (\texttt{MakerBreaker3AP.\allowbreak{}lean},
-\texttt{MakerBreaker4AP.\allowbreak{}lean}) complete. \textbf{Q14
-Maker-first at \(k=5\) closed:} \(M_{\mathrm{MF}}(5)=28\) exact
-(\texttt{lean/\allowbreak{}MakerBreaker5APFinal.\allowbreak{}lean}
-proves \(N\ge28\); dual C++20/\allowbreak{}Rust proves \(N\le27\)) and
-\(31\le M_{\mathrm{BF}}(5)\le37\) (dual C++20/\allowbreak{}Rust). Next:
-exact \(\alpha_4((\mathbb Z/4)^4)\), \(H_7\), exact
+C & Q13, Q14 & Heisenberg \(H_m\) (\(m>4\)), non-abelian \&
+\((\mathbb Z/4)^n\); Maker--Breaker \(k\ge5\) & small structures &
+\textbf{Q13 at \(m=5\) \& all 11/\allowbreak{}11 order-64 abelian groups
+closed in Lean:} \(\alpha_4(H_5)=42\)
+(\texttt{HeisenbergH5}/\allowbreak{}\texttt{H5AffineCap}), all
+11/\allowbreak{}11 order-64 abelian groups
+(\texttt{Order64AbelianComplete} + 345 pure-RUP LRAT in
+\texttt{lab/\allowbreak{}order64\_\allowbreak{}lrat/\allowbreak{}}),
+infinite \((\mathbb Z/4)^n\) /\allowbreak{} \(D_{2n}\) /\allowbreak{}
+\(Q_{4n}\) laws, and \textbf{51-group order-32 non-abelian atlas}
+(\(Q_{32}=8<9\), \texttt{NonAbelianOrder32Splitting}). \textbf{Q14:}
+\(k=3,4\) dual Lean + exact \(M_{\mathrm{MF}}(5)=28\)
+(\texttt{MakerBreaker5APFinal} + dual C++20/\allowbreak{}Rust),
+\(31\le M_{\mathrm{BF}}(5)\le37\), and 0-axiom 3-AP AE parity paradox
+(\texttt{lab/\allowbreak{}neon\_\allowbreak{}spectral\_\allowbreak{}sos/\allowbreak{}}).
+Next: exact \(\alpha_4((\mathbb Z/4)^4)\), \(H_7\), exact
 \(M_{\mathrm{BF}}(5)\), and \(k\ge6\) \\
 \end{longtable}
 
@@ -385,13 +388,16 @@ not closed at v0.3.7
 sweep items & 33 & 19 & 11 & 3 & --- & 29 \\
 errata & 34 & 29 & 5 & 0 & --- & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & --- & 39 (6 counted twice) \\
-findings rows & 652 & 264 & --- & 387 & 1 & 376 \\
+findings rows & 658 & 270 & --- & 387 & 1 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 \end{longtable}
 
 \begin{figure}
 \centering
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/fig_register.pdf}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Status
+of sweep items, errata and conflicts at this build; the dashed bars are
+the numbers not closed at v0.3.7. Source: register
+inputs.}]{figures/fig_register.pdf}
 \caption{Status of sweep items, errata and conflicts at this build; the
 dashed bars are the numbers not closed at v0.3.7. Source: register
 inputs.}
@@ -406,7 +412,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/f56289e42c99f51bbeba2341ed5a3af763717bba/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/b495eaf1ec1a53b0431b2ca394c1951a2ec52ce7/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -1268,7 +1274,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{f56289e42c99f51bbeba2341ed5a3af763717bba}. The source commit
+\texttt{b495eaf1ec1a53b0431b2ca394c1951a2ec52ce7}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1292,7 +1298,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{932bb88234b0f607b525adb368728adf378b9054e45c16719f687f5e2ff076d0}
+  \texttt{4d81bd183a7534197789dfa2779035ffd73ae6aa5875a6ed54d2b6acc122b4fe}
 \end{itemize}
 
 \textbf{Generators.}
@@ -1304,11 +1310,10 @@ identifies the input artifacts for this rendering.
   \texttt{98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159}
 \item
   \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
-  \texttt{1ee0f4115864e33b293d769c7484096188061766cb84b79a1297070663bb9201}
+  \texttt{c878f4ddd79d8b98370f41908b64f19bb8c768f9fc3dba0e10497def629ac8e9}
 \end{itemize}
 
-\textbf{Build environment.}
-\texttt{pandoc 3.\allowbreak{}6.\allowbreak{}4},
+\textbf{Build environment.} \texttt{pandoc 3.\allowbreak{}14},
 \texttt{Tectonic 0.\allowbreak{}17.\allowbreak{}0},
 \texttt{Graphviz dot 16.\allowbreak{}1.\allowbreak{}2 (20261121.\allowbreak{}0218)},
 \texttt{Python 3.\allowbreak{}12.\allowbreak{}10}. Rebuild with

@@ -12,7 +12,7 @@
    "computer-assisted": 69,
    "derived": 15,
    "paper-only": 2,
-   "proof-checked": 30,
+   "proof-checked": 36,
    "reported": 29,
    "unverified": 1,
    "verified": 23
@@ -27,8 +27,9 @@
    "derived": 1,
    "empirical": 1,
    "entropy": 1,
-   "exact": 51,
-   "exact and two-sided": 5,
+   "exact": 52,
+   "exact and separation": 1,
+   "exact and two-sided": 6,
    "exact asymptotic": 2,
    "exact in restricted family": 2,
    "exact relaxation": 1,
@@ -41,6 +42,7 @@
    "finite upper": 1,
    "identity": 1,
    "lower": 17,
+   "lower, exact, and separation": 1,
    "numerical": 1,
    "open": 1,
    "sandwich": 3,
@@ -48,14 +50,16 @@
    "strength-note": 1,
    "theorem": 8,
    "two-sided": 15,
+   "two-sided separation": 1,
    "upper": 19,
+   "upper and lower": 1,
    "window": 1
   },
-  "bound_zoo_rows": 169,
+  "bound_zoo_rows": 175,
   "claim_evidence_claims": 39,
-  "claim_evidence_lean_files": 93,
-  "commit": "f56289e",
-  "commits": 698,
+  "claim_evidence_lean_files": 90,
+  "commit": "b495eaf",
+  "commits": 700,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -80,8 +84,8 @@
    "conflicts_retained": 1,
    "cycles_detected": 1,
    "duplicates_merged": 0,
-   "input_claims": 699,
-   "merged_claims": 699,
+   "input_claims": 705,
+   "merged_claims": 705,
    "schema_violations": 0,
    "subsumption_edges": 0
   },
@@ -95,7 +99,7 @@
   "dedupe_strata": {
    "asymptotic": 124,
    "construction": 64,
-   "meta": 248,
+   "meta": 254,
    "object": 263
   },
   "findings_by_class": {
@@ -105,7 +109,7 @@
    "conflict": 34,
    "dilemma": 9,
    "error": 104,
-   "gap": 201,
+   "gap": 207,
    "hole": 13,
    "issue": 104,
    "problem": 48
@@ -115,7 +119,7 @@
    "conjecture": 5,
    "derived": 138,
    "paper-only": 1,
-   "proof-checked": 59,
+   "proof-checked": 65,
    "reported": 62,
    "speculation": 6,
    "unverified": 2,
@@ -128,11 +132,11 @@
    "MCode lane": 50,
    "Neon lane": 19,
    "Shared (novelty gate)": 1,
-   "Unattributed (shared scripts/gen_tables.py)": 161
+   "Unattributed (shared scripts/gen_tables.py)": 167
   },
   "findings_by_status": {
    "accepted": 69,
-   "fixed": 182,
+   "fixed": 188,
    "open": 387,
    "refuted": 13,
    "unknown": 1
@@ -146,7 +150,7 @@
    "Creepy": 34,
    "D-flow": 25,
    "Distorted": 69,
-   "Everything": 55,
+   "Everything": 56,
    "Formal": 19,
    "Illogical": 48,
    "Insane": 1,
@@ -158,15 +162,16 @@
    "Opposite": 34,
    "Positional": 2,
    "Psycho": 25,
+   "Relaxations": 3,
    "Strange": 22,
    "Uncanny Valley": 21,
    "Unknown": 38,
    "Unreasonable": 9,
-   "Unusual": 6,
+   "Unusual": 8,
    "Weird": 44,
    "beta-ladder": 2
   },
-  "findings_rows": 652,
+  "findings_rows": 658,
   "inventory": {
    "(root files)": 77,
    ".cursor": 1,
@@ -180,8 +185,8 @@
    "examples": 1,
    "google-ai-search": 9,
    "grok-dossier": 304,
-   "lab": 488,
-   "lean": 132,
+   "lab": 649,
+   "lean": 159,
    "mcode-lab": 48,
    "neon4-dossier": 250,
    "opus-dossier": 35,
@@ -198,9 +203,9 @@
   "lean_fence": {
    "fenced_files": 8,
    "fenced_sorries": 62,
-   "proved_files": 212,
+   "proved_files": 262,
    "proved_sorries": 0,
-   "proved_theorems": 4027
+   "proved_theorems": 5112
   },
   "ledger_by_status": {
    "computer-verified-certificate": 23,
@@ -247,7 +252,7 @@
    "items": 34,
    "open": 0
   },
-  "register_findings_closed": 264,
+  "register_findings_closed": 270,
   "register_sweep": {
    "closed": 19,
    "handed off": 11,
@@ -264,6 +269,7 @@
    "v0.16.0",
    "v0.17.0",
    "v0.17.1",
+   "v0.17.2",
    "v0.3.5",
    "v0.3.6",
    "v0.3.7",
@@ -274,8 +280,8 @@
    "v0.8.0",
    "v0.9.0"
   ],
-  "tracked_files": 2445,
-  "version": "0.17.2",
+  "tracked_files": 2633,
+  "version": "0.18.0",
   "xref_corrects_edges": 18,
   "xref_edges": 395,
   "xref_group_edges": {
