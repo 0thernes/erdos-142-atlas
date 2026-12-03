@@ -258,9 +258,27 @@ jobs:
       - name: Check the finite cutoff-doubling theorems
         working-directory: lean
         run: lake env lean -DwarningAsError=true ../lab/CutoffDoubling.lean
+      - name: Cache Lean 4.35.0 build artifacts
+        uses: actions/cache@v4
+        with:
+          path: lean/.lake/build
+          key: lean435-lake-${{ hashFiles('lean/lakefile.toml', 'lean/**/*.lean', 'lab/cutoff*/**/*.lean', 'lab/atlas_review_20261130/CutoffDensity.lean', 'lab/witness211/Witness211.lean') }}
+          restore-keys: |
+            lean435-lake-
       - name: Check positivity, finite witnesses and the one open formula assumption
         working-directory: lean
         run: |
+          # Stage heavy kernel modules one-by-one to prevent 16 GB GitHub runner OOM (exit 143)
+          for target in \
+            RothEscapeD12 PSDSeparation GrokMaxCardBitFast49 \
+            SA2CertsPart1 SA2CertsPart2 SA2CertsPart3 SA2Cert40 SA2CertsKernel \
+            SA2CertDataA SA2CertDataB SA2CertDataC SA2CertDataD SA2FullCerts \
+            MakerBreaker4AP MakerBreaker5APShard0 MakerBreaker5APShard1 \
+            MakerBreaker5APShard2 MakerBreaker5APShard3 MakerBreaker5APShard4 \
+            MakerBreaker5APShard5 MakerBreaker5APShard6 MakerBreaker5APShard7 \
+            MakerBreaker5APFinal; do
+            lake build "$target"
+          done
           lake build
           lake env leanchecker IntervalMaximum
           lake env leanchecker IntervalLaws

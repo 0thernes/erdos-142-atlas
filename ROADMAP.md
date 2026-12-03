@@ -1,6 +1,6 @@
 # Roadmap
 
-*Status refreshed 2026-12-02 (**v0.15.0**). The original v0.1 checklist is kept below as history; each item now carries its live outcome. Live state is in `FINDINGS.tsv` (648 rows), `BOUND_ZOO.csv` (165 rows), `CHANGELOG.md`, and `papers/suite/` (Edition 4.1).*
+*Status refreshed 2026-12-02 (**v0.16.0**). The original v0.1 checklist is kept below as history; each item now carries its live outcome. Live state is in `FINDINGS.tsv` (648 rows), `BOUND_ZOO.csv` (165 rows), `CHANGELOG.md`, and `papers/suite/` (Edition 5.0).*
 
 ## Now
 

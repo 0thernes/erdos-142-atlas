@@ -119,7 +119,7 @@ Net: 11 of 15 fixed, 4 partly fixed, none wholly open (E07, E08, E10, E11 have r
 | U-18 | Tab. 3, Q12, `lean/` | Default-CI exact $r_3$ table reached $N=48$; $r_3(212)$ had HiGHS MILP only | Default-CI zero-Mathlib Lean table extends to **$r_3(0..49)$** (`GrokMaxCardBitFast49.lean`, $r_3(49)=16$); `grok-dossier/lab/r3_212/cnc-20261202/` records the undecided 128-cube cube-and-conquer SAT attempt (0/128 cubes solved on target 44) |
 | U-19 | Verification & Build Standard | Single-kernel `leanchecker` audit; Build Standard 69 items | Five-kernel / six-run Lean 4.35.0 audit (`lean`, `leanchecker`, `leanchecker-paranoid`, `con-leche`, `con-ron`, `nanoda_bin`) with live negative tamper controls (`docs/results/six_kernel_audit_v014.txt`, `lab/zig_dflow_frontier/six_kernel_chain_audit.txt`); Build Standard v1.2.0 at `70/70 (100%)` |
 
-## Updates in edition 4.1 (2 December 2026, atlas v0.15.0)
+## Updates in editions 4.1–5.0 (2 December 2026, atlas v0.15.0–v0.16.0)
 
 | id | where | before | after |
 |---|---|---|---|
