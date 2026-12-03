@@ -44,7 +44,10 @@ def rows() -> list[dict[str, str]]:
                 "; cake_lpr returned s VERIFIED UNSAT on every row; encoding audit is separate",
     })
     sa_dir = ROOT / "neon4-dossier/lab/results"
-    sa_files = sorted(sa_dir.glob("sa_round2_cert_N*.json"))
+    sa_files = sorted(
+        p for p in sa_dir.iterdir()
+        if p.name.startswith(("sa_round2_cert_N", "sa_round2_cert_neon_N")) and p.name.endswith(".json")
+    )
     out.append({
         "id": "SA_R2",
         "claim": "pure linear second-round SA dual certificates, N=16..19 (Neon)",
