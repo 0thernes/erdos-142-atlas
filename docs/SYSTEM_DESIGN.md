@@ -68,12 +68,12 @@ flowchart LR
     num["numerical SDP equalities<br/>Prop 5.14 (9 ≤ n ≤ 17 Clarabel)"]
     rk["finite r_k, f_{k,D}, s_3, Z_64"]
   end
-  fin --> core["core Lean, decide + kernel<br/>grok-dossier/lean-core/GrokFinite.lean<br/>lean/MakerBreaker3AP.lean, Order64Abelian.lean, Order64LRAT.lean,<br/>OppositeRegime.lean, MaxCardBitFast48.lean, MaxCardHigherK.lean, RothEscape.lean"]
+  fin --> core["core Lean, decide + kernel<br/>grok-dossier/lean-core/GrokFinite.lean<br/>lean/MakerBreaker3AP/4AP/5APFinal, Order64Abelian/Ext/LRAT, Exponent4GroupBound,<br/>Z4RankObstruction, OppositeRegime, MaxCardBitFast48, GrokMaxCardBitFast49, MaxCardHigherK, RothEscapeD12/13, K6RothEscape, RothEscapeCascade"]
   str --> ml["Lean + Mathlib proofs (33 files in 5 waves)<br/>grok-dossier/lean-ci/proofs/ (incl. GrokConstants, GrokProp515,<br/>GrokSaturation, GrokThm517, GrokProp57) + lean/StrictPrefixReduction.lean"]
-  cert --> cpp["C++ verifiers & order-64 census<br/>grok-dossier/lab/prefix_cert/, lab/z64_control/"]
-  sa --> py["exact-rational Python verifiers<br/>lab/astra_sa_blocks/, lab/astra_psd_onset/, lab/astra_lasserre2/"]
+  cert --> cpp["C++/ASM/Rust/Go/Zig verifiers & 5/6-kernel cutoff/H_5 Lean<br/>lab/cutoff52-64/, lab/cutoff65-84/, lab/cutoff27-34/, lab/cutoff5-25/, lab/zig_dflow_frontier/,<br/>lab/heisenberg_h5/, lab/z64_control/, lean/Cutoff52/65/69Plateau, Cutoff27Plateau, Cutoff5_25, HeisenbergH5, H5AffineCap"]
+  sa --> py["exact-rational Python verifiers<br/>lab/astra_sa_blocks/, lab/astra_psd_onset/, lab/astra_lasserre2/, lab/sa_hierarchy/"]
   sa --> ml
-  sa --> neon["zero-Mathlib SA/PSD/Lasserre kernel proofs<br/>lean/SheraliAdams1Certs.lean, PSDSeparation.lean,<br/>SA2DualSoundness.lean, Lasserre2Cert.lean, neon4-dossier/lean/"]
+  sa --> neon["zero-Mathlib SA/PSD/Lasserre kernel proofs<br/>lean/SheraliAdams1Certs, PSDSeparation, SA2DualSoundness, SAHierarchyBlindness,<br/>SheraliAdamsBarrier, SheraliAdamsHierarchyBarrier, SA2CertsKernel, SA2FullCerts, Lasserre2Cert"]
   num --> fp["Clarabel SDP numerics (L_2(8,10) in Lean; 17,19,23 in check.py)"]
   rk --> sat["SAT proofs: LeanLRAT + LratSoundness + cake_lpr + lab/sat/<br/>grok-dossier/lab/verified_sat/, neon4-dossier/sat/, lab/sat/"]
   core --> ci1["CI: grok-lean-core & lean/"]

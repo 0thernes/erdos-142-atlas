@@ -41,7 +41,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{gray}Erd\H{o}s \#142 Atlas — Chained Frontier Monograph (v0.14.0)}
+\fancyhead[L]{\small\color{gray}Erd\H{o}s \#142 Atlas — Chained Frontier Monograph (v0.15.0)}
 \fancyhead[R]{\small\color{gray}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -59,7 +59,7 @@ Six-Term Hyper-Periodic Roth Escapes, and Multi-Kernel Native Audits}
 \small Independent Researcher, Spokane, WA, USA \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}\\
 \small \texttt{0\_0@0thernes.art} \quad $\cdot$ \quad \href{https://github.com/0thernes/erdos-142-atlas}{\texttt{github.com/0thernes/erdos-142-atlas}}}
 
-\date{December 2, 2026 \quad (Atlas Release \texttt{v0.14.0}, Unrefereed Technical Preprint)}
+\date{December 2, 2026 \quad (Atlas Release \texttt{v0.15.0}, Unrefereed Technical Preprint)}
 
 \begin{document}
 \maketitle
@@ -125,9 +125,9 @@ Axioms: \texttt{[propext, Quot.sound]} only (zero \texttt{Classical.choice}).
 \end{enumerate}
 \end{theorem}
 
-Combined with the unconditional $N=26$ certificate $U_{\mathrm{full}}(26) \le 123372457/10^7$ (and sibling kernel checks in \texttt{SA2CertsKernel.lean}), this pins the open round-2 limiting density (P5 \texttt{Q6}) inside
+Combined with the 5-kernel verified 65-term translation-invariant dual at window $W=36$ in \texttt{lean/SheraliAdamsHierarchyBarrier.lean} (which strictly supersedes the finite-$N$ certificates at $N=26$, $123372457/260000000\approx 0.474509$, and $N=40$, $94340413/200000000\approx 0.471702$, alongside dual unconditional Lean closures of Theorem 5.13 in \texttt{SA2CertsKernel.lean} and \texttt{SA2FullCerts.lean}), this pins the open round-2 limiting density (P5 \texttt{Q6}) inside
 \[
-  \frac{6}{13} \approx 0.461538 \;\le\; \lim_{N\to\infty} \frac{U_{\mathrm{full}}(N)}{N} \;\le\; \frac{123372457}{260000000} \approx 0.474509 \qquad (\text{width } < 0.013).
+  \frac{6}{13} \approx 0.461538 \;\le\; \lim_{N\to\infty} \frac{U_{\mathrm{full}}(N)}{N} \;\le\; \frac{1137}{2423} \approx 0.469253 \qquad (\text{width } \tfrac{243}{31499} \approx 0.007715).
 \]
 
 \begin{theorem}[Independent Hypergeometric All-Level Sherali--Adams Barrier — \texttt{sa\_general\_level\_blindness}]
@@ -369,7 +369,7 @@ Lean Module & Thms & \texttt{lean} & \texttt{lchk} & \texttt{paranoid} & \texttt
 AI coding and proof-engineering assistants (Google Antigravity / Gemini, alongside the multi-lane \code{erdos-142-atlas} collaborator ecosystem) were used to draft code, explore SAT/DP search spaces, construct Lean 4 proofs, and author prose. Every formal claim is independently checked by five distinct Lean typecheckers with zero \code{sorry} and zero custom axioms, and every computational upper bound is verified bit-for-bit across independent Zig and Safe Rust implementations. Responsibility for all claims, boundaries, and publication decisions rests with the human author.
 
 \paragraph{Reproducibility.}
-All sources, receipts, and reproduction scripts reside in \texttt{0thernes/erdos-142-atlas} (\texttt{v0.14.0}):
+All sources, receipts, and reproduction scripts reside in \texttt{0thernes/erdos-142-atlas} (\texttt{v0.15.0}):
 \begin{itemize}[leftmargin=1.6em,itemsep=0.05em,topsep=2pt]
   \item \texttt{python lab/zig\_dflow\_frontier/verify\_six\_kernels\_chain.py}
   \item \texttt{zig build-exe lab/zig\_dflow\_frontier/dflow\_packed16.zig -O ReleaseFast}

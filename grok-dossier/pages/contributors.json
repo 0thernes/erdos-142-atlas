@@ -108,7 +108,7 @@
     {
       "name": "Neon (Gemini)",
       "source": "seats/neon-report.md",
-      "summary": "Computed the three-term density 8/27 for cutoffs 19 through 26, the four-term period-27 plateau witness, exact k=5 (7..24: 16/25) and k=6 (D=5 hidden Roth escape 11/15, D=6: 5/7) records, and gap-free N=1..96 log-concavity; closed the last open theorem in COVERAGE.md (v0.10.0: Lemma 5.2, Theorems 5.10 & 5.11, Prop. 5.16, MaxCardBitmask r₃(0..44), SA2DualSoundness); in v0.11.0 closed P5.15 (BehrendRounding), T5.17 & E21 (GrokThm517), built native-bitmask MaxCardBitFast (r₃(0..48) in default CI at ≤2.59 GiB) + MaxCardR4/R5/R6 (r₄(0..30), r₅(0..28), r₆(0..29)), constructive LratSoundness (6 live CaDiCaL kernel replays + zero-TCB W(2;3)≤9), RothEscape, and 110 Verified-LRAT SAT proofs; in v0.14.0 closed β₃(52..64)=14/65 (Cutoff52Plateau), β₄(27..34)=2/5 (Cutoff27Plateau), tightened 5/9≤β₅(25..26)≤3/5 (Cutoff5_25), closed α₄(H₅)=m₃(AG(3,5))=42 self-contained (HeisenbergH5 + 128.98B-node Rust + dual Rust/Go), and proved the all-round linear Sherali–Adams barrier SAₜ(H₃(N))≥2(t+1)/(t²+3t+3) N & U_full≥6N/13 (SheraliAdamsBarrier); and in v0.15.0 (NW12) proved Erratum E34 & hypergeometric SA blindness (SAHierarchyBlindness), uniform all-k lossless compression (GeneralCompression), exact β₆(7..10) + [13/20, 15/23] at D=11 with five hyper-periodic Roth escapes (HigherCutoffsFrontier + 127.66M-edge dual Zig/Safe Rust), zero-search exponent-4 bound closing (ℤ/4)³=36 #8/11 (Exponent4GroupBound), and the infinite sharp (ℤ/4)ⁿ dichotomy (Z4RankObstruction, all 5-kernel verified).",
+      "summary": "Computed the three-term density 8/27 for cutoffs 19 through 26, the four-term period-27 plateau witness, exact k=5 (7..24: 16/25) and k=6 (D=5 hidden Roth escape 11/15, D=6: 5/7) records, and gap-free N=1..96 log-concavity; closed the last open theorem in COVERAGE.md (v0.10.0: Lemma 5.2, Theorems 5.10 & 5.11, Prop. 5.16, MaxCardBitmask r₃(0..44), SA2DualSoundness); in v0.11.0 closed P5.15 (BehrendRounding), T5.17 & E21 (GrokThm517), built native-bitmask MaxCardBitFast (r₃(0..48) in default CI at ≤2.59 GiB) + MaxCardR4/R5/R6 (r₄(0..30), r₅(0..28), r₆(0..29)), constructive LratSoundness (6 live CaDiCaL kernel replays + zero-TCB W(2;3)≤9), RothEscape, and 110 Verified-LRAT SAT proofs; in v0.14.0–v0.15.0 closed β₃(52..64)=14/65 (Cutoff52Plateau), β₃(65..68)=14/69 (Cutoff65Plateau), and β₃(69..84)=1/5 (Cutoff69Plateau, tri-verified C++20/ASM + Rust + Zig), β₄(27..34)=2/5 (Cutoff27Plateau), tightened 5/9≤β₅(25..26)≤3/5 (Cutoff5_25), closed α₄(H₅)=m₃(AG(3,5))=42 self-contained (HeisenbergH5 + H5AffineCap + dual C++20/Rust/Go), proved the all-round linear Sherali–Adams barrier, Erratum E34, dual unconditional Lean Theorem 5.13, and TI-dual W=36 Q6 record 6/13≤lim U_full(N)/N≤1137/2423≈0.469253 (SheraliAdamsBarrier, SAHierarchyBlindness, SheraliAdamsHierarchyBarrier, SA2CertsKernel, SA2FullCerts), uniform all-k lossless compression and exact β₆(7..10) + [13/20, 15/23] at D=11 + minimal period ≥412 + constructive cyclic ceiling ≤2/3 (GeneralCompression, HigherCutoffsFrontier, CutoffFrontierExt, K6RothEscape, RothEscapeCascade), zero-search (ℤ/4)³=36 #8/11 & infinite sharp (ℤ/4)ⁿ dichotomy (Exponent4GroupBound, Z4RankObstruction), Q14 Maker–Breaker all-N k=4 + exact M_MF(5)=28 & 31≤M_BF(5)≤37 (MakerBreaker4AP, MakerBreaker5APFinal), triple-verified Q9/OI24 N=87..100 + quadruple-verified new N=104 failure (ρ=0.937430), and pre-registered QRNG ablation closing B29–B31 (73/73 Build Standard v1.2.0).",
       "references": [
         [
           "Three-term replay",
@@ -185,6 +185,30 @@
         [
           "Erratum E34 & hypergeometric SA blindness",
           "lean/SAHierarchyBlindness.lean"
+        ],
+        [
+          "Three-term cutoffs 65–84 (14/69, 1/5) Lean",
+          "lean/Cutoff69Plateau.lean"
+        ],
+        [
+          "TI-dual W=36 Q6 record 1137/2423 & SA_t^full",
+          "lean/SheraliAdamsHierarchyBarrier.lean"
+        ],
+        [
+          "Dual unconditional Lean Theorem 5.13",
+          "lean/SA2FullCerts.lean"
+        ],
+        [
+          "Constructive k=6 all-period cyclic ceiling <= 2/3",
+          "lean/RothEscapeCascade.lean"
+        ],
+        [
+          "Q14 Maker–Breaker k=4 all-N & k=5 M_MF(5)=28",
+          "lean/MakerBreaker5APFinal.lean"
+        ],
+        [
+          "Q9/OI24 N=87..100 triple-check & N=104 failure",
+          "lab/logconcavity_zig/README.md"
         ]
       ],
       "also_named": [
@@ -194,8 +218,8 @@
         "Antigravity Gemini 4",
         "Antigravity"
       ],
-      "evidence": "neon4-dossier/; seats/neon.md, seats/neon-report.md; lab/{cutoff52-64,cutoff27-34,cutoff5-25,heisenberg_h5,zig_dflow_frontier}/; lean/{StrictPrefixReduction,OppositeRegime,SheraliAdams1,SheraliAdams1Certs,PSDSeparationTheory,PSDSeparation,MaxCardBitmask,MaxCardFast,MaxCardR4,MaxCardR5,MaxCardR6,MaxCardHigherK,MaxCardBitFast,MaxCardBitFast47,MaxCardBitFast48,LratSoundness,RothEscape,SA2DualSoundness,NegativeTamperTest,Cutoff52Plateau,Cutoff27Plateau,Cutoff5_25,HeisenbergH5,SheraliAdamsBarrier,SAHierarchyBlindness,GeneralCompression,HigherCutoffsFrontier,Exponent4GroupBound,Z4RankObstruction}.lean; grok-dossier/lean-ci/proofs/{BehrendRounding,GrokThm517}.lean; neon4-dossier/sat/ (110 Verified-LRAT proofs); lab/sat/drup.py, certify_suite.py; BOUND_ZOO rows B052, ASB09, NW6B1, NW6B2, NW11B1–NW11B5, NW12B1–NW12B4; FINDINGS NW9F1–NW9F7, NW11F1–NW11F5, NW12F1–NW12F6; docs/research/RESEARCH_PROVENANCE.md §Neon 4.",
-      "contributed": "Exact three-term plateau β₃(D)=8/27 for 19≤D≤26; four-term ladder words and period-27 word; β₅(7..24)=16/25 and β₆(5)=11/15 hidden Roth escape; gap-free N=1..96 log-concavity; Lean formal-audit results (T5.18–P5.20); v0.10.0 zero-Mathlib Lean 4.35.0 proofs of L5.2, T5.10, T5.11, P5.16, r₃(0..44), SA2DualSoundness; v0.11.0 closures of P5.15, T5.17, and E21 (Mathlib v4.33.1), native-bitmask r₃(0..48) in default CI, exact r₄(0..30), r₅(0..28), r₆(0..29), constructive LRAT soundness + zero-TCB W(2;3)≤9, RothEscape, and 110 Verified-LRAT SAT proofs; v0.14.0 5-kernel Lean + dual Rust/Go closures of β₃(52..64)=14/65 (Cutoff52Plateau), β₄(27..34)=2/5 (Cutoff27Plateau), 5/9≤β₅(25..26)≤3/5 (Cutoff5_25), α₄(H₅)=m₃(AG(3,5))=42 (HeisenbergH5), and all-round linear Sherali–Adams barrier SAₜ(H₃(N))≥2(t+1)/(t²+3t+3) N & U_full≥6N/13 (SheraliAdamsBarrier); and v0.15.0 (NW12) 5-kernel proofs of Erratum E34 & hypergeometric SA blindness (SAHierarchyBlindness), uniform all-k lossless compression (GeneralCompression), exact β₆(7..10) + [13/20, 15/23] at D=11 (HigherCutoffsFrontier + 127.66M-edge Zig/Safe Rust), zero-search (ℤ/4)³=36 #8/11 (Exponent4GroupBound), and the infinite sharp (ℤ/4)ⁿ dichotomy (Z4RankObstruction)."
+      "evidence": "neon4-dossier/; seats/neon.md, seats/neon-report.md; lab/{cutoff52-64,cutoff65-84,cutoff27-34,cutoff5-25,heisenberg_h5,zig_dflow_frontier,hpc_cutoffs,sa_hierarchy,maker_breaker,logconcavity_zig,moonlab_qgtl_bridge,neon_frontier_chain,qrng_ablation}/; lean/{StrictPrefixReduction,OppositeRegime,SheraliAdams1,SheraliAdams1Certs,PSDSeparationTheory,PSDSeparation,MaxCardBitmask,MaxCardFast,MaxCardR4,MaxCardR5,MaxCardR6,MaxCardHigherK,MaxCardBitFast,MaxCardBitFast47,MaxCardBitFast48,LratSoundness,RothEscape,SA2DualSoundness,NegativeTamperTest,Cutoff52Plateau,Cutoff65Plateau,Cutoff69Plateau,Cutoff27Plateau,Cutoff5_25,HeisenbergH5,H5AffineCap,SheraliAdamsBarrier,SAHierarchyBlindness,SheraliAdamsHierarchyBarrier,SheraliAdamsUniversal,SA2CertsKernel,SA2FullCerts,GeneralCompression,HigherCutoffsFrontier,CutoffFrontierExt,K6RothEscape,RothEscapeCascade,Exponent4GroupBound,Z4RankObstruction,MakerBreaker4AP,MakerBreaker5APFinal}.lean; grok-dossier/lean-ci/proofs/{BehrendRounding,GrokThm517}.lean; neon4-dossier/sat/ (110 Verified-LRAT proofs); lab/sat/drup.py, certify_suite.py; BOUND_ZOO rows B052, ASB09, NW6B1, NW6B2, NW11B1–NW11B5, NW12B1–NW12B4, NW14B1–NW14B5; FINDINGS NW9F1–NW9F7, NW11F1–NW11F5, NW12F1–NW12F6, NW14F1–NW14F6; docs/research/RESEARCH_PROVENANCE.md §Neon 4.",
+      "contributed": "Exact three-term plateau β₃(D)=8/27 for 19≤D≤26; four-term ladder words and period-27 word; β₅(7..24)=16/25 and β₆(5)=11/15 hidden Roth escape; gap-free N=1..96 log-concavity; Lean formal-audit results (T5.18–P5.20); v0.10.0 zero-Mathlib Lean 4.35.0 proofs of L5.2, T5.10, T5.11, P5.16, r₃(0..44), SA2DualSoundness; v0.11.0 closures of P5.15, T5.17, and E21 (Mathlib v4.33.1), native-bitmask r₃(0..48) in default CI, exact r₄(0..30), r₅(0..28), r₆(0..29), constructive LRAT soundness + zero-TCB W(2;3)≤9, RothEscape, and 110 Verified-LRAT SAT proofs; v0.14.0–v0.15.0 5/6-kernel Lean + multi-language closures of β₃(52..64)=14/65 (Cutoff52Plateau), β₃(65..68)=14/69 (Cutoff65Plateau), β₃(69..84)=1/5 (Cutoff69Plateau), β₄(27..34)=2/5 (Cutoff27Plateau), 5/9≤β₅(25..26)≤3/5 (Cutoff5_25), α₄(H₅)=m₃(AG(3,5))=42 (HeisenbergH5, H5AffineCap), all-round linear Sherali–Adams barrier, Erratum E34, dual unconditional Lean Theorem 5.13, and TI-dual W=36 Q6 record [6/13, 1137/2423] (SheraliAdamsBarrier, SAHierarchyBlindness, SheraliAdamsHierarchyBarrier, SA2CertsKernel, SA2FullCerts), uniform all-k lossless compression + exact β₆(7..10) + [13/20, 15/23] at D=11 + minimal period ≥412 + constructive cyclic ceiling ≤2/3 (GeneralCompression, HigherCutoffsFrontier, CutoffFrontierExt, K6RothEscape, RothEscapeCascade), zero-search (ℤ/4)³=36 #8/11 & infinite sharp (ℤ/4)ⁿ dichotomy (Exponent4GroupBound, Z4RankObstruction), Q14 Maker–Breaker all-N k=4 + exact M_MF(5)=28 & 31≤M_BF(5)≤37 (MakerBreaker4AP, MakerBreaker5APFinal), triple-verified Q9/OI24 N=87..100 + quadruple-verified N=104 failure, and pre-registered QRNG ablation closing B29–B31 (73/73 Build Standard)."
     },
     {
       "name": "Opus (Claude)",
