@@ -10,7 +10,7 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 | `lean` | 210 |
 | `papers` | 182 |
 | `(root files)` | 77 |
-| `docs` | 68 |
+| `docs` | 69 |
 | `scripts` | 65 |
 | `seats` | 50 |
 | `mcode-lab` | 48 |

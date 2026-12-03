@@ -315,8 +315,14 @@ search}\label{blind-spots-of-the-literature-search}
 The novelty search did not cover MathSciNet, zbMATH, non-English
 literature, theses or conference abstracts (G1). Multidimensional
 analogues, polynomial progressions and the finite-field analogue are
-mentioned but not studied (G2). For \(k\ge5\) the atlas has finite
-values only (G3).
+mentioned but not studied (G2). For \(k\ge5\), unrestricted \(r_k(N)\)
+and bounded-difference cutoffs \(\beta_k(D)\) remain finite-only beyond
+Leng--Sah--Sawhney, although Editions 6.0--7.0 add all-\(N\) theorems
+for \(\mathrm{SA}_1(H_k(N))\), \(\mathrm{SA}_2(H_5(N))/N\to 52/73\),
+infinite sub-\(N^{4/5}\) saturation \(s_5(43^t)\le 20^t\), general
+\(k\)-AP Erdős--Selfridge and Avoider--Enforcer monotonicity, and the
+all-period cyclic ceiling
+\(\sup_{P\ge 8}\operatorname{cap}_6(\mathbb Z_P)/P\le 2/3\) (G3).
 
 \section{The register at this
 release}\label{the-register-at-this-release}
@@ -412,7 +418,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -1128,12 +1134,12 @@ Residual text: Google-AI lane and Astra appendix. \\
 \section{Risks}\label{risks}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0596}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2462}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0968}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0747}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2480}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2547}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0557}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2504}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0961}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0742}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2369}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2667}}@{}}
 \caption{Risk register. Likelihood and impact are judgements (L = low, M
 = medium, H = high).}\tabularnewline
 \toprule\noalign{}
@@ -1180,8 +1186,10 @@ fallback stated & Raghavan, Bloom--Sisask, Ergezer and Elsholtz--Roth
 (lower-bound constant, 30 Nov 2026) are preprints \\
 K4 & social-media sources & L & L & cited only for public remarks &
 --- \\
-K5 & single implementations & M & M & marked in every table & LC rows
-87--92, abelian controls, \(D=18\) lab value \\
+K5 & single implementations & M & M & marked in every table & \(D=18\)
+lab value and isolated numeric SDP runs (LC rows \(N=87\text{--}100\)
+are now triple-verified and all 11/\allowbreak{}11 order-64 abelian
+groups are Lean + 345-LRAT verified) \\
 K6 & shared-repository hazards (concurrent edits, drift of generated
 files) & H & M & fixed-point CI; pathspec commits; handoffs & prose and
 secondary manifests are not fixed-point checked \\
@@ -1192,9 +1200,10 @@ K8 & id collisions across registers & M & M & renamed Grok ledger ids
 K9 & uncommitted edits in the maintainer's working tree block
 fast-forward and can conflict with pushed fixes & H & L & agents never
 stash or commit another lane's files & owner lanes must commit (OI11) \\
-K10 & no signed tags, no DOI or archival identifier & certain & M &
-build-provenance attestation of release checksums & owner actions
-AX01--AX04, AX09 \\
+K10 & no DOI or external archival identifier yet (unsigned tags are
+intentional per Build Standard R1 /\allowbreak{} Playbook v1.3 Finding
+5) & certain & M & build-provenance attestation of release checksums +
+SHA-256 manifests & owner actions AX01--AX04, AX09 \\
 \end{longtable}
 
 \section{What only the owner can do}\label{what-only-the-owner-can-do}
@@ -1274,7 +1283,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b}. The source commit
+\texttt{4760be26ef566046f3013f2be0c7d18373b3dd61}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}

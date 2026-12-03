@@ -15,9 +15,9 @@ Contact: issues at github.com/0thernes/erdos-142-atlas
 
 **In brief.** Erdős Problem #142 asks for an asymptotic formula for $r_k(N)$, the largest size of a $k$-AP-free subset of $\{1,\dots,N\}$. **The problem remains open, and nothing in this paper or in the atlas it describes proves an asymptotic formula, or even the order of magnitude, of $r_k(N)$ for any $k\ge 3$.** For $k=3$ the best bounds known to us are $N\exp(-(C+o(1))\sqrt{\log N})\le r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/6})$ (natural logarithms): on the lower side, Elsholtz–Hunter–Proske–Sauermann (2024) gave $C=2\sqrt{\log(24/7)}\approx2.220039$, 555tery gave a Lean-checked improvement to every $C>2\sqrt{\log(250/73)}\approx2.219010$, and Elsholtz–Roth (arXiv:2611.40206v1, 30 November 2026; unrefereed, not re-derived here) state $C<2.60685\sqrt{\log2}<2.17035$; on the upper side, Raghavan's 2026 preprint gives exponent $1/6$ while the refereed record is Kelley–Meka's $1/12$.
 
-This paper consolidates the public repository `0thernes/erdos-142-atlas` (Appendix A; source commit `0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b`), separating (i) finite or method-level results that appear new after a logged literature search, (ii) new computations or formalizations of known mathematics, and (iii) rediscoveries. Category (i) includes **118 exact bounded-difference densities** beyond Raff–Zeilberger's table ($\beta_3$ through **$D=84$**, $\beta_4$ through $D=34$, $5/9\le\beta_5(25\text{--}26)\le 3/5$, and $\beta_6$ through $D=10$ + cyclic ceiling $\le 2/3$ + $\beta_6(11)\in[13/20,15/23]$); **exact zero-gap Sherali–Adams limits** on $H_k(N)$ ($\mathrm{SA}_1=4N/7$, PSD onset at $N=15$, dual unconditional Lean Theorem 5.13, **two independent Lean proofs of exact $\lim U_{\mathrm{full}}(N)/N = 6/13$**, Rook-Placement SA giving exact $\mathrm{SA}_2(H_4)/N\to 21/34$, $\mathrm{SA}_2(H_5)/N\to 52/73$, and strict $8/21\le\mathrm{SA}_3(H_3)/N\le 8/19<6/13$, plus all-round $\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N$); **SoS/Lasserre breakthroughs** (strict $L_3^+(\mathbb Z_{13})<L_2^+(\mathbb Z_{13})$ in Lean, and standalone 18-module 5-kernel proof of unconditional $L_2(H_3(N))\ge N^{2/3}/2$, cyclic $p=41$ prime gap, and 0-axiom 3-AP Avoider–Enforcer parity paradox); **finite-group closures** (all **11/11 order-64 abelian optima** in Lean + 345/345 pure-RUP LRAT proofs, self-contained $\alpha_4(H_5)=42$, infinite $(\mathbb Z/4)^n$ / $D_{2n}$ / $Q_{4n}$ laws, and the complete **51-group order-32 non-abelian atlas** $Q_{32}=8<9$); and **saturation & game results** ($k\ge 4$ energy gap, sub-$N^{4/5}$ $s_5(43^t)\le 20^t$, Maker–Breaker $k=3,4$ all-$N$ + $M_{\mathrm{MF}}(5)=28$, and the $N=104$ log-concavity break), alongside all 34 errata (E01–E34).
+This paper consolidates the public repository `0thernes/erdos-142-atlas` (Appendix A; source commit `4760be26ef566046f3013f2be0c7d18373b3dd61`), separating (i) finite or method-level results that appear new after a logged literature search, (ii) new computations or formalizations of known mathematics, and (iii) rediscoveries. Category (i) includes **118 exact bounded-difference densities** beyond Raff–Zeilberger's table ($\beta_3$ through **$D=84$**, $\beta_4$ through $D=34$, $5/9\le\beta_5(25\text{--}26)\le 3/5$, and $\beta_6$ through $D=10$ + cyclic ceiling $\le 2/3$ + $\beta_6(11)\in[13/20,15/23]$); **exact zero-gap Sherali–Adams limits** on $H_k(N)$ ($\mathrm{SA}_1=4N/7$, PSD onset at $N=15$, dual unconditional Lean Theorem 5.13, **two independent Lean proofs of exact $\lim U_{\mathrm{full}}(N)/N = 6/13$**, Rook-Placement SA giving exact $\mathrm{SA}_2(H_4)/N\to 21/34$, $\mathrm{SA}_2(H_5)/N\to 52/73$, and strict $8/21\le\mathrm{SA}_3(H_3)/N\le 8/19<6/13$, plus all-round $\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N$); **SoS/Lasserre separations and barriers** (strict $L_3^+(\mathbb Z_{13})<L_2^+(\mathbb Z_{13})$ in Lean, and standalone 18-module 5-kernel proof of unconditional $L_2(H_3(N))\ge N^{2/3}/2$, cyclic $p=41$ prime gap, and 0-axiom 3-AP Avoider–Enforcer parity paradox); **finite-group closures** (all **11/11 order-64 abelian optima** in Lean + 345/345 pure-RUP LRAT proofs, self-contained $\alpha_4(H_5)=42$, infinite $(\mathbb Z/4)^n$ / $D_{2n}$ / $Q_{4n}$ laws, and the complete **51-group order-32 non-abelian atlas** $Q_{32}=8<9$); and **saturation & game results** ($k\ge 4$ energy gap, sub-$N^{4/5}$ $s_5(43^t)\le 20^t$, Maker–Breaker $k=3,4$ all-$N$ + $M_{\mathrm{MF}}(5)=28$, and the $N=104$ log-concavity break), alongside all 34 errata (E01–E34).
 
-Edition 7.1 is the flagship of a five-paper series (`papers/suite/`): P1 (this paper), P2 (methods, verification and audit), P3 (navigator and index), P4 (atlas maps and charts), and P5 (open-problems and risk register), unified with five standalone AMS-LaTeX monographs (Spectral/SoS, Four-Pillar Frontier, Order-64 Commutator Rigidity Staircase, Affine Følner Chain, and Exact Barriers/Saturation). Edition 7.0–7.1 additionally incorporates the 5-kernel **Order-64 Commutator Rigidity Staircase (`36,36,36,34,32`)** closing $H_4 = 32$ and $\mathrm{Twist}_2 = 34$ inside Lean (`Order64CommutatorStaircase.lean`) + $\alpha_4(Q_8 \times Q_8) = 28 < 32$, complete all-$N$ **Avoider–Enforcer parity oscillations** (`AvoiderEnforcerOscillation.lean`), and the **exact 4-AP saturation census $s_4(1..46)$** (`SaturationK4Exact.lean`). Across 41 formal-coverage rows (`COVERAGE.md`), Lean 4 reaches `proved: 23`, `decide: 6`, `partial: 8`, `statement: 1`, `open: 0`, `not formalizable now: 1`, and `not formalizable: 2`, backed by `126` default Lean 4.35.0 targets (`313` proved-tier files, `5,619` proved theorems, `411 + 43` audited axioms, 0 sorry across all Lake projects), six independent kernel runs, Mathlib Lean 4.33.1, 312 `cake_lpr` + 110 Verified-LRAT + 345 pure-RUP LRAT + 30 `s_4` LRAT proofs, and 100% Build Standard v1.2.0 compliance.
+Edition 7.1 is the flagship of a five-paper series (`papers/suite/`): P1 (this paper), P2 (methods, verification and audit), P3 (navigator and index), P4 (atlas maps and charts), and P5 (open-problems and risk register), unified with five standalone AMS-LaTeX monographs (Spectral/SoS, Four-Pillar Frontier, Order-64 Commutator Rigidity Staircase, Affine Følner Chain, and Exact Barriers/Saturation). Edition 7.0–7.1 additionally incorporates the 5-kernel **Order-64 Commutator Rigidity Staircase (`36,36,36,34,32`)** closing $H_4 = 32$ and $\mathrm{Twist}_2 = 34$ inside Lean (`Order64CommutatorStaircase.lean`) + $\alpha_4(Q_8 \times Q_8) = 28 < 32$, complete all-$N$ **Avoider–Enforcer parity oscillations** (`AvoiderEnforcerOscillation.lean`), and the **exact 4-AP saturation census $s_4(1\text{--}46)$** (`SaturationK4Exact.lean`). Across 41 formal-coverage rows (`COVERAGE.md`), Lean 4 reaches `proved: 23`, `decide: 6`, `partial: 8`, `statement: 1`, `open: 0`, `not formalizable now: 1`, and `not formalizable: 2`, backed by `126` default Lean 4.35.0 targets (`313` proved-tier files, `5,619` proved theorems, `411 + 43` audited axioms, 0 sorry across all Lake projects), six independent kernel runs, Mathlib Lean 4.33.1, 312 `cake_lpr` + 110 Verified-LRAT + 345 pure-RUP LRAT + 30 `s_4` LRAT proofs, and 100% Build Standard v1.2.0 compliance.
 
 **Keywords:** Erdős problems; arithmetic progressions; Roth's theorem; bounded differences; Sherali–Adams hierarchy; Lasserre hierarchy; Lean 4; AI-assisted mathematics; research integrity.
 
@@ -40,22 +40,22 @@ checked by only one program.
 | 1 | Erdős \#142 is open; no asymptotic formula and no order of magnitude is known for any $`k\ge3`$. | R | — | §2 |
 | 2 | $`\beta_3(D)=8/27`$ for $`19\le D\le26`$; drop from $`6/19`$ at $`D=19`$. | C | new as far as we can tell | Thm 5.6, Tab. 1 |
 | 3 | Exact $`\beta_3(D)`$ for $`27\le D\le84`$ (closing $`\beta_3(52\text{--}64)=14/65`$, $`\beta_3(65\text{--}68)=14/69`$, $`\beta_3(69\text{--}84)=1/5`$; sharp intercepts $`466, 530, 39`$; next open $`D=85`$). | K + C | new as far as we can tell (67 exact entries beyond RZ) | Thm 5.6, Tab. 1 |
-| 4 | Exact $`\beta_4(D)`$ for $`1\le D\le34`$ ($`\beta_4(22)=16/39`$, $`\beta_4(23\text{--}26)=11/27`$, $`\beta_4(27\text{--}34)=2/5`$, sharp intercept $`32`$); $`5/9\le\beta_5(25\text{--}26)\le 3/5`$; exact $`\beta_6(5\text{--}10)`$ + constructive cyclic ceiling $`\sup_{P\ge8}\operatorname{cap}_6(\mathbb Z_P)/P\le 2/3`$ (`RothEscapeCascade`) + $`13/20\le\beta_6(11)\le 15/23`$. | K + C | Raff–Zeilberger printed through $`D=8,5,4`$ ($`k=4,5,6`$); **118 additional exact entries** across $`k=3..6`$. Priority unverified. | Thm 5.6, Tab. 2 |
+| 4 | Exact $`\beta_4(D)`$ for $`1\le D\le34`$ ($`\beta_4(22)=16/39`$, $`\beta_4(23\text{--}26)=11/27`$, $`\beta_4(27\text{--}34)=2/5`$, sharp intercept $`32`$); $`5/9\le\beta_5(25\text{--}26)\le 3/5`$; exact $`\beta_6(5\text{--}10)`$ + constructive cyclic ceiling $`\sup_{P\ge8}\operatorname{cap}_6(\mathbb Z_P)/P\le 2/3`$ (`RothEscapeCascade`) + $`13/20\le\beta_6(11)\le 15/23`$. | K + C | Raff–Zeilberger printed through $`D=8,5,4`$ ($`k=4,5,6`$); **118 additional exact entries** across $`3\le k\le 6`$. Priority unverified. | Thm 5.6, Tab. 2 |
 | 5 | Sandwich $`\max_n r_3(n)/(n+D)\le\beta_3(D)\le\min_{m\le2D+1}r_3(m)/m`$. | P + K | elementary; likely folklore | Thm 5.3 |
-| 6 | Strict-prefix reduction (`StrictPrefixReduction`), uniform all-$`k`$ lossless compression (`GeneralCompression`), and finite certificate $`r_3(n)\le\lfloor(pn+M_D)/q\rfloor`$, exact for 29 values $`n\le44`$ (with $`r_3(0..49)`$ kernel-checked in default CI). | P + K + C | new as a bookkeeping device | Lem. 5.2, Thm 5.4 |
+| 6 | Strict-prefix reduction (`StrictPrefixReduction`), uniform all-$`k`$ lossless compression (`GeneralCompression`), and finite certificate $`r_3(n)\le\lfloor(pn+M_D)/q\rfloor`$, exact for 29 values $`n\le44`$ (with $`r_3(N)`$ for $`0\le N\le 49`$ kernel-checked in default CI). | P + K + C | new as a bookkeeping device | Lem. 5.2, Thm 5.4 |
 | 7 | $`\beta_3(D)=D^{-o(1)}`$: no power law fits asymptotically. | P + K | probably folklore | Thm 5.5 |
 | 8 | For some fixed $`3\le j\le4096`$, the ratio $`r_j/r_{j+1}`$ decays along lengths of upper density at least $`1/4094`$. Raghavan’s preprint narrows the index range to $`3\le j\le64`$. | P + K (analytic estimates supplied) | priority unverified | Prop. 5.8, Cor. 5.9 |
 | 9 | First-round Sherali–Adams optimum on interval 3-APs is exactly $`4N/7`$ for every $`N\ge11`$ and $`166/29`$ at $`N=10`$ (complete zero-Mathlib kernel proof `SheraliAdams1.thm_5_10`). | K + C | new as far as we can tell | Thm 5.10 |
 | 10 | First PSD lift equals the LP for $`1\le N\le14`$, is strictly smaller for every $`N\ge15`$, satisfies $`25/3\le\mathrm{SA}_1^{+}(15)\le433/51`$, and has limiting density $`1/2`$ (complete zero-Mathlib kernel proof `PSDSeparation.thm_5_11`). | K + C + P | new as far as we can tell | Thm 5.11 |
 | 11 | Pure linear second-round SA (`GrokU.UFull` / `SA2FullFeasible`) & Rook-Placement SA hierarchy: $`U(N)<N/2`$ iff $`N\ge17`$; **exact zero-gap $`\lim U(N)/N = 6/13`$** via two independent Lean proofs (`SA2ExactLimit` + 5-kernel `SA2ExactSixThirteenths`); Rook-Placement SA (`RookFolnerSA`) proving exact $`\mathrm{SA}_2(H_4)/N\to 21/34`$, $`\mathrm{SA}_2(H_5)/N\to 52/73`$, and strict $`8/21\le\mathrm{SA}_3(H_3)/N\le 8/19<6/13`$; exact all-$`k`$ $`\mathrm{SA}_1`$ (`SAHierarchyExact`) and all-round $`\mathrm{SA}_t(H_3(N))\ge\frac{2(t+1)}{t^2+3t+3}N`$ (`SheraliAdamsBarrier`; fixing E33–E34). | K + C + P | new as far as we can tell (relaxation only) | Thm 5.13, E33–E34 |
-| 12 | Order-2 & order-3 Lasserre / SoS frontier: `Lasserre2Cert` live kernel-checks $`L_2(8)<\mathrm{SA}_1^+(8)`$, $`L_2(10)<U(10)`$, and $`L_2(N)<N/2`$ ($`\forall N\ge17`$); `Lasserre3CyclicSOS` proves **strict $`L_3^+(\mathbb Z_{13})<L_2^+(\mathbb Z_{13})`$** ($`4\le L_3^+\le 40001/10000<40859/10000\le L_2^+`$; Rust `i128` to $`p=23,29`$); standalone 18-module 5-kernel `lab/neon_spectral_sos/` proves **all-$`N`$ $`L_2(H_3(N))\ge N^{2/3}/2`$** ($`\forall N\ge1000`$), cyclic $`L_2(\mathbb Z_p)=\operatorname{cap}_3(\mathbb Z_p)`$ ($`p=5..37`$), first prime gap at $`p=41`$, and interval $`L_2<0.400`$. | K + C + N | new as far as we can tell (SoS lower/cyclic bounds) | Prop. 5.14 |
+| 12 | Order-2 & order-3 Lasserre / SoS frontier: `Lasserre2Cert` live kernel-checks $`L_2(8)<\mathrm{SA}_1^+(8)`$, $`L_2(10)<U(10)`$, and $`L_2(N)<N/2`$ ($`\forall N\ge17`$); `Lasserre3CyclicSOS` proves **strict $`L_3^+(\mathbb Z_{13})<L_2^+(\mathbb Z_{13})`$** ($`4\le L_3^+\le 40001/10000<40859/10000\le L_2^+`$; Rust `i128` to $`p=23,29`$); standalone 18-module 5-kernel `lab/neon_spectral_sos/` proves **all-$`N`$ $`L_2(H_3(N))\ge N^{2/3}/2`$** ($`\forall N\ge1000`$), cyclic $`L_2(\mathbb Z_p)=\operatorname{cap}_3(\mathbb Z_p)`$ (primes $`5\le p\le 37`$), first prime gap at $`p=41`$, and interval $`L_2<0.400`$. | K + C + N | new as far as we can tell (SoS lower/cyclic bounds) | Prop. 5.14 |
 | 13 | Rounding Behrend’s dimension costs exactly $`\log2\,\delta^2/(d^*+\delta)\le\log2/(4(d^*-1/2))\sim(\log 2)^{3/2}/(4\sqrt{2\log N})`$; kernel-proved in `BehrendRounding.lean` and independently in `GrokProp515.lean`. | P + K + N | elementary identity; no priority claim | Prop. 5.15 |
-| 14 | $`s_3(N)=\Theta(\sqrt N)`$ (Csajbók–Nagy), kernel-proved in `Base4Saturation`, `SaturationAsymptotics`, `GrokThm517`, `GrokSaturation`; universal $`N\le \lvert S\rvert^2`$ ($`k\ge 4`$) vs $`2N\le 3\lvert S\rvert^2-\lvert S\rvert`$ ($`\sqrt{3/2}`$ separation), LeanLRAT exact $`s_4(1..22)`$, & Zig $`s_4(1..46)`$ + 30/30 LRAT (`SaturationK4Exact`); $`k\ge 4`$ energy gap (`SaturationEnergyGap`); prime-base $`s_k((k+1)^t)\le (k-1)^t`$ and **sub-$`N^{4/5}`$ $`s_5(43^t)\le 20^t\approx N^{0.796483}`$** (`PrimeBaseSaturation`). | K | first known; $`k\ge4`$ energy gap & base-43 priority unverified | Thm 5.17 |
+| 14 | $`s_3(N)=\Theta(\sqrt N)`$ (Csajbók–Nagy), kernel-proved in `Base4Saturation`, `SaturationAsymptotics`, `GrokThm517`, `GrokSaturation`; universal $`N\le \lvert S\rvert^2`$ ($`k\ge 4`$) vs $`2N\le 3\lvert S\rvert^2-\lvert S\rvert`$ ($`\sqrt{3/2}`$ separation), LeanLRAT exact $`s_4(1\text{--}22)`$, & Zig $`s_4(1\text{--}46)`$ + 30/30 LRAT (`SaturationK4Exact`); $`k\ge 4`$ energy gap (`SaturationEnergyGap`); prime-base $`s_k((k+1)^t)\le (k-1)^t`$ and **sub-$`N^{4/5}`$ $`s_5(43^t)\le 20^t\approx N^{0.796483}`$** (`PrimeBaseSaturation`). | K | first known; $`k\ge4`$ energy gap & base-43 priority unverified | Thm 5.17 |
 | 15 | Two Lean libraries’ AP-free predicates agree for $`k\ge2`$ and differ at $`k\in\{0,1\}`$; the unconstrained “exists $`f`$” statement is tautological. | K | formal bridge new; math trivial | Thm 5.18, Prop. 5.19 |
 | 16 | Top-coefficient log-concavity of the 3-AP independence polynomial fails for $`N\in\{58,59,63,64,65,74,104\}`$ and holds for every other $`N\le100`$; row data for $`N\le70`$ were already in OEIS A334187. | C (triple-verified C++20/Zig/Rust through $`100`$ closing OI24, plus dual/triple at $`N=104`$) | data $`\le70`$ known; $`>70`$ priority unverified | Tab. 6, E16 |
 | 17 | Complete **11/11 order-64 abelian 4-AP census** (`Order64AbelianComplete` + 345/345 pure-RUP LRAT) **AND 5-group Order-64 Commutator Rigidity Staircase (`36,36,36,34,32`) closing $`H_4=32`$ & $`\mathrm{Twist}_2=34`$ in Lean** (`Order64CommutatorStaircase` 112,319-step Binary-Totalizer LRAT) + $`\alpha_4(Q_8\times Q_8)=28<32`$, infinite sharp $`(\mathbb Z/4)^n`$ dichotomy iff $`n\in\{1,2,3\}`$ (`Z4RankObstruction`), self-contained $`\alpha_4(H_5)=42`$ (`HeisenbergH5`), extraspecial 2-groups + order-16 atlas, infinite $`D_{2n}/Q_{4n}`$ 4-AP laws (`NonAbelianInfiniteAP4`), and **complete 51-group order-32 non-abelian atlas** (`NonAbelianOrder32Splitting`, $`Q_{32}=8<9`$). | K + C | priority unverified | Prop. 5.21, Tab. 7 |
 | 18 | Maker–Breaker $`k`$-AP games on $`[N]`$: $`k=3`$ ($`5/10`$) and $`k=4`$ ($`13/17`$ + dual Erdős–Selfridge proofs `MakerBreaker4AP`, `ErdosSelfridgeKAP`, `MakerBreakerKAPMaster`) kernel-proved for all $`N\in\mathbb N`$; $`k=5`$ Maker-first exact $`28`$ (`MakerBreaker5APFinal` for $`N\ge28`$ + dual C++20/Rust for $`N\le27`$) and $`31\le M_{\mathrm{BF}}(5)\le37`$; complete 5-kernel **Avoider–Enforcer $`k`$-AP parity oscillations** (`AvoiderEnforcerOscillation`: Step-2 parity monotonicity, all-$`N`$ $`k=3`$, quadruple $`k=4`$ oscillation `10..15` AF / `11..16` EF, Zig/C++20 $`N=16`$ AF closure). | K + C | $`k=3,4`$ folklore-level; Lean proofs, $`k=5`$, & AE paradox new | Prop. 5.22, Tab. 8 |
-| 19 | Finite Lean checks & certified SAT: `126` default-CI zero-Mathlib targets (`313` proved-tier files, `5,619` proved theorems, `411+43` audited axioms, 0 sorry across all Lake projects) covering $`r_3(0..49)`$, $`r_4(0..30)`$, $`r_5(0..28)`$, $`r_6(0..29)`$, `LeanLRAT`, `LratSoundness` ($`W(2;3)\le9`$), `RothEscapeD12/D13`, `OppositeRegime`, `Cutoff52/65/69/27/5_25`, `SA2ExactLimit`, `SA2ExactSixThirteenths`, `RookFolnerSA`, `Lasserre3CyclicSOS`, `PrimeBaseSaturation`, `Order64AbelianComplete`, `NonAbelianInfiniteAP4`, `NonAbelianOrder32Splitting`, `lab/neon_spectral_sos/`, plus 312 `cake_lpr` + 110 Verified-LRAT + 345 pure-RUP LRAT proofs. | K + C | new as formalization/tooling | `lean/`, `lab/sat/`, `lab/order64_lrat/` |
+| 19 | Finite Lean checks & certified SAT: `126` default-CI zero-Mathlib targets (`313` proved-tier files, `5,619` proved theorems, `411+43` audited axioms, 0 sorry across all Lake projects) covering $`r_3(N)`$ ($`0\le N\le 49`$), $`r_4(N)`$ ($`0\le N\le 30`$), $`r_5(N)`$ ($`0\le N\le 28`$), $`r_6(N)`$ ($`0\le N\le 29`$), `LeanLRAT`, `LratSoundness` ($`W(2;3)\le9`$), `RothEscapeD12/D13`, `OppositeRegime`, `Cutoff52/65/69/27/5_25`, `SA2ExactLimit`, `SA2ExactSixThirteenths`, `RookFolnerSA`, `Lasserre3CyclicSOS`, `PrimeBaseSaturation`, `Order64AbelianComplete`, `Order64CommutatorStaircase`, `NonAbelianInfiniteAP4`, `NonAbelianOrder32Splitting`, `AvoiderEnforcerOscillation`, `SaturationK4Exact`, `lab/neon_spectral_sos/`, plus 312 `cake_lpr` + 110 Verified-LRAT + 345 pure-RUP LRAT + 30 `s_4` LRAT proofs. | K + C | new as formalization/tooling | `lean/`, `lab/sat/`, `lab/order64_lrat/` |
 
 # 2 Introduction
 
@@ -252,7 +252,7 @@ of length $`k`$, so $`r_k(N)\le r_\ell(N)`$. These five statements are
 proved in Lean (ASTINTERVAL). For example, $`r_3(2)=r_3(3)=2`$ and
 $`r_3(4)=3`$. The set $`\{1,2,4\}`$ gives the last lower bound, and the
 full four-site interval contains $`1,2,3`$. [Formal statements and
-proofs](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lean/IntervalLaws.lean)
+proofs](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lean/IntervalLaws.lean)
 
 **Progressions.** A $`k`$-AP is a set $`\{a,a+d,\dots,a+(k-1)d\}`$ with
 $`d\ge1`$. $`r_k(N)`$ is as in §1; $`r_k(N)\le r_{k+1}(N)`$ because a
@@ -276,58 +276,80 @@ $`r=r_3(N)`$.
 **Saturation.** $`s_k(N)`$ is the minimum size of an inclusion-maximal
 $`k`$-AP-free subset of $`[N]`$ (the “opposite” of \#142).
 
-**Cyclic.** $`\operatorname{cap}_3(\mathbb Z_n)`$ is the maximum size of
-a subset of $`\mathbb Z/n\mathbb Z`$ with no nontrivial 3-AP (A304884).
+**Cyclic.** $`\operatorname{cap}_k(\mathbb Z_n)`$ is the maximum size of
+a subset of $`\mathbb Z/n\mathbb Z`$ with no nontrivial $`k`$-AP
+($`\operatorname{cap}_3(\mathbb Z_n)`$ is A304884).
 
-**Relaxations.** Let $`H_3(N)`$ be the 3-uniform hypergraph on $`[N]`$
-whose edges are the 3-APs. All relaxations below maximise
-$`\sum_i y_{\{i\}}`$.
+**Relaxations.** Let $`H_k(N)`$ be the $`k`$-uniform hypergraph on
+$`[N]`$ whose edges are the nonconstant $`k`$-APs ($`H_3(N)`$ for
+triples). All relaxations below maximize $`\sum_i y_{\{i\}}`$.
 
-- *First-round Sherali–Adams* $`\mathrm{SA}_1(N)`$: moments $`y_S`$ for
-  $`|S|\le2`$ satisfying the products of each edge inequality
-  $`x_a+x_b+x_c\le2`$ and each bound $`0\le x_i\le1`$ with one further
-  factor $`x_j`$ or $`1-x_j`$ (Sherali and Adams 1990).
+- *First-round Sherali–Adams* $`\mathrm{SA}_1(H_k(N))`$ (written
+  $`\mathrm{SA}_1(N)`$ for $`k=3`$): moments $`y_S`$ for $`|S|\le2`$
+  satisfying the products of each edge inequality
+  $`\sum_{i\in e}x_i\le k-1`$ and each bound $`0\le x_i\le1`$ with one
+  further factor $`x_j`$ or $`1-x_j`$ (Sherali and Adams 1990).
 - *First PSD lift* $`\mathrm{SA}_1^{+}(N)`$: $`\mathrm{SA}_1`$ plus
   positive semidefiniteness of the $`(N+1)\times(N+1)`$ moment matrix
   (Burer and Vandenbussche 2006).
-- *Pure linear second-round Sherali–Adams* $`U(N)=\mathrm{SA}_{R2}(N)`$:
-  degree-3 moments, constraints are (a) all eight sign patterns
-  $`\prod_{i\in T}x_i^{\pm}\ge0`$ on triples $`T`$ (“atoms”), (b) each
-  edge inequality $`2-x_a-x_b-x_c\ge0`$, and (c) each edge inequality
-  multiplied by $`x_ux_v`$, $`x_u(1-x_v)`$, $`(1-x_u)x_v`$ or
-  $`(1-x_u)(1-x_v)`$; with $`y_T=0`$ for every 3-AP $`T`$. No PSD
-  constraint. This is exactly the formulation reconstructed by
-  `neon4-dossier/lab/verify_sa_round2_certs.py`.
-- *Order-two Lasserre* $`L_2(n)`$: moments $`y_S`$ for $`|S|\le4`$,
+- *Pure linear second-round and level-$`t`$ Sherali–Adams*
+  $`U_{\mathrm{full}}(N)=\mathrm{SA}_{R2}(N)`$ and
+  $`\mathrm{SA}_t(H_k(N))`$: degree-$`(t+1)`$ moments satisfying
+  nonnegativity of all Boolean atoms on sets of size $`\le t+1`$ and
+  every edge inequality multiplied by all $`2^t`$ sign products on
+  $`t`$-element subsets (with $`y_S=0`$ whenever $`S`$ contains a
+  $`k`$-AP), and no PSD constraint. For $`t=2`$, $`k=3`$,
+  $`U_{\mathrm{full}}(N)`$ denotes this full pair-lifted model after
+  repairing formalization omissions E33 and E34, matching
+  `neon4-dossier/lab/verify_sa_round2_certs.py`. Rook-Placement Følner
+  duals cover $`H_k(N)`$ on multiplicative grids ($`2^a 3^b`$,
+  $`2^a 9^b`$) to yield exact asymptotic limits.
+- *Order-$`t`$ Lasserre / Boolean SoS* $`L_2(n)=L_2(H_3(n))`$ and
+  $`L_t^+(\mathbb Z_p)`$: moments $`y_S`$ for $`|S|\le 2t`$,
   $`y_\varnothing=1`$, $`y_S=0`$ if $`S`$ contains a 3-AP, and
-  $`(y_{I\cup J})_{|I|,|J|\le2}\succeq0`$ (Lasserre 2001). (The atlas
-  also calls this “Boolean SoS4”.)
+  $`(y_{I\cup J})_{|I|,|J|\le t}\succeq0`$ (Lasserre 2001)
+  (degree-$`2t`$ Boolean SoS; $`t=2`$ is Boolean SoS4 and $`t=3`$ is
+  Boolean SoS6).
 
-**Groups.** In the Heisenberg group $`H_m`$ with elements
-$`(x,y,z)\in(\mathbb Z/m)^3`$ and product
-$`(x,y,z)(u,v,w)=(x+u,y+v,z+w+xv)`$, a right 4-progression is
-$`\{a,ag,ag^2,ag^3\}`$ with four distinct elements.
+**Groups.** For a finite group $`G`$, $`\alpha_k(G)\in\{1,\dots,|G|\}`$
+denotes the largest cardinality of a subset containing no $`k`$ distinct
+elements in right progression $`\{a,ag,\dots,ag^{k-1}\}`$ (distinct from
+the interval density $`\alpha_k(N)=r_k(N)/N`$). The atlas studies all 11
+abelian groups of order 64, the Heisenberg group $`H_m`$ over
+$`(\mathbb Z/m\mathbb Z)^3`$ with product
+$`(x,y,z)(u,v,w)=(x+u,y+v,z+w+xv)`$, dihedral groups $`D_{2n}`$,
+dicyclic/quaternion groups $`Q_{4n}`$, extraspecial $`2`$-groups
+$`E_d^\pm`$, and all non-abelian groups of orders 16 and 32.
 
-**Games.** In the Maker–Breaker 3-AP game on $`[N]`$ two players
-alternately claim unclaimed integers; Maker wins by owning a 3-AP.
+**Games.** In the $`k`$-AP Maker–Breaker game on $`[N]`$ two players
+alternately claim unclaimed integers; Maker wins by owning a $`k`$-AP,
+and $`M_{\mathrm{MF}}(k)`$, $`M_{\mathrm{BF}}(k)`$ denote the
+Maker-first and Breaker-first threshold board lengths. In the misère
+Avoider–Enforcer dual ($`\mathrm{AE}`$), Avoider tries to avoid
+completing a $`k`$-AP while Enforcer tries to force one.
 
 # 5 Verification architecture
 
 The atlas uses four layers of evidence, each with a different failure
 mode.
 
-1.  **Lean 4 kernel.** Zero-Mathlib projects (`neon4-dossier/lean`, Lean
-    4.35.0; `lean/`, the patched \#142 statement) are built in CI with
-    `lake build --wfail`, `leanchecker`, an axiom audit (`#print axioms`
-    within `propext`, `Classical.choice`, `Quot.sound`) and a negative
-    tamper test that must fail. Neon additionally reports five
-    independent kernels (leanchecker, leanchecker-paranoid, con-leche,
-    con-ron, nanoda) accepting all 40 audited declarations (Neon C32;
-    single run on the MSI, not re-run in CI). Mathlib drafts
-    (`erdos142-opus-computation/lean_drafts`,
-    `neon4-dossier/upstream-proposal`) compile in an optional workflow
-    (`.github/workflows/grok-lean-mathlib.yml`) and carry 8 quarantined
-    `sorry`s (§11).
+1.  **Lean 4 kernel.** Zero-Mathlib Lean 4.35.0 projects (`lean/` with
+    `126` default targets, `neon4-dossier/lean/`,
+    `grok-dossier/lean-core/`, and standalone 18-module
+    `lab/neon_spectral_sos/`) are built with `lake build`,
+    `leanchecker`, an axiom audit (`#print axioms` strictly within
+    `propext`, `Classical.choice`, `Quot.sound`), and negative tamper
+    tests that must fail. Across the tracked repository, the static
+    source audit (`docs/LEAN_FENCE.tsv`) records 5,619 theorem and lemma
+    declarations across 313 proved-tier files with 0 explicit `sorry`
+    sites (and 62 quarantined `sorry` sites restricted to 8 designated
+    open/draft files). Independent multi-kernel runs (`leanchecker`,
+    `leanchecker-paranoid`, `con-leche`, `con-ron`, `nanoda_bin`)
+    verified the headline zero-Mathlib modules (`HARDENING_LOG.md`,
+    `H17`–`H18`, `docs/HARDENING_AUDIT_3CYCLES.md`). Mathlib-dependent
+    files compile in an optional workflow
+    (`.github/workflows/grok-lean-mathlib.yml`) against Lean 4.33.1
+    (`33` files across 5 waves).
 2.  **Exact certificates.** Bounded-difference upper bounds are integer
     potential certificates: for a target density $`p/q`$, every legal
     transition in a finite history graph satisfies an integer inequality
@@ -341,34 +363,41 @@ mode.
     passed `drat-trim` (Astra replay,
     `lab/astra_audit/verify_grok_encoding.py`). Since v0.5.0 all 312
     also pass the playbook’s verified chain `drat-trim -L` → LRAT →
-    `cake_lpr` (CakeML, proved correct in HOL4; GR206). For every
-    $`k\ge 2`$ and every finite interval, Lean proves that the
-    progression clauses hold exactly on the subsets containing no
-    $`k`$-term progression of positive common difference
-    (`Erdos142Sat.satisfies_rows_iff_apFree`). Lean also proves that the
-    G2 sequential counter admits an assignment to its auxiliary
-    variables exactly when at least the target number of sites are
-    selected. This covers every threshold from one through the interval
-    length, including both endpoint encodings. The combined theorem is
-    `G2SequentialCounter.g2_model_iff`. A finite replay numbers the
-    auxiliary variables in first-use order and matches all 312 archived
-    CNF digests. A general proof of the numbering and DIMACS
-    serialization remains open. The $`r_3(212)`$ search uses a different
-    order-encoded prefix counter. Lean characterizes its logical
-    encoding in `SatPrefixCounter.exists_extension_iff`; this result
-    alone gives neither value for $`r_3(212)`$.
+    `cake_lpr` (CakeML, proved correct in HOL4; GR206), joined by 110
+    Verified-LRAT proofs in `neon4-dossier/sat/`, 345/345 pure-RUP LRAT
+    proofs in `lab/order64_lrat/`, and 30/30 $`s_4`$ CaDiCaL LRAT proofs
+    (`SaturationK4Exact.lean`). For every $`k\ge 2`$ and every finite
+    interval, Lean proves that the progression clauses hold exactly on
+    the subsets containing no $`k`$-term progression of positive common
+    difference (`Erdos142Sat.satisfies_rows_iff_apFree`). Lean also
+    proves that the G2 sequential counter admits an assignment to its
+    auxiliary variables exactly when at least the target number of sites
+    are selected. This covers every threshold from one through the
+    interval length, including both endpoint encodings. The combined
+    theorem is `G2SequentialCounter.g2_model_iff`. A finite replay
+    numbers the auxiliary variables in first-use order and matches all
+    312 archived CNF digests. A general proof of the numbering and
+    DIMACS serialization remains open. The $`r_3(212)`$ search uses a
+    different order-encoded prefix counter. Lean characterizes its
+    logical encoding in `SatPrefixCounter.exists_extension_iff`; this
+    result alone gives neither value for $`r_3(212)`$.
 4.  **Independent replay.** Wherever possible a result is reproduced by
-    a second seat with different code (for example Neon’s Rust
-    $`\beta_3(19)`$ solver against Astra’s C++ replay; Neon’s
-    SA$`_{R2}`$ certificates against an Eshkol verifier written by the
-    Grok seat). Results with only one implementation are flagged.
+    a second seat or independent implementation in another language (for
+    example Neon’s Rust $`\beta_3(19)`$ solver against Astra’s C++
+    replay; Neon’s SA$`_{R2}`$ certificates against an Eshkol verifier
+    written by the Grok seat; four-language ASM/C++20/Safe Rust/Zig
+    cutoff verifiers; and triple-verified C++20/Zig/Rust log-concavity
+    counts). Results with only one implementation are flagged.
 
 The CI workflow `.github/workflows/ci.yml` regenerates the registers and
-runs 50 unit tests on Linux, Windows and macOS, and about 45 certificate
-checkers and the Lean kernel audit on Linux; and is *informational*: a
-red run is recorded as a finding, not used as a gate. A separate
-blocking workflow (`grok-novelty-gate.yml`) refuses any register row
-labelled “new” without a prior-art citation.
+runs the full `lab/tests/` regression suite (157+ unit tests on Linux,
+Windows and macOS, alongside `26` `site/` tests and `scripts/` pack
+tests), certificate verifiers, the Lean sorry/axiom fence audit, and the
+Build Standard audit; every workflow in this repository is
+*informational* (Build Standard hard rules R1 and R3: a red run is
+recorded as a finding to fix, never used as a commit or push gate).
+`grok-novelty-gate.yml` reports any register row claiming novelty
+without a prior-art citation.
 
 # 6 Theorems, lemmas and propositions
 
@@ -731,7 +760,7 @@ the two analytic estimates supplied as Lean hypotheses. The mathematical
 conclusion uses the published estimates. The identity of the index and
 convergence along all lengths remain open. [Analytic inputs, proof and
 Lean
-statement](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/fixed_index_density/README.md)
+statement](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/fixed_index_density/README.md)
 
 ## 6.4 Relaxation hierarchies on $`H_3(N)`$
 
@@ -791,7 +820,7 @@ constructs its feasible indicator moments and identifies their objective
 with the original cardinality. The rational dual bounds used in Theorem
 5.13 are checked by the external certificate programs. [Lean proof and
 axiom
-queries](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/grok-dossier/lean-ci/proofs/GrokU.lean)
+queries](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/grok-dossier/lean-ci/proofs/GrokU.lean)
 
 **Theorem 5.13 (second-round SA is strictly below one half from 17 on,
 exact limit $`6/13`$, Rook-Placement SA, and all-round Sherali–Adams
@@ -1063,7 +1092,7 @@ and that adding any missing site creates one. At these two lengths,
 blocking the displayed minimizer at the certified minimum size leaves an
 unsatisfiable instance. Both drat-trim and CakeML accepted the
 uniqueness proofs. [Witnesses, counts and proof
-replays](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/saturation4_certificates/README.md)
+replays](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/saturation4_certificates/README.md)
 
 ## 6.7 Formal statements
 
@@ -1242,7 +1271,7 @@ $`27f_{3,19}(n)\le8n+104`$. Substituting $`n=27q+14`$ gives the matching
 upper bound throughout the cutoff range. Lean verifies the construction
 and the equality assuming the displayed upper inequality. A separate C++
 replay verifies that inequality. [Certificate, prior art and Lean
-scope](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/neon_plateau_replay/README.md)
+scope](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/neon_plateau_replay/README.md)
 
 Table 2: $`\beta_k(D)`$ for $`k\ge4`$. Sources:
 `neon4-dossier/CLAIMS.md` C17, C38, C39;
@@ -1260,17 +1289,17 @@ $`4\le D\le21`$; $`k=5`$, $`D=5,6`$; $`k=6`$, $`D=4`$).
 | 4 | 12–13 | $`33/70`$ | Neon; period 140, step-14 4-AP (Roth escape); Grok replay (upper bound in C only) |
 | 4 | 14–16 | $`8/17`$ | Neon; Grok replay |
 | 4 | 17–21 | $`5/11`$ | Neon; Grok replay |
-| 4 | 22 | $`16/39`$ | A period-78 word has 32 occupied sites. The all-length upper bound is $`39f_{4,22}(n)\le16n+236`$. [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/cutoff22-future/README.md) |
-| 4 | 23–26 | $`11/27`$ | Neon’s period-27 word of weight 11 avoids every step through 26. The cutoff-23 certificate gives $`27f_{4,23}(n)\le11n+166`$ for every $`n`$. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/cutoff23-26/README.md) |
-| 4 | 27–34 | $`2/5`$ | Exact across all eight cutoffs: period-35 weight-14 lower witness (`Cutoff27Period35`) and dual Rust+Go upper certificate $`5f_{4,27}(n)\le 2n+32`$ (12,892 checkpoints, 2,364,977,034 raw 81-bit visits, sharp intercept 32; 5-kernel Lean `Cutoff27Plateau`). [Certificate and proof](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/cutoff27-34/README.md) |
+| 4 | 22 | $`16/39`$ | A period-78 word has 32 occupied sites. The all-length upper bound is $`39f_{4,22}(n)\le16n+236`$. [Periodic witness and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff22-lower/README.md) · [Upper certificate and independent replay](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff22-future/README.md) |
+| 4 | 23–26 | $`11/27`$ | Neon’s period-27 word of weight 11 avoids every step through 26. The cutoff-23 certificate gives $`27f_{4,23}(n)\le11n+166`$ for every $`n`$. [Cutoff-23 certificate and plateau proof](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff23-26/README.md) |
+| 4 | 27–34 | $`2/5`$ | Exact across all eight cutoffs: period-35 weight-14 lower witness (`Cutoff27Period35`) and dual Rust+Go upper certificate $`5f_{4,27}(n)\le 2n+32`$ (12,892 checkpoints, 2,364,977,034 raw 81-bit visits, sharp intercept 32; 5-kernel Lean `Cutoff27Plateau`). [Certificate and proof](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff27-34/README.md) |
 | 5 | 5 | $`2/3`$ | Raff–Zeilberger; Grok replay |
 | 5 | 6 | $`11/17`$ | MCode and Neon (period 34); Grok replay |
-| 5 | 7–24 | $`16/25`$ | The finite upper inequality is $`25f_{5,D}(n)\le16n+96`$. A period-25 word attains the density through cutoff 24. The cyclic 16-point construction appears in Halbeisen and Halbeisen (2005). [Interval proof, evidence and prior art](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/atlas_review_20261130/k5-cutoff7.md) |
-| 5 | 25–26 | $`[5/9,\,3/5]`$ | Period-27 lower witness and dual Rust+Go zero-checkpoint upper tree ($`5f_{5,25}(n)\le 3n+38`$, 179,812,211 exact visits, sharp intercept 38; 5-kernel Lean `Cutoff5_25`; tightened from earlier $`[5/9,5/8]`$). [Verification and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/cutoff5-25/README.md) |
+| 5 | 7–24 | $`16/25`$ | The finite upper inequality is $`25f_{5,D}(n)\le16n+96`$. A period-25 word attains the density through cutoff 24. The cyclic 16-point construction appears in Halbeisen and Halbeisen (2005). [Interval proof, evidence and prior art](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/atlas_review_20261130/k5-cutoff7.md) |
+| 5 | 25–26 | $`[5/9,\,3/5]`$ | Period-27 lower witness and dual Rust+Go zero-checkpoint upper tree ($`5f_{5,25}(n)\le 3n+38`$, 179,812,211 exact visits, sharp intercept 38; 5-kernel Lean `Cutoff5_25`; tightened from earlier $`[5/9,5/8]`$). [Verification and Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff5-25/README.md) |
 | 6 | 1, 2–4 | $`5/6`$, $`4/5`$ | Raff–Zeilberger; Neon replay |
 | 6 | 5, 6 | $`11/15`$, $`5/7`$ | Neon (`NW10B1`, period-30 hidden Roth escape at $`D=5`$) |
-| 6 | 7, 8, 9, 10 | $`28/41`$, $`277/412`$, $`75/112`$, $`17/26`$ | Exact (`NW12B3`, `AGB03`): dual Zig 0.17.1 + Safe Rust (`127,664,576` total edges) plus 4-language ASM/C++20/Rust/Zig bit-exact cross-check on $`D=7,8`$ (`lab/hpc_cutoffs/`) + 5-kernel Lean `GeneralCompression` / `HigherCutoffsFrontier` / `CutoffFrontierExt` (proving minimal period $`\ge 412`$ for $`277/412`$ via coprimality); hyper-periodic Roth escapes ($`P=123,412,112,26`$). [Six-term frontier](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/zig_dflow_frontier/README.md) |
-| 6 | 11 | $`[13/20,\,15/23]`$ | Sharp bracket (width $`1/460`$; period-60 Roth escape lower witness, dual Zig + Safe Rust upper; `NW12B3`). [Six-term frontier](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/zig_dflow_frontier/README.md) |
+| 6 | 7, 8, 9, 10 | $`28/41`$, $`277/412`$, $`75/112`$, $`17/26`$ | Exact (`NW12B3`, `AGB03`): dual Zig 0.17.1 + Safe Rust (`127,664,576` total edges) plus 4-language ASM/C++20/Rust/Zig bit-exact cross-check on $`D=7,8`$ (`lab/hpc_cutoffs/`) + 5-kernel Lean `GeneralCompression` / `HigherCutoffsFrontier` / `CutoffFrontierExt` (proving minimal period $`\ge 412`$ for $`277/412`$ via coprimality); hyper-periodic Roth escapes ($`P=123,412,112,26`$). [Six-term frontier](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/zig_dflow_frontier/README.md) |
+| 6 | 11 | $`[13/20,\,15/23]`$ | Sharp bracket (width $`1/460`$; period-60 Roth escape lower witness, dual Zig + Safe Rust upper; `NW12B3`). [Six-term frontier](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/zig_dflow_frontier/README.md) |
 
 For every length $`n`$, the chosen period-78 rotation gives
 $`16n\le39f_{4,22}(n)`$. The independent coordinate-based verifier
@@ -1281,9 +1310,9 @@ constant at this slope. Lean checks the periodic lower bound and the
 implication from the all-word upper inequality to this exact density.
 The finite upper computation remains computer-assisted. [Periodic
 witness and Lean
-proof](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/cutoff22-lower/README.md)
+proof](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff22-lower/README.md)
 · [Upper certificate and independent
-replay](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/cutoff22-future/README.md)
+replay](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff22-future/README.md)
 
 At cutoff 23 the limiting density drops by exactly $`1/351`$. For
 $`23\le D\le26`$ the same upper certificate applies because every
@@ -1291,7 +1320,7 @@ admissible word at cutoff $`D`$ also meets the cutoff-23 constraints.
 The periodic witness has 11 occupied residues in 27 positions and avoids
 each of the 26 nonzero step residues. This gives the lower bound
 simultaneously for all four cutoffs. [Cutoff-23 certificate and plateau
-proof](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/cutoff23-26/README.md)
+proof](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff23-26/README.md)
 
 **Period 54 at four-term cutoff 27 (computer-assisted).** An 18-site
 word attains the maximum for this specified period (`18/54 = 1/3`). Two
@@ -1301,7 +1330,7 @@ residue classes modulo three by seven occupied sites, giving the
 separate upper bound of 21. The unrestricted cutoff density is now
 closed at $`\beta_4(27\text{--}34)=2/5`$ (`lab/cutoff27-34/`,
 `lean/Cutoff27Plateau.lean`). [Witness, searches and Lean
-proof](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/cutoff27-period54/README.md)
+proof](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/cutoff27-period54/README.md)
 
 The earlier cutoff-22 upper certificates gave successive slopes
 $`7/16`$, $`13/31`$, $`18/43`$ and $`23/55`$. The length-34 word
@@ -1340,7 +1369,7 @@ two retained sites and one replacement. Each of these supports contains
 a progression involving at least two replacements. Whether any 65-site
 set exists elsewhere in the interval remains open in the atlas. [Search,
 witness and
-scope](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/szekeres365-neighborhood/README.md)
+scope](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/szekeres365-neighborhood/README.md)
 
 ## 7.3 Relaxation hierarchy on $`H_3(N)`$
 
@@ -1571,7 +1600,7 @@ exhaustive; MathSciNet and zbMATH were **not** searched (no access).
 | Theorem 5.3 (sandwich) | unclear, likely folklore | elementary |
 | Theorem 5.4 (certificate inequality) | new as a bookkeeping device | — |
 | Theorem 5.5 (no power law) | unclear, likely folklore | two-line consequence of standard bounds |
-| Prop. 5.8 and Cor. 5.9, including the fixed-index upper-density consequence from published bounds | derived, worldwide priority unverified | the Kelley–Meka and O’Bryant estimates suffice at $`j\le4096`$ [Analytic inputs, proof and Lean statement](https://github.com/0thernes/erdos-142-atlas/blob/0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b/lab/fixed_index_density/README.md) |
+| Prop. 5.8 and Cor. 5.9, including the fixed-index upper-density consequence from published bounds | derived, worldwide priority unverified | the Kelley–Meka and O’Bryant estimates suffice at $`j\le4096`$ [Analytic inputs, proof and Lean statement](https://github.com/0thernes/erdos-142-atlas/blob/4760be26ef566046f3013f2be0c7d18373b3dd61/lab/fixed_index_density/README.md) |
 | Prop. 5.15 (rounding identity) | no priority claim | rules out a nonvanishing rounding penalty for the leading objective only |
 | Prop. 5.16 (opposite regime) | unclear, likely folklore | elementary |
 | Thm 5.17(a) $`s_3=\Theta(\sqrt N)`$ | **known** (Csajbók–Nagy 2025); Lean formalization new | E05 |
@@ -1780,19 +1809,21 @@ of every identifier (References).
 | \# | Where | Before | After (edition 7.1, v0.19.1) |
 |----|----|----|----|
 | U-40 | `docs/BUILD_STANDARD_*`, `repo-checklist/CHECKLIST.tsv`, `papers/suite/common/{notation.md,widths.lua}`, `papers/suite/p1/src/{05_thm,08_errata}.md`, `README.md`, `INDEX.md`, `LIMITATIONS.md`, `docs/NOTATION.md`, `docs/research/SCIENTIFIC_REVIEW.md`, `scripts/{make_standard_docs,make_social_preview}.py` | Build Standard reports frozen at `VERSION 0.15.0` (`audit_build_standard.py --check` failed); Tectonic `Overfull \hbox` warnings in P1/P2/P5; duplicate `U-36` update ID; stale `Q6` open wording in `SCIENTIFIC_REVIEW.md:86` and stale `(3,52),(4,22),(5,25)` wording in `README.md:157`; missing Edition 6.0–7.0 symbols in `notation.md`/`docs/NOTATION.md`; ASCII `Erdos`/`Csajbok`/`Kiral` titles | Refreshed Build Standard v1.2.0 compliance reports to `VERSION 0.19.1` (`--check` exit 0, including `A05` pass), eliminated all Tectonic `Overfull \hbox` warnings across P1–P5 (`0` overfull boxes), restored strict ID uniqueness (`U-37`–`U-40`), expanded canonical series notation & front doors, fixed all diacritics and social-preview typography, and rebuilt Edition 7.1 P1–P5 PDFs, A24 10-format academic pack, live site, and sealed SHA-256 manifests (`H19`). |
+| U-41 | `docs/{CHECKLIST_AUDIT,PLAYBOOK_V13_COMPLIANCE,glossary,SYSTEM_DESIGN,index}.md`, P1 §§1,3,9,11, P2 §3, P3 §§1,3,4, P5 §§1,5 | Wrong register extensions (`BOUND_ZOO.tsv`/`ZONES.tsv`/`PORTALS.tsv`) in P3; corrupted tab escape in `CHECKLIST_AUDIT.md:40`; stale `69 items`/`50 unit tests`/`40 audited`/`8 quarantined`/`E01–E32`/`signed tags`/`blocking workflow` (R1 conflict), stale `G3`, `edition 6.0` & `116 targets` in P1 §9, Playbook §5.6 `"breakthroughs"` & `..` in P1 LaTeX math, and stale `glossary.md`/`SYSTEM_DESIGN.md` | Fixed all P3 register paths (`.csv`), fixed `CHECKLIST_AUDIT.md:40` `$\to$` and added 43-item `docs/PLAYBOOK_V13_COMPLIANCE.md`, aligned P1/P2/P3/P5 and `SYSTEM_DESIGN.md` to Build Standard R1/R3 & Edition 7.1 (`126` targets, `313` proved files, `5,619` thms, `U-1`–`U-41`), updated `docs/glossary.md`, replaced `"breakthroughs"` and `..` in P1 LaTeX math with AMS notation, and rebuilt Edition 7.1 P1–P5, 10-format pack, site, and manifests. |
 
 # 10 Reproducibility
 
 **Repository.** `github.com/0thernes/erdos-142-atlas`, branch `main`.
 Appendix A identifies the research-input commit for this rendering of
-edition 6.0 (atlas release `v0.19.1`). Edition 3.1 is preserved at [its
+edition 7.1 (atlas release `v0.19.1`). Edition 3.1 is preserved at [its
 publication
 commit](https://github.com/0thernes/erdos-142-atlas/blob/87aca3e3e1594a9ec412064f5c533e2e32ef342e/papers/suite/E142-P1-Main-White-Paper.md).
-The archived editions 5.2, 5.1, 5.0, 4.1, 3.5, 3.0, 2.1 and 2.0 are
-available at tags `v0.17.1`, `v0.17.0`, `v0.16.0`, `v0.15.0`, `v0.13.0`,
-`v0.4.0`, `v0.3.7` and `v0.3.6`, respectively. The repository retains
-the earlier papers (`grok-dossier/WHITE_PAPER_edition*.{md,pdf}`, this
-paper under `papers/suite/`). The previous attested release (Astra,
+The archived editions 7.0, 6.0, 5.2, 5.1, 5.0, 4.1, 3.5, 3.0, 2.1 and
+2.0 are available at tags `v0.19.0`, `v0.18.0`, `v0.17.1`, `v0.17.0`,
+`v0.16.0`, `v0.15.0`, `v0.13.0`, `v0.4.0`, `v0.3.7` and `v0.3.6`,
+respectively. The repository retains the earlier papers
+(`grok-dossier/WHITE_PAPER_edition*.{md,pdf}`, this paper under
+`papers/suite/`). The previous attested release (Astra,
 `RELEASE_AUDIT.md`, source commit `d671df9`) is tagged `v0.3.5`.
 `MANIFEST.sha256` and `RELEASE_MANIFEST.sha256` give digests of tracked
 Git blobs at the release commit, excluding the two outer manifests
@@ -1837,7 +1868,7 @@ pinned formal-conjectures commit `72c0a46`.
 | Lean (Mathlib files) | `grok-dossier/lean-ci/run_all.sh` | 33 files across 5 dependency waves compile; `TamperMustFail.lean` fails (`grok-dossier/lean-ci/expect.sh`) |
 | LC rows (Grok) | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` (calls `apfree_count`) | `results/c_lc_*.out` |
 | LC rows (Neon, independent) | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` + `lab/logconcavity_zig/lc_counter.zig` + `lab/neon_frontier_chain/logconcavity_rust.rs` | bit-for-bit agreement on `N=70..100` (`OI24` closed) and `N=104 FAIL_TOP` (`76,618 / 268 / 1`) |
-| v0.19.0 frontier Lean & chained labs | `python -m unittest discover -s lab/tests -p "test_chained_frontier.py" -v` + `cd lean && lake build && lake env lean VerifyFiniteAxioms.lean` + `cd lab/neon_spectral_sos/lean && lake build` | all chained-frontier suites pass; 116 default Lean targets + 18 spectral-SoS modules compile; zero `sorry`, 5/6-kernel verified |
+| v0.19.0 frontier Lean & chained labs | `python -m unittest discover -s lab/tests -p "test_chained_frontier.py" -v` + `cd lean && lake build && lake env lean VerifyFiniteAxioms.lean` + `cd lab/neon_spectral_sos/lean && lake build` | all chained-frontier suites pass; 126 default Lean targets + 18 spectral-SoS modules compile; zero `sorry`, 5/6-kernel verified |
 | open issues and errata | `python grok-dossier/tools/make_open_issues.py --check` | no stale file |
 
 **Full process.** How each class of claim was produced, checked, audited
@@ -1854,11 +1885,12 @@ proof replay requires the solver and both executables. The Lean result
 covers the progression clauses. The archived G2 cardinality encoding has
 a mathematical derivation and finite implementation tests. The
 prefix-counter theorem for the separate $`r_3(212)`$ search concerns a
-different encoding (§4). (iv) The 8 quarantined `sorry`s in the
-Mathlib-dependent drafts are not discharged
+different encoding (§4). (iv) The 62 quarantined `sorry` sites
+restricted to the 8 designated open/draft Lean files in
+`docs/LEAN_FENCE.tsv` are not discharged
 (`grok-dossier/lean-ci/README.md`).
 
-**Completed-job status at writing time (edition 7.0, atlas release
+**Completed-job status at writing time (edition 7.1, atlas release
 `v0.19.1`, 2 December 2026).** Every historical box job logged in
 editions 2.1–3.0 has long since completed and been superseded by
 multi-language and kernel-checked results: Grok’s $`N=26`$ round-2 SA
@@ -2077,9 +2109,14 @@ has an identifier so that later editions can mark it closed.
   conference abstracts were not searched.
 - **G2.** Multidimensional analogues (corners), polynomial progressions
   and the finite-field (cap-set) analogue are mentioned but not studied.
-- **G3.** For $`k\ge5`$ the atlas has finite values only and no
-  asymptotic commentary beyond the Leng–Sah–Sawhney bounds (Leng et al.
-  2024).
+- **G3.** For $`k\ge5`$, unrestricted $`r_k(N)`$ and bounded-difference
+  cutoffs $`\beta_k(D)`$ remain finite-only with no asymptotic upper
+  bound beyond Leng–Sah–Sawhney (Leng et al. 2024), although Editions
+  6.0–7.0 add all-$`N`$ theorems for $`\mathrm{SA}_1(H_k(N))`$,
+  $`\mathrm{SA}_2(H_5(N))/N\to 52/73`$, infinite sub-$`N^{4/5}`$
+  saturation $`s_5(43^t)\le 20^t`$, general $`k`$-AP Erdős–Selfridge and
+  Avoider–Enforcer parity monotonicity, and the all-period cyclic
+  ceiling $`\sup_{P\ge 8}\operatorname{cap}_6(\mathbb Z_P)/P\le 2/3`$.
 - **G4.** The Behrend-type construction optimisation (variational
   constant, digit weights) is numerical exploration with no theorem.
 - **G5.** No fixed-level **linear $`\Omega(N)`$ Lasserre/SDP**
@@ -2442,7 +2479,7 @@ Arithmetic Progression.” *Acta Arithmetica* 27: 199–245.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`0f72cc67f0b41a7e4c684e05c01a471f0bd3ec5b`. The source commit identifies
+`4760be26ef566046f3013f2be0c7d18373b3dd61`. The source commit identifies
 the input artifacts for this rendering.
 
 **Table 5 (Grok certificates).**
