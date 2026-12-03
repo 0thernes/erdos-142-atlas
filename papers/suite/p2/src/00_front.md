@@ -6,8 +6,8 @@ author:
   - "Independent researcher (no institution); ORCID 0009-0006-8168-9648"
   - "Drafted by the Grok seat (an AI system) of the multi-seat Erdős #142 atlas"
   - "Not peer-reviewed; no human mathematician has checked the arguments it describes"
-  - "Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0"
-date: "2 December 2026 (US Pacific, UTC−8)"
+  - "License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0"
+date: "3 December 2026 (US Pacific, UTC−8)"
 abstract: |
   **In brief.** This paper explains how every result in the series was produced and checked: which programs computed it, which independent program or proof assistant re-checked it, what would refute it, and how a reader can reproduce or authenticate the files. It contains no new mathematics.
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-*Status refreshed 2026-12-02 (**v0.19.2**). The original v0.1 checklist is kept below as history; each item now carries its live outcome. Live state is in `FINDINGS.tsv` (658 rows), `BOUND_ZOO.csv` (175 rows), `CHANGELOG.md`, and `papers/suite/` (Edition 7.2).*
+*Status refreshed 2026-12-02 (**v0.19.3**). The original v0.1 checklist is kept below as history; each item now carries its live outcome. Live state is in `FINDINGS.tsv` (658 rows), `BOUND_ZOO.csv` (175 rows), `CHANGELOG.md`, and `papers/suite/` (Edition 7.3).*
 
 ## Now
 
@@ -27,10 +27,10 @@
 - [ ] Lasserre level-2/3 for N≤20 (P7). **Q6 CLOSED EXACT: `lim UFull(N)/N = 6/13`** (`SA2ExactLimit.lean` + independent 2D Følner `SA2ExactSixThirteenths.lean`), exact all-`k` `SA_1` (`SAHierarchyExact.lean`) & universal **Rook-Placement SA law** (`RookFolnerSA.lean`: `SA_2(H_4)=21/34`, `SA_2(H_5)=52/73`, `SA_3(H_3) ≤ 8/19 < 6/13`), **first strict `L_3^+(Z_13) < L_2^+(Z_13)`** (`Lasserre3CyclicSOS.lean`; Safe Rust `p=23,29`), and 5-kernel **`L_2(H_3(N)) ≥ N^{2/3}/2`** (`∀ N ≥ 1000`), exact cyclic `p=5..37` / `p=41` gap, and interval `L_2 < 0.400` at `N=28,29` (`lab/neon_spectral_sos/`); linear `Ω(N)` fixed-level Lasserre Q7 remains open.
 - [ ] Half-extension table beyond 50 cases (P5).
 - [ ] Saturation minimum for N≤100 (P6). Exact `s_3(1..65)` and `s_4(1..44)` computed in Safe Rust; Lean proves `√(2N/3) ≤ s_3(N) ≤ 2√N`, prime-base `p=k+1` lifting and first infinite sub-`N^{4/5}` `k=5` bound **`s_5(43^t) ≤ 20^t ≈ N^{0.796483}`** (`PrimeBaseSaturation.lean`), and super-`√N` separation `s_k(N)/√N → ∞` (`∀ k ≥ 4`, `SaturationEnergyGap.lean`).
-- [ ] Countermodel formalisation (P8).
+- [ ] Countermodel formalization (P8).
 - [x] Constant search below 2.220 (P12). Met externally: 555tery 2.219010 (kernel-checked), Elsholtz–Roth < 2.17035 (reported). The open target is below 2.17035.
 - [ ] Belief market with four seats and experts (P13).
-- [x] Full PDF/HTML pack with manifests: `white-paper/` (10-format v0.19.2 academic pack, A24 `≤ 5 MiB`) and `papers/suite/` (5-volume Edition 7.2 PDFs), built and verified with `scripts/build_white_paper.py` and `papers/suite/build.py`.
+- [x] Full PDF/HTML pack with manifests: `white-paper/` (10-format v0.19.3 academic pack, A24 `≤ 5 MiB`) and `papers/suite/` (5-volume Edition 7.3 PDFs), built and verified with `scripts/build_white_paper.py` and `papers/suite/build.py`.
 
 ## Not planned
 

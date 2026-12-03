@@ -13,7 +13,7 @@
 
 ## Mission
 
-Maintain the most complete, falsifiable, deduplicated map of the possibility space of Erdős #142: the landscape, the bounds, the methods, the adjacent domains, the formalisation, the AI-proof ecosystem, and the gaps. Do not claim a solution. Do not lose a finding.
+Maintain the most complete, falsifiable, deduplicated map of the possibility space of Erdős #142: the landscape, the bounds, the methods, the adjacent domains, the formalization, the AI-proof ecosystem, and the gaps. Do not claim a solution. Do not lose a finding.
 
 ## Hard rules (override conventions)
 
@@ -26,7 +26,7 @@ Maintain the most complete, falsifiable, deduplicated map of the possibility spa
 7. **Do not overwrite prior work.** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt` are evidence. Cite them; do not silently rewrite them.
 8. **Precedence.** Owner's explicit instruction > these rules > the build-standard > ecosystem conventions.
 
-## Current frontier (2026-12-02, v0.19.2) — do not use the stale 1/9
+## Current frontier (2026-12-02, v0.19.3) — do not use the stale 1/9
 
 - **Defect:** `G_k(N) = log(N/r_k(N))`. For k=3, `1/6 ≤ liminf log G_3/loglog N ≤ limsup ≤ 1/2`.
 - **Upper bound (r):** Raghavan 2026, `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. Kıral 2026 claims removal of the log log loss (AI-generated, unverified).
@@ -97,7 +97,7 @@ opus-dossier/              Opus lab, Lean vacuity proof, source captures
 
 ## Seats and merge
 
-- **Astra 6.2:** formalisation/logic; Lean audit; formula class; claim graph spec. Hostile review of Fable.
+- **Astra 6.2:** formalization/logic; Lean audit; formula class; claim graph spec. Hostile review of Fable.
 - **Fable 5.2 / Opus 5.5:** proof/analysis/literature; bound zoo; method zoo; comparative matrix. Hostile review of Neon.
 - **Neon 4:** computation/data/verification; lab; exact values; hard pocket; certificates. Hostile review of Astra.
 - **GLM 5.3 Abliterated Max:** synthesis/orchestration/adversarial; atlas; findings; dedupe; merge. Hostile review of all.
@@ -127,7 +127,7 @@ CI runs `python scripts/gen_tables.py`, `python lab/analysis.py`, and the tests.
 - **1/9 is stale.** Use 1/6 for the k=3 upper-bound exponent; cite Raghavan and the date.
 - **"Shape pinned down" is too strong.** The window allows no exponent limit; say "window", not "shape".
 - **`erdos_142.answer` is `sorry`.** The literal theorem is `IsEquivalent.refl` with `answer := r`; the mathematical content is the informal formula-class convention.
-- **The main Lean theorem lacks `3 ≤ k`.** k=0,1,2 are degenerate; patch before formalising.
+- **The main Lean theorem lacks `3 ≤ k`.** k=0,1,2 are degenerate; patch before formalizing.
 - **Ratio and equivalence.** The quotient criterion uses eventual nonvanishing. An equivalent candidate inherits the eventual positivity of `r_k`. See [the formal audit](seats/astra-formula-audit.md).
 - **The OpenAI paper's headline is paper-only.** The Lean proves a weaker `(log log N)^{1+η}` bound; do not cite the paper's `(log N)^{ε}` as kernel-checked.
 - **The teorth `formal_status` vs `formalized` fields are different.** `formal_status` is proof status; `formalized` is statement status.

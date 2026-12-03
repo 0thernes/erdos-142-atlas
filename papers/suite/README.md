@@ -10,7 +10,7 @@ Read the [frontier addendum](FRONTIER-ADDENDUM.md) alongside P1 for the expanded
 
 | | paper | Markdown | PDF |
 |---|---|---|---|
-| P1 | Main White Paper (edition 7.2, atlas v0.19.2): problem, frontier, results with evidence labels, novelty, errata, open questions | [md](E142-P1-Main-White-Paper.md) | [pdf](E142-P1-Main-White-Paper.pdf) |
+| P1 | Main White Paper (edition 7.3, atlas v0.19.3): problem, frontier, results with evidence labels, novelty, errata, open questions | [md](E142-P1-Main-White-Paper.md) | [pdf](E142-P1-Main-White-Paper.pdf) |
 | P2 | Methods, Verification and Audit Dossier: how claims were produced, tested, certified, and how to falsify or reproduce them | [md](E142-P2-Methods-Verification-Audit.md) | [pdf](E142-P2-Methods-Verification-Audit.pdf) |
 | P3 | Navigator: executive summary, reading guide, contents of all five papers, repository map, glossary, notation, subject index, conclusions | [md](E142-P3-Navigator.md) | [pdf](E142-P3-Navigator.pdf) |
 | P4 | Atlas: taxonomy, entity-relationship model, dependency and cross-reference graphs, charts generated from the registers | [md](E142-P4-Atlas.md) | [pdf](E142-P4-Atlas.pdf) |
@@ -43,4 +43,4 @@ The builder stages the shared tables, figures and four digest appendices before 
 | `data/theorem_deps.tsv`, `data/lc_table.json` | the theorem dependency edges (from P1's proofs) and the log-concavity table |
 | `generated/`, `figures/` | build outputs (committed, so the Markdown renders on GitHub) |
 
-Earlier editions of the main paper are kept in `grok-dossier/` (`WHITE_PAPER_edition1.*`, `_edition2.0.*`, `_edition2.1.*`). Licence: Apache-2.0 (see `../../LICENSE`, `../../NOTICE`); OEIS data quoted in the papers are CC BY-SA 4.0.
+Earlier editions of the main paper are kept in `grok-dossier/` (`WHITE_PAPER_edition1.*`, `_edition2.0.*`, `_edition2.1.*`). License: Apache-2.0 (see `../../LICENSE`, `../../NOTICE`); OEIS data quoted in the papers are CC BY-SA 4.0.

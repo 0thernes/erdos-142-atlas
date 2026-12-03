@@ -5,8 +5,13 @@
     "num_clauses": 1747,
     "drat_steps": 113633,
     "lrat_steps": 71304,
-    "cnf": "certs\\order64\\q64_z32_anti\\z32_anti_ge12.cnf",
-    "lrat": "certs\\order64\\q64_z32_anti\\z32_anti_ge12.lrat"
+    "cnf": "certs/order64/q64_z32_anti/z32_anti_ge12.cnf",
+    "lrat": "certs/order64/q64_z32_anti/z32_anti_ge12.lrat.xz",
+    "lrat_uncompressed": "certs/order64/q64_z32_anti/z32_anti_ge12.lrat",
+    "lrat_uncompressed_bytes": 8668232,
+    "lrat_uncompressed_sha256": "5f8160518efabfe4ec927b8800c19b18e3332a8e1c621aa119f831f276dca47b",
+    "lrat_xz_bytes": 1947096,
+    "lrat_xz_sha256": "ca8d8f54821b1cb2300375637e9e442f0180217003c39f20572eb08039782221"
   },
   "z8x8_orbits": [
     {

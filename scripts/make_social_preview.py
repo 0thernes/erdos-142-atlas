@@ -49,7 +49,7 @@ def main() -> None:
             f"5,619 Lean 4 thms (0 sorry)  |  100% Build Standard  |  OPEN ($10,000)")
     ax.text(0.06, 0.35, line, color="#58a6ff", fontsize=18, weight="bold")
     ax.text(0.06, 0.21, "erdos-142-atlas — D=84/34/24/10, exact Q6=6/13 & Rook-SA, "
-                         "L₃⁺<L₂⁺ & L₂≥N²/³/2, Order-64 Staircase & s₄(1..46)", color="#8b949e", fontsize=16)
+                         "L₃⁺<L₂⁺ & L₂≥N²/³/2, Order-64 Staircase & s₄(1–46)", color="#8b949e", fontsize=16)
     ax.text(0.06, 0.08, "Not a solution. Not peer-reviewed. Erdős #142 remains open.",
             color="#f85149", fontsize=20, weight="bold")
     OUT.parent.mkdir(parents=True, exist_ok=True)

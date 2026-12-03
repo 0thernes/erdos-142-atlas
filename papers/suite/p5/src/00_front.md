@@ -6,8 +6,8 @@ author:
   - "Independent researcher (no institution); ORCID 0009-0006-8168-9648"
   - "Drafted by the Grok seat (an AI system) of the multi-seat Erdős #142 atlas"
   - "Not peer-reviewed"
-  - "Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0"
-date: "2 December 2026 (US Pacific, UTC−8)"
+  - "License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0"
+date: "3 December 2026 (US Pacific, UTC−8)"
 abstract: |
   **In brief.** Everything that is still open, wrong or risky, written as a research agenda: open mathematical questions with what is known, every erratum with its status, every conflict between seats with its decision, and the risks to the evidence. Nothing here is hidden or closed by fiat.
 

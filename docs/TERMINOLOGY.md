@@ -1,6 +1,6 @@
 # Terminology, mathematical notation, constants, algorithms and typography
 
-The canonical spellings, symbols, constants, proof-kernel conventions, and LaTeX rules of the Erdős #142 Atlas (v0.19.0, Edition 7.0), together with the automated checks that enforce them. Every paper volume, static register, site page, and specialist monograph is written against this register.
+The canonical spellings, symbols, constants, proof-kernel conventions, and LaTeX rules of the Erdős #142 Atlas (v0.19.3, Edition 7.3), together with the automated checks that enforce them. Every paper volume, static register, site page, and specialist monograph is written against this register.
 
 ## 1. Canonical mathematical objects
 
@@ -70,7 +70,9 @@ A lower-bound constant quoted without its logarithmic base is an error, enforced
 
 - **Diacritics (mandatory in prose and citations):** write **Erdős** (`Erd\H{o}s`), **Szemerédi** (`Szemer\'edi`), **Følner** (`F\o lner`), **Kıral** (`K\i ral`), **Rényi** (`R\'enyi`), **Turán** (`Tur\'an`), and **Csajbók–Nagy** (`Csajb\'ok--Nagy`).
 - **En-dashes for joint authors and numeric ranges:** write `Bloom–Sisask`, `Kelley–Meka`, `Green–Tao`, `Raff–Zeilberger`, `Sherali–Adams`, `Maker–Breaker`, `Avoider–Enforcer`, `Erdős–Selfridge`, `Cauchy–Schwarz`, `Elsholtz–Roth`, `Leng–Sah–Sawhney`, and ranges `52–64` (never ASCII hyphens between co-authors).
-- **Upright mathematical operators and blackboards:** set `\lim`, `\liminf`, `\limsup`, `\inf`, `\sup`, `\max`, `\min`, `\log`, `\ln`, `\exp`, `\gcd`, `\operatorname{cap}`, `\mathrm{AG}`, `\mathrm{AGL}`, `\mathrm{SA}`, `\mathrm{Heis}`, `\mathbb{Z}`, `\mathbb{F}`, `\mathbb{N}`, `\mathbb{R}`, `\mathbb{Q}` upright/blackboard in all math expressions.
+- **Upright mathematical operators and braced blackboards:** set `\lim`, `\liminf`, `\limsup`, `\inf`, `\sup`, `\max`, `\min`, `\log`, `\exp`, `\gcd`, `\operatorname{cap}`, `\mathrm{AG}`, `\mathrm{AGL}`, `\mathrm{SA}`, `\mathrm{Heis}` upright, and always brace blackboard bold as `\mathbb{Z}`, `\mathbb{F}`, `\mathbb{N}`, `\mathbb{R}`, `\mathbb{Q}` (never bare `\mathbb{Z}`). Inside `papers/suite/`, write `\log` (not `\ln`) for the natural logarithm (enforced by `lint_text.py`).
+- **AMS ellipsis and range syntax in math mode:** never write ASCII `..` inside `$...$` math mode; use inequalities ($5 \le p \le 37$), en-dashes in `\text{--}` ($\beta_3(52\text{--}64)$), or comma-separated `\dots` ($r_3(0),\dots,r_3(49)$).
+- **Halmos/Knuth sentence-start rule & US academic English:** never open a sentence with a bare mathematical symbol (introduce the object with a noun or quantifier: "The function $r_k(N)$...", "Let $s_k(N)$ denote..."); use consistent US academic English across the five-paper suite (`minimized`, `maximize`, `optimization`, `labeled`, `license`, `color`, `defense`, `artifacts`, preserving literal `LICENSE` filenames and verbatim external quotes).
 - **Comparison and arrow glyphs in prose:** use Unicode `≤`, `≥`, `→`, `≠`, `×`, `−` (or LaTeX `\le`, `\ge`, `\to`, `\neq`, `\times`) — never raw ASCII `<=`, `>=`, `->`, `!=` outside code spans or verbatim quotes.
 - **Quotation marks and headings:** typographic quotes in prose; straight quotes only inside code spans; sentence-case headings.
 - **Vocabulary discipline:** exactly nine epistemic labels (`verified`, `proof-checked`, `paper-only`, `computer-assisted`, `conjecture`, `speculation`, `reported`, `derived`, `unverified`) and exactly ten finding classes (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`).

@@ -2,7 +2,7 @@
 
 ## Seats and lanes
 
-The atlas is a single Git repository edited by several AI research agents ("seats"), each in its own lane, under one human maintainer who chose the problem and the directions and owns every decision that changes licences, accounts or publication. The owner declares the seats and their model labels in `README.md` and `AGENTS.md`; each artifact records its own provenance. The seats active in this release are the canonical OpenCode/GLM lane and the atlas owners' scripts, Astra (Codex), Neon 4, Fable/Opus, MCode (MiniMax), a Google-AI-search lane and the Grok seat. A lane may edit only its own files; corrections to another lane's file are made as separate register rows that say `Corrects: ID`, or as handoffs listed in the open-issues register. Everything is committed directly to `main` (no branches or pull requests, by the maintainer's rule), and the history is append-only for evidence: nothing is deleted, and refuted items stay with status `refuted`.
+The atlas is a single Git repository edited by several AI research agents ("seats"), each in its own lane, under one human maintainer who chose the problem and the directions and owns every decision that changes licenses, accounts or publication. The owner declares the seats and their model labels in `README.md` and `AGENTS.md`; each artifact records its own provenance. The seats active in this release are the canonical OpenCode/GLM lane and the atlas owners' scripts, Astra (Codex), Neon 4, Fable/Opus, MCode (MiniMax), a Google-AI-search lane and the Grok seat. A lane may edit only its own files; corrections to another lane's file are made as separate register rows that say `Corrects: ID`, or as handoffs listed in the open-issues register. Everything is committed directly to `main` (no branches or pull requests, by the maintainer's rule), and the history is append-only for evidence: nothing is deleted, and refuted items stay with status `refuted`.
 
 ## Registers
 
@@ -11,7 +11,7 @@ Claims live in registers, not in prose (ADR 0002, `docs/adr/`). The main registe
 * `FINDINGS.tsv`: {{findings_rows}} rows, each with an id, one of ten classes, a zone, the finding, evidence, next step, a status and a label. It is generated from `scripts/gen_tables.py` and the seat TSV files, and CI checks that regenerating it changes nothing (the "register fixed point").
 * `BOUND_ZOO.csv` ({{bound_zoo_rows}} rows: every bound with author, type, shape, label and source), `ZONES.csv` ({{zones_rows}} lenses) and `PORTALS.csv` ({{portals_rows}} adjacent problems).
 * `seats/CONFLICTS.tsv` and `seats/grok-google-ai-conflicts.tsv`: {{conflicts_unique}} distinct conflicts between claims, each with both sides kept.
-* `grok-dossier/errata_status.tsv`, `open_issues_sweep.tsv`, `alex_only.tsv`, `resolutions.tsv`: the errata, the sweep items, the owner-only actions and the decisions, compiled into `grok-dossier/OPEN_ISSUES_REGISTER.md` and analysed in [P5].
+* `grok-dossier/errata_status.tsv`, `open_issues_sweep.tsv`, `alex_only.tsv`, `resolutions.tsv`: the errata, the sweep items, the owner-only actions and the decisions, compiled into `grok-dossier/OPEN_ISSUES_REGISTER.md` and analyzed in [P5].
 * `seats/grok-results-ledger.tsv`: the Grok seat's {{ledger_rows}} result rows (ids renamed GL01–GL06 at v0.4.0 to avoid a collision with Astra's RV rows, OI16).
 
 [P4] gives the entity model of these registers and charts of their contents.

@@ -49,7 +49,7 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 
 **Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Terminology, notation and LaTeX style](docs/TERMINOLOGY.md) · [Dual checklist audit (Build Standard + Playbook)](docs/CHECKLIST_AUDIT.md) · [Architecture](docs/architecture.md) · [Principles](docs/PRINCIPLES.md) · [Ergonomics](docs/ERGONOMICS.md) · [Lean source index](docs/LEAN_INDEX.md) · [Repository map](docs/REPO_MAP.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
-- **Status:** working atlas, v0.19.2 ([release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.19.2)). Erdős #142 remains open. The publications are unrefereed.
+- **Status:** working atlas, v0.19.3 ([release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.19.3)). Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
@@ -59,7 +59,7 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 
 ---
 
-**Paper series (v0.19.2, Edition 7.2).** Five papers built from one repository state, Markdown and PDF, in [`papers/suite/`](papers/suite/README.md): [P1 Main White Paper](papers/suite/E142-P1-Main-White-Paper.pdf) · [P2 Methods, Verification and Audit](papers/suite/E142-P2-Methods-Verification-Audit.pdf) · [P3 Navigator](papers/suite/E142-P3-Navigator.pdf) (start here: contents, index, glossary) · [P4 Atlas maps](papers/suite/E142-P4-Atlas.pdf) · [P5 Open Problems, Errata and Risks](papers/suite/E142-P5-Open-Problems-Risk-Register.pdf).
+**Paper series (v0.19.3, Edition 7.3).** Five papers built from one repository state, Markdown and PDF, in [`papers/suite/`](papers/suite/README.md): [P1 Main White Paper](papers/suite/E142-P1-Main-White-Paper.pdf) · [P2 Methods, Verification and Audit](papers/suite/E142-P2-Methods-Verification-Audit.pdf) · [P3 Navigator](papers/suite/E142-P3-Navigator.pdf) (start here: contents, index, glossary) · [P4 Atlas maps](papers/suite/E142-P4-Atlas.pdf) · [P5 Open Problems, Errata and Risks](papers/suite/E142-P5-Open-Problems-Risk-Register.pdf).
 
 The [frontier addendum](papers/suite/FRONTIER-ADDENDUM.md) identifies **118 exact cutoff entries** beyond Raff and Zeilberger’s printed table (closing $\beta_3(52\text{--}64)=14/65$, $\beta_3(65\text{--}68)=14/69$, and **$\beta_3(69\text{--}84)=1/5$**; $\beta_4(27\text{--}34)=2/5$; tightening $\beta_5(25\text{--}26)\in[5/9, 3/5]$; closing $\beta_6(5\text{--}10)$ + all-period cyclic ceiling $\sup_{P\ge 8}\operatorname{cap}_6(\mathbb{Z}_P)/P \le 2/3$; **closing P5 Q6 with zero gap at $\lim U_{\mathrm{full}}(N)/N = 6/13$** across [`SA2ExactLimit.lean`](lean/SA2ExactLimit.lean) and [`SA2ExactSixThirteenths.lean`](lean/SA2ExactSixThirteenths.lean) + universal Rook-Placement SA limits in [`SAHierarchyExact.lean`](lean/SAHierarchyExact.lean)/[`RookFolnerSA.lean`](lean/RookFolnerSA.lean); proving **strict $L_3^+(\mathbb{Z}_{13})<L_2^+(\mathbb{Z}_{13})$** in [`Lasserre3CyclicSOS.lean`](lean/Lasserre3CyclicSOS.lean) + **$L_2(H_3(N))\ge N^{2/3}/2$** & cyclic `p=5..37`/`p=41` gap in [`lab/neon_spectral_sos/`](lab/neon_spectral_sos/README.md); closing **all 11/11 order-64 abelian optima in Lean** in [`Order64AbelianComplete.lean`](lean/Order64AbelianComplete.lean) + $\alpha_4(H_5)=42$ + infinite non-abelian $D_{2n}/Q_{4n}/E_d^\pm$ and order-16/32 atlases; and proving **$s_5(43^t)\le 20^t < N^{4/5}$** + super-$\sqrt{N}$ separation in [`PrimeBaseSaturation.lean`](lean/PrimeBaseSaturation.lean)/[`SaturationEnergyGap.lean`](lean/SaturationEnergyGap.lean)), compares the contributions from all six research lanes, and gives the limits of the priority search. Its [quantum-walk table](lab/comb042_replay/extremal_supports.tsv) reports five exact observables for every maximum 15-site support in [1,40].
 
@@ -102,6 +102,30 @@ lake env lean -DwarningAsError=true VerifyStaircaseAxioms.lean   # Order-64 Comm
 python -B ../scripts/lean_sorry_fence_audit.py                   # 313 proved-tier files, 5,619 theorems, 0 sorries
 ```
 Every audited theorem depends strictly on a subset of `[propext, Classical.choice, Quot.sound]` (`95` constructive `[propext, Quot.sound]`, `19` `[propext]`, `8` axiom-free, `0` `sorryAx`, `0` custom axioms, `0` `_native` axioms).
+
+<details>
+<summary>Verbatim Lean 4.35.0 <code>#print axioms</code> output for 15 Edition 7.0–7.3 headline theorems (zero <code>sorryAx</code>, zero custom axioms)</summary>
+
+```text
+'SA2ExactSixThirteenths.exact_six_thirteenths_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasserre3CyclicSOS.strict_L3_lt_L2_separation_Z13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBaseSaturation.sub_four_fifths_s5_base43' depends on axioms: [propext, Quot.sound]
+'Order64AbelianComplete.order64_abelian_all11_exact' depends on axioms: [propext, Quot.sound]
+'Order64CommutatorStaircase.order64_commutator_rigidity_staircase' depends on axioms: [propext, Quot.sound]
+'Order64CommutatorStaircase.identical_spectrum_pure_commutator_drop' depends on axioms: [propext, Quot.sound]
+'AvoiderEnforcer.enforcer_step2_monotonicity' depends on axioms: [propext, Quot.sound]
+'AvoiderEnforcer.enforcer_shift1_af_to_ef' depends on axioms: [propext, Quot.sound]
+'AvoiderEnforcer.ae_k3_avoiderFirst_complete' depends on axioms: [propext, Quot.sound]
+'AvoiderEnforcer.ae_k4_quadruple_parity_oscillation' depends on axioms: [propext, Quot.sound]
+'AvoiderEnforcer.ae_k4_complete_of_N16' depends on axioms: [propext, Quot.sound]
+'SaturationK4.saturation_lower_sqrt_all_k_ge_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaturationK4.exact_s4_1_to_22' depends on axioms: [propext, Quot.sound]
+'SaturationK4.upper_s4_23_to_46' depends on axioms: [propext, Quot.sound]
+'SaturationK4.palindromic_maximal_s4_33' depends on axioms: [propext, Quot.sound]
+```
+
+</details>
+
 
 ## Usage
 
@@ -204,7 +228,7 @@ The `just tables`, `just lab` and `just verify` recipes regenerate the registers
 
 ---
 
-## Key numbers (2026-12-02, v0.19.2)
+## Key numbers (2026-12-03, v0.19.3)
 
 - `r_3(211) = 43` ([43-site lower witness, independent enumeration and Lean proof](lab/witness211/README.md)); `r_3(212) ∈ {43,44}` (Dec 2 128-cube C&C archive in `grok-dossier/lab/r3_212/cnc-20261202/`); `r_4(142)=58`; `r_5(115)=67`; `r_6(147)=95`. Default-CI Lean exact tables reach **`r_3(0..49)`**, `r_4(0..30)`, `r_5(0..28)`, `r_6(0..29)` (`140` exact values).
 - Longest k=3 plateau: `N=174..193`, value 40, 20 terms.
@@ -242,7 +266,7 @@ The `just tables`, `just lab` and `just verify` recipes regenerate the registers
 
 ## License and provenance
 
-- Licence: Apache-2.0 for the whole repository (code, text, docs, papers, tables, certificates); see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Relicensed from MIT (code) / CC-BY-4.0 (text) by the owner at v0.4.0; earlier tags keep their original terms.
+- License: Apache-2.0 for the whole repository (code, text, docs, papers, tables, certificates); see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Relicensed from MIT (code) / CC-BY-4.0 (text) by the owner at v0.4.0; earlier tags keep their original terms.
 - OEIS data (b-files and quoted values): CC BY-SA 4.0 under the OEIS End-User License Agreement; attribute the OEIS and keep the share-alike terms (E28, OI31). Not relicensed.
 - Other third-party material (vendored Build Standard, README snapshots, third-party manuscripts) keeps its own terms; see `NOTICE`.
 - Prior work by Codex, Opus, GLM, and the named model teams is kept in place with its provenance. The canonical atlas cites it; it does not overwrite it.

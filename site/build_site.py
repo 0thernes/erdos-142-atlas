@@ -572,7 +572,7 @@ def page_papers() -> str:
     items.append("</ul>")
     addendum = file_url("papers/suite/FRONTIER-ADDENDUM.md")
     inner = typeset(
-        "<p>These five papers (Edition 7.2) are built from one repository state. They are unrefereed working papers; "
+        "<p>These five papers (Edition 7.3) are built from one repository state. They are unrefereed working papers; "
         "Erd\u0151s #142 remains open. The current tagged edition is <a href=\"%s\">v%s</a>. "
         "Current frontier closures — including \u03b2_3(1\u201384) exact, \u03b2_4(1\u201334) exact, \u03b2_5(25\u201326) \u2208 [5/9, 3/5], "
         "\u03b2_6(1\u201310) exact + cyclic ceiling \u2264 2/3, \u03b1_4(H_5) = 42, complete 11/11 order-64 abelian Lean + 345 pure-RUP LRAT, "
@@ -584,14 +584,22 @@ def page_papers() -> str:
         "%s\n"
         "<p>Standalone AMS-LaTeX specialist monographs: "
         "<a href=\"%s\">Spectral/SoS L_2 \u2265 N^{2/3}/2 &amp; p = 41 Prime Gap Preprint</a>, "
-        "<a href=\"%s\">Q14 / Q9 / k = 6 Cyclic Ceiling Monograph</a>, and "
-        "<a href=\"%s\">Chained Frontier Technical Monograph</a>. "
+        "<a href=\"%s\">Q14 / Q9 / k = 6 Cyclic Ceiling Monograph</a>, "
+        "<a href=\"%s\">Chained Frontier Technical Monograph</a>, "
+        "<a href=\"%s\">Four-Pillar Frontier Monograph</a>, "
+        "<a href=\"%s\">Order-64 Commutator Rigidity Staircase</a>, "
+        "<a href=\"%s\">Affine F\u00f8lner Chain (Rook-SA &amp; D_{2n}/Q_{4n})</a>, and "
+        "<a href=\"%s\">Exact Barriers, Order-64 &amp; Saturation</a>. "
         "A separate 10-format academic edition of the atlas is also published at "
         "<a href=\"white-paper/ERDOS_142_ATLAS.html\">/white-paper/</a>.</p>"
         % (esc(release_url()), esc(atlas_version()), esc(addendum), "\n".join(items),
            esc(file_url("lab/neon_spectral_sos/paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf")),
            esc(file_url("papers/frontier_chain/erdos142_q14_q9_k6_frontier.pdf")),
-           esc(file_url("papers/chained_frontier/erdos142_chained_breakthroughs.pdf")))
+           esc(file_url("papers/chained_frontier/erdos142_chained_breakthroughs.pdf")),
+           esc(file_url("papers/four-pillar-frontier/four_pillar_frontier.pdf")),
+           esc(file_url("papers/nonabelian_staircase/erdos142_commutator_staircase.pdf")),
+           esc(file_url("papers/affine-folner-chain/dist/Donahue_2026_erdos142_affine_folner_chain.pdf")),
+           esc(file_url("papers/exact-barriers-order64-saturation/erdos142_barriers_sat_order64.pdf")))
     )
     inner += (
         '<p>On December 1, 2026, a fresh SAT proof replay regenerated and checked all 312 finite interval cases and all 26 cyclic cases. '
@@ -973,7 +981,7 @@ def build(variant: str = "index"):
         masthead = """<header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1 id="page-heading" tabindex="-1">%(h1)s</h1>
-  <p class="status"><strong>v0.19.2 Edition 7.2 Grand Unification Closures.</strong> Exact bounded-difference densities reach <strong>D = 84</strong> for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65, \u03b2<sub>3</sub>(65\u201368) = 14/69, \u03b2<sub>3</sub>(69\u201384) = 1/5), <strong>D = 34</strong> for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5; <a href="diagrams.html#period-35">see the 35-site witness</a>), and <strong>D = 10</strong> for six terms (118 additional exact entries beyond Raff\u2013Zeilberger 2009 + cyclic ceiling \u2264 2/3); all <strong>11/11 order-64 abelian optima</strong> (plus 345/345 pure-RUP LRAT proofs), \u03b1<sub>4</sub>(H<sub>5</sub>) = 42, infinite (\u2124/4\u2124)<sup>n</sup> / D<sub>2n</sub> / Q<sub>4n</sub> laws, and the complete <strong>51-group order-32 non-abelian atlas</strong> (Q<sub>32</sub> = 8 &lt; 9) are kernel-certified; exact Q6 = 6/13 (two independent Lean proofs), Rook-Placement SA (SA<sub>2</sub>(H<sub>4</sub>) \u2192 21/34, SA<sub>2</sub>(H<sub>5</sub>) \u2192 52/73, strict SA<sub>3</sub> &lt; SA<sub>2</sub>), strict L<sub>3</sub><sup>+</sup> &lt; L<sub>2</sub><sup>+</sup> on \u2124<sub>13</sub>, all-N L<sub>2</sub>(H<sub>3</sub>(N)) \u2265 N<sup>2/3</sup>/2 + p = 41 prime gap, sub-N<sup>4/5</sup> saturation s<sub>5</sub>(43<sup>t</sup>) \u2264 20<sup>t</sup>, and Maker\u2013Breaker k = 4 (13/17) / k = 5 (M<sub>MF</sub>(5) = 28) are verified across 126 default Lean 4.35.0 targets (313 proved-tier files, 5,619 proved theorems, 411 + 43 audited axioms, 0 sorry; 73/73 = 100%% Build Standard).</p>
+  <p class="status"><strong>v0.19.3 Edition 7.3 Grand Unification Closures.</strong> Exact bounded-difference densities reach <strong>D = 84</strong> for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65, \u03b2<sub>3</sub>(65\u201368) = 14/69, \u03b2<sub>3</sub>(69\u201384) = 1/5), <strong>D = 34</strong> for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5; <a href="diagrams.html#period-35">see the 35-site witness</a>), and <strong>D = 10</strong> for six terms (118 additional exact entries beyond Raff\u2013Zeilberger 2009 + cyclic ceiling \u2264 2/3); all <strong>11/11 order-64 abelian optima</strong> (plus 345/345 pure-RUP LRAT proofs), \u03b1<sub>4</sub>(H<sub>5</sub>) = 42, infinite (\u2124/4\u2124)<sup>n</sup> / D<sub>2n</sub> / Q<sub>4n</sub> laws, and the complete <strong>51-group order-32 non-abelian atlas</strong> (Q<sub>32</sub> = 8 &lt; 9) are kernel-certified; exact Q6 = 6/13 (two independent Lean proofs), Rook-Placement SA (SA<sub>2</sub>(H<sub>4</sub>) \u2192 21/34, SA<sub>2</sub>(H<sub>5</sub>) \u2192 52/73, strict SA<sub>3</sub> &lt; SA<sub>2</sub>), strict L<sub>3</sub><sup>+</sup> &lt; L<sub>2</sub><sup>+</sup> on \u2124<sub>13</sub>, all-N L<sub>2</sub>(H<sub>3</sub>(N)) \u2265 N<sup>2/3</sup>/2 + p = 41 prime gap, sub-N<sup>4/5</sup> saturation s<sub>5</sub>(43<sup>t</sup>) \u2264 20<sup>t</sup>, and Maker\u2013Breaker k = 4 (13/17) / k = 5 (M<sub>MF</sub>(5) = 28) are verified across 126 default Lean 4.35.0 targets (313 proved-tier files, 5,619 proved theorems, 411 + 43 audited axioms, 0 sorry; 73/73 = 100%% Build Standard).</p>
   <p class="status">%(status)s</p>
   <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s

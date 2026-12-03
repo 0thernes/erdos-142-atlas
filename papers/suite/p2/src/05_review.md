@@ -25,7 +25,7 @@ Seats review each other by re-running, by re-deriving and by reading. The review
 
 ## What review by AI seats is worth
 
-Two AI seats agreeing is weaker evidence than two human experts agreeing. The seats share training data and habits, they read each other's files, and the code that checks the certificates was itself written by AI (risk K1 of [P1, §11]). The atlas therefore gives weight only to checks whose correctness does not depend on the seats: the Lean kernel; exact rational or integer arithmetic on an explicit certificate; and a value recomputed by a separately written program. Everything else, including every paper proof labelled P, is unreviewed by a human, and the repository says so wherever such a result is cited.
+Two AI seats agreeing is weaker evidence than two human experts agreeing. The seats share training data and habits, they read each other's files, and the code that checks the certificates was itself written by AI (risk K1 of [P1, §11]). The atlas therefore gives weight only to checks whose correctness does not depend on the seats: the Lean kernel; exact rational or integer arithmetic on an explicit certificate; and a value recomputed by a separately written program. Everything else, including every paper proof labeled P, is unreviewed by a human, and the repository says so wherever such a result is cited.
 
 ## Audits of the repository itself
 

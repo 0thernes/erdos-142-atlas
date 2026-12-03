@@ -807,8 +807,43 @@ enum LratLine {
     Del { cids: Vec<usize> },
 }
 
+fn read_lrat_text(path: &Path) -> Result<String, String> {
+    let is_xz = path.extension().and_then(|s| s.to_str()) == Some("xz");
+    if !is_xz && path.is_file() {
+        return fs::read_to_string(path).map_err(|e| format!("read {}: {e}", path.display()));
+    }
+    let xz_path = if is_xz {
+        path.to_path_buf()
+    } else {
+        PathBuf::from(format!("{}.xz", path.display()))
+    };
+    if xz_path.is_file() {
+        let xz_str = xz_path.to_str().unwrap_or("").to_string();
+        let py_one = "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())".to_string();
+        let mut cmds: Vec<(String, Vec<String>)> = Vec::new();
+        if let Ok(py_env) = std::env::var("PYTHON") {
+            if !py_env.trim().is_empty() {
+                cmds.push((py_env, vec!["-c".into(), py_one.clone(), xz_str.clone()]));
+            }
+        }
+        cmds.push(("xz".into(), vec!["-dc".into(), xz_str.clone()]));
+        cmds.push(("python3".into(), vec!["-c".into(), py_one.clone(), xz_str.clone()]));
+        cmds.push(("python".into(), vec!["-c".into(), py_one.clone(), xz_str.clone()]));
+        cmds.push(("py".into(), vec!["-3".into(), "-c".into(), py_one, xz_str]));
+        for (prog, args) in cmds {
+            if let Ok(out) = std::process::Command::new(&prog).args(&args).output() {
+                if out.status.success() {
+                    return String::from_utf8(out.stdout).map_err(|e| format!("utf8 {}: {e}", xz_path.display()));
+                }
+            }
+        }
+        return Err(format!("could not decompress {}", xz_path.display()));
+    }
+    Err(format!("missing {} (and {}.xz)", path.display(), path.display()))
+}
+
 fn parse_lrat_file(path: &Path) -> Result<Vec<LratLine>, String> {
-    let txt = fs::read_to_string(path).map_err(|e| format!("read {}: {e}", path.display()))?;
+    let txt = read_lrat_text(path)?;
     let mut out = Vec::new();
     for line in txt.lines() {
         let tr = line.trim();

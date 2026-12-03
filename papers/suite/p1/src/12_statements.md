@@ -3,7 +3,7 @@
 1. **Scope.** No result here proves or disproves any asymptotic statement about $r_k(N)$. The paper's theorems concern finite ranges, a bounded-difference model, standard relaxations, small groups and games.
 2. **Construct validity.** The bounded-difference density $\beta_3(D)$ is linked to $r_3$ only through the sandwich of Thm 5.3. A ladder of exact $\beta_3$ values says nothing quantitative about $r_3(N)/N$ for $N\gg D$.
 3. **Internal validity.** The certificates are exact, but the code that checks them is AI-written (K1). Kernel-checked statements are only as faithful as their formal statements. Opus and Neon found the #142 formal statement vacuous (Prop. 5.19), which shows the risk is real.
-4. **External validity.** Patterns seen in finite data (Q2, Q9) are observations, labelled N or "observed", never conjectures with evidence weight.
+4. **External validity.** Patterns seen in finite data (Q2, Q9) are observations, labeled N or "observed", never conjectures with evidence weight.
 5. **Novelty.** See K2 and §7. Treat every "new as far as we can tell" as provisional.
 6. **Selection.** This paper reports every exact value the atlas certified, not a chosen subset. Refuted leads (a nonvanishing rounding penalty in the leading Behrend objective, the twin-set loophole, the false Maker–Breaker threshold) are reported too.
 
@@ -15,7 +15,7 @@
 
 **Competing interests.** None. No funding, no employer, no commercial entity.
 
-**Data and code availability.** The source revision printed in Appendix A identifies the data and code for this rendering in `github.com/0thernes/erdos-142-atlas`. The repository uses the Apache License 2.0 (`LICENSE`, `NOTICE`, `REUSE.toml`; the owner relicensed the repository from MIT/CC-BY-4.0 at v0.4.0, and earlier tags keep their terms). Third-party data and code keep their licences (`NOTICE`, `THIRD_PARTY_NOTICES.md`). OEIS data are CC BY-SA 4.0.
+**Data and code availability.** The source revision printed in Appendix A identifies the data and code for this rendering in `github.com/0thernes/erdos-142-atlas`. The repository uses the Apache License 2.0 (`LICENSE`, `NOTICE`, `REUSE.toml`; the owner relicensed the repository from MIT/CC-BY-4.0 at v0.4.0, and earlier tags keep their terms). Third-party data and code keep their licenses (`NOTICE`, `THIRD_PARTY_NOTICES.md`). OEIS data are CC BY-SA 4.0.
 
 **Prompts and logs.** The seats' working logs are in `seats/`, `opus-dossier/cross_model_audit/logs/`, `grok-dossier/tsotchke-lab/results/` and the commit history. No archival DOI or Software Heritage identifier has been minted yet (open item; see `docs/GROK_COMPLIANCE_REPORT.md`).
 
@@ -27,7 +27,7 @@
 
 **Figure and table conventions.** Every table has a numbered caption that states its source files and how many independent implementations stand behind each row. Exact values are printed as fractions or integers; decimals are rounded to the stated number of places and, for upper bounds, rounded upward (E24). Large integers carry thousands separators. A row computed by only one implementation is marked. The paper has no figures (the companion P4 carries the maps and charts): every quantity it reports is a finite exact value or a certified bound, and is printed in a table that can be checked line by line against the cited file.
 
-**References style.** Numbered (BibTeX, `plainnat` through `natbib`) in the PDF, typeset from the generated LaTeX source `papers/suite/tex/`; author–date (Chicago, pandoc citeproc) in the Markdown rendering. Every entry was resolved mechanically (DOI through Crossref, arXiv identifier through its abstract page) on 30 November 2026, except the Elsholtz–Roth preprint, whose arXiv abstract page and Theorem 1.2 were read on 1 December 2026 through a web-extraction service because arXiv was not directly reachable from the build host; preprints are labelled as such in the text and are never described as refereed (E26). OEIS sequences and register rows are cited inline by identifier.
+**References style.** Numbered (BibTeX, `plainnat` through `natbib`) in the PDF, typeset from the generated LaTeX source `papers/suite/tex/`; author–date (Chicago, pandoc citeproc) in the Markdown rendering. Every entry was resolved mechanically (DOI through Crossref, arXiv identifier through its abstract page) on 30 November 2026, except the Elsholtz–Roth preprint, whose arXiv abstract page and Theorem 1.2 were read on 1 December 2026 through a web-extraction service because arXiv was not directly reachable from the build host; preprints are labeled as such in the text and are never described as refereed (E26). OEIS sequences and register rows are cited inline by identifier.
 
 ## Finite Lean checks {.unnumbered}
 

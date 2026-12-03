@@ -1,4 +1,4 @@
-# Formalisation — Erdős #142
+# Formalization — Erdős #142
 
 The atlas uses Lean both to audit the formulation of Erdős #142 and to prove auxiliary results. The following statements have different mathematical inputs. Each link leads to the declaration with its complete hypotheses.
 

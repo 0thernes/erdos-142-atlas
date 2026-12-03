@@ -92,10 +92,12 @@ class TestAffineFolnerChain(unittest.TestCase):
         self.assertEqual(tot_z8, 4786)
         self.assertEqual(man["z32_antipodal_free"]["lrat_steps"], 71304)
         for o in man["z8x8_orbits"]:
-            self.assertTrue((ROOT / o["cnf"]).exists())
-            self.assertTrue((ROOT / o["lrat"]).exists())
-        self.assertTrue((ROOT / man["z32_antipodal_free"]["cnf"]).exists())
-        self.assertTrue((ROOT / man["z32_antipodal_free"]["lrat"]).exists())
+            self.assertTrue((ROOT / o["cnf"].replace("\\", "/")).exists())
+            self.assertTrue((ROOT / o["lrat"].replace("\\", "/")).exists())
+        self.assertTrue((ROOT / man["z32_antipodal_free"]["cnf"].replace("\\", "/")).exists())
+        lrat_rel = man["z32_antipodal_free"]["lrat"].replace("\\", "/")
+        lrat_path = ROOT / lrat_rel
+        self.assertTrue(lrat_path.exists() or (ROOT / (lrat_rel + ".xz")).exists())
 
     def test_eshkol_receipt_present(self) -> None:
         rcpt = (ROOT / "eshkol_rook_folner_receipt.txt").read_text(encoding="utf-8")

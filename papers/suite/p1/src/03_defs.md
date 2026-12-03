@@ -12,16 +12,16 @@
 
 **Saturation.** $s_k(N)$ is the minimum size of an inclusion-maximal $k$-AP-free subset of $[N]$ (the "opposite" of #142).
 
-**Cyclic.** $\operatorname{cap}_k(\mathbb Z_n)$ is the maximum size of a subset of $\mathbb Z/n\mathbb Z$ with no nontrivial $k$-AP ($\operatorname{cap}_3(\mathbb Z_n)$ is A304884).
+**Cyclic.** $\operatorname{cap}_k(\mathbb{Z}_n)$ is the maximum size of a subset of $\mathbb{Z}/n\mathbb{Z}$ with no nontrivial $k$-AP ($\operatorname{cap}_3(\mathbb{Z}_n)$ is A304884).
 
 **Relaxations.** Let $H_k(N)$ be the $k$-uniform hypergraph on $[N]$ whose edges are the nonconstant $k$-APs ($H_3(N)$ for triples). All relaxations below maximize $\sum_i y_{\{i\}}$.
 
 * *First-round Sherali–Adams* $\mathrm{SA}_1(H_k(N))$ (written $\mathrm{SA}_1(N)$ for $k=3$): moments $y_S$ for $|S|\le2$ satisfying the products of each edge inequality $\sum_{i\in e}x_i\le k-1$ and each bound $0\le x_i\le1$ with one further factor $x_j$ or $1-x_j$ [@sheraliadams1990].
 * *First PSD lift* $\mathrm{SA}_1^{+}(N)$: $\mathrm{SA}_1$ plus positive semidefiniteness of the $(N+1)\times(N+1)$ moment matrix [@burervandenbussche2006].
 * *Pure linear second-round and level-$t$ Sherali–Adams* $U_{\mathrm{full}}(N)=\mathrm{SA}_{R2}(N)$ and $\mathrm{SA}_t(H_k(N))$: degree-$(t+1)$ moments satisfying nonnegativity of all Boolean atoms on sets of size $\le t+1$ and every edge inequality multiplied by all $2^t$ sign products on $t$-element subsets (with $y_S=0$ whenever $S$ contains a $k$-AP), and no PSD constraint. For $t=2$, $k=3$, $U_{\mathrm{full}}(N)$ denotes this full pair-lifted model after repairing formalization omissions E33 and E34, matching `neon4-dossier/lab/verify_sa_round2_certs.py`. Rook-Placement Følner duals cover $H_k(N)$ on multiplicative grids ($2^a 3^b$, $2^a 9^b$) to yield exact asymptotic limits.
-* *Order-$t$ Lasserre / Boolean SoS* $L_2(n)=L_2(H_3(n))$ and $L_t^+(\mathbb Z_p)$: moments $y_S$ for $|S|\le 2t$, $y_\varnothing=1$, $y_S=0$ if $S$ contains a 3-AP, and $(y_{I\cup J})_{|I|,|J|\le t}\succeq0$ [@lasserre2001] (degree-$2t$ Boolean SoS; $t=2$ is Boolean SoS4 and $t=3$ is Boolean SoS6).
+* *Order-$t$ Lasserre / Boolean SoS* $L_2(n)=L_2(H_3(n))$ and $L_t^+(\mathbb{Z}_p)$: moments $y_S$ for $|S|\le 2t$, $y_\varnothing=1$, $y_S=0$ if $S$ contains a 3-AP, and $(y_{I\cup J})_{|I|,|J|\le t}\succeq0$ [@lasserre2001] (degree-$2t$ Boolean SoS; $t=2$ is Boolean SoS4 and $t=3$ is Boolean SoS6).
 
-**Groups.** For a finite group $G$, $\alpha_k(G)\in\{1,\dots,|G|\}$ denotes the largest cardinality of a subset containing no $k$ distinct elements in right progression $\{a,ag,\dots,ag^{k-1}\}$ (distinct from the interval density $\alpha_k(N)=r_k(N)/N$). The atlas studies all 11 abelian groups of order 64, the Heisenberg group $H_m$ over $(\mathbb Z/m\mathbb Z)^3$ with product $(x,y,z)(u,v,w)=(x+u,y+v,z+w+xv)$, dihedral groups $D_{2n}$, dicyclic/quaternion groups $Q_{4n}$, extraspecial $2$-groups $E_d^\pm$, and all non-abelian groups of orders 16 and 32.
+**Groups.** For a finite group $G$, $\alpha_k(G)\in\{1,\dots,|G|\}$ denotes the largest cardinality of a subset containing no $k$ distinct elements in right progression $\{a,ag,\dots,ag^{k-1}\}$ (distinct from the interval density $\alpha_k(N)=r_k(N)/N$). The atlas studies all 11 abelian groups of order 64, the Heisenberg group $H_m$ over $(\mathbb{Z}/m\mathbb{Z})^3$ with product $(x,y,z)(u,v,w)=(x+u,y+v,z+w+xv)$, dihedral groups $D_{2n}$, dicyclic/quaternion groups $Q_{4n}$, extraspecial $2$-groups $E_d^\pm$, and all non-abelian groups of orders 16 and 32.
 
 **Games.** In the $k$-AP Maker–Breaker game on $[N]$ two players alternately claim unclaimed integers; Maker wins by owning a $k$-AP, and $M_{\mathrm{MF}}(k)$, $M_{\mathrm{BF}}(k)$ denote the Maker-first and Breaker-first threshold board lengths. In the misère Avoider–Enforcer dual ($\mathrm{AE}$), Avoider tries to avoid completing a $k$-AP while Enforcer tries to force one.
 

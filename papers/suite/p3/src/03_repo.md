@@ -20,4 +20,4 @@ Table: Key files. All paths are relative to the repository root.
 | `lab/`, `lab/out/coverage.csv` | the shared lab and its claim de-duplication output | shared |
 | `neon4-dossier/lean`, `lean/` | Lean 4 projects | Neon, atlas |
 | `CHANGELOG.md`, `VERSION`, `CITATION.cff` | release history, version, citation | owner |
-| `LICENSE`, `NOTICE`, `REUSE.toml` | Apache-2.0; third-party licences | owner |
+| `LICENSE`, `NOTICE`, `REUSE.toml` | Apache-2.0; third-party licenses | owner |

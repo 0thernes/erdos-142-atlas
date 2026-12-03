@@ -10,7 +10,7 @@ At v0.4.0 the maintainer asked for every dilemma and conflict to be decided rath
 
 * *Which paper is canonical* (OI09): the owner decided; P1 of this series is the main white paper.
 * *CI runner pinning* (OI19): decided by the Grok seat on the owner's delegation; images pinned.
-* *Licence* (OI25): the owner chose Apache-2.0 for the whole repository; OEIS data keep CC BY-SA 4.0.
+* *License* (OI25): the owner chose Apache-2.0 for the whole repository; OEIS data keep CC BY-SA 4.0.
 * *Residual uncertainty about early writes to the read-only standards drive* (OI13): accepted and recorded.
 * *Box job memory* (OI18): Grok jobs run under a 4 GiB limit; other seats asked to follow.
 * *Priority wording for log-concavity rows 71–92* (OI24): no priority claim is made.

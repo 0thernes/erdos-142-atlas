@@ -6,21 +6,21 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 | File | Status | Role |
 |---|---|---|
-| `README.md` | v0.19.2 | one-line purpose, corrected frontier, quickstart, map |
-| `AGENTS.md` | v0.19.2 | canonical agent entry point; identity; rules; traps |
-| `ATLAS.md` | v0.19.2 | master synthesis (the long read) |
-| `INDEX.md` | v0.19.2 | this file |
+| `README.md` | v0.19.3 | one-line purpose, corrected frontier, quickstart, map |
+| `AGENTS.md` | v0.19.3 | canonical agent entry point; identity; rules; traps |
+| `ATLAS.md` | v0.19.3 | master synthesis (the long read) |
+| `INDEX.md` | v0.19.3 | this file |
 | `VERSION` | 0.18.0 | single version source |
-| `CHANGELOG.md` | v0.19.2 | history |
-| `HARDENING_LOG.md` | v0.19.2 | verification runs, issues |
+| `CHANGELOG.md` | v0.19.3 | history |
+| `HARDENING_LOG.md` | v0.19.3 | verification runs, issues |
 | `LICENSE` | Apache-2.0 | whole repository (v0.4.0); OEIS data CC BY-SA 4.0; third-party terms in `NOTICE` |
-| `NOTICE` | Apache-2.0 | copyright and third-party licences |
-| `CITATION.cff` | v0.19.2 | citation metadata |
-| `SECURITY.md` | v0.19.2 | private reporting |
-| `CONTRIBUTING.md` | v0.19.2 | direct-to-main workflow |
-| `CODE_OF_CONDUCT.md` | v0.19.2 | Contributor Covenant |
-| `SUPPORT.md` | v0.19.2 | where to ask |
-| `ROADMAP.md` | v0.19.2 | now/next/later |
+| `NOTICE` | Apache-2.0 | copyright and third-party licenses |
+| `CITATION.cff` | v0.19.3 | citation metadata |
+| `SECURITY.md` | v0.19.3 | private reporting |
+| `CONTRIBUTING.md` | v0.19.3 | direct-to-main workflow |
+| `CODE_OF_CONDUCT.md` | v0.19.3 | Contributor Covenant |
+| `SUPPORT.md` | v0.19.3 | where to ask |
+| `ROADMAP.md` | v0.19.3 | now/next/later |
 
 ## Research registers
 
@@ -66,7 +66,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 | File | Role |
 |---|---|
-| `seats/astra.md` | Astra 6.2 charter: formalisation/logic |
+| `seats/astra.md` | Astra 6.2 charter: formalization/logic |
 | `seats/fable.md` | Fable 5.2/Opus 5.5 charter: proof/analysis/literature |
 | `seats/neon.md` | Neon 4 charter: computation/data/verification |
 | `seats/glm.md` | GLM 5.3 Abliterated Max charter: synthesis/adversarial |
