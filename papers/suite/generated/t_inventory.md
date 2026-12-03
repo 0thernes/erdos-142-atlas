@@ -8,7 +8,7 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 | `grok-dossier` | 304 |
 | `neon4-dossier` | 250 |
 | `papers` | 168 |
-| `lean` | 117 |
+| `lean` | 132 |
 | `(root files)` | 77 |
 | `docs` | 65 |
 | `scripts` | 65 |

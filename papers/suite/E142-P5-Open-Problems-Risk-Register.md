@@ -1,6 +1,6 @@
 # Open Problems, Errata and Risk Register for Erdős #142 and Its Atlas: A Research Agenda
 
-*Erdős #142 Atlas paper series, P5 (atlas release v0.16.0)*
+*Erdős #142 Atlas paper series, P5 (atlas release v0.17.0)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ Licence: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** Everything that is still open, wrong or risky, written as a research agenda: open mathematical questions with what is known, every erratum with its status, every conflict between seats with its decision, and the risks to the evidence. Nothing here is hidden or closed by fiat.
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.16.0: 33 sweep items, 34 consolidated errata, 53 distinct conflicts, 648 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.17.0: 33 sweep items, 34 consolidated errata, 53 distinct conflicts, 652 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -81,7 +81,7 @@ not yet worked. Table 2 and Figure 1 give the counts.
 | sweep items        | 33    | 19     | 11         | 3    | —       | 29                   |
 | errata             | 34    | 29     | 5          | 0    | —       | 16                   |
 | conflicts (unique) | 53    | 51     | 2          | 0    | —       | 39 (6 counted twice) |
-| findings rows      | 648   | 260    | —          | 387  | 1       | 376                  |
+| findings rows      | 652   | 264    | —          | 387  | 1       | 376                  |
 | Alex-only actions  | 8     | 0      | 0          | 8    | —       | 8                    |
 
 Register parts at this build against the v0.3.7 baseline. Closed =
@@ -105,7 +105,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/c072322f651a600dd89e1fbc47ab0602231f1ca5/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/c9dc9271cc0a137b4c488db7cbe515667e4ecff3/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -385,7 +385,7 @@ Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`c072322f651a600dd89e1fbc47ab0602231f1ca5`. The source commit identifies
+`c9dc9271cc0a137b4c488db7cbe515667e4ecff3`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
@@ -401,14 +401,14 @@ the input artifacts for this rendering.
 - `seats/CONFLICTS.tsv`\
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`\
-  `d73dc9017f272c6ae968ac8e7355bf75f01f223b7be2ee70887418e8832ef446`
+  `932bb88234b0f607b525adb368728adf378b9054e45c16719f687f5e2ff076d0`
 
 **Generators.**
 
 - `grok-dossier/tools/make_open_issues.py`\
   `98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159`
 - `papers/suite/tools/suite_data.py`\
-  `1f358e334f1387d58abe7f49147ea66d4acb2c656664b853b4b9a3263143b259`
+  `76d934dc2fa1bd0dc79662d559d3a0e88b72985bb90b702f60ebede7670f1e1f`
 
 **Build environment.** `pandoc 3.14`, `Tectonic 0.17.0`,
 `Graphviz dot 16.1.2 (20261121.0218)`, `Python 3.12.10`. Rebuild with

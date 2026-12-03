@@ -14,7 +14,7 @@ the diagram shows the structure and this table shows the size.
 | grok-dossier | 304 |
 | neon4-dossier | 250 |
 | papers | 168 |
-| lean | 117 |
+| lean | 132 |
 | (root files) | 77 |
 | docs | 65 |
 | scripts | 65 |
@@ -34,4 +34,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **2430** |
+| **total** | **2445** |

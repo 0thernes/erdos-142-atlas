@@ -9,7 +9,7 @@ digraph R { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", ranksep=0.4,
 "CLAIMS.md" [label="CLAIMS.md"]; "Canonical atlas" -> "CLAIMS.md";
 "lab/" [label="lab/\n488 files"]; "Canonical atlas" -> "lab/";
 "scripts/" [label="scripts/\n65 files"]; "Canonical atlas" -> "scripts/";
-"lean/" [label="lean/\n117 files"]; "Canonical atlas" -> "lean/";
+"lean/" [label="lean/\n132 files"]; "Canonical atlas" -> "lean/";
 "docs/" [label="docs/\n65 files"]; "Canonical atlas" -> "docs/";
 "Seat dossiers" [style="rounded,filled", fillcolor="#e8f0fe"]; "0thernes/erdos-142-atlas" -> "Seat dossiers";
 "grok-dossier/" [label="grok-dossier/\n304 files"]; "Seat dossiers" -> "grok-dossier/";

@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 209 |
+| `.lean` files indexed | 224 |
 | Lake projects | 3 |
 | Files in no Lake project | 38 |
-| `theorem` + `lemma` declarations | 3601 |
+| `theorem` + `lemma` declarations | 4173 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 37 |
@@ -42,7 +42,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | Project | Toolchain | Mathlib | Files | Declarations | `sorry` |
 | --- | --- | --- | --- | --- | --- |
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 120 | 2430 | 1 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 135 | 3002 | 1 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 18 | 220 | 0 |
 | _(no Lake project)_ | _(none)_ | yes | 38 | 443 | 61 |
 
@@ -111,9 +111,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/CutoffWindow.lean` | `lean` | `leanprover/lean4:v4.35.0` | 17 | 0 | no | lake target (lean_lib CutoffWindow) |
 | `lean/Debug.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
 | `lean/Erdos142Patched.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 1 | no | lake target (lean_lib Erdos142Patched) |
+| `lean/ErdosSelfridgeKAP.lean` | `lean` | `leanprover/lean4:v4.35.0` | 91 | 0 | no | lake target (lean_lib ErdosSelfridgeKAP) |
 | `lean/Exponent4GroupBound.lean` | `lean` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib Exponent4GroupBound) |
 | `lean/ExportG2Counter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
 | `lean/ExportProgressionClauses.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lean/Extraspecial3APEscape.lean` | `lean` | `leanprover/lean4:v4.35.0` | 68 | 0 | no | lake target (lean_lib Extraspecial3APEscape) |
 | `lean/FiniteFrontier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib FiniteFrontier) |
 | `lean/G2SequentialCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib G2SequentialCounter) |
 | `lean/GapHistory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib GapHistory) |
@@ -145,6 +147,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/LratSoundness.lean` | `lean` | `leanprover/lean4:v4.35.0` | 28 | 0 | no | lake target (lean_lib LratSoundness) |
 | `lean/MakerBreaker3AP.lean` | `lean` | `leanprover/lean4:v4.35.0` | 54 | 0 | no | lake target (lean_lib MakerBreaker3AP) |
 | `lean/MakerBreaker4AP.lean` | `lean` | `leanprover/lean4:v4.35.0` | 74 | 0 | no | lake target (lean_lib MakerBreaker4AP) |
+| `lean/MakerBreaker4AP_BF16.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib MakerBreaker4AP_BF16) |
+| `lean/MakerBreaker4AP_BF16_A.lean` | `lean` | `leanprover/lean4:v4.35.0` | 32 | 0 | no | lake target (lean_lib MakerBreaker4AP_BF16_A) |
+| `lean/MakerBreaker4AP_BF16_B.lean` | `lean` | `leanprover/lean4:v4.35.0` | 33 | 0 | no | lake target (lean_lib MakerBreaker4AP_BF16_B) |
+| `lean/MakerBreaker4AP_BF16_Data.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib MakerBreaker4AP_BF16_Data) |
+| `lean/MakerBreaker4AP_BF17.lean` | `lean` | `leanprover/lean4:v4.35.0` | 33 | 0 | no | lake target (lean_lib MakerBreaker4AP_BF17) |
+| `lean/MakerBreaker4AP_MF.lean` | `lean` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib MakerBreaker4AP_MF) |
 | `lean/MakerBreaker5AP.lean` | `lean` | `leanprover/lean4:v4.35.0` | 32 | 0 | no | lake target (lean_lib MakerBreaker5AP) |
 | `lean/MakerBreaker5APFinal.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib MakerBreaker5APFinal) |
 | `lean/MakerBreaker5APShard0.lean` | `lean` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib MakerBreaker5APShard0) |
@@ -156,6 +164,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/MakerBreaker5APShard6.lean` | `lean` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib MakerBreaker5APShard6) |
 | `lean/MakerBreaker5APShard7.lean` | `lean` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib MakerBreaker5APShard7) |
 | `lean/MakerBreaker5APTable.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib MakerBreaker5APTable) |
+| `lean/MakerBreakerKAPMaster.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib MakerBreakerKAPMaster) |
 | `lean/MaxCardBitFast.lean` | `lean` | `leanprover/lean4:v4.35.0` | 31 | 0 | no | lake target (lean_lib MaxCardBitFast) |
 | `lean/MaxCardBitFast47.lean` | `lean` | `leanprover/lean4:v4.35.0` | 3 | 0 | no | lake target (lean_lib MaxCardBitFast47) |
 | `lean/MaxCardBitFast48.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib MaxCardBitFast48) |
@@ -168,6 +177,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/MaxCardR6Ext.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib MaxCardR6Ext) |
 | `lean/NegativeTamperNeon4.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | in project dir; not a declared lake target |
 | `lean/NegativeTamperTest.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | in project dir; not a declared lake target |
+| `lean/NonAbelianOrder16Atlas.lean` | `lean` | `leanprover/lean4:v4.35.0` | 32 | 0 | no | lake target (lean_lib NonAbelianOrder16Atlas) |
+| `lean/NonAbelianOrder16Defs.lean` | `lean` | `leanprover/lean4:v4.35.0` | 67 | 0 | no | lake target (lean_lib NonAbelianOrder16Defs) |
+| `lean/NonAbelianOrder16PartA.lean` | `lean` | `leanprover/lean4:v4.35.0` | 27 | 0 | no | lake target (lean_lib NonAbelianOrder16PartA) |
 | `lean/OppositeRegime.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib OppositeRegime) |
 | `lean/Order64Abelian.lean` | `lean` | `leanprover/lean4:v4.35.0` | 58 | 0 | no | lake target (lean_lib Order64Abelian) |
 | `lean/Order64AbelianExt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 111 | 0 | no | lake target (lean_lib Order64AbelianExt) |
@@ -190,12 +202,15 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/SA2CertsPart2.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib SA2CertsPart2) |
 | `lean/SA2CertsPart3.lean` | `lean` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib SA2CertsPart3) |
 | `lean/SA2DualSoundness.lean` | `lean` | `leanprover/lean4:v4.35.0` | 16 | 0 | no | lake target (lean_lib SA2DualSoundness) |
+| `lean/SA2ExactLimit.lean` | `lean` | `leanprover/lean4:v4.35.0` | 67 | 0 | no | lake target (lean_lib SA2ExactLimit) |
 | `lean/SA2FullCertEngine.lean` | `lean` | `leanprover/lean4:v4.35.0` | 30 | 0 | no | lake target (lean_lib SA2FullCertEngine) |
 | `lean/SA2FullCerts.lean` | `lean` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib SA2FullCerts) |
 | `lean/SAHierarchyBlindness.lean` | `lean` | `leanprover/lean4:v4.35.0` | 40 | 0 | no | lake target (lean_lib SAHierarchyBlindness) |
+| `lean/SAHierarchyExact.lean` | `lean` | `leanprover/lean4:v4.35.0` | 64 | 0 | no | lake target (lean_lib SAHierarchyExact) |
 | `lean/SatPrefixCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib SatPrefixCounter) |
 | `lean/SaturationCensusCriterion.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib SaturationCensusCriterion) |
 | `lean/SaturationEndpoints.lean` | `lean` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | lake target (lean_lib SaturationEndpoints) |
+| `lean/SaturationEnergyGap.lean` | `lean` | `leanprover/lean4:v4.35.0` | 37 | 0 | no | lake target (lean_lib SaturationEnergyGap) |
 | `lean/SaturationIncidence.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib SaturationIncidence) |
 | `lean/SheraliAdams1.lean` | `lean` | `leanprover/lean4:v4.35.0` | 35 | 0 | no | lake target (lean_lib SheraliAdams1) |
 | `lean/SheraliAdams1Certs.lean` | `lean` | `leanprover/lean4:v4.35.0` | 52 | 0 | no | lake target (lean_lib SheraliAdams1Certs) |
@@ -397,6 +412,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 209 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 224 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

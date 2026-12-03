@@ -11,7 +11,7 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | derived | · | 1 | · | · | · | · | · | 1 |
 | empirical | 1 | · | · | · | · | · | · | 1 |
 | entropy | 1 | · | · | · | · | · | · | 1 |
-| exact | 27 | 5 | 1 | 9 | 1 | · | 5 | 48 |
+| exact | 27 | 5 | 1 | 12 | 1 | · | 5 | 51 |
 | exact and two-sided | 5 | · | · | · | · | · | · | 5 |
 | exact asymptotic | · | · | · | · | 1 | · | 1 | 2 |
 | exact in restricted family | 2 | · | · | · | · | · | · | 2 |
@@ -24,7 +24,7 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | finite saturation | · | 1 | · | 1 | · | · | · | 2 |
 | finite upper | · | · | · | 1 | · | · | · | 1 |
 | identity | 1 | · | · | · | · | · | · | 1 |
-| lower | · | 1 | · | 5 | 9 | · | 1 | 16 |
+| lower | · | 1 | · | 6 | 9 | · | 1 | 17 |
 | numerical | 1 | · | · | · | · | · | · | 1 |
 | open | · | · | · | · | · | · | 1 | 1 |
 | sandwich | 1 | · | · | 2 | · | · | · | 3 |
