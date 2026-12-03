@@ -120,7 +120,7 @@ record is Kelley--Meka's \(1/12\).
 This paper consolidates the public repository
 \texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas}
 (Appendix A; source commit
-\texttt{3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1}), separating (i)
+\texttt{4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e}), separating (i)
 finite or method-level results that appear new after a logged literature
 search, (ii) new computations or formalizations of known mathematics,
 and (iii) rediscoveries. Category (i) includes \textbf{118 exact
@@ -721,7 +721,7 @@ with one of length \(k\), so \(r_k(N)\le r_\ell(N)\). These five
 statements are proved in Lean (ASTINTERVAL). For example,
 \(r_3(2)=r_3(3)=2\) and \(r_3(4)=3\). The set \(\{1,2,4\}\) gives the
 last lower bound, and the full four-site interval contains \(1,2,3\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lean/IntervalLaws.lean}{Formal
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lean/IntervalLaws.lean}{Formal
 statements and proofs}
 
 \textbf{Progressions.} A \(k\)-AP is a set \(\{a,a+d,\dots,a+(k-1)d\}\)
@@ -1377,7 +1377,7 @@ derives both conclusions from the two analytic estimates supplied as
 Lean hypotheses. The mathematical conclusion uses the published
 estimates. The identity of the index and convergence along all lengths
 remain open.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/fixed_index_density/README.md}{Analytic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/fixed_index_density/README.md}{Analytic
 inputs, proof and Lean statement}
 
 \subsection{\texorpdfstring{Relaxation hierarchies on
@@ -1466,7 +1466,7 @@ maximum 3-AP-free set from \(\{1,\ldots,N\}\) to \(\{0,\ldots,N-1\}\),
 constructs its feasible indicator moments and identifies their objective
 with the original cardinality. The rational dual bounds used in Theorem
 5.13 are checked by the external certificate programs.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/grok-dossier/lean-ci/proofs/GrokU.lean}{Lean
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/grok-dossier/lean-ci/proofs/GrokU.lean}{Lean
 proof and axiom queries}
 
 \def\gname{Theorem 5.13}\begin{eplain}[second-round SA is strictly below one half from 17 on,
@@ -1839,7 +1839,7 @@ and that adding any missing site creates one. At these two lengths,
 blocking the displayed minimizer at the certified minimum size leaves an
 unsatisfiable instance. Both drat-trim and CakeML accepted the
 uniqueness proofs.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/saturation4_certificates/README.md}{Witnesses,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/saturation4_certificates/README.md}{Witnesses,
 counts and proof replays}
 
 \subsection{Formal statements}\label{formal-statements}
@@ -2126,7 +2126,7 @@ displayed count. The cutoff-19 certificate gives
 upper bound throughout the cutoff range. Lean verifies the construction
 and the equality assuming the displayed upper inequality. A separate C++
 replay verifies that inequality.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/neon_plateau_replay/README.md}{Certificate,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/neon_plateau_replay/README.md}{Certificate,
 prior art and Lean scope}
 
 Table 2: \(\beta_k(D)\) for \(k\ge4\). Sources:
@@ -2168,21 +2168,21 @@ Grok replay (upper bound in C only) \\
 4 & 17--21 & \(5/11\) & Neon; Grok replay \\
 4 & 22 & \(16/39\) & A period-78 word has 32 occupied sites. The
 all-length upper bound is \(39f_{4,22}(n)\le16n+236\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay} \\
 4 & 23--26 & \(11/27\) & Neon's period-27 word of weight 11 avoids every
 step through 26. The cutoff-23 certificate gives
 \(27f_{4,23}(n)\le11n+166\) for every \(n\).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof} \\
 4 & 27--34 & \(2/5\) & Exact across all eight cutoffs: period-35
 weight-14 lower witness (\texttt{Cutoff27Period35}) and dual Rust+Go
 upper certificate \(5f_{4,27}(n)\le 2n+32\) (12,892 checkpoints,
 2,364,977,034 raw 81-bit visits, sharp intercept 32; 5-kernel Lean
 \texttt{Cutoff27Plateau}).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/cutoff27-34/README.md}{Certificate
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/cutoff27-34/README.md}{Certificate
 and proof} \\
 5 & 5 & \(2/3\) & Raff--Zeilberger; Grok replay \\
 5 & 6 & \(11/17\) & MCode and Neon (period 34); Grok replay \\
@@ -2190,14 +2190,14 @@ and proof} \\
 \(25f_{5,D}(n)\le16n+96\). A period-25 word attains the density through
 cutoff 24. The cyclic 16-point construction appears in Halbeisen and
 Halbeisen (2005).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/atlas_review_20261130/k5-cutoff7.md}{Interval
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/atlas_review_20261130/k5-cutoff7.md}{Interval
 proof, evidence and prior art} \\
 5 & 25--26 & \([5/9,\,3/5]\) & Period-27 lower witness and dual Rust+Go
 zero-checkpoint upper tree (\(5f_{5,25}(n)\le 3n+38\), 179,812,211 exact
 visits, sharp intercept 38; 5-kernel Lean
 \texttt{Cutoff5\_\allowbreak{}25}; tightened from earlier
 \([5/9,5/8]\)).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/cutoff5-25/README.md}{Verification
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/cutoff5-25/README.md}{Verification
 and Lean proof} \\
 6 & 1, 2--4 & \(5/6\), \(4/5\) & Raff--Zeilberger; Neon replay \\
 6 & 5, 6 & \(11/15\), \(5/7\) & Neon (\texttt{NW10B1}, period-30 hidden
@@ -2212,11 +2212,11 @@ bit-exact cross-check on \(D=7,8\)
 \texttt{HigherCutoffsFrontier} /\allowbreak{} \texttt{CutoffFrontierExt}
 (proving minimal period \(\ge 412\) for \(277/412\) via coprimality);
 hyper-periodic Roth escapes (\(P=123,412,112,26\)).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/zig_dflow_frontier/README.md}{Six-term
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/zig_dflow_frontier/README.md}{Six-term
 frontier} \\
 6 & 11 & \([13/20,\,15/23]\) & Sharp bracket (width \(1/460\); period-60
 Roth escape lower witness, dual Zig + Safe Rust upper; \texttt{NW12B3}).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/zig_dflow_frontier/README.md}{Six-term
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/zig_dflow_frontier/README.md}{Six-term
 frontier} \\
 \end{longtable}
 
@@ -2228,9 +2228,9 @@ checkpoints and checked the upper inequality. A 20-point word of length
 constant at this slope. Lean checks the periodic lower bound and the
 implication from the all-word upper inequality to this exact density.
 The finite upper computation remains computer-assisted.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/cutoff22-lower/README.md}{Periodic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/cutoff22-lower/README.md}{Periodic
 witness and Lean proof} ·
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/cutoff22-future/README.md}{Upper
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/cutoff22-future/README.md}{Upper
 certificate and independent replay}
 
 At cutoff 23 the limiting density drops by exactly \(1/351\). For
@@ -2239,7 +2239,7 @@ admissible word at cutoff \(D\) also meets the cutoff-23 constraints.
 The periodic witness has 11 occupied residues in 27 positions and avoids
 each of the 26 nonzero step residues. This gives the lower bound
 simultaneously for all four cutoffs.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/cutoff23-26/README.md}{Cutoff-23
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/cutoff23-26/README.md}{Cutoff-23
 certificate and plateau proof}
 
 \textbf{Period 54 at four-term cutoff 27 (computer-assisted).} An
@@ -2252,7 +2252,7 @@ modulo three by seven occupied sites, giving the separate upper bound of
 \(\beta_4(27\text{--}34)=2/5\)
 (\texttt{lab/\allowbreak{}cutoff27-\allowbreak{}34/\allowbreak{}},
 \texttt{lean/\allowbreak{}Cutoff27Plateau.\allowbreak{}lean}).
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/cutoff27-period54/README.md}{Witness,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/cutoff27-period54/README.md}{Witness,
 searches and Lean proof}
 
 The earlier cutoff-22 upper certificates gave successive slopes
@@ -2330,7 +2330,7 @@ the deleted sites, 4,893,284 pass the test for progressions involving
 two retained sites and one replacement. Each of these supports contains
 a progression involving at least two replacements. Whether any 65-site
 set exists elsewhere in the interval remains open in the atlas.
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/szekeres365-neighborhood/README.md}{Search,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/szekeres365-neighborhood/README.md}{Search,
 witness and scope}
 
 \subsection{\texorpdfstring{Relaxation hierarchy on
@@ -2818,7 +2818,7 @@ consequence of standard bounds \\
 consequence from published bounds & derived, worldwide priority
 unverified & the Kelley--Meka and O'Bryant estimates suffice at
 \(j\le4096\)
-\href{https://github.com/0thernes/erdos-142-atlas/blob/3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1/lab/fixed_index_density/README.md}{Analytic
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e/lab/fixed_index_density/README.md}{Analytic
 inputs, proof and Lean statement} \\
 \hyperref[st:5.15]{Prop.~5.15} (rounding identity) & no priority claim & rules out a
 nonvanishing rounding penalty for the leading objective only \\
@@ -4418,10 +4418,10 @@ of every identifier (References).
 v0.19.7)}\label{updates-in-edition-7.7-3-december-2026-atlas-v0.19.7}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0523}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3148}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2672}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3458}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0520}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2855}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2848}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3576}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \#
@@ -4514,6 +4514,44 @@ rebuilt Edition 7.7 P1--P5 PDFs (\texttt{0} overfull boxes), 10-format
 A24 pack, live site, social preview, Build Standard \texttt{73} of
 \texttt{73} (\texttt{100\%}), and sealed SHA-256 manifests
 (\texttt{H25}) \\
+U-54 & All 7 standalone AMS-LaTeX monographs
+(\texttt{papers/\allowbreak{}\{nonabelian\_\allowbreak{}staircase,\allowbreak{}affine-\allowbreak{}folner-\allowbreak{}chain,\allowbreak{}frontier\_\allowbreak{}chain,\allowbreak{}chained\_\allowbreak{}frontier,\allowbreak{}exact-\allowbreak{}barriers-\allowbreak{}order64-\allowbreak{}saturation,\allowbreak{}four-\allowbreak{}pillar-\allowbreak{}frontier\}/\allowbreak{}*\allowbreak{}},
+\texttt{lab/\allowbreak{}neon\_\allowbreak{}spectral\_\allowbreak{}sos/\allowbreak{}paper/\allowbreak{}main.\allowbreak{}tex},
+\texttt{lab/\allowbreak{}neon\_\allowbreak{}spectral\_\allowbreak{}sos/\allowbreak{}CHECKSUMS.\allowbreak{}sha256}),
+\texttt{lab/\allowbreak{}tests/\allowbreak{}test\_\allowbreak{}monograph\_\allowbreak{}integrity.\allowbreak{}py},
+\texttt{CHANGELOG.\allowbreak{}md} & Mechanical
+Crossref/\allowbreak{}arXiv bibliography audit uncovered
+hallucinated/\allowbreak{}wrong author names
+(\texttt{Anirudh Raghavan}/\allowbreak{}\texttt{S.\allowbreak{} Raghavan},
+\texttt{Florian Roth}/\allowbreak{}\texttt{M.\allowbreak{} Roth}/\allowbreak{}\texttt{S.\allowbreak{} Roth}),
+paraphrased titles (Raff--Zeilberger, Csajbók--Nagy, Edel--Landjev),
+wrong Edel--Landjev page range (\texttt{163–181}
+vs.\allowbreak{}~Crossref \texttt{163–175}), and missing \texttt{"no"}
+in Szemerédi (1975); five standalone monographs lacked Playbook v1.3
+Claims Ledgers, Notation/\allowbreak{}Algorithm Glossaries, Limitations,
+or CRediT/\allowbreak{}COI/\allowbreak{}Licensing disclosures, retained
+\texttt{xurl} or prose \texttt{iff}, and had no automated CI regression
+test & Repaired every bibliography entry across all 7 standalone
+monographs against live Crossref DOIs and arXiv metadata
+(\texttt{Rushil Raghavan}, \texttt{Arnd Roth}, verbatim
+Raff--Zeilberger/\allowbreak{}Csajbók--Nagy/\allowbreak{}Edel--Landjev/\allowbreak{}Szemerédi
+titles and pages); upgraded all \textbf{7/\allowbreak{}7 standalone
+monographs} to Playbook v1.3 Gold Standard (\texttt{Claims Ledger},
+\texttt{Notation/\allowbreak{}Constants/\allowbreak{}Algorithms Glossary},
+\texttt{Limitations},
+\texttt{CRediT/\allowbreak{}AI/\allowbreak{}COI/\allowbreak{}Licensing},
+zero \texttt{xurl}, zero prose \texttt{iff}, zero CLI en-dashes);
+recompiled all 7 PDFs (\texttt{0} Overfull
+\texttt{\textbackslash{}hbox}) and re-sealed \texttt{SHA256SUMS},
+\texttt{MANIFEST.\allowbreak{}sha256},
+\texttt{CHECKSUMS.\allowbreak{}sha256}, \texttt{README.\allowbreak{}md},
+and clean-room
+\texttt{arxiv\_\allowbreak{}submission.\allowbreak{}tar.\allowbreak{}gz};
+added permanent CI regression guard
+\texttt{lab/\allowbreak{}tests/\allowbreak{}test\_\allowbreak{}monograph\_\allowbreak{}integrity.\allowbreak{}py}
+(\texttt{6/\allowbreak{}6} tests); rebuilt Edition 7.7 P1--P5, 10-format
+A24 pack, live site, Build Standard \texttt{73/\allowbreak{}73}, and
+sealed SHA-256 manifests \\
 \end{longtable}
 
 \section{Reproducibility}\label{reproducibility}
@@ -5479,7 +5517,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{3e298c65c50f5a1d6c226a3a536ef3e9f8bdbcd1}. The source commit
+\texttt{4df4d0c2602a7bad9f5d32babf2727edf3b2fb0e}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Table 5 (Grok certificates).}
