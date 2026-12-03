@@ -1,6 +1,6 @@
 # A Navigator to the Erdős #142 Atlas: Contents, Index, Glossary, Notation and Summary
 
-*Erdős #142 Atlas paper series, P3 (atlas release v0.19.5)*
+*Erdős #142 Atlas paper series, P3 (atlas release v0.19.6)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -14,7 +14,7 @@ License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.19.5, build commit `6c4484eb4825f6806fa669940fd4e0445f4eebba`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,789 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.19.6, build commit `3c5a54adf09f1de923b8facec2a14e510e15457c`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (2,789 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -42,7 +42,7 @@ normalized defect exponent converges remains open \[P1, §2\].
 others) and one human maintainer recorded what they found about \#142.
 At this release it holds 667 findings rows, a bound zoo of 181 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 724 commits.
+between seats, and 729 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach **$`D=84`$** for three terms ($`\beta_3(52\text{--}64)=14/65`$,
@@ -58,14 +58,14 @@ $`\sup_{P\ge8}\operatorname{cap}_6(\mathbb{Z}_P)/P\le 2/3`$, and
 $`13/20\le\beta_6(11)\le 15/23`$) — **118 additional exact entries**
 beyond Raff–Zeilberger 2009. In finite groups, `Order64AbelianComplete`
 closes **all 11/11 order-64 abelian optima directly in Lean** (345/345
-pure-RUP LRAT proofs in `lab/order64_lrat/`),
-`Order64CommutatorStaircase` closes the 5-group **Order-64 Commutator
-Rigidity Staircase (`36,36,36,34,32`)** ($`H_4=32`$,
-$`\mathrm{Twist}_2=34`$, plus $`\alpha_4(Q_8\times Q_8)=28<32`$) in
-Lean, `HeisenbergH5`/`H5AffineCap` close
-$`\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42`$ self-contained,
+pure-RUP LRAT proofs in `lab/order64_lrat/` + independent
+`Order64_Z8xZ8_LRAT`), `Order64CommutatorStaircase` closes the 5-group
+**Order-64 Commutator Rigidity Staircase (`36,36,36,34,32`)**
+($`H_4=32`$, $`\mathrm{Twist}_2=34`$, plus
+$`\alpha_4(Q_8\times Q_8)=28<32`$) in Lean, `HeisenbergH5`/`H5AffineCap`
+close $`\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42`$ self-contained,
 `Z4RankObstruction` proves
-$`\alpha_4((\mathbb{Z}/4)^n)\le 2^{n-1}(2^n+1)`$ sharp iff
+$`\alpha_4((\mathbb{Z}/4)^n)\le 2^{n-1}(2^n+1)`$ sharp if and only if
 $`n\in\{1,2,3\}`$, and `Extraspecial3APEscape`,
 `NonAbelianOrder16Atlas`, `NonAbelianInfiniteAP4` ($`D_{2n}/Q_{4n}`$),
 and `NonAbelianOrder32Splitting` map all 51 order-32 groups
@@ -85,21 +85,23 @@ $`L_2(H_3(N))\ge N^{2/3}/2`$ ($`\forall N\ge1000`$), cyclic $`p=41`$
 prime gap, interval $`L_2<0.400`$, and 0-axiom 3-AP Avoider–Enforcer
 parity paradox. In saturation, `SaturationK4Exact` proves $`N\le |S|^2`$
 ($`k\ge4`$) vs $`2N\le 3|S|^2-|S|`$ ($`k=3`$) with exact
-$`s_4(1\text{--}46)`$ + 30/30 LRAT, `SaturationEnergyGap` proves the
-$`k\ge 4`$ energy barrier, and `PrimeBaseSaturation` proves
-sub-$`N^{4/5}`$ $`s_5(43^t)\le 20^t`$. For positional games, Lean closes
-all-$`N`$ Maker–Breaker thresholds for $`k=3`$ ($`5/10`$), $`k=4`$
-($`13/17`$, dual proofs), and $`k=5`$ Maker-first $`N\ge28`$ (exact
-$`M_{\mathrm{MF}}(5)=28`$, $`31\le M_{\mathrm{BF}}(5)\le37`$) plus
-complete all-$`N`$ Avoider–Enforcer parity oscillations
-(`AvoiderEnforcerOscillation`); for log-concavity, `N=87..100` is
-triple-verified (`OI24` closed) with a new failure at $`N=104`$
-($`\rho=0.9374`$). Default-CI Lean (`126` targets, 5,619 proved-tier
-theorems across 313 proved files, 0 sorry) proves $`r_3(N)`$
-($`0\le N\le 49`$), $`r_4(N)`$ ($`0\le N\le 30`$), $`r_5(N)`$
-($`0\le N\le 28`$), $`r_6(N)`$ ($`0\le N\le 29`$), and unconditional
-Prop. 5.7 + $`\beta_3(D)`$ ($`1\le D\le 18`$). The unrestricted
-asymptotic formula remains open. See \[P1, §§5–8\].
+$`s_4(1\text{--}46)`$ + 30/30 LRAT, `PrimeBaseSaturation` proves the
+uniform $`k`$-independent constant-16 $`k\ge 4`$ energy barrier
+(sharpening `SaturationEnergyGap`’s $`k^2`$), $`s_k((k+1)^t)\le(k-1)^t`$
+whenever $`k+1`$ is prime, and sub-$`N^{4/5}`$ $`s_5(43^t)\le 20^t`$.
+For positional games, Lean closes all-$`N`$ Maker–Breaker thresholds for
+$`k=3`$ ($`5/10`$), $`k=4`$ ($`13/17`$, dual proofs), and $`k=5`$
+Maker-first $`N\ge28`$ (exact $`M_{\mathrm{MF}}(5)=28`$,
+$`31\le M_{\mathrm{BF}}(5)\le37`$) plus complete all-$`N`$
+Avoider–Enforcer parity oscillations (`AvoiderEnforcerOscillation`); for
+log-concavity, $`87\le N\le 100`$ is triple-verified (`OI24` closed)
+with a new failure at $`N=104`$ ($`\rho=0.9374`$). Default-CI Lean
+(`126` targets, 5,619 proved-tier theorems across 313 proved files, 0
+sorry) proves $`r_3(N)`$ ($`0\le N\le 49`$), $`r_4(N)`$
+($`0\le N\le 30`$), $`r_5(N)`$ ($`0\le N\le 28`$), $`r_6(N)`$
+($`0\le N\le 29`$), and unconditional Prop. 5.7 + $`\beta_3(D)`$
+($`1\le D\le 18`$). The unrestricted asymptotic formula remains open.
+See \[P1, §§5–8\].
 
 **How it is checked.** By machine: exact-arithmetic certificates with
 separately written verifiers, SAT proofs checked by `drat-trim` and by
@@ -118,8 +120,8 @@ release tags per Build Standard R1) are in \[P5, §6\].
 
 | paper | title | read it for | length |
 |----|----|----|----|
-| P1 | Main White Paper (edition 7.5) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 47 pp. |
-| P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 22 pp. |
+| P1 | Main White Paper (edition 7.6) | the problem, the frontier, every result with its evidence label, novelty, errata, open questions | 49 pp. |
+| P2 | Methods, Verification and Audit Dossier | how each claim was produced, tested, certified and can be falsified or reproduced | 23 pp. |
 | P3 | Navigator (this paper) | contents, repository map, glossary, notation, index, summary | 9 pp. |
 | P4 | Atlas: Maps, Taxonomy and Entity Model | the structure of the atlas: classes, entities, dependency graphs, charts from the registers | 16 pp. |
 | P5 | Open Problems, Errata and Risk Register | what is open, wrong, uncertain or risky, as a research agenda | 13 pp. |
@@ -132,7 +134,7 @@ should read P2, then P5 §§2–4. A newcomer to the repository should read
 this paper’s §4, then P4. Historical editions of the main paper are
 preserved in `grok-dossier/WHITE_PAPER_edition2.1.md` (edition 2.1),
 while `white-paper/` holds the current 10-format consolidated academic
-white-paper edition rebuilt at each release (`v0.19.5`).
+white-paper edition rebuilt at each release (`v0.19.6`).
 
 # 3 Contents of the series
 
@@ -185,6 +187,7 @@ white-paper edition rebuilt at each release (`v0.19.5`).
 | P1 | 8.18 |    Updates in edition 7.3 (3 December 2026, atlas v0.19.3) |
 | P1 | 8.19 |    Updates in edition 7.4 (3 December 2026, atlas v0.19.4) |
 | P1 | 8.20 |    Updates in edition 7.5 (3 December 2026, atlas v0.19.5) |
+| P1 | 8.21 |    Updates in edition 7.6 (3 December 2026, atlas v0.19.6) |
 | P1 | 9 | Reproducibility |
 | P1 | 10 | Cross-seat attribution |
 | P1 | 11 | Open questions, problems, risks and gaps |
@@ -268,7 +271,7 @@ by `tools/navigator.py`.
 # 4 Map of the repository
 
 The repository has 2,789 tracked files at build commit
-`6c4484eb4825f6806fa669940fd4e0445f4eebba`. Table 3 counts them by
+`3c5a54adf09f1de923b8facec2a14e510e15457c`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
@@ -437,12 +440,12 @@ complete for the listed terms but blind to synonyms not in the pattern
 | arithmetic progression (AP) | 1.1, 2.3, 3, 5.2, 5.4, 5.5, 5.6, 5.8, 6.1, 6.4, 7, 8.1 … | 4.1, 6 | 4 | 1.1, 1.3 |
 | $`r_k(N)`$ | 1.1, 1.2, 2.1, 2.2, 3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 6.2 … | 4.1, 4.2, 8 | · | 1.1, 1.3 |
 | bounded-difference density $`\beta_k(D)`$ | 2.3, 3, 5.1, 5.2, 6.1, 6.2, 7, 10, 11.1, 11.6, 12 | 2.4, 4.1, 4.4, 5.1, 6, 8 | 3.1, 4 | 1.1, 1.3 |
-| Behrend construction | 1.2, 2.1, 5.2, 5.5, 7, 8.1, 8.6, 8.8, 8.20, 11.1, 11.6, 12 | 4.2, 5.2, 8 | · | · |
+| Behrend construction | 1.2, 2.1, 5.2, 5.5, 7, 8.1, 8.6, 8.8, 8.20, 11.1, 11.6, 12 | 4.2, 5.2, 6, 8 | · | · |
 | Kelley–Meka bound | 5.2, 5.3, 7, 8.3, 8.7, 11.7 | 8 | 3.1 | · |
 | Bloom–Sisask bound | 1.2, 2.1, 5.2, 5.3, 5.7, 7, 8.2, 8.3, 8.7, 8.8, 10, 11.4 … | 8 | · | 5 |
 | Raghavan preprint | 2.1, 5.2, 5.3, 8.1, 8.7, 8.18, 11.1, 11.4, 11.5, 11.7 | 5.2, 6, 8 | 3.1 | 5 |
-| Sherali–Adams (SA) | 3, 4, 5.4, 6.3, 7, 8.3, 8.5, 8.8, 8.9, 8.10, 8.11, 8.12 … | 3.1, 4.1, 4.2, 4.4, 5.1, 6, 7.3 | · | 1.1, 1.3, 4 |
-| Lasserre / PSD lift | 3, 5.4, 6.3, 7, 8.8, 8.9, 8.14, 10, 11.1, 11.2, 11.6 | 4.1, 4.2, 6 | · | 1.1 |
+| Sherali–Adams (SA) | 3, 4, 5.4, 6.3, 7, 8.3, 8.5, 8.8, 8.9, 8.10, 8.11, 8.12 … | 3.1, 4.1, 4.2, 4.4, 5.1, 6, 7.3 | 3.2 | 1.1, 1.3, 4, 7 |
+| Lasserre / PSD lift | 3, 5.4, 6.3, 7, 8.8, 8.9, 8.14, 10, 11.1, 11.2, 11.6 | 4.1, 4.2, 6 | 3.2 | 1.1, 7 |
 | strict-prefix method | 5.1, 5.2, 6.1, 10, 11.2 | 4.1, 5.1 | · | 1.2 |
 | certificate | 1.4, 4, 5.1, 5.2, 5.4, 5.6, 6.1, 6.3, 7, 8.5, 8.6, 8.8 … | 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 … | 3.1, 3.2 | · |
 | Lean / Mathlib | 1.3, 2.1, 3, 4, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8 … | 1.2, 3.1, 4.1, 4.2, 4.3, 5.1, 5.3, 5.4, 6, 7.1, 8, 9 … | 1.1, 3.1, 3.2 | 1.1, 5 |
@@ -456,22 +459,22 @@ complete for the listed terms but blind to synonyms not in the pattern
 | portals | 8.16, 9 | 2.2, 3.1 | 1.2, 2 | · |
 | zones | 8.16, 9 | 2.2, 3.1 | 1.2, 2, 3.4 | 5 |
 | conflicts | 8.16, 10, 11.5 | 1.2, 2.2, 2.3, 5.4 | 1.3, 2, 5 | 2.1, 4, 5, 7 |
-| errata | 5.4, 8, 8.2, 8.3, 8.4, 8.5, 8.9, 8.16, 8.17, 8.18, 8.20, 9 … | 2.2, 3.2, 4.2, 4.3, 5.4, 7.2 | 3.2 | 2.1, 3, 7 |
-| handoff | 8, 8.3, 8.5, 11.3, 11.5 | 2.1 | · | 2.1, 3, 5 |
-| evidence labels | 2.1, 8.6 | 1.2, 2.1, 2.2, 2.3, 5.2 | 1.2, 1.3 | 7 |
-| register classes | 5.2, 5.5, 6.1, 7, 8.4, 8.17, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
+| errata | 5.4, 8, 8.2, 8.3, 8.4, 8.5, 8.9, 8.16, 8.17, 8.18, 8.20, 8.21 … | 2.2, 3.2, 4.2, 4.3, 5.4, 7.2 | 3.2 | 2.1, 3, 7 |
+| handoff | 8, 8.3, 8.5, 8.21, 11.3, 11.5 | 2.1 | · | 2.1, 3, 5 |
+| evidence labels | 2.1, 8.6, 8.21 | 1.2, 2.1, 2.2, 2.3, 5.2 | 1.2, 1.3 | 7 |
+| register classes | 5.2, 5.5, 6.1, 7, 8.4, 8.21, 9, 11.5, 13 | 1.1, 1.2, 2.2, 2.3, 6 | 1.3 | 2.1 |
 | novelty search / gate | 4, 7, 8.17, 9, 11.4, 12 | 2.5, 3.1, 6, 8, 9, 10 | · | 1.3, 5 |
 | reproducibility | 4, 6, 8.15, 9, 11.5 | 4.1, 7, 7.1 | · | · |
-| manifest / SHA-256 | 8.3, 8.16, 8.17, 8.18, 8.19, 9, 11.3 | 3.1, 4.4, 5.4, 7.1, 7.2, 8 | 2 | 5 |
+| manifest / SHA-256 | 8.3, 8.16, 8.17, 8.18, 8.19, 8.21, 9, 11.3 | 3.1, 4.4, 5.4, 7.1, 7.2, 8 | 2 | 5 |
 | fixed-point CI check | 8.3, 9 | 2.2, 3.1, 8, 9 | 2 | 5 |
 | seat (AI lane) | 1.3, 2.1, 2.3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 8, 8.3, 10 … | 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, 4.4, 5.1, 5.2, 5.3, 5.4, 7.2 … | 1.1, 2, 3.3, 3.4 | 2.1, 3, 4, 5 |
 | owner-only actions | · | 2.2 | · | 2.1, 7 |
 | licence (Apache-2.0) | 8.5, 10, 13 | 2.1, 7.3, 9 | · | 4 |
 | risk | 11, 11.4, 12 | 5.3 | 1.2 | 5 |
-| threats to validity | 12 | 8 | · | · |
-| falsification | 8.13 | 2.4, 3.1, 6 | · | · |
-| peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.17, 8.18, 8.20, 11.4, 13 | 1.2, 4.2, 4.3, 8, 9 | 3.1, 3.2, 3.3 | 5 |
-| AI use and disclosure | 1.3, 2.1, 5.5, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13 | 1.2, 1.3, 2.1, 3.1, 5.2, 5.3, 8, 9, 10 | · | 3, 5 |
+| threats to validity | 8.21, 12 | 8 | · | · |
+| falsification | 8.13, 8.21 | 2.4, 3.1, 6 | · | · |
+| peer review (absence of) | 2.1, 5, 5.2, 5.3, 7, 8.3, 8.18, 8.20, 8.21, 11.4, 13 | 1.2, 4.2, 4.3, 8, 9 | 3.1, 3.2, 3.3 | 5 |
+| AI use and disclosure | 1.3, 2.1, 5.5, 8.1, 10, 11.4, 11.5, 11.6, 11.7, 12, 13 | 1.2, 1.3, 2.1, 3.1, 5.2, 5.3, 8, 9, 10 | · | 5 |
 
 Subject index: the numbered sections of each paper whose text matches
 the term (P3 itself excluded). Generated by `tools/navigator.py`.
@@ -497,32 +500,35 @@ the term (P3 itself excluded). Generated by `tools/navigator.py`.
     kept: every erratum, conflict and gap has a row, a status and an
     owner (\[P5\]).
 6.  **What would change the picture** is outside the atlas: a human
-    reading of P1 and P2, a proof that bounded-level relaxations stay
-    linear in $`N`$ (Q7), and the owner-only archival steps.
+    reading of P1 and P2, settling whether fixed-level Lasserre/SDP
+    relaxations stay linear $`\Omega(N)`$ or reach $`o(N)`$ (the linear
+    Sherali–Adams half of Q7 is already kernel-proved to stay
+    $`\Omega_{k,t}(N)`$), and the owner-only archival steps.
 
 # References
 
-<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="refs" class="references csl-bib-body hanging-indent"
+entry-spacing="0">
 
 <div id="ref-bloomsisask2023b" class="csl-entry">
 
-Bloom, Thomas F., and Olof Sisask. 2023. *An Improvement to the
-Kelley–Meka Bounds on Three-Term Arithmetic Progressions*.
+Bloom, Thomas F., and Olof Sisask. 2023. “An Improvement to the
+Kelley–Meka Bounds on Three-Term Arithmetic Progressions.”
 
 </div>
 
 <div id="ref-elsholtzroth2026" class="csl-entry">
 
-Elsholtz, Christian, and Arnd Roth. 2026. *A Tower of Reducible Sets and
+Elsholtz, Christian, and Arnd Roth. 2026. “A Tower of Reducible Sets and
 New Lower Bounds for Three-Term Progression-Free Sets in
-$`\mathbb{F}_p^n`$ and in the Integers*.
+$`\mathbb{F}_p^n`$ and in the Integers.”
 
 </div>
 
 <div id="ref-kelleymeka2023" class="csl-entry">
 
 Kelley, Zander, and Raghu Meka. 2023. “Strong Bounds for
-3-Progressions.” *2023 IEEE 64th Annual Symposium on Foundations of
+3-Progressions.” In *2023 IEEE 64th Annual Symposium on Foundations of
 Computer Science (FOCS)*, 933–73.
 <https://doi.org/10.1109/FOCS57990.2023.00059>.
 
@@ -530,7 +536,7 @@ Computer Science (FOCS)*, 933–73.
 
 <div id="ref-raghavan2026" class="csl-entry">
 
-Raghavan, Rushil. 2026. *Improved Bounds for 3-Progressions*.
+Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
 
 </div>
 

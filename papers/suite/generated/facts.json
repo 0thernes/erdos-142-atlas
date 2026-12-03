@@ -59,8 +59,8 @@
   "bound_zoo_rows": 181,
   "claim_evidence_claims": 39,
   "claim_evidence_lean_files": 93,
-  "commit": "6c4484eb",
-  "commits": 724,
+  "commit": "3c5a54ad",
+  "commits": 729,
   "conflicts_by_type": {
    "citation": 2,
    "convention": 9,
@@ -277,6 +277,7 @@
    "v0.19.2",
    "v0.19.3",
    "v0.19.4",
+   "v0.19.5",
    "v0.3.5",
    "v0.3.6",
    "v0.3.7",
@@ -288,7 +289,7 @@
    "v0.9.0"
   ],
   "tracked_files": 2789,
-  "version": "0.19.5",
+  "version": "0.19.6",
   "xref_corrects_edges": 18,
   "xref_edges": 397,
   "xref_group_edges": {

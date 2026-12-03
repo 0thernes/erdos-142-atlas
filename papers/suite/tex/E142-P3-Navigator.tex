@@ -42,15 +42,15 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
-\usepackage{caption}
-\captionsetup[table]{skip=6pt}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -68,17 +68,13 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.5 — P3 Navigator and Companion}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.19.6 — P3 Navigator and Companion}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
-  pdftitle={A Navigator to the Erdős \#142 Atlas: Contents{,} Index{,} Glossary{,} Notation and Summary},
+  pdftitle={A Navigator to the Erdős \#142 Atlas: Contents, Index, Glossary, Notation and Summary},
   pdfauthor={Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0},
   colorlinks=true,
   linkcolor={blue},
@@ -95,7 +91,7 @@ Notation and Summary}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P3 (atlas release v0.19.5)}
+\subtitle{Erdős \#142 Atlas paper series, P3 (atlas release v0.19.6)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{3 December 2026 (US Pacific, UTC−8)}
@@ -111,8 +107,8 @@ contains no new mathematics.
 This is the companion and entry point of the five-paper series on Erdős
 Problem \#142 and the multi-seat atlas that studies it
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
-release v0.19.5, build commit
-\texttt{6c4484eb4825f6806fa669940fd4e0445f4eebba}). It contains no new
+release v0.19.6, build commit
+\texttt{3c5a54adf09f1de923b8facec2a14e510e15457c}). It contains no new
 mathematics. It gives an executive summary of the whole series; a
 reading guide; the contents of all five papers, generated from their
 sources; a map of the repository (2,789 tracked files); a glossary and a
@@ -130,6 +126,7 @@ atlas; glossary; index.
 \end{abstract}
 
 {
+\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -158,7 +155,7 @@ Whether the normalized defect exponent converges remains open {[}P1,
 search and others) and one human maintainer recorded what they found
 about \#142. At this release it holds 667 findings rows, a bound zoo of
 181 entries, 80 research zones, 88 portals to related problems, 53
-distinct conflicts between seats, and 724 commits.
+distinct conflicts between seats, and 729 commits.
 
 \textbf{What the atlas establishes.} The exact bounded-difference
 densities reach \textbf{\(D=84\)} for three terms
@@ -175,7 +172,8 @@ ceiling \(\sup_{P\ge8}\operatorname{cap}_6(\mathbb{Z}_P)/P\le 2/3\), and
 entries} beyond Raff--Zeilberger 2009. In finite groups,
 \texttt{Order64AbelianComplete} closes \textbf{all 11/11 order-64
 abelian optima directly in Lean} (345/345 pure-RUP LRAT proofs in
-\texttt{lab/\allowbreak{}order64\_\allowbreak{}lrat/\allowbreak{}}),
+\texttt{lab/\allowbreak{}order64\_\allowbreak{}lrat/\allowbreak{}} +
+independent \texttt{Order64\_\allowbreak{}Z8xZ8\_\allowbreak{}LRAT}),
 \texttt{Order64CommutatorStaircase} closes the 5-group \textbf{Order-64
 Commutator Rigidity Staircase
 (\texttt{36,\allowbreak{}36,\allowbreak{}36,\allowbreak{}34,\allowbreak{}32})}
@@ -184,7 +182,7 @@ Commutator Rigidity Staircase
 \texttt{HeisenbergH5}/\texttt{H5AffineCap} close
 \(\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42\) self-contained,
 \texttt{Z4RankObstruction} proves
-\(\alpha_4((\mathbb{Z}/4)^n)\le 2^{n-1}(2^n+1)\) sharp iff
+\(\alpha_4((\mathbb{Z}/4)^n)\le 2^{n-1}(2^n+1)\) sharp if and only if
 \(n\in\{1,2,3\}\), and \texttt{Extraspecial3APEscape},
 \texttt{NonAbelianOrder16Atlas}, \texttt{NonAbelianInfiniteAP4}
 (\(D_{2n}/Q_{4n}\)), and \texttt{NonAbelianOrder32Splitting} map all 51
@@ -207,22 +205,23 @@ proving unconditional \(L_2(H_3(N))\ge N^{2/3}/2\)
 \(L_2<0.400\), and 0-axiom 3-AP Avoider--Enforcer parity paradox. In
 saturation, \texttt{SaturationK4Exact} proves \(N\le |S|^2\) (\(k\ge4\))
 vs \(2N\le 3|S|^2-|S|\) (\(k=3\)) with exact \(s_4(1\text{--}46)\) +
-30/30 LRAT, \texttt{SaturationEnergyGap} proves the \(k\ge 4\) energy
-barrier, and \texttt{PrimeBaseSaturation} proves sub-\(N^{4/5}\)
-\(s_5(43^t)\le 20^t\). For positional games, Lean closes all-\(N\)
-Maker--Breaker thresholds for \(k=3\) (\(5/10\)), \(k=4\) (\(13/17\),
-dual proofs), and \(k=5\) Maker-first \(N\ge28\) (exact
-\(M_{\mathrm{MF}}(5)=28\), \(31\le M_{\mathrm{BF}}(5)\le37\)) plus
-complete all-\(N\) Avoider--Enforcer parity oscillations
+30/30 LRAT, \texttt{PrimeBaseSaturation} proves the uniform
+\(k\)-independent constant-16 \(k\ge 4\) energy barrier (sharpening
+\texttt{SaturationEnergyGap}'s \(k^2\)), \(s_k((k+1)^t)\le(k-1)^t\)
+whenever \(k+1\) is prime, and sub-\(N^{4/5}\) \(s_5(43^t)\le 20^t\).
+For positional games, Lean closes all-\(N\) Maker--Breaker thresholds
+for \(k=3\) (\(5/10\)), \(k=4\) (\(13/17\), dual proofs), and \(k=5\)
+Maker-first \(N\ge28\) (exact \(M_{\mathrm{MF}}(5)=28\),
+\(31\le M_{\mathrm{BF}}(5)\le37\)) plus complete all-\(N\)
+Avoider--Enforcer parity oscillations
 (\texttt{AvoiderEnforcerOscillation}); for log-concavity,
-\texttt{N=87.\allowbreak{}.\allowbreak{}100} is triple-verified
-(\texttt{OI24} closed) with a new failure at \(N=104\)
-(\(\rho=0.9374\)). Default-CI Lean (\texttt{126} targets, 5,619
-proved-tier theorems across 313 proved files, 0 sorry) proves \(r_3(N)\)
-(\(0\le N\le 49\)), \(r_4(N)\) (\(0\le N\le 30\)), \(r_5(N)\)
-(\(0\le N\le 28\)), \(r_6(N)\) (\(0\le N\le 29\)), and unconditional
-Prop. 5.7 + \(\beta_3(D)\) (\(1\le D\le 18\)). The unrestricted
-asymptotic formula remains open. See {[}P1, §§5--8{]}.
+\(87\le N\le 100\) is triple-verified (\texttt{OI24} closed) with a new
+failure at \(N=104\) (\(\rho=0.9374\)). Default-CI Lean (\texttt{126}
+targets, 5,619 proved-tier theorems across 313 proved files, 0 sorry)
+proves \(r_3(N)\) (\(0\le N\le 49\)), \(r_4(N)\) (\(0\le N\le 30\)),
+\(r_5(N)\) (\(0\le N\le 28\)), \(r_6(N)\) (\(0\le N\le 29\)), and
+unconditional Prop. 5.7 + \(\beta_3(D)\) (\(1\le D\le 18\)). The
+unrestricted asymptotic formula remains open. See {[}P1, §§5--8{]}.
 
 \textbf{How it is checked.} By machine: exact-arithmetic certificates
 with separately written verifiers, SAT proofs checked by
@@ -274,11 +273,11 @@ length
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-P1 & Main White Paper (edition 7.5) & the problem, the frontier, every
-result with its evidence label, novelty, errata, open questions & 47
+P1 & Main White Paper (edition 7.6) & the problem, the frontier, every
+result with its evidence label, novelty, errata, open questions & 49
 pp. \\
 P2 & Methods, Verification and Audit Dossier & how each claim was
-produced, tested, certified and can be falsified or reproduced & 22
+produced, tested, certified and can be falsified or reproduced & 23
 pp. \\
 P3 & Navigator (this paper) & contents, repository map, glossary,
 notation, index, summary & 9 pp. \\
@@ -296,14 +295,14 @@ paper are preserved in
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}WHITE\_\allowbreak{}PAPER\_\allowbreak{}edition2.\allowbreak{}1.\allowbreak{}md}
 (edition 2.1), while \texttt{white-\allowbreak{}paper/\allowbreak{}}
 holds the current 10-format consolidated academic white-paper edition
-rebuilt at each release (\texttt{v0.\allowbreak{}19.\allowbreak{}5}).
+rebuilt at each release (\texttt{v0.\allowbreak{}19.\allowbreak{}6}).
 
 \section{Contents of the series}\label{contents-of-the-series}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1627}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1796}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6378}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1622}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1795}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6383}}@{}}
 \caption{Every numbered section of the five papers, generated from their
 sources by
 \texttt{tools/\allowbreak{}navigator.\allowbreak{}py}.}\tabularnewline
@@ -391,6 +390,8 @@ P1 & 8.19 & ~~~Updates in edition 7.4 (3 December 2026, atlas
 v0.19.4) \\
 P1 & 8.20 & ~~~Updates in edition 7.5 (3 December 2026, atlas
 v0.19.5) \\
+P1 & 8.21 & ~~~Updates in edition 7.6 (3 December 2026, atlas
+v0.19.6) \\
 P1 & 9 & Reproducibility \\
 P1 & 10 & Cross-seat attribution \\
 P1 & 11 & Open questions, problems, risks and gaps \\
@@ -472,7 +473,7 @@ P5 & 7 & Conclusion \\
 \section{Map of the repository}\label{map-of-the-repository}
 
 The repository has 2,789 tracked files at build commit
-\texttt{6c4484eb4825f6806fa669940fd4e0445f4eebba}. Table 3 counts them
+\texttt{3c5a54adf09f1de923b8facec2a14e510e15457c}. Table 3 counts them
 by top-level directory; Table 4 names the files a reader is most likely
 to need. P4 describes how they relate.
 
@@ -777,11 +778,11 @@ complete for the listed terms but blind to synonyms not in the pattern
 (\texttt{tools/\allowbreak{}navigator.\allowbreak{}py}).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2162}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3211}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2202}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2148}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3229}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2193}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1120}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1106}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1109}}@{}}
 \caption{Subject index: the numbered sections of each paper whose text
 matches the term (P3 itself excluded). Generated by
 \texttt{tools/\allowbreak{}navigator.\allowbreak{}py}.}\tabularnewline
@@ -822,16 +823,17 @@ arithmetic progression (AP) & 1.1, 2.3, 3, 5.2, 5.4, 5.5, 5.6, 5.8, 6.1,
 bounded-difference density \(\beta_k(D)\) & 2.3, 3, 5.1, 5.2, 6.1, 6.2,
 7, 10, 11.1, 11.6, 12 & 2.4, 4.1, 4.4, 5.1, 6, 8 & 3.1, 4 & 1.1, 1.3 \\
 Behrend construction & 1.2, 2.1, 5.2, 5.5, 7, 8.1, 8.6, 8.8, 8.20, 11.1,
-11.6, 12 & 4.2, 5.2, 8 & · & · \\
+11.6, 12 & 4.2, 5.2, 6, 8 & · & · \\
 Kelley--Meka bound & 5.2, 5.3, 7, 8.3, 8.7, 11.7 & 8 & 3.1 & · \\
 Bloom--Sisask bound & 1.2, 2.1, 5.2, 5.3, 5.7, 7, 8.2, 8.3, 8.7, 8.8,
 10, 11.4 \ldots{} & 8 & · & 5 \\
 Raghavan preprint & 2.1, 5.2, 5.3, 8.1, 8.7, 8.18, 11.1, 11.4, 11.5,
 11.7 & 5.2, 6, 8 & 3.1 & 5 \\
 Sherali--Adams (SA) & 3, 4, 5.4, 6.3, 7, 8.3, 8.5, 8.8, 8.9, 8.10, 8.11,
-8.12 \ldots{} & 3.1, 4.1, 4.2, 4.4, 5.1, 6, 7.3 & · & 1.1, 1.3, 4 \\
+8.12 \ldots{} & 3.1, 4.1, 4.2, 4.4, 5.1, 6, 7.3 & 3.2 & 1.1, 1.3, 4,
+7 \\
 Lasserre /\allowbreak{} PSD lift & 3, 5.4, 6.3, 7, 8.8, 8.9, 8.14, 10,
-11.1, 11.2, 11.6 & 4.1, 4.2, 6 & · & 1.1 \\
+11.1, 11.2, 11.6 & 4.1, 4.2, 6 & 3.2 & 1.1, 7 \\
 strict-prefix method & 5.1, 5.2, 6.1, 10, 11.2 & 4.1, 5.1 & · & 1.2 \\
 certificate & 1.4, 4, 5.1, 5.2, 5.4, 5.6, 6.1, 6.3, 7, 8.5, 8.6, 8.8
 \ldots{} & 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 \ldots{} &
@@ -855,17 +857,18 @@ portals & 8.16, 9 & 2.2, 3.1 & 1.2, 2 & · \\
 zones & 8.16, 9 & 2.2, 3.1 & 1.2, 2, 3.4 & 5 \\
 conflicts & 8.16, 10, 11.5 & 1.2, 2.2, 2.3, 5.4 & 1.3, 2, 5 & 2.1, 4, 5,
 7 \\
-errata & 5.4, 8, 8.2, 8.3, 8.4, 8.5, 8.9, 8.16, 8.17, 8.18, 8.20, 9
+errata & 5.4, 8, 8.2, 8.3, 8.4, 8.5, 8.9, 8.16, 8.17, 8.18, 8.20, 8.21
 \ldots{} & 2.2, 3.2, 4.2, 4.3, 5.4, 7.2 & 3.2 & 2.1, 3, 7 \\
-handoff & 8, 8.3, 8.5, 11.3, 11.5 & 2.1 & · & 2.1, 3, 5 \\
-evidence labels & 2.1, 8.6 & 1.2, 2.1, 2.2, 2.3, 5.2 & 1.2, 1.3 & 7 \\
-register classes & 5.2, 5.5, 6.1, 7, 8.4, 8.17, 9, 11.5, 13 & 1.1, 1.2,
+handoff & 8, 8.3, 8.5, 8.21, 11.3, 11.5 & 2.1 & · & 2.1, 3, 5 \\
+evidence labels & 2.1, 8.6, 8.21 & 1.2, 2.1, 2.2, 2.3, 5.2 & 1.2, 1.3 &
+7 \\
+register classes & 5.2, 5.5, 6.1, 7, 8.4, 8.21, 9, 11.5, 13 & 1.1, 1.2,
 2.2, 2.3, 6 & 1.3 & 2.1 \\
 novelty search /\allowbreak{} gate & 4, 7, 8.17, 9, 11.4, 12 & 2.5, 3.1,
 6, 8, 9, 10 & · & 1.3, 5 \\
 reproducibility & 4, 6, 8.15, 9, 11.5 & 4.1, 7, 7.1 & · & · \\
-manifest /\allowbreak{} SHA-256 & 8.3, 8.16, 8.17, 8.18, 8.19, 9, 11.3 &
-3.1, 4.4, 5.4, 7.1, 7.2, 8 & 2 & 5 \\
+manifest /\allowbreak{} SHA-256 & 8.3, 8.16, 8.17, 8.18, 8.19, 8.21, 9,
+11.3 & 3.1, 4.4, 5.4, 7.1, 7.2, 8 & 2 & 5 \\
 fixed-point CI check & 8.3, 9 & 2.2, 3.1, 8, 9 & 2 & 5 \\
 seat (AI lane) & 1.3, 2.1, 2.3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 8, 8.3, 10
 \ldots{} & 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, 4.4, 5.1, 5.2, 5.3, 5.4, 7.2
@@ -873,12 +876,12 @@ seat (AI lane) & 1.3, 2.1, 2.3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 8, 8.3, 10
 owner-only actions & · & 2.2 & · & 2.1, 7 \\
 licence (Apache-2.0) & 8.5, 10, 13 & 2.1, 7.3, 9 & · & 4 \\
 risk & 11, 11.4, 12 & 5.3 & 1.2 & 5 \\
-threats to validity & 12 & 8 & · & · \\
-falsification & 8.13 & 2.4, 3.1, 6 & · & · \\
-peer review (absence of) & 2.1, 5, 5.2, 5.3, 7, 8.3, 8.17, 8.18, 8.20,
+threats to validity & 8.21, 12 & 8 & · & · \\
+falsification & 8.13, 8.21 & 2.4, 3.1, 6 & · & · \\
+peer review (absence of) & 2.1, 5, 5.2, 5.3, 7, 8.3, 8.18, 8.20, 8.21,
 11.4, 13 & 1.2, 4.2, 4.3, 8, 9 & 3.1, 3.2, 3.3 & 5 \\
 AI use and disclosure & 1.3, 2.1, 5.5, 8.1, 10, 11.4, 11.5, 11.6, 11.7,
-12, 13 & 1.2, 1.3, 2.1, 3.1, 5.2, 5.3, 8, 9, 10 & · & 3, 5 \\
+12, 13 & 1.2, 1.3, 2.1, 3.1, 5.2, 5.3, 8, 9, 10 & · & 5 \\
 \end{longtable}
 
 \section{Conclusions of the series}\label{conclusions-of-the-series}
@@ -911,8 +914,10 @@ AI use and disclosure & 1.3, 2.1, 5.5, 8.1, 10, 11.4, 11.5, 11.6, 11.7,
   ({[}P5{]}).
 \item
   \textbf{What would change the picture} is outside the atlas: a human
-  reading of P1 and P2, a proof that bounded-level relaxations stay
-  linear in \(N\) (Q7), and the owner-only archival steps.
+  reading of P1 and P2, settling whether fixed-level Lasserre/SDP
+  relaxations stay linear \(\Omega(N)\) or reach \(o(N)\) (the linear
+  Sherali--Adams half of Q7 is already kernel-proved to stay
+  \(\Omega_{k,t}(N)\)), and the owner-only archival steps.
 \end{enumerate}
 
 \renewcommand\refname{References}
