@@ -199,7 +199,7 @@
           "lean/SA2FullCerts.lean"
         ],
         [
-          "Constructive k=6 all-period cyclic ceiling <= 2/3",
+          "Constructive k=6 all-period cyclic ceiling ≤ 2/3",
           "lean/RothEscapeCascade.lean"
         ],
         [
