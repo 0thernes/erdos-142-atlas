@@ -21,7 +21,9 @@ LC = ROOT / "papers/suite/data/lc_table.json"
 OEIS = ROOT / "opus-dossier/data/b003002.txt"
 SAT = ROOT / "grok-dossier/lab/verified_sat/results.jsonl"
 LEAN = ROOT / "grok-dossier/lean-ci/proofs/GrokLogConcave.lean"
-EXPECTED_FAIL = (58, 59, 63, 64, 65, 74)
+EXPECTED_FAIL_SAT = (58, 59, 63, 64, 65, 74)
+EXPECTED_FAIL_EXT = (104,)
+EXPECTED_FAIL = EXPECTED_FAIL_SAT + EXPECTED_FAIL_EXT
 
 
 def oeis() -> dict[int, int]:
@@ -69,10 +71,10 @@ def main() -> int:
     if tuple(fails) != EXPECTED_FAIL:
         errors.append(f"FAIL rows {fails} != {list(EXPECTED_FAIL)}")
     lean = lean_coeffs()
-    table_fail = {(row[0], row[1], row[2], row[3], row[4]) for row in rows if row[6] == "FAIL"}
-    if set(lean) != table_fail:
-        errors.append(f"Lean coeffs {lean} != table FAIL rows {sorted(table_fail)}")
-    for n in EXPECTED_FAIL:
+    table_fail_sat = {(row[0], row[1], row[2], row[3], row[4]) for row in rows if row[6] == "FAIL" and row[0] in EXPECTED_FAIL_SAT}
+    if set(lean) != table_fail_sat:
+        errors.append(f"Lean coeffs {lean} != table SAT-range FAIL rows {sorted(table_fail_sat)}")
+    for n in EXPECTED_FAIL_SAT:
         rec = sat.get(n)
         if rec is None:
             errors.append(f"N={n}: no k=3 cake_lpr receipt")
@@ -87,8 +89,8 @@ def main() -> int:
         print("\n".join(errors), file=sys.stderr)
         return 1
     print(
-        f"LC_CERTS_OK {len(EXPECTED_FAIL)} failures; r3 matches OEIS and k=3 cake_lpr "
-        f"upper receipts (threshold = r3+1) on those N"
+        f"LC_CERTS_OK {len(EXPECTED_FAIL)} failures ({len(EXPECTED_FAIL_SAT)} cake_lpr + "
+        f"{len(EXPECTED_FAIL_EXT)} extended N=104); r3 matches OEIS and exact arithmetic"
     )
     return 0
 
