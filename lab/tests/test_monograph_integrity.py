@@ -124,6 +124,34 @@ class MonographIntegrityTests(unittest.TestCase):
                 actual = hashlib.sha256(target.read_bytes()).hexdigest()
                 self.assertEqual(actual, digest, f"SHA-256 mismatch in {mf.name} for {fname}")
 
+    def test_07_zero_uncited_bibliography_entries_across_all_monographs(self):
+        for tex_rel, _ in MONOGRAPHS:
+            tex_p = ROOT / tex_rel
+            txt = tex_p.read_text(encoding="utf-8")
+            cites = {
+                k.strip()
+                for m in re.finditer(r"\\cite(?:\[[^\]]*\])?\{([^}]+)\}", txt)
+                for k in m.group(1).split(",")
+            }
+            bibs = set(re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", txt))
+            bib_f = tex_p.parent / "refs.bib"
+            if not bibs and bib_f.exists():
+                bibs = set(re.findall(r"@\w+\{([^,\s]+)", bib_f.read_text(encoding="utf-8")))
+            self.assertEqual(sorted(bibs - cites), [], f"{tex_rel}: uncited bibliography entries")
+
+    def test_08_ams_mapping_colon_and_no_deprecated_inputenc(self):
+        map_colon_rx = re.compile(r"\$[^$\n]*[A-Za-z0-9\)\}]\s*:\s*[^$\n]*\\(?:to|rightarrow|mapsto)[^$\n]*\$")
+        for tex_rel, _ in MONOGRAPHS:
+            txt = (ROOT / tex_rel).read_text(encoding="utf-8")
+            self.assertIsNone(map_colon_rx.search(txt), f"{tex_rel}: mapping uses ':' instead of '\\colon'")
+            self.assertNotIn(r"\usepackage[utf8]{inputenc}", txt, f"{tex_rel}: deprecated inputenc under XeTeX/Tectonic")
+
+    def test_09_zero_unverified_oeis_or_hallucinated_authors_in_registers(self):
+        for rel in ("scripts/gen_tables.py", "BOUND_ZOO.csv", "CLAIMS.md"):
+            txt = (ROOT / rel).read_text(encoding="utf-8")
+            for pat, reason in FORBIDDEN_BIB_PATTERNS[:3]:
+                self.assertIsNone(re.search(pat, txt), f"{rel}: forbidden register pattern ({reason})")
+
 
 if __name__ == "__main__":
     unittest.main()

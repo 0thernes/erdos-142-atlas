@@ -1,6 +1,6 @@
 # Terminology, mathematical notation, constants, algorithms and typography
 
-The canonical spellings, symbols, constants, proof-kernel conventions, and LaTeX rules of the Erdős #142 Atlas (v0.19.7, Edition 7.7), together with the automated checks that enforce them. Every paper volume, static register, site page, and specialist monograph is written against this register.
+The canonical spellings, symbols, constants, proof-kernel conventions, and LaTeX rules of the Erdős #142 Atlas (v0.19.8, Edition 7.8), together with the automated checks that enforce them. Every paper volume, static register, site page, and specialist monograph is written against this register.
 
 ## 1. Canonical mathematical objects
 

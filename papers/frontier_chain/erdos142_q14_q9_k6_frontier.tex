@@ -1,6 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
 
-\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
@@ -40,7 +39,7 @@
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.7}, Edition~7.7; Unrefereed Technical Preprint)}
+\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.8}, Edition~7.8; Unrefereed Technical Preprint)}
 
 \begin{document}
 
@@ -85,7 +84,7 @@ Table~\ref{tab:summary} provides our numbered Claims Ledger (\texttt{FC1}--\text
 \midrule
 \textbf{FC1} & Q14 ($k=5$ MF) & $M_{\mathrm{MF}}(5) = 28$ exact ($N\le 27$ Breaker; $N\ge 28$ Maker) & \texttt{proof-checked} ($\le 28$); \texttt{computer-assisted} ($=28$) & Lean \path{MakerBreaker5APFinal.lean} ($10{,}202$ internal DAG nodes + $52{,}285$ inline forks) + C++20 + Rust~1.94.1 + Python DAG verifier \\
 \addlinespace[2pt]
-\textbf{FC2} & Q14 ($k=5$ BF) & $31 \le M_{\mathrm{BF}}(5) \le 37$ (tightened to $\le 36$ in Edition~7.7) & \texttt{computer-assisted} & Dual C++20 + Rust~1.94.1 ($N=30$ Breaker, $N=37$ Maker; $N=36$ C++20 in \path{mb_k5_omp.cpp}) \\
+\textbf{FC2} & Q14 ($k=5$ BF) & $31 \le M_{\mathrm{BF}}(5) \le 37$ (tightened to $\le 36$ in Edition~7.8) & \texttt{computer-assisted} & Dual C++20 + Rust~1.94.1 ($N=30$ Breaker, $N=37$ Maker; $N=36$ C++20 in \path{mb_k5_omp.cpp}) \\
 \addlinespace[2pt]
 \textbf{FC3} & Q9 / OI24      & $N=104$ \textbf{FAIL\_TOP} ($\rho = 0.937430$); $N=87,\dots,100$ exact match & \texttt{computer-assisted} & Dual Rust \texttt{u128} bit-reversal + Zig LTR bitshift (triple-verified C++20/Zig/Rust on $87\text{--}100$) \\
 \addlinespace[2pt]
@@ -197,7 +196,7 @@ $k=5, N=29$ MF & 91  & Maker   & 7{,}646{,}279   & 5.186  & 6{,}072{,}851    & 5
 
 \section{Open Problem Q9 and OI24: A New Top-Coefficient Log-Concavity Failure at \texorpdfstring{$N=104$}{N=104}}
 
-Let $T(N, m)$ denote the number of 3-AP-free subsets of $[N]$ of exact cardinality $m$ (OEIS~A334187 for $N \le 70$), and let $r = r_3(N)$ (OEIS~A003002). The top-coefficient log-concavity ratio is
+Let $T(N, m)$ denote the number of 3-AP-free subsets of $[N]$ of exact cardinality $m$ (OEIS~A334187~\cite{oeis} for $N \le 70$), and let $r = r_3(N)$ (OEIS~A003002~\cite{oeis}). The top-coefficient log-concavity ratio is
 \[
   \rho(N) \;=\; \frac{T(N, r-1)^2}{T(N, r-2)\, T(N, r)}.
 \]
@@ -285,12 +284,12 @@ To eliminate single-formalization risk in the atlas's two major structural theor
 
 Every Lean~4.35.0 module introduced above passes \texttt{lean} (v4.35.0), \texttt{VerifyFiniteAxioms.lean} (strict axiom whitelist $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}), standalone \texttt{leanchecker}, and \texttt{leanchecker-paranoid}; all five core theorem modules (\texttt{SheraliAdamsUniversal}, \texttt{H5AffineCap}, \texttt{RothEscapeCascade}, \texttt{MakerBreaker5AP}, and \texttt{SA2FullCertEngine}) are additionally exported via \texttt{leanexport} and independently re-typechecked by three external kernels (\texttt{con-leche {-}{-}verified}, \texttt{con-ron {-}{-}verified}, and \texttt{nanoda\_bin} with \texttt{unpermitted\_axiom\_hard\_error=true}), with machine-readable receipts stored in \path{lab/neon_frontier_chain/results/six_kernel_audit.json}.
 
-\subsection{Limitations, Edition~7.7 Sync Note, and Threats to Validity}
-(1) While $M_{\mathrm{MF}}(5) \le 28$ is kernel-checked in Lean~4.35.0, the lower bound $M_{\mathrm{MF}}(5) \ge 28$ ($N=27$ Breaker win, whose canonical Breaker DAG has $2{,}986{,}784$ nodes) and the dual-verified Breaker-first bracket $31 \le M_{\mathrm{BF}}(5) \le 37$ remain \texttt{computer-assisted} (note: in Atlas Edition~7.7, \path{mb_k5_omp.cpp} further tightened the upper bound to $M_{\mathrm{BF}}(5) \le 36$ on a single $16$-thread C++20/BMI2 solver, not yet independently replayed in Rust). (2) For Q9, the new failure at $N=104$ demonstrates that top-coefficient failures persist well past $N=74$, but deciding whether infinitely many failures exist remains open. (3) For the $k=6$ Roth-escape cascade, subsequent Edition~7.7 closures in \path{HigherCutoffsFrontier.lean} and \path{lab/zig_dflow_frontier/} closed $\beta_6(10) = 17/26$ exactly and bracketed $13/20 \le \beta_6(11) \le 15/23$; tightening the cyclic ceiling past $P=11$ remains open. (4) For P1 Theorem~5.13, subsequent Edition~7.7 closures (\path{SA2ExactLimit.lean} and \path{SA2ExactSixThirteenths.lean}) closed Open Problem~Q6 to the exact zero-gap limit $\lim U_{\mathrm{full}}(N)/N = 6/13$. (5) All computations and formalizations were AI-assisted and await independent human peer review; worldwide priority beyond cited sources remains \texttt{priority: unverified}.
+\subsection{Limitations, Edition~7.8 Sync Note, and Threats to Validity}
+(1) While $M_{\mathrm{MF}}(5) \le 28$ is kernel-checked in Lean~4.35.0, the lower bound $M_{\mathrm{MF}}(5) \ge 28$ ($N=27$ Breaker win, whose canonical Breaker DAG has $2{,}986{,}784$ nodes) and the dual-verified Breaker-first bracket $31 \le M_{\mathrm{BF}}(5) \le 37$ remain \texttt{computer-assisted} (note: in Atlas Edition~7.8, \path{mb_k5_omp.cpp} further tightened the upper bound to $M_{\mathrm{BF}}(5) \le 36$ on a single $16$-thread C++20/BMI2 solver, not yet independently replayed in Rust). (2) For Q9, the new failure at $N=104$ demonstrates that top-coefficient failures persist well past $N=74$, but deciding whether infinitely many failures exist remains open. (3) For the $k=6$ Roth-escape cascade, subsequent Edition~7.8 closures in \path{HigherCutoffsFrontier.lean} and \path{lab/zig_dflow_frontier/} closed $\beta_6(10) = 17/26$ exactly and bracketed $13/20 \le \beta_6(11) \le 15/23$; tightening the cyclic ceiling past $P=11$ remains open. (4) For P1 Theorem~5.13, subsequent Edition~7.8 closures (\path{SA2ExactLimit.lean} and \path{SA2ExactSixThirteenths.lean}) closed Open Problem~Q6 to the exact zero-gap limit $\lim U_{\mathrm{full}}(N)/N = 6/13$. (5) All computations and formalizations were AI-assisted and await independent human peer review; worldwide priority beyond cited sources remains \texttt{priority: unverified}.
 
 \subsection{AI-Contribution, CRediT, Competing Interests, and Licensing}
 \noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Project administration, Resources, Supervision, and Final acceptance responsibility. No AI system is listed as an author.\\
-\textbf{AI-Contribution Disclosure:} AI tools (Google Antigravity / Gemini, alongside multi-seat collaborators in \texttt{erdos-142-atlas}) assisted with Lean~4.35.0 proof engineering, C++20/Rust/Zig solver implementation, and manuscript drafting. All formal claims are verified across six Lean~4.35.0 kernel runs, and all computational receipts are archived with SHA-256 digests in \url{https://github.com/0thernes/erdos-142-atlas} (Edition~7.7, \texttt{v0.19.7}).\\
+\textbf{AI-Contribution Disclosure:} AI tools (Google Antigravity / Gemini, alongside multi-seat collaborators in \texttt{erdos-142-atlas}) assisted with Lean~4.35.0 proof engineering, C++20/Rust/Zig solver implementation, and manuscript drafting. All formal claims are verified across six Lean~4.35.0 kernel runs, and all computational receipts are archived with SHA-256 digests in \url{https://github.com/0thernes/erdos-142-atlas} (Edition~7.8, \texttt{v0.19.8}).\\
 \textbf{Competing Interests \& Licensing:} No competing interests, funding, or employer influence. Repository code and proofs are licensed under Apache-2.0; referenced OEIS sequences (\texttt{A003002}, \texttt{A334187}) retain CC BY-SA~4.0.
 
 \begin{thebibliography}{9}

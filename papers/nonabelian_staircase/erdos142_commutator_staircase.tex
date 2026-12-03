@@ -40,7 +40,7 @@
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.7}, Edition~7.7; Unrefereed Technical Preprint)}
+\date{December 3, 2026 \quad (Atlas Release \texttt{v0.19.8}, Edition~7.8; Unrefereed Technical Preprint)}
 
 \begin{document}
 
@@ -69,7 +69,7 @@ Erd\H{o}s Problem \#142 itself remains \textbf{open}; nothing in this paper prov
 A recurring tension in additive combinatorics is that structural obstruction works in opposite directions depending on whether one seeks \emph{maximum} $k$-AP-free sets, \emph{minimum inclusion-maximal} (saturated) $k$-AP-free sets, or \emph{non-abelian} finite-group progression-free sets:
 \begin{itemize}
   \item For interval saturation $s_k(N)$, moving from $k=3$ to $k \ge 4$ forces every blocked site outside a maximal set $A \subseteq [0,N)$ to be witnessed by an internal \emph{triple} of $A$ satisfying a linear equation, rather than a mere pair. Does this qualitative jump force $s_k(N)$ to separate super-linearly above $\sqrt{N}$ for every $k \ge 4$?
-  \item In abelian groups of exponent~$4$, Roth/Ellenberg--Gijswijt and Green--Tao-type rigidity drives $\alpha_k(\Z_4^n)/4^n \to 0$ (and even at order $256$, $\alpha_4(\Z_4^4) \le 135 < 2^3(2^4+1)$). Does passing to nilpotency class~$2$ always tighten progression avoidance, or can a central commutator \emph{destroy} $3$-APs and $4$-APs across an infinite family?
+  \item In abelian groups of exponent~$4$~\cite{elsholtzpach2020}, Roth/Ellenberg--Gijswijt and Green--Tao-type rigidity drives $\alpha_k(\Z_4^n)/4^n \to 0$ (and even at order $256$, $\alpha_4(\Z_4^4) \le 135 < 2^3(2^4+1)$). Does passing to nilpotency class~$2$ always tighten progression avoidance, or can a central commutator \emph{destroy} $3$-APs and $4$-APs across an infinite family?
   \item At order~$64$, earlier work in the atlas (\cc{COMB-043}, Paper~I Proposition~5.21) highlighted $\alpha_4(H_4) = 32 < 36 = \alpha_4(\Z_4^3)$. Is that drop genuinely driven by non-abelian commutator structure, or is it confounded by the appearance of order-$8$ elements and a near-doubling of $4$-AP hyperedges ($832$ vs.\ $448$)?
 \end{itemize}
 
@@ -405,7 +405,7 @@ All formal proofs and native verifications reported here were executed locally u
 \noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no commercial entity claimed): Conceptualization, Project administration, Resources, Supervision, and Final publication responsibility. No human mathematician has externally peer-reviewed the proofs; no AI system is listed as an author.\\
 \textbf{AI-Contribution Statement:} AI coding and formalization assistants (Google Antigravity / Gemini, alongside multi-seat collaborators in \code{erdos-142-atlas}) assisted with Lean~4.35.0 tactic synthesis, SAT/LRAT sharding, Zig/Rust/C++20 verifier engineering, and \LaTeX{} composition. Every formal theorem is independently checked by five Lean~4.35.0 kernels (zero \cc{sorry}, zero \cc{native\_decide}, strictly standard axioms) and every computational receipt is reproduced across three compiled languages with live tamper controls.\\
 \textbf{Competing Interests:} None. No external funding, employer, or commercial interest.\\
-\textbf{Data, Code, and Licensing:} All Lean modules, CNF/LRAT certificates, native verifiers, and SHA-256 manifests are archived in \url{https://github.com/0thernes/erdos-142-atlas} (Edition~7.7, \cc{v0.19.7}) under the Apache License~2.0; any referenced OEIS data retain CC BY-SA~4.0 attribution.
+\textbf{Data, Code, and Licensing:} All Lean modules, CNF/LRAT certificates, native verifiers, and SHA-256 manifests are archived in \url{https://github.com/0thernes/erdos-142-atlas} (Edition~7.8, \cc{v0.19.8}) under the Apache License~2.0; any referenced OEIS data retain CC BY-SA~4.0 attribution.
 
 \begin{thebibliography}{9}
 \bibitem{bailleuxboufkhad2003}

@@ -7,7 +7,7 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 ## P1 — The D-flow decay (VOI H, cost M)
 
 **Question.** Does `log(1/β_k(D))` grow like `(log D)^{1/⌈log₂ k⌉}`?
-**Finite experiment (updated v0.19.6).** Exact values now reach cutoff **84** for triples ($\beta_3(52\text{--}64)=14/65$, $\beta_3(65\text{--}68)=14/69$, $\beta_3(69\text{--}84)=1/5$; `Cutoff52Plateau.lean`, `Cutoff65Plateau.lean`, `Cutoff69Plateau.lean`), **34** for 4-APs ($\beta_4(27\text{--}34)=2/5$), **24** for 5-APs ($5/9\le\beta_5(25\text{--}26)\le 3/5$), and **10** for 6-APs ($13/20\le\beta_6(11)\le 15/23$; **118 additional exact entries** beyond Raff–Zeilberger 2009). The recorded fits compare candidate powers on an initial segment; repeated values on a plateau contribute no independent evidence for an asymptotic exponent. [Exact ladder and fits](lab/BETA_DECAY.md) · [Frontier addendum](papers/suite/FRONTIER-ADDENDUM.md)
+**Finite experiment (updated v0.19.8).** Exact values now reach cutoff **84** for triples ($\beta_3(52\text{--}64)=14/65$, $\beta_3(65\text{--}68)=14/69$, $\beta_3(69\text{--}84)=1/5$; `Cutoff52Plateau.lean`, `Cutoff65Plateau.lean`, `Cutoff69Plateau.lean`), **34** for 4-APs ($\beta_4(27\text{--}34)=2/5$), **24** for 5-APs ($5/9\le\beta_5(25\text{--}26)\le 3/5$), and **10** for 6-APs ($13/20\le\beta_6(11)\le 15/23$; **118 additional exact entries** beyond Raff–Zeilberger 2009). The recorded fits compare candidate powers on an initial segment; repeated values on a plateau contribute no independent evidence for an asymptotic exponent. [Exact ladder and fits](lab/BETA_DECAY.md) · [Frontier addendum](papers/suite/FRONTIER-ADDENDUM.md)
 **Success criterion.** An eventual estimate with quantified error would distinguish candidate exponents. Finite residuals measure agreement only on the fitted cutoffs.
 **Failure.** The table grows too fast (state explosion) or the fit is unstable; record the obstruction.
 **Dependencies.** `erdos142-codex-computation/finite_range.py`; a faster max-plus/cycle-mean implementation; memory.
@@ -77,7 +77,7 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 ## P8 — The countermodel (VOI M, cost L)
 
 **Question.** Which proof strategies does the `Φ/U` countermodel kill?
-**First experiment.** Formalise the construction; test monotonicity, subadditivity, almost multiplicativity, the leading deficit; identify the minimal extra property that rules it out.
+**First experiment.** Formalize the construction; test monotonicity, subadditivity, almost multiplicativity, the leading deficit; identify the minimal extra property that rules it out.
 **Success.** A no-go theorem for a class of proofs.
 **Failure.** The countermodel is too artificial; the extra property is not known for `r_k`.
 **Dependencies.** `RESEARCH_ROUTES.md`.

@@ -8,8 +8,8 @@
 - **`β_k(D)`** — the limiting density with forbidden differences `1..D`; rational, periodic.
 - **`L_D`** — `(k−1)D+1`, the length that fits a difference-`D` progression.
 - **Scale-change cost** — `δ(L_D)/β_k(D)`; between 1 and `1+D/L_D < k/(k−1)`.
-- **N-flow** — the density-increment renormalisation in `N`.
-- **D-flow** — the bounded-difference renormalisation in `D`.
+- **N-flow** — the density-increment renormalization in `N`.
+- **D-flow** — the bounded-difference renormalization in `D`.
 - **k-flow** — the construction staircase in `k`.
 - **O-C1** — the Digital Exponent Conjecture: `r_k = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`.
 - **D1** — `log(1/β_k(D)) = (c_k+o(1))(log D)^{1/⌈log₂ k⌉}`.
@@ -48,9 +48,9 @@
 - **Tier** — `verified`, `computer-assisted`, `proof-checked`, `reported`, `derived`, `conjecture`, `speculation`, `paper-only`, `unverified`.
 - **Class** — one of the ten finding classes: bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot.
 
-## Additions (v0.17.0–v0.18.0, Edition 6.0)
+## Additions (v0.17.0–v0.19.8, Editions 6.0–7.8)
 
 - **Rook-Placement SA / Følner dual** — non-overlapping affine progression coverings on multiplicative grids (e.g. `2^a 3^b` and `2^a 9^b`) proving exact `lim U_full(N)/N = 6/13`, `lim SA_2(H_4)/N = 21/34`, `lim SA_2(H_5)/N = 52/73`, and `8/21 ≤ SA_3(H_3)/N ≤ 8/19 < 6/13` (`SA2ExactLimit.lean`, `SA2ExactSixThirteenths.lean`, `RookFolnerSA.lean`).
 - **Lasserre / Boolean SoS hierarchy (`L_t`, `L_t^+`)** — degree-`2t` positive-semidefinite moment relaxation on `H_3(N)` or cyclic groups `ℤ/pℤ`. Proved strictly separated at level 3 vs level 2 on `ℤ_13` (`Lasserre3CyclicSOS.lean`) and unconditionally bounded below by `N^{2/3}/2` for all `N ≥ 1000` at level 2 (`lab/neon_spectral_sos/`).
-- **Avoider–Enforcer (`AE`)** — the misère dual of Maker–Breaker in which Avoider tries to avoid completing a `k`-AP while Enforcer tries to force one; exhibits a 0-axiom parity paradox on 3-APs (`lab/neon_spectral_sos/`).
-- **Finite-group capacity (`α_k(G)`)** — largest subset cardinality of a finite group `G` containing no `k` distinct elements in right progression `{a, ag, …, ag^{k−1}}`; kept distinct from interval density `α_k(N) = r_k(N)/N`.
+- **Avoider–Enforcer (`AE`)** — the misère dual of Maker–Breaker in which Avoider tries to avoid completing a `k`-AP while Enforcer tries to force one; exhibits universal all-$N,k$ Step-2 Parity Monotonicity, a 0-axiom parity paradox on 3-APs (`lab/neon_spectral_sos/`), and a quadruple `k = 4` parity oscillation (`AvoiderEnforcerOscillation.lean`).
+- **Finite-group capacity (`α_k(G)`)** — largest subset cardinality of a finite group `G` containing no `k` distinct elements in right progression `{a, ag, …, ag^{k−1}}`; kept distinct from interval density `α_k(N) = r_k(N)/N`. Includes all 11/11 order-64 abelian optima (`Order64AbelianComplete.lean`) and the unconfounded 5-group Order-64 Commutator Rigidity Staircase (`36 = 36 = 36 > 34 > 32`, `Order64CommutatorStaircase.lean`, plus `Q_8 × Q_8 = 28`).

@@ -116,7 +116,7 @@ reader can check the encoding against one small case.
 ## The traps this repository has already hit
 
 - The 1/9 exponent is not the k = 3 frontier. It was superseded; the current
-  window is [1/6, 1/2]. A bound that is labelled reported has not been checked
+  window is [1/6, 1/2]. A bound that is labeled reported has not been checked
   here.
 - Natural-log and base-2 constants differ by the factor sqrt(ln 2). The
   natural-log Behrend coefficient is 2.354820 and the base-2 one is 2.828427;
@@ -138,7 +138,7 @@ reader can check the encoding against one small case.
 ## What a newcomer must not assume
 
 - That the repository improves a bound on r_k(N). It does not.
-- That a row labelled verified was checked by this repository. Check the
+- That a row labeled verified was checked by this repository. Check the
   evidence cell.
 - That the commit you are reading is the current frontier. The registers
   move faster than the prose; read the registers.
