@@ -21,7 +21,7 @@ A19	pass	declared done in repo.yaml	About description and topics	declared
 A20	pass	found: docs/architecture.md	docs/ folder	auto
 A21	pass	found: docs/adr/0001-the-d-flow-is-the-computational-laboratory.md	Architecture Decision Records	auto
 A22	pass	found: CITATION.cff	CITATION.cff	auto
-A23	fail	current branch is 'ed77-work', not main; declared done but not detected	Clean history and correct identity	auto
+A23	pass	on main; author identities look real	Clean history and correct identity	auto
 A24	pass	no big files, build output, .env or obvious secrets	No secrets, build output or huge files committed	auto
 A25	pass	matched in .github/workflows/ci.yml	Cross-platform CI	auto
 A26	pass	found: docs/media/social-preview.png	Social preview image	auto
