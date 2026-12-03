@@ -4,6 +4,7 @@ local headerBreaks = {
   conjecture="con\\-jec\\-ture", derived="de\\-rived", reported="re\\-port\\-ed",
   speculation="spec\\-u\\-la\\-tion", unverified="un\\-ver\\-i\\-fied",
   concern="con\\-cern", dilemma="di\\-lem\\-ma", problem="prob\\-lem",
+  blindspot="blind\\-spot",
 }
 
 local function breakHeader(word)
@@ -54,7 +55,8 @@ function Table(t)
     x[i] = w[i]/sum
     if x[i] < 0.05 then x[i] = 0.05 end
     -- keep the longest unbreakable word (paths, ids) on one line where possible
-    local need = math.min(mw[i], 28) * 0.0105
+    local mult = (mw[i] <= 8) and 0.0135 or 0.0105
+    local need = math.min(mw[i], 28) * mult
     if x[i] < need then x[i] = need end
     s2 = s2 + x[i]
   end

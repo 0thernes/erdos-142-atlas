@@ -6,21 +6,21 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 | File | Status | Role |
 |---|---|---|
-| `README.md` | v0.19.0 | one-line purpose, corrected frontier, quickstart, map |
-| `AGENTS.md` | v0.19.0 | canonical agent entry point; identity; rules; traps |
-| `ATLAS.md` | v0.19.0 | master synthesis (the long read) |
-| `INDEX.md` | v0.19.0 | this file |
+| `README.md` | v0.19.1 | one-line purpose, corrected frontier, quickstart, map |
+| `AGENTS.md` | v0.19.1 | canonical agent entry point; identity; rules; traps |
+| `ATLAS.md` | v0.19.1 | master synthesis (the long read) |
+| `INDEX.md` | v0.19.1 | this file |
 | `VERSION` | 0.18.0 | single version source |
-| `CHANGELOG.md` | v0.19.0 | history |
-| `HARDENING_LOG.md` | v0.19.0 | verification runs, issues |
+| `CHANGELOG.md` | v0.19.1 | history |
+| `HARDENING_LOG.md` | v0.19.1 | verification runs, issues |
 | `LICENSE` | Apache-2.0 | whole repository (v0.4.0); OEIS data CC BY-SA 4.0; third-party terms in `NOTICE` |
 | `NOTICE` | Apache-2.0 | copyright and third-party licences |
-| `CITATION.cff` | v0.19.0 | citation metadata |
-| `SECURITY.md` | v0.19.0 | private reporting |
-| `CONTRIBUTING.md` | v0.19.0 | direct-to-main workflow |
-| `CODE_OF_CONDUCT.md` | v0.19.0 | Contributor Covenant |
-| `SUPPORT.md` | v0.19.0 | where to ask |
-| `ROADMAP.md` | v0.19.0 | now/next/later |
+| `CITATION.cff` | v0.19.1 | citation metadata |
+| `SECURITY.md` | v0.19.1 | private reporting |
+| `CONTRIBUTING.md` | v0.19.1 | direct-to-main workflow |
+| `CODE_OF_CONDUCT.md` | v0.19.1 | Contributor Covenant |
+| `SUPPORT.md` | v0.19.1 | where to ask |
+| `ROADMAP.md` | v0.19.1 | now/next/later |
 
 ## Research registers
 
@@ -46,7 +46,12 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `lab/analysis.py` | exact values, defect, D-flow, dedupe; writes `lab/out/` |
 | `lab/sat/` | zero-dependency SAT starter kit, CDCL+RUP solver, dual independent DRAT/RUP verifiers, LRAT bridge, and receipts |
 | `lab/z64_control/` | complete 11/11 order-64 abelian 4-AP-free census closing $\mathbb{Z}_{64} = 24$ (OI07) |
-| `lean/` | zero-Mathlib Lean 4.35.0 Lake project: `Cutoff19..69Plateau`, `Cutoff5_25`, `GeneralCompression`, `HigherCutoffsFrontier`, `CutoffFrontierExt`, `K6RothEscape`, `RothEscapeCascade`, `StrictPrefixReduction`, `SheraliAdams1`, `PSDSeparation`, `SA2CertsKernel`, `SA2FullCerts`, `SheraliAdamsBarrier`, `SAHierarchyBlindness`, `SheraliAdamsHierarchyBarrier`, `SheraliAdamsUniversal`, `MaxCardBitFast48`, `GrokMaxCardBitFast49`, `MaxCardHigherK`, `MakerBreaker3AP`, `MakerBreaker4AP`, `MakerBreaker5APFinal`, `HeisenbergH5`, `H5AffineCap`, `Order64AbelianExt`, `Order64LRAT`, `Exponent4GroupBound`, `Z4RankObstruction`, `LeanLRAT`, `Lasserre2Cert` |
+| `lean/` | zero-Mathlib Lean 4.35.0 Lake project (`126` default targets, `313` proved files, `5,619` proved theorems, `411 + 43` audited axioms, `0` sorries): `Cutoff19..69Plateau`, `Cutoff5_25`, `GeneralCompression`, `HigherCutoffsFrontier`, `CutoffFrontierExt`, `K6RothEscape`, `RothEscapeCascade`, `StrictPrefixReduction`, `SheraliAdams1`, `PSDSeparation`, `SA2CertsKernel`, `SA2FullCerts`, `SA2ExactLimit`, `SA2ExactSixThirteenths`, `SAHierarchyExact`, `RookFolnerSA`, `SheraliAdamsBarrier`, `SAHierarchyBlindness`, `SheraliAdamsHierarchyBarrier`, `SheraliAdamsUniversal`, `Lasserre2Cert`, `Lasserre3CyclicSOS`, `PrimeBaseSaturation`, `SaturationEnergyGap`, `SaturationK4Exact`, `MaxCardBitFast48`, `GrokMaxCardBitFast49`, `MaxCardHigherK`, `ErdosSelfridgeKAP`, `MakerBreaker3AP`, `MakerBreaker4AP`, `MakerBreakerKAPMaster`, `MakerBreaker5APFinal`, `AvoiderEnforcerTheory`, `AvoiderEnforcerK3AllN`, `AvoiderEnforcerOscillation`, `HeisenbergH5`, `H5AffineCap`, `Order64AbelianComplete`, `Order64CommutatorStaircase`, `Order64H4LRAT`, `Order64Twist2LRAT`, `Order64AbelianExt`, `Order64LRAT`, `Exponent4GroupBound`, `Z4RankObstruction`, `Extraspecial3APEscape`, `NonAbelianOrder16Atlas`, `NonAbelianInfiniteAP4`, `NonAbelianOrder32Splitting`, `LeanLRAT`, `LratSoundness` |
+| `lab/neon_spectral_sos/` | standalone 18-module 5-kernel Lean 4.35.0 Spectral/SoS project (`46` theorems) & 4-figure AMS-LaTeX preprint (`Donahue_2026_erdos142_spectral_sos_frontier.pdf`): $L_2(H_3(N)) \ge N^{2/3}/2$, cyclic $p=5..37$/$p=41$ gap, interval $L_2 < 0.400$, and 0-axiom 3-AP Avoider–Enforcer parity paradox |
+| `papers/four-pillar-frontier/` | standalone AMS-LaTeX flagship preprint (`four_pillar_frontier.pdf`): Four-Pillar unification (Lasserre/SoS, Avoider–Enforcer oscillations, order-16/32/64 groups, exact $s_4(1..46)$ & $s_5(43^t)$) |
+| `papers/nonabelian_staircase/` | standalone AMS-LaTeX flagship preprint (`erdos142_commutator_staircase.pdf`): 5-group Order-64 Commutator Rigidity Staircase ($36 > 34 > 32$ + $Q_8 \times Q_8 = 28$, `112,319`-step Binary-Totalizer Lean LRAT) |
+| `papers/affine-folner-chain/` | standalone AMS-LaTeX flagship preprint (`dist/Donahue_2026_erdos142_affine_folner_chain.pdf`): Affine Følner chains, exact Q6 $= 6/13$, and Rook-Placement Sherali–Adams hierarchy |
+| `papers/exact-barriers-order64-saturation/` | standalone AMS-LaTeX flagship preprint (`erdos142_barriers_sat_order64.pdf`): Exact saturation barriers, order-64 complete abelian atlas, and prime-base sub-$N^{4/5}$ lifting |
 | `papers/frontier_chain/` | standalone AMS-LaTeX specialist monograph (`erdos142_q14_q9_k6_frontier.pdf`): `Q14 M_MF(5) = 28`, `Q9 N = 104` break, `k = 6` cyclic ceiling `≤ 2/3`, dual `T5.13`, `H_5 = 42` |
 | `papers/chained_frontier/` | standalone AMS-LaTeX technical monograph (`erdos142_chained_breakthroughs.pdf`): `E34`, `Z_4^n` rank dichotomy, `β_6(7..11)`, Eshkol/Moonlab/QRNG bridges |
 | `site/` | generated GitHub Pages multi-AI research dossier (`https://0thernes.github.io/erdos-142-atlas/`) |
@@ -99,7 +104,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Status legend
 
-- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.18.0 on 2026-12-02).
+- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.19.1 on 2026-12-02).
 - `verified` / `proof-checked` / `computer-assisted` — see `AGENTS.md`.
 - `open` - the finding is not resolved; it stays in `FINDINGS.tsv`.
 

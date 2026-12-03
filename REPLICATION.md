@@ -1,4 +1,4 @@
-# Replication protocol - Erdos #142 Atlas
+# Replication Protocol — Erdős #142 Atlas
 
 The document a reviewer follows to reproduce every number in this repository from a clean
 clone. It exists because the standard asks for it (B43) and because an atlas that cannot
