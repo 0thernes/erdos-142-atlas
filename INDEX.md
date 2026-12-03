@@ -6,21 +6,21 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 | File | Status | Role |
 |---|---|---|
-| `README.md` | v0.19.5 | one-line purpose, corrected frontier, quickstart, map |
-| `AGENTS.md` | v0.19.5 | canonical agent entry point; identity; rules; traps |
-| `ATLAS.md` | v0.19.5 | master synthesis (the long read) |
-| `INDEX.md` | v0.19.5 | this file |
-| `VERSION` | 0.19.5 | single version source |
-| `CHANGELOG.md` | v0.19.5 | history |
-| `HARDENING_LOG.md` | v0.19.5 | verification runs, issues |
+| `README.md` | v0.19.6 | one-line purpose, corrected frontier, quickstart, map |
+| `AGENTS.md` | v0.19.6 | canonical agent entry point; identity; rules; traps |
+| `ATLAS.md` | v0.19.6 | master synthesis (the long read) |
+| `INDEX.md` | v0.19.6 | this file |
+| `VERSION` | 0.19.6 | single version source |
+| `CHANGELOG.md` | v0.19.6 | history |
+| `HARDENING_LOG.md` | v0.19.6 | verification runs, issues |
 | `LICENSE` | Apache-2.0 | whole repository (v0.4.0); OEIS data CC BY-SA 4.0; third-party terms in `NOTICE` |
 | `NOTICE` | Apache-2.0 | copyright and third-party licenses |
-| `CITATION.cff` | v0.19.5 | citation metadata |
-| `SECURITY.md` | v0.19.5 | private reporting |
-| `CONTRIBUTING.md` | v0.19.5 | direct-to-main workflow |
-| `CODE_OF_CONDUCT.md` | v0.19.5 | Contributor Covenant |
-| `SUPPORT.md` | v0.19.5 | where to ask |
-| `ROADMAP.md` | v0.19.5 | now/next/later |
+| `CITATION.cff` | v0.19.6 | citation metadata |
+| `SECURITY.md` | v0.19.6 | private reporting |
+| `CONTRIBUTING.md` | v0.19.6 | direct-to-main workflow |
+| `CODE_OF_CONDUCT.md` | v0.19.6 | Contributor Covenant |
+| `SUPPORT.md` | v0.19.6 | where to ask |
+| `ROADMAP.md` | v0.19.6 | now/next/later |
 
 ## Research registers
 
@@ -80,6 +80,8 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `docs/architecture.md` | repo layout, data flow, provenance |
 | `docs/SYSTEM_DESIGN.md` | Mermaid architecture, pipeline, Lean-coverage, entity and CI diagrams |
 | `docs/TERMINOLOGY.md` | canonical symbols, log bases, colliding terms and typography register |
+| `docs/CHECKLIST_AUDIT.md` | live dual audit: Build Standard v1.2.0 (`73/73`) and Defensible Playbook v1.3 (`43` items) |
+| `docs/PLAYBOOK_V13_COMPLIANCE.md` | full item-by-item 43-row Playbook v1.3 Gold Standard Release Checklist and 10-pass review scorecard |
 | `docs/LEAN_INDEX.md` | generated static Lean 4 source and sorry-fence index (`docs/LEAN_FENCE.tsv`) |
 | `docs/REPO_MAP.md` | generated top-level taxonomy and tracked directory counts (`docs/DIRECTORY_COUNTS.md`) |
 | `docs/PRINCIPLES.md` | engineering principles and verification standards (`docs/ERGONOMICS.md`) |
@@ -104,7 +106,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Status legend
 
-- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.19.5 on 2026-12-03).
+- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.19.6 on 2026-12-03).
 - `verified` / `proof-checked` / `computer-assisted` — see `AGENTS.md`.
 - `open` — the finding is not resolved; it stays in `FINDINGS.tsv`.
 

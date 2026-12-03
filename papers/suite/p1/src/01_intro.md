@@ -2,13 +2,13 @@
 
 ## The problem
 
-For integers $k\ge3$ and $N\ge1$ let $r_k(N)$ be the maximum size of a set $A\subseteq[N]=\{1,\dots,N\}$ that contains no $k$-term arithmetic progression $a,a+d,\dots,a+(k-1)d$ with $d>0$. Erdős Problem #142 (erdosproblems.com/142, prize \$10000) asks for an asymptotic formula for $r_k(N)$: an explicitly given function $f_k$ with $r_k(N)/f_k(N)\to1$. The registry entry, as read on 30 November 2026, still lists the problem as open even for $k=3$, and its only forum post (by J. Leng, August 2026) asks whether a full asymptotic should even be expected. Naming $r_k$ as its own equivalent is a tautology (§5.7), so the candidate $f_k$ must be specified independently. Define the defect $G_3(N)=\log(N/r_3(N))$ and the normalized exponent $e_3(N)=\log G_3(N)/\log\log N$ for large $N$. The bounds in §2 imply
+For integers $k\ge3$ and $N\ge1$ let $r_k(N)$ be the maximum size of a set $A\subseteq[N]=\{1,\dots,N\}$ that contains no $k$-term arithmetic progression $a,a+d,\dots,a+(k-1)d$ with $d>0$. Erdős Problem #142 (erdosproblems.com/142, prize \$10,000) asks for an asymptotic formula for $r_k(N)$: an explicitly given function $f_k$ with $r_k(N)/f_k(N)\to1$. The registry entry, as read on 30 November 2026, still lists the problem as open even for $k=3$, and its only forum post (by J. Leng, August 2026) asks whether a full asymptotic should even be expected. Naming $r_k$ as its own equivalent is a tautology (§5.7), so the candidate $f_k$ must be specified independently. Define the defect $G_3(N)=\log(N/r_3(N))$ and the normalized exponent $e_3(N)=\log G_3(N)/\log\log N$ for large $N$. The bounds in §2 imply
 $$\tfrac16\le\liminf_{N\to\infty} e_3(N)\le\limsup_{N\to\infty} e_3(N)\le\tfrac12.$$
 Whether $e_3(N)$ converges is open. A limit $\theta$ would yield $G_3(N)=(\log N)^{\theta+o(1)}$.
 
 ## History, as recorded in the atlas
 
-The atlas file `FRONTIER.md` summarises the primary sources: Erdős's 1980 survey asks (p. 92) for an asymptotic, welcomes good upper and lower bounds, and notes that one does not even know whether $r_k(n)/r_{k+1}(n)\to0$ for any $k$; the 1981 paper repeats the question and offers \$10000; Bloom's registry records a 1997 offer of \$1000. Szemerédi's theorem [@szemeredi1975] gives $r_k(N)=o(N)$, which settles the qualitative question but leaves many incompatible candidates for $f_k$. Roth [@roth1953] had settled $k=3$ qualitatively. Salem–Spencer [@salemspencer1942] and Behrend [@behrend1946] gave the first constructions; Rankin [@rankin1961] and O'Bryant [@obryant2011] extended Behrend to longer progressions.
+The atlas file `FRONTIER.md` summarizes the primary sources: Erdős's 1980 survey asks (p. 92) for an asymptotic, welcomes good upper and lower bounds, and notes that one does not even know whether $r_k(n)/r_{k+1}(n)\to0$ for any $k$; the 1981 paper repeats the question and offers \$10,000; Bloom's registry records a 1997 offer of \$1,000. Szemerédi's theorem [@szemeredi1975] gives $r_k(N)=o(N)$, which settles the qualitative question but leaves many incompatible candidates for $f_k$. Roth [@roth1953] had settled $k=3$ qualitatively. Salem–Spencer [@salemspencer1942] and Behrend [@behrend1946] gave the first constructions; Rankin [@rankin1961] and O'Bryant [@obryant2011] extended Behrend to longer progressions.
 
 ## What this paper is
 
@@ -22,23 +22,23 @@ Logarithms are natural unless written $\log_2$. "Certificate" means a file that 
 
 ## Upper and lower bounds
 
-Table A: Published frontier (sources verified via arXiv and Crossref on 30 Nov 2026; the Elsholtz–Roth abstract and Theorem 1.2 were read on 1 Dec 2026; see References). EHPS state the constant in base 2 as $2\sqrt{\log_2(24/7)}\approx2.666539$ in $2^{-(C+o(1))\sqrt{\log_2N}}$; since $2^{-C\sqrt{\log_2N}}=\exp(-C\sqrt{\log2}\,\sqrt{\log N})$, a base-2 constant $C$ corresponds to the natural-log constant $C\sqrt{\log 2}$, here $2\sqrt{\log(24/7)}\approx2.220039$. Mixing the two conventions is the source of several errors listed in §8.
+Table A: Published frontier (sources verified via arXiv and Crossref on 30 Nov 2026; the Elsholtz–Roth abstract and Theorem 1.2 were read on 1 Dec 2026; see References). EHPS state the constant in base 2 as $2\sqrt{\log_2(24/7)}\approx2.666539$ in $2^{-(C+o(1))\sqrt{\log_2 N}}$; since $2^{-C\sqrt{\log_2 N}}=\exp(-C\sqrt{\log 2}\,\sqrt{\log N})$, a base-2 constant $C$ corresponds to the natural-log constant $C\sqrt{\log 2}$, here $2\sqrt{\log(24/7)}\approx2.220039$. Mixing the two conventions is the source of several errors listed in §8.
 
 | $k$ | lower bound (construction) | upper bound |
 |---|---|---|
 | 3 | $N\exp(-(C+o(1))\sqrt{\log N})$ with natural-log constant $C<2.17035$, Elsholtz–Roth 2026, preprint, label `reported` [@elsholtzroth2026]; previously any $C>2\sqrt{\log(250/73)}\approx2.219010$ by 555tery, Lean-checked, replayed by Astra (`seats/astra-constant-replay.md`); $C=2\sqrt{\log(24/7)}\approx2.220039$, EHPS 2024 [@ehps2024] | $N\exp(-c(\log N/\log\log N)^{1/6})$, Raghavan 2026, unrefereed [@raghavan2026]; $N\exp(-c(\log N)^{1/9})$, Bloom–Sisask, arXiv preprint with no journal record [@bloomsisask2023b] (its remark after Lemma 6 says a longer argument gives $5/41$); refereed: $N\exp(-c(\log N)^{1/12})$ [@kelleymeka2023; @bloomsisask2023a] |
 | 4 | $N\exp(-C_4\sqrt{\log N})$ (Rankin's construction [@rankin1961]; constants in O'Bryant [@obryant2011]); trivially $\ge r_3(N)$ | $N(\log N)^{-c}$, Green–Tao [@greentao2017] |
-| $\ge5$ | $N\exp(-C_k(\log N)^{1/\lceil\log_2k\rceil})$ up to log factors, Rankin [@rankin1961], O'Bryant [@obryant2011] | $N\exp(-(\log\log N)^{c_k})$, Leng–Sah–Sawhney [@lengsahsawhney2024] |
+| $\ge5$ | $N\exp(-C_k(\log N)^{1/\lceil\log_2 k\rceil})$ up to log factors, Rankin [@rankin1961], O'Bryant [@obryant2011] | $N\exp(-(\log\log N)^{c_k})$, Leng–Sah–Sawhney [@lengsahsawhney2024] |
 
 
-Table B: Lower-bound constants for $r_3(N)\ge N\exp(-(C+o(1))\sqrt{\log N})$, current first. Natural-log values are $C_2\sqrt{\log2}$ for the base-2 value $C_2$; the decimals are rounded to nearest except where an inequality is printed (30-digit decimal arithmetic in `papers/suite/tools/check_constants.py`, which also checks the inequalities).
+Table B: Lower-bound constants for $r_3(N)\ge N\exp(-(C+o(1))\sqrt{\log N})$, current first. Natural-log values are $C_2\sqrt{\log 2}$ for the base-2 value $C_2$; the decimals are rounded to nearest except where an inequality is printed (30-digit decimal arithmetic in `papers/suite/tools/check_constants.py`, which also checks the inequalities).
 
 | construction | base-2 constant $C_2$ | natural-log constant | status |
 |---|---|---|---|
 | Elsholtz–Roth 2026 [@elsholtzroth2026] | $<2.60685$ (their Theorem 1.2) | $<2.17035$ | preprint (arXiv:2611.40206v1); `reported` |
 | 555tery 2026 | $2\sqrt{\log_2(250/73)}\approx2.665303$ | $2\sqrt{\log(250/73)}\approx2.219010$ | Lean-checked; replayed by Astra |
 | Elsholtz–Hunter–Proske–Sauermann 2024 [@ehps2024] | $2\sqrt{\log_2(24/7)}\approx2.666539$ | $2\sqrt{\log(24/7)}\approx2.220039$ | `reported` |
-| Behrend 1946 [@behrend1946] | $2\sqrt2\approx2.828427$ | $2\sqrt{2\log2}\approx2.354820$ | classical |
+| Behrend 1946 [@behrend1946] | $2\sqrt{2}\approx2.828427$ | $2\sqrt{2\log 2}\approx2.354820$ | classical |
 
 Elsholtz and Roth obtain their constant from a three-term progression-free subset of $(\mathbb{Z}/m\mathbb{Z})^n$ of size $(cm)^{n-O(\log n)}$ with $c=0.554993$; the corresponding EHPS value is $\sqrt{7/24}\approx0.540062$. A larger $c$ improves the finite-group lower bound. In the integer bound, a smaller coefficient of $\sqrt{\log N}$ improves the lower bound for $r_3(N)$. None of these constants changes the exponent $1/2$ of $\log N$, and none identifies the true leading constant.
 

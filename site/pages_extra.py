@@ -132,7 +132,9 @@ def diagrams_inner(file_url) -> str:
 
     parts.append("<p>" + link("grok-dossier/beta_ladder/ladder.json", "Cutoffs 1–38") + " · "
                  + link("lab/astra_prefix_crosscheck/cutoff39.md", "Cutoffs 39–51") + " · "
-                 + link("lab/cutoff52-64/README.md", "Cutoffs 52–64 (14/65)") + "</p>")
+                 + link("lab/cutoff52-64/README.md", "Cutoffs 52–64 (14/65)") + " · "
+                 + link("lean/Cutoff65Plateau.lean", "Cutoffs 65–68 (14/69)") + " · "
+                 + link("lean/Cutoff69Plateau.lean", "Cutoffs 69–84 (1/5)") + "</p>")
     parts.append("<h3>Progression-free sets in two groups of order 64</h3>")
     parts.append("<p>Start at a group element and repeatedly multiply on the right by a fixed step. "
                  "Count a progression only if all its sites are distinct. Both groups use triples of "
@@ -142,11 +144,11 @@ def diagrams_inner(file_url) -> str:
                  '<th scope="col">Five terms</th></tr></thead><tbody>'
                  '<tr><th scope="row">(ℤ/4ℤ)³</th><td>36/64 (proof-checked, Exponent4GroupBound)</td>'
                  '<td>64/64 (proof-checked)</td></tr>'
-                 '<tr><th scope="row">Heisenberg H₄</th><td>32/64 (computer-assisted)</td>'
+                 '<tr><th scope="row">Heisenberg H₄</th><td>32/64 (proof-checked, Order64CommutatorStaircase)</td>'
                  '<td>48/64 (proof-checked)</td></tr></tbody></table>')
     parts.append("<p>In the abelian group every step returns to its start within four moves; the "
                  "zero-search theorem 2|S| ≤ |G| + |G[2]| closes (ℤ/4ℤ)³ = 36 and extends to the "
-                 "infinite-dimensional sharp phase transition on (ℤ/4ℤ)ⁿ (equality iff n ≤ 3), while "
+                 "infinite-dimensional sharp phase transition on (ℤ/4ℤ)ⁿ (equality if and only if n ≤ 3), while "
                  "Order64AbelianComplete closes all 11/11 order-64 abelian groups in zero-Mathlib Lean "
                  "cross-checked by 345/345 pure-RUP LRAT proofs. "
                  "In the Heisenberg group a step of order eight partitions the group into eight "
@@ -177,7 +179,7 @@ def diagrams_inner(file_url) -> str:
 PRINCIPLES = [
     ("The register is the source of truth.",
      "Every claim about the frontier lives in a generated register row with an id, a class, an "
-     "evidence pointer, a status and a label. Prose may summarise a register row; it may not "
+     "evidence pointer, a status and a label. Prose may summarize a register row; it may not "
      "contradict one, and it may not introduce a figure that the register does not contain."),
     ("Nothing is a proof until something replays it.",
      "A number is a result when a second implementation recomputes it from the same statement, "
@@ -202,7 +204,7 @@ PRINCIPLES = [
      "script. Editing a generated file by hand is a defect, and the fixed-point checks exist "
      "to catch it."),
     ("Fixpoint discipline: commit the inputs, then build.",
-     "A publication artefact records the state it was built from. The build refuses to run "
+     "A publication artifact records the state it was built from. The build refuses to run "
      "against inputs that differ from a committed revision, so a pack can never claim a "
      "provenance it does not have."),
     ("Prior art is credited before novelty is claimed.",

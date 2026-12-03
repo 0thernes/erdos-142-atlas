@@ -1,6 +1,6 @@
 {
   "standard_version": "1.2.0",
-  "repo": "Erdos #142 Atlas",
+  "repo": "erdos142-v0191-release",
   "score": {
     "structure_percent": 100.0,
     "completion_percent": 100.0,
@@ -87,7 +87,7 @@
       "source": "auto",
       "applies": "always",
       "name": "Semantic version, tags and a single version source",
-      "detail": "VERSION 0.19.5 matches CHANGELOG and CITATION"
+      "detail": "VERSION 0.19.6 matches CHANGELOG and CITATION"
     },
     {
       "id": "A09",

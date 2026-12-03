@@ -6,7 +6,7 @@
 * **Potential and strict-prefix certificates** (upper bounds for $\beta_k(D)$): a finite set of histories with maximal score $M_D$ for a rational target $p/q$; [P1, Lemma 5.2] (after Raff–Zeilberger [@raffzeilberger2009] for small $D$) turns them into $\beta_3(D)\le p/q$ and [P1, Thm 5.4] into $r_3(n)\le\lfloor(pn+M_D)/q\rfloor$.
 * **Rational LP duals** (Sherali–Adams values [@sheraliadams1990]): an exact rational dual vector whose objective bounds the relaxation; the verifier rebuilds the constraint matrix itself and checks feasibility and objective in rational arithmetic, with no floating point.
   For the second linear round, Lean proves the definition-level facts used by the paper: subadditivity, the two base bounds and the embedding of any extremal 3-AP-free set as a feasible integral point. The full statement is `GrokU.lemma5_12` [P1, Lemma 5.12]. The numerical dual certificates have their own exact rational replay.
-* **SDP rationalisations** (Lasserre [@lasserre2001] and PSD bounds): a rational matrix whose positive semidefiniteness is checked exactly (Cholesky in rationals); the solver run that produced it is not bit-for-bit reproducible, the check is.
+* **SDP rationalizations** (Lasserre [@lasserre2001] and PSD bounds): a rational matrix whose positive semidefiniteness is checked exactly (Cholesky in rationals); the solver run that produced it is not bit-for-bit reproducible, the check is.
 * **DRAT/DRUP proofs** (finite $r_k$ values): checked by `drat-trim` and, since v0.5.0, by the verified chain DRUP → LRAT (`drat-trim -L`) → `cake_lpr` (CakeML, verified in HOL4): 312 of 312 `s VERIFIED UNSAT` (GR206, `grok-dossier/lab/verified_sat/`). For a subset of the finite interval, Lean proves the equivalence between the progression clauses and progression avoidance for every $k\ge 2$. Lean also checks the G2 counter's two directions for every valid threshold. Given those ordered clauses, the replay assigns variable numbers and recovers all 312 archived DIMACS hashes. The general correctness of numbering and serialization remains open ([P1, §11]). The logical prefix-counter encoding in the separate $r_3(212)$ search has its own Lean equivalence ([P1, §4]).
 * **Lean proofs**: checked by the Lean 4 kernel, with axiom lists printed and a tamper test that must fail.
 
@@ -34,7 +34,7 @@ Table 3: Verifier commands, run from the repository root. CI runs the Sherali–
 | order-64 abelian census & $\mathbb{Z}_{64}=24$ | `python -B lab/z64_control/verify_order64_census.py --verify` | all 11 abelian groups + $H_4$ verified; 6 base RUP + 78 $\mathrm{AGL}(1,\mathbb{Z}_{32})$ RUP proofs accepted by `verify_rup.py` |
 | fence audit | `python scripts/lean_sorry_fence_audit.py` | 0 violations |
 | top-coefficient rows (Table 6), counter 1 | `grok-dossier/tsotchke-lab/c/lc_scan2.sh` | `results/c_lc_*.out` |
-| top-coefficient rows, counter 2 | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp` | `neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv` |
+| top-coefficient rows, counters 2–4 | `neon4-dossier/tsotchke-bridge/tail_logconcavity_70_92_omp.cpp`, `lab/logconcavity_zig/lc_counter.zig`, `lab/neon_frontier_chain/logconcavity_rust.rs` | bit-for-bit agreement on `N=70..100` (closing `OI24`) and `N=104` `FAIL_TOP` (`76,618 / 268 / 1`) |
 | interval CNF encoding | `python lab/astra_audit/verify_grok_encoding.py` | the reconstructed CNF matches the Grok logs |
 | register, errata, open issues | `python grok-dossier/tools/make_open_issues.py --check` | no stale file |
 

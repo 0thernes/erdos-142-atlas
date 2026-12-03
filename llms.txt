@@ -1,13 +1,13 @@
-# Erdős #142 — The Joint Fixed Point (v0.19.5 / Edition 7.5)
+# Erdős #142 — The Joint Fixed Point (v0.19.6 / Edition 7.6)
 
-> A working research atlas of the open Erdős Problem #142: proving an asymptotic formula for $r_k(N)$, the largest $k$-AP-free subset of $\{1,\dots,N\}$. Erdős #142 remains open for every $k \ge 3$. This repository consolidates the 2026 frontier (Raghavan's $1/6$ upper exponent, 555tery's Lean-checked $2.219010$ and Elsholtz–Roth's reported $< 2.17035$ natural-log lower constants), records **666 findings** across ten classes and **181 bounds** across 80 zones and 88 portals, ships **126 default Lean 4.35.0 targets** (**325** `.lean` files across 4 Lake projects, **313** proved-tier files, **5,619** proved theorems, `411 + 43` audited axioms, 0 sorry / 0 custom axioms / 0 `native_decide`), **36 verified certificate inventory rows** (312 `cake_lpr` + 110 Verified-LRAT + 345 pure-RUP LRAT + 30 `s_4` LRAT proofs), **243+ unit tests** (`lab/tests`, `lab/sat`, `site`), a five-volume AMS-LaTeX paper series (Edition 7.5), five standalone monographs, a 10-format A24 academic pack, and a live static site (**73/73 = 100.0%** Build Standard v1.2.0).
+> A working research atlas of the open Erdős Problem #142: proving an asymptotic formula for $r_k(N)$, the largest $k$-AP-free subset of $\{1,\dots,N\}$. Erdős #142 remains open for every $k \ge 3$. This repository consolidates the 2026 frontier (Raghavan's $1/6$ upper exponent, 555tery's Lean-checked $2.219010$ and Elsholtz–Roth's reported $< 2.17035$ natural-log lower constants), records **667 findings** across ten classes and **181 bounds** across 80 zones and 88 portals, ships **126 default Lean 4.35.0 targets** (**325** `.lean` files across 4 Lake projects, **313** proved-tier files, **5,619** proved theorems, `411 + 43` audited axioms, 0 sorry / 0 custom axioms / 0 `native_decide`), **37 verified certificate inventory rows** (312 `cake_lpr` + 110 Verified-LRAT + 345 pure-RUP LRAT + `Order64_Z8xZ8_LRAT` + 30 `s_4` LRAT proofs), **272 unit tests** across 7 suites (`lab/tests`, `lab/sat`, `site`, `neon4-dossier/sat`, `lab/neon_spectral_sos`, `lab/affine_folner_suite`, `scripts/test_repo_checklist.py`), a five-volume AMS-LaTeX paper series (Edition 7.6), seven standalone AMS-LaTeX monographs, a 10-format A24 academic pack, and a live static site (**73/73 = 100.0%** Build Standard v1.2.0).
 
 ## Canonical Entry Points
 
 - [README](README.md): front door, corrected frontier, 5-second Lean axiom audit, quickstart, repository map
 - [AGENTS](AGENTS.md): canonical agent entry point, hard rules, claim schema, contributor seats, known traps
 - [ATLAS](ATLAS.md): master synthesis; three flows ($N$, $D$, $k$); D-flow; relaxations; groups; saturation; games; formal audit
-- [FINDINGS](FINDINGS.tsv): 666 classified findings across ten classes (bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot)
+- [FINDINGS](FINDINGS.tsv): 667 classified findings across ten classes (bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot)
 - [BOUND_ZOO](BOUND_ZOO.csv): 181 bounds (1953–2026) with exact sources and nine-tier evidence labels
 - [ZONES](ZONES.csv): 80 research lenses (20 zones × 4 lenses)
 - [PORTALS](PORTALS.csv): 88 adjacent-domain portals
@@ -24,20 +24,20 @@
 
 ## Publications & Verification
 
-- [papers/suite/README.md](papers/suite/README.md): five-volume AMS-LaTeX working paper series (Edition 7.5: P1 Main White Paper, P2 Methods & Audit, P3 Navigator, P4 Atlas Maps & Charts, P5 Open Problems & Risk Register)
+- [papers/suite/README.md](papers/suite/README.md): five-volume AMS-LaTeX working paper series (Edition 7.6: P1 Main White Paper, P2 Methods & Audit, P3 Navigator, P4 Atlas Maps & Charts, P5 Open Problems & Risk Register)
 - [white-paper/INDEX.md](white-paper/INDEX.md): 10-format A24 academic pack (`ERDOS_142_ATLAS.{md,html,pdf,txt,csv,json,xml,xsd,yaml,xlsx,zip}`)
 - [site/index.html](site/index.html): live 8-page static research dossier (`site/build_site.py`, 26 tests)
 - [lean/VerifyFiniteAxioms.lean](lean/VerifyFiniteAxioms.lean) & [lean/VerifyStaircaseAxioms.lean](lean/VerifyStaircaseAxioms.lean): Lean 4.35.0 `#print axioms` audit (`411 + 43` headline theorems)
 - [lab/neon_spectral_sos/README.md](lab/neon_spectral_sos/README.md): standalone 18-module 5-kernel Lean project (`L_2(H_3(N)) ≥ N^{2/3}/2`, cyclic `p = 41` gap, 0-axiom 3-AP AE parity paradox) + 4-figure preprint
-- [grok-dossier/certs/inventory.tsv](grok-dossier/certs/inventory.tsv): 36 verified certificate rows
+- [grok-dossier/certs/inventory.tsv](grok-dossier/certs/inventory.tsv): 37 verified certificate rows
 - [grok-dossier/lean-coverage/COVERAGE.md](grok-dossier/lean-coverage/COVERAGE.md): 41-row P1 theorem-to-Lean coverage ledger
-- [docs/BUILD_STANDARD_COMPLIANCE.md](docs/BUILD_STANDARD_COMPLIANCE.md) & [docs/CHECKLIST_AUDIT.md](docs/CHECKLIST_AUDIT.md): Build Standard v1.2.0 (`73/73 = 100.0%`) and Defensible Playbook v1.3 dual audit
+- [docs/BUILD_STANDARD_COMPLIANCE.md](docs/BUILD_STANDARD_COMPLIANCE.md), [docs/CHECKLIST_AUDIT.md](docs/CHECKLIST_AUDIT.md) & [docs/PLAYBOOK_V13_COMPLIANCE.md](docs/PLAYBOOK_V13_COMPLIANCE.md): Build Standard v1.2.0 (`73/73 = 100.0%`) and Defensible Playbook v1.3 43-item dual audit
 - [docs/TERMINOLOGY.md](docs/TERMINOLOGY.md): canonical mathematical typography, logarithms, and prose-lint register
 
 ## Lab & Test Suites
 
 - [lab/analysis.py](lab/analysis.py): exact values, defect window, D-flow, deduplication
-- [lab/tests/](lab/tests/): 166+ regression, schema, lint, four-pillar, and chained-frontier tests
+- [lab/tests/](lab/tests/): 163 regression, schema, lint, four-pillar, and chained-frontier tests
 - [lab/sat/](lab/sat/): pure-stdlib CDCL+RUP/DRAT/LRAT engine and differential cross-verifiers (54 tests)
 
 ## Prior Work (Preserved as Evidence)

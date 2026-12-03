@@ -13,7 +13,7 @@
 | K9 | uncommitted edits in the maintainer's working tree block fast-forward and can conflict with pushed fixes | H | L | agents never stash or commit another lane's files | owner lanes must commit (OI11) |
 | K10 | no DOI or external archival identifier yet (unsigned tags are intentional per Build Standard R1 / Playbook v1.3 Finding 5) | certain | M | build-provenance attestation of release checksums + SHA-256 manifests | owner actions AX01–AX04, AX09 |
 
-Table: Risk register. Likelihood and impact are judgements (L = low, M = medium, H = high).
+Table: Risk register. Likelihood and impact are judgments (L = low, M = medium, H = high).
 
 # What only the owner can do
 
@@ -21,7 +21,7 @@ Table: Risk register. Likelihood and impact are judgements (L = low, M = medium,
 
 # Conclusion
 
-The register tracks mathematical questions and project actions separately. The research findings include {{findings_by_status.open}} open rows. The workflow register lists {{register_sweep.open}} open sweep items, {{register_errata.open}} open errata and {{register_conflicts.open}} open conflicts. The owner-only register lists {{alex_only}} actions. Tables 2 and 3 give the denominators and the categories. The asymptotic problem, the existence of a defect-exponent limit and the power of fixed-degree relaxations remain open. The primary mathematical claims in [P1] retain their individual proof and verification labels.
+The register tracks mathematical questions and project actions separately. The research findings include {{findings_by_status.open}} open rows. The workflow register lists {{register_sweep.open}} open sweep items, {{register_errata.open}} open errata and {{register_conflicts.open}} open conflicts. The owner-only register lists {{alex_only}} actions. Tables 2 and 3 give the denominators and the categories. The asymptotic problem, the existence of a defect-exponent limit and the asymptotic power of fixed-level Lasserre/SDP relaxations (beyond proved linear Sherali–Adams $\Omega_{k,t}(N)$ and $L_2(H_3(N))\ge N^{2/3}/2$) remain open. The primary mathematical claims in [P1] retain their individual proof and verification labels.
 
 # References {.unnumbered}
 

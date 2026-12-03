@@ -83,6 +83,9 @@ def lint(paths, profile="paper"):
             for mtxt in maths(nocode):
                 for name, rx in (MATH_RULES if profile == "paper" else MATH_RULES[1:]):
                     for m in rx.finditer(mtxt): hit(name, mtxt, m)
+                if profile == "paper" and line.lstrip().startswith("|"):
+                    for m in re.finditer(r"(?<!\\)\|", mtxt):
+                        hit("unescaped pipe in table math (use \\lvert/\\rvert or \\mid)", mtxt, m)
             for m in LINK.finditer(line):
                 target = m.group(1).split("#")[0]
                 if not target or target.startswith(("http", "mailto:")): continue

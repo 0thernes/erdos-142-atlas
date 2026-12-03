@@ -18,7 +18,7 @@ Claims live in registers, not in prose (ADR 0002, `docs/adr/`). The main registe
 
 ## Merge and deduplication
 
-`lab/dedupe.py` ingests the registers, normalises each claim into a node (stratum, quantifiers, regime, fingerprint hash), merges duplicates only when they agree on witness and validity range, and records cycles and schema violations. At this build it read {{dedupe_counts.input_claims}} claims, merged {{dedupe_counts.duplicates_merged}}, retained {{dedupe_counts.conflicts_retained}} conflict and {{dedupe_counts.cycles_detected}} corecursive cycle, and reported {{dedupe_counts.schema_violations}} schema violations (the Fable/Opus rows that put a label in the class column, register row GR83). Because merging requires agreement on witness and range, two claims with the same number but different constraint families are kept apart (the 54/202 lattice test in `PREREGISTRATION.md`).
+`lab/dedupe.py` ingests the registers, normalizes each claim into a node (stratum, quantifiers, regime, fingerprint hash), merges duplicates only when they agree on witness and validity range, and records cycles and schema violations. At this build it read {{dedupe_counts.input_claims}} claims, merged {{dedupe_counts.duplicates_merged}}, retained {{dedupe_counts.conflicts_retained}} conflict and {{dedupe_counts.cycles_detected}} corecursive cycle, and reported {{dedupe_counts.schema_violations}} schema violations (the Fable/Opus rows that put a label in the class column, register row GR83). Because merging requires agreement on witness and range, two claims with the same number but different constraint families are kept apart (the 54/202 lattice test in `PREREGISTRATION.md`).
 
 ## Pre-registration
 

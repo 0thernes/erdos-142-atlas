@@ -5,7 +5,7 @@
 3. **The evidence is machine evidence.** Certificates are checked exactly by separate programs and in CI; this makes the claims falsifiable and reproducible, but common-mode AI error is not excluded, and no human has refereed them ([P2]).
 4. **The atlas's structure is now explicit**: classes, labels, owners, cross-references and dependencies are generated from the registers ([P4]).
 5. **The record of errors is complete as far as we know**, and it is kept: every erratum, conflict and gap has a row, a status and an owner ([P5]).
-6. **What would change the picture** is outside the atlas: a human reading of P1 and P2, a proof that bounded-level relaxations stay linear in $N$ (Q7), and the owner-only archival steps.
+6. **What would change the picture** is outside the atlas: a human reading of P1 and P2, settling whether fixed-level Lasserre/SDP relaxations stay linear $\Omega(N)$ or reach $o(N)$ (the linear Sherali–Adams half of Q7 is already kernel-proved to stay $\Omega_{k,t}(N)$), and the owner-only archival steps.
 
 # References {.unnumbered}
 
