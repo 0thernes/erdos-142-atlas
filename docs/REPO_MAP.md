@@ -131,7 +131,7 @@ no tracked file and is named with a count of zero.
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
 | `neon4-dossier` | evidence | 250 | 14,902,065 | another lane's claims, Lean project and paper |
 | `opus-dossier` | evidence | 35 | 273,509 | another lane's lab, vacuity proof and source captures |
-| `papers` | publication | 182 | 8,094,274 | the five-paper suite and the local-density paper |
+| `papers` | publication | 182 | 8,129,241 | the five-paper suite and the local-density paper |
 | `period19.py` | evidence | 1 | 1,989 | the exhaustive period check at cutoff 19 |
 | `plot_halves.py` | evidence | 1 | 2,266 | the figure generator |
 | `repo-checklist` | config | 11 | 283,317 | the Build Standard audit and its item-level results |
@@ -147,7 +147,7 @@ no tracked file and is named with a count of zero.
 | `tsotchke` | evidence | 33 | 545,536 | a vendored third-party tree, mapped but not modified |
 | `tsotchke_repos.py` | tooling | 1 | 632 | the script that maps the vendored third-party repositories |
 | `verify_halves.py` | evidence | 1 | 3,362 | the independent verifier of that experiment |
-| `white-paper` | publication | 19 | 10,904,060 | the canonical multi-format white-paper pack |
+| `white-paper` | publication | 19 | 10,904,404 | the canonical multi-format white-paper pack |
 
 ## Duplicate content
 
@@ -179,14 +179,14 @@ its own provenance. The groups below are the largest; the tree holds
 | `lab/cutoff22-future/cutoff22.ap4.xz` | 3,593,468 |
 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` | 3,592,309 |
 | `lab/neon_spectral_sos/results/lrat/z2_z4_z8_ge33.lrat.xz` | 3,324,112 |
-| `white-paper/ERDOS_142_ATLAS.zip` | 3,183,771 |
+| `white-paper/ERDOS_142_ATLAS.zip` | 3,183,718 |
 | `lab/nonabelian_atlas/order32_z0_lrat.json` | 2,769,967 |
 | `neon4-dossier/tsotchke-bridge/results/cutoff69_k3_1_5.ap3w` | 2,384,604 |
 | `neon4-dossier/tsotchke-bridge/results/cutoff27_k4_2_5.ap4` | 2,355,636 |
 | `lean/Order64DataZ4xZ16.lean` | 2,052,773 |
 | `lab/affine_folner_suite/certs/order64/q64_z32_anti/z32_anti_ge12.lrat.xz` | 1,947,096 |
 | `lab/saturation4_certificates/proofs/s4-33-atmost-11-other.drup.gz` | 1,868,819 |
-| `white-paper/ERDOS_142_ATLAS.pdf` | 1,751,591 |
+| `white-paper/ERDOS_142_ATLAS.pdf` | 1,751,767 |
 | `lab/neon_spectral_sos/results/lrat/cap3_z43_ge10.lrat` | 1,718,091 |
 | `erdos142-opus-computation/plateau_d19/out/run1/h_D19_p8_q27.u8.gz` | 1,556,102 |
 
